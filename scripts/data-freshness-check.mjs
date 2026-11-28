@@ -493,6 +493,53 @@ function checkPortfolioPrices(root, now) {
   })
 }
 
+/**
+ * 影子记录（防守倾斜、板块轮动、风格轮动、VT3、牛市后期、A 股 ETF 择时）：读各文件里的观测日期与冻结月，
+ * 规则直接复用策略监控面板（src/features/strategy-lab/monitor/shadowChecks.ts），面板与巡检同一口径。
+ * 面板的「滞后」「中断」在这里都算过期（告警）；「未开始」算正常。A 股 ETF 另查：最新快照缺行情 → 过期；
+ * 近 10 个交易日里没有快照或快照不完整的日子 → 提示（已冻结的旧快照不回改，只提示不告警）。
+ */
+export const SHADOW_STATUS = { ok: 'ok', pending: 'ok', none: 'ok', lagging: 'stale', broken: 'stale' }
+export async function checkShadowRecords(root, now) {
+  let mod
+  try { mod = await import(new URL('../src/features/strategy-lab/monitor/shadowChecks.ts', import.meta.url).href) } catch (error) {
+    return [{ id: 'shadow.load', group: '影子记录', label: 'shadowChecks.ts 导入', status: 'error', detail: error.message }]
+  }
+  const out = []
+  for (const key of Object.keys(mod.SHADOW_FILES)) {
+    const file = `public/${mod.SHADOW_FILES[key]}`
+    out.push(...guarded('shadow', file, () => {
+      const data = readJson(root, file)
+      const market = key === 'etf' ? 'cn' : 'us'
+      const items = mod.shadowChecks(key, data, now).map((c, i) => ({
+        id: `shadow.${key}.${i}`, group: '影子记录', label: `${mod.SHADOW_NAMES[key]} · ${c.label}`, file, market,
+        observed: c.observed ?? null, lag: c.lag ?? undefined, unit: /交易日/.test(c.detail) ? 'trading' : 'days',
+        // 读不到有效日期 → 错误；滞后 / 中断（含最新快照不完整）→ 过期
+        status: c.status === 'broken' && !c.observed ? 'error' : SHADOW_STATUS[c.status] ?? 'error',
+        detail: c.detail,
+      }))
+      if (key === 'etf') {
+        const comp = mod.etfSnapshotCompleteness(data)
+        const expected = latestReadySession('cn', now)
+        const window = recentTradingDays('cn', expected, THRESHOLDS.dailyAnalysisWindow)
+        const have = new Set(comp.dates)
+        const gaps = window.filter(d => !have.has(d) && d < expected && d >= (comp.dates[0] ?? d)).sort()
+        const partial = comp.incomplete.filter(d => window.includes(d)).sort()
+        const parts = []
+        if (gaps.length) parts.push(`缺快照 ${gaps.join('、')}`)
+        if (partial.length) parts.push(`快照不完整 ${partial.join('、')}`)
+        items.push({
+          id: 'shadow.etf.recent', group: '影子记录', label: `${mod.SHADOW_NAMES.etf} · 近 ${THRESHOLDS.dailyAnalysisWindow} 个交易日`, file, market: 'cn',
+          observed: comp.latestAsOf, expected, status: parts.length ? 'warn' : 'ok',
+          detail: parts.length ? `${parts.join('；')}（已冻结的快照不回改，复核时按完整快照复算）` : undefined,
+        })
+      }
+      return items
+    }))
+  }
+  return out
+}
+
 export async function runDataChecks(root, now) {
   return [
     ...checkCompanyQuotes(root, now),
@@ -510,6 +557,7 @@ export async function runDataChecks(root, now) {
     ...checkMethodReviews(root, now),
     ...checkEarningsCalendar(root, now),
     ...checkPortfolioPrices(root, now),
+    ...await checkShadowRecords(root, now),
   ]
 }
 

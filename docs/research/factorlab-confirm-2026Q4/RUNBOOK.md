@@ -216,17 +216,22 @@ uv run python -m factorlab.export_site
 
 ## 解封后的前推（本批不论通过与否）
 
-从 **2026-12** 起每月：
+从 **2026-12** 起每月（A 股四个候选 K1–K4 同记一份 `forward.json`）：
 
 ```bash
-uv run python -m factorlab.sources.cn_update          # 补行情；--help 为准
-uv run python -m factorlab.forward run --market cn    # 追加冻结行 → forward.json
-uv run python -m factorlab.forward status --market cn
+uv run python -m factorlab.sources.cn_update                    # 补行情；--help 为准
+uv run python -m factorlab.forward status --market cn           # 先看：K1–K4 哈希核对须 OK
+uv run python -m factorlab.forward run --market cn --dry-run    # 预览要追加的行（不写文件）
+uv run python -m factorlab.forward run --market cn              # 追加冻结行 → forward.json
 ```
 
-- 已写入的月份**冻结**；改旧行会拒绝退出。
-- 累计 ≥ 24 期且判定口径 NW t < −1 → 该候选撤下（`withdrawn: true`）。
-- `--dry-run` 只打印不写文件。
+- 候选与预注册：K1–K3 按 `PREREG.md`（提交 `001087bd`），K4 cn_multi4 按 `PREREG-L043.md`（提交 `24ce2039`）。程序给每个候选传**它自己的**预注册提交（`evaluate_factor(mode='forward', prereg=…)` 会核验该提交的预注册文件里列有这个因子）；`--prereg` 只给测试覆盖用，正式记账不要传。
+- `run` 先用 `candidate_spec` 核对本市场**全部**候选的源码 / 参数 / 配置哈希，与上面冻结值逐位一致才继续，任何一个不一致整次拒绝、不写文件。
+- 记账口径：每个候选记它的判定统计量（K1、K2 `tmu_cap`；K3、K4 `tmu_ew`），只记锁箱 end（2026-11-30）之后已完成的调仓期；每月一行，含当月收益、累计期数、累计均值、累计 NW t。
+- 已写入的月份**冻结**；改旧行、删旧行会拒绝退出。写错市场的文件（例如把 A 股记进 `forward-hk.json`）也拒绝。
+- 撤下：累计 ≥ 24 期且判定口径累计 NW t < −1 → 该候选撤下（`withdrawn: true`）。三份预注册「连续 24 个月 t < −1」按此读，见 `CLARIFY-1.md`。
+- 某个候选当月算不出（数据未补齐等）时，其余候选照常记账，该候选写 `last_error`，下月补跑时把缺的月份一起追加（不重新计数）。
+- `--dry-run` 只打印不写文件；冻结检查照做，会被拒绝的写入会提前列出。
 
 ---
 
@@ -240,7 +245,8 @@ uv run python -m factorlab.forward status --market cn
 | 解封 | `uv run python -m factorlab.cli unseal --market cn --batch 2026Q4-cn --prereg 001087bd --prereg 24ce2039 --candidate ...`（四个候选） |
 | 确认 | `uv run python -m factorlab.cli eval --market cn --factor F --mode confirm --batch 2026Q4-cn` |
 | Holm 三档 | `uv run python -m factorlab.forward holm --market cn --batch 2026Q4-cn` |
-| 前推 | `uv run python -m factorlab.forward run --market cn` |
+| 前推（A 股 K1–K4） | `uv run python -m factorlab.forward run --market cn [--dry-run]` |
+| 前推（港股 H1） | `uv run python -m factorlab.forward run --market hk [--dry-run]` |
 | 站点 | `uv run python -m factorlab.export_site` |
 
 ---
@@ -258,4 +264,18 @@ uv run python -m factorlab.cli eval --market hk --factor hk_vqs52 --mode confirm
 ```
 
 判定：`tmu_ew` 均值 ≥ 0.00268 且单边 p < 0.05 → 通过（仍只进「研究中」，等级 B）；均值 ≥ 0.00268 不显著 → 方向一致、证据不足；否则不通过。
+
+### 港股前推（L-045，本批不论通过与否）
+
+从 **2026-12** 起每月，补完港股日线后（港股没有增量更新，仍要 `fetch --refresh` + `build`；**不重建 fin_pit**）：
+
+```bash
+uv run python -m factorlab.forward status --market hk           # H1 哈希核对须 OK
+uv run python -m factorlab.forward run --market hk --dry-run    # 预览
+uv run python -m factorlab.forward run --market hk              # 追加冻结行 → forward-hk.json
+```
+
+- 候选 H1 hk_vqs52，预注册 `PREREG-L045-hk.md`（提交 `6dc801f9`）；判定统计量 `tmu_ew`；只记锁箱 end（2026-11-30）之后已完成的调仓期。
+- 运行前同样逐位核对源码 / 参数 / 配置哈希（`7663e476652b` / `7a42a11f2fa5` / `14a984b84f02`），不一致拒绝。
+- 冻结、撤下（累计 ≥ 24 期且 NW t < −1，见 `CLARIFY-1.md`）、`--dry-run` 规则与 A 股相同；记账文件 `forward-hk.json` 的 `market` 为 `hk`。
 

@@ -7,6 +7,9 @@ on:
     # 主触发是 Vercel Cron（vercel.json，UTC 8 点周一至周五 → cron-dispatch）；这里是 GitHub 兜底排程，
     # 兜底运行时设 SKIP_IF_COMPLETE：当天已有完整快照就直接退出；不完整时补跑，且不会用更少的结果覆盖
     - cron: '45 8 * * 1-5'
+    # 第二个兜底（北京时间 20:30）：16 点前后腾讯常还没有当天日线、东财在运行器上常不可达，早场只能记到前一天或缺行情；
+    # 当天已有完整快照时 SKIP_IF_COMPLETE 直接跳过
+    - cron: '30 12 * * 1-5'
   push:
     branches: [main]
     paths:
@@ -34,10 +37,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      # 退出码 3 = 快照已保存但不完整：先照常提交，最后一步再让任务失败（数据巡检按工作流结论告警）；其他非 0 立即失败
       - name: Record daily snapshot
+        id: snapshot
+        shell: bash
         env:
           SKIP_IF_COMPLETE: ${{ github.event_name == 'schedule' && '1' || '' }}
-        run: node scripts/research/etf-strategy-oos/shadow.mjs
+        run: |
+          set +e
+          node scripts/research/etf-strategy-oos/shadow.mjs
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
       - name: Commit if changed
         shell: bash
         run: |
@@ -48,3 +59,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "data(etf-timing): 影子运行快照 $(date -u +%Y-%m-%d)"
           bash scripts/git-push-retry.sh
+      - name: Fail if the snapshot is incomplete
+        if: steps.snapshot.outputs.code == '3'
+        run: |
+          echo "::error::ETF shadow snapshot is incomplete (some ETFs missing); saved and committed, the next scheduled run retries"
+          exit 1

@@ -59,7 +59,10 @@ describe('策略监控页签', () => {
     expect(screen.getByTestId('mon-review-etf-timing').textContent).toContain('2027-05')
     expect(screen.getByTestId('mon-review-erp-l057').textContent).toContain('2029-12')
     expect(within(screen.getByTestId('mon-gauges-erp-l057')).getByText(/还差 3 次/)).toBeTruthy()
-    expect(within(screen.getByTestId('mon-gauges-factorlab-cn')).getAllByText(/还差 24 期/)).toHaveLength(3)
+    // A 股 K1–K4 四个候选（L-038 三个 + L-043 的 K4），港股 H1 一个
+    expect(within(screen.getByTestId('mon-gauges-factorlab-cn')).getAllByText(/还差 24 期/)).toHaveLength(4)
+    expect(within(screen.getByTestId('mon-gauges-factorlab-cn')).getByText(/四因子组合/)).toBeTruthy()
+    expect(within(screen.getByTestId('mon-gauges-factorlab-hk')).getAllByText(/还差 24 期/)).toHaveLength(1)
 
     // 没写定的：照实标「未事先写定」，不补门槛
     expect(screen.getByTestId('mon-unwritten-late-cycle').textContent).toContain('未事先写定')

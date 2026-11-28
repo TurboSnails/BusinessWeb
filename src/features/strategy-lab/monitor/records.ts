@@ -2,11 +2,13 @@
 // 复核日期、门槛与撤下条件只抄预注册（或登记簿、待办里事先写明的）原话，没写的标「未事先写定」，不在这里补门槛。
 // 逐条出处（含文件与行号）见 docs/research/MONITOR-INVENTORY-2026-11-28.md。
 import forwardCn from '../../../../docs/research/factorlab-confirm-2026Q4/forward.json'
+import forwardHk from '../../../../docs/research/factorlab-confirm-2026Q4/forward-hk.json'
 import { summarizeL057 } from '../../erp-forward/l057Ledger'
 import {
-  FRESHNESS, frozenStatus, monthAfter, monthEnd, monthsBetween, readingStatus, todayOf, worstStatus,
-  type MonitorStatus, type StatusResult,
+  FRESHNESS, frozenStatus, monthEnd, monthsBetween, readingStatus, todayOf, worstStatus,
+  type MonitorStatus,
 } from './freshness'
+import { arr, lastMonthOf, num, obj, shadowChecks, str, type Check } from './shadowChecks'
 
 export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp'
 
@@ -30,7 +32,7 @@ export type LoadedMap = Partial<Record<SourceKey, Loaded>>
 export type Quote = { text: string; source: string }
 export type Review = { date: string; label: string }
 export type Gauge = { label: string; value: string; target: string; distance: string; progress?: number }
-export type Check = StatusResult & { label: string }
+export type { Check }
 
 export interface Evaluation {
   status: MonitorStatus
@@ -65,20 +67,12 @@ export interface MonitorRecord {
 // ---------------------------------------------------------------- helpers
 
 type Obj = Record<string, unknown>
-const obj = (v: unknown): Obj | null => (v && typeof v === 'object' && !Array.isArray(v) ? v as Obj : null)
-const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : [])
-const str = (v: unknown): string | null => (typeof v === 'string' ? v : null)
-const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFinite(v) ? v : null)
 const pct = (v: number | null, digits = 0): string => (v == null ? '—' : `${(v * 100).toFixed(digits)}%`)
 const signedPct = (v: number | null, digits = 1): string => (v == null ? '—' : `${v > 0 ? '+' : ''}${(v * 100).toFixed(digits)}%`)
 
 const TIER_LABEL: Record<string, string> = {
   offense: '进攻', 'lean-offense': '偏进攻', neutral: '中性', 'lean-defense': '偏防守', defense: '防守',
 }
-/** 月度读数（只有年月）按「数据截至上月末」当作观测日 */
-const observedForMonth = (ym: string | null): string | null => (ym && /^\d{4}-\d{2}$/.test(ym) ? monthEnd(monthAfter(ym, -1)) : null)
-const lastMonthOf = (rows: unknown[], key = 'month'): string | null =>
-  rows.map(r => str(obj(r)?.[key])).filter((m): m is string => !!m).sort().at(-1) ?? null
 
 function failed(loaded: LoadedMap, keys: SourceKey[]): Evaluation | null {
   const bad = keys.filter(k => loaded[k]?.error)
@@ -196,10 +190,7 @@ const vt3: MonitorRecord = {
     const d = obj(loaded.vt3?.data)
     const c = obj(d?.current)
     const rows = arr(d?.rows)
-    const checks: Check[] = [
-      { label: '当月读数', ...readingStatus({ observed: str(c?.date), threshold: FRESHNESS.dailyQuote, now, market: 'us' }) },
-      { label: '月末冻结', ...frozenStatus({ lastFrozen: lastMonthOf(rows), since: str(d?.since) ?? '2026-11', now }) },
-    ]
+    const checks = shadowChecks('vt3', d, now)
     const k = num(c?.k)
     return combine(checks, {
       accumulated: `已冻结 ${monthsCount(rows.length)}`,
@@ -231,10 +222,7 @@ const defensive: MonitorRecord = {
     const c = obj(d?.current)
     const rows = arr(d?.rows)
     const period = arr(c?.period)
-    const checks: Check[] = [
-      { label: '当月预估', ...readingStatus({ observed: str(period[1]), threshold: FRESHNESS.dailyQuote, now, market: 'us', notBefore: '2026-12-07' }) },
-      { label: '月度冻结', ...frozenStatus({ lastFrozen: lastMonthOf(rows), since: str(d?.since) ?? '2026-12', until: str(d?.until) ?? '2027-11', now, graceDays: 93 }) },
-    ]
+    const checks = shadowChecks('defensive', d, now)
     const etf = obj(c?.etf)
     const latest = c
       ? `${str(c.month)}（截至 ${str(period[1]) ?? '—'}，月中预估）：防守三行业倾斜 ${signedPct(num(c.S1))}，低波倾斜 ${signedPct(num(c.S2))}，标普 500 ${signedPct(num(etf?.SPY))}`
@@ -276,11 +264,7 @@ const sector: MonitorRecord = {
     const c = obj(d?.current)
     const up = obj(d?.upcoming)
     const rows = arr(d?.rows)
-    const period = arr(c?.period)
-    const checks: Check[] = [
-      { label: '当月预估', ...readingStatus({ observed: str(period[1]), threshold: FRESHNESS.dailyQuote, now, market: 'us', notBefore: '2026-12-07' }) },
-      { label: '月度冻结', ...frozenStatus({ lastFrozen: lastMonthOf(rows), since: str(d?.since) ?? '2026-12', until: str(d?.until) ?? '2027-11', now }) },
-    ]
+    const checks = shadowChecks('sector', d, now)
     const picks = obj(c?.picks) ?? obj(up?.picks)
     const month = str(c?.month) ?? str(up?.month)
     const latest = month
@@ -314,10 +298,7 @@ const style: MonitorRecord = {
     const names = obj(d?.legNames) ?? {}
     const rows = arr(d?.rows)
     const radarMonth = str(radar?.month)
-    const checks: Check[] = [
-      { label: '风格读数', ...readingStatus({ observed: observedForMonth(radarMonth), threshold: FRESHNESS.monthly, now }) },
-      { label: '月度冻结', ...frozenStatus({ lastFrozen: lastMonthOf(rows), since: str(d?.since) ?? '2026-12', until: str(d?.until) ?? '2027-11', now }) },
-    ]
+    const checks = shadowChecks('style', d, now)
     const top = (g: string): string => arr(obj(radar?.[g])?.r1).map(l => str(names[String(l)]) ?? String(l)).join('、') || '—'
     return combine(checks, {
       accumulated: `已冻结 ${monthsCount(rows.length)}（记录期 12 个月）`,
@@ -346,10 +327,7 @@ const late: MonitorRecord = {
     const c = obj(d?.current)
     const rows = arr(d?.rows)
     const month = str(c?.month)
-    const checks: Check[] = [
-      { label: '当月预估', ...readingStatus({ observed: observedForMonth(month), threshold: FRESHNESS.monthly, now }) },
-      { label: '月度冻结', ...frozenStatus({ lastFrozen: lastMonthOf(rows), since: str(d?.since) ?? '2026-11', now, graceDays: 93 }) },
-    ]
+    const checks = shadowChecks('late', d, now)
     const n = num(obj(c?.counts)?.n)
     const missing = arr(c?.missing).length
     return combine(checks, {
@@ -388,9 +366,7 @@ const etf: MonitorRecord = {
     const l = obj(d?.latest)
     const history = arr(d?.history)
     const asOf = str(l?.asOf)
-    const checks: Check[] = [
-      { label: '每日快照', ...readingStatus({ observed: asOf, threshold: FRESHNESS.dailyQuote, now, market: 'cn' }) },
-    ]
+    const checks = shadowChecks('etf', d, now)
     const timing = obj(l?.timing)
     const summary = obj(l?.summary)
     const incomplete = history.filter(h => obj(h)?.complete === false).length
@@ -528,7 +504,23 @@ const erp: MonitorRecord = {
 type ForwardRow = { month?: string; n_periods?: number; nw_t?: number | null; withdraw_trigger?: boolean }
 type ForwardCandidate = { id?: string; withdrawn?: boolean; rows?: ForwardRow[] }
 const FACTOR_NAMES: Record<string, string> = {
-  cn_sue: '盈余惊喜', cn_sur: '营收惊喜', turnover_vol_20d: '换手波动（20 日）',
+  cn_sue: '盈余惊喜', cn_sur: '营收惊喜', turnover_vol_20d: '换手波动（20 日）', cn_multi4: '四因子组合',
+  hk_vqs52: '港股四因子组合',
+}
+
+/** 因子前推记账文件（构建时打包）：最近记账月、撤下数与撤下进度 */
+function factorForward(doc: unknown, now: Date, emptyLatest: string): Omit<Evaluation, 'status' | 'checks'> & { checks: Check[] } {
+  const candidates = (obj(doc)?.candidates ?? {}) as Record<string, ForwardCandidate>
+  const allRows = Object.values(candidates).flatMap(c => c.rows ?? [])
+  const lastFrozen = lastMonthOf(allRows)
+  const withdrawn = Object.values(candidates).filter(c => c.withdrawn).length
+  const n = Object.keys(candidates).length
+  return {
+    checks: [{ label: '月度记账', ...frozenStatus({ lastFrozen, since: '2026-12', now }) }],
+    accumulated: lastFrozen ? `最近记账 ${lastFrozen}` : '尚无记账月份',
+    latest: lastFrozen ? `${n} 个候选，已撤下 ${withdrawn} 个` : `${emptyLatest}（${n} 个候选）`,
+    gauges: factorGauges(candidates),
+  }
 }
 
 /** 因子前推的撤下进度：已记期数 / 24，累计 t 对 −1 */
@@ -563,24 +555,13 @@ const factorCn: MonitorRecord = {
   ],
   rules: [
     { text: '「方向一致、证据不足」的放「研究中」并继续前推，2027-12 用锁箱 + 前推合计 48 期按同一门槛重判一次；「不通过」的撤下。不论结论，三个候选都从 2026-12 起按月前推记账，连续 24 个月 t < −1 撤下。', source: 'L-038 预注册「去向」' },
+    { text: '不论结论，都从 2026-12 起按月前推记账，连续 24 个月 t < −1 撤下。', source: 'L-043 预注册（K4 四因子组合）' },
   ],
   expected: { text: '功效：真实有效时「通过」概率仅 11%–17%（指锁箱确认，不是前推）。', source: 'L-038 登记' },
-  remark: '记账程序按「累计满 24 期且累计 t 值 < −1」执行；预注册原话是「连续 24 个月 t < −1」，两种读法在复核时需先确认。L-043 预注册同样写了按月前推，但当前记账文件只含 L-038 的三个候选。',
+  remark: '记账文件含 L-038 的三个候选与 L-043 的 K4，各按自己的预注册记账。「连续 24 个月 t < −1」已由 manager 裁定为「前推累计满 24 期且累计 t 值 < −1」（CLARIFY-1），程序按此执行。',
   evaluate(_loaded, now) {
-    const candidates = (forwardCn as { candidates?: Record<string, ForwardCandidate> }).candidates ?? {}
-    const allRows = Object.values(candidates).flatMap(c => c.rows ?? [])
-    const lastFrozen = lastMonthOf(allRows)
-    const checks: Check[] = [
-      { label: '月度记账', ...frozenStatus({ lastFrozen, since: '2026-12', now }) },
-    ]
-    const withdrawn = Object.values(candidates).filter(c => c.withdrawn).length
-    return combine(checks, {
-      accumulated: lastFrozen ? `最近记账 ${lastFrozen}` : '尚无记账月份',
-      latest: lastFrozen
-        ? `${Object.keys(candidates).length} 个候选，已撤下 ${withdrawn} 个`
-        : `尚无记账月份：锁箱 2026-11-30 结束，约 2026-12 月末起记第一期（${Object.keys(candidates).length} 个候选）`,
-      gauges: factorGauges(candidates),
-    })
+    const { checks, ...rest } = factorForward(forwardCn, now, '尚无记账月份：锁箱 2026-11-30 结束，约 2026-12 月末起记第一期')
+    return combine(checks, rest)
   },
 }
 
@@ -589,8 +570,8 @@ const factorHk: MonitorRecord = {
   name: '港股因子候选前推记账',
   ledger: 'L-045',
   market: '港股',
-  start: '2026-12 起，每月一行',
-  cadence: '记账文件尚未建立',
+  start: '2026-12 起，每月一行（锁箱 2026-11-30 结束后）',
+  cadence: '每月全量补行情后手动运行前推记账；已写月份冻结',
   sources: [],
   reviews: [{ date: '2027-12', label: '「方向一致、证据不足」时用锁箱加前推合计 48 期重判一次' }],
   rules: [
@@ -598,10 +579,10 @@ const factorHk: MonitorRecord = {
     { text: '方向一致、证据不足：放进「研究中」继续前推，2027-12 用锁箱加前推合计 48 期重判一次。', source: 'L-045 预注册' },
   ],
   expected: null,
-  remark: '前推程序目前只能为 A 股写记账文件，港股只有状态核对；2026-12 月末前需要补上写入，否则会显示滞后。',
+  remark: '港股没有增量行情，每月全量重下日线后手动运行前推记账（forward run --market hk）；撤下口径同 A 股（CLARIFY-1）。港股数据只含当前上市股，等级 B。',
   evaluate(_loaded, now) {
-    const checks: Check[] = [{ label: '月度记账', ...frozenStatus({ lastFrozen: null, since: '2026-12', now }) }]
-    return combine(checks, { accumulated: '尚无记账月份', latest: '记账文件尚未建立', gauges: [] })
+    const { checks, ...rest } = factorForward(forwardHk, now, '尚无记账月份：港股锁箱 2026-11-30 结束，约 2026-12 月末起记第一期')
+    return combine(checks, rest)
   },
 }
 

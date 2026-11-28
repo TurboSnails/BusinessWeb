@@ -2,10 +2,13 @@
 // 输出：data-raw/etf-timing-shadow/<YYYY-MM-DD>.json（以最近交易日命名，节假日重跑覆盖同一文件），并刷新 public/data/etf-timing.json（实验页与择时观察邮件读取）。
 // 数据：腾讯前复权日线为主；腾讯拦截（GitHub 机器常见）时回落东财前复权日线（fqt=1），每只记录 src。
 // 单只两个源都失败记入 missing，不中断。新浪日线不复权（分红日跳空会造成假死叉），不作备用。历史统计，不构成投资建议。
+// 日期对齐：asOf = 三只基准最后日期中最早的一个；每只 ETF 截到 asOf，最后一根不是 asOf 的算缺失（不把别的日子的状态记成这一天）。
+// 完整性：已完整的快照冻结不改；最终快照不完整时退出码 3（工作流照常提交，最后一步失败，数据巡检告警）。
 import fs from 'node:fs'
 import { ratioTiming, timingGold } from './strategies.mjs'
 import { publish } from './publish.mjs'
-import { eastmoneyUrl, parseEastmoney } from './sources.mjs'
+import { EM_KLINE_HOSTS, alignBars, commonAsOf, eastmoneyUrl, isComplete, parseEastmoney, shouldOverwrite, snapshotExitCode } from './sources.mjs'
+import { isTradingDay } from '../../lib/trading-calendar.mjs'
 
 const here = new URL('.', import.meta.url).pathname
 const universe = JSON.parse(fs.readFileSync(here + 'universe.json', 'utf8'))
@@ -47,25 +50,36 @@ async function tencentBars(code) {
   return clean([...out.values()])
 }
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
+// 东财：主域名不可达（GitHub 运行器上常见 fetch failed）时依次换同源备用域名
 async function eastmoneyBars(code) {
-  const b = clean(parseEastmoney(await getJson(eastmoneyUrl(code, bjToday), { 'user-agent': UA, referer: 'https://quote.eastmoney.com/' }), code))
-  await sleep(300)
-  return b
+  const errors = []
+  for (const host of EM_KLINE_HOSTS) {
+    if (overBudget()) break
+    try {
+      const b = clean(parseEastmoney(await getJson(eastmoneyUrl(code, bjToday, host), { 'user-agent': UA, referer: 'https://quote.eastmoney.com/' }, 0), code))
+      await sleep(300)
+      return b
+    } catch (e) { errors.push(`${new URL(host).host} ${String(e.message).slice(0, 40)}`) }
+  }
+  throw new Error(errors.join(' | ') || 'time budget exceeded')
 }
 // 腾讯连续失败 5 次后认为整轮被拦，后面的直接先走东财，省掉每只的退避等待
 let tencentStreak = 0
-async function bars(code) {
+// want：要求的数据日期（asOf）；给出时截到这一天，最后一根不是这一天的换下一个源，都不行算失败
+async function bars(code, want = null) {
   const sources = tencentStreak >= 5 ? [['em', eastmoneyBars], ['tencent', tencentBars]] : [['tencent', tencentBars], ['em', eastmoneyBars]]
   const errors = []
   for (const [src, get] of sources) {
     if (overBudget()) break
+    let raw = null
     try {
-      const b = await get(code)
-      if (b.length < 150) throw new Error('too few ' + b.length)
+      raw = await get(code)
+      const b = alignBars(raw, want)
       if (src === 'tencent') tencentStreak = 0
       return { bars: b, src }
     } catch (e) {
-      if (src === 'tencent') tencentStreak++
+      // 取到了数据、只是没更新到 want：不算被拦截
+      if (src === 'tencent') tencentStreak = raw ? 0 : tencentStreak + 1
       errors.push(`${src}: ${String(e.message).slice(0, 60)}`)
     }
   }
@@ -84,10 +98,24 @@ async function benchBars(code) {
   } catch { /* 用腾讯那份 */ }
   return first
 }
-const bench = [await benchBars('510300'), await benchBars('510880'), await benchBars('159915')]
-const [hs300, div, cybEtf] = bench.map((x) => x.bars)
+// 基准取不到整轮无法计算：歇一分钟重试，最多 3 次（2026-11-23 一次失败直接退出，当天没有快照）
+async function benchWithRetry(code) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await benchBars(code) } catch (e) {
+      if (attempt >= 3 || overBudget()) throw new Error(`基准 ${code} 取不到：${e.message}`)
+      console.log(`基准 ${code} 第 ${attempt} 次失败，60 秒后重试：${String(e.message).slice(0, 120)}`)
+      await sleep(60000)
+    }
+  }
+}
+const bench = [await benchWithRetry('510300'), await benchWithRetry('510880'), await benchWithRetry('159915')]
+// 三只基准任何一只缺最新一天，整份记前一天：基准与单只 ETF 都截到同一天
+const asOf = commonAsOf(bench.map((x) => x.bars))
+const [hs300, div, cybEtf] = bench.map((x) => alignBars(x.bars, asOf))
 const tHs = ratioTiming(hs300, div), tCyb = ratioTiming(cybEtf, div)
-const asOf = div.at(-1).date
+if (!beforeClose && isTradingDay('cn', bjToday) && asOf < bjToday) {
+  console.log(`::warning::基准日线只到 ${asOf}，今天（${bjToday}）的快照要等数据源更新后由下一次排程补跑`)
+}
 const items = []
 let missing = []
 const pick = (r) => ({ holding: r.pos.at(-1) === 1, pending: r.pending ?? null, lastSignal: r.lastSignal ?? null })
@@ -96,15 +124,20 @@ async function collect(list) {
   for (const { code, name } of list) {
     if (overBudget()) { failed.push({ code, name, error: 'time budget exceeded' }); continue }
     try {
-      const { bars: b, src } = await bars(code)
+      const { bars: b, src } = await bars(code, asOf)
       items.push({ code, name, close: b.at(-1).close, date: b.at(-1).date, src, hs: pick(timingGold(b, tHs)), cyb: pick(timingGold(b, tCyb)) })
     } catch (e) { failed.push({ code, name, error: e.message.slice(0, 160) }) }
   }
   return failed
 }
 let failed = await collect(universe.items)
-// 第二轮：歇一分钟再补抓失败的（拦截通常是短时限流）
-if (failed.length && !overBudget()) { await sleep(60000); failed = await collect(failed) }
+// 第二、三轮：歇一分钟、再歇三分钟补抓失败的（拦截通常是短时限流）
+for (const wait of [60000, 180000]) {
+  if (!failed.length || overBudget()) break
+  console.log(`${failed.length} 只未取到，${wait / 1000} 秒后补抓`)
+  await sleep(wait)
+  failed = await collect(failed)
+}
 missing = failed.map(({ code, error }) => ({ code, error }))
 items.sort((a, b) => universe.items.findIndex((u) => u.code === a.code) - universe.items.findIndex((u) => u.code === b.code))
 const snap = {
@@ -118,9 +151,15 @@ const snap = {
 }
 fs.mkdirSync('data-raw/etf-timing-shadow', { recursive: true })
 const file = `data-raw/etf-timing-shadow/${asOf}.json`
-// 同一数据日期重跑（兜底排程、节假日）时，不用更不完整的结果覆盖已有快照
-const prevN = fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')).summary?.n ?? 0) : -1
-if (items.length >= prevN) fs.writeFileSync(file, JSON.stringify(snap, null, 1))
-else console.log(`保留已有快照：已有 ${prevN} 只，本次只取到 ${items.length} 只`)
+// 同一数据日期重跑（兜底排程、节假日）时：已完整的快照冻结不改；不完整的不用更不完整的结果覆盖
+const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null
+let final = snap
+if (shouldOverwrite(prev, snap)) fs.writeFileSync(file, JSON.stringify(snap, null, 1))
+else {
+  final = prev
+  console.log(isComplete(prev) ? `已有完整快照 ${asOf}，不改` : `保留已有快照：已有 ${prev.summary?.n} 只，本次只取到 ${items.length} 只`)
+}
 console.log(JSON.stringify({ asOf, timing: snap.timing, summary: snap.summary }))
 console.log(publish())
+process.exitCode = snapshotExitCode(final)
+if (process.exitCode) console.log(`::error::${asOf} 快照不完整：${final.missing.length} 只 ETF 行情没取到（已保存；下一次排程会补跑）`)

@@ -41,7 +41,7 @@ jobs:
         run: node scripts/vol-target-shadow.mjs
       - name: Update late-cycle warning shadow readings (frozen months are never rewritten)
         run: node scripts/late-cycle-shadow.mjs
-      # 抓取或计算失败只发 warning；退出码 2 表示已冻结的行被改写，此时任务失败
+      # 影子步骤：退出码 2 = 已冻结的行被改写，立即失败、不提交；其他失败（抓取 / 计算）先记下，照常提交其余数据，最后一步再让任务失败（数据巡检据此告警）
       - name: Update defensive-tilt ETF shadow run (frozen months are never rewritten)
         shell: bash
         run: |
@@ -49,8 +49,11 @@ jobs:
           node scripts/defensive-tilt-shadow.mjs
           code=$?
           if [ "$code" -eq 2 ]; then exit 1; fi
-          if [ "$code" -ne 0 ]; then echo "::warning::Defensive-tilt shadow refresh failed"; fi
-      # 板块轮动影子运行（L-037）：同样只在冻结行被改写时失败
+          if [ "$code" -ne 0 ]; then
+            echo "::error::Defensive-tilt shadow refresh failed (exit $code); other data is still committed, the job fails at the end"
+            echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }defensive-tilt" >> "$GITHUB_ENV"
+          fi
+      # 板块轮动影子运行（L-037）：同上
       - name: Update sector-rotation ETF shadow run (frozen months are never rewritten)
         shell: bash
         run: |
@@ -58,8 +61,11 @@ jobs:
           node scripts/sector-rotation-shadow.mjs
           code=$?
           if [ "$code" -eq 2 ]; then exit 1; fi
-          if [ "$code" -ne 0 ]; then echo "::warning::Sector-rotation shadow refresh failed"; fi
-      # 风格轮动影子运行与风格雷达读数（L-042）：同样只在冻结行被改写时失败
+          if [ "$code" -ne 0 ]; then
+            echo "::error::Sector-rotation shadow refresh failed (exit $code); other data is still committed, the job fails at the end"
+            echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }sector-rotation" >> "$GITHUB_ENV"
+          fi
+      # 风格轮动影子运行与风格雷达读数（L-042）：同上
       - name: Update style-rotation ETF shadow run (frozen months are never rewritten)
         shell: bash
         run: |
@@ -67,7 +73,10 @@ jobs:
           node scripts/style-rotation-shadow.mjs
           code=$?
           if [ "$code" -eq 2 ]; then exit 1; fi
-          if [ "$code" -ne 0 ]; then echo "::warning::Style-rotation shadow refresh failed"; fi
+          if [ "$code" -ne 0 ]; then
+            echo "::error::Style-rotation shadow refresh failed (exit $code); other data is still committed, the job fails at the end"
+            echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }style-rotation" >> "$GITHUB_ENV"
+          fi
       - name: Commit if changed
         id: commit
         shell: bash
@@ -92,3 +101,9 @@ jobs:
       # 月初检查上月底定档是否生成；上面各脚本失败只打警告，这一步失败会让任务标红并发通知
       - name: Check month-end tier freshness
         run: node scripts/check-strategy-freshness.mjs
+      # 影子步骤失败放到最后才让任务失败：其余数据已提交、Pages 已触发；任务标红后 data-freshness 巡检按工作流结论告警
+      - name: Fail if a shadow refresh failed
+        if: env.SHADOW_FAILED != ''
+        run: |
+          echo "::error::Shadow refresh failed: $SHADOW_FAILED"
+          exit 1

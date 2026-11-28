@@ -1,19 +1,24 @@
-"""A 股 2026Q4 锁箱候选的前推记账（L-038）与批内 Holm 三档判定。
+"""2026Q4 锁箱候选的前推记账（A 股 L-038 + L-043，港股 L-045）与批内 Holm 三档判定。
 
 CLI::
 
-    uv run python -m factorlab.forward run --market cn [--dry-run] [--out PATH] [--prereg H]
+    uv run python -m factorlab.forward run --market {cn,hk} [--dry-run] [--out PATH] [--prereg H]
     uv run python -m factorlab.forward status --market {cn,hk} [--out PATH]
     uv run python -m factorlab.forward holm --market cn --batch BATCH
            [--mean K1=.. --mean K2=..]   # 可选覆盖；默认读 confirm 登记簿
            [--p K1=..]                  # 可选覆盖单边 p；默认 stats.p_tmu
 
 设计：
-- 候选身份（源码/参数/配置哈希 + 判定口径）冻结在 CANDIDATES，与 PREREG.md 一致；
-  运行时用 candidate_spec 核对，不一致拒绝。
+- 候选身份（源码/参数/配置哈希 + 判定口径 + 预注册提交）冻结在本文件，与各预注册逐位一致：
+  A 股 K1–K3 = CANDIDATES（PREREG.md，提交 001087bd），K4 = CN_K4（PREREG-L043.md，提交 24ce2039）；
+  港股 H1 = HK_CANDIDATES（PREREG-L045-hk.md，提交 6dc801f9）。
+  运行时用 candidate_spec 核对本市场全部前推候选，任何一个不一致整次拒绝。
+- 每个候选按自己的预注册提交调用 evaluate_factor(mode='forward')（--prereg 只给测试覆盖用）。
+- A 股记到 forward.json，港股记到 forward-hk.json；两份文件的 market 字段不同，写错文件拒绝。
 - 统计复用 evaluate_factor(..., mode='forward')；只记账前推区（锁箱 end 之后）已完成月份。
 - forward.json 已写入的月份冻结：再次运行若旧行被改写则失败（frozen_violations）。
-- 撤下：累计期数 ≥ 24 且累计 NW t < −1。
+- 撤下：累计期数 ≥ 24 且累计 NW t < −1（三份预注册「连续 24 个月 t < −1」的唯一解释见
+  docs/research/factorlab-confirm-2026Q4/CLARIFY-1.md，manager 2026-11-28 裁定）。
 """
 
 from __future__ import annotations
@@ -32,8 +37,10 @@ from .guard import Lockbox, TrialLedger, confirm_passes, holm
 
 REPO = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = REPO / "docs/research/factorlab-confirm-2026Q4/forward.json"
-HK_STATUS_OUT = DEFAULT_OUT.with_name("forward-hk.json")
-PREREG_COMMIT = "001087bd"
+HK_STATUS_OUT = DEFAULT_OUT.with_name("forward-hk.json")   # 港股前推记账文件（L-045）
+PREREG_COMMIT = "001087bd"   # L-038（K1–K3）
+PREREG_L043 = "24ce2039"     # L-043（K4 cn_multi4）
+PREREG_L045 = "6dc801f9"     # L-045（H1 hk_vqs52）
 PREREG_BATCH = "2026Q4-cn"
 WITHDRAW_MIN_PERIODS = 24
 WITHDRAW_T = -1.0
@@ -43,6 +50,7 @@ CANDIDATES: list[dict] = [
     {
         "id": "K1",
         "factor": "cn_sue",
+        "prereg": PREREG_COMMIT,
         "metric": "tmu_cap",
         "source_hash": "5e60044b630a",
         "params_hash": "2f0d6888b739",
@@ -53,6 +61,7 @@ CANDIDATES: list[dict] = [
     {
         "id": "K2",
         "factor": "cn_sur",
+        "prereg": PREREG_COMMIT,
         "metric": "tmu_cap",
         "source_hash": "e4013d23f458",
         "params_hash": "8f32cce74a31",
@@ -63,6 +72,7 @@ CANDIDATES: list[dict] = [
     {
         "id": "K3",
         "factor": "turnover_vol_20d",
+        "prereg": PREREG_COMMIT,
         "metric": "tmu_ew",
         "source_hash": "864ea3375908",
         "params_hash": "ba71e90221ca",
@@ -72,25 +82,58 @@ CANDIDATES: list[dict] = [
     },
 ]
 
-# 状态核对覆盖共同批次的补充预注册。L-038 的前推及 Holm 调用仍沿用 CANDIDATES。
-CN_STATUS_EXTRA = {
+# L-043 补充预注册（PREREG-L043.md，并入 2026Q4 批次）。前推与 K1–K3 同记 forward.json；
+# L-038 的 Holm 调用仍只用 CANDIDATES（批内 3 个），K4 的 4 个族在确认时另算，不在这里。
+CN_K4 = {
     "id": "K4",
     "factor": "cn_multi4",
+    "prereg": PREREG_L043,
     "metric": "tmu_ew",
     "source_hash": "005c85c7cbcc",
     "params_hash": "8181f7de3f67",
     "config_hash": "efc06e526d76",
+    "half_m_star": 0.00305,   # +0.305%/月
+    "m_star": 0.00611,
 }
-HK_STATUS_CANDIDATES = [
+CN_STATUS_EXTRA = CN_K4          # 兼容旧名
+CN_FORWARD_EXTRA = [CN_K4]       # A 股前推在 CANDIDATES 之外追加的候选
+
+# L-045 港股（PREREG-L045-hk.md）
+HK_CANDIDATES = [
     {
         "id": "H1",
         "factor": "hk_vqs52",
+        "prereg": PREREG_L045,
         "metric": "tmu_ew",
         "source_hash": "7663e476652b",
         "params_hash": "7a42a11f2fa5",
         "config_hash": "14a984b84f02",
+        "half_m_star": 0.00268,   # +0.268%/月
+        "m_star": 0.00536,
     },
 ]
+HK_STATUS_CANDIDATES = HK_CANDIDATES   # 兼容旧名
+MARKET_PREREG = {"cn": PREREG_COMMIT, "hk": PREREG_L045}
+
+
+def forward_candidates(market: str) -> list[dict]:
+    """本市场全部前推候选（调用时读模块变量，便于测试替换）。"""
+    if market == "cn":
+        return [*CANDIDATES, *CN_FORWARD_EXTRA]
+    if market == "hk":
+        return list(HK_STATUS_CANDIDATES)
+    raise SystemExit(f"市场 {market!r} 没有冻结的前推候选（只有 cn、hk）")
+
+
+def default_out(market: str) -> Path:
+    if market == "cn":
+        return DEFAULT_OUT
+    if market == "hk":
+        return HK_STATUS_OUT
+    raise SystemExit(f"市场 {market!r} 没有前推记账文件（只有 cn、hk）")
+
+RULE_TEXT = (f"前推区（锁箱 end 之后）按月冻结；累计 ≥{WITHDRAW_MIN_PERIODS} 期且 NW t < {WITHDRAW_T} 撤下"
+             "（口径见 CLARIFY-1.md）")
 
 TIER_PASS = "通过"
 TIER_WEAK = "方向一致、证据不足"
@@ -101,7 +144,7 @@ TIER_FAIL = "不通过"
 def verify_frozen(market: str = "cn", candidates: list[dict] | None = None) -> list[str]:
     """当前代码的 candidate_spec 与冻结哈希不一致时返回错误信息列表（空 = 全部 OK）。"""
     errs = []
-    for c in candidates or CANDIDATES:
+    for c in (candidates if candidates is not None else forward_candidates(market)):
         got = candidate_spec(market, c["factor"])
         for k in ("source_hash", "params_hash", "config_hash"):
             if got.get(k) != c[k]:
@@ -268,14 +311,15 @@ def holm_from_ledger(market: str, batch_id: str, means: dict[str, float] | None 
 
 
 # ---------------------------------------------------------------- forward.json
-def empty_doc(market: str, reason: str, prereg: str = PREREG_COMMIT) -> dict:
+def empty_doc(market: str, reason: str, prereg: str | None = None) -> dict:
     lb = Lockbox()
     iv = lb.interval(market)
     end = None if iv is None else str(iv[1].date())
     cands = {}
-    for c in CANDIDATES:
+    for c in forward_candidates(market):
         cands[c["factor"]] = {
             "id": c["id"],
+            "prereg": prereg or c["prereg"],
             "metric": c["metric"],
             "source_hash": c["source_hash"],
             "params_hash": c["params_hash"],
@@ -286,10 +330,10 @@ def empty_doc(market: str, reason: str, prereg: str = PREREG_COMMIT) -> dict:
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "market": market,
-        "prereg": prereg,
+        "prereg": prereg or MARKET_PREREG[market],
         "lockbox_end": end,
         "note": reason,
-        "rule": f"前推区（锁箱 end 之后）按月冻结；累计 ≥{WITHDRAW_MIN_PERIODS} 期且 NW t < {WITHDRAW_T} 撤下",
+        "rule": RULE_TEXT,
         "candidates": cands,
     }
 
@@ -301,6 +345,8 @@ def load_forward(path: Path) -> dict | None:
 
 
 def save_forward(doc: dict, path: Path, previous: dict | None = None) -> None:
+    if previous is not None and previous.get("market") not in (None, doc.get("market")):
+        raise SystemExit(f"{path} 是市场 {previous.get('market')!r} 的记账文件，拒绝写入市场 {doc.get('market')!r} 的记录")
     bad = frozen_violations(previous, doc)
     if bad:
         raise SystemExit("forward.json 冻结行被改写/删除，拒绝写入：\n  - " + "\n  - ".join(bad))
@@ -317,34 +363,40 @@ def series_for_metric(res, metric: str) -> pd.Series:
     return s[metric].dropna()
 
 
-def run_forward(market: str = "cn", *, prereg: str = PREREG_COMMIT, out: Path | None = None,
+def run_forward(market: str = "cn", *, prereg: str | None = None, out: Path | None = None,
                 dry_run: bool = False, panel=None, securities=None, repo=None,
                 run_backtest: bool = False) -> dict:
-    """核对哈希 →（可选）evaluate_factor forward → 追加冻结行 → 写 forward.json。
+    """核对哈希 →（可选）evaluate_factor forward → 追加冻结行 → 写本市场记账文件。
 
+    market：cn（K1–K4 → forward.json）或 hk（H1 → forward-hk.json）。
+    prereg：默认 None = 每个候选用自己冻结的预注册提交；给出时覆盖全部候选（只给测试用）。
     panel/securities/repo 仅测试注入；生产路径走数据层，锁箱区间由 guard 截掉。
     """
-    out = Path(out) if out else DEFAULT_OUT
-    errs = verify_frozen(market)
+    candidates = forward_candidates(market)
+    out = Path(out) if out else default_out(market)
+    errs = verify_frozen(market, candidates)
     if errs:
         raise SystemExit("候选哈希与 PREREG 冻结值不一致：\n  - " + "\n  - ".join(errs))
 
     previous = load_forward(out)
+    if previous is not None and previous.get("market") not in (None, market):
+        raise SystemExit(f"{out} 是市场 {previous.get('market')!r} 的记账文件，不能记 {market!r}")
     lb = Lockbox()
     iv = lb.interval(market)
     lockbox_end = None if iv is None else iv[1]
 
     reasons = []
     cand_out = {}
-    for c in CANDIDATES:
+    for c in candidates:
         name, metric = c["factor"], c["metric"]
+        c_prereg = prereg or c["prereg"]
         prev_rows = []
         if previous and name in (previous.get("candidates") or {}):
             prev_rows = list(previous["candidates"][name].get("rows") or [])
         rows = list(prev_rows)
         err = None
         try:
-            kw = dict(mode="forward", prereg=prereg, run_backtest=run_backtest, repo=repo)
+            kw = dict(mode="forward", prereg=c_prereg, run_backtest=run_backtest, repo=repo)
             if panel is not None:
                 kw.update(panel=panel, securities=securities)
             res = evaluate_factor(market, name, **kw)
@@ -370,6 +422,7 @@ def run_forward(market: str = "cn", *, prereg: str = PREREG_COMMIT, out: Path | 
         withdrawn = bool(rows and rows[-1].get("withdraw_trigger"))
         cand_out[name] = {
             "id": c["id"],
+            "prereg": c_prereg,
             "metric": metric,
             "source_hash": c["source_hash"],
             "params_hash": c["params_hash"],
@@ -378,6 +431,10 @@ def run_forward(market: str = "cn", *, prereg: str = PREREG_COMMIT, out: Path | 
             "rows": rows,
             **({"last_error": err} if err else {}),
         }
+
+    # 旧文件里有、但本次候选表里没有的候选：原样保留（只增不删，删了也会被冻结检查拦下）
+    for name, pc in ((previous or {}).get("candidates") or {}).items():
+        cand_out.setdefault(name, pc)
 
     if not any(v["rows"] for v in cand_out.values()):
         note = ("还没有前推月份可记账。"
@@ -392,15 +449,19 @@ def run_forward(market: str = "cn", *, prereg: str = PREREG_COMMIT, out: Path | 
     doc = {
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "market": market,
-        "prereg": prereg,
+        "prereg": prereg or MARKET_PREREG[market],
         "lockbox_end": None if lockbox_end is None else str(lockbox_end.date()),
         "note": note,
-        "rule": f"前推区（锁箱 end 之后）按月冻结；累计 ≥{WITHDRAW_MIN_PERIODS} 期且 NW t < {WITHDRAW_T} 撤下",
+        "rule": RULE_TEXT,
         "candidates": cand_out,
     }
 
     if dry_run:
+        # 冻结检查照做（只报告不退出），便于事先发现会被拒绝的写入
+        bad = frozen_violations(previous, doc)
         print(json.dumps(doc, ensure_ascii=False, indent=2))
+        if bad:
+            print("[dry-run] 若写入将被拒绝（冻结行被改写/删除）：\n  - " + "\n  - ".join(bad))
         print("[dry-run] 未写入", out)
         return doc
 
@@ -413,14 +474,11 @@ def run_forward(market: str = "cn", *, prereg: str = PREREG_COMMIT, out: Path | 
 
 
 def status_forward(market: str = "cn", out: Path | None = None) -> int:
-    if market == "cn":
-        default_out, candidates = DEFAULT_OUT, [*CANDIDATES, CN_STATUS_EXTRA]
-    elif market == "hk":
-        default_out, candidates = HK_STATUS_OUT, HK_STATUS_CANDIDATES
-    else:
+    if market not in ("cn", "hk"):
         print(f"市场 {market} 暂无前推状态配置", file=sys.stderr)
         return 1
-    out = Path(out) if out else default_out
+    candidates = forward_candidates(market)
+    out = Path(out) if out else default_out(market)
     errs = verify_frozen(market, candidates)
     print(f"市场 {market} 锁箱 {Lockbox().interval(market)}")
     print(f"输出 {out} {'存在' if out.exists() else '不存在'}")
@@ -447,7 +505,7 @@ def status_forward(market: str = "cn", out: Path | None = None) -> int:
         rows = c.get("rows") or []
         last = rows[-1] if rows else None
         print(f"  {candidate['id']} {name} metric={candidate['metric']} rows={len(rows)} "
-              f"withdrawn={c.get('withdrawn', False)} "
+              f"prereg={candidate['prereg']} withdrawn={c.get('withdrawn', False)} "
               + (f"last={last['month']} n={last['n_periods']} mean={last['cum_mean']:.6f} "
                  f"t={last['nw_t']}" if last else "（无行）"))
     return 1 if errs else 0
@@ -466,16 +524,17 @@ def _parse_kv(items: list[str] | None) -> dict[str, float]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m factorlab.forward",
-                                 description="L-038 前推记账与 Holm 三档判定")
+                                 description="L-038 / L-043 / L-045 前推记账与 Holm 三档判定")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("run", help="评估前推区已完成月份并追加冻结行")
-    r.add_argument("--market", default="cn")
-    r.add_argument("--prereg", default=PREREG_COMMIT, help="预注册提交哈希（默认 001087bd）")
+    r.add_argument("--market", default="cn", choices=["cn", "hk"])
+    r.add_argument("--prereg", default=None,
+                   help="覆盖全部候选的预注册提交（默认各用冻结值：K1–K3 001087bd、K4 24ce2039、H1 6dc801f9）")
     r.add_argument("--out", type=Path, default=None)
     r.add_argument("--dry-run", action="store_true")
 
-    s = sub.add_parser("status", help="核对冻结哈希并显示 forward.json 摘要")
+    s = sub.add_parser("status", help="核对冻结哈希并显示记账文件摘要")
     s.add_argument("--market", default="cn")
     s.add_argument("--out", type=Path, default=None)
 

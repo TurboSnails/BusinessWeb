@@ -162,6 +162,7 @@ def test_run_forward_appends_and_freezes(tmp_path, tmp_ledger, lockbox_file, rep
         **{k: spec[k] for k in ("source_hash", "params_hash", "config_hash")},
         "half_m_star": 0.001, "m_star": 0.002,
     }])
+    monkeypatch.setattr(forward, "CN_FORWARD_EXTRA", [])   # 合成面板上不跑真实 K4
     out = tmp_path / "forward.json"
     doc1 = run_forward("cn", prereg=h[0], out=out, panel=panel, securities=sec, repo=d)
     assert out.exists()
@@ -200,6 +201,7 @@ def test_run_forward_empty_when_no_forward_months(tmp_path, tmp_ledger, lockbox_
         **{k: spec[k] for k in ("source_hash", "params_hash", "config_hash")},
         "half_m_star": 0.001, "m_star": 0.002,
     }])
+    monkeypatch.setattr(forward, "CN_FORWARD_EXTRA", [])
     out = tmp_path / "fwd-empty.json"
     doc = run_forward("cn", prereg=h[0], out=out, panel=panel, securities=sec, repo=d)
     assert doc["candidates"]["size"]["rows"] == []
@@ -251,3 +253,212 @@ def test_market_status_reports_frozen_candidates_without_record(tmp_path, monkey
     out = capsys.readouterr().out
     assert "K1 cn_sue" in out and "K4 cn_multi4" in out
     assert "hk_vqs52" not in out
+
+
+# ---------------------------------------------------------------- L-043（K4）与 L-045（H1）前推写入
+PREREG_DIR = forward.REPO / "docs/research/factorlab-confirm-2026Q4"
+
+
+def _table_row(text: str, cid: str) -> list[str]:
+    for line in text.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells and cells[0] == cid:
+            return cells
+    raise AssertionError(f"预注册里找不到候选 {cid} 的表格行")
+
+
+@pytest.mark.parametrize("cid,doc", [
+    ("K1", "PREREG.md"), ("K2", "PREREG.md"), ("K3", "PREREG.md"),
+    ("K4", "PREREG-L043.md"), ("H1", "PREREG-L045-hk.md"),
+])
+def test_frozen_candidates_match_prereg_text(cid, doc):
+    """程序里的冻结哈希、因子名、判定口径与预注册表格逐位一致。"""
+    allc = {c["id"]: c for c in forward.forward_candidates("cn") + forward.forward_candidates("hk")}
+    c = allc[cid]
+    row = " | ".join(_table_row((PREREG_DIR / doc).read_text(encoding="utf-8"), cid))
+    for k in ("source_hash", "params_hash", "config_hash"):
+        assert c[k] in row, f"{cid} {k}={c[k]} 不在 {doc} 的表格行里"
+    assert c["factor"] in row and f"`{c['metric']}`" in row
+
+
+def test_frozen_thresholds_k4_h1_match_prereg():
+    k4 = (PREREG_DIR / "PREREG-L043.md").read_text(encoding="utf-8")
+    h1 = (PREREG_DIR / "PREREG-L045-hk.md").read_text(encoding="utf-8")
+    assert "**+0.611%/月**" in k4 and "**+0.305%/月**" in k4
+    assert forward.CN_K4["m_star"] == pytest.approx(0.00611) and forward.CN_K4["half_m_star"] == pytest.approx(0.00305)
+    assert "**+0.536%/月**" in h1 and "**+0.268%/月**" in h1
+    hk = forward.HK_CANDIDATES[0]
+    assert hk["m_star"] == pytest.approx(0.00536) and hk["half_m_star"] == pytest.approx(0.00268)
+
+
+def test_forward_candidate_sets_and_live_hashes():
+    cn = forward.forward_candidates("cn")
+    assert [c["id"] for c in cn] == ["K1", "K2", "K3", "K4"]
+    assert [c["prereg"] for c in cn] == ["001087bd"] * 3 + ["24ce2039"]
+    hk = forward.forward_candidates("hk")
+    assert [(c["id"], c["factor"], c["prereg"]) for c in hk] == [("H1", "hk_vqs52", "6dc801f9")]
+    # 当前代码与冻结值一致（只读源码，不读任何数据）
+    assert verify_frozen("cn") == []
+    assert verify_frozen("hk") == []
+    # Holm 仍按 L-038 批内 3 个
+    assert [c["id"] for c in CANDIDATES] == ["K1", "K2", "K3"]
+    with pytest.raises(SystemExit):
+        forward.forward_candidates("us")
+
+
+def test_prereg_commits_list_their_candidates():
+    """每个候选的预注册提交真实存在、且其预注册文件列出该因子（浅克隆里没有旧提交时跳过）。"""
+    import subprocess
+
+    from factorlab.guard import verify_prereg
+    for c in forward.forward_candidates("cn") + forward.forward_candidates("hk"):
+        r = subprocess.run(["git", "cat-file", "-e", f"{c['prereg']}^{{commit}}"], cwd=forward.REPO,
+                           capture_output=True)
+        if r.returncode != 0:
+            pytest.skip("浅克隆：预注册提交不在本地")
+        full, files = verify_prereg(c["prereg"], forward.REPO, [c["factor"]])
+        assert full.startswith(c["prereg"]) and files
+
+
+def test_k4_or_h1_hash_drift_refuses_run(monkeypatch, tmp_path):
+    monkeypatch.setattr(forward, "CN_FORWARD_EXTRA", [{**forward.CN_K4, "params_hash": "000000000000"}])
+    with pytest.raises(SystemExit, match="cn_multi4: params_hash"):
+        run_forward("cn", dry_run=True, out=tmp_path / "x.json")
+    monkeypatch.setattr(forward, "HK_STATUS_CANDIDATES", [{**forward.HK_CANDIDATES[0], "config_hash": "000000000000"}])
+    with pytest.raises(SystemExit, match="hk_vqs52: config_hash"):
+        run_forward("hk", dry_run=True, out=tmp_path / "y.json")
+
+
+class _FakeRes:
+    def __init__(self, idx, metric):
+        self.series = pd.DataFrame({metric: np.linspace(0.001, 0.004, len(idx))}, index=idx)
+
+
+def _fake_evaluate(calls, end="2026-11-30"):
+    """模拟 evaluate_factor：只返回锁箱 end 之后的合成月度序列，不读任何真实数据。"""
+    def fake(market, name, **kw):
+        calls.append((market, name, kw.get("mode"), kw.get("prereg")))
+        idx = pd.DatetimeIndex(["2026-12-31", "2027-01-29", "2027-02-26"])
+        assert (idx > pd.Timestamp(end)).all()
+        metric = {c["factor"]: c["metric"] for c in forward.forward_candidates(market)}[name]
+        return _FakeRes(idx, metric)
+    return fake
+
+
+def test_cli_run_dry_run_cn_records_k4_with_its_own_prereg(monkeypatch, tmp_path, capsys):
+    calls = []
+    monkeypatch.setattr(forward, "evaluate_factor", _fake_evaluate(calls))
+    out = tmp_path / "forward.json"
+    assert forward.main(["run", "--market", "cn", "--dry-run", "--out", str(out)]) == 0
+    assert not out.exists()
+    printed = capsys.readouterr().out
+    assert "[dry-run] 未写入" in printed
+    assert [(m, n, mode, p) for m, n, mode, p in calls] == [
+        ("cn", "cn_sue", "forward", "001087bd"), ("cn", "cn_sur", "forward", "001087bd"),
+        ("cn", "turnover_vol_20d", "forward", "001087bd"), ("cn", "cn_multi4", "forward", "24ce2039"),
+    ]
+    doc = json.loads(printed[:printed.index("[dry-run]")])
+    k4 = doc["candidates"]["cn_multi4"]
+    assert k4["id"] == "K4" and k4["prereg"] == "24ce2039" and k4["metric"] == "tmu_ew"
+    assert [r["month"] for r in k4["rows"]] == ["2026-12", "2027-01", "2027-02"]
+    assert doc["market"] == "cn" and doc["prereg"] == "001087bd"
+
+
+def test_cli_run_dry_run_hk_targets_forward_hk(monkeypatch, tmp_path, capsys):
+    calls = []
+    monkeypatch.setattr(forward, "evaluate_factor", _fake_evaluate(calls))
+    hk_out = tmp_path / "forward-hk.json"
+    monkeypatch.setattr(forward, "HK_STATUS_OUT", hk_out)
+    assert forward.main(["run", "--market", "hk", "--dry-run"]) == 0
+    assert not hk_out.exists()
+    printed = capsys.readouterr().out
+    assert f"[dry-run] 未写入 {hk_out}" in printed
+    assert calls == [("hk", "hk_vqs52", "forward", "6dc801f9")]
+    doc = json.loads(printed[:printed.index("[dry-run]")])
+    assert doc["market"] == "hk" and doc["prereg"] == "6dc801f9" and set(doc["candidates"]) == {"hk_vqs52"}
+    assert doc["candidates"]["hk_vqs52"]["rows"][-1]["n_periods"] == 3
+
+
+def test_run_hk_writes_and_refuses_cn_file(monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setattr(forward, "evaluate_factor", _fake_evaluate(calls))
+    hk_out = tmp_path / "forward-hk.json"
+    doc = run_forward("hk", out=hk_out)
+    assert json.loads(hk_out.read_text())["market"] == "hk"
+    assert len(doc["candidates"]["hk_vqs52"]["rows"]) == 3
+    # 再跑：行原样，冻结
+    doc2 = run_forward("hk", out=hk_out)
+    assert doc2["candidates"]["hk_vqs52"]["rows"] == doc["candidates"]["hk_vqs52"]["rows"]
+    # 不能把 A 股记进港股文件，反之亦然
+    with pytest.raises(SystemExit, match="市场 'hk'"):
+        run_forward("cn", out=hk_out)
+    cn_out = tmp_path / "forward.json"
+    cn_out.write_text(json.dumps(empty_doc("cn", "init")))
+    with pytest.raises(SystemExit, match="市场 'cn'"):
+        run_forward("hk", out=cn_out, dry_run=True)
+
+
+def test_run_cn_keeps_frozen_k1_rows_when_adding_k4(monkeypatch, tmp_path):
+    """旧 forward.json 只有 K1–K3（含已冻结行）时，加入 K4 不改动旧行。"""
+    out = tmp_path / "forward.json"
+    prev = empty_doc("cn", "init")
+    del prev["candidates"]["cn_multi4"]
+    frozen = {"month": "2026-12", "period_end": "2026-12-31", "ret": 0.01, "n_periods": 1,
+              "cum_mean": 0.01, "nw_t": None, "withdraw_trigger": False, "frozen_at": "t0"}
+    prev["candidates"]["cn_sue"]["rows"] = [frozen]
+    out.write_text(json.dumps(prev))
+    calls = []
+    monkeypatch.setattr(forward, "evaluate_factor", _fake_evaluate(calls))
+    doc = run_forward("cn", out=out)
+    assert doc["candidates"]["cn_sue"]["rows"][0] == frozen
+    assert [r["month"] for r in doc["candidates"]["cn_sue"]["rows"]] == ["2026-12", "2027-01", "2027-02"]
+    assert len(doc["candidates"]["cn_multi4"]["rows"]) == 3
+
+
+def test_run_forward_hk_synthetic_panel_forward_zone_only(tmp_path, tmp_ledger, repo, monkeypatch, capsys):
+    """港股前推在合成面板上：只记锁箱 end 之后、dry-run 不写文件、正式写入后冻结。"""
+    d, h = repo
+    p = tmp_path / "lb-hk.json"
+    p.write_text(json.dumps({
+        "embargo_months": 1, "budget_candidates": 24, "explore_frac": 0.7,
+        "markets": {"hk": {"start": "2016-01-01", "end": "2017-12-31"}},
+    }))
+    use_lockbox(p)
+    panel, sec = market()
+    spec = candidate_spec("hk", "size")
+    monkeypatch.setattr(forward, "HK_STATUS_CANDIDATES", [{
+        "id": "H-T", "factor": "size", "prereg": h[0], "metric": "tmu_ew",
+        **{k: spec[k] for k in ("source_hash", "params_hash", "config_hash")},
+        "half_m_star": 0.001, "m_star": 0.002,
+    }])
+    out = tmp_path / "forward-hk.json"
+    dry = run_forward("hk", out=out, dry_run=True, panel=panel, securities=sec, repo=d)
+    assert not out.exists() and "[dry-run]" in capsys.readouterr().out
+    rows = dry["candidates"]["size"]["rows"]
+    assert len(rows) >= 3 and all(r["period_end"] > "2017-12-31" for r in rows)
+    doc = run_forward("hk", out=out, panel=panel, securities=sec, repo=d)
+    assert doc["candidates"]["size"]["rows"] == [{**r, "frozen_at": doc["candidates"]["size"]["rows"][i]["frozen_at"]}
+                                                 for i, r in enumerate(rows)]
+    saved = json.loads(out.read_text())
+    assert saved["market"] == "hk" and saved["candidates"]["size"]["prereg"] == h[0]
+
+
+def test_run_forward_cn_per_candidate_prereg(tmp_path, tmp_ledger, lockbox_file, monkeypatch):
+    """不给 --prereg 时每个候选用自己的预注册提交；提交里没列该因子则该候选记错误、不出行。"""
+    d = tmp_path / "repo2"
+    h = make_prereg_repo(d, [
+        ("docs/research/factorlab/PREREG-a.md", "# 预注册 a\n候选：size\n"),
+        ("docs/research/factorlab/PREREG-b.md", "# 预注册 b\n候选：mom_12_1\n"),
+    ])
+    panel, sec = market()
+    mk = lambda cid, f, pr: {"id": cid, "factor": f, "prereg": pr, "metric": "tmu_ew",
+                             **{k: candidate_spec("cn", f)[k] for k in ("source_hash", "params_hash", "config_hash")},
+                             "half_m_star": 0.001, "m_star": 0.002}
+    monkeypatch.setattr(forward, "CANDIDATES", [mk("T1", "size", h[0])])
+    monkeypatch.setattr(forward, "CN_FORWARD_EXTRA", [mk("T4", "mom_12_1", h[0])])   # 错配：a 里没有 mom_12_1
+    doc = run_forward("cn", dry_run=True, panel=panel, securities=sec, repo=d)
+    assert doc["candidates"]["size"]["rows"] and not doc["candidates"]["mom_12_1"]["rows"]
+    assert "没有列出候选" in doc["candidates"]["mom_12_1"]["last_error"]
+    monkeypatch.setattr(forward, "CN_FORWARD_EXTRA", [mk("T4", "mom_12_1", h[1])])
+    doc = run_forward("cn", dry_run=True, panel=panel, securities=sec, repo=d)
+    assert doc["candidates"]["mom_12_1"]["rows"] and doc["candidates"]["mom_12_1"]["prereg"] == h[1]

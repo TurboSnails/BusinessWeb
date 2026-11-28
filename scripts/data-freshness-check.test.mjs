@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import test from 'node:test'
@@ -74,8 +74,24 @@ function healthyFiles(day = '2026-11-13') {
     }, items: [] },
     'public/data/portfolio-prices/index.json': { schemaVersion: 1, generatedAt: '2026-11-14T12:22:01Z', items: [{ symbol: 'AVGO', asOf: '2026-11-13' }] },
     'public/data/dcf-prefill.json': { riskFree: { cn: { date: '2026-11-11', label: '中国10年期国债' } }, issues: [], items: [{ m: 'cn', c: '000001', pxDate: day }] },
+    ...healthyShadows(day),
     '.github/workflows/demo.yml': "name: Demo job\non:\n  schedule:\n    - cron: '40 10 * * 1-5'\n",
     '.github/workflows/data-freshness.yml': "name: Monitor\non:\n  schedule:\n    - cron: '20 23 * * *'\n",
+  }
+}
+
+/** 影子记录（规则与策略监控面板共用 shadowChecks.ts）：NOW 时各项都在阈值内或尚未开始 */
+function healthyShadows(day = '2026-11-13') {
+  return {
+    'public/data/vol-target-shadow.json': { since: '2026-11', current: { date: day }, rows: [] },
+    'public/data/defensive-tilt-shadow.json': { since: '2026-12', until: '2027-11', current: { month: '2026-11', period: ['2026-11-03', day] }, rows: [] },
+    'public/data/sector-rotation-shadow.json': { since: '2026-12', until: '2027-11', current: null, upcoming: { month: '2026-12' }, rows: [] },
+    'public/data/style-rotation-shadow.json': { since: '2026-12', until: '2027-11', radar: { month: '2026-11' }, rows: [] },
+    'public/data/late-cycle-shadow.json': { since: '2026-11', current: { month: '2026-11' }, rows: [] },
+    'public/data/etf-timing.json': {
+      latest: { asOf: day, complete: true, summary: { n: 76, missing: 0 }, missing: [] },
+      history: [{ asOf: '2026-11-12', complete: true, n: 76, missing: 0 }, { asOf: day, complete: true, n: 76, missing: 0 }],
+    },
   }
 }
 
@@ -403,4 +419,85 @@ test('China PMI dated at month start is not stale before the next month-end NBS 
   const missedRelease = await at('2026-10-01', '2026-12-06T04:47:00Z')
   assert.equal(missedRelease['macro.cn.pmi'], 'stale')
   assert.equal(missedRelease['macro.cn.nmpmi'], 'stale')
+})
+
+test('shadow records: stale readings and frozen months alarm with the monitor panel rules; a missing file is an error', async () => {
+  const files = healthyFiles()
+  delete files['public/data/vol-target-shadow.json']
+  files['public/data/defensive-tilt-shadow.json'] = { since: '2026-12', until: '2027-11', current: { period: ['2026-11-01', '2026-11-03'] }, rows: [] }
+  files['public/data/style-rotation-shadow.json'] = { since: '2026-12', until: '2027-11', radar: { month: '2026-09' }, rows: [] }
+  await withRepo(files, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, skipGh: true })
+    const by = id => result.items.find(i => i.id === id)
+    assert.equal(by('shadow.load')?.status, 'error')            // vol-target-shadow.json 读不到
+    assert.match(by('shadow.load').label, /vol-target-shadow/)
+    assert.equal(by('shadow.defensive.0').status, 'stale')       // 2026-11-03 → 落后 8 个交易日（> 3）
+    assert.equal(by('shadow.defensive.0').observed, '2026-11-03')
+    assert.equal(by('shadow.defensive.0').unit, 'trading')
+    assert.equal(by('shadow.defensive.1').status, 'ok')          // 2026-12 才开始冻结
+    assert.equal(by('shadow.style.0').status, 'stale')           // 截至 2026-08-31，超过 45 天
+    assert.equal(by('shadow.sector.0').status, 'ok')             // 首月未开始
+    assert.equal(result.alarm, true)
+    assert.ok(result.alarmIds.includes('shadow.defensive.0') && result.alarmIds.includes('shadow.style.0'))
+    assert.match(renderMarkdown(result), /影子记录 · 防守倾斜 ETF 影子运行 · 当月预估/)
+  })
+})
+
+test('shadow records: frozen month overdue alarms (no new row 45 days after the month end)', async () => {
+  const files = healthyFiles()
+  files['public/data/vol-target-shadow.json'] = { since: '2026-08', current: { date: '2026-11-13' }, rows: [{ month: '2026-08' }] }
+  await withRepo(files, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, skipGh: true })
+    const it = result.items.find(i => i.id === 'shadow.vt3.1')
+    assert.equal(it.status, 'stale')
+    assert.equal(it.observed, '2026-08')
+  })
+})
+
+test('ETF shadow: an incomplete latest snapshot alarms; past gaps and incomplete snapshots only warn', async () => {
+  const files = healthyFiles()
+  files['public/data/etf-timing.json'] = {
+    latest: { asOf: '2026-11-13', complete: false, summary: { n: 51, missing: 25 }, missing: [] },
+    history: [
+      { asOf: '2026-11-06', complete: true }, { asOf: '2026-11-09', complete: false },
+      // 2026-11-10 没有快照
+      { asOf: '2026-11-11', complete: true }, { asOf: '2026-11-12', complete: true }, { asOf: '2026-11-13', complete: false },
+    ],
+  }
+  await withRepo(files, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, skipGh: true })
+    const by = id => result.items.find(i => i.id === id)
+    assert.equal(by('shadow.etf.0').status, 'ok')
+    assert.equal(by('shadow.etf.1').status, 'stale')
+    assert.match(by('shadow.etf.1').detail, /不完整：25 只/)
+    assert.ok(result.alarmIds.includes('shadow.etf.1'))
+    const recent = by('shadow.etf.recent')
+    assert.equal(recent.status, 'warn')
+    assert.match(recent.detail, /缺快照 2026-11-10/)
+    assert.match(recent.detail, /快照不完整 2026-11-09、2026-11-13/)
+    assert.doesNotMatch(recent.detail, /2026-11-05/)              // 第一份快照之前不算缺
+  })
+  // 完整的最新快照：不告警
+  files['public/data/etf-timing.json'].latest = { asOf: '2026-11-13', complete: true, summary: { n: 76, missing: 0 } }
+  await withRepo(files, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, skipGh: true })
+    assert.equal(result.items.find(i => i.id === 'shadow.etf.1').status, 'ok')
+  })
+})
+
+test('macro-snapshot workflow: shadow step failures are deferred to a final failing step after commit and deploy', () => {
+  const yml = readFileSync(new URL('../.github/workflows/macro-snapshot.yml', import.meta.url), 'utf8')
+  const steps = yml.split('\n      - name: ').slice(1).map(b => ({ name: b.split('\n')[0], body: b }))
+  const idx = name => steps.findIndex(s => s.name.startsWith(name))
+  for (const name of ['Update defensive-tilt', 'Update sector-rotation', 'Update style-rotation']) {
+    const s = steps[idx(name)]
+    assert.match(s.body, /if \[ "\$code" -eq 2 \]; then exit 1; fi/, `${name}: frozen-row rewrite must still fail immediately`)
+    assert.match(s.body, /SHADOW_FAILED=.*>> "\$GITHUB_ENV"/, `${name}: other failures must be recorded`)
+    assert.doesNotMatch(s.body, /::warning::/, `${name}: failures must not be warning-only`)
+  }
+  const fail = idx('Fail if a shadow refresh failed')
+  assert.equal(fail, steps.length - 1, 'the deferred failure must be the last step')
+  assert.ok(idx('Commit if changed') < fail && idx('Deploy GitHub Pages') < fail)
+  assert.match(steps[fail].body, /if: env\.SHADOW_FAILED != ''/)
+  assert.match(steps[fail].body, /exit 1/)
 })
