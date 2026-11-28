@@ -1,0 +1,287 @@
+{
+  "asOf": "2026-11-18",
+  "rule": "创业板择时优选：Y1 方案——择时（创业板ETF÷红利ETF 高于 20 日均线为牛）牛市 MACD(12/26/9) 金叉或站上 10 日线且 K−D≥5.3 次日开盘买，熊市不开新仓；死叉，或择时熊市收盘跌破 10 日线，当天收盘卖。研究面板 79 只 ETF（不限波动率）加行业观察池，用网页同一套回测引擎与行情（腾讯前复权）计算，截至 2026-11-18：全历史从上市后第 121 根日线起，单边 0.1% 成本；逐年为每个自然年单独回测（年初空仓、年末平仓，当年不足 120 个交易日不计）；只算已平仓的交易——最后一笔还没卖出时先不计入（当作空仓、照样算到最新一天），卖出后再计入。入选需同时满足：计入年份≥3；逐年收益平均≥10%；正收益年份≥75%；最差一年≥−10%；全历史卡玛（年化÷最大回撤）≥0.5；另补入只差一项、逐年均≥10% 且卡玛≥0.7 的标的。归组：两套方案都过「逐年均≥10%、最差一年≥−10%、卡玛≥0.5」时，依次比较——①逐年平均，相差≥1 个百分点选高的；②累计年化，相差≥1 个百分点选高的；③盈利年份占比高的；占比相同时各年收益波动（标准差）相差≥1 个百分点选波动小的；④最大回撤小的。按卡玛从高到低排序。名单用同一段历史挑出，结果偏乐观。历史统计，不构成投资建议。",
+  "items": [
+    {
+      "code": "513310",
+      "name": "中韩半导体ETF华泰柏瑞",
+      "start": "2023-06-26",
+      "years": 3.4,
+      "annual": 39.87,
+      "drawdown": -15.69,
+      "calmar": 2.54,
+      "yearAvg": 26.21,
+      "worstYear": 4.08,
+      "positiveYears": 4,
+      "countedYears": 4,
+      "yearly": {
+        "2023": 4.1,
+        "2024": 34.8,
+        "2025": 8.1,
+        "2026": 57.9
+      },
+      "supplement": false
+    },
+    {
+      "code": "588200",
+      "name": "科创芯片ETF嘉实",
+      "start": "2023-04-21",
+      "years": 3.6,
+      "annual": 40.93,
+      "drawdown": -19.34,
+      "calmar": 2.12,
+      "yearAvg": 33.5,
+      "worstYear": -7.29,
+      "positiveYears": 3,
+      "countedYears": 4,
+      "yearly": {
+        "2023": -7.3,
+        "2024": 46.2,
+        "2025": 34.2,
+        "2026": 60.9
+      },
+      "supplement": false
+    },
+    {
+      "code": "159869",
+      "name": "游戏ETF华夏",
+      "start": "2021-08-27",
+      "years": 5.2,
+      "annual": 23.36,
+      "drawdown": -16.11,
+      "calmar": 1.45,
+      "yearAvg": 20.81,
+      "worstYear": -8.43,
+      "positiveYears": 4,
+      "countedYears": 5,
+      "yearly": {
+        "2022": 14.8,
+        "2023": 24.1,
+        "2024": 24.9,
+        "2025": 48.7,
+        "2026": -8.4
+      },
+      "supplement": false
+    },
+    {
+      "code": "159851",
+      "name": "金融科技ETF华宝",
+      "start": "2021-09-10",
+      "years": 5.2,
+      "annual": 21.22,
+      "drawdown": -15.75,
+      "calmar": 1.35,
+      "yearAvg": 23.27,
+      "worstYear": -7.64,
+      "positiveYears": 4,
+      "countedYears": 5,
+      "yearly": {
+        "2022": 14.9,
+        "2023": 14.4,
+        "2024": 91.1,
+        "2025": 3.6,
+        "2026": -7.6
+      },
+      "supplement": false
+    },
+    {
+      "code": "512760",
+      "name": "芯片ETF国泰",
+      "start": "2019-12-05",
+      "years": 7.0,
+      "annual": 28.68,
+      "drawdown": -22.25,
+      "calmar": 1.29,
+      "yearAvg": 28.65,
+      "worstYear": 0.69,
+      "positiveYears": 7,
+      "countedYears": 7,
+      "yearly": {
+        "2020": 49.3,
+        "2021": 23.2,
+        "2022": 0.7,
+        "2023": 2.5,
+        "2024": 49.0,
+        "2025": 16.1,
+        "2026": 59.8
+      },
+      "supplement": false
+    },
+    {
+      "code": "516520",
+      "name": "智能驾驶ETF华泰柏瑞",
+      "start": "2021-08-23",
+      "years": 5.2,
+      "annual": 17.5,
+      "drawdown": -15.79,
+      "calmar": 1.11,
+      "yearAvg": 15.17,
+      "worstYear": -5.24,
+      "positiveYears": 4,
+      "countedYears": 5,
+      "yearly": {
+        "2022": -5.2,
+        "2023": 9.0,
+        "2024": 26.7,
+        "2025": 44.6,
+        "2026": 0.8
+      },
+      "supplement": false
+    },
+    {
+      "code": "159667",
+      "name": "工业母机ETF国泰",
+      "start": "2023-04-21",
+      "years": 3.6,
+      "annual": 24.42,
+      "drawdown": -23.17,
+      "calmar": 1.05,
+      "yearAvg": 20.45,
+      "worstYear": 5.21,
+      "positiveYears": 4,
+      "countedYears": 4,
+      "yearly": {
+        "2023": 5.2,
+        "2024": 18.0,
+        "2025": 19.3,
+        "2026": 39.3
+      },
+      "supplement": false
+    },
+    {
+      "code": "562500",
+      "name": "机器人ETF华夏",
+      "start": "2022-07-01",
+      "years": 4.4,
+      "annual": 15.8,
+      "drawdown": -16.6,
+      "calmar": 0.95,
+      "yearAvg": 12.35,
+      "worstYear": 0.84,
+      "positiveYears": 5,
+      "countedYears": 5,
+      "yearly": {
+        "2022": 0.8,
+        "2023": 7.1,
+        "2024": 23.5,
+        "2025": 18.0,
+        "2026": 12.3
+      },
+      "supplement": false
+    },
+    {
+      "code": "516510",
+      "name": "云计算ETF易方达",
+      "start": "2021-09-30",
+      "years": 5.1,
+      "annual": 21.1,
+      "drawdown": -22.75,
+      "calmar": 0.93,
+      "yearAvg": 20.08,
+      "worstYear": -2.17,
+      "positiveYears": 4,
+      "countedYears": 5,
+      "yearly": {
+        "2022": 11.7,
+        "2023": 14.2,
+        "2024": 36.7,
+        "2025": 40.0,
+        "2026": -2.2
+      },
+      "supplement": false
+    },
+    {
+      "code": "159939",
+      "name": "信息技术ETF广发",
+      "start": "2015-08-04",
+      "years": 11.3,
+      "annual": 14.09,
+      "drawdown": -19.06,
+      "calmar": 0.74,
+      "yearAvg": 12.22,
+      "worstYear": -5.72,
+      "positiveYears": 8,
+      "countedYears": 11,
+      "yearly": {
+        "2016": 1.3,
+        "2017": -4.6,
+        "2018": -5.7,
+        "2019": 43.1,
+        "2020": 12.2,
+        "2021": -0.5,
+        "2022": 2.1,
+        "2023": 11.1,
+        "2024": 20.0,
+        "2025": 10.0,
+        "2026": 45.4
+      },
+      "supplement": true
+    },
+    {
+      "code": "512670",
+      "name": "国防ETF鹏华",
+      "start": "2020-02-04",
+      "years": 6.8,
+      "annual": 14.57,
+      "drawdown": -20.1,
+      "calmar": 0.73,
+      "yearAvg": 14.0,
+      "worstYear": -5.3,
+      "positiveYears": 6,
+      "countedYears": 7,
+      "yearly": {
+        "2020": 44.7,
+        "2021": 5.4,
+        "2022": 0.7,
+        "2023": 8.1,
+        "2024": 27.3,
+        "2025": 17.1,
+        "2026": -5.3
+      },
+      "supplement": false
+    },
+    {
+      "code": "159998",
+      "name": "计算机ETF天弘",
+      "start": "2020-10-13",
+      "years": 6.1,
+      "annual": 14.0,
+      "drawdown": -19.6,
+      "calmar": 0.71,
+      "yearAvg": 12.68,
+      "worstYear": -4.69,
+      "positiveYears": 5,
+      "countedYears": 6,
+      "yearly": {
+        "2021": -4.7,
+        "2022": 5.7,
+        "2023": 9.6,
+        "2024": 30.0,
+        "2025": 18.4,
+        "2026": 17.1
+      },
+      "supplement": false
+    },
+    {
+      "code": "159852",
+      "name": "软件ETF嘉实",
+      "start": "2021-08-10",
+      "years": 5.3,
+      "annual": 14.32,
+      "drawdown": -21.95,
+      "calmar": 0.65,
+      "yearAvg": 12.66,
+      "worstYear": -9.39,
+      "positiveYears": 4,
+      "countedYears": 5,
+      "yearly": {
+        "2022": 5.1,
+        "2023": 5.3,
+        "2024": 46.3,
+        "2025": 16.0,
+        "2026": -9.4
+      },
+      "supplement": false
+    }
+  ]
+}

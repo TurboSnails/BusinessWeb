@@ -1,0 +1,1959 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { href } from '../../../lib/url';
+
+const savedUrl = href('lab/grid-trading/saved');
+const etfReviewUrl = href('lab/etf-review');
+---
+
+<Base title="网格回测详情" current="lab" description="网格回测的历史成交明细">
+  <header class="hero compact-hero"><p class="kicker">BACKTEST DETAIL</p><h1 id="title">回测详情</h1><p id="subtitle" class="lede">正在读取已保存记录…</p></header>
+  <div class="back-row">
+    <a class="back" id="back-link" href={savedUrl}>← 网格列表</a>
+    <a class="back" href={etfReviewUrl}>ETF 复盘</a>
+  </div>
+  <section class="plan-card" aria-label="回测分组、对应方案与波段交易统计">
+    <div id="plan-tags" class="plan-tags" hidden></div>
+    <div id="plan-stats" class="plan-stats" hidden></div>
+  </section>
+  <section id="stats" class="stats"></section>
+  <section class="chart-panel">
+    <div class="chart-head"><div><h2>资金与收盘价变化曲线</h2><p>当前标的的历史回测数据；上图价格、下图资金，共用同一条时间轴；日K 上可叠加 10 / 20 日均线；勾选 MACD / 波段顶底会在价格图下方加副图（只用于观察，不参与回测）</p></div><div class="legend axis-legend"><div class="legend-row"><b class="axis-tag tag-price">上图 · 价格</b><span class="kline-swatch up"></span>涨 <span class="kline-swatch down"></span>跌 <span class="zone-swatch support"></span>支撑区间 <span class="zone-swatch resistance"></span>压力区间（★ 越多越强） <span class="line fib-sw-retr"></span>斐波那契回撤 <span class="line fib-sw-ext"></span>延长线 <span class="line buy-level"></span>预计买入 <span class="line sell-level"></span>预计卖出</div><div class="legend-row"><b class="axis-tag tag-money">下图 · 资金</b><span class="line position"></span>持仓市值 <span class="line capital"></span>占用本金 <span class="line profit"></span>总盈亏</div></div></div>
+    <div class="range-bar" id="range-bar" aria-label="曲线时间区间">
+      <div class="range-presets" role="group" aria-label="快捷区间">
+        <button type="button" data-range="3">近三个月</button><button type="button" data-range="6">近半年</button><button type="button" data-range="12">近 1 年</button><button type="button" data-range="36">近 3 年</button><button type="button" data-range="60">近 5 年</button><button type="button" data-range="all" class="active">全部</button>
+      </div>
+      <label>起 <input id="range-from" type="date"></label><label>止 <input id="range-to" type="date"></label>
+      <span id="range-note" class="range-note" hidden></span>
+    </div>
+    <div class="view-bar" aria-label="叠加内容显示">
+      <span>显示：</span>
+      <label><input id="view-levels" type="checkbox" checked> 手动支撑压力</label>
+      <label><input id="view-fib" type="checkbox"> 斐波那契</label>
+      <label id="view-grid-label"><input id="view-grid" type="checkbox" checked> 预计买卖线</label>
+      <label><input id="view-ma10" type="checkbox" checked> 10 日线</label>
+      <label><input id="view-ma20" type="checkbox" checked> 20 日线</label>
+      <label><input id="view-volume" type="checkbox" checked> 成交量</label>
+      <label><input id="view-turnover-trend" type="checkbox" checked> 成交额加权趋势</label>
+      <span id="view-b-group" class="view-group" hidden title="当日深交所 PCF 股票成员中，后复权收盘严格高于此前 20 / 55 / 120 个交易日均值的占比（收盘观察）；同一副图比较，可分别开关；只对已核验的标的显示">申赎篮子宽度
+        <label><input id="view-b20" type="checkbox" checked> B20</label><label><input id="view-b55" type="checkbox"> B55</label><label><input id="view-b120" type="checkbox"> B120</label></span>
+      <label><input id="view-macd" type="checkbox"> MACD</label>
+      <label><input id="view-band" type="checkbox"> 波段顶底</label>
+      <label hidden title="创业板 ETF（159915）÷ 红利 ETF（510880）前复权收盘比值，与其 20 日均线比较：上方偏进攻，下方偏防守（金叉不买）；2011 年起"><input id="view-r2" type="checkbox"> 创业板择时</label>
+      <label hidden title="沪深300 指数 ÷ 红利 ETF（510880）前复权收盘比值，与其 20 日均线比较：上方偏进攻，下方偏防守（金叉不买）；K 线图上偏防守日期铺蓝底"><input id="view-h1" type="checkbox"> 沪深300择时</label>
+      <label hidden title="MACD(12,26,9)：空仓金叉→次日开盘买，持仓死叉→当日收盘卖；指标用上市以来前复权日线计算，前 120 根只预热"><input id="view-macd-trades" type="checkbox"> MACD收盘卖买卖点 <span class="macd-sw buy">▲</span>买 <span class="macd-sw sell">▼</span>卖</label>
+      <label hidden title="择时为牛市（创业板÷红利 在 20 日均线上方）时：MACD 金叉，或收盘站上 10 日线且 KDJ 的 K−D ≥ 5.3 → 次日开盘买；熊市不开新仓。持仓时 MACD 死叉，或择时为熊市时收盘跌破 10 日线（牛市跌破不卖） → 当日收盘卖（买入当天不能卖则次日开盘卖）。用上市以来前复权日线，前 120 根只预热"><input id="view-kd10-trades" type="checkbox"> 创业板择时买卖点 <span class="macd-sw kbuy">▲</span>买 <span class="macd-sw ksell">▼</span>卖</label>
+      <label hidden title="沪深300择时为牛市（沪深300÷红利 在 20 日均线上方）时 MACD(12,26,9) 金叉 → 次日开盘买；熊市不开新仓；持仓死叉 → 当日收盘卖（买入当天不能卖则次日开盘卖）。用上市以来前复权日线，前 120 根只预热"><input id="view-h1-trades" type="checkbox"> 沪深300择时买卖点 <span class="macd-sw hbuy">▲</span>买 <span class="macd-sw hsell">▼</span>卖</label>
+      
+    </div>
+    <div class="chart-stage"><div id="price-estimate" class="price-estimate" hidden></div><div class="chart-scroll"><svg id="equity-chart" viewBox="0 0 920 300" role="img" aria-label="当前标的的资金与收盘价变化曲线"><text x="460" y="150" text-anchor="middle" fill="#94a3b8" font-size="13">读取已保存回测数据后显示曲线</text></svg></div></div>
+    <p id="turnover-trend-note" class="turnover-note" role="status" hidden></p>
+    <p id="b20-note" class="turnover-note" role="status" hidden></p>
+    <section class="levels-panel" id="levels-panel" aria-label="支撑与压力区间">
+      <div class="levels-head"><h3>支撑 / 压力区间</h3><span>数量自己增减（每侧最多 10 个），可设强度（弱 / 中 / 强，越强色带越深、边线越粗），只用于在价格图上显示，不参与回测；全空的行保存时忽略；只有一个价位时，下沿和上沿填同一个价格</span></div>
+      <div class="levels-grid">
+        {(['support', 'resistance'] as const).map(kind => (
+          <div class={`levels-col ${kind}`}>
+            <h4>{kind === 'support' ? '支撑区间' : '压力区间'}</h4>
+            <div class="level-rows" data-kind={kind}></div>
+            <button type="button" class="level-add" data-kind={kind}>+ 添加{kind === 'support' ? '支撑' : '压力'}区间</button>
+          </div>
+        ))}
+      </div>
+      <div class="levels-actions"><button id="levels-save" class="levels-btn" type="button">保存区间</button><button id="levels-clear" class="tool-link" type="button">清空</button><span id="levels-note" class="levels-note" hidden></span></div>
+    </section>
+    <section class="levels-panel fib-panel" id="fib-panel" aria-label="斐波那契">
+      <div class="levels-head"><h3>斐波那契回撤 / 延长线</h3><span>可以直接填价格，也可以只填起点、终点两个日期、价格留空：程序自动判断哪天是高点（取当天最高价）、哪天是低点（取当天最低价）；上涨波段起点是低点、终点是高点，下跌波段反过来。回撤位 0.236 / 0.382 / 0.5 / 0.618 / 0.786 始终显示，延长线可选；只用于在价格图上显示，不参与回测</span></div>
+      <div class="fib-sets">
+        <label>设置 <select id="fib-set" aria-label="选择斐波那契设置"></select></label>
+        <input id="fib-name" type="text" maxlength="12" placeholder="名称" aria-label="本组名称">
+        <div class="fib-buttons"><button id="fib-confirm" class="tool-button" type="button">确认（图中显示）</button><button id="fib-save" class="levels-btn" type="button">保存到云端</button></div>
+        <button id="fib-new" class="tool-button" type="button">＋ 新增一组</button>
+        <button id="fib-delete" class="tool-link" type="button">删除此组</button>
+      </div>
+      <div class="fib-form">
+        <div class="fib-point"><b>起点</b><input id="fib-start-date" type="date" aria-label="起点日期"><input id="fib-start-price" type="number" step="0.001" min="0" inputmode="decimal" placeholder="价格（可留空）" aria-label="起点价格"></div>
+        <div class="fib-point"><b>终点</b><input id="fib-end-date" type="date" aria-label="终点日期"><input id="fib-end-price" type="number" step="0.001" min="0" inputmode="decimal" placeholder="价格（可留空）" aria-label="终点价格"></div>
+        <div class="fib-ext"><span>延长线</span><label><input type="checkbox" name="fib-ext" value="1.272" checked> 1.272</label><label><input type="checkbox" name="fib-ext" value="1.382" checked> 1.382</label><label><input type="checkbox" name="fib-ext" value="1.618" checked> 1.618</label></div>
+      </div>
+      <div class="levels-actions"><span id="fib-note" class="levels-note" hidden></span></div>
+    </section>
+  </section>
+  <section class="minute-panel" aria-label="分钟线">
+    <div class="minute-head">
+      <div><h2>分钟线</h2><p id="minute-status">云端每个交易日收盘后自动抓取 1 分钟线，需要已填写同步密钥。</p></div>
+      <div class="minute-controls"><label>日期 <select id="minute-date"></select></label><label class="minute-check"><input id="minute-adjust" type="checkbox" checked> 前复权</label></div>
+    </div>
+    <p class="minute-alert" id="minute-alert" hidden></p>
+    <div class="minute-summary" id="minute-summary"></div>
+    <div class="chart-scroll"><svg id="minute-chart" viewBox="0 0 920 360" role="img" aria-label="分钟价格与成交量"></svg></div>
+  </section>
+  <section class="backup-panel" aria-label="备份对比">
+    <div class="backup-head">
+      <div><h2>备份对比</h2><p id="backup-desc">备份当前数据作为基准点。之后你手动微调买卖点（改成交、增删记录、改参数），这里会对比“从备份点起完全按网格买卖”与“你现在的实际数据”的收益差别。</p></div>
+      <div class="backup-actions"><select id="backup-select" hidden aria-label="选择备份"></select><a id="backup-view" class="tool-link" hidden>查看备份详情</a><button id="backup-delete" class="tool-link" type="button" hidden>删除此备份</button></div>
+    </div>
+    <p id="backup-empty" class="backup-empty">还没有备份。点击下方“历史成交”里的“备份当前数据”，以当前状态为起点开始对比。</p>
+    <div id="backup-compare" class="backup-compare"></div>
+    <div id="compare-chart-block" class="compare-chart-block" hidden>
+      <div class="chart-head">
+        <div><h3>对比曲线</h3><p>同一指标下，纯网格续跑与当前数据（含手动微调）的走势对比；虚线竖线为备份点，悬停可查看两者的值和差额。</p></div>
+        <div class="metric-tabs" role="tablist" aria-label="对比指标"><button type="button" class="active" data-metric="pnl">总盈亏</button><button type="button" data-metric="positionValue">持仓市值</button><button type="button" data-metric="capitalUsed">占用本金</button></div>
+      </div>
+      <div class="legend"><span class="line pure"></span>纯网格续跑（本备份，含备份视图中的成交修正）<span class="line live"></span>当前数据（含手动微调）</div>
+      <div class="chart-scroll"><svg id="compare-chart" viewBox="0 0 920 300" role="img" aria-label="备份与当前数据对比曲线"></svg></div>
+    </div>
+  </section>
+  <section class="history"><h2>历史成交</h2><p id="history-hint">成交价格、成交金额、成交份额可直接修改为真实成交值（如按 100 份整数倍成交），修改份额时金额按“份额 × 成交价”计算；修改后该笔及之后的持仓、盈亏、网格价位会重新计算，并自动同步到云端。持仓市值按该笔成交价估值；“当时占用本金”仅统计成交金额，不含手续费，其最高值与回测摘要中的“最多使用本金”一致。最新成交在最上方。</p>
+    <p id="history-hint2">可添加或删除成交记录（建仓不可删除）：添加时填写日期、方向、成交价格和成交份额，其余数据自动计算并按日期排入列表。增删只影响总盈亏、持仓和占用本金，不改动其他成交行；只有最上面（最新）的一条变化时（新增了更新的成交，或删掉了最新的成交），才会改变下一格买卖价的基准，并且该条之后的交易日会按网格从它的成交价重新判断，之后被删除过的成交日视为当天没有成交。</p>
+    <div class="trade-tools"><button id="add-trade-toggle" class="tool-button" type="button">＋ 添加记录</button><button id="backup-now" class="tool-button" type="button" disabled>备份当前数据</button><button id="restore-removed" class="tool-link" type="button" hidden></button></div>
+    <section id="removed-panel" class="removed-panel" hidden aria-label="已删除的网格成交">
+      <div class="removed-head"><strong id="removed-title">已删除的网格成交</strong><button id="removed-close" class="tool-link" type="button">收起</button></div>
+      <div class="scroll"><table class="removed-table">
+        <thead><tr><th><input id="removed-all" type="checkbox" aria-label="全选"></th><th>日期</th><th>方向</th><th>价格</th><th>份额</th><th>金额</th><th>状态</th></tr></thead>
+        <tbody id="removed-rows"></tbody>
+      </table></div>
+      <div class="removed-actions">
+        <button id="removed-restore-selected" class="tool-primary" type="button" disabled>恢复选中</button>
+        <button id="removed-clear-selected" class="tool-button danger" type="button" disabled>清除选中</button>
+        <button id="removed-restore-all" class="tool-button" type="button">恢复全部</button>
+        <button id="removed-clear-stale" class="tool-button danger" type="button" hidden>清除失效记录</button>
+        <button id="removed-toggle-hidden" class="tool-link" type="button" hidden></button>
+        <span id="removed-msg" class="removed-msg" role="status"></span>
+      </div>
+      <p class="removed-hint">“已失效”指在当前规则和行情下，这一天已经没有对应的网格成交（例如规则变化后日期对不上）；失效记录不影响任何成交行，可以用“清除选中”或“清除失效记录”清掉。对“可恢复”的条目，“清除选中”只是把它从这个待处理列表里移走，成交仍然保持删除（可以随时用“显示已确认删除”找回）。</p>
+    </section>
+    <form id="trade-form" class="trade-form" hidden novalidate>
+      <label>日期 <input id="tf-date" type="date" required></label>
+      <label>方向 <select id="tf-side"><option value="买入">买入</option><option value="卖出">卖出</option></select></label>
+      <label>成交价格 <input id="tf-price" type="number" step="0.001" min="0.001" inputmode="decimal" required></label>
+      <label>成交份额 <input id="tf-shares" type="number" step="100" min="1" inputmode="decimal" required></label>
+      <span id="tf-preview" class="tf-preview">成交金额 —</span>
+      <button id="tf-save" class="tool-primary" type="submit">保存</button>
+      <button id="tf-cancel" class="tool-button" type="button">取消</button>
+      <span id="tf-error" class="tf-error" role="alert"></span>
+    </form>
+    <p id="sync-note" class="sync-note" role="status" hidden></p><div class="table-shell"><table class="detail-table"><thead><tr><th>日期</th><th>操作</th><th>成交价格</th><th>成交金额</th><th>成交份额</th><th>成交后持仓份额</th><th>成交后持仓市值</th><th>当时占用本金</th><th>当时总盈亏</th><th>操作</th></tr></thead><tbody id="trades"></tbody></table></div></section>
+</Base>
+
+<script>
+  import {
+    calculateGrid, adjustmentsOf, getCandles, getHfqCandles, fetchQuotes, mergeQuote, mergeQuoteByChange, refreshRecord, readRecords, saveRecord, pushRecord, pullRecord, recordByCode, pullByCode, newWatchRecord, watchIdOf,
+    renderEquityChart, renderCompareChart, parseLevels, normalizeLevels, parseFib, fibFromDates, normalizeFibSets, normalizeView, MAX_FIB_SETS, type FibSet, MAX_LEVELS, type Candle, type Levels, type Fib, type View, holdingValue, openingOf, createBackup, replayBackup, refreshBackupSnapshot, upgradeBackup, formatMoney, formatAmount, formatPercent, tick,
+    blockCopy, fetchMinuteBars, fetchLatestMinuteBars, syncMinuteBars, fetchMinuteStatus, readSyncKey, marketToday, symbolOf, type MinuteBar, type ChartIndicators, type RatioPanels,
+    type SavedRecord, type Trade, type Adjustments, type GridResult, type Backup, type CompareMetric, type EquityPoint,
+  } from '../../../lib/grid-trading';
+  import { renderMinuteChart, minuteSummaryHtml } from '../../../lib/minute-chart';
+  import { H1_CODES, isLiveBar, macdEstimate, maEstimate, R2_CODES, ratioEstimate, styleRatio } from '../../../lib/chart-indicators';
+  import { panViewport, zoomViewport, type Viewport } from '../../../lib/chart-viewport';
+  import { planTagsOf } from '../../../lib/backtest-plan-tags';
+  import { catalogItemOf } from '../../../lib/etf-catalog-seed';
+  import { backtestPlan, backtestPlanYearly, cybPlan, hsPlan, macdPlan, planStats, planTrades, yearlySummary, type PlanBacktest, type PlanKey, type PlanResult } from '../../../lib/plan-trades';
+  import { bullLookup } from '../../../lib/kd10-signals';
+  import { SYNC_ENDPOINT } from '../../../lib/endpoints';
+  import { fetchDailyTurnover, turnoverTrend, type TurnoverTrendPoint } from '../../../lib/grid-turnover-trend';
+  import { B20_SNAPSHOTS, B_WINDOWS, fetchB20, type B20Series } from '../../../lib/grid-b20';
+
+  blockCopy(); // 屏蔽页面内容复制
+
+  type AdjustField = 'price' | 'amount' | 'shares';
+  const id = new URLSearchParams(location.search).get('id');
+  // 备份视图：详情页加 backup 参数即进入只读的备份视图，展示备份时的数据以及备份日之后完全按网格买卖的走向。
+  const backupParam = new URLSearchParams(location.search).get('backup');
+  let viewBackup: Backup | undefined;
+  // 对比曲线：live 为当前数据（含手动微调）的逐日曲线，pure 为备份视图的纯网格续跑曲线。
+  let liveSeries: EquityPoint[] = [], pureSeries: EquityPoint[] = [], compareMetric: CompareMetric = 'pnl', compareBackup: Backup | undefined;
+  let viewLiveResult: GridResult | undefined;
+
+  // ---------- 资金与K线曲线：时间区间 ----------
+  // 区间与建仓日无关：默认「全部」= 标的上市以来到最新；早于建仓日的那段日线只用于显示（不参与回测）。
+  // 「全部」用一个足够早的起点去取日线，实际起点由下面夹到第一根日线（即上市日或行情源能给到的最早一天）。
+  type ChartInput = { series: EquityPoint[]; nextBuy: number; nextSell: number; trades: Trade[]; marker?: { date: string; label: string }; gridStep: { down: number; up: number }; code: string; openDate: string; levels?: Levels; fib?: Fib; view?: View; watch?: boolean };
+  let chartInput: ChartInput | undefined;
+  let chartCandles: { code: string; begin: string; candles: Candle[] } | undefined;
+  const ALL_FROM = '1990-01-01';
+  let rangeFrom: string | undefined = ALL_FROM, rangeTo: string | undefined, rangeKey = 'all', chartRun = 0;
+  const equitySvg = document.querySelector('#equity-chart') as SVGSVGElement;
+  const rangeFromInput = document.querySelector('#range-from') as HTMLInputElement;
+  const rangeToInput = document.querySelector('#range-to') as HTMLInputElement;
+  const rangeNote = document.querySelector('#range-note') as HTMLElement;
+  const showRangeNote = (text: string) => { rangeNote.textContent = text; rangeNote.hidden = !text; };
+  const monthsBefore = (date: string, months: number) => { const day = new Date(`${date}T00:00:00Z`); day.setUTCMonth(day.getUTCMonth() - months); return day.toISOString().slice(0, 10); };
+
+  // 手动区间缺省显示；斐波那契缺省在已配置时显示。
+  // 副图指标开关只存在本机（不写入云端记录）；指标需要预热数据，勾选时多取区间起点前 6 个月的日线参与计算、不显示。
+  const INDICATOR_KEY = 'grid-detail-indicators';
+  const readIndicators = (): ChartIndicators => { try { return JSON.parse(localStorage.getItem(INDICATOR_KEY) ?? '{}') ?? {}; } catch { return {}; } };
+  // 10 / 20 日均线默认显示（没存过对应设置时）
+  let indicators: ChartIndicators = { ma10: true, ma20: true, volume: true, turnoverTrend: true, b20: true, ...readIndicators() };
+  // 申赎篮子宽度 B20 / B55 / B120：静态快照（scripts/grid_b20.py 收盘后生成），只对 B20_SNAPSHOTS 里已核验的代码显示开关与副图。
+  // B20 默认显示，B55 / B120 默认不勾（勾选后与 B20 同图比较）。
+  const b20Note = document.querySelector('#b20-note') as HTMLElement;
+  const b20Label = document.querySelector('#view-b-group') as HTMLElement;
+  const anyBreadth = () => !!(indicators.b20 || indicators.b55 || indicators.b120);
+  type B20State = { code: string; status: 'loading' | 'ready' | 'failed'; series?: B20Series };
+  let b20State: B20State | undefined;
+  const turnoverNote = document.querySelector('#turnover-trend-note') as HTMLElement;
+  type TurnoverHistory = { key: string; status: 'loading' | 'ready' | 'failed'; amounts?: Map<string, number>; candles?: Candle[]; points?: Map<string, TurnoverTrendPoint> };
+  let turnoverHistory: TurnoverHistory | undefined;
+  const shown = (input: ChartInput) => ({ levels: input.view?.levels !== false, fib: input.view?.fib ?? !!input.fib, grid: !input.watch && input.view?.grid !== false });
+  // MACD 金叉 / 死叉、10 日线跌破 / 站上预估：不依赖图上开关，始终显示在图上方。盘中按昨收后的状态估今天收盘，收盘后估下一交易日。
+  const priceEstimate = document.querySelector('#price-estimate') as HTMLElement;
+  function showMacdEstimate(candles: Candle[]) {
+    const live = isLiveBar(candles.at(-1)?.date);
+    const pct = (gap: number) => `${gap >= 0 ? '+' : ''}${gap.toFixed(2)}%`;
+    const gapOf = (price: number, last: number) => pct((price / last - 1) * 100);
+    const when = marketPhase(candles.at(-1)?.date) === 'post' ? '下一交易日收盘' : '今日收盘';
+    // MACD 交叉与 10 日线穿越的临界价，浮在价格图左上角，不再占文字行。
+    const overlay: string[] = [];
+    const est = macdEstimate(candles, live);
+    if (est) overlay.push(`<div class="${est.bull ? 'bear' : 'bull'}"><i class="pe-sw macd"></i><span>${est.bull ? 'MACD死叉' : 'MACD金叉'}</span><b>${est.bull ? '<' : '>'} ${est.price.toFixed(3)}</b><em>${gapOf(est.price, est.lastClose)}</em></div>`);
+    const ma = maEstimate(candles, 10, live);
+    if (ma) overlay.push(`<div class="${ma.above ? 'bear' : 'bull'}"><i class="pe-sw ma10"></i><span>${ma.above ? '跌破10日线' : '站上10日线'}</span><b>${ma.above ? '<' : '>'} ${ma.price.toFixed(3)}</b><em>${gapOf(ma.price, ma.lastClose)}</em></div>`);
+    priceEstimate.hidden = !overlay.length;
+    priceEstimate.innerHTML = overlay.length ? `<div class="pe-head">${when}临界价</div>${overlay.join('')}` : '';
+    renderPlanActions(candles, est, ma);
+  }
+  // 交易时段（北京时间）：盘中 = 今天的日线未收盘；盘前 = 工作日 15:00 前但还没有今天的日线（9:30 前，或实时行情没取到）；
+  // 其余（收盘后、周末）算盘后。节假日按工作日判断，节假日白天会被当成盘前。
+  function marketPhase(lastDate: string | undefined, now = new Date()): 'pre' | 'live' | 'post' {
+    if (isLiveBar(lastDate, now)) return 'live';
+    const bj = new Date(now.getTime() + 8 * 3600e3), today = bj.toISOString().slice(0, 10), day = bj.getUTCDay();
+    return day >= 1 && day <= 5 && bj.getUTCHours() < 15 && (!lastDate || lastDate < today) ? 'pre' : 'post';
+  }
+  // 方案卡片状态行：① 择时——当前牛/熊，比值再涨/跌多少翻转；② 买卖——不看择时，只按 MACD（创业板方案再加 10 日线）算离下一个买点或卖点还差多少。
+  function renderPlanActions(candles: Candle[], est: ReturnType<typeof macdEstimate>, ma: ReturnType<typeof maEstimate>) {
+    const abs = (gap: number) => `${Math.abs(gap * 100).toFixed(2)}%`;
+    const phase = marketPhase(candles.at(-1)?.date);
+    const when = phase === 'post' ? '下一交易日收盘' : '今日收盘';
+    const todayBar = candles.at(-1)?.date === new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    const base = phase === 'live' ? '现价' : phase === 'pre' ? '昨收' : todayBar ? '今日收盘价' : '最新收盘价';
+    const move = (price: number, last: number, label: string, sign: '<' | '>') => {
+      const gap = price / last - 1;
+      return `${gap >= 0 ? '涨' : '跌'} <b>${abs(gap)}</b>（${sign === '<' ? '&lt;' : '&gt;'} ${price.toFixed(3)}）${label}`;
+    };
+    const plans = allPlans(candles);
+    for (const def of PLAN_DEFS) {
+      const plan = plans.find(item => item.key === def.key);
+      const points = def.key === 'cyb' ? ratioPoints.r2 : def.key === 'hs' ? ratioPoints.h1 : undefined;
+      const ratio = points ? ratioEstimate(points, isLiveBar(points.at(-1)?.date)) : undefined;
+      const timingSlot = planTagsBox.querySelector<HTMLElement>(`[data-plan-timing="${def.key}"]`);
+      if (timingSlot) {
+        if (ratio) {
+          const gap = ratio.critical / ratio.ratio - 1;
+          timingSlot.title = `${def.key === 'cyb' ? '创业板' : '沪深300'} ÷ 红利 = ${ratio.ratio.toFixed(4)}，20 日均线 ${ratio.ma.toFixed(4)}（${ratio.live ? '盘中' : `截至 ${ratio.date} 收盘`}）；收盘比值${ratio.bull ? '低于' : '高于'} ${ratio.critical.toFixed(4)} 翻转。`;
+          timingSlot.innerHTML = `<span class="signal-label">市场择时</span><span class="est-tag ${ratio.bull ? 'bull' : 'bear'}">${ratio.bull ? '牛市' : '熊市'}</span>比值再${gap >= 0 ? '涨' : '跌'} <b>${abs(gap)}</b> 转${ratio.bull ? '熊' : '牛'}`;
+        } else timingSlot.innerHTML = '';
+      }
+      const actionSlot = planTagsBox.querySelector<HTMLElement>(`[data-plan-action="${def.key}"]`);
+      if (!actionSlot || !plan) continue;
+      let text: string;
+      if (plan.holding) {
+        text = est?.bull ? `${when}${move(est.price, est.lastClose, 'MACD 死叉', '<')}，当日收盘卖` : 'MACD 已在空头，暂无死叉卖点';
+      } else if (plan.pendingBuy) {
+        const why = plan.pendingBuy.reason === '金叉' ? 'MACD 金叉' : '站上 10 日线';
+        text = phase === 'live' ? `按现价今日收盘将${why}，收盘确认后次日开盘买`
+          : phase === 'pre' ? `昨日已${why}，今日开盘买` : `${todayBar ? '今日' : '上一交易日'}已${why}，下一交易日开盘买`;
+      } else {
+        const parts: string[] = [];
+        if (est && !est.bull) parts.push(move(est.price, est.lastClose, 'MACD 金叉', '>'));
+        if (def.key === 'cyb' && ma && !ma.above) parts.push(move(ma.price, ma.lastClose, '站上 10 日线（且 K−D≥5.3）', '>'));
+        text = parts.length ? `${when}${parts.join('，或')}，次日开盘买` : `MACD 已在多头，等下一次金叉${def.key === 'cyb' ? '或重新站上 10 日线' : ''}`;
+      }
+      actionSlot.title = `涨跌幅相对${base}计算`;
+      actionSlot.innerHTML = `<span class="signal-label">买卖信号</span><span>${text}</span>`;
+    }
+  }
+  // R2 风格比值：两只 ETF 的前复权日线 + 实时报价；失败时只是不显示，不影响主图。
+  let ratioPoints: RatioPanels = {};
+  let ratioBegin = '';
+  async function loadRatios(begin: string) {
+    if (ratioBegin && ratioBegin <= begin && ratioPoints.r2?.length && ratioPoints.h1?.length) return;
+    const pairs = [['r2', R2_CODES], ['h1', H1_CODES]] as const;
+    const quotes = await fetchQuotes(pairs.flatMap(([, codes]) => [codes.growth, codes.defensive])).catch(() => new Map());
+    const next: RatioPanels = {};
+    await Promise.all(pairs.map(async ([key, codes]) => {
+      try {
+        // 指数（sh/sz 前缀）不涉及分红复权；ETF 用后复权，与研究回测口径一致（前复权对分红多的红利 ETF 会扭曲比值）。
+        const series = async (code: string) => /^(sh|sz)/.test(code)
+          ? mergeQuote(await getCandles(code, begin), quotes.get(code))
+          : mergeQuoteByChange(await getHfqCandles(code, begin), quotes.get(code));
+        const [growth, defensive] = await Promise.all([series(codes.growth), series(codes.defensive)]);
+        next[key] = styleRatio(growth, defensive);
+      } catch { /* 单个比值取数失败只是不显示 */ }
+    }));
+    ratioPoints = next; ratioBegin = begin;
+  }
+  // 方案卡片：创业板择时 / 沪深300择时 / 纯MACD 三个方案始终显示；入选优选分组的标「优选」，全历史卡玛最高的高亮为「最优」。
+  // 每个方案的勾选框控制图上买卖点（原工具栏的三个买卖点开关已隐藏，这里代为勾选），勾选时顺带打开对应择时底色。
+  const planTagsBox = document.querySelector('#plan-tags') as HTMLElement;
+  let planTagsCode = '';
+  // rules：① 买入条件 ② 卖出条件（与 kd10Signals / macdCloseSignals 实现一致）
+  const PLAN_DEFS: { key: PlanKey; name: string; timing: string; rules: [string, string]; trades: string; shade?: string }[] = [
+    { key: 'cyb', name: '创业板择时', timing: '创业板 ÷ 红利，高于 20 日均线为牛', rules: ['牛市 MACD 金叉，或站上 10 日线且 K−D≥5.3，次日开盘买', 'MACD 死叉，或熊市跌破 10 日线，当日收盘卖'], trades: '#view-kd10-trades', shade: '#view-r2' },
+    { key: 'hs', name: '沪深300择时', timing: '沪深300 ÷ 红利，高于 20 日均线为牛', rules: ['牛市 MACD 金叉，次日开盘买', 'MACD 死叉，当日收盘卖'], trades: '#view-h1-trades', shade: '#view-h1' },
+    { key: 'macd', name: '纯MACD', timing: '不择时', rules: ['MACD(12,26,9) 金叉，次日开盘买', 'MACD 死叉，当日收盘卖'], trades: '#view-macd-trades' },
+  ];
+  function renderPlanTags(code: string) {
+    if (planTagsCode === code) return;
+    planTagsCode = code;
+    const marks = new Map<PlanKey, string[]>();
+    for (const tag of planTagsOf(code)) {
+      const key: PlanKey = tag.views?.includes('kd10Trades') ? 'cyb' : 'hs';
+      marks.set(key, [...(marks.get(key) ?? []), tag.name]);
+    }
+    planTagsBox.hidden = false;
+    planTagsBox.innerHTML = PLAN_DEFS.map(def => `<div class="plan-tag" data-plan-block="${def.key}"><div class="plan-tag-head">`
+      + `<h2 class="plan-chip">${def.name}</h2><span class="plan-best" title="按全历史卡玛比较（只算已平仓的交易）">卡玛最优</span>${(marks.get(def.key) ?? []).map(name => `<span class="plan-mark">${name}</span>`).join('')}`
+      + `<label class="plan-check plan-alert-check"><input type="checkbox" data-plan-alert="${def.key}" disabled> Telegram 提醒</label>`
+      + `<label class="plan-check"><input type="checkbox" data-plan-view="${def.key}"> 图上显示买卖点</label>`
+      + `</div>`
+      + `<div class="plan-tag-text"><div class="plan-status"><div class="plan-position"><span class="signal-label">当前持仓</span><span class="plan-hold" data-plan="${def.key}"></span></div>${def.key === 'macd' ? '' : `<div class="plan-timing" data-plan-timing="${def.key}"></div>`}<div class="plan-action" data-plan-action="${def.key}"></div></div>`
+      + `<details class="plan-rules"><summary>择时规则<span>${def.timing}</span></summary><div class="plan-rule-grid"><div><span class="rule-label buy">买入条件</span><p>${def.rules[0]}</p></div><div><span class="rule-label sell">卖出条件</span><p>${def.rules[1]}</p></div></div></details></div>`
+      + `<div class="plan-bt" data-plan-stats="${def.key}"></div></div>`).join('')
+      + '<div class="plan-note">图上 ▲ 买 ▼ 卖，持仓期间连线：红赚绿亏。</div>';
+    planTagsBox.querySelectorAll<HTMLInputElement>('[data-plan-view]').forEach(box => {
+      const def = PLAN_DEFS.find(item => item.key === box.dataset.planView)!;
+      const trades = document.querySelector(def.trades) as HTMLInputElement;
+      box.checked = trades.checked;
+      box.addEventListener('change', () => {
+        trades.checked = box.checked;
+        const shade = def.shade ? document.querySelector(def.shade) as HTMLInputElement | null : null;
+        if (shade) shade.checked = box.checked; // 择时底色开关已隐藏，跟随方案卡片开关
+        trades.dispatchEvent(new Event('change'));
+      });
+    });
+    void loadAlertChoice(code);
+  }
+  // Telegram 择时提醒：每个标的最多选一个方案（三个勾选框互斥），存在同步服务里，14:45 / 15:15 的提醒按它发。
+  // 没手动改过时 A / B / 行业观察池按所在分组的回测最优方案提醒，其他标的不提醒。
+  const alertBoxes = () => [...planTagsBox.querySelectorAll<HTMLInputElement>('[data-plan-alert]')];
+  function showAlertChoice(plan: string) {
+    for (const box of alertBoxes()) box.checked = box.dataset.planAlert === plan;
+  }
+  async function loadAlertChoice(code: string) {
+    const token = readSyncKey();
+    if (!token) { for (const box of alertBoxes()) box.closest('label')!.title = '先在网格交易页设置同步密钥才能改提醒'; return; }
+    try {
+      const response = await fetch(`${SYNC_ENDPOINT}/plan-alert/choice?code=${encodeURIComponent(code)}`, { headers: { authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const choice = await response.json() as { plan: string };
+      if (planTagsCode !== code) return;
+      showAlertChoice(choice.plan);
+    } catch (error) { console.error('读取提醒方案失败', error); return; }
+    for (const box of alertBoxes()) {
+      box.disabled = false;
+      box.addEventListener('change', async () => {
+        const previous = alertBoxes().find(item => item !== box && item.checked)?.dataset.planAlert ?? (box.checked ? 'none' : box.dataset.planAlert!);
+        const plan = box.checked ? box.dataset.planAlert! : 'none';
+        showAlertChoice(plan);
+        alertBoxes().forEach(item => { item.disabled = true; });
+        try {
+          const response = await fetch(`${SYNC_ENDPOINT}/plan-alert/choice`, {
+            method: 'PUT', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+            body: JSON.stringify({ code, name: nameParam || record?.name || code, plan }), signal: AbortSignal.timeout(10000),
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        } catch (error) {
+          console.error('保存提醒方案失败', error);
+          showAlertChoice(previous);
+          showNote('保存 Telegram 提醒失败，请稍后重试。');
+        } finally { alertBoxes().forEach(item => { item.disabled = false; }); }
+      });
+    }
+  }
+  async function drawEquity() {
+    const input = chartInput;
+    if (!input) return;
+    renderPlanTags(input.code);
+    const run = ++chartRun;
+    // 多取 6 个月日线作指标预热（MACD 预估始终显示，也需要预热），只显示区间内的部分
+    // MACD收盘卖、择时+KD10 买卖点要与回测一致，需从上市起算指标（EMA 以首根收盘为初值），勾选时取全部历史日线
+    // 方案卡片的回测统计与持仓状态始终要用上市以来的全部日线（EMA 以首根收盘为初值，与研究一致）
+    const begin = '2000-01-01';
+    try {
+      // 已有的显示用日线起点不晚于需要的起点就复用（getCandles 本身还有按代码的本地缓存）。
+      if (!chartCandles || chartCandles.code !== input.code || chartCandles.begin > begin) {
+        const [main] = await Promise.all([getCandles(input.code, begin), loadRatios(begin < '2011-01-01' ? '2011-01-01' : begin)]);
+        const candles = mergeQuote(main, (await fetchQuotes([input.code])).get(input.code));
+        if (run !== chartRun) return;
+        chartCandles = { code: input.code, begin, candles };
+      }
+    } catch {
+      if (run !== chartRun) return;
+      if (rangeFrom) { rangeFrom = undefined; rangeKey = 'open'; showRangeNote('更早的行情获取失败，已改为建仓日起'); void drawEquity(); return; }
+      equitySvg.innerHTML = '<text x="460" y="150" text-anchor="middle" fill="#94a3b8" font-size="13">行情获取失败，暂时无法绘制曲线</text>';
+      return;
+    }
+    if (indicators.turnoverTrend && chartCandles?.candles.length) void loadTurnover(input.code, begin);
+    if (anyBreadth() && B20_SNAPSHOTS[input.code]) void loadB20(input.code);
+    renderChart();
+  }
+  async function loadB20(code: string) {
+    if (b20State?.code === code && b20State.status !== 'failed') return;
+    const current: B20State = { code, status: 'loading' };
+    b20State = current;
+    try {
+      current.series = await fetchB20(code);
+      current.status = 'ready';
+    } catch (error) {
+      console.error('B20 快照读取失败', error);
+      current.status = 'failed';
+    }
+    if (b20State === current && chartInput?.code === code) renderChart();
+  }
+  async function loadTurnover(code: string, begin: string) {
+    const today = marketToday();
+    const end = new Date(`${today}T00:00:00Z`);
+    if (isLiveBar(today)) end.setUTCDate(end.getUTCDate() - 1);
+    const through = end.toISOString().slice(0, 10);
+    const key = `${code}|${through}`;
+    if (turnoverHistory?.key === key) return;
+    const current: TurnoverHistory = { key, status: 'loading' };
+    turnoverHistory = current;
+    try {
+      current.amounts = await fetchDailyTurnover(symbolOf(code), begin, through);
+      current.status = 'ready';
+    } catch {
+      current.status = 'failed';
+    }
+    if (turnoverHistory === current && chartInput?.code === code) renderChart();
+  }
+  // 用已取到的日线按当前区间同步重绘（拖动、缩放时逐帧调用，不发请求）。
+  function renderChart() {
+    const input = chartInput;
+    if (!input || !chartCandles) return;
+    const candles = chartCandles.candles;
+    showMacdEstimate(candles);
+    const latest = candles.at(-1)?.date ?? '', first = candles[0]?.date ?? '';
+    // 请求的起点早于实际有行情的第一天（如标的上市较晚）：夹到第一根日线。
+    if (rangeFrom && first && rangeFrom < first) rangeFrom = first;
+    const from = rangeFrom ?? input.openDate;
+    rangeFromInput.value = from; rangeToInput.value = rangeTo ?? latest;
+    // 上限放到「今天」（北京时间）：盘前、休市或行情未更新时最新日线可能早于今天，但仍应能选到今天。
+    const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    rangeFromInput.max = rangeToInput.max = latest > today ? latest : today; rangeFromInput.min = rangeToInput.min = '2000-01-01'; // 不能用已加载日线的首日：那样只能选到建仓日，选更早的日期才会补拉行情；早于上市日的由上面夹到首日
+    document.querySelectorAll<HTMLButtonElement>('.range-presets button').forEach(button => button.classList.toggle('active', button.dataset.range === rangeKey));
+    const history = turnoverHistory?.key.startsWith(`${input.code}|`) ? turnoverHistory : undefined;
+    if (history?.amounts && history.candles !== candles) {
+      history.candles = candles;
+      history.points = turnoverTrend(candles, history.amounts);
+    }
+    turnoverNote.hidden = !indicators.turnoverTrend;
+    if (indicators.turnoverTrend) {
+      const points = history?.points;
+      const hasPoints = points && candles.some(bar => bar.date >= from && (!rangeTo || bar.date <= rangeTo) && points.has(bar.date));
+      turnoverNote.textContent = history?.status === 'failed' ? '暂时无法获取收盘成交额，可重新勾选重试。'
+        : history?.status !== 'ready' ? '正在读取收盘成交额…'
+        : hasPoints ? '成交额加权采用本标的收盘日线。今日加权值 = 当日成交额 + 前日加权值 × 10/11。首值为当日成交额的 11 倍，缺失时断开，按同一规则重新起算。'
+        : '所选区间没有可用的收盘成交额。';
+    }
+    const b20Supported = !!B20_SNAPSHOTS[input.code];
+    const b20 = b20Supported && b20State?.code === input.code ? b20State : undefined;
+    b20Label.hidden = !b20Supported;
+    b20Note.hidden = !b20Supported || !anyBreadth();
+    if (b20Supported && anyBreadth()) {
+      const series = b20?.series;
+      const shownWindows = B_WINDOWS.filter(n => indicators[`b${n}`]);
+      const inRange = series && candles.some(bar => bar.date >= from && (!rangeTo || bar.date <= rangeTo) && shownWindows.some(n => series.periods.get(n)?.points.has(bar.date)));
+      const lm = series?.periods.get(20)?.summary;
+      const periodText = series ? shownWindows.map(n => {
+        const p = series.periods.get(n);
+        if (!p) return `B${n} 快照尚无此周期`;
+        const s = p.summary;
+        return `B${n} 有值 ${s.value} 日（${s.firstValid ?? '—'} ~ ${s.lastValid ?? '—'}）、覆盖不足 ${s.coverage} 日、预热不足 ${s.warmup} 日${s.warmup ? `（${s.warmupFrom} ~ ${s.warmupTo}）` : ''}`;
+      }).join('；') : '';
+      b20Note.textContent = b20?.status === 'failed' ? '暂时无法读取申赎篮子宽度快照，可重新勾选重试。'
+        : !series || !lm ? '正在读取申赎篮子宽度快照…'
+        : `申赎篮子宽度（收盘观察）：B20 / B55 / B120 = t 日深交所 PCF 股票成员中，后复权（不复权 × 两源一致的分红送转事件链）收盘严格高于此前 20 / 55 / 120 个 A 股交易日（不含当天）均值的占比。`
+          + `成员 = 当日 PCF 的全部股票（不含现金占位 159900，零股数与必须现金替代仍算），历史每天用当天的篮子，不用今天的篮子回填；t 与此前 N 日任一缺数据、或窗口内有未核实除权的成员不计入有效数，有效数 < 篮子 95% 时留空（覆盖不足）；此前 N 日不在已取历史内的日子留空（预热不足）。`
+          + `沿用原研究严格版的可得性门槛：PCF 的 Last-Modified 晚于当日 09:00:00（比较到秒）的日子留空（本快照 ${lm.lm_late} 日，缺该字段 ${lm.lm_missing} 日）；Last-Modified 只是服务器元数据，不等于清单的实际发布时间。`
+          + `快照截至 ${series.through}，PCF 覆盖 ${series.summary.days} 个交易日${series.calendarFrom ? `，个股行情与交易日历自 ${series.calendarFrom} 起` : ''}；${periodText}。`
+          + `这是按原口径的再计算，未经过原研究的冻结哈希与独立复核流程；只作观察，不参与回测与买卖信号。${inRange ? '' : '所选区间没有所选周期的记录。'}`;
+    }
+    const plans = renderEquityChart(equitySvg, input.series, input.nextBuy, input.nextSell, input.trades, input.marker, input.gridStep, candles, { from, to: rangeTo }, shown(input).levels ? input.levels : undefined, shown(input).fib ? input.fib : undefined, shown(input).grid, indicators, ratioPoints, history?.points, b20?.series);
+    void plans; // 图上勾选的方案只用于画买卖点；卡片统计固定算三个方案
+    renderPlanStats(allPlans(candles), candles);
+  }
+  // 三个方案的连续信号（持仓状态用）：按日线与择时数据缓存，拖动缩放时不重算。
+  let plansCache: { key: string; plans: PlanResult[] } | undefined;
+  function allPlans(candles: Candle[]): PlanResult[] {
+    const last = candles.at(-1);
+    const key = `${chartCandles?.code}|${candles.length}|${last?.date}|${last?.close}|${ratioPoints.r2?.length}|${ratioPoints.h1?.length}`;
+    if (plansCache?.key !== key) plansCache = { key, plans: [cybPlan(candles, ratioPoints.r2 ?? []), hsPlan(candles, ratioPoints.h1 ?? []), macdPlan(candles)] };
+    return plansCache.plans;
+  }
+  // 顶部方案卡片里：三个方案按研究口径回测——全历史一行 + 逐年汇总一行（点开看每年明细）。不随图表区间变化。
+  const planStatsBox = document.querySelector('#plan-stats') as HTMLElement;
+  const expandedYears = new Set<string>();
+  const backtestCache = new Map<string, { full?: PlanBacktest; yearly: ReturnType<typeof backtestPlanYearly> }>();
+  let lastPlanStats: [PlanResult[], Candle[]] | undefined;
+  planTagsBox.addEventListener('click', event => {
+    const toggle = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-years]');
+    if (!toggle || !lastPlanStats) return;
+    const key = toggle.dataset.years!;
+    if (expandedYears.has(key)) expandedYears.delete(key); else expandedYears.add(key);
+    renderPlanStats(...lastPlanStats);
+    planTagsBox.querySelector<HTMLButtonElement>(`[data-years="${key}"]`)?.focus({ preventScroll: true });
+  });
+  function planBacktests(plan: PlanResult, candles: Candle[]) {
+    const points = plan.key === 'cyb' ? ratioPoints.r2 ?? [] : ratioPoints.h1 ?? [];
+    const last = candles.at(-1);
+    const cacheKey = `${chartCandles?.code}|${plan.key}|${candles.length}|${last?.date}|${last?.close}|${points.length}|${points.at(-1)?.date}`;
+    let hit = backtestCache.get(cacheKey);
+    if (!hit) {
+      const bull = bullLookup(points);
+      // 只算已平仓的交易：未卖出的一笔先当作没买、按空仓算到最新一天，卖出后再计入（与分组统计同一口径）
+      hit = { full: backtestPlan(plan.key, candles, bull, undefined, { closedOnly: true }), yearly: backtestPlanYearly(plan.key, candles, bull, { closedOnly: true }) };
+      backtestCache.clear(); // 只留当前这一组，避免拖动时无限增长
+      backtestCache.set(cacheKey, hit);
+    }
+    return hit;
+  }
+  // 分组标签后面的持仓徽章：按全历史连续信号判断当前持仓 / 空仓 / 待买入；对应买卖点未勾选时只提示。
+  function renderHoldBadges(plans: PlanResult[], candles: Candle[]) {
+    document.querySelectorAll<HTMLElement>('.plan-hold[data-plan]').forEach(badge => {
+      const plan = plans.find(item => item.key === badge.dataset.plan);
+      if (!plan) { badge.textContent = ''; return; }
+      const open = planStats(planTrades(plan.signals, candles)).open;
+      if (open) {
+        const ret = `${open.ret > 0 ? '+' : ''}${(open.ret * 100).toFixed(1)}%`;
+        badge.className = 'plan-hold holding';
+        badge.innerHTML = `持仓中<em>${open.buyDate.slice(5)} 买入</em><b class="${open.ret > 0 ? 'up' : open.ret < 0 ? 'down' : ''}">${ret}</b>`;
+      } else if (plan.pendingBuy) {
+        badge.className = 'plan-hold pending'; badge.innerHTML = `待买入<em>${plan.pendingBuy.reason}，下一交易日开盘</em>`;
+      } else {
+        badge.className = 'plan-hold flat'; badge.textContent = '空仓';
+      }
+    });
+  }
+  function renderPlanStats(plans: PlanResult[], candles: Candle[]) {
+    lastPlanStats = [plans, candles];
+    renderHoldBadges(plans, candles);
+    planStatsBox.hidden = !plans.length;
+    if (!plans.length) { planStatsBox.innerHTML = ''; return; }
+    const pctText = (value: number | undefined, signed = true) => value === undefined ? '—' : `${signed && value > 0 ? '+' : ''}${(value * 100).toFixed(1)}%`;
+    const cls = (value: number | undefined) => value === undefined ? '' : value > 0 ? 'up' : value < 0 ? 'down' : '';
+    const num = (value: number | undefined) => value === undefined ? '—' : value.toFixed(2);
+    // 逐年回测不满一年，没有年化与卡玛，表中不列这两项。
+    const cells = (r: PlanBacktest) =>
+      `<td class="${cls(r.total)}"><b>${pctText(r.total)}</b></td>`
+      + `<td class="${cls(r.mdd)}">${pctText(r.mdd)}</td>`
+      + `<td class="${cls(r.hold)}">${pctText(r.hold)}</td>`
+      + `<td>${r.natural ? `${r.natural}（${r.wins} / ${r.natural - r.wins}）` : '0'}</td><td>${pctText(r.winRate, false)}</td><td>${num(r.payoff)}</td><td class="${cls(r.avgRet)}">${pctText(r.avgRet)}</td>`
+      + `<td><span class="${cls(r.best)}">${pctText(r.best)}</span> / <span class="${cls(r.worst)}">${pctText(r.worst)}</span></td>`;
+    const statsOf = (plan: PlanResult) => {
+      const { full, yearly } = planBacktests(plan, candles);
+      const metric = (label: string, value: string, tone = '', tip = '') => `<div class="plan-metric"${tip ? ` title="${tip}"` : ''}><dt>${label}</dt><dd class="${tone}">${value}</dd></div>`;
+      const overview = full
+        ? `<div class="plan-period"><span>全历史回测</span><span>${full.first} — ${full.last}<i>·</i>${full.years.toFixed(1)} 年${plan.holding ? '<i>·</i>未卖出的一笔暂不计入' : ''}</span></div>`
+          + `<dl class="plan-metrics">${metric('累计收益', pctText(full.total), cls(full.total))}${metric('年化收益', pctText(full.cagr), cls(full.cagr))}${metric('最大回撤', pctText(full.mdd), cls(full.mdd))}${metric('卡玛比率', num(full.calmar), '', '年化收益 ÷ 最大回撤的绝对值')}</dl>`
+          + `<dl class="plan-secondary">${metric('一直持有', pctText(full.hold), cls(full.hold))}${metric('完成交易', `${full.natural}<small>（${full.wins}赚 / ${full.natural - full.wins}亏）</small>`)}${metric('胜率', pctText(full.winRate, false))}${metric('盈亏比', num(full.payoff))}${metric('单笔最好', pctText(full.best), cls(full.best))}${metric('单笔最差', pctText(full.worst), cls(full.worst))}</dl>`
+        : '<p class="plan-empty">上市不足 240 个交易日，暂无全历史回测</p>';
+      const sum = yearlySummary(yearly), open_ = expandedYears.has(plan.key);
+      const summary = yearly.length
+        ? `<div class="plan-year-head"><button type="button" class="year-toggle" data-years="${plan.key}" aria-expanded="${open_}" aria-controls="plan-years-${plan.key}"><span class="year-chevron" aria-hidden="true">›</span>年度表现<span class="year-toggle-hint">${open_ ? '收起' : '展开'}</span></button>`
+          + `<div class="year-summary"><span><b>${sum.positive} / ${sum.years}</b> 年盈利</span><span>平均 <b class="${cls(sum.avg)}">${pctText(sum.avg)}</b></span><span>最差 <b class="${cls(sum.worst)}">${pctText(sum.worst)}</b></span></div></div>`
+        : '';
+      const yearRows = open_ ? yearly.map(({ year, result }) => `<tr class="year-row"><th scope="row" title="${result.first} ~ ${result.last}">${year}${result.sessions < 200 ? ` <span class="muted">（${result.sessions} 日）</span>` : ''}</th>${cells(result)}</tr>`).join('') : '';
+      return overview + summary + `<div id="plan-years-${plan.key}" class="plan-stats-scroll"${open_ ? '' : ' hidden'} tabindex="0" role="region" aria-label="${PLAN_DEFS.find(def => def.key === plan.key)!.name}年度回测明细"><table><thead><tr><th scope="col">年份</th><th scope="col">收益</th><th scope="col">最大回撤</th><th scope="col">一直持有</th><th scope="col">完成交易（赚 / 亏）</th><th scope="col">胜率</th><th scope="col">盈亏比</th><th scope="col">单笔平均</th><th scope="col">单笔最好 / 最差</th></tr></thead><tbody>${yearRows}</tbody></table></div>`;
+    };
+    // 标签上的收益摘要、最优高亮、勾选框状态
+    // 「卡玛最优」按已平仓的交易比较（全历史回测已截到未平仓那笔开仓前）。
+    const calmarOf = new Map(plans.map(plan => [plan.key, planBacktests(plan, candles).full?.calmar ?? -Infinity]));
+    const bestKey = [...calmarOf.entries()].sort((a, b) => b[1] - a[1])[0];
+    for (const plan of plans) {
+      const block = planTagsBox.querySelector<HTMLElement>(`[data-plan-block="${plan.key}"]`);
+      block?.classList.toggle('is-best', !!bestKey && bestKey[1] > -Infinity && bestKey[0] === plan.key);
+      const table = planTagsBox.querySelector<HTMLElement>(`[data-plan-stats="${plan.key}"]`);
+      if (table) {
+        table.innerHTML = statsOf(plan);
+        // 未取整的指标，供核对与分组统计读取
+        const { full, yearly } = planBacktests(plan, candles), sum = yearlySummary(yearly);
+        table.dataset.metrics = JSON.stringify({ first: full?.first, last: full?.last, cagr: full?.cagr, mdd: full?.mdd, calmar: full?.calmar, total: full?.total, years: sum.years, positive: sum.positive, avg: sum.avg, worst: sum.worst, yearly: yearly.map(({ year, result }) => [year, result.total]) });
+      }
+      const def = PLAN_DEFS.find(item => item.key === plan.key)!;
+      const view = planTagsBox.querySelector<HTMLInputElement>(`[data-plan-view="${plan.key}"]`);
+      if (view) view.checked = (document.querySelector(def.trades) as HTMLInputElement).checked;
+    }
+    planStatsBox.innerHTML = '<details class="plan-method"><summary>回测口径与指标说明</summary><div class="plan-note">回测与研究口径一致：满仓进出、单边 0.1% 成本、上市第 121 根日线起交易。逐年 = 每个自然年单独回测：年初空仓起算、年末收盘平仓，当年可交易日不足 120 天不计。只算已平仓的交易：最后一笔还没卖出时先不计入（当作空仓，照样算到最新一天），卖出后再计入。年化需满一年；卡玛 = 年化 ÷ |最大回撤|；盈亏比 = 平均盈利 ÷ |平均亏损|；单笔平均 = 已完成交易收益的算术平均（不含期末强制平仓）；一直持有 = 同一时段首日次日开盘买入、末日收盘卖出。</div></details>';
+  }
+
+  function bindRange() {
+    document.querySelector('.range-presets')!.addEventListener('click', event => {
+      const button = (event.target as HTMLElement).closest('button');
+      if (!button || !chartInput) return;
+      showRangeNote('');
+      const key = button.dataset.range!;
+      rangeKey = key;
+      rangeTo = undefined;
+      const latest = chartCandles?.candles.at(-1)?.date;
+      rangeFrom = key === 'all' ? ALL_FROM : latest ? monthsBefore(latest, Number(key)) : undefined;
+      void drawEquity();
+    });
+    const onDateChange = () => {
+      if (!chartInput) return;
+      const from = rangeFromInput.value, to = rangeToInput.value;
+      if (!from || !to) { showRangeNote('请选择完整的起止日期'); void drawEquity(); return; }
+      if (from > to) { showRangeNote('日期范围有误：起点不能晚于终点'); void drawEquity(); return; } // 恢复为原区间
+      showRangeNote('');
+      rangeKey = 'custom'; rangeFrom = from; rangeTo = to;
+      void drawEquity();
+    };
+    rangeFromInput.addEventListener('change', onDateChange);
+    rangeToInput.addEventListener('change', onDateChange);
+  }
+  bindRange();
+
+  // ---------- 日K拖动平移、缩放 ----------
+  // 鼠标拖动 / 单指左右滑动平移；双指捏合、⌘/Ctrl + 滚轮（触控板捏合同样如此）缩放；触控板左右滑动或 Shift + 滚轮平移；也可用按钮。
+  // 只改显示区间（起止日期），用已取的日线同步重绘；拖到已取日线的最左端松手时再按区间向前补取行情。
+  function currentViewport(): Viewport | undefined {
+    if (!chartInput || !chartCandles?.candles.length) return undefined;
+    const candles = chartCandles.candles, from = rangeFrom ?? chartInput.openDate;
+    let start = candles.findIndex(candle => candle.date >= from); if (start < 0) start = candles.length - 1;
+    let end = candles.length - 1;
+    if (rangeTo) { while (end > start && candles[end].date > rangeTo) end--; }
+    return { start, end };
+  }
+  let viewFrame = 0;
+  function applyViewport(view: Viewport) {
+    const candles = chartCandles?.candles;
+    if (!candles?.length || view.end < view.start) return;
+    rangeFrom = candles[view.start].date;
+    rangeTo = view.end >= candles.length - 1 ? undefined : candles[view.end].date; // 右端在最新一根时继续跟随最新行情
+    rangeKey = 'custom'; showRangeNote('');
+    if (!viewFrame) viewFrame = requestAnimationFrame(() => { viewFrame = 0; renderChart(); });
+  }
+  // 松手后：左端已到已取日线的第一根，按新区间向前补取（drawEquity 会多取 6 个月）。
+  function settleViewport() {
+    const view = currentViewport();
+    if (view && view.start === 0) void drawEquity();
+  }
+  const zoomBy = (factor: number, anchor = .5) => { const view = currentViewport(); if (view) applyViewport(zoomViewport(chartCandles!.candles.length, view, factor, anchor)); };
+  const panBy = (delta: number) => { const view = currentViewport(); if (view) applyViewport(panViewport(chartCandles!.candles.length, view, delta)); };
+  // 指针位置换算：viewBox 坐标、相对绘图区的比例、每根日线的宽度
+  function plotGeometry(clientX: number) {
+    const bounds = equitySvg.getBoundingClientRect(), data = equitySvg.dataset;
+    const scale = Number(data.viewWidth) / bounds.width, left = Number(data.plotLeft), plotWidth = Number(data.plotWidth), count = Number(data.plotCount);
+    const xx = (clientX - bounds.left) * scale;
+    return { scale, slot: plotWidth / Math.max(1, count), anchor: Math.min(1, Math.max(0, (xx - left) / plotWidth)) };
+  }
+  function bindPanZoom() {
+    equitySvg.addEventListener('wheel', event => {
+      if (!currentViewport()) return;
+      if (event.ctrlKey || event.metaKey) {
+        event.preventDefault();
+        zoomBy(Math.exp(Math.max(-50, Math.min(50, event.deltaY)) * .006), plotGeometry(event.clientX).anchor); // 鼠标滚轮一格约 ±35%，触控板捏合更细腻
+      } else if (event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+        event.preventDefault();
+        const { scale, slot } = plotGeometry(event.clientX);
+        panBy((event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX) * scale / slot);
+        clearTimeout(wheelSettle); wheelSettle = setTimeout(settleViewport, 300);
+      } // 普通竖向滚轮照常滚动页面
+    }, { passive: false });
+    let wheelSettle: ReturnType<typeof setTimeout> | undefined;
+    const pointers = new Map<number, number>(); // pointerId → clientX
+    let drag: { x: number; view: Viewport; moved: boolean } | undefined;
+    let pinch: { distance: number; view: Viewport; anchor: number } | undefined;
+    const spread = () => { const xs = [...pointers.values()]; return Math.max(8, Math.abs(xs[0] - xs[1])); };
+    equitySvg.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      const view = currentViewport();
+      if (!view) return;
+      pointers.set(event.pointerId, event.clientX);
+      if (pointers.size === 1) { drag = { x: event.clientX, view, moved: false }; pinch = undefined; }
+      else if (pointers.size === 2) {
+        const xs = [...pointers.values()];
+        drag = undefined; pinch = { distance: spread(), view, anchor: plotGeometry((xs[0] + xs[1]) / 2).anchor };
+      }
+      try { equitySvg.setPointerCapture(event.pointerId); } catch { /* 部分浏览器对 SVG 子元素不支持 */ }
+    });
+    equitySvg.addEventListener('pointermove', event => {
+      if (!pointers.has(event.pointerId) || !chartCandles) return;
+      pointers.set(event.pointerId, event.clientX);
+      if (pinch && pointers.size >= 2) {
+        applyViewport(zoomViewport(chartCandles.candles.length, pinch.view, pinch.distance / spread(), pinch.anchor));
+      } else if (drag) {
+        const dx = event.clientX - drag.x;
+        if (!drag.moved && Math.abs(dx) < 4) return; // 小幅移动仍当作点击查看十字光标
+        drag.moved = true; equitySvg.style.cursor = 'grabbing';
+        const { scale, slot } = plotGeometry(event.clientX);
+        applyViewport(panViewport(chartCandles.candles.length, drag.view, -dx * scale / slot)); // 向右拖看更早的日期
+      }
+    });
+    const release = (event: PointerEvent) => {
+      if (!pointers.delete(event.pointerId)) return;
+      const changed = drag?.moved || !!pinch;
+      // 双指松开一指：剩下的手指从当前位置接着平移
+      if (pointers.size === 1 && pinch) { const x = [...pointers.values()][0], view = currentViewport(); pinch = undefined; drag = view ? { x, view, moved: true } : undefined; return; }
+      if (!pointers.size) { drag = undefined; pinch = undefined; equitySvg.style.cursor = ''; if (changed) settleViewport(); }
+    };
+    equitySvg.addEventListener('pointerup', release);
+    equitySvg.addEventListener('pointercancel', release);
+  }
+  bindPanZoom();
+
+  // ---------- 支撑 / 压力区间 ----------
+  const levelsPanel = document.querySelector('#levels-panel') as HTMLElement;
+  const levelsNote = document.querySelector('#levels-note') as HTMLElement;
+  let levelsDirty = false; // 用户正在输入、尚未保存时，别的刷新不覆盖输入框
+  type LevelKind = 'support' | 'resistance';
+  const levelPrefix = (kind: LevelKind) => kind === 'support' ? 'S' : 'R';
+  const rowsOf = (kind: LevelKind) => document.querySelector(`#levels-panel .level-rows[data-kind="${kind}"]`) as HTMLElement;
+  const showLevelsNote = (text: string, tone: 'error' | 'hint' | 'ok' = 'error') => { levelsNote.textContent = text; levelsNote.hidden = !text; levelsNote.className = `levels-note${tone === 'error' ? '' : ` ${tone}`}`; };
+  // 编号按列表顺序生成，增删后重新编号；达到上限时禁用“添加”
+  function renumberLevels(kind: LevelKind) {
+    const rows = [...rowsOf(kind).children] as HTMLElement[];
+    rows.forEach((row, index) => {
+      const name = `${levelPrefix(kind)}${index + 1}`;
+      (row.querySelector('b') as HTMLElement).textContent = name;
+      row.querySelectorAll<HTMLElement>('input, select').forEach(input => input.setAttribute('aria-label', `${name} ${({ low: '下沿', high: '上沿', note: '备注', strength: '强度' } as Record<string, string>)[input.dataset.field!]}`));
+    });
+    (document.querySelector(`#levels-panel .level-add[data-kind="${kind}"]`) as HTMLButtonElement).disabled = rows.length >= MAX_LEVELS;
+  }
+  function addLevelRow(kind: LevelKind, level?: { low: number; high: number; note?: string }) {
+    const row = document.createElement('div');
+    row.className = 'level-row';
+    row.innerHTML = '<b></b><input type="number" step="0.001" min="0" inputmode="decimal" placeholder="下沿" data-field="low"><span>~</span>'
+      + '<input type="number" step="0.001" min="0" inputmode="decimal" placeholder="上沿" data-field="high">'
+      + '<select class="level-strength" data-field="strength"><option value="1">弱 ★☆☆</option><option value="2" selected>中 ★★☆</option><option value="3">强 ★★★</option></select>'
+      + '<input type="text" maxlength="30" placeholder="备注（可选）" class="level-note" data-field="note"><button type="button" class="level-del" aria-label="删除">×</button>';
+    (row.querySelector('[data-field="low"]') as HTMLInputElement).value = level ? String(level.low) : '';
+    (row.querySelector('[data-field="high"]') as HTMLInputElement).value = level ? String(level.high) : '';
+    (row.querySelector('[data-field="note"]') as HTMLInputElement).value = level?.note ?? '';
+    (row.querySelector('[data-field="strength"]') as HTMLSelectElement).value = String(level?.strength ?? 2);
+    rowsOf(kind).append(row);
+    renumberLevels(kind);
+  }
+  function fillLevels(levels?: Levels) {
+    for (const kind of ['support', 'resistance'] as const) {
+      rowsOf(kind).replaceChildren();
+      const list = levels?.[kind] ?? [];
+      list.forEach(level => addLevelRow(kind, level));
+      if (!list.length) addLevelRow(kind); // 没有区间时默认留一个空行，方便直接填写
+    }
+  }
+  function readLevelsForm() {
+    const form = { support: [] as { low: string; high: string; note: string; strength: string }[], resistance: [] as { low: string; high: string; note: string; strength: string }[] };
+    for (const kind of ['support', 'resistance'] as const) for (const row of [...rowsOf(kind).children]) {
+      const get = (field: string) => (row.querySelector(`[data-field="${field}"]`) as HTMLInputElement | HTMLSelectElement).value;
+      form[kind].push({ low: get('low'), high: get('high'), note: get('note'), strength: get('strength') });
+    }
+    return form;
+  }
+  async function saveLevels(levels: Levels | undefined) {
+    if (!record || viewBackup || !chartInput) return;
+    editRevision++; // 保存期间到达的行情刷新结果会被丢弃，避免覆盖
+    record = { ...record, levels, updatedAt: new Date().toISOString() };
+    saveRecord(record);
+    levelsDirty = false;
+    chartInput = { ...chartInput, levels };
+    fillLevels(levels); // 按保存后的结果重建列表：忽略的空行消失，编号重新排列
+    void drawEquity(); // 只重绘曲线，不重算回测
+    // 支撑高于现价、压力低于现价：只提示，不拦截（突破后角色会互换）
+    const current = record.result.current, odd = [
+      ...(levels?.support ?? []).flatMap((level, index) => level.low > current ? [`S${index + 1}`] : []),
+      ...(levels?.resistance ?? []).flatMap((level, index) => level.high < current ? [`R${index + 1}`] : []),
+    ];
+    const oddText = odd.length ? `提示：${odd.join('、')} 的位置与现价关系和名称相反，仍按你的设置显示。` : '';
+    showLevelsNote('已保存到本机，正在同步到云端数据库…', 'hint');
+    const problem = await pushRecord(record, '区间');
+    if (problem) showLevelsNote(`${problem}${oddText}`, 'hint');
+    else showLevelsNote(`已保存，并已同步到云端数据库。${oddText}`, odd.length ? 'hint' : 'ok');
+  }
+  function bindLevels() {
+    levelsPanel.addEventListener('input', () => { levelsDirty = true; showLevelsNote(''); });
+    levelsPanel.addEventListener('click', event => {
+      const target = event.target as HTMLElement;
+      const add = target.closest('.level-add') as HTMLButtonElement | null;
+      if (add) { addLevelRow(add.dataset.kind as LevelKind); levelsDirty = true; showLevelsNote(''); return; }
+      const del = target.closest('.level-del');
+      if (del) {
+        const row = del.closest('.level-row') as HTMLElement, kind = (row.parentElement as HTMLElement).dataset.kind as LevelKind;
+        row.remove();
+        if (!rowsOf(kind).children.length) addLevelRow(kind); // 删光后留一个空行
+        renumberLevels(kind); levelsDirty = true; showLevelsNote('');
+      }
+    });
+    document.querySelector('#levels-save')!.addEventListener('click', () => {
+      const { levels, error } = parseLevels(readLevelsForm());
+      if (error) { showLevelsNote(error); return; }
+      void saveLevels(levels);
+    });
+    document.querySelector('#levels-clear')!.addEventListener('click', () => {
+      if (!chartInput?.levels && !levelsDirty) return;
+      fillLevels(undefined);
+      void saveLevels(undefined);
+    });
+  }
+  bindLevels();
+
+  // ---------- 斐波那契 ----------
+  const fibPanel = document.querySelector('#fib-panel') as HTMLElement;
+  const fibNote = document.querySelector('#fib-note') as HTMLElement;
+  const viewLevelsBox = document.querySelector('#view-levels') as HTMLInputElement;
+  const viewFibBox = document.querySelector('#view-fib') as HTMLInputElement;
+  const viewGridBox = document.querySelector('#view-grid') as HTMLInputElement;
+  const fibEl = (id: string) => document.querySelector(`#fib-${id}`) as HTMLInputElement;
+  const fibSelect = document.querySelector('#fib-set') as HTMLSelectElement;
+  const fibExtBoxes = () => [...document.querySelectorAll<HTMLInputElement>('input[name="fib-ext"]')];
+  let fibSets: FibSet[] = []; // 已保存的各组
+  let fibNewId: string | undefined; // 正在新建、尚未保存的一组
+  let fibDraft: Fib | undefined; // 已「确认」但尚未保存的斐波那契：只在图中显示，刷新行情时保持
+  let fibDirty = false;
+  const activeSetOf = (sets: FibSet[], view?: View) => sets.find(item => item.id === view?.fibActive) ?? sets[0];
+  // 图中显示的斐波那契：已确认的草稿优先；新建中没有草稿则不显示；否则是选中的那一组。
+  const fibNow = (item: SavedRecord) => fibDraft ?? (fibNewId ? undefined : activeSetOf(normalizeFibSets(item), normalizeView(item.view))?.fib);
+  const newFibId = () => `f${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
+  const showFibNote = (text: string, tone: 'error' | 'hint' | 'ok' = 'error') => { fibNote.textContent = text; fibNote.hidden = !text; fibNote.className = `levels-note${tone === 'error' ? '' : ` ${tone}`}`; };
+  function fillFib(fib?: Fib) {
+    fibEl('start-date').value = fib?.start.date ?? ''; fibEl('start-price').value = fib ? String(fib.start.price) : '';
+    fibEl('end-date').value = fib?.end.date ?? ''; fibEl('end-price').value = fib ? String(fib.end.price) : '';
+    fibExtBoxes().forEach(box => { box.checked = fib ? fib.ext.includes(Number(box.value)) : true; });
+  }
+  function readFibForm() {
+    return { startPrice: fibEl('start-price').value, startDate: fibEl('start-date').value, endPrice: fibEl('end-price').value, endDate: fibEl('end-date').value, ext: fibExtBoxes().filter(box => box.checked).map(box => Number(box.value)) };
+  }
+  // 读取并校验输入；价格都留空而两个日期都填了时，按日期从日线里自动取高低点并回填输入框。
+  async function resolveFibForm(): Promise<{ fib?: Fib; error?: string }> {
+    const form = readFibForm();
+    const noPrice = !form.startPrice.trim() && !form.endPrice.trim();
+    if (!noPrice || (!form.startDate && !form.endDate)) return parseFib(form);
+    if (!form.startDate || !form.endDate) return { error: '只按日期设置时，起点和终点两个日期都要填' };
+    if (!chartInput) return { error: '页面还没加载完' };
+    showFibNote('正在按日期读取K线…', 'hint');
+    try {
+      const begin = new Date(`${[form.startDate, form.endDate].sort()[0]}T00:00:00Z`); begin.setUTCDate(begin.getUTCDate() - 10); // 往前多取几天，便于非交易日取前一个交易日
+      const candles = mergeQuote(await getCandles(chartInput.code, begin.toISOString().slice(0, 10)), (await fetchQuotes([chartInput.code])).get(chartInput.code));
+      const result = fibFromDates(candles, form.startDate, form.endDate);
+      if (!result.fib) return result;
+      const fib = { ...result.fib, ext: form.ext };
+      fillFib(fib); // 回填取到的价格与实际的交易日期，延长线勾选保持用户的选择
+      fibDirty = true;
+      return { fib };
+    } catch { return { error: '行情获取失败，请稍后再试或手动输入价格' }; }
+  }
+  // 下拉与名称框：列出已保存的各组，新建中追加一项「（新建，未保存）」。
+  function renderFibSelect(setName = true) {
+    const active = activeSetOf(fibSets, chartInput?.view);
+    fibSelect.innerHTML = fibSets.map(item => `<option value="${item.id}">${item.name.replace(/[<>&"]/g, '')}</option>`).join('')
+      + (fibNewId || !fibSets.length ? '<option value="__new">（新建，未保存）</option>' : '');
+    fibSelect.value = fibNewId || !fibSets.length ? '__new' : active!.id;
+    if (setName) fibEl('name').value = fibNewId || !fibSets.length ? `斐波那契 ${fibSets.length + 1}` : active!.name;
+    (document.querySelector('#fib-new') as HTMLButtonElement).disabled = fibSets.length >= MAX_FIB_SETS;
+    (document.querySelector('#fib-delete') as HTMLButtonElement).hidden = !fibSets.length && !fibNewId;
+  }
+  function syncViewBoxes() {
+    if (!chartInput) return;
+    const now = shown(chartInput);
+    viewLevelsBox.checked = now.levels; viewFibBox.checked = now.fib; viewGridBox.checked = now.grid;
+    syncPanels();
+  }
+  // 编辑面板只在勾选对应显示开关时出现；备份视图只读，始终隐藏。
+  function syncPanels() {
+    levelsPanel.hidden = !!viewBackup || !viewLevelsBox.checked;
+    fibPanel.hidden = !!viewBackup || !viewFibBox.checked;
+  }
+  // 保存本记录的修改（本机 + 云端）；备份视图只读，不保存。
+  async function persistRecord(patch: Partial<SavedRecord>, what: string, note: (text: string, tone?: 'error' | 'hint' | 'ok') => void) {
+    if (!record || viewBackup) return;
+    editRevision++; // 保存期间到达的行情刷新结果会被丢弃，避免覆盖
+    record = { ...record, ...patch, updatedAt: new Date().toISOString() };
+    saveRecord(record);
+    note('已保存到本机，正在同步到云端数据库…', 'hint');
+    const problem = await pushRecord(record, what);
+    if (problem) note(problem, 'hint'); else note('已保存，并已同步到云端数据库。', 'ok');
+  }
+  // 写入各组并选中其中一组（sets 为空表示全部删除）；早期单组字段 fib 一并清掉。
+  async function commitFibSets(sets: FibSet[], activeId: string | undefined) {
+    if (!record || viewBackup || !chartInput) return;
+    const view: View = { ...chartInput.view, ...(activeId ? { fib: true, fibActive: activeId } : { fibActive: undefined }) };
+    fibSets = sets; fibNewId = undefined; fibDraft = undefined; fibDirty = false;
+    const active = activeSetOf(sets, view);
+    chartInput = { ...chartInput, fib: active?.fib, view };
+    fillFib(active?.fib); renderFibSelect(); syncViewBoxes();
+    void drawEquity();
+    await persistRecord({ fibs: sets.length ? sets : undefined, fib: undefined, view }, '斐波那契', showFibNote);
+  }
+  function bindFib() {
+    fibPanel.addEventListener('input', () => { fibDirty = true; showFibNote(fibDraft ? '输入已修改，点“确认”更新图中显示' : '', 'hint'); });
+    // 切换设置：选中另一组，输入框与图中显示都换成那一组。
+    fibSelect.addEventListener('change', () => {
+      if (!chartInput || fibSelect.value === '__new') return;
+      const picked = fibSets.find(item => item.id === fibSelect.value);
+      if (!picked) return;
+      fibNewId = undefined; fibDraft = undefined; fibDirty = false; showFibNote('');
+      const view: View = { ...chartInput.view, fib: true, fibActive: picked.id };
+      chartInput = { ...chartInput, fib: picked.fib, view };
+      fillFib(picked.fib); renderFibSelect(); syncViewBoxes(); void drawEquity();
+      // 切换只是换看哪一组，不改各组内容：不上传、不改修改时间，只在本机记住选择；下次保存时一起带上。
+      if (!viewBackup && record) { record = { ...record, view }; saveRecord(record); }
+    });
+    document.querySelector('#fib-new')!.addEventListener('click', () => {
+      if (!chartInput || fibSets.length >= MAX_FIB_SETS) return;
+      fibNewId = newFibId(); fibDraft = undefined; fibDirty = false;
+      chartInput = { ...chartInput, fib: undefined };
+      fillFib(undefined); renderFibSelect(); void drawEquity();
+      showFibNote('已新建一组：填写起点、终点后点“确认”看效果，满意再“保存到云端”', 'hint');
+    });
+    document.querySelector('#fib-delete')!.addEventListener('click', () => {
+      if (!chartInput) return;
+      if (fibNewId || !fibSets.length) { // 放弃新建中的一组，回到已保存的选中项
+        fibNewId = undefined; fibDraft = undefined; fibDirty = false; showFibNote('');
+        const active = activeSetOf(fibSets, chartInput.view);
+        chartInput = { ...chartInput, fib: active?.fib };
+        fillFib(active?.fib); renderFibSelect(); void drawEquity();
+        return;
+      }
+      const active = activeSetOf(fibSets, chartInput.view)!;
+      if (!confirm(`删除斐波那契设置「${active.name}」？`)) return;
+      const rest = fibSets.filter(item => item.id !== active.id);
+      void commitFibSets(rest, rest[0]?.id);
+    });
+    // 确认：按当前输入在图中显示，先看效果；不保存、不上传，刷新页面即恢复为已保存的设置。
+    document.querySelector('#fib-confirm')!.addEventListener('click', async () => {
+      if (!chartInput) return;
+      const { fib, error } = await resolveFibForm();
+      if (error) { showFibNote(error); return; }
+      if (!fib) { showFibNote('请填写起点、终点价格，或只填两个日期由程序自动取高低点'); return; }
+      fibDraft = fib; fibDirty = false;
+      chartInput = { ...chartInput, fib, view: { ...chartInput.view, fib: true } };
+      syncViewBoxes(); void drawEquity();
+      showFibNote('已在图中显示（尚未保存）；满意后点“保存到云端”', 'hint');
+    });
+    document.querySelector('#fib-save')!.addEventListener('click', async () => {
+      const { fib, error } = await resolveFibForm();
+      if (error) { showFibNote(error); return; }
+      if (!fib) { showFibNote('请填写起点、终点价格，或只填两个日期由程序自动取高低点'); return; }
+      const name = fibEl('name').value.trim().slice(0, 12) || `斐波那契 ${fibSets.length + 1}`;
+      const active = fibNewId || !fibSets.length ? undefined : activeSetOf(fibSets, chartInput?.view);
+      if (active) { void commitFibSets(fibSets.map(item => item.id === active.id ? { ...item, name, fib } : item), active.id); return; }
+      if (fibSets.length >= MAX_FIB_SETS) { showFibNote(`最多保存 ${MAX_FIB_SETS} 组`); return; }
+      const id = fibNewId ?? newFibId();
+      void commitFibSets([...fibSets, { id, name, fib }], id);
+    });
+    // 显示开关：立即重绘并保存（备份视图只读，只临时切换）
+    const onView = () => {
+      if (!chartInput) return;
+      const view: View = { ...chartInput.view, levels: viewLevelsBox.checked, fib: viewFibBox.checked, grid: viewGridBox.checked };
+      chartInput = { ...chartInput, view };
+      syncPanels(); void drawEquity();
+      if (!viewBackup) void persistRecord({ view }, '显示设置', showFibNote);
+    };
+    viewLevelsBox.addEventListener('change', onView);
+    viewFibBox.addEventListener('change', onView);
+    viewGridBox.addEventListener('change', onView);
+    const macdBox = document.querySelector('#view-macd') as HTMLInputElement, bandBox = document.querySelector('#view-band') as HTMLInputElement, ma10Box = document.querySelector('#view-ma10') as HTMLInputElement, ma20Box = document.querySelector('#view-ma20') as HTMLInputElement, tradesBox = document.querySelector('#view-macd-trades') as HTMLInputElement, volumeBox = document.querySelector('#view-volume') as HTMLInputElement, r2Box = document.querySelector('#view-r2') as HTMLInputElement, kd10Box = document.querySelector('#view-kd10-trades') as HTMLInputElement, h1Box = document.querySelector('#view-h1') as HTMLInputElement, h1TradesBox = document.querySelector('#view-h1-trades') as HTMLInputElement;
+    const turnoverBox = document.querySelector('#view-turnover-trend') as HTMLInputElement, b20Box = document.querySelector('#view-b20') as HTMLInputElement, b55Box = document.querySelector('#view-b55') as HTMLInputElement, b120Box = document.querySelector('#view-b120') as HTMLInputElement;
+    macdBox.checked = !!indicators.macd; bandBox.checked = !!indicators.band; ma10Box.checked = indicators.ma10 !== false; ma20Box.checked = indicators.ma20 !== false; tradesBox.checked = !!indicators.macdTrades; volumeBox.checked = indicators.volume !== false; r2Box.checked = !!indicators.r2; kd10Box.checked = !!indicators.kd10Trades; h1Box.checked = !!indicators.h1; h1TradesBox.checked = !!indicators.h1Trades;
+    turnoverBox.checked = indicators.turnoverTrend !== false; b20Box.checked = indicators.b20 !== false; b55Box.checked = !!indicators.b55; b120Box.checked = !!indicators.b120;
+    const onIndicator = () => {
+      indicators = { macd: macdBox.checked, band: bandBox.checked, ma10: ma10Box.checked, ma20: ma20Box.checked, macdTrades: tradesBox.checked, volume: volumeBox.checked, turnoverTrend: turnoverBox.checked, b20: b20Box.checked, b55: b55Box.checked, b120: b120Box.checked, r2: r2Box.checked, kd10Trades: kd10Box.checked, h1: h1Box.checked, h1Trades: h1TradesBox.checked };
+      try { localStorage.setItem(INDICATOR_KEY, JSON.stringify(indicators)); } catch { /* 隐私模式等写不进去时只影响记忆 */ }
+      void drawEquity();
+    };
+    macdBox.addEventListener('change', onIndicator);
+    bandBox.addEventListener('change', onIndicator);
+    tradesBox.addEventListener('change', onIndicator);
+    kd10Box.addEventListener('change', onIndicator);
+    volumeBox.addEventListener('change', onIndicator);
+    turnoverBox.addEventListener('change', () => {
+      if (turnoverBox.checked && turnoverHistory?.status === 'failed') turnoverHistory = undefined;
+      onIndicator();
+    });
+    b20Box.addEventListener('change', onIndicator);
+    b55Box.addEventListener('change', onIndicator);
+    b120Box.addEventListener('change', onIndicator);
+    r2Box.addEventListener('change', onIndicator);
+    h1Box.addEventListener('change', onIndicator);
+    h1TradesBox.addEventListener('change', onIndicator);
+    ma10Box.addEventListener('change', onIndicator);
+    ma20Box.addEventListener('change', onIndicator);
+  }
+  bindFib();
+  function drawCompare() {
+    if (!compareBackup) return;
+    renderCompareChart(document.querySelector('#compare-chart') as SVGSVGElement, pureSeries, liveSeries, compareMetric, { date: compareBackup.date, label: '备份点' });
+  }
+  const backupLabelOf = (backup: { at: string }) => new Date(backup.at).toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' }).slice(0, 16);
+  const subtitle = document.querySelector('#subtitle') as HTMLElement;
+  const price = (v?: number) => typeof v === 'number' && Number.isFinite(v) ? `¥${v.toFixed(3)}` : '—';
+  // 行业 ETF 清单进来用 ?code=：本机有该代码的记录就用它（有网格的优先），没有就先用内存里的关注记录（改动时才落盘），再去云端找。
+  const codeParam = new URLSearchParams(location.search).get('code')?.trim();
+  // 链接没带 name 时按 ETF 清单补名字，免得标题只显示代码
+  const nameParam = new URLSearchParams(location.search).get('name')?.trim() || (codeParam ? catalogItemOf(codeParam)?.name ?? '' : '');
+  let record = codeParam && !id ? (recordByCode(codeParam) ?? newWatchRecord(codeParam, nameParam, marketToday())) : readRecords().find(item => item.id === id);
+  if (record && nameParam && (!record.row.name || record.row.name === record.row.code)) record = { ...record, row: { ...record.row, name: nameParam } };
+  if (codeParam && !id) { const back = document.querySelector('#back-link') as HTMLAnchorElement; back.href = '/industry-etf'; back.textContent = '← 返回行业 ETF 清单'; }
+  const urlOf = (item: SavedRecord) => { const next = new URL(location.href); next.searchParams.delete('code'); next.searchParams.delete('name'); next.searchParams.set('id', item.id); return next.toString(); };
+  if (codeParam && !id && record && !record.watch) history.replaceState(null, '', urlOf(record));
+  // 用户修改计数：行情刷新期间用户做过修改就丢弃刷新结果；备份规则升级等后台改动不计入。
+  let editRevision = 0;
+
+  function showNote(text: string) {
+    const note = document.querySelector('#sync-note') as HTMLElement;
+    note.textContent = text; note.hidden = !text;
+  }
+
+  // 分钟线：云端读取最近 30 天内已同步的交易日，按标的只加载一次（切换前复权时重新读取）。
+  const minuteSvg = document.querySelector('#minute-chart') as SVGSVGElement;
+  const minuteDate = document.querySelector('#minute-date') as HTMLSelectElement;
+  const minuteAdjust = document.querySelector('#minute-adjust') as HTMLInputElement;
+  const minuteStatus = document.querySelector('#minute-status') as HTMLElement;
+  let minuteByDate = new Map<string, MinuteBar[]>(), minuteCode = '', minuteRequest = 0;
+  const minuteDaysAgo = (days: number) => { const day = new Date(`${marketToday()}T00:00:00Z`); day.setUTCDate(day.getUTCDate() - days); return day.toISOString().slice(0, 10).replaceAll('-', ''); };
+  // 最近应有行情的工作日：周六/周日回看周五；节假日再由行情源实际返回的最新日期兜底。
+  const latestWeekday = () => {
+    const day = new Date(`${marketToday()}T00:00:00Z`), weekday = day.getUTCDay();
+    if (weekday === 6) day.setUTCDate(day.getUTCDate() - 1);
+    if (weekday === 0) day.setUTCDate(day.getUTCDate() - 2);
+    return day.toISOString().slice(0, 10).replaceAll('-', '');
+  };
+  // 缺口提示：有缺口、或云端长时间没有成功抓取时显示一行；读取状态失败时静默，不影响图表。
+  async function loadMinuteAlert(code: string, id: number) {
+    const alertEl = document.querySelector('#minute-alert') as HTMLElement;
+    alertEl.hidden = true; alertEl.textContent = '';
+    try {
+      const status = await fetchMinuteStatus(code);
+      if (id !== minuteRequest) return;
+      const dateText = (date: string) => `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}`;
+      const parts: string[] = [];
+      if (status.gaps.length) parts.push(`分钟线缺失：${status.gaps.slice(0, 3).map(gap => `${dateText(gap.date)} 缺 ${gap.missing} 根`).join('、')}${status.gaps.length > 3 ? ` 等共 ${status.gaps.length} 天` : ''}（停牌日也会如此显示）`);
+      if (status.stale) parts.push('云端已超过 4 天没有成功抓取分钟线，请检查 Worker 定时任务');
+      alertEl.textContent = parts.join('；'); alertEl.hidden = !parts.length;
+    } catch { /* 状态不可用时不提示 */ }
+  }
+  function renderMinuteDay() {
+    const bars = minuteByDate.get(minuteDate.value) ?? [];
+    renderMinuteChart(minuteSvg, bars);
+    (document.querySelector('#minute-summary') as HTMLElement).innerHTML = minuteSummaryHtml(bars);
+  }
+  async function loadMinute(code: string, force = false) {
+    if (!force && code === minuteCode) return;
+    minuteCode = code;
+    const id = ++minuteRequest;
+    minuteStatus.textContent = '正在读取分钟线…';
+    try {
+      const from = minuteDaysAgo(30), to = minuteDaysAgo(-1), adjust = minuteAdjust.checked ? 'qfq' : 'none', expectedDate = latestWeekday();
+      const hasSyncKey = readSyncKey().length >= 16;
+      let bars: MinuteBar[] = [], usedLiveFallback = false;
+      // 云端不可用或密钥缺失不应阻断直连行情兜底。
+      if (hasSyncKey) {
+        try { bars = await fetchMinuteBars(code, from, to, adjust); } catch { /* 继续尝试直连行情 */ }
+      }
+      // 定时任务主要在收盘后写入。当日数据尚未入库时补抓一次后再读取；已包含当天时完全不发补抓请求。
+      if (hasSyncKey && !bars.some(bar => bar.ts.startsWith(expectedDate))) {
+        minuteStatus.textContent = '最新交易日分钟线尚未同步，正在补取…';
+        try { await syncMinuteBars(code); bars = await fetchMinuteBars(code, from, to, adjust); } catch { /* 保留已读取的历史分钟线 */ }
+      }
+      // 云端补抓仍未写入时直连行情源。云端完全为空时保留直连返回的最近数日，避免日期选择也为空。
+      if (!bars.some(bar => bar.ts.startsWith(expectedDate))) {
+        try {
+          const latestBars = await fetchLatestMinuteBars(code);
+          const cloudLatestDate = bars.reduce((latest, bar) => bar.ts.slice(0, 8) > latest ? bar.ts.slice(0, 8) : latest, '');
+          // 不假设节假日一定有行情：以行情源实际最新日期为准，只补云端最后日期之后的数据。
+          const latest = bars.length ? latestBars.filter(bar => bar.ts.slice(0, 8) > cloudLatestDate) : latestBars;
+          // 直连行情为未复权价。若已有云端前复权分钟线，以同一时刻的价差换算当天数据，保持图表口径一致。
+          const cloudByTs = new Map(bars.map(bar => [bar.ts, bar]));
+          const reference = latestBars.find(bar => cloudByTs.has(bar.ts));
+          const offset = adjust === 'qfq' && reference ? reference.close - cloudByTs.get(reference.ts)!.close : 0;
+          const merged = new Map(bars.map(bar => [bar.ts, bar]));
+          for (const bar of latest) merged.set(bar.ts, { ...bar, open: bar.open - offset, close: bar.close - offset, high: bar.high - offset, low: bar.low - offset });
+          bars = [...merged.values()].sort((a, b) => a.ts.localeCompare(b.ts));
+          usedLiveFallback = latest.length > 0;
+        } catch { /* 直连行情不可用时仍显示已有历史分钟线 */ }
+      }
+      if (id !== minuteRequest) return;
+      minuteByDate = new Map();
+      for (const bar of bars) { const date = bar.ts.slice(0, 8); minuteByDate.set(date, [...(minuteByDate.get(date) ?? []), bar]); }
+      const dates = [...minuteByDate.keys()].sort().reverse(), previous = minuteDate.value;
+      minuteDate.innerHTML = dates.map(date => `<option value="${date}">${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}</option>`).join('');
+      if (dates.includes(previous)) minuteDate.value = previous;
+      void loadMinuteAlert(code, id);
+      minuteStatus.textContent = dates.length
+        ? `${usedLiveFallback ? '已补取最新行情，' : ''}共 ${dates.length} 个交易日${hasSyncKey ? '（最近 30 天内）' : '（直连最新数据）'}`
+        : '暂无该标的的分钟线数据。';
+      renderMinuteDay();
+    } catch (error) {
+      if (id !== minuteRequest) return;
+      minuteCode = ''; minuteByDate = new Map(); minuteDate.innerHTML = '';
+      (document.querySelector('#minute-summary') as HTMLElement).innerHTML = '';
+      minuteStatus.textContent = error instanceof Error ? error.message : '读取分钟线失败。';
+      renderMinuteChart(minuteSvg, []);
+    }
+  }
+  minuteDate.addEventListener('change', renderMinuteDay);
+  minuteAdjust.addEventListener('change', () => void loadMinute(minuteCode, true));
+  new ResizeObserver(() => { if (minuteByDate.size) renderMinuteDay(); }).observe(minuteSvg.parentElement!);
+
+  function render(item: SavedRecord) {
+    const { row, result } = item;
+    void loadMinute(row.code);
+    document.querySelector('#title')!.textContent = `${row.name} · ${row.code}`;
+    // 关注记录（还没有添加网格）：不显示任何网格数据，只留行情曲线、支撑压力、斐波那契和分钟线。
+    document.querySelectorAll<HTMLElement>('#stats, .backup-panel, .history, #view-grid-label').forEach(el => { el.style.display = item.watch ? 'none' : ''; });
+    if (item.watch) {
+      subtitle.textContent = '还没有添加网格 · 只显示行情，可设置支撑压力与斐波那契';
+      chartInput = { series: [], nextBuy: NaN, nextSell: NaN, trades: [], gridStep: { down: 0, up: 0 }, code: row.code, openDate: row.date, levels: normalizeLevels(item.levels), fib: fibNow(item), watch: true, view: fibDraft ? { ...normalizeView(item.view), fib: true } : normalizeView(item.view) };
+      levelsPanel.hidden = fibPanel.hidden = false;
+      if (!levelsDirty) fillLevels(chartInput.levels);
+      fibSets = normalizeFibSets(item);
+      if (!fibDirty) fillFib(chartInput.fib);
+      renderFibSelect(!fibDirty); syncViewBoxes();
+      void drawEquity();
+      return;
+    }
+    const detailLine = `${result.range} · 初始价 ${openingOf(item).price} · 每格金额 ¥${row.gridAmount.toLocaleString('zh-CN')}`;
+    if (viewBackup) {
+      const badge = document.createElement('span'); badge.className = 'view-badge'; badge.textContent = '备份视图';
+      document.querySelector('#title')!.append(badge);
+      subtitle.textContent = `备份于 ${backupLabelOf(viewBackup)} · 备份日 ${viewBackup.date} 之后完全按网格买卖 · ${detailLine}`;
+    } else subtitle.textContent = detailLine;
+    // 反弹买入 / 回落卖出：跌破（突破）步长线后，从最低点反弹（最高点回落）够了才成交，成交价为“最低点 + 反弹”（“最高点 − 回落”）。
+    const current = result.current;
+    const buyArmed = result.lowSince !== undefined, sellArmed = result.highSince !== undefined;
+    const buyReached = buyArmed, sellReached = sellArmed; // 已跌破（突破）步长线、等待反弹（回落）时高亮
+    const gap = (target: number) => `距现价 ${formatPercent((target - current) / current)}`;
+    const moveLine = (label: string, value: number) => `${label} ¥${value.toFixed(3)} · 占现价 ${(value / current * 100).toFixed(2)}%`;
+    const buyLine = tick(result.lastTrade - row.step), sellLine = tick(result.lastTrade + row.step);
+    const buyHint = [buyArmed ? `已跌破步长线 · 最低 ¥${result.lowSince!.toFixed(3)} · 反弹到 ¥${result.nextBuy.toFixed(3)} 即买入 · ${gap(result.nextBuy)}` : `需先跌到 ¥${buyLine.toFixed(3)}，再反弹 ¥${row.rebound.toFixed(3)} 即买入 · ${gap(buyLine)}`, moveLine('反弹', row.rebound)];
+    const sellHint = [sellArmed ? `已突破步长线 · 最高 ¥${result.highSince!.toFixed(3)} · 回落到 ¥${result.nextSell.toFixed(3)} 即卖出 · ${gap(result.nextSell)}` : `需先涨到 ¥${sellLine.toFixed(3)}，再回落 ¥${row.pullback.toFixed(3)} 即卖出 · ${gap(sellLine)}`, moveLine('回落', row.pullback)];
+    const hint = (lines: string[]) => lines.map(line => `<span class="step-hint">${line}</span>`).join('');
+    const reportLinks: Record<string, { href: string; title: string }> = {
+      '159146': { href: 'https://businessweb-c0u.pages.dev/notes/159146-electric-power-etf-analysis', title: '查看 159146 估值、持仓与趋势全面分析完善版' },
+      '516650': { href: 'https://businessweb-c0u.pages.dev/notes/516650-nonferrous-metals-etf-analysis', title: '查看 516650 估值、持仓与趋势全面分析完善版' },
+      '600096': { href: 'https://businessweb-c0u.pages.dev/notes/600096-yuntianhua-analysis', title: '查看 600096 短中期买卖点分析审核修订版' },
+      '600989': { href: 'https://businessweb-c0u.pages.dev/notes/600989-baofeng-energy-analysis', title: '查看 600989 短中期买卖点分析审核修订版' },
+      '601318': { href: 'https://businessweb-c0u.pages.dev/notes/601318-ping-an-analysis', title: '查看 601318 短中期买卖点分析审核修订版' },
+      '562500': { href: 'https://businessweb-c0u.pages.dev/notes/562500-robot-etf-analysis', title: '查看 562500 估值、持仓与趋势全面分析完善版' },
+      '159566': { href: 'https://businessweb-c0u.pages.dev/notes/159566-energy-storage-battery-etf-analysis', title: '查看 159566 估值、持仓与趋势全面分析完善版' },
+      '516750': { href: 'https://businessweb-c0u.pages.dev/notes/516750-building-materials-etf-analysis', title: '查看 516750 估值、持仓与趋势全面分析完善版' },
+      '159865': { href: 'https://businessweb-c0u.pages.dev/notes/159865-livestock-etf-analysis', title: '查看 159865 估值、持仓与趋势全面分析完善版' },
+      '159259': { href: 'https://businessweb-c0u.pages.dev/notes/159259-growth-etf-analysis', title: '查看 159259 估值、持仓与趋势全面分析完善版' },
+      '159928': { href: 'https://businessweb-c0u.pages.dev/notes/159928-consumer-etf-analysis', title: '查看 159928 估值、持仓与趋势全面分析完善版' },
+      '513180': { href: 'https://businessweb-c0u.pages.dev/notes/513180-hang-seng-tech-etf-analysis', title: '查看 513180 估值、持仓与趋势全面分析完善版' },
+    };
+    const reportLink = reportLinks[row.code.trim()];
+    const currentPrice = reportLink
+      ? `<a class="price-report-link" href="${reportLink.href}" target="_blank" rel="noopener" title="${reportLink.title}"><strong>${price(current)}</strong><small>查看最终分析</small></a>`
+      : `<strong>${price(current)}</strong>`;
+    document.querySelector('#stats')!.innerHTML = `
+      <div><span>当前价格</span>${currentPrice}</div>
+      <div><span>上次成交价</span><strong>${price(result.lastTrade)}</strong></div>
+      <div><span class="${buyReached ? 'warn' : ''}">预计下次买入</span><strong class="down">${price(result.nextBuy)}</strong>${hint(buyHint)}</div>
+      <div><span class="${sellReached ? 'warn' : ''}">预计下次卖出</span><strong class="up">${price(result.nextSell)}</strong>${hint(sellHint)}</div>
+      <div><span>总盈亏</span><strong class="${result.pnl >= 0 ? 'up' : 'down'}">${formatMoney(result.pnl)}</strong></div>
+      <div><span>持仓市值</span><strong>¥${formatAmount(holdingValue(result))}</strong></div>
+      <div><span>最多使用本金</span><strong>¥${formatAmount(result.maxCapital)}</strong></div>
+      <div><span>买入 / 卖出</span><strong>${result.buys} / ${result.sells}</strong></div>
+    `;
+    let derivedCapital = 0;
+    const lastIndex = result.trades.length - 1;
+    const rows = result.trades.map((t, index) => {
+      // 兼容早期保存的记录：没有 capitalUsed 时按成交额反推当时占用本金。
+      if (typeof t.capitalUsed === 'number') derivedCapital = t.capitalUsed;
+      else if (index === 0) derivedCapital = t.amount;
+      else derivedCapital += t.side === '买入' ? t.amount : -t.amount;
+      const number2 = (v: number) => v.toLocaleString('zh-CN', { maximumFractionDigits: 2 });
+      // 手动记录的价格、金额、份额为只读（错了请删除后重新添加）；网格成交仍可直接修正。
+      const readonlyRow = !!t.manual;
+      const cells = readonlyRow
+        ? `<td>${t.price.toFixed(3)}</td><td>${t.amount.toFixed(2)}</td><td>${Number((t.quantity ?? t.amount / t.price).toFixed(2))}</td>`
+        : `<td>${editableCell(t, 'price')}</td><td>${editableCell(t, 'amount')}</td><td>${editableCell(t, 'shares')}</td>`;
+      const afterBackup = !!viewBackup && t.date > viewBackup.date;
+      const tag = (t.manual ? '<i class="manual-tag">手动</i>' : '') + (afterBackup ? '<i class="after-tag">备份后</i>' : '');
+      const action = t.side === '建仓' || viewBackup ? '' : `<button type="button" class="delete-trade" data-kind="${t.manual ? 'manual' : 'grid'}" data-key="${t.manual ? t.id : t.date}" data-top="${index === lastIndex ? '1' : '0'}">删除</button>`;
+      return `<tr class="${t.manual ? 'manual-row' : ''}${afterBackup ? ' after-row' : ''}"><td>${t.date}</td><td><b class="${t.side === '卖出' ? 'sell' : 'buy'}">${t.side}</b>${tag}</td>${cells}<td>${number2(t.shares)}</td><td>¥${number2(t.shares * t.price)}</td><td>¥${number2(derivedCapital)}</td><td class="${t.pnl >= 0 ? 'up' : 'down'}">${formatMoney(t.pnl)}</td><td>${action}</td></tr>`;
+    });
+    document.querySelector('#trades')!.innerHTML = rows.reverse().join('');
+    const restore = document.querySelector('#restore-removed') as HTMLButtonElement, removedCount = item.removedTrades?.length ?? 0;
+    const confirmedDates = new Set(item.removedConfirmed ?? []), pendingCount = (item.removedTrades ?? []).filter(date => !confirmedDates.has(date)).length;
+    restore.hidden = !removedCount; restore.textContent = pendingCount ? `恢复已删除的 ${pendingCount} 条网格成交` : `查看已确认删除的 ${removedCount} 条`;
+    if (!removedCount) (document.querySelector('#removed-panel') as HTMLElement).hidden = true;
+    chartInput = { series: result.series ?? [], nextBuy: result.nextBuy, nextSell: result.nextSell, trades: result.trades, marker: viewBackup ? { date: viewBackup.date, label: '备份点' } : undefined, gridStep: { down: row.step - row.rebound, up: row.step - row.pullback }, code: row.code, openDate: row.date, levels: normalizeLevels(item.levels), fib: fibNow(item), watch: !!item.watch, view: fibDraft ? { ...normalizeView(item.view), fib: true } : normalizeView(item.view) };
+    levelsPanel.hidden = fibPanel.hidden = !!viewBackup;
+    if (!levelsDirty) fillLevels(chartInput.levels);
+    fibSets = normalizeFibSets(item);
+    if (!fibDirty) fillFib(chartInput.fib);
+    renderFibSelect(!fibDirty); syncViewBoxes();
+    void drawEquity();
+    if (!viewBackup) void renderBackups(item);
+  }
+
+  // ---------- 备份对比 ----------
+  const MAX_BACKUPS = 20;
+  let selectedBackupId: string | undefined, backupRun = 0;
+  const backupLabel = (backup: { at: string; price: number; pnl: number }) =>
+    `${new Date(backup.at).toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' }).slice(0, 16)} · 价格 ${backup.price.toFixed(3)} · 总盈亏 ${formatMoney(backup.pnl)}`;
+
+  // 备份对比：摘要 + 对比表 + 对比曲线。当前详情页（备份 vs 当前）与备份视图共用同一个渲染。
+  function showComparison(backup: Backup, pure: GridResult, live: GridResult) {
+    const rateOf = (extra: number) => backup.capital > 0 ? extra / backup.capital : undefined;
+    const totalRateOf = (pnl: number, maxCapital: number) => maxCapital > 0 ? pnl / maxCapital : undefined;
+    const pureExtra = pure.pnl - backup.pnl, liveExtra = live.pnl - backup.pnl;
+    const pct = (value?: number) => value === undefined ? '—' : formatPercent(value);
+    const tone = (value: number) => `class="${value >= 0 ? 'up' : 'down'}"`;
+    const diffMoney = (value: number) => `<span ${tone(value)}>${formatMoney(value)}</span>`;
+    const diffPct = (value?: number) => value === undefined ? '—' : `<span ${tone(value)}>${formatPercent(value)}</span>`;
+    const minus = (a?: number, b?: number) => a === undefined || b === undefined ? undefined : a - b;
+    const shares = (value?: number) => value === undefined ? '—' : Number(value.toFixed(2)).toLocaleString('zh-CN');
+    const rows: [string, string, string, string, string][] = [
+      ['总盈亏', formatMoney(backup.pnl), formatMoney(pure.pnl), formatMoney(live.pnl), diffMoney(live.pnl - pure.pnl)],
+      ['备份后新增盈亏', '—', formatMoney(pureExtra), formatMoney(liveExtra), diffMoney(liveExtra - pureExtra)],
+      ['备份后收益率<small>新增盈亏 ÷ 备份时占用本金</small>', '—', pct(rateOf(pureExtra)), pct(rateOf(liveExtra)), diffPct(minus(rateOf(liveExtra), rateOf(pureExtra)))],
+      ['总收益率<small>总盈亏 ÷ 最多使用本金</small>', pct(totalRateOf(backup.pnl, backup.maxCapital)), pct(totalRateOf(pure.pnl, pure.maxCapital)), pct(totalRateOf(live.pnl, live.maxCapital)), diffPct(minus(totalRateOf(live.pnl, live.maxCapital), totalRateOf(pure.pnl, pure.maxCapital)))],
+      ['备份后 买入 / 卖出', '—', `${pure.buys - backup.buys} / ${pure.sells - backup.sells}`, `${live.buys - backup.buys} / ${live.sells - backup.sells}`, ''],
+      ['当前持仓份额', shares(backup.position), shares(pure.position), shares(live.position), ''],
+    ];
+    const gain = live.pnl - pure.pnl;
+    const summary = Math.abs(gain) < 0.005 ? '目前与纯网格没有差别。'
+      : `备份以来，手动微调比纯网格<b ${tone(gain)}>${gain >= 0 ? '多赚' : '少赚'} ¥${formatAmount(Math.abs(gain))}</b>${rateOf(liveExtra) !== undefined && rateOf(pureExtra) !== undefined ? `，收益率相差 ${((rateOf(liveExtra)! - rateOf(pureExtra)!) * 100).toFixed(2)} 个百分点` : ''}。`;
+    (document.querySelector('#backup-compare') as HTMLElement).innerHTML = `<p class="backup-summary">备份日 ${backup.date} · 备份时价格 ¥${backup.price.toFixed(3)} · 最新价 ¥${live.current.toFixed(3)}　${summary}</p>
+      <div class="table-shell"><table class="compare-table"><thead><tr><th></th><th>备份时</th><th>纯网格续跑</th><th>当前（含手动微调）</th><th>差额（当前 − 纯网格）</th></tr></thead><tbody>${rows.map(([name, a, b, c, d]) => `<tr><td>${name}</td><td data-label="备份时">${a}</td><td data-label="纯网格">${b}</td><td data-label="当前">${c}</td><td data-label="差额">${d}</td></tr>`).join('')}</tbody></table></div>`;
+    compareBackup = backup; pureSeries = pure.series; liveSeries = live.series;
+    (document.querySelector('#compare-chart-block') as HTMLElement).hidden = false;
+    drawCompare();
+  }
+
+  async function renderBackups(item: SavedRecord) {
+    const run = ++backupRun, backups = item.backups ?? [];
+    const select = document.querySelector('#backup-select') as HTMLSelectElement, compare = document.querySelector('#backup-compare') as HTMLElement;
+    (document.querySelector('#backup-empty') as HTMLElement).hidden = backups.length > 0;
+    const viewLink = document.querySelector('#backup-view') as HTMLAnchorElement;
+    (document.querySelector('#backup-delete') as HTMLElement).hidden = select.hidden = viewLink.hidden = !backups.length;
+    const chartBlock = document.querySelector('#compare-chart-block') as HTMLElement;
+    if (!backups.length) { compare.innerHTML = ''; chartBlock.hidden = true; return; }
+    const backup = backups.find(entry => entry.id === selectedBackupId) ?? backups[0];
+    selectedBackupId = backup.id;
+    const viewUrl = new URL(location.href); viewUrl.searchParams.set('backup', backup.id);
+    viewLink.href = viewUrl.toString();
+    select.innerHTML = backups.map(entry => `<option value="${entry.id}"${entry.id === backup.id ? ' selected' : ''}>${backupLabel(entry)}</option>`).join('');
+    compare.innerHTML = '<p class="backup-empty">正在计算纯网格续跑…</p>';
+    try {
+      // 纯网格：用备份时冻结的输入在最新行情上续跑，备份日之后完全按网格买卖，不含之后的任何手动微调。
+      const candles = await loadCandles(item);
+      if (run !== backupRun) return; // 已有更新的渲染，丢弃过期结果
+      // 备份的快照按旧规则算出时，按当前规则重算并保存（不改动记录的修改时间，也不触发同步）。
+      const upgraded = upgradeBackup(backup, candles);
+      if (upgraded) { persistBackup(upgraded); void renderBackups(record ?? item); return; }
+      const pure = replayBackup(backup, candles);
+      showComparison(backup, pure, item.result);
+    } catch {
+      if (run === backupRun) { compare.innerHTML = '<p class="backup-empty">行情获取失败，暂时无法对比。</p>'; chartBlock.hidden = true; }
+    }
+  }
+
+  // 只替换某个备份（规则升级重算快照用），不改记录的修改时间。
+  function persistBackup(next: Backup) {
+    if (!record) return;
+    record = { ...record, backups: (record.backups ?? []).map(entry => entry.id === next.id ? next : entry) };
+    saveRecord(record);
+  }
+
+  // 备份的增删只改记录本身（不需要重算），保存后同步到云端。
+  async function saveBackups(mutate: (item: SavedRecord) => SavedRecord) {
+    if (!record) return;
+    editRevision++;
+    record = { ...mutate(record), updatedAt: new Date().toISOString() };
+    saveRecord(record);
+    render(record);
+    showNote('正在同步到云端…');
+    showNote(await pushRecord(record));
+  }
+
+  function bindBackups() {
+    document.querySelector('#backup-now')!.addEventListener('click', () => {
+      if (!record) return;
+      if ((record.backups?.length ?? 0) >= MAX_BACKUPS) { showNote(`最多保留 ${MAX_BACKUPS} 个备份，请先删除旧备份`); return; }
+      const backup = createBackup(record);
+      selectedBackupId = backup.id;
+      void saveBackups(item => ({ ...item, backups: [backup, ...(item.backups ?? [])] }));
+    });
+    document.querySelector('#backup-select')!.addEventListener('change', event => {
+      selectedBackupId = (event.target as HTMLSelectElement).value;
+      if (record) void renderBackups(record);
+    });
+    document.querySelector('#backup-delete')!.addEventListener('click', () => {
+      if (!record || !selectedBackupId || !confirm('确认删除此备份？删除后无法恢复。')) return;
+      const id = selectedBackupId; selectedBackupId = undefined;
+      void saveBackups(item => ({ ...item, backups: (item.backups ?? []).filter(entry => entry.id !== id) }));
+    });
+  }
+
+  function editableCell(t: Trade, field: AdjustField) {
+    const config = {
+      price: { digits: 3, step: '0.001', label: '成交价格', value: t.price, model: t.modelPrice },
+      amount: { digits: 2, step: '0.01', label: '成交金额', value: t.amount, model: t.modelAmount },
+      // 旧记录没有 quantity，按成交金额 ÷ 成交价反推。
+      shares: { digits: 2, step: '100', label: '成交份额', value: t.quantity ?? t.amount / t.price, model: t.modelQuantity },
+    }[field];
+    const adjusted = typeof config.model === 'number';
+    const shown = field === 'shares' ? String(Number(config.value.toFixed(2))) : config.value.toFixed(config.digits);
+    return `<span class="price-edit"><input class="price-input${field === 'price' ? '' : ' amount-input'}${adjusted ? ' adjusted' : ''}" type="number" inputmode="decimal" step="${config.step}" min="0.001" value="${shown}" data-date="${t.date}" data-field="${field}" data-digits="${config.digits}" data-original="${Number(shown).toFixed(config.digits)}" aria-label="${t.date} ${config.label}"><button type="button" class="confirm-edit" hidden>确认</button></span>`;
+  }
+
+  // 日线（按天缓存）+ 实时报价（60 秒缓存）合并出最新行情。
+  async function loadCandles(item: Pick<SavedRecord, 'row'>) {
+    return mergeQuote(await getCandles(item.row.code, item.row.date), (await fetchQuotes([item.row.code])).get(item.row.code));
+  }
+
+  // 保存修改并重算：用缓存日线立即重算，写入本机后原地刷新，再把该条记录推送到云端（不重载页面）。
+  // validate 返回非空文字时表示不允许保存，此时不写入任何数据。
+  async function commit(mutate: (item: SavedRecord) => SavedRecord, validate?: (result: GridResult) => string): Promise<string> {
+    if (!record) return '';
+    const next = mutate(record);
+    const candles = await loadCandles(next);
+    if (!candles.length) throw new Error('没有可用日线');
+    const result = calculateGrid(next.row, candles, adjustmentsOf(next));
+    const problem = validate?.(result) ?? '';
+    if (problem) return problem;
+    editRevision++;
+    record = { ...next, updatedAt: new Date().toISOString(), result };
+    saveRecord(record);
+    render(record);
+    showNote('正在同步到云端…');
+    showNote(await pushRecord(record));
+    return '';
+  }
+
+  // 修正网格成交的真实成交价/金额/份额。
+  // 在某个成交日写入修正值。金额与份额互相决定，同一笔只保留最后修改的那一项。
+  function withOverride(current: Adjustments, field: AdjustField, date: string, value: number): Adjustments {
+    const next: Adjustments = { ...current, price: { ...current.price }, amount: { ...current.amount }, shares: { ...current.shares } };
+    if (field !== 'price') { delete next.amount![date]; delete next.shares![date]; }
+    else delete next.price![date];
+    next[field]![date] = value;
+    return next;
+  }
+
+  async function applyAdjustment(field: AdjustField, date: string, value: number) {
+    subtitle.textContent = '正在按修正后的成交数据重新计算…';
+    try {
+      if (viewBackup) await commitBackup(field, date, value);
+      else await commit(item => {
+        const next = withOverride(adjustmentsOf(item), field, date, value);
+        return { ...item, priceOverrides: next.price, amountOverrides: next.amount, sharesOverrides: next.shares };
+      });
+    } catch {
+      subtitle.textContent = '行情获取失败，修正未保存，请稍后重试';
+      if (viewBackup && record) render(backupRecordOf(record, viewBackup, replayBackup(viewBackup, cachedBackupCandles ?? [])));
+      else if (record) render(record);
+    }
+  }
+
+  // 备份视图里的修正：只写入这份备份（记录按网格执行时与系统成交的微小差异），不影响当前数据。
+  // 修正的是备份日及之前的成交时，同步刷新“备份时”快照，使对比表与备份视图一致。
+  let cachedBackupCandles: Awaited<ReturnType<typeof loadCandles>> | undefined;
+  async function commitBackup(field: AdjustField, date: string, value: number) {
+    if (!record || !viewBackup) return;
+    const candles = cachedBackupCandles = await loadCandles(viewBackup);
+    const overrides = withOverride({ price: viewBackup.priceOverrides, amount: viewBackup.amountOverrides, shares: viewBackup.sharesOverrides }, field, date, value);
+    let next: Backup = { ...viewBackup, priceOverrides: overrides.price, amountOverrides: overrides.amount, sharesOverrides: overrides.shares };
+    if (date <= next.date) next = refreshBackupSnapshot(next, candles);
+    const result = replayBackup(next, candles);
+    record = { ...record, backups: (record.backups ?? []).map(entry => entry.id === next.id ? next : entry), updatedAt: new Date().toISOString() };
+    viewBackup = next;
+    saveRecord(record);
+    render(backupRecordOf(record, next, result));
+    if (viewLiveResult) showComparison(next, result, viewLiveResult);
+    showNote('正在同步到云端…');
+    showNote(await pushRecord(record));
+  }
+
+  // 备份视图用与当前详情页相同的渲染，这里把备份和续跑结果包装成一条记录。
+  const backupRecordOf = (source: SavedRecord, backup: Backup, result: GridResult): SavedRecord => ({
+    id: source.id, savedAt: backup.at, row: backup.row, result, priceOverrides: backup.priceOverrides, amountOverrides: backup.amountOverrides,
+    sharesOverrides: backup.sharesOverrides, paramHistory: backup.paramHistory, manualTrades: backup.manualTrades, removedTrades: backup.removedTrades,
+    levels: source.levels, fibs: source.fibs, fib: source.fib, view: source.view, // 备份视图只读显示该记录当前的支撑/压力区间与斐波那契
+  });
+
+  // 手动增删记录只影响总盈亏、持仓和占用本金：卖出份额不能超过当时持仓，删除也不能让持仓变成负数。
+  const positionProblem = (message: string) => (result: GridResult) =>
+    (result.position ?? 0) < -1e-6 || result.trades.some(trade => trade.manual && trade.shares < -1e-6) ? message : '';
+
+  function bindTradeTools() {
+    const form = document.querySelector('#trade-form') as HTMLFormElement;
+    const field = (name: string) => document.querySelector(`#tf-${name}`) as HTMLInputElement;
+    const error = document.querySelector('#tf-error') as HTMLElement;
+    const preview = document.querySelector('#tf-preview') as HTMLElement;
+    const updatePreview = () => {
+      const amount = Number(field('price').value) * Number(field('shares').value);
+      preview.textContent = amount > 0 ? `成交金额 ¥${formatAmount(amount)}` : '成交金额 —';
+    };
+    const lastDate = () => record?.result.series?.at(-1)?.date ?? new Date().toISOString().slice(0, 10);
+    document.querySelector('#add-trade-toggle')!.addEventListener('click', () => {
+      if (!record) return;
+      form.hidden = !form.hidden;
+      if (form.hidden) return;
+      field('date').min = record.row.date; field('date').max = lastDate(); field('date').value = lastDate();
+      error.textContent = ''; field('price').focus();
+    });
+    document.querySelector('#tf-cancel')!.addEventListener('click', () => { form.hidden = true; form.reset(); error.textContent = ''; updatePreview(); });
+    form.addEventListener('input', updatePreview);
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!record) return;
+      const date = field('date').value, side = (document.querySelector('#tf-side') as HTMLSelectElement).value as '买入' | '卖出';
+      const tradePrice = Number(field('price').value), shares = Number(field('shares').value);
+      if (!date || date < record.row.date || date > lastDate()) { error.textContent = `日期需在 ${record.row.date} 至 ${lastDate()} 之间`; return; }
+      if (!(tradePrice > 0) || !(shares > 0)) { error.textContent = '请填写大于 0 的成交价格和成交份额'; return; }
+      const save = document.querySelector('#tf-save') as HTMLButtonElement;
+      save.disabled = true; error.textContent = '';
+      try {
+        const problem = await commit(
+          item => ({ ...item, manualTrades: [...(item.manualTrades ?? []), { id: crypto.randomUUID(), date, side, price: tick(tradePrice), shares: Number(shares.toFixed(2)) }] }),
+          positionProblem('卖出份额超过当时持仓，无法保存'),
+        );
+        if (problem) error.textContent = problem;
+        else { form.hidden = true; form.reset(); updatePreview(); }
+      } catch { error.textContent = '行情获取失败，请稍后重试'; }
+      save.disabled = false;
+    });
+
+    // 已删除的网格成交：点按钮展开列表，可勾选恢复、清除，也可一键恢复全部或清除失效记录。每个操作都需要二次确认。
+    // 勾选可以同时包含“可恢复”和“已失效”的条目：恢复选中会把可恢复的成交恢复、把失效的记录丢掉；
+    // 清除选中会把失效的记录丢掉，可恢复的只是移出待处理列表（成交保持删除，记入“已确认删除”）。
+    const panel = document.querySelector('#removed-panel') as HTMLElement, restoreButton = document.querySelector('#restore-removed') as HTMLButtonElement;
+    const rowsEl = document.querySelector('#removed-rows') as HTMLElement, msgEl = document.querySelector('#removed-msg') as HTMLElement;
+    const selectedButton = document.querySelector('#removed-restore-selected') as HTMLButtonElement, allBox = document.querySelector('#removed-all') as HTMLInputElement;
+    const clearButton = document.querySelector('#removed-clear-stale') as HTMLButtonElement, restoreAllButton = document.querySelector('#removed-restore-all') as HTMLButtonElement;
+    const clearSelectedButton = document.querySelector('#removed-clear-selected') as HTMLButtonElement, toggleHidden = document.querySelector('#removed-toggle-hidden') as HTMLButtonElement;
+    type RemovedEntry = { date: string; trade?: Trade; confirmed: boolean };
+    let allEntries: RemovedEntry[] = [], removedItems: RemovedEntry[] = [], showHidden = false, judged = true;
+    const shareText = (trade: Trade) => `${Math.round(trade.quantity ?? trade.shares).toLocaleString('zh-CN')}`;
+    const selection = () => {
+      const picked = new Set([...rowsEl.querySelectorAll<HTMLInputElement>('input[type=checkbox]:checked')].map(box => box.dataset.date!));
+      const entries = removedItems.filter(entry => picked.has(entry.date));
+      // 清除选中会处理：失效的（直接丢掉）和可恢复但还没确认的（移出待处理列表）。
+      return { dates: entries.map(entry => entry.date), stale: entries.filter(entry => !entry.trade).map(entry => entry.date), hide: entries.filter(entry => entry.trade && !entry.confirmed).map(entry => entry.date) };
+    };
+    const syncSelection = () => {
+      const boxes = [...rowsEl.querySelectorAll<HTMLInputElement>('input[type=checkbox]')], chosen = selection(), clearCount = chosen.stale.length + chosen.hide.length;
+      selectedButton.disabled = !chosen.dates.length; selectedButton.textContent = chosen.dates.length ? `恢复选中（${chosen.dates.length}）` : '恢复选中';
+      clearSelectedButton.disabled = !clearCount || !judged; clearSelectedButton.textContent = clearCount ? `清除选中（${clearCount}）` : '清除选中';
+      allBox.checked = !!boxes.length && chosen.dates.length === boxes.length; allBox.indeterminate = chosen.dates.length > 0 && chosen.dates.length < boxes.length; allBox.disabled = !boxes.length;
+    };
+    // 列表内容：假设没有任何删除，模拟出的网格成交里仍有这一天成交的，就是“可恢复”；否则是“已失效”。
+    async function refreshRemovedPanel() {
+      const item = record, dates = item?.removedTrades ?? [];
+      if (!item || !dates.length) { panel.hidden = true; restoreButton.setAttribute('aria-expanded', 'false'); return; }
+      msgEl.textContent = '正在读取…';
+      const confirmed = new Set(item.removedConfirmed ?? []);
+      // 逐条判断：只恢复这一条、其余删除保持不变，这一天会不会出现网格成交。有成交就是“可恢复”，没有就是“已失效”。
+      // （不能整体假设没有任何删除：被删除的成交之间可能互相依赖，比如 10/8 不买之后 10/9 才会触发。）
+      const sorted = [...dates].sort((a, b) => b.localeCompare(a)), tradeOf = new Map<string, Trade>();
+      judged = true;
+      try {
+        const candles = await loadCandles(item);
+        for (const date of sorted) {
+          const only = calculateGrid(item.row, candles, { ...adjustmentsOf(item), removed: dates.filter(other => other !== date) });
+          const found = only.trades.find(trade => !trade.manual && trade.side !== '建仓' && trade.date === date);
+          if (found) tradeOf.set(date, found);
+        }
+      } catch { judged = false; /* 行情不可用：无法判断是否失效，此时不允许清除 */ }
+      allEntries = sorted.map(date => ({ date, trade: tradeOf.get(date), confirmed: confirmed.has(date) }));
+      const hiddenCount = allEntries.filter(entry => entry.confirmed).length;
+      removedItems = showHidden ? allEntries : allEntries.filter(entry => !entry.confirmed);
+      const pending = allEntries.length - hiddenCount, stale = judged ? allEntries.filter(entry => !entry.trade).length : 0;
+      (document.querySelector('#removed-title') as HTMLElement).textContent = `已删除的网格成交（待处理 ${pending} 条${stale ? `，其中失效 ${stale} 条` : ''}${hiddenCount ? `；另有 ${hiddenCount} 条已确认删除` : ''}）`;
+      rowsEl.innerHTML = removedItems.map(({ date, trade, confirmed: done }) => trade
+        ? `<tr><td><input type="checkbox" data-date="${date}" aria-label="选择 ${date}"></td><td>${date}</td><td><b class="${trade.side === '卖出' ? 'sell' : 'buy'}">${trade.side}</b></td><td>¥${trade.price.toFixed(3)}</td><td>${shareText(trade)}</td><td>¥${formatAmount(trade.amount)}</td><td class="${done ? 'muted' : 'ok'}">${done ? '已确认删除' : '可恢复'}</td></tr>`
+        : `<tr class="stale"><td><input type="checkbox" data-date="${date}" aria-label="选择 ${date}"></td><td>${date}</td><td>—</td><td>—</td><td>—</td><td>—</td><td class="muted">${judged ? '已失效' : '无法判断'}</td></tr>`).join('')
+        || '<tr><td colspan="7" class="muted">没有待处理的删除记录</td></tr>';
+      msgEl.textContent = judged ? '' : '行情暂时不可用，无法判断哪些记录已失效，清除功能暂不可用；仍可恢复。';
+      clearButton.hidden = !stale; toggleHidden.hidden = !hiddenCount; toggleHidden.textContent = `${showHidden ? '隐藏' : '显示'}已确认删除的 ${hiddenCount} 条`;
+      restoreAllButton.disabled = !removedItems.length; panel.hidden = false; restoreButton.setAttribute('aria-expanded', 'true');
+      syncSelection();
+    }
+    // 执行一次改动：removed 是新的删除列表，confirmed 是新的“已确认删除”列表（自动剔除不在删除列表里的日期）。
+    async function changeRemoved(change: (removed: string[], confirmed: string[]) => { removed: string[]; confirmed: string[] }) {
+      for (const button of [selectedButton, clearSelectedButton, restoreAllButton, clearButton]) button.disabled = true;
+      try {
+        await commit(item => {
+          const next = change(item.removedTrades ?? [], item.removedConfirmed ?? []), kept = new Set(next.removed);
+          return { ...item, removedTrades: next.removed, removedConfirmed: next.confirmed.filter(date => kept.has(date)) };
+        });
+        await refreshRemovedPanel();
+      } catch { msgEl.textContent = '行情获取失败，请稍后重试'; }
+      clearButton.disabled = false; syncSelection(); restoreAllButton.disabled = !removedItems.length;
+    }
+    restoreButton.addEventListener('click', () => { if (panel.hidden) void refreshRemovedPanel(); else { panel.hidden = true; restoreButton.setAttribute('aria-expanded', 'false'); } });
+    document.querySelector('#removed-close')!.addEventListener('click', () => { panel.hidden = true; restoreButton.setAttribute('aria-expanded', 'false'); });
+    toggleHidden.addEventListener('click', () => { showHidden = !showHidden; void refreshRemovedPanel(); });
+    rowsEl.addEventListener('change', syncSelection);
+    allBox.addEventListener('change', () => { rowsEl.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach(box => { box.checked = allBox.checked; }); syncSelection(); });
+    selectedButton.addEventListener('click', () => {
+      const chosen = selection(), picked = new Set(chosen.dates), stale = chosen.dates.filter(date => removedItems.find(entry => entry.date === date && !entry.trade)).length;
+      if (!picked.size || !confirm(`确认恢复选中的 ${picked.size} 条？\n${picked.size - stale} 条网格成交会重新计入总盈亏、持仓和占用本金，下一格买卖价也可能随之变化。${stale ? `\n其中 ${stale} 条已失效，只会被清除，不会产生成交。` : ''}`)) return;
+      void changeRemoved((removed, confirmed) => ({ removed: removed.filter(date => !picked.has(date)), confirmed: confirmed.filter(date => !picked.has(date)) }));
+    });
+    clearSelectedButton.addEventListener('click', () => {
+      const chosen = selection(), staleSet = new Set(chosen.stale), hideSet = new Set(chosen.hide);
+      if (!staleSet.size && !hideSet.size) return;
+      const parts = [staleSet.size ? `${staleSet.size} 条已失效的记录会被清除` : '', hideSet.size ? `${hideSet.size} 条可恢复的成交保持删除，只是不再出现在这个待处理列表里（可用“显示已确认删除”找回）` : ''].filter(Boolean);
+      if (!confirm(`确认清除选中的 ${staleSet.size + hideSet.size} 条？\n${parts.join('；')}。\n不影响任何成交行。`)) return;
+      void changeRemoved((removed, confirmed) => ({ removed: removed.filter(date => !staleSet.has(date)), confirmed: [...new Set([...confirmed.filter(date => !staleSet.has(date)), ...hideSet])] }));
+    });
+    restoreAllButton.addEventListener('click', () => {
+      const picked = new Set(removedItems.map(entry => entry.date)), stale = removedItems.filter(entry => !entry.trade).length;
+      if (!picked.size || !confirm(`确认恢复当前列表里的全部 ${picked.size} 条？${stale ? `\n其中 ${stale} 条已失效，只会被清除，不会产生成交。` : ''}\n恢复后这些成交会重新计入总盈亏、持仓和占用本金，下一格买卖价也可能随之变化。`)) return;
+      void changeRemoved((removed, confirmed) => ({ removed: removed.filter(date => !picked.has(date)), confirmed: confirmed.filter(date => !picked.has(date)) }));
+    });
+    clearButton.addEventListener('click', () => {
+      const staleDates = new Set(allEntries.filter(entry => !entry.trade).map(entry => entry.date));
+      if (!staleDates.size || !confirm(`确认清除 ${staleDates.size} 条已失效的删除记录？\n它们在当前规则下没有对应的网格成交，清除后不影响任何成交行，也无法再恢复。`)) return;
+      void changeRemoved((removed, confirmed) => ({ removed: removed.filter(date => !staleDates.has(date)), confirmed: confirmed.filter(date => !staleDates.has(date)) }));
+    });
+    document.querySelector('#trades')!.addEventListener('click', event => {
+      const button = (event.target as HTMLElement).closest('.delete-trade') as HTMLButtonElement | null;
+      if (!button) return;
+      const isTop = button.dataset.top === '1', key = button.dataset.key!;
+      const tip = `确认删除这条成交记录？\n删除只影响总盈亏、持仓和占用本金，不改动其他成交行。${isTop ? '\n这是最新的一条，删除后这一天视为没有成交，下一格买卖价将以上一条成交价为基准，其后的交易日会按网格重新判断。' : ''}`;
+      if (!confirm(tip)) return;
+      button.disabled = true;
+      commit(item => button.dataset.kind === 'manual'
+        ? { ...item, manualTrades: (item.manualTrades ?? []).filter(trade => trade.id !== key) }
+        : { ...item, removedTrades: [...new Set([...(item.removedTrades ?? []), key])], removedConfirmed: (item.removedConfirmed ?? []).filter(date => date !== key) },
+      positionProblem('删除后持仓将变为负数，无法删除'))
+        .then(problem => { if (problem) { showNote(problem); button.disabled = false; } })
+        .catch(() => { showNote('行情获取失败，请稍后重试'); button.disabled = false; });
+    });
+  }
+
+  function bindEditing() {
+    const table = document.querySelector('#trades') as HTMLElement;
+    const inputOf = (target: EventTarget | null) => (target as HTMLElement).closest('.price-input') as HTMLInputElement | null;
+    // 输入值与原值不同时显示确认按钮，确认后才保存并重算。
+    table.addEventListener('input', event => {
+      const input = inputOf(event.target);
+      if (!input) return;
+      const value = Number(input.value), digits = Number(input.dataset.digits);
+      (input.nextElementSibling as HTMLButtonElement).hidden = !(Number.isFinite(value) && value > 0 && value.toFixed(digits) !== input.dataset.original);
+    });
+    table.addEventListener('keydown', event => {
+      const input = inputOf(event.target), key = (event as KeyboardEvent).key;
+      if (!input) return;
+      const button = input.nextElementSibling as HTMLButtonElement;
+      if (key === 'Enter' && !button.hidden) button.click();
+      if (key === 'Escape') { input.value = input.dataset.original!; button.hidden = true; input.blur(); }
+    });
+    table.addEventListener('click', event => {
+      const button = (event.target as HTMLElement).closest('.confirm-edit') as HTMLButtonElement | null;
+      if (!button) return;
+      const input = button.previousElementSibling as HTMLInputElement;
+      const value = Number(input.value), digits = Number(input.dataset.digits);
+      if (!Number.isFinite(value) || value <= 0) return;
+      button.disabled = true; button.textContent = '计算中…';
+      void applyAdjustment(input.dataset.field as AdjustField, input.dataset.date!, Number(value.toFixed(digits)));
+    });
+  }
+
+  // 备份视图：只读，不写入任何数据。用备份冻结的输入在最新行情上重算，页面结构与当前详情页完全一致。
+  async function showBackupView(source: SavedRecord, backupId: string) {
+    const backup = source.backups?.find(entry => entry.id === backupId);
+    document.body.classList.add('backup-view');
+    const backLink = document.querySelector('#back-link') as HTMLAnchorElement;
+    const currentUrl = new URL(location.href); currentUrl.searchParams.delete('backup');
+    backLink.href = currentUrl.toString(); backLink.textContent = '← 返回当前数据';
+    if (!backup) { document.querySelector('#title')!.textContent = '未找到该备份'; subtitle.textContent = '该备份可能已被删除，或来自另一台浏览器。'; return; }
+    viewBackup = backup;
+    (document.querySelector('#history-hint') as HTMLElement).textContent = '备份视图展示备份时的数据，以及备份日之后完全按网格买卖的走向（不含此后的手动微调）。标有“备份后”的行是备份之后按网格自动产生的成交。成交价格、成交金额、成交份额可修改，用来记录按网格执行时与系统成交的微小差异，只保存在这份备份里，不影响当前数据；修改备份日及之前的成交会同步刷新对比表中的“备份时”。此处不能增删记录或改参数。持仓市值按该笔成交价估值；“当时占用本金”仅统计成交金额，不含手续费。最新成交在最上方。';
+    (document.querySelector('#history-hint2') as HTMLElement).hidden = true;
+    subtitle.textContent = '正在计算备份及之后的网格走向…';
+    bindEditing();
+    try {
+      const candles = cachedBackupCandles = await loadCandles(backup);
+      const upgraded = upgradeBackup(backup, candles);
+      if (upgraded) { viewBackup = upgraded; persistBackup(upgraded); }
+      const current = upgraded ?? backup;
+      const result = replayBackup(current, candles);
+      render(backupRecordOf(record ?? source, current, result));
+      // 当前数据：与详情页相同的计算（含手动增删、修正与参数变更），用于和纯网格续跑对比。
+      viewLiveResult = calculateGrid(source.row, candles, adjustmentsOf(source));
+      (document.querySelector('#backup-desc') as HTMLElement).textContent = '以下为本备份与当前数据的对比（只读），内容与当前详情页的“备份对比”一致。';
+      showComparison(current, result, viewLiveResult);
+    } catch { subtitle.textContent = '行情获取失败，暂时无法展示备份走向，请稍后重试。'; }
+  }
+
+  // 对比曲线的指标切换（当前详情页与备份视图共用）。
+  document.querySelectorAll('.metric-tabs button').forEach(button => button.addEventListener('click', () => {
+    compareMetric = (button as HTMLElement).dataset.metric as CompareMetric;
+    document.querySelectorAll('.metric-tabs button').forEach(item => item.classList.toggle('active', item === button));
+    drawCompare();
+  }));
+
+  if (!record) {
+    document.querySelector('#title')!.textContent = '未找到保存记录';
+    subtitle.textContent = '该记录可能已被删除，或来自另一台浏览器。';
+  } else if (backupParam) {
+    void showBackupView(record, backupParam);
+  } else {
+    render(record);
+    bindEditing();
+    bindTradeTools();
+    bindBackups();
+    // 先显示已保存快照，再用最新行情（日线按天缓存、报价 60 秒缓存）重算并原地更新。
+    const refreshView = () => {
+      if (record!.watch) return; // 关注记录没有回测可刷新，曲线自己会取最新行情
+      const snapshot = record!, revision = editRevision;
+      refreshRecord(snapshot).then(updated => {
+        if (editRevision !== revision) return; // 刷新期间用户已修正（或已拉取云端新版本），以修正结果为准
+        // 只更新回测结果，其余字段（备份列表、区间、斐波那契等）取当前最新的记录。
+        record = { ...(record ?? updated), result: updated.result }; saveRecord(record); render(record);
+      }).catch(() => { subtitle.textContent = `${snapshot.result.range} · 行情刷新失败，当前显示已保存快照`; })
+        .finally(() => { (document.querySelector('#backup-now') as HTMLButtonElement).disabled = false; });
+    };
+    refreshView();
+    // 按代码进来、本机还没有网格记录：云端有这个代码的记录（别处添加了网格，或存过关注记录）就换成云端的。
+    const stampOf = (item?: SavedRecord) => item ? new Date(item.updatedAt ?? item.savedAt).valueOf() : 0;
+    const watching = !!(codeParam && !id && record.watch);
+    if (watching) {
+      void pullByCode(codeParam!).then(remote => {
+        if (!remote || !record!.watch || (remote.watch && stampOf(remote) <= stampOf(readRecords().find(item => item.id === remote.id)))) return;
+        editRevision++; fibDraft = undefined; fibNewId = undefined; fibDirty = false; levelsDirty = false;
+        record = remote; saveRecord(record);
+        if (!record.watch) history.replaceState(null, '', urlOf(record));
+        render(record); refreshView();
+      });
+    }
+    // 页面打开时读取云端：云端版本更新（如斐波那契、支撑压力、显示设置在别处改过）就以云端为准，覆盖本机并重绘。
+    if (!watching) void pullRecord(record.id).then(remote => {
+      if (!remote) return;
+      editRevision++; // 丢弃仍在途中的行情刷新结果
+      fibDraft = undefined; fibNewId = undefined; fibDirty = false; levelsDirty = false;
+      record = remote; saveRecord(record); render(record);
+      refreshView();
+    });
+  }
+</script>
+
+<style>
+  .compact-hero { margin-bottom:1rem; }
+  .back-row { display:flex; flex-wrap:wrap; gap:12px 16px; margin-bottom:16px; }
+  .back { display:inline-block; color:#0369a1; font-size:13px; text-decoration:none; }
+  .back:hover { text-decoration:underline; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:minmax(96px,auto); gap:1px; overflow:hidden; margin-bottom:28px; border:1px solid #e2e8f0; border-radius:10px; background:#e2e8f0; }
+  .history h2 { margin:0 0 4px; font-size:18px; }
+  .history > p { margin:0 0 12px; color:#64748b; font-size:12px; }
+  .history > .sync-note { padding:8px 12px; border:1px solid #fcd34d; border-radius:8px; background:#fffbeb; color:#b45309; }
+  .history > .sync-note[hidden] { display:none; }
+  .table-shell {
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(15 23 42 / .04);
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+  .table-shell::-webkit-scrollbar { height: 6px; width: 6px; }
+  .table-shell::-webkit-scrollbar-track { background: transparent; }
+  .table-shell::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 3px; }
+  .table-shell::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
+  .axis-legend { flex-direction: column; align-items: flex-end; gap: 6px; flex: 0 1 auto; min-width: 0; max-width: 62%; }.legend-row { display: flex; flex-wrap: wrap; row-gap: 4px; align-items: center; justify-content: flex-end; gap: 7px; }.axis-tag { padding: 1px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }.axis-tag.tag-money { background: #f1f5f9; color: #334155; }.axis-tag.tag-price { background: #eef2ff; color: #4f46e5; }
+  /* 移动端长按图表不弹出复制/选择菜单 */
+  .chart-scroll { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  .chart-panel { margin-top:28px; padding:18px; border:1px solid #e2e8f0; border-radius:10px; background:#fff; }.chart-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:8px; }.chart-head h2 { margin:0 0 3px; color:#1e293b; font-size:16px; }.chart-head p { margin:0; color:#94a3b8; font-size:12px; }.legend { display:flex; flex-wrap:wrap; gap:7px; align-items:center; color:#64748b; font-size:12px; }.line { display:inline-block; width:14px; height:2px; margin-left:5px; }.line.position { background:#3b82f6; }.line.capital { background:#f59e0b; }.line.profit { background:#f43f5e; }.line.close { background:#6366f1; }.kline-swatch { display:inline-block; width:8px; height:12px; margin-left:5px; border-radius:1px; vertical-align:-2px; }.kline-swatch.up { background:#ef4444; }.kline-swatch.down { background:#16a34a; }.zone-swatch { display:inline-block; width:14px; height:10px; margin-left:5px; border-radius:2px; vertical-align:-1px; }.zone-swatch.support { background:rgba(13,148,136,.35); border:1px solid #0d9488; }.zone-swatch.resistance { background:rgba(234,88,12,.35); border:1px solid #ea580c; }.line.buy-level { border-top:1.5px dashed #2563eb; background:none; height:0; }.line.step-level { border-top:1.5px dotted #94a3b8; background:none; height:0; }.line.sell-level { border-top:1.5px dashed #9333ea; background:none; height:0; }.chart-scroll { overflow-x:auto; }.chart-scroll svg { display:block; width:100%; height:auto; }
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  /* 手机：图表适配屏幕宽度；标题与图例上下排列，图例可换行 */
+  @media (max-width: 1024px) { .chart-head { flex-direction: column; gap: 10px; }.axis-legend { align-items: flex-start; max-width: none; }.legend-row { flex-wrap: wrap; justify-content: flex-start; white-space: normal; } }
+</style>
+
+<style is:global>
+  .plan-card { margin-bottom:24px; }
+  .plan-card:not(:has(> :not([hidden]))) { display:none; }
+  .plan-tags { display:grid; gap:18px; font-size:13px; line-height:1.65; }
+  .plan-tag { min-width:0; overflow:hidden; border:1px solid #e2e8f0; border-radius:16px; background:#fff; box-shadow:0 2px 6px rgb(15 23 42 / .025); }
+  .plan-tag-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:18px 22px; border-bottom:1px solid #eef2f6; }
+  .plan-chip { margin:0 4px 0 0; color:#1e293b; font-size:16px; font-weight:700; letter-spacing:-.3px; }
+  .plan-best { display:none; padding:2px 8px; border-radius:5px; background:#eef2ff; color:#4f46e5; font-size:11px; font-weight:600; }
+  .is-best .plan-best { display:inline-flex; background:#4f46e5; color:#fff; }
+  .plan-mark { padding:2px 8px; border:1px solid #f4e4c4; border-radius:5px; background:#fffbf2; color:#926323; font-size:11px; }
+  .plan-check { display:inline-flex; align-items:center; gap:7px; margin-left:auto; padding:5px 9px; border:1px solid #e2e8f0; border-radius:7px; background:#fff; color:#64748b; font-size:12px; cursor:pointer; transition:background .15s,border-color .15s; }
+  .plan-check:hover { border-color:#a5b4fc; background:#f8faff; }
+  .plan-check:has(input:checked) { border-color:#c7d2fe; background:#eef2ff; color:#4338ca; }
+  .plan-check + .plan-check { margin-left:0; }
+  .plan-check:has(input:disabled) { opacity:.55; cursor:not-allowed; }
+  .plan-check input { width:14px; height:14px; margin:0; accent-color:#4f46e5; }
+  .plan-tag-text { padding:16px 22px 0; }
+  .plan-status { display:grid; grid-template-columns:minmax(120px,.8fr) minmax(180px,1.1fr) minmax(0,2fr); gap:18px; padding:14px 16px; border:1px solid #eef2f6; border-radius:9px; background:#f8fafc; color:#475569; font-size:12px; }
+  .plan-status > :not(:last-child) { border-right:1px solid #e2e8f0; }
+  .plan-status:not(:has(.plan-timing)) { grid-template-columns:minmax(120px,.8fr) minmax(0,3.1fr); }
+  .signal-label { display:block; margin-bottom:6px; color:#64748b; font-size:11px; font-weight:500; letter-spacing:.4px; }
+  .plan-hold { display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px; color:#334155; font-size:12px; font-weight:600; }
+  .plan-hold:empty { display:none; }
+  .plan-hold::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+  .plan-hold.holding { color:#0369a1; }
+  .plan-hold.pending { color:#a16207; }
+  .plan-hold.flat { color:#64748b; }
+  .plan-hold em { font-style:normal; font-weight:400; font-size:11px; }
+  .plan-hold b { font-variant-numeric:tabular-nums; }
+  .plan-hold.holding b.up { color:#d84a4a; } .plan-hold.holding b.down { color:#168575; }
+  .plan-rules { margin-top:10px; color:#64748b; font-size:12px; }
+  .plan-rules summary { display:flex; align-items:center; gap:8px; width:fit-content; padding:5px 0; cursor:pointer; list-style:none; }
+  .plan-rules summary::-webkit-details-marker, .plan-method summary::-webkit-details-marker { display:none; }
+  .plan-rules summary::before, .plan-method summary::before { content:'›'; display:inline-block; font-size:17px; line-height:1; transition:transform .15s; }
+  .plan-rules[open] summary::before, .plan-method[open] summary::before { transform:rotate(90deg); }
+  .plan-rules summary > span { margin-left:5px; color:#94a3b8; font-size:11px; }
+  .plan-rule-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding:12px 14px; margin:5px 0 0; border-radius:8px; background:#f8fafc; }
+  .plan-rule-grid p { margin:3px 0 0; color:#475569; }
+  .rule-label { font-size:11px; font-weight:600; }.rule-label.buy { color:#b45353; }.rule-label.sell { color:#168575; }
+  .plan-bt { padding:16px 22px 0; color:#334155; font-size:12px; font-variant-numeric:tabular-nums; }
+  .plan-period { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; color:#94a3b8; font-size:11px; }
+  .plan-period > span:first-child { color:#64748b; font-weight:500; }.plan-period i { margin:0 8px; font-style:normal; }
+  .plan-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:10px 0 16px; }
+  .plan-metric { position:relative; text-align:center; }
+  .plan-metric:not(:last-child)::after { content:''; position:absolute; right:-7px; top:4px; bottom:4px; width:1px; background:#e2e8f0; }
+  .plan-secondary .plan-metric::after { right:-5px; }
+  .plan-metric dt { margin:0 0 3px; color:#64748b; font-size:11px; font-weight:400; }
+  .plan-metric dd { margin:0; font-size:25px; font-weight:650; letter-spacing:-.6px; line-height:1.4; }
+  .plan-metric:first-child dd { font-weight:750; }
+  .plan-secondary { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin:0; padding:14px 0 16px; border-top:1px solid #eef2f6; }
+  .plan-secondary dd { font-size:13px; font-weight:600; letter-spacing:0; }.plan-secondary small { color:#94a3b8; font-size:10px; font-weight:400; }
+  .plan-bt .up { color:#d84a4a; }.plan-bt .down { color:#168575; }.plan-bt .muted { color:#94a3b8; font-size:11px; font-weight:400; }
+  .plan-year-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; min-height:49px; border-top:1px solid #eef2f6; }
+  .year-toggle { display:inline-flex; align-items:center; gap:7px; padding:10px 0; border:0; background:transparent; color:#475569; font:inherit; font-weight:600; cursor:pointer; }
+  .year-toggle:hover { color:#4f46e5; }.year-chevron { font-size:19px; line-height:1; }.year-toggle[aria-expanded=true] .year-chevron { transform:rotate(90deg); }.year-toggle-hint { color:#94a3b8; font-size:11px; font-weight:400; }
+  .year-summary { display:flex; flex-wrap:wrap; gap:5px 18px; color:#64748b; font-size:11px; }.year-summary b { font-weight:600; }
+  .plan-stats-scroll { overflow-x:auto; margin:0 -22px; border-top:1px solid #eef2f6; scrollbar-width:thin; scrollbar-color:#cbd5e1 transparent; }
+  .plan-stats-scroll[hidden] { display:none; }
+  .plan-bt table { border-collapse:collapse; width:100%; white-space:nowrap; font-size:12px; }
+  .plan-bt th, .plan-bt td { padding:11px 10px; border-bottom:1px solid #eef2f6; text-align:center; }
+  .plan-bt th:first-child, .plan-bt td:first-child { text-align:center; }
+  .plan-bt th:last-child, .plan-bt td:last-child { padding-right:22px; }
+  .plan-bt thead th { background:#f8fafc; color:#64748b; font-size:11px; font-weight:500; }
+  .plan-bt tbody th { color:#475569; font-weight:500; }.plan-bt tbody tr:nth-child(even) { background:#fcfdff; }.plan-bt tbody tr:hover { background:#f4f7fc; }.plan-bt tbody tr:last-child > * { border-bottom:0; }
+  .plan-note { color:#94a3b8; font-size:11px; line-height:1.8; }
+  .plan-tags > .plan-note { padding:0 4px; margin-top:-8px; }
+  .plan-stats { margin-top:8px; padding:0 4px; }.plan-method { color:#64748b; font-size:11px; }.plan-method summary { display:flex; gap:7px; align-items:center; width:fit-content; cursor:pointer; list-style:none; }.plan-method .plan-note { margin-top:8px; max-width:860px; }
+  .plan-empty { margin:8px 0 16px; color:#94a3b8; }
+  .plan-card :is(button,input,summary,[tabindex]):focus-visible { outline:2px solid #6366f1; outline-offset:4px; border-radius:4px; }
+  @media(max-width:720px) {
+    .plan-tag-head { padding:15px 16px; }.plan-tag-text { padding:14px 16px 0; }.plan-bt { padding:14px 16px 0; }
+    .plan-status { grid-template-columns:1fr 1.6fr; gap:14px; padding:12px; }.plan-action { grid-column:1 / -1; padding-top:12px; border-top:1px solid #e2e8f0; }.plan-status:not(:has(.plan-timing)) { grid-template-columns:1fr; }.plan-status > :not(:last-child) { border-right:0; }
+    .plan-secondary .plan-metric:nth-child(3n)::after { display:none; }
+    .plan-metric dd { font-size:22px; }.plan-secondary { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 10px; }
+    .plan-stats-scroll { margin:0 -16px; }.plan-bt th:first-child { padding-left:16px; }.plan-bt td:last-child { padding-right:16px; }
+    .plan-year-head { padding:6px 0 12px; gap:0; }.year-summary { width:100%; padding-left:14px; gap:6px 14px; }
+    .plan-rules summary { align-items:baseline; }.plan-rules summary > span { margin-left:0; }.plan-rule-grid { grid-template-columns:1fr; gap:12px; }
+  }
+  @media(max-width:420px) {
+    .plan-tag-head { gap:6px; }.plan-chip { font-size:15px; }.plan-check { margin-top:5px; margin-left:0; flex-basis:100%; justify-content:center; }
+    .plan-metrics .plan-metric:nth-child(2n)::after { display:none; }
+    .plan-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }.plan-metric dd { font-size:25px; }.plan-secondary dd { font-size:12px; }.plan-secondary small { display:block; }
+  }
+  .minute-panel { margin-top:28px; padding:18px; border:1px solid #e2e8f0; border-radius:10px; background:#fff; }
+  .minute-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:10px; flex-wrap:wrap; }
+  .minute-head h2 { margin:0 0 3px; color:#1e293b; font-size:16px; }
+  .minute-head p { margin:0; color:#94a3b8; font-size:12px; }
+  .levels-panel { margin-top:14px; padding-top:12px; border-top:1px dashed #e2e8f0; }
+  .levels-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px; margin-bottom:8px; }
+  .levels-head h3 { margin:0; font-size:13px; color:#334155; }
+  .levels-head span { color:#94a3b8; font-size:12px; }
+  .levels-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; }
+  .levels-col h4 { margin:0 0 6px; font-size:12px; color:#475569; }
+  .levels-col.support h4 { color:#0f766e; }
+  .levels-col.resistance h4 { color:#c2410c; }
+  .level-row { display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+  .level-row b { width:22px; font-size:12px; color:#475569; }
+  .level-row input { min-width:0; border:1px solid #cbd5e1; border-radius:6px; padding:4px 6px; background:#fff; color:#334155; font-size:12px; }
+  .level-row input[type=number] { width:78px; }
+  .level-row input.level-note { flex:1; }
+  .level-row select.level-strength { flex:none; border:1px solid #cbd5e1; border-radius:6px; padding:4px 4px; background:#fff; color:#334155; font-size:12px; }
+  .level-del { flex:none; width:22px; height:22px; border:0; border-radius:50%; background:#f1f5f9; color:#64748b; font-size:14px; line-height:1; cursor:pointer; }
+  .level-del:hover { background:#fee2e2; color:#dc2626; }
+  .level-add { margin-top:2px; border:1px dashed #94a3b8; border-radius:6px; padding:4px 10px; background:#fff; color:#475569; font-size:12px; cursor:pointer; }
+  .level-add:hover:not(:disabled) { border-color:#6366f1; color:#4338ca; }
+  .level-add:disabled { opacity:.45; cursor:not-allowed; }
+  .levels-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:4px; }
+  .levels-btn { border:1px solid #6366f1; border-radius:6px; padding:5px 14px; background:#6366f1; color:#fff; font-size:12px; cursor:pointer; }
+  .levels-note { font-size:12px; color:#dc2626; }
+  .levels-note.hint { color:#b45309; }
+  .levels-note.ok { color:#15803d; }
+  @media (max-width: 1024px) { .levels-grid { grid-template-columns:1fr; } .level-row { flex-wrap:wrap; } .level-row input[type=number] { width:70px; } .level-row input.level-note { flex:1 1 100%; order:9; } }
+  .view-bar { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; margin:2px 0 6px; color:#475569; font-size:13px; }
+  .view-bar label { display:flex; align-items:center; gap:5px; cursor:pointer; }
+  .view-bar .view-group[hidden] { display:none; }
+  .view-bar .view-group { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 10px; }
+  .macd-sw.hbuy { color:#0284c7; } .macd-sw.hsell { color:#c026d3; }
+  .macd-sw { font-size:11px; line-height:1; } .macd-sw.buy { color:#2563eb; } .macd-sw.sell { color:#9333ea; } .macd-sw.kbuy { color:#0d9488; } .macd-sw.ksell { color:#ea580c; } .k-chip { display:inline-block; margin-left:3px; padding:0 3px; border-radius:3px; color:#fff; font-size:10px; font-weight:700; line-height:13px; } .k-chip.kbuy { background:#0d9488; } .k-chip.ksell { background:#ea580c; } .k-hold { color:#94a3b8; font-size:11px; }
+  .fib-sets { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:8px; font-size:12px; color:#475569; }
+  .fib-sets label { display:flex; align-items:center; gap:6px; }
+  .fib-sets select, .fib-sets input { border:1px solid #cbd5e1; border-radius:6px; padding:4px 6px; background:#fff; color:#334155; font-size:12px; }
+  .fib-sets input { width:120px; }
+  .fib-form { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin-bottom:8px; }
+  .fib-point, .fib-ext { display:flex; align-items:center; gap:6px; font-size:12px; color:#475569; }
+  .fib-point b { color:#334155; }
+  .fib-point input { min-width:0; border:1px solid #cbd5e1; border-radius:6px; padding:4px 6px; background:#fff; color:#334155; font-size:12px; }
+  .fib-point input[type=number] { width:104px; }
+  .fib-buttons { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .fib-ext label { display:flex; align-items:center; gap:3px; cursor:pointer; }
+  .line.fib-sw-retr { border-top:1.5px dotted #7c3aed; background:none; height:0; }
+  .line.fib-sw-ext { border-top:1.5px dashed #db2777; background:none; height:0; }
+  .range-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:6px 0 4px; color:#475569; font-size:13px; }
+  .range-presets { display:flex; flex-wrap:wrap; gap:6px; }
+  .range-presets button { border:1px solid #cbd5e1; border-radius:6px; padding:4px 10px; background:#fff; color:#334155; font-size:12px; cursor:pointer; }
+  .range-presets button.active { border-color:#6366f1; background:#eef2ff; color:#4338ca; font-weight:600; }
+  .range-bar label { display:flex; align-items:center; gap:6px; }
+  .range-bar input[type=date] { border:1px solid #cbd5e1; border-radius:6px; padding:3px 6px; background:#fff; color:#334155; font-size:12px; }
+  .range-note { color:#dc2626; font-size:12px; }
+  .turnover-note { color:#64748b; font-size:12px; margin:6px 0 0; }
+  .chart-stage { position:relative; }
+  .price-estimate { position:absolute; left:70px; top:38px; z-index:2; padding:5px 8px; border:1px solid #e2e8f0; border-radius:6px; background:rgba(255,255,255,.88); font-size:12px; line-height:1.6; pointer-events:none; font-variant-numeric:tabular-nums; }
+  .price-estimate .pe-sw { display:inline-block; width:16px; height:0; align-self:center; }
+  .price-estimate .pe-sw.macd { border-top:1.5px dashed currentColor; }
+  .price-estimate .bear .pe-sw.macd { color:#16a34a; }
+  .price-estimate .bull .pe-sw.macd { color:#ef4444; }
+  .price-estimate .pe-sw.ma10 { border-top:1.5px dotted #d97706; }
+  .price-estimate .pe-head { color:#94a3b8; font-size:11px; }
+  .price-estimate div:not(.pe-head) { display:flex; gap:6px; align-items:baseline; }
+  .price-estimate span { min-width:72px; color:#475569; }
+  .price-estimate b { color:#0f172a; }
+  .price-estimate em { font-style:normal; color:#94a3b8; }
+  .price-estimate .bull span { color:#b91c1c; }
+  .price-estimate .bear span { color:#15803d; }
+  .plan-timing, .plan-action { min-width:0; color:#475569; }
+  .plan-action:empty { display:none; }
+  .plan-action b { font-variant-numeric:tabular-nums; }
+  .plan-timing .est-tag { vertical-align:1px; }
+  .plan-timing:empty { display:none; }
+  .plan-timing b { font-variant-numeric:tabular-nums; }
+  .plan-timing .est-tag { display:inline-block; margin-right:6px; padding:0 6px; border-radius:4px; font-size:12px; font-weight:600; }
+  .plan-timing .est-tag.bull { background:#fdf0ef; color:#b45353; }
+  .plan-timing .est-tag.bear { background:#e8f5ef; color:#168575; }
+  .minute-controls { display:flex; align-items:center; gap:14px; color:#475569; font-size:13px; }
+  .minute-controls label { display:flex; align-items:center; gap:6px; }
+  .minute-controls select { border:1px solid #cbd5e1; border-radius:6px; padding:5px 8px; background:#fff; color:#334155; font-size:13px; }
+  .minute-alert { margin:0 0 10px; padding:7px 10px; border:1px solid #fde68a; border-radius:7px; background:#fffbeb; color:#92400e; font-size:12px; }
+  .minute-alert[hidden] { display:none; }
+  .minute-summary { display:flex; flex-wrap:wrap; gap:8px 22px; margin-bottom:8px; }
+  .minute-summary div { display:flex; flex-direction:column; gap:2px; font-variant-numeric:tabular-nums; }
+  .minute-summary span { color:#94a3b8; font-size:11px; }
+  .minute-summary strong { color:#1e293b; font-size:14px; }
+  .stats div { padding: 12px 10px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .stats span { display: block; margin-bottom: 4px; color: #94a3b8; font-size: 12px; transition: color .15s ease; }
+  .stats span.warn { color: #d97706 !important; font-weight: 700; }
+  .stats strong { display: block; font-size: 19px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; color: #1e293b; }
+  .stats .price-report-link { display:block; color:#0369a1; text-decoration:none; }
+  .stats .price-report-link strong { color:inherit; }
+  .stats .price-report-link small { display:block; margin-top:4px; font-size:11px; font-weight:600; color:#0284c7; }
+  .stats .price-report-link:hover strong, .stats .price-report-link:hover small { text-decoration:underline; }
+  .stats .price-report-link:focus-visible { border-radius:4px; outline:2px solid #38bdf8; outline-offset:3px; }
+  .stats .step-hint { margin-top: 4px; margin-bottom: 0; font-size: 11px; color: #94a3b8; line-height: 1.3; }
+  .stats .step-hint + .step-hint { margin-top: 2px; }
+  .stats .up { color: #dc2626 !important; font-weight: 600; }
+  .stats .down { color: #16a34a !important; font-weight: 600; }
+
+  .detail-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .detail-table th { height: 46px; padding: 11px 9px; background: #f8fafc; color: #475569; font-size: 12px; font-weight: 600; text-align: center; border-bottom: 1px solid #cbd5e1; white-space: nowrap; }
+  .detail-table td { height: 50px; padding: 8px 9px; border-bottom: 1px solid #f1f5f9; text-align: center; vertical-align: middle; white-space: nowrap; font-variant-numeric: tabular-nums; color: #334155; }
+  .detail-table tbody tr { transition: background-color .15s ease; }
+  .detail-table tbody tr:hover { background-color: #f8fafc; }
+  .detail-table tr:last-child td { border-bottom: 0; }
+  .detail-table .buy, .detail-table .sell { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; border-radius: 4px; padding: 3px 8px; font-size: 11px; font-weight: 600; }
+  .detail-table .buy { background: #fef2f2; color: #dc2626; }
+  .detail-table .sell { background: #f0fdf4; color: #16a34a; }
+  .detail-table .up { color: #dc2626; font-weight: 600; }
+  .detail-table .price-edit { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+  .detail-table .price-input { width: 84px; padding: 4px 6px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: center; cursor: text; -moz-appearance: textfield; }
+  .detail-table .price-input::-webkit-inner-spin-button, .detail-table .price-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .detail-table .price-input:hover { border-color: #cbd5e1; background: #fff; }
+  .detail-table .price-input:focus { outline: none; border-color: #0369a1; background: #fff; box-shadow: 0 0 0 2px rgb(3 105 161 / .15); }
+  .detail-table .price-input.adjusted { border-color: #fcd34d; background: #fffbeb; color: #b45309; font-weight: 600; }
+  .detail-table .price-input.amount-input { width: 96px; }
+  .detail-table .confirm-edit { border: 1px solid #0369a1; border-radius: 4px; padding: 1px 10px; background: #0369a1; color: #fff; font-size: 11px; line-height: 16px; cursor: pointer; }
+  .detail-table .confirm-edit:hover { background: #075985; }
+  .detail-table .confirm-edit:disabled { opacity: .6; cursor: wait; }
+  .detail-table .confirm-edit[hidden] { display: none; }
+  .detail-table .down { color: #16a34a; font-weight: 600; }
+  .compare-chart-block { margin-top: 16px; padding-top: 14px; border-top: 1px solid #f1f5f9; }
+  .compare-chart-block[hidden] { display: none; }
+  .compare-chart-block h3 { margin: 0 0 3px; color: #1e293b; font-size: 14px; }
+  .metric-tabs { display: flex; flex: none; gap: 4px; padding: 3px; border-radius: 8px; background: #f1f5f9; }
+  .metric-tabs button { border: 0; border-radius: 6px; padding: 4px 11px; background: transparent; color: #64748b; font-size: 12px; font-weight: 500; cursor: pointer; }
+  .metric-tabs button:hover { color: #0f172a; }
+  .metric-tabs button.active { background: #fff; color: #0369a1; font-weight: 700; box-shadow: 0 1px 2px rgb(15 23 42 / .08); }
+  .legend { margin-bottom: 4px; }
+  .line.pure { background: #3b82f6; height: 1.5px; }
+  .line.live { height: 0; border-top: 1.5px dashed #f97316; margin-left: 14px; }
+  .view-badge { margin-left: 10px; padding: 2px 9px; border-radius: 5px; background: #e0f2fe; color: #0369a1; font-size: 13px; font-weight: 700; vertical-align: 4px; }
+  .backup-view .backup-actions, .backup-view #backup-empty, .backup-view .trade-tools, .backup-view .trade-form, .backup-view .removed-panel { display: none; }
+  .backup-view .detail-table th:last-child, .backup-view .detail-table td:last-child { display: none; }
+  .detail-table .after-tag { margin-left: 5px; padding: 1px 5px; border-radius: 3px; background: #e0f2fe; color: #0369a1; font-size: 10px; font-style: normal; font-weight: 600; vertical-align: 1px; }
+  .detail-table .after-row { background: #f5faff; }
+  .backup-panel { margin: 28px 0; padding: 16px 18px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; }
+  .backup-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .backup-head h2 { margin: 0 0 3px; color: #1e293b; font-size: 16px; }
+  .backup-head p { margin: 0; color: #94a3b8; font-size: 12px; line-height: 1.6; }
+  .backup-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 12px; flex: none; }
+  .backup-actions select { max-width: 300px; height: 30px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 8px; background: #fff; color: #334155; font-size: 12px; }
+  .backup-actions select[hidden], .backup-actions .tool-link[hidden] { display: none; }
+  .backup-actions .tool-button:disabled { opacity: .55; cursor: wait; }
+  .backup-empty { margin: 12px 0 0; color: #94a3b8; font-size: 12px; }
+  .backup-empty[hidden] { display: none; }
+  .backup-summary { margin: 12px 0 10px; color: #475569; font-size: 13px; line-height: 1.7; }
+  .backup-summary b.up { color: #dc2626; } .backup-summary b.down { color: #16a34a; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .compare-table th { height: 40px; padding: 8px 12px; background: #f8fafc; color: #475569; font-size: 12px; font-weight: 600; text-align: center; border-bottom: 1px solid #cbd5e1; white-space: nowrap; }
+  .compare-table td { padding: 9px 12px; border-bottom: 1px solid #f1f5f9; text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; color: #334155; }
+  .compare-table td:first-child { text-align: left; color: #475569; font-weight: 500; }
+  .compare-table td small { display: block; margin-top: 1px; color: #94a3b8; font-size: 11px; font-weight: 400; }
+  .compare-table tr:last-child td { border-bottom: 0; }
+  .compare-table td:nth-child(4), .compare-table th:nth-child(4) { background: #fafaff; }
+  .compare-table .up { color: #dc2626; font-weight: 700; }
+  .compare-table .down { color: #16a34a; font-weight: 700; }
+  .backup-compare .table-shell { overflow-x: auto; }
+  /* 手机：对比表改为卡片式，每个指标一块，下面 2×2 显示四个数值，不需要横向滚动 */
+  @media (max-width: 720px) {
+    .compare-table, .compare-table tbody { display: block; width: 100%; }
+    .compare-table thead { display: none; }
+    .compare-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 12px 4px; border-bottom: 1px solid #f1f5f9; }
+    .compare-table tr:last-child { border-bottom: 0; }
+    .compare-table td { padding: 0; border: 0; text-align: left; white-space: normal; }
+    .compare-table td:first-child { grid-column: 1 / -1; font-weight: 600; }
+    .compare-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 1px; color: #94a3b8; font-size: 11px; font-weight: 400; }
+    .compare-table td:empty { display: none; }
+    .compare-table td:nth-child(4), .compare-table th:nth-child(4) { background: none; }
+  }
+  @media (max-width: 720px) { .backup-head { flex-direction: column; } .backup-actions { justify-content: flex-start; } }
+  .detail-table .manual-tag { margin-left: 5px; padding: 1px 5px; border-radius: 3px; background: #eef2ff; color: #4f46e5; font-size: 10px; font-style: normal; font-weight: 600; vertical-align: 1px; }
+  .detail-table .manual-row { background: #fafaff; }
+  .detail-table .delete-trade { border: 1px solid #fecaca; border-radius: 5px; padding: 2px 9px; background: #fef2f2; color: #dc2626; font-size: 11px; cursor: pointer; }
+  .detail-table .delete-trade:hover { background: #fee2e2; border-color: #fca5a5; }
+  .detail-table .delete-trade:disabled { opacity: .5; cursor: wait; }
+
+  .trade-tools { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; }
+  .tool-button, .tool-primary { border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 12px; background: #fff; color: #334155; font-size: 12px; font-weight: 500; cursor: pointer; }
+  .tool-button:hover { border-color: #94a3b8; background: #f8fafc; }
+  .tool-primary { border-color: #0369a1; background: #0369a1; color: #fff; }
+  .tool-primary:hover { background: #075985; }
+  .tool-primary:disabled { opacity: .6; cursor: wait; }
+  .tool-link { border: 0; padding: 0; background: none; color: #0369a1; font-size: 12px; cursor: pointer; }
+  .tool-link:hover { text-decoration: underline; }
+  .tool-link[hidden] { display: none; }
+  .trade-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 12px; padding: 12px 14px; border: 1px solid #bae6fd; border-radius: 10px; background: #f0f9ff; color: #475569; font-size: 12px; }
+  .trade-form[hidden] { display: none; }
+  .trade-form label { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .trade-form input, .trade-form select { box-sizing: border-box; height: 30px; border: 1px solid #bae6fd; border-radius: 5px; padding: 3px 8px; background: #fff; color: #0f172a; font: inherit; }
+  .trade-form input[type=number] { width: 96px; -moz-appearance: textfield; appearance: textfield; }
+  .trade-form input[type=number]::-webkit-inner-spin-button, .trade-form input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .trade-form input:focus, .trade-form select:focus { outline: none; border-color: #0369a1; box-shadow: 0 0 0 2px rgb(3 105 161 / .15); }
+  .removed-panel { margin: 0 0 12px; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; font-size: 12px; color: #475569; }
+  .removed-panel[hidden] { display: none; }
+  .removed-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; color: #1e293b; font-size: 13px; }
+  .removed-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .removed-table th { padding: 6px 8px; border-bottom: 1px solid #cbd5e1; background: #f8fafc; color: #475569; font-weight: 600; text-align: left; white-space: nowrap; }
+  .removed-table td { padding: 6px 8px; border-bottom: 1px solid #f1f5f9; white-space: nowrap; }
+  .removed-table .buy { color: #16a34a; } .removed-table .sell { color: #dc2626; }
+  .removed-table .ok { color: #0369a1; } .removed-table .muted, .removed-table tr.stale td { color: #94a3b8; }
+  .removed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .tool-button.danger { border-color: #fecaca; color: #dc2626; }
+  .tool-button.danger:hover { border-color: #fca5a5; background: #fef2f2; }
+  .tool-primary:disabled, .tool-button:disabled { opacity: .5; cursor: not-allowed; }
+  .removed-msg { color: #64748b; }
+  .removed-hint { margin: 8px 0 0; color: #94a3b8; }
+  .tf-preview { min-width: 130px; color: #0369a1; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tf-error { flex-basis: 100%; color: #dc2626; }
+  .tf-error:empty { display: none; }
+</style>
