@@ -134,6 +134,33 @@ def company_symbol(c):
         return code.lstrip('0').zfill(4) + '.HK'
     return canonical(code)
 
+def apply_lynch_quote(entry, q):
+    """林奇条目只换行情字段（PE、核验时间）；分类、增速、护城河输入不动。
+
+    规则重算（scripts/rebuild-lynch-classification.mjs）写下的 classificationAsOf / classificationNote / cyclical 不随行情刷新清掉。
+    由 scripts/build-lynch-inputs.mjs 按新财报重算过的条目（带 inputSource）保留其财报期末与输入说明：
+    不再改写成「原研究、未按新报表重新认证」，也不用供应商 mostRecentQuarter 覆盖 financialPeriod。
+    """
+    entry.setdefault('historicalAssessment', entry.get('v'))
+    entry.setdefault('historicalPeg', entry.get('peg'))
+    entry['pe'] = q.get('trailingPE')
+    entry['peg'] = None
+    regenerated = bool(entry.get('inputSource'))
+    windows = entry.get('inputWindows') or []
+    period = (windows[0] if windows else entry.get('financialPeriod')) if regenerated else q.get('financialPeriod')
+    entry.update(peAsOf=(q.get('valuationMarketTime') or q['marketTime'])[:10], checkedAt=q['checkedAt'],
+                 classificationAsOf=entry.get('classificationAsOf'), financialPeriod=period, source=q['valuationSource'])
+    note = entry.get('classificationNote')
+    if regenerated:
+        span = f"{entry.get('inputBasis') or '窗口'}截至 {'/'.join(windows)}" if windows else '三窗不全'
+        retrieved = str(entry.get('inputRetrievedAt') or '')[:10]
+        basis = f'增速、护城河与类型输入由 scripts/build-lynch-inputs.mjs 按新财报重算（{span}，财报取回 {retrieved}，证据 {entry["inputSource"]}）。'
+    else:
+        basis = '分类、增速和护城河为原研究，原核验日期缺失，未按新报表重新认证。'
+    entry['v'] = f'PE行情字段于{q["checkedAt"]}核验；{basis}PEG待同口径盈利预测，不沿用旧值。' + (f'{note}' if note else '')
+    return entry
+
+
 def main(argv=None):
     global args, AUDIT_DATE, RAW, PREFIX, changes
     parser = argparse.ArgumentParser()
@@ -418,15 +445,7 @@ def main(argv=None):
         q = securities.get(key)
         if not q:
             continue
-        entry.setdefault('historicalAssessment', entry.get('v'))
-        entry.setdefault('historicalPeg', entry.get('peg'))
-        entry['pe'] = q.get('trailingPE')
-        entry['peg'] = None
-        # 规则重算（scripts/rebuild-lynch-classification.mjs）写下的 classificationAsOf / classificationNote / cyclical 不随行情刷新清掉
-        entry.update(peAsOf=(q.get('valuationMarketTime') or q['marketTime'])[:10], checkedAt=q['checkedAt'],
-                     classificationAsOf=entry.get('classificationAsOf'), financialPeriod=q.get('financialPeriod'), source=q['valuationSource'])
-        note = entry.get('classificationNote')
-        entry['v'] = f'PE行情字段于{q["checkedAt"]}核验；分类、增速和护城河为原研究，原核验日期缺失，未按新报表重新认证。PEG待同口径盈利预测，不沿用旧值。' + (f'{note}' if note else '')
+        apply_lynch_quote(entry, q)
         lynch_count += 1
     save(lynch_path, lynch)
 

@@ -9,6 +9,8 @@
 //   生成新条目：
 //     node scripts/build-lynch-inputs.mjs --raw DIR --keys us:BRK.B,ndx:ALNY --emit new.json \
 //       --quotes public/research/data-refresh-2026-11-13/yahoo-quote-batch.json --evidence research/lynch-inputs-2026-11-13
+//   用新财报重算已有条目（全量刷新）：同上加 --keep-judgment，沿用原条目的行业强周期标记与资产型认定（见下方注释），
+//     再只把新财报窗口晚于原数据的条目列进 --replace（2026-11-29 全量刷新的做法，见 docs/data-maintenance.md）
 //   并入 lynch.json（默认只新增不存在的键；--replace 显式列出允许覆盖的键）：
 //     node scripts/build-lynch-inputs.mjs --merge new.json [--replace cn:688256] [--input public/data/lynch.json] [--dry-run]
 import { readFile, writeFile, readdir } from 'node:fs/promises'
@@ -85,11 +87,18 @@ async function main() {
     const sector = company?.sector ?? null
     const ctx = industryContextOf(company)
     const override = LYNCH_CYCLICAL_OVERRIDES[key]
-    const cyclical = flag('--validate') ? hasCyclicalText(lynch[key]) : override ? override[0] : ctx.cyclicalIndustry
+    // --keep-judgment（用新财报重算已有条目时用）：沿用原条目里新生成器复现不了的两项判断——
+    // 行业强周期标记（原 w「行业属强周期」/ f「所属行业有周期属性」；新生成器按现行板块口径识别，覆盖面与原生成器不同）
+    // 与「PB<1 → 资产型」的认定（原类型不是资产型就不因新 PB 新判资产型；原是资产型的，PB 回到 ≥1 时由站内规则重判）。
+    // 增速、护城河、亏损/困境反转、三窗波动等由新财报直接决定的部分照常重算。
+    const legacy = flag('--keep-judgment') && lynch[key] ? lynch[key] : null
+    const cyclical = flag('--validate') ? hasCyclicalText(lynch[key]) : override ? override[0] : legacy ? hasCyclicalText(legacy) : ctx.cyclicalIndustry
     const peer = peers.lookup(market, sector)
     const q = quotes?.quotes?.[yahooSymbol(key)] ?? null
     const pbAllowed = market === 'cn' || market === 'hk' // 原数据只有 A 股/港股带 PB
-    const pb = flag('--validate') ? lynch[key]?.pb ?? null : pbAllowed && q?.bookValue && q?.regularMarketPrice && q.currency === q.financialCurrency ? round2(q.regularMarketPrice / q.bookValue) : null
+    const pbQuote = pbAllowed && q?.bookValue && q?.regularMarketPrice && q.currency === q.financialCurrency ? round2(q.regularMarketPrice / q.bookValue) : null
+    const pb = flag('--validate') ? lynch[key]?.pb ?? null : legacy ? pbQuote ?? legacy.pb ?? null : pbQuote
+    const pbForType = legacy && legacy.t !== '资产型' ? null : pb
     const dy = market === 'hk' && q?.dividendYield != null ? round1(q.dividendYield) : null
 
     // 逐个来源算一遍：取三窗完整且最新窗口最近的来源；同样新时按 SOURCE_ORDER（与原数据同源的东方财富/新浪优先）
@@ -98,7 +107,7 @@ async function main() {
     for (const file of await rawCandidates(dir, key)) {
       const raw = JSON.parse(await readFile(file, 'utf8'))
       const series = normalizeFinancials(raw)
-      const inputs = buildInputs(series, { key, market, sector, batch: company?.batch, cutoff, peerMedian: peer.median, cyclical, pb })
+      const inputs = buildInputs(series, { key, market, sector, batch: company?.batch, cutoff, peerMedian: peer.median, cyclical, pb: pbForType })
       tried.push({ source: raw.source, basis: inputs.basis, windows: inputs.windowEnds, available: inputs.available })
       const cand = { raw, series, inputs, file }
       if (!chosen) { chosen = cand; continue }
@@ -108,7 +117,7 @@ async function main() {
       if (b > a || (b === a && n(cand) > n(chosen))) chosen = cand
     }
     if (!chosen) { skipped[key] = '无可用财报原始文件'; continue }
-    results[key] = { ...chosen, tried, peer, sector, q, pb, dy }
+    results[key] = { ...chosen, tried, peer, sector, q, pb, dy, legacy }
   }
 
   if (flag('--validate')) return validate(lynch, results, skipped)
@@ -132,7 +141,9 @@ function toEntry(key, r, { cutoff: _cutoff, evidence, quotesPath }) {
     t: inputs.t0, r: null, pe,
     g: inputs.g, c: inputs.c, rg: inputs.rg, peg: null, ph: inputs.ph, dy: r.dy, pb: r.pb,
   }
-  const r0 = inputs.r0 ?? classifyLynchAttention(inputs.t0, { ...base, r: null })
+  // 困境反转 / 数据不足的关注度由原生成器按杠杆与季度序列给出（新生成器不复现）：--keep-judgment 且类型未变时保留原档，与站内规则「缺输入保留原档」一致
+  const keepR = r.legacy && r.legacy.t === inputs.t0 && ['困境反转型', '数据不足'].includes(inputs.t0) ? r.legacy.r ?? null : null
+  const r0 = inputs.r0 ?? classifyLynchAttention(inputs.t0, { ...base, r: keepR })
   base.r = r0
   const ends = inputs.windowEnds
   const basisText = !ends
@@ -244,6 +255,8 @@ async function merge(lynch) {
     if (key in lynch) {
       // 保留人工字段（cyclical 显式纠错），其余由生成器输入替换
       const keep = typeof lynch[key].cyclical === 'boolean' ? { cyclical: lynch[key].cyclical } : {}
+      // 生成时所用 Yahoo 批量报价缺该证券（如换股停牌的 601059／601198）：行情字段沿用原条目（每日行情刷新写入的腾讯/Yahoo 核验结果），不清空
+      if (entry.peAsOf == null && lynch[key].peAsOf) for (const f of ['pe', 'peAsOf', 'checkedAt', 'source']) keep[f] = lynch[key][f] ?? null
       const next = { ...entry, ...keep }
       const parts = []
       if (lynch[key].t !== entry.t) parts.push(`类型 ${lynch[key].t}→${entry.t}`)

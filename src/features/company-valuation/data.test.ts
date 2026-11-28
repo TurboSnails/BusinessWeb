@@ -10,9 +10,11 @@ describe('全公司估值交付数据', () => {
       const universe = JSON.parse(readFileSync(`public/research/comprehensive-valuation-2026-10-22/universe-${market}.json`, 'utf8')) as { market: Market; code: string }[]
       const document = JSON.parse(readFileSync(`public/data/company-valuations/${market}.json`, 'utf8')) as { records: CompanyValuation[] }
       const records = parseValuationDocument(document, market)
-      expect(records.size).toBe(universe.length)
-      expect(document.records.length).toBe(universe.length)
-      expect([...records.keys()].sort()).toEqual(universe.map(r => r.code).sort())
+      // 覆盖层按当前研究池重建（scripts/rebuild-company-valuations.mjs，2026-11-21 起）：冻结清单里的每个证券都要在，
+      // 研究池扩容（如 2026-11-27 补入恒指/恒科成分）后可以多于冻结清单，但浏览器必须能解析每一条
+      expect(records.size).toBe(document.records.length)
+      expect(records.size).toBeGreaterThanOrEqual(universe.length)
+      for (const r of universe) expect(records.has(r.code), `${market}:${r.code}`).toBe(true)
       for (const r of records.values()) {
         expect(r.price.currency).toBe(r.currency)
         expect(r.review.mode === 'programmatic' && r.status === 'reviewed').toBe(false)

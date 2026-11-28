@@ -551,7 +551,7 @@ def build_record(entry, asof, snapshot, yahoo, lynch, dcf, hk_audit_map, adr_val
     return record
 
 
-def run_arithmetic_regression_tests(records):
+def run_arithmetic_regression_tests(records, research_dates=None):
     """结构与算术不变量（价格/EPS 批次可变，不锁死绝对目标价）：
     1. 00700 / 00001 / SOFI / 00005 / LYG 必须保持 conditional 与方法类型
     2. SOFI 仍用冻结的 2027 研究 EPS×倍数（与行情无关）
@@ -592,9 +592,11 @@ def run_arithmetic_regression_tests(records):
             assert any('ROE-PB' in m or 'BVPS' in m for m in rec['missing']), f'{c} missing reason missing'
 
     for r in records:
-        # Check source asOf: research source date must equal parsed research date (e.g. 2026-10-07)
+        # Check source asOf: research source date must equal parsed research date (e.g. 2026-10-07；
+        # 2026-11-27 补入的恒指/恒科成分为「研究2026-11-27」，按各自原研究日期比对，不锁死单一日期)
         res_src = next(s for s in r['sources'] if s['id'].startswith('universe-'))
-        assert res_src['asOf'] == '2026-10-07', f'{r["key"]} research source asOf expected 2026-10-07, got {res_src["asOf"]}'
+        expected = (research_dates or {}).get(r['key']) or '2026-10-07'
+        assert res_src['asOf'] == expected, f'{r["key"]} research source asOf expected {expected}, got {res_src["asOf"]}'
 
         if r['status'] == 'conditional':
             val = r['value']
@@ -656,7 +658,7 @@ def main():
     ]
 
     # Run arithmetic regression tests on generated records
-    run_arithmetic_regression_tests(records)
+    run_arithmetic_regression_tests(records, {f'{e["market"]}:{e["code"]}': parse_research_date(e.get('asOf')) for e in universe})
 
     document = {
         'schemaVersion': 1,

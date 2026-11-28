@@ -141,5 +141,32 @@ class MergeMacroMarketTest(unittest.TestCase):
             sum(1 for s in old['series'].values() if 'frequency' in s))
 
 
+class ApplyLynchQuoteTest(unittest.TestCase):
+    Q = {'trailingPE': 21.5, 'marketTime': '2026-11-27T16:00:00-05:00', 'valuationMarketTime': '2026-11-27T16:00:00-05:00',
+         'checkedAt': '2026-11-28T22:30:00+00:00', 'financialPeriod': '2026-09-30', 'valuationSource': 'research/x/yahoo-quote-batch.json'}
+
+    def test_legacy_entry_keeps_original_research_wording(self):
+        entry = {'t': '稳健型', 'r': '中', 'pe': 18, 'g': 12, 'c': 10, 'v': 'old'}
+        normalize.apply_lynch_quote(entry, dict(self.Q))
+        self.assertEqual(entry['pe'], 21.5)
+        self.assertEqual(entry['peAsOf'], '2026-11-27')
+        self.assertEqual(entry['financialPeriod'], '2026-09-30')
+        self.assertIn('原研究', entry['v'])
+        self.assertEqual(entry['t'], '稳健型')
+
+    def test_regenerated_entry_keeps_input_period_and_description(self):
+        entry = {'t': '快速增长型', 'r': '高', 'pe': 18, 'g': 30, 'c': 25, 'rg': 15, 'v': 'gen', 'financialPeriod': '2026-06-30',
+                 'inputSource': 'research/lynch-inputs-2026-11-29/us-X.em-us.json', 'inputRetrievedAt': '2026-11-28T18:00:00+00:00',
+                 'inputBasis': 'TTM 窗口', 'inputWindows': ['2026-06-30', '2025-06-30', '2024-06-30'],
+                 'classificationAsOf': '2026-11-29', 'classificationNote': '2026-11-29 输入重算：类型 稳健型→快速增长型'}
+        normalize.apply_lynch_quote(entry, dict(self.Q))
+        self.assertEqual(entry['financialPeriod'], '2026-06-30')  # 不被供应商 mostRecentQuarter 覆盖
+        self.assertEqual(entry['classificationAsOf'], '2026-11-29')
+        self.assertNotIn('原研究', entry['v'])
+        self.assertIn('按新财报重算', entry['v'])
+        self.assertIn('2026-06-30/2025-06-30/2024-06-30', entry['v'])
+        self.assertTrue(entry['v'].endswith('类型 稳健型→快速增长型'))
+
+
 if __name__ == '__main__':
     unittest.main()

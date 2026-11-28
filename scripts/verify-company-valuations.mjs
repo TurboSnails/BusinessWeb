@@ -9,10 +9,14 @@ const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.Modu
 const moduleExports = {}
 new Function('exports', compiled)(moduleExports)
 const { parseValuationDocument } = moduleExports
+// 覆盖范围默认比对冻结的 2026-10-22 研究范围；rebuild-company-valuations.mjs 传入它现导出的范围（--universe-dir），
+// 否则研究池扩容（如 2026-11-27 补入恒指/恒科成分、美股新增公司）后每日重建会因「coverage mismatch」被还原。
+const argv = process.argv.slice(2)
+const universeDir = argv.includes('--universe-dir') ? argv[argv.indexOf('--universe-dir') + 1] : null
 const summary = []
 for (const market of ['us', 'cn', 'hk', 'adr', 'ndx']) {
   const file = `public/data/company-valuations/${market}.json`
-  const universeFile = `public/research/comprehensive-valuation-2026-10-22/universe-${market}.json`
+  const universeFile = universeDir ? resolve(universeDir, `${market}.json`) : `public/research/comprehensive-valuation-2026-10-22/universe-${market}.json`
   execFileSync('python3', ['-B', '.agents/skills/comprehensive-equity-valuation/scripts/validate_records.py', file, '--universe', universeFile], { stdio: 'pipe' })
   const doc = JSON.parse(await readFile(file, 'utf8'))
   const universe = JSON.parse(await readFile(universeFile, 'utf8'))

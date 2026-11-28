@@ -42,7 +42,7 @@ try {
   for (const { market } of MARKETS) copyFileSync(target(market), join(backup, `${market}.json`))
   for (const { market } of MARKETS) copyFileSync(join(out, `${market}.json`), target(market))
   try {
-    run('node', ['scripts/verify-company-valuations.mjs'])
+    run('node', ['scripts/verify-company-valuations.mjs', '--universe-dir', universe])
   } catch (error) {
     for (const { market } of MARKETS) copyFileSync(join(backup, `${market}.json`), target(market))
     throw new Error(`verify-company-valuations 未通过，已还原原文件：${error.message}`)
