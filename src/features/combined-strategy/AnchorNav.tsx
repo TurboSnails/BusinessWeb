@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 
 export const STRATEGY_NAV = [
   { id: 'cs-now', label: '现在怎么做' },
+  { id: 'cs-return', label: '按收益目标' },
   { id: 'cs-position', label: '现在的位置' },
   { id: 'cs-why', label: '为什么' },
   { id: 'cs-triggers', label: '什么时候动' },

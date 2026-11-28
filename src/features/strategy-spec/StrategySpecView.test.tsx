@@ -127,12 +127,21 @@ describe('StrategySpecView', () => {
     expect(changed).toEqual(['一、概要', '十三、回测证据', '十四、对照方案与已检验但未采用的改动', '十五、已知局限'])
   })
 
-  it('真实版本：现行 v1.2.8，「对比最近两个版本」是执行、对照方案和已知局限三章', () => {
-    renderAt('/invest/strategy/spec')
-    expect(screen.getByTestId('ss-cover').textContent).toContain('v1.2.8')
-    fireEvent.click(screen.getByTestId('ss-compare-start'))
+  it('真实版本：v1.2.8 相对 v1.2.7 是执行、对照方案和已知局限三章', () => {
+    renderAt('/invest/strategy/spec?compare=1.2.7..1.2.8')
     expect(screen.getByTestId('ss-compare-summary').textContent).toMatch(/^v1\.2\.7 → v1\.2\.8：16 章里有 3 章不同。$/)
     const changed = [...document.querySelectorAll('.ss-diff[data-status="changed"]')].map(node => node.querySelector('.ss-diff__title')?.textContent)
     expect(changed).toEqual(['十一、执行', '十四、对照方案与已检验但未采用的改动', '十五、已知局限'])
+  })
+
+  it('真实版本：现行 v1.3.0，「对比最近两个版本」只新增「按收益目标的配置」一章，其余不变', () => {
+    renderAt('/invest/strategy/spec')
+    expect(screen.getByTestId('ss-cover').textContent).toContain('v1.3.0')
+    fireEvent.click(screen.getByTestId('ss-compare-start'))
+    expect(screen.getByTestId('ss-compare-summary').textContent).toMatch(/^v1\.2\.8 → v1\.3\.0：17 章里有 1 章不同。$/)
+    const changed = [...document.querySelectorAll('.ss-diff[data-status="changed"]')]
+    expect(changed).toHaveLength(0)
+    const added = [...document.querySelectorAll('.ss-diff[data-status="added"]')].map(node => node.querySelector('.ss-diff__title')?.textContent)
+    expect(added).toEqual(['十七、按收益目标的配置（美股 × 1.3）'])
   })
 })

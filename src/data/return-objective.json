@@ -1,0 +1,119 @@
+{
+  "study": "RETURN-OBJECTIVE-2026-11-28",
+  "source": {
+    "path": "docs/research/return-objective-2026-11-28/results.json",
+    "sha256": "5337c2cf0694bef7fb520debd4e3d04d3e1f5bb2129160e0dd75ef4c4ab1dba0"
+  },
+  "macroGeneratedAt": "2026-11-28T15:12:20.570Z",
+  "ruleVersion": "v2.2",
+  "range": {
+    "from": "1973-03",
+    "to": "2026-10",
+    "months": 644
+  },
+  "multiplier": 1.3,
+  "cap": 1.3,
+  "spreadMain": 0.015,
+  "spreadHigh": 0.03,
+  "mapping": [
+    {
+      "tier": "offense",
+      "label": "进攻",
+      "v22": 1,
+      "m13": 1.3
+    },
+    {
+      "tier": "lean-offense",
+      "label": "偏进攻",
+      "v22": 0.85,
+      "m13": 1.105
+    },
+    {
+      "tier": "neutral",
+      "label": "中性",
+      "v22": 0.7,
+      "m13": 0.91
+    },
+    {
+      "tier": "lean-defense",
+      "label": "偏防守",
+      "v22": 0.5,
+      "m13": 0.65
+    },
+    {
+      "tier": "defense",
+      "label": "防守",
+      "v22": 0.3,
+      "m13": 0.39
+    }
+  ],
+  "rows": [
+    {
+      "id": "M13",
+      "label": "按收益目标（美股 × 1.3）",
+      "full": {
+        "cagr": 0.1164012793,
+        "maxDd": -0.2593673062,
+        "sharpe": 0.7007611333,
+        "avgExposure": 0.8799223602
+      },
+      "early": {
+        "cagr": 0.1340794598,
+        "maxDd": -0.2593673062
+      },
+      "late": {
+        "cagr": 0.0989986687,
+        "maxDd": -0.2306424874
+      }
+    },
+    {
+      "id": "v22",
+      "label": "现行宏观攻守 v2.2",
+      "full": {
+        "cagr": 0.1013805149,
+        "maxDd": -0.1996361962,
+        "sharpe": 0.7100482145,
+        "avgExposure": 0.676863354
+      },
+      "early": {
+        "cagr": 0.1207231574,
+        "maxDd": -0.1996361962
+      },
+      "late": {
+        "cagr": 0.0823717085,
+        "maxDd": -0.1779583934
+      }
+    },
+    {
+      "id": "buyhold",
+      "label": "全程持有标普",
+      "full": {
+        "cagr": 0.1108996909,
+        "maxDd": -0.4894745635,
+        "sharpe": 0.5530624462,
+        "avgExposure": 1
+      },
+      "early": {
+        "cagr": 0.1385274709,
+        "maxDd": -0.3695040786
+      },
+      "late": {
+        "cagr": 0.0839423333,
+        "maxDd": -0.4894745635
+      }
+    }
+  ],
+  "facts": {
+    "excessFull": 0.0055015884,
+    "excessEarly": -0.0044480111,
+    "excessLate": 0.0150563353,
+    "tFull": 0.3251071039,
+    "leveredShare": 0.3944099379,
+    "financingCostPerYear": 0.0026593253,
+    "spreadHighExcess": 0.0044152165,
+    "dailyExcess": 0.0020859913,
+    "dailyCostExcess": 0.0003935772,
+    "crash2020DailyDd": -0.3259296364,
+    "crash2020BuyholdDailyDd": -0.3379575967
+  }
+}

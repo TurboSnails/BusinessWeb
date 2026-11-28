@@ -8,6 +8,9 @@ import macro from '../../../public/data/macro-posture.json'
 import significance from '../../../docs/research/macro-significance-2026-11-25/results.json'
 import monthEnd from '../../../docs/research/month-end-close-2026-11-25/results.json'
 import robustness from '../../../docs/research/robustness-2026-11-25/results.json'
+// 按收益目标的配置：页面数据由 scripts/export-return-objective.mjs 从研究结果导出
+import returnObjective from '../../data/return-objective.json'
+import returnObjectiveResults from '../../../docs/research/return-objective-2026-11-28/results.json'
 import { STRATEGY_SPECS, currentSpec, findSpec } from './index'
 import type { SpecSection } from './types'
 
@@ -208,3 +211,79 @@ describe('现行版本的回测数字与数据一致', () => {
   })
 })
 
+
+describe('按收益目标的配置（第十七章）与导出数据、研究结果一致', () => {
+  const spec = currentSpec()
+  const section = spec.sections.find(s => s.id === 'return-objective')
+  const gross = returnObjectiveResults.us.monthly.gross
+
+  it('现行版本有这一章，且原有十六章的 id 与顺序不变', () => {
+    expect(section).toBeDefined()
+    expect(spec.sections.map(s => s.id).slice(0, 16)).toEqual(
+      findSpec('1.2.8')!.sections.map(s => s.id),
+    )
+  })
+
+  it('映射表：v2.2 列 = 规则代码五档；按收益目标列 = 各档 × 1.3、上限 130%，且与研究写死的映射相同', () => {
+    const rows = tableRows(section, '按收益目标的五档仓位')
+    expect(rows.map(row => row[0])).toEqual(TIERS.map(tier => tier.label))
+    TIERS.forEach((tier, i) => {
+      const m13 = Math.min(tier.equityShare * 1.3, 1.3)
+      expect(num(rows[i][2])).toBeCloseTo(tier.equityShare * 100, 6)
+      expect(num(rows[i][1])).toBeCloseTo(m13 * 100, 6)
+      const frozen = (returnObjectiveResults.meta.mapping.M13 as Record<string, number>)[tier.id]
+      expect(frozen).toBeCloseTo(m13, 9)
+    })
+  })
+
+  it('回测对照表与 results.json 一致（显示精度一位小数）', () => {
+    const block = section?.blocks.find(b => b.type === 'table' && b.caption?.startsWith('回测对照'))
+    if (!block || block.type !== 'table') throw new Error('缺少回测对照表')
+    expect(block.caption).toContain(`${returnObjectiveResults.meta.monthly.from} 至 ${returnObjectiveResults.meta.monthly.to}`)
+    const ids = ['M13', 'v22', 'buyhold'] as const
+    expect(block.rows).toHaveLength(ids.length)
+    block.rows.forEach((row, i) => {
+      const p = gross[ids[i]].periods
+      expectNear(`${row[0]} 年化`, num(row[1]), p.full.cagr * 100, 0.05)
+      expectNear(`${row[0]} 回撤`, num(row[2]), p.full.maxDd * 100, 0.05)
+      expectNear(`${row[0]} 夏普`, num(row[3]), p.full.sharpe, 0.005)
+      expectNear(`${row[0]} 平均仓位`, num(row[4]), p.full.avgExposure * 100, 0.05)
+      const [earlyCagr, earlyDd] = row[5].split('/').map(num)
+      const [lateCagr, lateDd] = row[6].split('/').map(num)
+      expectNear(`${row[0]} 1973–1999 年化`, earlyCagr, p['1973_1999'].cagr * 100, 0.05)
+      expectNear(`${row[0]} 1973–1999 回撤`, earlyDd, p['1973_1999'].maxDd * 100, 0.05)
+      expectNear(`${row[0]} 2000–2026 年化`, lateCagr, p['2000_2026'].cagr * 100, 0.05)
+      expectNear(`${row[0]} 2000–2026 回撤`, lateDd, p['2000_2026'].maxDd * 100, 0.05)
+    })
+  })
+
+  it('v2.2 与持有标普两行与 macro-posture.json 的主表一致（同一套回测，不另算）', () => {
+    const rows = tableRows(section).filter(row => row.length === 7)
+    const strict = macro.backtest.end === returnObjective.range.to
+    const variant = (id: string) => macro.backtest.variants.find(v => v.id === id)!
+    for (const [label, id] of [[returnObjective.rows[1].label, 'full'], [returnObjective.rows[2].label, 'buyhold']] as const) {
+      const row = rows.find(r => r[0] === label)!
+      expectNear(`${label} 年化`, num(row[1]), variant(id).cagr * 100, strict ? 0.05 : 0.5)
+      expectNear(`${label} 回撤`, num(row[2]), variant(id).maxDd * 100, strict ? 0.05 : 8)
+    }
+  })
+
+  it('限制条目的关键数字与研究结果一致', () => {
+    const list = section?.blocks.find(b => b.type === 'list')
+    if (!list || list.type !== 'list') throw new Error('缺少限制条目')
+    const text = list.items.join('\n')
+    const excess = (gross.M13.periods.full.cagr - gross.buyhold.periods.full.cagr) * 100
+    const early = (gross.M13.periods['1973_1999'].cagr - gross.buyhold.periods['1973_1999'].cagr) * 100
+    expect(text).toContain(`高约 ${excess.toFixed(2)} 个百分点`)
+    expect(text).toContain(`反而低 ${Math.abs(early).toFixed(2)} 个百分点`)
+    expect(text).toContain('统计上不显著')
+    expect(Math.abs(returnObjectiveResults.us.monthlyDiffVsBuyhold.M13.full.t)).toBeLessThan(1.96)
+    expect(text).toContain('2020 年')
+    expect(text).toContain('保证金账户')
+    expect(text).toContain(`无风险利率 + ${(returnObjectiveResults.meta.spreadMain * 100).toFixed(1)}%`)
+    expect(text).toContain('不是独立检验')
+    expect(text).toContain('A 股不加杠杆')
+    // 不出现字段名
+    expect(text).not.toMatch(/[A-Za-z_]{4,}/)
+  })
+})

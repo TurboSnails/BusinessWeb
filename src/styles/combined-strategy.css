@@ -862,3 +862,66 @@ html.dark .cs-page {
 [data-theme='dark'] .cs-chip--tier,
 html.dark .cs-chip--tier { color: #12201e; }
 .cs-body > section[id] { scroll-margin-top: 128px; }
+
+/* ===== 按收益目标（美股 × 1.3）：当月两套配置并排 + 独立一节（2026-11-28） ===== */
+.cs-ro-now {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 4px;
+}
+.cs-ro-now__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cs-line);
+  background: var(--cs-card-bg);
+}
+.cs-ro-now__cell--m13 {
+  border-color: color-mix(in srgb, var(--cs-tone) 45%, var(--cs-line));
+  background: color-mix(in srgb, var(--cs-tone) 7%, var(--cs-card-bg));
+}
+.cs-ro-now__kicker { font-size: 0.8rem; font-weight: 650; color: var(--text-secondary); }
+.cs-ro-now__value {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+.cs-ro-now__cell--m13 .cs-ro-now__value { color: var(--cs-tone); }
+.cs-ro-now__sub { font-size: 0.82rem; line-height: 1.5; color: var(--text-secondary); }
+.cs-ro-now__lev {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-weight: 650;
+  color: var(--cs-tier-lean-defense);
+}
+.cs-ro-now__note {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.cs-ro-now__note a {
+  color: var(--accent-ink, var(--text-primary));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.cs-return { margin: 0 0 32px; min-width: 0; }
+.cs-return .cs-lead { max-width: 48rem; line-height: 1.7; }
+.cs-return__map-wrap { max-width: 34rem; }
+.cs-return__table thead th { white-space: nowrap; }
+.cs-return__map .cs-muted { margin-left: 4px; font-size: 0.78rem; }
+.cs-return__table { min-width: 860px; }
+.cs-return__limits li { margin: 0 0 6px; }
+@media (max-width: 520px) {
+  .cs-ro-now { grid-template-columns: minmax(0, 1fr); }
+  .cs-ro-now__value { font-size: 1.45rem; }
+}
+.cs-return__table tbody th[scope='row'] { min-width: 8.5rem; }
