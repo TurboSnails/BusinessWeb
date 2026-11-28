@@ -27,7 +27,8 @@ describe('InvestHub', () => {
     const titles = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
     expect(titles.filter(t => ['观察盘', '分析筛选', '候选池', '工具与参考'].includes(t ?? ''))).toEqual(['观察盘', '分析筛选', '候选池', '工具与参考'])
     const tools = screen.getByRole('region', { name: '工具与参考' })
-    expect(within(tools).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/invest/comprehensive-valuation', '/invest/macro-masters', '/invest/top-masters', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/valuation', '/dcf', '/invest/index-valuation', '/index-panorama/', '/grid-trading', '/train/', '/money-freedom', '/invest/etf', '/industry-etf', '/notes', '/invest/bond-fund-report', '/invest/blogger-views'])
+    // 入口清单只在 siteMap.test 写死一处；这里只验证页面按站点地图的顺序完整渲染
+    expect(within(tools).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(INVEST_GROUPS.find(g => g.id === 'tools')!.links.map(l => l.path))
   })
 
   it('观察盘主卡片含观察盘与综合策略，其余细节页收进默认折叠区', () => {
