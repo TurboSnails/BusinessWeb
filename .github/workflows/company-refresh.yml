@@ -81,6 +81,11 @@ jobs:
         if: env.SKIP != '1'
         # 每周一期：评级、价格、自动 DCF 与雷达信号，供机会雷达页「信号复盘」事后检验
         run: node scripts/signal-ledger.mjs "$D"
+      - name: Rebuild company index and refs
+        if: env.SKIP != '1'
+        # company-refs.json（公司名、评级、价格锚点）由公司数据派生；行情变了要一起重建再提交，
+        # 否则仓库里的副本落后于行情，每次本地构建都会冒出几百行与改动无关的 diff。
+        run: node scripts/build-company-index.mjs
       - name: Validate research data
         if: env.SKIP != '1'
         run: npx vitest run src/data
