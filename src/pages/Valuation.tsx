@@ -149,11 +149,12 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
     clearRunning();
     saveLast(value);
   }, []);
-  const connect = useCallback(async (launch = true) => {
+  // auto：页面打开时的自动连接，线上页面只在该浏览器连上过时才探测本机
+  const connect = useCallback(async (launch = true, auto = false) => {
     setError("");
     if (hostedPage && launch) setBridge({ kind: "starting" });
     try {
-      const health = await connectValuation({ launch });
+      const health = await connectValuation({ launch, auto });
       setBridgeVersion(health.bridgeVersion ?? null);
       setBridge(null);
       const list = await fetchBackends();
@@ -178,7 +179,7 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
     }
   }, [restored.running]);
   useEffect(() => {
-    void connect(false);
+    void connect(false, true);
     return () => stop.current?.();
   }, [connect]);
   useEffect(() => {
@@ -367,7 +368,7 @@ function ValuationWorkspace({ market, code }: { market: string; code: string }) 
               <div className="valuation-fallback">
                 <button onClick={() => void connect()}>
                   <RefreshCw size={14} />
-                  重新连接
+                  {bridge?.kind === "idle" ? "连接本机服务" : "重新连接"}
                 </button>
                 <Link
                   className="valuation-fallback__link"

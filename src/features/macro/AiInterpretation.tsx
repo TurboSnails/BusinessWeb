@@ -68,11 +68,12 @@ export default function AiInterpretation({ us, cn, onRefresh }: Snapshots & { on
   const stop = useRef<(() => void) | null>(null)
   const asOf = us.fetchedAt?.slice(0, 10) ?? us.generatedAt
 
-  async function connect(launch = true): Promise<void> {
+  // auto：页面打开时的自动连接，线上页面只在该浏览器连上过时才探测本机
+  async function connect(launch = true, auto = false): Promise<void> {
     setError('')
     if (hostedPage && launch) setBridge({ kind: 'starting' })
     try {
-      const health = await connectValuation({ launch })
+      const health = await connectValuation({ launch, auto })
       setBridge(null)
       setOutdated(!health.features?.includes('macro-interpret'))
       setBridgeVersion(health.bridgeVersion ?? null)
@@ -86,8 +87,9 @@ export default function AiInterpretation({ us, cn, onRefresh }: Snapshots & { on
       if (store.get(JOB_KEY)) { setBusy(false); setStatus('本地服务未连接，连接后会接着显示之前的解读进度') }
     }
   }
-  // 打开页面只探测本地服务，不唤起协议（浏览器会拦截无手势唤起）；点「重新连接」才唤起
-  useEffect(() => { void connect(false); return () => stop.current?.() }, [])
+  // 打开页面只探测本地服务，不唤起协议（浏览器会拦截无手势唤起）；点「重新连接」才唤起。
+  // 线上页面没连上过的浏览器连探测也不做（Chrome 本地网络访问会弹权限提示），等读者点「连接本机服务」
+  useEffect(() => { void connect(false, true); return () => stop.current?.() }, [])
   useEffect(() => {
     if (!busy) return
     const timer = setInterval(() => setNow(Date.now()), 1000)
@@ -185,7 +187,7 @@ export default function AiInterpretation({ us, cn, onRefresh }: Snapshots & { on
           {hostedPage && bridge
             ? <BridgeSetup state={bridge} onConnected={() => void connect()} />
             : <p>在 BusinessWeb 目录运行 <code>npm run valuation:server</code>，同时运行 npm run dev，再点“重新连接”。和公司估值用的是同一个本地服务。</p>}
-          <button type="button" className="tool-btn" onClick={reconnect}><RefreshCw size={14} aria-hidden="true" />重新连接</button>
+          <button type="button" className="tool-btn" onClick={reconnect}><RefreshCw size={14} aria-hidden="true" />{bridge?.kind === 'idle' ? '连接本机服务' : '重新连接'}</button>
         </div>
       )}
 

@@ -11,7 +11,8 @@ afterEach(() => vi.useRealTimers());
 
 const deps = (fetchImpl: ReturnType<typeof vi.fn>, userAgent = chrome) => {
   const launch = vi.fn();
-  return { launch, deps: { fetch: fetchImpl as unknown as typeof fetch, launch, userAgent, hosted: true, base: "http://127.0.0.1:8788/api/valuation" } };
+  const remember = vi.fn();
+  return { launch, remember, deps: { fetch: fetchImpl as unknown as typeof fetch, launch, userAgent, hosted: true, base: "http://127.0.0.1:8788/api/valuation", remembered: () => false, remember } };
 };
 
 describe("ensureBridge", () => {
@@ -112,5 +113,69 @@ describe("版本与平台判断", () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ service: "valuation", version: 2, features: [], bridgeVersion: "0.1.2" }) });
     const state = await ensureBridge({ deps: { fetch: fetchMock as unknown as typeof fetch, hosted: true, userAgent: "Chrome", launch: () => {}, base: "x" } });
     expect(state).toMatchObject({ kind: "connected", bridgeVersion: "0.1.2" });
+  });
+});
+
+import { BRIDGE_REMEMBER_KEY, bridgeRemembered, rememberBridge } from "./localBridge";
+
+describe("线上页面默认不自动探测本机服务", () => {
+  it("没连上过的浏览器：自动连接直接返回 idle，不发任何请求、不唤起", async () => {
+    const f = vi.fn().mockResolvedValue(ok());
+    const d = deps(f);
+    await expect(ensureBridge({ launch: false, auto: true, deps: d.deps })).resolves.toEqual({ kind: "idle" });
+    expect(f).not.toHaveBeenCalled();
+    expect(d.launch).not.toHaveBeenCalled();
+  });
+
+  it("没连上过的 Safari 也是 idle（不先报不支持，读者点连接时再说）", async () => {
+    const f = vi.fn();
+    await expect(ensureBridge({ auto: true, deps: deps(f, safari).deps })).resolves.toEqual({ kind: "idle" });
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it("连上过的浏览器：自动连接照常探测", async () => {
+    const f = vi.fn().mockResolvedValue(ok());
+    const d = deps(f);
+    await expect(ensureBridge({ launch: false, auto: true, deps: { ...d.deps, remembered: () => true } })).resolves.toMatchObject({ kind: "connected" });
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+
+  it("读者点连接（非 auto）照常探测，连上后记下标记", async () => {
+    const f = vi.fn().mockResolvedValue(ok());
+    const d = deps(f);
+    await expect(ensureBridge({ deps: d.deps })).resolves.toMatchObject({ kind: "connected" });
+    expect(d.remember).toHaveBeenCalledTimes(1);
+  });
+
+  it("没连上不记标记", async () => {
+    const f = vi.fn().mockRejectedValue(new Error("down"));
+    const d = deps(f);
+    await expect(ensureBridge({ launch: false, deps: d.deps })).resolves.toMatchObject({ kind: "needsInstall" });
+    expect(d.remember).not.toHaveBeenCalled();
+  });
+
+  it("本地开发页（Vite 代理）不受影响：auto 也照常探测，不写标记", async () => {
+    const f = vi.fn().mockResolvedValue(ok());
+    const d = deps(f);
+    await expect(ensureBridge({ launch: false, auto: true, deps: { ...d.deps, hosted: false } })).resolves.toMatchObject({ kind: "connected" });
+    expect(f).toHaveBeenCalledTimes(1);
+    expect(d.remember).not.toHaveBeenCalled();
+  });
+
+  it("标记读写 localStorage，出错时当作没连过且不抛错", () => {
+    localStorage.removeItem(BRIDGE_REMEMBER_KEY);
+    expect(bridgeRemembered()).toBe(false);
+    rememberBridge();
+    expect(bridgeRemembered()).toBe(true);
+    localStorage.removeItem(BRIDGE_REMEMBER_KEY);
+    const get = vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("blocked"); });
+    const set = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("blocked"); });
+    try {
+      expect(bridgeRemembered()).toBe(false);
+      expect(() => rememberBridge()).not.toThrow();
+    } finally {
+      get.mockRestore();
+      set.mockRestore();
+    }
   });
 });

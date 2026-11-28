@@ -3,7 +3,9 @@ export type BridgeState =
   | { kind: "starting" }
   | { kind: "needsInstall"; command: string }
   | { kind: "unsupportedBrowser" }
-  | { kind: "portConflict" };
+  | { kind: "portConflict" }
+  // 线上页面默认不探测本机：没成功连过的浏览器，等读者点「连接本机服务」
+  | { kind: "idle" };
 
 // @latest：npx 会复用本机缓存的旧版本，不带它用户可能一直装到旧版
 export const PACKAGE_NAME = "businessweb-valuation-bridge";
@@ -52,6 +54,28 @@ export interface BridgeDeps {
   userAgent: string;
   hosted: boolean;
   base: string;
+  /** 该浏览器以前是否成功连上过本机服务 */
+  remembered: () => boolean;
+  /** 记下「连上过」，之后打开页面才自动探测 */
+  remember: () => void;
+}
+
+// 新版 Chrome 的「本地网络访问」限制：公网页面访问 127.0.0.1 会给读者弹权限提示。
+// 所以线上页面只在连上过的浏览器里自动探测；读写 localStorage 失败（隐私模式等）当作没连过。
+export const BRIDGE_REMEMBER_KEY = "valuation-bridge-connected";
+export function bridgeRemembered(): boolean {
+  try {
+    return typeof localStorage !== "undefined" && localStorage.getItem(BRIDGE_REMEMBER_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+export function rememberBridge(): void {
+  try {
+    if (typeof localStorage !== "undefined") localStorage.setItem(BRIDGE_REMEMBER_KEY, "1");
+  } catch {
+    /* 存不下就下次再点一次连接 */
+  }
 }
 
 // 隐藏 iframe 触发自定义协议，不离开当前页面；不依赖其结果
@@ -74,6 +98,8 @@ function defaultDeps(): BridgeDeps {
     userAgent: typeof navigator === "undefined" ? "" : navigator.userAgent,
     hosted: hostedPage,
     base: bridgeBase,
+    remembered: bridgeRemembered,
+    remember: rememberBridge,
   };
 }
 
@@ -106,10 +132,21 @@ async function probe(d: BridgeDeps, timeoutMs = PROBE_TIMEOUT_MS): Promise<Bridg
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 const needsInstall = (): BridgeState => ({ kind: "needsInstall", command: INSTALL_COMMAND });
 
+// auto：页面打开时的自动连接。线上页面且该浏览器没连上过时直接返回 idle，不发任何请求。
 export async function ensureBridge(
-  opts: { launch?: boolean; deps?: Partial<BridgeDeps>; onState?: (state: BridgeState) => void } = {},
+  opts: { launch?: boolean; auto?: boolean; deps?: Partial<BridgeDeps>; onState?: (state: BridgeState) => void } = {},
 ): Promise<BridgeState> {
   const d = { ...defaultDeps(), ...opts.deps };
+  if (d.hosted && opts.auto && !d.remembered()) return { kind: "idle" };
+  const state = await connectOnce(d, opts);
+  if (d.hosted && state.kind === "connected") d.remember();
+  return state;
+}
+
+async function connectOnce(
+  d: BridgeDeps,
+  opts: { launch?: boolean; onState?: (state: BridgeState) => void },
+): Promise<BridgeState> {
   if (d.hosted && isSafari(d.userAgent)) return { kind: "unsupportedBrowser" };
   const first = await probe(d);
   // 本地开发页走 Vite 代理，代理失败也会有响应，不当作端口冲突

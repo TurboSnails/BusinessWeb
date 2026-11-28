@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import { GROUP_LABEL, REVIEW_RULES, reviewLedger, validLedger, type Ledger, type Review } from '../features/signals/ledger'
+import { ledgerYearsAvailable } from '../features/signals/ledgerStart'
 
 const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 const VENUE: Record<string, string> = { cn: 'A股', hk: '港股', us: '美股' }
 const pct = (v: number | null): string => (v == null ? '—' : `${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)}%`)
 const addDays = (date: string, n: number): string => { const d = new Date(`${date}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10) }
 
-/** 读取今年与去年的台账并合并 */
+/** 读取今年与去年的台账并合并；台账起始年之前的年份没有文件，不发请求 */
 async function loadLedger(fetchImpl: typeof fetch = fetch): Promise<Ledger | null> {
   const year = new Date().getFullYear()
-  const parts = await Promise.all([year - 1, year].map(y => fetchImpl(`${BASE}data/signal-ledger-${y}.json`, { cache: 'no-cache' })
+  const parts = await Promise.all(ledgerYearsAvailable([year - 1, year]).map(y => fetchImpl(`${BASE}data/signal-ledger-${y}.json`, { cache: 'no-cache' })
     .then(r => (r.ok ? r.json() : null)).catch(() => null)))
   const valid = parts.filter(validLedger)
   if (!valid.length) return null

@@ -1,29 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import { PageTitle } from '../components/ui/PageTabs'
-import { fetchMarketDataByType, fetchSectorCategories, fetchUSSectorCategories } from '../services/api'
-import type { DailyReview, MarketCategory, SectorCategory, NewsSource } from '../types'
+import type { DailyReview, NewsSource } from '../types'
 import { loadReviews, saveReviews, loadNewsSources, saveNewsSources, loadTombstones, saveTombstones } from '../utils/storage'
 import { loadSyncConfig, saveSyncConfig, clearSyncConfig, syncReviews, normalizeReview } from '../features/pulse/cloudSync'
 import { validReviewItem } from '../features/pulse/validation'
 import { getWeekday, getToday } from '../utils/date'
 import { ReviewTable } from '../components/pulse/ReviewTable'
 import { NewsSourceSection } from '../components/pulse/NewsSourceSection'
-import { MarketCategory as MarketCategoryComponent } from '../components/pulse/MarketCategory'
-import { SectorSection } from '../components/pulse/SectorSection'
 import HeatmapSection from '../components/pulse/HeatmapSection'
 import ChinaMarketCharts from '../components/pulse/ChinaMarketCharts'
 import UsMarketCharts from '../components/pulse/UsMarketCharts'
-import { Card, Dialog, EmptyState, Field, Page } from '../components/ui'
-import {
-  TrendingUp,
-  Globe,
-  Globe2,
-  Box,
-  Repeat,
-  Cloud,
-  Search,
-  Link as LinkIcon
-} from 'lucide-react'
+import { Card, Dialog, Field, Page } from '../components/ui'
+import { Cloud, Link as LinkIcon } from 'lucide-react'
 
 // 复盘录入表单的字段（顺序即表单顺序）
 const REVIEW_FIELDS: { key: keyof DailyReview; label: string; type: 'date' | 'number' | 'text'; placeholder?: string; wide?: boolean }[] = [
@@ -48,10 +36,6 @@ const REVIEW_FIELDS: { key: keyof DailyReview; label: string; type: 'date' | 'nu
 
 export default function Pulse({ view = 'market', notice }: { view?: 'market' | 'analysis'; notice?: React.ReactNode } = {}): JSX.Element {
   const activeTab = view
-  const [categories, setCategories] = useState<MarketCategory[]>([])
-  const [sectorCategories, setSectorCategories] = useState<SectorCategory[]>([])
-  const [loading, setLoading] = useState(true)
-  const [timestamp, setTimestamp] = useState<string>('')
 
   // 复盘表格状态
   const [reviews, setReviews] = useState<DailyReview[]>([])
@@ -69,60 +53,15 @@ export default function Pulse({ view = 'market', notice }: { view?: 'market' | '
   const [tokenInput, setTokenInput] = useState('')
   const [syncing, setSyncing] = useState(false)
 
-  // 筛选状态
-  const [showFilter, setShowFilter] = useState(false)
-  const [filterCategories, setFilterCategories] = useState<Set<string>>(new Set(['us', 'cn', 'hk', 'global', 'commodity', 'forex']))
-
   useEffect(() => {
     // 加载本地数据
     setReviews(loadReviews())
     setNewsSources(loadNewsSources())
     // 复盘不再使用 GitHub Gist：清理旧版遗留的 token，避免长期留在浏览器里
     try { localStorage.removeItem('pulse_gist_token'); localStorage.removeItem('pulse_gist_id') } catch { /* 忽略 */ }
-    let mounted = true
-    const fetchAllData = async () => {
-      setLoading(true)
-      const categoryConfig: { key: Parameters<typeof fetchMarketDataByType>[0]; title: string; icon: JSX.Element; color: string; bgColor: string }[] = [
-        { key: 'us', title: '美股指数', icon: <TrendingUp size={18} />, color: 'var(--accent)', bgColor: 'var(--accent-soft)' },
-        { key: 'cn', title: '中国A股', icon: <Globe size={18} />, color: 'var(--system-red)', bgColor: 'var(--system-red-light)' },
-        { key: 'hk', title: '港股指数', icon: <Globe2 size={18} />, color: 'var(--system-green)', bgColor: 'var(--system-green-light)' },
-        { key: 'global', title: 'G20全球股市', icon: <Globe size={18} />, color: 'var(--accent)', bgColor: 'var(--accent-soft)' },
-        { key: 'commodity', title: '大宗商品', icon: <Box size={18} />, color: 'var(--accent-warm)', bgColor: 'var(--accent-warm-soft)' },
-        { key: 'forex', title: '外汇债券', icon: <Repeat size={18} />, color: 'var(--system-purple)', bgColor: 'var(--bg-secondary)' },
-      ]
-
-      try {
-        const [results, cnSectors, usSectors] = await Promise.all([
-          Promise.all(
-            categoryConfig.map(async (cat) => {
-              const data = await fetchMarketDataByType(cat.key)
-              console.log(`获取 ${cat.title} 数据:`, data.length, '条')
-              return { ...cat, data }
-            })
-          ),
-          fetchSectorCategories(),  // 获取中国板块数据
-          fetchUSSectorCategories()  // 获取美股板块数据
-        ])
-
-        if (mounted) {
-          console.log('所有分类数据:', results)
-          setCategories(results)
-          setSectorCategories([...cnSectors, ...usSectors])  // 合并中国和美股板块
-          setTimestamp(new Date().toLocaleString('zh-CN'))
-          setLoading(false)
-        }
-      } catch (error) {
-        console.error('获取数据失败:', error)
-        if (mounted) {
-          setLoading(false)
-        }
-      }
-    }
-    // 行情分类只在「每日分析 · 历史旧版」标签里显示；全球行情页不渲染它们，不必发请求
-    if (view === 'analysis') fetchAllData()
-    else setLoading(false)
-    return () => { mounted = false }
-  }, [view])
+    // 历史旧版的实时行情（美股/A股/港股/G20/商品/外汇与板块）依赖公共 CORS 代理（corsproxy.io、allorigins、cors.sh），
+    // 代理已全部失效：不再发这些请求，页面只保留手工复盘、导入导出、消息源与云同步。实时数据见每日分析新版与全球行情。
+  }, [])
 
   // 保存复盘数据
   const handleSaveReview = () => {
@@ -257,8 +196,6 @@ export default function Pulse({ view = 'market', notice }: { view?: 'market' | '
   }
 
 
-  const handleRefresh = () => window.location.reload()
-
   // 保存同步配置（token 仅存本机；保存前确认目标域名）
   const handleSaveSyncConfig = async () => {
     try {
@@ -293,22 +230,6 @@ export default function Pulse({ view = 'market', notice }: { view?: 'market' | '
     } else {
       alert(`❌ 同步未完成：${result.error ?? (result.status === 'not-configured' ? '请先在「云端设置」填写同步地址和 token' : '未知错误')}\n\n本地数据未被改动。`)
     }
-  }
-
-  // 切换筛选分类
-  const toggleFilterCategory = (key: string) => {
-    const newFilter = new Set(filterCategories)
-    if (newFilter.has(key)) {
-      newFilter.delete(key)
-    } else {
-      newFilter.add(key)
-    }
-    setFilterCategories(newFilter)
-  }
-
-  // 重置筛选
-  const resetFilter = () => {
-    setFilterCategories(new Set(['us', 'cn', 'hk', 'global', 'commodity', 'forex']))
   }
 
   // 渲染复盘表格
@@ -349,17 +270,17 @@ export default function Pulse({ view = 'market', notice }: { view?: 'market' | '
       <PageTitle>{view === 'analysis' ? '每日分析 · 历史旧版' : '全球行情'}</PageTitle>
       {view === 'market' && <ChinaMarketCharts />}
       {view === 'market' && <UsMarketCharts />}
-      <div role="tabpanel" aria-label="市场热力图" hidden={activeTab !== 'market'}>
-        <HeatmapSection />
-      </div>
+      {/* 热力图每 20 秒拉实时报价：只在全球行情页挂载，历史旧版不发这些请求 */}
+      {activeTab === 'market' && (
+        <div role="tabpanel" aria-label="市场热力图">
+          <HeatmapSection />
+        </div>
+      )}
 
       <div role="tabpanel" aria-label="每日分析" hidden={activeTab !== 'analysis'}>
         <div className="page-toolbar">
-          <span className="page-toolbar__note">{timestamp ? `更新于 ${timestamp}` : '--'}</span>
           {syncConfig && <button className="tool-btn" onClick={handleSync} disabled={syncing}>{syncing ? '⏳ 同步中' : '☁️ 同步'}</button>}
           <button className="tool-btn" onClick={() => setShowSettings(true)}>⚙️ {syncConfig ? '已配置' : '云端设置'}</button>
-          <button className="tool-btn" onClick={() => setShowFilter(true)}>🔍 筛选</button>
-          <button className="tool-btn tool-btn--primary" onClick={handleRefresh} disabled={loading}>{loading ? '⏳ 加载' : '🔄 刷新'}</button>
         </div>
         {renderReviewTable()}
 
@@ -371,30 +292,6 @@ export default function Pulse({ view = 'market', notice }: { view?: 'market' | '
           saveNewsSources(sources)
         }}
       />
-
-      {/* 数据分类 */}
-      {loading ? (
-        <EmptyState title="数据加载中…" />
-      ) : categories.length === 0 ? (
-        <EmptyState title="暂无数据">请检查网络连接或刷新页面</EmptyState>
-      ) : (
-        categories
-          .filter(category => filterCategories.has(category.key))
-          .map(category => {
-            return (
-              <MarketCategoryComponent key={category.key} category={category} />
-            )
-          })
-      )}
-
-      {/* 板块数据 */}
-      {sectorCategories.length > 0 && (
-        <>
-          {sectorCategories.map(category => (
-            <SectorSection key={category.type} category={category} />
-          ))}
-        </>
-      )}
 
       {/* 资源链接 */}
       <Card title="常用资源" icon={<LinkIcon size={16} />} className="pulse-resources">
@@ -422,30 +319,6 @@ export default function Pulse({ view = 'market', notice }: { view?: 'market' | '
 
       {/* 录入表单弹窗 */}
       {renderForm()}
-
-      {/* 筛选弹窗 */}
-      <Dialog open={showFilter} onClose={() => setShowFilter(false)} title="筛选数据分类" icon={<Search size={20} />} size="sm"
-        actions={<>
-          <button type="button" className="tool-btn" onClick={resetFilter}>重置</button>
-          <button type="button" className="tool-btn tool-btn--primary" onClick={() => setShowFilter(false)}>确定</button>
-        </>}>
-        <div className="ui-check-list">
-          {[
-            { key: 'us', title: '美股指数', icon: <TrendingUp size={16} /> },
-            { key: 'cn', title: '中国A股', icon: <Globe size={16} /> },
-            { key: 'hk', title: '港股指数', icon: <Globe2 size={16} /> },
-            { key: 'global', title: 'G20全球股市', icon: <Globe size={16} /> },
-            { key: 'commodity', title: '大宗商品', icon: <Box size={16} /> },
-            { key: 'forex', title: '外汇债券', icon: <Repeat size={16} /> },
-          ].map(cat => (
-            <label key={cat.key} className={filterCategories.has(cat.key) ? 'ui-check is-on' : 'ui-check'}>
-              <input type="checkbox" checked={filterCategories.has(cat.key)} onChange={() => toggleFilterCategory(cat.key)} />
-              {cat.icon}
-              <span>{cat.title}</span>
-            </label>
-          ))}
-        </div>
-      </Dialog>
 
       {/* 云端设置弹窗 */}
       <Dialog open={showSettings} onClose={() => { setShowSettings(false); setTokenInput('') }} title="复盘云同步（Supabase）" icon={<Cloud size={20} />}

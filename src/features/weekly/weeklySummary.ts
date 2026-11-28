@@ -13,6 +13,7 @@ import { codeKey, MARKET_LABEL, venueOf, type Venue } from '../candidates/market
 import { reached, type PriceObservation } from '../candidates/priceAlert.js'
 import { validAlertRule, type AlertDirection, type CandidateItem, type CandidateMarket } from '../candidates/validation.js'
 import type { PlanWeeklyFacts } from '../investment-plan/weekly.js'
+import { ledgerYearsAvailable } from '../signals/ledgerStart.js'
 
 export const EMPTY_TEXT = '本周没有需要复核的变化'
 export const FOOTER = '观察提醒，不是买卖指令；每条写明数据日期与来源。'
@@ -449,4 +450,5 @@ export function mergeLedgers(...ledgers: (LedgerLike | null | undefined)[]): Led
   return ok.length ? { schemaVersion: 1, snapshots: Object.assign({}, ...ok.map(l => l.snapshots)) } : null
 }
 /** 本周与上一周涉及的台账年份 */
-export const ledgerYears = (week: WeekRange): number[] => [...new Set([Number(week.prevStart.slice(0, 4)), Number(week.end.slice(0, 4))])]
+// 台账起始年之前没有文件（见 ledgerStart.ts），不读
+export const ledgerYears = (week: WeekRange): number[] => ledgerYearsAvailable([...new Set([Number(week.prevStart.slice(0, 4)), Number(week.end.slice(0, 4))])])

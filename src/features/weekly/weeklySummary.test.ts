@@ -62,6 +62,8 @@ describe('周边界（北京时间，ISO 周一至周日）', () => {
   it('信号台账：跨年时读两个年份并合并', () => {
     expect(ledgerYears(weekRange('2027-01-06'))).toEqual([2026, 2027])
     expect(ledgerYears(W46)).toEqual([2026])
+    // 台账从 2026 年才有：2026 年第一周的上一周跨进 2025，也不读 2025
+    expect(ledgerYears(weekRange('2026-01-07'))).toEqual([2026])
     expect(Object.keys(mergeLedgers(LEDGER, { schemaVersion: 1, snapshots: { '2027-01-08': {} } }, null)!.snapshots)).toContain('2027-01-08')
     expect(ledgerPair(LEDGER, W46)).toEqual({ prev: '2026-11-07', cur: '2026-11-13' })
   })

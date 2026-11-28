@@ -50,6 +50,12 @@ export default function BridgeSetup({
         <Server size={14} aria-hidden="true" /> 本地服务已连接
       </p>
     );
+  if (state.kind === "idle")
+    return (
+      <p className="bridge-setup">
+        线上页面不会自动访问你电脑上的本机服务。装过估值服务的话，点「连接本机服务」；浏览器询问是否允许访问本地网络时选允许。
+      </p>
+    );
   if (state.kind === "starting")
     return (
       <p className="bridge-setup" role="status">

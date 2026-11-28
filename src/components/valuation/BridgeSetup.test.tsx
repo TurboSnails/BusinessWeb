@@ -53,6 +53,13 @@ describe("BridgeSetup", () => {
     expect(ensureBridge).not.toHaveBeenCalled();
   });
 
+  it("idle（线上页面没连上过）说明不会自动访问本机，且不轮询", async () => {
+    render(<BridgeSetup state={{ kind: "idle" }} pollMs={20} />);
+    expect(screen.getByText(/线上页面不会自动访问你电脑上的本机服务/)).toBeTruthy();
+    await new Promise((r) => setTimeout(r, 60));
+    expect(ensureBridge).not.toHaveBeenCalled();
+  });
+
   it("starting 显示正在启动本地服务…", () => {
     render(<BridgeSetup state={{ kind: "starting" }} pollMs={20} />);
     expect(screen.getByText("正在启动本地服务…")).toBeTruthy();
