@@ -28,6 +28,7 @@ import ThemePeCnStudy from '../features/strategy-lab/ThemePeCnStudy'
 import EtfTimingConfirmStudy from '../features/strategy-lab/EtfTimingConfirmStudy'
 import ErpTimingCnStudy from '../features/strategy-lab/ErpTimingCnStudy'
 import LowvolCoreCnStudy from '../features/strategy-lab/LowvolCoreCnStudy'
+import HkShortSouthStudy from '../features/strategy-lab/HkShortSouthStudy'
 import TrendStudy from '../features/strategy-lab/TrendStudy'
 import VolConfirmStudy from '../features/strategy-lab/VolConfirmStudy'
 import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
@@ -112,6 +113,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-trend', tab: 'trend', group: 'ma', title: '趋势防下跌：1872–1934 年确认检验', date: '2026-11-26', status: 'partial', statusText: '部分成立', summary: '现行十个月均线和破位封顶 50% 在 8 次大跌里都全部少跌，统计上不显著；规则不变，破位封顶进影子记录。', Component: TrendStudy },
   { id: 'lab-late-cycle', tab: 'trend', group: 'speed', title: '牛市后段到回调：月中刹车', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '策略只对宏观先转差的下跌有用；4 种按日刹车都不通过。', Component: LateCycleStudy },
   { id: 'lab-daily-execution', tab: 'trend', group: 'speed', title: '宏观攻守能不能按日执行', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '按日执行更差，维持按月。', Component: DailyExecutionStudy },
+  { id: 'lab-hk-short-south', tab: 'trend', group: 'other', title: '港股卖空持仓急升时降仓（盈富基金）：历史核对', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：证监会淡仓 4 周急升就把盈富降到半仓 8 周，波动比同平均仓位低 5%（0.947，门槛 0.97）但夏普更低；回撤更浅几乎全部来自 2021–2022 年一段，2023-11 以后反而波动更大、回撤更深。预注册等级为「不稳定」，按要求归不通过、不建前推记录；不改仓位规则。', Component: HkShortSouthStudy },
   { id: 'lab-crypto-l039', tab: 'trend', group: 'other', title: 'BTC 单币择时研究（L-039）', date: '2026-11-27', status: 'fail', statusText: '旧史不通过', summary: '趋势择时比同波动固定仓位的回撤浅约 9 个百分点，但 2012–2017 年牛市里多数时间满仓，波动只比持有低约 8%，未达到预定的 15%，美股规则保持现行口径。', Component: CryptoL039Study },
   { id: 'lab-defensive-trend', tab: 'vol', group: 'assets', title: '防守部分放趋势过滤的债券（14 国）', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '债券趋势择时有价值（14 国全改善、安慰剂 p 0.006），但利率上行期仍比现金每年少 1.4 个百分点；防守部分继续放现金。', Component: DefensiveTrendStudy },
   { id: 'lab-vol-confirm', tab: 'vol', group: 'cap', title: '降低波动：确认检验与决定', date: '2026-11-25', status: 'partial', statusText: '部分成立', summary: '波动率目标不纳入规则；最可靠的是美股上限取 80%。', Component: VolConfirmStudy },

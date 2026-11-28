@@ -213,6 +213,18 @@ describe('研究中页签', () => {
     expect(s?.summary).toContain('已建的前推记录在后台自动继续，不影响仓位')
   })
 
+  it('L-058 港股卖空持仓降仓：放在防下跌 · 其他资产分组，标「不通过」', () => {
+    renderPage(at('trend'))
+    expect(screen.getByTestId('lab-group-trend-other').querySelector('#lab-hk-short-south')).not.toBeNull()
+    expect(screen.getByTestId('lab-group-trend-ma').querySelector('#lab-hk-short-south')).toBeNull()
+    const s = LAB_STUDIES.find(x => x.id === 'lab-hk-short-south')
+    expect(s?.status).toBe('fail')
+    expect(s?.statusText).toBe('不通过')
+    expect(s?.summary.startsWith('不通过：')).toBe(true)
+    expect(s?.summary).toContain('预注册等级为「不稳定」')
+    expect(s?.summary).toContain('不建前推记录')
+  })
+
   it('L-053 A 股防守核心（红利低波）：放在 A 股择时信号分组，标「不通过」', () => {
     renderPage(at('cn'))
     expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-lowvol-core-cn')).not.toBeNull()

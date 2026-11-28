@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "L-058 results.json（主实现 run.py 输出；第二实现对照用）",
+  "description": "口径以冻结预注册 PREREG v2（f5683d76）为准。所有收益为日收益（小数），年化：波动 ×√252，夏普 ×√252，收益按 (∏(1+x))^(252/天数) − 1。窗口内 w(t) = pos(t−1)；pos 为当日收盘后的目标仓位（1.0 或 0.5）。",
+  "type": "object",
+  "properties": {
+    "study": {"const": "L-058"},
+    "prereg_commit": {"description": "冻结提交", "const": "f5683d76"},
+    "input_check": {
+      "description": "输入 SHA-256 校验：SFC 743 个 CSV 对 sfc-manifest.csv；em-south-deal-006.json 对 SOURCES.md；prices/*.json 对 inputs-manifest.json。任何不符则程序退出，不产出 results.json",
+      "properties": {"sfc_files": {"type": "integer"}, "mismatch": {"type": "array", "maxItems": 0}, "inputs_manifest": {"type": "object", "description": "冻结后取数文件名 → SHA-256"}}
+    },
+    "price_check": {
+      "description": "盈富日收益的来源与第二来源核对（PREREG 第三节）",
+      "properties": {
+        "primary": {"description": "yahoo = Yahoo 2800.HK adjclose 比值；eastmoney_derived_tr = Yahoo 不可得时的回退（见 clarify-needed）"},
+        "secondary": {"description": "东财 fqt0 不复权收盘 + 每股分红（fqt2−fqt0 的逐日跳变，|跳变| < 0.001 视为 0），r_t = (P_t + D_t)/P_{t−1} − 1"},
+        "days_abs_diff_gt_0.5pct": {"description": "主、次来源日收益之差绝对值 > 0.5% 的日子：[日期, 主, 次]"},
+        "eastmoney_dividends": {"description": "推出的除息日与每股分红（港元）"}
+      }
+    },
+    "windows": {
+      "description": "各窗口 [首个承担收益的交易日, 末日, 天数]。main = 第一个可评估周（参考日 2014-09-26）执行日次日至 2023-10-31；H1 至 2019-03-31；H2 自 2019-04-01；holdout 2023-11-01 至 2026-11-27；E1_main 2015-01 起（E1 专用）"
+    },
+    "summaries": {
+      "description": "规则名 → 窗口 → 指标。规则：C1（主口径 D4VW、8 周）、D4MED（G5）、delay1w（G5，公布日按参考日 + 14 天）、dur4/6/13/26（V1）、E2_q80、E2_q95、E2b、E1、E5、E6",
+      "additionalProperties": {
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "sigma_ratio": {"description": "σ(C) ÷ σ(Bavg)，日收益总体标准差（ddof=0）之比；Bavg = w̄·r + (1−w̄)·rf，w̄ = 本窗口 w 的均值，不计成本"},
+            "vol_C": {}, "vol_Bavg": {}, "vol_B100": {"description": "年化波动"},
+            "sharpe_C": {"description": "mean(x − rf) ÷ std(x − rf, ddof=0) × √252；rf = HIBOR 1M(前一交易日或之前最近值)/100/365 × 自然日间隔"},
+            "sharpe_Bavg": {"description": "注意：Bavg 是 B100 与现金的恒定比例，扣现金后的超额收益与 B100 成正比，所以 sharpe_Bavg ≡ sharpe_B100"},
+            "sharpe_B100": {},
+            "ann_ret_C": {}, "ann_ret_Bavg": {}, "ann_ret_B100": {},
+            "mdd_C": {"description": "最大回撤（负数），净值在窗口首日前补 1.0"},
+            "mdd_C_peak_trough": {"description": "[峰日, 谷日]；峰为窗口首日前一日时写该日"},
+            "mdd_Bavg": {}, "mdd_Bavg_peak_trough": {}, "mdd_B100": {}, "mdd_B100_peak_trough": {},
+            "w_bar": {"description": "本窗口 w 的均值"}, "p_reduced": {"description": "w = 0.5 的天数占比"},
+            "jensen": {"description": "√E[w²] ÷ E[w]，无择时信息时 σ 比的期望"},
+            "trade_days": {"description": "仓位变动的天数"}, "days": {}
+          }
+        }
+      }
+    },
+    "verdict": {
+      "description": "C1 的历史核对判定（PREREG 7.2–7.4）",
+      "properties": {
+        "tier": {"enum": ["历史核对未证伪", "历史核对部分成立", "不稳定", "不通过"]},
+        "fail_condition": {"description": "主窗口 σ 比 ≥ 1.00 或 夏普(C1) < 夏普(Bavg) − 0.05"},
+        "G": {"description": "G1–G6 是否满足（主窗口）。G1: σ比 ≤ 0.97 且 夏普C ≥ 夏普Bavg；G2: MDD(C) − MDD(Bavg) ≥ 0.03 且 L_rel ≤ 0.90；G3: 平移安慰剂 p ≤ 0.10；G4: H1、H2 各自 σ比 < 1 且 MDD(C) ≥ MDD(Bavg)；G5: delay1w 与 D4MED 的主窗口 σ比 < 1；G6: 夏普C ≥ 夏普B100"},
+        "G3_p": {"description": "下尾 p = (#{σ比_k ≤ 实际} + 1)/(K + 1)；w 在主窗口内循环平移 20k 日，k = 1…⌊T/20⌋−1；平移序列的成交 = |w_k(t) − w_k(t−1)|（t=0 对末日循环），每单位 0.05%"},
+        "G3_K": {}, "G3_ratio_median": {},
+        "L_rel": {"description": "Σ C1 各下跌段跌幅 ÷ Σ Bavg 同区间跌幅；下跌段在主窗口 B100 净值（补 1.0）上划分：自峰回撤 ≥ 15% 进入，自谷反弹 ≥ 20% 结束，窗口末未结束的段计入；段内收益 = 峰次日至谷底的累计收益"},
+        "L_vs_B100_report_only": {"description": "原稿 L（对 B100），只报告；随机时机下约等于平均仓位"},
+        "drawdown_episodes": {"description": "[{peak, trough, B100, C1, Bavg, delta = C1 − Bavg（正数为 C1 少跌）, open_at_window_end}]"},
+        "concentration_share": {"description": "max Δ_i ÷ Σ max(Δ_i, 0)"},
+        "leave_max_out_L_rel": {"description": "去掉 Δ_i 最大的一段后的 L_rel"},
+        "leave_one_out_L_rel": {"description": "依次去掉每一段后的 L_rel（与 drawdown_episodes 同序）"},
+        "downgrade_concentration": {"description": "concentration_share > 0.5 或 leave_max_out_L_rel > 0.95"},
+        "V1": {"description": "持续期 4/6/13/26 周的主窗口 σ比与夏普"}, "V1_bad_count": {"description": "σ比 ≥ 1 或 夏普C < 夏普Bavg 的个数"},
+        "downgrade_V1": {"description": "V1_bad_count ≥ 3"},
+        "holdout_veto": {"description": "留出段 σ比 ≥ 1 或 夏普C < 夏普Bavg − 0.05 或 MDD(C) < MDD(Bavg)"},
+        "first_sentence_numbers": {"description": "PREREG 结论首句的 X（主窗口 σ比）、Y（MDD 浅的百分点，正数为浅）、Z（Δ_i 最大的下跌段的谷底年份）及留出段降仓占比、平均仓位"}
+      }
+    },
+    "reports": {"description": "只报告：成本 0.20% 的主窗口指标、每年降仓天数（按 w = 0.5 计）、滚动 252 日降仓占比（按 w(t) = pos(t−1)）、各信号的段数（间隔 < 8 个文件合并）"},
+    "mechanism": {
+      "description": "PREREG 8.7 机制报告（不判定）",
+      "properties": {
+        "corr_D4VW_vs_4w_tracker_return": {"description": "D4VW_t 与「参考日 t−4 文件至参考日 t」盈富总收益（各取参考日当天或之前最近收盘）的相关系数"},
+        "trigger_episodes_up_4w_before": {"description": "主口径触发段（首个触发周）之前 4 周盈富收益 > 0 的段数与占比"},
+        "top20_proxy_contribution": {"description": "触发周里，t 周做空港元值前 20 只股票（CLARIFY-1 第 10 条）按 t−4 权重对 D4VW 的贡献占 D4VW 的比例（中位数）；大盘股代理"},
+        "prereg_7_5_mechanism_wording_triggered": {"description": "主窗口：触发前 4 周上涨占比 > 0.5 或 相关系数 > 0 → 结论须加 7.5 的机制措辞"}
+      }
+    },
+    "implementation_choices": {"description": "PREREG 未逐字写明、主实现自行确定的口径"}
+  }
+}

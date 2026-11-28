@@ -1,0 +1,257 @@
+{
+  "verdict": "不稳定",
+  "pageStatus": "不通过",
+  "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": true,
+    "G4": true,
+    "G5": false,
+    "G6": false
+  },
+  "G3": {
+    "p": 0.018,
+    "K": 110
+  },
+  "G5": {
+    "delay": 0.9534,
+    "d4med": 1.0113
+  },
+  "main": {
+    "window": [
+      "2014-10-07",
+      "2023-10-31"
+    ],
+    "wbar": 0.824,
+    "pReduced": 0.352,
+    "jensen": 1.0411,
+    "sigmaRatio": 0.9473,
+    "mddDiffPp": 6.37,
+    "C": {
+      "vol": 0.1631,
+      "mdd": -0.3598,
+      "sharpe": 0.0217,
+      "ann": 0.0023
+    },
+    "Bavg": {
+      "vol": 0.1721,
+      "mdd": -0.4236,
+      "sharpe": 0.0414,
+      "ann": 0.0044
+    },
+    "B100": {
+      "vol": 0.2089,
+      "mdd": -0.4932,
+      "sharpe": 0.0414,
+      "ann": -0.0011
+    }
+  },
+  "H1": {
+    "window": [
+      "2014-10-07",
+      "2019-03-29"
+    ],
+    "wbar": 0.8687,
+    "pReduced": 0.2627,
+    "jensen": 1.0316,
+    "sigmaRatio": 0.9949,
+    "mddDiffPp": 0.04,
+    "C": {
+      "vol": 0.1547,
+      "mdd": -0.2983,
+      "sharpe": 0.4477,
+      "ann": 0.0657
+    },
+    "Bavg": {
+      "vol": 0.1555,
+      "mdd": -0.2986,
+      "sharpe": 0.5127,
+      "ann": 0.0768
+    },
+    "B100": {
+      "vol": 0.179,
+      "mdd": -0.3374,
+      "sharpe": 0.5127,
+      "ann": 0.0856
+    }
+  },
+  "H2": {
+    "window": [
+      "2019-04-01",
+      "2023-10-31"
+    ],
+    "wbar": 0.7803,
+    "pReduced": 0.4393,
+    "jensen": 1.0493,
+    "sigmaRatio": 0.9337,
+    "mddDiffPp": 4.53,
+    "C": {
+      "vol": 0.1708,
+      "mdd": -0.3598,
+      "sharpe": -0.3555,
+      "ann": -0.056
+    },
+    "Bavg": {
+      "vol": 0.1829,
+      "mdd": -0.4051,
+      "sharpe": -0.3097,
+      "ann": -0.0542
+    },
+    "B100": {
+      "vol": 0.2344,
+      "mdd": -0.4932,
+      "sharpe": -0.3097,
+      "ann": -0.0791
+    }
+  },
+  "holdout": {
+    "window": [
+      "2023-11-01",
+      "2026-11-27"
+    ],
+    "wbar": 0.7213,
+    "pReduced": 0.5575,
+    "jensen": 1.0576,
+    "sigmaRatio": 1.0215,
+    "mddDiffPp": -2.28,
+    "C": {
+      "vol": 0.1701,
+      "mdd": -0.1698,
+      "sharpe": 0.5831,
+      "ann": 0.1269
+    },
+    "Bavg": {
+      "vol": 0.1665,
+      "mdd": -0.1469,
+      "sharpe": 0.5177,
+      "ann": 0.1129
+    },
+    "B100": {
+      "vol": 0.2308,
+      "mdd": -0.201,
+      "sharpe": 0.5177,
+      "ann": 0.1358
+    }
+  },
+  "episodes": [
+    {
+      "label": "2015-04-27 至 2016-02-12",
+      "open": false,
+      "B100": -0.3374,
+      "C": -0.2983,
+      "Bavg": -0.2851,
+      "deltaPp": -1.32
+    },
+    {
+      "label": "2018-01-26 至 2018-10-30",
+      "open": false,
+      "B100": -0.2283,
+      "C": -0.2407,
+      "Bavg": -0.1892,
+      "deltaPp": -5.16
+    },
+    {
+      "label": "2019-04-09 至 2020-03-19",
+      "open": false,
+      "B100": -0.2542,
+      "C": -0.2056,
+      "Bavg": -0.2095,
+      "deltaPp": 0.39
+    },
+    {
+      "label": "2021-02-17 至 2022-03-15",
+      "open": false,
+      "B100": -0.3877,
+      "C": -0.2541,
+      "Bavg": -0.3299,
+      "deltaPp": 7.58
+    },
+    {
+      "label": "2022-06-28 至 2022-10-31",
+      "open": false,
+      "B100": -0.3233,
+      "C": -0.2274,
+      "Bavg": -0.2731,
+      "deltaPp": 4.56
+    },
+    {
+      "label": "2023-01-27 至 2023-10-24",
+      "open": true,
+      "B100": -0.2235,
+      "C": -0.1898,
+      "Bavg": -0.1818,
+      "deltaPp": -0.8
+    }
+  ],
+  "Lrel": 0.964,
+  "LvsB100": 0.807,
+  "concentration": {
+    "share": 0.605,
+    "leaveMaxOut": 1.02,
+    "year": "2022",
+    "triggered": true
+  },
+  "V1": {
+    "ratios": {
+      "4": 0.9488,
+      "6": 0.9505,
+      "13": 0.9533,
+      "26": 0.9796
+    },
+    "bad": 2,
+    "triggered": false
+  },
+  "holdoutVeto": true,
+  "mechanism": {
+    "corrMain": -0.272,
+    "corrHoldout": 0.171,
+    "upMain": {
+      "episodes": 15,
+      "up_before": 4,
+      "share": 0.26666666666666666
+    },
+    "top20Main": 0.669
+  },
+  "explore": {
+    "E1": {
+      "sigmaRatio": 1.0258,
+      "jensen": 1.0173,
+      "mddDiffPp": 2.58
+    },
+    "E2_q80": {
+      "sigmaRatio": 0.9657,
+      "jensen": 1.0584,
+      "mddDiffPp": 4.27
+    },
+    "E2_q95": {
+      "sigmaRatio": 0.9567,
+      "jensen": 1.0242,
+      "mddDiffPp": 6.62
+    },
+    "E2b": {
+      "sigmaRatio": 0.9789,
+      "jensen": 1.0169,
+      "mddDiffPp": 3.23
+    },
+    "E5": {
+      "sigmaRatio": 0.9693,
+      "jensen": 1.0372,
+      "mddDiffPp": 0.25
+    },
+    "E6": {
+      "sigmaRatio": 0.9421,
+      "jensen": 1.0525,
+      "mddDiffPp": 1.25
+    }
+  },
+  "episodesCount": {
+    "total": 24,
+    "main": 15,
+    "holdout": 9
+  },
+  "crosscheck": {
+    "fields": 1708,
+    "diffs": 0
+  },
+  "cooldownUntil": "2027-02-26"
+}
