@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "L-053 results.json（主实现 run.mjs 输出；第二实现须逐字段对照，容差 1e-9）",
+  "description": "单位约定：收益、波动、跌幅（段收益）、跟踪误差为小数；MDD 与年化收益为百分数（%）；夏普为年化无量纲。所有日收益均为 000300 日历上相邻交易日的收盘对收盘收益，2018-06-18（全收益序列多出的一行）不在日历中。净日收益 r_net = r_TR − τ·(r_TR − r_PR) − fee/252（主口径 τ = 0.05、fee = 0.002，S 与 B 同样处理）；rf = 0.015/252；超额 = 总收益 − rf。窗口净值基点 = 首个收益日前一交易日收盘 = 1。任何收益计算都不使用 2023-10-31 之后的日期（W2 未读）。",
+  "type": "object",
+  "properties": {
+    "meta": { "description": "研究编号、预注册版本与提交、状态（暂定：W2 待读、口径待澄清）、lastDateUsed = 2023-10-31、rfDaily、fee、tau、rebalanceCost（C2 换手成本 0.001）" },
+    "inputs": { "description": "每个冻结输入文件的路径与 SHA-256（与 data-raw/lowvol-core-cn/SOURCES.md 第 7 节一致；不一致即停止）；em_bond_10y 为 L-057 冻结快照" },
+    "calendar": { "description": "000300 日历上各窗口的收益日数：W1 2014-01-02~2023-10-31 = 2391，W1a 1220，W1b 1171，E1 2006-01-05~2013-12-18 = 1930" },
+    "W1": {
+      "description": "主窗口 W1 的全部度量，键 C1（100% H20269 净收益）与 C2（70% H00300 + 30% H20269，月末收盘再平衡，当日扣 0.001×换手，换手 = |w_B漂移−0.7|+|w_S漂移−0.3|）",
+      "additionalProperties": { "$ref": "#/$defs/evaluation" }
+    },
+    "halves": { "description": "W1a（2014-01-02~2018-12-28）与 W1b（2019-01-02~2023-10-31）的度量，结构同 evaluation。C1、B 直接切片；C2 为 W1 组合序列的切片（权重延续，假设 A1）；β̂、k、Bβ、B* 在各半内重估；段取 count-results.json 的 lSegments.W1a / W1b" },
+    "ruleVersion": { "description": "编制方案 V1.1（2020-12）前后两段的 σ 比：键为区间，值 {C1, C2} = σ(S)/σ(B)。只报告" },
+    "drift": { "description": "第六节 β 漂移估计量：W1 内 C1 超额对 B 超额按 126 天不重叠分块（末块并入不足部分；共 blocks 块，末块 lastBlockDays 天），各块带截距 OLS 斜率 β̂_j 与标准误 se_j；varBeta = Var(β̂_j)（ddof 1），meanSe2 = mean(se_j²)，drift = √max(0, varBeta − meanSe2)/meanBeta。与 PREREG 第九节 (d) 的触发值 0.191 比较" },
+    "diversificationBaseline": { "description": "rho = W1 内 C1 与 B 日超额收益的相关系数；baseline = √(0.58 + 0.42·rho)，即 C2 在红利低波不比 B 更稳时的 σ 比基线" },
+    "worstRolling36m": { "description": "相对 B 最差的滚动 36 个月：756 个交易日窗口上 (NAV_S 比值)/(NAV_B 比值) − 1 的最小值 relative，及其首个收益日 from 与末日 to（假设 A10）" },
+    "crash2015": { "description": "2015-06-08~2015-08-26 段的 S、B、Bβ、B* 段收益（小数）与 delta" },
+    "rates": { "description": "月度 (C1 − Bβ) 收益差（日收益按自然月连乘，Bβ 用 W1 的 β̂）对 10 年国债月变化（月末最后一个有值日之差，首月以 2013-12 为基准）的 OLS：slope、intercept、seNW / tNW（Newey-West，Bartlett，滞后 3）、r2、n；upMonths / downMonths 与 meanDiffUp / meanDiffDown；mustWriteTailwind = slope < 0 且 |tNW| ≥ 2" },
+    "sensitivity": { "description": "D3 敏感性：fee0.60（S 的 H20269 部分费率 0.006）、tau0、tau10（S、B 同时）。每个候选给出 W1 夏普、年化（%）与两半夏普，以及在该口径下 G6、G7 是否满足" },
+    "contrastBenchmarks": { "description": "D4：C1 / C2（主口径）对 H00906、H00985（全收益扣 0.002、τ = 0，假设 A7）的 W1 σ 比" },
+    "verdict": {
+      "description": "第七节判定（每个候选）",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "gates": { "description": "G1–G7 布尔值，定义见 PREREG 7.2；G5 用 Holm 校正后的 p" },
+          "downgrades": { "description": "D1（W2，未读，triggered = null）、D2（按 Δ_i 最大的一段：去掉后 Lβ > 1 或 βr > G3 门槛，或 deltaShare > 0.5）、D3（敏感性中 G6 或 G7 任一不满足；E5 规则暂未执行）、D4（对 H00906 或 H00985 的 σ 比超过 G1 整窗门槛）" },
+          "falsified": { "description": "7.3 第 1 条：σ 比 ≥ 0.95（C1）/ 0.99（C2），或 MDD(S) < MDD(B) 且 L ≥ 1" },
+          "level": { "description": "7.3 的四个等级之一（字符串原文）" },
+          "levelStatus": { "description": "暂定说明" },
+          "noExtraDrawdownFlag": { "description": "并列标记「历史上未见超出降仓的少跌」：Lβ > 1 且 MDD(S) < MDD(B*)" },
+          "holmP": { "description": "C1、C2 两个残差平移 p 的 Holm 校正值" },
+          "rawP": { "description": "未校正的残差平移 p" }
+        }
+      }
+    },
+    "explore": { "description": "只报告。E1：回填期 2006-01-05~2013-12-18 的 C1 / C2 evaluation（段取 lSegments.E1，含截到 2013-12-18 的末段）。E2：其他指数（全收益扣 0.002、τ = 0，基准 H00300 全收益扣 0.002、τ = 0，假设 A6）在 W1 / E1 的 volRatio、mddS、mddB、Lbeta、br。E3：月度 (C1 − B) 对 (H00951 − H00300) 或 (399986 − H00300) 的 OLS 与 Newey-West t（假设 A8）。E4：50 / 50 倾斜的 W1 主要度量。E5：未取数。E6：H00300 τ = 5%（不扣费）与 N00300 的年化（%）及差，基点 2013-02-08 收盘、截到 2023-10-31（假设 A9）" },
+    "W2": { "description": "未计算" },
+    "assumptions": { "description": "PREREG 未写明、本实现暂定的处理（A1–A13），与 .dev-team/runs/lowvol-core/clarify-needed.md 一致" }
+  },
+  "$defs": {
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "days": { "description": "窗口收益日数" },
+        "vol": { "description": "{S, B} 年化波动 = 日总收益标准差（ddof 1）× √252" },
+        "volRatio": { "description": "σ(S)/σ(B)" },
+        "mdd": { "description": "{S, B, Bbeta, Bstar} 最大回撤（%，负数），从基点 1 起算" },
+        "sharpe": { "description": "{S, B} = mean(日超额)/sd(日超额) × √252" },
+        "ann": { "description": "{S, B} 几何年化（%）= NAV_末^(252/days) − 1" },
+        "beta": { "description": "S 超额对 B 超额的带截距 OLS 斜率 β̂（窗口内）" },
+        "alpha": { "description": "上述回归的截距（日）" },
+        "k": { "description": "σ(S)/σ(B)，用于 B* = rf + k·(r_B − rf)" },
+        "rho": { "description": "S 与 B 日超额的相关系数" },
+        "trackingError": { "description": "sd(r_S − r_B) × √252（假设 A11）" },
+        "segments": { "description": "逐段：peak（峰值日）、end（段末）、days（段内收益日数 = 峰值日之后至段末）、S / B / Bbeta / Bstar 段收益（日总收益连乘 − 1）、delta = S − Bbeta" },
+        "L": { "description": "Σ ret_S / Σ ret_B" },
+        "Lbeta": { "description": "Σ ret_S / Σ ret_Bβ，Bβ = rf + β̂·(r_B − rf)" },
+        "Lstar": { "description": "Σ ret_S / Σ ret_B*" },
+        "betaD": { "description": "段内日（各段峰值日之后至段末）S 超额对 B 超额的带截距 OLS 斜率" },
+        "betaN": { "description": "其余窗口日的同一斜率" },
+        "br": { "description": "βr = betaD / betaN" },
+        "dimson": { "description": "Dimson 口径：两组各自做 S 超额对 [B 超额当日, B 超额前一交易日] 的带截距二元回归，斜率之和为 betaD / betaN，br 为两者之比（窗口首日的滞后项取窗口前一日，假设 A5）" },
+        "daysD": { "description": "段内日数" },
+        "daysN": { "description": "段外日数" },
+        "deltaShare": { "description": "max Δ_i / Σ max(Δ_i, 0)；Σ ≤ 0 时为 null" },
+        "deltaMaxSegment": { "description": "Δ_i 最大的段的峰值日" },
+        "leaveOneOut": { "description": "依次去掉一段：L、Lbeta（β̂ 不重估）与 br（去掉段的日子两组都不进，假设 A3）" },
+        "merged2015": { "description": "2015 两段合并为一个事件（2015-06-08 峰值日之后至 2016-01-28）后的 L、Lbeta、br（假设 A4）" },
+        "placebo": { "description": "残差循环平移：K = 平移次数（k = 250, 271, …, ≤ N − 250），countLE = #{Lβ_k ≤ Lβ}，p = (countLE + 1)/(K + 1)。仅 W1" }
+      }
+    }
+  }
+}

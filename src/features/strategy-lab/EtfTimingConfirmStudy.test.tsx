@@ -39,6 +39,7 @@ describe('研究中 · L-056 朋友 ETF 择时 2005–2010 确认检验', () => 
     expect(limits).toContain('11.7%–15.0%')
 
     expect(article.textContent).toContain('不改仓位规则')
+    expect(article.textContent).toContain(`不通过（预注册等级「${data.grade}」）`)
     expect(article.textContent).toContain('以同样平均仓位的静态组合为对照')
     expect(article.textContent).toContain('不构成买卖建议')
   })

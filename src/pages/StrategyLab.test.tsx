@@ -192,16 +192,34 @@ describe('研究中页签', () => {
     expect(cn.querySelector('#lab-theme-pe-cn')).not.toBeNull()
   })
 
-  it('L-056 ETF 择时 2005–2010 确认检验：放在 A 股择时信号分组', () => {
+  it('L-056 ETF 择时 2005–2010 确认检验：放在 A 股择时信号分组，按 2026-11-28 统一归类标「不通过」', () => {
     renderPage(at('cn'))
     expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-etf-timing-confirm')).not.toBeNull()
-    expect(LAB_STUDIES.find(s => s.id === 'lab-etf-timing-confirm')?.statusText).toBe('部分确认')
+    const s = LAB_STUDIES.find(x => x.id === 'lab-etf-timing-confirm')
+    expect(s?.status).toBe('fail')
+    expect(s?.statusText).toBe('不通过')
+    expect(s?.summary.startsWith('不通过：同样平均仓位下波动没有降低（15 个指数里 0 个）')).toBe(true)
+    expect(s?.summary).toContain('预注册等级为「部分确认」')
   })
 
-  it('L-057 A 股股债性价比（ERP）历史核对：放在 A 股择时信号分组，标「不稳定」', () => {
+  it('L-057 A 股股债性价比（ERP）历史核对：放在 A 股择时信号分组，按 2026-11-28 统一归类标「不通过」', () => {
     renderPage(at('cn'))
     expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-erp-timing-cn')).not.toBeNull()
-    expect(LAB_STUDIES.find(s => s.id === 'lab-erp-timing-cn')?.statusText).toBe('不稳定')
+    const s = LAB_STUDIES.find(x => x.id === 'lab-erp-timing-cn')
+    expect(s?.status).toBe('fail')
+    expect(s?.statusText).toBe('不通过')
+    expect(s?.summary.startsWith('不通过：六道判定条件全部未过')).toBe(true)
+    expect(s?.summary).toContain('预注册等级为「不稳定」')
+    expect(s?.summary).toContain('已建的前推记录在后台自动继续，不影响仓位')
+  })
+
+  it('L-053 A 股防守核心（红利低波）：放在 A 股择时信号分组，标「不通过」', () => {
+    renderPage(at('cn'))
+    expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-lowvol-core-cn')).not.toBeNull()
+    const s = LAB_STUDIES.find(x => x.id === 'lab-lowvol-core-cn')
+    expect(s?.status).toBe('fail')
+    expect(s?.statusText).toBe('不通过')
+    expect(s?.summary).toContain('预注册等级为「不稳定」')
   })
 
   it('有效策略初版：美股读数来自综合策略，A 股读数加载失败时有提示', async () => {

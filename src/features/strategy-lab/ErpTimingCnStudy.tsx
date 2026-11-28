@@ -33,7 +33,7 @@ export default function ErpTimingCnStudy(): JSX.Element {
   ]
   return (
     <article className="ss-section lab-study" id="lab-erp-timing-cn" aria-labelledby="lab-erp-timing-cn-title" data-testid="lab-erp-timing-cn">
-      <p className="lab-status">2026-11-28 · 历史核对已完成 · L-057 · 「{data.verdict}」 · 历史核对不是证据 · 不改仓位规则</p>
+      <p className="lab-status">2026-11-28 · 历史核对已完成 · L-057 · 不通过（预注册等级「{data.verdict}」） · 历史核对不是证据 · 不改仓位规则</p>
       <h2 id="lab-erp-timing-cn-title">A 股股债性价比（ERP）三档仓位：历史核对</h2>
       <div className="ss-cover lab-answer" data-testid="lab-erp-timing-cn-answer">
         <p className="ss-cover__kicker">一句话</p>
@@ -120,7 +120,8 @@ export default function ErpTimingCnStudy(): JSX.Element {
       <h3 className="ss-h3">处理</h3>
       <ul className="ss-list">
         <li>不改仓位规则，不改变综合策略，不输出买卖指令；在前推通过之前 ERP 只作展示。</li>
-        <li>进入前推影子记录：{prereg.forwardStart} 起每月末记一次档位、只追加；贵档新进入满 3 次且满 60 个月后判定，最迟 {prereg.forwardDeadline}；前推期波动比 ≤ {fmtNum(prereg.forwardC, 2)} 且回撤不更深才算通过。即使贵档月份的波动真的高 50%，前推通过率也只有约 {prereg.forwardPower.x15}（高 30% 时约 {prereg.forwardPower.x13}）。</li>
+        <li>不通过：六道判定条件全部未过；按用户 2026-11-28 要求「靠谱的、有用的才保留」，未明确过门槛的归「不通过」。预注册等级照实为「{data.verdict}」。</li>
+        <li>已建的前推记录在后台自动继续，不影响仓位：{prereg.forwardStart} 起每月末记一次档位、只追加；贵档新进入满 3 次且满 60 个月后判定，最迟 {prereg.forwardDeadline}；前推期波动比 ≤ {fmtNum(prereg.forwardC, 2)} 且回撤不更深才算通过。即使贵档月份的波动真的高 50%，前推通过率也只有约 {prereg.forwardPower.x15}（高 30% 时约 {prereg.forwardPower.x13}）。</li>
         <li>前推期内不改规则、阈值和窗口。</li>
         <li>历史统计，不构成买卖建议。</li>
       </ul>

@@ -36,7 +36,8 @@ describe('研究中 · L-057 A 股股债性价比（ERP）三档仓位', () => {
     expect(limits).toContain('不允许把站内展示规则改写成仓位规则')
 
     expect(article.textContent).toContain('历史核对不是证据')
-    expect(article.textContent).toContain('进入前推影子记录')
+    expect(article.textContent).toContain('已建的前推记录在后台自动继续，不影响仓位')
+    expect(article.textContent).toContain('不通过（预注册等级「不稳定」）')
     expect(article.textContent).toContain('不改仓位规则')
     expect(article.textContent).toContain('不构成买卖建议')
   })

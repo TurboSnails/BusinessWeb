@@ -23,7 +23,7 @@ export default function EtfTimingConfirmStudy(): JSX.Element {
   ]
   return (
     <article className="ss-section lab-study" id="lab-etf-timing-confirm" aria-labelledby="lab-etf-timing-confirm-title" data-testid="lab-etf-timing-confirm">
-      <p className="lab-status">2026-11-28 · 已完成 · L-056 · 「{data.grade}」 · 不改仓位规则</p>
+      <p className="lab-status">2026-11-28 · 已完成 · L-056 · 不通过（预注册等级「{data.grade}」） · 不改仓位规则</p>
       <h2 id="lab-etf-timing-confirm-title">朋友 ETF「择时 + 只认金叉」：2005–2010 年确认检验</h2>
       <div className="ss-cover lab-answer" data-testid="lab-etf-timing-confirm-answer">
         <p className="ss-cover__kicker">一句话</p>
@@ -122,6 +122,7 @@ export default function EtfTimingConfirmStudy(): JSX.Element {
       </ul>
       <h3 className="ss-h3">处理</h3>
       <ul className="ss-list">
+        <li>不通过：同样平均仓位下波动没有降低（{c.volLowerThanM}/{n}），达不到「同等暴露降低波动」的目标；按用户 2026-11-28 要求「靠谱的、有用的才保留」，未明确过门槛的归「不通过」。预注册等级照实为「{data.grade}」。</li>
         <li>不改仓位规则，不输出买卖指令。</li>
         <li>ETF 择时影子运行照常（2027-05 中期复核、2027-11 决定）；复核时以同样平均仓位的静态组合为对照，不只和一直持有比。</li>
         <li>90 天内不在 2005–2010 年数据上试这条规则的参数变体。</li>
