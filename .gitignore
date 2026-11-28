@@ -65,3 +65,6 @@ data-raw/erp-timing-cn/raw/
 data-raw/hk-short-south/raw/
 data-raw/etf-flow-signal-cn/raw/
 data-raw/etf-flow-signal-cn/derived/
+
+# Claude Code 子 agent 的临时工作区
+.claude/worktrees/
