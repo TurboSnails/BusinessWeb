@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_balance_sheet",
+  "arguments": {
+    "symbol": "002812.SZ",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:21:52.854941+00:00",
+  "retrievedAt": "2026-11-28T18:21:53.484162+00:00",
+  "data": {
+    "symbol": "002812.SZ",
+    "type": "quarterly",
+    "data": []
+  }
+}

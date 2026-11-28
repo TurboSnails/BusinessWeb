@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_income_statement",
+  "arguments": {
+    "symbol": "PEP",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:23:00.395576+00:00",
+  "retrievedAt": "2026-11-28T18:23:01.195280+00:00",
+  "data": {
+    "symbol": "PEP",
+    "type": "quarterly",
+    "data": []
+  }
+}

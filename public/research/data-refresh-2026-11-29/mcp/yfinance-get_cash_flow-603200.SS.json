@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_cash_flow",
+  "arguments": {
+    "symbol": "603200.SS",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:21:41.390179+00:00",
+  "retrievedAt": "2026-11-28T18:21:42.360656+00:00",
+  "data": {
+    "symbol": "603200.SS",
+    "type": "quarterly",
+    "data": []
+  }
+}

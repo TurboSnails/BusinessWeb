@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_income_statement",
+  "arguments": {
+    "symbol": "BMW.DE",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:22:46.216950+00:00",
+  "retrievedAt": "2026-11-28T18:22:46.825622+00:00",
+  "data": {
+    "symbol": "BMW.DE",
+    "type": "quarterly",
+    "data": []
+  }
+}

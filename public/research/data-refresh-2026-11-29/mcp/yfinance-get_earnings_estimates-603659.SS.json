@@ -1,0 +1,13 @@
+{
+  "server": "yfinance",
+  "tool": "get_earnings_estimates",
+  "arguments": {
+    "symbol": "603659.SS"
+  },
+  "requestedAt": "2026-11-28T18:21:52.549283+00:00",
+  "retrievedAt": "2026-11-28T18:21:52.854358+00:00",
+  "data": {
+    "error": "Too Many Requests. Rate limited. Try after a while.",
+    "symbol": "603659.SS"
+  }
+}

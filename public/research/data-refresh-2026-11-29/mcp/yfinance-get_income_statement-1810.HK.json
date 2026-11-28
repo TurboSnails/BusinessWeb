@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_income_statement",
+  "arguments": {
+    "symbol": "1810.HK",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:22:51.179653+00:00",
+  "retrievedAt": "2026-11-28T18:22:51.740695+00:00",
+  "data": {
+    "symbol": "1810.HK",
+    "type": "quarterly",
+    "data": []
+  }
+}

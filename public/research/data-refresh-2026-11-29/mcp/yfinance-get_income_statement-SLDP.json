@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_income_statement",
+  "arguments": {
+    "symbol": "SLDP",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:22:53.686717+00:00",
+  "retrievedAt": "2026-11-28T18:22:54.554845+00:00",
+  "data": {
+    "symbol": "SLDP",
+    "type": "quarterly",
+    "data": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+ "server": "yfinance",
+ "tool": "get_multiple_tickers_info",
+ "arguments": {
+  "symbols": [
+   "YUM",
+   "YUMC",
+   "ZBH",
+   "ZBRA",
+   "ZF",
+   "ZS",
+   "ZTO",
+   "ZTS"
+  ]
+ },
+ "requestedAt": "2026-11-28T18:21:35.269183+00:00",
+ "retrievedAt": "2026-11-28T18:21:37.756900+00:00",
+ "data": {
+  "symbols": [
+   "YUM",
+   "YUMC",
+   "ZBH",
+   "ZBRA",
+   "ZF",
+   "ZS",
+   "ZTO",
+   "ZTS"
+  ],
+  "results": {
+   "YUM": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "YUMC": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "ZBH": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "ZBRA": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "ZF": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "ZS": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "ZTO": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "ZTS": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   }
+  }
+ },
+ "slimmed": "只保留行情、估值、财务期与板块字段；高管名单、业务描述、地址等展示字段已删除（2026-11-29 全量刷新证据精简）"
+}

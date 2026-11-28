@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_income_statement",
+  "arguments": {
+    "symbol": "NIO",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:22:11.810920+00:00",
+  "retrievedAt": "2026-11-28T18:22:12.420521+00:00",
+  "data": {
+    "symbol": "NIO",
+    "type": "quarterly",
+    "data": []
+  }
+}

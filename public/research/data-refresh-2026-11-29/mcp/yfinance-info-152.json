@@ -1,0 +1,77 @@
+{
+ "server": "yfinance",
+ "tool": "get_multiple_tickers_info",
+ "arguments": {
+  "symbols": [
+   "USB",
+   "V",
+   "VALE",
+   "VCT.L",
+   "VEEV",
+   "VGNT",
+   "VICI",
+   "VIPS",
+   "VKTX",
+   "VLO",
+   "VLTO",
+   "VMC"
+  ]
+ },
+ "requestedAt": "2026-11-28T18:21:27.245004+00:00",
+ "retrievedAt": "2026-11-28T18:21:31.385449+00:00",
+ "data": {
+  "symbols": [
+   "USB",
+   "V",
+   "VALE",
+   "VCT.L",
+   "VEEV",
+   "VGNT",
+   "VICI",
+   "VIPS",
+   "VKTX",
+   "VLO",
+   "VLTO",
+   "VMC"
+  ],
+  "results": {
+   "USB": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "V": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VALE": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VCT.L": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VEEV": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VGNT": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VICI": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VIPS": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VKTX": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VLO": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VLTO": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VMC": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   }
+  }
+ },
+ "slimmed": "只保留行情、估值、财务期与板块字段；高管名单、业务描述、地址等展示字段已删除（2026-11-29 全量刷新证据精简）"
+}

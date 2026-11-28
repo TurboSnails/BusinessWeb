@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_balance_sheet",
+  "arguments": {
+    "symbol": "NIO",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:22:12.047573+00:00",
+  "retrievedAt": "2026-11-28T18:22:12.735191+00:00",
+  "data": {
+    "symbol": "NIO",
+    "type": "quarterly",
+    "data": []
+  }
+}

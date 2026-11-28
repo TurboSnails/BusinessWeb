@@ -1,0 +1,13 @@
+{
+  "server": "yfinance",
+  "tool": "get_earnings_estimates",
+  "arguments": {
+    "symbol": "002846.SZ"
+  },
+  "requestedAt": "2026-11-28T18:22:20.917507+00:00",
+  "retrievedAt": "2026-11-28T18:22:21.228789+00:00",
+  "data": {
+    "error": "Too Many Requests. Rate limited. Try after a while.",
+    "symbol": "002846.SZ"
+  }
+}

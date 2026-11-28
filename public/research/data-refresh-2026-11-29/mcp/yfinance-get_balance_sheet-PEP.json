@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_balance_sheet",
+  "arguments": {
+    "symbol": "PEP",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:23:00.603602+00:00",
+  "retrievedAt": "2026-11-28T18:23:01.159509+00:00",
+  "data": {
+    "symbol": "PEP",
+    "type": "quarterly",
+    "data": []
+  }
+}

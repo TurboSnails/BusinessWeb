@@ -1,0 +1,13 @@
+{
+  "server": "yfinance",
+  "tool": "get_earnings_estimates",
+  "arguments": {
+    "symbol": "NIO"
+  },
+  "requestedAt": "2026-11-28T18:22:12.736278+00:00",
+  "retrievedAt": "2026-11-28T18:22:13.147873+00:00",
+  "data": {
+    "error": "Too Many Requests. Rate limited. Try after a while.",
+    "symbol": "NIO"
+  }
+}

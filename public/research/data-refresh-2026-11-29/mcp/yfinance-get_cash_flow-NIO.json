@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_cash_flow",
+  "arguments": {
+    "symbol": "NIO",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:22:12.420912+00:00",
+  "retrievedAt": "2026-11-28T18:22:13.152407+00:00",
+  "data": {
+    "symbol": "NIO",
+    "type": "quarterly",
+    "data": []
+  }
+}

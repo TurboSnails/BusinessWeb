@@ -1,0 +1,77 @@
+{
+ "server": "yfinance",
+ "tool": "get_multiple_tickers_info",
+ "arguments": {
+  "symbols": [
+   "VMRK",
+   "VRSK",
+   "VRSN",
+   "VRT",
+   "VRTX",
+   "VSAT",
+   "VST",
+   "VTOL",
+   "VTR",
+   "VTRS",
+   "VWS.CO",
+   "VYLR"
+  ]
+ },
+ "requestedAt": "2026-11-28T18:21:30.412432+00:00",
+ "retrievedAt": "2026-11-28T18:21:34.538199+00:00",
+ "data": {
+  "symbols": [
+   "VMRK",
+   "VRSK",
+   "VRSN",
+   "VRT",
+   "VRTX",
+   "VSAT",
+   "VST",
+   "VTOL",
+   "VTR",
+   "VTRS",
+   "VWS.CO",
+   "VYLR"
+  ],
+  "results": {
+   "VMRK": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VRSK": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VRSN": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VRT": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VRTX": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VSAT": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VST": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VTOL": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VTR": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VTRS": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VWS.CO": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   },
+   "VYLR": {
+    "error": "Too Many Requests. Rate limited. Try after a while."
+   }
+  }
+ },
+ "slimmed": "只保留行情、估值、财务期与板块字段；高管名单、业务描述、地址等展示字段已删除（2026-11-29 全量刷新证据精简）"
+}

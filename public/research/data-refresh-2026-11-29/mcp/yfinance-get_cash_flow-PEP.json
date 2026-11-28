@@ -1,0 +1,15 @@
+{
+  "server": "yfinance",
+  "tool": "get_cash_flow",
+  "arguments": {
+    "symbol": "PEP",
+    "quarterly": true
+  },
+  "requestedAt": "2026-11-28T18:23:01.159869+00:00",
+  "retrievedAt": "2026-11-28T18:23:01.774960+00:00",
+  "data": {
+    "symbol": "PEP",
+    "type": "quarterly",
+    "data": []
+  }
+}
