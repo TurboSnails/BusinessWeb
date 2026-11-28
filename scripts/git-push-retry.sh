@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 并发推 main 时非快进被拒：pull --rebase 后重试，最多 5 次。
 # 默认冲突 abort；GIT_PUSH_RETRY_STRATEGY=theirs 时用 -X theirs（rebase 中 theirs=正在重放的本地提交）。
-# 不 --force。
+# 不 --force。--autostash：工作区里有未暂存的中间文件（如刷新脚本的报告、备份）时也能 rebase。
 set -euo pipefail
 
 MAX_ATTEMPTS="${GIT_PUSH_RETRY_MAX:-5}"
@@ -40,11 +40,11 @@ abort_rebase_if_needed() {
 pull_rebase() {
   # rebase 时 -X theirs = 正在重放的本地提交（本次新数据），与旧工作流 git rebase -X theirs origin/main 一致
   if [[ "$STRATEGY" == "theirs" ]]; then
-    echo "git-push-retry: git pull --rebase -X theirs --no-edit ${REMOTE} ${BRANCH}" >&2
-    git pull --rebase -X theirs --no-edit "$REMOTE" "$BRANCH"
+    echo "git-push-retry: git pull --rebase --autostash -X theirs --no-edit ${REMOTE} ${BRANCH}" >&2
+    git pull --rebase --autostash -X theirs --no-edit "$REMOTE" "$BRANCH"
   else
-    echo "git-push-retry: git pull --rebase --no-edit ${REMOTE} ${BRANCH}" >&2
-    git pull --rebase --no-edit "$REMOTE" "$BRANCH"
+    echo "git-push-retry: git pull --rebase --autostash --no-edit ${REMOTE} ${BRANCH}" >&2
+    git pull --rebase --autostash --no-edit "$REMOTE" "$BRANCH"
   fi
 }
 

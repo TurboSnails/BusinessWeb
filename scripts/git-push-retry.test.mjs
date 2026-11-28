@@ -145,3 +145,26 @@ test('一直失败时 5 次后退出', async () => {
     await rm(root, { recursive: true, force: true })
   }
 })
+
+test('工作区有未暂存改动时也能 rebase 重试成功，且改动保留', async () => {
+  const { root, a, b } = await setupBareWithClones()
+  try {
+    await writeFile(join(a, 'a.txt'), 'from-a\n')
+    git(a, 'add', 'a.txt')
+    git(a, 'commit', '-m', 'a first')
+
+    await writeFile(join(b, 'b.txt'), 'from-b\n')
+    git(b, 'add', 'b.txt')
+    git(b, 'commit', '-m', 'b concurrent')
+    // 刷新脚本留下的未暂存中间文件（已跟踪文件被改动）
+    await writeFile(join(b, 'seed.txt'), 'seed\nlocal report\n')
+
+    git(a, 'push', 'origin', 'main')
+    const result = await runScript(b)
+    assert.equal(result.code, 0, result.stderr)
+    assert.match(result.stderr, /push succeeded/)
+    assert.match(git(b, 'status', '--porcelain'), /seed\.txt/)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
