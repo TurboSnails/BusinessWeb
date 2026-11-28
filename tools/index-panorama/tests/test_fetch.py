@@ -133,6 +133,44 @@ class TestEmptyData(unittest.TestCase):
             self.assertTrue(warns)
             self.assertFalse(os.path.exists(fd.store_path("csi", meta["code"])))
 
+    def test_update_csi_refetches_lookback_and_fills_backfilled_hole(self):
+        """2026-11-27 指数全景门禁 15 处「来源切换 csi → domestic」：中证当时 11-12 的 peg 为空，之后补发；
+        csi store 只从末日增量抓取，空洞永远补不上，而 domestic 每次全量重抓多出 1 个观测 → 选源切换。
+        增量抓取须回看一段已有日期，让上游迟到/补发的值并入，且不丢失回看起点的行。"""
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(fd, "STORE", tmp), mock.patch.object(fd.time, "sleep"):
+            meta = dict(code="930651.CSI", csi="930651", floor="2015-01-01")
+            path = fd.store_path("csi", meta["code"])
+            old = [{"date": "2026-10-20", "close": 100.0, "amt": 1.0, "pe": 20.0, "cons": 50},
+                   {"date": "2026-11-11", "close": 101.0, "amt": 1.0, "pe": 27.08, "cons": 50},
+                   {"date": "2026-11-12", "close": 102.0, "amt": 1.0, "pe": None, "cons": 50},
+                   {"date": "2026-11-13", "close": 103.0, "amt": 1.0, "pe": 26.56, "cons": 50}]
+            fd.write_store(path, old, fd.CSI_COLS)
+            starts = []
+
+            def get(url, **k):
+                start = url.split("startDate=")[1][:8]
+                starts.append(start)
+                return csi_payload([csi_row(f"{start[:4]}-{start[4:6]}-{start[6:]}", 1, peg=99.0),  # 起始日伪行
+                                    csi_row("2026-11-12", 102.0, peg=26.65),
+                                    csi_row("2026-11-13", 103.0, peg=26.56),
+                                    csi_row("2026-11-16", 104.0, peg=25.95)])
+
+            rows, warns, _ = fd.update_csi(meta, "2026-11-16", None, None, get, False)
+            self.assertEqual(warns, [])
+            by = {r["date"]: r for r in rows}
+            self.assertLess(starts[0], "20261112")           # 回看起点早于空洞
+            self.assertAlmostEqual(by["2026-11-12"]["pe"], 26.65)  # 空洞被上游补发值填上
+            self.assertAlmostEqual(by["2026-11-16"]["pe"], 25.95)
+            self.assertAlmostEqual(by["2026-10-20"]["pe"], 20.0)   # 回看起点行（伪行被丢）原值不变
+            self.assertEqual(sorted(by), ["2026-10-20", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16"])
+
+    def test_csi_refetch_start_is_an_existing_stored_date(self):
+        dates = ["2026-09-01", "2026-10-10", "2026-10-28", "2026-11-12", "2026-11-27"]
+        s = fd.csi_refetch_start(dates, days=30)
+        self.assertIn(s, dates)          # 起始日行会被当伪行丢弃，必须是已有日期
+        self.assertLessEqual(s, "2026-10-28")
+        self.assertEqual(fd.csi_refetch_start(["2026-11-27"], days=30), "2026-11-27")
+
 
 class TestStartDateFakeRow(unittest.TestCase):
     """中证接口会把首条真实数据复制到请求起始日：000688 以 20160101 请求时也返回 2016-01-01 行。"""

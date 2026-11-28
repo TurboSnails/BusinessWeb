@@ -46,8 +46,10 @@ const US: Record<string, Rule> = {
 }
 const CN: Record<CnKey, Rule> = {
   gdp: { maxAge: 220, range: [-10, 20] },
-  pmi: { maxAge: 50, range: [30, 70] },
-  nmpmi: { maxAge: 50, range: [30, 70] },
+  // 统计局 PMI 读数标在统计月月初（2026-10-01 = 10 月），当月最后一天发布；下一期在次月最后一天才出，
+  // 所以上一期读数正常最老约 61 天（10-01 → 11-30），再留 4 天给周末与刷新排程。原 50 天每月下旬必误报。
+  pmi: { maxAge: 65, range: [30, 70] },
+  nmpmi: { maxAge: 65, range: [30, 70] },
   cpi: { maxAge: 80, range: [-5, 15] },
   ppi: { maxAge: 80, range: [-15, 25] },
   ip: { maxAge: 80, range: [-30, 40] },

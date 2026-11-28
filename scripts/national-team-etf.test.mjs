@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  buildEtfDataset, classifyTheme, fetchNationalTeamHolders, parseKlineClose, parseReportDates, parseSzseRow, parseUniverseRow, pickNationalTeam,
+  buildEtfDataset, classifyTheme, fetchEtfUniverse, fetchNationalTeamHolders, parseKlineClose, parseReportDates, parseSzseRow, parseUniverseRow, pickNationalTeam,
 } from './lib/national-team-etf.mjs'
 
 test('parseUniverseRow 还原价格小数位', () => {
@@ -84,4 +84,42 @@ test('parseKlineClose 取最后一根 K 线收盘价', () => {
   const text = "/*<script>location.href='//sina.com';</script>*/\nvar _data=([{\"day\":\"2026-10-08\",\"close\":\"4.389\"},{\"day\":\"2026-10-09\",\"close\":\"4.385\"}]);"
   assert.equal(parseKlineClose(text), 4.385)
   assert.equal(parseKlineClose('garbage'), null)
+})
+
+// 2026-10 ~ 11 月国家队工作流 5 次失败 4 次：GitHub 运行器上 push2.eastmoney.com 清单接口 HTTP 502，
+// 兜底的深交所 www.szse.cn 连接超时（ETIMEDOUT，ths-etf 同样记录「深交所不可达」），未捕获异常退出。
+const emPage = rows => ({ ok: true, json: async () => ({ data: { total: rows.length, diff: rows } }) })
+const emRow = (code, market) => ({ f1: 3, f2: 1000, f12: code, f13: market === 'sh' ? 1 : 0, f14: `ETF${code}`, f20: 1 })
+
+test('fetchEtfUniverse：push2 返回 502 时换 push2delay 备用域名，仍带价格', async () => {
+  const hits = []
+  const fetchImpl = async url => {
+    hits.push(new URL(url).host)
+    if (new URL(url).host === 'push2.eastmoney.com') return { ok: false, status: 502 }
+    return emPage([emRow('510300', 'sh'), emRow('159915', 'sz')])
+  }
+  const warn = console.warn
+  console.warn = () => {}
+  try {
+    const { list, source } = await fetchEtfUniverse({ fetchImpl, retryDelayMs: 0 })
+    assert.equal(source, '东方财富')
+    assert.deepEqual(list.map(x => x.code), ['510300', '159915'])
+    assert.equal(list[0].price, 1)
+    assert.ok(hits.includes('push2delay.eastmoney.com'))
+    assert.ok(!hits.some(h => h.includes('szse') || h.includes('sse.com')))
+  } finally { console.warn = warn }
+})
+
+test('fetchEtfUniverse：东财各域名与深交所都不可达时给出可读错误（不发布半份清单）', async () => {
+  const fetchImpl = async url => {
+    const host = new URL(url).host
+    if (host.endsWith('eastmoney.com')) return { ok: false, status: 502 }
+    if (host === 'query.sse.com.cn') return { ok: true, json: async () => ({ result: [{ SEC_CODE: '510300', SEC_NAME: '沪深300ETF' }] }) }
+    throw new TypeError('fetch failed', { cause: new Error('connect ETIMEDOUT 183.193.77.10:443') })
+  }
+  const warn = console.warn
+  console.warn = () => {}
+  try {
+    await assert.rejects(fetchEtfUniverse({ fetchImpl, retryDelayMs: 0 }), /深交所/)
+  } finally { console.warn = warn }
 })

@@ -21,6 +21,18 @@ describe('数据体检', () => {
     expect(checkSeries('corePce', series('2026-08-01', 3), { maxAge: 95, range: [-3, 15] }, today).quality).toBe('ok')
   })
 
+  it('中国 PMI 按统计局月末发布节奏判断：下一期发布前不算过期，错过一期才过期', () => {
+    const at = (date: string, d: string) => checkQuality(us, { ...cn, series: { ...cn.series, pmi: { ...cn.series.pmi, latest: { date, value: 49.3 } }, nmpmi: { ...cn.series.nmpmi, latest: { date, value: 49.7 } } } }, new Date(d)).cn
+    // 10 月读数（标 10-01，10-31 发布）：11 月读数 11-30 才发布，期间（含 11-28 的 58 天、12-02 的 62 天）都正常
+    for (const d of ['2026-11-20', '2026-11-28', '2026-11-30', '2026-12-02']) {
+      expect(at('2026-10-01', d).pmi.quality).toBe('ok')
+      expect(at('2026-10-01', d).nmpmi.quality).toBe('ok')
+    }
+    // 11-30 发布的 11 月读数到 12-06 仍没进来，才是真的没更新
+    expect(at('2026-10-01', '2026-12-06').pmi.quality).toBe('stale')
+    expect(at('2026-09-01', '2026-11-28').nmpmi.quality).toBe('stale')
+  })
+
   it('超出合理范围判为异常，没拉到判为缺失', () => {
     expect(checkSeries('vix', series('2026-10-01', -3), { maxAge: 7, range: [5, 90] }, today).quality).toBe('invalid')
     expect(checkSeries('vix', undefined, { maxAge: 7, range: [5, 90] }, today).quality).toBe('missing')

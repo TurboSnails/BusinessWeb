@@ -383,3 +383,24 @@ test('method reviews: rating review lagging the ledger warns; a stale backtest a
     assert.ok(result.alarmIds.includes('review.cycleBacktest'))
   })
 })
+
+test('China PMI dated at month start is not stale before the next month-end NBS release', async () => {
+  // 2026-11-28 告警：pmi/nmpmi 停在 2026-10-01（10 月读数，10-31 发布），11 月读数 11-30 才发布——属正常。
+  const at = async (date, now) => {
+    const files = healthyFiles()
+    files['public/data/macro-cn.json'].series.pmi.latest.date = date
+    files['public/data/macro-cn.json'].series.nmpmi.latest.date = date
+    let status
+    await withRepo(files, async root => {
+      const result = await runFreshnessCheck({ root, now: new Date(now), skipGh: true })
+      status = Object.fromEntries(result.items.map(i => [i.id, i.status]))
+    })
+    return status
+  }
+  const nov28 = await at('2026-10-01', '2026-11-28T04:47:00Z')
+  assert.equal(nov28['macro.cn.pmi'], 'ok')
+  assert.equal(nov28['macro.cn.nmpmi'], 'ok')
+  const missedRelease = await at('2026-10-01', '2026-12-06T04:47:00Z')
+  assert.equal(missedRelease['macro.cn.pmi'], 'stale')
+  assert.equal(missedRelease['macro.cn.nmpmi'], 'stale')
+})

@@ -5,7 +5,7 @@ import { classifyHolder } from './national-team.mjs'
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36'
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 
-async function request(url, { headers = {}, retries = 4, timeoutMs = 25000, fetchImpl = fetch, decode = 'json' } = {}) {
+async function request(url, { headers = {}, retries = 4, timeoutMs = 25000, fetchImpl = fetch, decode = 'json', retryDelayMs = 500 } = {}) {
   let lastError
   for (let attempt = 1; attempt <= retries; attempt += 1) {
     try {
@@ -15,16 +15,20 @@ async function request(url, { headers = {}, retries = 4, timeoutMs = 25000, fetc
       return await res.json()
     } catch (error) {
       lastError = error
-      await sleep(500 * attempt)
+      if (attempt < retries) await sleep(retryDelayMs * attempt)
     }
   }
-  throw new Error(lastError?.message ?? String(lastError))
+  const cause = lastError?.cause?.message ?? lastError?.cause?.errors?.[0]?.message
+  throw new Error(`${lastError?.message ?? String(lastError)}${cause ? `（${cause}）` : ''}`)
 }
 
 // ---------------------------------------------------------------------------
 // 清单：东方财富 沪深全部 ETF/LOF（价格 f2 按 f1 位小数还原，f20 为总市值，近似规模）
 // ---------------------------------------------------------------------------
-const CLIST = 'https://push2.eastmoney.com/api/qt/clist/get'
+// GitHub 运行器上 push2 常年 HTTP 502（2026-10/11 国家队工作流 4/5 次失败），push2delay 同一接口可达
+// （ths-tabs 每天在运行器上用它取 ETF 清单）；收盘后两者数据相同，盘中 push2delay 约延迟 15 分钟，只影响估算市值。
+// 与 kpl-*/ths-market 的 QUOTE_HOSTS 同一做法：按顺序换域名。
+export const EM_QUOTE_HOSTS = ['https://push2.eastmoney.com', 'https://push2delay.eastmoney.com', 'https://82.push2.eastmoney.com']
 
 export function parseUniverseRow(x) {
   const digits = Number.isInteger(x.f1) ? x.f1 : 3
@@ -38,7 +42,7 @@ export function parseUniverseRow(x) {
   }
 }
 
-async function fetchUniverseEastmoney({ fetchImpl = fetch } = {}) {
+async function fetchUniverseEastmoneyHost(host, { fetchImpl = fetch, retryDelayMs } = {}) {
   const out = new Map()
   let total = Infinity
   for (let pn = 1; out.size < total && pn <= 40; pn += 1) {
@@ -46,7 +50,7 @@ async function fetchUniverseEastmoney({ fetchImpl = fetch } = {}) {
       pn: String(pn), pz: '100', po: '1', fid: 'f12', fs: 'b:MK0021,b:MK0022,b:MK0023,b:MK0024',
       fields: 'f1,f2,f12,f13,f14,f20',
     })
-    const json = await request(`${CLIST}?${params}`, { headers: { Referer: 'https://quote.eastmoney.com/' }, fetchImpl, retries: 3 })
+    const json = await request(`${host}/api/qt/clist/get?${params}`, { headers: { Referer: 'https://quote.eastmoney.com/' }, fetchImpl, retries: 3, retryDelayMs })
     const data = json?.data
     total = data?.total ?? 0
     const rows = Array.isArray(data?.diff) ? data.diff : Object.values(data?.diff ?? {})
@@ -58,6 +62,20 @@ async function fetchUniverseEastmoney({ fetchImpl = fetch } = {}) {
   }
   if (!out.size) throw new Error('东方财富 ETF 清单为空')
   return [...out.values()]
+}
+
+async function fetchUniverseEastmoney(opts = {}) {
+  const errors = []
+  for (const host of EM_QUOTE_HOSTS) {
+    try {
+      const list = await fetchUniverseEastmoneyHost(host, opts)
+      if (errors.length) console.warn(`  ⚠ 东方财富 ETF 清单改用 ${new URL(host).host}（${errors.join('；')}）`)
+      return list
+    } catch (error) {
+      errors.push(`${new URL(host).host} ${error.message}`)
+    }
+  }
+  throw new Error(errors.join('；'))
 }
 
 // 兜底：上交所 + 深交所官方清单（无价格，价格之后只给有国家队的 ETF 用新浪 K 线补）
@@ -73,31 +91,40 @@ export function parseSzseRow(row) {
   return { code, name, market: 'sz', price: null, scale: null }
 }
 
-async function fetchUniverseExchanges({ fetchImpl = fetch } = {}) {
+async function fetchUniverseExchanges({ fetchImpl = fetch, retryDelayMs } = {}) {
   const out = new Map()
   const day = d => new Date(Date.now() + 8 * 3600 * 1000 - d * 86400000).toISOString().slice(0, 10)
   for (let back = 1; back <= 10 && !out.size; back += 1) {
-    const json = await request(SSE_LIST(day(back)), { headers: { Referer: 'https://www.sse.com.cn/' }, fetchImpl, retries: 2 })
+    const json = await request(SSE_LIST(day(back)), { headers: { Referer: 'https://www.sse.com.cn/' }, fetchImpl, retries: 2, retryDelayMs })
     for (const r of json?.result ?? []) {
       const code = String(r.SEC_CODE ?? '').trim()
       if (code) out.set(code, { code, name: String(r.SEC_NAME ?? '').trim(), market: 'sh', price: null, scale: null })
     }
   }
-  // 深交所要先拿 cookie，否则返回空体
-  const home = await fetchImpl(SZSE_INDEX, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(25000) })
-  const cookie = (home.headers.getSetCookie?.() ?? []).map(c => c.split(';')[0]).join('; ')
-  const headers = { Referer: SZSE_INDEX, Accept: 'application/json, text/javascript, */*; q=0.01', ...(cookie ? { Cookie: cookie } : {}) }
-  let pages = 1
-  for (let page = 1; page <= pages; page += 1) {
-    const blocks = await request(SZSE_LIST(page), { headers, fetchImpl, retries: 3 })
-    const block = blocks?.[0]
-    pages = Number(block?.metadata?.pagecount) || pages
-    for (const row of block?.data ?? []) {
-      const parsed = parseSzseRow(row)
-      if (parsed) out.set(parsed.code, parsed)
+  // 深交所要先拿 cookie，否则返回空体。GitHub 运行器连 www.szse.cn 常超时：只有沪市的半份清单会让深市 ETF
+  // 从 etf.json 消失，所以深交所失败即整体失败，由调用方保留上次已发布数据。
+  const szse = new Map()
+  try {
+    const home = await fetchImpl(SZSE_INDEX, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(25000) })
+    const cookie = (home.headers?.getSetCookie?.() ?? []).map(c => c.split(';')[0]).join('; ')
+    const headers = { Referer: SZSE_INDEX, Accept: 'application/json, text/javascript, */*; q=0.01', ...(cookie ? { Cookie: cookie } : {}) }
+    let pages = 1
+    for (let page = 1; page <= pages; page += 1) {
+      const blocks = await request(SZSE_LIST(page), { headers, fetchImpl, retries: 3, retryDelayMs })
+      const block = blocks?.[0]
+      pages = Number(block?.metadata?.pagecount) || pages
+      for (const row of block?.data ?? []) {
+        const parsed = parseSzseRow(row)
+        if (parsed) szse.set(parsed.code, parsed)
+      }
     }
+  } catch (error) {
+    const cause = error?.cause?.message ?? error?.cause?.errors?.[0]?.message
+    throw new Error(`深交所 ETF 清单不可达：${error.message}${cause ? `（${cause}）` : ''}`)
   }
-  if (!out.size) throw new Error('交易所 ETF 清单为空')
+  if (!out.size) throw new Error('上交所 ETF 清单为空')
+  if (!szse.size) throw new Error('深交所 ETF 清单为空')
+  for (const [code, row] of szse) out.set(code, row)
   return [...out.values()]
 }
 

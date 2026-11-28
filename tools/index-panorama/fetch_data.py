@@ -1162,6 +1162,17 @@ def update_prices(meta: dict, today: str, get: Callable, offline: bool, backfill
     return merged, warns
 
 
+CSI_REFETCH_DAYS = 45
+
+
+def csi_refetch_start(dates: list[str], days: int = CSI_REFETCH_DAYS) -> str:
+    """增量抓取起始日：末日往前 days 天以内最早之前的那个已有日期（必须是已有日期，起始日行会被当伪行丢弃）。"""
+    last = max(dates)
+    lim = (dt.date.fromisoformat(last) - dt.timedelta(days=days)).isoformat()
+    earlier = [d for d in dates if d <= lim]
+    return max(earlier) if earlier else min(dates)
+
+
 def update_csi(meta: dict, today: str, calendar, calendar_end, get: Callable, offline: bool) -> tuple[list[dict], list[str], int]:
     if not meta.get("csi"):
         return [], [], 0
@@ -1170,7 +1181,10 @@ def update_csi(meta: dict, today: str, calendar, calendar_end, get: Callable, of
     if offline:
         return stored, [], 0
     if stored:
-        start = stored[-1]["date"]  # 起始日已有，返回的起始日行（可能伪行）将被丢弃
+        # 回看 CSI_REFETCH_DAYS 天重抓：中证偶有当日 peg 为空、之后补发（2026-11-12 多只指数），只从末日增量抓
+        # 会让空洞永远留在 store，而 domestic 全量重抓多出观测 → 选源切换被门禁拦下（2026-11-24 起）。
+        # 起始日取已有日期，返回的起始日行（可能伪行）将被丢弃；其后各日以新值覆盖旧值的非空字段。
+        start = csi_refetch_start([r["date"] for r in stored])
     else:
         start = (dt.date.fromisoformat(meta["floor"]) - dt.timedelta(days=1)).isoformat()
     try:

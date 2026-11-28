@@ -20,7 +20,14 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a)
 const writeJson = (file, data) => writeJsonIfChanged(file, data)
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 
-const { list: universe, source } = await fetchEtfUniverse()
+let universe, source
+try {
+  ;({ list: universe, source } = await fetchEtfUniverse())
+} catch (error) {
+  // 不用半份清单重算：etf.json / etf-holders.json 保持上次已发布版本（其 generatedAt 与报告期不变，巡检按真实报告期判断）
+  console.error(`✗ ETF 清单取不到，保留上次已发布数据，本次不写盘：${error.message}`)
+  process.exit(1)
+}
 log(`ETF 清单 ${universe.length} 只（来源：${source}）`)
 const cache = readJson(CACHE_FILE, {})
 
