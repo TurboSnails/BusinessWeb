@@ -1,0 +1,40 @@
+{
+ "generated_at": "2026-11-28T13:19:12.889Z",
+ "tolerance_deterministic": 1e-9,
+ "schema_top_level_keys_missing_in_main": [],
+ "deterministic": {
+  "leaves_compared": 535,
+  "leaves_skipped_metadata": 6,
+  "differences": 0,
+  "diffs": []
+ },
+ "view_only_paths_not_in_main": [
+  "[\"inputs\",\"diag-results.json\"]"
+ ],
+ "stochastic": {
+  "note": "主实现 results.json 不含模拟结果；随机类只能与冻结前 diag-results.json 比对（蒙特卡洛容差 |p₁−p₂| ≤ 3·√(p̄(1−p̄)/N) + 1/N）",
+  "summary": {
+   "compared_excluding_report_only": 83,
+   "within_tolerance": 83,
+   "report_only": [
+    "simulation_C1.garch_x1.0.G4"
+   ]
+  },
+  "forward_c": {
+   "mine": 0.99,
+   "prereg": 0.99,
+   "ok": true
+  }
+ },
+ "selftest": {
+  "leaves_mutated": 534,
+  "caught": 534,
+  "missed": [],
+  "downgrades_extra_entry_caught": true,
+  "downgrades_removed_entry_caught": true,
+  "deleted_field_caught": true,
+  "tolerance_edge_1_5e9_caught": true,
+  "tolerance_edge_0_5e9_quiet": true,
+  "pass": true
+ }
+}

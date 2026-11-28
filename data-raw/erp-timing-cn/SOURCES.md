@@ -64,3 +64,16 @@
 | `raw/pbc/ms_2025110417122028124.xls` | `https://www.pbc.gov.cn/diaochatongjisi/attachDir/2025/11/2025110417122028124.xls` | 2022 年货币供应量表（2025-11 重新上传；含 2022-12 起 M0 纳入数字人民币、M1/M2 增速无明显变化的注释） | `debab55e6e18cff6570c7dcb8e5aa29342b993a22ecd66925da38c9567974192` |
 
 诊断结果见 `docs/research/erp-timing-cn-2026-11-28/DATA.md` 与 `diag-results.json`。
+
+## 冻结后取数：资产（2026-11-28，PREREG v2 冻结提交 3906a52a 之后）
+
+脚本 `docs/research/erp-timing-cn-2026-11-28/fetch_assets.py`。中证官网 `GET https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode={code}&startDate=YYYY0101&endDate=YYYY+3 1231`，2005 起每 4 年一段、共 6 段，串行，间隔 5 秒；剔除每段起始日的补行与周末行（每个代码 6 行），只保留 date、close。
+
+| 文件 | 内容 | 行数 | 起止 | SHA-256 |
+|---|---|---:|---|---|
+| `raw/asset_H00300.json` | 沪深 300 全收益（主资产） | 5,319 | 2005-01-04 至 2026-11-27 | `6f8a9715be9e4c204bd53c899b4fc7e196962c2f9fe371957ac2cea4a89f32a0` |
+| `raw/asset_000300.json` | 沪深 300 价格（V2′ 信号构造；同时作交易日历） | 5,318 | 同上 | `93417ac332af1672028d48f4d01eb45928b7771d5637a7b5fe9d3c4b7bdbcec2` |
+| `raw/asset_H00985.json` | 中证全指全收益（E5） | 5,319 | 同上 | `95fd6ccbe52811bbed868786b6a0f6b5142fefb98c78b9a9aefb7d3388ee7e92` |
+| `raw/shibor_3m.json` | 3 个月 Shibor（现金敏感性），AkShare 1.20.70 `interest_rate_interbank_em(上海银行同业拆借市场, Shibor人民币, 3月)`（东方财富） | 5,030 | 2006-10-08 至 2026-11-27 | `315fcb41661cc8795d5679032e367c52125484c4d88274ec8bdcd0b4c15ac533` |
+
+核对：两个全收益指数比价格指数多 1 行，即 2018-06-18（端午节，非交易日），当日全收益变动 0.0126%。主实现以 000300 的日期为交易日历，剔除这一行（收益并入 2018-06-19）。除此之外三者日期完全一致；H00300、H00985 没有零收益日，000300 有 1 天（2010-05-26）。

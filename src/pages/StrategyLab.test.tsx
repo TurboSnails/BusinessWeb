@@ -182,6 +182,12 @@ describe('研究中页签', () => {
     expect(LAB_STUDIES.find(s => s.id === 'lab-etf-timing-confirm')?.statusText).toBe('部分确认')
   })
 
+  it('L-057 A 股股债性价比（ERP）历史核对：放在 A 股择时信号分组，标「不稳定」', () => {
+    renderPage(at('cn'))
+    expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-erp-timing-cn')).not.toBeNull()
+    expect(LAB_STUDIES.find(s => s.id === 'lab-erp-timing-cn')?.statusText).toBe('不稳定')
+  })
+
   it('有效策略初版：美股读数来自综合策略，A 股读数加载失败时有提示', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     renderPage()

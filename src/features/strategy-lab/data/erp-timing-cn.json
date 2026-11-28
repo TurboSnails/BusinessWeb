@@ -1,0 +1,197 @@
+{
+  "verdict": "不稳定",
+  "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false,
+    "G6": false
+  },
+  "downgrades": {
+    "V1": true,
+    "V2prime": false,
+    "V3": false,
+    "singleEvent": true
+  },
+  "main": {
+    "window": [
+      "2010-04-02",
+      "2023-10-31"
+    ],
+    "wbar": 0.7939,
+    "jensen": 1.0223,
+    "sigmaRatio": 0.9924,
+    "mddDiffPp": 2.07,
+    "C": {
+      "sigma": 0.1747,
+      "mdd": -0.3593,
+      "sharpe": 0.1501
+    },
+    "Bc": {
+      "sigma": 0.1761,
+      "mdd": -0.38,
+      "sharpe": 0.1503
+    }
+  },
+  "H1": {
+    "window": [
+      "2010-04-02",
+      "2016-12-30"
+    ],
+    "wbar": 0.8577,
+    "jensen": 1.0147,
+    "sigmaRatio": 0.9314,
+    "mddDiffPp": 4.67,
+    "C": {
+      "sigma": 0.2011,
+      "mdd": -0.3593,
+      "sharpe": 0.1435
+    },
+    "Bc": {
+      "sigma": 0.2159,
+      "mdd": -0.406,
+      "sharpe": 0.1259
+    }
+  },
+  "H2": {
+    "window": [
+      "2017-01-03",
+      "2023-10-31"
+    ],
+    "wbar": 0.7307,
+    "jensen": 1.025,
+    "sigmaRatio": 1.0508,
+    "mddDiffPp": -0.66,
+    "C": {
+      "sigma": 0.144,
+      "mdd": -0.2875,
+      "sharpe": 0.164
+    },
+    "Bc": {
+      "sigma": 0.1371,
+      "mdd": -0.2809,
+      "sharpe": 0.1865
+    }
+  },
+  "tiers": {
+    "months": 163,
+    "0.5": 25,
+    "0.75": 84,
+    "1.0": 54,
+    "switches": 23,
+    "entries": 4
+  },
+  "G5": {
+    "p": 0.207,
+    "K": 134,
+    "median": 1.0194
+  },
+  "G6": {
+    "L": 0.9569,
+    "L2015Merged": 0.9599,
+    "LWithoutTop": 1.0184,
+    "topShare": 0.576,
+    "top": "2015-06-08 至 2015-08-26",
+    "episodes": [
+      {
+        "label": "2010-11-08 至 2012-12-03",
+        "C": -0.3593,
+        "Bc": -0.3137,
+        "deltaPp": -4.56
+      },
+      {
+        "label": "2013-02-06 至 2014-03-20",
+        "C": -0.209,
+        "Bc": -0.1822,
+        "deltaPp": -2.69
+      },
+      {
+        "label": "2015-06-08 至 2015-08-26",
+        "C": -0.2798,
+        "Bc": -0.3542,
+        "deltaPp": 7.44
+      },
+      {
+        "label": "2015-12-22 至 2016-01-28",
+        "C": -0.2033,
+        "Bc": -0.2142,
+        "deltaPp": 1.09
+      },
+      {
+        "label": "2018-01-24 至 2019-01-03",
+        "C": -0.2071,
+        "Bc": -0.251,
+        "deltaPp": 4.39
+      }
+    ],
+    "truncated": {
+      "label": "2021-02-10 至 2023-10-31",
+      "C": -0.2288,
+      "Bc": -0.277
+    }
+  },
+  "vetoes": {
+    "V1": 1.0413,
+    "V1window": [
+      "2016-08-02",
+      "2023-10-31"
+    ],
+    "V2prime": 0.9884,
+    "V3": {
+      "36": 0.9772,
+      "48": 0.9764,
+      "72": 1.0011,
+      "84": 0.9931,
+      "120": 1.0067
+    },
+    "V3over": 2
+  },
+  "E1": {
+    "sigmaRatio": 0.9853,
+    "mddDiffPp": 0.76,
+    "noIncrement": true
+  },
+  "explore": {
+    "E2prime": {
+      "sigmaRatio": 1.0486,
+      "jensen": 1.0371,
+      "mddDiffPp": -1.22
+    },
+    "E3reduced": 0,
+    "E4": {
+      "sigmaRatio": 0.9386,
+      "mddDiffPp": 4.89,
+      "wbar": 0.9359
+    },
+    "E5": {
+      "sigmaRatio": 1.0474,
+      "mddDiffPp": 1.44
+    },
+    "E6": {
+      "sigmaRatio": 0.9835,
+      "mddDiffPp": 1.69
+    },
+    "E7": {
+      "k": 0.788,
+      "mdd": -0.3775
+    }
+  },
+  "holdout": {
+    "sigmaRatio": 1.0282,
+    "mddDiffPp": 1.28
+  },
+  "prereg": {
+    "forwardC": 0.99,
+    "forwardPower": {
+      "x15": "60%–66%",
+      "x13": "41%–54%"
+    },
+    "forwardStart": "2026-12-31",
+    "forwardDeadline": "2036-11"
+  },
+  "crosscheck": {
+    "fields": 535,
+    "diffs": 0
+  }
+}

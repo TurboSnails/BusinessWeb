@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "L-057 results.json",
+  "description": "L-057 主实现（run.py）输出。口径以 PREREG v2（3906a52a）为准；PREREG 未写明、由主实现暂定的口径见 conventions 与 .dev-team/runs/erp-cn/clarify-needed.md。第二实现对照时，判定数字（gates、verdict、downgrades 用到的所有数）容差 1e-9。所有比例为小数（0.05 = 5%），mdd_diff_pp 为百分点。",
+  "type": "object",
+  "$defs": {
+    "stats": {
+      "type": "object",
+      "description": "一条日收益序列在评估窗口内的度量",
+      "properties": {
+        "sigma": {"type": "number", "description": "年化波动 = 日收益样本标准差（ddof=1）× √252"},
+        "mdd": {"type": "number", "description": "最大回撤（负数）。净值 nav = Π(1+R)，在窗口首日之前补一个 1.0 作为初始峰值；mdd = min(nav / 运行最大值 − 1)"},
+        "sharpe": {"type": "number", "description": "mean(R − rf) / std(R − rf, ddof=1) × √252；rf = 1.5%/252（Shibor 敏感性中为逐日 rf）"},
+        "ann_return": {"type": "number", "description": "nav_end^(252/天数) − 1，只报告"},
+        "mdd_peak": {"type": "string", "description": "MDD 的峰日（窗口内 nav 运行最大值所在日）；若峰为初始 1.0 则为 window_start"},
+        "mdd_trough": {"type": "string", "description": "MDD 的谷日"}
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "description": "某个候选（日仓位 w、成交日成本 trade）在窗口 [a, b] 内对同平均仓位 Bc 与满仓 B0 的比较",
+      "properties": {
+        "window": {"type": "array", "items": {"type": "string"}, "description": "[首日, 末日]（交易日）"},
+        "days": {"type": "integer", "description": "窗口内交易日数"},
+        "wbar": {"type": "number", "description": "窗口内逐日 w(d) 的算术平均 = Bc 的恒定仓位"},
+        "jensen": {"type": "number", "description": "詹森基线 √mean(w²) / mean(w)，即仓位与收益无关时 σ 比的近似值"},
+        "C": {"$ref": "#/$defs/stats", "description": "候选：R_C(d) = w(d)·r(d) + (1 − w(d))·rf − w(d)·0.20%/252 − cost·trade(d)；trade(d) 只在成交日 D+1 非零，等于 |新档位 − 旧档位|；首次建仓不计成本"},
+        "Bc": {"$ref": "#/$defs/stats", "description": "同平均仓位：R = wbar·r + (1 − wbar)·rf − wbar·0.20%/252，不计成本"},
+        "B0": {"$ref": "#/$defs/stats", "description": "满仓：R = r − 0.20%/252"},
+        "sigma_ratio": {"type": "number", "description": "σ(C) / σ(Bc)"},
+        "mdd_diff_pp": {"type": "number", "description": "(MDD(C) − MDD(Bc)) × 100；正数表示 C 的回撤更浅"}
+      }
+    }
+  },
+  "properties": {
+    "study": {"type": "string"},
+    "prereg_commit": {"type": "string", "description": "冻结预注册提交"},
+    "ledger_commit": {"type": "string"},
+    "inputs": {"type": "object", "description": "输入文件 SHA-256（data-raw/erp-timing-cn/raw/ 与 lowvol counts.json）"},
+    "conventions": {"type": "array", "items": {"type": "string"}, "description": "主实现采用的、PREREG 未逐字写明的口径"},
+    "verdict": {"type": "string", "enum": ["历史核对未证伪", "历史核对部分成立", "不稳定", "不通过"], "description": "PREREG 7.5：1) G1–G6 全满足且无降级 → 未证伪；2) G1、G2、G4 满足 → 部分成立；3) 主窗口 σ 比 < 1.00 → 不稳定；4) 其余 → 不通过"},
+    "gates": {
+      "type": "object",
+      "description": "PREREG 7.2 的六道门槛（布尔）",
+      "properties": {
+        "G1": {"type": "boolean", "description": "主窗口 σ 比 ≤ 0.95"},
+        "G2": {"type": "boolean", "description": "主窗口 mdd_diff_pp ≥ 3"},
+        "G3": {"type": "boolean", "description": "主窗口 sharpe(C) ≥ sharpe(Bc)"},
+        "G4": {"type": "boolean", "description": "H1、H2 各自 σ 比 < 1.00 且 mdd(C) ≥ mdd(Bc)"},
+        "G5": {"type": "boolean", "description": "G5.p ≤ 0.10"},
+        "G6": {"type": "boolean", "description": "G6.L ≤ 0.90"}
+      }
+    },
+    "downgrades": {"type": "array", "items": {"type": "string"}, "description": "PREREG 7.3 触发的降级条件：V1 或 V2′ 的 σ 比 > 1.00；V3 中 ≥ 3 个窗口 σ 比 > 1.00；单一事件（L_without_top > 0.95 或 top_share > 0.5）"},
+    "C1": {
+      "type": "object",
+      "properties": {
+        "main": {"$ref": "#/$defs/evaluation", "description": "主窗口 2010-04-02 至 2023-10-31"},
+        "H1": {"$ref": "#/$defs/evaluation", "description": "2010-04-02 至 2016-12-30；C 截取同一日序列，Bc 用本段 wbar"},
+        "H2": {"$ref": "#/$defs/evaluation", "description": "2017-01-03 至 2023-10-31"},
+        "decision_months_main": {"type": "integer", "description": "影响主窗口收益的决策月数（2010-03 至 2023-09）"},
+        "tier_months_main": {"type": "object", "description": "上述决策月中各档（0.5 / 0.75 / 1.0）的月数"},
+        "switches_main": {"type": "integer", "description": "上述决策月中档位变动次数"},
+        "expensive_entries_main": {"type": "integer", "description": "贵档新进入次数（档位 0.5 且上一决策月不是 0.5）"}
+      }
+    },
+    "G5": {
+      "type": "object",
+      "description": "循环平移安慰剂：w_k = np.roll(w, k)（w_k[i] = w[(i−k) mod N]），k = 250, 271, …, ≤ N − 250；成本按平移后序列重算：0.1%·|w_k[i+1] − w_k[i]| 记在第 i 天；Bc 不变",
+      "properties": {
+        "K": {"type": "integer"}, "k_first": {"type": "integer"}, "k_last": {"type": "integer"},
+        "p": {"type": "number", "description": "(#{σ(C_k)/σ(Bc) ≤ 实际 σ 比} + 1) / (K + 1)"},
+        "ratio_min": {"type": "number"}, "ratio_median": {"type": "number"}, "ratio_max": {"type": "number"}
+      }
+    },
+    "G6": {
+      "type": "object",
+      "description": "大跌段（counts.json 的 H00300 zigzag20，主窗口内完整 5 段）。段内跌幅 = 区间 (峰日, 谷日] 日收益累计乘积 − 1",
+      "properties": {
+        "episodes": {"type": "array", "description": "每段：peak、trough、C、Bc、B0 段内跌幅；delta = |Bc| − |C|（正 = C 少亏）"},
+        "L": {"type": "number", "description": "ΣC / ΣBc"},
+        "leave_one_out": {"type": "object", "description": "依次去掉一段后的 L"},
+        "L_2015_merged": {"type": "number", "description": "2015 两段换成一个连续区间 2015-06-08 至 2016-01-28 后的 L"},
+        "merged_2015": {"type": "object"},
+        "top_episode": {"type": "string", "description": "delta 最大的一段"},
+        "top_share": {"type": "number", "description": "max delta / Σ max(delta, 0)"},
+        "L_without_top": {"type": "number"},
+        "truncated_2021": {"type": "object", "description": "2021-02-10 至 2023-10-31 截断段的跌幅（只报告，不计入 L）"}
+      }
+    },
+    "mdd_attribution": {"type": "object", "description": "C 与 Bc 主窗口 MDD 的峰谷日期，以及是否落在 2021-02-10 起的截断段"},
+    "vetoes": {
+      "type": "object",
+      "properties": {
+        "V1": {"$ref": "#/$defs/evaluation", "description": "中证官网 peg 的 ERP 60 个月 z 三档；z 按 60 个有值月末滚动（官网缺 2012-01、2012-02），首个决策 2016-07，窗口从其 D+2 到 2023-10-31"},
+        "V2prime": {"$ref": "#/$defs/evaluation", "description": "盈利滞后 4 个月：EY′_t = (P_{t−4} / PE_{t−4}) / P_t × 100，P 为 000300 月末收盘；z 无值的月份按 0.75"},
+        "V3": {"type": "object", "description": "键为窗口长度（36/48/72/84/120），值为 evaluation；z 无值的月份按 0.75"},
+        "V3_count_over_1": {"type": "integer", "description": "V3 中 σ 比 > 1.00 的窗口数"}
+      }
+    },
+    "E1": {"description": "只用盈利收益率 100/PE 的 60 个月 z 三档；rule_7_4_triggered = σ 比(E1) ≤ σ 比(C1)"},
+    "E2prime": {"description": "C1 + 0.25·sign(d_t)，限 [0.5, 1]；SC = M1 同比 − M2 同比（新浪，M1 三个月定值），1、2 月取平均；d_t = SC_{t−1} − SC_{t−13}，2 月决策沿用 1 月决策的 d"},
+    "E3": {"description": "扩张窗口分位（预热 36 个月，≤ 20% 降到 0.5、≥ 40% 恢复）：主窗口无事件"},
+    "E4": {"description": "站内页面写法（日频，750 日 ±2σ 总体标准差，触下轨 0.5、回中轨 1.0；d 日状态 d+2 生效、d+1 计成本）；overlap_with_C1 为月末重合计数"},
+    "E5": {"description": "中证官网中证全指 PE 的 ERP 60 个月 z 三档，用于 H00985；窗口同 V1 口径"},
+    "E6": {"description": "C1 档位整体晚一个月（2010-03 决策按 0.75）"},
+    "E7": {"description": "同波动对照 Bc* = k·B0 + (1 − k)·现金，k = σ(C1) / σ(r)（主窗口）；给出其 stats"},
+    "sensitivity": {"description": "cash_shibor3m：rf(d) = 上月末 3 个月 Shibor / 100 / 252；cost_0.3pct：成本 0.3%/单位"},
+    "holdout_2023_11_2026_11": {"$ref": "#/$defs/evaluation", "description": "2023-11-01 至 2026-11-27，只报告"},
+    "clarify_alternatives": {"description": "待澄清口径的替代算法结果（只报告，不影响判定）"}
+  }
+}
