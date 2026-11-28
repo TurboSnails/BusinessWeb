@@ -53,6 +53,17 @@ describe('同花顺 · ETF资金页', () => {
     expect(screen.getByText(/深交所 2026-11-16 的份额取自腾讯行情/)).toBeTruthy()
     expect(screen.getByText(/仅沪市（深交所份额暂缺）/)).toBeTruthy()
   })
+  it('份额折算：口径写明折算不算申赎，并列出识别出的折算', async () => {
+    const x = etfFixture()
+    x.splits = [
+      { date: '2026-11-05', code: '512220', name: 'TMTETF景顺', status: 'split', k: 3, adjusted: 'next' },
+      { date: '2026-11-10', code: '512000', name: '券商ETF', status: 'split', k: 0.5, adjusted: 'next' },
+      { date: '2026-11-17', code: '159517', name: '中证800增强ETF', status: 'pending' },
+    ]
+    stub(x); renderPage()
+    expect(await screen.findByText(/份额折算（拆分、合并）当天不算申购赎回/)).toBeTruthy()
+    expect(screen.getByText(/TMTETF景顺（512220）2026-11-05 约 1 拆 3；券商ETF（512000）2026-11-10 约 2 合 1；中证800增强ETF（159517）2026-11-17 待确认/)).toBeTruthy()
+  })
   it.each([null, '<!doctype html><html></html>', { version: 1 }])('空文件或 200 HTML 回退显示 LoadError (%j)', async body => {
     stub(body); renderPage()
     expect((await screen.findByRole('alert')).textContent).toContain('数据暂时取不到')
@@ -89,6 +100,8 @@ describe('ETF资金运行时模型', () => {
       (x: any) => { x.exchanges = { sse: { status: 'ok', source: 'sse', date: '2026-11-17', n: 925 } } },
       (x: any) => { x.exchanges = { sse: { status: 'ok', source: 'sse', date: '2026-11-17', n: 925 }, szse: { status: 'unavailable', source: null, date: null, n: 0 } } }, // 缺仅沪市合计
       (x: any) => { x.broad.partial = { scope: 'sse', n: 21, flow1: '1', flow5: null, flow20: null, scale: null } },
+      (x: any) => { x.splits = [{ date: '2026-11-05', code: '512220', name: 'TMT', status: 'split', adjusted: 'next' }] }, // 折算缺比例
+      (x: any) => { x.splits = [{ date: '2026-11-05', code: '512220', name: 'TMT', status: 'split', k: 3, adjusted: 'next' }, { date: '2026-11-05', code: '512220', name: 'TMT', status: 'unknown' }] },
     ]) { const x = etfFixture(); mutate(x); expect(asThsEtf(x)).toBeNull() }
   })
 })

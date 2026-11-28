@@ -5,6 +5,7 @@ import {
   BROAD_ETFS, buildBroad, buildMarket, buildRebalance, classify, makeFlow, parseAdjustText, parseAnnouncementContent, parseKline,
   exchangeCount, keepArchive, notListed, parseSse, parseSzseRows, parseTencent, readXlsxRows, shouldReplace, targetDate, tradingDaysBack, universeOk,
   checkLaggedShares, isExchangeSzse, parseTencentShares, pickTencentShares, sseOnlyTotal, tencentSharesDate,
+  detectSplit, etfStats, listSplits, nextTradingDay, summarize,
 } from './ths-etf-lib.mjs'
 
 test('分类：东财分组优先，其余按名称', () => {
@@ -85,6 +86,122 @@ test('申购净流入：份额差 × 当日收盘；前一交易日缺失 → nu
   assert.equal(flow('A', '2026-11-17'), 0)
   assert.equal(flow('B', '2026-11-17'), null) // 缺价格
   assert.equal(flow('A', '2026-11-13'), null) // 前一日无记录
+})
+
+// 份额折算：交易所份额 T 日变，成交价 T+1 日才按比例调整（L-059 核对的规律）。日期：2026-11-13（五）、16–20（一至五）
+const D0 = '2026-11-13', D1 = '2026-11-16', D2 = '2026-11-17', D3 = '2026-11-18'
+const series = (rows) => Object.fromEntries(rows.map(([date, s, c]) => [date, { shares: { X: s }, close: c === undefined ? {} : { X: c } }]))
+
+test('交易日推算：下一交易日跳过周末', () => {
+  assert.equal(nextTradingDay('2026-11-13'), '2026-11-16')
+  assert.equal(nextTradingDay('2026-11-16'), '2026-11-17')
+})
+
+test('份额折算：1 拆 2，价格次日减半 → 识别为折算，当日流入记 0（例：159560 2026-09-04）', () => {
+  // 159560 真实存档：197,916,460 → 404,832,920 份；T 日收盘 2.153（未调整），T+1 收盘 1.102
+  const days = series([[D0, 197916460, 2.225], [D1, 404832920, 2.153], [D2, 401832920, 1.102]])
+  const flow = makeFlow(days)
+  assert.deepEqual(detectSplit(days, 'X', D1), { status: 'split', k: 2, adjusted: 'next' })
+  // 旧口径 (404832920 − 197916460) × 2.153 ≈ +4.45 亿元的假流入；新口径记 0
+  assert.ok(Math.abs((404832920 - 197916460) * 2.153 - 4.4549e8) < 1e5)
+  assert.equal(flow('X', D1), 0)
+  assert.ok(Math.abs(flow('X', D2) - (-3000000 * 1.102)) < 1e-6) // 次日照常
+})
+
+test('份额合并：2 合 1，价格次日翻倍 → 识别为合并，当日流入记 0（不是赎回）', () => {
+  const days = series([[D0, 80000000, 0.5], [D1, 40000000, 0.51], [D2, 40200000, 1.03]])
+  const flow = makeFlow(days)
+  assert.equal(detectSplit(days, 'X', D1).k, 0.5)
+  assert.equal(flow('X', D1), 0) // 旧口径 −40,000,000 × 0.51 ≈ −0.20 亿元
+  assert.ok(Math.abs(flow('X', D2) - 200000 * 1.03) < 1e-6)
+})
+
+test('正常大额申购：份额翻倍但次日价格正常 → 照常计算，不当折算', () => {
+  const days = series([[D0, 10000000, 1.2], [D1, 21000000, 1.21], [D2, 21000000, 1.19]])
+  assert.deepEqual(detectSplit(days, 'X', D1), { status: 'flow' })
+  assert.ok(Math.abs(makeFlow(days)('X', D1) - 11000000 * 1.21) < 1e-6)
+  // 大额赎回到 1/3 也一样
+  const out = series([[D0, 30000000, 1.0], [D1, 10000000, 1.0], [D2, 10000000, 1.02]])
+  assert.ok(Math.abs(makeFlow(out)('X', D1) - (-20000000)) < 1e-6)
+  // 次日价格大跌 20%（20cm 品种跌停）也远不到减半，仍判为真实申购
+  const limitDown = series([[D0, 10000000, 1.2], [D1, 21000000, 1.2], [D2, 21000000, 0.96]])
+  assert.deepEqual(detectSplit(limitDown, 'X', D1), { status: 'flow' })
+  // 份额跳变未达 1.5 倍：不检查
+  assert.equal(detectSplit(series([[D0, 10000000, 1], [D1, 14000000, 1], [D2, 14000000, 0.5]]), 'X', D1), null)
+})
+
+test('同日既拆分又有申赎：仍识别为折算，当日流入记 0（不用推断的 k 估算残差）', () => {
+  // 1 拆 3 当日另有净申购：折算后应为 30,000,000 份，实际 33,000,000 份；残差写法会给 +3,000,000 × 1.2，这里不估算
+  const days = series([[D0, 10000000, 3.55], [D1, 33000000, 3.6], [D2, 33500000, 1.25]])
+  assert.equal(detectSplit(days, 'X', D1).k, 3)
+  assert.equal(makeFlow(days)('X', D1), 0)
+  assert.ok(Math.abs(makeFlow(days)('X', D2) - 500000 * 1.25) < 1e-6) // 次日照常
+  // 1 拆 2 当日净赎回（只剩 18,000,000 份）：同样记 0
+  const out = series([[D0, 10000000, 2.0], [D1, 18000000, 2.02], [D2, 18000000, 1.0]])
+  assert.equal(detectSplit(out, 'X', D1).status, 'split')
+  assert.equal(makeFlow(out)('X', D1), 0)
+  // 审稿人举的情形：份额比 3.09、次日价格比只有约 2.5（1 拆 3 后又涨 20%）——不管推断成 2.5 还是 3，都判为折算、记 0，不会记出假流入
+  const odd = series([[D0, 100000000, 1.5], [D1, 309000000, 1.5], [D2, 309000000, 0.6]])
+  assert.equal(detectSplit(odd, 'X', D1).status, 'split')
+  assert.equal(makeFlow(odd)('X', D1), 0)
+})
+
+test('折算比例取份额与价格合计最接近的：1 拆 2 次日再跌 15% 不误判为 2.5', () => {
+  const days = series([[D0, 10000000, 2.0], [D1, 20400000, 2.0], [D2, 20400000, 0.85]]) // 价格比 2.35，介于 2 与 2.5
+  assert.equal(detectSplit(days, 'X', D1).k, 2)
+})
+
+test('价格当日已调整的折算：用前一收盘判定，按当日价计', () => {
+  const days = series([[D0, 10000000, 2.0], [D1, 20100000, 1.0]])
+  assert.deepEqual(detectSplit(days, 'X', D1), { status: 'split', k: 2, adjusted: 'same' })
+  assert.equal(makeFlow(days)('X', D1), 0)
+})
+
+test('份额大幅跳变但之后还没有收盘价 → 待确认，当日流入与规模记缺失；有了次日价格再判定', () => {
+  const days = series([[D0, 10000000, 2.0], [D1, 20000000, 2.0], [D2, 20000000]]) // D2 份额不变、没有价格
+  assert.deepEqual(detectSplit(days, 'X', D1), { status: 'pending' })
+  const flow = makeFlow(days)
+  assert.equal(flow('X', D1), null)
+  assert.equal(flow('X', D2), 0)
+  const st = etfStats('X', D1, days, flow)
+  assert.equal(st.flow1, null); assert.equal(st.scale, null); assert.equal(st.sharesChg, null); assert.equal(st.streak, null)
+  // T+1 价格到位（向后最多看 5 个交易日）
+  days[D3] = { shares: { X: 20000000 }, close: { X: 1.01 } }
+  assert.equal(detectSplit(days, 'X', D1).status, 'split')
+  assert.equal(flow('X', D1), 0)
+})
+
+test('数据日恰逢折算：份额变化记缺失、流入记 0；规模不用推断的 k', () => {
+  // 价格当日已调整：份额、价格都是折算后口径，规模 = 份额 × 收盘
+  const same = series([[D0, 10000000, 2.0], [D1, 20100000, 1.0]])
+  const a = etfStats('X', D1, same, makeFlow(same))
+  assert.equal(a.sharesChg, null); assert.equal(a.flow1, 0); assert.equal(a.scale, 20100000)
+  // 价格次日才调整（重算历史数据日时会遇到）：规模 = 上一交易日份额 × 当日收盘（同为折算前口径）
+  const next = series([[D0, 10000000, 2.0], [D1, 20100000, 2.02], [D2, 20100000, 1.0]])
+  const b = etfStats('X', D1, next, makeFlow(next))
+  assert.equal(b.sharesChg, null); assert.equal(b.flow1, 0); assert.equal(b.scale, 20200000)
+})
+
+test('折算清单与汇总：只列折算与待确认，真实大额申赎不列；全市场排行不再有假流入', () => {
+  const dates = tradingDaysBack('2026-11-20', 6)
+  const days = {}
+  dates.forEach((d, i) => {
+    const shares = {}, close = {}
+    for (const b of BROAD_ETFS) { shares[b.code] = 1e9; close[b.code] = 1 }
+    // 512220：第 3 天 1 拆 3（价格次日调整）；512980：第 3 天真实申购翻倍
+    shares['512220'] = i < 2 ? 2e8 : 6e8; close['512220'] = i < 3 ? 2.7 : 0.9
+    shares['512980'] = i < 2 ? 1e8 : 2e8; close['512980'] = 1
+    days[d] = { shares, close, src: { sse: true, szse: true } }
+  })
+  const names = { 512220: 'TMTETF', 512980: '传媒ETF' }
+  assert.deepEqual(listSplits(days, '2026-11-20', names), [{ date: dates[2], code: '512220', name: 'TMTETF', status: 'split', k: 3, adjusted: 'next' }])
+  const meta = { 512220: { name: 'TMTETF', cat: '行业主题' }, 512980: { name: '传媒ETF', cat: '行业主题' } }
+  const out = summarize('2026-11-20', days, meta, true)
+  const theme = out.market.categories.find(c => c.cat === '行业主题')
+  assert.deepEqual(theme.rank.d5.inflow.map(r => r.code), ['512980'])
+  assert.equal(theme.flow5, 1e8)
+  assert.equal(out.splits.length, 1)
+  assert.equal(out.coreMissing.length, 0)
 })
 
 test('宽基与全市场汇总：严格求和、排行方向', () => {

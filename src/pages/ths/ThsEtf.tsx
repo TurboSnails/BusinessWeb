@@ -5,7 +5,7 @@ import { Card, EmptyState, LoadError, Page, Segmented, TableWrap } from '../../c
 import { PageTitle } from '../../components/ui/PageTabs'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
-import { CATEGORIES, METHOD, SZSE_FALLBACK, WINDOWS, asThsEtf, tone, yi, yiShares, type EtfRow, type Rebalance, type ThsEtfData, type Window } from '../../features/ths-etf/model'
+import { CATEGORIES, METHOD, SZSE_FALLBACK, WINDOWS, asThsEtf, splitText, tone, yi, yiShares, type EtfRow, type Rebalance, type ThsEtfData, type Window } from '../../features/ths-etf/model'
 import '../../styles/market-mood.css'
 import '../../styles/ths-etf.css'
 
@@ -100,6 +100,7 @@ export default function ThsEtf(): JSX.Element {
         {szseMissing && <p className="mm-method te-callout" role="note"><strong>深交所 {data.asOf} 的 ETF 份额暂缺。</strong>采集时深交所站点不可达，本期只发布沪市当日数据：含深市 ETF 的宽基合计、按指数汇总与当日历史记为缺失（—），全市场排行只含沪市 ETF；深交所份额最新到 {szse?.date ?? '—'}。能连上深交所后重跑会自动补齐并替换。</p>}
         {!!szse?.inferredDates?.length && <p className="mm-method">深交所 {szse.inferredDates.join('、')} 的份额取自腾讯行情（不是交易所原始文件）。{SZSE_FALLBACK}</p>}
         <p className="mm-method">{METHOD.flow}</p>
+        {!!data.splits?.length && <p className="mm-method">存档期内识别出的份额折算（比例按份额与价格推断，未对照基金公告）：{data.splits.map(e => `${e.name}（${e.code}）${e.date} ${e.status === 'split' && e.k ? splitText(e.k) : '待确认'}`).join('；')}。</p>}
 
         <Card title="宽基 ETF 申购净流入（国家队 ETF 口径）" as="section" className="mm-card" description="33 只主流宽基 ETF 合计；按份额变化推算，不代表一定是国家队资金。金额单位：亿元。">
           <dl className="te-summary">{([['当日', data.broad.total.flow1], ['近 5 日', data.broad.total.flow5], ['近 20 日', data.broad.total.flow20]] as const).map(([label, v]) => <div key={label}><dt>{label}</dt><dd className={tone(v)}>{yi(v)}</dd></div>)}

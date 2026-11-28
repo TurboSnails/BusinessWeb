@@ -254,12 +254,89 @@ export const emListUrl = (group, pn) => 'https://push2delay.eastmoney.com/api/qt
 // ---------------------------------------------------------------------------
 // 汇总
 // ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// 份额折算（拆分 / 合并）识别
+// 交易所公布的份额在折算日 T 当天就变成折算后的数，场内成交价要到 T+1 才按比例调整（L-059 核对 2012–2026 年 141 次折算的结论，
+// 见 docs/research/etf-flow-signal-cn-2026-11-28/SCOPE.md 4.4）。不处理时「份额差 × T 日收盘」会把折算本身记成大额申购 / 赎回。
+// 判定（三条同时满足才算折算）：
+//   1. 份额单日跳变：|ln(s_T / s_{T−1})| > ln 1.5（份额放大 1.5 倍以上或缩到 2/3 以下才检查）；
+//   2. 份额比接近某个常见折算比例 k：|ln(s_T / s_{T−1} / k)| < ln 1.5（容许折算当日另有申赎）；
+//   3. 价格按同一比例反向跳：优先看 T+1——T 日收盘 / T 日之后第一个收盘（向后最多 5 个交易日）≈ k；
+//      若 T 日价格已经调整，则 T 日之前最近一个收盘（向前最多 5 个交易日）/ T 日收盘 ≈ k。容差 |ln(价格比 / k)| < 0.25。
+//      0.25 足以排除正常行情：k 最小为 2（或 1/2），要落进容差，价格一天要跌超 36% 或涨超 56%，超过 ETF 的 ±10% / ±20% 涨跌幅限制；
+//      而真实折算的价格比偏差在 L-059 的 141 次里最大约 0.10（两日价格）。多个 k 都满足时取 |ln 份额比偏差| + |ln 价格比偏差| 最小的。
+// 份额跳了、但价格之后正常（T+1 收盘已有且没有反向跳）→ 判为真实大额申赎，照常计算。
+// 份额跳了、T 日还没有之后的收盘价（通常就是数据日当天）→ 记为「待确认」，当日流入记缺失（null），下一交易日有了价格再重算。
+// 折算日的流入记 0，不估算折算之外的申赎：k 是从常见比例里按份额比和价格比推断的，L-059 审稿（REVIEW-1 第二节第 4 条、必改 9）
+// 核对 141 次折算有 32 次推断的 k 与份额比不符（如 588200 2026-07-20 取 k = 2.5、份额比 3.09，残差会记成 +124.93 亿元的假流入）；
+// 用 (s_T − k·s_{T−1}) 残差就把 k 的误差放大成大额流入 / 流出。基金公告的折算比例目前没有可在采集环境稳定取到的来源，所以不用残差。
+// 代价：折算当日的真实申赎会漏记（L-059 存档期 6 次折算的残差绝对值 0.00–0.43 亿元）。k 只用于判定和展示（「约 1 拆 k」）。
+// ---------------------------------------------------------------------------
+export const SPLIT_TRIGGER = Math.log(1.5)
+export const SPLIT_SHARE_TOL = Math.log(1.5)
+export const SPLIT_PRICE_TOL = 0.25
+export const SPLIT_LOOK = 5
+export const SPLIT_RATIOS = [2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 1 / 2, 0.4, 1 / 3, 1 / 4, 1 / 5, 1 / 10]
+export function nextTradingDay(date) {
+  let t = Date.parse(`${date}T00:00:00Z`)
+  for (;;) {
+    t += 86400000
+    const d = new Date(t).toISOString().slice(0, 10)
+    if (isTradingDay(d)) return d
+  }
+}
+const closeNear = (days, code, date, step) => {
+  let d = date
+  for (let i = 0; i < SPLIT_LOOK; i++) {
+    d = step(d)
+    const c = days[d]?.close?.[code]
+    if (Number.isFinite(c) && c > 0) return c
+  }
+  return null
+}
+const bestK = (shareRatio, priceRatio) => {
+  let best = null
+  for (const k of SPLIT_RATIOS) {
+    const ds = Math.abs(Math.log(shareRatio / k)), dp = Math.abs(Math.log(priceRatio / k))
+    if (ds >= SPLIT_SHARE_TOL || dp >= SPLIT_PRICE_TOL) continue
+    if (!best || ds + dp < best.score) best = { k, score: ds + dp }
+  }
+  return best?.k ?? null
+}
+/** 份额单日大幅跳变（判定第 1 条）：两天份额都为正且 |ln(s_T / s_{T−1})| > ln 1.5。 */
+export function shareJump(days, code, date) {
+  const s1 = days[date]?.shares?.[code], s0 = days[prevTradingDay(date)]?.shares?.[code]
+  return s1 > 0 && s0 > 0 && Math.abs(Math.log(s1 / s0)) > SPLIT_TRIGGER
+}
+/**
+ * 判断 code 在 date 是否发生份额折算。返回
+ *   null：份额没有大幅跳变（或数据不全，交给 makeFlow 处理）；
+ *   { status: 'split', k, adjusted: 'next' | 'same' }：折算（k 为推断的比例，adjusted 为价格在次日 / 当日调整）；
+ *   { status: 'flow' }：份额大幅跳变但价格没有反向跳，是真实申赎；
+ *   { status: 'pending' }：份额大幅跳变，T 日之后还没有收盘价，暂时无法判断。
+ */
+export function detectSplit(days, code, date) {
+  const s1 = days[date]?.shares?.[code], s0 = days[prevTradingDay(date)]?.shares?.[code], c = days[date]?.close?.[code]
+  if (!shareJump(days, code, date) || !(c > 0)) return null
+  const r = s1 / s0
+  const before = closeNear(days, code, date, prevTradingDay)
+  if (before !== null) {
+    const k = bestK(r, before / c)
+    if (k !== null) return { status: 'split', k, adjusted: 'same' }
+  }
+  const after = closeNear(days, code, date, nextTradingDay)
+  if (after === null) return { status: 'pending' }
+  const k = bestK(r, c / after)
+  return k === null ? { status: 'flow' } : { status: 'split', k, adjusted: 'next' }
+}
+
 /**
  * days: { date: { shares: {code: 份}, close: {code: 元} } }，日期均为交易日。
  * 返回 flowOf(code, date)：(shares_T − shares_{prevTradingDay(T)}) × close_T；任一缺失 → null。新上市（前一日无份额）→ null。
+ * 份额折算日按 detectSplit 处理：折算 → 0（不估算折算之外的申赎）；待确认 → null。flowOf.split(code, date) 返回 detectSplit 结果。
  */
 export function makeFlow(days) {
-  return (code, date) => {
+  const flowOf = (code, date) => {
     const d = days[date]
     const p = days[prevTradingDay(date)]
     const s1 = d?.shares?.[code]
@@ -268,8 +345,25 @@ export function makeFlow(days) {
     if (!Number.isFinite(s1) || !Number.isFinite(s0)) return null
     if (s1 === s0) return 0 // 份额不变：申购净流入为 0（真实的 0，不需要价格）
     if (!Number.isFinite(c)) return null
+    const sp = detectSplit(days, code, date)
+    if (sp?.status === 'pending') return null
+    if (sp?.status === 'split') return 0
     return (s1 - s0) * c
   }
+  flowOf.split = (code, date) => detectSplit(days, code, date)
+  return flowOf
+}
+/** 窗口内（截至 asOf）所有份额大幅跳变的判定结果：折算、待确认（真实大额申赎不列）。 */
+export function listSplits(days, asOf, names = {}) {
+  const out = []
+  for (const date of Object.keys(days).filter(d => d <= asOf).sort()) {
+    for (const code of Object.keys(days[date].shares ?? {})) {
+      const sp = detectSplit(days, code, date)
+      if (sp?.status === 'split') out.push({ date, code, name: names[code] ?? code, status: 'split', k: sp.k, adjusted: sp.adjusted })
+      else if (sp?.status === 'pending') out.push({ date, code, name: names[code] ?? code, status: 'pending' })
+    }
+  }
+  return out
 }
 /** 最近 n 个交易日（含 asOf）。 */
 export function tradingDaysBack(asOf, n) {
@@ -294,9 +388,14 @@ export function etfStats(code, asOf, days, flow) {
     streak += 1
   }
   const f1 = flow(code, asOf)
+  // 数据日恰逢份额折算：份额变化前后不可比，记缺失；规模不用推断的 k——价格次日才调整时用「上一交易日份额 × 当日收盘」（同为折算前口径），
+  // 价格当日已调整时份额和价格都已是折算后口径，照常相乘。待确认时份额变化和规模都记缺失。
+  const sp = flow.split?.(code, asOf) ?? null
+  const odd = sp?.status === 'split' || sp?.status === 'pending'
+  const base = sp?.status === 'split' && sp.adjusted === 'next' ? prev : shares
   return {
-    code, shares, sharesChg: shares !== null && prev !== null ? shares - prev : null, close,
-    scale: shares !== null && close !== null ? Math.round(shares * close) : null,
+    code, shares, sharesChg: shares !== null && prev !== null && !odd ? shares - prev : null, close,
+    scale: base !== null && close !== null && sp?.status !== 'pending' ? Math.round(base * close) : null,
     flow1: r2(sumStrict(d1.map(d => flow(code, d)))), flow5: r2(sumStrict(d5.map(d => flow(code, d)))), flow20: r2(sumStrict(d20.map(d => flow(code, d)))),
     streak: f1 === null ? null : streak,
   }
@@ -330,6 +429,25 @@ export function buildBroad(asOf, days, names, flow) {
     return { date, flow: missing ? null : Math.round(vals.reduce((a, v) => a + (v ?? 0), 0)), missing }
   })
   return { list, byIndex, total: { flow1: agg(byIndex, 'flow1'), flow5: agg(byIndex, 'flow5'), flow20: agg(byIndex, 'flow20'), scale: agg(byIndex, 'scale') }, history }
+}
+
+/**
+ * 数据日 asOf 的全部汇总：宽基、全市场、份额折算清单，及发布前校验要用的计数（宽基缺失、份额有变化只数、其中缺收盘价只数）。
+ * szseOk=false（深交所当日缺席）时宽基另给仅沪市合计，宽基缺失只看沪市名单。
+ */
+export function summarize(asOf, days, meta, szseOk) {
+  const flow = makeFlow(days)
+  const nameOf = Object.fromEntries(Object.entries(meta).map(([c, m]) => [c, m.name]))
+  const broad = buildBroad(asOf, days, nameOf, flow)
+  const market = buildMarket(asOf, days, meta, flow)
+  // 宽基当日流入缺失（含缺份额记录），尚未上市的除外；深市降级时只看沪市名单
+  const coreMissing = broad.list.filter(r => r.flow1 === null && !notListed(days, r.code, asOf) && (szseOk || marketOf(r.code) === 'sh'))
+  if (!szseOk) broad.partial = { scope: 'sse', ...sseOnlyTotal(broad.list) }
+  // 全市场：份额有变化却没有收盘价的只数（这些流入为 null，会让排行缺人）
+  const prevDay = days[prevTradingDay(asOf)]
+  const changedCodes = Object.entries(days[asOf].shares).filter(([c, v]) => Number.isFinite(prevDay?.shares?.[c]) && prevDay.shares[c] !== v).map(([c]) => c)
+  const priceMissing = changedCodes.filter(c => !Number.isFinite(days[asOf].close[c])).length
+  return { broad, market, splits: listSplits(days, asOf, nameOf), coreMissing, changed: changedCodes.length, priceMissing }
 }
 
 /** 深交所当日不可用时的宽基「仅沪市」合计（只加沪市名单；与 total 不同口径，页面须标明）。 */

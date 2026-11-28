@@ -1,6 +1,7 @@
 // 同花顺 · ETF资金：交易所每日 ETF 份额 × 收盘价 → 申购净流入；中证指数定期调整名单。
 // 用法：node scripts/ths-etf.mjs              日常：重抓最近 6 个交易日份额（深交所 T 日晚间值次日早间会修订），补当日收盘价
 //       node scripts/ths-etf.mjs --backfill   回补最近 62 个交易日（上交所逐日、深交所区间 xlsx、东财日 K 价格）
+//       node scripts/ths-etf.mjs --recompute  不联网，按当前口径用存档重算已发布文件的汇总（口径修正后修历史）
 // 份额与价格都是带日期的数据源；目标日任一交易所未公布时不写文件，保留上一份。
 // 例外：深交所站点连不上（GitHub Actions 境外 IP 被拒）时降级——深交所份额改用腾讯行情总份额字段补上一交易日（日期按规则推断并与存档交叉校验），
 // 目标日只发布沪市数据，输出里 exchanges.szse.status = 'unavailable'，页面给出说明；之后境内重跑或次日会补齐。
@@ -8,9 +9,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import {
-  BROAD_ETFS, CSI_LIST_URL, EM_GROUPS, REBALANCE_TITLE, SZSE_REFERER, TENCENT_SHARES, buildBroad, buildMarket, buildRebalance, checkLaggedShares, classify, csiDetailUrl,
-  emListUrl, exchangeCount, isExchangeSzse, keepArchive, klineUrl, makeFlow, marketOf, notListed, parseKline, parseSse, parseSzseRows, parseTencent, parseTencentShares,
-  pickTencentShares, prevTradingDay, readXlsxRows, shouldReplace, sseOnlyTotal, sseUrl, szseUrl, targetDate, tencentSharesDate, tencentUrl, tradingDaysBack, universeOk, validDate,
+  BROAD_ETFS, CSI_LIST_URL, EM_GROUPS, REBALANCE_TITLE, SZSE_REFERER, TENCENT_SHARES, buildRebalance, checkLaggedShares, classify, csiDetailUrl,
+  emListUrl, exchangeCount, isExchangeSzse, keepArchive, klineUrl, marketOf, nextTradingDay, parseKline, parseSse, parseSzseRows, parseTencent, parseTencentShares,
+  pickTencentShares, prevTradingDay, readXlsxRows, shareJump, shouldReplace, sseUrl, summarize, szseUrl, targetDate, tencentSharesDate, tencentUrl, tradingDaysBack, universeOk, validDate,
 } from './ths-etf-lib.mjs'
 
 const OUT = 'public/data/ths-tab-etf.json'
@@ -154,6 +155,27 @@ function exchangeStatus(days, asOf, quality, szseErr) {
   }
 }
 
+const logSplits = (splits) => {
+  for (const s of splits) log(s.status === 'split' ? `份额折算 ${s.date} ${s.code} ${s.name} k=${+s.k.toFixed(4)}（价格${s.adjusted === 'same' ? '当日' : '次日'}调整，当日流入记 0）` : `份额大幅跳变待确认 ${s.date} ${s.code} ${s.name}（之后还没有收盘价，当日流入记缺失）`)
+}
+
+/** --recompute：不联网，用存档份额 / 价格按当前口径重算已发布文件的汇总（broad、market、splits），其余字段原样保留。口径修正后修历史用。 */
+function recompute() {
+  const published = readJson(OUT, null)
+  if (!published?.asOf) throw new Error(`${OUT} 不存在或无 asOf`)
+  const { asOf } = published
+  const days = loadDays()
+  if (!days[asOf]) throw new Error(`存档缺 ${asOf}`)
+  const szseOk = !!days[asOf].src?.szse
+  const { broad, market, splits, coreMissing, changed, priceMissing } = summarize(asOf, days, readJson(META, {}), szseOk)
+  logSplits(splits)
+  const q = published.quality ?? {}
+  const quality = { ...q, changed, priceMissing, broadMissing: coreMissing.length }
+  for (const k of ['changed', 'priceMissing', 'broadMissing']) if (q[k] !== undefined && q[k] !== quality[k]) log(`⚠ quality.${k}：已发布 ${q[k]} → 重算 ${quality[k]}`)
+  writeJson(OUT, { ...published, quality, broad, market, splits })
+  log(`重算完成 ${asOf}：宽基当日 ${broad.total.flow1 === null ? '—' : (broad.total.flow1 / 1e8).toFixed(2)} 亿，折算 ${splits.filter(s => s.status === 'split').length} 次、待确认 ${splits.filter(s => s.status === 'pending').length} 次`)
+}
+
 async function main() {
   const asOf = process.env.DATE && validDate(process.env.DATE) ? process.env.DATE : targetDate()
   const dates = tradingDaysBack(asOf, WINDOW)
@@ -219,6 +241,12 @@ async function main() {
     for (const [c, s] of Object.entries(day.shares)) if (Number.isFinite(prev.shares[c]) && prev.shares[c] !== s && !Number.isFinite(day.close[c])) need.set(c, [...(need.get(c) ?? []), d])
   }
   for (const b of BROAD_ETFS) if (!Number.isFinite(days[asOf].close[b.code]) && days[asOf].shares[b.code] !== undefined) need.set(b.code, [...new Set([...(need.get(b.code) ?? []), asOf])])
+  // 份额大幅跳变待确认是否折算：需要 T 日之后第一个收盘价（份额没变的日子平时不补价格），补上下一交易日的收盘
+  for (const d of dates) {
+    const nx = nextTradingDay(d)
+    if (d >= asOf || !days[d] || !days[nx]) continue
+    for (const c of Object.keys(days[d].shares)) if (shareJump(days, c, d) && !Number.isFinite(days[nx].close[c])) need.set(c, [...new Set([...(need.get(c) ?? []), nx])])
+  }
   log(`需补收盘价：${need.size} 只`)
   let kfail = 0
   await pool([...need.keys()], 8, async (code) => {
@@ -237,20 +265,11 @@ async function main() {
   try { rebalance = await fetchRebalance() } catch (e) { log(`⚠ 指数调仓：${e.message}（沿用上一份）`) }
 
   // 4) 汇总与校验
-  const flow = makeFlow(days)
-  const nameOf = Object.fromEntries(Object.entries(meta).map(([c, m]) => [c, m.name]))
-  const broad = buildBroad(asOf, days, nameOf, flow)
-  const market = buildMarket(asOf, days, meta, flow)
-  // 宽基当日流入缺失（含缺份额记录），尚未上市的除外；深市降级时只看沪市名单
-  const coreMissing = broad.list.filter(r => r.flow1 === null && !notListed(days, r.code, asOf) && (szseOk || marketOf(r.code) === 'sh'))
-  if (!szseOk) broad.partial = { scope: 'sse', ...sseOnlyTotal(broad.list) }
+  const { broad, market, splits, coreMissing, changed, priceMissing } = summarize(asOf, days, meta, szseOk)
   if (coreMissing.length > 3) throw new Error(`宽基名单当日流入缺失过多：${coreMissing.map(r => r.code).join(',')}`)
-  // 全市场：份额有变化却没有收盘价的只数（这些流入为 null，会让排行缺人）；超过 2%（至少 5 只）不发布
-  const prevDay = days[prevTradingDay(asOf)]
-  const changed = Object.entries(days[asOf].shares).filter(([c, v]) => Number.isFinite(prevDay?.shares?.[c]) && prevDay.shares[c] !== v)
-  const priceMissing = changed.filter(([c]) => !Number.isFinite(days[asOf].close[c])).length
-  if (priceMissing > Math.max(5, changed.length * 0.02)) throw new Error(`当日缺收盘价 ${priceMissing}/${changed.length} 只，排行不完整`)
-  const quality = { sse: Object.keys(sse[asOf]).length, szse: szse[asOf] ? Object.keys(szse[asOf]).length : szseOk ? exchangeCount(days[asOf], 'szse') : 0, changed: changed.length, priceMissing, broadMissing: coreMissing.length }
+  if (priceMissing > Math.max(5, changed * 0.02)) throw new Error(`当日缺收盘价 ${priceMissing}/${changed} 只，排行不完整`)
+  logSplits(splits)
+  const quality = { sse: Object.keys(sse[asOf]).length, szse: szse[asOf] ? Object.keys(szse[asOf]).length : szseOk ? exchangeCount(days[asOf], 'szse') : 0, changed, priceMissing, broadMissing: coreMissing.length }
   const published = readJson(OUT, null)
   if (backfill) writeJson(`${RAW}/backfill.json`, { ranAt: new Date().toISOString(), from: dates[0], to: asOf })
   const bf = readJson(`${RAW}/backfill.json`, null)
@@ -258,7 +277,7 @@ async function main() {
     version: 1, asOf, generatedAt: new Date().toISOString(), quality,
     historyStart: Object.keys(days).filter(d => d <= asOf).sort()[0] ?? asOf,
     backfill: bf && validDate(bf.from) && validDate(bf.to) ? { from: bf.from, to: bf.to } : null,
-    broad, market, rebalance, exchanges: exchangeStatus(days, asOf, quality, szseErr),
+    broad, market, splits, rebalance, exchanges: exchangeStatus(days, asOf, quality, szseErr),
     sources: [
       { label: '上交所 · ETF 规模（每日份额）', url: sseUrl(asOf) },
       { label: '深交所 · 基金规模（每日份额）', url: 'https://www.szse.cn/market/fund/volume/etf/index.html' },
@@ -278,4 +297,6 @@ async function main() {
   log(`写盘完成 ${asOf}：宽基当日 ${broad.total.flow1 === null ? '—' : (broad.total.flow1 / 1e8).toFixed(2)} 亿，全市场 ${market.n} 只`)
 }
 
-main().catch(e => { console.error(`ETF资金采集失败，未发布：${e.message}`); process.exitCode = 1 })
+if (process.argv.includes('--recompute')) {
+  try { recompute() } catch (e) { console.error(`ETF资金重算失败：${e.message}`); process.exitCode = 1 }
+} else main().catch(e => { console.error(`ETF资金采集失败，未发布：${e.message}`); process.exitCode = 1 })
