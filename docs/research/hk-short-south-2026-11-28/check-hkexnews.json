@@ -1,0 +1,27 @@
+{
+ "hkexnews_asof": "2026-11-27",
+ "em_day": "2026-11-27",
+ "hkexnews_n": 1027,
+ "em_n": 668,
+ "both": 668,
+ "only_hkexnews": 359,
+ "only_em": 0,
+ "only_hkexnews_examples": [
+  "00035",
+  "00042",
+  "00045",
+  "00059",
+  "00069",
+  "00086",
+  "00095",
+  "00116",
+  "00120",
+  "00124"
+ ],
+ "only_em_examples": [],
+ "shares_mismatch": 0,
+ "shares_mismatch_examples": [],
+ "pct_mismatch_gt_0.01pp": 0,
+ "pct_mismatch_examples": [],
+ "hkexnews_zero_holdings": 0
+}

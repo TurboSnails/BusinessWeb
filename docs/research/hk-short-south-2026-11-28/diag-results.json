@@ -1,0 +1,971 @@
+{
+ "note": "只用 SFC 信号、交易日历与模拟收益；未读任何价格或收益。",
+ "seed": 20261128,
+ "holidays_version": "0.109",
+ "calendar": {
+  "source": "holidays.financial_holidays('XHKG')，工作日去掉港交所假日；不含恶劣天气停市（计算时以盈富实际交易日为准）",
+  "sfc_reference_dates_not_in_calendar": [
+   "2023-09-01",
+   "2023-09-08",
+   "2024-09-06"
+  ],
+  "check_vs_eastmoney_ccass_dates": "东财 472 个持股日期全部在日历内；日历多出的 20 天都是内地假期（南向停开）"
+ },
+ "windows": {
+  "main": [
+   "2014-10-07",
+   "2023-10-31",
+   2233
+  ],
+  "H1": [
+   "2014-10-07",
+   "2019-03-29",
+   1104
+  ],
+  "H2": [
+   "2019-04-01",
+   "2023-10-31",
+   1129
+  ],
+  "holdout": [
+   "2023-11-01",
+   "2026-11-27",
+   757
+  ]
+ },
+ "daily_positions": {
+  "C1": {
+   "main": {
+    "p_reduced": 0.352,
+    "Ew": 0.824,
+    "jensen": 1.0411,
+    "trades": 25
+   },
+   "H1": {
+    "p_reduced": 0.2627,
+    "Ew": 0.8687,
+    "jensen": 1.0316,
+    "trades": 13
+   },
+   "H2": {
+    "p_reduced": 0.4393,
+    "Ew": 0.7803,
+    "jensen": 1.0493,
+    "trades": 12
+   },
+   "holdout": {
+    "p_reduced": 0.5575,
+    "Ew": 0.7213,
+    "jensen": 1.0576,
+    "trades": 16
+   }
+  },
+  "D4MED": {
+   "main": {
+    "p_reduced": 0.3103,
+    "Ew": 0.8448,
+    "jensen": 1.0368,
+    "trades": 17
+   },
+   "H1": {
+    "p_reduced": 0.2464,
+    "Ew": 0.8768,
+    "jensen": 1.0297,
+    "trades": 9
+   },
+   "H2": {
+    "p_reduced": 0.3729,
+    "Ew": 0.8136,
+    "jensen": 1.0432,
+    "trades": 8
+   },
+   "holdout": {
+    "p_reduced": 0.4967,
+    "Ew": 0.7517,
+    "jensen": 1.0539,
+    "trades": 12
+   }
+  },
+  "dur4": {
+   "main": {
+    "p_reduced": 0.2203,
+    "Ew": 0.8898,
+    "jensen": 1.0268,
+    "trades": 33
+   },
+   "H1": {
+    "p_reduced": 0.1449,
+    "Ew": 0.9275,
+    "jensen": 1.0178,
+    "trades": 13
+   },
+   "H2": {
+    "p_reduced": 0.2941,
+    "Ew": 0.853,
+    "jensen": 1.0351,
+    "trades": 20
+   },
+   "holdout": {
+    "p_reduced": 0.3355,
+    "Ew": 0.8322,
+    "jensen": 1.0395,
+    "trades": 18
+   }
+  },
+  "dur6": {
+   "main": {
+    "p_reduced": 0.2875,
+    "Ew": 0.8562,
+    "jensen": 1.0343,
+    "trades": 29
+   },
+   "H1": {
+    "p_reduced": 0.2011,
+    "Ew": 0.8995,
+    "jensen": 1.0245,
+    "trades": 13
+   },
+   "H2": {
+    "p_reduced": 0.372,
+    "Ew": 0.814,
+    "jensen": 1.0431,
+    "trades": 16
+   },
+   "holdout": {
+    "p_reduced": 0.4452,
+    "Ew": 0.7774,
+    "jensen": 1.0498,
+    "trades": 18
+   }
+  },
+  "dur13": {
+   "main": {
+    "p_reduced": 0.4648,
+    "Ew": 0.7676,
+    "jensen": 1.0515,
+    "trades": 16
+   },
+   "H1": {
+    "p_reduced": 0.3895,
+    "Ew": 0.8053,
+    "jensen": 1.0448,
+    "trades": 7
+   },
+   "H2": {
+    "p_reduced": 0.5385,
+    "Ew": 0.7307,
+    "jensen": 1.0566,
+    "trades": 9
+   },
+   "holdout": {
+    "p_reduced": 0.7979,
+    "Ew": 0.6011,
+    "jensen": 1.0543,
+    "trades": 9
+   }
+  },
+  "dur26": {
+   "main": {
+    "p_reduced": 0.6382,
+    "Ew": 0.6809,
+    "jensen": 1.0604,
+    "trades": 10
+   },
+   "H1": {
+    "p_reduced": 0.5634,
+    "Ew": 0.7183,
+    "jensen": 1.0579,
+    "trades": 5
+   },
+   "H2": {
+    "p_reduced": 0.7112,
+    "Ew": 0.6444,
+    "jensen": 1.06,
+    "trades": 5
+   },
+   "holdout": {
+    "p_reduced": 1.0,
+    "Ew": 0.5,
+    "jensen": 1.0,
+    "trades": 0
+   }
+  },
+  "delay1w": {
+   "main": {
+    "p_reduced": 0.3502,
+    "Ew": 0.8249,
+    "jensen": 1.041,
+    "trades": 27
+   },
+   "H1": {
+    "p_reduced": 0.2636,
+    "Ew": 0.8682,
+    "jensen": 1.0317,
+    "trades": 14
+   },
+   "H2": {
+    "p_reduced": 0.4349,
+    "Ew": 0.7826,
+    "jensen": 1.049,
+    "trades": 13
+   },
+   "holdout": {
+    "p_reduced": 0.5654,
+    "Ew": 0.7173,
+    "jensen": 1.058,
+    "trades": 17
+   }
+  }
+ },
+ "episodes": {
+  "D4VW": {
+   "total": 24,
+   "main": 15,
+   "holdout": 9,
+   "single_week_main": 6,
+   "by_year": {
+    "2014": 1,
+    "2015": 2,
+    "2016": 2,
+    "2017": 1,
+    "2018": 1,
+    "2019": 1,
+    "2020": 2,
+    "2021": 1,
+    "2022": 3,
+    "2023": 1,
+    "2024": 3,
+    "2025": 3,
+    "2026": 3
+   }
+  },
+  "D4MED": {
+   "total": 17,
+   "main": 10,
+   "holdout": 7,
+   "single_week_main": 3,
+   "by_year": {
+    "2014": 1,
+    "2015": 3,
+    "2016": 1,
+    "2018": 1,
+    "2020": 1,
+    "2021": 2,
+    "2022": 1,
+    "2024": 4,
+    "2025": 2,
+    "2026": 1
+   }
+  }
+ },
+ "mechanism": {
+  "reporting_threshold": "SFC FAQ（2023-05-29 版）问 4：0.02% × 市值（Rule 3(2)(b)：已发行的指定股份总数 × 收盘价）或 HK$30 百万，取较低者；2017-03-15 起适用于全部指定证券（不含 ETF / REIT，CIS 为 HK$30 百万）。问 15：淡仓跌破门槛无须申报。含义：市值 > HK$1,500 亿的股票适用港元门槛，股价上涨会让更多持仓越过门槛而被计入，股价下跌则相反——申报淡仓股数与股价机械正相关；市值 ≤ HK$1,500 亿的股票门槛按股数比例，与价格无关。",
+  "trigger_weeks_new_listing_contribution": {
+   "main": {
+    "n_trigger_weeks": 46,
+    "median_share_of_D4VW_from_new_listings": 0.023,
+    "mean_share": 0.056,
+    "weeks_share_gt_50pct": 0
+   },
+   "holdout": {
+    "n_trigger_weeks": 25,
+    "median_share_of_D4VW_from_new_listings": 0.043,
+    "mean_share": 0.049,
+    "weeks_share_gt_50pct": 0
+   },
+   "note": "「新进入」= SFC 首次出现距当周不足 52 个文件；2017-03-17 扩容的约 800 只在 2017-03 至 2018-03 也算新进入"
+  },
+  "effective_n_inv_hhi_by_year_median": {
+   "2012": 40.9,
+   "2013": 43.5,
+   "2014": 28.8,
+   "2015": 17.0,
+   "2016": 19.4,
+   "2017": 21.2,
+   "2018": 16.1,
+   "2019": 15.6,
+   "2020": 28.7,
+   "2021": 73.8,
+   "2022": 92.2,
+   "2023": 82.9,
+   "2024": 81.6,
+   "2025": 76.7,
+   "2026": 80.6
+  },
+  "post_freeze_required": "冻结后必报（不判定）：D4VW_t 与同期 4 周盈富收益的相关；触发前 4 周盈富上涨的触发段占比；按市值 > / ≤ HK$1,500 亿拆分 D4VW 的贡献"
+ },
+ "wayback_revision_check": {
+  "captures_compared_by_digest": 258,
+  "identical": 258,
+  "distinct_reference_files": 254,
+  "reference_range": [
+   "20120831",
+   "20180413"
+  ],
+  "capture_lag_days_min_median_max": [
+   16,
+   938,
+   1834
+  ],
+  "captures_within_28_days": 5,
+  "downloaded_and_compared": 10,
+  "downloaded_identical_sha256": 10,
+  "conclusion": "所有存档版本与现有文件逐字节相同；但存档多在 2017 年抓取（中位滞后 938 天），参考日后 4 周内的存档只有 5 个（2017–2018 年），所以只能证明 2017 年以来文件未被修订，不能排除 2012–2016 年文件在 2017 年前被修订。2020-05-08 等文件的 Last-Modified 晚于参考日，原因未知。"
+ },
+ "placebo": {
+  "step": 20,
+  "K": 110,
+  "window_days": 2233
+ },
+ "simulation_C1": {
+  "n": 2000,
+  "seed": 20261128,
+  "mu_annual": 0.08,
+  "vol_annual": 0.22,
+  "rf": 0.015,
+  "cost_per_unit": 0.0005,
+  "garch": {
+   "alpha": 0.08,
+   "beta": 0.9
+  },
+  "span": [
+   "2014-10-07",
+   "2026-11-27",
+   2990
+  ],
+  "H1": "按 C1 主口径的降仓日：vol = 收益偏离均值部分乘以倍数；mean = 年化收益减 10 / 20 个百分点",
+  "dd_episodes": "模拟路径上按 B100 折线法自行分段（回撤 ≥ 15% 进入、反弹 ≥ 20% 结束）",
+  "tier_exempt_note": "tier_exempt 为 PREREG v1 的「补充豁免」口径，REVIEW-2 与 manager 未采纳，v2 已删去，仅留记录；判定只用 tier",
+  "G1_threshold": 0.97,
+  "G1_H0_pass_rate_at_0.97": 0.003,
+  "results": {
+   "iid_H0": {
+    "G1": 0.0,
+    "G2": 0.017,
+    "G3": 0.095,
+    "G4": 0.0,
+    "G5": 0.0,
+    "G6": 0.4385,
+    "downgrade_V1": 1.0,
+    "downgrade_concentration": 0.957,
+    "fail": 1.0,
+    "holdout_veto": 1.0,
+    "joint_G1_G6": 0.0,
+    "tier:不通过": 1.0,
+    "tier_exempt:不稳定（收益择时）": 0.0395,
+    "tier_exempt:不通过": 0.9605,
+    "sigma_ratio_main_median": 1.0414,
+    "sigma_ratio_main_p05": 1.0289,
+    "sigma_ratio_main_p95": 1.0531,
+    "sigma_ratio_holdout_median": 1.0573,
+    "dd_episodes_median": 6.0,
+    "dsharpe_ann_median": -0.0148,
+    "dsharpe_ann_p90": 0.1062,
+    "dsharpe_ann_p95": 0.14,
+    "P_dsharpe_ge_0.10": 0.112,
+    "P_dsharpe_ge_0.15": 0.0395
+   },
+   "iid_H1_vol1.3": {
+    "G1": 0.2115,
+    "G2": 0.154,
+    "G3": 1.0,
+    "G4": 0.3,
+    "G5": 0.0655,
+    "G6": 0.521,
+    "downgrade_V1": 0.502,
+    "downgrade_concentration": 0.667,
+    "fail": 0.296,
+    "holdout_veto": 0.5675,
+    "joint_G1_G6": 0.005,
+    "tier:不稳定": 0.61,
+    "tier:不通过": 0.296,
+    "tier:历史核对未证伪": 0.0015,
+    "tier:历史核对部分成立": 0.0925,
+    "tier_exempt:不稳定": 0.61,
+    "tier_exempt:不通过": 0.296,
+    "tier_exempt:历史核对未证伪": 0.0015,
+    "tier_exempt:历史核对部分成立": 0.0925,
+    "sigma_ratio_main_median": 0.972,
+    "sigma_ratio_main_p05": 0.9574,
+    "sigma_ratio_main_p95": 0.9858,
+    "sigma_ratio_holdout_median": 0.9699,
+    "dd_episodes_median": 7.0,
+    "dsharpe_ann_median": 0.0046,
+    "dsharpe_ann_p90": 0.1394,
+    "dsharpe_ann_p95": 0.1828,
+    "P_dsharpe_ge_0.10": 0.1805,
+    "P_dsharpe_ge_0.15": 0.0835
+   },
+   "iid_H1_vol1.5": {
+    "G1": 0.56,
+    "G2": 0.35,
+    "G3": 1.0,
+    "G4": 0.4485,
+    "G5": 0.6115,
+    "G6": 0.56,
+    "downgrade_V1": 0.384,
+    "downgrade_concentration": 0.3385,
+    "fail": 0.273,
+    "holdout_veto": 0.4685,
+    "joint_G1_G6": 0.1405,
+    "tier:不稳定": 0.43,
+    "tier:不通过": 0.273,
+    "tier:历史核对未证伪": 0.0695,
+    "tier:历史核对部分成立": 0.2275,
+    "tier_exempt:不稳定": 0.43,
+    "tier_exempt:不通过": 0.273,
+    "tier_exempt:历史核对未证伪": 0.0695,
+    "tier_exempt:历史核对部分成立": 0.2275,
+    "sigma_ratio_main_median": 0.9306,
+    "sigma_ratio_main_p05": 0.9155,
+    "sigma_ratio_main_p95": 0.9449,
+    "sigma_ratio_holdout_median": 0.9252,
+    "dd_episodes_median": 8.5,
+    "dsharpe_ann_median": 0.0151,
+    "dsharpe_ann_p90": 0.154,
+    "dsharpe_ann_p95": 0.2039,
+    "P_dsharpe_ge_0.10": 0.212,
+    "P_dsharpe_ge_0.15": 0.1045
+   },
+   "iid_H1_mean-10pp": {
+    "G1": 0.0,
+    "G2": 0.046,
+    "G3": 0.0935,
+    "G4": 0.0,
+    "G5": 0.0,
+    "G6": 0.7135,
+    "downgrade_V1": 1.0,
+    "downgrade_concentration": 0.914,
+    "fail": 1.0,
+    "holdout_veto": 1.0,
+    "joint_G1_G6": 0.0,
+    "tier:不通过": 1.0,
+    "tier_exempt:不稳定（收益择时）": 0.1475,
+    "tier_exempt:不通过": 0.8525,
+    "sigma_ratio_main_median": 1.0414,
+    "sigma_ratio_main_p05": 1.0288,
+    "sigma_ratio_main_p95": 1.0532,
+    "sigma_ratio_holdout_median": 1.0573,
+    "dd_episodes_median": 6.0,
+    "dsharpe_ann_median": 0.052,
+    "dsharpe_ann_p90": 0.1728,
+    "dsharpe_ann_p95": 0.207,
+    "P_dsharpe_ge_0.10": 0.2865,
+    "P_dsharpe_ge_0.15": 0.1475
+   },
+   "iid_H1_mean-20pp": {
+    "G1": 0.0,
+    "G2": 0.107,
+    "G3": 0.096,
+    "G4": 0.0,
+    "G5": 0.0,
+    "G6": 0.8925,
+    "downgrade_V1": 1.0,
+    "downgrade_concentration": 0.848,
+    "fail": 1.0,
+    "holdout_veto": 1.0,
+    "joint_G1_G6": 0.0,
+    "tier:不通过": 1.0,
+    "tier_exempt:不稳定（收益择时）": 0.3595,
+    "tier_exempt:不通过": 0.6405,
+    "sigma_ratio_main_median": 1.0413,
+    "sigma_ratio_main_p05": 1.0287,
+    "sigma_ratio_main_p95": 1.053,
+    "sigma_ratio_holdout_median": 1.0572,
+    "dd_episodes_median": 6.0,
+    "dsharpe_ann_median": 0.1186,
+    "dsharpe_ann_p90": 0.2401,
+    "dsharpe_ann_p95": 0.2739,
+    "P_dsharpe_ge_0.10": 0.588,
+    "P_dsharpe_ge_0.15": 0.3595
+   },
+   "garch_H0": {
+    "G1": 0.003,
+    "G2": 0.0315,
+    "G3": 0.1,
+    "G4": 0.004,
+    "G5": 0.0155,
+    "G6": 0.4395,
+    "downgrade_V1": 0.962,
+    "downgrade_concentration": 0.95,
+    "fail": 0.9545,
+    "holdout_veto": 0.972,
+    "joint_G1_G6": 0.0,
+    "tier:不稳定": 0.0455,
+    "tier:不通过": 0.9545,
+    "tier_exempt:不稳定": 0.0455,
+    "tier_exempt:不稳定（收益择时）": 0.031,
+    "tier_exempt:不通过": 0.9235,
+    "sigma_ratio_main_median": 1.0422,
+    "sigma_ratio_main_p05": 0.9957,
+    "sigma_ratio_main_p95": 1.0826,
+    "sigma_ratio_holdout_median": 1.0575,
+    "dd_episodes_median": 6.0,
+    "dsharpe_ann_median": -0.0142,
+    "dsharpe_ann_p90": 0.1044,
+    "dsharpe_ann_p95": 0.1344,
+    "P_dsharpe_ge_0.10": 0.11,
+    "P_dsharpe_ge_0.15": 0.035
+   },
+   "garch_H1_vol1.3": {
+    "G1": 0.2485,
+    "G2": 0.1745,
+    "G3": 0.857,
+    "G4": 0.1925,
+    "G5": 0.2855,
+    "G6": 0.518,
+    "downgrade_V1": 0.601,
+    "downgrade_concentration": 0.6725,
+    "fail": 0.425,
+    "holdout_veto": 0.6355,
+    "joint_G1_G6": 0.031,
+    "tier:不稳定": 0.486,
+    "tier:不通过": 0.425,
+    "tier:历史核对未证伪": 0.0095,
+    "tier:历史核对部分成立": 0.0795,
+    "tier_exempt:不稳定": 0.486,
+    "tier_exempt:不稳定（收益择时）": 0.012,
+    "tier_exempt:不通过": 0.413,
+    "tier_exempt:历史核对未证伪": 0.0095,
+    "tier_exempt:历史核对部分成立": 0.0795,
+    "sigma_ratio_main_median": 0.9729,
+    "sigma_ratio_main_p05": 0.9205,
+    "sigma_ratio_main_p95": 1.0221,
+    "sigma_ratio_holdout_median": 0.9701,
+    "dd_episodes_median": 7.0,
+    "dsharpe_ann_median": 0.0053,
+    "dsharpe_ann_p90": 0.1417,
+    "dsharpe_ann_p95": 0.173,
+    "P_dsharpe_ge_0.10": 0.1795,
+    "P_dsharpe_ge_0.15": 0.0825
+   },
+   "garch_H1_vol1.5": {
+    "G1": 0.493,
+    "G2": 0.355,
+    "G3": 0.9735,
+    "G4": 0.398,
+    "G5": 0.491,
+    "G6": 0.5475,
+    "downgrade_V1": 0.417,
+    "downgrade_concentration": 0.3895,
+    "fail": 0.283,
+    "holdout_veto": 0.485,
+    "joint_G1_G6": 0.1115,
+    "tier:不稳定": 0.4665,
+    "tier:不通过": 0.283,
+    "tier:历史核对未证伪": 0.045,
+    "tier:历史核对部分成立": 0.2055,
+    "tier_exempt:不稳定": 0.4665,
+    "tier_exempt:不稳定（收益择时）": 0.0015,
+    "tier_exempt:不通过": 0.2815,
+    "tier_exempt:历史核对未证伪": 0.045,
+    "tier_exempt:历史核对部分成立": 0.2055,
+    "sigma_ratio_main_median": 0.9315,
+    "sigma_ratio_main_p05": 0.8785,
+    "sigma_ratio_main_p95": 0.9838,
+    "sigma_ratio_holdout_median": 0.9254,
+    "dd_episodes_median": 8.0,
+    "dsharpe_ann_median": 0.0144,
+    "dsharpe_ann_p90": 0.1554,
+    "dsharpe_ann_p95": 0.1957,
+    "P_dsharpe_ge_0.10": 0.2125,
+    "P_dsharpe_ge_0.15": 0.1125
+   },
+   "garch_H1_mean-10pp": {
+    "G1": 0.0045,
+    "G2": 0.0655,
+    "G3": 0.099,
+    "G4": 0.0055,
+    "G5": 0.0155,
+    "G6": 0.7155,
+    "downgrade_V1": 0.946,
+    "downgrade_concentration": 0.9045,
+    "fail": 0.9415,
+    "holdout_veto": 0.963,
+    "joint_G1_G6": 0.0,
+    "tier:不稳定": 0.0585,
+    "tier:不通过": 0.9415,
+    "tier_exempt:不稳定": 0.0585,
+    "tier_exempt:不稳定（收益择时）": 0.1315,
+    "tier_exempt:不通过": 0.81,
+    "sigma_ratio_main_median": 1.0422,
+    "sigma_ratio_main_p05": 0.9957,
+    "sigma_ratio_main_p95": 1.0826,
+    "sigma_ratio_holdout_median": 1.0575,
+    "dd_episodes_median": 6.0,
+    "dsharpe_ann_median": 0.0533,
+    "dsharpe_ann_p90": 0.1716,
+    "dsharpe_ann_p95": 0.2008,
+    "P_dsharpe_ge_0.10": 0.2915,
+    "P_dsharpe_ge_0.15": 0.145
+   },
+   "garch_H1_mean-20pp": {
+    "G1": 0.0055,
+    "G2": 0.1275,
+    "G3": 0.1005,
+    "G4": 0.0065,
+    "G5": 0.0155,
+    "G6": 0.8925,
+    "downgrade_V1": 0.932,
+    "downgrade_concentration": 0.842,
+    "fail": 0.938,
+    "holdout_veto": 0.952,
+    "joint_G1_G6": 0.0005,
+    "tier:不稳定": 0.062,
+    "tier:不通过": 0.938,
+    "tier_exempt:不稳定": 0.062,
+    "tier_exempt:不稳定（收益择时）": 0.3445,
+    "tier_exempt:不通过": 0.5935,
+    "sigma_ratio_main_median": 1.042,
+    "sigma_ratio_main_p05": 0.9956,
+    "sigma_ratio_main_p95": 1.0826,
+    "sigma_ratio_holdout_median": 1.0574,
+    "dd_episodes_median": 6.0,
+    "dsharpe_ann_median": 0.1206,
+    "dsharpe_ann_p90": 0.2401,
+    "dsharpe_ann_p95": 0.2689,
+    "P_dsharpe_ge_0.10": 0.5825,
+    "P_dsharpe_ge_0.15": 0.368
+   }
+  }
+ },
+ "forward_threshold": {
+  "proxy_segment": {
+   "candidates_total": 16,
+   "candidates_within_history": 12,
+   "start": "2022-01-31",
+   "end": "2025-08-18",
+   "days": 869,
+   "minimal_span_trading_days": 869,
+   "extended_to_36_months": false,
+   "episodes_in_segment": 9,
+   "avg_w": 0.7296,
+   "p_reduced": 0.5409,
+   "jensen": 1.0567
+  },
+  "rule": "c = 使 P(σ比 ≤ c 且 MDD(C1) 不深于 MDD(Bavg) | GARCH H0) ≤ 0.10 的最大值，按 0.005 向下取，c ≤ 1.00",
+  "c": 1.0,
+  "pass_rates_at_c": {
+   "iid_H0": 0.0,
+   "iid_H1_vol1.3": 0.5305,
+   "iid_H1_vol1.5": 0.6475,
+   "iid_H1_mean-10pp": 0.0,
+   "iid_H1_mean-20pp": 0.0,
+   "garch_H0": 0.055,
+   "garch_H1_vol1.3": 0.466,
+   "garch_H1_vol1.5": 0.6375,
+   "garch_H1_mean-10pp": 0.067,
+   "garch_H1_mean-20pp": 0.076
+  },
+  "pass_rates_at_1.00": {
+   "iid_H0": 0.0,
+   "iid_H1_vol1.3": 0.5305,
+   "iid_H1_vol1.5": 0.6475,
+   "iid_H1_mean-10pp": 0.0,
+   "iid_H1_mean-20pp": 0.0,
+   "garch_H0": 0.055,
+   "garch_H1_vol1.3": 0.466,
+   "garch_H1_vol1.5": 0.6375,
+   "garch_H1_mean-10pp": 0.067,
+   "garch_H1_mean-20pp": 0.076
+  },
+  "sigma_ratio_median": {
+   "iid_H0": 1.0567,
+   "iid_H1_vol1.3": 0.9699,
+   "iid_H1_vol1.5": 0.9249,
+   "iid_H1_mean-10pp": 1.0566,
+   "iid_H1_mean-20pp": 1.0565,
+   "garch_H0": 1.055,
+   "garch_H1_vol1.3": 0.9683,
+   "garch_H1_vol1.5": 0.9235,
+   "garch_H1_mean-10pp": 1.055,
+   "garch_H1_mean-20pp": 1.0549
+  },
+  "mdd_not_deeper_rate": {
+   "iid_H0": 0.3135,
+   "iid_H1_vol1.3": 0.5425,
+   "iid_H1_vol1.5": 0.6475,
+   "iid_H1_mean-10pp": 0.433,
+   "iid_H1_mean-20pp": 0.571,
+   "garch_H0": 0.335,
+   "garch_H1_vol1.3": 0.549,
+   "garch_H1_vol1.5": 0.6535,
+   "garch_H1_mean-10pp": 0.444,
+   "garch_H1_mean-20pp": 0.575
+  },
+  "settings": "同 simulation_C1（漂移 8%、波动 22%、现金 1.5%、成本 0.05% 记在调仓日），各 2,000 次，种子 20261128",
+  "sensitivity_all_segments": {
+   "rule": "全部「第 i 段首个执行日至第 i+8 段恢复日、不足 36 个月向后延长、完全落在已有历史内」的区段（不要求延长后恰好 9 段）；各自按同一规则校准 c（REVIEW-2 必改 4）",
+   "n_segments": 15,
+   "summary": {
+    "within_main": {
+     "n": 7,
+     "p_reduced": [
+      0.2813,
+      0.4265
+     ],
+     "jensen": [
+      1.0337,
+      1.0482
+     ],
+     "c_values": [
+      1.0
+     ],
+     "garch_H0_at_1.00": [
+      0.0465,
+      0.0665
+     ],
+     "iid_H0_at_1.00": [
+      0.0,
+      0.0
+     ],
+     "garch_vol1.3_at_1.00": [
+      0.411,
+      0.4605
+     ],
+     "garch_vol1.5_at_1.00": [
+      0.5935,
+      0.6325
+     ]
+    },
+    "spans_holdout": {
+     "n": 8,
+     "p_reduced": [
+      0.4689,
+      0.6011
+     ],
+     "jensen": [
+      1.0518,
+      1.0595
+     ],
+     "c_values": [
+      1.0
+     ],
+     "garch_H0_at_1.00": [
+      0.027,
+      0.0695
+     ],
+     "iid_H0_at_1.00": [
+      0.0,
+      0.0
+     ],
+     "garch_vol1.3_at_1.00": [
+      0.4535,
+      0.4785
+     ],
+     "garch_vol1.5_at_1.00": [
+      0.6375,
+      0.667
+     ]
+    }
+   },
+   "reference_last_36m_of_main": {
+    "days": 737,
+    "p_reduced": 0.4871,
+    "jensen": 1.0532,
+    "c": 0.995,
+    "iid_H0_at_1.00": 0.0015,
+    "garch_H0_at_1.00": 0.1015,
+    "garch_vol1.3_at_1.00": 0.4575,
+    "garch_vol1.5_at_1.00": 0.639
+   },
+   "segments": [
+    {
+     "segment_index": 0,
+     "within_main": true,
+     "days": 1383,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.2813,
+     "jensen": 1.0337,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.059,
+     "garch_vol1.3_at_1.00": 0.452,
+     "garch_vol1.5_at_1.00": 0.6175
+    },
+    {
+     "segment_index": 1,
+     "within_main": true,
+     "days": 1212,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.3193,
+     "jensen": 1.0378,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.059,
+     "garch_vol1.3_at_1.00": 0.425,
+     "garch_vol1.5_at_1.00": 0.594
+    },
+    {
+     "segment_index": 2,
+     "within_main": true,
+     "days": 1517,
+     "episodes_in_segment": 10,
+     "p_reduced": 0.3105,
+     "jensen": 1.0368,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.0465,
+     "garch_vol1.3_at_1.00": 0.4125,
+     "garch_vol1.5_at_1.00": 0.6065
+    },
+    {
+     "segment_index": 3,
+     "within_main": true,
+     "days": 1544,
+     "episodes_in_segment": 10,
+     "p_reduced": 0.3303,
+     "jensen": 1.0389,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.0535,
+     "garch_vol1.3_at_1.00": 0.426,
+     "garch_vol1.5_at_1.00": 0.6025
+    },
+    {
+     "segment_index": 4,
+     "within_main": true,
+     "days": 1522,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.3397,
+     "jensen": 1.0399,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.058,
+     "garch_vol1.3_at_1.00": 0.411,
+     "garch_vol1.5_at_1.00": 0.5935
+    },
+    {
+     "segment_index": 5,
+     "within_main": true,
+     "days": 1266,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.4265,
+     "jensen": 1.0482,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.0665,
+     "garch_vol1.3_at_1.00": 0.4385,
+     "garch_vol1.5_at_1.00": 0.6295
+    },
+    {
+     "segment_index": 6,
+     "within_main": true,
+     "days": 1406,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.3841,
+     "jensen": 1.0443,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.063,
+     "garch_vol1.3_at_1.00": 0.4605,
+     "garch_vol1.5_at_1.00": 0.6325
+    },
+    {
+     "segment_index": 7,
+     "within_main": false,
+     "days": 1134,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.47,
+     "jensen": 1.0519,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.051,
+     "garch_vol1.3_at_1.00": 0.4565,
+     "garch_vol1.5_at_1.00": 0.661
+    },
+    {
+     "segment_index": 8,
+     "within_main": false,
+     "days": 1070,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.4925,
+     "jensen": 1.0536,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.0695,
+     "garch_vol1.3_at_1.00": 0.4585,
+     "garch_vol1.5_at_1.00": 0.6595
+    },
+    {
+     "segment_index": 9,
+     "within_main": false,
+     "days": 1111,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.4689,
+     "jensen": 1.0518,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.0565,
+     "garch_vol1.3_at_1.00": 0.4535,
+     "garch_vol1.5_at_1.00": 0.6505
+    },
+    {
+     "segment_index": 10,
+     "within_main": false,
+     "days": 940,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.5904,
+     "jensen": 1.0591,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.0665,
+     "garch_vol1.3_at_1.00": 0.4605,
+     "garch_vol1.5_at_1.00": 0.644
+    },
+    {
+     "segment_index": 11,
+     "within_main": false,
+     "days": 869,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.5409,
+     "jensen": 1.0567,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.055,
+     "garch_vol1.3_at_1.00": 0.466,
+     "garch_vol1.5_at_1.00": 0.6375
+    },
+    {
+     "segment_index": 12,
+     "within_main": false,
+     "days": 901,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.4772,
+     "jensen": 1.0524,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.0345,
+     "garch_vol1.3_at_1.00": 0.4785,
+     "garch_vol1.5_at_1.00": 0.665
+    },
+    {
+     "segment_index": 13,
+     "within_main": false,
+     "days": 877,
+     "episodes_in_segment": 9,
+     "p_reduced": 0.4994,
+     "jensen": 1.0541,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.0415,
+     "garch_vol1.3_at_1.00": 0.474,
+     "garch_vol1.5_at_1.00": 0.665
+    },
+    {
+     "segment_index": 14,
+     "within_main": false,
+     "days": 737,
+     "episodes_in_segment": 10,
+     "p_reduced": 0.6011,
+     "jensen": 1.0595,
+     "c": 1.0,
+     "iid_H0_at_1.00": 0.0,
+     "garch_H0_at_1.00": 0.027,
+     "garch_vol1.3_at_1.00": 0.4675,
+     "garch_vol1.5_at_1.00": 0.667
+    }
+   ]
+  }
+ }
+}
