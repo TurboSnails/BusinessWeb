@@ -1,0 +1,5912 @@
+{
+  "note": "只数定档变化与目标仓位换手；不含任何收益、回撤、波动、夏普或信号后绩效。K1 每周重算全部输入；K2 月度宏观输入冻结，周中只允许因价格战术条件降档，下月重置。Mprime 为同一日度引擎的月末档，M 为现行月度时间线。",
+  "generatedAt": "2026-11-28T08:17:16.635Z",
+  "inputGeneratedAt": "2026-11-28T08:04:41.484Z",
+  "equityShares": [
+    1,
+    0.85,
+    0.7,
+    0.5,
+    0.3
+  ],
+  "equityCapForCostBudget": 0.8,
+  "definitions": {
+    "week": "ISO 自然周（周一至周日）的最后一个交易日收盘",
+    "changes": "相邻决策点的最终档位不同；首个窗口决策点与窗口前最近一次决策比较",
+    "turnover": "相邻目标档位的股票占比绝对差之和，不含建仓、价格漂移及维持权重再平衡",
+    "turnover80": "turnover × 0.8 股票上限；成本预算再乘单边成本，不是收益或绩效",
+    "K2": "月末以 K1 正式档重置；月内宏观组件冻结，只用最新月内价格趋势重估，目标档只能更防守；下一自然月先回月基线再判断"
+  },
+  "dataCoverage": {
+    "spxFirst": "1959-08-03",
+    "spxLast": "2026-10-30",
+    "spxRows": 16924,
+    "weeklySamples": 3509,
+    "releases": {
+      "PAYEMS": {
+        "first": "1955-05-06",
+        "last": "2026-11-06",
+        "releases1959to1972": 168
+      },
+      "INDPRO": {
+        "first": "1927-01-26",
+        "last": "2026-11-24",
+        "releases1959to1972": 168
+      },
+      "PCEPILFE": {
+        "first": "2000-08-01",
+        "last": "2026-11-25",
+        "releases1959to1972": 0
+      },
+      "IC4WSA": {
+        "first": "2009-05-28",
+        "last": "2026-11-25",
+        "releases1959to1972": 0
+      },
+      "AWHMAN": {
+        "first": "1961-11-03",
+        "last": "2026-11-06",
+        "releases1959to1972": 134
+      }
+    },
+    "monthEndMismatchesVsM": {
+      "main": [
+        "1959-09",
+        "1960-05",
+        "1960-06",
+        "1960-07",
+        "1962-03",
+        "1962-10",
+        "1962-11",
+        "1962-12",
+        "1963-01",
+        "1963-02",
+        "1963-03",
+        "1964-03",
+        "1964-12",
+        "1965-12",
+        "1966-01",
+        "1967-02",
+        "1967-06",
+        "1967-11",
+        "1968-10",
+        "1971-09"
+      ],
+      "veto": []
+    },
+    "monthEndMismatchCauses": [
+      {
+        "month": "1959-09",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1960-05",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1960-06",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1960-07",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1962-03",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1962-10",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1962-11",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1962-12",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1963-01",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1963-02",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1963-03",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1964-03",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1964-12",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1965-12",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1966-01",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1967-02",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1967-06",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1967-11",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1968-10",
+        "cause": "宏观读数差异"
+      },
+      {
+        "month": "1971-09",
+        "cause": "宏观读数差异"
+      }
+    ],
+    "limitations": [
+      "PCEPILFE 与 IC4WSA 在 1959–1972 年没有当时版本，沿用修订值和固定发布滞后。",
+      "NFCI 与 NFCICREDIT 在 2011-05 前为事后回推值；不是完全实时证据。",
+      "AWHMAN 当时版本自 1961-11 起；此前沿用修订值。版本存在时仍按观测月次月月末可得。"
+    ]
+  },
+  "windows": {
+    "main": {
+      "start": "1959-09-01",
+      "end": "1972-12-31",
+      "years": 13.3363,
+      "strategies": {
+        "K1": {
+          "decisions": 696,
+          "changes": 74,
+          "down": 37,
+          "up": 37,
+          "missing": 0,
+          "turnover": 15.09999999999999,
+          "turnover80": 12.079999999999993,
+          "changesPerYear": 5.548747,
+          "turnoverPerYear": 1.132244,
+          "turnover80PerYear": 0.905795,
+          "costBudget80At10bpPerYear": 0.000906,
+          "costBudget80At20bpPerYear": 0.001812
+        },
+        "K2": {
+          "decisions": 696,
+          "changes": 58,
+          "down": 29,
+          "up": 29,
+          "missing": 0,
+          "turnover": 12.399999999999999,
+          "turnover80": 9.92,
+          "changesPerYear": 4.349018,
+          "turnoverPerYear": 0.92979,
+          "turnover80PerYear": 0.743832,
+          "costBudget80At10bpPerYear": 0.000744,
+          "costBudget80At20bpPerYear": 0.001488
+        },
+        "Mprime": {
+          "decisions": 160,
+          "changes": 55,
+          "down": 28,
+          "up": 27,
+          "missing": 0,
+          "turnover": 11.3,
+          "turnover80": 9.040000000000001,
+          "changesPerYear": 4.124068,
+          "turnoverPerYear": 0.847309,
+          "turnover80PerYear": 0.677847,
+          "costBudget80At10bpPerYear": 0.000678,
+          "costBudget80At20bpPerYear": 0.001356
+        },
+        "M": {
+          "decisions": 160,
+          "changes": 46,
+          "down": 24,
+          "up": 22,
+          "missing": 0,
+          "turnover": 9.100000000000001,
+          "turnover80": 7.280000000000001,
+          "changesPerYear": 3.449221,
+          "turnoverPerYear": 0.682346,
+          "turnover80PerYear": 0.545877,
+          "costBudget80At10bpPerYear": 0.000546,
+          "costBudget80At20bpPerYear": 0.001092
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 19,
+        "extraDown": 9,
+        "extraUp": 10,
+        "extraTurnover": 3.8,
+        "extraTurnover80": 3.04,
+        "extraChangesPerYear": 1.424679,
+        "extraTurnoverPerYear": 0.284935,
+        "extraTurnover80PerYear": 0.227948
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 3,
+        "extraDown": 1,
+        "extraUp": 2,
+        "extraTurnover": 1.1,
+        "extraTurnover80": 0.88,
+        "extraChangesPerYear": 0.22495,
+        "extraTurnoverPerYear": 0.082481,
+        "extraTurnover80PerYear": 0.065985
+      }
+    },
+    "veto": {
+      "start": "1973-01-01",
+      "end": "2026-10-31",
+      "years": 53.8327,
+      "strategies": {
+        "K1": {
+          "decisions": 2809,
+          "changes": 304,
+          "down": 151,
+          "up": 153,
+          "missing": 0,
+          "turnover": 55.299999999999876,
+          "turnover80": 44.2399999999999,
+          "changesPerYear": 5.647122,
+          "turnoverPerYear": 1.027256,
+          "turnover80PerYear": 0.821805,
+          "costBudget80At10bpPerYear": 0.000822,
+          "costBudget80At20bpPerYear": 0.001644
+        },
+        "K2": {
+          "decisions": 2809,
+          "changes": 220,
+          "down": 112,
+          "up": 108,
+          "missing": 0,
+          "turnover": 40.79999999999989,
+          "turnover80": 32.639999999999915,
+          "changesPerYear": 4.086733,
+          "turnoverPerYear": 0.757903,
+          "turnover80PerYear": 0.606323,
+          "costBudget80At10bpPerYear": 0.000606,
+          "costBudget80At20bpPerYear": 0.001213
+        },
+        "Mprime": {
+          "decisions": 646,
+          "changes": 213,
+          "down": 108,
+          "up": 105,
+          "missing": 0,
+          "turnover": 39.2999999999999,
+          "turnover80": 31.43999999999992,
+          "changesPerYear": 3.956701,
+          "turnoverPerYear": 0.730039,
+          "turnover80PerYear": 0.584031,
+          "costBudget80At10bpPerYear": 0.000584,
+          "costBudget80At20bpPerYear": 0.001168
+        },
+        "M": {
+          "decisions": 646,
+          "changes": 213,
+          "down": 108,
+          "up": 105,
+          "missing": 0,
+          "turnover": 39.2999999999999,
+          "turnover80": 31.43999999999992,
+          "changesPerYear": 3.956701,
+          "turnoverPerYear": 0.730039,
+          "turnover80PerYear": 0.584031,
+          "costBudget80At10bpPerYear": 0.000584,
+          "costBudget80At20bpPerYear": 0.001168
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 91,
+        "extraDown": 43,
+        "extraUp": 48,
+        "extraTurnover": 16,
+        "extraTurnover80": 12.8,
+        "extraChangesPerYear": 1.690421,
+        "extraTurnoverPerYear": 0.297217,
+        "extraTurnover80PerYear": 0.237774
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 7,
+        "extraDown": 4,
+        "extraUp": 3,
+        "extraTurnover": 1.5,
+        "extraTurnover80": 1.2,
+        "extraChangesPerYear": 0.130032,
+        "extraTurnoverPerYear": 0.027864,
+        "extraTurnover80PerYear": 0.022292
+      }
+    },
+    "full": {
+      "start": "1959-09-01",
+      "end": "2026-10-31",
+      "years": 67.1691,
+      "strategies": {
+        "K1": {
+          "decisions": 3505,
+          "changes": 378,
+          "down": 188,
+          "up": 190,
+          "missing": 0,
+          "turnover": 70.4,
+          "turnover80": 56.32000000000001,
+          "changesPerYear": 5.62759,
+          "turnoverPerYear": 1.048101,
+          "turnover80PerYear": 0.838481,
+          "costBudget80At10bpPerYear": 0.000838,
+          "costBudget80At20bpPerYear": 0.001677
+        },
+        "K2": {
+          "decisions": 3505,
+          "changes": 278,
+          "down": 141,
+          "up": 137,
+          "missing": 0,
+          "turnover": 53.19999999999989,
+          "turnover80": 42.55999999999992,
+          "changesPerYear": 4.13881,
+          "turnoverPerYear": 0.792031,
+          "turnover80PerYear": 0.633625,
+          "costBudget80At10bpPerYear": 0.000634,
+          "costBudget80At20bpPerYear": 0.001267
+        },
+        "Mprime": {
+          "decisions": 806,
+          "changes": 268,
+          "down": 136,
+          "up": 132,
+          "missing": 0,
+          "turnover": 50.599999999999866,
+          "turnover80": 40.4799999999999,
+          "changesPerYear": 3.989932,
+          "turnoverPerYear": 0.753323,
+          "turnover80PerYear": 0.602658,
+          "costBudget80At10bpPerYear": 0.000603,
+          "costBudget80At20bpPerYear": 0.001205
+        },
+        "M": {
+          "decisions": 806,
+          "changes": 259,
+          "down": 132,
+          "up": 127,
+          "missing": 0,
+          "turnover": 48.39999999999987,
+          "turnover80": 38.7199999999999,
+          "changesPerYear": 3.855941,
+          "turnoverPerYear": 0.72057,
+          "turnover80PerYear": 0.576456,
+          "costBudget80At10bpPerYear": 0.000576,
+          "costBudget80At20bpPerYear": 0.001153
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 110,
+        "extraDown": 52,
+        "extraUp": 58,
+        "extraTurnover": 19.8,
+        "extraTurnover80": 15.84,
+        "extraChangesPerYear": 1.637658,
+        "extraTurnoverPerYear": 0.294778,
+        "extraTurnover80PerYear": 0.235823
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 10,
+        "extraDown": 5,
+        "extraUp": 5,
+        "extraTurnover": 2.6,
+        "extraTurnover80": 2.08,
+        "extraChangesPerYear": 0.148878,
+        "extraTurnoverPerYear": 0.038708,
+        "extraTurnover80PerYear": 0.030967
+      }
+    }
+  },
+  "yearly": {
+    "1959": {
+      "strategies": {
+        "K1": {
+          "decisions": 18,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.75,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 8.981373,
+          "turnoverPerYear": 2.245343,
+          "turnover80PerYear": 1.796275,
+          "costBudget80At10bpPerYear": 0.001796,
+          "costBudget80At20bpPerYear": 0.003593
+        },
+        "K2": {
+          "decisions": 18,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.75,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 8.981373,
+          "turnoverPerYear": 2.245343,
+          "turnover80PerYear": 1.796275,
+          "costBudget80At10bpPerYear": 0.001796,
+          "costBudget80At20bpPerYear": 0.003593
+        },
+        "Mprime": {
+          "decisions": 4,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.75,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.987582,
+          "turnoverPerYear": 2.245343,
+          "turnover80PerYear": 1.796275,
+          "costBudget80At10bpPerYear": 0.001796,
+          "costBudget80At20bpPerYear": 0.003593
+        },
+        "M": {
+          "decisions": 4,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.75,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 8.981373,
+          "turnoverPerYear": 2.245343,
+          "turnover80PerYear": 1.796275,
+          "costBudget80At10bpPerYear": 0.001796,
+          "costBudget80At20bpPerYear": 0.003593
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 2.993791,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 2.993791,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1960": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 13,
+          "down": 7,
+          "up": 6,
+          "missing": 0,
+          "turnover": 2.7,
+          "turnover80": 2.16,
+          "changesPerYear": 12.973094,
+          "turnoverPerYear": 2.694412,
+          "turnover80PerYear": 2.15553,
+          "costBudget80At10bpPerYear": 0.002156,
+          "costBudget80At20bpPerYear": 0.004311
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 8,
+          "down": 5,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.8999999999999997,
+          "turnover80": 1.5199999999999998,
+          "changesPerYear": 7.983443,
+          "turnoverPerYear": 1.896068,
+          "turnover80PerYear": 1.516854,
+          "costBudget80At10bpPerYear": 0.001517,
+          "costBudget80At20bpPerYear": 0.003034
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 8,
+          "down": 5,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.8999999999999997,
+          "turnover80": 1.5199999999999998,
+          "changesPerYear": 7.983443,
+          "turnoverPerYear": 1.896068,
+          "turnover80PerYear": 1.516854,
+          "costBudget80At10bpPerYear": 0.001517,
+          "costBudget80At20bpPerYear": 0.003034
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 3,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 1.197516,
+          "turnover80PerYear": 0.958013,
+          "costBudget80At10bpPerYear": 0.000958,
+          "costBudget80At20bpPerYear": 0.001916
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 5,
+        "extraDown": 2,
+        "extraUp": 3,
+        "extraTurnover": 0.8,
+        "extraTurnover80": 0.64,
+        "extraChangesPerYear": 4.989651,
+        "extraTurnoverPerYear": 0.798344,
+        "extraTurnover80PerYear": 0.638676
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1961": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1962": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.8999999999999999,
+          "turnover80": 0.72,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 3,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1,
+          "turnover80": 0.8,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 1.000664,
+          "turnover80PerYear": 0.800532,
+          "costBudget80At10bpPerYear": 0.000801,
+          "costBudget80At20bpPerYear": 0.001601
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.8999999999999999,
+          "turnover80": 0.72,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9500000000000001,
+          "turnover80": 0.7600000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0.1,
+        "extraTurnover80": 0.08,
+        "extraChangesPerYear": 1.000664,
+        "extraTurnoverPerYear": 0.100066,
+        "extraTurnover80PerYear": 0.080054
+      }
+    },
+    "1963": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 2,
+          "down": 0,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.35,
+          "turnover80": 0.27999999999999997,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.350233,
+          "turnover80PerYear": 0.280186,
+          "costBudget80At10bpPerYear": 0.00028,
+          "costBudget80At20bpPerYear": 0.00056
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 1,
+          "down": 0,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.15000000000000002,
+          "turnover80": 0.12000000000000002,
+          "changesPerYear": 1.000664,
+          "turnoverPerYear": 0.1501,
+          "turnover80PerYear": 0.12008,
+          "costBudget80At10bpPerYear": 0.00012,
+          "costBudget80At20bpPerYear": 0.00024
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 4,
+        "extraDown": 2,
+        "extraUp": 2,
+        "extraTurnover": 0.6,
+        "extraTurnover80": 0.48,
+        "extraChangesPerYear": 4.002658,
+        "extraTurnoverPerYear": 0.600398,
+        "extraTurnover80PerYear": 0.480319
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 0,
+        "extraUp": 1,
+        "extraTurnover": 0.2,
+        "extraTurnover80": 0.16,
+        "extraChangesPerYear": 1.000665,
+        "extraTurnoverPerYear": 0.200133,
+        "extraTurnover80PerYear": 0.160106
+      }
+    },
+    "1964": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.748448,
+          "turnover80PerYear": 0.598758,
+          "costBudget80At10bpPerYear": 0.000599,
+          "costBudget80At20bpPerYear": 0.001198
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.748448,
+          "turnover80PerYear": 0.598758,
+          "costBudget80At10bpPerYear": 0.000599,
+          "costBudget80At20bpPerYear": 0.001198
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.748448,
+          "turnover80PerYear": 0.598758,
+          "costBudget80At10bpPerYear": 0.000599,
+          "costBudget80At20bpPerYear": 0.001198
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.30000000000000004,
+          "turnover80": 0.24000000000000005,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.299379,
+          "turnover80PerYear": 0.239503,
+          "costBudget80At10bpPerYear": 0.00024,
+          "costBudget80At20bpPerYear": 0.000479
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1965": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1966": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 7,
+          "down": 5,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.05,
+          "turnover80": 0.8400000000000001,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": -1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": -1.000665,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": -1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": -1.000665,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1967": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 9,
+          "down": 4,
+          "up": 5,
+          "missing": 0,
+          "turnover": 1.6999999999999997,
+          "turnover80": 1.3599999999999999,
+          "changesPerYear": 9.005979,
+          "turnoverPerYear": 1.701129,
+          "turnover80PerYear": 1.360904,
+          "costBudget80At10bpPerYear": 0.001361,
+          "costBudget80At20bpPerYear": 0.002722
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 8,
+          "down": 3,
+          "up": 5,
+          "missing": 0,
+          "turnover": 1.7,
+          "turnover80": 1.36,
+          "changesPerYear": 8.005315,
+          "turnoverPerYear": 1.701129,
+          "turnover80PerYear": 1.360904,
+          "costBudget80At10bpPerYear": 0.001361,
+          "costBudget80At20bpPerYear": 0.002722
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 9,
+          "down": 4,
+          "up": 5,
+          "missing": 0,
+          "turnover": 1.6999999999999997,
+          "turnover80": 1.3599999999999999,
+          "changesPerYear": 9.005979,
+          "turnoverPerYear": 1.701129,
+          "turnover80PerYear": 1.360904,
+          "costBudget80At10bpPerYear": 0.001361,
+          "costBudget80At20bpPerYear": 0.002722
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 1,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.5,
+          "turnover80": 0.4,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.500332,
+          "turnover80PerYear": 0.400266,
+          "costBudget80At10bpPerYear": 0.0004,
+          "costBudget80At20bpPerYear": 0.000801
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": -1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": -1.000664,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1968": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 4,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.3999999999999997,
+          "turnover80": 1.1199999999999999,
+          "changesPerYear": 6.985512,
+          "turnoverPerYear": 1.397102,
+          "turnover80PerYear": 1.117682,
+          "costBudget80At10bpPerYear": 0.001118,
+          "costBudget80At20bpPerYear": 0.002235
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 3,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.9999999999999998,
+          "turnover80": 0.7999999999999998,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.99793,
+          "turnover80PerYear": 0.798344,
+          "costBudget80At10bpPerYear": 0.000798,
+          "costBudget80At20bpPerYear": 0.001597
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.1999999999999997,
+          "turnover80": 0.9599999999999999,
+          "changesPerYear": 5.987582,
+          "turnoverPerYear": 1.197516,
+          "turnover80PerYear": 0.958013,
+          "costBudget80At10bpPerYear": 0.000958,
+          "costBudget80At20bpPerYear": 0.001916
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 8,
+          "down": 4,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.5999999999999996,
+          "turnover80": 1.2799999999999998,
+          "changesPerYear": 7.983443,
+          "turnoverPerYear": 1.596689,
+          "turnover80PerYear": 1.277351,
+          "costBudget80At10bpPerYear": 0.001277,
+          "costBudget80At20bpPerYear": 0.002555
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0.2,
+        "extraTurnover80": 0.16,
+        "extraChangesPerYear": 0.99793,
+        "extraTurnoverPerYear": 0.199586,
+        "extraTurnover80PerYear": 0.159669
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": 0,
+        "extraUp": -1,
+        "extraTurnover": -0.2,
+        "extraTurnover80": -0.16,
+        "extraChangesPerYear": -0.99793,
+        "extraTurnoverPerYear": -0.199586,
+        "extraTurnover80PerYear": -0.159669
+      }
+    },
+    "1969": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 4,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.3999999999999997,
+          "turnover80": 1.1199999999999999,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.40093,
+          "turnover80PerYear": 1.120744,
+          "costBudget80At10bpPerYear": 0.001121,
+          "costBudget80At20bpPerYear": 0.002241
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 3,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.9999999999999998,
+          "turnover80": 0.7999999999999998,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 1.000664,
+          "turnover80PerYear": 0.800532,
+          "costBudget80At10bpPerYear": 0.000801,
+          "costBudget80At20bpPerYear": 0.001601
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 3,
+        "extraDown": 1,
+        "extraUp": 2,
+        "extraTurnover": 0.6,
+        "extraTurnover80": 0.48,
+        "extraChangesPerYear": 3.001993,
+        "extraTurnoverPerYear": 0.600398,
+        "extraTurnover80PerYear": 0.480319
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 0,
+        "extraUp": 1,
+        "extraTurnover": 0.2,
+        "extraTurnover80": 0.16,
+        "extraChangesPerYear": 1.000664,
+        "extraTurnoverPerYear": 0.200132,
+        "extraTurnover80PerYear": 0.160107
+      }
+    },
+    "1970": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1971": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 10,
+          "down": 4,
+          "up": 6,
+          "missing": 0,
+          "turnover": 2.8,
+          "turnover80": 2.2399999999999998,
+          "changesPerYear": 10.006644,
+          "turnoverPerYear": 2.80186,
+          "turnover80PerYear": 2.241488,
+          "costBudget80At10bpPerYear": 0.002241,
+          "costBudget80At20bpPerYear": 0.004483
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 2,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.9999999999999998,
+          "turnover80": 1.5999999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 2.001329,
+          "turnover80PerYear": 1.601063,
+          "costBudget80At10bpPerYear": 0.001601,
+          "costBudget80At20bpPerYear": 0.003202
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.1999999999999997,
+          "turnover80": 0.9599999999999999,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 6,
+        "extraDown": 3,
+        "extraUp": 3,
+        "extraTurnover": 1.6,
+        "extraTurnover80": 1.28,
+        "extraChangesPerYear": 6.003986,
+        "extraTurnoverPerYear": 1.601063,
+        "extraTurnover80PerYear": 1.28085
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 2,
+        "extraDown": 1,
+        "extraUp": 1,
+        "extraTurnover": 0.8,
+        "extraTurnover80": 0.64,
+        "extraChangesPerYear": 2.001328,
+        "extraTurnoverPerYear": 0.800532,
+        "extraTurnover80PerYear": 0.640425
+      }
+    },
+    "1972": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 1,
+          "down": 0,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.15000000000000002,
+          "turnover80": 0.12000000000000002,
+          "changesPerYear": 0.99793,
+          "turnoverPerYear": 0.14969,
+          "turnover80PerYear": 0.119752,
+          "costBudget80At10bpPerYear": 0.00012,
+          "costBudget80At20bpPerYear": 0.00024
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 1,
+          "down": 0,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.15000000000000002,
+          "turnover80": 0.12000000000000002,
+          "changesPerYear": 0.99793,
+          "turnoverPerYear": 0.14969,
+          "turnover80PerYear": 0.119752,
+          "costBudget80At10bpPerYear": 0.00012,
+          "costBudget80At20bpPerYear": 0.00024
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 1,
+          "down": 0,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.15000000000000002,
+          "turnover80": 0.12000000000000002,
+          "changesPerYear": 0.99793,
+          "turnoverPerYear": 0.14969,
+          "turnover80PerYear": 0.119752,
+          "costBudget80At10bpPerYear": 0.00012,
+          "costBudget80At20bpPerYear": 0.00024
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 1,
+          "down": 0,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.15000000000000002,
+          "turnover80": 0.12000000000000002,
+          "changesPerYear": 0.99793,
+          "turnoverPerYear": 0.14969,
+          "turnover80PerYear": 0.119752,
+          "costBudget80At10bpPerYear": 0.00012,
+          "costBudget80At20bpPerYear": 0.00024
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1973": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 5,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.25,
+          "turnover80": 1,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.25083,
+          "turnover80PerYear": 1.000664,
+          "costBudget80At10bpPerYear": 0.001001,
+          "costBudget80At20bpPerYear": 0.002001
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 4,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.8500000000000001,
+          "turnover80": 0.6800000000000002,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.850565,
+          "turnover80PerYear": 0.680452,
+          "costBudget80At10bpPerYear": 0.00068,
+          "costBudget80At20bpPerYear": 0.001361
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.95,
+          "turnover80": 0.76,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.95,
+          "turnover80": 0.76,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 3,
+        "extraDown": 2,
+        "extraUp": 1,
+        "extraTurnover": 0.3,
+        "extraTurnover80": 0.24,
+        "extraChangesPerYear": 3.001993,
+        "extraTurnoverPerYear": 0.300199,
+        "extraTurnover80PerYear": 0.240159
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": -0.1,
+        "extraTurnover80": -0.08,
+        "extraChangesPerYear": 1.000664,
+        "extraTurnoverPerYear": -0.100066,
+        "extraTurnover80PerYear": -0.080053
+      }
+    },
+    "1974": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1975": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 3,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.7999999999999998,
+          "turnover80": 1.44,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.801196,
+          "turnover80PerYear": 1.440957,
+          "costBudget80At10bpPerYear": 0.001441,
+          "costBudget80At20bpPerYear": 0.002882
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 1,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.5999999999999999,
+          "turnover80": 0.4799999999999999,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 1,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.5999999999999999,
+          "turnover80": 0.4799999999999999,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 4,
+        "extraDown": 2,
+        "extraUp": 2,
+        "extraTurnover": 1.2,
+        "extraTurnover80": 0.96,
+        "extraChangesPerYear": 4.002658,
+        "extraTurnoverPerYear": 1.200797,
+        "extraTurnover80PerYear": 0.960638
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 2,
+        "extraDown": 1,
+        "extraUp": 1,
+        "extraTurnover": 0.6,
+        "extraTurnover80": 0.48,
+        "extraChangesPerYear": 2.001329,
+        "extraTurnoverPerYear": 0.600398,
+        "extraTurnover80PerYear": 0.480319
+      }
+    },
+    "1976": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 11,
+          "down": 5,
+          "up": 6,
+          "missing": 0,
+          "turnover": 2,
+          "turnover80": 1.6,
+          "changesPerYear": 10.977234,
+          "turnoverPerYear": 1.995861,
+          "turnover80PerYear": 1.596689,
+          "costBudget80At10bpPerYear": 0.001597,
+          "costBudget80At20bpPerYear": 0.003193
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 7,
+          "down": 3,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 6.985512,
+          "turnoverPerYear": 1.197516,
+          "turnover80PerYear": 0.958013,
+          "costBudget80At10bpPerYear": 0.000958,
+          "costBudget80At20bpPerYear": 0.001916
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1,
+          "turnover80": 0.8,
+          "changesPerYear": 5.987582,
+          "turnoverPerYear": 0.99793,
+          "turnover80PerYear": 0.798344,
+          "costBudget80At10bpPerYear": 0.000798,
+          "costBudget80At20bpPerYear": 0.001597
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1,
+          "turnover80": 0.8,
+          "changesPerYear": 5.987582,
+          "turnoverPerYear": 0.99793,
+          "turnover80PerYear": 0.798344,
+          "costBudget80At10bpPerYear": 0.000798,
+          "costBudget80At20bpPerYear": 0.001597
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 5,
+        "extraDown": 2,
+        "extraUp": 3,
+        "extraTurnover": 1,
+        "extraTurnover80": 0.8,
+        "extraChangesPerYear": 4.989652,
+        "extraTurnoverPerYear": 0.997931,
+        "extraTurnover80PerYear": 0.798345
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 0,
+        "extraUp": 1,
+        "extraTurnover": 0.2,
+        "extraTurnover80": 0.16,
+        "extraChangesPerYear": 0.99793,
+        "extraTurnoverPerYear": 0.199586,
+        "extraTurnover80PerYear": 0.159669
+      }
+    },
+    "1977": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 3,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.3999999999999997,
+          "turnover80": 1.1199999999999999,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.40093,
+          "turnover80PerYear": 1.120744,
+          "costBudget80At10bpPerYear": 0.001121,
+          "costBudget80At20bpPerYear": 0.002241
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9999999999999998,
+          "turnover80": 0.7999999999999998,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 1.000664,
+          "turnover80PerYear": 0.800532,
+          "costBudget80At10bpPerYear": 0.000801,
+          "costBudget80At20bpPerYear": 0.001601
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 7,
+          "down": 3,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.3999999999999997,
+          "turnover80": 1.1199999999999999,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.40093,
+          "turnover80PerYear": 1.120744,
+          "costBudget80At10bpPerYear": 0.001121,
+          "costBudget80At20bpPerYear": 0.002241
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 7,
+          "down": 3,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.3999999999999997,
+          "turnover80": 1.1199999999999999,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.40093,
+          "turnover80PerYear": 1.120744,
+          "costBudget80At10bpPerYear": 0.001121,
+          "costBudget80At20bpPerYear": 0.002241
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -2,
+        "extraDown": -1,
+        "extraUp": -1,
+        "extraTurnover": -0.4,
+        "extraTurnover80": -0.32,
+        "extraChangesPerYear": -2.001329,
+        "extraTurnoverPerYear": -0.400266,
+        "extraTurnover80PerYear": -0.320212
+      }
+    },
+    "1978": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": -1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": -1.000665,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1979": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1980": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 1,
+          "down": 0,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.2,
+          "turnover80": 0.16000000000000003,
+          "changesPerYear": 0.99793,
+          "turnoverPerYear": 0.199586,
+          "turnover80PerYear": 0.159669,
+          "costBudget80At10bpPerYear": 0.00016,
+          "costBudget80At20bpPerYear": 0.000319
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 1,
+          "down": 0,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.2,
+          "turnover80": 0.16000000000000003,
+          "changesPerYear": 0.99793,
+          "turnoverPerYear": 0.199586,
+          "turnover80PerYear": 0.159669,
+          "costBudget80At10bpPerYear": 0.00016,
+          "costBudget80At20bpPerYear": 0.000319
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.4,
+          "turnover80": 0.32000000000000006,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.399172,
+          "turnover80PerYear": 0.319338,
+          "costBudget80At10bpPerYear": 0.000319,
+          "costBudget80At20bpPerYear": 0.000639
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.4,
+          "turnover80": 0.32000000000000006,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.399172,
+          "turnover80PerYear": 0.319338,
+          "costBudget80At10bpPerYear": 0.000319,
+          "costBudget80At20bpPerYear": 0.000639
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": -1,
+        "extraUp": 0,
+        "extraTurnover": -0.2,
+        "extraTurnover80": -0.16,
+        "extraChangesPerYear": -0.997931,
+        "extraTurnoverPerYear": -0.199586,
+        "extraTurnover80PerYear": -0.159669
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": -1,
+        "extraUp": 0,
+        "extraTurnover": -0.2,
+        "extraTurnover80": -0.16,
+        "extraChangesPerYear": -0.997931,
+        "extraTurnoverPerYear": -0.199586,
+        "extraTurnover80PerYear": -0.159669
+      }
+    },
+    "1981": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 8,
+          "down": 5,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.7999999999999998,
+          "turnover80": 1.44,
+          "changesPerYear": 8.005315,
+          "turnoverPerYear": 1.801196,
+          "turnover80PerYear": 1.440957,
+          "costBudget80At10bpPerYear": 0.001441,
+          "costBudget80At20bpPerYear": 0.002882
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 1,
+          "turnover80": 0.8,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 1.000664,
+          "turnover80PerYear": 0.800532,
+          "costBudget80At10bpPerYear": 0.000801,
+          "costBudget80At20bpPerYear": 0.001601
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 5,
+        "extraDown": 3,
+        "extraUp": 2,
+        "extraTurnover": 1,
+        "extraTurnover80": 0.8,
+        "extraChangesPerYear": 5.003322,
+        "extraTurnoverPerYear": 1.000664,
+        "extraTurnover80PerYear": 0.800532
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0.2,
+        "extraTurnover80": 0.16,
+        "extraChangesPerYear": 1.000665,
+        "extraTurnoverPerYear": 0.200132,
+        "extraTurnover80PerYear": 0.160107
+      }
+    },
+    "1982": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1983": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7000000000000001,
+          "turnover80": 0.56,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.700465,
+          "turnover80PerYear": 0.560372,
+          "costBudget80At10bpPerYear": 0.00056,
+          "costBudget80At20bpPerYear": 0.001121
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7000000000000001,
+          "turnover80": 0.56,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.700465,
+          "turnover80PerYear": 0.560372,
+          "costBudget80At10bpPerYear": 0.00056,
+          "costBudget80At20bpPerYear": 0.001121
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7000000000000001,
+          "turnover80": 0.56,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.700465,
+          "turnover80PerYear": 0.560372,
+          "costBudget80At10bpPerYear": 0.00056,
+          "costBudget80At20bpPerYear": 0.001121
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7000000000000001,
+          "turnover80": 0.56,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.700465,
+          "turnover80PerYear": 0.560372,
+          "costBudget80At10bpPerYear": 0.00056,
+          "costBudget80At20bpPerYear": 0.001121
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1984": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 2,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.25,
+          "turnover80": 1,
+          "changesPerYear": 5.987582,
+          "turnoverPerYear": 1.247413,
+          "turnover80PerYear": 0.99793,
+          "costBudget80At10bpPerYear": 0.000998,
+          "costBudget80At20bpPerYear": 0.001996
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7999999999999999,
+          "turnover80": 0.64,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 0.798344,
+          "turnover80PerYear": 0.638675,
+          "costBudget80At10bpPerYear": 0.000639,
+          "costBudget80At20bpPerYear": 0.001277
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.95,
+          "turnover80": 0.76,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.948034,
+          "turnover80PerYear": 0.758427,
+          "costBudget80At10bpPerYear": 0.000758,
+          "costBudget80At20bpPerYear": 0.001517
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.95,
+          "turnover80": 0.76,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.948034,
+          "turnover80PerYear": 0.758427,
+          "costBudget80At10bpPerYear": 0.000758,
+          "costBudget80At20bpPerYear": 0.001517
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 0,
+        "extraUp": 1,
+        "extraTurnover": 0.3,
+        "extraTurnover80": 0.24,
+        "extraChangesPerYear": 0.99793,
+        "extraTurnoverPerYear": 0.299379,
+        "extraTurnover80PerYear": 0.239503
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": 0,
+        "extraUp": -1,
+        "extraTurnover": -0.15,
+        "extraTurnover80": -0.12,
+        "extraChangesPerYear": -0.997931,
+        "extraTurnoverPerYear": -0.14969,
+        "extraTurnover80PerYear": -0.119752
+      }
+    },
+    "1985": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 3,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.9499999999999998,
+          "turnover80": 0.7599999999999999,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7,
+          "turnover80": 0.5599999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.700465,
+          "turnover80PerYear": 0.560372,
+          "costBudget80At10bpPerYear": 0.00056,
+          "costBudget80At20bpPerYear": 0.001121
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 1,
+          "down": 1,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.15000000000000002,
+          "turnover80": 0.12000000000000002,
+          "changesPerYear": 1.000664,
+          "turnoverPerYear": 0.1501,
+          "turnover80PerYear": 0.12008,
+          "costBudget80At10bpPerYear": 0.00012,
+          "costBudget80At20bpPerYear": 0.00024
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 1,
+          "down": 1,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.15000000000000002,
+          "turnover80": 0.12000000000000002,
+          "changesPerYear": 1.000664,
+          "turnoverPerYear": 0.1501,
+          "turnover80PerYear": 0.12008,
+          "costBudget80At10bpPerYear": 0.00012,
+          "costBudget80At20bpPerYear": 0.00024
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 4,
+        "extraDown": 2,
+        "extraUp": 2,
+        "extraTurnover": 0.8,
+        "extraTurnover80": 0.64,
+        "extraChangesPerYear": 4.002658,
+        "extraTurnoverPerYear": 0.800531,
+        "extraTurnover80PerYear": 0.640425
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 3,
+        "extraDown": 1,
+        "extraUp": 2,
+        "extraTurnover": 0.55,
+        "extraTurnover80": 0.44,
+        "extraChangesPerYear": 3.001994,
+        "extraTurnoverPerYear": 0.550365,
+        "extraTurnover80PerYear": 0.440292
+      }
+    },
+    "1986": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": -1,
+        "extraUp": 0,
+        "extraTurnover": -0.15,
+        "extraTurnover80": -0.12,
+        "extraChangesPerYear": -1.000664,
+        "extraTurnoverPerYear": -0.1501,
+        "extraTurnover80PerYear": -0.120079
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": -1,
+        "extraUp": 0,
+        "extraTurnover": -0.15,
+        "extraTurnover80": -0.12,
+        "extraChangesPerYear": -1.000664,
+        "extraTurnoverPerYear": -0.1501,
+        "extraTurnover80PerYear": -0.120079
+      }
+    },
+    "1987": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.65,
+          "turnover80": 0.52,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.650432,
+          "turnover80PerYear": 0.520345,
+          "costBudget80At10bpPerYear": 0.00052,
+          "costBudget80At20bpPerYear": 0.001041
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0499999999999998,
+          "turnover80": 0.8399999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 3,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.8999999999999999,
+          "turnover80": 0.72,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 3,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.8999999999999999,
+          "turnover80": 0.72,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": 0,
+        "extraUp": -1,
+        "extraTurnover": -0.25,
+        "extraTurnover80": -0.2,
+        "extraChangesPerYear": -1.000664,
+        "extraTurnoverPerYear": -0.250166,
+        "extraTurnover80PerYear": -0.200133
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0.15,
+        "extraTurnover80": 0.12,
+        "extraChangesPerYear": 1.000664,
+        "extraTurnoverPerYear": 0.1501,
+        "extraTurnover80PerYear": 0.12008
+      }
+    },
+    "1988": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.8999999999999999,
+          "turnover80": 0.72,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.8999999999999999,
+          "turnover80": 0.72,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.8999999999999999,
+          "turnover80": 0.72,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.8999999999999999,
+          "turnover80": 0.72,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1989": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1990": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 4,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.5999999999999996,
+          "turnover80": 1.2799999999999998,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.601063,
+          "turnover80PerYear": 1.28085,
+          "costBudget80At10bpPerYear": 0.001281,
+          "costBudget80At20bpPerYear": 0.002562
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 4,
+        "extraDown": 2,
+        "extraUp": 2,
+        "extraTurnover": 0.8,
+        "extraTurnover80": 0.64,
+        "extraChangesPerYear": 4.002658,
+        "extraTurnoverPerYear": 0.800531,
+        "extraTurnover80PerYear": 0.640425
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 1.000665,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1991": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999999,
+          "turnover80": 0.64,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 1,
+          "down": 0,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.39999999999999997,
+          "turnover80": 0.32,
+          "changesPerYear": 1.000664,
+          "turnoverPerYear": 0.400266,
+          "turnover80PerYear": 0.320213,
+          "costBudget80At10bpPerYear": 0.00032,
+          "costBudget80At20bpPerYear": 0.00064
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 1,
+          "down": 0,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.39999999999999997,
+          "turnover80": 0.32,
+          "changesPerYear": 1.000664,
+          "turnoverPerYear": 0.400266,
+          "turnover80PerYear": 0.320213,
+          "costBudget80At10bpPerYear": 0.00032,
+          "costBudget80At20bpPerYear": 0.00064
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 3,
+        "extraDown": 1,
+        "extraUp": 2,
+        "extraTurnover": 0.8,
+        "extraTurnover80": 0.64,
+        "extraChangesPerYear": 3.001994,
+        "extraTurnoverPerYear": 0.800531,
+        "extraTurnover80PerYear": 0.640425
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0.4,
+        "extraTurnover80": 0.32,
+        "extraChangesPerYear": 1.000665,
+        "extraTurnoverPerYear": 0.400266,
+        "extraTurnover80PerYear": 0.320212
+      }
+    },
+    "1992": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7999999999999999,
+          "turnover80": 0.64,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 0.798344,
+          "turnover80PerYear": 0.638675,
+          "costBudget80At10bpPerYear": 0.000639,
+          "costBudget80At20bpPerYear": 0.001277
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.1999999999999997,
+          "turnover80": 0.9599999999999999,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 1.197516,
+          "turnover80PerYear": 0.958013,
+          "costBudget80At10bpPerYear": 0.000958,
+          "costBudget80At20bpPerYear": 0.001916
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999999,
+          "turnover80": 0.64,
+          "changesPerYear": 2.993791,
+          "turnoverPerYear": 0.798344,
+          "turnover80PerYear": 0.638675,
+          "costBudget80At10bpPerYear": 0.000639,
+          "costBudget80At20bpPerYear": 0.001277
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999999,
+          "turnover80": 0.64,
+          "changesPerYear": 2.993791,
+          "turnoverPerYear": 0.798344,
+          "turnover80PerYear": 0.638675,
+          "costBudget80At10bpPerYear": 0.000639,
+          "costBudget80At20bpPerYear": 0.001277
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 0,
+        "extraUp": 1,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0.99793,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 0,
+        "extraUp": 1,
+        "extraTurnover": 0.4,
+        "extraTurnover80": 0.32,
+        "extraChangesPerYear": 0.99793,
+        "extraTurnoverPerYear": 0.399172,
+        "extraTurnover80PerYear": 0.319338
+      }
+    },
+    "1993": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1994": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 2,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.30000000000000004,
+          "turnover80": 0.24000000000000005,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.300199,
+          "turnover80PerYear": 0.240159,
+          "costBudget80At10bpPerYear": 0.00024,
+          "costBudget80At20bpPerYear": 0.00048
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 2,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.30000000000000004,
+          "turnover80": 0.24000000000000005,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.300199,
+          "turnover80PerYear": 0.240159,
+          "costBudget80At10bpPerYear": 0.00024,
+          "costBudget80At20bpPerYear": 0.00048
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 4,
+        "extraDown": 2,
+        "extraUp": 2,
+        "extraTurnover": 0.6,
+        "extraTurnover80": 0.48,
+        "extraChangesPerYear": 4.002657,
+        "extraTurnoverPerYear": 0.600399,
+        "extraTurnover80PerYear": 0.480319
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 2,
+        "extraDown": 1,
+        "extraUp": 1,
+        "extraTurnover": 0.3,
+        "extraTurnover80": 0.24,
+        "extraChangesPerYear": 2.001329,
+        "extraTurnoverPerYear": 0.3002,
+        "extraTurnover80PerYear": 0.24016
+      }
+    },
+    "1995": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 9,
+          "down": 4,
+          "up": 5,
+          "missing": 0,
+          "turnover": 1.35,
+          "turnover80": 1.08,
+          "changesPerYear": 9.005979,
+          "turnoverPerYear": 1.350897,
+          "turnover80PerYear": 1.080718,
+          "costBudget80At10bpPerYear": 0.001081,
+          "costBudget80At20bpPerYear": 0.002161
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 4,
+        "extraDown": 2,
+        "extraUp": 2,
+        "extraTurnover": 0.6,
+        "extraTurnover80": 0.48,
+        "extraChangesPerYear": 4.002657,
+        "extraTurnoverPerYear": 0.600399,
+        "extraTurnover80PerYear": 0.480319
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1996": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.30000000000000004,
+          "turnover80": 0.24000000000000005,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.299379,
+          "turnover80PerYear": 0.239503,
+          "costBudget80At10bpPerYear": 0.00024,
+          "costBudget80At20bpPerYear": 0.000479
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.30000000000000004,
+          "turnover80": 0.24000000000000005,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.299379,
+          "turnover80PerYear": 0.239503,
+          "costBudget80At10bpPerYear": 0.00024,
+          "costBudget80At20bpPerYear": 0.000479
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.30000000000000004,
+          "turnover80": 0.24000000000000005,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.299379,
+          "turnover80PerYear": 0.239503,
+          "costBudget80At10bpPerYear": 0.00024,
+          "costBudget80At20bpPerYear": 0.000479
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.30000000000000004,
+          "turnover80": 0.24000000000000005,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.299379,
+          "turnover80PerYear": 0.239503,
+          "costBudget80At10bpPerYear": 0.00024,
+          "costBudget80At20bpPerYear": 0.000479
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1997": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 0.900598,
+          "turnover80PerYear": 0.720478,
+          "costBudget80At10bpPerYear": 0.00072,
+          "costBudget80At20bpPerYear": 0.001441
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1998": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0499999999999998,
+          "turnover80": 0.8399999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0499999999999998,
+          "turnover80": 0.8399999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0499999999999998,
+          "turnover80": 0.8399999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0499999999999998,
+          "turnover80": 0.8399999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "1999": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 9,
+          "down": 3,
+          "up": 6,
+          "missing": 0,
+          "turnover": 1.5499999999999998,
+          "turnover80": 1.24,
+          "changesPerYear": 9.005979,
+          "turnoverPerYear": 1.55103,
+          "turnover80PerYear": 1.240824,
+          "costBudget80At10bpPerYear": 0.001241,
+          "costBudget80At20bpPerYear": 0.002482
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 1,
+          "up": 4,
+          "missing": 0,
+          "turnover": 0.9500000000000001,
+          "turnover80": 0.7600000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 2,
+          "up": 4,
+          "missing": 0,
+          "turnover": 0.9500000000000001,
+          "turnover80": 0.7600000000000001,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 2,
+          "up": 4,
+          "missing": 0,
+          "turnover": 0.9500000000000001,
+          "turnover80": 0.7600000000000001,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 3,
+        "extraDown": 1,
+        "extraUp": 2,
+        "extraTurnover": 0.6,
+        "extraTurnover80": 0.48,
+        "extraChangesPerYear": 3.001993,
+        "extraTurnoverPerYear": 0.600399,
+        "extraTurnover80PerYear": 0.480319
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": -1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": -1.000664,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2000": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 2,
+          "down": 2,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.35,
+          "turnover80": 0.27999999999999997,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.349276,
+          "turnover80PerYear": 0.27942,
+          "costBudget80At10bpPerYear": 0.000279,
+          "costBudget80At20bpPerYear": 0.000559
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 2,
+          "down": 2,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.35,
+          "turnover80": 0.27999999999999997,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.349276,
+          "turnover80PerYear": 0.27942,
+          "costBudget80At10bpPerYear": 0.000279,
+          "costBudget80At20bpPerYear": 0.000559
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 2,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.35,
+          "turnover80": 0.27999999999999997,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.349276,
+          "turnover80PerYear": 0.27942,
+          "costBudget80At10bpPerYear": 0.000279,
+          "costBudget80At20bpPerYear": 0.000559
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 2,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.35,
+          "turnover80": 0.27999999999999997,
+          "changesPerYear": 1.995861,
+          "turnoverPerYear": 0.349276,
+          "turnover80PerYear": 0.27942,
+          "costBudget80At10bpPerYear": 0.000279,
+          "costBudget80At20bpPerYear": 0.000559
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2001": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 1,
+          "down": 1,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.2,
+          "turnover80": 0.16000000000000003,
+          "changesPerYear": 1.000664,
+          "turnoverPerYear": 0.200133,
+          "turnover80PerYear": 0.160106,
+          "costBudget80At10bpPerYear": 0.00016,
+          "costBudget80At20bpPerYear": 0.00032
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 1,
+          "down": 1,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.2,
+          "turnover80": 0.16000000000000003,
+          "changesPerYear": 1.000664,
+          "turnoverPerYear": 0.200133,
+          "turnover80PerYear": 0.160106,
+          "costBudget80At10bpPerYear": 0.00016,
+          "costBudget80At20bpPerYear": 0.00032
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 1,
+          "down": 1,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.2,
+          "turnover80": 0.16000000000000003,
+          "changesPerYear": 1.000664,
+          "turnoverPerYear": 0.200133,
+          "turnover80PerYear": 0.160106,
+          "costBudget80At10bpPerYear": 0.00016,
+          "costBudget80At20bpPerYear": 0.00032
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 1,
+          "down": 1,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0.2,
+          "turnover80": 0.16000000000000003,
+          "changesPerYear": 1.000664,
+          "turnoverPerYear": 0.200133,
+          "turnover80PerYear": 0.160106,
+          "costBudget80At10bpPerYear": 0.00016,
+          "costBudget80At20bpPerYear": 0.00032
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2002": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.4,
+          "turnover80": 0.32000000000000006,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.400266,
+          "turnover80PerYear": 0.320213,
+          "costBudget80At10bpPerYear": 0.00032,
+          "costBudget80At20bpPerYear": 0.00064
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.4,
+          "turnover80": 0.32000000000000006,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.400266,
+          "turnover80PerYear": 0.320213,
+          "costBudget80At10bpPerYear": 0.00032,
+          "costBudget80At20bpPerYear": 0.00064
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.4,
+          "turnover80": 0.32000000000000006,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.400266,
+          "turnover80PerYear": 0.320213,
+          "costBudget80At10bpPerYear": 0.00032,
+          "costBudget80At20bpPerYear": 0.00064
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 1,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.4,
+          "turnover80": 0.32000000000000006,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.400266,
+          "turnover80PerYear": 0.320213,
+          "costBudget80At10bpPerYear": 0.00032,
+          "costBudget80At20bpPerYear": 0.00064
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2003": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 2,
+          "up": 5,
+          "missing": 0,
+          "turnover": 1.25,
+          "turnover80": 1,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.25083,
+          "turnover80PerYear": 1.000664,
+          "costBudget80At10bpPerYear": 0.001001,
+          "costBudget80At20bpPerYear": 0.002001
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 2,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.25,
+          "turnover80": 1,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.25083,
+          "turnover80PerYear": 1.000664,
+          "costBudget80At10bpPerYear": 0.001001,
+          "costBudget80At20bpPerYear": 0.002001
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 2,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.25,
+          "turnover80": 1,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.25083,
+          "turnover80PerYear": 1.000664,
+          "costBudget80At10bpPerYear": 0.001001,
+          "costBudget80At20bpPerYear": 0.002001
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 2,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.25,
+          "turnover80": 1,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.25083,
+          "turnover80PerYear": 1.000664,
+          "costBudget80At10bpPerYear": 0.001001,
+          "costBudget80At20bpPerYear": 0.002001
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 0,
+        "extraUp": 1,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 1.000665,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2004": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 12,
+          "down": 6,
+          "up": 6,
+          "missing": 0,
+          "turnover": 1.95,
+          "turnover80": 1.56,
+          "changesPerYear": 11.975164,
+          "turnoverPerYear": 1.945964,
+          "turnover80PerYear": 1.556771,
+          "costBudget80At10bpPerYear": 0.001557,
+          "costBudget80At20bpPerYear": 0.003114
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 10,
+          "down": 5,
+          "up": 5,
+          "missing": 0,
+          "turnover": 1.6500000000000001,
+          "turnover80": 1.3200000000000003,
+          "changesPerYear": 9.979303,
+          "turnoverPerYear": 1.646585,
+          "turnover80PerYear": 1.317268,
+          "costBudget80At10bpPerYear": 0.001317,
+          "costBudget80At20bpPerYear": 0.002635
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 10,
+          "down": 5,
+          "up": 5,
+          "missing": 0,
+          "turnover": 1.6500000000000001,
+          "turnover80": 1.3200000000000003,
+          "changesPerYear": 9.979303,
+          "turnoverPerYear": 1.646585,
+          "turnover80PerYear": 1.317268,
+          "costBudget80At10bpPerYear": 0.001317,
+          "costBudget80At20bpPerYear": 0.002635
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 10,
+          "down": 5,
+          "up": 5,
+          "missing": 0,
+          "turnover": 1.6500000000000001,
+          "turnover80": 1.3200000000000003,
+          "changesPerYear": 9.979303,
+          "turnoverPerYear": 1.646585,
+          "turnover80PerYear": 1.317268,
+          "costBudget80At10bpPerYear": 0.001317,
+          "costBudget80At20bpPerYear": 0.002635
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 2,
+        "extraDown": 1,
+        "extraUp": 1,
+        "extraTurnover": 0.3,
+        "extraTurnover80": 0.24,
+        "extraChangesPerYear": 1.995861,
+        "extraTurnoverPerYear": 0.299379,
+        "extraTurnover80PerYear": 0.239503
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2005": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 11,
+          "down": 6,
+          "up": 5,
+          "missing": 0,
+          "turnover": 1.75,
+          "turnover80": 1.4000000000000001,
+          "changesPerYear": 11.007308,
+          "turnoverPerYear": 1.751163,
+          "turnover80PerYear": 1.40093,
+          "costBudget80At10bpPerYear": 0.001401,
+          "costBudget80At20bpPerYear": 0.002802
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 4,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.15,
+          "turnover80": 0.9199999999999999,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.150764,
+          "turnover80PerYear": 0.920611,
+          "costBudget80At10bpPerYear": 0.000921,
+          "costBudget80At20bpPerYear": 0.001841
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 7,
+          "down": 4,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.15,
+          "turnover80": 0.9199999999999999,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.150764,
+          "turnover80PerYear": 0.920611,
+          "costBudget80At10bpPerYear": 0.000921,
+          "costBudget80At20bpPerYear": 0.001841
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 7,
+          "down": 4,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.15,
+          "turnover80": 0.9199999999999999,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.150764,
+          "turnover80PerYear": 0.920611,
+          "costBudget80At10bpPerYear": 0.000921,
+          "costBudget80At20bpPerYear": 0.001841
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 4,
+        "extraDown": 2,
+        "extraUp": 2,
+        "extraTurnover": 0.6,
+        "extraTurnover80": 0.48,
+        "extraChangesPerYear": 4.002657,
+        "extraTurnoverPerYear": 0.600399,
+        "extraTurnover80PerYear": 0.480319
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2006": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 8,
+          "down": 4,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.4,
+          "turnover80": 1.1199999999999999,
+          "changesPerYear": 8.005315,
+          "turnoverPerYear": 1.40093,
+          "turnover80PerYear": 1.120744,
+          "costBudget80At10bpPerYear": 0.001121,
+          "costBudget80At20bpPerYear": 0.002241
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7,
+          "turnover80": 0.5599999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.700465,
+          "turnover80PerYear": 0.560372,
+          "costBudget80At10bpPerYear": 0.00056,
+          "costBudget80At20bpPerYear": 0.001121
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7,
+          "turnover80": 0.5599999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.700465,
+          "turnover80PerYear": 0.560372,
+          "costBudget80At10bpPerYear": 0.00056,
+          "costBudget80At20bpPerYear": 0.001121
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7,
+          "turnover80": 0.5599999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.700465,
+          "turnover80PerYear": 0.560372,
+          "costBudget80At10bpPerYear": 0.00056,
+          "costBudget80At20bpPerYear": 0.001121
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 4,
+        "extraDown": 2,
+        "extraUp": 2,
+        "extraTurnover": 0.7,
+        "extraTurnover80": 0.56,
+        "extraChangesPerYear": 4.002657,
+        "extraTurnoverPerYear": 0.700465,
+        "extraTurnover80PerYear": 0.560372
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2007": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 9,
+          "down": 6,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.6499999999999997,
+          "turnover80": 1.3199999999999998,
+          "changesPerYear": 9.005979,
+          "turnoverPerYear": 1.651096,
+          "turnover80PerYear": 1.320877,
+          "costBudget80At10bpPerYear": 0.001321,
+          "costBudget80At20bpPerYear": 0.002642
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 4,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.8500000000000001,
+          "turnover80": 0.6800000000000002,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.850565,
+          "turnover80PerYear": 0.680452,
+          "costBudget80At10bpPerYear": 0.00068,
+          "costBudget80At20bpPerYear": 0.001361
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.8500000000000001,
+          "turnover80": 0.6800000000000002,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.850565,
+          "turnover80PerYear": 0.680452,
+          "costBudget80At10bpPerYear": 0.00068,
+          "costBudget80At20bpPerYear": 0.001361
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.8500000000000001,
+          "turnover80": 0.6800000000000002,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.850565,
+          "turnover80PerYear": 0.680452,
+          "costBudget80At10bpPerYear": 0.00068,
+          "costBudget80At20bpPerYear": 0.001361
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 5,
+        "extraDown": 3,
+        "extraUp": 2,
+        "extraTurnover": 0.8,
+        "extraTurnover80": 0.64,
+        "extraChangesPerYear": 5.003321,
+        "extraTurnoverPerYear": 0.800531,
+        "extraTurnover80PerYear": 0.640425
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 1.000664,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2008": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 0,
+          "down": 0,
+          "up": 0,
+          "missing": 0,
+          "turnover": 0,
+          "turnover80": 0,
+          "changesPerYear": 0,
+          "turnoverPerYear": 0,
+          "turnover80PerYear": 0,
+          "costBudget80At10bpPerYear": 0,
+          "costBudget80At20bpPerYear": 0
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2009": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 2,
+          "down": 0,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.39999999999999997,
+          "turnover80": 0.32,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.400266,
+          "turnover80PerYear": 0.320213,
+          "costBudget80At10bpPerYear": 0.00032,
+          "costBudget80At20bpPerYear": 0.00064
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 2,
+          "down": 0,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.39999999999999997,
+          "turnover80": 0.32,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.400266,
+          "turnover80PerYear": 0.320213,
+          "costBudget80At10bpPerYear": 0.00032,
+          "costBudget80At20bpPerYear": 0.00064
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 0,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.39999999999999997,
+          "turnover80": 0.32,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.400266,
+          "turnover80PerYear": 0.320213,
+          "costBudget80At10bpPerYear": 0.00032,
+          "costBudget80At20bpPerYear": 0.00064
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 2,
+          "down": 0,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.39999999999999997,
+          "turnover80": 0.32,
+          "changesPerYear": 2.001329,
+          "turnoverPerYear": 0.400266,
+          "turnover80PerYear": 0.320213,
+          "costBudget80At10bpPerYear": 0.00032,
+          "costBudget80At20bpPerYear": 0.00064
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2010": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 3,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.4999999999999996,
+          "turnover80": 1.1999999999999997,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.500997,
+          "turnover80PerYear": 1.200797,
+          "costBudget80At10bpPerYear": 0.001201,
+          "costBudget80At20bpPerYear": 0.002402
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.1,
+          "turnover80": 0.8800000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 1.100731,
+          "turnover80PerYear": 0.880585,
+          "costBudget80At10bpPerYear": 0.000881,
+          "costBudget80At20bpPerYear": 0.001761
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.1,
+          "turnover80": 0.8800000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 1.100731,
+          "turnover80PerYear": 0.880585,
+          "costBudget80At10bpPerYear": 0.000881,
+          "costBudget80At20bpPerYear": 0.001761
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.1,
+          "turnover80": 0.8800000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 1.100731,
+          "turnover80PerYear": 0.880585,
+          "costBudget80At10bpPerYear": 0.000881,
+          "costBudget80At20bpPerYear": 0.001761
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 2,
+        "extraDown": 1,
+        "extraUp": 1,
+        "extraTurnover": 0.4,
+        "extraTurnover80": 0.32,
+        "extraChangesPerYear": 2.001329,
+        "extraTurnoverPerYear": 0.400266,
+        "extraTurnover80PerYear": 0.320212
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2011": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0999999999999999,
+          "turnover80": 0.8799999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.100731,
+          "turnover80PerYear": 0.880585,
+          "costBudget80At10bpPerYear": 0.000881,
+          "costBudget80At20bpPerYear": 0.001761
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0999999999999999,
+          "turnover80": 0.8799999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.100731,
+          "turnover80PerYear": 0.880585,
+          "costBudget80At10bpPerYear": 0.000881,
+          "costBudget80At20bpPerYear": 0.001761
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0999999999999999,
+          "turnover80": 0.8799999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.100731,
+          "turnover80PerYear": 0.880585,
+          "costBudget80At10bpPerYear": 0.000881,
+          "costBudget80At20bpPerYear": 0.001761
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0999999999999999,
+          "turnover80": 0.8799999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.100731,
+          "turnover80PerYear": 0.880585,
+          "costBudget80At10bpPerYear": 0.000881,
+          "costBudget80At20bpPerYear": 0.001761
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2012": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 11,
+          "down": 4,
+          "up": 7,
+          "missing": 0,
+          "turnover": 1.7999999999999998,
+          "turnover80": 1.44,
+          "changesPerYear": 10.977234,
+          "turnoverPerYear": 1.796275,
+          "turnover80PerYear": 1.43702,
+          "costBudget80At10bpPerYear": 0.001437,
+          "costBudget80At20bpPerYear": 0.002874
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 2,
+          "up": 4,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 5.987582,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 1,
+          "up": 4,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 1,
+          "up": 4,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 6,
+        "extraDown": 3,
+        "extraUp": 3,
+        "extraTurnover": 0.9,
+        "extraTurnover80": 0.72,
+        "extraChangesPerYear": 5.987582,
+        "extraTurnoverPerYear": 0.898138,
+        "extraTurnover80PerYear": 0.71851
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0.99793,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2013": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 4,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.0500000000000003,
+          "turnover80": 0.8400000000000003,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 3,
+        "extraDown": 2,
+        "extraUp": 1,
+        "extraTurnover": 0.45,
+        "extraTurnover80": 0.36,
+        "extraChangesPerYear": 3.001993,
+        "extraTurnoverPerYear": 0.450299,
+        "extraTurnover80PerYear": 0.360239
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2014": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 3,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 3,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 3,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": -1,
+        "extraUp": 1,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2015": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 7,
+          "down": 5,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.2,
+          "turnover80": 0.96,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.200797,
+          "turnover80PerYear": 0.960638,
+          "costBudget80At10bpPerYear": 0.000961,
+          "costBudget80At20bpPerYear": 0.001921
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0499999999999998,
+          "turnover80": 0.8399999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0499999999999998,
+          "turnover80": 0.8399999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 6,
+          "down": 4,
+          "up": 2,
+          "missing": 0,
+          "turnover": 1.0499999999999998,
+          "turnover80": 0.8399999999999999,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0.15,
+        "extraTurnover80": 0.12,
+        "extraChangesPerYear": 1.000665,
+        "extraTurnoverPerYear": 0.150099,
+        "extraTurnover80PerYear": 0.12008
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2016": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9,
+          "turnover80": 0.7200000000000001,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9,
+          "turnover80": 0.7200000000000001,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9,
+          "turnover80": 0.7200000000000001,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9,
+          "turnover80": 0.7200000000000001,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 0.898137,
+          "turnover80PerYear": 0.71851,
+          "costBudget80At10bpPerYear": 0.000719,
+          "costBudget80At20bpPerYear": 0.001437
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2017": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 4,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.0500000000000003,
+          "turnover80": 0.8400000000000003,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.45000000000000007,
+          "turnover80": 0.3600000000000001,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.450299,
+          "turnover80PerYear": 0.360239,
+          "costBudget80At10bpPerYear": 0.00036,
+          "costBudget80At20bpPerYear": 0.00072
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.45000000000000007,
+          "turnover80": 0.3600000000000001,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.450299,
+          "turnover80PerYear": 0.360239,
+          "costBudget80At10bpPerYear": 0.00036,
+          "costBudget80At20bpPerYear": 0.00072
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.45000000000000007,
+          "turnover80": 0.3600000000000001,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.450299,
+          "turnover80PerYear": 0.360239,
+          "costBudget80At10bpPerYear": 0.00036,
+          "costBudget80At20bpPerYear": 0.00072
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 4,
+        "extraDown": 2,
+        "extraUp": 2,
+        "extraTurnover": 0.6,
+        "extraTurnover80": 0.48,
+        "extraChangesPerYear": 4.002658,
+        "extraTurnoverPerYear": 0.600399,
+        "extraTurnover80PerYear": 0.480319
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2018": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 12,
+          "down": 6,
+          "up": 6,
+          "missing": 0,
+          "turnover": 1.9500000000000002,
+          "turnover80": 1.5600000000000003,
+          "changesPerYear": 12.007973,
+          "turnoverPerYear": 1.951296,
+          "turnover80PerYear": 1.561036,
+          "costBudget80At10bpPerYear": 0.001561,
+          "costBudget80At20bpPerYear": 0.003122
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.0500000000000003,
+          "turnover80": 0.8400000000000003,
+          "changesPerYear": 6.003986,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 7,
+          "down": 4,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.0500000000000003,
+          "turnover80": 0.8400000000000003,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 7,
+          "down": 4,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.0500000000000003,
+          "turnover80": 0.8400000000000003,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.050698,
+          "turnover80PerYear": 0.840558,
+          "costBudget80At10bpPerYear": 0.000841,
+          "costBudget80At20bpPerYear": 0.001681
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 5,
+        "extraDown": 2,
+        "extraUp": 3,
+        "extraTurnover": 0.9,
+        "extraTurnover80": 0.72,
+        "extraChangesPerYear": 5.003322,
+        "extraTurnoverPerYear": 0.900598,
+        "extraTurnover80PerYear": 0.720478
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -1,
+        "extraDown": -1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": -1.000665,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2019": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.7500000000000001,
+          "turnover80": 0.6000000000000001,
+          "changesPerYear": 5.003322,
+          "turnoverPerYear": 0.750498,
+          "turnover80PerYear": 0.600399,
+          "costBudget80At10bpPerYear": 0.0006,
+          "costBudget80At20bpPerYear": 0.001201
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2020": {
+      "strategies": {
+        "K1": {
+          "decisions": 53,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.25,
+          "turnover80": 1,
+          "changesPerYear": 5.987582,
+          "turnoverPerYear": 1.247413,
+          "turnover80PerYear": 0.99793,
+          "costBudget80At10bpPerYear": 0.000998,
+          "costBudget80At20bpPerYear": 0.001996
+        },
+        "K2": {
+          "decisions": 53,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.25,
+          "turnover80": 1,
+          "changesPerYear": 5.987582,
+          "turnoverPerYear": 1.247413,
+          "turnover80PerYear": 0.99793,
+          "costBudget80At10bpPerYear": 0.000998,
+          "costBudget80At20bpPerYear": 0.001996
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.25,
+          "turnover80": 1,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 1.247413,
+          "turnover80PerYear": 0.99793,
+          "costBudget80At10bpPerYear": 0.000998,
+          "costBudget80At20bpPerYear": 0.001996
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 5,
+          "down": 2,
+          "up": 3,
+          "missing": 0,
+          "turnover": 1.25,
+          "turnover80": 1,
+          "changesPerYear": 4.989652,
+          "turnoverPerYear": 1.247413,
+          "turnover80PerYear": 0.99793,
+          "costBudget80At10bpPerYear": 0.000998,
+          "costBudget80At20bpPerYear": 0.001996
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0.99793,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 1,
+        "extraDown": 1,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0.99793,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2021": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.6000000000000001,
+          "turnover80": 0.4800000000000001,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.600399,
+          "turnover80PerYear": 0.480319,
+          "costBudget80At10bpPerYear": 0.00048,
+          "costBudget80At20bpPerYear": 0.000961
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2022": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 12,
+          "down": 7,
+          "up": 5,
+          "missing": 0,
+          "turnover": 2.3,
+          "turnover80": 1.8399999999999999,
+          "changesPerYear": 12.007973,
+          "turnoverPerYear": 2.301528,
+          "turnover80PerYear": 1.841222,
+          "costBudget80At10bpPerYear": 0.001841,
+          "costBudget80At20bpPerYear": 0.003682
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 3,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.7999999999999998,
+          "turnover80": 0.6399999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.800532,
+          "turnover80PerYear": 0.640425,
+          "costBudget80At10bpPerYear": 0.00064,
+          "costBudget80At20bpPerYear": 0.001281
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 8,
+        "extraDown": 4,
+        "extraUp": 4,
+        "extraTurnover": 1.5,
+        "extraTurnover80": 1.2,
+        "extraChangesPerYear": 8.005315,
+        "extraTurnoverPerYear": 1.500996,
+        "extraTurnover80PerYear": 1.200797
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2023": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9499999999999998,
+          "turnover80": 0.7599999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9499999999999998,
+          "turnover80": 0.7599999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9499999999999998,
+          "turnover80": 0.7599999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 1,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9499999999999998,
+          "turnover80": 0.7599999999999999,
+          "changesPerYear": 4.002658,
+          "turnoverPerYear": 0.950631,
+          "turnover80PerYear": 0.760505,
+          "costBudget80At10bpPerYear": 0.000761,
+          "costBudget80At20bpPerYear": 0.001521
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2024": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7,
+          "turnover80": 0.5599999999999999,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 0.698551,
+          "turnover80PerYear": 0.558841,
+          "costBudget80At10bpPerYear": 0.000559,
+          "costBudget80At20bpPerYear": 0.001118
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7,
+          "turnover80": 0.5599999999999999,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 0.698551,
+          "turnover80PerYear": 0.558841,
+          "costBudget80At10bpPerYear": 0.000559,
+          "costBudget80At20bpPerYear": 0.001118
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7,
+          "turnover80": 0.5599999999999999,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 0.698551,
+          "turnover80PerYear": 0.558841,
+          "costBudget80At10bpPerYear": 0.000559,
+          "costBudget80At20bpPerYear": 0.001118
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 4,
+          "down": 2,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.7,
+          "turnover80": 0.5599999999999999,
+          "changesPerYear": 3.991721,
+          "turnoverPerYear": 0.698551,
+          "turnover80PerYear": 0.558841,
+          "costBudget80At10bpPerYear": 0.000559,
+          "costBudget80At20bpPerYear": 0.001118
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2025": {
+      "strategies": {
+        "K1": {
+          "decisions": 52,
+          "changes": 7,
+          "down": 3,
+          "up": 4,
+          "missing": 0,
+          "turnover": 1.2999999999999998,
+          "turnover80": 1.0399999999999998,
+          "changesPerYear": 7.004651,
+          "turnoverPerYear": 1.300864,
+          "turnover80PerYear": 1.040691,
+          "costBudget80At10bpPerYear": 0.001041,
+          "costBudget80At20bpPerYear": 0.002081
+        },
+        "K2": {
+          "decisions": 52,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.45000000000000007,
+          "turnover80": 0.3600000000000001,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.450299,
+          "turnover80PerYear": 0.360239,
+          "costBudget80At10bpPerYear": 0.00036,
+          "costBudget80At20bpPerYear": 0.00072
+        },
+        "Mprime": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.45000000000000007,
+          "turnover80": 0.3600000000000001,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.450299,
+          "turnover80PerYear": 0.360239,
+          "costBudget80At10bpPerYear": 0.00036,
+          "costBudget80At20bpPerYear": 0.00072
+        },
+        "M": {
+          "decisions": 12,
+          "changes": 3,
+          "down": 2,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.45000000000000007,
+          "turnover80": 0.3600000000000001,
+          "changesPerYear": 3.001993,
+          "turnoverPerYear": 0.450299,
+          "turnover80PerYear": 0.360239,
+          "costBudget80At10bpPerYear": 0.00036,
+          "costBudget80At20bpPerYear": 0.00072
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 4,
+        "extraDown": 1,
+        "extraUp": 3,
+        "extraTurnover": 0.85,
+        "extraTurnover80": 0.68,
+        "extraChangesPerYear": 4.002658,
+        "extraTurnoverPerYear": 0.850565,
+        "extraTurnover80PerYear": 0.680452
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": 0,
+        "extraDown": 0,
+        "extraUp": 0,
+        "extraTurnover": 0,
+        "extraTurnover80": 0,
+        "extraChangesPerYear": 0,
+        "extraTurnoverPerYear": 0,
+        "extraTurnover80PerYear": 0
+      }
+    },
+    "2026": {
+      "strategies": {
+        "K1": {
+          "decisions": 44,
+          "changes": 6,
+          "down": 3,
+          "up": 3,
+          "missing": 0,
+          "turnover": 0.9000000000000001,
+          "turnover80": 0.7200000000000002,
+          "changesPerYear": 7.208734,
+          "turnoverPerYear": 1.08131,
+          "turnover80PerYear": 0.865048,
+          "costBudget80At10bpPerYear": 0.000865,
+          "costBudget80At20bpPerYear": 0.00173
+        },
+        "K2": {
+          "decisions": 44,
+          "changes": 1,
+          "down": 0,
+          "up": 1,
+          "missing": 0,
+          "turnover": 0.15000000000000002,
+          "turnover80": 0.12000000000000002,
+          "changesPerYear": 1.201456,
+          "turnoverPerYear": 0.180218,
+          "turnover80PerYear": 0.144175,
+          "costBudget80At10bpPerYear": 0.000144,
+          "costBudget80At20bpPerYear": 0.000288
+        },
+        "Mprime": {
+          "decisions": 10,
+          "changes": 3,
+          "down": 1,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.45000000000000007,
+          "turnover80": 0.3600000000000001,
+          "changesPerYear": 3.604367,
+          "turnoverPerYear": 0.540655,
+          "turnover80PerYear": 0.432524,
+          "costBudget80At10bpPerYear": 0.000433,
+          "costBudget80At20bpPerYear": 0.000865
+        },
+        "M": {
+          "decisions": 10,
+          "changes": 3,
+          "down": 1,
+          "up": 2,
+          "missing": 0,
+          "turnover": 0.45000000000000007,
+          "turnover80": 0.3600000000000001,
+          "changesPerYear": 3.604367,
+          "turnoverPerYear": 0.540655,
+          "turnover80PerYear": 0.432524,
+          "costBudget80At10bpPerYear": 0.000433,
+          "costBudget80At20bpPerYear": 0.000865
+        }
+      },
+      "K1_vs_Mprime": {
+        "extraChanges": 3,
+        "extraDown": 2,
+        "extraUp": 1,
+        "extraTurnover": 0.45,
+        "extraTurnover80": 0.36,
+        "extraChangesPerYear": 3.604367,
+        "extraTurnoverPerYear": 0.540655,
+        "extraTurnover80PerYear": 0.432524
+      },
+      "K2_vs_Mprime": {
+        "extraChanges": -2,
+        "extraDown": -1,
+        "extraUp": -1,
+        "extraTurnover": -0.3,
+        "extraTurnover80": -0.24,
+        "extraChangesPerYear": -2.402911,
+        "extraTurnoverPerYear": -0.360437,
+        "extraTurnover80PerYear": -0.288349
+      }
+    }
+  },
+  "inputs": {
+    "core": {
+      "path": "docs/research/weekly-decision-2026-11-28/count-input.json",
+      "sha256": "0c2cc5b1a8bdb2d0ed3567464a619e33b0d3fb03caf3fb2264b81f07af9c78aa"
+    },
+    "spx": {
+      "path": "data-raw/macro-posture-daily/spx-daily.json",
+      "sha256": "8e2ae29e52ca954cb8712f4ec79b9350b4bed0b86a906be3dc27190fa94aed91"
+    },
+    "model": {
+      "path": "scripts/lib/macro-posture/model.mjs",
+      "sha256": "6b54993a3b99d14b89da9d0343eb7548cfbcaca80eb4b2d0ac70956c92d225b7"
+    },
+    "daily": {
+      "path": "scripts/lib/macro-posture/daily.mjs",
+      "sha256": "1237de68a4682226799db4d7923baae023104e628d82ca41c1cd65217a37e607"
+    },
+    "panel": {
+      "path": "scripts/lib/macro-posture/panel.mjs",
+      "sha256": "3140c7ea3c402f46b8f8a802df8f320b4673719fc892deb15403e5e82f2c8c4f"
+    },
+    "vintages": {
+      "path": "scripts/lib/macro-posture/vintages.mjs",
+      "sha256": "f0da546c849260208f5f461f2c19d64cc075c650364de17682a663976aa0fd29"
+    },
+    "holdoutTiers": {
+      "path": "docs/research/tier-switch-tilt-2026-11-28/inputs/tiers.json",
+      "sha256": "bd45aa482151dc85e9587a686dae2b71ca5438af1f592120d9c261110c423c5e"
+    },
+    "macroTimeline": {
+      "path": "public/data/macro-posture.json",
+      "sha256": "ce02b2fd98d0ad0fcc32b9404700ba07d8fa29e0c9501dca7b514058a839ea4d"
+    },
+    "history-PAYEMS": {
+      "path": "data-raw/macro-posture-vintage-history/PAYEMS.json",
+      "sha256": "4828130f2b8ebd08dfb346ea88b0d854a7382fb5f381c0858b55ddcaffce3cbb"
+    },
+    "history-INDPRO": {
+      "path": "data-raw/macro-posture-vintage-history/INDPRO.json",
+      "sha256": "a410cbef5d7d33e6d1f613ea92550cba6a32c81130024d7865ecb8a9ea3fa5f3"
+    },
+    "history-PCEPILFE": {
+      "path": "data-raw/macro-posture-vintage-history/PCEPILFE.json",
+      "sha256": "1e422d92b2d25e95b8399ddce6c4119af1445cf7fa0f08098fbfb0bf9f620558"
+    },
+    "history-IC4WSA": {
+      "path": "data-raw/macro-posture-vintage-history/IC4WSA.json",
+      "sha256": "dfcf03946129593b6bfce57c77a8d61c688c49feae8cb885e081abb0b1d24adb"
+    },
+    "history-AWHMAN": {
+      "path": "data-raw/macro-posture-vintage-history/AWHMAN.json",
+      "sha256": "6efeb7258953b82cb642626039ab07394427cde7dacbc90f04fa6fa1c1e55b49"
+    }
+  }
+}

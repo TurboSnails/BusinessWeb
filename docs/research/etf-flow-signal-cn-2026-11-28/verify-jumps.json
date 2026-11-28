@@ -1,0 +1,676 @@
+{
+ "items": [
+  {
+   "date": "2015-04-22",
+   "code": "510180",
+   "name": "上证180ETF华安",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 0.4316,
+   "price_ratio": 1.0326,
+   "own_price_t": true,
+   "next_price_ratio": 1.0289,
+   "flow_yi": -70.33,
+   "aum_prev_yi": 119.84,
+   "share_of_sh_broad_aum": 0.05672,
+   "n_announcements_total": 1085,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2015-06-29",
+   "code": "510180",
+   "name": "上证180ETF华安",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 1.9551,
+   "price_ratio": 0.9687,
+   "own_price_t": true,
+   "next_price_ratio": 1.0403,
+   "flow_yi": 36.14,
+   "aum_prev_yi": 39.06,
+   "share_of_sh_broad_aum": 0.04513,
+   "n_announcements_total": 1085,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2015-06-23",
+   "code": "510210",
+   "name": "上证指数ETF富国",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 3.0578,
+   "price_ratio": 1.0002,
+   "own_price_t": true,
+   "next_price_ratio": 1.0293,
+   "flow_yi": 4.8,
+   "aum_prev_yi": 2.33,
+   "share_of_sh_broad_aum": 0.00546,
+   "n_announcements_total": 833,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2022-10-18",
+   "code": "510220",
+   "name": "中小ETF",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 2.1823,
+   "price_ratio": 1.0,
+   "own_price_t": false,
+   "next_price_ratio": 0.9885,
+   "flow_yi": 0.27,
+   "aum_prev_yi": 0.23,
+   "share_of_sh_broad_aum": 8e-05,
+   "n_announcements_total": 636,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2015-05-11",
+   "code": "510300",
+   "name": "沪深300ETF华泰柏瑞",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 0.6091,
+   "price_ratio": 1.0329,
+   "own_price_t": true,
+   "next_price_ratio": 1.0449,
+   "flow_yi": -110.46,
+   "aum_prev_yi": 273.61,
+   "share_of_sh_broad_aum": 0.11171,
+   "n_announcements_total": 1020,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2015-07-06",
+   "code": "510500",
+   "name": "中证500ETF南方",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 1.7945,
+   "price_ratio": 1.0,
+   "own_price_t": true,
+   "next_price_ratio": 0.922,
+   "flow_yi": 72.74,
+   "aum_prev_yi": 91.55,
+   "share_of_sh_broad_aum": 0.05658,
+   "n_announcements_total": 919,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2013-10-14",
+   "code": "510310",
+   "name": "沪深300ETF易方达",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 4.2695,
+   "price_ratio": 1.001,
+   "own_price_t": true,
+   "next_price_ratio": 0.999,
+   "flow_yi": 12.07,
+   "aum_prev_yi": 3.69,
+   "share_of_sh_broad_aum": 0.01554,
+   "n_announcements_total": 1389,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2013-10-15",
+   "code": "510310",
+   "name": "沪深300ETF易方达",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 1.6455,
+   "price_ratio": 0.998,
+   "own_price_t": true,
+   "next_price_ratio": 0.9766,
+   "flow_yi": 10.15,
+   "aum_prev_yi": 15.76,
+   "share_of_sh_broad_aum": 0.01293,
+   "n_announcements_total": 1389,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2013-10-16",
+   "code": "510310",
+   "name": "沪深300ETF易方达",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 1.5441,
+   "price_ratio": 0.9786,
+   "own_price_t": true,
+   "next_price_ratio": 0.9776,
+   "flow_yi": 13.78,
+   "aum_prev_yi": 25.88,
+   "share_of_sh_broad_aum": 0.01746,
+   "n_announcements_total": 1389,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2015-07-09",
+   "code": "510310",
+   "name": "沪深300ETF易方达",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 1.5115,
+   "price_ratio": 1.1002,
+   "own_price_t": true,
+   "next_price_ratio": 1.2099,
+   "flow_yi": 19.37,
+   "aum_prev_yi": 34.43,
+   "share_of_sh_broad_aum": 0.01202,
+   "n_announcements_total": 1389,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2013-10-18",
+   "code": "510510",
+   "name": "中证500ETF广发",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 2.1474,
+   "price_ratio": 1.0054,
+   "own_price_t": true,
+   "next_price_ratio": 1.0279,
+   "flow_yi": 7.63,
+   "aum_prev_yi": 6.61,
+   "share_of_sh_broad_aum": 0.00952,
+   "n_announcements_total": 1066,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2019-04-09",
+   "code": "510380",
+   "name": "沪深300ETF国寿",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 1.8642,
+   "price_ratio": 1.0029,
+   "own_price_t": true,
+   "next_price_ratio": 1.001,
+   "flow_yi": 18.58,
+   "aum_prev_yi": 21.43,
+   "share_of_sh_broad_aum": 0.00834,
+   "n_announcements_total": 274,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2019-12-27",
+   "code": "515660",
+   "name": "沪深300ETF国联安",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 3.6248,
+   "price_ratio": 1.0002,
+   "own_price_t": true,
+   "next_price_ratio": 1.0122,
+   "flow_yi": 13.7,
+   "aum_prev_yi": 5.22,
+   "share_of_sh_broad_aum": 0.00572,
+   "n_announcements_total": 229,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2019-12-27",
+   "code": "515330",
+   "name": "沪深300ETF天弘",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 11.3539,
+   "price_ratio": 1.002,
+   "own_price_t": true,
+   "next_price_ratio": 1.0139,
+   "flow_yi": 20.36,
+   "aum_prev_yi": 1.96,
+   "share_of_sh_broad_aum": 0.0085,
+   "n_announcements_total": 307,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  },
+  {
+   "date": "2019-12-30",
+   "code": "515330",
+   "name": "沪深300ETF天弘",
+   "ex": "SH",
+   "cat": "宽基",
+   "share_ratio": 1.8766,
+   "price_ratio": 1.0119,
+   "own_price_t": true,
+   "next_price_ratio": 1.0178,
+   "flow_yi": 19.81,
+   "aum_prev_yi": 22.33,
+   "share_of_sh_broad_aum": 0.00817,
+   "n_announcements_total": 307,
+   "split_like_announcements_pm15d": [],
+   "verdict": "无折算类公告：按真实申赎处理"
+  }
+ ],
+ "manifest": [
+  {
+   "file": "em-jjgg-510180-p1.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=1&pageSize=100&type=0",
+   "sha256": "2f0c6247c7d70bcc3448fb2fccaf7844e057daf94c510d5a0b2da770400d41c8"
+  },
+  {
+   "file": "em-jjgg-510180-p2.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=2&pageSize=100&type=0",
+   "sha256": "4272141d35c9761f69bf71122a333aff8ee36f511b5655177795a9030ee4e283"
+  },
+  {
+   "file": "em-jjgg-510180-p3.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=3&pageSize=100&type=0",
+   "sha256": "268f7aba7df298797a828da7ebddb06d4ed97b559c20afaa8d278a8ef63ce9df"
+  },
+  {
+   "file": "em-jjgg-510180-p4.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=4&pageSize=100&type=0",
+   "sha256": "3e6f19fc4593efb47968946397d6948d84d26e8623a9faa6b52622595f22f82e"
+  },
+  {
+   "file": "em-jjgg-510180-p5.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=5&pageSize=100&type=0",
+   "sha256": "8e05fa7a7106a1dccfef28e49d06c111535932e2f9b3ba3c1a7b16585e9cb98c"
+  },
+  {
+   "file": "em-jjgg-510180-p6.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=6&pageSize=100&type=0",
+   "sha256": "3cfe14e579d4eb77e932a0b8c0654e7aeb77c24c3e055ddfcc09d161defdcdb2"
+  },
+  {
+   "file": "em-jjgg-510180-p7.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=7&pageSize=100&type=0",
+   "sha256": "501e01ee7c5e9175653a45812059db1bbd46ad205b80c48668e794d201fcf51c"
+  },
+  {
+   "file": "em-jjgg-510180-p8.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=8&pageSize=100&type=0",
+   "sha256": "80a32412e27acc6025517f91800053256d5a62dc980ae6f8d8dd91fc2d2a1f80"
+  },
+  {
+   "file": "em-jjgg-510180-p9.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=9&pageSize=100&type=0",
+   "sha256": "900d2e6c47ac1424abbec961841e4b10b99f7747b116331508c892a95e050eb3"
+  },
+  {
+   "file": "em-jjgg-510180-p10.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=10&pageSize=100&type=0",
+   "sha256": "832ef0f2164fbb82df111104b09a9cf7af38962997fa39ba1a4bcec4690bf2b4"
+  },
+  {
+   "file": "em-jjgg-510180-p11.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510180&pageIndex=11&pageSize=100&type=0",
+   "sha256": "f158d374dd96a0ad05e095d921038910b156e11986aa1811995ca06d2ec802a9"
+  },
+  {
+   "file": "em-jjgg-510210-p1.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510210&pageIndex=1&pageSize=100&type=0",
+   "sha256": "2011885503776668838954295b16ff37f6811e2a7f20757db45f75cc0e1fb17a"
+  },
+  {
+   "file": "em-jjgg-510210-p2.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510210&pageIndex=2&pageSize=100&type=0",
+   "sha256": "0579760bb37eaab793ea6ca60180a7df03776ebb5c8edab8daf82c4f554cc401"
+  },
+  {
+   "file": "em-jjgg-510210-p3.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510210&pageIndex=3&pageSize=100&type=0",
+   "sha256": "f54f63e9ee494ca82ac1c6f7e5b2906ae7f2fb32ed7cc6c8a1a381b86fb7d36d"
+  },
+  {
+   "file": "em-jjgg-510210-p4.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510210&pageIndex=4&pageSize=100&type=0",
+   "sha256": "3eec2fbdfadf2537185b452ecbd3f3378d8d9db0672723c48dfc4ea4e7c837d3"
+  },
+  {
+   "file": "em-jjgg-510210-p5.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510210&pageIndex=5&pageSize=100&type=0",
+   "sha256": "84b0c0c404a594e0a4d8059d8cefa742ddd6b6f6f8d4349876ad97efcb1fcdce"
+  },
+  {
+   "file": "em-jjgg-510210-p6.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510210&pageIndex=6&pageSize=100&type=0",
+   "sha256": "a6fd534ad07101a433862ba7ad6ebd3e3bc3ed0b7024a4dc047fdc1e45423f94"
+  },
+  {
+   "file": "em-jjgg-510210-p7.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510210&pageIndex=7&pageSize=100&type=0",
+   "sha256": "3956784bff94b292a304305ca68c2554076ba300843905c0a8ae890afe283d5e"
+  },
+  {
+   "file": "em-jjgg-510210-p8.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510210&pageIndex=8&pageSize=100&type=0",
+   "sha256": "cd51138cea0c768c3143c3c8907cccf1d95eeefc213f4e90a2420700b99ac35c"
+  },
+  {
+   "file": "em-jjgg-510210-p9.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510210&pageIndex=9&pageSize=100&type=0",
+   "sha256": "1610cb3516e5d60facbce0efcc9d84fdec06bf383ec3249009566034e056cf54"
+  },
+  {
+   "file": "em-jjgg-510220-p1.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510220&pageIndex=1&pageSize=100&type=0",
+   "sha256": "6173c0e094eb4fbdbcd2e76d2518f49cf44818058dd98c766caf8e0806cdfcac"
+  },
+  {
+   "file": "em-jjgg-510220-p2.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510220&pageIndex=2&pageSize=100&type=0",
+   "sha256": "d10adf81516ccc3c20bf52354366cd7b4710cf4f447ac6e11c729600386e6b08"
+  },
+  {
+   "file": "em-jjgg-510220-p3.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510220&pageIndex=3&pageSize=100&type=0",
+   "sha256": "d7c2ff5216e13342ae12a79d52ec0be54b5c6c4d20bd53d93cb945c8343698c5"
+  },
+  {
+   "file": "em-jjgg-510220-p4.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510220&pageIndex=4&pageSize=100&type=0",
+   "sha256": "12c7ee2b4f2bb99c7cdf6e148dd8f41cd5abca458528e3f1dbecee581adfa082"
+  },
+  {
+   "file": "em-jjgg-510220-p5.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510220&pageIndex=5&pageSize=100&type=0",
+   "sha256": "28e97fecea212dce99bf1755550988e31e330c92ac2ce857310f8142965ee4b5"
+  },
+  {
+   "file": "em-jjgg-510220-p6.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510220&pageIndex=6&pageSize=100&type=0",
+   "sha256": "e6ece306051c0b92f9f423ff6cc9bf240a79b662779c9088d51484111a72c54e"
+  },
+  {
+   "file": "em-jjgg-510220-p7.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510220&pageIndex=7&pageSize=100&type=0",
+   "sha256": "d6ea97296b4ea44ad5ca0c417b3453ec9dcb3c4401a1fcbb15296c895480fc20"
+  },
+  {
+   "file": "em-jjgg-510300-p1.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=1&pageSize=100&type=0",
+   "sha256": "f3ae1dc9578549497bf964e89e7644219c54a3b645d99362cda4cc9a646d32a1"
+  },
+  {
+   "file": "em-jjgg-510300-p2.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=2&pageSize=100&type=0",
+   "sha256": "8fccbfeb2d92373c60ebc8b476bada47f0b295df6cde5191e2a8bd7ba014069c"
+  },
+  {
+   "file": "em-jjgg-510300-p3.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=3&pageSize=100&type=0",
+   "sha256": "c6c9201fc224364e93800005caebba4791c36703e67d8a703dfeb3f484c98556"
+  },
+  {
+   "file": "em-jjgg-510300-p4.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=4&pageSize=100&type=0",
+   "sha256": "cce49930fc9d815304dc0a8ac074e325f57d6f9fbf549409d10fc80d3a1e5247"
+  },
+  {
+   "file": "em-jjgg-510300-p5.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=5&pageSize=100&type=0",
+   "sha256": "1bcc6a8f45e7719fcbae7f32dda3e2e933410e1d30c25ee0e3fcbcf6b6335d3d"
+  },
+  {
+   "file": "em-jjgg-510300-p6.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=6&pageSize=100&type=0",
+   "sha256": "67582945cfd37e8d808e917b5f361856a9802f2bf9a4e50228eac4e768cb9455"
+  },
+  {
+   "file": "em-jjgg-510300-p7.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=7&pageSize=100&type=0",
+   "sha256": "d7ef34f96c9decda0b5fe0cbd6f3801b33475bcd3abb1cfd3317d1c03d1642e7"
+  },
+  {
+   "file": "em-jjgg-510300-p8.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=8&pageSize=100&type=0",
+   "sha256": "c6fa97a25da929e2284314b7e21494e6c4850bf2a8796c84a52246c690a99a2a"
+  },
+  {
+   "file": "em-jjgg-510300-p9.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=9&pageSize=100&type=0",
+   "sha256": "885ed9d5092fb1a7bbafa7e1d166cad8fe29d963ba59111c432fd3d7f8cba7bb"
+  },
+  {
+   "file": "em-jjgg-510300-p10.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=10&pageSize=100&type=0",
+   "sha256": "adea2d088093840d8e3df4d5781a25e601b316fb67fc5c2da7644cf90e055c78"
+  },
+  {
+   "file": "em-jjgg-510300-p11.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510300&pageIndex=11&pageSize=100&type=0",
+   "sha256": "1e6bcae6c8e1a53d624ec8bab68410a5977b6aab110908c7d299d71b07f4f08e"
+  },
+  {
+   "file": "em-jjgg-510500-p1.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510500&pageIndex=1&pageSize=100&type=0",
+   "sha256": "dc2087c03f408fc6e92ff254273e920f40b189f6c3ea307e4d96bb5a4ffa4d73"
+  },
+  {
+   "file": "em-jjgg-510500-p2.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510500&pageIndex=2&pageSize=100&type=0",
+   "sha256": "7b53e31d08f31234f34b75f13fbdba2514832c7cfc6d2235003cfd896c8c93a3"
+  },
+  {
+   "file": "em-jjgg-510500-p3.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510500&pageIndex=3&pageSize=100&type=0",
+   "sha256": "988a6649137c6522e96690db49fa91310fe0133249af9d06890100660a526418"
+  },
+  {
+   "file": "em-jjgg-510500-p4.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510500&pageIndex=4&pageSize=100&type=0",
+   "sha256": "f6eb9ca6a269c447e198058ecc98e6b47a95b3b9901c102e95daa860b49ca23c"
+  },
+  {
+   "file": "em-jjgg-510500-p5.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510500&pageIndex=5&pageSize=100&type=0",
+   "sha256": "aeb8f02a8897f519144067805d16a2c05e4f2e65acd67be153e6dd5d9ede90ef"
+  },
+  {
+   "file": "em-jjgg-510500-p6.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510500&pageIndex=6&pageSize=100&type=0",
+   "sha256": "6f7eee4377f4fb7b174c0a360b09300a647da9b191c7100ccec029dfc5eb6c6f"
+  },
+  {
+   "file": "em-jjgg-510500-p7.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510500&pageIndex=7&pageSize=100&type=0",
+   "sha256": "ae9f99e073435640345171fe11ed5ab126ee30f41391dedc3254670d1228019e"
+  },
+  {
+   "file": "em-jjgg-510500-p8.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510500&pageIndex=8&pageSize=100&type=0",
+   "sha256": "2598d0dadeb97c33228f00c24b6ef757bcb8dda59bd2c7dc56e826277e80e40a"
+  },
+  {
+   "file": "em-jjgg-510500-p9.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510500&pageIndex=9&pageSize=100&type=0",
+   "sha256": "4bf80309148f0f986158ccec6da21e50a9dcec49f96976232df50ca0c66a450a"
+  },
+  {
+   "file": "em-jjgg-510500-p10.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510500&pageIndex=10&pageSize=100&type=0",
+   "sha256": "492b6ae716a1d6e3d3713036eeb25da276126f11bb95ad28d31a68508ad2bfad"
+  },
+  {
+   "file": "em-jjgg-510310-p1.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=1&pageSize=100&type=0",
+   "sha256": "f3d3bd93cfffa742b338ec0ae4ee025fe4b9db4eabb346ebdccd681e4655570b"
+  },
+  {
+   "file": "em-jjgg-510310-p2.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=2&pageSize=100&type=0",
+   "sha256": "c34006156c41edbcd3790b070fd7d4a4aae51d62cd2fd07e1b5253d32d6d3b05"
+  },
+  {
+   "file": "em-jjgg-510310-p3.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=3&pageSize=100&type=0",
+   "sha256": "1f3f4b10283e12846a060114cc540698deb086b603126fddd165ad5a9851ac27"
+  },
+  {
+   "file": "em-jjgg-510310-p4.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=4&pageSize=100&type=0",
+   "sha256": "d45008705986ae9abd2a7f476671d43449815cbd8e3015615c52c29dba1048be"
+  },
+  {
+   "file": "em-jjgg-510310-p5.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=5&pageSize=100&type=0",
+   "sha256": "42d9d0b8ed573041ece909353b4a612829c4fc7ca928a2f4ab01b0cc98826c47"
+  },
+  {
+   "file": "em-jjgg-510310-p6.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=6&pageSize=100&type=0",
+   "sha256": "9b340c2d20b745d4a6efa9eb42bd312db49cbc8f8577ea10bd368ac671996fe8"
+  },
+  {
+   "file": "em-jjgg-510310-p7.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=7&pageSize=100&type=0",
+   "sha256": "65f03b1aae7857e029a635c49af8f87409e50efac41614b90709ca449243ab8a"
+  },
+  {
+   "file": "em-jjgg-510310-p8.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=8&pageSize=100&type=0",
+   "sha256": "c7510a824de7aebdbdb7e271d5c9280e376f568afcdd3132c5a5eb384d50d832"
+  },
+  {
+   "file": "em-jjgg-510310-p9.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=9&pageSize=100&type=0",
+   "sha256": "b4a2f615514a4c9d9e5e0f9d88437e7c8912ef8f764fe11c3215d06a1bda72a9"
+  },
+  {
+   "file": "em-jjgg-510310-p10.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=10&pageSize=100&type=0",
+   "sha256": "b64f40b628ac6c34c1a3fca0c922a6283d26ce1f337898f9c94b2196b5fb8836"
+  },
+  {
+   "file": "em-jjgg-510310-p11.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=11&pageSize=100&type=0",
+   "sha256": "37ba7009acc219c37f03ede287dfdbfed9dbb92ea7c6e3b96a1597f672584dbc"
+  },
+  {
+   "file": "em-jjgg-510310-p12.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=12&pageSize=100&type=0",
+   "sha256": "7af5af70d037d91e62cffe75d6fc2e94079078c03bd64c77c7fce0b63f05a8fc"
+  },
+  {
+   "file": "em-jjgg-510310-p13.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=13&pageSize=100&type=0",
+   "sha256": "5ad8ca636bb20d84b1cade53577f6cfe88e2126560e7bb7ad38788067acaf2a0"
+  },
+  {
+   "file": "em-jjgg-510310-p14.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510310&pageIndex=14&pageSize=100&type=0",
+   "sha256": "57f36fbdb73d92eca24bd66aa5c9119bea282ff85ab2d7b43e736b498927c3e5"
+  },
+  {
+   "file": "em-jjgg-510510-p1.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=1&pageSize=100&type=0",
+   "sha256": "de0ef2edb7d88927823e5ba38cb7a2031d2184ec96279457acbc0cc612d35732"
+  },
+  {
+   "file": "em-jjgg-510510-p2.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=2&pageSize=100&type=0",
+   "sha256": "df8a2ee88b91da00143496559a03ebeff2db3b40988087d878b78f425dfad065"
+  },
+  {
+   "file": "em-jjgg-510510-p3.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=3&pageSize=100&type=0",
+   "sha256": "e627cb447325fc12846ae2df7e783d041111c9681ad58e0a0224de053426137d"
+  },
+  {
+   "file": "em-jjgg-510510-p4.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=4&pageSize=100&type=0",
+   "sha256": "8795b160f8cad0845f998390a59489e193301c9fe35f0f6dccad5d8d5b98a9cb"
+  },
+  {
+   "file": "em-jjgg-510510-p5.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=5&pageSize=100&type=0",
+   "sha256": "630a757b3107331393d92548f29338fe380e0037443643824ee6da6a09e22d49"
+  },
+  {
+   "file": "em-jjgg-510510-p6.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=6&pageSize=100&type=0",
+   "sha256": "ef501c2628b1828cbc79d17812ef6721bde30f26ae81d08d7e90cc07b033d824"
+  },
+  {
+   "file": "em-jjgg-510510-p7.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=7&pageSize=100&type=0",
+   "sha256": "f9fd7dae5351e50b2e428878b4aad9b2ff043193dde190bb5e2a3a0d54b4a258"
+  },
+  {
+   "file": "em-jjgg-510510-p8.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=8&pageSize=100&type=0",
+   "sha256": "320b6bfce7dd4bd193a30e9a13af5a4fa96a2deca63552ae0c9a79d8010fd1c9"
+  },
+  {
+   "file": "em-jjgg-510510-p9.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=9&pageSize=100&type=0",
+   "sha256": "f03a0864c21bca807bea6a1dbe6f74e051612bcf74f22c1c65cd0981c59089fc"
+  },
+  {
+   "file": "em-jjgg-510510-p10.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=10&pageSize=100&type=0",
+   "sha256": "42db6cf182a3e7cf13313ff004e78c1a708f7f27bdaa83a1eb5eeaa37d4199e4"
+  },
+  {
+   "file": "em-jjgg-510510-p11.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510510&pageIndex=11&pageSize=100&type=0",
+   "sha256": "cf65f4eb91cc76087ec224c29343cc4850a0a3139762e1d0bcf1d54487442bb3"
+  },
+  {
+   "file": "em-jjgg-510380-p1.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510380&pageIndex=1&pageSize=100&type=0",
+   "sha256": "0649d500eee47dfc17d8671e105b18e6a18e367b4ac2ca0ae7a1d80b40647180"
+  },
+  {
+   "file": "em-jjgg-510380-p2.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510380&pageIndex=2&pageSize=100&type=0",
+   "sha256": "321c1d132afe8b76ce1ef17c880cbff9c76b89b1ccae7ab4ddd5c763928d7bf6"
+  },
+  {
+   "file": "em-jjgg-510380-p3.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=510380&pageIndex=3&pageSize=100&type=0",
+   "sha256": "22fb75bcbbcb94b5b74a3a14f946bec0b47c3646511dc5dd63c15c1992fdf260"
+  },
+  {
+   "file": "em-jjgg-515660-p1.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=515660&pageIndex=1&pageSize=100&type=0",
+   "sha256": "68ba01c1bd44afe3d3a037f0fbccc66c4e343d9fc98340390beb364b33c91be8"
+  },
+  {
+   "file": "em-jjgg-515660-p2.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=515660&pageIndex=2&pageSize=100&type=0",
+   "sha256": "7f3be87aaee251ac8ed4d30032d13baf2661aa5ab7f2ffed55eb9f18c416f909"
+  },
+  {
+   "file": "em-jjgg-515660-p3.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=515660&pageIndex=3&pageSize=100&type=0",
+   "sha256": "f55f2675634b46089d5c7a5a246dac595b8e64dc07650825c32ed3349d335d17"
+  },
+  {
+   "file": "em-jjgg-515330-p1.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=515330&pageIndex=1&pageSize=100&type=0",
+   "sha256": "9b180b163cbc0b40a031eb5588be737ed3e40f5af334b7f03ad2b47aa3877b7e"
+  },
+  {
+   "file": "em-jjgg-515330-p2.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=515330&pageIndex=2&pageSize=100&type=0",
+   "sha256": "afc0b11dca6a2ac4f68f256e67b4dddaeb3b8bed45d8acb4c8cbfcce862bccf5"
+  },
+  {
+   "file": "em-jjgg-515330-p3.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=515330&pageIndex=3&pageSize=100&type=0",
+   "sha256": "943615fc1a1e4bc8c69f328abc33f7713d0f108462c1279e3c33c35b3606e698"
+  },
+  {
+   "file": "em-jjgg-515330-p4.json",
+   "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=515330&pageIndex=4&pageSize=100&type=0",
+   "sha256": "276ded438b35e18fc046c81f727b4abaad373495753bfed1c6d3379ac9eb46c2"
+  }
+ ]
+}
