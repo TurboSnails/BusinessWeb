@@ -1,0 +1,68 @@
+name: Record L-057 ERP forward shadow
+
+# L-057 前推影子记录（PREREG 第九节）：每月最后一个交易日 D 收盘后计算 C1 档位，在 D 之后第一个交易日开盘（北京 09:30 = UTC 01:30）前
+# 追加一行到 public/data/erp-forward/l057.jsonl。每天跑三次，脚本先判断是否到点（不到点不装 akshare、不联网）：
+#   UTC 11:00（北京 19:00，乐咕/东财当日数据一般已更新）→ UTC 15:00（重试）→ UTC 22:30（北京 06:30，开盘前最后一次；乐咕仍缺时按 PREREG 切换中证官网）。
+# 之后的日子继续每天检查：5 个交易日内补写（late），超过写 missing 行。
+# 告警：脚本在哈希链校验失败、过了开盘仍未写入、写了 missing 行时退出码 1 → 本工作流以失败结束 → data-freshness 巡检（自动发现所有定时工作流）
+# 把「最近完成的运行失败」列为过期并开告警 issue。
+on:
+  schedule:
+    - cron: '0 11 * * *'
+    - cron: '0 15 * * *'
+    - cron: '30 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-publish
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Is a decision month due?
+        id: due
+        run: node scripts/erp-forward-record.mjs --check-due
+      - uses: astral-sh/setup-uv@v10.4.0
+        if: steps.due.outputs.due == 'true'
+      - name: Fetch inputs (legulegu / eastmoney / csindex / sina)
+        if: steps.due.outputs.due == 'true'
+        run: uv run --python 3.12 --with akshare python scripts/erp-forward-fetch.py "$RUNNER_TEMP/erp-inputs.json"
+      - name: Record
+        id: rec
+        if: steps.due.outputs.due == 'true'
+        continue-on-error: true
+        run: node scripts/erp-forward-record.mjs --inputs "$RUNNER_TEMP/erp-inputs.json" --status-out "$RUNNER_TEMP/erp-status.json"
+      - name: Job summary
+        if: always() && steps.due.outputs.due == 'true'
+        run: |
+          if [[ -f "$RUNNER_TEMP/erp-status.json" ]]; then
+            { echo '### L-057 前推记录'; echo '```json'; cat "$RUNNER_TEMP/erp-status.json"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Commit if changed
+        if: always() && steps.due.outputs.due == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f public/data/erp-forward/l057.jsonl ]]; then exit 0; fi
+          git add -- public/data/erp-forward/l057.jsonl
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(erp-forward): L-057 前推记录 $(date -u +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh
+      - name: Fail on alarm
+        if: steps.rec.outcome == 'failure'
+        run: |
+          echo '::error::L-057 前推记录告警（哈希链校验失败 / 过了开盘仍未写入 / 写了 missing 行），见 Record 步骤输出'
+          exit 1
