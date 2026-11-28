@@ -45,6 +45,7 @@ import { CompanyValuationCell, CompanyValuationFilterChips } from '../features/c
 import { matchValuationFilter, VALUATION_FILTERS, type ValuationFilter } from '../features/company-valuation/model'
 import { useCandidates } from '../features/candidates/useCandidates'
 import ResearchNotice from '../components/research/ResearchNotice'
+import LynchMetrics from '../components/research/LynchMetrics'
 import ResearchMethod from '../features/research-method/ResearchMethod'
 import { NDX_CODES, NDX_ASOF } from '../data/ndx100'
 import { Callout, Page, PageDataFreshness, Stat, TableWrap } from '../components/ui'
@@ -278,7 +279,6 @@ export default function ResearchNotes(): JSX.Element {
   const moatTone = (l: string): Tone => (l.startsWith('宽') ? 'green' : l.startsWith('窄') ? 'blue' : 'gray')
   const tierTone = (t: string): Tone => (t === '高' ? 'green' : t === '中' ? 'blue' : t === '待定' ? 'orange' : 'gray')
   const lynchOf = (c: Company): LynchInfo | undefined => lynchFor(lynch, c)
-  const fmt1 = (x: number | null | undefined, sfx = '', plus = false): string => (x === null || x === undefined ? '—' : `${plus && x > 0 ? '+' : ''}${x}${sfx}`)
   const lynchBase = progList.filter(c => lynchOf(c))
   const lynchShown = lynchBase
     .filter(c => {
@@ -362,7 +362,7 @@ export default function ResearchNotes(): JSX.Element {
               <span className={badge('gray')}>{l.t}</span>,
               <span className={badge(tierTone(l.r))}>{l.r}</span>,
               l.m ? <span className={badge(moatTone(l.m.l))}>{l.m.l.replace('迹象', '')} {l.m.s}/{l.m.n}</span> : '—',
-              <span className="rn-small-metrics">PE {fmt1(l.pe, '×')} · 利润 {fmt1(l.g, '%', true)}（两年年化 {fmt1(l.c, '%', true)}）{l.peg !== null && l.peg !== undefined ? ` · PEG ${l.peg}` : ''}{l.ph ? ` · ${l.ph}` : ''}{l.dy !== null && l.dy !== undefined ? ` · 股息 ${l.dy}%` : ''}</span>,
+              <LynchMetrics info={l} market={c.market} />,
               <span className="rn-cell-wide">{l.v || l.w.join('；')}{l.f.length ? <span className="rn-small rn-small--inline"> ⚠ {l.f[0]}</span> : null}</span>,
               <DcfCell market={c.market} code={c.code} name={c.name} tools={tools} />,
               <CandidateButton on={isCand(c)} onClick={() => toggleCand(c)} />,

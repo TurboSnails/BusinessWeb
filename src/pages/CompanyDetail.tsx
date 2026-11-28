@@ -5,6 +5,7 @@ import { useCompanyDetailCompanies, useCompanyDetailLynch, lynchFor, Market } fr
 import { usePageSeo } from '../components/RouteSeo'
 import ResearchNotice from '../components/research/ResearchNotice'
 import CompanyDetailHeader from '../components/research/CompanyDetailHeader'
+import KeyMetricsTable from '../components/research/KeyMetricsTable'
 import { pickScenarioTriple, researchSourceLabel, resolveHeaderScenarioBundle, scenarioModelConflict } from '../components/research/scenarioPrices'
 import { collectTocItems, CompanyDetailToc, type TocItem } from '../components/research/CompanyDetailToc'
 import { toneOf } from '../data/notionNotes'
@@ -24,7 +25,7 @@ import QuickDcf from '../components/QuickDcf'
 import { CompanyValuationDetail } from '../features/company-valuation/CompanyValuation'
 import { displayMissing } from '../utils/format'
 import { scrubMissing } from '../utils/scrubMissing'
-import { Badge, Card, EmptyState, Page, Stat, StatGrid, TableWrap } from '../components/ui'
+import { Badge, Card, EmptyState, Page, TableWrap } from '../components/ui'
 import CompanyChartSection from '../features/company-chart/CompanyChartSection'
 import { useEarningsCalendar } from '../features/earnings/loadCalendar'
 import { TIME_LABEL } from '../features/earnings/model'
@@ -412,9 +413,7 @@ export default function CompanyDetail(): JSX.Element {
           {company.metrics.length > 0 && (
             <section id="cd-metrics" className="rn-card" aria-label="关键指标" data-cd-title="关键指标">
               <p className="rn-eyebrow">关键指标</p>
-              <StatGrid className="rn-stat-grid rn-stat-grid--metrics">
-                {company.metrics.map(([label, value]) => <Stat key={label} label={label} value={displayMissing(value)} />)}
-              </StatGrid>
+              <KeyMetricsTable metrics={company.metrics} market={company.market} />
             </section>
           )}
 

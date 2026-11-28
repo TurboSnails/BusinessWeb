@@ -186,17 +186,6 @@
   background: var(--bg-secondary);
 }
 
-.rn-stat-grid--metrics .ui-stat {
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-card);
-}
-
-.rn-stat-grid--metrics .ui-stat__value {
-  font-size: 1rem;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
 /* 表格：首列强调 */
 .rn-table td:first-child {
   color: var(--text-primary);
@@ -1345,4 +1334,73 @@ details[open] > summary .rn-chev {
 .sig-maturity__hint {
   color: var(--warm-ink);
   font-size: 0.8rem;
+}
+
+/* 列表「关键指标」：两列小表（指标名弱化、数值等宽右对齐），缺失显示 —。
+   涨跌色按市场：沪深港红涨绿跌，美股 / ADR 绿涨红跌。 */
+.rn-lm {
+  --rn-lm-rise: var(--up-ink);
+  --rn-lm-fall: var(--down-ink);
+  min-width: 168px;
+}
+
+.rn-lm[data-market='us'],
+.rn-lm[data-market='adr'],
+.rn-lm[data-market='ndx'] {
+  --rn-lm-rise: var(--system-green);
+  --rn-lm-fall: var(--system-red);
+}
+
+.rn-lm__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 14px;
+  margin: 0;
+}
+
+.rn-lm__item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rn-lm__item dt {
+  color: var(--text-tertiary);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.rn-lm__item dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rn-lm__item dd.is-missing {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.rn-lm__item dd[data-tone='up'] {
+  color: var(--rn-lm-rise);
+}
+
+.rn-lm__item dd[data-tone='down'] {
+  color: var(--rn-lm-fall);
+}
+
+.rn-lm__phase {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  line-height: 1.6;
 }

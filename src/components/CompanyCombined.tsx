@@ -7,6 +7,7 @@ import { useToolSources } from '../features/candidates/useToolSources'
 import { dcfOf, toolProgress } from '../features/candidates/links'
 import { DCF_FILTERS, matchDcfFilter, type DcfFilterId } from '../features/dcf/filter'
 import { Card, TableWrap } from './ui'
+import LynchMetrics from './research/LynchMetrics'
 import '../styles/research.css'
 
 interface Props {
@@ -73,7 +74,6 @@ export default function CompanyCombined({ companies, lynch, ratingOf, loading, i
     anchor.download = `${companies[0]?.market || '公司'}-综合分类-${all ? '全部' : '筛选'}-${new Date().toISOString().slice(0, 10)}.json`
     document.body.appendChild(anchor); anchor.click(); anchor.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
-  const number = (value: number | null | undefined, suffix: string): string => value == null ? '—' : `${value}${suffix}`
   return (
     <Card as="section" label="综合分类" title="综合分类 · 公司研究与林奇分组" className="rn-card">
       <p className="rn-text">
@@ -111,7 +111,7 @@ export default function CompanyCombined({ companies, lynch, ratingOf, loading, i
               <td className="rn-nowrap">{l?.t || '未分类'}</td>
               <td>{l?.r || '未提供'}</td>
               <td className="rn-mid">{l?.m ? `${l.m.l} ${l.m.s}/${l.m.n}` : '未提供'}</td>
-              <td className="rn-mid">{l ? `PE ${number(l.pe, '×')} · 利润 ${number(l.g, '%')}（两年年化 ${number(l.c, '%')}） · PEG ${number(l.peg, '')}${l.ph ? ` · ${l.ph}` : ''}${l.dy != null ? ` · 股息 ${l.dy}%` : ''}` : '未提供'}</td>
+              <td>{l ? <LynchMetrics info={l} market={c.market} /> : '未提供'}</td>
               <td className="rn-wide">{l?.v || l?.w.join('；') || '未提供'}{l?.f.length ? <small className="rn-small">提示：{l.f.join('；')}</small> : null}</td>
               <td className="rn-nowrap"><DcfCell market={c.market} code={c.code} name={c.name} tools={tools} /></td>
               {onToggleCandidate && <td><CandidateButton on={!!isCandidate?.(c)} onClick={() => onToggleCandidate(c)} /></td>}

@@ -504,3 +504,273 @@
     transition: none;
   }
 }
+
+/* ---------- 关键指标：分组数据表 ----------
+   指标名左列、数值右对齐等宽数字、口径备注弱化；子项缩进；口径与存档折叠。
+   涨跌色按市场：沪深港红涨绿跌（--up/--down 深色字），美股 / ADR 绿涨红跌（中性 system-green/red）。 */
+.cd-metrics {
+  --cd-rise: var(--up-ink);
+  --cd-fall: var(--down-ink);
+}
+
+.cd-metrics[data-market='us'],
+.cd-metrics[data-market='adr'],
+.cd-metrics[data-market='ndx'] {
+  --cd-rise: var(--system-green);
+  --cd-fall: var(--system-red);
+}
+
+.cd-metrics .cd-metrics__wrap {
+  margin: 0;
+}
+
+.cd-metrics__table {
+  table-layout: auto;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.cd-metrics__table th,
+.cd-metrics__table td {
+  padding: 7px 12px;
+  vertical-align: baseline;
+}
+
+.cd-metrics__table thead th {
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+}
+
+.cd-metrics__table tbody th[scope='row'] {
+  width: 32%;
+  min-width: 7.5em;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: left;
+}
+
+.cd-metrics__group-head th {
+  padding-top: 10px;
+  padding-bottom: 4px;
+  background: color-mix(in srgb, var(--bg-secondary) 55%, var(--bg-card));
+  color: var(--accent-ink);
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* 组与组之间留一道稍重的分隔 */
+.cd-metrics__group + .cd-metrics__group .cd-metrics__group-head th {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cd-metrics__table tbody tr:last-child > * {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.cd-metrics__table tbody:last-child tr:last-child > * {
+  border-bottom: 0;
+}
+
+.cd-metrics__value {
+  width: 1%;
+  color: var(--text-primary);
+}
+
+.cd-metrics__figure {
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+}
+
+.cd-metrics__figure.is-missing {
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.cd-metrics__chg {
+  display: inline-block;
+  margin-left: 6px;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cd-metrics__figure[data-tone='up'],
+.cd-metrics__chg[data-tone='up'] {
+  color: var(--cd-rise);
+}
+
+.cd-metrics__figure[data-tone='down'],
+.cd-metrics__chg[data-tone='down'] {
+  color: var(--cd-fall);
+}
+
+.cd-metrics__note,
+.cd-metrics__text {
+  color: var(--text-tertiary);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.cd-metrics__text {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+/* 有子项的父行：标签做小标题，子行缩进 */
+.cd-metrics__row.is-parent > th[scope='row'] {
+  font-weight: 600;
+}
+
+.cd-metrics__row.is-parent > *,
+.cd-metrics__row:has(+ .is-sub) > * {
+  border-bottom-color: transparent;
+}
+
+.cd-metrics__row.is-sub > th[scope='row'] {
+  padding-left: 26px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.cd-metrics__row.is-sub > * {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  border-bottom-color: transparent;
+}
+
+.cd-metrics__row.is-sub:not(:has(+ .is-sub)) > * {
+  padding-bottom: 8px;
+  border-bottom-color: var(--border-subtle);
+}
+
+.cd-metrics__archive {
+  margin-top: var(--space-3);
+}
+
+.cd-metrics__summary {
+  min-height: 32px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 32px;
+  cursor: pointer;
+}
+
+.cd-metrics__archive[open] > .cd-metrics__summary {
+  margin-bottom: var(--space-2);
+}
+
+.cd-metrics__table.is-archive .cd-metrics__text {
+  color: var(--text-tertiary);
+  font-size: 0.76rem;
+}
+
+/* 手机：每行变成「指标 | 数值」一行、备注换到下一行整宽；表头隐藏，不横向滚动 */
+@media (max-width: 639px) {
+  .cd-metrics__table,
+  .cd-metrics__table tbody {
+    display: block;
+  }
+
+  .cd-metrics__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .cd-metrics__table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: baseline;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 7px 12px;
+  }
+
+  .cd-metrics__table tbody:last-child tr:last-child {
+    border-bottom: 0;
+  }
+
+  .cd-metrics__table th,
+  .cd-metrics__table td,
+  .cd-metrics__table tbody tr:last-child > *,
+  .cd-metrics__row.is-sub > *,
+  .cd-metrics__row.is-sub:not(:has(+ .is-sub)) > * {
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .cd-metrics__table tbody th[scope='row'] {
+    width: auto;
+    min-width: 0;
+  }
+
+  .cd-metrics__group-head {
+    background: color-mix(in srgb, var(--bg-secondary) 55%, var(--bg-card));
+  }
+
+  .cd-metrics__group-head th {
+    grid-column: 1 / -1;
+    background: transparent;
+  }
+
+  .cd-metrics__group + .cd-metrics__group .cd-metrics__group-head th {
+    border-top: 0;
+  }
+
+  .cd-metrics__value {
+    width: auto;
+    text-align: right;
+  }
+
+  .cd-metrics__note:empty {
+    display: none;
+  }
+
+  .cd-metrics__note,
+  .cd-metrics__text {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+
+  .cd-metrics__row.is-parent,
+  .cd-metrics__row:has(+ .is-sub) {
+    border-bottom-color: transparent;
+    padding-bottom: 2px;
+  }
+
+  .cd-metrics__row.is-sub {
+    padding: 2px 12px 2px 24px;
+    border-bottom-color: transparent;
+  }
+
+  .cd-metrics__row.is-sub:not(:has(+ .is-sub)) {
+    padding-bottom: 8px;
+    border-bottom-color: var(--border-subtle);
+  }
+
+  .cd-metrics__row.is-sub > th[scope='row'] {
+    padding-left: 0;
+  }
+}
+
+.cd-metrics__hint {
+  margin-left: 8px;
+  color: var(--text-tertiary);
+  font-size: 0.74rem;
+}
+
+@media (max-width: 639px) {
+  .cd-metrics__hint {
+    display: none;
+  }
+}
