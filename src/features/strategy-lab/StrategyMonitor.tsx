@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { STATUS_TEXT, type MonitorStatus } from './monitor/freshness'
 import {
-  MONITOR_RECORDS, SOURCES, nextReview, type Evaluation, type LoadedMap, type MonitorRecord, type SourceKey,
+  MONITOR_RECORDS, SOURCES, VERDICT_ORDER, VERDICT_TEXT, nextReview,
+  type Evaluation, type LoadedMap, type MonitorRecord, type SourceKey, type VerdictKind,
 } from './monitor/records'
 import '../../styles/strategy-monitor.css'
 
@@ -10,6 +11,8 @@ const urlOf = (path: string): string => `${BASE.endsWith('/') ? BASE : `${BASE}/
 
 export const MONITOR_LEAD =
   '把站内所有影子运行、前推记录和月度冻结记录放在一起看：每条是否按时更新、积累了多久、下一次什么时候复核，以及事先写定的复核与撤下条件离现在还有多远。'
+export const MONITOR_VERDICT_NOTE =
+  '在监控里不等于检验通过：每条都标了对应研究的检验结论。「未通过 · 仅记录」是预注册时写定要继续前推或影子记录、到期复核的，不影响仓位。'
 export const MONITOR_DISCIPLINE =
   '监控只看这些记录是否按事先写定的规则运行与复核，不据此临时改规则；没有事先写定的门槛，这里不补。不构成买卖建议。'
 
@@ -56,6 +59,10 @@ function StatusPill({ status }: { status: MonitorStatus }): JSX.Element {
   return <span className="mon-pill" data-status={status}>{STATUS_TEXT[status]}</span>
 }
 
+function VerdictPill({ kind }: { kind: VerdictKind }): JSX.Element {
+  return <span className="mon-verdict" data-verdict={kind}>{VERDICT_TEXT[kind]}</span>
+}
+
 function Unwritten({ what }: { what: string }): JSX.Element {
   return <span className="mon-unwritten">{what}：未事先写定</span>
 }
@@ -67,11 +74,13 @@ function RecordCard({ record, evaluation, now }: { record: MonitorRecord; evalua
     <li className="mon-card" data-status={evaluation.status} data-testid={`mon-card-${record.id}`} aria-labelledby={headId}>
       <header className="mon-card__head">
         <div className="mon-card__tags">
+          <VerdictPill kind={record.verdict.kind} />
           <StatusPill status={evaluation.status} />
           <span className="mon-card__ledger">{record.ledger}</span>
           <span className="mon-card__market">{record.market}</span>
         </div>
         <h3 id={headId} className="mon-card__title">{record.name}</h3>
+        <p className="mon-card__verdict" data-testid={`mon-verdict-${record.id}`}><strong>检验结论：</strong>{record.verdict.text}</p>
       </header>
 
       <dl className="mon-facts">
@@ -141,10 +150,13 @@ export default function StrategyMonitor({ now: fixedNow }: { now?: Date } = {}):
   const [state, retry] = useMonitorData()
   const { now, evaluations } = useMemo(() => {
     const at = fixedNow ?? new Date()
-    const list = state.status === 'ready' ? MONITOR_RECORDS.map(r => ({ record: r, evaluation: r.evaluate(state.loaded, at) })) : []
+    // 按检验结论排序（现行规则 → 通过检验 → 待判定 → 未通过仅记录），同一结论内保持登记顺序
+    const ranked = [...MONITOR_RECORDS].sort((a, b) => VERDICT_ORDER.indexOf(a.verdict.kind) - VERDICT_ORDER.indexOf(b.verdict.kind))
+    const list = state.status === 'ready' ? ranked.map(r => ({ record: r, evaluation: r.evaluate(state.loaded, at) })) : []
     return { now: at, evaluations: list }
   }, [state, fixedNow])
   const failedSources = state.status === 'ready' ? NEEDED.filter(k => state.loaded[k]?.error) : []
+  const verdictCounts = VERDICT_ORDER.map(k => [k, MONITOR_RECORDS.filter(r => r.verdict.kind === k).length] as const).filter(([, n]) => n > 0)
   const counts = ORDER.map(s => [s, evaluations.filter(e => e.evaluation.status === s).length] as const).filter(([, n]) => n > 0)
 
   return (
@@ -152,6 +164,14 @@ export default function StrategyMonitor({ now: fixedNow }: { now?: Date } = {}):
       <header className="mon-head">
         <h2 id="mon-title" className="mon-head__title">策略监控</h2>
         <p className="mon-head__lead">{MONITOR_LEAD}</p>
+        <p className="mon-head__verdict" data-testid="mon-verdict-note">{MONITOR_VERDICT_NOTE}</p>
+        <p className="mon-summary" data-testid="mon-verdict-summary">
+          检验结论：
+          {verdictCounts.map(([k, n], i) => (
+            <span key={k}>{i ? '，' : ''}<VerdictPill kind={k} /> {n} 条</span>
+          ))}
+          。
+        </p>
         <p className="mon-head__discipline" data-testid="mon-discipline">{MONITOR_DISCIPLINE}</p>
         <details className="mon-head__how">
           <summary>状态怎么判断</summary>
@@ -175,7 +195,7 @@ export default function StrategyMonitor({ now: fixedNow }: { now?: Date } = {}):
             </div>
           ) : null}
           <p className="mon-summary" data-testid="mon-summary">
-            共 {evaluations.length} 条记录：
+            更新状态：共 {evaluations.length} 条记录：
             {counts.map(([s, n], i) => (
               <span key={s}>{i ? '，' : ''}<StatusPill status={s} /> {n} 条</span>
             ))}

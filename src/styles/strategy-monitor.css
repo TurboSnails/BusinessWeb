@@ -147,3 +147,22 @@
   .mon-card { padding: 12px; }
   .mon-facts { grid-template-columns: 1fr; }
 }
+
+/* 检验结论标签：与「研究中」的状态色一致——通过 / 现行用强调色，待判定用中性，未通过用暖色 */
+.mon-verdict {
+  display: inline-block;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.mon-verdict[data-verdict='live'] { color: var(--bg-card); background: var(--accent-ink); }
+.mon-verdict[data-verdict='passed'] { color: var(--accent-ink); background: var(--accent-soft); border-color: var(--accent); }
+.mon-verdict[data-verdict='pending'] { color: var(--text-secondary); background: var(--bg-secondary); border-color: var(--border-subtle); }
+.mon-verdict[data-verdict='failed'] { color: var(--warm-ink); background: var(--accent-warm-soft); }
+.mon-card__verdict { margin: 4px 0 0; font-size: 0.84rem; line-height: 1.6; color: var(--text-secondary); }
+.mon-card__verdict strong { color: var(--text-primary); font-weight: 600; }
+.mon-head__verdict { margin: 8px 0 4px; font-size: 0.88rem; color: var(--text-primary); }

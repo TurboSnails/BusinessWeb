@@ -44,10 +44,31 @@ export interface Evaluation {
   notes?: string[]
 }
 
+/**
+ * 检验结论：监控只看记录是否按时更新，不代表检验通过。这里把每条记录对应研究的结论写明，
+ * 口径以研究登记簿 docs/research/LEDGER.md 与「研究中 / 通过检验」页为准。
+ */
+export type VerdictKind = 'live' | 'passed' | 'pending' | 'failed'
+export const VERDICT_TEXT: Record<VerdictKind, string> = {
+  live: '现行规则',
+  passed: '通过检验',
+  pending: '待判定',
+  failed: '未通过 · 仅记录',
+}
+/** 页面上的排序：现行规则 → 通过检验 → 待判定 → 未通过仅记录 */
+export const VERDICT_ORDER: VerdictKind[] = ['live', 'passed', 'pending', 'failed']
+
+export interface Verdict {
+  kind: VerdictKind
+  /** 一句话说明结论与出处 */
+  text: string
+}
+
 export interface MonitorRecord {
   id: string
   name: string
   ledger: string
+  verdict: Verdict
   market: string
   /** 起始日（白话） */
   start: string
@@ -114,6 +135,7 @@ const macro: MonitorRecord = {
   id: 'macro-posture',
   name: '宏观攻守 v2.2 月末正式定档',
   ledger: 'L-007（审计 L-028）',
+  verdict: { kind: 'live', text: '正式仓位规则（L-007 采用）；过拟合审计 L-028：不能排除优势来自挑选，规则不变、预期打折。' },
   market: '美股',
   start: '2026-11-23 起前推，每月月末正式定档冻结一行',
   cadence: '每个交易日更新当月预估；次月第一次完整运行时冻结上月',
@@ -176,6 +198,7 @@ const vt3: MonitorRecord = {
   id: 'vol-target',
   name: '波动率目标 VT3 影子读数',
   ledger: 'L-019 / L-020',
+  verdict: { kind: 'failed', text: 'L-019 不通过（最好的一种只差 0.002），L-020 确认检验部分成立但不纳入规则；这里只记影子读数。' },
   market: '美股',
   start: '2026-11 起，每月最后一个交易日冻结一行',
   cadence: '每个交易日更新当月读数；月末冻结',
@@ -204,6 +227,7 @@ const defensive: MonitorRecord = {
   id: 'defensive-tilt',
   name: '防守倾斜 ETF 影子运行',
   ledger: 'L-026（按日复核 L-040）',
+  verdict: { kind: 'passed', text: 'L-026 通过（取低波十行业那一种）：好处是效率而非少跌；只进影子跟踪，未写入正式规则。' },
   market: '美股',
   start: '2026-12 至 2027-11，每月一行',
   cadence: 'ETF 行情与研究口径数据齐全后冻结（研究数据约晚 1–2 个月，超过 3 个月仍缺则带缺项冻结）',
@@ -249,6 +273,7 @@ const sector: MonitorRecord = {
   id: 'sector-rotation',
   name: '美股板块轮动 ETF 影子记录',
   ledger: 'L-037（按日复核 L-040）',
+  verdict: { kind: 'passed', text: 'L-037 通过（对等权夏普提升）；只进影子跟踪，未写入正式规则。' },
   market: '美股',
   start: '2026-12 至 2027-11，每月一行',
   cadence: '每月初按上月底数据定入选；10 只 ETF 行情齐全后冻结上月',
@@ -282,6 +307,7 @@ const style: MonitorRecord = {
   id: 'style-rotation',
   name: '风格轮动 ETF 影子记录',
   ledger: 'L-042',
+  verdict: { kind: 'passed', text: 'L-042 两种写法都通过；事后对照显示一直持有五条正向腿与其中一种打平，只进影子跟踪。' },
   market: '美股 / 海外发达市场',
   start: '2026-12 至 2027-11，每月一行',
   cadence: '每月初按上月底为止 12 个月收益选风格；ETF 行情齐全后冻结上月',
@@ -312,6 +338,7 @@ const late: MonitorRecord = {
   id: 'late-cycle',
   name: '牛市后期预警影子读数（含破位封顶记录）',
   ledger: 'L-023～L-025（另记 L-027 破位封顶）',
+  verdict: { kind: 'failed', text: 'L-023～L-025 都不通过；另记的 L-027 破位封顶为「部分成立」，只记影子读数、不操作。' },
   market: '美股',
   start: '2026-11 起，每月一行',
   cadence: '每个交易日更新当月预估；数据齐全后冻结（超过 3 个月仍缺则带缺项冻结）',
@@ -344,6 +371,7 @@ const etf: MonitorRecord = {
   id: 'etf-timing',
   name: 'A 股 ETF「择时 + 只认金叉」影子运行',
   ledger: 'L-003 / L-004（确认 L-056）',
+  verdict: { kind: 'failed', text: 'L-056 确认检验在研究中页归「不通过」：同样平均仓位下波动没有降低（预注册等级「部分确认」）；影子运行照常对照。' },
   market: 'A 股',
   start: '2026-11-13 首份快照，每个交易日一份',
   cadence: '每个工作日收盘后记录冻结名单 76 只的状态',
@@ -389,6 +417,7 @@ const crypto: MonitorRecord = {
   id: 'crypto-l039',
   name: 'BTC 单币择时三年前推',
   ledger: 'L-039',
+  verdict: { kind: 'failed', text: 'L-039 旧史不通过（波动只比持有低 7.8%，门槛 15%）；三年前推照常留档，最终最高为「部分成立」。' },
   market: '加密',
   start: '2026-12-01 至 2029-12-01（UTC），每天一行',
   cadence: '每天 UTC 01:30 追加一行，逐行哈希链接',
@@ -447,6 +476,7 @@ const erp: MonitorRecord = {
   id: 'erp-l057',
   name: 'A 股股债性价比（ERP）三档前推',
   ledger: 'L-057',
+  verdict: { kind: 'failed', text: 'L-057 历史核对不通过（预注册等级「不稳定」）；历史只能证伪，是否成立只看 2026-12 起的前推。' },
   market: 'A 股',
   start: '2026-12-31 收盘后写第一行，每月一行',
   cadence: '每月最后一个交易日收盘后计算，下一交易日开盘前写入；只追加',
@@ -545,6 +575,7 @@ const factorCn: MonitorRecord = {
   id: 'factorlab-cn',
   name: 'A 股因子锁箱候选前推记账',
   ledger: 'L-038（L-043 同批）',
+  verdict: { kind: 'pending', text: 'L-038 / L-043 锁箱候选，待 2026-12 解封确认；确认前不进任何组合。' },
   market: 'A 股',
   start: '2026-12 起，每月一行（锁箱 2026-11-30 结束后）',
   cadence: '每月补行情后手动运行前推记账；已写月份冻结',
@@ -569,6 +600,7 @@ const factorHk: MonitorRecord = {
   id: 'factorlab-hk',
   name: '港股因子候选前推记账',
   ledger: 'L-045',
+  verdict: { kind: 'pending', text: 'L-045 港股候选（等级 B，含幸存者偏差），待算；确认前不进任何组合。' },
   market: '港股',
   start: '2026-12 起，每月一行（锁箱 2026-11-30 结束后）',
   cadence: '每月全量补行情后手动运行前推记账；已写月份冻结',
@@ -590,6 +622,7 @@ const factorUs: MonitorRecord = {
   id: 'factorlab-us',
   name: '美股因子候选前推',
   ledger: 'L-044（预留）',
+  verdict: { kind: 'pending', text: 'L-044 预留，计划 2027-01 预注册，尚未检验。' },
   market: '美股',
   start: '未定',
   cadence: '没有前推记录',

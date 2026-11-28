@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import StrategyMonitor, { MONITOR_DISCIPLINE } from './StrategyMonitor'
-import { MONITOR_RECORDS } from './monitor/records'
+import { MONITOR_RECORDS, VERDICT_ORDER } from './monitor/records'
 
 const PUBLIC = resolve(__dirname, '../../../public')
 // 周六 2026-11-28 12:00 UTC（与仓库里现有数据同日）
@@ -34,6 +34,23 @@ const card = (id: string): HTMLElement => screen.getByTestId(`mon-card-${id}`)
 const statusOf = (id: string): string | null => card(id).getAttribute('data-status')
 
 describe('策略监控页签', () => {
+  it('每条记录标明检验结论：在监控里不等于通过；卡片按 现行规则 → 通过检验 → 待判定 → 未通过仅记录 排序', async () => {
+    stubFetch()
+    render(<StrategyMonitor now={NOW} />)
+    await waitFor(() => expect(screen.getByTestId('mon-summary')).toBeTruthy())
+    expect(screen.getByTestId('mon-verdict-note').textContent).toContain('不等于检验通过')
+    for (const r of MONITOR_RECORDS) {
+      expect(r.verdict.text.length, r.id).toBeGreaterThan(10)
+      expect(screen.getByTestId(`mon-verdict-${r.id}`).textContent).toContain(r.verdict.text)
+    }
+    expect(MONITOR_RECORDS.filter(r => r.verdict.kind === 'passed').map(r => r.id)).toEqual(['defensive-tilt', 'sector-rotation', 'style-rotation'])
+    expect(MONITOR_RECORDS.find(r => r.id === 'macro-posture')?.verdict.kind).toBe('live')
+    const order = screen.getAllByRole('listitem').filter(li => li.classList.contains('mon-card'))
+      .map(li => MONITOR_RECORDS.find(r => `mon-card-${r.id}` === li.getAttribute('data-testid'))!.verdict.kind)
+    expect(order.map(k => VERDICT_ORDER.indexOf(k))).toEqual([...order.map(k => VERDICT_ORDER.indexOf(k))].sort((a, b) => a - b))
+    expect(screen.getByTestId('mon-verdict-summary').textContent).toMatch(/通过检验\s*3 条/)
+  })
+
   it('每条记录一张卡片，写明纪律；名称、起始、最新读数、下一个复核都在', async () => {
     stubFetch()
     render(<StrategyMonitor now={NOW} />)
