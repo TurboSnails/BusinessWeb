@@ -17,6 +17,7 @@ import rotHeat from '../features/strategy-lab/data/rotation-heat.json'
 import tm from '../features/strategy-lab/data/trend-momentum.json'
 import ts from '../features/strategy-lab/data/tier-switch.json'
 import liq from '../features/strategy-lab/data/liquidity-defense.json'
+import rangeComp from '../features/strategy-lab/data/range-compression.json'
 import { pct } from '../features/strategy-lab/LateCycleStudy'
 import StrategyLab, { LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies } from './StrategyLab'
 import { MONITOR_RECORDS } from '../features/strategy-lab/monitor/records'
@@ -165,6 +166,16 @@ describe('研究中页签', () => {
     expect(table.textContent).toContain(liq.candidates.C2.verdict)
     expect(within(screen.getByTestId('lab-liquidity-defense-episodes')).getAllByRole('row')).toHaveLength(liq.candidates.C1.episodes.length + 1)
     expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-liquidity-defense')).not.toBeNull()
+  })
+
+  it('缩量横盘突破（L-048）：确认候选结论与相关表来自研究结果', () => {
+    renderPage(at('cn'))
+    const table = screen.getByTestId('lab-range-compression-table')
+    expect(table.textContent).toContain(rangeComp.candidates.C1.verdict)
+    expect(table.textContent).toContain(rangeComp.candidates.C2.verdict)
+    expect(within(screen.getByTestId('lab-range-compression-corr')).getAllByRole('row')).toHaveLength(5)
+    expect(within(screen.getByTestId('lab-range-compression-explore')).getAllByRole('row')).toHaveLength(3)
+    expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-range-compression')).not.toBeNull()
   })
 
   it('2026-11-28 新增三项（L-049 / L-051 / L-052）：放在对应页签与分组', () => {

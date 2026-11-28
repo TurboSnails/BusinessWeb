@@ -1,0 +1,142 @@
+{
+  "id": "L-048",
+  "generatedFrom": "docs/research/range-compression-2026-11-28/results.json",
+  "generatedAt": "2026-11-28T08:13:27.182Z",
+  "params": {
+    "W": 40,
+    "BAND": 0.1,
+    "VOL_RATIO": 0.75,
+    "EXIT_W": 20,
+    "EXIT_BAND": 0.08,
+    "EXIT_VOL": 0.7,
+    "EXIT_NEAR_HIGH": 0.03,
+    "STOP": 0.15,
+    "MIN_HOLD": 5,
+    "COST": 0.001
+  },
+  "candidates": {
+    "C1": {
+      "verdict": "不通过（信号过稀）",
+      "confirm": true,
+      "gates": {
+        "g1": false,
+        "g2": false,
+        "g3": false,
+        "g4": false,
+        "active": false
+      },
+      "medianAnnual": 0,
+      "medianAnnualB0": 3.55,
+      "medianDd": 0,
+      "medianDdB0": -60,
+      "medianAnnual2011": 0,
+      "medianAnnual2019": 0,
+      "medianAnnualB0_2019": 6.01,
+      "medianTrades": 0,
+      "medianSignals": 0,
+      "medianExposure": 0,
+      "corr": {
+        "nEvents": 14,
+        "rho20": -0.399,
+        "n20": 14,
+        "rho60": 0.028,
+        "n60": 13,
+        "medFwd20": 0.0083,
+        "medFwd60": -0.0214
+      }
+    },
+    "C2": {
+      "verdict": "不通过（信号过稀）",
+      "confirm": true,
+      "gates": {
+        "g1": false,
+        "g2": false,
+        "g3": false,
+        "g4": false,
+        "active": false
+      },
+      "medianAnnual": 0,
+      "medianAnnualB0": 3.55,
+      "medianDd": 0,
+      "medianDdB0": -60,
+      "medianAnnual2011": 0,
+      "medianAnnual2019": 0,
+      "medianAnnualB0_2019": 6.01,
+      "medianTrades": 0,
+      "medianSignals": 0,
+      "medianExposure": 0,
+      "corr": {
+        "nEvents": 14,
+        "rho20": -0.328,
+        "n20": 14,
+        "rho60": 0.094,
+        "n60": 13,
+        "medFwd20": 0.0083,
+        "medFwd60": -0.0214
+      }
+    }
+  },
+  "exploratory": {
+    "E1": {
+      "verdict": "部分成立",
+      "confirm": false,
+      "gates": {
+        "g1": true,
+        "g2": true,
+        "g3": false,
+        "g4": true,
+        "active": true
+      },
+      "medianAnnual": 5.06,
+      "medianAnnualB0": 3.55,
+      "medianDd": -45.8,
+      "medianDdB0": -60,
+      "medianAnnual2011": 6.34,
+      "medianAnnual2019": 3.54,
+      "medianAnnualB0_2019": 6.01,
+      "medianTrades": 12,
+      "medianSignals": 13,
+      "medianExposure": 0.539,
+      "corr": {
+        "nEvents": 183,
+        "rho20": -0.123,
+        "n20": 183,
+        "rho60": -0.097,
+        "n60": 179,
+        "medFwd20": 0.0131,
+        "medFwd60": 0.022
+      }
+    },
+    "E2": {
+      "verdict": "部分成立",
+      "confirm": false,
+      "gates": {
+        "g1": true,
+        "g2": true,
+        "g3": false,
+        "g4": true,
+        "active": true
+      },
+      "medianAnnual": 5.22,
+      "medianAnnualB0": 3.55,
+      "medianDd": -45.8,
+      "medianDdB0": -60,
+      "medianAnnual2011": 7.07,
+      "medianAnnual2019": 3.54,
+      "medianAnnualB0_2019": 6.01,
+      "medianTrades": 12,
+      "medianSignals": 13,
+      "medianExposure": 0.53,
+      "corr": {
+        "nEvents": 178,
+        "rho20": -0.157,
+        "n20": 178,
+        "rho60": -0.153,
+        "n60": 174,
+        "medFwd20": 0.0148,
+        "medFwd60": 0.0245
+      }
+    }
+  },
+  "nTargets": 15
+}
