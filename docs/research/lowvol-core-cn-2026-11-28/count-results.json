@@ -1,0 +1,1636 @@
+{
+ "note": "只看覆盖、日历、事件与信号计数；没有计算任何候选或基准的收益、波动、夏普、回撤。",
+ "files": {
+  "399986": {
+   "file": "perf-399986-20041128-20261128.json",
+   "sha256": "b578368ed5b21854fe86a9badecb736e175e6e40efab4669f3f92831ff6d110c",
+   "fetchedAt": "2026-11-28T13:54:05.732Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=399986&startDate=20041128&endDate=20261128",
+   "bytes": 1819946
+  },
+  "H20269": {
+   "file": "perf-H20269-20041128-20261128.json",
+   "sha256": "286a54710a1a684197c981ff0263a5a541ea101099cfc80742f16bcc0f4fef65",
+   "fetchedAt": "2026-11-28T13:51:44.883Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20269&startDate=20041128&endDate=20261128",
+   "bytes": 2103872
+  },
+  "H30269": {
+   "file": "perf-H30269-20041128-20261128.json",
+   "sha256": "a83d20dc3f79b8744e1d7a6f2660a58f8a61d158fd4ccb672e1fec74a7abb0c7",
+   "fetchedAt": "2026-11-28T13:51:56.036Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H30269&startDate=20041128&endDate=20261128",
+   "bytes": 1970612
+  },
+  "H00300": {
+   "file": "perf-H00300-20041128-20261128.json",
+   "sha256": "e6480cae28ebd41a5990c899dab3e48ef09cfe258e2c83daa76d79f8726f1f22",
+   "fetchedAt": "2026-11-28T13:52:03.538Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20041128&endDate=20261128",
+   "bytes": 1868761
+  },
+  "000300": {
+   "file": "perf-000300-20041128-20261128.json",
+   "sha256": "7e0d03174bb7fdd13e3e2be1b87ead6095ef718b50cf2addb55d478c9d491839",
+   "fetchedAt": "2026-11-28T13:52:20.878Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20041128&endDate=20261128",
+   "bytes": 1788975
+  },
+  "N00300": {
+   "file": "perf-N00300-20041128-20261128.json",
+   "sha256": "5ede200a3e8fc370b7482e1e71dac2035a2657ee49b7b321129f66c06fc8fb05",
+   "fetchedAt": "2026-11-28T13:52:32.378Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=N00300&startDate=20041128&endDate=20261128",
+   "bytes": 1961081
+  },
+  "H00906": {
+   "file": "perf-H00906-20041128-20261128.json",
+   "sha256": "46ad3b4d01e17fcc29e0e0181f568f213c35114cdfae35c1ae366bf862e6876a",
+   "fetchedAt": "2026-11-28T13:52:40.754Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00906&startDate=20041128&endDate=20261128",
+   "bytes": 1885897
+  },
+  "H00985": {
+   "file": "perf-H00985-20041128-20261128.json",
+   "sha256": "77f31a68d38fc17dc9a512bc1bf1008dfa5fc2f72858896c3efd7ea4cf492f33",
+   "fetchedAt": "2026-11-28T13:52:49.672Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00985&startDate=20041128&endDate=20261128",
+   "bytes": 2012293
+  },
+  "H20955": {
+   "file": "perf-H20955-20041128-20261128.json",
+   "sha256": "f454c297d16b1a3f17689889bfed378c7a906e3393396d23426833ddcd9f1b77",
+   "fetchedAt": "2026-11-28T13:52:58.776Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20955&startDate=20041128&endDate=20261128",
+   "bytes": 2157126
+  },
+  "H20740": {
+   "file": "perf-H20740-20041128-20261128.json",
+   "sha256": "13208e741a63dd14cb7d003cc282829a35c30810f0b8b625825efd6355d62b20",
+   "fetchedAt": "2026-11-28T13:53:11.189Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20740&startDate=20041128&endDate=20261128",
+   "bytes": 2215008
+  },
+  "H20782": {
+   "file": "perf-H20782-20041128-20261128.json",
+   "sha256": "6d15829649828a171322ca09a1dbe7b5356942e5b337ffb7580163ece446a28e",
+   "fetchedAt": "2026-11-28T13:53:26.953Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20782&startDate=20041128&endDate=20261128",
+   "bytes": 2261106
+  },
+  "H00803": {
+   "file": "perf-H00803-20041128-20261128.json",
+   "sha256": "f02b9db940d9855ab638539854226f2c4644942c8dc8b2f9d0531b51d5349546",
+   "fetchedAt": "2026-11-28T13:53:35.129Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00803&startDate=20041128&endDate=20261128",
+   "bytes": 2086260
+  },
+  "H00922": {
+   "file": "perf-H00922-20041128-20261128.json",
+   "sha256": "f985f55bb5569d92c47266699d49ca46636cd8d867c38e4bd46bbb282b66503b",
+   "fetchedAt": "2026-11-28T13:53:44.206Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00922&startDate=20041128&endDate=20261128",
+   "bytes": 1941459
+  },
+  "H00015": {
+   "file": "perf-H00015-20041128-20261128.json",
+   "sha256": "a9dd066aa3d8719a86e8606ac10af3bdcc153d59650bbbfbf3a3f21c14d222ff",
+   "fetchedAt": "2026-11-28T13:53:52.812Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00015&startDate=20041128&endDate=20261128",
+   "bytes": 1935235
+  },
+  "H00951": {
+   "file": "perf-H00951-20041128-20261128.json",
+   "sha256": "cd2215f4e69a72d66900c01d7004de533eb53150f198438efdae561ef54b6461",
+   "fetchedAt": "2026-11-28T14:21:17.099Z",
+   "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00951&startDate=20041128&endDate=20261128",
+   "bytes": 1925064
+  }
+ },
+ "coverage": {
+  "399986": {
+   "first": "2005-01-04",
+   "last": "2026-11-27",
+   "rows": 5320,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H20269": {
+   "first": "2005-12-30",
+   "last": "2026-11-27",
+   "rows": 5079,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H30269": {
+   "first": "2006-01-04",
+   "last": "2026-11-27",
+   "rows": 5078,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H00300": {
+   "first": "2004-12-31",
+   "last": "2026-11-27",
+   "rows": 5321,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "000300": {
+   "first": "2004-11-29",
+   "last": "2026-11-27",
+   "rows": 5344,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "N00300": {
+   "first": "2004-12-31",
+   "last": "2026-11-27",
+   "rows": 5321,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H00906": {
+   "first": "2004-12-31",
+   "last": "2026-11-27",
+   "rows": 5321,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H00985": {
+   "first": "2004-12-31",
+   "last": "2026-11-27",
+   "rows": 5321,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H20955": {
+   "first": "2005-12-30",
+   "last": "2026-11-27",
+   "rows": 5079,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H20740": {
+   "first": "2004-12-31",
+   "last": "2026-11-27",
+   "rows": 5320,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H20782": {
+   "first": "2004-12-31",
+   "last": "2026-11-27",
+   "rows": 5321,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H00803": {
+   "first": "2004-12-31",
+   "last": "2026-11-27",
+   "rows": 5321,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H00922": {
+   "first": "2004-12-31",
+   "last": "2026-11-27",
+   "rows": 5321,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H00015": {
+   "first": "2004-12-31",
+   "last": "2026-11-27",
+   "rows": 5321,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  },
+  "H00951": {
+   "first": "2004-12-31",
+   "last": "2026-11-27",
+   "rows": 5321,
+   "duplicates": 0,
+   "nonPositive": 0,
+   "fakeRowsDropped": [
+    "2004-11-28"
+   ],
+   "gapsOver10d": [
+    [
+     "2005-02-04",
+     "2005-02-16",
+     12
+    ],
+    [
+     "2006-01-25",
+     "2006-02-06",
+     12
+    ],
+    [
+     "2020-01-23",
+     "2020-02-03",
+     11
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09",
+     11
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19",
+     11
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24",
+     11
+    ]
+   ]
+  }
+ },
+ "calendar": {
+  "399986": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H20269": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H30269": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H00300": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "000300": {
+   "W1": {
+    "rows": 2391,
+    "refRows": 2392,
+    "missingVsH00300": [
+     "2018-06-18"
+    ],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1220,
+    "refRows": 1221,
+    "missingVsH00300": [
+     "2018-06-18"
+    ],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "N00300": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H00906": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H00985": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H20955": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H20740": {
+   "W1": {
+    "rows": 2391,
+    "refRows": 2392,
+    "missingVsH00300": [
+     "2018-06-18"
+    ],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1220,
+    "refRows": 1221,
+    "missingVsH00300": [
+     "2018-06-18"
+    ],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H20782": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H00803": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H00922": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H00015": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  },
+  "H00951": {
+   "W1": {
+    "rows": 2392,
+    "refRows": 2392,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1a": {
+    "rows": 1221,
+    "refRows": 1221,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W1b": {
+    "rows": 1171,
+    "refRows": 1171,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "W2": {
+    "rows": 746,
+    "refRows": 746,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   },
+   "E1": {
+    "rows": 1931,
+    "refRows": 1931,
+    "missingVsH00300": [],
+    "extraVsH00300": []
+   }
+  }
+ },
+ "stale": {
+  "399986": {
+   "W1identicalCloses": 1,
+   "W1maxRun": 1,
+   "dates": [
+    "2018-06-18"
+   ]
+  },
+  "H20269": {
+   "W1identicalCloses": 1,
+   "W1maxRun": 1,
+   "dates": [
+    "2018-06-18"
+   ]
+  },
+  "H30269": {
+   "W1identicalCloses": 1,
+   "W1maxRun": 1,
+   "dates": [
+    "2018-06-18"
+   ]
+  },
+  "H00300": {
+   "W1identicalCloses": 0,
+   "W1maxRun": 0,
+   "dates": []
+  },
+  "000300": {
+   "W1identicalCloses": 0,
+   "W1maxRun": 0,
+   "dates": []
+  },
+  "N00300": {
+   "W1identicalCloses": 0,
+   "W1maxRun": 0,
+   "dates": []
+  },
+  "H00906": {
+   "W1identicalCloses": 1,
+   "W1maxRun": 1,
+   "dates": [
+    "2019-03-20"
+   ]
+  },
+  "H00985": {
+   "W1identicalCloses": 0,
+   "W1maxRun": 0,
+   "dates": []
+  },
+  "H20955": {
+   "W1identicalCloses": 1,
+   "W1maxRun": 1,
+   "dates": [
+    "2018-06-18"
+   ]
+  },
+  "H20740": {
+   "W1identicalCloses": 0,
+   "W1maxRun": 0,
+   "dates": []
+  },
+  "H20782": {
+   "W1identicalCloses": 0,
+   "W1maxRun": 0,
+   "dates": []
+  },
+  "H00803": {
+   "W1identicalCloses": 1,
+   "W1maxRun": 1,
+   "dates": [
+    "2018-06-18"
+   ]
+  },
+  "H00922": {
+   "W1identicalCloses": 1,
+   "W1maxRun": 1,
+   "dates": [
+    "2018-06-18"
+   ]
+  },
+  "H00015": {
+   "W1identicalCloses": 3,
+   "W1maxRun": 1,
+   "dates": [
+    "2014-10-09",
+    "2017-07-21",
+    "2018-06-18"
+   ]
+  },
+  "H00951": {
+   "W1identicalCloses": 1,
+   "W1maxRun": 1,
+   "dates": [
+    "2018-06-18"
+   ]
+  }
+ },
+ "windows": {
+  "W1": {
+   "calendar": "000300",
+   "from": "2014-01-02",
+   "to": "2023-10-31",
+   "tradingDays": 2391,
+   "monthEnds": 118,
+   "tradingDaysOnH00300Calendar": 2392,
+   "placeboK": 91
+  },
+  "W1a": {
+   "calendar": "000300",
+   "from": "2014-01-02",
+   "to": "2018-12-28",
+   "tradingDays": 1220,
+   "monthEnds": 60,
+   "tradingDaysOnH00300Calendar": 1221
+  },
+  "W1b": {
+   "calendar": "000300",
+   "from": "2019-01-02",
+   "to": "2023-10-31",
+   "tradingDays": 1171,
+   "monthEnds": 58,
+   "tradingDaysOnH00300Calendar": 1171
+  },
+  "W2": {
+   "calendar": "000300",
+   "from": "2023-11-01",
+   "to": "2026-11-27",
+   "tradingDays": 746,
+   "monthEnds": 37,
+   "tradingDaysOnH00300Calendar": 746
+  },
+  "E1": {
+   "calendar": "000300",
+   "from": "2006-01-04",
+   "to": "2013-12-18",
+   "tradingDays": 1931,
+   "monthEnds": 96,
+   "tradingDaysOnH00300Calendar": 1931
+  }
+ },
+ "backfill": {
+  "H30269": {
+   "basicDate": "2005-12-30",
+   "publishDate": "2013-12-19"
+  },
+  "H20269": {
+   "basicDate": "2005-12-30",
+   "publishDate": "2013-12-19"
+  },
+  "W1": {
+   "days": 2392,
+   "preLaunchDays": 0
+  },
+  "W1a": {
+   "days": 1221,
+   "preLaunchDays": 0
+  },
+  "W1b": {
+   "days": 1171,
+   "preLaunchDays": 0
+  },
+  "W2": {
+   "days": 746,
+   "preLaunchDays": 0
+  },
+  "E1": {
+   "days": 1931,
+   "preLaunchDays": 1931
+  },
+  "N00300": {
+   "publishDate": "2013-02-08"
+  }
+ },
+ "episodes": {
+  "rule": "20% 交替峰谷，H00300 日收盘，2004-12-31 起",
+  "matchesScopeCounts": true,
+  "list": [
+   {
+    "peak": "2005-03-08",
+    "trough": "2005-06-03",
+    "confirmedOn": "2005-09-14",
+    "depthFromCountsJson": -0.22
+   },
+   {
+    "peak": "2007-10-16",
+    "trough": "2007-11-28",
+    "confirmedOn": "2008-01-09",
+    "depthFromCountsJson": -0.209
+   },
+   {
+    "peak": "2008-01-14",
+    "trough": "2008-04-21",
+    "confirmedOn": "2008-04-30",
+    "depthFromCountsJson": -0.43
+   },
+   {
+    "peak": "2008-05-05",
+    "trough": "2008-11-04",
+    "confirmedOn": "2008-11-17",
+    "depthFromCountsJson": -0.595
+   },
+   {
+    "peak": "2009-08-03",
+    "trough": "2009-08-31",
+    "confirmedOn": "2009-10-23",
+    "depthFromCountsJson": -0.252
+   },
+   {
+    "peak": "2009-12-07",
+    "trough": "2010-07-05",
+    "confirmedOn": "2010-10-08",
+    "depthFromCountsJson": -0.31
+   },
+   {
+    "peak": "2010-11-08",
+    "trough": "2012-12-03",
+    "confirmedOn": "2013-01-07",
+    "depthFromCountsJson": -0.386
+   },
+   {
+    "peak": "2013-02-06",
+    "trough": "2014-03-20",
+    "confirmedOn": "2014-09-05",
+    "depthFromCountsJson": -0.229
+   },
+   {
+    "peak": "2015-06-08",
+    "trough": "2015-08-26",
+    "confirmedOn": "2015-11-04",
+    "depthFromCountsJson": -0.429
+   },
+   {
+    "peak": "2015-12-22",
+    "trough": "2016-01-28",
+    "confirmedOn": "2016-08-15",
+    "depthFromCountsJson": -0.264
+   },
+   {
+    "peak": "2018-01-24",
+    "trough": "2019-01-03",
+    "confirmedOn": "2019-02-25",
+    "depthFromCountsJson": -0.309
+   },
+   {
+    "peak": "2021-02-10",
+    "trough": "2024-02-02",
+    "confirmedOn": "2024-09-30",
+    "depthFromCountsJson": -0.416
+   },
+   {
+    "peak": "2026-06-22",
+    "trough": "2026-11-25",
+    "confirmedOn": null,
+    "depthFromCountsJson": -0.219
+   }
+  ]
+ },
+ "lSegments": {
+  "W1": [
+   {
+    "peak": "2015-06-08",
+    "end": "2015-08-26",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2015-12-22",
+    "end": "2016-01-28",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2018-01-24",
+    "end": "2019-01-03",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2021-02-10",
+    "end": "2023-10-31",
+    "complete": false,
+    "truncated": true
+   }
+  ],
+  "W1a": [
+   {
+    "peak": "2015-06-08",
+    "end": "2015-08-26",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2015-12-22",
+    "end": "2016-01-28",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2018-01-24",
+    "end": "2018-12-28",
+    "complete": false,
+    "truncated": true
+   }
+  ],
+  "W1b": [
+   {
+    "peak": "2021-02-10",
+    "end": "2023-10-31",
+    "complete": false,
+    "truncated": true
+   }
+  ],
+  "W2": [
+   {
+    "peak": "2026-06-22",
+    "end": "2026-11-25",
+    "complete": false,
+    "truncated": false
+   }
+  ],
+  "E1": [
+   {
+    "peak": "2007-10-16",
+    "end": "2007-11-28",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2008-01-14",
+    "end": "2008-04-21",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2008-05-05",
+    "end": "2008-11-04",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2009-08-03",
+    "end": "2009-08-31",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2009-12-07",
+    "end": "2010-07-05",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2010-11-08",
+    "end": "2012-12-03",
+    "complete": true,
+    "truncated": false
+   },
+   {
+    "peak": "2013-02-06",
+    "end": "2013-12-18",
+    "complete": false,
+    "truncated": true
+   }
+  ],
+  "straddlingW1Start": [
+   {
+    "peak": "2013-02-06",
+    "trough": "2014-03-20"
+   }
+  ]
+ },
+ "forwardWait": {
+  "note": "出发月 2005-01 至 2024-12；第 2 段谷底确认的等待月数。2013 年后的出发月样本有右删失（2026-11 前未见第 2 段则记 null）。",
+  "allStarts": {
+   "n": 240,
+   "missing": 83,
+   "median": 36,
+   "p75": 51.1,
+   "p90": 90,
+   "max": 105
+  },
+  "startsFrom2014": {
+   "n": 132,
+   "missing": 83,
+   "median": 81,
+   "p75": 92.9,
+   "max": 105
+  },
+  "within60m": 132,
+  "within120m": 157
+ },
+ "rates": {
+  "source": "data-raw/erp-timing-cn/raw/em_bond_10y.json（L-057 冻结快照，SHA-256 7a110108…）",
+  "W1months": 118,
+  "rateUpMonths": 51,
+  "rateDownMonths": 67,
+  "flat": 0,
+  "monthEndsWithoutNewValue": 0,
+  "y10_2013_12": [
+   "2013-12-31",
+   4.5518
+  ],
+  "y10_2023_10": [
+   "2023-10-31",
+   2.6938
+  ]
+ },
+ "frozenWindow": {
+  "file": "docs/research/lowvol-core-cn-2026-11-28/frozen-window.json",
+  "sha256": "8adfa2f584723cd84d99ffc738052110568846b737b1b2f9fe2f105ed58a3a38",
+  "days": 20
+ },
+ "methodology": {
+  "file": "raw/prereg/H30269_Index_Methodology_cn.pdf",
+  "url": "https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30269_Index_Methodology_cn.pdf",
+  "sha256": "9bc76f010ba39d87cabf6358cf53c791b6875b82aac0a048f1c2ea74f875c0c8",
+  "version": "V1.1（2020 年 12 月更新）",
+  "note": "官网只提供现行版本，未提供修订记录与旧版本"
+ }
+}
