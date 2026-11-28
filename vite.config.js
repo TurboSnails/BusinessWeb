@@ -11,9 +11,10 @@ import { dailyAnalysisMiddleware } from './server/daily-analysis.mjs'
 import { knowledgeProxyGuard } from './server/knowledge/local-access.mjs'
 import { knowledgePrivateDeny } from './server/knowledge/private-files.mjs'
 import { companyShardsPlugin } from './vite-plugins/companyShards.mjs'
+import { slimJsonPlugin } from './vite-plugins/slimJson.mjs'
 
 export default defineConfig({
-  plugins: [react(), companyShardsPlugin(), { name: 'businessweb-market-api', configureServer(server) { server.middlewares.use(marketMiddleware) } },
+  plugins: [react(), slimJsonPlugin(), companyShardsPlugin(), { name: 'businessweb-market-api', configureServer(server) { server.middlewares.use(marketMiddleware) } },
     { name: 'businessweb-macro-api', configureServer(server) { server.middlewares.use(macroMiddleware) } },
     { name: 'businessweb-ai-token-api', configureServer(server) { server.middlewares.use(rampMiddleware) } },
     { name: 'businessweb-indexes-api', configureServer(server) { server.middlewares.use(indexesMiddleware) } },

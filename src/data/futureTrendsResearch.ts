@@ -11,9 +11,11 @@ export interface ResearchSummary {
   priceDate: string; priceCheckedAt?: string; currency: string; ratio: number | null; up: number | null; down: number | null
   threshold: number | null; breakEven: number | null; winRate: string; expected: number | null
   valuationStatus: string; primaryTrend: string; riskGroup: string; core: boolean
-  moat: string; concern: string; certainty: string; sources: ResearchSource[]
+  moat: string; concern: string; certainty: string
 }
+/** 公司详情（单独请求的完整 JSON）。来源列表只在这里：打包进 JS 的索引去掉了 sources（见 vite-plugins/slimJson.mjs） */
 export interface CompanyResearch extends ResearchSummary {
+  sources: ResearchSource[]
   trends: string[]; period: string; profile: string; segments: string[]; mechanism: string
   drivers: string[]; pros: string[]; cons: string[]; industry: string[]; metrics: string[][]
   growth: string[]; moatAnalysis: string[]; scenarios: ResearchScenario[]; modelNote: string
