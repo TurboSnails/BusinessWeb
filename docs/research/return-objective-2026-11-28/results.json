@@ -1,0 +1,5729 @@
+{
+ "meta": {
+  "study": "RETURN-OBJECTIVE-2026-11-28",
+  "nature": "描述性对照表，不是检验；同一批已用数据上的描述，不是证据",
+  "generatedBy": "docs/research/return-objective-2026-11-28/run.py",
+  "inputs": "inputs.json（build_inputs.py 冻结）",
+  "inputSources": {
+   "macro": {
+    "path": "public/data/macro-posture.json",
+    "sha256": "8254f32175d1c2cd9a6d3007bb15cae2b2bdf394a1cd1a0985f41bb36de50922"
+   },
+   "robustness": {
+    "path": "docs/research/robustness-2026-11-25/inputs.json",
+    "sha256": "701bfabf4fdd329964304a5f1f6a0504ef2ea4bce2e956a7fd5fb57c3c1e7d41"
+   },
+   "daily": {
+    "path": "public/data/macro-posture-daily.json",
+    "sha256": "26bc10eeaa08ac34cbcea7c26d88393a80f07dea912f94151b86b1630f8ca2eb"
+   }
+  },
+  "macroGeneratedAt": "2026-11-28T15:12:20.570Z",
+  "ruleVersion": "v2.2",
+  "mapping": {
+   "M13": {
+    "offense": 1.3,
+    "lean-offense": 1.105,
+    "neutral": 0.9099999999999999,
+    "lean-defense": 0.65,
+    "defense": 0.39
+   },
+   "M13o": {
+    "offense": 1.3,
+    "lean-offense": 0.85,
+    "neutral": 0.7,
+    "lean-defense": 0.5,
+    "defense": 0.3
+   },
+   "v22": {
+    "offense": 1,
+    "lean-offense": 0.85,
+    "neutral": 0.7,
+    "lean-defense": 0.5,
+    "defense": 0.3
+   }
+  },
+  "spreadMain": 0.015,
+  "spreadSensitivity": 0.03,
+  "costSensitivity": 0.001,
+  "liquidation": "NAV ≤ 0 或暴露 ≥ 2.0",
+  "monthly": {
+   "from": "1973-03",
+   "to": "2026-10",
+   "months": 644,
+   "convention": "现行回测：信号月 d → d+2 月收益；标普月均价涨跌 + 股息率 / 12；3 个月国库券现金；月初调回目标"
+  },
+  "daily": {
+   "from": "1973-01-02",
+   "to": "2026-11-27",
+   "days": 13591,
+   "band": 0.05,
+   "carriedMonths": [
+    "2026-11"
+   ],
+   "convention": "t 收盘信号、t+1 收盘执行；目标变化或暴露偏离 ±0.05 时下单；股息与现金按当月月度值平摊"
+  },
+  "reproduceCheck": {
+   "v22CagrVsPage": [
+    0.1013805149020155,
+    0.1013805149020155
+   ],
+   "v22MaxDdVsPage": [
+    -0.19963619623551787,
+    -0.1996
+   ],
+   "v22SharpeVsPage": [
+    0.7100482144724939,
+    0.71
+   ],
+   "buyholdCagrVsPage": [
+    0.11089969094239471,
+    0.11089969094239471
+   ],
+   "buyholdMaxDdVsPage": [
+    -0.48947456352766616,
+    -0.4895
+   ]
+  }
+ },
+ "us": {
+  "monthlyDiffVsBuyhold": {
+   "M13": {
+    "full": {
+     "months": 644,
+     "meanDiffAnnual": 0.0022947049116759993,
+     "trackingError": 0.05170739950383222,
+     "t": 0.3251071038855749
+    },
+    "1973_1999": {
+     "months": 322,
+     "meanDiffAnnual": -0.006691634002933735,
+     "trackingError": 0.0510848163429653,
+     "t": -0.6785434393489407
+    },
+    "2000_2026": {
+     "months": 322,
+     "meanDiffAnnual": 0.011281043826285732,
+     "trackingError": 0.05227312917330168,
+     "t": 1.1179132423437066
+    },
+    "2008": {
+     "months": 12,
+     "meanDiffAnnual": 0.2896453832131877,
+     "trackingError": 0.13671420734825387,
+     "t": 2.1186194824314803
+    },
+    "2020": {
+     "months": 12,
+     "meanDiffAnnual": -0.11279308324364318,
+     "trackingError": 0.05112212772344477,
+     "t": -2.206345632830847
+    },
+    "2022": {
+     "months": 12,
+     "meanDiffAnnual": 0.04034569382473818,
+     "trackingError": 0.06603433665845333,
+     "t": 0.6109805271977902
+    }
+   },
+   "M13o": {
+    "full": {
+     "months": 644,
+     "meanDiffAnnual": -0.009163268621621316,
+     "trackingError": 0.0629165930356963,
+     "t": -1.0669339420779034
+    },
+    "1973_1999": {
+     "months": 322,
+     "meanDiffAnnual": -0.01727208256684852,
+     "trackingError": 0.06253481373111078,
+     "t": -1.430738150287436
+    },
+    "2000_2026": {
+     "months": 322,
+     "meanDiffAnnual": -0.001054454676394108,
+     "trackingError": 0.0633066445827657,
+     "t": -0.08628115192033413
+    },
+    "2008": {
+     "months": 12,
+     "meanDiffAnnual": 0.3323799479495597,
+     "trackingError": 0.15688515597340608,
+     "t": 2.118619482431481
+    },
+    "2020": {
+     "months": 12,
+     "meanDiffAnnual": -0.11879015485171293,
+     "trackingError": 0.07020186913936866,
+     "t": -1.6921223937198038
+    },
+    "2022": {
+     "months": 12,
+     "meanDiffAnnual": 0.0705371531687932,
+     "trackingError": 0.08149729043895883,
+     "t": 0.8655153169984869
+    }
+   },
+   "v22": {
+    "full": {
+     "months": 644,
+     "meanDiffAnnual": -0.013538083649303853,
+     "trackingError": 0.06199740364343748,
+     "t": -1.5996906321250535
+    },
+    "1973_1999": {
+     "months": 322,
+     "meanDiffAnnual": -0.020617741072604938,
+     "trackingError": 0.06183290619171089,
+     "t": -1.7272640535923847
+    },
+    "2000_2026": {
+     "months": 322,
+     "meanDiffAnnual": -0.006458426226002768,
+     "trackingError": 0.062190371350412374,
+     "t": -0.5379487042669585
+    },
+    "2008": {
+     "months": 12,
+     "meanDiffAnnual": 0.3323799479495597,
+     "trackingError": 0.15688515597340608,
+     "t": 2.118619482431481
+    },
+    "2020": {
+     "months": 12,
+     "meanDiffAnnual": -0.13131539084641966,
+     "trackingError": 0.06687581252735979,
+     "t": -1.9635707722085138
+    },
+    "2022": {
+     "months": 12,
+     "meanDiffAnnual": 0.0705371531687932,
+     "trackingError": 0.08149729043895883,
+     "t": 0.8655153169984869
+    }
+   }
+  },
+  "monthly": {
+   "gross": {
+    "M13": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 367.43210520589787,
+       "cagr": 0.11640127930715205,
+       "maxDd": -0.2593673061738543,
+       "vol": 0.1020354318562037,
+       "sharpe": 0.7007611333339313,
+       "longestUnderwater": {
+        "periods": 41,
+        "from": "2000-08",
+        "to": "2004-01",
+        "recovered": true
+       },
+       "avgExposure": 0.8799223602484472,
+       "leveredShare": 0.3944099378881988,
+       "avgExposureWhenLevered": 1.1664173228346455,
+       "financingCostSum": 0.142717125,
+       "financingCostPerYear": 0.002659325310559006,
+       "financingSpreadSum": 0.052837499999999996,
+       "turnoverPerYear": 0.9519875776397516,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 28.259495809356608,
+       "cagr": 0.13407945976961222,
+       "maxDd": -0.2593673061738543,
+       "vol": 0.09794088857023703,
+       "sharpe": 0.6342406636956854,
+       "longestUnderwater": {
+        "periods": 33,
+        "from": "1973-02",
+        "to": "1975-11",
+        "recovered": true
+       },
+       "avgExposure": 0.8300621118012421,
+       "leveredShare": 0.3105590062111801,
+       "avgExposureWhenLevered": 1.1518000000000002,
+       "financingCostSum": 0.081693625,
+       "financingCostPerYear": 0.0030444829192546588,
+       "financingSpreadSum": 0.018975,
+       "turnoverPerYear": 0.8890062111801242,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 11.591881541857605,
+       "cagr": 0.09899866865752216,
+       "maxDd": -0.23064248735018256,
+       "vol": 0.10593881962890171,
+       "sharpe": 0.7629263460243609,
+       "longestUnderwater": {
+        "periods": 41,
+        "from": "2000-08",
+        "to": "2004-01",
+        "recovered": true
+       },
+       "avgExposure": 0.9297826086956521,
+       "leveredShare": 0.4782608695652174,
+       "avgExposureWhenLevered": 1.175909090909091,
+       "financingCostSum": 0.0610235,
+       "financingCostPerYear": 0.002274167701863354,
+       "financingSpreadSum": 0.0338625,
+       "turnoverPerYear": 1.014968944099379,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.16179872602731438,
+       "cagr": -0.16179872602731438,
+       "maxDd": -0.16179872602731438,
+       "vol": 0.08795068549879638,
+       "sharpe": -2.1186194824314803,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.38999999999999996,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.5199999999999999,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.05717081027624582,
+       "cagr": 0.05717081027624582,
+       "maxDd": -0.20878700276217388,
+       "vol": 0.24321325257892865,
+       "sharpe": 0.3405179098044182,
+       "longestUnderwater": {
+        "periods": 10,
+        "from": "2020-02",
+        "to": "2020-12",
+        "recovered": true
+       },
+       "avgExposure": 0.8395833333333332,
+       "leveredShare": 0.3333333333333333,
+       "avgExposureWhenLevered": 1.15375,
+       "financingCostSum": 0.001095125,
+       "financingCostPerYear": 0.001095125,
+       "financingSpreadSum": 0.0007687499999999999,
+       "turnoverPerYear": 1.82,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.10921512344814144,
+       "cagr": -0.10921512344814144,
+       "maxDd": -0.13792234702098438,
+       "vol": 0.09810281993781642,
+       "sharpe": -1.3594028355805161,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.65,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 1.2349999999999999,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "M13o": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 219.22980384044675,
+       "cagr": 0.10574778034225729,
+       "maxDd": -0.19963619623551787,
+       "vol": 0.08327548694980881,
+       "sharpe": 0.7213736305600005,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7141304347826086,
+       "leveredShare": 0.12422360248447205,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.0654625,
+       "financingCostPerYear": 0.001219798136645963,
+       "financingSpreadSum": 0.030000000000000006,
+       "turnoverPerYear": 1.0453416149068324,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 22.10726976337079,
+       "cagr": 0.12414654614049558,
+       "maxDd": -0.19963619623551787,
+       "vol": 0.07887432829560737,
+       "sharpe": 0.653709273072463,
+       "longestUnderwater": {
+        "periods": 27,
+        "from": "1973-02",
+        "to": "1975-05",
+        "recovered": true
+       },
+       "avgExposure": 0.6608695652173913,
+       "leveredShare": 0.07453416149068323,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.03643250000000001,
+       "financingCostPerYear": 0.0013577329192546587,
+       "financingSpreadSum": 0.009000000000000001,
+       "turnoverPerYear": 0.8850931677018634,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 8.53075833258115,
+       "cagr": 0.08765014484065214,
+       "maxDd": -0.1779583934223713,
+       "vol": 0.08732686160092078,
+       "sharpe": 0.7839476516723828,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7673913043478261,
+       "leveredShare": 0.17391304347826086,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.029030000000000004,
+       "financingCostPerYear": 0.0010818633540372673,
+       "financingSpreadSum": 0.021000000000000005,
+       "turnoverPerYear": 1.2055900621118014,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.12337974990151546,
+       "cagr": -0.12337974990151546,
+       "maxDd": -0.12337974990151546,
+       "vol": 0.06778797850766209,
+       "sharpe": -2.1186194824314803,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.3,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.39999999999999997,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.06413418841828622,
+       "cagr": 0.06413418841828622,
+       "maxDd": -0.16044865597090308,
+       "vol": 0.19018856159396058,
+       "sharpe": 0.4038920036476293,
+       "longestUnderwater": {
+        "periods": 9,
+        "from": "2020-02",
+        "to": "2020-11",
+        "recovered": true
+       },
+       "avgExposure": 0.6708333333333334,
+       "leveredShare": 0.08333333333333333,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.00041000000000000005,
+       "financingCostPerYear": 0.00041000000000000005,
+       "financingSpreadSum": 0.00037500000000000006,
+       "turnoverPerYear": 2.0,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.08000207931518899,
+       "cagr": -0.08000207931518899,
+       "maxDd": -0.10658885260165463,
+       "vol": 0.075917959573275,
+       "sharpe": -1.3594028355805163,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.5,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.95,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "v22": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 177.09013783459918,
+       "cagr": 0.1013805149020155,
+       "maxDd": -0.19963619623551787,
+       "vol": 0.0785216548365208,
+       "sharpe": 0.7100482144724939,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.676863354037267,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.7322981366459627,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 20.29146831678764,
+       "cagr": 0.12072315739275075,
+       "maxDd": -0.19963619623551787,
+       "vol": 0.07524582606840279,
+       "sharpe": 0.6410661982263519,
+       "longestUnderwater": {
+        "periods": 27,
+        "from": "1973-02",
+        "to": "1975-05",
+        "recovered": true
+       },
+       "avgExposure": 0.6385093167701863,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.6838509316770187,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 7.3643896787607055,
+       "cagr": 0.08237170848494069,
+       "maxDd": -0.17795839342237096,
+       "vol": 0.08147841737216499,
+       "sharpe": 0.7745417993887095,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7152173913043478,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.7807453416149068,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.12337974990151546,
+       "cagr": -0.12337974990151546,
+       "maxDd": -0.12337974990151546,
+       "vol": 0.06778797850766209,
+       "sharpe": -2.1186194824314803,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.3,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.39999999999999997,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.05150820050121774,
+       "cagr": 0.05150820050121774,
+       "maxDd": -0.16044865597090308,
+       "vol": 0.18705949439433953,
+       "sharpe": 0.34372421710588835,
+       "longestUnderwater": {
+        "periods": 10,
+        "from": "2020-02",
+        "to": "2020-12",
+        "recovered": true
+       },
+       "avgExposure": 0.6458333333333334,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 1.4,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.08000207931518899,
+       "cagr": -0.08000207931518899,
+       "maxDd": -0.10658885260165463,
+       "vol": 0.075917959573275,
+       "sharpe": -1.3594028355805163,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.5,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.95,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "buyhold": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 281.62900687217325,
+       "cagr": 0.11089969094239471,
+       "maxDd": -0.48947456352766616,
+       "vol": 0.1253004427348114,
+       "sharpe": 0.5530624461969013,
+       "longestUnderwater": {
+        "periods": 74,
+        "from": "2000-08",
+        "to": "2006-10",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 31.500069528942653,
+       "cagr": 0.13852747086645145,
+       "maxDd": -0.36950407856897194,
+       "vol": 0.1228123214276982,
+       "sharpe": 0.5595280242225523,
+       "longestUnderwater": {
+        "periods": 38,
+        "from": "1973-02",
+        "to": "1976-04",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 7.696258530169626,
+       "cagr": 0.08394233333406054,
+       "maxDd": -0.48947456352766605,
+       "vol": 0.12754352935876725,
+       "sharpe": 0.546064610733693,
+       "longestUnderwater": {
+        "periods": 74,
+        "from": "2000-08",
+        "to": "2006-10",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.391544915743936,
+       "cagr": -0.391544915743936,
+       "maxDd": -0.391544915743936,
+       "vol": 0.2246480386522203,
+       "sharpe": -2.1186194824314803,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.18486468634718345,
+       "cagr": 0.18486468634718345,
+       "maxDd": -0.1888057717304742,
+       "vol": 0.23671740935878613,
+       "sharpe": 0.8259359186060965,
+       "longestUnderwater": {
+        "periods": 6,
+        "from": "2020-02",
+        "to": "2020-08",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.14963264838782075,
+       "cagr": -0.14963264838782075,
+       "maxDd": -0.19236777921943427,
+       "vol": 0.14748031960761362,
+       "sharpe": -1.170928152135291,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      }
+     }
+    }
+   },
+   "cost0.1%": {
+    "M13": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 349.285468735917,
+       "cagr": 0.11535108046224063,
+       "maxDd": -0.25972366350004084,
+       "vol": 0.10201058980539196,
+       "sharpe": 0.6916633663400159,
+       "longestUnderwater": {
+        "periods": 41,
+        "from": "2000-08",
+        "to": "2004-01",
+        "recovered": true
+       },
+       "avgExposure": 0.8799223602484472,
+       "leveredShare": 0.3944099378881988,
+       "avgExposureWhenLevered": 1.1664173228346455,
+       "financingCostSum": 0.142717125,
+       "financingCostPerYear": 0.002659325310559006,
+       "financingSpreadSum": 0.052837499999999996,
+       "turnoverPerYear": 0.9519875776397516,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 27.57799689712115,
+       "cagr": 0.13308386189045818,
+       "maxDd": -0.25972366350004084,
+       "vol": 0.09792179739473775,
+       "sharpe": 0.625371933020045,
+       "longestUnderwater": {
+        "periods": 33,
+        "from": "1973-02",
+        "to": "1975-11",
+        "recovered": true
+       },
+       "avgExposure": 0.8300621118012421,
+       "leveredShare": 0.3105590062111801,
+       "avgExposureWhenLevered": 1.1518000000000002,
+       "financingCostSum": 0.081693625,
+       "financingCostPerYear": 0.0030444829192546588,
+       "financingSpreadSum": 0.018975,
+       "turnoverPerYear": 0.8890062111801242,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 11.257173586970454,
+       "cagr": 0.09789581736056263,
+       "maxDd": -0.2310525711361633,
+       "vol": 0.10590701109070377,
+       "sharpe": 0.7536102762830093,
+       "longestUnderwater": {
+        "periods": 41,
+        "from": "2000-08",
+        "to": "2004-01",
+        "recovered": true
+       },
+       "avgExposure": 0.9297826086956521,
+       "leveredShare": 0.4782608695652174,
+       "avgExposureWhenLevered": 1.175909090909091,
+       "financingCostSum": 0.0610235,
+       "financingCostPerYear": 0.002274167701863354,
+       "financingSpreadSum": 0.0338625,
+       "turnoverPerYear": 1.014968944099379,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.1622455049905307,
+       "cagr": -0.1622455049905307,
+       "maxDd": -0.1622455049905307,
+       "vol": 0.08801756333584886,
+       "sharpe": -2.1227526045841145,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.38999999999999996,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.5199999999999999,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.05531270990541892,
+       "cagr": 0.05531270990541892,
+       "maxDd": -0.20878700276217388,
+       "vol": 0.2429881130344511,
+       "sharpe": 0.3333447817407379,
+       "longestUnderwater": {
+        "periods": 10,
+        "from": "2020-02",
+        "to": "2020-12",
+        "recovered": true
+       },
+       "avgExposure": 0.8395833333333332,
+       "leveredShare": 0.3333333333333333,
+       "avgExposureWhenLevered": 1.15375,
+       "financingCostSum": 0.001095125,
+       "financingCostPerYear": 0.001095125,
+       "financingSpreadSum": 0.0007687499999999999,
+       "turnoverPerYear": 1.82,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.11034699502683032,
+       "cagr": -0.11034699502683032,
+       "maxDd": -0.13878767347898147,
+       "vol": 0.09836029024691736,
+       "sharpe": -1.3686122265399294,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.65,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 1.2349999999999999,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "M13o": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 207.33516098225044,
+       "cagr": 0.10460436739914503,
+       "maxDd": -0.1999280482796416,
+       "vol": 0.08324572525137704,
+       "sharpe": 0.7092261879459897,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7141304347826086,
+       "leveredShare": 0.12422360248447205,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.0654625,
+       "financingCostPerYear": 0.001219798136645963,
+       "financingSpreadSum": 0.030000000000000006,
+       "turnoverPerYear": 1.0453416149068324,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 21.572350092402765,
+       "cagr": 0.12316575910372718,
+       "maxDd": -0.1999280482796416,
+       "vol": 0.0788208099728446,
+       "sharpe": 0.643076533183514,
+       "longestUnderwater": {
+        "periods": 27,
+        "from": "1973-02",
+        "to": "1975-05",
+        "recovered": true
+       },
+       "avgExposure": 0.6608695652173913,
+       "leveredShare": 0.07453416149068323,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.03643250000000001,
+       "financingCostPerYear": 0.0013577329192546587,
+       "financingSpreadSum": 0.009000000000000001,
+       "turnoverPerYear": 0.8850931677018634,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 8.229661959406277,
+       "cagr": 0.08634972049978717,
+       "maxDd": -0.17829332681441923,
+       "vol": 0.08731333619250216,
+       "sharpe": 0.7703700865390066,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7673913043478261,
+       "leveredShare": 0.17391304347826086,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.029030000000000004,
+       "financingCostPerYear": 0.0010818633540372673,
+       "financingSpreadSum": 0.021000000000000005,
+       "turnoverPerYear": 1.2055900621118014,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.1237369208665301,
+       "cagr": -0.1237369208665301,
+       "maxDd": -0.1237369208665301,
+       "vol": 0.06783760843825296,
+       "sharpe": -2.122752604584115,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.3,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.39999999999999997,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.06207417246061708,
+       "cagr": 0.06207417246061708,
+       "maxDd": -0.16044865597090308,
+       "vol": 0.1898936753415334,
+       "sharpe": 0.39399119984043657,
+       "longestUnderwater": {
+        "periods": 9,
+        "from": "2020-02",
+        "to": "2020-11",
+        "recovered": true
+       },
+       "avgExposure": 0.6708333333333334,
+       "leveredShare": 0.08333333333333333,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.00041000000000000005,
+       "financingCostPerYear": 0.00041000000000000005,
+       "financingSpreadSum": 0.00037500000000000006,
+       "turnoverPerYear": 2.0,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.08089500809269456,
+       "cagr": -0.08089500809269456,
+       "maxDd": -0.10727379318671026,
+       "vol": 0.07611655729518585,
+       "sharpe": -1.3686122265399296,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.5,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.95,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "v22": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 170.29254924461125,
+       "cagr": 0.10058212762108187,
+       "maxDd": -0.1999280482796416,
+       "vol": 0.07850314203894795,
+       "sharpe": 0.7009562145910146,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.676863354037267,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.7322981366459627,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 19.908461080705106,
+       "cagr": 0.11996525373019584,
+       "maxDd": -0.1999280482796416,
+       "vol": 0.07523131828574199,
+       "sharpe": 0.6322028295865181,
+       "longestUnderwater": {
+        "periods": 27,
+        "from": "1973-02",
+        "to": "1975-05",
+        "recovered": true
+       },
+       "avgExposure": 0.6385093167701863,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.6838509316770187,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 7.19249913149681,
+       "cagr": 0.08153446332786829,
+       "maxDd": -0.17829332681441945,
+       "vol": 0.08145435839550022,
+       "sharpe": 0.7652315054107927,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7152173913043478,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.7807453416149068,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.1237369208665301,
+       "cagr": -0.1237369208665301,
+       "maxDd": -0.1237369208665301,
+       "vol": 0.06783760843825296,
+       "sharpe": -2.122752604584115,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.3,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.39999999999999997,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.05007537139765539,
+       "cagr": 0.05007537139765539,
+       "maxDd": -0.16044865597090308,
+       "vol": 0.18688648659149415,
+       "sharpe": 0.33655304182244455,
+       "longestUnderwater": {
+        "periods": 10,
+        "from": "2020-02",
+        "to": "2020-12",
+        "recovered": true
+       },
+       "avgExposure": 0.6458333333333334,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 1.4,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.08089500809269456,
+       "cagr": -0.08089500809269456,
+       "maxDd": -0.10727379318671026,
+       "vol": 0.07611655729518585,
+       "sharpe": -1.3686122265399296,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.5,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.95,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "buyhold": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 281.62900687217325,
+       "cagr": 0.11089969094239471,
+       "maxDd": -0.48947456352766616,
+       "vol": 0.1253004427348114,
+       "sharpe": 0.5530624461969013,
+       "longestUnderwater": {
+        "periods": 74,
+        "from": "2000-08",
+        "to": "2006-10",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 31.500069528942653,
+       "cagr": 0.13852747086645145,
+       "maxDd": -0.36950407856897194,
+       "vol": 0.1228123214276982,
+       "sharpe": 0.5595280242225523,
+       "longestUnderwater": {
+        "periods": 38,
+        "from": "1973-02",
+        "to": "1976-04",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 7.696258530169626,
+       "cagr": 0.08394233333406054,
+       "maxDd": -0.48947456352766605,
+       "vol": 0.12754352935876725,
+       "sharpe": 0.546064610733693,
+       "longestUnderwater": {
+        "periods": 74,
+        "from": "2000-08",
+        "to": "2006-10",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.391544915743936,
+       "cagr": -0.391544915743936,
+       "maxDd": -0.391544915743936,
+       "vol": 0.2246480386522203,
+       "sharpe": -2.1186194824314803,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.18486468634718345,
+       "cagr": 0.18486468634718345,
+       "maxDd": -0.1888057717304742,
+       "vol": 0.23671740935878613,
+       "sharpe": 0.8259359186060965,
+       "longestUnderwater": {
+        "periods": 6,
+        "from": "2020-02",
+        "to": "2020-08",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.14963264838782075,
+       "cagr": -0.14963264838782075,
+       "maxDd": -0.19236777921943427,
+       "vol": 0.14748031960761362,
+       "sharpe": -1.170928152135291,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      }
+     }
+    }
+   },
+   "spread3%": {
+    "M13": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 348.67631232135466,
+       "cagr": 0.1153149074622748,
+       "maxDd": -0.2595798282968774,
+       "vol": 0.10200710224651303,
+       "sharpe": 0.6914539091285096,
+       "longestUnderwater": {
+        "periods": 41,
+        "from": "2000-08",
+        "to": "2004-01",
+        "recovered": true
+       },
+       "avgExposure": 0.8799223602484472,
+       "leveredShare": 0.3944099378881988,
+       "avgExposureWhenLevered": 1.1664173228346455,
+       "financingCostSum": 0.195554625,
+       "financingCostPerYear": 0.0036438750000000004,
+       "financingSpreadSum": 0.10567499999999999,
+       "turnoverPerYear": 0.9519875776397516,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 27.71751938529437,
+       "cagr": 0.13328953677924749,
+       "maxDd": -0.2595798282968774,
+       "vol": 0.09790275414196321,
+       "sharpe": 0.627399756977789,
+       "longestUnderwater": {
+        "periods": 33,
+        "from": "1973-02",
+        "to": "1975-11",
+        "recovered": true
+       },
+       "avgExposure": 0.8300621118012421,
+       "leveredShare": 0.3105590062111801,
+       "avgExposureWhenLevered": 1.1518000000000002,
+       "financingCostSum": 0.100668625,
+       "financingCostPerYear": 0.0037516257763975155,
+       "financingSpreadSum": 0.03795,
+       "turnoverPerYear": 0.8890062111801242,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 11.176410769671712,
+       "cagr": 0.09762536619085171,
+       "maxDd": -0.23064248735018278,
+       "vol": 0.1059126311106534,
+       "sharpe": 0.7512882595776427,
+       "longestUnderwater": {
+        "periods": 41,
+        "from": "2000-08",
+        "to": "2004-01",
+        "recovered": true
+       },
+       "avgExposure": 0.9297826086956521,
+       "leveredShare": 0.4782608695652174,
+       "avgExposureWhenLevered": 1.175909090909091,
+       "financingCostSum": 0.094886,
+       "financingCostPerYear": 0.0035361242236024845,
+       "financingSpreadSum": 0.067725,
+       "turnoverPerYear": 1.014968944099379,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.16179872602731438,
+       "cagr": -0.16179872602731438,
+       "maxDd": -0.16179872602731438,
+       "vol": 0.08795068549879638,
+       "sharpe": -2.1186194824314803,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.38999999999999996,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.5199999999999999,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.0563476735588373,
+       "cagr": 0.0563476735588373,
+       "maxDd": -0.2089182527621739,
+       "vol": 0.24324550914155127,
+       "sharpe": 0.3373115729643716,
+       "longestUnderwater": {
+        "periods": 10,
+        "from": "2020-02",
+        "to": "2020-12",
+        "recovered": true
+       },
+       "avgExposure": 0.8395833333333332,
+       "leveredShare": 0.3333333333333333,
+       "avgExposureWhenLevered": 1.15375,
+       "financingCostSum": 0.001863875,
+       "financingCostPerYear": 0.001863875,
+       "financingSpreadSum": 0.0015374999999999998,
+       "turnoverPerYear": 1.82,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.10921512344814144,
+       "cagr": -0.10921512344814144,
+       "maxDd": -0.13792234702098438,
+       "vol": 0.09810281993781642,
+       "sharpe": -1.3594028355805161,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.65,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 1.2349999999999999,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "M13o": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 212.80984963263515,
+       "cagr": 0.10513838946645881,
+       "maxDd": -0.19963619623551787,
+       "vol": 0.0832312544473517,
+       "sharpe": 0.7152012554723463,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7141304347826086,
+       "leveredShare": 0.12422360248447205,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.09546250000000002,
+       "financingCostPerYear": 0.0017788043478260873,
+       "financingSpreadSum": 0.06000000000000001,
+       "turnoverPerYear": 1.0453416149068324,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 21.904232243241534,
+       "cagr": 0.12377687155832695,
+       "maxDd": -0.19963619623551787,
+       "vol": 0.07882722385856065,
+       "sharpe": 0.6499480768134114,
+       "longestUnderwater": {
+        "periods": 27,
+        "from": "1973-02",
+        "to": "1975-05",
+        "recovered": true
+       },
+       "avgExposure": 0.6608695652173913,
+       "leveredShare": 0.07453416149068323,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.04543250000000001,
+       "financingCostPerYear": 0.0016931366459627332,
+       "financingSpreadSum": 0.018000000000000002,
+       "turnoverPerYear": 0.8850931677018634,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 8.33494942602693,
+       "cagr": 0.08680903725925093,
+       "maxDd": -0.1779583934223714,
+       "vol": 0.08727791185427322,
+       "sharpe": 0.7755444126491898,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7673913043478261,
+       "leveredShare": 0.17391304347826086,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.050030000000000005,
+       "financingCostPerYear": 0.0018644720496894412,
+       "financingSpreadSum": 0.04200000000000001,
+       "turnoverPerYear": 1.2055900621118014,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.12337974990151546,
+       "cagr": -0.12337974990151546,
+       "maxDd": -0.12337974990151546,
+       "vol": 0.06778797850766209,
+       "sharpe": -2.1186194824314803,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.3,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.39999999999999997,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.06375617195050065,
+       "cagr": 0.06375617195050065,
+       "maxDd": -0.16044865597090308,
+       "vol": 0.19008364195202127,
+       "sharpe": 0.40214323696232673,
+       "longestUnderwater": {
+        "periods": 9,
+        "from": "2020-02",
+        "to": "2020-11",
+        "recovered": true
+       },
+       "avgExposure": 0.6708333333333334,
+       "leveredShare": 0.08333333333333333,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.0007850000000000002,
+       "financingCostPerYear": 0.0007850000000000002,
+       "financingSpreadSum": 0.0007500000000000001,
+       "turnoverPerYear": 2.0,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.08000207931518899,
+       "cagr": -0.08000207931518899,
+       "maxDd": -0.10658885260165463,
+       "vol": 0.075917959573275,
+       "sharpe": -1.3594028355805163,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.5,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.95,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "v22": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 177.09013783459918,
+       "cagr": 0.1013805149020155,
+       "maxDd": -0.19963619623551787,
+       "vol": 0.0785216548365208,
+       "sharpe": 0.7100482144724939,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.676863354037267,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.7322981366459627,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 20.29146831678764,
+       "cagr": 0.12072315739275075,
+       "maxDd": -0.19963619623551787,
+       "vol": 0.07524582606840279,
+       "sharpe": 0.6410661982263519,
+       "longestUnderwater": {
+        "periods": 27,
+        "from": "1973-02",
+        "to": "1975-05",
+        "recovered": true
+       },
+       "avgExposure": 0.6385093167701863,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.6838509316770187,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 7.3643896787607055,
+       "cagr": 0.08237170848494069,
+       "maxDd": -0.17795839342237096,
+       "vol": 0.08147841737216499,
+       "sharpe": 0.7745417993887095,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7152173913043478,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.7807453416149068,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.12337974990151546,
+       "cagr": -0.12337974990151546,
+       "maxDd": -0.12337974990151546,
+       "vol": 0.06778797850766209,
+       "sharpe": -2.1186194824314803,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.3,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.39999999999999997,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.05150820050121774,
+       "cagr": 0.05150820050121774,
+       "maxDd": -0.16044865597090308,
+       "vol": 0.18705949439433953,
+       "sharpe": 0.34372421710588835,
+       "longestUnderwater": {
+        "periods": 10,
+        "from": "2020-02",
+        "to": "2020-12",
+        "recovered": true
+       },
+       "avgExposure": 0.6458333333333334,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 1.4,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.08000207931518899,
+       "cagr": -0.08000207931518899,
+       "maxDd": -0.10658885260165463,
+       "vol": 0.075917959573275,
+       "sharpe": -1.3594028355805163,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.5,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.95,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "buyhold": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 281.62900687217325,
+       "cagr": 0.11089969094239471,
+       "maxDd": -0.48947456352766616,
+       "vol": 0.1253004427348114,
+       "sharpe": 0.5530624461969013,
+       "longestUnderwater": {
+        "periods": 74,
+        "from": "2000-08",
+        "to": "2006-10",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 31.500069528942653,
+       "cagr": 0.13852747086645145,
+       "maxDd": -0.36950407856897194,
+       "vol": 0.1228123214276982,
+       "sharpe": 0.5595280242225523,
+       "longestUnderwater": {
+        "periods": 38,
+        "from": "1973-02",
+        "to": "1976-04",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 7.696258530169626,
+       "cagr": 0.08394233333406054,
+       "maxDd": -0.48947456352766605,
+       "vol": 0.12754352935876725,
+       "sharpe": 0.546064610733693,
+       "longestUnderwater": {
+        "periods": 74,
+        "from": "2000-08",
+        "to": "2006-10",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.391544915743936,
+       "cagr": -0.391544915743936,
+       "maxDd": -0.391544915743936,
+       "vol": 0.2246480386522203,
+       "sharpe": -2.1186194824314803,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.18486468634718345,
+       "cagr": 0.18486468634718345,
+       "maxDd": -0.1888057717304742,
+       "vol": 0.23671740935878613,
+       "sharpe": 0.8259359186060965,
+       "longestUnderwater": {
+        "periods": 6,
+        "from": "2020-02",
+        "to": "2020-08",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.14963264838782075,
+       "cagr": -0.14963264838782075,
+       "maxDd": -0.19236777921943427,
+       "vol": 0.14748031960761362,
+       "sharpe": -1.170928152135291,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      }
+     }
+    }
+   },
+   "spread3%_cost0.1%": {
+    "M13": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 331.4522599252378,
+       "cagr": 0.11426565514168097,
+       "maxDd": -0.2599360833674975,
+       "vol": 0.10198217024786904,
+       "sharpe": 0.6823505034358839,
+       "longestUnderwater": {
+        "periods": 41,
+        "from": "2000-08",
+        "to": "2004-01",
+        "recovered": true
+       },
+       "avgExposure": 0.8799223602484472,
+       "leveredShare": 0.3944099378881988,
+       "avgExposureWhenLevered": 1.1664173228346455,
+       "financingCostSum": 0.195554625,
+       "financingCostPerYear": 0.0036438750000000004,
+       "financingSpreadSum": 0.10567499999999999,
+       "turnoverPerYear": 0.9519875776397516,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 27.048611344200033,
+       "cagr": 0.13229458332458943,
+       "maxDd": -0.2599360833674975,
+       "vol": 0.09788358504505396,
+       "sharpe": 0.6185257624489143,
+       "longestUnderwater": {
+        "periods": 33,
+        "from": "1973-02",
+        "to": "1975-11",
+        "recovered": true
+       },
+       "avgExposure": 0.8300621118012421,
+       "leveredShare": 0.3105590062111801,
+       "avgExposureWhenLevered": 1.1518000000000002,
+       "financingCostSum": 0.100668625,
+       "financingCostPerYear": 0.0037516257763975155,
+       "financingSpreadSum": 0.03795,
+       "turnoverPerYear": 0.8890062111801242,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 10.852717264520932,
+       "cagr": 0.0965237920531492,
+       "maxDd": -0.2310525711361634,
+       "vol": 0.10588069205003738,
+       "sharpe": 0.7419665543249379,
+       "longestUnderwater": {
+        "periods": 41,
+        "from": "2000-08",
+        "to": "2004-01",
+        "recovered": true
+       },
+       "avgExposure": 0.9297826086956521,
+       "leveredShare": 0.4782608695652174,
+       "avgExposureWhenLevered": 1.175909090909091,
+       "financingCostSum": 0.094886,
+       "financingCostPerYear": 0.0035361242236024845,
+       "financingSpreadSum": 0.067725,
+       "turnoverPerYear": 1.014968944099379,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.1622455049905307,
+       "cagr": -0.1622455049905307,
+       "maxDd": -0.1622455049905307,
+       "vol": 0.08801756333584886,
+       "sharpe": -2.1227526045841145,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.38999999999999996,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.5199999999999999,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.054490925593279504,
+       "cagr": 0.054490925593279504,
+       "maxDd": -0.2089182527621739,
+       "vol": 0.24302031924008727,
+       "sharpe": 0.33013650927886257,
+       "longestUnderwater": {
+        "periods": 10,
+        "from": "2020-02",
+        "to": "2020-12",
+        "recovered": true
+       },
+       "avgExposure": 0.8395833333333332,
+       "leveredShare": 0.3333333333333333,
+       "avgExposureWhenLevered": 1.15375,
+       "financingCostSum": 0.001863875,
+       "financingCostPerYear": 0.001863875,
+       "financingSpreadSum": 0.0015374999999999998,
+       "turnoverPerYear": 1.82,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.11034699502683032,
+       "cagr": -0.11034699502683032,
+       "maxDd": -0.13878767347898147,
+       "vol": 0.09836029024691736,
+       "sharpe": -1.3686122265399294,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.65,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 1.2349999999999999,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "M13o": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 201.2609971322178,
+       "cagr": 0.10399550981898731,
+       "maxDd": -0.1999280482796416,
+       "vol": 0.08320197581256294,
+       "sharpe": 0.7030384854052687,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7141304347826086,
+       "leveredShare": 0.12422360248447205,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.09546250000000002,
+       "financingCostPerYear": 0.0017788043478260873,
+       "financingSpreadSum": 0.06000000000000001,
+       "turnoverPerYear": 1.0453416149068324,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 21.37398053403428,
+       "cagr": 0.12279634676336237,
+       "maxDd": -0.1999280482796416,
+       "vol": 0.0787740792516736,
+       "sharpe": 0.6393023984537368,
+       "longestUnderwater": {
+        "periods": 27,
+        "from": "1973-02",
+        "to": "1975-05",
+        "recovered": true
+       },
+       "avgExposure": 0.6608695652173913,
+       "leveredShare": 0.07453416149068323,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.04543250000000001,
+       "financingCostPerYear": 0.0016931366459627332,
+       "financingSpreadSum": 0.018000000000000002,
+       "turnoverPerYear": 0.8850931677018634,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 8.040009524659581,
+       "cagr": 0.08550948639429268,
+       "maxDd": -0.17829332681441945,
+       "vol": 0.08726489676683376,
+       "sharpe": 0.7619514626147658,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7673913043478261,
+       "leveredShare": 0.17391304347826086,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.050030000000000005,
+       "financingCostPerYear": 0.0018644720496894412,
+       "financingSpreadSum": 0.04200000000000001,
+       "turnoverPerYear": 1.2055900621118014,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.1237369208665301,
+       "cagr": -0.1237369208665301,
+       "maxDd": -0.1237369208665301,
+       "vol": 0.06783760843825296,
+       "sharpe": -2.122752604584115,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.3,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.39999999999999997,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.06169672688247063,
+       "cagr": 0.06169672688247063,
+       "maxDd": -0.16044865597090308,
+       "vol": 0.18978920340594194,
+       "sharpe": 0.3922332903438004,
+       "longestUnderwater": {
+        "periods": 9,
+        "from": "2020-02",
+        "to": "2020-11",
+        "recovered": true
+       },
+       "avgExposure": 0.6708333333333334,
+       "leveredShare": 0.08333333333333333,
+       "avgExposureWhenLevered": 1.3,
+       "financingCostSum": 0.0007850000000000002,
+       "financingCostPerYear": 0.0007850000000000002,
+       "financingSpreadSum": 0.0007500000000000001,
+       "turnoverPerYear": 2.0,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.08089500809269456,
+       "cagr": -0.08089500809269456,
+       "maxDd": -0.10727379318671026,
+       "vol": 0.07611655729518585,
+       "sharpe": -1.3686122265399296,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.5,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.95,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "v22": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 170.29254924461125,
+       "cagr": 0.10058212762108187,
+       "maxDd": -0.1999280482796416,
+       "vol": 0.07850314203894795,
+       "sharpe": 0.7009562145910146,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.676863354037267,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.7322981366459627,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 19.908461080705106,
+       "cagr": 0.11996525373019584,
+       "maxDd": -0.1999280482796416,
+       "vol": 0.07523131828574199,
+       "sharpe": 0.6322028295865181,
+       "longestUnderwater": {
+        "periods": 27,
+        "from": "1973-02",
+        "to": "1975-05",
+        "recovered": true
+       },
+       "avgExposure": 0.6385093167701863,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.6838509316770187,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 7.19249913149681,
+       "cagr": 0.08153446332786829,
+       "maxDd": -0.17829332681441945,
+       "vol": 0.08145435839550022,
+       "sharpe": 0.7652315054107927,
+       "longestUnderwater": {
+        "periods": 40,
+        "from": "2000-08",
+        "to": "2003-12",
+        "recovered": true
+       },
+       "avgExposure": 0.7152173913043478,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.7807453416149068,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.1237369208665301,
+       "cagr": -0.1237369208665301,
+       "maxDd": -0.1237369208665301,
+       "vol": 0.06783760843825296,
+       "sharpe": -2.122752604584115,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 0.3,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.39999999999999997,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.05007537139765539,
+       "cagr": 0.05007537139765539,
+       "maxDd": -0.16044865597090308,
+       "vol": 0.18688648659149415,
+       "sharpe": 0.33655304182244455,
+       "longestUnderwater": {
+        "periods": 10,
+        "from": "2020-02",
+        "to": "2020-12",
+        "recovered": true
+       },
+       "avgExposure": 0.6458333333333334,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 1.4,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.08089500809269456,
+       "cagr": -0.08089500809269456,
+       "maxDd": -0.10727379318671026,
+       "vol": 0.07611655729518585,
+       "sharpe": -1.3686122265399296,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 0.5,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.95,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "buyhold": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 644,
+       "years": 53.666666666666664,
+       "totalReturn": 281.62900687217325,
+       "cagr": 0.11089969094239471,
+       "maxDd": -0.48947456352766616,
+       "vol": 0.1253004427348114,
+       "sharpe": 0.5530624461969013,
+       "longestUnderwater": {
+        "periods": 74,
+        "from": "2000-08",
+        "to": "2006-10",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "1973_1999": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 31.500069528942653,
+       "cagr": 0.13852747086645145,
+       "maxDd": -0.36950407856897194,
+       "vol": 0.1228123214276982,
+       "sharpe": 0.5595280242225523,
+       "longestUnderwater": {
+        "periods": 38,
+        "from": "1973-02",
+        "to": "1976-04",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2000_2026": {
+       "periods": 322,
+       "years": 26.833333333333332,
+       "totalReturn": 7.696258530169626,
+       "cagr": 0.08394233333406054,
+       "maxDd": -0.48947456352766605,
+       "vol": 0.12754352935876725,
+       "sharpe": 0.546064610733693,
+       "longestUnderwater": {
+        "periods": 74,
+        "from": "2000-08",
+        "to": "2006-10",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2008": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.391544915743936,
+       "cagr": -0.391544915743936,
+       "maxDd": -0.391544915743936,
+       "vol": 0.2246480386522203,
+       "sharpe": -2.1186194824314803,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2007-12",
+        "to": "2008-12",
+        "recovered": false
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2020": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": 0.18486468634718345,
+       "cagr": 0.18486468634718345,
+       "maxDd": -0.1888057717304742,
+       "vol": 0.23671740935878613,
+       "sharpe": 0.8259359186060965,
+       "longestUnderwater": {
+        "periods": 6,
+        "from": "2020-02",
+        "to": "2020-08",
+        "recovered": true
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2022": {
+       "periods": 12,
+       "years": 1.0,
+       "totalReturn": -0.14963264838782075,
+       "cagr": -0.14963264838782075,
+       "maxDd": -0.19236777921943427,
+       "vol": 0.14748031960761362,
+       "sharpe": -1.170928152135291,
+       "longestUnderwater": {
+        "periods": 12,
+        "from": "2021-12",
+        "to": "2022-12",
+        "recovered": false
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      }
+     }
+    }
+   }
+  },
+  "daily": {
+   "gross": {
+    "M13": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 286.27499903115114,
+       "cagr": 0.11072983166233374,
+       "maxDd": -0.3259296364117419,
+       "vol": 0.1402875045357149,
+       "sharpe": 0.5052983295196594,
+       "longestUnderwater": {
+        "periods": 938,
+        "from": "2000-03-24",
+        "to": "2003-12-18",
+        "recovered": true,
+        "calendarDays": 1364
+       },
+       "avgExposure": 0.877642238966364,
+       "leveredShare": 0.3913171449595291,
+       "avgExposureWhenLevered": 1.1633659893246708,
+       "financingCostSum": 0.13913002511093817,
+       "financingCostPerYear": 0.002581258783551083,
+       "financingSpreadSum": 0.051766087932219595,
+       "turnoverPerYear": 1.5349533698624493,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 27.407253038737032,
+       "cagr": 0.13199817775822442,
+       "maxDd": -0.30678262754552865,
+       "vol": 0.1274886710862832,
+       "sharpe": 0.49996474504568256,
+       "longestUnderwater": {
+        "periods": 767,
+        "from": "1973-01-11",
+        "to": "1976-01-26",
+        "recovered": true,
+        "calendarDays": 1110
+       },
+       "avgExposure": 0.8262972014935216,
+       "leveredShare": 0.30294591821779276,
+       "avgExposureWhenLevered": 1.1474276830971062,
+       "financingCostSum": 0.07781544706039233,
+       "financingCostPerYear": 0.0028828574945540413,
+       "financingSpreadSum": 0.018129374609643648,
+       "turnoverPerYear": 1.40116068850432,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 9.112734189378061,
+       "cagr": 0.08979588101252522,
+       "maxDd": -0.3259296364117419,
+       "vol": 0.1520500519639947,
+       "sharpe": 0.5133357590909698,
+       "longestUnderwater": {
+        "periods": 938,
+        "from": "2000-03-24",
+        "to": "2003-12-18",
+        "recovered": true,
+        "calendarDays": 1364
+       },
+       "avgExposure": 0.9294121799560496,
+       "leveredShare": 0.48041968375942073,
+       "avgExposureWhenLevered": 1.1734996340408739,
+       "financingCostSum": 0.061314578050545854,
+       "financingCostPerYear": 0.0022787087538626246,
+       "financingSpreadSum": 0.033636713322575944,
+       "turnoverPerYear": 1.6691680672077687,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.1459967610084395,
+       "cagr": -0.14572052978462835,
+       "maxDd": -0.2029554332923058,
+       "vol": 0.15574878397364708,
+       "sharpe": -1.0208264679495562,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 0.3738665130937478,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.10976614935566383,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.017726743610161355,
+       "cagr": 0.017690098896804063,
+       "maxDd": -0.325929636411742,
+       "vol": 0.2941803883537233,
+       "sharpe": 0.19512895985358958,
+       "longestUnderwater": {
+        "periods": 220,
+        "from": "2020-02-19",
+        "to": "2020-12-31",
+        "recovered": false,
+        "calendarDays": 316
+       },
+       "avgExposure": 0.7782130143187267,
+       "leveredShare": 0.17391304347826086,
+       "avgExposureWhenLevered": 1.109261020259198,
+       "financingCostSum": 0.0005632347324204958,
+       "financingCostPerYear": 0.0005620805628868472,
+       "financingSpreadSum": 0.00030143872931858156,
+       "turnoverPerYear": 1.551730332159657,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.13812480140102357,
+       "cagr": -0.13856463853699497,
+       "maxDd": -0.19292209013538064,
+       "vol": 0.15426864468457166,
+       "sharpe": -1.021433047600532,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 0.6173020395800268,
+       "leveredShare": 0.027888446215139442,
+       "avgExposureWhenLevered": 1.1075957276263355,
+       "financingCostSum": 7.092351712702612e-05,
+       "financingCostPerYear": 7.116707316111618e-05,
+       "financingSpreadSum": 4.707313083652177e-05,
+       "turnoverPerYear": 2.989824844811681,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "M13o": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 175.63392857938277,
+       "cagr": 0.10075238227096506,
+       "maxDd": -0.25454572292973043,
+       "vol": 0.1136374874116719,
+       "sharpe": 0.5142883581641525,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.7148866281872689,
+       "leveredShare": 0.1251655629139073,
+       "avgExposureWhenLevered": 1.2924675019928786,
+       "financingCostSum": 0.06483133529598213,
+       "financingCostPerYear": 0.0012028061775210786,
+       "financingSpreadSum": 0.02960105304976261,
+       "turnoverPerYear": 1.705589028388651,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 22.693674416547154,
+       "cagr": 0.1244146951609264,
+       "maxDd": -0.23789967712856264,
+       "vol": 0.10239305567586564,
+       "sharpe": 0.5280845629505122,
+       "longestUnderwater": {
+        "periods": 589,
+        "from": "1973-01-11",
+        "to": "1975-05-13",
+        "recovered": true,
+        "calendarDays": 852
+       },
+       "avgExposure": 0.6597564840034117,
+       "leveredShare": 0.07386780008793786,
+       "avgExposureWhenLevered": 1.2870138990167486,
+       "financingCostSum": 0.03484236661041996,
+       "financingCostPerYear": 0.0012908179738772582,
+       "financingSpreadSum": 0.008571273281632642,
+       "turnoverPerYear": 1.340590040687994,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 6.454898107995512,
+       "cagr": 0.07751573225583197,
+       "maxDd": -0.25454572292973054,
+       "vol": 0.12389131998568906,
+       "sharpe": 0.5070475099734195,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.7704729993659976,
+       "leveredShare": 0.1768878380375351,
+       "avgExposureWhenLevered": 1.2947637558775646,
+       "financingCostSum": 0.02998896868556217,
+       "financingCostPerYear": 0.0011145167696786308,
+       "financingSpreadSum": 0.021029779768129968,
+       "turnoverPerYear": 2.0717393152975623,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.10873413267516352,
+       "cagr": -0.10852387048846002,
+       "maxDd": -0.15593904646727696,
+       "vol": 0.11485430687356828,
+       "sharpe": -1.0613601564349335,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 0.28472679744305585,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.1186800278460923,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.03008993749342559,
+       "cagr": 0.030027361184836288,
+       "maxDd": -0.2545457229297303,
+       "vol": 0.22880738454857338,
+       "sharpe": 0.22794013414955952,
+       "longestUnderwater": {
+        "periods": 220,
+        "from": "2020-02-19",
+        "to": "2020-12-31",
+        "recovered": false,
+        "calendarDays": 316
+       },
+       "avgExposure": 0.6035541694424735,
+       "leveredShare": 0.007905138339920948,
+       "avgExposureWhenLevered": 1.3056848631174351,
+       "financingCostSum": 4.1452720074258266e-05,
+       "financingCostPerYear": 4.1367775975745444e-05,
+       "financingSpreadSum": 3.473691626334491e-05,
+       "turnoverPerYear": 1.8694202733357865,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.10274401644546594,
+       "cagr": -0.10307800365901221,
+       "maxDd": -0.15049479902106033,
+       "vol": 0.11826777525149935,
+       "sharpe": -1.0326627400688249,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 0.47391679379956436,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 2.2702041563171487,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "v22": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 153.7147376925523,
+       "cagr": 0.09804985165037228,
+       "maxDd": -0.2573922900411463,
+       "vol": 0.10791438666402428,
+       "sharpe": 0.5128867105882773,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.6782797686663059,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 3.249947985930226e-18,
+       "financingCostPerYear": 6.02958044324181e-20,
+       "financingSpreadSum": 1.9102754176721426e-18,
+       "turnoverPerYear": 1.1704777166728417,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 20.433348920598295,
+       "cagr": 0.12024594919864096,
+       "maxDd": -0.23789967712856264,
+       "vol": 0.09823023845272025,
+       "sharpe": 0.5084025283415149,
+       "longestUnderwater": {
+        "periods": 589,
+        "from": "1973-01-11",
+        "to": "1975-05-13",
+        "recovered": true,
+        "calendarDays": 852
+       },
+       "avgExposure": 0.638555398688383,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 1.2704828727731587e-18,
+       "financingCostPerYear": 4.7068046382026186e-20,
+       "financingSpreadSum": 3.237851275083558e-19,
+       "turnoverPerYear": 1.0747563385180199,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 6.218411750105144,
+       "cagr": 0.07622560016342228,
+       "maxDd": -0.2573922900411464,
+       "vol": 0.11682060688747078,
+       "sharpe": 0.5201614641701114,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.7183328758569913,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 1.979465113157067e-18,
+       "financingCostPerYear": 7.356528618036414e-20,
+       "financingSpreadSum": 1.586490290163787e-18,
+       "turnoverPerYear": 1.2665010242866377,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.10873413267516296,
+       "cagr": -0.10852387048845946,
+       "maxDd": -0.1559390464672754,
+       "vol": 0.11485430687356815,
+       "sharpe": -1.0613601564349318,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 0.28472679744305585,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.1186800278460928,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.026156470038661395,
+       "cagr": 0.02610217719965857,
+       "maxDd": -0.25739229004114617,
+       "vol": 0.22477400827352717,
+       "sharpe": 0.2110809019571699,
+       "longestUnderwater": {
+        "periods": 220,
+        "from": "2020-02-19",
+        "to": "2020-12-31",
+        "recovered": false,
+        "calendarDays": 316
+       },
+       "avgExposure": 0.6011376883111104,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 1.2756037462360568,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.10274401644546538,
+       "cagr": -0.10307800365901165,
+       "maxDd": -0.15049479902106078,
+       "vol": 0.1182677752514995,
+       "sharpe": -1.0326627400688189,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 0.4739167937995643,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 2.2702041563171482,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "buyhold": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 258.5938947258705,
+       "cagr": 0.10864384035671826,
+       "maxDd": -0.5525064871934646,
+       "vol": 0.17412691083148918,
+       "sharpe": 0.4269305403266683,
+       "longestUnderwater": {
+        "periods": 1543,
+        "from": "2000-09-01",
+        "to": "2006-10-24",
+        "recovered": true,
+        "calendarDays": 2244
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 31.39992239099518,
+       "cagr": 0.13752690682888136,
+       "maxDd": -0.449730667985517,
+       "vol": 0.15393431409474803,
+       "sharpe": 0.4700687526869025,
+       "longestUnderwater": {
+        "periods": 883,
+        "from": "1973-01-11",
+        "to": "1976-07-12",
+        "recovered": true,
+        "calendarDays": 1278
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 7.012176436509602,
+       "cagr": 0.08040649610595385,
+       "maxDd": -0.5525064871934642,
+       "vol": 0.19226556023850963,
+       "sharpe": 0.3969454378384304,
+       "longestUnderwater": {
+        "periods": 1543,
+        "from": "2000-09-01",
+        "to": "2006-10-24",
+        "recovered": true,
+        "calendarDays": 2244
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.36985794666514293,
+       "cagr": -0.3692613408425698,
+       "maxDd": -0.47684234071459364,
+       "vol": 0.41011654729281477,
+       "sharpe": -0.9516220775533386,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.18433998093694437,
+       "cagr": 0.1839294510408187,
+       "maxDd": -0.33795759668897685,
+       "vol": 0.3446410598588097,
+       "sharpe": 0.6527197681787329,
+       "longestUnderwater": {
+        "periods": 120,
+        "from": "2020-02-19",
+        "to": "2020-08-10",
+        "recovered": true,
+        "calendarDays": 173
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.1816627190411484,
+       "cagr": -0.18222592086710898,
+       "maxDd": -0.2453043325215013,
+       "vol": 0.24167296442477404,
+       "sharpe": -0.7957289121712643,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      }
+     }
+    }
+   },
+   "cost0.1%": {
+    "M13": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 263.60813983183607,
+       "cagr": 0.10903741753547314,
+       "maxDd": -0.3263811300136569,
+       "vol": 0.14030386853207766,
+       "sharpe": 0.49438612877700744,
+       "longestUnderwater": {
+        "periods": 938,
+        "from": "2000-03-24",
+        "to": "2003-12-18",
+        "recovered": true,
+        "calendarDays": 1364
+       },
+       "avgExposure": 0.8778251254613816,
+       "leveredShare": 0.3913171449595291,
+       "avgExposureWhenLevered": 1.163584619177308,
+       "financingCostSum": 0.1393316200624842,
+       "financingCostPerYear": 0.0025849989448784656,
+       "financingSpreadSum": 0.05183535604437994,
+       "turnoverPerYear": 1.5350953194608208,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 26.359789322738045,
+       "cagr": 0.13042367534339228,
+       "maxDd": -0.3069626165387964,
+       "vol": 0.12750949279306836,
+       "sharpe": 0.48898651563160206,
+       "longestUnderwater": {
+        "periods": 770,
+        "from": "1973-01-11",
+        "to": "1976-01-29",
+        "recovered": true,
+        "calendarDays": 1113
+       },
+       "avgExposure": 0.8264759450513797,
+       "leveredShare": 0.30294591821779276,
+       "avgExposureWhenLevered": 1.1476374904879303,
+       "financingCostSum": 0.07792808533134087,
+       "financingCostPerYear": 0.0028870304460160514,
+       "financingSpreadSum": 0.018155173475876314,
+       "turnoverPerYear": 1.401288725378678,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 8.671424611881948,
+       "cagr": 0.08799021257514106,
+       "maxDd": -0.3263811300136569,
+       "vol": 0.15206266171471033,
+       "sharpe": 0.5023995530472639,
+       "longestUnderwater": {
+        "periods": 938,
+        "from": "2000-03-24",
+        "to": "2003-12-18",
+        "recovered": true,
+        "calendarDays": 1364
+       },
+       "avgExposure": 0.9295992436729145,
+       "leveredShare": 0.48041968375942073,
+       "avgExposureWhenLevered": 1.1737238732532675,
+       "financingCostSum": 0.061403534731143336,
+       "financingCostPerYear": 0.002282014759925733,
+       "financingSpreadSum": 0.03368018256850363,
+       "turnoverPerYear": 1.6693239734144067,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.1461101898546905,
+       "cagr": -0.14583376282402172,
+       "maxDd": -0.20306509391711025,
+       "vol": 0.15576233098462117,
+       "sharpe": -1.0215747517317655,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 0.37394150068729193,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.1096578489021872,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.016153769406397123,
+       "cagr": 0.016120402034946135,
+       "maxDd": -0.32638113001365676,
+       "vol": 0.29416259251640975,
+       "sharpe": 0.18988222141993463,
+       "longestUnderwater": {
+        "periods": 220,
+        "from": "2020-02-19",
+        "to": "2020-12-31",
+        "recovered": false,
+        "calendarDays": 316
+       },
+       "avgExposure": 0.7783846828996182,
+       "leveredShare": 0.17391304347826086,
+       "avgExposureWhenLevered": 1.109461940559071,
+       "financingCostSum": 0.0005643045064730402,
+       "financingCostPerYear": 0.000563148144779448,
+       "financingSpreadSum": 0.00030199711712284807,
+       "turnoverPerYear": 1.5521073962752794,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.14071917384541166,
+       "cagr": -0.1411665782439202,
+       "maxDd": -0.19389347457074957,
+       "vol": 0.15416424053704525,
+       "sharpe": -1.0418450876097591,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 0.617449717569684,
+       "leveredShare": 0.027888446215139442,
+       "avgExposureWhenLevered": 1.1078143736562633,
+       "financingCostSum": 7.106764130175355e-05,
+       "financingCostPerYear": 7.131169226776232e-05,
+       "financingSpreadSum": 4.716878847461519e-05,
+       "turnoverPerYear": 2.990398042750263,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "M13o": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 160.29815812634695,
+       "cagr": 0.09889911084084035,
+       "maxDd": -0.2554065428797947,
+       "vol": 0.11364264096264862,
+       "sharpe": 0.4994428765107395,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.7150629255033707,
+       "leveredShare": 0.1251655629139073,
+       "avgExposureWhenLevered": 1.2929764346405173,
+       "financingCostSum": 0.0649348017434997,
+       "financingCostPerYear": 0.0012047257752229017,
+       "financingSpreadSum": 0.0296525237385489,
+       "turnoverPerYear": 1.7057705760326753,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 21.869971895915523,
+       "cagr": 0.12294171136693466,
+       "maxDd": -0.23806360793478953,
+       "vol": 0.10240366867455925,
+       "sharpe": 0.5152393138205612,
+       "longestUnderwater": {
+        "periods": 589,
+        "from": "1973-01-11",
+        "to": "1975-05-13",
+        "recovered": true,
+        "calendarDays": 852
+       },
+       "avgExposure": 0.6599024844227505,
+       "leveredShare": 0.07386780008793786,
+       "avgExposureWhenLevered": 1.2874062763379501,
+       "financingCostSum": 0.034888704492991536,
+       "financingCostPerYear": 0.0012925346704600019,
+       "financingSpreadSum": 0.008582958219235524,
+       "turnoverPerYear": 1.340513010219581,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 6.052835869691485,
+       "cagr": 0.07529786128864102,
+       "maxDd": -0.2554065428797947,
+       "vol": 0.12389150264927865,
+       "sharpe": 0.4904162179524838,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.7706798442994505,
+       "leveredShare": 0.1768878380375351,
+       "avgExposureWhenLevered": 1.2953217644521244,
+       "financingCostSum": 0.030046097250508177,
+       "financingCostPerYear": 0.001116639908501029,
+       "financingSpreadSum": 0.021069565519313375,
+       "turnoverPerYear": 2.07218025667485,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.10885297691782803,
+       "cagr": -0.10864249919362823,
+       "maxDd": -0.15601574172239308,
+       "vol": 0.11484458712519939,
+       "sharpe": -1.0626178275297495,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 0.2847703931448257,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.11860793373737101,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.02815315190351142,
+       "cagr": 0.028094658107786108,
+       "maxDd": -0.2554065428797945,
+       "vol": 0.2286573876254532,
+       "sharpe": 0.21973668350586184,
+       "longestUnderwater": {
+        "periods": 220,
+        "from": "2020-02-19",
+        "to": "2020-12-31",
+        "recovered": false,
+        "calendarDays": 316
+       },
+       "avgExposure": 0.6036567871644825,
+       "leveredShare": 0.007905138339920948,
+       "avgExposureWhenLevered": 1.306284891524557,
+       "financingCostSum": 4.153408756279976e-05,
+       "financingCostPerYear": 4.144897672763009e-05,
+       "financingSpreadSum": 3.4805101309608736e-05,
+       "turnoverPerYear": 1.8701641667292401,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.10478997482709829,
+       "cagr": -0.10513021576952142,
+       "maxDd": -0.15124979475373823,
+       "vol": 0.11818447914236313,
+       "sharpe": -1.0528561227959206,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 0.4740040650210888,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 2.270533729241419,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "v22": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 144.30453591413564,
+       "cagr": 0.09677223014362402,
+       "maxDd": -0.25780195963389685,
+       "vol": 0.10792119479627069,
+       "sharpe": 0.5020722876298681,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.6783879338384613,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 3.195652897271403e-05,
+       "financingCostPerYear": 5.928847568082389e-07,
+       "financingSpreadSum": 1.4662416962942912e-05,
+       "turnoverPerYear": 1.170547243086991,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 19.82361599655217,
+       "cagr": 0.11904882262522465,
+       "maxDd": -0.23806360793478953,
+       "vol": 0.09824081675689766,
+       "sharpe": 0.49747377572440393,
+       "longestUnderwater": {
+        "periods": 589,
+        "from": "1973-01-11",
+        "to": "1975-05-13",
+        "recovered": true,
+        "calendarDays": 852
+       },
+       "avgExposure": 0.6386619270385836,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 1.703584373476077e-05,
+       "financingCostPerYear": 6.31133170110698e-07,
+       "financingSpreadSum": 4.190974711620256e-06,
+       "turnoverPerYear": 1.0748220583041528,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 5.977872428025719,
+       "cagr": 0.07487091653963729,
+       "maxDd": -0.25780195963389685,
+       "vol": 0.116824156522895,
+       "sharpe": 0.5093670579662316,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.7184426913965468,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 1.4920685237953263e-05,
+       "financingCostPerYear": 5.545156983274756e-07,
+       "financingSpreadSum": 1.0471442251322655e-05,
+       "turnoverPerYear": 1.2665743693358718,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.10885297691782947,
+       "cagr": -0.10864249919362967,
+       "maxDd": -0.15601574172239374,
+       "vol": 0.11484458712519933,
+       "sharpe": -1.0626178275297617,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 0.2847703931448259,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.11860793373737093,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.024845500930940068,
+       "cagr": 0.02479396201073758,
+       "maxDd": -0.25780195963389685,
+       "vol": 0.22475185691802355,
+       "sharpe": 0.20540751827848208,
+       "longestUnderwater": {
+        "periods": 220,
+        "from": "2020-02-19",
+        "to": "2020-12-31",
+        "recovered": false,
+        "calendarDays": 316
+       },
+       "avgExposure": 0.6012347529901654,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 2.0742651324882015e-08,
+       "financingCostPerYear": 2.0700145891839223e-08,
+       "financingSpreadSum": 1.738211004878381e-08,
+       "turnoverPerYear": 1.2756633112672937,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.1047899626701535,
+       "cagr": -0.10513020357546521,
+       "maxDd": -0.15124978235030595,
+       "vol": 0.11818447289129884,
+       "sharpe": -1.0528560694061755,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 0.4740040406597747,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 2.2705335617272238,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "buyhold": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 258.5938947258705,
+       "cagr": 0.10864384035671826,
+       "maxDd": -0.5525064871934646,
+       "vol": 0.17412691083148918,
+       "sharpe": 0.4269305403266683,
+       "longestUnderwater": {
+        "periods": 1543,
+        "from": "2000-09-01",
+        "to": "2006-10-24",
+        "recovered": true,
+        "calendarDays": 2244
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 31.39992239099518,
+       "cagr": 0.13752690682888136,
+       "maxDd": -0.449730667985517,
+       "vol": 0.15393431409474803,
+       "sharpe": 0.4700687526869025,
+       "longestUnderwater": {
+        "periods": 883,
+        "from": "1973-01-11",
+        "to": "1976-07-12",
+        "recovered": true,
+        "calendarDays": 1278
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 7.012176436509602,
+       "cagr": 0.08040649610595385,
+       "maxDd": -0.5525064871934642,
+       "vol": 0.19226556023850963,
+       "sharpe": 0.3969454378384304,
+       "longestUnderwater": {
+        "periods": 1543,
+        "from": "2000-09-01",
+        "to": "2006-10-24",
+        "recovered": true,
+        "calendarDays": 2244
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.36985794666514293,
+       "cagr": -0.3692613408425698,
+       "maxDd": -0.47684234071459364,
+       "vol": 0.41011654729281477,
+       "sharpe": -0.9516220775533386,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.18433998093694437,
+       "cagr": 0.1839294510408187,
+       "maxDd": -0.33795759668897685,
+       "vol": 0.3446410598588097,
+       "sharpe": 0.6527197681787329,
+       "longestUnderwater": {
+        "periods": 120,
+        "from": "2020-02-19",
+        "to": "2020-08-10",
+        "recovered": true,
+        "calendarDays": 173
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.1816627190411484,
+       "cagr": -0.18222592086710898,
+       "maxDd": -0.2453043325215013,
+       "vol": 0.24167296442477404,
+       "sharpe": -0.7957289121712643,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      }
+     }
+    }
+   },
+   "spread3%": {
+    "M13": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 272.166924600031,
+       "cagr": 0.10969260147955207,
+       "maxDd": -0.3260202069892555,
+       "vol": 0.14030710855945805,
+       "sharpe": 0.4985890258824504,
+       "longestUnderwater": {
+        "periods": 938,
+        "from": "2000-03-24",
+        "to": "2003-12-18",
+        "recovered": true,
+        "calendarDays": 1364
+       },
+       "avgExposure": 0.877790541366653,
+       "leveredShare": 0.3913171449595291,
+       "avgExposureWhenLevered": 1.1637449719534652,
+       "financingCostSum": 0.19135041170947611,
+       "financingCostPerYear": 0.003550095894594715,
+       "financingSpreadSum": 0.1037711690226772,
+       "turnoverPerYear": 1.5353961312105824,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 26.920196581104044,
+       "cagr": 0.13127313435759747,
+       "maxDd": -0.306839100203255,
+       "vol": 0.12750262018998845,
+       "sharpe": 0.49489960449764087,
+       "longestUnderwater": {
+        "periods": 767,
+        "from": "1973-01-11",
+        "to": "1976-01-26",
+        "recovered": true,
+        "calendarDays": 1110
+       },
+       "avgExposure": 0.8264046278235407,
+       "leveredShare": 0.30294591821779276,
+       "avgExposureWhenLevered": 1.1477822887331588,
+       "financingCostSum": 0.09617414103167114,
+       "financingCostPerYear": 0.0035629987840367057,
+       "financingSpreadSum": 0.03634544284392384,
+       "turnoverPerYear": 1.401236503276604,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 8.78384675073886,
+       "cagr": 0.08845761688889131,
+       "maxDd": -0.3260202069892555,
+       "vol": 0.15207428860821748,
+       "sharpe": 0.5051976228852153,
+       "longestUnderwater": {
+        "periods": 938,
+        "from": "2000-03-24",
+        "to": "2003-12-18",
+        "recovered": true,
+        "calendarDays": 1364
+       },
+       "avgExposure": 0.9296016966946646,
+       "leveredShare": 0.48041968375942073,
+       "avgExposureWhenLevered": 1.1738941156681293,
+       "financingCostSum": 0.09517627067780499,
+       "financingCostPerYear": 0.003537152306173003,
+       "financingSpreadSum": 0.06742572617875336,
+       "turnoverPerYear": 1.669978932574145,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.14599676100843917,
+       "cagr": -0.14572052978462802,
+       "maxDd": -0.2029554332923057,
+       "vol": 0.1557487839736469,
+       "sharpe": -1.0208264679495547,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 0.37386651309374774,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.10976614935566371,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.017396216494726557,
+       "cagr": 0.01736026085798059,
+       "maxDd": -0.32602020698925516,
+       "vol": 0.29419321320337477,
+       "sharpe": 0.19403175460939165,
+       "longestUnderwater": {
+        "periods": 220,
+        "from": "2020-02-19",
+        "to": "2020-12-31",
+        "recovered": false,
+        "calendarDays": 316
+       },
+       "avgExposure": 0.7782555441683547,
+       "leveredShare": 0.17391304347826086,
+       "avgExposureWhenLevered": 1.1095055668945597,
+       "financingCostSum": 0.0008667194803733497,
+       "financingCostPerYear": 0.0008649434158643879,
+       "financingSpreadSum": 0.000604250563433608,
+       "turnoverPerYear": 1.5513472421190349,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.1381657514159621,
+       "cagr": -0.13860570820402118,
+       "maxDd": -0.19296043658335915,
+       "vol": 0.15426999018121845,
+       "sharpe": -1.0217318484330093,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 0.6173026690392568,
+       "leveredShare": 0.027888446215139442,
+       "avgExposureWhenLevered": 1.107618298235863,
+       "financingCostSum": 0.00011802140039866309,
+       "financingCostPerYear": 0.0001184266936692629,
+       "financingSpreadSum": 9.416601095638014e-05,
+       "turnoverPerYear": 2.98987770031797,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "M13o": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 170.73767235473431,
+       "cagr": 0.10017844152611155,
+       "maxDd": -0.2545707146435833,
+       "vol": 0.11364785250817343,
+       "sharpe": 0.5096641357409707,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.7149726130117589,
+       "leveredShare": 0.1251655629139073,
+       "avgExposureWhenLevered": 1.2931544706964762,
+       "financingCostSum": 0.09465589014917124,
+       "financingCostPerYear": 0.001756136733732148,
+       "financingSpreadSum": 0.05934023056035805,
+       "turnoverPerYear": 1.7059692566527522,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 22.51129929984515,
+       "cagr": 0.1240928613336505,
+       "maxDd": -0.23789967712856264,
+       "vol": 0.1023983937454578,
+       "sharpe": 0.5252678023715119,
+       "longestUnderwater": {
+        "periods": 589,
+        "from": "1973-01-11",
+        "to": "1975-05-13",
+        "recovered": true,
+        "calendarDays": 852
+       },
+       "avgExposure": 0.6598077737123255,
+       "leveredShare": 0.07386780008793786,
+       "avgExposureWhenLevered": 1.2877082436276972,
+       "financingCostSum": 0.043519256084102904,
+       "financingCostPerYear": 0.0016122738903254473,
+       "financingSpreadSum": 0.01718367910323237,
+       "turnoverPerYear": 1.3406309199783026,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 6.304473911225466,
+       "cagr": 0.076699753111378,
+       "maxDd": -0.2545707146435833,
+       "vol": 0.12390563742572194,
+       "sharpe": 0.5008899490861258,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.7705939664239111,
+       "leveredShare": 0.1768878380375351,
+       "avgExposureWhenLevered": 1.295447618935962,
+       "financingCostSum": 0.05113663406506833,
+       "financingCostPerYear": 0.001900453356966444,
+       "financingSpreadSum": 0.04215655145712568,
+       "turnoverPerYear": 2.072459962928027,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.10873413267516385,
+       "cagr": -0.10852387048846035,
+       "maxDd": -0.15593904646727708,
+       "vol": 0.11485430687356818,
+       "sharpe": -1.0613601564349413,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 0.28472679744305573,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.1186800278460923,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.030055403231898703,
+       "cagr": 0.029992899782656846,
+       "maxDd": -0.2545707146435835,
+       "vol": 0.22880608212267842,
+       "sharpe": 0.2277942062861712,
+       "longestUnderwater": {
+        "periods": 220,
+        "from": "2020-02-19",
+        "to": "2020-12-31",
+        "recovered": false,
+        "calendarDays": 316
+       },
+       "avgExposure": 0.6035542611376703,
+       "leveredShare": 0.007905138339920948,
+       "avgExposureWhenLevered": 1.3056964625598237,
+       "financingCostSum": 7.619252741074398e-05,
+       "financingCostPerYear": 7.603639518244328e-05,
+       "financingSpreadSum": 6.947646876359634e-05,
+       "turnoverPerYear": 1.8694636025211142,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.10274401644546638,
+       "cagr": -0.10307800365901265,
+       "maxDd": -0.150494799021061,
+       "vol": 0.11826777525149935,
+       "sharpe": -1.0326627400688324,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 0.47391679379956436,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 2.2702041563171482,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "v22": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 153.7147376925523,
+       "cagr": 0.09804985165037228,
+       "maxDd": -0.2573922900411463,
+       "vol": 0.10791438666402428,
+       "sharpe": 0.5128867105882773,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.6782797686663059,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 5.171196526558349e-18,
+       "financingCostPerYear": 9.594044452305771e-20,
+       "financingSpreadSum": 3.8291334901934056e-18,
+       "turnoverPerYear": 1.1704777166728417,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 20.433348920598295,
+       "cagr": 0.12024594919864096,
+       "maxDd": -0.23789967712856264,
+       "vol": 0.09823023845272025,
+       "sharpe": 0.5084025283415149,
+       "longestUnderwater": {
+        "periods": 589,
+        "from": "1973-01-11",
+        "to": "1975-05-13",
+        "recovered": true,
+        "calendarDays": 852
+       },
+       "avgExposure": 0.638555398688383,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 1.5966353739055856e-18,
+       "financingCostPerYear": 5.915113807881277e-20,
+       "financingSpreadSum": 6.485464588279628e-19,
+       "turnoverPerYear": 1.0747563385180199,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 6.218411750105144,
+       "cagr": 0.07622560016342228,
+       "maxDd": -0.2573922900411464,
+       "vol": 0.11682060688747078,
+       "sharpe": 0.5201614641701114,
+       "longestUnderwater": {
+        "periods": 874,
+        "from": "2000-03-24",
+        "to": "2003-09-18",
+        "recovered": true,
+        "calendarDays": 1273
+       },
+       "avgExposure": 0.7183328758569913,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 3.5745611526527634e-18,
+       "financingCostPerYear": 1.3284579375319719e-19,
+       "financingSpreadSum": 3.1805870313654432e-18,
+       "turnoverPerYear": 1.2665010242866377,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.10873413267516296,
+       "cagr": -0.10852387048845946,
+       "maxDd": -0.1559390464672754,
+       "vol": 0.11485430687356815,
+       "sharpe": -1.0613601564349318,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 0.28472679744305585,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.1186800278460928,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.026156470038661395,
+       "cagr": 0.02610217719965857,
+       "maxDd": -0.25739229004114617,
+       "vol": 0.22477400827352717,
+       "sharpe": 0.2110809019571699,
+       "longestUnderwater": {
+        "periods": 220,
+        "from": "2020-02-19",
+        "to": "2020-12-31",
+        "recovered": false,
+        "calendarDays": 316
+       },
+       "avgExposure": 0.6011376883111104,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 1.2756037462360568,
+       "beatsReturn": false,
+       "shallowerDd": true,
+       "meetsObjective": false
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.10274401644546538,
+       "cagr": -0.10307800365901165,
+       "maxDd": -0.15049479902106078,
+       "vol": 0.1182677752514995,
+       "sharpe": -1.0326627400688189,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 0.4739167937995643,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 2.2702041563171482,
+       "beatsReturn": true,
+       "shallowerDd": true,
+       "meetsObjective": true
+      }
+     }
+    },
+    "buyhold": {
+     "liquidated": null,
+     "periods": {
+      "full": {
+       "periods": 13590,
+       "years": 53.90006844626968,
+       "totalReturn": 258.5938947258705,
+       "cagr": 0.10864384035671826,
+       "maxDd": -0.5525064871934646,
+       "vol": 0.17412691083148918,
+       "sharpe": 0.4269305403266683,
+       "longestUnderwater": {
+        "periods": 1543,
+        "from": "2000-09-01",
+        "to": "2006-10-24",
+        "recovered": true,
+        "calendarDays": 2244
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "1973_1999": {
+       "periods": 6823,
+       "years": 26.99247091033539,
+       "totalReturn": 31.39992239099518,
+       "cagr": 0.13752690682888136,
+       "maxDd": -0.449730667985517,
+       "vol": 0.15393431409474803,
+       "sharpe": 0.4700687526869025,
+       "longestUnderwater": {
+        "periods": 883,
+        "from": "1973-01-11",
+        "to": "1976-07-12",
+        "recovered": true,
+        "calendarDays": 1278
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2000_2026": {
+       "periods": 6767,
+       "years": 26.90759753593429,
+       "totalReturn": 7.012176436509602,
+       "cagr": 0.08040649610595385,
+       "maxDd": -0.5525064871934642,
+       "vol": 0.19226556023850963,
+       "sharpe": 0.3969454378384304,
+       "longestUnderwater": {
+        "periods": 1543,
+        "from": "2000-09-01",
+        "to": "2006-10-24",
+        "recovered": true,
+        "calendarDays": 2244
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2008": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": -0.36985794666514293,
+       "cagr": -0.3692613408425698,
+       "maxDd": -0.47684234071459364,
+       "vol": 0.41011654729281477,
+       "sharpe": -0.9516220775533386,
+       "longestUnderwater": {
+        "periods": 253,
+        "from": "2007-12-31",
+        "to": "2008-12-31",
+        "recovered": false,
+        "calendarDays": 366
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2020": {
+       "periods": 253,
+       "years": 1.002053388090349,
+       "totalReturn": 0.18433998093694437,
+       "cagr": 0.1839294510408187,
+       "maxDd": -0.33795759668897685,
+       "vol": 0.3446410598588097,
+       "sharpe": 0.6527197681787329,
+       "longestUnderwater": {
+        "periods": 120,
+        "from": "2020-02-19",
+        "to": "2020-08-10",
+        "recovered": true,
+        "calendarDays": 173
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      },
+      "2022": {
+       "periods": 251,
+       "years": 0.9965776865160849,
+       "totalReturn": -0.1816627190411484,
+       "cagr": -0.18222592086710898,
+       "maxDd": -0.2453043325215013,
+       "vol": 0.24167296442477404,
+       "sharpe": -0.7957289121712643,
+       "longestUnderwater": {
+        "periods": 250,
+        "from": "2022-01-03",
+        "to": "2022-12-30",
+        "recovered": false,
+        "calendarDays": 361
+       },
+       "avgExposure": 1.0,
+       "leveredShare": 0.0,
+       "avgExposureWhenLevered": null,
+       "financingCostSum": 0.0,
+       "financingCostPerYear": 0.0,
+       "financingSpreadSum": 0.0,
+       "turnoverPerYear": 0.0,
+       "beatsReturn": false,
+       "shallowerDd": false,
+       "meetsObjective": null
+      }
+     }
+    }
+   }
+  }
+ },
+ "cn": {
+  "L053": {
+   "rows": [
+    {
+     "study": "L-053",
+     "rule": "C1 股票部分 100% 换成红利低波全收益",
+     "window": "2014-01-02 至 2023-10-31",
+     "ann": 12.45588237697,
+     "maxDd": -42.621798308953,
+     "benchAnn": 6.669017271466,
+     "benchMaxDd": -46.159162326068,
+     "bench": "沪深 300 全收益（H00300，扣 0.20% 年费、5% 红利税口径）",
+     "meets": true,
+     "dataSeen": "已看过：L-053 主窗口（2026-11-28 首次做组合比较，基准腿与 L-057 重叠）"
+    },
+    {
+     "study": "L-053",
+     "rule": "C2 70% 沪深 300 + 30% 红利低波",
+     "window": "2014-01-02 至 2023-10-31",
+     "ann": 8.534452812472,
+     "maxDd": -44.982892273387,
+     "benchAnn": 6.669017271466,
+     "benchMaxDd": -46.159162326068,
+     "bench": "沪深 300 全收益（H00300，扣 0.20% 年费、5% 红利税口径）",
+     "meets": true,
+     "dataSeen": "已看过：L-053 主窗口（2026-11-28 首次做组合比较，基准腿与 L-057 重叠）"
+    },
+    {
+     "study": "L-053",
+     "rule": "C1 股票部分 100% 换成红利低波全收益",
+     "window": "2014-01-02 至 2018-12-28",
+     "ann": 13.649076744514,
+     "maxDd": -42.621798308953,
+     "benchAnn": 7.467131868413,
+     "benchMaxDd": -46.159162326068,
+     "bench": "沪深 300 全收益（H00300，扣 0.20% 年费、5% 红利税口径）",
+     "meets": true,
+     "dataSeen": "已看过：L-053 主窗口（2026-11-28 首次做组合比较，基准腿与 L-057 重叠）"
+    },
+    {
+     "study": "L-053",
+     "rule": "C2 70% 沪深 300 + 30% 红利低波",
+     "window": "2014-01-02 至 2018-12-28",
+     "ann": 9.328989597292,
+     "maxDd": -44.982892273387,
+     "benchAnn": 7.467131868413,
+     "benchMaxDd": -46.159162326068,
+     "bench": "沪深 300 全收益（H00300，扣 0.20% 年费、5% 红利税口径）",
+     "meets": true,
+     "dataSeen": "已看过：L-053 主窗口（2026-11-28 首次做组合比较，基准腿与 L-057 重叠）"
+    },
+    {
+     "study": "L-053",
+     "rule": "C1 股票部分 100% 换成红利低波全收益",
+     "window": "2019-01-02 至 2023-10-31",
+     "ann": 11.226081875424,
+     "maxDd": -19.977279760172,
+     "benchAnn": 5.843809749757,
+     "benchMaxDd": -37.534192633402,
+     "bench": "沪深 300 全收益（H00300，扣 0.20% 年费、5% 红利税口径）",
+     "meets": true,
+     "dataSeen": "已看过：L-053 主窗口（2026-11-28 首次做组合比较，基准腿与 L-057 重叠）"
+    },
+    {
+     "study": "L-053",
+     "rule": "C2 70% 沪深 300 + 30% 红利低波",
+     "window": "2019-01-02 至 2023-10-31",
+     "ann": 7.712810043929,
+     "maxDd": -25.321552418367,
+     "benchAnn": 5.843809749757,
+     "benchMaxDd": -37.534192633402,
+     "bench": "沪深 300 全收益（H00300，扣 0.20% 年费、5% 红利税口径）",
+     "meets": true,
+     "dataSeen": "已看过：L-053 主窗口（2026-11-28 首次做组合比较，基准腿与 L-057 重叠）"
+    },
+    {
+     "study": "L-053",
+     "rule": "C1 股票部分 100% 换成红利低波全收益",
+     "window": "2006-01-05 至 2013-12-18（回填段，只描述）",
+     "ann": 25.111317809272,
+     "maxDd": -66.24957718593,
+     "benchAnn": 14.105550443259,
+     "benchMaxDd": -72.106575240826,
+     "bench": "沪深 300 全收益（H00300，扣 0.20% 年费、5% 红利税口径）",
+     "meets": true,
+     "dataSeen": "已看过：L-053 探索 E1；与 L-056 在 2006–2010 重叠"
+    },
+    {
+     "study": "L-053",
+     "rule": "C2 70% 沪深 300 + 30% 红利低波",
+     "window": "2006-01-05 至 2013-12-18（回填段，只描述）",
+     "ann": 17.50416374491,
+     "maxDd": -69.977553645197,
+     "benchAnn": 14.105550443259,
+     "benchMaxDd": -72.106575240826,
+     "bench": "沪深 300 全收益（H00300，扣 0.20% 年费、5% 红利税口径）",
+     "meets": true,
+     "dataSeen": "已看过：L-053 探索 E1；与 L-056 在 2006–2010 重叠"
+    }
+   ],
+   "level": "C1、C2 预注册等级「不稳定」，按用户要求归「不通过」（未达 G1 / G2 降波动门槛）"
+  },
+  "L056": {
+   "summary": {
+    "window": "2005-07-06 至 2010-12-31",
+    "n": 15,
+    "meetsVsOwnHold": 5,
+    "meetsVsH00300": 9,
+    "medianRuleAnn": 30.589262214023694,
+    "medianHoldAnn": 35.70389669999419,
+    "medianRuleDd": -19.311507165756314,
+    "medianHoldDd": -72.0742927400051,
+    "H00300": {
+     "code": "H00300",
+     "ruleAnn": 27.247987675404552,
+     "ruleDd": -28.185664472576356,
+     "holdAnn": 28.29598588964586,
+     "holdDd": -72.03562459151817,
+     "mAnn": 11.287492350176542,
+     "mDd": -36.57586078624798,
+     "k": 0.3777112939416604,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": false
+    },
+    "dataSeen": "已用：L-056 确认检验（2026-11-28 首次计算，一次性）；11/15 指数为回填、择时分母 52% 回填",
+    "note": "现金记 0；单边 0.1%；平均仓位 33–41%"
+   },
+   "perIndex": [
+    {
+     "code": "H00300",
+     "ruleAnn": 27.247987675404552,
+     "ruleDd": -28.185664472576356,
+     "holdAnn": 28.29598588964586,
+     "holdDd": -72.03562459151817,
+     "mAnn": 11.287492350176542,
+     "mDd": -36.57586078624798,
+     "k": 0.3777112939416604,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": false
+    },
+    {
+     "code": "H00905",
+     "ruleAnn": 33.023302970385295,
+     "ruleDd": -14.859325893796004,
+     "holdAnn": 42.00189179602229,
+     "holdDd": -72.28035888780315,
+     "mAnn": 15.874041228629633,
+     "mDd": -36.20111881051648,
+     "k": 0.37322363500373973,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": true
+    },
+    {
+     "code": "H00852",
+     "ruleAnn": 35.90033143787432,
+     "ruleDd": -17.513297355264555,
+     "holdAnn": 43.25304719578749,
+     "holdDd": -72.47093556783936,
+     "mAnn": 17.298281372902945,
+     "mDd": -38.27111433139399,
+     "k": 0.39715781600598354,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": true
+    },
+    {
+     "code": "H00016",
+     "ruleAnn": 28.753607127539162,
+     "ruleDd": -32.80787833420797,
+     "holdAnn": 21.39423225968944,
+     "holdDd": -72.0742927400051,
+     "mAnn": 8.975305046706294,
+     "mDd": -36.59544622388849,
+     "k": 0.3777112939416604,
+     "meetsVsOwnHold": true,
+     "meetsVsH00300": true
+    },
+    {
+     "code": "H00922",
+     "ruleAnn": 10.514520850287479,
+     "ruleDd": -29.58493194805012,
+     "holdAnn": 29.80878438459811,
+     "holdDd": -71.59697131751601,
+     "mAnn": 10.531790938695163,
+     "mDd": -32.68142410709698,
+     "k": 0.33283470456245323,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": false
+    },
+    {
+     "code": "H00986",
+     "ruleAnn": 38.99236396632584,
+     "ruleDd": -17.85323899807818,
+     "holdAnn": 36.63294274696462,
+     "holdDd": -74.93060988588867,
+     "mAnn": 13.069801315648943,
+     "mDd": -35.69191936982339,
+     "k": 0.3403141361256545,
+     "meetsVsOwnHold": true,
+     "meetsVsH00300": true
+    },
+    {
+     "code": "H00987",
+     "ruleAnn": 42.19888856670402,
+     "ruleDd": -28.877241904416138,
+     "holdAnn": 34.39457322728465,
+     "holdDd": -76.07119681959043,
+     "mAnn": 14.153696916423385,
+     "mDd": -41.27391254456393,
+     "k": 0.3919222139117427,
+     "meetsVsOwnHold": true,
+     "meetsVsH00300": true
+    },
+    {
+     "code": "H00988",
+     "ruleAnn": 34.33434737682002,
+     "ruleDd": -19.311507165756314,
+     "holdAnn": 32.06036315094314,
+     "holdDd": -72.84471842960197,
+     "mAnn": 13.682187165702997,
+     "mDd": -39.61050458381561,
+     "k": 0.40762902019446523,
+     "meetsVsOwnHold": true,
+     "meetsVsH00300": true
+    },
+    {
+     "code": "H00989",
+     "ruleAnn": 30.589262214023694,
+     "ruleDd": -14.166604636250213,
+     "holdAnn": 36.58740966594347,
+     "holdDd": -72.06986824599802,
+     "mAnn": 15.22835253883883,
+     "mDd": -38.756727485768494,
+     "k": 0.4053851907255049,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": true
+    },
+    {
+     "code": "H00990",
+     "ruleAnn": 49.60162371625228,
+     "ruleDd": -13.493601571730885,
+     "holdAnn": 47.37023943068577,
+     "holdDd": -66.06041235506753,
+     "mAnn": 18.347590908289945,
+     "mDd": -33.610148435327936,
+     "k": 0.40014958863126404,
+     "meetsVsOwnHold": true,
+     "meetsVsH00300": true
+    },
+    {
+     "code": "H00991",
+     "ruleAnn": 28.26837761522347,
+     "ruleDd": -16.448085799754697,
+     "holdAnn": 47.35789762115004,
+     "holdDd": -60.33270884765856,
+     "mAnn": 16.528912103943227,
+     "mDd": -26.632046486765184,
+     "k": 0.35976065818997754,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": false
+    },
+    {
+     "code": "H00992",
+     "ruleAnn": 10.210391330563606,
+     "ruleDd": -41.04020289395167,
+     "holdAnn": 30.7680522182479,
+     "holdDd": -74.29260239103395,
+     "mAnn": 11.316230296688868,
+     "mDd": -34.98474703896773,
+     "k": 0.3403141361256545,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": false
+    },
+    {
+     "code": "H00993",
+     "ruleAnn": 34.278038076724094,
+     "ruleDd": -15.601052195211018,
+     "holdAnn": 36.26058526136022,
+     "holdDd": -72.55842604887943,
+     "mAnn": 12.943918845069469,
+     "mDd": -33.79480294603883,
+     "k": 0.3388182498130142,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": true
+    },
+    {
+     "code": "H00994",
+     "ruleAnn": 20.037806979878226,
+     "ruleDd": -23.268448796124584,
+     "holdAnn": 35.70389669999419,
+     "holdDd": -68.55636477161002,
+     "mAnn": 12.950990559049135,
+     "mDd": -31.201583649038955,
+     "k": 0.3462976813762154,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": false
+    },
+    {
+     "code": "H00995",
+     "ruleAnn": 11.516096137997556,
+     "ruleDd": -21.696519469101627,
+     "holdAnn": 17.907182352580797,
+     "holdDd": -62.85565840729288,
+     "mAnn": 7.448627847144063,
+     "mDd": -28.535621537778532,
+     "k": 0.3612565445026178,
+     "meetsVsOwnHold": false,
+     "meetsVsH00300": false
+    }
+   ],
+   "level": "部分确认；页面按用户要求显示「不通过」"
+  },
+  "L004": {
+   "summary": {
+    "全期 2011-01 起": {
+     "hs": {
+      "meetsVsOwnHold": 8,
+      "meetsVsH00300": 7,
+      "medianAnn": 3.7418886021536535,
+      "medianDd": -31.347373901760854
+     },
+     "cyb": {
+      "meetsVsOwnHold": 7,
+      "meetsVsH00300": 6,
+      "medianAnn": 3.2534832629220523,
+      "medianDd": -29.386915582978833
+     },
+     "hold": {
+      "medianAnn": 3.850957851325365,
+      "medianDd": -59.97817530979188,
+      "H00300": {
+       "ann": 3.850957851325365,
+       "dd": -46.058855289830944
+      }
+     }
+    },
+    "2011—2018（规则未见过）": {
+     "hs": {
+      "meetsVsOwnHold": 10,
+      "meetsVsH00300": 10,
+      "medianAnn": 2.9364085652417327,
+      "medianDd": -25.555199887224077
+     },
+     "cyb": {
+      "meetsVsOwnHold": 10,
+      "meetsVsH00300": 8,
+      "medianAnn": 2.9977123367531,
+      "medianDd": -27.63332903259491
+     },
+     "hold": {
+      "medianAnn": 1.360701059780589,
+      "medianDd": -59.224736548258775,
+      "H00300": {
+       "ann": 1.360701059780589,
+       "dd": -46.058855289830944
+      }
+     }
+    },
+    "2019 起（规则设计期）": {
+     "hs": {
+      "meetsVsOwnHold": 3,
+      "meetsVsH00300": 5,
+      "medianAnn": 5.347677762267367,
+      "medianDd": -21.062629037044168
+     },
+     "cyb": {
+      "meetsVsOwnHold": 3,
+      "meetsVsH00300": 5,
+      "medianAnn": 5.254209699840007,
+      "medianDd": -23.76235280915474
+     },
+     "hold": {
+      "medianAnn": 6.6363412156107415,
+      "medianDd": -41.56100719519527,
+      "H00300": {
+       "ann": 6.6363412156107415,
+       "dd": -41.56100719519527
+      }
+     }
+    }
+   },
+   "perIndex": [
+    {
+     "code": "H00300",
+     "name": "300收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 3.850957851325365,
+       "dd": -46.058855289830944
+      },
+      "hs": {
+       "ann": 2.2117031772098006,
+       "dd": -24.308676642645487
+      },
+      "cyb": {
+       "ann": 1.720495333669736,
+       "dd": -25.600274205331107
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": 1.360701059780589,
+       "dd": -46.058855289830944
+      },
+      "hs": {
+       "ann": -0.7809224006865678,
+       "dd": -23.36756128111007
+      },
+      "cyb": {
+       "ann": -1.6398646803994388,
+       "dd": -25.600274205331107
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 6.6363412156107415,
+       "dd": -41.56100719519527
+      },
+      "hs": {
+       "ann": 5.347677762267367,
+       "dd": -15.720144798713187
+      },
+      "cyb": {
+       "ann": 5.254209699840007,
+       "dd": -16.6464431242511
+      }
+     }
+    },
+    {
+     "code": "H00905",
+     "name": "500收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 3.0777675873294053,
+       "dd": -64.14329390404532
+      },
+      "hs": {
+       "ann": 4.76618221880436,
+       "dd": -36.823318122311186
+      },
+      "cyb": {
+       "ann": 6.482290023201176,
+       "dd": -29.386915582978833
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": -1.4636899762053068,
+       "dd": -64.14329390404532
+      },
+      "hs": {
+       "ann": 2.7424717557393397,
+       "dd": -25.555199887224077
+      },
+      "cyb": {
+       "ann": 4.858711791687842,
+       "dd": -25.932221015635204
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 8.029913501576512,
+       "dd": -39.631898370465905
+      },
+      "hs": {
+       "ann": 6.871099428579175,
+       "dd": -36.823318122311186
+      },
+      "cyb": {
+       "ann": 8.168895568709944,
+       "dd": -29.386915582978833
+      }
+     }
+    },
+    {
+     "code": "H00852",
+     "name": "中证1000全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 2.3762417134229663,
+       "dd": -71.78888277492719
+      },
+      "hs": {
+       "ann": 5.127848596924367,
+       "dd": -35.618964919418126
+      },
+      "cyb": {
+       "ann": 2.8936752187485038,
+       "dd": -41.7762793549111
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": -1.521236912616053,
+       "dd": -71.78888277492719
+      },
+      "hs": {
+       "ann": 4.286962243925507,
+       "dd": -34.02752030580836
+      },
+      "cyb": {
+       "ann": 0.206085088361041,
+       "dd": -37.23227102525919
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 6.563069414365841,
+       "dd": -45.58342556833567
+      },
+      "hs": {
+       "ann": 5.9980945817803555,
+       "dd": -35.618964919418126
+      },
+      "cyb": {
+       "ann": 5.702455532088835,
+       "dd": -35.487511318411045
+      }
+     }
+    },
+    {
+     "code": "H00016",
+     "name": "50收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 4.971934390342048,
+       "dd": -43.79598751341243
+      },
+      "hs": {
+       "ann": 0.11633382487854504,
+       "dd": -32.24338723638919
+      },
+      "cyb": {
+       "ann": -0.13366204017618566,
+       "dd": -29.184621533809963
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": 4.4542705084922085,
+       "dd": -43.79598751341243
+      },
+      "hs": {
+       "ann": -1.7147675855219147,
+       "dd": -25.26099629637314
+      },
+      "cyb": {
+       "ann": -1.7451292108569327,
+       "dd": -29.184621533809963
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 5.688050677468004,
+       "dd": -40.53640238704177
+      },
+      "hs": {
+       "ann": 2.011276735622647,
+       "dd": -16.20507680819998
+      },
+      "cyb": {
+       "ann": 1.5298921070828309,
+       "dd": -26.237038535124636
+      }
+     }
+    },
+    {
+     "code": "H00922",
+     "name": "中红收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 7.876640470376195,
+       "dd": -45.65929625735093
+      },
+      "hs": {
+       "ann": 3.492447246066721,
+       "dd": -21.72152528157524
+      },
+      "cyb": {
+       "ann": 4.9115203898050686,
+       "dd": -22.995702482861436
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": 5.871936431007563,
+       "dd": -45.65929625735093
+      },
+      "hs": {
+       "ann": 1.5145292674506372,
+       "dd": -21.72152528157524
+      },
+      "cyb": {
+       "ann": 5.448256847653843,
+       "dd": -22.995702482861436
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 10.17813639736418,
+       "dd": -20.526223228346975
+      },
+      "hs": {
+       "ann": 5.547143046256164,
+       "dd": -11.095694490492292
+      },
+      "cyb": {
+       "ann": 4.377883221507939,
+       "dd": -10.428831386090708
+      }
+     }
+    },
+    {
+     "code": "H00986",
+     "name": "全指能源全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 0.42950865296507157,
+       "dd": -63.89533463605276
+      },
+      "hs": {
+       "ann": 1.4977228368621809,
+       "dd": -45.086872404041635
+      },
+      "cyb": {
+       "ann": 1.937956999729562,
+       "dd": -33.25811107377229
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": -9.950012348358417,
+       "dd": -59.224736548258775
+      },
+      "hs": {
+       "ann": -3.785027940977237,
+       "dd": -36.82092588321743
+      },
+      "cyb": {
+       "ann": -2.717314589827402,
+       "dd": -33.25811107377229
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 12.366676741205662,
+       "dd": -33.92378185069289
+      },
+      "hs": {
+       "ann": 7.163074298517169,
+       "dd": -17.405691619184672
+      },
+      "cyb": {
+       "ann": 6.897887147520043,
+       "dd": -17.86231250757504
+      }
+     }
+    },
+    {
+     "code": "H00987",
+     "name": "全指材料全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 1.9552904665700144,
+       "dd": -58.85597875122279
+      },
+      "hs": {
+       "ann": 8.091579546705852,
+       "dd": -22.280100888847088
+      },
+      "cyb": {
+       "ann": 6.805969126013811,
+       "dd": -22.99082704053529
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": -5.3524344992756046,
+       "dd": -58.44585075836481
+      },
+      "hs": {
+       "ann": 6.125820459692477,
+       "dd": -22.280100888847088
+      },
+      "cyb": {
+       "ann": 4.9613733823879125,
+       "dd": -22.99082704053529
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 10.09811415460533,
+       "dd": -50.61839131502446
+      },
+      "hs": {
+       "ann": 10.140365736838275,
+       "dd": -15.447760298375679
+      },
+      "cyb": {
+       "ann": 8.725144711931176,
+       "dd": -15.447760298375657
+      }
+     }
+    },
+    {
+     "code": "H00988",
+     "name": "全指工业全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 0.7440323991744879,
+       "dd": -68.72577062723852
+      },
+      "hs": {
+       "ann": 6.823531237898139,
+       "dd": -29.126751602599153
+      },
+      "cyb": {
+       "ann": 4.9838526330439725,
+       "dd": -28.729663093779088
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": -3.570901253981673,
+       "dd": -68.72577062723852
+      },
+      "hs": {
+       "ann": 2.9364085652417327,
+       "dd": -29.126751602599153
+      },
+      "cyb": {
+       "ann": 1.3093900863953678,
+       "dd": -28.729663093779088
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 5.398920263566942,
+       "dd": -46.456463380490455
+      },
+      "hs": {
+       "ann": 10.934644895822165,
+       "dd": -13.564656461744551
+      },
+      "cyb": {
+       "ann": 8.86160057002332,
+       "dd": -13.913798290322122
+      }
+     }
+    },
+    {
+     "code": "H00989",
+     "name": "全指可选全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 2.208670230933585,
+       "dd": -60.5418810734466
+      },
+      "hs": {
+       "ann": 2.744303373505641,
+       "dd": -25.240284447856
+      },
+      "cyb": {
+       "ann": 3.217559124983871,
+       "dd": -35.677494420556584
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": -0.21364918213930828,
+       "dd": -60.506109380040506
+      },
+      "hs": {
+       "ann": 3.4095731908146076,
+       "dd": -25.240284447856
+      },
+      "cyb": {
+       "ann": 6.445518262522021,
+       "dd": -26.33927848872726
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 4.871972158702498,
+       "dd": -36.89765094303821
+      },
+      "hs": {
+       "ann": 2.077797924656788,
+       "dd": -24.115840018426805
+      },
+      "cyb": {
+       "ann": 0.04469300910363572,
+       "dd": -35.677494420556584
+      }
+     }
+    },
+    {
+     "code": "H00990",
+     "name": "全指消费全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 4.498606133809235,
+       "dd": -59.17688324931733
+      },
+      "hs": {
+       "ann": 3.7418886021536535,
+       "dd": -31.7283899203858
+      },
+      "cyb": {
+       "ann": 3.2534832629220523,
+       "dd": -33.06600761250772
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": 4.06217412465899,
+       "dd": -45.253038083595044
+      },
+      "hs": {
+       "ann": 5.796361620811452,
+       "dd": -24.725233586628715
+      },
+      "cyb": {
+       "ann": 6.053284616894583,
+       "dd": -31.329356240992944
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 5.068528503708403,
+       "dd": -59.17688324931733
+      },
+      "hs": {
+       "ann": 1.7025464437089077,
+       "dd": -30.433178850873553
+      },
+      "cyb": {
+       "ann": 0.4910392557395671,
+       "dd": -33.06600761250772
+      }
+     }
+    },
+    {
+     "code": "H00991",
+     "name": "全指医药全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 2.562249079610379,
+       "dd": -55.865123383903814
+      },
+      "hs": {
+       "ann": -1.1373044821776368,
+       "dd": -38.44126872408889
+      },
+      "cyb": {
+       "ann": 0.2960840499840911,
+       "dd": -45.725888172106565
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": 2.184940166904603,
+       "dd": -50.95789268424207
+      },
+      "hs": {
+       "ann": -1.0141335589562317,
+       "dd": -29.225961120894627
+      },
+      "cyb": {
+       "ann": 2.9977123367531,
+       "dd": -23.414479012795773
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 3.354029180279805,
+       "dd": -55.865123383903814
+      },
+      "hs": {
+       "ann": -1.2642173164828407,
+       "dd": -38.44126872408889
+      },
+      "cyb": {
+       "ann": -2.3748724110824515,
+       "dd": -45.725888172106565
+      }
+     }
+    },
+    {
+     "code": "H00992",
+     "name": "金融地产全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 5.61772009094752,
+       "dd": -42.831432554455795
+      },
+      "hs": {
+       "ann": 3.0991907917216954,
+       "dd": -31.347373901760854
+      },
+      "cyb": {
+       "ann": 1.3597229395080346,
+       "dd": -33.08956432034827
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": 5.877713684144492,
+       "dd": -42.831432554455795
+      },
+      "hs": {
+       "ann": 1.1247979908163508,
+       "dd": -27.078985318918626
+      },
+      "cyb": {
+       "ann": -2.4951361334984767,
+       "dd": -29.59160233908049
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 5.535727305453686,
+       "dd": -34.27782774623179
+      },
+      "hs": {
+       "ann": 5.149596004932011,
+       "dd": -21.062629037044168
+      },
+      "cyb": {
+       "ann": 5.433541815793763,
+       "dd": -19.43800473814683
+      }
+     }
+    },
+    {
+     "code": "H00993",
+     "name": "全指信息全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 5.731930258081808,
+       "dd": -69.20557583024454
+      },
+      "hs": {
+       "ann": 11.28795491752439,
+       "dd": -31.615705425940778
+      },
+      "cyb": {
+       "ann": 8.023157548845505,
+       "dd": -40.52989431887733
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": 0.7644770803098,
+       "dd": -69.20557583024454
+      },
+      "hs": {
+       "ann": 3.3657994943159686,
+       "dd": -31.615705425940778
+      },
+      "cyb": {
+       "ann": -1.6520553936548832,
+       "dd": -40.47036468356089
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 11.078787600359764,
+       "dd": -53.76387621737479
+      },
+      "hs": {
+       "ann": 19.978446801582052,
+       "dd": -23.762352809154763
+      },
+      "cyb": {
+       "ann": 18.84086418525721,
+       "dd": -23.76235280915474
+      }
+     }
+    },
+    {
+     "code": "H00994",
+     "name": "全指通信全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 7.227454094367358,
+       "dd": -59.97817530979188
+      },
+      "hs": {
+       "ann": 4.865017769379043,
+       "dd": -30.853080458795134
+      },
+      "cyb": {
+       "ann": 5.259368021142263,
+       "dd": -28.50905193336538
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": 2.2996692150964337,
+       "dd": -59.97817530979188
+      },
+      "hs": {
+       "ann": 5.326674852288571,
+       "dd": -20.427043244028418
+      },
+      "cyb": {
+       "ann": 5.294105930102422,
+       "dd": -20.73996772828889
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 12.265053884889232,
+       "dd": -46.5103292233074
+      },
+      "hs": {
+       "ann": 4.406833711301972,
+       "dd": -30.853080458795134
+      },
+      "cyb": {
+       "ann": 5.233493937157707,
+       "dd": -28.50905193336538
+      }
+     }
+    },
+    {
+     "code": "H00995",
+     "name": "全指公用全收益",
+     "end": "2026-11-11",
+     "全期 2011-01 起": {
+      "hold": {
+       "ann": 4.208385338712062,
+       "dd": -60.81433119994855
+      },
+      "hs": {
+       "ann": 4.9827114871389355,
+       "dd": -27.633329032594933
+      },
+      "cyb": {
+       "ann": 3.7634911912658886,
+       "dd": -27.63332903259491
+      }
+     },
+     "2011—2018（规则未见过）": {
+      "hold": {
+       "ann": 1.9408868022861903,
+       "dd": -60.81433119994855
+      },
+      "hs": {
+       "ann": 6.057131265030069,
+       "dd": -27.633329032594933
+      },
+      "cyb": {
+       "ann": 5.383721771123207,
+       "dd": -27.63332903259491
+      }
+     },
+     "2019 起（规则设计期）": {
+      "hold": {
+       "ann": 6.744713837519578,
+       "dd": -26.926005381877705
+      },
+      "hs": {
+       "ann": 3.9113889528670676,
+       "dd": -17.028906988563154
+      },
+      "cyb": {
+       "ann": 2.149927941773111,
+       "dd": -19.31061701938397
+      }
+     }
+    }
+   ],
+   "end": "2026-11-11",
+   "dataSeen": "已用多次：L-003、L-004、L-018 等；2019 年起为规则设计期（样本内）",
+   "level": "部分通过（L-004：回撤 14/15、年化 9/15，对各自持有）；影子运行中，未纳入仓位"
+  }
+ }
+}
