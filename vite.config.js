@@ -66,6 +66,9 @@ export default defineConfig({
     }
   },
   test: {
+    // Node 25 起默认开启内置 Web Storage，测试进程里的全局 localStorage 会盖过 jsdom 的实现（读写为 undefined）。
+    // 直接 npx vitest 与 npm test（scripts/run-vitest.mjs）走同一处关闭；Node 24（engines）不受影响。
+    execArgv: Number(process.versions.node.split('.')[0]) >= 25 ? ['--no-experimental-webstorage'] : [],
     environment: 'jsdom',
     environmentOptions: { jsdom: { url: 'http://localhost' } },
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'vite-plugins/**/*.test.js'],
