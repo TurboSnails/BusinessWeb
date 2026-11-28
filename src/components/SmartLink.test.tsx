@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import SmartLink from './SmartLink'
-import { isAbsoluteUrl, isNotesPath, isStaticToolPath } from '../data/notesLinks'
+import { isAbsoluteUrl, isNotesPath, isStaticToolPath, withBase } from '../data/notesLinks'
 
 afterEach(cleanup)
 
@@ -71,5 +71,15 @@ describe('SmartLink', () => {
     expect(isStaticToolPath('/train/')).toBe(true)
     expect(isStaticToolPath('/train/lab/etf-review/')).toBe(true)
     expect(isStaticToolPath('/trainer')).toBe(false)
+  })
+
+  it('withBase：静态页地址补部署 base（GitHub Pages /BusinessWeb/），不重复加、不碰完整地址与锚点', () => {
+    expect(withBase('/index-panorama/', '/BusinessWeb/')).toBe('/BusinessWeb/index-panorama/')
+    expect(withBase('/train/lab/etf-review/', '/BusinessWeb/')).toBe('/BusinessWeb/train/lab/etf-review/')
+    expect(withBase('/BusinessWeb/train/', '/BusinessWeb/')).toBe('/BusinessWeb/train/')
+    expect(withBase('/index-panorama/', '/')).toBe('/index-panorama/')
+    expect(withBase('https://example.com/a', '/BusinessWeb/')).toBe('https://example.com/a')
+    expect(withBase('//cdn.example.com/a', '/BusinessWeb/')).toBe('//cdn.example.com/a')
+    expect(withBase('#top', '/BusinessWeb/')).toBe('#top')
   })
 })

@@ -57,6 +57,7 @@ import type {
   ShareUnit,
 } from "../features/dcf";
 import "../features/dcf/dcf.css";
+import { withBase } from "../data/notesLinks";
 
 const NUMERIC_FIELDS = [
   "baseFcf",
@@ -385,7 +386,7 @@ export default function Dcf(): JSX.Element {
         </span>
         <a
           className="dcf-button dcf-button--ghost"
-          href="/downloads/dcf-wacc-model.xlsx"
+          href={withBase("/downloads/dcf-wacc-model.xlsx")}
           download="現金流折現估值模型(含WACC).xlsx"
         >
           下载 Excel 模板

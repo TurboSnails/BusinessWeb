@@ -42,5 +42,20 @@ export const isStaticToolPath = (path: string): boolean =>
   || path.startsWith(`${INDEX_PANORAMA_PATH}#`)
   || path.startsWith(`${INDEX_PANORAMA_PATH}index.html`)
 
+/** 部署 base（Vercel 为 '/'，GitHub Pages 为 '/BusinessWeb/'）；纯 Node 构建步骤里没有 import.meta.env，按 '/' 处理 */
+const BASE_URL: string = typeof import.meta.env !== 'undefined' ? import.meta.env.BASE_URL || '/' : '/'
+
+/**
+ * 站内静态文件 / 静态页的地址补上部署 base：前端路由的 Link 由 BrowserRouter 的 basename 自动处理，
+ * 普通 <a href> 不会，GitHub Pages 上 /index-panorama/ 会落到 github.io 根目录而 404。
+ * 只处理以单个 / 开头的站内路径；完整地址、// 协议相对地址、# 锚点原样返回；已带 base 的不重复加。
+ */
+export function withBase(path: string, base: string = BASE_URL): string {
+  if (!path.startsWith('/') || path.startsWith('//')) return path
+  const prefix = base.replace(/\/+$/, '')
+  if (!prefix || path === prefix || path.startsWith(`${prefix}/`)) return path
+  return `${prefix}${path}`
+}
+
 /** 完整的 http(s) 地址：不属于前端路由，也必须整页加载 */
 export const isAbsoluteUrl = (path: string): boolean => /^https?:\/\//i.test(path)
