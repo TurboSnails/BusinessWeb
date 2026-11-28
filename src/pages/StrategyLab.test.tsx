@@ -168,7 +168,11 @@ describe('研究中页签', () => {
 
   it('2026-11-28 新增三项（L-049 / L-051 / L-052）：放在对应页签与分组', () => {
     renderPage(at('rotate'))
-    expect(screen.getByTestId('lab-group-rotate-industry').querySelector('#lab-spx-qqq-tilt')).not.toBeNull()
+    const style = screen.getByTestId('lab-group-rotate-style')
+    expect(style.textContent).toContain('风格倾斜与杠杆')
+    expect(style.querySelector('#lab-spx-qqq-tilt')).not.toBeNull()
+    expect(screen.getByTestId('lab-group-rotate-industry').querySelector('#lab-spx-qqq-tilt')).toBeNull()
+    expect(LAB_GROUPS.rotate.map(g => g.label)).toEqual(['按档位切换行业', '风格倾斜与杠杆', '多资产轮动', '跨国轮动'])
     cleanup()
     renderPage(at('cn'))
     const cn = screen.getByTestId('lab-group-cn-timing')

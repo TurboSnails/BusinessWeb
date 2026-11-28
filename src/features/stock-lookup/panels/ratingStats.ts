@@ -12,12 +12,13 @@ export const RATING_LABEL: Record<RatingKey, string> = {
   strongSell: '强卖',
 }
 
+/** 颜色走 CSS 变量：.sl-page[data-market] 决定买入偏红（沪深港）还是偏绿（美股）；括号里是美股配色的回退值 */
 export const RATING_COLOR: Record<RatingKey, string> = {
-  strongBuy: '#1B7F4A',
-  buy: '#3F9A62',
-  hold: '#8A7A3A',
-  sell: '#C4503F',
-  strongSell: '#8E3426',
+  strongBuy: 'var(--sl-rating-strongBuy, #1B7F4A)',
+  buy: 'var(--sl-rating-buy, #3F9A62)',
+  hold: 'var(--sl-rating-hold, #8A7A3A)',
+  sell: 'var(--sl-rating-sell, #C4503F)',
+  strongSell: 'var(--sl-rating-strongSell, #8E3426)',
 }
 
 export interface RatingSlice {

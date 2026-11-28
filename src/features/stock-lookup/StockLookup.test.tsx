@@ -82,6 +82,17 @@ describe('StockLookup 组装', () => {
     })
   })
 
+  it('涨跌配色按市场：页面根 data-market 区分美股 / 沪深 / 港股，未选代码时不设', async () => {
+    const cases: [string, string][] = [['NVDA', 'us'], ['sh600519', 'cn'], ['hk00700', 'hk']]
+    for (const [sym, market] of cases) {
+      const { container, unmount } = mount(`/research-notes?tab=lookup&s=${sym}`)
+      expect(container.querySelector('.sl-page')?.getAttribute('data-market'), sym).toBe(market)
+      unmount()
+    }
+    const { container } = mount('/research-notes?tab=lookup')
+    expect(container.querySelector('.sl-page')?.hasAttribute('data-market')).toBe(false)
+  })
+
   it('沪深代码：场外与评级显示暂不支持，行情仍可用', async () => {
     mount('/research-notes?tab=lookup&s=sh600519')
     await screen.findByRole('heading', { name: /示例白酒|茅台/ }, { timeout: 3000 })

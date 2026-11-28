@@ -4,6 +4,7 @@ import React from 'react'
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { MarketCard } from '../components/pulse/MarketCard'
+import { isRedUpMarket, lookupMarketOf, riseFallTokens } from '../features/stock-lookup/marketTone'
 
 afterEach(cleanup)
 
@@ -57,6 +58,68 @@ describe('美股页与观察盘涨跌色锁', () => {
     expect(css).not.toMatch(/\.watch-page\s+\.is-red\s*\{/)
     expect(css).toMatch(/\.watch-q__chg\.is-green/)
     expect(css).toMatch(/\.watch-q__chg\.is-red/)
+  })
+})
+
+describe('个股查询涨跌色按市场：沪深港红涨绿跌、美股绿涨红跌', () => {
+  const css = read('features/stock-lookup/stock-lookup.css')
+  const chartCss = read('features/stock-lookup/chart/chart-workbench.css')
+  const block = (sel: RegExp): string => {
+    const m = css.match(sel)
+    expect(m, String(sel)).toBeTruthy()
+    return m![1]
+  }
+
+  it('页面根按市场设 --sl-rise / --sl-fall：默认（沪深港）取 --up/--down，美股取 system-green / system-red', () => {
+    const base = block(/\.sl-page\s*\{([^}]*--sl-rise[^}]*)\}/)
+    expect(base).toMatch(/--sl-rise:\s*var\(--up\)/)
+    expect(base).toMatch(/--sl-fall:\s*var\(--down\)/)
+    const us = block(/\.sl-page\[data-market=["']us["']\]\s*\{([^}]*)\}/)
+    expect(us).toMatch(/--sl-rise:\s*var\(--system-green\)/)
+    expect(us).toMatch(/--sl-fall:\s*var\(--system-red\)/)
+    expect(us).toMatch(/--sl-rise-ink:\s*var\(--system-green\)/)
+    expect(us).toMatch(/--sl-fall-ink:\s*var\(--system-red\)/)
+    expect(us).not.toMatch(/var\(--(?:up|down)(?:-ink)?\)/)
+  })
+
+  it('除根部令牌定义外，个股查询样式不再直接用 --up/--down；报价、新闻情绪、财报、目标价、评级、Badge 都走 --sl-rise/--sl-fall', () => {
+    const rest = css.replace(/\.sl-page\s*\{[^}]*--sl-rise[^}]*\}/, '')
+    expect(rest).not.toMatch(/var\(--(?:up|down)(?:-ink)?\)/)
+    for (const rule of [
+      /\.sl-chg--up\s*\{[^}]*var\(--sl-rise\)/,
+      /\.sl-chg--down\s*\{[^}]*var\(--sl-fall\)/,
+      /\.sl-news__sent--up\s*\{[^}]*var\(--sl-rise\)/,
+      /\.sl-news__sent--down\s*\{[^}]*var\(--sl-fall\)/,
+      /\.sl-page \.ui-badge--up\s*\{[^}]*var\(--sl-rise/,
+      /\.sl-page \.ui-badge--down\s*\{[^}]*var\(--sl-fall/,
+      /\.sl-rating__swatch--buy\s*\{[^}]*var\(--sl-rating-buy\)/,
+      /\.sl-rating__swatch--sell\s*\{[^}]*var\(--sl-rating-sell\)/,
+      /\.sl-rating__seg--buy\s*\{[^}]*var\(--sl-rating-buy\)/,
+      /\.sl-rating__seg--sell\s*\{[^}]*var\(--sl-rating-sell\)/,
+    ]) expect(css).toMatch(rule)
+    // 图表读数：tone-up 表示上涨、tone-down 表示下跌，颜色跟随页面市场
+    expect(chartCss).toMatch(/\.sl-chart__tone-up\s*\{[^}]*var\(--sl-rise-ink/)
+    expect(chartCss).toMatch(/\.sl-chart__tone-down\s*\{[^}]*var\(--sl-fall-ink/)
+  })
+
+  it('组件代码不写死 --up/--down：K 线按 marketTone 取令牌，评级颜色走 CSS 变量', () => {
+    const files = ['features/stock-lookup/StockLookup.tsx', ...tsxIn('features/stock-lookup/panels'), ...tsxIn('features/stock-lookup/chart')]
+    for (const f of files) expect(read(f), f).not.toMatch(/['"`]--(?:up|down)['"`]|var\(--(?:up|down)\)/)
+    expect(read('features/stock-lookup/panels/ratingStats.ts')).not.toMatch(/:\s*'#[0-9a-f]{6}'/i)
+  })
+
+  it('marketTone：美股 → system-green/red；沪深港 → --up/--down', () => {
+    expect(riseFallTokens('NVDA')).toEqual({ rise: '--system-green', fall: '--system-red' })
+    expect(riseFallTokens('BRK.B')).toEqual({ rise: '--system-green', fall: '--system-red' })
+    for (const s of ['sh600519', 'sz000858', 'hk00700', 'HK700']) {
+      expect(riseFallTokens(s), s).toEqual({ rise: '--up', fall: '--down' })
+    }
+    expect(lookupMarketOf('NVDA')).toBe('us')
+    expect(lookupMarketOf('sh600519')).toBe('cn')
+    expect(lookupMarketOf('hk700')).toBe('hk')
+    expect(isRedUpMarket('us')).toBe(false)
+    expect(isRedUpMarket('cn')).toBe(true)
+    expect(isRedUpMarket('hk')).toBe(true)
   })
 })
 

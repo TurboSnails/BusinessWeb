@@ -14,6 +14,7 @@ import { RatingDistribution } from './panels/RatingDistribution'
 import { ShortInterestPanel } from './panels/ShortInterestPanel'
 import { SymbolSearch } from './panels/SymbolSearch'
 import { parseLookupSymbol } from './panels/symbolParse'
+import { lookupMarketOf } from './marketTone'
 import './stock-lookup.css'
 
 const ChartWorkbench = lazy(() => import('./chart/ChartWorkbench'))
@@ -90,7 +91,7 @@ export default function StockLookup({ api: apiProp }: StockLookupProps = {}): JS
   const onAnalysts = useCallback((d: AnalystData | null) => setAnalysts(d), [])
 
   return (
-    <div className="sl-page">
+    <div className="sl-page" data-market={symbol ? lookupMarketOf(symbol) : undefined}>
       {usingDemo ? (
         <Callout tone="warn" title="演示数据，非真实行情" className="sl-demo-banner">
           当前为开发环境演示接口：机构、媒体、人物与新闻均为虚构样本，不代表真实市场。去掉网址中的 demo 参数可走公开接口。

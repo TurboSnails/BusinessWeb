@@ -8,7 +8,6 @@ import {
   currentMonth,
   donutArcs,
   periodLabel,
-  RATING_COLOR,
   RATING_KEYS,
   RATING_LABEL,
   ratingSlices,
@@ -99,7 +98,7 @@ function RatingBody({ data }: { data: AnalystData }): JSX.Element {
       <div className="sl-rating__top">
         <div className="sl-rating__donut-wrap">
           <svg viewBox="0 0 180 180" className="sl-rating__donut" role="img" aria-label="评级环形图">
-            {arcs.map(a => <path key={a.key} d={a.d} fill={a.color} />)}
+            {arcs.map(a => <path key={a.key} d={a.d} className={`sl-rating__seg sl-rating__seg--${a.key}`} />)}
             <text x="90" y="86" textAnchor="middle" className="sl-rating__donut-main">
               {consensus?.label ?? '—'}
             </text>
@@ -132,7 +131,7 @@ function RatingBody({ data }: { data: AnalystData }): JSX.Element {
               return (
                 <g key={m.period}>
                   {stack.map(s => (
-                    <rect key={s.key} x={x} y={s.y} width={28} height={s.h} fill={RATING_COLOR[s.key]} />
+                    <rect key={s.key} x={x} y={s.y} width={28} height={s.h} className={`sl-rating__seg sl-rating__seg--${s.key}`} />
                   ))}
                   <text className="sl-rating__ax" x={x + 14} y={158} textAnchor="middle">
                     {periodLabel(m.period)}

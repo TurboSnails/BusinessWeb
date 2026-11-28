@@ -1,3 +1,29 @@
+/* 涨跌配色按市场：沪深港红涨绿跌（A 股令牌 --up/--down），美股绿涨红跌（system-green / system-red）。
+   页面内所有涨跌色只用 --sl-rise / --sl-fall，由 StockLookup 根据代码设置 data-market。 */
+.sl-page {
+  --sl-rise: var(--up);
+  --sl-fall: var(--down);
+  --sl-rise-ink: var(--up-ink, var(--up));
+  --sl-fall-ink: var(--down-ink, var(--down));
+  /* 评级分布：买入一侧用上涨色，卖出一侧用下跌色（强档用更深的墨色） */
+  --sl-rating-strongBuy: var(--sl-rise-ink);
+  --sl-rating-buy: var(--sl-rise);
+  --sl-rating-hold: #8A7A3A;
+  --sl-rating-sell: var(--sl-fall);
+  --sl-rating-strongSell: var(--sl-fall-ink);
+}
+.sl-page[data-market="us"] {
+  --sl-rise: var(--system-green);
+  --sl-fall: var(--system-red);
+  --sl-rise-ink: var(--system-green);
+  --sl-fall-ink: var(--system-red);
+  --sl-rating-strongBuy: #1B7F4A;
+  --sl-rating-strongSell: #8E3426;
+}
+/* 通用 Badge 的 up/down（财报超预期、内部人买卖、期权看涨/看跌）跟随本页市场配色 */
+.sl-page .ui-badge--up { background: color-mix(in srgb, var(--sl-rise) 10%, transparent); color: var(--sl-rise-ink); }
+.sl-page .ui-badge--down { background: color-mix(in srgb, var(--sl-fall) 10%, transparent); color: var(--sl-fall-ink); }
+
 .sl-page {
   display: flex;
   flex-direction: column;
@@ -163,8 +189,8 @@
   font-size: 0.85rem;
 }
 
-.sl-chg--up { color: var(--up); }
-.sl-chg--down { color: var(--down); }
+.sl-chg--up { color: var(--sl-rise); }
+.sl-chg--down { color: var(--sl-fall); }
 .sl-chg--flat { color: var(--text-secondary); }
 
 .sl-chart-placeholder {
@@ -244,8 +270,8 @@
   margin-bottom: 0.2rem;
 }
 
-.sl-news__sent--up { color: var(--up); }
-.sl-news__sent--down { color: var(--down); }
+.sl-news__sent--up { color: var(--sl-rise); }
+.sl-news__sent--down { color: var(--sl-fall); }
 .sl-news__sent--flat,
 .sl-news__sent--na { color: var(--text-secondary); }
 
@@ -271,7 +297,7 @@
 }
 
 .sl-offex__bar-short {
-  fill: var(--up);
+  fill: var(--sl-fall);
   opacity: 0.9;
 }
 
@@ -309,7 +335,7 @@
 }
 
 .sl-offex__swatch--short {
-  background: var(--up);
+  background: var(--sl-fall);
 }
 
 .sl-offex__swatch--ratio {
@@ -393,7 +419,7 @@
   height: 10px;
   margin: 0.75rem 0 0.5rem;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--down), #c9b86a, var(--up));
+  background: linear-gradient(90deg, var(--sl-fall), #c9b86a, var(--sl-rise));
 }
 
 .sl-target__mark,
@@ -471,11 +497,17 @@
 .sl-skel--b { width: 70%; }
 .sl-skel--c { width: 55%; }
 
-.sl-rating__swatch--strongBuy { background: #1B7F4A; }
-.sl-rating__swatch--buy { background: #3F9A62; }
-.sl-rating__swatch--hold { background: #8A7A3A; }
-.sl-rating__swatch--sell { background: #C4503F; }
-.sl-rating__swatch--strongSell { background: #8E3426; }
+/* 环形图与堆叠柱的填色（SVG fill 属性不认 var()，用类名） */
+.sl-rating__seg--strongBuy { fill: var(--sl-rating-strongBuy); }
+.sl-rating__seg--buy { fill: var(--sl-rating-buy); }
+.sl-rating__seg--hold { fill: var(--sl-rating-hold); }
+.sl-rating__seg--sell { fill: var(--sl-rating-sell); }
+.sl-rating__seg--strongSell { fill: var(--sl-rating-strongSell); }
+.sl-rating__swatch--strongBuy { background: var(--sl-rating-strongBuy); }
+.sl-rating__swatch--buy { background: var(--sl-rating-buy); }
+.sl-rating__swatch--hold { background: var(--sl-rating-hold); }
+.sl-rating__swatch--sell { background: var(--sl-rating-sell); }
+.sl-rating__swatch--strongSell { background: var(--sl-rating-strongSell); }
 
 .sl-target__svg {
   width: 100%;
@@ -486,7 +518,7 @@
 
 .sl-target__rail {
   fill: url(#none);
-  fill: color-mix(in srgb, var(--down) 35%, var(--up));
+  fill: color-mix(in srgb, var(--sl-fall) 35%, var(--sl-rise));
 }
 
 .sl-target__dot {
@@ -605,14 +637,14 @@
 
 .sl-earnings__bar-act.is-beat,
 .sl-earnings__swatch--beat {
-  fill: var(--up);
-  background: var(--up);
+  fill: var(--sl-rise);
+  background: var(--sl-rise);
 }
 
 .sl-earnings__bar-act.is-miss,
 .sl-earnings__swatch--miss {
-  fill: var(--down);
-  background: var(--down);
+  fill: var(--sl-fall);
+  background: var(--sl-fall);
 }
 
 .sl-options__picker {

@@ -14,6 +14,7 @@ import type {
 import { Dialog } from '../../../components/ui/Dialog'
 import { withAlpha } from '../../company-chart/lwModel'
 import { token } from '../../company-chart/lwTheme'
+import { riseFallTokens } from '../marketTone'
 import type { Bar, NewsItem, StockLookupApi, Timeframe } from '../types'
 import { TIMEFRAMES } from '../types'
 import {
@@ -67,10 +68,6 @@ const MA_COLOR: Record<number, string> = {
   60: '--system-purple',
   120: '--warm-ink',
   250: '--text-secondary',
-}
-
-function inferRedUp(symbol: string): boolean {
-  return /^(hk|sh|sz)/i.test(symbol)
 }
 
 function asSeriesTime(tSec: number, timezone: string, tf: Timeframe): Time {
@@ -182,9 +179,10 @@ export default function ChartWorkbench(props: {
   timezoneRef.current = timezone
   tfRef.current = tf
 
-  const redUp = inferRedUp(symbol)
-  const rise = token(redUp ? '--up' : '--down')
-  const fall = token(redUp ? '--down' : '--up')
+  // 沪深港红涨绿跌（--up/--down）；美股绿涨红跌（--system-green/--system-red）
+  const toneTokens = riseFallTokens(symbol)
+  const rise = token(toneTokens.rise)
+  const fall = token(toneTokens.fall)
 
   const patchSettings = (patch: Partial<ChartSettings>) => {
     setSettings(prev => {
@@ -292,8 +290,9 @@ export default function ChartWorkbench(props: {
 
   function pushSeriesData(h: ChartHandles, all: Bar[], s: ChartSettings) {
     const cs = all.map(b => b.c)
-    const riseC = token(inferRedUp(symbol) ? '--up' : '--down')
-    const fallC = token(inferRedUp(symbol) ? '--down' : '--up')
+    const { rise: riseToken, fall: fallToken } = riseFallTokens(symbol)
+    const riseC = token(riseToken)
+    const fallC = token(fallToken)
     const tz = timezoneRef.current
     const curTf = tfRef.current
     const tOf = (sec: number): Time => asSeriesTime(sec, tz, curTf)
@@ -787,12 +786,12 @@ export default function ChartWorkbench(props: {
           <span>低 {fmtPrice(row.l)}</span>
           <span>
             收{' '}
-            <b className={row.c === row.o ? undefined : (row.c > row.o) === redUp ? 'sl-chart__tone-up' : 'sl-chart__tone-down'}>
+            <b className={row.c === row.o ? undefined : row.c > row.o ? 'sl-chart__tone-up' : 'sl-chart__tone-down'}>
               {fmtPrice(row.c)}
             </b>
           </span>
           {changePct != null && (
-            <span className={changePct === 0 ? undefined : (changePct > 0) === redUp ? 'sl-chart__tone-up' : 'sl-chart__tone-down'}>
+            <span className={changePct === 0 ? undefined : changePct > 0 ? 'sl-chart__tone-up' : 'sl-chart__tone-down'}>
               {changePct > 0 ? '+' : changePct < 0 ? '−' : ''}{Math.abs(changePct).toFixed(2)}%
             </span>
           )}

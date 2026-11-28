@@ -105,10 +105,10 @@ vi.mock('lightweight-charts', () => {
 
 import ChartWorkbench from './ChartWorkbench'
 
-function renderChart(api: { bars: (symbol: string, tf: Timeframe, before?: number) => Promise<BarsPage> }, initial = '/') {
+function renderChart(api: { bars: (symbol: string, tf: Timeframe, before?: number) => Promise<BarsPage> }, initial = '/', symbol = 'MRVL') {
   return render(
     <MemoryRouter initialEntries={[initial]}>
-      <ChartWorkbench symbol="MRVL" api={api} timezone="America/New_York" news={makeFakeNews(makeFakeBars({ count: 80 }).bars)} />
+      <ChartWorkbench symbol={symbol} api={api} timezone="America/New_York" news={makeFakeNews(makeFakeBars({ count: 80 }).bars)} />
     </MemoryRouter>,
   )
 }
@@ -117,8 +117,11 @@ beforeEach(() => {
   calls.charts = []
   calls.markers = []
   localStorage.removeItem(CHART_SETTINGS_KEY)
-  document.documentElement.style.setProperty('--up', 'rgb(63, 154, 98)')
-  document.documentElement.style.setProperty('--down', 'rgb(196, 80, 63)')
+  // 四个涨跌令牌各给一个可区分的值，便于断言 K 线 / 成交量按市场取色
+  document.documentElement.style.setProperty('--up', 'rgb(196, 80, 63)')
+  document.documentElement.style.setProperty('--down', 'rgb(63, 154, 98)')
+  document.documentElement.style.setProperty('--system-green', 'rgb(1, 120, 2)')
+  document.documentElement.style.setProperty('--system-red', 'rgb(200, 3, 4)')
   document.documentElement.style.setProperty('--bg-card', '#fff')
   document.documentElement.style.setProperty('--text-secondary', '#666')
   document.documentElement.style.setProperty('--border-subtle', '#ddd')
@@ -144,6 +147,32 @@ describe('ChartWorkbench', () => {
     expect(chart.series.filter(s => s.type === 'Histogram').length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText(/已加载 80 根/)).toBeTruthy()
     expect(screen.getByRole('img', { name: /MRVL 日线/ })).toBeTruthy()
+  })
+
+  it('涨跌配色按市场：美股 K 线绿涨红跌（system-green/red），沪深港红涨绿跌（--up/--down）', async () => {
+    const page = makeFakeBars({ count: 80 })
+    const candleOf = () => calls.charts[0].series.find(s => s.type === 'Candlestick')!.options
+    const volumeColors = () => {
+      const vol = calls.charts[0].series.find(s => s.type === 'Histogram')!
+      return new Set((vol.data as { color: string }[]).map(d => d.color))
+    }
+
+    const us = renderChart({ bars: vi.fn(async () => page) }, '/', 'NVDA')
+    await waitFor(() => expect(calls.charts.length).toBe(1))
+    expect(candleOf()).toMatchObject({ upColor: 'rgb(1, 120, 2)', downColor: 'rgb(200, 3, 4)' })
+    await waitFor(() => expect(volumeColors().size).toBeGreaterThan(0))
+    for (const c of volumeColors()) expect(c).toMatch(/rgba\((1, 120, 2|200, 3, 4), 0\.5\)/)
+    us.unmount()
+
+    for (const sym of ['sh600519', 'hk00700']) {
+      calls.charts = []
+      const cn = renderChart({ bars: vi.fn(async () => page) }, '/', sym)
+      await waitFor(() => expect(calls.charts.length).toBe(1))
+      expect(candleOf(), sym).toMatchObject({ upColor: 'rgb(196, 80, 63)', downColor: 'rgb(63, 154, 98)' })
+      await waitFor(() => expect(volumeColors().size).toBeGreaterThan(0))
+      for (const c of volumeColors()) expect(c).toMatch(/rgba\((196, 80, 63|63, 154, 98), 0\.5\)/)
+      cn.unmount()
+    }
   })
 
   it('周期按钮只改 tf 查询参数', async () => {

@@ -115,8 +115,9 @@
   font-variant-numeric: tabular-nums;
 }
 .sl-chart__readout-time { color: var(--text-primary); font-weight: 600; }
-.sl-chart__tone-up { color: var(--up-ink, var(--up)); }
-.sl-chart__tone-down { color: var(--down-ink, var(--down)); }
+/* tone-up = 上涨、tone-down = 下跌；颜色随 .sl-page[data-market] 切换，单独挂载时退回 A 股令牌 */
+.sl-chart__tone-up { color: var(--sl-rise-ink, var(--up-ink, var(--up))); }
+.sl-chart__tone-down { color: var(--sl-fall-ink, var(--down-ink, var(--down))); }
 
 .sl-chart__frame {
   position: relative;
