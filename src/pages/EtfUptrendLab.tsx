@@ -304,7 +304,6 @@ export default function EtfUptrendLab(): JSX.Element {
                               <b>{name}</b>
                               <span className="num">{sec}</span>
                               <Link className="up-grid" to={`/grid-trading?code=${encodeURIComponent(sec)}&name=${encodeURIComponent(name)}`} onClick={e => e.stopPropagation()}>网格</Link>
-                              <Link className="up-review" to={`/etf-review?code=${encodeURIComponent(sec)}&name=${encodeURIComponent(name)}`} onClick={e => e.stopPropagation()}>预填复盘</Link>
                             </div>
                           </div>
                         </td>

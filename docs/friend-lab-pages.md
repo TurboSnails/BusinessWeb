@@ -13,7 +13,7 @@
 | `/lab/etf-hs300-timing` | 沪深300择时优选名单 | `public/data/etf-hs300-timing.json` |
 | `/lab/etf-signal-plans` | 单票三方案研究回测（后复权） | 浏览器拉腾讯 hfq 日线现场算 |
 | `/lab/etf-timing` | 既有择时＋只认金叉影子实验 | 既有流水线 |
-| `/etf-review` | 自选复盘、择时持仓、持有中筛选、清单分组改名 | 浏览器按清单方案现场计算，保留最近一次结果 |
+| `/train/` | Train 策略：朋友 ETF 复盘与网格页原样同步（`/etf-review` 跳转至此；旧版在 `/etf-review/legacy`） | 朋友的 Worker 源码，数据源可切「我们的 / 朋友的」，见 [train/README.md](../train/README.md) |
 
 投资栏目「实验观察」组可点进；页内顶栏可互跳。
 
@@ -31,4 +31,4 @@
 - 三方案页日线 / 择时比值已改腾讯**后复权**（`adjust=hfq`）；网格主流程仍默认前复权。
 - 主升浪完整管线已接（`scripts/etf_uptrend.py`）；未接朋友 Cloudflare 实时补拉 `/api/etf-uptrend-live`（以定时存档为准）。轻量名单脚本仍可用：`npm run etf-uptrend:light`。
 - 观察池已同步朋友最新（去 `517520`、方案按全历史卡玛选）；择时组合入口已删除（旧 URL 重定向到观察池）。
-- ETF 复盘功能已同步到朋友的 [`2cca9886`（2026-11-18）](https://github.com/danielmoorelumestory/BusinessWeb/commit/2cca9886)。本站在浏览器现场算择时持仓，盘中用最新报价，收盘后用日线。计算使用本站清单，复盘页无 Telegram 集成。
+- ETF 复盘自 2026-11-29 起不再按本站架构重写，改为原样同步朋友的页面，同步基准 [`9079ade`（2026-11-28）](https://github.com/danielmoorelumestory/BusinessWeb/commit/9079ade6)，改名「Train 策略」，样式换成主站色板；旧的 React 重写版保留在 `/etf-review/legacy` 供导出旧笔记。

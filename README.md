@@ -30,7 +30,7 @@
 | | DCF 计算器、指数全景 | `/dcf`、`/index-panorama/` |
 | 记录与复查 | 候选池：备注、排序、决策记录、复查日、条件价提醒，可选云同步 | `/candidates` |
 | 交易工具 | 网格交易：模拟、参数求解、回测、记录，可选云同步 | `/grid-trading` |
-| | ETF 复盘、ETF 清单与研究笔记、ETF 流派地图 | `/etf-review`、`/industry-etf`、`/notes`、`/invest/etf` |
+| | Train 策略（同步自朋友的 ETF 复盘与网格页，见 [train/README.md](train/README.md)）、ETF 清单与研究笔记、ETF 流派地图 | `/train/`、`/industry-etf`、`/notes`、`/invest/etf` |
 | 实验观察 | ETF 资金流、主升浪、择时与三方案回测（未验证，不是买卖指令） | `/lab/*` |
 
 另有两个本机运行的服务：

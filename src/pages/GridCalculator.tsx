@@ -12,6 +12,8 @@ import { isEtf, symbolOf } from '../features/grid-trading/types'
 import type { Candle, GridParams, GridResult, SavedRecord } from '../features/grid-trading/types'
 import '../features/grid-trading/gridTrading.css'
 import { Page } from '../components/ui'
+import SmartLink from '../components/SmartLink'
+import { TRAIN_REVIEW_PATH } from '../data/notesLinks'
 
 type FormState = {
   code: string
@@ -227,7 +229,7 @@ export default function GridCalculator(): JSX.Element {
     <PageTitle>网格交易</PageTitle>
     <div className="page-toolbar">
       <span className="page-toolbar__note">用前复权日线推演网格策略，回测记录默认保存在当前浏览器，不会自动上传。</span>
-      <Link className="tool-btn" to="/etf-review">ETF 复盘</Link>
+      <SmartLink className="tool-btn" to={TRAIN_REVIEW_PATH}>Train 策略</SmartLink>
       <Link className="tool-btn" to="/grid-trading/records">查看已保存记录 <ArrowRight size={15} /></Link>
     </div>
 

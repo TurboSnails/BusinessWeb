@@ -103,6 +103,7 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/invest/index-valuation', label: '指数估值', short: '各指数估值分位与股债息差', desc: '美股、A 股、港股主要指数离高点多远、价格与市盈率的历史分位、估值热力图，以及沪深300与标普500的股债息差' },
       { path: '/index-panorama/', label: '指数全景', short: 'A股港股美股指数估值分位', desc: 'A 股、港股、美股宽基与行业主题指数的点位与估值分位，详情附已核实相关 ETF；可加十字参考线；静态数据包，工作日可刷新' },
       { path: '/grid-trading', label: '网格交易', short: 'A 股 / ETF 网格回测', desc: 'A 股与 ETF 网格模拟、回测与记录' },
+      { path: '/train/', label: 'Train 策略', short: 'ETF 观察池、复盘与网格', desc: '同步自朋友项目的 ETF 复盘：分组观察池、日 / 周 / 月均线与 MACD 筛选、择时持仓、债基档案与分析报告、每日笔记，并连着网格列表与盈亏；数据源可在我们的与朋友的后端之间切换' },
       { path: '/money-freedom', label: '财富自由计算器', short: '多少钱可以财富自由', desc: '480X + K×n + M + H 估算一生所需，结合储蓄与收益率推算自由年龄，并对照 4% 法则' },
       { path: '/invest/etf', label: 'ETF 流派地图', short: '各类 ETF 与主要风险', desc: '宽基、因子、主题、债券、商品等流派的主要 ETF 与风险' },
       { path: '/industry-etf', label: 'ETF 清单', short: '宽基与行业 ETF 选品', desc: '宽基首选与 7 个行业组共 59 只 ETF，附趋势备注与独立分析笔记' },
@@ -219,7 +220,7 @@ const PAGE_PINYIN: Record<string, string> = {
   今天几星: 'jtjx', 'AI 投研 Skills': 'aityskills', '道与术（短线策略）': 'dysdxcl',
   综合投资策略框架: 'zhtzclkj', 'A 股观察池（AI 扩散）': 'aggccai', 美股观察池: 'mggcc',
   '每日分析 · 历史旧版': 'mrfxlsjb', 从这里开始: 'czlks', 'Human 3.0 人生规划': 'human30rsgh',
-  书的目录: 'sdml', 网格记录: 'wgjl', 'ETF 复盘': 'etffp', 全栈学习路线: 'qzxxlx',
+  书的目录: 'sdml', 网格记录: 'wgjl', 'ETF 复盘 · 旧版': 'etffpjb', 'Train 策略': 'traincl', 全栈学习路线: 'qzxxlx',
   'dev-team 使用说明': 'devteamsysm', 美股数据: 'mgsj',
 }
 
@@ -236,7 +237,7 @@ const EXTRA_PAGES: SearchablePage[] = [
   { path: '/first-book/slow-is-fast', label: '书的目录', group: '投资 · 规则', desc: '《正念投资》目录与章节' },
   { path: '/grid-trading/records', label: '网格记录', group: '投资 · 工具', desc: '已保存的网格模拟与回测记录' },
   { path: '/invest/us-data', label: '美股数据', group: '投资 · 观察盘', desc: '美股异动榜、新股上市日历、行业与主题 ETF 区间涨跌、Cboe 全市场看跌 / 看涨比' },
-  { path: '/etf-review', label: 'ETF 复盘', group: '投资 · 工具', desc: '自选 ETF 分组观察与每日复盘笔记，数据保存在本机浏览器' },
+  { path: '/etf-review/legacy', label: 'ETF 复盘 · 旧版', group: '投资 · 历史旧版', desc: '已由 Train 策略取代；保留用于导出本机浏览器里的旧复盘笔记', archived: true },
   { path: '/ai/fullstack-roadmap', label: '全栈学习路线', group: 'AI实验室', desc: 'AI 全栈开发学习计划' },
   { path: '/ai/dev-team', label: 'dev-team 使用说明', group: 'AI实验室', desc: 'Orca 开发团队的安装、自检、配置、派工与验证范围' },
 ].map(withPinyin)

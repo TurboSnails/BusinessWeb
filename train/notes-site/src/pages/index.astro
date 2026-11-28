@@ -1,0 +1,18 @@
+---
+// 【本站新增】朋友原版没有根页面；本站 /train/ 直接进入 Train 策略（原 ETF 复盘）。
+import { href } from '../lib/url';
+const target = href('lab/etf-review/');
+---
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Train 策略</title>
+  </head>
+  <body>
+    <p><a href={target}>进入 Train 策略</a></p>
+    <script is:inline define:vars={{ target }}>location.replace(target + location.search + location.hash);</script>
+  </body>
+</html>

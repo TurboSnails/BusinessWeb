@@ -10,6 +10,8 @@ import BackToTop from './components/BackToTop'
 import { CommandPaletteProvider } from './components/CommandPalette'
 import { useTrackRecent } from './features/recent-pages/useTrackRecent'
 import NotFound from './pages/NotFound'
+import StaticPageRedirect from './components/StaticPageRedirect'
+import { TRAIN_REVIEW_PATH } from './data/notesLinks'
 import InvestHub from './pages/InvestHub'
 import AiStudio from './pages/AiStudio'
 import LifeLab from './pages/LifeLab'
@@ -286,7 +288,8 @@ export default function App(): JSX.Element {
           <Route path="/research-notes/:market/:code" element={<CompanyDetail />} />
           <Route path="/grid-trading" element={<GridCalculator />} />
           <Route path="/money-freedom" element={<MoneyFreedom />} />
-          <Route path="/etf-review" element={<EtfReview />} />
+          <Route path="/etf-review" element={<StaticPageRedirect to={TRAIN_REVIEW_PATH} />} />
+          <Route path="/etf-review/legacy" element={<EtfReview />} />
           <Route path="/grid-trading/records" element={<GridRecords />} />
           <Route path="/grid-trading/records/:recordId" element={<GridRecordDetail />} />
           <Route path="*" element={<NotFound />} />

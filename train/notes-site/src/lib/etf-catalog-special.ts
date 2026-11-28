@@ -62,13 +62,16 @@ function remarkCell(code: string, attr: Escape): string {
   return `<td class="etf-remark-cell" data-remark-code="${attr(code)}"><span class="etf-empty-cell">—</span></td>`;
 }
 
+// 【本站改动】原文写死 /note/ 前缀；改为跟随构建的 base 路径。
+const gridDetailHref = (): string => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/lab/grid-trading/detail/`;
+
 function referenceCell(code: string, sourceUrl: string | undefined, notesBase: string, showGrid: boolean, gridApplicable: boolean | undefined, name: string, escapeHtml: Escape, attr: Escape): string {
   const href = analysisHref(code, notesBase);
   const profile = sourceUrl || fundProfileUrl(code);
   return `<td class="etf-reference-cell">
     ${href ? `<div><a class="etf-ref-link" href="${attr(href)}" target="_blank" rel="noopener">分析报告</a></div>` : ''}
     <a class="etf-ref-link" href="${attr(profile)}" target="_blank" rel="noopener">基金档案</a>
-    ${showGrid && gridApplicable !== false ? `<div><a class="etf-ref-link" href="/note/lab/grid-trading/detail/?code=${attr(code)}&name=${attr(encodeURIComponent(name))}">行情网格</a></div>` : ''}
+    ${showGrid && gridApplicable !== false ? `<div><a class="etf-ref-link" href="${attr(gridDetailHref())}?code=${attr(code)}&name=${attr(encodeURIComponent(name))}">行情网格</a></div>` : ''}
   </td>`;
 }
 

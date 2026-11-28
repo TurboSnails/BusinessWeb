@@ -1,5 +1,6 @@
 {
-  "name": "grid-trading-sync",
+  // 【本站改动】我们自己部署的一份：Worker 与 D1 改名，database_id 换成你账号里新建的库（见 train/README.md）。
+  "name": "train-sync",
   "main": "src/index.ts",
   "compatibility_date": "2026-09-28",
   // 北京时间每个工作日 15:10、16:00 与次日 09:00（UTC 07:10、08:00、01:00），同一交易日重叠抓取、单次失败有重试机会；
@@ -10,8 +11,8 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "grid-trading-sync",
-      "database_id": "5751f7b7-e0c4-4820-8ce1-a1e5943712b2"
+      "database_name": "train-sync",
+      "database_id": "REPLACE_WITH_OUR_D1_DATABASE_ID"
     }
   ]
 }

@@ -1,0 +1,455 @@
+/* 【本站新增】Train 策略换成主站「纸书茶室」样式。朋友页面原样同步，这里只做覆盖，最后加载。
+ * 颜色分两层：写死的十六进制由 theme/palette.mjs 在构建时替换；Tailwind 工具类引用的 --color-* 变量在这里覆盖。
+ * 色值与主站 src/index.css :root 保持一致；改主站色板时同步改 palette.mjs 的 OUR_RAMPS 并重跑生成。 */
+
+:root {
+  --bg-primary: #FAF6EE;
+  --bg-card: #FFFDF8;
+  --bg-secondary: #F1EBDD;
+  --text-primary: #3A3A34;
+  --text-secondary: #6B675C;
+  --text-tertiary: #757065;
+  --accent: #5B7B65;
+  --accent-soft: rgba(91, 123, 101, 0.12);
+  --accent-ink: #3F5A49;
+  --accent-warm: #C9794F;
+  --border-subtle: #E6DFD0;
+  --up: #C4503F;
+  --down: #3F9A62;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* 朋友旧 scoped 样式用的变量名，指向主站色板 */
+  --bg: var(--bg-primary);
+  --bg-raised: var(--bg-card);
+  --ink: var(--text-primary);
+  --muted: var(--text-tertiary);
+  --line: var(--border-subtle);
+  --line-subtle: var(--bg-secondary);
+  --accent-light: var(--accent-soft);
+  --code-bg: var(--bg-secondary);
+  --sans: var(--font-sans);
+  --serif: var(--font-serif);
+  --color-brand: var(--accent);
+  --color-brand-fg: var(--accent-ink);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 6px 18px rgba(58, 58, 52, 0.06);
+}
+
+/* Tailwind 色板变量 → 主站色阶（由 theme/palette.mjs 的 tailwindVarOverrides() 生成） */
+:root {
+  --color-white: #FFFDF8;
+  --color-black: #22221E;
+  --color-slate-50: #FAF6EE;
+  --color-slate-100: #F1EBDD;
+  --color-slate-200: #E6DFD0;
+  --color-slate-300: #DDD6C6;
+  --color-slate-400: #9A9588;
+  --color-slate-500: #757065;
+  --color-slate-600: #6B675C;
+  --color-slate-700: #4E4B43;
+  --color-slate-800: #3A3A34;
+  --color-slate-900: #2E2E29;
+  --color-slate-950: #22221E;
+  --color-gray-50: #FAF6EE;
+  --color-gray-100: #F1EBDD;
+  --color-gray-200: #E6DFD0;
+  --color-gray-300: #DDD6C6;
+  --color-gray-400: #9A9588;
+  --color-gray-500: #757065;
+  --color-gray-600: #6B675C;
+  --color-gray-700: #4E4B43;
+  --color-gray-800: #3A3A34;
+  --color-gray-900: #2E2E29;
+  --color-gray-950: #22221E;
+  --color-sky-50: #EEF3EE;
+  --color-sky-100: #E3EBE4;
+  --color-sky-200: #CFDCD2;
+  --color-sky-300: #A9C0AF;
+  --color-sky-400: #7E9C86;
+  --color-sky-500: #6B8A74;
+  --color-sky-600: #5B7B65;
+  --color-sky-700: #4B6A55;
+  --color-sky-800: #3F5A49;
+  --color-sky-900: #2F4537;
+  --color-sky-950: #22322A;
+  --color-blue-50: #EEF3EE;
+  --color-blue-100: #E3EBE4;
+  --color-blue-200: #CFDCD2;
+  --color-blue-300: #A9C0AF;
+  --color-blue-400: #7E9C86;
+  --color-blue-500: #6B8A74;
+  --color-blue-600: #5B7B65;
+  --color-blue-700: #4B6A55;
+  --color-blue-800: #3F5A49;
+  --color-blue-900: #2F4537;
+  --color-blue-950: #22322A;
+  --color-indigo-50: #EEF3EE;
+  --color-indigo-100: #E3EBE4;
+  --color-indigo-200: #CFDCD2;
+  --color-indigo-300: #A9C0AF;
+  --color-indigo-400: #7E9C86;
+  --color-indigo-500: #6B8A74;
+  --color-indigo-600: #5B7B65;
+  --color-indigo-700: #4B6A55;
+  --color-indigo-800: #3F5A49;
+  --color-indigo-900: #2F4537;
+  --color-indigo-950: #22322A;
+  --color-cyan-50: #EEF3EE;
+  --color-cyan-100: #E3EBE4;
+  --color-cyan-200: #CFDCD2;
+  --color-cyan-300: #A9C0AF;
+  --color-cyan-400: #7E9C86;
+  --color-cyan-500: #6B8A74;
+  --color-cyan-600: #5B7B65;
+  --color-cyan-700: #4B6A55;
+  --color-cyan-800: #3F5A49;
+  --color-cyan-900: #2F4537;
+  --color-cyan-950: #22322A;
+  --color-red-50: #F8EAE6;
+  --color-red-100: #F4DDD7;
+  --color-red-200: #EBC4BA;
+  --color-red-300: #E0A396;
+  --color-red-400: #D2786A;
+  --color-red-500: #C4503F;
+  --color-red-600: #C4503F;
+  --color-red-700: #A8402F;
+  --color-red-800: #8E3426;
+  --color-red-900: #6E281D;
+  --color-red-950: #561F17;
+  --color-rose-50: #F8EAE6;
+  --color-rose-100: #F4DDD7;
+  --color-rose-200: #EBC4BA;
+  --color-rose-300: #E0A396;
+  --color-rose-400: #D2786A;
+  --color-rose-500: #C4503F;
+  --color-rose-600: #C4503F;
+  --color-rose-700: #A8402F;
+  --color-rose-800: #8E3426;
+  --color-rose-900: #6E281D;
+  --color-rose-950: #561F17;
+  --color-green-50: #EAF4EC;
+  --color-green-100: #D8EBDD;
+  --color-green-200: #B5D9BF;
+  --color-green-300: #8CC39C;
+  --color-green-400: #5FAE7C;
+  --color-green-500: #3F9A62;
+  --color-green-600: #3F9A62;
+  --color-green-700: #2A6B45;
+  --color-green-800: #235A3A;
+  --color-green-900: #1B452D;
+  --color-green-950: #143422;
+  --color-emerald-50: #EAF4EC;
+  --color-emerald-100: #D8EBDD;
+  --color-emerald-200: #B5D9BF;
+  --color-emerald-300: #8CC39C;
+  --color-emerald-400: #5FAE7C;
+  --color-emerald-500: #3F9A62;
+  --color-emerald-600: #3F9A62;
+  --color-emerald-700: #2A6B45;
+  --color-emerald-800: #235A3A;
+  --color-emerald-900: #1B452D;
+  --color-emerald-950: #143422;
+  --color-amber-50: #FBF3E4;
+  --color-amber-100: #F6E6CC;
+  --color-amber-200: #EDD3A8;
+  --color-amber-300: #E8C77A;
+  --color-amber-400: #D9A441;
+  --color-amber-500: #C9794F;
+  --color-amber-600: #C9794F;
+  --color-amber-700: #8A4A28;
+  --color-amber-800: #723C20;
+  --color-amber-900: #5A2F19;
+  --color-amber-950: #472514;
+  --color-orange-50: #FBF3E4;
+  --color-orange-100: #F6E6CC;
+  --color-orange-200: #EDD3A8;
+  --color-orange-300: #E8C77A;
+  --color-orange-400: #D9A441;
+  --color-orange-500: #C9794F;
+  --color-orange-600: #C9794F;
+  --color-orange-700: #8A4A28;
+  --color-orange-800: #723C20;
+  --color-orange-900: #5A2F19;
+  --color-orange-950: #472514;
+  --color-yellow-50: #FBF3E4;
+  --color-yellow-100: #F6E6CC;
+  --color-yellow-200: #EDD3A8;
+  --color-yellow-300: #E8C77A;
+  --color-yellow-400: #D9A441;
+  --color-yellow-500: #C9794F;
+  --color-yellow-600: #C9794F;
+  --color-yellow-700: #8A4A28;
+  --color-yellow-800: #723C20;
+  --color-yellow-900: #5A2F19;
+  --color-yellow-950: #472514;
+  --color-teal-50: #EDF4F2;
+  --color-teal-100: #DCEAE7;
+  --color-teal-200: #BED8D3;
+  --color-teal-300: #9CC2BB;
+  --color-teal-400: #7EAEA6;
+  --color-teal-500: #6E9C94;
+  --color-teal-600: #5E8C84;
+  --color-teal-700: #4E766F;
+  --color-teal-800: #3F615B;
+  --color-teal-900: #314C47;
+  --color-teal-950: #253935;
+  --color-purple-50: #F5F1EC;
+  --color-purple-100: #EBE3DA;
+  --color-purple-200: #DCD0C3;
+  --color-purple-300: #C5B6A6;
+  --color-purple-400: #A99786;
+  --color-purple-500: #8C7B6B;
+  --color-purple-600: #7A6A5B;
+  --color-purple-700: #66584B;
+  --color-purple-800: #53473C;
+  --color-purple-900: #42382F;
+  --color-purple-950: #322A23;
+  --color-violet-50: #F5F1EC;
+  --color-violet-100: #EBE3DA;
+  --color-violet-200: #DCD0C3;
+  --color-violet-300: #C5B6A6;
+  --color-violet-400: #A99786;
+  --color-violet-500: #8C7B6B;
+  --color-violet-600: #7A6A5B;
+  --color-violet-700: #66584B;
+  --color-violet-800: #53473C;
+  --color-violet-900: #42382F;
+  --color-violet-950: #322A23;
+}
+
+/* ---------- 基础排版（对齐主站 src/index.css body） ---------- */
+html body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+}
+
+main h1,
+main h2,
+main .hero h1 {
+  font-family: var(--font-serif);
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+main .kicker {
+  color: var(--accent-ink);
+  letter-spacing: 0.08em;
+}
+
+main a:not([class]) {
+  color: var(--accent-ink);
+}
+
+main :is(button, a, input, select, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 页头（复刻主站 src/styles/shell.css 的 .site-header，类名加 live- 前缀避开朋友的同名类） ---------- */
+.live-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.live-header__bar {
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: 56px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.live-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.live-brand__name {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+.live-nav {
+  display: none;
+}
+
+.live-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.live-nav__link:hover {
+  color: var(--text-primary);
+}
+
+.live-nav__link.is-active {
+  color: var(--accent-ink);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .live-header__bar { padding: 0 24px; }
+  .live-nav { display: flex; align-items: center; margin-left: auto; }
+}
+
+/* ---------- 面包屑与同组切换条（复刻主站 .section-chrome） ---------- */
+.live-chrome {
+  max-width: 64rem; /* 与正文 max-w-5xl 对齐 */
+  margin: 0 auto;
+  padding: 12px 16px 0;
+}
+
+@media (min-width: 640px) {
+  .live-chrome { padding: 16px 24px 0; }
+}
+
+.live-chrome--wide {
+  max-width: 80rem;
+}
+
+.live-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.live-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.live-breadcrumb a:hover { color: var(--accent); }
+.live-breadcrumb__current { color: var(--text-primary); }
+
+.live-chrome__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 8px;
+}
+
+.live-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.live-tabs::-webkit-scrollbar { display: none; }
+
+.live-tabs__link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.live-tabs__link:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.live-tabs__link.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.data-source-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.data-source-switch select {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.data-source-notice {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--accent-warm);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* ---------- 页脚（复刻主站 .site-footer） ---------- */
+.live-footer {
+  margin-top: 40px;
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.live-footer__name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.live-footer__note { margin-top: 8px; }
+.live-footer a { color: var(--accent-ink); }
+
+/* 页内「网格列表 / 网格计算器」按钮与上方切换条重复，隐藏按钮，保留行情状态 */
+main .page-actions .link-button { display: none; }

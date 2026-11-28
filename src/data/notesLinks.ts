@@ -29,9 +29,15 @@ export const isNotesPath = (path: string): boolean => path === '/note' || path.s
 /** 指数全景：public/index-panorama/ 独立静态页（hash 路由 #/panorama、#/index/<代码>） */
 export const INDEX_PANORAMA_PATH = '/index-panorama/'
 
+/** Train 策略：朋友 notes-site 的 ETF 复盘与网格实验页，原样同步在 train/notes-site，构建到 dist/train/（Astro 静态页） */
+export const TRAIN_PATH = '/train/'
+export const TRAIN_REVIEW_PATH = '/train/lab/etf-review/'
+
 /** 本站自带的独立静态工具页（不属于前端路由，必须整页加载） */
 export const isStaticToolPath = (path: string): boolean =>
   path === INDEX_PANORAMA_PATH
+  || path === '/train'
+  || path.startsWith(TRAIN_PATH)
   || path === '/index-panorama'
   || path.startsWith(`${INDEX_PANORAMA_PATH}#`)
   || path.startsWith(`${INDEX_PANORAMA_PATH}index.html`)

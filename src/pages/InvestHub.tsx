@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import SmartLink from '../components/SmartLink'
 import {
   Activity, ArrowRight, BookOpen, Building2, Calculator, Calendar, CalendarCheck, CalendarClock, ChartLine, ChevronDown, Factory, Globe,
-  Gauge, Grid3x3, Landmark, ListChecks, MessagesSquare, PieChart, Rocket, RotateCw, Sparkles, Thermometer, TrendingUp, type LucideIcon,
+  Gauge, Grid3x3, Landmark, ListChecks, MessagesSquare, PieChart, Rocket, RotateCw, Sparkles, Thermometer, TrainFront, TrendingUp, type LucideIcon,
 } from 'lucide-react'
 import { INVEST_GROUPS, type HubGroup, type HubLink } from '../data/siteMap'
 import { loadLocal } from '../features/candidates/store'
@@ -40,6 +40,7 @@ const ICONS: Record<string, LucideIcon> = {
   '/invest/index-valuation': ChartLine,
   '/index-panorama/': Globe,
   '/grid-trading': Grid3x3,
+  '/train/': TrainFront,
   '/invest/blogger-views': MessagesSquare,
 }
 

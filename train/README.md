@@ -1,0 +1,78 @@
+# Train 策略
+
+朋友项目 [danielmoorelumestory/BusinessWeb](https://github.com/danielmoorelumestory/BusinessWeb) 里 `notes-site` 的 ETF 复盘实验页（他线上的 `/note/lab/etf-review/`），连同它链到的网格列表、网格计算器、网格详情、分钟线几页，**原样同步**到本站，改名「Train 策略」，入口在「投资 → 工具与参考」。
+
+- 线上地址：`/train/`（会跳到 `/train/lab/etf-review/`）；旧地址 `/etf-review` 自动跳转过来。
+- 旧版 React 复盘页保留在 `/etf-review/legacy`（不在导航里），只用来导出旧的本机笔记。两边的存储格式不同，不能自动迁移。
+- 同步基准：`.friend-commit` 记录的提交。原样副本在提交 `e295f678`，本地改动都在它之后，`git diff e295f678 -- train/` 就能看到。
+
+## 目录
+
+保持朋友仓库的目录结构，这样他源码里的相对引用（`../../../src/data/...`、`../../../scripts/etf-technical.mjs`）不用改：
+
+```
+train/
+  notes-site/              Astro 子站（他的 notes-site 的子集）
+    src/pages/lab/...      etf-review、grid-trading 系列页面
+    src/lib/...            页面依赖的模块
+    workers/grid-trading-sync/   Worker 源码（我们部署自己的一份）
+    theme/palette.mjs      【本站新增】构建时换色、改名
+  src/data、src/utils、scripts/etf-technical.mjs   他主仓库里被这些页面引用的文件
+```
+
+## 本地改动（重新同步后要再做一遍）
+
+| 文件 | 改了什么 |
+|---|---|
+| `notes-site/astro.config.mjs` | base / outDir 由构建脚本注入；注册 `theme/palette.mjs` 插件 |
+| `notes-site/src/lib/endpoints.ts` | 固定地址改成两个数据源，可切换，默认「我们的」 |
+| `notes-site/src/layouts/Base.astro` | 页头、面包屑、同组切换条、页脚换成主站样式；数据源切换 |
+| `notes-site/src/styles/our-theme.css` | 【新增】主站色板、字体，覆盖 Tailwind 颜色变量 |
+| `notes-site/src/pages/index.astro` | 【新增】`/train/` 跳到 Train 策略 |
+| `notes-site/src/pages/lab/etf-review/index.astro` | 页面标题改「Train 策略」；分析报告链接用 `NOTES_SITE` |
+| `notes-site/src/pages/lab/grid-trading/saved.astro` | 分析报告链接用 `NOTES_SITE` |
+| `notes-site/src/lib/etf-catalog-special.ts` | 写死的 `/note/` 前缀改为跟随 base |
+| `notes-site/workers/grid-trading-sync/wrangler.jsonc` | Worker / D1 改名，换我们自己的库 |
+
+页面里其余的「ETF 复盘」字样、写死的 Tailwind 颜色，**不改源码**，由 `theme/palette.mjs` 在构建时统一替换：
+
+- 换色：slate → 主站暖灰；sky / blue / indigo → 主站绿 accent；red → 涨；green → 跌；amber / orange → 暖色。色值对齐 `src/index.css :root`。主站色板变了，就改 `OUR_RAMPS`，再重新生成 `our-theme.css` 里的 Tailwind 变量表（`tailwindVarOverrides()`）。
+- 改名：`RELABEL` 表。
+
+测试：`node --test scripts/train-palette.test.mjs`。
+
+## 重新同步朋友的最新版
+
+1. 克隆他的仓库，按依赖清单把 `notes-site/src/pages/lab/{etf-review,grid-trading*}` 和它们引用的 `src/lib`、`src/data`、`src/utils`、`scripts/etf-technical.mjs`、`notes-site/public`、`notes-site/workers/grid-trading-sync` 覆盖到这里（他新增了依赖就一起带上）。
+2. 先单独提交原样副本，再把上表的改动做回去。
+3. 更新 `.friend-commit`，跑 `npm run build`。
+
+## 数据源
+
+页头「数据源」切换：
+
+- **我们的**（默认）：构建时由 `PUBLIC_TRAIN_SYNC_ENDPOINT` 指定，是我们自己部署的那份 Worker。没配置时，页面会提示后端还没部署：云端同步、日 / 周 / 月指标和择时持仓暂时取不到，本机笔记照常能用。
+- **朋友的**：`https://grid-trading-sync.danielmoore-b0c.workers.dev`。选这个时，同步的笔记和分组存在他的 Cloudflare D1 里；择时持仓取决于他那边有没有为这个同步密钥配提醒方案。
+
+切换存在浏览器的 `train-data-source-v1` 里，刷新后生效。同步密钥两边通用，但数据各存一份。
+
+## 部署我们自己的 Worker
+
+需要你自己的 Cloudflare 账号（这一步只能你来登录）：
+
+```sh
+cd train/notes-site/workers/grid-trading-sync
+npx wrangler login
+npx wrangler d1 create train-sync          # 记下输出里的 database_id，填进 wrangler.jsonc
+npx wrangler d1 execute train-sync --remote --file=schema.sql
+npx wrangler deploy                        # 得到 https://train-sync.<你的子域>.workers.dev
+# 可选：Telegram 择时提醒
+npx wrangler secret put TELEGRAM_BOT_TOKEN
+npx wrangler secret put TELEGRAM_CHAT_ID
+```
+
+然后在 Vercel 和 GitHub Pages 的构建环境里设 `PUBLIC_TRAIN_SYNC_ENDPOINT=https://train-sync.<你的子域>.workers.dev`，重新部署。`GITHUB_DISPATCH_TOKEN` 不要配，它会去触发朋友仓库的工作流。
+
+## 构建
+
+`npm run build` / `npm run build:pages` 在主站构建完之后会跑 `scripts/build-train.mjs`：第一次构建时在 `train/notes-site` 里执行 `npm ci`，然后用 Astro 构建到 `dist/train`。本地开发用 `npm run train:dev`。

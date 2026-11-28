@@ -84,8 +84,6 @@ export default function EtfResearchListLab({ kind }: { kind: Kind }): JSX.Elemen
                       <Link to={`/lab/etf-signal-plans?code=${encodeURIComponent(item.code)}&name=${encodeURIComponent(item.name)}`}>三方案</Link>
                       {' · '}
                       <Link to={`/grid-trading?code=${encodeURIComponent(item.code)}&name=${encodeURIComponent(item.name)}`}>网格</Link>
-                      {' · '}
-                      <Link to={`/etf-review?code=${encodeURIComponent(item.code)}&name=${encodeURIComponent(item.name)}`}>预填复盘</Link>
                     </td>
                   </tr>
                 ))}

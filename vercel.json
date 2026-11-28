@@ -44,6 +44,10 @@
     { "source": "/api/daily-analysis", "destination": "/api/market-data/daily-analysis" },
     { "source": "/api/ai-token-economics", "destination": "/api/market-data/ai-token-economics" },
     { "source": "/blog", "destination": "/blog/index.html" },
+    { "source": "/train", "destination": "/train/index.html" },
+    { "source": "/train/lab/etf-review", "destination": "/train/lab/etf-review/index.html" },
+    { "source": "/train/lab/grid-trading", "destination": "/train/lab/grid-trading/index.html" },
+    { "source": "/train/lab/grid-trading/:sub(saved|detail|minute)", "destination": "/train/lab/grid-trading/:sub/index.html" },
     { "source": "/blog/:slug", "destination": "/blog/:slug/index.html" },
     {
       "source": "/((?!api/).*)",

@@ -27,7 +27,7 @@ describe('InvestHub', () => {
     const titles = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
     expect(titles.filter(t => ['观察盘', '分析筛选', '候选池', '工具与参考'].includes(t ?? ''))).toEqual(['观察盘', '分析筛选', '候选池', '工具与参考'])
     const tools = screen.getByRole('region', { name: '工具与参考' })
-    expect(within(tools).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/invest/comprehensive-valuation', '/invest/macro-masters', '/invest/top-masters', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/valuation', '/dcf', '/invest/index-valuation', '/index-panorama/', '/grid-trading', '/money-freedom', '/invest/etf', '/industry-etf', '/notes', '/invest/bond-fund-report', '/invest/blogger-views'])
+    expect(within(tools).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/invest/comprehensive-valuation', '/invest/macro-masters', '/invest/top-masters', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/valuation', '/dcf', '/invest/index-valuation', '/index-panorama/', '/grid-trading', '/train/', '/money-freedom', '/invest/etf', '/industry-etf', '/notes', '/invest/bond-fund-report', '/invest/blogger-views'])
   })
 
   it('观察盘主卡片含观察盘与综合策略，其余细节页收进默认折叠区', () => {

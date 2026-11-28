@@ -6,13 +6,14 @@ import { NOTE_EMOTIONS, NOTE_CONCLUSIONS, NOTE_ACTIONS } from '../../../lib/etf-
 const gridListUrl = href('lab/grid-trading/saved');
 const calculatorUrl = href('lab/grid-trading');
 const detailUrl = href('lab/grid-trading/detail');
-const notesBase = (process.env.MAIN_SITE || '/').replace(/\/?$/, '/') + 'notes/';
+// 【本站改动】分析报告正文在朋友主站的 /notes/ 下，本站没有这些笔记：指向 NOTES_SITE（默认朋友站点）。
+const notesBase = (process.env.NOTES_SITE || 'https://businessweb-c0u.pages.dev/').replace(/\/?$/, '/') + 'notes/';
 ---
 
-<Base wide title="ETF 复盘" current="lab" description="按分组观察 ETF，记录每日判断，并集中查看行情、网格状态与盈亏">
+<Base wide title="Train 策略" current="lab" description="按分组观察 ETF，记录每日判断，并集中查看行情、网格状态与盈亏">
   <header class="hero compact-hero">
-    <p class="kicker">ETF REVIEW</p>
-    <h1>ETF 复盘</h1>
+    <p class="kicker">TRAIN STRATEGY · ETF REVIEW</p>
+    <h1>Train 策略</h1>
   </header>
 
   <div class="page-actions">

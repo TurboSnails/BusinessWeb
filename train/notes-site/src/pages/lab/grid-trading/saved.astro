@@ -6,7 +6,8 @@ const calculatorUrl = href('lab/grid-trading');
 const etfReviewUrl = href('lab/etf-review');
 const detailUrl = href('lab/grid-trading/detail');
 // 分析笔记在主站：同域托管，默认站点根 '/'（与 Base.astro 一致）
-const notesBase = (process.env.MAIN_SITE || '/').replace(/\/?$/, '/') + 'notes/';
+// 【本站改动】分析报告正文在朋友主站的 /notes/ 下，本站没有这些笔记：指向 NOTES_SITE（默认朋友站点）。
+const notesBase = (process.env.NOTES_SITE || 'https://businessweb-c0u.pages.dev/').replace(/\/?$/, '/') + 'notes/';
 ---
 
 <Base title="网格列表" current="lab" description="网格交易计算器保存的标的：每日行情、网格状态与历史成交">

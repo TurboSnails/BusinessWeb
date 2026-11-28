@@ -61,7 +61,7 @@ describe('IndustryEtf', () => {
     const links = within(row).getAllByRole('link').filter(a => a.getAttribute('href')!.startsWith('/notes/'))
     expect(links.map(a => a.getAttribute('href'))).toEqual(Array(links.length).fill('/notes/159928-consumer-etf-analysis'))
     expect(links.length).toBe(3)
-    expect(within(row).getByRole('link', { name: '加入复盘' }).getAttribute('href')).toContain('/etf-review?code=159928&name=')
+    expect(within(row).queryByRole('link', { name: '加入复盘' })).toBeNull()
     expect(screen.getByRole('link', { name: '562500' }).getAttribute('href')).toBe('/notes/562500-robot-etf-analysis')
     expect(screen.getByRole('link', { name: '159865' }).getAttribute('href')).toBe('/notes/159865-livestock-etf-analysis')
     const chipRow = screen.getByText('588200').closest('tr')!

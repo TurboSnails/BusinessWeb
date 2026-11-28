@@ -68,5 +68,8 @@ describe('SmartLink', () => {
     expect(isStaticToolPath('/index-panorama/')).toBe(true)
     expect(isStaticToolPath('/index-panorama/#/index/000300.SH')).toBe(true)
     expect(isStaticToolPath('/index-panoramax')).toBe(false)
+    expect(isStaticToolPath('/train/')).toBe(true)
+    expect(isStaticToolPath('/train/lab/etf-review/')).toBe(true)
+    expect(isStaticToolPath('/trainer')).toBe(false)
   })
 })
