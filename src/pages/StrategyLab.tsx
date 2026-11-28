@@ -21,6 +21,7 @@ import TrendMomentumStudy from '../features/strategy-lab/TrendMomentumStudy'
 import TierSwitchStudy from '../features/strategy-lab/TierSwitchStudy'
 import LiquidityDefenseStudy from '../features/strategy-lab/LiquidityDefenseStudy'
 import SpxQqqTiltStudy from '../features/strategy-lab/SpxQqqTiltStudy'
+import StrategyMonitor, { MONITOR_RECORD_COUNT } from '../features/strategy-lab/StrategyMonitor'
 import DeadCatBounceStudy from '../features/strategy-lab/DeadCatBounceStudy'
 import ThemePeCnStudy from '../features/strategy-lab/ThemePeCnStudy'
 import EtfTimingConfirmStudy from '../features/strategy-lab/EtfTimingConfirmStudy'
@@ -43,10 +44,10 @@ const MOVED: Record<string, string> = {
   'lab-defensive-tilt': '/invest/verified?tab=tilt',
 }
 
-export type LabTab = 'overview' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn'
+export type LabTab = 'overview' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn' | 'monitor'
 type Status = 'pass' | 'partial' | 'fail' | 'note'
 
-type StudyTab = Exclude<LabTab, 'overview'>
+type StudyTab = Exclude<LabTab, 'overview' | 'monitor'>
 
 export interface LabGroup {
   id: string
@@ -126,8 +127,8 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-etf-volume', tab: 'cn', group: 'timing', title: 'A 股 ETF 择时加成交量', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '三种成交量条件都没有帮助。', Component: EtfVolumeStudy },
 ]
 
-const TAB_LABEL: Record<LabTab, string> = { overview: '总览', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '降低波动', rotate: '轮动', cn: 'A 股 ETF' }
-const TAB_ORDER: LabTab[] = ['overview', 'audit', 'late', 'trend', 'vol', 'rotate', 'cn']
+const TAB_LABEL: Record<LabTab, string> = { overview: '总览', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '降低波动', rotate: '轮动', cn: 'A 股 ETF', monitor: '监控' }
+const TAB_ORDER: LabTab[] = ['overview', 'audit', 'late', 'trend', 'vol', 'rotate', 'cn', 'monitor']
 const isTab = (v: string | null): v is LabTab => v != null && (TAB_ORDER as string[]).includes(v)
 const studyTab = (id: string): LabTab | null => (id === 'lab-v01' ? 'overview' : LAB_STUDIES.find(s => s.id === id)?.tab ?? null)
 const groupLabel = (s: LabStudy): string => LAB_GROUPS[s.tab].find(g => g.id === s.group)?.label ?? ''
@@ -182,7 +183,7 @@ export default function StrategyLab(): JSX.Element {
   }, [tab, hashId])
 
   const moved = MOVED[hashId] ?? (paramTab === 'sector' ? MOVED['lab-sector-rotation'] : null)
-  const groups = tab === 'overview' ? [] : groupedStudies(tab)
+  const groups = tab === 'overview' || tab === 'monitor' ? [] : groupedStudies(tab)
   const inTabCount = groups.reduce((n, g) => n + g.studies.length, 0)
   const latest = [...LAB_STUDIES].sort((a, b) => b.date.localeCompare(a.date))
 
@@ -201,13 +202,13 @@ export default function StrategyLab(): JSX.Element {
         value={tab}
         onChange={next => go(next)}
         items={TAB_ORDER.map(id => {
-          const n = LAB_STUDIES.filter(s => s.tab === id).length
+          const n = id === 'monitor' ? MONITOR_RECORD_COUNT : LAB_STUDIES.filter(s => s.tab === id).length
           return { id, label: id === 'overview' ? TAB_LABEL[id] : `${TAB_LABEL[id]} · ${n}` }
         })}
       />
 
       <div className="ss-body lab-panel" ref={panelRef} role="tabpanel" aria-label={TAB_LABEL[tab]} data-testid={`lab-panel-${tab}`}>
-        {tab === 'overview' ? (
+        {tab === 'monitor' ? <StrategyMonitor /> : tab === 'overview' ? (
           <>
             <section className="lab-overview" aria-labelledby="lab-all-title">
               <h2 id="lab-all-title" className="lab-overview__title">全部研究</h2>

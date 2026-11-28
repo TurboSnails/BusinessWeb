@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'strategy-monitor-2026-11-28',
+    date: '2026-11-28',
+    title: '研究中新增「监控」页签：所有影子与前推记录一处看',
+    description: '把宏观攻守月末定档、波动率目标、防守倾斜、板块轮动、风格轮动、牛市后期预警、A 股 ETF 择时、BTC 三年前推、A 股股债性价比前推和因子前推共 12 条记录放在一起：每条显示是否按时更新（正常 / 滞后 / 中断 / 未开始）、已积累多久、最新读数、下一个复核日，以及事先写定的复核与撤下条件离现在多远；没写定的照实标「未事先写定」。监控只看是否按事先写定的规则运行与复核，不据此临时改规则；不构成买卖建议。',
+    href: '/invest/strategy-lab?tab=monitor',
+  },
+  {
     id: 'erp-timing-cn-2026-11-28',
     date: '2026-11-28',
     title: 'A 股股债性价比（ERP）三档仓位历史核对：不稳定，进入前推记录',

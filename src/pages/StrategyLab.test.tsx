@@ -19,6 +19,7 @@ import ts from '../features/strategy-lab/data/tier-switch.json'
 import liq from '../features/strategy-lab/data/liquidity-defense.json'
 import { pct } from '../features/strategy-lab/LateCycleStudy'
 import StrategyLab, { LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies } from './StrategyLab'
+import { MONITOR_RECORDS } from '../features/strategy-lab/monitor/records'
 
 vi.mock('../features/combined-strategy/load', () => ({
   useCombinedStrategy: vi.fn(() => ({ status: 'ready', data: { current: { instruction: '股票仓位保持在你上限的 85%，本月不用调。' } } })),
@@ -78,7 +79,7 @@ describe('研究中页签', () => {
     renderPage()
     const tabs = screen.getAllByRole('tab').map(t => t.textContent)
     const count = (tab: string): number => LAB_STUDIES.filter(x => x.tab === tab).length
-    expect(tabs).toEqual(['总览', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `降低波动 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 ETF · ${count('cn')}`])
+    expect(tabs).toEqual(['总览', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `降低波动 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 ETF · ${count('cn')}`, `监控 · ${MONITOR_RECORDS.length}`])
     expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
     expect(within(screen.getByTestId('lab-cards')).getAllByRole('button')).toHaveLength(LAB_STUDIES.length)
     expect(screen.getByTestId('lab-v01')).toBeTruthy()
@@ -306,6 +307,17 @@ describe('研究中页签', () => {
     expect(within(table).getAllByRole('row')).toHaveLength(6)
     expect(table.textContent).toContain(rotHeat.heat.A1.verdict)
     expect(screen.getByTestId('lab-heat-more-p49').textContent).toContain(rotHeat.p49.verdict)
+  })
+
+  it('监控页签（?tab=monitor）：显示监控面板与纪律说明，不显示研究分组', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })))
+    renderPage(at('monitor'))
+    expect(screen.getByRole('tab', { name: /^监控/ }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByTestId('lab-panel-monitor')).toBeTruthy()
+    expect(screen.getByTestId('mon-discipline').textContent).toContain('不据此临时改规则')
+    expect(await screen.findByTestId('mon-load-error')).toBeTruthy()
+    expect(screen.queryByRole('navigation', { name: '本页研究' })).toBeNull()
+    vi.unstubAllGlobals()
   })
 
   it('百分比用「−」号', () => {

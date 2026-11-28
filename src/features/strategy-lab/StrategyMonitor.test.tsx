@@ -1,0 +1,116 @@
+import React from 'react'
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import StrategyMonitor, { MONITOR_DISCIPLINE } from './StrategyMonitor'
+import { MONITOR_RECORDS } from './monitor/records'
+
+const PUBLIC = resolve(__dirname, '../../../public')
+// 周六 2026-11-28 12:00 UTC（与仓库里现有数据同日）
+const NOW = new Date('2026-11-28T12:00:00Z')
+
+type Override = (path: string) => Response | null | undefined
+
+/** 用仓库里的真实数据文件模拟前端请求；逐行留档文件不存在时按站点回退返回网页（200 + text/html） */
+function stubFetch(override?: Override): void {
+  vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
+    const path = String(input).replace(/^\/+/, '')
+    const forced = override?.(path)
+    if (forced) return forced
+    const file = resolve(PUBLIC, path)
+    if (!existsSync(file)) return new Response('<!doctype html><html></html>', { status: 200, headers: { 'content-type': 'text/html' } })
+    const type = path.endsWith('.json') ? 'application/json' : 'text/plain'
+    return new Response(readFileSync(file, 'utf8'), { status: 200, headers: { 'content-type': type } })
+  }))
+}
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+const card = (id: string): HTMLElement => screen.getByTestId(`mon-card-${id}`)
+const statusOf = (id: string): string | null => card(id).getAttribute('data-status')
+
+describe('策略监控页签', () => {
+  it('每条记录一张卡片，写明纪律；名称、起始、最新读数、下一个复核都在', async () => {
+    stubFetch()
+    render(<StrategyMonitor now={NOW} />)
+    await waitFor(() => expect(screen.getByTestId('mon-summary')).toBeTruthy())
+    expect(screen.getByTestId('mon-discipline').textContent).toBe(MONITOR_DISCIPLINE)
+    expect(MONITOR_DISCIPLINE).toContain('不据此临时改规则')
+    expect(MONITOR_DISCIPLINE).toContain('不构成买卖建议')
+    expect(screen.getAllByRole('listitem').filter(li => li.classList.contains('mon-card'))).toHaveLength(MONITOR_RECORDS.length)
+
+    // 现有数据：宏观攻守、VT3、ETF 择时都是最近交易日的读数
+    expect(statusOf('macro-posture')).toBe('ok')
+    expect(statusOf('vol-target')).toBe('ok')
+    expect(statusOf('etf-timing')).toBe('ok')
+    expect(screen.getByTestId('mon-latest-macro-posture').textContent).toContain('偏进攻')
+    // 2026-12 才开始的记录：未开始，不算滞后
+    expect(statusOf('crypto-l039')).toBe('pending')
+    expect(statusOf('erp-l057')).toBe('pending')
+    expect(statusOf('factorlab-hk')).toBe('pending')
+    expect(statusOf('factorlab-us')).toBe('none')
+    expect(screen.getByTestId('mon-latest-crypto-l039').textContent).toContain('尚无记录')
+
+    // 写定的复核日与门槛距离
+    expect(screen.getByTestId('mon-review-etf-timing').textContent).toContain('2027-05')
+    expect(screen.getByTestId('mon-review-erp-l057').textContent).toContain('2029-12')
+    expect(within(screen.getByTestId('mon-gauges-erp-l057')).getByText(/还差 3 次/)).toBeTruthy()
+    expect(within(screen.getByTestId('mon-gauges-factorlab-cn')).getAllByText(/还差 24 期/)).toHaveLength(3)
+
+    // 没写定的：照实标「未事先写定」，不补门槛
+    expect(screen.getByTestId('mon-unwritten-late-cycle').textContent).toContain('未事先写定')
+    expect(screen.getByTestId('mon-review-late-cycle').textContent).toContain('未事先写定')
+    expect(screen.getByTestId('mon-review-macro-posture').textContent).toContain('未事先写定')
+    expect(within(card('vol-target')).queryByTestId('mon-gauges-vol-target')).toBeNull()
+  })
+
+  it('读者文案不出现字段名、文件名或英文变量名', async () => {
+    stubFetch()
+    render(<StrategyMonitor now={NOW} />)
+    await waitFor(() => expect(screen.getByTestId('mon-summary')).toBeTruthy())
+    const text = screen.getByTestId('strategy-monitor').textContent ?? ''
+    for (const bad of [/\.json/, /\.jsonl/, /\.mjs/, /\.py\b/, /equityShare|asOf|decision_date|k1Signal|nw_t|n_periods/, /\bS1\b|\bS2\b|\bR1\b|\bR2\b|\bK1\b|\bK2\b/, /ΔCER|MA200|PREREG|LEDGER/]) {
+      expect(text, String(bad)).not.toMatch(bad)
+    }
+  })
+
+  it('某个数据文件取不到：提示并可重试，对应记录显示中断，其余照常', async () => {
+    stubFetch(path => (path.endsWith('vol-target-shadow.json') ? new Response('oops', { status: 500 }) : null))
+    render(<StrategyMonitor now={NOW} />)
+    await waitFor(() => expect(screen.getByTestId('mon-load-error')).toBeTruthy())
+    expect(within(screen.getByTestId('mon-load-error')).getByRole('button', { name: '重试' })).toBeTruthy()
+    expect(statusOf('vol-target')).toBe('broken')
+    expect(statusOf('macro-posture')).toBe('ok')
+  })
+
+  it('读数停在多日以前：按巡检阈值显示滞后 / 中断', async () => {
+    const vt = JSON.parse(readFileSync(resolve(PUBLIC, 'data/vol-target-shadow.json'), 'utf8'))
+    const etf = JSON.parse(readFileSync(resolve(PUBLIC, 'data/etf-timing.json'), 'utf8'))
+    const json = (body: unknown): Response => new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } })
+    stubFetch(path => {
+      if (path.endsWith('vol-target-shadow.json')) return json({ ...vt, current: { ...vt.current, date: '2026-11-20' } })
+      if (path.endsWith('etf-timing.json')) return json({ ...etf, latest: { ...etf.latest, asOf: '2026-11-02' } })
+      return null
+    })
+    render(<StrategyMonitor now={NOW} />)
+    await waitFor(() => expect(screen.getByTestId('mon-summary')).toBeTruthy())
+    expect(statusOf('vol-target')).toBe('lagging')
+    expect(statusOf('etf-timing')).toBe('broken')
+  })
+
+  it('逐行留档有记录时：按最新一行判断并统计覆盖进度', async () => {
+    const days = ['2026-12-01', '2026-12-02', '2026-12-04']
+    const lines = days.map((date, i) => JSON.stringify({ date, k1Signal: i === 2 ? 'cash' : 'btc' })).join('\n')
+    stubFetch(path => (path.endsWith('l039.jsonl') ? new Response(`${lines}\n`, { status: 200, headers: { 'content-type': 'text/plain' } }) : null))
+    render(<StrategyMonitor now={new Date('2026-12-05T12:00:00Z')} />)
+    await waitFor(() => expect(screen.getByTestId('mon-summary')).toBeTruthy())
+    expect(statusOf('crypto-l039')).toBe('ok')
+    expect(screen.getByTestId('mon-acc-crypto-l039').textContent).toBe('3 天留档，缺 1 天')
+    expect(screen.getByTestId('mon-latest-crypto-l039').textContent).toContain('趋势关')
+    expect(within(screen.getByTestId('mon-gauges-crypto-l039')).getByText(/还差 4 次/)).toBeTruthy()
+  })
+})
