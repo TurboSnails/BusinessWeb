@@ -121,3 +121,29 @@
 
 /* 风格轮动影子读数（L-042） */
 .lab-style-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 8px 0; }
+
+/* 「不通过 · N 项」折叠区：默认收起，有效研究排在上面 */
+.lab-fails {
+  margin: 20px 0 0;
+  border: 1px dashed var(--cs-line);
+  border-radius: 10px;
+  background: var(--cs-card-bg);
+}
+.lab-fails__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  list-style-position: inside;
+}
+.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; border-radius: 10px; }
+.lab-fails__hint { margin-left: auto; font-size: 0.78rem; color: var(--text-tertiary); }
+.lab-fails[open] > .lab-fails__summary { border-bottom: 1px solid var(--cs-line); }
+.lab-fails__body { padding: 4px 14px 14px; }
+.lab-overview .lab-fails .lab-rcards { margin-top: 12px; }
+.lab-jump__btn--fails { color: var(--text-secondary); border-style: dashed; }

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { Page } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
@@ -139,11 +139,46 @@ const isTab = (v: string | null): v is LabTab => v != null && (TAB_ORDER as stri
 const studyTab = (id: string): LabTab | null => (id === 'lab-v01' ? 'overview' : LAB_STUDIES.find(s => s.id === id)?.tab ?? null)
 const groupLabel = (s: LabStudy): string => LAB_GROUPS[s.tab].find(g => g.id === s.group)?.label ?? ''
 
-/** 页签内按子分组排好的研究；空分组不出现 */
+/** 有效的排前面：通过 → 部分成立 → 审计 / 核查 → 不通过（不通过默认折叠） */
+const STATUS_RANK: Record<Status, number> = { pass: 0, partial: 1, note: 2, fail: 3 }
+export const isFailed = (s: LabStudy): boolean => s.status === 'fail'
+const byStatus = (a: LabStudy, b: LabStudy): number => STATUS_RANK[a.status] - STATUS_RANK[b.status]
+
+/** 页签内按子分组排好的研究；空分组不出现。组内有效的在前；有有效研究的分组排在全是不通过的分组前面 */
 export function groupedStudies(tab: StudyTab): Array<LabGroup & { studies: LabStudy[] }> {
-  return LAB_GROUPS[tab]
-    .map(g => ({ ...g, studies: LAB_STUDIES.filter(s => s.tab === tab && s.group === g.id) }))
+  const groups = LAB_GROUPS[tab]
+    .map(g => ({ ...g, studies: LAB_STUDIES.filter(s => s.tab === tab && s.group === g.id).sort(byStatus) }))
     .filter(g => g.studies.length > 0)
+  return [...groups.filter(g => g.studies.some(s => !isFailed(s))), ...groups.filter(g => g.studies.every(isFailed))]
+}
+
+/**
+ * 「不通过 · N 项」折叠区：默认收起；地址指向其中某项研究（#lab-xxx）时自动展开。
+ * 用户手动开合只对当前页签与锚点生效，换页签或锚点后回到默认。
+ */
+function FailedFold({ foldId, studies, hashId, forceOpen, children }: {
+  /** 跳转导航每点一次「不通过 N 项」加 1，大于 0 时展开 */
+  foldId: string; studies: LabStudy[]; hashId: string; forceOpen?: number; children: React.ReactNode
+}): JSX.Element {
+  const key = `${foldId}|${hashId}|${forceOpen ?? 0}`
+  const auto = !!forceOpen || studies.some(s => s.id === hashId)
+  const [toggle, setToggle] = useState<{ key: string; open: boolean } | null>(null)
+  const open = toggle?.key === key ? toggle.open : auto
+  return (
+    <details
+      id={foldId}
+      className="lab-fails"
+      open={open}
+      onToggle={e => { const next = e.currentTarget.open; if (next !== open) setToggle({ key, open: next }) }}
+      data-testid={foldId}
+    >
+      <summary className="lab-fails__summary">
+        <span className="lab-pill" data-status="fail">不通过</span>
+        {studies.length} 项<span className="lab-fails__hint">{open ? '点击收起' : '默认折叠，点击展开'}</span>
+      </summary>
+      <div className="lab-fails__body">{children}</div>
+    </details>
+  )
 }
 
 function StudyCard({ study, onOpen }: { study: LabStudy; onOpen(): void }): JSX.Element {
@@ -192,6 +227,14 @@ export default function StrategyLab(): JSX.Element {
   const groups = tab === 'overview' || tab === 'monitor' ? [] : groupedStudies(tab)
   const inTabCount = groups.reduce((n, g) => n + g.studies.length, 0)
   const latest = [...LAB_STUDIES].sort((a, b) => b.date.localeCompare(a.date))
+  const latestKept = latest.filter(s => !isFailed(s))
+  const latestFailed = latest.filter(isFailed)
+  // 跳转导航里点「不通过 N 项」：展开该组折叠区并滚过去
+  const [openFold, setOpenFold] = useState<{ id: string; n: number } | null>(null)
+  const openGroupFails = (foldId: string): void => {
+    setOpenFold(prev => ({ id: foldId, n: (prev?.n ?? 0) + 1 }))
+    requestAnimationFrame(() => document.getElementById(foldId)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }))
+  }
 
   if (moved) return <Navigate to={moved} replace />
 
@@ -218,10 +261,19 @@ export default function StrategyLab(): JSX.Element {
           <>
             <section className="lab-overview" aria-labelledby="lab-all-title">
               <h2 id="lab-all-title" className="lab-overview__title">全部研究</h2>
-              <p className="lab-overview__hint">按日期从新到旧。点卡片看完整研究。</p>
-              <ol className="lab-rcards" data-testid="lab-cards">
-                {latest.map(s => <StudyCard key={s.id} study={s} onOpen={() => go(s.tab, s.id)} />)}
-              </ol>
+              <p className="lab-overview__hint">有效的（通过、部分成立、审计与核查）在上，按日期从新到旧；不通过的折叠在下面。点卡片看完整研究。</p>
+              <div data-testid="lab-cards">
+                <ol className="lab-rcards">
+                  {latestKept.map(s => <StudyCard key={s.id} study={s} onOpen={() => go(s.tab, s.id)} />)}
+                </ol>
+                {latestFailed.length > 0 ? (
+                  <FailedFold foldId="lab-fails-overview" studies={latestFailed} hashId={hashId}>
+                    <ol className="lab-rcards">
+                      {latestFailed.map(s => <StudyCard key={s.id} study={s} onOpen={() => go(s.tab, s.id)} />)}
+                    </ol>
+                  </FailedFold>
+                ) : null}
+              </div>
             </section>
             <EffectiveStrategies />
           </>
@@ -229,17 +281,26 @@ export default function StrategyLab(): JSX.Element {
           <>
             {inTabCount > 1 ? (
               <nav className="lab-jump" aria-label="本页研究">
-                {groups.map(g => (
-                  <div key={g.id} className="lab-jump__group">
-                    <span className="lab-jump__label">{g.label}</span>
-                    {g.studies.map(s => (
-                      <button key={s.id} type="button" className="lab-jump__btn" onClick={() => go(tab, s.id)}>
-                        <span className="lab-pill" data-status={s.status}>{s.statusText}</span>
-                        {s.title}
-                      </button>
-                    ))}
-                  </div>
-                ))}
+                {groups.map(g => {
+                  const failed = g.studies.filter(isFailed)
+                  return (
+                    <div key={g.id} className="lab-jump__group">
+                      <span className="lab-jump__label">{g.label}</span>
+                      {g.studies.filter(s => !isFailed(s)).map(s => (
+                        <button key={s.id} type="button" className="lab-jump__btn" onClick={() => go(tab, s.id)}>
+                          <span className="lab-pill" data-status={s.status}>{s.statusText}</span>
+                          {s.title}
+                        </button>
+                      ))}
+                      {failed.length > 0 ? (
+                        <button type="button" className="lab-jump__btn lab-jump__btn--fails" onClick={() => openGroupFails(`lab-fails-${tab}-${g.id}`)}>
+                          <span className="lab-pill" data-status="fail">不通过</span>
+                          {failed.length} 项（已折叠）
+                        </button>
+                      ) : null}
+                    </div>
+                  )
+                })}
               </nav>
             ) : null}
             {groups.map(g => {
@@ -253,7 +314,17 @@ export default function StrategyLab(): JSX.Element {
                     </h2>
                     {g.note ? <p className="lab-group__note">{g.note}</p> : null}
                   </header>
-                  {g.studies.map(({ id, Component }) => <Component key={id} />)}
+                  {g.studies.filter(s => !isFailed(s)).map(({ id, Component }) => <Component key={id} />)}
+                  {g.studies.some(isFailed) ? (
+                    <FailedFold
+                      foldId={`lab-fails-${tab}-${g.id}`}
+                      studies={g.studies.filter(isFailed)}
+                      hashId={hashId}
+                      forceOpen={openFold?.id === `lab-fails-${tab}-${g.id}` ? openFold.n : 0}
+                    >
+                      {g.studies.filter(isFailed).map(({ id, Component }) => <Component key={id} />)}
+                    </FailedFold>
+                  ) : null}
                 </section>
               )
             })}

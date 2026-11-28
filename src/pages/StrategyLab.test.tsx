@@ -19,7 +19,7 @@ import ts from '../features/strategy-lab/data/tier-switch.json'
 import liq from '../features/strategy-lab/data/liquidity-defense.json'
 import rangeComp from '../features/strategy-lab/data/range-compression.json'
 import { pct } from '../features/strategy-lab/LateCycleStudy'
-import StrategyLab, { LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies } from './StrategyLab'
+import StrategyLab, { LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed } from './StrategyLab'
 import { MONITOR_RECORDS } from '../features/strategy-lab/monitor/records'
 
 vi.mock('../features/combined-strategy/load', () => ({
@@ -108,15 +108,52 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('lab-trend')).toBeTruthy()
   })
 
+  // 跳转导航：有效研究各一个按钮；每个含不通过研究的分组再加一个「不通过 N 项」按钮
+  const jumpButtons = (tab: keyof typeof LAB_GROUPS): number =>
+    groupedStudies(tab).reduce((n, g) => n + g.studies.filter(s => !isFailed(s)).length + (g.studies.some(isFailed) ? 1 : 0), 0)
+
   it('同一页签多项研究时有页内跳转；切页签只显示该类研究', () => {
     renderPage(at('vol'))
     const jump = screen.getByRole('navigation', { name: '本页研究' })
-    expect(within(jump).getAllByRole('button')).toHaveLength(LAB_STUDIES.filter(x => x.tab === 'vol').length)
+    expect(within(jump).getAllByRole('button')).toHaveLength(jumpButtons('vol'))
     expect(screen.queryByTestId('lab-daily-execution')).toBeNull()
     fireEvent.click(screen.getByRole('tab', { name: /^A 股 ETF/ }))
     expect(screen.getByTestId('lab-etf-volume')).toBeTruthy()
-    expect(within(screen.getByRole('navigation', { name: '本页研究' })).getAllByRole('button')).toHaveLength(LAB_STUDIES.filter(x => x.tab === 'cn').length)
+    expect(within(screen.getByRole('navigation', { name: '本页研究' })).getAllByRole('button')).toHaveLength(jumpButtons('cn'))
     expect(screen.queryByTestId('lab-vol-confirm')).toBeNull()
+  })
+
+  it('不通过的研究默认折叠，同组有效的排在上面', () => {
+    renderPage(at('trend'))
+    const fold = screen.getByTestId('lab-fails-trend-ma') as HTMLDetailsElement
+    expect(fold.open).toBe(false)
+    expect(fold.querySelector('#lab-trend-14')).not.toBeNull()
+    const effective = screen.getByTestId('lab-group-trend-ma').querySelector('#lab-trend')!
+    expect(effective.closest('details')).toBeNull()
+    expect(effective.compareDocumentPosition(fold) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    for (const s of LAB_STUDIES.filter(x => x.tab === 'trend')) {
+      expect(!!document.getElementById(s.id)?.closest('details.lab-fails'), s.id).toBe(isFailed(s))
+    }
+  })
+
+  it('旧链接指向不通过的研究时自动展开所在折叠区；跳转导航的「不通过 N 项」也能展开', () => {
+    renderPage('/invest/strategy-lab#lab-late-cycle')
+    expect((screen.getByTestId('lab-fails-trend-speed') as HTMLDetailsElement).open).toBe(true)
+    expect((screen.getByTestId('lab-fails-trend-other') as HTMLDetailsElement).open).toBe(false)
+    const otherFails = within(screen.getByRole('navigation', { name: '本页研究' })).getAllByRole('button', { name: /项（已折叠）/ })
+      .find(b => b.closest('.lab-jump__group')?.textContent?.includes('其他资产'))!
+    fireEvent.click(otherFails)
+    expect((screen.getByTestId('lab-fails-trend-other') as HTMLDetailsElement).open).toBe(true)
+  })
+
+  it('总览：有效的研究卡片在上，不通过的折叠在下', () => {
+    renderPage(at('overview'))
+    const fold = screen.getByTestId('lab-fails-overview') as HTMLDetailsElement
+    expect(fold.open).toBe(false)
+    expect(within(fold).getAllByRole('button').filter(b => b.dataset.testid?.startsWith('lab-card-'))).toHaveLength(LAB_STUDIES.filter(isFailed).length)
+    const first = within(screen.getByTestId('lab-cards')).getAllByRole('button')[0]
+    expect(first.closest('details')).toBeNull()
+    expect(LAB_STUDIES.find(s => `lab-card-${s.id}` === first.dataset.testid)?.status).not.toBe('fail')
   })
 
   it('子分组：每项研究都属于本页签的某个分组，且没有空分组', () => {
@@ -132,7 +169,8 @@ describe('研究中页签', () => {
   it('防下跌页签按子分组显示，BTC 研究单独放在「其他资产」并注明与美股规则无关', () => {
     renderPage(at('trend'))
     const titles = screen.getAllByRole('heading', { level: 2 }).filter(h => h.classList.contains('lab-group__title')).map(h => h.firstChild?.textContent)
-    expect(titles).toEqual(LAB_GROUPS.trend.map(g => g.label))
+    // 有有效研究的分组在前，全是不通过的分组（执行频率与刹车、其他资产）在后
+    expect(titles).toEqual(['均线破位', '期权保护', '执行频率与刹车', '其他资产'])
     const other = screen.getByTestId('lab-group-trend-other')
     expect(other.querySelector('#lab-crypto-l039')).not.toBeNull()
     expect(other.textContent).toContain('与美股仓位规则无关')
