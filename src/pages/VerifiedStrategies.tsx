@@ -8,6 +8,7 @@ import DefensiveTiltStudy from '../features/strategy-lab/DefensiveTiltStudy'
 import SectorRotationStudy from '../features/strategy-lab/SectorRotationStudy'
 import StyleRotationStudy from '../features/strategy-lab/StyleRotationStudy'
 import ManagedFuturesStudy from '../features/strategy-lab/ManagedFuturesStudy'
+import StrategyOptimizeR2Study from '../features/strategy-lab/StrategyOptimizeR2Study'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
 import '../styles/strategy-lab.css'
@@ -16,7 +17,7 @@ import '../styles/strategy-lab-tabs.css'
 export const VERIFIED_LEAD =
   '预注册检验通过的策略放在这里。通过检验不等于写进仓位规则：下面每一项都没有加入综合策略，理由逐条写在各页签开头；前三项在做影子记录，期满后再决定。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
 
-export type VerifiedTab = 'sector' | 'tilt' | 'style' | 'mf'
+export type VerifiedTab = 'sector' | 'tilt' | 'style' | 'mf' | 'refill'
 
 interface VerifiedItem {
   id: VerifiedTab
@@ -80,6 +81,20 @@ export const VERIFIED: VerifiedItem[] = [
       '真实产品差别很大：DBMF、KMLM、CTA 等实盘期间增量 +0.7 至 +1.2 个百分点，WTMF 约为 0；基金内部用期货，名义杠杆高于 1 倍，需要能融资的账户才能照做。',
     ],
     shadow: '不建（按「证据不够强不建前推」的规则：2010 年以后增量只有约 0.34 个百分点）；要用的话，先另写 DBMF / KMLM 各半的前推预注册。',
+  },
+  {
+    id: 'refill',
+    label: '谷底回补 + 管理期货',
+    anchor: 'lab-strategy-optimize-r2',
+    Component: StrategyOptimizeR2Study,
+    reasons: [
+      '关键的一条规则是事后加的：「回补期间跌回十个月均线下就停止」是知道 2002 年假底之后才设计的；没有它，回撤会到 −33%（照字面回补满 6 个月）。历史上只有 2002 年这一次能检验它，下一次假底未必第一个月就跌回均线下。',
+      '2010 年以后仍跑不赢一直持有标普：2010-01 至 2026-05 年化 12.80% 对 14.39%，全期「年化高于大盘」主要靠 1987–2009 年。',
+      '余量小：最大回撤只比现行深 0.49 个百分点，离 1 个百分点的容差也只有约 0.5；晚一个月、成本翻倍时同样只有约 0.5。回补对「现行 + 管理期货」的增量前半段只有 0.22 个百分点。',
+      '管理期货是模拟收益，证据不是新的：AQR 因子按规则缩放、扣 1.5%/年，证据来自 L-055（2010 年后增量约 0.34 个百分点）。实盘要用 DBMF、KMLM 等，费率和跟踪误差不同，基金内部有期货杠杆。',
+      '数据都已看过：美国 1973–2026、恐慌消退信号（L-074）和管理期货都已反复使用，只能判「历史未证伪」，不是确认；1987、2020 年这类急跌仍然全吃。',
+    ],
+    shadow: '暂不建，等你决定。草案：2026-12 至 2027-11 每月记录 v2.2 档位、回补信号四项读数与是否处于回补，管理期货用 DBMF / KMLM 各半的实际月收益，对比现行与持有 SPY，2027-12 复盘；期内很可能一次回补都不触发，这时只能检验管理期货部分，判定条件要在第一个月之前写定。',
   },
 ]
 

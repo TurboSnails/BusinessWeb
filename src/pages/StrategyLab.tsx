@@ -44,7 +44,6 @@ import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
-import StrategyOptimizeR2Study from '../features/strategy-lab/StrategyOptimizeR2Study'
 import DivergentCnSelectStudy from '../features/strategy-lab/DivergentCnSelectStudy'
 import DivergentCnTimingStudy from '../features/strategy-lab/DivergentCnTimingStudy'
 import DivergentVolStudy from '../features/strategy-lab/DivergentVolStudy'
@@ -63,6 +62,7 @@ export const STRATEGY_LAB_LEAD =
 /** 已移到「通过检验」页的研究：旧锚点跳过去。板块轮动已同时放回「研究中 · 轮动」，不再从这里跳走。 */
 const MOVED: Record<string, string> = {
   'lab-defensive-tilt': '/invest/verified?tab=tilt',
+  'lab-strategy-optimize-r2': '/invest/verified?tab=refill',
 }
 
 export type LabTab = 'overview' | 'summary' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn' | 'map' | 'monitor'
@@ -145,7 +145,6 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-defensive-trend', tab: 'vol', group: 'assets', title: '防守部分放趋势过滤的债券（14 国）', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '债券趋势择时有价值（14 国全改善、安慰剂 p 0.006），但利率上行期仍比现金每年少 1.4 个百分点；防守部分继续放现金。', Component: DefensiveTrendStudy },
   { id: 'lab-vol-confirm', tab: 'vol', group: 'cap', title: '降低波动（旧目标）：确认检验与决定', date: '2026-11-25', status: 'partial', statusText: '部分成立', summary: '波动率目标不纳入规则；最可靠的是美股上限取 80%。', Component: VolConfirmStudy },
   { id: 'lab-strategy-optimize', tab: 'vol', group: 'assets', title: '综合策略组合优化：把通过检验的模块组合进现行策略', date: '2026-11-30', status: 'fail', statusText: '不通过（回撤超限）', summary: '档位不变、股票部分换成板块轮动，1987–2026 年化 12.10%；再把空着的现金放一部分管理期货 13.30%（现行 10.26%、持有标普 11.41%）。但最大回撤比现行深 1.7–2.2 个百分点（1987、2020 年急跌），超过 1 个百分点的容差，两个都不通过；2010 年后都跑不赢持有标普，能买的板块 ETF 版几乎没有增量。另附 14 种探索写法。综合策略不改。', Component: StrategyOptimizeStudy },
-  { id: 'lab-strategy-optimize-r2', tab: 'vol', group: 'assets', title: '综合策略优化第二轮：谷底回补 + 管理期货补位（不借钱）', date: '2026-11-30', status: 'partial', statusText: '历史未证伪 · 待前推（R1 不通过）', summary: '现行档位不变；恐慌消退、标普站回十个月均线后的 6 个月把空着的现金补满到 100% 股票，跌回均线下就停；平时现金放最多 15% 管理期货。1987–2026 年化 12.40%、最大回撤 −20.55%（现行 10.26% / −20.06%，持有标普 11.41%），8 道门槛全过，判「历史未证伪」；只做回补的 R1 年化 11.25%，没跑赢持有。「跌回均线就停」是知道 2002 年假底后加的，2010 年后仍跑不赢持有标普。另附 14 种探索写法。综合策略不改。', Component: StrategyOptimizeR2Study },
   { id: 'lab-multi-asset', tab: 'vol', group: 'assets', title: '多资产降波动（股、债、金）', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '两个候选都不通过；降波动继续用调低上限。', Component: MultiAssetStudy },
   { id: 'lab-vol-target', tab: 'vol', group: 'cap', title: '波动率目标：市场越乱，仓位越低', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '回撤明显更浅，但训练期夏普差 0.002 没到门槛，夏普提高也不显著（校正后 p 1.00），不通过。', Component: VolTargetStudy },
   { id: 'lab-sector-rotation', tab: 'rotate', group: 'sector', title: '美股板块轮动：每月持有最强的 3 个板块（纯动量）', date: '2026-11-26', status: 'note', statusText: '通过检验', summary: '1927–2026 年比等权、比大盘都好，六道门槛全过，ETF 也确认；2011 年后按夏普已不如大盘。仓位不变，影子记录 2026-12 起；「通过检验」页有同款说明。', Component: SectorRotationStudy },

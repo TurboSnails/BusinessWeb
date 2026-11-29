@@ -210,7 +210,7 @@ export default function StrategyOptimizeR2Study(): JSX.Element {
 
       <h4 className="ss-h3">结论与局限</h4>
       <ul className="ss-list">
-        <li><strong>综合策略不改，说明书不改</strong>。R2「历史未证伪」，下一步按规则是建前推影子记录，判定条件要事先写定，再由你决定；它是否搬到「通过检验」页也留给你定。</li>
+        <li><strong>综合策略不改，说明书不改</strong>。R2「历史未证伪」，下一步按规则是建前推影子记录，判定条件要事先写定，再由你决定。它放在「通过检验」页，没有加入综合策略的理由写在本页签开头。</li>
         <li><strong>关键的一条规则是事后加的</strong>（跌回均线就停）；历史上能检验它的只有 2002 年一次。</li>
         <li><strong>2010 年以后仍跑不赢持有标普</strong>；1987、2020 年的急跌仍然全吃，这一轮没解决。</li>
         <li><strong>口径</strong>：月末收益，看不到月内回撤；管理期货是 AQR 因子模拟收益（扣 1.5%/年，只到 2026-05），实盘要用 DBMF、KMLM 等替代；持有标普用 Ken French 大盘代理。美国 1973–2026 和这些信号都反复用过，最高只能判「历史未证伪」。</li>
