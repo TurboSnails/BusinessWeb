@@ -1,5 +1,5 @@
 // 研究地图（研究中 · 研究地图页签）：低频量化 14 个维度 × 美股 / A 股 / 港股的现状、排队中的研究与还没做的方向。
-// 来源：docs/research/QUANT-MAP-2026-11-28.md、RESEARCH-GAPS-2026-11-28.md 与 LEDGER.md（状态更新到 2026-11-29）。
+// 来源：docs/research/QUANT-MAP-2026-11-28.md、RESEARCH-GAPS-2026-11-28.md 与 LEDGER.md（状态更新到 2026-11-30）。
 // 只是索引，不是新结论；每格的结论以对应研究页为准。
 
 export type MapStatus = 'pass' | 'partial' | 'fail' | 'doing' | 'note' | 'todo' | 'blocked' | 'warn'
@@ -18,7 +18,7 @@ export const MAP_STATUS_LABEL: Record<MapStatus, string> = {
 export interface MapCell { s: MapStatus; text: string }
 export interface MapRow { no: number; name: string; hint: string; us: MapCell[]; cn: MapCell[]; hk: MapCell[] }
 
-export const MAP_AS_OF = '2026-11-29'
+export const MAP_AS_OF = '2026-11-30'
 
 export const RESEARCH_MAP: MapRow[] = [
   {
@@ -29,9 +29,12 @@ export const RESEARCH_MAP: MapRow[] = [
     ],
     cn: [
       { s: 'fail', text: '股债性价比（ERP）三档仓位（L-057，历史不通过，前推记录中）' },
-      { s: 'todo', text: '社融、M1−M2 剪刀差择时' },
+      { s: 'fail', text: '货币环境（M2 方向）与信用过热（BIS 信贷缺口）半仓（L-082，不通过）' },
+      { s: 'note', text: 'M1−M2 剪刀差、信贷 / 社融脉冲（L-082 探索：剪刀差数字好看但时机不显著，社融 2017 年起样本太短）' },
     ],
-    hk: [{ s: 'todo', text: '没有做过' }],
+    hk: [
+      { s: 'note', text: 'HIBOR 急升、总结余腰斩、美联储加息、AH 溢价（L-083 探索：都不稳定降回撤）' },
+    ],
   },
   {
     no: 2, name: '跨资产动量与趋势', hint: '均线、趋势跟踪、多资产轮动',
@@ -50,7 +53,9 @@ export const RESEARCH_MAP: MapRow[] = [
       { s: 'doing', text: '空仓时改持红利低波（L-062，探索；2026-12 起并行记录）' },
       { s: 'note', text: 'ETF 择时分时段回测（L-063，15 个指数与 81 只 ETF）' },
     ],
-    hk: [{ s: 'todo', text: '没有做过' }],
+    hk: [
+      { s: 'fail', text: '恒指 10 个月均线 / 12 个月动量换现金（L-083：回撤浅 18 个百分点，但年化少 2–3 个百分点、不如恒定六成仓位）' },
+    ],
   },
   {
     no: 3, name: '主线强度与资金集中', hint: '强势行业、资金往哪里集中',
@@ -88,7 +93,10 @@ export const RESEARCH_MAP: MapRow[] = [
   },
   {
     no: 6, name: '质量与合理价格', hint: '便宜、赚钱、稳健的公司',
-    us: [{ s: 'doing', text: '美国经典因子：净回购、低特质波动、高盈利收益率与四因子等权组合（L-044，2027 年一季度确认）' }],
+    us: [
+      { s: 'doing', text: '美国经典因子：净回购、低特质波动、高盈利收益率与四因子等权组合（L-044，2027 年一季度确认）' },
+      { s: 'fail', text: '股票部分换成大盘动量 / 动量 + 盈利（L-081，进攻型，年化只多 0.6–0.7 个百分点，不通过）' },
+    ],
     cn: [
       { s: 'doing', text: '四合一组合（L-043，12 月锁箱确认）' },
       { s: 'fail', text: '红利低波替代宽基（L-053）；价值质量增量不足（第 2、6 轮）' },
@@ -113,12 +121,17 @@ export const RESEARCH_MAP: MapRow[] = [
       { s: 'fail', text: '恐慌消退后加仓（1.3 倍 / 满仓纳指）：胜过大盘但 2002 年假底回撤超限（L-074）' },
       { s: 'fail', text: '组合层优化：股票部分换板块轮动、现金部分放管理期货（L-077，年化更高但回撤超限，不通过；另 14 种探索）' },
       { s: 'pass', text: '谷底回补 + 管理期货补位，不借钱（L-078，R2 历史未证伪，放「通过检验」；只做回补的 R1 不通过）' },
+      { s: 'fail', text: '日历效应：夏季降一档 / 冬季升一档叠加现行（L-079 不通过；1871–1972 独立段夏季降仓全过，只作证据）' },
+      { s: 'fail', text: '期权风险补偿高时补满股票（L-080，年化 +2.1 个百分点但回撤超限）' },
+      { s: 'fail', text: '非股票部分按股债相关 / 通胀选国债或管理期货 + 黄金（L-085，进攻型不通过；看状态不如静态混合）' },
     ],
     cn: [
       { s: 'fail', text: '按专长分工合成：跌停潮 + 12 月动量 + 成交额翻倍（L-075，不如跌停潮单项）' },
       { s: 'note', text: '高波动减仓（L-075 探索，事后拆出，待前推）' },
     ],
-    hk: [{ s: 'todo', text: '没有做过' }],
+    hk: [
+      { s: 'note', text: '五月卖出半仓（L-083 探索：收益接近持有、回撤浅约 15 个百分点；事后挑出，文献里香港是例外，待前推）' },
+    ],
   },
   {
     no: 9, name: '调仓节奏', hint: '按月、按周、按日执行',
@@ -135,6 +148,7 @@ export const RESEARCH_MAP: MapRow[] = [
     us: [
       { s: 'pass', text: '预注册、锁箱、试验记账、双实现已是标准流程' },
       { s: 'warn', text: '美股个股数据不含退市股' },
+      { s: 'note', text: '按攻守二选一口径重排已有结果（L-084，描述，不改原判定）' },
     ],
     cn: [
       { s: 'pass', text: '点时财报含退市股' },
@@ -147,11 +161,12 @@ export const RESEARCH_MAP: MapRow[] = [
     us: [
       { s: 'todo', text: '回购静默期季节性' },
       { s: 'blocked', text: '期权 Gamma / 0DTE（需付费数据）' },
+      { s: 'note', text: '月末月初效应：1926–1972 很强、1973 年后衰减（L-079 探索）；议息前漂移已消失，不做' },
     ],
     cn: [
       { s: 'pass', text: '涨跌停与停牌已纳入执行' },
-      { s: 'todo', text: '两融余额' },
       { s: 'blocked', text: '北向逐日数据 2024-08 后停止披露' },
+      { s: 'warn', text: '两融余额：2010–2014 年被标的扩容推高，加杠杆速度读数失真（L-082 探索）' },
     ],
     hk: [
       { s: 'fail', text: '卖空持仓急升时降仓（L-058）' },
@@ -160,7 +175,10 @@ export const RESEARCH_MAP: MapRow[] = [
   },
   {
     no: 12, name: '另类数据与情绪', hint: '公告、资金流、期权情绪',
-    us: [{ s: 'todo', text: 'CBOE SKEW 指数；财报电话会文本' }],
+    us: [
+      { s: 'fail', text: '期权读数当仓位信号（L-080）：方差风险溢价补满年化 +2.1 个百分点但回撤超限；SKEW、期限结构无预测力' },
+      { s: 'todo', text: '财报电话会文本' },
+    ],
     cn: [
       { s: 'fail', text: '高管集体买入与回购完成（L-054：买入收益高于市场但回撤更深、留出股票上不显著；回购无超额）' },
       { s: 'fail', text: 'ETF 份额净申购（L-059 撤回：数据已在站内展示过）' },
@@ -221,11 +239,10 @@ export interface GapItem { title: string; why: string; blocker?: string }
 /** 还没做、值得做的方向（按优先级） */
 export const RESEARCH_GAPS: GapItem[] = [
   { title: '组合有效赌注数与压力测试工具', why: '对实际持仓和综合策略算「真正独立的赌注有几个」，再放进历史危机看合并亏损；工程类，不增加试验次数。' },
-  { title: '港股南向持股变化', why: '港交所公开数据，从没用过；L-058 卖空持仓已不通过，南向是另一条独立线索。' },
+  { title: '港股南向持股变化', why: '港交所公开数据，从没用过；L-058 卖空持仓已不通过，南向是另一条独立线索。', blocker: 'L-083 查过：免费可得的逐日持股历史只有约 2 年，样本不够做检验。' },
   { title: '站内已展示的 A 股资金数据：国家队、龙虎榜机构、北向', why: '读者可能当信号用，值得检验是有用还是噪音；但历史多数不到 5 年，大概率只能描述。' },
-  { title: '日历效应作减仓规则', why: '「五月卖出」、议息前漂移有多国文献；若成立，夏半年降仓能直接降回撤。主要风险是发表后衰减。' },
+  { title: '日历效应在 A 股作减仓规则', why: '美国 L-079 叠加现行不通过，但 1871–1972 年独立段夏季降仓成立；港股五月卖出半仓收益接近持有、回撤浅约 15 个百分点（L-083 探索，文献里香港是例外）。A 股没做过。' },
   { title: '按自己账户回撤减仓（CPPI、止损）', why: '和「回撤小于大盘」最直接相关；但与均线、波动率目标高度相关，可能不是新证据。' },
-  { title: 'CBOE SKEW 指数', why: '期权市场对尾部风险的定价，免费公开，从没用过。' },
   { title: '美股内部人交易（SEC Form 4）', why: '美国证据最强的事件之一。', blocker: 'SEC 接口要求提供联系邮箱，需要你决定是否提供。' },
   { title: '补齐港股、美股退市股数据', why: '让港股、美股的因子结论能单独成立；数据工程量大。' },
 ]
