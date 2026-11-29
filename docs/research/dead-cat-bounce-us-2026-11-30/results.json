@@ -1,0 +1,1303 @@
+{
+  "meta": {
+    "ledger": "L-070",
+    "preregCommit": "1ff32269",
+    "preregPath": "docs/research/dead-cat-bounce-us-2026-11-30/PREREG.md",
+    "impl": "main-python（复用 L-051 run_main.py 函数）",
+    "seed": 20261130,
+    "quick": false,
+    "placebo_n": 1000,
+    "boot_n": 10000,
+    "survivorship": "B：证券表只含 2026-11-26 仍上市的证券，无退市股",
+    "n_codes": 4173,
+    "panel": [
+      "1995-01-03",
+      "2023-10-31"
+    ],
+    "size_screen": {
+      "broad": {
+        "mcap": 0,
+        "amount": 346
+      },
+      "large": {
+        "mcap": 0,
+        "amount": 346
+      }
+    },
+    "notes": [
+      "只经 load_market('us', mode=explore/validate) 读取，可见上界 2023-11-01（锁箱未读）",
+      "第 9 条 no_limit_inferred 槽位 = 不复权收盘 < 1 美元（PREREG）",
+      "runtime_sec=696"
+    ]
+  },
+  "inputs": {
+    "us/prices.parquet": "fced4eceecba331f3e260e9cda07470cab43362a5518d11943ea13f6f003c710",
+    "us/securities.parquet": "1715cbcfbd19c87422c76d4712202065a2a1e5e6c8209f0e116b2ba14a405c3e",
+    "us/actions.parquet": "7848e4d1cf07b48a9bd9caf8a1ed5aa8ff9ed82828089867467b8da0c5398971",
+    "us_sec/derived/events.parquet": "9b78533e3f3156a87b106afbd11395e8588fc4767f3d1b541e7608b4f2e8d5af"
+  },
+  "counts": {
+    "C1": {
+      "layers": {
+        "validate": 5377,
+        "explore": 3274,
+        "validate_truncated": 137,
+        "pre_sample": 37
+      },
+      "skips": {
+        "not_in_universe_on_s": 9378,
+        "low_price_lt1": 35062,
+        "long_suspend_resumption": 5
+      }
+    },
+    "C2": {
+      "layers": {
+        "explore": 1883,
+        "validate": 1069,
+        "pre_sample": 29,
+        "validate_truncated": 14
+      },
+      "skips": {
+        "not_in_universe_on_s": 15208,
+        "low_price_lt1": 35062,
+        "long_suspend_resumption": 5
+      }
+    }
+  },
+  "headline": {
+    "layer": "validate",
+    "candidate": "C1",
+    "pool_vol_full": 0.21571452344214412,
+    "pool_vol_avoid": 0.20508837128206195,
+    "pool_mdd_full": -0.42892592220687853,
+    "pool_mdd_avoid": -0.42152277612863687,
+    "event_excess_sign": "negative",
+    "placebo_vol_ratio_percentile": 0.0
+  },
+  "layers": {
+    "explore": {
+      "meta": {
+        "date_start": "1996-01-01",
+        "date_end": "2009-12-31",
+        "n_events_C1": 3274,
+        "n_signal_months_C1": 164,
+        "n_events_C2": 1883,
+        "n_signal_months_C2": 150
+      },
+      "C1": {
+        "inference": {
+          "mean_x60": -0.013714473858194234,
+          "daily_mean": -0.00022857456430323725,
+          "nw_t": -1.1702545650636584,
+          "nw_p_onesided": 0.12094927011049861,
+          "block_bootstrap_p": 0.12108789121087891,
+          "n_days": 3577,
+          "event_level_month_cluster_t": -0.0640016749977655,
+          "event_mean_excess": 0.014475235459993794
+        },
+        "S1": {
+          "pass": false,
+          "detail": {
+            "mean_x60": -0.013714473858194234,
+            "nw_t": -1.1702545650636584,
+            "thr_mean": -0.015,
+            "thr_t": -2.0
+          }
+        },
+        "S2": {
+          "pass": true,
+          "detail": {
+            "top_year": 2008,
+            "mean_x60_ex_top_year": -0.01795072026630611,
+            "a_pass": true,
+            "year_means_ge50": {
+              "1996": -0.025618324616999238,
+              "1997": -0.09899034288864653,
+              "1998": -0.045476543312474436,
+              "1999": -0.016604411527774237,
+              "2000": -0.1080041584884123,
+              "2001": -0.0547030112832513,
+              "2002": -0.03953694143648459,
+              "2003": -0.05478093711815857,
+              "2004": 0.13646587237620567,
+              "2005": -0.08501328335371786,
+              "2006": 0.058315900775407555,
+              "2007": -0.04301633529082332,
+              "2008": 0.05413494350735604,
+              "2009": 0.06232868875628597
+            },
+            "frac_neg_ge50": 0.7142857142857143,
+            "b_pass": true
+          }
+        },
+        "S3": {
+          "pass": true,
+          "detail": {
+            "vol_full": 0.22321107651692662,
+            "vol_avoid": 0.20935089346188457,
+            "vol_ratio": 0.9379054871679229,
+            "mdd_full": -0.5640124397610313,
+            "mdd_avoid": -0.5496019814776898,
+            "mdd_shallower": 0.014410458283341532,
+            "sharpe_full": 0.7594722927172941,
+            "sharpe_avoid": 0.7935510387892555,
+            "s3_pool": true,
+            "placebo_p5": 0.9802206059921721,
+            "placebo_percentile": 0.0,
+            "s3_placebo": true,
+            "placebo": {
+              "p5": 0.9802206059921721,
+              "percentile": 0.0,
+              "n": 1000,
+              "mean": 0.9825041868113097,
+              "relaxed_events": 3,
+              "events_without_pool": 0,
+              "removed_weight_share_mean_placebo": 0.05142837042317844,
+              "removed_weight_share_mean_candidate": 0.061854980211126356
+            },
+            "n_days": 3526
+          }
+        },
+        "S4": {
+          "detail": {},
+          "note": "只报告，不作判定（spanning 见下）"
+        },
+        "S5": {
+          "pass": false,
+          "detail": {
+            "avoid_net_mean": -0.01805368241811058,
+            "cost_mean": 0.0035784469581167837,
+            "n": 3271,
+            "thr": 0.01
+          }
+        },
+        "gates": {
+          "excess_nonneg": false,
+          "concentration_year_gt_50pct": false,
+          "diag_crash_no_bounce_excess_nonneg": false,
+          "c1_minus_c2_excess_le_0": true
+        },
+        "grade": "不支持",
+        "diagnostics": {
+          "n_events": 3274,
+          "n_events_used": 3271,
+          "n_events_no_control": 3,
+          "n_events_ctrl_vol_relaxed": 116,
+          "n_signal_months": 164,
+          "max_year_share": 0.37697259877658074,
+          "max_share_year": 2000,
+          "year_sums": {
+            "1996": -0.22500401676168705,
+            "1997": -0.17385914645090036,
+            "1998": -0.10357454939556845,
+            "1999": -0.09256791712242525,
+            "2000": -0.30821702507766646,
+            "2001": 0.0422022380071541,
+            "2002": -0.22172023083128548,
+            "2003": -0.007400603793249848,
+            "2004": -0.0596681257663171,
+            "2005": -0.29620649429760465,
+            "2006": 0.24771732454786322,
+            "2007": -0.10373091731954513,
+            "2008": 0.056184395235111026,
+            "2009": 0.3493945201277322,
+            "2010": 0.07883933238570948
+          },
+          "diag_crash_no_bounce": {
+            "mean_x60": -0.017446263581436822,
+            "nw_t": -1.5555333911908136,
+            "n_events": 3238
+          },
+          "delist_within_60": {
+            "n": 0,
+            "share": 0.0,
+            "mean_x60_excluding": -0.013714473858194234
+          },
+          "c1_minus_c2": {
+            "mean_x60": -0.021776578267497536,
+            "n_events": 1391,
+            "n_c1_in_c2": 1883
+          }
+        },
+        "report": {
+          "pool_Bc_cash": {
+            "vol_full": 0.22321107651692662,
+            "vol_avoid": 0.18207575385236693,
+            "vol_ratio": 0.8157111049037018,
+            "mdd_full": -0.5640124397610313,
+            "mdd_avoid": -0.506461622351617,
+            "sharpe_full": 0.7594722927172941,
+            "sharpe_avoid": 0.8372069268956912,
+            "ann_ret_full": 0.15551439938776102,
+            "ann_ret_avoid": 0.14548255095893814,
+            "n_days": 3526,
+            "date_start": null,
+            "note": "剔除权重放现金：危机后等价于市场择时，不能作为回避选股有效的证据"
+          },
+          "breach_trough_rate": {
+            "event": 0.6670739156994502,
+            "main_control": 0.7433917211457404,
+            "diag_control": 0.7992588714378198
+          },
+          "event_vol_mdd_vs_control": {
+            "event_vol": 0.8286150180635209,
+            "control_ew_vol": 0.389415044320575,
+            "event_mdd": -0.3259258142490605,
+            "control_ew_mdd": -0.17356063631635674
+          },
+          "split_70_30": {
+            "explore70": {
+              "mean_x60": -0.010665511702166957,
+              "n_events": 2226
+            },
+            "validate30": {
+              "mean_x60": -0.020079793694122612,
+              "n_events": 1048
+            }
+          },
+          "survivorship_sensitivity": {
+            "event_mean_excess": 0.014475235459993794,
+            "calendar_mean_x60": -0.013714473858194234,
+            "delist_share_to_reach_zero_event": 0.014475235459993794,
+            "delist_share_to_reach_S1_calendar": 0.0012855261418057654,
+            "note": "近似：假设 x 比例的事件在窗口内以 −100% 退市、对照不变，均值约下降 x × 100 个百分点"
+          },
+          "by_signal_year": {
+            "1996": {
+              "n_events": 88,
+              "mean_x60": -0.025618324616999238
+            },
+            "1997": {
+              "n_events": 105,
+              "mean_x60": -0.09899034288864653
+            },
+            "1998": {
+              "n_events": 231,
+              "mean_x60": -0.045476543312474436
+            },
+            "1999": {
+              "n_events": 160,
+              "mean_x60": -0.016604411527774237
+            },
+            "2000": {
+              "n_events": 424,
+              "mean_x60": -0.1080041584884123
+            },
+            "2001": {
+              "n_events": 338,
+              "mean_x60": -0.0547030112832513
+            },
+            "2002": {
+              "n_events": 290,
+              "mean_x60": -0.03953694143648459
+            },
+            "2003": {
+              "n_events": 91,
+              "mean_x60": -0.05478093711815857
+            },
+            "2004": {
+              "n_events": 107,
+              "mean_x60": 0.13646587237620567
+            },
+            "2005": {
+              "n_events": 57,
+              "mean_x60": -0.08501328335371786
+            },
+            "2006": {
+              "n_events": 77,
+              "mean_x60": 0.058315900775407555
+            },
+            "2007": {
+              "n_events": 147,
+              "mean_x60": -0.04301633529082332
+            },
+            "2008": {
+              "n_events": 969,
+              "mean_x60": 0.05413494350735604
+            },
+            "2009": {
+              "n_events": 190,
+              "mean_x60": 0.06232868875628597
+            }
+          },
+          "explore_cross_2010_n": 40
+        }
+      },
+      "C2": {
+        "inference": {
+          "mean_x60": -0.027468285158040437,
+          "daily_mean": -0.0004578047526340073,
+          "nw_t": -1.5886060351079847,
+          "nw_p_onesided": 0.056074682409227306,
+          "block_bootstrap_p": 0.055694430556944306,
+          "n_days": 3513,
+          "event_level_month_cluster_t": -0.26139710696327034,
+          "event_mean_excess": 0.01576946133207904
+        },
+        "S1": {
+          "pass": false,
+          "detail": {
+            "mean_x60": -0.027468285158040437,
+            "nw_t": -1.5886060351079847,
+            "thr_mean": -0.015,
+            "thr_t": -2.0
+          }
+        },
+        "S2": {
+          "pass": true,
+          "detail": {
+            "top_year": 2008,
+            "mean_x60_ex_top_year": -0.03668269833606128,
+            "a_pass": true,
+            "year_means_ge50": {
+              "1996": -0.04062735085512929,
+              "1997": -0.09731253681542891,
+              "1998": -0.04022883977921823,
+              "1999": -0.0013198099486399877,
+              "2000": -0.08686186576499494,
+              "2001": -0.0906744875162523,
+              "2002": -0.04873273731064784,
+              "2003": -0.044674985791784694,
+              "2004": 0.14308548175460437,
+              "2008": 0.05830437563029845,
+              "2009": 0.11676606012456515
+            },
+            "frac_neg_ge50": 0.7272727272727273,
+            "b_pass": true
+          }
+        },
+        "S3": {
+          "pass": true,
+          "detail": {
+            "vol_full": 0.22768073292824087,
+            "vol_avoid": 0.21086458737120803,
+            "vol_ratio": 0.9261415520726874,
+            "mdd_full": -0.5701927536588484,
+            "mdd_avoid": -0.5521672362420968,
+            "mdd_shallower": 0.018025517416751513,
+            "sharpe_full": 0.6507141663550267,
+            "sharpe_avoid": 0.6969693639027462,
+            "s3_pool": true,
+            "placebo_p5": 0.9757749018856344,
+            "placebo_percentile": 0.0,
+            "s3_placebo": true,
+            "placebo": {
+              "p5": 0.9757749018856344,
+              "percentile": 0.0,
+              "n": 1000,
+              "mean": 0.978665603881722,
+              "relaxed_events": 1,
+              "events_without_pool": 0,
+              "removed_weight_share_mean_placebo": 0.048115305623703496,
+              "removed_weight_share_mean_candidate": 0.058255744084380855
+            },
+            "n_days": 3526
+          }
+        },
+        "S4": {
+          "detail": {},
+          "note": "只报告，不作判定（spanning 见下）"
+        },
+        "S5": {
+          "pass": false,
+          "detail": {
+            "avoid_net_mean": -0.018415104265128986,
+            "cost_mean": 0.0026456429330499473,
+            "n": 1882,
+            "thr": 0.01
+          }
+        },
+        "gates": {
+          "excess_nonneg": false,
+          "concentration_year_gt_50pct": true,
+          "diag_crash_no_bounce_excess_nonneg": false,
+          "c1_minus_c2_excess_le_0": null
+        },
+        "grade": "不支持",
+        "diagnostics": {
+          "n_events": 1883,
+          "n_events_used": 1882,
+          "n_events_no_control": 1,
+          "n_events_ctrl_vol_relaxed": 130,
+          "n_signal_months": 150,
+          "max_year_share": 0.5675154328887819,
+          "max_share_year": 2007,
+          "year_sums": {
+            "1996": -0.20570886010980363,
+            "1997": -0.21706113292980744,
+            "1998": -0.08353987957976605,
+            "1999": -0.008850773398570357,
+            "2000": -0.28134003034483845,
+            "2001": -0.0874308762393427,
+            "2002": -0.2323340177193847,
+            "2003": 0.1263586230073187,
+            "2004": -0.13777065140370226,
+            "2005": -0.506679438353934,
+            "2006": 0.11364887373503078,
+            "2007": -0.9127169647045115,
+            "2008": 0.19205464444366394,
+            "2009": 0.5770629687314179,
+            "2010": 0.05603941886296205
+          },
+          "diag_crash_no_bounce": {
+            "mean_x60": -0.027272622941777677,
+            "nw_t": -1.6977426625621557,
+            "n_events": 1827
+          },
+          "delist_within_60": {
+            "n": 0,
+            "share": 0.0,
+            "mean_x60_excluding": -0.027468285158040437
+          }
+        },
+        "report": {
+          "pool_Bc_cash": {
+            "vol_full": 0.22768073292824087,
+            "vol_avoid": 0.1855560662509559,
+            "vol_ratio": 0.8149836126425261,
+            "mdd_full": -0.5701927536588484,
+            "mdd_avoid": -0.5051451661097097,
+            "sharpe_full": 0.6507141663550267,
+            "sharpe_avoid": 0.7354570963128965,
+            "ann_ret_full": 0.1299665173870399,
+            "ann_ret_avoid": 0.12662420958962506,
+            "n_days": 3526,
+            "date_start": null,
+            "note": "剔除权重放现金：危机后等价于市场择时，不能作为回避选股有效的证据"
+          },
+          "breach_trough_rate": {
+            "event": 0.6659585767392459,
+            "main_control": 0.7346886114020799,
+            "diag_control": 0.793246856549128
+          },
+          "event_vol_mdd_vs_control": {
+            "event_vol": 0.8339867495837135,
+            "control_ew_vol": 0.38893567810521745,
+            "event_mdd": -0.32887723668636476,
+            "control_ew_mdd": -0.17602454866811026
+          },
+          "split_70_30": {
+            "explore70": {
+              "mean_x60": -0.024267663780050935,
+              "n_events": 1272
+            },
+            "validate30": {
+              "mean_x60": -0.012205371672542167,
+              "n_events": 611
+            }
+          },
+          "survivorship_sensitivity": {
+            "event_mean_excess": 0.01576946133207904,
+            "calendar_mean_x60": -0.027468285158040437,
+            "delist_share_to_reach_zero_event": 0.01576946133207904,
+            "delist_share_to_reach_S1_calendar": 0.0,
+            "note": "近似：假设 x 比例的事件在窗口内以 −100% 退市、对照不变，均值约下降 x × 100 个百分点"
+          },
+          "by_signal_year": {
+            "1996": {
+              "n_events": 70,
+              "mean_x60": -0.04062735085512929
+            },
+            "1997": {
+              "n_events": 86,
+              "mean_x60": -0.09731253681542891
+            },
+            "1998": {
+              "n_events": 173,
+              "mean_x60": -0.04022883977921823
+            },
+            "1999": {
+              "n_events": 126,
+              "mean_x60": -0.0013198099486399877
+            },
+            "2000": {
+              "n_events": 313,
+              "mean_x60": -0.08686186576499494
+            },
+            "2001": {
+              "n_events": 224,
+              "mean_x60": -0.0906744875162523
+            },
+            "2002": {
+              "n_events": 200,
+              "mean_x60": -0.04873273731064784
+            },
+            "2003": {
+              "n_events": 54,
+              "mean_x60": -0.044674985791784694
+            },
+            "2004": {
+              "n_events": 51,
+              "mean_x60": 0.14308548175460437
+            },
+            "2005": {
+              "n_events": 19,
+              "mean_x60": -0.1696948546904145
+            },
+            "2006": {
+              "n_events": 32,
+              "mean_x60": -0.03893739837765929
+            },
+            "2007": {
+              "n_events": 37,
+              "mean_x60": -0.2160355450920566
+            },
+            "2008": {
+              "n_events": 440,
+              "mean_x60": 0.05830437563029845
+            },
+            "2009": {
+              "n_events": 58,
+              "mean_x60": 0.11676606012456515
+            }
+          },
+          "explore_cross_2010_n": 11
+        }
+      },
+      "holm": {
+        "C1": 0.12094927011049861,
+        "C2": 0.11214936481845461
+      }
+    },
+    "validate": {
+      "meta": {
+        "date_start": "2010-01-01",
+        "date_end": "2023-10-31",
+        "n_events_C1": 5377,
+        "n_signal_months_C1": 164,
+        "n_events_C2": 1069,
+        "n_signal_months_C2": 124
+      },
+      "C1": {
+        "inference": {
+          "mean_x60": -0.003669550869430568,
+          "daily_mean": -6.115918115717614e-05,
+          "nw_t": -0.3263683913840398,
+          "nw_p_onesided": 0.37207282469938185,
+          "block_bootstrap_p": 0.38246175382461756,
+          "n_days": 3474,
+          "event_level_month_cluster_t": -0.2941802609469143,
+          "event_mean_excess": 0.03081977938859853
+        },
+        "S1": {
+          "pass": false,
+          "detail": {
+            "mean_x60": -0.003669550869430568,
+            "nw_t": -0.3263683913840398,
+            "thr_mean": -0.015,
+            "thr_t": -2.0
+          }
+        },
+        "S2": {
+          "pass": false,
+          "detail": {
+            "top_year": 2020,
+            "mean_x60_ex_top_year": -0.011780573425067853,
+            "a_pass": true,
+            "year_means_ge50": {
+              "2010": -0.0632177481716874,
+              "2011": -0.07758709047097671,
+              "2012": 0.007948911589982564,
+              "2013": 0.06484875777313097,
+              "2014": -0.023452522421641787,
+              "2015": 0.029759156443644887,
+              "2016": 0.06772367523250553,
+              "2017": 0.005222070295324035,
+              "2018": 0.0021536611508648678,
+              "2019": -0.06100107829222605,
+              "2020": 0.0022749525809538,
+              "2021": -0.027096156982168267,
+              "2022": -0.05758357056344577,
+              "2023": -0.06420912701545826
+            },
+            "frac_neg_ge50": 0.5,
+            "b_pass": false
+          }
+        },
+        "S3": {
+          "pass": true,
+          "detail": {
+            "vol_full": 0.21571452344214412,
+            "vol_avoid": 0.20508837128206195,
+            "vol_ratio": 0.9507397462603756,
+            "mdd_full": -0.42892592220687853,
+            "mdd_avoid": -0.42152277612863687,
+            "mdd_shallower": 0.0074031460782416625,
+            "sharpe_full": 0.6038021459737666,
+            "sharpe_avoid": 0.6036904147070472,
+            "s3_pool": true,
+            "placebo_p5": 0.9876222429083592,
+            "placebo_percentile": 0.0,
+            "s3_placebo": true,
+            "placebo": {
+              "p5": 0.9876222429083592,
+              "percentile": 0.0,
+              "n": 1000,
+              "mean": 0.9892116944568294,
+              "relaxed_events": 14,
+              "events_without_pool": 0,
+              "removed_weight_share_mean_placebo": 0.03982538084134208,
+              "removed_weight_share_mean_candidate": 0.048465984808232485
+            },
+            "n_days": 3481
+          }
+        },
+        "S4": {
+          "detail": {},
+          "note": "只报告，不作判定（spanning 见下）"
+        },
+        "S5": {
+          "pass": false,
+          "detail": {
+            "avoid_net_mean": -0.033836896673700156,
+            "cost_mean": 0.0030171172851016217,
+            "n": 5363,
+            "thr": 0.01
+          }
+        },
+        "gates": {
+          "excess_nonneg": false,
+          "concentration_year_gt_50pct": true,
+          "diag_crash_no_bounce_excess_nonneg": false,
+          "c1_minus_c2_excess_le_0": false
+        },
+        "grade": "不支持",
+        "diagnostics": {
+          "n_events": 5377,
+          "n_events_used": 5363,
+          "n_events_no_control": 14,
+          "n_events_ctrl_vol_relaxed": 286,
+          "n_signal_months": 164,
+          "max_year_share": 1.5033787622740027,
+          "max_share_year": 2011,
+          "year_sums": {
+            "2010": -0.2306743589152578,
+            "2011": -0.3194183684783704,
+            "2012": 0.038916015390325416,
+            "2013": 0.2611028966158774,
+            "2014": 0.00780645348558291,
+            "2015": 0.0017674856146820458,
+            "2016": 0.08568491869086106,
+            "2017": 0.18217225804982168,
+            "2018": 0.0353102257051917,
+            "2019": 0.00915131290566304,
+            "2020": 0.05764482166216704,
+            "2021": -0.04190383939562519,
+            "2022": -0.13434823555989403,
+            "2023": -0.16567858111105488
+          },
+          "diag_crash_no_bounce": {
+            "mean_x60": -0.001813412525296451,
+            "nw_t": -0.17384443333054728,
+            "n_events": 5322
+          },
+          "delist_within_60": {
+            "n": 0,
+            "share": 0.0,
+            "mean_x60_excluding": -0.003669550869430568
+          },
+          "c1_minus_c2": {
+            "mean_x60": 0.000800098641825623,
+            "n_events": 4308,
+            "n_c1_in_c2": 1069
+          }
+        },
+        "report": {
+          "pool_Bc_cash": {
+            "vol_full": 0.21571452344214412,
+            "vol_avoid": 0.18575309848015006,
+            "vol_ratio": 0.8611061300653228,
+            "mdd_full": -0.42892592220687853,
+            "mdd_avoid": -0.37700191149122564,
+            "sharpe_full": 0.6038021459737666,
+            "sharpe_avoid": 0.5590467426014543,
+            "ann_ret_full": 0.1127471517058205,
+            "ann_ret_avoid": 0.09032056200800165,
+            "n_days": 3481,
+            "date_start": null,
+            "note": "剔除权重放现金：危机后等价于市场择时，不能作为回避选股有效的证据"
+          },
+          "pool_mcap_2010": {
+            "vol_full": 0.1782513044951525,
+            "vol_avoid": 0.17461943908463784,
+            "vol_ratio": 0.9796250275934815,
+            "mdd_full": -0.3482402050948685,
+            "mdd_avoid": -0.34519509326295317,
+            "sharpe_full": 0.7345473086264132,
+            "sharpe_avoid": 0.7386878334184976,
+            "ann_ret_full": 0.12182039501668518,
+            "ann_ret_avoid": 0.12035440798492125,
+            "n_days": 3481,
+            "date_start": null,
+            "note": "SEC 总股本 × 收盘的市值加权（覆盖约一半证券，缺市值者权重 0）"
+          },
+          "breach_trough_rate": {
+            "event": 0.6118653524270039,
+            "main_control": 0.680296183357649,
+            "diag_control": 0.7485978603984581
+          },
+          "event_vol_mdd_vs_control": {
+            "event_vol": 0.766846974180591,
+            "control_ew_vol": 0.34117292466551036,
+            "event_mdd": -0.28285825598758163,
+            "control_ew_mdd": -0.1278385524014216
+          },
+          "split_70_30": {
+            "explore70": {
+              "mean_x60": -0.010688532494342203,
+              "n_events": 3734
+            },
+            "validate30": {
+              "mean_x60": 0.009276239802733652,
+              "n_events": 1643
+            }
+          },
+          "survivorship_sensitivity": {
+            "event_mean_excess": 0.03081977938859853,
+            "calendar_mean_x60": -0.003669550869430568,
+            "delist_share_to_reach_zero_event": 0.03081977938859853,
+            "delist_share_to_reach_S1_calendar": 0.011330449130569431,
+            "note": "近似：假设 x 比例的事件在窗口内以 −100% 退市、对照不变，均值约下降 x × 100 个百分点"
+          },
+          "by_signal_year": {
+            "2010": {
+              "n_events": 101,
+              "mean_x60": -0.0632177481716874
+            },
+            "2011": {
+              "n_events": 390,
+              "mean_x60": -0.07758709047097671
+            },
+            "2012": {
+              "n_events": 80,
+              "mean_x60": 0.007948911589982564
+            },
+            "2013": {
+              "n_events": 59,
+              "mean_x60": 0.06484875777313097
+            },
+            "2014": {
+              "n_events": 163,
+              "mean_x60": -0.023452522421641787
+            },
+            "2015": {
+              "n_events": 210,
+              "mean_x60": 0.029759156443644887
+            },
+            "2016": {
+              "n_events": 221,
+              "mean_x60": 0.06772367523250553
+            },
+            "2017": {
+              "n_events": 117,
+              "mean_x60": 0.005222070295324035
+            },
+            "2018": {
+              "n_events": 218,
+              "mean_x60": 0.0021536611508648678
+            },
+            "2019": {
+              "n_events": 225,
+              "mean_x60": -0.06100107829222605
+            },
+            "2020": {
+              "n_events": 1628,
+              "mean_x60": 0.0022749525809538
+            },
+            "2021": {
+              "n_events": 712,
+              "mean_x60": -0.027096156982168267
+            },
+            "2022": {
+              "n_events": 974,
+              "mean_x60": -0.05758357056344577
+            },
+            "2023": {
+              "n_events": 279,
+              "mean_x60": -0.06420912701545826
+            }
+          },
+          "explore_cross_2010_n": null
+        }
+      },
+      "C2": {
+        "inference": {
+          "mean_x60": -0.015985782223743722,
+          "daily_mean": -0.00026642970372906205,
+          "nw_t": -0.9440150308927683,
+          "nw_p_onesided": 0.17258098367105384,
+          "block_bootstrap_p": 0.16518348165183483,
+          "n_days": 3383,
+          "event_level_month_cluster_t": -0.44391895527086916,
+          "event_mean_excess": 0.021069274329899596
+        },
+        "S1": {
+          "pass": false,
+          "detail": {
+            "mean_x60": -0.015985782223743722,
+            "nw_t": -0.9440150308927683,
+            "thr_mean": -0.015,
+            "thr_t": -2.0
+          }
+        },
+        "S2": {
+          "pass": true,
+          "detail": {
+            "top_year": 2020,
+            "mean_x60_ex_top_year": -0.013734607242036834,
+            "a_pass": true,
+            "year_means_ge50": {
+              "2011": -0.08454990902898434,
+              "2020": -0.017718812189868885,
+              "2021": 0.005530251506714462,
+              "2022": -0.026481015468016324
+            },
+            "frac_neg_ge50": 0.75,
+            "b_pass": true
+          }
+        },
+        "S3": {
+          "pass": true,
+          "detail": {
+            "vol_full": 0.19931335471880515,
+            "vol_avoid": 0.19101790845409164,
+            "vol_ratio": 0.9583798773724075,
+            "mdd_full": -0.39655734105731544,
+            "mdd_avoid": -0.3906034106706391,
+            "mdd_shallower": 0.005953930386676354,
+            "sharpe_full": 0.6681628591629051,
+            "sharpe_avoid": 0.6883791874107521,
+            "s3_pool": true,
+            "placebo_p5": 0.9876698728538327,
+            "placebo_percentile": 0.0,
+            "s3_placebo": true,
+            "placebo": {
+              "p5": 0.9876698728538327,
+              "percentile": 0.0,
+              "n": 1000,
+              "mean": 0.9896216266092185,
+              "relaxed_events": 0,
+              "events_without_pool": 0,
+              "removed_weight_share_mean_placebo": 0.02633603333411225,
+              "removed_weight_share_mean_candidate": 0.03191859373579819
+            },
+            "n_days": 3481
+          }
+        },
+        "S4": {
+          "detail": {},
+          "note": "只报告，不作判定（spanning 见下）"
+        },
+        "S5": {
+          "pass": false,
+          "detail": {
+            "avoid_net_mean": -0.022178348230741517,
+            "cost_mean": 0.0011090739008419084,
+            "n": 1069,
+            "thr": 0.01
+          }
+        },
+        "gates": {
+          "excess_nonneg": false,
+          "concentration_year_gt_50pct": false,
+          "diag_crash_no_bounce_excess_nonneg": false,
+          "c1_minus_c2_excess_le_0": null
+        },
+        "grade": "不支持",
+        "diagnostics": {
+          "n_events": 1069,
+          "n_events_used": 1069,
+          "n_events_no_control": 0,
+          "n_events_ctrl_vol_relaxed": 127,
+          "n_signal_months": 124,
+          "max_year_share": 0.364276022303152,
+          "max_share_year": 2011,
+          "year_sums": {
+            "2010": -0.1837860516215138,
+            "2011": -0.32833352197675886,
+            "2012": -0.042162960922275165,
+            "2013": 0.1398421671534017,
+            "2014": 0.0750410362264153,
+            "2015": 0.15034472605870425,
+            "2016": -0.14092309746646947,
+            "2017": 0.39963570314776337,
+            "2018": -0.18931042993641647,
+            "2019": -0.322212220357007,
+            "2020": -0.31530059590256027,
+            "2021": 0.123489539485008,
+            "2022": -0.15781478414204603,
+            "2023": -0.10984119746166268
+          },
+          "diag_crash_no_bounce": {
+            "mean_x60": -0.006280304786831571,
+            "nw_t": -0.35217254757031435,
+            "n_events": 1034
+          },
+          "delist_within_60": {
+            "n": 0,
+            "share": 0.0,
+            "mean_x60_excluding": -0.015985782223743722
+          }
+        },
+        "report": {
+          "pool_Bc_cash": {
+            "vol_full": 0.19931335471880515,
+            "vol_avoid": 0.1777238763557638,
+            "vol_ratio": 0.8916807235847284,
+            "mdd_full": -0.39655734105731544,
+            "mdd_avoid": -0.3540677980933393,
+            "sharpe_full": 0.6681628591629051,
+            "sharpe_avoid": 0.6476193944048103,
+            "ann_ret_full": 0.11985016547354821,
+            "ann_ret_avoid": 0.10428001457950509,
+            "n_days": 3481,
+            "date_start": null,
+            "note": "剔除权重放现金：危机后等价于市场择时，不能作为回避选股有效的证据"
+          },
+          "pool_mcap_2010": {
+            "vol_full": 0.17745046000235895,
+            "vol_avoid": 0.17437846718926625,
+            "vol_ratio": 0.9826881665279884,
+            "mdd_full": -0.33591140411880627,
+            "mdd_avoid": -0.333297788237504,
+            "sharpe_full": 0.7559049208602421,
+            "sharpe_avoid": 0.7584973762574424,
+            "ann_ret_full": 0.12558450008356892,
+            "ann_ret_avoid": 0.12408461073698573,
+            "n_days": 3481,
+            "date_start": null,
+            "note": "SEC 总股本 × 收盘的市值加权（覆盖约一半证券，缺市值者权重 0）"
+          },
+          "breach_trough_rate": {
+            "event": 0.5762394761459307,
+            "main_control": 0.6121474508370054,
+            "diag_control": 0.6834613761426818
+          },
+          "event_vol_mdd_vs_control": {
+            "event_vol": 0.7043575345809694,
+            "control_ew_vol": 0.33476089769446776,
+            "event_mdd": -0.2577617878641,
+            "control_ew_mdd": -0.11687003819816696
+          },
+          "split_70_30": {
+            "explore70": {
+              "mean_x60": -0.03313144062134314,
+              "n_events": 696
+            },
+            "validate30": {
+              "mean_x60": -0.00416551335414574,
+              "n_events": 373
+            }
+          },
+          "survivorship_sensitivity": {
+            "event_mean_excess": 0.021069274329899596,
+            "calendar_mean_x60": -0.015985782223743722,
+            "delist_share_to_reach_zero_event": 0.021069274329899596,
+            "delist_share_to_reach_S1_calendar": 0.0,
+            "note": "近似：假设 x 比例的事件在窗口内以 −100% 退市、对照不变，均值约下降 x × 100 个百分点"
+          },
+          "by_signal_year": {
+            "2010": {
+              "n_events": 29,
+              "mean_x60": -0.06563942558283949
+            },
+            "2011": {
+              "n_events": 136,
+              "mean_x60": -0.08454990902898434
+            },
+            "2012": {
+              "n_events": 24,
+              "mean_x60": -0.00824062008551648
+            },
+            "2013": {
+              "n_events": 17,
+              "mean_x60": 0.09769651275390265
+            },
+            "2014": {
+              "n_events": 31,
+              "mean_x60": -0.06559442464209037
+            },
+            "2015": {
+              "n_events": 37,
+              "mean_x60": 0.07065105787710906
+            },
+            "2016": {
+              "n_events": 40,
+              "mean_x60": -0.012189605726593286
+            },
+            "2017": {
+              "n_events": 16,
+              "mean_x60": 0.014779709524136282
+            },
+            "2018": {
+              "n_events": 39,
+              "mean_x60": -0.03169097931572456
+            },
+            "2019": {
+              "n_events": 23,
+              "mean_x60": -0.111559070842742
+            },
+            "2020": {
+              "n_events": 376,
+              "mean_x60": -0.017718812189868885
+            },
+            "2021": {
+              "n_events": 119,
+              "mean_x60": 0.005530251506714462
+            },
+            "2022": {
+              "n_events": 158,
+              "mean_x60": -0.026481015468016324
+            },
+            "2023": {
+              "n_events": 24,
+              "mean_x60": -0.019465133435068668
+            }
+          },
+          "explore_cross_2010_n": null
+        }
+      },
+      "holm": {
+        "C1": 0.37207282469938185,
+        "C2": 0.3451619673421077
+      }
+    }
+  },
+  "variants": {
+    "bounce_05|explore|C1": {
+      "n_events": 3438,
+      "n_signal_months": 166,
+      "mean_x60": -0.009253516166033558,
+      "mean_xH": -0.009253516166033558,
+      "hold": 60,
+      "nw_t": -0.8325222676604673,
+      "layer": "explore"
+    },
+    "bounce_05|validate|C1": {
+      "n_events": 5736,
+      "n_signal_months": 164,
+      "mean_x60": -0.007447305356078627,
+      "mean_xH": -0.007447305356078627,
+      "hold": 60,
+      "nw_t": -0.6734101103991529,
+      "layer": "validate"
+    },
+    "bounce_15|explore|C1": {
+      "n_events": 2972,
+      "n_signal_months": 164,
+      "mean_x60": -0.02432706862558442,
+      "mean_xH": -0.02432706862558442,
+      "hold": 60,
+      "nw_t": -1.8592766828710847,
+      "layer": "explore"
+    },
+    "bounce_15|validate|C1": {
+      "n_events": 4684,
+      "n_signal_months": 164,
+      "mean_x60": 0.0011959094926383093,
+      "mean_xH": 0.0011959094926383093,
+      "hold": 60,
+      "nw_t": 0.09363118324136581,
+      "layer": "validate"
+    },
+    "cooldown_60|explore|C1": {
+      "n_events": 4183,
+      "n_signal_months": 167,
+      "mean_x60": -0.015811602178164026,
+      "mean_xH": -0.015811602178164026,
+      "hold": 60,
+      "nw_t": -1.3009431062029406,
+      "layer": "explore"
+    },
+    "cooldown_60|validate|C1": {
+      "n_events": 6395,
+      "n_signal_months": 164,
+      "mean_x60": 0.0011930719123623716,
+      "mean_xH": 0.0011930719123623716,
+      "hold": 60,
+      "nw_t": 0.11432956714207507,
+      "layer": "validate"
+    },
+    "cooldown_180|explore|C1": {
+      "n_events": 2893,
+      "n_signal_months": 162,
+      "mean_x60": 0.0012598426256252454,
+      "mean_xH": 0.0012598426256252454,
+      "hold": 60,
+      "nw_t": 0.09986802215924703,
+      "layer": "explore"
+    },
+    "cooldown_180|validate|C1": {
+      "n_events": 4788,
+      "n_signal_months": 162,
+      "mean_x60": 0.0020911505226694493,
+      "mean_xH": 0.0020911505226694493,
+      "hold": 60,
+      "nw_t": 0.17453918671765245,
+      "layer": "validate"
+    },
+    "avoid_window_20|explore|C1": {
+      "n_events": 3274,
+      "n_signal_months": 164,
+      "mean_x60": -0.03754953031910918,
+      "mean_xH": -0.012516510106369727,
+      "hold": 20,
+      "nw_t": -1.696593377482356,
+      "layer": "explore"
+    },
+    "avoid_window_20|validate|C1": {
+      "n_events": 5377,
+      "n_signal_months": 164,
+      "mean_x60": -0.04512294498919663,
+      "mean_xH": -0.015040981663065544,
+      "hold": 20,
+      "nw_t": -2.3935976867770408,
+      "layer": "validate"
+    },
+    "avoid_window_120|explore|C1": {
+      "n_events": 3274,
+      "n_signal_months": 164,
+      "mean_x60": -0.007168051133148827,
+      "mean_xH": -0.014336102266297654,
+      "hold": 120,
+      "nw_t": -0.8781930568203081,
+      "layer": "explore"
+    },
+    "avoid_window_120|validate|C1": {
+      "n_events": 5377,
+      "n_signal_months": 164,
+      "mean_x60": -0.0009632225451379319,
+      "mean_xH": -0.0019264450902758638,
+      "hold": 120,
+      "nw_t": -0.10406224034353392,
+      "layer": "validate"
+    },
+    "bounce_05|explore|C2": {
+      "n_events": 1953,
+      "n_signal_months": 149,
+      "mean_x60": -0.023331471421181284,
+      "mean_xH": -0.023331471421181284,
+      "hold": 60,
+      "nw_t": -1.3952610814783397,
+      "layer": "explore"
+    },
+    "bounce_05|validate|C2": {
+      "n_events": 1121,
+      "n_signal_months": 130,
+      "mean_x60": -0.02019186566697463,
+      "mean_xH": -0.02019186566697463,
+      "hold": 60,
+      "nw_t": -1.367952775315942,
+      "layer": "validate"
+    },
+    "bounce_15|explore|C2": {
+      "n_events": 1711,
+      "n_signal_months": 143,
+      "mean_x60": -0.017109101178568134,
+      "mean_xH": -0.017109101178568134,
+      "hold": 60,
+      "nw_t": -0.9940060223615426,
+      "layer": "explore"
+    },
+    "bounce_15|validate|C2": {
+      "n_events": 926,
+      "n_signal_months": 113,
+      "mean_x60": -0.00971535352716752,
+      "mean_xH": -0.00971535352716752,
+      "hold": 60,
+      "nw_t": -0.3981112070538424,
+      "layer": "validate"
+    },
+    "cooldown_60|explore|C2": {
+      "n_events": 2368,
+      "n_signal_months": 153,
+      "mean_x60": -0.024450556766592097,
+      "mean_xH": -0.024450556766592097,
+      "hold": 60,
+      "nw_t": -1.6948095606158726,
+      "layer": "explore"
+    },
+    "cooldown_60|validate|C2": {
+      "n_events": 1226,
+      "n_signal_months": 130,
+      "mean_x60": -0.017797338265049787,
+      "mean_xH": -0.017797338265049787,
+      "hold": 60,
+      "nw_t": -0.9940378724184642,
+      "layer": "validate"
+    },
+    "cooldown_180|explore|C2": {
+      "n_events": 1667,
+      "n_signal_months": 145,
+      "mean_x60": -0.0018018838831887068,
+      "mean_xH": -0.0018018838831887068,
+      "hold": 60,
+      "nw_t": -0.10812487296213051,
+      "layer": "explore"
+    },
+    "cooldown_180|validate|C2": {
+      "n_events": 980,
+      "n_signal_months": 122,
+      "mean_x60": -0.026942302929723973,
+      "mean_xH": -0.026942302929723973,
+      "hold": 60,
+      "nw_t": -1.360733235514503,
+      "layer": "validate"
+    },
+    "avoid_window_20|explore|C2": {
+      "n_events": 1883,
+      "n_signal_months": 150,
+      "mean_x60": -0.02728215710181041,
+      "mean_xH": -0.009094052367270136,
+      "hold": 20,
+      "nw_t": -1.0782946266621294,
+      "layer": "explore"
+    },
+    "avoid_window_20|validate|C2": {
+      "n_events": 1069,
+      "n_signal_months": 124,
+      "mean_x60": 0.0001636895582896181,
+      "mean_xH": 5.456318609653937e-05,
+      "hold": 20,
+      "nw_t": 0.004648452873404469,
+      "layer": "validate"
+    },
+    "avoid_window_120|explore|C2": {
+      "n_events": 1883,
+      "n_signal_months": 150,
+      "mean_x60": -0.01322737257023321,
+      "mean_xH": -0.02645474514046642,
+      "hold": 120,
+      "nw_t": -1.2799293248680954,
+      "layer": "explore"
+    },
+    "avoid_window_120|validate|C2": {
+      "n_events": 1069,
+      "n_signal_months": 124,
+      "mean_x60": -0.007564556024342463,
+      "mean_xH": -0.015129112048684926,
+      "hold": 120,
+      "nw_t": -0.5747653675043393,
+      "layer": "validate"
+    }
+  },
+  "trials": {
+    "logPath": "docs/research/dead-cat-bounce-us-2026-11-30/trials.jsonl",
+    "n_recorded": 28,
+    "n_effective": 14
+  },
+  "verdict": {
+    "C1": {
+      "explore": "不支持",
+      "validate": "不支持",
+      "eligible": false,
+      "user": "无效"
+    },
+    "C2": {
+      "explore": "不支持",
+      "validate": "不支持",
+      "eligible": false,
+      "user": "无效"
+    }
+  }
+}

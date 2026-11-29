@@ -163,10 +163,9 @@ def build(with_mcap: bool = True, quick: bool = False) -> Data:
     D.mcap_ff = np.full((n, m), np.nan)
     if "mcap_total" in panel:
         mc = panel["mcap_total"].reindex(columns=panel["close_adj"].columns)
-        mc = mc.reindex(dates).ffill(limit=25)
-        base_c = panel["close_adj"].where(panel["close_adj"].index.isin(mc.dropna(how="all").index))
-        base_c = base_c.reindex(dates).ffill(limit=25)
-        D.mcap_ff = (mc * D.close_ff / base_c.to_numpy(float)).to_numpy(float)
+        base = panel["close_adj"].reindex(mc.index)
+        per_unit = (mc / base.where(base > 0)).reindex(dates).ffill(limit=25)
+        D.mcap_ff = per_unit.to_numpy(float) * D.close_ff
     return D
 
 

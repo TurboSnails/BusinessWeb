@@ -24,7 +24,7 @@ VALID_END = pd.Timestamp("2023-10-31")
 SEED = 20261130
 
 
-def patch_layers():
+def patch_layers(boot_n: int = 10000):
     L.START = str(EXPLORE_START.date())
     L.END = str(VALID_END.date())
     L.EXPLORE_END = EXPLORE_END
@@ -33,6 +33,9 @@ def patch_layers():
     L.LAYER_RANGE = {"explore": (EXPLORE_START, EXPLORE_END), "validate": (VALID_START, VALID_END)}
     L.SEED = SEED
     L.CAPITAL = 1e8   # 美元；美股每手 1 股、无最低佣金，组合规模不影响费率
+    L.BOOT_N = boot_n
+    # block_bootstrap_p 的默认参数在定义时绑定（种子 20261128）；换成本研种子与次数
+    L.block_bootstrap_p.__defaults__ = (L.BOOT_BLOCK, boot_n, SEED)
     L._label_cache.clear()
 
 

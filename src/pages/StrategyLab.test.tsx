@@ -489,4 +489,17 @@ describe('研究中页签', () => {
     expect(pct(0.05, 1, true)).toBe('+5.0%')
     expect(pct(null)).toBe('—')
   })
+
+  it('L-070 美股死猫跳回避：放在降波动 · 个股回避分组，标「不通过」，卡片写明无退市股', () => {
+    renderPage(at('vol'))
+    const group = screen.getByTestId('lab-group-vol-stock')
+    expect(group.querySelector('#lab-dead-cat-bounce-us')).not.toBeNull()
+    const s = LAB_STUDIES.find(x => x.id === 'lab-dead-cat-bounce-us')
+    expect(s?.status).toBe('fail')
+    expect(s?.statusText).toBe('不通过')
+    const answer = screen.getByTestId('lab-dead-cat-bounce-us-answer').textContent ?? ''
+    expect(answer).toContain('美股上无效')
+    expect(answer).toContain('没有一只退市股')
+    expect(within(screen.getByTestId('lab-dead-cat-bounce-us-table')).getAllByRole('row')).toHaveLength(5)
+  })
 })
