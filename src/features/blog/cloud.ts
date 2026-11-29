@@ -8,6 +8,11 @@ export class BlogCloudError extends Error {
 }
 
 const TOKEN_KEY = 'blog-edit-token'
+/** 这台设备解锁过：只是界面标记（不含口令），用来在博客页给站长显示「解锁编辑」入口 */
+const OWNER_DEVICE_KEY = 'blog-owner-device'
+function readOwnerDevice(): boolean {
+  try { return localStorage.getItem(OWNER_DEVICE_KEY) === '1' } catch { return false }
+}
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
 function validMeta(value: unknown): value is CloudPostMeta {
@@ -123,6 +128,7 @@ function storedToken(): string {
  */
 export function useBlogOwner(api: BlogCloudApi = blogCloudApi) {
   const [token, setToken] = useState(storedToken)
+  const [ownerDevice, setOwnerDevice] = useState(readOwnerDevice)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
 
@@ -138,6 +144,8 @@ export function useBlogOwner(api: BlogCloudApi = blogCloudApi) {
       await api.unlock(value)
       setToken(value)
       try { sessionStorage.setItem(TOKEN_KEY, value) } catch { /* 仅本页有效 */ }
+      try { localStorage.setItem(OWNER_DEVICE_KEY, '1') } catch { /* 记不住设备时仍可用隐藏入口 */ }
+      setOwnerDevice(true)
       return true
     } catch (e) {
       setError(e instanceof Error ? e.message : '口令验证失败')
@@ -147,5 +155,5 @@ export function useBlogOwner(api: BlogCloudApi = blogCloudApi) {
     }
   }, [api])
 
-  return { token, owner: !!token, unlock, forget, busy, error }
+  return { token, owner: !!token, ownerDevice: ownerDevice || !!token, unlock, forget, busy, error }
 }

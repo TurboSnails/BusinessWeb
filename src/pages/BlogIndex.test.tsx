@@ -1,19 +1,20 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import BlogIndex from './BlogIndex'
 import type { BlogEntry } from '../features/blog/catalog'
 import { cloudPost, fakeCloudApi, PASSWORD } from '../features/blog/fakeCloudApi'
 import type { BlogCloudApi } from '../features/blog/cloud'
 
-afterEach(() => { cleanup(); sessionStorage.clear() })
+afterEach(() => { cleanup(); sessionStorage.clear(); localStorage.clear() })
 const entries: BlogEntry[] = [
   { slug: 'invest', title: '投资规则', summary: '慢慢投资', category: '投资', tags: ['规则'], publishedAt: '2026-10-13', status: 'published', file: 'src/content/blog/posts/invest.md' },
   { slug: 'ai', title: 'AI 工作流', summary: '写代码', category: 'AI', tags: ['工具'], publishedAt: '2026-10-12', status: 'published', file: 'src/content/blog/posts/ai.md' },
 ]
 const emptyCloud = fakeCloudApi().api
-const renderAt = (url = '/blog', posts = entries, cloudApi: BlogCloudApi = emptyCloud) => render(<MemoryRouter initialEntries={[url]}><Routes><Route path="/blog" element={<BlogIndex entries={posts} cloudApi={cloudApi} />} /></Routes></MemoryRouter>)
+function Where(): JSX.Element { const location = useLocation(); return <output data-testid="where">{location.pathname + location.hash}</output> }
+const renderAt = (url = '/blog', posts = entries, cloudApi: BlogCloudApi = emptyCloud) => render(<MemoryRouter initialEntries={[url]}><Where /><Routes><Route path="/blog" element={<BlogIndex entries={posts} cloudApi={cloudApi} />} /><Route path="/blog/write" element={<p>口令页</p>} /></Routes></MemoryRouter>)
 
 describe('BlogIndex', () => {
   it('shows published article title, summary and date with a working article link', () => {
@@ -75,5 +76,21 @@ describe('BlogIndex', () => {
     expect(await screen.findByRole('link', { name: /在线文章/ })).toBeTruthy()
     await waitFor(() => expect(sessionStorage.getItem('blog-edit-token')).toBeNull())
     expect(screen.queryByRole('link', { name: /写文章/ })).toBeNull()
+  })
+
+  it('a device that has unlocked before shows an unlock entry even when locked', async () => {
+    localStorage.setItem('blog-owner-device', '1')
+    renderAt('/blog', entries, fakeCloudApi([cloudPost()]).api)
+    await screen.findByRole('link', { name: /在线文章/ })
+    expect(screen.getByRole('link', { name: /解锁编辑/ }).getAttribute('href')).toBe('/blog/write#unlock')
+    expect(screen.queryByRole('link', { name: /写文章/ })).toBeNull()
+  })
+  it('tapping the eyebrow five times quickly opens the unlock page on a new device', async () => {
+    renderAt('/blog', entries)
+    const eyebrow = screen.getByText('LIVE / JOURNAL')
+    for (let i = 0; i < 4; i++) fireEvent.click(eyebrow)
+    expect(screen.getByTestId('where').textContent).toBe('/blog')
+    fireEvent.click(eyebrow)
+    expect(screen.getByTestId('where').textContent).toBe('/blog/write#unlock')
   })
 })

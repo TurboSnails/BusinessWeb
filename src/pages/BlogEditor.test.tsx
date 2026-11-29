@@ -61,6 +61,7 @@ describe('BlogEditor', () => {
     fireEvent.change(screen.getByPlaceholderText('输入编辑口令'), { target: { value: PASSWORD } })
     fireEvent.click(screen.getByRole('button', { name: '解锁' }))
     expect(await screen.findByPlaceholderText('文章标题')).toBeTruthy()
+    expect(localStorage.getItem('blog-owner-device')).toBe('1')
   })
 
   it('new posts default to private, save through the API and stay in the editor', async () => {

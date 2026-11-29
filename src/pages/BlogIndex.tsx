@@ -1,5 +1,5 @@
-import React from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import React, { useRef } from 'react'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight, Lock, PenLine, Search } from 'lucide-react'
 import { Page } from '../components/ui'
 import { publishedPosts, type BlogEntry } from '../features/blog/catalog'
@@ -15,6 +15,14 @@ function dateLabel(date: string): string {
 export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogCloudApi }: { entries?: BlogEntry[]; cloudApi?: BlogCloudApi }): JSX.Element {
   const [search, setSearch] = useSearchParams()
   const auth = useBlogOwner(cloudApi)
+  const navigate = useNavigate()
+  // 换新设备时的隐藏入口：1.5 秒内连点 5 下「LIVE / JOURNAL」进入口令页
+  const taps = useRef<number[]>([])
+  function tapEyebrow() {
+    const now = Date.now()
+    taps.current = [...taps.current.filter(time => now - time < 1500), now]
+    if (taps.current.length >= 5) { taps.current = []; navigate('/blog/write#unlock') }
+  }
   const { posts, loading, error: cloudError } = useBlogPosts(entries, cloudApi, auth.token, auth.forget)
   const categories = [...new Set(posts.map(post => post.category))]
   const category = search.get('category') || ''
@@ -30,7 +38,7 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
 
   return <Page className="blog-index">
     <header className="blog-hero">
-      <p className="blog-eyebrow">LIVE / JOURNAL</p>
+      <p className="blog-eyebrow" onClick={tapEyebrow}>LIVE / JOURNAL</p>
       <div className="blog-hero__layout">
         <div>
           <h1>把思考写下来，<br /><em>把日子过明白。</em></h1>
@@ -40,7 +48,8 @@ export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogC
       </div>
     </header>
 
-    {auth.owner && <OwnerBar onLock={auth.forget} notice={cloudError} />}
+    {auth.owner ? <OwnerBar onLock={auth.forget} notice={cloudError} />
+      : auth.ownerDevice && <div className="blog-owner"><Link to="/blog/write#unlock" className="blog-owner__unlock"><Lock size={14} aria-hidden="true" /> 解锁编辑</Link></div>}
 
     {posts.length === 0 && loading ? <p className="blog-loading" role="status">文章加载中…</p> : posts.length === 0 ? <section className="blog-empty" aria-label="博客文章">
       <p className="blog-eyebrow">COMING SOON</p>
