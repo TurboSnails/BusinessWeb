@@ -1,6 +1,6 @@
-import React from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { LeadText, Page } from '../components/ui'
+import React, { useState } from 'react'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { LeadText, Page, TableWrap } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import DailyRecheck from '../features/strategy-lab/DailyRecheck'
@@ -9,13 +9,15 @@ import SectorRotationStudy from '../features/strategy-lab/SectorRotationStudy'
 import StyleRotationStudy from '../features/strategy-lab/StyleRotationStudy'
 import ManagedFuturesStudy from '../features/strategy-lab/ManagedFuturesStudy'
 import StrategyOptimizeR2Study from '../features/strategy-lab/StrategyOptimizeR2Study'
+import { VERIFIED_OVERVIEW } from '../features/strategy-lab/verified-overview'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
 import '../styles/strategy-lab.css'
 import '../styles/strategy-lab-tabs.css'
+import '../styles/verified.css'
 
 export const VERIFIED_LEAD =
-  '预注册检验通过的策略放在这里。通过检验不等于写进仓位规则：下面每一项都没有加入综合策略，理由逐条写在各页签开头；前三项在做影子记录，期满后再决定。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
+  '预注册检验通过的策略放在这里。通过检验不等于写进仓位规则：下面每一项都没有加入综合策略。每个页签依次是：这是什么、优点与缺点（缺点就是没加入的理由）、建议、回测总览，最后是可展开的完整研究。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
 
 export type VerifiedTab = 'sector' | 'tilt' | 'style' | 'mf' | 'refill'
 
@@ -25,7 +27,18 @@ interface VerifiedItem {
   /** 研究页原来的锚点，用于旧链接跳转 */
   anchor: string
   Component: () => JSX.Element
+  ledger: string
+  /** 它解决什么（一览表用） */
+  role: string
+  /** 一、这是什么：给普通读者的做法说明 */
+  explain: string
+  /** 二、优点 */
+  pros: string[]
+  /** 二、缺点，也就是没有加入综合策略的理由 */
   reasons: string[]
+  /** 三、建议 */
+  adviceTag: string
+  advice: string
   shadow: string
 }
 
@@ -35,12 +48,22 @@ export const VERIFIED: VerifiedItem[] = [
     label: '板块轮动',
     anchor: 'lab-sector-rotation',
     Component: SectorRotationStudy,
+    ledger: 'L-037',
+    role: '股票部分买哪些板块',
+    explain: '美股的股票部分不买大盘，而是每月持有过去一年涨得最好的 3 个板块（一共 11 个板块），月底重新排。它只决定「买什么」，不决定「买多少」：买多少仍按宏观攻守的档位。',
+    pros: [
+      '长历史有效：1927–2026 年扣成本后夏普 0.573，11 个板块等权 0.480，大盘 0.446；年化约高 2.7 个百分点。',
+      '事先写定的六道门槛全过：随机挑时机对比显著、前后两半都更好、晚一个月执行也更好、用真实板块 ETF（2000–2026）也更好。',
+      '按日线逐日重算原门槛，结论维持（L-040）。',
+    ],
     reasons: [
       '2011 年以后按夏普已经跑不赢大盘：年化只多约 0.8 个百分点，但波动更大；用真实板块 ETF，同期比 SPY 年化还少约 1 个百分点。',
       '证据不独立：板块数据和以前的 49 行业动量研究（L-012）是同一批股票，2000 年以后的结果当时已经看过，真正没见过的只有接下来的影子记录。',
       '成本敏感、国内难以照做：每年换手约 2.7–3 倍，交易成本提到 0.3% 时 2000 年以后的超额归零；QDII 能买到的美股板块产品不全，申赎费、溢价和额度会吃掉大部分超额。',
       '综合策略只决定美股放多少，板块轮动是决定买什么；要加进去，得先另行预注册它和宏观攻守叠加后的效果，再由你决定。',
     ],
+    adviceTag: '观察中',
+    advice: '先看影子记录，不建议现在照做。2011 年以后的劣势和国内买不到的问题解决之前，股票部分继续买宽基；2027-12 用 9 只板块 SPDR 一年的读数复盘。',
     shadow: '2026-12 至 2027-11，9 只板块 SPDR 每月记录入选与收益，2027-12 复盘。',
   },
   {
@@ -48,11 +71,21 @@ export const VERIFIED: VerifiedItem[] = [
     label: '防守倾斜',
     anchor: 'lab-defensive-tilt',
     Component: DefensiveTiltStudy,
+    ledger: 'L-026',
+    role: '让股票部分波动低一点',
+    explain: '股票部分固定拿出 30% 放在波动最低的 10 个行业（如必需消费、医疗、公用事业），其余 70% 仍买大盘。不择时、不看行情，只是让股票部分的波动稍低一点。',
+    pros: [
+      '在规则没见过的 1934–1972 年检验通过（校正后 p 0.01）：夏普 0.684，同等波动的大盘 0.637。',
+      '年化没有变低（11.67% 对大盘 11.45%），波动从 15.8% 降到 14.8%。',
+      '换手很低，每年约 0.5 倍；规则简单，容易坚持。',
+    ],
     reasons: [
       '同等波动下大跌时并没有少跌（合并跌幅比约 1.00），好处只是效率：波动低一点、夏普高一点，更像「更聪明地把上限调低一点」。',
       '2012 年以后优势基本消失；1997–2000 年曾连续三年落后大盘约 15%，坚持起来很难。',
       '研究用的是行业组合，还没验证可交易 ETF 能不能跟上研究口径，所以先做 ETF 影子记录。',
     ],
+    adviceTag: '观察中',
+    advice: '不必专门去做：好处只是效率略高，大跌时不会少跌。想用的话，等 2027-12 的 ETF 影子记录确认可交易产品跟得上研究口径再说。',
     shadow: '2026-12 至 2027-11，XLP、XLV、XLU 等权与 USMV 各占股票部分 30%，只看执行与研究口径是否一致，2027-12 复盘。',
   },
   {
@@ -60,12 +93,22 @@ export const VERIFIED: VerifiedItem[] = [
     label: '风格轮动',
     anchor: 'lab-style-rotation',
     Component: StyleRotationStudy,
+    ledger: 'L-042',
+    role: '按风格（价值、动量等）挑强的',
+    explain: '在价值、成长、动量、高盈利、保守投资、小盘等 10 条只做多的风格之间，每月按过去 12 个月的表现挑强的持有。R1 挑最强的 3 条；R2 每个因子在两条腿里挑强的一边。',
+    pros: [
+      '三个市场都更好：除美国外发达市场（主检验，以前从没用过的数据）R1 夏普 0.340，10 条等权 0.245；新兴市场、美国也为正。',
+      '打开锁箱看 2023-11 至 2026-09 的新数据，R2 达到事先写定的确认门槛。',
+      '回撤也略浅：海外 R1 最大回撤 −52.6%，大盘 −55.9%。',
+    ],
     reasons: [
       '轮动本身没有多赚：看完结果后补算「一直持有价值、动量、高盈利、保守投资、小盘」，夏普和 R1 打平、比 R2 高，每年换手约 0.12 倍，R1 约 3.9 倍。好处主要来自风格溢价，不是按过去 12 个月挑。',
       '锁箱里的新数据（2023-11 至 2026-09）结论分裂：R2 达到确认门槛、R1 幅度不足；除美国发达市场和新兴市场轮动都比一直持有好，美国却明显更差。35 个月抽样误差很大，还不足以说明轮动比一直持有更好。',
       '2009–2019 年基本没有优势；风格溢价在文献发表后普遍打折。',
       '综合策略只决定美股放多少，风格轮动是决定买什么；国内能买到的海外风格 ETF 很少，QDII 的费用和溢价会吃掉大部分差别。',
     ],
+    adviceTag: '观察中',
+    advice: '如果想要这份风格溢价，「一直持有价值、动量、高盈利、保守投资、小盘」和轮动差不多好，换手只有约 1/30（这是事后补算，没有单独检验）。轮动本身等 2027-12 影子记录复盘；美国在锁箱期反而更差，暂不用于美股。',
     shadow: '2026-12 至 2027-11，美国（IVE、IVW、MTUM、QUAL、IJR、IVV）与海外（EFV、EFG、IMTM、IQLT、SCZ、EFA）两组 ETF 每月记录 R1、R2、一直持有正向腿与大盘，2027-12 复盘；当月读数同时显示在市场雷达的「风格雷达」。',
   },
   {
@@ -73,6 +116,14 @@ export const VERIFIED: VerifiedItem[] = [
     label: '管理期货卫星',
     anchor: 'lab-managed-futures',
     Component: ManagedFuturesStudy,
+    ledger: 'L-055',
+    role: '给加杠杆的配置加一份不相关收益',
+    explain: '在「宏观攻守档位 × 1.3」的配置里，用剩下的额度放最多 15% 的管理期货（按趋势做多做空股、债、商品、外汇期货的基金），进攻档不放。目的是股票不好时多一个不相关的收益来源。',
+    pros: [
+      '1987–2026 年化 13.37%，「× 1.3」配置 12.24%，大盘 11.41%；每年多 1.12 个百分点（单侧 p < 0.001）。',
+      '费率提到 3%/年、晚一个月执行、1929–1972 年粗代理，增量都仍为正。',
+      '最大回撤只深 0.54 个百分点，在事先写定的 1 个百分点容差内。',
+    ],
     reasons: [
       '你决定默认不借钱（2026-11-29）：C1 建立在「× 1.3」之上，偏进攻、中性档的卫星要借钱买，照做需要融资；不借钱的版本（E1：现行 v2.2 + 卫星）只是报告项，结论「部分成立」（3% 费率或晚一个月执行时年化低于大盘）。',
       '增量主要在原论文的样本期：1987–2009 年每年多 1.68 个百分点，2010 年以后只多 0.34 个百分点，而且 2010–2026 年 C1 年化（13.95%）仍低于一直持有大盘（14.39%）。',
@@ -80,6 +131,8 @@ export const VERIFIED: VerifiedItem[] = [
       '它建立在「按收益目标 × 1.3」之上，而那套配置本身就是在同一批反复用过的数据上描述出来的，不是独立检验；这里只是历史通过，不是确认。',
       '真实产品差别很大：DBMF、KMLM、CTA 等实盘期间增量 +0.7 至 +1.2 个百分点，WTMF 约为 0；基金内部用期货，名义杠杆高于 1 倍，需要能融资的账户才能照做。',
     ],
+    adviceTag: '不适用（要借钱）',
+    advice: '按你「默认不借钱」的决定，这一项照原样用不上。不借钱的写法见「谷底回补 + 管理期货」页签：那里的管理期货只用现金部分。',
     shadow: '不建（按「证据不够强不建前推」的规则：2010 年以后增量只有约 0.34 个百分点）；要用的话，先另写 DBMF / KMLM 各半的前推预注册。',
   },
   {
@@ -87,6 +140,14 @@ export const VERIFIED: VerifiedItem[] = [
     label: '谷底回补 + 管理期货',
     anchor: 'lab-strategy-optimize-r2',
     Component: StrategyOptimizeR2Study,
+    ledger: 'L-078',
+    role: '补上谷底后第一年 + 现金放管理期货',
+    explain: '宏观攻守档位不变，加两条：① 大跌后恐慌消退、指数重新站上十个月均线时，接下来 6 个月把现金补满到 100% 股票（期间跌回均线下就停）；② 平时的现金部分放最多 15% 管理期货。全程不借钱。',
+    pros: [
+      '1987–2026 年化 12.40%，现行 10.26%，一直持有标普 11.41%；最大回撤 −20.55%，和现行的 −20.06% 几乎一样，远浅于持有的 −50.31%。',
+      '预注册的 8 道门槛全过：两半、晚一个月、成本翻倍、去掉最好一年 / 一段、随机时机对比（p 0.002），对「现行 + 管理期货」仍多 0.92 个百分点。',
+      '补上了现行最弱的一段——谷底后第一年：2020 年现行 +31.2%，R2 +48.0%；2009 年现行 +22.5%，只做回补 +31.9%。',
+    ],
     reasons: [
       '关键的一条规则是事后加的：「回补期间跌回十个月均线下就停止」是知道 2002 年假底之后才设计的；没有它，回撤会到 −33%（照字面回补满 6 个月）。历史上只有 2002 年这一次能检验它，下一次假底未必第一个月就跌回均线下。',
       '2010 年以后仍跑不赢一直持有标普：2010-01 至 2026-05 年化 12.80% 对 14.39%，全期「年化高于大盘」主要靠 1987–2009 年。',
@@ -94,18 +155,57 @@ export const VERIFIED: VerifiedItem[] = [
       '管理期货是模拟收益，证据不是新的：AQR 因子按规则缩放、扣 1.5%/年，证据来自 L-055（2010 年后增量约 0.34 个百分点）。实盘要用 DBMF、KMLM 等，费率和跟踪误差不同，基金内部有期货杠杆。',
       '数据都已看过：美国 1973–2026、恐慌消退信号（L-074）和管理期货都已反复使用，只能判「历史未证伪」，不是确认；1987、2020 年这类急跌仍然全吃。',
     ],
+    adviceTag: '建议建影子记录（待你决定）',
+    advice: '本页最值得跟踪的一项。建议从 2026-12 起建前推影子记录，用 DBMF / KMLM 的实际收益代替模拟的管理期货；要你点头才建。现在不改仓位，综合策略照旧。',
     shadow: '暂不建，等你决定。草案：2026-12 至 2027-11 每月记录 v2.2 档位、回补信号四项读数与是否处于回补，管理期货用 DBMF / KMLM 各半的实际月收益，对比现行与持有 SPY，2027-12 复盘；期内很可能一次回补都不触发，这时只能检验管理期货部分，判定条件要在第一个月之前写定。',
   },
 ]
 
 const isTab = (v: string | null): v is VerifiedTab => VERIFIED.some(x => x.id === v)
 
+function Overview({ item }: { item: VerifiedItem }): JSX.Element {
+  const o = VERIFIED_OVERVIEW[item.id]()
+  return (
+    <section className="ss-section vf-step" aria-labelledby="verified-overview-title" data-testid="verified-overview">
+      <h2 id="verified-overview-title"><span className="vf-step__no">4</span>回测总览</h2>
+      <p className="vf-muted">{o.window}</p>
+      <TableWrap label={`${item.label}回测总览`}>
+        <table className="cs-table vf-table">
+          <thead>
+            <tr>
+              <th scope="col">写法</th>
+              <th scope="col" className="num">年化</th>
+              <th scope="col" className="num">最大回撤</th>
+              <th scope="col" className="num">夏普</th>
+            </tr>
+          </thead>
+          <tbody>
+            {o.rows.map(r => (
+              <tr key={r.label} className={r.self ? 'vf-self' : undefined}>
+                <th scope="row">{r.label}</th>
+                <td className="num">{r.cagr}</td>
+                <td className="num">{r.mdd}</td>
+                <td className="num">{r.sharpe}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableWrap>
+      <p className="ss-p">{o.note}</p>
+    </section>
+  )
+}
+
 export default function VerifiedStrategies(): JSX.Element {
   const [params] = useSearchParams()
   const navigate = useNavigate()
+  const location = useLocation()
   const paramTab = params.get('tab')
   const tab: VerifiedTab = isTab(paramTab) ? paramTab : 'sector'
   const item = VERIFIED.find(x => x.id === tab) ?? VERIFIED[0]
+  // 详情默认收起；带锚点进来（页内链接）时展开，方便定位
+  const [openTab, setOpenTab] = useState<VerifiedTab | null>(location.hash ? tab : null)
+  const detailsOpen = openTab === tab
 
   // 切页签新增历史条目（返回键回到上一个页签），并回到页首；挂载与返回时的滚动交给 ScrollManager
   const selectTab = (next: VerifiedTab): void => {
@@ -115,12 +215,35 @@ export default function VerifiedStrategies(): JSX.Element {
   }
 
   return (
-    <Page className="cs-page ss-page lab-page">
+    <Page className="cs-page ss-page lab-page vf-page">
       <header className="page-head cs-head">
         <h1>通过检验</h1>
         <LeadText className="cs-head__lead" data-testid="verified-lead">{VERIFIED_LEAD}</LeadText>
         <TrioNav />
       </header>
+
+      <section className="vf-glance" aria-labelledby="verified-glance-title" data-testid="verified-glance">
+        <h2 id="verified-glance-title" className="vf-glance__title">五项一览</h2>
+        <TableWrap label="通过检验的策略一览">
+          <table className="cs-table vf-table">
+            <thead>
+              <tr><th scope="col">策略</th><th scope="col">解决什么</th><th scope="col">建议</th></tr>
+            </thead>
+            <tbody>
+              {VERIFIED.map(x => (
+                <tr key={x.id} className={x.id === tab ? 'vf-self' : undefined}>
+                  <th scope="row">
+                    <button type="button" className="vf-link" aria-current={x.id === tab ? 'true' : undefined} onClick={() => selectTab(x.id)}>{x.label}</button>
+                    <span className="vf-muted"> {x.ledger}</span>
+                  </th>
+                  <td>{x.role}</td>
+                  <td><span className={`vf-tag vf-tag--${x.id === 'refill' ? 'go' : x.id === 'mf' ? 'no' : 'wait'}`}>{x.adviceTag}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableWrap>
+      </section>
 
       <PageTabs<VerifiedTab>
         label="通过检验的策略"
@@ -130,15 +253,50 @@ export default function VerifiedStrategies(): JSX.Element {
       />
 
       <div className="ss-body lab-panel" role="tabpanel" aria-label={item.label} data-testid={`verified-panel-${tab}`}>
-        <section className="ss-section lab-study" aria-labelledby="verified-why-title" data-testid="verified-why">
-          <h2 id="verified-why-title">为什么没有加入综合策略</h2>
-          <ul className="ss-list">
-            {item.reasons.map(r => <li key={r}>{r}</li>)}
-          </ul>
-          <p className="ss-p"><strong>影子记录：</strong>{item.shadow}现行仓位仍只按宏观攻守的档位定，股票部分仍买宽基。</p>
+        <section className="ss-section vf-step" aria-labelledby="verified-explain-title" data-testid="verified-explain">
+          <h2 id="verified-explain-title"><span className="vf-step__no">1</span>这是什么</h2>
+          <p className="ss-p">{item.explain}</p>
+          <p className="vf-muted">登记编号 {item.ledger} · 解决：{item.role}</p>
         </section>
-        {(item.id === 'sector' || item.id === 'tilt') && <DailyRecheck tab={item.id} />}
-        <item.Component />
+
+        <section className="ss-section vf-step" aria-labelledby="verified-pc-title">
+          <h2 id="verified-pc-title"><span className="vf-step__no">2</span>优点与缺点</h2>
+          <div className="vf-pc">
+            <div className="vf-pc__col vf-pc__col--pro" data-testid="verified-pros">
+              <h3>优点</h3>
+              <ul className="ss-list">{item.pros.map(r => <li key={r}>{r}</li>)}</ul>
+            </div>
+            <div className="vf-pc__col vf-pc__col--con" data-testid="verified-why">
+              <h3>缺点，也是没有加入综合策略的原因</h3>
+              <ul className="ss-list">{item.reasons.map(r => <li key={r}>{r}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+
+        <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-advice">
+          <h2 id="verified-advice-title"><span className="vf-step__no">3</span>建议</h2>
+          <div className="vf-advice">
+            <p className="vf-advice__head"><span className={`vf-tag vf-tag--${item.id === 'refill' ? 'go' : item.id === 'mf' ? 'no' : 'wait'}`}>{item.adviceTag}</span></p>
+            <p className="ss-p">{item.advice}</p>
+            <p className="ss-p"><strong>影子记录：</strong>{item.shadow}</p>
+            <p className="vf-muted">现行仓位仍只按宏观攻守的档位定，股票部分仍买宽基。</p>
+          </div>
+        </section>
+
+        <Overview item={item} />
+
+        <details className="vf-details" open={detailsOpen} data-testid="verified-details"
+          onToggle={e => { const open = (e.currentTarget as HTMLDetailsElement).open; setOpenTab(open ? tab : null) }}>
+          <summary>
+            <span className="vf-step__no">5</span>
+            <span className="vf-details__title">完整研究与各项检验</span>
+            <span className="vf-muted">{detailsOpen ? '收起' : '展开：每道门槛、分段、危机表与原始说明'}</span>
+          </summary>
+          <div className="vf-details__body">
+            {(item.id === 'sector' || item.id === 'tilt') && <DailyRecheck tab={item.id} />}
+            <item.Component />
+          </div>
+        </details>
       </div>
 
       <footer className="cs-footer" role="note">

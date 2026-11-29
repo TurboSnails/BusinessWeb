@@ -52,6 +52,35 @@ describe('通过检验页', () => {
     expect(screen.getByTestId('lab-sector-table').textContent).toContain(sector.main.S1.verdict)
   })
 
+  it('每个页签按「这是什么 → 优缺点 → 建议 → 回测总览 → 完整研究」排列，完整研究默认收起', () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    renderAt('/invest/verified?tab=refill')
+    const panel = screen.getByTestId('verified-panel-refill')
+    const order = ['verified-explain', 'verified-pros', 'verified-why', 'verified-advice', 'verified-overview', 'verified-details']
+      .map(id => screen.getByTestId(id))
+    for (let i = 1; i < order.length; i++) {
+      expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    }
+    expect(within(panel).getAllByRole('heading', { level: 2 }).slice(0, 4).map(h => h.textContent)).toEqual(['1这是什么', '2优点与缺点', '3建议', '4回测总览'])
+    const overview = within(screen.getByTestId('verified-overview')).getAllByRole('row')
+    expect(overview).toHaveLength(6)
+    expect(overview[1].textContent).toContain('12.40%')
+    expect(overview[1].textContent).toContain('−20.55%')
+    const details = screen.getByTestId('verified-details') as HTMLDetailsElement
+    expect(details.open).toBe(false)
+    expect(within(details).getByTestId('lab-strategy-optimize-r2')).toBeTruthy()
+  })
+
+  it('一览表：五项都在，点名字切页签', () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    renderAt('/invest/verified')
+    const glance = screen.getByTestId('verified-glance')
+    expect(within(glance).getAllByRole('row')).toHaveLength(VERIFIED.length + 1)
+    fireEvent.click(within(glance).getByRole('button', { name: '管理期货卫星' }))
+    expect(screen.getByTestId('verified-panel-mf')).toBeTruthy()
+    expect(within(screen.getByTestId('verified-overview')).getAllByRole('row')).toHaveLength(6)
+  })
+
   it('板块轮动影子读数：加载失败有提示；成功时显示当月入选', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
     renderAt('/invest/verified')
@@ -161,7 +190,7 @@ describe('通过检验页', () => {
     expect(study.textContent).toContain('通过（历史）')
     expect(study.textContent).toContain('AQR Capital Management')
     expect(within(screen.getByTestId('lab-managed-futures-table')).getAllByRole('row').length).toBeGreaterThanOrEqual(5)
-    expect(screen.getByTestId('verified-why').textContent).toContain('不建')
+    expect(screen.getByTestId('verified-advice').textContent).toContain('不建')
     expect(screen.queryByTestId('verified-recheck-sector')).toBeNull()
   })
 })
