@@ -1,17 +1,21 @@
 import React from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowRight, Search } from 'lucide-react'
+import { ArrowRight, Lock, PenLine, Search } from 'lucide-react'
 import { Page } from '../components/ui'
 import { publishedPosts, type BlogEntry } from '../features/blog/catalog'
+import { blogCloudApi, useBlogOwner, type BlogCloudApi } from '../features/blog/cloud'
+import { useBlogPosts } from '../features/blog/useBlogPosts'
+import OwnerBar from '../features/blog/OwnerBar'
 import '../styles/blog.css'
 
 function dateLabel(date: string): string {
   return new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`))
 }
 
-export default function BlogIndex({ entries = publishedPosts() }: { entries?: BlogEntry[] }): JSX.Element {
+export default function BlogIndex({ entries = publishedPosts(), cloudApi = blogCloudApi }: { entries?: BlogEntry[]; cloudApi?: BlogCloudApi }): JSX.Element {
   const [search, setSearch] = useSearchParams()
-  const posts = publishedPosts(entries)
+  const auth = useBlogOwner(cloudApi)
+  const { posts, loading, error: cloudError } = useBlogPosts(entries, cloudApi, auth.token, auth.forget)
   const categories = [...new Set(posts.map(post => post.category))]
   const category = search.get('category') || ''
   const query = search.get('q') || ''
@@ -36,7 +40,9 @@ export default function BlogIndex({ entries = publishedPosts() }: { entries?: Bl
       </div>
     </header>
 
-    {posts.length === 0 ? <section className="blog-empty" aria-label="博客文章">
+    {auth.owner && <OwnerBar onLock={auth.forget} notice={cloudError} />}
+
+    {posts.length === 0 && loading ? <p className="blog-loading" role="status">文章加载中…</p> : posts.length === 0 ? <section className="blog-empty" aria-label="博客文章">
       <p className="blog-eyebrow">COMING SOON</p>
       <h2>新的文章正在整理中</h2>
       <p>在下一篇文章发布前，可以先读完整的投资方法，或看看正在实践的 AI 项目。</p>
@@ -47,14 +53,14 @@ export default function BlogIndex({ entries = publishedPosts() }: { entries?: Bl
           <button type="button" className={!category ? 'is-active' : ''} aria-pressed={!category} onClick={() => update('category', '')}>全部文章</button>
           {categories.map(item => <button key={item} type="button" className={category === item ? 'is-active' : ''} aria-pressed={category === item} onClick={() => update('category', item)}>{item}</button>)}
         </div>
-        <label className="blog-search"><Search size={18} aria-hidden="true" /><span className="sr-only">搜索文章</span><input type="search" value={query} onChange={event => update('q', event.target.value)} placeholder="搜索文章" /></label>
+        <label className="blog-search"><Search size={18} aria-hidden="true" /><span className="visually-hidden">搜索文章</span><input type="search" value={query} onChange={event => update('q', event.target.value)} placeholder="搜索文章" /></label>
       </div>
 
       {filtered.length === 0 ? <div className="blog-no-match" role="status"><h2>没有找到相关文章</h2><p>换个关键词或栏目再看看。</p><button type="button" onClick={() => setSearch(new URLSearchParams(), { replace: true })}>清空筛选</button></div> : <section className="blog-results" aria-label="文章列表">
         <div className="blog-results__heading"><span>文章 / {String(filtered.length).padStart(2, '0')}</span><span>按发布日期排序</span></div>
         <div className="blog-articles">
           {filtered.map((post, index) => <article key={post.slug} className={`blog-card${index === 0 ? ' blog-card--lead' : ''}`}>
-            <div className="blog-card__meta"><span>{post.category}</span><time dateTime={post.publishedAt}>{dateLabel(post.publishedAt)}</time></div>
+            <div className="blog-card__meta"><span>{post.category}</span><time dateTime={post.publishedAt}>{dateLabel(post.publishedAt)}</time>{post.visibility === 'private' && <em className="blog-private-badge"><Lock size={12} aria-hidden="true" /> 私密</em>}{auth.owner && post.source === 'cloud' && <Link to={`/blog/${post.slug}/edit`} className="blog-card__edit" aria-label={`编辑「${post.title}」`}><PenLine size={13} aria-hidden="true" /> 编辑</Link>}</div>
             <Link to={`/blog/${post.slug}`} className="blog-card__link"><h2>{post.title}</h2><ArrowRight aria-hidden="true" size={24} /></Link>
             <p>{post.summary}</p>
             {post.tags.length > 0 && <div className="blog-card__tags">{post.tags.map(tag => <span key={tag}>#{tag}</span>)}</div>}

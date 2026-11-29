@@ -17,6 +17,8 @@ const handlers = new Map([
   ['candidate-alerts-digest', (req, res) => import('../../server/functions/candidate-alerts-digest.js').then(m => m.default(req, res))],
   // 站长计划云同步：需 PLAN_SYNC_TOKEN；惰性加载，不增加顶层 api 函数数量
   ['plan-sync', (req, res) => import('../../server/functions/plan-sync.js').then(m => m.default(req, res))],
+  // 在线博客读写：公开文章人人可读，私密文章与写入需 BLOG_WRITE_TOKEN（未配置时沿用 COMPANY_NOTES_WRITE_TOKEN）
+  ['blog', (req, res) => import('../../server/functions/blog.js').then(m => m.default(req, res))],
 ])
 
 export default function handler(req, res) {

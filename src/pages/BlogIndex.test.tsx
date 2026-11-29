@@ -1,16 +1,19 @@
 import React from 'react'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import BlogIndex from './BlogIndex'
 import type { BlogEntry } from '../features/blog/catalog'
+import { cloudPost, fakeCloudApi, PASSWORD } from '../features/blog/fakeCloudApi'
+import type { BlogCloudApi } from '../features/blog/cloud'
 
-afterEach(cleanup)
+afterEach(() => { cleanup(); sessionStorage.clear() })
 const entries: BlogEntry[] = [
   { slug: 'invest', title: '投资规则', summary: '慢慢投资', category: '投资', tags: ['规则'], publishedAt: '2026-10-13', status: 'published', file: 'src/content/blog/posts/invest.md' },
   { slug: 'ai', title: 'AI 工作流', summary: '写代码', category: 'AI', tags: ['工具'], publishedAt: '2026-10-12', status: 'published', file: 'src/content/blog/posts/ai.md' },
 ]
-const renderAt = (url = '/blog', posts = entries) => render(<MemoryRouter initialEntries={[url]}><Routes><Route path="/blog" element={<BlogIndex entries={posts} />} /></Routes></MemoryRouter>)
+const emptyCloud = fakeCloudApi().api
+const renderAt = (url = '/blog', posts = entries, cloudApi: BlogCloudApi = emptyCloud) => render(<MemoryRouter initialEntries={[url]}><Routes><Route path="/blog" element={<BlogIndex entries={posts} cloudApi={cloudApi} />} /></Routes></MemoryRouter>)
 
 describe('BlogIndex', () => {
   it('shows published article title, summary and date with a working article link', () => {
@@ -32,9 +35,45 @@ describe('BlogIndex', () => {
     expect(screen.getByText('投资规则')).toBeTruthy()
     expect(screen.queryByText('AI 工作流')).toBeNull()
   })
-  it('points to existing book and AI pages when there are no public posts', () => {
+  it('points to existing book and AI pages when there are no public posts', async () => {
     renderAt('/blog', [])
-    expect(screen.getByRole('link', { name: /我的书/ }).getAttribute('href')).toBe('/first-book')
+    expect((await screen.findByRole('link', { name: /我的书/ })).getAttribute('href')).toBe('/first-book')
     expect(screen.getByRole('link', { name: /AI 实验室/ }).getAttribute('href')).toBe('/ai')
+  })
+
+  it('merges public online posts; private ones stay hidden from visitors', async () => {
+    const { api } = fakeCloudApi([cloudPost(), cloudPost({ id: '33333333-3333-4333-8333-333333333333', slug: 'secret', title: '私密笔记', visibility: 'private', publishedAt: null })])
+    renderAt('/blog', entries, api)
+    expect((await screen.findByRole('link', { name: /在线文章/ })).getAttribute('href')).toBe('/blog/online-post')
+    expect(screen.queryByText('私密笔记')).toBeNull()
+    expect(screen.queryByRole('link', { name: /写文章/ })).toBeNull()
+  })
+  it('visitors see no edit entry at all', async () => {
+    const { api } = fakeCloudApi([cloudPost()])
+    renderAt('/blog', entries, api)
+    await screen.findByRole('link', { name: /在线文章/ })
+    expect(screen.queryByRole('button', { name: /编辑|解锁/ })).toBeNull()
+    expect(screen.queryByPlaceholderText('输入编辑口令')).toBeNull()
+    expect(screen.queryByRole('link', { name: /写文章|编辑/ })).toBeNull()
+  })
+  it('after unlocking, the owner sees private posts, write and edit links, and can lock again', async () => {
+    sessionStorage.setItem('blog-edit-token', PASSWORD)
+    const { api } = fakeCloudApi([cloudPost(), cloudPost({ id: '33333333-3333-4333-8333-333333333333', slug: 'secret', title: '私密笔记', visibility: 'private', publishedAt: null })])
+    renderAt('/blog', entries, api)
+    expect(await screen.findByText('私密笔记')).toBeTruthy()
+    expect(screen.getByRole('link', { name: /写文章/ }).getAttribute('href')).toBe('/blog/write')
+    expect(screen.getByRole('link', { name: '编辑「私密笔记」' }).getAttribute('href')).toBe('/blog/secret/edit')
+    fireEvent.click(screen.getByRole('button', { name: /锁定/ }))
+    await waitFor(() => expect(screen.queryByText('私密笔记')).toBeNull())
+    expect(screen.queryByRole('link', { name: /写文章/ })).toBeNull()
+    expect(sessionStorage.getItem('blog-edit-token')).toBeNull()
+  })
+  it('a stale password is dropped and the page falls back to the visitor view', async () => {
+    sessionStorage.setItem('blog-edit-token', 'wrong-password')
+    const { api } = fakeCloudApi([cloudPost()])
+    renderAt('/blog', entries, api)
+    expect(await screen.findByRole('link', { name: /在线文章/ })).toBeTruthy()
+    await waitFor(() => expect(sessionStorage.getItem('blog-edit-token')).toBeNull())
+    expect(screen.queryByRole('link', { name: /写文章/ })).toBeNull()
   })
 })

@@ -21,6 +21,7 @@ import Home from './pages/Home'
 const About = lazy(() => import('./pages/About'))
 const BlogIndex = lazy(() => import('./pages/BlogIndex'))
 const BlogArticle = lazy(() => import('./pages/BlogArticle'))
+const BlogEditor = lazy(() => import('./pages/BlogEditor'))
 const Pulse = lazy(() => import('./pages/Pulse'))
 const Monitor = lazy(() => import('./pages/Monitor'))
 const InvestmentPlan2026 = lazy(() => import('./pages/InvestmentPlan2026'))
@@ -221,7 +222,9 @@ export default function App(): JSX.Element {
           <Route path="/life/my-analysis" element={<PersonalLifeAnalysis />} />
           <Route path="/about" element={<About />} />
           <Route path="/blog" element={<BlogIndex />} />
+          <Route path="/blog/write" element={<BlogEditor />} />
           <Route path="/blog/:slug" element={<BlogArticle />} />
+          <Route path="/blog/:slug/edit" element={<BlogEditor />} />
           <Route path="/pulse" element={<Pulse />} />
           <Route path="/watch" element={<WatchBoard />} />
           <Route path="/monitor" element={<Monitor />} />

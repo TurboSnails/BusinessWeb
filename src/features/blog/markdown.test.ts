@@ -20,4 +20,10 @@ describe('blog Markdown rendering', () => {
     expect(html).toContain('href="/BusinessWeb/blog/next"')
     expect(html).toContain('href="https://example.com"')
   })
+
+  it('treats a numeric alt from the rich editor as a size ratio, using the caption as alt text', () => {
+    expect(renderBlogMarkdown('![1.00](https://img.example.com/a.webp "收入结构")', '/').html).toContain('alt="收入结构" title="收入结构"')
+    expect(renderBlogMarkdown('![1.00](https://img.example.com/a.webp)', '/').html).toContain('alt=""')
+    expect(renderBlogMarkdown('![估值图](https://img.example.com/a.webp)', '/').html).toContain('alt="估值图"')
+  })
 })

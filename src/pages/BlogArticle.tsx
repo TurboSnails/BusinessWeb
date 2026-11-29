@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Share2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Lock, PenLine, Share2 } from 'lucide-react'
 import { Page } from '../components/ui'
 import NotFound from './NotFound'
-import { findBlogPost, loadBlogMarkdown, publishedPosts, type BlogEntry } from '../features/blog/catalog'
+import { cloudEntry, findBlogPost, loadBlogMarkdown, publishedPosts, type BlogEntry } from '../features/blog/catalog'
 import { renderBlogMarkdown, type BlogHeading } from '../features/blog/markdown'
+import { BlogCloudError, blogCloudApi, useBlogOwner, type BlogCloudApi } from '../features/blog/cloud'
+import { useBlogPosts } from '../features/blog/useBlogPosts'
 import '../styles/blog.css'
 
 type Rendered = { html: string; toc: BlogHeading[] }
@@ -19,28 +21,55 @@ const nextStep: Record<string, { path: string; label: string; description: strin
   '生活': { path: '/life', label: '看看自由之路', description: '继续读关于工作与生活的实践。' },
 }
 
-export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown }: { entries?: BlogEntry[]; markdownLoader?: (file: string) => Promise<string> }): JSX.Element {
+export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown, cloudApi = blogCloudApi }: { entries?: BlogEntry[]; markdownLoader?: (file: string) => Promise<string>; cloudApi?: BlogCloudApi }): JSX.Element {
   const { slug = '' } = useParams()
-  const posts = publishedPosts(entries)
-  const post = findBlogPost(slug, posts)
+  const staticPosts = publishedPosts(entries)
+  const staticPost = findBlogPost(slug, staticPosts)
+  const auth = useBlogOwner(cloudApi)
+  const { posts } = useBlogPosts(staticPosts, cloudApi, auth.token, auth.forget)
+  const [cloudPost, setCloudPost] = useState<BlogEntry | null>(null)
+  const [missing, setMissing] = useState(false)
   const [body, setBody] = useState<Rendered | null>(null)
   const [error, setError] = useState(false)
   const [shareStatus, setShareStatus] = useState('')
+  const post = staticPost || cloudPost
+  const baseUrl = import.meta.env.BASE_URL || '/'
 
   useEffect(() => {
-    if (!post) return
     let active = true
     setBody(null)
     setError(false)
-    markdownLoader(post.file).then(markdown => {
-      if (active) setBody(renderBlogMarkdown(markdown, import.meta.env.BASE_URL || '/'))
-    }).catch(() => { if (active) setError(true) })
+    setMissing(false)
+    setCloudPost(null)
+    if (staticPost) {
+      markdownLoader(staticPost.file).then(markdown => {
+        if (active) setBody(renderBlogMarkdown(markdown, baseUrl))
+      }).catch(() => { if (active) setError(true) })
+    } else {
+      // 不在构建清单里的链接：到在线文章里找。私密文章只在带口令时返回，访客得到 404。
+      cloudApi.read(slug, auth.token || undefined).then(value => {
+        if (!active) return
+        setCloudPost(cloudEntry(value))
+        setBody(renderBlogMarkdown(value.content, baseUrl))
+      }).catch(e => {
+        if (!active) return
+        if (e instanceof BlogCloudError && e.status === 401) auth.forget()
+        else if (e instanceof BlogCloudError && (e.status === 404 || e.status === 400)) setMissing(true)
+        else setError(true)
+      })
+    }
     return () => { active = false }
-  }, [post?.file, markdownLoader])
+    // auth.forget 稳定；staticPost 由 slug 决定
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug, staticPost?.file, markdownLoader, cloudApi, auth.token])
 
-  if (!post) return <NotFound />
+  if (!staticPost && missing) return <NotFound />
+  if (!post) return <Page variant="reading" className="blog-reader">
+    <Link to="/blog" className="blog-back"><ArrowLeft size={17} aria-hidden="true" /> 返回博客</Link>
+    {error ? <div role="alert">文章暂时无法加载。<Link to="/blog">返回博客</Link></div> : <p role="status">文章加载中…</p>}
+  </Page>
   const index = posts.findIndex(item => item.slug === slug)
-  const adjacent = [posts[index - 1], posts[index + 1]].filter((item): item is BlogEntry => Boolean(item))
+  const adjacent = index < 0 ? [] : [posts[index - 1], posts[index + 1]].filter((item): item is BlogEntry => Boolean(item))
   const related = posts.filter(item => item.slug !== slug && item.category === post.category && !adjacent.some(other => other.slug === item.slug)).slice(0, 2)
   const cta = nextStep[post.category] || nextStep['投资']
 
@@ -77,7 +106,12 @@ export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown
       <h1>{post.title}</h1>
       <p className="blog-article-head__summary">{post.summary}</p>
       <div className="blog-article-head__meta"><span>发布 <time dateTime={post.publishedAt}>{dateLabel(post.publishedAt)}</time></span>{post.updatedAt && <span>更新 <time dateTime={post.updatedAt}>{dateLabel(post.updatedAt)}</time></span>}</div>
-      <div className="blog-article-actions"><button type="button" onClick={share}><Share2 size={17} aria-hidden="true" /> 分享文章</button><span role="status" aria-live="polite">{shareStatus}</span></div>
+      <div className="blog-article-actions">
+        {post.visibility !== 'private' && <button type="button" onClick={share}><Share2 size={17} aria-hidden="true" /> 分享文章</button>}
+        {post.visibility === 'private' && <span className="blog-private-badge"><Lock size={13} aria-hidden="true" /> 私密 · 只有解锁编辑后可见</span>}
+        {auth.owner && post.source === 'cloud' && <Link to={`/blog/${post.slug}/edit`} className="blog-article-actions__edit"><PenLine size={16} aria-hidden="true" /> 编辑文章</Link>}
+        <span role="status" aria-live="polite">{shareStatus}</span>
+      </div>
     </header>
     {toc.length > 0 && <details className="blog-toc-mobile"><summary>文章目录</summary><ol>{tocLinks}</ol></details>}
     <div className="blog-reader__layout">

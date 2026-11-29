@@ -4,12 +4,15 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import BlogArticle from './BlogArticle'
 import type { BlogEntry } from '../features/blog/catalog'
+import { cloudPost, fakeCloudApi, PASSWORD } from '../features/blog/fakeCloudApi'
+import type { BlogCloudApi } from '../features/blog/cloud'
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); sessionStorage.clear() })
 const entry = (slug: string, category = '投资', status: BlogEntry['status'] = 'published'): BlogEntry => ({ slug, title: `标题${slug}`, summary: `摘要${slug}`, category, tags: [], publishedAt: slug === 'before' ? '2026-10-12' : slug === 'after' ? '2026-10-14' : '2026-10-13', updatedAt: '2026-10-14', file: `src/content/blog/posts/${slug}.md`, status })
 const posts = [entry('before'), entry('current'), entry('after'), entry('draft', '投资', 'draft')]
 const markdown = async () => '## 观察\n\n正文\n\n## 观察\n\n| 名称 | 值 |\n| --- | --- |\n| A | 1 |'
-const renderAt = (slug: string) => render(<MemoryRouter initialEntries={[`/blog/${slug}`]}><Routes><Route path="/blog/:slug" element={<BlogArticle entries={posts} markdownLoader={markdown} />} /></Routes></MemoryRouter>)
+const emptyCloud = fakeCloudApi().api
+const renderAt = (slug: string, cloudApi: BlogCloudApi = emptyCloud) => render(<MemoryRouter initialEntries={[`/blog/${slug}`]}><Routes><Route path="/blog/:slug" element={<BlogArticle entries={posts} markdownLoader={markdown} cloudApi={cloudApi} />} /></Routes></MemoryRouter>)
 
 describe('BlogArticle', () => {
   it('renders metadata, body, matching table of contents and adjacent reading links', async () => {
@@ -30,15 +33,33 @@ describe('BlogArticle', () => {
     vi.stubGlobal('navigator', { clipboard: { writeText } })
     renderAt('current')
     fireEvent.click(screen.getByRole('button', { name: /分享文章/ }))
-    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/链接已复制/))
+    await waitFor(() => expect(screen.getAllByRole('status').some(node => /链接已复制/.test(node.textContent || ''))).toBe(true))
     expect(writeText).toHaveBeenCalledOnce()
   })
-  it('does not display unknown or draft slugs', () => {
+  it('does not display unknown or draft slugs', async () => {
     const view = renderAt('unknown')
-    expect(screen.getByText('这一页不存在')).toBeTruthy()
+    expect(await screen.findByText('这一页不存在')).toBeTruthy()
     view.unmount()
     renderAt('draft')
-    expect(screen.getByText('这一页不存在')).toBeTruthy()
+    expect(await screen.findByText('这一页不存在')).toBeTruthy()
+  })
+  it('renders a public online post', async () => {
+    renderAt('online-post', fakeCloudApi([cloudPost()]).api)
+    expect(await screen.findByRole('heading', { name: '在线文章' })).toBeTruthy()
+    expect(await screen.findByText('在线正文')).toBeTruthy()
+    expect(screen.queryByRole('link', { name: /编辑文章/ })).toBeNull()
+  })
+  it('a private online post is not found for visitors but readable and editable for the owner', async () => {
+    const { api } = fakeCloudApi([cloudPost({ slug: 'secret', title: '私密笔记', visibility: 'private', publishedAt: null })])
+    const view = renderAt('secret', api)
+    expect(await screen.findByText('这一页不存在')).toBeTruthy()
+    view.unmount()
+    sessionStorage.setItem('blog-edit-token', PASSWORD)
+    renderAt('secret', api)
+    expect(await screen.findByRole('heading', { name: '私密笔记' })).toBeTruthy()
+    expect(screen.getByText(/只有解锁编辑后可见/)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /分享文章/ })).toBeNull()
+    expect(screen.getByRole('link', { name: /编辑文章/ }).getAttribute('href')).toBe('/blog/secret/edit')
   })
   it('offers an accessible mobile contents toggle', async () => {
     renderAt('current')

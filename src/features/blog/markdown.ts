@@ -42,9 +42,11 @@ export function renderBlogMarkdown(markdown: string, baseUrl: string): { html: s
       return `<a href="${escapeHtml(safe)}"${title ? ` title="${escapeHtml(title)}"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`
     },
     image({ href, title, text }) {
+      // 富文本编辑器（Milkdown Crepe）把图片高度比例存在 alt 里（如 1.00），图片说明存在 title：此时改用说明做替代文字
+      const alt = /^\d+(\.\d+)?$/.test(text.trim()) ? (title || '') : text
       const safe = safeUrl(href, baseUrl)
-      if (!safe) return escapeHtml(text)
-      return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(text)}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy">`
+      if (!safe) return escapeHtml(alt)
+      return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(alt)}"${title ? ` title="${escapeHtml(title)}"` : ''} loading="lazy">`
     },
   } })
   return { html: parser.parse(markdown) as string, toc }
