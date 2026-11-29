@@ -207,7 +207,7 @@ describe('MacroPosture 综合指标视图', () => {
     const trio = screen.getByRole('navigation', { name: '策略相关页面' })
     // 组药丸已有宏观攻守等三项；TrioNav 只留通过检验 / 研究中
     expect(within(trio).getByRole('link', { name: '已通过 · 通过检验' }).getAttribute('href')).toBe('/invest/verified')
-    expect(within(trio).getByRole('link', { name: '待验证 · 研究中' }).getAttribute('href')).toBe('/invest/strategy-lab')
+    expect(within(trio).getByRole('link', { name: '研究记录 · 研究中' }).getAttribute('href')).toBe('/invest/strategy-lab')
     expect(within(trio).queryByRole('link', { name: '宏观依据 · 宏观攻守' })).toBeNull()
     expect(screen.getByRole('link', { name: '宏观温度' }).getAttribute('href')).toBe('/monitor')
     expect(screen.getByRole('link', { name: '宏观大师' }).getAttribute('href')).toBe('/invest/macro-masters')

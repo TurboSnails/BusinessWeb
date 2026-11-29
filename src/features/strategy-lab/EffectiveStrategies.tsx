@@ -71,8 +71,12 @@ function CnNow(): JSX.Element {
 export default function EffectiveStrategies(): JSX.Element {
   return (
     <article className="ss-section lab-study" id="lab-v01" aria-labelledby="lab-v01-title" data-testid="lab-v01">
-      <p className="lab-status">2026-11-26 修订 · 汇总 31 项检验后的低频方案，不是买卖指令</p>
-      <h2 id="lab-v01-title">低频方案：一条按月、一条按日</h2>
+      <p className="lab-status">历史版本（2026-11-26，当时汇总 31 项检验）· 不是买卖指令</p>
+      <h2 id="lab-v01-title">低频方案（2026-11-26 版）：一条按月、一条按日</h2>
+      <p className="ss-note" role="note" data-testid="lab-v01-archived">
+        这是 11-26 的历史版本，之后又做了近 30 项检验，留在这里方便对照。现行仓位以<Link to="/invest/strategy">综合策略</Link>和<Link to="/invest/strategy/spec">策略说明书</Link>为准（默认不借钱）。
+        其中 A 股「择时 + 只认金叉」的 2005–2010 确认检验（L-056）后来按页面规则归「不通过」：影子运行照常，但不作推荐；全部研究的现状见「全部汇总」页签。
+      </p>
       <p className="ss-p">
         从做过的 31 项预注册检验里，挑出站得住的部分，写成可以照着执行的方案。估值择时、雷达定仓、牛市加码、高位刹车、按日执行、波动率目标、股债金配比、牛市后期预警、期权保护、防守部分放趋势债券都没有通过，见各项研究和策略说明书第十四章。
       </p>

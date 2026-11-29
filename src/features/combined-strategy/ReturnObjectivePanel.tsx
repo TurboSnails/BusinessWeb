@@ -2,8 +2,9 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../components/ui'
 import { formatNum2, formatPct1, visibleText } from './labels'
-import { holdTier } from './ReturnObjectiveNow'
 import {
+  NO_LEVERAGE_DECISION,
+  holdTier,
   RETURN_OBJECTIVE,
   RETURN_OBJECTIVE_TITLE,
   returnObjectiveLimits,
@@ -31,7 +32,10 @@ export default function ReturnObjectivePanel({
     <section className="cs-return" id="cs-return" aria-labelledby="cs-return-title">
       <h2 id="cs-return-title">{RETURN_OBJECTIVE_TITLE}</h2>
       <p className="cs-lead" data-testid="cs-return-lead">
-        目标改为「年化高于一直持有标普、同时最大回撤更浅」后，美股的推荐配置是：宏观攻守 v2.2 每一档的仓位都乘以 1.3，最多 130%，超过 100% 的部分借钱买。档位怎么定完全不变；现行 v2.2 保留作对照。其他市场不加杠杆。
+        <strong>{NO_LEVERAGE_DECISION}</strong>
+      </p>
+      <p className="cs-muted" data-testid="cs-return-what">
+        这一节保留的是另一套配置作对照：宏观攻守 v2.2 每一档的仓位都乘以 1.3，最多 130%，超过 100% 的部分借钱买。按「年化高于一直持有标普、同时最大回撤更浅」的目标，历史上只有它字面满足，但优势很薄、主要来自 2000 年以后，而且要融资；现行仓位仍按 v2.2，不加杠杆。
       </p>
 
       <TableWrap label="两套配置的五档仓位" className="cs-rules__scroll cs-return__map-wrap">
@@ -39,8 +43,8 @@ export default function ReturnObjectivePanel({
           <thead>
             <tr>
               <th scope="col">档位</th>
-              <th scope="col">按收益目标</th>
-              <th scope="col">现行 v2.2</th>
+              <th scope="col">× 1.3 对照</th>
+              <th scope="col">现行 v2.2（采用）</th>
             </tr>
           </thead>
           <tbody>

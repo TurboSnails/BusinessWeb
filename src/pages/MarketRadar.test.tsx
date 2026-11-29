@@ -57,7 +57,7 @@ describe('MarketRadar 页面', () => {
     expect(screen.getByTestId('mr-head-lead').textContent).toBe(MARKET_RADAR_LEAD)
     const trio = screen.getByRole('navigation', { name: '策略相关页面' })
     expect(within(trio).getByRole('link', { name: '已通过 · 通过检验' }).getAttribute('href')).toBe('/invest/verified')
-    expect(within(trio).getByRole('link', { name: '待验证 · 研究中' }).getAttribute('href')).toBe('/invest/strategy-lab')
+    expect(within(trio).getByRole('link', { name: '研究记录 · 研究中' }).getAttribute('href')).toBe('/invest/strategy-lab')
     expect(within(trio).queryByRole('link', { name: '股市依据 · 市场雷达' })).toBeNull()
     expect(document.body.textContent).toContain(MARKET_RADAR_FOOTER)
   })

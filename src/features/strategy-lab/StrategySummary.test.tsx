@@ -28,7 +28,7 @@ describe('研究中 · 全部汇总', () => {
       if (!n) continue
       const group = screen.getByTestId(`sm-group-${v}`)
       expect(group.querySelectorAll('.sm-entry')).toHaveLength(n)
-      expect(group.tagName).toBe(v === 'unreliable' || v === 'withdrawn' ? 'DETAILS' : 'SECTION')
+      expect(group.tagName).toBe(v === 'audit' || v === 'unreliable' || v === 'withdrawn' ? 'DETAILS' : 'SECTION')
     }
     expect(screen.getByTestId('sm-lessons').children.length).toBe(LESSONS.length)
     expect(screen.getByTestId('sm-ideas').children.length).toBe(IDEAS.length)

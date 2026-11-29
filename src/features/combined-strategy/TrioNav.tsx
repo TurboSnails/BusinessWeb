@@ -5,7 +5,7 @@ import '../../styles/trio-nav.css'
 // 组药丸已有综合策略 / 宏观攻守 / 市场雷达；这里只留药丸里没有的两项（M10 / L9）
 const LINKS = [
   { path: '/invest/verified', role: '已通过', name: '通过检验' },
-  { path: '/invest/strategy-lab', role: '待验证', name: '研究中' },
+  { path: '/invest/strategy-lab', role: '研究记录', name: '研究中' },
 ] as const
 
 function isCurrent(pathname: string, path: string): boolean {

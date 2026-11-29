@@ -41,7 +41,7 @@ describe('研究中页签', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('研究中')
     expect(screen.getByTestId('lab-lead').textContent).toBe(STRATEGY_LAB_LEAD)
     const trio = screen.getByRole('navigation', { name: '策略相关页面' })
-    const lab = within(trio).getByRole('link', { name: '待验证 · 研究中' })
+    const lab = within(trio).getByRole('link', { name: '研究记录 · 研究中' })
     expect(lab.getAttribute('href')).toBe('/invest/strategy-lab')
     expect(lab.getAttribute('aria-current')).toBe('page')
     expect(within(trio).getByRole('link', { name: '已通过 · 通过检验' }).getAttribute('aria-current')).toBeNull()
@@ -80,7 +80,7 @@ describe('研究中页签', () => {
     renderPage()
     const tabs = screen.getAllByRole('tab').map(t => t.textContent)
     const count = (tab: string): number => LAB_STUDIES.filter(x => x.tab === tab).length
-    expect(tabs).toEqual(['总览', '全部汇总', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `仓位与分散 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 · ${count('cn')}`, '研究地图', `监控 · ${MONITOR_RECORDS.length}`])
+    expect(tabs).toEqual(['总览', '全部汇总', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `仓位与分散 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 / 港股 · ${count('cn')}`, '研究地图', `监控 · ${MONITOR_RECORDS.length}`])
     expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
     expect(within(screen.getByTestId('lab-cards')).getAllByRole('button')).toHaveLength(LAB_STUDIES.length)
     expect(screen.getByTestId('lab-v01')).toBeTruthy()
@@ -117,7 +117,7 @@ describe('研究中页签', () => {
     const jump = screen.getByRole('navigation', { name: '本页研究' })
     expect(within(jump).getAllByRole('button')).toHaveLength(jumpButtons('vol'))
     expect(screen.queryByTestId('lab-daily-execution')).toBeNull()
-    fireEvent.click(screen.getByRole('tab', { name: /^A 股 ·/ }))
+    fireEvent.click(screen.getByRole('tab', { name: /^A 股 \/ 港股/ }))
     expect(screen.getByTestId('lab-etf-volume')).toBeTruthy()
     expect(within(screen.getByRole('navigation', { name: '本页研究' })).getAllByRole('button')).toHaveLength(jumpButtons('cn'))
     expect(screen.queryByTestId('lab-vol-confirm')).toBeNull()
@@ -219,11 +219,11 @@ describe('研究中页签', () => {
 
   it('2026-11-28 新增三项（L-049 / L-051 / L-052）：放在对应页签与分组', () => {
     renderPage(at('rotate'))
-    const style = screen.getByTestId('lab-group-rotate-style')
-    expect(style.textContent).toContain('风格倾斜')
-    expect(style.querySelector('#lab-spx-qqq-tilt')).not.toBeNull()
-    expect(screen.getByTestId('lab-group-rotate-industry').querySelector('#lab-spx-qqq-tilt')).toBeNull()
-    expect(LAB_GROUPS.rotate.map(g => g.label)).toEqual(['按档位切换行业', '风格倾斜', '多资产轮动', '跨国轮动'])
+    expect(screen.queryByTestId('lab-group-rotate-style')).toBeNull()
+    expect(LAB_GROUPS.rotate.map(g => g.label)).toEqual(['按档位切换行业', '多资产轮动', '跨国轮动'])
+    cleanup()
+    renderPage(at('vol'))
+    expect(screen.getByTestId('lab-group-vol-lever').querySelector('#lab-spx-qqq-tilt')).not.toBeNull()
     cleanup()
     renderPage(at('cn'))
     const cn = screen.getByTestId('lab-group-cn-select')
@@ -256,10 +256,9 @@ describe('研究中页签', () => {
     expect(s?.summary).toContain('已建的前推记录在后台自动继续，不影响仓位')
   })
 
-  it('L-058 港股卖空持仓降仓：放在防下跌 · 其他资产分组，标「不通过」', () => {
-    renderPage(at('trend'))
-    expect(screen.getByTestId('lab-group-trend-other').querySelector('#lab-hk-short-south')).not.toBeNull()
-    expect(screen.getByTestId('lab-group-trend-ma').querySelector('#lab-hk-short-south')).toBeNull()
+  it('L-058 港股卖空持仓降仓：放在「A 股 / 港股 · 择时与仓位」，标「不通过」', () => {
+    renderPage(at('cn'))
+    expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-hk-short-south')).not.toBeNull()
     const s = LAB_STUDIES.find(x => x.id === 'lab-hk-short-south')
     expect(s?.status).toBe('fail')
     expect(s?.statusText).toBe('不通过')

@@ -2,7 +2,6 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { useEquityCapInput } from '../macro-posture/composite/useEquityCapInput'
 import CapCalculator from './CapCalculator'
-import ReturnObjectiveNow from './ReturnObjectiveNow'
 import { formatSharePct, resolveExecutable, tierLabel, visibleText } from './labels'
 import type { CombinedStrategyFile } from './types'
 import type { TacticalWatch } from './watch'
@@ -60,7 +59,10 @@ export default function NowPanel({
             <Link to="/monitor?tab=method">风险预算阶段</Link>
             执行。
           </p>
-          <ReturnObjectiveNow data={data} cap={capInput.cap} />
+          <p className="cs-now__scope" data-testid="cs-now-leverage">
+            不借钱：只有能确定是股市底部时才考虑加到最多 1.3 倍；目前没有通过检验的底部信号，所以不加。
+            {' '}<a href="#cs-return">× 1.3 对照与理由</a>
+          </p>
         </div>
         <CapCalculator position={position} capInput={capInput} />
         {watch ? (

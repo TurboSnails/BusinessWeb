@@ -39,12 +39,12 @@ export default function StrategyView({ state, onRetry }: {
     <div className="cs-body">
       <AnchorNav />
       <NowPanel data={data} watch={watch} />
-      <ReturnObjectivePanel data={data} />
       <PositionPanel data={data} />
       <WhyPanel data={data} />
       <TriggersPanel />
       <RulesPanel data={data} />
       <MatrixPanel data={data} />
+      <ReturnObjectivePanel data={data} />
       <ResearchPanel data={data} />
     </div>
   )

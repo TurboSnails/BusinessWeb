@@ -14,17 +14,18 @@ import {
 import '../../styles/strategy-summary.css'
 
 /** 分组顺序：能用的在前，待定其次，不通过与撤回在后（默认折叠） */
-export const VERDICT_ORDER: Verdict[] = ['adopted', 'works', 'conditional', 'pending', 'unreliable', 'withdrawn']
-const FOLDED: Verdict[] = ['unreliable', 'withdrawn']
+export const VERDICT_ORDER: Verdict[] = ['adopted', 'works', 'conditional', 'pending', 'audit', 'unreliable', 'withdrawn']
+const FOLDED: Verdict[] = ['audit', 'unreliable', 'withdrawn']
 const VERDICT_HINT: Record<Verdict, string> = {
   adopted: '已经写进现行规则，按综合策略与说明书执行。',
   works: '通过了事先写定的门槛，只做影子跟踪或可选配置，没有写进规则。',
   conditional: '有一部分成立，或只在特定情形下有用；不改规则。',
   pending: '还没有结论：等锁箱、等前推记录，或正在做。',
+  audit: '不是新策略，是对现行规则的复核、显著性检验或过拟合审计。',
   unreliable: '没有明确通过事先门槛，一律归「不通过」；理由里写了是哪一关没过。',
   withdrawn: '撤回或预留未用，不占试验次数。',
 }
-const STATUS_ATTR: Record<Verdict, string> = { adopted: 'pass', works: 'pass', conditional: 'partial', pending: 'pending', unreliable: 'fail', withdrawn: 'muted' }
+const STATUS_ATTR: Record<Verdict, string> = { adopted: 'pass', works: 'pass', conditional: 'partial', audit: 'muted', pending: 'pending', unreliable: 'fail', withdrawn: 'muted' }
 
 const ENTRY_BY_ID = new Map(STRATEGY_SUMMARY.map(e => [e.id, e]))
 

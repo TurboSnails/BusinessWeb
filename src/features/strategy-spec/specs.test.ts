@@ -224,8 +224,8 @@ describe('按收益目标的配置（第十七章）与导出数据、研究结�
     )
   })
 
-  it('映射表：v2.2 列 = 规则代码五档；按收益目标列 = 各档 × 1.3、上限 130%，且与研究写死的映射相同', () => {
-    const rows = tableRows(section, '按收益目标的五档仓位')
+  it('映射表：v2.2 列 = 规则代码五档；× 1.3 对照列 = 各档 × 1.3、上限 130%，且与研究写死的映射相同', () => {
+    const rows = tableRows(section, '× 1.3 对照的五档仓位')
     expect(rows.map(row => row[0])).toEqual(TIERS.map(tier => tier.label))
     TIERS.forEach((tier, i) => {
       const m13 = Math.min(tier.equityShare * 1.3, 1.3)

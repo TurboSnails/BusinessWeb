@@ -46,6 +46,7 @@ describe('INVEST_GROUPS', () => {
       '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/market-mood', '/ths-mood', '/jixing',
       '/index-panorama/', '/invest/blogger-views',
       '/lab/etf-flow', '/lab/etf-uptrend', '/lab/etf-watch-pool', '/lab/portfolio-rebalance', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-signal-plans', '/lab/etf-timing',
+      '/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/us-data',
     ].sort())
     expect(new Set(all).size).toBe(all.length)
   })
@@ -58,9 +59,10 @@ describe('INVEST_GROUPS', () => {
     }
   })
 
-  it('分组按投资流程：规则 → 观察盘 → 分析筛选 → 候选池 → 工具与参考 → 相关，已舍弃垫底', () => {
-    expect(INVEST_GROUPS.map(g => g.id)).toEqual(['rules', 'watch', 'research', 'candidates', 'tools', 'lab-observe', 'third-party', 'related', 'archived'])
-    expect(INVEST_GROUPS.slice(0, 5).map(g => g.title)).toEqual(['规则', '观察盘', '分析筛选', '候选池', '工具与参考'])
+  it('分组按投资流程：规则 → 观察盘 → 分析筛选 → 候选池 → 研究与检验 → 工具与参考 → 相关，已舍弃垫底', () => {
+    expect(INVEST_GROUPS.map(g => g.id)).toEqual(['rules', 'watch', 'research', 'candidates', 'verify', 'tools', 'lab-observe', 'third-party', 'related', 'archived'])
+    expect(INVEST_GROUPS.slice(0, 6).map(g => g.title)).toEqual(['规则', '观察盘', '分析筛选', '候选池', '研究与检验', '工具与参考'])
+    expect(paths('verify')).toEqual(['/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/factor-lab', '/invest/fundamental-quant'])
   })
 
   it('规则组：书、我的计划、作者示例计划', () => {
@@ -71,26 +73,26 @@ describe('INVEST_GROUPS', () => {
   })
 
   it('观察盘一页看完：/watch 与综合策略是主入口，Train 策略是独立的 ETF 工具；宏观、全球、A股复盘、板块、涨停都是细节页', () => {
-    expect(paths('watch')).toEqual(['/watch', '/invest/strategy', '/train/', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
+    expect(paths('watch')).toEqual(['/watch', '/invest/strategy', '/train/', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/daily-analysis', '/sector-rotation', '/invest/us-data', '/limit-up-analysis'])
     const watch = INVEST_GROUPS.find(g => g.id === 'watch')!
     expect(watch.links.filter(l => !l.minor).map(l => l.path)).toEqual(['/watch', '/invest/strategy', '/train/'])
   })
 
   it('分析筛选从行业到公司，不放带具体买卖建议的观察池', () => {
-    expect(paths('research')).toEqual(['/industry-landscape', '/future-trends', '/research-notes', '/earnings', '/invest/national-team'])
+    expect(paths('research')).toEqual(['/industry-landscape', '/future-trends', '/research-notes', '/earnings', '/invest/national-team', '/invest/ai-token-economics'])
     expect(INVEST_GROUPS.find(g => g.id === 'research')!.links.find(l => l.path === '/future-trends')!.label).toBe('主题研究')
   })
 
   it('候选池独立一组；工具与参考放三件工具和 ETF 流派地图；AI Skills 在「相关」', () => {
     expect(paths('candidates')).toEqual(['/candidates', '/radar'])
-    expect(paths('tools')).toEqual(['/invest/comprehensive-valuation', '/invest/macro-masters', '/invest/top-masters', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/valuation', '/dcf', '/invest/index-valuation', '/index-panorama/', '/grid-trading', '/money-freedom', '/invest/etf', '/industry-etf', '/notes', '/invest/bond-fund-report', '/invest/blogger-views'])
+    expect(paths('tools')).toEqual(['/invest/comprehensive-valuation', '/invest/macro-masters', '/invest/top-masters', '/valuation', '/dcf', '/invest/index-valuation', '/index-panorama/', '/grid-trading', '/money-freedom', '/invest/etf', '/industry-etf', '/notes', '/invest/bond-fund-report', '/invest/blogger-views'])
     expect(INVEST_GROUPS.find(g => g.id === 'third-party')!.links.map(l => [l.path, l.label])).toEqual([['/market-mood', '开盘啦'], ['/ths-mood', '同花顺'], ['/jixing', '今天几星']])
     const related = INVEST_GROUPS.find(g => g.id === 'related')!
     expect(related.links.map(l => [l.path, l.label])).toEqual([['/ai/ai-skills', 'AI 投研 Skills']])
   })
 
   it('栏目页上的每个入口都有 14 字以内的短说明', () => {
-    for (const g of INVEST_GROUPS.filter(g => ['rules', 'watch', 'research', 'candidates', 'tools'].includes(g.id))) {
+    for (const g of INVEST_GROUPS.filter(g => ['rules', 'watch', 'research', 'candidates', 'verify', 'tools'].includes(g.id))) {
       for (const l of g.links) {
         expect(l.short, l.path).toBeTruthy()
         expect(l.short!.length, `${l.path}: ${l.short}`).toBeLessThanOrEqual(14)

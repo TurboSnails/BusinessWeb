@@ -2,6 +2,7 @@
 // docs/research/return-objective-2026-11-28/results.json 导出，前端只做格式化，不重算。
 import raw from '../../data/return-objective.json'
 import type { TierId } from '../macro-posture/composite/types'
+import type { CombinedStrategyFile } from './types'
 
 export type ReturnObjectiveRow = {
   id: 'M13' | 'v22' | 'buyhold'
@@ -55,7 +56,19 @@ export type ReturnObjectiveData = {
 
 export const RETURN_OBJECTIVE = raw as ReturnObjectiveData
 
-export const RETURN_OBJECTIVE_TITLE = '按收益目标（美股 × 1.3）'
+export const RETURN_OBJECTIVE_TITLE = '按收益目标（美股 × 1.3）：不采用，留作对照'
+
+/** 用户决定（2026-11-29）：默认不借钱；只有能确定是股市底部时才考虑加仓，最多 1.3 倍；判断不了就不加 */
+export const NO_LEVERAGE_DECISION =
+  '你的决定（2026-11-29）：默认不借钱。只有能确定是股市底部时才考虑加仓，最多到 1.3 倍；判断不了就不加。目前没有通过检验的底部信号（深跌后加杠杆 L-049、金银比 + 波动双高 L-060 都不通过），所以现在不加。'
+
+/** 现在应持有的档位：读数与月底官方档不同时先按官方档持有 */
+export function holdTier(current: CombinedStrategyFile['current']): { tier: TierId | null; pending: TierId | null } {
+  const cur = current.macroTier ?? null
+  const off = current.official?.tier ?? null
+  if (off && cur && off !== cur) return { tier: off, pending: cur }
+  return { tier: cur ?? off, pending: null }
+}
 
 /** 当月档位 → 按收益目标的仓位（美股资金的倍数）；档位缺失返回 null */
 export function m13Share(tier: TierId | null | undefined, data: ReturnObjectiveData = RETURN_OBJECTIVE): number | null {

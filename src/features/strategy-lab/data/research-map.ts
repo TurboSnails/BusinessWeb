@@ -36,7 +36,8 @@ export const RESEARCH_MAP: MapRow[] = [
   {
     no: 2, name: '跨资产动量与趋势', hint: '均线、趋势跟踪、多资产轮动',
     us: [
-      { s: 'partial', text: '十个月均线防下跌（L-027 部分成立；L-031 14 国不通过）' },
+      { s: 'partial', text: '十个月均线防下跌（L-027 美国 1872–1934 部分成立）' },
+      { s: 'fail', text: '十个月均线 14 国确认（L-031）' },
       { s: 'partial', text: '多资产趋势 + 动量（L-036 不稳定）' },
       { s: 'fail', text: '多资产降波动（L-021）、跨国动量（L-034）' },
       { s: 'pass', text: '管理期货作 × 1.3 配置的卫星（L-055，通过（历史），不改规则）' },
@@ -77,7 +78,7 @@ export const RESEARCH_MAP: MapRow[] = [
   },
   {
     no: 6, name: '质量与合理价格', hint: '便宜、赚钱、稳健的公司',
-    us: [{ s: 'doing', text: '四个经典因子（净回购、低特质波动、高盈利收益率、低应计；L-044，2027 年一季度确认）' }],
+    us: [{ s: 'doing', text: '美国经典因子：净回购、低特质波动、高盈利收益率与四因子等权组合（L-044，2027 年一季度确认）' }],
     cn: [
       { s: 'doing', text: '四合一组合（L-043，12 月锁箱确认）' },
       { s: 'fail', text: '红利低波替代宽基（L-053）；价值质量增量不足（第 2、6 轮）' },
@@ -86,7 +87,7 @@ export const RESEARCH_MAP: MapRow[] = [
   },
   {
     no: 7, name: '逆向与困境反转', hint: '暴跌后抄底或回避',
-    us: [{ s: 'fail', text: '恐慌 + 价值 + 趋势（事件太少，只描述）' }],
+    us: [{ s: 'note', text: '恐慌 + 价值 + 趋势（事件太少，只描述）' }],
     cn: [{ s: 'fail', text: '价值回归（第 15 轮）、死猫跳回避（L-051）' }],
     hk: [{ s: 'todo', text: '没有做过' }],
   },
@@ -95,7 +96,7 @@ export const RESEARCH_MAP: MapRow[] = [
     us: [
       { s: 'partial', text: '波动率目标（L-019 / 020，只作影子读数）' },
       { s: 'fail', text: '深度回调后加杠杆（L-049）' },
-      { s: 'note', text: '按收益目标 × 1.3 配置（描述性对照，不是检验）' },
+      { s: 'note', text: '× 1.3 配置：描述性对照，不采用（默认不借钱，只有能确定是底部时才考虑）' },
     ],
     cn: [{ s: 'todo', text: '没有做过' }],
     hk: [{ s: 'todo', text: '没有做过' }],

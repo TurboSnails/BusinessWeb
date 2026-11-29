@@ -78,13 +78,12 @@ export const LAB_GROUPS: Record<StudyTab, LabGroup[]> = {
     { id: 'other', label: '其他资产', note: '单独研究其他资产自身的择时，与美股仓位规则无关。' },
   ],
   vol: [
-    { id: 'cap', label: '调仓位降波动' },
+    { id: 'cap', label: '调低上限与波动目标' },
     { id: 'lever', label: '加仓与杠杆', note: '什么时候把美股加到 1 倍以上（最多 1.3 倍）。' },
     { id: 'assets', label: '多资产与防守部分' },
   ],
   rotate: [
     { id: 'industry', label: '按档位切换行业' },
-    { id: 'style', label: '风格倾斜' },
     { id: 'multi', label: '多资产轮动' },
     { id: 'country', label: '跨国轮动' },
   ],
@@ -122,16 +121,16 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-weekly-decision', tab: 'trend', group: 'speed', title: '综合策略每周定档，对比现行按月', date: '2026-11-28', status: 'note', statusText: '只描述', summary: '1959–1972 年按周换档更多、反复更多，收益与回撤和按月只差零点几个百分点；缺周度数据、检验力低，不构成证据，维持按月。', Component: WeeklyDecisionStudy },
   { id: 'lab-late-cycle', tab: 'trend', group: 'speed', title: '牛市后段到回调：月中刹车', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '策略只对宏观先转差的下跌有用；4 种按日刹车都不通过。', Component: LateCycleStudy },
   { id: 'lab-daily-execution', tab: 'trend', group: 'speed', title: '宏观攻守能不能按日执行', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '按日执行更差，维持按月。', Component: DailyExecutionStudy },
-  { id: 'lab-hk-short-south', tab: 'trend', group: 'other', title: '港股卖空持仓急升时降仓（盈富基金）：历史核对', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：证监会淡仓 4 周急升就把盈富降到半仓 8 周，波动比同平均仓位低 5%（0.947，门槛 0.97）但夏普更低；回撤更浅几乎全部来自 2021–2022 年一段，2023-11 以后反而波动更大、回撤更深。预注册等级为「不稳定」，按要求归不通过、不建前推记录；不改仓位规则。', Component: HkShortSouthStudy },
+  { id: 'lab-hk-short-south', tab: 'cn', group: 'timing', title: '港股卖空持仓急升时降仓（盈富基金）：历史核对', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：证监会淡仓 4 周急升就把盈富降到半仓 8 周，波动比同平均仓位低 5%（0.947，门槛 0.97）但夏普更低；回撤更浅几乎全部来自 2021–2022 年一段，2023-11 以后反而波动更大、回撤更深。预注册等级为「不稳定」，按要求归不通过、不建前推记录；不改仓位规则。', Component: HkShortSouthStudy },
   { id: 'lab-crypto-l039', tab: 'trend', group: 'other', title: 'BTC 单币择时研究（L-039）', date: '2026-11-27', status: 'fail', statusText: '旧史不通过', summary: '趋势择时比同波动固定仓位的回撤浅约 9 个百分点，但 2012–2017 年牛市里多数时间满仓，波动只比持有低约 8%，未达到预定的 15%，美股规则保持现行口径。', Component: CryptoL039Study },
   { id: 'lab-defensive-trend', tab: 'vol', group: 'assets', title: '防守部分放趋势过滤的债券（14 国）', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '债券趋势择时有价值（14 国全改善、安慰剂 p 0.006），但利率上行期仍比现金每年少 1.4 个百分点；防守部分继续放现金。', Component: DefensiveTrendStudy },
-  { id: 'lab-vol-confirm', tab: 'vol', group: 'cap', title: '降低波动：确认检验与决定', date: '2026-11-25', status: 'partial', statusText: '部分成立', summary: '波动率目标不纳入规则；最可靠的是美股上限取 80%。', Component: VolConfirmStudy },
+  { id: 'lab-vol-confirm', tab: 'vol', group: 'cap', title: '降低波动（旧目标）：确认检验与决定', date: '2026-11-25', status: 'partial', statusText: '部分成立', summary: '波动率目标不纳入规则；最可靠的是美股上限取 80%。', Component: VolConfirmStudy },
   { id: 'lab-multi-asset', tab: 'vol', group: 'assets', title: '多资产降波动（股、债、金）', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '两个候选都不通过；降波动继续用调低上限。', Component: MultiAssetStudy },
   { id: 'lab-vol-target', tab: 'vol', group: 'cap', title: '波动率目标：市场越乱，仓位越低', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '回撤明显更浅，但按事先门槛差一点不通过。', Component: VolTargetStudy },
   { id: 'lab-tier-switch', tab: 'rotate', group: 'industry', title: '按宏观档位切换行业：偏防守买防守行业，偏进攻买进攻行业', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '防守侧换防守行业方向对，进攻侧换进攻行业在每段历史都拖后腿；合起来几乎没有好处，还不如一直放防守行业。股票部分维持全买宽基。', Component: TierSwitchStudy },
   { id: 'lab-gsr-vix', tab: 'vol', group: 'lever', title: '金银比 + 波动双高时美股加仓，反转初期换白银', date: '2026-11-29', status: 'fail', statusText: '不通过', summary: '双高后加到 1.3 倍年化更高（13.3% 对 M13 11.5%），但 2009 年回撤深 6.9 个百分点；加仓部分换白银（14.4%，回撤同 M13）历史没被证伪，但数据都看过，按规则不能采用。', Component: GsrVixStudy },
-  { id: 'lab-spx-qqq-tilt', tab: 'rotate', group: 'style', title: '股票部分 30% 大盘成长倾斜，与深度回调后有限加杠杆（1.3 倍）', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '成长倾斜的波动、回撤几乎和大盘一样（17.95% 对 17.96%，−83.7% 对 −84.1%），没降波动；回调后加到 1.3 倍回撤更深、风险调整后更差。代用品比纳指 100 温和，不能直接外推。两个都不通过，不改仓位规则。', Component: SpxQqqTiltStudy },
-  { id: 'lab-trend-momentum', tab: 'rotate', group: 'multi', title: '多资产趋势 + 动量轮动（美股、海外股、国债、黄金）', date: '2026-11-26', status: 'partial', statusText: '不稳定', summary: '大熊市里明显少亏、时机显著；但趋势 + 动量晚一个月执行就变差，只看趋势 2010 年后一直落后。不新开页签，方案不变。', Component: TrendMomentumStudy },
+  { id: 'lab-spx-qqq-tilt', tab: 'vol', group: 'lever', title: '股票部分 30% 大盘成长倾斜，与深度回调后有限加杠杆（1.3 倍）', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '成长倾斜的波动、回撤几乎和大盘一样（17.95% 对 17.96%，−83.7% 对 −84.1%），没降波动；回调后加到 1.3 倍回撤更深、风险调整后更差。代用品比纳指 100 温和，不能直接外推。两个都不通过，不改仓位规则。', Component: SpxQqqTiltStudy },
+  { id: 'lab-trend-momentum', tab: 'rotate', group: 'multi', title: '多资产趋势 + 动量轮动（美股、海外股、国债、黄金）', date: '2026-11-26', status: 'fail', statusText: '不通过（不稳定）', summary: '大熊市里明显少亏、时机显著；但趋势 + 动量晚一个月执行就变差，只看趋势 2010 年后一直落后。不新开页签，方案不变。', Component: TrendMomentumStudy },
   { id: 'lab-country-momentum', tab: 'rotate', group: 'country', title: '跨国动量轮动：美国与海外之间切换', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '美国 / 海外二选一和各持一半打平；挑最强 5 个市场 2001 年后反而更差；2014 年后只持有美国最好。方案不轮动。', Component: CountryMomentumStudy },
   { id: 'lab-range-compression', tab: 'cn', group: 'timing', title: '缩量横盘突破：「横有多长，竖有多高」', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '严格口径（40 日窄幅+缩量再突破）在 15 个中证指数上几乎无信号；「横越久涨越多」相关为负。放宽后全期好看但 2019 起踏空。不改规则。', Component: RangeCompressionStudy },
   { id: 'lab-liquidity-defense', tab: 'cn', group: 'timing', title: 'A 股流动性踩踏防守：跌停潮、冲击成本飙升时减仓', date: '2026-11-28', status: 'partial', statusText: '部分成立', summary: '跌停潮出现就减到半仓一个月：夏普 0.485 → 0.549、最大回撤 −72% → −59%，两段都有效，但时机检验不显著；冲击成本写法不稳定。不改仓位规则。', Component: LiquidityDefenseStudy },
@@ -143,7 +142,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-etf-volume', tab: 'cn', group: 'timing', title: 'A 股 ETF 择时加成交量', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '三种成交量条件都没有帮助。', Component: EtfVolumeStudy },
 ]
 
-const TAB_LABEL: Record<LabTab, string> = { overview: '总览', summary: '全部汇总', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '仓位与分散', rotate: '轮动', cn: 'A 股', map: '研究地图', monitor: '监控' }
+const TAB_LABEL: Record<LabTab, string> = { overview: '总览', summary: '全部汇总', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '仓位与分散', rotate: '轮动', cn: 'A 股 / 港股', map: '研究地图', monitor: '监控' }
 const TAB_ORDER: LabTab[] = ['overview', 'summary', 'audit', 'late', 'trend', 'vol', 'rotate', 'cn', 'map', 'monitor']
 const isTab = (v: string | null): v is LabTab => v != null && (TAB_ORDER as string[]).includes(v)
 const studyTab = (id: string): LabTab | null => (id === 'lab-v01' ? 'overview' : LAB_STUDIES.find(s => s.id === id)?.tab ?? null)
@@ -344,7 +343,7 @@ export default function StrategyLab(): JSX.Element {
 
       <footer className="cs-footer" role="note">
         <p>
-          每项研究先写预注册、再计算；通过门槛的移到「通过检验」页，也只进入影子跟踪，写入正式规则要另行检验。
+          每项研究先写预注册、再计算；通过门槛的移到「通过检验」页，多数只进入影子跟踪（证据不够强的不建），写入正式规则要另行检验并由你决定。
           {' '}<Link to="/invest/strategy/spec">策略说明书</Link>{' · '}<Link to="/invest/factor-lab">因子实验室</Link>
         </p>
         <p>历史统计，不构成买卖建议。</p>

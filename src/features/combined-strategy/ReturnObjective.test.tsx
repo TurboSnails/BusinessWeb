@@ -3,10 +3,9 @@ import { cleanup, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import NowPanel from './NowPanel'
-import ReturnObjectiveNow, { holdTier } from './ReturnObjectiveNow'
 import ReturnObjectivePanel from './ReturnObjectivePanel'
-import { combinedStrategyFixture, combinedStrategyNoCellFixture } from './fixture'
-import { RETURN_OBJECTIVE, m13Share, returnObjectiveLimits, shareText } from './returnObjective'
+import { combinedStrategyFixture } from './fixture'
+import { NO_LEVERAGE_DECISION, RETURN_OBJECTIVE, holdTier, m13Share, returnObjectiveLimits, shareText } from './returnObjective'
 import results from '../../../docs/research/return-objective-2026-11-28/results.json'
 
 afterEach(cleanup)
@@ -52,34 +51,22 @@ describe('按收益目标：映射与格式', () => {
   })
 })
 
-describe('ReturnObjectiveNow', () => {
-  it('偏进攻：按收益目标 110.5%，提示融资 10.5%；现行 v2.2 85% 并排', () => {
-    wrap(<ReturnObjectiveNow data={combinedStrategyFixture()} cap={100} />)
-    const m13 = screen.getByTestId('cs-ro-now-m13')
-    expect(m13.textContent).toContain('按收益目标（美股 × 1.3）')
-    expect(m13.textContent).toContain('110.5%')
-    expect(screen.getByTestId('cs-ro-now-leverage').textContent).toContain('超过 100% 的 10.5% 需融资')
-    expect(screen.getByTestId('cs-ro-now-v22').textContent).toContain('85%')
-    expect(screen.getByTestId('cs-ro-now').textContent).toContain('上限 100% × 110.5% ≈ 111%（超过 100% 的部分需融资）')
-  })
-
-  it('中性档不需要融资；上限 80% 时换算约 73%', () => {
-    const data = combinedStrategyFixture()
-    wrap(<ReturnObjectiveNow data={{ ...data, current: { ...data.current, macroTier: 'neutral', official: { month: '2026-10', tier: 'neutral', previousTier: 'neutral' } } }} cap={80} />)
-    expect(screen.getByTestId('cs-ro-now-m13').textContent).toContain('91%')
-    expect(screen.queryByTestId('cs-ro-now-leverage')).toBeNull()
-    expect(screen.getByTestId('cs-ro-now').textContent).toContain('≈ 73%（不需要融资）')
-  })
-
-  it('没有档位时不显示', () => {
-    wrap(<ReturnObjectiveNow data={combinedStrategyNoCellFixture()} cap={80} />)
-    expect(screen.queryByTestId('cs-ro-now')).toBeNull()
-  })
-
-  it('出现在「现在怎么做」里', () => {
+describe('不借钱的决定（2026-11-29）', () => {
+  it('「现在怎么做」只写不借钱与条件，不再并排显示 × 1.3 仓位与融资比例', () => {
     localStorage.removeItem('mp-equity-cap')
     wrap(<NowPanel data={combinedStrategyFixture()} />)
-    expect(screen.getByTestId('cs-ro-now')).toBeTruthy()
+    const note = screen.getByTestId('cs-now-leverage')
+    expect(note.textContent).toContain('不借钱')
+    expect(note.textContent).toContain('最多 1.3 倍')
+    expect(screen.queryByTestId('cs-ro-now')).toBeNull()
+    expect(document.body.textContent).not.toContain('需融资')
+  })
+
+  it('× 1.3 一节标明不采用、只作对照，并写明理由', () => {
+    wrap(<ReturnObjectivePanel data={combinedStrategyFixture()} />)
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toContain('不采用')
+    expect(screen.getByTestId('cs-return-lead').textContent).toBe(NO_LEVERAGE_DECISION)
+    expect(NO_LEVERAGE_DECISION).toContain('L-060')
   })
 })
 
