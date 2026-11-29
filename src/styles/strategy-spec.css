@@ -1,7 +1,4 @@
 /* 综合策略说明书 · ss-*；表格复用 .cs-table */
-.ss-back { margin: 0 0 8px; font-size: 0.9rem; }
-.ss-back a { color: var(--text-secondary); text-decoration: none; }
-.ss-back a:hover { color: var(--text-primary); text-decoration: underline; }
 
 .ss-body { max-width: 52rem; min-width: 0; }
 
@@ -124,4 +121,7 @@
 @media (max-width: 720px) {
   .ss-diff__cols { grid-template-columns: 1fr; }
   .ss-toc ol { columns: 1; }
+  /* 手机上目录每项至少 40px 高，便于点按 */
+  .ss-toc li { margin: 0; }
+  .ss-toc a { display: flex; align-items: center; min-height: 40px; }
 }

@@ -25,7 +25,7 @@ train/
 | 文件 | 改了什么 |
 |---|---|
 | `notes-site/astro.config.mjs` | base / outDir 由构建脚本注入；注册 `theme/palette.mjs` 插件 |
-| `notes-site/src/lib/endpoints.ts` | 固定地址改成两个数据源，可切换，默认「我们的」 |
+| `notes-site/src/lib/endpoints.ts` | 固定地址改成两个数据源，可切换；配了 `PUBLIC_TRAIN_SYNC_ENDPOINT` 默认「我们的」，没配默认「朋友的」 |
 | `notes-site/src/layouts/Base.astro` | 页头、面包屑、同组切换条、页脚换成主站样式；数据源切换 |
 | `notes-site/src/styles/our-theme.css` | 【新增】主站色板、字体，覆盖 Tailwind 颜色变量 |
 | `notes-site/src/pages/index.astro` | 【新增】`/train/` 跳到 Train 策略 |
@@ -51,10 +51,12 @@ train/
 
 页头「数据源」切换：
 
-- **我们的**（默认）：构建时由 `PUBLIC_TRAIN_SYNC_ENDPOINT` 指定，是我们自己部署的那份 Worker。没配置时，页面会提示后端还没部署：云端同步、日 / 周 / 月指标和择时持仓暂时取不到，本机笔记照常能用。
+- **我们的**：构建时由 `PUBLIC_TRAIN_SYNC_ENDPOINT` 指定，是我们自己部署的那份 Worker。配了它，默认就用「我们的」。
 - **朋友的**：`https://grid-trading-sync.danielmoore-b0c.workers.dev`。选这个时，同步的笔记和分组存在他的 Cloudflare D1 里；择时持仓取决于他那边有没有为这个同步密钥配提醒方案。
 
-切换存在浏览器的 `train-data-source-v1` 里，刷新后生效。同步密钥两边通用，但数据各存一份。
+**没配 `PUBLIC_TRAIN_SYNC_ENDPOINT` 时**（目前线上就是这样）：默认且只能用「朋友的」，「我们的」选项显示为「我们的（未部署）」并置灰，页面不出提示条，也不向任何占位地址发请求。以前存过「我们的」的浏览器同样按「朋友的」处理。配上地址重新构建后，默认自动回到「我们的」。
+
+手动切换存在浏览器的 `train-data-source-v1` 里，刷新后生效。同步密钥两边通用，但数据各存一份。
 
 ## 部署我们自己的 Worker
 

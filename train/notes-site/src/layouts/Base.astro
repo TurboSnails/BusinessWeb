@@ -101,7 +101,6 @@ const crumb = title && title !== 'Train 策略' ? title : null;
           </select>
         </label>
       </div>
-      <p id="train-source-notice" class="data-source-notice" role="note" hidden></p>
     </div>
 
     <main class:list={['mx-auto px-4 py-6 sm:px-6 sm:py-8', wide ? 'max-w-7xl' : 'max-w-5xl']}>
@@ -117,15 +116,13 @@ const crumb = title && title !== 'Train 策略' ? title : null;
     <script>
       import { currentDataSource, setDataSource, OUR_ENDPOINT_MISSING, type DataSource } from '../lib/endpoints';
       const select = document.getElementById('train-data-source') as HTMLSelectElement | null;
-      const notice = document.getElementById('train-source-notice');
       const source = currentDataSource();
       if (select) {
+        // 我们的后端没部署时自动用朋友的，「我们的」选项置灰，不再提示也不向占位地址发请求。
+        const ours = select.querySelector<HTMLOptionElement>('option[value="ours"]');
+        if (ours && OUR_ENDPOINT_MISSING) { ours.disabled = true; ours.textContent = '我们的（未部署）'; }
         select.value = source;
         select.addEventListener('change', () => { setDataSource(select.value as DataSource); location.reload(); });
-      }
-      if (notice && source === 'ours' && OUR_ENDPOINT_MISSING) {
-        notice.hidden = false;
-        notice.textContent = '我们自己的后端还没部署：云端同步、日 / 周 / 月指标和择时持仓暂时取不到，本机笔记照常可用。可在上方把数据源切到「朋友的」。';
       }
     </script>
   </body>

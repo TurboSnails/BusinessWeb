@@ -9,15 +9,6 @@
   margin: 0 0 18px;
 }
 
-/* 站点目前只有浅色主题；若将来启用深色主题，下面这组提亮后的档位色在深色卡片上仍可分辨。 */
-:root[data-theme="dark"] .mp-timeline {
-  --mp-tier-defense: #f07a68;
-  --mp-tier-lean-defense: #f2a64a;
-  --mp-tier-neutral: #a9ac93;
-  --mp-tier-lean-offense: #4fc2b2;
-  --mp-tier-offense: #62b0dc;
-}
-
 .mp-timeline__controls {
   display: flex;
   flex-wrap: wrap;

@@ -67,6 +67,22 @@ describe('SectionChrome', () => {
     expect(within(screen.getByRole('navigation', { name: '同组页面' })).getByRole('link', { current: 'page' }).getAttribute('href')).toBe('/daily-analysis')
   })
 
+  it('说明书挂在综合策略之下：面包屑多一级上级页，窄屏也不隐藏', () => {
+    const { container } = renderAt('/invest/strategy/spec')
+    const crumb = screen.getByRole('navigation', { name: '面包屑' })
+    const links = within(crumb).getAllByRole('link')
+    expect(links.map(a => a.textContent)).toEqual(['Live', '投资', '综合策略'])
+    expect(links[2].getAttribute('href')).toBe('/invest/strategy')
+    expect(crumb.textContent).toBe('Live›投资›综合策略›策略说明书')
+    // 上级页不在同组药丸里，面包屑是回去的入口，不能被 --tabs 在窄屏隐藏
+    expect(container.querySelector('.section-chrome--tabs')).toBeNull()
+  })
+
+  it('普通页面没有上级页，面包屑仍是三级', () => {
+    renderAt('/invest/strategy')
+    expect(within(screen.getByRole('navigation', { name: '面包屑' })).getAllByRole('link').map(a => a.textContent)).toEqual(['Live', '投资'])
+  })
+
   it('已舍弃页面顶部显示舍弃说明，正常页面不显示', () => {
     renderAt('/trading-philosophy')
     expect(screen.getByRole('note').textContent).toMatch(/已舍弃.*短线/)

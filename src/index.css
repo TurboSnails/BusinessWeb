@@ -13,6 +13,8 @@
   --down: #3F9A62;
   /* 浅色底上的深色文字 */
   --accent-ink: #3F5A49;
+  /* 正文链接：比 --accent 略深，奶油底上对比度 5.0（--accent 只有 4.36） */
+  --accent-text: #52715C;
   --up-ink: #8E3426;
   --down-ink: #2A6B45;
   --warm-ink: #8A4A28;
@@ -45,7 +47,8 @@
   --border-primary: var(--border-subtle);
   --border-light: var(--border-subtle);
   --bg-secondary: var(--system-gray6);
-  --text-tertiary: #757065;
+  /* 表头底 #F1EBDD 上对比度 4.54（原 #757065 为 4.15） */
+  --text-tertiary: #6E6A5F;
   --shadow-subtle: none;
   --font-family: var(--font-sans);
 
@@ -115,7 +118,7 @@ h6 {
 }
 
 a {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .glass-panel {

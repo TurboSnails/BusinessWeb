@@ -16,39 +16,6 @@
   min-width: 0;
 }
 
-[data-theme='dark'] .mr-page,
-html.dark .mr-page {
-  --mr-tier-defense: #f07a68;
-  --mr-tier-lean-defense: #f2a64a;
-  --mr-tier-neutral: #a9ac93;
-  --mr-tier-lean-offense: #4fc2b2;
-  --mr-tier-offense: #62b0dc;
-}
-[data-theme='dark'] .mr-overview__cell--hot,
-html.dark .mr-overview__cell--hot,
-[data-theme='dark'] .mr-overview__bar-seg--hot,
-html.dark .mr-overview__bar-seg--hot {
-  background: color-mix(in srgb, var(--warm-ink, #f2a64a) 55%, var(--bg-card));
-}
-[data-theme='dark'] .mr-overview__cell--warm,
-html.dark .mr-overview__cell--warm,
-[data-theme='dark'] .mr-overview__bar-seg--warm,
-html.dark .mr-overview__bar-seg--warm {
-  background: color-mix(in srgb, var(--warm-ink, #f2a64a) 20%, var(--bg-card));
-}
-[data-theme='dark'] .mr-overview__cell--cold,
-html.dark .mr-overview__cell--cold,
-[data-theme='dark'] .mr-overview__bar-seg--cold,
-html.dark .mr-overview__bar-seg--cold {
-  background: color-mix(in srgb, var(--down-ink, #4fc2b2) 55%, var(--bg-card));
-}
-[data-theme='dark'] .mr-overview__cell--cool,
-html.dark .mr-overview__cell--cool,
-[data-theme='dark'] .mr-overview__bar-seg--cool,
-html.dark .mr-overview__bar-seg--cool {
-  background: color-mix(in srgb, var(--down-ink, #4fc2b2) 20%, var(--bg-card));
-}
-
 .mr-head { margin-bottom: var(--space-4, 20px); }
 .mr-head h1 {
   margin: 0 0 var(--space-2, 10px);
@@ -1124,7 +1091,7 @@ html.dark .mr-overview__bar-seg--cool {
     margin: 0;
     border: 0;
     padding: 0;
-    min-height: 32px;
+    min-height: 40px;
     color: var(--accent-ink, var(--text-primary));
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -1135,7 +1102,8 @@ html.dark .mr-overview__bar-seg--cool {
     font-size: 0.75rem;
     line-height: 1.35;
   }
-  .mr-dims__driver-btn { min-height: 28px; }
+  /* 手机上的点按区域至少 40px 高 */
+  .mr-dims__driver-btn { min-height: 40px; }
   .mr-dims__summary { font-size: 0.75rem; }
 
   .mr-overview__cells {
@@ -1324,7 +1292,6 @@ html.dark .mr-overview__bar-seg--cool {
 
 /* 放大图叠加序列（金银比上的金、银价格）：主线加粗用主题色，叠加线细一些 */
 .mr-zoom { --mr-gold: #b8860b; --mr-silver: #7f8c99; --mr-spx: #2563eb; --mr-nasdaq: #c2410c; --mr-ov-a: #8b5cf6; --mr-ov-b: #0ea5e9; }
-:root[data-theme="dark"] .mr-zoom { --mr-gold: #e0b341; --mr-silver: #b4bfca; --mr-spx: #60a5fa; --mr-nasdaq: #fb923c; }
 .mr-zoom__ov--gold { --ov: var(--mr-gold); }
 .mr-zoom__ov--silver { --ov: var(--mr-silver); }
 .mr-zoom__ov--spx { --ov: var(--mr-spx); }

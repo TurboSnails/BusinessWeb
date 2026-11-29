@@ -3,7 +3,7 @@
 //
 // 环境变量：
 //   VITE_BASE_PATH                 主站 base（GitHub Pages 为 /BusinessWeb/），Train 跟随为 <base>train
-//   PUBLIC_TRAIN_SYNC_ENDPOINT     我们自己部署的 Worker 地址；不设时页面提示「我们的后端还没部署」
+//   PUBLIC_TRAIN_SYNC_ENDPOINT     我们自己部署的 Worker 地址；不设时数据源默认且只能用朋友的 Worker（见 train/README.md「数据源」）
 //   TRAIN_NOTES_SITE               分析报告所在站点，默认朋友主站
 import { spawnSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
