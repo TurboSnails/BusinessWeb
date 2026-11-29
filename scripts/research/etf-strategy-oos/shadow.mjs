@@ -8,6 +8,7 @@ import fs from 'node:fs'
 import { ratioTiming, timingGold } from './strategies.mjs'
 import { publish } from './publish.mjs'
 import { EM_KLINE_HOSTS, alignBars, commonAsOf, eastmoneyUrl, isComplete, parseEastmoney, shouldOverwrite, snapshotExitCode } from './sources.mjs'
+import { recordParallel } from './lowvol-parallel.mjs'
 import { isTradingDay } from '../../lib/trading-calendar.mjs'
 
 const here = new URL('.', import.meta.url).pathname
@@ -117,6 +118,8 @@ if (!beforeClose && isTradingDay('cn', bjToday) && asOf < bjToday) {
   console.log(`::warning::基准日线只到 ${asOf}，今天（${bjToday}）的快照要等数据源更新后由下一次排程补跑`)
 }
 const items = []
+// 本次取到的日线（code → { bars, src }），只给 L-062 并行记录用；快照内容不受影响
+const kept = new Map()
 let missing = []
 const pick = (r) => ({ holding: r.pos.at(-1) === 1, pending: r.pending ?? null, lastSignal: r.lastSignal ?? null })
 async function collect(list) {
@@ -125,6 +128,7 @@ async function collect(list) {
     if (overBudget()) { failed.push({ code, name, error: 'time budget exceeded' }); continue }
     try {
       const { bars: b, src } = await bars(code, asOf)
+      kept.set(code, { bars: b, src })
       items.push({ code, name, close: b.at(-1).close, date: b.at(-1).date, src, hs: pick(timingGold(b, tHs)), cyb: pick(timingGold(b, tCyb)) })
     } catch (e) { failed.push({ code, name, error: e.message.slice(0, 160) }) }
   }
@@ -160,6 +164,9 @@ else {
   console.log(isComplete(prev) ? `已有完整快照 ${asOf}，不改` : `保留已有快照：已有 ${prev.summary?.n} 只，本次只取到 ${items.length} 只`)
 }
 console.log(JSON.stringify({ asOf, timing: snap.timing, summary: snap.summary }))
+// L-062 并行记录（同一套信号，空仓时改持 512890）：只追加、不回改；2026-12-01 之前只报「未开始」、不写文件。
+// 只记录、不判定；这里出错不影响上面的快照与退出码。存档 data-raw/etf-timing-shadow/lowvol/，汇总由 publish() 写进 etf-timing.json 的 lowvolParallel。
+try { console.log(JSON.stringify({ lowvolParallel: recordParallel({ asOf, universe: universe.items, kept, bull: tHs }) })) } catch (e) { console.log(`::warning::红利低波并行记录失败：${String(e.message).slice(0, 160)}`) }
 console.log(publish())
 process.exitCode = snapshotExitCode(final)
 if (process.exitCode) console.log(`::error::${asOf} 快照不完整：${final.missing.length} 只 ETF 行情没取到（已保存；下一次排程会补跑）`)

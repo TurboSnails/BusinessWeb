@@ -1,10 +1,16 @@
 // 把影子运行存档与长历史检验结果整理成网站读取的 public/data/etf-timing.json（/lab/etf-timing）。
 // 用法：node scripts/research/etf-strategy-oos/publish.mjs（在仓库根目录运行；shadow.mjs / bt-index.mjs 结束时也会调用）
 import fs from 'node:fs'
+import { parallelStatus, readRecords } from './lowvol-parallel.mjs'
 
 const SHADOW_DIR = 'data-raw/etf-timing-shadow'
 const RESEARCH = 'data-raw/etf-timing-research/long-history.json'
 const OUT = 'public/data/etf-timing.json'
+
+// 并行记录读不出来（文件损坏等）不能拖垮整份数据：记成 error，其余字段照常发布
+function lowvolParallel() {
+  try { return parallelStatus(readRecords()) } catch (e) { return { status: 'error', error: String(e.message).slice(0, 160) } }
+}
 
 export function publish() {
   const files = fs.existsSync(SHADOW_DIR) ? fs.readdirSync(SHADOW_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort() : []
@@ -26,6 +32,8 @@ export function publish() {
     latest: latest && { asOf: latest.asOf, generatedAt: latest.generatedAt, complete: latest.complete ?? latest.missing?.length === 0, universeVersion: latest.universeVersion, timing: latest.timing, summary: latest.summary, items: latest.items, missing: latest.missing },
     history,
     research,
+    // L-062 并行记录（空仓时持 512890）的汇总：2026-12-01 之前为「未开始」。新增字段，上面的原有字段不变
+    lowvolParallel: lowvolParallel(),
   }
   fs.mkdirSync('public/data', { recursive: true })
   fs.writeFileSync(OUT, JSON.stringify(out))
