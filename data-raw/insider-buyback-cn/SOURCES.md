@@ -1,6 +1,6 @@
 # 增持 / 回购 / 减持 / 解禁原始数据来源（立项调研 2026-11-28）
 
-用途：`docs/research/insider-buyback-cn-2026-11-28/SCOPE.md` 的可得性调研与事件计数。`raw/` 下的文件只留在本机，不入库（**注意：仓库 `.gitignore` 目前没有忽略 `data-raw/insider-buyback-cn/raw/`，提交时只暂存本文件、`fetch/` 与研究目录，或由 manager 补一行忽略规则**）。下载脚本在 `fetch/`（用 `research-py/.venv` 的 Python 运行，依赖只有仓库已装的 akshare 自带 `cninfo.js` 与 `py_mini_racer`，没有新装包）。
+用途：`docs/research/insider-buyback-cn-2026-11-28/SCOPE.md` 的可得性调研与事件计数。`raw/` 下的文件只留在本机，不入库（`.gitignore` 已有 `data-raw/insider-buyback-cn/raw/` 一行）。下载脚本在 `fetch/`（用 `research-py/.venv` 的 Python 运行，依赖只有仓库已装的 akshare 自带 `cninfo.js` 与 `py_mini_racer`，没有新装包）。
 
 请求约定：UA 只发 `Mozilla/5.0`，不带 cookie，也不带任何个人信息；巨潮数据中心要求的 `Accept-EncKey` 请求头用 akshare 自带的 `cninfo.js` 生成（与 `research-py/factorlab/sources/cn_pit.py` 相同）。限速：东方财富 ≥ 1.2 秒 / 次，巨潮数据中心 ≥ 1.2 秒 / 次，巨潮公告检索 1.5 秒 / 次（约 55 次后开始返回空响应，暂停 5 分钟后改为 5 秒 / 次补齐），交易所 ≥ 2 秒 / 次。
 
@@ -33,7 +33,23 @@
 | 文件 | `raw/em_exec_hold_details.json`，SHA-256 `c1a30c021d19eab49005b4fa9e09899016538c667cb7e506fefe1b3a5bb0b65e` |
 | 已知问题 | **没有公告日**，只有变动日（CHANGE_DATE）；同样**不含退市股**（2019 年 1,557 个代码，退市股 0）。2019 年公开市场买入与巨潮逐条匹配：巨潮 2,469 条、东方财富 2,454 条，两边都有的 2,326 条（94%）。 |
 
-## 3. 董监高持股变动（沪深交易所，含退市股；只下了样本）
+## 3a. 董监高持股变动（沪深交易所全量，L-054 的 E1 主表）
+
+| 项 | 内容 |
+|---|---|
+| 上交所 | `GET https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=100&pageHelp.pageNo=n&pageHelp.beginPage=n&pageHelp.cacheSize=1&pageHelp.endPage=n&sqlId=COMMON_SSE_XXPL_CXJL_SSGSGFBDQK_S&COMPANY_CODE=&NAME=&BEGIN_DATE=起&END_DATE=止&BOARDTYPE=`（`Referer: https://www.sse.com.cn/`） |
+| 深交所 | `GET https://www.szse.cn/api/report/ShowReport/data?SHOWTYPE=JSON&CATALOGID=1801_cxda&TABKEY=tab1&PAGENO=n&txtStart=起&txtEnd=止`（`Referer: https://www.szse.cn/disclosure/supervision/change/index.html`；每页固定 20 行，`PAGESIZE` 等参数无效） |
+| 脚本 | `fetch/dl_exchange_insider.py sse\|szse`：按**变动日**分窗（1990-01-01 至 2004-10-31 一窗，此后按自然月至 2023-10-31，每所 229 窗）；每页一个文件 `raw/exchange_insider/{sse,szse}/YYYY-MM/pNNNN.json`（先写 .tmp 再改名，已有就跳过），窗口元数据 `_meta.json`（网站自报总行数 / 页数、实际取得行数、是否完整）；同一站点 ≥ 2.5 秒 / 次，失败按 10 / 30 / 90 / 270 / 600 秒退避，连续 12 次失败或 403 / 429 / HTML 响应即停并写 `_blocked_*.json`；日志 `_log_{sse,szse}.txt` |
+| 请求头 | 只有 `User-Agent: Mozilla/5.0` 与站点自己的 Referer；无 cookie、无个人信息 |
+| 下载时间 | 2026-11-29 07:10–07:42 UTC（上交所 611 次请求）、07:10–11:02 UTC（深交所 5,518 次请求）；两所并行（不同站点），0 次失败，没有被限流或拦截 |
+| 行数 | 上交所 48,688、深交所 107,888，458 个窗口全部「自报总数 = 实际取得」；锁箱期（2023-11-01 起）的记录没有下载 |
+| 分页稳定性 | 下载后重新请求深市 2015-07 第 10 / 50 / 100 页与沪市 2018-09 第 3 页，与已存文件完全相同；完全相同的重复行 242 行（210 组在同一页内，是源数据重复登记；4 组跨相邻页首尾） |
+| 校验值 | 6,587 个文件的清单 `raw/exchange_insider/SHA256SUMS`，其 SHA-256 `767261aad379ffbe7deb91893cbda6481c78a57a26f0d832ce7ae5b9dda6fd52`（78 MB）；合并、去重、去 B / H 股后的 155,849 行按 `count2.py` 的列排序后 SHA-256 `85f4558f51293e9f1a2c2f429b6328aafa5a4c6dacb50e97b938459a6d254f21` |
+| 退市股覆盖 | 证券表中 2008 年以后退市的沪深股票 281 只，246 只有记录；退市股记录 7,902 行，其中公开市场买入 2,889 行 |
+| 字段 | 上交所：COMPANY_CODE、COMPANY_ABBR、NAME（董监高）、DUTY、CHANGE_DATE、CHANGE_NUM（股，带符号）、CURRENT_AVG_PRICE、CHANGE_REASON、FORM_DATE（填报日期）、HOLDSTOCK_NUM / CURRENT_NUM、STOCK_TYPE（含少量 B / H 股，485 行，剔除）。深交所：zqdm、zqjc（当前简称）、ggxm（董监高）、gdxm（变动人）、gxlb（关系）、zw（职务）、jyrq（变动日）、bdgs（万股，带符号）、bdjj（均价）、bdyy（原因）、cgbdbl（‰）、cgzs（结存万股） |
+| 已知问题 | 深交所没有公告日；上交所没有关系字段，「二级市场买卖」含大宗交易；上交所 FORM_DATE 与巨潮公告日几乎总在 2 个交易日以内（`counts2.json`），早年补录的记录 FORM_DATE 很晚（只会推迟入场）。用法见 `docs/research/insider-buyback-cn-2026-11-28/COUNTS-2.md` 与 PREREG 3.2 |
+
+## 3. 董监高持股变动（沪深交易所，含退市股；调研阶段的样本）
 
 | 来源 | URL / 参数 | 规模 | 样本文件 | 说明 |
 |---|---|---|---|---|

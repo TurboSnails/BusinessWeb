@@ -1,0 +1,954 @@
+{
+ "cutoff": "2023-10-31",
+ "generated_at": "2026-11-29T11:06:17+00:00",
+ "note": "只数次数，没有读取任何价格或收益；prices.parquet 只读 date 列（≤ 2023-10-31）作交易日历",
+ "exchange": {
+  "windows": 458,
+  "windows_incomplete": [],
+  "expected_rows_by_exchange": {
+   "sse": 48688,
+   "szse": 107888
+  },
+  "rows_raw": 156576,
+  "sse_b_h_share_rows_dropped": 485,
+  "exact_duplicates_dropped": 242,
+  "rows": 155849,
+  "rows_by_exchange": {
+   "SZSE": 107848,
+   "SSE": 48001
+  },
+  "date_range": [
+   "2004-11-29",
+   "2023-10-31"
+  ],
+  "distinct_codes": 4133,
+  "sha256_canonical_rows": "85f4558f51293e9f1a2c2f429b6328aafa5a4c6dacb50e97b938459a6d254f21",
+  "reason_counts": {
+   "SSE": {
+    "二级市场买卖": 31622,
+    "股权激励实施": 6597,
+    "分红送转": 6378,
+    "其他": 2767,
+    "股改对价支付": 325,
+    "公司增发新股时老股东配售": 239,
+    "新股申购": 61,
+    "可转债转股": 12
+   },
+   "SZSE": {
+    "竞价交易": 90032,
+    "大宗交易": 13970,
+    "二级市场买卖": 2695,
+    "股权激励": 774,
+    "盘后定价": 204,
+    "其它": 86,
+    "增发配股": 65,
+    "协议转让": 22
+   }
+  },
+  "relation_counts_szse": {
+   "本人": 79601,
+   "兄弟姐妹": 9986,
+   "配偶": 8057,
+   "受控法人": 4181,
+   "父母": 3055,
+   "子女": 2721,
+   "其他": 115,
+   "": 67,
+   "其他关联人": 38,
+   "上市公司的关联人": 18
+  },
+  "sse_stock_type": {
+   "A股": 48001
+  },
+  "delisted_coverage": {
+   "delisted_since_2008_in_securities": 281,
+   "of_which_with_any_exchange_row": 246,
+   "delisted_codes_in_exchange_rows_total": 247,
+   "rows_of_delisted_codes": 7902,
+   "open_market_buy_rows_of_delisted_codes": 2889
+  },
+  "codes_not_in_securities": 34
+ },
+ "announce_date": {
+  "match_counts_all_buys": {
+   "code+date+person+shares": 51346,
+   "unmatched": 4550,
+   "code+date+person": 1091,
+   "code+date+shares": 286,
+   "declare_before_change(作废)": 170,
+   "code+person+date±3": 153
+  },
+  "open_market_buys": 41642,
+  "open_market_buys_matched": 37968,
+  "open_market_buys_matched_by_exchange": {
+   "SSE": 0.9075,
+   "SZSE": 0.9136
+  },
+  "open_market_buys_unmatched_delisted": 2889,
+  "open_market_buys_unmatched_listed": 785,
+  "lag_td_quantiles_2010plus": {
+   "0.5": 2.0,
+   "0.8": 2.0,
+   "0.9": 2.0,
+   "0.95": 5.0,
+   "0.975": 24.0,
+   "0.99": 121.0
+  },
+  "K_FALLBACK_trading_days": 5,
+  "lag_by_year": [
+   {
+    "ex": "SSE",
+    "year": "2005",
+    "n": 1,
+    "median": 243.0,
+    "p90": 243.0,
+    "p95": 243.0,
+    "share_le_3": 0.0,
+    "share_le_5": 0.0,
+    "share_le_10": 0.0
+   },
+   {
+    "ex": "SSE",
+    "year": "2006",
+    "n": 65,
+    "median": 109.0,
+    "p90": 197.0,
+    "p95": 237.5999999999999,
+    "share_le_3": 0.0,
+    "share_le_5": 0.1076923076923077,
+    "share_le_10": 0.13846153846153847
+   },
+   {
+    "ex": "SSE",
+    "year": "2007",
+    "n": 206,
+    "median": 2.0,
+    "p90": 163.0,
+    "p95": 218.25,
+    "share_le_3": 0.5825242718446602,
+    "share_le_5": 0.6067961165048543,
+    "share_le_10": 0.6553398058252428
+   },
+   {
+    "ex": "SSE",
+    "year": "2008",
+    "n": 346,
+    "median": 1.0,
+    "p90": 65.0,
+    "p95": 222.0,
+    "share_le_3": 0.630057803468208,
+    "share_le_5": 0.6878612716763006,
+    "share_le_10": 0.7254335260115607
+   },
+   {
+    "ex": "SSE",
+    "year": "2009",
+    "n": 188,
+    "median": 1.0,
+    "p90": 43.900000000000034,
+    "p95": 154.30000000000013,
+    "share_le_3": 0.7978723404255319,
+    "share_le_5": 0.824468085106383,
+    "share_le_10": 0.8351063829787234
+   },
+   {
+    "ex": "SSE",
+    "year": "2010",
+    "n": 239,
+    "median": 1.0,
+    "p90": 40.60000000000005,
+    "p95": 154.0,
+    "share_le_3": 0.7698744769874477,
+    "share_le_5": 0.8158995815899581,
+    "share_le_10": 0.8493723849372385
+   },
+   {
+    "ex": "SSE",
+    "year": "2011",
+    "n": 229,
+    "median": 1.0,
+    "p90": 132.0,
+    "p95": 177.79999999999998,
+    "share_le_3": 0.6506550218340611,
+    "share_le_5": 0.6506550218340611,
+    "share_le_10": 0.7292576419213974
+   },
+   {
+    "ex": "SSE",
+    "year": "2012",
+    "n": 414,
+    "median": 2.0,
+    "p90": 125.0,
+    "p95": 245.0999999999998,
+    "share_le_3": 0.7028985507246377,
+    "share_le_5": 0.748792270531401,
+    "share_le_10": 0.8140096618357487
+   },
+   {
+    "ex": "SSE",
+    "year": "2013",
+    "n": 373,
+    "median": 2.0,
+    "p90": 76.80000000000001,
+    "p95": 115.0,
+    "share_le_3": 0.7613941018766756,
+    "share_le_5": 0.8176943699731903,
+    "share_le_10": 0.8471849865951743
+   },
+   {
+    "ex": "SSE",
+    "year": "2014",
+    "n": 300,
+    "median": 2.0,
+    "p90": 8.100000000000023,
+    "p95": 68.10000000000002,
+    "share_le_3": 0.78,
+    "share_le_5": 0.8866666666666667,
+    "share_le_10": 0.91
+   },
+   {
+    "ex": "SSE",
+    "year": "2015",
+    "n": 1249,
+    "median": 2.0,
+    "p90": 56.0,
+    "p95": 86.59999999999991,
+    "share_le_3": 0.6941553242594075,
+    "share_le_5": 0.7566052842273819,
+    "share_le_10": 0.8158526821457166
+   },
+   {
+    "ex": "SSE",
+    "year": "2016",
+    "n": 582,
+    "median": 2.0,
+    "p90": 125.0,
+    "p95": 260.74999999999966,
+    "share_le_3": 0.6512027491408935,
+    "share_le_5": 0.6958762886597938,
+    "share_le_10": 0.7371134020618557
+   },
+   {
+    "ex": "SSE",
+    "year": "2017",
+    "n": 567,
+    "median": 2.0,
+    "p90": 79.40000000000003,
+    "p95": 140.0,
+    "share_le_3": 0.5908289241622575,
+    "share_le_5": 0.6384479717813051,
+    "share_le_10": 0.6790123456790124
+   },
+   {
+    "ex": "SSE",
+    "year": "2018",
+    "n": 1485,
+    "median": 1.0,
+    "p90": 5.0,
+    "p95": 17.0,
+    "share_le_3": 0.87003367003367,
+    "share_le_5": 0.9057239057239057,
+    "share_le_10": 0.9259259259259259
+   },
+   {
+    "ex": "SSE",
+    "year": "2019",
+    "n": 688,
+    "median": 1.0,
+    "p90": 5.0,
+    "p95": 7.0,
+    "share_le_3": 0.8459302325581395,
+    "share_le_5": 0.9055232558139535,
+    "share_le_10": 0.9723837209302325
+   },
+   {
+    "ex": "SSE",
+    "year": "2020",
+    "n": 819,
+    "median": 1.0,
+    "p90": 5.0,
+    "p95": 8.0,
+    "share_le_3": 0.8534798534798534,
+    "share_le_5": 0.927960927960928,
+    "share_le_10": 0.9719169719169719
+   },
+   {
+    "ex": "SSE",
+    "year": "2021",
+    "n": 1128,
+    "median": 1.0,
+    "p90": 5.0,
+    "p95": 8.0,
+    "share_le_3": 0.8652482269503546,
+    "share_le_5": 0.9202127659574468,
+    "share_le_10": 0.9556737588652482
+   },
+   {
+    "ex": "SSE",
+    "year": "2022",
+    "n": 1315,
+    "median": 1.0,
+    "p90": 3.0,
+    "p95": 5.0,
+    "share_le_3": 0.905703422053232,
+    "share_le_5": 0.9513307984790874,
+    "share_le_10": 0.9718631178707224
+   },
+   {
+    "ex": "SSE",
+    "year": "2023",
+    "n": 1026,
+    "median": 1.0,
+    "p90": 2.0,
+    "p95": 4.0,
+    "share_le_3": 0.9483430799220273,
+    "share_le_5": 0.9756335282651072,
+    "share_le_10": 0.9883040935672515
+   },
+   {
+    "ex": "SZSE",
+    "year": "2005",
+    "n": 1,
+    "median": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "share_le_3": 1.0,
+    "share_le_5": 1.0,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2006",
+    "n": 2,
+    "median": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "share_le_3": 1.0,
+    "share_le_5": 1.0,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2007",
+    "n": 552,
+    "median": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "share_le_3": 1.0,
+    "share_le_5": 1.0,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2008",
+    "n": 694,
+    "median": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "share_le_3": 1.0,
+    "share_le_5": 1.0,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2009",
+    "n": 542,
+    "median": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "share_le_3": 0.9981549815498155,
+    "share_le_5": 0.9981549815498155,
+    "share_le_10": 0.9981549815498155
+   },
+   {
+    "ex": "SZSE",
+    "year": "2010",
+    "n": 563,
+    "median": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "share_le_3": 0.9893428063943162,
+    "share_le_5": 0.9893428063943162,
+    "share_le_10": 0.9893428063943162
+   },
+   {
+    "ex": "SZSE",
+    "year": "2011",
+    "n": 753,
+    "median": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "share_le_3": 0.953519256308101,
+    "share_le_5": 0.953519256308101,
+    "share_le_10": 0.953519256308101
+   },
+   {
+    "ex": "SZSE",
+    "year": "2012",
+    "n": 1356,
+    "median": 0.0,
+    "p90": 2.0,
+    "p95": 2.0,
+    "share_le_3": 0.9977876106194691,
+    "share_le_5": 0.9985250737463127,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2013",
+    "n": 1037,
+    "median": 2.0,
+    "p90": 2.0,
+    "p95": 2.0,
+    "share_le_3": 0.9893924783027965,
+    "share_le_5": 0.9932497589199615,
+    "share_le_10": 0.9971070395371263
+   },
+   {
+    "ex": "SZSE",
+    "year": "2014",
+    "n": 1046,
+    "median": 2.0,
+    "p90": 2.0,
+    "p95": 2.0,
+    "share_le_3": 0.9961759082217974,
+    "share_le_5": 0.9990439770554493,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2015",
+    "n": 5203,
+    "median": 2.0,
+    "p90": 2.0,
+    "p95": 2.0,
+    "share_le_3": 0.9994234095714011,
+    "share_le_5": 1.0,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2016",
+    "n": 2112,
+    "median": 2.0,
+    "p90": 2.0,
+    "p95": 2.0,
+    "share_le_3": 0.9995265151515151,
+    "share_le_5": 0.9995265151515151,
+    "share_le_10": 0.9995265151515151
+   },
+   {
+    "ex": "SZSE",
+    "year": "2017",
+    "n": 3035,
+    "median": 2.0,
+    "p90": 2.0,
+    "p95": 2.0,
+    "share_le_3": 0.9993410214168039,
+    "share_le_5": 1.0,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2018",
+    "n": 4398,
+    "median": 1.0,
+    "p90": 2.0,
+    "p95": 2.0,
+    "share_le_3": 0.9984083674397454,
+    "share_le_5": 0.9990904956798545,
+    "share_le_10": 0.9990904956798545
+   },
+   {
+    "ex": "SZSE",
+    "year": "2019",
+    "n": 1746,
+    "median": 1.0,
+    "p90": 1.0,
+    "p95": 2.0,
+    "share_le_3": 0.9948453608247423,
+    "share_le_5": 0.9948453608247423,
+    "share_le_10": 0.9948453608247423
+   },
+   {
+    "ex": "SZSE",
+    "year": "2020",
+    "n": 979,
+    "median": 1.0,
+    "p90": 1.0,
+    "p95": 1.0,
+    "share_le_3": 1.0,
+    "share_le_5": 1.0,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2021",
+    "n": 961,
+    "median": 1.0,
+    "p90": 1.0,
+    "p95": 1.0,
+    "share_le_3": 1.0,
+    "share_le_5": 1.0,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2022",
+    "n": 1137,
+    "median": 1.0,
+    "p90": 1.0,
+    "p95": 1.0,
+    "share_le_3": 1.0,
+    "share_le_5": 1.0,
+    "share_le_10": 1.0
+   },
+   {
+    "ex": "SZSE",
+    "year": "2023",
+    "n": 631,
+    "median": 1.0,
+    "p90": 1.0,
+    "p95": 1.0,
+    "share_le_3": 0.9984152139461173,
+    "share_le_5": 1.0,
+    "share_le_10": 1.0
+   }
+  ],
+  "sse_form_date_vs_declare_by_year": [
+   {
+    "year": "2005",
+    "n": 1,
+    "share_form_le_declare": 1.0,
+    "share_form_within_1td_of_declare": 1.0,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 366.0
+   },
+   {
+    "year": "2006",
+    "n": 65,
+    "share_form_le_declare": 1.0,
+    "share_form_within_1td_of_declare": 1.0,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 163.0
+   },
+   {
+    "year": "2007",
+    "n": 206,
+    "share_form_le_declare": 1.0,
+    "share_form_within_1td_of_declare": 1.0,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 3.0
+   },
+   {
+    "year": "2008",
+    "n": 346,
+    "share_form_le_declare": 1.0,
+    "share_form_within_1td_of_declare": 1.0,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 2.0
+   },
+   {
+    "year": "2009",
+    "n": 188,
+    "share_form_le_declare": 1.0,
+    "share_form_within_1td_of_declare": 1.0,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2010",
+    "n": 239,
+    "share_form_le_declare": 0.99581589958159,
+    "share_form_within_1td_of_declare": 1.0,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2011",
+    "n": 229,
+    "share_form_le_declare": 1.0,
+    "share_form_within_1td_of_declare": 0.9956331877729258,
+    "share_declare_le_form_plus_1td": 0.9956331877729258,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 3.0
+   },
+   {
+    "year": "2012",
+    "n": 414,
+    "share_form_le_declare": 0.9975845410628019,
+    "share_form_within_1td_of_declare": 0.8164251207729468,
+    "share_declare_le_form_plus_1td": 0.8188405797101449,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2013",
+    "n": 373,
+    "share_form_le_declare": 1.0,
+    "share_form_within_1td_of_declare": 0.8310991957104558,
+    "share_declare_le_form_plus_1td": 0.8310991957104558,
+    "share_declare_le_form_plus_2td": 0.9919571045576407,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2014",
+    "n": 300,
+    "share_form_le_declare": 1.0,
+    "share_form_within_1td_of_declare": 0.8833333333333333,
+    "share_declare_le_form_plus_1td": 0.8833333333333333,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2015",
+    "n": 1249,
+    "share_form_le_declare": 0.9967974379503602,
+    "share_form_within_1td_of_declare": 0.8206565252201762,
+    "share_declare_le_form_plus_1td": 0.8230584467574059,
+    "share_declare_le_form_plus_2td": 0.9871897518014412,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2016",
+    "n": 582,
+    "share_form_le_declare": 0.9982817869415808,
+    "share_form_within_1td_of_declare": 0.9656357388316151,
+    "share_declare_le_form_plus_1td": 0.9656357388316151,
+    "share_declare_le_form_plus_2td": 0.9982817869415808,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2017",
+    "n": 567,
+    "share_form_le_declare": 0.9982363315696648,
+    "share_form_within_1td_of_declare": 0.9982363315696648,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 3.0
+   },
+   {
+    "year": "2018",
+    "n": 1485,
+    "share_form_le_declare": 0.9892255892255892,
+    "share_form_within_1td_of_declare": 0.9925925925925926,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2019",
+    "n": 688,
+    "share_form_le_declare": 0.9811046511627907,
+    "share_form_within_1td_of_declare": 0.9840116279069767,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2020",
+    "n": 819,
+    "share_form_le_declare": 0.9877899877899878,
+    "share_form_within_1td_of_declare": 0.989010989010989,
+    "share_declare_le_form_plus_1td": 0.9963369963369964,
+    "share_declare_le_form_plus_2td": 0.9987789987789988,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2021",
+    "n": 1128,
+    "share_form_le_declare": 0.975177304964539,
+    "share_form_within_1td_of_declare": 0.9769503546099291,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2022",
+    "n": 1315,
+    "share_form_le_declare": 0.996958174904943,
+    "share_form_within_1td_of_declare": 0.9977186311787072,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 1.0
+   },
+   {
+    "year": "2023",
+    "n": 1026,
+    "share_form_le_declare": 0.9902534113060428,
+    "share_form_within_1td_of_declare": 0.9970760233918129,
+    "share_declare_le_form_plus_1td": 1.0,
+    "share_declare_le_form_plus_2td": 1.0,
+    "median_form_minus_change_days": 1.0
+   }
+  ],
+  "cninfo_open_market_buys": 39649,
+  "cninfo_open_market_buys_not_in_exchange_by_code_date_shares": 2528,
+  "cninfo_only_by_year": {
+   "2006": 6,
+   "2007": 65,
+   "2008": 95,
+   "2009": 60,
+   "2010": 64,
+   "2011": 86,
+   "2012": 164,
+   "2013": 105,
+   "2014": 111,
+   "2015": 352,
+   "2016": 160,
+   "2017": 227,
+   "2018": 162,
+   "2019": 49,
+   "2020": 311,
+   "2021": 122,
+   "2022": 73,
+   "2023": 316
+  },
+  "ann_src_counts_open_market_buys": {
+   "cninfo": 37968,
+   "fallback_change+5td": 2571,
+   "sse_form_date+2td": 1103
+  },
+  "sse_rows_dropped_as_block_by_cninfo": 0
+ },
+ "E1": {
+  "definition": "≥2 名不同董监高（亲属并入本人）30 天内公开市场（竞价 / 二级市场买卖）买入、合计 ≥ 100 万元；事件日 = 凑齐条件那次申报的公告日；180 天内不重复；剔除 CMP 例行；剔除事件日 ST、上市不满 365 天、证券表外",
+  "n_before_filters": 1851,
+  "removed": {
+   "st": 22,
+   "new_listing": 59,
+   "not_in_securities": 8
+  },
+  "n": 1762,
+  "stocks": 1147,
+  "n_excl_2015H2": 1339,
+  "later_delisted_events": 125,
+  "later_delisted_stocks": 82,
+  "by_year": {
+   "2005": 0,
+   "2006": 0,
+   "2007": 9,
+   "2008": 28,
+   "2009": 13,
+   "2010": 21,
+   "2011": 34,
+   "2012": 73,
+   "2013": 61,
+   "2014": 66,
+   "2015": 449,
+   "2016": 144,
+   "2017": 166,
+   "2018": 268,
+   "2019": 85,
+   "2020": 70,
+   "2021": 92,
+   "2022": 102,
+   "2023": 81
+  },
+  "by_year_later_delisted": {
+   "2005": 0,
+   "2006": 0,
+   "2007": 1,
+   "2008": 1,
+   "2009": 0,
+   "2010": 1,
+   "2011": 3,
+   "2012": 8,
+   "2013": 4,
+   "2014": 13,
+   "2015": 38,
+   "2016": 14,
+   "2017": 10,
+   "2018": 18,
+   "2019": 5,
+   "2020": 4,
+   "2021": 2,
+   "2022": 2,
+   "2023": 1
+  },
+  "by_exchange": {
+   "SZSE": 1214,
+   "SSE": 548
+  },
+  "by_split": {
+   "explore": 1263,
+   "validate": 499
+  },
+  "ann_src": {
+   "cninfo": 1607,
+   "fallback_change+5td": 105,
+   "sse_form_date+2td": 50
+  },
+  "sample_event_date_le_2023-03-31": {
+   "n": 1703,
+   "explore": 1218,
+   "validate": 485,
+   "excl_2015H2": 1280,
+   "validate_excl_2015H2": 348
+  },
+  "n_insiders_dist": {
+   "2": 1259,
+   "3": 183,
+   "4": 106,
+   "5": 78,
+   "6": 44,
+   "7": 34,
+   "8": 23,
+   "9": 14,
+   "10": 6,
+   "11": 6,
+   "12": 1,
+   "13": 4,
+   "14": 3,
+   "15": 1
+  },
+  "same_rule_cninfo_only_n": 1613,
+  "cmp_routine_filings_dropped": 18,
+  "buy_filings": 39293,
+  "buy_filings_by_class": {
+   "no_history": 38074,
+   "opportunistic": 1201,
+   "routine": 18
+  },
+  "announce_sensitivity_n": {
+   "K3": 1764,
+   "K10": 1760,
+   "drop_fallback_filings": 1659
+  },
+  "periods": {
+   "2007-04_to_2015-06": 331,
+   "2015H2": 423,
+   "2016-01_to_2018-10-25": 537,
+   "2018-10-26_to_2023-03": 412
+  }
+ },
+ "E2": {
+  "definition": "回购方案进度 = 完成实施、实际回购股数 ≥ 方案公告时总股本 1%、目的不是纯股权激励；事件日 = 完成公告日（NOTICEDATE 在完成日后 10 天内则取之，否则完成日后第 3 个交易日）；同一股票 365 天内只取第一个；剔除事件日 ST、上市不满 365 天、证券表外",
+  "n": 1008,
+  "stocks": 832,
+  "by_year": {
+   "2005": 0,
+   "2006": 0,
+   "2007": 0,
+   "2008": 0,
+   "2009": 0,
+   "2010": 0,
+   "2011": 2,
+   "2012": 1,
+   "2013": 9,
+   "2014": 5,
+   "2015": 4,
+   "2016": 6,
+   "2017": 3,
+   "2018": 46,
+   "2019": 288,
+   "2020": 132,
+   "2021": 155,
+   "2022": 212,
+   "2023": 145
+  },
+  "ann_src": {
+   "finish+3td": 538,
+   "noticedate": 470
+  },
+  "by_split": {
+   "explore": 697,
+   "validate": 311
+  },
+  "later_delisted_events": 22,
+  "merged_within_365d": 64,
+  "sample_event_date_le_2022-09-30": {
+   "n": 801,
+   "explore": 555,
+   "validate": 246,
+   "from_2019": 725,
+   "validate_from_2019": 222
+  },
+  "periods": {
+   "before_2018-10-26": 58,
+   "from_2018-10-26": 743
+  },
+  "purpose_counts_completed_ge1": {
+   "mixed": 737,
+   "value_or_cancel": 491,
+   "incentive": 87,
+   "unstated": 71
+  }
+ },
+ "overlap_E1_E2_within_90d": 18,
+ "active_positions": {
+  "E1_all_2010-2023-09": {
+   "mean": 59.944627357078716,
+   "median": 37.0,
+   "share_days_zero": 0.0017958695001496557,
+   "share_days_lt_20": 0.15863513917988625,
+   "days": 3341
+  },
+  "E1_explore_2010-2023-09": {
+   "mean": 42.87548638132296,
+   "median": 28.0,
+   "share_days_zero": 0.0017958695001496557,
+   "share_days_lt_20": 0.25351691110445973,
+   "days": 3341
+  },
+  "E1_validate_2010-2023-09": {
+   "mean": 17.06914097575576,
+   "median": 10.0,
+   "share_days_zero": 0.025441484585453457,
+   "share_days_lt_20": 0.8195151152349596,
+   "days": 3341
+  },
+  "E1_all_2017-2023-09": {
+   "mean": 61.09689213893967,
+   "median": 47.0,
+   "share_days_zero": 0.003656307129798903,
+   "share_days_lt_20": 0.03290676416819013,
+   "days": 1641
+  },
+  "E1_explore_2017-2023-09": {
+   "mean": 44.42900670322974,
+   "median": 35.0,
+   "share_days_zero": 0.003656307129798903,
+   "share_days_lt_20": 0.10298598415600244,
+   "days": 1641
+  },
+  "E1_validate_2017-2023-09": {
+   "mean": 16.667885435709934,
+   "median": 13.0,
+   "share_days_zero": 0.0042656916514320535,
+   "share_days_lt_20": 0.785496648385131,
+   "days": 1641
+  },
+  "E2_all_2019-2023-09": {
+   "mean": 158.7894280762565,
+   "median": 160.0,
+   "share_days_zero": 0.0,
+   "share_days_lt_20": 0.018197573656845753,
+   "days": 1154
+  },
+  "E2_explore_2019-2023-09": {
+   "mean": 110.52946273830156,
+   "median": 115.0,
+   "share_days_zero": 0.0,
+   "share_days_lt_20": 0.03552859618717504,
+   "days": 1154
+  },
+  "E2_validate_2019-2023-09": {
+   "mean": 48.25996533795494,
+   "median": 44.0,
+   "share_days_zero": 0.0025996533795493936,
+   "share_days_lt_20": 0.0779896013864818,
+   "days": 1154
+  }
+ },
+ "files_sha256": {
+  "events-e1.csv": "04fd8f719cee57921748a764c1b2bcf6346ea1aa5843474fd295bf6a565c1dad",
+  "events-e2.csv": "d93759f5c2975702e658c305ae50d31639f82ab23aff803e5a248731b8b82055"
+ }
+}
