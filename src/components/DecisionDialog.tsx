@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ClipboardList } from 'lucide-react'
 import { Dialog, Field } from './ui'
 import '../styles/candidates.css'
+import { localDay } from '../utils/date'
 import { DECISION_ACTIONS, DECISION_TYPES, MAX_DECISION_TEXT, MAX_DECISIONS, validDecisionRecord } from '../features/candidates/validation'
 import type { AlertCurrency, CandidateAlertRule, DecisionAction, DecisionRecord, DecisionSnapshot, DecisionType } from '../features/candidates/validation'
 import { alertProblem, buildAlertRule, manualAnchor, type AnchorOption, type PriceObservation } from '../features/candidates/priceAlert'
@@ -31,8 +32,8 @@ const OPTIONAL_FIELDS = [
 type OptionalKey = typeof OPTIONAL_FIELDS[number][0]
 type Draft = Pick<DecisionRecord, 'why' | 'wrong' | OptionalKey> & { action: DecisionAction; nextCheck: string; type: DecisionType | ''; cyclical: boolean }
 
-/** 本地日期 YYYY-MM-DD */
-export const localDay = (date = new Date()): string => date.toLocaleDateString('en-CA')
+// localDay 移到 utils/date，这里继续导出，旧的引用方式不变
+export { localDay }
 const addMonths = (months: number): string => { const d = new Date(); d.setMonth(d.getMonth() + months); return localDay(d) }
 const fmt = (n: number): string => n.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
 

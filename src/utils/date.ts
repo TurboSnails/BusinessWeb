@@ -9,3 +9,6 @@ export const getToday = (): string => {
   return new Date().toISOString().split('T')[0]
 }
 
+
+/** 本地日期 YYYY-MM-DD（按浏览器时区；getToday 是 UTC，两者在跨日时段不同） */
+export const localDay = (date = new Date()): string => date.toLocaleDateString('en-CA')

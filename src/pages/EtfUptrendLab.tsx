@@ -111,7 +111,8 @@ export default function EtfUptrendLab(): JSX.Element {
 
   const day = dayKey ? dayCache[dayKey] : null
   const prev = prevKey ? dayCache[prevKey] : null
-  const prevSet = prev ? new Set(prev.rows.map(r => r[0])) : null
+  // 只在前一日数据变化时重建，否则下面的 useMemo 每次渲染都会失效
+  const prevSet = useMemo(() => prev ? new Set(prev.rows.map(r => r[0])) : null, [prev])
   const meta = index?.days.find(d => d.d === dayKey)
 
   const rows = useMemo(() => {
