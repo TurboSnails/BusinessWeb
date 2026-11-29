@@ -21,7 +21,7 @@ it('研究页优先展现披露来源，档案过期仍保留核验记录，主�
     render(<MemoryRouter initialEntries={['/future-trends/company/listed-688256']}><Routes><Route path="/future-trends/company/:id" element={<FutureTrendCompany />} /></Routes></MemoryRouter>)
     const research = (await screen.findByRole('heading', { name: '研究说明与来源' })).closest('section')!
     expect(within(research).getAllByRole('link').map(a => a.getAttribute('href')).slice(0, 2)).toEqual([
-      'https://example.org/disclosure', import.meta.env.BASE_URL + current!.url.slice(1),
+      'https://example.org/disclosure', 'https://github.com/TurboSnails/BusinessWeb/blob/main/public' + current!.url,
     ])
     expect(research.textContent).toContain('1999-01-01 行情档案（站内文件未保留） — 1999 年报价核验')
     expect(screen.getByText(report.winRate)).toBeTruthy()

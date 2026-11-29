@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { researchHref } from '../research/archive.ts'
 import type { Company } from '../../data/companies'
 import { Card, TableWrap } from '../../components/ui'
 import { scrubMissing } from '../../utils/scrubMissing'
@@ -75,8 +76,7 @@ export function CompanyValuationFilterChips({ value, onChange }: { value: Valuat
 }
 function sourceHref(url: string) {
   if (/^https?:\/\//i.test(url)) return url
-  if (url.startsWith('research/') || url.startsWith('data/')) return `${import.meta.env.BASE_URL}${url}`
-  if (url.startsWith('public/')) return `${import.meta.env.BASE_URL}${url.slice(7)}`
+  if (url.startsWith('research/') || url.startsWith('data/') || url.startsWith('public/')) return researchHref(url, import.meta.env.BASE_URL)
   return null
 }
 export function CompanyValuationDetail({ company }: { company: Company }) {

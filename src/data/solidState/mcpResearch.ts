@@ -1,10 +1,12 @@
 import snapshot from './mcpSnapshot.json'
+import { researchHref } from '../../features/research/archive.ts'
 
 export const MCP = snapshot
 export type McpCompany = typeof MCP.companies[number]
 export const mcpCompany = (name: string) => MCP.companies.find(c => c.name === name)
 export const primaryListing = (c: McpCompany | undefined) => c?.listings.find(l => l.available)
-export const rawUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`
+/** 来源文件链接：行情快照等存档指向 GitHub，其余用站点前缀 */
+export const rawUrl = (path: string) => researchHref(path, import.meta.env.BASE_URL)
 export function amount(value: number | null | undefined): string {
   return value == null ? '[MISSING]' : `${(value / 1e8).toLocaleString('zh-CN', { maximumFractionDigits: 3 })} 亿`
 }

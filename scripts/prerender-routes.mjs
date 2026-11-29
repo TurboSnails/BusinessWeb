@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { build } from 'esbuild'
 import { marked } from 'marked'
 import { researchSources } from '../src/features/future-trends/researchSources.ts'
+import { researchHref } from '../src/features/research/archive.ts'
 import { blogPaths, blogBaseUrl, blogHref } from './lib/blog-routes.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -82,14 +83,15 @@ function describe(path) {
     const table = (caption, rows) => `<h2>${esc(caption)}</h2><table>${rows.map(([k,v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`
     return {
       title: `${solid.name}｜固态电池公司研究`, description: solid.role,
-      body: `<p><a href="/future-trends?tab=solid-state">返回固态电池专题</a></p><p>${esc(solid.asOf)} · ${esc(solid.depth)}</p><p>${esc(solid.conclusion)}</p>${solid.sections.map(s => `<h2>${esc(s.title)}</h2>${s.items.map(i => `<p>${esc(i)}</p>`).join('')}`).join('')}${table('半年经营与现金流', solid.incomeRows)}${table('资产负债', solid.balanceRows)}${table('市场指标', solid.marketRows)}<h2>来源与口径</h2><ul>${solid.sources.map(s => `<li><a href="${esc(s.url.startsWith('http') ? s.url : '/' + s.url)}">${esc(s.title)}</a>：${esc(s.status)}</li>`).join('')}</ul><p>${esc(solid.disclaimer)}</p>`,
+      body: `<p><a href="/future-trends?tab=solid-state">返回固态电池专题</a></p><p>${esc(solid.asOf)} · ${esc(solid.depth)}</p><p>${esc(solid.conclusion)}</p>${solid.sections.map(s => `<h2>${esc(s.title)}</h2>${s.items.map(i => `<p>${esc(i)}</p>`).join('')}`).join('')}${table('半年经营与现金流', solid.incomeRows)}${table('资产负债', solid.balanceRows)}${table('市场指标', solid.marketRows)}<h2>来源与口径</h2><ul>${solid.sources.map(s => `<li><a href="${esc(s.url.startsWith('http') ? s.url : researchHref(s.url, BASE_URL))}">${esc(s.title)}</a>：${esc(s.status)}</li>`).join('')}</ul><p>${esc(solid.disclaimer)}</p>`,
     }
   }
   const trend = trendCompanies.get(path)
   if (trend) {
     const d = JSON.parse(readFileSync(resolve(ROOT, 'public/research/future-trends-2026-10-09/companies', `${trend.id}.json`), 'utf8'))
     const list = (title, values) => `<h2>${esc(title)}</h2><ul>${values.map(v => `<li>${esc(v)}</li>`).join('')}</ul>`
-    const { research, latest, history } = researchSources(d.sources, url => existsSync(join(DIST, url)), BASE_URL)
+    // 以仓库 public/ 为准判断快照是否保留：存档已从 dist 删除，链接指向 GitHub
+    const { research, latest, history } = researchSources(d.sources, url => existsSync(join(ROOT, 'public', url)), BASE_URL)
     const sourceList = records => `<ul>${records.map(s => `<li>${s.href ? `<a href="${esc(s.href)}">${esc(s.label)}</a>` : esc(s.label) + (s.date ? '（站内文件未保留）' : '')} — ${esc(s.status)}</li>`).join('')}</ul>`
     const sourceHtml = [
       research.length ? '<h3>研究依据与原始披露</h3>' + sourceList(research) : '',
