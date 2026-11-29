@@ -80,7 +80,7 @@ describe('研究中页签', () => {
     renderPage()
     const tabs = screen.getAllByRole('tab').map(t => t.textContent)
     const count = (tab: string): number => LAB_STUDIES.filter(x => x.tab === tab).length
-    expect(tabs).toEqual(['总览', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `降低波动 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 ETF · ${count('cn')}`, '研究地图', `监控 · ${MONITOR_RECORDS.length}`])
+    expect(tabs).toEqual(['总览', '全部汇总', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `降低波动 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 ETF · ${count('cn')}`, '研究地图', `监控 · ${MONITOR_RECORDS.length}`])
     expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
     expect(within(screen.getByTestId('lab-cards')).getAllByRole('button')).toHaveLength(LAB_STUDIES.length)
     expect(screen.getByTestId('lab-v01')).toBeTruthy()

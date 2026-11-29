@@ -1,0 +1,82 @@
+/* 研究中 · 汇总页签（sm-*） */
+.sm-filters { display: flex; flex-direction: column; gap: 10px; margin: 0 0 20px; }
+.sm-filters__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.sm-select { display: inline-flex; align-items: center; gap: 6px; font-size: 0.84rem; color: var(--text-secondary); }
+.sm-select select,
+.sm-search input {
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--cs-line);
+  border-radius: 8px;
+  background: var(--cs-card-bg);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.88rem;
+}
+.sm-search { flex: 1 1 14rem; display: flex; }
+.sm-search input { width: 100%; }
+.sm-filters__count { font-size: 0.82rem; color: var(--text-secondary); }
+
+.sm-pill {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  background: var(--system-gray6, #f2f2f0);
+}
+.sm-pill[data-s='pass'] { color: var(--accent-ink); background: var(--accent-soft); }
+.sm-pill[data-s='fail'] { color: var(--warm-ink); background: var(--accent-warm-soft); }
+.sm-pill[data-s='partial'] { color: var(--text-primary); background: color-mix(in srgb, var(--cs-tier-lean-defense) 18%, var(--cs-card-bg)); }
+.sm-pill[data-s='pending'] { color: var(--text-primary); background: transparent; box-shadow: inset 0 0 0 1px var(--accent-ink, var(--cs-line)); }
+.sm-pill[data-s='muted'] { color: var(--text-tertiary, var(--text-secondary)); background: transparent; border: 1px dashed var(--cs-line); line-height: 1.5; }
+.sm-tag { font-size: 0.72rem; color: var(--text-secondary); padding: 0 6px; border: 1px solid var(--cs-line); border-radius: 4px; line-height: 1.6; white-space: nowrap; }
+
+.sm-group { margin: 28px 0 0; }
+.sm-group__title { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 1rem; }
+.sm-group__hint { margin: 0 0 10px; font-size: 0.82rem; color: var(--text-secondary); }
+details.sm-group { margin-top: 28px; }
+
+.sm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sm-entry {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--cs-line);
+  border-radius: 10px;
+  background: var(--cs-card-bg);
+  scroll-margin-top: 120px;
+}
+.sm-entry:focus { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
+.sm-entry:target { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
+.sm-entry__head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sm-entry__id { font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.sm-entry__date { margin-left: auto; font-size: 0.74rem; color: var(--text-tertiary, var(--text-secondary)); }
+.sm-entry__title { margin: 6px 0 6px; font-size: 0.96rem; font-weight: 650; line-height: 1.45; }
+.sm-entry__title a { color: inherit; text-decoration: underline; text-decoration-color: var(--cs-line); text-underline-offset: 3px; }
+.sm-entry__title a:hover { text-decoration-color: currentColor; }
+.sm-entry__body { margin: 0; display: grid; gap: 4px; }
+.sm-entry__body > div { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; font-size: 0.85rem; line-height: 1.6; }
+.sm-entry__body dt { color: var(--text-secondary); font-weight: 600; }
+.sm-entry__body dd { margin: 0; }
+.sm-empty { font-size: 0.9rem; color: var(--text-secondary); }
+
+.sm-notes { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; font-size: 0.9rem; line-height: 1.7; }
+.sm-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 6px; vertical-align: baseline; }
+.sm-refs a {
+  font-size: 0.72rem;
+  padding: 0 5px;
+  border: 1px solid var(--cs-line);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  line-height: 1.6;
+}
+.sm-refs a:hover { color: var(--text-primary); border-color: var(--text-secondary); }
+
+@media (max-width: 560px) {
+  .sm-entry__body > div { grid-template-columns: 1fr; gap: 0; }
+  .sm-entry__date { margin-left: 0; }
+}

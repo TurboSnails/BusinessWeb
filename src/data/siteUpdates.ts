@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-strategy-summary-2026-11-29',
+    date: '2026-11-29',
+    title: '研究中新增「全部汇总」页签：研究过的全部策略一处看',
+    description: '把研究登记簿 L-001～L-060、因子实验室 15 轮和写进说明书的规则共 77 项，按已采用、通过检验、有条件可行、待定、不通过、撤回分组：每项写明什么时候可行、理由（关键数字）与下一步，可按结论、市场筛选或搜索；不通过与撤回默认折叠。页尾附跨研究归纳的规律（什么样的思路常常有效、常常失败）和还没检验的新思路，编号可点跳到对应条目。只是索引，结论以各研究页为准。',
+    href: '/invest/strategy-lab?tab=summary',
+  },
+  {
     id: 'factor-lab-plain-2026-11-29',
     date: '2026-11-29',
     title: '因子实验室改成先讲结论：目前没有因子被采用，候选等 12 月确认',
