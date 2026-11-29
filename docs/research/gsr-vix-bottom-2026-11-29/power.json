@@ -1,0 +1,63 @@
+{
+ "J": {
+  "signalMonths": 30,
+  "windows": 11,
+  "overlayMonths": 87,
+  "avgWindowMonths": 7.909090909090909,
+  "avgBaseExposureM13": 0.6529885057471264,
+  "deltaExposure": 0.6470114942528736,
+  "stressScale": 2.2009994429188713,
+  "noScale": {
+   "windowSd": 0.10216026422400809,
+   "mdeWindowExcess": 0.06539982262424412,
+   "mdePerMonth": 0.008268943090421671,
+   "mdeAsMultipleOfUncondMonthlyExcess": 1.4257642865780449,
+   "impliedDeltaCagrPp": 0.8673145463847874,
+   "pDeltaPositiveUnderH0": 0.9317781969570391
+  },
+  "rvScale": {
+   "windowSd": 0.22485468464548652,
+   "mdeWindowExcess": 0.14394497316295432,
+   "mdePerMonth": 0.018199939135545948,
+   "mdeAsMultipleOfUncondMonthlyExcess": 3.1381064004918984,
+   "impliedDeltaCagrPp": 1.908958833428351,
+   "pDeltaPositiveUnderH0": 0.7506657834583129
+  }
+ },
+ "JI": {
+  "signalMonths": 12,
+  "windows": 4,
+  "overlayMonths": 33,
+  "avgWindowMonths": 8.25,
+  "avgBaseExposureM13": 0.6283333333333333,
+  "deltaExposure": 0.6716666666666667,
+  "stressScale": 3.0390657648014403,
+  "noScale": {
+   "windowSd": 0.10433876647333784,
+   "mdeWindowExcess": 0.11076603448809547,
+   "mdePerMonth": 0.013426185998557025,
+   "mdeAsMultipleOfUncondMonthlyExcess": 2.314996764685754,
+   "impliedDeltaCagrPp": 0.5545181602323289,
+   "pDeltaPositiveUnderH0": 0.8204680594942688
+  },
+  "rvScale": {
+   "windowSd": 0.31709237313073335,
+   "mdeWindowExcess": 0.33662526331558656,
+   "mdePerMonth": 0.0408030622200711,
+   "mdeAsMultipleOfUncondMonthlyExcess": 7.035427413182573,
+   "impliedDeltaCagrPp": 1.6852171567227503,
+   "pDeltaPositiveUnderH0": 0.6185927503342076
+  }
+ },
+ "C2": {
+  "silverMinusSpxMonthlySd": 0.08739546924301343,
+  "mdeWindowSilverMinusSpx": 0.1573427604312589,
+  "impliedDeltaCagrPp": 0.9675113840183002,
+  "note": "只用无条件标准差；1973–2026 白银月波动约为标普的 2 倍以上"
+ },
+ "benchmark": {
+  "months": 644,
+  "meanMonthlyExcess": 0.0057996564847811105,
+  "sdMonthlyExcess": 0.03632609578597521
+ }
+}
