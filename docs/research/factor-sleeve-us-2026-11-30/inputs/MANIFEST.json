@@ -1,0 +1,9 @@
+{
+  "legs_us.csv": "b22f82514b32f1038bfe9bf559b4f1f0210327e45669a4c16be5160409f159a3",
+  "legs_us.csv_note": "style-rotation-2026-11-28/inputs/legs_us.csv，L-042 冻结，cutoff 2023-10",
+  "raw/MTUM_yahoo_chart.json": "fe15768c81715e120d5261b10f89c192c087505692a479f753e152aeee26ee70",
+  "raw/QUAL_yahoo_chart.json": "b1d3da66af3d4a88a28b29101873418e5eaf341c42b9c2f1cd93eeb35efafa25",
+  "raw/SPY_yahoo_chart.json": "57568ef9f5a11edead37c32fd89025fcbbfa0df3f8a3bad5c606d2819b36789e",
+  "downloaded": "2026-11-30",
+  "source": "https://query1.finance.yahoo.com/v8/finance/chart/{s}?period1=0&period2=1800000000&interval=1d&events=div"
+}
