@@ -222,16 +222,95 @@ describe('ChartWorkbench', () => {
     expect(bars.mock.calls.filter(c => c[2] != null).length).toBeLessThanOrEqual(3)
   })
 
-  it('设置弹层可开，价位成交量写入 localStorage', async () => {
+  it('设置弹层可开，价位成交量勾选与工具栏同步并写入 localStorage', async () => {
     const bars = vi.fn(async () => makeFakeBars({ count: 40 }))
     renderChart({ bars })
     await waitFor(() => expect(calls.charts.length).toBe(1))
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: '图表设置' })) })
     expect(screen.getByRole('dialog', { name: '图表设置' })).toBeTruthy()
     const vp = screen.getByLabelText('价位成交量') as HTMLInputElement
+    expect(vp.checked).toBe(true) // 桌面（无 matchMedia）默认开
     await act(async () => { fireEvent.click(vp) })
+    expect(vp.checked).toBe(false)
     const saved = JSON.parse(localStorage.getItem(CHART_SETTINGS_KEY)!)
-    expect(saved.volumeProfile).toBe(true)
+    expect(saved.volumeProfile).toBe(false)
+    expect(screen.getByRole('button', { name: '价位成交量', hidden: true }).getAttribute('aria-pressed')).toBe('false')
+  })
+
+  describe('价位成交量开关', () => {
+    const stubMobile = (mobile: boolean) => {
+      vi.stubGlobal('matchMedia', (q: string) => ({
+        matches: mobile && q.includes('max-width'),
+        media: q,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      }))
+    }
+    afterEach(() => { vi.unstubAllGlobals() })
+
+    it('真按钮 + aria-pressed，切换后写入 localStorage；开启时给出 POC / 70% 区间文字摘要', async () => {
+      stubMobile(false)
+      const bars = vi.fn(async () => makeFakeBars({ count: 60 }))
+      renderChart({ bars })
+      await waitFor(() => expect(calls.charts.length).toBe(1))
+      const btn = screen.getByRole('button', { name: '价位成交量' })
+      expect(btn.tagName).toBe('BUTTON')
+      expect(btn.getAttribute('aria-pressed')).toBe('true')
+      await waitFor(() => expect(screen.getByTestId('volume-profile')).toBeTruthy())
+      const summary = screen.getByTestId('vp-summary')
+      expect(summary.textContent).toMatch(/POC 约 [\d.,]+/)
+      expect(summary.textContent).toMatch(/70% 成交集中在 [\d.,]+ – [\d.,]+/)
+      expect(summary.textContent).toContain('估算：按每根 K 线最高到最低均匀分配成交量')
+      // 图表 img 由摘要描述，读屏可听到
+      expect(screen.getByRole('img').getAttribute('aria-describedby')).toBe(summary.id)
+
+      await act(async () => { fireEvent.click(btn) })
+      expect(btn.getAttribute('aria-pressed')).toBe('false')
+      expect(screen.queryByTestId('volume-profile')).toBeNull()
+      expect(screen.queryByTestId('vp-summary')).toBeNull()
+      expect(JSON.parse(localStorage.getItem(CHART_SETTINGS_KEY)!).volumeProfile).toBe(false)
+
+      await act(async () => { fireEvent.click(btn) })
+      expect(btn.getAttribute('aria-pressed')).toBe('true')
+      expect(JSON.parse(localStorage.getItem(CHART_SETTINGS_KEY)!).volumeProfile).toBe(true)
+      await waitFor(() => expect(screen.getByTestId('volume-profile')).toBeTruthy())
+    })
+
+    it('手机窄屏且未保存过偏好时默认关', async () => {
+      stubMobile(true)
+      const bars = vi.fn(async () => makeFakeBars({ count: 40 }))
+      renderChart({ bars })
+      await waitFor(() => expect(calls.charts.length).toBe(1))
+      expect(screen.getByRole('button', { name: '价位成交量' }).getAttribute('aria-pressed')).toBe('false')
+      expect(screen.queryByTestId('volume-profile')).toBeNull()
+    })
+
+    it('保存过的偏好优先于屏幕宽度默认值', async () => {
+      stubMobile(true)
+      localStorage.setItem(CHART_SETTINGS_KEY, JSON.stringify({ volumeProfile: true }))
+      const bars = vi.fn(async () => makeFakeBars({ count: 40 }))
+      renderChart({ bars })
+      await waitFor(() => expect(calls.charts.length).toBe(1))
+      expect(screen.getByRole('button', { name: '价位成交量' }).getAttribute('aria-pressed')).toBe('true')
+    })
+
+    it('localStorage 不可用时仍可切换', async () => {
+      stubMobile(false)
+      const getSpy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('blocked') })
+      const setSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('blocked') })
+      try {
+        const bars = vi.fn(async () => makeFakeBars({ count: 40 }))
+        renderChart({ bars })
+        await waitFor(() => expect(calls.charts.length).toBe(1))
+        const btn = screen.getByRole('button', { name: '价位成交量' })
+        expect(btn.getAttribute('aria-pressed')).toBe('true')
+        await act(async () => { fireEvent.click(btn) })
+        expect(btn.getAttribute('aria-pressed')).toBe('false')
+      } finally {
+        getSpy.mockRestore()
+        setSpy.mockRestore()
+      }
+    })
   })
 
   it('无数据周期给出说明', async () => {

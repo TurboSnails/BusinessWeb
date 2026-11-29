@@ -76,6 +76,8 @@ function asSeriesTime(tSec: number, timezone: string, tf: Timeframe): Time {
 }
 
 export interface VpPixelBin {
+  /** profile.bins 中的下标 */
+  index: number
   yTop: number
   yBot: number
   upVolume: number
@@ -91,6 +93,16 @@ export interface VpPixelLayout {
   vaBotY: number | null
   paneTop: number
   paneHeight: number
+  /** 右侧价格轴宽度：叠加层贴着价格轴左边画 */
+  rightOffset: number
+}
+
+interface VpCache {
+  bars: Bar[]
+  from: number
+  to: number
+  binCount: number
+  profile: VolumeProfileResult
 }
 
 type LoadState =
@@ -159,7 +171,10 @@ export default function ChartWorkbench(props: {
   const loadingMoreRef = useRef(false)
   const loadGen = useRef(0)
   const prependRef = useRef(0) // 待应用到可见范围的左拼接根数
-  const vpTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  /** 价位成交量重算按帧合并：拖动 / 缩放时每帧最多算一次 */
+  const vpFrame = useRef<number | null>(null)
+  /** 可见区间与档数不变时复用分档结果，只重算像素（价格轴拖动、改高度） */
+  const vpCacheRef = useRef<VpCache | null>(null)
   const settingsRef = useRef(settings)
   const paneRatioRef = useRef(paneRatio)
   const loadOlderRef = useRef<() => Promise<void>>(async () => undefined)
@@ -203,6 +218,7 @@ export default function ChartWorkbench(props: {
     setNewsTip(null)
     setVpLayout(null)
     vpProfileRef.current = null
+    vpCacheRef.current = null
     prependRef.current = 0
     Promise.all([loadLib(), api.bars(symbol, tf, undefined, ac.signal)])
       .then(([chartLib, page]) => {
@@ -330,6 +346,11 @@ export default function ChartWorkbench(props: {
     const paneTop = paneRect.top - hostRect.top
     const paneHeight = paneRect.height
     if (!(paneHeight > 0)) return null
+    let rightOffset = 52
+    try {
+      const w = chart.priceScale('right').width()
+      if (Number.isFinite(w) && w > 0) rightOffset = w
+    } catch { /* 测试替身 / 旧版库无此接口 */ }
 
     const yOf = (price: number): number | null => {
       const y = candles.priceToCoordinate(price)
@@ -337,18 +358,19 @@ export default function ChartWorkbench(props: {
     }
 
     const bins: VpPixelBin[] = []
-    for (const b of profile.bins) {
+    profile.bins.forEach((b, index) => {
       const yTop = yOf(b.high)
       const yBot = yOf(b.low)
-      if (yTop == null || yBot == null) continue
+      if (yTop == null || yBot == null) return
       bins.push({
+        index,
         yTop: Math.min(yTop, yBot),
         yBot: Math.max(yTop, yBot),
         upVolume: b.upVolume,
         downVolume: b.downVolume,
         total: b.total,
       })
-    }
+    })
 
     const pocY = profile.poc == null ? null : yOf(profile.poc)
     const vaTopY = profile.valueAreaHigh == null ? null : yOf(profile.valueAreaHigh)
@@ -362,6 +384,7 @@ export default function ChartWorkbench(props: {
       vaBotY: vaTopY == null || vaBotY == null ? null : Math.max(vaTopY, vaBotY),
       paneTop,
       paneHeight,
+      rightOffset,
     }
   }
 
@@ -382,9 +405,15 @@ export default function ChartWorkbench(props: {
     }
     const from = Math.max(0, Math.floor(range.from))
     const to = Math.min(all.length - 1, Math.ceil(range.to))
-    const slice = all.slice(from, to + 1)
-    const paneH = chart.paneSize(0)?.height ?? 280
-    const profile = computeVolumeProfile(slice, binCountForHeight(paneH))
+    const binCount = binCountForHeight(chart.paneSize(0)?.height ?? 0)
+    const cached = vpCacheRef.current
+    let profile: VolumeProfileResult
+    if (cached && cached.bars === all && cached.from === from && cached.to === to && cached.binCount === binCount) {
+      profile = cached.profile
+    } else {
+      profile = computeVolumeProfile(all.slice(from, to + 1), binCount)
+      vpCacheRef.current = { bars: all, from, to, binCount, profile }
+    }
     vpProfileRef.current = profile
     const layout = layoutVpPixels(chart, candles, profile)
     setVpLayout(layout)
@@ -562,10 +591,12 @@ export default function ChartWorkbench(props: {
     }
 
     const scheduleVp = () => {
-      if (vpTimer.current) clearTimeout(vpTimer.current)
-      vpTimer.current = setTimeout(() => {
+      if (!settingsRef.current.volumeProfile) return
+      if (vpFrame.current != null) return
+      vpFrame.current = requestAnimationFrame(() => {
+        vpFrame.current = null
         recalcVp(chart, barsRef.current, settingsRef.current.volumeProfile)
-      }, 80)
+      })
     }
 
     const onRange = (range: LogicalRange | null) => {
@@ -587,7 +618,8 @@ export default function ChartWorkbench(props: {
     recalcVp(chart, bars, settings.volumeProfile)
 
     return () => {
-      if (vpTimer.current) clearTimeout(vpTimer.current)
+      if (vpFrame.current != null) cancelAnimationFrame(vpFrame.current)
+      vpFrame.current = null
       chart.unsubscribeCrosshairMove(onMove)
       chart.unsubscribeClick(onClick)
       chart.timeScale().unsubscribeVisibleLogicalRangeChange(onRange)
@@ -736,6 +768,11 @@ export default function ChartWorkbench(props: {
   const prev = shown > 0 ? bars[shown - 1] : undefined
   const changePct = row && prev && prev.c ? ((row.c - prev.c) / prev.c) * 100 : null
 
+  const vpProfile = settings.volumeProfile ? vpLayout?.profile ?? null : null
+  const vpSummary = vpProfile && vpProfile.poc != null && vpProfile.valueAreaLow != null && vpProfile.valueAreaHigh != null
+    ? `价位成交量（当前可见区间）：成交最多价位 POC 约 ${fmtPrice(vpProfile.poc)}；70% 成交集中在 ${fmtPrice(vpProfile.valueAreaLow)} – ${fmtPrice(vpProfile.valueAreaHigh)}`
+    : null
+
   const footDates = bars.length
     ? `已加载 ${bars.length} 根 · ${formatShortDate(bars[0].t, timezone)} — ${formatShortDate(bars[bars.length - 1].t, timezone)}`
     : ''
@@ -768,6 +805,14 @@ export default function ChartWorkbench(props: {
         <div className="sl-chart__actions">
           <button type="button" onClick={goLatest}>回到最新</button>
           <button type="button" onClick={resetView}>重置视图</button>
+          <button
+            type="button"
+            aria-pressed={settings.volumeProfile}
+            title={VOLUME_PROFILE_NOTE}
+            onClick={() => patchSettings({ volumeProfile: !settings.volumeProfile })}
+          >
+            价位成交量
+          </button>
           <button type="button" aria-pressed={newsOn} onClick={() => setNewsOn(v => !v)}>
             {newsOn ? '新闻打点开' : '新闻打点关'}
           </button>
@@ -824,6 +869,7 @@ export default function ChartWorkbench(props: {
               className="sl-chart__canvas"
               role="img"
               aria-label={`${symbol} ${TF_LABEL[tf]} K 线图`}
+              aria-describedby={vpSummary ? 'sl-vp-summary' : undefined}
             />
             {settings.volumeProfile && vpLayout && vpLayout.bins.length > 0 && (
               <VolumeProfileOverlay layout={vpLayout} rise={rise} fall={fall} />
@@ -893,7 +939,12 @@ export default function ChartWorkbench(props: {
             {settings.commonSignals && (
               <span className="sl-chart__signal-note">常见技术指标，不是买卖信号</span>
             )}
-            {settings.volumeProfile && vpLayout && <span>{VOLUME_PROFILE_NOTE}</span>}
+            {vpSummary && (
+              <span id="sl-vp-summary" className="sl-chart__vp-summary" data-testid="vp-summary">
+                {vpSummary}
+                <span className="sl-chart__vp-est">（{VOLUME_PROFILE_NOTE}，不是逐笔成交）</span>
+              </span>
+            )}
             <span>
               图表：
               <a href="https://www.tradingview.com/" target="_blank" rel="noopener noreferrer" className="rn-link">
@@ -974,8 +1025,19 @@ function VolumeProfileOverlay({ layout, rise, fall }: {
   rise: string
   fall: string
 }): JSX.Element {
+  const { profile } = layout
   const max = Math.max(...layout.bins.map(b => b.total), 1)
   const H = layout.paneHeight
+  const vaLo = profile.valueAreaLowIndex
+  const vaHi = profile.valueAreaHighIndex
+  const accent = token('--accent')
+  const colors = useMemo(() => ({
+    upIn: withAlpha(rise, 0.55),
+    downIn: withAlpha(fall, 0.45),
+    upOut: withAlpha(rise, 0.22),
+    downOut: withAlpha(fall, 0.18),
+    band: withAlpha(accent, 0.08),
+  }), [rise, fall, accent])
 
   return (
     <div
@@ -983,11 +1045,12 @@ function VolumeProfileOverlay({ layout, rise, fall }: {
       aria-hidden="true"
       data-testid="volume-profile"
       data-poc-y={layout.pocY ?? undefined}
-      data-poc-price={layout.profile.poc ?? undefined}
+      data-poc-price={profile.poc ?? undefined}
       ref={el => {
         if (!el) return
         el.style.setProperty('--sl-vp-top', `${layout.paneTop}px`)
         el.style.setProperty('--sl-vp-height', `${layout.paneHeight}px`)
+        el.style.setProperty('--sl-vp-right', `${layout.rightOffset}px`)
       }}
     >
       <svg width="100%" height={H} viewBox={`0 0 100 ${H}`} preserveAspectRatio="none">
@@ -997,18 +1060,29 @@ function VolumeProfileOverlay({ layout, rise, fall }: {
             y={layout.vaTopY}
             width="100"
             height={Math.max(1, layout.vaBotY - layout.vaTopY)}
-            fill={withAlpha(token('--system-yellow'), 0.18)}
+            fill={colors.band}
             data-testid="vp-value-area"
           />
         )}
-        {layout.bins.map((b, i) => {
+        {layout.bins.map(b => {
+          if (!(b.total > 0)) return null
           const w = (b.total / max) * 100
-          const h = Math.max(1, b.yBot - b.yTop)
-          const upW = b.total > 0 ? (b.upVolume / b.total) * w : 0
+          const h = Math.max(1, b.yBot - b.yTop - 0.5)
+          const upW = (b.upVolume / b.total) * w
+          const idx = b.index
+          const inVa = vaLo != null && vaHi != null && idx >= vaLo && idx <= vaHi
+          const isPoc = idx === profile.pocIndex
           return (
-            <g key={i}>
-              <rect x={100 - w} y={b.yTop} width={w} height={h} fill={withAlpha(fall, 0.35)} />
-              <rect x={100 - upW} y={b.yTop} width={upW} height={h} fill={withAlpha(rise, 0.45)} />
+            <g key={b.index} data-vp-bin={isPoc ? 'poc' : inVa ? 'va' : 'out'}>
+              {/* 右对齐：下跌量在左段、上涨量贴右边 */}
+              <rect x={100 - w} y={b.yTop} width={w - upW} height={h} fill={inVa ? colors.downIn : colors.downOut} />
+              <rect x={100 - upW} y={b.yTop} width={upW} height={h} fill={inVa ? colors.upIn : colors.upOut} />
+              {isPoc && (
+                <rect
+                  x={100 - w} y={b.yTop} width={w} height={h}
+                  fill="none" stroke={accent} strokeWidth="1.5" vectorEffect="non-scaling-stroke"
+                />
+              )}
             </g>
           )
         })}
@@ -1016,14 +1090,23 @@ function VolumeProfileOverlay({ layout, rise, fall }: {
           <line
             x1="0" x2="100"
             y1={layout.pocY} y2={layout.pocY}
-            stroke={token('--accent')}
-            strokeWidth="1.5"
+            stroke={accent}
+            strokeWidth="1"
+            strokeDasharray="3 2"
             vectorEffect="non-scaling-stroke"
             data-testid="vp-poc"
           />
         )}
       </svg>
-      <div className="sl-chart__vp-note">70% 价值区</div>
+      {layout.pocY != null && (
+        <span
+          className="sl-chart__vp-tag"
+          ref={el => { el?.style.setProperty('--sl-vp-tag-y', `${layout.pocY}px`) }}
+        >
+          POC
+        </span>
+      )}
+      <div className="sl-chart__vp-note">价位成交量 · 估算</div>
     </div>
   )
 }

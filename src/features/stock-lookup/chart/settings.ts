@@ -5,7 +5,7 @@ export const CHART_SETTINGS_KEY = 'stock-lookup.chart.settings'
 export interface ChartSettings {
   /** 启用的均线周期 */
   ma: MaPeriod[]
-  /** 价位成交量 */
+  /** 价位成交量（未保存过偏好时：桌面开、手机关，见 defaultVolumeProfileOn） */
   volumeProfile: boolean
   /** MACD 副图 */
   macd: boolean
@@ -17,13 +17,33 @@ export interface ChartSettings {
   newsMarkers: boolean
 }
 
+/** 与 chart-workbench.css 的手机断点一致 */
+export const MOBILE_QUERY = '(max-width: 640px)'
+
+/**
+ * 价位成交量默认值：手机窄屏上叠加条会挡住最近的 K 线，默认关；桌面默认开。
+ * 拿不到 matchMedia（测试 / 旧浏览器）时按桌面处理。
+ */
+export function defaultVolumeProfileOn(): boolean {
+  try {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return true
+    return !window.matchMedia(MOBILE_QUERY).matches
+  } catch {
+    return true
+  }
+}
+
 export const DEFAULT_CHART_SETTINGS: ChartSettings = {
   ma: [5, 10, 20, 60],
-  volumeProfile: false,
+  volumeProfile: true,
   macd: true,
   volume: true,
   commonSignals: false,
   newsMarkers: true,
+}
+
+function defaults(): ChartSettings {
+  return { ...DEFAULT_CHART_SETTINGS, ma: [...DEFAULT_CHART_SETTINGS.ma], volumeProfile: defaultVolumeProfileOn() }
 }
 
 function isMaPeriod(n: unknown): n is MaPeriod {
@@ -31,12 +51,12 @@ function isMaPeriod(n: unknown): n is MaPeriod {
 }
 
 export function normalizeSettings(raw: unknown): ChartSettings {
-  if (!raw || typeof raw !== 'object') return { ...DEFAULT_CHART_SETTINGS, ma: [...DEFAULT_CHART_SETTINGS.ma] }
+  if (!raw || typeof raw !== 'object') return defaults()
   const o = raw as Record<string, unknown>
   const ma = Array.isArray(o.ma) ? o.ma.filter(isMaPeriod) : [...DEFAULT_CHART_SETTINGS.ma]
   return {
     ma: ma.length ? [...new Set(ma)].sort((a, b) => a - b) as MaPeriod[] : [...DEFAULT_CHART_SETTINGS.ma],
-    volumeProfile: typeof o.volumeProfile === 'boolean' ? o.volumeProfile : DEFAULT_CHART_SETTINGS.volumeProfile,
+    volumeProfile: typeof o.volumeProfile === 'boolean' ? o.volumeProfile : defaultVolumeProfileOn(),
     macd: typeof o.macd === 'boolean' ? o.macd : DEFAULT_CHART_SETTINGS.macd,
     volume: typeof o.volume === 'boolean' ? o.volume : DEFAULT_CHART_SETTINGS.volume,
     commonSignals: typeof o.commonSignals === 'boolean' ? o.commonSignals : DEFAULT_CHART_SETTINGS.commonSignals,
@@ -47,10 +67,10 @@ export function normalizeSettings(raw: unknown): ChartSettings {
 export function loadChartSettings(): ChartSettings {
   try {
     const raw = localStorage.getItem(CHART_SETTINGS_KEY)
-    if (!raw) return { ...DEFAULT_CHART_SETTINGS, ma: [...DEFAULT_CHART_SETTINGS.ma] }
+    if (!raw) return defaults()
     return normalizeSettings(JSON.parse(raw))
   } catch {
-    return { ...DEFAULT_CHART_SETTINGS, ma: [...DEFAULT_CHART_SETTINGS.ma] }
+    return defaults()
   }
 }
 
