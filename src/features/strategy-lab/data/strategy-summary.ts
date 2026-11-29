@@ -70,6 +70,18 @@ const FL_ROUNDS: StrategyLink = { path: FACTOR, hash: 'fl-rounds-title' }
 const FL_CANDS: StrategyLink = { path: FACTOR, hash: 'fl-cands-title' }
 
 export const STRATEGY_SUMMARY: StrategyEntry[] = [
+  {
+    id: 'L-061',
+    title: '组合诊断：已通过的几块是不是真分散',
+    market: 'multi',
+    family: '其他',
+    verdict: 'audit',
+    verdictText: '描述（不判定）',
+    when: '—',
+    why: '按超额分层看约 6 个独立方向，但组合涨跌仍主要由股票仓位决定；长熊市几乎所有模块都帮上忙，1987、2020 急跌里股票腿也跑输，2022 年股债金齐跌只有管理期货赚钱。独立第二实现逐项一致。',
+    link: { path: LAB, search: '?tab=map' },
+    date: '2026-11-29',
+  },
   // ------------------------------------------------------------ 已写进现行规则
   {
     id: 'L-007',

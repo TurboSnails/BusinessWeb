@@ -73,3 +73,15 @@
   .rm-cell__market { display: block; }
   .rm-colhead { display: none; }
 }
+
+/* 组合诊断（L-061） */
+.pd-corr td[data-strength='strong'] { font-weight: 700; color: var(--text-primary); background: color-mix(in srgb, var(--cs-tier-lean-defense) 14%, transparent); }
+.pd-corr td[data-strength='mid'] { color: var(--text-primary); }
+.pd-corr td[data-strength='weak'],
+.pd-corr td[data-strength='self'] { color: var(--text-tertiary, var(--text-secondary)); }
+.pd-crisis td[data-tone='neg'] { color: var(--warm-ink); }
+.pd-crisis td[data-tone='pos'] { color: var(--accent-ink); }
+.pd-crisis tr.pd-sep > * { border-top: 2px solid var(--cs-line); }
+.pd-crisis thead th, .pd-corr thead th { white-space: nowrap; }
+.pd-crisis tbody th[scope='row'] { min-width: 11em; line-height: 1.45; }
+.pd-corr tbody th[scope='row'] { white-space: nowrap; }

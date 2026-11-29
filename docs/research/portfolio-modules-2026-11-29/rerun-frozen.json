@@ -1,0 +1,141 @@
+{
+ "note": "核对 A：冻结脚本在临时目录重跑后逐字段比对（容差 1e-9）",
+ "tolerance": 1e-09,
+ "jobs": [
+  {
+   "study": "L-055",
+   "modules": [
+    "V22",
+    "MF"
+   ],
+   "runs": [
+    {
+     "cmd": "python -I run.py BusinessWeb",
+     "returncode": 0,
+     "stderrTail": []
+    }
+   ],
+   "files": [
+    {
+     "file": "docs/research/managed-futures-2026-11-28/results.json",
+     "fields": 808,
+     "maxDiff": 0.0,
+     "mismatch": [],
+     "mismatchCount": 0,
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "study": "L-037",
+   "modules": [
+    "SEC"
+   ],
+   "runs": [
+    {
+     "cmd": "python run.py",
+     "returncode": 0,
+     "stderrTail": []
+    }
+   ],
+   "files": [
+    {
+     "file": "docs/research/sector-rotation-2026-11-26/results.json",
+     "fields": 7223,
+     "maxDiff": 0.0,
+     "mismatch": [],
+     "mismatchCount": 0,
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "study": "L-026",
+   "modules": [
+    "TILT"
+   ],
+   "runs": [
+    {
+     "cmd": "node run.mjs",
+     "returncode": 0,
+     "stderrTail": []
+    }
+   ],
+   "files": [
+    {
+     "file": "docs/research/defensive-tilt-2026-11-26/results.json",
+     "fields": 869,
+     "maxDiff": 0.0,
+     "mismatch": [],
+     "mismatchCount": 0,
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "study": "L-042",
+   "modules": [
+    "STY"
+   ],
+   "runs": [
+    {
+     "cmd": "python run.py",
+     "returncode": 0,
+     "stderrTail": []
+    },
+    {
+     "cmd": "python run_confirm.py",
+     "returncode": 0,
+     "stderrTail": []
+    }
+   ],
+   "files": [
+    {
+     "file": "docs/research/style-rotation-2026-11-28/results.json",
+     "fields": 218,
+     "maxDiff": 0.0,
+     "mismatch": [],
+     "mismatchCount": 0,
+     "pass": true
+    },
+    {
+     "file": "docs/research/style-rotation-2026-11-28/confirm/results.json",
+     "fields": 148,
+     "maxDiff": 0.0,
+     "mismatch": [],
+     "mismatchCount": 0,
+     "pass": true
+    }
+   ],
+   "pass": true
+  },
+  {
+   "study": "L-036",
+   "modules": [
+    "BOND",
+    "GOLD"
+   ],
+   "runs": [
+    {
+     "cmd": "python run.py",
+     "returncode": 0,
+     "stderrTail": []
+    }
+   ],
+   "files": [
+    {
+     "file": "docs/research/trend-momentum-2026-11-26/results.json",
+     "fields": 3260,
+     "maxDiff": 0.0,
+     "mismatch": [],
+     "mismatchCount": 0,
+     "pass": true
+    }
+   ],
+   "pass": true
+  }
+ ]
+}

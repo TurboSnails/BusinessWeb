@@ -10,6 +10,7 @@ import {
   type MapCell,
   type MapStatus,
 } from './data/research-map'
+import PortfolioDiagnosis from './PortfolioDiagnosis'
 import '../../styles/research-map.css'
 
 const MARKETS: Array<{ key: 'us' | 'cn' | 'hk'; label: string }> = [
@@ -115,6 +116,8 @@ export default function ResearchMap(): JSX.Element {
         </ol>
         <p className="rm-note">做不了（缺付费数据）：{CANNOT_DO.join('；')}。</p>
       </section>
+
+      <PortfolioDiagnosis />
     </div>
   )
 }
