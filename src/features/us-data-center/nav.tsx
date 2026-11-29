@@ -4,15 +4,20 @@ import {
   CalendarDays,
   CandlestickChart,
   ChartNoAxesColumnIncreasing,
+  Flame,
   Layers3,
   ListChecks,
   Rocket,
+  Zap,
 } from 'lucide-react'
 import IpoPanel from './IpoPanel'
 import MoversPanel from './MoversPanel'
 import PutCallPanel from './PutCallPanel'
 import SectorPanel from './SectorPanel'
 import LinkPanel from './LinkPanel'
+
+const VolumeSurgePanel = lazy(() => import('./VolumeSurgePanel'))
+const OptionsActivityPanel = lazy(() => import('./OptionsActivityPanel'))
 
 const StockLookup = lazy(() => import('../stock-lookup/StockLookup'))
 
@@ -54,6 +59,7 @@ export const USDC_GROUPS: UsdcGroup[] = [
     label: '行情',
     items: [
       { id: 'movers', label: '涨跌幅与异动', hint: '当日涨幅榜、跌幅榜、成交额榜与成交量激增榜。', icon: icon(Activity), render: () => <MoversPanel /> },
+      { id: 'volume-surge', label: '成交量激增与急速涨跌', hint: '收盘后扫描约 770 只美股：成交量达到 20 日均量 3 倍以上、单日涨跌 8% 以上、5 日涨跌 20% 以上。', icon: icon(Zap), render: () => <VolumeSurgePanel /> },
       { id: 'sectors', label: '板块追踪', hint: '行业与主题 ETF 的区间涨跌，看资金往哪边轮动。', icon: icon(Layers3), render: () => <SectorPanel /> },
       { id: 'ipo', label: '新股上市', hint: '近期与即将上市的美股新股日历。', icon: icon(Rocket), render: () => <IpoPanel /> },
     ],
@@ -62,6 +68,7 @@ export const USDC_GROUPS: UsdcGroup[] = [
     id: 'flow',
     label: '资金与期权',
     items: [
+      { id: 'options-flow', label: '期权成交异常', hint: '收盘后看标普 100 与纳指 100 成分股：哪些合约当天成交量远超持仓量；只看成交量，不能判断方向。', icon: icon(Flame), render: () => <OptionsActivityPanel /> },
       { id: 'putcall', label: '看跌 / 看涨比', hint: 'Cboe 全市场期权成交的看跌 / 看涨比与历史位置。', icon: icon(ChartNoAxesColumnIncreasing), render: () => <PutCallPanel /> },
     ],
   },

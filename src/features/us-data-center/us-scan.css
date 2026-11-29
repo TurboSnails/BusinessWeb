@@ -1,0 +1,19 @@
+/* 美股数据页 · 收盘后扫描（成交量激增 / 期权成交异常）；表格与手机卡片沿用 us-data-center.css 的 .usdc-table */
+.usdc-scan-tag { display: inline-block !important; margin: 0 0 0 6px !important; padding: 1px 6px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink) !important; font-size: .66rem !important; vertical-align: 1px; }
+.usdc-scan-lag { margin: 0 0 12px; color: var(--text-secondary); font-size: .78rem; }
+.usdc-scan-footer { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: .76rem; line-height: 1.6; }
+.usdc-scan-issues { margin-top: 12px; color: var(--text-secondary); font-size: .78rem; }
+.usdc-scan-issues summary { width: fit-content; min-height: 36px; padding: 6px 0; cursor: pointer; }
+.usdc-scan-issues ul { margin: 4px 0 0; padding-left: 1.2em; line-height: 1.6; }
+.usdc-scan-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 14px 0; }
+.usdc-scan-stats .ui-stat__value { font-variant-numeric: tabular-nums; }
+.usdc-scan-stats .ui-stat__sub { font-size: .7rem; }
+.usdc-scan-contract { min-width: 150px; text-align: left !important; }
+.usdc-options-table td[data-option="call"] { color: var(--usdc-up); }
+.usdc-options-table td[data-option="put"] { color: var(--usdc-down); }
+.usdc-options-table td[data-option] small { color: var(--text-secondary); }
+@media (max-width: 700px) {
+  .usdc-scan-stats { grid-template-columns: 1fr; gap: 8px; }
+  .usdc-scan-table .usdc-scan-contract { grid-column: 1 / -1; min-width: 0; }
+  .usdc-scan-table .usdc-scan-contract small { text-align: right; }
+}

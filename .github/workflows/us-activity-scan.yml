@@ -1,0 +1,74 @@
+name: Scan US volume surges and options activity after close
+
+# 美股数据页「成交量激增 / 急速涨跌」「期权成交异常」：收盘后各扫一次。
+# 22:30 UTC = 美东冬令时 17:30 / 夏令时 18:30，均已收盘；次日早间重试一次（脚本发现当日已落盘会直接跳过）。
+on:
+  schedule:
+    - cron: '30 22 * * 1-5'
+    - cron: '30 11 * * 2-6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: us-activity-scan
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      # 两个扫描互不依赖：一个失败不挡另一个落盘，任务在最后才标红
+      - name: Scan volume surges and sharp moves
+        shell: bash
+        run: |
+          set +e
+          node scripts/us-volume-surge.mjs
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            echo "::error::Volume-surge scan failed (exit $code); the options scan still runs, the job fails at the end"
+            echo "SCAN_FAILED=${SCAN_FAILED:+$SCAN_FAILED, }volume-surge" >> "$GITHUB_ENV"
+          fi
+      - name: Scan unusual options activity
+        shell: bash
+        run: |
+          set +e
+          node scripts/us-options-activity.mjs
+          code=$?
+          set -e
+          if [ "$code" -ne 0 ]; then
+            echo "::error::Options-activity scan failed (exit $code); other data is still committed, the job fails at the end"
+            echo "SCAN_FAILED=${SCAN_FAILED:+$SCAN_FAILED, }options-activity" >> "$GITHUB_ENV"
+          fi
+      - name: Publish scan changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add public/data/us-volume-surge.json public/data/us-options-activity.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(us-activity): 更新美股成交量激增与期权成交异常 $(TZ=America/New_York date +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh
+      # Retry Pages dispatch on successful runs even if the snapshot is unchanged.
+      - name: Deploy GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
+      - name: Fail if a scan failed
+        if: env.SCAN_FAILED != ''
+        run: |
+          echo "::error::US activity scan failed: $SCAN_FAILED"
+          exit 1
