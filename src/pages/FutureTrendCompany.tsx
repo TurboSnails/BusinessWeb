@@ -47,7 +47,6 @@ export default function FutureTrendCompany(): JSX.Element {
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
     const controller = new AbortController()
-    window.scrollTo(0, 0)
     setReport(null); setError('')
     if (!summary) return () => controller.abort()
     fetch(`${import.meta.env.BASE_URL}research/future-trends-2026-10-09/companies/${encodeURIComponent(id)}.json`, { signal: controller.signal })

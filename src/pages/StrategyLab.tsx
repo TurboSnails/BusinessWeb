@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { Page } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
 import CryptoL039Study from '../features/strategy-lab/CryptoL039Study'
@@ -211,17 +211,24 @@ export default function StrategyLab(): JSX.Element {
   const [params] = useSearchParams()
   const location = useLocation()
   const navigate = useNavigate()
+  const navType = useNavigationType()
   const panelRef = useRef<HTMLDivElement | null>(null)
   const hashId = decodeURIComponent(location.hash.slice(1))
   // 指向具体研究的锚点（旧链接 #lab-xxx）优先，其次 ?tab=，默认总览
   const paramTab = params.get('tab')
   const tab: LabTab = studyTab(hashId) ?? (isTab(paramTab) ? paramTab : 'overview')
 
+  // 切页签、点卡片、页内跳转都新增历史条目，返回键回到上一个页签；只有旧链接跳转（下方 MOVED）用 replace
   const go = (next: LabTab, id?: string): void => {
-    navigate({ search: next === 'overview' ? '' : `?tab=${next}`, hash: id ? `#${id}` : '' }, { replace: true })
+    const search = next === 'overview' ? '' : `?tab=${next}`
+    const hash = id ? `#${id}` : ''
+    const same = search === location.search && hash === location.hash
+    navigate({ search, hash }, { replace: same })
   }
 
   useEffect(() => {
+    // 返回 / 前进时由 ScrollManager 恢复该条目原来的位置，这里不滚
+    if (navType === 'POP') return
     // 有锚点就滚到那项研究；只切页签时，若页签已滚出视口，回到页签处
     const frame = requestAnimationFrame(() => {
       const target = hashId ? document.getElementById(hashId) : null
@@ -230,6 +237,8 @@ export default function StrategyLab(): JSX.Element {
       if (top < 0) window.scrollTo({ top: window.scrollY + top - 120, behavior: 'smooth' })
     })
     return () => cancelAnimationFrame(frame)
+    // navType 随同一次导航变化，不单独触发
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, hashId])
 
   const moved = MOVED[hashId] ?? (paramTab === 'sector' ? MOVED['lab-sector-rotation'] : null)

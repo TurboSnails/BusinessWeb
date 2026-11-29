@@ -1,6 +1,6 @@
 import React from 'react'
-import { fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter, Route, Routes } from 'react-router-dom'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { MemoryRouter, Route, Routes, useNavigate, type NavigateFunction } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import recheck from '../features/strategy-lab/data/daily-recheck.json'
 import sector from '../features/strategy-lab/data/sector-rotation.json'
@@ -92,6 +92,28 @@ describe('通过检验页', () => {
     fireEvent.click(screen.getByRole('tab', { name: '防守倾斜' }))
     expect(screen.getByTestId('lab-defensive-tilt')).toBeTruthy()
     expect(screen.queryByTestId('lab-sector-rotation')).toBeNull()
+  })
+
+  it('切页签新增历史条目：返回键回到上一个页签', () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    let nav: NavigateFunction = () => undefined
+    function Grab(): null {
+      nav = useNavigate()
+      return null
+    }
+    render(
+      <MemoryRouter initialEntries={['/invest/verified?tab=style']}>
+        <Grab />
+        <Routes>
+          <Route path="/invest/verified" element={<VerifiedStrategies />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    fireEvent.click(screen.getByRole('tab', { name: '防守倾斜' }))
+    expect(screen.getByTestId('verified-panel-tilt')).toBeTruthy()
+    act(() => nav(-1))
+    expect(screen.getByTestId('verified-panel-style')).toBeTruthy()
+    expect(screen.getByRole('tab', { name: '风格轮动' }).getAttribute('aria-selected')).toBe('true')
   })
 
   it('研究中不再收录通过的研究；旧链接跳到通过检验页', () => {

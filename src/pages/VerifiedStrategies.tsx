@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Page } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
@@ -92,9 +92,12 @@ export default function VerifiedStrategies(): JSX.Element {
   const tab: VerifiedTab = isTab(paramTab) ? paramTab : 'sector'
   const item = VERIFIED.find(x => x.id === tab) ?? VERIFIED[0]
 
-  useEffect(() => {
+  // 切页签新增历史条目（返回键回到上一个页签），并回到页首；挂载与返回时的滚动交给 ScrollManager
+  const selectTab = (next: VerifiedTab): void => {
+    if (next === tab) return
+    navigate({ search: next === 'sector' ? '' : `?tab=${next}` })
     window.scrollTo?.({ top: 0 })
-  }, [tab])
+  }
 
   return (
     <Page className="cs-page ss-page lab-page">
@@ -107,7 +110,7 @@ export default function VerifiedStrategies(): JSX.Element {
       <PageTabs<VerifiedTab>
         label="通过检验的策略"
         value={tab}
-        onChange={next => navigate({ search: next === 'sector' ? '' : `?tab=${next}` }, { replace: true })}
+        onChange={selectTab}
         items={VERIFIED.map(x => ({ id: x.id, label: x.label }))}
       />
 

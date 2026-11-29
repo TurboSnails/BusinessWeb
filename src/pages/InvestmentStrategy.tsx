@@ -27,7 +27,6 @@ export default function InvestmentStrategy(): JSX.Element {
   const [showBackToTop, setShowBackToTop] = useState(false)
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     const handleScroll = () => setShowBackToTop(window.scrollY > 400)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)

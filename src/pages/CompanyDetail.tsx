@@ -62,9 +62,6 @@ export default function CompanyDetail(): JSX.Element {
   const { cal: earningsCal } = useEarningsCalendar()
   usePageSeo(company ? `${company.name}（${company.code}）研究笔记` : undefined, company ? `${company.name}（${company.code}）：${company.headline}`.slice(0, 160) : undefined)
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [market, code])
   const loadedCompanyCode = company?.code
   useEffect(() => {
     if (hash === '#company-valuation' && loadedCompanyCode) document.getElementById('company-valuation')?.scrollIntoView?.()

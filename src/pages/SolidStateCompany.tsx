@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { usePageSeo } from '../components/RouteSeo'
 import { amount, primaryListing, rawUrl } from '../data/solidState/mcpResearch'
@@ -14,7 +13,6 @@ export default function SolidStateCompany(): JSX.Element {
   const company = solidCompanyById(id)
   const report = company ? solidCompanyReport(company) : null
   usePageSeo(report ? `${report.name}｜固态电池公司研究` : '未找到固态电池公司', report?.role)
-  useEffect(() => { window.scrollTo(0, 0) }, [id])
   if (!company || !report) return <Page><h1>未找到固态电池公司研究</h1><Link to="/future-trends?tab=solid-state">返回固态电池专题</Link></Page>
   const listing = primaryListing(company)
   const finance = report.financials

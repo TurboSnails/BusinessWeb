@@ -1755,10 +1755,6 @@ const InvestmentPlan2026 = () => {
     }, { replace: true })
   const today = useMemo(() => new Date(), [])
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
-
   const { snap, live, refresh } = useMacroSnapshot()
   const auto = useMemo(() => (snap ? signalValues(snap) : {}), [snap])
   const dates = useMemo(() => (snap ? Object.fromEntries(SIGNALS.flatMap(sig => { const d = snap.series[sig.id as keyof typeof snap.series]?.latest.date; return d ? [[sig.id, d]] : [] })) : {}), [snap])

@@ -6,6 +6,7 @@ import Footer from './components/Footer'
 import SectionChrome from './components/SectionChrome'
 import RouteSeo from './components/RouteSeo'
 import ScrollToHash from './components/ScrollToHash'
+import ScrollManager from './components/ScrollManager'
 import BackToTop from './components/BackToTop'
 import { CommandPaletteProvider } from './components/CommandPalette'
 import { useTrackRecent } from './features/recent-pages/useTrackRecent'
@@ -175,6 +176,7 @@ export default function App(): JSX.Element {
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <CommandPaletteProvider>
         <RecentTracker />
+        <ScrollManager />
         <ScrollToHash />
         <RouteSeo />
         <Header />

@@ -81,8 +81,7 @@ export default function TradingPhilosophy(): JSX.Element {
   const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set()) // 已勾选的行动项
 
   useEffect(() => {
-    // 页面加载时，滚动到顶部并默认选中第一个章节
-    window.scrollTo(0, 0)
+    // 页面加载时默认选中第一个章节（进页回到顶部、返回时恢复位置由 ScrollManager 负责）
     setActiveSection('dao')
 
     const handleScroll = () => {

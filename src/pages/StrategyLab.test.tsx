@@ -1,6 +1,6 @@
 import React from 'react'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { MemoryRouter, useLocation, useNavigate, type NavigateFunction } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import data from '../features/strategy-lab/data/late-cycle.json'
 import daily from '../features/strategy-lab/data/daily-execution.json'
@@ -121,6 +121,35 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('lab-etf-volume')).toBeTruthy()
     expect(within(screen.getByRole('navigation', { name: '本页研究' })).getAllByRole('button')).toHaveLength(jumpButtons('cn'))
     expect(screen.queryByTestId('lab-vol-confirm')).toBeNull()
+  })
+
+  it('切页签、点卡片都新增历史条目：返回键回到上一个页签', () => {
+    let nav: NavigateFunction = () => undefined
+    let loc = ''
+    function Probe(): null {
+      nav = useNavigate()
+      const l = useLocation()
+      loc = l.search + l.hash
+      return null
+    }
+    render(
+      <MemoryRouter initialEntries={['/elsewhere', at('audit')]} initialIndex={1}>
+        <Probe />
+        <StrategyLab />
+      </MemoryRouter>,
+    )
+    fireEvent.click(screen.getByRole('tab', { name: /^防下跌/ }))
+    expect(loc).toBe('?tab=trend')
+    act(() => nav(-1))
+    expect(loc).toBe('?tab=audit')
+    expect(screen.getByRole('tab', { name: /^规则可信度/ }).getAttribute('aria-selected')).toBe('true')
+
+    fireEvent.click(screen.getByRole('tab', { name: '总览' }))
+    fireEvent.click(screen.getByTestId('lab-card-lab-vol-confirm'))
+    expect(loc).toBe('?tab=vol#lab-vol-confirm')
+    act(() => nav(-1))
+    expect(loc).toBe('')
+    expect(screen.getByTestId('lab-cards')).toBeTruthy()
   })
 
   it('不通过的研究默认折叠，同组有效的排在上面', () => {

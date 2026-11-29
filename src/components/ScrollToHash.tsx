@@ -1,14 +1,18 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigationType } from 'react-router-dom'
+import { savedScroll } from './ScrollManager'
 
 /**
  * 异步内容渲染后补一次 hash 定位（原生定位时常目标尚未挂载）。
  * 不拦截同页锚点点击：hash 变化时再滚，已有的 scroll-margin-top / 返回键行为照旧。
+ * 返回 / 前进 / 刷新（POP）时若 ScrollManager 记有该条目的位置，以恢复位置为准，不再跳到锚点。
  */
 export default function ScrollToHash(): null {
-  const { pathname, hash } = useLocation()
+  const { pathname, search, hash, key } = useLocation()
+  const navType = useNavigationType()
   useEffect(() => {
     if (!hash || hash === '#') return
+    if (navType === 'POP' && savedScroll(key, pathname + search) !== null) return
     let id = hash.slice(1)
     try {
       id = decodeURIComponent(id)
@@ -48,6 +52,8 @@ export default function ScrollToHash(): null {
       cancelAnimationFrame(raf)
       window.clearTimeout(timer)
     }
+  // 只在路径或锚点变化时重跑；key / navType / search 随同一次导航一起变化
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, hash])
   return null
 }
