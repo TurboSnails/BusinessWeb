@@ -50,7 +50,7 @@ const items = (p) => readJson(p).items
 const hsSel = new Map(items(P.hs).map(x => [x.code, x])), cybSel = new Map(items(P.cyb).map(x => [x.code, x])), watch = new Map(items(P.watch).map(x => [x.code, x]))
 const names = new Map(readJson(P.universe).items.map(x => [x.code, x.name])); for (const m of [hsSel, cybSel, watch]) for (const [c, x] of m) names.set(c, x.name)
 const BENCH = ['510300', '510880', '159915']
-// 与 A 股「成长对红利」风格开关没有逻辑关联的品种（海外、港股、商品）：分时段表不计入，五年表单列
+// 海外、港股相关（含沪深港黄金产业股票 ETF）、商品：分时段 A 股表不计入，近五年表单列
 const NON_A = /纳指|标普|亚太|日经|德国|法国|黄金|中概|恒生|港股|香港|豆粕|原油|油气/
 const bull = ratioTiming(bars['510300'], bars['510880'])
 const WARMUP = 120
@@ -75,7 +75,8 @@ for (const [code, v] of run) {
 const fiveSum = (rows) => ({ ...summarize(rows), inMarketMed: med(rows.map(r => r.inMarket)) })
 const fiveYear = {
   window: FIVE,
-  all: fiveSum(fiveRows), aShare: fiveSum(fiveRows.filter(r => !r.nonA)), nonA: fiveSum(fiveRows.filter(r => r.nonA)), fullFiveYears: fiveSum(fiveRows.filter(r => r.years >= 4.9)),
+  fullFiveYearsDefinition: '预热结束日不晚于近五年窗口起点',
+  all: fiveSum(fiveRows), aShare: fiveSum(fiveRows.filter(r => !r.nonA)), nonA: fiveSum(fiveRows.filter(r => r.nonA)), fullFiveYears: fiveSum(fiveRows.filter(r => r.from === FIVE[0])),
   byGroup: Object.fromEntries(['hs', 'cyb', 'watch', 'none'].map(g => [g, fiveSum(fiveRows.filter(r => r.group === g))])),
   rows: fiveRows,
 }
@@ -99,7 +100,7 @@ const etfPeriods = SEGMENTS.map(([from, to, label]) => {
 
 const out = {
   study: 'L-063', kind: '描述性，不判定',
-  rule: '择时（沪深300ETF 510300 ÷ 红利ETF 510880 收盘比值高于其 20 日均线为牛）牛市 MACD(12,26,9) 金叉次日开盘买，熊市不开新仓；死叉当日收盘卖；预热 120 根；单边 0.1%。指数部分为中证全收益指数、次日收盘成交、分母为中证红利 000922（L-004 / L-056 原口径）。',
+  rule: '择时（沪深300ETF 510300 ÷ 红利ETF 510880 收盘比值高于其 20 日均线为牛）牛市 MACD(12,26,9) 金叉次日开盘买，熊市不开新仓；死叉当日收盘卖（若当天刚买入则次日开盘卖）；预热 120 根；单边 0.1%。指数部分为中证全收益指数、次日收盘成交、分母为中证红利 000922（L-004 / L-056 原口径）。',
   inputs: Object.fromEntries(Object.entries(P).map(([k, p]) => [k, { path: p.replace(root, '').replace(here, 'docs/research/etf-timing-periods-2026-11-29/'), sha256: sha(p) }])),
   units: '年化、回撤、区间收益为百分数；inMarket 为 0–1',
   indices: { count: 15, periods: indexPeriods },

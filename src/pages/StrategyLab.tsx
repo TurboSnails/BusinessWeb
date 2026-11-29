@@ -29,6 +29,7 @@ import DeadCatBounceStudy from '../features/strategy-lab/DeadCatBounceStudy'
 import ThemePeCnStudy from '../features/strategy-lab/ThemePeCnStudy'
 import EtfTimingConfirmStudy from '../features/strategy-lab/EtfTimingConfirmStudy'
 import EtfTimingLowvolStudy from '../features/strategy-lab/EtfTimingLowvolStudy'
+import EtfTimingPeriodsStudy from '../features/strategy-lab/EtfTimingPeriodsStudy'
 import ErpTimingCnStudy from '../features/strategy-lab/ErpTimingCnStudy'
 import LowvolCoreCnStudy from '../features/strategy-lab/LowvolCoreCnStudy'
 import InsiderBuybackCnStudy from '../features/strategy-lab/InsiderBuybackCnStudy'
@@ -140,6 +141,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-theme-pe-cn', tab: 'cn', group: 'select', title: 'A 股主线行业 + 估值过滤', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '检验的是申万一级行业，不是概念题材。持续主线波动 26.0%（行业等权 22.8%）、夏普 0.11（0.24）；每月主线夏普 −0.02；估值过滤增量不稳健。两个都不通过。', Component: ThemePeCnStudy },
   { id: 'lab-etf-timing-confirm', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」：2005–2010 年确认检验', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：收益与回撤都过关的只有 5/15 个指数（确认需 9 个）。预注册等级为「部分确认」：同样平均仓位下 2008 年回撤更浅（13/15 收益和回撤都不差，时机检验 p 0.0008），但同仓位下波动没有降低（0/15），11/15 为回填指数、相对一直持有收益代价仍在。不改仓位规则，影子运行照常以同仓位静态组合为对照。', Component: EtfTimingConfirmStudy },
   { id: 'lab-etf-timing-lowvol', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」空仓时改持红利低波', date: '2026-11-29', status: 'note', statusText: '探索', summary: '这是在看过的数据上的探索，不能据此采用。不持有标的时把现金换成红利低波，长期收益更高，但大跌时原版的防守大多消失，整体表现接近一直持有红利低波。', Component: EtfTimingLowvolStudy },
+  { id: 'lab-etf-timing-periods', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」：分时段回测汇总', date: '2026-11-29', status: 'note', statusText: '只描述', summary: '同一条规则在不同年代的表现汇总，只描述、不判定：回撤每个时期都明显更浅；收益看行情——有涨有跌时不输甚至更好（2011–2018 年 15 个指数里 10 个更高），2005–2010 年只有 5 个指数年化更高，2019 年起只有 3 个；2019–2021 年 ETF 牛市里也只有 2/12 较高。2011–2026 年连起来年化中位数 3.7% 对一直持有 3.9%，最大回撤 −31.3% 对 −60.0%。2019 年以后是规则设计期，不能据此采用。', Component: EtfTimingPeriodsStudy },
   { id: 'lab-erp-timing-cn', tab: 'cn', group: 'timing', title: 'A 股股债性价比（ERP）三档仓位：历史核对', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：六道判定条件全部未过（波动比同平均仓位只低 0.8%，0.992，门槛 0.95），好处主要来自 2015 年股灾一段（去掉它就不再少亏）；只用盈利收益率不比它差，减国债没有增量。预注册等级为「不稳定」。已建的前推记录在后台自动继续，不影响仓位；ERP 只作展示。', Component: ErpTimingCnStudy },
   { id: 'lab-lowvol-core-cn', tab: 'cn', group: 'select', title: 'A 股防守核心：红利低波替代或 30% 倾斜沪深 300', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：满仓换成红利低波，波动只比沪深 300 低 5.8%（门槛 15%），回撤浅 3.5 个百分点（门槛 5）；大跌时少亏几乎全部来自 2021–2023 一段，去掉它就比「少买宽基」还多跌。预注册等级为「不稳定」，按要求归不通过、不建前推记录；A 股核心持仓不变。', Component: LowvolCoreCnStudy },
   { id: 'lab-insider-buyback-cn', tab: 'cn', group: 'select', title: 'A 股高管集体买入与回购完成：跟着买能不能跑赢市场、回撤还更小', date: '2026-11-29', status: 'fail', statusText: '不通过', summary: '不通过：高管集体买入后持有 6 个月，扣费年化 7.8%（市场 3.2%），但最大回撤 −60.0% 比市场的 −51.5% 更深；在留出验证的 30% 股票上，每月只比同类股票多 0.25%，不能排除是碰巧（p 0.27）。回购完成后持有 12 个月，留出股票上每月反而少 0.19%。「不通过」是没看到证据，不是证明无效；不建前推记录，不改仓位规则。', Component: InsiderBuybackCnStudy },

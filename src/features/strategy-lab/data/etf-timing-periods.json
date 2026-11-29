@@ -1,0 +1,1759 @@
+{
+  "id": "L-063",
+  "date": "2026-11-29",
+  "rule": "择时（沪深300ETF 510300 ÷ 红利ETF 510880 收盘比值高于其 20 日均线为牛）牛市 MACD(12,26,9) 金叉次日开盘买，熊市不开新仓；死叉当日收盘卖（若当天刚买入则次日开盘卖）；预热 120 根；单边 0.1%。指数部分为中证全收益指数、次日收盘成交、分母为中证红利 000922（L-004 / L-056 原口径）。",
+  "indices": {
+    "count": 15,
+    "sortBy": "2011-2026",
+    "periods": [
+      {
+        "id": "2005-2010",
+        "from": "2005-07-06",
+        "to": "2010-12-31",
+        "source": "L-056",
+        "note": "规则没见过；一轮大牛市加 2008 年大熊",
+        "n": 15,
+        "ruleMed": 0.305893,
+        "holdMed": 0.357039,
+        "higher": 5,
+        "within1": 5,
+        "ruleDdMed": -0.193115,
+        "holdDdMed": -0.720743,
+        "shallower": 15
+      },
+      {
+        "id": "2011-2018",
+        "from": "2011-01-01",
+        "to": "2018-12-31",
+        "source": "L-004",
+        "note": "规则没见过；震荡加 2015 年股灾",
+        "n": 15,
+        "ruleMed": 0.029364,
+        "holdMed": 0.013607,
+        "higher": 10,
+        "within1": 10,
+        "ruleDdMed": -0.255552,
+        "holdDdMed": -0.592247,
+        "shallower": 15
+      },
+      {
+        "id": "2019-2026",
+        "from": "2019-01-01",
+        "to": "2026-11-11",
+        "source": "L-004",
+        "note": "规则是看着这一段定的",
+        "n": 15,
+        "ruleMed": 0.053477,
+        "holdMed": 0.066363,
+        "higher": 3,
+        "within1": 5,
+        "ruleDdMed": -0.210626,
+        "holdDdMed": -0.41561,
+        "shallower": 15
+      },
+      {
+        "id": "2011-2026",
+        "from": "2011-01-01",
+        "to": "2026-11-11",
+        "source": "L-004",
+        "note": "上面两段合计",
+        "n": 15,
+        "ruleMed": 0.037419,
+        "holdMed": 0.03851,
+        "higher": 8,
+        "within1": 9,
+        "ruleDdMed": -0.313474,
+        "holdDdMed": -0.599782,
+        "shallower": 15
+      }
+    ],
+    "rows": [
+      {
+        "code": "H00987",
+        "name": "材料",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.421989,
+            "hold": 0.343946,
+            "ruleDd": -0.288772,
+            "holdDd": -0.760712
+          },
+          "2011-2018": {
+            "rule": 0.061258,
+            "hold": -0.053524,
+            "ruleDd": -0.222801,
+            "holdDd": -0.584459
+          },
+          "2019-2026": {
+            "rule": 0.101404,
+            "hold": 0.100981,
+            "ruleDd": -0.154478,
+            "holdDd": -0.506184
+          },
+          "2011-2026": {
+            "rule": 0.080916,
+            "hold": 0.019553,
+            "ruleDd": -0.222801,
+            "holdDd": -0.58856
+          }
+        }
+      },
+      {
+        "code": "H00988",
+        "name": "工业",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.343343,
+            "hold": 0.320604,
+            "ruleDd": -0.193115,
+            "holdDd": -0.728447
+          },
+          "2011-2018": {
+            "rule": 0.029364,
+            "hold": -0.035709,
+            "ruleDd": -0.291268,
+            "holdDd": -0.687258
+          },
+          "2019-2026": {
+            "rule": 0.109346,
+            "hold": 0.053989,
+            "ruleDd": -0.135647,
+            "holdDd": -0.464565
+          },
+          "2011-2026": {
+            "rule": 0.068235,
+            "hold": 0.00744,
+            "ruleDd": -0.291268,
+            "holdDd": -0.687258
+          }
+        }
+      },
+      {
+        "code": "H00993",
+        "name": "信息",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.34278,
+            "hold": 0.362606,
+            "ruleDd": -0.156011,
+            "holdDd": -0.725584
+          },
+          "2011-2018": {
+            "rule": 0.033658,
+            "hold": 0.007645,
+            "ruleDd": -0.316157,
+            "holdDd": -0.692056
+          },
+          "2019-2026": {
+            "rule": 0.199784,
+            "hold": 0.110788,
+            "ruleDd": -0.237624,
+            "holdDd": -0.537639
+          },
+          "2011-2026": {
+            "rule": 0.11288,
+            "hold": 0.057319,
+            "ruleDd": -0.316157,
+            "holdDd": -0.692056
+          }
+        }
+      },
+      {
+        "code": "H00852",
+        "name": "中证1000",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.359003,
+            "hold": 0.43253,
+            "ruleDd": -0.175133,
+            "holdDd": -0.724709
+          },
+          "2011-2018": {
+            "rule": 0.04287,
+            "hold": -0.015212,
+            "ruleDd": -0.340275,
+            "holdDd": -0.717889
+          },
+          "2019-2026": {
+            "rule": 0.059981,
+            "hold": 0.065631,
+            "ruleDd": -0.35619,
+            "holdDd": -0.455834
+          },
+          "2011-2026": {
+            "rule": 0.051278,
+            "hold": 0.023762,
+            "ruleDd": -0.35619,
+            "holdDd": -0.717889
+          }
+        }
+      },
+      {
+        "code": "H00905",
+        "name": "中证500",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.330233,
+            "hold": 0.420019,
+            "ruleDd": -0.148593,
+            "holdDd": -0.722804
+          },
+          "2011-2018": {
+            "rule": 0.027425,
+            "hold": -0.014637,
+            "ruleDd": -0.255552,
+            "holdDd": -0.641433
+          },
+          "2019-2026": {
+            "rule": 0.068711,
+            "hold": 0.080299,
+            "ruleDd": -0.368233,
+            "holdDd": -0.396319
+          },
+          "2011-2026": {
+            "rule": 0.047662,
+            "hold": 0.030778,
+            "ruleDd": -0.368233,
+            "holdDd": -0.641433
+          }
+        }
+      },
+      {
+        "code": "H00986",
+        "name": "能源",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.389924,
+            "hold": 0.366329,
+            "ruleDd": -0.178532,
+            "holdDd": -0.749306
+          },
+          "2011-2018": {
+            "rule": -0.03785,
+            "hold": -0.0995,
+            "ruleDd": -0.368209,
+            "holdDd": -0.592247
+          },
+          "2019-2026": {
+            "rule": 0.071631,
+            "hold": 0.123667,
+            "ruleDd": -0.174057,
+            "holdDd": -0.339238
+          },
+          "2011-2026": {
+            "rule": 0.014977,
+            "hold": 0.004295,
+            "ruleDd": -0.450869,
+            "holdDd": -0.638953
+          }
+        }
+      },
+      {
+        "code": "H00995",
+        "name": "公用",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.115161,
+            "hold": 0.179072,
+            "ruleDd": -0.216965,
+            "holdDd": -0.628557
+          },
+          "2011-2018": {
+            "rule": 0.060571,
+            "hold": 0.019409,
+            "ruleDd": -0.276333,
+            "holdDd": -0.608143
+          },
+          "2019-2026": {
+            "rule": 0.039114,
+            "hold": 0.067447,
+            "ruleDd": -0.170289,
+            "holdDd": -0.26926
+          },
+          "2011-2026": {
+            "rule": 0.049827,
+            "hold": 0.042084,
+            "ruleDd": -0.276333,
+            "holdDd": -0.608143
+          }
+        }
+      },
+      {
+        "code": "H00989",
+        "name": "可选消费",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.305893,
+            "hold": 0.365874,
+            "ruleDd": -0.141666,
+            "holdDd": -0.720699
+          },
+          "2011-2018": {
+            "rule": 0.034096,
+            "hold": -0.002136,
+            "ruleDd": -0.252403,
+            "holdDd": -0.605061
+          },
+          "2019-2026": {
+            "rule": 0.020778,
+            "hold": 0.04872,
+            "ruleDd": -0.241158,
+            "holdDd": -0.368977
+          },
+          "2011-2026": {
+            "rule": 0.027443,
+            "hold": 0.022087,
+            "ruleDd": -0.252403,
+            "holdDd": -0.605419
+          }
+        }
+      },
+      {
+        "code": "H00990",
+        "name": "主要消费",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.496016,
+            "hold": 0.473702,
+            "ruleDd": -0.134936,
+            "holdDd": -0.660604
+          },
+          "2011-2018": {
+            "rule": 0.057964,
+            "hold": 0.040622,
+            "ruleDd": -0.247252,
+            "holdDd": -0.45253
+          },
+          "2019-2026": {
+            "rule": 0.017025,
+            "hold": 0.050685,
+            "ruleDd": -0.304332,
+            "holdDd": -0.591769
+          },
+          "2011-2026": {
+            "rule": 0.037419,
+            "hold": 0.044986,
+            "ruleDd": -0.317284,
+            "holdDd": -0.591769
+          }
+        }
+      },
+      {
+        "code": "H00300",
+        "name": "沪深300",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.27248,
+            "hold": 0.28296,
+            "ruleDd": -0.281857,
+            "holdDd": -0.720356
+          },
+          "2011-2018": {
+            "rule": -0.007809,
+            "hold": 0.013607,
+            "ruleDd": -0.233676,
+            "holdDd": -0.460589
+          },
+          "2019-2026": {
+            "rule": 0.053477,
+            "hold": 0.066363,
+            "ruleDd": -0.157201,
+            "holdDd": -0.41561
+          },
+          "2011-2026": {
+            "rule": 0.022117,
+            "hold": 0.03851,
+            "ruleDd": -0.243087,
+            "holdDd": -0.460589
+          }
+        }
+      },
+      {
+        "code": "H00994",
+        "name": "通信",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.200378,
+            "hold": 0.357039,
+            "ruleDd": -0.232684,
+            "holdDd": -0.685564
+          },
+          "2011-2018": {
+            "rule": 0.053267,
+            "hold": 0.022997,
+            "ruleDd": -0.20427,
+            "holdDd": -0.599782
+          },
+          "2019-2026": {
+            "rule": 0.044068,
+            "hold": 0.122651,
+            "ruleDd": -0.308531,
+            "holdDd": -0.465103
+          },
+          "2011-2026": {
+            "rule": 0.04865,
+            "hold": 0.072275,
+            "ruleDd": -0.308531,
+            "holdDd": -0.599782
+          }
+        }
+      },
+      {
+        "code": "H00992",
+        "name": "金融地产",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.102104,
+            "hold": 0.307681,
+            "ruleDd": -0.410402,
+            "holdDd": -0.742926
+          },
+          "2011-2018": {
+            "rule": 0.011248,
+            "hold": 0.058777,
+            "ruleDd": -0.27079,
+            "holdDd": -0.428314
+          },
+          "2019-2026": {
+            "rule": 0.051496,
+            "hold": 0.055357,
+            "ruleDd": -0.210626,
+            "holdDd": -0.342778
+          },
+          "2011-2026": {
+            "rule": 0.030992,
+            "hold": 0.056177,
+            "ruleDd": -0.313474,
+            "holdDd": -0.428314
+          }
+        }
+      },
+      {
+        "code": "H00991",
+        "name": "医药",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.282684,
+            "hold": 0.473579,
+            "ruleDd": -0.164481,
+            "holdDd": -0.603327
+          },
+          "2011-2018": {
+            "rule": -0.010141,
+            "hold": 0.021849,
+            "ruleDd": -0.29226,
+            "holdDd": -0.509579
+          },
+          "2019-2026": {
+            "rule": -0.012642,
+            "hold": 0.03354,
+            "ruleDd": -0.384413,
+            "holdDd": -0.558651
+          },
+          "2011-2026": {
+            "rule": -0.011373,
+            "hold": 0.025622,
+            "ruleDd": -0.384413,
+            "holdDd": -0.558651
+          }
+        }
+      },
+      {
+        "code": "H00922",
+        "name": "中证红利",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.105145,
+            "hold": 0.298088,
+            "ruleDd": -0.295849,
+            "holdDd": -0.71597
+          },
+          "2011-2018": {
+            "rule": 0.015145,
+            "hold": 0.058719,
+            "ruleDd": -0.217215,
+            "holdDd": -0.456593
+          },
+          "2019-2026": {
+            "rule": 0.055471,
+            "hold": 0.101781,
+            "ruleDd": -0.110957,
+            "holdDd": -0.205262
+          },
+          "2011-2026": {
+            "rule": 0.034924,
+            "hold": 0.078766,
+            "ruleDd": -0.217215,
+            "holdDd": -0.456593
+          }
+        }
+      },
+      {
+        "code": "H00016",
+        "name": "上证50",
+        "periods": {
+          "2005-2010": {
+            "rule": 0.287536,
+            "hold": 0.213942,
+            "ruleDd": -0.328079,
+            "holdDd": -0.720743
+          },
+          "2011-2018": {
+            "rule": -0.017148,
+            "hold": 0.044543,
+            "ruleDd": -0.25261,
+            "holdDd": -0.43796
+          },
+          "2019-2026": {
+            "rule": 0.020113,
+            "hold": 0.056881,
+            "ruleDd": -0.162051,
+            "holdDd": -0.405364
+          },
+          "2011-2026": {
+            "rule": 0.001163,
+            "hold": 0.049719,
+            "ruleDd": -0.322434,
+            "holdDd": -0.43796
+          }
+        }
+      }
+    ]
+  },
+  "etfs": {
+    "count": 81,
+    "fiveYear": {
+      "window": [
+        "2021-11-29",
+        "2026-11-27"
+      ],
+      "groups": [
+        {
+          "id": "all",
+          "n": 81,
+          "ruleMed": 0.087328,
+          "holdMed": 0.002681,
+          "higher": 64,
+          "within1": 64,
+          "ruleDdMed": -0.233737,
+          "holdDdMed": -0.511682,
+          "shallower": 81,
+          "inMarketMed": 0.2583
+        },
+        {
+          "id": "aShare",
+          "n": 63,
+          "ruleMed": 0.100463,
+          "holdMed": -0.014134,
+          "higher": 56,
+          "within1": 56,
+          "ruleDdMed": -0.233967,
+          "holdDdMed": -0.521099,
+          "shallower": 63,
+          "inMarketMed": 0.2607
+        },
+        {
+          "id": "nonA",
+          "n": 18,
+          "ruleMed": 0.06834,
+          "holdMed": 0.072816,
+          "higher": 8,
+          "within1": 8,
+          "ruleDdMed": -0.217301,
+          "holdDdMed": -0.413711,
+          "shallower": 18,
+          "inMarketMed": 0.2349
+        },
+        {
+          "id": "hs",
+          "n": 11,
+          "ruleMed": 0.160356,
+          "holdMed": 0.016742,
+          "higher": 11,
+          "within1": 11,
+          "ruleDdMed": -0.235402,
+          "holdDdMed": -0.559765,
+          "shallower": 11,
+          "inMarketMed": 0.2632
+        },
+        {
+          "id": "cyb",
+          "n": 13,
+          "ruleMed": 0.164501,
+          "holdMed": 0.002482,
+          "higher": 12,
+          "within1": 12,
+          "ruleDdMed": -0.233967,
+          "holdDdMed": -0.52116,
+          "shallower": 13,
+          "inMarketMed": 0.2439
+        },
+        {
+          "id": "watch",
+          "n": 12,
+          "ruleMed": 0.15489,
+          "holdMed": -0.013297,
+          "higher": 11,
+          "within1": 11,
+          "ruleDdMed": -0.240679,
+          "holdDdMed": -0.526978,
+          "shallower": 12,
+          "inMarketMed": 0.2646
+        },
+        {
+          "id": "none",
+          "n": 45,
+          "ruleMed": 0.045294,
+          "holdMed": 0.002681,
+          "higher": 30,
+          "within1": 30,
+          "ruleDdMed": -0.232108,
+          "holdDdMed": -0.489564,
+          "shallower": 45,
+          "inMarketMed": 0.2504
+        }
+      ],
+      "rows": [
+        {
+          "code": "159206",
+          "name": "卫星ETF永赢",
+          "group": "watch",
+          "nonA": false,
+          "from": "2025-09-05",
+          "years": 1.23,
+          "rule": 0.363637,
+          "hold": -0.03093,
+          "ruleDd": -0.207086,
+          "holdDd": -0.558383,
+          "inMarket": 0.2804
+        },
+        {
+          "code": "516160",
+          "name": "新能源ETF南方",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.142165,
+          "hold": -0.171717,
+          "ruleDd": -0.233737,
+          "holdDd": -0.670064,
+          "inMarket": 0.2632
+        },
+        {
+          "code": "515790",
+          "name": "光伏ETF华泰柏瑞",
+          "group": "watch",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.114387,
+          "hold": -0.178913,
+          "ruleDd": -0.257966,
+          "holdDd": -0.668807,
+          "inMarket": 0.2723
+        },
+        {
+          "code": "515030",
+          "name": "新能源车ETF华夏",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.144254,
+          "hold": -0.144633,
+          "ruleDd": -0.282948,
+          "holdDd": -0.670387,
+          "inMarket": 0.2748
+        },
+        {
+          "code": "588000",
+          "name": "科创50ETF华夏",
+          "group": "hs",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.276365,
+          "hold": -0.011236,
+          "ruleDd": -0.243954,
+          "holdDd": -0.559765,
+          "inMarket": 0.2607
+        },
+        {
+          "code": "513130",
+          "name": "恒生科技ETF华泰柏瑞",
+          "group": "none",
+          "nonA": true,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.132304,
+          "hold": -0.098998,
+          "ruleDd": -0.209799,
+          "holdDd": -0.512791,
+          "inMarket": 0.2252
+        },
+        {
+          "code": "159967",
+          "name": "创业板成长ETF华夏",
+          "group": "hs",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.12668,
+          "hold": -0.102992,
+          "ruleDd": -0.227639,
+          "holdDd": -0.607595,
+          "inMarket": 0.2624
+        },
+        {
+          "code": "512720",
+          "name": "计算机ETF国泰",
+          "group": "watch",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.166815,
+          "hold": -0.060426,
+          "ruleDd": -0.190706,
+          "holdDd": -0.536262,
+          "inMarket": 0.2649
+        },
+        {
+          "code": "159755",
+          "name": "电池ETF广发",
+          "group": "hs",
+          "nonA": false,
+          "from": "2021-12-20",
+          "years": 4.94,
+          "rule": 0.106989,
+          "hold": -0.115177,
+          "ruleDd": -0.288372,
+          "holdDd": -0.641667,
+          "inMarket": 0.2857
+        },
+        {
+          "code": "159998",
+          "name": "计算机ETF天弘",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.159398,
+          "hold": -0.058211,
+          "ruleDd": -0.19384,
+          "holdDd": -0.52103,
+          "inMarket": 0.2566
+        },
+        {
+          "code": "588200",
+          "name": "科创芯片ETF嘉实",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2023-04-21",
+          "years": 3.6,
+          "rule": 0.407365,
+          "hold": 0.195248,
+          "ruleDd": -0.236631,
+          "holdDd": -0.541641,
+          "inMarket": 0.26
+        },
+        {
+          "code": "512670",
+          "name": "国防ETF鹏华",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.087328,
+          "hold": -0.114374,
+          "ruleDd": -0.233967,
+          "holdDd": -0.593443,
+          "inMarket": 0.2409
+        },
+        {
+          "code": "159851",
+          "name": "金融科技ETF华宝",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.182742,
+          "hold": -0.015646,
+          "ruleDd": -0.157141,
+          "holdDd": -0.521099,
+          "inMarket": 0.2153
+        },
+        {
+          "code": "515980",
+          "name": "人工智能ETF华富",
+          "group": "hs",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.250266,
+          "hold": 0.055167,
+          "ruleDd": -0.249981,
+          "holdDd": -0.493355,
+          "inMarket": 0.2632
+        },
+        {
+          "code": "513050",
+          "name": "中概互联网ETF易方达",
+          "group": "none",
+          "nonA": true,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.107106,
+          "hold": -0.086384,
+          "ruleDd": -0.148495,
+          "holdDd": -0.517949,
+          "inMarket": 0.2583
+        },
+        {
+          "code": "512200",
+          "name": "房地产ETF南方",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.059348,
+          "hold": -0.133023,
+          "ruleDd": -0.252792,
+          "holdDd": -0.61993,
+          "inMarket": 0.2772
+        },
+        {
+          "code": "159939",
+          "name": "信息技术ETF广发",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.211064,
+          "hold": 0.021405,
+          "ruleDd": -0.228183,
+          "holdDd": -0.492578,
+          "inMarket": 0.2624
+        },
+        {
+          "code": "512480",
+          "name": "半导体ETF国联安",
+          "group": "hs",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.212846,
+          "hold": 0.025345,
+          "ruleDd": -0.258016,
+          "holdDd": -0.589489,
+          "inMarket": 0.269
+        },
+        {
+          "code": "512760",
+          "name": "芯片ETF国泰",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.193536,
+          "hold": 0.009708,
+          "ruleDd": -0.251691,
+          "holdDd": -0.593137,
+          "inMarket": 0.2409
+        },
+        {
+          "code": "512170",
+          "name": "医疗ETF华宝",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.042366,
+          "hold": -0.140887,
+          "ruleDd": -0.220012,
+          "holdDd": -0.623249,
+          "inMarket": 0.2384
+        },
+        {
+          "code": "159852",
+          "name": "软件ETF嘉实",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.068547,
+          "hold": -0.10812,
+          "ruleDd": -0.2692,
+          "holdDd": -0.611475,
+          "inMarket": 0.2318
+        },
+        {
+          "code": "513180",
+          "name": "恒生科技ETF华夏",
+          "group": "none",
+          "nonA": true,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.077407,
+          "hold": -0.097552,
+          "ruleDd": -0.224803,
+          "holdDd": -0.515982,
+          "inMarket": 0.2137
+        },
+        {
+          "code": "512660",
+          "name": "军工ETF国泰",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.090295,
+          "hold": -0.081002,
+          "ruleDd": -0.182724,
+          "holdDd": -0.509485,
+          "inMarket": 0.2731
+        },
+        {
+          "code": "516750",
+          "name": "建材ETF富国",
+          "group": "none",
+          "nonA": false,
+          "from": "2022-05-09",
+          "years": 4.55,
+          "rule": 0.038996,
+          "hold": -0.129858,
+          "ruleDd": -0.240781,
+          "holdDd": -0.542169,
+          "inMarket": 0.3204
+        },
+        {
+          "code": "512880",
+          "name": "证券ETF国泰",
+          "group": "watch",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.142965,
+          "hold": -0.018976,
+          "ruleDd": -0.13372,
+          "holdDd": -0.373009,
+          "inMarket": 0.2616
+        },
+        {
+          "code": "516150",
+          "name": "稀土ETF嘉实",
+          "group": "hs",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.10979,
+          "hold": -0.049822,
+          "ruleDd": -0.208017,
+          "holdDd": -0.5738,
+          "inMarket": 0.2822
+        },
+        {
+          "code": "516520",
+          "name": "智能驾驶ETF华泰柏瑞",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.100463,
+          "hold": -0.058807,
+          "ruleDd": -0.224676,
+          "holdDd": -0.482003,
+          "inMarket": 0.2566
+        },
+        {
+          "code": "515000",
+          "name": "科技ETF华宝",
+          "group": "hs",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.160356,
+          "hold": 0.01289,
+          "ruleDd": -0.203767,
+          "holdDd": -0.511682,
+          "inMarket": 0.2607
+        },
+        {
+          "code": "159819",
+          "name": "人工智能ETF易方达",
+          "group": "hs",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.200762,
+          "hold": 0.063805,
+          "ruleDd": -0.235402,
+          "holdDd": -0.450528,
+          "inMarket": 0.2657
+        },
+        {
+          "code": "513090",
+          "name": "香港证券ETF易方达",
+          "group": "hs",
+          "nonA": true,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.17981,
+          "hold": 0.044172,
+          "ruleDd": -0.144026,
+          "holdDd": -0.429656,
+          "inMarket": 0.2764
+        },
+        {
+          "code": "512690",
+          "name": "酒ETF鹏华",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": -0.013557,
+          "hold": -0.143106,
+          "ruleDd": -0.348118,
+          "holdDd": -0.63936,
+          "inMarket": 0.2632
+        },
+        {
+          "code": "515210",
+          "name": "钢铁ETF国泰",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.045294,
+          "hold": -0.074203,
+          "ruleDd": -0.260449,
+          "holdDd": -0.448208,
+          "inMarket": 0.297
+        },
+        {
+          "code": "159865",
+          "name": "养殖ETF国泰",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.028317,
+          "hold": -0.085896,
+          "ruleDd": -0.13513,
+          "holdDd": -0.504167,
+          "inMarket": 0.245
+        },
+        {
+          "code": "159901",
+          "name": "深证100ETF易方达",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.053724,
+          "hold": -0.058471,
+          "ruleDd": -0.176178,
+          "holdDd": -0.480575,
+          "inMarket": 0.2599
+        },
+        {
+          "code": "159792",
+          "name": "港股通互联网ETF富国",
+          "group": "none",
+          "nonA": true,
+          "from": "2022-03-30",
+          "years": 4.66,
+          "rule": 0.035009,
+          "hold": -0.075674,
+          "ruleDd": -0.256798,
+          "holdDd": -0.586916,
+          "inMarket": 0.2272
+        },
+        {
+          "code": "159565",
+          "name": "汽车零部件ETF易方达",
+          "group": "watch",
+          "nonA": false,
+          "from": "2024-08-20",
+          "years": 2.27,
+          "rule": 0.235397,
+          "hold": 0.12563,
+          "ruleDd": -0.143594,
+          "holdDd": -0.391304,
+          "inMarket": 0.2982
+        },
+        {
+          "code": "516510",
+          "name": "云计算ETF易方达",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.164501,
+          "hold": 0.05715,
+          "ruleDd": -0.266824,
+          "holdDd": -0.511511,
+          "inMarket": 0.2492
+        },
+        {
+          "code": "159870",
+          "name": "化工ETF鹏华",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.017324,
+          "hold": -0.087614,
+          "ruleDd": -0.206867,
+          "holdDd": -0.537879,
+          "inMarket": 0.245
+        },
+        {
+          "code": "159667",
+          "name": "工业母机ETF国泰",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2023-04-21",
+          "years": 3.6,
+          "rule": 0.206322,
+          "hold": 0.106295,
+          "ruleDd": -0.250242,
+          "holdDd": -0.533188,
+          "inMarket": 0.3173
+        },
+        {
+          "code": "512070",
+          "name": "证券保险ETF易方达",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.11019,
+          "hold": 0.016687,
+          "ruleDd": -0.211255,
+          "holdDd": -0.314888,
+          "inMarket": 0.2723
+        },
+        {
+          "code": "515170",
+          "name": "食品饮料ETF华夏",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": -0.019288,
+          "hold": -0.110957,
+          "ruleDd": -0.286546,
+          "holdDd": -0.540107,
+          "inMarket": 0.2153
+        },
+        {
+          "code": "588170",
+          "name": "科创半导体ETF华夏",
+          "group": "watch",
+          "nonA": false,
+          "from": "2025-09-29",
+          "years": 1.16,
+          "rule": 0.481486,
+          "hold": 0.390539,
+          "ruleDd": -0.341267,
+          "holdDd": -0.58554,
+          "inMarket": 0.2643
+        },
+        {
+          "code": "159766",
+          "name": "旅游ETF富国",
+          "group": "none",
+          "nonA": false,
+          "from": "2022-01-19",
+          "years": 4.85,
+          "rule": -0.040822,
+          "hold": -0.12924,
+          "ruleDd": -0.363041,
+          "holdDd": -0.556907,
+          "inMarket": 0.267
+        },
+        {
+          "code": "512980",
+          "name": "传媒ETF广发",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.090801,
+          "hold": 0.002681,
+          "ruleDd": -0.262426,
+          "holdDd": -0.466717,
+          "inMarket": 0.2442
+        },
+        {
+          "code": "159883",
+          "name": "医疗器械ETF永赢",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": -0.041252,
+          "hold": -0.125408,
+          "ruleDd": -0.308149,
+          "holdDd": -0.523697,
+          "inMarket": 0.283
+        },
+        {
+          "code": "512400",
+          "name": "有色金属ETF南方",
+          "group": "watch",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.076096,
+          "hold": -0.007619,
+          "ruleDd": -0.312253,
+          "holdDd": -0.517694,
+          "inMarket": 0.2723
+        },
+        {
+          "code": "159869",
+          "name": "游戏ETF华夏",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.062659,
+          "hold": -0.014134,
+          "ruleDd": -0.232831,
+          "holdDd": -0.576855,
+          "inMarket": 0.2302
+        },
+        {
+          "code": "159992",
+          "name": "创新药ETF银华",
+          "group": "watch",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": -0.023603,
+          "hold": -0.100113,
+          "ruleDd": -0.274287,
+          "holdDd": -0.560089,
+          "inMarket": 0.2021
+        },
+        {
+          "code": "512010",
+          "name": "医药ETF易方达",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": -0.026719,
+          "hold": -0.102002,
+          "ruleDd": -0.302669,
+          "holdDd": -0.540419,
+          "inMarket": 0.2277
+        },
+        {
+          "code": "562500",
+          "name": "机器人ETF华夏",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2022-07-01",
+          "years": 4.41,
+          "rule": 0.076733,
+          "hold": 0.002482,
+          "ruleDd": -0.261815,
+          "holdDd": -0.382688,
+          "inMarket": 0.2439
+        },
+        {
+          "code": "159732",
+          "name": "消费电子ETF华夏",
+          "group": "hs",
+          "nonA": false,
+          "from": "2022-02-24",
+          "years": 4.76,
+          "rule": 0.09053,
+          "hold": 0.016742,
+          "ruleDd": -0.208752,
+          "holdDd": -0.527604,
+          "inMarket": 0.2208
+        },
+        {
+          "code": "516650",
+          "name": "有色金属ETF华夏",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-12-15",
+          "years": 4.95,
+          "rule": 0.087109,
+          "hold": 0.015072,
+          "ruleDd": -0.34065,
+          "holdDd": -0.508855,
+          "inMarket": 0.2575
+        },
+        {
+          "code": "159928",
+          "name": "消费ETF汇添富",
+          "group": "watch",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": -0.030125,
+          "hold": -0.100882,
+          "ruleDd": -0.27512,
+          "holdDd": -0.516051,
+          "inMarket": 0.1865
+        },
+        {
+          "code": "159566",
+          "name": "储能电池ETF易方达",
+          "group": "watch",
+          "nonA": false,
+          "from": "2024-08-12",
+          "years": 2.29,
+          "rule": 0.186636,
+          "hold": 0.116733,
+          "ruleDd": -0.169586,
+          "holdDd": -0.499397,
+          "inMarket": 0.2842
+        },
+        {
+          "code": "159326",
+          "name": "电网设备ETF华夏",
+          "group": "none",
+          "nonA": false,
+          "from": "2025-03-14",
+          "years": 1.71,
+          "rule": 0.177463,
+          "hold": 0.107718,
+          "ruleDd": -0.160179,
+          "holdDd": -0.437112,
+          "inMarket": 0.3173
+        },
+        {
+          "code": "512950",
+          "name": "央企改革ETF华夏",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.064086,
+          "hold": 0.014652,
+          "ruleDd": -0.169455,
+          "holdDd": -0.229651,
+          "inMarket": 0.3003
+        },
+        {
+          "code": "515220",
+          "name": "煤炭ETF国泰",
+          "group": "watch",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.126315,
+          "hold": 0.089339,
+          "ruleDd": -0.223393,
+          "holdDd": -0.307752,
+          "inMarket": 0.2525
+        },
+        {
+          "code": "159892",
+          "name": "恒生医药ETF华夏",
+          "group": "none",
+          "nonA": true,
+          "from": "2022-04-15",
+          "years": 4.62,
+          "rule": 0.075897,
+          "hold": 0.042797,
+          "ruleDd": -0.310595,
+          "holdDd": -0.490956,
+          "inMarket": 0.2426
+        },
+        {
+          "code": "159698",
+          "name": "粮食ETF鹏华",
+          "group": "none",
+          "nonA": false,
+          "from": "2024-02-21",
+          "years": 2.77,
+          "rule": 0.008109,
+          "hold": -0.019956,
+          "ruleDd": -0.170452,
+          "holdDd": -0.369205,
+          "inMarket": 0.3507
+        },
+        {
+          "code": "560080",
+          "name": "中药ETF汇添富",
+          "group": "none",
+          "nonA": false,
+          "from": "2023-04-12",
+          "years": 3.63,
+          "rule": -0.058452,
+          "hold": -0.082317,
+          "ruleDd": -0.249993,
+          "holdDd": -0.379061,
+          "inMarket": 0.2352
+        },
+        {
+          "code": "513120",
+          "name": "港股创新药ETF广发",
+          "group": "none",
+          "nonA": true,
+          "from": "2023-01-05",
+          "years": 3.89,
+          "rule": 0.041089,
+          "hold": 0.031816,
+          "ruleDd": -0.261066,
+          "holdDd": -0.481115,
+          "inMarket": 0.2089
+        },
+        {
+          "code": "159518",
+          "name": "标普油气ETF嘉实",
+          "group": "none",
+          "nonA": true,
+          "from": "2024-05-17",
+          "years": 2.53,
+          "rule": 0.041484,
+          "hold": 0.033896,
+          "ruleDd": -0.242781,
+          "holdDd": -0.389403,
+          "inMarket": 0.259
+        },
+        {
+          "code": "515050",
+          "name": "5G通信ETF华夏",
+          "group": "hs",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.111593,
+          "hold": 0.104471,
+          "ruleDd": -0.258974,
+          "holdDd": -0.599722,
+          "inMarket": 0.2137
+        },
+        {
+          "code": "588800",
+          "name": "科创100ETF华夏",
+          "group": "none",
+          "nonA": false,
+          "from": "2024-05-20",
+          "years": 2.52,
+          "rule": 0.219287,
+          "hold": 0.21524,
+          "ruleDd": -0.232108,
+          "holdDd": -0.489564,
+          "inMarket": 0.335
+        },
+        {
+          "code": "515880",
+          "name": "通信ETF国泰",
+          "group": "watch",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.17017,
+          "hold": 0.182856,
+          "ruleDd": -0.279349,
+          "holdDd": -0.615711,
+          "inMarket": 0.2129
+        },
+        {
+          "code": "159636",
+          "name": "港股通科技30ETF工银",
+          "group": "none",
+          "nonA": true,
+          "from": "2023-01-13",
+          "years": 3.87,
+          "rule": -0.049444,
+          "hold": -0.036329,
+          "ruleDd": -0.317528,
+          "holdDd": -0.509926,
+          "inMarket": 0.2476
+        },
+        {
+          "code": "560860",
+          "name": "工业有色ETF万家",
+          "group": "none",
+          "nonA": false,
+          "from": "2023-09-05",
+          "years": 3.23,
+          "rule": 0.082822,
+          "hold": 0.098102,
+          "ruleDd": -0.272005,
+          "holdDd": -0.502994,
+          "inMarket": 0.2266
+        },
+        {
+          "code": "161716",
+          "name": "招商双债增强债券（LOF）C",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.009481,
+          "hold": 0.030445,
+          "ruleDd": -0.013574,
+          "holdDd": -0.02324,
+          "inMarket": 0.2814
+        },
+        {
+          "code": "517520",
+          "name": "黄金股ETF永赢",
+          "group": "none",
+          "nonA": true,
+          "from": "2024-04-30",
+          "years": 2.58,
+          "rule": 0.076742,
+          "hold": 0.101459,
+          "ruleDd": -0.430751,
+          "holdDd": -0.54023,
+          "inMarket": 0.3195
+        },
+        {
+          "code": "159611",
+          "name": "电力ETF广发",
+          "group": "none",
+          "nonA": false,
+          "from": "2022-07-11",
+          "years": 4.38,
+          "rule": -0.009636,
+          "hold": 0.018816,
+          "ruleDd": -0.125898,
+          "holdDd": -0.199682,
+          "inMarket": 0.2265
+        },
+        {
+          "code": "513630",
+          "name": "港股低波红利ETF摩根",
+          "group": "none",
+          "nonA": true,
+          "from": "2024-06-12",
+          "years": 2.46,
+          "rule": 0.112221,
+          "hold": 0.141451,
+          "ruleDd": -0.064032,
+          "holdDd": -0.165116,
+          "inMarket": 0.2504
+        },
+        {
+          "code": "512800",
+          "name": "银行ETF华宝",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.036036,
+          "hold": 0.10087,
+          "ruleDd": -0.089554,
+          "holdDd": -0.23127,
+          "inMarket": 0.1122
+        },
+        {
+          "code": "512890",
+          "name": "红利低波ETF华泰柏瑞",
+          "group": "none",
+          "nonA": false,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.042338,
+          "hold": 0.107469,
+          "ruleDd": -0.088416,
+          "holdDd": -0.141593,
+          "inMarket": 0.2211
+        },
+        {
+          "code": "513310",
+          "name": "中韩半导体ETF华泰柏瑞",
+          "group": "cyb",
+          "nonA": false,
+          "from": "2023-06-26",
+          "years": 3.42,
+          "rule": 0.305846,
+          "hold": 0.375453,
+          "ruleDd": -0.15941,
+          "holdDd": -0.52116,
+          "inMarket": 0.2115
+        },
+        {
+          "code": "513750",
+          "name": "港股通非银ETF广发",
+          "group": "none",
+          "nonA": true,
+          "from": "2024-05-29",
+          "years": 2.5,
+          "rule": 0.060783,
+          "hold": 0.139074,
+          "ruleDd": -0.184119,
+          "holdDd": -0.313684,
+          "inMarket": 0.2697
+        },
+        {
+          "code": "518880",
+          "name": "黄金ETF华安",
+          "group": "none",
+          "nonA": true,
+          "from": "2021-11-29",
+          "years": 4.99,
+          "rule": 0.05952,
+          "hold": 0.155596,
+          "ruleDd": -0.201151,
+          "holdDd": -0.397765,
+          "inMarket": 0.2013
+        },
+        {
+          "code": "159687",
+          "name": "亚太精选ETF南方",
+          "group": "none",
+          "nonA": true,
+          "from": "2023-07-04",
+          "years": 3.4,
+          "rule": -0.034546,
+          "hold": 0.111275,
+          "ruleDd": -0.263269,
+          "holdDd": -0.344413,
+          "inMarket": 0.192
+        },
+        {
+          "code": "513290",
+          "name": "纳指生物科技ETF汇添富",
+          "group": "none",
+          "nonA": true,
+          "from": "2023-03-01",
+          "years": 3.74,
+          "rule": 0.029716,
+          "hold": 0.178669,
+          "ruleDd": -0.152482,
+          "holdDd": -0.257655,
+          "inMarket": 0.3014
+        },
+        {
+          "code": "159529",
+          "name": "标普消费ETF景顺",
+          "group": "none",
+          "nonA": true,
+          "from": "2024-08-06",
+          "years": 2.31,
+          "rule": -0.041802,
+          "hold": 0.115753,
+          "ruleDd": -0.306906,
+          "holdDd": -0.373012,
+          "inMarket": 0.214
+        },
+        {
+          "code": "513190",
+          "name": "港股通金融ETF华夏",
+          "group": "none",
+          "nonA": true,
+          "from": "2024-04-09",
+          "years": 2.63,
+          "rule": 0.076083,
+          "hold": 0.263614,
+          "ruleDd": -0.100203,
+          "holdDd": -0.140257,
+          "inMarket": 0.1014
+        },
+        {
+          "code": "159509",
+          "name": "纳指科技ETF景顺",
+          "group": "none",
+          "nonA": true,
+          "from": "2024-02-01",
+          "years": 2.82,
+          "rule": 0.135001,
+          "hold": 0.363727,
+          "ruleDd": -0.191941,
+          "holdDd": -0.304692,
+          "inMarket": 0.2129
+        }
+      ]
+    },
+    "periods": [
+      {
+        "from": "2019-01-01",
+        "to": "2021-11-29",
+        "label": "牛市",
+        "unit": "annual",
+        "n": 12,
+        "ruleMed": 0.05499,
+        "holdMed": 0.218958,
+        "higher": 2,
+        "within1": 3,
+        "ruleDdMed": -0.197006,
+        "holdDdMed": -0.269376,
+        "shallower": 11
+      },
+      {
+        "from": "2021-11-29",
+        "to": "2024-09-23",
+        "label": "慢熊",
+        "unit": "annual",
+        "n": 44,
+        "ruleMed": 0.017615,
+        "holdMed": -0.186227,
+        "higher": 41,
+        "within1": 41,
+        "ruleDdMed": -0.205454,
+        "holdDdMed": -0.506826,
+        "shallower": 44
+      },
+      {
+        "from": "2024-09-24",
+        "to": "2026-06-30",
+        "label": "大涨",
+        "unit": "annual",
+        "n": 60,
+        "ruleMed": 0.261376,
+        "holdMed": 0.294394,
+        "higher": 24,
+        "within1": 25,
+        "ruleDdMed": -0.154462,
+        "holdDdMed": -0.27115,
+        "shallower": 58
+      },
+      {
+        "from": "2026-07-01",
+        "to": "2026-11-27",
+        "label": "急跌",
+        "unit": "total",
+        "n": 63,
+        "ruleMed": -0.078475,
+        "holdMed": -0.248268,
+        "higher": 52,
+        "within1": 55,
+        "ruleDdMed": -0.091269,
+        "holdDdMed": -0.323824,
+        "shallower": 63
+      },
+      {
+        "from": "2019-01-01",
+        "to": "2026-11-27",
+        "label": "2019 年起合计",
+        "unit": "annual",
+        "n": 12,
+        "ruleMed": 0.068177,
+        "holdMed": 0.052911,
+        "higher": 6,
+        "within1": 7,
+        "ruleDdMed": -0.240488,
+        "holdDdMed": -0.531416,
+        "shallower": 12
+      },
+      {
+        "from": "2021-11-29",
+        "to": "2026-11-27",
+        "label": "近五年合计",
+        "unit": "annual",
+        "n": 44,
+        "ruleMed": 0.095632,
+        "holdMed": -0.054017,
+        "higher": 40,
+        "within1": 40,
+        "ruleDdMed": -0.233852,
+        "holdDdMed": -0.522398,
+        "shallower": 44
+      }
+    ]
+  }
+}

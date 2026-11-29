@@ -47,6 +47,7 @@ export const RESEARCH_MAP: MapRow[] = [
       { s: 'partial', text: 'ETF 择时 + 只认金叉（L-004 部分通过，影子运行）' },
       { s: 'fail', text: '同规则 2005–2010 确认（L-056）、缩量横盘突破（L-048）' },
       { s: 'doing', text: '空仓时改持红利低波（L-062，探索；2026-12 起并行记录）' },
+      { s: 'note', text: 'ETF 择时分时段回测（L-063，15 个指数与 81 只 ETF）' },
     ],
     hk: [{ s: 'todo', text: '没有做过' }],
   },
