@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { buildSnapshot, isChange, ratingRows, sortRows, summarize, tooManyFailures, yahooSymbol } from './us-analyst-ratings.mjs'
+
+globalThis.fetch = async () => { throw new Error('Network forbidden in offline tests') }
+
+const epoch = date => Date.parse(`${date}T14:00:00Z`) / 1000
+const summary = history => ({ upgradeDowngradeHistory: { history } })
+
+test('ratingRows keeps window, drops unchanged maintain/reiterate, nulls a zero prior target', () => {
+  const rows = ratingRows('AAA', summary([
+    { epochGradeDate: epoch('2026-11-27'), firm: 'Alpha', toGrade: 'Buy', fromGrade: 'Hold', action: 'up', currentPriceTarget: 425, priorPriceTarget: 0 },
+    { epochGradeDate: epoch('2026-11-26'), firm: 'Beta', toGrade: 'Buy', fromGrade: 'Buy', action: 'main', currentPriceTarget: 380, priorPriceTarget: 370 },
+    { epochGradeDate: epoch('2026-11-25'), firm: 'Gamma', toGrade: 'Neutral', fromGrade: 'Neutral', action: 'reit', currentPriceTarget: 50, priorPriceTarget: 50 },
+    { epochGradeDate: epoch('2026-11-24'), firm: 'Delta', toGrade: 'Overweight', fromGrade: '', action: 'init', currentPriceTarget: 99.999, priorPriceTarget: 0 },
+    { epochGradeDate: epoch('2026-11-01'), firm: 'Old', toGrade: 'Sell', fromGrade: 'Buy', action: 'down' },
+  ]), { since: '2026-11-17' })
+  assert.deepEqual(rows.map(row => row.firm), ['Alpha', 'Beta', 'Delta'])
+  assert.deepEqual(rows[0], { date: '2026-11-27', symbol: 'AAA', firm: 'Alpha', action: 'up', fromGrade: 'Hold', toGrade: 'Buy', priorTarget: null, target: 425 })
+  assert.equal(rows[2].fromGrade, null)
+  assert.equal(rows[2].target, 100)
+})
+
+test('isChange treats a grade change under "main" as a change', () => {
+  assert.equal(isChange({ action: 'main', fromGrade: 'Buy', toGrade: 'Hold' }), true)
+  assert.equal(isChange({ action: 'main', fromGrade: 'Buy', toGrade: 'Buy', priorTarget: null, target: 10 }), false)
+  assert.equal(isChange({ action: 'down' }), true)
+})
+
+test('sortRows: newest first, upgrades/downgrades/initiations before target-only changes', () => {
+  const sorted = sortRows([
+    { date: '2026-11-26', action: 'up', symbol: 'B', firm: 'x' },
+    { date: '2026-11-27', action: 'main', symbol: 'A', firm: 'x' },
+    { date: '2026-11-27', action: 'down', symbol: 'Z', firm: 'x' },
+    { date: '2026-11-27', action: 'up', symbol: 'Y', firm: 'x' },
+  ])
+  assert.deepEqual(sorted.map(row => row.symbol), ['Y', 'Z', 'A', 'B'])
+})
+
+test('summarize counts actions and target direction', () => {
+  assert.deepEqual(summarize([
+    { action: 'up', priorTarget: 10, target: 12 },
+    { action: 'main', priorTarget: 10, target: 8 },
+    { action: 'init', priorTarget: null, target: 8 },
+    { action: 'down', priorTarget: 10, target: 10 },
+  ]), { up: 1, down: 1, init: 1, targetUp: 1, targetDown: 1 })
+})
+
+test('buildSnapshot: asOf is the newest action date; symbols table only covers kept rows', () => {
+  const library = new Map([['AAA', { m: 'us', n: '甲公司' }], ['BBB', { m: 'adr', n: '' }], ['CCC', { m: 'us', n: '丙' }]])
+  const snapshot = buildSnapshot({
+    rows: [
+      { date: '2026-11-25', action: 'up', symbol: 'BBB', firm: 'f' },
+      { date: '2026-11-27', action: 'down', symbol: 'AAA', firm: 'f' },
+    ],
+    library, universe: 3, failed: 1, fetchedAt: '2026-11-27T22:00:00Z',
+  })
+  assert.equal(snapshot.asOf, '2026-11-27')
+  assert.deepEqual(snapshot.symbols, { AAA: { m: 'us', n: '甲公司' }, BBB: { m: 'adr', n: '' } })
+  assert.equal(snapshot.universe.failed, 1)
+  assert.equal(snapshot.truncated, false)
+  assert.equal(buildSnapshot({ rows: [], library, universe: 3, failed: 0, fetchedAt: 'x' }).asOf, null)
+})
+
+test('tooManyFailures and Yahoo symbol mapping', () => {
+  assert.equal(tooManyFailures(1, 580), false)
+  assert.equal(tooManyFailures(200, 580), true)
+  assert.equal(tooManyFailures(0, 0), true)
+  assert.equal(yahooSymbol('BRK.B'), 'BRK-B')
+})

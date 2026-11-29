@@ -1,6 +1,7 @@
 import React, { lazy } from 'react'
 import {
   Activity,
+  ArrowUpDown,
   CalendarDays,
   CandlestickChart,
   ChartNoAxesColumnIncreasing,
@@ -8,6 +9,8 @@ import {
   Layers3,
   ListChecks,
   Rocket,
+  TrendingUp,
+  UserCheck,
   Zap,
 } from 'lucide-react'
 import IpoPanel from './IpoPanel'
@@ -18,6 +21,9 @@ import LinkPanel from './LinkPanel'
 
 const VolumeSurgePanel = lazy(() => import('./VolumeSurgePanel'))
 const OptionsActivityPanel = lazy(() => import('./OptionsActivityPanel'))
+const InsiderPanel = lazy(() => import('./InsiderPanel'))
+const RatingsPanel = lazy(() => import('./RatingsPanel'))
+const TrendingPanel = lazy(() => import('./TrendingPanel'))
 
 const StockLookup = lazy(() => import('../stock-lookup/StockLookup'))
 
@@ -60,6 +66,7 @@ export const USDC_GROUPS: UsdcGroup[] = [
     items: [
       { id: 'movers', label: '涨跌幅与异动', hint: '当日涨幅榜、跌幅榜、成交额榜与成交量激增榜。', icon: icon(Activity), render: () => <MoversPanel /> },
       { id: 'volume-surge', label: '成交量激增与急速涨跌', hint: '收盘后扫描约 770 只美股：成交量达到 20 日均量 3 倍以上、单日涨跌 8% 以上、5 日涨跌 20% 以上。', icon: icon(Zap), render: () => <VolumeSurgePanel /> },
+      { id: 'trending', label: '今日热门股', hint: 'Yahoo 热门代码与 Reddit 讨论最多的股票（ApeWisdom 统计），附当日涨跌。', icon: icon(TrendingUp), render: () => <TrendingPanel /> },
       { id: 'sectors', label: '板块追踪', hint: '行业与主题 ETF 的区间涨跌，看资金往哪边轮动。', icon: icon(Layers3), render: () => <SectorPanel /> },
       { id: 'ipo', label: '新股上市', hint: '近期与即将上市的美股新股日历。', icon: icon(Rocket), render: () => <IpoPanel /> },
     ],
@@ -80,6 +87,8 @@ export const USDC_GROUPS: UsdcGroup[] = [
         id: 'earnings', label: '财报预测', hint: '未来六周财报日、一致预期、近四季超预期幅度与「这次要验证什么」。', icon: icon(CalendarDays),
         render: () => <LinkPanel to="/earnings" title="打开财报前瞻" text="财报日历按周排列，附一致预期、过去四季超预期幅度与已公布结果；候选池里的公司会标出来。" />,
       },
+      { id: 'insider', label: '公司内部交易', hint: '全市场高管与大股东的买入、卖出申报，标出多人同时买入；申报后约 2 个工作日公开。', icon: icon(UserCheck), render: () => <InsiderPanel /> },
+      { id: 'ratings', label: '分析师评级变动', hint: '本站公司库约 580 家美股最近 10 天的评级上调、下调与目标价变化。', icon: icon(ArrowUpDown), render: () => <RatingsPanel /> },
     ],
   },
 ]
