@@ -1,7 +1,7 @@
 import React from 'react'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { compareSpecs, parseCompare } from './compare'
 import StrategySpecView from './StrategySpecView'
 import { STRATEGY_SPECS } from './all'
@@ -186,5 +186,105 @@ describe('StrategySpecView 按需加载（不传 specs，与页面相同）', ()
     renderLazy('/invest/strategy/spec?v=3.0.0')
     expect(screen.queryByTestId('ss-loading')).toBeNull()
     expect(screen.getByTestId('ss-missing').textContent).toContain(`v${base.version}`)
+  })
+})
+
+describe('StrategySpecView 目录与手机首屏', () => {
+  /** 按给定顶边模拟各章位置（jsdom 无布局） */
+  function placeSections(tops: (index: number) => number): void {
+    base.sections.forEach((section, i) => {
+      const el = document.getElementById(`ss-${section.id}`)!
+      el.getBoundingClientRect = () => ({ top: tops(i), bottom: tops(i) + 400, left: 0, right: 0, width: 0, height: 400, x: 0, y: tops(i), toJSON: () => ({}) }) as DOMRect
+    })
+  }
+
+  it('侧栏目录列出全部章节，滚动后高亮当前章，浮动目录按钮显示同一章', () => {
+    // 同步执行帧回调并返回 0：下一次滚动不会被当成「已有待执行的帧」而跳过
+    const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(cb => { cb(0); return 0 })
+    renderAt('/invest/strategy/spec', [base])
+    const toc = screen.getByTestId('ss-toc')
+    const links = within(toc).getAllByRole('link')
+    expect(links).toHaveLength(base.sections.length)
+    // 还没有任何一章越过基准线：高亮第一章
+    placeSections(i => 600 + i * 400)
+    act(() => { window.dispatchEvent(new Event('scroll')) })
+    expect(links[0].getAttribute('aria-current')).toBe('location')
+
+    // 第三章顶边越过基准线（scroll-margin 0 + 容差 24），第四章还在下方
+    placeSections(i => (i < 3 ? -1000 + i * 400 : 600 + i * 400))
+    act(() => { window.dispatchEvent(new Event('scroll')) })
+    const third = base.sections[2]
+    expect(within(toc).getByRole('link', { name: third.title }).getAttribute('aria-current')).toBe('location')
+    expect(toc.querySelectorAll('[aria-current="location"]')).toHaveLength(1)
+    expect(screen.getByTestId('ss-toc-fab').textContent).toContain(third.title)
+    expect(screen.getByTestId('ss-toc-fab').getAttribute('aria-label')).toBe(`目录，当前：${third.title}`)
+    raf.mockRestore()
+  })
+
+  it('手机目录弹层：打开后聚焦当前章，Esc 关闭并把焦点还给按钮，点遮罩也能关闭', () => {
+    const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(cb => { cb(0); return 0 })
+    renderAt('/invest/strategy/spec', [base])
+    placeSections(i => (i < 2 ? -1000 + i * 400 : 600 + i * 400))
+    act(() => { window.dispatchEvent(new Event('scroll')) })
+    raf.mockRestore()
+    const fab = screen.getByTestId('ss-toc-fab')
+    expect(fab.getAttribute('aria-expanded')).toBe('false')
+    fab.focus()
+    fireEvent.click(fab)
+    const dialog = screen.getByRole('dialog', { name: '目录' })
+    expect(fab.getAttribute('aria-expanded')).toBe('true')
+    expect(within(dialog).getAllByRole('link')).toHaveLength(base.sections.length)
+    const current = within(dialog).getByRole('link', { name: base.sections[1].title })
+    expect(current.getAttribute('aria-current')).toBe('location')
+    expect(document.activeElement).toBe(current)
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(fab)
+
+    fireEvent.click(fab)
+    fireEvent.mouseDown(document.querySelector('.ui-dialog-overlay')!)
+    expect(screen.queryByRole('dialog')).toBeNull()
+
+    fireEvent.click(fab)
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: '关闭' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('手机目录弹层：点章节后关闭、跳到该章并把焦点移到章标题', () => {
+    renderAt('/invest/strategy/spec', [base])
+    fireEvent.click(screen.getByTestId('ss-toc-fab'))
+    const target = base.sections[4]
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('link', { name: target.title }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(window.location.hash).toBe(`#ss-${target.id}`)
+    expect(document.activeElement).toBe(screen.getByRole('heading', { level: 2, name: target.title }))
+  })
+
+  it('手机首屏版本行：默认收起，显示版本与日期；点开后展开版本选择与改动说明', () => {
+    renderAt('/invest/strategy/spec', specs)
+    const toggle = screen.getByTestId('ss-head-toggle')
+    expect(toggle.textContent).toContain('v9.9.0 现行')
+    expect(toggle.textContent).toContain('2027-01-01')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    for (const id of toggle.getAttribute('aria-controls')!.split(' ')) expect(document.getElementById(id)).toBeTruthy()
+    const body = document.querySelector('.ss-body')!
+    expect(body.classList.contains('is-head-open')).toBe(false)
+    // 版本选择与改动说明都在受控区域内（收起由样式隐藏）
+    expect(document.getElementById('ss-head-picker')!.contains(screen.getByTestId('ss-version-select'))).toBe(true)
+    expect(document.getElementById('ss-cover-details')!.textContent).toContain('测试：改执行节奏')
+
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(body.classList.contains('is-head-open')).toBe(true)
+    expect(toggle.textContent).toContain('收起')
+  })
+
+  it('对比时不显示版本行与目录按钮，版本选择照常可用', () => {
+    renderAt(`/invest/strategy/spec?compare=${base.version}..9.9.0`, specs)
+    expect(screen.getByTestId('ss-compare-summary')).toBeTruthy()
+    expect(screen.queryByTestId('ss-head-toggle')).toBeNull()
+    expect(screen.queryByTestId('ss-toc-fab')).toBeNull()
+    expect(screen.getByTestId('ss-version-select')).toBeTruthy()
   })
 })

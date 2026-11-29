@@ -1,57 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { scrollChildIntoViewX } from '../../hooks/useOverflowFade'
+import { useActiveSection } from './useActiveSection'
 
 export interface AnchorNavItem {
   readonly id: string
   readonly label: string
 }
 
-/** 区块顶边越过「吸顶导航下沿 + 容差」才算进入；容差覆盖 scroll-margin-top 比导航略高的落点 */
-export const ANCHOR_SLACK_PX = 24
-
-/**
- * 以吸顶导航下沿为基准：哪个区块顶边最后越过这条线，就高亮哪个。
- * 尚未越过任何区块时高亮第一项。
- */
-export function activeSectionFromTops(
-  sectionTops: number[],
-  ids: readonly string[],
-  navBottom: number,
-): string {
-  if (!ids.length) return ''
-  let active = ids[0]
-  for (let i = 0; i < sectionTops.length; i++) {
-    if (sectionTops[i] <= navBottom + 1) active = ids[i]
-  }
-  return active
-}
-
-/**
- * 量取各区块位置并决定高亮项。
- * - 基准线 = 导航下沿与区块 scroll-margin-top 中较大者 + 容差：点锚点跳转后，落点正好算「已越过」。
- * - 滚到页底时，最后一个区块即便很短、顶边到不了基准线，只要已露出就高亮它。
- */
-export function measureActiveSection(ids: readonly string[], nav: HTMLElement | null): string {
-  const navBottom = nav ? nav.getBoundingClientRect().bottom : 0
-  const els = ids.map(id => document.getElementById(id))
-  const tops = els.map(el => {
-    if (!el) return Number.POSITIVE_INFINITY
-    const margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0
-    // 把「越过 max(导航下沿, scroll-margin) + 容差」统一折算成越过 navBottom
-    const line = Math.max(navBottom, margin) + ANCHOR_SLACK_PX
-    return el.getBoundingClientRect().top - (line - navBottom)
-  })
-  let active = activeSectionFromTops(tops, ids, navBottom)
-
-  const doc = document.documentElement
-  const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2
-  const lastEl = els[els.length - 1]
-  if (atBottom && lastEl && window.scrollY > 0) {
-    const lastTop = lastEl.getBoundingClientRect().top
-    if (lastTop < window.innerHeight) active = ids[ids.length - 1]
-  }
-  return active
-}
+export { ANCHOR_SLACK_PX, activeSectionFromTops, measureActiveSection } from './useActiveSection'
 
 interface AnchorNavProps {
   items: readonly AnchorNavItem[]
@@ -74,30 +30,9 @@ export default function AnchorNav({
   classPrefix = 'anchor-nav',
   'data-testid': testId,
 }: AnchorNavProps): JSX.Element {
-  const [active, setActive] = useState<string>(items[0]?.id ?? '')
   const navRef = useRef<HTMLElement | null>(null)
   const scrollRef = useRef<HTMLDivElement | null>(null)
-  const ids = items.map(item => item.id).join('|')
-
-  useEffect(() => {
-    const idList = ids ? ids.split('|') : []
-    let frame = 0
-    const sync = (): void => {
-      frame = 0
-      setActive(measureActiveSection(idList, navRef.current))
-    }
-    const schedule = (): void => {
-      if (!frame) frame = requestAnimationFrame(sync)
-    }
-    sync()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    return () => {
-      if (frame) cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
-    }
-  }, [ids])
+  const active = useActiveSection(items.map(item => item.id), navRef)
 
   // 高亮项变化时只滚横条，不带动整页纵向滚动
   useEffect(() => {

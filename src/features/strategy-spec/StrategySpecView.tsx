@@ -1,6 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { TableWrap } from '../../components/ui'
+import { ChevronDown, ListOrdered } from 'lucide-react'
+import { Dialog, TableWrap } from '../../components/ui'
+import { useActiveSection } from '../../components/ui/useActiveSection'
 import { normalizeVersion } from './catalog'
 import { compareSpecs, parseCompare, type SectionDiff } from './compare'
 import { CURRENT_SPEC, SPEC_VERSIONS, currentSpec, findSpec, loadSpec, type SpecVersionInfo } from './index'
@@ -44,7 +46,8 @@ function Block({ block }: { block: SpecBlock }): JSX.Element {
 function Section({ section }: { section: SpecSection }): JSX.Element {
   return (
     <section className="ss-section" id={`ss-${section.id}`} aria-labelledby={`ss-${section.id}-title`}>
-      <h2 id={`ss-${section.id}-title`}>{section.title}</h2>
+      {/* tabIndex=-1：从手机目录跳转后把焦点移到章标题 */}
+      <h2 id={`ss-${section.id}-title`} tabIndex={-1}>{section.title}</h2>
       {section.blocks.map((block, i) => <Block key={i} block={block} />)}
     </section>
   )
@@ -64,15 +67,120 @@ function VersionMeta({ spec }: { spec: StrategySpec }): JSX.Element {
   )
 }
 
-function Toc({ spec }: { spec: StrategySpec }): JSX.Element {
+const sectionAnchor = (section: SpecSection): string => `ss-${section.id}`
+
+function TocList({ spec, active, onPick }: {
+  spec: StrategySpec
+  active: string
+  onPick?: (event: React.MouseEvent<HTMLAnchorElement>, id: string) => void
+}): JSX.Element {
   return (
-    <nav className="ss-toc" aria-label="说明书目录" data-testid="ss-toc">
-      <ol>
-        {spec.sections.map(section => (
-          <li key={section.id}><a href={`#ss-${section.id}`}>{section.title}</a></li>
-        ))}
-      </ol>
+    <ol>
+      {spec.sections.map(section => {
+        const id = sectionAnchor(section)
+        const current = active === id
+        return (
+          <li key={section.id}>
+            <a
+              href={`#${id}`}
+              className={current ? 'is-active' : undefined}
+              aria-current={current ? 'location' : undefined}
+              onClick={onPick ? event => onPick(event, id) : undefined}
+            >
+              {section.title}
+            </a>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+/** 宽屏右侧吸顶目录：高亮当前章，并把高亮项滚进目录自身的可视区（不带动整页） */
+function Toc({ spec, active }: { spec: StrategySpec; active: string }): JSX.Element {
+  const navRef = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    const box = navRef.current
+    const link = box?.querySelector<HTMLElement>('[aria-current="location"]')
+    if (!box || !link || box.scrollHeight <= box.clientHeight) return
+    const top = link.offsetTop
+    if (top < box.scrollTop || top + link.offsetHeight > box.scrollTop + box.clientHeight) {
+      box.scrollTop = Math.max(0, top - box.clientHeight / 2)
+    }
+  }, [active])
+  return (
+    <nav className="ss-toc" aria-label="说明书目录" data-testid="ss-toc" ref={navRef}>
+      <p className="ss-toc__title" aria-hidden="true">目录</p>
+      <TocList spec={spec} active={active} />
     </nav>
+  )
+}
+
+/**
+ * 窄屏浮动「目录」按钮（左下角，避开右下角回到顶部）：显示当前章，点开底部弹层列出全部章节。
+ * 点章节后关闭弹层、跳到该章并把焦点移到章标题；Esc、点遮罩或「关闭」也能关闭，焦点回到按钮。
+ */
+function TocSheet({ spec, active }: { spec: StrategySpec; active: string }): JSX.Element {
+  const [open, setOpen] = useState(false)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const pendingRef = useRef<string | null>(null)
+  const current = spec.sections.find(section => sectionAnchor(section) === active) ?? spec.sections[0]
+
+  useEffect(() => {
+    if (open) {
+      // Dialog 先聚焦第一个链接；改为聚焦当前章，长目录里直接看到自己读到哪
+      document.querySelector<HTMLElement>('.ss-toc-sheet [aria-current="location"]')?.focus()
+      return
+    }
+    const id = pendingRef.current
+    if (!id) return
+    pendingRef.current = null
+    // 此时弹层已关、背景滚动已解锁、焦点已还给按钮：再跳转并把焦点交给章标题
+    const target = document.getElementById(id)
+    if (!target) return
+    if (window.location.hash === `#${id}`) target.scrollIntoView?.({ block: 'start' })
+    else window.location.hash = id
+    target.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
+  }, [open])
+
+  return (
+    <>
+      <button
+        type="button"
+        ref={buttonRef}
+        className="ss-toc-fab"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-label={current ? `目录，当前：${current.title}` : '目录'}
+        onClick={() => setOpen(true)}
+        data-testid="ss-toc-fab"
+      >
+        <ListOrdered size={16} strokeWidth={2} aria-hidden="true" />
+        <span className="ss-toc-fab__label">目录</span>
+        {current ? <span className="ss-toc-fab__current">{current.title}</span> : null}
+      </button>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="目录"
+        size="sm"
+        className="ss-toc-sheet"
+        fallbackFocusRef={buttonRef}
+        actions={<button type="button" className="ss-picker__compare" onClick={() => setOpen(false)}>关闭</button>}
+      >
+        <nav aria-label="说明书目录" data-testid="ss-toc-sheet">
+          <TocList
+            spec={spec}
+            active={active}
+            onPick={(event, id) => {
+              event.preventDefault()
+              pendingRef.current = id
+              setOpen(false)
+            }}
+          />
+        </nav>
+      </Dialog>
+    </>
   )
 }
 
@@ -249,15 +357,39 @@ export default function StrategySpecView({ specs }: { specs?: StrategySpec[] }):
   const latest = library.latest
   const active = requestedSpec ?? latest
   const missing = !loading && !library.error && ((requested && !requestedSpec) || (compareVersions && !comparePair))
+  const reading = !loading && !comparePair
+  const activeSection = useActiveSection(reading ? active.sections.map(sectionAnchor) : [])
+  // 手机上版本选择与「这一版的改动」默认收进一行，点开再看
+  const [headOpen, setHeadOpen] = useState(false)
+  const bodyClass = ['ss-body', reading && 'ss-body--reading', headOpen && 'is-head-open'].filter(Boolean).join(' ')
 
   return (
-    <div className="ss-body">
-      <VersionPicker
-        versions={library.versions}
-        latest={latest.version}
-        active={requestedSpec ? requestedSpec.version : requested && loading ? normalizeVersion(requested) : latest.version}
-        comparing={Boolean(compareVersions && (comparePair || loading))}
-      />
+    <div className={bodyClass}>
+      {reading ? (
+        <button
+          type="button"
+          className="ss-head-toggle"
+          aria-expanded={headOpen}
+          aria-controls="ss-head-picker ss-cover-details"
+          onClick={() => setHeadOpen(value => !value)}
+          data-testid="ss-head-toggle"
+        >
+          <span className="ss-head-toggle__ver">v{active.version}{active.status === 'current' ? ' 现行' : ' 已归档'}</span>
+          <span aria-hidden="true">·</span>
+          <span>{active.date}</span>
+          <span aria-hidden="true">·</span>
+          <span className="ss-head-toggle__more">{headOpen ? '收起' : '更新内容与版本'}</span>
+          <ChevronDown className="ss-head-toggle__icon" size={16} strokeWidth={2} aria-hidden="true" />
+        </button>
+      ) : null}
+      <div id="ss-head-picker" className="ss-head-picker">
+        <VersionPicker
+          versions={library.versions}
+          latest={latest.version}
+          active={requestedSpec ? requestedSpec.version : requested && loading ? normalizeVersion(requested) : latest.version}
+          comparing={Boolean(compareVersions && (comparePair || loading))}
+        />
+      </div>
       {library.error ? (
         <p className="ss-note" role="status" data-testid="ss-load-error">这一版的正文没能加载（{library.error}），请刷新重试。</p>
       ) : null}
@@ -269,24 +401,31 @@ export default function StrategySpecView({ specs }: { specs?: StrategySpec[] }):
       ) : comparePair ? (
         <CompareView left={comparePair[0]} right={comparePair[1]} versions={library.versions} />
       ) : (
-        <>
-          {active.status === 'archived' ? (
-            <p className="ss-note" role="status" data-testid="ss-archived">
-              这是已归档的 v{active.version}，现行版本是 <Link to={`?v=${latest.version}`}>v{latest.version}</Link>。
-            </p>
-          ) : null}
-          <header className="ss-cover" data-testid="ss-cover">
-            <p className="ss-cover__kicker">{active.title} · v{active.version}</p>
-            <p className="ss-cover__summary">{active.summary}</p>
-            <VersionMeta spec={active} />
-            <div className="ss-changes">
-              <h2>这一版的改动</h2>
-              <ul className="ss-list">{active.changes.map(change => <li key={change}>{change}</li>)}</ul>
-            </div>
-          </header>
-          <Toc spec={active} />
-          {active.sections.map(section => <Section key={section.id} section={section} />)}
-        </>
+        <div className="ss-layout">
+          <div className="ss-main">
+            {active.status === 'archived' ? (
+              <p className="ss-note" role="status" data-testid="ss-archived">
+                这是已归档的 v{active.version}，现行版本是 <Link to={`?v=${latest.version}`}>v{latest.version}</Link>。
+              </p>
+            ) : null}
+            <header className="ss-cover" data-testid="ss-cover">
+              <p className="ss-cover__kicker">{active.title} · v{active.version}</p>
+              <p className="ss-cover__summary">{active.summary}</p>
+              <div id="ss-cover-details" className="ss-cover__details">
+                <VersionMeta spec={active} />
+                <div className="ss-changes">
+                  <h2>这一版的改动</h2>
+                  <ul className="ss-list">{active.changes.map(change => <li key={change}>{change}</li>)}</ul>
+                </div>
+              </div>
+            </header>
+            {active.sections.map(section => <Section key={section.id} section={section} />)}
+          </div>
+          <aside className="ss-aside">
+            <Toc spec={active} active={activeSection} />
+          </aside>
+          <TocSheet spec={active} active={activeSection} />
+        </div>
       )}
     </div>
   )

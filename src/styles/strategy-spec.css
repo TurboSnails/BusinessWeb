@@ -57,15 +57,102 @@
 
 .ss-changes h2 { margin: 8px 0 4px; font-size: 0.95rem; font-weight: 600; }
 
-.ss-toc {
-  margin: 0 0 22px;
-  padding: 12px 16px;
-  border-left: 3px solid var(--border-subtle, #e5e5e0);
+/* 目录：宽屏是右侧吸顶栏；窄屏收进左下角「目录」按钮 + 底部弹层 */
+.ss-layout { min-width: 0; }
+.ss-main { min-width: 0; }
+.ss-aside { display: none; }
+
+.ss-toc__title { margin: 0 0 8px; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text-secondary); }
+.ss-toc ol,
+.ss-toc-sheet ol { margin: 0; padding: 0; list-style: none; }
+.ss-toc a,
+.ss-toc-sheet a {
+  display: block;
+  color: var(--text-primary);
+  text-decoration: none;
+  line-height: 1.45;
 }
-.ss-toc ol { margin: 0; padding: 0; list-style: none; columns: 2 16rem; column-gap: 24px; }
-.ss-toc li { margin: 0 0 6px; break-inside: avoid; font-size: 0.9rem; }
-.ss-toc a { color: var(--text-primary); text-decoration: none; }
-.ss-toc a:hover { text-decoration: underline; }
+.ss-toc a:hover,
+.ss-toc-sheet a:hover { text-decoration: underline; }
+.ss-toc a.is-active,
+.ss-toc-sheet a.is-active { color: var(--accent-ink, var(--accent, #3b6d11)); font-weight: 600; }
+
+.ss-toc {
+  position: sticky;
+  top: calc(57px + 16px);
+  max-height: calc(100vh - 57px - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 4px 2px 0;
+}
+.ss-toc li { margin: 0; }
+.ss-toc a {
+  padding: 5px 0 5px 12px;
+  border-left: 2px solid var(--border-subtle, #e5e5e0);
+  font-size: 0.84rem;
+}
+.ss-toc a.is-active { border-left-color: var(--accent, #3b6d11); }
+
+.ss-toc-sheet a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm, 6px);
+  font-size: 0.95rem;
+}
+.ss-toc-sheet a.is-active { background: var(--accent-soft, rgba(59, 109, 17, 0.08)); }
+
+.ss-toc-fab {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* 右侧给回到顶部按钮（44px + 边距）留位 */
+  max-width: calc(100vw - 12px - 12px - 44px - 16px);
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-subtle, #e5e5e0);
+  border-radius: 999px;
+  background: var(--bg-card, #fff);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg, 0 8px 24px rgb(0 0 0 / 0.14));
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.ss-toc-fab:focus-visible { outline: 2px solid var(--accent-ink, #3b6d11); outline-offset: 3px; }
+.ss-toc-fab__label { flex: none; font-weight: 600; }
+.ss-toc-fab__current {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+}
+
+/* 版本行：只在手机上出现，点开显示版本选择与这一版的改动 */
+.ss-head-toggle { display: none; }
+
+@media (min-width: 1200px) {
+  .ss-body--reading { max-width: none; }
+  .ss-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .ss-aside { display: block; min-width: 0; }
+  .ss-toc-fab { display: none; }
+}
+
+@media (max-width: 1199px) {
+  /* 浮动目录按钮也会挡住页脚末行：页脚留出空间 */
+  .app:has(.ss-toc-fab) .site-footer { padding-bottom: calc(96px + var(--safe-bottom, 0px)); }
+}
 
 .ss-section { margin: 0 0 28px; scroll-margin-top: 90px; }
 .ss-section h2 {
@@ -120,8 +207,38 @@
 
 @media (max-width: 720px) {
   .ss-diff__cols { grid-template-columns: 1fr; }
-  .ss-toc ol { columns: 1; }
-  /* 手机上目录每项至少 40px 高，便于点按 */
-  .ss-toc li { margin: 0; }
-  .ss-toc a { display: flex; align-items: center; min-height: 40px; }
+
+  .ss-head-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    width: 100%;
+    min-height: 44px;
+    margin: 0 0 10px;
+    padding: 6px 12px;
+    border: 1px solid var(--border-subtle, #e5e5e0);
+    border-radius: var(--radius-sm, 6px);
+    background: var(--bg-card, #fff);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 0.86rem;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ss-head-toggle__ver { font-weight: 600; color: var(--accent-ink, var(--accent, #3b6d11)); }
+  .ss-head-toggle__more { color: var(--text-primary); }
+  .ss-head-toggle__icon { margin-left: auto; transition: transform 0.15s ease; }
+  .ss-head-toggle[aria-expanded='true'] .ss-head-toggle__icon { transform: rotate(180deg); }
+
+  /* 收起时：版本选择、封面眉题、版本信息与改动说明都藏起来，只留一句摘要 */
+  .ss-body--reading:not(.is-head-open) .ss-head-picker,
+  .ss-body--reading:not(.is-head-open) .ss-cover__details,
+  .ss-body--reading .ss-cover__kicker { display: none; }
+  .ss-body--reading .ss-cover { padding: 12px 14px; }
+  .ss-body--reading:not(.is-head-open) .ss-cover__summary { margin: 0; font-size: 0.98rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-head-toggle__icon { transition: none; }
 }
