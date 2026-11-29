@@ -27,6 +27,7 @@
     "preview": "vite preview",
     "build:pages": "node scripts/generate-blog-catalog.mjs && node scripts/build-company-index.mjs && node scripts/generate-sitemap.mjs && VITE_BASE_PATH=/BusinessWeb/ VITE_MARKET_DIRECT=true VITE_API_BASE=https://business-web-black.vercel.app vite build && node scripts/prune-dist-archive.mjs && node scripts/prepare-pages.mjs && node scripts/prerender-routes.mjs && VITE_BASE_PATH=/BusinessWeb/ node scripts/build-train.mjs",
     "test:functions": "node scripts/check-functions.mjs",
+    "check:links": "node scripts/check-links.mjs",
     "test:scripts": "node --test scripts/*.test.mjs server/functions/*.test.mjs",
     "knowledge:cloud": "node scripts/knowledge-cloud.mjs",
     "macro:update": "node scripts/macro-snapshot.mjs",

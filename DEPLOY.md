@@ -48,3 +48,7 @@
 ## 研究存档不随网站部署
 
 `public/research/` 里的数据刷新快照（`data-refresh-*`）、综合估值输入（`comprehensive-valuation-*`）和林奇输入（`lynch-inputs-*`）只保留在仓库：数据脚本和测试仍从 `public/` 读取，但构建后由 `scripts/prune-dist-archive.mjs` 从 `dist` 删除（约 146 MB），页面上指向它们的「来源」链接改为 GitHub 上的同一文件。规则只有一份，在 `src/features/research/archive.ts`（`ARCHIVE_PREFIXES`）；新增不需要随站部署的存档类型时改这里。页面运行时读取的目录（如 `future-trends-2026-10-09`）和需要渲染的研究报告不在此列。
+
+## 站内链接检查
+
+Vercel 与 GitHub Pages 对找不到的地址都会回退成首页 HTML（状态码 200），失效的站内链接从外面看不出来。`scripts/check-links.mjs` 在构建产物上检查所有预渲染页面里的站内链接：有扩展名的必须是 `dist` 里存在的文件，其余必须匹配 `src/App.tsx` 的路由或有对应的 `index.html`。Pages 工作流在 `build:pages` 之后运行它（`--base /BusinessWeb/`），发现失效链接即构建失败；本地构建后可用 `npm run check:links`。
