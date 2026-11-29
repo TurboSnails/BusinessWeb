@@ -1,0 +1,57 @@
+name: Update memory chip spot prices
+
+# 美股数据中心「存储芯片价格追踪」：public/data/memory-prices.json（scripts/memory-prices.mjs）。
+# 抓 DRAMeXchange 首页公开现货价表（DRAM 颗粒日更，台北时间约 18:10 收盘；内存条 / NAND 晶圆 / GDDR 等周更），
+# 按各表自己的报价日追加到历史，供面板画走势、算 1 日 / 1 周 / 1 月涨跌。源站历史图需会员，历史只能逐日积累。
+# 排程：UTC 11:20（台北 19:20，收盘报价已发布）周一至周五；UTC 01:50 周二至周六补跑一次（防 GitHub 排程漏跑）。
+# 页面结构变化或 DRAM 表缺失时脚本退出非 0、不写文件，巡检据此告警；报价未变（周末、假日）不提交。
+# cron 用 UTC：data-freshness 巡检按 UTC 解析排程。
+on:
+  schedule:
+    - cron: '20 11 * * 1-5'
+    - cron: '50 1 * * 2-6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: memory-prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Collect memory spot prices (DRAMeXchange)
+        run: node scripts/memory-prices.mjs
+      - name: Commit if changed
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/memory-prices.json
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(memory-prices): 更新存储芯片现货价 $(TZ=Asia/Taipei date +%Y-%m-%d)"
+          GIT_PUSH_RETRY_STRATEGY=theirs bash scripts/git-push-retry.sh
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Deploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

@@ -1,0 +1,56 @@
+name: Update US market news
+
+# 美股数据中心「美股新闻」：public/data/us-market-news.json（scripts/us-market-news.mjs）。
+# 来源与个股查询新闻相同（Yahoo Finance 新闻搜索），按大盘指数、宽基 ETF、大市值龙头合并去重，RSS 兜底。
+# 每天 4 次（UTC 00:17 / 12:17 / 16:17 / 21:17，约为纽约盘前、盘中、收盘后与晚间），周末照跑（周末也有新闻）。
+# 次数刻意不多：每次有变化都会提交一次，Vercel 构建按 scripts/vercel-ignore-build.sh 规则可能被触发，避免占用每日部署额度。
+# 全部来源失败时脚本退出非 0、不写文件，巡检据此告警；内容未变（除时间戳）不提交、不派发 Pages。
+# cron 用 UTC：data-freshness 巡检按 UTC 解析排程。
+on:
+  schedule:
+    - cron: '17 0,12,16,21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: us-market-news
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Collect US market news (Yahoo Finance)
+        run: node scripts/us-market-news.mjs
+      - name: Commit if changed
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/us-market-news.json
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(us-market-news): 更新美股新闻 $(TZ=America/New_York date '+%Y-%m-%d %H:%M')"
+          GIT_PUSH_RETRY_STRATEGY=theirs bash scripts/git-push-retry.sh
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Deploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

@@ -5,8 +5,11 @@ import {
   CalendarDays,
   CandlestickChart,
   ChartNoAxesColumnIncreasing,
+  Cpu,
   Flame,
   Layers3,
+  BellRing,
+  Newspaper,
   ListChecks,
   Rocket,
   TrendingUp,
@@ -24,6 +27,9 @@ const OptionsActivityPanel = lazy(() => import('./OptionsActivityPanel'))
 const InsiderPanel = lazy(() => import('./InsiderPanel'))
 const RatingsPanel = lazy(() => import('./RatingsPanel'))
 const TrendingPanel = lazy(() => import('./TrendingPanel'))
+const UsNewsPanel = lazy(() => import('./UsNewsPanel'))
+const FlashNewsPanel = lazy(() => import('./FlashNewsPanel'))
+const MemoryPricePanel = lazy(() => import('./MemoryPricePanel'))
 
 const StockLookup = lazy(() => import('../stock-lookup/StockLookup'))
 
@@ -89,6 +95,15 @@ export const USDC_GROUPS: UsdcGroup[] = [
       },
       { id: 'insider', label: '公司内部交易', hint: '全市场高管与大股东的买入、卖出申报，标出多人同时买入；申报后约 2 个工作日公开。', icon: icon(UserCheck), render: () => <InsiderPanel /> },
       { id: 'ratings', label: '分析师评级变动', hint: '本站公司库约 580 家美股最近 10 天的评级上调、下调与目标价变化。', icon: icon(ArrowUpDown), render: () => <RatingsPanel /> },
+    ],
+  },
+  {
+    id: 'news',
+    label: '资讯与产业',
+    items: [
+      { id: 'news', label: '美股新闻', hint: '大盘指数、宽基 ETF 与大市值龙头的相关新闻，每天更新约 4 次，保留原文标题。', icon: icon(Newspaper), render: () => <UsNewsPanel /> },
+      { id: 'flash', label: '全球快讯（7×24）', hint: '宏观、地缘、央行与公司要闻的滚动快讯，每 2 分钟自动刷新。', icon: icon(BellRing), render: () => <FlashNewsPanel /> },
+      { id: 'memory', label: '存储芯片价格', hint: 'DRAM 与 NAND 现货价走势和 1 日 / 1 周 / 1 月涨跌，跟踪存储行业的价格周期。', icon: icon(Cpu), render: () => <MemoryPricePanel /> },
     ],
   },
 ]

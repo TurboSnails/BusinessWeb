@@ -1,0 +1,71 @@
+/* 美股新闻、全球快讯、存储芯片价格三个面板（usdcf-*）；表格、图表沿用 us-data-center.css 的 usdc-* */
+.usdcf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 12px; }
+.usdcf-chips button { min-height: 34px; padding: 4px 12px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: .82rem; cursor: pointer; }
+.usdcf-chips button:hover { border-color: var(--accent); }
+.usdcf-chips button[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); font-weight: 650; }
+.usdcf-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.usdcf-toolbar .usdcf-chips { margin: 0; }
+.usdcf-switch { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; color: var(--text-secondary); font-size: .82rem; cursor: pointer; }
+.usdcf-switch input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+.usdcf-list { margin: 8px 0 0; padding: 0; list-style: none; }
+.usdcf-item { padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.usdcf-item:last-child { border-bottom: 0; }
+.usdcf-item__title { color: var(--text-primary); font-weight: 600; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
+.usdcf-item__title:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.usdcf-item__title:visited { color: var(--text-secondary); }
+.usdcf-item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 5px 0 0; color: var(--text-secondary); font-size: .76rem; }
+.usdcf-tickers { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.usdcf-ticker { display: inline-flex; align-items: center; min-height: 24px; padding: 0 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent-ink); font-size: .72rem; font-weight: 650; text-decoration: none; }
+.usdcf-ticker:hover { text-decoration: underline; }
+.usdcf-ticker--plain { background: var(--bg-primary); color: var(--text-secondary); font-weight: 500; }
+.usdcf-more { margin: 12px 0 4px; }
+.usdcf-foot { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
+
+.usdcf-flash__item { padding: 0; }
+.usdcf-flash__day { margin: 10px 0 2px; padding: 4px 0; color: var(--text-secondary); font-size: .74rem; font-weight: 700; letter-spacing: .04em; }
+.usdcf-flash__row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+.usdcf-flash__row time { color: var(--text-secondary); font-size: .8rem; font-variant-numeric: tabular-nums; line-height: 1.6; }
+.usdcf-flash__text { min-width: 0; }
+.usdcf-flash__title { margin: 0; line-height: 1.6; }
+.usdcf-flash__title a { color: var(--text-primary); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.usdcf-flash__title a:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.usdcf-flash__item.is-important .usdcf-flash__title a { color: #b54135; }
+.usdcf-flash__body { display: -webkit-box; margin: 4px 0 0; overflow: hidden; color: var(--text-secondary); font-size: .84rem; line-height: 1.65; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.usdcf-badge { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-ink); font-size: .7rem; font-weight: 700; line-height: 1.6; vertical-align: 1px; }
+.usdcf-badge--hot { background: color-mix(in srgb, #b54135 14%, var(--bg-card)); color: #b54135; }
+
+.usdcf-trend { margin: 4px 0 18px; }
+.usdcf-trend__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 6px; font-size: .86rem; }
+.usdcf-trend__head span { color: var(--text-secondary); font-size: .76rem; }
+.usdcf-trend__line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.usdcf-trend__dot { fill: var(--accent); }
+.usdcf-trend__note { margin: 4px 0 0; color: var(--text-secondary); font-size: .74rem; }
+.usdcf-mem-groups { display: grid; gap: 22px; }
+.usdcf-mem-group + .usdcf-mem-group { padding-top: 18px; border-top: 1px solid var(--border-subtle); }
+.usdcf-mem-group__head h3 { margin: 0; font-size: 1rem; }
+.usdcf-mem-group__head p { margin: 3px 0 8px; color: var(--text-secondary); font-size: .78rem; }
+.usdcf-mem-table th:first-child { width: 30%; }
+.usdcf-mem-name { display: inline; min-height: 32px; padding: 0; border: 0; background: transparent; color: var(--accent-ink); font: inherit; font-weight: 650; text-align: left; cursor: pointer; }
+.usdcf-mem-name:hover, .usdcf-mem-name[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 3px; }
+.usdcf-mem-table tr.is-selected > * { background: var(--bg-primary); }
+.usdcf-mem-price { font-weight: 650; }
+.usdcf-spark { display: inline-block; width: 96px; height: 28px; vertical-align: middle; }
+.usdcf-spark path { fill: none; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.usdcf-spark--up path { stroke: var(--usdc-up, #237a4b); }
+.usdcf-spark--down path { stroke: var(--usdc-down, #b54135); }
+.usdcf-spark--flat path { stroke: var(--text-secondary); }
+
+@media (max-width: 700px) {
+  .usdcf-chips button { min-height: 40px; }
+  .usdcf-flash__row { grid-template-columns: 2.9rem minmax(0, 1fr); gap: 8px; }
+  .usdcf-mem-table th:first-child { width: auto; }
+  .usdcf-mem-table tbody th { display: block; }
+  .usdcf-mem-table tbody th small { margin: 2px 0 0; text-align: left; }
+  .usdcf-mem-table .usdcf-mem-spark { grid-column: 1 / -1; }
+  .usdcf-spark { width: 140px; }
+}
+@media (pointer: coarse) {
+  .usdcf-mem-name { min-height: 44px; }
+  .usdcf-switch { min-height: 44px; }
+}
