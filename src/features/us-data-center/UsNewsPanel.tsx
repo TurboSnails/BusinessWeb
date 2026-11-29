@@ -8,8 +8,8 @@ import { formatNyTime, stockPath } from './format'
 import './feeds.css'
 
 const PAGE = 30
-/** 工作流每天刷新约 4 次；超过 12 小时没更新就提示 */
-const STALE_HOURS = 12
+/** 工作流每天刷新 2 次；超过 16 小时没更新就提示 */
+const STALE_HOURS = 16
 
 export default function UsNewsPanel(): JSX.Element {
   const { state, retry } = useStaticData('us-market-news.json', parseUsNews)
@@ -28,7 +28,7 @@ export default function UsNewsPanel(): JSX.Element {
     {state.status === 'loading' && <Loading label="正在读取新闻列表…" />}
     {state.status === 'error' && <LoadError detail={state.error} onRetry={retry} />}
     {data && <>
-      <p className="usdc-meta">列表更新：{formatNyTime(data.fetchedAt)}（纽约时间）<span>共 {data.items.length} 条，每天更新约 4 次，不是实时推送</span></p>
+      <p className="usdc-meta">列表更新：{formatNyTime(data.fetchedAt)}（纽约时间）<span>共 {data.items.length} 条，每天更新 2 次，不是实时推送</span></p>
       {age !== null && age > STALE_HOURS && <Callout tone="warn" className="usdc-filter">新闻列表已有 {Math.floor(age)} 小时没有更新，可能缺少最新消息；突发消息可看「全球快讯」。</Callout>}
       {data.searchFailed.length > 0 && <p className="usdc-source">本次有 {data.searchFailed.length} 个代码的新闻没有取到，列表可能不完整。</p>}
       {chips.length > 0 && <div className="usdcf-chips" role="group" aria-label="按相关代码筛选">

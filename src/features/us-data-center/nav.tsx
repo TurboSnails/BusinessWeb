@@ -107,7 +107,7 @@ export const USDC_GROUPS: UsdcGroup[] = [
     id: 'news',
     label: '资讯与产业',
     items: [
-      { id: 'news', label: '美股新闻', hint: '大盘指数、宽基 ETF 与大市值龙头的相关新闻，每天更新约 4 次，保留原文标题。', icon: icon(Newspaper), render: () => <UsNewsPanel /> },
+      { id: 'news', label: '美股新闻', hint: '大盘指数、宽基 ETF 与大市值龙头的相关新闻，每天更新 2 次，保留原文标题。', icon: icon(Newspaper), render: () => <UsNewsPanel /> },
       { id: 'flash', label: '全球快讯（7×24）', hint: '宏观、地缘、央行与公司要闻的滚动快讯，每 2 分钟自动刷新。', icon: icon(BellRing), render: () => <FlashNewsPanel /> },
       { id: 'memory', label: '存储芯片价格', hint: 'DRAM 与 NAND 现货价走势和 1 日 / 1 周 / 1 月涨跌，跟踪存储行业的价格周期。', icon: icon(Cpu), render: () => <MemoryPricePanel /> },
     ],

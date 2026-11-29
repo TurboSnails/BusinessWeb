@@ -2,13 +2,13 @@ name: Update US market news
 
 # 美股数据中心「美股新闻」：public/data/us-market-news.json（scripts/us-market-news.mjs）。
 # 来源与个股查询新闻相同（Yahoo Finance 新闻搜索），按大盘指数、宽基 ETF、大市值龙头合并去重，RSS 兜底。
-# 每天 4 次（UTC 00:17 / 12:17 / 16:17 / 21:17，约为纽约盘前、盘中、收盘后与晚间），周末照跑（周末也有新闻）。
+# 每天 2 次（UTC 12:17 / 21:17，约为纽约盘前与收盘后），周末照跑（周末也有新闻）；2026-11-29 从 4 次降到 2 次，节省 Vercel 每日部署额度。
 # 次数刻意不多：每次有变化都会提交一次，Vercel 构建按 scripts/vercel-ignore-build.sh 规则可能被触发，避免占用每日部署额度。
 # 全部来源失败时脚本退出非 0、不写文件，巡检据此告警；内容未变（除时间戳）不提交、不派发 Pages。
 # cron 用 UTC：data-freshness 巡检按 UTC 解析排程。
 on:
   schedule:
-    - cron: '17 0,12,16,21 * * *'
+    - cron: '17 12,21 * * *'
   workflow_dispatch:
 
 permissions:
