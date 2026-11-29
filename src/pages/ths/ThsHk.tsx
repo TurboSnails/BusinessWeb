@@ -7,11 +7,11 @@ import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import StockTable, { type Col } from '../../features/kpl-daban/StockTable'
 import { METHOD, SKIPPED, asThsHk, hkd, hkdMillion, signed, sumLast, tone, type AhRow, type HoldRow, type ShortRow, type ThsHkData, type TopTrade } from '../../features/ths-hk/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/ths-hk.css'
 
-const BASE = import.meta.env.BASE_URL
 const southRanges = [{ id: '20', label: '20 日' }, { id: '60', label: '60 日' }, { id: '250', label: '250 日' }]
 const indexRanges = [{ id: '1', label: '近 1 年' }, { id: '3', label: '近 3 年' }]
 const asOfLine = (d: string): string => `数据日期：${d}（收盘后）`
@@ -146,11 +146,7 @@ export default function ThsHk(): JSX.Element {
   const retry = () => { setLoading(true); setError(null); setData(null); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/ths-tab-hk.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('ths-tab-hk.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asThsHk(body)

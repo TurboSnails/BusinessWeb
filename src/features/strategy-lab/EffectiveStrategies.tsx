@@ -2,10 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCombinedStrategy } from '../combined-strategy/load'
 import { asEtfTiming, type EtfTiming } from '../etf-timing/model'
-
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
-const ETF_URL = `${BASE.endsWith('/') ? BASE : `${BASE}/`}data/etf-timing.json`
-const SHADOW_URL = `${BASE.endsWith('/') ? BASE : `${BASE}/`}data/vol-target-shadow.json`
+import { loadDataJson } from '../../utils/dataJson'
 
 type Shadow = { current: { date: string; sigma: number; sigmaStar: number; k: number; equityShare: number | null } | null; rows: { month: string }[] }
 
@@ -13,8 +10,7 @@ function VolShadowNow(): JSX.Element | null {
   const [data, setData] = useState<Shadow | null>(null)
   useEffect(() => {
     const controller = new AbortController()
-    fetch(SHADOW_URL, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadDataJson<Shadow>('vol-target-shadow.json', { signal: controller.signal })
       .then((body: Shadow) => { if (body && 'current' in body) setData(body) })
       .catch(() => {})
     return () => controller.abort()
@@ -35,8 +31,7 @@ function useEtfTimingLatest(): EtfLoad {
   const [load, setLoad] = useState<EtfLoad>({ state: 'loading' })
   useEffect(() => {
     const controller = new AbortController()
-    fetch(ETF_URL, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadDataJson<unknown>('etf-timing.json', { signal: controller.signal })
       .then((body: unknown) => {
         const data = asEtfTiming(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error' })

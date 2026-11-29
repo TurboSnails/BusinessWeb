@@ -6,11 +6,12 @@ import { PageTitle } from '../../components/ui/PageTabs'
 import JixingTabs, { JIXING_DISCLAIMER } from '../../features/jixing-tabs/JixingTabs'
 import { SampleFootnote, StatusBadge, StatusLegend, VALUATION_STATUS } from '../../features/jixing-tabs/StatusBadge'
 import {
-  asJixingTable, asJixingTableHist, GROUPS, histUrl, METHOD,
+  asJixingTable, asJixingTableHist, GROUPS, histFile, METHOD,
   type GroupFilter, type JixingTableData, type JixingTableHist, type ValuationRow, type ValuationStatus,
 } from '../../features/jixing-table/model'
 import { filterByQuery } from '../../features/jixing-tabs/search'
 import MoodChart from '../../features/market-mood/MoodChart'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-table.css'
 
@@ -59,8 +60,7 @@ function IndexDetail({ row, close }: { row: ValuationRow; close: () => void }): 
     const controller = new AbortController()
     setLoading(true)
     setError(false)
-    fetch(histUrl(row.code), { cache: 'no-cache', signal: controller.signal })
-      .then(res => res.ok ? res.json() : null)
+    loadDataJson<unknown>(histFile(row.code), { signal: controller.signal })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asJixingTableHist(body, row.code, row.date)
@@ -268,11 +268,7 @@ export default function JixingTable(): JSX.Element {
   const retry = () => { setLoading(true); setPageError(null); setData(null); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${import.meta.env.BASE_URL}data/jixing-table.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('jixing-table.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asJixingTable(body)

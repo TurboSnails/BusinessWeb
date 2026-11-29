@@ -11,6 +11,7 @@ import RelativePerformance from '../us-market/RelativePerformance'
 import WeeklyMarketBrief, { type BriefSignal } from '../us-market/WeeklyMarketBrief'
 import '../us-market/us-market.css'
 import { CN_FAMILY, CN_GUIDES } from './explain'
+import { loadDataJson } from '../../utils/dataJson'
 
 type CnGroup = 'broad' | 'style' | 'sector' | 'participants'
 const GROUPS: { id: CnGroup; label: string }[] = [
@@ -126,9 +127,9 @@ export default function CnMarketView() {
     const abort = new AbortController()
     const entries = Object.entries(FILES) as [keyof Snap, string][]
     Promise.allSettled(entries.map(async ([key, file]) => {
-      const res = await fetch(`${import.meta.env.BASE_URL}data/${file}`, { cache: 'no-cache', signal: abort.signal })
-      if (!res.ok) throw new Error(file)
-      return [key, await res.json()] as const
+      // 与观察盘风险预算等共享请求与会话缓存；点「刷新快照」（attempt>0）时跳过会话缓存重新确认
+      const data = await loadDataJson<unknown>(file, { signal: abort.signal, fresh: attempt > 0 }).catch(() => { throw new Error(file) })
+      return [key, data] as const
     })).then(results => {
       if (abort.signal.aborted) return
       setSnap(previous => ({ ...previous, ...Object.fromEntries(results.flatMap(r => r.status === 'fulfilled' ? [r.value] : [])) }))

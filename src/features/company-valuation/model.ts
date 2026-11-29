@@ -1,4 +1,5 @@
 import type { Company, Market } from '../../data/companies'
+import { loadDataJson } from '../../utils/dataJson'
 
 export interface CompanyValuation {
   key: string; market: Market; code: string; name: string; currency: string; asOf: string
@@ -83,9 +84,8 @@ export function parseValuationDocument(data: unknown, market: Market): Map<strin
 }
 export async function loadCompanyValuations(market: Market): Promise<Map<string, CompanyValuation>> {
   try {
-    const response = await fetch(`${import.meta.env.BASE_URL}data/company-valuations/${market}.json`)
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const document: unknown = await response.json()
+    // 共享读取器：并发共享、会话缓存（只读，解析只挑出通过校验的记录，不修改原对象）
+    const document = await loadDataJson<unknown>(`company-valuations/${market}.json`)
     const parsed = parseValuationDocument(document, market)
     if (!recordOf(document) || !Array.isArray(document.records) || parsed.size !== document.records.length) {
       console.warn(`[company-valuation] ${market}: 估值文档包含无效记录，仅展示通过校验的记录`)

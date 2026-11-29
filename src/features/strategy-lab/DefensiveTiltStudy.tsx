@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { TableWrap } from '../../components/ui'
+import { loadDataJson } from '../../utils/dataJson'
 import { CompareTable, fmtNum, type CompareCol, type CompareRow } from './LabTable'
 import { pct } from './LateCycleStudy'
 import data from './data/defensive-tilt.json'
-
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
-const SHADOW_URL = `${BASE.endsWith('/') ? BASE : `${BASE}/`}data/defensive-tilt-shadow.json`
 
 type Stats = { cagr: number | null; vol: number | null; sharpe: number | null; maxDd: number | null; L: number | null; turnover: number | null }
 type PId = 'P1' | 'P2'
@@ -93,8 +91,7 @@ function ShadowNow(): JSX.Element {
   const [load, setLoad] = useState<ShadowLoad>({ state: 'loading' })
   useEffect(() => {
     const controller = new AbortController()
-    fetch(SHADOW_URL, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadDataJson<unknown>('defensive-tilt-shadow.json', { signal: controller.signal })
       .then((body: unknown) => {
         const shadow = asShadow(body)
         setLoad(shadow ? { state: 'ok', data: shadow } : { state: 'error' })

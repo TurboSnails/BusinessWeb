@@ -6,9 +6,8 @@ import '../styles/strategy-spec.css'
 import '../styles/strategy-lab.css'
 import '../styles/strategy-lab-tabs.css'
 import '../styles/factor-lab.css'
+import { loadDataJson } from '../utils/dataJson'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
-const DATA_URL = `${BASE.endsWith('/') ? BASE : `${BASE}/`}data/factorlab.json`
 
 export const FACTOR_LAB_LEAD =
   '「因子」就是一条选股规则，比如「专挑便宜的」「专挑业绩超预期的」。这里把论文里的和我们自己想到的规则，拿 A 股、港股、美股的历史数据一条条检验，看哪些能长期跑赢大盘。只显示进度和结论，不是买卖建议；通过检验的规则也不会自动加入综合策略。'
@@ -107,9 +106,8 @@ function useFactorLab(): Load {
   const [load, setLoad] = useState<Load>({ state: 'loading' })
   useEffect(() => {
     const controller = new AbortController()
-    fetch(DATA_URL, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((body: FactorLabData) => setLoad(Array.isArray(body?.data) ? { state: 'ok', data: body } : { state: 'error' }))
+    loadDataJson<FactorLabData>('factorlab.json', { signal: controller.signal })
+      .then(body => setLoad(Array.isArray(body?.data) ? { state: 'ok', data: body } : { state: 'error' }))
       .catch(() => { if (!controller.signal.aborted) setLoad({ state: 'error' }) })
     return () => controller.abort()
   }, [])

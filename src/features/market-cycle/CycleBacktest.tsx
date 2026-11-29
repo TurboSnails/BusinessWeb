@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import React, { useEffect, useState } from 'react'
 import { MARKETS, type Market } from './engine'
+import { loadDataJson } from '../../utils/dataJson'
 
 // 「规则回测」：读 scripts/cycle-backtest.mjs 每周生成的 public/data/market-cycle-backtest.json，只展示、不重算。
 interface Perf { totalReturn: number | null; cagr: number | null; maxDrawdown: number | null; volatility: number | null; switches?: number }
@@ -104,8 +105,7 @@ export default function CycleBacktest({ market }: { market: Market }): JSX.Eleme
   const [data, setData] = useState<BacktestData | null | 'loading'>('loading')
   useEffect(() => {
     let alive = true
-    fetch(`${import.meta.env.BASE_URL}data/market-cycle-backtest.json`, { cache: 'no-cache' })
-      .then(r => (r.ok ? r.json() : null)).catch(() => null)
+    loadDataJson<unknown>('market-cycle-backtest.json').catch(() => null)
       .then((body: unknown) => { if (alive) setData(validBacktest(body) ? body : null) })
     return () => { alive = false }
   }, [])

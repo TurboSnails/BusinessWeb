@@ -8,10 +8,10 @@ import { PageTitle } from '../../components/ui/PageTabs'
 import { useUrlTab } from '../../hooks/useUrlTab'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import { asThsDatacenter, fixed, md, METHOD, money, pct, shares, tone, type BuybackRow, type CoveredStock, type HolderRank, type HolderRow, type IpoCal, type LiftRow, type ReportsBlock, type StockReport, type SubNew, type ThsDatacenter as Data } from '../../features/ths-datacenter/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/ths-datacenter.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 
 function useData(): { loading: boolean; data: Data | null; error: string | null; retry: () => void } {
   const [state, setState] = useState<{ loading: boolean; data: Data | null; error: string | null }>({ loading: true, data: null, error: null })
@@ -19,11 +19,7 @@ function useData(): { loading: boolean; data: Data | null; error: string | null;
   const retry = () => { setState({ loading: true, data: null, error: null }); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/ths-tab-datacenter.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('ths-tab-datacenter.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const data = asThsDatacenter(body)

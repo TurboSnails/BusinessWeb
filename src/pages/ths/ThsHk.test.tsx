@@ -65,11 +65,13 @@ describe('港股通与AH 页', () => {
       cleanup()
     }
   })
-  it('卸载时中止请求', () => {
+  it('卸载时只放弃等待：共享请求不取消，重新进入页面复用同一请求', () => {
     const fetcher = vi.fn((_url: string, _init: RequestInit) => new Promise(() => {}))
     vi.stubGlobal('fetch', fetcher)
     const page = renderPage(); page.unmount()
-    expect(fetcher.mock.calls[0][1].signal?.aborted).toBe(true)
+    expect(fetcher.mock.calls[0][1].signal?.aborted).toBe(false)
+    renderPage()
+    expect(fetcher).toHaveBeenCalledTimes(1)
   })
 
   it('失败 → 重试 → 成功', async () => {

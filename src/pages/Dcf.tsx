@@ -1,5 +1,6 @@
 import { Page } from '../components/ui'
 import { useEffect, useState } from "react";
+import { loadDataJson } from "../utils/dataJson";
 import { PageTitle } from "../components/ui/PageTabs";
 import {
   Building2,
@@ -259,18 +260,16 @@ export default function Dcf(): JSX.Element {
 
   useEffect(() => {
     let active = true;
-    fetch(`${(import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? "/"}data/market-cycle-report.json`, { cache: "no-cache" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((body: CycleReport | null) => { if (active && Array.isArray(body?.records)) setCycle(body); })
+    loadDataJson<CycleReport | null>("market-cycle-report.json")
+      .then((body) => { if (active && Array.isArray(body?.records)) setCycle(body); })
       .catch(() => undefined);
     return () => { active = false; };
   }, []);
 
   useEffect(() => {
     let active = true;
-    fetch(`${(import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? "/"}data/dcf-prefill.json`, { cache: "no-cache" })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((body: PrefillLibrary) => {
+    loadDataJson<PrefillLibrary>("dcf-prefill.json")
+      .then((body) => {
         if (!active || body?.schemaVersion !== 1 || !Array.isArray(body.items)) throw new Error("bad");
         setLibrary(body);
         // 从公司研究页带代码进来时，库里有就直接估算

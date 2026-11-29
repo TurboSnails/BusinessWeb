@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
+import { loadDataJson } from '../utils/dataJson'
 import { Link } from 'react-router-dom'
 import { Callout, Card, EmptyState, Page, PageToolbar, TableWrap } from '../components/ui'
 import { fmtPct } from '../features/etf-watch-pool/model'
 import '../features/etf-flow/etf-flow.css'
 
-const BASE = import.meta.env.BASE_URL
 
 type Kind = 'macd-good' | 'hs300-timing'
 
@@ -48,9 +48,8 @@ export default function EtfResearchListLab({ kind }: { kind: Kind }): JSX.Elemen
 
   useEffect(() => {
     let live = true
-    fetch(`${BASE}data/${meta.file}`, { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
-      .then((body: Pool) => { if (live) { if (!Array.isArray(body.items)) throw new Error('格式不对'); setData(body) } })
+    loadDataJson<Pool>(meta.file)
+      .then(body => { if (live) { if (!Array.isArray(body.items)) throw new Error('格式不对'); setData(body) } })
       .catch(e => { if (live) setError(e instanceof Error ? e.message : '加载失败') })
     return () => { live = false }
   }, [meta.file])

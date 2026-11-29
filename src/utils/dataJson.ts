@@ -9,6 +9,8 @@
 //
 // 共享结果是同一个对象：调用方只读，不得原地修改（需要改动时先复制）。
 //
+// 逐行留档（.jsonl）、Markdown 等文本文件用 loadDataText / loadSiteText，语义相同（缓存的是原文字符串）。
+//
 // 中止语义：调用方的 signal 只让「这个调用方」不再等待（立即以 AbortError 拒绝），
 // 不会取消底层共享请求——别的调用方可能还在等，下载完的结果也会进缓存供下次使用。
 // 底层请求只受自身超时约束（超时后拒绝并清掉进行中的记录，之后可重试）。
@@ -36,6 +38,11 @@ const ROOT = `${BASE.endsWith('/') ? BASE : `${BASE}/`}data/`
 /** public/data 下文件的站内地址（带部署 base path）。name 形如 'macro-us.json' 或 'sub/x.json'。 */
 export function dataJsonUrl(name: string): string {
   return `${ROOT}${name.replace(/^\/+/, '')}`
+}
+
+/** public 下任意静态文件的站内地址（带部署 base path）。path 形如 'notes/x.md'。 */
+export function siteFileUrl(path: string): string {
+  return `${BASE.endsWith('/') ? BASE : `${BASE}/`}${path.replace(/^\/+/, '')}`
 }
 
 /** 带 HTTP 状态的读取错误，便于调用方区分 404 与网络失败。 */
@@ -90,13 +97,15 @@ function untilAborted<T>(promise: Promise<T>, signal: AbortSignal | undefined): 
   })
 }
 
-async function request(url: string, fetcher: Fetcher, timeoutMs: number): Promise<unknown> {
+type Kind = 'json' | 'text'
+
+async function request(url: string, kind: Kind, fetcher: Fetcher, timeoutMs: number): Promise<unknown> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(new DOMException('请求超时', 'TimeoutError')), timeoutMs)
   try {
     const response = await fetcher(url, { cache: 'no-cache', signal: controller.signal })
     if (!response.ok) throw new DataJsonError(`HTTP ${response.status}`, response.status)
-    return await response.json()
+    return kind === 'json' ? await response.json() : await response.text()
   } finally {
     clearTimeout(timer)
   }
@@ -107,9 +116,27 @@ async function request(url: string, fetcher: Fetcher, timeoutMs: number): Promis
  * 并发共享、会话缓存、失败不缓存；见文件头注释。
  */
 export function loadDataJson<T = unknown>(name: string, options: LoadDataJsonOptions = {}): Promise<T> {
+  return load<T>('json', dataJsonUrl(name), options)
+}
+
+/**
+ * 读取 public/data/<name> 的原文（.jsonl 逐行留档等）。与 loadDataJson 同样并发共享、会话缓存、失败不缓存。
+ * 静态托管在文件缺失时可能回退成 index.html（200），调用方按内容自行判断（如以 '<' 开头视为缺失）。
+ */
+export function loadDataText(name: string, options: LoadDataJsonOptions = {}): Promise<string> {
+  return load<string>('text', dataJsonUrl(name), options)
+}
+
+/** 读取 public 下任意静态文本文件（如 notes/x.md）的原文；语义同 loadDataText。 */
+export function loadSiteText(path: string, options: LoadDataJsonOptions = {}): Promise<string> {
+  return load<string>('text', siteFileUrl(path), options)
+}
+
+function load<T>(kind: Kind, href: string, options: LoadDataJsonOptions): Promise<T> {
   const { signal, fresh = false, timeoutMs = DEFAULT_TIMEOUT_MS } = options
   const fetcher = options.fetcher ?? globalThis.fetch
-  const url = dataJsonUrl(name)
+  // 同一地址按 JSON 与原文分别缓存
+  const url = kind === 'json' ? href : `text:${href}`
   const store = storeFor(fetcher)
 
   if (!fresh && store.done.has(url)) {
@@ -120,7 +147,7 @@ export function loadDataJson<T = unknown>(name: string, options: LoadDataJsonOpt
 
   let pending = store.inflight.get(url)
   if (!pending) {
-    const created = request(url, fetcher, timeoutMs)
+    const created = request(href, kind, fetcher, timeoutMs)
     pending = created
     store.inflight.set(url, created)
     created.then(
@@ -140,6 +167,14 @@ export function loadDataJson<T = unknown>(name: string, options: LoadDataJsonOpt
 /** 判断错误是否只是调用方自己放弃等待（卸载等），这类错误不应显示给用户。 */
 export function isAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError'
+}
+
+/**
+ * 判断错误是否表示「数据文件尚未生成」：HTTP 404，或静态托管回退成 index.html 导致 JSON 解析失败。
+ * 供原先把这两种情况显示为「暂无数据」而不是报错的页面使用。
+ */
+export function isMissingDataError(error: unknown): boolean {
+  return (error instanceof DataJsonError && error.status === 404) || error instanceof SyntaxError
 }
 
 /** 测试用：清空所有会话缓存与进行中记录。 */

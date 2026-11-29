@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Segmented } from '../../components/ui/PageTabs'
 import { TableWrap } from '../../components/ui'
 import { RATING_REVIEW_ANCHOR } from './rating-review-anchor'
+import { loadDataJson } from '../../utils/dataJson'
 import './rating-review.css'
 
 // 研究方法页「评级复盘」：读 scripts/rating-review.mjs 每周生成的 public/data/rating-review.json，只展示、不计算。
@@ -16,7 +17,6 @@ export interface RatingReviewData {
 }
 type Scope = 'all' | 'cn' | 'hk' | 'us'
 const SCOPES: { id: Scope; label: string }[] = [{ id: 'all', label: '全部' }, { id: 'cn', label: 'A股' }, { id: 'hk', label: '港股' }, { id: 'us', label: '美股' }]
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 const pct = (v: number | undefined, digits = 1): string => (v == null ? '—' : `${v >= 0 ? '+' : ''}${(v * 100).toFixed(digits)}%`)
 
 export function validReview(v: unknown): v is RatingReviewData {
@@ -64,8 +64,7 @@ export default function RatingReview(): JSX.Element {
   const [scope, setScope] = useState<Scope>('all')
   useEffect(() => {
     let alive = true
-    fetch(`${BASE}data/rating-review.json`, { cache: 'no-cache' })
-      .then(r => (r.ok ? r.json() : null)).catch(() => null)
+    loadDataJson<unknown>('rating-review.json').catch(() => null)
       .then((body: unknown) => { if (alive) setData(validReview(body) ? body : null) })
     return () => { alive = false }
   }, [])

@@ -159,5 +159,5 @@ export function asJixingTableHist(v: unknown, code: string, asOf: string): Jixin
   }
 }
 
-export const histUrl = (code: string): string =>
-  `${import.meta.env.BASE_URL}data/jixing-table-hist-${code}.json`
+/** 单个行业历史文件在 public/data 下的文件名（交给 loadDataJson 读取） */
+export const histFile = (code: string): string => `jixing-table-hist-${code}.json`

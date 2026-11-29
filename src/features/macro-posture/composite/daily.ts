@@ -1,6 +1,7 @@
 // 懒加载 public/data/macro-posture-daily.json（每日档位，设计第 14 节）。
 // 时间线进入视口（或所在的折叠区展开、变得可见）时才请求；同一次页面会话只请求一次，失败后允许重试。
 import { useEffect, useState, type RefObject } from 'react'
+import { loadDataJson } from '../../../utils/dataJson'
 import type { DailyFile } from './types'
 
 export type DailyState =
@@ -24,18 +25,10 @@ export function isDailyFile(body: unknown): body is DailyFile {
     && Array.isArray(last) && typeof last[0] === 'string' && first[0] < last[0]
 }
 
-export async function loadDaily(fetcher: typeof fetch = fetch): Promise<DailyFile> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
-  try {
-    const response = await fetcher(DAILY_URL, { cache: 'no-cache', signal: controller.signal })
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const body: unknown = await response.json()
-    if (!isDailyFile(body)) throw new Error('数据结构异常')
-    return body
-  } finally {
-    clearTimeout(timer)
-  }
+export async function loadDaily(fetcher?: typeof fetch): Promise<DailyFile> {
+  const body = await loadDataJson<unknown>('macro-posture-daily.json', { fetcher, timeoutMs: TIMEOUT_MS })
+  if (!isDailyFile(body)) throw new Error('数据结构异常')
+  return body
 }
 
 let cache: Promise<DailyFile> | null = null

@@ -3,8 +3,8 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Card } from '../../components/ui'
 import { asHistoryExport, METHOD, searchHistory, type HistoryExport } from './model'
+import { loadDataJson } from '../../utils/dataJson'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 const SHOWN = 50
 type Load = { state: 'loading' } | { state: 'missing' } | { state: 'ok'; data: HistoryExport }
 
@@ -16,10 +16,9 @@ export default function HistorySearch({ asOf }: { asOf: string }): JSX.Element {
   const [date, setDate] = useState('')
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/kpl-daban-history.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(async r => {
-        if (!r.ok) { setLoad({ state: 'missing' }); return }
-        const body: unknown = await r.json().catch(() => undefined) // 单页应用回退的 index.html 不是 JSON，按缺失处理
+    // 请求失败、单页应用回退的 index.html（不是 JSON）、格式不对都按缺失处理
+    loadDataJson<unknown>('kpl-daban-history.json', { signal: controller.signal })
+      .then(body => {
         const data = asHistoryExport(body)
         setLoad(data ? { state: 'ok', data } : { state: 'missing' })
       })

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { loadSiteText } from '../utils/dataJson'
 import { ArrowLeft, NotebookText } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import { Page } from '../components/ui'
@@ -60,8 +61,8 @@ export default function NoteDetail(): JSX.Element {
     if (!note) return
     let cancelled = false
     setContent(null); setError(false)
-    fetch(`${import.meta.env.BASE_URL}notes/${note.slug}.md`)
-      .then(r => { if (!r.ok) throw new Error('not found'); return r.text() })
+    // 与 ETF 复盘表格里的笔记摘要共享请求与会话缓存
+    loadSiteText(`notes/${note.slug}.md`)
       .then(text => { if (!cancelled) setContent(text) })
       .catch(() => { if (!cancelled) setError(true) })
     return () => { cancelled = true }

@@ -6,10 +6,10 @@ import { PageTitle } from '../../components/ui/PageTabs'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { CATEGORIES, METHOD, SZSE_FALLBACK, WINDOWS, asThsEtf, splitText, tone, yi, yiShares, type EtfRow, type Rebalance, type ThsEtfData, type Window } from '../../features/ths-etf/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/ths-etf.css'
 
-const BASE = import.meta.env.BASE_URL
 const RANGES = [{ id: '20', label: '20 日' }, { id: '60', label: '60 日' }]
 const streakText = (x: number | null): string => x === null ? '—' : `${x} 天`
 
@@ -60,11 +60,7 @@ export default function ThsEtf(): JSX.Element {
   const [win, setWin] = useState<Window>('d1')
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/ths-tab-etf.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('ths-tab-etf.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asThsEtf(body)

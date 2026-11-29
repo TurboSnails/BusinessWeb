@@ -11,10 +11,10 @@ import {
   asKplRank, BOARD_WINDOW_DAYS, INST_WINDOW_DAYS, METHOD, NET_WINDOW_DAYS, STOCK_WINDOW_DAYS,
   type BoardRow, type KplRank as Data, type PopRow, type PopTopRow, type RangeRow,
 } from '../../features/kpl-rank/model'
+import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-rank.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type Load = { state: 'loading' } | { state: 'missing' } | { state: 'error'; message: string } | { state: 'ok'; data: Data }
 
 function useKplRank(): Load & { retry: () => void } {
@@ -23,16 +23,16 @@ function useKplRank(): Load & { retry: () => void } {
   const retry = () => { setLoad({ state: 'loading' }); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/kpl-rank.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(async r => {
-        if (r.status === 404) { setLoad({ state: 'missing' }); return }
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        let body: unknown
-        try { body = await r.json() } catch { return setLoad({ state: 'missing' }) } // 静态托管把缺失文件回退成 HTML 时也当作「还没有数据」
+    loadDataJson<unknown>('kpl-rank.json', { signal: controller.signal, fresh: attempt > 0 })
+      .then(body => {
         const data = asKplRank(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件格式不对' })
       })
-      .catch((e: unknown) => { if (!controller.signal.aborted) setLoad({ state: 'error', message: e instanceof Error ? e.message : '网络错误' }) })
+      .catch((e: unknown) => {
+        if (controller.signal.aborted) return
+        // 404 或静态托管把缺失文件回退成 HTML（JSON 解析失败）时当作「还没有数据」
+        setLoad(isMissingDataError(e) ? { state: 'missing' } : { state: 'error', message: e instanceof Error ? e.message : '网络错误' })
+      })
     return () => controller.abort()
   }, [attempt])
   return { ...load, retry }

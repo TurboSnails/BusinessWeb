@@ -1,6 +1,8 @@
 // L-057 前推影子记录的读取（研究中条目显示「前推记录 N 行」用）。只读、不校验哈希链（校验在写入脚本 scripts/erp-forward-record.mjs）。
 // 文件不存在时 Vercel 的 SPA 回退会返回 200 + index.html，所以按内容判断：不是 JSON 行就当作「尚无记录」。
 
+import { DataJsonError, loadDataText } from '../../utils/dataJson'
+
 export const L057_LEDGER_URL = `${import.meta.env.BASE_URL}data/erp-forward/l057.jsonl`
 
 export type L057Row = {
@@ -41,7 +43,11 @@ export function summarizeL057(text: string): L057Summary {
 }
 
 export async function fetchL057Summary(signal?: AbortSignal): Promise<L057Summary> {
-  const response = await fetch(L057_LEDGER_URL, { cache: 'no-store', signal })
-  if (!response.ok) return summarizeL057('')
-  return summarizeL057(await response.text())
+  // 与策略监控页签共享请求与会话缓存（按 ETag 确认）；HTTP 失败（含 404）当作尚无记录，网络错误与中止照常抛出
+  try {
+    return summarizeL057(await loadDataText('erp-forward/l057.jsonl', { signal }))
+  } catch (error) {
+    if (error instanceof DataJsonError) return summarizeL057('')
+    throw error
+  }
 }

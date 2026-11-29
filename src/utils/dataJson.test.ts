@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { DATA_JSON_CACHE_LIMIT, DataJsonError, dataJsonUrl, isAbortError, loadDataJson, resetDataJsonCache } from './dataJson'
+import { DATA_JSON_CACHE_LIMIT, DataJsonError, dataJsonUrl, isAbortError, isMissingDataError, loadDataJson, loadDataText, loadSiteText, resetDataJsonCache, siteFileUrl } from './dataJson'
 
 type Deferred = { resolve: (body: unknown) => void; reject: (error: unknown) => void; init?: RequestInit }
 
@@ -165,5 +165,64 @@ describe('loadDataJson', () => {
     } finally {
       vi.unstubAllGlobals()
     }
+  })
+})
+
+describe('loadDataText / loadSiteText', () => {
+  function textFetcher(body = 'line1\nline2\n') {
+    const spy = vi.fn(async (_url: string, _init?: RequestInit) => new Response(body, { status: 200 }))
+    return { fetcher: spy as unknown as typeof fetch, spy }
+  }
+
+  it('returns the raw text, revalidates via ETag and shares / caches like loadDataJson', async () => {
+    const { fetcher, spy } = textFetcher()
+    const [a, b] = await Promise.all([
+      loadDataText('crypto-forward/l039.jsonl', { fetcher }),
+      loadDataText('crypto-forward/l039.jsonl', { fetcher }),
+    ])
+    expect(a).toBe('line1\nline2\n')
+    expect(b).toBe(a)
+    expect(spy).toHaveBeenCalledTimes(1)
+    expect(spy).toHaveBeenCalledWith('/data/crypto-forward/l039.jsonl', expect.objectContaining({ cache: 'no-cache' }))
+    await loadDataText('crypto-forward/l039.jsonl', { fetcher })
+    expect(spy).toHaveBeenCalledTimes(1)
+    await loadDataText('crypto-forward/l039.jsonl', { fetcher, fresh: true })
+    expect(spy).toHaveBeenCalledTimes(2)
+  })
+
+  it('keeps text and JSON caches of the same file apart', async () => {
+    const { fetcher, spy } = textFetcher('{"a":1}')
+    expect(await loadDataText('x.json', { fetcher })).toBe('{"a":1}')
+    expect(await loadDataJson('x.json', { fetcher })).toEqual({ a: 1 })
+    expect(spy).toHaveBeenCalledTimes(2)
+  })
+
+  it('does not cache failures', async () => {
+    const spy = vi.fn()
+      .mockResolvedValueOnce(new Response('nope', { status: 404 }))
+      .mockResolvedValueOnce(new Response('ok', { status: 200 }))
+    const fetcher = spy as unknown as typeof fetch
+    await expect(loadDataText('x.jsonl', { fetcher })).rejects.toMatchObject({ status: 404 })
+    await expect(loadDataText('x.jsonl', { fetcher })).resolves.toBe('ok')
+  })
+
+  it('loadSiteText resolves against the site root', async () => {
+    const { fetcher, spy } = textFetcher('# note')
+    expect(siteFileUrl('/notes/a.md')).toBe('/notes/a.md')
+    expect(await loadSiteText('notes/a.md', { fetcher })).toBe('# note')
+    expect(spy).toHaveBeenCalledWith('/notes/a.md', expect.objectContaining({ cache: 'no-cache' }))
+  })
+})
+
+describe('isMissingDataError', () => {
+  it('treats 404 and the SPA index.html fallback (invalid JSON) as missing, other failures not', async () => {
+    const fetcher = vi.fn()
+      .mockResolvedValueOnce(new Response('', { status: 404 }))
+      .mockResolvedValueOnce(new Response('<!doctype html>', { status: 200 }))
+      .mockResolvedValueOnce(new Response('', { status: 500 })) as unknown as typeof fetch
+    const errors: unknown[] = []
+    for (let i = 0; i < 3; i += 1) await loadDataJson('x.json', { fetcher }).catch((e: unknown) => errors.push(e))
+    expect(errors.map(isMissingDataError)).toEqual([true, true, false])
+    expect(isMissingDataError(new TypeError('Failed to fetch'))).toBe(false)
   })
 })

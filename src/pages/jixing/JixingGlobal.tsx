@@ -8,10 +8,10 @@ import JixingTabs, { JIXING_DISCLAIMER } from '../../features/jixing-tabs/Jixing
 import { SampleFootnote, StatusBadge, VALUATION_STATUS } from '../../features/jixing-tabs/StatusBadge'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { METHOD, PE_CHART_CAP, asJixingGlobal, basisLabel, chartValue, fix, pct, type Gold, type JixingGlobalData, type ValRow, type ValState } from '../../features/jixing-global/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-global.css'
 
-const BASE = import.meta.env.BASE_URL
 const ym = (d: string): string => `${d.slice(2, 4)}/${Number(d.slice(5, 7))}`
 const SECTIONS = ['hk', 'global', 'gold'] as const
 type Section = (typeof SECTIONS)[number]
@@ -138,11 +138,7 @@ export default function JixingGlobal(): JSX.Element {
   const [section, setSection] = useUrlTab<Section>('section', SECTIONS, 'hk')
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/jixing-global.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('jixing-global.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asJixingGlobal(body)

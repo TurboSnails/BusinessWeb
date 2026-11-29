@@ -21,6 +21,7 @@ import '../styles/home.css'
 import '../styles/investment-plan.css'
 import { Page } from '../components/ui'
 import { paletteShortcut } from '../utils/shortcut'
+import { loadDataJson } from '../utils/dataJson'
 
 const SHORTCUT = paletteShortcut()
 
@@ -58,9 +59,7 @@ function TodayStrip(): JSX.Element | null {
     setRefs({ status: 'loading', values: new Map(), complete: false })
     const load = async (): Promise<void> => {
       try {
-        const response = await fetch(`${import.meta.env.BASE_URL}data/company-refs.json`, { cache: 'no-cache' })
-        if (!response.ok) throw new Error(String(response.status))
-        const body = await response.json() as { version?: unknown; items?: unknown }
+        const body = await loadDataJson<{ version?: unknown; items?: unknown }>('company-refs.json')
         if (body.version !== 1 || !body.items || typeof body.items !== 'object' || Array.isArray(body.items)) throw new Error('invalid')
         const records = body.items as Record<string, { v?: unknown }>
         const values = new Map<string, boolean>()

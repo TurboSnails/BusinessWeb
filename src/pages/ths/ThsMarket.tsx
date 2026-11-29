@@ -6,10 +6,10 @@ import { PageTitle } from '../../components/ui/PageTabs'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { METHOD, asThsMarket, fix, pct, signedPct, signedYi, tone, yi, zoneClass, type Overseas, type OverseasItem, type ThsMarketData, type ValRow } from '../../features/ths-market/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/ths-market.css'
 
-const BASE = import.meta.env.BASE_URL
 const ym = (d: string): string => `${d.slice(2, 4)}/${Number(d.slice(5, 7))}`
 const mmd = (m: string): string => `${m.slice(2, 4)}年${Number(m.slice(5, 7))}月`
 
@@ -228,11 +228,7 @@ export default function ThsMarket(): JSX.Element {
   const retry = () => { setLoading(true); setError(null); setData(null); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/ths-tab-market.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('ths-tab-market.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asThsMarket(body)

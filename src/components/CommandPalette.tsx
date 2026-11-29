@@ -11,6 +11,7 @@ import {
   type SearchablePage,
 } from '../data/siteMap'
 import { readRecent } from '../features/recent-pages/store'
+import { loadDataJson } from '../utils/dataJson'
 import { isAbsoluteUrl, isNotesPath, isStaticToolPath } from '../data/notesLinks'
 import '../styles/command-palette.css'
 
@@ -47,9 +48,7 @@ type CompanyIndexState =
 const COMPANY_LIMIT = 8
 
 async function fetchCompanyIndex(): Promise<CompanyIndexEntry[]> {
-  const res = await fetch(`${import.meta.env.BASE_URL}data/company-index.json`)
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  const data = (await res.json()) as { items?: unknown }
+  const data = await loadDataJson<{ items?: unknown }>('company-index.json')
   if (!Array.isArray(data.items)) throw new Error('索引格式不对')
   return data.items as CompanyIndexEntry[]
 }

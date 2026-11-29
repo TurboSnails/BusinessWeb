@@ -12,10 +12,10 @@ import {
   MAP_GROUPS, METHOD, fmtPct, fromGlobalRow, fromTableRow, statusClass,
   type MapCell, type MapGroupFilter,
 } from '../../features/jixing-map/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-map.css'
 
-const BASE = import.meta.env.BASE_URL
 
 function CellLink({ c }: { c: MapCell }): JSX.Element {
   const metric = c.basis === 'pb' ? 'PB' : 'PE'
@@ -69,11 +69,7 @@ export default function JixingMap(): JSX.Element {
 
   useEffect(() => {
     const c = new AbortController()
-    const loadJson = async (name: string): Promise<unknown> => {
-      const r = await fetch(`${BASE}data/${name}`, { cache: 'no-cache', signal: c.signal })
-      if (!r.ok) throw new Error(`HTTP ${r.status}`)
-      return r.json()
-    }
+    const loadJson = (name: string): Promise<unknown> => loadDataJson<unknown>(name, { signal: c.signal, fresh: attempt > 0 })
     Promise.all([
       loadJson('jixing-table.json'),
       loadJson('jixing-global.json').catch(() => null), // 全球可选；主表失败才整页报错

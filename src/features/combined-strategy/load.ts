@@ -1,5 +1,6 @@
 // 读取 public/data/combined-strategy.json（manager 维护契约）。页面只用本次加载。
 import { useCallback, useEffect, useState } from 'react'
+import { loadDataJson } from '../../utils/dataJson'
 import type { CombinedStrategyFile } from './types'
 
 export type CombinedStrategyState =
@@ -22,18 +23,11 @@ function isCombinedStrategy(body: unknown): body is CombinedStrategyFile {
     && Array.isArray(file.timeline)
 }
 
-export async function loadCombinedStrategy(fetcher: typeof fetch = fetch): Promise<CombinedStrategyFile> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
-  try {
-    const response = await fetcher(COMBINED_STRATEGY_URL, { cache: 'no-cache', signal: controller.signal })
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const body: unknown = await response.json()
-    if (!isCombinedStrategy(body)) throw new Error('数据结构异常')
-    return body
-  } finally {
-    clearTimeout(timer)
-  }
+/** fresh：跳过会话缓存（重试时用，格式不对的文件已被解析缓存，不跳过会一直读到同一份） */
+export async function loadCombinedStrategy(fetcher?: typeof fetch, fresh = false): Promise<CombinedStrategyFile> {
+  const body = await loadDataJson<unknown>('combined-strategy.json', { fetcher, fresh, timeoutMs: TIMEOUT_MS })
+  if (!isCombinedStrategy(body)) throw new Error('数据结构异常')
+  return body
 }
 
 let cache: Promise<CombinedStrategyFile> | null = null
@@ -49,7 +43,7 @@ export function useCombinedStrategy(fetcher?: typeof fetch): CombinedStrategySta
   }, [])
   useEffect(() => {
     let alive = true
-    const request = fetcher ? loadCombinedStrategy(fetcher) : (cache ??= loadCombinedStrategy())
+    const request = fetcher ? loadCombinedStrategy(fetcher, attempt > 0) : (cache ??= loadCombinedStrategy(undefined, attempt > 0))
     request.then(
       data => { if (alive) setState({ status: 'ready', data }) },
       (error: unknown) => {

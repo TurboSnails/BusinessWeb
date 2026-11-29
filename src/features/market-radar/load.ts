@@ -1,6 +1,7 @@
 // 读取 public/data/market-radar.json（manager 维护契约）。页面只用本次加载。
 // 综合策略页只需要当前读数，读同时生成的 market-radar-summary.json（约 9 KB，完整文件约 1.5 MB）。
 import { useCallback, useEffect, useState } from 'react'
+import { loadDataJson } from '../../utils/dataJson'
 import type { RadarFile, RadarSummaryFile } from './types'
 
 export type LoadState<T> =
@@ -59,22 +60,15 @@ function isRadarSummary(body: unknown): body is RadarSummaryFile {
   return true
 }
 
-async function fetchJson<T>(url: string, guard: (body: unknown) => body is T, fetcher: typeof fetch): Promise<T> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
-  try {
-    const response = await fetcher(url, { cache: 'no-cache', signal: controller.signal })
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const body: unknown = await response.json()
-    if (!guard(body)) throw new Error(STALE_DATA_MESSAGE)
-    return body
-  } finally {
-    clearTimeout(timer)
-  }
+async function fetchJson<T>(name: string, guard: (body: unknown) => body is T, fetcher: typeof fetch | undefined, fresh: boolean): Promise<T> {
+  const body = await loadDataJson<unknown>(name, { fetcher, fresh, timeoutMs: TIMEOUT_MS })
+  if (!guard(body)) throw new Error(STALE_DATA_MESSAGE)
+  return body
 }
 
-export function loadRadar(fetcher: typeof fetch = fetch): Promise<RadarFile> {
-  return fetchJson(RADAR_URL, isRadar, fetcher)
+/** fresh：跳过会话缓存（重试时用，格式过旧的文件已被解析缓存，不跳过会一直读到同一份） */
+export function loadRadar(fetcher?: typeof fetch, fresh = false): Promise<RadarFile> {
+  return fetchJson('market-radar.json', isRadar, fetcher, fresh)
 }
 
 /** 完整文件投影成摘要（摘要缺失或格式过旧时的退路） */
@@ -88,16 +82,16 @@ export function toRadarSummary(file: RadarFile): RadarSummaryFile {
 }
 
 /** 先读摘要；摘要取不到（尚未部署、静态托管兜底页返回 HTML 等）时退回完整文件。 */
-export async function loadRadarSummary(fetcher: typeof fetch = fetch): Promise<RadarSummaryFile> {
+export async function loadRadarSummary(fetcher?: typeof fetch, fresh = false): Promise<RadarSummaryFile> {
   try {
-    return await fetchJson(RADAR_SUMMARY_URL, isRadarSummary, fetcher)
+    return await fetchJson('market-radar-summary.json', isRadarSummary, fetcher, fresh)
   } catch {
-    return toRadarSummary(await loadRadar(fetcher))
+    return toRadarSummary(await loadRadar(fetcher, fresh))
   }
 }
 
 /** 同一次页面会话内只请求一次；失败后允许 retry() 再拉。 */
-function makeCachedHook<T>(load: (fetcher?: typeof fetch) => Promise<T>) {
+function makeCachedHook<T>(load: (fetcher?: typeof fetch, fresh?: boolean) => Promise<T>) {
   let cache: Promise<T> | null = null
   function useCached(fetcher?: typeof fetch): LoadState<T> & { retry: () => void } {
     const [state, setState] = useState<LoadState<T>>({ status: 'loading' })
@@ -109,7 +103,7 @@ function makeCachedHook<T>(load: (fetcher?: typeof fetch) => Promise<T>) {
     }, [])
     useEffect(() => {
       let alive = true
-      const request = fetcher || attempt > 0 ? load(fetcher) : (cache ??= load())
+      const request = fetcher || attempt > 0 ? load(fetcher, attempt > 0) : (cache ??= load())
       request.then(
         data => { if (alive) setState({ status: 'ready', data }) },
         (error: unknown) => {

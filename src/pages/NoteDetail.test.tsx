@@ -27,7 +27,7 @@ describe('NoteDetail', () => {
     await waitFor(() => expect(screen.getByText('小标题')).toBeTruthy())
     expect(screen.getByRole('columnheader', { name: '列A' })).toBeTruthy()
     expect(document.querySelector('td br')).not.toBeNull()
-    expect(f).toHaveBeenCalledWith(expect.stringMatching(/notes\/robotics-industry-research\.md$/))
+    expect(f).toHaveBeenCalledWith(expect.stringMatching(/notes\/robotics-industry-research\.md$/), expect.anything())
     expect(screen.queryByRole('link', { name: '打开完整报告' })).toBeNull()
   })
 

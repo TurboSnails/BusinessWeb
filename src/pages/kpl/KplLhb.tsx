@@ -9,10 +9,10 @@ import { PageTitle } from '../../components/ui/PageTabs'
 import KplTabs, { KPL_DISCLAIMER } from '../../features/market-mood/KplTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { asKplLhb, METHOD, SEAT_TAG, type DeptRow, type KplLhb as Data, type LhbStock, type Reason, type Seat } from '../../features/kpl-lhb/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-lhb.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; data: Data }
 
 function useKplLhb(): Load & { retry: () => void } {
@@ -21,8 +21,7 @@ function useKplLhb(): Load & { retry: () => void } {
   const retry = () => { setLoad({ state: 'loading' }); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/kpl-lhb.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadDataJson<unknown>('kpl-lhb.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         const data = asKplLhb(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件格式不对' })

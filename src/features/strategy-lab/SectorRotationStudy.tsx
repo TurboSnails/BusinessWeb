@@ -1,11 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import { TableWrap } from '../../components/ui'
+import { loadDataJson } from '../../utils/dataJson'
 import { fmtNum } from './LabTable'
 import { pct } from './LateCycleStudy'
 import data from './data/sector-rotation.json'
-
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
-const SHADOW_URL = `${BASE.endsWith('/') ? BASE : `${BASE}/`}data/sector-rotation-shadow.json`
 
 const KF_NAMES: Record<string, string> = {
   BusEq: '科技设备与软件', Chems: '化工', Durbl: '耐用品', Enrgy: '能源', Hlth: '医疗', Manuf: '制造',
@@ -38,8 +36,7 @@ function ShadowNow(): JSX.Element {
   const [load, setLoad] = useState<ShadowLoad>({ state: 'loading' })
   useEffect(() => {
     const controller = new AbortController()
-    fetch(SHADOW_URL, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadDataJson<unknown>('sector-rotation-shadow.json', { signal: controller.signal })
       .then((body: unknown) => {
         const shadow = asShadow(body)
         setLoad(shadow ? { state: 'ok', data: shadow } : { state: 'error' })

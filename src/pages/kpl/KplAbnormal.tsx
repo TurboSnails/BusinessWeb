@@ -12,11 +12,11 @@ import {
   type HistoryDay, type KplAbnormal as Data, type NearRow, type Radar, type RegItem, type RegKind, type Regulatory, type SevereRow, type SuspendRow, type TriggeredRow,
 } from '../../features/kpl-abnormal/model'
 import StockTable, { money, num, pct, tone, type Col } from '../../features/kpl-daban/StockTable'
+import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/kpl-abnormal.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type Load = { state: 'loading' } | { state: 'missing' } | { state: 'error'; message: string } | { state: 'ok'; data: Data }
 
 function useAbnormal(): Load & { retry: () => void } {
@@ -25,17 +25,16 @@ function useAbnormal(): Load & { retry: () => void } {
   const retry = () => { setLoad({ state: 'loading' }); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/kpl-abnormal.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(async r => {
-        if (r.status === 404) { setLoad({ state: 'missing' }); return }
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        // 静态托管在文件缺失时可能回退成 index.html（200 但不是 JSON），同样按「尚未生成」处理
-        const body: unknown = await r.json().catch(() => undefined)
-        if (body === undefined) { setLoad({ state: 'missing' }); return }
+    loadDataJson<unknown>('kpl-abnormal.json', { signal: controller.signal, fresh: attempt > 0 })
+      .then(body => {
         const data = asKplAbnormal(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件格式不对' })
       })
-      .catch((e: unknown) => { if (!controller.signal.aborted) setLoad({ state: 'error', message: e instanceof Error ? e.message : '网络错误' }) })
+      .catch((e: unknown) => {
+        if (controller.signal.aborted) return
+        // 404 或静态托管回退成 index.html（200 但不是 JSON）：按「尚未生成」处理
+        setLoad(isMissingDataError(e) ? { state: 'missing' } : { state: 'error', message: e instanceof Error ? e.message : '网络错误' })
+      })
     return () => controller.abort()
   }, [attempt])
   return { ...load, retry }

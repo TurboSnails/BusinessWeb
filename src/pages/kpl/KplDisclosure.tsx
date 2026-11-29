@@ -13,11 +13,11 @@ import {
   asKplDisclosure, BOARD_LABEL, CONS_LABEL, KIND_LABEL, METHOD, RULE_SOURCE,
   type BlockStock, type DisclosureItem, type FinBlock, type FinRow, type HolderRow, type KplDisclosure as Data, type StreakRow, type SurveyRank,
 } from '../../features/kpl-disclosure/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/kpl-disclosure.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; data: Data }
 
 function useData(): Load & { retry: () => void } {
@@ -26,8 +26,7 @@ function useData(): Load & { retry: () => void } {
   const retry = () => { setLoad({ state: 'loading' }); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/kpl-disclosure.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadDataJson<unknown>('kpl-disclosure.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         const data = asKplDisclosure(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件还没有生成或格式不对' })

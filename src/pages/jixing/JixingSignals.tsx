@@ -7,10 +7,10 @@ import JixingTabs, { JIXING_DISCLAIMER } from '../../features/jixing-tabs/Jixing
 import { SampleFootnote, StatusBadge } from '../../features/jixing-tabs/StatusBadge'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { METHOD, asJixingSignals, fmt, pct, signalTone, type Indicator, type JixingSignalsData } from '../../features/jixing-signals/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-signals.css'
 
-const BASE = import.meta.env.BASE_URL
 const ym = (d: string): string => `${d.slice(2, 4)}/${Number(d.slice(5, 7))}`
 const unitText = (i: Indicator, v: number | null): string => (v === null ? '—' : `${fmt(v, i.digits)}${i.unit === '%' ? '%' : ` ${i.unit}`}`)
 
@@ -89,11 +89,7 @@ export default function JixingSignals(): JSX.Element {
   const retry = () => { setLoading(true); setError(null); setData(null); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/jixing-signals.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('jixing-signals.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asJixingSignals(body)

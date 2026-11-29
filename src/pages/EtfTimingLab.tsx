@@ -7,19 +7,18 @@ import {
   type EtfTiming, type ShadowItem, type ShadowLatest, type Research, type ResearchRow, type StrategyKey, type Verdict, type WindowStat,
 } from '../features/etf-timing/model'
 import { LONG_DOC, OOS_ASOF, OOS_DOC, OOS_ROWS, OOS_SPLITS, OOS_VERDICTS, SCRIPTS } from '../features/etf-timing/oos'
+import { loadDataJson } from '../utils/dataJson'
 import '../styles/etf-timing.css'
 import { PlanChartLoader } from '../features/etf-signal-plans/PlanChartLoader'
 import { PairBars, StatusGrid, priceChartPath } from '../features/etf-timing/charts'
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; data: EtfTiming }
 
 function useEtfTiming(): Load {
   const [load, setLoad] = useState<Load>({ state: 'loading' })
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/etf-timing.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((body: unknown) => {
+    loadDataJson<unknown>('etf-timing.json', { signal: controller.signal })
+      .then(body => {
         const data = asEtfTiming(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件格式不对' })
       })

@@ -5,6 +5,7 @@ import { DIMENSION_RULES, evaluate, MANUAL_NAMES, MARKETS, manualFields, RULE_VE
 import { EMPTY_BUDGET, loadState, macroSchema, parseBackup, persistState, snapshotSchema, automaticSchema, breadthSchema, reportSchema, type AutomaticReport, type Budget, type LocalState, type ReviewLog } from './storage'
 import { automaticRows, factLabel, factUsable, humanizeDetail, shadowState, type AutomaticSnapshot, type BreadthSnapshot } from './automation'
 import CycleBacktest from './CycleBacktest'
+import { loadDataJson } from '../../utils/dataJson'
 import './market-cycle.css'
 
 const SOURCE_FILES = ['market-cycle.json', 'macro-cn.json', 'macro-us.json', 'market-cycle-auto.json', 'market-cycle-breadth.json', 'market-cycle-report.json']
@@ -126,9 +127,8 @@ export default function MarketCycleView(): JSX.Element {
     setLoading(true)
     const files = SOURCE_FILES
     void Promise.allSettled(files.map(async (file, i) => {
-      const res = await fetch(`${import.meta.env.BASE_URL}data/${file}`, { cache: 'no-cache', signal: controller.signal })
-      if (!res.ok) throw new Error(file)
-      const body: unknown = await res.json()
+      // 与其它页面共享请求与会话缓存（宏观快照等）；点「重新读取数据」时跳过会话缓存
+      const body = await loadDataJson<unknown>(file, { signal: controller.signal, fresh: reload > 0 }).catch(() => { throw new Error(file) })
       return i === 0 ? snapshotSchema.parse(body) : i === 3 ? automaticSchema.parse(body) : i === 4 ? breadthSchema.parse(body) : i === 5 ? reportSchema.parse(body) : macroSchema.parse(body)
     })).then(out => {
       if (!active) return

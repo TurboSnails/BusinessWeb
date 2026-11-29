@@ -1,14 +1,18 @@
+import { DataJsonError, loadDataJson } from '../../utils/dataJson'
 import type { PriceBook, PriceIndex } from './types'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
-const ROOT = `${BASE}data/portfolio-prices`
+const ROOT = 'portfolio-prices'
 
 type Fetcher = (input: RequestInfo | URL, init?: RequestInit) => Promise<Response>
 
-async function readJson(url: string, label: string, fetcher: Fetcher): Promise<unknown> {
-  const response = await fetcher(url, { cache: 'no-cache' })
-  if (!response.ok) throw new Error(`${label}加载失败（HTTP ${response.status}）`)
-  return response.json()
+/** 走共享读取器（并发共享、会话缓存、失败不缓存）；结果只读，校验后原样返回不修改 */
+async function readJson(name: string, label: string, fetcher?: Fetcher): Promise<unknown> {
+  try {
+    return await loadDataJson<unknown>(name, { fetcher: fetcher as typeof fetch | undefined })
+  } catch (error) {
+    if (error instanceof DataJsonError && error.status !== undefined) throw new Error(`${label}加载失败（HTTP ${error.status}）`)
+    throw error
+  }
 }
 
 function isDate(value: unknown): value is string {
@@ -39,13 +43,13 @@ function isPriceIndex(value: unknown): value is PriceIndex {
       && isHolders(item.holders))
 }
 
-export async function loadPriceIndex(fetcher: Fetcher = fetch): Promise<PriceIndex> {
+export async function loadPriceIndex(fetcher?: Fetcher): Promise<PriceIndex> {
   const body = await readJson(`${ROOT}/index.json`, '价格清单', fetcher)
   if (!isPriceIndex(body)) throw new Error('价格清单格式不正确')
   return body
 }
 
-export async function loadPriceBook(symbols: string[], fetcher: Fetcher = fetch): Promise<PriceBook> {
+export async function loadPriceBook(symbols: string[], fetcher?: Fetcher): Promise<PriceBook> {
   const unique = [...new Set(symbols)]
   const entries = await Promise.all(unique.map(async symbol => {
     const body = await readJson(`${ROOT}/${encodeURIComponent(symbol)}.json`, symbol, fetcher) as {

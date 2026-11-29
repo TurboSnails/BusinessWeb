@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { TableWrap } from '../../components/ui'
+import { DataJsonError, loadDataText } from '../../utils/dataJson'
 import { fmtNum, fmtPct } from './LabTable'
 import data from './data/crypto-l039.json'
 
 const { asOf, forward, history, leverageAppendix } = data
 const { base } = history
-const archiveUrl = `${import.meta.env.BASE_URL}data/crypto-forward/l039.jsonl`
 const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
 const price = (value: number | null): string => value === null ? '—' : usd.format(value)
 const percent = (value: number): string => fmtPct(value, 2)
@@ -54,18 +54,13 @@ function ForwardArchive(): JSX.Element {
     const controller = new AbortController()
     async function load(): Promise<void> {
       try {
-        const response = await fetch(archiveUrl, {
-          cache: 'no-cache',
-          signal: controller.signal,
-          headers: { Accept: 'application/x-ndjson, text/plain' },
-        })
-        const missing = response.status === 404 ||
-          (response.ok && response.headers.get('content-type')?.startsWith('text/html'))
-        if (!response.ok && !missing) throw new Error('Archive request failed')
-        const next = missing ? 'empty' : readArchive(await response.text())
+        // 与策略监控页签共享请求与会话缓存；文件尚不存在（404，或站点回退成网页）时当作空留档
+        const text = await loadDataText('crypto-forward/l039.jsonl', { signal: controller.signal })
+        const next = text.trimStart().startsWith('<') ? 'empty' : readArchive(text)
         if (!controller.signal.aborted) setArchive(next)
-      } catch {
-        if (!controller.signal.aborted) setArchive('unavailable')
+      } catch (error) {
+        if (controller.signal.aborted) return
+        setArchive(error instanceof DataJsonError && error.status === 404 ? 'empty' : 'unavailable')
       }
     }
     void load()

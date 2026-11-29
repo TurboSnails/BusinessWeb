@@ -1,13 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { relationsFor, validCatalog, type EtfCatalog } from './catalog'
+import { loadDataJson } from '../../utils/dataJson'
 import './index-catalog.css'
 
 let catalogRequest: Promise<EtfCatalog> | null = null
 export function clearIndexEtfCatalogCache(): void { catalogRequest = null }
-function loadCatalog(): Promise<EtfCatalog> {
-  catalogRequest ??= fetch(`${import.meta.env.BASE_URL}data/index-etf-catalog.json`, { signal: AbortSignal.timeout(15_000) })
-    .then(async r => { if (!r.ok) throw new Error(); const body: unknown = await r.json(); if (!validCatalog(body)) throw new Error(); return body })
+function loadCatalog(fresh: boolean): Promise<EtfCatalog> {
+  // 共享读取器负责请求去重与会话缓存（失败不缓存）；这里只记一份校验后的结果。
+  // 「重试目录」时跳过会话缓存：格式不对的文件已被解析缓存，不跳过会一直读到同一份
+  catalogRequest ??= loadDataJson<unknown>('index-etf-catalog.json', { timeoutMs: 15_000, fresh })
+    .then(body => { if (!validCatalog(body)) throw new Error(); return body })
     .catch(error => { catalogRequest = null; throw error })
   return catalogRequest
 }
@@ -19,7 +22,7 @@ export default function IndexEtfLinks({ indexKey }: { indexKey: string }): JSX.E
   useEffect(() => {
     let active = true
     setStatus('loading')
-    loadCatalog()
+    loadCatalog(attempt > 0)
       .then(body => { if (active) { setCatalog(body); setStatus('ready') } })
       .catch(() => { if (active) setStatus('error') })
     return () => { active = false }

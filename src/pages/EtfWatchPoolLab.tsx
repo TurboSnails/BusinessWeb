@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 import { Callout, Card, EmptyState, Page, PageToolbar, TableWrap } from '../components/ui'
 import { asWatchPool, fmtPct, PLAN_LABEL, type WatchPool } from '../features/etf-watch-pool/model'
 import '../features/etf-flow/etf-flow.css'
+import { loadDataJson } from '../utils/dataJson'
 
-const BASE = import.meta.env.BASE_URL
 
 export default function EtfWatchPoolLab(): JSX.Element {
   const [data, setData] = useState<WatchPool | null>(null)
@@ -12,8 +12,7 @@ export default function EtfWatchPoolLab(): JSX.Element {
 
   useEffect(() => {
     let live = true
-    fetch(`${BASE}data/etf-watch-pool.json`, { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
+    loadDataJson<unknown>('etf-watch-pool.json')
       .then(body => {
         if (!live) return
         const pool = asWatchPool(body)

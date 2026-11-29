@@ -4,6 +4,7 @@
 import { candlesUrl, parseCandlesPayload } from '../../features/company-chart/candles'
 import { periodKey } from './chinaHistory'
 import type { HistoryCandle } from './chinaHistory'
+import { loadDataJson } from '../../utils/dataJson'
 
 export type UsIndexSymbol = 'us^GSPC' | 'us^IXIC' | 'us^DJI'
 export type UsPeriod = 'day' | 'week' | 'month'
@@ -92,11 +93,10 @@ export async function fetchUsIndex(symbol: UsIndexSymbol, signal: AbortSignal, f
   return result
 }
 
-const BASE = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/')
 let marketVolume: Promise<VolumePoint[] | null> | null = null
 
-const fetchVolume = (file: string): Promise<VolumePoint[] | null> => fetch(`${BASE}data/${file}`)
-  .then(r => r.ok ? r.json() : null)
+// us-market-data.json 与宏观攻守、美股市场页共享请求与会话缓存
+const fetchVolume = (file: string): Promise<VolumePoint[] | null> => loadDataJson<unknown>(file)
   .then(parseCboeVolume)
   .catch(() => null)
 

@@ -1,4 +1,5 @@
 import type { PlanKey } from '../etf-signal-plans/plan-trades'
+import { loadDataJson } from '../../utils/dataJson'
 
 export const CATALOG_GROUPS = [
   { id: 'cyb-good', name: '创业板择时优选', plan: 'cyb' },
@@ -28,16 +29,14 @@ export function defaultPlans(groups: CatalogGroup[]): Map<string, PlanKey> {
 export async function loadReviewCatalog(signal: AbortSignal): Promise<CatalogGroup[]> {
   const names = ['etf-macd-good', 'etf-hs300-timing', 'etf-watch-pool']
   const lists = await Promise.all(names.map(async name => {
-    const res = await fetch(`${import.meta.env.BASE_URL}data/${name}.json`, {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]),
-    })
-    if (!res.ok) throw new Error('清单暂不可用')
-    const data = await res.json() as { items?: CatalogItem[] }
+    // 与 ETF 观察池等页面共享请求与会话缓存；结果只读，下面返回副本
+    const data = await loadDataJson<{ items?: CatalogItem[] }>(`${name}.json`, { signal, timeoutMs: 10_000 })
+      .catch((error: unknown) => { throw signal.aborted ? error : new Error('清单暂不可用') })
     if (!Array.isArray(data?.items) || !data.items.every(item => item && typeof item.code === 'string'
       && /^\d{6}$/.test(item.code) && typeof item.name === 'string')) {
       throw new Error('清单暂不可用')
     }
-    return data.items
+    return [...data.items]
   }))
   return reviewCatalog(lists[0], lists[1], lists[2])
 }

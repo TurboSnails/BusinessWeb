@@ -2,6 +2,7 @@
 // 只读站点自己的文件，不需要服务端。单个来源失败时写进 failed；重新读取失败时沿用上次成功读到的数据（写进 retained），不清空已有内容。
 import { useEffect, useState } from 'react'
 import { loadEarningsCalendar } from '../earnings/loadCalendar'
+import { loadDataJson } from '../../utils/dataJson'
 import { asCycleReport, asLedger, asMacro, ledgerYears, mergeLedgers, type CycleReportLike, type EarningsCalendarLike, type LedgerLike, type MacroLike, type WeekRange } from './weeklySummary'
 
 /** 参与周度比较的来源（财报日历只作背景，不在其中） */
@@ -36,9 +37,9 @@ export function useWeeklyData(week: WeekRange): WeeklyData {
     let active = true
     setLoading(true)
     const get = async <T,>(file: string, parse: (v: unknown) => T | null): Promise<T | null> => {
+      // 与牛熊周期、宏观页、信号复盘共享请求与会话缓存；「重新读取」（attempt>0）时跳过会话缓存
       try {
-        const res = await fetch(`${import.meta.env.BASE_URL}data/${file}`, { cache: 'no-cache', signal: controller.signal })
-        return res.ok ? parse(await res.json()) : null
+        return parse(await loadDataJson<unknown>(file, { signal: controller.signal, fresh: attempt > 0 }))
       } catch { return null }
     }
     const yearList = years.split(',')

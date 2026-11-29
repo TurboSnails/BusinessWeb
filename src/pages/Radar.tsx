@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
+import { loadDataJson } from '../utils/dataJson'
 import { Link } from 'react-router-dom'
 import { Page, TableWrap } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
@@ -20,9 +21,8 @@ const book = (file: string) => `/first-book/read/${encodeURIComponent(file)}`
 const companyHref = (venue: string, code: string) => `/research-notes/${venue}/${encodeURIComponent(code)}`
 
 interface CycleReport { records?: { weekEnding: string; markets: Record<string, { legacyState: string }> }[] }
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
-const getJson = <T,>(name: string): Promise<T> =>
-  fetch(`${BASE}data/${name}`, { cache: 'no-cache' }).then(r => (r.ok ? (r.json() as Promise<T>) : Promise.reject(new Error(String(r.status)))))
+// 与估值页、市场周期页共享请求与会话缓存
+const getJson = <T,>(name: string): Promise<T> => loadDataJson<T>(name)
 
 const LANE: Record<Lane, { title: string; chapter: string; chapterLabel: string; intro: string }> = {
   value: {

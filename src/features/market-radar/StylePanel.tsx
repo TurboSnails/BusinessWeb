@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../components/ui'
+import { loadDataJson } from '../../utils/dataJson'
 
 const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 export const STYLE_SHADOW_URL = `${BASE.endsWith('/') ? BASE : `${BASE}/`}data/style-rotation-shadow.json`
@@ -35,9 +36,8 @@ export function useStyleShadow(): StyleLoad {
   const [load, setLoad] = useState<StyleLoad>({ state: 'loading' })
   useEffect(() => {
     const controller = new AbortController()
-    Promise.resolve()
-      .then(() => fetch(STYLE_SHADOW_URL, { cache: 'no-cache', signal: controller.signal }))
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    // 与策略实验室的风格轮动影子记录共享请求与会话缓存
+    loadDataJson<unknown>('style-rotation-shadow.json', { signal: controller.signal })
       .then((body: unknown) => {
         const data = asStyleShadow(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error' })

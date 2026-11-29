@@ -10,11 +10,11 @@ import {
   applyFilter, asThsCbond, FILTERS, METHOD, type Bin, type BondRow, type CallRow, type DiscountRow, type DownRow, type FilterId, type HistoryDay,
   type IssueRow, type MaturityRow, type ThsCbond as Data,
 } from '../../features/ths-cbond/model'
+import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/ths-cbond.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type Load = { state: 'loading' } | { state: 'missing' } | { state: 'error'; message: string } | { state: 'ok'; data: Data }
 
 function useCbond(): Load & { retry: () => void } {
@@ -23,17 +23,16 @@ function useCbond(): Load & { retry: () => void } {
   const retry = () => { setLoad({ state: 'loading' }); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/ths-tab-cbond.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(async r => {
-        if (r.status === 404) { setLoad({ state: 'missing' }); return }
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        // 静态托管在文件缺失时可能回退成 index.html（200 但不是 JSON），同样按「尚未生成」处理
-        const body: unknown = await r.json().catch(() => undefined)
-        if (body === undefined) { setLoad({ state: 'missing' }); return }
+    loadDataJson<unknown>('ths-tab-cbond.json', { signal: controller.signal, fresh: attempt > 0 })
+      .then(body => {
         const data = asThsCbond(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件格式不对' })
       })
-      .catch((e: unknown) => { if (!controller.signal.aborted) setLoad({ state: 'error', message: e instanceof Error ? e.message : '网络错误' }) })
+      .catch((e: unknown) => {
+        if (controller.signal.aborted) return
+        // 404 或静态托管回退成 index.html（200 但不是 JSON）：按「尚未生成」处理
+        setLoad(isMissingDataError(e) ? { state: 'missing' } : { state: 'error', message: e instanceof Error ? e.message : '网络错误' })
+      })
     return () => controller.abort()
   }, [attempt])
   return { ...load, retry }

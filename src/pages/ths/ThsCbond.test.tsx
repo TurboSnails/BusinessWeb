@@ -91,7 +91,7 @@ describe('同花顺 · 可转债页', () => {
     renderPage()
     expect(await screen.findByText('可转债数据尚未生成')).toBeTruthy()
     cleanup()
-    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => { throw new Error('not json') } })))
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('<!doctype html><html></html>', { status: 200 })))
     renderPage()
     expect(await screen.findByText('可转债数据尚未生成')).toBeTruthy()
     cleanup()

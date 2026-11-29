@@ -9,11 +9,11 @@ import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import StockTable, { num, pct, tone, type Col } from '../../features/kpl-daban/StockTable'
 import { METHOD, asThsScreener, byIndustry, rowsOf, snapRowsOf, type BreadthDay, type Preset, type Row, type Snapshot, type SnapRow, type ThsScreenerData } from '../../features/ths-screener/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/ths-screener.css'
 
-const BASE = import.meta.env.BASE_URL
 
 type Metric = 'above20' | 'above60' | 'high20' | 'low20' | 'ratio'
 const METRICS: Array<{ id: Metric; label: string; chart: string; format: (v: number) => string; refs?: Array<{ value: number; label: string }>; kind: 'line' | 'bar' }> = [
@@ -121,11 +121,7 @@ export default function ThsScreener(): JSX.Element {
   const [metric, setMetric] = useState<Metric>('above20')
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/ths-tab-screener.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('ths-tab-screener.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asThsScreener(body)

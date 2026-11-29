@@ -5,10 +5,10 @@ import { PageTitle } from '../../components/ui/PageTabs'
 import KplTabs, { KPL_DISCLAIMER } from '../../features/market-mood/KplTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { asKplFunds, money, percent, tone, type FlowRow, type KplFundsData } from '../../features/kpl-funds/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-funds.css'
 
-const BASE = import.meta.env.BASE_URL
 const ranges = [{ id: '20', label: '20 日' }, { id: '60', label: '60 日' }, { id: 'all', label: '全部' }]
 function RankingTable({ rows, title, industry = false }: { rows: FlowRow[]; title: string; industry?: boolean }): JSX.Element {
   return <Card title={title} as="section" className="mm-card">
@@ -38,11 +38,7 @@ export default function KplFunds(): JSX.Element {
   const retry = () => { setLoading(true); setError(null); setData(null); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/kpl-funds.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('kpl-funds.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asKplFunds(body)

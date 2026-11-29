@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { DailySnapshot } from './types'
 import { canReplaceSnapshot } from './quality.mjs'
+import { loadDataJson } from '../../utils/dataJson'
 
 const CACHE_KEY = 'businessweb.daily-analysis.snapshots.v1'
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
@@ -79,7 +80,8 @@ export async function loadDailyAnalysis(
   const loadArchive = async (which: DailyArchiveMode): Promise<DailySnapshot[]> => {
     const file = which === 'latest' ? 'daily-analysis-latest.json' : 'daily-analysis.json'
     try {
-      return archiveSchema.parse(await get(`${import.meta.env.BASE_URL}data/${file}`, 8000)).snapshots
+      // 静态归档与观察盘、复盘页共享请求与会话缓存（实时复盘走 /api，不缓存）；zod 解析产出新对象，不改共享结果
+      return archiveSchema.parse(await loadDataJson<unknown>(file, { signal, timeoutMs: 8000 })).snapshots
     } catch (error) {
       if (which === 'full' || signal.aborted) throw error
       return loadArchive('full')

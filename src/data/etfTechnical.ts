@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { loadDataJson } from '../utils/dataJson'
 
 export const ETF_TECHNICAL_FILE = 'etf-technical-latest.json'
 
@@ -21,10 +22,10 @@ export type EtfTechFile = { asOf: string; records: EtfTechRecord[] }
 
 let cache: Promise<Map<string, EtfTechRecord>> | null = null
 export function clearEtfTechnicalCache(): void { cache = null }
-export function loadEtfTechnical(): Promise<Map<string, EtfTechRecord>> {
-  cache ??= fetch(`${import.meta.env.BASE_URL}data/${ETF_TECHNICAL_FILE}`, { signal: AbortSignal.timeout(15_000) })
-    .then(r => (r.ok ? r.json() : Promise.reject(new Error('etf technical unavailable'))))
-    .then((file: EtfTechFile) => {
+/** fresh：重试时跳过共享读取器的会话缓存（格式不完整的旧文件也要重新确认）。 */
+export function loadEtfTechnical(options: { fresh?: boolean } = {}): Promise<Map<string, EtfTechRecord>> {
+  cache ??= loadDataJson<EtfTechFile>(ETF_TECHNICAL_FILE, { timeoutMs: 15_000, fresh: options.fresh })
+    .then(file => {
       if (!file || !Array.isArray(file.records) || file.records.some(rec => !rec || !/^\d{6}$/.test(rec.code)
         || !['day', 'week', 'month'].every(k => {
           const p = rec[k as 'day' | 'week' | 'month']
@@ -44,7 +45,7 @@ export function useEtfTechnicalState(): { map: Map<string, EtfTechRecord>; statu
   useEffect(() => {
     let alive = true
     setStatus('loading')
-    loadEtfTechnical().then(m => { if (alive) { setMap(m); setStatus('ready') } })
+    loadEtfTechnical({ fresh: attempt > 0 }).then(m => { if (alive) { setMap(m); setStatus('ready') } })
       .catch(() => { if (alive) { setMap(new Map()); setStatus('error') } })
     return () => { alive = false }
   }, [attempt])

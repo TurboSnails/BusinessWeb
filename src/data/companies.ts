@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { loadCompanyValuations, type CompanyValuation } from '../features/company-valuation/model'
 import { loadCompanyShard } from './companyShard'
 import { parseCompanyListPayload, type ListCompany } from './companyList'
+import { DataJsonError, loadDataJson } from '../utils/dataJson'
 export type { ListCompany } from './companyList'
 // 数据来源：Notion「投资计划 / 标普500分类」及「沪深产业分类」下的公司研究页，汇总于 2026-09-29。
 // 仅为个人研究笔记，情景价值与价位均为研究假设，不构成目标价或投资建议。
@@ -98,22 +99,26 @@ const HAS_GENERATED: Record<Market, boolean> = { us: true, cn: true, hk: true, a
 export class CompanyDataError extends Error {}
 
 /** 非 2xx、网络失败、HTML/无效 JSON、非数组都视为失败，不能当成「有效的空数组」 */
-const fetchGenerated = async (market: Market): Promise<Company[]> => {
-  if (!HAS_GENERATED[market]) return []
-  let r: Response
+// 走共享读取器（并发去重、会话缓存、失败不缓存）；结果是共享对象，下游 merge 只读不改。
+// cn.json 约 8 MB，慢网下放宽底层超时。
+// 上次读到但形状校验不过的文件：下次跳过会话缓存重新请求（部分结果的「恢复后重试」语义）
+const invalidFiles = new Set<string>()
+const readCompanyFile = async (name: string): Promise<unknown> => {
   try {
-    r = await fetch(`${import.meta.env.BASE_URL}data/${market}.json`)
+    return await loadDataJson<unknown>(name, { timeoutMs: 180_000, fresh: invalidFiles.has(name) })
   } catch (e) {
+    if (e instanceof DataJsonError) throw new CompanyDataError(`HTTP ${e.status ?? '未知'}`)
+    if (e instanceof SyntaxError) throw new CompanyDataError('返回内容不是有效 JSON')
     throw new CompanyDataError(`网络失败：${e instanceof Error ? e.message : String(e)}`)
   }
-  if (!r || !r.ok) throw new CompanyDataError(`HTTP ${r?.status ?? '未知'}`)
-  let data: unknown
-  try {
-    data = await r.json()
-  } catch {
-    throw new CompanyDataError('返回内容不是有效 JSON')
-  }
-  if (!Array.isArray(data)) throw new CompanyDataError('返回内容不是公司数组')
+}
+
+const fetchGenerated = async (market: Market): Promise<Company[]> => {
+  if (!HAS_GENERATED[market]) return []
+  const name = `${market}.json`
+  const data = await readCompanyFile(name)
+  if (!Array.isArray(data)) { invalidFiles.add(name); throw new CompanyDataError('返回内容不是公司数组') }
+  invalidFiles.delete(name)
   return data as Company[]
 }
 
@@ -177,21 +182,11 @@ export interface CompanyListResult {
 }
 
 const fetchCompanyList = async (market: Market): Promise<ListCompany[]> => {
-  let r: Response
-  try {
-    r = await fetch(`${import.meta.env.BASE_URL}data/list/${market}.json`)
-  } catch (e) {
-    throw new CompanyDataError(`网络失败：${e instanceof Error ? e.message : String(e)}`)
-  }
-  if (!r || !r.ok) throw new CompanyDataError(`HTTP ${r?.status ?? '未知'}`)
-  let data: unknown
-  try {
-    data = await r.json()
-  } catch {
-    throw new CompanyDataError('返回内容不是有效 JSON')
-  }
+  const name = `list/${market}.json`
+  const data = await readCompanyFile(name)
   const list = parseCompanyListPayload(data, market)
-  if (!list) throw new CompanyDataError('返回内容不是公司库列表载荷')
+  if (!list) { invalidFiles.add(name); throw new CompanyDataError('返回内容不是公司库列表载荷') }
+  invalidFiles.delete(name)
   return list
 }
 
@@ -364,11 +359,9 @@ export type LynchLoadResult = { data: Record<string, LynchInfo>; ok: boolean }
 let lynchCache: Promise<LynchLoadResult> | null = null
 export const loadLynch = (): Promise<LynchLoadResult> => {
   if (!lynchCache) {
-    lynchCache = fetch(`${import.meta.env.BASE_URL}data/lynch.json`)
-      .then(async r => {
-        if (!r.ok) return { data: {} as Record<string, LynchInfo>, ok: false }
-        return { data: await r.json() as Record<string, LynchInfo>, ok: true }
-      })
+    // 与机会雷达共享 lynch.json 的请求与会话缓存
+    lynchCache = loadDataJson<Record<string, LynchInfo>>('lynch.json')
+      .then(data => ({ data, ok: true }))
       .catch(() => ({ data: {} as Record<string, LynchInfo>, ok: false }))
   }
   return lynchCache

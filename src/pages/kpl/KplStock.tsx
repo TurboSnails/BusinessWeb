@@ -5,16 +5,19 @@ import KplTabs, { KPL_DISCLAIMER } from '../../features/market-mood/KplTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { asStockDetail, asStockIndex, METHOD, type Band, type StockDetail, type StockIndex, type StockRow } from '../../features/kpl-stock/model'
 import { money, num, pct, tone } from '../../features/kpl-daban/StockTable'
+import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-stock.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type Load<T> = { state: 'loading' } | { state: 'missing' } | { state: 'error'; message: string } | { state: 'ok'; data: T }
 async function json(name: string, signal: AbortSignal): Promise<unknown> {
-  const r = await fetch(`${BASE}data/${name}`, { cache: 'no-cache', signal })
-  if (r.status === 404) return null
-  if (!r.ok) throw new Error(`HTTP ${r.status}`)
-  return r.json().catch(() => null)
+  try {
+    return await loadDataJson<unknown>(name, { signal })
+  } catch (e) {
+    // 404 或静态托管回退成 index.html（JSON 解析失败）：当作文件还没生成
+    if (isMissingDataError(e)) return null
+    throw e
+  }
 }
 
 function Chips({ detail: d }: { detail: StockDetail }): JSX.Element {

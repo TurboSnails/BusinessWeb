@@ -8,18 +8,17 @@ import { PageTitle } from '../components/ui/PageTabs'
 import MoodChart from '../features/market-mood/MoodChart'
 import ThsTabs, { THS_DISCLAIMER } from '../features/ths-tabs/ThsTabs'
 import { asThsMood, METHOD, PART_LABELS, previousDay, SKIPPED, zoneTone, type ThsDay, type ThsLatest, type ThsMood as ThsMoodData } from '../features/ths-mood/model'
+import { loadDataJson } from '../utils/dataJson'
 import '../styles/market-mood.css'
 import '../styles/ths-mood.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; data: ThsMoodData }
 
 function useThsMood(): Load {
   const [load, setLoad] = useState<Load>({ state: 'loading' })
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/ths-mood.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadDataJson<unknown>('ths-mood.json', { signal: controller.signal })
       .then((body: unknown) => {
         const data = asThsMood(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件格式不对' })

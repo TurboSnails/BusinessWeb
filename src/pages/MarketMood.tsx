@@ -9,9 +9,9 @@ import { PageTitle } from '../components/ui/PageTabs'
 import MoodChart, { type Point } from '../features/market-mood/MoodChart'
 import KplTabs, { KPL_DISCLAIMER } from '../features/market-mood/KplTabs'
 import { asMarketMood, forecastSeries, lastDays, MARKETS, METHOD, previousDay, type Amount, type MarketMood, type MoodDay, type MoodLatest } from '../features/market-mood/model'
+import { loadDataJson } from '../utils/dataJson'
 import '../styles/market-mood.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; data: MarketMood }
 
 function useMarketMood(): Load & { retry: () => void } {
@@ -20,8 +20,7 @@ function useMarketMood(): Load & { retry: () => void } {
   const retry = () => { setLoad({ state: 'loading' }); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/market-mood.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadDataJson<unknown>('market-mood.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         const data = asMarketMood(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件格式不对' })
@@ -355,8 +354,7 @@ function useMarginHistory(enabled: boolean): { rows: MarginRow[] | null; state: 
   useEffect(() => {
     if (!enabled || state.state !== 'idle') return
     setState({ rows: null, state: 'loading' })
-    fetch(`${BASE}data/market-mood-margin.json`, { cache: 'no-cache' })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+    loadDataJson<unknown>('market-mood-margin.json')
       .then((body: unknown) => { const rows = asMarginHistory(body); setState(rows ? { rows, state: 'ok' } : { rows: null, state: 'error' }) })
       .catch(() => setState({ rows: null, state: 'error' }))
   }, [enabled, state.state])

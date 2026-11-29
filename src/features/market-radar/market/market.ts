@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { loadDataJson } from '../../../utils/dataJson'
 import type { MarketFile } from '../../macro-posture/composite/types'
 
 export type MarketState =
@@ -20,18 +21,10 @@ function isMarket(body: unknown): body is MarketFile {
     && Array.isArray(file.disclosures)
 }
 
-export async function loadMarket(fetcher: typeof fetch = fetch): Promise<MarketFile> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
-  try {
-    const response = await fetcher(MARKET_URL, { cache: 'no-cache', signal: controller.signal })
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const body: unknown = await response.json()
-    if (!isMarket(body)) throw new Error('数据结构异常')
-    return body
-  } finally {
-    clearTimeout(timer)
-  }
+export async function loadMarket(fetcher?: typeof fetch): Promise<MarketFile> {
+  const body = await loadDataJson<unknown>('macro-posture-market.json', { fetcher, timeoutMs: TIMEOUT_MS })
+  if (!isMarket(body)) throw new Error('数据结构异常')
+  return body
 }
 
 let cache: Promise<MarketFile> | null = null

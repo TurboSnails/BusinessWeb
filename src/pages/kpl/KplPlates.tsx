@@ -12,10 +12,10 @@ import { asKplPlates, boardsOf, KINDS, METHOD, OVERLAY_MAX, rankKinds, SORTS, so
 import EtfLinks from '../../features/kpl-plates/EtfLinks'
 import HeatMap from '../../features/kpl-plates/HeatMap'
 import OverlayChart from '../../features/kpl-plates/OverlayChart'
+import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-plates.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type Load = { state: 'loading' } | { state: 'missing' } | { state: 'error'; message: string } | { state: 'ok'; data: KplPlates }
 
 function usePlates(): Load & { retry: () => void } {
@@ -24,17 +24,16 @@ function usePlates(): Load & { retry: () => void } {
   const retry = () => { setLoad({ state: 'loading' }); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/kpl-plates.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        // 文件还没生成：静态托管回 404，或单页应用回退成 index.html
-        if (r.status === 404 || (r.headers?.get?.('content-type') ?? '').includes('text/html')) { setLoad({ state: 'missing' }); return }
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json().then((body: unknown) => {
-          const data = asKplPlates(body)
-          setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件格式不对' })
-        })
+    loadDataJson<unknown>('kpl-plates.json', { signal: controller.signal, fresh: attempt > 0 })
+      .then(body => {
+        const data = asKplPlates(body)
+        setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件格式不对' })
       })
-      .catch((e: unknown) => { if (!controller.signal.aborted) setLoad({ state: 'error', message: e instanceof Error ? e.message : '网络错误' }) })
+      .catch((e: unknown) => {
+        if (controller.signal.aborted) return
+        // 文件还没生成：静态托管回 404，或单页应用回退成 index.html（JSON 解析失败）
+        setLoad(isMissingDataError(e) ? { state: 'missing' } : { state: 'error', message: e instanceof Error ? e.message : '网络错误' })
+      })
     return () => controller.abort()
   }, [attempt])
   return { ...load, retry }

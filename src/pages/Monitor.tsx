@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react'
+import { loadDataJson } from '../utils/dataJson'
 import { RefreshCw } from 'lucide-react'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { OverviewTab } from '../components/monitor/OverviewTab'
@@ -63,7 +64,8 @@ const ARCHIVE: (TabItem<ArchiveId> & { el: () => JSX.Element })[] = [
 // 快照只请求一次，切走再回来直接用
 type Snapshots = { us: MacroSnapshot; cn: MacroSnapshot<CnKey> | null; hk: MacroSnapshot<HkKey> | null }
 let snapshotCache: Snapshots | null = null
-const load = (file: string, init?: RequestInit) => fetch(`${import.meta.env.BASE_URL}data/${file}`, init).then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
+// 与宏观攻守、大师读数共享请求与会话缓存（macro-us.json 只下载一次）；失败不缓存，重试会重新请求
+const load = <T,>(file: string): Promise<T> => loadDataJson<T>(file)
 // 本地开发由 Vite 中间件在本机拉取；Vercel 走同源函数；GitHub Pages 通过 VITE_API_BASE 调 Vercel
 const apiBase = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
 
@@ -131,8 +133,8 @@ export default function Monitor(): JSX.Element {
   useEffect(() => {
     if (snapshotCache || !loadsMacro) return
     // 中国数据失败不影响美国部分
-    Promise.all([load('macro-us.json'), load('macro-cn.json').catch(() => null), load('macro-hk.json').catch(() => null)])
-      .then(([us, cn, hk]: [MacroSnapshot, MacroSnapshot<CnKey> | null, MacroSnapshot<HkKey> | null]) => { snapshotCache = { us, cn, hk }; setData(snapshotCache) })
+    Promise.all([load<MacroSnapshot>('macro-us.json'), load<MacroSnapshot<CnKey>>('macro-cn.json').catch(() => null), load<MacroSnapshot<HkKey>>('macro-hk.json').catch(() => null)])
+      .then(([us, cn, hk]) => { snapshotCache = { us, cn, hk }; setData(snapshotCache) })
       .catch(() => setError('宏观数据加载失败'))
   }, [loadsMacro, retryKey])
 

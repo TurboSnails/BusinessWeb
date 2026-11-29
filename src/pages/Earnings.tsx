@@ -10,9 +10,9 @@ import {
   type CnNotice, type EarningsCalendar, type EarningsItem, type Filters, type Slot, type VenueFilter,
 } from '../features/earnings/model'
 import { hasReported } from '../features/earnings/nextCompanyEvent'
+import { loadDataJson } from '../utils/dataJson'
 import '../styles/earnings.css'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
 type View = 'week0' | 'week1' | 'reported' | 'cn'
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; data: EarningsCalendar }
 
@@ -25,9 +25,9 @@ function useEarningsCalendar(): Load & { retry: () => void } {
   const retry = () => { setLoad({ state: 'loading' }); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/earnings-calendar.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((body: unknown) => {
+    // 与公司页徽章、候选池共享 earnings-calendar.json 的请求与会话缓存；失败不缓存，重试会重新请求
+    loadDataJson<unknown>('earnings-calendar.json', { signal: controller.signal, fresh: attempt > 0 })
+      .then(body => {
         const data = asEarningsCalendar(body)
         setLoad(data ? { state: 'ok', data } : { state: 'error', message: '数据文件格式不对' })
       })

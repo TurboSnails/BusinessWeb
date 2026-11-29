@@ -9,6 +9,7 @@ import {
   GROUPS, METHOD, asJixingThreshold, fmtDist, fmtLine, fmtNum, fmtPct,
   type GroupFilter, type JixingThresholdData, type ThresholdRow,
 } from '../../features/jixing-threshold/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-table.css'
 import '../../styles/jixing-threshold.css'
@@ -24,11 +25,7 @@ export default function JixingThreshold(): JSX.Element {
 
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${import.meta.env.BASE_URL}data/jixing-threshold.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('jixing-threshold.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asJixingThreshold(body)

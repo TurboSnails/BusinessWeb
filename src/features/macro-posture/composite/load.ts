@@ -1,5 +1,6 @@
 // 读取 public/data/macro-posture.json（manager 维护）。页面、监测页签、大师页共用。
 import { useEffect, useState } from 'react'
+import { loadDataJson } from '../../../utils/dataJson'
 import type { CompositeFile, CompositeState, TierDef, TierId } from './types'
 
 const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
@@ -13,18 +14,11 @@ function isComposite(body: unknown): body is CompositeFile {
     && Array.isArray(file.outer) && !!file.backtest
 }
 
-export async function loadComposite(fetcher: typeof fetch = fetch): Promise<CompositeFile> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
-  try {
-    const response = await fetcher(COMPOSITE_URL, { cache: 'no-cache', signal: controller.signal })
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const body: unknown = await response.json()
-    if (!isComposite(body)) throw new Error('数据结构异常')
-    return body
-  } finally {
-    clearTimeout(timer)
-  }
+export async function loadComposite(fetcher?: typeof fetch, fresh = false): Promise<CompositeFile> {
+  // 与市场雷达、综合策略、大师页等共享请求与会话缓存（只读，不得原地修改）
+  const body = await loadDataJson<unknown>('macro-posture.json', { fetcher, fresh, timeoutMs: TIMEOUT_MS })
+  if (!isComposite(body)) throw new Error('数据结构异常')
+  return body
 }
 
 let cache: Promise<CompositeFile> | null = null
@@ -36,7 +30,7 @@ export function useCompositePosture(fetcher?: typeof fetch, attempt = 0): Compos
     let alive = true
     setState({ status: 'loading' })
     // attempt>0 时强制绕过会话缓存
-    const request = fetcher || attempt > 0 ? loadComposite(fetcher) : (cache ??= loadComposite())
+    const request = fetcher || attempt > 0 ? loadComposite(fetcher, attempt > 0) : (cache ??= loadComposite())
     request.then(
       data => { if (alive) setState({ status: 'ready', data }) },
       (error: unknown) => {

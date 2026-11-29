@@ -9,10 +9,10 @@ import {
   METHOD, asJixingDailyIndex, asJixingDailyReport, fmt, signed,
   type JixingDailyIndex, type JixingDailyReport,
 } from '../../features/jixing-daily/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-daily.css'
 
-const BASE = import.meta.env.BASE_URL
 
 export default function JixingDaily(): JSX.Element {
   const [index, setIndex] = useState<JixingDailyIndex | null>(null)
@@ -27,11 +27,7 @@ export default function JixingDaily(): JSX.Element {
 
   useEffect(() => {
     const c = new AbortController()
-    fetch(`${BASE}data/jixing-daily.json`, { cache: 'no-cache', signal: c.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('jixing-daily.json', { signal: c.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (c.signal.aborted) return
         const parsed = asJixingDailyIndex(body)
@@ -64,11 +60,7 @@ export default function JixingDaily(): JSX.Element {
     if (!date || inlineReport) return
     const c = new AbortController()
     setReportError(null)
-    fetch(`${BASE}data/jixing-daily-${date}.json`, { cache: 'no-cache', signal: c.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>(`jixing-daily-${date}.json`, { signal: c.signal, fresh: reportAttempt > 0 })
       .then((body: unknown) => {
         if (c.signal.aborted) return
         const next = asJixingDailyReport(body)

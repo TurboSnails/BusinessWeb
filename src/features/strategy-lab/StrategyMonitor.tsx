@@ -4,10 +4,8 @@ import {
   MONITOR_RECORDS, SOURCES, VERDICT_ORDER, VERDICT_TEXT, nextReview,
   type Evaluation, type LoadedMap, type MonitorRecord, type SourceKey, type VerdictKind,
 } from './monitor/records'
+import { DataJsonError, loadDataJson, loadDataText } from '../../utils/dataJson'
 import '../../styles/strategy-monitor.css'
-
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
-const urlOf = (path: string): string => `${BASE.endsWith('/') ? BASE : `${BASE}/`}${path}`
 
 export const MONITOR_LEAD =
   '把站内所有影子运行、前推记录和月度冻结记录放在一起看：每条是否按时更新、积累了多久、下一次什么时候复核，以及事先写定的复核与撤下条件离现在还有多远。'
@@ -19,19 +17,18 @@ export const MONITOR_DISCIPLINE =
 /** 读一个来源：json 解析失败或请求失败记为 error；逐行留档文件还不存在时（404 或站点回退成网页）当作空记录 */
 export async function loadSource(key: SourceKey, signal?: AbortSignal): Promise<{ data?: unknown; text?: string; error?: string }> {
   const { path, kind } = SOURCES[key]
+  // 与策略实验室各影子读数、市场雷达等共享请求与会话缓存（失败不缓存，重试会重新请求）
+  const name = path.replace(/^data\//, '')
   try {
-    const response = await fetch(urlOf(path), { cache: 'no-cache', signal })
-    const html = response.headers.get('content-type')?.startsWith('text/html') ?? false
     if (kind === 'jsonl') {
-      if (response.status === 404 || (response.ok && html)) return { text: '' }
-      if (!response.ok) return { error: `HTTP ${response.status}` }
-      const text = await response.text()
+      const text = await loadDataText(name, { signal })
       return { text: text.trimStart().startsWith('<') ? '' : text }
     }
-    if (!response.ok) return { error: `HTTP ${response.status}` }
-    if (html) return { error: '格式异常' }
-    return { data: await response.json() }
+    return { data: await loadDataJson<unknown>(name, { signal }) }
   } catch (error) {
+    if (kind === 'jsonl' && error instanceof DataJsonError && error.status === 404) return { text: '' }
+    // 站点回退成网页（200 + HTML）时 JSON 解析失败
+    if (error instanceof SyntaxError) return { error: '格式异常' }
     return { error: error instanceof Error ? error.message : '读取失败' }
   }
 }

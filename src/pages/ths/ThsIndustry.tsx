@@ -6,11 +6,11 @@ import { PageTitle } from '../../components/ui/PageTabs'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import StockTable, { type Col } from '../../features/kpl-daban/StockTable'
 import { METHOD, asThsIndustry, fix, pct, signedPct, signedPts, tone, type ContribIndex, type ContribStock, type IndustryRow, type ThsIndustryData } from '../../features/ths-industry/model'
+import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
 import '../../styles/ths-industry.css'
 
-const BASE = import.meta.env.BASE_URL
 
 const IND_COLS: Array<Col<IndustryRow>> = [
   { key: 'score', label: '景气得分', num: true, render: r => fix(r.score, 1), sort: r => r.score },
@@ -93,11 +93,7 @@ export default function ThsIndustry(): JSX.Element {
   const retry = () => { setLoading(true); setError(null); setData(null); setAttempt(n => n + 1) }
   useEffect(() => {
     const controller = new AbortController()
-    fetch(`${BASE}data/ths-tab-industry.json`, { cache: 'no-cache', signal: controller.signal })
-      .then(r => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
+    loadDataJson<unknown>('ths-tab-industry.json', { signal: controller.signal, fresh: attempt > 0 })
       .then((body: unknown) => {
         if (controller.signal.aborted) return
         const parsed = asThsIndustry(body)

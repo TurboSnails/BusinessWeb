@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { loadDataJson } from '../utils/dataJson'
 import { Callout, EmptyState, Page, PageToolbar, Stat, StatGrid } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
 import { EtfFlowChart } from '../features/etf-flow/EtfFlowChart'
@@ -8,7 +9,6 @@ import '../features/etf-flow/etf-flow.css'
 
 type Scope = 'all' | 'broad'
 const SCOPES = ['all', 'broad'] as const
-const BASE = import.meta.env.BASE_URL
 
 function tone(value: number | null) {
   if (value == null || value === 0) return 'etf-kpi'
@@ -60,8 +60,7 @@ export default function EtfFlowLab(): JSX.Element {
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let live = true
-    fetch(`${BASE}data/etf-flow.json`, { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
+    loadDataJson<unknown>('etf-flow.json')
       .then(body => {
         const snapshot = asEtfFlow(body)
         if (!snapshot) throw new Error('快照格式异常')

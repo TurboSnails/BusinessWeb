@@ -1,22 +1,9 @@
 import { useEffect, useState } from 'react'
+import { loadDataJson } from '../../utils/dataJson'
 
-const cache = new Map<string, Promise<unknown>>()
-
-/** 同一文件只请求一次；失败不缓存，下次进入会重试 */
+/** 同一文件只请求一次（共享读取器的会话缓存）；失败不缓存，下次进入会重试。结果只读。 */
 export function loadNt<T>(file: string): Promise<T> {
-  const hit = cache.get(file)
-  if (hit) return hit as Promise<T>
-  const p = fetch(`${import.meta.env.BASE_URL}data/national-team/${file}`)
-    .then(r => {
-      if (!r.ok) throw new Error(`${file} ${r.status}`)
-      return r.json() as Promise<T>
-    })
-    .catch(e => {
-      cache.delete(file)
-      throw e
-    })
-  cache.set(file, p)
-  return p
+  return loadDataJson<T>(`national-team/${file}`)
 }
 
 export function useNt<T>(file: string | null): { data: T | null; error: boolean } {

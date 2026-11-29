@@ -23,6 +23,7 @@ import {
   type RatioReading,
   type SlicesFile,
 } from './readings'
+import { loadDataJson } from '../../utils/dataJson'
 import './risk-budget.css'
 
 const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
@@ -199,9 +200,9 @@ function useSlices(fetcher: typeof fetch | undefined, enabled: boolean): SlicesF
   useEffect(() => {
     if (!enabled || state !== 'loading') return
     let alive = true
-    ;(fetcher ?? fetch)(SLICES_URL, { cache: 'no-cache' })
-      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
-      .then((body: SlicesFile) => { if (alive) setState(body && Array.isArray(body.slices) ? body : null) })
+    // 与 A 股市场页共享 cn-market-slices.json 的请求与会话缓存（只读）
+    loadDataJson<SlicesFile>('cn-market-slices.json', { fetcher })
+      .then(body => { if (alive) setState(body && Array.isArray(body.slices) ? body : null) })
       .catch(() => { if (alive) setState('error') })
     return () => { alive = false }
   }, [enabled, fetcher, state])

@@ -11,6 +11,7 @@ import type { SpreadSnapshot } from '../features/macro/spread'
 import { UsSpreadView } from '../features/macro/UsSpreadView'
 import type { UsSpreadSnapshot } from '../features/macro/usSpread'
 import '../styles/monitor.css'
+import { loadDataJson } from '../utils/dataJson'
 
 type TabId = 'valuation' | 'spread'
 const TABS: TabItem<TabId>[] = [
@@ -24,11 +25,8 @@ const SPREAD_MARKETS: TabItem<SpreadMarket>[] = [
   { id: 'us', label: '美股 · 标普500' },
 ]
 
-const load = (file: string, init?: RequestInit) =>
-  fetch(`${import.meta.env.BASE_URL}data/${file}`, init).then(r => {
-    if (!r.ok) throw new Error(String(r.status))
-    return r.json()
-  })
+// 与其它页面共享请求与会话缓存；失败不缓存，重试按钮会重新请求
+const load = <T,>(file: string): Promise<T> => loadDataJson<T>(file)
 
 let indexCache: IndexSnapshot | null = null
 let spreadCache: SpreadSnapshot | null = null
@@ -86,21 +84,21 @@ export default function IndexValuation(): JSX.Element {
 
   useEffect(() => {
     if (tab !== 'valuation') return
-    // 每次进页签都向服务器校验一次：数据文件会随更新变化，不能沿用浏览器或模块里的旧副本
-    load('index-history.json', { cache: 'no-cache' })
-      .then((d: IndexSnapshot) => { indexCache = d; setIndexes(d); setIndexError(false) })
+    // 共享读取器按 ETag 向服务器确认（本次会话内已读过则直接复用）；失败不缓存，重试会重新请求
+    load<IndexSnapshot>('index-history.json')
+      .then(d => { indexCache = d; setIndexes(d); setIndexError(false) })
       .catch(() => setIndexError(true))
   }, [tab, indexRetry])
 
   useEffect(() => {
     if (tab !== 'spread') return
     if (spreadMarket === 'us') {
-      load('us-equity-bond-spread.json', { cache: 'no-cache' })
-        .then((d: UsSpreadSnapshot) => { usSpreadCache = d; setUsSpread(d); setUsSpreadError(false) })
+      load<UsSpreadSnapshot>('us-equity-bond-spread.json')
+        .then(d => { usSpreadCache = d; setUsSpread(d); setUsSpreadError(false) })
         .catch(() => setUsSpreadError(true))
     } else {
-      load('equity-bond-spread.json', { cache: 'no-cache' })
-        .then((d: SpreadSnapshot) => { spreadCache = d; setSpread(d); setSpreadError(false) })
+      load<SpreadSnapshot>('equity-bond-spread.json')
+        .then(d => { spreadCache = d; setSpread(d); setSpreadError(false) })
         .catch(() => setSpreadError(true))
     }
   }, [tab, spreadMarket, spreadRetry, usSpreadRetry])

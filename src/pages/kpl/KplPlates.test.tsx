@@ -75,7 +75,8 @@ describe('开盘啦 · 板块题材页', () => {
     renderPage()
     expect(await screen.findByText('板块题材数据尚未生成')).toBeTruthy()
     cleanup()
-    stub('<html>', { type: 'text/html' })
+    // 单页应用回退成 index.html：200 但不是 JSON
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('<!doctype html><html></html>', { status: 200, headers: { 'content-type': 'text/html' } })))
     renderPage()
     expect(await screen.findByText('板块题材数据尚未生成')).toBeTruthy()
     cleanup()

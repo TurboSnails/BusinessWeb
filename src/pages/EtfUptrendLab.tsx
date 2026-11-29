@@ -6,9 +6,10 @@ import {
   missingCats, nextSort, reconDays, reconMembers, saveFilters, saveSort, saveWatch, securityCode, sortRows, tabCount, TABS,
   type Day, type Detail, type Filters, type Reconstructed, type SortKey, type SortState, type UptrendIndex,
 } from '../features/etf-uptrend/model'
+import { DataJsonError, loadDataJson } from '../utils/dataJson'
 import '../features/etf-uptrend/etf-uptrend.css'
 
-const BASE = `${import.meta.env.BASE_URL}data/etf-uptrend/`
+const DIR = 'etf-uptrend/'
 const fmtT = (s?: string) => (s ? s.replace('T', ' ').slice(0, 16) : '—')
 
 export default function EtfUptrendLab(): JSX.Element {
@@ -43,8 +44,9 @@ export default function EtfUptrendLab(): JSX.Element {
     let live = true
     setLoading(true)
     Promise.all([
-      fetch(`${BASE}index.json`, { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() }),
-      fetch(`${BASE}detail.json`, { cache: 'no-store' }).then(r => r.ok ? r.json() : {}),
+      // 重试（retryKey>0）时跳过会话缓存：「暂无存档」这类成功但为空的结果也要重新确认
+      loadDataJson<unknown>(`${DIR}index.json`, { fresh: retryKey > 0 }),
+      loadDataJson<unknown>(`${DIR}detail.json`, { fresh: retryKey > 0 }).catch((e: unknown) => { if (e instanceof DataJsonError) return {}; throw e }),
     ]).then(([idxBody, detailBody]) => {
       if (!live) return
       const idx = asIndex(idxBody)
@@ -60,8 +62,7 @@ export default function EtfUptrendLab(): JSX.Element {
   useEffect(() => {
     if (!dayKey || dayCache[dayKey]) return
     let live = true
-    fetch(`${BASE}days/${dayKey}.json`, { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
+    loadDataJson<unknown>(`${DIR}days/${dayKey}.json`)
       .then(body => {
         if (!live) return
         const d = asDay(body)
@@ -81,8 +82,7 @@ export default function EtfUptrendLab(): JSX.Element {
   useEffect(() => {
     if (!prevKey || dayCache[prevKey]) return
     let live = true
-    fetch(`${BASE}days/${prevKey}.json`, { cache: 'no-store' })
-      .then(r => r.ok ? r.json() : null)
+    loadDataJson<unknown>(`${DIR}days/${prevKey}.json`)
       .then(body => {
         if (!live || !body) return
         const d = asDay(body)
@@ -95,8 +95,7 @@ export default function EtfUptrendLab(): JSX.Element {
   useEffect(() => {
     if (!reconOpen || recon) return
     let live = true
-    fetch(`${BASE}reconstructed.json`, { cache: 'no-store' })
-      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json() })
+    loadDataJson<unknown>(`${DIR}reconstructed.json`)
       .then(body => {
         if (!live) return
         const r = asReconstructed(body)
