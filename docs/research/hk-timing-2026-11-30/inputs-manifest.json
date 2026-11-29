@@ -1,0 +1,114 @@
+{
+ "yahoo_hsi_daily": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?period1=0&period2=1800000000&interval=1d&events=div%7Csplit",
+  "fetched_at": "2026-11-29T23:06:39Z",
+  "rows": 9850,
+  "first": "1986-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "d4d6018970db03d09ef013498bd53fd76d6c012a9f28cdfa7223d1acb782c80f",
+  "note": "收盘价，价格指数，不含息"
+ },
+ "yahoo_hsce_daily": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSCE?period1=0&period2=1800000000&interval=1d&events=div%7Csplit",
+  "fetched_at": "2026-11-29T23:06:42Z",
+  "rows": 8232,
+  "first": "1993-07-15",
+  "last": "2026-11-27",
+  "sha256_rows": "564a8a9cf5bbaffe8ada96e854e9c63686b4d4e985f2bede0c5e60ce3b8c0a10",
+  "note": "收盘价，价格指数，不含息"
+ },
+ "em_hsi_monthly": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.HSI&klt=103&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-29T23:06:46Z",
+  "rows": 439,
+  "first": "1990-05-31",
+  "last": "2026-11-27",
+  "sha256_rows": "5a418534a30849d4eede68164a505cd64e08a4c2c5acc1813ef47b3492281d53",
+  "note": "月末收盘，核对用"
+ },
+ "em_hsigtri_daily": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=124.HSIGTRI&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-29T23:06:49Z",
+  "rows": 1798,
+  "first": "2019-08-12",
+  "last": "2026-11-27",
+  "sha256_rows": "0fffce6534da8a1903824818fb5a946a6ed7f08a2ca8905ed24feafd7d75b878",
+  "note": "恒生指数（总收益，GTR），核对用"
+ },
+ "em_2800_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02800&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-29T23:06:53Z",
+  "rows": 6642,
+  "first": "1999-11-12",
+  "last": "2026-11-27",
+  "sha256_rows": "945e85d00b132ea03e978f5683bf64b0ba2d17fb7931b8dda1a8613f47028d05",
+  "note": "fqt0 不复权；fqt2 后复权（加法），只用于推出分红"
+ },
+ "em_2800_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02800&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-29T23:06:58Z",
+  "rows": 6642,
+  "first": "1999-11-12",
+  "last": "2026-11-27",
+  "sha256_rows": "fd257b3d106abceed3dc21594be65d80f7b7068fcf701e46bc732f2784d519fe",
+  "note": "fqt0 不复权；fqt2 后复权（加法），只用于推出分红"
+ },
+ "em_hsahp_daily": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.HSAHP&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-29T23:07:03Z",
+  "rows": 5293,
+  "first": "2006-01-03",
+  "last": "2026-11-27",
+  "sha256_rows": "db6556830642e07578854511bae20cc2a9c109944ddb65b08eac1faeebc02bdd",
+  "note": "探索用"
+ },
+ "hkma_hibor_month_end": {
+  "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/hk-interbank-ir-endperiod?pagesize=1000&offset=0&sortby=end_of_month&sortorder=asc",
+  "fetched_at": "2026-11-29T23:07:08Z",
+  "rows": 364,
+  "first": "1996-07",
+  "last": "2026-10",
+  "sha256_rows": "c2f4b5c57d879451e54b70b09081e694b2153210024ae10907720b310bfe6ab4",
+  "note": "列：月份, 1 个月, 3 个月, 隔夜（年化 %）"
+ },
+ "hkma_daily_liquidity": {
+  "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?sortby=end_of_date&sortorder=asc&pagesize=1000&offset={0,1000,…}",
+  "fetched_at": "2026-11-29T23:09:03Z",
+  "rows": 6379,
+  "first": "2002-01-02",
+  "last": "2026-11-27",
+  "sha256_rows": "8533826ec62f2304547b444dd704eef216fed866010cd27c1b33e68e3172989e",
+  "note": "列：日期, 总结余收市（亿港元）, 1 个月 HIBOR 定价, 基本利率, 隔夜 HIBOR"
+ },
+ "fred_tb3ms": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS",
+  "fetched_at": "2026-11-29T23:09:04Z",
+  "rows": 1114,
+  "first": "1934-01-01",
+  "last": "2026-10-01",
+  "sha256_rows": "943383bbd49285e93e191f9adca89a82ccd0ce52a7b96b3380546f130697067d",
+  "note": ""
+ },
+ "fred_dfedtar": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTAR",
+  "fetched_at": "2026-11-29T23:09:07Z",
+  "rows": 9577,
+  "first": "1982-09-27",
+  "last": "2008-12-15",
+  "sha256_rows": "835db8404e121cfef90e011ddc5dfbd39f82248f4993481cffcfe021d49915e4",
+  "note": ""
+ },
+ "fred_dfedtaru": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU",
+  "fetched_at": "2026-11-29T23:09:10Z",
+  "rows": 6558,
+  "first": "2008-12-16",
+  "last": "2026-11-29",
+  "sha256_rows": "bc18c17f55e2ff1c191b8f9f4eefccd907bd4411062fd571e942fd82740332ad",
+  "note": ""
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "9c130936d409bfb50147ed6d10e0f3a9e8ba44fc5f6b3c7d74d289539d4393e5",
+  "written_at": "2026-11-29T23:09:12Z"
+ }
+}
