@@ -1,0 +1,77 @@
+.train-long {
+  --train-line: var(--border-subtle);
+  padding-block: 22px 54px;
+}
+
+.train-long__intro {
+  border-bottom: 1px solid var(--train-line);
+  padding-block: 24px;
+  margin-bottom: 24px;
+}
+
+.train-long h1 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); margin: 0 0 12px; }
+.train-long h2 { font-size: 1.35rem; margin: 32px 0 8px; }
+.train-long h3 { font-size: 1.12rem; margin: 0 0 8px; }
+
+.train-long__intro p { max-width: 680px; margin: 0 0 14px; }
+.train-long__meta, .train-long__note { color: var(--text-secondary); font-size: .9rem; }
+.train-long__meta { display: flex; gap: 10px 20px; flex-wrap: wrap; }
+
+.train-long__filters, .train-long__summary {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.train-long__summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.train-long__filters label { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; }
+
+.train-long__filters :is(select, input), .train-long button {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--train-line);
+  border-radius: 6px;
+  color: inherit;
+  background: var(--bg-card);
+  font: inherit;
+}
+
+.train-long :is(button, summary) { cursor: pointer; }
+.train-long button[aria-pressed=true] { border-color: currentColor; font-weight: 700; }
+
+.train-long__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid var(--train-line);
+  border-radius: 10px;
+}
+
+.train-long__panel p, .train-long small { color: var(--text-secondary); }
+.train-long__panel p { font-size: .86rem; margin: 0 0 12px; }
+.train-long__panel dl { margin: auto 0 12px; width: 100%; }
+.train-long__panel dl div { border-top: 1px solid var(--train-line); padding: 8px 0; }
+.train-long__panel dt { font-size: .82rem; }
+.train-long__panel dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 700; }
+.train-long__panel small { font-weight: normal; }
+
+.train-long__table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.train-long__table :is(th, td) {
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--train-line);
+  padding: 8px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.train-long__table :first-child:is(th, td) { text-align: left; }
+.train-long__table th { background: var(--bg-card); }
+.train-long__table th small { display: block; }
+.train-long__yearly { margin-top: 24px; border-top: 1px solid var(--train-line); padding-top: 12px; }
+.train-long__yearly summary { font-weight: 700; }
+
+@media (max-width: 740px) {
+  .train-long__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .train-long__summary { grid-template-columns: 1fr; }
+}

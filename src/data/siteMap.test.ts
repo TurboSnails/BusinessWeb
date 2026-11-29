@@ -39,7 +39,7 @@ describe('INVEST_GROUPS', () => {
   it('收纳全部旧入口、候选池和 AI 工具，且无重复', () => {
     const all = allLinks.map(l => l.path).sort()
     expect(all).toEqual([
-      '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/investment-plan-2026',
+      '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/investment-plan-2026',
       '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
       '/mainland-investment-targets',
       '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/strategy', '/invest/macro-masters', '/invest/top-masters', '/pulse', '/research-notes', '/earnings',
@@ -72,10 +72,10 @@ describe('INVEST_GROUPS', () => {
     expect(rules.links.find(l => l.path === '/investment-plan-2026')?.label).toMatch(/2026 投资计划.*作者示例/)
   })
 
-  it('观察盘一页看完：/watch 与综合策略是主入口，Train 策略是独立的 ETF 工具；宏观、全球、A股复盘、板块、涨停都是细节页', () => {
-    expect(paths('watch')).toEqual(['/watch', '/invest/strategy', '/train/', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
+  it('观察盘一页看完：/watch 与综合策略是主入口，Train 工具与长历史回测有各自入口；宏观、全球、A股复盘、板块、涨停都是细节页', () => {
+    expect(paths('watch')).toEqual(['/watch', '/invest/strategy', '/train/', '/invest/train-backtests', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
     const watch = INVEST_GROUPS.find(g => g.id === 'watch')!
-    expect(watch.links.filter(l => !l.minor).map(l => l.path)).toEqual(['/watch', '/invest/strategy', '/train/'])
+    expect(watch.links.filter(l => !l.minor).map(l => l.path)).toEqual(['/watch', '/invest/strategy', '/train/', '/invest/train-backtests'])
   })
 
   it('分析筛选从行业到公司，不放带具体买卖建议的观察池', () => {

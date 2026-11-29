@@ -90,6 +90,7 @@ const MarketRadar = lazy(() => import('./pages/MarketRadar'))
 const CombinedStrategy = lazy(() => import('./pages/CombinedStrategy'))
 const StrategySpec = lazy(() => import('./pages/StrategySpec'))
 const StrategyLab = lazy(() => import('./pages/StrategyLab'))
+const TrainLongBacktests = lazy(() => import('./pages/TrainLongBacktests'))
 const VerifiedStrategies = lazy(() => import('./pages/VerifiedStrategies'))
 const FactorLab = lazy(() => import('./pages/FactorLab'))
 const IndexValuation = lazy(() => import('./pages/IndexValuation'))
@@ -193,6 +194,7 @@ export default function App(): JSX.Element {
           <Route path="/invest/strategy" element={<CombinedStrategy />} />
           <Route path="/invest/strategy/spec" element={<StrategySpec />} />
           <Route path="/invest/strategy-lab" element={<StrategyLab />} />
+          <Route path="/invest/train-backtests" element={<TrainLongBacktests />} />
           <Route path="/invest/verified" element={<VerifiedStrategies />} />
           <Route path="/invest/factor-lab" element={<FactorLab />} />
           <Route path="/invest/index-valuation" element={<IndexValuation />} />
