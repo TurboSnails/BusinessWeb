@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-gsr-silver-forward-2026-11-30',
+    date: '2026-11-30',
+    title: '金银比 + VIX 双高改为「全部买白银、固定两个月」，2026-12-01 起自动前推记录',
+    description: '按你的决定，金银比 + VIX 双高研究的主写法改为：信号出现后全部买 SLV，拿满两个月再换回标普 500。历史 12 笔平均 +7.08%、标普 +3.21%，白银赢 7 笔；回撤也最深（平均 −12.36%，2008 年最深 −33.71%）。因为是看过结果后选定的，不改综合策略仓位规则；每个美股交易日收盘后自动读金银比与 VIX，信号出现就记一笔、到期结算，满 5 笔时按事先写定的条件判定。研究卡片与监控页签都能看到最新读数和每一笔（L-069）。',
+    href: '/invest/strategy-lab?tab=vol#lab-gsr-silver-forward',
+  },
+  {
     id: 'lab-gsr-half-silver-2026-11-30',
     date: '2026-11-30',
     title: '研究中新增「一半标普、一半白银」：金银比 + VIX 双高时只看这一笔',

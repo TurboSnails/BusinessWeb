@@ -44,6 +44,7 @@ export const RESEARCH_MAP: MapRow[] = [
       { s: 'fail', text: '金银比 + 波动双高加仓 / 换白银（L-060）' },
       { s: 'partial', text: '金银比 + VIX 恐慌窗口：白银历史跑赢标普，待确认（L-066）' },
       { s: 'partial', text: '同一窗口一半标普 + 一半白银：收益居中、回撤最浅，待确认（L-068）' },
+      { s: 'doing', text: '双高后全部买白银、固定两个月（L-069，用户选定，2026-12 起前推）' },
     ],
     cn: [
       { s: 'partial', text: 'ETF 择时 + 只认金叉（L-004 部分通过，影子运行）' },

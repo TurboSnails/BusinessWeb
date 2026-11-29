@@ -10,7 +10,7 @@ import {
 } from './freshness'
 import { arr, lastMonthOf, num, obj, shadowChecks, str, type Check } from './shadowChecks'
 
-export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp'
+export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver'
 
 /** 前端读取的现有数据文件（相对站点根目录）；jsonl 为逐行追加的前推留档 */
 export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }> = {
@@ -23,6 +23,7 @@ export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }
   etf: { path: 'data/etf-timing.json', kind: 'json' },
   crypto: { path: 'data/crypto-forward/l039.jsonl', kind: 'jsonl' },
   erp: { path: 'data/erp-forward/l057.jsonl', kind: 'jsonl' },
+  gsrSilver: { path: 'data/gsr-silver-forward/l069.json', kind: 'json' },
 }
 
 /** 每个来源的读取结果：json 解析后的对象，或 jsonl 原文（文件还不存在时为空串）；error 为读取失败 */
@@ -479,6 +480,56 @@ const crypto: MonitorRecord = {
   },
 }
 
+const GSR_SILVER_START = '2026-12-01'
+const GSR_SILVER_TARGET = 5
+const gsrSilver: MonitorRecord = {
+  id: 'gsr-silver-l069',
+  name: '金银比 + VIX 双高全仓白银两个月前推',
+  ledger: 'L-069',
+  verdict: { kind: 'pending', text: 'L-066 历史 12 笔中白银固定两个月平均 +7.08%、标普 +3.21%，跑赢 7/12；这个写法是用户看过结果后选定的，历史只作参考，是否成立看 2026-12 起的前推。不改综合策略仓位规则。' },
+  market: '美股 / 白银',
+  start: '2026-12-01 起，每个美股交易日一行',
+  cadence: '纽约收盘后读金银比与 VIX；信号首次成立次日收盘买 SLV，固定两个月后收盘卖出；只追加',
+  sources: ['gsrSilver'],
+  reviews: [{ date: '2036-11-30', label: '不满 5 笔时最迟描述一次（不判定）' }],
+  rules: [
+    { text: '前推结算满 5 笔时判定：白银相对 SPY 的平均超额与中位超额都 > 0，且跑赢过半 → 前推确认；否则前推不成立。', source: 'L-069 SPEC「判定」' },
+    { text: '前推期内不改信号、门槛、持有期与资产；已写入的读数与已结算交易只追加。', source: 'L-069 SPEC「规则」「记录」' },
+  ],
+  expected: { text: '按 2005–2026 年约每 1.8 年一笔估算，满 5 笔大约要 8–10 年。', source: 'L-069 SPEC「判定」' },
+  evaluate(loaded, now) {
+    const fail = failed(loaded, ['gsrSilver'])
+    if (fail) return fail
+    const d = obj(loaded.gsrSilver?.data)
+    const readings = arr(d?.readings).filter(Array.isArray) as unknown[][]
+    const trades = arr(d?.trades).map(obj).filter((t): t is Obj => !!t)
+    const last = readings.at(-1)
+    const lastDate = typeof last?.[0] === 'string' ? last[0] : null
+    const checks: Check[] = [
+      { label: '逐日读数', ...readingStatus({ observed: lastDate, threshold: FRESHNESS.dailyQuote, now, notBefore: '2026-12-03' }) },
+    ]
+    const closed = trades.filter(t => t.status === 'closed')
+    const open = trades.find(t => t.status !== 'closed')
+    const excess = closed.map(t => (num(t.slvReturn) ?? 0) - (num(t.spyReturn) ?? 0))
+    const wins = excess.filter(v => v > 0).length
+    const rank = typeof last?.[3] === 'number' ? last[3] : null
+    const signal = last ? `VIX ${last[1]}、金银比 ${last[2]}（分位 ${pct(rank, 1)}）、信号${last[4] ? '成立' : '未成立'}` : ''
+    return combine(checks, {
+      accumulated: readings.length ? `${readings.length} 个交易日读数，${trades.length} 笔交易（已结算 ${closed.length}）` : '尚无记录',
+      latest: lastDate
+        ? `${lastDate}：${signal}${open ? `；持仓中，${str(open.buy) ?? '待买入'} 买入、${str(open.expiry) ?? '—'} 到期` : ''}`
+        : `尚无记录（${GSR_SILVER_START} 起每个交易日一行）`,
+      gauges: [{
+        label: '判定条件：前推结算满 5 笔',
+        value: `${closed.length} 笔${closed.length ? `（白银跑赢 ${wins} 笔）` : ''}`,
+        target: `≥ ${GSR_SILVER_TARGET} 笔`,
+        distance: closed.length >= GSR_SILVER_TARGET ? '已满足，可以判定' : `还差 ${GSR_SILVER_TARGET - closed.length} 笔`,
+        progress: Math.min(1, closed.length / GSR_SILVER_TARGET),
+      }],
+    })
+  },
+}
+
 const ERP_RETURN_START = '2027-01'
 const erp: MonitorRecord = {
   id: 'erp-l057',
@@ -648,7 +699,7 @@ const factorUs: MonitorRecord = {
 }
 
 export const MONITOR_RECORDS: MonitorRecord[] = [
-  macro, vt3, defensive, sector, style, late, etf, crypto, erp, factorCn, factorHk, factorUs,
+  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, factorCn, factorHk, factorUs,
 ]
 
 /** 下一个复核日：今天及以后最早的一个（年月按当月计） */

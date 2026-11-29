@@ -1,0 +1,41 @@
+name: Record L-069 GSR silver forward
+
+# L-069 前推记录（docs/research/gsr-silver-forward-2026-11-30/SPEC.md）：每个美股交易日收盘后读金银比与 VIX，
+# 信号首次成立就记一笔「全仓白银、固定两个月」，到期按收盘结算，写入 public/data/gsr-silver-forward/l069.json。
+# UTC 23:00（纽约 18:00 / 19:00，VIX 16:15 已收盘）跑一次；UTC 13:00 重试补前一天。已写入的读数与已结算交易只追加，
+# 被改写时脚本退出码 2 → 工作流失败 → data-freshness 巡检告警。
+on:
+  schedule:
+    - cron: '0 23 * * 1-5'
+    - cron: '0 13 * * 2-6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-publish
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Record GSR + VIX signal and silver trades
+        run: node scripts/gsr-silver-forward-record.mjs
+      - name: Commit if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/gsr-silver-forward/l069.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(gsr-silver): L-069 前推记录 $(date -u +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh

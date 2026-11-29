@@ -202,6 +202,17 @@ describe('研究中页签', () => {
     expect(within(within(study).getByTestId('lab-gsr-half-silver-weights')).getAllByRole('row')).toHaveLength(6)
   })
 
+  it('全仓白银两个月的锚点可打开研究，并显示历史 12 笔与前推区', () => {
+    renderPage('/invest/strategy-lab#lab-gsr-silver-forward')
+    const study = screen.getByTestId('lab-gsr-silver-forward')
+    expect(study.textContent).toContain('前推中')
+    expect(study.textContent).toContain('7.08%')
+    const rows = within(within(study).getByTestId('lab-gsr-silver-forward-history')).getAllByRole('row')
+    expect(rows).toHaveLength(13)
+    const best = within(within(study).getByTestId('lab-gsr-silver-forward-history')).getByRole('row', { name: /^2020-07-13 2020-09-14/ })
+    expect(within(best).getByText('40.45%')).toBeTruthy()
+  })
+
   it('旧链接指向不通过的研究时打开对应页签', () => {
     renderPage('/invest/strategy-lab#lab-late-cycle')
     const panel = screen.getByRole('tabpanel', { name: '防下跌' })
