@@ -7,15 +7,16 @@ import DailyRecheck from '../features/strategy-lab/DailyRecheck'
 import DefensiveTiltStudy from '../features/strategy-lab/DefensiveTiltStudy'
 import SectorRotationStudy from '../features/strategy-lab/SectorRotationStudy'
 import StyleRotationStudy from '../features/strategy-lab/StyleRotationStudy'
+import ManagedFuturesStudy from '../features/strategy-lab/ManagedFuturesStudy'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
 import '../styles/strategy-lab.css'
 import '../styles/strategy-lab-tabs.css'
 
 export const VERIFIED_LEAD =
-  '预注册检验通过的策略放在这里。通过检验不等于写进仓位规则：下面每一项都没有加入综合策略，理由逐条写在各页签开头；目前都在做影子记录，期满后再决定。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
+  '预注册检验通过的策略放在这里。通过检验不等于写进仓位规则：下面每一项都没有加入综合策略，理由逐条写在各页签开头；前三项在做影子记录，期满后再决定。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
 
-export type VerifiedTab = 'sector' | 'tilt' | 'style'
+export type VerifiedTab = 'sector' | 'tilt' | 'style' | 'mf'
 
 interface VerifiedItem {
   id: VerifiedTab
@@ -66,6 +67,19 @@ export const VERIFIED: VerifiedItem[] = [
     ],
     shadow: '2026-12 至 2027-11，美国（IVE、IVW、MTUM、QUAL、IJR、IVV）与海外（EFV、EFG、IMTM、IQLT、SCZ、EFA）两组 ETF 每月记录 R1、R2、一直持有正向腿与大盘，2027-12 复盘；当月读数同时显示在市场雷达的「风格雷达」。',
   },
+  {
+    id: 'mf',
+    label: '管理期货卫星',
+    anchor: 'lab-managed-futures',
+    Component: ManagedFuturesStudy,
+    reasons: [
+      '增量主要在原论文的样本期：1987–2009 年每年多 1.68 个百分点，2010 年以后只多 0.34 个百分点，而且 2010–2026 年 C1 年化（13.95%）仍低于一直持有大盘（14.39%）。',
+      '最大回撤比 M13 深 0.54 个百分点（1987 年股灾时卫星也亏了一点），在事先写定的 1 个百分点容差内；如果要求「一点都不能更深」，结论只是「未证实」。',
+      '它建立在「按收益目标 × 1.3」之上，而那套配置本身就是在同一批反复用过的数据上描述出来的，不是独立检验；这里只是历史通过，不是确认。',
+      '真实产品差别很大：DBMF、KMLM、CTA 等实盘期间增量 +0.7 至 +1.2 个百分点，WTMF 约为 0；基金内部用期货，名义杠杆高于 1 倍，需要能融资的账户才能照做。',
+    ],
+    shadow: '不建（按「证据不够强不建前推」的规则：2010 年以后增量只有约 0.34 个百分点）；要用的话，先另写 DBMF / KMLM 各半的前推预注册。',
+  },
 ]
 
 const isTab = (v: string | null): v is VerifiedTab => VERIFIED.some(x => x.id === v)
@@ -104,7 +118,7 @@ export default function VerifiedStrategies(): JSX.Element {
           </ul>
           <p className="ss-p"><strong>影子记录：</strong>{item.shadow}现行仓位仍只按宏观攻守的档位定，股票部分仍买宽基。</p>
         </section>
-        {item.id !== 'style' && <DailyRecheck tab={item.id} />}
+        {(item.id === 'sector' || item.id === 'tilt') && <DailyRecheck tab={item.id} />}
         <item.Component />
       </div>
 

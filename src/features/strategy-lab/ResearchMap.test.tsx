@@ -13,11 +13,11 @@ describe('研究中 · 研究地图', () => {
     expect(t.pass + t.partial + t.doing + t.note + t.fail + t.todo + t.blocked + t.warn).toBe(42)
   })
 
-  it('渲染地图、排队研究与缺口；排队列出 L-050 / L-054 / L-055 / L-059 / L-060', () => {
+  it('渲染地图、排队研究与缺口；排队列出 L-050 / L-054 / L-059 / L-060', () => {
     render(<MemoryRouter><ResearchMap /></MemoryRouter>)
     expect(within(screen.getByTestId('rm-rows')).getAllByRole('listitem').filter(li => li.classList.contains('rm-row'))).toHaveLength(14)
     const queue = screen.getByTestId('rm-queue')
-    for (const id of ['L-050', 'L-054', 'L-055', 'L-059', 'L-060']) expect(queue.textContent).toContain(id)
+    for (const id of ['L-050', 'L-054', 'L-059', 'L-060']) expect(queue.textContent).toContain(id)
     expect(queue.querySelectorAll(':scope > li')).toHaveLength(RESEARCH_QUEUE.length)
     expect(screen.getByTestId('rm-gaps').querySelectorAll(':scope > li')).toHaveLength(RESEARCH_GAPS.length)
   })

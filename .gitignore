@@ -68,3 +68,5 @@ data-raw/etf-flow-signal-cn/derived/
 
 # Claude Code 子 agent 的临时工作区
 .claude/worktrees/
+# L-060 金银比 + VIX 原始下载只留本机；来源、时间与校验值见 data-raw/gsr-vix/SOURCES.md
+data-raw/gsr-vix/raw/

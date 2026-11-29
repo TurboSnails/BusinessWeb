@@ -130,4 +130,15 @@ describe('通过检验页', () => {
     expect(screen.getByTestId('mr-style-intl').textContent).toContain('暂无读数')
     expect(screen.getByTestId('lab-style-shadow').textContent).toContain('还没有完整月份')
   })
+
+  it('管理期货卫星（L-055）：通过（历史），不建影子；不显示按日复核', () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    renderAt('/invest/verified?tab=mf')
+    const study = screen.getByTestId('lab-managed-futures')
+    expect(study.textContent).toContain('通过（历史）')
+    expect(study.textContent).toContain('AQR Capital Management')
+    expect(within(screen.getByTestId('lab-managed-futures-table')).getAllByRole('row').length).toBeGreaterThanOrEqual(5)
+    expect(screen.getByTestId('verified-why').textContent).toContain('不建')
+    expect(screen.queryByTestId('verified-recheck-sector')).toBeNull()
+  })
 })
