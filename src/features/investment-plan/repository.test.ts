@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
 import { LEGACY_KEYS } from '../invest-start/legacyPlan'
 import { START_KEY } from '../invest-start/store'

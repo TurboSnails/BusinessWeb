@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { expect, it, vi } from 'vitest'
 import { syncGridRecords, loadSyncConfig } from './cloudSync'
 import { GRID_RECORDS_KEY, GRID_SYNC_CONFIG_KEY, removeRecords } from './repository'

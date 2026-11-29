@@ -72,9 +72,13 @@ export default defineConfig({
     // Node 25 起默认开启内置 Web Storage，测试进程里的全局 localStorage 会盖过 jsdom 的实现（读写为 undefined）。
     // 直接 npx vitest 与 npm test（scripts/run-vitest.mjs）走同一处关闭；Node 24（engines）不受影响。
     execArgv: Number(process.versions.node.split('.')[0]) >= 25 ? ['--no-experimental-webstorage'] : [],
-    environment: 'jsdom',
     environmentOptions: { jsdom: { url: 'http://localhost' } },
-    include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'vite-plugins/**/*.test.js'],
+    // 组件测试（.tsx）用 jsdom；纯逻辑测试（.ts/.js）用更轻的 node 环境（CI 上测试步骤是 Pages 部署的主要耗时）。
+    // 需要 localStorage 等浏览器能力的 .ts 测试在文件首行写 `// @vitest-environment jsdom`。
+    projects: [
+      { extends: true, test: { name: 'dom', environment: 'jsdom', include: ['src/**/*.test.tsx'] } },
+      { extends: true, test: { name: 'node', environment: 'node', include: ['src/**/*.test.ts', 'vite-plugins/**/*.test.js'] } },
+    ],
     passWithNoTests: true,
     globals: true,
     setupFiles: ['src/features/grid-trading/testSetup.ts'],

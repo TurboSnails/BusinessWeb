@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
 import { cachedKnowledgeApi } from './cache'
 import type { KnowledgeApi } from './api'

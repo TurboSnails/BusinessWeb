@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
 import {
   CHART_SETTINGS_KEY, DEFAULT_CHART_SETTINGS, loadChartSettings, normalizeSettings, saveChartSettings,

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { loadSectorPayload, readSectorView, saveSectorView } from './sectorCache'
 const body = { code: 200, data: { plate_stock: [{ secu_name: '机器人', stock_list: [{ time: '2026-09-30 10:00:00' }] }] } }

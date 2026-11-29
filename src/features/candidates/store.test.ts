@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
 import { loadLocal, markAlertSeen, mergeCandidates, moveCandidate, readCloud, saveLocal, setCandidateAlert, setCandidateNote, snoozeAlert, toggleCandidate, writeCloud } from './store'
 import { validCandidatesPayload } from './validation'

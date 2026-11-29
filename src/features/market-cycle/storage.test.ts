@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { loadState, persistState, parseBackup, EMPTY_STATE } from './storage'
 afterEach(() => { localStorage.clear(); vi.restoreAllMocks() })

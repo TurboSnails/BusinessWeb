@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { it, expect, vi } from "vitest";
 import { loadReports, saveReport, exportReport, importReport } from "./storage";
 it("ignores unknown report versions without crashing", () => {

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mergeReviews, saveSyncConfig, loadSyncConfig, summarize, syncReviews, validConfig } from './cloudSync'
 import type { Confirms } from './cloudSync'

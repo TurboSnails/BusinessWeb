@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { readRecords, removeRecords, saveRecord, saveRecordIfUnchanged, writeRecords } from './repository'
 import type { SavedRecord } from './types'

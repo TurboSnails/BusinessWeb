@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { loadSyncConfig, saveSyncConfig, syncGridRecords } from './cloudSync'
 import type { SavedRecord } from './types'

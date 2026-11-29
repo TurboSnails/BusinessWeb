@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { RECENT_PAGES_KEY, pushRecent, readRecent } from './store'
 
