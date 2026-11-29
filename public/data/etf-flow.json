@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-18T10:00:19.804Z",
+  "updated": "2026-11-29T07:20:25.665Z",
   "note": "同花顺原口径（全市场 / 宽基 ETF 申购净流入）+ 上证指数叠加；红=净流入、绿=净流出；T+1、无盘中。实验页观察用，不是买卖指令。",
   "sample": false,
   "series": [
@@ -15083,92 +15083,92 @@
     },
     {
       "date": "2024-04-15",
-      "flow_all": -13.91,
-      "flow_broad": -18.41,
+      "flow_all": -13.14,
+      "flow_broad": -17.65,
       "index": 3057.378
     },
     {
       "date": "2024-04-16",
-      "flow_all": 23.27,
-      "flow_broad": 12.05,
+      "flow_all": 23.47,
+      "flow_broad": 12.25,
       "index": 3007.068
     },
     {
       "date": "2024-04-17",
-      "flow_all": -0.12,
-      "flow_broad": 13.73,
+      "flow_all": 0.04,
+      "flow_broad": 13.89,
       "index": 3071.381
     },
     {
       "date": "2024-04-18",
-      "flow_all": -6.79,
-      "flow_broad": -1.62,
+      "flow_all": -6.63,
+      "flow_broad": -1.46,
       "index": 3074.225
     },
     {
       "date": "2024-04-19",
-      "flow_all": -3.55,
-      "flow_broad": -16.86,
+      "flow_all": -3.39,
+      "flow_broad": -16.7,
       "index": 3065.261
     },
     {
       "date": "2024-04-22",
-      "flow_all": -6.68,
-      "flow_broad": -3.64,
+      "flow_all": -6.58,
+      "flow_broad": -3.54,
       "index": 3044.595
     },
     {
       "date": "2024-04-23",
-      "flow_all": 25.28,
-      "flow_broad": 35.05,
+      "flow_all": 25.38,
+      "flow_broad": 35.15,
       "index": 3021.978
     },
     {
       "date": "2024-04-24",
-      "flow_all": 23.91,
-      "flow_broad": 22.97,
+      "flow_all": 24.01,
+      "flow_broad": 23.07,
       "index": 3044.822
     },
     {
       "date": "2024-04-25",
-      "flow_all": 9.22,
-      "flow_broad": 12.08,
+      "flow_all": 9.3,
+      "flow_broad": 12.16,
       "index": 3052.9
     },
     {
       "date": "2024-04-26",
-      "flow_all": 88.76,
-      "flow_broad": 99.75,
+      "flow_all": 88.8,
+      "flow_broad": 99.79,
       "index": 3088.636
     },
     {
       "date": "2024-04-29",
-      "flow_all": 110.22,
-      "flow_broad": 116.93,
+      "flow_all": 110.26,
+      "flow_broad": 116.97,
       "index": 3113.043
     },
     {
       "date": "2024-04-30",
-      "flow_all": 23.58,
-      "flow_broad": 14.36,
+      "flow_all": 23.62,
+      "flow_broad": 14.4,
       "index": 3104.825
     },
     {
       "date": "2024-05-06",
-      "flow_all": 12.91,
-      "flow_broad": 8.1,
+      "flow_all": 12.93,
+      "flow_broad": 8.12,
       "index": 3140.72
     },
     {
       "date": "2024-05-07",
-      "flow_all": -46.58,
-      "flow_broad": -40.24,
+      "flow_all": -46.56,
+      "flow_broad": -40.22,
       "index": 3147.738
     },
     {
       "date": "2024-05-08",
-      "flow_all": -66.29,
-      "flow_broad": -62.93,
+      "flow_all": -66.25,
+      "flow_broad": -62.89,
       "index": 3128.48
     },
     {
@@ -15179,14 +15179,14 @@
     },
     {
       "date": "2024-05-10",
-      "flow_all": -84.99,
-      "flow_broad": -86.38,
+      "flow_all": -84.96,
+      "flow_broad": -86.35,
       "index": 3154.547
     },
     {
       "date": "2024-05-13",
-      "flow_all": -42.35,
-      "flow_broad": -43.69,
+      "flow_all": -42.33,
+      "flow_broad": -43.67,
       "index": 3148.021
     },
     {
@@ -15203,8 +15203,8 @@
     },
     {
       "date": "2024-05-16",
-      "flow_all": -34.45,
-      "flow_broad": -26.42,
+      "flow_all": -34.41,
+      "flow_broad": -26.37,
       "index": 3122.401
     },
     {
@@ -15215,133 +15215,133 @@
     },
     {
       "date": "2024-05-20",
-      "flow_all": -14.29,
-      "flow_broad": -19.04,
+      "flow_all": -14.27,
+      "flow_broad": -19.02,
       "index": 3171.145
     },
     {
       "date": "2024-05-21",
-      "flow_all": -26.28,
+      "flow_all": -25.67,
       "flow_broad": -31.98,
       "index": 3157.966
     },
     {
       "date": "2024-05-22",
-      "flow_all": -9.8,
-      "flow_broad": -14.26,
+      "flow_all": -9.68,
+      "flow_broad": -14.24,
       "index": 3158.54
     },
     {
       "date": "2024-05-23",
-      "flow_all": 11.75,
+      "flow_all": 11.85,
       "flow_broad": 4.56,
       "index": 3116.387
     },
     {
       "date": "2024-05-24",
-      "flow_all": 64.86,
+      "flow_all": 64.96,
       "flow_broad": 58.19,
       "index": 3088.871
     },
     {
       "date": "2024-05-27",
-      "flow_all": -18.87,
+      "flow_all": -18.77,
       "flow_broad": -22.92,
       "index": 3124.043
     },
     {
       "date": "2024-05-28",
-      "flow_all": -16.49,
+      "flow_all": -16.39,
       "flow_broad": -22.56,
       "index": 3109.572
     },
     {
       "date": "2024-05-29",
-      "flow_all": 23.83,
+      "flow_all": 23.93,
       "flow_broad": 18.05,
       "index": 3111.018
     },
     {
       "date": "2024-05-30",
-      "flow_all": 25.39,
+      "flow_all": 25.49,
       "flow_broad": 18.88,
       "index": 3091.678
     },
     {
       "date": "2024-05-31",
-      "flow_all": 32.15,
+      "flow_all": 32.25,
       "flow_broad": 22.42,
       "index": 3086.813
     },
     {
       "date": "2024-06-03",
-      "flow_all": -4.07,
+      "flow_all": -3.97,
       "flow_broad": -15.76,
       "index": 3078.489
     },
     {
       "date": "2024-06-04",
-      "flow_all": 11.58,
+      "flow_all": 11.68,
       "flow_broad": -2.29,
       "index": 3091.199
     },
     {
       "date": "2024-06-05",
-      "flow_all": -8.73,
+      "flow_all": -8.63,
       "flow_broad": -7.34,
       "index": 3065.403
     },
     {
       "date": "2024-06-06",
-      "flow_all": 55.11,
+      "flow_all": 55.21,
       "flow_broad": 40.18,
       "index": 3048.794
     },
     {
       "date": "2024-06-07",
-      "flow_all": 32.15,
+      "flow_all": 32.24,
       "flow_broad": 20.7,
       "index": 3051.279
     },
     {
       "date": "2024-06-11",
-      "flow_all": 60.26,
+      "flow_all": 60.3,
       "flow_broad": 60.94,
       "index": 3028.045
     },
     {
       "date": "2024-06-12",
-      "flow_all": 8.83,
+      "flow_all": 8.87,
       "flow_broad": 9.39,
       "index": 3037.468
     },
     {
       "date": "2024-06-13",
-      "flow_all": 15.14,
+      "flow_all": 15.18,
       "flow_broad": 6.39,
       "index": 3028.919
     },
     {
       "date": "2024-06-14",
-      "flow_all": 46.27,
-      "flow_broad": 41.65,
+      "flow_all": 46.32,
+      "flow_broad": 41.67,
       "index": 3032.633
     },
     {
       "date": "2024-06-17",
-      "flow_all": 14.71,
+      "flow_all": 14.75,
       "flow_broad": 24.68,
       "index": 3015.891
     },
     {
       "date": "2024-06-18",
-      "flow_all": 32.5,
+      "flow_all": 32.54,
       "flow_broad": 34.71,
       "index": 3030.246
     },
     {
       "date": "2024-06-19",
-      "flow_all": -8.8,
+      "flow_all": -8.78,
       "flow_broad": -7.96,
       "index": 3018.049
     },
@@ -15365,7 +15365,7 @@
     },
     {
       "date": "2024-06-25",
-      "flow_all": 101.14,
+      "flow_all": 101.16,
       "flow_broad": 84.67,
       "index": 2949.996
     },
@@ -15377,7 +15377,7 @@
     },
     {
       "date": "2024-06-27",
-      "flow_all": 61.65,
+      "flow_all": 61.67,
       "flow_broad": 59.39,
       "index": 2945.852
     },
@@ -15407,8 +15407,8 @@
     },
     {
       "date": "2024-07-03",
-      "flow_all": 23.22,
-      "flow_broad": 20.29,
+      "flow_all": 23.24,
+      "flow_broad": 20.31,
       "index": 2982.376
     },
     {
@@ -15425,7 +15425,7 @@
     },
     {
       "date": "2024-07-08",
-      "flow_all": 59.82,
+      "flow_all": 59.83,
       "flow_broad": 53.7,
       "index": 2922.45
     },
@@ -15461,7 +15461,7 @@
     },
     {
       "date": "2024-07-16",
-      "flow_all": 65.71,
+      "flow_all": 65.73,
       "flow_broad": 91.1,
       "index": 2976.304
     },
@@ -15479,7 +15479,7 @@
     },
     {
       "date": "2024-07-19",
-      "flow_all": 297.37,
+      "flow_all": 297.39,
       "flow_broad": 327.07,
       "index": 2982.309
     },
@@ -15545,7 +15545,7 @@
     },
     {
       "date": "2024-08-05",
-      "flow_all": 133.84,
+      "flow_all": 133.86,
       "flow_broad": 117.63,
       "index": 2860.698
     },
@@ -15629,7 +15629,7 @@
     },
     {
       "date": "2024-08-23",
-      "flow_all": 69.53,
+      "flow_all": 69.55,
       "flow_broad": 69.48,
       "index": 2854.368
     },
@@ -15659,8 +15659,8 @@
     },
     {
       "date": "2024-08-30",
-      "flow_all": 47.79,
-      "flow_broad": 64.43,
+      "flow_all": 47.81,
+      "flow_broad": 64.45,
       "index": 2842.214
     },
     {
@@ -15707,7 +15707,7 @@
     },
     {
       "date": "2024-09-11",
-      "flow_all": 18.9,
+      "flow_all": 18.92,
       "flow_broad": 25.93,
       "index": 2721.795
     },
@@ -15725,7 +15725,7 @@
     },
     {
       "date": "2024-09-18",
-      "flow_all": 52.9,
+      "flow_all": 52.92,
       "flow_broad": 46.87,
       "index": 2717.281
     },
@@ -15755,8 +15755,8 @@
     },
     {
       "date": "2024-09-25",
-      "flow_all": 67.84,
-      "flow_broad": 61.5,
+      "flow_all": 67.78,
+      "flow_broad": 61.48,
       "index": 2896.306
     },
     {
@@ -15773,31 +15773,31 @@
     },
     {
       "date": "2024-09-30",
-      "flow_all": 686.25,
+      "flow_all": 686.1,
       "flow_broad": 664.21,
       "index": 3336.497
     },
     {
       "date": "2024-10-08",
-      "flow_all": 1013.52,
-      "flow_broad": 910.98,
+      "flow_all": 1013.27,
+      "flow_broad": 910.95,
       "index": 3489.775
     },
     {
       "date": "2024-10-09",
-      "flow_all": 481.16,
+      "flow_all": 480.97,
       "flow_broad": 378.17,
       "index": 3258.858
     },
     {
       "date": "2024-10-10",
-      "flow_all": 40.51,
-      "flow_broad": 38.21,
+      "flow_all": 40.47,
+      "flow_broad": 38.23,
       "index": 3301.926
     },
     {
       "date": "2024-10-11",
-      "flow_all": -60.12,
+      "flow_all": -60.14,
       "flow_broad": 5.29,
       "index": 3217.738
     },
@@ -15809,31 +15809,31 @@
     },
     {
       "date": "2024-10-15",
-      "flow_all": -133.97,
+      "flow_all": -133.95,
       "flow_broad": -133.1,
       "index": 3201.292
     },
     {
       "date": "2024-10-16",
-      "flow_all": -17.44,
+      "flow_all": -17.42,
       "flow_broad": 4.29,
       "index": 3202.948
     },
     {
       "date": "2024-10-17",
-      "flow_all": -213.9,
+      "flow_all": -213.88,
       "flow_broad": -183.81,
       "index": 3169.384
     },
     {
       "date": "2024-10-18",
-      "flow_all": 176.97,
+      "flow_all": 176.99,
       "flow_broad": 172.67,
       "index": 3261.563
     },
     {
       "date": "2024-10-21",
-      "flow_all": -175.4,
+      "flow_all": -175.36,
       "flow_broad": -219.43,
       "index": 3268.11
     },
@@ -15845,26 +15845,26 @@
     },
     {
       "date": "2024-10-23",
-      "flow_all": -92.25,
-      "flow_broad": -81.05,
+      "flow_all": -92.28,
+      "flow_broad": -81.07,
       "index": 3302.803
     },
     {
       "date": "2024-10-24",
-      "flow_all": -84.45,
-      "flow_broad": -77.95,
+      "flow_all": -84.5,
+      "flow_broad": -77.97,
       "index": 3280.263
     },
     {
       "date": "2024-10-25",
-      "flow_all": -11.42,
+      "flow_all": -11.38,
       "flow_broad": -19.98,
       "index": 3299.7
     },
     {
       "date": "2024-10-28",
-      "flow_all": -33.16,
-      "flow_broad": -20,
+      "flow_all": -33.14,
+      "flow_broad": -19.98,
       "index": 3322.198
     },
     {
@@ -15875,13 +15875,13 @@
     },
     {
       "date": "2024-10-30",
-      "flow_all": 23.23,
+      "flow_all": 23.26,
       "flow_broad": 47.74,
       "index": 3266.238
     },
     {
       "date": "2024-10-31",
-      "flow_all": -102.95,
+      "flow_all": -102.93,
       "flow_broad": -42.15,
       "index": 3279.824
     },
@@ -15899,13 +15899,13 @@
     },
     {
       "date": "2024-11-05",
-      "flow_all": 84.68,
-      "flow_broad": 113.35,
+      "flow_all": 84.75,
+      "flow_broad": 113.37,
       "index": 3386.987
     },
     {
       "date": "2024-11-06",
-      "flow_all": -55.2,
+      "flow_all": -55.15,
       "flow_broad": -31.61,
       "index": 3383.806
     },
@@ -15917,19 +15917,19 @@
     },
     {
       "date": "2024-11-08",
-      "flow_all": -58.5,
+      "flow_all": -58.45,
       "flow_broad": -83.83,
       "index": 3452.297
     },
     {
       "date": "2024-11-11",
-      "flow_all": -263.07,
+      "flow_all": -263.02,
       "flow_broad": -232.76,
       "index": 3470.066
     },
     {
       "date": "2024-11-12",
-      "flow_all": -6.7,
+      "flow_all": -6.73,
       "flow_broad": -53.52,
       "index": 3421.97
     },
@@ -15947,7 +15947,7 @@
     },
     {
       "date": "2024-11-15",
-      "flow_all": 189.04,
+      "flow_all": 189.06,
       "flow_broad": 165.54,
       "index": 3330.726
     },
@@ -15965,7 +15965,7 @@
     },
     {
       "date": "2024-11-20",
-      "flow_all": -106.43,
+      "flow_all": -106.41,
       "flow_broad": -113.64,
       "index": 3367.989
     },
@@ -15977,7 +15977,7 @@
     },
     {
       "date": "2024-11-22",
-      "flow_all": 52.38,
+      "flow_all": 52.4,
       "flow_broad": 44.47,
       "index": 3267.192
     },
@@ -16001,7 +16001,7 @@
     },
     {
       "date": "2024-11-28",
-      "flow_all": -37.66,
+      "flow_all": -37.64,
       "flow_broad": -36.41,
       "index": 3295.698
     },
@@ -16013,13 +16013,13 @@
     },
     {
       "date": "2024-12-02",
-      "flow_all": 9.43,
+      "flow_all": 9.47,
       "flow_broad": 4.23,
       "index": 3363.982
     },
     {
       "date": "2024-12-03",
-      "flow_all": 6.82,
+      "flow_all": 6.84,
       "flow_broad": -12.66,
       "index": 3378.806
     },
@@ -16049,7 +16049,7 @@
     },
     {
       "date": "2024-12-10",
-      "flow_all": 286.63,
+      "flow_all": 286.67,
       "flow_broad": 245.05,
       "index": 3422.661
     },
@@ -16085,14 +16085,14 @@
     },
     {
       "date": "2024-12-18",
-      "flow_all": -64.57,
-      "flow_broad": -45.58,
+      "flow_all": -64.59,
+      "flow_broad": -45.6,
       "index": 3382.208
     },
     {
       "date": "2024-12-19",
-      "flow_all": -30.19,
-      "flow_broad": -11.39,
+      "flow_all": -30.17,
+      "flow_broad": -11.37,
       "index": 3370.033
     },
     {
@@ -16109,7 +16109,7 @@
     },
     {
       "date": "2024-12-24",
-      "flow_all": 37.21,
+      "flow_all": 37.23,
       "flow_broad": 33.42,
       "index": 3393.528
     },
@@ -16121,13 +16121,13 @@
     },
     {
       "date": "2024-12-26",
-      "flow_all": -15.11,
-      "flow_broad": 2.52,
+      "flow_all": -15.09,
+      "flow_broad": 2.54,
       "index": 3398.077
     },
     {
       "date": "2024-12-27",
-      "flow_all": 41.21,
+      "flow_all": 41.23,
       "flow_broad": 34.18,
       "index": 3400.142
     },
@@ -16145,7 +16145,7 @@
     },
     {
       "date": "2025-01-02",
-      "flow_all": 160.13,
+      "flow_all": 160.15,
       "flow_broad": 104.6,
       "index": 3262.561
     },
@@ -16169,38 +16169,38 @@
     },
     {
       "date": "2025-01-08",
-      "flow_all": 16.55,
-      "flow_broad": 6.5,
+      "flow_all": 16.48,
+      "flow_broad": 6.41,
       "index": 3230.168
     },
     {
       "date": "2025-01-09",
-      "flow_all": -86.12,
-      "flow_broad": -65.78,
+      "flow_all": -86.14,
+      "flow_broad": -65.8,
       "index": 3211.393
     },
     {
       "date": "2025-01-10",
-      "flow_all": -21.17,
+      "flow_all": -21.15,
       "flow_broad": 1.48,
       "index": 3168.524
     },
     {
       "date": "2025-01-13",
-      "flow_all": 109.44,
-      "flow_broad": 103.98,
+      "flow_all": 109.46,
+      "flow_broad": 104,
       "index": 3160.755
     },
     {
       "date": "2025-01-14",
-      "flow_all": 36.14,
-      "flow_broad": 48.68,
+      "flow_all": 36.17,
+      "flow_broad": 48.71,
       "index": 3240.94
     },
     {
       "date": "2025-01-15",
-      "flow_all": -43.4,
-      "flow_broad": -40.98,
+      "flow_all": -43.38,
+      "flow_broad": -40.95,
       "index": 3227.117
     },
     {
@@ -16211,7 +16211,7 @@
     },
     {
       "date": "2025-01-17",
-      "flow_all": -27.27,
+      "flow_all": -27.25,
       "flow_broad": -14.04,
       "index": 3241.821
     },
@@ -16253,8 +16253,8 @@
     },
     {
       "date": "2025-02-05",
-      "flow_all": -52.49,
-      "flow_broad": -40.2,
+      "flow_all": -52.48,
+      "flow_broad": -40.18,
       "index": 3229.488
     },
     {
@@ -16295,7 +16295,7 @@
     },
     {
       "date": "2025-02-14",
-      "flow_all": -47.79,
+      "flow_all": -47.77,
       "flow_broad": -47.55,
       "index": 3346.724
     },
@@ -16313,8 +16313,8 @@
     },
     {
       "date": "2025-02-19",
-      "flow_all": -108.73,
-      "flow_broad": -73.63,
+      "flow_all": -108.69,
+      "flow_broad": -73.61,
       "index": 3351.539
     },
     {
@@ -16343,7 +16343,7 @@
     },
     {
       "date": "2025-02-26",
-      "flow_all": -84.24,
+      "flow_all": -84.22,
       "flow_broad": -108.02,
       "index": 3380.214
     },
@@ -16379,7 +16379,7 @@
     },
     {
       "date": "2025-03-06",
-      "flow_all": -59.05,
+      "flow_all": -59.03,
       "flow_broad": -48.39,
       "index": 3381.098
     },
@@ -16421,8 +16421,8 @@
     },
     {
       "date": "2025-03-17",
-      "flow_all": -58.13,
-      "flow_broad": -87.59,
+      "flow_all": -58.11,
+      "flow_broad": -87.58,
       "index": 3426.129
     },
     {
@@ -16445,14 +16445,14 @@
     },
     {
       "date": "2025-03-21",
-      "flow_all": 46.93,
-      "flow_broad": 1.28,
+      "flow_all": 46.91,
+      "flow_broad": 1.26,
       "index": 3364.831
     },
     {
       "date": "2025-03-24",
-      "flow_all": 30.28,
-      "flow_broad": 8.63,
+      "flow_all": 30.3,
+      "flow_broad": 8.65,
       "index": 3370.028
     },
     {
@@ -16511,8 +16511,8 @@
     },
     {
       "date": "2025-04-08",
-      "flow_all": 1018.01,
-      "flow_broad": 1039.38,
+      "flow_all": 1018,
+      "flow_broad": 1039.36,
       "index": 3145.549
     },
     {
@@ -16535,8 +16535,8 @@
     },
     {
       "date": "2025-04-14",
-      "flow_all": -105.7,
-      "flow_broad": -103.84,
+      "flow_all": -105.68,
+      "flow_broad": -103.83,
       "index": 3262.808
     },
     {
@@ -16571,7 +16571,7 @@
     },
     {
       "date": "2025-04-22",
-      "flow_all": -70.05,
+      "flow_all": -70.03,
       "flow_broad": -63.03,
       "index": 3299.757
     },
@@ -16619,7 +16619,7 @@
     },
     {
       "date": "2025-05-07",
-      "flow_all": -60.9,
+      "flow_all": -60.88,
       "flow_broad": -58.1,
       "index": 3342.665
     },
@@ -16649,8 +16649,8 @@
     },
     {
       "date": "2025-05-14",
-      "flow_all": -6.06,
-      "flow_broad": 15.16,
+      "flow_all": -6.05,
+      "flow_broad": 15.18,
       "index": 3403.948
     },
     {
@@ -16661,7 +16661,7 @@
     },
     {
       "date": "2025-05-16",
-      "flow_all": -66.58,
+      "flow_all": -66.56,
       "flow_broad": -55.83,
       "index": 3367.462
     },
@@ -16715,7 +16715,7 @@
     },
     {
       "date": "2025-05-29",
-      "flow_all": 65.43,
+      "flow_all": 65.45,
       "flow_broad": 68.91,
       "index": 3363.446
     },
@@ -16817,7 +16817,7 @@
     },
     {
       "date": "2025-06-24",
-      "flow_all": -9.7,
+      "flow_all": -9.68,
       "flow_broad": 1.35,
       "index": 3420.566
     },
@@ -16859,7 +16859,7 @@
     },
     {
       "date": "2025-07-03",
-      "flow_all": -41.74,
+      "flow_all": -41.72,
       "flow_broad": -57.65,
       "index": 3461.151
     },
@@ -16889,14 +16889,14 @@
     },
     {
       "date": "2025-07-10",
-      "flow_all": 0.99,
-      "flow_broad": -25.4,
+      "flow_all": 1.01,
+      "flow_broad": -25.38,
       "index": 3509.682
     },
     {
       "date": "2025-07-11",
-      "flow_all": 48.04,
-      "flow_broad": 32.73,
+      "flow_all": 48.02,
+      "flow_broad": 32.71,
       "index": 3510.177
     },
     {
@@ -16931,13 +16931,13 @@
     },
     {
       "date": "2025-07-21",
-      "flow_all": 11.42,
+      "flow_all": 11.46,
       "flow_broad": -24.04,
       "index": 3559.791
     },
     {
       "date": "2025-07-22",
-      "flow_all": 5.25,
+      "flow_all": 5.23,
       "flow_broad": -58.53,
       "index": 3581.861
     },
@@ -16955,7 +16955,7 @@
     },
     {
       "date": "2025-07-25",
-      "flow_all": -71.59,
+      "flow_all": -71.57,
       "flow_broad": -81.38,
       "index": 3593.655
     },
@@ -17009,7 +17009,7 @@
     },
     {
       "date": "2025-08-07",
-      "flow_all": -59.81,
+      "flow_all": -59.79,
       "flow_broad": -58.62,
       "index": 3639.667
     },
@@ -17033,7 +17033,7 @@
     },
     {
       "date": "2025-08-13",
-      "flow_all": -36.68,
+      "flow_all": -36.65,
       "flow_broad": -8.4,
       "index": 3683.465
     },
@@ -17057,8 +17057,8 @@
     },
     {
       "date": "2025-08-19",
-      "flow_all": 8.74,
-      "flow_broad": -35.01,
+      "flow_all": 8.72,
+      "flow_broad": -35.03,
       "index": 3727.288
     },
     {
@@ -17075,7 +17075,7 @@
     },
     {
       "date": "2025-08-22",
-      "flow_all": 31.35,
+      "flow_all": 31.38,
       "flow_broad": 27.88,
       "index": 3825.759
     },
@@ -17087,13 +17087,13 @@
     },
     {
       "date": "2025-08-26",
-      "flow_all": 61.95,
-      "flow_broad": -28.37,
+      "flow_all": 61.93,
+      "flow_broad": -28.39,
       "index": 3868.382
     },
     {
       "date": "2025-08-27",
-      "flow_all": -66.48,
+      "flow_all": -66.46,
       "flow_broad": -125.77,
       "index": 3800.35
     },
@@ -17123,7 +17123,7 @@
     },
     {
       "date": "2025-09-03",
-      "flow_all": -111.25,
+      "flow_all": -111.23,
       "flow_broad": -113.63,
       "index": 3813.557
     },
@@ -17195,14 +17195,14 @@
     },
     {
       "date": "2025-09-19",
-      "flow_all": 38.71,
-      "flow_broad": 3.23,
+      "flow_all": 38.69,
+      "flow_broad": 3.21,
       "index": 3820.089
     },
     {
       "date": "2025-09-22",
-      "flow_all": -104.75,
-      "flow_broad": -72.36,
+      "flow_all": -104.73,
+      "flow_broad": -72.34,
       "index": 3828.576
     },
     {
@@ -17243,14 +17243,14 @@
     },
     {
       "date": "2025-10-09",
-      "flow_all": 94.51,
+      "flow_all": 94.54,
       "flow_broad": -21.75,
       "index": 3933.972
     },
     {
       "date": "2025-10-10",
-      "flow_all": 270.58,
-      "flow_broad": 52.18,
+      "flow_all": 270.56,
+      "flow_broad": 52.16,
       "index": 3897.028
     },
     {
@@ -17297,7 +17297,7 @@
     },
     {
       "date": "2025-10-22",
-      "flow_all": -81.17,
+      "flow_all": -81.22,
       "flow_broad": -80.8,
       "index": 3913.758
     },
@@ -17315,7 +17315,7 @@
     },
     {
       "date": "2025-10-27",
-      "flow_all": -32.9,
+      "flow_all": -32.95,
       "flow_broad": 3.53,
       "index": 3996.945
     },
@@ -17339,7 +17339,7 @@
     },
     {
       "date": "2025-10-31",
-      "flow_all": 226.9,
+      "flow_all": 226.88,
       "flow_broad": 158.05,
       "index": 3954.79
     },
@@ -17375,8 +17375,8 @@
     },
     {
       "date": "2025-11-10",
-      "flow_all": 19.28,
-      "flow_broad": 19.88,
+      "flow_all": 19.33,
+      "flow_broad": 19.9,
       "index": 4018.597
     },
     {
@@ -17387,8 +17387,8 @@
     },
     {
       "date": "2025-11-12",
-      "flow_all": 58.14,
-      "flow_broad": 11.49,
+      "flow_all": 58.17,
+      "flow_broad": 11.51,
       "index": 4000.14
     },
     {
@@ -17417,8 +17417,8 @@
     },
     {
       "date": "2025-11-19",
-      "flow_all": 16.04,
-      "flow_broad": 3.49,
+      "flow_all": 16.02,
+      "flow_broad": 3.47,
       "index": 3946.742
     },
     {
@@ -17429,8 +17429,8 @@
     },
     {
       "date": "2025-11-21",
-      "flow_all": 353.14,
-      "flow_broad": 269.84,
+      "flow_all": 353.16,
+      "flow_broad": 269.86,
       "index": 3834.891
     },
     {
@@ -17441,7 +17441,7 @@
     },
     {
       "date": "2025-11-25",
-      "flow_all": -187.85,
+      "flow_all": -187.82,
       "flow_broad": -131.25,
       "index": 3870.023
     },
@@ -17501,7 +17501,7 @@
     },
     {
       "date": "2025-12-09",
-      "flow_all": -92.36,
+      "flow_all": -92.33,
       "flow_broad": -63.36,
       "index": 3909.522
     },
@@ -17561,8 +17561,8 @@
     },
     {
       "date": "2025-12-23",
-      "flow_all": 26.51,
-      "flow_broad": 50.38,
+      "flow_all": 26.53,
+      "flow_broad": 50.4,
       "index": 3919.979
     },
     {
@@ -17609,7 +17609,7 @@
     },
     {
       "date": "2026-01-06",
-      "flow_all": 31.81,
+      "flow_all": 31.83,
       "flow_broad": 38.83,
       "index": 4083.667
     },
@@ -17651,13 +17651,13 @@
     },
     {
       "date": "2026-01-15",
-      "flow_all": -686.27,
+      "flow_all": -686.3,
       "flow_broad": -747.63,
       "index": 4112.601
     },
     {
       "date": "2026-01-16",
-      "flow_all": -861.34,
+      "flow_all": -861.31,
       "flow_broad": -1069,
       "index": 4101.913
     },
@@ -17705,7 +17705,7 @@
     },
     {
       "date": "2026-01-28",
-      "flow_all": -1305.64,
+      "flow_all": -1305.62,
       "flow_broad": -1475.21,
       "index": 4151.238
     },
@@ -17783,7 +17783,7 @@
     },
     {
       "date": "2026-02-24",
-      "flow_all": -29.6,
+      "flow_all": -29.57,
       "flow_broad": -49.92,
       "index": 4117.409
     },
@@ -17849,8 +17849,8 @@
     },
     {
       "date": "2026-03-11",
-      "flow_all": -118,
-      "flow_broad": -138.15,
+      "flow_all": -117.98,
+      "flow_broad": -138.13,
       "index": 4133.433
     },
     {
@@ -18083,7 +18083,7 @@
     },
     {
       "date": "2026-05-11",
-      "flow_all": -467.78,
+      "flow_all": -467.75,
       "flow_broad": -376.19,
       "index": 4225.021
     },
@@ -18101,8 +18101,8 @@
     },
     {
       "date": "2026-05-14",
-      "flow_all": -210.31,
-      "flow_broad": -168.94,
+      "flow_all": -210.33,
+      "flow_broad": -168.96,
       "index": 4177.918
     },
     {
@@ -18149,13 +18149,13 @@
     },
     {
       "date": "2026-05-26",
-      "flow_all": -16.62,
-      "flow_broad": -107.29,
+      "flow_all": -16.59,
+      "flow_broad": -107.27,
       "index": 4145.373
     },
     {
       "date": "2026-05-27",
-      "flow_all": -61.1,
+      "flow_all": -61.12,
       "flow_broad": -87.58,
       "index": 4093.727
     },
@@ -18167,7 +18167,7 @@
     },
     {
       "date": "2026-05-29",
-      "flow_all": 62.58,
+      "flow_all": 62.61,
       "flow_broad": 96.09,
       "index": 4068.569
     },
@@ -18305,7 +18305,7 @@
     },
     {
       "date": "2026-07-02",
-      "flow_all": 344.95,
+      "flow_all": 344.97,
       "flow_broad": 141.38,
       "index": 4028.904
     },
@@ -18455,14 +18455,14 @@
     },
     {
       "date": "2026-08-06",
-      "flow_all": -230.02,
-      "flow_broad": -165.13,
+      "flow_all": -230.07,
+      "flow_broad": -165.15,
       "index": 3900.352
     },
     {
       "date": "2026-08-07",
-      "flow_all": -280,
-      "flow_broad": -229.92,
+      "flow_all": -279.96,
+      "flow_broad": -229.9,
       "index": 3940.037
     },
     {
@@ -18551,8 +18551,8 @@
     },
     {
       "date": "2026-08-28",
-      "flow_all": -39.87,
-      "flow_broad": -39.68,
+      "flow_all": -39.85,
+      "flow_broad": -39.66,
       "index": 3952.179
     },
     {
@@ -18713,8 +18713,8 @@
     },
     {
       "date": "2026-10-14",
-      "flow_all": 3.61,
-      "flow_broad": 13.71,
+      "flow_all": 3.53,
+      "flow_broad": 13.63,
       "index": 3767.227
     },
     {
@@ -18725,19 +18725,19 @@
     },
     {
       "date": "2026-10-16",
-      "flow_all": 249.33,
-      "flow_broad": 234.73,
+      "flow_all": 249.34,
+      "flow_broad": 234.74,
       "index": 3716.284
     },
     {
       "date": "2026-10-19",
-      "flow_all": 238.1,
-      "flow_broad": 212.27,
+      "flow_all": 238.07,
+      "flow_broad": 212.31,
       "index": 3730.92
     },
     {
       "date": "2026-10-20",
-      "flow_all": 108.3,
+      "flow_all": 108.37,
       "flow_broad": 115.15,
       "index": 3735.37
     },
@@ -18815,7 +18815,7 @@
     },
     {
       "date": "2026-11-06",
-      "flow_all": 108.65,
+      "flow_all": 108.62,
       "flow_broad": 60.46,
       "index": 3649.177
     },
@@ -18845,7 +18845,7 @@
     },
     {
       "date": "2026-11-13",
-      "flow_all": -149.44,
+      "flow_all": -149.42,
       "flow_broad": -131.79,
       "index": 3634.353
     },
@@ -18860,16 +18860,66 @@
       "flow_all": 148.71,
       "flow_broad": 191.5,
       "index": 3584.579
+    },
+    {
+      "date": "2026-11-18",
+      "flow_all": 116.34,
+      "flow_broad": 125.38,
+      "index": 3587.832
+    },
+    {
+      "date": "2026-11-19",
+      "flow_all": 461.26,
+      "flow_broad": 478.81,
+      "index": 3577.617
+    },
+    {
+      "date": "2026-11-20",
+      "flow_all": 916.39,
+      "flow_broad": 922.42,
+      "index": 3533.793
+    },
+    {
+      "date": "2026-11-23",
+      "flow_all": 133.22,
+      "flow_broad": 177.32,
+      "index": 3538.948
+    },
+    {
+      "date": "2026-11-24",
+      "flow_all": -139.23,
+      "flow_broad": -116.08,
+      "index": 3548.369
+    },
+    {
+      "date": "2026-11-25",
+      "flow_all": 434.21,
+      "flow_broad": 462.78,
+      "index": 3476.47
+    },
+    {
+      "date": "2026-11-26",
+      "flow_all": 86.93,
+      "flow_broad": 108.36,
+      "index": 3476.882
+    },
+    {
+      "date": "2026-11-27",
+      "flow_all": 297.76,
+      "flow_broad": 430.39,
+      "index": 3606.487
     }
   ],
   "kpi": {
     "all": {
-      "yesterday": 148.71,
-      "cum60": 6532.29
+      "yesterday": 297.76,
+      "cum60": 8536.09,
+      "covered": 60
     },
     "broad": {
-      "yesterday": 191.5,
-      "cum60": 6438.49
+      "yesterday": 430.39,
+      "cum60": 8772.21,
+      "covered": 60
     }
   }
 }

@@ -4,7 +4,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { isTradingDay } from './market-mood-lib.mjs'
+import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import { addDays, CSI, csiValUrl } from './ths-market-lib.mjs'
 import { weekEnds } from './ths-industry-lib.mjs'
 import {
@@ -83,9 +83,11 @@ function cfgDate(now, arg) {
   if (explicit && (sourceDate(explicit) !== explicit || explicit > today)) {
     throw new Error('参数请使用 --date=YYYY-MM-DD，且不得晚于北京当日')
   }
-  const date = explicit ?? today
-  if (!isTradingDay(date) || (date === today && clock < '15:10' && !explicit)) return null
-  return date
+  if (explicit) return isTradingDay(explicit) ? explicit : null
+  // 定时任务常迟到 7–9 小时、跨过北京零点：当日未收盘或休市时回退到最近已收盘的交易日，
+  // 否则晚班永远落在「次日 15:10 前」而一直不发布（2026-11-17 后停更即因此）；已发布由 main 里 prior 检查跳过
+  if (isTradingDay(today) && clock >= '15:10') return today
+  return prevTradingDay(today)
 }
 
 const historyFile = code => join(RAW, `${code}.json`)
