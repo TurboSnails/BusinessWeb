@@ -23,4 +23,10 @@ describe('public/data/daily-analysis.json', () => {
       }
     }
   })
+
+  it('daily-analysis-latest.json 只含归档里最新的一个快照（观察盘读它）', () => {
+    const latest = JSON.parse(readFileSync(resolve(__dirname, '../../../public/data/daily-analysis-latest.json'), 'utf8'))
+    expect(latest.schemaVersion).toBe(1)
+    expect(latest.snapshots).toEqual(body.snapshots.slice(0, 1))
+  })
 })

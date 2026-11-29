@@ -131,6 +131,16 @@ export type RadarDimensionScore = {
   drivers: { id: string; label: string; score: -1 | 0 | 1 | null }[]
 }
 
+/**
+ * public/data/market-radar-summary.json：scripts/market-radar.mjs 与完整文件同时写出，
+ * 只含当前读数与每项指标的分数（不含 history 与回测），供综合策略页使用。
+ * 字段集合与脚本里的 SUMMARY_INDICATOR_FIELDS 一致。
+ */
+export type RadarSummaryIndicator = Pick<RadarIndicator, 'id' | 'dimension' | 'label' | 'inScore' | 'score'>
+export type RadarSummaryFile = Pick<RadarFile, 'generatedAt' | 'ruleVersion' | 'current'> & {
+  indicators: RadarSummaryIndicator[]
+}
+
 export type RadarFile = {
   generatedAt: string
   ruleVersion: string           // 'radar-v1'

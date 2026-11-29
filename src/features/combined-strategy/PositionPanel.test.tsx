@@ -11,14 +11,14 @@ vi.mock('../macro-posture/composite/load', () => ({
   useCompositePosture: vi.fn(),
 }))
 vi.mock('../market-radar/load', () => ({
-  useMarketRadar: vi.fn(),
+  useMarketRadarSummary: vi.fn(),
 }))
 
 import { useCompositePosture } from '../macro-posture/composite/load'
-import { useMarketRadar } from '../market-radar/load'
+import { useMarketRadarSummary } from '../market-radar/load'
 
 const mockedComposite = vi.mocked(useCompositePosture)
-const mockedRadar = vi.mocked(useMarketRadar)
+const mockedRadar = vi.mocked(useMarketRadarSummary)
 
 afterEach(() => {
   cleanup()

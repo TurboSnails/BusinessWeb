@@ -11,7 +11,8 @@ import robustness from '../../../docs/research/robustness-2026-11-25/results.jso
 // 按收益目标的配置：页面数据由 scripts/export-return-objective.mjs 从研究结果导出
 import returnObjective from '../../data/return-objective.json'
 import returnObjectiveResults from '../../../docs/research/return-objective-2026-11-28/results.json'
-import { STRATEGY_SPECS, currentSpec, findSpec } from './index'
+import { STRATEGY_SPECS, currentSpec, findSpec } from './all'
+import { CURRENT_SPEC, SPEC_VERSIONS, currentSpec as pageCurrentSpec, loadSpec } from './index'
 import type { SpecSection } from './types'
 
 const tableRows = (section: SpecSection | undefined, caption?: string) =>
@@ -25,6 +26,18 @@ describe('版本登记', () => {
     expect(STRATEGY_SPECS.filter(spec => spec.status === 'current')).toHaveLength(1)
     expect(STRATEGY_SPECS[0].status).toBe('current')
     expect(currentSpec().version).toBe(STRATEGY_SPECS[0].version)
+  })
+
+  it('页面用的目录（catalog.ts）与 specs/ 下的全部版本一致：现行版本、版本号顺序与日期', () => {
+    expect(CURRENT_SPEC).toBe(currentSpec())
+    expect(pageCurrentSpec()).toBe(CURRENT_SPEC)
+    expect(SPEC_VERSIONS).toEqual(STRATEGY_SPECS.map(spec => ({ version: spec.version, date: spec.date })))
+  })
+
+  it('loadSpec 按需加载已归档版本，内容与全量引入相同；现行版本不再加载，未知版本返回 null', async () => {
+    expect(await loadSpec(`v${CURRENT_SPEC.version}`)).toBe(CURRENT_SPEC)
+    for (const spec of STRATEGY_SPECS) expect(await loadSpec(spec.version)).toEqual(spec)
+    expect(await loadSpec('9.9.9')).toBeNull()
   })
 
   it('findSpec 接受带 v 前缀的版本号，找不到返回 null', () => {

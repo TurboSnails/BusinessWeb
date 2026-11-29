@@ -43,7 +43,18 @@ export function loadDailySnapshots(): DailySnapshot[] {
   } catch { return [] }
 }
 
-export async function loadDailyAnalysis(signal: AbortSignal): Promise<{ snapshots: DailySnapshot[]; liveError: string | null }> {
+const archiveSchema = z.object({ schemaVersion: z.literal(1), snapshots: z.array(snapshotSchema).max(60) })
+
+/**
+ * archive：'full' 读近 60 个交易日的完整归档（每日复盘页要翻历史、画趋势）；
+ * 'latest' 只读最新一个快照（观察盘只用 snapshots[0]，约 60 KB 而非近 1 MB），取不到时退回完整归档。
+ */
+export type DailyArchiveMode = 'full' | 'latest'
+
+export async function loadDailyAnalysis(
+  signal: AbortSignal,
+  { archive: mode = 'full' }: { archive?: DailyArchiveMode } = {},
+): Promise<{ snapshots: DailySnapshot[]; liveError: string | null }> {
   const base = (import.meta.env.VITE_API_BASE ?? '').replace(/\/$/, '')
   const get = async (url: string, timeout: number): Promise<unknown> => {
     const controller = new AbortController()
@@ -56,7 +67,8 @@ export async function loadDailyAnalysis(signal: AbortSignal): Promise<{ snapshot
       timeout,
     )
     try {
-      const response = await fetch(url, { signal: controller.signal, cache: 'no-store', headers: { Accept: 'application/json' } })
+      // no-cache：每次都向服务器确认，未变时走 304，不重复下载
+      const response = await fetch(url, { signal: controller.signal, cache: 'no-cache', headers: { Accept: 'application/json' } })
       if (!response.ok) throw new Error(`行情服务 HTTP ${response.status}`)
       return await response.json()
     } finally {
@@ -64,9 +76,18 @@ export async function loadDailyAnalysis(signal: AbortSignal): Promise<{ snapshot
       signal.removeEventListener('abort', onParentAbort)
     }
   }
+  const loadArchive = async (which: DailyArchiveMode): Promise<DailySnapshot[]> => {
+    const file = which === 'latest' ? 'daily-analysis-latest.json' : 'daily-analysis.json'
+    try {
+      return archiveSchema.parse(await get(`${import.meta.env.BASE_URL}data/${file}`, 8000)).snapshots
+    } catch (error) {
+      if (which === 'full' || signal.aborted) throw error
+      return loadArchive('full')
+    }
+  }
   const [live, archive] = await Promise.allSettled([
     get(`${base}/api/daily-analysis`, 10_000).then(body => snapshotSchema.parse(body)),
-    get(`${import.meta.env.BASE_URL}data/daily-analysis.json`, 8000).then(body => z.object({ schemaVersion: z.literal(1), snapshots: z.array(snapshotSchema).max(60) }).parse(body).snapshots),
+    loadArchive(mode),
   ])
   if (signal.aborted) throw new DOMException('Aborted', 'AbortError')
   const snapshots = mergeSnapshots(loadDailySnapshots(), archive.status === 'fulfilled' ? archive.value : [], live.status === 'fulfilled' ? [live.value] : [])

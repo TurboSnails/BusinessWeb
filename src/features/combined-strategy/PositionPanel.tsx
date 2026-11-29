@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { confidenceBadgeText, formatNum2 as mpFormatNum2 } from '../macro-posture/composite/labels'
 import { useCompositePosture } from '../macro-posture/composite/load'
-import { useMarketRadar } from '../market-radar/load'
+import { useMarketRadarSummary } from '../market-radar/load'
 import { formatNum2, heatLabel, tierLabel, visibleText } from './labels'
 import type { CombinedStrategyFile } from './types'
 
@@ -17,7 +17,7 @@ function pillarScoreText(score: number): string {
 
 export default function PositionPanel({ data }: { data: CombinedStrategyFile }): JSX.Element {
   const composite = useCompositePosture()
-  const radar = useMarketRadar()
+  const radar = useMarketRadarSummary()
   const cell = data.current.cell
 
   const postureReady = composite.status === 'ready' ? composite.data : null

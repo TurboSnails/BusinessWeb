@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import { compareSpecs, parseCompare } from './compare'
 import StrategySpecView from './StrategySpecView'
-import { STRATEGY_SPECS } from './index'
+import { STRATEGY_SPECS } from './all'
 import type { StrategySpec } from './types'
 
 afterEach(cleanup)
@@ -151,5 +151,40 @@ describe('StrategySpecView', () => {
     expect(changed).toHaveLength(0)
     const added = [...document.querySelectorAll('.ss-diff[data-status="added"]')].map(node => node.querySelector('.ss-diff__title')?.textContent)
     expect(added).toEqual(['十七、按收益目标的配置（美股 × 1.3）'])
+  })
+})
+
+describe('StrategySpecView 按需加载（不传 specs，与页面相同）', () => {
+  const renderLazy = (url: string) => render(
+    <MemoryRouter initialEntries={[url]}>
+      <StrategySpecView />
+    </MemoryRouter>,
+  )
+
+  it('默认直接显示现行版本，不等待加载；选择器列出全部版本', () => {
+    renderLazy('/invest/strategy/spec')
+    expect(screen.queryByTestId('ss-loading')).toBeNull()
+    expect(screen.getByTestId('ss-cover').textContent).toContain(`v${base.version}`)
+    expect(screen.getByTestId('ss-version-select').querySelectorAll('option')).toHaveLength(STRATEGY_SPECS.length)
+  })
+
+  it('网址指定已归档版本：先提示载入，加载后显示该版本与归档提示', async () => {
+    renderLazy('/invest/strategy/spec?v=1.0.0')
+    expect(screen.getByTestId('ss-loading')).toBeTruthy()
+    expect((await screen.findByTestId('ss-archived')).textContent).toContain(`现行版本是`)
+    expect(screen.getByTestId('ss-cover').textContent).toContain('v1.0.0')
+  })
+
+  it('对比最近两个版本：加载上一版后逐章对比', async () => {
+    renderLazy('/invest/strategy/spec')
+    fireEvent.click(screen.getByTestId('ss-compare-start'))
+    const [prev, cur] = [STRATEGY_SPECS[1].version, STRATEGY_SPECS[0].version]
+    expect((await screen.findByTestId('ss-compare-summary')).textContent).toMatch(new RegExp(`^v${prev.replace(/\./g, '\\.')} → v${cur.replace(/\./g, '\\.')}：`))
+  })
+
+  it('不存在的版本：不加载，直接退回现行版本并提示', () => {
+    renderLazy('/invest/strategy/spec?v=3.0.0')
+    expect(screen.queryByTestId('ss-loading')).toBeNull()
+    expect(screen.getByTestId('ss-missing').textContent).toContain(`v${base.version}`)
   })
 })

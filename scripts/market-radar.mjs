@@ -17,6 +17,7 @@ const CACHE = resolve(ROOT, 'data-raw/market-radar')
 const MARKET_CACHE = resolve(ROOT, 'data-raw/macro-posture-market')
 const VINTAGE_CACHE = resolve(ROOT, 'data-raw/macro-posture-vintages')
 const OUTPUT = resolve(DATA, 'market-radar.json')
+const SUMMARY_OUTPUT = resolve(DATA, 'market-radar-summary.json')
 const LIVE_LOG = resolve(CACHE, 'live-log.json')
 const COMBINED_OUTPUT = resolve(DATA, 'combined-strategy.json')
 
@@ -43,6 +44,21 @@ export function appendLiveLog(log, timeline, recordedAt) {
     dims: last.dims ?? [],
     spx: last.spx ?? null,
   }]
+}
+
+/**
+ * 综合策略页只读当前维度分与每项指标的分数；完整文件 97% 是 indicators[].history（雷达页画图用）。
+ * 另写一份不含历史与回测的小文件，字段集合与 src/features/market-radar/types.ts 的 RadarSummaryFile 一致。
+ */
+export const SUMMARY_INDICATOR_FIELDS = ['id', 'dimension', 'label', 'inScore', 'score']
+
+export function buildRadarSummary(file) {
+  return {
+    generatedAt: file.generatedAt,
+    ruleVersion: file.ruleVersion,
+    current: file.current,
+    indicators: file.indicators.map(ind => Object.fromEntries(SUMMARY_INDICATOR_FIELDS.map(key => [key, ind[key] ?? null]))),
+  }
 }
 
 function summarize(file) {
@@ -112,6 +128,7 @@ export async function runRadar({
   if (write) {
     if (writeRadar) {
       writeJsonIfChanged(OUTPUT, file)
+      writeJsonIfChanged(SUMMARY_OUTPUT, buildRadarSummary(file))
       const log = readJson(LIVE_LOG, [])
       const nextLog = appendLiveLog(log, backtest.timeline, generatedAt)
       if (nextLog !== log) writeJsonIfChanged(LIVE_LOG, nextLog)
@@ -139,6 +156,12 @@ export async function runRadar({
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dryRun = process.argv.includes('--dry-run')
+  // --summary-only：只从现有 market-radar.json 重写 market-radar-summary.json，不联网
+  if (process.argv.includes('--summary-only')) {
+    const changed = writeJsonIfChanged(SUMMARY_OUTPUT, buildRadarSummary(readJson(OUTPUT, null)))
+    console.log(changed ? '已重写 market-radar-summary.json' : 'market-radar-summary.json 无变化')
+    process.exit(0)
+  }
   // --combined-only：不写 market-radar.json / live-log，只重算综合策略（含按周记账）
   const combinedOnly = process.argv.includes('--combined-only')
   runRadar({

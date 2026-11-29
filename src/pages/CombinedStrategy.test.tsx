@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { CombinedStrategyState } from '../features/combined-strategy/load'
 import type { CompositeState } from '../features/macro-posture/composite/types'
 import type { MarketState } from '../features/market-radar/market/market'
-import type { RadarState } from '../features/market-radar/load'
+import type { RadarSummaryState } from '../features/market-radar/load'
 import { combinedStrategyFixture, combinedStrategyNoCellFixture } from '../features/combined-strategy/fixture'
 import { compositeFixture } from '../features/macro-posture/composite/fixture'
 import { marketReferenceFixture } from '../features/market-radar/market/market.fixture'
@@ -32,20 +32,21 @@ vi.mock('../features/market-radar/market/market', () => ({
 }))
 
 vi.mock('../features/market-radar/load', () => ({
-  useMarketRadar: vi.fn(),
+  useMarketRadarSummary: vi.fn(),
   resetRadarCache: vi.fn(),
   RADAR_URL: '/data/market-radar.json',
+  RADAR_SUMMARY_URL: '/data/market-radar-summary.json',
 }))
 
 import { useCombinedStrategy } from '../features/combined-strategy/load'
 import { useCompositePosture } from '../features/macro-posture/composite/load'
 import { useMarket } from '../features/market-radar/market/market'
-import { useMarketRadar } from '../features/market-radar/load'
+import { useMarketRadarSummary } from '../features/market-radar/load'
 
 const mockedStrategy = vi.mocked(useCombinedStrategy)
 const mockedComposite = vi.mocked(useCompositePosture)
 const mockedMarket = vi.mocked(useMarket)
-const mockedRadar = vi.mocked(useMarketRadar)
+const mockedRadar = vi.mocked(useMarketRadarSummary)
 
 afterEach(() => {
   cleanup()
@@ -56,7 +57,7 @@ function renderPage(
   strategy: CombinedStrategyState = { status: 'ready', data: combinedStrategyFixture() },
   composite: CompositeState = { status: 'ready', data: compositeFixture() },
   market: MarketState = { status: 'ready', data: marketReferenceFixture() },
-  radar: RadarState = { status: 'ready', data: radarFixture() },
+  radar: RadarSummaryState = { status: 'ready', data: radarFixture() },
 ) {
   mockedStrategy.mockReturnValue({ ...strategy, retry: vi.fn() } as ReturnType<typeof useCombinedStrategy>)
   mockedComposite.mockReturnValue(composite)

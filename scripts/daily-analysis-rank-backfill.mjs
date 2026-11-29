@@ -1,6 +1,7 @@
-import { readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { writeDailyArchive } from './lib/daily-analysis-archive.mjs'
 
 const DEFAULT_FILE = fileURLToPath(new URL('../public/data/daily-analysis.json', import.meta.url))
 const round = (value, places = 2) => Math.round(value * 10 ** places) / 10 ** places
@@ -48,8 +49,7 @@ export async function rankBackfillArchive({ file = DEFAULT_FILE, input, now = ne
   if (body.schemaVersion !== 1 || !Array.isArray(body.snapshots)) throw new Error('归档格式无效，未覆盖原文件')
   const { snapshots, report } = applyRankBackfill(body.snapshots, JSON.parse(await readFile(input, 'utf8')), { now })
   if (Object.values(report).some(entry => entry.written.length)) {
-    const temporary = `${file}.${process.pid}.tmp`
-    try { await writeFile(temporary, JSON.stringify({ schemaVersion: 1, snapshots }, null, 2) + '\n'); await rename(temporary, file) } finally { await rm(temporary, { force: true }) }
+    await writeDailyArchive(file, snapshots)
   }
   return report
 }

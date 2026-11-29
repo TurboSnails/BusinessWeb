@@ -1,9 +1,10 @@
-import { readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildDailyAnalysis } from '../server/daily-analysis.mjs'
 import { canReplaceSentiment } from '../server/market-sentiment.mjs'
 import { canReplaceSnapshot } from '../src/features/daily-analysis/quality.mjs'
+import { writeDailyArchive } from './lib/daily-analysis-archive.mjs'
 
 const DEFAULT_FILE = fileURLToPath(new URL('../public/data/daily-analysis.json', import.meta.url))
 
@@ -24,11 +25,7 @@ export async function updateDailyArchive({ file = DEFAULT_FILE, now = new Date()
     return { saved: false, dataDate: snapshot.dataDate, reason: '情绪数据退化，保留已有归档' }
   }
   const snapshots = [snapshot, ...history.filter(row => row.dataDate !== snapshot.dataDate)].sort((a, b) => b.dataDate.localeCompare(a.dataDate)).slice(0, 60)
-  const temporary = `${file}.${process.pid}.tmp`
-  try {
-    await writeFile(temporary, JSON.stringify({ schemaVersion: 1, snapshots }, null, 2) + '\n')
-    await rename(temporary, file)
-  } finally { await rm(temporary, { force: true }) }
+  await writeDailyArchive(file, snapshots)
   return { saved: true, dataDate: snapshot.dataDate, count: snapshots.length }
 }
 

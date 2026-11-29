@@ -1,7 +1,8 @@
-import { readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildBackfill } from '../server/daily-backfill.mjs'
+import { writeDailyArchive } from './lib/daily-analysis-archive.mjs'
 
 const DEFAULT_FILE = fileURLToPath(new URL('../public/data/daily-analysis.json', import.meta.url))
 
@@ -14,8 +15,7 @@ export async function backfillArchive({ file = DEFAULT_FILE, days = 25, now = ne
   const added = fresh.filter(row => !existing.has(row.dataDate))
   if (added.length) {
     const snapshots = [...body.snapshots, ...added].sort((a, b) => b.dataDate.localeCompare(a.dataDate)).slice(0, 60)
-    const temporary = `${file}.${process.pid}.tmp`
-    try { await writeFile(temporary, JSON.stringify({ schemaVersion: 1, snapshots }, null, 2) + '\n'); await rename(temporary, file) } finally { await rm(temporary, { force: true }) }
+    await writeDailyArchive(file, snapshots)
   }
   return { added: added.map(row => row.dataDate), skipped }
 }

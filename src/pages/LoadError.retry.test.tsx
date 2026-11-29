@@ -31,6 +31,7 @@ vi.mock('../features/market-radar/market/market', () => ({
 
 vi.mock('../features/market-radar/load', () => ({
   useMarketRadar: () => ({ status: 'ready', data: radarFixture() }),
+  useMarketRadarSummary: () => ({ status: 'ready', data: radarFixture() }),
   resetRadarCache: vi.fn(),
   RADAR_URL: '/data/market-radar.json',
 }))

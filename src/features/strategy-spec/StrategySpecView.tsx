@@ -1,8 +1,9 @@
-import React, { useMemo } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { TableWrap } from '../../components/ui'
+import { normalizeVersion } from './catalog'
 import { compareSpecs, parseCompare, type SectionDiff } from './compare'
-import { STRATEGY_SPECS, currentSpec, findSpec } from './index'
+import { CURRENT_SPEC, SPEC_VERSIONS, currentSpec, findSpec, loadSpec, type SpecVersionInfo } from './index'
 import type { SpecBlock, SpecSection, StrategySpec } from './types'
 
 const DIFF_LABEL: Record<SectionDiff['status'], string> = {
@@ -75,26 +76,27 @@ function Toc({ spec }: { spec: StrategySpec }): JSX.Element {
   )
 }
 
-function VersionPicker({ specs, active, compare }: {
-  specs: StrategySpec[]
-  active: StrategySpec
-  compare: [StrategySpec, StrategySpec] | null
+function VersionPicker({ versions, latest, active, comparing }: {
+  versions: SpecVersionInfo[]
+  latest: string
+  active: string
+  comparing: boolean
 }): JSX.Element {
   const [, setParams] = useSearchParams()
-  const canCompare = specs.length >= 2
+  const canCompare = versions.length >= 2
   return (
     <div className="ss-picker" data-testid="ss-picker">
       <label className="ss-picker__field">
         <span>查看版本</span>
         <select
-          value={compare ? '' : active.version}
+          value={comparing ? '' : active}
           onChange={event => setParams(event.target.value ? { v: event.target.value } : {})}
           data-testid="ss-version-select"
         >
-          {compare ? <option value="">（对比中）</option> : null}
-          {specs.map(spec => (
-            <option key={spec.version} value={spec.version}>
-              v{spec.version} · {spec.date}{spec.status === 'current' ? '（现行）' : ''}
+          {comparing ? <option value="">（对比中）</option> : null}
+          {versions.map(info => (
+            <option key={info.version} value={info.version}>
+              v{info.version} · {info.date}{info.version === latest ? '（现行）' : ''}
             </option>
           ))}
         </select>
@@ -104,7 +106,7 @@ function VersionPicker({ specs, active, compare }: {
           type="button"
           className="ss-picker__compare"
           data-testid="ss-compare-start"
-          onClick={() => setParams({ compare: `${specs[1].version}..${specs[0].version}` })}
+          onClick={() => setParams({ compare: `${versions[1].version}..${versions[0].version}` })}
         >
           对比最近两个版本
         </button>
@@ -117,7 +119,7 @@ function VersionPicker({ specs, active, compare }: {
   )
 }
 
-function CompareView({ left, right, specs }: { left: StrategySpec; right: StrategySpec; specs: StrategySpec[] }): JSX.Element {
+function CompareView({ left, right, versions }: { left: StrategySpec; right: StrategySpec; versions: SpecVersionInfo[] }): JSX.Element {
   const [, setParams] = useSearchParams()
   const diffs = useMemo(() => compareSpecs(left, right), [left, right])
   const changed = diffs.filter(diff => diff.status !== 'same').length
@@ -136,7 +138,7 @@ function CompareView({ left, right, specs }: { left: StrategySpec; right: Strate
               onChange={event => pick(side, event.target.value)}
               data-testid={`ss-compare-${side}`}
             >
-              {specs.map(spec => <option key={spec.version} value={spec.version}>v{spec.version} · {spec.date}</option>)}
+              {versions.map(info => <option key={info.version} value={info.version}>v{info.version} · {info.date}</option>)}
             </select>
           </label>
         ))}
@@ -173,26 +175,99 @@ function CompareView({ left, right, specs }: { left: StrategySpec; right: Strate
   )
 }
 
-export default function StrategySpecView({ specs = STRATEGY_SPECS }: { specs?: StrategySpec[] }): JSX.Element {
+type SpecLibrary = {
+  versions: SpecVersionInfo[]
+  latest: StrategySpec
+  /** undefined = 正文还在加载；null = 没有这个版本 */
+  get: (version: string | null | undefined) => StrategySpec | null | undefined
+  error: string | null
+}
+
+/**
+ * 传入 specs（测试）时全部同步可得；不传时只有现行版本随页面打包，
+ * 网址指定的已归档版本或对比版本按需加载。
+ */
+function useSpecLibrary(specs: StrategySpec[] | undefined, wanted: string[]): SpecLibrary {
+  const [loaded, setLoaded] = useState<Record<string, StrategySpec>>({ [CURRENT_SPEC.version]: CURRENT_SPEC })
+  const [error, setError] = useState<string | null>(null)
+  const known = useMemo(() => new Set(SPEC_VERSIONS.map(info => info.version)), [])
+  const pending = specs ? [] : wanted.map(normalizeVersion).filter(v => known.has(v) && !loaded[v])
+  const pendingKey = [...new Set(pending)].join(',')
+
+  useEffect(() => {
+    if (!pendingKey) return
+    let alive = true
+    setError(null)
+    Promise.all(pendingKey.split(',').map(v => loadSpec(v))).then(
+      list => {
+        if (!alive) return
+        setLoaded(prev => {
+          const next = { ...prev }
+          for (const spec of list) if (spec) next[spec.version] = spec
+          return next
+        })
+      },
+      (reason: unknown) => {
+        if (alive) setError(reason instanceof Error ? reason.message : String(reason))
+      },
+    )
+    return () => { alive = false }
+  }, [pendingKey])
+
+  if (specs) {
+    return {
+      versions: specs.map(spec => ({ version: spec.version, date: spec.date })),
+      latest: currentSpec(specs),
+      get: version => findSpec(version, specs),
+      error: null,
+    }
+  }
+  return {
+    versions: SPEC_VERSIONS,
+    latest: CURRENT_SPEC,
+    get: version => {
+      if (!version) return null
+      const v = normalizeVersion(version)
+      if (!known.has(v)) return null
+      return loaded[v] ?? (error ? null : undefined)
+    },
+    error,
+  }
+}
+
+export default function StrategySpecView({ specs }: { specs?: StrategySpec[] }): JSX.Element {
   const [params] = useSearchParams()
   const compareVersions = parseCompare(params.get('compare'))
-  const compare = compareVersions
-    ? [findSpec(compareVersions[0], specs), findSpec(compareVersions[1], specs)] as const
-    : null
-  const comparePair = compare && compare[0] && compare[1] ? [compare[0], compare[1]] as [StrategySpec, StrategySpec] : null
   const requested = params.get('v')
-  const active = findSpec(requested, specs) ?? currentSpec(specs)
-  const missing = (requested && !findSpec(requested, specs)) || (compareVersions && !comparePair)
-  const latest = currentSpec(specs)
+  const library = useSpecLibrary(specs, compareVersions ?? (requested ? [requested] : []))
+  const compare = compareVersions ? [library.get(compareVersions[0]), library.get(compareVersions[1])] as const : null
+  const comparePair = compare && compare[0] && compare[1] ? [compare[0], compare[1]] as [StrategySpec, StrategySpec] : null
+  const requestedSpec = library.get(requested)
+  const loading = compare
+    ? compare.some(spec => spec === undefined)
+    : requestedSpec === undefined
+  const latest = library.latest
+  const active = requestedSpec ?? latest
+  const missing = !loading && !library.error && ((requested && !requestedSpec) || (compareVersions && !comparePair))
 
   return (
     <div className="ss-body">
-      <VersionPicker specs={specs} active={active} compare={comparePair} />
+      <VersionPicker
+        versions={library.versions}
+        latest={latest.version}
+        active={requestedSpec ? requestedSpec.version : requested && loading ? normalizeVersion(requested) : latest.version}
+        comparing={Boolean(compareVersions && (comparePair || loading))}
+      />
+      {library.error ? (
+        <p className="ss-note" role="status" data-testid="ss-load-error">这一版的正文没能加载（{library.error}），请刷新重试。</p>
+      ) : null}
       {missing ? (
         <p className="ss-note" role="status" data-testid="ss-missing">找不到指定的版本，已显示现行版本 v{latest.version}。</p>
       ) : null}
-      {comparePair ? (
-        <CompareView left={comparePair[0]} right={comparePair[1]} specs={specs} />
+      {loading ? (
+        <p className="ss-note" role="status" aria-live="polite" data-testid="ss-loading">正在载入所选版本…</p>
+      ) : comparePair ? (
+        <CompareView left={comparePair[0]} right={comparePair[1]} versions={library.versions} />
       ) : (
         <>
           {active.status === 'archived' ? (

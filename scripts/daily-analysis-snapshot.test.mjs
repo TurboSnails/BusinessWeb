@@ -4,6 +4,7 @@ import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { updateDailyArchive } from './daily-analysis-snapshot.mjs'
+import { latestPath, syncLatest } from './lib/daily-analysis-archive.mjs'
 
 const now = new Date('2026-10-12T08:00:00Z')
 const snapshot = (date, extra = {}) => ({ schemaVersion: 1, dataDate: date, fetchedAt: `${date}T08:00:00.000Z`, session: 'closed', sources: [{ id: 'limitUp', status: 'ready' }], upStocks: [{ code: '000001' }], ...extra })
@@ -71,5 +72,21 @@ test('可选情绪数据兼容旧快照，已成功的情绪块不能被失败�
       assert.equal((await updateDailyArchive({ file, now, build: async () => ({ ...next, fetchedAt: '2026-10-12T10:00:00Z', sentiment: degraded }) })).saved, false)
     }
     assert.equal(JSON.parse(await readFile(file, 'utf8')).snapshots[0].sentiment.breadth.total, 5000)
+  } finally { await rm(dir, { recursive: true, force: true }) }
+})
+
+test('保存归档时同时写只含最新快照的 -latest.json，格式与归档相同', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'daily-archive-'))
+  const file = join(dir, 'daily-analysis.json')
+  try {
+    assert.equal(latestPath(file), join(dir, 'daily-analysis-latest.json'))
+    await writeFile(file, JSON.stringify({ schemaVersion: 1, snapshots: [snapshot('2026-10-09'), snapshot('2026-10-08')] }))
+    assert.equal(await syncLatest(file), '2026-10-09')
+    assert.deepEqual(JSON.parse(await readFile(latestPath(file), 'utf8')), { schemaVersion: 1, snapshots: [snapshot('2026-10-09')] })
+    await updateDailyArchive({ file, now, build: async () => snapshot('2026-10-12') })
+    const latest = JSON.parse(await readFile(latestPath(file), 'utf8'))
+    assert.equal(latest.schemaVersion, 1)
+    assert.deepEqual(latest.snapshots.map(row => row.dataDate), ['2026-10-12'])
+    assert.deepEqual(latest.snapshots[0], JSON.parse(await readFile(file, 'utf8')).snapshots[0])
   } finally { await rm(dir, { recursive: true, force: true }) }
 })
