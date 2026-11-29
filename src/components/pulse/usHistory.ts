@@ -95,12 +95,18 @@ export async function fetchUsIndex(symbol: UsIndexSymbol, signal: AbortSignal, f
 const BASE = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/')
 let marketVolume: Promise<VolumePoint[] | null> | null = null
 
-/** Cboe 静态文件只取一次；任何失败都当作「没有全美成交量」，不影响指数图。 */
+const fetchVolume = (file: string): Promise<VolumePoint[] | null> => fetch(`${BASE}data/${file}`)
+  .then(r => r.ok ? r.json() : null)
+  .then(parseCboeVolume)
+  .catch(() => null)
+
+/**
+ * Cboe 全美成交量只取一次；任何失败都当作「没有全美成交量」，不影响指数图。
+ * 先读构建期切片 us-market-volume.json（约 7 KB，见 vite-plugins/publicSlices.mjs），
+ * 拿不到再读完整的 us-market-data.json（约 229 KB）。
+ */
 export function loadMarketVolume(): Promise<VolumePoint[] | null> {
-  marketVolume ??= fetch(`${BASE}data/us-market-data.json`)
-    .then(r => r.ok ? r.json() : null)
-    .then(parseCboeVolume)
-    .catch(() => null)
+  marketVolume ??= fetchVolume('us-market-volume.json').then(rows => rows ?? fetchVolume('us-market-data.json'))
   return marketVolume
 }
 
