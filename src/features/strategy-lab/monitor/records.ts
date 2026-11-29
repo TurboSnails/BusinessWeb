@@ -62,6 +62,7 @@ export interface Verdict {
   kind: VerdictKind
   /** 一句话说明结论与出处 */
   text: string
+  noteLabel?: string
 }
 
 export interface MonitorRecord {
@@ -227,7 +228,11 @@ const defensive: MonitorRecord = {
   id: 'defensive-tilt',
   name: '防守倾斜 ETF 影子运行',
   ledger: 'L-026（按日复核 L-040）',
-  verdict: { kind: 'passed', text: 'L-026 通过（取低波十行业那一种）：好处是效率而非少跌；只进影子跟踪，未写入正式规则。' },
+  verdict: {
+    kind: 'passed',
+    text: 'L-026 通过（取低波十行业那一种）：好处是效率而非少跌；只进影子跟踪，未写入正式规则。',
+    noteLabel: '很弱 嫑',
+  },
   market: '美股',
   start: '2026-12 至 2027-11，每月一行',
   cadence: 'ETF 行情与研究口径数据齐全后冻结（研究数据约晚 1–2 个月，超过 3 个月仍缺则带缺项冻结）',

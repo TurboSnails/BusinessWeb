@@ -1,0 +1,23 @@
+{
+  "checkedDays": 3862,
+  "mismatch": {
+    "bull": 0,
+    "timingPosition": 0,
+    "macdPosition": 0,
+    "cycleNormalNotHeld": 0
+  },
+  "maxNavRelativeDiff": 9.349410134973368e-12,
+  "maxTimingReturnDiff": 2.8694824294461796e-12,
+  "long": {
+    "checkedDays": 4593,
+    "mismatch": {
+      "bull": 0,
+      "timingPosition": 0,
+      "macdPosition": 0,
+      "cycleNormalNotHeld": 0,
+      "originalPositionAfter2011": 0
+    },
+    "maxNavRelativeDiff": 9.349410134973368e-12
+  },
+  "ok": true
+}

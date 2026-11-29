@@ -124,9 +124,10 @@ describe('通过检验页', () => {
     expect(screen.getByTestId('lab-defensive-tilt')).toBeTruthy()
   })
 
-  it('旧的 ?tab=sector 链接跳到板块轮动', () => {
+  it('旧的 ?tab=sector 链接跳到研究中 · 轮动的板块动量', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
-    renderAt('/invest/strategy-lab?tab=sector#lab-sector-rotation')
+    renderAt('/invest/strategy-lab?tab=sector')
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('研究中')
     expect(screen.getByTestId('lab-sector-rotation')).toBeTruthy()
   })
 

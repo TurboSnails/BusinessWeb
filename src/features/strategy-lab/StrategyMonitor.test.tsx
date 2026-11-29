@@ -43,6 +43,7 @@ describe('策略监控页签', () => {
       expect(r.verdict.text.length, r.id).toBeGreaterThan(10)
       expect(screen.getByTestId(`mon-verdict-${r.id}`).textContent).toContain(r.verdict.text)
     }
+    expect(screen.getByTestId('mon-verdict-defensive-tilt').contains(screen.getByText('很弱 嫑'))).toBe(true)
     expect(MONITOR_RECORDS.filter(r => r.verdict.kind === 'passed').map(r => r.id)).toEqual(['defensive-tilt', 'sector-rotation', 'style-rotation'])
     expect(MONITOR_RECORDS.find(r => r.id === 'macro-posture')?.verdict.kind).toBe('live')
     const order = screen.getAllByRole('listitem').filter(li => li.classList.contains('mon-card'))

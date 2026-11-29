@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-sector-momentum-2026-11-29',
+    date: '2026-11-29',
+    title: '研究中 · 轮动新增「板块动量」：纯动量与启动型板块对照',
+    description: '把美股板块纯动量（L-037，通过检验）放回「研究中 · 轮动 · 板块动量」，并加上启动型板块「从后面往上爬」（L-065，探索）：全样本不优于等权与纯动量；2011 年后一种写法略好看，但不能据此采用。通过检验页仍保留板块轮动说明与影子读数。',
+    href: '/invest/strategy-lab?tab=rotate#lab-sector-rotation',
+  },
+  {
     id: 'us-data-center-2026-11-29',
     date: '2026-11-29',
     title: '美股数据升级为「美股数据中心」：左侧功能清单，个股、行情、资金与期权、公司事件、资讯一处看',

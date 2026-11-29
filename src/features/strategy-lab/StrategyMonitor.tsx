@@ -77,7 +77,10 @@ function RecordCard({ record, evaluation, now }: { record: MonitorRecord; evalua
           <span className="mon-card__market">{record.market}</span>
         </div>
         <h3 id={headId} className="mon-card__title">{record.name}</h3>
-        <p className="mon-card__verdict" data-testid={`mon-verdict-${record.id}`}><strong>检验结论：</strong>{record.verdict.text}</p>
+        <p className="mon-card__verdict" data-testid={`mon-verdict-${record.id}`}>
+          <strong>检验结论：</strong>{record.verdict.text}
+          {record.verdict.noteLabel && <> <span className="mon-verdict mon-verdict--note">{record.verdict.noteLabel}</span></>}
+        </p>
       </header>
 
       <dl className="mon-facts">

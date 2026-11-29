@@ -21,14 +21,14 @@ describe('研究中 · 全部汇总', () => {
     }
   })
 
-  it('按结论分组：能用的在前，不通过与撤回默认折叠；每组条数与数据一致', () => {
+  it('按结论分组：能用的在前，不通过直接显示，每组条数与数据一致', () => {
     renderIt()
     for (const v of VERDICT_ORDER) {
       const n = STRATEGY_SUMMARY.filter(e => e.verdict === v).length
       if (!n) continue
       const group = screen.getByTestId(`sm-group-${v}`)
       expect(group.querySelectorAll('.sm-entry')).toHaveLength(n)
-      expect(group.tagName).toBe(v === 'audit' || v === 'unreliable' || v === 'withdrawn' ? 'DETAILS' : 'SECTION')
+      expect(group.tagName).toBe(v === 'audit' || v === 'withdrawn' ? 'DETAILS' : 'SECTION')
     }
     expect(screen.getByTestId('sm-lessons').children.length).toBe(LESSONS.length)
     expect(screen.getByTestId('sm-ideas').children.length).toBe(IDEAS.length)

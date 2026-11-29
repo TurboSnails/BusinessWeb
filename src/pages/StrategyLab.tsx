@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { LeadText, Page } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
@@ -31,13 +31,17 @@ import EtfTimingConfirmStudy from '../features/strategy-lab/EtfTimingConfirmStud
 import EtfTimingLowvolStudy from '../features/strategy-lab/EtfTimingLowvolStudy'
 import EtfTimingPeriodsStudy from '../features/strategy-lab/EtfTimingPeriodsStudy'
 import ErpTimingCnStudy from '../features/strategy-lab/ErpTimingCnStudy'
+import DividendSpreadCycleStudy from '../features/strategy-lab/DividendSpreadCycleStudy'
 import LowvolCoreCnStudy from '../features/strategy-lab/LowvolCoreCnStudy'
 import InsiderBuybackCnStudy from '../features/strategy-lab/InsiderBuybackCnStudy'
 import HkShortSouthStudy from '../features/strategy-lab/HkShortSouthStudy'
+import SectorRotationStudy from '../features/strategy-lab/SectorRotationStudy'
+import SectorEarlyClimbStudy from '../features/strategy-lab/SectorEarlyClimbStudy'
 import TrendStudy from '../features/strategy-lab/TrendStudy'
 import VolConfirmStudy from '../features/strategy-lab/VolConfirmStudy'
 import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
+import GsrVixEventStudy from '../features/strategy-lab/GsrVixEventStudy'
 import GsrVixStudy from '../features/strategy-lab/GsrVixStudy'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import '../styles/combined-strategy.css'
@@ -48,9 +52,8 @@ import '../styles/strategy-lab-tabs.css'
 export const STRATEGY_LAB_LEAD =
   '每一项研究的完整记录都在这里：分类页签里是结论不确定、没通过或部分成立的研究；通过检验的策略单独放在「通过检验」页；「全部汇总」把所有研究（含已采用、已通过）按能不能用列在一起，「研究地图」看哪些方向做过、哪些还空着。这一页不影响仓位，仓位以综合策略和策略说明书为准。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
 
-/** 已移到「通过检验」页的研究：旧链接（锚点或 ?tab=sector）跳过去 */
+/** 已移到「通过检验」页的研究：旧锚点跳过去。板块轮动已同时放回「研究中 · 轮动」，不再从这里跳走。 */
 const MOVED: Record<string, string> = {
-  'lab-sector-rotation': '/invest/verified',
   'lab-defensive-tilt': '/invest/verified?tab=tilt',
 }
 
@@ -83,9 +86,11 @@ export const LAB_GROUPS: Record<StudyTab, LabGroup[]> = {
   vol: [
     { id: 'cap', label: '调低上限与波动目标' },
     { id: 'lever', label: '加仓与杠杆', note: '什么时候把美股加到 1 倍以上（最多 1.3 倍）。' },
+    { id: 'panic', label: '恐慌择时' },
     { id: 'assets', label: '多资产与防守部分' },
   ],
   rotate: [
+    { id: 'sector', label: '板块动量' },
     { id: 'industry', label: '按档位切换行业' },
     { id: 'multi', label: '多资产轮动' },
     { id: 'country', label: '跨国轮动' },
@@ -130,8 +135,11 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-vol-confirm', tab: 'vol', group: 'cap', title: '降低波动（旧目标）：确认检验与决定', date: '2026-11-25', status: 'partial', statusText: '部分成立', summary: '波动率目标不纳入规则；最可靠的是美股上限取 80%。', Component: VolConfirmStudy },
   { id: 'lab-multi-asset', tab: 'vol', group: 'assets', title: '多资产降波动（股、债、金）', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '两个候选都不通过；降波动继续用调低上限。', Component: MultiAssetStudy },
   { id: 'lab-vol-target', tab: 'vol', group: 'cap', title: '波动率目标：市场越乱，仓位越低', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '回撤明显更浅，但训练期夏普差 0.002 没到门槛，夏普提高也不显著（校正后 p 1.00），不通过。', Component: VolTargetStudy },
+  { id: 'lab-sector-rotation', tab: 'rotate', group: 'sector', title: '美股板块轮动：每月持有最强的 3 个板块（纯动量）', date: '2026-11-26', status: 'note', statusText: '通过检验', summary: '1927–2026 年比等权、比大盘都好，六道门槛全过，ETF 也确认；2011 年后按夏普已不如大盘。仓位不变，影子记录 2026-12 起；「通过检验」页有同款说明。', Component: SectorRotationStudy },
+  { id: 'lab-sector-early-climb', tab: 'rotate', group: 'sector', title: '启动型板块：从后面往上爬（位置不高 + 趋势刚转强）', date: '2026-11-29', status: 'note', statusText: '探索', summary: '避开已最强、改选刚转强：全样本对等权 ΔS −0.02，对纯动量约 −0.11；E2 在 2011 年后略好看但池太窄、ETF 未确认。题材逻辑未进回测，不判定、不改仓位。', Component: SectorEarlyClimbStudy },
   { id: 'lab-tier-switch', tab: 'rotate', group: 'industry', title: '按宏观档位切换行业：偏防守买防守行业，偏进攻买进攻行业', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '防守侧换防守行业方向对，进攻侧换进攻行业在每段历史都拖后腿；合起来几乎没有好处，还不如一直放防守行业。股票部分维持全买宽基。', Component: TierSwitchStudy },
   { id: 'lab-gsr-vix', tab: 'vol', group: 'lever', title: '金银比 + 波动双高时美股加仓，反转初期换白银', date: '2026-11-29', status: 'fail', statusText: '不通过', summary: '双高后加到 1.3 倍年化更高（13.3% 对 M13 11.5%），但 2009 年回撤深 6.9 个百分点；加仓部分换白银（14.4%，回撤同 M13）历史没被证伪，但数据都看过，按规则不能采用。', Component: GsrVixStudy },
+  { id: 'lab-gsr-vix-event', tab: 'vol', group: 'panic', title: '金银比 + VIX 双高，买白银还是标普 500？', date: '2026-11-29', status: 'partial', statusText: '历史占优 · 待确认', summary: '同日买卖的 12 笔双高窗口中，三者先到就卖，白银平均赚 2.65%，标普赚 0.43%，白银赢 8 笔；固定持两个月白银平均赚 7.08%，标普赚 3.21%。样本集中在少数危机，待新事件确认。', Component: GsrVixEventStudy },
   { id: 'lab-spx-qqq-tilt', tab: 'vol', group: 'lever', title: '股票部分 30% 大盘成长倾斜，与深度回调后有限加杠杆（1.3 倍）', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '成长倾斜的波动、回撤几乎和大盘一样（17.95% 对 17.96%，−83.7% 对 −84.1%），没降波动；回调后加到 1.3 倍回撤更深、风险调整后更差。代用品比纳指 100 温和，不能直接外推。两个都不通过，不改仓位规则。', Component: SpxQqqTiltStudy },
   { id: 'lab-trend-momentum', tab: 'rotate', group: 'multi', title: '多资产趋势 + 动量轮动（美股、海外股、国债、黄金）', date: '2026-11-26', status: 'fail', statusText: '不通过（不稳定）', summary: '大熊市里明显少亏、时机显著；但趋势 + 动量晚一个月执行就变差，只看趋势 2010 年后一直落后。不新开页签，方案不变。', Component: TrendMomentumStudy },
   { id: 'lab-country-momentum', tab: 'rotate', group: 'country', title: '跨国动量轮动：美国与海外之间切换', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '美国 / 海外二选一和各持一半打平；挑最强 5 个市场 2001 年后反而更差；2014 年后只持有美国最好。方案不轮动。', Component: CountryMomentumStudy },
@@ -142,6 +150,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-etf-timing-confirm', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」：2005–2010 年确认检验', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：收益与回撤都过关的只有 5/15 个指数（确认需 9 个）。预注册等级为「部分确认」：同样平均仓位下 2008 年回撤更浅（13/15 收益和回撤都不差，时机检验 p 0.0008），但同仓位下波动没有降低（0/15），11/15 为回填指数、相对一直持有收益代价仍在。不改仓位规则，影子运行照常以同仓位静态组合为对照。', Component: EtfTimingConfirmStudy },
   { id: 'lab-etf-timing-lowvol', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」空仓时改持红利低波', date: '2026-11-29', status: 'note', statusText: '探索', summary: '这是在看过的数据上的探索，不能据此采用。不持有标的时把现金换成红利低波，长期收益更高，但大跌时原版的防守大多消失，整体表现接近一直持有红利低波。', Component: EtfTimingLowvolStudy },
   { id: 'lab-etf-timing-periods', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」：分时段回测汇总', date: '2026-11-29', status: 'note', statusText: '只描述', summary: '同一条规则在不同年代的表现汇总，只描述、不判定：回撤每个时期都明显更浅；收益看行情——有涨有跌时不输甚至更好（2011–2018 年 15 个指数里 10 个更高），2005–2010 年只有 5 个指数年化更高，2019 年起只有 3 个；2019–2021 年 ETF 牛市里也只有 2/12 较高。2011–2026 年连起来年化中位数 3.7% 对一直持有 3.9%，最大回撤 −31.3% 对 −60.0%。2019 年以后是规则设计期，不能据此采用。', Component: EtfTimingPeriodsStudy },
+  { id: 'lab-dividend-spread-cycle', tab: 'cn', group: 'timing', title: '股息差大周期 + 高位「择时 + 只认金叉」防守', date: '2026-11-29', status: 'note', statusText: '探索 · 不晋级', summary: '拉长到 2008–2026 年：年化 1.62% 对一直持有 0.40%，最大回撤 −65.77% 对 −71.37%。七项历史通过门槛过六项，但 2008 压力段回撤仍达持有的 92%，未达到不超过 70% 的必要条件；继续留在研究中，不改仓位。', Component: DividendSpreadCycleStudy },
   { id: 'lab-erp-timing-cn', tab: 'cn', group: 'timing', title: 'A 股股债性价比（ERP）三档仓位：历史核对', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：六道判定条件全部未过（波动比同平均仓位只低 0.8%，0.992，门槛 0.95），好处主要来自 2015 年股灾一段（去掉它就不再少亏）；只用盈利收益率不比它差，减国债没有增量。预注册等级为「不稳定」。已建的前推记录在后台自动继续，不影响仓位；ERP 只作展示。', Component: ErpTimingCnStudy },
   { id: 'lab-lowvol-core-cn', tab: 'cn', group: 'select', title: 'A 股防守核心：红利低波替代或 30% 倾斜沪深 300', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：满仓换成红利低波，波动只比沪深 300 低 5.8%（门槛 15%），回撤浅 3.5 个百分点（门槛 5）；大跌时少亏几乎全部来自 2021–2023 一段，去掉它就比「少买宽基」还多跌。预注册等级为「不稳定」，按要求归不通过、不建前推记录；A 股核心持仓不变。', Component: LowvolCoreCnStudy },
   { id: 'lab-insider-buyback-cn', tab: 'cn', group: 'select', title: 'A 股高管集体买入与回购完成：跟着买能不能跑赢市场、回撤还更小', date: '2026-11-29', status: 'fail', statusText: '不通过', summary: '不通过：高管集体买入后持有 6 个月，扣费年化 7.8%（市场 3.2%），但最大回撤 −60.0% 比市场的 −51.5% 更深；在留出验证的 30% 股票上，每月只比同类股票多 0.25%，不能排除是碰巧（p 0.27）。回购完成后持有 12 个月，留出股票上每月反而少 0.19%。「不通过」是没看到证据，不是证明无效；不建前推记录，不改仓位规则。', Component: InsiderBuybackCnStudy },
@@ -154,7 +163,7 @@ const isTab = (v: string | null): v is LabTab => v != null && (TAB_ORDER as stri
 const studyTab = (id: string): LabTab | null => (id === 'lab-v01' ? 'overview' : LAB_STUDIES.find(s => s.id === id)?.tab ?? null)
 const groupLabel = (s: LabStudy): string => LAB_GROUPS[s.tab].find(g => g.id === s.group)?.label ?? ''
 
-/** 有效的排前面：通过 → 部分成立 → 审计 / 核查 → 不通过（不通过默认折叠） */
+/** 有效的排前面：通过 → 部分成立 → 审计 / 核查 → 不通过 */
 const STATUS_RANK: Record<Status, number> = { pass: 0, partial: 1, note: 2, fail: 3 }
 export const isFailed = (s: LabStudy): boolean => s.status === 'fail'
 const byStatus = (a: LabStudy, b: LabStudy): number => STATUS_RANK[a.status] - STATUS_RANK[b.status]
@@ -167,32 +176,17 @@ export function groupedStudies(tab: StudyTab): Array<LabGroup & { studies: LabSt
   return [...groups.filter(g => g.studies.some(s => !isFailed(s))), ...groups.filter(g => g.studies.every(isFailed))]
 }
 
-/**
- * 「不通过 · N 项」折叠区：默认收起；地址指向其中某项研究（#lab-xxx）时自动展开。
- * 用户手动开合只对当前页签与锚点生效，换页签或锚点后回到默认。
- */
-function FailedFold({ foldId, studies, hashId, forceOpen, children }: {
-  /** 跳转导航每点一次「不通过 N 项」加 1，大于 0 时展开 */
-  foldId: string; studies: LabStudy[]; hashId: string; forceOpen?: number; children: React.ReactNode
+function FailedStudies({ id, count, children }: {
+  id: string; count: number; children: React.ReactNode
 }): JSX.Element {
-  const key = `${foldId}|${hashId}|${forceOpen ?? 0}`
-  const auto = !!forceOpen || studies.some(s => s.id === hashId)
-  const [toggle, setToggle] = useState<{ key: string; open: boolean } | null>(null)
-  const open = toggle?.key === key ? toggle.open : auto
   return (
-    <details
-      id={foldId}
-      className="lab-fails"
-      open={open}
-      onToggle={e => { const next = e.currentTarget.open; if (next !== open) setToggle({ key, open: next }) }}
-      data-testid={foldId}
-    >
-      <summary className="lab-fails__summary">
-        <span className="lab-pill" data-status="fail">不通过</span>
-        {studies.length} 项<span className="lab-fails__hint">{open ? '点击收起' : '默认折叠，点击展开'}</span>
-      </summary>
+    <section id={id} className="lab-fails" aria-labelledby={`${id}-title`} data-testid={id}>
+      <h3 id={`${id}-title`} className="lab-fails__summary lab-fails__title">
+        <span className="lab-pill" data-status="fail">不通过</span>{' '}
+        {count} 项
+      </h3>
       <div className="lab-fails__body">{children}</div>
-    </details>
+    </section>
   )
 }
 
@@ -247,19 +241,16 @@ export default function StrategyLab(): JSX.Element {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, hashId])
 
-  const moved = MOVED[hashId] ?? (paramTab === 'sector' ? MOVED['lab-sector-rotation'] : null)
+  // 旧 ?tab=sector 链到轮动页的板块动量分组
+  if (paramTab === 'sector' && !hashId) {
+    return <Navigate to="/invest/strategy-lab?tab=rotate#lab-sector-rotation" replace />
+  }
+  const moved = MOVED[hashId] || null
   const groups = tab === 'overview' || tab === 'monitor' || tab === 'map' || tab === 'summary' ? [] : groupedStudies(tab)
   const inTabCount = groups.reduce((n, g) => n + g.studies.length, 0)
   const latest = [...LAB_STUDIES].sort((a, b) => b.date.localeCompare(a.date))
   const latestKept = latest.filter(s => !isFailed(s))
   const latestFailed = latest.filter(isFailed)
-  // 跳转导航里点「不通过 N 项」：展开该组折叠区并滚过去
-  const [openFold, setOpenFold] = useState<{ id: string; n: number } | null>(null)
-  const openGroupFails = (foldId: string): void => {
-    setOpenFold(prev => ({ id: foldId, n: (prev?.n ?? 0) + 1 }))
-    requestAnimationFrame(() => document.getElementById(foldId)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' }))
-  }
-
   if (moved) return <Navigate to={moved} replace />
 
   return (
@@ -285,17 +276,17 @@ export default function StrategyLab(): JSX.Element {
           <>
             <section className="lab-overview" aria-labelledby="lab-all-title">
               <h2 id="lab-all-title" className="lab-overview__title">全部研究</h2>
-              <p className="lab-overview__hint">通过、部分成立、审计与核查的在上，按日期从新到旧；不通过的折叠在下面。点卡片看完整研究。</p>
+              <p className="lab-overview__hint">通过、部分成立、审计与核查的在上，不通过的在下，各自按日期从新到旧。点卡片看完整研究。</p>
               <div data-testid="lab-cards">
                 <ol className="lab-rcards">
                   {latestKept.map(s => <StudyCard key={s.id} study={s} onOpen={() => go(s.tab, s.id)} />)}
                 </ol>
                 {latestFailed.length > 0 ? (
-                  <FailedFold foldId="lab-fails-overview" studies={latestFailed} hashId={hashId}>
+                  <FailedStudies id="lab-fails-overview" count={latestFailed.length}>
                     <ol className="lab-rcards">
                       {latestFailed.map(s => <StudyCard key={s.id} study={s} onOpen={() => go(s.tab, s.id)} />)}
                     </ol>
-                  </FailedFold>
+                  </FailedStudies>
                 ) : null}
               </div>
             </section>
@@ -305,30 +296,22 @@ export default function StrategyLab(): JSX.Element {
           <>
             {inTabCount > 1 ? (
               <nav className="lab-jump" aria-label="本页研究">
-                {groups.map(g => {
-                  const failed = g.studies.filter(isFailed)
-                  return (
-                    <div key={g.id} className="lab-jump__group">
-                      <span className="lab-jump__label">{g.label}</span>
-                      {g.studies.filter(s => !isFailed(s)).map(s => (
-                        <button key={s.id} type="button" className="lab-jump__btn" onClick={() => go(tab, s.id)}>
-                          <span className="lab-pill" data-status={s.status}>{s.statusText}</span>
-                          {s.title}
-                        </button>
-                      ))}
-                      {failed.length > 0 ? (
-                        <button type="button" className="lab-jump__btn lab-jump__btn--fails" onClick={() => openGroupFails(`lab-fails-${tab}-${g.id}`)}>
-                          <span className="lab-pill" data-status="fail">不通过</span>
-                          {failed.length} 项（已折叠）
-                        </button>
-                      ) : null}
-                    </div>
-                  )
-                })}
+                {groups.map(g => (
+                  <div key={g.id} className="lab-jump__group">
+                    <span className="lab-jump__label">{g.label}</span>
+                    {g.studies.map(s => (
+                      <button key={s.id} type="button" className="lab-jump__btn" onClick={() => go(tab, s.id)}>
+                        <span className="lab-pill" data-status={s.status}>{s.statusText}</span>{' '}
+                        {s.title}
+                      </button>
+                    ))}
+                  </div>
+                ))}
               </nav>
             ) : null}
             {groups.map(g => {
               const headId = `lab-group-${tab}-${g.id}`
+              const failed = g.studies.filter(isFailed)
               return (
                 <section key={g.id} className="lab-group" aria-labelledby={headId} data-testid={headId}>
                   <header className="lab-group__head">
@@ -339,15 +322,10 @@ export default function StrategyLab(): JSX.Element {
                     {g.note ? <p className="lab-group__note">{g.note}</p> : null}
                   </header>
                   {g.studies.filter(s => !isFailed(s)).map(({ id, Component }) => <Component key={id} />)}
-                  {g.studies.some(isFailed) ? (
-                    <FailedFold
-                      foldId={`lab-fails-${tab}-${g.id}`}
-                      studies={g.studies.filter(isFailed)}
-                      hashId={hashId}
-                      forceOpen={openFold?.id === `lab-fails-${tab}-${g.id}` ? openFold.n : 0}
-                    >
-                      {g.studies.filter(isFailed).map(({ id, Component }) => <Component key={id} />)}
-                    </FailedFold>
+                  {failed.length > 0 ? (
+                    <FailedStudies id={`lab-fails-${tab}-${g.id}`} count={failed.length}>
+                      {failed.map(({ id, Component }) => <Component key={id} />)}
+                    </FailedStudies>
                   ) : null}
                 </section>
               )

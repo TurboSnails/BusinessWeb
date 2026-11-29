@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { TableWrap } from '../../components/ui'
 import { loadDataJson } from '../../utils/dataJson'
 import { fmtNum } from './LabTable'
@@ -73,7 +74,7 @@ export default function SectorRotationStudy(): JSX.Element {
   const s2 = data.main.S2
   return (
     <article className="ss-section lab-study" id="lab-sector-rotation" aria-labelledby="lab-sector-rotation-title" data-testid="lab-sector-rotation">
-      <p className="lab-status">2026-11-26 · 已完成 · L-037 · 两个写法都「通过」 · 影子记录 2026-12 至 2027-11 · 仓位不变</p>
+      <p className="lab-status">2026-11-26 · 已完成 · L-037 · 两个写法都「通过」 · 影子记录 2026-12 至 2027-11 · 仓位不变 · 亦见 <Link to="/invest/verified">通过检验</Link></p>
       <h2 id="lab-sector-rotation-title">美股板块轮动：每月持有最强的 3 个板块</h2>
       <div className="ss-cover lab-answer" data-testid="lab-sector-answer">
         <p className="ss-cover__kicker">一句话</p>

@@ -13,9 +13,9 @@ import {
 } from './data/strategy-summary'
 import '../../styles/strategy-summary.css'
 
-/** 分组顺序：能用的在前，待定其次，不通过与撤回在后（默认折叠） */
+/** 分组顺序：能用的在前，待定其次，不通过与撤回在后 */
 export const VERDICT_ORDER: Verdict[] = ['adopted', 'works', 'conditional', 'pending', 'audit', 'unreliable', 'withdrawn']
-const FOLDED: Verdict[] = ['audit', 'unreliable', 'withdrawn']
+const FOLDED: Verdict[] = ['audit', 'withdrawn']
 const VERDICT_HINT: Record<Verdict, string> = {
   adopted: '已经写进现行规则，按综合策略与说明书执行。',
   works: '通过了事先写定的门槛，只做影子跟踪或可选配置，没有写进规则。',
@@ -105,7 +105,7 @@ export default function StrategySummary(): JSX.Element {
       <section className="lab-overview" aria-labelledby="sm-title">
         <h2 id="sm-title" className="lab-overview__title">我们研究过的全部策略</h2>
         <p className="lab-overview__hint">
-          共 {STRATEGY_SUMMARY.length} 项（研究登记簿 L-001～L-060、因子实验室 15 轮与写进说明书的规则），按能不能用分组：每项写明什么时候可行、理由和下一步。
+          共 {STRATEGY_SUMMARY.length} 项（研究登记簿 L-001～L-067、因子实验室 15 轮与写进说明书的规则），按能不能用分组：每项写明什么时候可行、理由和下一步。
           只是索引，结论以各自的研究页为准；按新目标（年化高于大盘且回撤更浅）读出的差别只在理由里注明，不改原结论。更新到 {SUMMARY_AS_OF}。
         </p>
 

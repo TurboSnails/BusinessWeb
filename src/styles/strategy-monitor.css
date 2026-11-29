@@ -162,7 +162,8 @@
 .mon-verdict[data-verdict='live'] { color: var(--bg-card); background: var(--accent-ink); }
 .mon-verdict[data-verdict='passed'] { color: var(--accent-ink); background: var(--accent-soft); border-color: var(--accent); }
 .mon-verdict[data-verdict='pending'] { color: var(--text-secondary); background: var(--bg-secondary); border-color: var(--border-subtle); }
-.mon-verdict[data-verdict='failed'] { color: var(--warm-ink); background: var(--accent-warm-soft); }
+.mon-verdict[data-verdict='failed'],
+.mon-verdict--note { color: var(--warm-ink); background: var(--accent-warm-soft); }
 .mon-card__verdict { margin: 4px 0 0; font-size: 0.84rem; line-height: 1.6; color: var(--text-secondary); }
 .mon-card__verdict strong { color: var(--text-primary); font-weight: 600; }
 .mon-head__verdict { margin: 8px 0 4px; font-size: 0.88rem; color: var(--text-primary); }

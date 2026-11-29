@@ -108,9 +108,8 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('lab-trend')).toBeTruthy()
   })
 
-  // 跳转导航：有效研究各一个按钮；每个含不通过研究的分组再加一个「不通过 N 项」按钮
   const jumpButtons = (tab: keyof typeof LAB_GROUPS): number =>
-    groupedStudies(tab).reduce((n, g) => n + g.studies.filter(s => !isFailed(s)).length + (g.studies.some(isFailed) ? 1 : 0), 0)
+    LAB_STUDIES.filter(s => s.tab === tab).length
 
   it('同一页签多项研究时有页内跳转；切页签只显示该类研究', () => {
     renderPage(at('vol'))
@@ -140,6 +139,12 @@ describe('研究中页签', () => {
     )
     fireEvent.click(screen.getByRole('tab', { name: /^防下跌/ }))
     expect(loc).toBe('?tab=trend')
+    const failedStudy = LAB_STUDIES.find(s => s.id === 'lab-trend-14')!
+    const jump = screen.getByRole('navigation', { name: '本页研究' })
+    fireEvent.click(within(jump).getByRole('button', { name: `不通过 ${failedStudy.title}` }))
+    expect(loc).toBe('?tab=trend#lab-trend-14')
+    act(() => nav(-1))
+    expect(loc).toBe('?tab=trend')
     act(() => nav(-1))
     expect(loc).toBe('?tab=audit')
     expect(screen.getByRole('tab', { name: /^规则可信度/ }).getAttribute('aria-selected')).toBe('true')
@@ -152,36 +157,46 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('lab-cards')).toBeTruthy()
   })
 
-  it('不通过的研究默认折叠，同组有效的排在上面', () => {
+  it('不通过的研究直接显示，同组有效的排在上面', () => {
     renderPage(at('trend'))
-    const fold = screen.getByTestId('lab-fails-trend-ma') as HTMLDetailsElement
-    expect(fold.open).toBe(false)
-    expect(fold.querySelector('#lab-trend-14')).not.toBeNull()
     const effective = screen.getByTestId('lab-group-trend-ma').querySelector('#lab-trend')!
-    expect(effective.closest('details')).toBeNull()
-    expect(effective.compareDocumentPosition(fold) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const failedGroup = within(screen.getByTestId('lab-group-trend-ma')).getByRole('region', { name: /^不通过.*项$/ })
+    expect(failedGroup.querySelector('#lab-trend-14')).not.toBeNull()
+    expect(effective.compareDocumentPosition(failedGroup) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     for (const s of LAB_STUDIES.filter(x => x.tab === 'trend')) {
-      expect(!!document.getElementById(s.id)?.closest('details.lab-fails'), s.id).toBe(isFailed(s))
+      const study = document.getElementById(s.id)!
+      expect(study.closest('details'), s.id).toBeNull()
+      expect(!!study.closest('section.lab-fails'), s.id).toBe(isFailed(s))
     }
   })
 
-  it('旧链接指向不通过的研究时自动展开所在折叠区；跳转导航的「不通过 N 项」也能展开', () => {
-    renderPage('/invest/strategy-lab#lab-late-cycle')
-    expect((screen.getByTestId('lab-fails-trend-speed') as HTMLDetailsElement).open).toBe(true)
-    expect((screen.getByTestId('lab-fails-trend-other') as HTMLDetailsElement).open).toBe(false)
-    const otherFails = within(screen.getByRole('navigation', { name: '本页研究' })).getAllByRole('button', { name: /项（已折叠）/ })
-      .find(b => b.closest('.lab-jump__group')?.textContent?.includes('其他资产'))!
-    fireEvent.click(otherFails)
-    expect((screen.getByTestId('lab-fails-trend-other') as HTMLDetailsElement).open).toBe(true)
+  it('恐慌择时的锚点可打开研究，并显示同窗口的白银和标普结果', () => {
+    renderPage('/invest/strategy-lab#lab-gsr-vix-event')
+    const study = screen.getByTestId('lab-gsr-vix-event')
+    expect(study.textContent).toContain('历史占优，待确认')
+    const summary = within(study).getByTestId('lab-gsr-vix-event-summary')
+    const primary = within(summary).getByRole('row', { name: /三者先到就卖/ })
+    expect(within(primary).getByText('2.65%')).toBeTruthy()
+    expect(within(primary).getByText('0.43%')).toBeTruthy()
+    expect(within(primary).getByText('8/12')).toBeTruthy()
+    const trades = within(study).getByTestId('lab-gsr-vix-event-trades')
+    expect(within(trades).getAllByRole('row')).toHaveLength(13)
+    const firstTrade = within(trades).getByRole('row', { name: /2008-09-16/ })
+    expect(within(firstTrade).getByText('-23.01%')).toBeTruthy()
+    expect(within(firstTrade).getByText('-26.43%')).toBeTruthy()
   })
 
-  it('总览：有效的研究卡片在上，不通过的折叠在下', () => {
+  it('旧链接指向不通过的研究时打开对应页签', () => {
+    renderPage('/invest/strategy-lab#lab-late-cycle')
+    const panel = screen.getByRole('tabpanel', { name: '防下跌' })
+    expect(panel.querySelector('#lab-late-cycle')).not.toBeNull()
+  })
+
+  it('总览：有效的研究卡片在上，不通过的直接显示在下方', () => {
     renderPage(at('overview'))
-    const fold = screen.getByTestId('lab-fails-overview') as HTMLDetailsElement
-    expect(fold.open).toBe(false)
-    expect(within(fold).getAllByRole('button').filter(b => b.dataset.testid?.startsWith('lab-card-'))).toHaveLength(LAB_STUDIES.filter(isFailed).length)
+    const failed = screen.getByRole('region', { name: /^不通过.*项$/ })
+    expect(within(failed).getAllByRole('button')).toHaveLength(LAB_STUDIES.filter(isFailed).length)
     const first = within(screen.getByTestId('lab-cards')).getAllByRole('button')[0]
-    expect(first.closest('details')).toBeNull()
     expect(LAB_STUDIES.find(s => `lab-card-${s.id}` === first.dataset.testid)?.status).not.toBe('fail')
   })
 
@@ -217,6 +232,15 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('lab-card-lab-crypto-l039').textContent).toContain('防下跌 · 其他资产')
   })
 
+  it('板块动量分组：纯动量（L-037）与启动型（L-065）都在轮动页签', () => {
+    renderPage(at('rotate'))
+    const sector = screen.getByTestId('lab-group-rotate-sector')
+    expect(sector.querySelector('#lab-sector-rotation')).not.toBeNull()
+    expect(sector.querySelector('#lab-sector-early-climb')).not.toBeNull()
+    expect(screen.getByTestId('lab-sector-table').textContent).toContain('通过')
+    expect(screen.getByTestId('lab-sector-early-climb-table').textContent).toMatch(/E1|E2/)
+  })
+
   it('按档位切换行业（L-041）：在轮动页签，两种写法的结论与拆分表来自研究结果', () => {
     renderPage(at('rotate'))
     const table = screen.getByTestId('lab-tier-switch-table')
@@ -249,7 +273,7 @@ describe('研究中页签', () => {
   it('2026-11-28 新增三项（L-049 / L-051 / L-052）：放在对应页签与分组', () => {
     renderPage(at('rotate'))
     expect(screen.queryByTestId('lab-group-rotate-style')).toBeNull()
-    expect(LAB_GROUPS.rotate.map(g => g.label)).toEqual(['按档位切换行业', '多资产轮动', '跨国轮动'])
+    expect(LAB_GROUPS.rotate.map(g => g.label)).toEqual(['板块动量', '按档位切换行业', '多资产轮动', '跨国轮动'])
     cleanup()
     renderPage(at('vol'))
     expect(screen.getByTestId('lab-group-vol-lever').querySelector('#lab-spx-qqq-tilt')).not.toBeNull()
