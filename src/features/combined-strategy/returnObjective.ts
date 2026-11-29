@@ -11,8 +11,23 @@ export type ReturnObjectiveRow = {
   late: { cagr: number; maxDd: number }
 }
 
+export type ReturnObjectiveCnRow = {
+  id: string
+  study: string
+  rule: string
+  window: string
+  ann: number
+  maxDd: number
+  benchAnn: number
+  benchMaxDd: number
+  meets: boolean
+  verdict: string
+}
+
 export type ReturnObjectiveData = {
   study: string
+  /** A 股（不加杠杆）：已有研究在已看过窗口上的摘录，只作描述 */
+  cn?: { rows: ReturnObjectiveCnRow[]; indexCounts: { l056: { n: number; meets: number }; l004: { n: number; meets: number } } } | null
   source: { path: string; sha256: string }
   macroGeneratedAt: string
   ruleVersion: string

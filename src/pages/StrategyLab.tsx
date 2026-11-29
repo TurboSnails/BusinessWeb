@@ -21,6 +21,7 @@ import TrendMomentumStudy from '../features/strategy-lab/TrendMomentumStudy'
 import TierSwitchStudy from '../features/strategy-lab/TierSwitchStudy'
 import LiquidityDefenseStudy from '../features/strategy-lab/LiquidityDefenseStudy'
 import RangeCompressionStudy from '../features/strategy-lab/RangeCompressionStudy'
+import ResearchMap from '../features/strategy-lab/ResearchMap'
 import SpxQqqTiltStudy from '../features/strategy-lab/SpxQqqTiltStudy'
 import StrategyMonitor, { MONITOR_RECORD_COUNT } from '../features/strategy-lab/StrategyMonitor'
 import DeadCatBounceStudy from '../features/strategy-lab/DeadCatBounceStudy'
@@ -32,6 +33,7 @@ import HkShortSouthStudy from '../features/strategy-lab/HkShortSouthStudy'
 import TrendStudy from '../features/strategy-lab/TrendStudy'
 import VolConfirmStudy from '../features/strategy-lab/VolConfirmStudy'
 import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
+import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
@@ -47,10 +49,10 @@ const MOVED: Record<string, string> = {
   'lab-defensive-tilt': '/invest/verified?tab=tilt',
 }
 
-export type LabTab = 'overview' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn' | 'monitor'
+export type LabTab = 'overview' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn' | 'map' | 'monitor'
 type Status = 'pass' | 'partial' | 'fail' | 'note'
 
-type StudyTab = Exclude<LabTab, 'overview' | 'monitor'>
+type StudyTab = Exclude<LabTab, 'overview' | 'monitor' | 'map'>
 
 export interface LabGroup {
   id: string
@@ -111,6 +113,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-trend-14', tab: 'trend', group: 'ma', title: '十个月均线：14 国确认检验', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '14 国全部少跌、时机显著，但只少跌约 3.5%，全周期一半赚一半亏，晚一个月执行就亏；退路改为只保留上限。', Component: Trend14Study },
   { id: 'lab-option-hedge', tab: 'trend', group: 'hedge', title: '期权保护能否更便宜地防急跌', date: '2026-11-26', status: 'partial', statusText: '部分成立', summary: '每月买看跌急跌里少亏约 23%，但同等少亏下和直接降仓一样贵；零成本领口不起作用。', Component: OptionHedgeStudy },
   { id: 'lab-trend', tab: 'trend', group: 'ma', title: '趋势防下跌：1872–1934 年确认检验', date: '2026-11-26', status: 'partial', statusText: '部分成立', summary: '现行十个月均线和破位封顶 50% 在 8 次大跌里都全部少跌，统计上不显著；规则不变，破位封顶进影子记录。', Component: TrendStudy },
+  { id: 'lab-weekly-decision', tab: 'trend', group: 'speed', title: '综合策略每周定档，对比现行按月', date: '2026-11-28', status: 'note', statusText: '只描述', summary: '1959–1972 年按周换档更多、反复更多，收益与回撤和按月只差零点几个百分点；缺周度数据、检验力低，不构成证据，维持按月。', Component: WeeklyDecisionStudy },
   { id: 'lab-late-cycle', tab: 'trend', group: 'speed', title: '牛市后段到回调：月中刹车', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '策略只对宏观先转差的下跌有用；4 种按日刹车都不通过。', Component: LateCycleStudy },
   { id: 'lab-daily-execution', tab: 'trend', group: 'speed', title: '宏观攻守能不能按日执行', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '按日执行更差，维持按月。', Component: DailyExecutionStudy },
   { id: 'lab-hk-short-south', tab: 'trend', group: 'other', title: '港股卖空持仓急升时降仓（盈富基金）：历史核对', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：证监会淡仓 4 周急升就把盈富降到半仓 8 周，波动比同平均仓位低 5%（0.947，门槛 0.97）但夏普更低；回撤更浅几乎全部来自 2021–2022 年一段，2023-11 以后反而波动更大、回撤更深。预注册等级为「不稳定」，按要求归不通过、不建前推记录；不改仓位规则。', Component: HkShortSouthStudy },
@@ -133,8 +136,8 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-etf-volume', tab: 'cn', group: 'timing', title: 'A 股 ETF 择时加成交量', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '三种成交量条件都没有帮助。', Component: EtfVolumeStudy },
 ]
 
-const TAB_LABEL: Record<LabTab, string> = { overview: '总览', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '降低波动', rotate: '轮动', cn: 'A 股 ETF', monitor: '监控' }
-const TAB_ORDER: LabTab[] = ['overview', 'audit', 'late', 'trend', 'vol', 'rotate', 'cn', 'monitor']
+const TAB_LABEL: Record<LabTab, string> = { overview: '总览', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '降低波动', rotate: '轮动', cn: 'A 股 ETF', map: '研究地图', monitor: '监控' }
+const TAB_ORDER: LabTab[] = ['overview', 'audit', 'late', 'trend', 'vol', 'rotate', 'cn', 'map', 'monitor']
 const isTab = (v: string | null): v is LabTab => v != null && (TAB_ORDER as string[]).includes(v)
 const studyTab = (id: string): LabTab | null => (id === 'lab-v01' ? 'overview' : LAB_STUDIES.find(s => s.id === id)?.tab ?? null)
 const groupLabel = (s: LabStudy): string => LAB_GROUPS[s.tab].find(g => g.id === s.group)?.label ?? ''
@@ -224,7 +227,7 @@ export default function StrategyLab(): JSX.Element {
   }, [tab, hashId])
 
   const moved = MOVED[hashId] ?? (paramTab === 'sector' ? MOVED['lab-sector-rotation'] : null)
-  const groups = tab === 'overview' || tab === 'monitor' ? [] : groupedStudies(tab)
+  const groups = tab === 'overview' || tab === 'monitor' || tab === 'map' ? [] : groupedStudies(tab)
   const inTabCount = groups.reduce((n, g) => n + g.studies.length, 0)
   const latest = [...LAB_STUDIES].sort((a, b) => b.date.localeCompare(a.date))
   const latestKept = latest.filter(s => !isFailed(s))
@@ -252,12 +255,12 @@ export default function StrategyLab(): JSX.Element {
         onChange={next => go(next)}
         items={TAB_ORDER.map(id => {
           const n = id === 'monitor' ? MONITOR_RECORD_COUNT : LAB_STUDIES.filter(s => s.tab === id).length
-          return { id, label: id === 'overview' ? TAB_LABEL[id] : `${TAB_LABEL[id]} · ${n}` }
+          return { id, label: id === 'overview' || id === 'map' ? TAB_LABEL[id] : `${TAB_LABEL[id]} · ${n}` }
         })}
       />
 
       <div className="ss-body lab-panel" ref={panelRef} role="tabpanel" aria-label={TAB_LABEL[tab]} data-testid={`lab-panel-${tab}`}>
-        {tab === 'monitor' ? <StrategyMonitor /> : tab === 'overview' ? (
+        {tab === 'monitor' ? <StrategyMonitor /> : tab === 'map' ? <ResearchMap /> : tab === 'overview' ? (
           <>
             <section className="lab-overview" aria-labelledby="lab-all-title">
               <h2 id="lab-all-title" className="lab-overview__title">全部研究</h2>

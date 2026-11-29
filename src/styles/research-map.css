@@ -1,0 +1,75 @@
+/* 研究中 · 研究地图页签（rm-*） */
+.rm-note { margin: 0 0 12px; font-size: 0.84rem; line-height: 1.6; color: var(--text-secondary); }
+.rm-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+
+.rm-pill {
+  display: inline-block;
+  flex: 0 0 auto;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  background: var(--system-gray6, #f2f2f0);
+}
+.rm-pill[data-s='pass'] { color: var(--accent-ink); background: var(--accent-soft); }
+.rm-pill[data-s='fail'] { color: var(--warm-ink); background: var(--accent-warm-soft); }
+.rm-pill[data-s='partial'] { color: var(--text-primary); background: color-mix(in srgb, var(--cs-tier-lean-defense) 18%, var(--cs-card-bg)); }
+.rm-pill[data-s='doing'] { color: var(--text-primary); background: transparent; box-shadow: inset 0 0 0 1px var(--accent-ink, var(--cs-line)); }
+.rm-pill[data-s='note'] { color: var(--text-secondary); background: transparent; border: 1px solid var(--cs-line); line-height: 1.5; }
+.rm-pill[data-s='todo'] { color: var(--text-tertiary, var(--text-secondary)); background: transparent; border: 1px dashed var(--cs-line); line-height: 1.5; }
+.rm-pill[data-s='blocked'] { color: var(--text-tertiary, var(--text-secondary)); background: var(--system-gray6, #f2f2f0); text-decoration: line-through; text-decoration-thickness: 1px; }
+.rm-pill[data-s='warn'] { color: var(--warm-ink); background: transparent; border: 1px solid var(--accent-warm-soft); line-height: 1.5; }
+
+.rm-rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--cs-line); }
+.rm-row {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) repeat(3, minmax(0, 1.6fr));
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cs-line);
+}
+.rm-row__head { display: grid; grid-template-columns: 1.6rem 1fr; gap: 0 6px; align-content: start; }
+.rm-row__no { grid-row: span 2; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.rm-row__name { font-size: 0.92rem; font-weight: 650; line-height: 1.4; }
+.rm-row__hint { font-size: 0.76rem; line-height: 1.5; color: var(--text-secondary); }
+.rm-cell { min-width: 0; }
+.rm-cell__market { display: none; font-size: 0.74rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 2px; }
+.rm-cell__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 0.8rem; line-height: 1.5; }
+.rm-cell__list li { display: flex; gap: 6px; align-items: flex-start; }
+
+.rm-colhead {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) repeat(3, minmax(0, 1.6fr));
+  gap: 12px;
+  padding: 0 0 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.rm-qcard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--cs-line);
+  border-radius: 10px;
+  background: var(--cs-card-bg);
+}
+.rm-qcard__title { margin: 0; font-size: 0.96rem; font-weight: 650; line-height: 1.4; }
+.rm-qcard__text { margin: 0; font-size: 0.84rem; line-height: 1.6; }
+.rm-qcard__next { margin: auto 0 0; padding-top: 4px; font-size: 0.8rem; line-height: 1.55; color: var(--text-secondary); }
+
+.rm-gaps { margin: 0 0 12px; padding-left: 1.4em; display: grid; gap: 8px; font-size: 0.88rem; line-height: 1.65; }
+.rm-gaps__blocker { display: block; font-size: 0.8rem; color: var(--warm-ink); }
+
+@media (max-width: 860px) {
+  .rm-row { grid-template-columns: 1fr; gap: 8px; }
+  .rm-cell__market { display: block; }
+  .rm-colhead { display: none; }
+}

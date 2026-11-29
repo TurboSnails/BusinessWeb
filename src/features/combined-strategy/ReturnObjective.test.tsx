@@ -101,4 +101,18 @@ describe('ReturnObjectivePanel', () => {
     expect(rows[2].textContent).toContain('−48.9%')
     expect(screen.getByTestId('cs-return-limits').querySelectorAll('li')).toHaveLength(7)
   })
+
+  it('A 股对照：四行摘录，红利低波字面满足但原结论不通过；数字来自研究结果', () => {
+    wrap(<ReturnObjectivePanel data={combinedStrategyFixture()} />)
+    const table = screen.getByTestId('cs-return-cn')
+    expect(within(table).getAllByRole('row')).toHaveLength(5)
+    const c1 = table.querySelector('[data-row="L053-C1"]')!
+    expect(c1.textContent).toContain('12.5%')
+    expect(c1.textContent).toContain('不通过')
+    expect(c1.textContent).toContain('是')
+    expect(table.querySelector('[data-row="L004-H00300"]')!.textContent).toContain('否（年化更低）')
+    const c1Raw = (results as { cn: { L053: { rows: Array<{ ann: number }> } } }).cn.L053.rows[0].ann
+    expect(RETURN_OBJECTIVE.cn!.rows[0].ann).toBeCloseTo(c1Raw / 100, 8)
+    expect(screen.getByTestId('cs-return-cn-lead').textContent).toContain('没有可以采用的方案')
+  })
 })

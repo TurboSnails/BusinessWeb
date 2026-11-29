@@ -13,7 +13,12 @@ const sample: FactorLabData = {
   validation: [{ market: 'cn', check: 'A 股规模 vs SMB', value: 0.93, unit: '同月相关', note: '一致' }],
   ledger: { cn: { records: 5, trials: 5, distinct: 5, byMode: { explore: 5 }, factors: ['size'], last: null } },
   guard: { budget: 24, exploreFrac: 0.7, embargoMonths: 1, markets: { cn: { start: '2023-11-01', end: '2026-11-30', used: 0, batches: 0 }, hk: { start: '2023-11-01', end: '2026-11-30', used: 0, batches: 0 } } },
-  rounds: [{ id: 'R1', file: 'x', status: '进行中' }],
+  rounds: [
+    { id: 'R1', file: 'x', status: '已完成', title: '教科书里的因子', plain: '一个都没过第一关。', summary: '研究口径原文 RankIC t 1.2', candidates: { cn: [], us: [] } },
+    { id: 'R5', file: 'y', status: '已完成', title: '业绩超预期', plain: '两个进入候选。', summary: '原文', candidates: { cn: ['cn_sue', 'cn_sur'] } },
+    { id: 'R9', file: 'z', status: '已完成', title: '美国经典因子', summary: '原文', candidates: { us_kf: ['净回购'] } },
+    { id: 'R16', file: 'w', status: '进行中' },
+  ],
   multipleTesting: {
     totalTrials: 107,
     totalExploreDistinct: 76,
@@ -42,6 +47,7 @@ describe('因子实验室', () => {
     renderPage()
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('因子实验室')
     expect(screen.getByTestId('fl-lead').textContent).toBe(FACTOR_LAB_LEAD)
+    expect(FACTOR_LAB_LEAD).toContain('选股规则')
     expect(within(screen.getByTestId('fl-steps')).getAllByRole('listitem')).toHaveLength(5)
     const data = await screen.findByTestId('fl-data')
     expect(within(data).getAllByRole('row')).toHaveLength(3)
@@ -49,7 +55,28 @@ describe('因子实验室', () => {
     expect(within(guard).getAllByRole('row')).toHaveLength(3)
     expect(guard.textContent).toContain('0 / 24')
     expect(guard.textContent).toContain('探索 5')
-    expect(screen.getByTestId('fl-rounds').textContent).toContain('R1')
+    const rounds = screen.getByTestId('fl-rounds')
+    expect(within(rounds).getAllByRole('listitem')).toHaveLength(4)
+    expect(rounds.textContent).toContain('第 1 轮')
+    expect(rounds.textContent).toContain('教科书里的因子')
+    expect(rounds.textContent).toContain('没有候选')
+    expect(rounds.textContent).toContain('候选 2 个')
+    expect(rounds.textContent).toContain('研究口径原文')
+    expect(rounds.textContent).toContain('进行中')
+    const bottom = screen.getByTestId('fl-bottom-line')
+    expect(bottom.textContent).toContain('目前没有任何选股因子被采用')
+    expect(bottom.textContent).toContain('4轮挖掘')
+    expect(bottom.textContent).toContain('5次试验')
+    expect(bottom.textContent).toContain('2个候选等 12 月确认（A 股 2、港股 0）')
+    expect(bottom.textContent).toContain('1个美股候选排在 2027 年')
+    const cards = screen.getByTestId('fl-candidates')
+    expect(cards.querySelectorAll(':scope > li')).toHaveLength(3)
+    expect(cards.textContent).toContain('盈余惊喜')
+    expect(cards.textContent).toContain('业绩超预期')
+    expect(cards.textContent).toContain('2027 年 1 月')
+    expect(cards.textContent).not.toContain('cn_sue')
+    expect(within(screen.getByTestId('fl-glossary')).getAllByRole('term').length).toBeGreaterThanOrEqual(4)
+    expect(screen.getByTestId('fl-more').hasAttribute('open')).toBe(false)
     const luck = screen.getByTestId('fl-luck')
     expect(luck.textContent).toContain('会不会是运气')
     expect(luck.textContent).toContain('紧缩夏普')

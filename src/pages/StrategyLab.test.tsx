@@ -80,7 +80,7 @@ describe('研究中页签', () => {
     renderPage()
     const tabs = screen.getAllByRole('tab').map(t => t.textContent)
     const count = (tab: string): number => LAB_STUDIES.filter(x => x.tab === tab).length
-    expect(tabs).toEqual(['总览', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `降低波动 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 ETF · ${count('cn')}`, `监控 · ${MONITOR_RECORDS.length}`])
+    expect(tabs).toEqual(['总览', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `降低波动 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 ETF · ${count('cn')}`, '研究地图', `监控 · ${MONITOR_RECORDS.length}`])
     expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
     expect(within(screen.getByTestId('lab-cards')).getAllByRole('button')).toHaveLength(LAB_STUDIES.length)
     expect(screen.getByTestId('lab-v01')).toBeTruthy()
@@ -170,7 +170,7 @@ describe('研究中页签', () => {
     renderPage(at('trend'))
     const titles = screen.getAllByRole('heading', { level: 2 }).filter(h => h.classList.contains('lab-group__title')).map(h => h.firstChild?.textContent)
     // 有有效研究的分组在前，全是不通过的分组（执行频率与刹车、其他资产）在后
-    expect(titles).toEqual(['均线破位', '期权保护', '执行频率与刹车', '其他资产'])
+    expect(titles).toEqual(['均线破位', '执行频率与刹车', '期权保护', '其他资产'])
     const other = screen.getByTestId('lab-group-trend-other')
     expect(other.querySelector('#lab-crypto-l039')).not.toBeNull()
     expect(other.textContent).toContain('与美股仓位规则无关')

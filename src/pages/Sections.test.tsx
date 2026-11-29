@@ -31,7 +31,7 @@ describe('InvestHub', () => {
     expect(within(tools).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(INVEST_GROUPS.find(g => g.id === 'tools')!.links.map(l => l.path))
   })
 
-  it('观察盘主卡片含观察盘与综合策略，其余细节页收进默认折叠区', () => {
+  it('观察盘主卡片含观察盘、综合策略与 Train 策略，其余细节页收进默认折叠区', () => {
     wrap(<InvestHub />)
     const watch = screen.getByRole('region', { name: '观察盘' })
     const fold = watch.querySelector('details')!
@@ -39,7 +39,7 @@ describe('InvestHub', () => {
     expect(fold.querySelector('summary')?.textContent).toMatch(/细节页/)
     expect(within(fold).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
     const main = within(watch).getAllByRole('link').filter(a => !fold.contains(a))
-    expect(main.map(a => a.getAttribute('href'))).toEqual(['/watch', '/invest/strategy'])
+    expect(main.map(a => a.getAttribute('href'))).toEqual(['/watch', '/invest/strategy', '/train/'])
   })
 
   it('分析筛选的卡片显示短说明而不是长说明', () => {

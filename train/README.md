@@ -1,6 +1,6 @@
 # Train 策略
 
-朋友项目 [danielmoorelumestory/BusinessWeb](https://github.com/danielmoorelumestory/BusinessWeb) 里 `notes-site` 的 ETF 复盘实验页（他线上的 `/note/lab/etf-review/`），连同它链到的网格列表、网格计算器、网格详情、分钟线几页，**原样同步**到本站，改名「Train 策略」，入口在「投资 → 工具与参考」。
+朋友项目 [danielmoorelumestory/BusinessWeb](https://github.com/danielmoorelumestory/BusinessWeb) 里 `notes-site` 的 ETF 复盘实验页（他线上的 `/note/lab/etf-review/`），连同它链到的网格列表、网格计算器、网格详情、分钟线几页，**原样同步**到本站，改名「Train 策略」，入口在「投资 → 观察盘」。
 
 - 线上地址：`/train/`（会跳到 `/train/lab/etf-review/`）；旧地址 `/etf-review` 自动跳转过来。
 - 旧版 React 复盘页保留在 `/etf-review/legacy`（不在导航里），只用来导出旧的本机笔记。两边的存储格式不同，不能自动迁移。

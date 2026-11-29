@@ -1,5 +1,67 @@
 {
   "study": "RETURN-OBJECTIVE-2026-11-28",
+  "cn": {
+    "rows": [
+      {
+        "id": "L053-C1",
+        "study": "L-053",
+        "rule": "红利低波替代宽基（股票部分 100% 换成红利低波）",
+        "window": "2014-01 至 2023-10",
+        "ann": 0.1245588238,
+        "maxDd": -0.4262179831,
+        "benchAnn": 0.0666901727,
+        "benchMaxDd": -0.4615916233,
+        "meets": true,
+        "verdict": "不通过"
+      },
+      {
+        "id": "L053-C2",
+        "study": "L-053",
+        "rule": "70% 沪深 300 + 30% 红利低波",
+        "window": "2014-01 至 2023-10",
+        "ann": 0.0853445281,
+        "maxDd": -0.4498289227,
+        "benchAnn": 0.0666901727,
+        "benchMaxDd": -0.4615916233,
+        "meets": true,
+        "verdict": "不通过"
+      },
+      {
+        "id": "L056-H00300",
+        "study": "L-056",
+        "rule": "朋友 ETF「择时 + 只认金叉」（沪深 300）",
+        "window": "2005-07 至 2010-12",
+        "ann": 0.2724798768,
+        "maxDd": -0.2818566447,
+        "benchAnn": 0.2829598589,
+        "benchMaxDd": -0.7203562459,
+        "meets": false,
+        "verdict": "不通过"
+      },
+      {
+        "id": "L004-H00300",
+        "study": "L-004",
+        "rule": "ETF 择时影子规则（沪深 300 择时 + 金叉）",
+        "window": "2011-01 至 2026-11",
+        "ann": 0.0221170318,
+        "maxDd": -0.2430867664,
+        "benchAnn": 0.0385095785,
+        "benchMaxDd": -0.4605885529,
+        "meets": false,
+        "verdict": "部分通过（影子运行）"
+      }
+    ],
+    "indexCounts": {
+      "l056": {
+        "n": 15,
+        "meets": 5
+      },
+      "l004": {
+        "n": 15,
+        "meets": 8
+      }
+    }
+  },
   "source": {
     "path": "docs/research/return-objective-2026-11-28/results.json",
     "sha256": "5337c2cf0694bef7fb520debd4e3d04d3e1f5bb2129160e0dd75ef4c4ab1dba0"

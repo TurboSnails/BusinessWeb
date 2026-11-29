@@ -104,6 +104,49 @@ export default function ReturnObjectivePanel({
       <ul className="cs-disclosures cs-return__limits" data-testid="cs-return-limits">
         {limits.map(item => <li key={item}>{visibleText(item)}</li>)}
       </ul>
+      {source.cn && source.cn.rows.length ? (
+        <>
+          <h3 className="cs-subhead">A 股：现有规则按新目标对照（不加杠杆）</h3>
+          <p className="cs-muted" data-testid="cs-return-cn-lead">
+            只摘录已经做过的研究在已看过窗口上的数字，按「年化高于沪深 300 且回撤更浅」字面对照，不重算、不改原结论。字面满足的红利低波，少亏几乎全部来自 2021–2023 年一段，按原门槛已判不通过；所以 A 股目前没有可以采用的方案。
+          </p>
+          <TableWrap label="A 股现有规则按新目标对照" className="cs-fusion__scroll" stickyFirst>
+            <table className="cs-table cs-return__table" data-testid="cs-return-cn">
+              <thead>
+                <tr>
+                  <th scope="col">规则</th>
+                  <th scope="col">窗口</th>
+                  <th scope="col">年化</th>
+                  <th scope="col">最大回撤</th>
+                  <th scope="col">沪深 300 年化</th>
+                  <th scope="col">沪深 300 回撤</th>
+                  <th scope="col">字面满足新目标</th>
+                  <th scope="col">原结论</th>
+                </tr>
+              </thead>
+              <tbody>
+                {source.cn.rows.map(row => (
+                  <tr key={row.id} data-row={row.id}>
+                    <th scope="row">{row.rule}<span className="cs-muted">（{row.study}）</span></th>
+                    <td>{row.window}</td>
+                    <td className="num">{formatPct1(row.ann)}</td>
+                    <td className="num">{formatPct1(row.maxDd)}</td>
+                    <td className="num">{formatPct1(row.benchAnn)}</td>
+                    <td className="num">{formatPct1(row.benchMaxDd)}</td>
+                    <td>{row.meets ? '是' : '否（年化更低）'}</td>
+                    <td>{row.verdict}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </TableWrap>
+          <p className="cs-muted">
+            同样的择时规则放到 15 个中证指数上：L-056 在 2005–2010 年只有 {source.cn.indexCounts.l056.meets} / {source.cn.indexCounts.l056.n} 个指数年化不低于各自持有；
+            L-004 影子规则 2011 年以来是 {source.cn.indexCounts.l004.meets} / {source.cn.indexCounts.l004.n} 个。回撤普遍更浅，靠的是平均仓位低。L-053 的对照按全收益指数扣费与红利税，L-056 / L-004 的「持有」是指数收盘、现金记 0，两套口径不能直接横比。
+          </p>
+        </>
+      ) : null}
+
       <p className="cs-muted">
         完整说明见<Link to="/invest/strategy/spec">策略说明书</Link>「按收益目标的配置」一章。不构成买卖建议。
       </p>
