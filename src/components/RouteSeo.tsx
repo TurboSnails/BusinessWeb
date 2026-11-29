@@ -31,6 +31,27 @@ export function usePageSeo(title: string | undefined, description?: string): voi
   }, [title, description])
 }
 
+/**
+ * 运行时才知道能否收录的页面（例如在线博客文章）：数据到手后覆盖路由级的 noindex。
+ * indexable=true 时去掉 robots noindex、设置 canonical 与 og:type=article；false 时保持 noindex。
+ */
+export function useArticleSeo(page: { title: string; description?: string; path: string; indexable: boolean } | null): void {
+  usePageSeo(page?.title, page?.description)
+  const path = page?.path
+  const indexable = page?.indexable
+  useEffect(() => {
+    if (path === undefined) return
+    const url = SITE_ORIGIN + path
+    setMeta('meta[property="og:type"]', meta('property', 'og:type'), 'content', 'article')
+    setMeta('meta[property="og:url"]', meta('property', 'og:url'), 'content', url)
+    setMeta('meta[name="robots"]', meta('name', 'robots'), 'content', indexable ? null : 'noindex, nofollow')
+    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (!indexable) { link?.remove(); return }
+    if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link) }
+    link.href = url
+  }, [path, indexable])
+}
+
 /** 按路由更新 title / description / canonical / robots / Open Graph（SPA 没有服务端渲染，靠这里补） */
 export default function RouteSeo(): null {
   const { pathname } = useLocation()

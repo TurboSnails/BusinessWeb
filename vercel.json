@@ -38,6 +38,7 @@
     { "path": "/api/market-data/candidate-alerts-digest?weekly=1", "schedule": "0 0 * * 1" }
   ],
   "rewrites": [
+    { "source": "/blog-sitemap.xml", "destination": "/api/market-data/blog?action=sitemap" },
     { "source": "/api/macro", "destination": "/api/market-data/macro" },
     { "source": "/api/indexes", "destination": "/api/market-data/indexes" },
     { "source": "/api/sentiment", "destination": "/api/market-data/sentiment" },

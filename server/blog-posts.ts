@@ -39,9 +39,12 @@ export function r2ImageSigner(env: Record<string, string | undefined> = process.
 
 type HeaderValue = string | string[] | undefined
 type Request = { method?: string; headers: Record<string, HeaderValue>; query?: Record<string, HeaderValue>; body?: unknown }
-type Response = { setHeader(name: string, value: string): unknown; status(code: number): Response; json(body: unknown): unknown }
+type Response = { setHeader(name: string, value: string): unknown; status(code: number): Response; json(body: unknown): unknown; send?(body: string): unknown }
 
 const origins = ['https://business-web-black.vercel.app', 'https://turbosnails.github.io']
+/** sitemap 里文章的规范地址（与前端 SITE_ORIGIN 一致） */
+const SITE = origins[0]
+const xmlEscape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 const META = 'id,slug,title,summary,category,tags,visibility,revision,published_at,created_at,updated_at'
 /** 访客只拿阅读需要的字段：不含编号、版本号、草稿创建时间与可见性 */
 const PUBLIC_META = 'slug,title,summary,category,tags,published_at,updated_at'
@@ -126,7 +129,7 @@ export function createBlogPostsHandler(
     if (req.method === 'OPTIONS') return res.status(origin ? 200 : 403).json({})
     try {
       const action = req.query?.action
-      if (typeof action !== 'string' || !['list', 'post', 'unlock', 'create', 'update', 'delete', 'image'].includes(action)) throw new CloudError(404, '博客接口不存在')
+      if (typeof action !== 'string' || !['list', 'post', 'sitemap', 'unlock', 'create', 'update', 'delete', 'image'].includes(action)) throw new CloudError(404, '博客接口不存在')
       const writing = ['unlock', 'create', 'update', 'delete', 'image'].includes(action)
       if (req.method !== (writing ? 'POST' : 'GET')) throw new CloudError(405, writing ? '编辑使用 POST 请求' : '阅读使用 GET 请求')
 
@@ -142,6 +145,18 @@ export function createBlogPostsHandler(
       const visibleOnly = owner ? '' : '&visibility=eq.public'
 
       if (action === 'unlock') return res.status(200).json({ ok: true })
+      if (action === 'sitemap') {
+        // 只列公开文章（不看口令）。/blog-sitemap.xml 由 vercel.json 改写到这里；robots.txt 引用它
+        const rows = await database()(`businessweb_blog_posts?select=slug,updated_at&visibility=eq.public&order=published_at.desc&limit=5000`)
+        if (!Array.isArray(rows)) throw new CloudError(502, '文章列表无效')
+        const urls = rows.filter(row => object(row) && validSlug(row.slug) && typeof row.updated_at === 'string')
+          .map(row => `  <url><loc>${xmlEscape(`${SITE}/blog/${row.slug}`)}</loc><lastmod>${xmlEscape(String(row.updated_at).slice(0, 10))}</lastmod></url>`)
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}${urls.length ? '\n' : ''}</urlset>\n`
+        res.setHeader('Content-Type', 'application/xml; charset=utf-8')
+        res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400')
+        const ok = res.status(200)
+        return ok.send ? ok.send(xml) : ok.json({ xml })
+      }
       if (action === 'list') {
         const rows = await database()(`businessweb_blog_posts?select=${owner ? META : PUBLIC_META}${visibleOnly}&order=published_at.desc.nullsfirst,updated_at.desc,slug.asc&limit=${MAX_LIST + 1}`)
         if (!Array.isArray(rows)) throw new CloudError(502, '文章列表无效')

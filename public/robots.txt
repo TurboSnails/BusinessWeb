@@ -11,3 +11,4 @@ Disallow: /ai-skills/
 Disallow: /investment-skills/
 
 Sitemap: https://business-web-black.vercel.app/sitemap.xml
+Sitemap: https://business-web-black.vercel.app/blog-sitemap.xml

@@ -67,4 +67,21 @@ describe('BlogArticle', () => {
     expect(screen.getByText('文章目录')).toBeTruthy()
     expect(document.querySelector('.blog-toc-mobile summary')).toBeTruthy()
   })
+
+  it('a public online post becomes indexable with a canonical URL; a private one stays noindex', async () => {
+    document.head.innerHTML = '<meta name="robots" content="noindex, nofollow">'
+    const { api } = fakeCloudApi([cloudPost(), cloudPost({ id: '33333333-3333-4333-8333-333333333333', slug: 'secret', title: '私密笔记', visibility: 'private', publishedAt: null })])
+    const view = renderAt('online-post', api)
+    await screen.findByRole('heading', { name: '在线文章' })
+    await waitFor(() => expect(document.head.querySelector('meta[name="robots"]')).toBeNull())
+    expect(document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe('https://business-web-black.vercel.app/blog/online-post')
+    expect(document.title).toMatch(/在线文章/)
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toBe('在线摘要')
+    view.unmount()
+    sessionStorage.setItem('blog-edit-token', PASSWORD)
+    renderAt('secret', api)
+    await screen.findByRole('heading', { name: '私密笔记' })
+    await waitFor(() => expect(document.head.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('noindex, nofollow'))
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull()
+  })
 })

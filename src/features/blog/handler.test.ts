@@ -11,7 +11,7 @@ const row = (over: Record<string, unknown> = {}) => ({
 const fields = { id, slug: 'slow-is-fast', title: '慢即是快', summary: '摘要', category: '投资', tags: ['方法'], content: '# 正文', visibility: 'private' }
 
 function response() {
-  return { code: 0, body: null as any, headers: {} as Record<string, string>, setHeader(k: string, v: string) { this.headers[k] = v }, status(n: number) { this.code = n; return this }, json(b: unknown) { this.body = b; return b } }
+  return { code: 0, body: null as any, text: '', headers: {} as Record<string, string>, setHeader(k: string, v: string) { this.headers[k] = v }, status(n: number) { this.code = n; return this }, json(b: unknown) { this.body = b; return b }, send(t: string) { this.text = t; return t } }
 }
 function setup(result: unknown = [row()], configured: string | undefined = token) {
   const db = vi.fn(async (..._args: unknown[]) => result)
@@ -40,6 +40,18 @@ describe('blog posts handler', () => {
     expect(res.code).toBe(200)
     expect(String(db.mock.calls[0][0])).not.toMatch(/select=id|revision|created_at/)
     expect(Object.keys(res.body).sort()).toEqual(['category', 'content', 'publishedAt', 'slug', 'summary', 'tags', 'title', 'updatedAt'])
+  })
+
+  it('the sitemap lists only public posts, ignores passwords and is cacheable', async () => {
+    const { handler, db } = setup([{ slug: 'slow-is-fast', updated_at: '2026-11-29T08:00:00Z' }, { slug: 'Bad Slug', updated_at: 'x' }], '')
+    const res = await call(handler, { query: { action: 'sitemap' } })
+    expect(res.code).toBe(200)
+    expect(String(db.mock.calls[0][0])).toContain('visibility=eq.public')
+    expect(res.headers['Content-Type']).toMatch(/xml/)
+    expect(res.headers['Cache-Control']).toMatch(/s-maxage=3600/)
+    expect(res.text).toContain('<loc>https://business-web-black.vercel.app/blog/slow-is-fast</loc><lastmod>2026-11-29</lastmod>')
+    expect(res.text).not.toContain('Bad Slug')
+    expect(res.text.startsWith('<?xml')).toBe(true)
   })
 
   it('owner list includes private posts', async () => {

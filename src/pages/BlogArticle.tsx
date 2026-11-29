@@ -7,6 +7,7 @@ import { cloudEntry, findBlogPost, loadBlogMarkdown, publishedPosts, type BlogEn
 import { renderBlogMarkdown, type BlogHeading } from '../features/blog/markdown'
 import { BlogCloudError, blogCloudApi, useBlogOwner, type BlogCloudApi } from '../features/blog/cloud'
 import { useBlogPosts } from '../features/blog/useBlogPosts'
+import { useArticleSeo } from '../components/RouteSeo'
 import '../styles/blog.css'
 
 type Rendered = { html: string; toc: BlogHeading[] }
@@ -34,6 +35,8 @@ export default function BlogArticle({ entries, markdownLoader = loadBlogMarkdown
   const [shareStatus, setShareStatus] = useState('')
   const post = staticPost || cloudPost
   const baseUrl = import.meta.env.BASE_URL || '/'
+  // 在线文章：路由级 SEO 不认识它（默认 noindex），加载后由这里决定；公开才允许收录
+  useArticleSeo(cloudPost ? { title: cloudPost.title, description: cloudPost.summary || undefined, path: `/blog/${cloudPost.slug}`, indexable: cloudPost.visibility !== 'private' } : null)
 
   useEffect(() => {
     let active = true
