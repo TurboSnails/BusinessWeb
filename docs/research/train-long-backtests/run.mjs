@@ -12,6 +12,10 @@ const { outputFiles } = await build({
 })
 const { compute } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString('base64')}`)
 const output = compute(JSON.parse(gunzipSync(snapshot)))
-await writeFile(new URL('./results.json', import.meta.url),
-  JSON.stringify({ ...output, sha256: createHash('sha256').update(snapshot).digest('hex') }) + '\n')
+const sha256 = createHash('sha256').update(snapshot).digest('hex')
+// 逐年明细单独成文件，页面点开某个标的时才按需加载，列表页不必带上它
+const yearly = Object.fromEntries(output.items.map(item => [item.code, item.yearly]))
+const items = output.items.map(({ yearly: _yearly, ...item }) => item)
+await writeFile(new URL('./results.json', import.meta.url), JSON.stringify({ ...output, items, sha256 }) + '\n')
+await writeFile(new URL('./yearly.json', import.meta.url), JSON.stringify({ end: output.end, sha256, yearly }) + '\n')
 console.log(`${output.items.length} 个标的，${output.windows.length} 个窗口，${output.missing.length} 个未取得行情`)

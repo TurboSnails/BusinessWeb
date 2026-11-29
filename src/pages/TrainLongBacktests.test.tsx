@@ -1,11 +1,11 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import TrainLongBacktests from './TrainLongBacktests'
 import results from '../../docs/research/train-long-backtests/results.json'
 
 describe('Train 长历史回测', () => {
-  it('可在长历史指数、实际 ETF、网格与逐年明细之间切换', () => {
+  it('可在长历史指数、实际 ETF、网格与逐年明细之间切换', async () => {
     render(<MemoryRouter><TrainLongBacktests /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Train 策略长历史回测')
     expect(screen.getByRole('link', { name: '打开原 Train 策略' }).getAttribute('href')).toBe('/train/')
@@ -21,7 +21,25 @@ describe('Train 长历史回测', () => {
     const hs300 = results.items.find(item => item.code === '000300')!.results.all.hs!
     expect(within(table).getByText(`${hs300.from} 至 ${hs300.to}`)).toBeTruthy()
     expect(within(table).getAllByRole('row')).toHaveLength(2)
-    expect(screen.getByText('沪深300（000300）逐年对照')).toBeTruthy()
+    // 方案卡片：复刻 Train 网格详情页的全期指标与年度表现
+    const cards = screen.getByTestId('train-plan-cards')
+    expect(within(cards).getByRole('heading', { name: '沪深300（000300）· 三个方案' })).toBeTruthy()
+    const hsCard = within(cards).getByTestId('train-plan-hs')
+    expect(within(hsCard).getByText(`${hs300.from} — ${hs300.to}`, { exact: false })).toBeTruthy()
+    for (const label of ['累计收益', '年化收益', '最大回撤', '卡玛比率', '一直持有', '完成交易', '胜率', '盈亏比', '单笔最好', '单笔最差']) {
+      expect(within(hsCard).getByText(label)).toBeTruthy()
+    }
+    expect(within(hsCard).getByText(`+${(hs300.total * 100).toFixed(1)}%`)).toBeTruthy()
+    expect(within(cards).getAllByText('卡玛最优')).toHaveLength(1)
+    const toggle = within(hsCard).getByRole('button', { name: /年度表现/ })
+    await waitFor(() => expect((toggle as HTMLButtonElement).disabled).toBe(false))
+    expect(within(hsCard).getByText(/年盈利/)).toBeTruthy()
+    fireEvent.click(toggle)
+    const yearTable = within(hsCard).getByRole('region', { name: '沪深 300 择时年度回测明细' })
+    for (const col of ['年份', '收益', '最大回撤', '一直持有', '完成交易（赚 / 亏）', '胜率', '盈亏比', '单笔平均', '单笔最好 / 最差']) {
+      expect(within(yearTable).getByRole('columnheader', { name: col })).toBeTruthy()
+    }
+    expect(within(yearTable).getByRole('row', { name: /^2008/ })).toBeTruthy()
     fireEvent.change(screen.getByLabelText('回测窗口'), { target: { value: 'early' } })
     fireEvent.change(plan, { target: { value: 'cyb' } })
     expect(within(table).queryByText(/2005/)).toBeNull()

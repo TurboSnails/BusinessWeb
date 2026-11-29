@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import SmartLink from '../components/SmartLink'
 import { Page } from '../components/ui/Page'
 import { TableWrap } from '../components/ui/TableWrap'
+import PlanCards from '../features/train-backtests/PlanCards'
 import results from '../../docs/research/train-long-backtests/results.json'
 import '../styles/train-long-backtests.css'
 
@@ -130,7 +131,7 @@ export default function TrainLongBacktests(): JSX.Element {
         <p className="train-long__note">
           {grid
             ? '每段从首日建仓，模拟价格归一到 4 元，初始投入 1 万元、每格 1,000 元，步长 0.10 元，反弹与回落各 0.02 元。峰值占用本金会随补仓变化，持有对照仅使用初始份额。'
-            : '每一行使用该方案的实际起止日，同期持有从第二根日线开盘买入，按同样的费用结算。点击标的查看逐年对照。'}
+            : '每一行使用该方案的实际起止日，同期持有从第二根日线开盘买入，按同样的费用结算。点击标的名称，在下方查看三个方案的全期指标与年度表现。'}
           {' '}当前 {visible.length} / {rows.length} 个标的有结果。
         </p>
         {visible.length ? (
@@ -150,20 +151,14 @@ export default function TrainLongBacktests(): JSX.Element {
       </section>
 
       {selected && !grid && visible.length > 0 && (
-        <details className="train-long__yearly" open>
-          <summary>{selected.name}（{selected.code}）逐年对照</summary>
-          <p className="train-long__note">各自然年独立从空仓起算，期末结算。表内为区间收益，2026 年截至 {results.end}。</p>
-          <TableWrap label="逐年收益对照" stickyHeader maxHeight={400}>
-            <table className="ui-table train-long__table">
-              <thead><tr><th scope="col">年份</th>{planKeys.map(key => <th key={key} scope="col">{plans[key].name} · 方案 / 持有</th>)}</tr></thead>
-              <tbody>{selected.yearly.map(({ year, plans: yearPlans }) => (
-                <tr key={year}><th scope="row">{year}</th>{planKeys.map(key => (
-                  <td key={key}>{percent(yearPlans[key]?.total)} / {percent(yearPlans[key]?.hold)}</td>
-                ))}</tr>
-              ))}</tbody>
-            </table>
-          </TableWrap>
-        </details>
+        <PlanCards
+          code={selected.code}
+          name={selected.name}
+          plans={planKeys.map(key => ({ key, name: plans[key].name, rule: plans[key].rule }))}
+          stats={selected.results[windowId]}
+          windowLabel={window.label}
+          end={results.end}
+        />
       )}
 
       <details className="train-long__yearly">

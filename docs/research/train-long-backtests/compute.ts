@@ -72,6 +72,15 @@ export function compute(snapshot: Snapshot) {
       total: round(r.total), cagr: r.cagr === undefined ? null : round(r.cagr), mdd: round(r.mdd),
       trades: r.natural, hold: round(r.hold), holdMdd: round(holdMdd),
       holdCagr: r.cagr === undefined ? null : round(Math.expm1(Math.log1p(r.hold) / r.years)),
+      ...tradeStats(r),
+    }
+  }
+  // 与 Train 网格详情页「方案卡片」同一组字段：卡玛、完成交易（赚 / 亏）、胜率、盈亏比、单笔平均、单笔最好 / 最差
+  function tradeStats(r: NonNullable<ReturnType<typeof backtestPlan>>) {
+    const opt = (x: number | undefined) => x === undefined ? null : round(x)
+    return {
+      calmar: opt(r.calmar), wins: r.wins, winRate: opt(r.winRate), payoff: opt(r.payoff),
+      avgRet: opt(r.avgRet), best: opt(r.best), worst: opt(r.worst),
     }
   }
   function grid(entry: typeof entries[number], window: { from: string; to: string }) {
@@ -107,7 +116,11 @@ export function compute(snapshot: Snapshot) {
       const window = { from: `${year}-01-01`, to: `${year}-12-31` }
       const plans = Object.fromEntries(schemes.map(key => {
         const value = run(entry, key, window)
-        return [key, value ? { total: value.total, hold: value.hold, mdd: value.mdd } : null]
+        return [key, value ? {
+          total: value.total, hold: value.hold, mdd: value.mdd, from: value.from, to: value.to, sessions: value.sessions,
+          trades: value.trades, wins: value.wins, winRate: value.winRate, payoff: value.payoff,
+          avgRet: value.avgRet, best: value.best, worst: value.worst,
+        } : null]
       }))
       if (Object.values(plans).some(Boolean)) yearly.push({ year, plans })
     }

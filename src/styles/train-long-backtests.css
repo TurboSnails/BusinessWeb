@@ -75,3 +75,121 @@
   .train-long__filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .train-long__summary { grid-template-columns: 1fr; }
 }
+
+/* ---- 方案卡片：复刻 Train 网格详情页（grid-trading/detail）的方案统计 ---- */
+.train-long .up { color: var(--up); }
+.train-long .down { color: var(--down); }
+.train-plans { margin-top: 28px; }
+.train-plans__list { display: grid; gap: 18px; margin-top: 14px; font-size: .86rem; line-height: 1.65; }
+
+.train-plan {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--train-line);
+  border-radius: 14px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-subtle, none);
+}
+.train-plan__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--train-line);
+}
+.train-long .train-plan__head h3 { margin: 0; font-size: 1.05rem; letter-spacing: -.2px; }
+.train-plan__best {
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--bg-card);
+  font-size: .72rem;
+  font-weight: 600;
+}
+.train-plan__rule { flex-basis: 100%; color: var(--text-tertiary); font-size: .78rem; }
+.train-plan__body { padding: 14px 20px 0; font-variant-numeric: tabular-nums; }
+
+.train-plan__period {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: .74rem;
+}
+.train-plan__period > span:first-child { color: var(--text-secondary); font-weight: 500; }
+.train-plan__period i { margin: 0 8px; font-style: normal; }
+
+.train-plan__metrics, .train-plan__secondary { display: grid; margin: 0; }
+.train-plan__metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 10px 0 16px; }
+.train-plan__secondary {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  padding: 14px 0 16px;
+  border-top: 1px solid var(--train-line);
+}
+.train-plan__metric { position: relative; text-align: center; }
+.train-plan__metric:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: -7px;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: var(--train-line);
+}
+.train-plan__secondary .train-plan__metric::after { right: -5px; }
+.train-plan__metric dt { margin: 0 0 3px; color: var(--text-secondary); font-size: .74rem; }
+.train-plan__metric dd { margin: 0; font-size: 1.55rem; font-weight: 650; letter-spacing: -.5px; line-height: 1.4; }
+.train-plan__metrics .train-plan__metric:first-child dd { font-weight: 750; }
+.train-plan__secondary dd { font-size: .86rem; font-weight: 600; letter-spacing: 0; }
+.train-plan__secondary small { color: var(--text-tertiary); font-size: .68rem; font-weight: 400; }
+.train-plan__empty { margin: 8px 0 16px; color: var(--text-tertiary); }
+
+.train-plan__year-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  min-height: 49px;
+  border-top: 1px solid var(--train-line);
+}
+.train-long .train-plan__year-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 0;
+  padding: 10px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+.train-long .train-plan__year-toggle:hover:not(:disabled) { color: var(--accent); }
+.train-long .train-plan__year-toggle:disabled { cursor: default; opacity: .6; }
+.train-plan__chevron { font-size: 1.2rem; line-height: 1; transition: transform .15s; }
+.train-plan__year-toggle[aria-expanded=true] .train-plan__chevron { transform: rotate(90deg); }
+.train-plan__hint { color: var(--text-tertiary); font-size: .72rem; font-weight: 400; }
+.train-plan__year-summary { display: flex; flex-wrap: wrap; gap: 5px 18px; color: var(--text-secondary); font-size: .74rem; }
+.train-plan__year-summary b { font-weight: 600; }
+
+.train-plan__table { width: 100%; border-collapse: collapse; white-space: nowrap; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.train-plan__table :is(th, td) { padding: 11px 10px; border-bottom: 1px solid var(--train-line); text-align: center; }
+.train-plan__table :is(th, td):last-child { padding-right: 20px; }
+.train-plan__table thead th { background: var(--bg-secondary); color: var(--text-secondary); font-size: .74rem; font-weight: 500; }
+.train-plan__table tbody th { color: var(--text-secondary); font-weight: 500; }
+.train-plan__table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--bg-secondary) 40%, transparent); }
+.train-plan__table tbody tr:hover { background: var(--bg-secondary); }
+.train-plan__table tbody tr:last-child > * { border-bottom: 0; }
+.train-plan__muted { color: var(--text-tertiary); font-size: .72rem; font-weight: 400; }
+
+@media (max-width: 740px) {
+  .train-plan__head, .train-plan__body { padding-inline: 14px; }
+  .train-plan__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .train-plan__secondary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .train-plan__metric:nth-child(2n)::after { display: none; }
+  .train-plan__metric dd { font-size: 1.3rem; }
+  .train-plan__year-summary { width: 100%; padding-left: 14px; }
+}
