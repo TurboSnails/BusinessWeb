@@ -41,6 +41,7 @@ import TrendStudy from '../features/strategy-lab/TrendStudy'
 import VolConfirmStudy from '../features/strategy-lab/VolConfirmStudy'
 import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
+import GsrHalfSilverStudy from '../features/strategy-lab/GsrHalfSilverStudy'
 import GsrVixEventStudy from '../features/strategy-lab/GsrVixEventStudy'
 import GsrVixStudy from '../features/strategy-lab/GsrVixStudy'
 import TrioNav from '../features/combined-strategy/TrioNav'
@@ -139,6 +140,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-sector-early-climb', tab: 'rotate', group: 'sector', title: '启动型板块：从后面往上爬（位置不高 + 趋势刚转强）', date: '2026-11-29', status: 'note', statusText: '探索', summary: '避开已最强、改选刚转强：全样本对等权 ΔS −0.02，对纯动量约 −0.11；E2 在 2011 年后略好看但池太窄、ETF 未确认。题材逻辑未进回测，不判定、不改仓位。', Component: SectorEarlyClimbStudy },
   { id: 'lab-tier-switch', tab: 'rotate', group: 'industry', title: '按宏观档位切换行业：偏防守买防守行业，偏进攻买进攻行业', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '防守侧换防守行业方向对，进攻侧换进攻行业在每段历史都拖后腿；合起来几乎没有好处，还不如一直放防守行业。股票部分维持全买宽基。', Component: TierSwitchStudy },
   { id: 'lab-gsr-vix', tab: 'vol', group: 'lever', title: '金银比 + 波动双高时美股加仓，反转初期换白银', date: '2026-11-29', status: 'fail', statusText: '不通过', summary: '双高后加到 1.3 倍年化更高（13.3% 对 M13 11.5%），但 2009 年回撤深 6.9 个百分点；加仓部分换白银（14.4%，回撤同 M13）历史没被证伪，但数据都看过，按规则不能采用。', Component: GsrVixStudy },
+  { id: 'lab-gsr-half-silver', tab: 'vol', group: 'panic', title: '金银比 + VIX 双高：一半标普、一半白银，只看这一笔', date: '2026-11-30', status: 'partial', statusText: '历史占优 · 待确认', summary: '同一批 12 个窗口，三者先到就卖，一半一半平均赚 1.54%，全买标普 0.43%，赢 8 笔；平均回撤 −7.84%，比全买标普（−9.32%）和全买白银（−9.12%）都浅。只看 VIX 不看金银比时优势几乎消失。样本集中在少数危机，待新事件确认。', Component: GsrHalfSilverStudy },
   { id: 'lab-gsr-vix-event', tab: 'vol', group: 'panic', title: '金银比 + VIX 双高，买白银还是标普 500？', date: '2026-11-29', status: 'partial', statusText: '历史占优 · 待确认', summary: '同日买卖的 12 笔双高窗口中，三者先到就卖，白银平均赚 2.65%，标普赚 0.43%，白银赢 8 笔；固定持两个月白银平均赚 7.08%，标普赚 3.21%。样本集中在少数危机，待新事件确认。', Component: GsrVixEventStudy },
   { id: 'lab-spx-qqq-tilt', tab: 'vol', group: 'lever', title: '股票部分 30% 大盘成长倾斜，与深度回调后有限加杠杆（1.3 倍）', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '成长倾斜的波动、回撤几乎和大盘一样（17.95% 对 17.96%，−83.7% 对 −84.1%），没降波动；回调后加到 1.3 倍回撤更深、风险调整后更差。代用品比纳指 100 温和，不能直接外推。两个都不通过，不改仓位规则。', Component: SpxQqqTiltStudy },
   { id: 'lab-trend-momentum', tab: 'rotate', group: 'multi', title: '多资产趋势 + 动量轮动（美股、海外股、国债、黄金）', date: '2026-11-26', status: 'fail', statusText: '不通过（不稳定）', summary: '大熊市里明显少亏、时机显著；但趋势 + 动量晚一个月执行就变差，只看趋势 2010 年后一直落后。不新开页签，方案不变。', Component: TrendMomentumStudy },

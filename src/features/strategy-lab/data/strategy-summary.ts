@@ -760,6 +760,18 @@ export const STRATEGY_SUMMARY: StrategyEntry[] = [
 
   // ------------------------------------------------------------ 事件与资金
   {
+    id: 'L-068',
+    title: '金银比 + VIX 双高：一半标普、一半白银',
+    market: 'us',
+    family: '事件与资金',
+    verdict: 'pending',
+    verdictText: '历史占优 · 待确认',
+    when: '金银比高、VIX 至少 30 时，一半 SPY、一半 SLV，满两个月、VIX 回落或指数恢复先到就卖。',
+    why: '12 个双高窗口，一半一半平均 +1.54%、全买标普 +0.43%，赢 8 笔；去掉最好一笔平均仍多 0.71 个百分点。平均回撤 −7.84%，比全买标普和全买白银都浅。只看 VIX 时优势几乎消失；换黄金中位超额为负。',
+    link: lab('lab-gsr-half-silver'),
+    date: '2026-11-30',
+  },
+  {
     id: 'L-066',
     title: '金银比 + VIX 双高，买白银还是标普 500？',
     market: 'us',

@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-gsr-half-silver-2026-11-30',
+    date: '2026-11-30',
+    title: '研究中新增「一半标普、一半白银」：金银比 + VIX 双高时只看这一笔',
+    description: '按你的写法，在金银比 + VIX 双高的同一批 12 个窗口里一半买 SPY、一半买 SLV，满两个月、VIX 回落到 25 以下或标普回到前高先到就卖，只比较窗口内的收益和回撤：一半一半平均赚 1.54%，全买标普 0.43%，赢 8 笔；平均回撤 −7.84%，比全买标普、全买白银都浅。附白银占比 0–100% 和换信号、换黄金的探索：只看 VIX 时优势几乎消失，换黄金不明显。样本集中在少数危机，历史占优、待新事件确认（L-068）。',
+    href: '/invest/strategy-lab?tab=vol#lab-gsr-half-silver',
+  },
+  {
     id: 'lab-sector-momentum-2026-11-29',
     date: '2026-11-29',
     title: '研究中 · 轮动新增「板块动量」：纯动量与启动型板块对照',

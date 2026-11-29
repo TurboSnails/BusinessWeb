@@ -186,6 +186,22 @@ describe('研究中页签', () => {
     expect(within(firstTrade).getByText('-26.43%')).toBeTruthy()
   })
 
+  it('一半标普一半白银的锚点可打开研究，并显示同窗口的三方对照', () => {
+    renderPage('/invest/strategy-lab#lab-gsr-half-silver')
+    const study = screen.getByTestId('lab-gsr-half-silver')
+    expect(study.textContent).toContain('历史占优，待确认')
+    const summary = within(study).getByTestId('lab-gsr-half-silver-summary')
+    const primary = within(summary).getByRole('row', { name: /三者先到就卖/ })
+    expect(within(primary).getByText('1.54%')).toBeTruthy()
+    expect(within(primary).getByText('0.43%')).toBeTruthy()
+    expect(within(primary).getByText('8/12')).toBeTruthy()
+    const trades = within(study).getByTestId('lab-gsr-half-silver-trades')
+    expect(within(trades).getAllByRole('row')).toHaveLength(13)
+    const firstTrade = within(trades).getByRole('row', { name: /2008-09-16/ })
+    expect(within(firstTrade).getByText('-24.72%')).toBeTruthy()
+    expect(within(within(study).getByTestId('lab-gsr-half-silver-weights')).getAllByRole('row')).toHaveLength(6)
+  })
+
   it('旧链接指向不通过的研究时打开对应页签', () => {
     renderPage('/invest/strategy-lab#lab-late-cycle')
     const panel = screen.getByRole('tabpanel', { name: '防下跌' })
