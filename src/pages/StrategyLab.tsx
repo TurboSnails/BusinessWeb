@@ -35,6 +35,7 @@ import TrendStudy from '../features/strategy-lab/TrendStudy'
 import VolConfirmStudy from '../features/strategy-lab/VolConfirmStudy'
 import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
+import GsrVixStudy from '../features/strategy-lab/GsrVixStudy'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
@@ -124,6 +125,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-multi-asset', tab: 'vol', group: 'assets', title: '多资产降波动（股、债、金）', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '两个候选都不通过；降波动继续用调低上限。', Component: MultiAssetStudy },
   { id: 'lab-vol-target', tab: 'vol', group: 'cap', title: '波动率目标：市场越乱，仓位越低', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '回撤明显更浅，但按事先门槛差一点不通过。', Component: VolTargetStudy },
   { id: 'lab-tier-switch', tab: 'rotate', group: 'industry', title: '按宏观档位切换行业：偏防守买防守行业，偏进攻买进攻行业', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '防守侧换防守行业方向对，进攻侧换进攻行业在每段历史都拖后腿；合起来几乎没有好处，还不如一直放防守行业。股票部分维持全买宽基。', Component: TierSwitchStudy },
+  { id: 'lab-gsr-vix', tab: 'rotate', group: 'style', title: '金银比 + 波动双高时美股加仓，反转初期换白银', date: '2026-11-29', status: 'fail', statusText: '不通过', summary: '双高后加到 1.3 倍年化更高（13.3% 对 M13 11.5%），但 2009 年回撤深 6.9 个百分点；加仓部分换白银（14.4%，回撤同 M13）历史没被证伪，但数据都看过，按规则不能采用。', Component: GsrVixStudy },
   { id: 'lab-spx-qqq-tilt', tab: 'rotate', group: 'style', title: '股票部分 30% 大盘成长倾斜，与深度回调后有限加杠杆（1.3 倍）', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '成长倾斜的波动、回撤几乎和大盘一样（17.95% 对 17.96%，−83.7% 对 −84.1%），没降波动；回调后加到 1.3 倍回撤更深、风险调整后更差。代用品比纳指 100 温和，不能直接外推。两个都不通过，不改仓位规则。', Component: SpxQqqTiltStudy },
   { id: 'lab-trend-momentum', tab: 'rotate', group: 'multi', title: '多资产趋势 + 动量轮动（美股、海外股、国债、黄金）', date: '2026-11-26', status: 'partial', statusText: '不稳定', summary: '大熊市里明显少亏、时机显著；但趋势 + 动量晚一个月执行就变差，只看趋势 2010 年后一直落后。不新开页签，方案不变。', Component: TrendMomentumStudy },
   { id: 'lab-country-momentum', tab: 'rotate', group: 'country', title: '跨国动量轮动：美国与海外之间切换', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '美国 / 海外二选一和各持一半打平；挑最强 5 个市场 2001 年后反而更差；2014 年后只持有美国最好。方案不轮动。', Component: CountryMomentumStudy },

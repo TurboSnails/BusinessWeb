@@ -40,7 +40,7 @@ export const RESEARCH_MAP: MapRow[] = [
       { s: 'partial', text: '多资产趋势 + 动量（L-036 不稳定）' },
       { s: 'fail', text: '多资产降波动（L-021）、跨国动量（L-034）' },
       { s: 'pass', text: '管理期货作 × 1.3 配置的卫星（L-055，通过（历史），不改规则）' },
-      { s: 'doing', text: '金银比 + VIX 抄底（L-060，调研中）' },
+      { s: 'fail', text: '金银比 + 波动双高加仓 / 换白银（L-060）' },
     ],
     cn: [
       { s: 'partial', text: 'ETF 择时 + 只认金叉（L-004 部分通过，影子运行）' },
@@ -168,11 +168,6 @@ export interface QueueItem { id: string; title: string; state: string; stateKind
 
 /** 登记了编号、但还没出结论的研究（不含已在「监控」页签里的锁箱候选） */
 export const RESEARCH_QUEUE: QueueItem[] = [
-  {
-    id: 'L-060', title: '金银比 + VIX 抄底：美股深跌时加仓，反转初期白银是否跑赢标普', state: '调研与数事件中', stateKind: 'doing',
-    detail: '用户观察到：美股跌到最低点时金银比和 VIX 往往都很高，之后美股反转、白银涨得比标普快。这个想法是看过历史图形后提出的，历史数据只能用来证伪。',
-    next: '先数历史上每次深跌底部金银比、VIX 是否真的都在高位，以及高位后没见底的「假信号」有多少；再写预注册、冻结后计算；确认靠前推。',
-  },
   {
     id: 'L-054', title: 'A 股高管集体买入与回购完成', state: '补数据中', stateKind: 'doing',
     detail: '现成的高管交易表不含退市股，而「买入后少暴雷」恰恰取决于退市股；正在从沪深交易所的董监高变动库补齐（约 6,700 次请求）。',
