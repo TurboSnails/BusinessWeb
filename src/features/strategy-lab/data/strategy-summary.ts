@@ -911,6 +911,18 @@ export const STRATEGY_SUMMARY: StrategyEntry[] = [
     link: lab('lab-dead-cat-bounce'),
     date: '2026-11-28',
   },
+  {
+    id: 'L-070',
+    title: '美股暴跌后反弹（死猫跳）回避',
+    market: 'us',
+    family: '选股因子',
+    verdict: 'unreliable',
+    verdictText: '不通过',
+    when: '—',
+    why: '照搬 A 股 L-051 口径：反弹股之后 60 日只小幅跑输且不显著（验证段 −0.37%，t −0.33；大盘池 −1.60%，t −0.94），按事件平均反而多赚，回避扣成本每笔少赚 2–3%；等权池波动略降、市值加权几乎无差别。数据不含退市股，结果偏向「反弹」，不能据此否定也不能采用。',
+    link: lab('lab-dead-cat-bounce-us'),
+    date: '2026-11-30',
+  },
 
   // ------------------------------------------------------------ 其他
   {

@@ -92,7 +92,10 @@ export const RESEARCH_MAP: MapRow[] = [
   },
   {
     no: 7, name: '逆向与困境反转', hint: '暴跌后抄底或回避',
-    us: [{ s: 'note', text: '恐慌 + 价值 + 趋势（事件太少，只描述）' }],
+    us: [
+      { s: 'note', text: '恐慌 + 价值 + 趋势（事件太少，只描述）' },
+      { s: 'fail', text: '死猫跳回避（L-070，跑输不显著；数据无退市股）' },
+    ],
     cn: [{ s: 'fail', text: '价值回归（第 15 轮）、死猫跳回避（L-051）' }],
     hk: [{ s: 'todo', text: '没有做过' }],
   },

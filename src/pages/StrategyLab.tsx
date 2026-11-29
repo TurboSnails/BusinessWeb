@@ -26,6 +26,7 @@ import StrategySummary from '../features/strategy-lab/StrategySummary'
 import SpxQqqTiltStudy from '../features/strategy-lab/SpxQqqTiltStudy'
 import StrategyMonitor, { MONITOR_RECORD_COUNT } from '../features/strategy-lab/StrategyMonitor'
 import DeadCatBounceStudy from '../features/strategy-lab/DeadCatBounceStudy'
+import DeadCatBounceUsStudy from '../features/strategy-lab/DeadCatBounceUsStudy'
 import ThemePeCnStudy from '../features/strategy-lab/ThemePeCnStudy'
 import EtfTimingConfirmStudy from '../features/strategy-lab/EtfTimingConfirmStudy'
 import EtfTimingLowvolStudy from '../features/strategy-lab/EtfTimingLowvolStudy'
@@ -87,6 +88,7 @@ export const LAB_GROUPS: Record<StudyTab, LabGroup[]> = {
     { id: 'lever', label: '加仓与杠杆', note: '什么时候把美股加到 1 倍以上（最多 1.3 倍）。' },
     { id: 'panic', label: '恐慌择时' },
     { id: 'assets', label: '多资产与防守部分' },
+    { id: 'stock', label: '个股回避', note: '美股个股池：剔除特定股票能否降低股票池的波动；数据只含现在仍上市的股票。' },
   ],
   rotate: [
     { id: 'sector', label: '板块动量' },
@@ -153,6 +155,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-lowvol-core-cn', tab: 'cn', group: 'select', title: 'A 股防守核心：红利低波替代或 30% 倾斜沪深 300', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：满仓换成红利低波，波动只比沪深 300 低 5.8%（门槛 15%），回撤浅 3.5 个百分点（门槛 5）；大跌时少亏几乎全部来自 2021–2023 一段，去掉它就比「少买宽基」还多跌。预注册等级为「不稳定」，按要求归不通过、不建前推记录；A 股核心持仓不变。', Component: LowvolCoreCnStudy },
   { id: 'lab-insider-buyback-cn', tab: 'cn', group: 'select', title: 'A 股高管集体买入与回购完成：跟着买能不能跑赢市场、回撤还更小', date: '2026-11-29', status: 'fail', statusText: '不通过', summary: '不通过：高管集体买入后持有 6 个月，扣费年化 7.8%（市场 3.2%），但最大回撤 −60.0% 比市场的 −51.5% 更深；在留出验证的 30% 股票上，每月只比同类股票多 0.25%，不能排除是碰巧（p 0.27）。回购完成后持有 12 个月，留出股票上每月反而少 0.19%。「不通过」是没看到证据，不是证明无效；不建前推记录，不改仓位规则。', Component: InsiderBuybackCnStudy },
   { id: 'lab-etf-volume', tab: 'cn', group: 'timing', title: 'A 股 ETF 择时加成交量', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '三种成交量条件都没有帮助。', Component: EtfVolumeStudy },
+  { id: 'lab-dead-cat-bounce-us', tab: 'vol', group: 'stock', title: '美股暴跌后反弹（死猫跳）回避', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '美股上无效：反弹股之后 60 日只小幅跑输且不显著（验证段 −0.37%，t −0.33），按事件平均反而多赚 3.1%，回避扣成本每笔少赚 3.4%；剔除后等权池波动 21.57% → 20.51%，市值加权几乎无差别。数据不含退市股，偏向「反弹」，两个写法都不支持。', Component: DeadCatBounceUsStudy },
 ]
 
 const TAB_LABEL: Record<LabTab, string> = { overview: '总览', summary: '全部汇总', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '仓位与分散', rotate: '轮动', cn: 'A 股 / 港股', map: '研究地图', monitor: '监控' }

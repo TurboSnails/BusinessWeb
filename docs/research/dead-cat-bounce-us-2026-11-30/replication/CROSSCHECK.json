@@ -1,0 +1,202 @@
+{
+  "checks": [
+    {
+      "item": "C1 事件清单",
+      "n_rep": 8651,
+      "n_main": 8651,
+      "not_in_both": 0,
+      "layer_mismatch": 0,
+      "max_event_excess_diff": 2.8449465006019636e-16
+    },
+    {
+      "item": "C1 explore 日历均值×60",
+      "replication": -0.013714473858194234,
+      "main": -0.013714473858194234,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C1 explore NW t",
+      "replication": -1.1702545650636584,
+      "main": -1.1702545650636584,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C1 explore S5 回避净收益",
+      "replication": -0.01805368241811058,
+      "main": -0.01805368241811058,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C1 explore S3 波动比",
+      "replication": 0.9379054871679225,
+      "main": 0.9379054871679229,
+      "abs_diff": 3.3306690738754696e-16
+    },
+    {
+      "item": "C1 explore S3 满仓 MDD",
+      "replication": -0.5640124397610475,
+      "main": -0.5640124397610313,
+      "abs_diff": 1.6209256159527285e-14
+    },
+    {
+      "item": "C1 explore S3 回避 MDD",
+      "replication": -0.5496019814777082,
+      "main": -0.5496019814776898,
+      "abs_diff": 1.84297022087776e-14
+    },
+    {
+      "item": "C1 explore S3 回避夏普",
+      "replication": 0.793551038789243,
+      "main": 0.7935510387892555,
+      "abs_diff": 1.2434497875801753e-14
+    },
+    {
+      "item": "C1 validate 日历均值×60",
+      "replication": -0.003669550869430568,
+      "main": -0.003669550869430568,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C1 validate NW t",
+      "replication": -0.3263683913840398,
+      "main": -0.3263683913840398,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C1 validate S5 回避净收益",
+      "replication": -0.033836896673700156,
+      "main": -0.033836896673700156,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C1 validate S3 波动比",
+      "replication": 0.9507397462603742,
+      "main": 0.9507397462603756,
+      "abs_diff": 1.4432899320127035e-15
+    },
+    {
+      "item": "C1 validate S3 满仓 MDD",
+      "replication": -0.42892592220687853,
+      "main": -0.42892592220687853,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C1 validate S3 回避 MDD",
+      "replication": -0.4215227761286374,
+      "main": -0.42152277612863687,
+      "abs_diff": 5.551115123125783e-16
+    },
+    {
+      "item": "C1 validate S3 回避夏普",
+      "replication": 0.603690414706986,
+      "main": 0.6036904147070472,
+      "abs_diff": 6.117328865684613e-14
+    },
+    {
+      "item": "C2 事件清单",
+      "n_rep": 2952,
+      "n_main": 2952,
+      "not_in_both": 0,
+      "layer_mismatch": 0,
+      "max_event_excess_diff": 2.220446049250313e-16
+    },
+    {
+      "item": "C2 explore 日历均值×60",
+      "replication": -0.027468285158040437,
+      "main": -0.027468285158040437,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C2 explore NW t",
+      "replication": -1.5886060351079847,
+      "main": -1.5886060351079847,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C2 explore S5 回避净收益",
+      "replication": -0.018415104265128986,
+      "main": -0.018415104265128986,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C2 explore S3 波动比",
+      "replication": 0.9261415520726874,
+      "main": 0.9261415520726874,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C2 explore S3 满仓 MDD",
+      "replication": -0.5701927536588469,
+      "main": -0.5701927536588484,
+      "abs_diff": 1.4432899320127035e-15
+    },
+    {
+      "item": "C2 explore S3 回避 MDD",
+      "replication": -0.5521672362420935,
+      "main": -0.5521672362420968,
+      "abs_diff": 3.3306690738754696e-15
+    },
+    {
+      "item": "C2 explore S3 回避夏普",
+      "replication": 0.696969363902761,
+      "main": 0.6969693639027462,
+      "abs_diff": 1.4765966227514582e-14
+    },
+    {
+      "item": "C2 validate 日历均值×60",
+      "replication": -0.015985782223743722,
+      "main": -0.015985782223743722,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C2 validate NW t",
+      "replication": -0.9440150308927683,
+      "main": -0.9440150308927683,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C2 validate S5 回避净收益",
+      "replication": -0.022178348230741517,
+      "main": -0.022178348230741517,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C2 validate S3 波动比",
+      "replication": 0.9583798773724072,
+      "main": 0.9583798773724075,
+      "abs_diff": 3.3306690738754696e-16
+    },
+    {
+      "item": "C2 validate S3 满仓 MDD",
+      "replication": -0.39655734105731555,
+      "main": -0.39655734105731544,
+      "abs_diff": 1.1102230246251565e-16
+    },
+    {
+      "item": "C2 validate S3 回避 MDD",
+      "replication": -0.39060341067063953,
+      "main": -0.3906034106706391,
+      "abs_diff": 4.440892098500626e-16
+    },
+    {
+      "item": "C2 validate S3 回避夏普",
+      "replication": 0.6883791874107328,
+      "main": 0.6883791874107521,
+      "abs_diff": 1.9317880628477724e-14
+    },
+    {
+      "item": "C1∖C2 explore 日历均值×60",
+      "replication": -0.021776578267497536,
+      "main": -0.021776578267497536,
+      "abs_diff": 0.0
+    },
+    {
+      "item": "C1∖C2 validate 日历均值×60",
+      "replication": 0.000800098641825623,
+      "main": 0.000800098641825623,
+      "abs_diff": 0.0
+    }
+  ],
+  "max_abs_diff": 6.117328865684613e-14,
+  "pass_1e-8": true
+}
