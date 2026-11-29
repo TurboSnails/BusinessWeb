@@ -39,7 +39,13 @@ describe('品牌文件', () => {
     expect(main).not.toMatch(/chinese-simplified-\d+\.css/)
   })
 
-  it('标题字体栈仍以 Noto Serif SC 开头，并带系统宋体回退', () => {
-    expect(read('src/index.css')).toMatch(/--font-serif:\s*"Noto Serif SC",\s*"Songti SC"/)
+  it('标题字体栈先用系统宋体，系统没有时才用网页字体 Noto Serif SC，点阵 SimSun 排在网页字体之后', () => {
+    const m = read('src/index.css').match(/--font-serif:\s*([^;]+);/)
+    expect(m).not.toBeNull()
+    const stack = m![1].split(',').map(s => s.trim().replace(/"/g, ''))
+    expect(stack[0]).toBe('Songti SC')
+    expect(stack.indexOf('Noto Serif CJK SC')).toBeLessThan(stack.indexOf('Noto Serif SC'))
+    expect(stack.indexOf('Noto Serif SC')).toBeLessThan(stack.indexOf('SimSun'))
+    expect(stack.at(-1)).toBe('serif')
   })
 })

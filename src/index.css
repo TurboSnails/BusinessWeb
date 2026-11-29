@@ -19,7 +19,9 @@
   --down-ink: #2A6B45;
   --warm-ink: #8A4A28;
 
-  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  /* 先用系统自带的宋体（苹果「宋体-简」、安卓 / Linux 的 Noto Serif CJK、装了思源宋体的电脑），
+     都没有时才下载网页字体 Noto Serif SC（主要是 Windows）；SimSun 放在网页字体之后，避免 Windows 用点阵宋体 */
+  --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", "STSong", "SimSun", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
 
   /* 旧变量映射：老页面引用这些名字，自动换肤 */
