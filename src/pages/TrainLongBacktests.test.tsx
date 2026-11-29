@@ -27,6 +27,13 @@ describe('Train 长历史回测', () => {
     expect(within(table).queryByText(/2005/)).toBeNull()
   })
 
+  it('2021 年起可直接打开，并切换完整窗口样本', () => {
+    render(<MemoryRouter initialEntries={['/invest/train-backtests?window=since2021&coverage=full']}><TrainLongBacktests /></MemoryRouter>)
+    expect(screen.getByText('31 / 40 同时做到年化更高、回撤更浅', { selector: 'article:first-child p' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('checkbox', { name: '只看覆盖整个窗口的标的' }))
+    expect(screen.getByText('68 / 91 同时做到年化更高、回撤更浅')).toBeTruthy()
+  })
+
   it('使用独立的冻结构件，并为创业板择时保留真实的数据边界', () => {
     expect(results.items).toHaveLength(results.requested)
     expect(results.missing).toEqual([])

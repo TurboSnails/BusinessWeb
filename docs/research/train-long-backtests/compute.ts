@@ -21,14 +21,20 @@ function datesBefore(asOf: string, years: number) {
 }
 
 export function compute(snapshot: Snapshot) {
+  const calendar = snapshot.entries.find(entry => entry.code === '000300')?.bars.map(([date]) => date)
+  if (!calendar?.length) throw new Error('缺少沪深 300 交易日序列')
   const windows = [
     { id: 'all', label: '全部历史', from: '2004-01-01', to: snapshot.end },
     { id: 'early', label: '2004–2010', from: '2004-01-01', to: '2010-12-31' },
     { id: 'middle', label: '2011–2018', from: '2011-01-01', to: '2018-12-31' },
     { id: 'recent', label: '2019 起', from: '2019-01-01', to: snapshot.end },
+    { id: 'since2021', label: '2021 年起', from: '2021-01-01', to: snapshot.end },
     { id: 'ten', label: '近十年', from: datesBefore(snapshot.end, 10), to: snapshot.end },
     { id: 'five', label: '近五年', from: datesBefore(snapshot.end, 5), to: snapshot.end },
-  ]
+  ].map(window => {
+    const sessions = calendar.filter(date => date >= window.from && date <= window.to)
+    return { ...window, firstSession: sessions[0], lastSession: sessions.at(-1) }
+  })
   const entries = snapshot.entries.map(({ bars, ...entry }) => ({
     ...entry, bars: bars.map(([date, open, high, low, close]) => ({ date, open, high, low, close })),
   }))

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import SmartLink from '../components/SmartLink'
 import { Page } from '../components/ui/Page'
 import { TableWrap } from '../components/ui/TableWrap'
@@ -28,26 +29,37 @@ const median = (values: number[]) => {
 
 export default function TrainLongBacktests(): JSX.Element {
   const [kind, setKind] = useState<Kind>('etf')
-  const [windowId, setWindowId] = useState<keyof Item['results']>('all')
+  const [params, setParams] = useSearchParams()
+  const window = results.windows.find(x => x.id === params.get('window')) ?? results.windows[0]
+  const windowId = window.id as keyof Item['results']
+  const fullOnly = params.get('coverage') === 'full'
+  const updateFilter = (key: string, value: string) => setParams(previous => {
+    const next = new URLSearchParams(previous)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    return next
+  }, { replace: true })
   const [plan, setPlan] = useState<Study>('hs')
   const [query, setQuery] = useState('')
   const [chosen, setChosen] = useState('')
-  const window = results.windows.find(x => x.id === windowId)!
   const cohort = results.items.filter(item => item.kind === kind)
   const rows = cohort.filter(item => `${item.code} ${item.name}`.toLowerCase().includes(query.trim().toLowerCase()))
-  const visible = rows.filter(item => item.results[windowId][plan])
+  const coversWindow = (r: { from: string; to: string } | null) =>
+    r && (!fullOnly || windowId === 'all' || (r.from <= window.firstSession && r.to >= window.lastSession))
+  const visible = rows.filter(item => coversWindow(item.results[windowId][plan]))
   const selected = visible.find(item => item.code === chosen) ?? visible.find(item => item.code === (kind === 'etf' ? '510300' : '000300')) ?? visible[0]
   const grid = plan === 'grid'
   const summary = planKeys.map(key => {
     const samples = cohort.flatMap(item => {
       const r = item.results[windowId][key]
-      return r && r.cagr !== null && r.holdCagr !== null ? [{ ...r, cagr: r.cagr, holdCagr: r.holdCagr }] : []
+      return r && coversWindow(r) && r.cagr !== null && r.holdCagr !== null ? [{ ...r, cagr: r.cagr, holdCagr: r.holdCagr }] : []
     })
     return {
       key, n: samples.length,
       annual: median(samples.map(r => r.cagr)), hold: median(samples.map(r => r.holdCagr)),
       dd: median(samples.map(r => r.mdd)), holdDd: median(samples.map(r => r.holdMdd)),
       better: samples.filter(r => r.cagr > r.holdCagr).length,
+      both: samples.filter(r => r.cagr > r.holdCagr && r.mdd > r.holdMdd).length,
       years: median(samples.map(r => r.years)),
     }
   })
@@ -77,7 +89,7 @@ export default function TrainLongBacktests(): JSX.Element {
           </select>
         </label>
         <label>回测窗口
-          <select value={windowId} onChange={e => setWindowId(e.target.value as keyof Item['results'])}>
+          <select value={windowId} onChange={e => updateFilter('window', e.target.value === 'all' ? '' : e.target.value)}>
             {results.windows.map(w => <option key={w.id} value={w.id}>{w.label}</option>)}
           </select>
         </label>
@@ -94,7 +106,10 @@ export default function TrainLongBacktests(): JSX.Element {
 
       <section aria-labelledby="train-summary">
         <h2 id="train-summary">波段方案总览</h2>
-        <p className="train-long__note">{window.from} 至 {window.to}。年化统计仅含满足最短年化样本要求的标的，实际覆盖年数取中位数。跨窗口样本会随上市日期变化。</p>
+        {windowId !== 'all' && <label>
+          <input type="checkbox" checked={fullOnly} onChange={e => updateFilter('coverage', e.target.checked ? 'full' : '')} /> 只看覆盖整个窗口的标的
+        </label>}
+        <p className="train-long__note">{window.from} 至 {window.to}。年化统计仅含满足最短年化样本要求的标的，实际覆盖年数取中位数。勾选完整窗口后，只计首个交易日已可回测且持续至最后交易日的标的。</p>
         <div className="train-long__summary">
           {summary.map(s => <article className="train-long__panel" key={s.key}>
             <h3>{plans[s.key].name}</h3>
@@ -104,6 +119,7 @@ export default function TrainLongBacktests(): JSX.Element {
               <div><dt>最大回撤中位数</dt><dd>{percent(s.dd)} <small>持有 {percent(s.holdDd)}</small></dd></div>
             </dl>
             <p>{s.n ? `${s.better} / ${s.n} 年化高于持有 · 覆盖中位 ${s.years?.toFixed(1)} 年` : '该窗口缺少可年化样本'}</p>
+            {s.n > 0 && <p>{s.both} / {s.n} 同时做到年化更高、回撤更浅</p>}
             <button type="button" aria-pressed={plan === s.key} onClick={() => setPlan(s.key)} aria-label={`查看${plans[s.key].name}明细`}>查看标的明细</button>
           </article>)}
         </div>
@@ -130,7 +146,7 @@ export default function TrainLongBacktests(): JSX.Element {
               ))}</tbody>
             </table>
           </TableWrap>
-        ) : <p role="status">当前筛选条件下没有可用回测。可扩大日期窗口或清空标的筛选。</p>}
+        ) : <p role="status">当前筛选条件下没有可用回测。可调整窗口、覆盖要求或标的筛选。</p>}
       </section>
 
       {selected && !grid && visible.length > 0 && (
