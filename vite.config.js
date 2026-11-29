@@ -24,6 +24,8 @@ export default defineConfig({
     { name: 'businessweb-daily-analysis-api', configureServer(server) { server.middlewares.use(dailyAnalysisMiddleware) } },
     { name: 'private-knowledge-api', configureServer(server) { server.middlewares.use((req, res, next) => knowledgeProxyGuard(req, res, next, process.env.KNOWLEDGE_TOKEN)) } }],
   base: process.env.VITE_BASE_PATH || '/',
+  // 字体子集不内联成 base64：内联会把 100KB 级的字体塞进首屏 CSS；其余资源沿用默认阈值
+  build: { assetsInlineLimit: file => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },
   define: {
     __RESEARCH_QUOTE_FILES__: JSON.stringify(globSync(
       'research/data-refresh-*/{tencent-quotes,yahoo-quote-batch}.json',

@@ -34,8 +34,8 @@ describe('品牌文件', () => {
     expect(html).not.toContain('fonts.gstatic.com')
     const main = read('src/main.tsx')
     // 600.css / 700.css 是按 unicode-range 切片的版本，浏览器只会下载页面用到的字形片
-    expect(main).toMatch(/@fontsource\/noto-serif-sc\/600\.css/)
-    expect(main).toMatch(/@fontsource\/noto-serif-sc\/700\.css/)
+    expect(main).toMatch(/import\('@fontsource\/noto-serif-sc\/600\.css'\)/)
+    expect(main).not.toMatch(/^import '@fontsource/m)
     expect(main).not.toMatch(/chinese-simplified-\d+\.css/)
   })
 

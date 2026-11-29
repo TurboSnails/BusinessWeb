@@ -2,8 +2,6 @@ import React from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { reloadOnce } from './components/ErrorBoundary'
-import '@fontsource/noto-serif-sc/600.css'
-import '@fontsource/noto-serif-sc/700.css'
 import './index.css'
 import './styles/shell.css'
 import './styles/ui.css'
@@ -19,3 +17,7 @@ root.render(
     <App />
   </React.StrictMode>
 )
+
+// 标题衬线字体只用 600 一种字重（700 由浏览器加粗）；在首屏渲染后异步加载，不阻塞首屏，
+// 加载完成前由系统宋体顶上（@fontsource 已设 font-display: swap）
+void import('@fontsource/noto-serif-sc/600.css')
