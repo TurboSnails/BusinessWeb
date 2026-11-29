@@ -1,0 +1,64 @@
+{
+ "E1": {
+  "exchange": {
+   "raw_sse": 48688,
+   "raw_szse": 107888,
+   "dup_sse": 202,
+   "dup_szse": 40,
+   "bh_removed": 485,
+   "final_sse": 48001,
+   "final_szse": 107848,
+   "final": 155849,
+   "codes": 4133
+  },
+  "match_levels": {
+   "k1": 51346,
+   "k4": 153,
+   "unmatched": 4550,
+   "k3": 286,
+   "k2": 1091,
+   "void": 170
+  },
+  "open_buy_rows": 41642,
+  "open_buy_src": {
+   "cninfo": 37968,
+   "sse_form": 1103,
+   "conservative": 2571
+  },
+  "filings": 39293,
+  "routine_filings": 18,
+  "events_before_excl": 1850,
+  "excluded": {
+   "not_in_securities": 8,
+   "st": 22,
+   "new": 59
+  },
+  "events": 1761,
+  "codes": 1147,
+  "event_src": {
+   "cninfo": 1608,
+   "sse_form": 48,
+   "conservative": 105
+  }
+ },
+ "E2": {
+  "schemes": 2642,
+  "done": 2495,
+  "done_ge1pct": 1386,
+  "pure_incentive": 87,
+  "candidates": 1098,
+  "merged_365": 67,
+  "events_before_excl": 1031,
+  "excluded": {
+   "not_in_securities": 1,
+   "st": 9,
+   "new": 13
+  },
+  "events": 1008,
+  "codes": 832,
+  "src": {
+   "notice": 470,
+   "finish+3td": 538
+  }
+ }
+}

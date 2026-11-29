@@ -1,0 +1,217 @@
+{
+  "id": "L-054",
+  "date": "2026-11-29",
+  "cooldownUntil": "2027-02-27",
+  "forwardRecord": false,
+  "sanity": {
+    "top300VsH00300Corr": 0.9889,
+    "mVsH00985Corr": 0.989,
+    "mMinusH00985Ann": 0.002103
+  },
+  "power": {
+    "E1": {
+      "passAtHalfPct": 0.33,
+      "mde": 0.0092
+    },
+    "E2": {
+      "passAtHalfPct": 0.47,
+      "mde": 0.0074
+    }
+  },
+  "replication": {
+    "fields": 95,
+    "maxAbsDiff": 8.5e-15,
+    "readingsRuled": 6
+  },
+  "E1": {
+    "name": "高管集体买入",
+    "window": [
+      "2010-01",
+      "2023-09"
+    ],
+    "holdDays": 121,
+    "holdMonths": 6,
+    "events": {
+      "csvTotal": 1762,
+      "inWindow": 1658,
+      "outOfUniverse": 394,
+      "abandoned": 10,
+      "used": 1254,
+      "usedExplore": 895,
+      "usedValidate": 359
+    },
+    "ct": {
+      "all": {
+        "mean": 0.003914,
+        "t": 2.21,
+        "months": 165
+      },
+      "explore": {
+        "mean": 0.00458,
+        "t": 2.36,
+        "months": 165
+      },
+      "validate": {
+        "mean": 0.002453,
+        "t": 1.1,
+        "p": 0.1348,
+        "months": 160
+      },
+      "firstHalf": 0.004757,
+      "secondHalf": 0.00304,
+      "ex2015H2": 0.003292
+    },
+    "holmP": 0.2695,
+    "portfolio": {
+      "M": {
+        "ann": 0.031593,
+        "mdd": -0.514916,
+        "peak": "2015-06-12",
+        "trough": "2019-01-03"
+      },
+      "S20": {
+        "ann": 0.077924,
+        "mdd": -0.599903,
+        "peak": "2015-06-12",
+        "trough": "2018-10-18"
+      },
+      "S20val": {
+        "ann": 0.047643,
+        "mdd": -0.547549,
+        "peak": "2015-06-12",
+        "trough": "2018-10-18"
+      },
+      "S20ex2015H2": {
+        "ann": 0.063112,
+        "mdd": -0.668956,
+        "peak": "2015-06-12",
+        "trough": "2018-10-18"
+      },
+      "slip2xAnn": 0.060636,
+      "noCostAnn": 0.102248,
+      "poolEqualWeight": {
+        "ann": 0.041817,
+        "mdd": -0.662959,
+        "peak": "2015-06-12",
+        "trough": "2018-10-18"
+      },
+      "H00985": {
+        "ann": 0.02949,
+        "mdd": -0.557801,
+        "peak": "2015-06-12",
+        "trough": "2018-10-18"
+      }
+    },
+    "abandonRatio": 0.007911,
+    "gates": {
+      "G1": false,
+      "G2": true,
+      "G3": true,
+      "G4": false,
+      "G5": false,
+      "G6": true
+    },
+    "verdict": "不通过",
+    "extra": {
+      "meanEventsValidate": 16.1,
+      "medianEventsValidate": 10,
+      "ctStdValidate": 0.032824,
+      "turnoverPerYear": 3.85,
+      "costPerYear": 0.022312,
+      "outOfUniverseShare": 0.237636
+    }
+  },
+  "E2": {
+    "name": "回购完成",
+    "window": [
+      "2019-01",
+      "2023-09"
+    ],
+    "holdDays": 242,
+    "holdMonths": 12,
+    "events": {
+      "csvTotal": 1008,
+      "inWindow": 770,
+      "outOfUniverse": 164,
+      "abandoned": 0,
+      "used": 606,
+      "usedExplore": 414,
+      "usedValidate": 192
+    },
+    "ct": {
+      "all": {
+        "mean": 0.000025,
+        "t": 0.02,
+        "months": 57
+      },
+      "explore": {
+        "mean": 0.00086,
+        "t": 0.63,
+        "months": 57
+      },
+      "validate": {
+        "mean": -0.001941,
+        "t": -0.96,
+        "p": 0.8307,
+        "months": 57
+      },
+      "firstHalf": 0.000652,
+      "secondHalf": -0.000431,
+      "ex2015H2": null
+    },
+    "holmP": 0.8307,
+    "portfolio": {
+      "M": {
+        "ann": 0.086071,
+        "mdd": -0.251405,
+        "peak": "2021-12-13",
+        "trough": "2022-04-26"
+      },
+      "S20": {
+        "ann": 0.106852,
+        "mdd": -0.27946,
+        "peak": "2022-01-12",
+        "trough": "2022-04-26"
+      },
+      "S20val": {
+        "ann": 0.072579,
+        "mdd": -0.305114,
+        "peak": "2022-01-17",
+        "trough": "2022-04-26"
+      },
+      "S20ex2015H2": null,
+      "slip2xAnn": 0.091723,
+      "noCostAnn": 0.127381,
+      "poolEqualWeight": {
+        "ann": 0.111436,
+        "mdd": -0.290609,
+        "peak": "2022-01-04",
+        "trough": "2022-04-26"
+      },
+      "H00985": {
+        "ann": 0.08337,
+        "mdd": -0.279749,
+        "peak": "2021-12-13",
+        "trough": "2022-04-26"
+      }
+    },
+    "abandonRatio": 0,
+    "gates": {
+      "G1": false,
+      "G2": false,
+      "G3": false,
+      "G4": false,
+      "G5": false,
+      "G6": true
+    },
+    "verdict": "不通过",
+    "extra": {
+      "meanEventsValidate": 42.2,
+      "medianEventsValidate": 38,
+      "ctStdValidate": 0.020739,
+      "turnoverPerYear": 3.03,
+      "costPerYear": 0.018376,
+      "outOfUniverseShare": 0.212987
+    }
+  }
+}

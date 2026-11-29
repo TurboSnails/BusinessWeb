@@ -1,0 +1,28 @@
+{
+ "E1": {
+  "no_peers": 0,
+  "exit_kinds": {
+   "open": 1253,
+   "delist": 1,
+   "eod": 0
+  },
+  "delist_minus100": 0,
+  "bhar_mean": 0.02389522187166717,
+  "avg_peers": 81.97049441786284,
+  "deferred_entries": 7,
+  "deferred_exits": 77
+ },
+ "E2": {
+  "no_peers": 0,
+  "exit_kinds": {
+   "open": 606,
+   "delist": 0,
+   "eod": 0
+  },
+  "delist_minus100": 0,
+  "bhar_mean": -0.006070900996482147,
+  "avg_peers": 107.29537953795379,
+  "deferred_entries": 1,
+  "deferred_exits": 1
+ }
+}
