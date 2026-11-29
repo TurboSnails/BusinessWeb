@@ -101,11 +101,15 @@ export default function TradingPhilosophy(): JSX.Element {
     }
 
     // 延迟一下再添加滚动监听，确保初始状态正确
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       window.addEventListener('scroll', handleScroll)
     }, 100)
 
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      // 卸载时取消还没触发的定时器：否则它会在页面（或测试环境）销毁后再去访问 window
+      clearTimeout(timer)
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [])
 
   const scrollToSection = (id: string) => {
