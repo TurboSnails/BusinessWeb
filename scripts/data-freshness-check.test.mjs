@@ -8,7 +8,7 @@ import {
 } from './lib/trading-calendar.mjs'
 import {
   ALLOWLIST, applyAllowlist, checkWorkflows, dispatchDelays, expectedReportPeriod, firesBetween, judgeCollection, judgeDate,
-  judgeWorkflow, listScheduledWorkflows, parseCron, renderMarkdown, runFreshnessCheck, scheduleDelays,
+  judgeWorkflow, listScheduledWorkflows, parseCron, renderMarkdown, runFreshnessCheck, scheduleDelays, US_SCAN_FILES,
 } from './data-freshness-check.mjs'
 
 globalThis.fetch = async () => { throw new Error('Network forbidden in offline tests') }
@@ -75,7 +75,16 @@ function healthyFiles(day = '2026-11-13') {
     'public/data/portfolio-prices/index.json': { schemaVersion: 1, generatedAt: '2026-11-14T12:22:01Z', items: [{ symbol: 'AVGO', asOf: '2026-11-13' }] },
     'public/data/jixing-table.json': { version: 1, asOf: '2026-11-13', rows: [] },
     'public/data/etf-flow.json': { updated: '2026-11-14T07:00:00Z', series: [{ date: '2026-11-12', flow_all: 1 }, { date: '2026-11-13', flow_all: 2 }] },
+    'public/data/us-market-news.json': { schemaVersion: 1, fetchedAt: '2026-11-14T21:17:00Z', items: [{ id: 'a', time: '2026-11-14T20:00:00Z' }, { id: 'b', time: '2026-11-13T20:00:00Z' }] },
+    'public/data/memory-prices.json': { schemaVersion: 1, fetchedAt: '2026-11-13T11:30:00Z', groups: [{ id: 'dram', date: '2026-11-13' }, { id: 'module', date: '2026-11-09' }, { id: 'wafer', date: '2026-11-02' }], items: [] },
+    'public/data/us-volume-surge.json': { schemaVersion: 1, asOf: day, lists: { volume: [], move1d: [], move5d: [] } },
+    'public/data/us-options-activity.json': { schemaVersion: 1, asOf: day, byUnusual: [], byPremium: [], contracts: [] },
+    'public/data/us-insider-trades.json': { schemaVersion: 1, asOf: day, sections: { clusters: { ok: true, rows: [] }, buys: { ok: true, rows: [] }, sells: { ok: true, rows: [] } } },
+    'public/data/us-analyst-ratings.json': { schemaVersion: 1, asOf: day, rows: [] },
+    'public/data/us-trending.json': { schemaVersion: 1, asOf: day, sources: { yahoo: { ok: true, rows: [] }, stocktwits: { ok: false, blocked: true, rows: [] } } },
     'public/data/dcf-prefill.json': { riskFree: { cn: { date: '2026-11-11', label: '中国10年期国债' } }, issues: [], items: [{ m: 'cn', c: '000001', pxDate: day }] },
+    'public/data/finra-short-volume.json': { schemaVersion: 1, asOf: day, dates: [day], rows: [] },
+    'public/data/finra-ats-weekly.json': { schemaVersion: 1, latestWeek: '2026-10-26', weeks: ['2026-10-26'], rows: [] },
     ...healthyShadows(day),
     '.github/workflows/demo.yml': "name: Demo job\non:\n  schedule:\n    - cron: '40 10 * * 1-5'\n",
     '.github/workflows/data-freshness.yml': "name: Monitor\non:\n  schedule:\n    - cron: '20 23 * * *'\n",
@@ -293,6 +302,7 @@ test('healthy fixture: no alarm; known source stops are acknowledged, not alarme
     assert.equal(result.items.find(i => i.id === 'portfolioPrices.index').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'jixing.table').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'etfFlow.series').status, 'ok')
+    for (const id of ['usNews.latest', 'memoryPrices.dram', 'memoryPrices.weekly']) assert.equal(result.items.find(i => i.id === id).status, 'ok', id)
     assert.equal(result.workflows[0].delay.last, 443)
     const md = renderMarkdown(result)
     assert.match(md, /结论：正常/)
@@ -515,5 +525,109 @@ test('A 股实验页：今天几星估值表与 ETF 资金流停更超过 3 个�
     const result = await runFreshnessCheck({ root, now: NOW, gh })
     assert.equal(result.items.find(i => i.id === 'jixing.table').status, 'stale')
     assert.equal(result.items.find(i => i.id === 'etfFlow.series').status, 'stale')
+  })
+})
+
+test('美股数据页：成交量激增与期权成交异常按美股交易日判断，超过 3 个交易日即告警', async () => {
+  await withRepo(healthyFiles(), async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, gh: () => '[]' })
+    for (const id of US_SCAN_FILES.map(([key]) => key)) {
+      const it = result.items.find(i => i.id === id)
+      assert.equal(it.status, 'ok', id)
+      assert.equal(it.expected, '2026-11-13')
+    }
+  })
+  const files = healthyFiles()
+  // 美股 11-26 感恩节休市：11-06 → 11-13 之间 5 个交易日，超过 3
+  files['public/data/us-volume-surge.json'] = { schemaVersion: 1, asOf: '2026-11-06', lists: {} }
+  // 落后 3 个交易日（11-11、11-12、11-13）仍在阈值内
+  files['public/data/us-options-activity.json'] = { schemaVersion: 1, asOf: '2026-11-10' }
+  await withRepo(files, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, gh: () => '[]' })
+    const surge = result.items.find(i => i.id === 'usScan.volumeSurge')
+    assert.equal(surge.status, 'stale')
+    assert.equal(surge.lag, 5)
+    const options = result.items.find(i => i.id === 'usScan.optionsActivity')
+    assert.equal(options.status, 'ok')
+    assert.equal(options.lag, 3)
+  })
+  const missing = healthyFiles()
+  delete missing['public/data/us-options-activity.json']
+  missing['public/data/us-volume-surge.json'] = { schemaVersion: 1 }
+  await withRepo(missing, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, gh: () => '[]' })
+    assert.equal(result.items.find(i => i.id === 'usScan.volumeSurge').status, 'error')
+    assert.equal(result.items.find(i => i.id === 'usScan.load').status, 'error')
+  })
+})
+
+test('美股数据中心快照：停更超过 3 个美股交易日告警；某一部分未取到只提示；被拦截的来源不算失败', async () => {
+  const files = healthyFiles()
+  files['public/data/us-insider-trades.json'] = { asOf: '2026-11-06', sections: { buys: { ok: true, rows: [] } } }
+  files['public/data/us-trending.json'] = { asOf: '2026-11-13', sources: { yahoo: { ok: true, rows: [] }, apewisdom: { ok: false, rows: [] }, stocktwits: { ok: false, blocked: true, rows: [] } } }
+  delete files['public/data/us-analyst-ratings.json']
+  await withRepo(files, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, skipGh: true })
+    const by = id => result.items.find(i => i.id === id)
+    assert.equal(by('usdc.insider').status, 'stale')
+    assert.equal(by('usdc.insider').expected, '2026-11-13')
+    assert.equal(by('usdc.trending').status, 'warn')
+    assert.match(by('usdc.trending').detail, /本次未取到：apewisdom/)
+    assert.doesNotMatch(by('usdc.trending').detail, /stocktwits/)
+    const missing = result.items.find(i => i.file === 'public/data/us-analyst-ratings.json')
+    assert.equal(missing.status, 'error')
+    assert.ok(result.alarmIds.includes('usdc.insider'))
+  })
+})
+
+test('美股数据中心：新闻 2 天无新条目、DRAM 报价 7 天未更新、周表 21 天未更新即告警', async () => {
+  const files = healthyFiles()
+  files['public/data/us-market-news.json'] = { schemaVersion: 1, fetchedAt: '2026-11-14T21:17:00Z', items: [{ id: 'a', time: '2026-11-11T20:00:00Z' }] }
+  files['public/data/memory-prices.json'] = { schemaVersion: 1, groups: [{ id: 'dram', date: '2026-11-06' }, { id: 'module', date: '2026-10-23' }], items: [] }
+  await withRepo(files, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, gh: () => '[]' })
+    const status = id => result.items.find(i => i.id === id)
+    assert.equal(status('usNews.latest').status, 'stale')
+    assert.equal(status('memoryPrices.dram').status, 'stale')
+    assert.equal(status('memoryPrices.dram').lag, 8)
+    assert.equal(status('memoryPrices.weekly').status, 'stale')
+  })
+  const broken = healthyFiles()
+  broken['public/data/us-market-news.json'] = { items: [] }
+  delete broken['public/data/memory-prices.json']
+  await withRepo(broken, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, gh: () => '[]' })
+    assert.equal(result.items.find(i => i.id === 'usNews.latest').status, 'error')
+    assert.equal(result.items.find(i => i.id === 'memoryPrices.load').status, 'error')
+  })
+})
+
+test('FINRA 做空比例按美股交易日（3 天）判断，暗池周度按最新一周周一距今 38 天判断', async () => {
+  await withRepo(healthyFiles(), async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, gh: () => '[]' })
+    const status = id => result.items.find(i => i.id === id)
+    assert.equal(status('finra.shortVolume').status, 'ok')
+    assert.equal(status('finra.atsWeekly').status, 'ok')
+    assert.equal(status('finra.atsWeekly').lag, 19)
+  })
+  const files = healthyFiles()
+  files['public/data/finra-short-volume.json'] = { schemaVersion: 1, asOf: '2026-11-06', rows: [] }
+  files['public/data/finra-ats-weekly.json'] = { schemaVersion: 1, latestWeek: '2026-10-05', rows: [] }
+  await withRepo(files, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, gh: () => '[]' })
+    const status = id => result.items.find(i => i.id === id)
+    assert.equal(status('finra.shortVolume').status, 'stale')
+    assert.equal(status('finra.shortVolume').lag, 5)
+    assert.equal(status('finra.atsWeekly').status, 'stale')
+    assert.equal(status('finra.atsWeekly').lag, 40)
+    assert.ok(result.alarmIds.includes('finra.atsWeekly'))
+  })
+  const broken = healthyFiles()
+  delete broken['public/data/finra-ats-weekly.json']
+  broken['public/data/finra-short-volume.json'] = { rows: [] }
+  await withRepo(broken, async root => {
+    const result = await runFreshnessCheck({ root, now: NOW, gh: () => '[]' })
+    assert.equal(result.items.find(i => i.id === 'finra.shortVolume').status, 'error')
+    assert.equal(result.items.find(i => i.id === 'finra.load').status, 'error')
   })
 })

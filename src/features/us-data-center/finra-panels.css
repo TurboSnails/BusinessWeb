@@ -1,0 +1,38 @@
+/* FINRA 做空比例 / 暗池两个页签（ShortVolumePanel、DarkPoolPanel）的补充样式；表格与窄屏卡片沿用 us-data-center.css 的 .usdc-table */
+.usdc-finra-explain { line-height: 1.7; }
+.usdc-finra-explain strong { display: block; margin-bottom: 4px; }
+.usdc-finra-lookup { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 10px; margin: 16px 0 18px; }
+.usdc-finra-lookup > label { display: inline-flex; align-items: center; gap: 5px; color: var(--text-secondary); font-size: .85rem; }
+.usdc-finra-lookup > input { width: 100%; max-width: 360px; min-height: 42px; padding: 6px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-primary); color: var(--text-primary); font: inherit; font-size: 16px; }
+.usdc-finra-hits, .usdc-finra-miss, .usdc-finra-card { grid-column: 1 / -1; }
+.usdc-finra-hits { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.usdc-finra-hits button { display: inline-flex; align-items: baseline; gap: 6px; min-height: 40px; padding: 6px 12px; border: 1px solid var(--border-subtle); border-radius: 20px; background: var(--bg-primary); color: var(--text-primary); font: inherit; font-size: .84rem; cursor: pointer; }
+.usdc-finra-hits button strong { color: var(--accent-ink); }
+.usdc-finra-hits button span { color: var(--text-secondary); font-size: .78rem; }
+.usdc-finra-miss { margin: 0; color: var(--text-secondary); font-size: .82rem; }
+.usdc-finra-card { padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md, 10px); background: var(--bg-primary); }
+.usdc-finra-card h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: 1.05rem; }
+.usdc-finra-card h3 span { color: var(--text-secondary); font-family: var(--font-sans); font-size: .82rem; font-weight: 500; }
+.usdc-finra-card__week { margin: -4px 0 10px; color: var(--text-secondary); font-size: .78rem; }
+.usdc-finra-stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0 0 10px; }
+.usdc-finra-stats .ui-stat__value { font-variant-numeric: tabular-nums; }
+.usdc-finra-stats .ui-stat__sub { font-size: .72rem; }
+.usdc-finra-bars { max-width: 420px; margin: 4px 0 0; }
+.usdc-finra-bars svg { display: block; width: 100%; height: 56px; }
+.usdc-finra-bars rect { fill: color-mix(in srgb, var(--accent) 38%, var(--bg-card)); }
+.usdc-finra-bars rect.is-latest { fill: var(--accent); }
+.usdc-finra-bars figcaption { display: flex; justify-content: space-between; color: var(--text-secondary); font-size: .7rem; font-variant-numeric: tabular-nums; }
+.usdc-finra-table-wrap { margin-top: 12px; }
+.usdc-finra-table tbody th.usdc-finra-symbol small { font-size: .72rem; }
+.usdc-finra-table .usdc-finra-key { font-weight: 700; color: var(--text-primary); }
+.usdc-finra-footer { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: .78rem; text-align: right; }
+@media (max-width: 700px) {
+  .usdc-finra-lookup > input { max-width: none; }
+  .usdc-finra-card { padding: 12px; }
+  .usdc-finra-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .usdc-finra-stats .ui-stat { padding: 10px 12px; }
+  .usdc-finra-stats .ui-stat__value { font-size: 1.3rem; }
+  .usdc-finra-table tbody th.usdc-finra-symbol { flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+  .usdc-finra-table tbody th.usdc-finra-symbol small { margin: 0; }
+  .usdc-finra-footer { text-align: left; }
+}

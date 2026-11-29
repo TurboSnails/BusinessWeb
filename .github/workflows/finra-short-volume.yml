@@ -1,0 +1,50 @@
+name: Update FINRA short sale volume
+
+# FINRA 每个交易日美东约 18:00 前发布 Reg SHO 日文件；23:30 UTC（冬令 18:30 / 夏令 19:30 美东）取当天，
+# 次日 03:30 UTC 补跑一次（当晚发布偏晚或首跑失败时）。日期未前进或内容未变时脚本不写盘、不提交。
+on:
+  schedule:
+    - cron: '30 23 * * 1-5'
+    - cron: '30 3 * * 2-6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: finra-short-volume
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Test short volume builder
+        run: node --test scripts/finra-short-volume.test.mjs
+      - name: Refresh FINRA short sale volume
+        run: node scripts/finra-short-volume.mjs
+      - name: Publish short volume changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add public/data/finra-short-volume.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(finra-short-volume): 更新 FINRA 做空比例 $(node -p "require('./public/data/finra-short-volume.json').asOf")"
+          bash scripts/git-push-retry.sh
+      # Retry Pages dispatch on successful runs even if the snapshot is unchanged.
+      - name: Deploy GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

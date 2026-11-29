@@ -17,7 +17,7 @@ const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url))
 
 /**
  * 各数据组阈值（滞后超过 max 即过期）。trading = 该市场交易日数（截至应已落地的最近交易日），days = 自然日。
- * - dailyQuote：公司行情、估值覆盖层、林奇 PE、指数、ETF 技术面、DCF 现价——每个工作日自动刷新，
+ * - dailyQuote：公司行情、估值覆盖层、林奇 PE、指数、ETF 技术面、DCF 现价、美股收盘扫描——每个工作日自动刷新，
  *   允许 GitHub 排程迟到 7–9 小时或偶发一次失败，超过 3 个交易日才告警。
  * - dailyAnalysis：每日分析只在当天收盘后落盘，少一个交易日就告警（2026-11-12 漏档即属此类），近 10 个交易日缺档也告警。
  * - cycleDaily：周期页日频事实（融资、成交额、国债、ERP 等），部分官方源 T+1～T+2 才发布，放宽到 5 个交易日。
@@ -44,6 +44,11 @@ export const THRESHOLDS = {
   fpe: { unit: 'days', max: 62 },
   earningsSource: { unit: 'days', max: 3 },
   portfolioPrices: { unit: 'days', max: 5 },
+  usNews: { unit: 'days', max: 2 },
+  memoryDaily: { unit: 'days', max: 7 },
+  memoryWeekly: { unit: 'days', max: 21 },
+  // FINRA ATS 周度：一档股票晚约 2 周发布，最新一周的周一正常距今 14–28 天；再留 10 天给假日顺延与一次失败
+  finraAtsWeekly: { unit: 'days', max: 38 },
   disclosureSlackDays: 14,
   staleShare: 0.1,
 }
@@ -496,6 +501,36 @@ function checkCnLabPages(root, now) {
   ]
 }
 
+/** 美股数据页收盘后扫描（成交量激增 / 期权成交异常）：asOf 是扫描所用的美股交易日，按美股交易日计滞后 */
+export const US_SCAN_FILES = [
+  ['usScan.volumeSurge', 'public/data/us-volume-surge.json', '美股成交量激增 / 急速涨跌 asOf'],
+  ['usScan.optionsActivity', 'public/data/us-options-activity.json', '美股期权成交异常 asOf'],
+]
+function checkUsScans(root, now) {
+  return US_SCAN_FILES.flatMap(([id, file, label]) => guarded('usScan', file, () => [item({ id, group: '美股数据页', label, file, market: 'us' },
+    judgeDate({ observed: readJson(root, file).asOf ?? null, market: 'us', ...THRESHOLDS.dailyQuote, now }))]))
+}
+
+/**
+ * 美股数据中心每日快照（us-data-center-daily.yml）：内部交易看最新申报日，评级变动看最新评级日，热门股看报价所属纽约交易日。
+ * 都按美股交易日 3 天阈值；文件里某一部分 / 来源这次没取到（ok:false，沿用旧数据）时降为提示。
+ */
+export const US_DATA_CENTER_FILES = [
+  { id: 'usdc.insider', file: 'public/data/us-insider-trades.json', label: '美股内部交易 最新申报日', parts: body => body.sections },
+  { id: 'usdc.ratings', file: 'public/data/us-analyst-ratings.json', label: '美股分析师评级变动 最新评级日', parts: () => null },
+  { id: 'usdc.trending', file: 'public/data/us-trending.json', label: '美股热门股 报价交易日', parts: body => body.sources },
+]
+function checkUsDataCenter(root, now) {
+  return US_DATA_CENTER_FILES.flatMap(({ id, file, label, parts }) => guarded('usdc', file, () => {
+    const body = readJson(root, file)
+    const judged = judgeDate({ observed: body.asOf ?? null, market: 'us', ...THRESHOLDS.dailyQuote, now })
+    const failed = Object.entries(parts(body) ?? {}).filter(([, part]) => part?.ok === false && !part.blocked).map(([key]) => key)
+    const status = judged.status === 'ok' && failed.length ? 'warn' : judged.status
+    return [item({ id, group: '美股数据中心', label, file, market: 'us' }, { ...judged, status },
+      { detail: failed.length ? `本次未取到：${failed.join('、')}（沿用上次数据）` : undefined })]
+  }))
+}
+
 function checkPortfolioPrices(root, now) {
   const file = 'public/data/portfolio-prices/index.json'
   return guarded('portfolioPrices', file, () => {
@@ -503,6 +538,49 @@ function checkPortfolioPrices(root, now) {
     return [item({ id: 'portfolioPrices.index', group: '组合回测', label: '组合价格最新行情', file },
       judgeDate({ observed: body.items?.map(x => x.asOf).filter(Boolean).sort().at(-1) ?? null, ...THRESHOLDS.portfolioPrices, now }))]
   })
+}
+
+/**
+ * 美股数据中心的静态文件：
+ * - 美股新闻（us-market-news.json）：最新一条新闻的发布日期，工作流每天跑约 4 次，2 个自然日没有新新闻即过期；
+ * - 存储芯片现货价（memory-prices.json）：DRAM 颗粒表的源站报价日（台湾交易日更新，春节等长假可能超 7 天，届时加白名单）；
+ *   内存条 / NAND 晶圆等周表取各表最新报价日，源站约每 1–2 周更新，21 天未更新算过期。
+ */
+function checkUsFeeds(root, now) {
+  const news = 'public/data/us-market-news.json'
+  const memory = 'public/data/memory-prices.json'
+  const group = '美股数据中心'
+  return [
+    ...guarded('usNews', news, () => {
+      const newest = (readJson(root, news).items ?? []).map(x => firstDate(x?.time)).filter(Boolean).sort().at(-1) ?? null
+      return [item({ id: 'usNews.latest', group, label: '美股新闻 · 最新一条发布日期', file: news, market: 'us' }, judgeDate({ observed: newest, ...THRESHOLDS.usNews, now }))]
+    }),
+    ...guarded('memoryPrices', memory, () => {
+      const groups = readJson(root, memory).groups ?? []
+      const dram = groups.find(g => g?.id === 'dram')?.date ?? null
+      const weekly = maxDate(groups.filter(g => g?.id !== 'dram').map(g => firstDate(g?.date)))
+      return [
+        item({ id: 'memoryPrices.dram', group, label: '存储芯片 · DRAM 颗粒现货报价日', file: memory }, judgeDate({ observed: dram, ...THRESHOLDS.memoryDaily, now })),
+        item({ id: 'memoryPrices.weekly', group, label: '存储芯片 · 内存条 / NAND 周表最新报价日', file: memory }, judgeDate({ observed: weekly, ...THRESHOLDS.memoryWeekly, now })),
+      ]
+    }),
+  ]
+}
+
+/**
+ * 美股数据中心 FINRA 两页：
+ * - 做空比例（finra-short-volume.json）：asOf 是 Reg SHO 日文件的交易日，按美股交易日 dailyQuote 阈值；
+ * - 暗池周度（finra-ats-weekly.json）：latestWeek 是最新一周的周一，按自然日 finraAtsWeekly 阈值（源本身晚 2–4 周）。
+ */
+export const FINRA_FILES = { shortVolume: 'public/data/finra-short-volume.json', ats: 'public/data/finra-ats-weekly.json' }
+function checkFinra(root, now) {
+  const group = '美股数据中心'
+  return [
+    ...guarded('finra', FINRA_FILES.shortVolume, () => [item({ id: 'finra.shortVolume', group, label: 'FINRA 做空比例 交易日', file: FINRA_FILES.shortVolume, market: 'us' },
+      judgeDate({ observed: readJson(root, FINRA_FILES.shortVolume).asOf ?? null, market: 'us', ...THRESHOLDS.dailyQuote, now }))]),
+    ...guarded('finra', FINRA_FILES.ats, () => [item({ id: 'finra.atsWeekly', group, label: 'FINRA 暗池周度 最新一周（周一）', file: FINRA_FILES.ats, market: 'us' },
+      judgeDate({ observed: readJson(root, FINRA_FILES.ats).latestWeek ?? null, ...THRESHOLDS.finraAtsWeekly, now }))]),
+  ]
 }
 
 /**
@@ -570,6 +648,10 @@ export async function runDataChecks(root, now) {
     ...checkEarningsCalendar(root, now),
     ...checkPortfolioPrices(root, now),
     ...checkCnLabPages(root, now),
+    ...checkUsDataCenter(root, now),
+    ...checkUsFeeds(root, now),
+    ...checkUsScans(root, now),
+    ...checkFinra(root, now),
     ...await checkShadowRecords(root, now),
   ]
 }

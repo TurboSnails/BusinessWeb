@@ -6,12 +6,14 @@ import {
   CandlestickChart,
   ChartNoAxesColumnIncreasing,
   Cpu,
+  EyeOff,
   Flame,
   Layers3,
   BellRing,
   Newspaper,
   ListChecks,
   Rocket,
+  TrendingDown,
   TrendingUp,
   UserCheck,
   Zap,
@@ -30,6 +32,8 @@ const TrendingPanel = lazy(() => import('./TrendingPanel'))
 const UsNewsPanel = lazy(() => import('./UsNewsPanel'))
 const FlashNewsPanel = lazy(() => import('./FlashNewsPanel'))
 const MemoryPricePanel = lazy(() => import('./MemoryPricePanel'))
+const ShortVolumePanel = lazy(() => import('./ShortVolumePanel'))
+const DarkPoolPanel = lazy(() => import('./DarkPoolPanel'))
 
 const StockLookup = lazy(() => import('../stock-lookup/StockLookup'))
 
@@ -82,6 +86,8 @@ export const USDC_GROUPS: UsdcGroup[] = [
     label: '资金与期权',
     items: [
       { id: 'options-flow', label: '期权成交异常', hint: '收盘后看标普 100 与纳指 100 成分股：哪些合约当天成交量远超持仓量；只看成交量，不能判断方向。', icon: icon(Flame), render: () => <OptionsActivityPanel /> },
+      { id: 'short', label: '做空比例', hint: 'FINRA 每日卖空成交占比（场外报告部分），含做市商对冲，不等于空头持仓。', icon: icon(TrendingDown), render: () => <ShortVolumePanel /> },
+      { id: 'darkpool', label: '暗池（周度）', hint: 'FINRA 暗池（ATS）周度成交与占比，延迟约 2–4 周，不是实时大单。', icon: icon(EyeOff), render: () => <DarkPoolPanel /> },
       { id: 'putcall', label: '看跌 / 看涨比', hint: 'Cboe 全市场期权成交的看跌 / 看涨比与历史位置。', icon: icon(ChartNoAxesColumnIncreasing), render: () => <PutCallPanel /> },
     ],
   },
