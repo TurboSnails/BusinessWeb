@@ -130,6 +130,95 @@ function LaneTable({ lane, rows, inPool, toggle }: { lane: Lane; rows: RadarRow[
   )
 }
 
+/** 手机（≤640px）用卡片代替宽表：首屏就能看到合理价与买入参考价，页面内不再嵌套纵向滚动 */
+const NARROW_QUERY = '(max-width: 640px)'
+function useNarrow(): boolean {
+  const query = (): boolean => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(NARROW_QUERY).matches
+  const [narrow, setNarrow] = useState(query)
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return
+    const mql = window.matchMedia(NARROW_QUERY)
+    const onChange = (): void => setNarrow(mql.matches)
+    onChange()
+    mql.addEventListener?.('change', onChange)
+    return () => mql.removeEventListener?.('change', onChange)
+  }, [])
+  return narrow
+}
+
+function Metric({ k, title, children }: { k: string; title?: string; children: React.ReactNode }): JSX.Element {
+  return <div className="radar-card__metric" title={title}><dt>{k}</dt><dd>{children}</dd></div>
+}
+
+function CardMetrics({ r }: { r: RadarRow }): JSX.Element {
+  if (r.lane === 'value' && r.dcf && r.dcf.fair != null && r.dcf.buyBelow != null) {
+    const d = r.dcf
+    return (
+      <dl className="radar-card__metrics">
+        <Metric k="现价">{money(d.current, d.currency)}</Metric>
+        <Metric k="合理价"><Link to={`/dcf?${new URLSearchParams({ code: r.item.c, market: r.item.m, currency: r.item.ccy })}`}>{money(d.fair!, d.currency)}</Link></Metric>
+        <Metric k="买入参考价">{money(d.buyBelow!, d.currency)}</Metric>
+        <Metric k="距买入参考价" title="买入参考价 ÷ 现价 − 1；正数表示现价已低于买入参考价"><span className="radar-mos">{pct(d.buyBelow! / d.current - 1)}</span></Metric>
+        <Metric k="距合理价" title="合理价 ÷ 现价 − 1">{pct(r.headroom)}</Metric>
+        <Metric k="可信度"><span className={`radar-cred is-${d.credibility}`}>{d.credibility === 'high' ? '高' : '中'}</span></Metric>
+      </dl>
+    )
+  }
+  const l = r.lynch
+  const eg = Math.min(l.g ?? 0, l.c ?? 0)
+  const ceiling = l.pe ? l.pe * (1 + r.headroom) : null
+  return (
+    <dl className="radar-card__metrics">
+      <Metric k="现价">{money(r.item.px, r.item.ccy)}</Metric>
+      <Metric k="PE">{l.pe?.toFixed(1)}×</Metric>
+      <Metric k="PE 上限">{ceiling?.toFixed(1)}×</Metric>
+      <Metric k="有效增速" title={`近一年 ${l.g}%，两年年化 ${l.c}%`}>{eg}%</Metric>
+      <Metric k="营收增速">{l.rg}%</Metric>
+      <Metric k="余量" title="PE 上限 ÷ 现价 PE − 1"><span className="radar-mos">{pct(r.headroom)}</span></Metric>
+    </dl>
+  )
+}
+
+function CheckLine({ c }: { c: Check }): JSX.Element {
+  const mark = c.pass === true ? '✓' : c.pass === false ? '✗' : '?'
+  const pts = c.points ? `（${c.points > 0 ? '+' : ''}${c.points}）` : ''
+  return <li><span className="radar-card__mark" aria-hidden="true">{mark}</span> <strong>{c.label}{pts}</strong>{c.pass === null ? '（数据不足）' : c.pass === false ? '（未通过）' : ''}：{c.detail}</li>
+}
+
+function LaneCards({ lane, rows, inPool, toggle }: { lane: Lane; rows: RadarRow[]; inPool: (r: RadarRow) => boolean; toggle: (r: RadarRow) => void }): JSX.Element {
+  return (
+    <ol className="radar-cards" aria-label={`${LANE[lane].title}公司列表`}>
+      {rows.map((r, i) => {
+        // 关键标记：计分项与加减分里实际起作用的（通过且有分值）；必要条件在榜上一定都通过，收进「全部检查」
+        const flags = [...r.checks, ...r.overlay].filter(c => c.pass === true && c.points !== 0)
+        const all = [...r.gates, ...r.checks, ...r.overlay]
+        return (
+          <li key={r.key} className="radar-card">
+            <div className="radar-card__head">
+              <h4 className="radar-card__title">
+                <span className="radar-card__rank" aria-label={`第 ${i + 1} 名`}>{i + 1}</span>
+                <Link className="radar-company-name" to={companyHref(r.venue, r.item.c)}>{r.item.n}</Link>
+              </h4>
+              <CandidateButton on={inPool(r)} onClick={() => toggle(r)} />
+            </div>
+            <p className="radar-card__meta">
+              {r.item.c} · {MARKET_NAME[r.item.m]} · {r.lynch.t} · {LANE[lane].title}{r.item.ind ? ` · ${r.item.ind}` : ''}
+              <span className="radar-card__score">得分 <b>{r.score}</b></span>
+            </p>
+            <CardMetrics r={r} />
+            {flags.length > 0 && <div className="radar-signals radar-card__flags">{flags.map(c => <CheckChip key={c.id} c={c} />)}</div>}
+            <details className="radar-card__checks">
+              <summary>全部检查与依据（{all.length} 项）</summary>
+              <ul>{all.map(c => <CheckLine key={c.id} c={c} />)}</ul>
+              <p className="radar-muted"><Dates r={r} /></p>
+            </details>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
 function GrowthCells({ r }: { r: RadarRow }): JSX.Element {
   const l: RadarLynch = r.lynch
   const eg = Math.min(l.g ?? 0, l.c ?? 0)
@@ -142,6 +231,15 @@ function GrowthCells({ r }: { r: RadarRow }): JSX.Element {
       <td>{ceiling?.toFixed(1)}×</td>
       <td className="radar-mos">{pct(r.headroom)}</td>
     </>
+  )
+}
+
+function LaneIntro({ lane }: { lane: Lane }): JSX.Element {
+  return (
+    <p className="radar-muted">
+      {LANE[lane].intro} 依据见<Link to={book(LANE[lane].chapter)}>{LANE[lane].chapterLabel}</Link>。
+      得分 = 计分项 + 护城河迹象（宽 +{RADAR_RULES.moatBonus.wide} / 窄 +{RADAR_RULES.moatBonus.narrow}）+ 财务稳健（通过 +{RADAR_RULES.healthBonus} / 未通过 {RADAR_RULES.healthPenalty}）；同分先看数据可信度，再看价格余量。
+    </p>
   )
 }
 
@@ -174,6 +272,7 @@ export default function Radar(): JSX.Element {
   const [market, setMarket] = useState<MarketFilter>('all')
   const [lane, setLane] = useState<Lane>('value')
   const cand = useCandidates(true)
+  const narrow = useNarrow()
 
   useEffect(() => {
     let active = true
@@ -242,11 +341,13 @@ export default function Radar(): JSX.Element {
 
           <section className="radar-tier" aria-labelledby="radar-lane-title">
             <h3 id="radar-lane-title">{LANE[lane].title} <span className="radar-count">{rows.length} 家</span></h3>
-            <p className="radar-muted">
-              {LANE[lane].intro} 依据见<Link to={book(LANE[lane].chapter)}>{LANE[lane].chapterLabel}</Link>。
-              得分 = 计分项 + 护城河迹象（宽 +{RADAR_RULES.moatBonus.wide} / 窄 +{RADAR_RULES.moatBonus.narrow}）+ 财务稳健（通过 +{RADAR_RULES.healthBonus} / 未通过 {RADAR_RULES.healthPenalty}）；同分先看数据可信度，再看价格余量。
-            </p>
-            {rows.length === 0 ? <p>当前没有符合条件的公司。</p> : <LaneTable lane={lane} rows={rows} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} />}
+            {narrow ? (
+              <details className="radar-lane-rules">
+                <summary>这条主线怎么筛、怎么计分</summary>
+                <LaneIntro lane={lane} />
+              </details>
+            ) : <LaneIntro lane={lane} />}
+            {rows.length === 0 ? <p>当前没有符合条件的公司。</p> : (narrow ? <LaneCards lane={lane} rows={rows} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} /> : <LaneTable lane={lane} rows={rows} inPool={inPool} toggle={r => cand.toggle(candMarket(r), r.item.c)} />)}
             {excluded.length > 0 && (
               <details className="radar-side">
                 <summary>属于这条主线、但没通过必要条件的 {excluded.length} 家及原因</summary>

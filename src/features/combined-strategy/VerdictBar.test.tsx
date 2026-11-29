@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { STAGES } from '../macro/stages'
@@ -91,5 +91,24 @@ describe('VerdictBar', () => {
     await waitFor(() => expect(screen.getByTestId('verdict-bar-equity')).toBeTruthy())
     expect(screen.queryByTestId('verdict-bar-stage')).toBeNull()
     expect(screen.queryByRole('link', { name: '阶段规则' })).toBeNull()
+  })
+
+  it('手机摘要行：档位与可执行仓位一行说清，点开切换 aria-expanded；完整内容始终在 DOM 里', async () => {
+    localStorage.removeItem('mp-equity-cap')
+    wrap(<VerdictBar fetcher={okFetcher()} today="2026-11-25" />)
+    const toggle = await screen.findByTestId('verdict-bar-toggle')
+    expect(toggle.textContent).toMatch(/^综合策略：\S+ · 美股仓位约 \d+%/)
+    expect(toggle.textContent).not.toContain('定档未更新')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    const full = document.getElementById(toggle.getAttribute('aria-controls')!)!
+    expect(full.contains(screen.getByTestId('verdict-bar-equity'))).toBe(true)
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByTestId('verdict-bar').className).toContain('is-open')
+  })
+
+  it('手机摘要行：定档过期时摘要里也标出', async () => {
+    wrap(<VerdictBar fetcher={okFetcher()} today="2026-12-05" />)
+    expect((await screen.findByTestId('verdict-bar-toggle')).textContent).toContain('定档未更新')
   })
 })

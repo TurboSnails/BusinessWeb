@@ -1,8 +1,8 @@
-import React from 'react'
+import React, { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Stage } from '../macro/stages'
 import { useEquityCapInput } from '../macro-posture/composite/useEquityCapInput'
-import { resolveExecutable } from './labels'
+import { resolveExecutable, tierLabel } from './labels'
 import { beijingToday, monthText, officialFreshness } from './freshness'
 import { useCombinedStrategy } from './load'
 import '../../styles/verdict-bar.css'
@@ -21,6 +21,9 @@ export interface VerdictBarProps {
 export default function VerdictBar({ stage, hideStage = false, fetcher, today }: VerdictBarProps): JSX.Element {
   const state = useCombinedStrategy(fetcher)
   const { cap } = useEquityCapInput()
+  // 手机上默认收成一行摘要，点开看完整内容；桌面端按钮隐藏、内容常显（见 verdict-bar.css）
+  const [open, setOpen] = useState(false)
+  const fullId = useId()
 
   if (state.status === 'loading') {
     return (
@@ -42,40 +45,63 @@ export default function VerdictBar({ stage, hideStage = false, fetcher, today }:
     )
   }
 
-  const instruction = resolveExecutable({
+  const executable = resolveExecutable({
     instruction: state.data.current.instruction,
     macroTier: state.data.current.macroTier,
     equityShare: state.data.current.equityShare,
     official: state.data.current.official,
     cap,
-  }).text
+  })
+  const instruction = executable.text
   const officialMonth = state.data.current.official?.month ?? null
   const freshness = officialFreshness(officialMonth, today ?? beijingToday())
   const stageLine = stage
     ? `风险预算阶段：${stage.name}。${stage.does[0]}`
     : '按风险预算阶段执行，不随仓位档位变。'
 
+  // 摘要里的档位与仓位对应「现在该持有」的那一档：读数与官方档不同时先按官方档
+  const holdTier = executable.kind === 'provisional' ? state.data.current.official?.tier : state.data.current.macroTier
+  const holdPct = executable.holdShare != null ? Math.round(cap * executable.holdShare) : null
+  const compact = [
+    `综合策略：${tierLabel(holdTier)}`,
+    holdPct != null ? `美股仓位约 ${holdPct}%` : null,
+    freshness.stale ? '定档未更新' : null,
+  ].filter(Boolean).join(' · ')
+
   return (
-    <aside className="verdict-bar" aria-label="本站当前结论" data-testid="verdict-bar">
-      <div className="verdict-bar__row">
-        <span className="verdict-bar__label">美股仓位</span>
-        <p className="verdict-bar__body" data-testid="verdict-bar-equity">{instruction}</p>
-        <Link className="verdict-bar__link" to="/invest/strategy">综合策略</Link>
-      </div>
-      {freshness.stale ? (
-        <p className="verdict-bar__stale" role="status" data-testid="verdict-bar-stale">
-          定档未更新：上面的结论还停在{officialMonth ? `${monthText(officialMonth)}底` : '更早'}，
-          {monthText(freshness.expected)}底的定档还没生成（自动任务可能没跑成功），先别按它调仓。
-        </p>
-      ) : null}
-      {!hideStage ? (
+    <aside className={`verdict-bar${open ? ' is-open' : ''}`} aria-label="本站当前结论" data-testid="verdict-bar">
+      <button
+        type="button"
+        className="verdict-bar__toggle"
+        aria-expanded={open}
+        aria-controls={fullId}
+        onClick={() => setOpen(v => !v)}
+        data-testid="verdict-bar-toggle"
+      >
+        <span className={`verdict-bar__summary${freshness.stale ? ' is-stale' : ''}`}>{compact}</span>
+        <span className="verdict-bar__more" aria-hidden="true">{open ? '收起 ▴' : '详情 ▸'}</span>
+      </button>
+      <div className="verdict-bar__full" id={fullId}>
         <div className="verdict-bar__row">
-          <span className="verdict-bar__label">主动额度与备用金</span>
-          <p className="verdict-bar__body" data-testid="verdict-bar-stage">{stageLine}</p>
-          <Link className="verdict-bar__link" to="/monitor?tab=method">阶段规则</Link>
+          <span className="verdict-bar__label">美股仓位</span>
+          <p className="verdict-bar__body" data-testid="verdict-bar-equity">{instruction}</p>
+          <Link className="verdict-bar__link" to="/invest/strategy">综合策略</Link>
         </div>
-      ) : null}
-      <p className="verdict-bar__note">以上只针对美股；A 股、港股暂无仓位结论。</p>
+        {freshness.stale ? (
+          <p className="verdict-bar__stale" role="status" data-testid="verdict-bar-stale">
+            定档未更新：上面的结论还停在{officialMonth ? `${monthText(officialMonth)}底` : '更早'}，
+            {monthText(freshness.expected)}底的定档还没生成（自动任务可能没跑成功），先别按它调仓。
+          </p>
+        ) : null}
+        {!hideStage ? (
+          <div className="verdict-bar__row">
+            <span className="verdict-bar__label">主动额度与备用金</span>
+            <p className="verdict-bar__body" data-testid="verdict-bar-stage">{stageLine}</p>
+            <Link className="verdict-bar__link" to="/monitor?tab=method">阶段规则</Link>
+          </div>
+        ) : null}
+        <p className="verdict-bar__note">以上只针对美股；A 股、港股暂无仓位结论。</p>
+      </div>
     </aside>
   )
 }

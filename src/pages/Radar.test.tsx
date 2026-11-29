@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Radar from './Radar'
@@ -53,5 +53,24 @@ describe('机会雷达页', () => {
     expect(screen.getByRole('link', { name: '快增' }).getAttribute('href')).toBe('/research-notes/cn/000002')
     expect(screen.getByTitle(/≤ \(1\+30%\)³ ÷ 1.10³ × 15 = 24.8×/)).toBeTruthy()
     expect(screen.queryByRole('link', { name: '稳价' })).toBeNull()
+  })
+
+  it('手机宽度（≤640px）每家公司一张卡片：列出合理价、买入参考价与距买入参考价，候选按钮与主线切换照常可用', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('max-width: 640px'), media: q, addEventListener: () => {}, removeEventListener: () => {} }))
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    const list = await screen.findByRole('list', { name: '价值回归公司列表' })
+    expect(document.querySelector('.radar-table--value')).toBeNull()
+    const card = within(list).getAllByRole('listitem')[0]
+    expect(within(card).getByRole('heading', { level: 4 }).textContent).toContain('稳价')
+    const terms = within(card).getAllByRole('term').map(t => t.textContent)
+    expect(terms).toEqual(expect.arrayContaining(['现价', '合理价', '买入参考价', '距买入参考价']))
+    expect(card.textContent).toContain('稳健型 · 价值回归')
+    const add = within(card).getByRole('button', { name: /加入候选/ })
+    fireEvent.click(add)
+    expect(within(card).getByRole('button', { name: /已候选/ }).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: /快速增长/ }))
+    const growth = screen.getByRole('list', { name: '快速增长公司列表' })
+    expect(within(growth).getByRole('link', { name: '快增' })).toBeTruthy()
+    expect(within(growth).getAllByRole('term').map(t => t.textContent)).toEqual(expect.arrayContaining(['现价', 'PE', 'PE 上限', '余量']))
   })
 })

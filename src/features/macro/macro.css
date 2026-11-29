@@ -164,6 +164,21 @@
 .macro-val__row.is-open { background: color-mix(in srgb, var(--text-primary) 6%, transparent); }
 @media (prefers-reduced-motion: reduce) { .macro-val__chev { transition: none; } }
 
+/* 宽表首列吸附（TableWrap stickyFirst）：横滑时指数名一直可见，且不被挤成多行 */
+.ui-table-wrap--sticky .macro-val { border-collapse: separate; border-spacing: 0; }
+.ui-table-wrap--sticky .macro-val > * > tr > :first-child:not([colspan]) {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  min-width: 8.5rem;
+  background: var(--bg-card);
+  box-shadow: 1px 0 0 var(--border-subtle);
+}
+.ui-table-wrap--sticky .macro-val > thead > tr > th:first-child { z-index: 3; }
+.ui-table-wrap--sticky .macro-val__name { white-space: nowrap; }
+.ui-table-wrap--sticky .macro-val__row:hover > td:first-child { background: color-mix(in srgb, var(--text-primary) 4%, var(--bg-card)); }
+.ui-table-wrap--sticky .macro-val__row.is-open > td:first-child { background: color-mix(in srgb, var(--text-primary) 6%, var(--bg-card)); }
+
 /* 卡片标题行里的链接：触控目标不小于 32px */
 .macro-card__head a { display: inline-flex; align-items: center; min-height: 32px; }
 

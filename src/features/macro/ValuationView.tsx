@@ -9,6 +9,7 @@ import './macro.css'
 import IndexExplorer from '../index-catalog/IndexExplorer'
 import IndexQuality from '../index-catalog/IndexQuality'
 import IndexEtfLinks from '../index-catalog/IndexEtfLinks'
+import { TableWrap } from '../../components/ui'
 
 const GROUPS = ['美股', '港股', 'A 股', 'A 股行业']
 const num = (v: number, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
@@ -19,7 +20,7 @@ const signed = (v: number | undefined, d = 1) => (v === undefined ? '—' : `${v
 function Members({ members, indexFwd }: { members: Member[]; indexFwd: number }): JSX.Element {
   const total = members.reduce((a, m) => a + m.mcap, 0)
   return (
-    <div className="macro-table-wrap">
+    <TableWrap label="成分股估值" stickyFirst className="macro-table-wrap">
       <table className="macro-table macro-val">
         <thead><tr><th>成分股</th><th>市值（十亿美元）</th><th>占比</th><th>Forward PE</th><th>相对指数</th><th>滚动 PE</th></tr></thead>
         <tbody>
@@ -38,7 +39,7 @@ function Members({ members, indexFwd }: { members: Member[]; indexFwd: number })
           })}
         </tbody>
       </table>
-    </div>
+    </TableWrap>
   )
 }
 
@@ -140,12 +141,12 @@ export function ValuationView({ data: initial, onData }: { data: IndexSnapshot; 
         return (
           <section key={g} aria-label={`${g}指数`}>
             <h3 className="macro-h3">{g}</h3>
-            <div className="macro-table-wrap">
+            <TableWrap label={`${g}指数估值`} stickyFirst className="macro-table-wrap">
               <table className="macro-table macro-val">
                 <thead><tr><th>指数</th><th>现价</th><th>距历史高点</th><th>近 1 年</th><th>价格 10 年分位</th><th>参考 PE（标明口径）</th><th>成分汇总滚动 PE</th><th>PE 历史分位</th><th>PE 区间</th></tr></thead>
                 <tbody>{rows.map(([id, ix]) => <Row key={id} id={id} ix={ix} open={open === id} onToggle={() => setOpen(open === id ? null : id)} />)}</tbody>
               </table>
-            </div>
+            </TableWrap>
           </section>
         )
       })}
