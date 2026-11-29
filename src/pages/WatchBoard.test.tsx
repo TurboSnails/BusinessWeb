@@ -219,4 +219,12 @@ describe('观察盘：风险信号与期权情绪', () => {
     expect(dont.closest('.watch-stage__rule')?.className).toContain('is-dont')
     expect(dont.className).not.toMatch(/is-red|is-green/)
   })
+
+  it('风险预算读数块在观察盘上，标明只是描述；综合策略取不到时不编仓位', async () => {
+    render(<MemoryRouter><WatchBoard /></MemoryRouter>)
+    const block = await screen.findByRole('region', { name: '风险预算读数' })
+    expect(within(block).getByText('描述，不是买卖建议')).toBeTruthy()
+    await waitFor(() => expect(within(block).getByText(/综合策略的当前档位暂时读不到/)).toBeTruthy())
+    expect(within(block).getByText('300')).toBeTruthy() // 高收益债利差来自同一份宏观快照
+  })
 })

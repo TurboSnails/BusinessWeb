@@ -10,6 +10,7 @@ import { SIGNALS, signalTone } from '../features/macro/stages'
 import { useMacroSnapshot } from '../features/macro/useMacroSnapshot'
 import { loadDailyAnalysis, loadDailySnapshots } from '../features/daily-analysis/data'
 import type { DailySnapshot } from '../features/daily-analysis/types'
+import RiskBudgetBlock from '../features/risk-budget/RiskBudgetBlock'
 import { MARKET_GROUPS, metricsWithBreadth, moodOf, readQuoteCache, writeQuoteCache, type QuoteCache, type QuoteRow } from '../features/watch/sentiment'
 import '../styles/watch.css'
 
@@ -246,7 +247,8 @@ export default function WatchBoard(): JSX.Element {
       })
       .finally(() => { if (!signal.aborted) setQuotesLoading(false) })
     // loadDailyAnalysis 内部对 /api/daily-analysis 使用 AbortSignal 等价的 10s 超时（L13）
-    loadDailyAnalysis(signal)
+    // 观察盘只用最新快照：读 daily-analysis-latest.json，不下载完整归档
+    loadDailyAnalysis(signal, { archive: 'latest' })
       .then(r => {
         if (signal.aborted) return
         setDaily(r.snapshots)
@@ -288,6 +290,7 @@ export default function WatchBoard(): JSX.Element {
       <div className="watch-grid">
         <MacroBlock snap={macro} error={macroError} tick={tick} onRetry={retryMacro} />
         <MarketsBlock groups={groups} loading={quotesLoading} />
+        <RiskBudgetBlock macro={macro} />
         <AShareBlock
           data={daily[0]}
           loading={dailyLoading}

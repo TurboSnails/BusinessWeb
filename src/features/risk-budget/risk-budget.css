@@ -1,0 +1,147 @@
+/* 观察盘「风险预算读数」块：只描述，不是买卖建议 */
+.rb-wrap { grid-column: 1 / -1; min-width: 0; }
+.rb { border-top: 4px solid var(--border-subtle); }
+
+.rb-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.rb-head h2 { margin: 0; font-family: var(--font-serif); font-size: 1.1rem; }
+.rb-head p { margin: 2px 0 0; color: var(--text-secondary); font-size: 0.8rem; }
+
+.rb-badge {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.rb-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.rb-card {
+  min-width: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+}
+
+.rb-card h3,
+.rb-sub { margin: 0 0 6px; color: var(--text-secondary); font-size: 0.82rem; font-weight: 600; }
+.rb-sub { margin-top: var(--space-4); }
+.rb-ratios-box { margin-top: var(--space-4); }
+.rb-ratios-box > summary.rb-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 32px;
+  margin: 0 0 6px;
+  cursor: pointer;
+}
+.rb-summary-hint { color: var(--text-tertiary); font-size: 0.75rem; font-weight: 400; }
+.rb-ratios-box[open] .rb-summary-hint { display: none; }
+
+.rb-big {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+}
+
+.rb-big strong { font-family: var(--font-serif); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.rb-big span { color: var(--text-secondary); }
+
+.rb-formula { margin: 0 0 6px; font-size: 0.82rem; line-height: 1.6; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rb-note,
+.rb-evidence,
+.rb-foot { margin: 6px 0 0; color: var(--text-secondary); font-size: 0.78rem; line-height: 1.6; }
+.rb-foot { margin-top: var(--space-3); }
+.rb-muted { margin: 0; color: var(--text-secondary); font-size: 0.84rem; line-height: 1.6; }
+.rb-card a,
+.rb-evidence a { color: var(--accent-ink); font-weight: 600; text-underline-offset: 3px; }
+.rb-action { margin: 6px 0 0; font-size: 0.85rem; }
+.rb-action a { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
+
+.rb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 4px 0 0;
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+}
+
+.rb-stale {
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--system-yellow) 16%, transparent);
+  color: var(--warm-ink);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.rb-ratios { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+
+.rb-ratio {
+  display: grid;
+  grid-template-columns: minmax(8em, 1fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 4px var(--space-3);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+}
+
+.rb-ratio__name { font-size: 0.85rem; font-weight: 600; }
+.rb-ratio .rb-meta { grid-column: 1 / -1; margin: 0; }
+.rb-ratio__na { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.5; }
+
+.rb-ratio__nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.rb-ratio__nums dt,
+.rb-macro dt { color: var(--text-secondary); font-size: 0.75rem; }
+.rb-ratio__nums dd { margin: 0; font-size: 0.95rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.rb-macro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.rb-macro > div { min-width: 0; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-primary); }
+.rb-macro dd { margin: 0; }
+.rb-macro__value { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rb-macro__value small { margin-left: 4px; color: var(--text-secondary); font-size: 0.75rem; font-weight: 400; }
+
+@media (max-width: 720px) {
+  .rb-cards { grid-template-columns: 1fr; }
+  .rb-ratio { grid-template-columns: 1fr; }
+}
+
+@media (pointer: coarse) {
+  .rb-action a,
+  .rb-ratios-box > summary.rb-sub { min-height: var(--tap); }
+}

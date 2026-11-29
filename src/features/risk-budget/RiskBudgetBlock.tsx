@@ -1,0 +1,273 @@
+import React, { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
+import type { MacroSnapshot } from '../macro/indicators'
+import { readEquityCap } from '../macro-posture/composite/useEquityCapInput'
+import { useCombinedStrategy } from '../combined-strategy/load'
+import { formatPct1, formatSharePct, resolveExecutable } from '../combined-strategy/labels'
+import { beijingToday, monthText, officialFreshness } from '../combined-strategy/freshness'
+import { localToday } from '../invest-start/checks'
+import { usePlan } from '../investment-plan/usePlan'
+import type { PlanRepository } from '../investment-plan/repository'
+import {
+  DROP,
+  RATIOS,
+  cashReading,
+  lossReading,
+  macroReading,
+  ratioReading,
+  type CashReading,
+  type Freshness,
+  type LossReading,
+  type MacroReading,
+  type RatioReading,
+  type SlicesFile,
+} from './readings'
+import './risk-budget.css'
+
+const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
+export const SLICES_URL = `${BASE.endsWith('/') ? BASE : `${BASE}/`}data/cn-market-slices.json`
+
+export type LossMeta = { date: string | null; freshness: Freshness; officialMonth: string | null }
+
+export interface RiskBudgetViewProps {
+  loss: LossReading | null
+  lossMeta: LossMeta | null
+  cash: CashReading
+  /** null = 正在读取 */
+  ratios: RatioReading[] | null
+  macro: MacroReading[]
+  /** 比值区是否展开；展开才去取日线文件（约 1.2 MB，gzip 约 350 KB） */
+  ratiosOpen?: boolean
+  onRatiosToggle?: (open: boolean) => void
+}
+
+const pct = (x: number): string => `${(x * 100).toFixed(1).replace(/\.0$/, '')}%`
+const months = (n: number): string => n.toFixed(1).replace(/\.0$/, '')
+
+function Stale({ f }: { f: Freshness }): JSX.Element | null {
+  if (!f.stale || !f.label) return null
+  return <span className="rb-stale" data-testid="rb-stale">{f.label}</span>
+}
+
+function Meta({ date, f, prefix = '数据' }: { date: string | null; f: Freshness; prefix?: string }): JSX.Element {
+  return (
+    <p className="rb-meta">
+      {date ? <span>{prefix} {date}</span> : null}
+      <Stale f={f} />
+    </p>
+  )
+}
+
+function LossCard({ loss, meta }: { loss: LossReading | null; meta: LossMeta | null }): JSX.Element {
+  return (
+    <div className="rb-card" data-testid="rb-loss">
+      <h3>当前仓位下，标普再跌 30%</h3>
+      {loss == null ? (
+        <p className="rb-muted" role="status">正在读取当前档位…</p>
+      ) : loss.kind === 'na' ? (
+        <p className="rb-muted">{loss.reason}<Link to="/invest/strategy">去综合策略看</Link></p>
+      ) : (
+        <>
+          <p className="rb-big"><span>美股资金约亏</span><strong>{pct(loss.loss)}</strong></p>
+          <p className="rb-formula" data-testid="rb-loss-formula">
+            上限 {loss.cap}% × {loss.shareLabel} {formatSharePct(loss.share)} = 股票约占 {pct(loss.exposure)}；
+            {pct(loss.exposure)} × {pct(DROP)} ≈ {pct(loss.loss)}
+          </p>
+          <p className="rb-note">
+            假设所持美股跟标普同涨同跌，现金部分不计亏损；按现在的仓位静态算，下跌途中月底换档不计入。上限在
+            <Link to="/invest/strategy">综合策略</Link>改。
+          </p>
+        </>
+      )}
+      {meta ? (
+        <Meta
+          date={`${meta.date ?? '—'}${meta.officialMonth ? ` · 定档 ${monthText(meta.officialMonth)}底` : ''}`}
+          f={meta.freshness}
+        />
+      ) : null}
+    </div>
+  )
+}
+
+function CashCard({ cash }: { cash: CashReading }): JSX.Element {
+  return (
+    <div className="rb-card" data-testid="rb-cash">
+      <h3>可用现金</h3>
+      {cash.kind === 'empty' ? (
+        <>
+          <p className="rb-muted">{cash.reason}</p>
+          <p className="rb-action"><Link to="/invest/my-plan">去填写「我的计划与持仓」<ArrowRight size={14} aria-hidden="true" /></Link></p>
+        </>
+      ) : (
+        <>
+          <p className="rb-big"><span>备用金约可撑</span><strong>{months(cash.months)}</strong><span>个月必要开支</span></p>
+          <p className="rb-formula">
+            备用金实际余额 ÷ 每月必要开支{cash.targetMonths != null ? `；计划目标 ${cash.targetMonths} 个月` : ''}
+          </p>
+          <Meta date={cash.asOf} f={cash.freshness} prefix="余额核对于" />
+        </>
+      )}
+      <p className="rb-note">只在本机读取，不上传，也不显示金额。</p>
+    </div>
+  )
+}
+
+function RatioRow({ r }: { r: RatioReading }): JSX.Element {
+  if (r.kind === 'na') {
+    return (
+      <li className="rb-ratio is-na">
+        <span className="rb-ratio__name">{r.def.label}</span>
+        <span className="rb-ratio__na">暂无数据：{r.reason}</span>
+      </li>
+    )
+  }
+  const vs = (ma: number) => formatPct1(r.value / ma - 1, { signed: true })
+  return (
+    <li className="rb-ratio">
+      <span className="rb-ratio__name">{r.def.label}</span>
+      <dl className="rb-ratio__nums">
+        <div><dt>最新</dt><dd>{r.value.toFixed(3)}</dd></div>
+        <div><dt>较 20 日均值</dt><dd>{vs(r.ma20)}</dd></div>
+        <div><dt>较 200 日均值</dt><dd>{vs(r.ma200)}</dd></div>
+      </dl>
+      <Meta date={r.date} f={r.freshness} prefix="收盘" />
+    </li>
+  )
+}
+
+export function RiskBudgetView({ loss, lossMeta, cash, ratios, macro, ratiosOpen = true, onRatiosToggle }: RiskBudgetViewProps): JSX.Element {
+  return (
+    <section className="watch-block rb" aria-label="风险预算读数">
+      <header className="rb-head">
+        <div>
+          <h2>风险预算读数</h2>
+          <p>当前仓位扛多大的跌、现金够几个月、市场风险偏好在哪。</p>
+        </div>
+        <span className="rb-badge">描述，不是买卖建议</span>
+      </header>
+      <div className="rb-cards">
+        <LossCard loss={loss} meta={lossMeta} />
+        <CashCard cash={cash} />
+      </div>
+
+      <details
+        className="rb-ratios-box"
+        open={ratiosOpen}
+        onToggle={e => onRatiosToggle?.((e.currentTarget as HTMLDetailsElement).open)}
+      >
+        <summary className="rb-sub" data-testid="rb-ratios-summary">
+          风险偏好比值（只展示）<span className="rb-summary-hint">展开后读取 A 股指数日线</span>
+        </summary>
+        {!ratiosOpen ? null : ratios == null ? (
+          <p className="rb-muted" role="status">正在读取 A 股指数日线…</p>
+        ) : (
+          <ul className="rb-ratios" aria-label="风险偏好比值">{ratios.map(r => <RatioRow key={r.def.id} r={r} />)}</ul>
+        )}
+      </details>
+      <p className="rb-evidence">
+        这三个比值不是交易信号：创业板 ÷ 红利低波作滤网与不加「无实质差别」（L-005），沪深300 ÷ 中证红利的 20 日线滤网自身增量弱（L-056，p≈0.08），美股纳指与半导体的过热读数没有预测力（L-032）。<Link to="/invest/strategy-lab">研究中</Link>
+      </p>
+
+      <h3 className="rb-sub">背景：信用与波动</h3>
+      <dl className="rb-macro">
+        {macro.map(m => (
+          <div key={m.key}>
+            <dt>{m.label}</dt>
+            {m.kind === 'na' ? (
+              <dd className="rb-muted">暂无数据：{m.reason}</dd>
+            ) : (
+              <>
+                <dd className="rb-macro__value">
+                  {m.value.toLocaleString('zh-CN', { minimumFractionDigits: m.digits, maximumFractionDigits: m.digits })}
+                  <small>{m.unit}</small>
+                </dd>
+                <dd><Meta date={m.date} f={m.freshness} /></dd>
+              </>
+            )}
+          </div>
+        ))}
+      </dl>
+      <p className="rb-foot">以上读数不改变综合策略的仓位，也不改变风险预算阶段的规则。</p>
+    </section>
+  )
+}
+
+/** 只在用户展开比值区后才取指数日线文件（约 1.2 MB）；观察盘首屏不加载 */
+function useSlices(fetcher: typeof fetch | undefined, enabled: boolean): SlicesFile | null | 'error' | 'loading' {
+  const [state, setState] = useState<SlicesFile | null | 'error' | 'loading'>('loading')
+  useEffect(() => {
+    if (!enabled || state !== 'loading') return
+    let alive = true
+    ;(fetcher ?? fetch)(SLICES_URL, { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
+      .then((body: SlicesFile) => { if (alive) setState(body && Array.isArray(body.slices) ? body : null) })
+      .catch(() => { if (alive) setState('error') })
+    return () => { alive = false }
+  }, [enabled, fetcher, state])
+  return state
+}
+
+/**
+ * 观察盘「风险预算」读数块。只读：综合策略当前档位、本地上限、本机计划（不触发云同步）、
+ * A 股指数日线（cn-market-slices.json，展开比值区才取）与宏观快照。不写任何存储，不影响仓位逻辑。
+ */
+export default function RiskBudgetBlock({ macro, now, fetcher, planRepo }: {
+  macro: MacroSnapshot | null
+  /** 测试注入：当前时间 */
+  now?: Date
+  /** 测试注入 */
+  fetcher?: typeof fetch
+  /** 测试注入：本机计划仓库 */
+  planRepo?: PlanRepository
+}): JSX.Element {
+  const today = now ?? new Date()
+  const strategy = useCombinedStrategy(fetcher)
+  const [cap] = useState(readEquityCap)
+  const { snapshot } = usePlan(planRepo)
+  const [ratiosOpen, setRatiosOpen] = useState(false)
+  const slices = useSlices(fetcher, ratiosOpen)
+
+  let loss: LossReading | null = null
+  let lossMeta: LossMeta | null = null
+  if (strategy.status === 'error') loss = { kind: 'na', reason: '综合策略的当前档位暂时读不到。' }
+  if (strategy.status === 'ready') {
+    const cur = strategy.data.current
+    const pos = resolveExecutable({
+      instruction: cur.instruction,
+      macroTier: cur.macroTier,
+      equityShare: cur.equityShare,
+      official: cur.official,
+      cap,
+    })
+    loss = lossReading(cap, pos.holdShare, pos.holdShareLabel)
+    const officialMonth = cur.official?.month ?? null
+    const fresh = officialFreshness(officialMonth, beijingToday(today))
+    lossMeta = {
+      date: beijingToday(new Date(strategy.data.generatedAt)),
+      officialMonth,
+      freshness: fresh.stale
+        ? { stale: true, label: `过期 · ${monthText(fresh.expected)}底定档未生成` }
+        : { stale: false, label: null },
+    }
+  }
+
+  const doc = snapshot.mode === 'ready' ? snapshot.document : null
+  const cash = cashReading(doc, localToday(today))
+  const ratios = slices === 'loading' ? null : RATIOS.map(def => ratioReading(def, slices === 'error' ? null : slices, today))
+  const macroReadings = (['hy', 'vix'] as const).map(k => macroReading(k, macro, today))
+
+  return (
+    <div className="rb-wrap">
+      <RiskBudgetView
+        loss={loss}
+        lossMeta={lossMeta}
+        cash={cash}
+        ratios={ratios}
+        macro={macroReadings}
+        ratiosOpen={ratiosOpen}
+        onRatiosToggle={setRatiosOpen}
+      />
+    </div>
+  )
+}
