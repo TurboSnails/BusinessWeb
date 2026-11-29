@@ -416,12 +416,22 @@ async function handlePutCall() {
   }
 }
 
+// 东方财富 7×24 快讯：源站只允许部分来源跨域，浏览器从本站域名直接请求会被拦，这里转一手（缓存 60 秒）
+const FLASH_API = 'https://np-listapi.eastmoney.com/comm/web/getFastNewsList'
+async function handleFlash(size) {
+  const pageSize = Math.min(Math.max(Number.parseInt(size, 10) || 50, 10), 100)
+  const query = new URLSearchParams({ client: 'web', biz: 'web_724', fastColumn: '102', sortEnd: '', pageSize: String(pageSize), req_trace: String(Date.now()) })
+  const body = await upstreamJson(`${FLASH_API}?${query}`, { headers: { ...BROWSER_HEADERS, Referer: 'https://kuaixun.eastmoney.com/' } }, 10_000)
+  return { status: 200, body, cache: 60 }
+}
+
 export async function handleUsDataCenter(kind, query) {
   switch (kind) {
     case 'usdc-movers': return handleMovers(query.list)
     case 'usdc-ipo': return handleIpo(query.month)
     case 'usdc-sectors': return handleSectors()
     case 'usdc-putcall': return handlePutCall()
+    case 'usdc-flash': return handleFlash(query.size)
     default: return { status: 400, body: { error: '未知的美股数据类型', reason: 'bad-request' }, cache: 0 }
   }
 }
@@ -434,7 +444,7 @@ function sendJson(res, status, body, cache = 0) {
 
 export async function dispatchUsDataCenter(req, res) {
   const kind = req.query?.kind
-  const cacheKey = JSON.stringify([kind, req.query?.list, req.query?.month])
+  const cacheKey = JSON.stringify([kind, req.query?.list, req.query?.month, req.query?.size])
   const cached = responseCache.get(cacheKey)
   if (cached && cached.expires > Date.now()) return sendJson(res, cached.result.status, cached.result.body, cached.result.cache)
   try {

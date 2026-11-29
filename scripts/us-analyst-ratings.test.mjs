@@ -68,3 +68,10 @@ test('tooManyFailures and Yahoo symbol mapping', () => {
   assert.equal(tooManyFailures(0, 0), true)
   assert.equal(yahooSymbol('BRK.B'), 'BRK-B')
 })
+
+test('覆盖很多只却 0 条评级视为异常，不覆盖原文件；小范围试跑不受影响', async () => {
+  const { suspiciousEmpty } = await import('./us-analyst-ratings.mjs')
+  assert.equal(suspiciousEmpty(0, 582), true)
+  assert.equal(suspiciousEmpty(3, 582), false)
+  assert.equal(suspiciousEmpty(0, 10), false)
+})

@@ -63,7 +63,7 @@ describe('全球快讯面板', () => {
     vi.stubGlobal('fetch', fetchMock)
     mount(<FlashNewsPanel />)
     expect(await screen.findByText('普通快讯')).toBeTruthy()
-    expect(String(fetchMock.mock.calls[0][0])).toContain('np-listapi.eastmoney.com')
+    expect(String(fetchMock.mock.calls[0][0])).toContain('kind=usdc-flash')
     expect(screen.getByText('重要', { selector: '.usdcf-badge' })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: /只看重要/ }))

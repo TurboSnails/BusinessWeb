@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { Callout, EmptyState, LoadError } from '../../components/ui'
 import { Loading, RefreshButton } from './DataChrome'
-import { FLASH_SOURCE_URL, flashUrl, parseFlash, type FlashItem } from './feeds'
+import { FLASH_SOURCE_URL, parseFlash, type FlashItem } from './feeds'
+import { usdcUrl } from './api'
 import './feeds.css'
 
 /** 自动刷新间隔：2 分钟；页面在后台（document.hidden）时不请求，回到前台若已超过间隔立即补一次 */
@@ -34,7 +35,8 @@ function useFlashFeed(auto: boolean) {
     lastFetch.current = Date.now()
     setLoading(true)
     try {
-      const response = await fetch(flashUrl(PAGE_SIZE), { signal: current.signal, cache: 'no-store' })
+      // 经本站接口转发（源站不允许本站域名直接跨域读取）
+      const response = await fetch(usdcUrl('usdc-flash', { size: String(PAGE_SIZE) }), { signal: current.signal, cache: 'no-store' })
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
       let payload: unknown
       try { payload = await response.json() } catch { throw new Error('数据格式异常') }
@@ -124,6 +126,6 @@ export default function FlashNewsPanel(): JSX.Element {
           })}
         </ol>}
     </>}
-    <p className="usdc-source usdcf-foot">来源：<a href={FLASH_SOURCE_URL} target="_blank" rel="noreferrer">东方财富 7×24 快讯<ExternalLink size={12} aria-hidden="true" /></a>，浏览器直接读取源站最新 {PAGE_SIZE} 条；内容未经本站核实，以原文为准。仅供参考，不构成买卖建议。</p>
+    <p className="usdc-source usdcf-foot">来源：<a href={FLASH_SOURCE_URL} target="_blank" rel="noreferrer">东方财富 7×24 快讯<ExternalLink size={12} aria-hidden="true" /></a>，经本站接口转发源站最新 {PAGE_SIZE} 条（约 1 分钟缓存）；内容未经本站核实，以原文为准。仅供参考，不构成买卖建议。</p>
   </section>
 }

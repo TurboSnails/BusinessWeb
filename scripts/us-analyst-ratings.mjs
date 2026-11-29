@@ -94,6 +94,8 @@ export function buildSnapshot({ rows, library, universe, failed, fetchedAt, wind
 
 /** 失败占比是否超限（超过就不写文件） */
 export const tooManyFailures = (failed, universe) => universe === 0 || failed / universe > MAX_FAIL_SHARE
+/** 覆盖很多只却一条评级都没有：源站对云端 IP 返回空历史时会这样（2026-11-29 GitHub 运行即如此），不能覆盖原文件 */
+export const suspiciousEmpty = (rowCount, universe) => rowCount === 0 && universe >= 50
 
 async function main() {
   const args = process.argv.slice(2)
@@ -122,6 +124,7 @@ async function main() {
   console.log(`覆盖 ${library.length} 只，失败 ${failed} 只，窗口内 ${rows.length} 条（自 ${since}）`)
   if (failures.length) console.error(failures.join('\n'))
   if (tooManyFailures(failed, library.length)) { console.error('失败占比过高，保留原文件'); process.exit(1) }
+  if (suspiciousEmpty(rows.length, library.length)) { console.error('窗口内一条评级都没有，疑似源站返回空历史，保留原文件'); process.exit(1) }
   const snapshot = buildSnapshot({ rows, library: libraryMap, universe: library.length, failed, fetchedAt: now.toISOString() })
   if (daysBetween(snapshot.asOf ?? since, nyDate(now)) > 7) console.error(`警告：最新评级日期 ${snapshot.asOf} 偏旧`)
   console.log(writeJsonIfChanged(out, snapshot) ? `已写入 ${out}（观测日 ${snapshot.asOf}）` : '内容未变')
