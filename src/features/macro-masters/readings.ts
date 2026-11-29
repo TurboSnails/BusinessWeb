@@ -8,6 +8,7 @@ import type { Breadth, Point, Reading as UsReading } from '../us-market/model'
 import { nyDate } from '../us-market/model'
 import { isNyseSession, nyseSessionsOnOrBefore } from '../us-market/tradingCalendar'
 import type { MacroSnapshot, SeriesData } from '../macro/indicators'
+import { loadDataJson } from '../../utils/dataJson'
 import type { Reading, ReadingKey } from './types'
 
 export type ReadingsResult = {
@@ -81,10 +82,7 @@ export const READING_LABELS: Record<ReadingKey, string> = {
   profitGdp: '企业税后利润 ÷ GDP',
 }
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
-const ROOT = `${BASE}data`
 const DAY = 86_400_000
-const FETCH_TIMEOUT_MS = 15_000
 const FILES = {
   public: 'us-market-data.json',
   breadth: 'us-market-breadth.json',
@@ -129,26 +127,10 @@ type FredFile = {
 
 type SourceLoad<T> = { ok: true; data: T } | { ok: false; label: string }
 
-async function readJson(url: string, label: string, fetcher: Fetcher): Promise<unknown> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
+async function loadSource<T>(file: string, label: string, fetcher?: Fetcher): Promise<SourceLoad<T>> {
   try {
-    const response = await fetcher(url, { cache: 'no-cache', signal: controller.signal })
-    if (!response.ok) throw new Error(`${label}加载失败（HTTP ${response.status}）`)
-    return await response.json()
-  } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') {
-      throw new Error(`${label}加载失败（超时）`)
-    }
-    throw error
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
-async function loadSource<T>(file: string, label: string, fetcher: Fetcher): Promise<SourceLoad<T>> {
-  try {
-    const data = await readJson(`${ROOT}/${file}`, label, fetcher) as T
+    // 与宏观攻守旧版读数、美股市场页共享同一次请求与会话缓存
+    const data = await loadDataJson<T>(file, { fetcher })
     return { ok: true, data }
   } catch {
     return { ok: false, label }
@@ -1454,7 +1436,7 @@ function countNonNullReadings(readings: Partial<Record<ReadingKey, Reading | nul
 }
 
 /** 读取本站已有数据文件，计算各指标最新读数。 */
-export async function loadReadings(fetcher: typeof fetch = fetch): Promise<ReadingsResult> {
+export async function loadReadings(fetcher?: typeof fetch): Promise<ReadingsResult> {
   const [rawPub, rawBreadth, rawSlices, rawMacro, rawRates, rawFred] = await Promise.all([
     loadSource<PublicFile>(FILES.public, SOURCE_PUBLIC, fetcher),
     loadSource<BreadthFile>(FILES.breadth, SOURCE_BREADTH, fetcher),

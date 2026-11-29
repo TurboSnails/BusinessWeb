@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { loadDataJson } from '../../utils/dataJson'
 import type { MacroSnapshot } from './indicators'
 
 const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/$/, '')
@@ -60,9 +61,9 @@ export function useMacroSnapshot(): {
   useEffect(() => {
     alive.current = true
     if (cache) { if (liveState === 'idle') void fetchLive(); return () => { alive.current = false } }
-    fetch(`${import.meta.env.BASE_URL}data/macro-us.json`)
-      .then(r => { if (!r.ok) throw new Error(String(r.status)); return r.json() })
-      .then((d: MacroSnapshot) => { cache = d; liveState = 'idle'; if (alive.current) setSnap(d); return fetchLive() })
+    // 与宏观攻守、大师读数共享 macro-us.json 的请求与会话缓存
+    loadDataJson<MacroSnapshot>('macro-us.json')
+      .then(d => { cache = d; liveState = 'idle'; if (alive.current) setSnap(d); return fetchLive() })
       .catch(() => { if (alive.current) setError(true) })
     return () => { alive.current = false }
   }, [fetchLive, attempt])

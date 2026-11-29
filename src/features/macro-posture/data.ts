@@ -2,16 +2,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { computeNetLiquidity, isValidIsoDate, sanitizePoints } from '../macro-masters/readings'
 import { qualifiedBreadth, type Breadth } from '../us-market/model'
+import { loadDataJson } from '../../utils/dataJson'
 import type { DataState, MacroData, Market, MarketData, Metric, Window } from './types'
 
 type Tuple = [string, number]
 type Fetcher = typeof fetch
 type Freq = 'daily' | 'weekly' | 'monthly' | 'quarterly'
 
-const BASE = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? '/'
-const ROOT = `${BASE.endsWith('/') ? BASE : `${BASE}/`}data`
 const DAY = 86_400_000
-const FETCH_TIMEOUT_MS = 15_000
 
 export const FILES = {
   us: 'macro-us.json',
@@ -52,20 +50,13 @@ type Candidate = { points: Tuple[]; unit: string; source?: string; refs: string[
 
 // ---------- 读取 ----------
 
-async function readJson(id: FileId, fetcher: Fetcher): Promise<RawFile> {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
-  try {
-    const response = await fetcher(`${ROOT}/${FILES[id]}`, { cache: 'no-cache', signal: controller.signal })
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    const body: unknown = await response.json()
-    if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('结构异常')
-    const block = id === 'breadth' ? (body as RawFile).breadth : (body as RawFile).series
-    if (!block || typeof block !== 'object' || Array.isArray(block)) throw new Error('缺少数据分组')
-    return body as RawFile
-  } finally {
-    clearTimeout(timer)
-  }
+async function readJson(id: FileId, fetcher?: Fetcher): Promise<RawFile> {
+  // 与大师读数、美股市场页共享同一次请求与会话缓存（us-market-data.json 等大文件只下载、解析一次）
+  const body = await loadDataJson<unknown>(FILES[id], { fetcher })
+  if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('结构异常')
+  const block = id === 'breadth' ? (body as RawFile).breadth : (body as RawFile).series
+  if (!block || typeof block !== 'object' || Array.isArray(block)) throw new Error('缺少数据分组')
+  return body as RawFile
 }
 
 function toTuples(raw: unknown): Tuple[] {
@@ -360,7 +351,7 @@ function todayIso(): string {
  * 并行读取数据文件；单个文件失败时其余照常产出，并记入相关市场的 failedSources；
  * 全部失败或没有任何读数时抛错。asOf 为观测日期上限（之后的观测视为未来值丢弃）。
  */
-export async function loadMacroPostureData(fetcher: Fetcher = fetch, asOf?: string): Promise<MacroData> {
+export async function loadMacroPostureData(fetcher?: Fetcher, asOf?: string): Promise<MacroData> {
   const limit = asOf ?? todayIso()
   const ids = Object.keys(FILES) as FileId[]
   const results = await Promise.allSettled(ids.map(id => readJson(id, fetcher)))

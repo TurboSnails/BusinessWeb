@@ -7,6 +7,7 @@ import { checkQuality } from '../macro/quality'
 import { automaticRows } from '../market-cycle/automation'
 import { evaluate, type Evidence } from '../market-cycle/engine'
 import { breadthChange, compareReturns, decideMarket, freshness, macroReading, nyDate, periodReturn, qualifiedBreadth, recentDirection, relativeVolume, type Breadth, type MarketGroup, type MarketSlice, type Point } from './model'
+import { loadDataJson } from '../../utils/dataJson'
 import { FEED_FIELDS, FILES, mergeSnapshots, rateComponents, type Feed, type Snapshots } from './snapshots'
 import { withinYears } from './explain'
 import HistoryChart from './HistoryChart'
@@ -133,9 +134,8 @@ export default function UsMarketView() {
     const abort = new AbortController()
     const feeds = Object.entries(FILES) as [Feed, string][]
     Promise.allSettled(feeds.map(async ([key, file]) => {
-      const res = await fetch(`${import.meta.env.BASE_URL}data/${file}`, { cache: 'no-cache', signal: abort.signal })
-      if (!res.ok) throw new Error(file)
-      const data = await res.json()
+      // 与宏观攻守、大师读数共享请求与会话缓存；点「刷新快照」（attempt>0）时跳过会话缓存重新确认
+      const data = await loadDataJson<Record<string, unknown> | null>(file, { signal: abort.signal, fresh: attempt > 0 })
       const field = data?.[FEED_FIELDS[key]]
       if (key === 'slices' || key === 'auto' ? !Array.isArray(field) || field.length === 0 : !field || Array.isArray(field) || typeof field !== 'object' || Object.keys(field).length === 0) throw new Error(file)
       return [key, data] as const
