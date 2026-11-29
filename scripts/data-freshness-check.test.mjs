@@ -73,6 +73,8 @@ function healthyFiles(day = '2026-11-13') {
       cnConsensus: { ok: null, fetchedAt: null, error: '本次未运行' },
     }, items: [] },
     'public/data/portfolio-prices/index.json': { schemaVersion: 1, generatedAt: '2026-11-14T12:22:01Z', items: [{ symbol: 'AVGO', asOf: '2026-11-13' }] },
+    'public/data/jixing-table.json': { version: 1, asOf: '2026-11-13', rows: [] },
+    'public/data/etf-flow.json': { updated: '2026-11-14T07:00:00Z', series: [{ date: '2026-11-12', flow_all: 1 }, { date: '2026-11-13', flow_all: 2 }] },
     'public/data/dcf-prefill.json': { riskFree: { cn: { date: '2026-11-11', label: '中国10年期国债' } }, issues: [], items: [{ m: 'cn', c: '000001', pxDate: day }] },
     ...healthyShadows(day),
     '.github/workflows/demo.yml': "name: Demo job\non:\n  schedule:\n    - cron: '40 10 * * 1-5'\n",
@@ -289,6 +291,8 @@ test('healthy fixture: no alarm; known source stops are acknowledged, not alarme
     assert.deepEqual(known, ['cycle.fact.hsi.pe_history_5y_percentile', 'cycle.fact.spx.fwd_pe', 'nationalTeam.etfHolders', 'spread.us.forwardPe'])
     assert.equal(result.items.find(i => i.id === 'cycle.fact.all.hkd').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'portfolioPrices.index').status, 'ok')
+    assert.equal(result.items.find(i => i.id === 'jixing.table').status, 'ok')
+    assert.equal(result.items.find(i => i.id === 'etfFlow.series').status, 'ok')
     assert.equal(result.workflows[0].delay.last, 443)
     const md = renderMarkdown(result)
     assert.match(md, /结论：正常/)
@@ -500,4 +504,16 @@ test('macro-snapshot workflow: shadow step failures are deferred to a final fail
   assert.ok(idx('Commit if changed') < fail && idx('Deploy GitHub Pages') < fail)
   assert.match(steps[fail].body, /if: env\.SHADOW_FAILED != ''/)
   assert.match(steps[fail].body, /exit 1/)
+})
+
+test('A 股实验页：今天几星估值表与 ETF 资金流停更超过 3 个交易日即告警', async () => {
+  const files = healthyFiles()
+  files['public/data/jixing-table.json'] = { version: 1, asOf: '2026-11-03', rows: [] }
+  files['public/data/etf-flow.json'] = { updated: '2026-11-04T07:00:00Z', series: [{ date: '2026-11-03', flow_all: 1 }] }
+  await withRepo(files, async root => {
+    const gh = args => (args[0] === 'api' ? '[]' : '[]')
+    const result = await runFreshnessCheck({ root, now: NOW, gh })
+    assert.equal(result.items.find(i => i.id === 'jixing.table').status, 'stale')
+    assert.equal(result.items.find(i => i.id === 'etfFlow.series').status, 'stale')
+  })
 })

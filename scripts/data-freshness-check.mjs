@@ -484,6 +484,18 @@ function checkEarningsCalendar(root, now) {
 }
 
 /** 组合价格数据：索引的真实最新行情日期，5 个自然日内算新鲜。 */
+/** A 股实验页：今天几星估值表、ETF 资金净流入（2026-11-18 至 11-27 曾停更 8 个交易日未被发现） */
+function checkCnLabPages(root, now) {
+  const jixing = 'public/data/jixing-table.json'
+  const flow = 'public/data/etf-flow.json'
+  return [
+    ...guarded('jixing', jixing, () => [item({ id: 'jixing.table', group: 'A 股实验页', label: '今天几星 · A 股估值表 asOf', file: jixing, market: 'cn' },
+      judgeDate({ observed: readJson(root, jixing).asOf ?? null, market: 'cn', ...THRESHOLDS.dailyQuote, now }))]),
+    ...guarded('etfFlow', flow, () => [item({ id: 'etfFlow.series', group: 'A 股实验页', label: 'ETF 资金净流入最新交易日', file: flow, market: 'cn' },
+      judgeDate({ observed: readJson(root, flow).series?.at(-1)?.date ?? null, market: 'cn', ...THRESHOLDS.dailyQuote, now }))]),
+  ]
+}
+
 function checkPortfolioPrices(root, now) {
   const file = 'public/data/portfolio-prices/index.json'
   return guarded('portfolioPrices', file, () => {
@@ -557,6 +569,7 @@ export async function runDataChecks(root, now) {
     ...checkMethodReviews(root, now),
     ...checkEarningsCalendar(root, now),
     ...checkPortfolioPrices(root, now),
+    ...checkCnLabPages(root, now),
     ...await checkShadowRecords(root, now),
   ]
 }

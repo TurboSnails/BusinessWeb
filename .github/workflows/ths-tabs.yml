@@ -2,6 +2,7 @@ name: Update THS tabs
 
 # 「三方平台 · 同花顺」除市场情绪外的页签（市场、可转债、数据中心、港股通与AH、ETF资金）：收盘后各跑一次自己的脚本 scripts/ths-<页签>.mjs，
 # 产出 public/data/ths-tab-<页签>.json 与 data-raw/ths-tab-<页签>/。单个脚本失败只记警告，不影响其他页签。
+# 同一批顺带刷新实验页「ETF 资金流」（scripts/etf-flow-snapshot.mjs → public/data/etf-flow.json，同花顺原口径 T+1）。
 # 主触发接在「Update daily analysis」之后（北京 15:35 / 17:10）；兜底北京 18:30（龙虎榜数据约 18 点后公布）。
 on:
   workflow_run:
@@ -18,6 +19,8 @@ on:
     paths:
       - '.github/workflows/ths-tabs.yml'
       - 'scripts/ths-*.mjs'
+      - 'scripts/etf-flow-snapshot.mjs'
+      - 'scripts/lib/etf-flow.mjs'
   workflow_dispatch:
 
 permissions:
@@ -80,13 +83,15 @@ jobs:
             if [ "$left" -lt 60 ]; then echo "::warning::时间预算用完，跳过 $f 及之后的脚本"; break; fi
             run_tab_script "$f" "$left"
           done
+          left=$(( budget - SECONDS ))
+          if [ "$left" -ge 60 ]; then run_tab_script scripts/etf-flow-snapshot.mjs "$left"; else echo "::warning::时间预算用完，跳过 ETF 资金流"; fi
         env:
           JOB_MINUTES: '40' # 与上面的 timeout-minutes 保持一致
       - name: Restore any half-written JSON
         shell: bash
         # 脚本被超时杀掉时可能留下写了一半的文件：解析失败的一律还原成上一版，不提交坏文件
         run: |
-          for f in public/data/ths-tab-*.json $(git ls-files -m -o --exclude-standard 'data-raw/' | grep '\.json$' || true); do
+          for f in public/data/ths-tab-*.json public/data/etf-flow.json $(git ls-files -m -o --exclude-standard 'data-raw/' | grep '\.json$' || true); do
             [ -f "$f" ] || continue
             if ! node -e "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'))" "$f" 2>/dev/null; then
               echo "::warning::$f 不是合法 JSON，已还原"
@@ -98,7 +103,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add public/data/ths-tab-*.json data-raw/ths-tab-* 2>/dev/null || true
+          git add public/data/ths-tab-*.json public/data/etf-flow.json data-raw/ths-tab-* 2>/dev/null || true
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
