@@ -1,0 +1,448 @@
+{
+ "id": "L-073",
+ "date": "2026-11-30",
+ "prereg": "03a6ffdf",
+ "windows": {
+  "main": [
+   "1927-07",
+   "2023-10",
+   1156
+  ],
+  "etf": [
+   "2000-01",
+   "2026-10",
+   322
+  ]
+ },
+ "main": {
+  "MKT": {
+   "cagr": 0.0983,
+   "maxDd": -0.8367,
+   "sharpe": 0.426,
+   "post2011": 0.1165,
+   "turnover": 0
+  },
+  "EW": {
+   "cagr": 0.1061,
+   "maxDd": -0.8282,
+   "sharpe": 0.468,
+   "post2011": 0.1095,
+   "turnover": 0.14
+  },
+  "S1": {
+   "cagr": 0.1284,
+   "maxDd": -0.765,
+   "sharpe": 0.569,
+   "post2011": 0.1418,
+   "turnover": 2.66
+  },
+  "C1": {
+   "cagr": 0.1277,
+   "maxDd": -0.8452,
+   "sharpe": 0.545,
+   "post2011": 0.1485,
+   "turnover": 2.58
+  },
+  "C2": {
+   "cagr": 0.1013,
+   "maxDd": -0.7392,
+   "sharpe": 0.461,
+   "post2011": 0.1123,
+   "turnover": 2.09
+  }
+ },
+ "etf": {
+  "SPY": {
+   "cagr": 0.0817,
+   "maxDd": -0.5078,
+   "sharpe": 0.468,
+   "post2011": 0.1396
+  },
+  "EW": {
+   "cagr": 0.0894,
+   "maxDd": -0.4914,
+   "sharpe": 0.525,
+   "post2011": 0.1278
+  },
+  "S1": {
+   "cagr": 0.0942,
+   "maxDd": -0.4132,
+   "sharpe": 0.545,
+   "post2011": 0.1326
+  },
+  "C1": {
+   "cagr": 0.0878,
+   "maxDd": -0.4775,
+   "sharpe": 0.501,
+   "post2011": 0.1314
+  },
+  "C2": {
+   "cagr": 0.0889,
+   "maxDd": -0.4241,
+   "sharpe": 0.531,
+   "post2011": 0.1339
+  }
+ },
+ "rotateMonths": {
+  "C1": 967,
+  "C2": 317
+ },
+ "gates": {
+  "C1": {
+   "G1": false,
+   "G2": false,
+   "G3": false,
+   "G4": false,
+   "G5": false,
+   "G6": false
+  },
+  "C2": {
+   "G1": true,
+   "G2": false,
+   "G3": false,
+   "G4": false,
+   "G5": false,
+   "G6": true
+  }
+ },
+ "verdict": {
+  "C1": "证伪：不通过",
+  "C2": "证伪：不通过"
+ },
+ "failed": {
+  "C1": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6"
+  ],
+  "C2": [
+   "G2",
+   "G3",
+   "G4",
+   "G5"
+  ]
+ },
+ "lag": {
+  "S1": {
+   "cagr": 0.1259,
+   "maxDd": -0.7649,
+   "sharpe": 0.56
+  },
+  "C1": {
+   "cagr": 0.1204,
+   "maxDd": -0.8294,
+   "sharpe": 0.514
+  },
+  "C2": {
+   "cagr": 0.1062,
+   "maxDd": -0.7248,
+   "sharpe": 0.484
+  }
+ },
+ "placebo": {
+  "C1": 0.564,
+  "C2": 0.564
+ },
+ "g5": {
+  "C1": {
+   "year": "2003",
+   "sharpeC": 0.535,
+   "sharpeS1": 0.564
+  },
+  "C2": {
+   "year": "1931",
+   "cagrC": 0.1059,
+   "cagrMkt": 0.106
+  }
+ },
+ "explore": [
+  {
+   "id": "X1_bearCash",
+   "group": "X1",
+   "label": "熊市（24 个月为负）时改持国库券",
+   "cagr": 0.1217,
+   "maxDd": -0.4887,
+   "sharpe": 0.616,
+   "dSharpeS1": 0.047,
+   "dCagrMkt": 0.0234,
+   "dMaxDdMkt": 0.348,
+   "etfDCagrSpy": 0.0044,
+   "etfDMaxDdSpy": 0.2734,
+   "etfPost2011DCagrSpy": -0.0141
+  },
+  {
+   "id": "X1_bearEW",
+   "group": "X1",
+   "label": "熊市时改持等权",
+   "cagr": 0.1303,
+   "maxDd": -0.8361,
+   "sharpe": 0.554,
+   "dSharpeS1": -0.014,
+   "dCagrMkt": 0.032,
+   "dMaxDdMkt": 0.0006,
+   "etfDCagrSpy": 0.0089,
+   "etfDMaxDdSpy": 0.0285,
+   "etfPost2011DCagrSpy": -0.0094
+  },
+  {
+   "id": "X1_bearHighVol",
+   "group": "X1",
+   "label": "熊市且高波动才暂停（Daniel–Moskowitz）",
+   "cagr": 0.1281,
+   "maxDd": -0.8452,
+   "sharpe": 0.546,
+   "dSharpeS1": -0.022,
+   "dCagrMkt": 0.0298,
+   "dMaxDdMkt": -0.0086,
+   "etfDCagrSpy": 0.0079,
+   "etfDMaxDdSpy": 0.0303,
+   "etfPost2011DCagrSpy": -0.0082
+  },
+  {
+   "id": "X2_upOnly",
+   "group": "X2",
+   "label": "反向：强势才轮动",
+   "cagr": 0.1195,
+   "maxDd": -0.8535,
+   "sharpe": 0.506,
+   "dSharpeS1": -0.062,
+   "dCagrMkt": 0.0212,
+   "dMaxDdMkt": -0.0168,
+   "etfDCagrSpy": 0.0025,
+   "etfDMaxDdSpy": 0.0229,
+   "etfPost2011DCagrSpy": -0.0046
+  },
+  {
+   "id": "X2_maTiming",
+   "group": "X2",
+   "label": "参照：纯均线择时（跌破持国库券，其余大盘）",
+   "cagr": 0.0944,
+   "maxDd": -0.431,
+   "sharpe": 0.528,
+   "dSharpeS1": -0.041,
+   "dCagrMkt": -0.0039,
+   "dMaxDdMkt": 0.4056,
+   "etfDCagrSpy": -0.0017,
+   "etfDMaxDdSpy": 0.2909,
+   "etfPost2011DCagrSpy": -0.0518
+  },
+  {
+   "id": "X3_dispHigh",
+   "group": "X3",
+   "label": "板块离散度高才轮动",
+   "cagr": 0.1154,
+   "maxDd": -0.765,
+   "sharpe": 0.504,
+   "dSharpeS1": -0.065,
+   "dCagrMkt": 0.0171,
+   "dMaxDdMkt": 0.0717,
+   "etfDCagrSpy": 0.0149,
+   "etfDMaxDdSpy": 0.0947,
+   "etfPost2011DCagrSpy": -0.0029
+  },
+  {
+   "id": "X3_corrLow",
+   "group": "X3",
+   "label": "板块相关低才轮动",
+   "cagr": 0.1223,
+   "maxDd": -0.765,
+   "sharpe": 0.544,
+   "dSharpeS1": -0.025,
+   "dCagrMkt": 0.024,
+   "dMaxDdMkt": 0.0717,
+   "etfDCagrSpy": 0.0145,
+   "etfDMaxDdSpy": 0.0947,
+   "etfPost2011DCagrSpy": -0.0034
+  },
+  {
+   "id": "X4_tierDefRotate",
+   "group": "X4",
+   "label": "宏观偏防守才轮动（1950–2023）",
+   "cagr": 0.1199,
+   "maxDd": -0.4875,
+   "sharpe": 0.57,
+   "dSharpeS1": -0.085,
+   "dCagrMkt": 0.0086,
+   "dMaxDdMkt": 0.0158,
+   "etfDCagrSpy": null,
+   "etfDMaxDdSpy": null,
+   "etfPost2011DCagrSpy": null
+  },
+  {
+   "id": "X5_momLowVol",
+   "group": "X5",
+   "label": "动量前 5 中取低波 3 个",
+   "cagr": 0.1219,
+   "maxDd": -0.7325,
+   "sharpe": 0.58,
+   "dSharpeS1": 0.011,
+   "dCagrMkt": 0.0236,
+   "dMaxDdMkt": 0.1042,
+   "etfDCagrSpy": 0.0014,
+   "etfDMaxDdSpy": 0.1463,
+   "etfPost2011DCagrSpy": -0.0288
+  },
+  {
+   "id": "X6_skipHot",
+   "group": "X6",
+   "label": "剔除上月涨幅最大者",
+   "cagr": 0.1205,
+   "maxDd": -0.7391,
+   "sharpe": 0.541,
+   "dSharpeS1": -0.027,
+   "dCagrMkt": 0.0222,
+   "dMaxDdMkt": 0.0976,
+   "etfDCagrSpy": 0.0138,
+   "etfDMaxDdSpy": 0.1105,
+   "etfPost2011DCagrSpy": -0.0056
+  },
+  {
+   "id": "X7_partial",
+   "group": "X7",
+   "label": "每月只向目标走 1/3",
+   "cagr": 0.1261,
+   "maxDd": -0.7728,
+   "sharpe": 0.565,
+   "dSharpeS1": -0.004,
+   "dCagrMkt": 0.0279,
+   "dMaxDdMkt": 0.0638,
+   "etfDCagrSpy": 0.0112,
+   "etfDMaxDdSpy": 0.0689,
+   "etfPost2011DCagrSpy": -0.0092
+  },
+  {
+   "id": "X7_core50",
+   "group": "X7",
+   "label": "一半大盘 + 一半动量",
+   "cagr": 0.1139,
+   "maxDd": -0.803,
+   "sharpe": 0.508,
+   "dSharpeS1": -0.061,
+   "dCagrMkt": 0.0156,
+   "dMaxDdMkt": 0.0336,
+   "etfDCagrSpy": 0.0071,
+   "etfDMaxDdSpy": 0.0542,
+   "etfPost2011DCagrSpy": -0.0027
+  },
+  {
+   "id": "X8_dual",
+   "group": "X8",
+   "label": "双动量：板块跑输国库券的那份放现金",
+   "cagr": 0.1293,
+   "maxDd": -0.5119,
+   "sharpe": 0.643,
+   "dSharpeS1": 0.074,
+   "dCagrMkt": 0.031,
+   "dMaxDdMkt": 0.3247,
+   "etfDCagrSpy": 0.0041,
+   "etfDMaxDdSpy": 0.2183,
+   "etfPost2011DCagrSpy": -0.0173
+  },
+  {
+   "id": "X10_earlyBear",
+   "group": "X10",
+   "label": "早熊才轮动",
+   "cagr": 0.1028,
+   "maxDd": -0.8283,
+   "sharpe": 0.449,
+   "dSharpeS1": -0.12,
+   "dCagrMkt": 0.0045,
+   "dMaxDdMkt": 0.0084,
+   "etfDCagrSpy": 0.0027,
+   "etfDMaxDdSpy": 0.0206,
+   "etfPost2011DCagrSpy": -0.0067
+  }
+ ],
+ "states": {
+  "bear24": [
+   {
+    "name": "熊市（24 个月为负）",
+    "months": 189,
+    "annualized": -0.0127
+   },
+   {
+    "name": "非熊市",
+    "months": 967,
+    "annualized": 0.0358
+   }
+  ],
+  "ma10": [
+   {
+    "name": "跌破十个月均线",
+    "months": 317,
+    "annualized": 0.0123
+   },
+   {
+    "name": "均线之上",
+    "months": 839,
+    "annualized": 0.0337
+   }
+  ],
+  "disp": [
+   {
+    "name": "离散度高",
+    "months": 565,
+    "annualized": 0.0397
+   },
+   {
+    "name": "离散度低",
+    "months": 591,
+    "annualized": 0.0165
+   }
+  ],
+  "tier": [
+   {
+    "name": "宏观偏防守 / 防守",
+    "months": 300,
+    "annualized": 0.0295
+   },
+   {
+    "name": "其余档位",
+    "months": 585,
+    "annualized": 0.0247
+   }
+  ]
+ },
+ "dollar": {
+  "dollar": {
+   "cagr": 0.1037,
+   "maxDd": -0.5878,
+   "post2014": 0.0643
+  },
+  "half": {
+   "cagr": 0.1147,
+   "maxDd": -0.542,
+   "post2014": 0.0696
+  },
+  "us": {
+   "cagr": 0.1163,
+   "maxDd": -0.5031,
+   "post2014": 0.1026
+  },
+  "mom": {
+   "cagr": 0.116,
+   "maxDd": -0.5716,
+   "post2014": 0.0752
+  }
+ },
+ "current": {
+  "state": {
+   "C1": "轮动",
+   "C2": "大盘"
+  },
+  "picks": [
+   "XLE",
+   "XLK",
+   "XLV"
+  ],
+  "spy24m": 0.35966516187657976,
+  "kfPicks2023_10": [
+   "BusEq",
+   "Manuf",
+   "Shops"
+  ]
+ }
+}
