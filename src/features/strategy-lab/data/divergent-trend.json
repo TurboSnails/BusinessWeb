@@ -1,0 +1,546 @@
+{
+ "ledger": "L-071",
+ "date": "2026-11-30",
+ "prereg": "8d0f4349",
+ "window": [
+  "1973-03",
+  "2026-10"
+ ],
+ "foundBetter": false,
+ "verdicts": {
+  "C1": "不稳定",
+  "C2": "不稳定"
+ },
+ "rules": {
+  "hold": {
+   "cagr": 0.1109,
+   "maxDd": -0.489475,
+   "sharpe": 0.5531,
+   "avgExposure": 1.0,
+   "dailyMaxDd": -0.552506,
+   "dailyCagr": 0.110514,
+   "lateCagr": 0.111361,
+   "lateMaxDd": -0.489475,
+   "firstCagr": 0.138527,
+   "secondCagr": 0.083942,
+   "stressCagr": 0.1109,
+   "dropYear": "1973",
+   "dropCagr": 0.116122,
+   "dropHoldCagr": 0.116122
+  },
+  "v22": {
+   "cagr": 0.100582,
+   "maxDd": -0.199928,
+   "sharpe": 0.701,
+   "avgExposure": 0.6769,
+   "dailyMaxDd": -0.329859,
+   "dailyCagr": 0.10138,
+   "lateCagr": 0.098289,
+   "lateMaxDd": -0.219304,
+   "firstCagr": 0.119965,
+   "secondCagr": 0.081541,
+   "stressCagr": 0.099784,
+   "dropYear": "2008",
+   "dropCagr": 0.105355,
+   "dropHoldCagr": 0.123671
+  },
+  "M13": {
+   "cagr": 0.115351,
+   "maxDd": -0.259724,
+   "sharpe": 0.6917,
+   "avgExposure": 0.8799,
+   "dailyMaxDd": -0.413339,
+   "dailyCagr": 0.114975,
+   "lateCagr": 0.112322,
+   "lateMaxDd": -0.283725,
+   "firstCagr": 0.133084,
+   "secondCagr": 0.097904,
+   "stressCagr": 0.113217,
+   "dropYear": "2008",
+   "dropCagr": 0.121429,
+   "dropHoldCagr": 0.123671
+  },
+  "C1": {
+   "cagr": 0.121477,
+   "maxDd": -0.324368,
+   "sharpe": 0.6235,
+   "avgExposure": 1.0814,
+   "dailyMaxDd": -0.42289,
+   "dailyCagr": 0.119386,
+   "lateCagr": 0.119505,
+   "lateMaxDd": -0.336609,
+   "firstCagr": 0.140922,
+   "secondCagr": 0.102397,
+   "stressCagr": 0.116765,
+   "dropYear": "2008",
+   "dropCagr": 0.128902,
+   "dropHoldCagr": 0.123671
+  },
+  "C2": {
+   "cagr": 0.112838,
+   "maxDd": -0.298949,
+   "sharpe": 0.6574,
+   "avgExposure": 0.8923,
+   "dailyMaxDd": -0.413339,
+   "dailyCagr": 0.113141,
+   "lateCagr": 0.11215,
+   "lateMaxDd": -0.283725,
+   "firstCagr": 0.13176,
+   "secondCagr": 0.094241,
+   "stressCagr": 0.110633,
+   "dropYear": "2008",
+   "dropCagr": 0.11961,
+   "dropHoldCagr": 0.123671
+  }
+ },
+ "gates": {
+  "C1": {
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G5": true,
+   "G6": true,
+   "G7": true,
+   "G4": false
+  },
+  "C2": {
+   "G1": true,
+   "G2": true,
+   "G3": true,
+   "G5": false,
+   "G6": false,
+   "G7": false,
+   "G4": false
+  }
+ },
+ "placebo": {
+  "C1": {
+   "p": 0.0595,
+   "pHolm": 0.119,
+   "n": 621,
+   "median": 0.108428
+  },
+  "C2": {
+   "p": 0.994,
+   "pHolm": 0.994,
+   "n": 2000,
+   "median": 0.115642
+  }
+ },
+ "c2": {
+  "overrides": 32,
+  "belowMonths": 176,
+  "changedMonths": 25
+ },
+ "constExposure": {
+  "C1": {
+   "exposure": 1.0814,
+   "cagr": 0.114285,
+   "maxDd": -0.520255,
+   "sharpe": 0.544093
+  },
+  "M13": {
+   "exposure": 0.8799,
+   "cagr": 0.103721,
+   "maxDd": -0.442588,
+   "sharpe": 0.553062
+  },
+  "E5c": {
+   "exposure": 1.1248,
+   "cagr": 0.116047,
+   "maxDd": -0.536071,
+   "sharpe": 0.539832
+  }
+ },
+ "explore": {
+  "E1_1.0_0.0": {
+   "cagr": 0.104192,
+   "maxDd": -0.249732,
+   "lateCagr": 0.101543,
+   "avgExposure": 0.7267,
+   "dailyMaxDd": -0.337958,
+   "meetsObjective": false,
+   "beatsM13": false
+  },
+  "E1_1.0_0.3": {
+   "cagr": 0.107071,
+   "maxDd": -0.25072,
+   "lateCagr": 0.105331,
+   "avgExposure": 0.8087,
+   "dailyMaxDd": -0.337958,
+   "meetsObjective": false,
+   "beatsM13": false
+  },
+  "E1_1.0_0.5": {
+   "cagr": 0.108583,
+   "maxDd": -0.286413,
+   "lateCagr": 0.107461,
+   "avgExposure": 0.8634,
+   "dailyMaxDd": -0.337958,
+   "meetsObjective": false,
+   "beatsM13": false
+  },
+  "E1_1.0_0.7": {
+   "cagr": 0.109764,
+   "maxDd": -0.374167,
+   "lateCagr": 0.109269,
+   "avgExposure": 0.918,
+   "dailyMaxDd": -0.424429,
+   "meetsObjective": false,
+   "beatsM13": false
+  },
+  "E1_1.15_0.0": {
+   "cagr": 0.11071,
+   "maxDd": -0.285869,
+   "lateCagr": 0.107634,
+   "avgExposure": 0.8357,
+   "dailyMaxDd": -0.381399,
+   "meetsObjective": false,
+   "beatsM13": false
+  },
+  "E1_1.15_0.3": {
+   "cagr": 0.113606,
+   "maxDd": -0.286917,
+   "lateCagr": 0.111443,
+   "avgExposure": 0.9177,
+   "dailyMaxDd": -0.381399,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E1_1.15_0.5": {
+   "cagr": 0.115127,
+   "maxDd": -0.291459,
+   "lateCagr": 0.113585,
+   "avgExposure": 0.9724,
+   "dailyMaxDd": -0.381399,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E1_1.15_0.7": {
+   "cagr": 0.116315,
+   "maxDd": -0.378593,
+   "lateCagr": 0.115403,
+   "avgExposure": 1.027,
+   "dailyMaxDd": -0.429808,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E1_1.15_1.0": {
+   "cagr": 0.117458,
+   "maxDd": -0.493087,
+   "lateCagr": 0.117507,
+   "avgExposure": 1.109,
+   "dailyMaxDd": -0.556688,
+   "meetsObjective": false,
+   "beatsM13": false
+  },
+  "E1_1.3_0.0": {
+   "cagr": 0.117035,
+   "maxDd": -0.32095,
+   "lateCagr": 0.113522,
+   "avgExposure": 0.9447,
+   "dailyMaxDd": -0.42289,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E1_1.3_0.3": {
+   "cagr": 0.119947,
+   "maxDd": -0.322048,
+   "lateCagr": 0.117352,
+   "avgExposure": 1.0267,
+   "dailyMaxDd": -0.42289,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E1_1.3_0.7": {
+   "cagr": 0.122672,
+   "maxDd": -0.383031,
+   "lateCagr": 0.121333,
+   "avgExposure": 1.136,
+   "dailyMaxDd": -0.435229,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E1_1.3_1.0": {
+   "cagr": 0.123821,
+   "maxDd": -0.496709,
+   "lateCagr": 0.123449,
+   "avgExposure": 1.218,
+   "dailyMaxDd": -0.560903,
+   "meetsObjective": false,
+   "beatsM13": false
+  },
+  "E2": {
+   "cagr": 0.117631,
+   "maxDd": -0.3915,
+   "lateCagr": 0.120349,
+   "avgExposure": 1.1211,
+   "dailyMaxDd": -0.432887,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E3": {
+   "cagr": 0.124742,
+   "maxDd": -0.380858,
+   "lateCagr": 0.124575,
+   "avgExposure": 1.1671,
+   "dailyMaxDd": -0.436993,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E4": {
+   "cagr": 0.117775,
+   "maxDd": -0.326688,
+   "lateCagr": 0.119,
+   "avgExposure": 1.073,
+   "dailyMaxDd": -0.42289,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E5a": {
+   "cagr": 0.122092,
+   "maxDd": -0.450772,
+   "lateCagr": 0.120795,
+   "avgExposure": 1.1683,
+   "dailyMaxDd": -0.522919,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E5b": {
+   "cagr": 0.1202,
+   "maxDd": -0.398441,
+   "lateCagr": 0.115858,
+   "avgExposure": 1.1584,
+   "dailyMaxDd": -0.42289,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E5c": {
+   "cagr": 0.130267,
+   "maxDd": -0.324368,
+   "lateCagr": 0.12781,
+   "avgExposure": 1.1248,
+   "dailyMaxDd": -0.42289,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E6a": {
+   "cagr": 0.122921,
+   "maxDd": -0.324368,
+   "lateCagr": 0.122194,
+   "avgExposure": 1.0888,
+   "dailyMaxDd": -0.42289,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E6b": {
+   "cagr": 0.12026,
+   "maxDd": -0.42319,
+   "lateCagr": 0.118055,
+   "avgExposure": 1.1224,
+   "dailyMaxDd": -0.464594,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E7": {
+   "cagr": 0.112979,
+   "maxDd": -0.257813,
+   "lateCagr": 0.10996,
+   "avgExposure": 0.8448,
+   "dailyMaxDd": -0.413339,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E8a": {
+   "cagr": 0.123824,
+   "maxDd": -0.324368,
+   "lateCagr": 0.121729,
+   "avgExposure": 1.0814,
+   "dailyMaxDd": null,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E8b": {
+   "cagr": 0.114874,
+   "maxDd": -0.259724,
+   "lateCagr": 0.113287,
+   "avgExposure": 0.8799,
+   "dailyMaxDd": null,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E10a": {
+   "cagr": 0.114478,
+   "maxDd": -0.344904,
+   "lateCagr": 0.111372,
+   "avgExposure": 0.9375,
+   "dailyMaxDd": -0.415981,
+   "meetsObjective": true,
+   "beatsM13": false
+  },
+  "E10b": {
+   "cagr": 0.116438,
+   "maxDd": -0.261311,
+   "lateCagr": 0.11368,
+   "avgExposure": 0.9038,
+   "dailyMaxDd": -0.413339,
+   "meetsObjective": true,
+   "beatsM13": true
+  },
+  "E10c": {
+   "cagr": 0.116796,
+   "maxDd": -0.259724,
+   "lateCagr": 0.113579,
+   "avgExposure": 0.8872,
+   "dailyMaxDd": -0.413339,
+   "meetsObjective": true,
+   "beatsM13": true
+  }
+ },
+ "options": {
+  "window": [
+   "1990-02",
+   "2026-10"
+  ],
+  "rules": {
+   "hold": {
+    "cagr": 0.111126,
+    "maxDd": -0.509488
+   },
+   "E9a": {
+    "cagr": 0.078109,
+    "maxDd": -0.389154
+   },
+   "E9b": {
+    "cagr": 0.091658,
+    "maxDd": -0.514701
+   },
+   "E9c": {
+    "cagr": 0.088098,
+    "maxDd": -0.511471
+   },
+   "E9d0": {
+    "cagr": 0.119505,
+    "maxDd": -0.317412
+   },
+   "E9d": {
+    "cagr": 0.094523,
+    "maxDd": -0.329011
+   }
+  },
+  "pputShare": 0.6304
+ },
+ "early": {
+  "hold": {
+   "cagr": 0.118049,
+   "maxDd": -0.413703,
+   "lateCagr": 0.118204,
+   "lateMaxDd": -0.413703
+  },
+  "C1": {
+   "cagr": 0.130228,
+   "maxDd": -0.384182,
+   "lateCagr": 0.114734,
+   "lateMaxDd": -0.454319
+  }
+ },
+ "episodes": [
+  {
+   "peak": "1973-02",
+   "trough": "1974-12",
+   "down": {
+    "hold": -0.3695,
+    "M13": -0.1536,
+    "C1": -0.2434,
+    "C2": -0.1859
+   },
+   "rebound": {
+    "hold": 0.3791,
+    "M13": 0.1758,
+    "C1": 0.2473,
+    "C2": 0.1758
+   }
+  },
+  {
+   "peak": "1987-08",
+   "trough": "1987-12",
+   "down": {
+    "hold": -0.2597,
+    "M13": -0.2597,
+    "C1": -0.3244,
+    "C2": -0.2597
+   },
+   "rebound": {
+    "hold": 0.1875,
+    "M13": 0.1531,
+    "C1": 0.1335,
+    "C2": 0.1577
+   }
+  },
+  {
+   "peak": "2000-08",
+   "trough": "2003-02",
+   "down": {
+    "hold": -0.4151,
+    "M13": -0.2239,
+    "C1": -0.2756,
+    "C2": -0.2989
+   },
+   "rebound": {
+    "hold": 0.3883,
+    "M13": 0.3597,
+    "C1": 0.3884,
+    "C2": 0.3629
+   }
+  },
+  {
+   "peak": "2007-10",
+   "trough": "2009-03",
+   "down": {
+    "hold": -0.4895,
+    "M13": -0.2311,
+    "C1": -0.2965,
+    "C2": -0.2579
+   },
+   "rebound": {
+    "hold": 0.5567,
+    "M13": 0.3109,
+    "C1": 0.4842,
+    "C2": 0.3151
+   }
+  },
+  {
+   "peak": "2020-02",
+   "trough": "2020-03",
+   "down": {
+    "hold": -0.1888,
+    "M13": -0.2088,
+    "C1": -0.2459,
+    "C2": -0.2088
+   },
+   "rebound": {
+    "hold": 0.4994,
+    "M13": 0.358,
+    "C1": 0.4882,
+    "C2": 0.358
+   }
+  },
+  {
+   "peak": "2021-12",
+   "trough": "2022-10",
+   "down": {
+    "hold": -0.1924,
+    "M13": -0.132,
+    "C1": -0.1375,
+    "C2": -0.14
+   },
+   "rebound": {
+    "hold": 0.1645,
+    "M13": 0.0999,
+    "C1": 0.1482,
+    "C2": 0.0978
+   }
+  }
+ ],
+ "trials": 34
+}
