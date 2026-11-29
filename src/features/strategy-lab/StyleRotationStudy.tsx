@@ -160,7 +160,7 @@ export default function StyleRotationStudy(): JSX.Element {
       </TableWrap>
       <ul className="ss-list">
         <li>海外两个市场都支持轮动，而且这次第一次在新数据上比过「一直持有」：除美国发达市场 R1 比一直持有高 {signed(data.confirm.markets.dxus.R1.dS_static ?? 0)}，R2 高 {signed(data.confirm.markets.dxus.R2.dS_static ?? 0)}；新兴市场 R2 高 {signed(data.confirm.markets.em.R2.dS_static ?? 0)}，R1 持平。</li>
-        <li>美国反过来：R1 比等权低 {signed(data.confirm.markets.us.R1.dS ?? 0)}，R2 低 {signed(data.confirm.markets.us.R2.dS ?? 0)}，都不如一直持有。这三年美国大盘价值腿涨了约 144%，风格领先者换得太快，12 个月回看总是追在后面。</li>
+        <li>美国反过来：R1 比等权低 {Math.abs(data.confirm.markets.us.R1.dS ?? 0).toFixed(3)}，R2 低 {Math.abs(data.confirm.markets.us.R2.dS ?? 0).toFixed(3)}，都不如一直持有。这三年美国大盘价值腿涨了约 144%，风格领先者换得太快，12 个月回看总是追在后面。</li>
         <li>这段是大牛市，三个市场夏普都在 1 以上，35 个月的差别抽样误差很大：解封前估计，即使规则真有一半的历史效果，判为不确认的可能也有约四成。所以 R2 确认、R1 幅度不足都只是方向上的证据。</li>
         <li>如实说明：写确认预注册时，风格雷达已经显示过 2025-11 至 2026-10 风格 ETF 的 12 个月收益，和锁箱后段相关；规则与门槛沿用 L-042，没有改动。</li>
       </ul>

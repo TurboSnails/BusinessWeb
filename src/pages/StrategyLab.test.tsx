@@ -270,7 +270,8 @@ describe('研究中页签', () => {
     const s = LAB_STUDIES.find(x => x.id === 'lab-etf-timing-confirm')
     expect(s?.status).toBe('fail')
     expect(s?.statusText).toBe('不通过')
-    expect(s?.summary.startsWith('不通过：同样平均仓位下波动没有降低（15 个指数里 0 个）')).toBe(true)
+    expect(s?.summary.startsWith('不通过：收益与回撤都过关的只有 5/15 个指数（确认需 9 个）')).toBe(true)
+    expect(s?.summary).toContain('同仓位下波动没有降低（0/15）')
     expect(s?.summary).toContain('预注册等级为「部分确认」')
   })
 

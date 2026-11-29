@@ -126,7 +126,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-defensive-trend', tab: 'vol', group: 'assets', title: '防守部分放趋势过滤的债券（14 国）', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '债券趋势择时有价值（14 国全改善、安慰剂 p 0.006），但利率上行期仍比现金每年少 1.4 个百分点；防守部分继续放现金。', Component: DefensiveTrendStudy },
   { id: 'lab-vol-confirm', tab: 'vol', group: 'cap', title: '降低波动（旧目标）：确认检验与决定', date: '2026-11-25', status: 'partial', statusText: '部分成立', summary: '波动率目标不纳入规则；最可靠的是美股上限取 80%。', Component: VolConfirmStudy },
   { id: 'lab-multi-asset', tab: 'vol', group: 'assets', title: '多资产降波动（股、债、金）', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '两个候选都不通过；降波动继续用调低上限。', Component: MultiAssetStudy },
-  { id: 'lab-vol-target', tab: 'vol', group: 'cap', title: '波动率目标：市场越乱，仓位越低', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '回撤明显更浅，但按事先门槛差一点不通过。', Component: VolTargetStudy },
+  { id: 'lab-vol-target', tab: 'vol', group: 'cap', title: '波动率目标：市场越乱，仓位越低', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '回撤明显更浅，但训练期夏普差 0.002 没到门槛，夏普提高也不显著（校正后 p 1.00），不通过。', Component: VolTargetStudy },
   { id: 'lab-tier-switch', tab: 'rotate', group: 'industry', title: '按宏观档位切换行业：偏防守买防守行业，偏进攻买进攻行业', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '防守侧换防守行业方向对，进攻侧换进攻行业在每段历史都拖后腿；合起来几乎没有好处，还不如一直放防守行业。股票部分维持全买宽基。', Component: TierSwitchStudy },
   { id: 'lab-gsr-vix', tab: 'vol', group: 'lever', title: '金银比 + 波动双高时美股加仓，反转初期换白银', date: '2026-11-29', status: 'fail', statusText: '不通过', summary: '双高后加到 1.3 倍年化更高（13.3% 对 M13 11.5%），但 2009 年回撤深 6.9 个百分点；加仓部分换白银（14.4%，回撤同 M13）历史没被证伪，但数据都看过，按规则不能采用。', Component: GsrVixStudy },
   { id: 'lab-spx-qqq-tilt', tab: 'vol', group: 'lever', title: '股票部分 30% 大盘成长倾斜，与深度回调后有限加杠杆（1.3 倍）', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '成长倾斜的波动、回撤几乎和大盘一样（17.95% 对 17.96%，−83.7% 对 −84.1%），没降波动；回调后加到 1.3 倍回撤更深、风险调整后更差。代用品比纳指 100 温和，不能直接外推。两个都不通过，不改仓位规则。', Component: SpxQqqTiltStudy },
@@ -136,8 +136,8 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-liquidity-defense', tab: 'cn', group: 'timing', title: 'A 股流动性踩踏防守：跌停潮、冲击成本飙升时减仓', date: '2026-11-28', status: 'partial', statusText: '部分成立', summary: '跌停潮出现就减到半仓一个月：夏普 0.485 → 0.549、最大回撤 −72% → −59%，两段都有效，但时机检验不显著；冲击成本写法不稳定。不改仓位规则。', Component: LiquidityDefenseStudy },
   { id: 'lab-dead-cat-bounce', tab: 'cn', group: 'select', title: 'A 股暴跌后反弹（死猫跳）回避', date: '2026-11-28', status: 'fail', statusText: '不晋级', summary: '反弹股之后 60 日确实跑输，但剔除它们回撤反而更深（−48.4% → −50.6%）、扣成本不赚，两个写法都不晋级；威科夫完整形态只出现 7 次，结案；截图里「做空胜率 77%」在原始资料中不存在。', Component: DeadCatBounceStudy },
   { id: 'lab-theme-pe-cn', tab: 'cn', group: 'select', title: 'A 股主线行业 + 估值过滤', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '检验的是申万一级行业，不是概念题材。持续主线波动 26.0%（行业等权 22.8%）、夏普 0.11（0.24）；每月主线夏普 −0.02；估值过滤增量不稳健。两个都不通过。', Component: ThemePeCnStudy },
-  { id: 'lab-etf-timing-confirm', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」：2005–2010 年确认检验', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：同样平均仓位下波动没有降低（15 个指数里 0 个），达不到「同等暴露降低波动」的目标。预注册等级为「部分确认」：2008 年回撤更浅（13/15 收益和回撤都不差，时机检验 p 0.0008），但 11/15 为回填指数、相对一直持有收益代价仍在。不改仓位规则，影子运行照常以同仓位静态组合为对照。', Component: EtfTimingConfirmStudy },
-  { id: 'lab-erp-timing-cn', tab: 'cn', group: 'timing', title: 'A 股股债性价比（ERP）三档仓位：历史核对', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：六道判定条件全部未过（波动比同平均仓位只低 0.8%，0.992，门槛 0.95），好处只来自 2015 年股灾；只用盈利收益率不比它差，减国债没有增量。预注册等级为「不稳定」。已建的前推记录在后台自动继续，不影响仓位；ERP 只作展示。', Component: ErpTimingCnStudy },
+  { id: 'lab-etf-timing-confirm', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」：2005–2010 年确认检验', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：收益与回撤都过关的只有 5/15 个指数（确认需 9 个）。预注册等级为「部分确认」：同样平均仓位下 2008 年回撤更浅（13/15 收益和回撤都不差，时机检验 p 0.0008），但同仓位下波动没有降低（0/15），11/15 为回填指数、相对一直持有收益代价仍在。不改仓位规则，影子运行照常以同仓位静态组合为对照。', Component: EtfTimingConfirmStudy },
+  { id: 'lab-erp-timing-cn', tab: 'cn', group: 'timing', title: 'A 股股债性价比（ERP）三档仓位：历史核对', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：六道判定条件全部未过（波动比同平均仓位只低 0.8%，0.992，门槛 0.95），好处主要来自 2015 年股灾一段（去掉它就不再少亏）；只用盈利收益率不比它差，减国债没有增量。预注册等级为「不稳定」。已建的前推记录在后台自动继续，不影响仓位；ERP 只作展示。', Component: ErpTimingCnStudy },
   { id: 'lab-lowvol-core-cn', tab: 'cn', group: 'select', title: 'A 股防守核心：红利低波替代或 30% 倾斜沪深 300', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：满仓换成红利低波，波动只比沪深 300 低 5.8%（门槛 15%），回撤浅 3.5 个百分点（门槛 5）；大跌时少亏几乎全部来自 2021–2023 一段，去掉它就比「少买宽基」还多跌。预注册等级为「不稳定」，按要求归不通过、不建前推记录；A 股核心持仓不变。', Component: LowvolCoreCnStudy },
   { id: 'lab-etf-volume', tab: 'cn', group: 'timing', title: 'A 股 ETF 择时加成交量', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '三种成交量条件都没有帮助。', Component: EtfVolumeStudy },
 ]
@@ -279,7 +279,7 @@ export default function StrategyLab(): JSX.Element {
           <>
             <section className="lab-overview" aria-labelledby="lab-all-title">
               <h2 id="lab-all-title" className="lab-overview__title">全部研究</h2>
-              <p className="lab-overview__hint">有效的（通过、部分成立、审计与核查）在上，按日期从新到旧；不通过的折叠在下面。点卡片看完整研究。</p>
+              <p className="lab-overview__hint">通过、部分成立、审计与核查的在上，按日期从新到旧；不通过的折叠在下面。点卡片看完整研究。</p>
               <div data-testid="lab-cards">
                 <ol className="lab-rcards">
                   {latestKept.map(s => <StudyCard key={s.id} study={s} onOpen={() => go(s.tab, s.id)} />)}
