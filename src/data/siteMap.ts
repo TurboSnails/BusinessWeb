@@ -64,7 +64,6 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/pulse', label: '全球行情', short: '指数热力图与 A 股走势', desc: '全球指数热力图、A 股指数 K 线与成交', minor: true },
       { path: '/daily-analysis', label: 'A股每日复盘', short: '涨跌停、连板与资金', desc: '自动获取 A 股行情、涨跌停与连板复盘', minor: true },
       { path: '/sector-rotation', label: 'A 股板块轮动', short: 'A 股板块强弱与轮动', desc: '行业板块的相对强弱与轮动阶段', minor: true },
-      { path: '/invest/us-data', label: '美股数据', short: '异动、新股、板块与情绪', desc: '美股异动榜、新股上市日历、行业与主题 ETF 区间涨跌、Cboe 全市场看跌 / 看涨比', minor: true },
       { path: '/limit-up-analysis', label: '涨停板块', short: '每日涨停按概念归类', desc: '每日涨停股按概念板块归类，含连板与涨停原因', minor: true },
     ],
   },
@@ -76,6 +75,7 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/industry-landscape', label: '产业格局', short: '行业结构、龙头与格局', desc: '固态电池、半导体、AI算力、AI应用、机器人、军工、新能源车、光伏储能、核电电网、创新药、低空与商业航天、消费电子、白酒、银行、新材料、前沿科技，和一页纸主题研究卡' },
       { path: '/future-trends', label: '主题研究', short: '按主题看产业链与公司', desc: 'AI、智驾、机器人、固态电池、创新药、航空航天、新能源等主题的产业链、核心公司与逐家研究' },
       { path: '/research-notes', label: '公司研究', short: '公司库与个股查询', desc: '美股、港股、A 股公司库、个股查询、林奇六分类与研究方法' },
+      { path: '/invest/us-data', label: '美股数据中心', short: '个股、异动、期权与资金一处看', desc: '美股公开数据一处看：个股分析（多周期 K 线、新闻、评级、内部人交易、做空）、涨跌幅与成交量异动、板块追踪、新股上市、期权与资金、公司事件、资讯与存储芯片价格；不构成买卖建议' },
       { path: '/earnings', label: '财报前瞻', short: '财报日、预期与待验证', desc: '公司库未来六周财报日历（盘前 / 盘后、是否确认）、一致预期与近四季超预期幅度、已公布结果，附站内评级、三情景与「这次要验证什么」' },
       { path: '/invest/national-team', label: '国家队持仓', short: '汇金证金社保持仓变化', desc: '汇金、证金、社保等持有哪些 A 股：按机构、行业、个股看持仓与季度变化' },
       { path: '/invest/ai-token-economics', label: 'AI 降价与利润', short: 'Token 用量、降价与毛利', desc: 'Ramp 企业样本的 Token 用量、支出与价格变化，OpenAI / Anthropic 收入集中度、单位毛利敏感性与跟踪清单；数据整理自 AI 对话，待独立核实' },
@@ -232,7 +232,7 @@ const PAGE_PINYIN: Record<string, string> = {
   综合投资策略框架: 'zhtzclkj', 'A 股观察池（AI 扩散）': 'aggccai', 美股观察池: 'mggcc',
   '每日分析 · 历史旧版': 'mrfxlsjb', 从这里开始: 'czlks', 'Human 3.0 人生规划': 'human30rsgh',
   书的目录: 'sdml', 网格记录: 'wgjl', 'ETF 复盘 · 旧版': 'etffpjb', 'Train 策略': 'traincl', 全栈学习路线: 'qzxxlx',
-  'dev-team 使用说明': 'devteamsysm', 美股数据: 'mgsj',
+  'dev-team 使用说明': 'devteamsysm', 美股数据中心: 'mgsjzx',
 }
 
 const withPinyin = (page: SearchablePage): SearchablePage => {

@@ -121,3 +121,31 @@
   .usdc-symbol { min-height: 44px; }
   .usdc-sector-table thead button { min-height: 44px; }
 }
+
+/* ===== 数据中心框架：左侧功能清单 + 右侧内容（2026-11-29） ===== */
+.usdc-shell { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 24px; align-items: start; }
+.usdc-nav { position: sticky; top: 76px; display: flex; flex-direction: column; gap: 14px; max-height: calc(100vh - 96px); overflow-y: auto; padding: 4px 4px 12px 0; }
+.usdc-nav__label { margin: 0 0 4px; padding: 0 10px; font-size: .74rem; font-weight: 700; letter-spacing: .06em; color: var(--text-secondary); }
+.usdc-nav__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.usdc-nav__item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 8px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--text-primary); font: inherit; font-size: .9rem; text-align: left; cursor: pointer; }
+.usdc-nav__item:hover { background: var(--system-gray6, #f2f2f0); }
+.usdc-nav__item[aria-current='page'] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 650; }
+.usdc-nav__item svg { flex: 0 0 auto; opacity: .8; }
+.usdc-main { min-width: 0; }
+.usdc-main__head { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--cs-line, #e6e1d6); }
+.usdc-main__head h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.usdc-main__head p { margin: 0; font-size: .86rem; color: var(--text-secondary); line-height: 1.6; }
+.usdc-status { color: var(--text-secondary); }
+.usdc-linkpanel { padding: 16px 18px; border: 1px solid var(--cs-line, #e6e1d6); border-radius: 10px; background: var(--cs-card-bg, #fffdf8); }
+.usdc-linkpanel p { margin: 0 0 12px; line-height: 1.7; }
+.usdc-linkpanel__go { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+
+@media (max-width: 860px) {
+  .usdc-shell { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .usdc-nav { position: sticky; top: 56px; z-index: 5; flex-direction: row; gap: 10px; max-height: none; overflow-x: auto; overflow-y: hidden; padding: 6px 0 8px; background: var(--bg-primary, #faf7f0); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .usdc-nav::-webkit-scrollbar { display: none; }
+  .usdc-nav__group { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+  .usdc-nav__label { padding: 0 2px 0 0; white-space: nowrap; }
+  .usdc-nav__list { display: flex; gap: 4px; }
+  .usdc-nav__item { width: auto; white-space: nowrap; border: 1px solid var(--cs-line, #e6e1d6); border-radius: 999px; padding: 6px 12px; }
+}

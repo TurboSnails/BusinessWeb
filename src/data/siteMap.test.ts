@@ -73,13 +73,13 @@ describe('INVEST_GROUPS', () => {
   })
 
   it('观察盘一页看完：/watch 与综合策略是主入口，Train 策略是独立的 ETF 工具；宏观、全球、A股复盘、板块、涨停都是细节页', () => {
-    expect(paths('watch')).toEqual(['/watch', '/invest/strategy', '/train/', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/daily-analysis', '/sector-rotation', '/invest/us-data', '/limit-up-analysis'])
+    expect(paths('watch')).toEqual(['/watch', '/invest/strategy', '/train/', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
     const watch = INVEST_GROUPS.find(g => g.id === 'watch')!
     expect(watch.links.filter(l => !l.minor).map(l => l.path)).toEqual(['/watch', '/invest/strategy', '/train/'])
   })
 
   it('分析筛选从行业到公司，不放带具体买卖建议的观察池', () => {
-    expect(paths('research')).toEqual(['/industry-landscape', '/future-trends', '/research-notes', '/earnings', '/invest/national-team', '/invest/ai-token-economics'])
+    expect(paths('research')).toEqual(['/industry-landscape', '/future-trends', '/research-notes', '/invest/us-data', '/earnings', '/invest/national-team', '/invest/ai-token-economics'])
     expect(INVEST_GROUPS.find(g => g.id === 'research')!.links.find(l => l.path === '/future-trends')!.label).toBe('主题研究')
   })
 

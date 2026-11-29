@@ -38,7 +38,7 @@ describe('InvestHub', () => {
     const fold = watch.querySelector('details')!
     expect(fold.open).toBe(false)
     expect(fold.querySelector('summary')?.textContent).toMatch(/细节页/)
-    expect(within(fold).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/daily-analysis', '/sector-rotation', '/invest/us-data', '/limit-up-analysis'])
+    expect(within(fold).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(['/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
     const main = within(watch).getAllByRole('link').filter(a => !fold.contains(a))
     expect(main.map(a => a.getAttribute('href'))).toEqual(['/watch', '/invest/strategy', '/train/'])
   })

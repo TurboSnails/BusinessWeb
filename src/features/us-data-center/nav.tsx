@@ -1,0 +1,81 @@
+import React, { lazy } from 'react'
+import {
+  Activity,
+  CalendarDays,
+  CandlestickChart,
+  ChartNoAxesColumnIncreasing,
+  Layers3,
+  ListChecks,
+  Rocket,
+} from 'lucide-react'
+import IpoPanel from './IpoPanel'
+import MoversPanel from './MoversPanel'
+import PutCallPanel from './PutCallPanel'
+import SectorPanel from './SectorPanel'
+import LinkPanel from './LinkPanel'
+
+const StockLookup = lazy(() => import('../stock-lookup/StockLookup'))
+
+export interface UsdcItem {
+  id: string
+  label: string
+  /** 一句话说明，显示在内容区标题下 */
+  hint: string
+  icon: JSX.Element
+  render: () => JSX.Element
+}
+
+export interface UsdcGroup {
+  id: string
+  label: string
+  items: UsdcItem[]
+}
+
+const icon = (C: typeof Activity): JSX.Element => <C size={16} aria-hidden="true" />
+
+/**
+ * 美股数据中心的左侧功能清单。新功能先在这里登记一项：id 写进地址 ?tab=，
+ * 旧页签 id（movers / ipo / sectors / putcall）保持不变，旧链接照常可用。
+ */
+export const USDC_GROUPS: UsdcGroup[] = [
+  {
+    id: 'stock',
+    label: '个股',
+    items: [
+      { id: 'stock', label: '个股分析', hint: '多周期 K 线、新闻、场外成交、分析师评级、内部人交易与做空数据。', icon: icon(CandlestickChart), render: () => <StockLookup /> },
+      {
+        id: 'watchlist', label: '我的关注', hint: '关注的股票放在候选池：排序、写备注、云同步，每家一键进入估值、DCF 与网格。', icon: icon(ListChecks),
+        render: () => <LinkPanel to="/candidates" title="打开候选池" text="候选池就是本站的关注列表：可以写买入条件、等待价格和证伪事件，并从这里进入估值与 DCF。" />,
+      },
+    ],
+  },
+  {
+    id: 'market',
+    label: '行情',
+    items: [
+      { id: 'movers', label: '涨跌幅与异动', hint: '当日涨幅榜、跌幅榜、成交额榜与成交量激增榜。', icon: icon(Activity), render: () => <MoversPanel /> },
+      { id: 'sectors', label: '板块追踪', hint: '行业与主题 ETF 的区间涨跌，看资金往哪边轮动。', icon: icon(Layers3), render: () => <SectorPanel /> },
+      { id: 'ipo', label: '新股上市', hint: '近期与即将上市的美股新股日历。', icon: icon(Rocket), render: () => <IpoPanel /> },
+    ],
+  },
+  {
+    id: 'flow',
+    label: '资金与期权',
+    items: [
+      { id: 'putcall', label: '看跌 / 看涨比', hint: 'Cboe 全市场期权成交的看跌 / 看涨比与历史位置。', icon: icon(ChartNoAxesColumnIncreasing), render: () => <PutCallPanel /> },
+    ],
+  },
+  {
+    id: 'events',
+    label: '公司事件',
+    items: [
+      {
+        id: 'earnings', label: '财报预测', hint: '未来六周财报日、一致预期、近四季超预期幅度与「这次要验证什么」。', icon: icon(CalendarDays),
+        render: () => <LinkPanel to="/earnings" title="打开财报前瞻" text="财报日历按周排列，附一致预期、过去四季超预期幅度与已公布结果；候选池里的公司会标出来。" />,
+      },
+    ],
+  },
+]
+
+export const USDC_ITEMS: UsdcItem[] = USDC_GROUPS.flatMap(g => g.items)
+export const USDC_DEFAULT = 'movers'

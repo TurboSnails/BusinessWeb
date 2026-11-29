@@ -43,8 +43,9 @@ function renderPage(entry = '/invest/us-data'): void {
 describe('美股数据中心', () => {
   it('默认展示异动榜，写清过滤条件、时间和个股链接', async () => {
     renderPage()
-    expect(screen.getByRole('heading', { level: 1, name: '美股数据' })).toBeTruthy()
-    expect(screen.getByRole('tab', { name: '异动榜' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('heading', { level: 1, name: '美股数据中心' })).toBeTruthy()
+    expect(screen.getByTestId('usdc-nav-movers').getAttribute('aria-current')).toBe('page')
+    expect(screen.getByRole('navigation', { name: '美股数据中心功能' }).textContent).toContain('个股分析')
     expect(await screen.findByRole('link', { name: 'AAPL' })).toHaveProperty('href', 'http://localhost/research-notes?tab=lookup&s=AAPL')
     expect(screen.getByText(/市值至少 3 亿美元、股价至少 2 美元/)).toBeTruthy()
     expect(screen.getByText(/延迟约 15 分钟/)).toBeTruthy()
@@ -53,10 +54,10 @@ describe('美股数据中心', () => {
     await waitFor(() => expect(vi.mocked(fetch).mock.calls.at(-1)?.[0]).toContain('list=surge'))
   })
 
-  it('页签写入地址，新股与板块使用固定样本渲染', async () => {
+  it('左侧功能写入地址，新股与板块使用固定样本渲染', async () => {
     renderPage()
     await screen.findByRole('link', { name: 'AAPL' })
-    fireEvent.click(screen.getByRole('tab', { name: '新股上市' }))
+    fireEvent.click(screen.getByTestId('usdc-nav-ipo'))
     expect(await screen.findByText('即将上市样本')).toBeTruthy()
     expect(locationSearch).toBe('?tab=ipo')
     expect(screen.getByRole('link', { name: 'SOON' }).getAttribute('href')).toBe('/research-notes?tab=lookup&s=SOON')
@@ -64,7 +65,7 @@ describe('美股数据中心', () => {
     expect(screen.getByText(/原站标注的更新日期：2026-11-27/)).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/LAST UPDATED|EDGAR/)
 
-    fireEvent.click(screen.getByRole('tab', { name: '板块追踪' }))
+    fireEvent.click(screen.getByTestId('usdc-nav-sectors'))
     expect(await screen.findByText('信息技术')).toBeTruthy()
     expect(locationSearch).toBe('?tab=sectors')
     const table = screen.getByRole('table', { name: '行业与主题 ETF 区间涨跌，对照 SPY' })

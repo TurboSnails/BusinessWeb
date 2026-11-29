@@ -1,43 +1,61 @@
-import React from 'react'
-import { Activity, CalendarDays, ChartNoAxesColumnIncreasing, Layers3 } from 'lucide-react'
+import React, { Suspense } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Page, PageTabs } from '../components/ui'
-import IpoPanel from '../features/us-data-center/IpoPanel'
-import MoversPanel from '../features/us-data-center/MoversPanel'
-import PutCallPanel from '../features/us-data-center/PutCallPanel'
-import SectorPanel from '../features/us-data-center/SectorPanel'
-import type { UsDataTab } from '../features/us-data-center/types'
+import { Page } from '../components/ui'
+import { USDC_DEFAULT, USDC_GROUPS, USDC_ITEMS } from '../features/us-data-center/nav'
 import '../features/us-data-center/us-data-center.css'
 
-const TABS = [
-  { id: 'movers' as const, label: '异动榜', icon: <Activity size={16} aria-hidden="true" /> },
-  { id: 'ipo' as const, label: '新股上市', icon: <CalendarDays size={16} aria-hidden="true" /> },
-  { id: 'sectors' as const, label: '板块追踪', icon: <Layers3 size={16} aria-hidden="true" /> },
-  { id: 'putcall' as const, label: '看跌 / 看涨比', icon: <ChartNoAxesColumnIncreasing size={16} aria-hidden="true" /> },
-]
-
+/** 美股数据中心：左侧功能清单（手机上为可横向滑动的分组条），右侧显示所选功能；所选项写进地址 ?tab= */
 export default function UsDataCenter(): JSX.Element {
   const [params, setParams] = useSearchParams()
   const requested = params.get('tab')
-  const tab: UsDataTab = TABS.some(item => item.id === requested) ? requested as UsDataTab : 'movers'
-  const changeTab = (next: UsDataTab): void => setParams(previous => {
-    const updated = new URLSearchParams(previous)
-    if (next === 'movers') updated.delete('tab')
-    else updated.set('tab', next)
-    return updated
-  }, { replace: true })
+  const current = USDC_ITEMS.find(item => item.id === requested) ?? USDC_ITEMS.find(item => item.id === USDC_DEFAULT)!
+  const select = (id: string): void => {
+    if (id === current.id) return
+    setParams(previous => {
+      const updated = new URLSearchParams(previous)
+      if (id === USDC_DEFAULT) updated.delete('tab')
+      else updated.set('tab', id)
+      return updated
+    })
+  }
   return <Page className="usdc-page">
     <header className="usdc-hero">
       <p className="usdc-eyebrow">美股 · 公开数据中心</p>
-      <h1>美股数据</h1>
-      <p>把当日异动、新股进度、行业强弱和期权成交结构放在一处。点击股票或 ETF 代码，可继续查个股行情。</p>
+      <h1>美股数据中心</h1>
+      <p>个股分析、当日异动、板块轮动、期权与资金、公司事件和资讯放在一处，全部用公开数据。点击股票代码可以继续查个股。</p>
     </header>
-    <PageTabs label="美股数据页签" items={TABS} value={tab} onChange={changeTab} />
-    <div role="tabpanel" className="usdc-tabpanel" aria-label={TABS.find(item => item.id === tab)?.label}>
-      {tab === 'movers' && <MoversPanel />}
-      {tab === 'ipo' && <IpoPanel />}
-      {tab === 'sectors' && <SectorPanel />}
-      {tab === 'putcall' && <PutCallPanel />}
+    <div className="usdc-shell">
+      <nav className="usdc-nav" aria-label="美股数据中心功能">
+        {USDC_GROUPS.filter(g => g.items.length > 0).map(group => (
+          <div key={group.id} className="usdc-nav__group">
+            <p className="usdc-nav__label">{group.label}</p>
+            <ul className="usdc-nav__list">
+              {group.items.map(item => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    className="usdc-nav__item"
+                    aria-current={item.id === current.id ? 'page' : undefined}
+                    onClick={() => select(item.id)}
+                    data-testid={`usdc-nav-${item.id}`}
+                  >
+                    {item.icon}<span>{item.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      <section className="usdc-main" aria-labelledby="usdc-main-title" data-testid={`usdc-panel-${current.id}`}>
+        <header className="usdc-main__head">
+          <h2 id="usdc-main-title">{current.label}</h2>
+          <p>{current.hint}</p>
+        </header>
+        <Suspense fallback={<p className="usdc-status" role="status">加载中…</p>}>
+          {current.render()}
+        </Suspense>
+      </section>
     </div>
     <footer className="usdc-footer">数据仅供参考，不构成买卖建议。</footer>
   </Page>
