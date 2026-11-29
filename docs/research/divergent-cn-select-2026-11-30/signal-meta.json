@@ -1,0 +1,14 @@
+{
+ "files": 152,
+ "manifestSha256": "00b364b7a0f8f799c532f5f1be54895941c554547dee3b64bf77c8c47b345189",
+ "recordStats": {
+  "rows": 147075,
+  "not_open_market": 29606,
+  "kept": 117414,
+  "bad_date": 55
+ },
+ "e1Sha256": "04fd8f719cee57921748a764c1b2bcf6346ea1aa5843474fd295bf6a565c1dad",
+ "e2Sha256": "d93759f5c2975702e658c305ae50d31639f82ab23aff803e5a248731b8b82055",
+ "months": 226,
+ "signalSha256": "5669c8da308840bd4f220f88ae5d70daac6bc7a1bb79172de66e2664306054cb"
+}
