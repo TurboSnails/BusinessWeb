@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-gsr-merge-2026-11-30',
+    date: '2026-11-30',
+    title: '研究中「金银比 + VIX 双高」合并为一张卡片：全部买白银，固定拿两个月',
+    description: '原来分散在「加仓与杠杆」和「恐慌择时」的四张卡片（L-060 加杠杆 / 换白银、L-066 全买白银对比全买标普、L-068 一半一半、L-069 全部买白银两个月）合并为一张，只保留现在选定的写法；之前三轮的结论归纳成一张表和五条规律放在卡片里，旧链接会跳到表里对应的行。',
+    href: '/invest/strategy-lab?tab=vol#lab-gsr-silver-forward',
+  },
+  {
     id: 'lab-gsr-silver-forward-2026-11-30',
     date: '2026-11-30',
     title: '金银比 + VIX 双高改为「全部买白银、固定两个月」，2026-12-01 起自动前推记录',

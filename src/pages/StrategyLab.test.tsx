@@ -170,36 +170,15 @@ describe('研究中页签', () => {
     }
   })
 
-  it('恐慌择时的锚点可打开研究，并显示同窗口的白银和标普结果', () => {
-    renderPage('/invest/strategy-lab#lab-gsr-vix-event')
-    const study = screen.getByTestId('lab-gsr-vix-event')
-    expect(study.textContent).toContain('历史占优，待确认')
-    const summary = within(study).getByTestId('lab-gsr-vix-event-summary')
-    const primary = within(summary).getByRole('row', { name: /三者先到就卖/ })
-    expect(within(primary).getByText('2.65%')).toBeTruthy()
-    expect(within(primary).getByText('0.43%')).toBeTruthy()
-    expect(within(primary).getByText('8/12')).toBeTruthy()
-    const trades = within(study).getByTestId('lab-gsr-vix-event-trades')
-    expect(within(trades).getAllByRole('row')).toHaveLength(13)
-    const firstTrade = within(trades).getByRole('row', { name: /2008-09-16/ })
-    expect(within(firstTrade).getByText('-23.01%')).toBeTruthy()
-    expect(within(firstTrade).getByText('-26.43%')).toBeTruthy()
-  })
-
-  it('一半标普一半白银的锚点可打开研究，并显示同窗口的三方对照', () => {
-    renderPage('/invest/strategy-lab#lab-gsr-half-silver')
-    const study = screen.getByTestId('lab-gsr-half-silver')
-    expect(study.textContent).toContain('历史占优，待确认')
-    const summary = within(study).getByTestId('lab-gsr-half-silver-summary')
-    const primary = within(summary).getByRole('row', { name: /三者先到就卖/ })
-    expect(within(primary).getByText('1.54%')).toBeTruthy()
-    expect(within(primary).getByText('0.43%')).toBeTruthy()
-    expect(within(primary).getByText('8/12')).toBeTruthy()
-    const trades = within(study).getByTestId('lab-gsr-half-silver-trades')
-    expect(within(trades).getAllByRole('row')).toHaveLength(13)
-    const firstTrade = within(trades).getByRole('row', { name: /2008-09-16/ })
-    expect(within(firstTrade).getByText('-24.72%')).toBeTruthy()
-    expect(within(within(study).getByTestId('lab-gsr-half-silver-weights')).getAllByRole('row')).toHaveLength(6)
+  it('金银比 + VIX 双高只留一张卡片；旧锚点落到归纳表里对应的行', () => {
+    for (const old of ['lab-gsr-vix', 'lab-gsr-vix-event', 'lab-gsr-half-silver']) {
+      expect(LAB_STUDIES.some(s => s.id === old), old).toBe(false)
+      renderPage(`/invest/strategy-lab#${old}`)
+      const study = screen.getByTestId('lab-gsr-silver-forward')
+      expect(study.querySelector(`#${old}`), old).not.toBeNull()
+      cleanup()
+    }
+    expect(LAB_STUDIES.filter(s => s.title.includes('金银比'))).toHaveLength(1)
   })
 
   it('全仓白银两个月的锚点可打开研究，并显示历史 12 笔与前推区', () => {
@@ -211,6 +190,10 @@ describe('研究中页签', () => {
     expect(rows).toHaveLength(13)
     const best = within(within(study).getByTestId('lab-gsr-silver-forward-history')).getByRole('row', { name: /^2020-07-13 2020-09-14/ })
     expect(within(best).getByText('40.45%')).toBeTruthy()
+    const digest = within(study).getByTestId('lab-gsr-silver-forward-digest')
+    expect(within(digest).getAllByRole('row')).toHaveLength(7)
+    expect(digest.textContent).toContain('1.54%')
+    expect(digest.textContent).toContain('13.28%')
   })
 
   it('旧链接指向不通过的研究时打开对应页签', () => {
@@ -310,9 +293,6 @@ describe('研究中页签', () => {
     expect(cn.querySelector('#lab-dead-cat-bounce')).not.toBeNull()
     expect(cn.querySelector('#lab-theme-pe-cn')).not.toBeNull()
     expect(cn.querySelector('#lab-lowvol-core-cn')).not.toBeNull()
-    cleanup()
-    renderPage(at('vol'))
-    expect(screen.getByTestId('lab-group-vol-lever').querySelector('#lab-gsr-vix')).not.toBeNull()
   })
 
   it('L-056 ETF 择时 2005–2010 确认检验：放在 A 股择时与仓位分组，按 2026-11-28 统一归类标「不通过」', () => {

@@ -489,7 +489,7 @@ export const STRATEGY_SUMMARY: StrategyEntry[] = [
     verdictText: '不通过',
     when: '—',
     why: '双高后加到 1.3 倍年化 13.3%（M13 11.5%），但 2008-10 信号后又跌约 30%，回撤比 M13 深 6.9 个百分点；加仓部分换白银年化 14.4%、回撤与 M13 相同，门槛全过，但这个想法是看着历史图形提出的，数据都已看过，只能证伪不能确认，按规则仍归不通过。事后底部后 6 个月白银跑赢标普只有 9/21 次。',
-    link: lab('lab-gsr-vix'),
+    link: lab('lab-gsr-silver-forward'),
     date: '2026-11-29',
   },
 
@@ -781,7 +781,7 @@ export const STRATEGY_SUMMARY: StrategyEntry[] = [
     verdictText: '历史占优 · 待确认',
     when: '金银比高、VIX 至少 30 时，一半 SPY、一半 SLV，满两个月、VIX 回落或指数恢复先到就卖。',
     why: '12 个双高窗口，一半一半平均 +1.54%、全买标普 +0.43%，赢 8 笔；去掉最好一笔平均仍多 0.71 个百分点。平均回撤 −7.84%，比全买标普和全买白银都浅。只看 VIX 时优势几乎消失；换黄金中位超额为负。',
-    link: lab('lab-gsr-half-silver'),
+    link: lab('lab-gsr-silver-forward'),
     date: '2026-11-30',
   },
   {
@@ -793,7 +793,7 @@ export const STRATEGY_SUMMARY: StrategyEntry[] = [
     verdictText: '历史占优 · 待确认',
     when: '金银比高、VIX 至少 30 时比较同一窗口内持有 SLV 和 SPY。',
     why: '12 个双高窗口，三者先到就卖时白银平均 +2.65%、标普 +0.43%，白银赢 8 笔。去掉相对收益最好的一笔，白银平均仍多赚 1.43 个百分点。样本集中于少数危机，白银最深回撤 33.71%。',
-    link: lab('lab-gsr-vix-event'),
+    link: lab('lab-gsr-silver-forward'),
     date: '2026-11-29',
   },
   {

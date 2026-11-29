@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { TableWrap } from '../../components/ui'
 import { DataJsonError, isAbortError, loadDataJson } from '../../utils/dataJson'
 import history from './data/gsr-vix-event.json'
+import half from './data/gsr-half-silver.json'
 
 const pct = (value: number): string => `${value.toFixed(2)}%`
 const points = (value: number): string => `${value > 0 ? '+' : ''}${value.toFixed(2)}`
 const fixed = history.summaries.find(row => row.id === 'fixed')!
+const first = history.summaries.find(row => row.id === 'first')!
+const halfFirst = half.summaries.find(row => row.id === 'first')!
+const halfWeights = half.weightGrid.filter(row => row.rule === 'first')
 const FORWARD_START = '2026-12-01'
 const TARGET = 5
 
@@ -112,6 +115,70 @@ export default function GsrSilverForwardStudy(): JSX.Element {
         这个写法是看过四种卖法、五种白银占比的结果后选定的，历史数字会偏乐观，所以不改综合策略的仓位规则，等前推确认。
       </p>
 
+      <h4 className="ss-h3">这组研究试过什么（归纳）</h4>
+      <p className="ss-p">
+        从「底部时金银比和 VIX 都很高、反转初期白银涨得比标普快」这个观察出发，前后做了四轮。下表每行是一种写法，最后一行是现在选定的。
+      </p>
+      <TableWrap label="金银比 + VIX 双高的各种写法与结论">
+        <table className="cs-table" data-testid="lab-gsr-silver-forward-digest">
+          <thead>
+            <tr>
+              <th scope="col">写法</th>
+              <th scope="col">结果</th>
+              <th scope="col">结论</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="lab-gsr-vix">
+              <th scope="row">双高后 6 个月美股加到 1.3 倍（L-060，1973–2026 月度）</th>
+              <td>年化 13.28%，现行按收益目标配置 11.53%；但 2008 年 10 月信号后标普又跌约三成，最大回撤深 6.9 个百分点</td>
+              <td>不通过：回撤超限</td>
+            </tr>
+            <tr>
+              <th scope="row">加出来的 0.3 倍换成白银（L-060）</th>
+              <td>年化 14.37%，回撤与现行配置相同，门槛全过</td>
+              <td>不能采用：想法是看着历史图形提出的，历史只能证伪</td>
+            </tr>
+            <tr id="lab-gsr-vix-event">
+              <th scope="row">同一窗口全买白银 vs 全买标普（L-066，2005–2026 日线，{first.n} 笔）</th>
+              <td>
+                三者先到就卖：白银 {pct(first.slv.mean)}、标普 {pct(first.spy.mean)}，白银赢 {first.silverWins} 笔；
+                固定两个月：白银 {pct(fixed.slv.mean)}、标普 {pct(fixed.spy.mean)}，白银赢 {fixed.silverWins} 笔
+              </td>
+              <td>白银历史占优，样本集中在少数危机</td>
+            </tr>
+            <tr id="lab-gsr-half-silver">
+              <th scope="row">同一窗口一半标普、一半白银（L-068）</th>
+              <td>
+                三者先到：一半一半 {pct(halfFirst.half.mean)}、标普 {pct(halfFirst.spy.mean)}，赢 {halfFirst.halfWins} 笔；
+                平均回撤 {pct(halfFirst.half.meanDrawdown)}，比全买标普（{pct(halfFirst.spy.meanDrawdown)}）、全买白银（{pct(halfFirst.slv.meanDrawdown)}）都浅
+              </td>
+              <td>收益居中、回撤最浅</td>
+            </tr>
+            <tr>
+              <th scope="row">探索：只看 VIX、只看金银比、换成黄金（L-068）</th>
+              <td>
+                只看 VIX（{half.explore.vixOnly.n} 笔）只比标普多 {half.explore.vixOnly.meanExcess.toFixed(2)} 个百分点；
+                只看金银比多 {half.explore.gsrOnly.meanExcess.toFixed(2)}；换黄金中位超额 {points(half.explore.gold.medianExcess)}，赢 {half.explore.gold.halfWins}/{half.explore.gold.n}
+              </td>
+              <td>金银比这个条件和白银本身都有用</td>
+            </tr>
+            <tr>
+              <th scope="row"><strong>全部买白银，固定两个月（L-069，现在的写法）</strong></th>
+              <td>白银 {pct(fixed.slv.mean)}、标普 {pct(fixed.spy.mean)}，赢 {fixed.silverWins}/{fixed.n}；平均回撤 {pct(fixed.slv.meanDrawdown)}，最深 {pct(fixed.slv.worstDrawdown)}</td>
+              <td>收益最高、回撤最深；用户选定，前推确认</td>
+            </tr>
+          </tbody>
+        </table>
+      </TableWrap>
+      <ul className="ss-list">
+        <li><strong>信号能找到底部附近，但不保证是底</strong>：1973 年以来 15 次 ≥ 15% 的下跌里，双高信号在 9 次的底部附近出现；2000–2002 年互联网泡沫等 6 次没有。2008 年 10 月信号出现后标普又跌了三成。</li>
+        <li><strong>该加杠杆还是换资产</strong>：在信号后加杠杆，会被「信号后还要再跌」的那一次放大回撤；同样的仓位换成白银，回撤不会加深，收益更高。</li>
+        <li><strong>白银放多少</strong>：白银占 0% / 25% / 50% / 75% / 100% 时，平均收益依次为 {halfWeights.map(r => pct(r.mean)).join(' / ')}，平均回撤依次为 {halfWeights.map(r => pct(r.meanDrawdown)).join(' / ')}。白银越多收益越高，回撤在一半一半时最浅。</li>
+        <li><strong>拿多久</strong>：固定两个月比「VIX 回落或指数恢复就卖」平均收益更高，回撤也更深；三者先到的写法中位只拿 {first.medianSessions} 个交易日（约三周）就卖了。</li>
+        <li><strong>共同的局限</strong>：全部是研究前已经看过的历史，2005 年以后只有 12 笔，集中在 2008、2020、2022 等几轮危机。所以现在的写法只建前推记录，不改综合策略的仓位规则。</li>
+      </ul>
+
       <h4 className="ss-h3">前推记录（2026-12-01 起）</h4>
       <ForwardRecord />
       <p className="ss-p">
@@ -148,7 +215,7 @@ export default function GsrSilverForwardStudy(): JSX.Element {
       </TableWrap>
       <p className="ss-p">
         历史数据与 L-066 相同（{history.start} 至 {history.end}，SLV、SPY 用 Yahoo 复权收盘，SPY 含分红）。前推脚本用同一规则回放这段历史，12 笔的买卖日与收益完全一致。
-        <Link to="?tab=vol#lab-gsr-half-silver">一半一半的写法见 L-068</Link>，<Link to="?tab=vol#lab-gsr-vix-event">四种卖法的对照见 L-066</Link>。
+        各轮研究的完整记录见 docs/research/ 下的 gsr-vix-bottom、gsr-vix-event、gsr-half-silver、gsr-silver-forward 四个目录。
       </p>
     </article>
   )

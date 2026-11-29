@@ -41,10 +41,7 @@ import TrendStudy from '../features/strategy-lab/TrendStudy'
 import VolConfirmStudy from '../features/strategy-lab/VolConfirmStudy'
 import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
-import GsrHalfSilverStudy from '../features/strategy-lab/GsrHalfSilverStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
-import GsrVixEventStudy from '../features/strategy-lab/GsrVixEventStudy'
-import GsrVixStudy from '../features/strategy-lab/GsrVixStudy'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
@@ -140,10 +137,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-sector-rotation', tab: 'rotate', group: 'sector', title: '美股板块轮动：每月持有最强的 3 个板块（纯动量）', date: '2026-11-26', status: 'note', statusText: '通过检验', summary: '1927–2026 年比等权、比大盘都好，六道门槛全过，ETF 也确认；2011 年后按夏普已不如大盘。仓位不变，影子记录 2026-12 起；「通过检验」页有同款说明。', Component: SectorRotationStudy },
   { id: 'lab-sector-early-climb', tab: 'rotate', group: 'sector', title: '启动型板块：从后面往上爬（位置不高 + 趋势刚转强）', date: '2026-11-29', status: 'note', statusText: '探索', summary: '避开已最强、改选刚转强：全样本对等权 ΔS −0.02，对纯动量约 −0.11；E2 在 2011 年后略好看但池太窄、ETF 未确认。题材逻辑未进回测，不判定、不改仓位。', Component: SectorEarlyClimbStudy },
   { id: 'lab-tier-switch', tab: 'rotate', group: 'industry', title: '按宏观档位切换行业：偏防守买防守行业，偏进攻买进攻行业', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '防守侧换防守行业方向对，进攻侧换进攻行业在每段历史都拖后腿；合起来几乎没有好处，还不如一直放防守行业。股票部分维持全买宽基。', Component: TierSwitchStudy },
-  { id: 'lab-gsr-vix', tab: 'vol', group: 'lever', title: '金银比 + 波动双高时美股加仓，反转初期换白银', date: '2026-11-29', status: 'fail', statusText: '不通过', summary: '双高后加到 1.3 倍年化更高（13.3% 对 M13 11.5%），但 2009 年回撤深 6.9 个百分点；加仓部分换白银（14.4%，回撤同 M13）历史没被证伪，但数据都看过，按规则不能采用。', Component: GsrVixStudy },
-  { id: 'lab-gsr-silver-forward', tab: 'vol', group: 'panic', title: '金银比 + VIX 双高：全部买白银，固定拿两个月（用户选定）', date: '2026-11-30', status: 'partial', statusText: '前推中 · 待确认', summary: '信号出现后全部买 SLV，拿满两个月换回标普。历史 12 笔平均 +7.08%，标普 +3.21%，白银赢 7 笔；回撤也最深（平均 −12.36%，2008 年最深 −33.71%）。看过结果后选定，2026-12-01 起自动记录新事件，满 5 笔判定；不改综合策略仓位规则。', Component: GsrSilverForwardStudy },
-  { id: 'lab-gsr-half-silver', tab: 'vol', group: 'panic', title: '金银比 + VIX 双高：一半标普、一半白银，只看这一笔', date: '2026-11-30', status: 'partial', statusText: '历史占优 · 待确认', summary: '同一批 12 个窗口，三者先到就卖，一半一半平均赚 1.54%，全买标普 0.43%，赢 8 笔；平均回撤 −7.84%，比全买标普（−9.32%）和全买白银（−9.12%）都浅。只看 VIX 不看金银比时优势几乎消失。样本集中在少数危机，待新事件确认。', Component: GsrHalfSilverStudy },
-  { id: 'lab-gsr-vix-event', tab: 'vol', group: 'panic', title: '金银比 + VIX 双高，买白银还是标普 500？', date: '2026-11-29', status: 'partial', statusText: '历史占优 · 待确认', summary: '同日买卖的 12 笔双高窗口中，三者先到就卖，白银平均赚 2.65%，标普赚 0.43%，白银赢 8 笔；固定持两个月白银平均赚 7.08%，标普赚 3.21%。样本集中在少数危机，待新事件确认。', Component: GsrVixEventStudy },
+  { id: 'lab-gsr-silver-forward', tab: 'vol', group: 'panic', title: '金银比 + VIX 双高：全部买白银，固定拿两个月（用户选定）', date: '2026-11-30', status: 'partial', statusText: '前推中 · 待确认', summary: '信号出现后全部买 SLV，拿满两个月换回标普。历史 12 笔平均 +7.08%，标普 +3.21%，白银赢 7 笔；回撤也最深（平均 −12.36%，2008 年最深 −33.71%）。看过结果后选定，2026-12-01 起自动记录新事件，满 5 笔判定；不改综合策略仓位规则。卡片内归纳了之前的加杠杆（L-060）、全买白银对比（L-066）、一半一半（L-068）三轮研究。', Component: GsrSilverForwardStudy },
   { id: 'lab-spx-qqq-tilt', tab: 'vol', group: 'lever', title: '股票部分 30% 大盘成长倾斜，与深度回调后有限加杠杆（1.3 倍）', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '成长倾斜的波动、回撤几乎和大盘一样（17.95% 对 17.96%，−83.7% 对 −84.1%），没降波动；回调后加到 1.3 倍回撤更深、风险调整后更差。代用品比纳指 100 温和，不能直接外推。两个都不通过，不改仓位规则。', Component: SpxQqqTiltStudy },
   { id: 'lab-trend-momentum', tab: 'rotate', group: 'multi', title: '多资产趋势 + 动量轮动（美股、海外股、国债、黄金）', date: '2026-11-26', status: 'fail', statusText: '不通过（不稳定）', summary: '大熊市里明显少亏、时机显著；但趋势 + 动量晚一个月执行就变差，只看趋势 2010 年后一直落后。不新开页签，方案不变。', Component: TrendMomentumStudy },
   { id: 'lab-country-momentum', tab: 'rotate', group: 'country', title: '跨国动量轮动：美国与海外之间切换', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '美国 / 海外二选一和各持一半打平；挑最强 5 个市场 2001 年后反而更差；2014 年后只持有美国最好。方案不轮动。', Component: CountryMomentumStudy },
@@ -164,7 +158,13 @@ export const LAB_STUDIES: LabStudy[] = [
 const TAB_LABEL: Record<LabTab, string> = { overview: '总览', summary: '全部汇总', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '仓位与分散', rotate: '轮动', cn: 'A 股 / 港股', map: '研究地图', monitor: '监控' }
 const TAB_ORDER: LabTab[] = ['overview', 'summary', 'audit', 'late', 'trend', 'vol', 'rotate', 'cn', 'map', 'monitor']
 const isTab = (v: string | null): v is LabTab => v != null && (TAB_ORDER as string[]).includes(v)
-const studyTab = (id: string): LabTab | null => (id === 'lab-v01' ? 'overview' : LAB_STUDIES.find(s => s.id === id)?.tab ?? null)
+/** 已合并进其他卡片的旧锚点 → 现在所在的卡片（锚点仍落在卡片内对应的那一行） */
+const MERGED: Record<string, string> = {
+  'lab-gsr-vix': 'lab-gsr-silver-forward',
+  'lab-gsr-vix-event': 'lab-gsr-silver-forward',
+  'lab-gsr-half-silver': 'lab-gsr-silver-forward',
+}
+const studyTab = (id: string): LabTab | null => (id === 'lab-v01' ? 'overview' : LAB_STUDIES.find(s => s.id === (MERGED[id] ?? id))?.tab ?? null)
 const groupLabel = (s: LabStudy): string => LAB_GROUPS[s.tab].find(g => g.id === s.group)?.label ?? ''
 
 /** 有效的排前面：通过 → 部分成立 → 审计 / 核查 → 不通过 */
