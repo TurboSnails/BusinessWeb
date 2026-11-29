@@ -5,7 +5,7 @@ import MarkdownPreview from '../knowledge/MarkdownPreview';
 import { companyNotesApi as api, CompanyNotesError, downloadMarkdown, editTokenKey, readMarkdownFile } from './api';
 import { MAX_NOTE_BYTES, validCompany } from './types';
 import type { CompanyNote, CompanyNoteMeta } from './types';
-import { useCompanies } from '../../data/companies';
+import { useCompanyList } from '../../data/companies';
 import type { Market } from '../../data/companies';
 import '../knowledge/knowledge.css';
 import './company-notes.css';
@@ -29,7 +29,8 @@ function NotesWorkspace({ market, code }: {
 }): JSX.Element {
     const [params, setParams] = useSearchParams();
     const selected = params.get('note') || '';
-    const { list: companies } = useCompanies(market as Market);
+    // 只为显示公司名：读公司库精简列表，不下载全量公司数据
+    const { list: companies } = useCompanyList(market as Market);
     const name = companies.find(c => c.code === code)?.name || code;
     const [items, setItems] = useState<CompanyNoteMeta[]>([]), [hasMore, setHasMore] = useState(false), [loading, setLoading] = useState(true);
     const [note, setNote] = useState<CompanyNote | null>(null), [reading, setReading] = useState(false);

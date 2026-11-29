@@ -1,0 +1,83 @@
+// 公司库列表（/research-notes 公司库）的精简载荷：data/list/{market}.json。
+// 构建时（vite-plugins/companyList.mjs）用与前端相同的 companyCore 合并 + 估值校验算出完整公司，再投影成列表要读的字段；
+// 列表因此不再下载 public/data/{market}.json 全量公司与 company-valuations/{market}.json 全量估值。
+// 本文件只放类型、投影与载荷校验，不引用 companyCore，避免把重数据带进列表页的包。
+import type { Company, Market } from './companies'
+import type { CompanyValuation, ValuationCore } from '../features/company-valuation/model'
+
+/** 列表行情锚点：估值格子（price/priceDate/currency/tradability）与「行情日期」（checkedAt/priceDate） */
+export type ListMarketRefresh = Pick<NonNullable<Company['marketRefresh']>, 'checkedAt' | 'priceDate' | 'price' | 'currency' | 'tradability'>
+
+/**
+ * 公司库列表读到的全部字段：
+ * - 展示 / 搜索 / 链接：code、name、market、headline、rating
+ * - 筛选与计数：sector、theme、region（分组）、rating（评级归档）、batch（覆盖说明里的成分补入计数）
+ * - 成熟度（researchStage）：auto、reviewed、researchReport、scenarios（只需 price）
+ * - 估值格子与估值筛选：valuation（ValuationCore）、marketRefresh
+ * - 综合筛选视图的导出：asOf
+ * 完整 Company 结构上兼容它，所以全量回退路径的结果可以直接当列表用。
+ */
+export type ListCompany = Pick<Company, 'code' | 'name' | 'market' | 'sector' | 'batch' | 'theme' | 'region' | 'rating' | 'headline' | 'asOf' | 'auto' | 'reviewed' | 'researchReport'> & {
+  scenarios?: { price: string }[]
+  marketRefresh?: ListMarketRefresh
+  valuation?: ValuationCore
+}
+
+export const LIST_SCHEMA_VERSION = 1
+
+export interface CompanyListPayload {
+  schemaVersion: typeof LIST_SCHEMA_VERSION
+  market: Market
+  companies: ListCompany[]
+}
+
+const LIST_KEYS = ['code', 'name', 'market', 'sector', 'batch', 'theme', 'region', 'rating', 'headline', 'asOf', 'auto', 'reviewed', 'researchReport'] as const
+
+/** 列表格子与可信度判定只读 PE 法的两项盈利输入 */
+const PE_INPUTS = ['epsForward', 'epsTrailingTwelveMonths'] as const
+
+export function toListValuation(v: CompanyValuation | ValuationCore): ValuationCore {
+  return {
+    currency: v.currency,
+    status: v.status,
+    price: v.price,
+    value: v.value,
+    missing: v.missing,
+    methods: v.methods.filter(m => m.name === 'PE').map(m => {
+      const inputs: Record<string, unknown> = {}
+      for (const k of PE_INPUTS) if (k in m.inputs) inputs[k] = m.inputs[k]
+      return { name: m.name, inputs }
+    }),
+  }
+}
+
+/** 完整公司 → 列表行；缺省字段不写出，JSON 更小 */
+export function toListCompany(c: Company | ListCompany): ListCompany {
+  const out: Record<string, unknown> = {}
+  for (const k of LIST_KEYS) if (c[k] !== undefined) out[k] = c[k]
+  if (c.scenarios?.length) out.scenarios = c.scenarios.map(s => ({ price: s.price }))
+  if (c.marketRefresh) {
+    const { checkedAt, priceDate, price, currency, tradability } = c.marketRefresh
+    const refresh: Record<string, unknown> = { checkedAt, priceDate, price }
+    if (currency !== undefined) refresh.currency = currency
+    if (tradability !== undefined) refresh.tradability = tradability
+    out.marketRefresh = refresh
+  }
+  if (c.valuation) out.valuation = toListValuation(c.valuation)
+  return out as ListCompany
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v)
+
+/**
+ * 校验列表载荷。线上缺文件时 Vercel/Pages 可能回退成应用壳 HTML（200），测试或旧部署也可能给出别的 JSON，
+ * 都返回 null，由调用方回退到全量路径。
+ */
+export function parseCompanyListPayload(raw: unknown, market: Market): ListCompany[] | null {
+  if (!isRecord(raw) || raw.schemaVersion !== LIST_SCHEMA_VERSION || raw.market !== market || !Array.isArray(raw.companies)) return null
+  for (const c of raw.companies) {
+    if (!isRecord(c) || typeof c.code !== 'string' || typeof c.name !== 'string' || typeof c.market !== 'string'
+      || typeof c.sector !== 'string' || typeof c.rating !== 'string' || typeof c.headline !== 'string' || typeof c.batch !== 'string') return null
+  }
+  return raw.companies as ListCompany[]
+}

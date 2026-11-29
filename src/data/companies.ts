@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { loadCompanyValuations, type CompanyValuation } from '../features/company-valuation/model'
 import { loadCompanyShard } from './companyShard'
+import { parseCompanyListPayload, type ListCompany } from './companyList'
+export type { ListCompany } from './companyList'
 // 数据来源：Notion「投资计划 / 标普500分类」及「沪深产业分类」下的公司研究页，汇总于 2026-09-29。
 // 仅为个人研究笔记，情景价值与价位均为研究假设，不构成目标价或投资建议。
 
@@ -47,7 +49,7 @@ export interface Company {
 }
 
 
-export const sectorsOf = (list: Company[]): string[] => Array.from(new Set(list.map(c => c.sector)))
+export const sectorsOf = (list: readonly Pick<Company, 'sector'>[]): string[] => Array.from(new Set(list.map(c => c.sector)))
 
 // ───────── 公司数据全部按市场懒加载：手工研究页在 companyCore（独立 chunk），
 // 程序化补全公司（标普500 / 沪深500 成分股等）在 public/data/{market}.json ─────────
@@ -161,6 +163,95 @@ export const loadCompaniesResult = (market: Market): Promise<CompaniesResult> =>
 
 /** 数组契约保持不变：补全 JSON 失败时返回手工公司（部分列表），但不缓存为完整结果 */
 export const loadCompanies = (market: Market): Promise<Company[]> => genCache[market] ?? loadCompaniesResult(market).then(r => r.list)
+
+/** 完整估值表（含方法、来源与推导）；公司库列表只在导出 JSON 时按需加载 */
+export const loadMarketValuations = (market: Market): Promise<Map<string, CompanyValuation>> => valuationsOf(market)
+
+// ───────── 公司库列表：精简载荷 data/list/{market}.json（构建期生成，见 vite-plugins/companyList.mjs）─────────
+// 精简载荷不可用（缺文件 / SPA HTML 回退 / 校验不过）时回退到上面的全量路径，partial / 重试语义沿用全量路径。
+// 列表结果单独缓存，不写入 resolved：详情页和其它入口仍拿完整公司数据。
+export interface CompanyListResult {
+  list: ListCompany[]
+  partial: boolean
+  error?: string
+}
+
+const fetchCompanyList = async (market: Market): Promise<ListCompany[]> => {
+  let r: Response
+  try {
+    r = await fetch(`${import.meta.env.BASE_URL}data/list/${market}.json`)
+  } catch (e) {
+    throw new CompanyDataError(`网络失败：${e instanceof Error ? e.message : String(e)}`)
+  }
+  if (!r || !r.ok) throw new CompanyDataError(`HTTP ${r?.status ?? '未知'}`)
+  let data: unknown
+  try {
+    data = await r.json()
+  } catch {
+    throw new CompanyDataError('返回内容不是有效 JSON')
+  }
+  const list = parseCompanyListPayload(data, market)
+  if (!list) throw new CompanyDataError('返回内容不是公司库列表载荷')
+  return list
+}
+
+const listResultCache: Partial<Record<Market, Promise<CompanyListResult>>> = {}
+const listResolved: Partial<Record<Market, ListCompany[]>> = {}
+const listPartialResolved: Partial<Record<Market, ListCompany[]>> = {}
+
+export const loadCompanyListResult = (market: Market): Promise<CompanyListResult> => {
+  const cached = listResultCache[market]
+  if (cached) return cached
+  const p: Promise<CompanyListResult> = fetchCompanyList(market).then(
+    list => ({ list, partial: false }),
+    () => loadCompaniesResult(market),
+  ).then(result => {
+    if (result.partial) listPartialResolved[market] = result.list
+    else {
+      listResolved[market] = result.list
+      delete listPartialResolved[market]
+    }
+    return result
+  })
+  listResultCache[market] = p
+  p.then(
+    r => { if (r.partial && listResultCache[market] === p) delete listResultCache[market] },
+    () => { if (listResultCache[market] === p) delete listResultCache[market] },
+  )
+  return p
+}
+
+export interface UseCompanyListState extends Omit<UseCompaniesState, 'list'> {
+  list: ListCompany[]
+}
+
+/** 公司库列表（/research-notes 公司库）用：字段只够列表展示、筛选、计数与估值格子；详情请用 useCompanyDetailCompanies */
+export function useCompanyList(market: Market, enabled = true): UseCompanyListState {
+  const [list, setList] = useState<ListCompany[]>(() => listResolved[market] ?? listPartialResolved[market] ?? [])
+  const [loading, setLoading] = useState(enabled && !listResolved[market])
+  const [failed, setFailed] = useState(false)
+  const [partial, setPartial] = useState(() => !listResolved[market] && !!listPartialResolved[market])
+  const [attempt, setAttempt] = useState(0)
+  const [activeKey, setActiveKey] = useState<string | undefined>(enabled ? market : undefined)
+  useEffect(() => {
+    if (!enabled) { setActiveKey(undefined); return }
+    let alive = true
+    setActiveKey(market)
+    if (listResolved[market]) { setList(listResolved[market]!); setLoading(false); setFailed(false); setPartial(false); return }
+    setLoading(true)
+    setFailed(false)
+    loadCompanyListResult(market).then(result => {
+      if (!alive) return
+      setList(result.list)
+      setLoading(false)
+      setPartial(result.partial)
+    }, () => { if (alive) { setLoading(false); setFailed(true) } })
+    return () => { alive = false }
+  }, [market, enabled, attempt])
+  const retry = useCallback(() => setAttempt(a => a + 1), [])
+  if (enabled && market !== activeKey) return { list: [], loading: enabled, failed: false, partial: false, retry }
+  return { list, loading, failed, partial, retry }
+}
 
 export interface UseCompaniesState {
   list: Company[]

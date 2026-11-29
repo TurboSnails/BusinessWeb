@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { lynchFor, type Company, type LynchInfo } from '../data/companies'
+import { lynchFor, type ListCompany, type LynchInfo } from '../data/companies'
 import CandidateButton from './CandidateButton'
 import { DcfCell } from './DcfCell'
 import { useToolSources } from '../features/candidates/useToolSources'
@@ -10,13 +10,14 @@ import { Card, TableWrap } from './ui'
 import LynchMetrics from './research/LynchMetrics'
 import '../styles/research.css'
 
+// 公司字段只读列表子集（ListCompany）；完整 Company 也可传入
 interface Props {
-  companies: Company[]
+  companies: ListCompany[]
   lynch: Record<string, LynchInfo>
-  ratingOf: (company: Company) => string
+  ratingOf: (company: ListCompany) => string
   loading: boolean
-  isCandidate?: (company: Company) => boolean
-  onToggleCandidate?: (company: Company) => void
+  isCandidate?: (company: ListCompany) => boolean
+  onToggleCandidate?: (company: ListCompany) => void
 }
 const ratingOrder = ['优先关注', '条件关注', '观察', '回避', '未估值']
 const types = ['快速增长型', '稳健型', '缓慢增长型', '周期型', '困境反转型', '资产型', '数据不足', '未分类']
@@ -36,7 +37,7 @@ export default function CompanyCombined({ companies, lynch, ratingOf, loading, i
   // 公司池为左表，林奇数据补充字段；缺标签不丢公司，跨市场同代码不合并。
   const unique = Array.from(new Map(companies.map(c => [`${c.market}:${c.code}`, c])).values())
   const sectors = Array.from(new Set(unique.map(c => c.sector))).sort()
-  const groupOf = (c: Company): string | undefined => c.region ?? c.theme
+  const groupOf = (c: ListCompany): string | undefined => c.region ?? c.theme
   const groups = Array.from(new Set(unique.map(groupOf).filter((g): g is string => !!g))).sort()
   const ratings = Array.from(new Set(unique.map(ratingOf))).sort((a, b) => (ratingOrder.indexOf(a) + 1 || 99) - (ratingOrder.indexOf(b) + 1 || 99))
   const rows = unique.map(company => ({ company, info: lynchFor(lynch, company) }))

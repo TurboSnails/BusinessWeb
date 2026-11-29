@@ -3,12 +3,13 @@ import { researchHref } from '../research/archive.ts'
 import type { Company } from '../../data/companies'
 import { Card, TableWrap } from '../../components/ui'
 import { scrubMissing } from '../../utils/scrubMissing'
-import { compareValuation, STATUS_LABEL, VALUATION_FILTERS, valuationReliability, type ValuationFilter } from './model'
+import { compareValuation, STATUS_LABEL, VALUATION_FILTERS, valuationReliability, type ValuationCore, type ValuationFilter, type ValuationQuote } from './model'
 import { getValuationPresentation } from './presentation'
 import './company-valuation.css'
 const fmt = (v: number) => v.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
 const pct = (v: number | null) => v === null ? '—' : `${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)}%`
-export function CompanyValuationCell({ company }: { company: Company }) {
+/** 列表格子：只读估值核心字段与行情锚点，公司库精简载荷与完整 Company 都可传入 */
+export function CompanyValuationCell({ company }: { company: Pick<Company, 'market' | 'code'> & { valuation?: ValuationCore; marketRefresh?: ValuationQuote } }) {
   const r = company.valuation
   const to = `/research-notes/${company.market}/${encodeURIComponent(company.code)}#company-valuation`
   if (!r) return <Link to={to} className="rn-valuation" aria-label={`估值 ${company.code} 等待数据`}>等待估值数据</Link>

@@ -1,5 +1,4 @@
-import type { Company } from '../../data/companies'
-import { compareValuation, valuationReliability, type CompanyValuation } from './model'
+import { compareValuation, valuationReliability, type ValuationCore, type ValuationQuote } from './model'
 
 export interface ValuationPresentation {
   headline: string
@@ -24,13 +23,13 @@ const BEFORE_EXTREME: [RegExp, string][] = [
   [/倍数(缺|非单调|不是)/, '研究倍数待核'],
 ]
 const AFTER_EXTREME: [RegExp, string][] = [[/预测财年|预测年度|未绑定/, '预测年度待绑定']]
-function evidenceNote(record: CompanyValuation): string | null {
+function evidenceNote(record: ValuationCore): string | null {
   const hit = (cues: [RegExp, string][]) => cues.find(([p]) => record.missing.some(t => p.test(t)))?.[1]
   const found = hit(BEFORE_EXTREME) ?? hit(AFTER_EXTREME)
   if (found) return found
   return record.status === 'insufficient' || !record.value ? (record.missing.length ? '关键证据待补' : null) : null
 }
-export function getValuationPresentation(record: CompanyValuation, refreshed?: Company['marketRefresh']): ValuationPresentation {
+export function getValuationPresentation(record: ValuationCore, refreshed?: ValuationQuote): ValuationPresentation {
   const quote = refreshed?.tradability === 'unverified' ? undefined : refreshed
   const c = compareValuation(record, quote)
   const base = { current: c.current, priceDate: c.priceDate, evidenceNote: evidenceNote(record) }

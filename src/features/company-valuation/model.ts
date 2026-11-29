@@ -11,6 +11,15 @@ export interface CompanyValuation {
   sources: { id: string; title: string; url: string; asOf: string }[]
   review: { mode: 'programmatic' | 'company' | 'independent'; by: string; note: string }
 }
+/**
+ * 列表格子、筛选与可信度判定只读这些字段；公司库列表的精简载荷（data/list/{market}.json）只带这一部分。
+ * 完整 CompanyValuation 结构上兼容它，详情页仍用完整记录。
+ */
+export type ValuationCore = Pick<CompanyValuation, 'currency' | 'status' | 'price' | 'value' | 'missing'> & {
+  methods: Pick<CompanyValuation['methods'][number], 'name' | 'inputs'>[]
+}
+/** 估值比较用到的行情锚点字段（Company['marketRefresh'] 的子集） */
+export type ValuationQuote = Pick<NonNullable<Company['marketRefresh']>, 'price' | 'priceDate' | 'currency' | 'tradability'>
 export const VALUATION_FILTERS = [
   { id: 'all', label: '估值：全部' }, { id: 'below', label: '低于情景区间' }, { id: 'within', label: '区间内' },
   { id: 'above', label: '高于情景区间' }, { id: 'future', label: '未来情景' },
@@ -87,7 +96,7 @@ export async function loadCompanyValuations(market: Market): Promise<Map<string,
     return new Map()
   }
 }
-export function compareValuation(record: CompanyValuation, refreshed?: { price: number; priceDate: string; currency?: string }) {
+export function compareValuation(record: ValuationCore, refreshed?: { price: number; priceDate: string; currency?: string }) {
   const label = record.value?.kind === 'present' ? '基准日条件估值' : record.value?.kind === 'future' ? '未来情景' : '未定期限情景'
   const newer = refreshed && refreshed.currency === record.currency && refreshed.price > 0 && Number.isFinite(refreshed.price) && dateOk(refreshed.priceDate.slice(0, 10)) && (!record.price.date || refreshed.priceDate.slice(0, 10) >= record.price.date)
   const current = newer ? refreshed.price : finite(record.price.value) && record.price.value > 0 ? record.price.value : null
@@ -108,7 +117,7 @@ export function compareValuation(record: CompanyValuation, refreshed?: { price: 
  * 未来情景、等待证据、无数值估值、无现价不参与判定（返回 ok）。
  */
 export function valuationReliability(
-  record: CompanyValuation,
+  record: ValuationCore,
   refreshed?: { price: number; priceDate: string; currency?: string },
 ): ValuationReliability {
   if (record.status === 'insufficient' || !record.value || record.value.kind === 'future') return { ok: true }
@@ -177,7 +186,7 @@ export function valuationReliability(
   return reasons.length ? { ok: false, reasons } : { ok: true }
 }
 
-export function matchValuationFilter(filter: ValuationFilter, record?: CompanyValuation, refreshed?: Company['marketRefresh']): boolean {
+export function matchValuationFilter(filter: ValuationFilter, record?: ValuationCore, refreshed?: ValuationQuote): boolean {
   if (filter === 'all') return true
   if (filter === 'waiting') return !record || record.status === 'insufficient' || !record.value
   if (!record || !record.value || record.status === 'insufficient') return false
