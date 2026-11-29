@@ -80,7 +80,7 @@ describe('研究中页签', () => {
     renderPage()
     const tabs = screen.getAllByRole('tab').map(t => t.textContent)
     const count = (tab: string): number => LAB_STUDIES.filter(x => x.tab === tab).length
-    expect(tabs).toEqual(['总览', '全部汇总', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `降低波动 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 ETF · ${count('cn')}`, '研究地图', `监控 · ${MONITOR_RECORDS.length}`])
+    expect(tabs).toEqual(['总览', '全部汇总', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `仓位与分散 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 · ${count('cn')}`, '研究地图', `监控 · ${MONITOR_RECORDS.length}`])
     expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
     expect(within(screen.getByTestId('lab-cards')).getAllByRole('button')).toHaveLength(LAB_STUDIES.length)
     expect(screen.getByTestId('lab-v01')).toBeTruthy()
@@ -90,7 +90,7 @@ describe('研究中页签', () => {
   it('点总览卡片切到对应页签并显示那项研究', () => {
     renderPage()
     fireEvent.click(screen.getByTestId('lab-card-lab-vol-confirm'))
-    expect(screen.getByRole('tab', { name: /^降低波动/ }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('tab', { name: /^仓位与分散/ }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByTestId('lab-vol-confirm')).toBeTruthy()
     expect(screen.queryByTestId('lab-cards')).toBeNull()
   })
@@ -117,7 +117,7 @@ describe('研究中页签', () => {
     const jump = screen.getByRole('navigation', { name: '本页研究' })
     expect(within(jump).getAllByRole('button')).toHaveLength(jumpButtons('vol'))
     expect(screen.queryByTestId('lab-daily-execution')).toBeNull()
-    fireEvent.click(screen.getByRole('tab', { name: /^A 股 ETF/ }))
+    fireEvent.click(screen.getByRole('tab', { name: /^A 股 ·/ }))
     expect(screen.getByTestId('lab-etf-volume')).toBeTruthy()
     expect(within(screen.getByRole('navigation', { name: '本页研究' })).getAllByRole('button')).toHaveLength(jumpButtons('cn'))
     expect(screen.queryByTestId('lab-vol-confirm')).toBeNull()
@@ -181,7 +181,8 @@ describe('研究中页签', () => {
 
   it('只有一项研究的页签也显示子分组标题；总览卡片标出页签与子分组', () => {
     renderPage(at('cn'))
-    expect(screen.getByTestId('lab-group-cn-timing').textContent).toContain('择时信号')
+    expect(screen.getByTestId('lab-group-cn-timing').textContent).toContain('择时与仓位')
+    expect(screen.getByTestId('lab-group-cn-select').textContent).toContain('选股、行业与防守资产')
     cleanup()
     renderPage()
     expect(screen.getByTestId('lab-card-lab-crypto-l039').textContent).toContain('防下跌 · 其他资产')
@@ -219,18 +220,22 @@ describe('研究中页签', () => {
   it('2026-11-28 新增三项（L-049 / L-051 / L-052）：放在对应页签与分组', () => {
     renderPage(at('rotate'))
     const style = screen.getByTestId('lab-group-rotate-style')
-    expect(style.textContent).toContain('风格倾斜与杠杆')
+    expect(style.textContent).toContain('风格倾斜')
     expect(style.querySelector('#lab-spx-qqq-tilt')).not.toBeNull()
     expect(screen.getByTestId('lab-group-rotate-industry').querySelector('#lab-spx-qqq-tilt')).toBeNull()
-    expect(LAB_GROUPS.rotate.map(g => g.label)).toEqual(['按档位切换行业', '风格倾斜与杠杆', '多资产轮动', '跨国轮动'])
+    expect(LAB_GROUPS.rotate.map(g => g.label)).toEqual(['按档位切换行业', '风格倾斜', '多资产轮动', '跨国轮动'])
     cleanup()
     renderPage(at('cn'))
-    const cn = screen.getByTestId('lab-group-cn-timing')
+    const cn = screen.getByTestId('lab-group-cn-select')
     expect(cn.querySelector('#lab-dead-cat-bounce')).not.toBeNull()
     expect(cn.querySelector('#lab-theme-pe-cn')).not.toBeNull()
+    expect(cn.querySelector('#lab-lowvol-core-cn')).not.toBeNull()
+    cleanup()
+    renderPage(at('vol'))
+    expect(screen.getByTestId('lab-group-vol-lever').querySelector('#lab-gsr-vix')).not.toBeNull()
   })
 
-  it('L-056 ETF 择时 2005–2010 确认检验：放在 A 股择时信号分组，按 2026-11-28 统一归类标「不通过」', () => {
+  it('L-056 ETF 择时 2005–2010 确认检验：放在 A 股择时与仓位分组，按 2026-11-28 统一归类标「不通过」', () => {
     renderPage(at('cn'))
     expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-etf-timing-confirm')).not.toBeNull()
     const s = LAB_STUDIES.find(x => x.id === 'lab-etf-timing-confirm')
@@ -240,7 +245,7 @@ describe('研究中页签', () => {
     expect(s?.summary).toContain('预注册等级为「部分确认」')
   })
 
-  it('L-057 A 股股债性价比（ERP）历史核对：放在 A 股择时信号分组，按 2026-11-28 统一归类标「不通过」', () => {
+  it('L-057 A 股股债性价比（ERP）历史核对：放在 A 股择时与仓位分组，按 2026-11-28 统一归类标「不通过」', () => {
     renderPage(at('cn'))
     expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-erp-timing-cn')).not.toBeNull()
     const s = LAB_STUDIES.find(x => x.id === 'lab-erp-timing-cn')
@@ -263,9 +268,9 @@ describe('研究中页签', () => {
     expect(s?.summary).toContain('不建前推记录')
   })
 
-  it('L-053 A 股防守核心（红利低波）：放在 A 股择时信号分组，标「不通过」', () => {
+  it('L-053 A 股防守核心（红利低波）：放在 A 股选股、行业与防守资产分组，标「不通过」', () => {
     renderPage(at('cn'))
-    expect(screen.getByTestId('lab-group-cn-timing').querySelector('#lab-lowvol-core-cn')).not.toBeNull()
+    expect(screen.getByTestId('lab-group-cn-select').querySelector('#lab-lowvol-core-cn')).not.toBeNull()
     const s = LAB_STUDIES.find(x => x.id === 'lab-lowvol-core-cn')
     expect(s?.status).toBe('fail')
     expect(s?.statusText).toBe('不通过')
