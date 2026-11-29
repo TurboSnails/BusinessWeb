@@ -28,7 +28,8 @@ describe('InvestHub', () => {
     expect(titles.filter(t => ['观察盘', '分析筛选', '候选池', '工具与参考'].includes(t ?? ''))).toEqual(['观察盘', '分析筛选', '候选池', '工具与参考'])
     const tools = screen.getByRole('region', { name: '工具与参考' })
     // 入口清单只在 siteMap.test 写死一处；这里只验证页面按站点地图的顺序完整渲染
-    expect(within(tools).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(INVEST_GROUPS.find(g => g.id === 'tools')!.links.map(l => l.path))
+    const toolLinks = INVEST_GROUPS.find(g => g.id === 'tools')!.links
+    expect(within(tools).getAllByRole('link').map(a => a.getAttribute('href'))).toEqual([...toolLinks.filter(l => !l.minor), ...toolLinks.filter(l => l.minor)].map(l => l.path))
   })
 
   it('观察盘主卡片含观察盘、综合策略与 Train 策略，其余细节页收进默认折叠区', () => {
