@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Page, Segmented } from '../components/ui'
+import { LeadText, Page, Segmented } from '../components/ui'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import VerdictBar from '../features/combined-strategy/VerdictBar'
 import LegacyMarketView from '../features/macro-posture/composite/LegacyMarketView'
@@ -61,9 +61,9 @@ export default function MacroPosture(): JSX.Element {
     <Page className="mp-page">
       <header className="page-head mp-head">
         <h1>宏观攻守</h1>
-        <p className="mp-head__lead" data-testid="mp-head-lead">
+        <LeadText className="mp-head__lead" data-testid="mp-head-lead">
           {market === 'us' ? MACRO_POSTURE_LEAD : MACRO_POSTURE_LEAD_LEGACY}
-        </p>
+        </LeadText>
         <TrioNav />
         <p className="mp-head__secondary">
           数据与方法：

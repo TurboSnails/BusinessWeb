@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Page } from '../components/ui'
+import { LeadText, Page } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import DailyRecheck from '../features/strategy-lab/DailyRecheck'
@@ -103,7 +103,7 @@ export default function VerifiedStrategies(): JSX.Element {
     <Page className="cs-page ss-page lab-page">
       <header className="page-head cs-head">
         <h1>通过检验</h1>
-        <p className="cs-head__lead" data-testid="verified-lead">{VERIFIED_LEAD}</p>
+        <LeadText className="cs-head__lead" data-testid="verified-lead">{VERIFIED_LEAD}</LeadText>
         <TrioNav />
       </header>
 

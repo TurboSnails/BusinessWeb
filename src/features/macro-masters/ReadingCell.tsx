@@ -59,7 +59,7 @@ export default function ReadingCell({ reading, loading = false }: {
         </span>
       )}
       <details className="mm-reading__details">
-        <summary>口径与来源</summary>
+        <summary className="summary-plain">口径与来源</summary>
         <div className="mm-reading__details-body">
           {reading.note && <span className="mm-reading__note">{reading.note}</span>}
           {unitNote && <span className="mm-reading__note">{unitNote}</span>}

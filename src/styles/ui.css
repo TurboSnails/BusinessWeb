@@ -830,3 +830,71 @@
 .about-gap { margin-bottom: var(--space-5); }
 .about-ext { border-radius: var(--radius-full); }
 .about-comments { margin-top: var(--space-7); }
+
+/* ---------- 折叠块（details > summary）统一指示 ----------
+   很多 summary 改成 flex / grid 后浏览器自带三角消失，看起来像普通文字。
+   这里统一补一个 ▸（收起朝右，展开转 90° 朝下）；:where() 让特异性为 0，各页自己的 summary 样式照常覆盖。
+   已自带指示（Chevron 图标、自绘 ::before / ::after、「展开」字样）的 summary 加 .summary-plain 退出。 */
+:where(details > summary:not(.summary-plain)) {
+  cursor: pointer;
+  list-style: none;
+}
+:where(details > summary:not(.summary-plain))::-webkit-details-marker {
+  display: none;
+}
+:where(details > summary:not(.summary-plain))::before {
+  /* 用边框画的 ▸（不依赖字体里三角符号的大小）：收起朝右，展开朝下 */
+  content: '';
+  display: inline-block;
+  flex: none;
+  box-sizing: border-box;
+  width: 0.5em;
+  height: 0.5em;
+  margin-inline: 0.1em 0.55em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  color: var(--text-tertiary);
+  vertical-align: 0.12em;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+:where(details[open] > summary:not(.summary-plain))::before {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(details > summary:not(.summary-plain))::before {
+    transition: none;
+  }
+}
+
+/* ---------- 页头导语：窄屏只显示前 3 行（LeadText） ---------- */
+.lead-clamp__toggle {
+  display: none;
+}
+@media (max-width: 640px) {
+  .lead-clamp:not(.is-expanded) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  .lead-clamp__toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: -10px 0 -4px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    color: var(--accent-ink);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lead-clamp__toggle:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

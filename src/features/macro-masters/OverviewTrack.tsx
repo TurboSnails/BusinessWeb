@@ -37,7 +37,7 @@ export default function OverviewTrack(): JSX.Element {
         {MASTERS.map(master => (
           <li key={master.slug} className="mm-overview__track-card">
             <details className="mm-overview__track-fold">
-              <summary>
+              <summary className="summary-plain">
                 <span className="mm-overview__track-card-name">{master.name}</span>
                 <span className="mm-overview__track-card-best">{master.track.bestFor}</span>
               </summary>

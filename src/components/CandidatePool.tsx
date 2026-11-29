@@ -248,7 +248,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
   )
   const syncDetails = (
     <details className="cand-sync">
-      <summary>跨设备同步</summary>
+      <summary className="summary-plain">跨设备同步</summary>
       <div className="cand-sync__body">
         <p>不填则只保存在本机；在另一台设备填入同一口令即可同步。</p>
         {state === 'no-token' && (

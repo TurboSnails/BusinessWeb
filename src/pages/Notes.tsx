@@ -32,7 +32,7 @@ export default function Notes(): JSX.Element {
         </div>
         {moreTags.length > 0 && (
           <details className="notes-more" open={moreTags.some(t => t.tag === active) || undefined}>
-            <summary>更多标签 <span>{moreTags.length}</span><ChevronDown size={14} aria-hidden="true" /></summary>
+            <summary className="summary-plain">更多标签 <span>{moreTags.length}</span><ChevronDown size={14} aria-hidden="true" /></summary>
             <div className="notes-tags">{moreTags.map(tagButton)}</div>
           </details>
         )}

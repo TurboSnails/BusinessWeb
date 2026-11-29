@@ -199,7 +199,7 @@ export default function Radar(): JSX.Element {
       <section className="radar-intro">
         <p className="radar-summary">先分类，再按公司类型找价值回归与快速增长的线索。这是研究线索，不是买入建议。</p>
         <details className="radar-method">
-          <summary>方法与范围</summary>
+          <summary className="summary-plain">方法与范围</summary>
           <h2>先分类，再按类型找机会</h2>
           <p>
             按《正念投资》的选股方法：先给公司分类（<Link to={book(RADAR_BOOK.overview)}>第19章</Link>），不同类型用不同的买入检查。

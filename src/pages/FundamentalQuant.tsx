@@ -81,7 +81,7 @@ export default function FundamentalQuant(): JSX.Element {
         </div>
         <div className="fq-filter-result"><p role="status">显示 {factors.length} / {FACTORS.length} 项{category !== '全部' ? ` · ${category}` : ''}</p>{(query || category !== '全部') && <button className="fq-button" type="button" onClick={reset}>清空筛选</button>}</div>
         {factors.length ? <div className="fq-factors">{factors.map(factor => <details key={factor.id} className="fq-factor">
-          <summary><span><strong>{factor.name}</strong><small>{factor.alias}</small></span><span className="fq-factor-category">{factor.category}</span></summary>
+          <summary className="summary-plain"><span><strong>{factor.name}</strong><small>{factor.alias}</small></span><span className="fq-factor-category">{factor.category}</span></summary>
           <div className="fq-details-body"><p>{factor.meaning}</p><p className="fq-formula">{factor.formula}</p>
             <dl><div><dt>所需字段</dt><dd>{factor.fields}</dd></div><div><dt>观察方向</dt><dd>{factor.direction}</dd></div><div><dt>可得时间</dt><dd>{factor.timing}</dd></div><div><dt>适用范围</dt><dd>{factor.scope}</dd></div><div><dt>口径与陷阱</dt><dd>{factor.pitfall}</dd></div></dl>
             <Evidence provenance={factor.provenance} sources={factor.sources} />
@@ -100,7 +100,7 @@ export default function FundamentalQuant(): JSX.Element {
           <p>共同事件规则：已持有证券触发风险警示或退市整理，在信息公开后的下一交易日开始尝试退出；采用相同不可成交判定，未完成的退出继续逐日尝试并保留估值记录，直至成交或按实际退市处置结算。财报更正从公开日起更新，不倒改旧信号。</p>
         </div></details>
         <div className="fq-strategies">{STRATEGIES.map(strategy => <details key={strategy.id} className="fq-strategy">
-          <summary><span><small>{strategy.kind}</small><strong>{strategy.name}</strong></span><span className="fq-label">{strategy.status}</span></summary>
+          <summary className="summary-plain"><span><small>{strategy.kind}</small><strong>{strategy.name}</strong></span><span className="fq-label">{strategy.status}</span></summary>
           <div className="fq-details-body"><p className="fq-question">{strategy.question}</p><dl>
             <div><dt>信号与排序</dt><dd>{strategy.signal}</dd></div><div><dt>组合假设</dt><dd>{strategy.portfolio}</dd></div><div><dt>调仓时点</dt><dd>{strategy.rebalance}</dd></div><div><dt>退出规则</dt><dd>{strategy.exit}</dd></div><div><dt>对照实验</dt><dd>{strategy.control}</dd></div><div><dt>可能失效</dt><dd>{strategy.failure}</dd></div>
           </dl><p className="fq-note">纯规则组合单独记账。人工复核、择时或剔除公司的结果另记，不回填本策略绩效。</p><Evidence provenance={strategy.provenance} sources={strategy.sources} /></div>

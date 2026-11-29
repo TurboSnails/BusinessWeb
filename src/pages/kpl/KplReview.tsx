@@ -218,7 +218,7 @@ function NewHighs({ d }: { d: Data }): JSX.Element {
             {n.groups.map(g => (
               <li key={g.industry} className="rv-group">
                 <details>
-                  <summary><b>{g.industry}</b> <span>{g.count} 家</span></summary>
+                  <summary className="summary-plain"><b>{g.industry}</b> <span>{g.count} 家</span></summary>
                   <ul className="rv-chips">
                     {g.stocks.map(s => (
                       <li key={s.code}><span>{s.name}</span><small>{s.code}</small> <span className={tone(s.pct)}>{pct(s.pct)}</span>{s.fresh ? <span className="kd-tag is-strong">新增</span> : null}</li>

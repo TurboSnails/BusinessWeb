@@ -62,3 +62,10 @@
     padding-top: 0;
   }
 }
+
+/* 研究中 / 通过检验：同组药丸已有这两项且高亮当前页，窄屏不再重复占首屏 */
+@media (max-width: 640px) {
+  .trio-nav--redundant {
+    display: none;
+  }
+}

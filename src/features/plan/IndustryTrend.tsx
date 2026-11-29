@@ -29,7 +29,7 @@ const slug = (c: CompanyView): string => `trend-co-${c.ticker.split(/\s*\/\s*/)[
 function CompanyCard({ c, rank, open }: { c: CompanyView; rank: number; open: boolean }): JSX.Element {
   return (
     <details className="trend-co" id={slug(c)} open={open}>
-      <summary>
+      <summary className="summary-plain">
         <span className="trend-co__rank">{rank}</span>
         <span className="trend-co__name"><strong>{c.name}</strong><small>{c.ticker} · {c.segment}</small></span>
         <Stars n={c.stars} />

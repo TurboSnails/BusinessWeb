@@ -198,7 +198,7 @@ export default function BacktestPanel({ data }: { data: RadarFile }): JSX.Elemen
       <HeatForwardStats heatStats={bt.heatStats} predictive={bt.predictive} />
 
       <details className="mr-bt__fold" data-testid="mr-composite-fold">
-        <summary className="mr-bt__fold-summary">
+        <summary className="mr-bt__fold-summary summary-plain">
           <span className="mr-bt__fold-title">把五个维度平均成一个分数行不行</span>
           <span className="mr-bt__fold-lead" data-testid="mr-composite-fold-lead">{visibleText(foldSummary)}</span>
         </summary>
@@ -291,7 +291,7 @@ export default function BacktestPanel({ data }: { data: RadarFile }): JSX.Elemen
       </details>
 
       <details className="mr-bt__disclose" data-testid="mr-disclosures">
-        <summary>方法与披露（{bt.disclosures.length} 条）</summary>
+        <summary className="summary-plain">方法与披露（{bt.disclosures.length} 条）</summary>
         <ul className="mr-disclosures">
           {bt.disclosures.map(item => <li key={item}>{visibleText(item)}</li>)}
         </ul>

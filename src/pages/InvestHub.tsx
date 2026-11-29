@@ -76,7 +76,7 @@ function CardGroup({ g, step, foldTitle }: { g: HubGroup; step?: string; foldTit
       </ul>
       {minor.length > 0 && (
         <details className="inv-minor">
-          <summary>{foldTitle ?? '更多'}<span className="inv-minor__count">{minor.length}</span><ChevronDown size={16} aria-hidden="true" /></summary>
+          <summary className="summary-plain">{foldTitle ?? '更多'}<span className="inv-minor__count">{minor.length}</span><ChevronDown size={16} aria-hidden="true" /></summary>
           <ul className="inv-cards inv-cards--minor">
             {minor.map(l => <li key={l.path}><Card l={l} /></li>)}
           </ul>
@@ -190,7 +190,7 @@ export default function InvestHub(): JSX.Element {
       </p>
 
       <details className="hub-group hub-group--fold">
-        <summary>{archived.title}<ChevronDown size={18} aria-hidden="true" /></summary>
+        <summary className="summary-plain">{archived.title}<ChevronDown size={18} aria-hidden="true" /></summary>
         {archived.hint && <p className="hub-group__hint">{archived.hint}</p>}
         <div className="ui-cluster">
           {archived.links.map(l => (

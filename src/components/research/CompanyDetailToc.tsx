@@ -66,7 +66,7 @@ export function CompanyDetailToc({ items, root }: { items: TocItem[]; root?: HTM
         {list}
       </nav>
       <details className="cd-toc cd-toc--mobile">
-        <summary className="cd-toc__summary">本页目录</summary>
+        <summary className="cd-toc__summary summary-plain">本页目录</summary>
         <nav aria-label="本页目录">{list}</nav>
       </details>
     </>

@@ -112,7 +112,7 @@ export default function OverviewNow({ view }: { view: CycleView }): JSX.Element 
       ) : null}
 
       <details className="mm-now__method">
-        <summary>这是怎么判的</summary>
+        <summary className="summary-plain">这是怎么判的</summary>
         <Panel cols={3} className="mm-now__method-panel">
           <PanelCol title="攻守档怎么定">
             <p>{posture.rule}</p>

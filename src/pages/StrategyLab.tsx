@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
-import { Page } from '../components/ui'
+import { LeadText, Page } from '../components/ui'
 import { PageTabs } from '../components/ui/PageTabs'
 import CryptoL039Study from '../features/strategy-lab/CryptoL039Study'
 import DailyExecutionStudy from '../features/strategy-lab/DailyExecutionStudy'
@@ -260,7 +260,7 @@ export default function StrategyLab(): JSX.Element {
     <Page className="cs-page ss-page lab-page">
       <header className="page-head cs-head">
         <h1>研究中</h1>
-        <p className="cs-head__lead" data-testid="lab-lead">{STRATEGY_LAB_LEAD}</p>
+        <LeadText className="cs-head__lead" data-testid="lab-lead">{STRATEGY_LAB_LEAD}</LeadText>
         <TrioNav />
       </header>
 

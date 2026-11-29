@@ -82,6 +82,9 @@
   list-style: none;
 }
 .fl-round__summary::-webkit-details-marker { display: none; }
+/* 全局 ▸ 指示（ui.css）在网格里单占一列，不挤掉轮次 / 标题 / 标签的列位 */
+.fl-round__summary { grid-template-columns: 1em 5.5rem 1fr auto; }
+.fl-round__summary::before { grid-column: 1; grid-row: 1; margin-top: 0.4em; }
 .fl-round__summary:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; border-radius: 6px; }
 .fl-round__no { font-size: 0.85rem; font-weight: 650; white-space: nowrap; }
 .fl-round__id { font-weight: 400; font-size: 0.75rem; color: var(--text-tertiary, var(--text-secondary)); }
@@ -114,7 +117,8 @@
 .fl-more .ss-section h3 { margin: 16px 0 8px; font-size: 1rem; }
 
 @media (max-width: 560px) {
-  .fl-round__summary { grid-template-columns: 1fr; }
+  .fl-round__summary { grid-template-columns: 1em minmax(0, 1fr); }
+  .fl-round__summary > * { grid-column: 2; }
   .fl-round__tags { justify-content: flex-start; }
   .fl-round__detail { padding-left: 2px; }
   .fl-glossary__item { grid-template-columns: 1fr; gap: 0; }

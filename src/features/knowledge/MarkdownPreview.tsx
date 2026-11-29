@@ -338,7 +338,7 @@ export default function MarkdownPreview({ content, relations, onOpen }: { conten
         const d = token as unknown as { summary?: string; tokens: Token[] }
         return (
           <details key={i} className="kb-details">
-            <summary>{d.summary ? inlineText(d.summary) : '展开'}</summary>
+            <summary className="summary-plain">{d.summary ? inlineText(d.summary) : '展开'}</summary>
             <div className="kb-details-body">{blocks(d.tokens)}</div>
           </details>
         )

@@ -24,9 +24,11 @@ export default function SectionChrome(): JSX.Element | null {
   const { group, link } = entry
   // 公司详情已有面包屑 +「返回公司研究」，组药丸与之重复（M10）
   const hideSiblings = /^\/research-notes\/[^/]+\/[^/]+/.test(pathname)
+  const showTabs = !hideSiblings && group.links.length > 1
 
   return (
-    <div className="section-chrome">
+    // 有同组药丸时，窄屏隐藏面包屑（药丸已标出当前页，省出首屏高度；见 shell.css）
+    <div className={showTabs ? 'section-chrome section-chrome--tabs' : 'section-chrome'}>
       <nav className="breadcrumb" aria-label="面包屑">
         <Link to="/">Live</Link>
         <span aria-hidden="true">›</span>
@@ -35,7 +37,7 @@ export default function SectionChrome(): JSX.Element | null {
         <span className="breadcrumb__current">{link.label}</span>
       </nav>
       {link.archived && <p className="section-archived" role="note">{link.archived}</p>}
-      {!hideSiblings && group.links.length > 1 && (
+      {showTabs && (
         <nav className="section-tabs" aria-label="同组页面" ref={overflowRef}>
           {group.links.map(l => {
             const active = l.path === link.path || link.path.startsWith(l.path + '/')

@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Page } from '../components/ui'
+import { LeadText, Page } from '../components/ui'
 import StrategyView from '../features/combined-strategy/StrategyView'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import { useCombinedStrategy } from '../features/combined-strategy/load'
@@ -38,9 +38,9 @@ export default function CombinedStrategy(): JSX.Element {
     <Page className="cs-page">
       <header className="page-head cs-head">
         <h1>综合策略</h1>
-        <p className="cs-head__lead" data-testid="cs-head-lead">
+        <LeadText className="cs-head__lead" data-testid="cs-head-lead">
           {COMBINED_STRATEGY_LEAD}
-        </p>
+        </LeadText>
         <TrioNav />
         <SpecEntry />
       </header>

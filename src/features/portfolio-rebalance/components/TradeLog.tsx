@@ -10,7 +10,7 @@ const REASONS: Record<TradeReason, string> = {
 export function TradeLog({ result }: { result: RunResult }): JSX.Element {
   return (
     <details className="pr-section pr-trades">
-      <summary><span><strong>调仓记录</strong><small>自定义权重 · 动态平衡，共 {result.tradeCount} 次；默认折叠</small></span><span className="pr-trades__hint">展开</span></summary>
+      <summary className="summary-plain"><span><strong>调仓记录</strong><small>自定义权重 · 动态平衡，共 {result.tradeCount} 次；默认折叠</small></span><span className="pr-trades__hint">展开</span></summary>
       <TableWrap label="调仓记录" stickyFirst>
         <table className="ui-table pr-table">
           <thead><tr><th scope="col">成交日</th><th scope="col">原因</th><th scope="col">触发代码与占比</th><th scope="col">各代码买卖金额</th></tr></thead>

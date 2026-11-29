@@ -1,5 +1,5 @@
 import React from 'react'
-import { Page } from '../components/ui'
+import { LeadText, Page } from '../components/ui'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import VerdictBar from '../features/combined-strategy/VerdictBar'
 import { useMarketRadar } from '../features/market-radar/load'
@@ -19,9 +19,9 @@ export default function MarketRadar(): JSX.Element {
     <Page className="mr-page">
       <header className="page-head mr-head">
         <h1>市场雷达</h1>
-        <p className="mr-head__lead" data-testid="mr-head-lead">
+        <LeadText className="mr-head__lead" data-testid="mr-head-lead">
           {MARKET_RADAR_LEAD}
-        </p>
+        </LeadText>
         <TrioNav />
       </header>
 

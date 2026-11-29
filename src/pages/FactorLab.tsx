@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Page, TableWrap } from '../components/ui'
+import { LeadText, Page, TableWrap } from '../components/ui'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
 import '../styles/strategy-lab.css'
@@ -428,7 +428,7 @@ export default function FactorLab(): JSX.Element {
     <Page className="cs-page ss-page lab-page fl-page">
       <header className="page-head cs-head">
         <h1>因子实验室</h1>
-        <p className="cs-head__lead" data-testid="fl-lead">{FACTOR_LAB_LEAD}</p>
+        <LeadText className="cs-head__lead" data-testid="fl-lead">{FACTOR_LAB_LEAD}</LeadText>
       </header>
 
       <div className="ss-body">

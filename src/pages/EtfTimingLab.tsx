@@ -130,7 +130,7 @@ function ShadowSection({ latest, now }: { latest: ShadowLatest; now: Date }): JS
         {holding.length ? <EtfList items={holding} asOf={latest.asOf} /> : <p className="et-lead">没有。</p>}
       </div>
       <details className="et-group et-group--fold">
-        <summary><h3>空仓（近 7 天无信号） <span className="et-count">{flat.length}</span></h3><span className="et-fold-hint">展开</span></summary>
+        <summary className="summary-plain"><h3>空仓（近 7 天无信号） <span className="et-count">{flat.length}</span></h3><span className="et-fold-hint">展开</span></summary>
         <EtfList items={flat} asOf={latest.asOf} />
       </details>
     </section>
@@ -200,7 +200,7 @@ function ResearchSection({ r }: { r: Research }): JSX.Element {
           <div><span>长期年化不吃亏</span><strong>{v.annual} / {v.total}</strong></div>
         </div>
         <p>控回撤稳定，规则没见过的 2011—2018 年同样成立。代价集中在沪深300、上证50、红利、医药、金融地产、通信这类大盘/防御品种，每年少赚 1.5～5 个百分点；中证500/1000、材料、工业、信息等中小盘与周期成长类，收益和回撤都占优。</p>
-        <details><summary>事先写定的标准</summary><p>{CRITERIA}</p></details>
+        <details><summary className="summary-plain">事先写定的标准</summary><p>{CRITERIA}</p></details>
       </div>
       <div className="et-toolbar">
         <div className="et-seg-scroll"><Segmented<string> label="区间" value={win} onChange={setWin} items={labels.map(l => ({ id: l, label: l.replace(/ \d{4}-\d{2}-\d{2}～\d{4}-\d{2}-\d{2}/, '') }))} /></div>
@@ -245,7 +245,7 @@ function OosSection(): JSX.Element {
         {OOS_VERDICTS.map(x => <Card key={x.title} title={x.title} className={`et-verdict et-verdict--${x.tone}`}><p>{x.text}</p></Card>)}
       </div>
       <details className="et-group et-group--fold">
-        <summary><h3>三个切分点的数字</h3><span className="et-fold-hint">展开</span></summary>
+        <summary className="summary-plain"><h3>三个切分点的数字</h3><span className="et-fold-hint">展开</span></summary>
         <TableWrap label="样本外检验结果" stickyFirst>
           <table className="ui-table et-rtable">
             <thead><tr><th scope="col">项目</th>{OOS_SPLITS.map(s => <th key={s} scope="col">{s}</th>)}</tr></thead>

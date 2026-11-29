@@ -115,7 +115,7 @@ function Keywords({ d, s, onPick }: { d: Data; s: DaySummary; onPick: (kw: strin
       ) : <p className="mm-empty">当天提问里没有命中关键词表。</p>}
       <p className="mm-method">{METHOD.keywords} 点关键词可在下方问答里检索。</p>
       <details className="ir-details">
-        <summary>关键词表</summary>
+        <summary className="summary-plain">关键词表</summary>
         <p className="ir-words">{d.rules.keywords.map(k => `${k.kw}：${k.words.join(' / ')}`).join('；')}</p>
       </details>
     </>

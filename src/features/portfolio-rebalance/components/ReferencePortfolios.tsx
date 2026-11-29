@@ -76,7 +76,7 @@ export function missingSymbolsForPreset(index: PriceIndex, preset: ReferencePres
 function ResearchObservations(): JSX.Element {
   return (
     <details className="pr-research">
-      <summary><span>本页研究观察（特定历史样本，不是通用结论）</span><span className="pr-research__toggle" aria-hidden="true" /></summary>
+      <summary className="summary-plain"><span>本页研究观察（特定历史样本，不是通用结论）</span><span className="pr-research__toggle" aria-hidden="true" /></summary>
       <div className="pr-research__body">
         <p>以下观察来自 2021-08-25 至 2026-11-20 的固定研究网格，以及 2018-07 以来的补充候选测试。组合和规则均为事后探索，网格之间高度相关，比例不是独立实验的置信区间，也不是未来胜率。</p>
         <ol>
@@ -107,7 +107,7 @@ export function ReferencePortfolios({
   const [open, setOpen] = React.useState(() => typeof window === 'undefined' || typeof window.matchMedia !== 'function' || window.matchMedia('(min-width: 768px)').matches)
   return (
     <details className="pr-refs" open={open} onToggle={event => setOpen((event.currentTarget as HTMLDetailsElement).open)}>
-      <summary className="pr-refs__summary">
+      <summary className="pr-refs__summary summary-plain">
         <span className="pr-refs__title-row">
           <span className="pr-refs__title">研究参考组合</span>
           <span className="pr-refs__hint">事后挑选的历史测试组合，用来对照，不是推荐或买卖建议。</span>

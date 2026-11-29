@@ -175,7 +175,7 @@ function CandidatesPanel({ market, items }: { market: Market; items: readonly Ca
   const marketLabel = MARKETS.find(m => m.id === market)?.label ?? market
   return (
     <details className="mp-candidates" id="macro-posture-candidates">
-      <summary className="mp-candidates__summary">备选指标 · {marketLabel}（{items.length}）</summary>
+      <summary className="mp-candidates__summary summary-plain">备选指标 · {marketLabel}（{items.length}）</summary>
       <p className="mp-candidates__lead">
         覆盖状态按 2026 年 11 月盘点。每项列出拟验证的问题，现有指标也可补长历史或改用其他窗口。
       </p>

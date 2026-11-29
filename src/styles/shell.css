@@ -309,6 +309,17 @@
   color: #fff;
 }
 
+/* 窄屏：同组药丸已高亮当前页，面包屑重复且占首屏一行，收起（DOM 保留，宽屏照常显示） */
+@media (max-width: 640px) {
+  .section-chrome--tabs .breadcrumb {
+    display: none;
+  }
+
+  .section-chrome--tabs .section-tabs {
+    margin-top: 0;
+  }
+}
+
 @media (min-width: 768px) {
   .section-chrome {
     padding: 16px 24px 0;

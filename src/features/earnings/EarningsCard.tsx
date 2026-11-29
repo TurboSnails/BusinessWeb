@@ -112,7 +112,7 @@ export function EarningsCard({ item, inPool, sources, showDate = false }: { item
         </p>
       )}
       <details className="ec-more">
-        <summary>历史、情景与待验证</summary>
+        <summary className="summary-plain">历史、情景与待验证</summary>
         <Details item={item} sources={sources} />
       </details>
     </article>

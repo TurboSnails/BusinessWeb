@@ -15,7 +15,7 @@ export function DataNotices({ index, input }: { index: PriceIndex; input: RunInp
       {missing.length > 2 ? <details className="pr-data-detail"><summary>{missing.length} 只代码缺分红数据（{names(missing)}），只算价格涨跌，结果偏低</summary><div>{missing.map(item => <p key={item.symbol}>{item.name}（{item.symbol}）：该股只算价格涨跌，结果偏低。</p>)}</div></details> : missing.length > 0 && <Callout tone="warn" title="部分代码缺分红">{missing.map(item => <p key={item.symbol}>{item.name}（{item.symbol}）：该股只算价格涨跌，结果偏低。</p>)}</Callout>}
       {unavailable.length > 0 && <p className="pr-crosscheck" role="note">以下代码暂未与第二来源核对，仅有 Yahoo 数据：{names(unavailable)}</p>}
       <details className="pr-boundary">
-        <summary><span>组合是事后选的 · 未做显著性检验 · 不要按回测最高值挑规则 · 不构成投资建议</span><span>读懂回测的边界</span></summary>
+        <summary className="summary-plain"><span>组合是事后选的 · 未做显著性检验 · 不要按回测最高值挑规则 · 不构成投资建议</span><span>读懂回测的边界</span></summary>
         <div className="pr-boundary__full">
           <p>组合是事后选的，回测不代表以后；未做显著性检验。规则之间的收益差异常由少数几次调仓时点决定，不要按回测最高值挑规则。</p>
           <p>第 t 日收盘判断，第 t+1 日收盘成交；历史结果仅供研究，不构成投资建议。</p>

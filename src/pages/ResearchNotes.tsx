@@ -436,7 +436,7 @@ export default function ResearchNotes(): JSX.Element {
 
       <div className="rn-toolbar">
         <details className={`rn-more-filters${moreFilterCount > 0 ? ' has-active' : ''}`}>
-          <summary className={`tool-btn rn-more-filters__sum${moreFilterCount > 0 ? ' is-active' : ''}`}>
+          <summary className={`tool-btn rn-more-filters__sum${moreFilterCount > 0 ? ' is-active' : ''} summary-plain`}>
             <SlidersHorizontal size={16} aria-hidden="true" />
             <span>更多筛选{moreFilterCount > 0 ? `（${moreFilterCount}）` : ''}</span>
             <ChevronDown size={16} className="rn-chev" aria-hidden="true" />
@@ -485,7 +485,7 @@ export default function ResearchNotes(): JSX.Element {
             ))}
           </div>
           <details className="rn-export-fold">
-            <summary className="tool-btn rn-export-fold__sum">
+            <summary className="tool-btn rn-export-fold__sum summary-plain">
               导出
               <ChevronDown size={16} className="rn-chev" aria-hidden="true" />
             </summary>
@@ -518,7 +518,7 @@ export default function ResearchNotes(): JSX.Element {
           </div>
         )}
         <details className="rn-legend">
-          <summary className="rn-legend__sum">口径</summary>
+          <summary className="rn-legend__sum summary-plain">口径</summary>
           <p className="rn-hint">偏低 / 偏高按现价相对基准价的折溢价显示；区间内用淡色，区间外加强颜色。情景区间是模型敏感性，不认证为今日内在价值；未来情景单列，待核原因与完整推导可点击查看。原研究评级保留。</p>
         </details>
         <p className="rn-footnote">
@@ -606,7 +606,7 @@ export default function ResearchNotes(): JSX.Element {
             <Link to="/earnings" className="rn-link"><CalendarClock size={14} aria-hidden="true" /> 财报前瞻</Link>
           </div>
           <details className="rn-info-bar__note">
-            <summary className="rn-info-bar__note-sum">
+            <summary className="rn-info-bar__note-sum summary-plain">
               <Info size={15} aria-hidden="true" />
               <span>数据说明</span>
               <span className="rn-fold-hint">展开说明</span>
@@ -780,7 +780,7 @@ export default function ResearchNotes(): JSX.Element {
         {activeTab === 'companies' && (
           <div>
             <details className="rn-notice-fold">
-              <summary className="rn-notice-fold__sum">
+              <summary className="rn-notice-fold__sum summary-plain">
                 <Info size={16} aria-hidden="true" />
                 <span className="rn-notice-fold__text">个人研究笔记，不是买卖建议</span>
                 <span className="rn-fold-hint">展开说明</span>
