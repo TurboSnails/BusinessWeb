@@ -10,7 +10,7 @@ import {
 } from './freshness'
 import { arr, lastMonthOf, num, obj, shadowChecks, str, type Check } from './shadowChecks'
 
-export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver'
+export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill'
 
 /** 前端读取的现有数据文件（相对站点根目录）；jsonl 为逐行追加的前推留档 */
 export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }> = {
@@ -24,6 +24,7 @@ export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }
   crypto: { path: 'data/crypto-forward/l039.jsonl', kind: 'jsonl' },
   erp: { path: 'data/erp-forward/l057.jsonl', kind: 'jsonl' },
   gsrSilver: { path: 'data/gsr-silver-forward/l069.json', kind: 'json' },
+  refill: { path: 'data/refill-shadow/l086.json', kind: 'json' },
 }
 
 /** 每个来源的读取结果：json 解析后的对象，或 jsonl 原文（文件还不存在时为空串）；error 为读取失败 */
@@ -698,8 +699,79 @@ const factorUs: MonitorRecord = {
   },
 }
 
+const REFILL_START = '2026-12'
+const REFILL_MF_MONTHS = 36
+const REFILL_SEGMENTS = 3
+const REFILL_VERDICT: Record<string, string> = { accumulating: '积累中', confirmed: '前推确认', rejected: '前推不成立' }
+const refill: MonitorRecord = {
+  id: 'refill-l086',
+  name: '谷底回补 + 管理期货补位前推影子记录',
+  ledger: 'L-086',
+  verdict: { kind: 'pending', text: 'L-078「谷底回补 + 管理期货补位」判「历史未证伪」（1987–2026 年化 12.40%、回撤 −20.55%，现行 10.26% / −20.06%）；美国历史都已看过，是否成立看 2026-12 起的前推。不改综合策略仓位规则。' },
+  market: '美股',
+  start: '2026-12 起，每月一行（2026-11 月末为起点读数，不计收益）',
+  cadence: '每月初读上月末回补信号与实际公布的 v2.2 档位，结算上月 R2、现行、现行 + 管理期货与持有 SPY 的月收益；只追加',
+  sources: ['refill'],
+  reviews: [
+    { date: '2027-12', label: '满 12 个月：只描述，不判定' },
+    { date: '2028-12', label: '满 24 个月：只描述，不判定' },
+    { date: '2029-12', label: '管理期货部分满 36 个月（2026-12 至 2029-11）判定' },
+    { date: '2036-11-30', label: '回补不满 3 段时最迟描述一次（不判定）' },
+  ],
+  rules: [
+    { text: '管理期货部分：2026-12 至 2029-11 共 36 个月，「现行 + 管理期货（不回补）」年化 > 现行、最大回撤不比现行深超过 1 个百分点、夏普 ≥ 现行 → 前推确认；任何一条不满足 → 前推不成立。', source: 'L-086 SPEC 第 4.1 节' },
+    { text: '回补部分：前推结束满 3 段回补时判定，3 段里「回补 + 管理期货」对「现行 + 管理期货」的财富比乘积 > 1、至少 2 段 > 1，且「回补 + 管理期货」回撤不比现行深超过 3 个百分点 → 前推确认；否则不成立。任何一段结束时财富比 < 0.95 立即判不成立。', source: 'L-086 SPEC 第 4.2 节' },
+    { text: '前推期内不改信号、门槛、窗口、资产与成本；已写入的读数与月度收益只追加。', source: 'L-086 SPEC 第 3、4.3 节' },
+  ],
+  expected: { text: 'L-078 的 16 段回补分布在 1975–2026 年（约每 3.2 年一段），满 3 段大约要 10 年；36 个月内很可能一次回补都不触发，那时只能检验管理期货部分。', source: 'L-086 SPEC 第 4.2 节' },
+  evaluate(loaded, now) {
+    const fail = failed(loaded, ['refill'])
+    if (fail) return fail
+    const d = obj(loaded.refill?.data)
+    const readings = arr(d?.readings).map(obj).filter((r): r is Obj => !!r && r.phase !== 'pre')
+    const months = arr(d?.months).map(obj).filter((r): r is Obj => !!r)
+    const summary = obj(d?.summary)
+    const mf = obj(summary?.mf)
+    const refillPart = obj(summary?.refill)
+    const last = readings.at(-1)
+    const next = obj(last?.next)
+    const r2 = obj(next?.R2)
+    const checks: Check[] = [
+      { label: '月末读数', ...readingStatus({ observed: str(last?.lastDay) ?? null, threshold: FRESHNESS.monthly, now, notBefore: '2026-12-10' }) },
+    ]
+    const mfMonths = num(mf?.months) ?? 0
+    const segments = num(refillPart?.complete) ?? 0
+    const stats = obj(summary?.stats)
+    const cum = (id: string): number | null => num(obj(stats?.[id])?.cum)
+    return combine(checks, {
+      accumulated: months.length
+        ? `${months.length} 个前推收益月；累计 回补 + 管理期货 ${signedPct(cum('R2'))}、现行 ${signedPct(cum('B'))}、现行 + 管理期货 ${signedPct(cum('E1'))}、SPY ${signedPct(cum('H'))}`
+        : '尚无前推收益月',
+      latest: last
+        ? `${str(last.m)} 月末：档位 ${TIER_LABEL[str(last.tier) ?? ''] ?? '—'}，回补信号${last.S ? '成立' : '未成立'}，${last.T ? '站在' : '低于'}十个月均线；${str(next?.t) ?? '—'} ${next?.refill ? '回补' : '不回补'}，股票 ${pct(num(r2?.eq))}、管理期货 ${pct(num(r2?.mf))}`
+        : `尚无起点读数（2026-11 月末读数在 2026-12 初写入，${REFILL_START} 起每月一行）`,
+      gauges: [
+        {
+          label: '管理期货部分：满 36 个月判定',
+          value: `${mfMonths} 个月（${REFILL_VERDICT[str(mf?.verdict) ?? 'accumulating'] ?? '—'}）`,
+          target: `${REFILL_MF_MONTHS} 个月（2029-11）`,
+          distance: mfMonths >= REFILL_MF_MONTHS ? '已满足，可以判定' : `还差 ${REFILL_MF_MONTHS - mfMonths} 个月`,
+          progress: Math.min(1, mfMonths / REFILL_MF_MONTHS),
+        },
+        {
+          label: '回补部分：满 3 段判定',
+          value: `${segments} 段（${REFILL_VERDICT[str(refillPart?.verdict) ?? 'accumulating'] ?? '—'}）`,
+          target: `≥ ${REFILL_SEGMENTS} 段`,
+          distance: segments >= REFILL_SEGMENTS ? '已满足，可以判定' : `还差 ${REFILL_SEGMENTS - segments} 段`,
+          progress: Math.min(1, segments / REFILL_SEGMENTS),
+        },
+      ],
+    })
+  },
+}
+
 export const MONITOR_RECORDS: MonitorRecord[] = [
-  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, factorCn, factorHk, factorUs,
+  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, factorCn, factorHk, factorUs,
 ]
 
 /** 下一个复核日：今天及以后最早的一个（年月按当月计） */

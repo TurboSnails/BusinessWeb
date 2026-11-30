@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'verified-refill-shadow-2026-11-30',
+    date: '2026-11-30',
+    title: '通过检验页「谷底回补 + 管理期货」开始前推影子记录',
+    description: '2026-12 起每月初自动记一行：上月末宏观攻守实际公布的档位、谷底回补信号四项读数、下月该怎么配，以及用真实基金（SPY、DBMF / KMLM 各半、BIL）算的 R2、现行、现行 + 管理期货与持有 SPY 的月收益和累计。判定条件事先写定：管理期货部分满 36 个月（2029-11）判定，回补部分要等新的谷底触发满 3 段；期内很可能一次回补都不触发。只记录，不改综合策略（L-086）。',
+    href: '/invest/verified?tab=refill',
+  },
+  {
     id: 'lab-offense-defense-rerank-2026-11-30',
     date: '2026-11-30',
     title: '研究中新增「按攻守二选一重排」：已经算过的策略按新口径重新比一遍',

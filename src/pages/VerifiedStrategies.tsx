@@ -9,6 +9,7 @@ import SectorRotationStudy from '../features/strategy-lab/SectorRotationStudy'
 import StyleRotationStudy from '../features/strategy-lab/StyleRotationStudy'
 import ManagedFuturesStudy from '../features/strategy-lab/ManagedFuturesStudy'
 import StrategyOptimizeR2Study from '../features/strategy-lab/StrategyOptimizeR2Study'
+import RefillShadowRecord from '../features/strategy-lab/RefillShadowRecord'
 import { VERIFIED_OVERVIEW } from '../features/strategy-lab/verified-overview'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
@@ -155,9 +156,9 @@ export const VERIFIED: VerifiedItem[] = [
       '管理期货是模拟收益，证据不是新的：AQR 因子按规则缩放、扣 1.5%/年，证据来自 L-055（2010 年后增量约 0.34 个百分点）。实盘要用 DBMF、KMLM 等，费率和跟踪误差不同，基金内部有期货杠杆。',
       '数据都已看过：美国 1973–2026、恐慌消退信号（L-074）和管理期货都已反复使用，只能判「历史未证伪」，不是确认；1987、2020 年这类急跌仍然全吃。',
     ],
-    adviceTag: '建议建影子记录（待你决定）',
-    advice: '本页最值得跟踪的一项。建议从 2026-12 起建前推影子记录，用 DBMF / KMLM 的实际收益代替模拟的管理期货；要你点头才建。现在不改仓位，综合策略照旧。',
-    shadow: '暂不建，等你决定。草案：2026-12 至 2027-11 每月记录 v2.2 档位、回补信号四项读数与是否处于回补，管理期货用 DBMF / KMLM 各半的实际月收益，对比现行与持有 SPY，2027-12 复盘；期内很可能一次回补都不触发，这时只能检验管理期货部分，判定条件要在第一个月之前写定。',
+    adviceTag: '影子记录中',
+    advice: '本页最值得跟踪的一项，2026-12 起已建前推影子记录（L-086），用 DBMF / KMLM 的实际收益代替模拟的管理期货。现在不改仓位，综合策略照旧；管理期货部分 2029-11 满 36 个月时判定，回补部分要等新的谷底触发满 3 段。',
+    shadow: '2026-12 起每月初结算上个月：股票比例用上月末宏观攻守实际公布的档位，回补信号按研究原规则读标普日收盘，股票与持有用 SPY、管理期货用 DBMF / KMLM 各半、现金用 BIL，对比 R2、现行、现行 + 管理期货（不回补）与持有 SPY。判定事先写定（L-086 SPEC）：管理期货部分满 36 个月（2026-12 至 2029-11）时，「现行 + 管理期货」年化高于现行、回撤不深超过 1 个百分点、夏普不低于现行才算前推确认；回补部分满 3 段才判，任何一段 R2 比不回补少赚 5% 以上立即判不成立，不满 3 段最迟 2036-11-30 描述一次。2027-12、2028-12 只描述不判定。期内很可能一次回补都不触发，那时只能检验管理期货部分。',
   },
 ]
 
@@ -279,6 +280,7 @@ export default function VerifiedStrategies(): JSX.Element {
             <p className="vf-advice__head"><span className={`vf-tag vf-tag--${item.id === 'refill' ? 'go' : item.id === 'mf' ? 'no' : 'wait'}`}>{item.adviceTag}</span></p>
             <p className="ss-p">{item.advice}</p>
             <p className="ss-p"><strong>影子记录：</strong>{item.shadow}</p>
+            {item.id === 'refill' && <RefillShadowRecord />}
             <p className="vf-muted">现行仓位仍只按宏观攻守的档位定，股票部分仍买宽基。</p>
           </div>
         </section>
