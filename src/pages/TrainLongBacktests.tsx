@@ -164,7 +164,7 @@ export default function TrainLongBacktests(): JSX.Element {
       <details className="train-long__yearly">
         <summary>数据与执行口径</summary>
         <ul>
-          <li>场内基金采用东方财富后复权日线，历史从各自首根可用日线开始。沪深 300 价格指数和红利 ETF 的比值自 {results.coverage.etf.hs} 可用，创业板 ETF 和红利 ETF 的比值自 {results.coverage.etf.cyb} 可用。</li>
+          <li>场内基金采用东方财富后复权日线（加法复权，后期涨跌被压小；按比例复权重算见 L-095，单只数字待更新），历史从各自首根可用日线开始。沪深 300 价格指数和红利 ETF 的比值自 {results.coverage.etf.hs} 可用，创业板 ETF 和红利 ETF 的比值自 {results.coverage.etf.cyb} 可用。</li>
           <li>指数使用中证官网及东方财富的价格 OHLC。择时用沪深 300 或创业板指除以上证红利指数，两个比值的有效起点分别为 {results.coverage.index.hs} 和 {results.coverage.index.cyb}。这是指数代理对照，使用较早的回填指数时无法还原当年的 ETF 成交。</li>
           <li>波段沿用 Train 的 {results.params.warmup} 根预热、次日开盘买入、死叉当日收盘卖出及买入日顺延规则。单边费率 {percent(results.params.cost)}，期末按收盘结算，包含未自然平仓头寸的价值。逐年结果各自重启，与全期净值的分年收益口径不同。</li>
           <li>网格沿用 Train 的日线模拟、固定每格预算、整手和费用约束。模拟价格与参数为统一研究口径，峰值占用用于显示各标的资金需求。</li>

@@ -228,6 +228,7 @@ export default function EtfTimingPeriodsStudy(): JSX.Element {
 
       <h3 className="ss-h3">局限</h3>
       <ul className="ss-list" data-testid="lab-etf-timing-periods-limits">
+        <li><strong>2026-11-30 更正（L-095）。</strong>东财前复权是减法复权，按分红比例复权后近五年规则年化中位约低 1 个百分点（8.7% → 7.7%），持有与回撤不变，「规则更高」64 → 63 只；结论不变。</li>
         <li><strong>先算后登记。</strong>ETF 部分的数字是 2026-11-29 先算出来、再登记的，没有像正式检验那样事先写好判定标准；分段的日子（2021-11-29、2024-09-23、2026-06-30）是看着行情定的，只为说明这五年是「跌—涨—跌」。</li>
         <li><strong>ETF 历史短，彼此又很像。</strong>多数 ETF 2019 年以后才上市，2019 年以前有数据的只有十来只；A 股 ETF 常常一起涨跌，{etfs.count} 只远不等于 {etfs.count} 份独立的证据。</li>
         <li><strong>指数和 ETF 两部分算法不同，不能逐个数字相比。</strong>指数以次日收盘价买入，择时用中证红利指数。ETF 以次日开盘价买入，择时用红利 ETF（510880）。死叉当天收盘卖出，当天刚买入则顺延到次日。</li>

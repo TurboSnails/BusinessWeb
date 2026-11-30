@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-etf-adjust-audit-2026-11-30',
+    date: '2026-11-30',
+    title: '研究中新增「ETF 复权口径审计」：前复权算错的收益要不要紧',
+    description: '东财、腾讯的「前复权」是把早年价格减去之后的分红，红利 ETF 早年被压到接近 0 甚至负数，涨跌幅被放大；「后复权」是加上之前的分红，近年涨跌被压小。我们用不复权价格加分红表按比例重算了朋友 ETF 择时分时段回测、朋友策略样本外检验和 Train 长历史回测：没有结论翻转，但分时段回测的规则年化中位约低 1 个百分点、Train 长历史 2021 年起约高 2 个百分点、单只 ETF 的数字普遍要重算；影子运行今天的读数完全不受影响（L-095）。',
+    href: '/invest/strategy-lab?tab=audit#lab-etf-adjust-audit',
+  },
+  {
     id: 'lab-hk-dividend-2026-11-30',
     date: '2026-11-30',
     title: '研究中新增「港股高股息代替恒指」：过去 12 年多赚约 8 个百分点/年，按进攻型门槛全过',
