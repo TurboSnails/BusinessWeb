@@ -1,0 +1,113 @@
+{
+ "downloadedAt": "2026-11-30",
+ "sources": {
+  "gw": {
+   "file": "Goyal-Welch updated monthly data (sample to 2025-12)",
+   "driveId": "1qwpl2R_DNujpU5YUkk8lacP1tTeMb9iJ",
+   "page": "https://sites.google.com/view/agoyal145",
+   "sha256": "8d210b779442a5a9206702060aac67c1de4283186c0f167ebdb4488d149be872",
+   "sheet": "Monthly"
+  },
+  "gwz": {
+   "file": "GW (2008) + GWZ (2024) combined, full-sample version, to 2025-12",
+   "driveId": "17mw_IpaiLFDrGnrPRQ2o1ugV5nJsZuD1",
+   "page": "https://sites.google.com/view/agoyal145",
+   "sha256": "be74347c37d387fcdeeaf1f24a1332a6382f47943dd331906a5f9de0a30fe480",
+   "sheet": "Monthly",
+   "used": [
+    "shtint (exploration only; full-sample detrended = look-ahead)",
+    "price/d12/e12/ret/Rfree cross-check"
+   ]
+  }
+ },
+ "crossFileMaxDiff": 0.0,
+ "csv": {
+  "path": "inputs/gw-monthly-2025.csv",
+  "sha256": "e1b203c0919f2bf6a339fff3f24e57bcf6e4ae30db0cfd3ef027c3f275b4443f",
+  "rows": 1212,
+  "first": "1925-01",
+  "last": "2025-12"
+ },
+ "availability": {
+  "Index": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "D12": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "E12": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "b/m": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "tbl": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "AAA": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "BAA": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "lty": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "ntis": {
+   "first": "1926-12",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "Rfree": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "infl": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "ltr": {
+   "first": "1926-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "corpr": {
+   "first": "1926-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "svar": {
+   "first": "1925-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "CRSP_SPvw": {
+   "first": "1926-01",
+   "last": "2025-12",
+   "gapsInside": []
+  },
+  "shtint_fullsample": {
+   "first": "1973-01",
+   "last": "2025-12",
+   "gapsInside": []
+  }
+ }
+}
