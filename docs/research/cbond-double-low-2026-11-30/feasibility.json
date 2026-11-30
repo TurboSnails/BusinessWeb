@@ -1,0 +1,1130 @@
+{
+ "listed_by_year": {
+  "2007": 8,
+  "2008": 17,
+  "2009": 7,
+  "2010": 8,
+  "2011": 9,
+  "2012": 4,
+  "2013": 9,
+  "2014": 12,
+  "2015": 3,
+  "2016": 12,
+  "2017": 23,
+  "2018": 77,
+  "2019": 106,
+  "2020": 204,
+  "2021": 121,
+  "2022": 145,
+  "2023": 136,
+  "2024": 48,
+  "2025": 40,
+  "2026": 72
+ },
+ "delisted_by_year": {
+  "2008": 1,
+  "2009": 6,
+  "2010": 7,
+  "2011": 3,
+  "2012": 1,
+  "2013": 8,
+  "2014": 16,
+  "2015": 30,
+  "2016": 1,
+  "2017": 3,
+  "2018": 2,
+  "2019": 20,
+  "2020": 70,
+  "2021": 72,
+  "2022": 58,
+  "2023": 58,
+  "2024": 80,
+  "2025": 165,
+  "2026": 150
+ },
+ "bonds_with_daily": 1046,
+ "daily_missing": [
+  "126019",
+  "126018",
+  "126017",
+  "126016",
+  "126015",
+  "126014",
+  "126013",
+  "126012",
+  "126011",
+  "115003",
+  "126009",
+  "126010",
+  "126008",
+  "126007",
+  "126006"
+ ],
+ "eligible_month_end": {
+  "2017-06-30": {
+   "n": 18,
+   "median_price": 111.1,
+   "median_premium": 20.36,
+   "median_double_low": 135.3
+  },
+  "2017-07-31": {
+   "n": 18,
+   "median_price": 114.31,
+   "median_premium": 29.04,
+   "median_double_low": 145.82
+  },
+  "2017-08-31": {
+   "n": 19,
+   "median_price": 115.77,
+   "median_premium": 28.37,
+   "median_double_low": 145.97
+  },
+  "2017-09-29": {
+   "n": 19,
+   "median_price": 111.79,
+   "median_premium": 20.79,
+   "median_double_low": 138.99
+  },
+  "2017-10-31": {
+   "n": 20,
+   "median_price": 109.77,
+   "median_premium": 22.44,
+   "median_double_low": 132.62
+  },
+  "2017-11-30": {
+   "n": 26,
+   "median_price": 104.64,
+   "median_premium": 16.74,
+   "median_double_low": 124.23
+  },
+  "2017-12-29": {
+   "n": 36,
+   "median_price": 103.83,
+   "median_premium": 11.68,
+   "median_double_low": 119.95
+  },
+  "2018-01-31": {
+   "n": 52,
+   "median_price": 104.65,
+   "median_premium": 13.98,
+   "median_double_low": 126.59
+  },
+  "2018-02-28": {
+   "n": 54,
+   "median_price": 104.84,
+   "median_premium": 15.29,
+   "median_double_low": 126.37
+  },
+  "2018-03-30": {
+   "n": 59,
+   "median_price": 105.52,
+   "median_premium": 11.47,
+   "median_double_low": 123.12
+  },
+  "2018-04-27": {
+   "n": 64,
+   "median_price": 103.37,
+   "median_premium": 16.54,
+   "median_double_low": 126.98
+  },
+  "2018-05-31": {
+   "n": 68,
+   "median_price": 101.41,
+   "median_premium": 13.72,
+   "median_double_low": 123.25
+  },
+  "2018-06-29": {
+   "n": 69,
+   "median_price": 97.58,
+   "median_premium": 19.45,
+   "median_double_low": 122.97
+  },
+  "2018-07-31": {
+   "n": 76,
+   "median_price": 99.25,
+   "median_premium": 20.13,
+   "median_double_low": 126.39
+  },
+  "2018-08-31": {
+   "n": 88,
+   "median_price": 97.99,
+   "median_premium": 22.5,
+   "median_double_low": 125.06
+  },
+  "2018-09-28": {
+   "n": 92,
+   "median_price": 97.22,
+   "median_premium": 20.34,
+   "median_double_low": 122.75
+  },
+  "2018-10-31": {
+   "n": 93,
+   "median_price": 94.68,
+   "median_premium": 31.22,
+   "median_double_low": 127.12
+  },
+  "2018-11-30": {
+   "n": 97,
+   "median_price": 97.7,
+   "median_premium": 27.22,
+   "median_double_low": 127.98
+  },
+  "2018-12-28": {
+   "n": 111,
+   "median_price": 97.4,
+   "median_premium": 24.14,
+   "median_double_low": 123.56
+  },
+  "2019-01-31": {
+   "n": 117,
+   "median_price": 99.81,
+   "median_premium": 26.84,
+   "median_double_low": 132.04
+  },
+  "2019-02-28": {
+   "n": 121,
+   "median_price": 109.5,
+   "median_premium": 11.75,
+   "median_double_low": 126.78
+  },
+  "2019-03-29": {
+   "n": 131,
+   "median_price": 114.01,
+   "median_premium": 8.17,
+   "median_double_low": 127.33
+  },
+  "2019-04-30": {
+   "n": 152,
+   "median_price": 107.53,
+   "median_premium": 10.7,
+   "median_double_low": 121.18
+  },
+  "2019-05-31": {
+   "n": 160,
+   "median_price": 104.47,
+   "median_premium": 15.13,
+   "median_double_low": 123.13
+  },
+  "2019-06-28": {
+   "n": 161,
+   "median_price": 105.23,
+   "median_premium": 13.93,
+   "median_double_low": 123.63
+  },
+  "2019-07-31": {
+   "n": 170,
+   "median_price": 107.3,
+   "median_premium": 15.63,
+   "median_double_low": 127.29
+  },
+  "2019-08-30": {
+   "n": 172,
+   "median_price": 107.87,
+   "median_premium": 20.95,
+   "median_double_low": 132.69
+  },
+  "2019-09-30": {
+   "n": 174,
+   "median_price": 108.53,
+   "median_premium": 18.02,
+   "median_double_low": 131.26
+  },
+  "2019-10-31": {
+   "n": 177,
+   "median_price": 108.08,
+   "median_premium": 18.43,
+   "median_double_low": 129.35
+  },
+  "2019-11-29": {
+   "n": 188,
+   "median_price": 107.75,
+   "median_premium": 19.75,
+   "median_double_low": 132.25
+  },
+  "2019-12-31": {
+   "n": 197,
+   "median_price": 116.0,
+   "median_premium": 16.76,
+   "median_double_low": 135.08
+  },
+  "2020-01-23": {
+   "n": 219,
+   "median_price": 115.5,
+   "median_premium": 17.24,
+   "median_double_low": 137.86
+  },
+  "2020-02-28": {
+   "n": 223,
+   "median_price": 118.0,
+   "median_premium": 22.02,
+   "median_double_low": 146.82
+  },
+  "2020-03-31": {
+   "n": 220,
+   "median_price": 117.46,
+   "median_premium": 32.05,
+   "median_double_low": 151.31
+  },
+  "2020-04-30": {
+   "n": 241,
+   "median_price": 116.37,
+   "median_premium": 29.14,
+   "median_double_low": 149.13
+  },
+  "2020-05-29": {
+   "n": 254,
+   "median_price": 111.82,
+   "median_premium": 22.48,
+   "median_double_low": 137.72
+  },
+  "2020-06-30": {
+   "n": 259,
+   "median_price": 112.7,
+   "median_premium": 16.57,
+   "median_double_low": 134.52
+  },
+  "2020-07-31": {
+   "n": 279,
+   "median_price": 121.99,
+   "median_premium": 11.97,
+   "median_double_low": 138.78
+  },
+  "2020-08-31": {
+   "n": 287,
+   "median_price": 121.19,
+   "median_premium": 12.61,
+   "median_double_low": 138.22
+  },
+  "2020-09-30": {
+   "n": 298,
+   "median_price": 115.85,
+   "median_premium": 17.3,
+   "median_double_low": 136.07
+  },
+  "2020-10-30": {
+   "n": 302,
+   "median_price": 118.79,
+   "median_premium": 19.91,
+   "median_double_low": 141.09
+  },
+  "2020-11-30": {
+   "n": 313,
+   "median_price": 117.54,
+   "median_premium": 17.73,
+   "median_double_low": 138.92
+  },
+  "2020-12-31": {
+   "n": 326,
+   "median_price": 111.28,
+   "median_premium": 20.13,
+   "median_double_low": 136.63
+  },
+  "2021-01-29": {
+   "n": 339,
+   "median_price": 104.08,
+   "median_premium": 21.49,
+   "median_double_low": 131.8
+  },
+  "2021-02-26": {
+   "n": 335,
+   "median_price": 104.75,
+   "median_premium": 19.62,
+   "median_double_low": 128.09
+  },
+  "2021-03-31": {
+   "n": 341,
+   "median_price": 106.84,
+   "median_premium": 19.26,
+   "median_double_low": 131.33
+  },
+  "2021-04-30": {
+   "n": 355,
+   "median_price": 107.72,
+   "median_premium": 19.24,
+   "median_double_low": 132.03
+  },
+  "2021-05-31": {
+   "n": 362,
+   "median_price": 111.47,
+   "median_premium": 21.24,
+   "median_double_low": 138.24
+  },
+  "2021-06-30": {
+   "n": 364,
+   "median_price": 112.3,
+   "median_premium": 17.55,
+   "median_double_low": 137.39
+  },
+  "2021-07-30": {
+   "n": 369,
+   "median_price": 114.69,
+   "median_premium": 24.24,
+   "median_double_low": 148.35
+  },
+  "2021-08-31": {
+   "n": 368,
+   "median_price": 119.85,
+   "median_premium": 23.2,
+   "median_double_low": 155.07
+  },
+  "2021-09-30": {
+   "n": 371,
+   "median_price": 118.73,
+   "median_premium": 23.98,
+   "median_double_low": 153.73
+  },
+  "2021-10-29": {
+   "n": 369,
+   "median_price": 118.0,
+   "median_premium": 27.58,
+   "median_double_low": 156.45
+  },
+  "2021-11-30": {
+   "n": 373,
+   "median_price": 127.35,
+   "median_premium": 26.54,
+   "median_double_low": 165.89
+  },
+  "2021-12-31": {
+   "n": 375,
+   "median_price": 128.63,
+   "median_premium": 26.09,
+   "median_double_low": 166.26
+  },
+  "2022-01-28": {
+   "n": 384,
+   "median_price": 126.26,
+   "median_premium": 32.9,
+   "median_double_low": 170.91
+  },
+  "2022-02-28": {
+   "n": 378,
+   "median_price": 126.12,
+   "median_premium": 28.49,
+   "median_double_low": 165.1
+  },
+  "2022-03-31": {
+   "n": 386,
+   "median_price": 118.53,
+   "median_premium": 29.16,
+   "median_double_low": 155.3
+  },
+  "2022-04-29": {
+   "n": 401,
+   "median_price": 114.82,
+   "median_premium": 49.0,
+   "median_double_low": 168.64
+  },
+  "2022-05-31": {
+   "n": 411,
+   "median_price": 119.7,
+   "median_premium": 41.78,
+   "median_double_low": 166.61
+  },
+  "2022-06-30": {
+   "n": 410,
+   "median_price": 125.53,
+   "median_premium": 36.86,
+   "median_double_low": 169.98
+  },
+  "2022-07-29": {
+   "n": 420,
+   "median_price": 127.18,
+   "median_premium": 36.3,
+   "median_double_low": 173.04
+  },
+  "2022-08-31": {
+   "n": 427,
+   "median_price": 122.2,
+   "median_premium": 37.26,
+   "median_double_low": 165.75
+  },
+  "2022-09-30": {
+   "n": 430,
+   "median_price": 117.47,
+   "median_premium": 46.11,
+   "median_double_low": 170.87
+  },
+  "2022-10-31": {
+   "n": 440,
+   "median_price": 118.18,
+   "median_premium": 43.26,
+   "median_double_low": 167.63
+  },
+  "2022-11-30": {
+   "n": 455,
+   "median_price": 120.94,
+   "median_premium": 38.22,
+   "median_double_low": 164.63
+  },
+  "2022-12-30": {
+   "n": 463,
+   "median_price": 116.4,
+   "median_premium": 36.67,
+   "median_double_low": 158.44
+  },
+  "2023-01-31": {
+   "n": 472,
+   "median_price": 123.34,
+   "median_premium": 33.53,
+   "median_double_low": 163.34
+  },
+  "2023-02-28": {
+   "n": 472,
+   "median_price": 122.83,
+   "median_premium": 29.69,
+   "median_double_low": 157.23
+  },
+  "2023-03-31": {
+   "n": 476,
+   "median_price": 122.7,
+   "median_premium": 34.86,
+   "median_double_low": 163.08
+  },
+  "2023-04-28": {
+   "n": 491,
+   "median_price": 121.65,
+   "median_premium": 38.62,
+   "median_double_low": 168.02
+  },
+  "2023-05-31": {
+   "n": 496,
+   "median_price": 119.28,
+   "median_premium": 37.33,
+   "median_double_low": 163.94
+  },
+  "2023-06-30": {
+   "n": 492,
+   "median_price": 122.41,
+   "median_premium": 37.8,
+   "median_double_low": 165.78
+  },
+  "2023-07-31": {
+   "n": 499,
+   "median_price": 124.64,
+   "median_premium": 37.53,
+   "median_double_low": 167.73
+  },
+  "2023-08-31": {
+   "n": 530,
+   "median_price": 121.9,
+   "median_premium": 41.22,
+   "median_double_low": 168.98
+  },
+  "2023-09-28": {
+   "n": 537,
+   "median_price": 121.42,
+   "median_premium": 38.99,
+   "median_double_low": 165.05
+  },
+  "2023-10-31": {
+   "n": 538,
+   "median_price": 118.57,
+   "median_premium": 36.42,
+   "median_double_low": 160.47
+  },
+  "2023-11-30": {
+   "n": 540,
+   "median_price": 118.72,
+   "median_premium": 32.83,
+   "median_double_low": 157.59
+  },
+  "2023-12-29": {
+   "n": 539,
+   "median_price": 118.5,
+   "median_premium": 33.95,
+   "median_double_low": 159.37
+  },
+  "2024-01-31": {
+   "n": 543,
+   "median_price": 108.51,
+   "median_premium": 52.99,
+   "median_double_low": 163.33
+  },
+  "2024-02-29": {
+   "n": 540,
+   "median_price": 112.21,
+   "median_premium": 50.32,
+   "median_double_low": 164.53
+  },
+  "2024-03-29": {
+   "n": 536,
+   "median_price": 112.13,
+   "median_premium": 44.68,
+   "median_double_low": 158.7
+  },
+  "2024-04-30": {
+   "n": 536,
+   "median_price": 114.49,
+   "median_premium": 46.3,
+   "median_double_low": 163.22
+  },
+  "2024-05-31": {
+   "n": 532,
+   "median_price": 115.98,
+   "median_premium": 46.55,
+   "median_double_low": 164.42
+  },
+  "2024-06-28": {
+   "n": 526,
+   "median_price": 112.17,
+   "median_premium": 53.25,
+   "median_double_low": 166.93
+  },
+  "2024-07-31": {
+   "n": 524,
+   "median_price": 109.35,
+   "median_premium": 47.52,
+   "median_double_low": 158.41
+  },
+  "2024-08-30": {
+   "n": 530,
+   "median_price": 107.44,
+   "median_premium": 48.98,
+   "median_double_low": 157.25
+  },
+  "2024-09-30": {
+   "n": 535,
+   "median_price": 113.8,
+   "median_premium": 28.59,
+   "median_double_low": 146.82
+  },
+  "2024-10-31": {
+   "n": 530,
+   "median_price": 115.0,
+   "median_premium": 27.27,
+   "median_double_low": 145.98
+  },
+  "2024-11-29": {
+   "n": 515,
+   "median_price": 117.08,
+   "median_premium": 25.39,
+   "median_double_low": 147.63
+  },
+  "2024-12-31": {
+   "n": 503,
+   "median_price": 117.46,
+   "median_premium": 31.58,
+   "median_double_low": 153.49
+  },
+  "2025-01-27": {
+   "n": 500,
+   "median_price": 119.24,
+   "median_premium": 36.92,
+   "median_double_low": 160.05
+  },
+  "2025-02-28": {
+   "n": 492,
+   "median_price": 121.85,
+   "median_premium": 31.45,
+   "median_double_low": 160.93
+  },
+  "2025-03-31": {
+   "n": 470,
+   "median_price": 120.38,
+   "median_premium": 30.2,
+   "median_double_low": 156.52
+  },
+  "2025-04-30": {
+   "n": 473,
+   "median_price": 119.23,
+   "median_premium": 34.98,
+   "median_double_low": 159.6
+  },
+  "2025-05-30": {
+   "n": 468,
+   "median_price": 120.27,
+   "median_premium": 30.95,
+   "median_double_low": 157.62
+  },
+  "2025-06-30": {
+   "n": 464,
+   "median_price": 124.24,
+   "median_premium": 29.55,
+   "median_double_low": 160.9
+  },
+  "2025-07-31": {
+   "n": 452,
+   "median_price": 126.97,
+   "median_premium": 28.62,
+   "median_double_low": 163.17
+  },
+  "2025-08-29": {
+   "n": 429,
+   "median_price": 130.33,
+   "median_premium": 25.6,
+   "median_double_low": 163.34
+  },
+  "2025-09-30": {
+   "n": 408,
+   "median_price": 132.34,
+   "median_premium": 28.25,
+   "median_double_low": 170.0
+  },
+  "2025-10-31": {
+   "n": 399,
+   "median_price": 132.4,
+   "median_premium": 28.06,
+   "median_double_low": 169.01
+  },
+  "2025-11-28": {
+   "n": 387,
+   "median_price": 131.1,
+   "median_premium": 30.76,
+   "median_double_low": 170.94
+  },
+  "2025-12-31": {
+   "n": 377,
+   "median_price": 133.69,
+   "median_premium": 33.42,
+   "median_double_low": 176.52
+  },
+  "2026-01-30": {
+   "n": 368,
+   "median_price": 140.0,
+   "median_premium": 33.65,
+   "median_double_low": 184.32
+  },
+  "2026-02-27": {
+   "n": 360,
+   "median_price": 143.31,
+   "median_premium": 31.52,
+   "median_double_low": 185.43
+  },
+  "2026-03-31": {
+   "n": 338,
+   "median_price": 132.86,
+   "median_premium": 35.39,
+   "median_double_low": 180.59
+  },
+  "2026-04-30": {
+   "n": 325,
+   "median_price": 138.4,
+   "median_premium": 37.63,
+   "median_double_low": 192.86
+  },
+  "2026-05-29": {
+   "n": 312,
+   "median_price": 134.6,
+   "median_premium": 43.93,
+   "median_double_low": 191.8
+  },
+  "2026-06-30": {
+   "n": 300,
+   "median_price": 129.55,
+   "median_premium": 51.31,
+   "median_double_low": 197.09
+  },
+  "2026-07-31": {
+   "n": 301,
+   "median_price": 135.29,
+   "median_premium": 65.83,
+   "median_double_low": 215.87
+  },
+  "2026-08-31": {
+   "n": 307,
+   "median_price": 134.49,
+   "median_premium": 54.33,
+   "median_double_low": 204.78
+  },
+  "2026-09-30": {
+   "n": 304,
+   "median_price": 130.4,
+   "median_premium": 50.67,
+   "median_double_low": 196.7
+  },
+  "2026-10-30": {
+   "n": 306,
+   "median_price": 125.34,
+   "median_premium": 62.81,
+   "median_double_low": 202.54
+  },
+  "2026-11-27": {
+   "n": 310,
+   "median_price": 123.69,
+   "median_premium": 66.2,
+   "median_double_low": 199.79
+  }
+ },
+ "ths_compare": {
+  "days": 259,
+  "rows": [
+   {
+    "date": "2025-11-05",
+    "ths_count": 406,
+    "em_listed": 401,
+    "em_eligible": 397,
+    "ths_avg_price": 147.06,
+    "em_avg_price": 147.89,
+    "ths_median_premium": 27.71,
+    "em_median_premium": 27.71
+   },
+   {
+    "date": "2025-11-19",
+    "ths_count": 403,
+    "em_listed": 398,
+    "em_eligible": 393,
+    "ths_avg_price": 147.93,
+    "em_avg_price": 148.57,
+    "ths_median_premium": 30.15,
+    "em_median_premium": 30.21
+   },
+   {
+    "date": "2025-12-03",
+    "ths_count": 399,
+    "em_listed": 395,
+    "em_eligible": 383,
+    "ths_avg_price": 144.93,
+    "em_avg_price": 145.7,
+    "ths_median_premium": 30.55,
+    "em_median_premium": 30.55
+   },
+   {
+    "date": "2025-12-17",
+    "ths_count": 393,
+    "em_listed": 385,
+    "em_eligible": 378,
+    "ths_avg_price": 147.57,
+    "em_avg_price": 147.9,
+    "ths_median_premium": 33.48,
+    "em_median_premium": 33.66
+   },
+   {
+    "date": "2025-12-31",
+    "ths_count": 386,
+    "em_listed": 382,
+    "em_eligible": 377,
+    "ths_avg_price": 152.2,
+    "em_avg_price": 152.78,
+    "ths_median_premium": 32.9,
+    "em_median_premium": 33.05
+   },
+   {
+    "date": "2026-01-16",
+    "ths_count": 385,
+    "em_listed": 380,
+    "em_eligible": 374,
+    "ths_avg_price": 164.79,
+    "em_avg_price": 165.19,
+    "ths_median_premium": 33.97,
+    "em_median_premium": 34.03
+   },
+   {
+    "date": "2026-01-30",
+    "ths_count": 379,
+    "em_listed": 376,
+    "em_eligible": 368,
+    "ths_avg_price": 164.6,
+    "em_avg_price": 165.1,
+    "ths_median_premium": 33.16,
+    "em_median_premium": 33.28
+   },
+   {
+    "date": "2026-02-13",
+    "ths_count": 375,
+    "em_listed": 370,
+    "em_eligible": 362,
+    "ths_avg_price": 165.84,
+    "em_avg_price": 166.54,
+    "ths_median_premium": 35.85,
+    "em_median_premium": 35.87
+   },
+   {
+    "date": "2026-03-09",
+    "ths_count": 369,
+    "em_listed": 363,
+    "em_eligible": 352,
+    "ths_avg_price": 160.02,
+    "em_avg_price": 160.83,
+    "ths_median_premium": 31.17,
+    "em_median_premium": 31.33
+   },
+   {
+    "date": "2026-03-23",
+    "ths_count": 362,
+    "em_listed": 356,
+    "em_eligible": 340,
+    "ths_avg_price": 147.99,
+    "em_avg_price": 148.42,
+    "ths_median_premium": 34.67,
+    "em_median_premium": 35.34
+   },
+   {
+    "date": "2026-04-07",
+    "ths_count": 351,
+    "em_listed": 343,
+    "em_eligible": 335,
+    "ths_avg_price": 151.46,
+    "em_avg_price": 152.23,
+    "ths_median_premium": 37.54,
+    "em_median_premium": 38.54
+   },
+   {
+    "date": "2026-04-21",
+    "ths_count": 342,
+    "em_listed": 336,
+    "em_eligible": 329,
+    "ths_avg_price": 161.99,
+    "em_avg_price": 162.17,
+    "ths_median_premium": 37.67,
+    "em_median_premium": 38.02
+   },
+   {
+    "date": "2026-05-08",
+    "ths_count": 335,
+    "em_listed": 330,
+    "em_eligible": 326,
+    "ths_avg_price": 166.33,
+    "em_avg_price": 166.94,
+    "ths_median_premium": 36.78,
+    "em_median_premium": 37.04
+   },
+   {
+    "date": "2026-05-22",
+    "ths_count": 331,
+    "em_listed": 329,
+    "em_eligible": 317,
+    "ths_avg_price": 164.2,
+    "em_avg_price": 164.75,
+    "ths_median_premium": 37.56,
+    "em_median_premium": 37.66
+   },
+   {
+    "date": "2026-06-05",
+    "ths_count": 321,
+    "em_listed": 317,
+    "em_eligible": 307,
+    "ths_avg_price": 161.47,
+    "em_avg_price": 161.95,
+    "ths_median_premium": 44.77,
+    "em_median_premium": 45.39
+   },
+   {
+    "date": "2026-06-22",
+    "ths_count": 315,
+    "em_listed": 309,
+    "em_eligible": 301,
+    "ths_avg_price": 166.78,
+    "em_avg_price": 167.08,
+    "ths_median_premium": 47.32,
+    "em_median_premium": 48.51
+   },
+   {
+    "date": "2026-07-06",
+    "ths_count": 311,
+    "em_listed": 305,
+    "em_eligible": 299,
+    "ths_avg_price": 164.61,
+    "em_avg_price": 164.99,
+    "ths_median_premium": 50.1,
+    "em_median_premium": 52.0
+   },
+   {
+    "date": "2026-07-20",
+    "ths_count": 314,
+    "em_listed": 311,
+    "em_eligible": 300,
+    "ths_avg_price": 154.25,
+    "em_avg_price": 154.96,
+    "ths_median_premium": 65.82,
+    "em_median_premium": 66.0
+   },
+   {
+    "date": "2026-08-03",
+    "ths_count": 306,
+    "em_listed": 303,
+    "em_eligible": 299,
+    "ths_avg_price": 160.04,
+    "em_avg_price": 160.75,
+    "ths_median_premium": 62.45,
+    "em_median_premium": 63.01
+   },
+   {
+    "date": "2026-08-17",
+    "ths_count": 312,
+    "em_listed": 308,
+    "em_eligible": 303,
+    "ths_avg_price": 163.45,
+    "em_avg_price": 164.44,
+    "ths_median_premium": 54.3,
+    "em_median_premium": 54.51
+   },
+   {
+    "date": "2026-08-31",
+    "ths_count": 312,
+    "em_listed": 310,
+    "em_eligible": 307,
+    "ths_avg_price": 162.25,
+    "em_avg_price": 162.66,
+    "ths_median_premium": 53.67,
+    "em_median_premium": 53.97
+   },
+   {
+    "date": "2026-09-14",
+    "ths_count": 312,
+    "em_listed": 310,
+    "em_eligible": 309,
+    "ths_avg_price": 155.48,
+    "em_avg_price": 155.76,
+    "ths_median_premium": 53.4,
+    "em_median_premium": 53.58
+   },
+   {
+    "date": "2026-09-29",
+    "ths_count": 313,
+    "em_listed": 311,
+    "em_eligible": 305,
+    "ths_avg_price": 152.74,
+    "em_avg_price": 153.08,
+    "ths_median_premium": 48.83,
+    "em_median_premium": 48.83
+   },
+   {
+    "date": "2026-10-20",
+    "ths_count": 313,
+    "em_listed": 309,
+    "em_eligible": 305,
+    "ths_avg_price": 144.87,
+    "em_avg_price": 145.34,
+    "ths_median_premium": 51.32,
+    "em_median_premium": 50.95
+   },
+   {
+    "date": "2026-11-03",
+    "ths_count": 312,
+    "em_listed": 310,
+    "em_eligible": 307,
+    "ths_avg_price": 138.88,
+    "em_avg_price": 139.14,
+    "ths_median_premium": 58.5,
+    "em_median_premium": 58.5
+   },
+   {
+    "date": "2026-11-17",
+    "ths_count": 315,
+    "em_listed": 312,
+    "em_eligible": 311,
+    "ths_avg_price": 136.7,
+    "em_avg_price": 136.75,
+    "ths_median_premium": 58.5,
+    "em_median_premium": 58.61
+   },
+   {
+    "date": "2026-11-27",
+    "ths_count": 313,
+    "em_listed": 310,
+    "em_eligible": 310,
+    "ths_avg_price": 138.92,
+    "em_avg_price": 139.22,
+    "ths_median_premium": 65.69,
+    "em_median_premium": 66.2
+   }
+  ],
+  "mean_abs_count_gap": 4.077220077220077
+ },
+ "credit_events": [
+  {
+   "code": "128100",
+   "name": "搜特转债",
+   "last_trade": "2023-05-22",
+   "close_at_last": 18.002,
+   "terminal_adj": 0.1908,
+   "successor": "404002",
+   "successor_first": [
+    "2023-10-20",
+    3.435
+   ]
+  },
+  {
+   "code": "123015",
+   "name": "蓝盾转退",
+   "last_trade": "2023-07-28",
+   "close_at_last": 26.93,
+   "terminal_adj": 0.4573,
+   "successor": "404001",
+   "successor_first": [
+    "2023-10-13",
+    12.315
+   ]
+  },
+  {
+   "code": "128085",
+   "name": "鸿达转债",
+   "last_trade": "2024-01-18",
+   "close_at_last": 42.12,
+   "terminal_adj": 0.0806,
+   "successor": "404003",
+   "successor_first": [
+    "2024-07-23",
+    3.394
+   ]
+  },
+  {
+   "code": "110072",
+   "name": "广汇转债",
+   "last_trade": "2024-08-14",
+   "close_at_last": 44.267,
+   "terminal_adj": 0.6313,
+   "successor": "404004",
+   "successor_first": [
+    "2024-11-01",
+    27.946
+   ]
+  },
+  {
+   "code": "123099",
+   "name": "普利转退",
+   "last_trade": "2025-05-21",
+   "close_at_last": 79.001,
+   "terminal_adj": 1.0,
+   "successor": "404005",
+   "successor_first": null
+  },
+  {
+   "code": "128114",
+   "name": "正邦转债",
+   "last_trade": "2023-08-04",
+   "close_at_last": 84.813,
+   "terminal_adj": 1.0,
+   "successor": null,
+   "successor_first": null
+  },
+  {
+   "code": "128044",
+   "name": "岭南转债",
+   "last_trade": "2024-08-09",
+   "close_at_last": 71.372,
+   "terminal_adj": 1.0,
+   "successor": null,
+   "successor_first": null
+  },
+  {
+   "code": "128062",
+   "name": "亚药转债",
+   "last_trade": "2025-03-28",
+   "close_at_last": 114.901,
+   "terminal_adj": 1.0,
+   "successor": null,
+   "successor_first": null
+  },
+  {
+   "code": "113596",
+   "name": "城地转债",
+   "last_trade": "2024-12-12",
+   "close_at_last": 181.35,
+   "terminal_adj": 1.0,
+   "successor": null,
+   "successor_first": null
+  }
+ ],
+ "idx_000832_cs_vs_em": {
+  "days": 2307,
+  "max_rel_diff": 0.0015376363311280228,
+  "days_gt_1bp": 1
+ },
+ "coupon_parse_failed": {
+  "n": 0,
+  "of": 1046,
+  "codes": []
+ }
+}

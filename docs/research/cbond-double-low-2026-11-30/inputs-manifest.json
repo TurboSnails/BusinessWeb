@@ -1,0 +1,74 @@
+{
+ "cb_list": {
+  "url": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_BOND_CB_LIST&columns=ALL",
+  "fetched_at": "2026-11-30T00:45:20Z",
+  "rows": 1068,
+  "sha256": "ad0224092e9421976a4236ba83b2b69d87eda1ff40104452f4ad78e5be20f216",
+  "note": "全部发行过的可转债（含已摘牌、404 退债）；评级为发行时（或最近一次）评级，非逐日点时"
+ },
+ "cb_daily": {
+  "url": "https://datacenter-web.eastmoney.com/api/data/get?type=RPTA_WEB_KZZ_LS&filter=(zcode=\"<code>\")",
+  "fetched_at": "2026-11-30T00:45:24Z",
+  "bonds": 1050,
+  "rows": 772227,
+  "missing": [
+   "404005",
+   "126019",
+   "126018",
+   "126017",
+   "126016",
+   "126015",
+   "126014",
+   "126013",
+   "126012",
+   "126011",
+   "115003",
+   "126009",
+   "126010",
+   "126008",
+   "126007",
+   "126006"
+  ],
+  "fields": [
+   "date",
+   "close",
+   "conv_price",
+   "conv_value",
+   "conv_premium_pct"
+  ],
+  "sha256": "6bdf198fcc1ff200f2c8604e523ef0e53503f20d03553455bed5c984e3817bcf",
+  "note": "收盘价为交易所全价（含应计利息）；上市前与停牌日沿用旧值，使用时按上市日截断；快照只留 2017-06-01 起的行，转股价值与溢价率保留 3 位小数；快照按列压缩（dates 为全局日期表下标），读取见 common_data.load_snapshot"
+ },
+ "em_000832": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000832&klt=101",
+  "fetched_at": "2026-11-30T00:45:24Z",
+  "rows": 3448,
+  "first": "2012-09-12",
+  "last": "2026-11-27",
+  "sha256": "d0fb77ebf11ebfeb2b9483c41953f790f9cd057b45b3991ec3c5d8193ad28697",
+  "note": "中证转债指数收盘"
+ },
+ "cs_000832": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000832",
+  "fetched_at": "2026-11-30T00:45:24Z",
+  "rows": 3624,
+  "first": "2012-01-01",
+  "last": "2026-11-27",
+  "sha256": "441e37565c821da122675e025a184fe57182dfa00179e5ab223da98607725b4c"
+ },
+ "cs_H00300": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300",
+  "fetched_at": "2026-11-30T00:45:24Z",
+  "rows": 3624,
+  "first": "2012-01-01",
+  "last": "2026-11-27",
+  "sha256": "d29f86444d720a4e4de78e66f0e5171e1b277acb0f476588ed95c33c9623e8a9"
+ },
+ "shibor_3m": {
+  "url": "akshare.interest_rate_interbank_em(Shibor人民币, 3月)",
+  "fetched_at": "2026-11-30T00:45:25Z",
+  "rows": 5030,
+  "sha256": "28a337b683874f228eba92dd7730e03e5740b229a132366e6c99fb5523ca36d9"
+ },
+ "snapshot_sha256": "9aecadca01bfde5d059ef3a5d6d34be79f0fbfc38435add11f3366ed376fe40b"
+}
