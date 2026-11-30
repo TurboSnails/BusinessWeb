@@ -6,6 +6,7 @@
 // 用法：node scripts/defensive-tilt-shadow.mjs
 import { fileURLToPath } from 'node:url'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { SYMBOLS, SHADOW_SINCE, buildShadow, frozenViolations, mergeAdjusted } from './lib/defensive-tilt-shadow.mjs'
 import { monthAfter } from './lib/late-cycle-shadow.mjs'
 import { parseYahooAdjusted } from './us-market-breadth.mjs'
@@ -54,7 +55,7 @@ async function refreshPrices(cache, now) {
 async function main() {
   const now = new Date()
   const today = now.toISOString().slice(0, 10)
-  const { cache } = await refreshPrices(readJson(CACHE, {}), now)
+  const { cache, failed } = await refreshPrices(readJson(CACHE, {}), now)
   writeJsonIfChanged(CACHE, cache)
 
   const prices = Object.fromEntries(SYMBOLS.map(s => [s, cache.symbols[s]?.rows ?? []]))
@@ -66,7 +67,8 @@ async function main() {
     console.error(`已冻结的防守倾斜影子行被改写：${broken.join('、')}，停止`)
     process.exit(2)
   }
-  writeJsonIfChanged(OUT, next, { pretty: true })
+  // 统一外壳（规则见 scripts/lib/dataset-specs/forward.mjs）；有行情抓取失败、沿用缓存时标 partial
+  writeDatasetFile(OUT, next, failed.length ? { status: 'partial' } : {})
   const c = next.current
   const pct = v => (v == null ? '—' : `${(v * 100).toFixed(2)}%`)
   console.log(`防守倾斜影子运行：冻结 ${next.rows.length} 个月；`

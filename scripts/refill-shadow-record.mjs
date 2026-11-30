@@ -4,7 +4,8 @@
 // 退出码：0 正常（包括月末数据未齐、本次不结算）；1 抓取或其他错误；2 已写入的月末读数或月度收益被改写。
 // 用法：node scripts/refill-shadow-record.mjs
 import { fileURLToPath } from 'node:url'
-import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { readJson } from './lib/json-io.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { parseCloses } from './lib/gsr-silver-forward.mjs'
 import { buildRecord, frozenViolations } from './lib/refill-shadow.mjs'
 
@@ -51,7 +52,8 @@ async function main() {
     console.error(`L-086 已冻结内容被改写：${broken.join('、')}，停止`)
     process.exit(2)
   }
-  writeJsonIfChanged(OUT, next, { pretty: true })
+  // 统一外壳（规则见 scripts/lib/dataset-specs/forward.mjs）：只在顶层加字段，冻结的读数 / 行原样
+  writeDatasetFile(OUT, next)
   const l = next.latest
   const s = next.summary
   console.log(`L-086：${next.readings.length} 个月末读数，${next.months.length} 个前推收益月；`

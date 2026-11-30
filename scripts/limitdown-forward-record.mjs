@@ -6,8 +6,12 @@
 //         2 已写入的读数、漏记日或指数收盘被改写。
 // 用法：node scripts/limitdown-forward-record.mjs           正常记录（起点 2026-12-01 之前什么都不抓、不写）
 //       node scripts/limitdown-forward-record.mjs --probe   只检查各接口可用（只打印行数，不算跌停占比、不写文件）
+// 原始响应留档：本次写入了新读数或指数收盘时，把用到的接口响应原样压缩存到 data-raw/limitdown-forward/raw/YYYY-MM-DD.json.gz
+// （只作证据，不参与计算；见 docs/research/limitdown-forward-2026-11-30/CLARIFY-1.md）。留档失败只发 warning，不改退出码。
 import { fileURLToPath } from 'node:url'
-import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { readJson } from './lib/json-io.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { createRawLog, limitdownArchivePlan, reportRawArchive, writeRawArchive } from './lib/raw-archive.mjs'
 import {
   A_SHARES, SINCE, buildRecord, frozenViolations, num, parseCsindex, parseDtPool, parseKlineDates, snapshotDate,
 } from './lib/limitdown-forward.mjs'
@@ -17,15 +21,20 @@ const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 const QUOTE_HOSTS = ['https://push2delay.eastmoney.com', 'https://push2.eastmoney.com']
 const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 scripts/market-mood.mjs 相同）
 const probe = process.argv.includes('--probe')
+const RAW_DIR = fileURLToPath(new URL('../data-raw/limitdown-forward/raw/', import.meta.url))
+// 本次运行收到的接口响应（按标签记下，记录写完后挑出当天读数用到的留档）
+const raw = createRawLog()
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-async function req(url, { referer = 'https://quote.eastmoney.com/', tries = 3 } = {}) {
+async function req(url, { referer = 'https://quote.eastmoney.com/', tries = 3, tag = null } = {}) {
   let last
   for (let attempt = 0; attempt < tries; attempt++) {
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA, referer }, signal: AbortSignal.timeout(20000) })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      return await res.json()
+      const body = await res.json()
+      if (tag) raw.add(tag, url, body)
+      return body
     } catch (error) {
       last = error
       await sleep(1500 * (attempt + 1))
@@ -33,23 +42,23 @@ async function req(url, { referer = 'https://quote.eastmoney.com/', tries = 3 } 
   }
   throw last
 }
-async function quote(path) {
+async function quote(path, tag) {
   let last
   for (const host of QUOTE_HOSTS) {
-    try { return await req(`${host}${path}`, { tries: 2 }) } catch (error) { last = error }
+    try { return await req(`${host}${path}`, { tries: 2, tag }) } catch (error) { last = error }
   }
   throw last
 }
 
 /** 交易日历：沪深 300 日线的日期（最近约 400 个交易日，足够判断「上市满 60 个交易日」） */
 async function calendar() {
-  return parseKlineDates(await req('https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1,f2,f3&fields2=f51&klt=101&fqt=0&end=20500101&lmt=400'))
+  return parseKlineDates(await req('https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1,f2,f3&fields2=f51&klt=101&fqt=0&end=20500101&lmt=400', { tag: 'calendar' }))
 }
 
 /** 东财沪深京 A 股全市场快照（按代码升序分页，每页 100），总数前后一致、代码不重复才算完整 */
 async function snapshotRows() {
   const page = async (pn) => {
-    const body = await quote(`/api/qt/clist/get?${new URLSearchParams({ pn: String(pn), pz: '100', po: '0', np: '1', fltt: '2', invt: '2', fid: 'f12', fs: A_SHARES, fields: 'f12,f13,f14,f2,f18,f6,f26,f124' })}`)
+    const body = await quote(`/api/qt/clist/get?${new URLSearchParams({ pn: String(pn), pz: '100', po: '0', np: '1', fltt: '2', invt: '2', fid: 'f12', fs: A_SHARES, fields: 'f12,f13,f14,f2,f18,f6,f26,f124' })}`, 'snapshot')
     const d = body?.data
     if (body?.rc !== 0 || !d || !Array.isArray(d.diff) || !(d.total > 4000)) throw new Error(`全市场快照第 ${pn} 页结构异常`)
     return d
@@ -69,12 +78,12 @@ async function snapshotRows() {
 
 async function dtPool(date) {
   const url = `https://push2ex.eastmoney.com/getTopicDTPool?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort: 'fund:asc', date: date.replaceAll('-', '') })}`
-  return parseDtPool(await req(url), date)
+  return parseDtPool(await req(url, { tag: 'dtpool' }), date)
 }
 
 async function h00300(from, to) {
   const url = `https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=${from.replaceAll('-', '')}&endDate=${to.replaceAll('-', '')}`
-  return parseCsindex(await req(url, { referer: 'https://www.csindex.com.cn/' }))
+  return parseCsindex(await req(url, { referer: 'https://www.csindex.com.cn/', tag: 'csindex' }))
 }
 
 function beijingNow(now) {
@@ -124,9 +133,11 @@ async function main() {
     }
   }
   let closes = new Map()
+  let closesUsed = false
   try {
     const from = new Date(Date.parse(`${SINCE}T00:00:00Z`) - 10 * 864e5).toISOString().slice(0, 10)
     closes = await h00300(from, today)
+    closesUsed = true
   } catch (error) {
     console.log(`中证 H00300 取不到，本次只记跌停读数：${error.message}`)
   }
@@ -137,7 +148,20 @@ async function main() {
     console.error(`L-087 已冻结内容被改写：${broken.join('、')}，停止`)
     process.exit(2)
   }
-  writeJsonIfChanged(OUT, record, { pretty: true })
+  // 统一外壳（规则见 scripts/lib/dataset-specs/forward.mjs）：只在顶层加字段，冻结的读数 / 行原样
+  writeDatasetFile(OUT, record)
+  // 原始响应留档（证据，不参与计算）：只留当天读数实际用到的响应；出任何错都只发 warning
+  try {
+    const plan = limitdownArchivePlan({ previous, record, closedDay })
+    if (plan.archive) {
+      const used = new Set(['calendar', ...(snapshot ? ['snapshot'] : []), ...(pool ? ['dtpool'] : []), ...(closesUsed ? ['csindex'] : [])])
+      reportRawArchive('L-087', writeRawArchive({
+        dir: RAW_DIR, ledger: 'L-087', date: closedDay, fetchedAt: now.toISOString(), responses: raw.pick((tag) => used.has(tag)), replace: plan.replace,
+      }))
+    }
+  } catch (error) {
+    console.warn(`::warning::L-087 原始响应留档出错（${error.message}），前推记录照常写入`)
+  }
   const l = record.latest
   const s = record.state
   console.log(`L-087：${record.readings.length} 个交易日读数，${record.missing.length} 个漏记日，${record.events.length} 个半仓窗口；`
