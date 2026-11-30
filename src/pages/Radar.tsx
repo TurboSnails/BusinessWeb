@@ -11,6 +11,7 @@ import type { PrefillItem, PrefillLibrary } from '../features/dcf/autofill'
 import { buildRadar, RADAR_BOOK, RADAR_RULES, RADAR_VERSION, type Check, type Exclusion, type Lane, type RadarLynch, type RadarResult, type RadarRow, type SideGroup } from '../features/dcf/radar'
 import { useCandidates } from '../features/candidates/useCandidates'
 import type { CandidateMarket } from '../features/candidates/validation'
+import { hasCandidate } from '../features/candidates/store'
 import { useUrlTab } from '../hooks/useUrlTab'
 import { fmtMoney, fmtMultiple, fmtPct } from '../utils/format'
 import '../styles/radar.css'
@@ -305,7 +306,8 @@ export default function Radar(): JSX.Element {
   const excluded = result ? byMarket(result.excluded.filter(e => e.group === lane)) : []
   const latest = cycle?.records?.[0]
   const candMarket = (r: RadarRow): CandidateMarket => (r.item.m === 'us' && !r.item.g.includes('研究公司') ? 'ndx' : r.item.m)
-  const inPool = (r: RadarRow) => cand.items.some(i => i.market === candMarket(r) && i.code === r.item.c)
+  // 按证券身份判断：同一只美股无论存成 us / ndx / adr 都算已在池中（candMarket 只决定新加入时记哪个分组）
+  const inPool = (r: RadarRow) => hasCandidate(cand.items, candMarket(r), r.item.c)
   const total = (m: MarketFilter) => (result ? [...result.value, ...result.growth].filter(r => m === 'all' || r.item.m === m).length : 0)
   const failed = lib === 'error' || lynch === 'error'
 

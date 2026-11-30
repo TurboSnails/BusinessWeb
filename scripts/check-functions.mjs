@@ -11,6 +11,9 @@ try {
   const pkg = JSON.parse(await readFile('package.json', 'utf8'))
   await writeFile(join(directory, 'package.json'), JSON.stringify({ type: pkg.type ?? 'commonjs' }))
   await mkdir(join(directory, 'server/knowledge'), { recursive: true })
+  // 函数引用的共享纯 JS 模块（server/market.mjs → proportional-adjust、候选池身份 → security-id）：tsc 只读 .d.mts，不输出 .mjs
+  await mkdir(join(directory, 'scripts/lib'), { recursive: true })
+  for (const name of await readdir('scripts/lib')) if (name.endsWith('.mjs') && !name.includes('.test.')) await copyFile(resolve(`scripts/lib/${name}`), join(directory, 'scripts/lib', name))
   for (const file of ['api/china-stock.js', 'api/grid-market.js', 'server/market.mjs', 'api/cls-plate.js', 'server/sectorHistory.js', 'server/knowledge/links.mjs']) await copyFile(resolve(file), join(directory, file))
   await mkdir(join(directory, 'server/functions'), { recursive: true })
   for (const name of await readdir('server/functions')) {

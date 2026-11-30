@@ -44,6 +44,7 @@ import { DCF_FILTERS, matchDcfFilter, type DcfFilterId } from '../features/dcf/f
 import { CompanyValuationCell, CompanyValuationFilterChips } from '../features/company-valuation/CompanyValuation'
 import { matchValuationFilter, VALUATION_FILTERS, type ValuationFilter } from '../features/company-valuation/model'
 import { useCandidates } from '../features/candidates/useCandidates'
+import { hasCandidate } from '../features/candidates/store'
 import ResearchNotice from '../components/research/ResearchNotice'
 import LynchMetrics from '../components/research/LynchMetrics'
 import ResearchMethod from '../features/research-method/ResearchMethod'
@@ -136,7 +137,7 @@ export default function ResearchNotes(): JSX.Element {
   const cand = useCandidates(inCategory)
   const tools = useToolSources()
   const dcfOk = (c: ListCompany): boolean => dcfF === 'all' || matchDcfFilter(dcfF, dcfOf(c.market, c.code, tools))
-  const isCand = (c: ListCompany): boolean => cand.items.some(i => i.market === c.market && i.code === c.code)
+  const isCand = (c: ListCompany): boolean => hasCandidate(cand.items, c.market, c.code)
   const toggleCand = (c: ListCompany): void => cand.toggle(c.market, c.code)
   const [limit, setLimit] = useState(60)
   const updateParams = (patch: Record<string, string | null>, replace = true): void =>

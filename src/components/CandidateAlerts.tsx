@@ -4,6 +4,7 @@ import { BellRing } from 'lucide-react'
 import type { Company } from '../data/companies'
 import { ALERT_LABEL, type CandidateAlert } from '../features/candidates/alerts'
 import { MARKET_LABEL } from '../features/candidates/links'
+import { lookupByResearchKey } from '../features/candidates/identity'
 import { Badge, Card } from './ui'
 import '../styles/candidates.css'
 
@@ -19,17 +20,18 @@ export default function CandidateAlerts({ alerts, companies, onSeen, onSnooze, p
   coverage?: string
   paused?: number
 }): JSX.Element {
-  const names = new Map(companies.map(c => [`${c.market}:${c.code}`, c.name]))
+  // 按同一证券找公司（美股条目记的分组可能与研究池不同），标签与链接用研究池里的分组
+  const byKey = new Map(companies.map(c => [`${c.market}:${c.code}`, c]))
   const pausedNote = paused > 0 && <p className="cand-alerts-paused">另有 {paused} 条价位提醒暂停判断（行情未更新、币种不同或没有收盘价），详见候选列表的「提醒」。</p>
   if (!alerts.length) return <><p className="cand-alerts-empty"><BellRing size={14} aria-hidden="true" /> {coverage || paused ? '今日已核对的记录中暂无待处理事项。' : '今日候选记录中暂无待处理事项。'}{coverage}</p>{pausedNote}</>
   return (
     <Card as="section" label="今日待处理" title={<><BellRing size={16} aria-hidden="true" /> 今日待处理 · {alerts.length}</>} className="rn-card cand-alerts">
       <ul>
-        {alerts.map(a => (
+        {alerts.map(a => { const c = lookupByResearchKey(byKey, a); const group = c?.market ?? a.market; return (
           <li key={`${a.kind}:${a.market}:${a.code}`}>
             <Badge tone={a.kind === 'buy-zone' || a.kind === 'price-hit' ? 'accent' : 'warm'}>{ALERT_LABEL[a.kind]}</Badge>
-            <Link to={`/research-notes/${a.market}/${encodeURIComponent(a.code)}`} className="rn-link">{names.get(`${a.market}:${a.code}`) ?? a.code} {a.code}</Link>
-            <small>{MARKET_LABEL[a.market]}</small>
+            <Link to={`/research-notes/${group}/${encodeURIComponent(a.code)}`} className="rn-link">{c?.name ?? a.code} {a.code}</Link>
+            <small>{MARKET_LABEL[group]}</small>
             {a.kind === 'price-hit' && (onSeen || onSnooze) && (
               <span className="cand-alert-actions">
                 {onSeen && <button type="button" className="tool-btn" onClick={() => onSeen(a)} aria-label={`已看过 ${a.code} 的价位提醒`}>已看过</button>}
@@ -38,7 +40,7 @@ export default function CandidateAlerts({ alerts, companies, onSeen, onSnooze, p
             )}
             <span>{a.text}</span>
           </li>
-        ))}
+        ) })}
       </ul>
       {coverage && <p className="cand-alerts-paused">{coverage}</p>}
       {pausedNote}

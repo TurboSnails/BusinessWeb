@@ -15,7 +15,9 @@ import { requireCron, type CronLog } from './functions/cron-auth.js'
 import { itemAlerts, type CandidateAlert } from '../src/features/candidates/alertRules.js'
 import { codeKey, MARKET_LABEL, venueOf } from '../src/features/candidates/markets.js'
 import { priceObservations, tradingDaysBetween, VENUE_CURRENCY, type PriceInputs } from '../src/features/candidates/priceAlert.js'
-import { candidateKey, validCandidatesPayload, type CandidateItem } from '../src/features/candidates/validation.js'
+import { candidateKey, type CandidateItem } from '../src/features/candidates/validation.js'
+import { researchKeysOf } from '../src/features/candidates/identity.js'
+import { parseCandidatesPayload } from '../src/features/candidates/migrate.js'
 import { autoDcfKey, parseAutoSummary, type AutoDcf } from '../src/features/dcf/autoDcfSummary.js'
 import { createWeeklyDigest } from './weekly-digest.js'
 import { createTimingDigest } from './timing-digest.js'
@@ -76,14 +78,16 @@ export function evaluateDigest(items: CandidateItem[], today: string, auto: Map<
   const out: DigestItem[] = []
   for (const item of items) {
     const venue = venueOf(item.market)
-    const ref = Object.hasOwn(refs, candidateKey(item)) ? refs[candidateKey(item)] : undefined
+    // 公司参考数据按研究池旧键存：美股条目的分组（us/ndx/adr）可能与研究池不同，按同一证券的三种写法依次找
+    const refKey = researchKeysOf(item).find(k => Object.hasOwn(refs, k))
+    const ref = refKey ? refs[refKey] : undefined
     // 与站内一致：先自动 DCF 预填库收盘价，再公司页价格锚点；同日以前者为准
     const observations = item.alert ? priceObservations({ venueCurrency: VENUE_CURRENCY[venue], autoDcf: auto.get(autoDcfKey(venue, codeKey(venue, item.code))), marketRefresh: ref?.q }) : []
     for (const a of itemAlerts(item, { today, observations, rating: ref?.r, valuationReliable: ref?.v })) {
       if (!(DIGEST_KINDS as readonly string[]).includes(a.kind)) continue
       out.push({
         kind: a.kind as DigestKind, market: a.market, code: a.code, name: ref?.n ?? '', text: a.text, ...fingerprintOf(a, item),
-        companyUrl: ref ? `${site}/research-notes/${a.market}/${encodeURIComponent(a.code)}` : null, fresh: true,
+        companyUrl: refKey ? `${site}/research-notes/${refKey.slice(0, refKey.indexOf(':'))}/${encodeURIComponent(a.code)}` : null, fresh: true,
       })
     }
   }
@@ -167,8 +171,10 @@ export function createRepository(db: Db, fetchImpl: FetchLike) {
     async snapshot(): Promise<CandidateItem[]> {
       const r = await call('businessweb_candidates_snapshot?id=eq.1&select=payload')
       const row = Array.isArray(r.body) && r.body.length === 1 ? (r.body[0] as { payload?: unknown }) : null
-      if (!r.ok || !row || !validCandidatesPayload(row.payload)) throw new Error(r.ok ? '云端候选池结构无效' : `HTTP ${r.status}`)
-      return row.payload.items
+      // 库里可能还是 v1（旧客户端最后一次写入）：与 api/candidates-sync.ts 一样升级成 v2 再判断
+      const payload = row ? parseCandidatesPayload(row.payload) : null
+      if (!r.ok || !payload) throw new Error(r.ok ? '云端候选池结构无效' : `HTTP ${r.status}`)
+      return payload.items
     },
     /** 已发过的去重键 */
     async sent(fingerprints: string[]): Promise<Set<string>> {

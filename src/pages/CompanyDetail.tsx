@@ -14,7 +14,7 @@ import { toneOf } from '../data/notionNotes'
 import { CN_REPORT } from '../data/cnReassessment'
 import { SP500_REPORT } from '../data/sp500Reassessment'
 import { useCandidates } from '../features/candidates/useCandidates'
-import { latestDecision } from '../features/candidates/store'
+import { findCandidate, latestDecision } from '../features/candidates/store'
 import { useToolSources } from '../features/candidates/useToolSources'
 import { companySignals } from '../features/signals/companySignals'
 import { ownStage, researchStage } from '../features/signals/maturity'
@@ -216,7 +216,7 @@ export default function CompanyDetail(): JSX.Element {
     ['验证日历', company.next.length > 0 || !!company.calendar],
   ]
   const done = completeness.filter(c => c[1]).length
-  const candItem = cand.items.find(i => i.market === company.market && i.code === company.code)
+  const candItem = findCandidate(cand.items, company)
   const lastDecision = candItem && latestDecision(candItem)
   const lynchInfo = lynchFor(lynchAll, company)
   const lynchStatus = lynchLoading ? 'loading' : lynchFailed ? 'failed' : 'ready'
