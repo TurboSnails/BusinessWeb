@@ -1,0 +1,117 @@
+{
+ "510300_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510300&klt=101&fqt=0&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:13:49Z",
+  "rows": 3525,
+  "first": "2012-05-28",
+  "last": "2026-11-27"
+ },
+ "510300_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510300&klt=101&fqt=1&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:13:53Z",
+  "rows": 3525,
+  "first": "2012-05-28",
+  "last": "2026-11-27"
+ },
+ "510880_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510880&klt=101&fqt=0&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:13:56Z",
+  "rows": 4104,
+  "first": "2010-01-04",
+  "last": "2026-11-27"
+ },
+ "510880_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510880&klt=101&fqt=1&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:00Z",
+  "rows": 4104,
+  "first": "2010-01-04",
+  "last": "2026-11-27"
+ },
+ "159915_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159915&klt=101&fqt=0&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:04Z",
+  "rows": 3633,
+  "first": "2011-12-09",
+  "last": "2026-11-27"
+ },
+ "159915_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159915&klt=101&fqt=1&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:07Z",
+  "rows": 3633,
+  "first": "2011-12-09",
+  "last": "2026-11-27"
+ },
+ "512100_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512100&klt=101&fqt=0&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:11Z",
+  "rows": 2444,
+  "first": "2016-11-04",
+  "last": "2026-11-27"
+ },
+ "512100_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512100&klt=101&fqt=1&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:14Z",
+  "rows": 2444,
+  "first": "2016-11-04",
+  "last": "2026-11-27"
+ },
+ "510500_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510500&klt=101&fqt=0&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:18Z",
+  "rows": 3328,
+  "first": "2013-03-15",
+  "last": "2026-11-27"
+ },
+ "510500_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510500&klt=101&fqt=1&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:22Z",
+  "rows": 3328,
+  "first": "2013-03-15",
+  "last": "2026-11-27"
+ },
+ "588000_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588000&klt=101&fqt=0&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:25Z",
+  "rows": 1464,
+  "first": "2020-11-16",
+  "last": "2026-11-27"
+ },
+ "588000_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588000&klt=101&fqt=1&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:28Z",
+  "rows": 1464,
+  "first": "2020-11-16",
+  "last": "2026-11-27"
+ },
+ "512480_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512480&klt=101&fqt=0&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:32Z",
+  "rows": 1811,
+  "first": "2019-06-12",
+  "last": "2026-11-27"
+ },
+ "512480_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512480&klt=101&fqt=1&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:35Z",
+  "rows": 1811,
+  "first": "2019-06-12",
+  "last": "2026-11-27"
+ },
+ "512880_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512880&klt=101&fqt=0&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:38Z",
+  "rows": 2502,
+  "first": "2016-08-08",
+  "last": "2026-11-27"
+ },
+ "512880_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512880&klt=101&fqt=1&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:14:42Z",
+  "rows": 2502,
+  "first": "2016-08-08",
+  "last": "2026-11-27"
+ },
+ "_file": {
+  "sha256": "6f1cd4621036c6ff05785c64a4faa84413c9deef2115ae8e75fd2838efb82b77"
+ }
+}

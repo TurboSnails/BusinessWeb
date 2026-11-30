@@ -1,0 +1,213 @@
+{
+ "csi_000300": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-29T23:56:00Z",
+  "rows": 5562,
+  "first": "2004-01-02",
+  "last": "2026-11-27",
+  "sha256_rows": "d35d82c2badf0da94d7f5bdc9fce2127bc27cabe4a96c16a404cb92db5e032de",
+  "note": "沪深300 价格指数，择时分子"
+ },
+ "csi_000922": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000922&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-29T23:56:35Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "273287d7a0015128398c00a7b0da2df71765e5b12df205bb89b80bf3a15ead4d",
+  "note": "中证红利 价格指数，择时分母"
+ },
+ "csi_H00300": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-29T23:57:06Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "afcccc38acb4b15195ded9f5dc8d825421ba11851266b759c322ce76fa67003b",
+  "note": "沪深300 全收益，对照 H 与 C2 核心"
+ },
+ "csi_H00905": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-29T23:57:38Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "98187e13740991f47bb7c537535c86f14f92f400e2637d7d9f338c5ac27296b9",
+  "note": "中证500 全收益，探索"
+ },
+ "csi_H00852": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-29T23:58:16Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "db8a3f5f0b583feb061ed42001b1a8df0d73520afb8fd4237678ca8c16eed92a",
+  "note": "中证1000 全收益，探索"
+ },
+ "csi_H00993": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00993&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:04:46Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "0b111eed93de1f4a5ae27ef5ebc90d77a74b15a4c5f5ffc4e35588c966b6e790",
+  "note": "中证全指一级行业 全收益，探索 E11「大主线」"
+ },
+ "csi_H20184": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20184&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-29T23:59:29Z",
+  "rows": 5319,
+  "first": "2005-01-04",
+  "last": "2026-11-27",
+  "sha256_rows": "a35ea4ffdd1913852ab590787807556c45cac1d4bb6c9333522b528f062907b8",
+  "note": "中证全指半导体产品与设备 全收益，探索（事后挑出）"
+ },
+ "csi_399975": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=399975&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:00:01Z",
+  "rows": 4720,
+  "first": "2007-07-02",
+  "last": "2026-11-27",
+  "sha256_rows": "5e18255bcdc4cbc561d051a2489bddab297977ce2a25f61c4ef8fc04a91219a2",
+  "note": "中证全指证券公司 价格指数，探索（事后挑出）"
+ },
+ "csi_000688": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000688&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:00:23Z",
+  "rows": 1674,
+  "first": "2019-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "1a0e190cd518dd717a16b8883b85d60056d2dda394d0822d76c5c8e2feea5dc2",
+  "note": "科创50 价格指数，探索（样本短）"
+ },
+ "csi_H00986": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00986&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:01:01Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "1d09fd36920a5db6188d0e384d5b28415800bbecbd584f532d23febf2cb4771b",
+  "note": "中证全指一级行业 全收益，探索 E11「大主线」"
+ },
+ "csi_H00987": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00987&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:01:32Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "ce5787968e85f31beacd62ac90d401713a35deb6e303a6c249ef9cc50f5bffe2",
+  "note": "中证全指一级行业 全收益，探索 E11「大主线」"
+ },
+ "csi_H00988": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00988&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:02:04Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "8e02bb0c025a1eb93d888ba5592d0509c4b1aac19f9228e3034fe183446ad0b8",
+  "note": "中证全指一级行业 全收益，探索 E11「大主线」"
+ },
+ "csi_H00989": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00989&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:02:36Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "1ec79a8a551bfd794da668e8b30a03e39fd3db70ede12c086af0c9624f2a0218",
+  "note": "中证全指一级行业 全收益，探索 E11「大主线」"
+ },
+ "csi_H00990": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00990&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:03:11Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "5455bc8bcfbefd56470ddcac71b6858781779515b2545622e25eb8333d61b6cd",
+  "note": "中证全指一级行业 全收益，探索 E11「大主线」"
+ },
+ "csi_H00991": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00991&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:03:40Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "2facb508ab998246dbd694066673da73aabeae6b513d3028cf32b7d3668b767a",
+  "note": "中证全指一级行业 全收益，探索 E11「大主线」"
+ },
+ "csi_H00992": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00992&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:04:14Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "5a7a4820383fb30a2c3bb336c12cdece5870771d61074b3757d90a5b1fa93fda",
+  "note": "中证全指一级行业 全收益，探索 E11「大主线」"
+ },
+ "csi_H00994": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00994&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:05:16Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "8464d0a7c311ec7c7b440179a3baafef23703fdad5d815970100ca0a96327b4a",
+  "note": "中证全指一级行业 全收益，探索 E11「大主线」"
+ },
+ "csi_H00995": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00995&startDate=<Y>0101&endDate=<Y+4>0110",
+  "fetched_at": "2026-11-30T00:05:42Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "f13500d1d7c5f6ee5038d45ca68b2f1e153c9a38faa18de1a13bcbeacb7dcb14",
+  "note": "中证全指一级行业 全收益，探索 E11「大主线」"
+ },
+ "cni_399606": {
+  "url": "https://hq.cnindex.com.cn/market/market/getIndexDailyDataWithDataFormat?indexCode=399606&startDate=2010-06-01&endDate=2026-11-27&frequency=day",
+  "fetched_at": "2026-11-30T00:05:45Z",
+  "rows": 4005,
+  "first": "2010-06-01",
+  "last": "2026-11-27",
+  "sha256_rows": "98dc93101ef4cb8c024df3ecb4578fe8a143d677f21caf5d476f6f3ec26fef4a",
+  "note": "创业板指全收益（创业板R），C1 / C2 进攻资产，主数据"
+ },
+ "cni_399006": {
+  "url": "https://hq.cnindex.com.cn/market/market/getIndexDailyDataWithDataFormat?indexCode=399006&startDate=2010-06-01&endDate=2026-11-27&frequency=day",
+  "fetched_at": "2026-11-30T00:05:50Z",
+  "rows": 4005,
+  "first": "2010-06-01",
+  "last": "2026-11-27",
+  "sha256_rows": "a3fdb67c8f329f3f3a76c89877c60abb2bf2bc83cad2f67a18a1f49fb8b3059c",
+  "note": "创业板指 价格指数，探索（L-004 创业板择时分子）"
+ },
+ "em_399606": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.399606&klt=101&fqt=0&beg=20040101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:05:54Z",
+  "rows": 4005,
+  "first": "2010-06-01",
+  "last": "2026-11-27",
+  "sha256_rows": "7d3c36352872b32964de23a1480ce4a1aecd8e96dd651848ff9bc08bccfc85b8",
+  "note": "东财创业板R 收盘，核对用"
+ },
+ "em_etf_512100": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512100&klt=101&fqt=1&beg=20040101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:05:57Z",
+  "rows": 2444,
+  "first": "2016-11-04",
+  "last": "2026-11-27",
+  "sha256_rows": "f622b7e926f9bc95e1e3545451b36dec0d9d091c937696e7ad4b9e9edff11c5e",
+  "note": "ETF 东财前复权日线 [日期, 开盘, 收盘]，ETF 描述性对照"
+ },
+ "em_etf_510500": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510500&klt=101&fqt=1&beg=20040101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53&lmt=10000",
+  "fetched_at": "2026-11-30T00:06:01Z",
+  "rows": 3328,
+  "first": "2013-03-15",
+  "last": "2026-11-27",
+  "sha256_rows": "aa20e8973d1afad6ac2afe0191c496757033d682a5edc9655c6c8cf705e2f010",
+  "note": "ETF 东财前复权日线 [日期, 开盘, 收盘]，ETF 描述性对照"
+ },
+ "_file": {
+  "inputs.json.gz_sha256": "1176c4b347e2ae002c6c37fd66c141d535fbb7e507fa4c856e807b3db13c8ef3",
+  "end": "2026-11-27"
+ }
+}
