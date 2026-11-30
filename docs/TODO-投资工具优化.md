@@ -80,7 +80,9 @@
 ### 其他
 
 - [x] 本机 `npm run test:scripts` 的「index-panorama 发布目录与源目录一致」失败（本机源目录与发布包不一致，CI 通过）：原因是源目录的 `data-bundle.js` 被 `.gitignore` 忽略，旧电脑留有以前刷新的本地副本，而发布包由 CI 每天更新。仓库一致性测试改为不比较这份不入库的副本（`check({ compareBundle: false })`），命令行 `index-panorama:check` 照旧比较（2026-12-01）。
-- [ ] 第三方接口风险：A 股、港股行情几乎全依赖东财 push2/datacenter（带 ut token）、新浪、腾讯非公开接口，东财是单点故障；评估备用源。
+- [x] 第三方接口风险：A 股、港股行情几乎全依赖东财 push2/datacenter（带 ut token）、新浪、腾讯非公开接口，东财是单点故障；评估备用源。
+  - 2026-12-01 评估完成：[docs/research/THIRD-PARTY-SOURCE-RISK-2026-12-01.md](research/THIRD-PARTY-SOURCE-RISK-2026-12-01.md)。28 个脚本只用东财无备用；最要紧的是 L-087、L-093 前推记录（漏一天补不回，且源已冻结在 SPEC）。
+  - [ ] 后续：前推记录原始快照留档 + 第二读数只核对（需写 CLARIFY）；日 K 线腾讯备用、`ut` 参数集中（等 3.1 合并后做）。
 
 ## 降低波动路线图（2026-11-25 登记，同日经两份独立评审修订）
 
