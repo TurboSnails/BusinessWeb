@@ -139,6 +139,7 @@ export async function runRadar({
       const spxDailyFile = readJson(resolve(ROOT, 'data-raw/macro-posture-daily/spx-daily.json'), null)
       const combined = buildCombinedStrategy({
         signals, panel, today, posture: masters, radar, generatedAt, buyholdFull,
+        radarIndicators: indicators,
         dailyRows: dailyRows.map(([d, close]) => [d, close]),
         dailyMeta: {
           source: spxDailyFile?.source ?? 'Yahoo Finance ^GSPC 日收盘（不含股息）',
@@ -146,7 +147,8 @@ export async function runRadar({
           to: spxDailyFile?.rows?.at(-1)?.[0],
         },
       })
-      // 统一外壳与原字段并列；数据日取宏观攻守读数日（仓位档位由它决定；市场雷达实际数据日见 TODO 5.6）
+      // 统一外壳与原字段并列；数据日取宏观攻守读数日（仓位档位由它决定）。逐项数据日与「计分项里最旧的一项」
+      // 写在 current.inputs / current.inputsAsOf（TODO 5.6），页面按它们展示，不把生成日当数据日。
       writeDatasetFile(COMBINED_OUTPUT, combined, { asOf: masters?.current?.asOf ?? null })
       file.combined = combined
     } catch (error) {

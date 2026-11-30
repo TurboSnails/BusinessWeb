@@ -137,7 +137,7 @@ describe('现行版本的回测数字与数据一致', () => {
     const ids: Record<string, string> = {
       '本策略（宏观攻守 v2.2）': 'full', 仅十个月均线: 'trend', 恒定七成股票: 'static70', 全程持有标普: 'buyhold',
     }
-    const rows = tableRows(section('evidence'), '全样本（实时数据口径）')
+    const rows = tableRows(section('evidence'), '全样本（实时数据，月均价口径：用于比较各写法，回撤偏浅，不是主口径）')
     expect(rows.map(row => row[0])).toEqual(Object.keys(ids))
     for (const row of rows) {
       const v = variant(ids[row[0]])
@@ -182,8 +182,8 @@ describe('现行版本的回测数字与数据一致', () => {
     const ids: Record<string, keyof typeof monthEnd.table.E1> = {
       '本策略（宏观攻守 v2.2）': 'strategy', 仅十个月均线: 'trend', 恒定七成股票: 'static70', 全程持有标普: 'buyhold',
     }
-    const block = section('evidence')?.blocks.find(b => b.type === 'table' && b.caption?.startsWith('月末收盘价口径'))
-    if (!block || block.type !== 'table') throw new Error('缺少月末收盘价口径表')
+    const block = section('evidence')?.blocks.find(b => b.type === 'table' && b.caption?.startsWith('主口径：次月第 3 个交易日收盘成交'))
+    if (!block || block.type !== 'table') throw new Error('缺少次月第 3 个交易日成交、按日净值的主口径表')
     expect(block.rows.map(row => row[0])).toEqual(Object.keys(ids))
     for (const row of block.rows) {
       const r = monthEnd.table.E1[ids[row[0]]]

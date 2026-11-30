@@ -1,6 +1,8 @@
 // 指标注册表：同一个读数在不同页面必须是同一口径。新增页面引用 PE 分位、股债利差时先查这里，不要另定窗口。
 // 背景（2026-11-30 审计 4.7）：沪深 300 PE 分位在指数估值页 59%（2011 年起月度）、今天几星 52%（近 10 年日度）、
 // 指数全景又是近 10 年；同一个数三个答案。统一为：窗口近 10 年、只用真实观测、口径写在读数旁边。
+// 可共享的常量放在 indicatorRegistry.json（指数全景静态页经 scripts/index-panorama-sync.mjs 生成 indicator-registry.js 引用同一份）。
+import shared from './indicatorRegistry.json'
 
 export interface PercentileRule {
   /** 回看窗口（年），以最新观测为终点 */
@@ -11,10 +13,10 @@ export interface PercentileRule {
 }
 
 /** 指数 PE 历史分位：近 10 年；月度序列满 24 个月才显示（与 index-catalog hasHistory 一致） */
-export const PE_PERCENTILE: PercentileRule = { years: 10, minMonths: 24, label: '近 10 年' }
+export const PE_PERCENTILE: PercentileRule = shared.pePercentile
 
 /** 指数价格分位：近 10 年月收盘（满 120 个月） */
-export const PRICE_PERCENTILE: PercentileRule = { years: 10, minMonths: 120, label: '近 10 年' }
+export const PRICE_PERCENTILE: PercentileRule = shared.pricePercentile
 
 /** PE 口径说明：中证官网 index-perf / indexValuation 的 `peg` 字段是滚动市盈率（官网文案「PETTM:滚动市盈率」），不是 PEG */
 export const PE_CALIBER = {
@@ -30,4 +32,82 @@ export function lastYears<T extends [string, number]>(points: T[], years: number
   const [y, m] = last[0].slice(0, 7).split('-').map(Number)
   const from = `${y - years}-${String(m).padStart(2, '0')}`
   return points.filter(p => p[0].slice(0, 7) > from)
+}
+
+/** 股债利差的一种写法：用哪个指数、哪个市盈率、哪个收益率 */
+export interface ErpDefinition {
+  id: string
+  name: string
+  formula: string
+  index: string
+  pe: string
+  yield: string
+  pages: string[]
+  /** 规范口径的数据起点 */
+  since?: string
+  /** 变体：为什么另用这个口径 */
+  why?: string
+}
+
+/**
+ * A 股股债利差（4.7 对账，2026-12-01）：同一天「指数估值」写 6.16、「今天几星」写 4.63，差在指数与市盈率，
+ * 不是算错。规范口径 = 沪深 300（乐咕乐股滚动市盈率）− 10 年期国债；其余页面用的是变体，读数旁必须写明。
+ */
+export const CN_ERP: { canonical: ErpDefinition; variants: ErpDefinition[] } = shared.cnErp
+
+export function cnErpVariant(id: string): ErpDefinition | undefined {
+  return CN_ERP.variants.find(v => v.id === id)
+}
+
+/** 读数旁的一句口径说明：「变体：…；本站规范口径是…」 */
+export function erpVariantNote(id: string): string {
+  const v = cnErpVariant(id)
+  if (!v) return ''
+  return `口径变体：${v.formula}，指数为${v.index}。本站规范口径是${CN_ERP.canonical.name}（${CN_ERP.canonical.formula}，见「指数估值 · 股债息差」）。${v.why ?? ''}`
+}
+
+/** 标普 500 趋势的一种写法 */
+export interface TrendDefinition {
+  id: 'ten-month' | 'twenty-week' | 'two-hundred-day'
+  name: string
+  /** 价格与均线怎么取 */
+  rule: string
+  /** primary：进入综合策略的仓位结论；diagnostic：只作诊断，不改仓位 */
+  role: 'primary' | 'diagnostic'
+  /** 哪个页面在用、用来回答什么 */
+  usedBy: string
+  /** 回测与检验出处 */
+  evidence: string
+}
+
+/**
+ * 标普 500 趋势三种定义（5.2 一个权威状态机，2026-12-01）。只有十个月均线进入仓位（宏观攻守 v2.2 的战术修正层），
+ * 另两种是别的页面的诊断读数；三者常在月中给出不同答案（例如日线已跌破 200 日线、月均价仍在十个月均线上方），
+ * 分歧时按十个月均线执行，月中不动。
+ */
+export const SPX_TREND: Record<TrendDefinition['id'], TrendDefinition> = {
+  'ten-month': {
+    id: 'ten-month',
+    name: '十个月均线',
+    rule: '标普 500 月均价对其最近 10 个月均价的平均；月末低于均线时，在熔断后的档位上下调一档，已在防守档则维持（下一个月执行）。',
+    role: 'primary',
+    usedBy: '综合策略 / 宏观攻守 v2.2 的战术修正层',
+    evidence: 'L-027（1872–1934）、L-031（14 国）：作用真实但很小；随宏观攻守整体回测，见说明书第六章。',
+  },
+  'twenty-week': {
+    id: 'twenty-week',
+    name: '20 周线',
+    rule: '周收盘对最近 20 周收盘的平均；连续两根完整周线收在下方记「趋势防守」。',
+    role: 'diagnostic',
+    usedBy: '牛熊周期面板（宏观温度 · 牛熊周期）的周 / 月技术维度',
+    evidence: '本站口径，未经预注册检验；只作复核提示。',
+  },
+  'two-hundred-day': {
+    id: 'two-hundred-day',
+    name: '200 日线',
+    rule: '日收盘对最近 200 个交易日收盘的平均；跌破即记偏谨慎。',
+    role: 'diagnostic',
+    usedBy: '宏观大师页的短线档位、宏观攻守外圈预警、市场雷达展示项',
+    evidence: '月中跌破均线就减仓（L-016）、改成按日调档（L-017）都检验过，不通过；只作提示。',
+  },
 }

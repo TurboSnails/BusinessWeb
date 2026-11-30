@@ -910,7 +910,11 @@ test('refresh uses published observations now and preserves historical and live 
     assert.equal(november.current.asOf, '2026-11-21')
     assert.deepEqual(november.current.tactical.mtd.lastClose, { date: '2026-11-20', value: 90 })
     assert.match(november.current.tactical.mtd.source, /Yahoo Finance.*FRED/)
-    assert.deepEqual(november.current.dates, [
+    // 逐项 ISO 日期供综合策略页取「计分项里最旧的一项」（TODO 5.6）
+    assert.deepEqual(november.current.dates.find(row => row.label === '标普收盘'), {
+      label: '标普收盘', date: '11 月 20 日', observedOn: '2026-11-20', frequency: 'daily',
+    })
+    assert.deepEqual(november.current.dates.map(({ label, date }) => ({ label, date })), [
       { label: '宏观月度', date: '2026 年 10 月' },
       { label: '宏观周度', date: '11 月 21 日当周' },
       { label: '企业债利差', date: '2026 年 10 月' },

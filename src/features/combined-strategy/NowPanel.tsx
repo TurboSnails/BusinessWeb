@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { useEquityCapInput } from '../macro-posture/composite/useEquityCapInput'
 import CapCalculator from './CapCalculator'
+import InputDates from './InputDates'
 import { formatSharePct, resolveExecutable, tierLabel, visibleText } from './labels'
 import type { CombinedStrategyFile } from './types'
 import type { TacticalWatch } from './watch'
@@ -108,16 +109,7 @@ export default function NowPanel({
         </details>
       ) : null}
 
-      {current.dates.length > 0 ? (
-        <p className="cs-now__dates" data-testid="cs-dates">
-          <span className="cs-now__dates-label">数据更新</span>
-          {current.dates.map((row, i) => (
-            <span key={`${row.label}-${row.date}`}>
-              {i > 0 ? ' · ' : ''}{row.label} {row.date}
-            </span>
-          ))}
-        </p>
-      ) : null}
+      <InputDates current={current} />
     </section>
   )
 }

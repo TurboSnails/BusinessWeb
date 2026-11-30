@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PUBLIC_FILES, PUBLIC_DIR, check, compareBundles, directEtfCounts, publish, sameIndex, restore, sameObservations, validateBundle, validateEtfCatalog } from './index-panorama-sync.mjs'
+import { PUBLIC_FILES, PUBLIC_DIR, REGISTRY, check, checkRegistry, compareBundles, registryScript, directEtfCounts, publish, sameIndex, restore, sameObservations, validateBundle, validateEtfCatalog } from './index-panorama-sync.mjs'
 
 const FIELDS = ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume']
 
@@ -167,4 +167,14 @@ test('仓库内的发布目录与源目录一致，数据包有效', () => {
   assert.ok(existsSync(join(PUBLIC_DIR, 'index.html')), 'public/index-panorama/index.html 存在')
   // 源目录的数据包不入库，本机可能留有旧副本；仓库测试只比较入库文件
   assert.deepEqual(check({ compareBundle: false }), [])
+})
+
+test('指标注册表：indicator-registry.js 与 indicatorRegistry.json 一致，只带分位窗口', () => {
+  assert.deepEqual(checkRegistry(), [])
+  const text = registryScript({ pePercentile: { years: 10, minMonths: 24, label: '近 10 年' }, pricePercentile: { years: 10 }, cnErp: {} })
+  assert.match(text, /^\/\*.*\*\/\nwindow\.PANO_REGISTRY=\{"pePercentile":\{"years":10,"minMonths":24,"label":"近 10 年"\},"pricePercentile":\{"years":10\}\};\n$/s)
+  assert.ok(PUBLIC_FILES.includes(REGISTRY))
+  const dir = mkdtempSync(join(tmpdir(), 'pano-reg-'))
+  writeFileSync(join(dir, REGISTRY), '/* 旧 */')
+  assert.match(checkRegistry({ source: dir })[0], /不一致/)
 })

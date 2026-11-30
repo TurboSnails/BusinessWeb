@@ -163,7 +163,7 @@ describe('SummaryCard', () => {
     expect(screen.queryByText(/短线预警/)).toBeNull()
   })
 
-  it('底部展示最保守口径与同期持有标普的回测年化及最大回撤', async () => {
+  it('底部展示月均价对照，并另标按日净值主口径', async () => {
     const data = fixture()
     data.backtest.variants = [
       { id: 'full', label: '完整模型', cagr: 0.092, vol: 0.121, maxDd: -0.28, sharpe: 0.55, calmar: 0.33, avgEquity: 0.72, switchesPerYear: 1.4 },
@@ -173,7 +173,10 @@ describe('SummaryCard', () => {
     const fetcher = vi.fn<typeof fetch>(async () => Response.json(data))
     renderCard(fetcher)
 
-    expect(await screen.findByText('回测 1973 年以来（最保守口径）：年化 8.1% / 最大回撤 −31.0%，同期持有标普 9.5% / −45.0%')).toBeTruthy()
+    const text = (await screen.findByText(/月均价、按月记账的对照/)).textContent ?? ''
+    expect(text).toContain('年化 8.1% / 最大回撤 −31.0%，同期持有标普 9.5% / −45.0%')
+    expect(text).toContain('主口径是「次月第 3 个交易日成交、按日净值」')
+    expect(text).toContain('现行策略约 −33%，持有标普约 −55%')
   })
 
   it('最终档位为 null 时显示证据不足，不输出无效仓位', async () => {

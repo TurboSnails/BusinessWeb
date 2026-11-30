@@ -18,6 +18,9 @@
   var CATEGORIES = ['全局坐标', '核心宽基', '宽基谱系', '行业与主题', '行业指数', '跨境对照'];
   var IMPORT_CATEGORY = '导入（本次会话）';
   var RANGES = ['1', '3', '5', '10', 'all'];
+  // 默认窗口取站内指标注册表（indicator-registry.js）；未加载时按 10 年
+  var REG_PE = root.PANO_REGISTRY && root.PANO_REGISTRY.pePercentile;
+  var DEFAULT_RANGE = REG_PE && RANGES.indexOf(String(REG_PE.years)) >= 0 ? String(REG_PE.years) : '10';
   var METRICS = ['price', 'pe', 'pb', 'dy', 'mcap', 'amt'];
   var MISSING_TOKENS = dict({ '-': 1, '--': 1, 'null': 1, 'nan': 1, 'n/a': 1, 'na': 1 });
   var REPLACE_FIELDS = ['pe', 'pb']; // 跨源估值口径：导入时整列替换，不与原来源拼接
@@ -382,7 +385,7 @@
     indices: dataOk ? dataset.indices.filter(function (s) { return s && typeof s.code === 'string' && Array.isArray(s.d); }) : [],
     baseAsOf: dataOk ? dataset.asOf || null : null, // 原数据包截至日（仅展示，不随导入改变）
     anchor: null, baseAnchor: null,                   // 统计锚点：初始化与成功导入后重算
-    range: '10', metric: 'pe', homeRange: '10',
+    range: DEFAULT_RANGE, metric: 'pe', homeRange: DEFAULT_RANGE,
     favorites: [], favPersist: true, route: null, view: null, current: null,
     query: '', collapsed: dict(), importedCodes: dict(), navOpen: false, etfFocus: null, scrollEtf: false
   };

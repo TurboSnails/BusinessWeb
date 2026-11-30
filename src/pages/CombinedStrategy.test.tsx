@@ -108,10 +108,11 @@ describe('CombinedStrategy 页面', () => {
     expect(retry).toHaveBeenCalledTimes(1)
   })
 
-  it('吸顶锚点与七个部分都渲染；研究记录默认折叠', () => {
+  it('吸顶锚点与各部分都渲染；研究记录默认折叠', () => {
     renderPage()
     const nav = screen.getByRole('navigation', { name: '页内导航' })
     expect(within(nav).getByRole('link', { name: '现在怎么做' }).getAttribute('href')).toBe('#cs-now')
+    expect(within(nav).getByRole('link', { name: '主结论与诊断' }).getAttribute('href')).toBe('#cs-diagnostics')
     expect(within(nav).getByRole('link', { name: '现在的位置' }).getAttribute('href')).toBe('#cs-position')
     expect(within(nav).getByRole('link', { name: '为什么' }).getAttribute('href')).toBe('#cs-why')
     expect(within(nav).getByRole('link', { name: '什么时候动' }).getAttribute('href')).toBe('#cs-triggers')
@@ -120,6 +121,7 @@ describe('CombinedStrategy 页面', () => {
     expect(within(nav).getByRole('link', { name: '研究记录' }).getAttribute('href')).toBe('#cs-research')
 
     expect(document.getElementById('cs-now')).toBeTruthy()
+    expect(document.getElementById('cs-diagnostics')).toBeTruthy()
     expect(document.getElementById('cs-position')).toBeTruthy()
     expect(document.getElementById('cs-why')).toBeTruthy()
     expect(document.getElementById('cs-triggers')).toBeTruthy()

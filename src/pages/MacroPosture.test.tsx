@@ -227,6 +227,7 @@ describe('MacroPosture 综合指标视图', () => {
     expect(screen.getByRole('heading', { level: 1, name: '宏观攻守' })).toBeTruthy()
     expect(screen.getByTestId('mp-head-lead').textContent).toBe(MACRO_POSTURE_LEAD)
     expect(screen.getByTestId('mp-tier-name').textContent).toBe('偏进攻')
+    expect(screen.queryByTestId('mp-tier-pending')).toBeNull()
     expect(screen.getByTestId('mp-share').textContent).toContain('85%')
     expect(screen.getByTestId('mp-confidence').textContent).toMatch(/置信度高/)
     expect(screen.getByTestId('mp-confidence').textContent).toContain('支柱 2 正 · 2 中性 · 0 负')
@@ -239,6 +240,15 @@ describe('MacroPosture 综合指标视图', () => {
     expect(screen.getByText(MACRO_POSTURE_FOOTER)).toBeTruthy()
     expect(MACRO_POSTURE_LEAD).toContain('参考九位宏观投资人的公开方法')
     expect(MACRO_POSTURE_FOOTER).toContain('九位中只有一位')
+  })
+
+  it('日度档位与上月末正式档不同，只显示待月末确认，不改档位', () => {
+    const data = compositeFixture()
+    data.current.final = { tier: 'neutral', equityShare: 0.7 }
+    renderPage('/invest/macro-posture', { status: 'ready', data })
+    expect(screen.getByTestId('mp-tier-name').textContent).toContain('中性')
+    expect(screen.getByTestId('mp-tier-pending').textContent).toBe('待月末确认（上月末正式档：偏进攻）')
+    expect(screen.getByTestId('mp-estimate-note').textContent).toContain('正式定档在月末')
   })
 
   it('final 为 null 时显示证据不足并列出缺项', () => {
