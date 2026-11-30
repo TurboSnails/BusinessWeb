@@ -36,8 +36,9 @@ describe('估值对账重算（4.1）', () => {
         }
       }
     }
-    // 审计当时：333 家两套都有、152 家（46%） straddling；现价与预填库会漂移，允许同量级波动
-    expect(both).toBeGreaterThan(300)
+    // 审计当时：333 家两套都有、152 家（46%） straddling；现价与预填库会漂移，允许同量级波动。
+    // 2026-12-01 DCF 4.2–4.6 起合理价 > 现价 3 倍记为异常不发布、金融股改 PB-ROE，两套都有的降到约 266 家
+    expect(both).toBeGreaterThan(200)
     expect(straddle / both).toBeGreaterThan(0.35)
     expect(straddle / both).toBeLessThan(0.6)
     const nvda = samples.find(s => s.key.endsWith(':NVDA'))
