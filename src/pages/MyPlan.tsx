@@ -8,6 +8,7 @@ import { AllocationEditor } from '../features/investment-plan/components/Allocat
 import { ContributionEditor } from '../features/investment-plan/components/ContributionEditor'
 import { HistoryPanel } from '../features/investment-plan/components/HistoryPanel'
 import { ImportStartReviewPanel } from '../features/investment-plan/components/ImportStartReviewPanel'
+import { LegacyImportPanel } from '../features/investment-plan/components/LegacyImportPanel'
 import { MigrationPreviewPanel } from '../features/investment-plan/components/MigrationPreview'
 import { PlanWizard } from '../features/investment-plan/components/PlanWizard'
 import { PortfolioView } from '../features/investment-plan/components/PortfolioView'
@@ -38,10 +39,11 @@ export default function MyPlan(): JSX.Element {
   const location = useLocation()
   const showOwner = location.hash === '#owner-sync'
 
-  const [mode, setMode] = useState<'home' | 'wizard' | 'migrate' | 'empty-confirm' | 'import-review'>('home')
+  const [mode, setMode] = useState<'home' | 'wizard' | 'migrate' | 'empty-confirm' | 'import-review' | 'legacy-import'>('home')
   const [preferStartImport, setPreferStartImport] = useState(false)
   const [live, setLive] = useState('')
   const [saveError, setSaveError] = useState('')
+  const [notice, setNotice] = useState('')
   const [skippedStartReview, setSkippedStartReview] = useState<string | null>(null)
 
   useEffect(() => {
@@ -58,6 +60,16 @@ export default function MyPlan(): JSX.Element {
   }, [])
 
   const startReview = peekStartReview(storage)
+
+  // 旧投资计划页「复制到我的计划」入口：/invest/my-plan?from=plan2026。空计划走建计划预览，已有计划走只填空项的复制
+  const fromLegacy = new URLSearchParams(location.search).get('from') === 'plan2026'
+  useEffect(() => {
+    if (!fromLegacy) return
+    if (snapshot.mode === 'empty') setMode('migrate')
+    else if (snapshot.document) setMode('legacy-import')
+    // 只在进入页面时响应一次入口参数
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fromLegacy])
   // 候选池只读本机缓存（候选池页负责云同步），不发网络请求
   const [candidates] = useState(loadLocalCandidates)
 
@@ -157,6 +169,11 @@ export default function MyPlan(): JSX.Element {
           {saveError}
         </p>
       )}
+      {notice && mode === 'home' && (
+        <Callout tone="info" title="旧页记录已复制">
+          <p>{notice}。旧页原记录仍留在本机；从旧页带来的金额没有估值日期，用来做检查前先核对。</p>
+        </Callout>
+      )}
 
       {(snapshot.unsaved || snapshot.mode === 'unavailable') && (
         <Callout tone="warn" title="这次尚未保存">
@@ -175,7 +192,7 @@ export default function MyPlan(): JSX.Element {
           <h2 id="ip-empty-title" className="ip-h2">
             还没有本页计划
           </h2>
-          <p>旧投资计划页是另一份独立记录；导入后，在本页继续维护，旧页的修改不会同步到这里。</p>
+          <p>旧投资计划页现在是作者示例、不再保存填写。你以前在那里存下的记录还在本机，可以用「预览本机已有记录」复制过来，之后在本页维护。</p>
           {startReview && (
             <p>
               自测页已有检查日 {startReview.anchor}（每 {startReview.intervalMonths} 个月
@@ -196,7 +213,7 @@ export default function MyPlan(): JSX.Element {
               预览本机已有记录
             </button>
             <Link className="ip-inline" to="/investment-plan-2026">
-              查看旧页独立记录
+              看作者示例（旧投资计划页）
             </Link>
           </div>
         </section>
@@ -241,6 +258,24 @@ export default function MyPlan(): JSX.Element {
             setPreferStartImport(false)
             setMode(snapshot.mode === 'empty' ? 'home' : 'home')
           }}
+        />
+      )}
+
+      {snapshot.document && mode === 'legacy-import' && (
+        <LegacyImportPanel
+          storage={storage}
+          repository={repo}
+          doc={snapshot.document}
+          today={today}
+          now={new Date().toISOString()}
+          onDone={message => {
+            refresh()
+            setMode('home')
+            setSaveError('')
+            setLive(message)
+            setNotice(message)
+          }}
+          onCancel={() => setMode('home')}
         />
       )}
 

@@ -50,29 +50,18 @@ import {
 } from 'lucide-react'
 import { Page } from '../components/ui'
 import IndustryTrend from '../features/plan/IndustryTrend'
+import { ExampleBanner } from '../features/plan/ExampleBanner'
 import '../styles/plan.css'
 
 /* ───────────────────────── 基础工具 ───────────────────────── */
 
-const STORE_PREFIX = 'plan2026:'
-
-function usePersisted<T>(key: string, initial: T): [T, React.Dispatch<React.SetStateAction<T>>] {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const raw = localStorage.getItem(STORE_PREFIX + key)
-      return raw ? (JSON.parse(raw) as T) : initial
-    } catch {
-      return initial
-    }
-  })
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORE_PREFIX + key, JSON.stringify(value))
-    } catch {
-      /* 隐私模式等场景下忽略 */
-    }
-  }, [key, value])
-  return [value, setValue]
+/**
+ * 作者示例页：所有输入只在本次打开时有效，刷新即恢复作者示例，不读也不写本机存储（2026-12 起）。
+ * 以前本页把填写存在 plan2026:*；那些原记录留在本机不动，由页首提示「复制到我的计划」一次性带走。
+ * key 只用来标明是哪一块示例状态，便于对照旧键名。
+ */
+function useExampleState<T>(_key: string, initial: T): [T, React.Dispatch<React.SetStateAction<T>>] {
+  return useState<T>(initial)
 }
 
 const num = (s: string) => (s.trim() === '' ? NaN : parseFloat(s))
@@ -283,9 +272,9 @@ const PRINCIPLES = [
 ]
 
 const Overview: React.FC<{ stage: Stage; entered: number; today: Date; nextEvent?: CalEvent }> = ({ stage, entered, today, nextEvent }) => {
-  const [total, setTotal] = usePersisted<string>('fund-total', '100')
-  const [split, setSplit] = usePersisted<{ base: string; active: string; reserve: string }>('fund-split', { base: '75', active: '20', reserve: '5' })
-  const [cap, setCap] = usePersisted<string>('fund-cap', '5')
+  const [total, setTotal] = useExampleState<string>('fund-total', '100')
+  const [split, setSplit] = useExampleState<{ base: string; active: string; reserve: string }>('fund-split', { base: '75', active: '20', reserve: '5' })
+  const [cap, setCap] = useExampleState<string>('fund-cap', '5')
 
   const t = num(total)
   const parts = [
@@ -521,7 +510,7 @@ const PRE_TRADE_STATE: Record<PreTradeState, { tone: Tone; label: string }> = {
 }
 
 const PreTradeChecklist: React.FC = () => {
-  const [log, setLog] = usePersisted<PreTradeEntry[]>('pretrade-log', [])
+  const [log, setLog] = useExampleState<PreTradeEntry[]>('pretrade-log', [])
   const [now, setNow] = useState(() => new Date())
   const [symbol, setSymbol] = useState('')
   const [kind, setKind] = useState<TradeKind>('active-buy')
@@ -553,7 +542,7 @@ const PreTradeChecklist: React.FC = () => {
   return (
     <Card title="交易前检查单与冷静期" icon={<ClipboardCheck size={18} />} accent="var(--system-orange)">
       <p className="plan-lead">
-        只在要「主动买入」或「偏离再平衡规则」时用。想法一产生就登记，从这一刻起算 {COOLING_HOURS} 小时冷静期；检查单全部通过且冷静期结束，才算可以执行。按检查日的规则做再平衡，不需要走这里。记录只保存在本机浏览器。
+        只在要「主动买入」或「偏离再平衡规则」时用。想法一产生就登记，从这一刻起算 {COOLING_HOURS} 小时冷静期；检查单全部通过且冷静期结束，才算可以执行。按检查日的规则做再平衡，不需要走这里。示例页不保存登记，刷新即清空；真要买卖时，在候选池给这家公司写决策记录。
       </p>
       <div className="ui-cluster plan-mb">
         <input
@@ -709,7 +698,7 @@ interface CashflowState {
 }
 
 const CashflowCard: React.FC<{ rows: Holding[] }> = ({ rows }) => {
-  const [st, setSt] = usePersisted<CashflowState>('cashflow', { expense: '', reserve: '', yields: {} })
+  const [st, setSt] = useExampleState<CashflowState>('cashflow', { expense: '', reserve: '', yields: {} })
   const withAmount = rows.filter(r => (num(r.amount) || 0) > 0)
   const result = calculateCashflow({
     expense: num(st.expense),
@@ -728,7 +717,7 @@ const CashflowCard: React.FC<{ rows: Holding[] }> = ({ rows }) => {
   return (
     <Card title="自由生活覆盖率：资产能养活多少生活" icon={<Target size={18} />}>
       <p className="plan-lead">
-        金额单位同上表（万元），资产取上表「当前金额」。两把尺子并列看：只靠股息利息（不动本金）能覆盖多少，和按 {WITHDRAWAL_RATE * 100}% 提款法则能覆盖多少。数据只保存在本机浏览器。
+        金额单位同上表（万元），资产取上表「当前金额」。两把尺子并列看：只靠股息利息（不动本金）能覆盖多少，和按 {WITHDRAWAL_RATE * 100}% 提款法则能覆盖多少。示例页不保存，刷新即恢复。
       </p>
       <div className="ui-cluster plan-mb">
         <label className="plan-label plan-label--grow">
@@ -795,7 +784,7 @@ const ALLOC_SECTIONS: { id: AllocSection; label: string }[] = [
 ]
 
 const Allocation: React.FC = () => {
-  const [rows, setRows] = usePersisted<Holding[]>('holdings', DEFAULT_HOLDINGS)
+  const [rows, setRows] = useExampleState<Holding[]>('holdings', DEFAULT_HOLDINGS)
   const [undo, setUndo] = useState<HoldingsUndo | null>(null)
   const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const narrow = useRebalNarrow()
@@ -883,7 +872,7 @@ const Allocation: React.FC = () => {
         }
       >
         <p className="plan-lead">
-          只在配置底仓内部检查。填入各项当前金额，偏离按「相对目标」计算：目标20%、阈值±25%，则15%到25%之间不动。默认是书第9章9.10的宽基均衡档（权益50%），可换保守、积极档，或对照作者本人的五项案例；都可以直接改成你自己的。数据只保存在本机浏览器。
+          只在配置底仓内部检查。填入各项当前金额，偏离按「相对目标」计算：目标20%、阈值±25%，则15%到25%之间不动。默认是书第9章9.10的宽基均衡档（权益50%），可换保守、积极档，或对照作者本人的五项案例；可以改着试算，但示例页不保存，刷新即恢复。记录你自己的配置请用「我的计划」。
         </p>
         {undo && (
           <div className="plan-undo" role="status" data-testid="plan-holdings-undo">
@@ -1356,7 +1345,7 @@ const ScreeningFlow: React.FC = () => (
 /* ───────────────────────── 页签：日历与财报 ───────────────────────── */
 
 const CalendarTab: React.FC<{ today: Date }> = ({ today }) => {
-  const [checked, setChecked] = usePersisted<Record<string, boolean>>('checks', {})
+  const [checked, setChecked] = useExampleState<Record<string, boolean>>('checks', {})
   const [days, setDays] = useState<7 | 14>(7)
   const [earnings, setEarnings] = useState<EarningsCalendarItem[]>([])
   const [loading, setLoading] = useState(false)
@@ -1672,9 +1661,9 @@ const OLD_CALLS: ReviewRow[] = [
 const NUMBERS = ['全年净收益（扣费后）', '全年总费用', '最大回撤', '配置 vs 主动：收益来源']
 
 const Review: React.FC = () => {
-  const [rows, setRows] = usePersisted<ReviewRow[]>('review-rows', OLD_CALLS)
-  const [nums, setNums] = usePersisted<Record<string, string>>('review-nums', {})
-  const [lessons, setLessons] = usePersisted<string>('review-lessons', '')
+  const [rows, setRows] = useExampleState<ReviewRow[]>('review-rows', OLD_CALLS)
+  const [nums, setNums] = useExampleState<Record<string, string>>('review-nums', {})
+  const [lessons, setLessons] = useExampleState<string>('review-lessons', '')
   const patch = (id: string, k: 'actual' | 'verdict', v: string) => setRows(rs => rs.map(r => (r.id === id ? { ...r, [k]: v } : r)))
   const judged = rows.filter(r => r.verdict)
   const right = judged.filter(r => r.verdict === '对').length
@@ -1722,7 +1711,7 @@ const Review: React.FC = () => {
           />
         </Card>
       </div>
-      <Note tone="gray">复盘内容只保存在本机浏览器。更换设备或清除浏览器数据会丢失，重要结论请另行记录到统一决策记录（37.4）。</Note>
+      <Note tone="gray">示例页不保存复盘内容，刷新即清空。自己的年度复盘写在「我的计划 · 检查记录与年度复盘」，单笔决策写进候选池的决策记录（37.4）。</Note>
     </div>
   )
 }
@@ -1764,6 +1753,7 @@ const InvestmentPlan2026 = () => {
   return (
     <Page className="plan-page">
       <PageTitle>投资计划</PageTitle>
+      <ExampleBanner />
       <PageTabs label="投资计划栏目" items={TABS} value={tab} onChange={setTab} />
       <div>
       <div className="page-toolbar">

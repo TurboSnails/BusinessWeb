@@ -41,12 +41,12 @@ describe('再平衡检查器：撤销与输入校验（H2 / M9）', () => {
   const fillAmounts = (vals: string[]) => {
     amounts().forEach((el, i) => fireEvent.change(el, { target: { value: vals[i] ?? '' } }))
   }
-  const storedHoldings = () => JSON.parse(localStorage.getItem('plan2026:holdings') || '[]') as Array<{ amount: string; name: string }>
+  const storedPlanKeys = () => Object.keys(localStorage).filter(k => k.startsWith('plan2026:'))
 
-  it('套用模板后可撤销，恢复原持仓与 localStorage', () => {
+  it('套用模板后可撤销，恢复原持仓；示例页不写本机存储', () => {
     openAllocation()
     fillAmounts(['10', '15', '20', '25'])
-    expect(storedHoldings().map(h => h.amount)).toEqual(['10', '15', '20', '25'])
+    expect(storedPlanKeys()).toEqual([])
     fireEvent.click(screen.getByRole('button', { name: '保守档' }))
     expect(screen.getByTestId('plan-holdings-undo').textContent).toContain('已套用保守档')
     expect(amounts().every(a => a.value === '')).toBe(true)
@@ -54,11 +54,11 @@ describe('再平衡检查器：撤销与输入校验（H2 / M9）', () => {
     fireEvent.click(screen.getByRole('button', { name: '撤销' }))
     expect(screen.queryByTestId('plan-holdings-undo')).toBeNull()
     expect(amounts().map(a => a.value)).toEqual(['10', '15', '20', '25'])
-    expect(storedHoldings().map(h => h.amount)).toEqual(['10', '15', '20', '25'])
     expect(targets()).toEqual([30, 15, 5, 50])
+    expect(storedPlanKeys()).toEqual([])
   })
 
-  it('删除行后可撤销，恢复该行与 localStorage', () => {
+  it('删除行后可撤销，恢复该行', () => {
     openAllocation()
     fillAmounts(['10', '15', '20', '25'])
     expect(names()).toHaveLength(4)
@@ -68,8 +68,14 @@ describe('再平衡检查器：撤销与输入校验（H2 / M9）', () => {
     expect(screen.getByTestId('plan-holdings-undo').textContent).toContain('已删除')
     fireEvent.click(screen.getByRole('button', { name: '撤销' }))
     expect(names()).toEqual(['A股宽基', '标普500', '红利低波', '中短债/纯债'])
-    expect(storedHoldings().map(h => h.name)).toEqual(['A股宽基', '标普500', '红利低波', '中短债/纯债'])
-    expect(storedHoldings().map(h => h.amount)).toEqual(['10', '15', '20', '25'])
+    expect(amounts().map(a => a.value)).toEqual(['10', '15', '20', '25'])
+  })
+
+  it('刷新后恢复作者示例：以前存在本机的旧记录不再读出来', () => {
+    localStorage.setItem('plan2026:holdings', JSON.stringify([{ id: 'x', name: '我的旧类别', role: '', target: '100', band: '25', amount: '9' }]))
+    openAllocation()
+    expect(names()).toEqual(['A股宽基', '标普500', '红利低波', '中短债/纯债'])
+    expect(localStorage.getItem('plan2026:holdings')).toContain('我的旧类别')
   })
 
   it('负数、字母金额不参与计算，并带 aria-invalid 与错误提示', () => {
@@ -196,7 +202,7 @@ describe('交易前检查单与冷静期', () => {
     expect(screen.getByText(/还剩 (47|48) 小时|还剩 1 天 2\d 小时|还剩 2 天/)).toBeTruthy()
   })
 
-  it('写下提前执行理由后留痕，状态变为「已提前执行」；记录刷新后仍在', () => {
+  it('写下提前执行理由后留痕，状态变为「已提前执行」；示例页刷新后清空', () => {
     openAllocation()
     register('英伟达')
     fireEvent.change(screen.getByLabelText('提前执行理由 英伟达'), { target: { value: '财报后大幅跳空' } })
@@ -204,8 +210,8 @@ describe('交易前检查单与冷静期', () => {
     cleanup()
     openAllocation()
     openSection('纪律与交易前检查')
-    expect(screen.getByText('英伟达')).toBeTruthy()
-    expect(screen.getByText('已提前执行（留痕）')).toBeTruthy()
+    expect(screen.queryByText('英伟达')).toBeNull()
+    expect(localStorage.getItem('plan2026:pretrade-log')).toBeNull()
   })
 
   it('空名称不登记，可删除记录', () => {
@@ -374,5 +380,46 @@ describe('选股流程页签', () => {
     render(<MemoryRouter initialEntries={['/?tab=screening']}><InvestmentPlan2026 /></MemoryRouter>)
     expect(await screen.findByText(/当前象限：增长回升 · 通胀回落（最友好）/)).toBeTruthy()
     expect(screen.getByText('周期定位：先看风向，再选类型')).toBeTruthy()
+  })
+})
+
+describe('作者示例页首提示与旧记录复制（6.4）', () => {
+  const renderPage = () => render(<MemoryRouter><InvestmentPlan2026 /></MemoryRouter>)
+
+  it('总是说明不保存，并指向「我的计划」', () => {
+    renderPage()
+    const note = screen.getByText(/作者示例，不保存/).closest('[role="note"]') as HTMLElement
+    expect(within(note).getByRole('link', { name: /我的计划/ }).getAttribute('href')).toBe('/invest/my-plan')
+    expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
+  })
+
+  it('只有旧页默认值时不提示复制', () => {
+    localStorage.setItem('plan2026:fund-total', JSON.stringify('100'))
+    localStorage.setItem('plan2026:pretrade-log', JSON.stringify([]))
+    renderPage()
+    expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
+  })
+
+  it('有本人记录时列出能带过去 / 带不过去的项，复制入口指向「我的计划」；隐藏后不再出现', () => {
+    localStorage.setItem('plan2026:fund-cap', JSON.stringify('8'))
+    localStorage.setItem('plan2026:pretrade-log', JSON.stringify([{ id: 't1', symbol: 'NVDA' }]))
+    renderPage()
+    const card = screen.getByRole('region', { name: /还有你以前在本页存下的记录/ })
+    expect(card.textContent).toContain('能带过去：单只上限')
+    expect(card.textContent).toContain('带不过去：交易前检查单与冷静期')
+    expect(within(card).getByRole('link', { name: '复制到我的计划' }).getAttribute('href')).toBe('/invest/my-plan?from=plan2026')
+    fireEvent.click(within(card).getByRole('button', { name: '不需要，隐藏' }))
+    expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
+    cleanup()
+    renderPage()
+    expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
+    expect(localStorage.getItem('plan2026:fund-cap')).toBe(JSON.stringify('8'))
+  })
+
+  it('已复制过（导入收据 legacyConsumed）不再提示', () => {
+    localStorage.setItem('plan2026:fund-cap', JSON.stringify('8'))
+    localStorage.setItem('businessweb:investment-plan:imports:v1', JSON.stringify({ schemaVersion: 1, legacyConsumed: true, startConsumed: false }))
+    renderPage()
+    expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
   })
 })

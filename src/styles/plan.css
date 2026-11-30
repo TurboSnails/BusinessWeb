@@ -605,3 +605,10 @@
 
 .plan-gates { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 .plan-table tr.is-current td { background: var(--system-blue-light); }
+
+/* 页首：作者示例不保存 + 旧记录复制提示（6.4） */
+.plan-example-banner { display: grid; gap: 10px; margin: 0 0 14px; }
+.plan-legacy-card p { margin: 4px 0; }
+.plan-legacy-card__title { margin: 0 0 4px; font-size: 0.95rem; font-weight: 650; }
+.plan-legacy-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.plan-legacy-card__actions .tool-btn { min-height: 40px; }

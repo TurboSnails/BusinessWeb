@@ -17,7 +17,7 @@ export function PlanSummaryCard({
     return (
       <Card as="section" className="ip-summary" label="我的计划">
         <h2 className="ip-h2">还没有本页计划</h2>
-        <p>去建立或导入本机记录。旧投资计划页是另一份独立记录。</p>
+        <p>去建立或导入本机记录。旧投资计划页现在是作者示例，不保存填写。</p>
         <p className="ip-actions">
           <Link className="tool-btn ip-btn" to="/invest/my-plan">去我的计划与持仓 →</Link>
         </p>
@@ -60,7 +60,7 @@ export function PlanSummaryCard({
       <p className="ip-muted">本卡不显示个人金额。去计划页核对规则与事项。</p>
       <p className="ip-actions ip-actions--gap">
         <Link className="tool-btn ip-btn" to="/invest/my-plan">去我的计划检查 →</Link>
-        <Link className="ip-inline" to="/investment-plan-2026">查看旧页独立记录</Link>
+        <Link className="ip-inline" to="/investment-plan-2026">看作者示例</Link>
       </p>
     </Card>
   )

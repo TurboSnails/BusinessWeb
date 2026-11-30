@@ -363,4 +363,31 @@ describe('MyPlan', () => {
     expect(screen.queryByRole('button', { name: '带入自测检查日' })).toBeNull()
     expect(JSON.parse(localStorage.getItem(PLAN_KEYS.document)!).review.id).toBe('keep-me')
   })
+
+  it('从旧投资计划页「复制到我的计划」：已有计划只填空项，旧键不动，提示已复制', async () => {
+    const user = userEvent.setup()
+    const doc = { ...createEmptyPlan('2026-11-14T12:00:00.000Z', 'plan-from-legacy'), wizard: { nextStep: 4 as const, completed: true, skippedSteps: [] } }
+    localStorage.setItem(PLAN_KEYS.document, JSON.stringify(doc))
+    localStorage.setItem(LEGACY_KEYS.cap, JSON.stringify('8'))
+    localStorage.setItem('plan2026:pretrade-log', JSON.stringify([{ id: 't1', symbol: 'NVDA' }]))
+    renderPage('/invest/my-plan?from=plan2026')
+    expect(await screen.findByRole('heading', { name: '复制旧投资计划页的记录' })).toBeTruthy()
+    expect(screen.getByText(/单只上限：8%/)).toBeTruthy()
+    expect(screen.getByText(/交易前检查单与冷静期/)).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: '复制到本页计划' }))
+    expect(screen.getByRole('alert').textContent).toContain('这是我在旧页填的记录')
+    await user.click(screen.getByLabelText(/这是我在旧页填的记录/))
+    await user.click(screen.getByRole('button', { name: '复制到本页计划' }))
+    await waitFor(() => expect(JSON.parse(localStorage.getItem(PLAN_KEYS.document)!).limits.singleStockCapBps).toBe(800))
+    expect(screen.getByText(/旧页原记录仍留在本机/).textContent).toContain('已复制：单只上限')
+    expect(localStorage.getItem(LEGACY_KEYS.cap)).toBe(JSON.stringify('8'))
+    expect(JSON.parse(localStorage.getItem(PLAN_KEYS.imports)!).legacyConsumed).toBe(true)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('从旧页入口进来但还没有计划：打开建计划预览', async () => {
+    localStorage.setItem(LEGACY_KEYS.cap, JSON.stringify('8'))
+    renderPage('/invest/my-plan?from=plan2026')
+    expect(await screen.findByRole('heading', { name: '预览本机已有记录' })).toBeTruthy()
+  })
 })
