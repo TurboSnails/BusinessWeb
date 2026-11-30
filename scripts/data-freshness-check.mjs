@@ -681,6 +681,11 @@ export function checkEnvelopes(root, now) {
     const meta = pickMeta(body)
     const problems = metaProblems(meta)
     if (problems.length) { out.push({ ...base, status: 'error', detail: `外壳字段不合规：${problems.join('；')}` }); continue }
+    if (meta.frequency === 'static') {
+      // 冻结研究快照：不再更新，不判过期，只核对外壳合规
+      out.push({ ...base, observed: meta.asOf, status: 'ok', detail: 'static（冻结快照，不判过期）' })
+      continue
+    }
     const unit = meta.calendar === 'days' ? 'days' : 'trading'
     const judged = judgeDate({ observed: meta.asOf, market: unit === 'trading' ? meta.calendar : 'cn', unit, max: meta.expectedLagDays, now })
     const partial = meta.status === 'partial'

@@ -672,6 +672,8 @@ test('envelope discovery: every enveloped file is judged by its own asOf / calen
     'public/data/bad-thing.json': { ...meta({ asOf: '2026/11/13' }), rows: [] },
     'public/data/sub/nested-thing.json': { ...meta({ asOf: '2026-11-13' }), rows: [] },
     'public/data/legacy-thing.json': { rows: [] },
+    // 冻结研究快照：不判过期
+    'public/data/frozen-thing.json': { ...meta({ asOf: '2026-10-13', frequency: 'static', calendar: 'days', expectedLagDays: 0 }), rows: [] },
     // 已登记外壳规则却写成旧格式（字符串原样落盘，绕过 fixture 的自动加外壳）
     'public/data/lynch.json': JSON.stringify({ 'us:AAA': { peAsOf: '2026-11-13' } }),
   }
@@ -685,6 +687,7 @@ test('envelope discovery: every enveloped file is judged by its own asOf / calen
     assert.equal(items['envelope.sub/nested-thing'].status, 'ok')
     assert.equal(items['envelope.lynch'].status, 'error')
     assert.equal(items['envelope.legacy-thing'], undefined)
+    assert.deepEqual([items['envelope.frozen-thing'].status, items['envelope.frozen-thing'].observed], ['ok', '2026-10-13'])
     assert.equal(items['envelope.coverage'].status, 'warn')
     assert.match(items['envelope.coverage'].detail, /legacy-thing\.json/)
   })

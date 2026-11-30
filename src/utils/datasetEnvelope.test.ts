@@ -65,11 +65,15 @@ describe('datasetFreshness', () => {
     expect(datasetFreshness(meta({ asOf: null }), now)).toMatchObject({ stale: true, detail: '文件没有写数据日期' })
     expect(datasetFreshness(meta({ asOf: '2026-12-20' }), now)).toMatchObject({ stale: true, lag: null })
   })
+  it('冻结研究快照（static）不算过期', () => {
+    expect(datasetFreshness({ ...meta({ asOf: '2026-10-13', calendar: 'days', expectedLagDays: 0 }), frequency: 'static' }, now)).toMatchObject({ stale: false, lag: null })
+  })
 })
 
 describe('public/data 已登记外壳的文件', () => {
   const dir = 'public/data'
-  const names = (readdirSync(dir) as string[]).filter(f => f.endsWith('.json') && specFor(f))
+  // 含子目录（company-valuations/、national-team/、各前推记录目录等）
+  const names = (readdirSync(dir, { recursive: true }) as string[]).map(f => f.replace(/\\/g, '/')).filter(f => f.endsWith('.json') && specFor(f)).sort()
   it('至少覆盖 3.2 列出的核心文件', () => {
     for (const f of ['cn.json', 'hk.json', 'us.json', 'adr.json', 'lynch.json', 'company-index.json', 'daily-analysis.json', 'daily-analysis-latest.json',
       'signal-ledger-2026.json', 'kpl-stock.json', 'kpl-stock-600.json', 'us-market-data.json']) expect(names).toContain(f)
