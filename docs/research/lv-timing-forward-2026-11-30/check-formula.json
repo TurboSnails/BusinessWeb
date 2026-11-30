@@ -1,0 +1,153 @@
+{
+  "study": "L-110",
+  "status": "pass",
+  "generatedAt": "2026-11-30T13:49:25.365Z",
+  "tolerance": 1e-9,
+  "inputs": {
+    "H00300": {
+      "file": "asset_H00300.json",
+      "sha256": "6f8a9715be9e4c204bd53c899b4fc7e196962c2f9fe371957ac2cea4a89f32a0"
+    },
+    "000300": {
+      "file": "asset_000300.json",
+      "sha256": "93417ac332af1672028d48f4d01eb45928b7771d5637a7b5fe9d3c4b7bdbcec2"
+    },
+    "L056": {
+      "file": "docs/research/etf-timing-confirm-2005-2026-11-28/inputs-clean.json",
+      "sha256": "353b80a5b6f2b8c0091608b89149b2abfa5a53a70eb94054a8ed06a8fbd34cb0"
+    },
+    "L018": {
+      "file": "docs/research/etf-volume-2026-11-25/inputs.json",
+      "sha256": "3f1836349d6a1566e58c85f9d5c987514db71c9ea2f83d7b909bbbf83294e8e5"
+    },
+    "EXTRA": {
+      "file": "docs/research/etf-timing-lowvol-2026-11-29/inputs-extra.json",
+      "sha256": "8d8b98b0ea89092ae82bcde88d8db2d2b0d785b0756b30af057c93afc841a4df"
+    },
+    "ERP": {
+      "file": "public/data/equity-bond-spread.json",
+      "sha256": "35ec620cdcef1cdeec2ff30aa77357cd1edcfbb4688977d7fc537886bad172bf"
+    },
+    "LV_FUSE_RESULTS": {
+      "file": "docs/research/dividend-spread-variants-2026-11-30/lv-fuse-results.json",
+      "sha256": "7773a875b974b5700e8d94ce307e09de6974f219a4cca18810205e3c880c8b8e"
+    },
+    "REF": {
+      "file": "ref.json",
+      "sha256": "a1ec7c50b3a9cba3741c803d74bacbc6253742e14d8b83973779c2bd0bda4318"
+    }
+  },
+  "calendar": {
+    "days": 5318,
+    "from": "2005-01-04",
+    "to": "2026-11-27",
+    "navFrom": "2008-01-02"
+  },
+  "shadowFullHistory": {
+    "T": 0,
+    "bull": 0,
+    "gold": 0,
+    "dead": 0,
+    "days": 5318,
+    "from": "2005-01-04",
+    "to": "2026-11-27",
+    "trades": 232
+  },
+  "shadowFixedReplay": {
+    "replayFrom": "2023-12-01",
+    "firstBar": "2023-12-04",
+    "agreeFrom": "2024-05-23",
+    "barsToAgree": 111,
+    "mismatchSince2025": 0,
+    "checkedDaysSince2025": 461,
+    "pendingAtEnd": {
+      "fixed": "buy",
+      "full": "buy"
+    },
+    "monthlyStarts": {
+      "count": 215,
+      "maxBars": 152,
+      "worst": {
+        "start": "2013-01-04",
+        "agreeFrom": "2013-08-23",
+        "bars": 152
+      },
+      "over480": 0,
+      "p95Bars": 139
+    }
+  },
+  "erp": {
+    "zMaxAbsDiff": 4.999574601538548e-9,
+    "zNote": "记录里的 z 保留 8 位小数，差异来自取整（≤ 5e-9）；lv_fuse.py 用 pandas rolling，这里逐窗口两遍求和",
+    "bF2Mismatch": 0,
+    "erpStaleRows": 0
+  },
+  "h20269": {
+    "ffilledDays": 0,
+    "ffilledDates": [],
+    "rawDatesNotInCalendar": [
+      "2008-12-31",
+      "2018-06-18"
+    ],
+    "note": "lv_fuse.py 把 H20269 按日历 ffill；前推脚本要求当天官网有 H20269 收盘，否则不写这一天（等下一次运行或记漏记）"
+  },
+  "nav": {
+    "LVF2": {
+      "days": 4593,
+      "maxAbsError": 0,
+      "maxRelError": 0,
+      "from2014": {
+        "annual": 0.09087513500585098,
+        "maxDrawdown": -0.20233407161836559,
+        "total": 2.0727932288323774,
+        "avgLv": 0.4989799171182694,
+        "avgHs": 0.14287535862288803
+      },
+      "published2014": {
+        "annual": 0.09087513500585143,
+        "mdd": -0.20233407161836514,
+        "total": 2.072793228832389,
+        "lvW": 0.49897991711826584,
+        "hsW": 0.14287535862288814
+      },
+      "diff2014": {
+        "annual": 4.440892098500626e-16,
+        "maxDrawdown": 4.440892098500626e-16,
+        "total": 1.1546319456101628e-14,
+        "avgLv": 3.552713678800501e-15,
+        "avgHs": 1.1102230246251565e-16
+      }
+    },
+    "LVMIX50": {
+      "days": 4593,
+      "maxAbsError": 0,
+      "maxRelError": 0,
+      "from2014": {
+        "annual": 0.08695382931366447,
+        "maxDrawdown": -0.2598414484220609,
+        "total": 1.9332474022768587,
+        "avgLv": 0.5,
+        "avgHs": 0.13675486133248327
+      },
+      "published2014": {
+        "annual": 0.08695382931366424,
+        "mdd": -0.2598414484220608,
+        "total": 1.9332474022768547,
+        "lvW": 0.5,
+        "hsW": 0.13675486133248327
+      },
+      "diff2014": {
+        "annual": 2.220446049250313e-16,
+        "maxDrawdown": 1.1102230246251565e-16,
+        "total": 3.9968028886505635e-15,
+        "avgLv": 0,
+        "avgHs": 0
+      }
+    }
+  },
+  "basePoint": "2026-11-30",
+  "notes": [
+    "净值基点口径：前推记录基点（2026-11-30）净值记 1，建仓成本记入第一个收益日；lv_fuse.py 的起点净值已扣建仓成本。核对时把前推净值乘以（1 − 建仓成本）后与 lv_fuse.py 逐日比较，即同一条曲线。",
+    "2014 起指标：曲线以 2013-12-31 收盘为 1，年化按日历日 / 365.25，与 _base.metric_values 相同。"
+  ]
+}
