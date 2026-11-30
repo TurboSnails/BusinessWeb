@@ -342,7 +342,7 @@ describe('投资计划 · 产业趋势', () => {
 
 describe('风险仪表盘：全自动读数与解读', () => {
   const series = (value: number, date = '2026-10-08') => ({ unit: '', latest: { date, value }, history: [] })
-  const snap = { generatedAt: '2026-10-13', source: 't', series: { sahm: series(0), claims: series(19.8), hy: series(315), vix: series(14.84), dd: series(0.15), kre: series(5) } }
+  const snap = { generatedAt: '2026-10-13', sourceNote: 't', series: { sahm: series(0), claims: series(19.8), hy: series(315), vix: series(14.84), dd: series(0.15), kre: series(5) } }
   const live = { ...snap, generatedAt: '2026-10-14', series: { ...snap.series, vix: series(32, '2026-10-14') } }
 
   it('没有输入框；先显示快照，再被实时数据覆盖，并给出自动解读', async () => {
@@ -375,7 +375,7 @@ describe('选股流程页签', () => {
 
   it('周期定位读取宏观快照，自动给出象限并高亮当前行', async () => {
     const ser = (h: number[]) => ({ unit: '', latest: { date: '2026-10-01', value: h[h.length - 1] }, history: h.map((v, i) => [`2026-${String(i + 1).padStart(2, '0')}-01`, v]) })
-    const snap = { generatedAt: '2026-10-13', source: 't', series: { gdp: ser([1.5, 2.5]), unrate: ser([4.5, 4.4, 4.3, 4.2]), corePce: ser([3.2, 3.1, 3.0, 2.8]), ccDelinq: ser([2, 2, 2, 2, 2.5]) } }
+    const snap = { generatedAt: '2026-10-13', sourceNote: 't', series: { gdp: ser([1.5, 2.5]), unrate: ser([4.5, 4.4, 4.3, 4.2]), corePce: ser([3.2, 3.1, 3.0, 2.8]), ccDelinq: ser([2, 2, 2, 2, 2.5]) } }
     vi.stubGlobal('fetch', vi.fn(async (u: string) => (String(u).includes('macro-us.json') ? new Response(JSON.stringify(snap)) : new Response('{}', { status: 500 }))))
     render(<MemoryRouter initialEntries={['/?tab=screening']}><InvestmentPlan2026 /></MemoryRouter>)
     expect(await screen.findByText(/当前象限：增长回升 · 通胀回落（最友好）/)).toBeTruthy()

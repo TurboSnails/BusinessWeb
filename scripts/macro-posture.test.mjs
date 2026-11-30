@@ -1329,7 +1329,15 @@ test('refresh writes the daily file with the current reading last, and a daily f
     const options = { directory, now: new Date('1975-01-16T12:00:00Z'), fetcher: fixtureFetcher(), warn: message => warnings.push(message) }
     const file = await refresh(options)
     const daily = JSON.parse(await readFile(join(directory, 'macro-posture-daily.json'), 'utf8'))
-    assert.deepEqual(Object.keys(daily), ['generatedAt', 'ruleVersion', 'start', 'end', 'rows', 'changes', 'disclosures'])
+    // 统一外壳（inline）：外壳字段在前，原字段顺序不变；数据日取 end
+    assert.deepEqual(Object.keys(daily), [
+      'schemaVersion', 'source', 'asOf', 'generatedAt', 'frequency', 'expectedLagDays', 'calendar', 'units', 'currency', 'status',
+      'ruleVersion', 'start', 'end', 'rows', 'changes', 'disclosures',
+    ])
+    assert.equal(daily.asOf, daily.end)
+    const main = JSON.parse(await readFile(join(directory, 'macro-posture.json'), 'utf8'))
+    assert.equal(main.asOf, file.current.asOf)
+    assert.equal(main.status, file.failedSources.length ? 'partial' : 'complete')
     assert.equal(daily.ruleVersion, file.ruleVersion)
     assert.equal(daily.generatedAt, file.generatedAt)
     const last = daily.rows.at(-1)

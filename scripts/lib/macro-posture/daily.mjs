@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { statSync } from 'node:fs'
 import { mkdir, readFile, rename, unlink, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -7,6 +8,7 @@ import { monthEnd, panelAt, valueAt } from './panel.mjs'
 import { remainingSessions } from './calendar.mjs'
 import { formatDate, formatReading } from './format.mjs'
 import { panelAtVintage, vintageKey } from './vintages.mjs'
+import { writeDatasetFile } from '../dataset-specs.mjs'
 
 // 设计第 14 节：每个交易日按当日已可得数据定档，月末最后一个交易日为正式定档。
 export const DAILY_START = '1973-01-02'
@@ -279,13 +281,8 @@ export function buildDaily({
   }
 }
 
-export function serializeDaily(file) {
-  const head = JSON.stringify({ generatedAt: file.generatedAt, ruleVersion: file.ruleVersion, start: file.start, end: file.end }).slice(0, -1)
-  return `${head},"rows":${JSON.stringify(file.rows)},"changes":${JSON.stringify(file.changes)},"disclosures":${JSON.stringify(file.disclosures)}}\n`
-}
-
+/** 写每日档位文件（统一外壳 inline：数据日取 end；除生成时间外内容没变就不动文件）。返回文件字节数。 */
 export async function writeDaily(path, file) {
-  const body = serializeDaily(file)
-  await atomicWrite(path, body)
-  return Buffer.byteLength(body)
+  writeDatasetFile(path, file)
+  return statSync(path).size
 }

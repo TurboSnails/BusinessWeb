@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { META_KEYS } from './lib/dataset-envelope.mjs'
 import { buildRadarSummary, SUMMARY_INDICATOR_FIELDS } from './market-radar.mjs'
 
 const file = {
@@ -27,7 +28,10 @@ test('buildRadarSummary：只留当前读数与每项指标的分数，去掉历
 
 test('仓库里的 market-radar-summary.json 与 market-radar.json 同步（除生成时间）', () => {
   const read = name => JSON.parse(readFileSync(new URL(`../public/data/${name}`, import.meta.url), 'utf8'))
-  const { generatedAt: _a, ...expected } = buildRadarSummary(read('market-radar.json'))
-  const { generatedAt: _b, ...actual } = read('market-radar-summary.json')
-  assert.deepEqual(actual, expected)
+  // 两份都带统一外壳（inline）：比较外壳以外的字段，数据日应一致
+  const strip = body => Object.fromEntries(Object.entries(body).filter(([key]) => !META_KEYS.includes(key)))
+  const full = read('market-radar.json')
+  const summary = read('market-radar-summary.json')
+  assert.deepEqual(strip(summary), strip(buildRadarSummary(full)))
+  assert.equal(summary.asOf, full.asOf)
 })

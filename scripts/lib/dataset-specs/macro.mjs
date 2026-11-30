@@ -1,3 +1,215 @@
-// 外壳规则（见 index.mjs）。
-export const exact = {}
+// 外壳规则（见 index.mjs）：宏观与指数家族。
+// macro-{us,cn,hk}、大师 FRED 序列、指数历史、两份股债利差、宏观攻守（含每日档位与两份研究输出）、市场雷达。
+//
+// 载荷原有的字符串 source（来源说明）统一改名 sourceNote；原来只写日期的 generatedAt 改由生产脚本写带时区的 ISO 时间
+// （一次性迁移时取原日期的 UTC 零点，页面显示的日期不变）。
+// 数据日 asOf 一律取载荷里的真实观测日期；宏观快照混合日、周、月、季频序列，取所有序列里最新的观测日，
+// 允许滞后与 src/features/macro/quality.ts 里日频序列的新鲜度上限一致（美国 7 天，中国、港股 10 天）。
+import { isoDay, lastDate, maxIsoDate, src } from './common.mjs'
+
+const FRED = src('fred', 'https://fred.stlouisfed.org')
+const YAHOO = src('yahoo-finance', 'https://finance.yahoo.com')
+const EASTMONEY = src('eastmoney-datacenter', 'https://datacenter-web.eastmoney.com')
+const RENAME_SOURCE = { source: 'sourceNote' }
+const isRecord = v => typeof v === 'object' && v !== null && !Array.isArray(v)
+const seriesOf = body => Object.entries(isRecord(body?.series) ? body.series : {}).filter(([, s]) => isRecord(s))
+
+/** 每个序列的单位（空单位不写） */
+const seriesUnits = (body, fields) => Object.fromEntries(seriesOf(body).flatMap(([key, s]) =>
+  typeof s.unit === 'string' && s.unit ? fields.map(f => [`series.${key}.${f}`, s.unit]) : []))
+
+// ---------------------------------------------------------------- 宏观快照 macro-{us,cn,hk}
+
+const MACRO_SOURCES = {
+  us: [
+    FRED, YAHOO,
+    src('cboe-put-call', 'https://www.cboe.com/us/options/market_statistics/'),
+    src('ofr-hedge-fund-monitor', 'https://www.financialresearch.gov/hedge-fund-monitor/'),
+    src('finra-margin', 'https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics'),
+  ],
+  cn: [EASTMONEY],
+  hk: [YAHOO, FRED, EASTMONEY],
+}
+const MACRO_LAG = { us: 7, cn: 10, hk: 10 }
+
+function macroSpec(market) {
+  return {
+    shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'days', expectedLagDays: MACRO_LAG[market],
+    currency: null, indent: 0, rename: RENAME_SOURCE,
+    derive(body) {
+      const series = seriesOf(body)
+      return {
+        asOf: maxIsoDate(series.map(([, s]) => s.latest?.date)),
+        source: MACRO_SOURCES[market],
+        units: seriesUnits(body, ['latest.value', 'history[][1]', 'long[][1]']),
+        // 本次读数没拉到、沿用旧值（macro-snapshot.mjs 按 live=false 传入；normalize-market-refresh.py 写 refreshStatus）
+        status: series.some(([, s]) => s.refreshStatus === 'fetch-failed-preserved' || s.refreshError) ? 'partial' : 'complete',
+      }
+    },
+  }
+}
+
+// ---------------------------------------------------------------- 大师 FRED 序列
+
+/** 与 scripts/macro-masters-fred.mjs 原有排版一致：每个观测点一行 */
+const fredSerialize = env => `${JSON.stringify(env, null, 2).replace(/\[\n {10}("\d{4}-\d{2}-\d{2}"),\n {10}([^\n]+)\n {8}\]/g, '[$1, $2]')}\n`
+
+const mastersFredSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'days', expectedLagDays: 7, currency: null,
+  rename: RENAME_SOURCE, serialize: fredSerialize,
+  derive(body) {
+    const series = seriesOf(body)
+    return {
+      // SEP 点阵图（dotMedian）history 的日期是预测目标年份，数据日取它的发布日 updated
+      asOf: maxIsoDate(series.map(([key, s]) => (key === 'dotMedian' ? isoDay(s.updated) : lastDate(s.history)))),
+      source: [FRED],
+      units: seriesUnits(body, ['history[][1]']),
+      status: series.some(([, s]) => s.refreshError) ? 'partial' : 'complete',
+    }
+  },
+}
+
+// ---------------------------------------------------------------- 指数历史
+
+const indexHistorySpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'days', expectedLagDays: 5, currency: null, indent: 0,
+  rename: RENAME_SOURCE,
+  units: {
+    'indexes.*.latest.value': '点', 'indexes.*.monthly[][1]': '点（月收盘，不含分红）',
+    'indexes.*.fpe[][1]': '倍（Forward PE，来源见 fpeSource）', 'indexes.*.ref.points[][1]': '倍（PE，口径见 ref.kind / ref.source）',
+    'indexes.*.members[].mcap': '十亿（上市地币种）', 'indexes.*.members[].fwd': '倍', 'indexes.*.members[].ttm': '倍',
+    'indexes.*.agg.fwdCovered': 'ratio', 'maps.*.members[].mcap': '十亿（见 maps.*.currency）',
+  },
+  derive(body) {
+    const indexes = Object.values(isRecord(body?.indexes) ? body.indexes : {})
+    return {
+      // 各指数最新价的观测日（成分股 PE 汇总日 agg.date 是抓取日，不算）
+      asOf: maxIsoDate(indexes.map(ix => ix?.latest?.date)),
+      source: [
+        YAHOO, src('tencent-index-monthly', 'https://web.ifzq.gtimg.cn'),
+        src('history-of-market', 'https://historyofmarket.com'), src('csindex', 'https://www.csindex.com.cn'),
+        src('siblis-research', 'https://siblisresearch.com'),
+      ],
+      // warnings 由 normalize-market-refresh.py 写入；index-snapshot.mjs 按本次取数警告传入
+      status: Array.isArray(body?.warnings) && body.warnings.length ? 'partial' : 'complete',
+    }
+  },
+}
+
+// ---------------------------------------------------------------- 股债利差
+
+const cnSpreadSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 3, currency: null, indent: 0,
+  rename: RENAME_SOURCE,
+  units: {
+    'rows[][1]': '百分点（沪深300 盈利收益率减 10 年期国债收益率）', 'rows[][2]': '点（沪深300 收盘）',
+    'extra[].rows[][1]': '百分点', 'extra[].rows[][2]': '点（指数收盘）', window: '交易日', k: '倍标准差',
+  },
+  derive: body => ({
+    asOf: lastDate(body?.rows),
+    source: [src('legulegu-akshare', 'https://legulegu.com/stockdata/equity-bond-spread')],
+    status: 'complete',
+  }),
+}
+
+const usSpreadSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: null, indent: 0,
+  rename: RENAME_SOURCE,
+  units: {
+    'rows[][1]': '百分点（100 / Forward PE − 10 年期美债收益率）', 'rows[][2]': '点（标普 500 周收盘，不含分红）',
+    'rows[][3]': '倍（Forward PE）', 'rows[][4]': '%（10 年期美债收益率）', 'real[][1]': '%（10 年期 TIPS 实际利率）',
+    'latestYield.value': '%', 'latestReal.value': '%', window: '周', k: '倍标准差',
+  },
+  // Forward PE 周度行自 2026-08-05 起源头停更（巡检 spread.us.forwardPe 已登记为已知停更），
+  // 数据日取文件里最新的真实观测（FRED 收益率），不让停更的 PE 拖住整份文件
+  derive: body => ({
+    asOf: maxIsoDate([lastDate(body?.rows), lastDate(body?.real), body?.latestYield?.date, body?.latestReal?.date]),
+    source: [src('history-of-market', 'https://historyofmarket.com'), FRED, YAHOO],
+    status: 'complete',
+  }),
+}
+
+// ---------------------------------------------------------------- 宏观攻守
+
+const POSTURE_SOURCE = [FRED, src('alfred', 'https://alfred.stlouisfed.org'), YAHOO, src('local-data', 'data/us-market-data.json', null)]
+
+const postureSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 5, currency: null, indent: 0,
+  units: {
+    'tiers[].equityShare': 'ratio（自设股票上限的比例）', 'current.final.equityShare': 'ratio（自设股票上限的比例）',
+    'backtest.variants[].cagr': 'ratio', 'backtest.variants[].vol': 'ratio', 'backtest.variants[].maxDd': 'ratio',
+    'backtest.live.rows[].spxReturn': 'ratio', 'backtest.live.rows[].portfolioReturn': 'ratio',
+  },
+  derive: body => ({
+    asOf: isoDay(body?.current?.asOf),
+    source: POSTURE_SOURCE,
+    status: Array.isArray(body?.failedSources) && body.failedSources.length ? 'partial' : 'complete',
+  }),
+}
+
+const postureDailySpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 5, currency: null, indent: 0,
+  units: { 'rows[][1]': '点（标普 500 日收盘）', 'rows[][2..5]': '档位编码与标记（见 src/features/macro-posture/composite/types.ts）' },
+  derive: body => ({
+    asOf: maxIsoDate([isoDay(body?.end), lastDate(body?.rows)]),
+    source: POSTURE_SOURCE,
+    status: 'complete',
+  }),
+}
+
+// 两份研究输出（候选指标检验、市场综合）：随宏观任务重算，但内容只在数据或规则变化时才变，按不定期处理
+const postureCandidatesSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'irregular', calendar: 'days', expectedLagDays: 45, currency: null, indent: 0,
+  units: { 'candidates[].baseline.*.cagr': 'ratio', 'candidates[].baseline.*.maxDd': 'ratio', 'candidates[].historyYears': '年' },
+  derive: body => ({
+    asOf: maxIsoDate((Array.isArray(body?.candidates) ? body.candidates : []).map(c => c?.current?.observedOn)),
+    source: POSTURE_SOURCE,
+    status: 'complete',
+  }),
+}
+
+const postureMarketSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'irregular', calendar: 'days', expectedLagDays: 45, currency: null, indent: 0,
+  units: { 'stage1.configs[].train.cagr': 'ratio', 'stage2.weights[].w': 'ratio（第五支柱权重）' },
+  derive: body => ({
+    asOf: maxIsoDate((Array.isArray(body?.stage1?.current?.components) ? body.stage1.current.components : []).map(c => c?.observedOn)),
+    source: [...POSTURE_SOURCE, src('ken-french-data-library', 'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html'), src('factset-earnings-insight', 'https://insight.factset.com')],
+    status: 'complete',
+  }),
+}
+
+// ---------------------------------------------------------------- 市场雷达
+
+const RADAR_SOURCE = [FRED, YAHOO, src('cboe', 'https://www.cboe.com'), src('ken-french-data-library', 'https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html'), src('local-data', 'data/us-market-data.json')]
+
+/** 雷达读数的数据日：各指标里最新的观测日（计分项里最旧的数据日见 TODO 5.6，这里不改） */
+export const radarAsOf = body => maxIsoDate((Array.isArray(body?.indicators) ? body.indicators : []).map(i => i?.observedOn))
+
+const radarSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 5, currency: null, indent: 0,
+  units: { 'indicators[].history[][1]': '见 indicators[].unit', 'backtest.rows[].*.cagr': 'ratio', 'backtest.rows[].*.maxDd': 'ratio' },
+  derive: body => ({ asOf: radarAsOf(body), source: RADAR_SOURCE, status: 'complete' }),
+}
+
+// 摘要不带各指标观测日，数据日由 market-radar.mjs 按完整文件传入（重包已迁移文件时沿用上一版外壳的 asOf）
+const radarSummarySpec = {
+  ...radarSpec, units: {},
+  derive: body => ({ asOf: isoDay(body?.asOf), source: [src('market-radar', 'data/market-radar.json')], status: 'complete' }),
+}
+
+export const exact = {
+  'macro-us.json': macroSpec('us'),
+  'macro-cn.json': macroSpec('cn'),
+  'macro-hk.json': macroSpec('hk'),
+  'macro-masters-fred.json': mastersFredSpec,
+  'index-history.json': indexHistorySpec,
+  'equity-bond-spread.json': cnSpreadSpec,
+  'us-equity-bond-spread.json': usSpreadSpec,
+  'macro-posture.json': postureSpec,
+  'macro-posture-daily.json': postureDailySpec,
+  'macro-posture-candidates.json': postureCandidatesSpec,
+  'macro-posture-market.json': postureMarketSpec,
+  'market-radar.json': radarSpec,
+  'market-radar-summary.json': radarSummarySpec,
+}
 export const patterns = []

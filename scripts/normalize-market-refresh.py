@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dataset_envelope import max_date as dataset_max_date, payload as dataset_payload, rewrap as dataset_rewrap  # noqa: E402
+from dataset_envelope import write_enveloped  # noqa: E402
 
 def merge_macro_series_entry(before, incoming, completed_at, *, market, key):
     """Merge one collected series onto the published series.
@@ -112,6 +113,14 @@ def save(path, value):
     compact = path.parent == ROOT / 'public/data' and path.name in ['us.json', 'cn.json', 'lynch.json', 'macro-us.json', 'macro-cn.json', 'macro-hk.json', 'index-history.json']
     temporary.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=None if compact else 2, separators=(',', ':') if compact else None) + '\n')
     temporary.replace(path)
+
+def save_enveloped(path, value):
+    """macro-*.json、index-history.json 已接入统一外壳：按 dataset-specs 登记规则补外壳（紧凑格式）。
+    采集结果自带的 generatedAt 是抓取时间（旧采集只写日期），交给外壳按写入时间重填；字符串 source 由规则改名 sourceNote。"""
+    if args.dry_run:
+        return
+    value = {k: v for k, v in value.items() if k != 'generatedAt'}
+    write_enveloped(path, value, compact=True)
 
 def number(x):
     return x if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) else None
@@ -323,7 +332,7 @@ def main(argv=None):
         old = read(baseline) if baseline.exists() else read(path)
         new, changed = merge_macro_market(old, macro[market], macro['completedAt'], market, macro['warnings'])
         macro_changes[market] = changed
-        save(path, new)
+        save_enveloped(path, new)
 
     path = ROOT / 'public/data/index-history.json'
     old = read(path)
@@ -339,7 +348,7 @@ def main(argv=None):
             index['ref']['checkedAt'] = collected['completedAt']
             index['ref']['latestObservationDate'] = index['ref']['points'][-1][0]
             index['ref']['refreshStatus'] = 'checked-no-new-observation' if before and before.get('ref', {}).get('points') == index['ref']['points'] else 'updated'
-    save(path, new)
+    save_enveloped(path, new)
 
     # Keep the original research date; update only quotes and arithmetic based on explicitly old scenarios.
     future_path = ROOT / 'src/data/futureTrendsResearch.index.json'

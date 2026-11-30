@@ -3,7 +3,8 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { collectCore } from './macro-posture.mjs'
-import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { readJson } from './lib/json-io.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { EXECUTION_LAG, monthlyReturns } from './lib/macro-posture/backtest.mjs'
 import { baseTier } from './lib/macro-posture/model.mjs'
 import { makePanel, monthEnd, valueAt } from './lib/macro-posture/panel.mjs'
@@ -79,7 +80,8 @@ export async function runMarket({
     stage2: { trainRange: MACRO_START + ' 至 ' + TRAIN_END, testRange, ...stage2 },
     disclosures: DISCLOSURES,
   }
-  writeJsonIfChanged(output, file)
+  // 统一外壳（inline）：数据日取当前读数各组件最新观测日；除生成时间外内容没变就不动文件
+  writeDatasetFile(output, file)
   if (writeDocs) {
     const text = await readFile(DOC, 'utf8')
     const marker = '<!-- /preregistration -->'

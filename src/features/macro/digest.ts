@@ -30,7 +30,7 @@ function rows<K extends string>(snap: MacroSnapshot<K>, indicators: Indicator<K>
 export function buildDigest(us: MacroSnapshot, cn: MacroSnapshot<CnKey> | null, quality: QualityReport = checkQuality(us, cn)) {
   const { stage, score, entered, values } = stageFromSnapshot(us)
   return {
-    asOf: us.fetchedAt?.slice(0, 10) ?? us.generatedAt,
+    asOf: (us.fetchedAt ?? us.generatedAt).slice(0, 10),
     stage: {
       name: stage?.name ?? '信号待补全',
       score: stage ? score : null,
