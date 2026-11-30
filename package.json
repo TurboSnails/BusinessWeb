@@ -62,7 +62,8 @@
     "index-panorama:restore": "node scripts/index-panorama-sync.mjs restore",
     "index-panorama:publish": "node scripts/index-panorama-sync.mjs publish",
     "index-panorama:check": "node scripts/index-panorama-sync.mjs check",
-    "index-panorama:refresh": "node scripts/index-panorama-sync.mjs restore && python3 tools/index-panorama/refresh_runner.py --mode online"
+    "index-panorama:refresh": "node scripts/index-panorama-sync.mjs restore && python3 tools/index-panorama/refresh_runner.py --mode online",
+    "test:train-worker": "cd train && vitest run --config notes-site/workers/grid-trading-sync/vitest.config.mjs"
   },
   "dependencies": {
     "@fontsource/noto-serif-sc": "^5.3.0",

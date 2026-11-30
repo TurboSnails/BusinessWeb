@@ -52,6 +52,7 @@ jobs:
       - run: npm run test:scripts
       - run: npm run test:valuation-server
       - run: npm run test:knowledge
+      - run: npm run test:train-worker
       - run: npm ci --prefix obsidian-plugin
       - run: npm test -- --run --config vitest.sync.config.ts
       - run: npm run typecheck --prefix obsidian-plugin
