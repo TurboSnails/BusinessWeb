@@ -224,17 +224,3 @@
 .investment-plan .ip-table .is-up { color: var(--up-ink); }
 .investment-plan .ip-table .is-down { color: var(--down-ink); }
 .investment-plan .ip-table tr.is-unknown th { font-weight: 400; }
-.investment-plan .ip-bar {
-  display: inline-block;
-  width: 4em;
-  height: 0.5em;
-  margin-right: 6px;
-  vertical-align: middle;
-  border-radius: 2px;
-  background: var(--border-subtle);
-  overflow: hidden;
-}
-.investment-plan .ip-bar > span { display: block; height: 100%; background: var(--accent); }
-@media (max-width: 390px) {
-  .investment-plan .ip-bar { display: none; }
-}

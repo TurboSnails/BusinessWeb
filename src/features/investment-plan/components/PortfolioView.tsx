@@ -38,12 +38,7 @@ function BucketTable<K extends string>({
               {b.key === 'unknown' && <span className="ip-muted">（{b.labels.join('、')}）</span>}
             </th>
             <td className="ip-num">{yuanText(b.fen)}</td>
-            <td className="ip-num">
-              <span className="ip-bar" aria-hidden="true">
-                <span style={{ width: `${Math.min(100, b.bps / 100)}%` }} />
-              </span>
-              {pctText(b.bps)}
-            </td>
+            <td className="ip-num">{pctText(b.bps)}</td>
           </tr>
         ))}
       </tbody>
