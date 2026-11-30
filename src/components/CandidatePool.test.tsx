@@ -176,6 +176,23 @@ describe('本机保存失败', () => {
   })
 })
 
+describe('CandidatePool：工具入口', () => {
+  it('卡片提供估值 / DCF / 综合估值链接；A 股另有网格', () => {
+    const items = [
+      { market: 'us' as const, code: 'AAPL', addedAt: '2026-10-01T00:00:00Z' },
+      { market: 'cn' as const, code: '600519', addedAt: '2026-10-01T00:00:00Z' },
+    ]
+    const list = [company('AAPL', 'us'), company('600519', 'cn')]
+    render(<MemoryRouter><CandidatePool items={items} companies={list} state="no-token" message="" onMove={() => {}} onDecision={() => {}} onRemove={() => {}} onNote={() => {}} onClear={() => {}} onConnect={() => true} onRetry={() => {}} /></MemoryRouter>)
+    expect(screen.getByRole('link', { name: '综合估值 AAPL' }).getAttribute('href')).toBe('/invest/comprehensive-valuation?market=us&code=AAPL')
+    expect(screen.getByRole('link', { name: '估值工作台 AAPL' }).getAttribute('href')).toBe('/valuation?market=us&code=AAPL')
+    expect(screen.getByRole('link', { name: 'DCF AAPL' }).getAttribute('href')).toContain('/dcf?')
+    expect(screen.queryByRole('link', { name: '网格 AAPL' })).toBeNull()
+    expect(screen.getByRole('link', { name: '综合估值 600519' }).getAttribute('href')).toBe('/invest/comprehensive-valuation?market=cn&code=600519')
+    expect(screen.getByRole('link', { name: '网格 600519' }).getAttribute('href')).toContain('/grid-trading?')
+  })
+})
+
 describe('CandidatePool：按 DCF 筛选', () => {
   it('只显示安全边际达标的公司，筛选时不能调整顺序', () => {
     const mk = (code: string, mos: number | null) => ({ price: 10, mos, currency: 'USD', savedAt: '2026-10-13T00:00:00Z', code })

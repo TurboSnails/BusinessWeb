@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, Download, RotateCcw } from 'lucide-react'
 import { Page } from '../components/ui'
 import { calculateScenarios, exampleInputs, SCENARIO_NAMES, type ValuationInputs } from '../features/comprehensive-valuation/model'
 import MultiplesAnalysis from '../features/comprehensive-valuation/MultiplesAnalysis'
 import { exportMultiples } from '../features/comprehensive-valuation/multiples'
 import { emptyDraft, loadDraft, saveDraft } from '../features/comprehensive-valuation/draft'
+import { parseCompanyPrefill } from '../features/comprehensive-valuation/prefill'
 import '../styles/comprehensive-valuation.css'
 
 const percent = (value: number) => `${value >= 0 ? '+' : ''}${(value * 100).toFixed(2)}%`
@@ -89,7 +90,15 @@ function ScenarioCalculator({ inputs, setInputs, currency, setCurrency }: {
 }
 
 export default function ComprehensiveValuation(): JSX.Element {
+  const [params] = useSearchParams()
+  const prefill = useMemo(() => parseCompanyPrefill(params.get('market'), params.get('code')), [params])
   const [draft, setDraft] = useState(loadDraft)
+  const appliedPrefill = useRef(false)
+  useEffect(() => {
+    if (appliedPrefill.current || !prefill?.ok) return
+    appliedPrefill.current = true
+    setDraft(d => ({ ...d, company: prefill.company, currency: prefill.currency, multiples: { ...d.multiples, adopted: null } }))
+  }, [prefill])
   const { inputs, currency, company, notes, checked, multiples } = draft
   const setInputs = (value: ValuationInputs) => setDraft(d => ({ ...d, inputs: value, multiples: { ...d.multiples, adopted: null } }))
   const setCurrency = (value: string) => setDraft(d => ({ ...d, currency: value, multiples: { ...d.multiples, adopted: null } }))
@@ -134,6 +143,8 @@ export default function ComprehensiveValuation(): JSX.Element {
         <p className="cv-lead">先看生意，再看价格。把预期差和能承受的损失，一起放进决策。</p>
         <p>四个问题，贯穿一次公司研究。用多种适用方法约束判断，再用情景测算核对赔率。</p>
         <div className="cv-links"><a href="#multiples">PE / PEG / PB 分析 ↓</a><a href="#scenario">情景收益测算 ↓</a><Link to="/valuation">估值工作台 <ArrowUpRight size={15} aria-hidden="true" /></Link><Link to="/dcf">DCF 计算器 <ArrowUpRight size={15} aria-hidden="true" /></Link></div>
+        {prefill && !prefill.ok && <p role="status" className="cv-error">{prefill.notice}</p>}
+        {prefill?.ok && <p role="status" className="cv-note">已按链接预填 {prefill.company}（币种 {prefill.currency}）；下方假设仍是示例，请按该公司核实后改。</p>}
         <p className={saved ? 'cv-note' : 'cv-error'} role="status">{saved ? '研究草稿自动保存在当前浏览器，可离开页面后继续；导出可另存一份。' : '浏览器存储不可用，草稿未能自动保存；离开前请下载研究卡。'}</p>
         <button type="button" className="cv-button" onClick={() => setDraft(emptyDraft())}>新建研究（清空本页草稿）</button>
       </header>
