@@ -272,6 +272,24 @@ const qdiiFundsSpec = {
   }),
 }
 
+// ---------------------------------------------------------------- 分红与拆股
+
+// 每天轮换刷新一部分：asOf 取最旧的核对日（生产脚本 scripts/corporate-actions.mjs 传入），超过 10 天说明轮换停了
+const corporateActionsSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'days', expectedLagDays: 10, currency: null, indent: 0,
+  units: {
+    'securities.*.s[]': '[YYYY-MM-DD 除权日, 分子, 分母]（1 股变 分子/分母 股）',
+    'securities.*.d[]': '[YYYY-MM-DD 除息日, 每股金额（ccy 币种，已按之后拆股调整）]',
+    'securities.*.ttm': '每股金额（ccy 币种，近 365 天合计）',
+    'securities.*.checkedAt': 'YYYY-MM-DD（最近一次向来源核对的日期）',
+  },
+  derive: body => ({
+    asOf: body?.coverage?.oldestCheck ?? null,
+    source: [{ id: 'yahoo-chart-events', url: 'https://query1.finance.yahoo.com/v8/finance/chart/', fetchedAt: null }],
+    status: 'complete',
+  }),
+}
+
 // ---------------------------------------------------------------- 注册表
 
 const EXACT = {
@@ -290,6 +308,7 @@ const EXACT = {
   'combined-strategy.json': combinedStrategySpec,
   'fx.json': fxSpec,
   'qdii-funds.json': qdiiFundsSpec,
+  'corporate-actions.json': corporateActionsSpec,
 }
 const PATTERNS = [
   [/^kpl-stock-\d{3}\.json$/, kplStockShardSpec],
