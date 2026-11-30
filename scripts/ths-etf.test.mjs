@@ -5,7 +5,7 @@ import {
   BROAD_ETFS, buildBroad, buildMarket, buildRebalance, classify, makeFlow, parseAdjustText, parseAnnouncementContent, parseKline,
   exchangeCount, keepArchive, notListed, parseSse, parseSzseRows, parseTencent, readXlsxRows, shouldReplace, targetDate, tradingDaysBack, universeOk,
   checkLaggedShares, isExchangeSzse, parseTencentShares, pickTencentShares, sseOnlyTotal, tencentSharesDate,
-  detectSplit, etfStats, listSplits, nextTradingDay, summarize,
+  detectSplit, etfStats, listSplits, nextTradingDay, summarize, marketOf, klineUrl, tencentUrl,
 } from './ths-etf-lib.mjs'
 
 test('分类：东财分组优先，其余按名称', () => {
@@ -361,4 +361,11 @@ test('腾讯份额交叉校验：与同日交易所存档须一致、与前一�
 test('仅沪市合计：只加沪市名单，严格求和', () => {
   const list = [{ code: '510300', flow1: 1, flow5: 2, flow20: null, scale: 10 }, { code: '588000', flow1: 3, flow5: 4, flow20: 5, scale: 20 }, { code: '159919', flow1: null, flow5: null, flow20: null, scale: null }]
   assert.deepEqual(sseOnlyTotal(list), { n: 2, flow1: 4, flow5: 6, flow20: null, scale: 30 })
+})
+
+test('交易所前缀：沪市 5 开头、深市 15/16 开头（scripts/lib/security-id.mjs）', () => {
+  assert.deepEqual(['510300', '588000', '159915', '161725'].map(marketOf), ['sh', 'sh', 'sz', 'sz'])
+  assert.match(klineUrl('510300', 5), /secid=1\.510300/)
+  assert.match(klineUrl('159915', 5), /secid=0\.159915/)
+  assert.equal(tencentUrl(['510300', '159915']), 'https://qt.gtimg.cn/q=sh510300,sz159915')
 })

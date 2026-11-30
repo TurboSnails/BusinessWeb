@@ -4,6 +4,7 @@ import { readFile, rename, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import { compactPrices } from './us-market-slices.mjs'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 
 const OUTPUT = fileURLToPath(new URL('../public/data/cn-market-slices.json', import.meta.url))
 const DATA = fileURLToPath(new URL('../public/data/', import.meta.url))
@@ -31,12 +32,11 @@ export const CN_SLICES = [
 ]
 const GROUP_SCOPE = { broad: 'A 股宽基指数', style: 'A 股风格与策略指数', sector: 'A 股行业指数' }
 
-/** Eastmoney market prefix: 399xxx trade in Shenzhen, CSI-only families on 2, the rest on Shanghai. */
+/** 指数的东财 secid：399xxx 深交所 0.、中证官网指数（93xxxx / H3xxxx）2.、000xxx 上交所 1.（scripts/lib/security-id.mjs） */
 export function secidOf(code) {
-  if (/^399\d{3}$/.test(code)) return `0.${code}`
-  if (/^(93\d{4}|H\d{5})$/i.test(code)) return `2.${code.toUpperCase()}`
-  if (/^\d{6}$/.test(code)) return `1.${code}`
-  throw new Error(`未知指数代码 ${code}`)
+  const secid = toEastmoneySecid({ market: 'cn', code, assetType: 'index' })
+  if (!secid) throw new Error(`未知指数代码 ${code}`)
+  return secid
 }
 
 const shDate = (now) => new Intl.DateTimeFormat('en-CA', { timeZone: SH_TZ }).format(now)

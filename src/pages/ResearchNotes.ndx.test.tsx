@@ -38,11 +38,11 @@ const renderAt = (path: string): void => {
   )
 }
 
-const NEW_CODES = ['ALNY', 'ALAB', 'CCEP', 'CRWV', 'FER', 'HONA', 'MSTR', 'NBIS', 'RKLB', 'TRI']
+const NEW_CODES = ['ALNY', 'ALAB', 'CCEP', 'CRWV', 'FER', 'MSTR', 'NBIS', 'RKLB', 'TRI']
 const num = (s: string): number => Number(s.replace(/[^0-9.-]/g, ''))
 
 describe('纳指100：单独分类', () => {
-  it('新增 10 家都是 ndx 市场的手工研究页，含三情景、买入纪律与多空交锋', () => {
+  it('新增 9 家都是 ndx 市场的手工研究页，含三情景、买入纪律与多空交锋', () => {
     expect(ndxCompanies.map(c => c.code).sort()).toEqual([...NEW_CODES].sort())
     for (const c of ndxCompanies) {
       expect(c.market).toBe('ndx')
@@ -96,14 +96,17 @@ describe('纳指100：单独分类', () => {
     renderAt('/research-notes?tab=category&m=ndx')
     await waitFor(() => expect(screen.getAllByText(/Alnylam/).length).toBeGreaterThan(0), { timeout: 8000 })
     expect(screen.getByRole('button', { name: '纳指100' })).toBeTruthy()
-    expect(screen.getAllByText('纳指新增').length).toBe(10)
+    expect(screen.getAllByText('纳指新增').length).toBe(9)
     expect(screen.getAllByText('同属标普500').length).toBeGreaterThan(40)
     expect(screen.getAllByRole('button', { name: /^全部 101$/ }).length).toBeGreaterThan(0)
     cleanup()
-    // HONA 2026-06-29 已进标普500：标普页签另列程序化初筛，纳指页签仍引用 ndx 手工研究页（上面「纳指新增」仍为 10）
+    // HONA 2026-06-29 已进标普500：手工研究页归 us 分组（不再另存 ndx:HONA，security-master 里只有一条 US.HONA），纳指页签按代码引用
     const us = await loadCompanies('us')
-    expect(us.filter(c => NEW_CODES.includes(c.code)).map(c => c.code)).toEqual(['HONA'])
-    expect(us.find(c => c.code === 'HONA')?.auto).toBe(true)
+    expect(us.filter(c => NEW_CODES.includes(c.code))).toEqual([])
+    const hona = us.find(c => c.code === 'HONA')
+    expect(hona?.auto).toBe(false)
+    expect(hona?.scenarios?.map(s => s.name)).toEqual(['悲观', '基准', '乐观'])
+    expect(ndxCompanies.some(c => c.code === 'HONA')).toBe(false)
   })
 
   it('公司页展示交易所当地仍待披露的日程和日期口径，两个 DCF 入口保留同一价格日期', async () => {

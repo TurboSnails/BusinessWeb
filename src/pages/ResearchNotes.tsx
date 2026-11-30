@@ -221,11 +221,11 @@ export default function ResearchNotes(): JSX.Element {
   )
 
   const usSectors = sectorsOf(usList)
-  // 纳指页签：101只权益证券（100家公司）=引用已有研究页+10家手工研究（market为ndx）。
-  // ndx 手工研究页优先：HONA 已进标普500，标普页签另有程序化初筛条目，纳指页签仍引用手工研究页。
+  // 纳指页签：101只权益证券（100家公司）=引用已有研究页+9家手工研究（market为ndx）。
+  // HONA 已进标普500：手工研究页归 us 分组（details/ndxToSp500.ts），纳指页签按代码引用标普页，不再另存 ndx:HONA。
   const ndxByCode = new Map<string, ListCompany>()
   for (const c of [...ndxNewList, ...usList, ...adrList]) if (!ndxByCode.has(c.code)) ndxByCode.set(c.code, c)
-  // 本轮新增的 10 家排在最前（便于复核），其余按成分名单顺序
+  // 纳指新增的 9 家排在最前（便于复核），其余按成分名单顺序
   const ndxAll = NDX_CODES.map(code => ndxByCode.get(code)).filter((c): c is ListCompany => !!c)
   const ndxList = [...ndxAll.filter(c => c.market === 'ndx'), ...ndxAll.filter(c => c.market !== 'ndx')]
   const ndxLoading = usLoading || adrLoading || ndxNewLoading

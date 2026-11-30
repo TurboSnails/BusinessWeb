@@ -456,12 +456,12 @@ const text = (source: string): Details => parseDetails(source)
 // 每个市场只下载自己的详情文件：美股批量文本约 250KB（gzip），不再随 A 股、港股等页面加载。
 const sources: Record<Market, () => Promise<Details[]>> = {
   us: async () => {
-    const [health, finance, consumer, staples, it, casino, profiles, itCore] = await Promise.all([
+    const [health, finance, consumer, staples, it, casino, profiles, itCore, ndxToSp500] = await Promise.all([
       import('./details/health'), import('./details/finance'), import('./details/consumer'), import('./details/staples'),
-      import('./details/it'), import('./details/casino'), import('./details/profiles'), import('./details/itCore'),
+      import('./details/it'), import('./details/casino'), import('./details/profiles'), import('./details/itCore'), import('./details/ndxToSp500'),
     ])
     return [text(health.healthDetails), text(finance.financeDetails), text(consumer.consumerDetails), text(staples.staplesDetails), text(it.itDetails),
-      text(casino.casinoDetails), text(profiles.profileDetails), text(itCore.itCoreDetails), manual]
+      text(casino.casinoDetails), text(profiles.profileDetails), text(itCore.itCoreDetails), text(ndxToSp500.ndxToSp500Details), manual]
   },
   cn: async () => {
     const [cn, profiles] = await Promise.all([import('./details/cn'), import('./details/profiles')])

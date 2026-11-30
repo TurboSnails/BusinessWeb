@@ -23,3 +23,9 @@ test("rejects mismatched codes and preserves multiple listings", async () => {
     2,
   );
 });
+test("A-share exchange follows the shared security-id rules", () => {
+  assert.equal(validateSecurity({ market: "cn", code: "600519" }).exchange, "SSE");
+  assert.equal(validateSecurity({ market: "cn", code: "000001" }).exchange, "SZSE");
+  assert.equal(validateSecurity({ market: "cn", code: "920001" }).exchange, "BSE");
+  assert.equal(validateSecurity({ market: "cn", code: "900901" }).exchange, "SSE");
+});

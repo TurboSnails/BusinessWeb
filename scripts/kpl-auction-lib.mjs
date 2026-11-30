@@ -6,6 +6,7 @@
 // - 盘后固定价格交易（科创板 / 创业板 15:05–15:30）不在这 241 根里；
 // - 早于最近一天的分钟线开盘价字段为 0，只用收盘价（f53）与成交额（f57）。
 // null / '' / '-' 视为缺失，不当 0。
+import { toEastmoneySecid } from './lib/security-id.mjs'
 
 export const BUCKETS = [
   { key: 'le5', label: '≤−5%', up: false, test: (p) => p <= -5 },
@@ -23,7 +24,7 @@ export const num = (x) => (x === null || x === undefined || typeof x === 'boolea
 const r2 = (x, d = 2) => (x === null || !Number.isFinite(x) ? null : Math.round(x * 10 ** d) / 10 ** d)
 const pctOf = (a, b) => (a === null || b === null || !(b > 0) || !(a > 0) ? null : r2((a / b - 1) * 100))
 const share = (part, total) => (part === null || total === null || !(total > 0) ? null : r2((part / total) * 100))
-export const secidOf = (code, market) => `${market ?? (/^6/.test(code) ? 1 : 0)}.${code}`
+export const secidOf = (code, market) => (market != null ? `${market}.${code}` : toEastmoneySecid({ market: 'cn', code }))
 export const isBj = (code) => /^(4|8|92)/.test(String(code))
 
 /** trends2 响应 → { code, name, preClose, days: { 'YYYY-MM-DD': [{ t, close, amount }] } }；请求 fields2=f51,f53,f57 */

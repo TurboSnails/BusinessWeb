@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { performance } from 'node:perf_hooks'
 import { fileURLToPath } from 'node:url'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 import { parsePool, prevTradingDay } from './market-mood-lib.mjs'
 import { cyq, intervalStats, mergeUniverse, monthlyReturns, num, parseKlines, parseLhb, parseTop, parseValuation, snapshotAllowed, valuationBand } from './kpl-stock-lib.mjs'
 
@@ -12,7 +13,7 @@ const OUT = 'public/data/kpl-stock.json', RAW = 'data-raw/kpl-stock'
 const API = 'https://datacenter-web.eastmoney.com/api/data/v1/get'
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/130.0 Safari/537.36'
 const read = (file, fallback = null) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return fallback } }
-const secid = code => `${code.startsWith('6') ? 1 : 0}.${code}`
+const secid = code => toEastmoneySecid({ market: 'cn', code })
 const shardFile = code => `kpl-stock-${code.slice(0, 3)}.json`
 // 只在确定发布后取整压缩。历史分位始终在原始日频数值上计算。
 const encode = value => JSON.stringify(value, (_k, v) => typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v)

@@ -8,6 +8,7 @@
 //       DATE=YYYY-MM-DD node scripts/kpl-timeline.mjs  补出指定交易日（只用带日期的来源；板块异动的 dt 对不上就留空）
 import fs from 'node:fs'
 import path from 'node:path'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 import { isTradingDay, parsePool, prevTradingDay } from './market-mood-lib.mjs'
 import {
   INDICES, boardTable, buildEvents, buildSlots, classifyBoards, conceptCounts, fromDaban, fromPoolRow, indexDay, mergeHistory,
@@ -107,7 +108,7 @@ try {
 let meta = new Map()
 try {
   const codes = zt.map((s) => s.code)
-  const secid = (c) => `${/^(6|9)/.test(c) && !c.startsWith('92') ? 1 : 0}.${c}`
+  const secid = (c) => toEastmoneySecid({ market: 'cn', code: c })
   for (let i = 0; i < codes.length; i += 50) {
     const m = parseStockMeta(await quote(`/api/qt/ulist.np/get?${new URLSearchParams({ secids: codes.slice(i, i + 50).map(secid).join(','), fields: 'f12,f14,f100,f103', fltt: '2', invt: '2' })}`), statNames)
     for (const [k, v] of m) meta.set(k, v)

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import { csiPerfUrl, num, validDate } from './ths-market-lib.mjs'
 import { buildIndex, diffDaily, resolveStar, snapshotRows } from './jixing-daily-lib.mjs'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TABLE = join(ROOT, 'public/data/jixing-table.json')
@@ -46,7 +47,7 @@ function parseCloses(body, code) {
 
 /** 国证运行表无日期校验时仅作补充；主路径用中证 perf。深市代码走东财日 K。 */
 async function emClose(code, start, end) {
-  const sec = code.startsWith('399') ? `0.${code}` : `1.${code}`
+  const sec = toEastmoneySecid({ market: 'cn', code, assetType: 'index' }) ?? `1.${code}`
   const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${sec}&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58&klt=101&fqt=0&beg=${start.replaceAll('-', '')}&end=${end.replaceAll('-', '')}`
   const body = await get(url)
   const out = new Map()

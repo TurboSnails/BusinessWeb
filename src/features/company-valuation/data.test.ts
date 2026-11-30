@@ -12,9 +12,15 @@ describe('全公司估值交付数据', () => {
       const records = parseValuationDocument(document, market)
       // 覆盖层按当前研究池重建（scripts/rebuild-company-valuations.mjs，2026-11-21 起）：冻结清单里的每个证券都要在，
       // 研究池扩容（如 2026-11-27 补入恒指/恒科成分）后可以多于冻结清单，但浏览器必须能解析每一条
+      // 纳指新增里后来进入标普500 的公司（HONA）归 us 分组，不再在 ndx 重复一条（docs/TODO-投资工具优化.md 3.1）
+      const movedToUs = market === 'ndx'
+        ? parseValuationDocument(JSON.parse(readFileSync('public/data/company-valuations/us.json', 'utf8')), 'us')
+        : new Map<string, CompanyValuation>()
+      const frozen = universe.filter(r => !(movedToUs.has(r.code) && !records.has(r.code)))
+      if (market === 'ndx') expect(universe.filter(r => !frozen.includes(r)).map(r => r.code)).toEqual(['HONA'])
       expect(records.size).toBe(document.records.length)
-      expect(records.size).toBeGreaterThanOrEqual(universe.length)
-      for (const r of universe) expect(records.has(r.code), `${market}:${r.code}`).toBe(true)
+      expect(records.size).toBeGreaterThanOrEqual(frozen.length)
+      for (const r of frozen) expect(records.has(r.code), `${market}:${r.code}`).toBe(true)
       for (const r of records.values()) {
         expect(r.price.currency).toBe(r.currency)
         expect(r.review.mode === 'programmatic' && r.status === 'reviewed').toBe(false)

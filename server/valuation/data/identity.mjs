@@ -1,5 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+import { cnExchangeOf } from "../../../scripts/lib/security-id.mjs";
+// 交易所规则统一取 scripts/lib/security-id.mjs（北交所 92/4/8、上交所 6/9 B 股）
+const CN_EXCHANGE = { SH: "SSE", SZ: "SZSE", BJ: "BSE" };
 const seeds = [
   ["cn", "600519", "贵州茅台"],
   ["hk", "00700", "腾讯 Tencent"],
@@ -30,9 +33,7 @@ export function validateSecurity(input) {
     quoteCurrency: market === "cn" ? "CNY" : market === "hk" ? "HKD" : "USD",
     exchange:
       market === "cn"
-        ? code.startsWith("6")
-          ? "SSE"
-          : "SZSE"
+        ? CN_EXCHANGE[cnExchangeOf(code)] ?? "SZSE"
         : market === "hk"
           ? "HKEX"
           : "US",
