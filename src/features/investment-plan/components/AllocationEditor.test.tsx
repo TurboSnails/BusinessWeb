@@ -3,7 +3,7 @@ import { cleanup, render, screen, waitFor, within } from '@testing-library/react
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createEmptyPlan } from '../types'
+import { createEmptyPlan, type PlanDocument } from '../types'
 import { parsePlanDocument } from '../validation'
 import { AllocationEditor } from './AllocationEditor'
 
@@ -312,7 +312,7 @@ describe('AllocationEditor 关联候选与敞口（6.3 / 6.5）', () => {
   ]
 
   function setup() {
-    let doc = { ...createEmptyPlan(NOW, 'plan-1'), research: [researchRow] }
+    let doc: PlanDocument = { ...createEmptyPlan(NOW, 'plan-1'), research: [researchRow] }
     const onPatch = vi.fn(async (change: (d: typeof doc) => typeof doc) => {
       const parsed = parsePlanDocument(change(doc), TODAY)
       expect(parsed.ok).toBe(true)
