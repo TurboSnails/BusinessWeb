@@ -1,0 +1,107 @@
+{
+ "px_513500_em": {
+  "url": "repo:docs/research/cn-us-allocation-2026-11-30/inputs.json.gz#em_513500_px sha256(uncompressed)=1f4cc678d04c4512d7a8678fe3567ade5f1b20c1d8fce0bc3189fe4eb9e773a7",
+  "fetched_at": "2026-11-30T14:47:07Z",
+  "rows": 3128,
+  "first": "2014-01-15",
+  "last": "2026-11-30",
+  "sha256_rows": "147dd7f309daf2fcab43d5faa61a38c7ae2df2161024a87321b271cf9d65a8c6",
+  "note": "东财场内收盘（不复权），L-102 快照（2026-11-30 取数；最后一行 2026-11-30 可能为盘中价，不使用）"
+ },
+ "px_513500_qq": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh513500,day,{Y}-01-01,{Y}-12-31,640,",
+  "fetched_at": "2026-11-30T14:47:38Z",
+  "rows": 3128,
+  "first": "2014-01-15",
+  "last": "2026-11-30",
+  "sha256_rows": "296859152a08c4a5cd7ceb6be719a5e4d1ab2ed94e78bf33b1a08204f10390f3",
+  "note": "博时标普500ETF 腾讯日线（不复权收盘、成交量手），只用于核对东财"
+ },
+ "px_513100_qq": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh513100,day,{Y}-01-01,{Y}-12-31,640,",
+  "fetched_at": "2026-11-30T14:48:12Z",
+  "rows": 3292,
+  "first": "2013-05-15",
+  "last": "2026-11-30",
+  "sha256_rows": "f06eb2fde7787c3a699fbd2be434633d9d5c36d5011ae7ddb3c46ee49ccac258",
+  "note": "国泰纳斯达克100ETF 腾讯日线（不复权收盘、成交量手），旁证主序列"
+ },
+ "nav_513500": {
+  "url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=513500&pageIndex=0&pageSize=20",
+  "fetched_at": "2026-11-30T14:54:49Z",
+  "rows": 3059,
+  "first": "2013-12-05",
+  "last": "2026-11-27",
+  "sha256_rows": "025540655822e383d15769c027950b5cc3d93a241ab1c4171e3156d6ab1f3417",
+  "note": "博时标普500ETF 净值（场内 ETF 本身）；列：估值日、单位净值、累计净值、申购状态、赎回状态、分红送配"
+ },
+ "nav_050025": {
+  "url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=050025&pageIndex=0&pageSize=20",
+  "fetched_at": "2026-11-30T15:01:53Z",
+  "rows": 3430,
+  "first": "2012-06-14",
+  "last": "2026-11-27",
+  "sha256_rows": "430aef579077fb8d62b1c90eb91594bb3150c66d352f54a1d6cf44fec75de14f",
+  "note": "博时标普500ETF联接A（主分析场外）；列：估值日、单位净值、累计净值、申购状态、赎回状态、分红送配"
+ },
+ "nav_513100": {
+  "url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=513100&pageIndex=0&pageSize=20",
+  "fetched_at": "2026-11-30T15:09:07Z",
+  "rows": 3263,
+  "first": "2013-04-25",
+  "last": "2026-11-27",
+  "sha256_rows": "fa48767fc5e1f7981920f3df0ea93adf75d5f3c88204fa97991cdc63543cf045",
+  "note": "国泰纳斯达克100ETF 净值（旁证）；列：估值日、单位净值、累计净值、申购状态、赎回状态、分红送配"
+ },
+ "nav_160213": {
+  "url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=160213&pageIndex=0&pageSize=20",
+  "fetched_at": "2026-11-30T15:19:15Z",
+  "rows": 3956,
+  "first": "2010-04-29",
+  "last": "2026-11-27",
+  "sha256_rows": "68d6cb7fd21ad9975ad15f68c9871c3ab74bb9eddd21ebdbb860f6e62f6c50c9",
+  "note": "国泰纳斯达克100指数（QDII-LOF，场外按净值申购的旁证；不是 513100 的联接基金）；列：估值日、单位净值、累计净值、申购状态、赎回状态、分红送配"
+ },
+ "notice_050025": {
+  "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=050025&pageIndex=0&pageSize=100&type=0",
+  "fetched_at": "2026-11-30T15:19:52Z",
+  "rows": 1222,
+  "first": "2012-05-04",
+  "last": "2026-11-30",
+  "sha256_rows": "a0548196931eac4778a67d6e1adcacedb7358fee29f0d5087d4d555c10c7de51",
+  "note": "公告日期、标题、公告 ID（全部类型）"
+ },
+ "notice_513500": {
+  "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=513500&pageIndex=0&pageSize=100&type=0",
+  "fetched_at": "2026-11-30T15:20:48Z",
+  "rows": 1746,
+  "first": "2012-06-15",
+  "last": "2026-12-01",
+  "sha256_rows": "746072e549a82647de419c759fa31cdf512773c017596f006f7ec0672c820bdc",
+  "note": "公告日期、标题、公告 ID（全部类型）"
+ },
+ "notice_160213": {
+  "url": "https://api.fund.eastmoney.com/f10/JJGG?fundcode=160213&pageIndex=0&pageSize=100&type=0",
+  "fetched_at": "2026-11-30T15:21:21Z",
+  "rows": 1134,
+  "first": "2010-04-02",
+  "last": "2026-11-30",
+  "sha256_rows": "0b6e75b8c92cc7214109b6930f15eb4ae3c244904e4c89ffe6411772508e70ac",
+  "note": "公告日期、标题、公告 ID（全部类型）"
+ },
+ "fee_text": {
+  "fetched_at": "2026-11-30T15:21:32Z",
+  "note": "天天基金费率页文字摘录"
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "a0fbf55672b95fde8f98114c60acb1d909ff570391415332c4bb1057bde02ade",
+  "written_at": "2026-11-30T15:21:32Z"
+ },
+ "notices.json.gz": {
+  "script": "fetch_notices.py",
+  "url": "https://np-cnotice-fund.eastmoney.com/api/content/ann?client_source=web_fund&show_all=1&art_code={ID}",
+  "n": 56,
+  "sha256_uncompressed": "45d046eade76dfc731b93563b7ba66357db9546ed26bbfd68dc5eed5baf04567",
+  "fetched_at": "2026-11-30T15:26:09Z"
+ }
+}
