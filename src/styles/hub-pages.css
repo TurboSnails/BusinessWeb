@@ -892,9 +892,71 @@
   gap: var(--space-3);
 }
 
-/* 右侧两张小卡（研究筛出、机会雷达）上下排列，主卡占两行 */
+/* 右侧小卡（候选池的页签、计划的次要入口）上下排列，主卡占满这几行（行数由 --inv-pool-rows 传入） */
 .invest-hub .inv-pool__main {
-  grid-row: span 2;
+  grid-row: span var(--inv-pool-rows, 2);
+}
+
+/* 规则只剩书一条横幅 */
+.inv-rules--single {
+  grid-template-columns: 1fr;
+}
+
+/* 页签组：组长卡片 + 一行页签，占两格 */
+.inv-cards__wide {
+  grid-column: span 2;
+}
+
+.invest-hub .inv-family {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  transition: border-color 0.15s ease;
+}
+
+.invest-hub .inv-family:hover {
+  border-color: var(--accent);
+}
+
+.invest-hub .inv-family .inv-card {
+  height: auto;
+  border: 0;
+  background: transparent;
+}
+
+.inv-family__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0 14px 12px;
+  list-style: none;
+}
+
+.invest-hub .inv-family__tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.invest-hub .inv-family__tab:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+@media (pointer: coarse) {
+  .invest-hub .inv-family__tab {
+    min-height: 36px;
+  }
 }
 
 .invest-hub .inv-pool__main,
@@ -983,6 +1045,14 @@
     gap: var(--space-2);
     min-height: 0;
     padding: 12px;
+  }
+
+  .invest-hub .inv-family .inv-card {
+    flex-direction: row;
+  }
+
+  .inv-family__tabs {
+    padding: 0 12px 12px;
   }
 
   .inv-card__icon {

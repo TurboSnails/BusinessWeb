@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { findInvestEntry, INVEST_GROUPS, type HubLink } from '../data/siteMap'
+import { entryLabel, findInvestEntry, INVEST_GROUPS, tabFamily, tabLabel, topLevelLinks, type HubLink } from '../data/siteMap'
 import { scrollChildIntoViewX, useOverflowFade } from '../hooks/useOverflowFade'
 import SmartLink from './SmartLink'
 
 /**
  * 当前页在站点地图里挂在另一页之下（路径是它的子路径，如 /invest/strategy/spec 之于 /invest/strategy）时，
- * 面包屑多一级上级页：Live › 投资 › 综合策略 › 策略说明书。页面自身就不必再放「← 返回上级」链接。
+ * 面包屑多一级上级页：Live › 投资 › 研究与检验 › 综合策略 › 策略说明书。页面自身就不必再放「← 返回上级」链接。
  */
 export function parentCrumb(link: HubLink): HubLink | null {
   let best: HubLink | null = null
@@ -20,8 +20,23 @@ export function parentCrumb(link: HubLink): HubLink | null {
   return best
 }
 
+/**
+ * 切换条里哪一项是当前页：带查询串的页签（候选池 ?tab=research）要路径与查询参数都对上；
+ * 否则是当前页本身，或当前页挂在其下的那一项（/daily-analysis/legacy → /daily-analysis）。
+ */
+export function activeTabPath(items: HubLink[], link: HubLink, pathname: string, search: string): string | null {
+  const params = new URLSearchParams(search)
+  for (const l of items) {
+    const [base, query] = l.path.split('?')
+    if (!query || base !== pathname) continue
+    if ([...new URLSearchParams(query)].every(([k, v]) => params.get(k) === v)) return l.path
+  }
+  const hit = items.find(l => !l.path.includes('?') && (l.path === link.path || link.path.startsWith(l.path + '/')))
+  return hit?.path ?? null
+}
+
 export default function SectionChrome(): JSX.Element | null {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const entry = findInvestEntry(pathname)
   const currentRef = useRef<HTMLAnchorElement | null>(null)
   const { ref: overflowRef, sync: syncOverflow } = useOverflowFade<HTMLElement>()
@@ -39,9 +54,14 @@ export default function SectionChrome(): JSX.Element | null {
   if (!entry) return null
   const { group, link } = entry
   const parent = parentCrumb(link)
+  // 在页签组里（如综合策略 / 观察盘 / 宏观攻守…）只列这一组页签；否则列本组不是页签的入口（组长用组名，如「公司估值」）
+  const family = tabFamily(group, link)
+  const items = family ?? topLevelLinks(group)
+  const labelOf = family ? tabLabel : entryLabel
+  const activePath = activeTabPath(items, link, pathname, search)
   // 公司详情已有面包屑 +「返回公司研究」，组药丸与之重复（M10）
   const hideSiblings = /^\/research-notes\/[^/]+\/[^/]+/.test(pathname)
-  const showTabs = !hideSiblings && group.links.length > 1
+  const showTabs = !hideSiblings && items.length > 1
 
   return (
     // 有同组药丸时，窄屏隐藏面包屑（药丸已标出当前页，省出首屏高度；见 shell.css）。
@@ -51,6 +71,8 @@ export default function SectionChrome(): JSX.Element | null {
         <Link to="/">Live</Link>
         <span aria-hidden="true">›</span>
         <Link to="/invest">投资</Link>
+        <span aria-hidden="true">›</span>
+        <Link to={`/invest#invest-${group.id}`}>{group.title}</Link>
         <span aria-hidden="true">›</span>
         {parent && (
           <>
@@ -62,9 +84,9 @@ export default function SectionChrome(): JSX.Element | null {
       </nav>
       {link.archived && <p className="section-archived" role="note">{link.archived}</p>}
       {showTabs && (
-        <nav className="section-tabs" aria-label="同组页面" ref={overflowRef}>
-          {group.links.map(l => {
-            const active = l.path === link.path || link.path.startsWith(l.path + '/')
+        <nav className="section-tabs" aria-label={family ? '页签' : '同组页面'} ref={overflowRef}>
+          {items.map(l => {
+            const active = l.path === activePath
             return (
               <SmartLink
                 key={l.path}
@@ -73,7 +95,7 @@ export default function SectionChrome(): JSX.Element | null {
                 className={active ? 'section-tabs__link is-active' : 'section-tabs__link'}
                 aria-current={active ? 'page' : undefined}
               >
-                {l.label}
+                {labelOf(l)}
               </SmartLink>
             )
           })}

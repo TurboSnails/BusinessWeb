@@ -15,6 +15,12 @@ export interface HubLink {
   archived?: string
   /** 次要入口：栏目页收进组内折叠区 */
   minor?: boolean
+  /** 页签：这一页是 tabOf（组长路径）的页签；栏目页不单列卡片，进入后在切换条里切换 */
+  tabOf?: string
+  /** 页签条上的短名（默认 label） */
+  tab?: string
+  /** 组长：栏目页卡片与上一级切换条用这组页签的名字和短说明（默认 label / short） */
+  family?: { label: string; short: string }
 }
 
 export interface HubGroup {
@@ -36,59 +42,95 @@ export const NAV_ITEMS: NavItem[] = [
   { path: '/about', label: '关于' },
 ]
 
-// 按投资流程分组：规则（书与年度计划）→ 观察盘（宏观到个股情绪）→ 分析筛选（行业到公司）→ 候选池 → 研究与检验 → 工具与参考。
-// 分组同时决定子页面顶部的「同组切换条」和搜索分类，同一组只放同一件事。
+// 按五件主任务分组（7.1）：我的组合 → 今天做什么 → 研究一家公司 → 候选与决策 → 估值与工具；
+// 之后是不编号的研究与检验、实验观察、三方平台、相关，已舍弃垫底。书单独放在最上面的「规则」横幅。
+// 分组同时决定子页面顶部的切换条和搜索分类，同一组只放同一件事。
+// tabOf：这一页是另一页（组长）的页签——栏目页不单列卡片，挂在组长卡片下的页签行里；进入组里任一页，切换条只列这一组页签。
+//        合并靠页签和链接，不删内容、不改地址；同一个问题（如「该攻还是该守」）只在一组页签里回答。
 // minor：在栏目页收进组内的折叠区，不占主卡片位置；子页面切换条里照常出现。
 export const INVEST_GROUPS: HubGroup[] = [
   {
     id: 'rules',
     title: '规则',
-    hint: '先读书、定计划，再看盘、选公司、用工具。',
+    hint: '先读书，再按五件事用这一栏：我的组合、今天做什么、研究一家公司、候选与决策、估值与工具。',
     links: [
       { path: '/first-book', label: '我的书', short: '《正念投资》全文与目录', desc: '《正念投资：普通人用规则代替盯盘的投资方法》全文与目录' },
-      { path: '/invest/my-plan', label: '我的计划与持仓', short: '本机预算与检查日', desc: '本机整理应急需求、三笔预算、配置类别、定投备忘与检查日；可从旧记录预览导入；不构成投资建议' },
-      { path: '/investment-plan-2026', label: '2026 投资计划（作者示例）', short: '作者示例配置与红线', desc: '作者示例：三笔钱、再平衡、红线与回撤补仓，以及 AI 算力链等产业趋势判断；只读示例，不保存填写，自己的记录用「我的计划与持仓」' },
     ],
   },
   {
-    id: 'watch',
-    title: '观察盘',
-    hint: '到检查日看一眼就够，不用天天看：综合策略给出仓位怎么定，观察盘与其余页面只看环境、不据此下单；全球行情、每日复盘这类细节页，按《从这里开始》的建议先别开。',
+    id: 'portfolio',
+    step: '1',
+    title: '我的组合',
+    hint: '你自己的计划、持仓与检查日；作者示例只读，不保存填写。',
     links: [
-      { path: '/watch', label: '观察盘', short: '宏观、全球、A股一页看完', desc: '宏观阶段与关键读数、全球主要指数与商品汇率、A 股涨跌停与资金流向，一页看完' },
-      { path: '/invest/strategy', label: '综合策略', short: '宏观 + 股市：仓位怎么定', desc: '把宏观攻守和市场雷达合在一起看，直接回答现在怎么做、处在什么位置、为什么、什么情况下要动；仓位按宏观档位定，雷达的冷热决定这个阶段具体怎么做；附九种状态的历史表现与研究记录' },
+      { path: '/invest/my-plan', label: '我的计划与持仓', short: '本机预算与检查日', desc: '本机整理应急需求、三笔预算、配置类别、定投备忘与检查日；研究持仓可关联候选与决策记录，组合视图看币种与市场敞口；可从旧记录预览导入；不构成投资建议' },
+      { path: '/investment-plan-2026', label: '2026 投资计划（作者示例）', short: '作者示例配置与红线', minor: true, desc: '作者示例：三笔钱、再平衡、红线与回撤补仓，以及 AI 算力链等产业趋势判断；只读示例，不保存填写，自己的记录用「我的计划与持仓」' },
+      { path: '/money-freedom', label: '财富自由计算器', short: '多少钱可以财富自由', minor: true, desc: '480X + K×n + M + H 估算一生所需，结合储蓄与收益率推算自由年龄，并对照 4% 法则' },
+    ],
+  },
+  {
+    id: 'today',
+    step: '2',
+    title: '今天做什么',
+    hint: '到检查日看一眼就够，不用天天看：先看综合策略的结论（仓位怎么定）；观察盘、宏观攻守、市场雷达、宏观温度、全球行情与宏观大师都是它的页签，只看环境、不据此下单。页签里的全球行情，和收在「盘面细节」里的每日复盘、板块轮动、涨停，按《从这里开始》的建议先别开。',
+    links: [
+      { path: '/invest/strategy', label: '综合策略', short: '仓位怎么定，一页给结论', family: { label: '综合策略', short: '结论在前，环境读数作页签' }, desc: '把宏观攻守和市场雷达合在一起看，直接回答现在怎么做、处在什么位置、为什么、什么情况下要动；仓位按宏观档位定，雷达的冷热决定这个阶段具体怎么做；附九种状态的历史表现与研究记录' },
+      { path: '/watch', label: '观察盘', short: '宏观、全球、A股一页看完', tabOf: '/invest/strategy', desc: '宏观阶段与关键读数、全球主要指数与商品汇率、A 股涨跌停与资金流向，一页看完；综合策略的页签' },
+      { path: '/invest/macro-posture', label: '宏观攻守', short: '现在该进攻还是防守', tabOf: '/invest/strategy', desc: '参考九位宏观投资人公开方法提炼的美股综合攻守指标：五档仓位、置信度、距离改判，拿不准的指标分级放外圈；规则公开，附 1973 年以来回测；综合策略的页签' },
+      { path: '/invest/market-radar', label: '市场雷达', short: '自建：估值、拥挤度与宽度', tabOf: '/invest/strategy', desc: '自建的指标体系，只从股市自身看冷热：流动性、估值、仓位与拥挤度、交易结构、盈利五个维度，每项给出读数、历史百分位与冷热；冷热的历史表现与综合分检验；综合策略的页签' },
+      { path: '/monitor', label: '宏观温度', short: '中美港宏观读数与牛熊周期', tabOf: '/invest/strategy', desc: '中美港经济温度、牛熊周期六维证据、周月趋势与复盘记录；综合策略的页签' },
+      { path: '/pulse', label: '全球行情', short: '指数热力图与 A 股走势', tabOf: '/invest/strategy', desc: '全球指数热力图、A 股指数 K 线与成交；综合策略的页签，按《从这里开始》的建议先别开' },
+      { path: '/invest/macro-masters', label: '宏观大师', short: '偏攻还是偏守，九位怎么看', tabOf: '/invest/strategy', desc: '先给本站按公开数据归纳的当前位置：短线偏攻还是偏守、处在什么阶段、什么情况会改判；再对照德鲁肯米勒、达利欧、马克斯、都铎·琼斯、茨威格、格兰瑟姆、索罗斯、邓普顿、科斯托拉尼各自的方法、指标与可靠性；「六位精简版」（原顶级投资人页）按可核对的长期业绩选出六位。大师读数是本站映射，未经回测证实；综合攻守结论见宏观攻守页，不构成买卖建议' },
       { path: '/train/', label: 'Train 策略', short: 'ETF 观察池、复盘与网格', desc: '同步自朋友项目的 ETF 复盘：分组观察池、日 / 周 / 月均线与 MACD 筛选、择时持仓、债基档案与分析报告、每日笔记，并连着网格列表与盈亏；数据源可在我们的与朋友的后端之间切换' },
-      { path: '/invest/train-backtests', label: 'Train 长历史回测', short: 'ETF、指数与网格的多年对照', desc: '三套 Train 波段方案与持有对照，提供长历史指数、上市以来 ETF 和独立网格模拟' },
-      { path: '/invest/macro-posture', label: '宏观攻守', short: '现在该进攻还是防守', desc: '参考九位宏观投资人公开方法提炼的美股综合攻守指标：五档仓位、置信度、距离改判，拿不准的指标分级放外圈；规则公开，附 1973 年以来回测', minor: true },
-      { path: '/invest/market-radar', label: '市场雷达', short: '自建：估值、拥挤度与宽度', desc: '自建的指标体系，只从股市自身看冷热：流动性、估值、仓位与拥挤度、交易结构、盈利五个维度，每项给出读数、历史百分位与冷热；冷热的历史表现与综合分检验', minor: true },
-      { path: '/monitor', label: '宏观温度', short: '中美港宏观读数与牛熊周期', desc: '中美港经济温度、牛熊周期六维证据、周月趋势与复盘记录', minor: true },
-      { path: '/pulse', label: '全球行情', short: '指数热力图与 A 股走势', desc: '全球指数热力图、A 股指数 K 线与成交', minor: true },
-      { path: '/daily-analysis', label: 'A股每日复盘', short: '涨跌停、连板与资金', desc: '自动获取 A 股行情、涨跌停与连板复盘', minor: true },
-      { path: '/sector-rotation', label: 'A 股板块轮动', short: 'A 股板块强弱与轮动', desc: '行业板块的相对强弱与轮动阶段', minor: true },
-      { path: '/limit-up-analysis', label: '涨停板块', short: '每日涨停按概念归类', desc: '每日涨停股按概念板块归类，含连板与涨停原因', minor: true },
+      { path: '/invest/train-backtests', label: 'Train 长历史回测', tab: '长历史回测', short: 'ETF、指数与网格的多年对照', tabOf: '/train/', desc: '三套 Train 波段方案与持有对照，提供长历史指数、上市以来 ETF 和独立网格模拟' },
+      { path: '/daily-analysis', label: 'A股每日复盘', short: '涨跌停、连板与资金', minor: true, desc: '自动获取 A 股行情、涨跌停与连板复盘' },
+      { path: '/sector-rotation', label: 'A 股板块轮动', short: 'A 股板块强弱与轮动', minor: true, desc: '行业板块的相对强弱与轮动阶段' },
+      { path: '/limit-up-analysis', label: '涨停板块', short: '每日涨停按概念归类', minor: true, desc: '每日涨停股按概念板块归类，含连板与涨停原因' },
     ],
   },
   {
     id: 'research',
-    title: '分析筛选',
-    hint: '从行业到公司：先看行业怎么运转，再挑值得研究的公司。',
+    step: '3',
+    title: '研究一家公司',
+    hint: '从公司库查起；产业格局与主题研究帮你看清它所在的生意。',
     links: [
+      { path: '/research-notes', label: '公司研究', short: '公司库与个股查询', desc: '美股、港股、A 股公司库、个股查询、林奇六分类与研究方法' },
       { path: '/industry-landscape', label: '产业格局', short: '行业结构、龙头与格局', desc: '固态电池、半导体、AI算力、AI应用、机器人、军工、新能源车、光伏储能、核电电网、创新药、低空与商业航天、消费电子、白酒、银行、新材料、前沿科技，和一页纸主题研究卡' },
       { path: '/future-trends', label: '主题研究', short: '按主题看产业链与公司', desc: 'AI、智驾、机器人、固态电池、创新药、航空航天、新能源等主题的产业链、核心公司与逐家研究' },
-      { path: '/research-notes', label: '公司研究', short: '公司库与个股查询', desc: '美股、港股、A 股公司库、个股查询、林奇六分类与研究方法' },
       { path: '/invest/us-data', label: '美股数据中心', short: '个股、异动、期权与资金一处看', desc: '美股公开数据一处看：个股分析（多周期 K 线、新闻、评级、内部人交易、做空）、涨跌幅与成交量异动、板块追踪、新股上市、期权与资金、公司事件、资讯与存储芯片价格；不构成买卖建议' },
-      { path: '/earnings', label: '财报前瞻', short: '财报日、预期与待验证', desc: '公司库未来六周财报日历（盘前 / 盘后、是否确认）、一致预期与近四季超预期幅度、已公布结果，附站内评级、三情景与「这次要验证什么」' },
       { path: '/invest/national-team', label: '国家队持仓', short: '汇金证金社保持仓变化', desc: '汇金、证金、社保等持有哪些 A 股：按机构、行业、个股看持仓与季度变化' },
-      { path: '/invest/ai-token-economics', label: 'AI 降价与利润', short: 'Token 用量、降价与毛利', desc: 'Ramp 企业样本的 Token 用量、支出与价格变化，OpenAI / Anthropic 收入集中度、单位毛利敏感性与跟踪清单；数据整理自 AI 对话，待独立核实' },
+      { path: '/invest/ai-token-economics', label: 'AI 降价与利润', short: 'Token 用量、降价与毛利', minor: true, desc: 'Ramp 企业样本的 Token 用量、支出与价格变化，OpenAI / Anthropic 收入集中度、单位毛利敏感性与跟踪清单；数据整理自 AI 对话，待独立核实' },
     ],
   },
   {
     id: 'candidates',
-    title: '候选池',
-    hint: '研究筛出来的公司和你自己挑的公司放在一起，逐家估值、跟踪价格条件。',
+    step: '4',
+    title: '候选与决策',
+    hint: '研究筛出来的公司和你自己挑的放在一起，逐家写决策记录、跟踪价格条件；机会雷达是研究线索，按《从这里开始》留给结合 / 研究路线。',
     links: [
-      { path: '/candidates', label: '候选池', short: '我的候选与研究筛出', desc: '我的候选池（备注、排序、云同步）与按历史情景门槛筛选的研究公司，一键进入估值、DCF 与网格' },
-      { path: '/radar', label: '机会雷达', short: '价值回归与快速增长短名单', desc: '先按林奇分类，再分两条线筛：价值回归看正常盈利与 DCF 买入参考价，快速增长看增速持续与 PE 压力条件，护城河与财务稳健加减分；周期型与困境反转型不进主线。每日更新，可一键加入候选池' },
+      { path: '/candidates', label: '候选池', short: '我的候选与研究筛出', family: { label: '我的候选池', short: '排序、备注、决策记录与云同步' }, desc: '我的候选池（备注、排序、决策记录、云同步）与按历史情景门槛筛选的研究公司，一键进入估值、DCF 与网格' },
+      { path: '/candidates?tab=research', label: '研究筛出', short: '按情景盈亏比筛的研究公司', tabOf: '/candidates', desc: '按历史情景门槛（情景盈亏比与假设期望收益）筛出的研究公司，标出评级冲突；候选池的页签' },
+      { path: '/radar', label: '机会雷达', short: '价值回归与快速增长短名单', tabOf: '/candidates', desc: '先按林奇分类，再分两条线筛：价值回归看正常盈利与 DCF 买入参考价，快速增长看增速持续与 PE 压力条件，护城河与财务稳健加减分；周期型与困境反转型不进主线。每日更新，可一键加入候选池' },
+      { path: '/earnings', label: '财报前瞻', tab: '财报日历', short: '财报日、预期与待验证', tabOf: '/candidates', desc: '公司库未来六周财报日历（盘前 / 盘后、是否确认）、一致预期与近四季超预期幅度、已公布结果，附站内评级、三情景与「这次要验证什么」' },
+    ],
+  },
+  {
+    id: 'tools',
+    step: '5',
+    title: '估值与工具',
+    hint: '估值看价格贵不贵，网格管买卖节奏，ETF 选品查基金。从候选池进入会自动带上公司。',
+    links: [
+      { path: '/dcf', label: 'DCF 计算器', tab: 'DCF', short: '输入股票一键估算', family: { label: '公司估值', short: 'DCF、估值工作台、综合估值' }, desc: '输入名称或代码自动取财报估算合理价、三情景与买入参考价，可逐项调整假设并保存记录' },
+      { path: '/valuation', label: '估值工作台', short: '自动取财报，六法三情景', tabOf: '/dcf', desc: '连接本机估值服务，自动采集财报，六方法三情景估值与报告导出；公司估值的模式页签' },
+      { path: '/invest/comprehensive-valuation', label: '综合估值', short: '四维方法、情景测算与研究卡', tabOf: '/dcf', desc: '资产质量、交叉估值、预期差与风险预算；三情景收益及赔率测算，导出研究卡；公司估值的模式页签' },
+      { path: '/invest/index-valuation', label: '指数估值', short: '主要宽基分位与股债息差', family: { label: '指数估值', short: '宽基分位，行业主题看全景' }, desc: '只看美股、A 股、港股的主要宽基指数：离高点多远、价格与市盈率的历史分位、估值热力图，以及沪深300与标普500的股债息差；要看行业与主题指数用「指数全景」页签' },
+      { path: '/index-panorama/', label: '指数全景', short: '宽基加行业主题，附 ETF', tabOf: '/invest/index-valuation', desc: '覆盖最全：A 股、港股、美股宽基与行业主题指数的点位与估值分位，详情附已核实相关 ETF；可加十字参考线；静态数据包，工作日可刷新' },
+      { path: '/invest/etf', label: 'ETF 流派地图', tab: '流派地图', short: '各类 ETF 与主要风险', family: { label: 'ETF 选品', short: '流派、清单、笔记与债基' }, desc: '宽基、因子、主题、债券、商品等流派的主要 ETF 与风险；ETF 选品的第一个页签' },
+      { path: '/industry-etf', label: 'ETF 清单', short: '宽基与行业 ETF 选品', tabOf: '/invest/etf', desc: '宽基首选与 7 个行业组共 59 只 ETF，附趋势备注与独立分析笔记' },
+      { path: '/notes', label: 'ETF 研究笔记', tab: '研究笔记', short: 'ETF 估值与趋势分析', tabOf: '/invest/etf', desc: '逐只 ETF 的估值、权重、趋势与失效条件分析笔记' },
+      { path: '/invest/bond-fund-report', label: '债基研究报告', tab: '债基报告', short: '1—3 年持有的债基梳理', tabOf: '/invest/etf', desc: '2026 年 10 月债券基金报告原文：中短债、纯债与二级债基的历史数据和风险提示' },
+      { path: '/grid-trading', label: '网格交易', short: 'A 股 / ETF 网格回测', desc: 'A 股与 ETF 网格模拟、回测与记录' },
+      { path: '/invest/blogger-views', label: '博主观点整理', short: '公开视频逐条整理，仅作了解', minor: true, desc: '财经博主公开视频的逐条整理：讲了什么、给了哪些规则、哪些无法核实。仅作了解，不是本站方法' },
     ],
   },
   {
@@ -101,27 +143,6 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/invest/verified', label: '通过检验', short: '过了事先门槛、还没写进规则的', desc: '预注册检验通过的策略：板块轮动、防守倾斜、风格轮动、管理期货卫星；每项写明为什么没加入综合策略与影子记录安排' },
       { path: '/invest/factor-lab', label: '因子实验室', short: '三市场因子挖掘与回测', desc: '长期因子挖掘的研究基建：三个市场的数据、引擎校验、试验登记簿与锁箱护栏、每一轮挖掘的进度和候选；通过检验也不自动加入综合策略，不构成买卖建议' },
       { path: '/invest/fundamental-quant', label: '基本面量化', short: '书籍方法、因子与策略验证', desc: '以《投资策略实战分析》为起点的基本面量化方法库：因子口径、策略草案、林奇分类衔接与 A 股验证路径' },
-    ],
-  },
-  {
-    id: 'tools',
-    title: '工具与参考',
-    hint: '估值看价格贵不贵，网格管买卖节奏，ETF 地图查选品。从候选池进入会自动带上公司。',
-    links: [
-      { path: '/invest/comprehensive-valuation', label: '综合估值', short: '四维方法、情景测算与研究卡', desc: '资产质量、交叉估值、预期差与风险预算；三情景收益及赔率测算，导出研究卡' },
-      { path: '/invest/macro-masters', label: '宏观大师', short: '偏攻还是偏守，九位怎么看', desc: '先给本站按公开数据归纳的当前位置：短线偏攻还是偏守、处在什么阶段、什么情况会改判；再对照德鲁肯米勒、达利欧、马克斯、都铎·琼斯、茨威格、格兰瑟姆、索罗斯、邓普顿、科斯托拉尼各自的方法、指标与可靠性。大师读数是本站映射，未经回测证实；综合攻守结论见宏观攻守页，不构成买卖建议' },
-      { path: '/invest/top-masters', label: '顶级投资人', short: '宏观大师里的六位精简版', minor: true, desc: '宏观大师的精简版：从九位宏观投资人中按可核对的长期业绩选出德鲁肯米勒、索罗斯、邓普顿、都铎·琼斯、达利欧、马克斯六位：各自的业绩与来源、怎么看周期、按其方法现在怎么看，以及普通股票投资者能学什么、不要模仿什么。读数为本站映射，不构成买卖建议' },
-      { path: '/valuation', label: '估值工作台', short: '自动取财报，六法三情景', desc: '连接本机估值服务，自动采集财报，六方法三情景估值与报告导出' },
-      { path: '/dcf', label: 'DCF 计算器', short: '输入股票一键估算', desc: '输入名称或代码自动取财报估算合理价、三情景与买入参考价，可逐项调整假设并保存记录' },
-      { path: '/invest/index-valuation', label: '指数估值', short: '主要宽基分位与股债息差', desc: '只看美股、A 股、港股的主要宽基指数：离高点多远、价格与市盈率的历史分位、估值热力图，以及沪深300与标普500的股债息差；要看行业与主题指数用「指数全景」' },
-      { path: '/index-panorama/', label: '指数全景', short: '宽基加行业主题，附 ETF', desc: '覆盖最全：A 股、港股、美股宽基与行业主题指数的点位与估值分位，详情附已核实相关 ETF；可加十字参考线；静态数据包，工作日可刷新' },
-      { path: '/grid-trading', label: '网格交易', short: 'A 股 / ETF 网格回测', desc: 'A 股与 ETF 网格模拟、回测与记录' },
-      { path: '/money-freedom', label: '财富自由计算器', short: '多少钱可以财富自由', desc: '480X + K×n + M + H 估算一生所需，结合储蓄与收益率推算自由年龄，并对照 4% 法则' },
-      { path: '/invest/etf', label: 'ETF 流派地图', short: '各类 ETF 与主要风险', desc: '宽基、因子、主题、债券、商品等流派的主要 ETF 与风险' },
-      { path: '/industry-etf', label: 'ETF 清单', short: '宽基与行业 ETF 选品', desc: '宽基首选与 7 个行业组共 59 只 ETF，附趋势备注与独立分析笔记' },
-      { path: '/notes', label: 'ETF 研究笔记', short: 'ETF 估值与趋势分析', desc: '逐只 ETF 的估值、权重、趋势与失效条件分析笔记' },
-      { path: '/invest/bond-fund-report', label: '债基研究报告', short: '1—3 年持有的债基梳理', desc: '2026 年 10 月债券基金报告原文：中短债、纯债与二级债基的历史数据和风险提示' },
-      { path: '/invest/blogger-views', label: '博主观点整理', short: '公开视频逐条整理，仅作了解', desc: '财经博主公开视频的逐条整理：讲了什么、给了哪些规则、哪些无法核实。仅作了解，不是本站方法' },
     ],
   },
   {
@@ -192,6 +213,24 @@ export function findInvestEntry(pathname: string): { group: HubGroup; link: HubL
   return best
 }
 
+/** 页签组：[组长, ...页签]（按站点地图顺序）；这一页不在任何页签组里时返回 null */
+export function tabFamily(group: HubGroup, link: HubLink): HubLink[] | null {
+  const root = link.tabOf ?? link.path
+  const tabs = group.links.filter(l => l.tabOf === root)
+  if (tabs.length === 0) return null
+  const head = group.links.find(l => l.path === root)
+  return head ? [head, ...tabs] : tabs
+}
+
+/** 组内不是页签的入口（栏目页的卡片、上一级切换条） */
+export const topLevelLinks = (group: HubGroup): HubLink[] => group.links.filter(l => !l.tabOf)
+
+/** 页签条上的名字 */
+export const tabLabel = (link: HubLink): string => link.tab ?? link.label
+
+/** 组长在栏目页与上一级切换条上的名字 */
+export const entryLabel = (link: HubLink): string => link.family?.label ?? link.label
+
 export function isNavActive(itemPath: string, pathname: string): boolean {
   if (itemPath === '/') return pathname === '/'
   if (itemPath === '/invest') {
@@ -226,7 +265,7 @@ const PAGE_PINYIN: Record<string, string> = {
   综合估值: 'zhgz', 宏观大师: 'hgds', 顶级投资人: 'djtzr', 'AI 降价与利润': 'aijjylr', 基本面量化: 'jbmlh',
   因子实验室: 'yzsys', 估值工作台: 'gzgzt', 'DCF 计算器': 'dcfjsq', 指数估值: 'zsgz', 指数全景: 'zsqj',
   网格交易: 'wgjy', 财富自由计算器: 'cfzyjsq', 'ETF 流派地图': 'etflpdt', 'ETF 清单': 'etfqd',
-  'ETF 研究笔记': 'etfyjbj', 债基研究报告: 'zjyjbg', 博主观点整理: 'bzgdzl', 'ETF 资金流': 'etfzjl',
+  'ETF 研究笔记': 'etfyjbj', 研究筛出: 'yjsc', 债基研究报告: 'zjyjbg', 博主观点整理: 'bzgdzl', 'ETF 资金流': 'etfzjl',
   'ETF 主升浪': 'etfzsl', 行业观察池: 'hygcc', 创业板择时名单: 'cybzsmd', '沪深300择时名单': 'hs300zsmd', 策略说明书: 'clsms', 研究中: 'yjz', 通过检验: 'tgjy',
   三方案回测: 'sfahc', 择时实验: 'zssy', 组合再平衡回测: 'zhzphhc', 开盘啦: 'kpl', 同花顺: 'ths',
   今天几星: 'jtjx', 'AI 投研 Skills': 'aityskills', '道与术（短线策略）': 'dysdxcl',
@@ -241,13 +280,14 @@ const withPinyin = (page: SearchablePage): SearchablePage => {
   return p ? { ...page, p } : page
 }
 
-// 不在导航和投资分组里、但有固定路径的页面
+// 不在导航和投资分组里、但有固定路径的页面（含并入别页的旧页面，地址指向它现在的页签）
 const EXTRA_PAGES: SearchablePage[] = [
+  { path: '/invest/macro-masters?view=top', label: '顶级投资人', group: '投资 · 今天做什么', desc: '并入宏观大师的「六位精简版」页签（原 /invest/top-masters）：从九位宏观投资人中按可核对的长期业绩选出德鲁肯米勒、索罗斯、邓普顿、都铎·琼斯、达利欧、马克斯六位，各自的业绩与来源、怎么看周期、按其方法现在怎么看；读数为本站映射，不构成买卖建议' },
   { path: '/invest/start', label: '从这里开始', group: '投资 · 规则', desc: '新手入门：5 分钟自测该不该投、走哪条路线（先打底 / 省心 / 结合 / 研究），了解定投与检查日；答案只存在本机' },
   { path: '/life/human-3', label: 'Human 3.0 人生规划', group: '自由之路', desc: '心智、身体、精神、事业四象限访谈与90天行动计划' },
   { path: '/daily-analysis/legacy', label: '每日分析 · 历史旧版', group: '投资 · 历史旧版', desc: '原有手工复盘、导入导出与云同步', archived: true },
   { path: '/first-book/slow-is-fast', label: '书的目录', group: '投资 · 规则', desc: '《正念投资》目录与章节' },
-  { path: '/grid-trading/records', label: '网格记录', group: '投资 · 工具', desc: '已保存的网格模拟与回测记录' },
+  { path: '/grid-trading/records', label: '网格记录', group: '投资 · 估值与工具', desc: '已保存的网格模拟与回测记录' },
   { path: '/etf-review/legacy', label: 'ETF 复盘 · 旧版', group: '投资 · 历史旧版', desc: '已由 Train 策略取代；保留用于导出本机浏览器里的旧复盘笔记', archived: true },
   { path: '/ai/fullstack-roadmap', label: '全栈学习路线', group: 'AI实验室', desc: 'AI 全栈开发学习计划' },
   { path: '/ai/dev-team', label: 'dev-team 使用说明', group: 'AI实验室', desc: 'Orca 开发团队的安装、自检、配置、派工与验证范围' },
