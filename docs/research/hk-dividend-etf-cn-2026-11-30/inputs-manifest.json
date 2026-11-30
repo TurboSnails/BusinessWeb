@@ -1,0 +1,509 @@
+{
+ "tx_513630_daily": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sh513630,day,2021-01-01,2021-12-31,640,",
+  "fetched_at": "2026-11-30T15:18:32Z",
+  "rows": 719,
+  "first": "2023-12-08",
+  "last": "2026-11-27",
+  "sha256_rows": "16525508daae90a2c536444c1f5f21e06ef2edc80d6d919f73ecd3f44336a0f3",
+  "note": "腾讯 newfqkline 不复权日线：date, open, close, high, low, 成交量(手), 成交额(万元)"
+ },
+ "sina_513630_daily": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh513630&scale=240&ma=no&datalen=3000",
+  "fetched_at": "2026-11-30T15:18:34Z",
+  "rows": 719,
+  "first": "2023-12-08",
+  "last": "2026-11-27",
+  "sha256_rows": "23a5fd52a464858f195de23867e42904d84010ab852e85ede198b954594996fe",
+  "note": "新浪 K 线不复权收盘，核对腾讯"
+ },
+ "em_513630_fqt0": {
+  "error": "failed https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513630&klt=101&fqt=0&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f53,f57&lmt=10000: Remote end closed connection without",
+  "fetched_at": "2026-11-30T15:18:43Z"
+ },
+ "jbgk_513630": {
+  "url": "https://fundf10.eastmoney.com/jbgk_513630.html",
+  "fetched_at": "2026-11-30T15:18:45Z",
+  "sha256_text": "cb573938a3a618cf3fc880b41e4a0296b192c08ceab3baaca985c768ae983293"
+ },
+ "fhsp_513630": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513630.html",
+  "fetched_at": "2026-11-30T15:18:47Z",
+  "dividends": 12,
+  "splits": 0
+ },
+ "nav_513630": {
+  "url": "https://fund.eastmoney.com/pingzhongdata/513630.js",
+  "fetched_at": "2026-11-30T15:18:49Z",
+  "rows": 725,
+  "first": "2023-11-23",
+  "last": "2026-11-27",
+  "sha256_rows": "c4847688502fb098f9a7c011bb6a8bde157c7409af6ab574decc65d0b3e2319f",
+  "note": "天天基金单位净值：date, 单位净值, 当日分红说明 unitMoney"
+ },
+ "tx_159545_daily": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sz159545,day,2021-01-01,2021-12-31,640,",
+  "fetched_at": "2026-11-30T15:19:00Z",
+  "rows": 637,
+  "first": "2024-04-15",
+  "last": "2026-11-27",
+  "sha256_rows": "07eff8fc04fcaa0e45220ea57ae40d1771a041cb3aee86614f88f7a890024b35",
+  "note": "腾讯 newfqkline 不复权日线：date, open, close, high, low, 成交量(手), 成交额(万元)"
+ },
+ "sina_159545_daily": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz159545&scale=240&ma=no&datalen=3000",
+  "fetched_at": "2026-11-30T15:19:02Z",
+  "rows": 637,
+  "first": "2024-04-15",
+  "last": "2026-11-27",
+  "sha256_rows": "0af616bcb156c21514956596b778982a52fc1944ab1aa3e8163e3a30af2d2b0b",
+  "note": "新浪 K 线不复权收盘，核对腾讯"
+ },
+ "em_159545_fqt0": {
+  "error": "failed https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159545&klt=101&fqt=0&beg=20100101&end=20261127&fields1=f1,f2,f3&fields2=f51,f53,f57&lmt=10000: Remote end closed connection without",
+  "fetched_at": "2026-11-30T15:19:12Z"
+ },
+ "jbgk_159545": {
+  "url": "https://fundf10.eastmoney.com/jbgk_159545.html",
+  "fetched_at": "2026-11-30T15:19:14Z",
+  "sha256_text": "c386736be00231f5a3c18fcb5112f8f66e1486b4137523cf6363c6eb76190460"
+ },
+ "fhsp_159545": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159545.html",
+  "fetched_at": "2026-11-30T15:19:17Z",
+  "dividends": 10,
+  "splits": 0
+ },
+ "nav_159545": {
+  "url": "https://fund.eastmoney.com/pingzhongdata/159545.js",
+  "fetched_at": "2026-11-30T15:19:19Z",
+  "rows": 644,
+  "first": "2024-03-27",
+  "last": "2026-11-27",
+  "sha256_rows": "17f4200777977f66d3f06469913ed5683ccafccf534de38551ae59d1ab8c5e4e",
+  "note": "天天基金单位净值：date, 单位净值, 当日分红说明 unitMoney"
+ },
+ "tx_513530_daily": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sh513530,day,2021-01-01,2021-12-31,640,",
+  "fetched_at": "2026-11-30T15:19:38Z",
+  "rows": 1115,
+  "first": "2022-04-25",
+  "last": "2026-11-27",
+  "sha256_rows": "8ef867820a5a8b8d81f2f3eece3fd7344d33d3d1734b161eec1fbc1af4ae4e5f",
+  "note": "腾讯 newfqkline 不复权日线：date, open, close, high, low, 成交量(手), 成交额(万元)"
+ },
+ "sina_513530_daily": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh513530&scale=240&ma=no&datalen=3000",
+  "fetched_at": "2026-11-30T15:19:40Z",
+  "rows": 1115,
+  "first": "2022-04-25",
+  "last": "2026-11-27",
+  "sha256_rows": "1b9560fce92156078bb835dbcc0adfd4364ed93082bbc2e811c7b658b023d557",
+  "note": "新浪 K 线不复权收盘，核对腾讯"
+ },
+ "em_513530_fqt0": {
+  "error": "skipped after 2 consecutive failures",
+  "fetched_at": "2026-11-30T15:19:41Z"
+ },
+ "jbgk_513530": {
+  "url": "https://fundf10.eastmoney.com/jbgk_513530.html",
+  "fetched_at": "2026-11-30T15:19:42Z",
+  "sha256_text": "7ea6d9886db482734653ac3381c4b17af4d60998d8294bfa0aa1de24305f248b"
+ },
+ "fhsp_513530": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513530.html",
+  "fetched_at": "2026-11-30T15:19:45Z",
+  "dividends": 18,
+  "splits": 0
+ },
+ "nav_513530": {
+  "url": "https://fund.eastmoney.com/pingzhongdata/513530.js",
+  "fetched_at": "2026-11-30T15:19:47Z",
+  "rows": 1122,
+  "first": "2022-04-08",
+  "last": "2026-11-27",
+  "sha256_rows": "05804da258bd8f4b53696fb6623b3be2c5aec4b1d679149208a8c309cca1c8bd",
+  "note": "天天基金单位净值：date, 单位净值, 当日分红说明 unitMoney"
+ },
+ "tx_159691_daily": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sz159691,day,2021-01-01,2021-12-31,640,",
+  "fetched_at": "2026-11-30T15:20:01Z",
+  "rows": 873,
+  "first": "2023-04-21",
+  "last": "2026-11-27",
+  "sha256_rows": "89d4d8cf796146daa17131916933c26fb77b3cd4d42470af1e43202580b3b48c",
+  "note": "腾讯 newfqkline 不复权日线：date, open, close, high, low, 成交量(手), 成交额(万元)"
+ },
+ "sina_159691_daily": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz159691&scale=240&ma=no&datalen=3000",
+  "fetched_at": "2026-11-30T15:20:03Z",
+  "rows": 873,
+  "first": "2023-04-21",
+  "last": "2026-11-27",
+  "sha256_rows": "0d9d33ec3746269b494dc04fa1358f03843b36257455fe8a447bbb0a6cfb0d66",
+  "note": "新浪 K 线不复权收盘，核对腾讯"
+ },
+ "em_159691_fqt0": {
+  "error": "skipped after 2 consecutive failures",
+  "fetched_at": "2026-11-30T15:20:03Z"
+ },
+ "jbgk_159691": {
+  "url": "https://fundf10.eastmoney.com/jbgk_159691.html",
+  "fetched_at": "2026-11-30T15:20:05Z",
+  "sha256_text": "1295729ac5176fb462a9bf989b577f5a367282d979e9b7dbfcc615785528a15b"
+ },
+ "fhsp_159691": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159691.html",
+  "fetched_at": "2026-11-30T15:20:08Z",
+  "dividends": 2,
+  "splits": 0
+ },
+ "nav_159691": {
+  "url": "https://fund.eastmoney.com/pingzhongdata/159691.js",
+  "fetched_at": "2026-11-30T15:20:09Z",
+  "rows": 880,
+  "first": "2023-03-30",
+  "last": "2026-11-27",
+  "sha256_rows": "6f6b5c6867c81987357d90fe0333af7bf3a0ff83c7eb8b717e186afeb8c91b23",
+  "note": "天天基金单位净值：date, 单位净值, 当日分红说明 unitMoney"
+ },
+ "tx_513920_daily": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sh513920,day,2021-01-01,2021-12-31,640,",
+  "fetched_at": "2026-11-30T15:20:22Z",
+  "rows": 700,
+  "first": "2024-01-05",
+  "last": "2026-11-27",
+  "sha256_rows": "ac675682eb9894184c60fc6c18b8e23c9516f4bfd56fdc56fa07dd260c6d2bd8",
+  "note": "腾讯 newfqkline 不复权日线：date, open, close, high, low, 成交量(手), 成交额(万元)"
+ },
+ "sina_513920_daily": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh513920&scale=240&ma=no&datalen=3000",
+  "fetched_at": "2026-11-30T15:20:24Z",
+  "rows": 700,
+  "first": "2024-01-05",
+  "last": "2026-11-27",
+  "sha256_rows": "5b129a837d756198ea308c50fb1e82553fc402ac213847288a46719e4fa4bb86",
+  "note": "新浪 K 线不复权收盘，核对腾讯"
+ },
+ "em_513920_fqt0": {
+  "error": "skipped after 2 consecutive failures",
+  "fetched_at": "2026-11-30T15:20:24Z"
+ },
+ "jbgk_513920": {
+  "url": "https://fundf10.eastmoney.com/jbgk_513920.html",
+  "fetched_at": "2026-11-30T15:20:26Z",
+  "sha256_text": "18f2d69cad7f18e11075a428d83920a84811b9deba7ea3ed9b9d019b77bccfce"
+ },
+ "fhsp_513920": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513920.html",
+  "fetched_at": "2026-11-30T15:20:28Z",
+  "dividends": 7,
+  "splits": 0
+ },
+ "nav_513920": {
+  "url": "https://fund.eastmoney.com/pingzhongdata/513920.js",
+  "fetched_at": "2026-11-30T15:20:30Z",
+  "rows": 706,
+  "first": "2023-12-20",
+  "last": "2026-11-27",
+  "sha256_rows": "bf0c9c852d5dd3ceb06fe6927a0e1e63c006d8bd95228c63d1e5bea5aa24a405",
+  "note": "天天基金单位净值：date, 单位净值, 当日分红说明 unitMoney"
+ },
+ "tx_513690_daily": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sh513690,day,2021-01-01,2021-12-31,640,",
+  "fetched_at": "2026-11-30T15:20:45Z",
+  "rows": 1341,
+  "first": "2021-05-20",
+  "last": "2026-11-27",
+  "sha256_rows": "2d9ebcf9ecec93e94441a4356adabc1fdf00c7f6d0d407383b0760c940274f12",
+  "note": "腾讯 newfqkline 不复权日线：date, open, close, high, low, 成交量(手), 成交额(万元)"
+ },
+ "sina_513690_daily": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh513690&scale=240&ma=no&datalen=3000",
+  "fetched_at": "2026-11-30T15:20:47Z",
+  "rows": 1341,
+  "first": "2021-05-20",
+  "last": "2026-11-27",
+  "sha256_rows": "bfc7ae50c05ec4a74c9a3835a90f1417fff596aa48def4febc75f9412840e6f2",
+  "note": "新浪 K 线不复权收盘，核对腾讯"
+ },
+ "em_513690_fqt0": {
+  "error": "skipped after 2 consecutive failures",
+  "fetched_at": "2026-11-30T15:20:48Z"
+ },
+ "jbgk_513690": {
+  "url": "https://fundf10.eastmoney.com/jbgk_513690.html",
+  "fetched_at": "2026-11-30T15:20:49Z",
+  "sha256_text": "6407035a1fa2be840046f50407bdf5df11f172926bac037382345ae72360e236"
+ },
+ "fhsp_513690": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513690.html",
+  "fetched_at": "2026-11-30T15:20:52Z",
+  "dividends": 4,
+  "splits": 0
+ },
+ "nav_513690": {
+  "url": "https://fund.eastmoney.com/pingzhongdata/513690.js",
+  "fetched_at": "2026-11-30T15:20:54Z",
+  "rows": 1348,
+  "first": "2021-05-11",
+  "last": "2026-11-27",
+  "sha256_rows": "1fa3ff4179ae304d1b5157acf89c3c402be58193f6bdf32cb03e30fee47c5a72",
+  "note": "天天基金单位净值：date, 单位净值, 当日分红说明 unitMoney"
+ },
+ "tx_513820_daily": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sh513820,day,2021-01-01,2021-12-31,640,",
+  "fetched_at": "2026-11-30T15:21:11Z",
+  "rows": 617,
+  "first": "2024-05-16",
+  "last": "2026-11-27",
+  "sha256_rows": "d707e2bc8ed0522d4b570a2ad292af73b1c0c8cdb64d5bd152591c5be2f731c1",
+  "note": "腾讯 newfqkline 不复权日线：date, open, close, high, low, 成交量(手), 成交额(万元)"
+ },
+ "sina_513820_daily": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sh513820&scale=240&ma=no&datalen=3000",
+  "fetched_at": "2026-11-30T15:21:12Z",
+  "rows": 617,
+  "first": "2024-05-16",
+  "last": "2026-11-27",
+  "sha256_rows": "d5f2c61b5394e1072e9281302eb2a4e4c09bc19d66aac371cec8bd57d4123780",
+  "note": "新浪 K 线不复权收盘，核对腾讯"
+ },
+ "em_513820_fqt0": {
+  "error": "skipped after 2 consecutive failures",
+  "fetched_at": "2026-11-30T15:21:13Z"
+ },
+ "jbgk_513820": {
+  "url": "https://fundf10.eastmoney.com/jbgk_513820.html",
+  "fetched_at": "2026-11-30T15:21:14Z",
+  "sha256_text": "1e01ae7225ba9acbdab71b7d0cfc69e6f8a7ee1e9543efe1fb8b402e10a6942f"
+ },
+ "fhsp_513820": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513820.html",
+  "fetched_at": "2026-11-30T15:21:17Z",
+  "dividends": 29,
+  "splits": 0
+ },
+ "nav_513820": {
+  "url": "https://fund.eastmoney.com/pingzhongdata/513820.js",
+  "fetched_at": "2026-11-30T15:21:18Z",
+  "rows": 623,
+  "first": "2024-04-24",
+  "last": "2026-11-27",
+  "sha256_rows": "5c65c13520ce5ba167d3e67e88454d07c11bbf0383b42757b915b70ef743cfba",
+  "note": "天天基金单位净值：date, 单位净值, 当日分红说明 unitMoney"
+ },
+ "tx_159331_daily": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sz159331,day,2021-01-01,2021-12-31,640,",
+  "fetched_at": "2026-11-30T15:21:33Z",
+  "rows": 563,
+  "first": "2024-08-01",
+  "last": "2026-11-27",
+  "sha256_rows": "2580959d0f33670060e867c88271c9a9add1a7b95dce0c37b77fdf3b2307a3bf",
+  "note": "腾讯 newfqkline 不复权日线：date, open, close, high, low, 成交量(手), 成交额(万元)"
+ },
+ "sina_159331_daily": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz159331&scale=240&ma=no&datalen=3000",
+  "fetched_at": "2026-11-30T15:21:34Z",
+  "rows": 563,
+  "first": "2024-08-01",
+  "last": "2026-11-27",
+  "sha256_rows": "86992001c1ef6d02c59abcb0a81631fe52fda93c38b9b3bafb51411ce8aa1078",
+  "note": "新浪 K 线不复权收盘，核对腾讯"
+ },
+ "em_159331_fqt0": {
+  "error": "skipped after 2 consecutive failures",
+  "fetched_at": "2026-11-30T15:21:35Z"
+ },
+ "jbgk_159331": {
+  "url": "https://fundf10.eastmoney.com/jbgk_159331.html",
+  "fetched_at": "2026-11-30T15:21:36Z",
+  "sha256_text": "a5d670a86578efab8f47b1029a254b543855b6e3c206e6022e66e8fc4faf06a3"
+ },
+ "fhsp_159331": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159331.html",
+  "fetched_at": "2026-11-30T15:21:39Z",
+  "dividends": 28,
+  "splits": 0
+ },
+ "nav_159331": {
+  "url": "https://fund.eastmoney.com/pingzhongdata/159331.js",
+  "fetched_at": "2026-11-30T15:21:40Z",
+  "rows": 566,
+  "first": "2024-07-23",
+  "last": "2026-11-27",
+  "sha256_rows": "a9a02347bb5bf6424ecf53b118e955955743f9c92427b56a93c5216baa7a4a4a",
+  "note": "天天基金单位净值：date, 单位净值, 当日分红说明 unitMoney"
+ },
+ "tx_159302_daily": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sz159302,day,2021-01-01,2021-12-31,640,",
+  "fetched_at": "2026-11-30T15:21:52Z",
+  "rows": 541,
+  "first": "2024-09-02",
+  "last": "2026-11-27",
+  "sha256_rows": "0fd0bbee37d291f725bbca2c2b92a655047a08dd717b729a0a57b903f61acd28",
+  "note": "腾讯 newfqkline 不复权日线：date, open, close, high, low, 成交量(手), 成交额(万元)"
+ },
+ "sina_159302_daily": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz159302&scale=240&ma=no&datalen=3000",
+  "fetched_at": "2026-11-30T15:21:54Z",
+  "rows": 541,
+  "first": "2024-09-02",
+  "last": "2026-11-27",
+  "sha256_rows": "3c566313a8d8ff2d5a691bad06a33a9c2353d7bdd621d65a4fd080ee482f25b5",
+  "note": "新浪 K 线不复权收盘，核对腾讯"
+ },
+ "em_159302_fqt0": {
+  "error": "skipped after 2 consecutive failures",
+  "fetched_at": "2026-11-30T15:21:54Z"
+ },
+ "jbgk_159302": {
+  "url": "https://fundf10.eastmoney.com/jbgk_159302.html",
+  "fetched_at": "2026-11-30T15:21:56Z",
+  "sha256_text": "0cb4591ab88e350a67649c33b04d7488a03cd12bc4a56d73795d462a03134dfb"
+ },
+ "fhsp_159302": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159302.html",
+  "fetched_at": "2026-11-30T15:21:59Z",
+  "dividends": 0,
+  "splits": 0
+ },
+ "nav_159302": {
+  "url": "https://fund.eastmoney.com/pingzhongdata/159302.js",
+  "fetched_at": "2026-11-30T15:22:00Z",
+  "rows": 543,
+  "first": "2024-08-23",
+  "last": "2026-11-27",
+  "sha256_rows": "536f2fbbbc691471ecfdfc62ac56070489cc4cd7faa46869a1e46f446ece0313",
+  "note": "天天基金单位净值：date, 单位净值, 当日分红说明 unitMoney"
+ },
+ "tx_159920_daily": {
+  "url": "https://web.ifzq.gtimg.cn/appstock/app/newfqkline/get?param=sz159920,day,2012-01-01,2012-12-31,640,",
+  "fetched_at": "2026-11-30T15:22:42Z",
+  "rows": 3426,
+  "first": "2012-10-22",
+  "last": "2026-11-27",
+  "sha256_rows": "2c74cd6ba3801acb1a4f544cd3973917e24543e0d7a8022503a762db70592dab",
+  "note": "腾讯 newfqkline 不复权日线：date, open, close, high, low, 成交量(手), 成交额(万元)"
+ },
+ "sina_159920_daily": {
+  "url": "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz159920&scale=240&ma=no&datalen=3000",
+  "fetched_at": "2026-11-30T15:22:46Z",
+  "rows": 2999,
+  "first": "2014-07-28",
+  "last": "2026-11-27",
+  "sha256_rows": "5ead2fe29f6c647b6f015557840eb48b29edcd9674d4302258c5d3303e331c77",
+  "note": "新浪 K 线不复权收盘，核对腾讯"
+ },
+ "em_159920_fqt0": {
+  "error": "skipped after 2 consecutive failures",
+  "fetched_at": "2026-11-30T15:22:47Z"
+ },
+ "jbgk_159920": {
+  "url": "https://fundf10.eastmoney.com/jbgk_159920.html",
+  "fetched_at": "2026-11-30T15:22:48Z",
+  "sha256_text": "9fe3f875e0e60f51984baee159edfc40c219bba8d9d3d6b5500d59da89a208c6"
+ },
+ "fhsp_159920": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159920.html",
+  "fetched_at": "2026-11-30T15:22:51Z",
+  "dividends": 1,
+  "splits": 0
+ },
+ "nav_159920": {
+  "url": "https://fund.eastmoney.com/pingzhongdata/159920.js",
+  "fetched_at": "2026-11-30T15:22:52Z",
+  "rows": 3446,
+  "first": "2012-08-09",
+  "last": "2026-11-27",
+  "sha256_rows": "1f1e14d91e883af7c4d1fd80f0cdf28a0504eaf94c308a1492fbad498076e229",
+  "note": "天天基金单位净值：date, 单位净值, 当日分红说明 unitMoney"
+ },
+ "csi_h20914": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20914&startDate=20000101&endDate=20261127",
+  "fetched_at": "2026-11-30T15:24:55Z",
+  "rows": 3001,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "3897ff196ddb438ea6b7a74e8c3f55cafbdfb26e45b0e893c42a1b57b59709d1",
+  "note": "中证港股通高股息投资全收益指数"
+ },
+ "csi_h20915": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20915&startDate=20000101&endDate=20261127",
+  "fetched_at": "2026-11-30T15:25:15Z",
+  "rows": 3001,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "d517577ae2a22bb56ce79ae8e93c96aadc4d53caf8cadcc9965036da2769bd31",
+  "note": "中证港股通高股息投资人民币全收益指数"
+ },
+ "csi_930914": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=930914&startDate=20000101&endDate=20261127",
+  "fetched_at": "2026-11-30T15:25:27Z",
+  "rows": 3001,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "1132cdcb80ec750e867e7b5d19f7d42562520beb0658734737d9761b1ec77386",
+  "note": "中证港股通高股息投资指数"
+ },
+ "csi_930915": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=930915&startDate=20000101&endDate=20261127",
+  "fetched_at": "2026-11-30T15:26:07Z",
+  "rows": 3001,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "36f02bffbc380649e69c8a741cb76affc015c56e35ae0210f8503197b551f3c3",
+  "note": "中证港股通高股息投资人民币指数"
+ },
+ "csi_930839": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=930839&startDate=20000101&endDate=20261127",
+  "fetched_at": "2026-11-30T15:26:31Z",
+  "rows": 2997,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "544ff149ed270a50c20e9dce19f490b91d5640adb8f911db238f5142e9fea7f1",
+  "note": "中证港股通高股息精选指数"
+ },
+ "csi_930840": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=930840&startDate=20000101&endDate=20261127",
+  "fetched_at": "2026-11-30T15:27:27Z",
+  "rows": 2997,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "7da374f5124e6448045fe1839fcc340257488398a8f1a0b47a8eb4c0da907197",
+  "note": "中证港股通高股息精选人民币指数"
+ },
+ "csi_h20839": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20839&startDate=20000101&endDate=20261127",
+  "fetched_at": "2026-11-30T15:27:39Z",
+  "rows": 2997,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "91cdea259b29dc0487273f491b782480a3b91cb3a7c609901aadfdacfe7591b3",
+  "note": "中证港股通高股息精选全收益指数"
+ },
+ "csi_h20840": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20840&startDate=20000101&endDate=20261127",
+  "fetched_at": "2026-11-30T15:27:55Z",
+  "rows": 2997,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "3a26eb43f6cbb283ba0f2ecd1c8b4fc65ceaa2d2a9681fe8ce600087f2aa8f9d",
+  "note": "中证港股通高股息精选人民币全收益指数"
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "907631c545c7329ce146c4d634c2d967b405af7e399f23ddbf0f5f117992d07b",
+  "written_at": "2026-11-30T15:27:57Z",
+  "end": "2026-11-27"
+ },
+ "_reused": {
+  "path": "docs/research/hk-timing-2026-11-30/inputs.json.gz",
+  "keys": [
+   "yahoo_hsi_daily",
+   "em_2800_fqt0",
+   "em_2800_fqt2",
+   "em_hsigtri_daily"
+  ],
+  "note": "L-083 快照：恒指价格 + 盈富分红 = 恒指含息近似（L-098 口径）；HSIGTRI 2019-08 起"
+ }
+}
