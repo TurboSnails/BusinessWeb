@@ -1,4 +1,6 @@
-// PlanDocument v1：唯一领域契约（docs/reviews/2026-11-14-my-plan-spec.md §3）。
+// PlanDocument：唯一领域契约（docs/reviews/2026-11-14-my-plan-spec.md §3）。
+// v2（2026-12）：配置类别与研究持仓加 exposure（定价币种 / 市场），研究持仓 candidateRef 可指向候选池全部五个市场。
+// v1 文档在 parsePlanDocument 里无损升级（exposure 补 null），本机键名不变；下次保存时写成 v2。
 // Day / Answers / Route 复用 invest-start，不另定义冲突名。
 import type { Answers, Day, Route } from '../invest-start/types'
 import type { Money, Yuan } from './money'
@@ -29,6 +31,22 @@ export type PlanReview = {
   mode: 'calendar-check-band-act' | 'calendar-rebalance'
 }
 
+/** 定价币种：资产价格由哪种货币决定（不是用什么币买）。XAU = 黄金，按美元定价计入外币 */
+export type ExposureCurrency = 'CNY' | 'USD' | 'HKD' | 'XAU' | 'OTHER'
+/** 市场：标的所在 / 跟踪的市场 */
+export type ExposureMarket = 'cn' | 'hk' | 'us' | 'other'
+/** 本人标注；null 表示没标，页面按候选代码或类别名推断并注明「推断」 */
+export type Exposure = { currency: ExposureCurrency | null; market: ExposureMarket | null }
+
+export const EXPOSURE_CURRENCIES: readonly ExposureCurrency[] = ['CNY', 'USD', 'HKD', 'XAU', 'OTHER']
+export const EXPOSURE_MARKETS: readonly ExposureMarket[] = ['cn', 'hk', 'us', 'other']
+export const emptyExposure = (): Exposure => ({ currency: null, market: null })
+
+/** 交易地（证券实际挂牌的市场） */
+export type Venue = 'cn' | 'hk' | 'us'
+/** 候选池市场：标普 us / 纳指 ndx / 美股非标普 adr 都在美股交易 */
+export type CandidateRefMarket = 'cn' | 'hk' | 'us' | 'adr' | 'ndx'
+
 export type Allocation = {
   id: string
   label: string
@@ -36,15 +54,19 @@ export type Allocation = {
   relativeBandBps: number | null
   mark: Mark
   riskTags: string[]
+  exposure: Exposure
 }
 
 export type ResearchPosition = {
   id: string
   label: string
   mark: Mark
-  instrument: { market: 'cn' | 'hk' | 'us'; code: string } | null
-  candidateRef: { market: 'cn' | 'hk' | 'us'; code: string } | null
+  /** 实际持有的证券（交易地 + 代码） */
+  instrument: { market: Venue; code: string } | null
+  /** 关联的候选池条目（market:code 与候选池键一致），用来带出决策记录 */
+  candidateRef: { market: CandidateRefMarket; code: string } | null
   riskTags: string[]
+  exposure: Exposure
 }
 
 export type Contribution = {
@@ -86,8 +108,10 @@ export type AnnualReview = {
   nextVerification: string
 }
 
+export const PLAN_SCHEMA_VERSION = 2
+
 export interface PlanDocument {
-  schemaVersion: 1
+  schemaVersion: 2
   id: string
   localRevision: number
   createdAt: Instant
@@ -153,7 +177,7 @@ export const DEFAULT_RELATIVE_BAND_BPS = 2500
 export function createEmptyPlan(now: Instant, id: string): PlanDocument {
   const emptyMark: Mark = { value: null, asOf: null, source: 'manual', verifiedAt: null }
   return {
-    schemaVersion: 1,
+    schemaVersion: PLAN_SCHEMA_VERSION,
     id,
     localRevision: 1,
     createdAt: now,

@@ -1,0 +1,250 @@
+// 组合视图：按定价币种 / 市场看投资资产（配置类别 + 研究持仓；应急备用金不算）。
+// 金额一律是本人按估值日折好的人民币（FX_HINT），本页不换汇、不联网；敞口只是把同一批人民币金额换个维度分组。
+// 来源优先级：本人标注 → 研究持仓的交易地（关联候选或证券代码）→ 按类别名推断 → 未标注。推断与未标注都在页面上写明。
+import { matchRiskAsset, type RiskAssetId } from '../plan/riskContribution'
+import { runAllStressScenarios, type StressResult } from '../plan/stressTest'
+import { classifyAllocation } from './equityShare'
+import { yuanToFen } from './money'
+import type {
+  Allocation,
+  CandidateRefMarket,
+  Day,
+  ExposureCurrency,
+  ExposureMarket,
+  Mark,
+  PlanDocument,
+  ResearchPosition,
+  Venue,
+} from './types'
+
+export const CURRENCY_LABEL: Record<ExposureCurrency, string> = {
+  CNY: '人民币',
+  USD: '美元',
+  HKD: '港币',
+  XAU: '黄金（美元定价）',
+  OTHER: '其他外币',
+}
+
+export const MARKET_LABEL: Record<ExposureMarket, string> = {
+  cn: '中国内地',
+  hk: '中国香港',
+  us: '美国',
+  other: '其他 / 全球',
+}
+
+export type ExposureSource = 'manual' | 'instrument' | 'name' | 'unknown'
+export const SOURCE_LABEL: Record<ExposureSource, string> = {
+  manual: '本人标注',
+  instrument: '按证券交易地',
+  name: '按名称推断',
+  unknown: '未标注',
+}
+
+export const candidateVenue = (market: CandidateRefMarket): Venue => (market === 'cn' ? 'cn' : market === 'hk' ? 'hk' : 'us')
+
+const VENUE_EXPOSURE: Record<Venue, { currency: ExposureCurrency; market: ExposureMarket }> = {
+  cn: { currency: 'CNY', market: 'cn' },
+  hk: { currency: 'HKD', market: 'hk' },
+  us: { currency: 'USD', market: 'us' },
+}
+
+// 先查这几条（matchRiskAsset 会把「美债」当境内债券、认不出纳指），再退回风险透视的资产表
+const NAME_RULES: { re: RegExp; currency: ExposureCurrency; market: ExposureMarket }[] = [
+  { re: /黄金|金ETF|Gold/i, currency: 'XAU', market: 'other' },
+  { re: /美债|美国国债|美元债|美元货币/, currency: 'USD', market: 'us' },
+  { re: /纳指|纳斯达克|标普|道琼斯|美股|S&P|SPX|NDX|QQQ/i, currency: 'USD', market: 'us' },
+  { re: /恒生|恒科|港股|H股|港币/, currency: 'HKD', market: 'hk' },
+  { re: /日经|日本|德国|欧洲|印度|越南|全球|MSCI/i, currency: 'OTHER', market: 'other' },
+]
+
+const ASSET_EXPOSURE: Record<RiskAssetId, { currency: ExposureCurrency; market: ExposureMarket }> = {
+  dividend: { currency: 'CNY', market: 'cn' },
+  bond: { currency: 'CNY', market: 'cn' },
+  csi300: { currency: 'CNY', market: 'cn' },
+  sp500: { currency: 'USD', market: 'us' },
+  hstech: { currency: 'HKD', market: 'hk' },
+  gold: { currency: 'XAU', market: 'other' },
+}
+
+const CNY_CASH = /现金|存款|货币基金|余额宝|理财|国债|国开|沪深|中证|上证|深证|创业板|科创|A股/
+
+export function inferExposureFromName(label: string): { currency: ExposureCurrency; market: ExposureMarket } | null {
+  const text = label.trim()
+  if (!text) return null
+  for (const r of NAME_RULES) if (r.re.test(text)) return { currency: r.currency, market: r.market }
+  const asset = matchRiskAsset(text)
+  if (asset) return ASSET_EXPOSURE[asset]
+  if (CNY_CASH.test(text)) return { currency: 'CNY', market: 'cn' }
+  return null
+}
+
+type Row = Pick<Allocation, 'label' | 'exposure'> & Partial<Pick<ResearchPosition, 'instrument' | 'candidateRef'>>
+
+export type ResolvedExposure = {
+  currency: ExposureCurrency | null
+  market: ExposureMarket | null
+  currencySource: ExposureSource
+  marketSource: ExposureSource
+}
+
+/** 单行的有效敞口：每个维度各自按「本人标注 → 交易地 → 名称」取第一个有的 */
+export function resolveExposure(row: Row): ResolvedExposure {
+  const venue = row.instrument?.market ?? (row.candidateRef ? candidateVenue(row.candidateRef.market) : null)
+  const byVenue = venue ? VENUE_EXPOSURE[venue] : null
+  const byName = inferExposureFromName(row.label)
+  const pick = <T>(manual: T | null, venueValue: T | undefined, nameValue: T | undefined): [T | null, ExposureSource] => {
+    if (manual !== null) return [manual, 'manual']
+    if (venueValue !== undefined) return [venueValue, 'instrument']
+    if (nameValue !== undefined) return [nameValue, 'name']
+    return [null, 'unknown']
+  }
+  const [currency, currencySource] = pick(row.exposure.currency, byVenue?.currency, byName?.currency)
+  const [market, marketSource] = pick(row.exposure.market, byVenue?.market, byName?.market)
+  return { currency, market, currencySource, marketSource }
+}
+
+export type Bucket<K extends string> = { key: K | 'unknown'; fen: bigint; bps: number; labels: string[] }
+
+export type ExposureView =
+  | { state: 'empty'; reason: string }
+  | {
+      state: 'ok'
+      totalFen: bigint
+      byCurrency: Bucket<ExposureCurrency>[]
+      byMarket: Bucket<ExposureMarket>[]
+      /** 非人民币定价（美元、港币、黄金、其他外币）占全部已记金额的比例；未标注的不算外币 */
+      foreignBps: number
+      /** 用了推断（交易地或名称）的行 */
+      inferred: string[]
+      /** 还没填金额、没计入的行 */
+      missingAmount: string[]
+      /** 只记了合计、拆不出币种和市场的部分 */
+      totalOnly: string[]
+      asOf: Day | null
+      undated: boolean
+    }
+
+type Item = { label: string; fen: bigint; mark: Mark; exposure: ResolvedExposure | null }
+
+function fenOf(mark: Mark): bigint | null {
+  return mark.value ? yuanToFen(mark.value.amount) : null
+}
+
+function bucketize<K extends string>(items: Item[], keyOf: (e: ResolvedExposure) => K | null, order: readonly K[], total: bigint): Bucket<K>[] {
+  const map = new Map<K | 'unknown', Bucket<K>>()
+  for (const it of items) {
+    const key = (it.exposure ? keyOf(it.exposure) : null) ?? 'unknown'
+    const b = map.get(key) ?? { key, fen: 0n, bps: 0, labels: [] }
+    b.fen += it.fen
+    b.labels.push(it.label)
+    map.set(key, b)
+  }
+  const keys: (K | 'unknown')[] = [...order, 'unknown']
+  return keys
+    .map(k => map.get(k))
+    .filter((b): b is Bucket<K> => !!b && b.fen > 0n)
+    .map(b => ({ ...b, bps: Number((b.fen * 10000n) / total) }))
+}
+
+const CURRENCY_ORDER: readonly ExposureCurrency[] = ['CNY', 'USD', 'HKD', 'XAU', 'OTHER']
+const MARKET_ORDER: readonly ExposureMarket[] = ['cn', 'hk', 'us', 'other']
+
+export function selectExposure(doc: PlanDocument): ExposureView {
+  const items: Item[] = []
+  const missingAmount: string[] = []
+  const inferred: string[] = []
+  const totalOnly: string[] = []
+  const add = (row: Row & { mark: Mark }): void => {
+    const fen = fenOf(row.mark)
+    if (fen === null) {
+      missingAmount.push(row.label)
+      return
+    }
+    if (fen === 0n) return
+    const exposure = resolveExposure(row)
+    if (
+      (exposure.currencySource === 'instrument' || exposure.currencySource === 'name') ||
+      (exposure.marketSource === 'instrument' || exposure.marketSource === 'name')
+    ) inferred.push(row.label)
+    items.push({ label: row.label, fen, mark: row.mark, exposure })
+  }
+  if (doc.core.length) doc.core.forEach(add)
+  else if (doc.coreTotalOnly?.value) {
+    const fen = fenOf(doc.coreTotalOnly)
+    if (fen && fen > 0n) {
+      totalOnly.push('配置底仓合计')
+      items.push({ label: '配置底仓合计', fen, mark: doc.coreTotalOnly, exposure: null })
+    }
+  }
+  if (doc.research.length) doc.research.forEach(add)
+  else if (doc.researchTotalOnly?.value) {
+    const fen = fenOf(doc.researchTotalOnly)
+    if (fen && fen > 0n) {
+      totalOnly.push('研究持仓合计')
+      items.push({ label: '研究持仓合计', fen, mark: doc.researchTotalOnly, exposure: null })
+    }
+  }
+  const totalFen = items.reduce((s, i) => s + i.fen, 0n)
+  if (totalFen <= 0n) {
+    return {
+      state: 'empty',
+      reason: missingAmount.length ? `还没有填金额：${missingAmount.join('、')}` : '还没有记录配置类别或研究持仓的金额',
+    }
+  }
+  const byCurrency = bucketize(items, e => e.currency, CURRENCY_ORDER, totalFen)
+  const byMarket = bucketize(items, e => e.market, MARKET_ORDER, totalFen)
+  const foreignFen = byCurrency.filter(b => b.key !== 'CNY' && b.key !== 'unknown').reduce((s, b) => s + b.fen, 0n)
+  const days = items.map(i => i.mark.asOf).filter((d): d is Day => !!d).sort()
+  return {
+    state: 'ok',
+    totalFen,
+    byCurrency,
+    byMarket,
+    foreignBps: Number((foreignFen * 10000n) / totalFen),
+    inferred,
+    missingAmount,
+    totalOnly,
+    asOf: days[0] ?? null,
+    undated: days.length < items.length || items.some(i => i.mark.source === 'legacy'),
+  }
+}
+
+// ── 历史情景压力测试（复用投资计划页的 stressTest）：按类别名对到资产；股票类认不出时按市场宽基近似 ──
+
+const PROXY_NAME: Partial<Record<ExposureMarket, string>> = { cn: 'A股宽基', us: '标普500', hk: '恒生科技' }
+
+export type StressInputRow = { name: string; weight: number; proxy: string | null }
+
+/** 压力测试的输入行：名称能对上就用原名；股票类 / 研究持仓对不上时，用「市场宽基」近似并注明 */
+export function stressInputs(doc: PlanDocument): StressInputRow[] {
+  const rows: StressInputRow[] = []
+  const push = (row: Row & { mark: Mark; riskTags?: string[] }, isResearch: boolean): void => {
+    const fen = fenOf(row.mark)
+    if (fen === null || fen <= 0n) return
+    const weight = Number(fen)
+    if (matchRiskAsset(row.label)) {
+      rows.push({ name: row.label, weight, proxy: null })
+      return
+    }
+    const e = resolveExposure(row)
+    if (e.currency === 'XAU') {
+      rows.push({ name: `${row.label}（按黄金）`, weight, proxy: '黄金' })
+      return
+    }
+    const equity = isResearch || classifyAllocation(row.label, row.riskTags ?? []) === 'equity'
+    const proxy = equity && e.market ? PROXY_NAME[e.market] : undefined
+    if (proxy) rows.push({ name: `${row.label}（按${proxy}近似）`, weight, proxy })
+    else rows.push({ name: row.label, weight, proxy: null })
+  }
+  doc.core.forEach(r => push(r, false))
+  doc.research.forEach(r => push(r, true))
+  return rows
+}
+
+export function selectStress(doc: PlanDocument): { results: StressResult[]; proxied: StressInputRow[] } | null {
+  const inputs = stressInputs(doc)
+  if (!inputs.length) return null
+  const results = runAllStressScenarios(inputs.map(r => ({ name: r.name, weight: r.weight })))
+  if (results.every(r => r.portfolioReturn == null)) return null
+  return { results, proxied: inputs.filter(r => r.proxy) }
+}

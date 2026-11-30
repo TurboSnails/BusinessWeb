@@ -3,7 +3,7 @@ import { localToday } from '../invest-start/checks'
 import type { Day } from '../invest-start/types'
 import { parsePlanDocument } from './validation'
 import type { Instant, PlanDocument, ValidationIssue } from './types'
-import { PLAN_KEYS } from './types'
+import { PLAN_KEYS, PLAN_SCHEMA_VERSION } from './types'
 
 export type PlanRead = {
   mode: 'empty' | 'ready' | 'corrupt' | 'unavailable'
@@ -467,7 +467,7 @@ export function createPlanRepository(deps: PlanRepoDeps): PlanRepository {
             createdAt: latest.createdAt,
             localRevision: latest.localRevision + 1,
             updatedAt: deps.clock(),
-            schemaVersion: 1,
+            schemaVersion: PLAN_SCHEMA_VERSION,
           }
           const parsed = parseDoc(next)
           if (!parsed.ok) return { ok: false as const, reason: 'invalid' as const, issues: parsed.issues }
@@ -534,7 +534,7 @@ export function createPlanRepository(deps: PlanRepoDeps): PlanRepository {
               createdAt: local.createdAt,
               localRevision: local.localRevision + 1,
               updatedAt: deps.clock(),
-              schemaVersion: 1,
+              schemaVersion: PLAN_SCHEMA_VERSION,
             }
           } else {
             // 空本机：沿用导入文档 id/createdAt，revision 重置 1
@@ -542,7 +542,7 @@ export function createPlanRepository(deps: PlanRepoDeps): PlanRepository {
               ...stableClone(parsed.value),
               localRevision: 1,
               updatedAt: deps.clock(),
-              schemaVersion: 1,
+              schemaVersion: PLAN_SCHEMA_VERSION,
             }
           }
           void reason

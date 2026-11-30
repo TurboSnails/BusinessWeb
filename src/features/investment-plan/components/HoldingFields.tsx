@@ -1,0 +1,134 @@
+// 持仓行的两组附加字段：定价币种 / 市场（组合视图用），研究持仓的「关联候选」与决策记录摘要。
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { latestDecision } from '../../candidates/alertRules'
+import { MARKET_LABEL as CANDIDATE_MARKET_LABEL } from '../../candidates/markets'
+import { DECISION_ACTIONS, type CandidateItem } from '../../candidates/validation'
+import { CURRENCY_LABEL, MARKET_LABEL, resolveExposure, SOURCE_LABEL, candidateVenue } from '../exposure'
+import type { Allocation, Day, Exposure, ExposureCurrency, ExposureMarket, ResearchPosition } from '../types'
+import { EXPOSURE_CURRENCIES, EXPOSURE_MARKETS } from '../types'
+
+type Row = Pick<Allocation, 'id' | 'label' | 'exposure'> & Partial<Pick<ResearchPosition, 'instrument' | 'candidateRef'>>
+
+export function ExposureFields({ row, onChange }: { row: Row; onChange: (next: Exposure) => void }): JSX.Element {
+  const auto = resolveExposure({ ...row, exposure: { currency: null, market: null } })
+  const autoText = (value: string | null, source: keyof typeof SOURCE_LABEL): string =>
+    value ? `自动：${value}（${SOURCE_LABEL[source]}）` : '未标注'
+  return (
+    <div className="ip-exposure-fields">
+      <label className="ip-field">
+        <span>定价币种（组合视图用）</span>
+        <select
+          value={row.exposure.currency ?? ''}
+          onChange={e => onChange({ ...row.exposure, currency: (e.target.value || null) as ExposureCurrency | null })}
+        >
+          <option value="">{autoText(auto.currency && CURRENCY_LABEL[auto.currency], auto.currencySource)}</option>
+          {EXPOSURE_CURRENCIES.map(c => (
+            <option key={c} value={c}>
+              {CURRENCY_LABEL[c]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="ip-field">
+        <span>市场</span>
+        <select
+          value={row.exposure.market ?? ''}
+          onChange={e => onChange({ ...row.exposure, market: (e.target.value || null) as ExposureMarket | null })}
+        >
+          <option value="">{autoText(auto.market && MARKET_LABEL[auto.market], auto.marketSource)}</option>
+          {EXPOSURE_MARKETS.map(m => (
+            <option key={m} value={m}>
+              {MARKET_LABEL[m]}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  )
+}
+
+// 与 PlanDocument 的 CODE_RE 一致：存不进计划的代码不出现在下拉里
+const LINKABLE_CODE = /^[A-Za-z0-9.-]{1,24}$/
+
+const refKey = (ref: { market: string; code: string } | null | undefined): string => (ref ? `${ref.market}:${ref.code}` : '')
+
+/** 「关联候选」下拉 + 最新决策记录里的「什么情况说明我错了」与下次检查日 */
+export function CandidateLinkField({
+  row,
+  candidates,
+  today,
+  onLink,
+}: {
+  row: ResearchPosition
+  candidates: CandidateItem[]
+  today: Day
+  onLink: (item: CandidateItem | null) => void
+}): JSX.Element {
+  const key = refKey(row.candidateRef)
+  const linked = row.candidateRef ? candidates.find(c => c.market === row.candidateRef!.market && c.code === row.candidateRef!.code) : undefined
+  const decision = linked ? latestDecision(linked) : undefined
+  const due = !!decision && decision.nextCheck <= today
+  return (
+    <div className="ip-candidate-link">
+      <label className="ip-field">
+        <span>关联候选（候选池里的公司，带出决策记录）</span>
+        <select
+          value={key}
+          onChange={e => {
+            const next = candidates.find(c => `${c.market}:${c.code}` === e.target.value) ?? null
+            onLink(next)
+          }}
+        >
+          <option value="">不关联</option>
+          {row.candidateRef && !linked && <option value={key}>{`${CANDIDATE_MARKET_LABEL[row.candidateRef.market]} ${row.candidateRef.code}（已不在候选池）`}</option>}
+          {candidates.filter(c => LINKABLE_CODE.test(c.code)).map(c => (
+            <option key={`${c.market}:${c.code}`} value={`${c.market}:${c.code}`}>
+              {`${CANDIDATE_MARKET_LABEL[c.market]} ${c.code}${c.decisions?.length ? '' : '（无决策记录）'}`}
+            </option>
+          ))}
+        </select>
+      </label>
+      {!candidates.length && !row.candidateRef && (
+        <p className="ip-muted">
+          这台设备上的候选池是空的。先在<Link to="/candidates">候选池</Link>加入公司并写决策记录，这里就能关联。
+        </p>
+      )}
+      {row.candidateRef && !linked && (
+        <p className="ip-muted">关联的 {CANDIDATE_MARKET_LABEL[row.candidateRef.market]} {row.candidateRef.code} 不在这台设备的候选池里，读不到决策记录。</p>
+      )}
+      {linked && !decision && (
+        <p className="ip-muted">
+          这家还没有决策记录。去<Link to="/candidates">候选池</Link>写下「为什么买、什么情况说明我错了、下次检查日」。
+        </p>
+      )}
+      {decision && (
+        <div className={due ? 'ip-decision is-due' : 'ip-decision'} data-testid="ip-decision">
+          <p>
+            <strong>什么情况说明我错了：</strong>
+            {decision.wrong.trim() || '（没写）'}
+          </p>
+          <p>
+            <strong>下次检查日：</strong>
+            {decision.nextCheck}
+            {due ? '（已到，该复查了）' : ''}
+          </p>
+          <p className="ip-muted">
+            来自 {decision.at.slice(0, 10)} 的「{DECISION_ACTIONS[decision.action]}」记录 · 在<Link to="/candidates">候选池</Link>追加新版本
+          </p>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** 关联候选后的行：candidateRef 与候选池键一致，instrument 记交易地；标签还是默认值时换成代码 */
+export function linkCandidate(row: ResearchPosition, item: CandidateItem | null): ResearchPosition {
+  if (!item) return { ...row, candidateRef: null, instrument: null }
+  return {
+    ...row,
+    candidateRef: { market: item.market, code: item.code },
+    instrument: { market: candidateVenue(item.market), code: item.code },
+    label: row.label === '研究持仓' || !row.label.trim() ? item.code.slice(0, 80) : row.label,
+  }
+}

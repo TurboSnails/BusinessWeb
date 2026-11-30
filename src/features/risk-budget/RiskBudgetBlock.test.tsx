@@ -244,8 +244,8 @@ describe('风险预算读数 · 三地股票合计', () => {
     const doc = createEmptyPlan('2026-11-30T00:00:00.000Z', 'p')
     const m = (amount: string) => ({ value: { currency: 'CNY' as const, amount }, asOf: '2026-11-28', source: 'manual' as const, verifiedAt: '2026-11-28T00:00:00.000Z' })
     doc.core = [
-      { id: 's', label: '股票类', targetBps: null, relativeBandBps: null, mark: m('50.00'), riskTags: [] },
-      { id: 'b', label: '债券类', targetBps: null, relativeBandBps: null, mark: m('50.00'), riskTags: [] },
+      { id: 's', label: '股票类', targetBps: null, relativeBandBps: null, mark: m('50.00'), riskTags: [], exposure: { currency: null, market: null } },
+      { id: 'b', label: '债券类', targetBps: null, relativeBandBps: null, mark: m('50.00'), riskTags: [], exposure: { currency: null, market: null } },
     ]
     const base = { loss: null, lossMeta: null, cash: { kind: 'empty' as const, reason: '无' }, ratios: [], macro: [] }
     const { unmount } = render(<MemoryRouter><RiskBudgetView {...base} equityShare={selectEquityShare(doc)} /></MemoryRouter>)

@@ -5,6 +5,8 @@ import { bpsToPercent } from '../money'
 import type { PlanRepository, StorageLike } from '../repository'
 import type { Day, Instant } from '../types'
 import { LEGACY_STATUS_LABEL, START_STATUS_LABEL, writeReasonLabel } from '../uiLabels'
+import { hasLegacyUserData } from '../legacyImport'
+import { LegacyUnmappedNote } from './LegacyImportPanel'
 
 const defaultChoices = (
   now: Instant,
@@ -118,7 +120,7 @@ export function MigrationPreviewPanel({
         {preferStartImport ? '用自测结果建立计划' : '预览本机已有记录'}
       </h2>
       <p className="ip-muted">
-        不会自动保存。旧投资计划页是另一份独立记录；导入后在本页继续维护，旧页修改不会同步到这里。
+        不会自动保存。旧投资计划页现在是作者示例、不再保存填写；你以前在那里存下的记录还在本机，导入后在本页继续维护。
       </p>
       {!preview && (
         <div className="ip-actions">
@@ -321,6 +323,7 @@ export function MigrationPreviewPanel({
               )}
             </div>
           )}
+          {revealed && hasLegacyUserData(storage) && <LegacyUnmappedNote storage={storage} now={now} />}
           <label className="ip-check ip-check--required">
             <input
               type="checkbox"

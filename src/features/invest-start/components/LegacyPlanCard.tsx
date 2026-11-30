@@ -74,7 +74,7 @@ export function LegacyPlanCard({ legacy, onConfirm, onRevoke }: {
             ) : (
               <button type="button" className="tool-btn is-btn" onClick={onConfirm}>这些是我自己填的，显示金额</button>
             )}
-            <Link className="tool-btn is-btn" to="/investment-plan-2026">打开投资计划页</Link>
+            <Link className="tool-btn is-btn" to="/invest/my-plan?from=plan2026">复制到我的计划</Link>
           </div>
         </>
       )}
