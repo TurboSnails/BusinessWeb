@@ -12,6 +12,7 @@ import { buildRadar, RADAR_BOOK, RADAR_RULES, RADAR_VERSION, type Check, type Ex
 import { useCandidates } from '../features/candidates/useCandidates'
 import type { CandidateMarket } from '../features/candidates/validation'
 import { useUrlTab } from '../hooks/useUrlTab'
+import { fmtMoney, fmtMultiple, fmtPct } from '../utils/format'
 import '../styles/radar.css'
 
 type MarketFilter = 'all' | 'cn' | 'hk' | 'us'
@@ -19,8 +20,8 @@ const MARKET_FILTERS: readonly MarketFilter[] = ['all', 'cn', 'hk', 'us']
 const LANES: readonly Lane[] = ['value', 'growth']
 const MARKET_NAME: Record<'cn' | 'hk' | 'us', string> = { cn: 'A股', hk: '港股', us: '美股' }
 const SYMBOL: Record<string, string> = { CNY: '¥', HKD: 'HK$', USD: '$' }
-const money = (v: number, ccy: string) => `${SYMBOL[ccy] ?? ''}${v.toFixed(2)}`
-const pct = (v: number) => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(0)}%`
+const money = (v: number, ccy: string) => fmtMoney(v, { symbol: SYMBOL[ccy] ?? '' })
+const pct = (v: number) => fmtPct(v, { ratio: true, digits: 0, signed: true })
 const book = (file: string) => `/first-book/read/${encodeURIComponent(file)}`
 const companyHref = (venue: string, code: string) => `/research-notes/${venue}/${encodeURIComponent(code)}`
 
@@ -174,8 +175,8 @@ function CardMetrics({ r }: { r: RadarRow }): JSX.Element {
   return (
     <dl className="radar-card__metrics">
       <Metric k="现价">{money(r.item.px, r.item.ccy)}</Metric>
-      <Metric k="PE">{l.pe?.toFixed(1)}×</Metric>
-      <Metric k="PE 上限">{ceiling?.toFixed(1)}×</Metric>
+      <Metric k="PE">{fmtMultiple(l.pe)}</Metric>
+      <Metric k="PE 上限">{fmtMultiple(ceiling)}</Metric>
       <Metric k="有效增速" title={`近一年 ${l.g}%，两年年化 ${l.c}%`}>{eg}%</Metric>
       <Metric k="营收增速">{l.rg}%</Metric>
       <Metric k="余量" title="PE 上限 ÷ 现价 PE − 1"><span className="radar-mos">{pct(r.headroom)}</span></Metric>
@@ -229,10 +230,10 @@ function GrowthCells({ r }: { r: RadarRow }): JSX.Element {
   const ceiling = l.pe ? l.pe * (1 + r.headroom) : null
   return (
     <>
-      <td>{l.pe?.toFixed(1)}×</td>
+      <td>{fmtMultiple(l.pe)}</td>
       <td title={`近一年 ${l.g}%，两年年化 ${l.c}%`}>{eg}%</td>
       <td>{l.rg}%</td>
-      <td>{ceiling?.toFixed(1)}×</td>
+      <td>{fmtMultiple(ceiling)}</td>
       <td className="radar-mos">{pct(r.headroom)}</td>
     </>
   )
