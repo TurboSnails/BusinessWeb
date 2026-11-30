@@ -1589,7 +1589,7 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .mp-candidate-research__table-desktop {
     display: none;
   }

@@ -43,7 +43,7 @@
 .bond-report .tier .box p { margin: 4px 0; color: var(--text-secondary); font-size: 0.8125rem; }
 .bond-report .src { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); color: var(--text-secondary); font-size: 0.75rem; }
 .bond-report footer { margin-top: 24px; color: var(--text-secondary); font-size: 0.75rem; text-align: center; }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .bond-report .wrap { padding: 8px 0 32px; }
   .bond-report section { padding: 14px 12px; }
   .bond-report h2 { flex-wrap: wrap; }

@@ -12,7 +12,7 @@
 .usdc-options-table td[data-option="call"] { color: var(--usdc-up); }
 .usdc-options-table td[data-option="put"] { color: var(--usdc-down); }
 .usdc-options-table td[data-option] small { color: var(--text-secondary); }
-@media (max-width: 700px) {
+@media (max-width: 640px) {
   .usdc-scan-stats { grid-template-columns: 1fr; gap: 8px; }
   .usdc-scan-table .usdc-scan-contract { grid-column: 1 / -1; min-width: 0; }
   .usdc-scan-table .usdc-scan-contract small { text-align: right; }

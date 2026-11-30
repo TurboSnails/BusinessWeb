@@ -185,7 +185,7 @@
 .lab-defs__item { display: grid; grid-template-columns: minmax(7rem, 9rem) 1fr; gap: 4px 12px; font-size: 0.9rem; line-height: 1.55; }
 .lab-defs__item dt { font-weight: 600; color: var(--text-primary); }
 .lab-defs__item dd { margin: 0; color: var(--text-secondary); }
-@media (max-width: 520px) { .lab-defs__item { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 640px) { .lab-defs__item { grid-template-columns: 1fr; gap: 0; } }
 
 .lab-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 8px 24px; margin: 8px 0 12px; }
 .lab-cols__title { margin: 0 0 4px; font-size: 0.95rem; }
@@ -207,7 +207,7 @@
 .lab-crypto-cost { white-space: nowrap; }
 #lab-crypto-l039 .lab-table time { white-space: nowrap; }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   #lab-crypto-l039 .lab-table th,
   #lab-crypto-l039 .lab-table td {
     padding: 8px 6px;
