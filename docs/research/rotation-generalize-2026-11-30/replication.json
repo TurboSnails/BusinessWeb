@@ -1,0 +1,349 @@
+{
+ "all_ok": true,
+ "n_checks": 57,
+ "max_abs_diff": 2.220446049250313e-16,
+ "checks": [
+  {
+   "item": "L-092 复现年化",
+   "replicate": 0.2570256460121516,
+   "main": 0.2570256460121516,
+   "ok": true
+  },
+  {
+   "item": "C1 ann",
+   "replicate": 0.07704370808496797,
+   "main": 0.07704370808496797,
+   "ok": true
+  },
+  {
+   "item": "C1 H ann",
+   "replicate": 0.10723612907692637,
+   "main": 0.10723612907692637,
+   "ok": true
+  },
+  {
+   "item": "C1 mdd",
+   "replicate": -0.2995749067740041,
+   "main": -0.2995749067740041,
+   "ok": true
+  },
+  {
+   "item": "C1 H mdd",
+   "replicate": -0.5518942407401837,
+   "main": -0.5518942407401837,
+   "ok": true
+  },
+  {
+   "item": "C1 sharpe",
+   "replicate": 0.4192084577842561,
+   "main": 0.41920845778425586,
+   "ok": true
+  },
+  {
+   "item": "C1 H sharpe",
+   "replicate": 0.5380534698183698,
+   "main": 0.5380534698183698,
+   "ok": true
+  },
+  {
+   "item": "C1 EW ann",
+   "replicate": 0.0927276999650708,
+   "main": 0.0927276999650708,
+   "ok": true
+  },
+  {
+   "item": "C1 EW mdd",
+   "replicate": -0.34099404072775197,
+   "main": -0.3409940407277521,
+   "ok": true
+  },
+  {
+   "item": "C1 O1",
+   "replicate": -0.030192420991958402,
+   "main": -0.030192420991958402,
+   "ok": true
+  },
+  {
+   "item": "C1 O2",
+   "replicate": 0.25231933396617956,
+   "main": 0.25231933396617956,
+   "ok": true
+  },
+  {
+   "item": "C1 O3",
+   "replicate": -0.11884501203411368,
+   "main": -0.1188450120341139,
+   "ok": true
+  },
+  {
+   "item": "C1 O4",
+   "replicate": -0.015683991880102832,
+   "main": -0.015683991880102832,
+   "ok": true
+  },
+  {
+   "item": "C1 R1 half1 dAnn",
+   "replicate": 0.03260933322339565,
+   "main": 0.03260933322339565,
+   "ok": true
+  },
+  {
+   "item": "C1 R1 half1 dMdd",
+   "replicate": 0.2849964365480998,
+   "main": 0.2849964365480998,
+   "ok": true
+  },
+  {
+   "item": "C1 R1 half2 dAnn",
+   "replicate": -0.09415989102427313,
+   "main": -0.09415989102427313,
+   "ok": true
+  },
+  {
+   "item": "C1 R1 half2 dMdd",
+   "replicate": 0.037597631971878265,
+   "main": 0.037597631971878265,
+   "ok": true
+  },
+  {
+   "item": "C1 R2 dAnn",
+   "replicate": -0.040837115478967734,
+   "main": -0.040837115478967734,
+   "ok": true
+  },
+  {
+   "item": "C1 R2 dMdd",
+   "replicate": 0.16908546137547786,
+   "main": 0.16908546137547786,
+   "ok": true
+  },
+  {
+   "item": "C1 R5 dAnn",
+   "replicate": -0.07380678721233314,
+   "main": -0.07380678721233314,
+   "ok": true
+  },
+  {
+   "item": "C1 R5 dMdd",
+   "replicate": 0.08812301116663324,
+   "main": 0.08812301116663324,
+   "ok": true
+  },
+  {
+   "item": "C1 R6 dAnn",
+   "replicate": -0.08093845528829169,
+   "main": -0.08093845528829169,
+   "ok": true
+  },
+  {
+   "item": "C1 R6 dMdd",
+   "replicate": 0.03759763197187671,
+   "main": 0.03759763197187671,
+   "ok": true
+  },
+  {
+   "item": "C1 R4 dAnn",
+   "replicate": -0.06381477824178172,
+   "main": -0.06381477824178172,
+   "ok": true
+  },
+  {
+   "item": "C1 R4 year",
+   "replicate": "2008",
+   "main": "2008",
+   "ok": true
+  },
+  {
+   "item": "C1 R3 p",
+   "replicate": 0.19022482893450635,
+   "main": 0.19022482893450635,
+   "ok": true
+  },
+  {
+   "item": "C1 R3 p_holm",
+   "replicate": 0.19022482893450635,
+   "main": 0.19022482893450635,
+   "ok": true
+  },
+  {
+   "item": "C2 ann",
+   "replicate": 0.09708339715497782,
+   "main": 0.09708339715497782,
+   "ok": true
+  },
+  {
+   "item": "C2 H ann",
+   "replicate": 0.09033061736145265,
+   "main": 0.09033061736145265,
+   "ok": true
+  },
+  {
+   "item": "C2 mdd",
+   "replicate": -0.3956261948102584,
+   "main": -0.3956261948102584,
+   "ok": true
+  },
+  {
+   "item": "C2 H mdd",
+   "replicate": -0.7203562459151818,
+   "main": -0.7203562459151818,
+   "ok": true
+  },
+  {
+   "item": "C2 sharpe",
+   "replicate": 0.43065668619221364,
+   "main": 0.43065668619221353,
+   "ok": true
+  },
+  {
+   "item": "C2 H sharpe",
+   "replicate": 0.36560170433849226,
+   "main": 0.36560170433849226,
+   "ok": true
+  },
+  {
+   "item": "C2 EW ann",
+   "replicate": 0.06809380222377603,
+   "main": 0.06809380222377603,
+   "ok": true
+  },
+  {
+   "item": "C2 EW mdd",
+   "replicate": -0.41992976990287634,
+   "main": -0.41992976990287634,
+   "ok": true
+  },
+  {
+   "item": "C2 O1",
+   "replicate": 0.0067527797935251765,
+   "main": 0.0067527797935251765,
+   "ok": true
+  },
+  {
+   "item": "C2 O2",
+   "replicate": 0.32473005110492337,
+   "main": 0.32473005110492337,
+   "ok": true
+  },
+  {
+   "item": "C2 O3",
+   "replicate": 0.06505498185372138,
+   "main": 0.06505498185372127,
+   "ok": true
+  },
+  {
+   "item": "C2 O4",
+   "replicate": 0.02898959493120179,
+   "main": 0.02898959493120179,
+   "ok": true
+  },
+  {
+   "item": "C2 R1 half1 dAnn",
+   "replicate": 0.06727574745229292,
+   "main": 0.06727574745229292,
+   "ok": true
+  },
+  {
+   "item": "C2 R1 half1 dMdd",
+   "replicate": 0.32473005110492337,
+   "main": 0.32473005110492337,
+   "ok": true
+  },
+  {
+   "item": "C2 R1 half2 dAnn",
+   "replicate": -0.046525961776127334,
+   "main": -0.046525961776127334,
+   "ok": true
+  },
+  {
+   "item": "C2 R1 half2 dMdd",
+   "replicate": 0.023203499166697394,
+   "main": 0.023203499166697394,
+   "ok": true
+  },
+  {
+   "item": "C2 R2 dAnn",
+   "replicate": 0.006505793336187171,
+   "main": 0.006505793336187171,
+   "ok": true
+  },
+  {
+   "item": "C2 R2 dMdd",
+   "replicate": 0.2858345155601124,
+   "main": 0.2858345155601124,
+   "ok": true
+  },
+  {
+   "item": "C2 R5 dAnn",
+   "replicate": -0.027946721439498612,
+   "main": -0.027946721439498612,
+   "ok": true
+  },
+  {
+   "item": "C2 R5 dMdd",
+   "replicate": 0.18931684249707925,
+   "main": 0.18931684249707925,
+   "ok": true
+  },
+  {
+   "item": "C2 R6 dAnn",
+   "replicate": -0.01229299329286504,
+   "main": -0.01229299329286504,
+   "ok": true
+  },
+  {
+   "item": "C2 R6 dMdd",
+   "replicate": 0.06818198011305354,
+   "main": 0.06818198011305354,
+   "ok": true
+  },
+  {
+   "item": "C2 R4 dAnn",
+   "replicate": -0.039030656647405015,
+   "main": -0.039030656647405015,
+   "ok": true
+  },
+  {
+   "item": "C2 R4 year",
+   "replicate": "2008",
+   "main": "2008",
+   "ok": true
+  },
+  {
+   "item": "C2 R3 p",
+   "replicate": 0.01923855812069664,
+   "main": 0.01923855812069664,
+   "ok": true
+  },
+  {
+   "item": "C2 R3 p_holm",
+   "replicate": 0.03847711624139328,
+   "main": 0.03847711624139328,
+   "ok": true
+  },
+  {
+   "item": "X4 L-092 原池年化",
+   "replicate": 0.2570256460121516,
+   "main": 0.2570256460121516,
+   "ok": true
+  },
+  {
+   "item": "X4 L-092 原池分位",
+   "replicate": 99.98329156223893,
+   "main": 99.98329156223893,
+   "ok": true
+  },
+  {
+   "item": "X4 组合年化中位数",
+   "replicate": 0.1148453872942139,
+   "main": 0.1148453872942139,
+   "ok": true
+  },
+  {
+   "item": "X4 全部组合年化最大偏差",
+   "replicate": 0.0,
+   "main": 0.0,
+   "ok": true
+  }
+ ]
+}
