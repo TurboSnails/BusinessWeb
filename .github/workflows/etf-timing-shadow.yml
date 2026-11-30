@@ -19,6 +19,8 @@ on:
       - 'scripts/research/etf-strategy-oos/strategies.mjs'
       - 'scripts/research/etf-strategy-oos/publish.mjs'
       - 'scripts/research/etf-strategy-oos/sources.mjs'
+      - 'scripts/research/etf-strategy-oos/adjust-events.json'
+      - 'scripts/lib/proportional-adjust.mjs'
   workflow_dispatch:
 
 permissions:

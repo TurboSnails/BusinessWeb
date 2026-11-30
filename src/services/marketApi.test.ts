@@ -103,6 +103,56 @@ describe('restricted market APIs', () => {
     expect(url.hostname).toBe('web.ifzq.gtimg.cn')
     expect(url.searchParams.get('param')).toBe('sh510300,day,2020-01-01,2026-10-02,640,qfq')
   })
+  it('adjust=tr：同时取腾讯不复权与前复权，服务端合成按分红比例复权（trday），factor 传给较早一页', async () => {
+    const days = Array.from({ length: 40 }, (_, i) => new Date(Date.UTC(2025, 0, 1) + i * 86_400_000).toISOString().slice(0, 10))
+    // 第 30 天除息 0.2：前复权（减法）把之前的价格都减 0.2
+    const rawClose = (i: number) => 4 + 0.01 * i - (i >= 30 ? 0.2 : 0)
+    const rows = (f: (i: number) => number) => days.map((d, i) => [d, ...Array(4).fill(f(i).toFixed(3)), '100'])
+    const fetchImpl = vi.fn(async (url: string) => {
+      const param = new URL(url).searchParams.get('param')!
+      return new Response(JSON.stringify({ data: { sh510880: param.endsWith(',qfq') ? { qfqday: rows(i => rawClose(i) - (i < 30 ? 0.2 : 0)) } : { day: rows(rawClose) } } }))
+    })
+    vi.stubGlobal('fetch', fetchImpl)
+    const res = response()
+    await handleMarket({ method: 'GET', query: { kind: 'candles', symbol: 'sh510880', begin: '2000-01-01', end: '2025-02-09', adjust: 'tr' } }, res)
+    expect(res.statusCode).toBe(200)
+    expect(fetchImpl.mock.calls.map(([u]) => new URL(u).searchParams.get('param')).sort()).toEqual([
+      'sh510880,day,2000-01-01,2025-02-09,640,', 'sh510880,day,2000-01-01,2025-02-09,640,qfq',
+    ])
+    const body = res.body as { adjustment: string; startFactor: number; data: { sh510880: { trday: number[][] } } }
+    expect(body.adjustment).toBe('tr')
+    expect(body.startFactor).toBe(1)
+    const tr = body.data.sh510880.trday
+    expect(tr).toHaveLength(40)
+    expect(tr.at(-1)![2]).toBeCloseTo(rawClose(39), 6)
+    expect(tr[29][2] / tr[0][2]).toBeCloseTo(4.29 / 4, 5)
+    expect(res.headers['cache-control']).toContain('s-maxage=300')
+    // 较早一页：本页之后还有一次 1 拆 2，前复权 = (不复权 − 之后分红) ÷ 2；factor=2 透传给合成，startFactor 接着往前传
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      const param = new URL(url).searchParams.get('param')!
+      return new Response(JSON.stringify({ data: { sh510880: param.endsWith(',qfq') ? { qfqday: rows(i => (rawClose(i) - (i < 30 ? 0.2 : 0) - 1) / 2) } : { day: rows(rawClose) } } }))
+    }))
+    const older = response()
+    await handleMarket({ method: 'GET', query: { kind: 'candles', symbol: 'sh510880', begin: '2000-01-01', end: '2025-02-09', adjust: 'tr', factor: '2' } }, older)
+    expect(older.statusCode).toBe(200)
+    expect((older.body as { startFactor: number }).startFactor).toBe(2)
+    const olderTr = (older.body as typeof body).data.sh510880.trday
+    expect(olderTr[29][2] / olderTr[0][2]).toBeCloseTo(4.29 / 4, 4)
+    vi.stubGlobal('fetch', fetchImpl)
+    fetchImpl.mockClear()
+    for (const factor of ['-1', '0', 'abc', '1e3', ['2']]) {
+      const bad = response()
+      await handleMarket({ method: 'GET', query: { kind: 'candles', symbol: 'sh510880', begin: '2000-01-01', end: '2025-02-09', adjust: 'tr', factor } }, bad)
+      expect(bad.statusCode).toBe(400)
+    }
+    expect(fetchImpl).not.toHaveBeenCalled()
+  })
+  it('adjust=tr：上游任一失败返回 502', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => new Response('{}', { status: new URL(url).searchParams.get('param')!.endsWith('qfq') ? 429 : 200 })))
+    const res = response()
+    await handleMarket({ method: 'GET', query: { kind: 'candles', symbol: 'sh510300', begin: '2020-01-01', end: '2026-10-02', adjust: 'tr' } }, res)
+    expect(res.statusCode).toBe(502)
+  })
   it('允许港股即时报价，拒绝注入参数', async () => {
     const f = vi.fn(async (_url: string) => new Response('v_r_hk00700=""')); vi.stubGlobal('fetch', f)
     const res = response()

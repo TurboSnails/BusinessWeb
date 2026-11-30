@@ -5,7 +5,8 @@ import { PLAN_WARMUP, cybPlan, hsPlan, macdPlan, type PlanBar, type PlanKey, typ
 import { H1_CODES, R2_CODES, styleRatio } from '../etf-signal-plans/ratio'
 
 export const HOLDING_CACHE_KEY = 'businessweb.etf-review.holdings.v1'
-export const PLAN_VERSION = '2026-11-18-hfq-1'
+// 2026-11-30 起日线改为按分红比例复权（L-095 修复），旧口径的持仓缓存作废
+export const PLAN_VERSION = '2026-11-30-tr-1'
 const NEXT_BAR = '9999-12-31'
 const PHASE_TIME_ZONE = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
 export const HOLDING_LABELS = {
@@ -35,7 +36,7 @@ export function sessionBars(bars: PlanBar[], session: Session, quote?: LiveBar):
   const prior = history.filter(bar => bar.date < session.date)
   const last = prior.at(-1)
   if (!last || !quote || quote.date !== session.date || !(quote.previousClose > 0)) throw new Error('当日盘中行情未取得')
-  // 原始实时报价按昨收缩放，接回后复权日线。
+  // 原始实时报价按昨收缩放，接回按分红比例复权的日线（最后一天 = 不复权价，平日缩放比例为 1）。
   const scale = last.close / quote.previousClose
   return [...prior, {
     date: session.date, open: quote.open * scale, high: quote.high * scale,

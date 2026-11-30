@@ -6,7 +6,7 @@ import './plan-chart.css'
 
 type Lib = typeof import('lightweight-charts')
 
-/** 价格—时间图：收盘价细线 + 规则持仓段粗线 + 买卖箭头。数据与回测同源（腾讯后复权日线 + 三方案信号）。 */
+/** 价格—时间图：收盘价细线 + 规则持仓段粗线 + 买卖箭头。数据与回测同源（腾讯日线按分红比例复权 + 三方案信号）。 */
 export function PlanPriceChart({ bars, plans, name }: { bars: PlanBar[]; plans: PlanResult[]; name: string }): JSX.Element {
   const [planKey, setPlanKey] = useState(plans[0]?.key)
   const [range, setRange] = useState<ChartRange>('3y')
@@ -66,7 +66,7 @@ export function PlanPriceChart({ bars, plans, name }: { bars: PlanBar[]; plans: 
         </div>
       </div>
       <ul className="plan-chart__legend">
-        <li><i className="plan-chart__key plan-chart__key--price" />收盘价（后复权）</li>
+        <li><i className="plan-chart__key plan-chart__key--price" />收盘价（按分红比例复权）</li>
         <li><i className="plan-chart__key plan-chart__key--hold" />规则持仓段（买→卖，适合持有）</li>
         <li><i className="plan-chart__key plan-chart__key--buy">▲</i>买入 <i className="plan-chart__key plan-chart__key--sell">▼</i>卖出（均为信号次日成交价）</li>
       </ul>

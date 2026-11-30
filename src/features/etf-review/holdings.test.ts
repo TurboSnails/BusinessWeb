@@ -88,7 +88,7 @@ describe('ETF review holdings', () => {
       peak = Math.max(peak, active.size)
       await Promise.resolve()
       active.delete(symbol)
-      return { ok: symbol !== 'sz159967', json: async () => ({ data: { [symbol]: { hfqday: bars } } }) }
+      return { ok: symbol !== 'sz159967', json: async () => ({ data: { [symbol]: { trday: bars } } }) }
     }))
     const plan = new Map([['159967', 'cyb'], ['512760', 'cyb'], ['512480', 'hs']] as const)
     const answer = await calculateHoldings(plan, { date: day, phase: 'close' }, new AbortController().signal)

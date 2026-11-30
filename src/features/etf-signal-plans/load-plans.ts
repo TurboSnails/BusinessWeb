@@ -12,7 +12,7 @@ export type PlanBundleBase = {
   bullH1: (date: string) => boolean | undefined
 }
 
-/** 拉目标 ETF 与两组择时比值的腾讯后复权日线，算出三方案信号（三方案页与择时页共用）。 */
+/** 拉目标 ETF 与两组择时比值的腾讯日线（按分红比例复权），算出三方案信号（三方案页与择时页共用）。 */
 export async function loadPlanBundle(code: string): Promise<PlanBundleBase> {
   const [target, cyb, div, hs300] = await Promise.all([
     fetchPlanBars(code), fetchPlanBars(R2_CODES.growth), fetchPlanBars(R2_CODES.defensive), fetchPlanBars(H1_CODES.growth),

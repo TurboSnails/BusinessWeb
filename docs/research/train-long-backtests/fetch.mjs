@@ -1,8 +1,15 @@
 import { execFile } from 'node:child_process'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { promisify } from 'node:util'
-import { gzipSync } from 'node:zlib'
-import { EM_KLINE_HOSTS, eastmoneyUrl, parseEastmoney } from '../../../scripts/research/etf-strategy-oos/sources.mjs'
+import { gunzipSync, gzipSync } from 'node:zlib'
+import { EM_KLINE_HOSTS, eastmoneyUrl, parseEastmoney, proportionalFromPair } from '../../../scripts/research/etf-strategy-oos/sources.mjs'
+
+// 场内基金口径（2026-11-30 起，L-095 修复，见 docs/research/etf-adjust-audit-2026-11-30/FIX-NOTES.md）：
+// 东财后复权（fqt=2）是加法复权、前复权（fqt=1）是减法复权，都不按分红比例；改为取不复权（fqt=0）+ 前复权（fqt=1），
+// 用 proportionalFromPair 合成按分红比例复权（最后一天 = 不复权价）。指数分支不变。
+// --from-l095-snapshot：两份东财日线改读 L-095 冻结快照（同一来源、同一截止日 2026-11-27，etf-adjust-audit-2026-11-30/inputs-raw.json.gz），
+// 指数沿用现有 inputs.json.gz 里的序列，不发网络请求；用于本次重算可复现。
+const FROM_L095 = process.argv.includes('--from-l095-snapshot')
 
 const exec = promisify(execFile)
 const end = '2026-11-27'
@@ -39,14 +46,36 @@ function verify(bars, code) {
   }
   return bars
 }
-async function eastmoney(code, index = false) {
+async function eastmoney(code, fqt) {
   for (const host of EM_KLINE_HOSTS) {
     try {
-      const url = eastmoneyUrl(code, end, host).replace('beg=20100101', 'beg=20000101').replace('fqt=1', index ? 'fqt=0' : 'fqt=2')
-      return verify(parseEastmoney(await request(url), code), code)
+      const url = eastmoneyUrl(code, end, host, fqt).replace('beg=20100101', 'beg=20000101')
+      const bars = parseEastmoney(await request(url), code)
+      // 前复权（减法）早年可能为负（510880 最低 −0.1 元左右），只作合成输入，不做价格校验
+      return fqt === 1 ? bars : verify(bars, code)
     } catch { /* 尝试同源备用域名 */ }
   }
   throw new Error(`${code} 日线无法取得`)
+}
+const l095 = FROM_L095 ? JSON.parse(gunzipSync(await readFile(new URL('../etf-adjust-audit-2026-11-30/inputs-raw.json.gz', import.meta.url)))).kline : null
+const previous = FROM_L095 ? JSON.parse(gunzipSync(await readFile(new URL('./inputs.json.gz', import.meta.url)))) : null
+function fromL095(code, fqt) {
+  const rows = l095[`${code}_fqt${fqt}`]
+  if (!rows) throw new Error(`${code} 不在 L-095 快照里`)
+  const bars = rows.map(([date, open, close, high, low]) => ({ date, open, close, high, low }))
+  return fqt === 1 ? bars : verify(bars, code)
+}
+/** 场内基金：不复权 + 前复权 → 按分红比例复权 */
+async function etfProportional(code) {
+  const [raw, qfq] = FROM_L095 ? [fromL095(code, 0), fromL095(code, 1)] : [await eastmoney(code, 0), await eastmoney(code, 1)]
+  const bars = proportionalFromPair(raw, qfq)
+  if (bars.length !== raw.length || bars.at(-1).date !== raw.at(-1).date) throw new Error(`${code} 不复权与前复权日期对不上`)
+  return verify(bars, code)
+}
+function previousIndex(code) {
+  const e = previous.entries.find(x => x.code === code)
+  if (!e) throw new Error(`${code} 不在现有 inputs.json.gz 里`)
+  return e.bars.map(([date, open, high, low, close]) => ({ date, open, high, low, close }))
 }
 async function csi(code) {
   const url = `https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=${code}&startDate=20040101&endDate=${end.replaceAll('-', '')}`
@@ -71,13 +100,18 @@ await Promise.all(Array.from({ length: 5 }, async () => {
   while (cursor < specs.length) {
     const i = cursor++
     const spec = specs[i]
-    const file = new URL(`${spec.code}-${end}.json`, cache)
+    // 缓存文件名带口径（-tr），旧的后复权缓存不会被误用
+    const file = new URL(`${spec.code}-${end}${spec.kind === 'etf' ? '-tr' : ''}.json`, cache)
     try {
       let bars
-      try { bars = verify(await readJson(file), spec.code) } catch {
-        bars = spec.kind === 'etf' ? await eastmoney(spec.code)
-          : spec.code === '399006' ? await eastmoney(spec.code, true) : await csi(spec.code)
-        await writeFile(file, JSON.stringify(bars))
+      try {
+        if (FROM_L095) throw new Error('不读缓存')
+        bars = verify(await readJson(file), spec.code)
+      } catch {
+        bars = spec.kind === 'etf' ? await etfProportional(spec.code)
+          : FROM_L095 ? previousIndex(spec.code)
+            : spec.code === '399006' ? await eastmoney(spec.code, 0) : await csi(spec.code)
+        if (!FROM_L095) await writeFile(file, JSON.stringify(bars))
       }
       if (spec.kind === 'index') bars = bars.filter(b => b.date > '2004-01-01')
       entries[i] = { ...spec, bars: bars.map(b => [b.date, b.open, b.high, b.low, b.close]) }

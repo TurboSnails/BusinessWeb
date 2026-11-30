@@ -1,9 +1,10 @@
-// 影子运行备用数据源（东财前复权）解析：身份校验、字段顺序、丢弃坏行
+// 影子运行数据源：东财解析（身份校验、字段顺序、丢弃坏行）、比例复权合成（L-095 修复）、腾讯分段与连续性
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  EM_KLINE_HOSTS, alignBars, commonAsOf, eastmoneyUrl, emMarket, isComplete, parseEastmoney, shouldOverwrite, snapshotExitCode,
+  EM_KLINE_HOSTS, TENCENT_MAX_ROWS, alignBars, archiveCloses, assertContinuous, assertSegmentComplete, commonAsOf, eastmoneyUrl, emMarket,
+  isComplete, needsProportional, parseEastmoney, proportionalAdjust, proportionalFromPair, shouldOverwrite, snapshotExitCode, tencentSegments,
 } from './research/etf-strategy-oos/sources.mjs'
 
 test('交易所：5/6 开头上交所，其余深交所', () => {
@@ -13,12 +14,15 @@ test('交易所：5/6 开头上交所，其余深交所', () => {
   assert.equal(emMarket('161716'), 0)
 })
 
-test('URL 用前复权、日线、截到给定日期', () => {
+test('URL 默认前复权、日线、截到给定日期；fqt=0 取不复权', () => {
   const u = eastmoneyUrl('159915', '2026-11-17')
   assert.match(u, /secid=0\.159915/)
   assert.match(u, /fqt=1/)
   assert.match(u, /klt=101/)
   assert.match(u, /end=20261117/)
+  const raw = eastmoneyUrl('159915', '2026-11-17', EM_KLINE_HOSTS[1], 0)
+  assert.match(raw, /fqt=0/)
+  assert.equal(raw.replace('fqt=0', 'fqt=1'), eastmoneyUrl('159915', '2026-11-17', EM_KLINE_HOSTS[1]))
 })
 
 test('解析日期、开、收、高、低，丢弃坏行', () => {
@@ -98,4 +102,132 @@ test('影子运行工作流：退出码 3 先提交、最后一步失败；有�
   assert.ok(rec >= 0 && rec < commit && commit < fail && fail === steps.length - 1)
   assert.match(steps[rec].body, /\[ "\$code" -ne 3 \]; then exit "\$code"/)
   assert.match(steps[fail].body, /if: steps\.snapshot\.outputs\.code == '3'/)
+})
+
+// ---------------------------------------------------------------- 比例复权合成（L-095：前复权是减法复权）
+const r3 = (x) => Math.round(x * 1000) / 1000
+const isoDay = (i) => new Date(Date.UTC(2020, 0, 1) + i * 86_400_000).toISOString().slice(0, 10)
+/**
+ * 造一对「不复权 + 前复权」日线与真实比例复权日收益。divs：{ 下标: 每份分红 }；splits：{ 下标: k（1 拆 k） }。
+ * 前复权按交易所写法：F·q_t = C_t − A_t（F = 之后拆分比例之积，A = 之后累计分红，按当时份额计），四舍五入到 0.001。
+ */
+function makePair({ n = 160, divs = {}, splits = {}, start = 2 } = {}) {
+  const raw = []
+  let p = start
+  for (let t = 0; t < n; t++) {
+    if (t) p *= 1 + 0.012 * Math.sin(t * 0.7) + 0.004 * Math.cos(t * 1.3) + 0.001
+    if (splits[t]) p /= splits[t]
+    if (divs[t]) p -= divs[t]
+    raw.push({ date: isoDay(t), open: r3(p * 0.998), close: r3(p), high: r3(p * 1.01), low: r3(p * 0.99) })
+  }
+  const qfq = new Array(n)
+  let F = 1, A = 0
+  for (let t = n - 1; t >= 0; t--) {
+    const adj = (x) => r3((x - A) / F)
+    qfq[t] = { date: raw[t].date, open: adj(raw[t].open), close: adj(raw[t].close), high: adj(raw[t].high), low: adj(raw[t].low) }
+    if (divs[t]) A += divs[t]
+    if (splits[t]) { A *= splits[t]; F *= splits[t] }
+  }
+  const truth = raw.map((b, t) => (t ? (b.close * (splits[t] ?? 1) + (divs[t] ?? 0)) / raw[t - 1].close : 1))
+  return { raw, qfq, truth }
+}
+const maxReturnGap = (bars, truth) => Math.max(...bars.slice(1).map((b, i) => Math.abs(b.close / bars[i].close - truth[i + 1])))
+
+test('比例复权：纯分红——推出分红日与金额，日收益与真实一致，最后一天 = 不复权价；前复权早年收益失真', () => {
+  const { raw, qfq, truth } = makePair({ divs: { 60: 0.15, 120: 0.08 } })
+  const r = proportionalAdjust(raw, qfq)
+  assert.deepEqual(r.dividends.map((d) => d.date), [isoDay(60), isoDay(120)])
+  assert.ok(Math.abs(r.dividends[0].D - 0.15) < 0.003 && Math.abs(r.dividends[1].D - 0.08) < 0.003)
+  assert.deepEqual(r.splits, [])
+  assert.ok(maxReturnGap(r.bars, truth) < 1.5e-3)
+  assert.equal(r.bars.at(-1).close, raw.at(-1).close)
+  // 对照：前复权（减法）在分红前的日收益被放大，与真实收益差得多
+  assert.ok(maxReturnGap(qfq, truth) > 5 * maxReturnGap(r.bars, truth))
+})
+
+test('比例复权：拆分——识别 1 拆 2 与份额折算，日收益与真实一致', () => {
+  const { raw, qfq, truth } = makePair({ splits: { 50: 2, 110: 0.3709 } })
+  const r = proportionalAdjust(raw, qfq)
+  assert.deepEqual(r.splits, [{ date: isoDay(50), k: 2 }, { date: isoDay(110), k: 0.3709 }].map((s, i) => ({ ...s, k: i ? r.splits[1].k : 2 })))
+  assert.ok(Math.abs(r.splits[1].k / 0.3709 - 1) < 0.01)
+  assert.deepEqual(r.dividends, [])
+  assert.ok(maxReturnGap(r.bars, truth) < 1.5e-3)
+})
+
+test('比例复权：分红 + 拆分——含 26% 的大额分红（512690 2021-12-31 那种）不被误判为拆分；小比例拆分可由 events 给出', () => {
+  const { raw, qfq, truth } = makePair({ start: 6, divs: { 40: 0.1, 130: 0.5 }, splits: { 80: 3, 100: 1.1454 } })
+  const auto = proportionalAdjust(raw, qfq)
+  assert.deepEqual(auto.dividends.map((d) => d.date), [isoDay(40), isoDay(130)])
+  assert.deepEqual(auto.splits.map((s) => s.date), [isoDay(80), isoDay(100)])
+  // 自动推出的 1.1454 有千分之几误差（前复权舍入），只影响拆分当天；由 events 给出则精确
+  assert.ok(maxReturnGap(auto.bars, truth) < 5e-3)
+  const given = proportionalAdjust(raw, qfq, { splits: [{ date: isoDay(100), k: 1.1454 }] })
+  assert.equal(given.splits.find((s) => s.date === isoDay(100)).k, 1.1454)
+  assert.ok(maxReturnGap(given.bars, truth) < 2e-3)
+  assert.deepEqual(proportionalFromPair(raw, qfq, { splits: [{ date: isoDay(100), k: 1.1454 }] }), given.bars)
+})
+
+test('比例复权：无事件——前复权 = 不复权 = 比例复权，原样返回；只保留两份都有的日期', () => {
+  const { raw } = makePair()
+  assert.deepEqual(proportionalFromPair(raw, raw), raw)
+  assert.deepEqual(proportionalFromPair(raw, raw.slice(5)).map((b) => b.date), raw.slice(5).map((b) => b.date))
+  assert.deepEqual(proportionalFromPair([], raw), [])
+})
+
+test('比例复权：分页（重叠一天、startFactor 接给较早一页）拼起来与整段一次合成相同', () => {
+  const { raw, qfq } = makePair({ n: 300, divs: { 70: 0.12, 230: 0.1 }, splits: { 150: 2, 260: 3 } })
+  const whole = proportionalFromPair(raw, qfq)
+  const newer = proportionalAdjust(raw.slice(140), qfq.slice(140))
+  const older = proportionalAdjust(raw.slice(0, 141), qfq.slice(0, 141), { endFactor: newer.startFactor })
+  const scale = newer.bars[0].close / older.bars.at(-1).close
+  const stitched = [...older.bars.slice(0, -1).map((b) => b.close * scale), ...newer.bars.map((b) => b.close)]
+  stitched.forEach((c, i) => assert.ok(Math.abs(c / whole[i].close - 1) < 1e-5, `${i}`))
+})
+
+// ---------------------------------------------------------------- 腾讯分段（每段上限 640 根）与连续性断言
+test('腾讯分段：每 2 年一段，结束日期不晚于今天', () => {
+  assert.deepEqual(tencentSegments(2010, '2013-06-30'), [['2010-01-01', '2011-12-31'], ['2012-01-01', '2013-06-30']])
+  const segs = tencentSegments(2010, '2026-11-30')
+  assert.equal(segs.length, 9)
+  assert.deepEqual(segs.at(-1), ['2026-01-01', '2026-11-30'])
+  // 2 年约 490 个交易日，留出上限余量
+  assert.ok(segs.every(([a, b]) => (Date.parse(b) - Date.parse(a)) / 86_400_000 < 731))
+})
+
+test('腾讯一段返回满 640 根视为被截断', () => {
+  assert.doesNotThrow(() => assertSegmentComplete(new Array(TENCENT_MAX_ROWS - 1).fill([]), '2010-01-01', '2011-12-31'))
+  assert.throws(() => assertSegmentComplete(new Array(TENCENT_MAX_ROWS).fill([]), '2010-01-01', '2012-12-31'), /上限/)
+  assert.doesNotThrow(() => assertSegmentComplete(undefined, 'a', 'b'))
+})
+
+test('连续性：相邻两根相隔超过 15 天报错（春节 11 天不算）；成交稀少的 161716 跳过', () => {
+  const bars = ['2020-01-20', '2020-01-23', '2020-02-03', '2020-02-04'].map((d) => day(d))
+  assert.equal(assertContinuous(bars, '510300'), bars)
+  const gap = ['2022-12-30', '2023-05-17'].map((d) => day(d))
+  assert.throws(() => assertContinuous(gap, '510300'), /2022-12-30 至 2023-05-17 相隔 138 天/)
+  assert.doesNotThrow(() => assertContinuous(['2017-01-06', '2017-02-06'].map((d) => day(d)), '161716'))
+})
+
+test('哪些 ETF 合成比例复权：分红表里有分红 / 拆分的；存档收盘与新前复权对不上的（之后有新事件）；其余不必多取', () => {
+  const events = { dividends: { 510880: ['2026-01-21'] }, splits: { 512760: [{ date: '2026-03-26', k: 2 }] } }
+  const archive = archiveCloses([
+    { items: [{ code: '159915', date: '2026-11-20', close: 3.1 }, { code: '512000', date: '2026-11-20', close: 0.6 }] },
+    { items: [{ code: '159915', date: '2026-11-23', close: 3.2 }, { code: 'bad', close: null }] },
+  ])
+  assert.deepEqual(archive.get('159915'), [['2026-11-20', 3.1], ['2026-11-23', 3.2]])
+  assert.equal(archive.has('bad'), false)
+  const q = [day('2026-11-20', 3.1), day('2026-11-23', 3.2)]
+  assert.equal(needsProportional('510880', q, { events, archive }), true)
+  assert.equal(needsProportional('512760', q, { events, archive }), true)
+  assert.equal(needsProportional('159915', q, { events, archive }), false)
+  // 11-23 后除息：前复权把 11-20 的 3.1 改成 3.05
+  assert.equal(needsProportional('159915', [day('2026-11-20', 3.05), day('2026-11-23', 3.15)], { events, archive }), true)
+  assert.equal(needsProportional('588000', q, { events, archive }), false)
+})
+
+test('影子运行用的分红送配表：三只基准都在，拆分比例为正数', () => {
+  const ev = JSON.parse(readFileSync(new URL('./research/etf-strategy-oos/adjust-events.json', import.meta.url), 'utf8'))
+  assert.ok(ev.dividends['510300']?.length && ev.dividends['510880']?.length)
+  assert.ok(ev.splits['159915']?.length)
+  assert.ok(Object.values(ev.splits).flat().every((s) => s.k > 0 && /^\d{4}-\d{2}-\d{2}$/.test(s.date)))
 })

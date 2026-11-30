@@ -1,5 +1,5 @@
 export const R2_CODES = { growth: '159915', defensive: '510880' } as const
-/** 沪深300 指数用腾讯 symbol sh000300；红利仍用 ETF（bars 后复权）。 */
+/** 沪深300 指数用腾讯 symbol sh000300；红利仍用 ETF（bars 按分红比例复权）。 */
 export const H1_CODES = { growth: 'sh000300', defensive: '510880' } as const
 export const RATIO_MA = 20
 
