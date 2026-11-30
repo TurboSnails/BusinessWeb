@@ -5,6 +5,7 @@ import { readFile, writeFile, rm, mkdtemp } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { pathToFileURL } from 'node:url'
+import { datasetPayload } from './dataset-envelope.mjs'
 
 export const CYCLICAL_INDUSTRY_RE = new RegExp([
   // GICS 子行业（us/adr 的 batch）
@@ -73,7 +74,7 @@ export async function loadCompanyIndustryIndex(root) {
     const { collect } = await import(pathToFileURL(file).href)
     const jsonOf = {}
     for (const m of ['us', 'cn', 'hk', 'adr', 'ndx']) {
-      try { jsonOf[m] = JSON.parse(await readFile(join(root, 'public/data', `${m}.json`), 'utf8')) } catch { jsonOf[m] = [] }
+      try { jsonOf[m] = datasetPayload(JSON.parse(await readFile(join(root, 'public/data', `${m}.json`), 'utf8'))) } catch { jsonOf[m] = [] }
     }
     const rows = await collect(m => jsonOf[m])
     return new Map(rows.map(r => [r.key, r]))

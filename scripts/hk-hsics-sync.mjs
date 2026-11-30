@@ -11,6 +11,8 @@
 // 每日行情流水线（normalize-market-refresh.py / collect-market-refresh.mjs apply-companies）不改 sector，故不会回退。
 // 取不到 HSICS（停牌、新股、接口拒绝）的公司只列出，不改。
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHkexClient, HKEX_QUOTE_PAGE } from './lib/hkex.mjs'
@@ -59,7 +61,7 @@ async function collect(companies) {
 }
 
 async function main() {
-  const companies = JSON.parse(readFileSync(HK_JSON, 'utf8'))
+  const companies = datasetPayload(JSON.parse(readFileSync(HK_JSON, 'utf8')))
   let ts = readFileSync(TAXONOMY, 'utf8')
   const fixes = readHkFixes(ts)
   const evidence = input
@@ -91,7 +93,7 @@ async function main() {
     writeFileSync(TAXONOMY, ts)
     const set = new Map(diffs.map(d => [d.code, d.official]))
     const next = companies.map(c => (set.has(c.code) ? { ...c, sector: set.get(c.code) } : c))
-    writeFileSync(HK_JSON, `${JSON.stringify(next, null, 2)}\n`)
+    writeDatasetFile(HK_JSON, next)
     console.log(`已写入 ${diffs.length} 处：${TAXONOMY}、${HK_JSON}`)
   }
 }

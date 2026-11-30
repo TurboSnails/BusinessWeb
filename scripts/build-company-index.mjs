@@ -1,7 +1,7 @@
 // ⌘K 面板用的公司搜索索引：public/data/company-index.json
 // 公司列表和 UI 一致（companyCore.resolveMarket 合并手工研究页 + public/data/{m}.json 程序化补全），
 // 只保留搜索要用的字段，避免为了搜索去加载 cn.json 这类大文件。
-// 输出不带时间戳，内容不变就不产生 diff；生成失败时保留已提交的旧文件，不让构建失败。
+// 输出带统一外壳（generatedAt 只在内容变化时更新），内容不变就不产生 diff；生成失败时保留已提交的旧文件，不让构建失败。
 // 拼音：含汉字的名称在构建时用 pinyin-pro（devDependency，不进前端包）算出首字母 p 和全拼 q（无声调无空格），
 // 供 ⌘K 输入 txkg / tengxun 找到腾讯控股；pinyin-pro 按词组处理多音字（重庆 chong、长江 chang、银行 hang）。
 //
@@ -12,6 +12,8 @@ import { join, resolve, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { pinyin, customPinyin } from 'pinyin-pro'
+import { datasetPayload, maxIsoDate } from './lib/dataset-envelope.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(ROOT, 'public/data/company-index.json')
@@ -48,7 +50,8 @@ async function collectCompanies() {
     await writeFile(file, res.outputFiles[0].text)
     const { collect } = await import(pathToFileURL(file).href)
     const readJson = async relativePath => {
-      try { return JSON.parse(await readFile(join(ROOT, 'public/data', relativePath), 'utf8')) } catch { return undefined }
+      // 统一外壳：公司数组在 data 里（company-valuations 还没有外壳，原样返回）
+      try { return datasetPayload(JSON.parse(await readFile(join(ROOT, 'public/data', relativePath), 'utf8'))) } catch { return undefined }
     }
     return await collect(MARKETS, readJson)
   } finally {
@@ -126,7 +129,7 @@ async function writeIfChanged(file, text, label) {
   console.log(`[company-index] 已写入 ${label}，${(Buffer.byteLength(text) / 1024).toFixed(1)} KB`)
 }
 
-// 每家公司一行，方便看 diff
+// 每家公司一行，方便看 diff（旧格式，不带外壳；正式文件由 dataset-specs 的同款排版写出）
 export const serialize = items => `{"version":1,"count":${items.length},"items":[\n${items.map(i => JSON.stringify(i)).join(',\n')}\n]}\n`
 
 async function main() {
@@ -139,7 +142,10 @@ async function main() {
     console.warn(`[company-index] 生成失败，保留现有文件：${e.message}`)
     return
   }
-  await writeIfChanged(OUT, serialize(items), `company-index.json（${items.length} 家）`)
+  // 统一外壳：数据日取所依据的公司库最新行情日；除生成时间外内容不变就不动文件（本地构建不产生 diff）
+  const asOf = maxIsoDate(rows.map(r => r.q?.priceDate))
+  const written = writeDatasetFile(OUT, { version: 1, count: items.length, items }, { asOf })
+  console.log(`[company-index] ${written ? '已写入' : '未变化'} company-index.json（${items.length} 家）`)
   await writeIfChanged(REFS_OUT, serializeRefs(toRefs(rows)), 'company-refs.json')
 }
 

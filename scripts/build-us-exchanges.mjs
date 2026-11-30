@@ -4,6 +4,7 @@
 // 用法：node scripts/build-us-exchanges.mjs
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const RESEARCH = join(ROOT, 'public/research')
@@ -49,7 +50,7 @@ for (const k of Object.keys(snap)) {
   if (m === 'us' || m === 'adr' || m === 'ndx') universe.add(code)
 }
 for (const m of ['us', 'adr']) {
-  try { for (const c of JSON.parse(readFileSync(join(ROOT, `public/data/${m}.json`), 'utf8'))) universe.add(c.code) } catch { /* 可选 */ }
+  try { for (const c of datasetPayload(JSON.parse(readFileSync(join(ROOT, `public/data/${m}.json`), 'utf8')))) universe.add(c.code) } catch { /* 可选 */ }
 }
 const ndxSrc = readFileSync(join(ROOT, 'src/data/ndx100.ts'), 'utf8')
 const ndxBlock = ndxSrc.match(/NDX_CODES: string\[\] = \[([\s\S]*?)\]/)?.[1] ?? ''

@@ -1,6 +1,8 @@
 """Reproducible coverage ledger. No fabricated missing financials or probabilities."""
 import json, re, hashlib
 from pathlib import Path
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dataset_envelope import read_dataset, rewrap, payload as dataset_payload, write_json  # noqa: E402  public/data 统一外壳
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public/research/future-trends-2026-10-09'
@@ -26,7 +28,7 @@ def screen_text(sm):
             + '。数据取自 AKShare 财务摘要与同花顺一致预期，未逐表核对公告原件。')
 old = {}
 for market in ['cn', 'us', 'hk', 'adr']:
-    for c in read(f'public/data/{market}.json'):
+    for c in dataset_payload(read(f'public/data/{market}.json')):
         old[(market, c['code'])] = c
 def primary(code): return re.split(r'\s*[/（]\s*', code)[0].strip()
 def identity(c):

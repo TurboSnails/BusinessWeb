@@ -8,6 +8,8 @@
 //   node scripts/rebuild-lynch-classification.mjs --dry-run --report out.json   另存变化明细
 //   --no-industry   不加载公司行业上下文（只用生成器 w/f 标记与显式 cyclical 字段识别强周期）
 import { readFile, writeFile } from 'node:fs/promises'
+import { unwrapDataset } from './lib/dataset-envelope.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { join, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { applyLynchReclassification } from './lib/lynch-classify.mjs'
@@ -23,7 +25,8 @@ const PATH = resolve(opt('--input') || join(ROOT, 'public/data/lynch.json'))
 const REPORT = opt('--report')
 const AS_OF = process.env.LYNCH_ASOF || new Date().toISOString().slice(0, 10)
 
-const raw = JSON.parse(await readFile(PATH, 'utf8'))
+// 统一外壳：映射在 data 里；写回时保持输入的格式（带外壳的按 dataset-specs 重算数据日与完整度）
+const { meta: inputMeta, data: raw } = unwrapDataset(JSON.parse(await readFile(PATH, 'utf8')))
 let industry = new Map()
 if (!flag('--no-industry')) {
   try {
@@ -77,6 +80,9 @@ const summary = {
 }
 
 if (REPORT) await writeFile(resolve(REPORT), JSON.stringify({ summary, changes }, null, 1) + '\n', 'utf8')
-if (!DRY && changes.length) await writeFile(PATH, JSON.stringify(out) + '\n', 'utf8')
+if (!DRY && changes.length) {
+  if (inputMeta) writeDatasetFile(PATH, out)
+  else await writeFile(PATH, JSON.stringify(out) + '\n', 'utf8')
+}
 console.log(JSON.stringify(summary, null, 2))
 if (!DRY && !changes.length) console.log('无变化，未写文件')

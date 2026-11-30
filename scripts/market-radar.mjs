@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { collectCore } from './macro-posture.mjs'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { makePanel, monthEnd } from './lib/macro-posture/panel.mjs'
 import { RULE_VERSION } from './lib/macro-posture/model.mjs'
 import { buildCombinedStrategy } from './lib/combined-strategy/build.mjs'
@@ -145,7 +146,8 @@ export async function runRadar({
           to: spxDailyFile?.rows?.at(-1)?.[0],
         },
       })
-      writeJsonIfChanged(COMBINED_OUTPUT, combined)
+      // 统一外壳与原字段并列；数据日取宏观攻守读数日（仓位档位由它决定；市场雷达实际数据日见 TODO 5.6）
+      writeDatasetFile(COMBINED_OUTPUT, combined, { asOf: masters?.current?.asOf ?? null })
       file.combined = combined
     } catch (error) {
       warn(`综合策略数据写入失败（雷达主文件已保存）：${error.message}`)

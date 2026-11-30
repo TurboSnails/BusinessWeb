@@ -10,11 +10,14 @@ import datetime as dt
 import json
 import math
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dataset_envelope import max_date as dataset_max_date, payload as dataset_payload, rewrap as dataset_rewrap  # noqa: E402
 
 def merge_macro_series_entry(before, incoming, completed_at, *, market, key):
     """Merge one collected series onto the published series.
@@ -438,8 +441,10 @@ def main(argv=None):
     save(review_path, review)
 
     # PE is a quote field. Historical classifier/growth/moat evidence has no provable original date.
+    # 统一外壳：映射在 data 里；写回时沿用原外壳，数据日改为最新 PE 行情日（scripts/dataset_envelope.py）
     lynch_path = ROOT / 'public/data/lynch.json'
-    lynch = read(lynch_path)
+    lynch_doc = read(lynch_path)
+    lynch = dataset_payload(lynch_doc)
     lynch_count = 0
     for key, entry in lynch.items():
         q = securities.get(key)
@@ -447,7 +452,11 @@ def main(argv=None):
             continue
         apply_lynch_quote(entry, q)
         lynch_count += 1
-    save(lynch_path, lynch)
+    pe_dates = [entry.get('peAsOf') for entry in lynch.values()]
+    lynch_as_of = dataset_max_date(pe_dates)
+    behind = sum(1 for d in pe_dates if not d or (lynch_as_of and d < lynch_as_of))
+    save(lynch_path, dataset_rewrap(lynch_doc, lynch, asOf=lynch_as_of,
+                                    status='partial' if pe_dates and behind / len(pe_dates) > 0.1 else 'complete'))
 
     for name in ['meta', 'etf']:
         path = ROOT / f'public/data/national-team/{name}.json'

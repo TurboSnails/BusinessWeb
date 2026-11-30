@@ -10,6 +10,8 @@ import glob
 import json
 import re
 from pathlib import Path
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dataset_envelope import read_dataset, rewrap, payload as dataset_payload, write_json  # noqa: E402  public/data 统一外壳
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / '.local/cn-itucd-2026-10-07'
@@ -30,7 +32,7 @@ assert set(theses) <= set(facts), set(theses) - set(facts)
 facts = {c: facts[c] for c in theses}  # only companies with analyst theses are (re)rendered
 
 cn_path = ROOT / 'public/data/cn.json'
-cn_all = json.loads(cn_path.read_text())
+cn_doc, cn_all = read_dataset(cn_path)
 # 手工录入（companies.ts）的公司不在 cn.json 里：并入 cn.json，使其走同一条运行时加载路径
 hand_path = BASE / 'hand5.json'
 if hand_path.exists():
@@ -345,6 +347,6 @@ for r in cn_all:
         out.append({**r, **patches[r['code']]})
     else:
         out.append(r)
-cn_path.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+write_json(cn_path, rewrap(cn_doc, out), compact=True)
 import collections
 print(collections.Counter(a['rating'] for a in audits))

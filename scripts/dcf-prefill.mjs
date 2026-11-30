@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cnEntries, hkEntries } from '../server/valuation/data/eastmoney.mjs'
 import { annualFact } from '../server/valuation/data/normalize.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const OUT_FILE = join(ROOT, 'public/data/dcf-prefill.json')
@@ -512,8 +513,9 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
     })
   }
   const out = { schemaVersion: 1, generatedAt: now.toISOString(), riskFree: await riskFree(), universe: universe.length, issues, items }
-  await writeJson(OUT_FILE, out)
-  await writeJson(SUMMARY_FILE, await autoSummary(out))
+  // 统一外壳与原字段并列（数据日 = 最新现价日；有采集问题或过期价格占比超一成时 status 为 partial）
+  await writeJson(OUT_FILE, envelopeFor(OUT_FILE, out))
+  await writeJson(SUMMARY_FILE, envelopeFor(SUMMARY_FILE, await autoSummary(out)))
   log(`DCF预填：${items.length}/${universe.length} 家可用（沿用上次 ${carried}）；本次刷新 ${refreshed}、失败 ${failed}、待续 ${Math.max(0, due.length - next)}；用时 ${Math.round((Date.now() - started) / 1000)}s`)
   return out
 }

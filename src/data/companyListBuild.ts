@@ -4,6 +4,7 @@ import type { Market } from './companies'
 import { resolveMarket } from './companyCore'
 import { parseValuationDocument } from '../features/company-valuation/model'
 import { LIST_SCHEMA_VERSION, toListCompany, type CompanyListPayload } from './companyList'
+import { datasetPayload } from '../utils/datasetEnvelope'
 
 export const LIST_MARKETS: readonly Market[] = ['us', 'cn', 'hk', 'adr', 'ndx']
 /** 与 companies.ts 的 HAS_GENERATED 一致：纳指新增全部是手工研究页，没有 public/data/ndx.json */
@@ -16,7 +17,8 @@ export async function buildCompanyListPayload(market: Market, readJson: ReadPubl
   const core = await resolveMarket(market)
   let generated: unknown = []
   if (HAS_GENERATED[market]) {
-    generated = await readJson(`${market}.json`)
+    // 统一外壳（data 里是公司数组）与旧数组文件都能读
+    generated = datasetPayload(await readJson(`${market}.json`))
     // 构建期补全 JSON 不可用要直接失败，不能写出缺公司的列表（运行时的 partial 由全量回退路径负责）
     if (!Array.isArray(generated)) throw new Error(`public/data/${market}.json 不是公司数组`)
   }

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { groupMetrics, metricGroupOf, parseMetric, splitTop, valueToneOf, type MetricRow } from './keyMetrics'
+import { datasetPayload } from '../../utils/datasetEnvelope'
 
 describe('splitTop：只在括号外切分', () => {
   it('括注里的分号不算分隔', () => {
@@ -94,7 +95,7 @@ describe('真实数据：不丢信息', () => {
   const labelOnly = (r: MetricRow): string => r.parts.map(p => p.label).join('')
   for (const market of ['us', 'cn', 'hk', 'adr']) {
     it(`${market}.json`, () => {
-      const list = JSON.parse(readFileSync(`public/data/${market}.json`, 'utf8')) as { code: string; metrics: [string, string][] }[]
+      const list = datasetPayload<{ code: string; metrics: [string, string][] }[]>(JSON.parse(readFileSync(`public/data/${market}.json`, 'utf8')))
       let n = 0
       for (const c of list) {
         const rows = groupMetrics(c.metrics).flatMap(g => g.rows)

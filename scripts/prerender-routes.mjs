@@ -8,6 +8,7 @@ import { marked } from 'marked'
 import { researchSources } from '../src/features/future-trends/researchSources.ts'
 import { researchHref } from '../src/features/research/archive.ts'
 import { blogPaths, blogBaseUrl, blogHref } from './lib/blog-routes.mjs'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = resolve(ROOT, 'dist')
@@ -34,7 +35,7 @@ for (const m of readFileSync(resolve(ROOT, 'src/pages/FirstBook.tsx'), 'utf8').m
 }
 const companies = new Map()
 for (const market of ['us', 'cn', 'hk', 'adr']) {
-  for (const c of JSON.parse(readFileSync(resolve(ROOT, `public/data/${market}.json`), 'utf8'))) companies.set(`/research-notes/${market}/${encodeURIComponent(c.code)}`, c)
+  for (const c of datasetPayload(JSON.parse(readFileSync(resolve(ROOT, `public/data/${market}.json`), 'utf8')))) companies.set(`/research-notes/${market}/${encodeURIComponent(c.code)}`, c)
 }
 
 const trendCompanies = new Map(JSON.parse(readFileSync(resolve(ROOT, 'src/data/futureTrendsResearch.index.json'), 'utf8')).map(c => [`/future-trends/company/${encodeURIComponent(c.id)}`, c]))

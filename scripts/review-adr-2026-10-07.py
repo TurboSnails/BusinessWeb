@@ -6,6 +6,8 @@ become a certified price, and live API output is not needed to reproduce it.
 import csv, json, re
 from pathlib import Path
 from datetime import datetime, timezone
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dataset_envelope import read_dataset, rewrap, payload as dataset_payload, write_json  # noqa: E402  public/data 统一外壳
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public/research/adr-2026-10-07'
@@ -279,7 +281,7 @@ index+='\n\n可复查：[审计JSON](audit.json) · [审计CSV](audit.csv) · [�
 (OUT/'index.md').write_text(index)
 
 # Write original dataset and effective detail layer together, preventing stale overrides.
-(ROOT/'public/data/adr.json').write_text(json.dumps(patches,ensure_ascii=False,indent=2)+'\n')
+adr_doc,_=read_dataset(ROOT/'public/data/adr.json');write_json(ROOT/'public/data/adr.json',rewrap(adr_doc,patches))
 fieldkeys={'rating':'rt','headline':'h','certainty':'cert','duration':'dur','ratioNote':'ratio','profile':'pf','aiNote':'ai'}
 arraykeys={'thesis':'t','growth':'g','moat':'o','risk':'rk','pitfalls':'x','calendar':'c','pros':'pro','cons':'con','industry':'ind'}
 lines=['// 2026-10-07原件复核；可复现生成：scripts/review-adr-2026-10-07.py。',

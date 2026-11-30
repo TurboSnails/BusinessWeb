@@ -27,6 +27,8 @@ import json
 import re
 from datetime import datetime, timezone
 from pathlib import Path
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dataset_envelope import read_dataset, rewrap, payload as dataset_payload, write_json  # noqa: E402  public/data 统一外壳
 
 REPO = Path(__file__).resolve().parent.parent
 SNAPSHOT_FILE = REPO / 'src/data/companyMarketSnapshot.json'
@@ -646,7 +648,7 @@ def main():
 
     snapshot = load_json(SNAPSHOT_FILE)
     yahoo = load_json(args.yahoo or latest_yahoo_batch())['quotes']
-    lynch = load_json(LYNCH_FILE)
+    lynch = dataset_payload(load_json(LYNCH_FILE))  # 统一外壳：映射在 data 里
     dcf = {row['c']: row for row in load_json(DCF_PREFILL_FILE)['items']}
 
     hk_audit_map = {c['code']: c for c in load_json(HK_AUDIT_FILE)['companies']} if HK_AUDIT_FILE.exists() else {}

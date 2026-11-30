@@ -1,6 +1,7 @@
 // 港股研究池 vs 恒生官方恒指/恒科成分：只告警缺漏，不改名单、不让工作流失败。
 // 侵入点：market-cycle-update 在宽度采集之后调用（此时 market-cycle-universes.json 刚被官方接口刷新）。
 import { readFileSync } from 'node:fs'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { fileURLToPath } from 'node:url'
 import { parseHkUniverse, HK_INDEX_CODES } from './market-cycle-hk-universe.mjs'
 
@@ -55,7 +56,7 @@ export function diffFromOfficialBodies({ hsiBody, hstechBody, researchCompanies,
 export function checkHkResearchConstituents({ universeFile = UNIVERSE_FILE, hkJson = HK_JSON, log = console } = {}) {
   try {
     const universes = JSON.parse(readFileSync(universeFile, 'utf8')).universes ?? {}
-    const research = JSON.parse(readFileSync(hkJson, 'utf8'))
+    const research = datasetPayload(JSON.parse(readFileSync(hkJson, 'utf8')))
     const hsi = universes.hsi?.status === 'ok' ? universes.hsi : null
     const hstech = universes.hstech?.status === 'ok' ? universes.hstech : null
     if (!hsi && !hstech) {

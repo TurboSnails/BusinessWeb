@@ -6,6 +6,7 @@ import MoodChart from '../../features/market-mood/MoodChart'
 import { asStockDetail, asStockIndex, METHOD, type Band, type StockDetail, type StockIndex, type StockRow } from '../../features/kpl-stock/model'
 import { money, num, pct, tone } from '../../features/kpl-daban/StockTable'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
+import { datasetPayload } from '../../utils/datasetEnvelope'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-stock.css'
 
@@ -97,7 +98,10 @@ function StockBody({ data }: { data: StockIndex }): JSX.Element {
     setLoad({ state: 'loading', code: row.code })
     json(`kpl-stock-${row.code.slice(0, 3)}.json`, controller.signal).then(body => {
       if (controller.signal.aborted) return
-      const item = body && typeof body === 'object' ? (body as Record<string, unknown>)[row.code] : null
+      // 分片带统一外壳（个股映射在 data 里）；旧格式整份就是映射
+      let shard: unknown = null
+      try { shard = datasetPayload(body) } catch { shard = null }
+      const item = shard && typeof shard === 'object' ? (shard as Record<string, unknown>)[row.code] : null
       const detail = asStockDetail(item, row, data.asOf)
       setLoad(detail ? { state: 'ok', code: row.code, data: detail } : { state: 'missing', code: row.code })
     }).catch((e: unknown) => {

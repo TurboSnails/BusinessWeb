@@ -2,8 +2,10 @@
 // 雷达列按当期雷达规则版本编码，版本记在台账的 radarRule 里（见 src/features/signals/ledger.ts），
 // 写入 public/data/signal-ledger-YYYY.json，供机会雷达页的「信号复盘」事后检验。
 // 用法：node scripts/signal-ledger.mjs [YYYY-MM-DD]（默认今天，上海时间）
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const date = process.argv[2] ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date())
@@ -29,7 +31,7 @@ try {
     .map(c => ({ venue: venueOf(c.market), code: c.code, rating: c.rating, price: c.marketRefresh?.price }))
   const lib = await read('public/data/dcf-prefill.json')
   const auto = buildAutoDcf(lib)
-  const radar = radarLedgerMap(buildRadar(lib.items, auto, await read('public/data/lynch.json')))
+  const radar = radarLedgerMap(buildRadar(lib.items, auto, datasetPayload(await read('public/data/lynch.json'))))
   const snapshot = ledgerMod.buildSnapshot({ companies, dcf: auto, radar })
 
   const file = `public/data/signal-ledger-${date.slice(0, 4)}.json`
@@ -37,7 +39,8 @@ try {
   try { previous = await read(file) } catch { /* 新的一年 */ }
   if (previous && !ledgerMod.validLedger(previous)) throw new Error(`${file} 结构无效，拒绝覆盖`)
   const next = ledgerMod.mergeSnapshot(previous, date, snapshot, RADAR_VERSION)
-  await writeFile(`${root}/${file}`, JSON.stringify(next) + '\n')
+  // 统一外壳与 snapshots 并列（数据日 = 最新一期），内容没变就不动文件
+  writeDatasetFile(`${root}/${file}`, next)
   console.log(JSON.stringify({ date, file, securities: Object.keys(snapshot).length, rated: Object.values(snapshot).filter(r => r[1] !== null).length, radar: radar.size, snapshots: Object.keys(next.snapshots).length }))
 } finally {
   await server.close()

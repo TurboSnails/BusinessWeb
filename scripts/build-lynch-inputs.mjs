@@ -16,6 +16,8 @@
 import { readFile, writeFile, readdir } from 'node:fs/promises'
 import { join, dirname, resolve, basename } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { unwrapDataset } from './lib/dataset-envelope.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { normalizeFinancials } from './lib/lynch-financials.mjs'
 import { buildInputs, peerMedianIndex, CYCLICAL_W } from './lib/lynch-inputs.mjs'
 import { classifyLynchAttention, attentionAssessment } from './lib/lynch-classify.mjs'
@@ -28,6 +30,7 @@ const flag = n => args.includes(n)
 const opt = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined }
 const LYNCH = resolve(opt('--input') || join(ROOT, 'public/data/lynch.json'))
 const AS_OF = process.env.LYNCH_ASOF || new Date().toISOString().slice(0, 10)
+let lynchEnveloped = false
 
 const SOURCE_ORDER = { us: ['em-us', 'sec', 'em-us-y', 'yf'], ndx: ['em-us', 'sec', 'em-us-y', 'yf'], adr: ['em-us', 'sec', 'em-us-y', 'yf'], cn: ['sina-cn', 'yf'], hk: ['em-hk', 'yf'] }
 const SOURCE_LABEL = {
@@ -68,7 +71,9 @@ function yahooSymbol(key) {
 }
 
 async function main() {
-  const lynch = JSON.parse(await readFile(LYNCH, 'utf8'))
+  // 统一外壳：映射在 data 里；并入时保持输入的格式（带外壳的按 dataset-specs 重算数据日与完整度）
+  const { meta: lynchMeta, data: lynch } = unwrapDataset(JSON.parse(await readFile(LYNCH, 'utf8')))
+  lynchEnveloped = !!lynchMeta
   if (flag('--merge')) return merge(lynch)
 
   const dir = resolve(opt('--raw') || '.')
@@ -276,7 +281,10 @@ async function merge(lynch) {
   const sorted = Object.fromEntries(Object.keys(out).sort().map(k => [k, out[k]]))
   const sameOrder = JSON.stringify(Object.keys(lynch)) === JSON.stringify(Object.keys(lynch).sort())
   const final = sameOrder ? sorted : out
-  if (!flag('--dry-run')) await writeFile(LYNCH, JSON.stringify(final) + '\n', 'utf8')
+  if (!flag('--dry-run')) {
+    if (lynchEnveloped) writeDatasetFile(LYNCH, final)
+    else await writeFile(LYNCH, JSON.stringify(final) + '\n', 'utf8')
+  }
   console.log(JSON.stringify({ dryRun: flag('--dry-run'), added, replaced, refused, total: Object.keys(final).length }, null, 1))
 }
 
