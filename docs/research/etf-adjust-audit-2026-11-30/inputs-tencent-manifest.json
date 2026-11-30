@@ -1,0 +1,25 @@
+{
+ "510300_qfq": {
+  "url_pattern": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510300,day,<Y>-01-01,<Y+2>-12-31,1000,qfq",
+  "rows": 3171,
+  "fetched_at": "2026-11-30T01:11:06Z"
+ },
+ "510300_hfq": {
+  "url_pattern": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510300,day,<Y>-01-01,<Y+2>-12-31,1000,hfq",
+  "rows": 3171,
+  "fetched_at": "2026-11-30T01:11:24Z"
+ },
+ "510880_qfq": {
+  "url_pattern": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510880,day,<Y>-01-01,<Y+2>-12-31,1000,qfq",
+  "rows": 3661,
+  "fetched_at": "2026-11-30T01:11:44Z"
+ },
+ "510880_hfq": {
+  "url_pattern": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh510880,day,<Y>-01-01,<Y+2>-12-31,1000,hfq",
+  "rows": 3661,
+  "fetched_at": "2026-11-30T01:12:05Z"
+ },
+ "_file": {
+  "sha256": "c5847319c77699fbb1a7f9a18863efbbce30576aac8cbc641917372e5e1e48ae"
+ }
+}

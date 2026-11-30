@@ -1,0 +1,2596 @@
+{
+ "kline_159131_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159131&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 253,
+  "first": "2025-11-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T01:51:07Z"
+ },
+ "kline_159131_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159131&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 253,
+  "first": "2025-11-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T01:51:09Z"
+ },
+ "kline_159131_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159131&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 253,
+  "first": "2025-11-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T01:51:11Z"
+ },
+ "fhsp_159131": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159131.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T01:51:13Z"
+ },
+ "kline_159206_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159206&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 416,
+  "first": "2025-03-14",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:07:38Z"
+ },
+ "kline_159206_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159206&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 416,
+  "first": "2025-03-14",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:07:40Z"
+ },
+ "kline_159206_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159206&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 416,
+  "first": "2025-03-14",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:07:42Z"
+ },
+ "fhsp_159206": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159206.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:07:45Z"
+ },
+ "kline_159326_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159326&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 536,
+  "first": "2024-09-09",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:07:47Z"
+ },
+ "kline_159326_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159326&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 536,
+  "first": "2024-09-09",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:07:49Z"
+ },
+ "kline_159326_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159326&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 536,
+  "first": "2024-09-09",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:07:51Z"
+ },
+ "fhsp_159326": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159326.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:07:53Z"
+ },
+ "kline_159509_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159509&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 801,
+  "first": "2023-08-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:07:55Z"
+ },
+ "kline_159509_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159509&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 801,
+  "first": "2023-08-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:07:57Z"
+ },
+ "kline_159509_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159509&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 801,
+  "first": "2023-08-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:07:59Z"
+ },
+ "fhsp_159509": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159509.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:08:01Z"
+ },
+ "kline_159518_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159518&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 734,
+  "first": "2023-11-15",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:03Z"
+ },
+ "kline_159518_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159518&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 734,
+  "first": "2023-11-15",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:05Z"
+ },
+ "kline_159518_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159518&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 734,
+  "first": "2023-11-15",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:07Z"
+ },
+ "fhsp_159518": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159518.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:08:09Z"
+ },
+ "kline_159529_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159529&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 676,
+  "first": "2024-02-02",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:11Z"
+ },
+ "kline_159529_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159529&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 676,
+  "first": "2024-02-02",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:13Z"
+ },
+ "kline_159529_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159529&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 676,
+  "first": "2024-02-02",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:15Z"
+ },
+ "fhsp_159529": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159529.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:08:17Z"
+ },
+ "kline_159531_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159531&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 772,
+  "first": "2023-09-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:19Z"
+ },
+ "kline_159531_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159531&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 772,
+  "first": "2023-09-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:21Z"
+ },
+ "kline_159531_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159531&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 772,
+  "first": "2023-09-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:23Z"
+ },
+ "fhsp_159531": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159531.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:08:25Z"
+ },
+ "kline_159565_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159565&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 670,
+  "first": "2024-02-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:27Z"
+ },
+ "kline_159565_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159565&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 670,
+  "first": "2024-02-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:29Z"
+ },
+ "kline_159565_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159565&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 670,
+  "first": "2024-02-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:31Z"
+ },
+ "fhsp_159565": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159565.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:08:34Z"
+ },
+ "kline_159566_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159566&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 676,
+  "first": "2024-02-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:36Z"
+ },
+ "kline_159566_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159566&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 676,
+  "first": "2024-02-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:38Z"
+ },
+ "kline_159566_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159566&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 676,
+  "first": "2024-02-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:30Z"
+ },
+ "fhsp_159566": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159566.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:24:32Z"
+ },
+ "kline_159593_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159593&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 659,
+  "first": "2024-03-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:34Z"
+ },
+ "kline_159593_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159593&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 659,
+  "first": "2024-03-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:37Z"
+ },
+ "kline_159593_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159593&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 659,
+  "first": "2024-03-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:39Z"
+ },
+ "fhsp_159593": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159593.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:24:41Z"
+ },
+ "kline_159611_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159611&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1184,
+  "first": "2022-01-07",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:44Z"
+ },
+ "kline_159611_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159611&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1184,
+  "first": "2022-01-07",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:45Z"
+ },
+ "kline_159611_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159611&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1184,
+  "first": "2022-01-07",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:47Z"
+ },
+ "fhsp_159611": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159611.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:24:49Z"
+ },
+ "kline_159636_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159636&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1057,
+  "first": "2022-07-20",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:51Z"
+ },
+ "kline_159636_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159636&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1057,
+  "first": "2022-07-20",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:53Z"
+ },
+ "kline_159636_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159636&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1057,
+  "first": "2022-07-20",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:55Z"
+ },
+ "fhsp_159636": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159636.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:24:57Z"
+ },
+ "kline_159655_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159655&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 994,
+  "first": "2022-10-25",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:59Z"
+ },
+ "kline_159655_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159655&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 994,
+  "first": "2022-10-25",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:01Z"
+ },
+ "kline_159655_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159655&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 994,
+  "first": "2022-10-25",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:04Z"
+ },
+ "fhsp_159655": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159655.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:25:06Z"
+ },
+ "kline_159667_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159667&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 993,
+  "first": "2022-10-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:15Z"
+ },
+ "kline_159667_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159667&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 993,
+  "first": "2022-10-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:17Z"
+ },
+ "kline_159667_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159667&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 993,
+  "first": "2022-10-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:19Z"
+ },
+ "fhsp_159667": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159667.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:25:21Z"
+ },
+ "kline_159687_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159687&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 943,
+  "first": "2022-12-30",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:16Z"
+ },
+ "kline_159687_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159687&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 943,
+  "first": "2022-12-30",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:17Z"
+ },
+ "kline_159687_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159687&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 943,
+  "first": "2022-12-30",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:19Z"
+ },
+ "fhsp_159687": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159687.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:25:21Z"
+ },
+ "kline_159698_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159698&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 793,
+  "first": "2023-08-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:17Z"
+ },
+ "kline_159698_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159698&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 793,
+  "first": "2023-08-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:19Z"
+ },
+ "kline_159698_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159698&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 793,
+  "first": "2023-08-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:21Z"
+ },
+ "fhsp_159698": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159698.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:36:36Z"
+ },
+ "kline_159732_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159732&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1275,
+  "first": "2021-08-23",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:36Z"
+ },
+ "kline_159732_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159732&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1275,
+  "first": "2021-08-23",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:38Z"
+ },
+ "kline_159732_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159732&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1275,
+  "first": "2021-08-23",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:40Z"
+ },
+ "fhsp_159732": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159732.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:36:42Z"
+ },
+ "kline_159755_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159755&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1317,
+  "first": "2021-06-24",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:36Z"
+ },
+ "kline_159755_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159755&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1317,
+  "first": "2021-06-24",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:38Z"
+ },
+ "kline_159755_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159755&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1317,
+  "first": "2021-06-24",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:40Z"
+ },
+ "fhsp_159755": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159755.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:36:44Z"
+ },
+ "kline_159766_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159766&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1296,
+  "first": "2021-07-23",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:38Z"
+ },
+ "kline_159766_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159766&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1296,
+  "first": "2021-07-23",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:40Z"
+ },
+ "kline_159766_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159766&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1296,
+  "first": "2021-07-23",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:43Z"
+ },
+ "fhsp_159766": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159766.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:36:45Z"
+ },
+ "kline_159792_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159792&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1251,
+  "first": "2021-09-28",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:45Z"
+ },
+ "kline_159792_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159792&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1251,
+  "first": "2021-09-28",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:47Z"
+ },
+ "kline_159792_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159792&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1251,
+  "first": "2021-09-28",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:49Z"
+ },
+ "fhsp_159792": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159792.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:36:52Z"
+ },
+ "kline_159819_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159819&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1496,
+  "first": "2020-09-23",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:47Z"
+ },
+ "kline_159819_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159819&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1496,
+  "first": "2020-09-23",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:49Z"
+ },
+ "kline_159819_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159819&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1496,
+  "first": "2020-09-23",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:52Z"
+ },
+ "fhsp_159819": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159819.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:36:54Z"
+ },
+ "kline_159851_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159851&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1381,
+  "first": "2021-03-19",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:47Z"
+ },
+ "kline_159851_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159851&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1381,
+  "first": "2021-03-19",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:50Z"
+ },
+ "kline_159851_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159851&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1381,
+  "first": "2021-03-19",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:52Z"
+ },
+ "fhsp_159851": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159851.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:36:54Z"
+ },
+ "kline_159852_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159852&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1404,
+  "first": "2021-02-09",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:54Z"
+ },
+ "kline_159852_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159852&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1404,
+  "first": "2021-02-09",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:57Z"
+ },
+ "kline_159852_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159852&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1404,
+  "first": "2021-02-09",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:59Z"
+ },
+ "fhsp_159852": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159852.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:37:01Z"
+ },
+ "kline_159865_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159865&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1390,
+  "first": "2021-03-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:56Z"
+ },
+ "kline_159865_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159865&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1390,
+  "first": "2021-03-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:58Z"
+ },
+ "kline_159865_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159865&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1390,
+  "first": "2021-03-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:01Z"
+ },
+ "fhsp_159865": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159865.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:37:03Z"
+ },
+ "kline_159869_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159869&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1391,
+  "first": "2021-03-05",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:57Z"
+ },
+ "kline_159869_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159869&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1391,
+  "first": "2021-03-05",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:36:59Z"
+ },
+ "kline_159869_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159869&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1391,
+  "first": "2021-03-05",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:02Z"
+ },
+ "fhsp_159869": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159869.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:37:04Z"
+ },
+ "kline_159870_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159870&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1393,
+  "first": "2021-03-03",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:04Z"
+ },
+ "kline_159870_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159870&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1393,
+  "first": "2021-03-03",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:06Z"
+ },
+ "kline_159870_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159870&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1393,
+  "first": "2021-03-03",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:11Z"
+ },
+ "fhsp_159870": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159870.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:37:13Z"
+ },
+ "kline_159883_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159883&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1352,
+  "first": "2021-04-30",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:06Z"
+ },
+ "kline_159883_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159883&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1352,
+  "first": "2021-04-30",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:10Z"
+ },
+ "kline_159883_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159883&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1352,
+  "first": "2021-04-30",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:14Z"
+ },
+ "fhsp_159883": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159883.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:37:16Z"
+ },
+ "kline_159892_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159892&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1241,
+  "first": "2021-10-19",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:06Z"
+ },
+ "kline_159892_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159892&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1241,
+  "first": "2021-10-19",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:08Z"
+ },
+ "kline_159892_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159892&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1241,
+  "first": "2021-10-19",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:11Z"
+ },
+ "fhsp_159892": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159892.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:37:13Z"
+ },
+ "kline_159901_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159901&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 5003,
+  "first": "2006-04-24",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:16Z"
+ },
+ "kline_159901_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159901&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 5003,
+  "first": "2006-04-24",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:19Z"
+ },
+ "kline_159901_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159901&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 5003,
+  "first": "2006-04-24",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:22Z"
+ },
+ "fhsp_159901": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159901.html",
+  "dividends": 2,
+  "splits": 4,
+  "fetched_at": "2026-11-30T02:37:24Z"
+ },
+ "kline_159915_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159915&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3633,
+  "first": "2011-12-09",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:19Z"
+ },
+ "kline_159915_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159915&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3633,
+  "first": "2011-12-09",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:22Z"
+ },
+ "kline_159915_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159915&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3633,
+  "first": "2011-12-09",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:24Z"
+ },
+ "fhsp_159915": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159915.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:37:27Z"
+ },
+ "kline_159928_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159928&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3207,
+  "first": "2013-09-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:15Z"
+ },
+ "kline_159928_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159928&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3207,
+  "first": "2013-09-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:18Z"
+ },
+ "kline_159928_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159928&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3207,
+  "first": "2013-09-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:21Z"
+ },
+ "fhsp_159928": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159928.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:37:23Z"
+ },
+ "kline_159939_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159939&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2869,
+  "first": "2015-02-05",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:26Z"
+ },
+ "kline_159939_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159939&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2869,
+  "first": "2015-02-05",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:29Z"
+ },
+ "kline_159939_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159939&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2869,
+  "first": "2015-02-05",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:31Z"
+ },
+ "fhsp_159939": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159939.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:37:33Z"
+ },
+ "kline_159941_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159941&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2765,
+  "first": "2015-07-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:29Z"
+ },
+ "kline_159941_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159941&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2765,
+  "first": "2015-07-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:32Z"
+ },
+ "kline_159941_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159941&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2765,
+  "first": "2015-07-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:35Z"
+ },
+ "fhsp_159941": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159941.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:37:37Z"
+ },
+ "kline_159967_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159967&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1789,
+  "first": "2019-07-15",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:25Z"
+ },
+ "kline_159967_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159967&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1789,
+  "first": "2019-07-15",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:28Z"
+ },
+ "kline_159967_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159967&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1789,
+  "first": "2019-07-15",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:31Z"
+ },
+ "fhsp_159967": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159967.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:37:33Z"
+ },
+ "kline_159992_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159992&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1609,
+  "first": "2020-04-10",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:36Z"
+ },
+ "kline_159992_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159992&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1609,
+  "first": "2020-04-10",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:38Z"
+ },
+ "kline_159992_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159992&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1609,
+  "first": "2020-04-10",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:42Z"
+ },
+ "fhsp_159992": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159992.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:37:45Z"
+ },
+ "kline_159998_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159998&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1608,
+  "first": "2020-04-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:39Z"
+ },
+ "kline_159998_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159998&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1608,
+  "first": "2020-04-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:42Z"
+ },
+ "kline_159998_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159998&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1608,
+  "first": "2020-04-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:45Z"
+ },
+ "fhsp_159998": {
+  "url": "https://fundf10.eastmoney.com/fhsp_159998.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:37:48Z"
+ },
+ "kline_161716_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.161716&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2388,
+  "first": "2015-03-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:35Z"
+ },
+ "kline_161716_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.161716&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2388,
+  "first": "2015-03-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:38Z"
+ },
+ "kline_161716_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.161716&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2388,
+  "first": "2015-03-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:40Z"
+ },
+ "fhsp_161716": {
+  "url": "https://fundf10.eastmoney.com/fhsp_161716.html",
+  "dividends": 0,
+  "splits": 4,
+  "fetched_at": "2026-11-30T02:37:43Z"
+ },
+ "kline_510300_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510300&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3525,
+  "first": "2012-05-28",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:48Z"
+ },
+ "kline_510300_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510300&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3525,
+  "first": "2012-05-28",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:51Z"
+ },
+ "kline_510300_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510300&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3525,
+  "first": "2012-05-28",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:53Z"
+ },
+ "fhsp_510300": {
+  "url": "https://fundf10.eastmoney.com/fhsp_510300.html",
+  "dividends": 14,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:37:55Z"
+ },
+ "kline_510500_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510500&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3328,
+  "first": "2013-03-15",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:54Z"
+ },
+ "kline_510500_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510500&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3328,
+  "first": "2013-03-15",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:56Z"
+ },
+ "kline_510500_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510500&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3328,
+  "first": "2013-03-15",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:59Z"
+ },
+ "fhsp_510500": {
+  "url": "https://fundf10.eastmoney.com/fhsp_510500.html",
+  "dividends": 4,
+  "splits": 2,
+  "fetched_at": "2026-11-30T02:38:01Z"
+ },
+ "kline_510880_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510880&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 4826,
+  "first": "2007-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:47Z"
+ },
+ "kline_510880_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510880&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 4826,
+  "first": "2007-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:50Z"
+ },
+ "kline_510880_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510880&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 4826,
+  "first": "2007-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:53Z"
+ },
+ "fhsp_510880": {
+  "url": "https://fundf10.eastmoney.com/fhsp_510880.html",
+  "dividends": 19,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:37:55Z"
+ },
+ "kline_512010_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512010&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3182,
+  "first": "2013-10-28",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:58Z"
+ },
+ "kline_512010_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512010&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3182,
+  "first": "2013-10-28",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:00Z"
+ },
+ "kline_512010_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512010&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3182,
+  "first": "2013-10-28",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:02Z"
+ },
+ "fhsp_512010": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512010.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:38:04Z"
+ },
+ "kline_512070_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512070&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3004,
+  "first": "2014-07-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:03Z"
+ },
+ "kline_512070_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512070&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3004,
+  "first": "2014-07-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:05Z"
+ },
+ "kline_512070_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512070&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3004,
+  "first": "2014-07-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:07Z"
+ },
+ "fhsp_512070": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512070.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:38:09Z"
+ },
+ "kline_512100_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512100&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2444,
+  "first": "2016-11-04",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:57Z"
+ },
+ "kline_512100_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512100&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2444,
+  "first": "2016-11-04",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:37:59Z"
+ },
+ "kline_512100_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512100&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2444,
+  "first": "2016-11-04",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:01Z"
+ },
+ "fhsp_512100": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512100.html",
+  "dividends": 2,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:38:03Z"
+ },
+ "kline_512170_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512170&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1808,
+  "first": "2019-06-17",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:06Z"
+ },
+ "kline_512170_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512170&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1808,
+  "first": "2019-06-17",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:08Z"
+ },
+ "kline_512170_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512170&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1808,
+  "first": "2019-06-17",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:11Z"
+ },
+ "fhsp_512170": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512170.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:38:13Z"
+ },
+ "kline_512200_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512200&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2225,
+  "first": "2017-09-25",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:12Z"
+ },
+ "kline_512200_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512200&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2225,
+  "first": "2017-09-25",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:14Z"
+ },
+ "kline_512200_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512200&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2225,
+  "first": "2017-09-25",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:16Z"
+ },
+ "fhsp_512200": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512200.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:38:18Z"
+ },
+ "kline_512400_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512400&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2241,
+  "first": "2017-09-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:06Z"
+ },
+ "kline_512400_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512400&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2241,
+  "first": "2017-09-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:08Z"
+ },
+ "kline_512400_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512400&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2241,
+  "first": "2017-09-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:10Z"
+ },
+ "fhsp_512400": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512400.html",
+  "dividends": 3,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:38:12Z"
+ },
+ "kline_512480_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512480&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1811,
+  "first": "2019-06-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:15Z"
+ },
+ "kline_512480_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512480&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1811,
+  "first": "2019-06-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:17Z"
+ },
+ "kline_512480_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512480&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1811,
+  "first": "2019-06-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:19Z"
+ },
+ "fhsp_512480": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512480.html",
+  "dividends": 0,
+  "splits": 2,
+  "fetched_at": "2026-11-30T02:38:21Z"
+ },
+ "kline_512660_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512660&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2502,
+  "first": "2016-08-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:20Z"
+ },
+ "kline_512660_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512660&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2502,
+  "first": "2016-08-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:22Z"
+ },
+ "kline_512660_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512660&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2502,
+  "first": "2016-08-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:25Z"
+ },
+ "fhsp_512660": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512660.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:38:27Z"
+ },
+ "kline_512670_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512670&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1775,
+  "first": "2019-08-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:14Z"
+ },
+ "kline_512670_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512670&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1775,
+  "first": "2019-08-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:17Z"
+ },
+ "kline_512670_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512670&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1775,
+  "first": "2019-08-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:19Z"
+ },
+ "fhsp_512670": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512670.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:38:21Z"
+ },
+ "kline_512690_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512690&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1837,
+  "first": "2019-05-06",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:24Z"
+ },
+ "kline_512690_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512690&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1837,
+  "first": "2019-05-06",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:26Z"
+ },
+ "kline_512690_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512690&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1837,
+  "first": "2019-05-06",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:28Z"
+ },
+ "fhsp_512690": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512690.html",
+  "dividends": 1,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:38:30Z"
+ },
+ "kline_512720_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512720&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1765,
+  "first": "2019-08-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:29Z"
+ },
+ "kline_512720_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512720&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1765,
+  "first": "2019-08-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:31Z"
+ },
+ "kline_512720_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512720&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1765,
+  "first": "2019-08-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:33Z"
+ },
+ "fhsp_512720": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512720.html",
+  "dividends": 2,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:38:35Z"
+ },
+ "kline_512760_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512760&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1811,
+  "first": "2019-06-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:23Z"
+ },
+ "kline_512760_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512760&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1811,
+  "first": "2019-06-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:25Z"
+ },
+ "kline_512760_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512760&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1811,
+  "first": "2019-06-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:27Z"
+ },
+ "fhsp_512760": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512760.html",
+  "dividends": 0,
+  "splits": 2,
+  "fetched_at": "2026-11-30T02:38:29Z"
+ },
+ "kline_512800_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512800&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2262,
+  "first": "2017-08-03",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:32Z"
+ },
+ "kline_512800_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512800&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2262,
+  "first": "2017-08-03",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:34Z"
+ },
+ "kline_512800_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512800&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2262,
+  "first": "2017-08-03",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:37Z"
+ },
+ "fhsp_512800": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512800.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:38:39Z"
+ },
+ "kline_512880_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512880&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2502,
+  "first": "2016-08-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:38Z"
+ },
+ "kline_512880_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512880&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2502,
+  "first": "2016-08-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:40Z"
+ },
+ "kline_512880_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512880&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2502,
+  "first": "2016-08-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:42Z"
+ },
+ "fhsp_512880": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512880.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:38:44Z"
+ },
+ "kline_512890_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512890&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1904,
+  "first": "2019-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:31Z"
+ },
+ "kline_512890_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512890&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1904,
+  "first": "2019-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:33Z"
+ },
+ "kline_512890_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512890&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1904,
+  "first": "2019-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:36Z"
+ },
+ "fhsp_512890": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512890.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:38:38Z"
+ },
+ "kline_512950_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512950&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1905,
+  "first": "2019-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:41Z"
+ },
+ "kline_512950_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512950&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1905,
+  "first": "2019-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:43Z"
+ },
+ "kline_512950_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512950&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1905,
+  "first": "2019-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:46Z"
+ },
+ "fhsp_512950": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512950.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:38:47Z"
+ },
+ "kline_512980_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512980&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2147,
+  "first": "2018-01-19",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:47Z"
+ },
+ "kline_512980_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512980&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2147,
+  "first": "2018-01-19",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:49Z"
+ },
+ "kline_512980_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.512980&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2147,
+  "first": "2018-01-19",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:51Z"
+ },
+ "fhsp_512980": {
+  "url": "https://fundf10.eastmoney.com/fhsp_512980.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:38:53Z"
+ },
+ "kline_513050_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513050&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2393,
+  "first": "2017-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:41Z"
+ },
+ "kline_513050_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513050&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2393,
+  "first": "2017-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:43Z"
+ },
+ "kline_513050_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513050&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2393,
+  "first": "2017-01-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:45Z"
+ },
+ "fhsp_513050": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513050.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:38:53Z"
+ },
+ "kline_513090_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513090&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1619,
+  "first": "2020-03-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:50Z"
+ },
+ "kline_513090_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513090&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1619,
+  "first": "2020-03-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:52Z"
+ },
+ "kline_513090_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513090&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1619,
+  "first": "2020-03-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:55Z"
+ },
+ "fhsp_513090": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513090.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:38:57Z"
+ },
+ "kline_513120_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513120&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1063,
+  "first": "2022-07-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:54Z"
+ },
+ "kline_513120_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513120&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1063,
+  "first": "2022-07-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:56Z"
+ },
+ "kline_513120_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513120&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1063,
+  "first": "2022-07-12",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:58Z"
+ },
+ "fhsp_513120": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513120.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:00Z"
+ },
+ "kline_513130_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513130&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1333,
+  "first": "2021-06-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:55Z"
+ },
+ "kline_513130_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513130&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1333,
+  "first": "2021-06-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:56Z"
+ },
+ "kline_513130_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513130&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1333,
+  "first": "2021-06-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:59Z"
+ },
+ "fhsp_513130": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513130.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:01Z"
+ },
+ "kline_513180_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513180&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1338,
+  "first": "2021-05-25",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:38:59Z"
+ },
+ "kline_513180_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513180&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1338,
+  "first": "2021-05-25",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:01Z"
+ },
+ "kline_513180_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513180&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1338,
+  "first": "2021-05-25",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:03Z"
+ },
+ "fhsp_513180": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513180.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:05Z"
+ },
+ "kline_513190_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513190&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 761,
+  "first": "2023-10-11",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:02Z"
+ },
+ "kline_513190_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513190&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 761,
+  "first": "2023-10-11",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:04Z"
+ },
+ "kline_513190_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513190&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 761,
+  "first": "2023-10-11",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:06Z"
+ },
+ "fhsp_513190": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513190.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:08Z"
+ },
+ "kline_513290_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513290&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1029,
+  "first": "2022-08-29",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:03Z"
+ },
+ "kline_513290_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513290&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1029,
+  "first": "2022-08-29",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:04Z"
+ },
+ "kline_513290_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513290&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1029,
+  "first": "2022-08-29",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:06Z"
+ },
+ "fhsp_513290": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513290.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:12Z"
+ },
+ "kline_513310_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513310&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 952,
+  "first": "2022-12-22",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:07Z"
+ },
+ "kline_513310_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513310&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 952,
+  "first": "2022-12-22",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:09Z"
+ },
+ "kline_513310_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513310&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 952,
+  "first": "2022-12-22",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:11Z"
+ },
+ "fhsp_513310": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513310.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:14Z"
+ },
+ "kline_513630_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513630&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 719,
+  "first": "2023-12-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:10Z"
+ },
+ "kline_513630_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513630&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 719,
+  "first": "2023-12-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:12Z"
+ },
+ "kline_513630_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513630&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 719,
+  "first": "2023-12-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:14Z"
+ },
+ "fhsp_513630": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513630.html",
+  "dividends": 12,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:16Z"
+ },
+ "kline_513660_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513660&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2874,
+  "first": "2015-01-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:14Z"
+ },
+ "kline_513660_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513660&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2874,
+  "first": "2015-01-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:17Z"
+ },
+ "kline_513660_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513660&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 2874,
+  "first": "2015-01-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:19Z"
+ },
+ "fhsp_513660": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513660.html",
+  "dividends": 0,
+  "splits": 2,
+  "fetched_at": "2026-11-30T02:39:21Z"
+ },
+ "kline_513750_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513750&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 728,
+  "first": "2023-11-27",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:16Z"
+ },
+ "kline_513750_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513750&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 728,
+  "first": "2023-11-27",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:18Z"
+ },
+ "kline_513750_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513750&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 728,
+  "first": "2023-11-27",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:20Z"
+ },
+ "fhsp_513750": {
+  "url": "https://fundf10.eastmoney.com/fhsp_513750.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:22Z"
+ },
+ "kline_515000_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515000&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1765,
+  "first": "2019-08-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:18Z"
+ },
+ "kline_515000_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515000&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1765,
+  "first": "2019-08-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:21Z"
+ },
+ "kline_515000_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515000&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1765,
+  "first": "2019-08-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:23Z"
+ },
+ "fhsp_515000": {
+  "url": "https://fundf10.eastmoney.com/fhsp_515000.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:39:25Z"
+ },
+ "kline_515030_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515030&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1635,
+  "first": "2020-03-04",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:23Z"
+ },
+ "kline_515030_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515030&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1635,
+  "first": "2020-03-04",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:25Z"
+ },
+ "kline_515030_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515030&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1635,
+  "first": "2020-03-04",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:27Z"
+ },
+ "fhsp_515030": {
+  "url": "https://fundf10.eastmoney.com/fhsp_515030.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:44Z"
+ },
+ "kline_515050_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515050&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1728,
+  "first": "2019-10-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:24Z"
+ },
+ "kline_515050_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515050&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1728,
+  "first": "2019-10-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:26Z"
+ },
+ "kline_515050_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515050&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1728,
+  "first": "2019-10-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:28Z"
+ },
+ "fhsp_515050": {
+  "url": "https://fundf10.eastmoney.com/fhsp_515050.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:39:30Z"
+ },
+ "kline_515170_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515170&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1423,
+  "first": "2021-01-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:28Z"
+ },
+ "kline_515170_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515170&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1423,
+  "first": "2021-01-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:30Z"
+ },
+ "kline_515170_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515170&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1423,
+  "first": "2021-01-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:32Z"
+ },
+ "fhsp_515170": {
+  "url": "https://fundf10.eastmoney.com/fhsp_515170.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:34Z"
+ },
+ "kline_515210_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515210&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1637,
+  "first": "2020-03-02",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:47Z"
+ },
+ "kline_515210_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515210&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1637,
+  "first": "2020-03-02",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:49Z"
+ },
+ "kline_515210_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515210&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1637,
+  "first": "2020-03-02",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:51Z"
+ },
+ "fhsp_515210": {
+  "url": "https://fundf10.eastmoney.com/fhsp_515210.html",
+  "dividends": 5,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:53Z"
+ },
+ "kline_515220_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515220&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1637,
+  "first": "2020-03-02",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:33Z"
+ },
+ "kline_515220_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515220&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1637,
+  "first": "2020-03-02",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:35Z"
+ },
+ "kline_515220_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515220&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1637,
+  "first": "2020-03-02",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:37Z"
+ },
+ "fhsp_515220": {
+  "url": "https://fundf10.eastmoney.com/fhsp_515220.html",
+  "dividends": 5,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:39:40Z"
+ },
+ "kline_515790_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515790&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1440,
+  "first": "2020-12-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:36Z"
+ },
+ "kline_515790_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515790&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1440,
+  "first": "2020-12-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:38Z"
+ },
+ "kline_515790_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515790&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1440,
+  "first": "2020-12-18",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:40Z"
+ },
+ "fhsp_515790": {
+  "url": "https://fundf10.eastmoney.com/fhsp_515790.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:42Z"
+ },
+ "kline_515880_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515880&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1750,
+  "first": "2019-09-06",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:55Z"
+ },
+ "kline_515880_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515880&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1750,
+  "first": "2019-09-06",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:57Z"
+ },
+ "kline_515880_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515880&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1750,
+  "first": "2019-09-06",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:00Z"
+ },
+ "fhsp_515880": {
+  "url": "https://fundf10.eastmoney.com/fhsp_515880.html",
+  "dividends": 0,
+  "splits": 2,
+  "fetched_at": "2026-11-30T02:40:02Z"
+ },
+ "kline_515980_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515980&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1652,
+  "first": "2020-02-10",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:42Z"
+ },
+ "kline_515980_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515980&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1652,
+  "first": "2020-02-10",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:44Z"
+ },
+ "kline_515980_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.515980&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1652,
+  "first": "2020-02-10",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:46Z"
+ },
+ "fhsp_515980": {
+  "url": "https://fundf10.eastmoney.com/fhsp_515980.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:39:48Z"
+ },
+ "kline_516150_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516150&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1383,
+  "first": "2021-03-17",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:44Z"
+ },
+ "kline_516150_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516150&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1383,
+  "first": "2021-03-17",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:46Z"
+ },
+ "kline_516150_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516150&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1383,
+  "first": "2021-03-17",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:48Z"
+ },
+ "fhsp_516150": {
+  "url": "https://fundf10.eastmoney.com/fhsp_516150.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:39:50Z"
+ },
+ "kline_516160_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516160&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1407,
+  "first": "2021-02-04",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:04Z"
+ },
+ "kline_516160_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516160&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1407,
+  "first": "2021-02-04",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:06Z"
+ },
+ "kline_516160_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516160&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1407,
+  "first": "2021-02-04",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:08Z"
+ },
+ "fhsp_516160": {
+  "url": "https://fundf10.eastmoney.com/fhsp_516160.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:40:10Z"
+ },
+ "kline_516510_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516510&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1369,
+  "first": "2021-04-07",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:50Z"
+ },
+ "kline_516510_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516510&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1369,
+  "first": "2021-04-07",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:52Z"
+ },
+ "kline_516510_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516510&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1369,
+  "first": "2021-04-07",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:54Z"
+ },
+ "fhsp_516510": {
+  "url": "https://fundf10.eastmoney.com/fhsp_516510.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:40:11Z"
+ },
+ "kline_516520_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516520&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1395,
+  "first": "2021-03-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:52Z"
+ },
+ "kline_516520_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516520&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1395,
+  "first": "2021-03-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:54Z"
+ },
+ "kline_516520_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516520&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1395,
+  "first": "2021-03-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:39:56Z"
+ },
+ "fhsp_516520": {
+  "url": "https://fundf10.eastmoney.com/fhsp_516520.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:40:00Z"
+ },
+ "kline_516650_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516650&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1320,
+  "first": "2021-06-21",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:12Z"
+ },
+ "kline_516650_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516650&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1320,
+  "first": "2021-06-21",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:14Z"
+ },
+ "kline_516650_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516650&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1320,
+  "first": "2021-06-21",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:16Z"
+ },
+ "fhsp_516650": {
+  "url": "https://fundf10.eastmoney.com/fhsp_516650.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:40:18Z"
+ },
+ "kline_516750_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516750&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1228,
+  "first": "2021-11-05",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:13Z"
+ },
+ "kline_516750_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516750&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1228,
+  "first": "2021-11-05",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:15Z"
+ },
+ "kline_516750_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.516750&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1228,
+  "first": "2021-11-05",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:17Z"
+ },
+ "fhsp_516750": {
+  "url": "https://fundf10.eastmoney.com/fhsp_516750.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:40:19Z"
+ },
+ "kline_517520_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.517520&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 746,
+  "first": "2023-11-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:02Z"
+ },
+ "kline_517520_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.517520&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 746,
+  "first": "2023-11-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:04Z"
+ },
+ "kline_517520_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.517520&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 746,
+  "first": "2023-11-01",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:05Z"
+ },
+ "fhsp_517520": {
+  "url": "https://fundf10.eastmoney.com/fhsp_517520.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:40:08Z"
+ },
+ "kline_518880_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.518880&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3242,
+  "first": "2013-07-29",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:20Z"
+ },
+ "kline_518880_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.518880&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3242,
+  "first": "2013-07-29",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:23Z"
+ },
+ "kline_518880_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.518880&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 3242,
+  "first": "2013-07-29",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:40:25Z"
+ },
+ "fhsp_518880": {
+  "url": "https://fundf10.eastmoney.com/fhsp_518880.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:40:27Z"
+ },
+ "kline_560080_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.560080&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1000,
+  "first": "2022-10-17",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:59Z"
+ },
+ "kline_560080_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.560080&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1000,
+  "first": "2022-10-17",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:01Z"
+ },
+ "kline_560080_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.560080&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1000,
+  "first": "2022-10-17",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:25:03Z"
+ },
+ "fhsp_560080": {
+  "url": "https://fundf10.eastmoney.com/fhsp_560080.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:25:05Z"
+ },
+ "kline_560860_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.560860&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 901,
+  "first": "2023-03-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:51Z"
+ },
+ "kline_560860_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.560860&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 901,
+  "first": "2023-03-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:53Z"
+ },
+ "kline_560860_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.560860&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 901,
+  "first": "2023-03-13",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:55Z"
+ },
+ "fhsp_560860": {
+  "url": "https://fundf10.eastmoney.com/fhsp_560860.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:24:57Z"
+ },
+ "kline_562500_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.562500&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1190,
+  "first": "2021-12-29",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:41Z"
+ },
+ "kline_562500_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.562500&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1190,
+  "first": "2021-12-29",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:45Z"
+ },
+ "kline_562500_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.562500&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1190,
+  "first": "2021-12-29",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:47Z"
+ },
+ "fhsp_562500": {
+  "url": "https://fundf10.eastmoney.com/fhsp_562500.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:24:49Z"
+ },
+ "kline_588000_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588000&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1464,
+  "first": "2020-11-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:33Z"
+ },
+ "kline_588000_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588000&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1464,
+  "first": "2020-11-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:35Z"
+ },
+ "kline_588000_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588000&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 1464,
+  "first": "2020-11-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:37Z"
+ },
+ "fhsp_588000": {
+  "url": "https://fundf10.eastmoney.com/fhsp_588000.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:24:39Z"
+ },
+ "kline_588170_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588170&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 400,
+  "first": "2025-04-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:36Z"
+ },
+ "kline_588170_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588170&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 400,
+  "first": "2025-04-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:38Z"
+ },
+ "kline_588170_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588170&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 400,
+  "first": "2025-04-08",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:24:28Z"
+ },
+ "fhsp_588170": {
+  "url": "https://fundf10.eastmoney.com/fhsp_588170.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:24:31Z"
+ },
+ "kline_588200_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588200&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 993,
+  "first": "2022-10-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:27Z"
+ },
+ "kline_588200_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588200&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 993,
+  "first": "2022-10-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:29Z"
+ },
+ "kline_588200_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588200&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 993,
+  "first": "2022-10-26",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:31Z"
+ },
+ "fhsp_588200": {
+  "url": "https://fundf10.eastmoney.com/fhsp_588200.html",
+  "dividends": 0,
+  "splits": 1,
+  "fetched_at": "2026-11-30T02:08:33Z"
+ },
+ "kline_588800_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588800&klt=101&fqt=0&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 735,
+  "first": "2023-11-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:19Z"
+ },
+ "kline_588800_fqt1": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588800&klt=101&fqt=1&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 735,
+  "first": "2023-11-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:21Z"
+ },
+ "kline_588800_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.588800&klt=101&fqt=2&beg=20000101&end=20261127&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&lmt=10000",
+  "rows": 735,
+  "first": "2023-11-16",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T02:08:23Z"
+ },
+ "fhsp_588800": {
+  "url": "https://fundf10.eastmoney.com/fhsp_588800.html",
+  "dividends": 0,
+  "splits": 0,
+  "fetched_at": "2026-11-30T02:08:25Z"
+ },
+ "yahoo_510300.SS": {
+  "error": "failed https://query1.finance.yahoo.com/v8/finance/chart/510300.SS?period1=1262304000&period2=1796083200&interval=1d&events=div%2Csplit: HTTP Error 429: Too Many Requests"
+ },
+ "yahoo_510880.SS": {
+  "error": "failed https://query1.finance.yahoo.com/v8/finance/chart/510880.SS?period1=1262304000&period2=1796083200&interval=1d&events=div%2Csplit: HTTP Error 429: Too Many Requests"
+ },
+ "yahoo_159915.SZ": {
+  "error": "failed https://query1.finance.yahoo.com/v8/finance/chart/159915.SZ?period1=1262304000&period2=1796083200&interval=1d&events=div%2Csplit: HTTP Error 429: Too Many Requests"
+ },
+ "yahoo_512890.SS": {
+  "error": "failed https://query1.finance.yahoo.com/v8/finance/chart/512890.SS?period1=1262304000&period2=1796083200&interval=1d&events=div%2Csplit: HTTP Error 429: Too Many Requests"
+ },
+ "_file": {
+  "inputs-raw.json.gz_sha256": "4861241a8798840efdd5914c4ad7a3e2cf07c6ed1428e1dd550b056c3e8fa3da",
+  "end": "20261127",
+  "codes": [
+   "159131",
+   "159206",
+   "159326",
+   "159509",
+   "159518",
+   "159529",
+   "159531",
+   "159565",
+   "159566",
+   "159593",
+   "159611",
+   "159636",
+   "159655",
+   "159667",
+   "159687",
+   "159698",
+   "159732",
+   "159755",
+   "159766",
+   "159792",
+   "159819",
+   "159851",
+   "159852",
+   "159865",
+   "159869",
+   "159870",
+   "159883",
+   "159892",
+   "159901",
+   "159915",
+   "159928",
+   "159939",
+   "159941",
+   "159967",
+   "159992",
+   "159998",
+   "161716",
+   "510300",
+   "510500",
+   "510880",
+   "512010",
+   "512070",
+   "512100",
+   "512170",
+   "512200",
+   "512400",
+   "512480",
+   "512660",
+   "512670",
+   "512690",
+   "512720",
+   "512760",
+   "512800",
+   "512880",
+   "512890",
+   "512950",
+   "512980",
+   "513050",
+   "513090",
+   "513120",
+   "513130",
+   "513180",
+   "513190",
+   "513290",
+   "513310",
+   "513630",
+   "513660",
+   "513750",
+   "515000",
+   "515030",
+   "515050",
+   "515170",
+   "515210",
+   "515220",
+   "515790",
+   "515880",
+   "515980",
+   "516150",
+   "516160",
+   "516510",
+   "516520",
+   "516650",
+   "516750",
+   "517520",
+   "518880",
+   "560080",
+   "560860",
+   "562500",
+   "588000",
+   "588170",
+   "588200",
+   "588800"
+  ]
+ }
+}
