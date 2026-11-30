@@ -1,12 +1,12 @@
-// 旧投资计划页（/investment-plan-2026，plan2026:*）→「我的计划」的一次性复制。
+// 旧投资计划页（/investment-plan-2026，plan2026:*）→「我的计划」的逐项复制。
 // 2026-12 起旧页改为作者示例、不再读写本机；用户以前存下的记录原样保留在本机，绝不改写或删除。
 // 能对上的（三笔预算、单只上限、配置类别、年必要支出、备用金余额）走预览确认后复制；
 // 对不上的（交易前检查记录、日历勾选、年度复盘、股息率）逐项列出，并可下载原文自存。
 import { LEGACY_CASHFLOW_KEY, LEGACY_KEYS, readLegacyPlan } from '../invest-start/legacyPlan'
 import { buildMigrationPreview, type MigrationPreview } from './migration'
 import { bpsToPercent } from './money'
-import type { PlanRepository, StorageLike } from './repository'
-import { loadImportsReceipt, writeImportsReceipt } from './repository'
+import type { LegacyImportSection, PlanRepository, StorageLike } from './repository'
+import { LEGACY_IMPORT_SECTIONS, loadImportsReceipt, writeImportsReceipt } from './repository'
 import type { Day, Instant, PlanDocument } from './types'
 
 type ReadStorage = Pick<Storage, 'getItem'>
@@ -101,7 +101,19 @@ export function legacyExportJson(storage: ReadStorage | null, now: Instant): str
   return JSON.stringify({ kind: 'businessweb-plan2026-raw', exportedAt: now, keys }, null, 2)
 }
 
-/** 旧记录是否已经复制过（导入收据 legacyConsumed） */
+export function hasLegacyRawRecord(storage: ReadStorage | null): boolean {
+  if (!storage) return false
+  for (const key of LEGACY_ALL_KEYS) {
+    try {
+      if (storage.getItem(key) !== null) return true
+    } catch {
+      return false
+    }
+  }
+  return false
+}
+
+/** 仅聚合收据；界面是否仍可复制须看 legacySections。 */
 export function legacyAlreadyImported(storage: StorageLike | null): boolean {
   const r = loadImportsReceipt(storage)
   return r !== 'missing' && r !== 'corrupt' && r !== 'unavailable' && r.legacyConsumed
@@ -109,11 +121,11 @@ export function legacyAlreadyImported(storage: StorageLike | null): boolean {
 
 // ── 复制进已有计划：只填本页计划还空着的项，已有的保留本页的，不覆盖 ──
 
-export type LegacyMergeId = 'budgets' | 'cap' | 'holdings' | 'expense' | 'reserve'
+export type LegacyMergeId = LegacyImportSection
 export type LegacyMergeItem = {
   id: LegacyMergeId
   label: string
-  status: 'import' | 'exists' | 'unavailable'
+  status: 'import' | 'exists' | 'unavailable' | 'consumed'
   detail: string
 }
 
@@ -129,53 +141,76 @@ const isBudgetEmpty = (doc: PlanDocument): boolean =>
   doc.funding.budgets.core === null && doc.funding.budgets.research === null && doc.funding.budgets.reserve === null
 const isCoreEmpty = (doc: PlanDocument): boolean => doc.core.length === 0 && !doc.coreTotalOnly?.value
 
-/** 每一项：能复制 / 本页已有（不覆盖）/ 旧页没有可用值 */
+/** 每一项：能复制 / 本页已有（不覆盖）/ 旧页没有可用值 / 此前已复制 */
 export function planLegacyMerge(preview: MigrationPreview, doc: PlanDocument): LegacyMergeItem[] {
   const items: LegacyMergeItem[] = []
+  const receipt = preview.importsReceipt
+  const consumed = new Set(
+    receipt !== 'missing' && receipt !== 'corrupt' && receipt !== 'unavailable' ? receipt.legacySections : [],
+  )
+  const consumedItem = (id: LegacyMergeId, label: string): LegacyMergeItem => ({
+    id,
+    label,
+    status: 'consumed',
+    detail: '此前已复制，不会重复复制；旧页原文仍可下载',
+  })
   const b = preview.candidates.budgets
   items.push(
     b
-      ? isBudgetEmpty(doc)
-        ? { id: 'budgets', label: '三笔预算', status: 'import', detail: `底仓 ${b.core.amount} / 主动 ${b.research.amount} / 备用金 ${b.reserve.amount} 元（总额 ${b.totalYuan.amount} 元按旧页比例拆分）` }
-        : { id: 'budgets', label: '三笔预算', status: 'exists', detail: '本页计划已经填了预算，保留本页的' }
+      ? consumed.has('budgets')
+        ? consumedItem('budgets', '三笔预算')
+        : isBudgetEmpty(doc)
+          ? { id: 'budgets', label: '三笔预算', status: 'import', detail: `底仓 ${b.core.amount} / 主动 ${b.research.amount} / 备用金 ${b.reserve.amount} 元（总额 ${b.totalYuan.amount} 元按旧页比例拆分）` }
+          : { id: 'budgets', label: '三笔预算', status: 'exists', detail: '本页计划已经填了预算，保留本页的' }
       : { id: 'budgets', label: '三笔预算', status: 'unavailable', detail: BUDGET_BLOCKED[preview.candidates.budgetsBlockedReason ?? ''] ?? '旧页没有可用的预算' },
   )
   const cap = preview.candidates.singleStockCapBps
   items.push(
     cap !== null
-      ? doc.limits.singleStockCapBps === null
-        ? { id: 'cap', label: '单只上限', status: 'import', detail: `${bpsToPercent(cap)}%（复制后仍需在「家庭资金与三预算」里确认）` }
-        : { id: 'cap', label: '单只上限', status: 'exists', detail: '本页计划已经填了单只上限，保留本页的' }
+      ? consumed.has('cap')
+        ? consumedItem('cap', '单只上限')
+        : doc.limits.singleStockCapBps === null
+          ? { id: 'cap', label: '单只上限', status: 'import', detail: `${bpsToPercent(cap)}%（复制后仍需在「家庭资金与三预算」里确认）` }
+          : { id: 'cap', label: '单只上限', status: 'exists', detail: '本页计划已经填了单只上限，保留本页的' }
       : { id: 'cap', label: '单只上限', status: 'unavailable', detail: '旧页单只上限还是示例默认值或没有填' },
   )
   const holdings = preview.candidates.holdings
   const skipped = preview.candidates.holdingsSkipped.length
+  const warnings = preview.candidates.holdingsWarnings
+    .map(w => `第 ${w.index + 1} 行${w.field === 'target' ? '目标' : '阈值'}未转换`)
+    .join('、')
   items.push(
     holdings.length
-      ? isCoreEmpty(doc)
-        ? {
-            id: 'holdings',
-            label: '配置类别',
-            status: 'import',
-            detail: `${holdings.length} 行：${holdings.map(h => h.label).join('、')}。旧页没有估值日期，复制后显示「待核对」，「角色」列不带过去${skipped ? `；另有 ${skipped} 行金额为空或无法识别，跳过` : ''}`,
-          }
-        : { id: 'holdings', label: '配置类别', status: 'exists', detail: '本页计划已经有配置类别（或底仓合计），不合并，避免重复' }
+      ? consumed.has('holdings')
+        ? consumedItem('holdings', '配置类别')
+        : isCoreEmpty(doc)
+          ? {
+              id: 'holdings',
+              label: '配置类别',
+              status: 'import',
+              detail: `${holdings.length} 行：${holdings.map(h => h.label).join('、')}。旧页没有估值日期，复制后显示「待核对」，「角色」列不带过去${skipped ? `；另有 ${skipped} 行金额为空或无法识别，跳过` : ''}${warnings ? `；${warnings}，对应字段留空，需手填` : ''}`,
+            }
+          : { id: 'holdings', label: '配置类别', status: 'exists', detail: '本页计划已经有配置类别（或底仓合计），不合并，避免重复' }
       : { id: 'holdings', label: '配置类别', status: 'unavailable', detail: '旧页配置表没有填金额（只有模板）' },
   )
   const expense = preview.cashflow.expense
   items.push(
     expense
-      ? doc.funding.monthlyNecessaryExpense === null
-        ? { id: 'expense', label: '月必要支出', status: 'import', detail: `年 ${expense.annualYuan.amount} 元 → 月 ${expense.monthlyYuan.amount} 元${expense.rounded ? '（有舍入）' : ''}` }
-        : { id: 'expense', label: '月必要支出', status: 'exists', detail: '本页计划已经填了，保留本页的' }
+      ? consumed.has('expense')
+        ? consumedItem('expense', '月必要支出')
+        : doc.funding.monthlyNecessaryExpense === null
+          ? { id: 'expense', label: '月必要支出', status: 'import', detail: `年 ${expense.annualYuan.amount} 元 → 月 ${expense.monthlyYuan.amount} 元${expense.rounded ? '（有舍入）' : ''}` }
+          : { id: 'expense', label: '月必要支出', status: 'exists', detail: '本页计划已经填了，保留本页的' }
       : { id: 'expense', label: '月必要支出', status: 'unavailable', detail: '旧页现金流工具没有填年必要开支' },
   )
   const reserve = preview.cashflow.reserve
   items.push(
     reserve
-      ? doc.funding.reserveActual.value === null
-        ? { id: 'reserve', label: '备用金实际余额', status: 'import', detail: `${reserve.value.amount} 元（无日期，复制后待核对；不改预算）` }
-        : { id: 'reserve', label: '备用金实际余额', status: 'exists', detail: '本页计划已经填了，保留本页的' }
+      ? consumed.has('reserve')
+        ? consumedItem('reserve', '备用金实际余额')
+        : doc.funding.reserveActual.value === null
+          ? { id: 'reserve', label: '备用金实际余额', status: 'import', detail: `${reserve.value.amount} 元（无日期，复制后待核对；不改预算）` }
+          : { id: 'reserve', label: '备用金实际余额', status: 'exists', detail: '本页计划已经填了，保留本页的' }
       : { id: 'reserve', label: '备用金实际余额', status: 'unavailable', detail: '旧页现金流工具没有填备用金' },
   )
   return items
@@ -248,10 +283,13 @@ export async function confirmLegacyIntoExistingPlan(
   if (!applied.length) return { ok: false, reason: 'nothing' }
   if (!patched.persisted) return { ok: true, document: patched.document, persisted: false, receiptWritten: false, applied }
   const existing = loadImportsReceipt(storage)
+  const valid = existing !== 'missing' && existing !== 'corrupt' && existing !== 'unavailable' ? existing : null
+  const legacySections = [...new Set([...(valid?.legacySections ?? []), ...applied])]
   const receiptWritten = writeImportsReceipt(storage, {
     schemaVersion: 1,
-    legacyConsumed: true,
-    startConsumed: existing !== 'missing' && existing !== 'corrupt' && existing !== 'unavailable' && existing.startConsumed,
+    legacyConsumed: LEGACY_IMPORT_SECTIONS.every(section => legacySections.includes(section)),
+    startConsumed: valid?.startConsumed ?? false,
+    legacySections,
   })
   return { ok: true, document: patched.document, persisted: true, receiptWritten, applied }
 }

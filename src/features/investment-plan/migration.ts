@@ -11,10 +11,10 @@ import { evaluate } from '../invest-start/recommend'
 import { loadStart, START_KEY } from '../invest-start/store'
 import { QUESTIONNAIRE_VERSION, RULES_VERSION, type ReviewSchedule } from '../invest-start/types'
 import { annualWanToMonthlyYuan, fenToYuan, moneyCny, percentToBps, wanToYuan, yuanToFen } from './money'
-import type { PlanRepository, StorageLike } from './repository'
-import { loadImportsReceipt, writeImportsReceipt } from './repository'
+import type { LegacyImportSection, PlanRepository, StorageLike } from './repository'
+import { LEGACY_IMPORT_SECTIONS, loadImportsReceipt, writeImportsReceipt } from './repository'
 import type { Allocation, Day, Instant, Mark, Money, PlanDocument, PlanReview } from './types'
-import { createEmptyPlan, DEFAULT_RELATIVE_BAND_BPS } from './types'
+import { createEmptyPlan } from './types'
 import { parsePlanDocument } from './validation'
 
 /** 自测检查日 → 本页计划检查日：保留 id / calendarSequence / 周期 / 完成状态 */
@@ -64,6 +64,18 @@ export type MigrationChoices = {
   today: Day
 }
 
+export type LegacyHoldingWarning = {
+  index: number
+  field: 'target' | 'band'
+  reason: 'invalid' | 'precision' | 'zero'
+}
+
+export function legacyHoldingWarningMessage(warning: LegacyHoldingWarning): string {
+  const field = warning.field === 'target' ? '目标占比' : '偏离阈值'
+  const reason = warning.reason === 'precision' ? '小数精度无法无损转换' : warning.reason === 'zero' ? '为 0，不是有效值' : '无法识别或超出范围'
+  return `第 ${warning.index + 1} 行${field}${reason}；该字段已留空，请核对原记录后手填`
+}
+
 export type MigrationPreview = {
   today: Day
   legacy: LegacySummary
@@ -96,9 +108,14 @@ export type MigrationPreview = {
     singleStockCapBps: number | null
     holdings: Allocation[]
     holdingsSkipped: { index: number; reason: string }[]
+    holdingsWarnings: LegacyHoldingWarning[]
     sameAsDefaultNote: string[]
   }
-  importsReceipt: { legacyConsumed: boolean; startConsumed: boolean } | 'missing' | 'corrupt' | 'unavailable'
+  importsReceipt:
+    | { legacyConsumed: boolean; startConsumed: boolean; legacySections: LegacyImportSection[] }
+    | 'missing'
+    | 'corrupt'
+    | 'unavailable'
   issues: MigrationIssue[]
   /** 含 cashflow（若展开）与 start 指纹 */
   combinedFingerprint: string
@@ -220,10 +237,28 @@ function buildBudgets(legacy: LegacySummary): {
 function mapHoldings(rows: LegacyRow[]): {
   holdings: Allocation[]
   skipped: { index: number; reason: string }[]
+  warnings: LegacyHoldingWarning[]
 } {
   const holdings: Allocation[] = []
   const skipped: { index: number; reason: string }[] = []
+  const warnings: LegacyHoldingWarning[] = []
   rows.forEach((row, index) => {
+    const convert = (raw: string, field: 'target' | 'band'): number | null => {
+      if (raw.trim() === '') return null
+      const parsed = percentToBps(raw)
+      if (!parsed.ok) {
+        warnings.push({ index, field, reason: parsed.reason })
+        return null
+      }
+      if (parsed.bps < 1) {
+        warnings.push({ index, field, reason: 'zero' })
+        return null
+      }
+      return parsed.bps
+    }
+    const targetBps = convert(row.target, 'target')
+    const relativeBandBps = convert(row.band, 'band')
+
     const amountTrim = row.amount.trim()
     if (amountTrim === '') {
       skipped.push({ index, reason: 'unknown-amount' })
@@ -238,13 +273,6 @@ function mapHoldings(rows: LegacyRow[]): {
       skipped.push({ index, reason: 'invalid' })
       return
     }
-    let targetBps: number | null = null
-    let relativeBandBps: number | null = null
-    const t = percentToBps(row.target)
-    if (t.ok && t.bps >= 1) targetBps = t.bps
-    const b = percentToBps(row.band)
-    if (b.ok && b.bps >= 1) relativeBandBps = b.bps
-    else if (targetBps !== null) relativeBandBps = DEFAULT_RELATIVE_BAND_BPS
 
     const mark: Mark = {
       value: moneyCny(yuan.yuan),
@@ -263,7 +291,7 @@ function mapHoldings(rows: LegacyRow[]): {
       exposure: { currency: null, market: null },
     })
   })
-  return { holdings, skipped }
+  return { holdings, skipped, warnings }
 }
 
 export function buildMigrationPreview(
@@ -358,10 +386,12 @@ export function buildMigrationPreview(
 
   let holdings: Allocation[] = []
   let holdingsSkipped: { index: number; reason: string }[] = []
+  let holdingsWarnings: LegacyHoldingWarning[] = []
   if (legacy.holdings.state === 'filled') {
     const mapped = mapHoldings(legacy.holdings.value)
     holdings = mapped.holdings
     holdingsSkipped = mapped.skipped
+    holdingsWarnings = mapped.warnings
   }
 
   if (cashflow.status === 'ok' && cashflow.reserve && budgets) {
@@ -394,11 +424,16 @@ export function buildMigrationPreview(
       singleStockCapBps,
       holdings,
       holdingsSkipped,
+      holdingsWarnings,
       sameAsDefaultNote,
     },
     importsReceipt: receipt === 'missing' || receipt === 'corrupt' || receipt === 'unavailable'
       ? receipt
-      : { legacyConsumed: receipt.legacyConsumed, startConsumed: receipt.startConsumed },
+      : {
+          legacyConsumed: receipt.legacyConsumed,
+          startConsumed: receipt.startConsumed,
+          legacySections: [...(receipt.legacySections ?? [])],
+        },
     issues,
     combinedFingerprint,
   }
@@ -427,9 +462,11 @@ export async function confirmMigration(
   const doc = createEmptyPlan(choices.now, choices.id)
   let usedLegacy = false
   let usedStart = false
+  const usedLegacySections = new Set<LegacyImportSection>()
 
   if (choices.importLegacyTotalSplit && preview.candidates.budgets) {
     usedLegacy = true
+    usedLegacySections.add('budgets')
     const b = preview.candidates.budgets
     doc.funding.budgets = {
       core: b.core,
@@ -440,19 +477,23 @@ export async function confirmMigration(
   }
   if (choices.importLegacyCap && preview.candidates.singleStockCapBps !== null) {
     usedLegacy = true
+    usedLegacySections.add('cap')
     doc.limits.singleStockCapBps = preview.candidates.singleStockCapBps
   }
   if (choices.importLegacyHoldings && preview.candidates.holdings.length) {
     usedLegacy = true
+    usedLegacySections.add('holdings')
     doc.core = preview.candidates.holdings.map(h => ({ ...h, mark: { ...h.mark } }))
   }
   if (choices.importLegacyCashflowExpense && preview.cashflow.expense) {
     usedLegacy = true
+    usedLegacySections.add('expense')
     doc.funding.monthlyNecessaryExpense = preview.cashflow.expense.monthlyYuan
     doc.funding.legacyAnnualExpense = preview.cashflow.expense.annualYuan
   }
   if (choices.importLegacyCashflowReserve && preview.cashflow.reserve) {
     usedLegacy = true
+    usedLegacySections.add('reserve')
     doc.funding.reserveActual = {
       value: preview.cashflow.reserve.value,
       asOf: null,
@@ -533,10 +574,15 @@ export async function confirmMigration(
   // 成功后写 imports 收据
   if (created.persisted && (usedLegacy || usedStart)) {
     const existing = loadImportsReceipt(storage)
+    const valid = existing !== 'missing' && existing !== 'corrupt' && existing !== 'unavailable' ? existing : null
+    const legacySections = [...new Set([...(valid?.legacySections ?? []), ...usedLegacySections])]
     const receipt = {
       schemaVersion: 1 as const,
-      legacyConsumed: (existing !== 'missing' && existing !== 'corrupt' && existing !== 'unavailable' && existing.legacyConsumed) || usedLegacy,
-      startConsumed: (existing !== 'missing' && existing !== 'corrupt' && existing !== 'unavailable' && existing.startConsumed) || usedStart,
+      legacyConsumed: usedLegacy
+        ? LEGACY_IMPORT_SECTIONS.every(section => legacySections.includes(section))
+        : (valid?.legacyConsumed ?? false),
+      startConsumed: (valid?.startConsumed ?? false) || usedStart,
+      legacySections,
     }
     const ok = writeImportsReceipt(storage, receipt)
     if (!ok) {
@@ -653,12 +699,12 @@ export async function confirmStartReviewIntoExistingPlan(
   }
 
   const existing = loadImportsReceipt(storage)
+  const valid = existing !== 'missing' && existing !== 'corrupt' && existing !== 'unavailable' ? existing : null
   const receipt = {
     schemaVersion: 1 as const,
-    legacyConsumed:
-      (existing !== 'missing' && existing !== 'corrupt' && existing !== 'unavailable' && existing.legacyConsumed) ||
-      !!patched.document.migration?.legacy?.imported,
+    legacyConsumed: valid?.legacyConsumed ?? false,
     startConsumed: true,
+    legacySections: [...(valid?.legacySections ?? [])],
   }
   const receiptWritten = writeImportsReceipt(storage, receipt)
   return {

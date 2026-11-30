@@ -1,7 +1,7 @@
 // 站长云同步客户端：不自动上传；token 仅内存；sync/conflict 键读写。
 import { parsePlanDocument } from './validation'
 import type { ConflictRecord, PlanRepository, StorageLike, SyncMeta } from './repository'
-import { PLAN_KEYS, type Instant, type PlanDocument } from './types'
+import { PLAN_KEYS, PLAN_SCHEMA_VERSION, type Instant, type PlanDocument } from './types'
 
 export const TRUSTED_API_ORIGINS = new Set([
   'https://business-web-black.vercel.app',
@@ -136,10 +136,15 @@ export async function cloudGet(
 ): Promise<CloudGetResult> {
   const res = await fetchImpl(endpoint, {
     method: 'GET',
-    headers: { authorization: `Bearer ${token}`, accept: 'application/json' },
+    headers: {
+      authorization: `Bearer ${token}`,
+      accept: 'application/json',
+      'x-plan-max-schema-version': String(PLAN_SCHEMA_VERSION),
+    },
     credentials: 'same-origin',
   })
   if (res.status === 401) return { ok: false, status: 401, error: '同步 token 无效' }
+  if (res.status === 426) return { ok: false, status: 426, error: '云端计划需要新版客户端才能读取' }
   if (!res.ok) return { ok: false, status: res.status, error: '读取云端失败' }
   const revisionHeader = res.headers.get('x-revision') ?? res.headers.get('etag')?.replace(/"/g, '')
   const revision = Number(revisionHeader)
@@ -170,6 +175,7 @@ export async function cloudPut(
       'content-type': 'application/json',
       'if-match': `"${expectedRevision}"`,
       accept: 'application/json',
+      'x-plan-max-schema-version': String(PLAN_SCHEMA_VERSION),
     },
     credentials: 'same-origin',
     body: JSON.stringify({ schemaVersion: 1, document }),

@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createPlanSyncHandler } from './plan-sync'
 import { createEmptyPlan } from '../src/features/investment-plan/types'
+import { parsePlanDocument } from '../src/features/investment-plan/validation'
+import { parsePlanDocument as parseV1PlanDocument } from '../src/features/investment-plan/validation.v1.fixture'
 
 const TOKEN = 'a'.repeat(32)
 const ENV = {
@@ -10,7 +12,49 @@ const ENV = {
   PLAN_SYNC_ORIGIN: 'https://business-web-black.vercel.app',
 }
 
-const doc = createEmptyPlan('2026-11-14T00:00:00.000Z', 'plan-test-1')
+const NOW = '2026-11-14T00:00:00.000Z'
+const doc = createEmptyPlan(NOW, 'plan-test-1')
+
+function makeV1Document(): Record<string, unknown> {
+  const base = JSON.parse(JSON.stringify(doc)) as Record<string, unknown>
+  const mark = { value: null, asOf: null, source: 'manual', verifiedAt: null }
+  const core = [{ id: 'core-a', label: '股票类', targetBps: null, relativeBandBps: null, mark, riskTags: [] }]
+  const research = [
+    {
+      id: 'research-a',
+      label: '贵州茅台',
+      mark,
+      instrument: { market: 'cn', code: '600519' },
+      candidateRef: { market: 'cn', code: '600519' },
+      riskTags: [],
+    },
+  ]
+  return {
+    ...base,
+    schemaVersion: 1,
+    core,
+    research,
+    history: [
+      {
+        id: 'history-a',
+        scheduleId: null,
+        scheduledDate: null,
+        checkedAt: NOW,
+        asOf: '2026-11-14',
+        outcome: 'no-action',
+        note: '',
+        snapshot: {
+          funding: { core: null, research: null, reserve: null, confirmedAt: null },
+          core,
+          coreTotalOnly: null,
+          research,
+          researchTotalOnly: null,
+          reserve: mark,
+        },
+      },
+    ],
+  }
+}
 
 function res() {
   return {
@@ -208,37 +252,112 @@ describe('plan-sync', () => {
     expect(JSON.stringify(r.body)).not.toContain('secret')
   })
 
-  it('云端旧的 v1 计划：GET 升级为 v2 返回；旧客户端 PUT 的 v1 文档按 v2 存', async () => {
-    const v1 = {
-      ...JSON.parse(JSON.stringify(doc)),
-      schemaVersion: 1,
-      core: [
-        {
-          id: 'core-a',
-          label: '股票类',
-          targetBps: null,
-          relativeBandBps: null,
-          mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
-          riskTags: [],
-        },
-      ],
-    }
-    const getFetch = vi.fn(async () => ({ ok: true, json: async () => [{ revision: 4, payload: v1 }] }))
-    const g = res()
-    await createPlanSyncHandler({ env: ENV, fetch: getFetch as unknown as typeof fetch })(req(), g)
-    expect(g.code).toBe(200)
-    const body = g.body as { document: { schemaVersion: number; core: { exposure: unknown }[] } }
-    expect(body.document.schemaVersion).toBe(2)
-    expect(body.document.core[0].exposure).toEqual({ currency: null, market: null })
+  it('旧客户端用原 v1 parser 完成 GET → PUT → GET；云端原样保存 v1', async () => {
+    let stored: unknown = makeV1Document()
+    let revision = 4
+    const fetchImpl = vi.fn(async (_url: string, init?: { method?: string; body?: string }) => {
+      if (init?.method === 'POST') {
+        const payload = JSON.parse(init.body ?? '{}') as { next_payload: unknown }
+        stored = payload.next_payload
+        revision += 1
+        return { ok: true, json: async () => revision }
+      }
+      return { ok: true, json: async () => [{ revision, payload: stored }] }
+    })
+    const handler = createPlanSyncHandler({ env: ENV, fetch: fetchImpl as unknown as typeof fetch })
 
-    const putFetch = vi.fn(async (_url: string, _init: { body: string }) => ({ ok: true, json: async () => 5 }))
-    const p = res()
-    await createPlanSyncHandler({ env: ENV, fetch: putFetch as unknown as typeof fetch })(
-      req({ method: 'PUT', headers: { 'content-type': 'application/json', 'if-match': '"4"' }, body: { schemaVersion: 1, document: v1 } }),
-      p,
+    const first = res()
+    await handler(req(), first)
+    expect(first.code).toBe(200)
+    const firstBody = first.body as { document: unknown }
+    const oldRead = parseV1PlanDocument(firstBody.document)
+    expect(oldRead.ok).toBe(true)
+    if (!oldRead.ok) return
+    expect(oldRead.value.schemaVersion).toBe(1)
+
+    const put = res()
+    await handler(
+      req({
+        method: 'PUT',
+        headers: { 'content-type': 'application/json', 'if-match': '"4"' },
+        body: { schemaVersion: 1, document: oldRead.value },
+      }),
+      put,
     )
-    expect(p.code).toBe(200)
-    const sent = JSON.parse(putFetch.mock.calls[0][1].body) as { next_payload: { schemaVersion: number } }
-    expect(sent.next_payload.schemaVersion).toBe(2)
+    expect(put.code).toBe(200)
+    expect(stored).toEqual(oldRead.value)
+    expect((stored as { schemaVersion: number }).schemaVersion).toBe(1)
+
+    const second = res()
+    await handler(req(), second)
+    expect(second.code).toBe(200)
+    const oldReread = parseV1PlanDocument((second.body as { document: unknown }).document)
+    expect(oldReread.ok).toBe(true)
+    if (oldReread.ok) expect(oldReread.value).toEqual(oldRead.value)
+
+    const current = res()
+    await handler(req({ headers: { 'x-plan-max-schema-version': '2' } }), current)
+    expect(current.code).toBe(200)
+    expect((current.body as { document: { schemaVersion: number } }).document.schemaVersion).toBe(1)
+  })
+
+  it('v2 只有空新增字段时向旧客户端无损返回 v1；新客户端仍读原 v2', async () => {
+    const upgraded = parsePlanDocument(makeV1Document())
+    expect(upgraded.ok).toBe(true)
+    if (!upgraded.ok) return
+    const fetchImpl = vi.fn(async () => ({ ok: true, json: async () => [{ revision: 8, payload: upgraded.value }] }))
+    const handler = createPlanSyncHandler({ env: ENV, fetch: fetchImpl as unknown as typeof fetch })
+
+    const oldResponse = res()
+    await handler(req(), oldResponse)
+    expect(oldResponse.code).toBe(200)
+    const oldDocument = (oldResponse.body as { document: unknown }).document
+    const oldParsed = parseV1PlanDocument(oldDocument)
+    expect(oldParsed.ok).toBe(true)
+    if (oldParsed.ok) expect(oldParsed.value).toEqual(makeV1Document())
+    expect(JSON.stringify(oldDocument)).not.toContain('exposure')
+
+    const newResponse = res()
+    await handler(req({ headers: { 'x-plan-max-schema-version': '2' } }), newResponse)
+    expect(newResponse.code).toBe(200)
+    expect((newResponse.body as { document: unknown }).document).toEqual(upgraded.value)
+  })
+
+  it('v2 敞口或新候选市场不能降级时返回 426，不静默删字段', async () => {
+    const upgraded = parsePlanDocument(makeV1Document())
+    expect(upgraded.ok).toBe(true)
+    if (!upgraded.ok) return
+    const withExposure = JSON.parse(JSON.stringify(upgraded.value)) as typeof upgraded.value
+    withExposure.history[0].snapshot.core[0].exposure.currency = 'USD'
+    const withCandidate = JSON.parse(JSON.stringify(upgraded.value)) as typeof upgraded.value
+    withCandidate.research[0].candidateRef = { market: 'adr', code: 'PDD' }
+
+    for (const payload of [withExposure, withCandidate]) {
+      const fetchImpl = vi.fn(async () => ({ ok: true, json: async () => [{ revision: 9, payload }] }))
+      const handler = createPlanSyncHandler({ env: ENV, fetch: fetchImpl as unknown as typeof fetch })
+      const oldResponse = res()
+      await handler(req(), oldResponse)
+      expect(oldResponse.code).toBe(426)
+      expect(oldResponse.body).toEqual({
+        error: '云端计划需要新版客户端才能读取',
+        code: 'needs-newer-client',
+        requiredSchemaVersion: 2,
+      })
+      expect(JSON.stringify(oldResponse.body)).not.toContain('document')
+
+      const newResponse = res()
+      await handler(req({ headers: { 'x-plan-max-schema-version': '2' } }), newResponse)
+      expect(newResponse.code).toBe(200)
+      expect((newResponse.body as { document: unknown }).document).toEqual(payload)
+    }
+  })
+
+  it('拒绝无效的客户端 schema 上限，不访问数据库', async () => {
+    const fetchImpl = vi.fn()
+    const handler = createPlanSyncHandler({ env: ENV, fetch: fetchImpl as unknown as typeof fetch })
+    const r = res()
+    await handler(req({ headers: { 'x-plan-max-schema-version': '2,1' } }), r)
+    expect(r.code).toBe(400)
+    expect(fetchImpl).not.toHaveBeenCalled()
   })
 })

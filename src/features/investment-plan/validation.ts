@@ -20,7 +20,7 @@ import type {
   ReviewRecord,
   ValidationIssue,
 } from './types.js'
-import { EXPOSURE_CURRENCIES, EXPOSURE_MARKETS, MAX_PLAN_BYTES, PLAN_SCHEMA_VERSION } from './types.js'
+import { EXPOSURE_CURRENCIES, EXPOSURE_MARKETS, MAX_PLAN_BYTES, MAX_PLAN_V2_BYTES, PLAN_SCHEMA_VERSION } from './types.js'
 
 const ID_RE = /^[a-z0-9-]{1,64}$/
 const CODE_RE = /^[A-Za-z0-9.-]{1,24}$/
@@ -545,6 +545,43 @@ function upgradeV1Raw(raw: Record<string, unknown>): { ok: true; value: Record<s
   return { ok: true, value }
 }
 
+export type DowngradePlanResult =
+  | { ok: true; value: Record<string, unknown> }
+  | { ok: false; reason: 'v2-only-data' | 'payload-too-large' }
+
+/** 仅在 v2 新增信息都为空时生成旧客户端可解析的 v1；否则明确拒绝。 */
+export function downgradePlanDocumentToV1(doc: PlanDocument): DowngradePlanResult {
+  let lossless = true
+  const allocation = (row: Allocation): Record<string, unknown> => {
+    if (row.exposure.currency !== null || row.exposure.market !== null) lossless = false
+    const { exposure: _exposure, ...rest } = row
+    return rest
+  }
+  const research = (row: ResearchPosition): Record<string, unknown> => {
+    if (row.exposure.currency !== null || row.exposure.market !== null) lossless = false
+    if (row.candidateRef !== null && !['cn', 'hk', 'us'].includes(row.candidateRef.market)) lossless = false
+    const { exposure: _exposure, ...rest } = row
+    return rest
+  }
+  const value = {
+    ...doc,
+    schemaVersion: 1,
+    core: doc.core.map(allocation),
+    research: doc.research.map(research),
+    history: doc.history.map(record => ({
+      ...record,
+      snapshot: {
+        ...record.snapshot,
+        core: record.snapshot.core.map(allocation),
+        research: record.snapshot.research.map(research),
+      },
+    })),
+  }
+  if (!lossless) return { ok: false, reason: 'v2-only-data' }
+  if (utf8Len(JSON.stringify(value)) > MAX_PLAN_BYTES) return { ok: false, reason: 'payload-too-large' }
+  return { ok: true, value }
+}
+
 export type ParsePlanResult = { ok: true; value: PlanDocument } | { ok: false; issues: ValidationIssue[] }
 
 /**
@@ -555,8 +592,10 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   const issues: ValidationIssue[] = []
 
   let raw: unknown = input
+  let inputBytes: number | null = null
   if (typeof input === 'string') {
-    if (utf8Len(input) > MAX_PLAN_BYTES) {
+    inputBytes = utf8Len(input)
+    if (inputBytes > MAX_PLAN_V2_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
     }
     try {
@@ -567,7 +606,10 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   } else if (isObj(input)) {
     // 对象已 parse：再查序列化体积
     try {
-      if (utf8Len(JSON.stringify(input)) > MAX_PLAN_BYTES) {
+      const serialized = JSON.stringify(input)
+      if (typeof serialized !== 'string') return { ok: false, issues: [issue('$', 'invalid-json')] }
+      inputBytes = utf8Len(serialized)
+      if (inputBytes > MAX_PLAN_V2_BYTES) {
         return { ok: false, issues: [issue('$', 'payload-too-large')] }
       }
     } catch {
@@ -577,9 +619,15 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
 
   if (!isObj(raw)) return { ok: false, issues: [issue('$', 'not-object')] }
   if (raw.schemaVersion === 1) {
+    if (inputBytes !== null && inputBytes > MAX_PLAN_BYTES) {
+      return { ok: false, issues: [issue('$', 'payload-too-large')] }
+    }
     const upgraded = upgradeV1Raw(raw)
     if (!upgraded.ok) return { ok: false, issues: [upgraded.issue] }
     raw = upgraded.value
+    if (utf8Len(JSON.stringify(raw)) > MAX_PLAN_V2_BYTES) {
+      return { ok: false, issues: [issue('$', 'payload-too-large')] }
+    }
   } else if (raw.schemaVersion !== PLAN_SCHEMA_VERSION) {
     return { ok: false, issues: [issue('schemaVersion', 'unsupported-schema')] }
   }
