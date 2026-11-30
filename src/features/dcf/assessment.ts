@@ -2,7 +2,7 @@
 // 全部是确定性规则，不预测走势；阈值写在这里，页面和测试共用。
 import { calculateSheetDcf } from "./engine.ts";
 import type { DcfSheetInput } from "./types.ts";
-import type { PrefillItem } from "./autofill.ts";
+import { itemTaxRate, rowFcf, type PrefillItem } from "./autofill.ts";
 
 export interface Scenario { key: "bear" | "base" | "bull"; label: string; growth: number; discountRate: number; price: number | null }
 export type Credibility = "high" | "medium" | "low";
@@ -51,7 +51,9 @@ export function credibility(item: PrefillItem | null, terminalShare: number | un
   let level: Credibility = "high";
   const down = (to: Credibility, why: string) => { reasons.push(why); if (to === "low" || level === "high") level = to; };
   if (item) {
-    const fcf = item.years.filter(y => y[2] != null && y[3] != null).map(y => y[2]! - y[3]! - (y[5] ?? 0));
+    // 与起始现金流同一口径（FCFF，scripts/lib/fcf.mjs），按财年看稳定性
+    const tax = itemTaxRate(item);
+    const fcf = item.years.map(y => rowFcf(y, tax)).filter((v): v is number => v != null);
     if (fcf.length < 3) down("medium", `只有 ${fcf.length} 年完整现金流数据`);
     const negatives = fcf.filter(v => v <= 0).length;
     if (negatives) down("low", `近 ${fcf.length} 年中有 ${negatives} 年自由现金流为负`);

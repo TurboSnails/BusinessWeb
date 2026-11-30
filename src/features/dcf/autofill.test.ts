@@ -29,11 +29,19 @@ describe("DCF 自动预填", () => {
     expect(fill.statusText).toContain("现金");
     expect(fill.values.cash).toBeUndefined();
   });
-  it("有息负债为 0 但有利息支出时只加提示，数值与状态保持原样", () => {
+  it("有息负债为 0 但有利息支出时标数据不全，不继续出价", () => {
     const fill = deriveAutoFill({ ...moutai, debt: 0, interest: 1 * YI }, riskFree);
-    expect(fill.status).toBe("ok");
+    expect(fill.status).toBe("incomplete");
     expect(fill.values.debt).toBe("0");
-    expect(fill.notes.some(n => n.includes("有息负债为 0") && n.includes("核对"))).toBe(true);
+    expect(fill.statusText).toContain("借款科目可能未取全");
+  });
+  it("有息负债缺失时即使无利息或利息很小也不填 0", () => {
+    for (const interest of [null, 0, 0.01 * YI]) {
+      const fill = deriveAutoFill({ ...moutai, debt: null, interest }, riskFree);
+      expect(fill.status).toBe("incomplete");
+      expect(fill.values.debt).toBeUndefined();
+      expect(fill.statusText).toContain("不按 0 计");
+    }
   });
   it("有息负债为 0 且无利息支出时不加提示", () => {
     const fill = deriveAutoFill({ ...moutai, debt: 0, interest: 0 }, riskFree);
@@ -113,5 +121,32 @@ describe("DCF 自动预填", () => {
     expect(Number(alt.value)).toBeCloseTo(((1400 - 600 - 200) + (1150 - 500 - 220) + (850 - 480 - 240)) / 3, 1);
     expect(alt.reason).toContain("扩张投入期");
     expect(deriveAutoFill(moutai, riskFree).alternatives).toEqual([]);
+  });
+  it("ADS 股数折成存托凭证当量；比例未知时拒绝每份 ADS 估值", () => {
+    const pdd: PrefillItem = { ...moutai, m: "us", c: "PDD", ccy: "USD", cfc: "CNY", debt: 0, adr: { per: 4 } };
+    const fill = deriveAutoFill(pdd, riskFree);
+    expect(fill.values.shares).toBe(String(Number((moutai.shares! / 4 / YI).toFixed(2))));
+    expect(fill.sources.shares).toContain("1 ADS = 4 股普通股");
+    expect(fill.sources.riskFreeRate).toContain("中国10年期国债");
+    expect(fill.values.perpetualGrowth).toBe("1.5");
+    const missing = deriveAutoFill({ ...pdd, adr: { per: null } }, riskFree);
+    expect(missing.status).toBe("incomplete");
+    expect(missing.values.shares).toBeUndefined();
+    expect(missing.statusText).toContain("换算比例未知");
+  });
+  it("A+H 的 H 股使用 A 股股权风险溢价和 WACC 区间", () => {
+    const a = deriveAutoFill({ ...moutai, beta: 2.2 }, riskFree);
+    const h = deriveAutoFill({ ...moutai, m: "hk", c: "02899", ccy: "HKD", beta: 2.2,
+      fx: { from: "CNY", rate: 1.1774, date: "2026-11-30" }, ah: { code: "601899", px: 24.9, pxDate: "2026-11-30", hBeta: 0.8 } }, riskFree);
+    expect(h.sources.marketReturn).toContain("股权风险溢价 6%");
+    expect(h.values.discountRate).toBe(a.values.discountRate);
+    expect(h.method.find(m => m.label === "A+H")?.value).toContain("H 股合理价 = A 股合理价");
+  });
+  it("TTM 参与近三期平均，港股人民币现金流不使用美债永续增长", () => {
+    const fill = deriveAutoFill({ ...moutai, m: "hk", ccy: "HKD", cfc: "CNY",
+      ttm: { end: "2026-09-30", rev: 1700 * YI, ocf: 700 * YI, capex: 40 * YI, sbc: null, int: null, ni: null } }, riskFree);
+    expect(fill.sources.baseFcf).toContain("TTM(截至2026-09-30)");
+    expect(fill.values.baseFcf).toBe("707.3"); // TTM 660 + 2025 584 + 2024 878，三期平均
+    expect(fill.values.perpetualGrowth).toBe("1.5");
   });
 });

@@ -9,3 +9,4 @@ export * from "./prefill.ts";
 export * from "./autofill.ts";
 export * from "./assessment.ts";
 export * from "./peers.ts";
+export * from "./financialModel.ts";

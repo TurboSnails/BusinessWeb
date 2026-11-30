@@ -45,6 +45,38 @@ describe("列表里的 DCF：本人优先、自动补位、按最新价", () => 
     expect(matchDcfFilter("buy", cheap)).toBe(true);
     expect(matchDcfFilter("buy", { ...cheap, current: 170 })).toBe(false);
   });
+  it("ADS 每份价值是普通股的 4 倍，比例缺失时不出价", () => {
+    const direct = item("PDD", { m: "us", ccy: "USD", cfc: "CNY", shares: 40 * YI });
+    const ordinary = buildAutoDcf({ ...lib, items: [direct] }).get(autoDcfKey("us", "PDD"))!;
+    const converted = buildAutoDcf({ ...lib, items: [{ ...direct, adr: { per: 4 } }] }).get(autoDcfKey("us", "PDD"))!;
+    expect(ordinary.status).toBe("ok");
+    expect(converted.fair).toBeCloseTo(ordinary.fair! * 4, 6);
+    const unknown = buildAutoDcf({ ...lib, items: [{ ...direct, adr: { per: null } }] }).get(autoDcfKey("us", "PDD"))!;
+    expect(unknown).toMatchObject({ status: "incomplete", fair: null });
+  });
+  it("A+H 的 H 股合理价等于 A 股乘汇率", () => {
+    const a = item("601899");
+    const h = item("02899", { m: "hk", ccy: "HKD", px: 25.28, fx: { from: "CNY", rate: 1.1774, date: "2026-11-30" },
+      ah: { code: "601899", px: 24.9, pxDate: "2026-11-30", hBeta: 0.8 } });
+    const values = buildAutoDcf({ ...lib, items: [a, h] });
+    const av = values.get(autoDcfKey("cn", "601899"))!, hv = values.get(autoDcfKey("hk", "02899"))!;
+    expect(hv.fair).toBeCloseTo(av.fair! * 1.1774, 6);
+  });
+  it("缺失负债和非正股权价值均为数据不全，不发布负合理价", () => {
+    const values = buildAutoDcf({ ...lib, items: [item("600010", { debt: null }), item("600011", { debt: 99999 * YI })] });
+    expect(values.get(autoDcfKey("cn", "600010"))).toMatchObject({ status: "incomplete", fair: null });
+    expect(values.get(autoDcfKey("cn", "600011"))).toMatchObject({ status: "incomplete", fair: null });
+  });
+  it("金融企业 PB-ROE 价值只放 model，不进入 DCF fair", () => {
+    const bank = item("000001", { fin: true, org: "银行", eq: 200 * YI, dps: 0.6,
+      years: [["2025", 300 * YI, 120 * YI, 20 * YI, null, null, 0, 30 * YI, 200 * YI],
+        ["2024", 280 * YI, 110 * YI, 20 * YI, null, null, 0, 28 * YI, 180 * YI],
+        ["2023", 260 * YI, 100 * YI, 20 * YI, null, null, 0, 25 * YI, 160 * YI]] });
+    const value = buildAutoDcf({ ...lib, items: [bank] }).get(autoDcfKey("cn", "000001"))!;
+    expect(value).toMatchObject({ status: "financial", fair: null });
+    expect(value.model?.method).toBe("pbRoe");
+    expect(value.model?.fair).toBeGreaterThan(0);
+  });
   it("云端预算的摘要解析后与浏览器现算完全一致", async () => {
     const parsed = parseAutoSummary(JSON.parse(JSON.stringify(encodeAutoSummary(auto, "t"))))!;
     expect([...parsed.keys()].sort()).toEqual([...auto.keys()].sort());

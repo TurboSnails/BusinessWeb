@@ -79,15 +79,13 @@ export function calculateSheetDcf(input: DcfSheetInput): DcfSheetResult {
 
   const minority = toBaseAmount(input.minority ?? null, input.moneyUnit) ?? 0;
   let cash = toBaseAmount(input.cash, input.moneyUnit);
-  let debt = toBaseAmount(input.debt, input.moneyUnit);
+  const debt = toBaseAmount(input.debt, input.moneyUnit);
   if (cash == null) {
     cash = 0;
     warnings.push("现金及其他投资未填，按 0 计入");
   }
-  if (debt == null) {
-    debt = 0;
-    warnings.push("有息负债未填，按 0 计入");
-  }
+  if (debt == null)
+    return fail("missingData", "有息负债缺失，不能按 0 计入；请核对财报后填写");
 
   const equityValue = enterpriseValue + cash - debt - minority;
   const price = equityValue / shares;
@@ -95,7 +93,18 @@ export function calculateSheetDcf(input: DcfSheetInput): DcfSheetResult {
     return fail("invalidInput", "计算溢出，请检查股本与金额单位");
 
   if (equityValue <= 0)
-    warnings.push("股权价值为负（负债超过企业价值），结果仅供参考");
+    return {
+      status: "missingData",
+      price: null,
+      reason: "股权价值不为正，DCF 不出合理价：请核对有息负债、少数股东权益与起始现金流",
+      enterpriseValue,
+      terminalValue,
+      equityValue,
+      cashflows: flows,
+      mos: null,
+      verdict: null,
+      warnings: ["股权价值不为正，标为数据不全，不发布零或负合理价"],
+    };
 
   const pvTerminal = terminalValue / (1 + r) ** years;
   const terminalShare =
