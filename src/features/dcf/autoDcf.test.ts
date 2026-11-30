@@ -56,8 +56,8 @@ describe("列表里的 DCF：本人优先、自动补位、按最新价", () => 
   });
   it("A+H 的 H 股合理价等于 A 股乘汇率", () => {
     const a = item("601899");
-    const h = item("02899", { m: "hk", ccy: "HKD", px: 25.28, fx: { from: "CNY", rate: 1.1774, date: "2026-11-30" },
-      ah: { code: "601899", px: 24.9, pxDate: "2026-11-30", hBeta: 0.8 } });
+    const h = item("02899", { m: "hk", ccy: "HKD", px: 100, fx: { from: "CNY", rate: 1.1774, date: "2026-11-30" },
+      ah: { code: "601899", px: 100, pxDate: "2026-11-30", hBeta: 0.8 } });
     const values = buildAutoDcf({ ...lib, items: [a, h] });
     const av = values.get(autoDcfKey("cn", "601899"))!, hv = values.get(autoDcfKey("hk", "02899"))!;
     expect(hv.fair).toBeCloseTo(av.fair! * 1.1774, 6);
@@ -76,6 +76,21 @@ describe("列表里的 DCF：本人优先、自动补位、按最新价", () => 
     expect(value).toMatchObject({ status: "financial", fair: null });
     expect(value.model?.method).toBe("pbRoe");
     expect(value.model?.fair).toBeGreaterThan(0);
+  });
+  it("合理价超过现价 3 倍时单独标 outlier 并从默认筛选排除；低于 1/3 仍保留", () => {
+    const values = buildAutoDcf({ ...lib, items: [item("600061", { px: 1 }), item("600003", { px: 10000 })] });
+    const odd = values.get(autoDcfKey("cn", "600061"))!;
+    expect(odd).toMatchObject({ status: "outlier", fair: null, buyBelow: null, credibility: "low" });
+    const tools = { dcf: [], valuation: [], grid: [], auto: values };
+    expect(dcfOf("cn", "600061", tools)?.price).toBeNull();
+    expect(matchDcfFilter("done", dcfOf("cn", "600061", tools))).toBe(false);
+    expect(matchDcfFilter("none", dcfOf("cn", "600061", tools))).toBe(true);
+    const low = values.get(autoDcfKey("cn", "600003"))!;
+    expect(low.status).toBe("ok");
+    expect(low.fair).toBeGreaterThan(0);
+    expect(low.credibility).toBe("medium");
+    const parsed = parseAutoSummary(JSON.parse(JSON.stringify(encodeAutoSummary(values, "t"))))!;
+    expect(parsed.get(autoDcfKey("cn", "600061"))).toMatchObject({ status: "outlier", fair: null });
   });
   it("云端预算的摘要解析后与浏览器现算完全一致", async () => {
     const parsed = parseAutoSummary(JSON.parse(JSON.stringify(encodeAutoSummary(auto, "t"))))!;

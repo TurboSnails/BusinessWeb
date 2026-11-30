@@ -44,6 +44,7 @@ export function buildAutoDcf(lib: PrefillLibrary): Map<string, AutoDcf> {
     }
     const ok = status === "ok" && calculateSheetDcf(input).status === "calculated";
     const a = ok ? assess(input, item, null) : null;
+    if (a?.outlier) return { status: "outlier", fair: null, buyBelow: null, credibility: a.credibility, ...meta(item) };
     const fair = a?.scenarios[1].price ?? null;
     // 股权价值为负（12 家，2026-11-30）多为负债口径或现金流低谷，不是合理价：标数据不全，不发布负数
     if (fair != null && fair <= 0) return { status: "incomplete", fair: null, buyBelow: null, credibility: null, ...meta(item) };

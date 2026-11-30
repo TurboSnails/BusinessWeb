@@ -1,13 +1,15 @@
 // 金融企业（银行、保险、券商，及美股 SIC 60–63）估值：PB-ROE 为主，股息贴现作对照（docs/dcf-methods.md 第 6 节）。
 // 金融企业的经营现金流含存贷款、保费、客户资金变动，不是自由现金流，套 DCF 没有意义。
 // PB-ROE（剩余收益模型的稳态形式）：合理市净率 = (ROE − g) / (股权成本 − g)，合理价 = 每股普通股净资产 × 合理市净率。
-// 股权成本、永续增长与 DCF 同一套规则（按现金流币种取无风险利率，永续增长不高于该利率），可信度与安全边际也沿用 DCF 的阈值。
+// 股权成本的无风险利率、风险溢价与永续增长沿用统一币种规则，但股权成本有独立 10% 下限；可信度与安全边际沿用 DCF 阈值。
 import { AUTO_RULES, adsShares, cashFlowCurrency, perpetualFor, riskFreeFor, type PrefillItem, type PrefillLibrary } from "./autofill.ts";
 import { ASSESSMENT_RULES, type Credibility } from "./assessment.ts";
 
 export const FIN_RULES = {
   /** ROE 取近几年平均（归母净利润 ÷ 期初期末平均普通股权益） */
   roeYears: 3,
+  /** 股权成本的独立下限，不能套用 DCF 的 WACC 8% 下限 */
+  coeFloor: 10,
   /** ROE 年际变异系数超过此值视为不稳定 */
   volatileCv: 0.25,
 } as const;
@@ -60,7 +62,8 @@ export function valueFinancial(item: PrefillItem, riskFree: PrefillLibrary["risk
   const basis = item.ah || (item.m === "us" && cashFlowCurrency(item) === "CNY") ? "cn" : item.m;
   const erp = AUTO_RULES.erp[basis];
   const beta = item.beta ?? 1;
-  const [lo, hi] = AUTO_RULES.wacc[basis];
+  const [, hi] = AUTO_RULES.wacc[basis];
+  const lo = FIN_RULES.coeFloor;
   const coeRaw = rf.value + beta * erp;
   const coe = Math.min(hi, Math.max(lo, coeRaw)) / 100;
   const g = perpetualFor(rf.value) / 100;

@@ -5,7 +5,7 @@ import type { CandidateMarket } from '../features/candidates/validation'
 import { DCF_FILTERS, type DcfFilterId } from '../features/dcf/filter'
 import '../styles/research.css'
 
-const NOT_APPLICABLE: Record<string, string> = { financial: '不适用（金融）', negativeFcf: '不适用（现金流为负）', incomplete: '数据不全' }
+const NOT_APPLICABLE: Record<string, string> = { financial: '不适用（金融）', negativeFcf: '不适用（现金流为负）', incomplete: '数据不全', outlier: '合理价异常，需人工核对' }
 const pct = (v: number): string => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(0)}%`
 
 /** 列表里的 DCF 单元格：本人记录优先；有新鲜同币种现价才重算，否则中性显示保存时 MOS。点击进入 DCF 页重算或调整 */

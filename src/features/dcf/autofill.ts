@@ -67,7 +67,7 @@ export const AUTO_RULES = {
 
 export type AutoField = "baseFcf" | "growth" | "perpetualGrowth" | "discountRate" | "cash" | "debt" | "shares" | "currentPrice" | "fadeYears" | "minority"
   | "ebitda" | "marketCap" | "beta" | "interestExpense" | "pretaxIncome" | "taxPaid" | "riskFreeRate" | "marketReturn"
-export type AutoStatus = "ok" | "financial" | "negativeFcf" | "incomplete"
+export type AutoStatus = "ok" | "financial" | "negativeFcf" | "incomplete" | "outlier"
 export interface AutoFill {
   meta: { company: string; code: string; market: Market; currency: Currency; baseYear: string }
   /** 金额以“亿”、股本以“亿股”表示的字符串，可直接放进表单 */
@@ -111,7 +111,7 @@ export function rowFcf(row: PrefillItem["years"][number], taxRate: number): numb
   return fcff({ ocf: row[2], capex: row[3], sbc: row[5] ?? null, interestInOcf: row[6] ?? null, taxRate });
 }
 export const itemTaxRate = (item: PrefillItem): number => shieldTaxRate(item.tax, item.pretax);
-/** 起始现金流用的各期：最近一期滚动 12 个月（比财年新时）+ 最近几个财年，取前 fcfYears 期 */
+  /** 起始现金流用的各期：有 TTM 时取代最近财年，再取此前两个财年；否则取最近几个财年 */
 export function fcfPeriods(item: PrefillItem): { label: string; fcf: number; sbc: boolean; interest: boolean }[] {
   const tax = itemTaxRate(item);
   const out: { label: string; fcf: number; sbc: boolean; interest: boolean }[] = [];
@@ -120,7 +120,8 @@ export function fcfPeriods(item: PrefillItem): { label: string; fcf: number; sbc
     const v = fcff({ ocf: t.ocf, capex: t.capex, sbc: t.sbc, interestInOcf: t.int, taxRate: tax });
     if (v != null) out.push({ label: `TTM(截至${t.end})`, fcf: v, sbc: (t.sbc ?? 0) > 0, interest: (t.int ?? 0) > 0 });
   }
-  for (const r of item.years) {
+  const annualRows = out.length > 0 ? item.years.slice(1) : item.years;
+  for (const r of annualRows) {
     const v = rowFcf(r, tax);
     if (v != null) out.push({ label: r[0], fcf: v, sbc: (r[5] ?? 0) > 0, interest: (r[6] ?? 0) > 0 });
   }
@@ -153,7 +154,7 @@ export function deriveAutoFill(item: PrefillItem, riskFree: PrefillLibrary["risk
     const extras = [periods.some(p => p.sbc) && "已扣股权激励", periods.some(p => p.interest) && "已加回经营活动中的税后已付利息"].filter(Boolean).join("，")
     set("baseFcf", avgFcf, `近${periods.length}${hasTtm ? "期" : "年"}平均（${span}${hasTtm ? "" : report}：${periods.map(p => yi(p.fcf)).join(" / ")} 亿${extras ? `，${extras}` : ""}）`)
     if (hasTtm) {
-      method.push({ label: "期间", value: `含最近一期滚动 12 个月（截至 ${item.ttm!.end}）+ 最近两个财年；TTM 与上一财年部分重叠，近期权重略高` })
+      method.push({ label: "期间", value: `滚动 12 个月（截至 ${item.ttm!.end}）取代最近财年，再取此前两个财年；TTM 不与最近财年重复加权` })
     } else method.push({ label: "期间", value: `最近 ${periods.length} 个财年（没有比年报更新、且现金流齐全的季报/中报）` })
     if (!periods.some(p => p.sbc) && item.m !== "us") method.push({ label: "股权激励", value: "数据源标准化报表未单列，未扣除；科技公司可能因此偏高" })
     // 扩张投入期：资本开支明显高于折旧摊销时，多出的部分是为增长而投，可用“维持性资本开支≈折旧摊销”口径对照（按财年，TTM 无折旧数据）

@@ -12,7 +12,7 @@ function fillRequired(overrides: Record<string, string> = {}) {
     股票代码: "600519",
     起始自由现金流: "100",
     流通股数: "10",
-    当前股价: "15",
+    当前股价: "100",
     有息负债: "0",
     ...overrides,
   };
@@ -27,7 +27,7 @@ describe("现金流折现估值页", () => {
     render(<Dcf />);
     expect(screen.getByText(/请填写起始自由现金流/)).toBeTruthy();
     fillRequired();
-    // 100 亿起始 FCF / 10 亿股 → 合理价 144.62，远高于现价 15
+    // 100 亿起始 FCF / 10 亿股 → 合理价 144.62，高于现价 100
     expect(screen.getAllByText("¥144.62").length).toBeGreaterThan(0);
     expect(screen.getByText("现价低于模型合理价")).toBeTruthy();
     expect(screen.queryByText(/^(BUY|SELL)$/)).toBeNull();
@@ -63,6 +63,16 @@ describe("现金流折现估值页", () => {
     expect(table.querySelectorAll("tbody tr")).toHaveLength(5);
     expect(table.querySelectorAll("tbody tr:first-child td")).toHaveLength(6);
     expect(table.querySelector(".dcf-sens__center")?.textContent).toBe("¥144.62");
+  });
+
+  it("合理价超过现价 3 倍时不显示可用价格、敏感性矩阵或候选买入动作", () => {
+    render(<Dcf />);
+    fillRequired({ 当前股价: "15" });
+    expect(screen.getAllByText(/合理价异常，需人工核对/).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("table", { name: "DCF 敏感性矩阵" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "加入候选池（记下买入参考价）" })).toBeNull();
+    expect(screen.queryByText("¥144.62")).toBeNull();
+    expect(screen.getByText(/异常结果不参与候选提醒或研究筛选/)).toBeTruthy();
   });
 
   it("从公司研究页带参数打开时预填名称、市场、币种和当前价", () => {

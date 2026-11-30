@@ -12,6 +12,8 @@ export interface Assessment {
   credibilityReasons: string[];
   /** 该可信度下要求的安全边际（0~1） */
   requiredMargin: number;
+  /** 基准合理价是否超过现价 3 倍；此时只作异常诊断，不是可用合理价 */
+  outlier: boolean;
   /** 基准合理价打折后的买入参考价；算不出时为 null */
   buyBelow: number | null;
   verdict: string;
@@ -25,7 +27,7 @@ export const ASSESSMENT_RULES = {
   /** 自由现金流波动（变异系数）超过此值视为不稳定 */
   volatileCv: 0.5,
   terminalShareHigh: 0.8,
-  /** 合理价 / 现价超过此倍数视为异常，可信度降为低 */
+  /** 合理价 / 现价超过此倍数视为异常：单独标 outlier，不发布可用合理价 */
   outlierMultiple: 3,
 } as const;
 
@@ -95,7 +97,7 @@ export function assess(input: DcfSheetInput, item: PrefillItem | null, impliedGr
   let verdict: string, tone: Assessment["tone"];
   if (price == null || price <= 0) { verdict = "缺少现价，无法判断贵贱。"; tone = "neutral"; }
   else if (outlier) {
-    verdict = `合理价是现价的 ${ratio!.toFixed(1)} 倍，更可能是数据口径问题而不是真有这么大空间；未给买入参考价，请先核对股本、币种与现金。`; tone = "caution";
+    verdict = `合理价异常，需人工核对：基准结果达到现价的 ${ratio!.toFixed(1)} 倍，可能存在股本、币种、现金或现金流口径问题；不发布合理价和买入参考价。`; tone = "caution";
   } else if (level === "low") {
     verdict = "现金流不稳定，DCF 结果仅供参考，建议结合市销率、行业周期等其他方法判断。"; tone = "caution";
   } else if (buyBelow != null && price <= buyBelow) {
@@ -107,7 +109,7 @@ export function assess(input: DcfSheetInput, item: PrefillItem | null, impliedGr
   } else {
     verdict = `现价高于乐观情景，按历史现金流难以支撑${impliedGrowth != null ? `，市场隐含未来五年增速约 ${impliedGrowth.toFixed(1)}%` : ""}。`; tone = "caution";
   }
-  return { scenarios: list, credibility: level, credibilityReasons: reasons, requiredMargin, buyBelow, verdict, tone };
+  return { scenarios: list, credibility: level, credibilityReasons: reasons, requiredMargin, buyBelow, outlier, verdict, tone };
 }
 
 export const CREDIBILITY_LABEL: Record<Credibility, string> = { high: "高", medium: "中", low: "低" };

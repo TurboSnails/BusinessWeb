@@ -319,12 +319,15 @@ export default function Dcf(): JSX.Element {
   const matches = library && library !== "error" ? searchPrefill(library.items, query) : [];
 
   const input = toInput(form);
-  const result = calculateSheetDcf(input);
+  const rawResult = calculateSheetDcf(input);
   const waccResult = calculateWacc(input);
   const bands = calculateMultiples(input);
-  const sensitivity = calculateSensitivity(input);
-  const implied = result.status === "calculated" ? impliedGrowth(input) : null;
+  const implied = rawResult.status === "calculated" ? impliedGrowth(input) : null;
   const assessment = assess(input, item && item.c === input.code ? item : null, implied);
+  const result = assessment?.outlier
+    ? { ...rawResult, status: "notApplicable" as const, price: null, mos: null, verdict: null, reason: "合理价异常，需人工核对；不发布合理价、买入参考价或敏感性区间" }
+    : rawResult;
+  const sensitivity = assessment?.outlier ? null : calculateSensitivity(input);
   const current = item && item.c === input.code ? item : null;
   const market = marketContext(cycle, current);
   const peers = current && library && library !== "error" ? peerStats(library.items, current) : null;

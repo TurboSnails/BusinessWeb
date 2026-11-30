@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { deriveAutoFill, impliedGrowth, searchPrefill, type PrefillItem, type PrefillLibrary } from "./autofill";
+import { deriveAutoFill, fcfPeriods, impliedGrowth, searchPrefill, type PrefillItem, type PrefillLibrary } from "./autofill";
 import { calculateSheetDcf } from "./engine";
 
 const YI = 1e8;
@@ -142,11 +142,14 @@ describe("DCF 自动预填", () => {
     expect(h.values.discountRate).toBe(a.values.discountRate);
     expect(h.method.find(m => m.label === "A+H")?.value).toContain("H 股合理价 = A 股合理价");
   });
-  it("TTM 参与近三期平均，港股人民币现金流不使用美债永续增长", () => {
-    const fill = deriveAutoFill({ ...moutai, m: "hk", ccy: "HKD", cfc: "CNY",
-      ttm: { end: "2026-09-30", rev: 1700 * YI, ocf: 700 * YI, capex: 40 * YI, sbc: null, int: null, ni: null } }, riskFree);
+  it("TTM 取代最近财年参与近三期平均，不与最近财年重复加权", () => {
+    const withTtm: PrefillItem = { ...moutai, m: "hk", ccy: "HKD", cfc: "CNY",
+      ttm: { end: "2026-09-30", rev: 1700 * YI, ocf: 700 * YI, capex: 40 * YI, sbc: null, int: null, ni: null } };
+    expect(fcfPeriods(withTtm).map(p => p.label)).toEqual(["TTM(截至2026-09-30)", "2024", "2023"]);
+    const fill = deriveAutoFill(withTtm, riskFree);
     expect(fill.sources.baseFcf).toContain("TTM(截至2026-09-30)");
-    expect(fill.values.baseFcf).toBe("707.3"); // TTM 660 + 2025 584 + 2024 878，三期平均
+    expect(fill.values.baseFcf).toBe("726"); // TTM 660 + 2024 878 + 2023 640；2025 的 584 不重复计入
+    expect(fill.method.find(m => m.label === "期间")?.value).toContain("不与最近财年重复加权");
     expect(fill.values.perpetualGrowth).toBe("1.5");
   });
 });

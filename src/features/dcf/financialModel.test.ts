@@ -23,11 +23,11 @@ describe("金融企业 PB-ROE / 股息模型", () => {
     expect(v.bvps).toBe(20);
     expect(v.roeYears).toHaveLength(3);
     expect(v.roe!).toBeCloseTo((30 / 190 + 28 / 170 + 25 / 160) / 3, 8);
-    expect(v.coe).toBe(0.08);
+    expect(v.coe).toBe(0.1);
     expect(v.growth).toBe(0.015);
-    expect(v.justifiedPb).toBeCloseTo((v.roe! - 0.015) / 0.065, 8);
+    expect(v.justifiedPb).toBeCloseTo((v.roe! - 0.015) / 0.085, 8);
     expect(v.fair).toBeCloseTo(20 * v.justifiedPb!, 8);
-    expect(v.ddm?.fair).toBeCloseTo(0.6 * 1.015 / 0.065, 8);
+    expect(v.ddm?.fair).toBeCloseTo(0.6 * 1.015 / 0.085, 8);
   });
   it("ADS 比例未知或 ROE 不足时保留空价并说明原因", () => {
     const ads = valueFinancial({ ...bank, m: "us", ccy: "USD", adr: { per: null } }, riskFree);

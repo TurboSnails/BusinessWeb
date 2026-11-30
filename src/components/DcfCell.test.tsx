@@ -32,6 +32,14 @@ describe('DcfCell 本人保存记录', () => {
     expect(link.getAttribute('title')).toContain('按最新价 100 计算')
   })
 
+  it('异常合理价不作为可用 DCF，直接提示人工核对', () => {
+    const sources = { ...tools('2026-11-30'), dcf: [], auto: new Map([['us:AAPL', { status: 'outlier', fair: null, buyBelow: null, credibility: 'low', current: 100, currency: 'USD', priceDate: '2026-11-30' } as never]]) }
+    renderCell(sources)
+    const link = screen.getByRole('link', { name: 'DCF AAPL 合理价异常，需人工核对' })
+    expect(link.className).toContain('is-na')
+    expect(link.textContent).toContain('合理价异常，需人工核对')
+  })
+
   it('金融企业显示独立 PB-ROE 标签，不伪装成 DCF 买点', () => {
     const sources = { ...tools('2026-11-30'), dcf: [], auto: new Map([['us:AAPL', { status: 'financial', fair: null, buyBelow: null, credibility: null, current: 100, currency: 'USD', priceDate: '2026-11-30', model: { method: 'pbRoe', fair: 120, buyBelow: 84, credibility: 'high' } } as never]]) }
     renderCell(sources)

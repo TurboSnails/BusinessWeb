@@ -1,7 +1,7 @@
 // 自动 DCF 预算摘要（public/data/dcf-auto.json）的格式与解析：纯函数、无依赖，
 // 站内（autoDcf.ts → 公司列表、候选池）与服务端每日提醒邮件共用同一份解析规则。
 // 状态与可信度的取值和 autofill.ts / assessment.ts 一致（autoDcf.ts 里有编译期检查）。
-export type AutoSummaryStatus = "ok" | "financial" | "negativeFcf" | "incomplete";
+export type AutoSummaryStatus = "ok" | "financial" | "negativeFcf" | "incomplete" | "outlier";
 export type AutoSummaryCredibility = "high" | "medium" | "low";
 /** 金融企业不用 DCF 时的替代模型（4.6）：目前只有 PB-ROE */
 export type AutoModelMethod = "pbRoe";
@@ -9,7 +9,7 @@ export const AUTO_MODEL_LABEL: Record<AutoModelMethod, string> = { pbRoe: "PB-RO
 
 export interface AutoDcf {
   status: AutoSummaryStatus;
-  /** 基准 DCF 合理价；不适用或数据不全时为 null（金融企业的 PB-ROE 价值不放这里，见 model） */
+  /** 基准 DCF 合理价；不适用、数据不全或 outlier 时为 null（金融企业的 PB-ROE 价值不放这里，见 model） */
   fair: number | null;
   buyBelow: number | null;
   credibility: AutoSummaryCredibility | null;
@@ -29,7 +29,7 @@ export interface AutoDcf {
 
 export const autoDcfKey = (venue: "cn" | "hk" | "us", code: string): string => `${venue}:${code.toUpperCase()}`;
 
-export const AUTO_STATUS: readonly AutoSummaryStatus[] = ["ok", "financial", "negativeFcf", "incomplete"];
+export const AUTO_STATUS: readonly AutoSummaryStatus[] = ["ok", "financial", "negativeFcf", "incomplete", "outlier"];
 const CRED: Record<string, AutoSummaryCredibility> = { h: "high", m: "medium", l: "low" };
 const MODELS: Record<string, AutoModelMethod> = { pbroe: "pbRoe" };
 /**
