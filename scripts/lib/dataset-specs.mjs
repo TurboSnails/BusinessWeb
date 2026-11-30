@@ -248,6 +248,30 @@ const fxSpec = {
   }),
 }
 
+// ---------------------------------------------------------------- QDII / 跨境基金日更
+
+// 生产脚本 scripts/qdii-funds.mjs 传入 asOf（最新场内收盘日）、source 与 status
+const qdiiFundsSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 3, currency: 'CNY', indent: 0,
+  units: {
+    'funds[].latest.close': 'CNY（场内收盘价）',
+    'funds[].latest.iopv': 'CNY（收盘时基金份额参考净值）',
+    'funds[].latest.nav': 'CNY（单位净值）',
+    'funds[].latest.premium': 'ratio（同一估值日：收盘 ÷ 净值 − 1）',
+    'funds[].latest.premiumIopv': 'ratio（收盘 ÷ IOPV − 1）',
+    'funds[].latest.navPremium': 'ratio（收盘 ÷ 最新已公布净值 − 1）',
+    'funds[].history[]': '[YYYY-MM-DD, 收盘 CNY, 单位净值 CNY, 同日溢价 ratio, 收盘 IOPV CNY]',
+  },
+  derive: body => ({
+    asOf: maxIsoDate((body?.funds ?? []).map(f => f?.latest?.date)),
+    source: [
+      { id: 'tencent-quote', url: 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get', fetchedAt: null },
+      { id: 'eastmoney-fund-nav', url: 'https://api.fund.eastmoney.com/f10/lsjz', fetchedAt: null },
+    ],
+    status: (body?.failures ?? []).length ? 'partial' : 'complete',
+  }),
+}
+
 // ---------------------------------------------------------------- 注册表
 
 const EXACT = {
@@ -265,6 +289,7 @@ const EXACT = {
   'dcf-auto.json': dcfAutoSpec,
   'combined-strategy.json': combinedStrategySpec,
   'fx.json': fxSpec,
+  'qdii-funds.json': qdiiFundsSpec,
 }
 const PATTERNS = [
   [/^kpl-stock-\d{3}\.json$/, kplStockShardSpec],

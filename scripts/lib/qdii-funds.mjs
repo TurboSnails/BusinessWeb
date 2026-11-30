@@ -1,0 +1,143 @@
+// QDII / 跨境基金日更（TODO 3.7，L-112 要用）的纯函数：名单、腾讯行情解析、天天基金净值解析、历史合并、载荷组装。
+// 生产脚本 scripts/qdii-funds.mjs；数据文件 public/data/qdii-funds.json。
+//
+// 口径：
+//   premium      = 场内收盘 ÷ 同一估值日单位净值 − 1（L-112 SPEC 的定义）。QDII 净值 T+1~T+2 才公布，所以最近一两天为 null，下次运行补上；
+//   premiumIopv  = 场内收盘 ÷ 收盘时 IOPV − 1。IOPV（基金份额参考净值）交易时段每 15 秒由交易所发布，QDII 的 IOPV 按上一估值日净值
+//                  加估算涨跌，取的是腾讯行情最后一笔（第 78 项；第 77 项是腾讯算的溢价率 %，第 81 项是最新已公布净值）；
+//   navPremium   = 场内收盘 ÷ 最新已公布净值 − 1（净值日早于收盘日，只作参考，日期写在 navDate）。
+// 比例一律存小数（0.0995 = 9.95%）。
+// 来源风险：腾讯行情、天天基金净值都是非官方接口（无密钥、无服务协议，字段位置可能变）；官方口径是基金公司公告的净值与
+// 交易所发布的 IOPV。天天基金与东财同属一家，见 docs/research/THIRD-PARTY-SOURCE-RISK-2026-12-01.md。
+
+/**
+ * 站内引用到的 QDII / 跨境基金（refs 写引用位置，scripts/qdii-funds.test.mjs 核对引用确实存在）。
+ * kind：etf = 场内交易（有溢价、IOPV）；lof = 上市型开放式基金（场内行情可能没有，没有时只记净值）；otc = 只能场外按净值申赎（只有净值与申购状态）。
+ */
+export const QDII_UNIVERSE = [
+  { code: '513500', exchange: 'sh', kind: 'etf', tracks: '标普 500', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md', 'src/features/strategy-lab/data/strategy-ranking.ts', 'src/data/etfGuide.ts'] },
+  { code: '513100', exchange: 'sh', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md', 'src/features/strategy-lab/data/strategy-ranking.ts', 'src/features/strategy-lab/EtfRotationCnStudy.tsx'] },
+  { code: '159655', exchange: 'sz', kind: 'etf', tracks: '标普 500', market: 'us', refs: ['src/data/broadEtf.json'] },
+  { code: '159941', exchange: 'sz', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['src/data/broadEtf.json', 'src/data/notes.ts'] },
+  { code: '513300', exchange: 'sh', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['src/data/broadEtf.json'] },
+  { code: '159632', exchange: 'sz', kind: 'etf', tracks: '纳斯达克 100', market: 'us', refs: ['src/data/broadEtf.json'] },
+  { code: '159509', exchange: 'sz', kind: 'etf', tracks: '纳指科技', market: 'us', refs: ['src/data/industryEtf.json', 'src/features/strategy-lab/data/etf-timing-periods.json'] },
+  { code: '513290', exchange: 'sh', kind: 'etf', tracks: '纳指生物科技', market: 'us', refs: ['src/data/industryEtf.json'] },
+  { code: '159529', exchange: 'sz', kind: 'etf', tracks: '标普消费', market: 'us', refs: ['src/data/industryEtf.json'] },
+  { code: '159518', exchange: 'sz', kind: 'etf', tracks: '标普油气', market: 'us', refs: ['src/data/industryEtf.json', 'src/features/strategy-lab/data/etf-timing-periods.json'] },
+  { code: '513660', exchange: 'sh', kind: 'etf', tracks: '恒生指数', market: 'hk', refs: ['src/data/broadEtf.json'] },
+  { code: '513130', exchange: 'sh', kind: 'etf', tracks: '恒生科技', market: 'hk', refs: ['src/data/industryEtf.json', 'src/features/strategy-lab/data/etf-timing-periods.json'] },
+  { code: '513180', exchange: 'sh', kind: 'etf', tracks: '恒生科技', market: 'hk', refs: ['src/features/strategy-lab/data/etf-timing-periods.json', 'src/data/notes.ts'] },
+  { code: '513050', exchange: 'sh', kind: 'etf', tracks: '中概互联网', market: 'hk', refs: ['src/data/industryEtf.json', 'src/features/strategy-lab/data/etf-timing-periods.json'] },
+  { code: '513120', exchange: 'sh', kind: 'etf', tracks: '港股创新药', market: 'hk', refs: ['src/data/industryEtf.json'] },
+  { code: '159892', exchange: 'sz', kind: 'etf', tracks: '恒生医药', market: 'hk', refs: ['src/data/industryEtf.json'] },
+  { code: '513310', exchange: 'sh', kind: 'etf', tracks: '中韩半导体', market: 'other', refs: ['src/data/industryEtf.json'] },
+  { code: '050025', exchange: null, kind: 'otc', name: '博时标普500ETF联接A', tracks: '标普 500（513500 的联接基金）', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md', 'src/features/strategy-lab/data/strategy-ranking.ts'] },
+  // QDII-LOF：深交所代码，但腾讯、新浪 2026-12 都查不到场内行情，按场外处理；哪天有了场内行情会自动带出溢价
+  { code: '160213', exchange: 'sz', kind: 'lof', name: '国泰纳斯达克100指数(QDII-LOF)', tracks: '纳斯达克 100（不是 513100 的联接）', market: 'us', refs: ['docs/research/qdii-premium-2026-11-30/SPEC.md'] },
+]
+
+const ISO = /^\d{4}-\d{2}-\d{2}$/
+const num = v => {
+  const n = Number(v)
+  return v === '' || v == null || !Number.isFinite(n) ? null : n
+}
+/** 比例保留 6 位小数（0.0001% 精度足够，免得写出 17 位尾数） */
+export const ratio = n => (n == null || !Number.isFinite(n) ? null : Math.round(n * 1e6) / 1e6)
+const premiumOf = (close, base) => (close > 0 && base > 0 ? ratio(close / base - 1) : null)
+
+/** 腾讯行情字段数组（qt 数组或 v_xxx="..." 按 ~ 拆开）→ 最新一笔：名称、收盘、时间、IOPV、最新净值 */
+export function parseTencentQuote(fields) {
+  if (!Array.isArray(fields) || fields.length < 82) throw new Error('腾讯行情字段不足（不是基金行情，或字段位置变了）')
+  const t = String(fields[30] ?? '')
+  const date = /^\d{14}$/.test(t) ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}` : null
+  const close = num(fields[3])
+  const iopv = num(fields[78])
+  return {
+    name: String(fields[1] ?? '').trim() || null,
+    date,
+    close: close > 0 ? close : null,
+    iopv: iopv > 0 ? iopv : null,
+    vendorPremiumPct: num(fields[77]),
+    latestNav: num(fields[81]) > 0 ? num(fields[81]) : null,
+  }
+}
+
+/** 腾讯 fqkline 返回 → { daily: [[date, close]], quote }（日线不复权，与 L-112 一致） */
+export function parseTencentKline(body, symbol) {
+  const entry = body?.data?.[symbol]
+  if (!entry) throw new Error(`腾讯日线没有 ${symbol}`)
+  const rows = entry.day ?? entry.qfqday ?? []
+  const daily = rows.filter(r => ISO.test(r?.[0] ?? '') && num(r[2]) > 0).map(r => [r[0], num(r[2])])
+  const qt = entry.qt?.[symbol] ?? body?.data?.[symbol]?.qt?.[symbol]
+  return { daily, quote: qt ? parseTencentQuote(qt) : null }
+}
+
+/** 天天基金 lsjz → [{ date, nav, accNav, purchase, redeem, dividend }]，日期升序 */
+export function parseEastmoneyNav(body) {
+  const list = body?.Data?.LSJZList
+  if (!Array.isArray(list)) throw new Error('天天基金净值接口返回格式不对')
+  return list
+    .filter(x => ISO.test(x?.FSRQ ?? '') && num(x.DWJZ) > 0)
+    .map(x => ({ date: x.FSRQ, nav: num(x.DWJZ), accNav: num(x.LJJZ), purchase: x.SGZT || null, redeem: x.SHZT || null, dividend: x.FHSP || null }))
+    .sort((a, b) => a.date.localeCompare(b.date))
+}
+
+/**
+ * 合并历史：previous 是上一份文件的 history（[[date, close, nav, premium, iopv]]），daily / navs / quote 是本次取到的。
+ * 新取到的值覆盖同日旧值；IOPV 只有运行当时的最后一笔，所以只能逐日积累。保留最近 keep 行。
+ */
+export function mergeFundHistory(previous, { daily = [], navs = [], quote = null }, keep = 60) {
+  const byDate = new Map()
+  for (const row of previous ?? []) {
+    if (!Array.isArray(row) || !ISO.test(row[0] ?? '')) continue
+    byDate.set(row[0], { close: row[1] ?? null, nav: row[2] ?? null, iopv: row[4] ?? null })
+  }
+  const at = d => byDate.get(d) ?? byDate.set(d, { close: null, nav: null, iopv: null }).get(d)
+  for (const [d, close] of daily) at(d).close = close
+  for (const n of navs) at(n.date).nav = n.nav
+  if (quote?.date && quote.iopv) at(quote.date).iopv = quote.iopv
+  if (quote?.date && quote.close) at(quote.date).close = quote.close
+  return [...byDate.keys()].sort().slice(-keep).map(d => {
+    const r = byDate.get(d)
+    return [d, r.close, r.nav, premiumOf(r.close, r.nav), r.iopv]
+  })
+}
+
+/** 一只基金的条目：latest 摘要 + history */
+export function buildFundEntry(spec, { daily = [], navs = [], quote = null, previous = null }) {
+  const history = mergeFundHistory(previous?.history, { daily, navs, quote })
+  const lastNav = navs.at(-1) ?? null
+  const prevLatest = previous?.latest ?? {}
+  // 最新已公布净值：天天基金为准，取不到时沿用上一份
+  const nav = lastNav?.nav ?? prevLatest.nav ?? null
+  const navDate = lastNav?.date ?? prevLatest.navDate ?? null
+  const lastClose = [...history].reverse().find(r => r[1] != null)
+  const lastSameDay = [...history].reverse().find(r => r[3] != null)
+  const latest = spec.kind === 'otc' || (spec.kind === 'lof' && !quote && !lastClose)
+    ? { nav, navDate, purchase: lastNav?.purchase ?? prevLatest.purchase ?? null, redeem: lastNav?.redeem ?? prevLatest.redeem ?? null }
+    : {
+        date: quote?.date ?? lastClose?.[0] ?? null,
+        close: quote?.close ?? lastClose?.[1] ?? null,
+        iopv: quote?.iopv ?? null,
+        premiumIopv: quote ? premiumOf(quote.close, quote.iopv) : null,
+        nav,
+        navDate,
+        navPremium: premiumOf(quote?.close ?? lastClose?.[1], nav),
+        // 最近一个「收盘与净值同日」的溢价（L-112 口径）
+        premium: lastSameDay?.[3] ?? null,
+        premiumDate: lastSameDay?.[0] ?? null,
+        purchase: lastNav?.purchase ?? prevLatest.purchase ?? null,
+        redeem: lastNav?.redeem ?? prevLatest.redeem ?? null,
+      }
+  return {
+    code: spec.code,
+    name: quote?.name ?? previous?.name ?? spec.name ?? null,
+    kind: spec.kind,
+    exchange: spec.exchange,
+    tracks: spec.tracks,
+    market: spec.market,
+    latest,
+    history,
+  }
+}
