@@ -49,7 +49,10 @@
 
 ### 第六步：研究流程与组合（依赖 3.1）
 
-- [ ] 6.1 **评级统一**：公司库与主题研究库 239 家重叠，41 家倾向相反（000723 回避 vs 观察）；评级自由文本约 110 种写法，两套判色正则（`notionNotes.ts:300-306` vs `earnings/model.ts:157-163`）。定义枚举 `rating: { level: 'avoid'|'watch'|'conditional'|'priority', label }`，放 `src/features/research/rating.ts`；冲突时公司页与研究筛出显示「评级冲突，以公司库为准」。
+- [x] 6.1 **评级统一**：公司库与主题研究库 239 家重叠，41 家倾向相反（000723 回避 vs 观察）；评级自由文本约 110 种写法，两套判色正则（`notionNotes.ts:300-306` vs `earnings/model.ts:157-163`）。定义枚举 `rating: { level: 'avoid'|'watch'|'conditional'|'priority', label }`，放 `src/features/research/rating.ts`；冲突时公司页与研究筛出显示「评级冲突，以公司库为准」。
+  - 2026-12-01 完成：`src/features/research/rating.ts` 定义 `parseRating → { level: avoid|watch|conditional|priority|unrated, caution, label }`、`ratingTone`、`isRatedUp`、`ratingConflict`；`signals/ratingBucket.ts`（信号账本、提醒邮件）、`notionNotes.ts` 的 `toneOf`（公司页、公司列表）、`earnings/model.ts` 的 `ratingTone/isRatedUp`（财报前瞻）三套正则改为都从它派生（`tsconfig.server.json` 已加入）。按开头用语归档，括号里的修饰只影响「谨慎」色，不再出现「观察（不回避…）」被判红。
+  - 冲突提示：公司页「信号分歧」列出「评级冲突：公司库「回避」、主题研究「观察／等待估值证据」，以公司库为准」（按需加载主题研究索引）；候选池「研究筛出」逐行标出（读 `company-refs.json`，不加载整份公司库）。按名称匹配当前 26 家冲突（科大讯飞、用友网络、Lumentum、软通动力、昆仑万维…；审计时 41 家，数据已变）。
+  - 未做：数据文件仍存评级原文，没有落 `ratingLevel` 字段（前端统一派生，暂不需要）；主题研究库 625 家几乎都是「观察／等待估值证据」占位，真正的分歧要等主题研究逐家复核后才有意义。
 - [ ] 6.2 **候选身份规范化**：同一代码可能存成 us/ndx/adr 三条（`validation.ts:3`、`Radar.tsx:290`、`links.ts:132-135`）。统一发行人代码，迁移时合并重复。
 - [ ] 6.3 **持仓接决策记录**：「我的计划」研究持仓的 `candidateRef`/`instrument` 永远 null（`AllocationEditor.tsx:32-40`）。加「关联候选」下拉，行内显示「什么情况说明我错了」与下次检查日。
 - [ ] 6.4 **作者示例页不再存用户数据**：`InvestmentPlan2026.tsx:57-75` 把持仓、再平衡、下单前检查、币种敞口、压力测试存在 `plan2026:*`，比「我的计划」功能还多。改只读 + 「复制到我的计划」；`Candidates.tsx:128` 链接改指「我的计划」。

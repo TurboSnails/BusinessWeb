@@ -3,6 +3,8 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ExternalLink, CheckCircle2, AlertTriangle, ArrowRight, CalendarClock } from 'lucide-react'
 import { useCompanyDetailCompanies, useCompanyDetailLynch, lynchFor, Market } from '../data/companies'
 import { usePageSeo } from '../components/RouteSeo'
+import { ratingConflict } from '../features/research/rating'
+import { useThemeResearchRating } from '../features/research/companyRatings'
 import ResearchNotice from '../components/research/ResearchNotice'
 import CompanyDetailHeader from '../components/research/CompanyDetailHeader'
 import KeyMetricsTable from '../components/research/KeyMetricsTable'
@@ -62,6 +64,8 @@ export default function CompanyDetail(): JSX.Element {
   const { cal: earningsCal } = useEarningsCalendar()
   usePageSeo(company ? `${company.name}（${company.code}）研究笔记` : undefined, company ? `${company.name}（${company.code}）：${company.headline}`.slice(0, 160) : undefined)
 
+  // 主题研究库对同一家的评级：与公司库倾向相反时在「信号分歧」里标出，以公司库为准
+  const themeRating = useThemeResearchRating(company)
   const loadedCompanyCode = company?.code
   useEffect(() => {
     if (hash === '#company-valuation' && loadedCompanyCode) document.getElementById('company-valuation')?.scrollIntoView?.()
@@ -297,7 +301,7 @@ export default function CompanyDetail(): JSX.Element {
         <CompanyDetailToc items={tocItems} root={mainRef.current} />
         <div className="cd-main" ref={mainRef}>
           <div id="cd-signals" data-cd-title="决策信号汇总">
-            <SignalSummary summary={signals} sources={{ rating: `评级依据：${researchLabel}`, scenario: researchLabel }} extraConflicts={modelConflict ? [modelConflict] : undefined} stage={researchStage(company)} own={ownStage(!!lastDecision, (() => { const p = toolProgress(company.market, company.code, tools); return !!(p.dcf || p.valuation) })())} />
+            <SignalSummary summary={signals} sources={{ rating: `评级依据：${researchLabel}`, scenario: researchLabel }} extraConflicts={[modelConflict, ratingConflict(company.rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, (() => { const p = toolProgress(company.market, company.code, tools); return !!(p.dcf || p.valuation) })())} />
           </div>
           <CompanyChartSection
             market={company.market}

@@ -22,6 +22,8 @@ import { autoDcfOf, dcfOf, MARKET_LABEL, researchToCandidate, toolProgress, venu
 import { useToolSources } from '../features/candidates/useToolSources'
 import MarketCompaniesLoader, { type MarketCompaniesSlice } from '../features/candidates/MarketCompaniesLoader'
 import { marketsForTab, RESEARCH_US_MARKETS } from '../features/candidates/marketsNeeded'
+import { ratingConflict } from '../features/research/rating'
+import { useCompanyRatings } from '../features/research/companyRatings'
 import '../styles/candidates.css'
 
 type TabId = 'mine' | 'research'
@@ -103,12 +105,16 @@ export default function Candidates(): JSX.Element {
     return matchDcfFilter(dcfF, t ? dcfOf(t.market, t.code, tools) : undefined)
   }
 
+  // 主题研究与公司库评级倾向相反时（一边回避、一边观察及以上）标出，以公司库为准
+  const libraryRatings = useCompanyRatings(tab === 'research')
   const addAction = (r: ResearchSummary): React.ReactNode => {
     const target = researchToCandidate(r, usLists)
     if (!target) return <span className="cand-add cand-add--off" title="目前只支持美股、港股与 A 股">该市场暂不支持</span>
     const on = cand.items.some(i => i.market === target.market && i.code === target.code)
+    const conflict = ratingConflict(libraryRatings?.get(`${target.market}:${target.code}`), r.rating)
     return (
       <>
+      {conflict && <small className="cand-rating-conflict" role="note" title={conflict.message}>评级冲突：公司库「{conflict.primary.label}」，以公司库为准</small>}
       <DcfCell market={target.market} code={target.code} name={r.name} tools={tools} />
       <button type="button" className="cand-add" aria-pressed={on} aria-label={`${on ? '移出我的池' : '加入我的池'} ${r.name}`}
         onClick={() => cand.toggle(target.market, target.code)}>

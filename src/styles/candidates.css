@@ -321,6 +321,13 @@
   background: var(--bg-card);
 }
 
+.cand-rating-conflict {
+  display: block;
+  margin: 2px 0 4px;
+  color: var(--warm-ink);
+  font-size: 12px;
+}
+
 @media (max-width: 860px) {
   .cand-flow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
