@@ -9,9 +9,9 @@ import type {
   MacroView,
   PostureReview,
   SubIndex,
-  Tone,
   Window,
 } from '../types'
+import { toneClass } from './labels'
 
 const MARKETS: Array<{ id: Market; label: string }> = [
   { id: 'us', label: '美国' },
@@ -28,9 +28,6 @@ const WINDOW_LABELS: Record<Window, string> = {
 
 const WINDOW_ORDER: Window[] = ['fourWeeks', 'twelveWeeks', 'threeMonths', 'lastQuarter']
 
-function toneClass(tone: Tone): string {
-  return `is-${tone}`
-}
 
 function formatSigned(value: number, digits = 1): string {
   const magnitude = Number(Math.abs(value).toFixed(digits))

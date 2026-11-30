@@ -146,7 +146,8 @@ export function scoreBadge(score: ComponentScore | null | undefined): string {
 }
 
 export function toneClass(tone: Tone): string {
-  return `is-${tone}`
+  // 攻守语义（利好/利空），不是涨跌方向：用 is-good / is-bad，避免和涨红跌绿的价格配色混用。
+  return tone === 'positive' ? 'is-good' : tone === 'negative' ? 'is-bad' : `is-${tone}`
 }
 
 export function scoreTone(score: number | null | undefined): Tone {
