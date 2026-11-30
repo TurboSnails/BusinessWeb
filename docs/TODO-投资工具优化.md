@@ -63,7 +63,9 @@
     - 「手动录入」序列：`setFpe` 加 `source`，自动汇总标 `fpeSource=members`；有成分股名单的指数拒绝手动录入，不再把两种口径混进一条序列。
     - 指标注册表 `src/features/macro/indicatorRegistry.ts`：PE 分位窗口近 10 年（以最新观测为终点），口径文字。指数估值页 PE 分位、区间、中位数改为近 10 年：沪深 300 由 59.2%（2011 年起 184 个月）变为 52.5%（120 个月），与今天几星 52% 一致。
     - 中证 `peg` 字段：今天几星数据源标签「peg，非 PE(TTM)」与另两处矛盾，按官网文案「PETTM:滚动市盈率」改为「字段 peg = PE TTM，不是 PEG 比率」（数据文件下次刷新时更新）。
-  - [ ] 未做：股债利差 4.6 对 6.16 两处口径（指数与收益率）对账，并登记进注册表；`index-history.json` 里的标普汇总要等下次 macro-snapshot 运行才按新口径更新；指数全景页尚未引用注册表常量。
+  - [x] 股债利差 4.6 对 6.16 对账（2026-12-01）：不是算错，是指数不同。6.16 = 指数估值页「股债息差」= 100 ÷ 沪深 300 滚动市盈率（乐咕乐股）− 10 年期国债（乐咕乐股，经 AkShare）；4.63 = 今天几星「股债性价比」= 100 ÷ 中证全指滚动市盈率（中证官网 `peg`）− 10 年期国债（中债口径，经东方财富），中证全指含小盘股、市盈率更高。另有牛熊周期面板的沪深 300 简化 ERP（中证官网 PE、东财转载国债，只取近 5 年 z 分数）和指数估值页的沪深 300 中位数口径。注册表 `indicatorRegistry.json` / `CN_ERP` 定沪深 300（乐咕乐股）为规范口径，其余三种登记为变体；今天几星两页、牛熊周期面板读数旁写「口径变体」，指数估值页写规范口径与变体清单。
+  - [x] 指数全景引用注册表（2026-12-01）：注册表的共享常量移到 `src/features/macro/indicatorRegistry.json`（TS 引入同一份）；`node scripts/index-panorama-sync.mjs registry` 生成 `indicator-registry.js`（白名单文件），`home.js` / `app.js` 默认分位窗口读 `window.PANO_REGISTRY`，表格口径说明写明「默认窗口取自站内指标注册表」；`check` 子命令与 `scripts/index-panorama-sync.test.mjs` 核对生成文件与 JSON 一致。
+  - [ ] 未做：`index-history.json` 里的标普汇总要等下次 macro-snapshot 运行才按新口径更新。
 
 ### 第五步：仓位信号（需要预注册的研究，按 LEDGER 规则走）
 

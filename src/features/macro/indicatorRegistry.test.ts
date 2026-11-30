@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest'
+import { CN_ERP, erpVariantNote, PE_PERCENTILE, SPX_TREND } from './indicatorRegistry'
+
+describe('indicatorRegistry', () => {
+  it('PE 分位窗口：近 10 年、满 24 个月（与指数全景生成的 indicator-registry.js 同源）', () => {
+    expect(PE_PERCENTILE).toEqual({ years: 10, minMonths: 24, label: '近 10 年' })
+  })
+
+  it('A 股股债利差：规范口径是沪深 300（乐咕乐股），今天几星的中证全指口径登记为变体', () => {
+    expect(CN_ERP.canonical.id).toBe('csi300-legulegu')
+    expect(CN_ERP.canonical.pages).toContain('指数估值 · 股债息差')
+    const ids = CN_ERP.variants.map(v => v.id)
+    expect(ids).toEqual(expect.arrayContaining(['csi-all-share', 'csi300-official', 'csi300-median']))
+    const note = erpVariantNote('csi-all-share')
+    expect(note).toContain('口径变体')
+    expect(note).toContain('中证全指')
+    expect(note).toContain('股债利差（沪深 300）')
+    expect(erpVariantNote('nope')).toBe('')
+  })
+
+  it('标普趋势三种定义：只有十个月均线进入仓位，另两种是诊断', () => {
+    expect(SPX_TREND['ten-month'].role).toBe('primary')
+    expect(SPX_TREND['twenty-week'].role).toBe('diagnostic')
+    expect(SPX_TREND['two-hundred-day'].role).toBe('diagnostic')
+  })
+})

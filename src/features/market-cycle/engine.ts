@@ -187,7 +187,7 @@ export function assessManual(id: ManualDimension, market: Market, o: Observation
     const x = market === 'csi300' ? v.erpZ : v.pePercentile
     signal = market === 'csi300' ? x >= 1.5 ? 'bottom' : x <= -1 ? 'risk' : 'neutral' : x <= 10 ? 'bottom' : x >= 90 ? 'risk' : 'neutral'
     headline = market === 'csi300' ? `ERP z-score ${x.toFixed(2)}` : `PE历史分位 ${x.toFixed(1)}%`
-    detail = market === 'csi300' ? `简化ERP z-score ${x.toFixed(2)}（股债收益率差相对近5年的标准分）；≥1.5为便宜候选，≤−1为昂贵预警。需在来源记录PE类型、国债期限与历史窗口。` : `该指数同口径PE分位 ${x.toFixed(1)}%；≤10%为便宜候选，≥90%为昂贵预警。来源需注明盈利及采样口径。`
+    detail = market === 'csi300' ? `简化ERP z-score ${x.toFixed(2)}（股债收益率差相对近5年的标准分）；≥1.5为便宜候选，≤−1为昂贵预警。口径变体：中证官网沪深300 PE、东财转载10年国债，只看近5年z分数；本站股债利差的规范口径（乐咕乐股沪深300）见指数估值页。` : `该指数同口径PE分位 ${x.toFixed(1)}%；≤10%为便宜候选，≥90%为昂贵预警。来源需注明盈利及采样口径。`
   } else if (id === 'funding' && isUs(market)) {
     signal = usFundingSignal(v.volumeRatio, v.cashPercentile, v.weekChange)
     headline = `成交量 ${v.volumeRatio.toFixed(2)}倍52周基准 · 客户现金/保证金债务 ${v.cashPercentile.toFixed(1)}%分位`

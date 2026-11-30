@@ -7,6 +7,7 @@ import JixingTabs, { JIXING_DISCLAIMER } from '../../features/jixing-tabs/Jixing
 import { SampleFootnote, StatusBadge } from '../../features/jixing-tabs/StatusBadge'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { METHOD, asJixingSignals, fmt, pct, signalTone, type Indicator, type JixingSignalsData } from '../../features/jixing-signals/model'
+import { erpVariantNote } from '../../features/macro/indicatorRegistry'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-signals.css'
@@ -30,6 +31,7 @@ function Row({ i }: { i: Indicator }): JSX.Element {
     {i.extra.length ? <dl className="jsg-item__extra">{i.extra.map(e => <div key={e.label}><dt>{e.label}</dt><dd>{e.value}</dd></div>)}</dl> : null}
     <SampleFootnote><b>规则：</b>{i.rule}</SampleFootnote>
     {i.note ? <SampleFootnote>{i.note}</SampleFootnote> : null}
+    {i.id === 'erp' ? <SampleFootnote>{erpVariantNote('csi-all-share')}</SampleFootnote> : null}
     {(i.id === 'erp' || i.id === 'pb') ? <p className="jx-links"><Link to="/jixing">今日星级中的同口径输入</Link></p> : null}
     <button type="button" className="jsg-item__toggle" aria-expanded={open} onClick={() => setOpen(o => !o)}>{open ? '收起历史' : '查看历史'}</button>
     {open ? <MoodChart label={`${i.name} 历史`} points={i.history.map(([date, value]) => ({ date, value }))} format={v => fmt(v, Math.min(i.digits, 2))} tipFormat={v => unitText(i, v)} tick={ym} /> : null}
