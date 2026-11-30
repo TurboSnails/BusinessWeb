@@ -1,9 +1,10 @@
 import { percentileOf } from './indicators'
 import { hasHistory, monthlySeries, validDate } from '../index-catalog/catalog'
 import type { Tone } from './stages'
+import { lastYears, PE_PERCENTILE } from './indicatorRegistry'
 
 export interface Member { code: string; name: string; /** 市值，十亿美元 */ mcap: number; fwd: number | null; ttm: number | null; /** GICS 一级行业（仅美股指数） */ sector?: string }
-export interface IndexAgg { date: string; fwd: number; fwdCovered: number; fwdCount: number; ttm: number | null; medianFwd: number | null; total: number; got: number }
+export interface IndexAgg { date: string; fwd: number; fwdCovered: number; fwdCount: number; /** 按负盈利计入的预期亏损股数（2026-12 起） */ fwdLosers?: number; ttm: number | null; ttmCovered?: number | null; medianFwd: number | null; total: number; got: number }
 
 export interface IndexData {
   symbol: string
@@ -18,6 +19,8 @@ export interface IndexData {
   monthly: [string, number][]
   /** 手动录入的 Forward PE，每月一个点，升序 */
   fpe: [string, number][]
+  /** Forward PE 序列的来源：members = 成分股汇总，manual = 手动录入；旧快照缺省 */
+  fpeSource?: 'members' | 'manual'
   /** 有成分股名单的指数：成分股 PE 与汇总 */
   members?: Member[]
   /** 外部参考的 Forward PE 序列（口径与 fpe 不同，不能拼接） */
@@ -53,7 +56,8 @@ export function statsOf(ix: IndexData, est?: [string, number][]): IndexStats {
   const ten = history.filter(p => p[0].slice(0, 7) >= `${year - 10}-${String(month).padStart(2, '0')}` && p[0].slice(0, 7) < latestMonth)
   // 统计只认真实观测；估算序列仍可画图，不以插值点数认证长期覆盖。
   void est
-  const f = [...monthlySeries(ix.ref?.points.length ? ix.ref.points : ix.fpe).values()].filter(p => p[0] <= new Date().toISOString().slice(0, 10))
+  // PE 分位、区间、中位数都按注册表的同一窗口（近 10 年），与今天几星、指数全景一致
+  const f = lastYears([...monthlySeries(ix.ref?.points.length ? ix.ref.points : ix.fpe).values()].filter(p => p[0] <= new Date().toISOString().slice(0, 10)), PE_PERCENTILE.years)
   const fv = f.map(p => p[1]).sort((a, b) => a - b)
   const last = f[f.length - 1]
   return {

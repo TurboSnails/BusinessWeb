@@ -28,8 +28,10 @@ describe('usValuationHeat', () => {
     expect(peStep(50)).toBe('r3')
   })
 
-  it('weightedFwd 是市值加权调和平均，亏损股不计', () => {
+  it('weightedFwd 是市值加权调和平均，亏损股按负盈利计入、缺失不计', () => {
     expect(weightedFwd([mem('A', 100, 10), mem('B', 100, 30), mem('C', 50, null)])).toBeCloseTo(200 / (10 + 100 / 30), 6)
+    expect(weightedFwd([mem('A', 300, 10), mem('L', 100, -10)])).toBeCloseTo(400 / 20, 6)
+    expect(weightedFwd([mem('A', 100, 10), mem('L', 100, -10)])).toBeNull()
     expect(weightedFwd([mem('C', 50, null)])).toBeNull()
   })
 

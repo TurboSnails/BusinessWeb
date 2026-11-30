@@ -28,7 +28,7 @@ const CSI_HIST = `${CSI}/perf/indexCsiDsPe`
 const INDUSTRY_CAP = Number(process.env.INDUSTRY_PB_CAP ?? 80)
 const DJ = 'https://danjuanfunds.com/djapi/index_eva'
 const SOURCES = [
-  { label: '中证指数官网 · 历史滚动市盈率（peg，非 PE(TTM)）', url: `${CSI_HIST}?indexCode=000985` },
+  { label: '中证指数官网 · 历史滚动市盈率（接口字段 peg = PE TTM，不是 PEG 比率）', url: `${CSI_HIST}?indexCode=000985` },
   { label: '中证指数官网 · 每日估值总览', url: csiValUrl },
   { label: '中证指数官网 · 行业市盈率（中证行业分类，PB 判定行）', url: industryPbUrl('2026-11-17') },
   { label: '国证指数网 · 指数运行（交易日门禁）', url: CNI_RUNNING },

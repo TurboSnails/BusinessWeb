@@ -39,7 +39,7 @@ export interface SectorGroup {
   zh: string
   /** 十亿美元 */
   mcap: number
-  /** 分组 PE：市值加权调和平均（总市值 ÷ 总盈利），亏损股不计；全部亏损为 null */
+  /** 分组 PE：市值加权调和平均（总市值 ÷ 总盈利），亏损股按负盈利计入；总盈利 ≤ 0 为 null */
   fwd: number | null
   members: Member[]
 }
@@ -48,9 +48,10 @@ export type PeField = 'fwd' | 'ttm'
 
 /** 市值加权调和平均 PE，口径同 server/indexes.mjs 的 weightedPe；field 缺省为 Forward PE */
 export function weightedFwd(rows: Member[], field: PeField = 'fwd'): number | null {
-  const ok = rows.filter(r => r.mcap > 0 && r[field] != null && r[field]! > 0)
+  const ok = rows.filter(r => r.mcap > 0 && r[field] != null && Number.isFinite(r[field]) && r[field] !== 0)
   if (!ok.length) return null
-  return ok.reduce((a, r) => a + r.mcap, 0) / ok.reduce((a, r) => a + r.mcap / r[field]!, 0)
+  const earn = ok.reduce((a, r) => a + r.mcap / r[field]!, 0)
+  return earn > 0 ? ok.reduce((a, r) => a + r.mcap, 0) / earn : null
 }
 
 /** 有 PE 的成员的中位数 */
