@@ -21,7 +21,7 @@ describe('固态电池研究证据完整性', () => {
     for (const outcome of coreReview.outcomes) expect(MCP.companies.some(c => c.id === outcome.id)).toBe(true)
     expect(primaryListing(mcpCompany('纳科诺尔'))?.symbol).toBe('920522.BJ')
   })
-  it('观察池公司全部可追溯到原产业树，去重且不把未核上市主体配上股票代码', () => {
+  it('研究池公司全部可追溯到原产业树，去重且不把未核上市主体配上股票代码', () => {
     const tree = readFileSync('public/industry/solid-state.json', 'utf8')
     expect(new Set(companies.map(c => c.name)).size).toBe(companies.length)
     for (const c of companies) {

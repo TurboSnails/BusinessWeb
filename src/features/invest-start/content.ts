@@ -461,7 +461,7 @@ export const COMBINED_STEPS: StepGroup = {
     {
       id: 'decision-record',
       title: '把研究过的公司加入候选池，写下决策记录（为什么、看错的条件）',
-      detail: `观察可以宽，但要能说清生意和主要风险才进观察池；观察不等于持仓（36.4）。候选池里${LINK_CANDIDATES_NOTE}。`,
+      detail: `观察可以宽，但要能说清生意和主要风险才进候选池（书里叫观察池）；进候选池不等于持仓（36.4）。候选池里${LINK_CANDIDATES_NOTE}。`,
       links: [{ to: '/candidates', label: `候选池（${LINK_CANDIDATES_NOTE}）` }],
       refs: [REF.s37_4, REF.s36_4],
     },
