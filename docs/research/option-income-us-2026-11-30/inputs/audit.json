@@ -1,0 +1,389 @@
+{
+  "manifest": {
+    "PUT_History.csv": "4aa14b155892f71f26a3067cac5b208703b1350ba46dd7220253bb5d8942f578",
+    "BXM_History.csv": "dcb518fe88d45c8205faa08186f53fa9d0299357f930e5021c5a9de34d4acadf",
+    "BXMD_History.csv": "e00de712eab76ac0d715fb7f78fb659b4c4dcf862d22e2e80749498e57c76f39",
+    "CNDR_History.csv": "ccbdf67fae699a5cdb5fdbc4b46b3bf3a27b5da04e28acefe6319b3fbc657ff9",
+    "CMBO_History.csv": "a51946b925434fd4869d3effc04a4f17b6c397a4dbd36fbb014046a0078396ce",
+    "CLL_History.csv": "bf754f4af44a2bd96c2d71ba909bb978ea00ef03a939fe8bd54f46a7e88be4a5",
+    "BXY_History.csv": "b3043d6c69b4595d155cc8d4748f0376ac63728b8af4880475b76ea32ce5613a",
+    "cboe_monthend_1986_2019.xls": "b61fd0dd72a12716f49edfb7d3ddc2a3cae104c65cc0ace59a65785f59ce0b51",
+    "cboe_daily_1986_2019.xls": "dc7700221996659effecb0bca7d2cab860a3c16be54a589cb6d097ac19bb531e",
+    "cboe_PUT_daily_1986_2006.xls": "8636028b43019e5a16e30c0f6b69523dd75fde87e8bd9f146ed5a78abc7dbd85",
+    "SP500TR_yahoo_chart.json": "11576411cd554a8edbc9c5b80e961ecbf5fdfcf0ccdff8eeb8e673906d381c8c",
+    "JEPI_yahoo_chart.json": "1271bf706193f6c5fe88a0a155739cb3f05088a2ea0e97ada0f7cdf7b88c7ff9",
+    "QYLD_yahoo_chart.json": "e2173e2fc3e80eda0c550d6474889d8eca29182936a7b817a0162b3ccde4999c",
+    "XYLD_yahoo_chart.json": "598dd197b89e5c5f2aebf1c8b3a703939f3331b2acd2247502d5660d242484db",
+    "SPY_yahoo_chart.json": "68c120ced17e34112f19ee365e7ade9f229764b29f2acacc9712c36df2edc7fb"
+  },
+  "master_monthend_not_last_trading_day": [
+    [
+      "1991-03",
+      "1991-03-29",
+      "1991-03-28"
+    ],
+    [
+      "1993-05",
+      "1993-05-31",
+      "1993-05-28"
+    ],
+    [
+      "1997-01",
+      "1997-01-31",
+      "1997-01-30"
+    ],
+    [
+      "1999-05",
+      "1999-05-31",
+      "1999-05-28"
+    ],
+    [
+      "2002-03",
+      "2002-03-29",
+      "2002-03-28"
+    ],
+    [
+      "2004-05",
+      "2004-05-31",
+      "2004-05-28"
+    ],
+    [
+      "2010-05",
+      "2010-05-31",
+      "2010-05-28"
+    ]
+  ],
+  "master_range": [
+    "1986-06",
+    "2019-06",
+    397
+  ],
+  "overlap_master_vs_current": {
+    "PUT": {
+      "overlap": [
+        "2007-01",
+        "2019-06",
+        150
+      ],
+      "max_abs_log_level_diff": 0.0018629825137543921,
+      "months_level_diff_gt_1bp": 3,
+      "max_abs_monthly_change_diff": 0.0018629825137544045,
+      "months_change_diff_gt_1bp": 6,
+      "worst_change_months": [
+        [
+          0.001863,
+          "2017-05"
+        ],
+        [
+          0.001863,
+          "2017-04"
+        ],
+        [
+          0.000813,
+          "2014-10"
+        ],
+        [
+          0.000813,
+          "2014-09"
+        ],
+        [
+          0.000216,
+          "2010-11"
+        ]
+      ]
+    },
+    "BXM": {
+      "overlap": [
+        "2002-03",
+        "2019-06",
+        208
+      ],
+      "max_abs_log_level_diff": 0.016915101061810562,
+      "months_level_diff_gt_1bp": 10,
+      "max_abs_monthly_change_diff": 0.016915101061810548,
+      "months_change_diff_gt_1bp": 12,
+      "worst_change_months": [
+        [
+          0.016915,
+          "2003-03"
+        ],
+        [
+          0.006858,
+          "2002-10"
+        ],
+        [
+          0.00627,
+          "2002-09"
+        ],
+        [
+          0.005016,
+          "2003-01"
+        ],
+        [
+          0.003156,
+          "2002-08"
+        ]
+      ]
+    },
+    "BXMD": {
+      "overlap": [
+        "1986-06",
+        "2019-06",
+        397
+      ],
+      "max_abs_log_level_diff": 4.228437177596993e-08,
+      "months_level_diff_gt_1bp": 0,
+      "max_abs_monthly_change_diff": 4.22843718650423e-08,
+      "months_change_diff_gt_1bp": 0,
+      "worst_change_months": [
+        [
+          0.0,
+          "2019-06"
+        ],
+        [
+          0.0,
+          "2019-05"
+        ],
+        [
+          0.0,
+          "2019-04"
+        ],
+        [
+          0.0,
+          "2019-03"
+        ],
+        [
+          0.0,
+          "2019-02"
+        ]
+      ]
+    },
+    "CNDR": {
+      "overlap": [
+        "1986-06",
+        "2019-06",
+        397
+      ],
+      "max_abs_log_level_diff": 0.01329352664769906,
+      "months_level_diff_gt_1bp": 10,
+      "max_abs_monthly_change_diff": 0.013293526647699137,
+      "months_change_diff_gt_1bp": 4,
+      "worst_change_months": [
+        [
+          0.013294,
+          "2016-02"
+        ],
+        [
+          0.01329,
+          "2016-11"
+        ],
+        [
+          0.013282,
+          "2017-03"
+        ],
+        [
+          0.013282,
+          "2017-02"
+        ],
+        [
+          1.5e-05,
+          "2016-06"
+        ]
+      ]
+    },
+    "CMBO": {
+      "overlap": [
+        "1986-06",
+        "2019-06",
+        397
+      ],
+      "max_abs_log_level_diff": 0.0,
+      "months_level_diff_gt_1bp": 0,
+      "max_abs_monthly_change_diff": 0.0,
+      "months_change_diff_gt_1bp": 0,
+      "worst_change_months": [
+        [
+          0.0,
+          "2019-06"
+        ],
+        [
+          0.0,
+          "2019-05"
+        ],
+        [
+          0.0,
+          "2019-04"
+        ],
+        [
+          0.0,
+          "2019-03"
+        ],
+        [
+          0.0,
+          "2019-02"
+        ]
+      ]
+    },
+    "CLL": {
+      "overlap": [
+        "2008-08",
+        "2019-06",
+        131
+      ],
+      "max_abs_log_level_diff": 0.23960903868504335,
+      "months_level_diff_gt_1bp": 51,
+      "max_abs_monthly_change_diff": 0.21380825696269898,
+      "months_change_diff_gt_1bp": 57,
+      "worst_change_months": [
+        [
+          0.213808,
+          "2009-10"
+        ],
+        [
+          0.055372,
+          "2008-11"
+        ],
+        [
+          0.048455,
+          "2008-12"
+        ],
+        [
+          0.042774,
+          "2008-09"
+        ],
+        [
+          0.034996,
+          "2009-03"
+        ]
+      ]
+    },
+    "BXY": {
+      "overlap": [
+        "1988-06",
+        "2019-06",
+        373
+      ],
+      "max_abs_log_level_diff": 0.0014023408845831753,
+      "months_level_diff_gt_1bp": 1,
+      "max_abs_monthly_change_diff": 0.0014023408845832697,
+      "months_change_diff_gt_1bp": 2,
+      "worst_change_months": [
+        [
+          0.001402,
+          "2008-10"
+        ],
+        [
+          0.001402,
+          "2008-09"
+        ],
+        [
+          0.0,
+          "2019-06"
+        ],
+        [
+          0.0,
+          "2019-05"
+        ],
+        [
+          0.0,
+          "2019-04"
+        ]
+      ]
+    },
+    "SPTR": {
+      "overlap": [
+        "1988-01",
+        "2019-06",
+        378
+      ],
+      "max_abs_log_level_diff": 0.024478876451956993,
+      "months_level_diff_gt_1bp": 1,
+      "max_abs_monthly_change_diff": 0.024479635909402428,
+      "months_change_diff_gt_1bp": 2,
+      "worst_change_months": [
+        [
+          0.02448,
+          "2016-01"
+        ],
+        [
+          0.024479,
+          "2016-02"
+        ],
+        [
+          3e-05,
+          "1988-02"
+        ],
+        [
+          2.7e-05,
+          "1989-01"
+        ],
+        [
+          2.5e-05,
+          "1988-07"
+        ]
+      ]
+    }
+  },
+  "cdn_range": {
+    "PUT": [
+      "2007-01-03",
+      "2026-11-27",
+      5008
+    ],
+    "BXM": [
+      "2002-03-22",
+      "2026-11-27",
+      6209
+    ],
+    "BXMD": [
+      "1986-06-20",
+      "2026-11-27",
+      10183
+    ],
+    "CNDR": [
+      "1986-06-20",
+      "2026-11-27",
+      10183
+    ],
+    "CMBO": [
+      "1986-06-30",
+      "2026-11-27",
+      10177
+    ],
+    "CLL": [
+      "2008-08-26",
+      "2026-11-27",
+      4552
+    ],
+    "BXY": [
+      "1988-06-01",
+      "2026-11-27",
+      9691
+    ]
+  },
+  "sptr_yahoo_range": [
+    "1988-01-04",
+    "2026-11-27",
+    9800
+  ],
+  "put_daily": {
+    "old_range": [
+      "1986-06-30",
+      "2006-12-29",
+      5174
+    ],
+    "cdn_first": "2007-01-03",
+    "old_last_vs_cdn_first": [
+      922.88,
+      923.6
+    ],
+    "sptr_days_missing_in_put": [
+      0,
+      []
+    ]
+  },
+  "master_daily_vs_put_daily": {
+    "compared": 8337,
+    "diff_gt_1bp": 29
+  }
+}
