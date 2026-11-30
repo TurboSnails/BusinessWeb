@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-tier-buffer-2026-12-01',
+    date: '2026-12-01',
+    title: '研究中新增「档位缓冲带」：让仓位档位少来回翻，不通过',
+    description: '每日档位 2025 年翻了 9 次，于是检验给宏观攻守综合分加缓冲带：1973–2026 年每年调档从约 4 次降到不到 3 次，但 1987 年股灾前没及时降档，最大回撤从 −20.06% 变成 −24.57%，省下的成本每年只有约 2 个基点。综合策略不改（L-115）。',
+    href: '/invest/strategy-lab?tab=trend#lab-tier-buffer',
+  },
+  {
     id: 'equity-cap-70-2026-11-30',
     date: '2026-11-30',
     title: '美股仓位上限建议改为 70%，「我的计划」和观察盘新增三地股票合计 35% 检查线；港股 DCF 改按人民币折算',

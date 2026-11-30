@@ -46,6 +46,7 @@ import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
+import TierBufferStudy from '../features/strategy-lab/TierBufferStudy'
 import ExecutionAuditCnStudy from '../features/strategy-lab/ExecutionAuditCnStudy'
 import CrossMarketComboStudy from '../features/strategy-lab/CrossMarketComboStudy'
 import DrawdownControlStudy from '../features/strategy-lab/DrawdownControlStudy'
@@ -174,6 +175,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-weekly-decision', tab: 'trend', group: 'speed', title: '综合策略每周定档，对比现行按月', date: '2026-11-28', status: 'note', statusText: '只描述', summary: '1959–1972 年按周换档更多、反复更多，收益与回撤和按月只差零点几个百分点；缺周度数据、检验力低，不构成证据，维持按月。', Component: WeeklyDecisionStudy },
   { id: 'lab-late-cycle', tab: 'trend', group: 'speed', title: '牛市后段到回调：月中刹车', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '策略只对宏观先转差的下跌有用；4 种按日刹车都不通过。', Component: LateCycleStudy },
   { id: 'lab-daily-execution', tab: 'trend', group: 'speed', title: '宏观攻守能不能按日执行', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '按日执行更差，维持按月。', Component: DailyExecutionStudy },
+  { id: 'lab-tier-buffer', tab: 'trend', group: 'speed', title: '档位缓冲带：让仓位档位少来回翻，值不值得', date: '2026-12-01', status: 'fail', statusText: '不通过', summary: '综合分加 0.10 的缓冲，每年调档从 3.91 次降到 2.81 次，但 1987 年股灾前没及时降档，最大回撤从 −20.06% 变成 −24.57%；省下的成本每年约 2 个基点。不通过，综合策略不改。', Component: TierBufferStudy },
   { id: 'lab-hk-short-south', tab: 'cn', group: 'timing', title: '港股卖空持仓急升时降仓（盈富基金）：历史核对', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：证监会淡仓 4 周急升就把盈富降到半仓 8 周，波动比同平均仓位低 5%（0.947，门槛 0.97）但夏普更低；回撤更浅几乎全部来自 2021–2022 年一段，2023-11 以后反而波动更大、回撤更深。预注册等级为「不稳定」，按要求归不通过、不建前推记录；不改仓位规则。', Component: HkShortSouthStudy },
   { id: 'lab-crypto-l039', tab: 'trend', group: 'other', title: 'BTC 单币择时研究（L-039）', date: '2026-11-27', status: 'fail', statusText: '旧史不通过', summary: '趋势择时比同波动固定仓位的回撤浅约 9 个百分点，但 2012–2017 年牛市里多数时间满仓，波动只比持有低约 8%，未达到预定的 15%，美股规则保持现行口径。', Component: CryptoL039Study },
   { id: 'lab-defensive-trend', tab: 'vol', group: 'assets', title: '防守部分放趋势过滤的债券（14 国）', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '债券趋势择时有价值（14 国全改善、安慰剂 p 0.006），但利率上行期仍比现金每年少 1.4 个百分点；防守部分继续放现金。', Component: DefensiveTrendStudy },
