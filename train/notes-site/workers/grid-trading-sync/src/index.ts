@@ -3,7 +3,8 @@ import { parseTencentQuoteBody, symbolOf } from './tencent-quote';
 import { isTechnicalFresh, type ReviewCandle } from '../../../src/lib/review-technical';
 import { readTechnicalSnapshots, refreshTechnicalSnapshot, saveTechnicalSnapshot } from './review-store';
 import { isEtfReviewMeta, mergeMeta, type EtfReviewMeta } from '../../../src/lib/etf-review-meta';
-import { alertPhaseOf, allSymbols, buildPlanAlert, closeHeader, defaultAlertPlan, effectiveGroups, formatMessage, isPlanWarmTime, planStatuses, RATIO_HFQ_SYMBOLS, sendTelegram, type AlertChoice, type AlertPhase, type GroupNames } from './plan-alert';
+import { alertPhaseOf, allSymbols, buildPlanAlert, closeHeader, defaultAlertPlan, effectiveGroups, formatMessage, isPlanWarmTime, planStatuses, RATIO_TR_SYMBOLS, sendTelegram, type AlertChoice, type AlertPhase, type GroupNames, type PlanFq } from './plan-alert';
+import { trBarsOf } from './tr-bars';
 import type { PlanBar } from '../../../src/lib/plan-trades';
 
 export interface Env { DB: D1Database; GITHUB_DISPATCH_TOKEN?: string; TELEGRAM_BOT_TOKEN?: string; TELEGRAM_CHAT_ID?: string }
@@ -278,9 +279,13 @@ export async function triggerDailyAnalysis(env: Env) {
   }
 }
 
-/** 择时提醒用的日线：约 900 个自然日（腾讯单页 640 根内），足够 MACD/KDJ 收敛与持仓状态同步。 */
-const planBars = (budget: Budget) => async (symbol: string, fq: 'qfq' | 'hfq' = 'qfq') => {
+/**
+ * 择时提醒用的日线：约 900 个自然日（腾讯单页 640 根内），足够 MACD/KDJ 收敛与持仓状态同步。
+ * fq = 'tr'（择时比值里的 ETF）：取不复权与前复权两份，按分红比例复权合成（【本站改动，L-095 第 8.4 节】原为 hfq 后复权，见 tr-bars.ts）。
+ */
+export const planBars = (budget: Budget) => async (symbol: string, fq: PlanFq = 'qfq'): Promise<PlanBar[]> => {
   const begin = addDays(beijingToday(), -900);
+  if (fq === 'tr') return trBarsOf(await dailyBars(symbol, begin, '', budget), await dailyBars(symbol, begin, 'qfq', budget));
   const bars = await dailyBars(symbol, begin, fq, budget);
   return [...bars].map(([date, bar]) => ({ date, open: bar.open, high: bar.high, low: bar.low, close: bar.close })).sort((a, b) => a.date.localeCompare(b.date));
 };
@@ -303,7 +308,8 @@ async function writePlanBars(env: Env, symbol: string, fq: string, today: string
 /** 先读今天取过的缓存（只到昨天），缺的现取并写回；fresh 时现取（要今天的K线）。 */
 async function cachedPlanBars(env: Env, budget: Budget) {
   const today = beijingToday(), cache = await readPlanBarsCache(env, today), load = planBars(budget);
-  return async (symbol: string, fq: 'qfq' | 'hfq' = 'qfq', options: { fresh?: boolean } = {}) => {
+  // 缓存键带复权方式：改成 tr 后不会读到部署前写入的 hfq 行
+  return async (symbol: string, fq: PlanFq = 'qfq', options: { fresh?: boolean } = {}) => {
     const hit = cache.get(`${symbol}:${fq}`);
     if (hit?.length && !options.fresh) return hit;
     const bars = await load(symbol, fq);
@@ -317,7 +323,7 @@ export async function warmPlanBars(env: Env) {
   const symbols = allSymbols(effectiveGroups(await readAlertChoices(env)));
   let fetched = 0, failed = 0;
   for (const symbol of symbols) {
-    const fq = RATIO_HFQ_SYMBOLS.has(symbol) ? 'hfq' : 'qfq';
+    const fq: PlanFq = RATIO_TR_SYMBOLS.has(symbol) ? 'tr' : 'qfq';
     if (cache.get(`${symbol}:${fq}`)?.length) continue;
     try { await writePlanBars(env, symbol, fq, today, await planBars(budget)(symbol, fq)); fetched++; } catch (error) {
       failed++; console.error('择时日线预取失败', symbol, error);

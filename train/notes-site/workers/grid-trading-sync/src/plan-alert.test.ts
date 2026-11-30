@@ -213,19 +213,20 @@ describe('buildPlanAlert', () => {
   });
 });
 
-describe('择时比值用后复权', () => {
-  it('创业板、红利 ETF 按后复权取数，指数与买卖标的仍用前复权；比值 ETF 不与买卖标的重叠', async () => {
-    const { RATIO_HFQ_SYMBOLS } = await import('./plan-alert');
-    expect([...RATIO_HFQ_SYMBOLS].sort()).toEqual(['sh510880', 'sz159915']);
-    for (const group of PLAN_GROUPS) for (const item of group.items) expect(RATIO_HFQ_SYMBOLS.has(marketSymbol(item.code))).toBe(false);
+describe('择时比值用按分红比例复权（L-095 第 8.4 节，原为后复权）', () => {
+  it('创业板、红利 ETF 按比例复权（tr）取数，指数与买卖标的仍用前复权；比值 ETF 不与买卖标的重叠', async () => {
+    const { RATIO_TR_SYMBOLS } = await import('./plan-alert');
+    expect([...RATIO_TR_SYMBOLS].sort()).toEqual(['sh510880', 'sz159915']);
+    for (const group of PLAN_GROUPS) for (const item of group.items) expect(RATIO_TR_SYMBOLS.has(marketSymbol(item.code))).toBe(false);
     const asked: string[] = [];
     await buildPlanAlert({ today: '2026-11-13', loadBars: async (symbol, fq) => { asked.push(`${symbol}:${fq ?? 'qfq'}`); return []; }, loadQuotes: async () => new Map() }, 'close');
-    expect(asked).toContain('sh510880:hfq');
-    expect(asked).toContain('sz159915:hfq');
+    expect(asked).toContain('sh510880:tr');
+    expect(asked).toContain('sz159915:tr');
     expect(asked).toContain('sh000300:qfq');
-    expect(asked.filter(entry => entry.endsWith(':hfq'))).toHaveLength(2);
+    expect(asked.filter(entry => entry.endsWith(':tr'))).toHaveLength(2);
+    expect(asked.some(entry => entry.endsWith(':hfq'))).toBe(false);
   });
-  it('后复权日线按涨跌幅并入实时价', async () => {
+  it('比例复权日线按涨跌幅并入实时价', async () => {
     const { mergeLiveByChange } = await import('./plan-alert');
     const bars = [{ date: '2026-11-12', open: 4, high: 4, low: 4, close: 4 }];
     const quote = { date: '2026-11-13', price: 3.1, open: 3, high: 3.2, low: 3, changePercent: 2.5 };

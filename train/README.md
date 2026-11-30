@@ -33,6 +33,10 @@ train/
 | `notes-site/src/pages/lab/grid-trading/saved.astro` | 分析报告链接用 `NOTES_SITE` |
 | `notes-site/src/lib/etf-catalog-special.ts` | 写死的 `/note/` 前缀改为跟随 base |
 | `notes-site/workers/grid-trading-sync/wrangler.jsonc` | Worker / D1 改名，换我们自己的库 |
+| `notes-site/workers/grid-trading-sync/src/tr-bars.ts` | 【新增】择时比值里的 ETF（159915、510880）按分红比例复权：不复权 + 前复权两份合成，相对路径引用主仓库 `scripts/lib/proportional-adjust.mjs`（同一份算法，不复制）；测试 `tr-bars.test.ts` |
+| `notes-site/workers/grid-trading-sync/src/plan-alert.ts`、`index.ts` | 择时比值 ETF 从腾讯后复权（`hfq`，加法复权）改为 `tr`：`RATIO_HFQ_SYMBOLS` → `RATIO_TR_SYMBOLS`，`planBars` / 日线缓存 / 预取按 `tr` 取两份合成（缓存键随之变成 `:tr`），实时价仍按涨跌幅接上；`planBars` 导出供测试。买卖标的、指数不变（L-095 第 8.4 节） |
+| `notes-site/src/lib/grid-trading.ts` | `getHfqCandles` → `getTrCandles`（不复权 + 前复权合成，缓存前缀 `grid-trading-candles-v4:tr:`，清掉旧 `hfq:` 缓存）；`downloadCandles` 的 `fq` 改为 `'qfq' \| ''` |
+| `notes-site/src/pages/lab/grid-trading/detail.astro` | 择时比值改用 `getTrCandles`；方案卡片的收益统计（全历史累计 / 年化 / 回撤 / 卡玛、逐年、「卡玛最优」）改用按分红比例复权日线，取不到时退回前复权并在口径说明里注明。K 线、网格价位、成交价、图上买卖点、当前持仓徽章仍用前复权 |
 
 页面里其余的「ETF 复盘」字样、写死的 Tailwind 颜色，**不改源码**，由 `theme/palette.mjs` 在构建时统一替换：
 
