@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-ranking-2026-11-30',
+    date: '2026-11-30',
+    title: '策略实验室新增「综合排名」页签：所有策略按回测、逻辑、稳健、可执行排成五档',
+    description: '把现行规则、已通过、待判定和不通过的策略放在一起，按稳健 40%、逻辑 25%、回测 20%、可执行 15% 排成基准 / A / B / C / D 五档，每行附关键数字和出处；标出「红利风格」「降仓」「A 股小盘」三组不要叠加的同一赌注，并给出一个只留一层降仓的示例组合和风险提示。草稿经两个独立 agent（证据核对、反方）评审后定稿，不改任何研究的原判定。',
+    href: '/invest/strategy-lab?tab=rank',
+  },
+  {
     id: 'lab-lv-timing-forward-2026-11-30',
     date: '2026-11-30',
     title: '股息差择时多种写法回测，以及「红利低波底仓 + 影子择时」2026-12-01 起前推',

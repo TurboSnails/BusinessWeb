@@ -23,6 +23,7 @@ import LiquidityDefenseStudy from '../features/strategy-lab/LiquidityDefenseStud
 import RangeCompressionStudy from '../features/strategy-lab/RangeCompressionStudy'
 import ResearchMap from '../features/strategy-lab/ResearchMap'
 import StrategySummary from '../features/strategy-lab/StrategySummary'
+import StrategyRanking from '../features/strategy-lab/StrategyRanking'
 import SpxQqqTiltStudy from '../features/strategy-lab/SpxQqqTiltStudy'
 import StrategyMonitor, { MONITOR_RECORD_COUNT } from '../features/strategy-lab/StrategyMonitor'
 import DeadCatBounceStudy from '../features/strategy-lab/DeadCatBounceStudy'
@@ -93,10 +94,10 @@ const MOVED: Record<string, string> = {
   'lab-hk-dividend': '/invest/verified?tab=hk-dividend',
 }
 
-export type LabTab = 'overview' | 'summary' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn' | 'map' | 'monitor'
+export type LabTab = 'overview' | 'summary' | 'rank' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn' | 'map' | 'monitor'
 type Status = 'pass' | 'partial' | 'fail' | 'note'
 
-type StudyTab = Exclude<LabTab, 'overview' | 'monitor' | 'map' | 'summary'>
+type StudyTab = Exclude<LabTab, 'overview' | 'monitor' | 'map' | 'summary' | 'rank'>
 
 export interface LabGroup {
   id: string
@@ -226,8 +227,8 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-dead-cat-bounce-us', tab: 'vol', group: 'stock', title: '美股暴跌后反弹（死猫跳）回避', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '美股上无效：反弹股之后 60 日只小幅跑输且不显著（验证段 −0.37%，t −0.33），按事件平均反而多赚 3.1%，回避扣成本每笔少赚 3.4%；剔除后等权池波动 21.57% → 20.51%，市值加权几乎无差别。数据不含退市股，偏向「反弹」，两个写法都不支持。', Component: DeadCatBounceUsStudy },
 ]
 
-const TAB_LABEL: Record<LabTab, string> = { overview: '总览', summary: '全部汇总', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '仓位与分散', rotate: '轮动', cn: 'A 股 / 港股', map: '研究地图', monitor: '监控' }
-const TAB_ORDER: LabTab[] = ['overview', 'summary', 'audit', 'late', 'trend', 'vol', 'rotate', 'cn', 'map', 'monitor']
+const TAB_LABEL: Record<LabTab, string> = { overview: '总览', summary: '全部汇总', rank: '综合排名', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '仓位与分散', rotate: '轮动', cn: 'A 股 / 港股', map: '研究地图', monitor: '监控' }
+const TAB_ORDER: LabTab[] = ['overview', 'summary', 'rank', 'audit', 'late', 'trend', 'vol', 'rotate', 'cn', 'map', 'monitor']
 const isTab = (v: string | null): v is LabTab => v != null && (TAB_ORDER as string[]).includes(v)
 /** 已合并进其他卡片的旧锚点 → 现在所在的卡片（锚点仍落在卡片内对应的那一行） */
 const MERGED: Record<string, string> = {
@@ -321,7 +322,7 @@ export default function StrategyLab(): JSX.Element {
     return <Navigate to="/invest/strategy-lab?tab=rotate#lab-sector-rotation" replace />
   }
   const moved = MOVED[hashId] || null
-  const groups = tab === 'overview' || tab === 'monitor' || tab === 'map' || tab === 'summary' ? [] : groupedStudies(tab)
+  const groups = tab === 'overview' || tab === 'monitor' || tab === 'map' || tab === 'summary' || tab === 'rank' ? [] : groupedStudies(tab)
   const inTabCount = groups.reduce((n, g) => n + g.studies.length, 0)
   const latest = [...LAB_STUDIES].sort((a, b) => b.date.localeCompare(a.date))
   const latestKept = latest.filter(s => !isFailed(s))
@@ -342,12 +343,12 @@ export default function StrategyLab(): JSX.Element {
         onChange={next => go(next)}
         items={TAB_ORDER.map(id => {
           const n = id === 'monitor' ? MONITOR_RECORD_COUNT : LAB_STUDIES.filter(s => s.tab === id).length
-          return { id, label: id === 'overview' || id === 'map' || id === 'summary' ? TAB_LABEL[id] : `${TAB_LABEL[id]} · ${n}` }
+          return { id, label: id === 'overview' || id === 'map' || id === 'summary' || id === 'rank' ? TAB_LABEL[id] : `${TAB_LABEL[id]} · ${n}` }
         })}
       />
 
       <div className="ss-body lab-panel" ref={panelRef} role="tabpanel" aria-label={TAB_LABEL[tab]} data-testid={`lab-panel-${tab}`}>
-        {tab === 'monitor' ? <StrategyMonitor /> : tab === 'map' ? <ResearchMap /> : tab === 'summary' ? <StrategySummary /> : tab === 'overview' ? (
+        {tab === 'monitor' ? <StrategyMonitor /> : tab === 'map' ? <ResearchMap /> : tab === 'summary' ? <StrategySummary /> : tab === 'rank' ? <StrategyRanking /> : tab === 'overview' ? (
           <>
             <section className="lab-overview" aria-labelledby="lab-all-title">
               <h2 id="lab-all-title" className="lab-overview__title">全部研究</h2>
