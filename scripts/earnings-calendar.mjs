@@ -22,10 +22,13 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { writeJsonIfChanged } from './lib/json-io.mjs'
 import { datasetPayload } from './lib/dataset-envelope.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
 import { toYahooSymbol } from './lib/security-id.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const OUT_FILE = join(ROOT, 'public/data/earnings-calendar.json')
+/** 外壳规则登记名（--out 写到别处时也按它加外壳） */
+const DATASET = 'earnings-calendar.json'
 const YF_SCRIPT = join(ROOT, 'scripts/earnings-calendar-yf.py')
 const MARKETS = ['us', 'ndx', 'adr', 'hk', 'cn']
 export const PAST_DAYS = 14
@@ -504,7 +507,7 @@ export async function main(argv = process.argv.slice(2)) {
     if (!prev) throw new Error('没有已有的 earnings-calendar.json')
     const again = x => { const c = library.get(keyOf(x.market, x.code)); return c ? { ...x, research: research(c) } : x }
     const out = { ...prev, items: prevItems.map(again), cnNotices: (prev.cnNotices ?? []).map(again) }
-    console.log(`[earnings] 已重算研究摘要：${writeJsonIfChanged(outFile, out) ? '已写入' : '内容未变'}`)
+    console.log(`[earnings] 已重算研究摘要：${writeJsonIfChanged(outFile, envelopeFor(DATASET, out)) ? '已写入' : '内容未变'}`)
     return out
   }
   const base = c => ({ market: c.market, code: c.code, name: c.name })
@@ -671,7 +674,8 @@ export async function main(argv = process.argv.slice(2)) {
     items: merged,
     cnNotices: notices,
   }
-  const changed = writeJsonIfChanged(outFile, out)
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写
+  const changed = writeJsonIfChanged(outFile, envelopeFor(DATASET, out))
   const by = m => merged.filter(i => i.market === m).length
   console.log(`[earnings] ${changed ? '已写入' : '内容未变'} ${outFile.replace(ROOT + '/', '')}：${merged.length} 条（us ${by('us')} / ndx ${by('ndx')} / adr ${by('adr')} / hk ${by('hk')} / cn ${by('cn')}），A 股预告/快报 ${notices.length} 条；失败源：${[...failed].join('、') || '无'}`)
   return out

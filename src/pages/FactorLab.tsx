@@ -40,7 +40,8 @@ export interface MultipleTesting {
 }
 export interface FactorLabData {
   generatedAt: string
-  data: DataRow[]
+  /** 数据集清单（接入统一外壳前叫 data） */
+  datasets: DataRow[]
   validation: Validation[]
   ledger: Record<string, LedgerRow>
   guard: { budget: number; exploreFrac: number; embargoMonths: number; markets: Record<string, GuardMarket> }
@@ -107,7 +108,7 @@ function useFactorLab(): Load {
   useEffect(() => {
     const controller = new AbortController()
     loadDataJson<FactorLabData>('factorlab.json', { signal: controller.signal })
-      .then(body => setLoad(Array.isArray(body?.data) ? { state: 'ok', data: body } : { state: 'error' }))
+      .then(body => setLoad(Array.isArray(body?.datasets) ? { state: 'ok', data: body } : { state: 'error' }))
       .catch(() => { if (!controller.signal.aborted) setLoad({ state: 'error' }) })
     return () => controller.abort()
   }, [])
@@ -381,7 +382,7 @@ function ResearcherDetails({ data }: { data: FactorLabData }): JSX.Element {
                 </tr>
               </thead>
               <tbody>
-                {data.data.map(d => (
+                {data.datasets.map(d => (
                   <tr key={d.market}>
                     <th scope="row" className="lab-sticky">{d.label}<span className="lab-rule">{d.desc}</span></th>
                     <td className="num">{fmtInt(d.securities)}</td>

@@ -1,6 +1,25 @@
 {
   "schemaVersion": 1,
+  "source": [
+    {
+      "id": "yahoo-yfinance",
+      "url": "https://finance.yahoo.com/",
+      "fetchedAt": null
+    },
+    {
+      "id": "tencent-kline",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-11-27",
   "generatedAt": "2026-11-28T04:18:01.911Z",
+  "frequency": "daily",
+  "expectedLagDays": 5,
+  "calendar": "days",
+  "units": {},
+  "currency": null,
+  "status": "complete",
   "items": [
     {
       "symbol": "AVGO",

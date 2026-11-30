@@ -6,7 +6,7 @@ import FactorLab, { FACTOR_LAB_LEAD, type FactorLabData } from './FactorLab'
 
 const sample: FactorLabData = {
   generatedAt: '2026-11-27T00:00:00+00:00',
-  data: [
+  datasets: [
     { market: 'cn', label: 'A 股', desc: '日线', rows: 16214954, securities: 5897, coverage: ['2005-01-04', '2026-11-26'], grade: 'A', gradeText: '无幸存者偏差', downloadedAt: '2026-11-26' },
     { market: 'us', label: '美股个股', desc: '日线', rows: 20137031, securities: 5262, coverage: ['1995-01-03', '2026-11-25'], grade: 'B', gradeText: '有幸存者偏差（只含当前上市）', downloadedAt: '2026-11-26' },
   ],

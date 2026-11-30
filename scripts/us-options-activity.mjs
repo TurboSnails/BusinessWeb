@@ -16,8 +16,9 @@ import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { readFile } from 'node:fs/promises'
 import {
-  SP100_SNAPSHOT, getJson, latestUsSession, libraryIndex, mapPool, ndxSymbols, nyDate, readJson, round, writeJson, yahooAuth,
+  SP100_SNAPSHOT, getJson, latestUsSession, libraryIndex, mapPool, ndxSymbols, nyDate, readJson, round, yahooAuth,
 } from './lib/us-scan-common.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const OUTPUT = resolve(ROOT, 'public/data/us-options-activity.json')
@@ -165,7 +166,8 @@ async function main() {
   if (failed.length) issues.push(`${failed.length} 只股票期权链未取到或日期不符：${failed.slice(0, 5).map(r => r.error).join('；')}`)
   if (summaries.length < universe.length * 0.8) throw new Error(`Only ${summaries.length}/${universe.length} option chains for ${session}; not publishing`)
   const ranked = rankActivity(summaries)
-  await writeJson(OUTPUT, {
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs；source 改名 sourceNote）
+  writeDatasetFile(OUTPUT, {
     schemaVersion: 1,
     asOf: session,
     generatedAt: now.toISOString(),

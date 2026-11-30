@@ -19,9 +19,12 @@ import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { addDays, isTradingDay, localParts } from './lib/trading-calendar.mjs'
 import { loadUniverse, mapPool, normalizeSymbol, round, sameExceptFetchedAt, universeMeta } from './lib/finra-universe.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const OUT_FILE = 'public/data/finra-short-volume.json'
+/** 外壳规则登记名（--out 写到别处时也按它加外壳） */
+const DATASET = 'finra-short-volume.json'
 export const CDN_BASE = 'https://cdn.finra.org/equity/regsho/daily'
 export const SOURCE_URL = 'https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data/daily-short-sale-volume-files'
 export const WINDOW = 20
@@ -181,11 +184,13 @@ async function main(argv = process.argv.slice(2)) {
   const document = buildShortVolume({ days, universe, fetchedAt: new Date().toISOString() })
   if (document.rows.length < universe.symbols.size * 0.5) throw new Error(`只覆盖 ${document.rows.length}/${universe.symbols.size} 只，疑似文件不完整，不写盘`)
   const previous = readPrevious(out)
-  if (!shouldWrite(previous, document)) {
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs；source 改名 sourceNote），与旧文件比较时忽略生成 / 取数时间
+  const enveloped = envelopeFor(DATASET, document)
+  if (!shouldWrite(previous, enveloped)) {
     console.log(`finra-short-volume: 无变化或日期未前进（旧 ${previous?.asOf ?? '无'}，新 ${document.asOf}），不写盘`)
     return
   }
-  writeFileSync(out, JSON.stringify(document) + '\n')
+  writeFileSync(out, JSON.stringify(enveloped) + '\n')
   console.log(`finra-short-volume: ${document.asOf} · ${document.rows.length}/${universe.symbols.size} 只 · ${days.length} 个交易日 → ${out}`)
 }
 

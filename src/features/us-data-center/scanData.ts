@@ -111,7 +111,7 @@ export function parseVolumeSurge(value: unknown): VolumeSurgeData {
   const d = record(value)
   const lists = record(d.lists)
   return {
-    asOf: isoDate(d.asOf), generatedAt: text(d.generatedAt), source: text(d.source),
+    asOf: isoDate(d.asOf), generatedAt: text(d.generatedAt), source: text(d.sourceNote ?? d.source),
     thresholds: numbers(d.thresholds, ['volumeRatio', 'move1d', 'move5d', 'minPrice', 'minVolume', 'avgWindow', 'limit'] as const),
     universe: numbers(d.universe, ['spx', 'ndx', 'library', 'screener', 'total', 'scanned'] as const),
     lists: { volume: array(lists.volume).map(surgeRow), move1d: array(lists.move1d).map(surgeRow), move5d: array(lists.move5d).map(surgeRow) },
@@ -146,7 +146,7 @@ export function parseOptionsActivity(value: unknown): OptionsActivityData {
   const u = record(d.universe)
   const t = record(d.totals)
   return {
-    asOf: isoDate(d.asOf), generatedAt: text(d.generatedAt), source: text(d.source),
+    asOf: isoDate(d.asOf), generatedAt: text(d.generatedAt), source: text(d.sourceNote ?? d.source),
     thresholds: numbers(d.thresholds, ['volOiMultiple', 'minContractVolume', 'windowDays', 'maxExpirations'] as const),
     universe: { sp100: num(u.sp100), sp100AsOf: text(u.sp100AsOf), ndx: num(u.ndx), ndxAsOf: text(u.ndxAsOf), total: num(u.total), covered: num(u.covered) },
     byUnusual: array(d.byUnusual).map(ticker), byPremium: array(d.byPremium).map(ticker), contracts: array(d.contracts).map(contract),

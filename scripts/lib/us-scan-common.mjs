@@ -1,7 +1,6 @@
 // 美股收盘后扫描（成交量激增 / 期权成交异常）共用的取数工具：Yahoo 请求与 crumb、纽约日期、并发池、
 // 站内公司库索引、指数成分名单（Nasdaq-100 现取，失败退回快照；标普 100 用快照）。
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
-import { dirname } from 'node:path'
+import { readFile } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
 import { completedSessions, parseNdxMembers } from '../us-market-breadth.mjs'
 
@@ -53,13 +52,6 @@ export async function readJson(file) {
     if (error.code === 'ENOENT' || error instanceof SyntaxError) return null
     throw error
   }
-}
-
-export async function writeJson(file, document) {
-  await mkdir(dirname(file), { recursive: true })
-  const tmp = `${file}.${process.pid}.tmp`
-  await writeFile(tmp, JSON.stringify(document) + '\n')
-  await rename(tmp, file)
 }
 
 const MARKET_PRIORITY = { us: 0, adr: 1, ndx: 2 }

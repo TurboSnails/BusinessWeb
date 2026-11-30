@@ -13,6 +13,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
 
 const OUTPUT = fileURLToPath(new URL('../public/data/us-market-news.json', import.meta.url))
 const USER_AGENT = 'Mozilla/5.0 (compatible; market-data-bot/1.0)'
@@ -159,7 +160,8 @@ async function main(argv) {
   const out = argv.includes('--out') ? resolve(argv[argv.indexOf('--out') + 1]) : OUTPUT
   const previous = readJson(out, null)
   const file = buildFile({ previous, ...await collect() })
-  const written = writeJsonIfChanged(out, file)
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs；source → sourceNote、status → fetchStatus）；除时间戳外没变不写
+  const written = writeJsonIfChanged(out, envelopeFor('us-market-news.json', file))
   console.error(`美股新闻：${file.items.length} 条（搜索成功 ${file.status.searchOk}/${QUERIES.length}，RSS ${file.status.rssOk ? '正常' : '失败'}）；${written ? '已写入' : '内容未变'}`)
   if (file.status.searchFailed.length) console.error(`  失败：${file.status.searchFailed.join('；')}`)
 }

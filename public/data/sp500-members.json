@@ -1,9 +1,23 @@
 {
   "schemaVersion": 1,
+  "source": [
+    {
+      "id": "datasets-s-and-p-500-companies",
+      "url": "https://github.com/datasets/s-and-p-500-companies",
+      "fetchedAt": "2026-11-07T10:38:40.462Z"
+    }
+  ],
   "asOf": "2026-11-07",
+  "generatedAt": "2026-11-07T10:38:40.462Z",
+  "frequency": "irregular",
+  "expectedLagDays": 100,
+  "calendar": "days",
+  "units": {},
+  "currency": null,
+  "status": "complete",
   "checkedAt": "2026-11-07T10:38:40.462Z",
-  "status": "public-list-proxy-verified",
-  "source": "https://github.com/datasets/s-and-p-500-companies (Wikipedia-maintained public list; not S&P Dow Jones official weights)",
+  "verification": "public-list-proxy-verified",
+  "sourceNote": "https://github.com/datasets/s-and-p-500-companies (Wikipedia-maintained public list; not S&P Dow Jones official weights)",
   "evidence": "research/data-refresh-2026-11-07/official/sp500-constituents-2026-11-07.json",
   "securityCount": 503,
   "symbols": [
