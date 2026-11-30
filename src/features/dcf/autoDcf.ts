@@ -4,7 +4,8 @@ import { deriveAutoFill, type AutoStatus, type PrefillLibrary } from "./autofill
 import { assess, type Credibility } from "./assessment.ts";
 import { calculateSheetDcf } from "./engine.ts";
 import type { DcfSheetInput } from "./types.ts";
-import { unwrapDataset, type DatasetMeta } from "../../utils/datasetEnvelope.ts";
+// 只引类型：本文件也被 scripts/dcf-prefill.mjs 在 Node 里直接加载（工作流不装依赖），不能静态引入依赖 zod 的外壳模块
+import type { DatasetMeta } from "../../utils/datasetEnvelope.ts";
 import { AUTO_STATUS, autoDcfKey, parseAutoSummary, type AutoDcf, type AutoSummaryCredibility, type AutoSummaryStatus, type SummaryRow } from "./autoDcfSummary.ts";
 export { autoDcfKey, parseAutoSummary, type AutoDcf };
 
@@ -56,8 +57,11 @@ export function loadAutoDcf(fetchImpl: typeof fetch = fetch): Promise<Map<string
       .then((body) => {
         const parsed = parseAutoSummary(body);
         if (!parsed) return Promise.reject(new Error("bad summary"));
-        try { summaryMeta = unwrapDataset(body).meta; } catch { summaryMeta = null; }
-        return parsed;
+        // 外壳模块按需加载（只在浏览器读数据时用到）
+        return import("../../utils/datasetEnvelope.ts").then(
+          ({ unwrapDataset }) => { try { summaryMeta = unwrapDataset(body).meta; } catch { summaryMeta = null; } return parsed; },
+          () => { summaryMeta = null; return parsed; },
+        );
       })
       .catch(() => get("dcf-prefill.json").then((lib: PrefillLibrary) => (lib?.schemaVersion === 1 && Array.isArray(lib.items) ? buildAutoDcf(lib) : new Map())))
       .catch(() => { pending = null; return new Map<string, AutoDcf>(); });
