@@ -1,0 +1,97 @@
+{
+ "pe_lg_vs_csindex": {
+  "months": 184,
+  "first": "2011-06",
+  "corr": 0.9687,
+  "mean_ratio_lg_over_cs": 0.9209,
+  "max_abs_rel_diff": 0.2444
+ },
+ "lg_pe_range": {
+  "min": 7.96,
+  "max": 47.84,
+  "n": 260,
+  "first": "2005-04",
+  "last": "2026-11",
+  "missing_months": 0
+ },
+ "csi300_implied_div_yield_pct_per_yr_mean": 1.875,
+ "spx_implied_div_yield_pct_per_yr_mean": 2.082,
+ "shiller_P_vs_gspc_monthly_mean": {
+  "months": 466,
+  "max_abs_rel_diff": 0.003
+ },
+ "shiller_E_last": "2026-06",
+ "dexchus": {
+  "first_month": "1981-01",
+  "last_month": "2026-11",
+  "missing_months": 0
+ },
+ "cn_3m_rate_last": "2026-09",
+ "etf513500_premium_pct_by_year": {
+  "2014": {
+   "mean": -0.38,
+   "p90": 0.6,
+   "max": 2.41
+  },
+  "2015": {
+   "mean": -0.5,
+   "p90": 0.97,
+   "max": 3.18
+  },
+  "2016": {
+   "mean": 5.77,
+   "p90": 15.15,
+   "max": 36.34
+  },
+  "2017": {
+   "mean": 0.73,
+   "p90": 2.86,
+   "max": 11.16
+  },
+  "2018": {
+   "mean": 0.01,
+   "p90": 1.35,
+   "max": 4.0
+  },
+  "2019": {
+   "mean": -0.21,
+   "p90": 0.77,
+   "max": 4.3
+  },
+  "2020": {
+   "mean": 0.87,
+   "p90": 4.53,
+   "max": 14.82
+  },
+  "2021": {
+   "mean": -0.01,
+   "p90": 0.98,
+   "max": 2.56
+  },
+  "2022": {
+   "mean": 0.05,
+   "p90": 1.77,
+   "max": 4.94
+  },
+  "2023": {
+   "mean": 0.44,
+   "p90": 1.82,
+   "max": 3.35
+  },
+  "2024": {
+   "mean": 3.98,
+   "p90": 7.2,
+   "max": 11.77
+  },
+  "2025": {
+   "mean": 3.09,
+   "p90": 7.55,
+   "max": 10.23
+  },
+  "2026": {
+   "mean": 6.35,
+   "p90": 10.01,
+   "max": 13.26
+  }
+ }
+}

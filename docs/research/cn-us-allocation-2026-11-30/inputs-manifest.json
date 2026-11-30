@@ -1,0 +1,105 @@
+{
+ "csi_h00300": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T07:06:38Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "d4d2482d881aa3165afb102ecfc7f90c3015d1677b39947e2b9038ebe46aa3fd",
+  "note": "沪深300全收益（人民币）——A 股腿"
+ },
+ "csi_000300": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T07:06:51Z",
+  "rows": 6040,
+  "first": "2002-01-04",
+  "last": "2026-11-27",
+  "sha256_rows": "25512b64db36ee230043e612553277310f99ad0570671e8e3c1cf7e501a0deae",
+  "note": "沪深300价格；peg 列为中证官网滚动PE（核对乐咕）"
+ },
+ "lg_pe_csi300": {
+  "url": "akshare.stock_index_pe_lg(symbol='沪深300')",
+  "fetched_at": "2026-11-30T07:06:58Z",
+  "rows": 260,
+  "first": "2005-04-29",
+  "last": "2026-11-27",
+  "sha256_rows": "63238d826ccf030156aedf4091f5dc0e15f562236e92eef73912e23255d2dc0e",
+  "note": "列：日期、滚动市盈率(TTM)、静态市盈率；指数价格列丢弃"
+ },
+ "lg_pb_csi300": {
+  "url": "akshare.stock_index_pb_lg(symbol='沪深300')",
+  "fetched_at": "2026-11-30T07:07:02Z",
+  "rows": 260,
+  "first": "2005-04-29",
+  "last": "2026-11-27",
+  "sha256_rows": "c4e6fca966b3e68052f77d02423ab6daf831ebe11abedb74b34c2b00caf8f1c2",
+  "note": "列：日期、市净率；探索"
+ },
+ "yh_sp500tr": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESP500TR?period1=567993600&period2=1796083200&interval=1d",
+  "fetched_at": "2026-11-30T07:07:03Z",
+  "rows": 9800,
+  "first": "1988-01-04",
+  "last": "2026-11-27",
+  "sha256_rows": "c5066d291f4fa13cebac4c3b25beba3db70d58ddccbe296943bbebcac5d1df18",
+  "note": "标普500全收益（美元，1988 起）——美股腿"
+ },
+ "yh_gspc": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=567993600&period2=1796083200&interval=1d",
+  "fetched_at": "2026-11-30T07:07:07Z",
+  "rows": 9800,
+  "first": "1988-01-04",
+  "last": "2026-11-27",
+  "sha256_rows": "9d1d8cba190de445f2d15c715c57b2f57b519fbd9f3a05484485fd97d576c5d7",
+  "note": "标普500价格——PE 分子（月末收盘）"
+ },
+ "shiller": {
+  "url": "repo:data-raw/sp500-backtest/shiller.csv sha256=b2f1189b5185e898f81c98297d32b56db109d8b85a85723f244099d6daca5452",
+  "fetched_at": "2026-11-30T07:07:10Z",
+  "rows": 1870,
+  "first": "1871-01",
+  "last": "2026-10",
+  "sha256_rows": "fd83b9ec49afc15c91b25b7f0f8045e257292a045a2305135fe39085f70ba173",
+  "note": "列：月、P（月均价）、D、E（12 个月滚动，季度线性插值）、CPI；E 的发布滞后见 SPEC 第 2 节"
+ },
+ "fred_dexchus": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCHUS",
+  "fetched_at": "2026-11-30T07:07:11Z",
+  "rows": 11454,
+  "first": "1981-01-02",
+  "last": "2026-11-20",
+  "sha256_rows": "9babc2ddc7912f57a9318a8af1bebf00e23e6b0bbd3cfd97f2d04c9be71a553c",
+  "note": "日度，月末取当月最后一个有值日"
+ },
+ "fred_ir3tib01cnm156n": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CNM156N",
+  "fetched_at": "2026-11-30T07:07:14Z",
+  "rows": 351,
+  "first": "1997-06-01",
+  "last": "2026-09-01",
+  "sha256_rows": "d004ecfd3b10a60e18a0b5c10292187aaacf41b67d6c0db3a8e9a53c4fa87677",
+  "note": "月度（月初日期标记当月），年化 %；缺月沿用上月"
+ },
+ "em_513500_px": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513500&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T07:07:43Z",
+  "rows": 3128,
+  "first": "2014-01-15",
+  "last": "2026-11-30",
+  "sha256_rows": "147dd7f309daf2fcab43d5faa61a38c7ae2df2161024a87321b271cf9d65a8c6",
+  "note": "场内收盘价（不复权）"
+ },
+ "em_513500_nav": {
+  "url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=513500&pageIndex=0&pageSize=20",
+  "fetched_at": "2026-11-30T07:13:53Z",
+  "rows": 3058,
+  "first": "2013-12-05",
+  "last": "2026-11-26",
+  "sha256_rows": "443edb02eea2248dcc53a1f02a372a64480a9a338a4189834b438b8d68c85ee2",
+  "note": "列：日期、单位净值、累计净值"
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "1f4cc678d04c4512d7a8678fe3567ade5f1b20c1d8fce0bc3189fe4eb9e773a7",
+  "written_at": "2026-11-30T07:13:53Z"
+ }
+}

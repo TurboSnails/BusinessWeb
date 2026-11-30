@@ -19,7 +19,7 @@ import certifi
 
 OUT = sys.argv[1]
 UA = "Mozilla/5.0"
-ROOT_MAIN = Path("/Users/hassan/AndroidStudioProjects/WebWS/BusinessWeb")
+ROOT_MAIN = Path("/Users/hassan/WorkSpace/workspace/gupiaoWS/BusinessWeb")
 man, data = {}, {}
 CTX = ssl.create_default_context(cafile=certifi.where())
 
