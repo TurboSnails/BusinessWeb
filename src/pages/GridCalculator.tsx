@@ -11,7 +11,8 @@ import { saveRecord } from '../features/grid-trading/repository'
 import { isEtf, symbolOf } from '../features/grid-trading/types'
 import type { Candle, GridParams, GridResult, SavedRecord } from '../features/grid-trading/types'
 import '../features/grid-trading/gridTrading.css'
-import { Page } from '../components/ui'
+import { Page, PageDataFreshness } from '../components/ui'
+import { datasetFreshness } from '../utils/datasetEnvelope'
 import SmartLink from '../components/SmartLink'
 import { TRAIN_REVIEW_PATH } from '../data/notesLinks'
 
@@ -270,6 +271,7 @@ export default function GridCalculator(): JSX.Element {
     {calculated && <section className="grid-card grid-result-card">
       <div className="grid-section-heading"><div><h2>回测结果</h2><p>{calculated.row.name} · {calculated.row.code} · {calculated.result.range}</p></div><button type="button" className="grid-button" onClick={save} disabled={stale || busy}><Save size={16} /> {saved ? '已保存' : '保存记录'}</button></div>
       {stale && <p className="grid-inline-message" role="status">参数已修改，请重新回测</p>}
+      <GridFreshness calculated={calculated} />
       <div className="grid-metrics">
         <Metric label="总盈亏" value={money(calculated.result.pnl)} positive={calculated.result.pnl >= 0} />
         <Metric label="已实现盈亏" value={money(calculated.result.realized)} positive={calculated.result.realized >= 0} />
@@ -289,6 +291,19 @@ export default function GridCalculator(): JSX.Element {
       {calculated.result.warnings?.map(warning => <p className="grid-error-text" key={warning}>{warning}</p>)}
     </section>}
   </Page>
+}
+
+/**
+ * 行情数据日：最后一根日线的日期。没设结束日期时按 A 股交易日历判断是否过期（超过 1 个交易日算过期，
+ * 即缓存或接口没给到最近收盘）；设了结束日期是有意截断，只显示日期。
+ */
+function GridFreshness({ calculated }: { calculated: Calculated }): JSX.Element {
+  const last = calculated.candles.at(-1)?.date ?? null
+  const truncated = !!calculated.form.endDate
+  const freshness = truncated ? null : datasetFreshness({ asOf: last, calendar: 'cn', expectedLagDays: 1 })
+  return <PageDataFreshness checkedAt={calculated.fetchedAt}
+    dataLabel="回测截至" dataDates={truncated ? [last] : []}
+    datasets={truncated ? [] : [{ label: '日线最新', freshness }]} />
 }
 
 function SensitivityTable({ row, candles }: { row: GridParams; candles: Candle[] }): JSX.Element {

@@ -1,6 +1,7 @@
-import { Page } from '../components/ui'
+import { Page, PageDataFreshness } from '../components/ui'
 import { useEffect, useState } from "react";
-import { loadDataJson } from "../utils/dataJson";
+import { datasetErrorText, loadDataJson, loadDataset } from "../utils/dataJson";
+import type { DatasetFreshness } from "../utils/datasetEnvelope";
 import { PageTitle } from "../components/ui/PageTabs";
 import {
   Building2,
@@ -250,6 +251,8 @@ export default function Dcf(): JSX.Element {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [library, setLibrary] = useState<PrefillLibrary | null | "error">(null);
+  // 预填库的数据日与是否过期（统一外壳 + 交易日历）；读取失败时记下原因
+  const [libraryState, setLibraryState] = useState<{ freshness: DatasetFreshness | null; error: string | null }>({ freshness: null, error: null });
   const [query, setQuery] = useState("");
   const [auto, setAuto] = useState<AutoFill | null>(null);
   const [item, setItem] = useState<PrefillItem | null>(null);
@@ -268,16 +271,22 @@ export default function Dcf(): JSX.Element {
 
   useEffect(() => {
     let active = true;
-    loadDataJson<PrefillLibrary>("dcf-prefill.json")
-      .then((body) => {
-        if (!active || body?.schemaVersion !== 1 || !Array.isArray(body.items)) throw new Error("bad");
+    loadDataset<PrefillLibrary>("dcf-prefill.json")
+      .then(({ data: body, freshness }) => {
+        if (!active) return;
+        if (body?.schemaVersion !== 1 || !Array.isArray(body.items)) { setLibraryState({ freshness: null, error: "数据结构异常" }); throw new Error("bad"); }
+        setLibraryState({ freshness, error: null });
         setLibrary(body);
         // 从公司研究页带代码进来时，库里有就直接估算
         const code = initial.form.code.trim();
         const hit = code ? body.items.find((i) => i.c === code && i.m === initial.form.market) : null;
         if (hit) applyItem(hit, body);
       })
-      .catch(() => active && setLibrary("error"));
+      .catch((e: unknown) => {
+        if (!active) return;
+        setLibrary("error");
+        setLibraryState((prev) => prev.error ? prev : { freshness: null, error: datasetErrorText(e) });
+      });
     return () => {
       active = false;
     };
@@ -379,6 +388,7 @@ export default function Dcf(): JSX.Element {
   return (
     <Page className="dcf-page">
       <PageTitle>现金流折现估值（含 WACC）</PageTitle>
+      <PageDataFreshness datasets={[{ label: "预填库价格", freshness: libraryState.freshness, error: libraryState.error }]} />
       <div className="page-toolbar">
         <span className="page-toolbar__note">
           五年现金流折现 + 终值 + 股权桥接，口径与原表一致；记录只存在当前浏览器。
