@@ -229,6 +229,15 @@
   color: var(--text-primary);
 }
 
+.mp-conclusion__pending {
+  display: inline-flex;
+  margin-left: 10px;
+  color: var(--warm-ink, #b45309);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
 .mp-conclusion__share {
   margin: 0 0 10px;
   font-size: 1.05rem;

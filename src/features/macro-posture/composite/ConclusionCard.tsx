@@ -213,6 +213,8 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
     ? current.confidence.notes
     : current.pillars.filter(p => p.score == null).map(p => `${p.title}缺可用组件`)
   const driverLabel = DRIVER_LABEL[current.driver] ?? current.driver
+  const official = data.backtest.timeline.at(-1)
+  const awaitingOfficial = Boolean(tier && official?.final && official.final !== tier)
 
   return (
     <section className="mp-conclusion" id="mp-conclusion" aria-labelledby="mp-conclusion-title">
@@ -222,7 +224,14 @@ export default function ConclusionCard({ data }: { data: CompositeFile }): JSX.E
         {insufficient ? (
           <p className="mp-conclusion__tier-name" data-testid="mp-tier-name">证据不足</p>
         ) : (
-          <p className="mp-conclusion__tier-name" data-testid="mp-tier-name">{tierMeta?.label ?? '—'}</p>
+          <p className="mp-conclusion__tier-name" data-testid="mp-tier-name">
+            {tierMeta?.label ?? '—'}
+            {awaitingOfficial ? (
+              <span className="mp-conclusion__pending" data-testid="mp-tier-pending">
+                待月末确认（上月末正式档：{tierLabel(tiers, official?.final)}）
+              </span>
+            ) : null}
+          </p>
         )}
         {share ? (
           <>
