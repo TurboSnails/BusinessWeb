@@ -44,6 +44,7 @@ import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
+import TrendOffenseCnStudy from '../features/strategy-lab/TrendOffenseCnStudy'
 import CalendarUsStudy from '../features/strategy-lab/CalendarUsStudy'
 import OptionSentimentUsStudy from '../features/strategy-lab/OptionSentimentUsStudy'
 import FactorSleeveUsStudy from '../features/strategy-lab/FactorSleeveUsStudy'
@@ -177,6 +178,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-theme-pe-cn', tab: 'cn', group: 'select', title: 'A 股主线行业 + 估值过滤', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '检验的是申万一级行业，不是概念题材。持续主线波动 26.0%（行业等权 22.8%）、夏普 0.11（0.24）；每月主线夏普 −0.02；估值过滤增量不稳健。两个都不通过。', Component: ThemePeCnStudy },
   { id: 'lab-etf-timing-confirm', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」：2005–2010 年确认检验', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：收益与回撤都过关的只有 5/15 个指数（确认需 9 个）。预注册等级为「部分确认」：同样平均仓位下 2008 年回撤更浅（13/15 收益和回撤都不差，时机检验 p 0.0008），但同仓位下波动没有降低（0/15），11/15 为回填指数、相对一直持有收益代价仍在。不改仓位规则，影子运行照常以同仓位静态组合为对照。', Component: EtfTimingConfirmStudy },
   { id: 'lab-etf-timing-lowvol', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」空仓时改持红利低波', date: '2026-11-29', status: 'note', statusText: '探索', summary: '这是在看过的数据上的探索，不能据此采用。不持有标的时把现金换成红利低波，长期收益更高，但大跌时原版的防守大多消失，整体表现接近一直持有红利低波。', Component: EtfTimingLowvolStudy },
+  { id: 'lab-trend-offense-cn', tab: 'cn', group: 'timing', title: '朋友 ETF 规则换到创业板：进攻能不能更强、回撤差不多？', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '同一条「择时 + 只认金叉」规则，只把买卖对象从沪深 300 换成创业板指：2011–2026 年年化 6.21%，一直持有沪深 300 3.95%，回撤 −45.7% 对 −46.1%，三条进攻门槛全过；但好处几乎全来自 2015 年泡沫，去掉那一年反而落后，成本翻倍只多 1.07 个百分点，时点检验校正后不显著，判「部分成立（历史）」。「平时守沪深 300、大牛市才换创业板」比现行写法还差，不通过。中证 1000 / 500 换装不够；科创 50、半导体好看但属事后挑出。不改影子运行。', Component: TrendOffenseCnStudy },
   { id: 'lab-etf-timing-periods', tab: 'cn', group: 'timing', title: '朋友 ETF「择时 + 只认金叉」：分时段回测汇总', date: '2026-11-29', status: 'note', statusText: '只描述', summary: '同一条规则在不同年代的表现汇总，只描述、不判定：回撤每个时期都明显更浅；收益看行情——有涨有跌时不输甚至更好（2011–2018 年 15 个指数里 10 个更高），2005–2010 年只有 5 个指数年化更高，2019 年起只有 3 个；2019–2021 年 ETF 牛市里也只有 2/12 较高。2011–2026 年连起来年化中位数 3.7% 对一直持有 3.9%，最大回撤 −31.3% 对 −60.0%。2019 年以后是规则设计期，不能据此采用。', Component: EtfTimingPeriodsStudy },
   { id: 'lab-dividend-spread-cycle', tab: 'cn', group: 'timing', title: '股息差大周期 + 高位「择时 + 只认金叉」防守', date: '2026-11-29', status: 'note', statusText: '探索 · 不晋级', summary: '拉长到 2008–2026 年：年化 1.62% 对一直持有 0.40%，最大回撤 −65.77% 对 −71.37%。七项历史通过门槛过六项，但 2008 压力段回撤仍达持有的 92%，未达到不超过 70% 的必要条件；继续留在研究中，不改仓位。', Component: DividendSpreadCycleStudy },
   { id: 'lab-erp-timing-cn', tab: 'cn', group: 'timing', title: 'A 股股债性价比（ERP）三档仓位：历史核对', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '不通过：六道判定条件全部未过（波动比同平均仓位只低 0.8%，0.992，门槛 0.95），好处主要来自 2015 年股灾一段（去掉它就不再少亏）；只用盈利收益率不比它差，减国债没有增量。预注册等级为「不稳定」。已建的前推记录在后台自动继续，不影响仓位；ERP 只作展示。', Component: ErpTimingCnStudy },
