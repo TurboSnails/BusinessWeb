@@ -31,7 +31,7 @@ export default function EtfWatchPoolLab(): JSX.Element {
       </Callout>
       {error && <EmptyState title="无法加载">{error}</EmptyState>}
       {data && (
-        <Card title={`${data.items.length} 只 · 规则截至 ${data.asOf}`} as="section" description={data.rule}>
+        <Card title={`${data.items.length} 只 · 研究快照，规则截至 ${data.asOf}（手工同步，不随行情更新）`} as="section" description={data.rule}>
           <TableWrap label="行业观察池">
             <table>
               <thead>

@@ -23,6 +23,14 @@
 
 现有量化规则：公司价格超过 **7 个自然日**才触发提示，见 [priceAnchor.ts](../src/features/dcf/priceAnchor.ts)；宏观使用 [quality.ts](../src/features/macro/quality.ts) 的逐指标阈值。提示未超期也不等于价格实时可用。月度指标日期通常代表统计月份，季度指标代表报告期间；阈值越界只表示需要查新，不证明源已经发布下一期。交易日判断以市场日历和接口实际行情日期为准，不按自然日机械补档。
 
+## 2026-12-01 收盘后页签采集失败不再被吞；宏观文件只留一个生产者
+
+- **起因**：`kpl-tabs.yml` 11-30 两次运行都是 success，但 `kpl-plates / funds / auction / stock` 停在 11-27（run 46384686962、46397675988：东财 push2 / push2his 在运行器上 `fetch failed`、`other side closed`、HTTP 502）。这些脚本失败时大多「保留上一份、退出码 0」（放弃本次），少数退出码 1 也只打 warning。按提交历史，11-09 以来 `kpl-funds`、`kpl-stock`、`kpl-auction` 只在 11-18、11-27 两天更新过；`jixing-table` 只有 11-17、11-27；`ths-tab-cbond / datacenter / industry` 也是隔几天才成功一次；11-25 `market-mood`、`ths-mood` 整天没写（东财股池只能查当天，已永久缺档）。
+- **工作流末尾按产物判定**：`kpl-tabs`、`ths-tabs`、`jixing-tabs`、`market-mood`、`ths-mood`、`cn-market` 六个工作流在提交、部署之后加一步 `node scripts/check-workflow-outputs.mjs <工作流>`：读各产物里的观测日期（不看退出码、不看 generatedAt），落后「应到交易日」超过允许天数、文件标 `status: partial`、读不到或缺日期时任务失败；已更新的页签照常提交。三个页签工作流把脚本失败记到 `$RUNNER_TEMP/failed-scripts.txt`，脚本失败但产物已是当天的（早些时候的运行写好了）只提示。
+- **应到交易日**：A 股交易日历（`scripts/lib/trading-calendar.mjs`）+ 每个工作流的 `readyAfter`（北京时间，取当天最后一次兜底排程：开盘啦 18:30、同花顺与今天几星 23:30、短线情绪 / 同花顺情绪 / 中国市场 17:30）。之前的运行只要求上一交易日，周末、长假运行自动回退到最近交易日，排程迟到到次日凌晨也照样按前一交易日判。允许落后：两融类 T+1（`kpl-holders`、`market-mood-margin`、`cn-market-data` 两融余额）、同花顺 ETF 资金流 T+1、几星信号各 1 天，其余 0。深交所份额不可达（`ths-tab-etf` `exchanges.szse.status`）是已知降级，只提示。
+- **巡检同一份清单**：清单与规则在 `scripts/lib/workflow-outputs.mjs`；`data-freshness-check.mjs` 新增「页签产物」组（`tabs.<工作流>.<文件>`），阈值 `cnTabs`：落后 > 1 个交易日（加各自 T+1 宽限）才告警——当天的失败由工作流自己标红，巡检兜「连续两天没更新」。`jixing-table`、`etf-flow` 已有专门条目，不重复。A 股 ETF 择时（`etf-timing.json`）早已由影子记录组 `shadow.etf.*` 覆盖，`etf-timing-shadow.yml` 快照不完整时也已在末尾判失败。
+- **宏观文件去重**：`macro-cn/us/hk.json` 此前由 `macro-snapshot.yml` 与 `market-cycle.yml`（「Refresh macro background independently」）各自重抓重写；两者同在 `market-data-publish` 并发组里串行，但 market-cycle 推送用 `-X theirs`，会把另一方刚写的版本盖回去。现只由 `macro-snapshot.yml` 生产（同一任务里的宏观攻守、市场雷达要读刚抓到的值），market-cycle 只读已提交版本（周期周报 `market-cycle-report.mjs` 读 macro-cn/us，最多晚一个交易日）。同理 `market-cycle.json` 原来两边都跑 `market-cycle-snapshot.mjs`，现只由 `market-cycle.yml`（`market-cycle-update.mjs` 每日两次）生产，macro-snapshot 里的下游脚本都不读它。本地全量刷新（`8f4f4048` 一类手动提交）仍可能改写宏观文件，属人工操作，不在此列。
+
 ## 2026-11-29 全量刷新与重新分类
 
 执行日期：2026-11-29（周日，Asia/Yerevan）。证据目录 `public/research/data-refresh-2026-11-29/`（手动全量，**无 AUTO.txt**；目录按执行日命名，与周一定时任务的纽约日期 2026-11-30 不冲突），林奇输入证据 `public/research/lynch-inputs-2026-11-29/`，港股 HSICS 核对 `data-raw/hk-hsics-2026-11-29/hsics.json`。

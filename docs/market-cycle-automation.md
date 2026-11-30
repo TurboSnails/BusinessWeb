@@ -65,6 +65,7 @@
 本轮使用 dev-team 的 OpenCode、Kimi 协作，未调用 Claude。页面区分“已采集 · 证据不足”与“待补齐”，不改评分阈值。只有名单、没有合格行情时，不把名单日期显示成行情观测日期。
 
 - 恒指官方 PE 13.79、恒科28.23，观测日2026-09-30；官网文件只有12个月。另取得亿牛恒指PE历史1135个日点并复算近五年中位秩78.1%，与多期官方月末值吻合，但第三方未公开PE公式，页面只作参考，不计估值票。恒科五年历史估值仍缺，详见[来源核验](reviews/2026-10-19-hk-pe-sources.md)。
+- 2026-12-01：亿牛恒指 PE 序列 2026-10-30 起停更，其后由 `scripts/market-cycle-hk-pe-history.mjs` 接恒生官方每日指数报表 PE（`data-raw/jixing-global/hk-daily.json`，由今天几星港股页签每日存档）。两源重叠 20 个交易日（10-02 至 10-30）最大差 0.02 倍，属两位小数四舍五入；每次运行复核重叠期，差超过 0.1 倍或重叠不足 10 天就不拼接、回到冻结窗口并记问题。仍只作参考，不计估值票。
 - 南向最近20个交易日（2026-09-11至10-16）净买入400.08亿元人民币。006汇总与002+004分通道合计一致，币种参照[东财页面说明](https://data.eastmoney.com/hsgt/index.html)，换算另与[AKShare该表实现](https://github.com/akfamily/akshare/blob/main/akshare/stock_feature/stock_hsgt_em.py)交叉核对。保留原有事实历史及首次记录时间，不把重抓时间当成首次发现。
 - 沪深300合格292/300，覆盖97.33%，10-16站上MA200占比25.7%，9-18同池占比30.5%；已由协调者独立调用生产计算器重算。
 - [恒指官方名单](https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2?data=rt&seriesCode=hsi&language=en-hk)95只、[恒科官方名单](https://www.hsi.com.hk/api/wsit-hsi-ddoc-ea-public-website-proxy/v1/product-data/pub/constituent/metadata/v2?data=rt&seriesCode=hstech&language=en-hk)30只，快照日期均为10-16。最新已发布宽度快照生成于2026-10-19 01:15 UTC：恒指95/95（100%），MA200宽度38.9%、前期38.9%；恒科27/30（90%），不足95%门槛，故不发布宽度、不计票。恒科有3只成分股缺少至少220个有效复权日线，不能以未复权价格或臆造交易日补齐。

@@ -58,9 +58,8 @@ jobs:
           restore-keys: |
             market-cycle-evidence-v2-
             market-cycle-breadth-v1-
-      - name: Refresh macro background independently
-        continue-on-error: true
-        run: node scripts/macro-snapshot.mjs
+      # macro-cn/us/hk.json 只由 macro-snapshot.yml 生产（同一任务里的宏观攻守、市场雷达要读刚抓到的值）；
+      # 这里只读已提交的版本，不再自己重抓重写，避免两个工作流交替覆盖同一组文件（2026-12-01 去重，TODO 3.5）。
       - name: Collect, validate and archive cycle evidence
         env:
           MARKET_CYCLE_CACHE_DIR: .cache/market-cycle-breadth
@@ -83,7 +82,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add public/data/market-cycle*.json public/data/us-market-*.json public/data/macro-cn.json public/data/macro-us.json public/data/macro-hk.json public/data/macro-masters-fred.json
+          git add public/data/market-cycle*.json public/data/us-market-*.json public/data/macro-masters-fred.json
           if git diff --cached --quiet; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0

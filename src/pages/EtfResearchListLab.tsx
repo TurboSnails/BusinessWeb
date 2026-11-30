@@ -60,7 +60,7 @@ export default function EtfResearchListLab({ kind }: { kind: Kind }): JSX.Elemen
       <Callout tone="warn" title="研究名单 · 不是投资建议">不并入 ETF 复盘默认分组，不发 Telegram。历史年化/回撤仅供对照。</Callout>
       {error && <EmptyState title="无法加载">{error}</EmptyState>}
       {data && (
-        <Card title={`${data.items.length} 只 · 截至 ${data.asOf}`} as="section" description={data.rule}>
+        <Card title={`${data.items.length} 只 · 研究快照，截至 ${data.asOf}（手工同步，不随行情更新）`} as="section" description={data.rule}>
           <TableWrap label={meta.title}>
             <table>
               <thead>
