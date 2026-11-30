@@ -1,13 +1,19 @@
 import { beforeEach, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import ComprehensiveValuation from './ComprehensiveValuation'
 import fixture from '../features/valuation/report.fixture.json'
 import { saveLast } from '../features/valuation/session'
 import { importReport } from '../features/valuation/storage'
 
 beforeEach(() => { localStorage.clear(); sessionStorage.clear() })
-const open = () => render(<MemoryRouter><ComprehensiveValuation /></MemoryRouter>)
+const open = (path = '/invest/comprehensive-valuation') => render(
+  <MemoryRouter initialEntries={[path]}>
+    <Routes>
+      <Route path="/invest/comprehensive-valuation" element={<ComprehensiveValuation />} />
+    </Routes>
+  </MemoryRouter>,
+)
 
 it('可手填乘数假设、选择主锚，离开回来仍保留证据和研究草稿', () => {
   const view = open()
@@ -24,6 +30,19 @@ it('可手填乘数假设、选择主锚，离开回来仍保留证据和研究�
   expect((screen.getByLabelText('公司名称 / 代码') as HTMLInputElement).value).toBe('研究公司')
   expect((screen.getByLabelText('PE 倍数依据') as HTMLTextAreaElement).value).toBe('同行15–25倍，正常化盈利取20倍。')
   expect((screen.getByLabelText('基准未来每股价格') as HTMLInputElement).value).toBe('40')
+})
+
+it('?market=&code= 有效时预填公司与币种', async () => {
+  open('/invest/comprehensive-valuation?market=hk&code=700')
+  await waitFor(() => expect((screen.getByLabelText('公司名称 / 代码') as HTMLInputElement).value).toBe('港股 00700'))
+  expect((screen.getByLabelText('统一计价币种') as HTMLSelectElement).value).toBe('HKD')
+  expect(screen.getByText(/已按链接预填 港股 00700/)).toBeTruthy()
+})
+
+it('?market=&code= 无效时保持空白并提示', () => {
+  open('/invest/comprehensive-valuation?market=cn&code=1')
+  expect((screen.getByLabelText('公司名称 / 代码') as HTMLInputElement).value).toBe('')
+  expect(screen.getByText(/无法识别 cn:1/)).toBeTruthy()
 })
 
 it('显式导入最近工作台报告，展示来源、假设及三种方法，导出保留依据', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dcfLink, gridLink, gridSupported, researchToCandidate, toolProgress, valuationLink, venueOf, type ToolSources } from './links'
+import { comprehensiveValuationLink, dcfLink, gridLink, gridSupported, researchToCandidate, toolProgress, valuationLink, venueOf, type ToolSources } from './links'
 import { dcfLinkFromValuationQuery } from '../dcf/prefill'
 
 const lists = { us: new Set(['NVDA', 'AAPL']), ndx: new Set(['PDD']), adr: new Set(['TSM']) }
@@ -46,6 +46,11 @@ describe('工具链接', () => {
     expect(gridSupported('us', 'AAPL')).toBe(false)
     expect(gridLink('cn', '510300', '沪深300ETF')).toBe('/grid-trading?code=510300&name=%E6%B2%AA%E6%B7%B1300ETF')
     expect(gridLink('us', 'AAPL', '苹果')).toBeNull()
+  })
+  it('综合估值保留研究池分组（含 adr / ndx）', () => {
+    expect(comprehensiveValuationLink('ndx', 'PDD')).toBe('/invest/comprehensive-valuation?market=ndx&code=PDD')
+    expect(comprehensiveValuationLink('hk', '700')).toBe('/invest/comprehensive-valuation?market=hk&code=700')
+    expect(comprehensiveValuationLink('cn', '600519')).toBe('/invest/comprehensive-valuation?market=cn&code=600519')
   })
 })
 

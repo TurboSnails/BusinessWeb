@@ -9,7 +9,7 @@ import type { CandidateAlertRule, CandidateItem, DecisionRecord, DecisionSnapsho
 import { isReviewDue, latestDecision } from '../features/candidates/store'
 import { lookupByResearchKey } from '../features/candidates/identity'
 import DecisionDialog, { localDay } from './DecisionDialog'
-import { autoDcfOf, dcfOf, MARKET_LABEL, dcfLink, gridLink, toolProgress, valuationLink, venueOf, type ToolProgress, type ToolSources } from '../features/candidates/links'
+import { autoDcfOf, comprehensiveValuationLink, dcfOf, MARKET_LABEL, dcfLink, gridLink, toolProgress, valuationLink, venueOf, type ToolProgress, type ToolSources } from '../features/candidates/links'
 import { anchorOptions, DIRECTION_TEXT, pickObservation, priceObservations, SKIP_TEXT, VENUE_CURRENCY, type AnchorOption, type PriceAlertEvaluation, type PriceObservation } from '../features/candidates/priceAlert'
 import CandidateAlertDialog, { type AlertSaveResult } from './CandidateAlertDialog'
 import { matchDcfFilter, type DcfFilterId } from '../features/dcf/filter'
@@ -244,6 +244,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
         <div className="cand-tools">
           <Link className="tool-btn" to={valuationLink(i.market, i.code)} aria-label={`估值工作台 ${i.code}`}>估值</Link>
           <Link className="tool-btn" to={dcfLink(i.market, i.code, name)} aria-label={`DCF ${i.code}`}>DCF</Link>
+          <Link className="tool-btn" to={comprehensiveValuationLink(i.market, i.code)} aria-label={`综合估值 ${i.code}`}>综合估值</Link>
           {grid && <Link className="tool-btn" to={grid} aria-label={`网格 ${i.code}`}>网格</Link>}
         </div>
       </>
