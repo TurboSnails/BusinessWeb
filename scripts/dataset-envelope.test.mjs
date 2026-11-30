@@ -16,7 +16,7 @@ const rows = [
 
 test('公司库：数组放进 data，数据日取最新行情日，来源列出行情文件，过期行占比超一成标 partial', () => {
   const env = envelopeFor('public/data/us.json', rows, { generatedAt: '2026-11-28T00:00:00.000Z' })
-  assert.equal(env.schemaVersion, 2)
+  assert.equal(env.schemaVersion, 3)
   assert.deepEqual([env.asOf, env.calendar, env.currency, env.status, env.expectedLagDays], ['2026-11-27', 'us', 'USD', 'complete', 3])
   assert.deepEqual(env.source.map(s => [s.id, s.fetchedAt]), [['research-archive', null], ['tencent-quotes', '2026-11-27T22:05:00Z']])
   assert.deepEqual(env.data, rows)
