@@ -60,7 +60,9 @@ train/
 - **我们的**：构建时由 `PUBLIC_TRAIN_SYNC_ENDPOINT` 指定，是我们自己部署的那份 Worker。配了它，默认就用「我们的」。
 - **朋友的**：`https://grid-trading-sync.danielmoore-b0c.workers.dev`。选这个时，同步的笔记和分组存在他的 Cloudflare D1 里；择时持仓取决于他那边有没有为这个同步密钥配提醒方案。
 
-**没配 `PUBLIC_TRAIN_SYNC_ENDPOINT` 时**（目前线上就是这样）：默认且只能用「朋友的」，「我们的」选项显示为「我们的（未部署）」并置灰，页面不出提示条，也不向任何占位地址发请求。以前存过「我们的」的浏览器同样按「朋友的」处理。配上地址重新构建后，默认自动回到「我们的」。
+**2026-11-30 起**：我们的 Worker 已部署在 `https://train-sync.grid-trading-sync.workers.dev`（用户的 Cloudflare 账号，D1 库 `train-sync`），`scripts/build-train.mjs` 在没设环境变量时默认用这个地址，所以线上默认就是「我们的」。旧数据（同步在朋友库里的笔记、分组）不会自动迁过来，页头切到「朋友的」仍能看。
+
+**把 `PUBLIC_TRAIN_SYNC_ENDPOINT` 设为空串时**：默认且只能用「朋友的」，「我们的」选项显示为「我们的（未部署）」并置灰，页面不出提示条，也不向任何占位地址发请求。以前存过「我们的」的浏览器同样按「朋友的」处理。配上地址重新构建后，默认自动回到「我们的」。
 
 手动切换存在浏览器的 `train-data-source-v1` 里，刷新后生效。同步密钥两边通用，但数据各存一份。
 
@@ -79,7 +81,7 @@ npx wrangler secret put TELEGRAM_BOT_TOKEN
 npx wrangler secret put TELEGRAM_CHAT_ID
 ```
 
-然后在 Vercel 和 GitHub Pages 的构建环境里设 `PUBLIC_TRAIN_SYNC_ENDPOINT=https://train-sync.<你的子域>.workers.dev`，重新部署。`GITHUB_DISPATCH_TOKEN` 不要配，它会去触发朋友仓库的工作流。
+**已完成（2026-11-30）**：D1 `train-sync`（id 见 wrangler.jsonc）、15 张表、Worker 部署到 `https://train-sync.grid-trading-sync.workers.dev`，地址写在 `scripts/build-train.mjs` 的 `OUR_SYNC_ENDPOINT`，不需要再配构建环境变量。Telegram 两个密钥要用户自己 `wrangler secret put`。改了 Worker 代码后重新 `npx wrangler deploy`（不会自动部署）。`GITHUB_DISPATCH_TOKEN` 不要配，它会去触发朋友仓库的工作流。
 
 ## 构建
 
