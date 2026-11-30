@@ -31,4 +31,13 @@ describe('DcfCell 本人保存记录', () => {
     expect(link.className).toContain('is-good')
     expect(link.getAttribute('title')).toContain('按最新价 100 计算')
   })
+
+  it('金融企业显示独立 PB-ROE 标签，不伪装成 DCF 买点', () => {
+    const sources = { ...tools('2026-11-30'), dcf: [], auto: new Map([['us:AAPL', { status: 'financial', fair: null, buyBelow: null, credibility: null, current: 100, currency: 'USD', priceDate: '2026-11-30', model: { method: 'pbRoe', fair: 120, buyBelow: 84, credibility: 'high' } } as never]]) }
+    renderCell(sources)
+    const link = screen.getByRole('link', { name: 'DCF AAPL 不适用（金融），PB-ROE 偏离 +20%' })
+    expect(link.className).toContain('is-na')
+    expect(link.textContent).toContain('PB-ROE')
+    expect(link.getAttribute('title')).toContain('金融企业不适用 DCF')
+  })
 })

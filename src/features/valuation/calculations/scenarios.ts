@@ -31,7 +31,13 @@ export function calculateReport(
     results[key] = {} as Record<(typeof METHODS)[number], MethodResult>;
     for (const method of METHODS) {
       let result: MethodResult;
-      if (!assumptions.methodSuitability[method].applicable)
+      if (snapshot.financial && (method === "dcf" || method === "multistage"))
+        result = {
+          status: "notApplicable",
+          price: null,
+          reason: "金融企业不适用 DCF；主方法为 PB-ROE，股息贴现作对照",
+        };
+      else if (!assumptions.methodSuitability[method].applicable)
         result = {
           status: "notApplicable",
           price: null,

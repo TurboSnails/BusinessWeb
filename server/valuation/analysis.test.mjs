@@ -125,6 +125,16 @@ test("forces bridge amounts from facts while keeping scenario non-operating disc
   assert.equal(bear.nonOperatingDiscount, 0.7);
   assert.equal(value.scenarios.base.dcf.nonOperatingDiscount, null);
 });
+test("forces financial institutions away from DCF even if the model returns it", () => {
+  const snapshot = { ...bridgeSnapshot(), financial: true };
+  const value = validateAssumptions(bridgeAssumptions(0.7), snapshot);
+  assert.equal(value.methodSuitability.dcf.applicable, false);
+  assert.equal(value.methodSuitability.multistage.applicable, false);
+  for (const scenario of Object.values(value.scenarios)) {
+    assert.equal(scenario.dcf, null);
+    assert.equal(scenario.multistage, null);
+  }
+});
 test("rejects non-operating discount outside 0–1", () => {
   assert.throws(
     () => validateAssumptions(bridgeAssumptions(1.5), bridgeSnapshot()),

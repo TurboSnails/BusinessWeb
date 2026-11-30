@@ -13,6 +13,16 @@ export function DcfCell({ market, code, name, price, tools }: { market: Candidat
   const dcf = dcfOf(market, code, tools)
   const to = dcfLink(market, code, name, price ?? dcf?.current)
   if (!dcf) return <Link className="rn-dcf" to={to} aria-label={`算 DCF ${code}`}>算 DCF</Link>
+  // 金融企业不适用 DCF：显示 PB-ROE 的偏离度，标签写明方法、中性色，不当成 DCF 贵贱信号
+  if (dcf.price == null && dcf.status === 'financial' && dcf.model && dcf.current) {
+    const gap = (dcf.model.fair - dcf.current) / dcf.current
+    return (
+      <Link className="rn-dcf is-na" to={to} title={`金融企业不适用 DCF；PB-ROE 合理价 ${dcf.model.fair.toFixed(2)}，现价 ${dcf.current}；点击查看模型输入`}
+        aria-label={`DCF ${code} 不适用（金融），PB-ROE 偏离 ${pct(gap)}`}>
+        <span className="rn-dcf__tag">PB-ROE</span>{pct(gap)}
+      </Link>
+    )
+  }
   if (dcf.price == null) return <Link className="rn-dcf is-na" to={to} aria-label={`DCF ${code} ${NOT_APPLICABLE[dcf.status ?? ''] ?? '未得合理价'}`}>{NOT_APPLICABLE[dcf.status ?? ''] ?? '未得合理价'}</Link>
   const savedOnly = dcf.source === 'mine' && dcf.currentFresh !== true
   const tag = savedOnly ? '保存时' : dcf.source === 'mine' ? '我的' : '自动'

@@ -45,6 +45,9 @@ import {
 import { useCandidates } from "../features/candidates/useCandidates";
 import type { CandidateMarket } from "../features/candidates/validation";
 import { VerdictCard, type MarketContext } from "../features/dcf/VerdictCard";
+import { FinancialCard } from "../features/dcf/FinancialCard";
+import { MethodNotes } from "../features/dcf/MethodNotes";
+import { valueFinancial } from "../features/dcf/financialModel";
 import type {
   AutoField,
   AutoFill,
@@ -325,6 +328,7 @@ export default function Dcf(): JSX.Element {
   const current = item && item.c === input.code ? item : null;
   const market = marketContext(cycle, current);
   const peers = current && library && library !== "error" ? peerStats(library.items, current) : null;
+  const finValuation = current?.fin && library && library !== "error" ? valueFinancial(current, library.riskFree) : null;
   const cand = useCandidates(true);
   const candMarket: CandidateMarket | null = current ? (current.m === "us" && !current.g.includes("研究公司") ? "ndx" : current.m) : null;
   const inPool = !!candMarket && cand.items.some((i) => i.market === candMarket && i.code === current!.c);
@@ -475,12 +479,36 @@ export default function Dcf(): JSX.Element {
                 ))}
               </ul>
             )}
+            {auto.method.length > 0 && (
+              <ul className="dcf-notes dcf-method-list" aria-label="本次估算口径">
+                {auto.method.map((m) => (
+                  <li key={m.label}><strong>{m.label}</strong>：{m.value}</li>
+                ))}
+              </ul>
+            )}
             <p className="dcf-muted">
               这是按统一规则得到的起点，不是目标价：成长率与折现率对结果影响最大，可以在下方“关键假设”里拖动调整。
             </p>
           </div>
         )}
       </section>
+
+      {finValuation && current && (
+        <section className="dcf-card" aria-labelledby="dcf-fin-title">
+          <div className="dcf-head">
+            <span className="dcf-badge">
+              <Building2 size={18} />
+            </span>
+            <div>
+              <h2 id="dcf-fin-title">金融企业估值（PB-ROE）· {current.n}</h2>
+              <p>银行、保险、券商的现金流含存贷款与保费等业务资金，不适用 DCF；按净资产回报率与股权成本定价，股息贴现作对照。仅为研究参考，不是买卖指令。</p>
+            </div>
+          </div>
+          <FinancialCard v={finValuation} currency={current.ccy} price={current.px} />
+        </section>
+      )}
+
+      <MethodNotes riskFree={library && library !== "error" ? library.riskFree : null} />
 
       {assessment && (
         <section className="dcf-card" aria-labelledby="dcf-verdict-title">

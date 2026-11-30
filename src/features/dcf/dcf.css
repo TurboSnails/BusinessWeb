@@ -457,3 +457,10 @@
 @media (pointer: coarse) {
   .dcf-page .dcf-button { min-height: var(--tap); }
 }
+
+/* 估值口径说明（折叠）与本次估算口径清单 */
+.dcf-methods > summary { cursor: pointer; list-style-position: inside; }
+.dcf-methods[open] > summary { margin-bottom: 8px; }
+.dcf-methods ol.dcf-notes { padding-left: 1.2em; line-height: 1.7; font-size: 0.88rem; }
+.dcf-methods ol.dcf-notes ul { margin: 4px 0; padding-left: 1.1em; }
+.dcf-method-list { font-size: 0.82rem; color: var(--text-secondary); }
