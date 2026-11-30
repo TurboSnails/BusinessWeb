@@ -76,7 +76,38 @@ details.sm-group { margin-top: 28px; }
 }
 .sm-refs a:hover { color: var(--text-primary); border-color: var(--text-secondary); }
 
+/* 视图切换：简单视图 / 按原结论细分 */
+.sm-view { display: inline-flex; align-self: flex-start; padding: 2px; border: 1px solid var(--cs-line); border-radius: 999px; background: var(--cs-card-bg); }
+.sm-view__btn {
+  min-height: 32px;
+  padding: 4px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+.sm-view__btn[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+.sm-view__btn:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
+.lab-chip.sm-chip--aside { border-style: dashed; }
+.sm-entry__vt { font-size: 0.74rem; color: var(--text-secondary); }
+
+/* 这些结论是什么意思 */
+.sm-explain { margin: 4px 0 20px; border: 1px solid var(--cs-line); border-radius: 10px; background: var(--cs-card-bg); }
+.sm-explain__summary { padding: 10px 14px; font-weight: 600; cursor: pointer; list-style-position: inside; }
+.sm-explain__summary:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; border-radius: 10px; }
+.sm-explain[open] > .sm-explain__summary { border-bottom: 1px solid var(--cs-line); }
+.sm-explain__body { padding: 10px 14px 14px; font-size: 0.88rem; line-height: 1.7; }
+.sm-explain__tiers { margin: 0; display: grid; gap: 6px; }
+.sm-explain__tiers > div { display: grid; grid-template-columns: 6.5em 1fr; gap: 8px; align-items: baseline; }
+.sm-explain__tiers dd { margin: 0; }
+.sm-explain__title { margin: 14px 0 4px; font-size: 0.92rem; }
+.sm-explain__list { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+
 @media (max-width: 560px) {
   .sm-entry__body > div { grid-template-columns: 1fr; gap: 0; }
+  .sm-explain__tiers > div { grid-template-columns: 1fr; gap: 2px; }
   .sm-entry__date { margin-left: 0; }
 }
