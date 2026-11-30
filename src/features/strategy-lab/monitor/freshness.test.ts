@@ -107,7 +107,7 @@ describe('登记表', () => {
       expect(ids).toContain(id)
     }
     for (const r of MONITOR_RECORDS) {
-      expect(r.ledger).toMatch(/L-0\d\d/)
+      expect(r.ledger).toMatch(/L-\d{3}/)
       expect(r.start.length).toBeGreaterThan(0)
     }
   })

@@ -12,7 +12,7 @@ import {
 } from './freshness'
 import { arr, lastMonthOf, num, obj, shadowChecks, str, type Check } from './shadowChecks'
 
-export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown' | 'cbond'
+export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown' | 'cbond' | 'lvTiming'
 
 /** 前端读取的现有数据文件（相对站点根目录）；jsonl 为逐行追加的前推留档 */
 export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }> = {
@@ -29,6 +29,7 @@ export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }
   refill: { path: 'data/refill-shadow/l086.json', kind: 'json' },
   limitdown: { path: 'data/limitdown-forward/l087.json', kind: 'json' },
   cbond: { path: 'data/cbond-forward/l093.json', kind: 'json' },
+  lvTiming: { path: 'data/lv-timing-forward/l110.json', kind: 'json' },
 }
 
 /** 每个来源的读取结果：json 解析后的对象，或 jsonl 原文（文件还不存在时为空串）；error 为读取失败 */
@@ -925,8 +926,74 @@ const cbond: MonitorRecord = {
   },
 }
 
+const LV_START = '2026-12-01'
+const LV_DECISION_MONTHS = 36
+const lvTiming: MonitorRecord = {
+  id: 'lv-timing-l110',
+  name: '红利低波底仓 + 沪深 300 影子择时前推',
+  ledger: 'L-110（规则来自 L-109 附录 3）',
+  verdict: { kind: 'pending', text: 'L-109 探索：2014 年起 LV-F2 年化 9.09%、最大回撤 −20.2%，持有沪深 300 6.62% / −46.1%；但 2014-01～2020-06 前半段年化低 2.8 个百分点，优势来自 2020 年下半年后的红利低波行情，写法在已见数据上多轮挑出。2026-12-01 起前推确认。不改仓位规则。' },
+  market: 'A 股',
+  start: '2026-12-01 起，每个 A 股交易日一行（2026-11-30 收盘建仓）',
+  cadence: '收盘后取中证官网 H00300 / H20269 / 000300 / 000922 收盘与站内股债息差；C1 红利低波底仓按息差 z 取 30 / 50 / 70%，C2 恒 50%，其余跟沪深 300「择时 + 只认金叉」影子；只追加',
+  sources: ['lvTiming'],
+  reviews: [
+    { date: '2029-12-03', label: '满 36 个月第一次判定（区间 2026-12-01 至 2029-11-30）' },
+    { date: '2031-12-01', label: '「暂未证伪」或「不确定」时，满 60 个月最后一次判定' },
+  ],
+  rules: [
+    { text: '年化高于持有沪深 300、最大回撤浅 ≥ 10 个百分点、年化不低于同平均暴露静态，且区间内沪深 300 出现过 ≥ 20% 回撤 → 前推确认；年化低 1 个百分点以上、回撤更深或年化低于静态 1 个百分点以上 → 前推不成立；没遇到大跌的记「暂未证伪」，其余「不确定」，满 60 个月再判一次。', source: 'L-110 SPEC 第 5 节' },
+    { text: '收盘、息差、z、影子状态与底仓只追加；息差落后超过 5 个交易日沿用上一日底仓；漏记日仓位沿用、不补录，漏记超过 1 / 10 只描述不判定。', source: 'L-110 SPEC 第 4 节' },
+  ],
+  expected: { text: '已见数据回放：120 个 36 个月窗口里 C1 确认 62 / 不成立 49 / 不确定 9，C2 60 / 52 / 8；2016–2018 年起点全部不成立、2019–2022 年起点几乎全部确认——结果主要由红利低波是否强于沪深 300 决定，约一半机会。', source: 'L-110 SPEC 第 6 节' },
+  evaluate(loaded, now) {
+    const fail = failed(loaded, ['lvTiming'])
+    if (fail) return fail
+    const d = obj(loaded.lvTiming?.data)
+    const days = (arr(d?.days).filter(Array.isArray) as unknown[][]).filter(r => !(Array.isArray(r[15]) && (r[15] as unknown[]).includes('base')))
+    const missing = arr(d?.missing)
+    const summary = obj(d?.summary)
+    const state = obj(d?.state)
+    const last = days.at(-1)
+    const lastDate = typeof last?.[0] === 'string' ? last[0] : null
+    const checks: Check[] = [
+      { label: '逐日记账', ...readingStatus({ observed: lastDate, threshold: FRESHNESS.dailyQuote, now, market: 'cn', notBefore: '2026-12-03' }) },
+    ]
+    const strategies = obj(summary?.strategies)
+    const s1 = obj(strategies?.LVF2), s2 = obj(strategies?.LVMIX50), h = obj(strategies?.HOLD300)
+    const months = num(summary?.months) ?? 0
+    const next = obj(state?.weightsNext)
+    const nextF2 = obj(next?.LVF2)
+    const stateText = state
+      ? `影子${num(state.shadow) ? '持有沪深 300' : '空仓'}，息差 z ${num(state.z)?.toFixed(2) ?? '—'}，C1 下一交易日红利低波 ${pct(num(nextF2?.lv))}、沪深 300 ${pct(num(nextF2?.hs))}（不含当天可能的死叉）`
+      : ''
+    return combine(checks, {
+      accumulated: days.length ? `${days.length} 个交易日记账${missing.length ? `，漏记 ${missing.length} 天` : ''}` : '尚无记录',
+      latest: summary
+        ? `${str(summary.from)} 至 ${str(summary.through)}：C1 ${signedPct(num(s1?.total), 2)}、C2 ${signedPct(num(s2?.total), 2)}、沪深 300 ${signedPct(num(h?.total), 2)}；回撤 ${pct(num(s1?.maxDrawdown), 1)} / ${pct(num(s2?.maxDrawdown), 1)} / ${pct(num(h?.maxDrawdown), 1)}。${stateText}`
+        : `尚无记录（${LV_START} 起每个交易日一行）${stateText ? `；建仓：${stateText}` : ''}`,
+      gauges: [
+        {
+          label: '判定条件一：满 36 个月',
+          value: monthsCount(months),
+          target: `≥ ${LV_DECISION_MONTHS} 个月`,
+          distance: months >= LV_DECISION_MONTHS ? '已满足，按 SPEC 判定' : `还差约 ${LV_DECISION_MONTHS - months} 个月`,
+          progress: Math.min(1, months / LV_DECISION_MONTHS),
+        },
+        {
+          label: '判定条件二：区间内沪深 300 回撤 ≥ 20%',
+          value: summary ? (summary.hs300Drawdown20 ? '已出现' : `最深 ${pct(num(h?.maxDrawdown), 1)}`) : '—',
+          target: '≥ 20%',
+          distance: summary?.hs300Drawdown20 ? '已满足' : '未出现时只能判「暂未证伪」',
+        },
+      ],
+      ...(missing.length ? { notes: [`漏记交易日：${missing.join('、')}（仓位沿用，不补录）`] } : {}),
+    })
+  },
+}
+
 export const MONITOR_RECORDS: MonitorRecord[] = [
-  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, limitdown, cbond, factorCn, factorHk, factorUs,
+  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, limitdown, cbond, lvTiming, factorCn, factorHk, factorUs,
 ]
 
 /** 下一个复核日：今天及以后最早的一个（年月按当月计） */
