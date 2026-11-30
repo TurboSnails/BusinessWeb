@@ -61,7 +61,7 @@ export const RANKING: RankEntry[] = [
     source: 'strategy-summary SPEC-CAP80；strategy-optimize RESULTS（L-077）',
   },
   {
-    id: 'l098', tier: 'A', name: '港股部分用高股息指数 / ETF 代替恒指', ledger: 'L-098', status: '通过（历史）',
+    id: 'l098', tier: 'A', name: '港股部分用高股息指数 / ETF 代替恒指', ledger: 'L-098', status: '历史未证伪',
     backtest: '强', logic: '中', robust: '弱中', exec: '中强', bet: 'dividend',
     numbers: '3110 实盘 2014-05 至 2026-10 年化 8.50% / −33.05%，盈富 3.94% / −47.12%；但 ETF 前半段（至 2020-07）只多 0.09 个百分点；扣 20% 红利税后指数仍多 7.28。',
     verdict: '不择时、操作最简单；但超额集中在 2017 与 2021–2023 年，2008 年跌 −49.7%（恒指 −48.3%），不是防守资产。境内港股通高股息 ETF 的跟踪与溢价没测过。',
@@ -110,7 +110,7 @@ export const RANKING: RankEntry[] = [
     source: 'LEDGER L-047 / L-087；L-108 A3',
   },
   {
-    id: 'l078', tier: 'C', name: '谷底回补 + 管理期货补位（美股）', ledger: 'L-078 R2 / L-086', status: '通过（历史）· 前推待判定',
+    id: 'l078', tier: 'C', name: '谷底回补 + 管理期货补位（美股）', ledger: 'L-078 R2 / L-086', status: '历史未证伪 · 前推待判定',
     backtest: '中', logic: '中强', robust: '中', exec: '弱',
     numbers: '1987–2026 年化 12.40% / −20.55%，现行 10.26% / −20.06%，持有 11.41% / −50.31%；去掉「续持」条件回撤 −33.07%；2010 年后 12.80% 对持有 14.39%；ETF 近似 2023 年起 13.99% 对现行 14.40%。',
     verdict: '管理期货的危机收益有文献支持；但续持条件是知道 2002 年假底后加的，近期增量消失。DBMF / KMLM 国内买不到，国内商品趋势替代不了（L-101）。',
