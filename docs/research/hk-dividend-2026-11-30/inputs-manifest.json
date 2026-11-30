@@ -1,0 +1,155 @@
+{
+ "csi_h20914": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20914&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T01:12:25Z",
+  "rows": 3001,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "3897ff196ddb438ea6b7a74e8c3f55cafbdfb26e45b0e893c42a1b57b59709d1",
+  "note": "中证港股通高股息投资全收益指数（港元计价），C1 主数据；基日 2014-11-14，发布 2016-11-25"
+ },
+ "csi_930914": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=930914&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T01:12:32Z",
+  "rows": 3001,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "1132cdcb80ec750e867e7b5d19f7d42562520beb0658734737d9761b1ec77386",
+  "note": "同上价格指数，只用于拆出股息部分"
+ },
+ "csi_h20915": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20915&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T01:12:40Z",
+  "rows": 3001,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "d517577ae2a22bb56ce79ae8e93c96aadc4d53caf8cadcc9965036da2769bd31",
+  "note": "人民币计价全收益，报告项（内地投资者视角）"
+ },
+ "csi_h20839": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H20839&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T01:12:50Z",
+  "rows": 2997,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "91cdea259b29dc0487273f491b782480a3b91cb3a7c609901aadfdacfe7591b3",
+  "note": "中证港股通高股息精选全收益，探索"
+ },
+ "csi_930839": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=930839&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T01:12:58Z",
+  "rows": 2997,
+  "first": "2014-11-14",
+  "last": "2026-11-27",
+  "sha256_rows": "544ff149ed270a50c20e9dce19f490b91d5640adb8f911db238f5142e9fea7f1",
+  "note": "中证港股通高股息精选价格，探索"
+ },
+ "em_hshdyi_daily": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=124.HSHDYI&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:13:02Z",
+  "rows": 4773,
+  "first": "2007-06-29",
+  "last": "2026-11-27",
+  "sha256_rows": "aac5f5df180cfd50827f111463ce8c2d97d3a5169fa562076033cc3fd96a4f3a",
+  "note": "恒生高股息率指数价格（不含息），报告项：2007 年起长历史、发布前后分开"
+ },
+ "em_3110_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.03110&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:13:06Z",
+  "rows": 2821,
+  "first": "2014-04-11",
+  "last": "2026-11-30",
+  "sha256_rows": "d1d298fabc1171bb014417ae24887dc066b3066514222e3109d29729cda09e77",
+  "note": "fqt0 不复权收盘；fqt2 后复权（加法），只用于推出分红"
+ },
+ "em_3110_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.03110&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:13:10Z",
+  "rows": 2821,
+  "first": "2014-04-11",
+  "last": "2026-11-30",
+  "sha256_rows": "1881bcc484f7fab3b177c92296c8996db95271e01dc63e8e4635e24e77a3075e",
+  "note": "fqt0 不复权收盘；fqt2 后复权（加法），只用于推出分红"
+ },
+ "em_2800_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02800&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:13:15Z",
+  "rows": 6643,
+  "first": "1999-11-12",
+  "last": "2026-11-30",
+  "sha256_rows": "89daabe20ea92c0750e67525ee5a462922b0fc2bbbc973a025d78f685c719717",
+  "note": "fqt0 不复权收盘；fqt2 后复权（加法），只用于推出分红"
+ },
+ "em_2800_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02800&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:13:20Z",
+  "rows": 6643,
+  "first": "1999-11-12",
+  "last": "2026-11-30",
+  "sha256_rows": "7168c306c0b5ff9066233d057107cff0e4038d071db2a112fdc44f39290e314f",
+  "note": "fqt0 不复权收盘；fqt2 后复权（加法），只用于推出分红"
+ },
+ "yahoo_3110_daily": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/3110.HK?period1=0&period2=1800000000&interval=1d&events=div%7Csplit",
+  "fetched_at": "2026-11-30T01:13:24Z",
+  "rows": 3319,
+  "first": "2013-06-10",
+  "last": "2026-11-27",
+  "sha256_rows": "96ce3690e2118294bbb1e4832ce9d014b9b53e32c1c2b7bbec68d5fb64a466f4",
+  "note": "收盘价（核对用）"
+ },
+ "yahoo_3110_divs": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/3110.HK?period1=0&period2=1800000000&interval=1d&events=div%7Csplit",
+  "fetched_at": "2026-11-30T01:13:24Z",
+  "rows": 20,
+  "first": "2016-03-22",
+  "last": "2026-09-24",
+  "sha256_rows": "b82f9d32a2dfe2b61570cb6f91ce24d2a73e9c1fafcdc9703cc45b13afded2e1",
+  "note": "Yahoo 分红事件（核对用）"
+ },
+ "yahoo_2800_daily": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/2800.HK?period1=0&period2=1800000000&interval=1d&events=div%7Csplit",
+  "fetched_at": "2026-11-30T01:13:28Z",
+  "rows": 4659,
+  "first": "2008-01-02",
+  "last": "2026-11-27",
+  "sha256_rows": "24d95d6d09e9c3a57cc0de65d22a7711b3d6d48f5937e5f9df5b93afd2177990",
+  "note": "收盘价（核对用）"
+ },
+ "yahoo_2800_divs": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/2800.HK?period1=0&period2=1800000000&interval=1d&events=div%7Csplit",
+  "fetched_at": "2026-11-30T01:13:28Z",
+  "rows": 28,
+  "first": "2013-04-29",
+  "last": "2026-10-30",
+  "sha256_rows": "356b2fac2480165c760dcb0d9202a30238d70bb64ecfe97ec1874d508a6ce7cf",
+  "note": "Yahoo 分红事件（核对用）"
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "59a06f5572e38942acc816a78b727f7e985862bd5f0f1b2d4e11cb879cc2ab65",
+  "written_at": "2026-11-30T01:13:31Z"
+ },
+ "_reused": {
+  "path": "docs/research/hk-timing-2026-11-30/inputs.json.gz",
+  "keys": [
+   "yahoo_hsi_daily",
+   "em_2800_fqt0",
+   "em_2800_fqt2",
+   "em_hsigtri_daily",
+   "hkma_hibor_month_end",
+   "fred_tb3ms"
+  ],
+  "note": "L-083 快照（已提交），恒指价格 + 盈富分红 = 恒指含息近似；HSIGTRI 2019-08 起核对；1 个月 HIBOR 作港元现金"
+ },
+ "_factsheet": {
+  "source": "https://www.hsi.com.hk/static/uploads/contents/en/dl_centre/factsheets/hshdyie.pdf（2026-10 版，2026-11-30 下载）",
+  "launch_date": "2012-12-10",
+  "base_date": "2007-06-29",
+  "base": 1000,
+  "as_of": "2026-10-30",
+  "HSHDYI": 1241.66,
+  "HSHDYI_TRI": 3903.72,
+  "dividend_yield_pct": 6.87,
+  "note": "总收益指数官网只给月报水平，不提供免费历史序列；只作 2007-06 至 2026-10 全期总收益锚点（报告项）"
+ }
+}
