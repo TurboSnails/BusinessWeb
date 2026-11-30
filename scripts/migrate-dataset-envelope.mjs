@@ -68,7 +68,14 @@ for (const name of names) {
     if (drift.length) problems.push(`${name}：${drift.join('、')} 与注册规则不一致（重跑本脚本）`)
     continue
   }
-  const written = writeDatasetFile(file, data, overrides)
+  const expected = envelopeFor(name, data, overrides)
+  const seen = new Set()
+  const source = [...expected.source, ...(meta?.source ?? [])].filter(entry => {
+    if (seen.has(entry.id)) return false
+    seen.add(entry.id)
+    return true
+  })
+  const written = writeDatasetFile(file, data, { ...overrides, source })
   console.log(`${written ? '已写' : '未变'} ${name}`)
 }
 if (check) {
