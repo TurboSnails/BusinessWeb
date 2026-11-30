@@ -5,6 +5,7 @@ import {
   type Evaluation, type LoadedMap, type MonitorRecord, type SourceKey, type VerdictKind,
 } from './monitor/records'
 import { DataJsonError, loadDataJson, loadDataText } from '../../utils/dataJson'
+import ForwardDigest from './ForwardDigest'
 import '../../styles/strategy-monitor.css'
 
 export const MONITOR_LEAD =
@@ -183,6 +184,8 @@ export default function StrategyMonitor({ now: fixedNow }: { now?: Date } = {}):
           </ul>
         </details>
       </header>
+
+      <ForwardDigest />
 
       {state.status === 'loading' ? <p className="mon-loading" role="status">读数加载中…</p> : null}
 
