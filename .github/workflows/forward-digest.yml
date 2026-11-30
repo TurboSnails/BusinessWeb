@@ -1,0 +1,51 @@
+name: Forward records monthly digest
+
+# 前推记录月度小结（scripts/forward-digest.mjs）：复用策略监控页 records.ts 的 evaluate，读 public/data 下各前推 / 影子记录，
+# 写 public/data/forward-digest/YYYY-MM.json 与 index.json，监控页顶部「本月小结」显示。
+# 每月 1–3 日北京 09:00（UTC 01:00）各跑一次：--scheduled 下当月文件已存在就跳过，1、2 日遇周末先跳过、3 日一定生成，
+# 即约每月第一个工作日生成一次、一个月只提交一次（每次提交都会触发 Vercel 部署，注意每日部署上限）。
+# 手动运行（workflow_dispatch）不跳过，重跑覆盖当月文件。
+on:
+  schedule:
+    - cron: '0 1 1-3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-publish
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build monthly digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${{ github.event_name }}" == 'schedule' ]]; then
+            node scripts/forward-digest.mjs --scheduled
+          else
+            node scripts/forward-digest.mjs
+          fi
+      - name: Commit if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/forward-digest
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(forward-digest): 前推月度小结 $(TZ=Asia/Shanghai date +%Y-%m)"
+          bash scripts/git-push-retry.sh
