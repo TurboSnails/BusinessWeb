@@ -44,6 +44,7 @@ import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
+import CnCtaStudy from '../features/strategy-lab/CnCtaStudy'
 import EtfAdjustAuditStudy from '../features/strategy-lab/EtfAdjustAuditStudy'
 import CbondDoubleLowStudy from '../features/strategy-lab/CbondDoubleLowStudy'
 import PredictorZooUsStudy from '../features/strategy-lab/PredictorZooUsStudy'
@@ -200,6 +201,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-insider-buyback-cn', tab: 'cn', group: 'select', title: 'A 股高管集体买入与回购完成：跟着买能不能跑赢市场、回撤还更小', date: '2026-11-29', status: 'fail', statusText: '不通过', summary: '不通过：高管集体买入后持有 6 个月，扣费年化 7.8%（市场 3.2%），但最大回撤 −60.0% 比市场的 −51.5% 更深；在留出验证的 30% 股票上，每月只比同类股票多 0.25%，不能排除是碰巧（p 0.27）。回购完成后持有 12 个月，留出股票上每月反而少 0.19%。「不通过」是没看到证据，不是证明无效；不建前推记录，不改仓位规则。', Component: InsiderBuybackCnStudy },
   { id: 'lab-divergent-cn-select', tab: 'cn', group: 'select', title: 'A 股选股与防守资产的发散再研究：把高管买入从「买哪只」挪到「什么时候买」', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '不通过：全市场董监高净买入广度做三档仓位，同平均仓位下夏普 0.164 对 0.198、最大回撤 −36.1% 对 −34.7%；高管集体买入扎堆后满仓半年，夏普 0.149 对 0.198。七道门槛都没过，方向还相反：高管集体买入后的几个月沪深 300 平均下跌（买得太早）。红利低波的风格动量、大盘趋势、股债性价比择时都没超过一直持有红利低波。不建前推记录，不改仓位规则。', Component: DivergentCnSelectStudy },
   { id: 'lab-cbond-double-low', tab: 'cn', group: 'select', title: '可转债「双低」轮动：挑又便宜、溢价又低的转债，能不能明显跑赢转债指数？', date: '2026-11-30', status: 'fail', statusText: '部分成立（历史）· 未过 R1，不通过', summary: '把退市、强赎、违约的转债都算进去，扣成本、晚一天成交：双低原样 2018–2026 年化 12.40%、最大回撤 −22.53%，加风险过滤 10.66% / −21.60%，持有中证转债 4.78% / −21.85%。多赚、回撤差不多、夏普更高都过，和随机挑债比也显著；但 2020 年底到 2021 年初低价券踩踏时回撤比指数深 8 个百分点（允许 6），按门槛不算通过。2022 年交易新规之后每年仍多约 4.7 个百分点。风险过滤少赚没少跌。不改任何规则。', Component: CbondDoubleLowStudy },
+  { id: 'lab-cn-cta', tab: 'cn', group: 'select', title: '国内商品期货趋势跟踪：能不能代替国债，做 A 股组合的分散腿？', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '把「70% 沪深 300 + 30% 国债」里的国债换成南华商品指数 12 个月趋势：多空版 2005–2026 年化 8.42%、回撤 −55.4%，股债组合 8.56% / −56.6%，回撤只浅 1.2 个百分点；只做多版年化只多 0.56 个百分点，晚一个月就没了。趋势腿本身 2016 年以后是负收益，国债稳定 3.8%。只看过去 1 个月的写法最好看但只是探索。不改任何规则。', Component: CnCtaStudy },
   { id: 'lab-etf-volume', tab: 'cn', group: 'timing', title: 'A 股 ETF 择时加成交量', date: '2026-11-25', status: 'fail', statusText: '不通过', summary: '三种成交量条件都没有帮助。', Component: EtfVolumeStudy },
   { id: 'lab-dead-cat-bounce-us', tab: 'vol', group: 'stock', title: '美股暴跌后反弹（死猫跳）回避', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '美股上无效：反弹股之后 60 日只小幅跑输且不显著（验证段 −0.37%，t −0.33），按事件平均反而多赚 3.1%，回避扣成本每笔少赚 3.4%；剔除后等权池波动 21.57% → 20.51%，市值加权几乎无差别。数据不含退市股，偏向「反弹」，两个写法都不支持。', Component: DeadCatBounceUsStudy },
 ]
