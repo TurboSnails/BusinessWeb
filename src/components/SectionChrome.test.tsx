@@ -3,7 +3,7 @@ import { cleanup, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it } from 'vitest'
 import SectionChrome from './SectionChrome'
-import { INVEST_GROUPS } from '../data/siteMap'
+import { INVEST_GROUPS, entryLabel, topLevelLinks } from '../data/siteMap'
 
 afterEach(cleanup)
 
@@ -15,24 +15,32 @@ const renderAt = (path: string) =>
   )
 
 describe('SectionChrome', () => {
-  it('分组内页面显示面包屑：Live › 投资 › 页面名', () => {
+  it('分组内页面显示面包屑：Live › 投资 › 任务组 › 页面名，组名链到栏目页对应分组', () => {
     renderAt('/valuation')
     const crumb = screen.getByRole('navigation', { name: '面包屑' })
-    expect(within(crumb).getAllByRole('link').map(a => a.textContent)).toEqual(['Live', '投资'])
+    const links = within(crumb).getAllByRole('link')
+    expect(links.map(a => a.textContent)).toEqual(['Live', '投资', '估值与工具'])
+    expect(links[2].getAttribute('href')).toBe('/invest#invest-tools')
     expect(crumb.textContent).toContain('估值工作台')
   })
 
-  it('同组切换条列出同组页面，当前项高亮', () => {
+  it('页签组里的页面只列这一组页签（DCF / 估值工作台 / 综合估值），当前项高亮', () => {
     renderAt('/valuation')
+    const tabs = screen.getByRole('navigation', { name: '页签' })
+    const links = within(tabs).getAllByRole('link')
+    expect(links.map(a => a.textContent)).toEqual(['DCF', '估值工作台', '综合估值'])
+    expect(links[1].getAttribute('aria-current')).toBe('page')
+    expect(links[0].getAttribute('aria-current')).toBeNull()
+  })
+
+  it('不在页签组里的页面列本组入口，组长用组名', () => {
+    renderAt('/grid-trading')
     const tabs = screen.getByRole('navigation', { name: '同组页面' })
     const links = within(tabs).getAllByRole('link')
-    // 同组页面与顺序来自站点地图（清单只在 siteMap.test 写死一处）
-    const tools = INVEST_GROUPS.find(g => g.id === 'tools')!.links
-    expect(links.map(a => a.textContent)).toEqual(tools.map(l => l.label))
-    const current = tools.findIndex(l => l.path === '/valuation')
-    expect(current).toBeGreaterThan(0)
-    expect(links[current].getAttribute('aria-current')).toBe('page')
-    expect(links[0].getAttribute('aria-current')).toBeNull()
+    // 同组入口与顺序来自站点地图（清单只在 siteMap.test 写死一处）
+    const tools = topLevelLinks(INVEST_GROUPS.find(g => g.id === 'tools')!)
+    expect(links.map(a => a.textContent)).toEqual(tools.map(entryLabel))
+    expect(links.map(a => a.textContent)).toContain('ETF 选品')
   })
 
   it('深层路径仍落在同组并高亮父入口', () => {
@@ -42,23 +50,41 @@ describe('SectionChrome', () => {
     expect(current?.textContent).toBe('网格交易')
   })
 
+  it('ETF 四页是一个选品页的页签，笔记详情页高亮「研究笔记」', () => {
+    renderAt('/notes/some-etf')
+    const links = within(screen.getByRole('navigation', { name: '页签' })).getAllByRole('link')
+    expect(links.map(a => a.textContent)).toEqual(['流派地图', 'ETF 清单', '研究笔记', '债基报告'])
+    expect(links.find(a => a.getAttribute('aria-current') === 'page')?.textContent).toBe('研究笔记')
+  })
+
   it('公司详情保留面包屑，不显示与返回链接重复的组药丸', () => {
     renderAt('/research-notes/us/AAPL')
     expect(screen.getByRole('navigation', { name: '面包屑' }).textContent).toContain('公司研究')
     expect(screen.queryByRole('navigation', { name: '同组页面' })).toBeNull()
   })
 
-  it('候选池一组只有候选池与机会雷达两页，用同组切换条互相跳转', () => {
+  it('候选与决策：候选池、研究筛出、机会雷达、财报日历是一组页签；研究筛出按查询串高亮', () => {
     renderAt('/candidates')
-    expect(screen.getByRole('navigation', { name: '面包屑' }).textContent).toContain('候选池')
-    const links = within(screen.getByRole('navigation', { name: '同组页面' })).getAllByRole('link')
-    expect(links.map(a => a.getAttribute('href'))).toEqual(['/candidates', '/radar'])
+    expect(screen.getByRole('navigation', { name: '面包屑' }).textContent).toContain('候选与决策')
+    const links = within(screen.getByRole('navigation', { name: '页签' })).getAllByRole('link')
+    expect(links.map(a => a.getAttribute('href'))).toEqual(['/candidates', '/candidates?tab=research', '/radar', '/earnings'])
+    expect(links[0].getAttribute('aria-current')).toBe('page')
+    cleanup()
+    renderAt('/candidates?tab=research')
+    const again = within(screen.getByRole('navigation', { name: '页签' })).getAllByRole('link')
+    expect(again.filter(a => a.getAttribute('aria-current') === 'page').map(a => a.textContent)).toEqual(['研究筛出'])
   })
 
-  it('观察盘的细节页切换条里第一个是「观察盘」，可以随时回到一页总览', () => {
+  it('今天做什么：观察盘与宏观攻守等都是综合策略的页签，第一个是综合策略', () => {
+    renderAt('/invest/macro-posture')
+    const links = within(screen.getByRole('navigation', { name: '页签' })).getAllByRole('link')
+    expect(links.map(a => a.getAttribute('href'))).toEqual(['/invest/strategy', '/watch', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/invest/macro-masters'])
+  })
+
+  it('盘面细节页列今天做什么的入口，可以回到综合策略', () => {
     renderAt('/limit-up-analysis')
     const links = within(screen.getByRole('navigation', { name: '同组页面' })).getAllByRole('link')
-    expect(links.map(a => a.getAttribute('href'))).toEqual(['/watch', '/invest/strategy', '/train/', '/invest/train-backtests', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
+    expect(links.map(a => a.getAttribute('href'))).toEqual(['/invest/strategy', '/train/', '/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
   })
 
   it('每日分析旧版有独立面包屑，并仍归属每日分析入口', () => {
@@ -71,16 +97,16 @@ describe('SectionChrome', () => {
     const { container } = renderAt('/invest/strategy/spec')
     const crumb = screen.getByRole('navigation', { name: '面包屑' })
     const links = within(crumb).getAllByRole('link')
-    expect(links.map(a => a.textContent)).toEqual(['Live', '投资', '综合策略'])
-    expect(links[2].getAttribute('href')).toBe('/invest/strategy')
-    expect(crumb.textContent).toBe('Live›投资›综合策略›策略说明书')
+    expect(links.map(a => a.textContent)).toEqual(['Live', '投资', '研究与检验', '综合策略'])
+    expect(links[3].getAttribute('href')).toBe('/invest/strategy')
+    expect(crumb.textContent).toBe('Live›投资›研究与检验›综合策略›策略说明书')
     // 上级页不在同组药丸里，面包屑是回去的入口，不能被 --tabs 在窄屏隐藏
     expect(container.querySelector('.section-chrome--tabs')).toBeNull()
   })
 
-  it('普通页面没有上级页，面包屑仍是三级', () => {
+  it('普通页面没有上级页，面包屑是 Live › 投资 › 任务组 › 页面', () => {
     renderAt('/invest/strategy')
-    expect(within(screen.getByRole('navigation', { name: '面包屑' })).getAllByRole('link').map(a => a.textContent)).toEqual(['Live', '投资'])
+    expect(within(screen.getByRole('navigation', { name: '面包屑' })).getAllByRole('link').map(a => a.textContent)).toEqual(['Live', '投资', '今天做什么'])
   })
 
   it('已舍弃页面顶部显示舍弃说明，正常页面不显示', () => {

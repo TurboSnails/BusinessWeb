@@ -450,7 +450,7 @@ a.book-row:hover {
   .book-part { grid-template-columns: 190px minmax(0, 1fr); column-gap: 20px; }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   .book-audio-player { right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: min(320px, calc(100% - 20px)); padding: 8px 10px; }
   .book-audio-player--expanded { width: calc(100% - 20px); padding: 12px 14px; }
   .book-audio-player__controls { gap: 4px 10px; }

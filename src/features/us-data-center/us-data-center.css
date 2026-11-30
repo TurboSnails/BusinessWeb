@@ -84,7 +84,7 @@
 .usdc-footer { margin-top: 18px; padding: 16px 0 0; color: var(--text-secondary); text-align: center; font-size: .8rem; }
 .usdc-page :is(a, button, input, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .usdc-spin, .usdc-loader { animation: none; } }
-@media (max-width: 700px) {
+@media (max-width: 640px) {
   .usdc-page { padding-top: 16px; }
   .usdc-hero { padding-bottom: 16px; }
   .usdc-tabpanel { padding-top: 12px; }
@@ -140,7 +140,7 @@
 .usdc-linkpanel p { margin: 0 0 12px; line-height: 1.7; }
 .usdc-linkpanel__go { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .usdc-shell { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .usdc-nav { position: sticky; top: 56px; z-index: 5; flex-direction: row; gap: 10px; max-height: none; overflow-x: auto; overflow-y: hidden; padding: 6px 0 8px; background: var(--bg-primary, #faf7f0); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .usdc-nav::-webkit-scrollbar { display: none; }

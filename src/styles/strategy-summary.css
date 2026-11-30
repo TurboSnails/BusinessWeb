@@ -106,7 +106,7 @@ details.sm-group { margin-top: 28px; }
 .sm-explain__title { margin: 14px 0 4px; font-size: 0.92rem; }
 .sm-explain__list { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .sm-entry__body > div { grid-template-columns: 1fr; gap: 0; }
   .sm-explain__tiers > div { grid-template-columns: 1fr; gap: 2px; }
   .sm-entry__date { margin-left: 0; }

@@ -238,7 +238,7 @@ export const getDefaultData = (): InvestmentFramework[] => [
 第四步：散户回归（新的牛市开启）
 
 每日执行清单
-查看自选
+查看跟踪指标
 KRE、XHB、GDX/GLD、VIX、DXY、^TNX、BTC-USD、CNN Fear & Greed 指数
 
 记录数据

@@ -27,7 +27,7 @@
 .personal-life__document table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .personal-life__document th, .personal-life__document td { padding: 12px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--border-subtle); min-width: 130px; }
 .personal-life__document td:last-child { min-width: 280px; }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .personal-life__header > p { font-size: 14px; }
   .personal-life__document h2 { font-size: 22px; }
   .personal-life__toolbar { align-items: flex-start; }

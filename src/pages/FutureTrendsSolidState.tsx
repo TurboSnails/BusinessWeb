@@ -47,7 +47,7 @@ export default function FutureTrendsSolidState(): JSX.Element {
       <a href="#solid-review">候选与核心分层</a>
       <a href="#solid-core-review">核心候选池竞选</a>
       <a href="#solid-mcp">本轮 MCP 更新</a>
-      {['研究主线', '技术路线', '价值链', '公司观察池', '重点公司', '三情景与赔率', '多空复核', '验证日历', '来源与口径'].map((t, i) => <a key={t} href={`#solid-${i}`}>{t}</a>)}
+      {['研究主线', '技术路线', '价值链', '公司研究池', '重点公司', '三情景与赔率', '多空复核', '验证日历', '来源与口径'].map((t, i) => <a key={t} href={`#solid-${i}`}>{t}</a>)}
     </nav>
     {/* 2026-10-10 MCP 复核：最新的候选与核心分层，放在 10-09 竞选复核之前 */}
     <SolidStateReview />
@@ -94,7 +94,7 @@ export default function FutureTrendsSolidState(): JSX.Element {
       <div className="solid-table"><table><thead><tr>{['环节', '赚钱机制', '主导变量', '最大反证'].map(x => <th key={x} scope="col">{x}</th>)}</tr></thead><tbody>{CHAIN.map(row => <tr key={row[0]}>{row.map((x, i) => <td key={i}>{x}</td>)}</tr>)}</tbody></table></div>
       <p>模型纪律：材料用合格出货量而非规划吨数，设备用验收而非中标额，电芯用系统成本而非样品材料成本；从经营现金流扣除资本开支才接近自由现金流。AI 为非核心变量，本轮没有可量化传导证据。</p>
     </Section>
-    <Section id="solid-3" title="公司观察池：从产业格局逐条提取">
+    <Section id="solid-3" title="公司研究池：从产业格局逐条提取">
       <p>名称全部来自原始固态电池树，按主体去重；分类为本轮研究判断，原树提及仅证明存在研究线索。新增代码为 MCP 候选映射；返回的发行人名称、币种和市场时间可逐条查看，但全池法律主体和上市状态尚未逐一取得公告认证。应用公司、子公司与材料供应商分别核验。</p>
       <div className="solid-filters"><label>搜索公司 / 代码<input value={query} onChange={e => setQuery(e.target.value)} placeholder="例如：先导、赣锋、电解质" /></label><label>产业环节<select value={group} onChange={e => setGroup(e.target.value)}>{groups.map(g => <option key={g}>{g}</option>)}</select></label></div>
       <p role="status">显示 {filtered.length} / {companies.length} 家</p>

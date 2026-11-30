@@ -51,7 +51,7 @@
 .human-life__markdown .md-table-wrap { overflow-x: auto; }
 .human-life__markdown table { border-collapse: collapse; width: 100%; font-size: 14px; }
 .human-life__markdown th, .human-life__markdown td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); min-width: 110px; }
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .human-life__layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .human-life__header { margin-bottom: 28px; }
   .human-life__guide { order: 2; border-top: 1px solid var(--border-subtle); padding-top: 28px; }
