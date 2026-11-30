@@ -81,7 +81,7 @@ export default defineConfig({
     // 需要 localStorage 等浏览器能力的 .ts 测试在文件首行写 `// @vitest-environment jsdom`。
     projects: [
       { extends: true, test: { name: 'dom', environment: 'jsdom', include: ['src/**/*.test.tsx'] } },
-      { extends: true, test: { name: 'node', environment: 'node', include: ['src/**/*.test.ts', 'vite-plugins/**/*.test.js'] } },
+      { extends: true, test: { name: 'node', environment: 'node', include: ['src/**/*.test.ts', 'server/*.test.ts', 'vite-plugins/**/*.test.js'] } },
     ],
     passWithNoTests: true,
     globals: true,

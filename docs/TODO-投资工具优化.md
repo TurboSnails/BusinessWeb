@@ -106,7 +106,8 @@
 ### 其他
 
 - [x] 本机 `npm run test:scripts` 的「index-panorama 发布目录与源目录一致」失败（本机源目录与发布包不一致，CI 通过）：原因是源目录的 `data-bundle.js` 被 `.gitignore` 忽略，旧电脑留有以前刷新的本地副本，而发布包由 CI 每天更新。仓库一致性测试改为不比较这份不入库的副本（`check({ compareBundle: false })`），命令行 `index-panorama:check` 照旧比较（2026-12-01）。
-- [ ] `server/*.test.ts`（plan-sync、telegram、timing-digest、weekly-digest）不在 `vite.config.js` 的 vitest projects include 里，`npm test` 与 CI 都不跑。2026-12-01 改计划文档 v2 时用临时配置单独跑过 plan-sync（7 项通过）；要么加进 node project，要么挪到 src 下。
+- [x] `server/*.test.ts`（plan-sync、telegram、timing-digest、weekly-digest）不在 `vite.config.js` 的 vitest projects include 里，`npm test` 与 CI 都不跑。2026-12-01 改计划文档 v2 时用临时配置单独跑过 plan-sync（7 项通过）；要么加进 node project，要么挪到 src 下。
+  - 2026-12-01：`vite.config.js` node 项目 include 加 `server/*.test.ts`，4 个文件 22 项通过，`npm test` 与 CI 起都会跑。
 - [x] 第三方接口风险：A 股、港股行情几乎全依赖东财 push2/datacenter（带 ut token）、新浪、腾讯非公开接口，东财是单点故障；评估备用源。
   - 2026-12-01 评估完成：[docs/research/THIRD-PARTY-SOURCE-RISK-2026-12-01.md](research/THIRD-PARTY-SOURCE-RISK-2026-12-01.md)。28 个脚本只用东财无备用；最要紧的是 L-087、L-093 前推记录（漏一天补不回，且源已冻结在 SPEC）。
   - [ ] 后续：前推记录原始快照留档 + 第二读数只核对（需写 CLARIFY）；日 K 线腾讯备用、`ut` 参数集中（等 3.1 合并后做）。
