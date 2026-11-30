@@ -3,12 +3,15 @@
 // 不用 comprehensive-valuation-2026-10-22 冻结范围：冻结范围里的研究倍数已落后于站内公司数据。
 // 全部 5 个市场先写到临时目录，全部生成成功并通过 verify-company-valuations 后才替换正式文件，
 // 任一市场失败则保持原文件不动（数据新鲜度巡检会继续告警）。
+// 替换后按 dataset-specs/company.mjs 加统一外壳；除生成时间外内容没变时还原原文件（不产生无意义提交）。
 //
 // 用法：node scripts/rebuild-company-valuations.mjs --as-of YYYY-MM-DD
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { sameDatasetContent } from './lib/dataset-envelope.mjs'
+import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 
 const args = process.argv.slice(2)
 const asOf = args.includes('--as-of') ? args[args.indexOf('--as-of') + 1] : ''
@@ -47,8 +50,16 @@ try {
     for (const { market } of MARKETS) copyFileSync(join(backup, `${market}.json`), target(market))
     throw new Error(`verify-company-valuations 未通过，已还原原文件：${error.message}`)
   }
+  for (const { market } of MARKETS) {
+    const file = target(market)
+    const envelope = envelopeFor(file, JSON.parse(readFileSync(file, 'utf8')))
+    let previous = null
+    try { previous = JSON.parse(readFileSync(join(backup, `${market}.json`), 'utf8')) } catch { /* 首次生成 */ }
+    if (previous && sameDatasetContent(previous, envelope)) copyFileSync(join(backup, `${market}.json`), file)
+    else writeFileSync(file, serializeDataset(file, envelope))
+  }
   const dates = MARKETS.map(({ market }) => {
-    const doc = JSON.parse(readFileSync(target(market), 'utf8'))
+    const doc = JSON.parse(readFileSync(target(market), 'utf8')) // 外壳与原字段并列，records 照常读
     const latest = doc.records.map(r => r.price?.date).filter(Boolean).sort().at(-1) ?? '—'
     return `${market} 最新价格日 ${latest}`
   })

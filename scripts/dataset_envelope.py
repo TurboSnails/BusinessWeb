@@ -107,3 +107,13 @@ def write_enveloped(path, data, compact=False, indent=2):
             return
         if is_envelope(old) and _stable(old) == _stable(json.loads(path.read_text())):
             path.write_text(previous)
+
+
+def write_output(path, data, compact=False, indent=2):
+    """输出在仓库 public/data 下时按登记规则加外壳（write_enveloped），否则（临时目录等）原样写旧格式。
+    临时文件名可能与顶层文件同名（如 cn.json），不能按文件名套规则，由调用方（如 rebuild-company-valuations.mjs）替换后再加外壳。"""
+    path = Path(path)
+    if (Path(__file__).resolve().parents[1] / 'public' / 'data') in path.resolve().parents:
+        write_enveloped(path, data, compact=compact, indent=indent)
+    else:
+        write_json(path, data, compact=compact, indent=indent)

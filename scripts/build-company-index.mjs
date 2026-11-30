@@ -51,7 +51,7 @@ async function collectCompanies() {
     await writeFile(file, res.outputFiles[0].text)
     const { collect } = await import(pathToFileURL(file).href)
     const readJson = async relativePath => {
-      // 统一外壳：公司数组在 data 里（company-valuations 还没有外壳，原样返回）
+      // 统一外壳：公司数组在 data 里；company-valuations 外壳与原字段并列（records 照常读）
       try { return datasetPayload(JSON.parse(await readFile(join(ROOT, 'public/data', relativePath), 'utf8'))) } catch { return undefined }
     }
     return await collect(MARKETS, readJson)

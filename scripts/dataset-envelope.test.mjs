@@ -30,7 +30,10 @@ test('对象文件外壳与原字段并列；子目录同名文件不套用顶�
   assert.equal(env.status, 'complete')
   assert.ok(Array.isArray(env.snapshots))
   assert.equal('data' in env, false)
-  assert.equal(specFor('public/data/company-valuations/us.json'), null)
+  // 子目录文件按完整相对路径登记：估值覆盖层有自己的规则，不套用顶层公司库 us.json
+  assert.equal(specFor('public/data/company-valuations/us.json').shape, 'inline')
+  assert.equal(specFor('public/data/company-valuations/us.json').calendar, 'us')
+  assert.equal(specFor('public/data/company-valuations/zz.json'), null)
   assert.equal(specFor('/tmp/x/public/data/kpl-stock-600.json').shape, 'wrapped')
   assert.equal(specFor('signal-ledger-2027.json').calendar, 'days')
   assert.throws(() => envelopeFor('unknown.json', {}), /没有外壳规则/)

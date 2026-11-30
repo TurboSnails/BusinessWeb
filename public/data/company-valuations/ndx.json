@@ -1,6 +1,34 @@
 {
   "schemaVersion": 1,
+  "source": [
+    {
+      "id": "yahoo-batch",
+      "url": "research/data-refresh-2026-10-20/yahoo-quote-batch.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "research-ndx",
+      "url": "research/comprehensive-valuation-2026-10-22/universe-ndx.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "dcf-prefill",
+      "url": "data/dcf-prefill.json",
+      "fetchedAt": null
+    }
+  ],
   "asOf": "2026-11-29",
+  "generatedAt": "2026-11-30T19:24:01.743Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "us",
+  "units": {
+    "records[].price.value": "上市地币种（见 records[].price.currency）",
+    "records[].value.low|base|high": "上市地币种（每股）",
+    "records[].comparison.low|base|high": "ratio（估值 / 现价 − 1）"
+  },
+  "currency": "USD",
+  "status": "complete",
   "generatedBy": "scripts/build-company-valuations-us.py",
   "records": [
     {
@@ -19,7 +47,7 @@
       },
       "status": "conditional",
       "value": {
-        "low": 218.0,
+        "low": 218,
         "base": 317.09,
         "high": 356.72,
         "kind": "undated",
@@ -44,9 +72,9 @@
             "epsTrailingTwelveMonths": 19.56,
             "epsForward": 9.90902,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 32.0,
-              "high": 36.0
+              "low": 22,
+              "base": 32,
+              "high": 36
             },
             "researchScenarioEPS": {
               "low": 5.6,
@@ -62,7 +90,7 @@
             "dcfPrefillFY": "2025-12-31"
           },
           "values": [
-            218.0,
+            218,
             317.09,
             356.72
           ],
@@ -211,9 +239,9 @@
             "epsTrailingTwelveMonths": 2.53,
             "epsForward": 7.23736,
             "researchMultiples": {
-              "low": 35.0,
-              "base": 55.0,
-              "high": 65.0
+              "low": 35,
+              "base": 55,
+              "high": 65
             },
             "researchScenarioEPS": {
               "low": null,
@@ -378,9 +406,9 @@
             "epsTrailingTwelveMonths": 5.18,
             "epsForward": 5.5426736,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 20.0,
-              "high": 22.0
+              "low": 17,
+              "base": 20,
+              "high": 22
             },
             "researchScenarioEPS": {
               "low": null,
@@ -672,9 +700,9 @@
             "epsTrailingTwelveMonths": 1.82,
             "epsForward": 1.40605,
             "researchMultiples": {
-              "low": 45.0,
-              "base": 55.0,
-              "high": 60.0
+              "low": 45,
+              "base": 55,
+              "high": 60
             },
             "researchScenarioEPS": {
               "low": null,
@@ -1239,9 +1267,9 @@
             "epsTrailingTwelveMonths": 3.33,
             "epsForward": 4.69557,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 25.0,
-              "high": 30.0
+              "low": 17,
+              "base": 25,
+              "high": 30
             },
             "researchScenarioEPS": {
               "low": 3.7,

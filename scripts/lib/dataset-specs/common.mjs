@@ -6,6 +6,10 @@ export { maxIsoDate, maxIsoTime } from '../dataset-envelope.mjs'
 /** YYYY-MM-DD 或 null（接受 ISO 时间串，取日期部分） */
 export const isoDay = v => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : null)
 
+/** 落后于 asOf（或缺日期）的记录占比超过一成（与 ../dataset-specs.mjs 的 PARTIAL_SHARE、巡检 staleShare 一致）→ 该标 partial */
+export const mostlyBehind = (dates, asOf, share = 0.1) =>
+  Boolean(asOf && dates.length && dates.filter(d => !d || String(d).slice(0, 10) < asOf).length / dates.length > share)
+
 /** 一条来源；url / fetchedAt 不知道时写 null */
 export const src = (id, url = null, fetchedAt = null) => ({ id, url, fetchedAt })
 

@@ -1,6 +1,49 @@
 {
   "schemaVersion": 1,
+  "source": [
+    {
+      "id": "snap-us",
+      "url": "src/data/companyMarketSnapshot.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "yahoo-batch",
+      "url": "research/data-refresh-2026-10-20/yahoo-quote-batch.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "research-us",
+      "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "lynch",
+      "url": "data/lynch.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "dcf-prefill",
+      "url": "data/dcf-prefill.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "dcf-auto",
+      "url": "data/dcf-auto.json",
+      "fetchedAt": null
+    }
+  ],
   "asOf": "2026-11-29",
+  "generatedAt": "2026-11-30T19:24:01.753Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "us",
+  "units": {
+    "records[].price.value": "上市地币种（见 records[].price.currency）",
+    "records[].value.low|base|high": "上市地币种（每股）",
+    "records[].comparison.low|base|high": "ratio（估值 / 现价 − 1）"
+  },
+  "currency": "USD",
+  "status": "complete",
   "generatedBy": "scripts/build-company-valuations-us.py",
   "records": [
     {
@@ -44,14 +87,14 @@
             "epsTrailingTwelveMonths": 19.16,
             "epsForward": 24.22781,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 29.0,
-              "high": 32.0
+              "low": 22,
+              "base": 29,
+              "high": 32
             },
             "researchScenarioEPS": {
               "low": 17.5,
-              "base": 20.0,
-              "high": 23.0
+              "base": 20,
+              "high": 23
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -240,14 +283,14 @@
             "epsTrailingTwelveMonths": 9.38,
             "epsForward": 16.60528,
             "researchMultiples": {
-              "low": 20.0,
-              "base": 28.0,
-              "high": 32.0
+              "low": 20,
+              "base": 28,
+              "high": 32
             },
             "researchScenarioEPS": {
-              "low": 8.0,
+              "low": 8,
               "base": 10.5,
-              "high": 13.0
+              "high": 13
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -437,9 +480,9 @@
             "epsTrailingTwelveMonths": 7.83,
             "epsForward": 19.33252,
             "researchMultiples": {
-              "low": 24.0,
-              "base": 32.0,
-              "high": 36.0
+              "low": 24,
+              "base": 32,
+              "high": 36
             },
             "researchScenarioEPS": {
               "low": 9.5,
@@ -631,14 +674,14 @@
             "epsTrailingTwelveMonths": 18.06,
             "epsForward": 27.40718,
             "researchMultiples": {
-              "low": 10.0,
-              "base": 14.0,
-              "high": 18.0
+              "low": 10,
+              "base": 14,
+              "high": 18
             },
             "researchScenarioEPS": {
               "low": 17.5,
               "base": 19.5,
-              "high": 22.0
+              "high": 22
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -827,9 +870,9 @@
             "epsTrailingTwelveMonths": 2.37,
             "epsForward": 3.6457,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 32.0,
-              "high": 38.0
+              "low": 22,
+              "base": 32,
+              "high": 38
             },
             "researchScenarioEPS": {
               "low": 2.2,
@@ -1023,13 +1066,13 @@
             "epsTrailingTwelveMonths": 11.4,
             "epsForward": 15.14575,
             "researchMultiples": {
-              "low": 16.0,
-              "base": 21.0,
-              "high": 24.0
+              "low": 16,
+              "base": 21,
+              "high": 24
             },
             "researchScenarioEPS": {
-              "low": 9.0,
-              "base": 11.0,
+              "low": 9,
+              "base": 11,
               "high": 12.5
             },
             "forwardYearBound": false,
@@ -1219,9 +1262,9 @@
             "epsTrailingTwelveMonths": 3.97,
             "epsForward": 6.037,
             "researchMultiples": {
-              "low": 35.0,
-              "base": 52.0,
-              "high": 60.0
+              "low": 35,
+              "base": 52,
+              "high": 60
             },
             "researchScenarioEPS": {
               "low": 3.4,
@@ -1415,13 +1458,13 @@
             "epsTrailingTwelveMonths": 5.18,
             "epsForward": 9.84527,
             "researchMultiples": {
-              "low": 35.0,
-              "base": 50.0,
-              "high": 58.0
+              "low": 35,
+              "base": 50,
+              "high": 58
             },
             "researchScenarioEPS": {
               "low": 5.2,
-              "base": 6.0,
+              "base": 6,
               "high": 7.2
             },
             "forwardYearBound": false,
@@ -1611,9 +1654,9 @@
             "epsTrailingTwelveMonths": 8.04,
             "epsForward": 11.76091,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 30.0,
-              "high": 33.0
+              "low": 22,
+              "base": 30,
+              "high": 33
             },
             "researchScenarioEPS": {
               "low": 6.8,
@@ -1775,7 +1818,7 @@
       "currency": "USD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 346.0,
+        "value": 346,
         "date": "2026-11-27",
         "currency": "USD",
         "source": "snap-us"
@@ -1791,7 +1834,7 @@
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 346.0,
+        "priceValue": 346,
         "priceDate": "2026-11-27",
         "low": 0.49,
         "base": 1.07,
@@ -1807,20 +1850,20 @@
             "epsTrailingTwelveMonths": 10.61,
             "epsForward": 19.85602,
             "researchMultiples": {
-              "low": 26.0,
-              "base": 36.0,
-              "high": 40.0
+              "low": 26,
+              "base": 36,
+              "high": 40
             },
             "researchScenarioEPS": {
               "low": 8.5,
-              "base": 11.0,
+              "base": 11,
               "high": 13.5
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
             "yahooTrailingPE": 32.610744,
             "yahooForwardPE": 17.425446,
-            "priceUsed": 346.0,
+            "priceUsed": 346,
             "dcfPrefillAnnualEPS": 10.35,
             "dcfPrefillFY": "2026-10-31"
           },
@@ -2004,13 +2047,13 @@
             "epsTrailingTwelveMonths": 13.06,
             "epsForward": 24.7743,
             "researchMultiples": {
-              "low": 24.0,
-              "base": 35.0,
-              "high": 40.0
+              "low": 24,
+              "base": 35,
+              "high": 40
             },
             "researchScenarioEPS": {
-              "low": 11.0,
-              "base": 14.0,
+              "low": 11,
+              "base": 14,
               "high": 17.5
             },
             "forwardYearBound": false,
@@ -2039,7 +2082,7 @@
           "inputs": {
             "growthPercent": 45,
             "yahooForwardPE": 12.998955,
-            "currentForwardPEComputed": 13.0
+            "currentForwardPEComputed": 13
           },
           "values": null,
           "sourceIds": [
@@ -2201,14 +2244,14 @@
             "epsTrailingTwelveMonths": 6.71,
             "epsForward": 12.25681,
             "researchMultiples": {
-              "low": 26.0,
-              "base": 38.0,
-              "high": 42.0
+              "low": 26,
+              "base": 38,
+              "high": 42
             },
             "researchScenarioEPS": {
-              "low": 6.0,
-              "base": 8.0,
-              "high": 10.0
+              "low": 6,
+              "base": 8,
+              "high": 10
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -2558,14 +2601,14 @@
             "epsTrailingTwelveMonths": 19.31,
             "epsForward": 46.64835,
             "researchMultiples": {
-              "low": 35.0,
-              "base": 55.0,
-              "high": 62.0
+              "low": 35,
+              "base": 55,
+              "high": 62
             },
             "researchScenarioEPS": {
               "low": 17.5,
-              "base": 22.0,
-              "high": 27.0
+              "base": 22,
+              "high": 27
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -2746,9 +2789,9 @@
             "epsTrailingTwelveMonths": 9.05,
             "epsForward": 10.57273,
             "researchMultiples": {
-              "low": 25.0,
-              "base": 33.0,
-              "high": 37.0
+              "low": 25,
+              "base": 33,
+              "high": 37
             },
             "researchScenarioEPS": {
               "low": 8.6,
@@ -2942,14 +2985,14 @@
             "epsTrailingTwelveMonths": 36.32,
             "epsForward": 50.94805,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 16.0,
-              "high": 22.0
+              "low": 12,
+              "base": 16,
+              "high": 22
             },
             "researchScenarioEPS": {
-              "low": 28.0,
-              "base": 32.0,
-              "high": 40.0
+              "low": 28,
+              "base": 32,
+              "high": 40
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -3138,9 +3181,9 @@
             "epsTrailingTwelveMonths": 4.19,
             "epsForward": 7.08928,
             "researchMultiples": {
-              "low": 28.0,
-              "base": 40.0,
-              "high": 44.0
+              "low": 28,
+              "base": 40,
+              "high": 44
             },
             "researchScenarioEPS": {
               "low": 3.8,
@@ -3335,13 +3378,13 @@
             "epsTrailingTwelveMonths": 8.7,
             "epsForward": 12.16034,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 35.0,
-              "high": 40.0
+              "low": 22,
+              "base": 35,
+              "high": 40
             },
             "researchScenarioEPS": {
-              "low": 7.0,
-              "base": 10.0,
+              "low": 7,
+              "base": 10,
               "high": 12.5
             },
             "forwardYearBound": false,
@@ -3531,13 +3574,13 @@
             "epsTrailingTwelveMonths": 17.57,
             "epsForward": 25.8987,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 17.0,
-              "high": 22.0
+              "low": 12,
+              "base": 17,
+              "high": 22
             },
             "researchScenarioEPS": {
-              "low": 15.0,
-              "base": 18.0,
+              "low": 15,
+              "base": 18,
               "high": 20.5
             },
             "forwardYearBound": false,
@@ -3727,12 +3770,12 @@
             "epsTrailingTwelveMonths": 13.25,
             "epsForward": 18.356,
             "researchMultiples": {
-              "low": 15.0,
-              "base": 21.0,
-              "high": 24.0
+              "low": 15,
+              "base": 21,
+              "high": 24
             },
             "researchScenarioEPS": {
-              "low": 9.0,
+              "low": 9,
               "base": 11.5,
               "high": 13.5
             },
@@ -3923,14 +3966,14 @@
             "epsTrailingTwelveMonths": 10.7,
             "epsForward": 11.46437,
             "researchMultiples": {
-              "low": 19.0,
-              "base": 26.0,
-              "high": 30.0
+              "low": 19,
+              "base": 26,
+              "high": 30
             },
             "researchScenarioEPS": {
-              "low": 9.0,
+              "low": 9,
               "base": 10.6,
-              "high": 12.0
+              "high": 12
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -4119,14 +4162,14 @@
             "epsTrailingTwelveMonths": 8.97,
             "epsForward": 10.02396,
             "researchMultiples": {
-              "low": 13.0,
-              "base": 20.0,
-              "high": 24.0
+              "low": 13,
+              "base": 20,
+              "high": 24
             },
             "researchScenarioEPS": {
-              "low": 6.0,
+              "low": 6,
               "base": 7.6,
-              "high": 9.0
+              "high": 9
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -4315,14 +4358,14 @@
             "epsTrailingTwelveMonths": 12.52,
             "epsForward": 19.5491,
             "researchMultiples": {
-              "low": 24.0,
-              "base": 31.0,
-              "high": 35.0
+              "low": 24,
+              "base": 31,
+              "high": 35
             },
             "researchScenarioEPS": {
-              "low": 12.0,
+              "low": 12,
               "base": 13.6,
-              "high": 15.0
+              "high": 15
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -4511,9 +4554,9 @@
             "epsTrailingTwelveMonths": 3.06,
             "epsForward": 3.90142,
             "researchMultiples": {
-              "low": 30.0,
-              "base": 45.0,
-              "high": 55.0
+              "low": 30,
+              "base": 45,
+              "high": 55
             },
             "researchScenarioEPS": {
               "low": 2.8,
@@ -4707,9 +4750,9 @@
             "epsTrailingTwelveMonths": 3.87,
             "epsForward": 6.04935,
             "researchMultiples": {
-              "low": 19.0,
-              "base": 27.0,
-              "high": 31.0
+              "low": 19,
+              "base": 27,
+              "high": 31
             },
             "researchScenarioEPS": {
               "low": 3.3,
@@ -5077,9 +5120,9 @@
             "epsTrailingTwelveMonths": 10.99,
             "epsForward": 16.03378,
             "researchMultiples": {
-              "low": 14.0,
-              "base": 21.0,
-              "high": 25.0
+              "low": 14,
+              "base": 21,
+              "high": 25
             },
             "researchScenarioEPS": {
               "low": 8.5,
@@ -5273,12 +5316,12 @@
             "epsTrailingTwelveMonths": 8.98,
             "epsForward": 14.26408,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 25.0,
-              "high": 30.0
+              "low": 17,
+              "base": 25,
+              "high": 30
             },
             "researchScenarioEPS": {
-              "low": 7.0,
+              "low": 7,
               "base": 8.6,
               "high": 9.8
             },
@@ -5643,9 +5686,9 @@
             "epsTrailingTwelveMonths": 12.52,
             "epsForward": 20.07787,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 30.0,
-              "high": 34.0
+              "low": 22,
+              "base": 30,
+              "high": 34
             },
             "researchScenarioEPS": {
               "low": 11.5,
@@ -5825,14 +5868,14 @@
             "epsTrailingTwelveMonths": 19.07,
             "epsForward": 64.32727,
             "researchMultiples": {
-              "low": 15.0,
-              "base": 30.0,
-              "high": 34.0
+              "low": 15,
+              "base": 30,
+              "high": 34
             },
             "researchScenarioEPS": {
-              "low": 14.0,
-              "base": 24.0,
-              "high": 30.0
+              "low": 14,
+              "base": 24,
+              "high": 30
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -6013,13 +6056,13 @@
             "epsTrailingTwelveMonths": 4.68,
             "epsForward": 17.60696,
             "researchMultiples": {
-              "low": 30.0,
-              "base": 50.0,
-              "high": 55.0
+              "low": 30,
+              "base": 50,
+              "high": 55
             },
             "researchScenarioEPS": {
-              "low": 6.0,
-              "base": 10.0,
+              "low": 6,
+              "base": 10,
               "high": 13.5
             },
             "forwardYearBound": false,
@@ -6210,9 +6253,9 @@
             "epsTrailingTwelveMonths": 2.59,
             "epsForward": 4.55067,
             "researchMultiples": {
-              "low": 32.0,
-              "base": 50.0,
-              "high": 58.0
+              "low": 32,
+              "base": 50,
+              "high": 58
             },
             "researchScenarioEPS": {
               "low": 2.3,
@@ -6755,14 +6798,14 @@
             "epsTrailingTwelveMonths": 25.31,
             "epsForward": 34.55364,
             "researchMultiples": {
-              "low": 13.0,
-              "base": 20.0,
-              "high": 24.0
+              "low": 13,
+              "base": 20,
+              "high": 24
             },
             "researchScenarioEPS": {
-              "low": 16.0,
-              "base": 23.0,
-              "high": 30.0
+              "low": 16,
+              "base": 23,
+              "high": 30
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -6938,9 +6981,9 @@
             "epsTrailingTwelveMonths": 1.39,
             "epsForward": 4.80519,
             "researchMultiples": {
-              "low": 40.0,
-              "base": 60.0,
-              "high": 75.0
+              "low": 40,
+              "base": 60,
+              "high": 75
             },
             "researchScenarioEPS": {
               "low": 1.4,
@@ -7102,7 +7145,7 @@
       "status": "conditional",
       "value": {
         "low": 182.73,
-        "base": 268.0,
+        "base": 268,
         "high": 304.54,
         "kind": "undated",
         "date": null,
@@ -7126,9 +7169,9 @@
             "epsTrailingTwelveMonths": 13.5,
             "epsForward": 12.1817,
             "researchMultiples": {
-              "low": 15.0,
-              "base": 22.0,
-              "high": 25.0
+              "low": 15,
+              "base": 22,
+              "high": 25
             },
             "researchScenarioEPS": {
               "low": 6.5,
@@ -7145,7 +7188,7 @@
           },
           "values": [
             182.73,
-            268.0,
+            268,
             304.54
           ],
           "sourceIds": [
@@ -7308,9 +7351,9 @@
             "epsTrailingTwelveMonths": 1.71,
             "epsForward": 4.72989,
             "researchMultiples": {
-              "low": 18.0,
-              "base": 28.0,
-              "high": 32.0
+              "low": 18,
+              "base": 28,
+              "high": 32
             },
             "researchScenarioEPS": {
               "low": 1.6,
@@ -7339,7 +7382,7 @@
           "inputs": {
             "growthPercent": 123,
             "yahooForwardPE": 14.004554,
-            "currentForwardPEComputed": 14.0
+            "currentForwardPEComputed": 14
           },
           "values": null,
           "sourceIds": [
@@ -7670,12 +7713,12 @@
             "epsTrailingTwelveMonths": 6.58,
             "epsForward": 11.05881,
             "researchMultiples": {
-              "low": 14.0,
-              "base": 22.0,
-              "high": 26.0
+              "low": 14,
+              "base": 22,
+              "high": 26
             },
             "researchScenarioEPS": {
-              "low": 5.0,
+              "low": 5,
               "base": 6.8,
               "high": 8.5
             },
@@ -8041,13 +8084,13 @@
             "epsTrailingTwelveMonths": 3.07,
             "epsForward": 5.97156,
             "researchMultiples": {
-              "low": 13.0,
-              "base": 20.0,
-              "high": 22.0
+              "low": 13,
+              "base": 20,
+              "high": 22
             },
             "researchScenarioEPS": {
-              "low": 2.0,
-              "base": 3.0,
+              "low": 2,
+              "base": 3,
               "high": 4.2
             },
             "forwardYearBound": false,
@@ -8238,14 +8281,14 @@
             "epsTrailingTwelveMonths": 7.42,
             "epsForward": 11.17005,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 26.0,
-              "high": 30.0
+              "low": 17,
+              "base": 26,
+              "high": 30
             },
             "researchScenarioEPS": {
               "low": 6.5,
               "base": 8.3,
-              "high": 10.0
+              "high": 10
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -8608,9 +8651,9 @@
             "epsTrailingTwelveMonths": 2.7,
             "epsForward": 3.37009,
             "researchMultiples": {
-              "low": 8.0,
-              "base": 11.0,
-              "high": 13.0
+              "low": 8,
+              "base": 11,
+              "high": 13
             },
             "researchScenarioEPS": {
               "low": 2.2,
@@ -8804,14 +8847,14 @@
             "epsTrailingTwelveMonths": 4.83,
             "epsForward": 6.94506,
             "researchMultiples": {
-              "low": 8.0,
-              "base": 11.0,
-              "high": 14.0
+              "low": 8,
+              "base": 11,
+              "high": 14
             },
             "researchScenarioEPS": {
               "low": 2.5,
               "base": 4.5,
-              "high": 6.0
+              "high": 6
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -8987,9 +9030,9 @@
             "epsTrailingTwelveMonths": 1.14,
             "epsForward": 7.51069,
             "researchMultiples": {
-              "low": 18.0,
-              "base": 30.0,
-              "high": 35.0
+              "low": 18,
+              "base": 30,
+              "high": 35
             },
             "researchScenarioEPS": {
               "low": 0.9,
@@ -9161,9 +9204,9 @@
             "epsTrailingTwelveMonths": 1.33,
             "epsForward": 4.4194,
             "researchMultiples": {
-              "low": 28.0,
-              "base": 40.0,
-              "high": 45.0
+              "low": 28,
+              "base": 40,
+              "high": 45
             },
             "researchScenarioEPS": {
               "low": 1.3,
@@ -9523,14 +9566,14 @@
             "epsTrailingTwelveMonths": 30.81,
             "epsForward": 51.07757,
             "researchMultiples": {
-              "low": 24.0,
-              "base": 30.0,
-              "high": 34.0
+              "low": 24,
+              "base": 30,
+              "high": 34
             },
             "researchScenarioEPS": {
-              "low": 38.0,
-              "base": 47.0,
-              "high": 58.0
+              "low": 38,
+              "base": 47,
+              "high": 58
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -9719,9 +9762,9 @@
             "epsTrailingTwelveMonths": 8.27,
             "epsForward": 12.46953,
             "researchMultiples": {
-              "low": 26.0,
-              "base": 32.0,
-              "high": 37.0
+              "low": 26,
+              "base": 32,
+              "high": 37
             },
             "researchScenarioEPS": {
               "low": 10.5,
@@ -9902,7 +9945,7 @@
         "priceValue": 291.88,
         "priceDate": "2026-11-27",
         "low": -0.11,
-        "base": 0.0,
+        "base": 0,
         "high": 0.06
       },
       "methods": [
@@ -9915,14 +9958,14 @@
             "epsTrailingTwelveMonths": 5.82,
             "epsForward": 16.21775,
             "researchMultiples": {
-              "low": 16.0,
-              "base": 18.0,
-              "high": 19.0
+              "low": 16,
+              "base": 18,
+              "high": 19
             },
             "researchScenarioEPS": {
               "low": 12.8,
               "base": 13.97,
-              "high": 15.0
+              "high": 15
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -9950,7 +9993,7 @@
           "inputs": {
             "growthPercent": 340,
             "yahooForwardPE": 17.997564,
-            "currentForwardPEComputed": 18.0
+            "currentForwardPEComputed": 18
           },
           "values": null,
           "sourceIds": [
@@ -10111,14 +10154,14 @@
             "epsTrailingTwelveMonths": 17.43,
             "epsForward": 25.12565,
             "researchMultiples": {
-              "low": 15.0,
-              "base": 17.0,
-              "high": 18.0
+              "low": 15,
+              "base": 17,
+              "high": 18
             },
             "researchScenarioEPS": {
               "low": 20.5,
               "base": 22.9,
-              "high": 25.0
+              "high": 25
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -10307,14 +10350,14 @@
             "epsTrailingTwelveMonths": 2.31,
             "epsForward": 16.24017,
             "researchMultiples": {
-              "low": 11.0,
-              "base": 14.0,
-              "high": 16.0
+              "low": 11,
+              "base": 14,
+              "high": 16
             },
             "researchScenarioEPS": {
               "low": 11.5,
               "base": 13.5,
-              "high": 16.0
+              "high": 16
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -10503,9 +10546,9 @@
             "epsTrailingTwelveMonths": 4.48,
             "epsForward": 6.68891,
             "researchMultiples": {
-              "low": 8.0,
-              "base": 9.0,
-              "high": 10.0
+              "low": 8,
+              "base": 9,
+              "high": 10
             },
             "researchScenarioEPS": {
               "low": 6.2,
@@ -10667,7 +10710,7 @@
       "currency": "USD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 177.0,
+        "value": 177,
         "date": "2026-11-27",
         "currency": "USD",
         "source": "snap-us"
@@ -10685,9 +10728,9 @@
             "epsTrailingTwelveMonths": -3.13,
             "epsForward": 10.12271,
             "researchMultiples": {
-              "low": 18.0,
-              "base": 19.0,
-              "high": 20.0
+              "low": 18,
+              "base": 19,
+              "high": 20
             },
             "researchScenarioEPS": {
               "low": 7.7,
@@ -10698,7 +10741,7 @@
             "researchScenarioCount": 3,
             "yahooTrailingPE": null,
             "yahooForwardPE": 17.485435,
-            "priceUsed": 177.0,
+            "priceUsed": 177,
             "dcfPrefillAnnualEPS": 6.86,
             "dcfPrefillFY": "2025-12-31"
           },
@@ -10873,14 +10916,14 @@
             "epsTrailingTwelveMonths": 1.96,
             "epsForward": 8.58426,
             "researchMultiples": {
-              "low": 20.0,
-              "base": 23.0,
-              "high": 25.0
+              "low": 20,
+              "base": 23,
+              "high": 25
             },
             "researchScenarioEPS": {
               "low": 4.8,
-              "base": 6.0,
-              "high": 7.0
+              "base": 6,
+              "high": 7
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -11069,9 +11112,9 @@
             "epsTrailingTwelveMonths": 6.63,
             "epsForward": 11.61196,
             "researchMultiples": {
-              "low": 20.0,
-              "base": 23.0,
-              "high": 24.0
+              "low": 20,
+              "base": 23,
+              "high": 24
             },
             "researchScenarioEPS": {
               "low": 10.8,
@@ -11265,14 +11308,14 @@
             "epsTrailingTwelveMonths": 0.99,
             "epsForward": 8.96297,
             "researchMultiples": {
-              "low": 15.0,
-              "base": 18.0,
-              "high": 20.0
+              "low": 15,
+              "base": 18,
+              "high": 20
             },
             "researchScenarioEPS": {
               "low": 6.2,
               "base": 7.6,
-              "high": 9.0
+              "high": 9
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -11636,8 +11679,8 @@
             "epsForward": 2.95325,
             "researchMultiples": {
               "low": 8.5,
-              "base": 10.0,
-              "high": 11.0
+              "base": 10,
+              "high": 11
             },
             "researchScenarioEPS": {
               "low": 2.45,
@@ -11807,7 +11850,7 @@
       "status": "conditional",
       "value": {
         "low": 902.34,
-        "base": 1155.0,
+        "base": 1155,
         "high": 1299.37,
         "kind": "undated",
         "date": null,
@@ -11832,13 +11875,13 @@
             "epsForward": 72.18748,
             "researchMultiples": {
               "low": 12.5,
-              "base": 16.0,
-              "high": 18.0
+              "base": 16,
+              "high": 18
             },
             "researchScenarioEPS": {
-              "low": 56.0,
-              "base": 60.0,
-              "high": 72.0
+              "low": 56,
+              "base": 60,
+              "high": 72
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -11850,7 +11893,7 @@
           },
           "values": [
             902.34,
-            1155.0,
+            1155,
             1299.37
           ],
           "sourceIds": [
@@ -12027,14 +12070,14 @@
             "epsTrailingTwelveMonths": 15.54,
             "epsForward": 19.91716,
             "researchMultiples": {
-              "low": 24.0,
-              "base": 27.0,
-              "high": 30.0
+              "low": 24,
+              "base": 27,
+              "high": 30
             },
             "researchScenarioEPS": {
               "low": 17.5,
               "base": 21.5,
-              "high": 26.0
+              "high": 26
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -12209,9 +12252,9 @@
             "epsTrailingTwelveMonths": -0.54,
             "epsForward": 2.83407,
             "researchMultiples": {
-              "low": 5.0,
-              "base": 7.0,
-              "high": 8.0
+              "low": 5,
+              "base": 7,
+              "high": 8
             },
             "researchScenarioEPS": {
               "low": 2.1,
@@ -12569,9 +12612,9 @@
             "epsTrailingTwelveMonths": 2.68,
             "epsForward": 5.9303,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 21.0,
-              "high": 23.0
+              "low": 17,
+              "base": 21,
+              "high": 23
             },
             "researchScenarioEPS": {
               "low": 5.35,
@@ -12765,9 +12808,9 @@
             "epsTrailingTwelveMonths": 2.38,
             "epsForward": 3.12576,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 16.0,
-              "high": 19.0
+              "low": 12,
+              "base": 16,
+              "high": 19
             },
             "researchScenarioEPS": {
               "low": 2.95,
@@ -12959,9 +13002,9 @@
             "epsTrailingTwelveMonths": 2.55,
             "epsForward": 3.14043,
             "researchMultiples": {
-              "low": 25.0,
-              "base": 33.0,
-              "high": 36.0
+              "low": 25,
+              "base": 33,
+              "high": 36
             },
             "researchScenarioEPS": {
               "low": 2.35,
@@ -13123,7 +13166,7 @@
       "currency": "USD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 106.0,
+        "value": 106,
         "date": "2026-11-27",
         "currency": "USD",
         "source": "snap-us"
@@ -13139,7 +13182,7 @@
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 106.0,
+        "priceValue": 106,
         "priceDate": "2026-11-27",
         "low": -0.29,
         "base": -0.1,
@@ -13155,20 +13198,20 @@
             "epsTrailingTwelveMonths": 1.72,
             "epsForward": 3.40347,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 28.0,
-              "high": 32.0
+              "low": 22,
+              "base": 28,
+              "high": 32
             },
             "researchScenarioEPS": {
               "low": 2.8,
-              "base": 3.0,
+              "base": 3,
               "high": 3.4
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
             "yahooTrailingPE": 61.627907,
             "yahooForwardPE": 31.144684,
-            "priceUsed": 106.0,
+            "priceUsed": 106,
             "dcfPrefillAnnualEPS": 1.87,
             "dcfPrefillFY": "2025-12-31"
           },
@@ -13351,9 +13394,9 @@
             "epsTrailingTwelveMonths": 4.8,
             "epsForward": 5.5025,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 16.0,
-              "high": 18.0
+              "low": 12,
+              "base": 16,
+              "high": 18
             },
             "researchScenarioEPS": {
               "low": 4.5,
@@ -13522,7 +13565,7 @@
       },
       "status": "conditional",
       "value": {
-        "low": 473.0,
+        "low": 473,
         "base": 591.25,
         "high": 675.72,
         "kind": "undated",
@@ -13547,14 +13590,14 @@
             "epsTrailingTwelveMonths": 14.84,
             "epsForward": 16.8929,
             "researchMultiples": {
-              "low": 28.0,
-              "base": 35.0,
-              "high": 40.0
+              "low": 28,
+              "base": 35,
+              "high": 40
             },
             "researchScenarioEPS": {
               "low": 13.5,
-              "base": 15.0,
-              "high": 16.0
+              "base": 15,
+              "high": 16
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -13565,7 +13608,7 @@
             "dcfPrefillFY": "2025-12-31"
           },
           "values": [
-            473.0,
+            473,
             591.25,
             675.72
           ],
@@ -13743,13 +13786,13 @@
             "epsTrailingTwelveMonths": 5.2,
             "epsForward": 6.30461,
             "researchMultiples": {
-              "low": 14.0,
-              "base": 17.0,
-              "high": 19.0
+              "low": 14,
+              "base": 17,
+              "high": 19
             },
             "researchScenarioEPS": {
               "low": 5.7,
-              "base": 6.0,
+              "base": 6,
               "high": 6.4
             },
             "forwardYearBound": false,
@@ -13939,9 +13982,9 @@
             "epsTrailingTwelveMonths": 6.12,
             "epsForward": 7.91061,
             "researchMultiples": {
-              "low": 18.0,
-              "base": 24.0,
-              "high": 27.0
+              "low": 18,
+              "base": 24,
+              "high": 27
             },
             "researchScenarioEPS": {
               "low": 5.6,
@@ -14135,14 +14178,14 @@
             "epsTrailingTwelveMonths": 10.86,
             "epsForward": 13.22631,
             "researchMultiples": {
-              "low": 16.0,
-              "base": 22.0,
-              "high": 25.0
+              "low": 16,
+              "base": 22,
+              "high": 25
             },
             "researchScenarioEPS": {
               "low": 11.4,
               "base": 12.1,
-              "high": 13.0
+              "high": 13
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -14331,9 +14374,9 @@
             "epsTrailingTwelveMonths": 2.26,
             "epsForward": 5.95638,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 25.0,
-              "high": 27.0
+              "low": 22,
+              "base": 25,
+              "high": 27
             },
             "researchScenarioEPS": {
               "low": 4.9,
@@ -14514,7 +14557,7 @@
         "priceValue": 261.2,
         "priceDate": "2026-11-27",
         "low": -0.19,
-        "base": 0.0,
+        "base": 0,
         "high": 0.14
       },
       "methods": [
@@ -14527,9 +14570,9 @@
             "epsTrailingTwelveMonths": 8.43,
             "epsForward": 12.45502,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 21.0,
-              "high": 24.0
+              "low": 17,
+              "base": 21,
+              "high": 24
             },
             "researchScenarioEPS": {
               "low": 10.7,
@@ -14723,14 +14766,14 @@
             "epsTrailingTwelveMonths": 9.39,
             "epsForward": 16.2881,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 21.0,
-              "high": 24.0
+              "low": 17,
+              "base": 21,
+              "high": 24
             },
             "researchScenarioEPS": {
               "low": 14.5,
-              "base": 15.0,
-              "high": 16.0
+              "base": 15,
+              "high": 16
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -14919,9 +14962,9 @@
             "epsTrailingTwelveMonths": 3.96,
             "epsForward": 8.96245,
             "researchMultiples": {
-              "low": 10.0,
-              "base": 12.0,
-              "high": 14.0
+              "low": 10,
+              "base": 12,
+              "high": 14
             },
             "researchScenarioEPS": {
               "low": 7.9,
@@ -15115,14 +15158,14 @@
             "epsTrailingTwelveMonths": 6.88,
             "epsForward": 12.28784,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 21.0,
-              "high": 24.0
+              "low": 17,
+              "base": 21,
+              "high": 24
             },
             "researchScenarioEPS": {
               "low": 7.2,
               "base": 8.15,
-              "high": 9.0
+              "high": 9
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -15311,9 +15354,9 @@
             "epsTrailingTwelveMonths": 2.91,
             "epsForward": 4.69251,
             "researchMultiples": {
-              "low": 10.0,
-              "base": 12.0,
-              "high": 14.0
+              "low": 10,
+              "base": 12,
+              "high": 14
             },
             "researchScenarioEPS": {
               "low": 4.55,
@@ -15507,12 +15550,12 @@
             "epsTrailingTwelveMonths": 0.89,
             "epsForward": 7.57546,
             "researchMultiples": {
-              "low": 11.0,
-              "base": 15.0,
-              "high": 17.0
+              "low": 11,
+              "base": 15,
+              "high": 17
             },
             "researchScenarioEPS": {
-              "low": 6.0,
+              "low": 6,
               "base": 6.65,
               "high": 7.2
             },
@@ -15703,9 +15746,9 @@
             "epsTrailingTwelveMonths": 0.93,
             "epsForward": 12.96877,
             "researchMultiples": {
-              "low": 19.0,
+              "low": 19,
               "base": 24.5,
-              "high": 27.0
+              "high": 27
             },
             "researchScenarioEPS": {
               "low": 10.5,
@@ -15885,13 +15928,13 @@
             "epsTrailingTwelveMonths": -1.21,
             "epsForward": 2.04551,
             "researchMultiples": {
-              "low": 9.0,
-              "base": 12.0,
-              "high": 14.0
+              "low": 9,
+              "base": 12,
+              "high": 14
             },
             "researchScenarioEPS": {
               "low": 1.55,
-              "base": 2.0,
+              "base": 2,
               "high": 2.25
             },
             "forwardYearBound": false,
@@ -16073,14 +16116,14 @@
             "epsTrailingTwelveMonths": 5.02,
             "epsForward": 14.226,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 15.0,
-              "high": 17.0
+              "low": 12,
+              "base": 15,
+              "high": 17
             },
             "researchScenarioEPS": {
               "low": 11.3,
-              "base": 13.0,
-              "high": 14.0
+              "base": 13,
+              "high": 14
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -16269,9 +16312,9 @@
             "epsTrailingTwelveMonths": 8.91,
             "epsForward": 10.39347,
             "researchMultiples": {
-              "low": 28.0,
-              "base": 37.0,
-              "high": 42.0
+              "low": 28,
+              "base": 37,
+              "high": 42
             },
             "researchScenarioEPS": {
               "low": 7.8,
@@ -16465,9 +16508,9 @@
             "epsTrailingTwelveMonths": 5.2,
             "epsForward": 7.54969,
             "researchMultiples": {
-              "low": 18.0,
-              "base": 24.0,
-              "high": 28.0
+              "low": 18,
+              "base": 24,
+              "high": 28
             },
             "researchScenarioEPS": {
               "low": 5.6,
@@ -16661,14 +16704,14 @@
             "epsTrailingTwelveMonths": 22.74,
             "epsForward": 33.28301,
             "researchMultiples": {
-              "low": 9.0,
-              "base": 11.0,
-              "high": 13.0
+              "low": 9,
+              "base": 11,
+              "high": 13
             },
             "researchScenarioEPS": {
-              "low": 25.0,
-              "base": 30.0,
-              "high": 33.0
+              "low": 25,
+              "base": 30,
+              "high": 33
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -16857,9 +16900,9 @@
             "epsTrailingTwelveMonths": 8.16,
             "epsForward": 14.18223,
             "researchMultiples": {
-              "low": 18.0,
-              "base": 20.0,
-              "high": 23.0
+              "low": 18,
+              "base": 20,
+              "high": 23
             },
             "researchScenarioEPS": {
               "low": 10.2,
@@ -17053,14 +17096,14 @@
             "epsTrailingTwelveMonths": 38.77,
             "epsForward": 52.55193,
             "researchMultiples": {
-              "low": 19.0,
-              "base": 22.0,
-              "high": 25.0
+              "low": 19,
+              "base": 22,
+              "high": 25
             },
             "researchScenarioEPS": {
-              "low": 36.0,
-              "base": 45.0,
-              "high": 49.0
+              "low": 36,
+              "base": 45,
+              "high": 49
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -17249,9 +17292,9 @@
             "epsTrailingTwelveMonths": 6.08,
             "epsForward": 9.31871,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 25.0,
-              "high": 28.0
+              "low": 22,
+              "base": 25,
+              "high": 28
             },
             "researchScenarioEPS": {
               "low": 8.2,
@@ -17445,9 +17488,9 @@
             "epsTrailingTwelveMonths": 5.81,
             "epsForward": 6.18268,
             "researchMultiples": {
-              "low": 30.0,
-              "base": 40.0,
-              "high": 48.0
+              "low": 30,
+              "base": 40,
+              "high": 48
             },
             "researchScenarioEPS": {
               "low": 4.9,
@@ -17641,14 +17684,14 @@
             "epsTrailingTwelveMonths": 46.07,
             "epsForward": 53.2235,
             "researchMultiples": {
-              "low": 24.0,
-              "base": 30.0,
-              "high": 33.0
+              "low": 24,
+              "base": 30,
+              "high": 33
             },
             "researchScenarioEPS": {
-              "low": 47.0,
-              "base": 53.0,
-              "high": 57.0
+              "low": 47,
+              "base": 53,
+              "high": 57
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -18009,12 +18052,12 @@
             "epsTrailingTwelveMonths": 18.96,
             "epsForward": 27.77296,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 27.0,
-              "high": 30.0
+              "low": 22,
+              "base": 27,
+              "high": 30
             },
             "researchScenarioEPS": {
-              "low": 24.0,
+              "low": 24,
               "base": 27.5,
               "high": 29.8
             },
@@ -18191,7 +18234,7 @@
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
         "priceValue": 460.88,
         "priceDate": "2026-11-27",
-        "low": 0.0,
+        "low": 0,
         "base": 0.07,
         "high": 0.18
       },
@@ -18205,14 +18248,14 @@
             "epsTrailingTwelveMonths": 2.42,
             "epsForward": 16.5121,
             "researchMultiples": {
-              "low": 28.0,
-              "base": 30.0,
-              "high": 33.0
+              "low": 28,
+              "base": 30,
+              "high": 33
             },
             "researchScenarioEPS": {
-              "low": 12.0,
+              "low": 12,
               "base": 15.5,
-              "high": 17.0
+              "high": 17
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -18401,14 +18444,14 @@
             "epsTrailingTwelveMonths": 6.09,
             "epsForward": 10.25629,
             "researchMultiples": {
-              "low": 24.0,
-              "base": 30.0,
-              "high": 34.0
+              "low": 24,
+              "base": 30,
+              "high": 34
             },
             "researchScenarioEPS": {
               "low": 7.6,
               "base": 9.6,
-              "high": 11.0
+              "high": 11
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -18584,13 +18627,13 @@
             "epsForward": 14.4442,
             "researchMultiples": {
               "low": null,
-              "base": 19.0,
+              "base": 19,
               "high": null
             },
             "researchScenarioEPS": {
-              "low": 11.0,
+              "low": 11,
               "base": 12.5,
-              "high": 14.0
+              "high": 14
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -18771,14 +18814,14 @@
             "epsTrailingTwelveMonths": 17.96,
             "epsForward": 21.73789,
             "researchMultiples": {
-              "low": 14.0,
-              "base": 17.0,
-              "high": 19.0
+              "low": 14,
+              "base": 17,
+              "high": 19
             },
             "researchScenarioEPS": {
-              "low": 17.0,
+              "low": 17,
               "base": 19.8,
-              "high": 22.0
+              "high": 22
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -18967,9 +19010,9 @@
             "epsTrailingTwelveMonths": 3.67,
             "epsForward": 5.99894,
             "researchMultiples": {
-              "low": 13.0,
-              "base": 16.0,
-              "high": 18.0
+              "low": 13,
+              "base": 16,
+              "high": 18
             },
             "researchScenarioEPS": {
               "low": 4.8,
@@ -19163,12 +19206,12 @@
             "epsTrailingTwelveMonths": 24.31,
             "epsForward": 25.57306,
             "researchMultiples": {
-              "low": 13.0,
+              "low": 13,
               "base": 14.5,
-              "high": 16.0
+              "high": 16
             },
             "researchScenarioEPS": {
-              "low": 21.0,
+              "low": 21,
               "base": 24.5,
               "high": 27.3
             },
@@ -19359,8 +19402,8 @@
             "epsTrailingTwelveMonths": 4.24,
             "epsForward": 5.1801,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 13.0,
+              "low": 12,
+              "base": 13,
               "high": 14.5
             },
             "researchScenarioEPS": {
@@ -19555,12 +19598,12 @@
             "epsTrailingTwelveMonths": 7.09,
             "epsForward": 7.99661,
             "researchMultiples": {
-              "low": 11.0,
+              "low": 11,
               "base": 12.5,
-              "high": 14.0
+              "high": 14
             },
             "researchScenarioEPS": {
-              "low": 6.0,
+              "low": 6,
               "base": 7.3,
               "high": 8.2
             },
@@ -19751,9 +19794,9 @@
             "epsTrailingTwelveMonths": 12.61,
             "epsForward": 13.63812,
             "researchMultiples": {
-              "low": 13.0,
-              "base": 15.0,
-              "high": 17.0
+              "low": 13,
+              "base": 15,
+              "high": 17
             },
             "researchScenarioEPS": {
               "low": 9.5,
@@ -19947,14 +19990,14 @@
             "epsTrailingTwelveMonths": 69.55,
             "epsForward": 74.34921,
             "researchMultiples": {
-              "low": 11.0,
-              "base": 13.0,
-              "high": 15.0
+              "low": 11,
+              "base": 13,
+              "high": 15
             },
             "researchScenarioEPS": {
-              "low": 50.0,
-              "base": 65.0,
-              "high": 78.0
+              "low": 50,
+              "base": 65,
+              "high": 78
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -20143,12 +20186,12 @@
             "epsTrailingTwelveMonths": 5.01,
             "epsForward": 6.49837,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 15.0,
-              "high": 16.0
+              "low": 12,
+              "base": 15,
+              "high": 16
             },
             "researchScenarioEPS": {
-              "low": 4.0,
+              "low": 4,
               "base": 4.8,
               "high": 5.5
             },
@@ -20339,9 +20382,9 @@
             "epsTrailingTwelveMonths": 3,
             "epsForward": 4.96579,
             "researchMultiples": {
-              "low": 11.0,
+              "low": 11,
               "base": 14.75,
-              "high": 16.0
+              "high": 16
             },
             "researchScenarioEPS": {
               "low": 3.5,
@@ -20536,7 +20579,7 @@
             "epsForward": 1.74837,
             "researchMultiples": {
               "low": 11.7,
-              "base": 15.0,
+              "base": 15,
               "high": 15.5
             },
             "researchScenarioEPS": {
@@ -20731,9 +20774,9 @@
             "epsTrailingTwelveMonths": 1.85,
             "epsForward": 2.17569,
             "researchMultiples": {
-              "low": 10.0,
-              "base": 13.0,
-              "high": 14.0
+              "low": 10,
+              "base": 13,
+              "high": 14
             },
             "researchScenarioEPS": {
               "low": 1.5,
@@ -20927,14 +20970,14 @@
             "epsTrailingTwelveMonths": 19.26,
             "epsForward": 21.09701,
             "researchMultiples": {
-              "low": 10.0,
+              "low": 10,
               "base": 11.6,
-              "high": 13.0
+              "high": 13
             },
             "researchScenarioEPS": {
               "low": 17.5,
               "base": 20.5,
-              "high": 23.0
+              "high": 23
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -21123,9 +21166,9 @@
             "epsTrailingTwelveMonths": 2.58,
             "epsForward": 2.84918,
             "researchMultiples": {
-              "low": 10.0,
-              "base": 12.0,
-              "high": 13.0
+              "low": 10,
+              "base": 12,
+              "high": 13
             },
             "researchScenarioEPS": {
               "low": 2.2,
@@ -21306,12 +21349,12 @@
             "epsForward": 21.34477,
             "researchMultiples": {
               "low": null,
-              "base": 13.0,
+              "base": 13,
               "high": null
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 20.0,
+              "base": 20,
               "high": null
             },
             "forwardYearBound": false,
@@ -21477,7 +21520,7 @@
             "epsForward": 4.88998,
             "researchMultiples": {
               "low": null,
-              "base": 12.0,
+              "base": 12,
               "high": null
             },
             "researchScenarioEPS": {
@@ -21648,7 +21691,7 @@
             "epsForward": 5.86054,
             "researchMultiples": {
               "low": null,
-              "base": 12.0,
+              "base": 12,
               "high": null
             },
             "researchScenarioEPS": {
@@ -21821,7 +21864,7 @@
             "epsForward": 20.21491,
             "researchMultiples": {
               "low": null,
-              "base": 18.0,
+              "base": 18,
               "high": null
             },
             "researchScenarioEPS": {
@@ -21999,7 +22042,7 @@
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 22.0,
+              "base": 22,
               "high": null
             },
             "forwardYearBound": false,
@@ -22172,7 +22215,7 @@
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 30.0,
+              "base": 30,
               "high": null
             },
             "forwardYearBound": false,
@@ -22340,12 +22383,12 @@
             "epsForward": 29.47139,
             "researchMultiples": {
               "low": null,
-              "base": 12.0,
+              "base": 12,
               "high": null
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 29.0,
+              "base": 29,
               "high": null
             },
             "forwardYearBound": false,
@@ -22513,12 +22556,12 @@
             "epsForward": 28.55811,
             "researchMultiples": {
               "low": null,
-              "base": 10.0,
+              "base": 10,
               "high": null
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 23.0,
+              "base": 23,
               "high": null
             },
             "forwardYearBound": false,
@@ -22686,12 +22729,12 @@
             "epsForward": 7.80469,
             "researchMultiples": {
               "low": null,
-              "base": 12.0,
+              "base": 12,
               "high": null
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 8.0,
+              "base": 8,
               "high": null
             },
             "forwardYearBound": false,
@@ -22859,7 +22902,7 @@
             "epsForward": 11.19238,
             "researchMultiples": {
               "low": null,
-              "base": 12.0,
+              "base": 12,
               "high": null
             },
             "researchScenarioEPS": {
@@ -23032,7 +23075,7 @@
             "epsForward": 13.70021,
             "researchMultiples": {
               "low": null,
-              "base": 9.0,
+              "base": 9,
               "high": null
             },
             "researchScenarioEPS": {
@@ -23205,12 +23248,12 @@
             "epsForward": 8.75114,
             "researchMultiples": {
               "low": null,
-              "base": 11.0,
+              "base": 11,
               "high": null
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 8.0,
+              "base": 8,
               "high": null
             },
             "forwardYearBound": false,
@@ -23378,7 +23421,7 @@
             "epsForward": 9.97957,
             "researchMultiples": {
               "low": null,
-              "base": 10.0,
+              "base": 10,
               "high": null
             },
             "researchScenarioEPS": {
@@ -23551,12 +23594,12 @@
             "epsForward": 10.43919,
             "researchMultiples": {
               "low": null,
-              "base": 18.0,
+              "base": 18,
               "high": null
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 9.0,
+              "base": 9,
               "high": null
             },
             "forwardYearBound": false,
@@ -23724,12 +23767,12 @@
             "epsForward": 15.53166,
             "researchMultiples": {
               "low": null,
-              "base": 15.0,
+              "base": 15,
               "high": null
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 13.0,
+              "base": 13,
               "high": null
             },
             "forwardYearBound": false,
@@ -23897,12 +23940,12 @@
             "epsForward": 10.10192,
             "researchMultiples": {
               "low": null,
-              "base": 11.0,
+              "base": 11,
               "high": null
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 10.0,
+              "base": 10,
               "high": null
             },
             "forwardYearBound": false,
@@ -24070,7 +24113,7 @@
             "epsForward": 3.63514,
             "researchMultiples": {
               "low": null,
-              "base": 12.0,
+              "base": 12,
               "high": null
             },
             "researchScenarioEPS": {
@@ -24243,12 +24286,12 @@
             "epsForward": 64.94982,
             "researchMultiples": {
               "low": null,
-              "base": 22.0,
+              "base": 22,
               "high": null
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 55.0,
+              "base": 55,
               "high": null
             },
             "forwardYearBound": false,
@@ -24589,7 +24632,7 @@
             "epsForward": 10.59299,
             "researchMultiples": {
               "low": null,
-              "base": 14.0,
+              "base": 14,
               "high": null
             },
             "researchScenarioEPS": {
@@ -24762,7 +24805,7 @@
             "epsForward": 6.97946,
             "researchMultiples": {
               "low": null,
-              "base": 25.0,
+              "base": 25,
               "high": null
             },
             "researchScenarioEPS": {
@@ -24935,7 +24978,7 @@
             "epsForward": 8.94344,
             "researchMultiples": {
               "low": null,
-              "base": 21.0,
+              "base": 21,
               "high": null
             },
             "researchScenarioEPS": {
@@ -25108,7 +25151,7 @@
             "epsForward": 13.25335,
             "researchMultiples": {
               "low": null,
-              "base": 24.0,
+              "base": 24,
               "high": null
             },
             "researchScenarioEPS": {
@@ -25454,12 +25497,12 @@
             "epsForward": 18.59578,
             "researchMultiples": {
               "low": null,
-              "base": 27.0,
+              "base": 27,
               "high": null
             },
             "researchScenarioEPS": {
               "low": null,
-              "base": 18.0,
+              "base": 18,
               "high": null
             },
             "forwardYearBound": false,
@@ -25627,7 +25670,7 @@
             "epsForward": 15.54373,
             "researchMultiples": {
               "low": null,
-              "base": 22.0,
+              "base": 22,
               "high": null
             },
             "researchScenarioEPS": {
@@ -25813,14 +25856,14 @@
             "epsTrailingTwelveMonths": 12.47,
             "epsForward": 17.13258,
             "researchMultiples": {
-              "low": 24.0,
-              "base": 29.0,
-              "high": 34.0
+              "low": 24,
+              "base": 29,
+              "high": 34
             },
             "researchScenarioEPS": {
               "low": 11.5,
               "base": 12.6,
-              "high": 14.0
+              "high": 14
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -26009,14 +26052,14 @@
             "epsTrailingTwelveMonths": 19.11,
             "epsForward": 23.16095,
             "researchMultiples": {
-              "low": 24.0,
-              "base": 30.0,
-              "high": 35.0
+              "low": 24,
+              "base": 30,
+              "high": 35
             },
             "researchScenarioEPS": {
               "low": 17.5,
-              "base": 19.0,
-              "high": 21.0
+              "base": 19,
+              "high": 21
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -26203,9 +26246,9 @@
             "epsTrailingTwelveMonths": 5.24,
             "epsForward": 5.90358,
             "researchMultiples": {
-              "low": 7.0,
-              "base": 11.0,
-              "high": 15.0
+              "low": 7,
+              "base": 11,
+              "high": 15
             },
             "researchScenarioEPS": {
               "low": 4.5,
@@ -26399,12 +26442,12 @@
             "epsTrailingTwelveMonths": 0.76,
             "epsForward": 5.38408,
             "researchMultiples": {
-              "low": 14.0,
-              "base": 20.0,
-              "high": 27.0
+              "low": 14,
+              "base": 20,
+              "high": 27
             },
             "researchScenarioEPS": {
-              "low": 3.0,
+              "low": 3,
               "base": 3.6,
               "high": 4.3
             },
@@ -26595,14 +26638,14 @@
             "epsTrailingTwelveMonths": 18.35,
             "epsForward": 31.83618,
             "researchMultiples": {
-              "low": 11.0,
-              "base": 15.0,
-              "high": 19.0
+              "low": 11,
+              "base": 15,
+              "high": 19
             },
             "researchScenarioEPS": {
-              "low": 22.0,
+              "low": 22,
               "base": 25.5,
-              "high": 29.0
+              "high": 29
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -26791,9 +26834,9 @@
             "epsTrailingTwelveMonths": 6.69,
             "epsForward": 5.43046,
             "researchMultiples": {
-              "low": 5.0,
-              "base": 7.0,
-              "high": 10.0
+              "low": 5,
+              "base": 7,
+              "high": 10
             },
             "researchScenarioEPS": {
               "low": 5.2,
@@ -26973,13 +27016,13 @@
             "epsTrailingTwelveMonths": -7.6,
             "epsForward": 7.97069,
             "researchMultiples": {
-              "low": 6.0,
-              "base": 8.0,
-              "high": 10.0
+              "low": 6,
+              "base": 8,
+              "high": 10
             },
             "researchScenarioEPS": {
               "low": 5.8,
-              "base": 7.0,
+              "base": 7,
               "high": 8.2
             },
             "forwardYearBound": false,
@@ -27146,7 +27189,7 @@
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
         "priceValue": 97.04,
         "priceDate": "2026-11-27",
-        "low": 0.0,
+        "low": 0,
         "base": 0.34,
         "high": 0.67
       },
@@ -27160,14 +27203,14 @@
             "epsTrailingTwelveMonths": 0.56,
             "epsForward": 16.21557,
             "researchMultiples": {
-              "low": 6.0,
-              "base": 8.0,
-              "high": 10.0
+              "low": 6,
+              "base": 8,
+              "high": 10
             },
             "researchScenarioEPS": {
-              "low": 9.0,
-              "base": 11.0,
-              "high": 13.0
+              "low": 9,
+              "base": 11,
+              "high": 13
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -27356,9 +27399,9 @@
             "epsTrailingTwelveMonths": 7.3,
             "epsForward": 7.99786,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 21.0,
-              "high": 25.0
+              "low": 17,
+              "base": 21,
+              "high": 25
             },
             "researchScenarioEPS": {
               "low": 6.3,
@@ -27552,9 +27595,9 @@
             "epsTrailingTwelveMonths": 3.73,
             "epsForward": 4.74885,
             "researchMultiples": {
-              "low": 20.0,
-              "base": 25.0,
-              "high": 29.0
+              "low": 20,
+              "base": 25,
+              "high": 29
             },
             "researchScenarioEPS": {
               "low": 3.9,
@@ -27748,14 +27791,14 @@
             "epsTrailingTwelveMonths": 18.91,
             "epsForward": 22.42579,
             "researchMultiples": {
-              "low": 23.0,
-              "base": 29.0,
-              "high": 34.0
+              "low": 23,
+              "base": 29,
+              "high": 34
             },
             "researchScenarioEPS": {
-              "low": 17.0,
+              "low": 17,
               "base": 19.5,
-              "high": 22.0
+              "high": 22
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -27942,14 +27985,14 @@
             "epsTrailingTwelveMonths": 14.51,
             "epsForward": 21.73754,
             "researchMultiples": {
-              "low": 14.0,
-              "base": 18.0,
-              "high": 22.0
+              "low": 14,
+              "base": 18,
+              "high": 22
             },
             "researchScenarioEPS": {
-              "low": 13.0,
+              "low": 13,
               "base": 15.5,
-              "high": 18.0
+              "high": 18
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -28460,7 +28503,7 @@
       "status": "conditional",
       "value": {
         "low": 240.37,
-        "base": 295.0,
+        "base": 295,
         "high": 349.63,
         "kind": "undated",
         "date": null,
@@ -28484,14 +28527,14 @@
             "epsTrailingTwelveMonths": 12.86,
             "epsForward": 10.92608,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 27.0,
-              "high": 32.0
+              "low": 22,
+              "base": 27,
+              "high": 32
             },
             "researchScenarioEPS": {
               "low": 7.5,
               "base": 9.5,
-              "high": 12.0
+              "high": 12
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -28503,7 +28546,7 @@
           },
           "values": [
             240.37,
-            295.0,
+            295,
             349.63
           ],
           "sourceIds": [
@@ -28680,9 +28723,9 @@
             "epsTrailingTwelveMonths": 4.49,
             "epsForward": 6.88078,
             "researchMultiples": {
-              "low": 15.0,
-              "base": 19.0,
-              "high": 22.0
+              "low": 15,
+              "base": 19,
+              "high": 22
             },
             "researchScenarioEPS": {
               "low": 4.5,
@@ -28864,7 +28907,7 @@
         "priceDate": "2026-11-27",
         "low": -0.31,
         "base": -0.13,
-        "high": -0.0
+        "high": 0
       },
       "methods": [
         {
@@ -28876,14 +28919,14 @@
             "epsTrailingTwelveMonths": 14.4,
             "epsForward": 15.68792,
             "researchMultiples": {
-              "low": 16.0,
-              "base": 20.0,
-              "high": 23.0
+              "low": 16,
+              "base": 20,
+              "high": 23
             },
             "researchScenarioEPS": {
               "low": 13.5,
-              "base": 15.0,
-              "high": 17.0
+              "base": 15,
+              "high": 17
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -29072,12 +29115,12 @@
             "epsTrailingTwelveMonths": 11.96,
             "epsForward": 12.73316,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 16.0,
-              "high": 19.0
+              "low": 12,
+              "base": 16,
+              "high": 19
             },
             "researchScenarioEPS": {
-              "low": 11.0,
+              "low": 11,
               "base": 12.25,
               "high": 13.5
             },
@@ -29268,14 +29311,14 @@
             "epsTrailingTwelveMonths": 10.19,
             "epsForward": 10.42203,
             "researchMultiples": {
-              "low": 15.0,
-              "base": 20.0,
-              "high": 24.0
+              "low": 15,
+              "base": 20,
+              "high": 24
             },
             "researchScenarioEPS": {
               "low": 8.5,
               "base": 9.5,
-              "high": 11.0
+              "high": 11
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -29464,9 +29507,9 @@
             "epsTrailingTwelveMonths": 27.44,
             "epsForward": 32.12882,
             "researchMultiples": {
-              "low": 15.0,
-              "base": 19.0,
-              "high": 23.0
+              "low": 15,
+              "base": 19,
+              "high": 23
             },
             "researchScenarioEPS": {
               "low": 28.85,
@@ -29499,7 +29542,7 @@
           "inputs": {
             "growthPercent": 5,
             "yahooForwardPE": 19.997623,
-            "currentForwardPEComputed": 20.0
+            "currentForwardPEComputed": 20
           },
           "values": null,
           "sourceIds": [
@@ -29660,9 +29703,9 @@
             "epsTrailingTwelveMonths": 1.84,
             "epsForward": 2.0573,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 17.0,
-              "high": 22.0
+              "low": 12,
+              "base": 17,
+              "high": 22
             },
             "researchScenarioEPS": {
               "low": 1.83,
@@ -29856,9 +29899,9 @@
             "epsTrailingTwelveMonths": 7.12,
             "epsForward": 7.36461,
             "researchMultiples": {
-              "low": 10.0,
+              "low": 10,
               "base": 13.5,
-              "high": 16.0
+              "high": 16
             },
             "researchScenarioEPS": {
               "low": 6.8,
@@ -31444,13 +31487,13 @@
             "epsTrailingTwelveMonths": 12.6,
             "epsForward": 13.65322,
             "researchMultiples": {
-              "low": 16.0,
-              "base": 20.0,
-              "high": 23.0
+              "low": 16,
+              "base": 20,
+              "high": 23
             },
             "researchScenarioEPS": {
-              "low": 11.0,
-              "base": 13.0,
+              "low": 11,
+              "base": 13,
               "high": 14.5
             },
             "forwardYearBound": false,
@@ -31640,13 +31683,13 @@
             "epsTrailingTwelveMonths": 2.23,
             "epsForward": 3.72509,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 28.0,
-              "high": 32.0
+              "low": 22,
+              "base": 28,
+              "high": 32
             },
             "researchScenarioEPS": {
               "low": 2.35,
-              "base": 3.0,
+              "base": 3,
               "high": 3.5
             },
             "forwardYearBound": false,
@@ -32010,9 +32053,9 @@
             "epsTrailingTwelveMonths": 1.07,
             "epsForward": 1.32336,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 29.0,
-              "high": 35.0
+              "low": 22,
+              "base": 29,
+              "high": 35
             },
             "researchScenarioEPS": {
               "low": 0.95,
@@ -32206,14 +32249,14 @@
             "epsTrailingTwelveMonths": 17.99,
             "epsForward": 20.61332,
             "researchMultiples": {
-              "low": 13.0,
-              "base": 17.0,
-              "high": 20.0
+              "low": 13,
+              "base": 17,
+              "high": 20
             },
             "researchScenarioEPS": {
-              "low": 16.0,
-              "base": 19.0,
-              "high": 22.0
+              "low": 16,
+              "base": 19,
+              "high": 22
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -32402,14 +32445,14 @@
             "epsTrailingTwelveMonths": 10.6,
             "epsForward": 12.40058,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 20.0,
-              "high": 22.0
+              "low": 17,
+              "base": 20,
+              "high": 22
             },
             "researchScenarioEPS": {
               "low": 10.35,
               "base": 11.4,
-              "high": 13.0
+              "high": 13
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -32566,7 +32609,7 @@
       "currency": "USD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 400.0,
+        "value": 400,
         "date": "2026-11-27",
         "currency": "USD",
         "source": "snap-us"
@@ -32597,7 +32640,7 @@
             "researchScenarioCount": 0,
             "yahooTrailingPE": 416.6667,
             "yahooForwardPE": 184.86168,
-            "priceUsed": 400.0,
+            "priceUsed": 400,
             "dcfPrefillAnnualEPS": 0.96,
             "dcfPrefillFY": "2025-12-31"
           },
@@ -33118,9 +33161,9 @@
             "epsTrailingTwelveMonths": 3.63,
             "epsForward": 6.02773,
             "researchMultiples": {
-              "low": 6.0,
-              "base": 9.0,
-              "high": 11.0
+              "low": 6,
+              "base": 9,
+              "high": 11
             },
             "researchScenarioEPS": {
               "low": 5.8,
@@ -33282,7 +33325,7 @@
       "currency": "USD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 124.0,
+        "value": 124,
         "date": "2026-11-27",
         "currency": "USD",
         "source": "snap-us"
@@ -33298,7 +33341,7 @@
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 124.0,
+        "priceValue": 124,
         "priceDate": "2026-11-27",
         "low": -0.15,
         "base": 0.12,
@@ -33314,20 +33357,20 @@
             "epsTrailingTwelveMonths": 0.26,
             "epsForward": 8.13937,
             "researchMultiples": {
-              "low": 13.0,
-              "base": 17.0,
-              "high": 20.0
+              "low": 13,
+              "base": 17,
+              "high": 20
             },
             "researchScenarioEPS": {
               "low": 7.2,
               "base": 8.3,
-              "high": 9.0
+              "high": 9
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
             "yahooTrailingPE": 476.9231,
             "yahooForwardPE": 15.234594,
-            "priceUsed": 124.0,
+            "priceUsed": 124,
             "dcfPrefillAnnualEPS": 0.48,
             "dcfPrefillFY": "2025-12-31"
           },
@@ -33510,14 +33553,14 @@
             "epsTrailingTwelveMonths": 153.94,
             "epsForward": 192.11119,
             "researchMultiples": {
-              "low": 16.0,
-              "base": 20.0,
-              "high": 23.0
+              "low": 16,
+              "base": 20,
+              "high": 23
             },
             "researchScenarioEPS": {
-              "low": 140.0,
-              "base": 158.0,
-              "high": 175.0
+              "low": 140,
+              "base": 158,
+              "high": 175
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -33706,14 +33749,14 @@
             "epsTrailingTwelveMonths": 3.25,
             "epsForward": 3.66682,
             "researchMultiples": {
-              "low": 20.0,
-              "base": 25.0,
-              "high": 29.0
+              "low": 20,
+              "base": 25,
+              "high": 29
             },
             "researchScenarioEPS": {
               "low": 3.25,
               "base": 3.65,
-              "high": 4.0
+              "high": 4
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -33902,14 +33945,14 @@
             "epsTrailingTwelveMonths": 2.14,
             "epsForward": 2.14211,
             "researchMultiples": {
-              "low": 20.0,
-              "base": 28.0,
-              "high": 36.0
+              "low": 20,
+              "base": 28,
+              "high": 36
             },
             "researchScenarioEPS": {
               "low": 1.7,
               "base": 2.24,
-              "high": 3.0
+              "high": 3
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -34098,9 +34141,9 @@
             "epsTrailingTwelveMonths": 5.55,
             "epsForward": 6.3591,
             "researchMultiples": {
-              "low": 22.0,
-              "base": 28.0,
-              "high": 33.0
+              "low": 22,
+              "base": 28,
+              "high": 33
             },
             "researchScenarioEPS": {
               "low": 4.8,
@@ -35353,7 +35396,7 @@
           "inputs": {
             "growthPercent": 33,
             "yahooForwardPE": 11.997512,
-            "currentForwardPEComputed": 12.0
+            "currentForwardPEComputed": 12
           },
           "values": null,
           "sourceIds": [
@@ -35510,12 +35553,12 @@
             "epsTrailingTwelveMonths": 2.53,
             "epsForward": 3.06599,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 15.0,
-              "high": 17.0
+              "low": 12,
+              "base": 15,
+              "high": 17
             },
             "researchScenarioEPS": {
-              "low": 2.0,
+              "low": 2,
               "base": 2.7,
               "high": 3.2
             },
@@ -35706,9 +35749,9 @@
             "epsTrailingTwelveMonths": 2.65,
             "epsForward": 1.40553,
             "researchMultiples": {
-              "low": 13.0,
-              "base": 15.0,
-              "high": 17.0
+              "low": 13,
+              "base": 15,
+              "high": 17
             },
             "researchScenarioEPS": {
               "low": 1.2,
@@ -35902,9 +35945,9 @@
             "epsTrailingTwelveMonths": 3.54,
             "epsForward": 4.27766,
             "researchMultiples": {
-              "low": 14.0,
-              "base": 17.0,
-              "high": 19.0
+              "low": 14,
+              "base": 17,
+              "high": 19
             },
             "researchScenarioEPS": {
               "low": 3.2,
@@ -36098,12 +36141,12 @@
             "epsTrailingTwelveMonths": 10.11,
             "epsForward": 10.80315,
             "researchMultiples": {
-              "low": 11.0,
+              "low": 11,
               "base": 12.5,
-              "high": 14.0
+              "high": 14
             },
             "researchScenarioEPS": {
-              "low": 9.0,
+              "low": 9,
               "base": 11.57,
               "high": 13.2
             },
@@ -36282,7 +36325,7 @@
         "priceDate": "2026-11-27",
         "low": -0.24,
         "base": -0.06,
-        "high": -0.0
+        "high": 0
       },
       "methods": [
         {
@@ -36294,9 +36337,9 @@
             "epsTrailingTwelveMonths": 5.28,
             "epsForward": 5.06314,
             "researchMultiples": {
-              "low": 13.0,
-              "base": 16.0,
-              "high": 17.0
+              "low": 13,
+              "base": 16,
+              "high": 17
             },
             "researchScenarioEPS": {
               "low": 4.2,
@@ -36329,7 +36372,7 @@
           "inputs": {
             "growthPercent": -48,
             "yahooForwardPE": 17.003283,
-            "currentForwardPEComputed": 17.0
+            "currentForwardPEComputed": 17
           },
           "values": null,
           "sourceIds": [
@@ -36491,7 +36534,7 @@
             "epsForward": 9.40916,
             "researchMultiples": {
               "low": 10.5,
-              "base": 12.0,
+              "base": 12,
               "high": 13.5
             },
             "researchScenarioEPS": {
@@ -36686,14 +36729,14 @@
             "epsTrailingTwelveMonths": 362.81,
             "epsForward": 346.36853,
             "researchMultiples": {
-              "low": 14.0,
-              "base": 16.0,
-              "high": 17.0
+              "low": 14,
+              "base": 16,
+              "high": 17
             },
             "researchScenarioEPS": {
-              "low": 330.0,
+              "low": 330,
               "base": 400.62,
-              "high": 460.0
+              "high": 460
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -36883,7 +36926,7 @@
             "epsForward": 6.9895,
             "researchMultiples": {
               "low": 12.5,
-              "base": 15.0,
+              "base": 15,
               "high": 16.5
             },
             "researchScenarioEPS": {
@@ -37053,7 +37096,7 @@
       },
       "status": "conditional",
       "value": {
-        "low": 76.0,
+        "low": 76,
         "base": 88.02,
         "high": 96.5,
         "kind": "undated",
@@ -37096,7 +37139,7 @@
             "dcfPrefillFY": "2025-12-31"
           },
           "values": [
-            76.0,
+            76,
             88.02,
             96.5
           ],
@@ -37276,7 +37319,7 @@
             "researchMultiples": {
               "low": 13.3,
               "base": 15.5,
-              "high": 17.0
+              "high": 17
             },
             "researchScenarioEPS": {
               "low": 8.65,
@@ -37470,7 +37513,7 @@
             "epsTrailingTwelveMonths": 1.1,
             "epsForward": 1.29857,
             "researchMultiples": {
-              "low": 28.0,
+              "low": 28,
               "base": 34.4,
               "high": 38.6
             },
@@ -37664,9 +37707,9 @@
             "epsTrailingTwelveMonths": 1.1,
             "epsForward": 2.52741,
             "researchMultiples": {
-              "low": 11.0,
-              "base": 13.0,
-              "high": 15.0
+              "low": 11,
+              "base": 13,
+              "high": 15
             },
             "researchScenarioEPS": {
               "low": 2.1,
@@ -37860,9 +37903,9 @@
             "epsTrailingTwelveMonths": 3.17,
             "epsForward": 3.36316,
             "researchMultiples": {
-              "low": 16.0,
-              "base": 19.0,
-              "high": 22.0
+              "low": 16,
+              "base": 19,
+              "high": 22
             },
             "researchScenarioEPS": {
               "low": 3.05,
@@ -38043,7 +38086,7 @@
             "epsForward": 3.14332,
             "researchMultiples": {
               "low": null,
-              "base": 11.0,
+              "base": 11,
               "high": null
             },
             "researchScenarioEPS": {
@@ -38230,9 +38273,9 @@
             "epsTrailingTwelveMonths": 8.85,
             "epsForward": 9.46918,
             "researchMultiples": {
-              "low": 16.0,
-              "base": 18.0,
-              "high": 21.0
+              "low": 16,
+              "base": 18,
+              "high": 21
             },
             "researchScenarioEPS": {
               "low": 8.2,
@@ -38426,9 +38469,9 @@
             "epsTrailingTwelveMonths": 0.62,
             "epsForward": 1.57325,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 14.0,
-              "high": 15.0
+              "low": 12,
+              "base": 14,
+              "high": 15
             },
             "researchScenarioEPS": {
               "low": 1.3,
@@ -38608,9 +38651,9 @@
             "epsTrailingTwelveMonths": -2.93,
             "epsForward": 2.0426,
             "researchMultiples": {
-              "low": 9.0,
-              "base": 11.0,
-              "high": 13.0
+              "low": 9,
+              "base": 11,
+              "high": 13
             },
             "researchScenarioEPS": {
               "low": 1.85,
@@ -38796,9 +38839,9 @@
             "epsTrailingTwelveMonths": 5.53,
             "epsForward": 3.21389,
             "researchMultiples": {
-              "low": 13.0,
-              "base": 16.0,
-              "high": 19.0
+              "low": 13,
+              "base": 16,
+              "high": 19
             },
             "researchScenarioEPS": {
               "low": 2.95,
@@ -38992,13 +39035,13 @@
             "epsTrailingTwelveMonths": 2.14,
             "epsForward": 11.04069,
             "researchMultiples": {
-              "low": 10.0,
-              "base": 11.0,
-              "high": 13.0
+              "low": 10,
+              "base": 11,
+              "high": 13
             },
             "researchScenarioEPS": {
               "low": 9.8,
-              "base": 11.0,
+              "base": 11,
               "high": 11.8
             },
             "forwardYearBound": false,
@@ -39188,9 +39231,9 @@
             "epsTrailingTwelveMonths": 1.27,
             "epsForward": 4.74696,
             "researchMultiples": {
-              "low": 12.0,
-              "base": 13.0,
-              "high": 15.0
+              "low": 12,
+              "base": 13,
+              "high": 15
             },
             "researchScenarioEPS": {
               "low": 3.3,
@@ -40072,8 +40115,8 @@
             "epsForward": 6.90127,
             "researchMultiples": {
               "low": 11.6,
-              "base": 20.0,
-              "high": 23.0
+              "base": 20,
+              "high": 23
             },
             "researchScenarioEPS": {
               "low": 4.92,
@@ -40870,8 +40913,8 @@
             "epsForward": 7.66276,
             "researchMultiples": {
               "low": 14.6,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 0.19,
@@ -41840,7 +41883,7 @@
         "priceDate": "2026-11-27",
         "low": -0.48,
         "base": -0.13,
-        "high": 0.0
+        "high": 0
       },
       "methods": [
         {
@@ -41853,7 +41896,7 @@
             "epsForward": 20.22219,
             "researchMultiples": {
               "low": 8.9,
-              "base": 15.0,
+              "base": 15,
               "high": 17.3
             },
             "researchScenarioEPS": {
@@ -42853,7 +42896,7 @@
             "epsForward": 9.80127,
             "researchMultiples": {
               "low": 11.6,
-              "base": 19.0,
+              "base": 19,
               "high": 21.9
             },
             "researchScenarioEPS": {
@@ -43308,8 +43351,8 @@
             "epsForward": 9.44448,
             "researchMultiples": {
               "low": 16.2,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 1.93,
@@ -43496,8 +43539,8 @@
             "epsForward": 2.06962,
             "researchMultiples": {
               "low": 16.2,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 1.85,
@@ -43810,8 +43853,8 @@
             "epsForward": 5.35406,
             "researchMultiples": {
               "low": 16.2,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 0.6,
@@ -44129,7 +44172,7 @@
             "researchMultiples": {
               "low": 12.5,
               "base": 20.9,
-              "high": 24.0
+              "high": 24
             },
             "researchScenarioEPS": {
               "low": 4.38,
@@ -44278,7 +44321,7 @@
         "priceValue": 47.47,
         "priceDate": "2026-11-27",
         "low": -0.43,
-        "base": 0.0,
+        "base": 0,
         "high": 0.15
       },
       "methods": [
@@ -44474,7 +44517,7 @@
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
         "priceValue": 186.79,
         "priceDate": "2026-11-27",
-        "low": 0.0,
+        "low": 0,
         "base": 0.29,
         "high": 0.49
       },
@@ -44653,7 +44696,7 @@
             "epsForward": 4.75342,
             "researchMultiples": {
               "low": 8.9,
-              "base": 17.0,
+              "base": 17,
               "high": 19.5
             },
             "researchScenarioEPS": {
@@ -47118,8 +47161,8 @@
             "epsForward": 11.86283,
             "researchMultiples": {
               "low": 17.5,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 4.48,
@@ -47443,7 +47486,7 @@
             "researchScenarioEPS": {
               "low": 2.96,
               "base": 3.6,
-              "high": 4.0
+              "high": 4
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
@@ -47762,9 +47805,9 @@
             "epsTrailingTwelveMonths": 3.2,
             "epsForward": 3.51997,
             "researchMultiples": {
-              "low": 7.0,
+              "low": 7,
               "base": 8.7,
-              "high": 10.0
+              "high": 10
             },
             "researchScenarioEPS": {
               "low": 2.47,
@@ -48579,8 +48622,8 @@
             "epsForward": 15.75139,
             "researchMultiples": {
               "low": 17.5,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 3.29,
@@ -49767,7 +49810,7 @@
             "epsForward": 2.34363,
             "researchMultiples": {
               "low": 16.2,
-              "base": 27.0,
+              "base": 27,
               "high": 31.1
             },
             "researchScenarioEPS": {
@@ -49964,7 +50007,7 @@
             "epsForward": 6.16096,
             "researchMultiples": {
               "low": 16.2,
-              "base": 33.0,
+              "base": 33,
               "high": 37.9
             },
             "researchScenarioEPS": {
@@ -50136,7 +50179,7 @@
       "status": "conditional",
       "value": {
         "low": 76.55,
-        "base": 96.0,
+        "base": 96,
         "high": 110.43,
         "kind": "undated",
         "date": null,
@@ -50177,7 +50220,7 @@
           },
           "values": [
             76.55,
-            96.0,
+            96,
             110.43
           ],
           "sourceIds": [
@@ -51062,8 +51105,8 @@
             "epsForward": 8.17367,
             "researchMultiples": {
               "low": 16.2,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 0.36,
@@ -51544,7 +51587,7 @@
             "epsForward": 11.98411,
             "researchMultiples": {
               "low": 10.5,
-              "base": 21.0,
+              "base": 21,
               "high": 24.2
             },
             "researchScenarioEPS": {
@@ -53421,7 +53464,7 @@
       "status": "conditional",
       "value": {
         "low": 137.94,
-        "base": 291.0,
+        "base": 291,
         "high": 334.46,
         "kind": "undated",
         "date": null,
@@ -53462,7 +53505,7 @@
           },
           "values": [
             137.94,
-            291.0,
+            291,
             334.46
           ],
           "sourceIds": [
@@ -53905,7 +53948,7 @@
       "currency": "USD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 436.0,
+        "value": 436,
         "date": "2026-11-27",
         "currency": "USD",
         "source": "snap-us"
@@ -53921,7 +53964,7 @@
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 436.0,
+        "priceValue": 436,
         "priceDate": "2026-11-27",
         "low": 0.09,
         "base": 0.35,
@@ -53950,7 +53993,7 @@
             "researchScenarioCount": 3,
             "yahooTrailingPE": 9.111808,
             "yahooForwardPE": 7.172416,
-            "priceUsed": 436.0
+            "priceUsed": 436
           },
           "values": [
             474.15,
@@ -54267,8 +54310,8 @@
             "epsForward": 4.06093,
             "researchMultiples": {
               "low": 12.5,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 0.89,
@@ -54887,7 +54930,7 @@
       },
       "status": "conditional",
       "value": {
-        "low": 165.0,
+        "low": 165,
         "base": 229.65,
         "high": 263.67,
         "kind": "undated",
@@ -54917,7 +54960,7 @@
               "high": 15.5
             },
             "researchScenarioEPS": {
-              "low": 9.0,
+              "low": 9,
               "base": 15.42,
               "high": 19.02
             },
@@ -54928,7 +54971,7 @@
             "priceUsed": 148.7
           },
           "values": [
-            165.0,
+            165,
             229.65,
             263.67
           ],
@@ -56588,7 +56631,7 @@
             },
             "researchScenarioEPS": {
               "low": 8.11,
-              "base": 11.0,
+              "base": 11,
               "high": 11.35
             },
             "forwardYearBound": false,
@@ -56925,7 +56968,7 @@
           "inputs": {
             "growthPercent": -2,
             "yahooForwardPE": 32.995922,
-            "currentForwardPEComputed": 33.0
+            "currentForwardPEComputed": 33
           },
           "values": null,
           "sourceIds": [
@@ -57053,7 +57096,7 @@
             "epsForward": 21.24026,
             "researchMultiples": {
               "low": 9.7,
-              "base": 26.0,
+              "base": 26,
               "high": 29.9
             },
             "researchScenarioEPS": {
@@ -57425,7 +57468,7 @@
             "researchMultiples": {
               "low": 14.6,
               "base": 29.6,
-              "high": 34.0
+              "high": 34
             },
             "researchScenarioEPS": {
               "low": 1.42,
@@ -58071,7 +58114,7 @@
             "researchMultiples": {
               "low": 16.2,
               "base": 22.6,
-              "high": 26.0
+              "high": 26
             },
             "researchScenarioEPS": {
               "low": 9.83,
@@ -58235,7 +58278,7 @@
             "researchMultiples": {
               "low": 16.2,
               "base": 33.9,
-              "high": 39.0
+              "high": 39
             },
             "researchScenarioEPS": {
               "low": 32.51,
@@ -58386,7 +58429,7 @@
             "researchMultiples": {
               "low": 17.5,
               "base": 36.5,
-              "high": 42.0
+              "high": 42
             },
             "researchScenarioEPS": {
               "low": 2.07,
@@ -58540,7 +58583,7 @@
             "epsForward": 4.765,
             "researchMultiples": {
               "low": 10.3,
-              "base": 16.0,
+              "base": 16,
               "high": 18.4
             },
             "researchScenarioEPS": {
@@ -59513,7 +59556,7 @@
             "epsTrailingTwelveMonths": 7.13,
             "epsForward": 11.235,
             "researchMultiples": {
-              "low": 14.0,
+              "low": 14,
               "base": 17.4,
               "high": 20.1
             },
@@ -59678,7 +59721,7 @@
             "researchMultiples": {
               "low": 16.2,
               "base": 32.2,
-              "high": 37.0
+              "high": 37
             },
             "researchScenarioEPS": {
               "low": 6.79,
@@ -61128,7 +61171,7 @@
         "priceValue": 500.97,
         "priceDate": "2026-11-27",
         "low": -0.35,
-        "base": -0.0,
+        "base": 0,
         "high": 0.14
       },
       "methods": [
@@ -61142,7 +61185,7 @@
             "epsForward": 31.24461,
             "researchMultiples": {
               "low": 10.5,
-              "base": 16.0,
+              "base": 16,
               "high": 18.3
             },
             "researchScenarioEPS": {
@@ -61822,8 +61865,8 @@
             "epsForward": 3.41621,
             "researchMultiples": {
               "low": 8.9,
-              "base": 33.0,
-              "high": 38.0
+              "base": 33,
+              "high": 38
             },
             "researchScenarioEPS": {
               "low": 1.82,
@@ -62157,7 +62200,7 @@
             "epsForward": 23.06521,
             "researchMultiples": {
               "low": 16.2,
-              "base": 27.0,
+              "base": 27,
               "high": 31.1
             },
             "researchScenarioEPS": {
@@ -62321,7 +62364,7 @@
             "epsForward": 18.61608,
             "researchMultiples": {
               "low": 10.5,
-              "base": 27.0,
+              "base": 27,
               "high": 31.1
             },
             "researchScenarioEPS": {
@@ -62652,7 +62695,7 @@
               "high": 28.4
             },
             "researchScenarioEPS": {
-              "low": 2.0,
+              "low": 2,
               "base": 2.99,
               "high": 3.68
             },
@@ -62827,7 +62870,7 @@
             "epsForward": 13.24268,
             "researchMultiples": {
               "low": 17.5,
-              "base": 29.0,
+              "base": 29,
               "high": 33.4
             },
             "researchScenarioEPS": {
@@ -62990,7 +63033,7 @@
             "epsForward": 9.83141,
             "researchMultiples": {
               "low": 16.2,
-              "base": 30.0,
+              "base": 30,
               "high": 34.5
             },
             "researchScenarioEPS": {
@@ -63140,8 +63183,8 @@
             "epsForward": 3.85748,
             "researchMultiples": {
               "low": 14.6,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 0.76,
@@ -63913,7 +63956,7 @@
             "researchMultiples": {
               "low": 16.7,
               "base": 20.8,
-              "high": 24.0
+              "high": 24
             },
             "researchScenarioEPS": {
               "low": 8.92,
@@ -64107,7 +64150,7 @@
           "inputs": {
             "growthPercent": 9,
             "yahooForwardPE": 22.995186,
-            "currentForwardPEComputed": 23.0
+            "currentForwardPEComputed": 23
           },
           "values": null,
           "sourceIds": [
@@ -64396,7 +64439,7 @@
             "researchMultiples": {
               "low": 16.2,
               "base": 29.6,
-              "high": 34.0
+              "high": 34
             },
             "researchScenarioEPS": {
               "low": 3.39,
@@ -65211,7 +65254,7 @@
               "high": 21.6
             },
             "researchScenarioEPS": {
-              "low": 5.0,
+              "low": 5,
               "base": 5.91,
               "high": 6.4
             },
@@ -65817,7 +65860,7 @@
             "researchMultiples": {
               "low": 8.9,
               "base": 13.9,
-              "high": 16.0
+              "high": 16
             },
             "researchScenarioEPS": {
               "low": 6.54,
@@ -68911,7 +68954,7 @@
             "researchMultiples": {
               "low": 9.7,
               "base": 14.8,
-              "high": 17.0
+              "high": 17
             },
             "researchScenarioEPS": {
               "low": 20.36,
@@ -69240,8 +69283,8 @@
             "epsForward": 7.37839,
             "researchMultiples": {
               "low": 17.5,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 2.12,
@@ -70057,7 +70100,7 @@
         "priceValue": 45.2,
         "priceDate": "2026-11-27",
         "low": -0.42,
-        "base": -0.0,
+        "base": 0,
         "high": 0.15
       },
       "methods": [
@@ -70071,7 +70114,7 @@
             "epsForward": 2.25876,
             "researchMultiples": {
               "low": 11.6,
-              "base": 20.0,
+              "base": 20,
               "high": 23.1
             },
             "researchScenarioEPS": {
@@ -72321,8 +72364,8 @@
             "epsForward": 4.29029,
             "researchMultiples": {
               "low": 17.5,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 0.59,
@@ -72674,7 +72717,7 @@
             "researchMultiples": {
               "low": 16.2,
               "base": 25.2,
-              "high": 29.0
+              "high": 29
             },
             "researchScenarioEPS": {
               "low": 3.33,
@@ -74203,8 +74246,8 @@
             "epsForward": 2.5449,
             "researchMultiples": {
               "low": 17.5,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 0.94,
@@ -74400,7 +74443,7 @@
             "researchMultiples": {
               "low": 12.5,
               "base": 24.3,
-              "high": 28.0
+              "high": 28
             },
             "researchScenarioEPS": {
               "low": 5.92,
@@ -74890,7 +74933,7 @@
             "epsForward": 8.66895,
             "researchMultiples": {
               "low": 14.6,
-              "base": 19.0,
+              "base": 19,
               "high": 21.8
             },
             "researchScenarioEPS": {
@@ -75665,8 +75708,8 @@
             "epsForward": 21.72309,
             "researchMultiples": {
               "low": 16.2,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 6.98,
@@ -75787,7 +75830,7 @@
       "currency": "USD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 111.0,
+        "value": 111,
         "date": "2026-11-27",
         "currency": "USD",
         "source": "snap-us"
@@ -75803,10 +75846,10 @@
       },
       "comparison": {
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
-        "priceValue": 111.0,
+        "priceValue": 111,
         "priceDate": "2026-11-27",
         "low": -0.06,
-        "base": 1.0,
+        "base": 1,
         "high": 1.3
       },
       "methods": [
@@ -75820,7 +75863,7 @@
             "epsForward": 5.98709,
             "researchMultiples": {
               "low": 17.5,
-              "base": 37.0,
+              "base": 37,
               "high": 42.6
             },
             "researchScenarioEPS": {
@@ -75832,7 +75875,7 @@
             "researchScenarioCount": 3,
             "yahooTrailingPE": 40.808823,
             "yahooForwardPE": 18.539892,
-            "priceUsed": 111.0
+            "priceUsed": 111
           },
           "values": [
             104.77,
@@ -75968,7 +76011,7 @@
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
         "priceValue": 93.83,
         "priceDate": "2026-11-27",
-        "low": -0.0,
+        "low": 0,
         "base": 1.46,
         "high": 1.83
       },
@@ -77971,7 +78014,7 @@
       },
       "status": "conditional",
       "value": {
-        "low": 337.0,
+        "low": 337,
         "base": 474.3,
         "high": 545.03,
         "kind": "undated",
@@ -78012,7 +78055,7 @@
             "priceUsed": 362.98
           },
           "values": [
-            337.0,
+            337,
             474.3,
             545.03
           ],
@@ -78655,7 +78698,7 @@
             "epsForward": 5.50009,
             "researchMultiples": {
               "low": 11.6,
-              "base": 21.0,
+              "base": 21,
               "high": 24.1
             },
             "researchScenarioEPS": {
@@ -80768,7 +80811,7 @@
             "epsForward": 73.12,
             "researchMultiples": {
               "low": 9.7,
-              "base": 29.0,
+              "base": 29,
               "high": 33.3
             },
             "researchScenarioEPS": {
@@ -81567,7 +81610,7 @@
             "researchMultiples": {
               "low": 14.6,
               "base": 18.3,
-              "high": 21.0
+              "high": 21
             },
             "researchScenarioEPS": {
               "low": 4.25,
@@ -84304,8 +84347,8 @@
             "epsForward": 9.90613,
             "researchMultiples": {
               "low": 16.2,
-              "base": 40.0,
-              "high": 46.0
+              "base": 40,
+              "high": 46
             },
             "researchScenarioEPS": {
               "low": 3.54,
@@ -84445,7 +84488,7 @@
       "value": {
         "low": 113.16,
         "base": 207.78,
-        "high": 239.0,
+        "high": 239,
         "kind": "undated",
         "date": null,
         "primaryMethod": "PE"
@@ -84486,7 +84529,7 @@
           "values": [
             113.16,
             207.78,
-            239.0
+            239
           ],
           "sourceIds": [
             "yahoo-batch",
@@ -84952,8 +84995,8 @@
             "epsForward": 12.59817,
             "researchMultiples": {
               "low": 16.2,
-              "base": 33.0,
-              "high": 38.0
+              "base": 33,
+              "high": 38
             },
             "researchScenarioEPS": {
               "low": 5.21,
@@ -85734,7 +85777,7 @@
             "researchMultiples": {
               "low": 9.7,
               "base": 21.7,
-              "high": 25.0
+              "high": 25
             },
             "researchScenarioEPS": {
               "low": 1.76,
@@ -87295,9 +87338,9 @@
             "epsTrailingTwelveMonths": 3.75,
             "epsForward": 8.73793,
             "researchMultiples": {
-              "low": 17.0,
-              "base": 21.0,
-              "high": 24.0
+              "low": 17,
+              "base": 21,
+              "high": 24
             },
             "researchScenarioEPS": {
               "low": 7.6,
