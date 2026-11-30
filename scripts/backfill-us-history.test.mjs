@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import test from 'node:test'
-import { backfillVolume, parseNaaimWorkbook, prependHistory } from './backfill-us-history.mjs'
+import { backfillVolume, parseNaaimWorkbook, prependHistory, writeBackfilledDataset } from './backfill-us-history.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const venues = ['N', 'P', 'Q', 'K', 'Z', 'DN', 'DQ']
 function csv(days) {
@@ -53,4 +57,23 @@ test('prependHistory keeps existing points and ignores rows inside the existing 
   const next = prependHistory(entry, [['2024-02-14', 60], ['2024-02-21', 1], ['2024-02-28', 2]])
   assert.deepEqual(next.history, [['2024-02-14', 60], ['2024-02-21', 74.7], ['2024-02-28', 80]])
   assert.equal(next.source, 'x')
+})
+
+test('backfill uses a fresh generatedAt only when the payload changes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'backfill-envelope-'))
+  try {
+    const file = join(dir, 'us-market-data.json')
+    const payload = { schemaVersion: 1, series: { spx: { unit: '点', history: [['2026-11-01', 1]] } } }
+    const oldTime = '2026-11-01T00:00:00.000Z'
+    assert.equal(writeDatasetFile(file, payload, { generatedAt: oldTime }), true)
+    const snapshot = JSON.parse(readFileSync(file, 'utf8'))
+    const changed = { spx: { unit: '点', history: [['2026-10-01', 1], ['2026-11-01', 1]] } }
+    assert.equal(writeBackfilledDataset(file, snapshot, changed, new Date('2026-12-01T01:02:03.000Z')), true)
+    const updated = JSON.parse(readFileSync(file, 'utf8'))
+    assert.equal(updated.generatedAt, '2026-12-01T01:02:03.000Z')
+    assert.equal(updated.asOf, '2026-11-01')
+
+    assert.equal(writeBackfilledDataset(file, updated, updated.series, new Date('2026-12-02T01:02:03.000Z')), false)
+    assert.equal(JSON.parse(readFileSync(file, 'utf8')).generatedAt, '2026-12-01T01:02:03.000Z')
+  } finally { rmSync(dir, { recursive: true, force: true }) }
 })

@@ -65,6 +65,10 @@ function report(series, key) {
   if (history.length) console.log(`${key}：${history[0][0]} 至 ${history.at(-1)[0]}，${history.length} 个观测`)
 }
 
+export function writeBackfilledDataset(output, snapshot, series, now = new Date()) {
+  return writeDatasetFile(output, { ...snapshot, series }, { generatedAt: now.toISOString() })
+}
+
 async function main() {
   const snapshot = JSON.parse(await readFile(OUTPUT, 'utf8'))
   let series = snapshot.series
@@ -94,8 +98,8 @@ async function main() {
     }
   }
 
-  // 统一外壳按回补后的序列重算（数据日、单位、完整度）
-  writeDatasetFile(OUTPUT, { ...snapshot, series })
+  // 统一外壳按回补后的序列重算（数据日、单位、完整度）；内容变化时使用本次生成时间
+  writeBackfilledDataset(OUTPUT, snapshot, series)
   for (const key of ['volume', 'volumeRatio', 'naaim', 'spxFactSetFpe', 'retailBull', 'retailBear']) report(series, key)
 }
 

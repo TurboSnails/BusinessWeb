@@ -8,13 +8,20 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { dirname } from 'node:path'
 
 export const ENVELOPE_MARKER_KEYS = ['source', 'generatedAt', 'frequency', 'expectedLagDays', 'status']
-export const META_KEYS = ['schemaVersion', 'source', 'asOf', 'generatedAt', 'frequency', 'expectedLagDays', 'calendar', 'units', 'currency', 'status']
+export const META_KEYS = ['schemaVersion', 'source', 'asOf', 'asOfByMarket', 'generatedAt', 'frequency', 'expectedLagDays', 'calendar', 'units', 'currency', 'status']
 export const FREQUENCIES = ['intraday', 'daily', 'weekly', 'monthly', 'quarterly', 'irregular', 'static']
 export const CALENDARS = ['cn', 'hk', 'us', 'days']
+export const MARKETS = ['cn', 'hk', 'us']
 export const STATUSES = ['complete', 'partial']
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
 const isRecord = value => typeof value === 'object' && value !== null && !Array.isArray(value)
+
+export function isCalendarDate(value) {
+  if (typeof value !== 'string' || !ISO_DATE.test(value)) return false
+  const time = Date.parse(`${value}T00:00:00.000Z`)
+  return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === value
+}
 
 /** 是否带外壳：同时具备识别键（只有 schemaVersion / generatedAt 的旧文件不算） */
 export function isDatasetEnvelope(value) {
@@ -30,7 +37,8 @@ export function metaProblems(meta) {
     if (!isRecord(s) || typeof s.id !== 'string' || !s.id) out.push('source[].id 应为非空字符串')
     else if (!(s.url === null || typeof s.url === 'string') || !(s.fetchedAt === null || typeof s.fetchedAt === 'string')) out.push(`source ${s.id} 的 url / fetchedAt 应为字符串或 null`)
   }
-  if (!(meta.asOf === null || (typeof meta.asOf === 'string' && ISO_DATE.test(meta.asOf)))) out.push('asOf 应为 YYYY-MM-DD 或 null')
+  if (!(meta.asOf === null || isCalendarDate(meta.asOf))) out.push('asOf 应为真实存在的 YYYY-MM-DD 或 null')
+  if (!(meta.asOfByMarket == null || (isRecord(meta.asOfByMarket) && Object.entries(meta.asOfByMarket).every(([market, asOf]) => MARKETS.includes(market) && (asOf === null || isCalendarDate(asOf)))))) out.push('asOfByMarket 应为 { cn | hk | us: 真实存在的 YYYY-MM-DD | null }')
   if (typeof meta.generatedAt !== 'string' || Number.isNaN(Date.parse(meta.generatedAt)) || !/T.*(Z|[+-]\d{2}:\d{2})$/.test(meta.generatedAt)) out.push('generatedAt 应为带时区的 ISO 时间')
   if (!FREQUENCIES.includes(meta.frequency)) out.push(`frequency 应为 ${FREQUENCIES.join(' / ')}`)
   if (!Number.isInteger(meta.expectedLagDays) || meta.expectedLagDays < 0) out.push('expectedLagDays 应为非负整数')
@@ -42,7 +50,7 @@ export function metaProblems(meta) {
 }
 
 export function pickMeta(envelope) {
-  return Object.fromEntries(META_KEYS.map(key => [key, envelope[key] ?? null]))
+  return Object.fromEntries(META_KEYS.filter(key => key !== 'asOfByMarket' || key in envelope).map(key => [key, envelope[key] ?? null]))
 }
 
 /** 拆外壳：{ meta, data }；旧文件 meta 为 null、data 原样。外壳字段不合规时抛错。 */
@@ -72,7 +80,7 @@ export const readDatasetPayload = (file, fallback) => readDataset(file, fallback
 export function wrapDataset(meta, payload, shape) {
   const problems = metaProblems(meta)
   if (problems.length) throw new Error(`外壳字段不合规：${problems.join('；')}`)
-  const head = Object.fromEntries(META_KEYS.map(key => [key, meta[key]]))
+  const head = Object.fromEntries(META_KEYS.filter(key => key !== 'asOfByMarket' || meta[key] != null).map(key => [key, meta[key]]))
   if (shape === 'wrapped') return { ...head, data: payload }
   if (!isRecord(payload)) throw new Error('inline 外壳的载荷必须是对象')
   if ('data' in payload) throw new Error('inline 载荷不能有 data 键（会被当成 wrapped）')
@@ -113,8 +121,25 @@ export function writeDataset(file, envelope, { indent = 2, serialize, force = fa
 /** 最大的 YYYY-MM-DD；没有有效日期时为 null */
 export function maxIsoDate(values) {
   let out = null
-  for (const v of values) if (typeof v === 'string' && ISO_DATE.test(v.slice(0, 10)) && (!out || v.slice(0, 10) > out)) out = v.slice(0, 10)
+  for (const v of values) {
+    const day = typeof v === 'string' ? v.slice(0, 10) : null
+    if (isCalendarDate(day) && (!out || day > out)) out = day
+  }
   return out
+}
+
+/** 按 CN / HK / US 分组取最大日期；ADR / 纳指并入美股，某市场完全缺日期时保留 null。 */
+export function marketIsoDates(rows, marketOf, dateOf) {
+  const calendar = { cn: 'cn', hk: 'hk', us: 'us', adr: 'us', ndx: 'us' }
+  const dates = new Map()
+  for (const row of rows) {
+    const market = calendar[marketOf(row)]
+    if (!market) continue
+    if (!dates.has(market)) dates.set(market, null)
+    const day = maxIsoDate([dateOf(row)])
+    if (day && (!dates.get(market) || day > dates.get(market))) dates.set(market, day)
+  }
+  return Object.fromEntries(MARKETS.filter(market => dates.has(market)).map(market => [market, dates.get(market)]))
 }
 
 /** 最大的 ISO 时间串；没有时为 null */

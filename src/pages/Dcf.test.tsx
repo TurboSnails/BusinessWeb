@@ -138,7 +138,7 @@ describe("现金流折现估值页", () => {
         cash: 516.9 * YI, inv: 88.7 * YI, debt: 2.3 * YI, shares: 12.5 * YI, interest: 0.3 * YI, pretax: 1147.6 * YI, tax: 294.4 * YI, ebitda: 1170.7 * YI, ni: 823.2 * YI,
         beta: 0.9, betaRaw: 0.85, betaWeeks: 104, src: "https://example.com", at: "2026-10-20",
         ind: "食品饮料", fyh: { now: 3.5, pct: 64, med: 3.3, lo: 1.3, hi: 5.1, n: 55 } }] };
-    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => library })));
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(library), { status: 200 })));
     render(<Dcf />);
     const search = await screen.findByLabelText("搜索股票名称或代码");
     await screen.findByText(/共 1 家/);

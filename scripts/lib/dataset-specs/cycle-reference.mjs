@@ -7,12 +7,12 @@
 //   ETF 实名持有人只在半年报 / 年报披露，最长约 288 天，取 290 天。数组与「代码 → 记录」映射（stocks / industries /
 //   top10 / history）用 wrapped，载荷在 data；这几份载荷里没有日期，数据日由生产脚本传入 meta.reportDate，
 //   一次性迁移（无覆盖项）时读同目录已提交的 meta.json。
-// - company-refs / security-master：由公司库派生，数据日分别取所依据的最新行情日（items.*.q.priceDate）与
+// - company-refs / security-master：由公司库派生，数据日分别取所依据的最新行情日（items.*.q.priceDate，另按市场记录）与
 //   最新一批行情目录日期（sources 里的 public/research/data-refresh-YYYY-MM-DD，名称与别名取自那批行情）。
 // - index-etf-catalog：人工核验的少量产品，数据日取最近一次核验日 verifiedAt；没有定时更新，frequency irregular，
 //   允许 365 天（满一年巡检提示重新核验产品资料）。
 import { readFileSync } from 'node:fs'
-import { isoDay, lastDate, maxIsoDate, maxIsoTime, src } from './common.mjs'
+import { isoDay, lastDate, marketIsoDates, maxIsoDate, maxIsoTime, src } from './common.mjs'
 
 const isRecord = v => typeof v === 'object' && v !== null && !Array.isArray(v)
 const values = obj => (isRecord(obj) ? Object.values(obj) : [])
@@ -232,14 +232,19 @@ const companyRefsSpec = {
     const { items = {}, ...head } = env
     return `${JSON.stringify(head).slice(0, -1)},"items":{\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}}\n`
   },
-  derive: body => ({
-    asOf: maxIsoDate(values(body?.items).map(i => i?.q?.priceDate)),
-    source: [
-      ...['cn', 'hk', 'us', 'adr'].map(m => src(`company-archive-${m}`, `data/${m}.json`, null)),
-      src('company-valuations', 'data/company-valuations/', null),
-    ],
-    status: 'complete',
-  }),
+  derive: body => {
+    const rows = Object.entries(body?.items ?? {})
+    const asOfByMarket = marketIsoDates(rows, ([key]) => key.split(':')[0], ([, item]) => item?.q?.priceDate)
+    return {
+      asOf: maxIsoDate(Object.values(asOfByMarket)),
+      asOfByMarket,
+      source: [
+        ...['cn', 'hk', 'us', 'adr'].map(m => src(`company-archive-${m}`, `data/${m}.json`, null)),
+        src('company-valuations', 'data/company-valuations/', null),
+      ],
+      status: 'complete',
+    }
+  },
 }
 
 /** security-master.json：证券主数据（主键、别名、指数成分、A+H、ADS 比例），只读仓库数据生成；每条记录一行 */

@@ -28,4 +28,23 @@ describe('PageDataFreshness datasets', () => {
     rerender(<PageDataFreshness datasets={[{ label: 'DCF 预填库价格', freshness: null, error: '数据文件缺失' }]} />)
     expect(screen.getByRole('note').textContent).toContain('DCF 预填库价格 数据文件缺失')
   })
+
+  it('status=partial 或任一市场过期时显示「部分数据未更新」', () => {
+    const { unmount } = render(<PageDataFreshness datasets={[{
+      label: 'DCF 预填库价格',
+      freshness: datasetFreshness({ asOf: '2026-11-27', calendar: 'us', expectedLagDays: 3, status: 'partial' }, now),
+    }]} />)
+    expect(screen.getByText('部分数据未更新')).toBeTruthy()
+    expect(screen.getByRole('note').textContent).toContain('部分数据未更新；数据日 2026-11-27，已是最新')
+    unmount()
+
+    render(<PageDataFreshness datasets={[{
+      label: '林奇分类 PE',
+      freshness: datasetFreshness({ asOf: '2026-11-27', calendar: 'us', expectedLagDays: 3, asOfByMarket: { us: '2026-11-27', cn: '2026-11-20', hk: '2026-11-27' } }, now),
+    }]} />)
+    expect(screen.getByText('部分数据未更新')).toBeTruthy()
+    expect(screen.getByRole('note').textContent).toContain('A 股：数据日 2026-11-20')
+    expect(screen.queryByText('已过期')).toBeNull()
+    expect(document.querySelector('[data-stale="true"]')?.textContent).toContain('林奇分类 PE')
+  })
 })

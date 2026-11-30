@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { datasetPayload, isDatasetEnvelope, readDataset, unwrapDataset, writeDataset } from './lib/dataset-envelope.mjs'
+import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta, readDataset, unwrapDataset, writeDataset } from './lib/dataset-envelope.mjs'
 import { ENVELOPED_FILES, datasetKey, envelopeFor, preparePayload, specFor, writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const rows = [
@@ -22,6 +22,38 @@ test('公司库：数组放进 data，数据日取最新行情日，来源列出
   assert.deepEqual(env.data, rows)
   const stale = envelopeFor('public/data/hk.json', [...rows, { code: 'CCC', marketRefresh: { priceDate: '2026-11-20' } }])
   assert.deepEqual([stale.calendar, stale.currency, stale.status], ['hk', 'HKD', 'partial'])
+})
+
+test('混合市场文件分别记录 CN / HK / US 数据日，不让全局最新日掩盖落后市场', () => {
+  const lynch = envelopeFor('lynch.json', {
+    'us:AAA': { peAsOf: '2026-12-03' },
+    'cn:600000': { peAsOf: '2026-11-20' },
+    'cn:600001': { peAsOf: '2026-11-20' },
+    'hk:00700': { peAsOf: '2026-12-03' },
+  })
+  assert.deepEqual(lynch.asOfByMarket, { cn: '2026-11-20', hk: '2026-12-03', us: '2026-12-03' })
+  assert.equal(lynch.asOf, '2026-12-03')
+
+  const prefill = envelopeFor('dcf-prefill.json', { items: [
+    { m: 'us', pxDate: '2026-12-03' }, { m: 'cn', pxDate: '2026-11-20' }, { m: 'hk', pxDate: '2026-12-02' },
+  ] })
+  assert.deepEqual(prefill.asOfByMarket, { cn: '2026-11-20', hk: '2026-12-02', us: '2026-12-03' })
+  const auto = envelopeFor('dcf-auto.json', { items: {
+    'us:AAA': [0, null, null, null, 1, 'USD', '2026-12-03'],
+    'cn:600000': [0, null, null, null, 1, 'CNY', '2026-11-20'],
+    'hk:00700': [0, null, null, null, 1, 'HKD', '2026-12-02'],
+  } })
+  assert.deepEqual(auto.asOfByMarket, prefill.asOfByMarket)
+
+  const refs = envelopeFor('company-refs.json', { items: {
+    'us:AAA': { q: { priceDate: '2026-12-03' } },
+    'adr:BBB': { q: { priceDate: '2026-12-02' } },
+    'cn:600000': { q: { priceDate: '2026-11-20' } },
+    'hk:00700': { q: { priceDate: '2026-12-02' } },
+  } })
+  assert.deepEqual(refs.asOfByMarket, prefill.asOfByMarket)
+  const index = envelopeFor('company-index.json', { items: [] }, { asOf: '2026-12-03', asOfByMarket: prefill.asOfByMarket })
+  assert.deepEqual(index.asOfByMarket, prefill.asOfByMarket)
 })
 
 test('对象文件外壳与原字段并列；子目录同名文件不套用顶层规则', () => {
@@ -70,6 +102,18 @@ test('拆外壳兼容旧文件；外壳字段不合规时抛错', () => {
   assert.throws(() => unwrapDataset({ ...env, calendar: 'moon' }), /calendar/)
 })
 
+test('脚本侧拒绝不存在的日历日期，允许合法闰日并兼容没有 asOfByMarket 的旧外壳', () => {
+  const env = envelopeFor('lynch.json', { 'us:AAA': { peAsOf: '2028-02-29' } })
+  assert.deepEqual(metaProblems(pickMeta(env)), [])
+  for (const asOf of ['2026-02-30', '2025-99-99', '2027-02-29']) {
+    assert.ok(metaProblems(pickMeta({ ...env, asOf })).some(problem => problem.startsWith('asOf ')))
+  }
+  assert.ok(metaProblems(pickMeta({ ...env, asOfByMarket: { cn: '2026-02-30' } })).some(problem => problem.startsWith('asOfByMarket ')))
+  const legacy = { ...env }
+  delete legacy.asOfByMarket
+  assert.deepEqual(metaProblems(pickMeta(legacy)), [])
+})
+
 test('写文件：除生成时间、取数时间外内容不变就不动文件；内容变了才写', () => {
   const dir = mkdtempSync(join(tmpdir(), 'dataset-'))
   try {
@@ -102,7 +146,7 @@ test('Python 工具与 JS 同一识别规则；沿用原外壳，内容不变不
       'same = rewrap(doc, data)',
       "data['us:AAA']['pe'] = 11",
       "changed = rewrap(doc, data, asOf=max_date([v.get('peAsOf') for v in data.values()]))",
-      "print(json.dumps({'same': same['generatedAt'], 'changed': changed['generatedAt'], 'asOf': changed['asOf'], 'pe': changed['data']['us:AAA']['pe'], 'legacy': rewrap([1], [2])}))",
+      "print(json.dumps({'same': same['generatedAt'], 'changed': changed['generatedAt'], 'asOf': changed['asOf'], 'asOfByMarket': changed['asOfByMarket'], 'pe': changed['data']['us:AAA']['pe'], 'legacy': rewrap([1], [2])}))",
     ].join('\n')
     const r = spawnSync('python3', ['-I', '-c', script, file], { encoding: 'utf8' })
     assert.equal(r.status, 0, r.stderr)
@@ -111,5 +155,6 @@ test('Python 工具与 JS 同一识别规则；沿用原外壳，内容不变不
     assert.notEqual(out.changed, '2026-11-28T00:00:00.000Z')
     assert.match(out.changed, /T.*Z$/)
     assert.deepEqual([out.asOf, out.pe, out.legacy], ['2026-11-27', 11, [2]])
+    assert.deepEqual(out.asOfByMarket, { us: '2026-11-27' })
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })

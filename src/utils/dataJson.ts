@@ -15,7 +15,7 @@
 // 不会取消底层共享请求——别的调用方可能还在等，下载完的结果也会进缓存供下次使用。
 // 底层请求只受自身超时约束（超时后拒绝并清掉进行中的记录，之后可重试）。
 
-import { datasetFreshness, unwrapDataset, type DatasetFreshness, type DatasetMeta, type Unwrapped } from './datasetEnvelope'
+import { datasetFreshness, isCalendarDate, unwrapDataset, type DatasetFreshness, type DatasetMeta, type Unwrapped } from './datasetEnvelope'
 
 type Fetcher = typeof fetch
 
@@ -52,6 +52,13 @@ export class DataJsonError extends Error {
   constructor(message: string, readonly status?: number) {
     super(message)
     this.name = 'DataJsonError'
+  }
+}
+
+class DataJsonParseError extends SyntaxError {
+  constructor(message: string, readonly htmlFallback: boolean) {
+    super(message)
+    this.name = 'DataJsonParseError'
   }
 }
 
@@ -107,7 +114,15 @@ async function request(url: string, kind: Kind, fetcher: Fetcher, timeoutMs: num
   try {
     const response = await fetcher(url, { cache: 'no-cache', signal: controller.signal })
     if (!response.ok) throw new DataJsonError(`HTTP ${response.status}`, response.status)
-    return kind === 'json' ? await response.json() : await response.text()
+    if (kind === 'text') return await response.text()
+    const text = await response.text()
+    try {
+      return JSON.parse(text)
+    } catch (error) {
+      const startsHtml = /^\s*(?:<!doctype\s+html\b|<(?:html|head|body)\b)/i.test(text)
+      const htmlFallback = startsHtml || (/text\/html/i.test(response.headers.get('content-type') ?? '') && /^\s*</.test(text))
+      throw new DataJsonParseError(error instanceof Error ? error.message : String(error), htmlFallback)
+    }
   } finally {
     clearTimeout(timer)
   }
@@ -176,7 +191,7 @@ export function isAbortError(error: unknown): boolean {
  * 供原先把这两种情况显示为「暂无数据」而不是报错的页面使用。
  */
 export function isMissingDataError(error: unknown): boolean {
-  return (error instanceof DataJsonError && error.status === 404) || error instanceof SyntaxError
+  return (error instanceof DataJsonError && error.status === 404) || (error instanceof DataJsonParseError && error.htmlFallback)
 }
 
 /** 测试用：清空所有会话缓存与进行中记录。 */
@@ -190,7 +205,7 @@ export function resetDataJsonCache(): void {
 export type DatasetErrorKind = 'missing' | 'invalid' | 'http' | 'network'
 
 export class DatasetLoadError extends Error {
-  constructor(message: string, readonly kind: DatasetErrorKind, readonly dataset: string, readonly status?: number) {
+  constructor(message: string, readonly kind: DatasetErrorKind, readonly dataset: string, readonly status?: number, readonly reason?: 'invalid-json') {
     super(message)
     this.name = 'DatasetLoadError'
   }
@@ -231,7 +246,8 @@ export async function loadDataset<T = unknown>(name: string, schema?: DatasetSch
     raw = await loadDataJson<unknown>(name, loadOptions)
   } catch (error) {
     if (isAbortError(error)) throw error
-    if (error instanceof SyntaxError) throw new DatasetLoadError(`文件缺失：data/${name}（服务器返回的不是 JSON）`, 'missing', name)
+    if (error instanceof DataJsonParseError && error.htmlFallback) throw new DatasetLoadError(`文件缺失：data/${name}（服务器返回的是 HTML）`, 'missing', name)
+    if (error instanceof SyntaxError) throw new DatasetLoadError(`数据文件损坏：data/${name}（JSON 解析失败）`, 'invalid', name, undefined, 'invalid-json')
     if (error instanceof DataJsonError) {
       if (error.status === 404) throw new DatasetLoadError(`文件缺失：data/${name}`, 'missing', name, 404)
       throw new DatasetLoadError(`读取 data/${name} 失败：HTTP ${error.status ?? '未知'}`, 'http', name, error.status)
@@ -255,11 +271,20 @@ export async function loadDataset<T = unknown>(name: string, schema?: DatasetSch
     data = parsed.data
   }
   const basis = unwrapped.meta ?? legacyMeta?.(unwrapped.data) ?? null
-  return { data, meta: unwrapped.meta, freshness: basis ? datasetFreshness(basis, now) : null }
+  try {
+    if (basis?.asOf != null && !isCalendarDate(basis.asOf)) throw new Error('数据日不是真实存在的日历日期')
+    return { data, meta: unwrapped.meta, freshness: basis ? datasetFreshness(basis, now) : null }
+  } catch (error) {
+    throw new DatasetLoadError(`data/${name} 新鲜度字段无效：${error instanceof Error ? error.message : String(error)}`, 'invalid', name)
+  }
 }
 
-/** 页面提示用的短语：文件缺失 / 结构异常 / 读取失败 */
+/** 页面提示用的短语：文件缺失 / JSON 损坏 / 结构异常 / 读取失败 */
 export function datasetErrorText(error: unknown): string {
-  if (error instanceof DatasetLoadError) return error.kind === 'missing' ? '数据文件缺失' : error.kind === 'invalid' ? '数据结构异常' : '数据读取失败'
+  if (error instanceof DatasetLoadError) {
+    if (error.kind === 'missing') return '数据文件缺失'
+    if (error.kind === 'invalid') return error.reason === 'invalid-json' ? '数据文件损坏' : '数据结构异常'
+    return '数据读取失败'
+  }
   return '数据读取失败'
 }

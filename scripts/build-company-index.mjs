@@ -13,7 +13,7 @@ import { join, resolve, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { pinyin, customPinyin } from 'pinyin-pro'
-import { datasetPayload, maxIsoDate } from './lib/dataset-envelope.mjs'
+import { datasetPayload, marketIsoDates, maxIsoDate } from './lib/dataset-envelope.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -134,11 +134,12 @@ async function main() {
     console.warn(`[company-index] 生成失败，保留现有文件：${e.message}`)
     return
   }
-  // 统一外壳：数据日取所依据的公司库最新行情日；除生成时间外内容不变就不动文件（本地构建不产生 diff）
-  const asOf = maxIsoDate(rows.map(r => r.q?.priceDate))
-  const written = writeDatasetFile(OUT, { version: 1, count: items.length, items }, { asOf })
+  // 统一外壳：数据日取所依据的公司库最新行情日；混合市场分别记各市场数据日
+  const asOfByMarket = marketIsoDates(rows, row => row.m, row => row.q?.priceDate)
+  const asOf = maxIsoDate(Object.values(asOfByMarket))
+  const written = writeDatasetFile(OUT, { version: 1, count: items.length, items }, { asOf, asOfByMarket })
   console.log(`[company-index] ${written ? '已写入' : '未变化'} company-index.json（${items.length} 家）`)
-  // company-refs.json 同样带外壳（inline，scripts/lib/dataset-specs/cycle-reference.mjs）：数据日取 items 里最新的行情日
+  // company-refs.json 同样带外壳（inline，scripts/lib/dataset-specs/cycle-reference.mjs）：数据日取 items 里最新的行情日并按市场分组
   const refsWritten = writeDatasetFile(REFS_OUT, { version: 1, items: toRefs(rows) })
   console.log(`[company-index] ${refsWritten ? '已写入' : '未变化'} company-refs.json`)
   // 证券主数据随研究池一起重建（docs/TODO-投资工具优化.md 3.1）；失败不影响构建

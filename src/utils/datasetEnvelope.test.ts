@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { datasetFreshness, datasetMetaSchema, datasetPayload, DatasetShapeError, looksLikeEnvelope, unwrapDataset, type DatasetMeta } from './datasetEnvelope'
 // 生产脚本侧的同名工具：两边识别规则与校验口径必须一致
-import { isDatasetEnvelope, metaProblems, pickMeta, unwrapDataset as unwrapMjs, wrapDataset } from '../../scripts/lib/dataset-envelope.mjs'
+import { isDatasetEnvelope, marketIsoDates, metaProblems, pickMeta, unwrapDataset as unwrapMjs, wrapDataset } from '../../scripts/lib/dataset-envelope.mjs'
 import { specFor } from '../../scripts/lib/dataset-specs.mjs'
 
 const meta = (over: Partial<DatasetMeta> = {}): DatasetMeta => ({
@@ -29,10 +29,25 @@ describe('unwrapDataset', () => {
     expect(() => unwrapDataset({ ...meta({ generatedAt: '2026-11-27 22:00' }), data: [] })).toThrow(/generatedAt/)
   })
 
+  it('asOf 与 asOfByMarket 校验真实日历日期，旧文件可以没有 asOfByMarket', () => {
+    for (const asOf of ['2026-02-30', '2025-99-99', '2027-02-29']) {
+      expect(datasetMetaSchema.safeParse({ ...meta(), asOf }).success).toBe(false)
+      expect(metaProblems(pickMeta({ ...meta(), asOf })).join()).toMatch(/asOf/)
+    }
+    expect(datasetMetaSchema.safeParse({ ...meta(), asOf: '2028-02-29' }).success).toBe(true)
+    const byMarket = { cn: '2026-11-30', hk: '2026-11-27', us: null }
+    expect(unwrapDataset({ ...meta(), asOfByMarket: byMarket }).meta?.asOfByMarket).toEqual(byMarket)
+    expect(datasetMetaSchema.safeParse({ ...meta(), asOfByMarket: { cn: '2026-02-30' } }).success).toBe(false)
+    expect(metaProblems(pickMeta({ ...meta(), asOfByMarket: { moon: '2026-11-30' } })).join()).toMatch(/asOfByMarket/)
+    expect(datasetMetaSchema.safeParse(meta()).success).toBe(true)
+  })
+
   it('与脚本侧 dataset-envelope.mjs 的识别与校验一致', () => {
     const cases: unknown[] = [
       { ...meta(), data: [] }, { ...meta({ calendar: 'days' }), rows: [] }, { ...meta({ currency: 'usd' }), data: [] },
-      { ...meta({ expectedLagDays: -1 }), data: [] }, { schemaVersion: 1, snapshots: [] }, [1], null,
+      { ...meta({ expectedLagDays: -1 }), data: [] }, { ...meta({ asOf: '2026-02-30' }), data: [] },
+      { ...meta({ asOfByMarket: { cn: '2026-11-30', us: null } }), data: [] }, { ...meta({ asOfByMarket: { hk: '2025-99-99' } }), data: [] },
+      { schemaVersion: 1, snapshots: [] }, [1], null,
     ]
     for (const value of cases) {
       expect(isDatasetEnvelope(value)).toBe(looksLikeEnvelope(value))
@@ -47,6 +62,15 @@ describe('unwrapDataset', () => {
     expect(wrapDataset(meta(), { asOf: 'old', rows: [] }, 'inline')).toMatchObject({ asOf: '2026-11-27', rows: [] })
     expect(() => wrapDataset(meta(), { data: [] }, 'inline')).toThrow(/data/)
     expect(() => wrapDataset(meta({ frequency: 'hourly' as never }), [], 'wrapped')).toThrow(/frequency/)
+  })
+
+  it('混合市场日期按市场取最大值，ADR / NDX 并入美股，缺日期不静默省略', () => {
+    const rows = [
+      { m: 'cn', date: '2026-11-27' }, { m: 'cn', date: null },
+      { m: 'us', date: '2026-11-26' }, { m: 'adr', date: '2026-11-27' }, { m: 'ndx', date: null },
+      { m: 'hk', date: null }, { m: 'other', date: '2026-12-01' },
+    ]
+    expect(marketIsoDates(rows, (row: { m: string }) => row.m, (row: { date: string | null }) => row.date)).toEqual({ cn: '2026-11-27', hk: null, us: '2026-11-27' })
   })
 })
 
@@ -68,6 +92,25 @@ describe('datasetFreshness', () => {
   it('冻结研究快照（static）不算过期', () => {
     expect(datasetFreshness({ ...meta({ asOf: '2026-10-13', calendar: 'days', expectedLagDays: 0 }), frequency: 'static' }, now)).toMatchObject({ stale: false, lag: null })
   })
+  it('非法日历日期不抛异常，也不产生错误的「未过期」结论', () => {
+    for (const asOf of ['2026-02-30', '2025-99-99', '2027-02-29']) {
+      expect(() => datasetFreshness(meta({ asOf }), now)).not.toThrow()
+      expect(datasetFreshness(meta({ asOf }), now)).toMatchObject({ asOf: null, lag: null, stale: true })
+    }
+  })
+  it('混合市场逐市场判断：美股最新不能掩盖 A 股过期', () => {
+    const freshness = datasetFreshness(meta({ asOfByMarket: { us: '2026-11-27', cn: '2026-11-20', hk: '2026-11-27' } }), now)
+    expect(freshness).toMatchObject({ asOf: '2026-11-27', stale: true, partial: true })
+    expect(freshness.byMarket?.us).toMatchObject({ stale: false, lag: 0 })
+    expect(freshness.byMarket?.cn).toMatchObject({ stale: true, expected: '2026-11-30' })
+    expect(freshness.byMarket?.hk).toMatchObject({ stale: false })
+    expect(freshness.detail).toContain('部分数据未更新')
+    expect(freshness.detail).toContain('A 股：')
+  })
+  it('status=partial 即使全局日期最新也明确标出部分未更新', () => {
+    expect(datasetFreshness(meta({ status: 'partial' }), now)).toMatchObject({ stale: false, partial: true })
+    expect(datasetFreshness(meta({ status: 'partial' }), now).detail).toContain('部分数据未更新')
+  })
 })
 
 describe('public/data 已登记外壳的文件', () => {
@@ -87,5 +130,9 @@ describe('public/data 已登记外壳的文件', () => {
     expect(m!.asOf, name).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     expect(m!.asOf! <= nextDay(m!.generatedAt), name).toBe(true)
     expect(data, name).toBeTruthy()
+  })
+  it.each(['lynch.json', 'dcf-prefill.json', 'dcf-auto.json', 'company-index.json', 'company-refs.json'])('%s 分别记录 CN / HK / US 数据日', name => {
+    const { meta: m } = unwrapDataset(JSON.parse(readFileSync(`${dir}/${name}`, 'utf8')))
+    expect(Object.keys(m?.asOfByMarket ?? {}).sort()).toEqual(['cn', 'hk', 'us'])
   })
 })
