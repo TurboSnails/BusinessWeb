@@ -1,0 +1,903 @@
+{
+ "study": "L-108",
+ "date": "2026-11-30",
+ "prereg": "7c7f2d47",
+ "trials": 0,
+ "params": {
+  "commission": "万 2.5，最低 5 元",
+  "stamp": "ETF 免征、转债无，记 0",
+  "spread": "半个最小价位（0.001 元）",
+  "impact": "σ₂₀ × √(下单额 ÷ 20 日均成交额)，上限 10%",
+  "sizeS1": "ETF 每只 10 万元；510300 账户 100 万元；转债组合 100 万元",
+  "sizeS2": "规模 ×10，价差用高低收估计"
+ },
+ "rules": [
+  {
+   "key": "A1",
+   "title": "A 股 ETF 择时 + 只认金叉",
+   "source": "L-003（76 只冻结名单，影子运行中）",
+   "control": "同一只 ETF 一直持有",
+   "defensive": true,
+   "range": "各 ETF 起点不同，到 2026-11",
+   "mainWindow": "2023 年起",
+   "discount": 0.42,
+   "label": "小",
+   "mainSource": "冲击成本（小 ETF 下单占当天成交额偏高），平均每边 15 bp，高于原假设 10 bp",
+   "flipS1": false,
+   "rows": [
+    {
+     "window": "y2015",
+     "label": "2015 年起",
+     "scen": {
+      "S0": {
+       "ann": 2.88,
+       "mdd": -29.62,
+       "ctrlAnn": 7.33,
+       "ctrlMdd": -52.84,
+       "dAnn": -4.45,
+       "dMdd": 22.87,
+       "beat": 0,
+       "flip": false
+      },
+      "S1": {
+       "ann": 2.39,
+       "mdd": -29.4,
+       "ctrlAnn": 7.3,
+       "ctrlMdd": -52.84,
+       "dAnn": -5.82,
+       "dMdd": 22.46,
+       "beat": 0,
+       "flip": false
+      },
+      "S2": {
+       "ann": -0.69,
+       "mdd": -36.86,
+       "ctrlAnn": 7.19,
+       "ctrlMdd": -52.84,
+       "dAnn": -6.48,
+       "dMdd": 15.98,
+       "beat": 0,
+       "flip": false
+      }
+     },
+     "n": 3
+    },
+    {
+     "window": "y2020",
+     "label": "2020 年起",
+     "scen": {
+      "S0": {
+       "ann": 6.98,
+       "mdd": -24.93,
+       "ctrlAnn": 2.17,
+       "ctrlMdd": -53.13,
+       "dAnn": 6.7,
+       "dMdd": 27.67,
+       "beat": 13,
+       "flip": false
+      },
+      "S1": {
+       "ann": 6.41,
+       "mdd": -25.67,
+       "ctrlAnn": 2.16,
+       "ctrlMdd": -53.13,
+       "dAnn": 6.43,
+       "dMdd": 26.58,
+       "beat": 13,
+       "flip": false
+      },
+      "S2": {
+       "ann": 3.84,
+       "mdd": -27.6,
+       "ctrlAnn": 2.15,
+       "ctrlMdd": -53.13,
+       "dAnn": 4.04,
+       "dMdd": 23.74,
+       "beat": 12,
+       "flip": false
+      }
+     },
+     "n": 20
+    },
+    {
+     "window": "y2023",
+     "label": "2023 年起",
+     "scen": {
+      "S0": {
+       "ann": 6.46,
+       "mdd": -23.04,
+       "ctrlAnn": -0.01,
+       "ctrlMdd": -49.18,
+       "dAnn": 6.04,
+       "dMdd": 24.22,
+       "beat": 45,
+       "flip": false
+      },
+      "S1": {
+       "ann": 6.04,
+       "mdd": -23.65,
+       "ctrlAnn": -0.04,
+       "ctrlMdd": -49.18,
+       "dAnn": 5.92,
+       "dMdd": 23.63,
+       "beat": 44,
+       "flip": false
+      },
+      "S2": {
+       "ann": 3.33,
+       "mdd": -25.76,
+       "ctrlAnn": -0.1,
+       "ctrlMdd": -49.18,
+       "dAnn": 3.51,
+       "dMdd": 19.88,
+       "beat": 38,
+       "flip": false
+      }
+     },
+     "n": 54
+    }
+   ]
+  },
+  {
+   "key": "A1b",
+   "title": "同一择时规则：沪深 300 指数回测 → 510300 实盘",
+   "source": "L-004 / L-056",
+   "control": "一直持有（指数 → 510300）",
+   "defensive": true,
+   "range": "2012-07 至 2026-11",
+   "mainWindow": "全期",
+   "discount": -0.04,
+   "label": "现实成本低于原假设",
+   "mainSource": "基金费用与跟踪误差，和实际成交成本低于原假设相互抵消",
+   "flipS1": true,
+   "rows": [
+    {
+     "window": "full",
+     "label": "全期",
+     "scen": {
+      "S0": {
+       "ann": 2.98,
+       "mdd": -24.31,
+       "ctrlAnn": 5.92,
+       "ctrlMdd": -46.06,
+       "dAnn": -2.95,
+       "dMdd": 21.75,
+       "flip": false
+      },
+      "S1": {
+       "ann": 3.01,
+       "mdd": -24.33,
+       "ctrlAnn": 5.35,
+       "ctrlMdd": -45.44,
+       "dAnn": -2.33,
+       "dMdd": 21.11,
+       "flip": false
+      },
+      "S2": {
+       "ann": 1.03,
+       "mdd": -28.55,
+       "ctrlAnn": 5.34,
+       "ctrlMdd": -45.44,
+       "dAnn": -4.31,
+       "dMdd": 16.9,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2015",
+     "label": "2015 年起",
+     "scen": {
+      "S0": {
+       "ann": 2.55,
+       "mdd": -24.31,
+       "ctrlAnn": 3.49,
+       "ctrlMdd": -46.06,
+       "dAnn": -0.94,
+       "dMdd": 21.75,
+       "flip": false
+      },
+      "S1": {
+       "ann": 2.75,
+       "mdd": -24.33,
+       "ctrlAnn": 3.0,
+       "ctrlMdd": -45.44,
+       "dAnn": -0.25,
+       "dMdd": 21.11,
+       "flip": false
+      },
+      "S2": {
+       "ann": 0.61,
+       "mdd": -28.55,
+       "ctrlAnn": 3.0,
+       "ctrlMdd": -45.44,
+       "dAnn": -2.39,
+       "dMdd": 16.9,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2020",
+     "label": "2020 年起",
+     "scen": {
+      "S0": {
+       "ann": 5.67,
+       "mdd": -15.72,
+       "ctrlAnn": 2.31,
+       "ctrlMdd": -41.56,
+       "dAnn": 3.36,
+       "dMdd": 25.84,
+       "flip": false
+      },
+      "S1": {
+       "ann": 6.11,
+       "mdd": -14.51,
+       "ctrlAnn": 1.88,
+       "ctrlMdd": -42.18,
+       "dAnn": 4.23,
+       "dMdd": 27.67,
+       "flip": false
+      },
+      "S2": {
+       "ann": 4.25,
+       "mdd": -18.47,
+       "ctrlAnn": 1.88,
+       "ctrlMdd": -42.18,
+       "dAnn": 2.37,
+       "dMdd": 23.72,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2023",
+     "label": "2023 年起",
+     "scen": {
+      "S0": {
+       "ann": 3.26,
+       "mdd": -12.22,
+       "ctrlAnn": 3.99,
+       "ctrlMdd": -22.41,
+       "dAnn": -0.73,
+       "dMdd": 10.19,
+       "flip": false
+      },
+      "S1": {
+       "ann": 3.71,
+       "mdd": -13.32,
+       "ctrlAnn": 3.63,
+       "ctrlMdd": -22.58,
+       "dAnn": 0.08,
+       "dMdd": 9.27,
+       "flip": true
+      },
+      "S2": {
+       "ann": 1.98,
+       "mdd": -14.69,
+       "ctrlAnn": 3.63,
+       "ctrlMdd": -22.58,
+       "dAnn": -1.66,
+       "dMdd": 7.9,
+       "flip": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "A2",
+   "title": "可转债双低轮动 C1",
+   "source": "L-093（前推中）",
+   "control": "中证转债指数",
+   "defensive": false,
+   "range": "2018-01 至 2026-11",
+   "mainWindow": "全期",
+   "discount": -0.37,
+   "label": "现实成本低于原假设",
+   "mainSource": "停牌卖不掉（2025-04 普利转债）；成交成本本身低于原假设",
+   "flipS1": false,
+   "rows": [
+    {
+     "window": "full",
+     "label": "全期",
+     "scen": {
+      "S0": {
+       "ann": 12.4,
+       "mdd": -22.53,
+       "ctrlAnn": 4.78,
+       "ctrlMdd": -21.85,
+       "dAnn": 7.61,
+       "dMdd": -0.68,
+       "flip": false
+      },
+      "S1": {
+       "ann": 12.76,
+       "mdd": -21.01,
+       "ctrlAnn": 4.78,
+       "ctrlMdd": -21.85,
+       "dAnn": 7.98,
+       "dMdd": 0.84,
+       "flip": false
+      },
+      "S2": {
+       "ann": 9.18,
+       "mdd": -24.21,
+       "ctrlAnn": 4.78,
+       "ctrlMdd": -21.85,
+       "dAnn": 4.4,
+       "dMdd": -2.36,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2020",
+     "label": "2020 年起",
+     "scen": {
+      "S0": {
+       "ann": 10.31,
+       "mdd": -22.53,
+       "ctrlAnn": 2.98,
+       "ctrlMdd": -21.85,
+       "dAnn": 7.32,
+       "dMdd": -0.68,
+       "flip": false
+      },
+      "S1": {
+       "ann": 10.58,
+       "mdd": -21.01,
+       "ctrlAnn": 2.98,
+       "ctrlMdd": -21.85,
+       "dAnn": 7.59,
+       "dMdd": 0.84,
+       "flip": false
+      },
+      "S2": {
+       "ann": 6.94,
+       "mdd": -24.21,
+       "ctrlAnn": 2.98,
+       "ctrlMdd": -21.85,
+       "dAnn": 3.96,
+       "dMdd": -2.36,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2023",
+     "label": "2023 年起",
+     "scen": {
+      "S0": {
+       "ann": 6.95,
+       "mdd": -17.01,
+       "ctrlAnn": 2.44,
+       "ctrlMdd": -21.85,
+       "dAnn": 4.52,
+       "dMdd": 4.84,
+       "flip": false
+      },
+      "S1": {
+       "ann": 6.9,
+       "mdd": -15.77,
+       "ctrlAnn": 2.44,
+       "ctrlMdd": -21.85,
+       "dAnn": 4.46,
+       "dMdd": 6.08,
+       "flip": false
+      },
+      "S2": {
+       "ann": 4.13,
+       "mdd": -18.0,
+       "ctrlAnn": 2.44,
+       "ctrlMdd": -21.85,
+       "dAnn": 1.69,
+       "dMdd": 3.85,
+       "flip": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "A3",
+   "title": "跌停潮半仓",
+   "source": "L-047 C1 / L-087（前推中）",
+   "control": "沪深 300 一直持有（指数 → 510300）",
+   "defensive": true,
+   "range": "2012-07 至 2023-10",
+   "mainWindow": "全期",
+   "discount": 0.64,
+   "label": "小",
+   "mainSource": "基金费用与跟踪误差（持有对照同样少，相对优势不变）",
+   "flipS1": false,
+   "rows": [
+    {
+     "window": "full",
+     "label": "全期",
+     "scen": {
+      "S0": {
+       "ann": 6.73,
+       "mdd": -38.99,
+       "ctrlAnn": 5.62,
+       "ctrlMdd": -46.06,
+       "dAnn": 1.12,
+       "dMdd": 7.07,
+       "flip": false
+      },
+      "S1": {
+       "ann": 6.09,
+       "mdd": -39.35,
+       "ctrlAnn": 4.96,
+       "ctrlMdd": -45.44,
+       "dAnn": 1.13,
+       "dMdd": 6.09,
+       "flip": false
+      },
+      "S2": {
+       "ann": 5.64,
+       "mdd": -39.53,
+       "ctrlAnn": 4.95,
+       "ctrlMdd": -45.44,
+       "dAnn": 0.69,
+       "dMdd": 5.91,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2015",
+     "label": "2015 年起",
+     "scen": {
+      "S0": {
+       "ann": 4.25,
+       "mdd": -38.99,
+       "ctrlAnn": 2.27,
+       "ctrlMdd": -46.06,
+       "dAnn": 1.97,
+       "dMdd": 7.07,
+       "flip": false
+      },
+      "S1": {
+       "ann": 3.71,
+       "mdd": -39.35,
+       "ctrlAnn": 1.72,
+       "ctrlMdd": -45.44,
+       "dAnn": 1.99,
+       "dMdd": 6.09,
+       "flip": false
+      },
+      "S2": {
+       "ann": 3.21,
+       "mdd": -39.53,
+       "ctrlAnn": 1.72,
+       "ctrlMdd": -45.44,
+       "dAnn": 1.49,
+       "dMdd": 5.91,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2020",
+     "label": "2020 年起",
+     "scen": {
+      "S0": {
+       "ann": -2.12,
+       "mdd": -38.99,
+       "ctrlAnn": -1.35,
+       "ctrlMdd": -37.21,
+       "dAnn": -0.77,
+       "dMdd": -1.78,
+       "flip": false
+      },
+      "S1": {
+       "ann": -2.65,
+       "mdd": -39.35,
+       "ctrlAnn": -1.89,
+       "ctrlMdd": -37.65,
+       "dAnn": -0.76,
+       "dMdd": -1.71,
+       "flip": false
+      },
+      "S2": {
+       "ann": -2.85,
+       "mdd": -39.53,
+       "ctrlAnn": -1.89,
+       "ctrlMdd": -37.65,
+       "dAnn": -0.96,
+       "dMdd": -1.88,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2023",
+     "label": "2023 年起",
+     "scen": {
+      "S0": {
+       "ann": -6.56,
+       "mdd": -15.39,
+       "ctrlAnn": -6.56,
+       "ctrlMdd": -15.39,
+       "dAnn": 0.0,
+       "dMdd": 0.0,
+       "flip": false
+      },
+      "S1": {
+       "ann": -7.18,
+       "mdd": -15.72,
+       "ctrlAnn": -7.18,
+       "ctrlMdd": -15.72,
+       "dAnn": 0.0,
+       "dMdd": 0.0,
+       "flip": false
+      },
+      "S2": {
+       "ann": -7.18,
+       "mdd": -15.72,
+       "ctrlAnn": -7.18,
+       "ctrlMdd": -15.72,
+       "dAnn": 0.0,
+       "dMdd": 0.0,
+       "flip": false
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "A4",
+   "title": "五月卖出（对照组）",
+   "source": "L-096 C1",
+   "control": "沪深 300 一直持有（指数 → 510300）",
+   "defensive": true,
+   "range": "2012-07 至 2026-11",
+   "mainWindow": "全期",
+   "discount": 0.36,
+   "label": "小",
+   "mainSource": "基金费用与跟踪误差（半年半仓，少付一半，相对优势反而略大）",
+   "flipS1": false,
+   "rows": [
+    {
+     "window": "full",
+     "label": "全期",
+     "scen": {
+      "S0": {
+       "ann": 6.71,
+       "mdd": -33.02,
+       "ctrlAnn": 5.92,
+       "ctrlMdd": -46.06,
+       "dAnn": 0.79,
+       "dMdd": 13.04,
+       "flip": false
+      },
+      "S1": {
+       "ann": 6.34,
+       "mdd": -33.38,
+       "ctrlAnn": 5.35,
+       "ctrlMdd": -45.44,
+       "dAnn": 1.0,
+       "dMdd": 12.06,
+       "flip": false
+      },
+      "S2": {
+       "ann": 6.15,
+       "mdd": -33.7,
+       "ctrlAnn": 5.34,
+       "ctrlMdd": -45.44,
+       "dAnn": 0.81,
+       "dMdd": 11.74,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2015",
+     "label": "2015 年起",
+     "scen": {
+      "S0": {
+       "ann": 4.53,
+       "mdd": -33.02,
+       "ctrlAnn": 3.49,
+       "ctrlMdd": -46.06,
+       "dAnn": 1.04,
+       "dMdd": 13.04,
+       "flip": false
+      },
+      "S1": {
+       "ann": 4.26,
+       "mdd": -33.38,
+       "ctrlAnn": 3.0,
+       "ctrlMdd": -45.44,
+       "dAnn": 1.26,
+       "dMdd": 12.06,
+       "flip": false
+      },
+      "S2": {
+       "ann": 4.07,
+       "mdd": -33.7,
+       "ctrlAnn": 3.0,
+       "ctrlMdd": -45.44,
+       "dAnn": 1.07,
+       "dMdd": 11.74,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2020",
+     "label": "2020 年起",
+     "scen": {
+      "S0": {
+       "ann": 1.97,
+       "mdd": -33.02,
+       "ctrlAnn": 2.31,
+       "ctrlMdd": -41.56,
+       "dAnn": -0.34,
+       "dMdd": 8.54,
+       "flip": false
+      },
+      "S1": {
+       "ann": 1.74,
+       "mdd": -33.38,
+       "ctrlAnn": 1.88,
+       "ctrlMdd": -42.18,
+       "dAnn": -0.14,
+       "dMdd": 8.8,
+       "flip": false
+      },
+      "S2": {
+       "ann": 1.58,
+       "mdd": -33.7,
+       "ctrlAnn": 1.88,
+       "ctrlMdd": -42.18,
+       "dAnn": -0.3,
+       "dMdd": 8.48,
+       "flip": false
+      }
+     }
+    },
+    {
+     "window": "y2023",
+     "label": "2023 年起",
+     "scen": {
+      "S0": {
+       "ann": 3.69,
+       "mdd": -18.1,
+       "ctrlAnn": 3.99,
+       "ctrlMdd": -22.41,
+       "dAnn": -0.3,
+       "dMdd": 4.31,
+       "flip": false
+      },
+      "S1": {
+       "ann": 3.5,
+       "mdd": -18.16,
+       "ctrlAnn": 3.63,
+       "ctrlMdd": -22.58,
+       "dAnn": -0.13,
+       "dMdd": 4.42,
+       "flip": false
+      },
+      "S2": {
+       "ann": 3.39,
+       "mdd": -18.19,
+       "ctrlAnn": 3.63,
+       "ctrlMdd": -22.58,
+       "dAnn": -0.24,
+       "dMdd": 4.4,
+       "flip": false
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "decomp": [
+  {
+   "key": "A1",
+   "window": "2023 年起",
+   "s0": 6.46,
+   "s1": 6.04,
+   "d1": null,
+   "d2": null,
+   "d3": -0.42,
+   "d4": 0.0
+  },
+  {
+   "key": "A1b",
+   "window": "全期",
+   "s0": 2.98,
+   "s1": 3.01,
+   "d1": -0.16,
+   "d2": -0.11,
+   "d3": 0.31,
+   "d4": 0.0
+  },
+  {
+   "key": "A2",
+   "window": "全期",
+   "s0": 12.4,
+   "s1": 12.76,
+   "d1": null,
+   "d2": null,
+   "d3": 0.52,
+   "d4": -0.15
+  },
+  {
+   "key": "A2",
+   "window": "2023 年起",
+   "s0": 6.95,
+   "s1": 6.9,
+   "d1": null,
+   "d2": null,
+   "d3": 0.59,
+   "d4": -0.65
+  },
+  {
+   "key": "A3",
+   "window": "全期",
+   "s0": 6.73,
+   "s1": 6.09,
+   "d1": -0.65,
+   "d2": -0.02,
+   "d3": 0.02,
+   "d4": 0.0
+  },
+  {
+   "key": "A4",
+   "window": "全期",
+   "s0": 6.71,
+   "s1": 6.34,
+   "d1": -0.48,
+   "d2": 0.09,
+   "d3": 0.03,
+   "d4": 0.0
+  }
+ ],
+ "trades": [
+  {
+   "key": "A1",
+   "n": 4193,
+   "costBp": 15.29,
+   "costBpS2": 46.24,
+   "deferred": 2,
+   "over10": 118
+  },
+  {
+   "key": "A2",
+   "n": 2854,
+   "costBp": 8.55,
+   "costBpS2": 41.36,
+   "deferred": 13,
+   "over10": 4
+  },
+  {
+   "key": "A1b",
+   "n": 156,
+   "costBp": 7.21,
+   "costBpS2": 25.09,
+   "deferred": 0,
+   "over10": null
+  },
+  {
+   "key": "A3",
+   "n": 40,
+   "costBp": 8.35,
+   "costBpS2": 31.89,
+   "deferred": 0,
+   "over10": null
+  },
+  {
+   "key": "A4",
+   "n": 29,
+   "costBp": 6.78,
+   "costBpS2": 24.95,
+   "deferred": 0,
+   "over10": null
+  }
+ ],
+ "flips": [
+  {
+   "rule": "A1b",
+   "window": "y2023",
+   "scenario": "S1",
+   "ann": true,
+   "mdd": false
+  }
+ ],
+ "premiumA1": {
+  "nBuy": 2099,
+  "nSell": 2093,
+  "nRoundTrip": 2093,
+  "absMedPct": 0.12,
+  "over1pct": 298,
+  "over3pct": 79,
+  "rtMeanPct": 0.02,
+  "rtMedPct": 0.02,
+  "buyMeanPct": 0.26,
+  "sellMeanPct": 0.25
+ },
+ "a2Years": [
+  {
+   "year": 2018,
+   "s0": -4.05,
+   "s1": -3.3,
+   "h": -2.23
+  },
+  {
+   "year": 2019,
+   "s0": 48.07,
+   "s1": 48.7,
+   "h": 25.15
+  },
+  {
+   "year": 2020,
+   "s0": 20.27,
+   "s1": 21.37,
+   "h": 5.26
+  },
+  {
+   "year": 2021,
+   "s0": 36.37,
+   "s1": 37.0,
+   "h": 18.48
+  },
+  {
+   "year": 2022,
+   "s0": -7.1,
+   "s1": -6.64,
+   "h": -10.02
+  },
+  {
+   "year": 2023,
+   "s0": -4.32,
+   "s1": -3.14,
+   "h": -0.48
+  },
+  {
+   "year": 2024,
+   "s0": 26.79,
+   "s1": 26.97,
+   "h": 6.08
+  },
+  {
+   "year": 2025,
+   "s0": 21.82,
+   "s1": 18.98,
+   "h": 18.66
+  },
+  {
+   "year": 2026,
+   "s0": -11.54,
+   "s1": -10.81,
+   "h": -11.88
+  }
+ ],
+ "t1SameDay": 0,
+ "replication": {
+  "checked": 75,
+  "mismatches": 0,
+  "maxDiff": 2.6290081223123707e-13
+ },
+ "reproduction": {
+  "a1": [
+   3.07,
+   1.83,
+   2.19
+  ],
+  "a2": [
+   12.4,
+   -22.53
+  ],
+  "a3": [
+   10.6,
+   -58.23
+  ],
+  "a4": [
+   4.53,
+   -33.02
+  ]
+ }
+}
