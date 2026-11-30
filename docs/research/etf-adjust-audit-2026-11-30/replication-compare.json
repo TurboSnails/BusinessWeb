@@ -1,0 +1,8 @@
+{
+ "compared": 172,
+ "maxAbsDiffExcludingTies": 4.910089879128776e-07,
+ "knownTies": {
+  "t1.P.periods[2].shallower": "588800 2024-09-24 至 2026-06-30 规则与持有最大回撤相同（−23.2108%），两实现浮点末位不同"
+ },
+ "mismatches": []
+}
