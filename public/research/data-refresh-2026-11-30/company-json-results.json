@@ -1,0 +1,30 @@
+{
+  "us": {
+    "total": 298,
+    "changed": 298,
+    "quoteDates": [
+      "2026-11-30"
+    ]
+  },
+  "cn": {
+    "total": 812,
+    "changed": 812,
+    "quoteDates": [
+      "2026-11-30"
+    ]
+  },
+  "hk": {
+    "total": 140,
+    "changed": 140,
+    "quoteDates": [
+      "2026-11-30"
+    ]
+  },
+  "adr": {
+    "total": 67,
+    "changed": 67,
+    "quoteDates": [
+      "2026-11-30"
+    ]
+  }
+}

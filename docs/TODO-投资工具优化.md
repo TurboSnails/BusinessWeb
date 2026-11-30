@@ -146,6 +146,8 @@
 
 ### 其他
 
+- [ ] `scripts/migrate-dataset-envelope.mjs` 重包外壳时按规则重建 `source`，会丢掉生产脚本运行时追加的来源（如日 K 走腾讯备用时的 `tencent-kline`，`ths-tab-etf` / `ths-tab-cbond` 实测）。重包应保留已有 `source` 里不在规则内的条目（2026-12-01 合并时发现，手工还原）。
+
 - [x] 本机 `npm run test:scripts` 的「index-panorama 发布目录与源目录一致」失败（本机源目录与发布包不一致，CI 通过）：原因是源目录的 `data-bundle.js` 被 `.gitignore` 忽略，旧电脑留有以前刷新的本地副本，而发布包由 CI 每天更新。仓库一致性测试改为不比较这份不入库的副本（`check({ compareBundle: false })`），命令行 `index-panorama:check` 照旧比较（2026-12-01）。
 - [x] `server/*.test.ts`（plan-sync、telegram、timing-digest、weekly-digest）不在 `vite.config.js` 的 vitest projects include 里，`npm test` 与 CI 都不跑。2026-12-01 改计划文档 v2 时用临时配置单独跑过 plan-sync（7 项通过）；要么加进 node project，要么挪到 src 下。
   - 2026-12-01：`vite.config.js` node 项目 include 加 `server/*.test.ts`，4 个文件 22 项通过，`npm test` 与 CI 起都会跑。
