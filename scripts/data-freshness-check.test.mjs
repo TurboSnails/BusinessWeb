@@ -696,7 +696,8 @@ test('页签产物：连续 2 个交易日没更新才告警，两融等 T+1 多
   'public/data/kpl-funds.json': { asOf: '2026-11-12' }, // 落后 1 个交易日：工作流当天已标红，巡检不重复告警
   'public/data/kpl-auction.json': { asOf: '2026-11-11' }, // 落后 2 个交易日 → 过期
   'public/data/kpl-holders.json': { asOf: '2026-11-11' }, // 两融 T+1：允许 2
-  'public/data/ths-mood.json': { asOf: '2026-11-13', status: 'partial' },
+  // ths-mood 已登记统一外壳：partial 写在外壳里（生产脚本按规则推算，这里直接给）
+  'public/data/ths-mood.json': envelopeFor('public/data/ths-mood.json', { asOf: '2026-11-13' }, { status: 'partial', generatedAt: '2026-11-14T00:00:00.000Z' }),
   'public/data/ths-tab-etf.json': { asOf: '2026-11-13', exchanges: { szse: { status: 'unavailable', reason: '深交所站点不可达' } } },
 }, root => {
   const items = checkTabOutputs(root, NOW)

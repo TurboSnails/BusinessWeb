@@ -1,10 +1,13 @@
 // 中国市场（A 股）补充数据：两市成交额/量比、两融、利率、宏观月频、涨跌停池、中金所基差与期权 PCR、北向成交额。
 // 结构对齐 scripts/us-market-data.mjs：读取已有 JSON 作为 previous；每个来源一个 job（Promise.allSettled）；
-// 失败保留旧序列并写 refreshError，成功合并历史；临时文件 + rename 落盘。纯解析函数全部导出供单元测试。
-import { readFile, rename, unlink, writeFile } from 'node:fs/promises'
+// 失败保留旧序列并写 refreshError，成功合并历史；经统一外壳原子落盘（内容没变不写）。纯解析函数全部导出供单元测试。
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { validDate, num, emUrl, emPaginate } from './ths-market-lib.mjs'
 import { compactHistory, mergeSeries } from './us-market-data.mjs'
+import { EM_PUSH2EX_UT } from './lib/eastmoney.mjs'
+import { archivedBody, readPoolArchive } from './lib/em-pools.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUTPUT = fileURLToPath(new URL('../public/data/cn-market-data.json', import.meta.url))
 
@@ -15,7 +18,6 @@ const CHINABOND = 'https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery
 const CHINAMONEY = 'https://www.chinamoney.com.cn/ags/ms'
 const SHIBOR_HIS = `${CHINAMONEY}/cm-u-bk-shibor/ShiborHis`
 const LPR_HIS = `${CHINAMONEY}/cm-u-bk-currency/LprHis`
-const POOL_U = '7eea3edcaed734bea9cbfc24409ed989'
 const CFFEX = 'http://www.cffex.com.cn/sj/hqsj/rtj'
 const HKEX = 'https://www.hkex.com.hk/chi/csm/DailyStat'
 
@@ -539,11 +541,19 @@ async function fetchPpi(read) {
   return { cnPpi: record(parseEmMonthly(await emReport(read, 'RPT_ECONOMY_PPI', 'REPORT_DATE'), 'BASE_SAME')) }
 }
 
-/** 涨跌停池：逐日回补最近 N 个交易日中序列缺失的日期（三池同空=超出东财保留期，跳过）。 */
-async function fetchPools(read, days) {
+/**
+ * 涨跌停池：逐日回补最近 N 个交易日中序列缺失的日期（三池同空=超出东财保留期，跳过）。
+ * poolRoot 给出时先读每日分析工作流提交的当天存档（data-raw/em-pools/<日期>.json，scripts/lib/em-pools.mjs），存档里三池齐全就不请求。
+ */
+async function fetchPools(read, days, poolRoot = null) {
   if (!days.length) return null
   const { results, errors } = await backfillDaily(days, async (day) => {
-    const arg = `ut=${POOL_U}&dpt=wz.ztzt&Pageindex=0&pagesize=500&sort=fbt:asc&date=${ymd(day)}`
+    if (poolRoot) {
+      const archive = readPoolArchive(day, { root: poolRoot })
+      const [zt, dt, zb] = ['zt', 'dt', 'zb'].map((kind) => archivedBody(archive, kind, day))
+      if (zt && dt && zb) return poolDay(zt, dt, zb)
+    }
+    const arg = `ut=${EM_PUSH2EX_UT}&dpt=wz.ztzt&Pageindex=0&pagesize=500&sort=fbt:asc&date=${ymd(day)}`
     const [zt, dt, zb] = await Promise.all([
       jsonOf(read, `https://push2ex.eastmoney.com/getTopicZTPool?${arg}`),
       jsonOf(read, `https://push2ex.eastmoney.com/getTopicDTPool?${arg}`),
@@ -621,7 +631,7 @@ function missingDays(previous, history, backfill, keys) {
  * 汇总：先取两市成交额（逐日来源的交易日列表来自它），再并行其余来源；失败保留旧序列并写 refreshError。
  * 测试注入 read（url → text）；backfill 为每次运行回补的交易日数（默认 15）。
  */
-export async function collectCnMarketData(previous, { read = fetchText, now = new Date(), backfill = 15 } = {}) {
+export async function collectCnMarketData(previous, { read = fetchText, now = new Date(), backfill = 15, poolRoot = null } = {}) {
   const before = bjDate(now)
   const series = { ...previous?.series }
   const warnings = []
@@ -671,7 +681,7 @@ export async function collectCnMarketData(previous, { read = fetchText, now = ne
     '制造业 PMI': [['cnPmi'], () => fetchPmi(read)],
     'PPI': [['cnPpi'], () => fetchPpi(read)],
     '涨跌停池': [['cnLimitUp', 'cnLimitDown', 'cnBrokenBoards', 'cnSealRate', 'cnMaxBoard'],
-      () => fetchPools(read, missingDays(previous, tradingDays, Math.min(backfill, POOL_BACKFILL_MAX), ['cnLimitUp', 'cnLimitDown', 'cnBrokenBoards', 'cnMaxBoard']))],
+      () => fetchPools(read, missingDays(previous, tradingDays, Math.min(backfill, POOL_BACKFILL_MAX), ['cnLimitUp', 'cnLimitDown', 'cnBrokenBoards', 'cnMaxBoard']), poolRoot)],
     '中金所': [['cnIfBasis', 'cnImBasis', 'cnOptionPcr'], () => fetchCffex(read, missingDays(previous, tradingDays, backfill, ['cnIfBasis', 'cnImBasis', 'cnOptionPcr']), before)],
     '北向成交额': [['cnNorthTurnover'], () => fetchNorth(read, missingDays(previous, tradingDays, Math.min(backfill, HKEX_BACKFILL_MAX), ['cnNorthTurnover']))],
   }
@@ -706,18 +716,10 @@ async function main() {
     if (error.code === 'ENOENT') return { series: {} }
     throw error
   })
-  const { snapshot, warnings, sourcesUpdated } = await collectCnMarketData(previous, { backfill })
+  const { snapshot, warnings, sourcesUpdated } = await collectCnMarketData(previous, { backfill, poolRoot: fileURLToPath(new URL('..', import.meta.url)) })
   for (const warning of warnings) console.warn(warning)
-  const output = JSON.stringify(snapshot, null, 2) + '\n'
-  if (output !== JSON.stringify(previous, null, 2) + '\n') {
-    const temporary = OUTPUT + '.' + process.pid + '.tmp'
-    try {
-      await writeFile(temporary, output)
-      await rename(temporary, OUTPUT)
-    } finally {
-      await unlink(temporary).catch(() => {})
-    }
-  }
+  // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）；内容没变就不动文件
+  writeDatasetFile(OUTPUT, snapshot)
   if (!sourcesUpdated) throw new Error('中国市场补充数据源均不可用，保留上一份观测值')
   console.log('中国市场补充数据：' + sourcesUpdated + ' 个来源可用，' + Object.keys(snapshot.series).length + ' 项序列')
 }

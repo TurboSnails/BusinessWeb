@@ -4,6 +4,7 @@
 // 单位只如实声明现有口径（3.6 再统一）；百分数写 '%'，小数比例写 'ratio'，金额写币种。
 import { basename } from 'node:path'
 import { maxIsoDate, maxIsoTime, wrapDataset, writeDataset } from './dataset-envelope.mjs'
+import { CN_TAB_EXACT, CN_TAB_PATTERNS } from './dataset-specs-cn-tabs.mjs'
 
 /** 单条记录过期占比超过它就算 partial（与巡检 THRESHOLDS.staleShare 一致） */
 export const PARTIAL_SHARE = 0.1
@@ -245,16 +246,25 @@ const EXACT = {
   'dcf-prefill.json': dcfPrefillSpec,
   'dcf-auto.json': dcfAutoSpec,
   'combined-strategy.json': combinedStrategySpec,
+  // A 股三方平台页签（开盘啦、同花顺、今天几星、中国市场、短线情绪、ETF）：规则在 dataset-specs-cn-tabs.mjs
+  ...CN_TAB_EXACT,
 }
 const PATTERNS = [
   [/^kpl-stock-\d{3}\.json$/, kplStockShardSpec],
   [/^signal-ledger-\d{4}\.json$/, signalLedgerSpec],
+  ...CN_TAB_PATTERNS,
 ]
 
 /** 文件名（或路径）对应的外壳规则；未接入的文件返回 null */
 export function specFor(file) {
-  // 只认 public/data 顶层文件：company-valuations/us.json 之类子目录里的同名文件不是同一份数据
-  if (/(^|\/)public\/data\/[^/]+\//.test(String(file).replace(/\\/g, '/'))) return null
+  const norm = String(file).replace(/\\/g, '/')
+  // etf-uptrend/* 是本家族唯一接入的子目录（其余子目录如同名 us.json 不是同一份数据）
+  const uptrend = norm.match(/(?:^|\/)(?:public\/data\/)?(etf-uptrend\/.+)$/)
+  if (uptrend) {
+    const rel = uptrend[1]
+    return EXACT[rel] ?? PATTERNS.find(([re]) => re.test(rel))?.[1] ?? null
+  }
+  if (/(^|\/)public\/data\/[^/]+\//.test(norm)) return null
   const name = basename(file)
   return EXACT[name] ?? PATTERNS.find(([re]) => re.test(name))?.[1] ?? null
 }

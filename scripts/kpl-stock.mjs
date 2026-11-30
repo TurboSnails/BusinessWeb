@@ -7,6 +7,7 @@ import { performance } from 'node:perf_hooks'
 import { fileURLToPath } from 'node:url'
 import { toEastmoneySecid } from './lib/security-id.mjs'
 import { parsePool, prevTradingDay } from './market-mood-lib.mjs'
+import { createPoolLoader } from './lib/em-pools.mjs'
 import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 import { cyq, intervalStats, mergeUniverse, monthlyReturns, num, parseKlines, parseLhb, parseTop, parseValuation, snapshotAllowed, valuationBand } from './kpl-stock-lib.mjs'
@@ -44,8 +45,10 @@ export async function run({ now = new Date(), get: suppliedGet, root = '.', budg
     if (!body?.success || !Array.isArray(body?.result?.data) || body.result.pages > 1 || body.result.data.length !== body.result.count) throw new Error(`${reportName} 报表不完整：${body?.message ?? '无结果'}`)
     return body.result.data
   }
-  const pool = async (ep, list) => {
-    const body = await get(`https://push2ex.eastmoney.com/${ep}?${new URLSearchParams({ ut: '7eea3edcaed734bea9cbfc24409ed989', dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort: 'fbt:asc', date: date.replaceAll('-', '') })}`)
+  // 股池先读每日分析工作流提交的当天存档（data-raw/em-pools），没有才现取（scripts/lib/em-pools.mjs）
+  const loadPool = createPoolLoader({ date, get, root })
+  const pool = async (kind, list) => {
+    const body = await loadPool(kind)
     parsePool(body, date)
     return body.data.pool.map(r => ({ code: r.c, name: r.n, industry: r.hybk?.trim() || '', pct: num(r.zdp), lists: [list] }))
   }
@@ -53,7 +56,7 @@ export async function run({ now = new Date(), get: suppliedGet, root = '.', budg
   try {
     // 最多同时 5 个请求；龙虎榜空值视为尚未发布，不能把昨日名单混入今日。
     const sources = await Promise.allSettled([
-      pool('getTopicZTPool', 'zt'), pool('getTopicZBPool', 'zb'),
+      pool('zt', 'zt'), pool('zb', 'zb'),
       // 龙虎榜要到傍晚才发布：未发布时先不含龙虎榜股票，当天之后的运行会把它们补进当日名单
       report('RPT_DAILYBILLBOARD_DETAILSNEW', `(TRADE_DATE='${date}')`, 'ALL').then(rows => parseLhb(rows, date)).catch(e => { if (!/尚未发布/.test(e.message)) throw e; lhbPending = true; return [] }),
       ...[1, 2].map(page => get(`https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?${new URLSearchParams({ node: 'hs_a', sort: 'amount', asc: '0', num: '80', page: String(page) })}`)),

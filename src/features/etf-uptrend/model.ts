@@ -133,23 +133,34 @@ export function sortRows(rows: Row[], sort: SortState | null, detail: Record<str
     .map(x => x.r)
 }
 
+/** 拆统一外壳：映射文件载荷在 data；inline 外壳顶层并列。旧文件原样。 */
+function payloadOf(body: unknown): Record<string, unknown> | null {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return null
+  const o = body as Record<string, unknown>
+  if ('schemaVersion' in o && 'source' in o && 'data' in o && o.data && typeof o.data === 'object' && !Array.isArray(o.data)) {
+    return o.data as Record<string, unknown>
+  }
+  return o
+}
+
 export function asIndex(body: unknown): UptrendIndex | null {
-  if (!body || typeof body !== 'object') return null
-  const o = body as UptrendIndex
-  if (!Array.isArray(o.days)) return null
+  const o = payloadOf(body) as UptrendIndex | null
+  if (!o || !Array.isArray(o.days)) return null
   return o
 }
 
 export function asDay(body: unknown): Day | null {
-  if (!body || typeof body !== 'object') return null
-  const o = body as Day
-  if (!Array.isArray(o.rows) || !Array.isArray(o.cats)) return null
+  const o = payloadOf(body) as Day | null
+  if (!o || !Array.isArray(o.rows) || !Array.isArray(o.cats)) return null
   return o
 }
 
 export function asDetailMap(body: unknown): Record<string, Detail> {
-  if (!body || typeof body !== 'object') return {}
-  return body as Record<string, Detail>
+  const o = payloadOf(body)
+  if (!o) return {}
+  // 外壳字段不要当成 ETF 代码
+  const skip = new Set(['schemaVersion', 'source', 'asOf', 'generatedAt', 'frequency', 'expectedLagDays', 'calendar', 'units', 'currency', 'status', 'data'])
+  return Object.fromEntries(Object.entries(o).filter(([k]) => !skip.has(k))) as Record<string, Detail>
 }
 
 /** [起, 止, period_rise, 回踩日期[]] */
@@ -190,9 +201,8 @@ export function reconMembers(r: Reconstructed, day: string): ReconRow[] {
 }
 
 export function asReconstructed(body: unknown): Reconstructed | null {
-  if (!body || typeof body !== 'object') return null
-  const o = body as Reconstructed
-  if (!o.periods || typeof o.periods !== 'object') return null
+  const o = payloadOf(body) as Reconstructed | null
+  if (!o?.periods || typeof o.periods !== 'object') return null
   return o
 }
 

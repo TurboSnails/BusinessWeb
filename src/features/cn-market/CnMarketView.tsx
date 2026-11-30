@@ -11,6 +11,7 @@ import RelativePerformance from '../us-market/RelativePerformance'
 import WeeklyMarketBrief, { type BriefSignal } from '../us-market/WeeklyMarketBrief'
 import '../us-market/us-market.css'
 import { CN_FAMILY, CN_GUIDES } from './explain'
+import { asEtfFlow } from '../etf-flow/model'
 import { loadDataJson } from '../../utils/dataJson'
 
 type CnGroup = 'broad' | 'style' | 'sector' | 'participants'
@@ -24,7 +25,7 @@ interface Snap {
   ebs?: { rows: [string, number, number][]; source?: string }
   signals?: { indicators: { id: string; name: string; unit: string; history: Point[]; note?: string; date?: string }[] }
   screener?: { breadth: { date: string; above20?: number | null; above60?: number | null; high20?: number; low20?: number; up?: number; down?: number; n?: number }[] }
-  etf?: { series: { date: string; flow_broad?: number | null }[]; updated?: string }
+  etf?: unknown
   national?: { periods: string[]; total: { mv: (number | null)[] } }
 }
 const FILES: Record<keyof Snap, string> = {
@@ -47,7 +48,8 @@ function readings(s: Snap) {
     const history = breadth.flatMap(row => { const v = pick(row); return v === null || v === undefined || !Number.isFinite(v) ? [] : [[row.date, Math.round(v * 100) / 100] as Point] })
     return { id: key, name, reading: history.length ? val(name, unit, 'https://quote.eastmoney.com/center/gridlist.html', scope, '日频', history) : undefined }
   }
-  const flows = s.etf?.series ?? []
+  // etf-flow.json 金额自 schemaVersion 2 起存元原值，asEtfFlow 统一换成亿元
+  const flows = asEtfFlow(s.etf)?.series ?? []
   const nt = s.national
   // A null/missing daily flow is unknown, not zero: only publish a 20-day sum when every day in the window is known.
   const etfHistory: Point[] = flows.flatMap((row, i) => {

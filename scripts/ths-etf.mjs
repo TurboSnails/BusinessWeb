@@ -13,6 +13,8 @@ import {
   emListUrl, exchangeCount, isExchangeSzse, keepArchive, klineUrl, marketOf, nextTradingDay, parseKline, parseSse, parseSzseRows, parseTencent, parseTencentShares,
   pickTencentShares, prevTradingDay, readXlsxRows, shareJump, shouldReplace, sseUrl, summarize, szseUrl, targetDate, tencentSharesDate, tencentUrl, tradingDaysBack, universeOk, validDate,
 } from './ths-etf-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
 
 const OUT = 'public/data/ths-tab-etf.json'
 const RAW = 'data-raw/ths-tab-etf'
@@ -172,7 +174,7 @@ function recompute() {
   const q = published.quality ?? {}
   const quality = { ...q, changed, priceMissing, broadMissing: coreMissing.length }
   for (const k of ['changed', 'priceMissing', 'broadMissing']) if (q[k] !== undefined && q[k] !== quality[k]) log(`⚠ quality.${k}：已发布 ${q[k]} → 重算 ${quality[k]}`)
-  writeJson(OUT, { ...published, quality, broad, market, splits })
+  writeDatasetFile(OUT, { ...published, quality, broad, market, splits }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   log(`重算完成 ${asOf}：宽基当日 ${broad.total.flow1 === null ? '—' : (broad.total.flow1 / 1e8).toFixed(2)} 亿，折算 ${splits.filter(s => s.status === 'split').length} 次、待确认 ${splits.filter(s => s.status === 'pending').length} 次`)
 }
 
@@ -253,7 +255,7 @@ async function main() {
     const want = need.get(code)
     try {
       const back = tradingDaysBack(asOf, 120).reverse().indexOf(want.slice().sort()[0])
-      const k = parseKline(await http(klineUrl(code, back < 0 ? 120 : back + 3), { headers: { Referer: 'https://quote.eastmoney.com/' } }), code)
+      const k = parseKline(await fetchDailyKlineFromUrl(klineUrl(code, back < 0 ? 120 : back + 3), { get: (u, opts) => http(u, { headers: opts?.headers ?? { Referer: 'https://quote.eastmoney.com/' } }) }), code)
       for (const d of want) if (k[d] !== undefined) days[d].close[code] = k[d]
     } catch { kfail += 1 }
   })
@@ -293,7 +295,7 @@ async function main() {
   for (const f of fs.existsSync(DAYS_DIR) ? fs.readdirSync(DAYS_DIR) : []) if (!keepArchive(f.replace(/\.json$/, ''), asOf, keep)) fs.unlinkSync(path.join(DAYS_DIR, f))
   writeJson(META, meta)
   if (!shouldReplace(published, { asOf, quality })) { log(`保留已发布的 ${published.asOf}（${JSON.stringify(published.quality ?? null)}），本次 ${asOf}（${JSON.stringify(quality)}）不替换公开文件`); return }
-  writeJson(OUT, data)
+  writeDatasetFile(OUT, data) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   log(`写盘完成 ${asOf}：宽基当日 ${broad.total.flow1 === null ? '—' : (broad.total.flow1 / 1e8).toFixed(2)} 亿，全市场 ${market.n} 只`)
 }
 

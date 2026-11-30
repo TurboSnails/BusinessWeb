@@ -276,10 +276,12 @@ const SOURCE_RANK = { report: 2, snapshot: 1 }
  * 是否用本次结果替换已发布的文件。prev / next 为 { asOf, source, quality }，quality = { clauses, quotes, klineFail }。
  * 已发布的更新（asOf 更晚）不替换（DATE 历史重跑）；同一天：逐日估值表优先于快照，同来源时条款 / 估值覆盖更少或日 K 失败更多的不替换。
  */
+/** 数据来源档位（report / snapshot）：已发布文件里叫 valueSource（旧文件叫 source，与统一外壳撞名后改名） */
+const valueSourceOf = (x) => (typeof x?.valueSource === 'string' ? x.valueSource : typeof x?.source === 'string' ? x.source : null)
 export function shouldReplace(prev, next) {
   if (!prev?.asOf) return true
   if (prev.asOf !== next.asOf) return prev.asOf < next.asOf
-  const rp = SOURCE_RANK[prev.source] ?? 0, rn = SOURCE_RANK[next.source] ?? 0
+  const rp = SOURCE_RANK[valueSourceOf(prev)] ?? 0, rn = SOURCE_RANK[valueSourceOf(next)] ?? 0
   if (rp !== rn) return rn > rp
   const a = prev.quality, b = next.quality
   if (!a || !b) return true

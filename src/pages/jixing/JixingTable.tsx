@@ -40,7 +40,7 @@ const COLUMNS: Column[] = [
   ) },
   { key: 'pbPct', label: 'PB 百分位', value: r => r.pbPct, numeric: true,
     render: r => r.pbPct === null && r.pbHistory.count > 0 ? <span title="达到 250 个有效样本后计算">积累中</span> : percent(r.pbPct) },
-  { key: 'dp', label: '股息率', value: r => r.dp, numeric: true, render: r => r.dp === null ? '—' : `${fixed(r.dp)}%` },
+  { key: 'dp', label: '股息率', value: r => r.dp, numeric: true, render: r => r.dp === null ? '—' : `${fixed(r.dp * 100)}%` },
   { key: 'roe', label: 'ROE（估算）', value: r => r.roe, numeric: true, render: r => percent(r.roe) },
   { key: 'status', label: '估值状态', value: r => r.status === null ? null : VALUATION_STATUS[r.status].order,
     render: r => <StatusBadge status={r.status} /> },

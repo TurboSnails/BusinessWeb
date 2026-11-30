@@ -24,6 +24,10 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      - name: Archive Eastmoney limit pools
+        # 东财涨停 / 炸板 / 跌停 / 昨日涨停 / 次新股池当天原始响应 → data-raw/em-pools/<日期>.json；下游 market-mood、ths-mood、
+        # 开盘啦页签、中国市场直接读存档（scripts/lib/em-pools.mjs），只有本工作流提交存档。失败只告警，不影响每日分析。
+        run: node scripts/em-pools-archive.mjs || echo "::warning::东财股池存档未取齐（下游脚本会现取）"
       - name: Collect and archive verified daily market data
         run: node scripts/daily-analysis-snapshot.mjs
       - name: Backfill missed trading days
@@ -34,13 +38,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain -- public/data/daily-analysis.json public/data/daily-analysis-latest.json)" ]; then
+          if [ -z "$(git status --porcelain -- public/data/daily-analysis.json public/data/daily-analysis-latest.json data-raw/em-pools)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add public/data/daily-analysis.json public/data/daily-analysis-latest.json
+          git add public/data/daily-analysis.json public/data/daily-analysis-latest.json data-raw/em-pools
           git commit -m "data(daily-analysis): archive verified market snapshot"
           bash scripts/git-push-retry.sh
           echo "changed=true" >> "$GITHUB_OUTPUT"

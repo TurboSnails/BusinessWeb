@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildThresholdData } from './jixing-threshold-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TABLE = join(ROOT, 'public/data/jixing-table.json')
@@ -29,8 +30,7 @@ function main() {
     console.log('阀值表：估值表无法生成阀值行，跳过')
     return
   }
-  fs.writeFileSync(`${OUT}.tmp`, JSON.stringify(data) + '\n')
-  fs.renameSync(`${OUT}.tmp`, OUT)
+  writeDatasetFile(OUT, data) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   const size = fs.statSync(OUT).size
   const thin = data.rows.filter(r => r.lowLine === null).length
   console.log(`阀值表：已发布 ${data.asOf}，${data.rows.length} 行（样本不足 ${thin}），${size} 字节`)

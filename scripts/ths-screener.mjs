@@ -10,6 +10,7 @@ import { parseCloses } from './kpl-review-lib.mjs'
 import {
   SNAP_MAX_PAGES, SNAP_PZ, buildScreener, buildSnapshot, expectedDate, mergeSnapHistory, parseSnapPage, snapUrl, snapshotWindow, validateSnapshot,
 } from './ths-screener-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/ths-tab-screener.json'
 const STORE = 'data-raw/kpl-review'
@@ -117,5 +118,5 @@ const out = {
   ],
 }
 const text = JSON.stringify(out) + '\n'
-fs.writeFileSync(`${OUT}.tmp`, text); fs.renameSync(`${OUT}.tmp`, OUT)
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ date, ms: Date.now() - t0, kb: Math.round(text.length / 1024), stocks: r.universe, breadth: r.breadth.length, presets: Object.fromEntries(r.presets.map((p) => [p.id, p.count])), snapshot: snapshot ? Object.fromEntries(snapshot.presets.map((p) => [p.id, p.count])) : snapshotNote }))

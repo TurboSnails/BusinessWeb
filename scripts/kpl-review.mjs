@@ -10,17 +10,19 @@
 //   每次最多 REPAIR_MAX 只（默认 2000，0 = 关闭），进度 data-raw/kpl-review/repair.json，全部完成并通过校验才写出 closes/<日期>.csv。
 import fs from 'node:fs'
 import { toEastmoneySecid } from './lib/security-id.mjs'
+import { createPoolLoader } from './lib/em-pools.mjs'
 import { calendarCovers, isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import { mapDt, mapYzt, mapZb, mapZt, parseSinaFull, poolRaw } from './kpl-daban-lib.mjs'
 import {
   BACKFILL_DAYS, KEEP_CLOSE_DAYS, NEW_HIGH_DAYS, TAGS, buildDay, canReplaceOut, firstSeenOf, formatCloses, historyOf, mergeKline, mergeStore, missingDays, newHighHistory, newHighsAt,
   newRepair, nextPerf, parseCloses, parseKline, pctAt, repairEntry, repairFinalize, repairPlan, repairRecord, repairTodo, seedDays, sinaToRows, snapshotComplete, tagStats, tradingWindow,
 } from './kpl-review-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
 
 const OUT = 'public/data/kpl-review.json'
 const RAW = 'data-raw/kpl-review'
 const CLOSES = `${RAW}/closes`
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 scripts/market-mood.mjs 相同）
 const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/'
 const EM_REF = { referer: 'https://quote.eastmoney.com/' }
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
@@ -29,7 +31,7 @@ const REPAIR_MAX = Number(process.env.REPAIR_MAX ?? 2000)
 const REPAIR_FILE = `${RAW}/repair.json`
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-async function get(url, { kind = 'json', headers = {} } = {}) {
+async function getRaw(url, { kind = 'json', headers = {} } = {}) {
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA, ...headers }, signal: AbortSignal.timeout(15000) })
@@ -41,6 +43,13 @@ async function get(url, { kind = 'json', headers = {} } = {}) {
       await sleep(2000 * (attempt + 1))
     }
   }
+}
+/** 东财日 K 经统一入口（失败时腾讯备用） */
+async function get(url, opts = {}) {
+  if (String(url).includes('/api/qt/stock/kline/get')) {
+    return fetchDailyKlineFromUrl(url, { get: (u, o) => getRaw(u, { ...opts, headers: { ...opts.headers, ...(o?.headers ?? {}) } }) })
+  }
+  return getRaw(url, opts)
 }
 const readJson = (f, dflt) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return dflt } }
 
@@ -207,15 +216,16 @@ if (bf?.complete) {
 }
 if (backfillOnly) process.exit(0)
 
-const poolUrl = (ep, sort) => `https://push2ex.eastmoney.com/${ep}?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort, date: date.replaceAll('-', '') })}`
-async function pool(ep, sort) { return poolRaw(await get(poolUrl(ep, sort), { headers: EM_REF }), date) }
+// 股池先读每日分析工作流提交的当天存档（data-raw/em-pools；指定日期补跑时也能用），没有才现取（scripts/lib/em-pools.mjs）
+const loadPool = createPoolLoader({ date, get, log: console.log })
+async function pool(kind) { return poolRaw(await loadPool(kind), date) }
 let pools
 try {
   pools = {
-    zt: (await pool('getTopicZTPool', 'fbt:asc')).map(mapZt),
-    zb: (await pool('getTopicZBPool', 'fbt:asc')).map(mapZb),
-    dt: (await pool('getTopicDTPool', 'fund:asc')).map(mapDt),
-    yzt: (await pool('getYesterdayZTPool', 'zs:desc')).map(mapYzt),
+    zt: (await pool('zt')).map(mapZt),
+    zb: (await pool('zb')).map(mapZb),
+    dt: (await pool('dt')).map(mapDt),
+    yzt: (await pool('yzt')).map(mapYzt),
   }
 } catch (e) { console.log(`${date} 股池日期校验未通过或尚未更新：${e.message}`); process.exit(0) }
 
@@ -322,5 +332,5 @@ const out = {
   sources,
 }
 fs.writeFileSync(`${RAW}/history.json`, JSON.stringify(store))
-fs.writeFileSync(OUT, JSON.stringify(out))
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ date, ...summary, tags: Object.fromEntries([...tags].map(([k, v]) => [k, v.length])), closes: closesInfo, highs: highs.length, openDist: dist && { n: dist.n, avg: dist.avg } }))

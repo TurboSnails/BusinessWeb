@@ -66,8 +66,9 @@ export function parseSinaKline(rows) {
   return m
 }
 
+/** 资金序列按日对齐；金额存元原值（2026-12-01 起，此前存亿元；TODO 3.6），页面读取时再换算成亿元 */
 export function mergeSeries(allRows, broadRows = [], indexMap = new Map()) {
-  const byDate = rows => new Map(rows.map(r => [r.date, r.yuan == null ? null : toYi(r.yuan)]))
+  const byDate = rows => new Map(rows.map(r => [r.date, r.yuan == null ? null : r.yuan]))
   const all = byDate(allRows)
   const broad = byDate(broadRows)
   return [...new Set([...all.keys(), ...broad.keys()])].sort().map(date => ({

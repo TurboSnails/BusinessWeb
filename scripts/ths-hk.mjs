@@ -3,9 +3,11 @@
 // 港股交易日历取恒生 AH 溢价指数日 K 的日期，不用 A 股日历。BACKFILL=1 时补齐 HKEX 日报表存档里缺的卖空数据。
 import fs from 'node:fs'
 import {
-  FX_SECID, HK_CLOSE_MIN, HSAHP_SECID, HSI_SECID, hkOnly, SOUTH_TYPES, ahListUrl, buildAh, buildHoldings, buildShort, buildSouth, compactShort, connectStatUrl, dayQuoteUrl,
+  FX_SECID, HK_CLOSE_MIN, HSAHP_SECID, HSI_SECID, hkOnly, SOUTH_TYPES, ahListUrl, buildAh, buildHoldings, buildShort, buildSouth, compactShort, southToHkd, connectStatUrl, dayQuoteUrl,
   holdUrl, klineUrl, latestHoldDate, parseAhList, parseConnectStat, parseKline, parseQt, parseShortSelling, parseSouthHistory, qtCodesFor, qtUrl, settledKline, shortCandidates, southUrl,
 } from './ths-hk-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
 
 const OUT = 'public/data/ths-tab-hk.json'
 const RAW = 'data-raw/ths-tab-hk'
@@ -25,6 +27,14 @@ async function fetchRaw(url, { referer = 'https://quote.eastmoney.com/', timeout
   }
 }
 async function getJson(url) {
+  // 东财日 K：东财失败时按腾讯备用（港股 / 汇率 secid 腾讯补不了，照常抛东财错）
+  if (String(url).includes('/api/qt/stock/kline/get')) {
+    return fetchDailyKlineFromUrl(url, { get: async (u) => {
+      const res = await fetchRaw(u)
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${u}`)
+      return res.json()
+    } })
+  }
   const res = await fetchRaw(url)
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`)
   return res.json()
@@ -144,6 +154,8 @@ async function main() {
     } catch (e) {
       console.error(`${key} 未更新：${e.message}`)
       out[key] = prev?.[key] ?? null
+      // 沿用旧文件（schemaVersion < 2）的南向历史时换成港元原值，免得一份文件里混两种单位
+      if (key === 'south' && out.south && !(prev?.schemaVersion >= 2)) out.south = { ...out.south, history: southToHkd(out.south.history) }
     }
   }
   if (!out.south && !out.ah && !out.holdings && !out.short) { console.error('四个数据块都不可用，未写入'); process.exitCode = 1; return }
@@ -161,8 +173,7 @@ async function main() {
     { label: 'HKEX · 日报表（卖空成交）', url: out.short ? dayQuoteUrl(out.short.asOf) : 'https://www.hkex.com.hk/chi/stat/smstat/dayquot/qtn_c.asp' },
   ]
   fs.mkdirSync('public/data', { recursive: true })
-  fs.writeFileSync(`${OUT}.tmp`, JSON.stringify(out) + '\n')
-  fs.renameSync(`${OUT}.tmp`, OUT)
+  writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   console.log(`港股通与AH 已更新：${fresh.join('，')}`)
 }
 await main()
