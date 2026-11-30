@@ -1,0 +1,216 @@
+{
+ "em_ahxa": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=124.AHXA&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:09:21Z",
+  "rows": 5072,
+  "first": "2006-01-03",
+  "last": "2026-11-30",
+  "sha256_rows": "692f3472ad1376c7dda2ac52aa330060a87d54357928f641ac659b9865af7d5c",
+  "note": "恒生AH股A指数（价格，人民币；冻结前用 FX 与 HSAHP 核对确认币种）——C1 A 股篮子"
+ },
+ "em_ahxh": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=124.AHXH&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:09:25Z",
+  "rows": 5153,
+  "first": "2006-01-03",
+  "last": "2026-11-30",
+  "sha256_rows": "74d17234a78f54e9d1ea3391fc23b276eaa289e4b77b6b88a1ebf5c8256976ad",
+  "note": "恒生AH股H指数（价格，港元）——C1 H 股篮子"
+ },
+ "em_ahxah": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=124.AHXAH&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:09:29Z",
+  "rows": 5273,
+  "first": "2006-01-03",
+  "last": "2026-11-30",
+  "sha256_rows": "3e9ef6d1278a0830dbeaee414b7193397ac4da5e072f5081f7479f73ae9e89fc",
+  "note": "恒生AH股A+H指数（价格）——报告项"
+ },
+ "em_hscahsi": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=124.HSCAHSI&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:09:33Z",
+  "rows": 5333,
+  "first": "2006-01-03",
+  "last": "2026-11-30",
+  "sha256_rows": "cd6efedc48d5f647c50df4ff12ebc322c21f5e8acf6d0c7e6ecee22d463e69e0",
+  "note": "恒生沪深港通AH股精明指数（价格，美元，发布 2013-07-22，回溯到 2006-01-03）——C2"
+ },
+ "em_hsshhkah": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=124.HSSHHKAH&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:09:37Z",
+  "rows": 1850,
+  "first": "2019-08-12",
+  "last": "2026-11-30",
+  "sha256_rows": "a826b40d0e6a87bb18904c0f210d24177046ce95074b7244e1520541621eef35",
+  "note": "中证恒生沪港通AH股精明指数（东财 2019-08 起）——探索"
+ },
+ "em_hsahp": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.HSAHP&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:09:40Z",
+  "rows": 5294,
+  "first": "2006-01-03",
+  "last": "2026-11-30",
+  "sha256_rows": "9566034aec37aac9ff5b83a949a7a7fc2d5fc5da06cce6fb4cdd95a1e975186f",
+  "note": "恒生沪深港通AH股溢价指数 HSAHP（A 相对 H 的价格比 × 100，同币种）——C1 信号"
+ },
+ "em_hsceigtri": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=124.HSCEIGTRI&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:09:45Z",
+  "rows": 1799,
+  "first": "2019-08-12",
+  "last": "2026-11-30",
+  "sha256_rows": "11d1cc6acd27ac1bb78336b801297d9fea5a2735a6e67c70b344bbccf4cd6235",
+  "note": "恒生中国企业指数总收益 GTR（2019-08 起）——核对 2828 股息近似"
+ },
+ "em_hscei": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=100.HSCEI&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:09:49Z",
+  "rows": 8232,
+  "first": "1993-07-15",
+  "last": "2026-11-30",
+  "sha256_rows": "3b3e6836e089954a5f6bfb936d6fbf8e61bd2e6a9eb93777fedbf6c9ab296bdd",
+  "note": "恒生中国企业指数价格（探索代理）"
+ },
+ "em_2828_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02828&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:09:53Z",
+  "rows": 4579,
+  "first": "2003-12-10",
+  "last": "2026-11-30",
+  "sha256_rows": "f4cff6172b41a97435a82c21bd5ea5c06e15e1cd9d5cb7c1a2dfbbbfca056c74",
+  "note": "fqt0 不复权；fqt2 后复权（加法），只用于推出分红"
+ },
+ "em_2828_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02828&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:09:58Z",
+  "rows": 4579,
+  "first": "2003-12-10",
+  "last": "2026-11-30",
+  "sha256_rows": "5ae2b89ed87fdb946295dab7c9dc988e918bc178d7c3671eb2992756068bfcb0",
+  "note": "fqt0 不复权；fqt2 后复权（加法），只用于推出分红"
+ },
+ "csi_h00016": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00016&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T03:10:10Z",
+  "rows": 5564,
+  "first": "2003-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "b33cbf7da2efaa252afed26422bf699a60ea922dd7620715344ced42a7b812e6",
+  "note": "上证50全收益——A 股篮子股息率代理（与价格指数之比）"
+ },
+ "csi_000016": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000016&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T03:10:16Z",
+  "rows": 5564,
+  "first": "2003-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "cddf225074eebe3e70b9a57db5913c4237e93efe0e575694e41e4590dfd15c97",
+  "note": "上证50价格"
+ },
+ "csi_h00300": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T03:10:26Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "afcccc38acb4b15195ded9f5dc8d825421ba11851266b759c322ce76fa67003b",
+  "note": "沪深300全收益——探索代理 / 股息代理敏感性"
+ },
+ "csi_000300": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T03:10:38Z",
+  "rows": 6040,
+  "first": "2002-01-04",
+  "last": "2026-11-27",
+  "sha256_rows": "6c3603dd4a32d208b2229334e4de07b9420bf38cf1f9e0a83ac6463983150a22",
+  "note": "沪深300价格"
+ },
+ "csi_950090": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=950090&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T03:10:48Z",
+  "rows": 5629,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "914b7400cba588d4a5ddde32ccbaad160652f068ad0ce61e9e289f6930f6dfcd",
+  "note": "上证50AH优选指数（人民币，发布 2015-12-10，回溯到 2004-12-31）——探索"
+ },
+ "csi_h50066": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H50066&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T03:10:56Z",
+  "rows": 5488,
+  "first": "2005-01-04",
+  "last": "2026-11-27",
+  "sha256_rows": "6b9fa7013626e764e32bbf997d144eb75221da59d5195408d4f4a94973f5bc2e",
+  "note": "上证沪港通AH溢价指数（2005 起）——探索信号"
+ },
+ "csi_shhksi": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=SHHKSI&startDate=20000101&endDate=20261130",
+  "fetched_at": "2026-11-30T03:11:03Z",
+  "rows": 3047,
+  "first": "2014-11-17",
+  "last": "2026-11-27",
+  "sha256_rows": "bc43e59e4d924ca39453d75fcf0b00531166fe64a5ad6299b570272a5975bed0",
+  "note": "沪港精明指数（2014-11-17 起）——探索"
+ },
+ "fred_dexchus": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCHUS",
+  "fetched_at": "2026-11-30T03:11:06Z",
+  "rows": 11454,
+  "first": "1981-01-02",
+  "last": "2026-11-20",
+  "sha256_rows": "9babc2ddc7912f57a9318a8af1bebf00e23e6b0bbd3cfd97f2d04c9be71a553c",
+  "note": "日度，月末取当月最后一个有值日"
+ },
+ "fred_dexhkus": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXHKUS",
+  "fetched_at": "2026-11-30T03:11:09Z",
+  "rows": 11514,
+  "first": "1981-01-02",
+  "last": "2026-11-20",
+  "sha256_rows": "d9ecf304d22dcde62e5ea2d2533bd69d6d7393bdb632cfd63ee7b0792fe91068",
+  "note": "日度，月末取当月最后一个有值日"
+ },
+ "fred_ir3tib01cnm156n": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IR3TIB01CNM156N",
+  "fetched_at": "2026-11-30T03:11:12Z",
+  "rows": 351,
+  "first": "1997-06-01",
+  "last": "2026-09-01",
+  "sha256_rows": "d004ecfd3b10a60e18a0b5c10292187aaacf41b67d6c0db3a8e9a53c4fa87677",
+  "note": "月度（月初日期标记当月），年化 %；缺月沿用上月"
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "bc1b09408f7659e86a4ac7f5484724eddd10c7a6c5c468f8912735814d54976b",
+  "written_at": "2026-11-30T03:11:12Z"
+ },
+ "_factsheet": {
+  "source": "https://www.hsi.com.hk/static/uploads/contents/en/dl_centre/factsheets/hscahsie.pdf（重定向到 hscahsi.pdf，2026-10 版，2026-11-30 下载）",
+  "index": "HSCAHSI",
+  "launch_date": "2013-07-22",
+  "base_date": "2006-01-03",
+  "base": 1000,
+  "currency": "USD",
+  "as_of": "2026-10-30",
+  "HSCAHSI": 6153.34,
+  "HSCAHSI_TRI": 13360.74,
+  "dividend_yield_pct": 3.87,
+  "pct_change_5y": {
+   "price": 14.04,
+   "tri": 46.83
+  },
+  "pct_change_3y": {
+   "price": 50.19,
+   "tri": 73.73
+  },
+  "share_type_weights": {
+   "A": 16.24,
+   "H": 83.76
+  },
+  "constituents": 163,
+  "note": "总收益指数只有月报水平，无免费历史序列；只作 C2 股息代理的全期 / 近 5 年锚点（报告项）"
+ },
+ "_methodology": {
+  "source": "Hang Seng Indexes, Index Methodology General Guide v1.8 (Dec 2022) §6.5 Smart Selection and Share Class Switch",
+  "rule": "每家 AH 公司选价格较低的股份类别；AHPR（A 价 / 外汇调整后 H 价）> 1.03 由 A 换 H、< 0.97 由 H 换 A，区间内不变；每月第一个周五换，用前两日收盘"
+ }
+}

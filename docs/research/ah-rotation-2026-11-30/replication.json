@@ -1,0 +1,373 @@
+{
+ "all_ok": true,
+ "n_checks": 61,
+ "max_abs_diff_deterministic": 2.220446049250313e-16,
+ "checks": [
+  {
+   "name": "C1 B",
+   "replicate": "H",
+   "run": "H",
+   "ok": true
+  },
+  {
+   "name": "C1 C cagr",
+   "replicate": 0.04143848676195461,
+   "run": 0.04143848676195461,
+   "ok": true
+  },
+  {
+   "name": "C1 C mdd",
+   "replicate": -0.610885978496872,
+   "run": -0.610885978496872,
+   "ok": true
+  },
+  {
+   "name": "C1 C sharpe",
+   "replicate": 0.15154031199071588,
+   "run": 0.15154031199071585,
+   "ok": true
+  },
+  {
+   "name": "C1 A cagr",
+   "replicate": 0.014327899564861468,
+   "run": 0.014327899564861468,
+   "ok": true
+  },
+  {
+   "name": "C1 H cagr",
+   "replicate": 0.03077594045483134,
+   "run": 0.03077594045483134,
+   "ok": true
+  },
+  {
+   "name": "C1 M cagr",
+   "replicate": 0.025671228608744823,
+   "run": 0.025671228608744823,
+   "ok": true
+  },
+  {
+   "name": "C1 A sharpe",
+   "replicate": 0.03804954250894502,
+   "run": 0.038049542508945065,
+   "ok": true
+  },
+  {
+   "name": "C1 H sharpe",
+   "replicate": 0.11401491636841565,
+   "run": 0.11401491636841563,
+   "ok": true
+  },
+  {
+   "name": "C1 O1",
+   "replicate": 0.010662546307123266,
+   "run": 0.010662546307123266,
+   "ok": true
+  },
+  {
+   "name": "C1 O2",
+   "replicate": -0.004991693590523094,
+   "run": -0.004991693590523094,
+   "ok": true
+  },
+  {
+   "name": "C1 O3",
+   "replicate": true,
+   "run": true,
+   "ok": true
+  },
+  {
+   "name": "C1 O4",
+   "replicate": 0.015767258153209784,
+   "run": 0.015767258153209784,
+   "ok": true
+  },
+  {
+   "name": "C1 R1 half0 B",
+   "replicate": "H",
+   "run": "H",
+   "ok": true
+  },
+  {
+   "name": "C1 R1 half0 dcagr",
+   "replicate": 0.010607089358852129,
+   "run": 0.010607089358852129,
+   "ok": true
+  },
+  {
+   "name": "C1 R1 half0 dmdd",
+   "replicate": -0.004991693590523094,
+   "run": -0.004991693590523094,
+   "ok": true
+  },
+  {
+   "name": "C1 R1 half1 B",
+   "replicate": "H",
+   "run": "H",
+   "ok": true
+  },
+  {
+   "name": "C1 R1 half1 dcagr",
+   "replicate": 0.010707912607147874,
+   "run": 0.010707912607147874,
+   "ok": true
+  },
+  {
+   "name": "C1 R1 half1 dmdd",
+   "replicate": 0.0,
+   "run": 0.0,
+   "ok": true
+  },
+  {
+   "name": "C1 R2 B",
+   "replicate": "H",
+   "run": "H",
+   "ok": true
+  },
+  {
+   "name": "C1 R2 dcagr",
+   "replicate": 0.024606068148480764,
+   "run": 0.024606068148480764,
+   "ok": true
+  },
+  {
+   "name": "C1 R2 dmdd",
+   "replicate": 0.008120897640626512,
+   "run": 0.008120897640626512,
+   "ok": true
+  },
+  {
+   "name": "C1 R4 year",
+   "replicate": 2014,
+   "run": 2014,
+   "ok": true
+  },
+  {
+   "name": "C1 R4 dcagr",
+   "replicate": -0.0011039305263496058,
+   "run": -0.0011039305263496058,
+   "ok": true
+  },
+  {
+   "name": "C1 R5 dcagr",
+   "replicate": 0.008571248367673645,
+   "run": 0.008571248367673645,
+   "ok": true
+  },
+  {
+   "name": "C1 R5 dmdd",
+   "replicate": -0.0056189184572282835,
+   "run": -0.0056189184572282835,
+   "ok": true
+  },
+  {
+   "name": "C1 R6 B",
+   "replicate": "H",
+   "run": "H",
+   "ok": true
+  },
+  {
+   "name": "C1 R6 dcagr",
+   "replicate": 0.006152660896812101,
+   "run": 0.006152660896812101,
+   "ok": true
+  },
+  {
+   "name": "C1 R6 dmdd",
+   "replicate": 0.0,
+   "run": 0.0,
+   "ok": true
+  },
+  {
+   "name": "C2 B",
+   "replicate": "A",
+   "run": "A",
+   "ok": true
+  },
+  {
+   "name": "C2 C cagr",
+   "replicate": 0.10372159486808119,
+   "run": 0.10372159486808119,
+   "ok": true
+  },
+  {
+   "name": "C2 C mdd",
+   "replicate": -0.37776968291445767,
+   "run": -0.37776968291445767,
+   "ok": true
+  },
+  {
+   "name": "C2 C sharpe",
+   "replicate": 0.4225986979270855,
+   "run": 0.4225986979270854,
+   "ok": true
+  },
+  {
+   "name": "C2 A cagr",
+   "replicate": 0.09753321097307466,
+   "run": 0.09753321097307466,
+   "ok": true
+  },
+  {
+   "name": "C2 H cagr",
+   "replicate": 0.08354633854812366,
+   "run": 0.08354633854812366,
+   "ok": true
+  },
+  {
+   "name": "C2 M cagr",
+   "replicate": 0.09221726995184731,
+   "run": 0.09221726995184731,
+   "ok": true
+  },
+  {
+   "name": "C2 A sharpe",
+   "replicate": 0.40179883391512533,
+   "run": 0.40179883391512533,
+   "ok": true
+  },
+  {
+   "name": "C2 H sharpe",
+   "replicate": 0.33557125846962454,
+   "run": 0.33557125846962454,
+   "ok": true
+  },
+  {
+   "name": "C2 O1",
+   "replicate": 0.006188383895006533,
+   "run": 0.006188383895006533,
+   "ok": true
+  },
+  {
+   "name": "C2 O2",
+   "replicate": -0.023276898255063294,
+   "run": -0.023276898255063294,
+   "ok": true
+  },
+  {
+   "name": "C2 O3",
+   "replicate": true,
+   "run": true,
+   "ok": true
+  },
+  {
+   "name": "C2 O4",
+   "replicate": 0.011504324916233877,
+   "run": 0.011504324916233877,
+   "ok": true
+  },
+  {
+   "name": "C2 R1 half0 B",
+   "replicate": "A",
+   "run": "A",
+   "ok": true
+  },
+  {
+   "name": "C2 R1 half0 dcagr",
+   "replicate": -4.6020355640497e-05,
+   "run": -4.6020355640497e-05,
+   "ok": true
+  },
+  {
+   "name": "C2 R1 half0 dmdd",
+   "replicate": -0.023276898255063294,
+   "run": -0.023276898255063294,
+   "ok": true
+  },
+  {
+   "name": "C2 R1 half1 B",
+   "replicate": "H",
+   "run": "H",
+   "ok": true
+  },
+  {
+   "name": "C2 R1 half1 dcagr",
+   "replicate": 0.003605070144417022,
+   "run": 0.003605070144417022,
+   "ok": true
+  },
+  {
+   "name": "C2 R1 half1 dmdd",
+   "replicate": 0.01028763011374667,
+   "run": 0.01028763011374667,
+   "ok": true
+  },
+  {
+   "name": "C2 R2 B",
+   "replicate": "A",
+   "run": "A",
+   "ok": true
+  },
+  {
+   "name": "C2 R2 dcagr",
+   "replicate": 0.008050705004307046,
+   "run": 0.008050705004307046,
+   "ok": true
+  },
+  {
+   "name": "C2 R2 dmdd",
+   "replicate": -0.018904576255718508,
+   "run": -0.018904576255718508,
+   "ok": true
+  },
+  {
+   "name": "C2 R4 year",
+   "replicate": 2016,
+   "run": 2016,
+   "ok": true
+  },
+  {
+   "name": "C2 R4 dcagr",
+   "replicate": -0.006776241102389946,
+   "run": -0.006776241102389946,
+   "ok": true
+  },
+  {
+   "name": "C2 R5 dcagr",
+   "replicate": 0.002903433815991008,
+   "run": 0.002903433815991008,
+   "ok": true
+  },
+  {
+   "name": "C2 R5 dmdd",
+   "replicate": -0.024909920987472245,
+   "run": -0.024909920987472245,
+   "ok": true
+  },
+  {
+   "name": "C2 R6 B",
+   "replicate": "H",
+   "run": "H",
+   "ok": true
+  },
+  {
+   "name": "C2 R6 dcagr",
+   "replicate": 0.0078065604436599045,
+   "run": 0.007806560443660127,
+   "ok": true
+  },
+  {
+   "name": "C2 R6 dmdd",
+   "replicate": 0.025318461922513857,
+   "run": 0.02531846192251408,
+   "ok": true
+  },
+  {
+   "name": "C1 R3 p",
+   "replicate": 0.05392156862745098,
+   "run": 0.05392156862745098,
+   "ok": true
+  },
+  {
+   "name": "C2 R3 dbar",
+   "replicate": 0.0004685509511628049,
+   "run": 0.0004685509511628052,
+   "ok": true
+  },
+  {
+   "name": "C2 R3 p (随机，容差 0.02)",
+   "replicate": 0.38436156384361564,
+   "run": 0.38666133386661333,
+   "ok": true
+  }
+ ]
+}
