@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
   cloudGet,
+  cloudPut,
   documentsDiffer,
   loadSyncMeta,
   resolvePlanSyncEndpoint,
@@ -44,6 +45,32 @@ describe('cloud helpers', () => {
     expect(documentsDiffer(a, b)).toBe(true)
     expect(documentsDiffer(a, { ...a, localRevision: 9, updatedAt: '2026-11-15T00:00:00.000Z' })).toBe(false)
     expect(documentsDiffer(a, { ...a, id: 'other-id', localRevision: 9 })).toBe(false)
+  })
+
+  it('GET 与 PUT 声明当前客户端可解析的计划 schema', async () => {
+    const calls: RequestInit[] = []
+    const fetchGet = vi.fn(async (_url: string, init?: RequestInit) => {
+      calls.push(init!)
+      return {
+        ok: true,
+        status: 200,
+        headers: new Headers({ 'x-revision': '0' }),
+        json: async () => ({ schemaVersion: 1, document: null }),
+      }
+    })
+    const got = await cloudGet('https://example.test/api', 'x'.repeat(32), fetchGet as unknown as typeof fetch)
+    expect(got.ok).toBe(true)
+
+    const document = createEmptyPlan('2026-11-14T00:00:00.000Z', 'p')
+    const fetchPut = vi.fn(async (_url: string, init?: RequestInit) => {
+      calls.push(init!)
+      return { ok: true, status: 200, json: async () => ({ ok: true, revision: 1 }) }
+    })
+    const put = await cloudPut('https://example.test/api', 'x'.repeat(32), 0, document, fetchPut as unknown as typeof fetch)
+    expect(put.ok).toBe(true)
+    for (const init of calls) {
+      expect((init.headers as Record<string, string>)['x-plan-max-schema-version']).toBe('2')
+    }
   })
 
   it('sync meta / conflict 持久化；冲突写失败可检测', () => {

@@ -393,14 +393,15 @@ describe('作者示例页首提示与旧记录复制（6.4）', () => {
     expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
   })
 
-  it('只有旧页默认值时不提示复制', () => {
+  it('只有旧页默认值时不提示复制，但保留原记录下载', () => {
     localStorage.setItem('plan2026:fund-total', JSON.stringify('100'))
     localStorage.setItem('plan2026:pretrade-log', JSON.stringify([]))
     renderPage()
-    expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
+    expect(screen.queryByRole('link', { name: '复制到我的计划' })).toBeNull()
+    expect(screen.getByRole('button', { name: '下载原记录' })).toBeTruthy()
   })
 
-  it('有本人记录时列出能带过去 / 带不过去的项，复制入口指向「我的计划」；隐藏后不再出现', () => {
+  it('有本人记录时列出能带过去 / 带不过去的项；隐藏复制入口后保留下载', () => {
     localStorage.setItem('plan2026:fund-cap', JSON.stringify('8'))
     localStorage.setItem('plan2026:pretrade-log', JSON.stringify([{ id: 't1', symbol: 'NVDA' }]))
     renderPage()
@@ -408,18 +409,32 @@ describe('作者示例页首提示与旧记录复制（6.4）', () => {
     expect(card.textContent).toContain('能带过去：单只上限')
     expect(card.textContent).toContain('带不过去：交易前检查单与冷静期')
     expect(within(card).getByRole('link', { name: '复制到我的计划' }).getAttribute('href')).toBe('/invest/my-plan?from=plan2026')
-    fireEvent.click(within(card).getByRole('button', { name: '不需要，隐藏' }))
-    expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
+    fireEvent.click(within(card).getByRole('button', { name: '隐藏复制提示' }))
+    expect(screen.queryByRole('link', { name: '复制到我的计划' })).toBeNull()
+    expect(screen.getByRole('button', { name: '下载原记录' })).toBeTruthy()
     cleanup()
     renderPage()
-    expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
+    expect(screen.queryByRole('link', { name: '复制到我的计划' })).toBeNull()
+    expect(screen.getByRole('button', { name: '下载原记录' })).toBeTruthy()
     expect(localStorage.getItem('plan2026:fund-cap')).toBe(JSON.stringify('8'))
   })
 
-  it('已复制过（导入收据 legacyConsumed）不再提示', () => {
+  it('某分节已复制只隐藏该复制入口，原记录下载始终保留', () => {
+    localStorage.setItem('plan2026:fund-cap', JSON.stringify('8'))
+    localStorage.setItem(
+      'businessweb:investment-plan:imports:v1',
+      JSON.stringify({ schemaVersion: 1, legacyConsumed: false, startConsumed: false, legacySections: ['cap'] }),
+    )
+    renderPage()
+    expect(screen.queryByRole('link', { name: '复制到我的计划' })).toBeNull()
+    expect(screen.getByRole('button', { name: '下载原记录' })).toBeTruthy()
+  })
+
+  it('旧聚合收据没有分节信息时不猜哪项已复制，下载仍可用', () => {
     localStorage.setItem('plan2026:fund-cap', JSON.stringify('8'))
     localStorage.setItem('businessweb:investment-plan:imports:v1', JSON.stringify({ schemaVersion: 1, legacyConsumed: true, startConsumed: false }))
     renderPage()
-    expect(screen.queryByText(/还有你以前在本页存下的记录/)).toBeNull()
+    expect(screen.getByRole('link', { name: '复制到我的计划' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '下载原记录' })).toBeTruthy()
   })
 })

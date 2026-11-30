@@ -1,6 +1,6 @@
 // PlanDocument v1 → v2 升级：只补 exposure，不改任何已有值；v2 新字段严格校验。
 import { describe, expect, it } from 'vitest'
-import { createEmptyPlan, type PlanDocument } from './types'
+import { createEmptyPlan, MAX_PLAN_BYTES, MAX_PLAN_V2_BYTES, type PlanDocument } from './types'
 import { parsePlanDocument } from './validation'
 
 const NOW = '2026-11-14T12:00:00.000Z'
@@ -45,6 +45,92 @@ function v1Raw(): Record<string, unknown> {
       },
     ],
   }
+}
+
+type TextSlot = { current: number; max: number; write: (length: number) => void }
+
+function largeRawDocument(schemaVersion: 1 | 2, targetBytes: number, rowsPerHistory: number): Record<string, unknown> {
+  const raw = JSON.parse(JSON.stringify(createEmptyPlan(NOW, `plan-large-v${schemaVersion}`))) as Record<string, unknown>
+  const slots: TextSlot[] = []
+  const slot = (obj: Record<string, unknown>, key: string, current: number, max: number): void => {
+    slots.push({ current, max, write: length => { obj[key] = 'x'.repeat(length) } })
+  }
+  const allocation = (id: string): Record<string, unknown> => {
+    const riskTags = Array.from({ length: 8 }, (_, i) => `t${i}`)
+    riskTags.forEach((_value, i) => {
+      slots.push({
+        current: 2,
+        max: 32,
+        write: length => { riskTags[i] = `${'x'.repeat(length - 2)}t${i}` },
+      })
+    })
+    const row: Record<string, unknown> = {
+      id,
+      label: 'x',
+      targetBps: null,
+      relativeBandBps: null,
+      mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
+      riskTags,
+      ...(schemaVersion === 2 ? { exposure: { currency: null, market: null } } : {}),
+    }
+    slot(row, 'label', 1, 80)
+    return row
+  }
+
+  raw.schemaVersion = schemaVersion
+  raw.core = Array.from({ length: 200 }, (_, i) => allocation(`core-${i}`))
+  raw.research = []
+  const annualReviews: Record<string, unknown>[] = Array.from({ length: 20 }, (_, i) => {
+    const review: Record<string, unknown> = {
+      id: `annual-${i}`,
+      year: 2026,
+      at: NOW,
+      followedRules: '',
+      changedNeeds: '',
+      nextVerification: '',
+    }
+    for (const key of ['followedRules', 'changedNeeds', 'nextVerification']) slot(review, key, 0, 1000)
+    return review
+  })
+  raw.annualReviews = annualReviews
+  const history: Record<string, unknown>[] = []
+  raw.history = history
+  const bytes = (): number => new TextEncoder().encode(JSON.stringify(raw)).length
+  const remaining = (): number => targetBytes - bytes()
+  const capacity = (): number => slots.reduce((sum, s) => sum + s.max - s.current, 0)
+
+  while (remaining() < 0 || remaining() > capacity()) {
+    if (history.length >= 100 || remaining() < 0) throw new Error(`无法构造指定大小的有效计划：${bytes()} / ${targetBytes}，可填充 ${capacity()}`)
+    const record: Record<string, unknown> = {
+      id: `history-${history.length}`,
+      scheduleId: null,
+      scheduledDate: null,
+      checkedAt: NOW,
+      asOf: '2026-11-01',
+      outcome: 'no-action',
+      note: '',
+      snapshot: {
+        funding: { core: null, research: null, reserve: null, confirmedAt: null },
+        core: Array.from({ length: rowsPerHistory }, (_, i) => allocation(`snapshot-core-${i}`)),
+        coreTotalOnly: null,
+        research: [],
+        researchTotalOnly: null,
+        reserve: { value: null, asOf: null, source: 'manual', verifiedAt: null },
+      },
+    }
+    slot(record, 'note', 0, 1000)
+    history.push(record)
+  }
+
+  let padding = remaining()
+  for (const s of slots) {
+    const next = s.current + Math.min(padding, s.max - s.current)
+    s.write(next)
+    padding -= next - s.current
+    s.current = next
+  }
+  if (padding !== 0 || bytes() !== targetBytes) throw new Error('计划边界构造失败')
+  return raw
 }
 
 describe('PlanDocument v1 → v2', () => {
@@ -131,6 +217,32 @@ describe('PlanDocument v1 → v2', () => {
     expect(parsePlanDocument({ ...base, research: [row] }).ok).toBe(true)
     expect(parsePlanDocument({ ...base, research: [{ ...row, candidateRef: { market: 'ndx', code: 'NVDA' } }] }).ok).toBe(true)
     expect(parsePlanDocument({ ...base, research: [{ ...row, instrument: { market: 'adr', code: 'PDD' } }] }).ok).toBe(false)
+  })
+
+  it('v1 恰好 256 KiB 可升级；升级结果允许超过旧上限，v1 多 1 字节拒绝', () => {
+    const raw = largeRawDocument(1, MAX_PLAN_BYTES, 0)
+    const serialized = JSON.stringify(raw)
+    expect(new TextEncoder().encode(serialized).length).toBe(MAX_PLAN_BYTES)
+    const parsed = parsePlanDocument(serialized)
+    expect(parsed.ok).toBe(true)
+    if (parsed.ok) {
+      const upgradedBytes = new TextEncoder().encode(JSON.stringify(parsed.value)).length
+      expect(upgradedBytes).toBeGreaterThan(MAX_PLAN_BYTES)
+      expect(upgradedBytes).toBeLessThanOrEqual(MAX_PLAN_V2_BYTES)
+    }
+    const oversized = parsePlanDocument(`${serialized} `)
+    expect(oversized).toEqual({ ok: false, issues: [{ path: '$', code: 'payload-too-large' }] })
+  })
+
+  it('v2 恰好到扩展上限可解析，多 1 字节拒绝', () => {
+    const raw = largeRawDocument(2, MAX_PLAN_V2_BYTES, 200)
+    const serialized = JSON.stringify(raw)
+    expect(new TextEncoder().encode(serialized).length).toBe(MAX_PLAN_V2_BYTES)
+    expect(parsePlanDocument(serialized).ok).toBe(true)
+    expect(parsePlanDocument(`${serialized} `)).toEqual({
+      ok: false,
+      issues: [{ path: '$', code: 'payload-too-large' }],
+    })
   })
 
   it('未知 schemaVersion 仍拒绝', () => {

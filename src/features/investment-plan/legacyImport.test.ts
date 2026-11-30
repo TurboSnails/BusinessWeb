@@ -11,7 +11,7 @@ import {
   type LegacyMergeId,
 } from './legacyImport'
 import { buildMigrationPreview } from './migration'
-import { createPlanRepository, type StorageLike } from './repository'
+import { createPlanRepository, loadImportsReceipt, type StorageLike } from './repository'
 import { createEmptyPlan, type PlanDocument } from './types'
 
 function memoryStorage(initial: Record<string, string> = {}): StorageLike & { data: Record<string, string> } {
@@ -136,6 +136,12 @@ describe('复制进已有计划', () => {
     expect(doc.migration?.legacy?.imported).toBe(true)
     expect(Object.fromEntries(LEGACY_ALL_KEYS.map(k => [k, s.data[k]]))).toEqual(before)
     expect(legacyAlreadyImported(s)).toBe(true)
+    expect(loadImportsReceipt(s)).toEqual({
+      schemaVersion: 1,
+      legacyConsumed: true,
+      startConsumed: false,
+      legacySections: ['budgets', 'cap', 'holdings', 'expense', 'reserve'],
+    })
   })
 
   it('已有内容的项不覆盖，只填空着的', async () => {
@@ -210,5 +216,39 @@ describe('复制进已有计划', () => {
     })
     expect(r.ok && r.applied).toEqual(['holdings'])
     expect(repo.getSnapshot().document!.funding.budgets.core).toBeNull()
+    expect(legacyAlreadyImported(s)).toBe(false)
+    expect(loadImportsReceipt(s)).toEqual({
+      schemaVersion: 1,
+      legacyConsumed: false,
+      startConsumed: false,
+      legacySections: ['holdings'],
+    })
+
+    const nextPreview = buildMigrationPreview(s, TODAY, { includeCashflow: true })
+    const nextItems = new Map(planLegacyMerge(nextPreview, repo.getSnapshot().document!).map(i => [i.id, i.status]))
+    expect(nextItems.get('holdings')).toBe('consumed')
+    expect(nextItems.get('budgets')).toBe('import')
+
+    const revision = repo.getSnapshot().document!.localRevision
+    const duplicate = await confirmLegacyIntoExistingPlan(nextPreview, new Set<LegacyMergeId>(['holdings']), {
+      storage: s,
+      repository: repo,
+      expectedLocalRevision: revision,
+      now: NOW,
+      today: TODAY,
+    })
+    expect(duplicate).toEqual({ ok: false, reason: 'nothing' })
+
+    const patched = await repo.patch(revision, latest => ({
+      ...latest,
+      notifications: { ownerWeeklyEnabled: true },
+    }))
+    expect(patched.ok).toBe(true)
+    expect(loadImportsReceipt(s)).toEqual({
+      schemaVersion: 1,
+      legacyConsumed: false,
+      startConsumed: false,
+      legacySections: ['holdings'],
+    })
   })
 })

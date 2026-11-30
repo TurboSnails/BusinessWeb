@@ -37,10 +37,14 @@ export type SyncMeta = {
   dirty: boolean
 }
 
+export const LEGACY_IMPORT_SECTIONS = ['budgets', 'cap', 'holdings', 'expense', 'reserve'] as const
+export type LegacyImportSection = (typeof LEGACY_IMPORT_SECTIONS)[number]
+
 export type ImportsReceipt = {
   schemaVersion: 1
   legacyConsumed: boolean
   startConsumed: boolean
+  legacySections?: LegacyImportSection[]
 }
 
 export type ConflictRecord = {
@@ -131,6 +135,14 @@ export function loadImportsReceipt(storage: StorageLike | null): ImportsReceipt 
     ) {
       return 'corrupt'
     }
+    const sections = (v as ImportsReceipt).legacySections
+    if (
+      sections !== undefined &&
+      (!Array.isArray(sections) ||
+        !sections.every(s => typeof s === 'string' && (LEGACY_IMPORT_SECTIONS as readonly string[]).includes(s)))
+    ) {
+      return 'corrupt'
+    }
     return v as ImportsReceipt
   } catch {
     return 'corrupt'
@@ -143,10 +155,13 @@ export function writeImportsReceipt(storage: StorageLike | null, receipt: Import
 
 export function restoreImportsFromMigration(doc: PlanDocument, storage: StorageLike | null): boolean {
   if (!doc.migration) return true
+  const existing = loadImportsReceipt(storage)
+  const valid = existing !== 'missing' && existing !== 'corrupt' && existing !== 'unavailable' ? existing : null
   const next: ImportsReceipt = {
     schemaVersion: 1,
-    legacyConsumed: !!doc.migration.legacy?.imported,
-    startConsumed: !!doc.migration.start?.imported,
+    legacyConsumed: valid?.legacyConsumed ?? false,
+    startConsumed: (valid?.startConsumed ?? false) || !!doc.migration.start?.imported,
+    ...(valid?.legacySections ? { legacySections: [...valid.legacySections] } : {}),
   }
   return writeImportsReceipt(storage, next)
 }
