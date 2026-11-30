@@ -85,6 +85,7 @@ export function dcfOf(market: CandidateMarket, code: string, sources: ToolSource
   return {
     price: auto.fair, mos: auto.fair != null ? (auto.fair - auto.current) / auto.current : null, source: 'auto',
     current: auto.current, buyBelow: auto.buyBelow, status: auto.status, credibility: auto.credibility, currency: auto.currency,
+    ...(auto.model ? { model: auto.model } : {}),
   }
 }
 

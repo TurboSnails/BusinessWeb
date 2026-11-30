@@ -12,7 +12,8 @@ function fillRequired(overrides: Record<string, string> = {}) {
     股票代码: "600519",
     起始自由现金流: "100",
     流通股数: "10",
-    当前股价: "15",
+    当前股价: "100",
+    有息负债: "0",
     ...overrides,
   };
   for (const [label, value] of Object.entries(data)) fill(label, value);
@@ -26,7 +27,7 @@ describe("现金流折现估值页", () => {
     render(<Dcf />);
     expect(screen.getByText(/请填写起始自由现金流/)).toBeTruthy();
     fillRequired();
-    // 100 亿起始 FCF / 10 亿股 → 合理价 144.62，远高于现价 15
+    // 100 亿起始 FCF / 10 亿股 → 合理价 144.62，高于现价 100
     expect(screen.getAllByText("¥144.62").length).toBeGreaterThan(0);
     expect(screen.getByText("现价低于模型合理价")).toBeTruthy();
     expect(screen.queryByText(/^(BUY|SELL)$/)).toBeNull();
@@ -62,6 +63,16 @@ describe("现金流折现估值页", () => {
     expect(table.querySelectorAll("tbody tr")).toHaveLength(5);
     expect(table.querySelectorAll("tbody tr:first-child td")).toHaveLength(6);
     expect(table.querySelector(".dcf-sens__center")?.textContent).toBe("¥144.62");
+  });
+
+  it("合理价超过现价 3 倍时不显示可用价格、敏感性矩阵或候选买入动作", () => {
+    render(<Dcf />);
+    fillRequired({ 当前股价: "15" });
+    expect(screen.getAllByText(/合理价异常，需人工核对/).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("table", { name: "DCF 敏感性矩阵" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "加入候选池（记下买入参考价）" })).toBeNull();
+    expect(screen.queryByText("¥144.62")).toBeNull();
+    expect(screen.getByText(/异常结果不参与候选提醒或研究筛选/)).toBeTruthy();
   });
 
   it("从公司研究页带参数打开时预填名称、市场、币种和当前价", () => {
@@ -175,5 +186,25 @@ describe("现金流折现估值页", () => {
     const growthField = screen.getByLabelText("五年成长率 (%)").closest(".dcf-field") as HTMLElement;
     fireEvent.click(within(growthField).getByRole("button", { name: "恢复" }));
     expect((screen.getByLabelText("五年成长率 (%)") as HTMLInputElement).value).toBe("11");
+  });
+
+  it("金融股页面展示 PB-ROE 与估值口径，不生成 DCF 结论", async () => {
+    const YI = 1e8;
+    const library = { schemaVersion: 1, generatedAt: "2026-11-30T00:00:00Z", universe: 1, issues: [],
+      riskFree: { cn: { value: 1.65, date: "2026-11-30", label: "中国10年期国债" }, us: { value: 4.2, date: "2026-11-30", label: "美国10年期国债" } },
+      items: [{ m: "cn", c: "000001", n: "平安银行", g: ["沪深300"], px: 12.22, pxDate: "2026-11-30", ccy: "CNY", fy: "2025-12-31", fin: true, org: "银行",
+        years: [["2025", 1300 * YI, null, null, null, null, null, 42 * YI, 450 * YI], ["2024", 1400 * YI, null, null, null, null, null, 44 * YI, 420 * YI], ["2023", 1500 * YI, null, null, null, null, null, 40 * YI, 390 * YI]],
+        cash: null, inv: null, debt: null, shares: 194 * YI, interest: null, pretax: null, tax: null, ebitda: null, ni: 42 * YI, eq: 450 * YI, dps: 0.596,
+        beta: 1, betaRaw: 1, betaWeeks: 104, src: "https://example.com", at: "2026-11-30" }] };
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => library })));
+    render(<Dcf />);
+    const search = await screen.findByLabelText("搜索股票名称或代码");
+    fireEvent.change(search, { target: { value: "000001" } });
+    fireEvent.click(await screen.findByRole("button", { name: /平安银行/ }));
+    expect(await screen.findByRole("heading", { name: "金融企业估值（PB-ROE）· 平安银行" })).toBeTruthy();
+    expect(screen.getByText("PB-ROE 合理价", { selector: "small" })).toBeTruthy();
+    expect(screen.getByText("股息贴现（对照）", { selector: "small" })).toBeTruthy();
+    expect(screen.getByText("估值口径", { selector: "strong" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "估值结论 · 平安银行" })).toBeNull();
   });
 });

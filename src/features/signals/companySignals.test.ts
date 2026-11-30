@@ -45,6 +45,7 @@ describe('companySignals', () => {
     expect(dcf(-0.05).direction).toBe(0)
     expect(dcf(0.25, { credibility: 'low' }).direction).toBeNull()
     expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'financial' }, today: '2026-10-20' }), 'dcf').verdict).toBe('金融企业不适用')
+    expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'outlier' }, today: '2026-10-20' }), 'dcf')).toMatchObject({ verdict: '合理价异常，需人工核对', direction: null })
   })
 
   it('有方向的信号相反时列出分歧，并提示过期价格与到期复查', () => {

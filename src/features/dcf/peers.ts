@@ -1,5 +1,5 @@
 // 同行比较：同一市场、同一行业内，比较自由现金流收益率与营收增速。只用预填库里已有的原值。
-import type { PrefillItem } from "./autofill.ts";
+import { adsShares, itemTaxRate, rowFcf, type PrefillItem } from "./autofill.ts";
 
 export interface PeerRow { code: string; name: string; market: PrefillItem["m"]; fcfYield: number; growth: number | null; self: boolean }
 export interface PeerStats {
@@ -10,11 +10,12 @@ export interface PeerStats {
 
 const median = (v: number[]) => { const s = [...v].sort((a, b) => a - b); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2 }
 
-/** 最近一年自由现金流（扣股权激励）÷ 市值；金融企业与数据不全的返回 null */
+/** 最近一年自由现金流（FCFF 统一口径）÷ 市值（存托凭证按 ADS 当量）；金融企业与数据不全的返回 null */
 export function fcfYield(i: PrefillItem): number | null {
   const y = i.years.find((r) => r[2] != null && r[3] != null);
-  if (i.fin || !y || !(i.shares && i.shares > 0) || !(i.px > 0)) return null;
-  return ((y[2]! - y[3]! - (y[5] ?? 0)) / (i.px * i.shares)) * 100;
+  const shares = adsShares(i);
+  if (i.fin || !y || !(shares && shares > 0) || !(i.px > 0)) return null;
+  return (rowFcf(y, itemTaxRate(i))! / (i.px * shares)) * 100;
 }
 /** 近年营收复合增速（%），至少 3 年 */
 export function revenueCagr(i: PrefillItem): number | null {

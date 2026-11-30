@@ -29,6 +29,8 @@ export interface DcfSummary {
   credibility?: Credibility | null
   currency?: string
   savedAt?: string
+  /** 金融企业的 PB-ROE 估值（不是 DCF，单独标注；不参与 DCF 筛选与提醒） */
+  model?: { method: 'pbRoe'; fair: number; buyBelow: number | null; credibility: Credibility | null }
 }
 
 export function matchDcfFilter(filter: DcfFilterId, dcf: DcfSummary | undefined): boolean {

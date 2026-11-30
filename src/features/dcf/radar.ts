@@ -154,6 +154,7 @@ function valueRow(key: string, venue: string, item: PrefillItem, l: RadarLynch, 
   if (!dcf) return "预填库没有自动 DCF";
   if (dcf.status === "financial") return "金融业：自动 DCF 不适用，雷达没有统一价格参考（去公司页看研究情景）";
   if (dcf.status === "negativeFcf") return "自由现金流为负：自动 DCF 不适用";
+  if (dcf.status === "outlier") return "合理价异常，需人工核对：不参与雷达价格条件";
   if (dcf.status !== "ok" || dcf.fair == null || dcf.buyBelow == null) return "财报数据不全：自动 DCF 无法计算";
   if (dcf.credibility === "low") return "自动 DCF 可信度低：价格参考不足以作条件";
   if (!(dcf.current <= dcf.buyBelow)) return "价格条件未满足：现价高于 DCF 买入参考价";

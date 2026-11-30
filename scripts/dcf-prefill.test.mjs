@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cleanName, collectHk, dualListedShares, statementCurrency, listingKey, publishNotes, collectUsFacts, yahooSymbol, parseYahooWeekly, parseYahooMonthly, fcfYieldHistory, sicIndustry, parseCompanyLines, parseNdxCodes, parseQuotes, parseWeekly, secShares, tencentSymbol, weeklyBeta } from './dcf-prefill.mjs'
+import { cleanName, collectHk, dualListedShares, statementCurrency, listingKey, publishNotes, collectUsFacts, yahooSymbol, parseYahooWeekly, parseYahooMonthly, fcfYieldHistory, sicIndustry, parseCompanyLines, parseNdxCodes, parseQuotes, parseWeekly, secShares, tencentSymbol, weeklyBeta, securityMasterMaps, unifyAPlusH, publishItem, cachedDebt, buildTtm, sicFinancialKind } from './dcf-prefill.mjs'
 
 test('universe parsers read NDX array and research company lines', () => {
   assert.deepEqual(parseNdxCodes("export const NDX_CODES: string[] = [\n  'ADBE', 'GOOGL',\n  'BRK.B',\n]\nconst X = ['ZZZ']"), ['ADBE', 'GOOGL', 'BRK.B'])
@@ -152,6 +152,51 @@ test('FCF yield history uses the latest annual FCF published 4 months after year
   assert.deepEqual(parseYahooMonthly({ chart: { result: [{ timestamp: [1759276800], indicators: { quote: [{ close: [1323.554] }] } }] } }), [['2025-10', 1323.55]])
   assert.equal(sicIndustry(7372, 'Services-Prepackaged Software'), '软件与互联网服务')
   assert.equal(sicIndustry(9999, 'Nonclassifiable'), 'Nonclassifiable')
+})
+
+test('security master supplies reliable A/H pairs and ADS ratios; H reuses A financials without a name match', () => {
+  const { pairs, depositary } = securityMasterMaps([
+    { market: 'HK', code: '02899', related: [{ id: 'CN.SH.601899', rel: 'A+H', source: 'ths-tab-hk.ah' }] },
+    { market: 'HK', code: '00762', related: [{ id: 'CN.SH.600050', rel: 'A+H', source: 'name-match' }] },
+    { market: 'US', code: 'PDD', depositary: { form: 'ADS', ordinaryPerUnit: 4 } },
+  ])
+  assert.equal(pairs.get('02899'), '601899')
+  assert.equal(pairs.has('00762'), false)
+  assert.equal(depositary.get('PDD').ordinaryPerUnit, 4)
+  const a = { m: 'cn', c: '601899', n: '紫金矿业', ccy: 'CNY', px: 25, pxDate: '2026-11-30', fy: '2025-12-31', years: [['2025', 100, 60, 10]], debt: 1645, cash: 20, inv: 30, mi: 2, shares: 260, beta: 1, notes: [] }
+  const h = { m: 'hk', c: '02899', n: '紫金矿业', ccy: 'HKD', px: 18, pxDate: '2026-11-30', fy: '2025-12-31', years: [['2025', 90, 50, 8]], debt: 945, cash: 10, inv: 15, mi: 1, shares: 60, beta: 0.8 }
+  const out = unifyAPlusH([a, h], pairs, { rate: 1.2, date: '2026-11-30' })[1]
+  assert.equal(out.debt, 1974)
+  assert.equal(out.shares, 260)
+  assert.equal(out.beta, 1)
+  assert.deepEqual(out.ah, { code: '601899', px: 25, pxDate: '2026-11-30', hBeta: 0.8 })
+  assert.deepEqual(out.years[0], ['2025', 120, 72, 12])
+})
+
+test('publishing ADS converts per-share dividends, preserves unknown ratios and never revives cached zero debt', () => {
+  const c = { schema: 3, currency: 'USD', financial: false, orgType: '', years: [{ fy: '2025-12-31', revenue: 100, ocf: 60, capex: 10 }], latest: { fy: '2025-12-31', debt: 0, shares: 400 }, dps: { value: 0.25, currency: 'USD' }, notes: ['有息负债按0'], fetchedAt: '2026-11-30T00:00:00Z', source: 'sec' }
+  assert.equal(cachedDebt(c), null)
+  const u = { market: 'us', code: 'PDD', name: '拼多多', groups: ['研究公司'] }
+  const q = { name: '拼多多', price: 100, date: '2026-11-30' }
+  const known = publishItem(u, c, q, { stmtCcy: 'USD', quoteCcy: 'USD', shares: 400, depositary: { form: 'ADS', ordinaryPerUnit: 4 } })
+  assert.equal(known.debt, null)
+  assert.equal(known.dps, 1)
+  assert.deepEqual(known.adr, { per: 4 })
+  const unknown = publishItem(u, c, q, { stmtCcy: 'USD', quoteCcy: 'USD', shares: 400, depositary: { form: 'ADS', ordinaryPerUnit: null } })
+  assert.equal(unknown.dps, undefined)
+  assert.deepEqual(unknown.adr, { per: null })
+})
+
+test('TTM requires both cumulative periods and preserves mandatory SBC or interest adjustments', () => {
+  const fy = { revenue: 100, ocf: 60, capex: 10, sbc: 5, interestInOcf: 4 }
+  const cur = { revenue: 40, ocf: 20, capex: 4, sbc: 2, interestInOcf: 1 }
+  const prior = { revenue: 30, ocf: 15, capex: 3, sbc: 1, interestInOcf: 1 }
+  assert.deepEqual(buildTtm('2026-09-30', fy, cur, prior), { end: '2026-09-30', revenue: 110, ocf: 65, capex: 11, sbc: 6, interestInOcf: 4, ni: null })
+  assert.equal(buildTtm('2026-09-30', fy, { ...cur, sbc: null }, prior), null)
+  assert.equal(sicFinancialKind(6022), '银行')
+  assert.equal(sicFinancialKind(6211), '证券')
+  assert.equal(sicFinancialKind(6311), '保险')
+  assert.equal(sicFinancialKind(6712), null)
 })
 
 test('names: full-width to half-width, CJK spaces removed, English spaces kept', () => {

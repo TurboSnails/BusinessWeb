@@ -8,6 +8,7 @@ import { cnEntries, hkEntries } from '../server/valuation/data/eastmoney.mjs'
 import { annualFact } from '../server/valuation/data/normalize.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 import { cnExchangeOf, toTencentSymbol, toYahooSymbol } from './lib/security-id.mjs'
+import { fcff, shieldTaxRate } from './lib/fcf.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const OUT_FILE = join(ROOT, 'public/data/dcf-prefill.json')
@@ -18,8 +19,12 @@ const UA = 'Mozilla/5.0 (BusinessWeb DCF research)'
 // SEC 要求 UA 写明联系邮箱（拒绝 noreply 与含 github 的写法）；生产用 SEC_USER_AGENT 密钥填真实联系方式
 const SEC_UA = process.env.SEC_USER_AGENT || 'BusinessWeb DCF research contact@example.org'
 export const FUNDAMENTAL_TTL_DAYS = 7
-/** 缓存结构版本：新增采集字段时加一，旧缓存视为过期重采 */
-const CACHE_SCHEMA = 3
+/**
+ * 缓存结构版本：新增采集字段时加一，旧缓存视为过期重采（过期缓存在重采前照常发布）。
+ * 4：缺失负债不再填 0；逐年归母净利润、普通股权益、经营活动已付利息；最新一期报表（TTM 与最新资产负债表）；
+ *    港股原报告币种、美股 SIC；金融企业每股股息（4.3～4.6，2026-12-01）
+ */
+const CACHE_SCHEMA = 4
 const YEARS = 5
 const EM_BASE = 'https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/'
 const HK_API = 'https://datacenter.eastmoney.com/securities/api/data/v1/get'
@@ -98,9 +103,10 @@ export function parseYahooMonthly(body) {
  * 近5年自由现金流收益率的位置：每个月用当时已公布（财年结束后4个月）的最近一年 FCF ÷（月末价 × 当前股本）。
  * 当前股本近似历史股本，回购多的公司历史收益率略被低估。分位 = 历史月份中收益率低于当前的比例（越高越便宜）。
  */
-export function fcfYieldHistory(years, monthly, shares, fx, price) {
+export function fcfYieldHistory(years, monthly, shares, fx, price, taxRate) {
   if (!Array.isArray(monthly) || !(shares > 0) || !(price > 0)) return null
-  const fcf = years.filter(y => y.ocf != null && y.capex != null).map(y => ({ avail: new Date(Date.parse(y.fy) + 122 * 864e5).toISOString().slice(0, 7), v: (y.ocf - y.capex - (y.sbc ?? 0)) * fx }))
+  // 与 DCF 起始现金流同一口径（scripts/lib/fcf.mjs）
+  const fcf = years.filter(y => y.ocf != null && y.capex != null).map(y => ({ avail: new Date(Date.parse(y.fy) + 122 * 864e5).toISOString().slice(0, 7), v: fcff({ ...y, taxRate }) * fx }))
   if (!fcf.length) return null
   const hist = monthly.map(([m, close]) => { const f = fcf.find(x => x.avail <= m); return f ? f.v / (close * shares) : null }).filter(v => v != null)
   if (hist.length < 24) return null
@@ -146,7 +152,44 @@ export function parseQuotes(text) {
   return out
 }
 
+// ---------- 最近一期（TTM 与最新资产负债表，4.3） ----------
+/** 去年同期的报告期：2026-09-30 → 2025-09-30（2 月 29 日按 28 日） */
+export const priorYearDate = d => `${Number(d.slice(0, 4)) - 1}-${d.slice(5) === '02-29' ? '02-28' : d.slice(5)}`
+/** 滚动 12 个月 = 最近财年 + 本年累计 − 去年同期累计；任一缺失返回 null（缺失不当 0） */
+export const ttmOf = (annual, ytd, priorYtd) => [annual, ytd, priorYtd].every(v => v != null && Number.isFinite(v)) ? annual + ytd - priorYtd : null
+/**
+ * 由财年值与两期累计值算 TTM。经营现金流、资本开支任一算不出就不出 TTM；
+ * 股权激励、经营活动已付利息在财年有值而 TTM 算不出时也不出（否则 TTM 会比年报口径少扣一项）。
+ */
+export function buildTtm(end, fy0, cur, prior) {
+  const t = k => ttmOf(fy0?.[k] ?? null, cur?.[k] ?? null, prior?.[k] ?? null)
+  const out = { end, revenue: t('revenue'), ocf: t('ocf'), capex: t('capex'), sbc: t('sbc'), interestInOcf: t('interestInOcf'), ni: t('ni') }
+  if (out.ocf == null || out.capex == null) return null
+  for (const k of ['sbc', 'interestInOcf']) if (fy0?.[k] != null && fy0[k] !== 0 && out[k] == null) return null
+  if (fy0?.interestInOcf === 0 && out.interestInOcf == null) out.interestInOcf = 0
+  return out
+}
+
 // ---------- A 股 ----------
+const CN_BORROWINGS = ['SHORT_LOAN', 'LONG_LOAN', 'BOND_PAYABLE', 'NONCURRENT_LIAB_1YEAR', 'LEASE_LIAB']
+/** 普通股权益 = 归母权益 − 其他权益工具（优先股、永续债属于其他资金提供者；银行、券商常见） */
+export const cnCommonEquity = z => { const eq = num(z?.TOTAL_PARENT_EQUITY); return eq == null ? null : eq - (num(z?.OTHER_EQUITY_TOOL) ?? 0) }
+/**
+ * A 股资产负债表 → 估值用的存量项目。有息负债：借款、债券、一年内到期、租赁都未列示时为 null，
+ * 不按 0 计（东财对零值不返回字段，无法区分零与缺失；自动估值标数据不全）。
+ */
+export function cnBalance(z, general, e = cnEntries({}, z ?? {}, {}, general)) {
+  const debt = num(e.debt) ?? (general ? sumOrNull(CN_BORROWINGS.map(k => num(z?.[k]))) : null)
+  return { cash: num(e.cash), investments: num(e.nonOperating), debt, minority: num(e.minority), equity: cnCommonEquity(z), shares: num(e.shares), partialDebt: general && num(e.debt) == null && debt != null }
+}
+/** 东财分红明细（每 10 股派现，元）→ 最近一个已有年报分配的财年合计每股股息；只在金融企业的股息模型里用 */
+export function cnDividendPerShare(rows) {
+  const list = (rows ?? []).filter(r => Number(r.PRETAX_BONUS_RMB) > 0 && r.REPORT_DATE)
+  const fy = list.map(r => day(r.REPORT_DATE)).filter(d => d.endsWith('12-31')).sort().at(-1)
+  if (!fy) return null
+  const total = list.filter(r => day(r.REPORT_DATE).startsWith(fy.slice(0, 4))).reduce((s, r) => s + Number(r.PRETAX_BONUS_RMB), 0) / 10
+  return total > 0 ? { value: Number(total.toFixed(4)), currency: 'CNY', fy } : null
+}
 export async function collectCn(code, http) {
   // 东财 F10 代码：SH600519 / SZ000001 / BJ920001（交易所规则见 scripts/lib/security-id.mjs）
   const secu = toTencentSymbol({ market: 'cn', code }).toUpperCase()
@@ -155,27 +198,41 @@ export async function collectCn(code, http) {
   try { industry = String((await http.json(`https://emweb.securities.eastmoney.com/PC_HSF10/CompanySurvey/PageAjax?code=${secu}`)).jbzl?.[0]?.EM2016 ?? '').split('-')[0] || null } catch { /* optional */ }
   const type = html.match(/id=["']hidctype["'][^>]*value=["'](\d+)["']/)?.[1]
   if (!type) throw new Error('公司类型字段缺失')
-  const url = (path, extra = {}) => { const u = new URL(EM_BASE + path); for (const [k, v] of Object.entries({ ...extra, companyType: type, reportDateType: '1', code: secu })) u.searchParams.set(k, v); return u.toString() }
+  // reportDateType：1 = 只看年报，0 = 全部报告期（季报为本年累计）
+  const url = (path, extra = {}, dateType = '1') => { const u = new URL(EM_BASE + path); for (const [k, v] of Object.entries({ ...extra, companyType: type, reportDateType: dateType, code: secu })) u.searchParams.set(k, v); return u.toString() }
   const dates = ((await http.json(url('lrbDateAjaxNew'))).data ?? []).map(d => day(d.REPORT_DATE)).filter(d => d.endsWith('12-31')).slice(0, YEARS)
   if (!dates.length) throw new Error('未取得年报日期')
   const [lrb, zcfzb, xjllb] = await Promise.all(['lrb', 'zcfzb', 'xjllb'].map(p => http.json(url(`${p}AjaxNew`, { dates: dates.join(','), reportType: '1' }))))
   const pick = (res, d) => (res.data ?? []).find(x => day(x.REPORT_DATE) === d) ?? {}
   const orgType = pick(zcfzb, dates[0]).ORG_TYPE || pick(lrb, dates[0]).ORG_TYPE || ''
   const general = !orgType || orgType === '通用'
-  const years = dates.map(d => {
-    const e = cnEntries(pick(lrb, d), pick(zcfzb, d), pick(xjllb, d), general)
-    return { fy: d, revenue: num(e.revenue), ocf: num(e.operatingCashflow), capex: num(e.capex), da: num(e.da), sbc: null }
-  })
+  const flows = (l, z, x) => {
+    const e = cnEntries(l, z, x, general)
+    // 中国会计准则把已付利息列在筹资活动，经营现金流本来就是付息前口径（FCFF），经营活动已付利息记 0
+    return { revenue: num(e.revenue), ocf: num(e.operatingCashflow), capex: num(e.capex), da: num(e.da), sbc: null, interestInOcf: general ? 0 : null, ni: num(e.netIncome) }
+  }
+  const years = dates.map(d => ({ fy: d, ...flows(pick(lrb, d), pick(zcfzb, d), pick(xjllb, d)), equity: cnCommonEquity(pick(zcfzb, d)) }))
   const e = cnEntries(pick(lrb, dates[0]), pick(zcfzb, dates[0]), pick(xjllb, dates[0]), general)
-  const z = pick(zcfzb, dates[0])
-  const borrowings = ['SHORT_LOAN', 'LONG_LOAN', 'BOND_PAYABLE', 'NONCURRENT_LIAB_1YEAR', 'LEASE_LIAB'].map(k => num(z[k]))
   const notes = []
-  const debt = num(e.debt) ?? (general ? sumOrNull(borrowings) ?? 0 : null)
-  if (general && num(e.debt) == null) notes.push(debt ? '未见借款/债券科目，有息负债仅含租赁与一年内到期负债' : '报表未列示借款、债券科目，有息负债按0')
+  let balance = cnBalance(pick(zcfzb, dates[0]), general, e), bsDate = dates[0], ttm = null
+  try {
+    const q = ((await http.json(url('lrbDateAjaxNew', {}, '0'))).data ?? []).map(d => day(d.REPORT_DATE)).find(d => d > dates[0] && !d.endsWith('12-31'))
+    if (q) {
+      const qp = priorYearDate(q)
+      const [ql, qz, qx] = await Promise.all(['lrb', 'zcfzb', 'xjllb'].map(p => http.json(url(`${p}AjaxNew`, { dates: `${q},${qp}`, reportType: '1' }, '0'))))
+      const cur = pick(qz, q)
+      if (Object.keys(cur).length) { balance = cnBalance(cur, general); bsDate = q }
+      ttm = buildTtm(q, years[0], flows(pick(ql, q), cur, pick(qx, q)), flows(pick(ql, qp), pick(qz, qp), pick(qx, qp)))
+    }
+  } catch (err) { notes.push(`最近一期季报未取到（${err.message}），沿用年报`) }
+  if (balance.partialDebt) notes.push('未见借款/债券科目，有息负债仅含租赁与一年内到期负债')
+  if (general && balance.debt == null) notes.push('报表未列示借款、债券、租赁科目：有息负债记为缺失（不按 0 计），自动估值标数据不全')
+  let dps = null
+  if (!general) try { dps = cnDividendPerShare((await http.json(`https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_SHAREBONUS_DET&columns=SECURITY_CODE,REPORT_DATE,PRETAX_BONUS_RMB&filter=(SECURITY_CODE="${code}")&sortColumns=REPORT_DATE&sortTypes=-1&pageSize=12`)).result?.data) } catch { /* optional */ }
   return {
-    currency: 'CNY', financial: !general, orgType, industry, years, notes,
+    currency: 'CNY', filingCurrency: 'CNY', financial: !general, orgType, industry, years, notes, ttm, dps,
     latest: {
-      fy: dates[0], cash: num(e.cash), investments: num(e.nonOperating), debt, shares: num(e.shares), minority: num(e.minority),
+      fy: dates[0], bsDate, cash: balance.cash, investments: balance.investments, debt: balance.debt, shares: balance.shares ?? num(e.shares), minority: balance.minority, equity: balance.equity,
       interest: num(e.interestExpense), pretax: num(e.pretaxProfit), tax: num(e.incomeTax),
       ebitda: num(e.ebit) != null && num(e.da) != null ? num(e.ebit) + num(e.da) : null, netIncome: num(e.netIncome),
     },
@@ -195,18 +252,19 @@ const HK_CCY = { 人民币: 'CNY', 港元: 'HKD', 港币: 'HKD', 美元: 'USD', 
 export const listingKey = name => cleanName(name).replace(/\([^)]*\)$/, '').replace(/-(?:W|S|SW|R)+$/i, '').replace(/(?:股份)?(?:有限公司)?$/, '').trim()
 /**
  * A+H 公司：港股行情里的总股本只含 H 股，而财报是全公司口径，直接相除会把每股价值放大数倍到二十倍。
- * 用同名 A 股行情里的总股本（含 H 股）代替；两边相差不足 5% 视为口径一致，保持原值。返回 'hk:代码' → 总股本。
+ * 用对应 A 股行情里的总股本（含 H 股）代替；两边相差不足 5% 视为口径一致，保持原值。返回 'hk:代码' → 总股本。
+ * 配对优先用证券主数据（pairs：港股代码 → A 股代码），主数据没有的再按名称匹配。
  */
-export function dualListedShares(universe, quotes) {
-  const aShares = new Map()
+export function dualListedShares(universe, quotes, pairs = null) {
+  const aShares = new Map(), aByCode = new Map()
   for (const u of universe) if (u.market === 'cn') {
     const q = quotes.get(tencentSymbol('cn', u.code))
-    if (q?.totalShares) aShares.set(listingKey(q.name || u.name), q.totalShares)
+    if (q?.totalShares) { aShares.set(listingKey(q.name || u.name), q.totalShares); aByCode.set(u.code, q.totalShares) }
   }
   const out = new Map()
   for (const u of universe) if (u.market === 'hk') {
     const q = quotes.get(tencentSymbol('hk', u.code))
-    const a = aShares.get(listingKey(q?.name || u.name))
+    const a = pairs?.has(u.code) ? aByCode.get(pairs.get(u.code)) : aShares.get(listingKey(q?.name || u.name))
     if (q?.totalShares && a && a > q.totalShares * 1.05) out.set(`hk:${u.code}`, a)
   }
   return out
@@ -235,16 +293,39 @@ export function publishNotes(market, notes, dual) {
   if (dual) out.push('A+H 公司：每股价值按 A 股总股本（含 H 股）计算，港股报价仅为 H 股价格')
   return out.length ? out : undefined
 }
+/** 港股普通股权益：每股净资产 × 已发行普通股（东财的每股净资产已扣永续资本证券，如汇丰）；对不上归母权益时用归母权益 */
+export function hkCommonEquity(row) {
+  const eq = num(row?.TOTAL_PARENT_EQUITY), bps = num(row?.BPS), n = num(row?.ISSUED_COMMON_SHARES)
+  if (bps != null && n != null && eq != null && eq > 0 && bps * n / eq >= 0.5 && bps * n / eq <= 1.001) return bps * n
+  return eq
+}
+const HK_LEASES = ['004011006', '004020005']
+/**
+ * 港股资产负债表 → 估值用的存量项目。有息负债：银行贷款、应付票据都未列示时只计租赁（标为部分口径）；
+ * 租赁也没有则为 null，不按 0 计（是否真无负债由估算时结合利息支出判断）。
+ */
+export function hkBalance(bal, row) {
+  const e = hkEntries(bal, new Map(), new Map(), row ?? {})
+  const leases = bal?.size ? sumOrNull(HK_LEASES.map(c => Number.isFinite(bal.get(c)) ? bal.get(c) : null)) : null
+  const debt = num(e.debt) ?? leases
+  return {
+    cash: sumOrNull([num(e.cash), num(e.shortTermDeposits)]), investments: num(e.nonOperating) != null ? num(e.nonOperating) - (num(e.shortTermDeposits) ?? 0) : null,
+    debt, minority: num(e.minority), equity: hkCommonEquity(row), shares: num(e.shares), partialDebt: num(e.debt) == null && debt != null,
+  }
+}
+const HK_CF_CODES = ['003999', '005005', '005007', '001009', '003002']
 export async function collectHk(code, http) {
   const main = (await http.json(hkUrl('RPT_HKF10_FN_MAININDICATOR', code, '(DATE_TYPE_CODE="001")', { pageSize: String(YEARS + 1) }))).result?.data ?? []
   const row = main[0]
   if (!row) throw new Error('未取得港股年度指标')
   const date = day(row.REPORT_DATE)
-  const [summary, bal, inc, cf] = await Promise.all([
+  const [summary, bal, inc, cf, periods] = await Promise.all([
     http.json(hkUrl('RPT_CUSTOM_HKSK_APPFN_CASHFLOW_SUMMARY', code, '', { columns: 'SECUCODE,REPORT_DATE,CURRENCY,ACCOUNT_STANDARD,REPORT_TYPE', pageSize: '10' })),
     http.json(hkUrl('RPT_HKF10_FN_BALANCE_PC', code, `(REPORT_DATE='${date}')`)),
     http.json(hkUrl('RPT_HKF10_FN_INCOME_PC', code, `(REPORT_DATE='${date}')`)),
-    http.json(hkUrl('RPT_HKF10_FN_CASHFLOW_PC', code, '(STD_ITEM_CODE in ("003999","005005","005007","001009"))(DATE_TYPE_CODE="001")', { columns: 'REPORT_DATE,STD_ITEM_CODE,AMOUNT' })),
+    // 全部报告期（年报、中报、季报都是本财年累计），供逐年与 TTM 共用
+    http.json(hkUrl('RPT_HKF10_FN_CASHFLOW_PC', code, `(STD_ITEM_CODE in (${HK_CF_CODES.map(c => `"${c}"`).join(',')}))`, { columns: 'REPORT_DATE,STD_ITEM_CODE,AMOUNT,DATE_TYPE_CODE' })),
+    http.json(hkUrl('RPT_HKF10_FN_MAININDICATOR', code, '', { pageSize: '8' })).catch(() => null),
   ])
   let industry = null
   try {
@@ -252,32 +333,66 @@ export async function collectHk(code, http) {
     industry = String(type?.INDUSTRY_TYPE ?? '').split('-')[1] || type?.BELONG_INDUSTRY || null
   } catch { /* optional */ }
   const report = summary.result?.data?.[0]?.REPORT_LIST?.find(r => day(r.REPORT_DATE) === date)
-  // 标准化报表金额是人民币（见 statementCurrency 的实测说明）；「报告币种」只是原始财报币种，用于提示
-  const filingCurrency = HK_CCY[report?.CURRENCY] ?? report?.CURRENCY
+  // 标准化报表金额是人民币（见 statementCurrency 的实测说明）；「报告币种」只是原始财报币种，用于提示与选折现利率
+  const filingCurrency = HK_CCY[report?.CURRENCY] ?? report?.CURRENCY ?? null
   const currency = statementCurrency('hk')
-  const cfRows = cf.result?.data ?? []
-  const cfAt = (d, c) => { const r = cfRows.find(x => day(x.REPORT_DATE) === d && x.STD_ITEM_CODE === c); return r ? Number(r.AMOUNT) : null }
-  const years = main.slice(0, YEARS).map(r => {
-    const d = day(r.REPORT_DATE), ppe = cfAt(d, '005005'), intangible = cfAt(d, '005007')
-    return { fy: d, revenue: num(r.OPERATE_INCOME), ocf: num(r.NETCASH_OPERATE) ?? cfAt(d, '003999'), capex: ppe == null ? null : ppe + (intangible ?? 0), da: cfAt(d, '001009'), sbc: null }
-  })
-  const latestCf = new Map(['003999', '005005', '005007', '001009'].map(c => [c, cfAt(date, c)]).filter(([, v]) => v != null))
-  const e = hkEntries(byCode(bal.result?.data), byCode(inc.result?.data), latestCf, row)
+  const flows = hkFlows(cf.result?.data ?? [])
+  const years = main.slice(0, YEARS).map(r => ({ fy: day(r.REPORT_DATE), ...flows(r), equity: hkCommonEquity(r) }))
+  const balMap = byCode(bal.result?.data)
+  const latestCf = new Map(['003999', '005005', '005007', '001009'].map(c => [c, flows.at(date, c)]).filter(([, v]) => v != null))
+  const e = hkEntries(balMap, byCode(inc.result?.data), latestCf, row)
   const orgType = row.ORG_TYPE || ''
   const notes = []
-  const debt = num(e.debt) ?? 0
-  if (num(e.debt) == null) notes.push('报表未列示银行贷款或应付票据，有息负债按0')
+  let balance = hkBalance(balMap, row), bsDate = date, ttm = null
+  // 最近一期：取比年报新、且本期与去年同期的经营现金流、资本开支都齐的那一期（腾讯三季报不披露资本开支，退到中报）
+  const interim = hkInterim(periods?.result?.data ?? [], date, flows)
+  if (interim) {
+    ttm = buildTtm(interim.end, years[0], interim.cur, interim.prior)
+    try {
+      const b = byCode((await http.json(hkUrl('RPT_HKF10_FN_BALANCE_PC', code, `(REPORT_DATE='${interim.end}')`))).result?.data)
+      if (b.size) { balance = hkBalance(b, interim.row); bsDate = interim.end }
+    } catch { /* 沿用年报资产负债表 */ }
+  }
+  const financial = !!orgType && orgType !== '一般企业'
+  if (!financial && balance.partialDebt) notes.push('报表未列示银行贷款或应付票据，有息负债仅含租赁负债')
+  if (!financial && balance.debt == null) notes.push('报表未列示银行贷款、应付票据或租赁：有息负债记为缺失（不按 0 计），自动估值标数据不全')
   notes.push('港股标准化现金流量表未单列股权激励，自由现金流未扣除；科技公司可能因此偏高')
   notes.push(hkCurrencyNote(filingCurrency))
+  const dpsHkd = num(row.DPS_HKD)
   return {
-    currency, financial: !!orgType && orgType !== '一般企业', orgType, industry, years, notes,
+    currency, filingCurrency, financial, orgType, industry, years, notes, ttm,
+    dps: dpsHkd != null && dpsHkd > 0 ? { value: dpsHkd, currency: 'HKD', fy: date } : null,
     latest: {
-      fy: date, cash: sumOrNull([num(e.cash), num(e.shortTermDeposits)]), investments: num(e.nonOperating) != null ? num(e.nonOperating) - (num(e.shortTermDeposits) ?? 0) : null,
-      debt, shares: num(e.shares), minority: num(e.minority), interest: num(e.interestExpense), pretax: num(e.pretaxProfit), tax: num(e.incomeTax),
+      fy: date, bsDate, cash: balance.cash, investments: balance.investments, debt: balance.debt, shares: num(e.shares), minority: balance.minority, equity: balance.equity,
+      interest: num(e.interestExpense), pretax: num(e.pretaxProfit), tax: num(e.incomeTax),
       ebitda: num(e.ebit) != null && num(e.da) != null ? num(e.ebit) + num(e.da) : null, netIncome: num(e.netIncome),
     },
     source: `https://emweb.securities.eastmoney.com/PC_HKF10/FinancialAnalysis/index?type=web&code=${code}`,
   }
+}
+/** 港股现金流按报告期取数：经营现金流、资本开支（固定资产 + 无形资产）、折旧摊销、经营活动已付利息（该期有现金流明细而无此项即为 0） */
+export function hkFlows(cfRows) {
+  const at = (d, c) => { const r = cfRows.find(x => day(x.REPORT_DATE) === d && x.STD_ITEM_CODE === c); return r ? Number(r.AMOUNT) : null }
+  const has = d => cfRows.some(x => day(x.REPORT_DATE) === d)
+  const f = r => {
+    const d = day(r.REPORT_DATE), ppe = at(d, '005005'), intangible = at(d, '005007')
+    return { revenue: num(r.OPERATE_INCOME), ocf: num(r.NETCASH_OPERATE) ?? at(d, '003999'), capex: ppe == null ? null : ppe + (intangible ?? 0), da: at(d, '001009'), sbc: null, interestInOcf: at(d, '003002') ?? (has(d) ? 0 : null), ni: num(r.HOLDER_PROFIT) }
+  }
+  f.at = at
+  return f
+}
+/** 港股最近一期（比年报新的中报/季报）及去年同期；两期的经营现金流、资本开支都齐才用 */
+export function hkInterim(rows, fyEnd, flows) {
+  const byDate = new Map(rows.map(r => [day(r.REPORT_DATE), r]))
+  for (const r of [...rows].sort((a, b) => String(b.REPORT_DATE).localeCompare(String(a.REPORT_DATE)))) {
+    const end = day(r.REPORT_DATE)
+    if (end <= fyEnd || r.DATE_TYPE_CODE === '001' || (r.START_DATE && day(r.START_DATE) <= fyEnd)) continue
+    const p = byDate.get(priorYearDate(end))
+    if (!p) continue
+    const cur = flows(r), prior = flows(p)
+    if ([cur.ocf, cur.capex, prior.ocf, prior.capex].every(v => v != null)) return { end, row: r, cur, prior }
+  }
+  return null
 }
 
 // ---------- 美股（SEC companyfacts） ----------
@@ -287,6 +402,44 @@ const SEC = {
   capex: ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets'],
   da: ['DepreciationDepletionAndAmortization', 'DepreciationAndAmortization', 'DepreciationAmortizationAndAccretionNet'],
   sbc: ['ShareBasedCompensation', 'AllocatedShareBasedCompensationExpense'],
+  // 美国会计准则把已付利息列在经营活动：加回税后已付利息才是 FCFF；未披露已付利息时用利息支出近似
+  interestInOcf: ['InterestPaidNet', 'InterestPaid', 'InterestExpense', 'InterestExpenseNonoperating', 'InterestExpenseDebt'],
+  ni: ['NetIncomeLoss'],
+}
+/** 10-Q 的本财年累计期间：开始于最近财年末之后 10 天内的最新一期（≥ 80 天），以及起止各早约一年的去年同期 */
+export function secYtdWindow(fact, asOf, currency, fyEnd) {
+  const days = (a, b) => (Date.parse(a) - Date.parse(b)) / 864e5
+  const rows = (fact?.units?.[currency] ?? []).filter(r => r.start && r.end && r.filed <= asOf && Number.isFinite(r.val) && /^10-Q/.test(r.form ?? ''))
+  const cur = rows.filter(r => days(r.start, fyEnd) > 0 && days(r.start, fyEnd) <= 10 && days(r.end, r.start) >= 80)
+    .sort((a, b) => b.end.localeCompare(a.end) || b.filed.localeCompare(a.filed))[0]
+  if (!cur) return null
+  const prior = rows.find(r => Math.abs(days(cur.start, r.start) - 365) <= 10 && Math.abs(days(cur.end, r.end) - 365) <= 10 && Math.abs(days(r.end, r.start) - days(cur.end, cur.start)) <= 10)
+  return prior ? { start: cur.start, end: cur.end, priorStart: prior.start, priorEnd: prior.end } : null
+}
+/** 某个确切期间（start～end）的值，多个标签按顺序取第一个有值的；同一期间多次申报取最新 */
+export function secPeriodValue(gaap, tags, asOf, currency, start, end) {
+  for (const tag of tags) {
+    const r = (gaap[tag]?.units?.[currency] ?? []).filter(x => x.start === start && x.end === end && x.filed <= asOf && Number.isFinite(x.val)).sort((a, b) => b.filed.localeCompare(a.filed))[0]
+    if (r) return r.val
+  }
+  return null
+}
+/** 财年末时点值（资产负债表），多个标签按顺序 */
+function secInstantAt(gaap, tags, asOf, currency, end) {
+  for (const tag of tags) {
+    const r = (gaap[tag]?.units?.[currency] ?? []).filter(x => !x.start && x.end === end && x.filed <= asOf && Number.isFinite(x.val)).sort((a, b) => b.filed.localeCompare(a.filed))[0]
+    if (r) return r.val
+  }
+  return null
+}
+/**
+ * SEC SIC 行业代码 → 金融企业类别。60–63（存款机构、信贷机构、证券经纪、保险）按金融企业处理，改用 PB-ROE / 股息模型（4.6）；
+ * 67 控股与投资公司、65 房地产不算。
+ */
+export function sicFinancialKind(sic) {
+  const n = Math.floor(Number(sic))
+  if (!(n >= 6000 && n < 6400)) return null
+  return n < 6100 ? '银行' : n < 6200 ? '金融' : n < 6300 ? '证券' : '保险'
 }
 /** Fiscal-year values from annual reports only: 10-Q filings also carry 12-month periods ending at quarter ends. */
 function secAnnual(fact, asOf, currency) {
@@ -326,21 +479,40 @@ export function collectUsFacts(raw, asOf) {
   const series = Object.fromEntries(Object.entries(SEC).map(([k, tags]) => [k, secSeries(gaap, tags, asOf, currency)]))
   const ends = [...series.revenue.keys(), ...series.ocf.keys()].filter((d, i, a) => a.indexOf(d) === i).sort().reverse().slice(0, YEARS)
   if (!ends.length) throw new Error('SEC 无年度营收或经营现金流')
-  const years = ends.map(d => ({ fy: d, revenue: series.revenue.get(d) ?? null, ocf: series.ocf.get(d) ?? null, capex: series.capex.get(d) ?? null, da: series.da.get(d) ?? null, sbc: series.sbc.get(d) ?? null }))
+  const equityTags = ['StockholdersEquity'], preferredTags = ['PreferredStockValue']
+  const years = ends.map(d => {
+    const eq = secInstantAt(gaap, equityTags, asOf, currency, d)
+    return {
+      fy: d, revenue: series.revenue.get(d) ?? null, ocf: series.ocf.get(d) ?? null, capex: series.capex.get(d) ?? null, da: series.da.get(d) ?? null, sbc: series.sbc.get(d) ?? null,
+      interestInOcf: series.interestInOcf.get(d) ?? null, ni: series.ni.get(d) ?? null, equity: eq == null ? null : eq - (secInstantAt(gaap, preferredTags, asOf, currency, d) ?? 0),
+    }
+  })
+  let bsDate = ends[0]
   const L = (tags, instant = true) => {
     if (!instant) { for (const tag of tags) { const v = secAnnual(gaap[tag], asOf, currency).get(ends[0]); if (v != null) return v } return null }
-    // 逐个标签找：第一个标签停在多年前时，不能挡住后面仍在更新的标签
+    // 逐个标签找：第一个标签停在多年前时，不能挡住后面仍在更新的标签；时点值取最新一期（10-Q 季末也算）
     for (const tag of tags) {
       const f = secLatest(gaap, [tag], asOf, true)
-      if (f?.currency === currency && (Date.parse(ends[0]) - Date.parse(f.periodEnd)) / 864e5 <= 120) return f.value
+      if (f?.currency === currency && (Date.parse(ends[0]) - Date.parse(f.periodEnd)) / 864e5 <= 120) { if (f.periodEnd > bsDate) bsDate = f.periodEnd; return f.value }
     }
     return null
   }
   const notes = []
   const longTerm = L(['LongTermDebt']) ?? sumOrNull([L(['LongTermDebtNoncurrent']), L(['LongTermDebtCurrent'])])
     ?? sumOrNull([L(['LongTermDebtAndCapitalLeaseObligations']), L(['LongTermDebtAndCapitalLeaseObligationsCurrent'])]) ?? L(['DebtAndCapitalLeaseObligations'])
-  const debt = sumOrNull([longTerm, L(['CommercialPaper']), L(['ShortTermBorrowings'])]) ?? 0
+  // 一个债务标签都没有时记为缺失（不按 0 计），自动估值标数据不全
+  const debt = sumOrNull([longTerm, L(['CommercialPaper']), L(['ShortTermBorrowings'])])
   notes.push('有息负债 = 长期债务（含一年内到期）+ 商业票据 + 短期借款；不含经营租赁，XBRL 标签由公司自选，可能有遗漏')
+  if (debt == null) notes.push('未取到任何债务标签：有息负债记为缺失（不按 0 计），自动估值标数据不全')
+  // 最近一期：10-Q 本财年累计 → TTM；20-F/40-F 外国发行人没有 10-Q，只用年报
+  let ttm = null
+  const win = SEC.ocf.map(tag => secYtdWindow(gaap[tag], asOf, currency, ends[0])).find(Boolean)
+  if (win) {
+    const at = (s, e) => Object.fromEntries(['revenue', 'ocf', 'capex', 'sbc', 'interestInOcf', 'ni'].map(k => [k, secPeriodValue(gaap, SEC[k], asOf, currency, s, e)]))
+    ttm = buildTtm(win.end, years[0], at(win.start, win.end), at(win.priorStart, win.priorEnd))
+  }
+  const dpsRow = ['CommonStockDividendsPerShareDeclared', 'CommonStockDividendsPerShareCashPaid'].map(tag => secAnnual(gaap[tag], asOf, `${currency}/shares`).get(ends[0])).find(v => v != null && v > 0)
+  const equityNow = L(equityTags)
   const marketable = sumOrNull([L(['MarketableSecuritiesCurrent', 'AvailableForSaleSecuritiesDebtSecuritiesCurrent', 'ShortTermInvestments']), L(['MarketableSecuritiesNoncurrent', 'AvailableForSaleSecuritiesDebtSecuritiesNoncurrent'])])
   let shares = secShares(raw.facts?.dei)
   if (shares?.classes > 1) notes.push(`股本为 ${shares.classes} 类普通股合计`)
@@ -350,9 +522,11 @@ export function collectUsFacts(raw, asOf) {
   }
   const ebit = L(['OperatingIncomeLoss'], false), da = L(['DepreciationDepletionAndAmortization', 'DepreciationAndAmortization', 'DepreciationAmortizationAndAccretionNet'], false)
   return {
-    currency, financial: false, orgType: '', years, notes,
+    currency, filingCurrency: currency, financial: false, orgType: '', years, notes, ttm,
+    dps: dpsRow != null ? { value: dpsRow, currency, fy: ends[0] } : null,
     latest: {
-      fy: ends[0], minority: L(['MinorityInterest']), cash: L(['CashAndCashEquivalentsAtCarryingValue', 'CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents']), investments: marketable, debt,
+      fy: ends[0], bsDate, equity: equityNow == null ? null : equityNow - (L(preferredTags) ?? 0),
+      minority: L(['MinorityInterest']), cash: L(['CashAndCashEquivalentsAtCarryingValue', 'CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents']), investments: marketable, debt,
       shares: shares?.value ?? null, interest: L(['InterestExpense', 'InterestExpenseNonoperating', 'InterestExpenseDebt'], false),
       pretax: L(['IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest', 'IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments'], false),
       tax: L(['IncomeTaxExpenseBenefit'], false), ebitda: ebit != null && da != null ? ebit + da : null, netIncome: L(['NetIncomeLoss'], false),
@@ -369,13 +543,106 @@ export async function collectUs(code, http, asOf) {
   if (!cik) throw new Error('未找到 SEC CIK')
   const url = `https://data.sec.gov/api/xbrl/companyfacts/CIK${String(cik).padStart(10, '0')}.json`
   const facts = collectUsFacts(await http.json(url, { headers: { 'User-Agent': SEC_UA } }), asOf)
-  let industry = null
-  try { const sub = await http.json(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, '0')}.json`, { headers: { 'User-Agent': SEC_UA } }); industry = sicIndustry(sub.sic, sub.sicDescription) } catch { /* optional */ }
-  return { ...facts, industry, source: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}&type=10-K` }
+  let industry = null, sic = null
+  try { const sub = await http.json(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, '0')}.json`, { headers: { 'User-Agent': SEC_UA } }); industry = sicIndustry(sub.sic, sub.sicDescription); sic = Number(sub.sic) || null } catch { /* optional */ }
+  // 金融企业按行业识别（SIC 60–63），与 A 股、港股的机构类型（银行/保险/证券）同等处理
+  const kind = sicFinancialKind(sic)
+  return { ...facts, industry, sic, financial: !!kind, orgType: kind ?? '', source: `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${cik}&type=10-K` }
 }
 
 /** 全角转半角；只去掉汉字之间的空格（“万  科Ａ”→“万科A”），保留英文名中的空格（“Adobe Inc.”） */
 export const cleanName = name => String(name).normalize('NFKC').replace(/\s+/g, ' ').replace(/(?<=[\u3400-\u9fff])\s+|\s+(?=[\u3400-\u9fff])/g, '').trim()
+
+// ---------- 发布 ----------
+/**
+ * 证券主数据（public/data/security-master.json）里估值要用的两张表：
+ *   pairs：港股代码 → 同一家公司的 A 股代码（只取同花顺 A/H 表等可靠来源；按名称补的对子可能不是同一法人，如中国联通 00762 与 600050）
+ *   depositary：美股代码（连字符写法）→ 存托凭证信息（form = ADS / direct，ordinaryPerUnit = 每份 ADS 对应普通股数）
+ */
+export function securityMasterMaps(records) {
+  const pairs = new Map(), depositary = new Map()
+  for (const r of records ?? []) {
+    if (r.market === 'HK') { const a = (r.related ?? []).find(x => x.rel === 'A+H' && x.source !== 'name-match'); if (a) pairs.set(r.code, String(a.id).split('.').at(-1)) }
+    if (r.market === 'US' && r.depositary) depositary.set(r.code, r.depositary)
+  }
+  return { pairs, depositary }
+}
+export async function loadSecurityMaster(path = join(ROOT, 'public/data/security-master.json')) {
+  return securityMasterMaps((await readJson(path, { records: [] })).records)
+}
+/** 现金流的经营币种（选无风险利率与永续增长用，4.3）：A 股人民币；港股取原报告币种；美股取 SEC 报表币种（拼多多为人民币） */
+export function cashFlowCurrency(market, c) {
+  if (market === 'cn') return 'CNY'
+  if (market === 'us') return c?.currency ?? 'USD'
+  if (c?.filingCurrency) return c.filingCurrency
+  const name = (c?.notes ?? []).map(n => /原报告币种 (\S+?)[，）]/.exec(n)?.[1]).find(Boolean)
+  return name ? Object.entries(HK_CCY_NAME).find(([, v]) => v === name)?.[0] ?? 'CNY' : 'CNY'
+}
+const ZERO_DEBT_NOTE = /有息负债按\s*0/
+/** 旧缓存（结构版本 < 4）把缺失负债填成了 0 并留下「有息负债按0」的说明：发布时还原为缺失 */
+export const cachedDebt = c => (c?.schema ?? 0) < 4 && c?.latest?.debt === 0 && (c.notes ?? []).some(n => ZERO_DEBT_NOTE.test(n)) ? null : c?.latest?.debt ?? null
+/** 去掉末尾连续的 null，旧条目只有 4～6 列也照常读取 */
+const trimRow = row => { let n = row.length; while (n > 4 && row[n - 1] == null) n--; return row.slice(0, n) }
+/**
+ * 缓存条目 → 发布条目（金额按 k 折成报价币种，取整到元）。
+ * years 列：[财年, 营收, 经营现金流, 资本开支, 折旧摊销, 股权激励, 经营活动已付利息, 归母净利润, 普通股权益]
+ */
+export function publishItem(u, c, q, { k = 1, conv = null, stmtCcy, quoteCcy, shares, dual = false, depositary = null, fyh } = {}) {
+  const scale = v => v == null || !Number.isFinite(v) ? null : Math.round(v * k)
+  const quoteDps = c.dps?.value > 0 ? (c.dps.currency === quoteCcy ? c.dps.value : c.dps.currency === stmtCcy ? Number((c.dps.value * k).toFixed(4)) : null) : null
+  const adrPer = depositary?.form === 'ADS' && Number(depositary.ordinaryPerUnit) > 0 ? Number(depositary.ordinaryPerUnit) : null
+  const dps = depositary?.form === 'ADS' ? (quoteDps != null && adrPer ? Number((quoteDps * adrPer).toFixed(4)) : null) : quoteDps
+  const t = c.ttm
+  const debt = cachedDebt(c)
+  const notes = (c.notes ?? []).filter(n => !ZERO_DEBT_NOTE.test(n))
+  if (debt == null && c.latest?.debt === 0) notes.push('报表未列示有息负债科目：有息负债记为缺失（不按 0 计），自动估值标数据不全')
+  return {
+    m: u.market, c: u.code, n: cleanName(q.name || u.name), g: u.groups, px: q.price, pxDate: q.date, ...liveFields(q), ccy: quoteCcy,
+    fy: c.latest.fy, fin: c.financial || undefined, org: c.orgType || undefined,
+    years: c.years.map(y => trimRow([y.fy.slice(0, 4), scale(y.revenue), scale(y.ocf), scale(y.capex), scale(y.da ?? null), scale(y.sbc ?? null), scale(y.interestInOcf ?? null), scale(y.ni ?? null), scale(y.equity ?? null)])),
+    ttm: t && t.end > c.latest.fy ? { end: t.end, rev: scale(t.revenue), ocf: scale(t.ocf), capex: scale(t.capex), sbc: scale(t.sbc), int: scale(t.interestInOcf), ni: scale(t.ni) } : undefined,
+    bs: c.latest.bsDate && c.latest.bsDate !== c.latest.fy ? c.latest.bsDate : undefined,
+    cash: scale(c.latest.cash), inv: scale(c.latest.investments), debt: scale(debt), mi: scale(c.latest.minority ?? null), eq: scale(c.latest.equity ?? null) ?? undefined, shares,
+    interest: scale(c.latest.interest), pretax: scale(c.latest.pretax), tax: scale(c.latest.tax), ebitda: scale(c.latest.ebitda), ni: scale(c.latest.netIncome),
+    dps: dps ?? undefined,
+    beta: c.beta?.adjusted ?? null, betaRaw: c.beta?.raw ?? null, betaWeeks: c.beta?.weeks ?? null,
+    fx: conv ? { from: stmtCcy, rate: conv.rate, date: conv.date } : undefined, cfc: cashFlowCurrency(u.market, c),
+    adr: depositary?.form === 'ADS' ? { per: adrPer } : undefined,
+    ind: c.industry || undefined, fyh,
+    notes: publishNotes(u.market, notes, dual), src: c.source, at: c.fetchedAt.slice(0, 10),
+  }
+}
+export const AH_NOTE = rate => `A+H 公司：财务数据、股本与折现率统一取 A 股（同一家公司、同一套报表），H 股合理价 = A 股合理价 × 人民币兑港元 ${Number(rate.toFixed(4))}；H 股现价相对 A 股的折价是两地资金面差异，不改变内在价值`
+/**
+ * A+H 公司的 H 股条目改用 A 股的财务数据（4.2）：两地各采一套标准化报表会口径不一（紫金 2025 年报 A 股有息负债 1645 亿、
+ * 港股标准化报表 945 亿），折现率也按两地行情分别算，于是同一家公司 H 股合理价 18.1 港元、A 股 25.4 元（约 29.9 港元）。
+ * 改为：财务数据、总股本、β 与 A 股一致，金额 × 人民币兑港元；ah.px 记 A 股现价，WACC 的市值按 A 股算，保证同一个折现率。
+ * 只处理主数据可靠配对；A 股不在预填库时保持港股报表口径。
+ */
+export function unifyAPlusH(items, pairs, cnyHkd, fyhOf = h => h.fyh) {
+  if (!(cnyHkd?.rate > 0)) return items
+  const cn = new Map(items.filter(i => i.m === 'cn').map(i => [i.c, i]))
+  const k = cnyHkd.rate, s = v => v == null || !Number.isFinite(v) ? null : Math.round(v * k)
+  return items.map(h => {
+    if (h.m !== 'hk') return h
+    const a = cn.get(pairs.get(h.c))
+    if (!a || !a.years?.length || a.ccy !== 'CNY') return h
+    const t = a.ttm
+    const { fx: _fx, ah: prevAh, ...rest } = h
+    return {
+      ...rest, fy: a.fy, fin: a.fin, org: a.org,
+      years: a.years.map(([fy, ...v]) => [fy, ...v.map(s)]),
+      ttm: t ? { end: t.end, rev: s(t.rev), ocf: s(t.ocf), capex: s(t.capex), sbc: s(t.sbc), int: s(t.int), ni: s(t.ni) } : undefined, bs: a.bs,
+      cash: s(a.cash), inv: s(a.inv), debt: s(a.debt), mi: s(a.mi ?? null), eq: s(a.eq ?? null) ?? undefined, shares: a.shares,
+      interest: s(a.interest), pretax: s(a.pretax), tax: s(a.tax), ebitda: s(a.ebitda), ni: s(a.ni),
+      dps: a.dps != null ? Number((a.dps * k).toFixed(4)) : undefined,
+      beta: a.beta, betaRaw: a.betaRaw, betaWeeks: a.betaWeeks, cfc: 'CNY',
+      fx: { from: 'CNY', rate: k, date: cnyHkd.date },
+      ah: { code: a.c, px: a.px, pxDate: a.pxDate, hBeta: prevAh?.hBeta ?? h.beta ?? null },
+      fyh: fyhOf(h, a), notes: [...(a.notes ?? []), AH_NOTE(k)], src: a.src, at: a.at,
+    }
+  })
+}
 
 // ---------- 列表摘要 ----------
 export async function autoSummary(lib) {
@@ -484,7 +751,8 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
   const pairs = universe.map(u => [statementCurrency(u.market, cached.get(`${u.market}:${u.code}`)), quoteCcy[u.market]]).filter(([a, b]) => a && a !== b)
   const fx = await fxRates(http, [...new Map(pairs.map(p => [p.join(''), p])).values()], issues)
   // 5) publish; a company not yet in this machine's cache keeps its last published entry (with today's price)
-  const dual = dualListedShares(universe, quotes)
+  const master = await loadSecurityMaster()
+  const dual = dualListedShares(universe, quotes, master.pairs)
   const sharesOf = (u, q, c) => dual.get(`${u.market}:${u.code}`) ?? q?.totalShares ?? c?.latest?.shares ?? null
   const previous = new Map(((await readJson(OUT_FILE, null))?.items ?? []).map(i => [`${i.m}:${i.c}`, i]))
   const items = []
@@ -499,19 +767,22 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
       if (old) { items.push(q ? { ...old, px: q.price, pxDate: q.date, pxLive: undefined, pxTime: undefined, ...liveFields(q), ...(sharesOf(u, q, null) ? { shares: sharesOf(u, q, null) } : {}) } : old); carried++ }
       continue
     }
-    const k = conv?.rate ?? 1, scale = v => v == null ? null : Math.round(v * k)
-    items.push({
-      m: u.market, c: u.code, n: cleanName(q.name || u.name), g: u.groups, px: q.price, pxDate: q.date, ...liveFields(q), ccy: quoteCcy[u.market],
-      fy: c.latest.fy, fin: c.financial || undefined, org: c.orgType || undefined,
-      years: c.years.map(y => [y.fy.slice(0, 4), scale(y.revenue), scale(y.ocf), scale(y.capex), scale(y.da ?? null), scale(y.sbc ?? null)]),
-      cash: scale(c.latest.cash), inv: scale(c.latest.investments), debt: scale(c.latest.debt), mi: scale(c.latest.minority ?? null), shares: sharesOf(u, q, c),
-      interest: scale(c.latest.interest), pretax: scale(c.latest.pretax), tax: scale(c.latest.tax), ebitda: scale(c.latest.ebitda), ni: scale(c.latest.netIncome),
-      beta: c.beta?.adjusted ?? null, betaRaw: c.beta?.raw ?? null, betaWeeks: c.beta?.weeks ?? null,
-      fx: conv ? { from: stmtCcy, rate: conv.rate, date: conv.date } : undefined,
-      ind: c.industry || undefined, fyh: fcfYieldHistory(c.years, c.monthly, sharesOf(u, q, c), k, q.price) || undefined,
-      notes: publishNotes(u.market, c.notes, dual.has(`${u.market}:${u.code}`)), src: c.source, at: c.fetchedAt.slice(0, 10),
-    })
+    const k = conv?.rate ?? 1
+    const taxRate = shieldTaxRate(c.latest.tax, c.latest.pretax)
+    const depositary = u.market === 'us' ? master.depositary.get(u.code.replace('.', '-')) : null
+    const ordinaryShares = sharesOf(u, q, c)
+    const adrPer = depositary?.form === 'ADS' && Number(depositary.ordinaryPerUnit) > 0 ? Number(depositary.ordinaryPerUnit) : null
+    const valuationShares = depositary?.form === 'ADS' ? (adrPer && ordinaryShares ? ordinaryShares / adrPer : null) : ordinaryShares
+    items.push(publishItem(u, c, q, { k, conv, stmtCcy, quoteCcy: quoteCcy[u.market], shares: ordinaryShares, dual: dual.has(`${u.market}:${u.code}`), depositary,
+      fyh: fcfYieldHistory(c.years, c.monthly, valuationShares, k, q.price, taxRate) || undefined }))
   }
+  // A+H：H 股统一用 A 股的财务数据、股本与折现率（4.2）
+  const cnyHkd = fx.CNYHKD
+  const unified = unifyAPlusH(items, master.pairs, cnyHkd, (h, a) => {
+    const hc = cached.get(`hk:${h.c}`), ac = cached.get(`cn:${a.c}`)
+    return ac?.years && hc?.monthly ? fcfYieldHistory(ac.years, hc.monthly, a.shares, cnyHkd.rate, h.px, shieldTaxRate(ac.latest?.tax, ac.latest?.pretax)) || undefined : h.fyh
+  })
+  items.splice(0, items.length, ...unified)
   const out = { schemaVersion: 1, generatedAt: now.toISOString(), riskFree: await riskFree(), universe: universe.length, issues, items }
   // 统一外壳与原字段并列（数据日 = 最新现价日；有采集问题或过期价格占比超一成时 status 为 partial）
   await writeJson(OUT_FILE, envelopeFor(OUT_FILE, out))

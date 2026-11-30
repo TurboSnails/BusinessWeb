@@ -67,8 +67,9 @@ function scenarioSignal(input: SignalInput): Signal {
 function dcfSignal(dcf: DcfSummary | undefined): Signal {
   const source = dcf?.source === 'mine' ? '本人 DCF' : '自动 DCF'
   if (!dcf || dcf.price == null || dcf.mos == null || !Number.isFinite(dcf.mos)) {
-    const why = dcf?.status === 'financial' ? '金融企业不适用' : dcf?.status === 'negativeFcf' ? '自由现金流为负，不适用' : '暂无可用估值'
-    return { id: 'dcf', label: 'DCF', verdict: why, detail: '可在快速 DCF 或完整 DCF 页自行测算', direction: null }
+    const why = dcf?.status === 'financial' ? '金融企业不适用' : dcf?.status === 'negativeFcf' ? '自由现金流为负，不适用' : dcf?.status === 'outlier' ? '合理价异常，需人工核对' : '暂无可用估值'
+    const model = dcf?.status === 'financial' && dcf.model ? `改用 PB-ROE：合理价 ${dcf.currency ?? ''} ${dcf.model.fair.toFixed(2)}（不计入 DCF 判断）`.replace(/\s+/g, ' ') : null
+    return { id: 'dcf', label: 'DCF', verdict: why, detail: model ?? '可在快速 DCF 或完整 DCF 页自行测算', direction: null }
   }
   const low = dcf.credibility === 'low'
   const mineComparable = dcf.source !== 'mine' || (dcf.currentFresh === true && dcf.current != null)

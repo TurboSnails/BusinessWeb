@@ -108,6 +108,17 @@ export function validateAssumptions(value, snapshot) {
   )
     throw new Error("估值证券或币种不匹配");
   check(value, assumptionsSchema);
+  if (snapshot.financial) {
+    for (const method of ["dcf", "multistage"])
+      value.methodSuitability[method] = {
+        applicable: false,
+        reason: "银行、保险、券商的存贷款、保费与客户资金变动不是自由现金流；改用 PB-ROE，股息贴现作对照",
+      };
+    for (const scenario of Object.values(value.scenarios)) {
+      scenario.dcf = null;
+      scenario.multistage = null;
+    }
+  }
   if (value.valuationDate !== snapshot.asOf) throw new Error("估值日期不匹配");
   const ids = new Set(snapshot.sources.map((s) => s.id)),
     years = [];

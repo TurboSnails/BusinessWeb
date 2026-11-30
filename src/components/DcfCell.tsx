@@ -6,7 +6,7 @@ import { DCF_FILTERS, type DcfFilterId } from '../features/dcf/filter'
 import { fmtNum, fmtPct } from '../utils/format'
 import '../styles/research.css'
 
-const NOT_APPLICABLE: Record<string, string> = { financial: '不适用（金融）', negativeFcf: '不适用（现金流为负）', incomplete: '数据不全' }
+const NOT_APPLICABLE: Record<string, string> = { financial: '不适用（金融）', negativeFcf: '不适用（现金流为负）', incomplete: '数据不全', outlier: '合理价异常，需人工核对' }
 const pct = (v: number): string => fmtPct(v, { ratio: true, digits: 0, signed: true })
 
 /** 列表里的 DCF 单元格：本人记录优先；有新鲜同币种现价才重算，否则中性显示保存时 MOS。点击进入 DCF 页重算或调整 */
@@ -14,6 +14,16 @@ export function DcfCell({ market, code, name, price, tools }: { market: Candidat
   const dcf = dcfOf(market, code, tools)
   const to = dcfLink(market, code, name, price ?? dcf?.current)
   if (!dcf) return <Link className="rn-dcf" to={to} aria-label={`算 DCF ${code}`}>算 DCF</Link>
+  // 金融企业不适用 DCF：显示 PB-ROE 的偏离度，标签写明方法、中性色，不当成 DCF 贵贱信号
+  if (dcf.price == null && dcf.status === 'financial' && dcf.model && dcf.current) {
+    const gap = (dcf.model.fair - dcf.current) / dcf.current
+    return (
+      <Link className="rn-dcf is-na" to={to} title={`金融企业不适用 DCF；PB-ROE 合理价 ${dcf.model.fair.toFixed(2)}，现价 ${dcf.current}；点击查看模型输入`}
+        aria-label={`DCF ${code} 不适用（金融），PB-ROE 偏离 ${pct(gap)}`}>
+        <span className="rn-dcf__tag">PB-ROE</span>{pct(gap)}
+      </Link>
+    )
+  }
   if (dcf.price == null) return <Link className="rn-dcf is-na" to={to} aria-label={`DCF ${code} ${NOT_APPLICABLE[dcf.status ?? ''] ?? '未得合理价'}`}>{NOT_APPLICABLE[dcf.status ?? ''] ?? '未得合理价'}</Link>
   const savedOnly = dcf.source === 'mine' && dcf.currentFresh !== true
   const tag = savedOnly ? '保存时' : dcf.source === 'mine' ? '我的' : '自动'

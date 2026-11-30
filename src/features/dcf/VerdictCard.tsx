@@ -63,22 +63,22 @@ export function VerdictCard({ a, currency, price, impliedGrowth, growth, market,
   return (
     <div className={`dcf-verdict-card is-${a.tone}`}>
       <p className="dcf-verdict-card__lead">{a.verdict}</p>
-      <RangeChart a={a} price={price} currency={currency} />
-      <p className="dcf-range__legend" aria-hidden="true">
+      {!a.outlier && <RangeChart a={a} price={price} currency={currency} />}
+      {!a.outlier && <p className="dcf-range__legend" aria-hidden="true">
         <span><i className="is-band" />悲观～乐观</span><span><i className="is-base" />基准合理价</span><span><i className="is-buy" />买入参考价</span><span><i className="is-price" />现价 {formatPrice(price, currency)}</span>
-      </p>
+      </p>}
       <div className="dcf-scenarios">
         {a.scenarios.map((s) => (
           <div key={s.key} className={`dcf-scenario is-${s.key}`}>
             <small>{s.label}</small>
-            <strong>{formatPrice(s.price, currency)}</strong>
+            <strong>{formatPrice(a.outlier ? null : s.price, currency)}</strong>
             <small>增速 {formatPct(s.growth, 1)} · 折现 {formatPct(s.discountRate, 1)}</small>
           </div>
         ))}
         <div className="dcf-scenario is-buy">
           <small>买入参考价</small>
           <strong>{formatPrice(a.buyBelow, currency)}</strong>
-          <small>基准价留 {a.requiredMargin * 100}% 安全边际</small>
+          <small>{a.outlier ? "异常结果不参与候选提醒或研究筛选" : `基准价留 ${a.requiredMargin * 100}% 安全边际`}</small>
         </div>
       </div>
       <div className="dcf-verdict-card__facts">
@@ -86,7 +86,7 @@ export function VerdictCard({ a, currency, price, impliedGrowth, growth, market,
           <span className={`dcf-cred is-${a.credibility}`}>可信度 {CREDIBILITY_LABEL[a.credibility]}</span>
           {a.credibilityReasons.join("；")}。可信度越低，要求的安全边际越高（高 20% / 中 30% / 低 40%）。
         </p>
-        {impliedGrowth != null && growth != null && (
+        {impliedGrowth != null && growth != null && !a.outlier && (
           <p>
             市场预期：要支撑现价，未来五年自由现金流需年增约 <strong>{formatPct(impliedGrowth, 1)}</strong>（当前假设 {formatPct(growth, 1)}）。
             {impliedGrowth > growth + 3 ? "市场比历史更乐观。" : impliedGrowth < growth - 3 ? "市场比历史更悲观，若增长延续则有空间。" : "与历史增速接近。"}
@@ -134,7 +134,7 @@ export function VerdictCard({ a, currency, price, impliedGrowth, growth, market,
           </table>
         </div>
       )}
-      {candidate && (
+      {candidate && !a.outlier && (
         <div className="dcf-actions dcf-gap">
           {candidate.inPool ? (
             <>
