@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'summary-simple-view-2026-11-30',
+    date: '2026-11-30',
+    title: '「全部汇总」新增简单视图',
+    description: '结论归成能用 / 观察 / 不用三档（另列体检记录），并用大白话说明为什么「待定」要等几年、体检记录为什么不是策略；原来的细分筛选可以随时切回。',
+    href: '/invest/strategy-lab?tab=summary',
+  },
+  {
     id: 'forward-digest-2026-11-30',
     date: '2026-11-30',
     title: '策略监控新增「本月小结」',
