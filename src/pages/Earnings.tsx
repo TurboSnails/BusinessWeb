@@ -10,6 +10,7 @@ import {
   type CnNotice, type EarningsCalendar, type EarningsItem, type Filters, type Slot, type VenueFilter,
 } from '../features/earnings/model'
 import { hasReported } from '../features/earnings/nextCompanyEvent'
+import { useUrlTab } from '../hooks/useUrlTab'
 import { loadDataJson } from '../utils/dataJson'
 import '../styles/earnings.css'
 
@@ -18,6 +19,7 @@ type Load = { state: 'loading' } | { state: 'error'; message: string } | { state
 
 const beijingDay = (now: Date): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
 const SLOTS: Slot[] = ['bmo', 'amc', 'other']
+const VENUE_FILTERS: readonly VenueFilter[] = ['all', 'us', 'hk', 'cn']
 
 function useEarningsCalendar(): Load & { retry: () => void } {
   const [load, setLoad] = useState<Load>({ state: 'loading' })
@@ -38,11 +40,10 @@ function useEarningsCalendar(): Load & { retry: () => void } {
 }
 
 function FilterBar({ filters, setFilters, counts }: { filters: Filters; setFilters: (f: Filters) => void; counts: Record<VenueFilter, number> }): JSX.Element {
-  const venues: VenueFilter[] = ['all', 'us', 'hk', 'cn']
   return (
     <div className="ec-filters">
       <div className="ui-cluster" role="group" aria-label="市场">
-        {venues.map(v => (
+        {VENUE_FILTERS.map(v => (
           <button key={v} type="button" className={filters.venue === v ? 'ui-chip is-active' : 'ui-chip'} aria-pressed={filters.venue === v} onClick={() => setFilters({ ...filters, venue: v })}>
             {v === 'all' ? '全部' : VENUE_NAME[v]} <span className="ui-chip__count">{counts[v]}</span>
           </button>
@@ -233,7 +234,17 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
   const load = useEarningsCalendar()
   const cand = useCandidates(true)
   const pool = useMemo(() => candidateKeys(cand.items), [cand.items])
-  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS)
+  // 市场与「只看候选池」写进网址（?venue=&mine=1）便于分享；默认值不写。评级与搜索仍是页面内状态。
+  const [venue, setVenue] = useUrlTab<VenueFilter>('venue', VENUE_FILTERS, DEFAULT_FILTERS.venue)
+  const [mine, setMine] = useUrlTab<'0' | '1'>('mine', ['0', '1'], '0')
+  const [local, setLocal] = useState({ onlyRated: DEFAULT_FILTERS.onlyRated, query: DEFAULT_FILTERS.query })
+  const filters = useMemo<Filters>(() => ({ ...local, venue, onlyCandidates: mine === '1' }), [local, venue, mine])
+  // 每次操作只改一项；两个网址参数各自 setSearchParams，同一事件里同时改会互相覆盖。
+  const setFilters = (f: Filters): void => {
+    if (f.venue !== venue) setVenue(f.venue)
+    else if (f.onlyCandidates !== filters.onlyCandidates) setMine(f.onlyCandidates ? '1' : '0')
+    else setLocal({ onlyRated: f.onlyRated, query: f.query })
+  }
   const [view, setView] = useState<View>('week0')
   const clock = useMemo(() => now ?? new Date(), [now])
   const today = beijingDay(clock)

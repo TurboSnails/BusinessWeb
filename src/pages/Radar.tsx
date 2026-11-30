@@ -10,9 +10,12 @@ import type { PrefillItem, PrefillLibrary } from '../features/dcf/autofill'
 import { buildRadar, RADAR_BOOK, RADAR_RULES, RADAR_VERSION, type Check, type Exclusion, type Lane, type RadarLynch, type RadarResult, type RadarRow, type SideGroup } from '../features/dcf/radar'
 import { useCandidates } from '../features/candidates/useCandidates'
 import type { CandidateMarket } from '../features/candidates/validation'
+import { useUrlTab } from '../hooks/useUrlTab'
 import '../styles/radar.css'
 
 type MarketFilter = 'all' | 'cn' | 'hk' | 'us'
+const MARKET_FILTERS: readonly MarketFilter[] = ['all', 'cn', 'hk', 'us']
+const LANES: readonly Lane[] = ['value', 'growth']
 const MARKET_NAME: Record<'cn' | 'hk' | 'us', string> = { cn: 'A股', hk: '港股', us: '美股' }
 const SYMBOL: Record<string, string> = { CNY: '¥', HKD: 'HK$', USD: '$' }
 const money = (v: number, ccy: string) => `${SYMBOL[ccy] ?? ''}${v.toFixed(2)}`
@@ -269,8 +272,8 @@ export default function Radar(): JSX.Element {
   const [lib, setLib] = useState<PrefillLibrary | null | 'error'>(null)
   const [lynch, setLynch] = useState<Record<string, RadarLynch> | null | 'error'>(null)
   const [cycle, setCycle] = useState<CycleReport | null>(null)
-  const [market, setMarket] = useState<MarketFilter>('all')
-  const [lane, setLane] = useState<Lane>('value')
+  const [market, setMarket] = useUrlTab<MarketFilter>('market', MARKET_FILTERS, 'all')
+  const [lane, setLane] = useUrlTab<Lane>('lane', LANES, 'value')
   const cand = useCandidates(true)
   const narrow = useNarrow()
 
@@ -319,7 +322,7 @@ export default function Radar(): JSX.Element {
       </section>
 
       <div className="ui-cluster radar-filters" role="group" aria-label="市场">
-        {(['all', 'cn', 'hk', 'us'] as MarketFilter[]).map(m => (
+        {MARKET_FILTERS.map(m => (
           <button key={m} type="button" className={market === m ? 'ui-chip is-active' : 'ui-chip'} aria-pressed={market === m} onClick={() => setMarket(m)}>
             {m === 'all' ? '全部' : MARKET_NAME[m]} <span className="ui-chip__count">{total(m)}</span>
           </button>
@@ -332,7 +335,7 @@ export default function Radar(): JSX.Element {
       {result && (
         <>
           <div className="ui-cluster radar-lanes" role="group" aria-label="主线">
-            {(['value', 'growth'] as Lane[]).map(l => (
+            {LANES.map(l => (
               <button key={l} type="button" className={lane === l ? 'ui-chip is-active' : 'ui-chip'} aria-pressed={lane === l} onClick={() => setLane(l)}>
                 {LANE[l].title} <span className="ui-chip__count">{byMarket(result[l]).length}</span>
               </button>
