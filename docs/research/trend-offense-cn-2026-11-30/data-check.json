@@ -1,0 +1,205 @@
+{
+ "cni_399006": {
+  "rows": 4005,
+  "first": "2010-06-01",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 1,
+  "extra_vs_H00300": 0
+ },
+ "cni_399606": {
+  "rows": 4005,
+  "first": "2010-06-01",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 1,
+  "extra_vs_H00300": 0
+ },
+ "csi_000300": {
+  "rows": 5562,
+  "first": "2004-01-02",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 1,
+  "extra_vs_H00300": 0
+ },
+ "csi_000688": {
+  "rows": 1674,
+  "first": "2019-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_000922": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_399975": {
+  "rows": 4720,
+  "first": "2007-07-02",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00300": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00852": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00905": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00986": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00987": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00988": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00989": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00990": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00991": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00992": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00993": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00994": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H00995": {
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 0,
+  "extra_vs_H00300": 0
+ },
+ "csi_H20184": {
+  "rows": 5319,
+  "first": "2005-01-04",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 1,
+  "extra_vs_H00300": 0
+ },
+ "em_399606": {
+  "rows": 4005,
+  "first": "2010-06-01",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 1,
+  "extra_vs_H00300": 0
+ },
+ "em_etf_510500": {
+  "rows": 3328,
+  "first": "2013-03-15",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 3,
+  "extra_vs_H00300": 0
+ },
+ "em_etf_512100": {
+  "rows": 2444,
+  "first": "2016-11-04",
+  "last": "2026-11-27",
+  "missing_vs_H00300": 2,
+  "extra_vs_H00300": 0
+ },
+ "cmp_399606_cnindex_vs_eastmoney": {
+  "common": 4005,
+  "mismatch_days": 0,
+  "first_mismatches": [],
+  "max_rel_diff": 7.484581761585396e-06
+ },
+ "cmp_000300_vs_L018": {
+  "common": 5318,
+  "mismatch_days": 0,
+  "first_mismatches": [],
+  "max_rel_diff": 0.0
+ },
+ "cmp_000922_vs_L018": {
+  "common": 5319,
+  "mismatch_days": 0,
+  "first_mismatches": [],
+  "max_rel_diff": 0.0
+ },
+ "cmp_H00300_vs_L018": {
+  "common": 5319,
+  "mismatch_days": 0,
+  "first_mismatches": [],
+  "max_rel_diff": 0.0
+ },
+ "cmp_H00905_vs_L018": {
+  "common": 5319,
+  "mismatch_days": 0,
+  "first_mismatches": [],
+  "max_rel_diff": 0.0
+ },
+ "cmp_H00852_vs_L018": {
+  "common": 5319,
+  "mismatch_days": 0,
+  "first_mismatches": [],
+  "max_rel_diff": 0.0
+ },
+ "cmp_H00993_vs_L018": {
+  "common": 5319,
+  "mismatch_days": 0,
+  "first_mismatches": [],
+  "max_rel_diff": 0.0
+ }
+}
