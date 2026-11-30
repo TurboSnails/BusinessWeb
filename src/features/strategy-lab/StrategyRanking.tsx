@@ -65,6 +65,7 @@ export default function StrategyRanking(): JSX.Element {
       </ul>
 
       <h3 className="ss-h3">如果拿来投资：一个示例（不是个人建议）</h3>
+      <p className="ss-p" data-testid="lab-ranking-profile"><strong>{PLAN.profile}</strong></p>
       <ol className="ss-list">
         {PLAN.principles.map(p => <li key={p}>{p}</li>)}
       </ol>

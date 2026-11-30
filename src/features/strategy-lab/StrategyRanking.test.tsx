@@ -29,5 +29,6 @@ describe('策略实验室 · 综合排名', () => {
     expect(screen.getByTestId('lab-ranking-bets').textContent).toContain('只保留一层')
     expect(within(screen.getByTestId('lab-ranking-plan')).getAllByRole('row').length).toBeGreaterThan(3)
     expect(screen.getByTestId('lab-ranking').textContent).toContain('不构成个人投资建议')
+    expect(screen.getByTestId('lab-ranking-profile').textContent).toContain('25%')
   })
 })
