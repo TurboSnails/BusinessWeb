@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import { fmtNum, fmtPct } from './LabTable'
+import LimitdownForwardRecord from './LimitdownForwardRecord'
 import data from './data/liquidity-defense.json'
 
 const signed = (v: number, digits = 3): string => (v < 0 ? `−${Math.abs(v).toFixed(digits)}` : `+${v.toFixed(digits)}`)
@@ -74,6 +75,13 @@ export default function LiquidityDefenseStudy(): JSX.Element {
         <li>C2 冲击成本飙升：2015 年以后变差（后半夏普差 {signed(data.candidates.C2.halves[1])}），大跌段几乎没少亏。</li>
         <li>按规则放在「研究中」，不改仓位规则。2023-11 以后的数据等 12 月锁箱解封后只读一次；90 天内（2027-02-26 前）不试阈值、持续天数、减仓比例的变体。</li>
       </ul>
+      <h3 className="ss-h3" id="lab-limitdown-forward-title">C1 前推记录（L-087，2026-12-01 起）</h3>
+      <p className="ss-p">
+        用户 2026-11-30 同意把 C1 原样放到新数据上记录：每个 A 股交易日收盘后用东财全市场快照按同一口径算跌停占比，标的沪深 300 全收益。
+        判定写在前推开始之前：第 10 个半仓窗口结束时判一次（历史上约每年 2 个窗口），要求遇到 20% 以上的大跌、半仓窗口合计相对满仓为正、
+        最大回撤浅 3 个百分点以上、年化少不超过 1 个百分点、胜过同平均仓位，才算「前推确认」；最迟 2036-11-30 描述。不改仓位规则。
+      </p>
+      <LimitdownForwardRecord />
     </article>
   )
 }

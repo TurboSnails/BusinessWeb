@@ -1,0 +1,40 @@
+{
+  "ledger": "L-087",
+  "since": "2026-12-01",
+  "generatedAt": "2026-11-29T23:53:21.038Z",
+  "spec": "docs/research/limitdown-forward-2026-11-30/SPEC.md",
+  "rule": "全市场跌停占比（非 ST、有成交、上市满 60 个交易日的沪深京 A 股中收盘跌停的比例）≥ 5% 时，次一交易日收盘把 A 股仓位降到 50%，从最后一次触发起持续 20 个交易日，之后恢复满仓；标的沪深 300 全收益，现金年化 1.5%，仓位每变动 1 个单位扣 0.1%。",
+  "params": {
+    "threshold": 0.05,
+    "hold": 20,
+    "cut": 0.5,
+    "cost": 0.001,
+    "cashAnnual": 0.015,
+    "ageMin": 60,
+    "index": "H00300"
+  },
+  "readingColumns": [
+    "日期",
+    "跌停占比",
+    "跌停家数",
+    "样本家数",
+    "是否触发",
+    "东财跌停池旁证家数"
+  ],
+  "readings": [],
+  "missing": [],
+  "closes": [],
+  "latest": null,
+  "state": {
+    "asOf": null,
+    "exposureNext": 1,
+    "exposureAfter": 1,
+    "lastTrigger": null,
+    "halfDaysLeft": 0
+  },
+  "summary": null,
+  "current": null,
+  "decision": null,
+  "events": [],
+  "daily": []
+}

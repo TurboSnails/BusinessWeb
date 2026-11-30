@@ -1,0 +1,51 @@
+name: Record L-087 limit-down forward
+
+# L-087 前推记录（docs/research/limitdown-forward-2026-11-30/SPEC.md）：每个 A 股交易日收盘后读东财全市场快照，
+# 按 L-047 口径算跌停占比（≥ 5% 触发半仓 20 个交易日），逐日记账（沪深 300 全收益），写入 public/data/limitdown-forward/l087.json。
+# 快照只在 t 日收盘后到 t+1 日开盘前可取：北京 15:40 / 17:40 / 21:40（UTC 07:40 / 09:40 / 13:40，周一至周五）各跑一次，
+# 次日北京 07:30（UTC 23:30，周日至周四）开盘前再补一次。休市日脚本发现没有新收盘就不写。
+# 已写入的读数、漏记日、指数收盘只追加；被改写时脚本退出码 2，新记下漏记日时退出码 1 → 工作流失败 → data-freshness 巡检告警。
+on:
+  schedule:
+    - cron: '40 7 * * 1-5'
+    - cron: '40 9 * * 1-5'
+    - cron: '40 13 * * 1-5'
+    - cron: '30 23 * * 0-4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-publish
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Record limit-down share and half-position ledger
+        id: rec
+        continue-on-error: true
+        run: node scripts/limitdown-forward-record.mjs
+      - name: Commit if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/limitdown-forward/l087.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(limitdown): L-087 前推记录 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh
+      - name: Fail if the recorder failed
+        if: steps.rec.outcome == 'failure'
+        run: |
+          echo '::error::L-087 记录脚本失败（抓取失败、漏记交易日或冻结内容被改写），见上一步日志'
+          exit 1
