@@ -14,6 +14,7 @@
 //                              REPURAMOUNT 已回购金额（元）、REPURNUM 已回购股数、REPURPRICECAP 价格上限）
 // 只列客观数值与阈值说明，不做主观评级，不构成投资建议。
 import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 
 /** null / 空串 / '-' / 非数字一律视为缺失（null），不能当 0 */
 export const num = (x) => (x === null || x === undefined || typeof x === 'boolean' || String(x).trim() === '' || String(x).trim() === '-' || !Number.isFinite(Number(x)) ? null : Number(x))
@@ -33,11 +34,11 @@ export const GOODWILL_LINES = [100, 50, 30] // 商誉占净资产阈值（%）
 /** 数据日期：交易日 15:30 后取当天，否则取上一个交易日 */
 export const targetDay = (today, minutes) => (isTradingDay(today) && minutes >= 15 * 60 + 30 ? today : prevTradingDay(today))
 
-/** 东方财富 secid：沪市 1.，深市和北交所 0. */
+/** 东方财富 secid：沪市 1.，深市和北交所 0.；有 .SH/.SZ/.BJ 后缀按后缀，否则按代码判断交易所（scripts/lib/security-id.mjs） */
 export const secidOf = (secucode, code) => {
   const m = String(secucode ?? '').split('.')[1]
   const c = String(code ?? String(secucode ?? '').split('.')[0])
-  return `${m === 'SH' || (!m && /^(6|9)/.test(c)) ? 1 : 0}.${c}`
+  return m ? `${m === 'SH' ? 1 : 0}.${c}` : toEastmoneySecid({ market: 'cn', code: c })
 }
 export const boardName = (code) => {
   const c = String(code)

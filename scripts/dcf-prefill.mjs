@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cnEntries, hkEntries } from '../server/valuation/data/eastmoney.mjs'
 import { annualFact } from '../server/valuation/data/normalize.mjs'
+import { cnExchangeOf, toTencentSymbol, toYahooSymbol } from './lib/security-id.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const OUT_FILE = join(ROOT, 'public/data/dcf-prefill.json')
@@ -23,16 +24,15 @@ const EM_BASE = 'https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnaly
 const HK_API = 'https://datacenter.eastmoney.com/securities/api/data/v1/get'
 // β 用 Yahoo 两年周线（复权收盘）：腾讯美股历史K线只返回最近一根，且批量请求后易被限流(501)
 const BENCHMARK = { cn: '510300.SS', hk: '^HSI', us: 'SPY' } // Yahoo 的沪深300指数周线只有一根，用沪深300ETF代替
-export const yahooSymbol = (market, code) => market === 'us' ? code.replace('.', '-')
-  : market === 'hk' ? `${String(Number(code)).padStart(4, '0')}.HK` : /^[69]/.test(code) ? `${code}.SS` : /^[03]/.test(code) ? `${code}.SZ` : null
+// 代码换算统一走 scripts/lib/security-id.mjs；北交所 Yahoo 周线不可用，返回 null
+export const yahooSymbol = (market, code) => market === 'cn' && cnExchangeOf(code) === 'BJ' ? null : toYahooSymbol({ market, code })
 const weeklyUrl = symbol => `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=2y&interval=1wk`
 
 const val = x => x != null && typeof x === 'object' ? x.value : x
 const num = x => { const v = Number(val(x)); return x == null || val(x) == null || !Number.isFinite(v) ? null : v }
 const sumOrNull = values => values.some(v => v != null) ? values.reduce((a, v) => a + (v ?? 0), 0) : null
 const day = s => String(s ?? '').slice(0, 10)
-export const tencentSymbol = (market, code) => market === 'us' ? `us${code}` : market === 'hk' ? `hk${code}`
-  : `${/^(92|[48])/.test(code) ? 'bj' : /^[69]/.test(code) ? 'sh' : 'sz'}${code}`
+export const tencentSymbol = (market, code) => toTencentSymbol({ market, code })
 
 // ---------- universe ----------
 export function parseNdxCodes(source) {
@@ -147,8 +147,8 @@ export function parseQuotes(text) {
 
 // ---------- A 股 ----------
 export async function collectCn(code, http) {
-  // 920/4/8=北交所；6/其余9=上交所；其余深交所（与 national-team.cnExchangePrefix 一致）
-  const secu = (/^(92|[48])/.test(code) ? 'BJ' : /^[69]/.test(code) ? 'SH' : 'SZ') + code
+  // 东财 F10 代码：SH600519 / SZ000001 / BJ920001（交易所规则见 scripts/lib/security-id.mjs）
+  const secu = toTencentSymbol({ market: 'cn', code }).toUpperCase()
   const html = await http.text(`${EM_BASE}Index?type=web&code=${secu}`)
   let industry = null
   try { industry = String((await http.json(`https://emweb.securities.eastmoney.com/PC_HSF10/CompanySurvey/PageAjax?code=${secu}`)).jbzl?.[0]?.EM2016 ?? '').split('-')[0] || null } catch { /* optional */ }

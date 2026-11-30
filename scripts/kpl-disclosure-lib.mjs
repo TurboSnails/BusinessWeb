@@ -11,6 +11,7 @@
 //   RPT_ORG_SURVEYNEW         机构调研（每家接待机构一行；NUM=1 的那行代表一次调研，SUM 为该次接待机构总数）
 // 只做盘后统计和按公开规则的机械判断，不做主观判断，不构成投资建议。
 import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 
 /** null / 空串 / '-' / 非数字一律视为缺失（null），不能当 0 */
 export const num = (x) => (x === null || x === undefined || String(x).trim() === '' || String(x).trim() === '-' || !Number.isFinite(Number(x)) ? null : Number(x))
@@ -323,7 +324,7 @@ export function exDividendDates(rows, from, to) {
   return out
 }
 /** 东财 push2his 的 secid：沪市 A 股（6 开头）1.，深市与北交所（含 92 开头）0. */
-export const secidOf = (code) => `${/^6/.test(String(code)) ? 1 : 0}.${code}`
+export const secidOf = (code) => toEastmoneySecid({ market: 'cn', code: String(code) })
 /** push2his 前复权日 K（fields2=f51,f53）→ [{date, close}]；必须是请求的那只股票 */
 export function parseAdjKline(body, code) {
   if (String(body?.data?.code ?? '') !== String(code)) throw new Error(`${code} 前复权 K 线为空`)

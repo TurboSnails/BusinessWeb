@@ -9,6 +9,7 @@
 //       DATE=YYYY-MM-DD node scripts/kpl-abnormal.mjs  只用带日期的来源（日 K、停复牌报表）补出指定交易日，不采集无日期快照
 import fs from 'node:fs'
 import path from 'node:path'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 import { calendarCovers, isTradingDay } from './market-mood-lib.mjs'
 import {
   BOARDS, HISTORY_DAYS, actualFromLhbDay, actualFromLhbLatest, boardOfCode, buildAbnormal, buildSuspend, canReplaceOut, compareLhb, dayRecord, delistName,
@@ -117,7 +118,7 @@ if (sweep) {
   const failed = new Set()
   const one = async (it) => {
     let k
-    try { k = parseKline(await get(klineUrl(`${it.code.startsWith('6') ? 1 : 0}.${it.code}`, HISTORY_DAYS + 1), { headers: emHeaders }), HISTORY_DAYS + 1) } catch { k = null }
+    try { k = parseKline(await get(klineUrl(toEastmoneySecid({ market: 'cn', code: it.code }), HISTORY_DAYS + 1), { headers: emHeaders }), HISTORY_DAYS + 1) } catch { k = null }
     if (!k) { failed.add(it.code); return }
     failed.delete(it.code)
     const name = k.name || it.name

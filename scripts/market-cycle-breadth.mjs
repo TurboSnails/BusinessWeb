@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fetchHkUniverse, isOfficialHkSource } from './market-cycle-hk-universe.mjs'
+import { cnExchangeOf, toEastmoneySecid, toTencentSymbol } from './lib/security-id.mjs'
 
 export const OUT_FILE = fileURLToPath(new URL('../public/data/market-cycle-breadth.json', import.meta.url))
 export const UNIVERSE_FILE = fileURLToPath(new URL('../public/data/market-cycle-universes.json', import.meta.url))
@@ -53,13 +54,8 @@ const errText = e => (e instanceof Error ? e.message : String(e)).slice(0, 200)
 
 /** Tencent symbol for a constituent code, or null when the exchange cannot be determined. */
 export function tencentSymbol(market, code) {
-  if (market === 'csi300') {
-    if (!/^\d{6}$/.test(code)) return null
-    if (/^(6|9)/.test(code)) return `sh${code}`
-    if (/^(0|2|3)/.test(code)) return `sz${code}`
-    return null
-  }
-  return /^\d{1,5}$/.test(code) ? `hk${code.padStart(5, '0')}` : null
+  if (market === 'csi300') return ['SH', 'SZ'].includes(cnExchangeOf(code)) ? toTencentSymbol({ market: 'cn', code }) : null
+  return /^\d{1,5}$/.test(code) ? toTencentSymbol({ market: 'hk', code }) : null
 }
 
 /** Tencent fqkline body -> ascending [date, close] pairs. Only an explicit `qfqday` (forward-adjusted) array is accepted. */
@@ -77,10 +73,9 @@ export function parseBars(body, symbol, today) {
 
 /** Eastmoney A-share secid + market id, or null when the exchange cannot be determined. */
 export function eastmoneyCnSecid(code) {
-  if (!/^\d{6}$/.test(code)) return null
-  if (/^(6|9)/.test(code)) return { secid: `1.${code}`, market: 1 }
-  if (/^(0|2|3)/.test(code)) return { secid: `0.${code}`, market: 0 }
-  return null
+  const ex = cnExchangeOf(code)
+  if (ex !== 'SH' && ex !== 'SZ') return null
+  return { secid: toEastmoneySecid({ market: 'cn', code }), market: ex === 'SH' ? 1 : 0 }
 }
 
 /** Eastmoney CN/HK kline body -> ascending [date, close]. Response identity (rc/code/market) is verified. */

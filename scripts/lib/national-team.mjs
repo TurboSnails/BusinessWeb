@@ -1,6 +1,7 @@
 // 国家队持仓：东方财富「十大流通股东」采集与聚合（纯函数 + 网络层，便于测试）。
 // 口径：A 股个股，按报告期（季度末）。国家队 = 名称严格匹配的汇金/证金/社保等机构，
 // 不用「含某字」的宽松匹配（"证金"会误中"中证金融"类产品）。
+import { cnExchangeOf } from './security-id.mjs'
 
 export const GROUPS = [
   { id: '中央汇金', core: true },
@@ -182,12 +183,9 @@ export function findUnclassified(rows) {
   return [...seen.entries()].sort((a, b) => b[1] - a[1]).map(([holder, count]) => ({ holder, count }))
 }
 
-/** A 股代码 → 交易所前缀。920/4/8=北交所；6/其余9=上交所；其余深交所。 */
+/** A 股代码 → 交易所前缀 SH / SZ / BJ（规则见 scripts/lib/security-id.mjs cnExchangeOf）；无法判断时按深交所。 */
 export function cnExchangePrefix(code) {
-  const c = String(code ?? '')
-  if (/^(92|[48])/.test(c)) return 'BJ'
-  if (/^[69]/.test(c)) return 'SH'
-  return 'SZ'
+  return cnExchangeOf(String(code ?? '')) ?? 'SZ'
 }
 
 /** 公司概况页备用行业：EM2016 形如「白酒-食品饮料」，取首段。 */

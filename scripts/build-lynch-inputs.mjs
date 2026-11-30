@@ -21,6 +21,7 @@ import { buildInputs, peerMedianIndex, CYCLICAL_W } from './lib/lynch-inputs.mjs
 import { classifyLynchAttention, attentionAssessment } from './lib/lynch-classify.mjs'
 import { industryContextOf, loadCompanyIndustryIndex } from './lib/lynch-industry.mjs'
 import { LYNCH_CYCLICAL_OVERRIDES } from './lib/lynch-overrides.mjs'
+import { toYahooSymbol } from './lib/security-id.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -60,12 +61,7 @@ async function rawCandidates(dir, key) {
   return out
 }
 
-function yahooSymbol(key) {
-  const [market, code] = key.split(':')
-  if (market === 'cn') return code + (/^(92|8|4)/.test(code) ? '.BJ' : /^[69]/.test(code) ? '.SS' : '.SZ')
-  if (market === 'hk') return code.replace(/^0+/, '').padStart(4, '0') + '.HK'
-  return code.replace('.', '-')
-}
+const yahooSymbol = key => toYahooSymbol(key)
 
 async function main() {
   const lynch = JSON.parse(await readFile(LYNCH, 'utf8'))
