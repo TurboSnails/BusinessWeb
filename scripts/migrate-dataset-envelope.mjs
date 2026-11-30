@@ -2,7 +2,7 @@
 // 生产脚本平时会自己写外壳；这里用于首次迁移，或规则（单位、允许滞后）调整后统一重写。
 // 用法：node scripts/migrate-dataset-envelope.mjs [--root DIR] [--check]
 //   --check：只检查哪些已注册文件还没有外壳或外壳与规则不一致，不写文件；有问题时退出码 1。
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { maxIsoDate, unwrapDataset } from './lib/dataset-envelope.mjs'
@@ -26,9 +26,21 @@ function overridesFor(name) {
   return {}
 }
 
-// 公司库先于搜索索引处理（索引的数据日取自它们）
-const order = name => (name === 'company-index.json' ? 1 : 0)
-const names = readdirSync(dir).filter(f => f.endsWith('.json') && specFor(f)).sort((a, b) => order(a) - order(b) || a.localeCompare(b))
+// 公司库先于搜索索引处理（索引的数据日取自它们）；etf-uptrend 子目录一并迁
+const order = name => (name === 'company-index.json' ? 1 : name.startsWith('etf-uptrend/') ? 2 : 0)
+const top = readdirSync(dir).filter(f => f.endsWith('.json') && specFor(f))
+const uptrendDir = join(dir, 'etf-uptrend')
+const uptrend = []
+if (existsSync(uptrendDir)) {
+  for (const name of ['index.json', 'detail.json', 'reconstructed.json']) {
+    if (existsSync(join(uptrendDir, name))) uptrend.push(`etf-uptrend/${name}`)
+  }
+  const days = join(uptrendDir, 'days')
+  if (existsSync(days)) {
+    for (const name of readdirSync(days).filter(f => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))) uptrend.push(`etf-uptrend/days/${name}`)
+  }
+}
+const names = [...top, ...uptrend].sort((a, b) => order(a) - order(b) || a.localeCompare(b))
 const problems = []
 for (const name of names) {
   const file = join(dir, name)

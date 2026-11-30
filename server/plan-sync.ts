@@ -1,7 +1,7 @@
 // 站长计划云同步：鉴权 / 校验 / ETag CAS。可注入 env/fetch；禁止日志输出 body/金额/token。
 import { timingSafeEqual } from 'node:crypto'
-import { parsePlanDocument } from '../src/features/investment-plan/validation.js'
-import { MAX_PLAN_BYTES, type PlanDocument } from '../src/features/investment-plan/types.js'
+import { downgradePlanDocumentToV1, parsePlanDocument } from '../src/features/investment-plan/validation.js'
+import { MAX_PLAN_V2_BYTES, type PlanDocument } from '../src/features/investment-plan/types.js'
 
 type HeaderValue = string | string[] | undefined
 type Request = {
@@ -26,12 +26,20 @@ export interface PlanSyncDeps {
 
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 const DEFAULT_ORIGIN = 'https://business-web-black.vercel.app'
-/** HTTP 包装上限：document 262144 + 少量包装字段 */
-const MAX_WRAPPER_BYTES = 263168
+/** document 使用 v2 上限，另留 1 KiB 包装开销。 */
+const MAX_WRAPPER_BYTES = MAX_PLAN_V2_BYTES + 1024
 
 function header(req: Request, name: string): string {
   const v = req.headers[name] ?? req.headers[name.toLowerCase()]
   return typeof v === 'string' ? v : Array.isArray(v) ? (v[0] ?? '') : ''
+}
+
+function requestedMaxSchemaVersion(req: Request): number | null {
+  const raw = header(req, 'x-plan-max-schema-version').trim()
+  if (raw === '') return 1
+  if (!/^\d+$/.test(raw)) return null
+  const version = Number(raw)
+  return isSafeNonNegInt(version) && version >= 1 ? version : null
 }
 
 function secureEqualBearer(received: string, token: string): boolean {
@@ -104,15 +112,16 @@ function documentBytes(doc: unknown): number {
   return Buffer.byteLength(JSON.stringify(doc), 'utf8')
 }
 
-function validateCloudDocument(payload: unknown): PlanDocument | null {
-  if (payload === null) return null
+function validateCloudDocument(payload: unknown): { raw: Record<string, unknown>; value: PlanDocument } | null {
+  if (!object(payload)) return null
   const parsed = parsePlanDocument(payload)
-  return parsed.ok ? parsed.value : null
+  return parsed.ok ? { raw: payload, value: parsed.value } : null
 }
 
 export function createPlanSyncHandler(deps: PlanSyncDeps) {
   return async function handler(req: Request, res: Response): Promise<unknown> {
     noStore(res)
+    res.setHeader('Vary', 'X-Plan-Max-Schema-Version')
     const method = (req.method ?? 'GET').toUpperCase()
     if (method !== 'GET' && method !== 'PUT') {
       res.setHeader('Allow', 'GET, PUT')
@@ -156,8 +165,13 @@ export function createPlanSyncHandler(deps: PlanSyncDeps) {
       }
     }
 
+    const maxSchemaVersion = requestedMaxSchemaVersion(req)
+    if (maxSchemaVersion === null) {
+      return res.status(400).json({ error: '客户端计划 schema 版本无效' })
+    }
+
     let expectedRevision = 0
-    let nextDocument: PlanDocument | null = null
+    let nextDocument: Record<string, unknown> | null = null
 
     if (method === 'PUT') {
       const contentType = header(req, 'content-type')
@@ -188,15 +202,16 @@ export function createPlanSyncHandler(deps: PlanSyncDeps) {
       if (!object(payload) || payload.schemaVersion !== 1 || !('document' in payload)) {
         return res.status(400).json({ error: '计划包装无效' })
       }
-      if (payload.document === null) {
+      const documentPayload = payload.document
+      if (!object(documentPayload)) {
         return res.status(400).json({ error: '计划文档无效' })
       }
-      if (documentBytes(payload.document) > MAX_PLAN_BYTES) {
+      if (documentBytes(documentPayload) > MAX_PLAN_V2_BYTES) {
         return res.status(413).json({ error: '同步数据过大' })
       }
-      const parsed = parsePlanDocument(payload.document)
+      const parsed = parsePlanDocument(documentPayload)
       if (!parsed.ok) return res.status(400).json({ error: '计划文档无效' })
-      nextDocument = parsed.value
+      nextDocument = documentPayload
     }
 
     const controller = new AbortController()
@@ -219,10 +234,22 @@ export function createPlanSyncHandler(deps: PlanSyncDeps) {
           setRevisionHeaders(res, revision)
           return res.status(200).json({ schemaVersion: 1, document: null })
         }
-        const doc = validateCloudDocument(row.payload)
-        if (!doc) return res.status(502).json({ error: '云端数据结构无效，请检查数据库迁移' })
+        const stored = validateCloudDocument(row.payload)
+        if (!stored) return res.status(502).json({ error: '云端数据结构无效，请检查数据库迁移' })
+        let responseDocument = stored.raw
+        if (stored.raw.schemaVersion === 2 && maxSchemaVersion < 2) {
+          const downgraded = downgradePlanDocumentToV1(stored.value)
+          if (!downgraded.ok) {
+            return res.status(426).json({
+              error: '云端计划需要新版客户端才能读取',
+              code: 'needs-newer-client',
+              requiredSchemaVersion: 2,
+            })
+          }
+          responseDocument = downgraded.value
+        }
         setRevisionHeaders(res, revision)
-        return res.status(200).json({ schemaVersion: 1, document: doc })
+        return res.status(200).json({ schemaVersion: 1, document: responseDocument })
       }
 
       // PUT

@@ -2,7 +2,8 @@
 // 用法：node scripts/etf-flow-snapshot.mjs [startDate=2014-01-01]
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { readJson } from './lib/json-io.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import {
   fetchFlowHistory, fetchIndexHistory, mergeSeries, kpiOf, FLOW_INDEX_ALL, FLOW_INDEX_BROAD,
 } from './lib/etf-flow.mjs'
@@ -41,7 +42,10 @@ export async function runSnapshot({
   try { indexMap = await indexFn({ fetchImpl }) } catch { indexMap = new Map() }
 
   const previous = readJson(outFile, null)
-  const archive = new Map((previous?.sample ? [] : previous?.series ?? []).map(row => [row.date, row]))
+  // 旧文件（没有外壳，schemaVersion < 2）金额是亿元：沿用其中的日期时先换回元原值
+  const scale = previous?.schemaVersion >= 2 ? 1 : 1e8
+  const toYuan = v => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v * scale * 100) / 100 : v ?? null)
+  const archive = new Map((previous?.sample ? [] : previous?.series ?? []).map(row => [row.date, { ...row, flow_all: toYuan(row.flow_all), flow_broad: toYuan(row.flow_broad) }]))
   const allDates = new Set(allRows.map(row => row.date))
   const broadDates = new Set(broadRows.map(row => row.date))
   for (const row of mergeSeries(allRows, broadRows, indexMap)) {
@@ -61,8 +65,10 @@ export async function runSnapshot({
     series,
     kpi: { all: kpiOf(series, 'flow_all'), broad: kpiOf(series, 'flow_broad') },
   }
-  const changed = writeJsonIfChanged(outFile, data, { pretty: true })
-  log(`${today} 全A记录日=${series.at(-1)?.date} 净流入=${series.at(-1)?.flow_all}亿 近60=${data.kpi.all.cum60}亿 series=${series.length} ${changed ? '已写' : '无变化'}`)
+  // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）：金额为元原值，units 里声明
+  const changed = writeDatasetFile(outFile, data)
+  const yi = v => (typeof v === 'number' ? (v / 1e8).toFixed(2) : '—')
+  log(`${today} 全A记录日=${series.at(-1)?.date} 净流入=${yi(series.at(-1)?.flow_all)}亿 近60=${yi(data.kpi.all.cum60)}亿 series=${series.length} ${changed ? '已写' : '无变化'}`)
   return { written: true }
 }
 

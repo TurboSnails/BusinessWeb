@@ -1,0 +1,322 @@
+{
+ "study": "L-115",
+ "prereg": "5bc2d490",
+ "date": "2026-12-01",
+ "verdict": "不通过",
+ "delta": 0.1,
+ "window": [
+  "1973-02",
+  "2026-09"
+ ],
+ "main": {
+  "B": {
+   "cagr": 9.99,
+   "mdd": -20.06,
+   "sharpe": 0.574,
+   "peak": "1987-08",
+   "trough": "1987-11",
+   "turnoverPerYear": 71.9,
+   "switchesPerYear": 3.91,
+   "aba": 53,
+   "costBpPerYear": 8.26,
+   "avgEquity": 67.7
+  },
+  "C1": {
+   "cagr": 9.89,
+   "mdd": -24.57,
+   "sharpe": 0.562,
+   "peak": "1987-08",
+   "trough": "1987-11",
+   "turnoverPerYear": 52.5,
+   "switchesPerYear": 2.81,
+   "aba": 22,
+   "costBpPerYear": 6.22,
+   "avgEquity": 67.9
+  },
+  "H": {
+   "cagr": 11.21,
+   "mdd": -50.31,
+   "sharpe": 0.48,
+   "peak": "2007-10",
+   "trough": "2009-02"
+  },
+  "K1": {
+   "cagr": 10.0,
+   "mdd": -20.1,
+   "sharpe": 0.574,
+   "peak": "1987-08",
+   "trough": "1987-11"
+  }
+ },
+ "gates": [
+  {
+   "id": "D1",
+   "label": "回撤明显更浅",
+   "text": "回撤差 −4.51 个百分点（要求浅 ≥ 3）",
+   "pass": false
+  },
+  {
+   "id": "D2",
+   "label": "年化差不多",
+   "text": "年化差 −0.10 个百分点（要求 ≥ −0.5）",
+   "pass": true
+  },
+  {
+   "id": "D3",
+   "label": "不是只降仓位",
+   "text": "对同平均仓位等比缩放 −0.11 个百分点（要求 > 0）",
+   "pass": false
+  },
+  {
+   "id": "R1",
+   "label": "前后两半",
+   "text": "1973–1999 回撤差 −4.51、1999–2026 −0.76（都要 > 0）",
+   "pass": false
+  },
+  {
+   "id": "R2",
+   "label": "晚一个月",
+   "text": "回撤差 −0.92、年化差 −0.32",
+   "pass": false
+  },
+  {
+   "id": "R3",
+   "label": "随机推迟安慰剂",
+   "text": "p = 0.686（要求 ≤ 0.05）",
+   "pass": false
+  },
+  {
+   "id": "R4",
+   "label": "去掉最有利的一段",
+   "text": "去掉 2020-01～2020-03 后回撤差 −4.51",
+   "pass": false
+  },
+  {
+   "id": "R5",
+   "label": "成本翻倍",
+   "text": "回撤差 −4.50、年化差 −0.08",
+   "pass": false
+  },
+  {
+   "id": "R6",
+   "label": "2015 年起",
+   "text": "回撤差 +1.88、年化差 +0.38",
+   "pass": true
+  }
+ ],
+ "failed": [
+  "D1",
+  "D3",
+  "R1",
+  "R2",
+  "R3",
+  "R4",
+  "R5"
+ ],
+ "windows": [
+  {
+   "key": "h1",
+   "label": "1973–1999",
+   "B": {
+    "cagr": 11.56,
+    "mdd": -20.06,
+    "sharpe": 0.48
+   },
+   "C1": {
+    "cagr": 11.4,
+    "mdd": -24.57,
+    "sharpe": 0.456
+   },
+   "switchesB": 3.65,
+   "switchesC1": 2.65
+  },
+  {
+   "key": "h2",
+   "label": "1999-12 至 2026-09",
+   "B": {
+    "cagr": 8.45,
+    "mdd": -19.17,
+    "sharpe": 0.665
+   },
+   "C1": {
+    "cagr": 8.4,
+    "mdd": -19.94,
+    "sharpe": 0.67
+   },
+   "switchesB": 4.14,
+   "switchesC1": 2.94
+  },
+  {
+   "key": "r2015",
+   "label": "2015 年起",
+   "B": {
+    "cagr": 9.84,
+    "mdd": -19.17,
+    "sharpe": 0.72
+   },
+   "C1": {
+    "cagr": 10.22,
+    "mdd": -17.29,
+    "sharpe": 0.766
+   },
+   "switchesB": 4.26,
+   "switchesC1": 2.98
+  },
+  {
+   "key": "r2020",
+   "label": "2020 年起",
+   "B": {
+    "cagr": 9.65,
+    "mdd": -19.17,
+    "sharpe": 0.602
+   },
+   "C1": {
+    "cagr": 9.96,
+    "mdd": -17.29,
+    "sharpe": 0.642
+   },
+   "switchesB": 3.85,
+   "switchesC1": 2.96
+  },
+  {
+   "key": "r2023",
+   "label": "2023 年起",
+   "B": {
+    "cagr": 16.0,
+    "mdd": -6.98,
+    "sharpe": 1.14
+   },
+   "C1": {
+    "cagr": 16.14,
+    "mdd": -7.0,
+    "sharpe": 1.185
+   },
+   "switchesB": 3.73,
+   "switchesC1": 3.2
+  }
+ ],
+ "seg1987": {
+  "H": -29.85,
+  "B": -20.06,
+  "C1": -24.57
+ },
+ "seg2020": {
+  "H": -20.22,
+  "B": -19.17,
+  "C1": -17.29
+ },
+ "placeboP": 0.686,
+ "explore": [
+  {
+   "id": "X1",
+   "label": "缓冲带 δ = 0.05",
+   "cagr": 9.92,
+   "mdd": -23.35,
+   "sharpe": 0.563,
+   "switchesPerYear": 3.32,
+   "dCagr": -0.08,
+   "dMdd": -3.3,
+   "r2015dMdd": 1.88
+  },
+  {
+   "id": "X2",
+   "label": "缓冲带 δ = 0.15",
+   "cagr": 9.94,
+   "mdd": -24.57,
+   "sharpe": 0.566,
+   "switchesPerYear": 2.35,
+   "dCagr": -0.05,
+   "dMdd": -4.51,
+   "r2015dMdd": 1.88
+  },
+  {
+   "id": "X3",
+   "label": "缓冲带 δ = 0.20",
+   "cagr": 9.73,
+   "mdd": -24.57,
+   "sharpe": 0.549,
+   "switchesPerYear": 2.25,
+   "dCagr": -0.27,
+   "dMdd": -4.51,
+   "r2015dMdd": 1.88
+  },
+  {
+   "id": "X4",
+   "label": "最终档位连续两个月确认（L-017 D2 相邻写法，冷却中）",
+   "cagr": 10.1,
+   "mdd": -25.49,
+   "sharpe": 0.566,
+   "switchesPerYear": 1.98,
+   "dCagr": 0.11,
+   "dMdd": -5.43,
+   "r2015dMdd": 1.88
+  },
+  {
+   "id": "X5",
+   "label": "只对升档要求两个月确认",
+   "cagr": 9.47,
+   "mdd": -20.06,
+   "sharpe": 0.545,
+   "switchesPerYear": 2.72,
+   "dCagr": -0.53,
+   "dMdd": 0.0,
+   "r2015dMdd": 1.88
+  },
+  {
+   "id": "X6",
+   "label": "部分调整：每月只走一半",
+   "cagr": 9.98,
+   "mdd": -22.55,
+   "sharpe": 0.568,
+   "switchesPerYear": 11.94,
+   "dCagr": -0.02,
+   "dMdd": -2.5,
+   "r2015dMdd": 1.17
+  },
+  {
+   "id": "X7",
+   "label": "仓位不交易区 15 个百分点",
+   "cagr": 9.78,
+   "mdd": -19.73,
+   "sharpe": 0.556,
+   "switchesPerYear": 2.14,
+   "dCagr": -0.21,
+   "dMdd": 0.33,
+   "r2015dMdd": 1.05
+  }
+ ],
+ "daily": {
+  "n1": {
+   "2024": 4,
+   "2025": 9,
+   "2026": 7
+  },
+  "n2": {
+   "2024": 5,
+   "2025": 7,
+   "2026": 6
+  },
+  "n3": {
+   "2024": 5,
+   "2025": 7,
+   "2026": 6
+  },
+  "n5": {
+   "2024": 5,
+   "2025": 6,
+   "2026": 6
+  }
+ },
+ "monthsDiffering": 109,
+ "latest": {
+  "month": "2026-10",
+  "B": "lean-offense",
+  "C1": "lean-offense",
+  "R": 0.31
+ },
+ "replication": {
+  "n": 44,
+  "maxDiff": 0.0,
+  "p3": 0.679
+ }
+}

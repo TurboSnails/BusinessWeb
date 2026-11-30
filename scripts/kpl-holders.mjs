@@ -4,12 +4,12 @@
 // 基金持仓、十大流通股东按季度变化，每个北京日期只重取一次（同一天的后续运行沿用文件里已有的结果），十大流通股东约 56 页、2~3 分钟。
 // 用法：node scripts/kpl-holders.mjs
 import fs from 'node:fs'
-import path from 'node:path'
 import { isTradingDay } from './market-mood-lib.mjs'
 import {
   addDays, buildFunds, buildInvestors, buildMargin, checkComplete, day, parseFunds, parseInvestors, parseMargin, parseMarginIndustries,
   pickFundPeriod, prevQuarter, quartersBefore, sameContent,
 } from './kpl-holders-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/kpl-holders.json'
 const API = 'https://datacenter-web.eastmoney.com/api/data/v1/get'
@@ -62,7 +62,6 @@ async function first(reportName, filter, sort, columns) {
 }
 
 const readJson = (p) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')) } catch { return null } }
-const write = (p, v) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, JSON.stringify(v)) }
 
 const bj = new Date(Date.now() + 8 * 3600_000)
 const today = bj.toISOString().slice(0, 10)
@@ -136,7 +135,7 @@ const out = {
   ],
 }
 if (sameContent(out, prevOut)) { console.log(`${asOf} 内容无变化，不写文件`); process.exit(0) }
-write(OUT, out)
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({
   asOf, margin: [margin.count, margin.buy.length, margin.industries.count],
   funds: funds && [funds.period, funds.count, funds.newCount, funds.addCount, funds.cutCount],

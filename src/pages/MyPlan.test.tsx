@@ -343,7 +343,7 @@ describe('MyPlan', () => {
       expect(doc.migration?.start?.fingerprint).toBeTruthy()
     })
     const receipt = JSON.parse(localStorage.getItem(PLAN_KEYS.imports)!)
-    expect(receipt).toEqual({ schemaVersion: 1, legacyConsumed: true, startConsumed: true })
+    expect(receipt).toEqual({ schemaVersion: 1, legacyConsumed: true, startConsumed: true, legacySections: [] })
     expect(localStorage.getItem(START_KEY)).toBe(startRaw)
 
     cleanup()
@@ -381,7 +381,12 @@ describe('MyPlan', () => {
     await waitFor(() => expect(JSON.parse(localStorage.getItem(PLAN_KEYS.document)!).limits.singleStockCapBps).toBe(800))
     expect(screen.getByText(/旧页原记录仍留在本机/).textContent).toContain('已复制：单只上限')
     expect(localStorage.getItem(LEGACY_KEYS.cap)).toBe(JSON.stringify('8'))
-    expect(JSON.parse(localStorage.getItem(PLAN_KEYS.imports)!).legacyConsumed).toBe(true)
+    expect(JSON.parse(localStorage.getItem(PLAN_KEYS.imports)!)).toEqual({
+      schemaVersion: 1,
+      legacyConsumed: false,
+      startConsumed: false,
+      legacySections: ['cap'],
+    })
     expect(fetchSpy).not.toHaveBeenCalled()
   })
 

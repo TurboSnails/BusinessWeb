@@ -2,6 +2,7 @@
 // FORCE=1 只检查返回形状，不保存无日期排行，避免把午夜快照标成上一交易日。
 import fs from 'node:fs'
 import { buildSnapshot, collectionWindow, historyUrl, rankUrl } from './kpl-funds-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/kpl-funds.json'
 const RAW = 'data-raw/kpl-funds'
@@ -26,8 +27,7 @@ async function main() {
     fs.mkdirSync('public/data', { recursive: true })
     fs.writeFileSync(`${RAW}/days/${data.asOf}.json`, JSON.stringify({ ...raw, capturedAt: data.generatedAt }, null, 2) + '\n')
     fs.writeFileSync(`${RAW}/history.json`, JSON.stringify(data.history, null, 2) + '\n')
-    fs.writeFileSync(`${OUT}.tmp`, JSON.stringify(data, null, 2) + '\n')
-    fs.renameSync(`${OUT}.tmp`, OUT)
+    writeDatasetFile(OUT, data) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs），原子替换
     console.log(`资金数据已更新：${data.asOf}`)
   } catch (e) {
     // 不用无法验证日期、单位及历史口径的新浪数据拼接出半份结果。

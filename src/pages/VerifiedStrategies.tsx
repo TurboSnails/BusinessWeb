@@ -12,6 +12,7 @@ import StrategyOptimizeR2Study from '../features/strategy-lab/StrategyOptimizeR2
 import EtfRotationCnStudy from '../features/strategy-lab/EtfRotationCnStudy'
 import CalendarCnStudy from '../features/strategy-lab/CalendarCnStudy'
 import HkDividendStudy from '../features/strategy-lab/HkDividendStudy'
+import ThreeMarketSizingStudy from '../features/strategy-lab/ThreeMarketSizingStudy'
 import RefillShadowRecord from '../features/strategy-lab/RefillShadowRecord'
 import { VERIFIED_OVERVIEW } from '../features/strategy-lab/verified-overview'
 import '../styles/combined-strategy.css'
@@ -23,7 +24,7 @@ import '../styles/verified.css'
 export const VERIFIED_LEAD =
   '预注册检验通过的策略放在这里。通过检验不等于写进仓位规则：下面每一项都没有加入综合策略。每个页签依次是：这是什么、优点与缺点（缺点就是没加入的理由）、建议、回测总览，最后是可展开的完整研究。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
 
-export type VerifiedTab = 'sector' | 'tilt' | 'style' | 'mf' | 'refill' | 'etf-rotation' | 'calendar-cn' | 'hk-dividend'
+export type VerifiedTab = 'sector' | 'tilt' | 'style' | 'mf' | 'refill' | 'etf-rotation' | 'calendar-cn' | 'hk-dividend' | 'three-market'
 
 interface VerifiedItem {
   id: VerifiedTab
@@ -236,6 +237,30 @@ export const VERIFIED: VerifiedItem[] = [
     adviceTag: '观察中',
     advice: '如果你本来就配港股，长期持有高股息 ETF 代替恒指 ETF 是证据较好的选择，但别指望它防跌；超额主要来自过去三年，未来不一定重复。是否建前推记录由你决定；它是一直持有、不择时，直接看 3110 对 2800 的实盘走势就够，我倾向于不另建。',
     shadow: '不建（一直持有、不择时，实盘 ETF 走势本身就是前推）；2027-12 复盘时看 3110 对 2800 的差。',
+  },
+  {
+    id: 'three-market',
+    label: '三地分仓位',
+    anchor: 'lab-three-market-sizing',
+    Component: ThreeMarketSizingStudy,
+    ledger: 'L-117',
+    role: 'A 股、港股各拿几成',
+    explain: '组合里美股、A 股、港股按 43 / 36 / 21 分。每月末给 A 股、港股各数四张票：PE 在近 10 年里是否偏贵（分位 80% 以上）、价格是否跌破 10 个月均线、短端利率 3 个月是否急升 1 个百分点以上、美国宏观攻守是否偏防守。有利几张就拿几成（0 到 100%，每档 25%），其余放人民币现金；美股部分不受影响。',
+    pros: [
+      '2007-04 至 2026-10 三地组合年化 6.81%、最大回撤 −45.25%，固定比例 6.64% / −58.20%；事先写定的防守型门槛与 R1–R6 全部通过，时点打乱后明显变差（校正后 p 0.056）。',
+      '和现行美股宏观攻守合在一起（最接近实际做法）：组合回撤 −30.4% 对 −48.2%，年化 6.59% 对 6.50%。',
+      '股票只占 35%、其余国债时，回撤 −13.3% 对 −20.3%。',
+    ],
+    reasons: [
+      '余量很薄：只比「一直只拿平均仓位（约八成）」多赚 0.14 个百分点；好处大半来自 2008 年三地同步暴跌，去掉那一段只少亏约 3 个百分点。',
+      '近期是少亏也少赚：2020 年起年化少 0.68、2023 年起少 1.57 个百分点；A 股、港股反弹时常只拿五到七成。',
+      '四张票里真正起作用的是趋势和美国宏观，估值、资金面单独几乎没用（事后看到，不能据此改规则）；港股单用趋势此前已检验不胜固定仓位（L-083）。',
+      '综合策略只管美股；这是「A 股、港股拿几成」的新规则，数据都被看过，只能判「历史未证伪」。',
+      '多重检验：12 月若还有别的跨市场确认检验，合并校正可能让时点检验不过。',
+    ],
+    adviceTag: '观察中',
+    advice: '可以把它当作 A 股、港股仓位的参考读数（例如四张票里三张以上不利时少拿一些），但不要指望它多赚。是否建月度前推记录由你决定；我倾向于建，因为每月只需记两个比例，成本低。',
+    shadow: '建议（待用户决定）：2026-12 起每月末记录 A 股、港股四张票与比例，满 36 个月（2029-11）看一次组合回撤与年化；前推期间不换写法。',
   },
 ]
 

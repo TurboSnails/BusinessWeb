@@ -648,7 +648,8 @@ def page_data(root: Path = DATA_ROOT) -> dict:
 
 def export_site(root: Path, out_dir: Path) -> list[Path]:
     """导出给 BusinessWeb 实验页的静态数据：index.json（快照目录与运行状态）、detail.json（区间与 AI 原因）、
-    days/日期.json（当天名单）。内容不变时不改写文件，免得产生无意义的提交。"""
+    days/日期.json（当天名单）。内容不变时不改写文件，免得产生无意义的提交。
+    写完后经 scripts/etf-uptrend-wrap-envelope.mjs 套统一外壳（频率 / 单位由 dataset-specs 维护）。"""
     data = page_data(root)
     written: list[Path] = []
 
@@ -677,6 +678,9 @@ def export_site(root: Path, out_dir: Path) -> list[Path]:
         put(out_dir / RECON_FILE, {**recon, "checks": recon_checks(recon, root)})
     put(out_dir / "index.json", {"days": days, "status": data["status"], "schedule": data["schedule"],
                                  "source_page": data["source_page"], "tag_keys": list(TAG_KEYS)})
+    # 统一外壳：规则在 scripts/lib/dataset-specs-cn-tabs.mjs；Python 不自行编造频率 / 单位
+    wrap = PACKAGE_DIR / "etf-uptrend-wrap-envelope.mjs"
+    subprocess.run(["node", str(wrap), str(out_dir)], check=True)
     return written
 
 

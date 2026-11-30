@@ -37,7 +37,7 @@
 .blog-endnote p{font-family:var(--font-serif,serif);font-size:1.2rem;margin:0}
 .blog-endnote a{white-space:nowrap}
 .blog-index a:focus-visible,.blog-index button:focus-visible,.blog-reader a:focus-visible,.blog-reader button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media(max-width:760px){.blog-hero__aside{display:none}.blog-filterbar{align-items:stretch;flex-direction:column}.blog-categories{overflow-x:auto;flex-wrap:nowrap}.blog-categories button{white-space:nowrap}.blog-search{width:100%}.blog-endnote{align-items:flex-start;flex-direction:column}.blog-endnote p{font-size:1.1rem}}
+@media(max-width:767px){.blog-hero__aside{display:none}.blog-filterbar{align-items:stretch;flex-direction:column}.blog-categories{overflow-x:auto;flex-wrap:nowrap}.blog-categories button{white-space:nowrap}.blog-search{width:100%}.blog-endnote{align-items:flex-start;flex-direction:column}.blog-endnote p{font-size:1.1rem}}
 .blog-reader.page--reading{max-width:1100px}
 .blog-reader > .blog-reader__layout{max-width:none}
 .blog-back{display:inline-flex;align-items:center;gap:.4rem;margin:2.5rem 0 3rem;color:var(--accent-ink);text-decoration:none;font-size:.9rem}
@@ -67,8 +67,8 @@
 .blog-article-cta{background:var(--accent-soft);padding:2rem;margin:3rem 0}.blog-article-cta span{font-size:.72rem;letter-spacing:.13em;color:var(--accent-ink)}.blog-article-cta h2{font-family:var(--font-serif,serif);font-size:1.5rem;font-weight:550}.blog-article-cta a{display:inline-flex;gap:.5rem;align-items:center;color:var(--accent-ink);font-weight:650;min-height:44px}
 .blog-adjacent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;border-top:1px solid var(--border,#d8d2c4);padding-top:2rem}.blog-adjacent a{display:flex;flex-direction:column;gap:.5rem;color:var(--text-primary);text-decoration:none;padding:.5rem 0}.blog-adjacent span{font-size:.75rem;color:var(--text-secondary)}.blog-adjacent strong{font-family:var(--font-serif,serif);font-size:1.15rem}
 .blog-related{padding:2rem 0}.blog-related h2{font-family:var(--font-serif,serif);font-size:1.3rem}.blog-related a{display:flex;align-items:center;justify-content:space-between;color:var(--accent-ink);padding:.8rem 0;border-top:1px solid var(--border,#d8d2c4);text-decoration:none}
-@media(max-width:850px){.blog-reader__layout{display:block}.blog-toc-desktop{display:none}.blog-toc-mobile{display:block}.blog-article-head{max-width:none}}
-@media(max-width:520px){.blog-back{margin:1.4rem 0 2rem}.blog-article-cta{margin-inline:-1rem}.blog-adjacent{grid-template-columns:1fr}}
+@media(max-width:900px){.blog-reader__layout{display:block}.blog-toc-desktop{display:none}.blog-toc-mobile{display:block}.blog-article-head{max-width:none}}
+@media(max-width:640px){.blog-back{margin:1.4rem 0 2rem}.blog-article-cta{margin-inline:-1rem}.blog-adjacent{grid-template-columns:1fr}}
 /* —— 站长入口与私密标记 —— */
 .blog-owner{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:.6rem;padding:1rem 0 0;font-size:.85rem;color:var(--text-secondary)}
 .blog-owner button,.blog-owner a{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.45rem .9rem;border:1px solid var(--border,#d8d2c4);border-radius:999px;background:none;color:var(--text-secondary);font:inherit;text-decoration:none;cursor:pointer}
@@ -89,7 +89,7 @@
 /* —— 站长入口：手机上收短 —— */
 .blog-card__edit{display:inline-flex;align-items:center;gap:.25rem;margin-left:auto;color:var(--text-secondary);text-decoration:none;font-size:.8rem;padding:.25rem .55rem;border-radius:999px}
 .blog-card__edit:hover{color:var(--accent-ink);background:var(--accent-soft)}
-@media(max-width:760px){.blog-owner{justify-content:flex-start}.blog-owner__error{text-align:left}.blog-owner__more{display:none}}
+@media(max-width:767px){.blog-owner{justify-content:flex-start}.blog-owner__error{text-align:left}.blog-owner__more{display:none}}
 
 /* —— 编辑页 —— */
 .blog-editor{color:var(--text-primary);padding-bottom:5rem;--editor-bar-h:60px}
@@ -213,7 +213,7 @@
   .blog-editor__settings{display:none;position:static;max-height:none;order:-1}
   .blog-editor__layout.has-settings .blog-editor__settings{display:grid}
 }
-@media(max-width:760px){
+@media(max-width:767px){
   .blog-editor{--editor-bar-h:56px}
   .blog-editor__bar{gap:.4rem}
   .blog-editor__back span,.blog-editor__icon-link span,.blog-editor__save-suffix,.blog-editor__state small,.blog-editor__state-detail{display:none}

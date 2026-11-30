@@ -26,7 +26,7 @@
 .usdc-finra-table tbody th.usdc-finra-symbol small { font-size: .72rem; }
 .usdc-finra-table .usdc-finra-key { font-weight: 700; color: var(--text-primary); }
 .usdc-finra-footer { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: .78rem; text-align: right; }
-@media (max-width: 700px) {
+@media (max-width: 640px) {
   .usdc-finra-lookup > input { max-width: none; }
   .usdc-finra-card { padding: 12px; }
   .usdc-finra-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

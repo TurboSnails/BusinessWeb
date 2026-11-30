@@ -8,7 +8,7 @@ import {
   readLegacyUnmapped,
   type LegacyMergeId,
 } from '../legacyImport'
-import { buildMigrationPreview } from '../migration'
+import { buildMigrationPreview, legacyHoldingWarningMessage } from '../migration'
 import type { PlanRepository, StorageLike } from '../repository'
 import type { Day, Instant, PlanDocument } from '../types'
 import { writeReasonLabel } from '../uiLabels'
@@ -133,6 +133,11 @@ export function LegacyImportPanel({
       ) : (
         <p role="status">旧页没有能复制进本页计划的项。</p>
       )}
+      {preview.candidates.holdingsWarnings.map(warning => (
+        <p key={`${warning.index}-${warning.field}`} className="ip-muted" role="status">
+          {legacyHoldingWarningMessage(warning)}
+        </p>
+      ))}
       {items.some(i => i.status !== 'import') && (
         <ul className="ip-list ip-muted">
           {items

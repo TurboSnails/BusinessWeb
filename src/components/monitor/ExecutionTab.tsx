@@ -850,7 +850,7 @@ export const ExecutionTab: React.FC = () => {
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   <div style={{ background: 'white', padding: '16px', borderRadius: '8px', border: '1px solid var(--system-green-light)' }}>
-                    <h3 style={{ fontSize: '1.1rem', fontWeight: '600', marginBottom: '12px', color: 'var(--text-primary)' }}>查看自选</h3>
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: '600', marginBottom: '12px', color: 'var(--text-primary)' }}>查看跟踪指标</h3>
                     <div style={{ fontSize: '0.9rem', color: 'var(--text-primary)', lineHeight: '1.8' }}>
                       KRE、XHB、GDX/GLD、VIX、DXY、^TNX、BTC-USD、CNN Fear & Greed 指数
                     </div>

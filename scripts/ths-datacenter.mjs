@@ -9,6 +9,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { addDays, aimCodes, buildBuyback, buildReports, groupReports, okDayFile, pickReportDay, reportDayFile, reportFetchRange, staleReportFiles, withUpside, buildCalendar, buildGoodwill, buildHolders, buildLift, buildPledge, buildSubNew, checkComplete, closeOn, GOODWILL_LINES, latestPeriod, mergeHistory, parseKline, PLEDGE_LINES, secidOf, shouldReplace, SUBNEW_DAYS, targetDay, WINDOW } from './ths-datacenter-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
 
 const OUT = 'public/data/ths-tab-datacenter.json'
 const RAW = 'data-raw/ths-tab-datacenter'
@@ -60,7 +62,7 @@ async function klines(items, fqt, lmtOf, asOf) {
   async function worker() {
     for (let it; (it = queue.shift());) {
       const q = new URLSearchParams({ secid: it.secid, fields1: 'f1,f2,f3', fields2: 'f51,f53', klt: '101', fqt: String(fqt), end, lmt: String(lmtOf(it)) })
-      try { out.set(it.code, parseKline(await getJson(`${KLINE}?${q}`), asOf)) } catch { out.set(it.code, null) }
+      try { out.set(it.code, parseKline(await fetchDailyKlineFromUrl(`${KLINE}?${q}`, { get: (u) => getJson(u) }), asOf)) } catch { out.set(it.code, null) }
       await sleep(80)
     }
   }
@@ -74,7 +76,7 @@ const today = bj.toISOString().slice(0, 10)
 const asOf = process.env.AS_OF || targetDay(today, bj.getUTCHours() * 60 + bj.getUTCMinutes())
 
 // 1) 上证指数日 K 必须已有 asOf 这根
-const idx = parseKline(await getJson(`${KLINE}?${new URLSearchParams({ secid: '1.000001', fields1: 'f1', fields2: 'f51,f53', klt: '101', fqt: '0', end: asOf.replaceAll('-', ''), lmt: '5' })}`), asOf)
+const idx = parseKline(await fetchDailyKlineFromUrl(`${KLINE}?${new URLSearchParams({ secid: '1.000001', fields1: 'f1', fields2: 'f51,f53', klt: '101', fqt: '0', end: asOf.replaceAll('-', ''), lmt: '5' })}`, { get: (u) => getJson(u) }), asOf)
 if (closeOn(idx, asOf) === null) { console.log(`${asOf} 日 K 尚未生成，不写文件`); process.exit(0) }
 
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return null } }
@@ -149,7 +151,7 @@ try {
 /** 其他板块不重写时，只把新的研报评级合进已发布的文件 */
 function patchReports() {
   if (!published || !reports || JSON.stringify(published.reports) === JSON.stringify(reports)) return
-  fs.writeFileSync(OUT, JSON.stringify({ ...published, reports, reportsError: null, sources: mergeSources(published.sources) }))
+  writeDatasetFile(OUT, { ...published, reports, reportsError: null, sources: mergeSources(published.sources) })
   console.log(`已更新研报评级（统计日 ${reports.day}），其他板块保持不变`)
 }
 const REPORT_SOURCE = { id: 'reports', label: '东方财富 · 研报中心（个股研报、行业研报）', url: 'https://data.eastmoney.com/report/' }
@@ -235,7 +237,7 @@ try {
   patchReports()
   process.exit(0)
 }
-fs.writeFileSync(OUT, JSON.stringify(out))
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({
   asOf, calendar: out.ipo.calendar.length, subNew: out.ipo.subNew.count, broke: out.ipo.subNew.brokeRate, liftUp: out.lift.upcoming.count, liftPast: out.lift.past.count,
   holders: out.holders.count, pledgeDate: out.pledge.date, goodwill: out.goodwill.period, buyback: out.buyback.count, reportDay: out.reports?.day ?? null, bytes: fs.statSync(OUT).size,

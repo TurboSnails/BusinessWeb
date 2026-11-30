@@ -16,7 +16,7 @@ export default function AIDiffusion(): JSX.Element {
   return (
     <div style={mobileContentStyle} className="mainland-content">
       <style>{`
-        @media (max-width: 768px) {
+        @media (max-width: 767px) {
           .mainland-content {
             padding: 20px 16px !important;
           }

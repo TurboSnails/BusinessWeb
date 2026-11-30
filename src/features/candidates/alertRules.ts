@@ -4,6 +4,7 @@
 import { ratingBucket } from '../signals/ratingBucket.js'
 import { DIRECTION_TEXT, evaluatePriceAlert, type PriceObservation } from './priceAlert.js'
 import { ALERT_ANCHOR_LABEL, type CandidateAlertRule, type CandidateItem, type DecisionRecord } from './validation.js'
+import { fmtNum, fmtPct } from '../../utils/format.js'
 
 export type AlertKind = 'review' | 'buy-zone' | 'rating' | 'stale-dcf' | 'price-hit'
 export interface CandidateAlert {
@@ -26,8 +27,8 @@ export const isReviewDue = (item: CandidateItem, today: string): boolean => {
 }
 
 const DAY = 86_400_000
-const pct = (v: number): string => `${(v * 100).toFixed(0)}%`
-const fmt = (n: number): string => n.toLocaleString('zh-CN', { maximumFractionDigits: 4 })
+const pct = (v: number): string => fmtPct(v, { ratio: true, digits: 0 })
+const fmt = (n: number): string => fmtNum(n, { digits: 4, group: true, trim: true })
 
 /** 触及条件价的说明：收盘价、行情日期、来源、条件价及其来源。措辞是「该复核一眼」，不是买入信号 */
 export const priceHitText = (rule: CandidateAlertRule, o: PriceObservation): string =>
@@ -71,7 +72,7 @@ export function itemAlerts(item: CandidateItem, { today, observations, dcf, rati
   const belowBuy = dcf?.buyBelow != null && dcf.current != null && dcf.current <= dcf.buyBelow && dcf.credibility !== 'low'
   const mineCheap = dcf?.source === 'mine' && dcf.currentFresh === true && dcf.current != null && dcf.mos != null && dcf.mos >= ALERT_RULES.dcfMos
   if (belowBuy || mineCheap) {
-    const why = belowBuy ? `现价 ${dcf?.current} 低于自动 DCF 买入参考价 ${dcf?.buyBelow?.toFixed(2)}` : `本人 DCF 安全边际 ${pct(dcf!.mos!)}`
+    const why = belowBuy ? `现价 ${dcf?.current} 低于自动 DCF 买入参考价 ${fmtNum(dcf?.buyBelow)}` : `本人 DCF 安全边际 ${pct(dcf!.mos!)}`
     out.push({ ...base, kind: 'buy-zone', text: `${why}${latest ? '' : '；还没有决策记录，行动前先写'}` })
   }
 

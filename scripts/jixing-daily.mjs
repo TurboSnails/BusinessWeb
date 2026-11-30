@@ -6,6 +6,7 @@ import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import { csiPerfUrl, num, validDate } from './ths-market-lib.mjs'
 import { buildIndex, diffDaily, resolveStar, snapshotRows } from './jixing-daily-lib.mjs'
 import { toEastmoneySecid } from './lib/security-id.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const TABLE = join(ROOT, 'public/data/jixing-table.json')
@@ -137,7 +138,7 @@ async function main() {
 
   fs.mkdirSync(RAW, { recursive: true })
   fs.writeFileSync(rawFile(asOf), JSON.stringify({ ...todaySnap, generatedAt: payload.generatedAt }) + '\n')
-  fs.writeFileSync(dayFile(asOf), JSON.stringify(payload) + '\n')
+  writeDatasetFile(dayFile(asOf), payload) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   prunePublic()
 
   const dates = fs.readdirSync(PUBLIC)
@@ -170,8 +171,7 @@ async function main() {
   }
   const index = buildIndex(dates.slice(0, KEEP_INDEX).map(date => ({ date })), indexLatest, KEEP_INDEX)
   index.latest = indexLatest
-  fs.writeFileSync(`${OUT}.tmp`, JSON.stringify(index) + '\n')
-  fs.renameSync(`${OUT}.tmp`, OUT)
+  writeDatasetFile(OUT, index) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   const size = fs.statSync(OUT).size
   console.log(`指数日报：${asOf}（前日 ${prevAsOf}${diff.missingPrev ? ' 缺快照' : ''}），星级 ${starToday.starBasis} ${starToday.star ?? 'null'}（星级数据日 ${starToday.starAsOf ?? '—'}），索引 ${size} 字节，日期 ${index.dates.length} 个`)
 }

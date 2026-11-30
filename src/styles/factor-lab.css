@@ -116,7 +116,7 @@
 .fl-more { margin: 32px 0 16px; }
 .fl-more .ss-section h3 { margin: 16px 0 8px; font-size: 1rem; }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .fl-round__summary { grid-template-columns: 1em minmax(0, 1fr); }
   .fl-round__summary > * { grid-column: 2; }
   .fl-round__tags { justify-content: flex-start; }

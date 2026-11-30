@@ -187,7 +187,7 @@ export default function CompanyDetail(): JSX.Element {
   const bullPrice = company.scenarios?.find(x => x.name === '乐观' || x.name === '牛市')?.price || (scenRows ? `${scenRows[2][1]}` : undefined)
   const std = '（按研究标准默认条款）'
   if (!discipline[2][1]) discipline[2][1] = `${bullPrice ? `接近乐观情景价 ${bullPrice}，` : ''}或盈利预期不再改善、赔率变差时分批处理${std}`
-  if (!discipline[4][1] && /观察|回避|暂不|等待|不追|谨慎/.test(company.rating)) discipline[4][1] = `赔率未达约 2:1，按研究标准只放观察名单，不建仓${std}`
+  if (!discipline[4][1] && /观察|回避|暂不|等待|不追|谨慎/.test(company.rating)) discipline[4][1] = `赔率未达约 2:1，按研究标准只放候选池跟踪，不建仓${std}`
   const disciplineFilled = discipline.filter(d => d[1]).length
   const completeness: [string, boolean][] = [
     ['公司简介', !!company.profile],

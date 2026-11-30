@@ -9,14 +9,15 @@
 // 候选股要用不带日期的行情快照挑，历史日期或跨过午夜都拿不到那天的快照，所以不补跑（取完快照后还会复核时段）。
 import fs from 'node:fs'
 import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
+import { checkPoolBody, createPoolLoader } from './lib/em-pools.mjs'
 import {
   checkSnapshot, dayStats, groupSummary, historyRow, indexRow, isRegression, latestDay, marketDay, mergeHistory, mergeSameDay, parseMinutes, parseSnapshotRow,
   pickCandidates, secidOf, snapshotCovers, stockRow,
 } from './kpl-auction-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/kpl-auction.json'
 const RAW = 'data-raw/kpl-auction'
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 scripts/market-mood.mjs 相同）
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 const QUOTE_HOSTS = ['https://push2.eastmoney.com', 'https://push2delay.eastmoney.com', 'https://82.push2.eastmoney.com']
 const TOP_N = 400 // 成交额前 400 的个股
@@ -98,16 +99,15 @@ for (const ix of INDEXES) {
 }
 
 // ---------- 2. 涨停池 / 昨日涨停池（带日期） ----------
-async function ztPool(ep, sort) {
-  const body = await get(`https://push2ex.eastmoney.com/${ep}?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort, date: date.replaceAll('-', '') })}`)
-  const d = body?.data
-  if (!d || String(d.qdate) !== date.replaceAll('-', '') || !Array.isArray(d.pool) || d.pool.length !== d.tc) throw new Error(`${ep} 日期或条数不符`)
-  return d.pool
+// 先读每日分析工作流提交的当天存档（data-raw/em-pools），没有才现取（scripts/lib/em-pools.mjs，同样校验日期与条数）
+const loadPool = createPoolLoader({ date, get, log: console.log })
+async function ztPool(kind) {
+  return checkPoolBody(await loadPool(kind), date, kind).data.pool
 }
 // 涨停池是「当日涨停 / 昨日涨停」两组的全集，取不到就整次放弃（保留上次文件），不发布缺组的结果
 let zt = [], yzt = []
 const poolsOk = true
-try { zt = await ztPool('getTopicZTPool', 'fbt:asc'); yzt = await ztPool('getYesterdayZTPool', 'zs:desc') } catch (e) { console.log(`涨停池获取失败，放弃本次：${e.message}`); process.exit(0) }
+try { zt = await ztPool('zt'); yzt = await ztPool('yzt') } catch (e) { console.log(`涨停池获取失败，放弃本次：${e.message}`); process.exit(0) }
 
 // ---------- 3. 快照：成交额前 N 候选股 + 行业名 ----------
 async function clist(fs, fields, pages, fid = 'f6') {
@@ -216,5 +216,5 @@ const payload = mergeSameDay(prevPayload, fresh)
 if (!payload) { console.log(`本次个股分时失败 ${failed} 只，多于已发布的 ${date} 结果，保留已发布文件`); process.exit(0) }
 fs.mkdirSync(RAW, { recursive: true })
 fs.writeFileSync(`${RAW}/history.json`, JSON.stringify(history))
-fs.writeFileSync(OUT, JSON.stringify(payload))
+writeDatasetFile(OUT, payload) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ date, secs: Math.round((Date.now() - started) / 1000), candidates: cands.length, used: rows.length, failed, stale, boards: boards.length, snapshot: snap, auction: market.auctionAmount, closeAuction: market.closeAuctionAmount, history: history.length }))

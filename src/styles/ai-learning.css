@@ -27,7 +27,7 @@
 .learning-check input { width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
 .learning-check:has(input:checked) { color: var(--text-secondary); }
 .learning-page :is(a, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-@media (max-width: 700px) {
+@media (max-width: 640px) {
   .learning-weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .learning-progress { padding: 16px; }
 }

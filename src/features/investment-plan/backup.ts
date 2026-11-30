@@ -1,13 +1,13 @@
 // 显式文件导出与校验后替换；绝不上传。固定文件名 investment-plan-backup.json。
 import type { PlanRepository } from './repository'
 import type { Instant, PlanDocument, ValidationIssue } from './types'
-import { MAX_PLAN_BYTES, PLAN_KEYS } from './types'
+import { MAX_PLAN_V2_BYTES, PLAN_KEYS } from './types'
 import { parsePlanDocument } from './validation'
 
 export const BACKUP_FILENAME = 'investment-plan-backup.json'
 export const BACKUP_FORMAT = 'businessweb-investment-plan' as const
-/** 包装开销上限：document ≤262144，整体 ≤263168 */
-export const MAX_BACKUP_BYTES = 263168
+/** document 使用 v2 上限，另留 1 KiB 包装开销。 */
+export const MAX_BACKUP_BYTES = MAX_PLAN_V2_BYTES + 1024
 
 export type BackupFile = {
   format: typeof BACKUP_FORMAT
@@ -58,7 +58,7 @@ export function parseBackupPayload(raw: string): BackupParseResult {
   } catch {
     return { ok: false, reason: 'invalid-document' }
   }
-  if (new TextEncoder().encode(docText).length > MAX_PLAN_BYTES) {
+  if (new TextEncoder().encode(docText).length > MAX_PLAN_V2_BYTES) {
     return { ok: false, reason: 'too-large' }
   }
   const doc = parsePlanDocument(obj.document)
