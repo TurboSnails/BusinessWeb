@@ -77,6 +77,8 @@ const MOVED: Record<string, string> = {
   'lab-defensive-tilt': '/invest/verified?tab=tilt',
   'lab-strategy-optimize-r2': '/invest/verified?tab=refill',
   'lab-etf-rotation-cn': '/invest/verified?tab=etf-rotation',
+  'lab-calendar-cn': '/invest/verified?tab=calendar-cn',
+  'lab-hk-dividend': '/invest/verified?tab=hk-dividend',
 }
 
 export type LabTab = 'overview' | 'summary' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn' | 'map' | 'monitor'

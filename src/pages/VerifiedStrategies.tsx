@@ -10,6 +10,8 @@ import StyleRotationStudy from '../features/strategy-lab/StyleRotationStudy'
 import ManagedFuturesStudy from '../features/strategy-lab/ManagedFuturesStudy'
 import StrategyOptimizeR2Study from '../features/strategy-lab/StrategyOptimizeR2Study'
 import EtfRotationCnStudy from '../features/strategy-lab/EtfRotationCnStudy'
+import CalendarCnStudy from '../features/strategy-lab/CalendarCnStudy'
+import HkDividendStudy from '../features/strategy-lab/HkDividendStudy'
 import RefillShadowRecord from '../features/strategy-lab/RefillShadowRecord'
 import { VERIFIED_OVERVIEW } from '../features/strategy-lab/verified-overview'
 import '../styles/combined-strategy.css'
@@ -21,7 +23,7 @@ import '../styles/verified.css'
 export const VERIFIED_LEAD =
   '预注册检验通过的策略放在这里。通过检验不等于写进仓位规则：下面每一项都没有加入综合策略。每个页签依次是：这是什么、优点与缺点（缺点就是没加入的理由）、建议、回测总览，最后是可展开的完整研究。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
 
-export type VerifiedTab = 'sector' | 'tilt' | 'style' | 'mf' | 'refill' | 'etf-rotation'
+export type VerifiedTab = 'sector' | 'tilt' | 'style' | 'mf' | 'refill' | 'etf-rotation' | 'calendar-cn' | 'hk-dividend'
 
 interface VerifiedItem {
   id: VerifiedTab
@@ -184,6 +186,54 @@ export const VERIFIED: VerifiedItem[] = [
     adviceTag: '建议建影子记录（待你决定）',
     advice: '目前站内 A 股唯一通过的进攻型写法，值得前推跟踪；建议从 2026-12 起每日记录信号与四只 ETF 的真实收益（含纳指溢价），一年后复盘，要你点头才建。现在不改任何仓位规则；真要用，先只拿一小部分 A 股仓位试，并避开溢价高时买纳指 ETF。',
     shadow: '暂不建，等你决定。草案：2026-12 至 2027-11 每个 A 股交易日记录四只 ETF 的 25 日读数、当日入选、次日持仓，用 510300、159915、513100（记录溢价）、518880、511010 的真实收盘算收益，对比持有沪深 300 与五只等权，2027-12 复盘；判定条件在第一笔数据前写定。',
+  },
+  {
+    id: 'calendar-cn',
+    label: 'A 股五月卖出',
+    anchor: 'lab-calendar-cn',
+    Component: CalendarCnStudy,
+    ledger: 'L-096',
+    role: '每年夏半年 A 股只拿一半',
+    explain: '每年 5 月第一个交易日把沪深 300 减到一半，11 月第一个交易日补回满仓，其余时间不动。来自「五月卖出、万圣节买入」的季节性文献（Bouman & Jacobsen 2002 等），月份是事先按文献定的，不是看了 A 股各月收益再挑的。',
+    pros: [
+      '2005–2026 最大回撤从持有的 −72.04% 降到 −55.24%，年化反而略高（9.76% 对 8.62%），也胜过同平均仓位一直拿 75%（7.78%）；事先写定的防守型门槛与 R1–R6 全部通过。',
+      '换到中证 500、中证 1000 上也全部通过（只报告）；1991–2004 年的上证综指上同样回撤更浅（−60.3% 对 −78.3%）。',
+      '规则最简单：一年只动两次，几乎没有成本。',
+    ],
+    reasons: [
+      '证据偏弱：好处主要来自 2008 年下半年和 2015 年股灾恰好落在夏天；冬夏平均收益差的 t 值只有 1.46，2015 年起只有 0.70。',
+      '随机性检验刚好过线：924 种「任选 6 个月半仓」里排第 73，p 0.079（门槛 0.10）。',
+      '近期收益已不占优：2020 年起年化 1.97% 对持有 2.31%，只剩回撤浅（−33.0% 对 −41.6%）。',
+      '和综合策略不是一回事：综合策略只管美股；美国同类规则（L-079）叠加到现行档位上不通过。',
+      '数据都被看过，只能判「历史未证伪」；季节性在文献发表后普遍减弱。',
+    ],
+    adviceTag: '证据偏弱，只观察',
+    advice: '不建议专门照做。若你本来就持有 A 股宽基、又想少受夏季大跌的罪，可以把它当作一个低成本的减仓日历参考；是否建前推记录由你决定，我倾向于先不建（一年只有一次夏季，前推要十年以上才有说服力）。',
+    shadow: '不建（证据偏弱、一年只有一个样本）；要建需另写前推预注册。',
+  },
+  {
+    id: 'hk-dividend',
+    label: '港股高股息',
+    anchor: 'lab-hk-dividend',
+    Component: HkDividendStudy,
+    ledger: 'L-098',
+    role: '港股部分买高股息指数而不是恒指',
+    explain: '港股部分不买恒生指数，改为一直持有高股息指数（中证港股通高股息，或能直接买到的 3110 恒生高股息率 ETF），分红再投入。不择时、不换仓，只换「买什么」。',
+    pros: [
+      '中证港股通高股息（含息、每年扣 0.60%）2014-12 至 2026-10 年化 11.23%、回撤 −39.62%，恒指含息 3.12% / −47.46%；事先写定的进攻型门槛与 R1–R6 全部通过（自助法校正后 p 0.009）。',
+      '能直接买到的 3110 实盘也成立：2014-05 至 2026-10 年化 8.50%、回撤 −33.05%，盈富 2800 3.94% / −47.12%；这段全部在指数发布之后，是真实的样本外。',
+      '近期仍有效：2015 年起每年多 7.73（指数）/ 4.71（ETF）个百分点；2020–2022 恒指跌 22.9% 时高股息只跌 7%。',
+    ],
+    reasons: [
+      '超额很集中：主要来自 2021–2023 年恒指里科技、内房暴跌那几年；3110 在 2014–2020 年只比盈富多 0.09 个百分点，几乎打平。',
+      '不是防守资产：2008 年高股息（价格口径）也跌了五成；2020、2025 年科技领涨时明显跑输恒指。',
+      '方向是公开常识：「港股高股息」近几年人人都在说，冻结预注册前也看过指数的起止点位，只能判「历史未证伪」。',
+      '集中在银行、能源、电信等少数行业，政策和利率变化会让它整体失效。',
+      '综合策略只管美股，港股不在综合策略里；这是「港股部分买什么」的选择，不改任何仓位规则。',
+    ],
+    adviceTag: '观察中',
+    advice: '如果你本来就配港股，长期持有高股息 ETF 代替恒指 ETF 是证据较好的选择，但别指望它防跌；超额主要来自过去三年，未来不一定重复。是否建前推记录由你决定；它是一直持有、不择时，直接看 3110 对 2800 的实盘走势就够，我倾向于不另建。',
+    shadow: '不建（一直持有、不择时，实盘 ETF 走势本身就是前推）；2027-12 复盘时看 3110 对 2800 的差。',
   },
 ]
 

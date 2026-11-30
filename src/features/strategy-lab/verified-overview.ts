@@ -5,6 +5,8 @@ import style from './data/style-rotation.json'
 import mf from './data/managed-futures.json'
 import r2 from './data/strategy-optimize-r2.json'
 import rot from './data/etf-rotation-cn.json'
+import cal from './data/calendar-cn.json'
+import hkd from './data/hk-dividend.json'
 
 export interface OverviewRow {
   label: string
@@ -126,6 +128,37 @@ function rotationOverview(): Overview {
   }
 }
 
+function calendarCnOverview(): Overview {
+  const pick = ['C1', 'Bavg', 'H', 'C2']
+  const rows = pick.flatMap(k => {
+    const x = cal.main.find(r => r.key === k)
+    return x ? [{ label: x.label, cagr: pctPts(x.cagr), mdd: pctPts(x.mdd), sharpe: x.sharpe.toFixed(3), self: k === 'C1' }] : []
+  })
+  const p = (k: string) => cal.periods.find(r => r.key === k)
+  const r6 = p('r6'); const y20 = p('y2020')
+  return {
+    window: `${cal.window.start} 至 ${cal.window.end}，沪深 300 全收益，每年 5 月第一个交易日减到一半、11 月第一个交易日补回`,
+    rows,
+    note: r6 && y20 ? `2015 年起五月卖出 ${pctPts(r6.C1.cagr)}、回撤 ${pctPts(r6.C1.mdd)}，持有 ${pctPts(r6.H.cagr)} / ${pctPts(r6.H.mdd)}；2020 年起 ${pctPts(y20.C1.cagr)} 对 ${pctPts(y20.H.cagr)}，收益已不占优，只剩回撤浅。` : '',
+  }
+}
+
+function hkDividendOverview(): Overview {
+  const m = hkd.main
+  const r = (label: string, x: { cagr: number; mdd: number; sharpe: number }, self = false): OverviewRow =>
+    ({ label, cagr: pctPts(x.cagr), mdd: pctPts(x.mdd), sharpe: x.sharpe.toFixed(2), self })
+  return {
+    window: `指数 ${m.C1.window.join(' 至 ')}（每年扣 0.60% 费用）；ETF ${m.C2.window.join(' 至 ')}（实盘价格，全部在指数发布后）`,
+    rows: [
+      r('中证港股通高股息全收益', m.C1, true),
+      r('恒指含息（同期）', m.H),
+      r('3110 恒生高股息率 ETF（实盘）', m.C2, true),
+      r('盈富 2800（同期）', m.H2),
+    ],
+    note: '超额主要来自 2021–2023 年恒指里科技、内房暴跌那几年；3110 在 2014–2020 年只比盈富多 0.09 个百分点，几乎打平。',
+  }
+}
+
 export const VERIFIED_OVERVIEW = {
   sector: sectorOverview,
   tilt: tiltOverview,
@@ -133,4 +166,6 @@ export const VERIFIED_OVERVIEW = {
   mf: mfOverview,
   refill: refillOverview,
   'etf-rotation': rotationOverview,
+  'calendar-cn': calendarCnOverview,
+  'hk-dividend': hkDividendOverview,
 } as const
