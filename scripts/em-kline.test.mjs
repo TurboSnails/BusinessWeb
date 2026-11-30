@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { emKlineUrl, fetchDailyKline, recordedKlineSources, resetRecordedKlineSources, tencentCanServe, tencentSymbolOf, tencentToEmKlines } from './lib/em-kline.mjs'
+import { emKlineUrl, fetchDailyKline, fetchDailyKlineFromUrl, recordedKlineSources, resetRecordedKlineSources, tencentCanServe, tencentSymbolOf, tencentToEmKlines } from './lib/em-kline.mjs'
 
 const TX_ROWS = [
   ['2026-11-26', '3490.140', '3476.880', '3497.810', '3455.040', '454062959.000'],
@@ -84,4 +84,12 @@ test('fetchDailyKline：区间请求按 beg/end 过滤', async () => {
   const get = async (url) => (url.includes('eastmoney') ? Promise.reject(new Error('x')) : txBody('sh000001'))
   const r = await fetchDailyKline({ secid: '1.000001', fields2: 'f51,f53', beg: '2026-11-27', end: '2026-11-27' }, { get })
   assert.deepEqual(r.body.data.klines, ['2026-11-27,3606.49'])
+})
+
+test('fetchDailyKlineFromUrl：从东财 URL 解析参数并走同一套备用', async () => {
+  resetRecordedKlineSources()
+  const url = emKlineUrl({ secid: '1.000001', fields2: 'f51,f53', lmt: 1 })
+  const body = await fetchDailyKlineFromUrl(url, { get: async () => ({ rc: 0, data: { code: '000001', market: 1, klines: ['2026-11-30,3674.49'] } }) })
+  assert.deepEqual(body.data.klines, ['2026-11-30,3674.49'])
+  assert.equal(recordedKlineSources().eastmoney, 1)
 })

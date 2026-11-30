@@ -13,6 +13,7 @@ import {
   attachTopics, buildDaban, buildHistoryExport, f10Code, f10Due, mapDt, mapNew, mapYzt, mapZb, mapZt, mergeStocks, mergeStore, parseF10,
   parseSinaFull, parseTencent, poolRaw, pruneF10, seedFromArchive, touchCandidates,
 } from './kpl-daban-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/kpl-daban.json'
 const RAW = 'data-raw/kpl-daban'
@@ -87,7 +88,7 @@ async function refreshRefs(out, store, fetchDate) {
     }
     const final = buildHistoryExport(store, stocks)
     fs.writeFileSync(`${RAW}/stocks.json`, JSON.stringify(final.stocks)) // 只留历史窗口里出现过的股票
-    fs.writeFileSync(HISTORY_OUT, JSON.stringify({ ...final, generatedAt: new Date().toISOString() }))
+    writeDatasetFile(HISTORY_OUT, { ...final, generatedAt: new Date().toISOString() }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   } catch (e) { console.log(`涨停历史导出失败：${e.message}`) }
   return out
 }
@@ -105,7 +106,7 @@ if (process.env.REFS_ONLY === '1') {
   if (!out?.asOf || !Array.isArray(out.zt)) { console.log('没有现成的 kpl-daban.json，跳过'); process.exit(0) }
   const store = readJson(`${RAW}/history.json`, { days: {} })
   await refreshRefs(out, store, new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10))
-  fs.writeFileSync(OUT, JSON.stringify(out))
+  writeDatasetFile(OUT, out)
   console.log(JSON.stringify({ asOf: out.asOf, f10: out.f10 }))
   process.exit(0)
 }
@@ -182,6 +183,6 @@ const out = {
 await refreshRefs(out, merged, bj.toISOString().slice(0, 10))
 fs.mkdirSync(RAW, { recursive: true })
 fs.writeFileSync(`${RAW}/history.json`, JSON.stringify(merged))
-fs.writeFileSync(OUT, JSON.stringify(out))
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 const s = payload.summary
 console.log(JSON.stringify({ date: today, zt: s.zt, zb: s.zb, dt: s.dt, natural: s.natural, touched: s.touched, newStocks: s.newStocks, auction: s.auction, gene: payload.gene }))

@@ -17,6 +17,8 @@ import {
   REG_DAYS, REG_KEEP_DAYS, addDays, attachToday, mergeReg, parseCninfoReplies, parseSseReg, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, regCounts,
 } from './kpl-abnormal-lib.mjs'
 import { EM_PUSH2EX_UT } from './lib/eastmoney.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
 
 const OUT = 'public/data/kpl-abnormal.json'
 const RAW = 'data-raw/kpl-abnormal/days'
@@ -28,7 +30,7 @@ const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.p
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-async function get(url, { kind = 'json', headers = {} } = {}) {
+async function getRaw(url, { kind = 'json', headers = {} } = {}) {
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA, ...headers }, signal: AbortSignal.timeout(15000) })
@@ -40,6 +42,13 @@ async function get(url, { kind = 'json', headers = {} } = {}) {
       await sleep(1500 * (attempt + 1))
     }
   }
+}
+/** 东财日 K 经统一入口（失败时腾讯备用；含成交额 / 换手率的请求腾讯补不了） */
+async function get(url, opts = {}) {
+  if (String(url).includes('/api/qt/stock/kline/get')) {
+    return fetchDailyKlineFromUrl(url, { get: (u, o) => getRaw(u, { ...opts, headers: { ...opts.headers, ...(o?.headers ?? {}) } }) })
+  }
+  return getRaw(url, opts)
 }
 
 /* ---------- 目标日期与模式 ---------- */
@@ -385,5 +394,5 @@ if (regFresh.length) {
   const regItems = mergeReg(regHist, regFresh, keepFrom, bjToday).map(({ pct: _p, dev3: _d, ...x }) => x)
   fs.writeFileSync(REG_RAW, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), from: keepFrom, to: bjToday, items: regItems }))
 }
-fs.writeFileSync(OUT, JSON.stringify(out))
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ date, mode: sweep ? 'kline' : 'sina', ...summary, lhb: lhb.stats, backtest: res.backtest }))

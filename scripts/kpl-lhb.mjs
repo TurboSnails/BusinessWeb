@@ -6,6 +6,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { assembleDay, buildLatest, buildWindow, candidateDays, checkComplete, dayStats, mergeHistory, parseList, parseSeats, pickDay } from './kpl-lhb-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/kpl-lhb.json'
 const RAW = 'data-raw/kpl-lhb/days'
@@ -96,5 +97,5 @@ const out = {
 fs.mkdirSync(RAW, { recursive: true })
 for (const d of changed) fs.writeFileSync(path.join(RAW, `${d}.json`), JSON.stringify(saved.get(d)))
 for (const d of dates.slice(0, -KEEP_RAW)) fs.rmSync(path.join(RAW, `${d}.json`), { force: true })
-fs.writeFileSync(OUT, JSON.stringify(out))
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ asOf: latestDate, changed, stocks: latest.stockCount, entries: latest.entryCount, net: latest.totals.net, instNet: latest.inst.net, window: `${window.from}~${window.to}`, history: history.length }))

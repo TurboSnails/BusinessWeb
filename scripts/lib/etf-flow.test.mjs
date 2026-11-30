@@ -37,10 +37,11 @@ test('mergeSeries aligns broad and index', () => {
     [{ date: '2024-01-02', yuan: 5e7 }],
     new Map([['2024-01-02', 3000], ['2024-01-04', 3010]]),
   )
+  // 金额存元原值（TODO 3.6）
   assert.deepEqual(series, [
-    { date: '2024-01-02', flow_all: 1, flow_broad: 0.5, index: 3000 },
+    { date: '2024-01-02', flow_all: 1e8, flow_broad: 5e7, index: 3000 },
     { date: '2024-01-03', flow_all: null, flow_broad: null, index: null },
-    { date: '2024-01-04', flow_all: -2, flow_broad: null, index: 3010 },
+    { date: '2024-01-04', flow_all: -2e8, flow_broad: null, index: 3010 },
   ])
 })
 
@@ -77,10 +78,25 @@ test('partial refresh preserves archived fields only on matching dates', async t
     indexFn: async () => new Map([[dates[1], 3000]]) })
   await runSnapshot({ root, flowFn: async ({ index }) => index.startsWith('broad') ? [] : dates.slice(1).map(date => ({ date, yuan: 2e8 })),
     indexFn: async () => { throw new Error('offline') } })
-  const { series } = JSON.parse(await readFile(join(root, 'public/data/etf-flow.json'), 'utf8'))
-  assert.deepEqual(series, [
-    { date: dates[0], flow_all: 1, flow_broad: 1, index: null },
-    { date: dates[1], flow_all: 2, flow_broad: 1, index: 3000 },
-    { date: dates[2], flow_all: 2, flow_broad: null, index: null },
+  const file = JSON.parse(await readFile(join(root, 'public/data/etf-flow.json'), 'utf8'))
+  assert.deepEqual(file.series, [
+    { date: dates[0], flow_all: 1e8, flow_broad: 1e8, index: null },
+    { date: dates[1], flow_all: 2e8, flow_broad: 1e8, index: 3000 },
+    { date: dates[2], flow_all: 2e8, flow_broad: null, index: null },
   ])
+  // 统一外壳：数据日为最后一条记录日，金额单位声明为元
+  assert.equal(file.schemaVersion, 2)
+  assert.equal(file.asOf, dates[2])
+  assert.equal(file.units['series[].flow_all|flow_broad'], 'CNY')
+})
+
+test('旧文件（亿元、无外壳）沿用的日期换回元原值', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'etf-flow-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const { mkdir, writeFile } = await import('node:fs/promises')
+  await mkdir(join(root, 'public/data'), { recursive: true })
+  await writeFile(join(root, 'public/data/etf-flow.json'), JSON.stringify({ updated: 'x', note: '', sample: false, series: [{ date: '2024-01-02', flow_all: 1.23, flow_broad: -0.5, index: 3000 }] }))
+  await runSnapshot({ root, flowFn: async ({ index }) => index.startsWith('broad') ? [] : [{ date: '2024-01-03', yuan: 2e8 }], indexFn: async () => new Map() })
+  const { series } = JSON.parse(await readFile(join(root, 'public/data/etf-flow.json'), 'utf8'))
+  assert.deepEqual(series[0], { date: '2024-01-02', flow_all: 123000000, flow_broad: -50000000, index: 3000 })
 })

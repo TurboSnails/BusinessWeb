@@ -1,9 +1,11 @@
 // 同花顺 ETF 主升浪轻量脚本：只采名单+分类标签。
 // 正式管线请用 npm run etf-uptrend:update（scripts/etf_uptrend.py）。
 // 用法：npm run etf-uptrend:light
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
+import { mkdirSync, readFileSync, existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { unwrapDataset } from './lib/dataset-envelope.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = join(REPO, 'public/data/etf-uptrend')
@@ -96,10 +98,12 @@ export async function runSnapshot({ root = OUT, today = beijingToday(), at = bei
 
   const { cats, rows, n } = encodeDay(pools)
   const dayFile = { d: today, cats, rows }
-  writeFileSync(join(root, 'days', `${today}.json`), `${JSON.stringify(dayFile)}\n`)
+  // 统一外壳（etf-uptrend/days/YYYY-MM-DD.json）
+  writeDatasetFile(join(root, 'days', `${today}.json`), dayFile)
 
   const indexPath = join(root, 'index.json')
-  const index = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf8')) : {
+  const prev = existsSync(indexPath) ? unwrapDataset(JSON.parse(readFileSync(indexPath, 'utf8'))).data : null
+  const index = prev ?? {
     days: [], status: {}, schedule: { times: ['23:30', '07:00'], tz: 'Asia/Shanghai' }, source_page: SOURCE_PAGE, tag_keys: TAG_KEYS,
   }
   const meta = { d: today, asof: today, at, st: 'success', n, notes: ['本站轻量采集：仅名单与标签，无区间/AI原因'] }
@@ -110,7 +114,7 @@ export async function runSnapshot({ root = OUT, today = beijingToday(), at = bei
   }
   index.source_page = SOURCE_PAGE
   index.tag_keys = TAG_KEYS
-  writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`)
+  writeDatasetFile(indexPath, index) // 统一外壳（etf-uptrend/index.json）
   log(`${today} 主升浪 ${rows.length} 只 → days/${today}.json`)
   return { day: today, count: rows.length }
 }

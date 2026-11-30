@@ -14,6 +14,7 @@ import {
   checkSnapshot, dayStats, groupSummary, historyRow, indexRow, isRegression, latestDay, marketDay, mergeHistory, mergeSameDay, parseMinutes, parseSnapshotRow,
   pickCandidates, secidOf, snapshotCovers, stockRow,
 } from './kpl-auction-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/kpl-auction.json'
 const RAW = 'data-raw/kpl-auction'
@@ -215,5 +216,5 @@ const payload = mergeSameDay(prevPayload, fresh)
 if (!payload) { console.log(`本次个股分时失败 ${failed} 只，多于已发布的 ${date} 结果，保留已发布文件`); process.exit(0) }
 fs.mkdirSync(RAW, { recursive: true })
 fs.writeFileSync(`${RAW}/history.json`, JSON.stringify(history))
-fs.writeFileSync(OUT, JSON.stringify(payload))
+writeDatasetFile(OUT, payload) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ date, secs: Math.round((Date.now() - started) / 1000), candidates: cands.length, used: rows.length, failed, stale, boards: boards.length, snapshot: snap, auction: market.auctionAmount, closeAuction: market.closeAuctionAmount, history: history.length }))

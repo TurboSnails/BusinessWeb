@@ -9,6 +9,7 @@ import { mergeHistory } from './market-mood-lib.mjs'
 import { EM_HEADERS } from './lib/eastmoney.mjs'
 import { createPoolLoader } from './lib/em-pools.mjs'
 import { buildDay, hsAmounts, mergeZtStore, parseKline, parsePoolFull, parseQuote, pickPrevFcb, saveState, saveZtCodes, seedFromArchive, trendSeries, TEN_DAYS } from './ths-mood-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/ths-mood.json'
 const RAW = 'data-raw/ths-mood'
@@ -125,5 +126,5 @@ fs.mkdirSync(`${RAW}/days`, { recursive: true })
 fs.writeFileSync(`${RAW}/days/${today}.json`, JSON.stringify(latest, null, 1))
 fs.writeFileSync(`${RAW}/state.json`, JSON.stringify(saveState(stateStore, state)))
 fs.writeFileSync(`${RAW}/zt-codes.json`, JSON.stringify(ztStore))
-fs.writeFileSync(OUT, JSON.stringify(out))
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ date: today, zt: day.zt, dt: day.dt, broken: day.broken, up: day.up, down: day.down, amount: day.amount, volRatio: day.volRatio, emotion: day.emotion, zone: latest.emotionInfo.zone, state: latest.emotionInfo.state, trend: latest.trend?.level, rsi: latest.trend?.rsi, hotOpen: latest.vane.avgOpen, ten: latest.ten.covered, history: history.length, trendHistory: out.trendHistory.length }))

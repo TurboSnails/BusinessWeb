@@ -1,12 +1,13 @@
 // 中国市场（A 股）补充数据：两市成交额/量比、两融、利率、宏观月频、涨跌停池、中金所基差与期权 PCR、北向成交额。
 // 结构对齐 scripts/us-market-data.mjs：读取已有 JSON 作为 previous；每个来源一个 job（Promise.allSettled）；
-// 失败保留旧序列并写 refreshError，成功合并历史；临时文件 + rename 落盘。纯解析函数全部导出供单元测试。
-import { readFile, rename, unlink, writeFile } from 'node:fs/promises'
+// 失败保留旧序列并写 refreshError，成功合并历史；经统一外壳原子落盘（内容没变不写）。纯解析函数全部导出供单元测试。
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { validDate, num, emUrl, emPaginate } from './ths-market-lib.mjs'
 import { compactHistory, mergeSeries } from './us-market-data.mjs'
 import { EM_PUSH2EX_UT } from './lib/eastmoney.mjs'
 import { archivedBody, readPoolArchive } from './lib/em-pools.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUTPUT = fileURLToPath(new URL('../public/data/cn-market-data.json', import.meta.url))
 
@@ -717,16 +718,8 @@ async function main() {
   })
   const { snapshot, warnings, sourcesUpdated } = await collectCnMarketData(previous, { backfill, poolRoot: fileURLToPath(new URL('..', import.meta.url)) })
   for (const warning of warnings) console.warn(warning)
-  const output = JSON.stringify(snapshot, null, 2) + '\n'
-  if (output !== JSON.stringify(previous, null, 2) + '\n') {
-    const temporary = OUTPUT + '.' + process.pid + '.tmp'
-    try {
-      await writeFile(temporary, output)
-      await rename(temporary, OUTPUT)
-    } finally {
-      await unlink(temporary).catch(() => {})
-    }
-  }
+  // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）；内容没变就不动文件
+  writeDatasetFile(OUTPUT, snapshot)
   if (!sourcesUpdated) throw new Error('中国市场补充数据源均不可用，保留上一份观测值')
   console.log('中国市场补充数据：' + sourcesUpdated + ' 个来源可用，' + Object.keys(snapshot.series).length + ' 项序列')
 }

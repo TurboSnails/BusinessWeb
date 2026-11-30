@@ -13,6 +13,7 @@ import {
   INST_WINDOWS, LIST_LIMIT, NET_WINDOWS, STOCK_WINDOWS, assertFresh, buildBoardKind, buildPopularity, cutTo, inflowDays, instWindow,
   keepBetterBoards, lastClosedDay, parseCurrentList, parseFflow, parseHisList, parseQuotes, parseSurgeList, snapshotAllowed, snapshotStillValid, stockRangeRows, stockrankData, tradingDaysBack,
 } from './kpl-rank-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/kpl-rank.json'
 const RAW = 'data-raw/kpl-rank/popularity'
@@ -215,5 +216,5 @@ if (rawPopularity) {
   for (const f of raws.slice(0, -KEEP_RAW)) fs.rmSync(path.join(RAW, f), { force: true })
 }
 fs.mkdirSync(path.dirname(OUT), { recursive: true })
-fs.writeFileSync(OUT, JSON.stringify(out))
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ changed, popularity: next.popularity?.date ?? null, stockRange: next.stockRange?.date ?? null, boards: next.boards?.date ?? null, inst: next.inst?.date ?? null }))

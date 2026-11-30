@@ -42,7 +42,7 @@ export const qtUrl = (codes) => `https://qt.gtimg.cn/q=${codes.join(',')}`
 export const dayQuoteUrl = (date) => `https://www.hkex.com.hk/chi/stat/smstat/dayquot/d${yyyymmdd(date).slice(2)}c.htm`
 
 // ---------- 南向资金 ----------
-/** 东财港股通成交历史：金额单位百万港元（与 HKEX 港股通每日统计逐数一致）。返回升序。 */
+/** 东财港股通成交历史：金额单位百万港元（与 HKEX 港股通每日统计逐数一致），buildSouth 核对后换成港元原值发布。返回升序。 */
 export function parseSouthHistory(bodies, limit = 500) {
   const byDate = new Map()
   for (const [key, type] of Object.entries(SOUTH_TYPES)) {
@@ -96,12 +96,17 @@ export function parseConnectStat(text, date, english = null) {
 }
 
 /** 南向块：EM 历史 + HKEX 十大成交股；同一天两个来源的成交额必须对得上 */
+/** 南向成交历史 百万港元 → 港元原值（2026-12-01 起公开文件存原值，与十大成交股、持股、卖空同一口径；TODO 3.6） */
+const SOUTH_AMOUNT_KEYS = ['net', 'netSh', 'netSz', 'buy', 'sell', 'turnover']
+export const southToHkd = (history) => history.map(r => ({ ...r, ...Object.fromEntries(SOUTH_AMOUNT_KEYS.map(k => [k, r[k] === null || r[k] === undefined ? null : Math.round(r[k] * 1e6)])) }))
+
+/** 核对东财历史（百万港元）与 HKEX 当日成交额后组装；公开的 history 换成港元原值 */
 export function buildSouth(history, stat) {
   const last = history.at(-1)
   if (!stat || stat.date !== last.date) throw new Error('HKEX 十大成交股与东财历史日期不一致')
   const sum = (stat.sh?.turnover ?? 0) + (stat.sz?.turnover ?? 0)
   if (last.turnover !== null && Math.abs(sum - last.turnover) > 1) throw new Error('HKEX 与东财南向成交额对不上')
-  return { asOf: last.date, history, top10: { sh: stat.sh?.top10 ?? null, sz: stat.sz?.top10 ?? null } }
+  return { asOf: last.date, history: southToHkd(history), top10: { sh: stat.sh?.top10 ?? null, sz: stat.sz?.top10 ?? null } }
 }
 
 // ---------- 港股通持股 ----------

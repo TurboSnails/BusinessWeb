@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import { BLUE_CHIP_SYMBOLS } from '../server/market-sentiment.mjs'
 import { createPoolLoader } from './lib/em-pools.mjs'
 import { boardAmountHistory, buildDay, marginHistoryRows, intradayAmount, mergeHistory, parseTrends, parseMargin, parsePool, parseSinaRow, pickPrevState, saveState, seedFromArchive } from './market-mood-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/market-mood.json'
 const RAW = 'data-raw/market-mood'
@@ -105,7 +106,7 @@ try {
     if (page >= body.result.pages) break
   }
   const all = marginHistoryRows(rows, count)
-  fs.writeFileSync('public/data/market-mood-margin.json', JSON.stringify({ version: 1, asOf: all.at(-1)[0], since: all[0][0], rows: all }))
+  writeDatasetFile('public/data/market-mood-margin.json', { version: 1, asOf: all.at(-1)[0], since: all[0][0], rows: all }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   console.log(`融资余额全历史：${all.length} 天（${all[0][0]} 起）`)
 } catch (e) { console.log(`融资余额全历史获取失败，保留上一份：${e.message}`) }
 let amountHistory = prev?.amountHistory ?? []
@@ -158,5 +159,5 @@ const out = {
 fs.mkdirSync(`${RAW}/days`, { recursive: true })
 fs.writeFileSync(`${RAW}/days/${today}.json`, JSON.stringify(latest, null, 1))
 fs.writeFileSync(`${RAW}/state.json`, JSON.stringify(saveState(stateStore, state)))
-fs.writeFileSync(OUT, JSON.stringify(out))
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ date: today, zt: day.zt, dt: day.dt, broken: day.broken, up: day.up, down: day.down, amount: day.amount.total, mood: day.mood, lb: day.lbStrength, composite: day.composite, retreat: day.retreat, history: history.length, margin: margin.length, amountHistory: amountHistory.length }))

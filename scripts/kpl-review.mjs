@@ -17,6 +17,8 @@ import {
   BACKFILL_DAYS, KEEP_CLOSE_DAYS, NEW_HIGH_DAYS, TAGS, buildDay, canReplaceOut, firstSeenOf, formatCloses, historyOf, mergeKline, mergeStore, missingDays, newHighHistory, newHighsAt,
   newRepair, nextPerf, parseCloses, parseKline, pctAt, repairEntry, repairFinalize, repairPlan, repairRecord, repairTodo, seedDays, sinaToRows, snapshotComplete, tagStats, tradingWindow,
 } from './kpl-review-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
 
 const OUT = 'public/data/kpl-review.json'
 const RAW = 'data-raw/kpl-review'
@@ -29,7 +31,7 @@ const REPAIR_MAX = Number(process.env.REPAIR_MAX ?? 2000)
 const REPAIR_FILE = `${RAW}/repair.json`
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-async function get(url, { kind = 'json', headers = {} } = {}) {
+async function getRaw(url, { kind = 'json', headers = {} } = {}) {
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA, ...headers }, signal: AbortSignal.timeout(15000) })
@@ -41,6 +43,13 @@ async function get(url, { kind = 'json', headers = {} } = {}) {
       await sleep(2000 * (attempt + 1))
     }
   }
+}
+/** 东财日 K 经统一入口（失败时腾讯备用） */
+async function get(url, opts = {}) {
+  if (String(url).includes('/api/qt/stock/kline/get')) {
+    return fetchDailyKlineFromUrl(url, { get: (u, o) => getRaw(u, { ...opts, headers: { ...opts.headers, ...(o?.headers ?? {}) } }) })
+  }
+  return getRaw(url, opts)
 }
 const readJson = (f, dflt) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return dflt } }
 
@@ -323,5 +332,5 @@ const out = {
   sources,
 }
 fs.writeFileSync(`${RAW}/history.json`, JSON.stringify(store))
-fs.writeFileSync(OUT, JSON.stringify(out))
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ date, ...summary, tags: Object.fromEntries([...tags].map(([k, v]) => [k, v.length])), closes: closesInfo, highs: highs.length, openDist: dist && { n: dist.n, avg: dist.avg } }))

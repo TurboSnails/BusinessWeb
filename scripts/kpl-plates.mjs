@@ -21,6 +21,7 @@ import {
   parseBoardRow, parseClistPage, parseEtfRow, parseFundIndex, parseKline, parseSnapshot, parseStockMeta, parseTrends, pickBase, pickIndexFetch, rangeReturn, secidOf, seedDays,
   serializeSnapshot, sortByStrength, strongHistory, trendPct, validateBoards, validateEtfs, ztGroups,
 } from './kpl-plates-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/kpl-plates.json'
 const RAW = 'data-raw/kpl-plates'
@@ -339,6 +340,6 @@ if (FORCE && process.env.WRITE !== "1") {
     fs.writeFileSync(SNAP, snapWrites.snap)
     fs.writeFileSync(CHANGES, JSON.stringify(snapWrites.changes))
   }
-  fs.writeFileSync(OUT, JSON.stringify(out))
+  writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 }
 console.log(JSON.stringify({ date, zt: zt.length, unmatched: unmatched.length, industry: industry.length, concept: concept.length, top: industry.slice(0, 3).map((b) => `${b.name}:${b.strength}`), topConcept: concept.slice(0, 3).map((b) => `${b.name}:${b.strength}`), groups: out.groups.concept.length, trend: trend.length, days: days.length, seeded: out.seededDays.length, dist: dist && { source: dist.source, industry: dist.industry.length, concept: dist.concept.length }, intraday: intraday?.boards.length ?? null, members: members && { base: members.base, stocks: members.stocks, changed: members.today?.concepts.length ?? null }, region: region?.length ?? null, etf: etf && { indexed: etf.indexed, pending: etf.pending, matched: etf.boards.filter((b) => b.count).length, of: etf.boards.length }, sectionErrors }))

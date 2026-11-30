@@ -141,3 +141,25 @@ export async function fetchDailyKline(query, { get, fallback = true } = {}) {
     throw emError
   }
 }
+
+/**
+ * 从东财日 K URL 取数（带腾讯备用）。调用方原有 `get(klineUrl(...))` 改成这一步即可，返回值仍是东财形状的 body。
+ * URL 里缺的参数用 fetchDailyKline 的默认值。
+ */
+export async function fetchDailyKlineFromUrl(url, { get, fallback = true } = {}) {
+  const u = new URL(String(url), 'https://push2his.eastmoney.com')
+  if (!u.pathname.includes('/kline/get')) throw new Error(`不是东财日 K URL：${u.pathname}`)
+  const p = u.searchParams
+  const num = (key) => (p.has(key) ? Number(p.get(key)) : undefined)
+  const { body } = await fetchDailyKline({
+    secid: p.get('secid'),
+    fields1: p.get('fields1') ?? undefined,
+    fields2: p.get('fields2'),
+    fqt: num('fqt') ?? 0,
+    beg: p.get('beg') ?? undefined,
+    end: p.get('end') ?? undefined,
+    lmt: num('lmt'),
+    klt: p.get('klt') ?? '101',
+  }, { get, fallback })
+  return body
+}

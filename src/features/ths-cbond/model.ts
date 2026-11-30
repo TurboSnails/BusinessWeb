@@ -72,7 +72,8 @@ export function asThsCbond(body: unknown): ThsCbond | null {
   const idx = isObj(body.index) ? body.index : {}
   return {
     ...(body as unknown as ThsCbond),
-    source: body.source === 'snapshot' ? 'snapshot' : 'report',
+    // 文件里叫 valueSource（旧文件叫 source，与统一外壳的 source 数组撞名后改名）
+    source: (typeof body.valueSource === 'string' ? body.valueSource : body.source) === 'snapshot' ? 'snapshot' : 'report',
     index: { close: typeof idx.close === 'number' ? idx.close : null, pct: typeof idx.pct === 'number' ? idx.pct : null, prevClose: typeof idx.prevClose === 'number' ? idx.prevClose : null },
     discount: list<DiscountRow>(body.discount),
     call: list<CallRow>(body.call),

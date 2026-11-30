@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import { join, resolve } from 'node:path'
 import { buildRecord, parseTencent, parseFundNav, validDate } from './lib/etf-technical.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 export const methodology = {
   ma: 'SMA of last 5/10/20 daily, weekly or monthly closes; top-level also SMA60 daily. At least 20 bars for classification: Close>MA5>MA10>MA20=多头; reverse=空头; otherwise 震荡. Strict inequalities. return20SessionsPct=(close/close20 observations ago-1)*100; changePct uses previous observation.',
@@ -134,7 +135,9 @@ async function main() {
     return
   }
   const text = JSON.stringify(dataset, null, 2) + '\n'
-  await writeFile(path, text)
+  // 线上文件带统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）；离线 fixture 输出保持原样
+  if (fixtureDir) await writeFile(path, text)
+  else writeDatasetFile(path, dataset)
   console.log(`${path}: ${Buffer.byteLength(text)} bytes, ${dataset.records.length}/79 records, ${dataset.errors.length} errors`)
   for (const error of dataset.errors) console.warn(`${error.code}: ${error.reason}`)
   if (!dataset.records.length) process.exitCode = 1

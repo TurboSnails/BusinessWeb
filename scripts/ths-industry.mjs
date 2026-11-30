@@ -12,6 +12,8 @@ import {
   parseCpd, industryFinance, industryReturns, tradingDaysBack, scoreRows, parseDet, parseCsiWeights, parseCniSample, driftWeights,
   cniPrevWeights, contributions, summarize, crossCheck, parseKline, closePair,
 } from './ths-industry-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
 
 const OUT = 'public/data/ths-tab-industry.json'
 const RAW = 'data-raw/ths-tab-industry'
@@ -122,7 +124,7 @@ async function contributionSection(date, stocks) {
   const offMap = official?.data?.updateDate === date.replaceAll('-', '') ? official.data.contributionPointMap ?? {} : {}
   const out = []
   for (const idx of CONTRIB_INDICES) {
-    const series = parseKline(await get(klineUrl(`${idx.code.startsWith('399') ? 0 : 1}.${idx.code}`, date), 'json', { referer: 'https://quote.eastmoney.com/' }), date)
+    const series = parseKline(await fetchDailyKlineFromUrl(klineUrl(`${idx.code.startsWith('399') ? 0 : 1}.${idx.code}`, date), { get: (u, opts) => get(u, 'json', opts?.headers ?? { referer: 'https://quote.eastmoney.com/' }) }), date)
     const level = closePair(series, date)
     let weights, weightDate, weightNote
     if (idx.weight === 'csi') {
@@ -169,8 +171,7 @@ async function main() {
   }
   fs.mkdirSync(RAW, { recursive: true })
   fs.writeFileSync(HIST, JSON.stringify(hist) + '\n')
-  fs.writeFileSync(`${OUT}.tmp`, JSON.stringify(data) + '\n')
-  fs.renameSync(`${OUT}.tmp`, OUT)
+  writeDatasetFile(OUT, data) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   console.log(`行业景气页数据已更新：${date}（${industry.periodLabel}，估值历史 ${industry.historySamples} 个采样）`)
 }
 

@@ -389,7 +389,8 @@ export function buildRow(index, date, current, history) {
     code: index.code, name: index.name, group: index.group, basis: index.basis, source: index.source, date,
     pe, pb,
     // 行业替代 PB 不混填股息率；ROE 也不用行业 PB÷指数 PE（I2）
-    dp: industry ? null : dp,
+    // 股息率存小数（中证给的是百分数 3.51 → 0.0351），与同一行的 roe、pePct 同一口径（TODO 3.6，2026-12-01）
+    dp: industry || dp === null || dp === undefined ? null : Math.round(dp * 1e4) / 1e6,
     roe: industry || pe === null || pb === null ? null : pb / pe,
     pePct, pbPct,
     status: valuationStatus(index.basis, pePct, pbPct),

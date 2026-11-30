@@ -1,5 +1,24 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "tencent-fqkline",
+      "url": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get",
+      "fetchedAt": null
+    }
+  ],
   "asOf": "2026-11-30",
+  "generatedAt": "2026-11-30T19:34:26.526Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "cn",
+  "units": {
+    "records[].close|previousClose|ma*": "CNY",
+    "records[].*.changePct|return20SessionsPct": "%",
+    "records[].*.rsi": "0–100"
+  },
+  "currency": "CNY",
+  "status": "complete",
   "methodology": {
     "ma": "SMA of last 5/10/20 daily, weekly or monthly closes; top-level also SMA60 daily. At least 20 bars for classification: Close>MA5>MA10>MA20=多头; reverse=空头; otherwise 震荡. Strict inequalities. return20SessionsPct=(close/close20 observations ago-1)*100; changePct uses previous observation.",
     "macd": "DIF=EMA12-EMA26; DEA=EMA9(DIF); histogram=2*(DIF-DEA). Price EMAs start at first close, DEA at first DIF (0). Publish after 26 bars, previousHistogram after 27; DIF>=DEA=偏多, otherwise 偏空. Compute using all fetched observations, without intermediate rounding.",

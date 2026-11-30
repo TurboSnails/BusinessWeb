@@ -10,6 +10,7 @@ import {
   fundMonthly, mergeFundMonths, fundStart, parseSseAccounts, miniHistory, summarize, valuationSignal, moodSignal, buffettSignal, brokenSignal, addDays, round,
   trM2Series,
 } from './jixing-signals-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/jixing-signals.json'
 const RAW = 'data-raw/jixing-signals'
@@ -319,8 +320,7 @@ async function main() {
       { label: '上海证券交易所 · 投资者月度新增', url: sseUrl('') },
     ],
   }
-  fs.writeFileSync(`${OUT}.tmp`, JSON.stringify(data) + '\n')
-  fs.renameSync(`${OUT}.tmp`, OUT)
+  writeDatasetFile(OUT, data) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   console.log(JSON.stringify({ asOf, indicators: indicators.length, missing, summary: data.summary, ms: Date.now() - t0 }))
 }
 

@@ -16,6 +16,7 @@ import {
   INDICES, boardTable, buildEvents, buildSlots, classifyBoards, conceptCounts, fromDaban, fromPoolRow, indexDay, mergeHistory,
   parseBkChanges, parseIndexTrends, parseStockMeta, radarOf, ztByBoard,
 } from './kpl-timeline-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/kpl-timeline.json'
 const RAW = 'data-raw/kpl-timeline/days'
@@ -177,6 +178,6 @@ fs.mkdirSync(RAW, { recursive: true })
 fs.writeFileSync(path.join(RAW, `${date}.json`), JSON.stringify(out))
 for (const f of fs.readdirSync(RAW).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort().slice(0, -KEEP_RAW)) fs.rmSync(path.join(RAW, f), { force: true })
 // 补历史日期时不覆盖更新的当前文件
-if (!prev || !prev.date || prev.date <= date) fs.writeFileSync(OUT, JSON.stringify(out))
+if (!prev || !prev.date || prev.date <= date) writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 else console.log(`现有 ${OUT} 是 ${prev.date}，比 ${date} 新，只写存档`)
 console.log(JSON.stringify({ date, ...out.parts, ...out.summary }))

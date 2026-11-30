@@ -9,6 +9,7 @@ import {
   OVERSEAS_TH, usSessionBefore, overseasKlineUrl, parseOverseasKline, boardSnapshotAllowed, hkCloseAllowed, parseBoardQuotes,
   buildOverseas, mergeOverseasHistory, overseasHistoryStats,
 } from './ths-market-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/ths-tab-market.json'
 const RAW = 'data-raw/ths-tab-market'
@@ -104,8 +105,7 @@ async function patchOverseasOnly(date) {
   try {
     const hist = await overseasSection(date, published.overseas?.asOf === date ? published.overseas : null)
     if (hist.histFile) fs.writeFileSync(hist.histFile, JSON.stringify(hist.history, null, 2) + '\n')
-    fs.writeFileSync(`${OUT}.tmp`, JSON.stringify({ ...published, overseas: hist.section, overseasError: null }) + '\n')
-    fs.renameSync(`${OUT}.tmp`, OUT)
+    writeDatasetFile(OUT, { ...published, overseas: hist.section, overseasError: null }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
     console.log(`外盘联动已单独更新到 ${date}，其余模块保持 ${published.asOf}`)
   } catch (e) { console.log(`外盘联动单独更新失败：${e.message}`) }
 }
@@ -203,8 +203,7 @@ async function main() {
   fs.writeFileSync(`${RAW}/days/${date}.json`, JSON.stringify({ capturedAt: data.generatedAt, csiValuation: valBody }, null, 2) + '\n')
   fs.writeFileSync(pbFile, JSON.stringify(pbHistory, null, 2) + '\n')
   if (overseasHist?.histFile) fs.writeFileSync(overseasHist.histFile, JSON.stringify(overseasHist.history, null, 2) + '\n')
-  fs.writeFileSync(`${OUT}.tmp`, JSON.stringify(data) + '\n')
-  fs.renameSync(`${OUT}.tmp`, OUT)
+  writeDatasetFile(OUT, data) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   console.log(`市场页数据已更新：${date}`)
 }
 
