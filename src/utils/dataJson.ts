@@ -115,12 +115,22 @@ async function request(url: string, kind: Kind, fetcher: Fetcher, timeoutMs: num
     const response = await fetcher(url, { cache: 'no-cache', signal: controller.signal })
     if (!response.ok) throw new DataJsonError(`HTTP ${response.status}`, response.status)
     if (kind === 'text') return await response.text()
+    // 只有 json() 的响应（部分测试替身、旧适配层）照旧直接解析；无法区分 HTML 回退时按「损坏」处理
+    if (typeof (response as { text?: unknown }).text !== 'function') {
+      try {
+        return await response.json()
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error)
+        // 浏览器对 HTML 回退页的典型报错是「Unexpected token <」
+        throw new DataJsonParseError(message, /Unexpected token\s*'?</i.test(message))
+      }
+    }
     const text = await response.text()
     try {
       return JSON.parse(text)
     } catch (error) {
       const startsHtml = /^\s*(?:<!doctype\s+html\b|<(?:html|head|body)\b)/i.test(text)
-      const htmlFallback = startsHtml || (/text\/html/i.test(response.headers.get('content-type') ?? '') && /^\s*</.test(text))
+      const htmlFallback = startsHtml || (/text\/html/i.test(response.headers?.get?.('content-type') ?? '') && /^\s*</.test(text))
       throw new DataJsonParseError(error instanceof Error ? error.message : String(error), htmlFallback)
     }
   } finally {
