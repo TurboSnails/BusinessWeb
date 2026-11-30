@@ -1,0 +1,25 @@
+{
+ "510300.SS": {
+  "url": "https://query2.finance.yahoo.com/v8/finance/chart/510300.SS?period1=1262304000&period2=1796083200&interval=1d&events=div%2Csplit",
+  "rows": 3527,
+  "dividends": 13
+ },
+ "510880.SS": {
+  "url": "https://query2.finance.yahoo.com/v8/finance/chart/510880.SS?period1=1262304000&period2=1796083200&interval=1d&events=div%2Csplit",
+  "rows": 4102,
+  "dividends": 13
+ },
+ "159915.SZ": {
+  "url": "https://query2.finance.yahoo.com/v8/finance/chart/159915.SZ?period1=1262304000&period2=1796083200&interval=1d&events=div%2Csplit",
+  "rows": 3647,
+  "dividends": 0
+ },
+ "512890.SS": {
+  "url": "https://query2.finance.yahoo.com/v8/finance/chart/512890.SS?period1=1262304000&period2=1796083200&interval=1d&events=div%2Csplit",
+  "rows": 1909,
+  "dividends": 0
+ },
+ "_file": {
+  "sha256": "e8baf52b613b1414003b4013e91be9bcf4be8abd66b2e13d5a2c139c74dd9d1d"
+ }
+}
