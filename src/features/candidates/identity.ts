@@ -58,12 +58,21 @@ export function findCandidate<T extends { market: string; code: string }>(list: 
 }
 
 /**
- * 研究池旧键的候选写法：自己的 market:code 在前；美股再补上另外两个分组（同一只美股在研究池里只会在其中一组）。
+ * 研究池旧键的候选写法：自己的 market:code 在前，再补规范代码（港股 700 → 00700）；
+ * 美股再补上另外两个分组（同一只美股在研究池里只会在其中一组）。
  * 用来查以 market:code 为键的公司参考数据（company-refs.json、公司列表）。
  */
 export function researchKeysOf(item: { market: string; code: string }): string[] {
   const own = `${item.market}:${item.code}`
-  if (!isUsGroup(item.market)) return [own]
   const code = canonicalCandidateCode(item.market, item.code)
-  return [...new Set([own, ...US_GROUPS.map(g => `${g}:${code}`)])]
+  const keys = [own, `${item.market}:${code}`]
+  if (isUsGroup(item.market)) for (const g of US_GROUPS) keys.push(`${g}:${code}`)
+  return [...new Set(keys)]
+}
+
+/** 在以研究池旧键（market:code）为键的表里找这条候选：先找自己的写法，美股再找另外两个分组 */
+export function lookupByResearchKey<V>(map: ReadonlyMap<string, V> | undefined, item: { market: string; code: string }): V | undefined {
+  if (!map) return undefined
+  for (const k of researchKeysOf(item)) if (map.has(k)) return map.get(k)
+  return undefined
 }

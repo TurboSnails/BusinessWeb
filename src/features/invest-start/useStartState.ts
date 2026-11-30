@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { validCandidatesPayload } from '../candidates/validation'
+import { parseCandidateList } from '../candidates/migrate'
 import { readLegacyPlan, type LegacySummary } from './legacyPlan'
 import { START_KEY, clearStart, loadStart, saveStart, type LoadMode } from './store'
 import { RULES_VERSION, emptyState, type StartState } from './types'
@@ -14,7 +14,8 @@ export function readCandidateCount(s: Pick<Storage, 'getItem'> | null): number |
     const raw = s.getItem(CANDIDATES_KEY_READONLY)
     if (raw === null) return 0
     const items: unknown = JSON.parse(raw)
-    return validCandidatesPayload({ schemaVersion: 1, items }) ? (items as unknown[]).length : null
+    // v1 / v2 都接受；v1 里 us:NVDA 与 ndx:NVDA 这类重复按合并后的家数算（只读，不写回）
+    return parseCandidateList(items)?.length ?? null
   } catch {
     return null
   }

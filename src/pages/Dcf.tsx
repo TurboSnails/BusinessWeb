@@ -44,6 +44,7 @@ import {
 } from "../features/dcf";
 import { useCandidates } from "../features/candidates/useCandidates";
 import type { CandidateMarket } from "../features/candidates/validation";
+import { findCandidate, hasCandidate } from "../features/candidates/store";
 import { VerdictCard, type MarketContext } from "../features/dcf/VerdictCard";
 import type {
   AutoField,
@@ -327,7 +328,7 @@ export default function Dcf(): JSX.Element {
   const peers = current && library && library !== "error" ? peerStats(library.items, current) : null;
   const cand = useCandidates(true);
   const candMarket: CandidateMarket | null = current ? (current.m === "us" && !current.g.includes("研究公司") ? "ndx" : current.m) : null;
-  const inPool = !!candMarket && cand.items.some((i) => i.market === candMarket && i.code === current!.c);
+  const inPool = !!candMarket && hasCandidate(cand.items, candMarket, current!.c);
   const candidateNote = () => assessment
     ? `DCF ${new Date().toISOString().slice(0, 10)}：基准 ${formatPrice(assessment.scenarios[1].price, input.currency)}，买入参考 ${formatPrice(assessment.buyBelow, input.currency)}（可信度${CREDIBILITY_LABEL[assessment.credibility]}，增速 ${input.growth}%、折现 ${input.discountRate}%）`
     : "";
@@ -521,7 +522,7 @@ export default function Dcf(): JSX.Element {
               },
               onRemove: async () => {
                 setCandNotice("");
-                if (cand.items.some((i) => i.market === candMarket && i.code === current.c && i.decisions?.length)) { setCandNotice(`${current.n} 有决策记录，请到“候选池”页移除`); return; }
+                if (findCandidate(cand.items, { market: candMarket, code: current.c })?.decisions?.length) { setCandNotice(`${current.n} 有决策记录，请到“候选池”页移除`); return; }
                 const removed = await cand.toggleWithResult(candMarket, current.c);
                 if (removed.localSaved && removed.cloudError?.kind !== "conflict") setCandNotice(`已从候选池移出并保存到本机：${current.n}`);
               },

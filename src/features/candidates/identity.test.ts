@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fromLegacyKey } from '../../../scripts/lib/security-id.mjs'
-import { candidateIdentity, candidateSecurityId, canonicalCandidateCode, findCandidate, identityOfRef, researchKeysOf, sameCandidate } from './identity'
+import { candidateIdentity, candidateSecurityId, canonicalCandidateCode, findCandidate, identityOfRef, lookupByResearchKey, researchKeysOf, sameCandidate } from './identity'
 
 describe('候选身份 = 证券主数据主键', () => {
   it('us / ndx / adr 都是 US.*，港股补零，A 股按交易所', () => {
@@ -44,8 +44,15 @@ describe('候选身份 = 证券主数据主键', () => {
     expect(identityOfRef('nonsense')).toBeNull()
     expect(sameCandidate({ market: 'us', code: 'BRK.B' }, { market: 'ndx', code: 'BRK-B' })).toBe(true)
   })
-  it('研究池旧键：美股补上另外两个分组', () => {
+  it('研究池旧键：规范代码 + 美股另外两个分组', () => {
     expect(researchKeysOf({ market: 'ndx', code: 'ARM' })).toEqual(['ndx:ARM', 'us:ARM', 'adr:ARM'])
+    expect(researchKeysOf({ market: 'hk', code: '700' })).toEqual(['hk:700', 'hk:00700'])
     expect(researchKeysOf({ market: 'hk', code: '00700' })).toEqual(['hk:00700'])
+  })
+  it('lookupByResearchKey：条目分组与研究池不同、港股旧写法都能取到', () => {
+    const map = new Map([['adr:ARM', '公司ARM'], ['hk:00700', '腾讯']])
+    expect(lookupByResearchKey(map, { market: 'ndx', code: 'ARM' })).toBe('公司ARM')
+    expect(lookupByResearchKey(map, { market: 'hk', code: '700' })).toBe('腾讯')
+    expect(lookupByResearchKey(undefined, { market: 'us', code: 'NVDA' })).toBeUndefined()
   })
 })
