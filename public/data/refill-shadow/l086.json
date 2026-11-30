@@ -1,0 +1,170 @@
+{
+  "ledger": "L-086",
+  "since": "2026-12",
+  "startReading": "2026-11",
+  "generatedAt": "2026-11-29T23:50:56.885Z",
+  "rule": "收益月 t 用 t−1 月末实际公布的 v2.2 档位定股票比例 w；L-074 回补信号（恐慌 + 深跌 ≥ 15% + 波动回落四成 + 站回十个月均线）后第 1–6 个收益月内、上月末仍站在十个月均线上时股票补满到 100%；现金部分放 min(15%, 1 − 股票) 的管理期货（DBMF / KMLM 各半），其余 BIL。对照：现行 B（股票 w、其余现金）、E1（现行 + 管理期货补位、不回补）、持有 SPY。套间成本 0.05% × 换手，持有 SPY 不扣。",
+  "sources": "标普 500 日收盘：Yahoo ^GSPC（两位小数，与 L-074 冻结输入同源）；SPY、DBMF、KMLM、BIL：Yahoo 复权收盘；档位：public/data/macro-posture.json 前推记录的月末正式定档。",
+  "latest": null,
+  "readings": [
+    {
+      "m": "2026-06",
+      "phase": "pre",
+      "lastDay": "2026-06-30",
+      "close": 7499.36,
+      "sma10": 6985.81,
+      "pRV": 0.6333,
+      "panicMax": 0.7333,
+      "ddMin6": -0.091,
+      "sig20": 17.77,
+      "peak6": 20.39,
+      "fadeRatio": 0.8715,
+      "P": 0,
+      "D": 0,
+      "F": 0,
+      "T": 1,
+      "S": 0
+    },
+    {
+      "m": "2026-07",
+      "phase": "pre",
+      "lastDay": "2026-07-31",
+      "close": 7489.72,
+      "sma10": 7065.94,
+      "pRV": 0.525,
+      "panicMax": 0.7333,
+      "ddMin6": -0.091,
+      "sig20": 12.48,
+      "peak6": 20.39,
+      "fadeRatio": 0.6119,
+      "P": 0,
+      "D": 0,
+      "F": 0,
+      "T": 1,
+      "S": 0
+    },
+    {
+      "m": "2026-08",
+      "phase": "pre",
+      "lastDay": "2026-08-31",
+      "close": 7686.14,
+      "sma10": 7150.53,
+      "pRV": 0.5667,
+      "panicMax": 0.7333,
+      "ddMin6": -0.091,
+      "sig20": 9.47,
+      "peak6": 20.39,
+      "fadeRatio": 0.4643,
+      "P": 0,
+      "D": 0,
+      "F": 1,
+      "T": 1,
+      "S": 0
+    },
+    {
+      "m": "2026-09",
+      "phase": "pre",
+      "lastDay": "2026-09-30",
+      "close": 7651.54,
+      "sma10": 7230.78,
+      "pRV": 0.2417,
+      "panicMax": 0.7333,
+      "ddMin6": -0.0578,
+      "sig20": 10.79,
+      "peak6": 20.39,
+      "fadeRatio": 0.5292,
+      "P": 0,
+      "D": 0,
+      "F": 1,
+      "T": 1,
+      "S": 0
+    },
+    {
+      "m": "2026-10",
+      "phase": "pre",
+      "lastDay": "2026-10-30",
+      "close": 7580.07,
+      "sma10": 7304.23,
+      "pRV": 0.325,
+      "panicMax": 0.6333,
+      "ddMin6": -0.045,
+      "sig20": 11.78,
+      "peak6": 17.77,
+      "fadeRatio": 0.6631,
+      "P": 0,
+      "D": 0,
+      "F": 0,
+      "T": 1,
+      "S": 0
+    }
+  ],
+  "months": [],
+  "summary": {
+    "months": 0,
+    "stats": {
+      "R2": {
+        "cum": 0,
+        "cagr": null,
+        "mdd": 0,
+        "sharpe": null
+      },
+      "B": {
+        "cum": 0,
+        "cagr": null,
+        "mdd": 0,
+        "sharpe": null
+      },
+      "E1": {
+        "cum": 0,
+        "cagr": null,
+        "mdd": 0,
+        "sharpe": null
+      },
+      "H": {
+        "cum": 0,
+        "cagr": null,
+        "mdd": 0,
+        "sharpe": null
+      }
+    },
+    "mf": {
+      "months": 0,
+      "target": 36,
+      "stats": {
+        "R2": {
+          "cum": 0,
+          "cagr": null,
+          "mdd": 0,
+          "sharpe": null
+        },
+        "B": {
+          "cum": 0,
+          "cagr": null,
+          "mdd": 0,
+          "sharpe": null
+        },
+        "E1": {
+          "cum": 0,
+          "cagr": null,
+          "mdd": 0,
+          "sharpe": null
+        },
+        "H": {
+          "cum": 0,
+          "cagr": null,
+          "mdd": 0,
+          "sharpe": null
+        }
+      },
+      "verdict": "accumulating"
+    },
+    "refill": {
+      "segments": [],
+      "complete": 0,
+      "target": 3,
+      "floor": 0.95,
+      "verdict": "accumulating",
+      "latestDescribe": "2036-11-30"
+    }
+  }
+}
