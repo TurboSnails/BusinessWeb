@@ -3,6 +3,7 @@ import { createPlanSyncHandler } from './plan-sync'
 import { createEmptyPlan } from '../src/features/investment-plan/types'
 import { parsePlanDocument } from '../src/features/investment-plan/validation'
 import { parsePlanDocument as parseV1PlanDocument } from '../src/features/investment-plan/validation.v1.fixture'
+import { parsePlanDocument as parseV2PlanDocument } from '../src/features/investment-plan/validation.v2.fixture'
 
 const TOKEN = 'a'.repeat(32)
 const ENV = {
@@ -296,34 +297,47 @@ describe('plan-sync', () => {
     if (oldReread.ok) expect(oldReread.value).toEqual(oldRead.value)
 
     const current = res()
-    await handler(req({ headers: { 'x-plan-max-schema-version': '2' } }), current)
+    await handler(req({ headers: { 'x-plan-max-schema-version': '3' } }), current)
     expect(current.code).toBe(200)
     expect((current.body as { document: { schemaVersion: number } }).document.schemaVersion).toBe(1)
   })
 
-  it('v2 只有空新增字段时向旧客户端无损返回 v1；新客户端仍读原 v2', async () => {
+  it('v3 只有空新增字段时向 v1 / v2 客户端无损降级；v3 客户端仍读原文档', async () => {
     const upgraded = parsePlanDocument(makeV1Document())
     expect(upgraded.ok).toBe(true)
     if (!upgraded.ok) return
     const fetchImpl = vi.fn(async () => ({ ok: true, json: async () => [{ revision: 8, payload: upgraded.value }] }))
     const handler = createPlanSyncHandler({ env: ENV, fetch: fetchImpl as unknown as typeof fetch })
 
-    const oldResponse = res()
-    await handler(req(), oldResponse)
-    expect(oldResponse.code).toBe(200)
-    const oldDocument = (oldResponse.body as { document: unknown }).document
-    const oldParsed = parseV1PlanDocument(oldDocument)
-    expect(oldParsed.ok).toBe(true)
-    if (oldParsed.ok) expect(oldParsed.value).toEqual(makeV1Document())
-    expect(JSON.stringify(oldDocument)).not.toContain('exposure')
+    const v1Response = res()
+    await handler(req(), v1Response)
+    expect(v1Response.code).toBe(200)
+    const v1Document = (v1Response.body as { document: unknown }).document
+    const v1Parsed = parseV1PlanDocument(v1Document)
+    expect(v1Parsed.ok).toBe(true)
+    if (v1Parsed.ok) expect(v1Parsed.value).toEqual(makeV1Document())
+    expect(JSON.stringify(v1Document)).not.toContain('exposure')
+    expect(JSON.stringify(v1Document)).not.toContain('holding')
 
-    const newResponse = res()
-    await handler(req({ headers: { 'x-plan-max-schema-version': '2' } }), newResponse)
-    expect(newResponse.code).toBe(200)
-    expect((newResponse.body as { document: unknown }).document).toEqual(upgraded.value)
+    const v2Response = res()
+    await handler(req({ headers: { 'x-plan-max-schema-version': '2' } }), v2Response)
+    expect(v2Response.code).toBe(200)
+    const v2Document = (v2Response.body as { document: unknown }).document
+    const v2Parsed = parseV2PlanDocument(v2Document)
+    expect(v2Parsed.ok).toBe(true)
+    if (v2Parsed.ok) {
+      expect(v2Parsed.value.schemaVersion).toBe(2)
+      expect(v2Parsed.value.core[0]).not.toHaveProperty('holding')
+      expect(v2Parsed.value.core[0].exposure).not.toHaveProperty('sector')
+    }
+
+    const v3Response = res()
+    await handler(req({ headers: { 'x-plan-max-schema-version': '3' } }), v3Response)
+    expect(v3Response.code).toBe(200)
+    expect((v3Response.body as { document: unknown }).document).toEqual(upgraded.value)
   })
 
-  it('v2 敞口或新候选市场不能降级时返回 426，不静默删字段', async () => {
+  it('v3 行业 / 原币持仓或 v2 敞口不能降级时返回 426，不静默删字段', async () => {
     const upgraded = parsePlanDocument(makeV1Document())
     expect(upgraded.ok).toBe(true)
     if (!upgraded.ok) return
@@ -331,22 +345,37 @@ describe('plan-sync', () => {
     withExposure.history[0].snapshot.core[0].exposure.currency = 'USD'
     const withCandidate = JSON.parse(JSON.stringify(upgraded.value)) as typeof upgraded.value
     withCandidate.research[0].candidateRef = { market: 'adr', code: 'PDD' }
+    const withSector = JSON.parse(JSON.stringify(upgraded.value)) as typeof upgraded.value
+    withSector.core[0].exposure.sector = '消费'
+    const withHolding = JSON.parse(JSON.stringify(upgraded.value)) as typeof upgraded.value
+    withHolding.research[0].holding = {
+      currency: 'CNY',
+      amount: '100.00',
+      cost: null,
+      shares: null,
+      fx: null,
+    }
 
-    for (const payload of [withExposure, withCandidate]) {
+    for (const [payload, required, maxHeader] of [
+      [withExposure, 2, undefined],
+      [withCandidate, 2, undefined],
+      [withSector, 3, '2'],
+      [withHolding, 3, '2'],
+    ] as const) {
       const fetchImpl = vi.fn(async () => ({ ok: true, json: async () => [{ revision: 9, payload }] }))
       const handler = createPlanSyncHandler({ env: ENV, fetch: fetchImpl as unknown as typeof fetch })
       const oldResponse = res()
-      await handler(req(), oldResponse)
+      await handler(req(maxHeader ? { headers: { 'x-plan-max-schema-version': maxHeader } } : {}), oldResponse)
       expect(oldResponse.code).toBe(426)
       expect(oldResponse.body).toEqual({
         error: '云端计划需要新版客户端才能读取',
         code: 'needs-newer-client',
-        requiredSchemaVersion: 2,
+        requiredSchemaVersion: required,
       })
       expect(JSON.stringify(oldResponse.body)).not.toContain('document')
 
       const newResponse = res()
-      await handler(req({ headers: { 'x-plan-max-schema-version': '2' } }), newResponse)
+      await handler(req({ headers: { 'x-plan-max-schema-version': '3' } }), newResponse)
       expect(newResponse.code).toBe(200)
       expect((newResponse.body as { document: unknown }).document).toEqual(payload)
     }

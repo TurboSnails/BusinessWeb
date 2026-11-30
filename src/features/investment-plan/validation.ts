@@ -689,15 +689,19 @@ export function downgradePlanDocumentToV2(doc: PlanDocument): DowngradePlanResul
 
 /** 仅在 v2 / v3 新增信息都为空时生成旧客户端可解析的 v1；否则明确拒绝。 */
 export function downgradePlanDocumentToV1(doc: PlanDocument): DowngradePlanResult {
-  let required: 1 | 2 | 3 = 1
+  // 用可变盒装，避免回调里赋值后 TS 仍把字面量收窄成 1
+  const need = { v: 1 }
+  const bump = (n: 2 | 3): void => {
+    if (n > need.v) need.v = n
+  }
   const strip = (row: Allocation | ResearchPosition): Record<string, unknown> => {
-    if (row.holding !== null || row.exposure.sector !== null) required = 3
-    if (row.exposure.currency !== null || row.exposure.market !== null) required = Math.max(required, 2) as 2 | 3
+    if (row.holding !== null || row.exposure.sector !== null) bump(3)
+    if (row.exposure.currency !== null || row.exposure.market !== null) bump(2)
     const { exposure: _exposure, holding: _holding, ...rest } = row
     return rest
   }
   const research = (row: ResearchPosition): Record<string, unknown> => {
-    if (row.candidateRef !== null && !['cn', 'hk', 'us'].includes(row.candidateRef.market)) required = Math.max(required, 2) as 2 | 3
+    if (row.candidateRef !== null && !['cn', 'hk', 'us'].includes(row.candidateRef.market)) bump(2)
     return strip(row)
   }
   const value = {
@@ -714,8 +718,8 @@ export function downgradePlanDocumentToV1(doc: PlanDocument): DowngradePlanResul
       },
     })),
   }
-  if (required === 3) return { ok: false, reason: 'v3-only-data' }
-  if (required === 2) return { ok: false, reason: 'v2-only-data' }
+  if (need.v === 3) return { ok: false, reason: 'v3-only-data' }
+  if (need.v === 2) return { ok: false, reason: 'v2-only-data' }
   if (utf8Len(JSON.stringify(value)) > MAX_PLAN_BYTES) return { ok: false, reason: 'payload-too-large' }
   return { ok: true, value }
 }
@@ -756,33 +760,34 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   }
 
   if (!isObj(raw)) return { ok: false, issues: [issue('$', 'not-object')] }
+  let docRaw: Record<string, unknown> = raw
   // 逐级升级：v1 → v2 → v3；每一步只加字段（见 upgradeV1Raw / upgradeV2Raw）
-  if (raw.schemaVersion === 1) {
+  if (docRaw.schemaVersion === 1) {
     if (inputBytes !== null && inputBytes > MAX_PLAN_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
     }
-    const upgraded = upgradeV1Raw(raw)
+    const upgraded = upgradeV1Raw(docRaw)
     if (!upgraded.ok) return { ok: false, issues: [upgraded.issue] }
-    raw = upgraded.value
-    if (utf8Len(JSON.stringify(raw)) > MAX_PLAN_V2_BYTES) {
+    docRaw = upgraded.value
+    if (utf8Len(JSON.stringify(docRaw)) > MAX_PLAN_V2_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
     }
   }
-  if (raw.schemaVersion === 2) {
+  if (docRaw.schemaVersion === 2) {
     if (inputBytes !== null && inputBytes > MAX_PLAN_V2_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
     }
-    const upgraded = upgradeV2Raw(raw)
+    const upgraded = upgradeV2Raw(docRaw)
     if (!upgraded.ok) return { ok: false, issues: [upgraded.issue] }
-    raw = upgraded.value
-    if (utf8Len(JSON.stringify(raw)) > MAX_PLAN_V3_BYTES) {
+    docRaw = upgraded.value
+    if (utf8Len(JSON.stringify(docRaw)) > MAX_PLAN_V3_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
     }
   }
-  if (raw.schemaVersion !== PLAN_SCHEMA_VERSION) {
+  if (docRaw.schemaVersion !== PLAN_SCHEMA_VERSION) {
     return { ok: false, issues: [issue('schemaVersion', 'unsupported-schema')] }
   }
-  if (!isObj(raw)) return { ok: false, issues: [issue('$', 'not-object')] }
+  const parsedRaw = docRaw
 
   const topKeys = [
     'schemaVersion',
@@ -806,39 +811,39 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     'migration',
     'notifications',
   ] as const
-  if (!expectKeys(raw, topKeys, '$', issues)) return { ok: false, issues }
+  if (!expectKeys(parsedRaw, topKeys, '$', issues)) return { ok: false, issues }
 
-  if (typeof raw.id !== 'string' || !ID_RE.test(raw.id)) issues.push(issue('id', 'invalid-id'))
+  if (typeof parsedRaw.id !== 'string' || !ID_RE.test(parsedRaw.id)) issues.push(issue('id', 'invalid-id'))
   if (
-    typeof raw.localRevision !== 'number' ||
-    !Number.isInteger(raw.localRevision) ||
-    raw.localRevision < 1 ||
-    !Number.isSafeInteger(raw.localRevision)
+    typeof parsedRaw.localRevision !== 'number' ||
+    !Number.isInteger(parsedRaw.localRevision) ||
+    parsedRaw.localRevision < 1 ||
+    !Number.isSafeInteger(parsedRaw.localRevision)
   ) {
     issues.push(issue('localRevision', 'invalid-revision'))
   }
-  if (!isInstant(raw.createdAt)) issues.push(issue('createdAt', 'invalid-instant'))
-  if (!isInstant(raw.updatedAt)) issues.push(issue('updatedAt', 'invalid-instant'))
+  if (!isInstant(parsedRaw.createdAt)) issues.push(issue('createdAt', 'invalid-instant'))
+  if (!isInstant(parsedRaw.updatedAt)) issues.push(issue('updatedAt', 'invalid-instant'))
 
-  if (!isObj(raw.wizard) || !expectKeys(raw.wizard, ['nextStep', 'completed', 'skippedSteps'], 'wizard', issues)) {
+  if (!isObj(parsedRaw.wizard) || !expectKeys(parsedRaw.wizard, ['nextStep', 'completed', 'skippedSteps'], 'wizard', issues)) {
     return { ok: false, issues: issues.length ? issues : [issue('wizard', 'invalid')] }
   }
-  const step = raw.wizard.nextStep
+  const step = parsedRaw.wizard.nextStep
   if (step !== 1 && step !== 2 && step !== 3 && step !== 4) issues.push(issue('wizard.nextStep', 'invalid-step'))
-  if (typeof raw.wizard.completed !== 'boolean') issues.push(issue('wizard.completed', 'invalid-boolean'))
+  if (typeof parsedRaw.wizard.completed !== 'boolean') issues.push(issue('wizard.completed', 'invalid-boolean'))
   if (
-    !Array.isArray(raw.wizard.skippedSteps) ||
-    !raw.wizard.skippedSteps.every((s: unknown) => s === 1 || s === 2 || s === 3 || s === 4)
+    !Array.isArray(parsedRaw.wizard.skippedSteps) ||
+    !parsedRaw.wizard.skippedSteps.every((s: unknown) => s === 1 || s === 2 || s === 3 || s === 4)
   ) {
     issues.push(issue('wizard.skippedSteps', 'invalid-steps'))
   }
 
   let assessment: PlanDocument['assessment'] = null
-  if (raw.assessment !== null) {
-    if (!isObj(raw.assessment) || !expectKeys(raw.assessment, ['questionnaireVersion', 'rulesVersion', 'answers', 'assessedAt', 'selectedRoute', 'importedAt'], 'assessment', issues)) {
+  if (parsedRaw.assessment !== null) {
+    if (!isObj(parsedRaw.assessment) || !expectKeys(parsedRaw.assessment, ['questionnaireVersion', 'rulesVersion', 'answers', 'assessedAt', 'selectedRoute', 'importedAt'], 'assessment', issues)) {
       return { ok: false, issues }
     }
-    const a = raw.assessment
+    const a = parsedRaw.assessment
     if (typeof a.questionnaireVersion !== 'number' || !Number.isInteger(a.questionnaireVersion) || a.questionnaireVersion < 1) {
       issues.push(issue('assessment.questionnaireVersion', 'invalid-version'))
     }
@@ -863,13 +868,13 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     }
   }
 
-  if (!isObj(raw.funding)) {
+  if (!isObj(parsedRaw.funding)) {
     issues.push(issue('funding', 'invalid'))
     return { ok: false, issues }
   }
   if (
     !expectKeys(
-      raw.funding,
+      parsedRaw.funding,
       [
         'monthlyNecessaryExpense',
         'emergencyMonths',
@@ -886,7 +891,7 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   ) {
     return { ok: false, issues }
   }
-  const f = raw.funding
+  const f = parsedRaw.funding
   const monthlyNecessaryExpense = f.monthlyNecessaryExpense === null ? null : parseMoney(f.monthlyNecessaryExpense, 'funding.monthlyNecessaryExpense', issues)
   if (f.monthlyNecessaryExpense !== null && !monthlyNecessaryExpense) return { ok: false, issues }
   if (
@@ -910,10 +915,10 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   const legacyAnnualExpense = f.legacyAnnualExpense === null ? null : parseMoney(f.legacyAnnualExpense, 'funding.legacyAnnualExpense', issues)
   if (f.legacyAnnualExpense !== null && !legacyAnnualExpense) return { ok: false, issues }
 
-  if (!isObj(raw.limits) || !expectKeys(raw.limits, ['researchCapBps', 'singleStockCapBps', 'confirmedAt', 'increaseAcknowledgedAt'], 'limits', issues)) {
+  if (!isObj(parsedRaw.limits) || !expectKeys(parsedRaw.limits, ['researchCapBps', 'singleStockCapBps', 'confirmedAt', 'increaseAcknowledgedAt'], 'limits', issues)) {
     return { ok: false, issues }
   }
-  const lim = raw.limits
+  const lim = parsedRaw.limits
   if (
     lim.researchCapBps !== null &&
     !(typeof lim.researchCapBps === 'number' && Number.isInteger(lim.researchCapBps) && lim.researchCapBps >= 0 && lim.researchCapBps <= 2000)
@@ -939,78 +944,78 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     issues.push(issue('limits.increaseAcknowledgedAt', 'required-for-high-cap'))
   }
 
-  if (!Array.isArray(raw.core) || !Array.isArray(raw.research)) {
+  if (!Array.isArray(parsedRaw.core) || !Array.isArray(parsedRaw.research)) {
     issues.push(issue('core', 'invalid-array'))
     return { ok: false, issues }
   }
-  if (raw.core.length + raw.research.length > 200) {
+  if (parsedRaw.core.length + parsedRaw.research.length > 200) {
     issues.push(issue('core', 'too-many-rows'))
     return { ok: false, issues }
   }
   const core: Allocation[] = []
-  for (let i = 0; i < raw.core.length; i++) {
-    const row = parseAllocation(raw.core[i], `core[${i}]`, issues, today)
+  for (let i = 0; i < parsedRaw.core.length; i++) {
+    const row = parseAllocation(parsedRaw.core[i], `core[${i}]`, issues, today)
     if (!row) return { ok: false, issues }
     core.push(row)
   }
   const research: ResearchPosition[] = []
-  for (let i = 0; i < raw.research.length; i++) {
-    const row = parseResearch(raw.research[i], `research[${i}]`, issues, today)
+  for (let i = 0; i < parsedRaw.research.length; i++) {
+    const row = parseResearch(parsedRaw.research[i], `research[${i}]`, issues, today)
     if (!row) return { ok: false, issues }
     research.push(row)
   }
   if (!uniqueIds(core.map(c => c.id), 'core', issues)) return { ok: false, issues }
   if (!uniqueIds(research.map(c => c.id), 'research', issues)) return { ok: false, issues }
 
-  const coreTotalOnly = raw.coreTotalOnly === null ? null : parseMark(raw.coreTotalOnly, 'coreTotalOnly', issues, today)
-  if (raw.coreTotalOnly !== null && !coreTotalOnly) return { ok: false, issues }
+  const coreTotalOnly = parsedRaw.coreTotalOnly === null ? null : parseMark(parsedRaw.coreTotalOnly, 'coreTotalOnly', issues, today)
+  if (parsedRaw.coreTotalOnly !== null && !coreTotalOnly) return { ok: false, issues }
   if (core.length > 0 && coreTotalOnly !== null) {
     issues.push(issue('coreTotalOnly', 'mutex-with-core'))
     return { ok: false, issues }
   }
-  const researchTotalOnly = raw.researchTotalOnly === null ? null : parseMark(raw.researchTotalOnly, 'researchTotalOnly', issues, today)
-  if (raw.researchTotalOnly !== null && !researchTotalOnly) return { ok: false, issues }
+  const researchTotalOnly = parsedRaw.researchTotalOnly === null ? null : parseMark(parsedRaw.researchTotalOnly, 'researchTotalOnly', issues, today)
+  if (parsedRaw.researchTotalOnly !== null && !researchTotalOnly) return { ok: false, issues }
   if (research.length > 0 && researchTotalOnly !== null) {
     issues.push(issue('researchTotalOnly', 'mutex-with-research'))
     return { ok: false, issues }
   }
-  if (raw.researchCompleteAt !== null && !isInstant(raw.researchCompleteAt)) {
+  if (parsedRaw.researchCompleteAt !== null && !isInstant(parsedRaw.researchCompleteAt)) {
     issues.push(issue('researchCompleteAt', 'invalid-instant'))
   }
 
-  const review = raw.review === null ? null : parsePlanReview(raw.review, 'review', issues)
-  if (raw.review !== null && !review) return { ok: false, issues }
+  const review = parsedRaw.review === null ? null : parsePlanReview(parsedRaw.review, 'review', issues)
+  if (parsedRaw.review !== null && !review) return { ok: false, issues }
 
-  if (!Array.isArray(raw.contributions) || raw.contributions.length > 30) {
+  if (!Array.isArray(parsedRaw.contributions) || parsedRaw.contributions.length > 30) {
     issues.push(issue('contributions', 'too-many'))
     return { ok: false, issues }
   }
   const contributions: Contribution[] = []
-  for (let i = 0; i < raw.contributions.length; i++) {
-    const row = parseContribution(raw.contributions[i], `contributions[${i}]`, issues)
+  for (let i = 0; i < parsedRaw.contributions.length; i++) {
+    const row = parseContribution(parsedRaw.contributions[i], `contributions[${i}]`, issues)
     if (!row) return { ok: false, issues }
     contributions.push(row)
   }
   if (!uniqueIds(contributions.map(c => c.id), 'contributions', issues)) return { ok: false, issues }
 
-  if (!Array.isArray(raw.history) || raw.history.length > 100) {
+  if (!Array.isArray(parsedRaw.history) || parsedRaw.history.length > 100) {
     issues.push(issue('history', 'too-many'))
     return { ok: false, issues }
   }
   const history: ReviewRecord[] = []
-  for (let i = 0; i < raw.history.length; i++) {
-    const row = parseHistory(raw.history[i], `history[${i}]`, issues, today)
+  for (let i = 0; i < parsedRaw.history.length; i++) {
+    const row = parseHistory(parsedRaw.history[i], `history[${i}]`, issues, today)
     if (!row) return { ok: false, issues }
     history.push(row)
   }
 
-  if (!Array.isArray(raw.annualReviews) || raw.annualReviews.length > 20) {
+  if (!Array.isArray(parsedRaw.annualReviews) || parsedRaw.annualReviews.length > 20) {
     issues.push(issue('annualReviews', 'too-many'))
     return { ok: false, issues }
   }
   const annualReviews: AnnualReview[] = []
-  for (let i = 0; i < raw.annualReviews.length; i++) {
-    const row = parseAnnual(raw.annualReviews[i], `annualReviews[${i}]`, issues)
+  for (let i = 0; i < parsedRaw.annualReviews.length; i++) {
+    const row = parseAnnual(parsedRaw.annualReviews[i], `annualReviews[${i}]`, issues)
     if (!row) return { ok: false, issues }
     annualReviews.push(row)
   }
@@ -1018,11 +1023,11 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   if (!uniqueIds(allIds, 'history+annualReviews', issues)) return { ok: false, issues }
 
   let migration: PlanDocument['migration'] = null
-  if (raw.migration !== null) {
-    if (!isObj(raw.migration) || !expectKeys(raw.migration, ['confirmedAt', 'legacy', 'start'], 'migration', issues)) {
+  if (parsedRaw.migration !== null) {
+    if (!isObj(parsedRaw.migration) || !expectKeys(parsedRaw.migration, ['confirmedAt', 'legacy', 'start'], 'migration', issues)) {
       return { ok: false, issues }
     }
-    const migrationRaw = raw.migration as Record<string, unknown>
+    const migrationRaw = parsedRaw.migration as Record<string, unknown>
     if (!isInstant(migrationRaw.confirmedAt)) issues.push(issue('migration.confirmedAt', 'invalid-instant'))
     const parseSrc = (key: 'legacy' | 'start'): { fingerprint: string; imported: boolean } | null => {
       const src = migrationRaw[key]
@@ -1048,10 +1053,10 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     }
   }
 
-  if (!isObj(raw.notifications) || !expectKeys(raw.notifications, ['ownerWeeklyEnabled'], 'notifications', issues)) {
+  if (!isObj(parsedRaw.notifications) || !expectKeys(parsedRaw.notifications, ['ownerWeeklyEnabled'], 'notifications', issues)) {
     return { ok: false, issues }
   }
-  if (typeof raw.notifications.ownerWeeklyEnabled !== 'boolean') {
+  if (typeof parsedRaw.notifications.ownerWeeklyEnabled !== 'boolean') {
     issues.push(issue('notifications.ownerWeeklyEnabled', 'invalid-boolean'))
   }
 
@@ -1059,14 +1064,14 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
 
   const value: PlanDocument = {
     schemaVersion: PLAN_SCHEMA_VERSION,
-    id: raw.id as string,
-    localRevision: raw.localRevision as number,
-    createdAt: raw.createdAt as Instant,
-    updatedAt: raw.updatedAt as Instant,
+    id: parsedRaw.id as string,
+    localRevision: parsedRaw.localRevision as number,
+    createdAt: parsedRaw.createdAt as Instant,
+    updatedAt: parsedRaw.updatedAt as Instant,
     wizard: {
-      nextStep: raw.wizard.nextStep as 1 | 2 | 3 | 4,
-      completed: raw.wizard.completed as boolean,
-      skippedSteps: [...(raw.wizard.skippedSteps as (1 | 2 | 3 | 4)[])],
+      nextStep: parsedRaw.wizard.nextStep as 1 | 2 | 3 | 4,
+      completed: parsedRaw.wizard.completed as boolean,
+      skippedSteps: [...(parsedRaw.wizard.skippedSteps as (1 | 2 | 3 | 4)[])],
     },
     assessment,
     funding: {
@@ -1089,13 +1094,13 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     coreTotalOnly,
     research,
     researchTotalOnly,
-    researchCompleteAt: raw.researchCompleteAt as Instant | null,
+    researchCompleteAt: parsedRaw.researchCompleteAt as Instant | null,
     review,
     contributions,
     history,
     annualReviews,
     migration,
-    notifications: { ownerWeeklyEnabled: raw.notifications.ownerWeeklyEnabled as boolean },
+    notifications: { ownerWeeklyEnabled: parsedRaw.notifications.ownerWeeklyEnabled as boolean },
   }
   return { ok: true, value }
 }

@@ -1,17 +1,48 @@
-// 持仓行的两组附加字段：定价币种 / 市场（组合视图用），研究持仓的「关联候选」与决策记录摘要。
-import React from 'react'
+// 持仓行附加字段：定价币种 / 市场 / 行业，原币市值·成本·份额，研究持仓「关联候选」。
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { latestDecision } from '../../candidates/alertRules'
 import { MARKET_LABEL as CANDIDATE_MARKET_LABEL } from '../../candidates/markets'
 import { DECISION_ACTIONS, type CandidateItem } from '../../candidates/validation'
-import { CURRENCY_LABEL, MARKET_LABEL, resolveExposure, SOURCE_LABEL, candidateVenue } from '../exposure'
-import type { Allocation, Day, Exposure, ExposureCurrency, ExposureMarket, ResearchPosition } from '../types'
-import { EXPOSURE_CURRENCIES, EXPOSURE_MARKETS } from '../types'
+import { cnyPer, fxSourceLabel, loadFxTable } from '../../../utils/fx'
+import {
+  CURRENCY_LABEL,
+  MARKET_LABEL,
+  resolveExposure,
+  SOURCE_LABEL,
+  candidateVenue,
+  type SectorLookup,
+} from '../exposure'
+import { formatFxRate, holdingFxFromRate, markFromHolding, pnlCnyFen, perSharePrice } from '../holdingMath'
+import { fenToYuan, normalizeYuanInput } from '../money'
+import type {
+  Allocation,
+  Day,
+  Exposure,
+  ExposureCurrency,
+  ExposureMarket,
+  Holding,
+  HoldingCurrency,
+  Instant,
+  ResearchPosition,
+} from '../types'
+import { EXPOSURE_CURRENCIES, EXPOSURE_MARKETS, HOLDING_CURRENCIES } from '../types'
 
-type Row = Pick<Allocation, 'id' | 'label' | 'exposure'> & Partial<Pick<ResearchPosition, 'instrument' | 'candidateRef'>>
+type Row = Pick<Allocation, 'id' | 'label' | 'exposure'> &
+  Partial<Pick<ResearchPosition, 'instrument' | 'candidateRef'>> & { riskTags?: string[] }
 
-export function ExposureFields({ row, onChange }: { row: Row; onChange: (next: Exposure) => void }): JSX.Element {
-  const auto = resolveExposure({ ...row, exposure: { currency: null, market: null, sector: null } })
+const HOLDING_CCY_LABEL: Record<HoldingCurrency, string> = { CNY: '人民币', USD: '美元', HKD: '港币' }
+
+export function ExposureFields({
+  row,
+  onChange,
+  sectorLookup,
+}: {
+  row: Row
+  onChange: (next: Exposure) => void
+  sectorLookup?: SectorLookup
+}): JSX.Element {
+  const auto = resolveExposure({ ...row, exposure: { currency: null, market: null, sector: null } }, sectorLookup)
   const autoText = (value: string | null, source: keyof typeof SOURCE_LABEL): string =>
     value ? `自动：${value}（${SOURCE_LABEL[source]}）` : '未标注'
   return (
@@ -44,6 +75,188 @@ export function ExposureFields({ row, onChange }: { row: Row; onChange: (next: E
           ))}
         </select>
       </label>
+      <label className="ip-field">
+        <span>行业</span>
+        <input
+          value={row.exposure.sector ?? ''}
+          placeholder={auto.sector ? autoText(auto.sector, auto.sectorSource) : '未标注'}
+          maxLength={32}
+          onChange={e => {
+            const raw = e.target.value.trim()
+            onChange({ ...row.exposure, sector: raw.length >= 1 ? raw.slice(0, 32) : null })
+          }}
+        />
+      </label>
+    </div>
+  )
+}
+
+type HoldingRow = { id: string; label: string; holding: Holding | null; mark: Allocation['mark'] }
+
+/** 原币市值 / 成本 / 份额；「保存并折算」按汇率表写入人民币 mark。 */
+export function HoldingDetailFields({
+  row,
+  today,
+  now,
+  onSave,
+}: {
+  row: HoldingRow
+  today: Day
+  now: Instant
+  onSave: (holding: Holding | null, mark: Allocation['mark']) => Promise<void>
+}): JSX.Element {
+  const h = row.holding
+  const [currency, setCurrency] = useState<HoldingCurrency>(h?.currency ?? 'CNY')
+  const [amount, setAmount] = useState(h?.amount ?? '')
+  const [cost, setCost] = useState(h?.cost ?? '')
+  const [shares, setShares] = useState(h?.shares ?? '')
+  const [asOf, setAsOf] = useState(row.mark.asOf ?? today)
+  const [manualRate, setManualRate] = useState(h?.fx?.source === 'manual' ? h.fx.rate : '')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  const avg = h?.cost && h.shares ? perSharePrice(h.cost, h.shares) : null
+  const last = h?.amount && h.shares ? perSharePrice(h.amount, h.shares) : null
+  const pnlFen = pnlCnyFen(row.mark, h)
+
+  const clearHolding = async (): Promise<void> => {
+    setError('')
+    await onSave(null, row.mark)
+  }
+
+  const save = async (): Promise<void> => {
+    setError('')
+    const amountYuan = amount.trim() ? normalizeYuanInput(amount) : null
+    if (amount.trim() && !amountYuan) {
+      setError('原币市值无效')
+      return
+    }
+    const costYuan = cost.trim() ? normalizeYuanInput(cost) : null
+    if (cost.trim() && !costYuan) {
+      setError('成本无效')
+      return
+    }
+    const sharesVal = shares.trim() || null
+    if (sharesVal && !/^(0|[1-9]\d{0,11})(\.\d{1,4})?$/.test(sharesVal)) {
+      setError('份额最多 4 位小数')
+      return
+    }
+    if (amountYuan && !asOf) {
+      setError('请填写估值日期')
+      return
+    }
+    if (asOf && asOf > today) {
+      setError('估值日期不能晚于今天')
+      return
+    }
+    if (!amountYuan && !costYuan && !sharesVal) {
+      await clearHolding()
+      return
+    }
+    setBusy(true)
+    try {
+      let fx: Holding['fx'] = null
+      if (currency !== 'CNY') {
+        if (manualRate.trim()) {
+          const raw = manualRate.trim()
+          const rate = /^(0|[1-9]\d{0,3})(\.\d{1,8})?$/.test(raw) && /[1-9]/.test(raw) ? raw : formatFxRate(Number(raw))
+          if (!rate) {
+            setError('手填汇率无效')
+            return
+          }
+          fx = holdingFxFromRate(rate, asOf || today, 'manual')
+        } else {
+          const table = await loadFxTable()
+          const quote = cnyPer(table.data, currency, asOf || null)
+          if (!quote) {
+            setError(`汇率表没有 ${currency}`)
+            return
+          }
+          const rate = formatFxRate(quote.cny)
+          if (!rate) {
+            setError('汇率无法格式化')
+            return
+          }
+          const source = quote.source === 'identity' ? 'manual' : (quote.source as NonNullable<Holding['fx']>['source'])
+          fx = holdingFxFromRate(rate, (quote.date as Day) || asOf || today, source)
+        }
+      }
+      const holding: Holding = {
+        currency,
+        amount: amountYuan,
+        cost: costYuan,
+        shares: sharesVal,
+        fx,
+      }
+      const marked = markFromHolding(holding, (asOf || today) as Day, now)
+      if (!marked.ok) {
+        setError(marked.reason === 'missing-fx' ? '外币市值需要汇率' : '折算失败')
+        return
+      }
+      await onSave(holding, marked.mark)
+    } catch {
+      setError('读取汇率表失败')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="ip-holding-fields">
+      <p className="ip-muted">
+        原币明细可选。填了外币市值后点「保存并折算」，按统一汇率表写入人民币市值（仍可在上方改人民币市值）。
+        {h?.fx ? ` 当前汇率 1 ${HOLDING_CCY_LABEL[h.currency]} = ${h.fx.rate} 元（${fxSourceLabel(h.fx.source)}，${h.fx.asOf}）。` : ''}
+        {avg ? ` 均价 ${avg}。` : ''}
+        {last ? ` 现价 ${last}。` : ''}
+        {pnlFen !== null ? ` 人民币盈亏 ${pnlFen >= 0n ? '+' : '−'}${fenToYuan(pnlFen < 0n ? -pnlFen : pnlFen)} 元。` : ''}
+      </p>
+      <label className="ip-field">
+        <span>原币</span>
+        <select value={currency} onChange={e => setCurrency(e.target.value as HoldingCurrency)}>
+          {HOLDING_CURRENCIES.map(c => (
+            <option key={c} value={c}>
+              {HOLDING_CCY_LABEL[c]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="ip-field">
+        <span>原币市值</span>
+        <input inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value)} />
+      </label>
+      <label className="ip-field">
+        <span>原币成本（含费用）</span>
+        <input inputMode="decimal" value={cost} onChange={e => setCost(e.target.value)} />
+      </label>
+      <label className="ip-field">
+        <span>份额 / 股数</span>
+        <input inputMode="decimal" value={shares} onChange={e => setShares(e.target.value)} />
+      </label>
+      <label className="ip-field">
+        <span>原币估值日期</span>
+        <input type="date" value={asOf} max={today} onChange={e => setAsOf(e.target.value)} />
+      </label>
+      {currency !== 'CNY' && (
+        <label className="ip-field">
+          <span>手填汇率（留空则用汇率表；1 原币 = ? 元）</span>
+          <input inputMode="decimal" value={manualRate} onChange={e => setManualRate(e.target.value)} placeholder="例如 7.10" />
+        </label>
+      )}
+      <div className="ip-actions">
+        <button type="button" className="tool-btn ip-btn" disabled={busy} onClick={() => void save()}>
+          保存并折算
+        </button>
+        {h && (
+          <button type="button" className="tool-btn ip-btn" disabled={busy} onClick={() => void clearHolding()}>
+            清除原币明细
+          </button>
+        )}
+      </div>
+      {error && (
+        <p className="ip-error" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

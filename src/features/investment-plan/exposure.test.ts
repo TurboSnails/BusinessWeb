@@ -52,7 +52,14 @@ describe('inferExposureFromName', () => {
 describe('resolveExposure', () => {
   it('本人标注优先于交易地与名称；各维度分别取', () => {
     const r = resolveExposure({ label: '标普500', exposure: { currency: null, market: 'other', sector: null } })
-    expect(r).toEqual({ currency: 'USD', currencySource: 'name', market: 'other', marketSource: 'manual' })
+    expect(r).toEqual({
+      currency: 'USD',
+      currencySource: 'name',
+      market: 'other',
+      marketSource: 'manual',
+      sector: '宽基 / 未分行业',
+      sectorSource: 'name',
+    })
   })
   it('研究持仓按关联候选的交易地：纳指 / 非标普都算美股', () => {
     expect(resolveExposure({ label: '英伟达', exposure: none, instrument: null, candidateRef: { market: 'ndx', code: 'NVDA' } })).toMatchObject({
@@ -91,8 +98,29 @@ describe('selectExposure', () => {
       ['unknown', 1000],
     ])
     expect(v.foreignBps).toBe(3000)
-    expect(v.inferred).toEqual(['沪深300', '标普500', '腾讯'])
+    expect(v.inferred).toEqual(['沪深300', '标普500', '股票类', '腾讯'])
     expect(v.byCurrency.find(b => b.key === 'unknown')?.labels).toEqual(['股票类'])
+    expect(v.bySector.map(b => [b.key, b.bps])).toEqual([
+      ['宽基 / 未分行业', 9000],
+      ['unknown', 1000],
+    ])
+  })
+
+  it('行业本人标注优先；研究持仓可按公司索引补行业', () => {
+    const lookup = new Map([['hk:00700', '资讯科技业']])
+    const v = selectExposure(
+      plan(
+        [core('股票类', '100.00', { currency: 'CNY', market: 'cn', sector: '消费' })],
+        [research('腾讯', '100.00', { candidateRef: { market: 'hk', code: '00700' } })],
+      ),
+      lookup,
+    )
+    expect(v.state).toBe('ok')
+    if (v.state !== 'ok') return
+    expect(v.bySector.map(b => [b.key, b.bps])).toEqual([
+      ['消费', 5000],
+      ['资讯科技业', 5000],
+    ])
   })
 
   it('缺金额的行不计入并列出；全部缺金额时为 empty', () => {

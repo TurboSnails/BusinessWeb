@@ -1,7 +1,11 @@
 // 站长计划云同步：鉴权 / 校验 / ETag CAS。可注入 env/fetch；禁止日志输出 body/金额/token。
 import { timingSafeEqual } from 'node:crypto'
-import { downgradePlanDocumentToV1, parsePlanDocument } from '../src/features/investment-plan/validation.js'
-import { MAX_PLAN_V2_BYTES, type PlanDocument } from '../src/features/investment-plan/types.js'
+import {
+  downgradePlanDocumentToV1,
+  downgradePlanDocumentToV2,
+  parsePlanDocument,
+} from '../src/features/investment-plan/validation.js'
+import { MAX_PLAN_V3_BYTES, type PlanDocument } from '../src/features/investment-plan/types.js'
 
 type HeaderValue = string | string[] | undefined
 type Request = {
@@ -26,8 +30,8 @@ export interface PlanSyncDeps {
 
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 const DEFAULT_ORIGIN = 'https://business-web-black.vercel.app'
-/** document 使用 v2 上限，另留 1 KiB 包装开销。 */
-const MAX_WRAPPER_BYTES = MAX_PLAN_V2_BYTES + 1024
+/** document 使用 v3 上限，另留 1 KiB 包装开销。 */
+const MAX_WRAPPER_BYTES = MAX_PLAN_V3_BYTES + 1024
 
 function header(req: Request, name: string): string {
   const v = req.headers[name] ?? req.headers[name.toLowerCase()]
@@ -206,7 +210,7 @@ export function createPlanSyncHandler(deps: PlanSyncDeps) {
       if (!object(documentPayload)) {
         return res.status(400).json({ error: '计划文档无效' })
       }
-      if (documentBytes(documentPayload) > MAX_PLAN_V2_BYTES) {
+      if (documentBytes(documentPayload) > MAX_PLAN_V3_BYTES) {
         return res.status(413).json({ error: '同步数据过大' })
       }
       const parsed = parsePlanDocument(documentPayload)
@@ -237,16 +241,29 @@ export function createPlanSyncHandler(deps: PlanSyncDeps) {
         const stored = validateCloudDocument(row.payload)
         if (!stored) return res.status(502).json({ error: '云端数据结构无效，请检查数据库迁移' })
         let responseDocument = stored.raw
-        if (stored.raw.schemaVersion === 2 && maxSchemaVersion < 2) {
-          const downgraded = downgradePlanDocumentToV1(stored.value)
-          if (!downgraded.ok) {
-            return res.status(426).json({
-              error: '云端计划需要新版客户端才能读取',
-              code: 'needs-newer-client',
-              requiredSchemaVersion: 2,
-            })
+        const storedVersion = Number(stored.raw.schemaVersion)
+        if (Number.isFinite(storedVersion) && storedVersion > maxSchemaVersion) {
+          if (maxSchemaVersion < 2) {
+            const downgraded = downgradePlanDocumentToV1(stored.value)
+            if (!downgraded.ok) {
+              return res.status(426).json({
+                error: '云端计划需要新版客户端才能读取',
+                code: 'needs-newer-client',
+                requiredSchemaVersion: downgraded.reason === 'v3-only-data' ? 3 : 2,
+              })
+            }
+            responseDocument = downgraded.value
+          } else {
+            const downgraded = downgradePlanDocumentToV2(stored.value)
+            if (!downgraded.ok) {
+              return res.status(426).json({
+                error: '云端计划需要新版客户端才能读取',
+                code: 'needs-newer-client',
+                requiredSchemaVersion: 3,
+              })
+            }
+            responseDocument = downgraded.value
           }
-          responseDocument = downgraded.value
         }
         setRevisionHeaders(res, revision)
         return res.status(200).json({ schemaVersion: 1, document: responseDocument })

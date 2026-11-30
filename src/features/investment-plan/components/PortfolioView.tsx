@@ -1,13 +1,27 @@
-// 组合视图：币种敞口、市场敞口、历史情景压力测试。只读，数据全部来自本页计划。
-import React from 'react'
-import { CURRENCY_LABEL, MARKET_LABEL, selectExposure, selectStress, type Bucket } from '../exposure'
-import { bpsToPercent, fenToYuan } from '../money'
+// 组合视图：币种 / 市场 / 行业敞口、持仓盈亏、历史情景压力测试。只读。
+import React, { useEffect, useState } from 'react'
+import { loadDataJson } from '../../../utils/dataJson'
+import type { CompanyIndexEntry } from '../../../data/siteMap'
+import {
+  CURRENCY_LABEL,
+  MARKET_LABEL,
+  selectExposure,
+  selectStress,
+  type Bucket,
+  type SectorLookup,
+} from '../exposure'
+import { fenToYuan, bpsToPercent } from '../money'
 import type { ExposureCurrency, ExposureMarket, PlanDocument } from '../types'
 
 const pctText = (bps: number): string => `${bpsToPercent(Math.round(bps / 10) * 10)}%`
 const yuanText = (fen: bigint): string => {
   const [int, frac] = fenToYuan(fen).split('.')
   return `${int.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}.${frac}`
+}
+const signedFen = (fen: bigint | null): string => {
+  if (fen === null) return '—'
+  const abs = fen < 0n ? -fen : fen
+  return `${fen > 0n ? '+' : fen < 0n ? '−' : ''}${yuanText(abs)}`
 }
 const signed = (n: number | null): string => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n * 100).toFixed(1)}%`)
 
@@ -46,8 +60,32 @@ function BucketTable<K extends string>({
   )
 }
 
+async function loadSectorLookup(): Promise<SectorLookup> {
+  const data = await loadDataJson<{ items?: CompanyIndexEntry[] }>('company-index.json')
+  const map = new Map<string, string>()
+  for (const e of data.items ?? []) {
+    if (e.s) map.set(`${e.m}:${e.c}`, e.s)
+  }
+  return map
+}
+
 export function PortfolioView({ doc }: { doc: PlanDocument }): JSX.Element {
-  const view = selectExposure(doc)
+  const [lookup, setLookup] = useState<SectorLookup | undefined>(undefined)
+  useEffect(() => {
+    let cancelled = false
+    loadSectorLookup().then(
+      m => {
+        if (!cancelled) setLookup(m)
+      },
+      () => {
+        if (!cancelled) setLookup(new Map())
+      },
+    )
+    return () => {
+      cancelled = true
+    }
+  }, [])
+  const view = selectExposure(doc, lookup)
   const stress = view.state === 'ok' ? selectStress(doc) : null
   return (
     <section className="ip-portfolio" aria-labelledby="ip-portfolio-title">
@@ -55,7 +93,7 @@ export function PortfolioView({ doc }: { doc: PlanDocument }): JSX.Element {
         组合视图
       </h2>
       <p className="ip-muted">
-        投资资产 = 配置类别 + 研究持仓，应急备用金不算。金额是你按估值日折好的人民币，本页不换汇；这里只是把同一批金额按定价币种和市场重新分组。
+        投资资产 = 配置类别 + 研究持仓，应急备用金不算。分组用的是人民币市值（mark）；原币明细经汇率表折算后写入 mark。
         币种看的是资产价格由哪种货币决定：港币与美元挂钩，黄金虽用人民币交易，金价按美元定价。
       </p>
       {view.state === 'empty' ? (
@@ -72,9 +110,42 @@ export function PortfolioView({ doc }: { doc: PlanDocument }): JSX.Element {
           </p>
           <BucketTable<ExposureCurrency> caption="按定价币种" buckets={view.byCurrency} labelOf={k => CURRENCY_LABEL[k]} />
           <BucketTable<ExposureMarket> caption="按市场" buckets={view.byMarket} labelOf={k => MARKET_LABEL[k]} />
+          <BucketTable<string> caption="按行业" buckets={view.bySector} labelOf={k => k} />
+          {view.holdings.some(h => h.holding) && (
+            <table className="ip-table">
+              <caption>持仓成本与盈亏（有原币明细的行）</caption>
+              <thead>
+                <tr>
+                  <th scope="col">名称</th>
+                  <th scope="col">原币市值</th>
+                  <th scope="col">成本</th>
+                  <th scope="col">份额</th>
+                  <th scope="col">人民币盈亏</th>
+                </tr>
+              </thead>
+              <tbody>
+                {view.holdings
+                  .filter(h => h.holding)
+                  .map(h => (
+                    <tr key={h.id}>
+                      <th scope="row">{h.label}</th>
+                      <td className="ip-num">
+                        {h.holding?.amount ?? '—'}
+                        {h.holding ? ` ${h.holding.currency}` : ''}
+                      </td>
+                      <td className="ip-num">{h.holding?.cost ?? '—'}</td>
+                      <td className="ip-num">{h.holding?.shares ?? '—'}</td>
+                      <td className={h.pnlCnyFen == null ? undefined : h.pnlCnyFen < 0n ? 'is-down' : 'is-up'}>
+                        {signedFen(h.pnlCnyFen)}
+                      </td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          )}
           {view.inferred.length > 0 && (
             <p className="ip-muted">
-              按证券交易地或名称推断的：{view.inferred.join('、')}。不对的话，在「配置类别」里逐行改「定价币种 / 市场」。
+              按证券交易地、公司库行业或名称推断的：{view.inferred.join('、')}。不对的话，在「配置类别」里逐行改标注。
             </p>
           )}
           {view.byCurrency.some(b => b.key === 'unknown') && (

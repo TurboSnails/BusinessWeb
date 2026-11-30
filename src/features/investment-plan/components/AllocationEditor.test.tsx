@@ -374,6 +374,6 @@ describe('AllocationEditor 关联候选与敞口（6.3 / 6.5）', () => {
     const s = setup()
     await user.click(screen.getByText(/主动（研究）持仓/))
     await user.selectOptions(screen.getByLabelText(/定价币种/), 'HKD')
-    await waitFor(() => expect(s.doc.research[0].exposure).toEqual({ currency: 'HKD', market: null }))
+    await waitFor(() => expect(s.doc.research[0].exposure).toEqual({ currency: 'HKD', market: null, sector: null }))
   })
 })

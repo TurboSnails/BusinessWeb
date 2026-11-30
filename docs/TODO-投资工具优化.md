@@ -46,7 +46,10 @@
   - [ ] 东财股池一个产物多处读（方案，未做）：现有 12 处各自请求 `push2ex.eastmoney.com/getTopic{ZT,ZB,DT}Pool`、`getYesterdayZTPool`——`server/daily-analysis.mjs`（含 `daily-backfill.mjs`、`market-sentiment-sources.mjs`）、`market-mood`、`ths-mood`、`kpl-daban / review / plates / auction / timeline / stock`、`cn-market-data`、`limitdown-forward-record`。① 新建 `scripts/lib/em-pools.mjs`：`fetchPools(date, kinds)` 统一做 `rc=0`、`qdate===date`、`tc===rows.length` 校验，返回原始行（各脚本现有 `mapZt/mapZb/mapDt/mapYzt` 不动）；② 每日分析工作流（链条最前，Vercel Cron 16:00 / 18:00）把当天四个池原样写进 `data-raw/em-pools/YYYY-MM-DD.json`（`{date, fetchedAt, complete, pools}`）随数据提交；③ `loadPools(date)`：存档存在且 `complete` 就读存档，否则现取并在本任务里补写；下游 `workflow_run` 任务都是 `ref: main` 检出，能读到；④ 好处：一天一份口径（现在同日各页涨停家数可能不同）、东财只给当天的数据有了存档（11-25 那种整天缺档可以从存档补）、股池请求从「每个脚本每次运行各取一遍」降到每天一组。验收：`push2ex` 只出现在 lib 里；同一天 market-mood / ths-mood / kpl-daban / daily-analysis 的涨停、炸板、跌停家数一致。
   - [ ] 价格一份为准（方案，未做）：以贵州茅台为例，`src/data/companyMarketSnapshot.json`（结构化 price + date + provider，11-27 1472.36）是源，`public/data/cn.json` 价格锚点是它的字符串副本「1,472.36 元（2026-11-27T16:14…）」，`company-valuations/cn.json` `price` 再抄一份（`source: snap-cn`），`dcf-prefill.json` 自己另取（11-30 1465.5，日期和数都不同），`lynch.json` 存由价格算出的 PE。① 主数据（3.1 键）下只留 `companyMarketSnapshot` 一份 `close + closeDate + provider`；② `dcf-prefill` 改读它，确需当日价时写 `live: {price, at}`，不覆盖 close；③ `cn/hk/us/adr.json` 的价格锚点改为渲染时从快照取（3.2 外壳完成后去掉字符串字段）；④ 估值层只存 `priceRef: {key, closeDate}`。验收：同一证券在各文件的价格日期一致，或差异显式标为 `live`。
 - [ ] 3.6 **单位修正**：jixing-table 同行 `dp=3.51`（%）与 `roe=0.0983`（小数）；ths-tab-etf `flow` 单位元、etf-flow `flow_all` 单位亿元；ths-tab-hk `south.history.net` 百万港元只写在注释里；研究档案 `scenarios[].price` 存成「9.3 元」字符串约 3000 处、`"[MISSING]（未认证）"` 579 处。
-- [ ] 3.7 **覆盖缺口**：QDII/LOF 场内溢价、IOPV、基金净值日更（L-112 要用）；统一汇率表（dcf-prefill 报 RUB/USD 404，ths-tab-hk 内嵌 0.8558）；分红拆股只覆盖 40 个代码。
+- [x] 3.7 **覆盖缺口**：QDII/LOF 场内溢价、IOPV、基金净值日更（L-112 要用）；统一汇率表（dcf-prefill 报 RUB/USD 404，ths-tab-hk 内嵌 0.8558）；分红拆股只覆盖 40 个代码。
+  - 2026-12-01：`public/data/fx.json`（CFETS 中间价为主，ECB / Yahoo 补缺）+ `scripts/lib/fx-core.mjs` / `scripts/lib/fx.mjs` / `src/utils/fx.ts`；`qdii-funds.json` 21 只（含 159920、159687），场内收盘 / IOPV / 净值 / 同日溢价 / 申购状态；`corporate-actions.json` 覆盖研究池 1661 只（covered 1660），脚本与前端读取器 `corporate-actions-reader.mjs` / `src/utils/corporateActions.ts`。三者挂进 `company-refresh.yml` 日更（主数据重建之后）。
+  - [ ] 调用点尚未迁到共享汇率表（其他 worker 负责，勿改）：`scripts/dcf-prefill.mjs` 仍直打 frankfurter（RUB/USD 等）；`scripts/ths-hk.mjs` / `ths-hk-lib.mjs` 用东财 `120.HKDCNYC` 当日中间价（历史内嵌约 0.8558 的口径应改读 `fx.json`）。
+  - [ ] 来源风险：QDII 依赖腾讯行情字段与天天基金净值（非官方）；公司行动依赖 Yahoo chart events（601059 无数据）。
 
 ### 第四步：估值对账（依赖 3.1）
 
@@ -101,7 +104,8 @@
   - [ ] 遗留：交易前检查单 / 冷静期在「我的计划」与候选池都没有对应功能（示例页刷新即清空），是否要在候选池决策记录里加「冷静期」需要再定。
 - [x] 6.5 **组合视图**：「我的计划」只能记人民币（`money.ts:5`），没有成本、盈亏、份额，没有按市场 / 币种 / 行业的敞口。先加币种与市场敞口（可复用 `features/plan/currencyExposure.ts`、`stressTest.ts`）。
   - 2026-12-01 完成第一步（币种与市场敞口）：配置类别与研究持仓可标注定价币种（人民币 / 美元 / 港币 / 黄金 / 其他外币）与市场；未标注时按交易地或类别名推断并注明来源。「我的计划」新增「组合视图」：按币种、按市场分组（bigint 分、bps），外币占比，未标注 / 只记合计 / 缺金额分别列出；复用 `stressTest.ts` 按当前金额做历史情景压力测试，股票类与个股按市场宽基近似并注明。金额仍是本人折好的人民币，不换汇。
-  - [ ] 遗留：按原币记金额（需要 3.7 的统一汇率表，现在仓库没有可用的静态汇率）；成本、份额、盈亏；行业敞口（需要 3.1 证券主数据的行业字段）；压力测试的个股近似改用个股或行业历史序列。
+  - 2026-12-01 完成遗留：计划文档 schemaVersion 3（`holding` 原币市值/成本/份额/汇率 + `exposure.sector`），v1/v2 无损升级与云同步 `x-plan-max-schema-version` 协商（含旧 v1/v2 解析器往返）；「保存并折算」读 `fx.json`；组合视图加行业分组与持仓盈亏表；行业默认从 `company-index.json` 的 `s` 推断。
+  - [ ] 遗留：压力测试的个股近似仍用市场宽基，尚未改用个股或行业历史序列；证券主数据本身仍无行业字段（继续用公司索引 / 公司库）。
 - [ ] 6.6 **综合估值接收公司参数**：支持 `?market=&code=`，候选池卡片加入口（`links.ts:19-29` 现在只有估值工作台、DCF、网格）。
 
 ### 第七步：信息架构与交互（等 InvestHub 进行中的改动提交后再动首页）

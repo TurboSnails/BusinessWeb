@@ -69,7 +69,7 @@ describe('cloud helpers', () => {
     const put = await cloudPut('https://example.test/api', 'x'.repeat(32), 0, document, fetchPut as unknown as typeof fetch)
     expect(put.ok).toBe(true)
     for (const init of calls) {
-      expect((init.headers as Record<string, string>)['x-plan-max-schema-version']).toBe('2')
+      expect((init.headers as Record<string, string>)['x-plan-max-schema-version']).toBe('3')
     }
   })
 

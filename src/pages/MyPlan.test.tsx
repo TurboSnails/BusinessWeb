@@ -36,6 +36,11 @@ function seedStartWithReview(over: Record<string, unknown> = {}): void {
 }
 
 const fetchSpy = vi.fn()
+/** 组合视图会读 company-index 补行业；除此之外「我的计划」应零网络 */
+const expectNoUnexpectedFetch = () => {
+  const unexpected = fetchSpy.mock.calls.filter(c => !String(c[0]).includes('company-index.json'))
+  expect(unexpected).toEqual([])
+}
 
 beforeEach(() => {
   fetchSpy.mockReset()
@@ -86,9 +91,9 @@ describe('MyPlan', () => {
     expect(screen.getAllByRole('heading', { level: 1, name: '我的计划与持仓' })).toHaveLength(1)
     const tabs = screen.getByRole('navigation', { name: '同组页面' })
     expect(within(tabs).getAllByRole('link').map(a => [a.getAttribute('href'), a.textContent])).toEqual([
-      ['/first-book', '我的书'],
       ['/invest/my-plan', '我的计划与持仓'],
       ['/investment-plan-2026', '2026 投资计划（作者示例）'],
+      ['/money-freedom', '财富自由计算器'],
     ])
     expect(within(tabs).getByRole('link', { name: '我的计划与持仓' }).getAttribute('aria-current')).toBe('page')
   })
@@ -148,7 +153,7 @@ describe('MyPlan', () => {
     expect(screen.queryByText(/今天没有例行检查待办/)).toBeNull()
     expect(screen.getAllByText(/三笔投资预算未确认|应急需求或备用金/).length).toBeGreaterThan(0)
     expect(document.body.textContent).not.toMatch(/立即买入|马上买|需买入|需卖出/)
-    expect(fetchSpy).not.toHaveBeenCalled()
+    expectNoUnexpectedFetch()
   })
 
   it('迁移预览：默认值不自动导入金额；确认文案；取消无写入；旧键不变', async () => {
@@ -387,7 +392,7 @@ describe('MyPlan', () => {
       startConsumed: false,
       legacySections: ['cap'],
     })
-    expect(fetchSpy).not.toHaveBeenCalled()
+    expectNoUnexpectedFetch()
   })
 
   it('从旧页入口进来但还没有计划：打开建计划预览', async () => {
