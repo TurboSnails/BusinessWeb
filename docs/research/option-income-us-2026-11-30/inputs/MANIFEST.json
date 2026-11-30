@@ -1,0 +1,92 @@
+{
+  "PUT_History.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/PUT_History.csv",
+    "downloaded_utc": "2026-11-30T00:33:40Z",
+    "sha256": "4aa14b155892f71f26a3067cac5b208703b1350ba46dd7220253bb5d8942f578",
+    "bytes": 114480
+  },
+  "BXM_History.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/BXM_History.csv",
+    "downloaded_utc": "2026-11-30T00:33:41Z",
+    "sha256": "dcb518fe88d45c8205faa08186f53fa9d0299357f930e5021c5a9de34d4acadf",
+    "bytes": 139864
+  },
+  "BXMD_History.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/BXMD_History.csv",
+    "downloaded_utc": "2026-11-30T00:33:42Z",
+    "sha256": "e00de712eab76ac0d715fb7f78fb659b4c4dcf862d22e2e80749498e57c76f39",
+    "bytes": 229053
+  },
+  "CNDR_History.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/CNDR_History.csv",
+    "downloaded_utc": "2026-11-30T00:33:43Z",
+    "sha256": "ccbdf67fae699a5cdb5fdbc4b46b3bf3a27b5da04e28acefe6319b3fbc657ff9",
+    "bytes": 223858
+  },
+  "CMBO_History.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/CMBO_History.csv",
+    "downloaded_utc": "2026-11-30T00:33:43Z",
+    "sha256": "a51946b925434fd4869d3effc04a4f17b6c397a4dbd36fbb014046a0078396ce",
+    "bytes": 227997
+  },
+  "CLL_History.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/CLL_History.csv",
+    "downloaded_utc": "2026-11-30T00:33:44Z",
+    "sha256": "bf754f4af44a2bd96c2d71ba909bb978ea00ef03a939fe8bd54f46a7e88be4a5",
+    "bytes": 101861
+  },
+  "BXY_History.csv": {
+    "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/BXY_History.csv",
+    "downloaded_utc": "2026-11-30T00:33:45Z",
+    "sha256": "b3043d6c69b4595d155cc8d4748f0376ac63728b8af4880475b76ea32ce5613a",
+    "bytes": 217171
+  },
+  "cboe_monthend_1986_2019.xls": {
+    "url": "http://web.archive.org/web/20201112035512id_/http://www.cboe.com/micro/buywrite/monthendpricehistory.xls",
+    "downloaded_utc": "2026-11-30T00:33:50Z",
+    "sha256": "b61fd0dd72a12716f49edfb7d3ddc2a3cae104c65cc0ace59a65785f59ce0b51",
+    "bytes": 129536
+  },
+  "cboe_daily_1986_2019.xls": {
+    "url": "http://web.archive.org/web/20200522024601id_/http://www.cboe.com/micro/buywrite/dailypricehistory.xls",
+    "downloaded_utc": "2026-11-30T00:33:56Z",
+    "sha256": "dc7700221996659effecb0bca7d2cab860a3c16be54a589cb6d097ac19bb531e",
+    "bytes": 1623552
+  },
+  "cboe_PUT_daily_1986_2006.xls": {
+    "url": "http://web.archive.org/web/20200215085901id_/http://cboe.com/micro/put/PUT_86-06.xls",
+    "downloaded_utc": "2026-11-30T00:33:58Z",
+    "sha256": "8636028b43019e5a16e30c0f6b69523dd75fde87e8bd9f146ed5a78abc7dbd85",
+    "bytes": 310784
+  },
+  "SP500TR_yahoo_chart.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESP500TR?period1=0&period2=1800000000&interval=1d&events=div",
+    "downloaded_utc": "2026-11-30T00:33:59Z",
+    "sha256": "11576411cd554a8edbc9c5b80e961ecbf5fdfcf0ccdff8eeb8e673906d381c8c",
+    "bytes": 951813
+  },
+  "JEPI_yahoo_chart.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/JEPI?period1=0&period2=1800000000&interval=1d&events=div",
+    "downloaded_utc": "2026-11-30T00:34:00Z",
+    "sha256": "1271bf706193f6c5fe88a0a155739cb3f05088a2ea0e97ada0f7cdf7b88c7ff9",
+    "bytes": 180894
+  },
+  "QYLD_yahoo_chart.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/QYLD?period1=0&period2=1800000000&interval=1d&events=div",
+    "downloaded_utc": "2026-11-30T00:34:01Z",
+    "sha256": "e2173e2fc3e80eda0c550d6474889d8eca29182936a7b817a0162b3ccde4999c",
+    "bytes": 360597
+  },
+  "XYLD_yahoo_chart.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/XYLD?period1=0&period2=1800000000&interval=1d&events=div",
+    "downloaded_utc": "2026-11-30T00:34:02Z",
+    "sha256": "598dd197b89e5c5f2aebf1c8b3a703939f3331b2acd2247502d5660d242484db",
+    "bytes": 366210
+  },
+  "SPY_yahoo_chart.json": {
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=0&period2=1800000000&interval=1d&events=div",
+    "downloaded_utc": "2026-11-30T00:34:05Z",
+    "sha256": "68c120ced17e34112f19ee365e7ade9f229764b29f2acacc9712c36df2edc7fb",
+    "bytes": 861541
+  }
+}
