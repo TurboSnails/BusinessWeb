@@ -33,6 +33,22 @@ describe('NowPanel', () => {
     expect(screen.queryByTestId('cs-now-cell')).toBeNull()
   })
 
+  it('数据日期：取计分项里最旧的一项并逐项列出（TODO 5.6）', () => {
+    const data = combinedStrategyFixture()
+    data.current.inputs = [
+      { group: '宏观攻守', label: '标普收盘', observedOn: '2026-11-27', dateText: '11 月 27 日', frequency: 'daily', scored: true, status: null },
+      { group: '市场冷热', label: '家庭股票占比', observedOn: '2026-06-30', dateText: '2026 年 6 月 30 日', frequency: 'quarterly', frequencyText: '季频', scored: true, status: 'fresh' },
+      { group: '市场雷达综合档（诊断）', label: '行业宽度', observedOn: '2026-09-30', dateText: '2026 年 9 月 30 日', frequency: 'monthly', frequencyText: '月频', scored: false, status: 'stale' },
+    ]
+    data.current.inputsAsOf = { date: '2026-06-30', labels: ['家庭股票占比'] }
+    wrap(<NowPanel data={data} />)
+    expect(screen.getByTestId('cs-inputs-asof').textContent).toBe('2026 年 6 月 30 日：计分项里最旧的是「家庭股票占比」')
+    const box = screen.getByTestId('cs-dates')
+    expect(box.textContent).toContain('家庭股票占比：2026 年 6 月 30 日（季频）')
+    expect(box.textContent).toContain('市场雷达综合档（诊断）（不进入本页结论）')
+    expect(box.textContent).toContain('行业宽度：2026 年 9 月 30 日（月频，读数较旧）')
+  })
+
   it('偏热时显示纪律与损失预期，不偏热时不显示', () => {
     wrap(<NowPanel data={combinedStrategyFixture()} />)
     const box = screen.getByTestId('cs-discipline')

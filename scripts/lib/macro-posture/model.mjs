@@ -442,7 +442,7 @@ export function buildCurrent(asOf, frame, historical, outer) {
   const dates = [
     ['宏观月度', monthly, 'monthly'], ['宏观周度', weekly, 'weekly'], ['企业债利差', credit, 'monthly'],
     ['标普收盘', spx, 'daily'], ['外圈市场数据', latestOuter, 'daily'],
-  ].map(([label, day, frequency]) => ({ label, date: day ? formatDate(day, frequency) : '暂无读数' }))
+  ].map(([label, day, frequency]) => ({ label, date: day ? formatDate(day, frequency) : '暂无读数', observedOn: day ?? null, frequency }))
   return {
     asOf, ...classified, tactical: frame.tactical, dates,
     headline: `${posture}，${shortRisk}，置信度${{ high: '高', medium: '中', low: '低' }[confidence.level]}。`,

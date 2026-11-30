@@ -100,7 +100,8 @@ export type Current = {
     counts: { positive: number; neutral: number; negative: number }
   }
   /** 各类数据各自的最新日期，如 宏观月度 2026 年 9 月、周度 11 月 14 日当周、标普收盘 11 月 20 日 */
-  dates: { label: string; date: string }[]
+  /** observedOn / frequency 为 2026-12 起新增（TODO 5.6），旧文件没有 */
+  dates: { label: string; date: string; observedOn?: string | null; frequency?: string }[]
   breakers: Breaker[]
   distance: {
     up?: Move

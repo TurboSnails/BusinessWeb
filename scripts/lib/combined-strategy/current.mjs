@@ -134,7 +134,52 @@ export function buildSteps({ macroTier, official, cell, nextReview }) {
   ]
 }
 
-export function buildCurrent({ posture, radar, matrix, today }) {
+/** 市场冷热只用估值与持股拥挤度两个维度（heat.mjs）；雷达其余维度只进雷达综合档，在综合策略里是诊断。 */
+export const HEAT_DIMENSIONS = ['valuation', 'crowding']
+const FREQ_LABEL = { daily: '日频', weekly: '周频', monthly: '月频', quarterly: '季频', irregular: '不定期' }
+/** 宏观攻守 current.dates 的标签 → 是否进入档位计算（外圈只亮预警，不改档位） */
+const POSTURE_SCORED = { 宏观月度: true, 宏观周度: true, 企业债利差: true, 标普收盘: true, 外圈市场数据: false }
+
+/**
+ * 每一项输入的数据日（TODO 5.6）：宏观攻守四类读数 + 市场冷热的计分指标 + 雷达其余计分指标（诊断）。
+ * scored = 进入本页结论（档位或冷热）；页面日期取 scored 里最旧的一项，而不是生成当天。
+ */
+export function buildInputs({ posture, indicators = [] }) {
+  const macro = (posture?.current?.dates ?? []).map(row => ({
+    group: '宏观攻守',
+    label: row.label,
+    observedOn: /^\d{4}-\d{2}-\d{2}$/.test(row.observedOn ?? '') ? row.observedOn : null,
+    dateText: row.date,
+    frequency: row.frequency ?? null,
+    scored: POSTURE_SCORED[row.label] ?? false,
+    status: null,
+  }))
+  const radar = indicators.filter(row => row.inScore).map(row => {
+    const heat = HEAT_DIMENSIONS.includes(row.dimension)
+    return {
+      group: heat ? '市场冷热' : '市场雷达综合档（诊断）',
+      label: row.label,
+      observedOn: row.observedOn ?? null,
+      dateText: row.observedOn ? fullDate(row.observedOn) : '暂无读数',
+      frequency: row.frequency ?? null,
+      frequencyText: FREQ_LABEL[row.frequency] ?? null,
+      scored: heat,
+      status: row.status ?? null,
+      ageDays: row.ageDays ?? null,
+    }
+  })
+  return [...macro, ...radar]
+}
+
+/** 计分输入里最旧的数据日与对应项；缺 ISO 日期的项不参与比较。 */
+export function oldestScored(inputs) {
+  const dated = inputs.filter(row => row.scored && row.observedOn)
+  if (!dated.length) return null
+  const date = dated.map(row => row.observedOn).sort()[0]
+  return { date, labels: dated.filter(row => row.observedOn === date).map(row => row.label) }
+}
+
+export function buildCurrent({ posture, radar, matrix, today, indicators = [] }) {
   const final = posture?.current?.final ?? null
   const macroTier = final?.tier ?? null
   const equityShare = final?.equityShare ?? null
@@ -145,6 +190,9 @@ export function buildCurrent({ posture, radar, matrix, today }) {
   const timeline = posture?.backtest?.timeline ?? []
   const official = buildOfficial(timeline)
   const nextReview = nextReviewDate(today)
+  const inputs = buildInputs({ posture, indicators })
+  const oldest = oldestScored(inputs)
+  const heatOldest = oldestScored(inputs.filter(row => row.group === '市场冷热'))
   return {
     macroTier,
     equityShare,
@@ -156,8 +204,13 @@ export function buildCurrent({ posture, radar, matrix, today }) {
     cell,
     dates: [
       { label: '宏观攻守', date: fullDate(posture.current.asOf) },
-      { label: '市场雷达', date: fullDate(today) },
+      // 市场冷热取计分项里最旧的数据日（季度的家庭配置常落后一个多季度）；拿不到逐项日期时才退回生成日
+      heatOldest
+        ? { label: '市场冷热（最旧一项）', date: fullDate(heatOldest.date) }
+        : { label: '市场雷达（生成日）', date: fullDate(today) },
     ],
+    inputs,
+    inputsAsOf: oldest,
     instruction: buildInstruction({ macroTier, official }),
     steps: buildSteps({ macroTier, official, cell, nextReview }),
     official,

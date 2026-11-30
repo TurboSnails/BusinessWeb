@@ -70,6 +70,20 @@ export type FusionRow = {
   passTrain: boolean | null
 }
 
+/** 一项输入的数据日（TODO 5.6）。scored = 进入本页结论（宏观档位或市场冷热）。 */
+export type InputFreshness = {
+  group: string
+  label: string
+  /** ISO 日期；旧版宏观攻守文件没有逐项 ISO 日期时为 null，只有 dateText */
+  observedOn: string | null
+  dateText: string
+  frequency: string | null
+  frequencyText?: string | null
+  scored: boolean
+  status: string | null
+  ageDays?: number | null
+}
+
 export type CombinedStrategyFile = {
   generatedAt: string
   ruleVersion: 'fusion-v1'
@@ -88,6 +102,10 @@ export type CombinedStrategyFile = {
     cell: MatrixCell | null
     /** 数据日期说明，如 [{ label: '宏观攻守', date: '2026 年 11 月 23 日' }, …] */
     dates: { label: string; date: string }[]
+    /** 每项输入的数据日；2026-12 起新增，旧文件没有 */
+    inputs?: InputFreshness[]
+    /** 计分输入里最旧的数据日（页面日期取它，不取生成日）与对应项 */
+    inputsAsOf?: { date: string; labels: string[] } | null
     /** 一句话指令，如「股票仓位保持在你上限的 85%，本月不用调。」 */
     instruction: string
     /** 这个月要做的事，三条：仓位、做法、下次定档 */

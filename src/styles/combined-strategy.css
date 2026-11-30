@@ -861,3 +861,11 @@
 .cs-return__table { min-width: 860px; }
 .cs-return__limits li { margin: 0 0 6px; }
 .cs-return__table tbody th[scope='row'] { min-width: 8.5rem; }
+
+/* 数据日期：逐项（TODO 5.6） */
+.cs-inputs > summary { cursor: pointer; }
+.cs-inputs__more { margin-left: 8px; text-decoration: underline; text-underline-offset: 2px; }
+.cs-inputs__note { margin: 6px 0; }
+.cs-inputs__group { margin: 6px 0 0; }
+.cs-inputs__title { margin: 6px 0 2px; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); }
+.cs-inputs__group ul { margin: 0; padding-left: 1.2em; list-style: disc; }

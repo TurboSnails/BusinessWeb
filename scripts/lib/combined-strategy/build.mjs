@@ -9,7 +9,7 @@ import { buildWeeklyFusion } from './weekly.mjs'
 
 export function buildCombinedStrategy({
   signals, panel, today, posture, radar, generatedAt, buyholdFull,
-  dailyRows = [], dailyMeta = {},
+  dailyRows = [], dailyMeta = {}, radarIndicators = [],
 }) {
   const lastComplete = monthEnd(today, -1)
   const returns = monthlyReturns(panel, lastComplete)
@@ -19,7 +19,7 @@ export function buildCombinedStrategy({
   const weekly = dailyRows.length
     ? buildWeeklyFusion({ signals, monthlyReturns: returns, dailyRows, end, dailyMeta })
     : null
-  const current = buildCurrent({ posture, radar, matrix, today })
+  const current = buildCurrent({ posture, radar, matrix, today, indicators: radarIndicators })
   const timeline = signals.map(({ d, masters, radar: radarTier, heat, spx }) => ({
     d, macro: masters, radar: radarTier, heat, spx,
   }))

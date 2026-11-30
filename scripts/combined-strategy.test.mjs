@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
-  buildHeadline, buildInstruction, buildOfficial, buildSteps, heatFromRadarCurrent,
-  lastUsTradingDayOfMonth, nextReviewDate,
+  buildCurrent, buildHeadline, buildInputs, buildInstruction, buildOfficial, buildSteps, heatFromRadarCurrent,
+  lastUsTradingDayOfMonth, nextReviewDate, oldestScored,
 } from './lib/combined-strategy/current.mjs'
 import {
   buildFusionVerdict, fusionTier, passAdoptGate, passTrainGate, pickAdopted,
@@ -521,4 +521,52 @@ test('weeklyPerformance：年化波动用 √52，最差一周/一月', () => {
   assert.ok(m.vol > 0)
   assert.ok(m.maxDd < 0)
   assert.ok(m.switchesPerYear > 0)
+})
+
+test('数据日期（TODO 5.6）：页面日期取计分项里最旧的一项，雷达诊断项与外圈不参与', () => {
+  const posture = {
+    current: {
+      asOf: '2026-11-27',
+      final: { tier: 'lean-offense', equityShare: 0.85 },
+      dates: [
+        { label: '宏观月度', date: '2026 年 10 月', observedOn: '2026-10-01', frequency: 'monthly' },
+        { label: '宏观周度', date: '11 月 21 日当周', observedOn: '2026-11-21', frequency: 'weekly' },
+        { label: '企业债利差', date: '2026 年 10 月', observedOn: '2026-10-01', frequency: 'monthly' },
+        { label: '标普收盘', date: '11 月 27 日', observedOn: '2026-11-27', frequency: 'daily' },
+        { label: '外圈市场数据', date: '4 月 1 日', observedOn: '2026-04-01', frequency: 'daily' },
+      ],
+    },
+    backtest: { timeline: [] },
+  }
+  const ind = (id, label, dimension, observedOn, frequency = 'monthly') => ({
+    id, label, dimension, observedOn, frequency, inScore: true, status: 'fresh', ageDays: 10,
+  })
+  const indicators = [
+    ind('pe', '市盈率', 'valuation', '2026-11-20'),
+    ind('equityShare', '家庭股票占比', 'crowding', '2026-06-30', 'quarterly'),
+    ind('cashShare', '家庭现金占比', 'crowding', '2026-06-30', 'quarterly'),
+    ind('breadth', '行业宽度', 'trading', '2026-01-31'),
+    { ...ind('vix', 'VIX', 'trading', '2025-01-01'), inScore: false },
+  ]
+  const inputs = buildInputs({ posture, indicators })
+  assert.equal(inputs.length, 5 + 4)
+  assert.equal(inputs.find(row => row.label === '外圈市场数据').scored, false)
+  const breadth = inputs.find(row => row.label === '行业宽度')
+  assert.equal(breadth.scored, false)
+  assert.equal(breadth.group, '市场雷达综合档（诊断）')
+  assert.equal(inputs.find(row => row.label === '家庭股票占比').frequencyText, '季频')
+  assert.deepEqual(oldestScored(inputs), { date: '2026-06-30', labels: ['家庭股票占比', '家庭现金占比'] })
+
+  const radar = { dimensions: [{ id: 'valuation', score: -1 }, { id: 'crowding', score: -0.5 }], tier: 'neutral' }
+  const current = buildCurrent({ posture, radar, matrix: [], today: '2026-11-28', indicators })
+  assert.deepEqual(current.inputsAsOf, { date: '2026-06-30', labels: ['家庭股票占比', '家庭现金占比'] })
+  assert.deepEqual(current.dates[1], { label: '市场冷热（最旧一项）', date: '2026 年 6 月 30 日' })
+
+  // 旧版宏观攻守文件没有 ISO 日期、也没有雷达逐项：退回生成日并如实标注
+  const legacy = buildCurrent({
+    posture: { ...posture, current: { ...posture.current, dates: [{ label: '宏观月度', date: '2026 年 10 月' }] } },
+    radar, matrix: [], today: '2026-11-28',
+  })
+  assert.equal(legacy.inputsAsOf, null)
+  assert.deepEqual(legacy.dates[1], { label: '市场雷达（生成日）', date: '2026 年 11 月 28 日' })
 })
