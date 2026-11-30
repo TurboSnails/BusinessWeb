@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-option-income-us-2026-11-30',
+    date: '2026-11-30',
+    title: '研究中新增「卖期权收权利金当股票部分」：少跌不明显，少赚太多',
+    description: '先读 BXM、PutWrite、备兑看涨拆解与买保护代价的经典研究，再把综合策略的股票部分换成 CBOE 的 PUT 指数（国库券抵押、每月卖平值看跌），或单独一直持有它。1986–2026 年综合策略版年化 7.97% 对现行 10.02%，回撤几乎没变；单独持有回撤 −32.9% 对标普 −50.3%，但年化 9.22% 对 11.06%。好成绩集中在指数发布前的回测年代，2007 年后每年落后股票 4 个百分点以上，2020 年急跌照样大跌。两个都不通过，综合策略不改（L-091）。',
+    href: '/invest/strategy-lab?tab=vol#lab-option-income-us',
+  },
+  {
     id: 'lab-recent-health-2026-11-30',
     date: '2026-11-30',
     title: '研究中新增「在用规则近期体检」：12 条规则最近还管不管用',
