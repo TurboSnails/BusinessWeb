@@ -30,6 +30,33 @@ test("derives growth, margins and FCF from collected facts only", () => {
   assert.equal(s.facts.grossMargin, undefined);
   assert.ok(s.sources.some((x) => x.id === "derived"));
 });
+test("uses one FCFF definition: deduct SBC and add back after-tax interest in CFO", () => {
+  const s = addDerived(
+    snap({
+      operatingCashflow: f(100),
+      capex: f(30),
+      sbc: f(10),
+      interestPaidInOcf: f(8),
+      pretaxProfit: f(100),
+      incomeTax: f(25),
+    }),
+  );
+  assert.equal(s.facts.fcf.value, 66);
+  assert.match(s.facts.fcf.note, /FCFF/);
+  const cn = addDerived(
+    snap(
+      {
+        operatingCashflow: f(100),
+        capex: f(30),
+        interestPaidInOcf: f(8),
+        pretaxProfit: f(100),
+        incomeTax: f(25),
+      },
+      { security: { market: "cn", code: "600519", quoteCurrency: "CNY" } },
+    ),
+  );
+  assert.equal(cn.facts.fcf.value, 70);
+});
 test("does not derive growth from a non-positive prior period", () => {
   const s = addDerived(
     snap({ netIncome: f(10), netIncomePrior: f(-5), revenue: f(1) }),

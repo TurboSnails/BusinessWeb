@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import CompanyDetailHeader from './CompanyDetailHeader'
 import type { CompanyValuation } from '../../features/company-valuation/model'
+import { parseScenarioPriceText as sp } from '../../data/scenarioPrice'
 
 afterEach(cleanup)
 
@@ -59,9 +60,9 @@ describe('CompanyDetailHeader', () => {
           price={342.56}
           currency="USD"
           scenarios={[
-            { name: '悲观', price: '$215' },
-            { name: '基准', price: '$317' },
-            { name: '乐观', price: '$400' },
+            { name: '悲观', price: sp('$215') },
+            { name: '基准', price: sp('$317') },
+            { name: '乐观', price: sp('$400') },
           ]}
           metaDates={{ researchAsOf: '2026-09-18', priceDate: '2026-11-20', priceAgeDays: 1 }}
         />
@@ -101,9 +102,9 @@ describe('CompanyDetailHeader', () => {
             tradability: 'no-known-restriction',
           }}
           scenarios={[
-            { name: '悲观', price: '$215' },
-            { name: '基准', price: '$317' },
-            { name: '乐观', price: '$400' },
+            { name: '悲观', price: sp('$215') },
+            { name: '基准', price: sp('$317') },
+            { name: '乐观', price: sp('$400') },
           ]}
         />
       </MemoryRouter>,
@@ -132,9 +133,9 @@ describe('CompanyDetailHeader', () => {
           {...base}
           price={400}
           scenarios={[
-            { name: '悲观', price: '200' },
-            { name: '基准', price: '300' },
-            { name: '乐观', price: '500' },
+            { name: '悲观', price: sp('200') },
+            { name: '基准', price: sp('300') },
+            { name: '乐观', price: sp('500') },
           ]}
         />
       </MemoryRouter>,
@@ -151,9 +152,9 @@ describe('CompanyDetailHeader', () => {
           {...base}
           price={500}
           scenarios={[
-            { name: '悲观', price: '200' },
-            { name: '基准', price: '300' },
-            { name: '乐观', price: '400' },
+            { name: '悲观', price: sp('200') },
+            { name: '基准', price: sp('300') },
+            { name: '乐观', price: sp('400') },
           ]}
         />
       </MemoryRouter>,
@@ -171,9 +172,9 @@ describe('CompanyDetailHeader', () => {
           {...base}
           price={100}
           scenarios={[
-            { name: '悲观', price: '200' },
-            { name: '基准', price: '300' },
-            { name: '乐观', price: '400' },
+            { name: '悲观', price: sp('200') },
+            { name: '基准', price: sp('300') },
+            { name: '乐观', price: sp('400') },
           ]}
         />
       </MemoryRouter>,
@@ -186,9 +187,9 @@ describe('CompanyDetailHeader', () => {
           {...base}
           price={500}
           scenarios={[
-            { name: '悲观', price: '200' },
-            { name: '基准', price: '300' },
-            { name: '乐观', price: '400' },
+            { name: '悲观', price: sp('200') },
+            { name: '基准', price: sp('300') },
+            { name: '乐观', price: sp('400') },
           ]}
         />
       </MemoryRouter>,
@@ -201,9 +202,9 @@ describe('CompanyDetailHeader', () => {
           {...base}
           price={300}
           scenarios={[
-            { name: '悲观', price: '200' },
-            { name: '基准', price: '300' },
-            { name: '乐观', price: '400' },
+            { name: '悲观', price: sp('200') },
+            { name: '基准', price: sp('300') },
+            { name: '乐观', price: sp('400') },
           ]}
         />
       </MemoryRouter>,
@@ -247,9 +248,9 @@ describe('CompanyDetailHeader', () => {
           currency="USD"
           valuation={unreliable}
           scenarios={[
-            { name: '悲观', price: '$50' },
-            { name: '基准', price: '$80' },
-            { name: '乐观', price: '$120' },
+            { name: '悲观', price: sp('$50') },
+            { name: '基准', price: sp('$80') },
+            { name: '乐观', price: sp('$120') },
           ]}
         />
       </MemoryRouter>,

@@ -7,6 +7,7 @@ import JixingTabs, { JIXING_DISCLAIMER } from '../../features/jixing-tabs/Jixing
 import { SampleFootnote } from '../../features/jixing-tabs/StatusBadge'
 import MoodChart from '../../features/market-mood/MoodChart'
 import { METHOD, asJixingStar, bandOf, fix, pct, signed, starTone, type JixingStarData, type NeutralCheckWindow, type NeutralStar, type StarCheck, type StarInput } from '../../features/jixing-star/model'
+import { erpVariantNote } from '../../features/macro/indicatorRegistry'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/jixing-star.css'
@@ -117,6 +118,7 @@ function InputsCard({ data }: { data: JixingStarData }): JSX.Element {
       </table>
     </TableWrap>
     <SampleFootnote>股债性价比 = 盈利收益率 {erp.ey === null ? '—' : `${fix(erp.ey)}%`}（100 ÷ PE）− 10 年期国债收益率 {erp.y10 === null ? '—' : `${fix(erp.y10, 4)}%`}。</SampleFootnote>
+    <SampleFootnote>{erpVariantNote('csi-all-share')}</SampleFootnote>
     <SampleFootnote>{METHOD.pct}</SampleFootnote>
   </Card>
 }

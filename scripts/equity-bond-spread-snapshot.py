@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """生成股债息差快照；主序列为沪深300，另补中位数口径与上证50对照。"""
-import json
-import os
-from datetime import date
 from pathlib import Path
 
 import akshare as ak
 import pandas as pd
+
+from dataset_envelope import now_iso, write_enveloped
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "data" / "equity-bond-spread.json"
 APPROX = "只有月度市盈率，每日息差由最近月末盈利水平配合当日收盘价推算，并非真实每日 PE；触轨日期可能有偏差。"
@@ -45,16 +44,15 @@ def main() -> None:
         raise SystemExit(f"只取到 {len(rows)} 行，疑似上游异常，未写入")
     extra = [extra_series(*item) for item in EXTRA]
     snapshot = {
-        "generatedAt": date.today().isoformat(),
-        "source": "乐咕乐股（经 AkShare：股债利差、指数行情、指数 PE 与国债收益率）",
+        "generatedAt": now_iso(),
+        "sourceNote": "乐咕乐股（经 AkShare：股债利差、指数行情、指数 PE 与国债收益率）",
         "window": 750,
         "k": 2,
         "rows": rows,
         "extra": extra,
     }
-    temp = OUT.with_suffix(f".{os.getpid()}.tmp")
-    temp.write_text(json.dumps(snapshot, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    temp.replace(OUT)
+    # 统一外壳：按 scripts/lib/dataset-specs/macro.mjs 的登记规则补外壳（数据日取最后一行），内容没变时不动文件
+    write_enveloped(OUT, snapshot, compact=True)
     print(f"已写入 {OUT}：主序列 {len(rows)} 行，另含 {len(extra)} 条对照序列")
 
 

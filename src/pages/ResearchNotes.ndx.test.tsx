@@ -14,6 +14,7 @@ import { loadBaseCompanies, loadCompanies, type Company } from '../data/companie
 
 let ndxCompanies: Company[] = []
 import { NDX_CODES } from '../data/ndx100'
+import { scenarioPriceText } from '../data/scenarioPrice'
 
 beforeAll(async () => {
   ndxCompanies = await loadBaseCompanies('ndx')
@@ -61,11 +62,11 @@ describe('纳指100：单独分类', () => {
       const price = num(anchor.match(/US\$([0-9.]+)/)?.[1] ?? '')
       expect(price, c.code).toBeGreaterThan(0)
       for (const s of c.scenarios || []) {
-        const p = num(s.price.replace('US$', ''))
+        const p = num(scenarioPriceText(s.price).replace('US$', ''))
         const pct = (p / price - 1) * 100
         expect(Math.abs(pct - num(s.change)), `${c.code} ${s.name}`).toBeLessThan(1)
       }
-      const [bear, base, bull] = (c.scenarios || []).map(s => num(s.price.replace('US$', '')))
+      const [bear, base, bull] = (c.scenarios || []).map(s => num(scenarioPriceText(s.price).replace('US$', '')))
       expect(bear).toBeLessThan(base)
       expect(base).toBeLessThan(bull)
     }
@@ -74,7 +75,7 @@ describe('纳指100：单独分类', () => {
   it('盈亏比说明与情景价一致：P 在悲观与基准之间时按 (Base−P)/(P−Bear) 的 2:1 反推门槛价', () => {
     for (const c of ndxCompanies) {
       const price = num((c.metrics.find(([k]) => k === '价格锚点')?.[1] ?? '').match(/US\$([0-9.]+)/)?.[1] ?? '')
-      const [bear, base] = (c.scenarios || []).map(s => num(s.price.replace('US$', '')))
+      const [bear, base] = (c.scenarios || []).map(s => num(scenarioPriceText(s.price).replace('US$', '')))
       const pStar = (base + 2 * bear) / 3
       const stated = num((c.ratioNote ?? '').match(/约 US\$([0-9.]+)/)?.[1] ?? '')
       expect(Math.abs(stated - pStar), c.code).toBeLessThan(0.1)

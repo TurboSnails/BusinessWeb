@@ -131,10 +131,12 @@ export interface SeriesData {
 
 export interface MacroSnapshot<K extends string = SeriesKey> {
   checkedAt?: string
+  /** 生成时间（ISO；统一外壳迁移前的旧快照只有日期），显示时取前 10 位 */
   generatedAt: string
   /** 实时刷新时才有：精确到秒的拉取时间 */
   fetchedAt?: string
-  source: string
+  /** 来源说明（public/data 文件顶层的 source 是统一外壳的结构化来源列表） */
+  sourceNote: string
   series: Record<K, SeriesData>
 }
 

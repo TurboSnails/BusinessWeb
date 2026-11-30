@@ -1,4 +1,70 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "quote.eastmoney.com",
+      "url": "https://quote.eastmoney.com/zs000001.html",
+      "fetchedAt": null
+    },
+    {
+      "id": "data.eastmoney.com",
+      "url": "https://data.eastmoney.com/rzrq/total.html",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.chinamoney.com.cn",
+      "url": "https://www.chinamoney.com.cn/chinese/bkshibor/",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.hkex.com.hk",
+      "url": "https://www.hkex.com.hk/chi/csm/dailystat/dailystat_c.html",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.cffex.com.cn",
+      "url": "http://www.cffex.com.cn/sj/hqsj/rtj/",
+      "fetchedAt": null
+    },
+    {
+      "id": "yield.chinabond.com.cn",
+      "url": "https://yield.chinabond.com.cn/",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-11-30",
+  "generatedAt": "2026-11-30T21:53:59.183Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "cn",
+  "units": {
+    "series.cnAmount.history[][1]": "亿元",
+    "series.cnVolumeRatio.history[][1]": "倍",
+    "series.cnMarginBalance.history[][1]": "亿元",
+    "series.cnMarginRatio.history[][1]": "%",
+    "series.cnMarginYoy.history[][1]": "%",
+    "series.cnMarginBuyShare.history[][1]": "%",
+    "series.cnTurnover.history[][1]": "%",
+    "series.cnShibor3m.history[][1]": "%",
+    "series.cnM1Yoy.history[][1]": "%",
+    "series.cnM2Yoy.history[][1]": "%",
+    "series.cnM1M2.history[][1]": "个百分点",
+    "series.cnPmi.history[][1]": "点",
+    "series.cnPpi.history[][1]": "%",
+    "series.cnLimitUp.history[][1]": "家",
+    "series.cnLimitDown.history[][1]": "家",
+    "series.cnBrokenBoards.history[][1]": "家",
+    "series.cnSealRate.history[][1]": "%",
+    "series.cnMaxBoard.history[][1]": "板",
+    "series.cnNorthTurnover.history[][1]": "亿港元",
+    "series.cnIfBasis.history[][1]": "%",
+    "series.cnImBasis.history[][1]": "%",
+    "series.cnOptionPcr.history[][1]": "倍",
+    "series.cnTenYear.history[][1]": "%",
+    "series.cnLpr1y.history[][1]": "%"
+  },
+  "currency": null,
+  "status": "complete",
   "series": {
     "cnAmount": {
       "name": "两市成交额",

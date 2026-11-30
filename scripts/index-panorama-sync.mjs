@@ -4,10 +4,11 @@
 //   node scripts/index-panorama-sync.mjs publish   校验数据包后把白名单文件复制到 public/index-panorama（多余文件删除）
 //   node scripts/index-panorama-sync.mjs restore   源目录没有 data-bundle.js 时，从已发布的副本取回（刷新前用作“上一版”基准）
 //   node scripts/index-panorama-sync.mjs check     核对发布目录与源目录一致、数据包结构有效（不写盘）
+//   node scripts/index-panorama-sync.mjs registry  从 src/features/macro/indicatorRegistry.json 重新生成 indicator-registry.js（源目录与发布目录各一份）
 //
 // etf-catalog.js 由 ETF 目录维护者生成（已核实的产品目录），与数据包一样在发布前校验。
 // data-bundle.js 只在 public/index-panorama 里提交一份（源目录的副本被 .gitignore 忽略），避免 13MB 文件重复入库。
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs'
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -16,6 +17,9 @@ export const SOURCE_DIR = join(ROOT, 'tools', 'index-panorama')
 export const PUBLIC_DIR = join(ROOT, 'public', 'index-panorama')
 export const BUNDLE = 'data-bundle.js'
 export const ETF_CATALOG = 'etf-catalog.js'
+/** 站内指标注册表的可共享常量（PE 分位窗口等），由 registry 子命令生成，页面读 window.PANO_REGISTRY */
+export const REGISTRY = 'indicator-registry.js'
+export const REGISTRY_JSON = join(ROOT, 'src', 'features', 'macro', 'indicatorRegistry.json')
 
 /** 页面运行需要的全部文件（相对路径）。其余（Python、测试、缓存、报告）不进入公开目录。 */
 export const PUBLIC_FILES = [
@@ -25,6 +29,7 @@ export const PUBLIC_FILES = [
   'analytics.js',
   'chart-edge.js',
   'etf-view.js',
+  REGISTRY,
   'detail.js',
   'home.js',
   'app.js',
@@ -266,6 +271,28 @@ export function check({ source = SOURCE_DIR, target = PUBLIC_DIR, compareBundle 
   return problems
 }
 
+/** 指数全景只需要分位窗口；ERP 等口径只在 React 页面用。 */
+export function registryScript(json) {
+  const pick = { pePercentile: json.pePercentile, pricePercentile: json.pricePercentile }
+  return '/* 由 node scripts/index-panorama-sync.mjs registry 从 src/features/macro/indicatorRegistry.json 生成，不要手改 */\n' +
+    `window.PANO_REGISTRY=${JSON.stringify(pick)};\n`
+}
+
+const readRegistryJson = () => JSON.parse(readFileSync(REGISTRY_JSON, 'utf8'))
+
+/** 注册表脚本与 JSON 是否一致（源目录）；不一致说明改了注册表却没重新生成。 */
+export function checkRegistry({ source = SOURCE_DIR, json = readRegistryJson() } = {}) {
+  const path = join(source, REGISTRY)
+  if (!existsSync(path)) return [`源目录缺少 ${REGISTRY}，请运行 node scripts/index-panorama-sync.mjs registry`]
+  return readFileSync(path, 'utf8') === registryScript(json) ? [] : [`${REGISTRY} 与 indicatorRegistry.json 不一致，请运行 node scripts/index-panorama-sync.mjs registry`]
+}
+
+export function writeRegistry({ source = SOURCE_DIR, target = PUBLIC_DIR, json = readRegistryJson() } = {}) {
+  const text = registryScript(json)
+  for (const dir of [source, target]) writeFileSync(join(dir, REGISTRY), text)
+  return text
+}
+
 function main(argv) {
   const [cmd, ...rest] = argv
   if (cmd === 'publish') {
@@ -275,12 +302,15 @@ function main(argv) {
     if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `unchanged=${r.unchanged}\n`)
   } else if (cmd === 'restore') {
     console.log(restore().restored ? '已从 public/index-panorama 取回上一版数据包' : '源目录已有数据包，未改动')
+  } else if (cmd === 'registry') {
+    writeRegistry()
+    console.log(`已生成 ${REGISTRY}（tools/index-panorama 与 public/index-panorama）`)
   } else if (cmd === 'check') {
-    const problems = check()
+    const problems = [...check(), ...checkRegistry()]
     if (problems.length) { for (const p of problems) console.error(p); process.exit(1) }
     console.log('public/index-panorama 与源目录一致，数据包有效')
   } else {
-    console.error('用法：node scripts/index-panorama-sync.mjs publish [--allow-regression] | restore | check')
+    console.error('用法：node scripts/index-panorama-sync.mjs publish [--allow-regression] | restore | check | registry')
     process.exit(2)
   }
 }

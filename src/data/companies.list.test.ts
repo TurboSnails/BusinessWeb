@@ -14,7 +14,7 @@ const co = (code: string, extra: Partial<Company> = {}): Company => ({
 const AAPL = co('AAPL')
 const WEC = co('WEC', { name: 'WEC能源' })
 const slimRow = (code: string) => ({ code, name: code, market: 'us', sector: '信息技术', batch: 't', rating: '观察', headline: '', asOf: '' })
-const listPayload = { schemaVersion: 1, market: 'us', companies: [slimRow('AAPL'), slimRow('WEC')] }
+const listPayload = { schemaVersion: 2, market: 'us', companies: [slimRow('AAPL'), slimRow('WEC')] }
 
 const fakeCore = () => resolveMarket.mockImplementation(async () => ({
   base: [AAPL],

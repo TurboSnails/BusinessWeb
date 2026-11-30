@@ -1,4 +1,5 @@
 import { fact } from "./normalize.mjs";
+import { FCF_FORMULA, fcff, shieldTaxRate } from "../../../scripts/lib/fcf.mjs";
 const num = (snapshot, key) => {
   const f = snapshot.facts[key];
   return f?.status === "available" && Number.isFinite(f.value) ? f.value : null;
@@ -54,15 +55,24 @@ export function addDerived(snapshot) {
     );
   }
   const cur = ccy("revenue") || ccy("netIncome");
-  const fcf =
-    !snapshot.financial && n("operatingCashflow") != null && n("capex") != null
-      ? n("operatingCashflow") - n("capex")
-      : null;
+  // 与 DCF 预填同一口径（scripts/lib/fcf.mjs）：扣股权激励、加回计入经营活动的税后已付利息；
+  // A 股准则把已付利息列筹资活动，经营现金流本来就是付息前，不再加回
+  const interestInOcf =
+    snapshot.security?.market === "cn" ? 0 : n("interestPaidInOcf");
+  const fcf = snapshot.financial
+    ? null
+    : fcff({
+        ocf: n("operatingCashflow"),
+        capex: n("capex"),
+        sbc: n("sbc"),
+        interestInOcf,
+        taxRate: shieldTaxRate(n("incomeTax"), n("pretaxProfit")),
+      });
   amount(
     "fcf",
     fcf,
     ccy("operatingCashflow") || cur,
-    "经营现金流-资本开支（购建长期资产）",
+    `FCFF：${FCF_FORMULA}${n("sbc") == null ? "；数据源未单列股权激励，未扣" : ""}（口径见 docs/dcf-methods.md）`,
   );
   ratio("fcfMargin", div(fcf, n("revenue")), "自由现金流/营业收入");
   ratio(

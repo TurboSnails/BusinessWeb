@@ -8,7 +8,7 @@ export const tableFixture: JixingTableData = {
   rows: [
     {
       code: '000300', name: '沪深300', group: 'broad', basis: 'pe', source: 'csi', date: '2026-11-17',
-      pe: 13.05, pb: 1.28, dp: 3.05, roe: 1.28 / 13.05, pePct: 0.25, pbPct: null, status: 'low',
+      pe: 13.05, pb: 1.28, dp: 0.0305, roe: 1.28 / 13.05, pePct: 0.25, pbPct: null, status: 'low',
       peHistory: { since: '2016-11-17', count: 250 }, pbHistory: { since: '2026-11-17', count: 1 },
       peSeries: [], peRefs: [13.05, 15], pbKind: 'index', pbIndustry: null,
     },
@@ -32,6 +32,9 @@ export const tableFixture: JixingTableData = {
     },
   ],
 }
+
+/** 磁盘上的文件形态：外壳 schemaVersion 2 起股息率 dp 存小数（与模型输出一致） */
+export const tableFileFixture = { ...tableFixture, schemaVersion: 2 }
 
 export const tableHistFixture: JixingTableHist = {
   code: '000300', asOf: '2026-11-17',

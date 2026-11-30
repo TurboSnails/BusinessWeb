@@ -11,6 +11,8 @@ import { loadReports } from '../valuation/storage'
 import type { ValuationReport } from '../valuation/types'
 import type { CandidateMarket } from './validation'
 import { codeKey, venueOf } from './markets'
+import { candidateSecurityId } from './identity'
+import { securityId } from '../../../scripts/lib/security-id.mjs'
 import { STALE_TRADING_DAYS, tradingDaysBetween } from './priceAlert'
 
 export { MARKET_LABEL, VENUE_LABEL, venueOf, type Venue } from './markets'
@@ -83,6 +85,7 @@ export function dcfOf(market: CandidateMarket, code: string, sources: ToolSource
   return {
     price: auto.fair, mos: auto.fair != null ? (auto.fair - auto.current) / auto.current : null, source: 'auto',
     current: auto.current, buyBelow: auto.buyBelow, status: auto.status, credibility: auto.credibility, currency: auto.currency,
+    ...(auto.model ? { model: auto.model } : {}),
   }
 }
 
@@ -90,12 +93,15 @@ export function dcfOf(market: CandidateMarket, code: string, sources: ToolSource
 export function toolProgress(market: CandidateMarket, code: string, sources: ToolSources): ToolProgress {
   const venue = venueOf(market)
   const key = codeKey(venue, code)
+  // 同一证券按主键比对（港股 700 / 00700、美股 BRK.B / BRK-B 都算同一家）；对不上主键的代码按交易地 + 代码比对
+  const id = candidateSecurityId(market, code)
+  const same = (m: string, c: string): boolean => m === venue && (id ? securityId({ market: m, code: c }) === id : codeKey(venue, c) === key)
   const out: ToolProgress = {}
 
-  const dcf = latest(sources.dcf.filter(r => r.market === venue && codeKey(venue, r.code) === key), r => r.savedAt)
+  const dcf = latest(sources.dcf.filter(r => same(r.market, r.code)), r => r.savedAt)
   if (dcf) out.dcf = { price: dcf.result.price, mos: dcf.result.mos, currency: dcf.input.currency, savedAt: dcf.savedAt }
 
-  const report = latest(sources.valuation.filter(r => r.snapshot.security.market === venue && codeKey(venue, r.snapshot.security.code) === key), r => r.createdAt)
+  const report = latest(sources.valuation.filter(r => same(r.snapshot.security.market, r.snapshot.security.code)), r => r.createdAt)
   if (report) {
     const prices = Object.values(report.results.base ?? {})
       .filter(m => m?.status === 'calculated' && typeof m.price === 'number' && Number.isFinite(m.price))

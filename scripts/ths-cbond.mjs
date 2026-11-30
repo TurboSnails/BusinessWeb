@@ -10,6 +10,8 @@ import {
   buildRow, callList, dcRows, discountList, downList, historyDay, issueList, maturityList, mergeHistory, parseClist, parseKline, parseLs,
   clauseCheck, pickTarget, rightsList, secidOf, shouldReplace, summarize, universe, updateRestarts,
 } from './ths-cbond-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
 
 const OUT = 'public/data/ths-tab-cbond.json'
 const RAW = 'data-raw/ths-tab-cbond'
@@ -46,7 +48,10 @@ const dc = async (params) => {
     if (page >= (body.result?.pages ?? 1)) return all
   }
 }
-const kline = async (secid, extra = { lmt: '45' }) => parseKline(await get(`https://push2his.eastmoney.com/api/qt/stock/kline/get?${new URLSearchParams({ secid, klt: '101', fqt: '0', end: '20500101', fields1: 'f1,f2,f3', fields2: 'f51,f52,f53,f59', ...extra })}`, { headers: { referer: 'https://quote.eastmoney.com/' } }))
+const kline = async (secid, extra = { lmt: '45' }) => {
+  const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?${new URLSearchParams({ secid, klt: '101', fqt: '0', end: '20500101', fields1: 'f1,f2,f3', fields2: 'f51,f52,f53,f59', ...extra })}`
+  return parseKline(await fetchDailyKlineFromUrl(url, { get: (u, opts) => get(u, opts) }))
+}
 const LS_COLS = 'DATE,ZCODE,FCLOSE,SWAPVALUE,PUREBONDVALUE,SWAPOR,PUREBONDOR'
 const lsOf = async (date) => parseLs(await dc({ reportName: 'RPTA_WEB_KZZ_LS', columns: LS_COLS, filter: `(DATE='${date}')` }), date)
 
@@ -165,7 +170,7 @@ if (!shouldReplace(published, { asOf: date, source, quality })) {
   // 已发布的更好（同日更完整、或是更晚的日期）：公开文件不动；历史日期的重跑仍可补进走势历史，同一天则连历史也不覆盖
   const add = published.asOf === date ? backfilled : [...backfilled, todayRec]
   if (add.length) { fs.mkdirSync(RAW, { recursive: true }); fs.writeFileSync(storePath, JSON.stringify({ days: mergeHistory(store.days, add) })) }
-  console.log(`保留已发布的 ${published.asOf}（${published.source}），本次 ${date}（${source}）不替换：${JSON.stringify({ old: published.quality ?? null, now: quality, historyAdded: add.length })}`)
+  console.log(`保留已发布的 ${published.asOf}（${published.valueSource ?? published.source}），本次 ${date}（${source}）不替换：${JSON.stringify({ old: published.quality ?? null, now: quality, historyAdded: add.length })}`)
   process.exit(0)
 }
 const days = mergeHistory(store.days, [...backfilled, todayRec])
@@ -174,7 +179,8 @@ const payload = {
   version: 1,
   generatedAt: new Date().toISOString(),
   asOf: date,
-  source,
+  // 当日逐日估值表（report）还是收盘行情快照（snapshot）；原名 source，与统一外壳的 source 撞名，2026-12-01 改名
+  valueSource: source,
   quality,
   note: '盘后统计，不是买卖建议。双低、到期税前收益率、强赎 / 下修 / 回售计数、百元股票含权等为本站按公开数据计算，口径见页面说明。',
   index: { close: iBar.close, pct: iBar.pct, prevClose: iPrev?.close ?? null },
@@ -199,5 +205,5 @@ const payload = {
 fs.mkdirSync(RAW, { recursive: true })
 fs.writeFileSync(storePath, JSON.stringify({ days }))
 fs.writeFileSync(restartPath, JSON.stringify(restarts))
-fs.writeFileSync(OUT, JSON.stringify(payload))
+writeDatasetFile(OUT, payload) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ date, source, count: summary.count, medianPrice: summary.medianPrice, avgPremium: summary.avgPremium, discount: payload.discount.length, call: payload.call.length, down: payload.down.length, maturity: payload.maturity.length, issues: issues.length, rights: payload.rights.length, history: days.length, backfilled: backfilled.length, klineFail }))

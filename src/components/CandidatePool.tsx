@@ -7,6 +7,7 @@ import type { SyncState } from '../features/candidates/useCandidates'
 import { DECISION_ACTIONS, MAX_NOTE } from '../features/candidates/validation'
 import type { CandidateAlertRule, CandidateItem, DecisionRecord, DecisionSnapshot } from '../features/candidates/validation'
 import { isReviewDue, latestDecision } from '../features/candidates/store'
+import { lookupByResearchKey } from '../features/candidates/identity'
 import DecisionDialog, { localDay } from './DecisionDialog'
 import { autoDcfOf, dcfOf, MARKET_LABEL, dcfLink, gridLink, toolProgress, valuationLink, venueOf, type ToolProgress, type ToolSources } from '../features/candidates/links'
 import { anchorOptions, DIRECTION_TEXT, pickObservation, priceObservations, SKIP_TEXT, VENUE_CURRENCY, type AnchorOption, type PriceAlertEvaluation, type PriceObservation } from '../features/candidates/priceAlert'
@@ -101,15 +102,24 @@ function snapshotOf(company: Company | undefined, rating: string, p: ToolProgres
 }
 
 /** 一家候选可用的收盘价与条件价来源（纯计算，供提醒对话框与决策记录预填） */
-function alertContext(item: CandidateItem, company: Company | undefined, tools: ToolSources, today: string): { anchors: AnchorOption[]; price?: PriceObservation; currency: 'CNY' | 'HKD' | 'USD' } {
+function alertContext(item: CandidateItem, company: Company | undefined, tools: ToolSources, today: string): { anchors: AnchorOption[]; conflictNote?: string; price?: PriceObservation; currency: 'CNY' | 'HKD' | 'USD' } {
   const currency = VENUE_CURRENCY[venueOf(item.market)]
   const auto = autoDcfOf(item.market, item.code, tools)
   const refreshed = company?.marketRefresh?.tradability === 'unverified' ? undefined : company?.marketRefresh
   const reliable = company?.valuation ? valuationReliability(company.valuation, refreshed).ok : undefined
-  const anchors = anchorOptions({ valuation: company?.valuation, valuationReliable: reliable, autoDcf: auto })
   const observations = priceObservations({ venueCurrency: currency, autoDcf: auto, marketRefresh: company?.marketRefresh })
-  const wanted = anchors[0]?.currency ?? currency
-  return { anchors, currency, price: pickObservation(observations, wanted, today) ?? pickObservation(observations, observations[0]?.currency ?? currency, today) }
+  const price = pickObservation(observations, currency, today) ?? pickObservation(observations, observations[0]?.currency ?? currency, today)
+  const bundle = anchorOptions({
+    valuation: company?.valuation, valuationReliable: reliable, autoDcf: auto,
+    price: price?.price, today,
+  })
+  const wanted = bundle.options[0]?.currency ?? currency
+  return {
+    anchors: bundle.options,
+    conflictNote: bundle.conflictNote,
+    currency,
+    price: pickObservation(observations, wanted, today) ?? price,
+  }
 }
 
 const money4 = (n: number): string => fmtNum(n, { digits: 4, group: true, trim: true })
@@ -172,9 +182,12 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
   const today = localDay()
   const recordCount = items.reduce((n, i) => n + (i.decisions?.length ?? 0), 0)
   const byKey = new Map(companies.map(c => [`${c.market}:${c.code}`, c]))
+  // 按同一证券找公司：美股条目记的分组（us / ndx / adr）可能与研究池不同，标签与链接以研究池里的分组为准
+  const companyOf = (i: CandidateItem): Company | undefined => lookupByResearchKey(byKey, i)
+  const groupOf = (i: CandidateItem): CandidateItem['market'] => companyOf(i)?.market ?? i.market
   // 研究索引按需动态加载：等公司库就绪后再判断缺口，避免加载中误拉整包
   const [researchLookup, setResearchLookup] = useState<typeof import('../data/futureTrendsResearch') | null>()
-  const needsResearch = !companiesLoading && items.some(i => !byKey.has(`${i.market}:${i.code}`))
+  const needsResearch = !companiesLoading && items.some(i => !companyOf(i))
   useEffect(() => {
     if (!needsResearch || researchLookup) return
     let alive = true
@@ -187,8 +200,8 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
 
   // 公司库优先；不在公司库的（从研究筛出加入的）用主题研究的结论
   const describe = (i: CandidateItem): { name: string; href: string | null; rating: string; headline: string } => {
-    const c = byKey.get(`${i.market}:${i.code}`)
-    if (c) return { name: c.name, href: `/research-notes/${i.market}/${encodeURIComponent(i.code)}`, rating: c.rating, headline: c.headline }
+    const c = companyOf(i)
+    if (c) return { name: c.name, href: `/research-notes/${c.market}/${encodeURIComponent(c.code)}`, rating: c.rating, headline: c.headline }
     if (researchLookup) {
       const r = researchLookup.researchForCode(i.market === 'hk' ? `${Number(i.code).toString().padStart(4, '0')}.HK` : i.code)
       if (r) return { name: r.name, href: researchLookup.researchPath(r.key), rating: r.rating, headline: r.headline }
@@ -200,7 +213,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
   }
 
   const exportJson = (): void => {
-    const rows = items.map((i, n) => { const d = describe(i); return { 序号: n + 1, 市场: MARKET_LABEL[i.market], 代码: i.code, 公司: d.name, 备注: i.note ?? '', 评级: d.rating, 结论: d.headline, 加入时间: i.addedAt, 决策记录: i.decisions ?? [] } })
+    const rows = items.map((i, n) => { const d = describe(i); return { 序号: n + 1, 市场: MARKET_LABEL[groupOf(i)], 代码: i.code, 公司: d.name, 备注: i.note ?? '', 评级: d.rating, 结论: d.headline, 加入时间: i.addedAt, 决策记录: i.decisions ?? [] } })
     const url = URL.createObjectURL(new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json' }))
     const a = document.createElement('a'); a.href = url; a.download = `候选池-${new Date().toISOString().slice(0, 10)}.json`
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000)
@@ -303,7 +316,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
                 <span className="cand-m-rank" aria-hidden="true">{n + 1}</span>
                 <div className="cand-m-company">
                   {d.href ? <Link to={d.href} className="rn-link">{d.name || i.code} {i.code}</Link> : <span>{i.code}</span>}
-                  <small>{MARKET_LABEL[i.market]} · {d.rating}</small>
+                  <small>{MARKET_LABEL[groupOf(i)]} · {d.rating}</small>
                 </div>
               </div>
               <ReviewSummary item={i} today={today} />
@@ -367,7 +380,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
                   <td className="rn-drag" draggable={dcfF === 'all'} title={dcfF === 'all' ? '拖动调整顺序' : '筛选时不能调整顺序'} onDragStart={() => dcfF === 'all' && setDragFrom(n)} onDragEnd={() => { setDragFrom(null); setOver(null) }}>⠿ {n + 1}</td>
                   <td className="cand-company">
                     {d.href ? <Link to={d.href} className="rn-link">{d.name || i.code} {i.code}</Link> : <span>{i.code}</span>}
-                    <small>{MARKET_LABEL[i.market]} · <Link to={`/research-notes/company/${i.market}/${encodeURIComponent(i.code)}/notes`} className="rn-link">研究笔记</Link></small>
+                    <small>{MARKET_LABEL[groupOf(i)]} · <Link to={`/research-notes/company/${groupOf(i)}/${encodeURIComponent(i.code)}/notes`} className="rn-link">研究笔记</Link></small>
                   </td>
                   <td className="cand-decision-cell">
                     <DecisionCell item={i} today={today} onOpen={() => setEditing(`${i.market}:${i.code}`)} />
@@ -389,7 +402,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
         const item = items.find(i => `${i.market}:${i.code}` === editing)
         if (!item) return null
         const d = describe(item)
-        const company = byKey.get(`${item.market}:${item.code}`)
+        const company = companyOf(item)
         const ctx = onAlert ? alertContext(item, company, tools, today) : null
         return <DecisionDialog key={editing ?? ''} open onClose={() => setEditing(null)} name={`${d.name || item.code} ${item.code}`} records={item.decisions ?? []}
           snapshot={snapshotOf(company, d.rating, toolProgress(item.market, item.code, tools))} onSave={record => onDecision(item, record)}
@@ -399,9 +412,9 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
         const item = onAlert ? items.find(i => `${i.market}:${i.code}` === alerting) : undefined
         if (!item || !onAlert) return null
         const d = describe(item)
-        const ctx = alertContext(item, byKey.get(`${item.market}:${item.code}`), tools, today)
+        const ctx = alertContext(item, companyOf(item), tools, today)
         return <CandidateAlertDialog key={alerting ?? ''} open onClose={() => setAlerting(null)} name={`${d.name || item.code} ${item.code}`} rule={item.alert}
-          anchors={ctx.anchors} price={ctx.price} currency={ctx.currency} cloud={state === 'synced' || state === 'syncing'} today={today} onSave={rule => onAlert(item, rule)} />
+          anchors={ctx.anchors} conflictNote={ctx.conflictNote} price={ctx.price} currency={ctx.currency} cloud={state === 'synced' || state === 'syncing'} today={today} onSave={rule => onAlert(item, rule)} />
       })()}
       {narrow
         ? <p className="cand-foot">点「展开」看备注、研究结论、估值与排序；备注 Enter 或点别处保存，Esc 放弃。仅为个人研究清单，不构成投资建议。</p>

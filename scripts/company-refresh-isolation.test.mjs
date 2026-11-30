@@ -29,4 +29,14 @@ test('FX、QDII、公司行动是三个独立步骤，各自 continue-on-error�
   const validateIdx = YML.indexOf('- name: Validate research data')
   const publishIdx = YML.indexOf('- name: Publish')
   assert.ok(fxIdx > 0 && validateIdx > fxIdx && publishIdx > validateIdx)
+
+  // job 超时须大于三步合计，并给 Validate/Publish 留时间（CA 不得再占满 30 分钟）
+  const jobTimeout = Number(/jobs:\s*\n\s*refresh:\s*\n(?:.*\n)*?\s*timeout-minutes:\s*(\d+)/.exec(YML)?.[1] ?? 0)
+  const stepTimeouts = steps.map(s => {
+    const block = YML.split(`- name: ${s.name}`)[1]?.split(/\n {2}- name:/)[0] ?? ''
+    return Number(/timeout-minutes:\s*(\d+)/.exec(block)?.[1] ?? 0)
+  })
+  assert.ok(jobTimeout >= 45, `job timeout-minutes 应 ≥ 45，实际 ${jobTimeout}`)
+  assert.ok(stepTimeouts.every(t => t > 0 && t <= 15), `FX/QDII/CA 单步应 ≤ 15 分钟：${stepTimeouts}`)
+  assert.ok(stepTimeouts.reduce((a, b) => a + b, 0) + 10 <= jobTimeout, '三步合计 + 10 分钟余量不得超过 job 时限')
 })

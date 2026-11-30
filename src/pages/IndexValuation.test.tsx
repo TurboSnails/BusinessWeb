@@ -31,8 +31,8 @@ const indexSnap = {
   indexes: {},
 }
 
-const spreadSnap = { generatedAt: '2026-11-20', source: '测试', window: 20, k: 2, rows: [] }
-const usSpreadSnap = { generatedAt: '2026-11-20', source: '测试', window: 156, k: 2, rows: [] }
+const spreadSnap = { generatedAt: '2026-11-20', sourceNote: '测试', window: 20, k: 2, rows: [] }
+const usSpreadSnap = { generatedAt: '2026-11-20', sourceNote: '测试', window: 156, k: 2, rows: [] }
 
 function renderAt(path: string) {
   return render(

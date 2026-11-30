@@ -21,4 +21,32 @@ describe('corporate-actions.json 前端读取', () => {
     expect(splitFactor(corporateActionFor(table, { market: 'us', code: 'TEST' }), '2024-06-09')).toBe(10)
     expect(corporateActionFor(table, { market: 'us', code: 'NONE' })).toBeNull()
   })
+
+  it('新证券首次失败：checkedAt/lastSuccessfulAt 为 null 时整表仍可通过校验', () => {
+    const raw = {
+      coverage: {
+        universe: 2,
+        covered: 1,
+        withSplits: 0,
+        withDividends: 0,
+        errors: 1,
+        oldestCheck: '2026-11-28',
+      },
+      securities: {
+        'US.OK': {
+          ccy: 'USD', s: [], d: [], ttm: 0,
+          checkedAt: '2026-11-28', lastSuccessfulAt: '2026-11-28', attemptedAt: '2026-11-28',
+        },
+        'US.NEW': {
+          ccy: null, s: [], d: [], ttm: null,
+          checkedAt: null, lastSuccessfulAt: null, attemptedAt: '2026-12-01', err: 'HTTP 500',
+        },
+      },
+    }
+    const parsed = corporateActionsSchema.safeParse(raw)
+    expect(parsed.success).toBe(true)
+    if (!parsed.success) return
+    expect(parsed.data.securities['US.NEW'].checkedAt).toBeNull()
+    expect(parsed.data.securities['US.NEW'].lastSuccessfulAt).toBeNull()
+  })
 })

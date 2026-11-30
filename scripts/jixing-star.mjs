@@ -7,6 +7,8 @@ import {
   MV_FROM, CHECKS, NEUTRAL_MIN_WEEKS, mvUrl, parsePerfSeries, parseMarketVal, treasuryMap, buildStarRows, pickAsOf, buildStarData,
   applyNeutralIndustry, planNeutralIndustryDates, buildNeutralData, staleStarMessage,
 } from './jixing-star-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { inlinePayload } from './lib/dataset-specs-cn-tabs.mjs'
 
 const OUT = 'public/data/jixing-star.json'
 const RAW = 'data-raw/jixing-star'
@@ -168,9 +170,10 @@ async function main() {
       { label: '中证指数官网 · 中证行业分类一级行业（滚动 PE 与 PB）', url: industryPbUrl(publishedNeutral.asOf) },
     ],
   }
-  const { generatedAt: previousTime, ...previousData } = previous
+  // 比较时去掉外壳字段（旧文件没有外壳也一样比）
+  const { generatedAt: previousTime, ...previousData } = inlinePayload(previous)
   const unchanged = JSON.stringify(out) === JSON.stringify(previousData)
-  writeAtomic(OUT, JSON.stringify({ ...out, generatedAt: unchanged ? (previousTime ?? generatedAt) : new Date().toISOString() }) + '\n')
+  writeDatasetFile(OUT, { ...out, generatedAt: unchanged ? (previousTime ?? generatedAt) : new Date().toISOString() }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   console.log(JSON.stringify({
     candidate, asOf: publishedNeutral.asOf, neutralStar: publishedNeutral.star, industries: publishedNeutral.count,
     history: publishedNeutral.history.length, legacyAsOf: publishedLegacy.asOf, legacyStar: publishedLegacy.star,

@@ -44,7 +44,11 @@ import {
 } from "../features/dcf";
 import { useCandidates } from "../features/candidates/useCandidates";
 import type { CandidateMarket } from "../features/candidates/validation";
+import { findCandidate, hasCandidate } from "../features/candidates/store";
 import { VerdictCard, type MarketContext } from "../features/dcf/VerdictCard";
+import { FinancialCard } from "../features/dcf/FinancialCard";
+import { MethodNotes } from "../features/dcf/MethodNotes";
+import { valueFinancial } from "../features/dcf/financialModel";
 import type {
   AutoField,
   AutoFill,
@@ -316,18 +320,22 @@ export default function Dcf(): JSX.Element {
   const matches = library && library !== "error" ? searchPrefill(library.items, query) : [];
 
   const input = toInput(form);
-  const result = calculateSheetDcf(input);
+  const rawResult = calculateSheetDcf(input);
   const waccResult = calculateWacc(input);
   const bands = calculateMultiples(input);
-  const sensitivity = calculateSensitivity(input);
-  const implied = result.status === "calculated" ? impliedGrowth(input) : null;
+  const implied = rawResult.status === "calculated" ? impliedGrowth(input) : null;
   const assessment = assess(input, item && item.c === input.code ? item : null, implied);
+  const result = assessment?.outlier
+    ? { ...rawResult, status: "notApplicable" as const, price: null, mos: null, verdict: null, reason: "合理价异常，需人工核对；不发布合理价、买入参考价或敏感性区间" }
+    : rawResult;
+  const sensitivity = assessment?.outlier ? null : calculateSensitivity(input);
   const current = item && item.c === input.code ? item : null;
   const market = marketContext(cycle, current);
   const peers = current && library && library !== "error" ? peerStats(library.items, current) : null;
+  const finValuation = current?.fin && library && library !== "error" ? valueFinancial(current, library.riskFree) : null;
   const cand = useCandidates(true);
   const candMarket: CandidateMarket | null = current ? (current.m === "us" && !current.g.includes("研究公司") ? "ndx" : current.m) : null;
-  const inPool = !!candMarket && cand.items.some((i) => i.market === candMarket && i.code === current!.c);
+  const inPool = !!candMarket && hasCandidate(cand.items, candMarket, current!.c);
   const candidateNote = () => assessment
     ? `DCF ${new Date().toISOString().slice(0, 10)}：基准 ${formatPrice(assessment.scenarios[1].price, input.currency)}，买入参考 ${formatPrice(assessment.buyBelow, input.currency)}（可信度${CREDIBILITY_LABEL[assessment.credibility]}，增速 ${input.growth}%、折现 ${input.discountRate}%）`
     : "";
@@ -475,12 +483,36 @@ export default function Dcf(): JSX.Element {
                 ))}
               </ul>
             )}
+            {auto.method.length > 0 && (
+              <ul className="dcf-notes dcf-method-list" aria-label="本次估算口径">
+                {auto.method.map((m) => (
+                  <li key={m.label}><strong>{m.label}</strong>：{m.value}</li>
+                ))}
+              </ul>
+            )}
             <p className="dcf-muted">
               这是按统一规则得到的起点，不是目标价：成长率与折现率对结果影响最大，可以在下方“关键假设”里拖动调整。
             </p>
           </div>
         )}
       </section>
+
+      {finValuation && current && (
+        <section className="dcf-card" aria-labelledby="dcf-fin-title">
+          <div className="dcf-head">
+            <span className="dcf-badge">
+              <Building2 size={18} />
+            </span>
+            <div>
+              <h2 id="dcf-fin-title">金融企业估值（PB-ROE）· {current.n}</h2>
+              <p>银行、保险、券商的现金流含存贷款与保费等业务资金，不适用 DCF；按净资产回报率与股权成本定价，股息贴现作对照。仅为研究参考，不是买卖指令。</p>
+            </div>
+          </div>
+          <FinancialCard v={finValuation} currency={current.ccy} price={current.px} />
+        </section>
+      )}
+
+      <MethodNotes riskFree={library && library !== "error" ? library.riskFree : null} />
 
       {assessment && (
         <section className="dcf-card" aria-labelledby="dcf-verdict-title">
@@ -521,7 +553,7 @@ export default function Dcf(): JSX.Element {
               },
               onRemove: async () => {
                 setCandNotice("");
-                if (cand.items.some((i) => i.market === candMarket && i.code === current.c && i.decisions?.length)) { setCandNotice(`${current.n} 有决策记录，请到“候选池”页移除`); return; }
+                if (findCandidate(cand.items, { market: candMarket, code: current.c })?.decisions?.length) { setCandNotice(`${current.n} 有决策记录，请到“候选池”页移除`); return; }
                 const removed = await cand.toggleWithResult(candMarket, current.c);
                 if (removed.localSaved && removed.cloudError?.kind !== "conflict") setCandNotice(`已从候选池移出并保存到本机：${current.n}`);
               },

@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dataset_envelope import max_date as dataset_max_date, payload as dataset_payload, rewrap as dataset_rewrap  # noqa: E402
+from dataset_envelope import write_enveloped  # noqa: E402
 
 def merge_macro_series_entry(before, incoming, completed_at, *, market, key):
     """Merge one collected series onto the published series.
@@ -113,6 +114,14 @@ def save(path, value):
     temporary.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False, indent=None if compact else 2, separators=(',', ':') if compact else None) + '\n')
     temporary.replace(path)
 
+def save_enveloped(path, value):
+    """macro-*.json、index-history.json 已接入统一外壳：按 dataset-specs 登记规则补外壳（紧凑格式）。
+    采集结果自带的 generatedAt 是抓取时间（旧采集只写日期），交给外壳按写入时间重填；字符串 source 由规则改名 sourceNote。"""
+    if args.dry_run:
+        return
+    value = {k: v for k, v in value.items() if k != 'generatedAt'}
+    write_enveloped(path, value, compact=True)
+
 def number(x):
     return x if isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) else None
 
@@ -136,6 +145,48 @@ def company_symbol(c):
     if c.get('market') == 'hk':
         return code.lstrip('0').zfill(4) + '.HK'
     return canonical(code)
+
+# 价格一份为准（docs/TODO-投资工具优化.md 3.5，说明见 docs/data-maintenance.md）：
+# src/data/companyMarketSnapshot.json 每只证券的 price + date 只放收盘价（交易所常规收盘后取到的最后报价），
+# 公司库 marketRefresh、估值覆盖层、信号台账都从这里抄；收盘前取到的报价是盘中价，不覆盖收盘价，单独记在 live。
+SESSION_CLOSE = {'cn': ('Asia/Shanghai', 15, 0), 'hk': ('Asia/Hong_Kong', 16, 10), 'us': ('America/New_York', 16, 0)}
+
+def quote_market(symbol):
+    if symbol.endswith(('.SS', '.SZ', '.BJ')):
+        return 'cn'
+    return 'hk' if symbol.endswith('.HK') else 'us'
+
+def is_intraday(symbol, q):
+    """取数时间早于报价当天该交易所常规收盘（A 股 15:00、港股 16:10 收市竞价结束、美股 16:00）→ 盘中价。
+    半日市提前收盘时仍按常规收盘判断，只会多判成盘中（保守，不会把盘中价当收盘）；时间读不出时沿用原逻辑当收盘价。"""
+    try:
+        market_time = dt.datetime.fromisoformat(q['marketTime'])
+        checked = dt.datetime.fromisoformat(str(q['checkedAt']).replace('Z', '+00:00'))
+    except (KeyError, TypeError, ValueError):
+        return False
+    if market_time.tzinfo is None or checked.tzinfo is None:
+        return False
+    zone, hour, minute = SESSION_CLOSE[quote_market(symbol)]
+    close = market_time.astimezone(ZoneInfo(zone)).replace(hour=hour, minute=minute, second=0, microsecond=0)
+    return checked < close
+
+def split_intraday(quotes):
+    """把盘中价从 quotes 里拿出来（下游公司库、估值、林奇只见收盘价），返回 {symbol: live}。"""
+    live = {}
+    for symbol in list(quotes):
+        if is_intraday(symbol, quotes[symbol]):
+            q = quotes.pop(symbol)
+            live[symbol] = {'price': q['price'], 'currency': q['currency'], 'at': q['marketTime'], 'checkedAt': q['checkedAt'],
+                            'provider': q['provider'], 'source': q['source']}
+    return live
+
+def snapshot_record(symbol, quotes, live, previous):
+    """行情快照的一条：有收盘价用收盘价；只有盘中价时沿用上一版的收盘价、盘中价放 live；都没有返回 None。"""
+    if symbol in quotes:
+        return {**quotes[symbol], 'symbol': symbol}
+    if symbol in live and previous and previous.get('price') and previous.get('date'):
+        return {**{k: v for k, v in previous.items() if k != 'live'}, 'live': live[symbol]}
+    return None
 
 def apply_lynch_quote(entry, q):
     """林奇条目只换行情字段（PE、核验时间）；分类、增速、护城河输入不动。
@@ -250,17 +301,26 @@ def main(argv=None):
             q['financialPeriod'] = None
             q['mcpStatus'] = '供应商报告期晚于核验日，未采纳该期间'
 
+    # 盘中价不进 quotes：下游（公司库、未来趋势、固态电池、林奇）只按收盘价更新
+    live_quotes = split_intraday(quotes)
+    for symbol in live_quotes:
+        rejected.append({'symbol': symbol, 'reason': 'Intraday quote (fetched before the regular close); previous close kept, quote stored under live'})
+
     universe = read(RAW / 'company-universe.json')
+    snapshot_path = ROOT / 'src/data/companyMarketSnapshot.json'
+    previous_snapshot = read(snapshot_path) if snapshot_path.exists() else {}
     securities = {}
     for c in universe:
         symbol = company_symbol(c)
-        if symbol in quotes:
-            record = {**quotes[symbol], 'symbol': symbol}
+        key = f'{c["market"]}:{c["code"]}'
+        record = snapshot_record(symbol, quotes, live_quotes, previous_snapshot.get(key))
+        if record:
+            record.pop('tradabilityNote', None)
             restrictions = [v for k, v in c['metrics'] if re.search(r'价格锚点|收盘价|现价', k) and re.search(r'可交易性未认证|暂停交易|上市状态待核|终止上市', v)]
             if restrictions:
                 record['tradabilityNote'] = '；'.join(restrictions)
-            securities[f'{c["market"]}:{c["code"]}'] = record
-    save(ROOT / 'src/data/companyMarketSnapshot.json', securities)
+            securities[key] = record
+    save(snapshot_path, securities)
 
     # Apply only fields actually returned, recording the original observation dates.
     # Preserve macro-task-only fields (long, frequency, …) and series the collection omitted.
@@ -272,7 +332,7 @@ def main(argv=None):
         old = read(baseline) if baseline.exists() else read(path)
         new, changed = merge_macro_market(old, macro[market], macro['completedAt'], market, macro['warnings'])
         macro_changes[market] = changed
-        save(path, new)
+        save_enveloped(path, new)
 
     path = ROOT / 'public/data/index-history.json'
     old = read(path)
@@ -288,7 +348,7 @@ def main(argv=None):
             index['ref']['checkedAt'] = collected['completedAt']
             index['ref']['latestObservationDate'] = index['ref']['points'][-1][0]
             index['ref']['refreshStatus'] = 'checked-no-new-observation' if before and before.get('ref', {}).get('points') == index['ref']['points'] else 'updated'
-    save(path, new)
+    save_enveloped(path, new)
 
     # Keep the original research date; update only quotes and arithmetic based on explicitly old scenarios.
     future_path = ROOT / 'src/data/futureTrendsResearch.index.json'

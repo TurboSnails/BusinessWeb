@@ -31,6 +31,7 @@ export interface FinancialSnapshot {
   schemaVersion: 1;
   security: SecurityIdentity;
   asOf: string;
+  financial?: boolean;
   facts: Record<string, FinancialFact>;
   sources: Source[];
   peers: Array<{

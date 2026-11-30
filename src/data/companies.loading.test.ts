@@ -2,6 +2,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Company } from './companies'
+import { parseScenarioPriceText as sp } from './scenarioPrice'
 
 // 模拟分包下载失败：懒加载 companyCore 时报错
 const resolveMarket = vi.fn((_m?: unknown): Promise<unknown> => Promise.reject(new Error('chunk failed')))
@@ -11,7 +12,7 @@ vi.mock('../features/company-valuation/model', () => ({ loadCompanyValuations: a
 const co = (code: string, extra: Partial<Company> = {}): Company => ({
   code, name: code, market: 'us', sector: '信息技术', batch: 't', rating: '观察', headline: '', metrics: [], thesis: [], risk: [], next: [], asOf: '', ...extra,
 })
-const AAPL = co('AAPL', { scenarios: [{ name: '基准', price: '317', assumption: '', change: '', trigger: '' }] })
+const AAPL = co('AAPL', { scenarios: [{ name: '基准', price: sp('317'), assumption: '', change: '', trigger: '' }] })
 const WEC = co('WEC', { name: 'WEC能源' })
 
 const fakeCore = () => resolveMarket.mockImplementation(async () => ({

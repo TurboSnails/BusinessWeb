@@ -12,6 +12,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
 
 export const SOURCE_URL = 'https://www.dramexchange.com/'
 const OUTPUT = fileURLToPath(new URL('../public/data/memory-prices.json', import.meta.url))
@@ -212,7 +213,8 @@ async function main(argv) {
   }
   const sections = validateLive(parseDramExchange(await fetchText(SOURCE_URL)))
   data = mergeSnapshot(data, sections)
-  const written = writeJsonIfChanged(out, data)
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写
+  const written = writeJsonIfChanged(out, envelopeFor('memory-prices.json', data))
   console.error(`存储芯片现货价：${sections.map(s => `${s.id}@${s.date}(${s.items.length})`).join(' ')}；${written ? '已写入' : '内容未变'}`)
 }
 

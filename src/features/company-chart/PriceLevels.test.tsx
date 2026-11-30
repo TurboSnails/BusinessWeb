@@ -3,9 +3,12 @@ import { MemoryRouter } from 'react-router-dom'
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import PriceLevels from './PriceLevels'
-import { buildPriceLevels, parseLevelPrice, type PriceLevelsInput } from './levelsModel'
+import { buildPriceLevels, levelPrice, type PriceLevelsInput } from './levelsModel'
+import { parseScenarioPriceText } from '../../data/scenarioPrice'
 
-const scen = (bear: string, base: string, bull: string) => [{ name: '悲观', price: bear }, { name: '基准', price: base }, { name: '乐观', price: bull }]
+const parseLevelPrice = (text: string) => levelPrice(parseScenarioPriceText(text))
+
+const scen = (bear: string, base: string, bull: string) => [{ name: '悲观', price: parseScenarioPriceText(bear) }, { name: '基准', price: parseScenarioPriceText(base) }, { name: '乐观', price: parseScenarioPriceText(bull) }]
 const renderLevels = (input: PriceLevelsInput) => render(<MemoryRouter><PriceLevels input={input} scenariosHref="#company-scenarios" /></MemoryRouter>)
 
 describe('parseLevelPrice', () => {

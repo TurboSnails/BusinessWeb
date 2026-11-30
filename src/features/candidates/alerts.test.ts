@@ -27,6 +27,11 @@ describe('candidateAlerts', () => {
     expect(alerts[0].text).toContain('还没有决策记录')
   })
 
+  it('异常合理价不触发候选买入提醒', () => {
+    const tools = auto([['cn:600061', { status: 'outlier', fair: null, buyBelow: null, credibility: 'low', current: 6.01 }]])
+    expect(candidateAlerts([item('600061')], tools, TODAY)).toEqual([])
+  })
+
   it('评级相对决策快照变化时提醒；只比较归档后的档位', () => {
     const items = [
       item('600519', { decisions: [record({ snapshot: { rating: '逢低增持' } })] }),

@@ -1,5 +1,23 @@
 {
   "schemaVersion": 1,
+  "source": [
+    {
+      "id": "hsi-monthly-roundup",
+      "url": "https://www.hsi.com.hk/en-hk/index-resources/index-reports/",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-09-30",
+  "generatedAt": "2026-11-30T19:29:59.950Z",
+  "frequency": "static",
+  "expectedLagDays": 0,
+  "calendar": "days",
+  "units": {
+    "rows[].hsi": "倍（PE）",
+    "rows[].hstech": "倍（PE，指数整体亏损时为负）"
+  },
+  "currency": null,
+  "status": "complete",
   "definition": "Hang Seng Indexes official Monthly Roundup month-end PE Ratio (Times); no assertion of TTM earnings basis",
   "rows": [
     {
@@ -87,7 +105,7 @@
       "date": "2022-06-30",
       "month": "2022-06",
       "hsi": 12.09,
-      "hstech": 95.0,
+      "hstech": 95,
       "source": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/monthly_roundup/content/20220704T000000.pdf",
       "publishedAt": "2022-07-04T04:00:00.000Z",
       "sha256": "c4eb2f72e612cbd41e75febaaef025674847503dcee7bb60e46e2c22fd3d51d8"
@@ -429,7 +447,7 @@
       "date": "2025-09-30",
       "month": "2025-09",
       "hsi": 13.66,
-      "hstech": 28.0,
+      "hstech": 28,
       "source": "https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/monthly_roundup/content/20251002T000000.pdf",
       "publishedAt": "2025-10-02T04:00:00.000Z",
       "sha256": "c3a1ac1befc4d43e4a404d22e671dbc76d4333900f4da3fead3bfd7d8a215c66"

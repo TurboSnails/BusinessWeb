@@ -1,6 +1,7 @@
 // 公司页「决策信号汇总」：把研究评级、三情景、DCF、林奇分类与本人决策记录放在一起，
 // 标出方向不一致之处。规则固定、可复核，只帮助发现分歧，不是买卖建议。
 import type { DcfSummary } from '../dcf/filter'
+import type { ScenarioPrice } from '../../data/scenarioPrice'
 import { DECISION_ACTIONS, type DecisionAction } from '../candidates/validation'
 import { ratingBucket, type RatingBucket } from './ratingBucket'
 export { ratingBucket, type RatingBucket }
@@ -20,7 +21,7 @@ export interface SignalInput {
   price?: number
   priceDate?: string
   priceStale?: boolean
-  scenarios?: { name: string; price: string }[]
+  scenarios?: { name: string; price: ScenarioPrice }[]
   dcf?: DcfSummary
   lynch?: { type: string; attention: string; moat?: string }
   /** 林奇数据加载态：与 lynch 缺失配合，区分加载中 / 失败 / 未覆盖 */
@@ -34,12 +35,10 @@ export interface SignalSummary { signals: Signal[]; conflicts: string[]; notes: 
 export const SIGNAL_RULES = { scenarioUp: 0.15, scenarioDown: -0.05, dcfMos: 0.2, dcfDown: -0.1 } as const
 const pct = (v: number): string => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(0)}%`
 
-/** 情景价字符串里的第一个数字；[MISSING] 或偏离现价 10 倍以上（口径不同）时返回 null */
-function scenarioPrice(text: string | undefined, price: number | undefined): number | null {
-  if (!text || /MISSING/.test(text)) return null
-  const m = text.replace(/,/g, '').match(/\d+(?:\.\d+)?/)
-  const v = m ? Number(m[0]) : NaN
-  if (!Number.isFinite(v) || v <= 0) return null
+/** 情景价数值（区间取下限）；缺失、非每股价写法或偏离现价 10 倍以上（口径不同）时返回 null */
+function scenarioPrice(p: ScenarioPrice | undefined, price: number | undefined): number | null {
+  const v = p?.status === 'ok' ? p.value : null
+  if (v == null || !Number.isFinite(v) || v <= 0) return null
   return price && (v < price * 0.1 || v > price * 10) ? null : v
 }
 
@@ -68,8 +67,9 @@ function scenarioSignal(input: SignalInput): Signal {
 function dcfSignal(dcf: DcfSummary | undefined): Signal {
   const source = dcf?.source === 'mine' ? '本人 DCF' : '自动 DCF'
   if (!dcf || dcf.price == null || dcf.mos == null || !Number.isFinite(dcf.mos)) {
-    const why = dcf?.status === 'financial' ? '金融企业不适用' : dcf?.status === 'negativeFcf' ? '自由现金流为负，不适用' : '暂无可用估值'
-    return { id: 'dcf', label: 'DCF', verdict: why, detail: '可在快速 DCF 或完整 DCF 页自行测算', direction: null }
+    const why = dcf?.status === 'financial' ? '金融企业不适用' : dcf?.status === 'negativeFcf' ? '自由现金流为负，不适用' : dcf?.status === 'outlier' ? '合理价异常，需人工核对' : '暂无可用估值'
+    const model = dcf?.status === 'financial' && dcf.model ? `改用 PB-ROE：合理价 ${dcf.currency ?? ''} ${dcf.model.fair.toFixed(2)}（不计入 DCF 判断）`.replace(/\s+/g, ' ') : null
+    return { id: 'dcf', label: 'DCF', verdict: why, detail: model ?? '可在快速 DCF 或完整 DCF 页自行测算', direction: null }
   }
   const low = dcf.credibility === 'low'
   const mineComparable = dcf.source !== 'mine' || (dcf.currentFresh === true && dcf.current != null)

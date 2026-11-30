@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import type { Company, Market } from '../../data/companies'
+import type { ScenarioPrice } from '../../data/scenarioPrice'
 import type { CompanyValuation } from '../../features/company-valuation/model'
 import CandidateButton from '../CandidateButton'
 import {
@@ -34,7 +35,7 @@ export type CompanyDetailHeaderProps = {
   rating: string
   price?: number
   currency?: string
-  scenarios?: { name: string; price: string }[] | null
+  scenarios?: { name: string; price: ScenarioPrice }[] | null
   scenRows?: [string, string, string, string][] | null
   valuation?: CompanyValuation
   marketRefresh?: Company['marketRefresh']

@@ -1,5 +1,20 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "etf-research-2026-10-13",
+      "url": "docs/research",
+      "fetchedAt": null
+    }
+  ],
   "asOf": "2026-10-13",
+  "generatedAt": "2026-11-30T19:18:31.391Z",
+  "frequency": "static",
+  "expectedLagDays": 0,
+  "calendar": "days",
+  "units": {},
+  "currency": null,
+  "status": "complete",
   "scope": "46只原来没有独立分析的行业ETF；未更新此前13篇",
   "method": "披露数据与行情日期分列；缺失估值分位和资金流不估算；所有结论为条件分析",
   "records": [
@@ -163,7 +178,7 @@
         "high": 0.872,
         "low": 0.842,
         "changePct": -1.3729977116704872,
-        "volumeHands": 14969008.0,
+        "volumeHands": 14969008,
         "relativeVolume": 1.2291937372033641,
         "turnoverYi": 12.8493,
         "ma": {
@@ -1085,7 +1100,7 @@
         "high": 1.227,
         "low": 1.16,
         "changePct": 0.9121061359867344,
-        "volumeHands": 3524899.0,
+        "volumeHands": 3524899,
         "relativeVolume": 1.7262588289037977,
         "turnoverYi": 4.2021,
         "ma": {
@@ -2009,7 +2024,7 @@
         "high": 1.524,
         "low": 1.475,
         "changePct": -0.6596306068601621,
-        "volumeHands": 1975121.0,
+        "volumeHands": 1975121,
         "relativeVolume": 1.1258360174089757,
         "turnoverYi": 2.9484,
         "ma": {
@@ -2869,7 +2884,7 @@
         "high": 3.237,
         "low": 3.065,
         "changePct": -0.15708451146716484,
-        "volumeHands": 9681546.0,
+        "volumeHands": 9681546,
         "relativeVolume": 1.3699193764217188,
         "turnoverYi": 30.7208,
         "ma": {
@@ -3731,7 +3746,7 @@
         "high": 1.35,
         "low": 1.308,
         "changePct": 1.3814274750575617,
-        "volumeHands": 7862855.0,
+        "volumeHands": 7862855,
         "relativeVolume": 0.9700591513820829,
         "turnoverYi": 10.4177,
         "ma": {
@@ -4593,7 +4608,7 @@
         "high": 1.307,
         "low": 1.287,
         "changePct": -0.9961685823754673,
-        "volumeHands": 548190.0,
+        "volumeHands": 548190,
         "relativeVolume": 0.4340786974804289,
         "turnoverYi": 0.7098,
         "ma": {
@@ -5525,7 +5540,7 @@
         "high": 1.047,
         "low": 1.037,
         "changePct": -0.5714285714285672,
-        "volumeHands": 2985657.0,
+        "volumeHands": 2985657,
         "relativeVolume": 0.9685489081259884,
         "turnoverYi": 3.1116,
         "ma": {
@@ -6461,7 +6476,7 @@
         "high": 0.475,
         "low": 0.464,
         "changePct": -1.0460251046025104,
-        "volumeHands": 4844956.0,
+        "volumeHands": 4844956,
         "relativeVolume": 0.9452620227690618,
         "turnoverYi": 2.2762,
         "ma": {
@@ -7385,7 +7400,7 @@
         "high": 0.562,
         "low": 0.53,
         "changePct": 0.18050541516245744,
-        "volumeHands": 2628986.0,
+        "volumeHands": 2628986,
         "relativeVolume": 1.5889532048673842,
         "turnoverYi": 1.4335,
         "ma": {
@@ -8320,8 +8335,8 @@
         "close": 0.912,
         "high": 0.919,
         "low": 0.89,
-        "changePct": 0.0,
-        "volumeHands": 1072423.0,
+        "changePct": 0,
+        "volumeHands": 1072423,
         "relativeVolume": 0.8675884825811321,
         "turnoverYi": 0.9736,
         "ma": {
@@ -9186,7 +9201,7 @@
         "high": 0.836,
         "low": 0.807,
         "changePct": -3.1914893617021267,
-        "volumeHands": 6643177.0,
+        "volumeHands": 6643177,
         "relativeVolume": 1.1986940411282385,
         "turnoverYi": 5.4622,
         "ma": {
@@ -10118,7 +10133,7 @@
         "high": 0.541,
         "low": 0.527,
         "changePct": 0.561797752808979,
-        "volumeHands": 2243233.0,
+        "volumeHands": 2243233,
         "relativeVolume": 1.2634073129886747,
         "turnoverYi": 1.1972,
         "ma": {
@@ -10993,7 +11008,7 @@
         "high": 0.531,
         "low": 0.519,
         "changePct": -0.18832391713747842,
-        "volumeHands": 29359952.0,
+        "volumeHands": 29359952,
         "relativeVolume": 1.2097434844349642,
         "turnoverYi": 15.4329,
         "ma": {
@@ -11915,7 +11930,7 @@
         "high": 0.599,
         "low": 0.578,
         "changePct": 1.0238907849829282,
-        "volumeHands": 4630270.0,
+        "volumeHands": 4630270,
         "relativeVolume": 1.424003109866044,
         "turnoverYi": 2.7329,
         "ma": {
@@ -12857,7 +12872,7 @@
         "high": 0.725,
         "low": 0.705,
         "changePct": -1.375515818431916,
-        "volumeHands": 4303041.0,
+        "volumeHands": 4303041,
         "relativeVolume": 1.1173868779261664,
         "turnoverYi": 3.0798,
         "ma": {
@@ -13781,7 +13796,7 @@
         "high": 0.436,
         "low": 0.427,
         "changePct": -0.91324200913242,
-        "volumeHands": 1705870.0,
+        "volumeHands": 1705870,
         "relativeVolume": 1.11830423313687,
         "turnoverYi": 0.7357,
         "ma": {
@@ -14647,7 +14662,7 @@
         "high": 0.79,
         "low": 0.763,
         "changePct": -2.5125628140703515,
-        "volumeHands": 8489874.0,
+        "volumeHands": 8489874,
         "relativeVolume": 0.9205422540586866,
         "turnoverYi": 6.5597,
         "ma": {
@@ -15579,7 +15594,7 @@
         "high": 0.827,
         "low": 0.806,
         "changePct": -1.2048192771084376,
-        "volumeHands": 7189691.0,
+        "volumeHands": 7189691,
         "relativeVolume": 0.7751260523408303,
         "turnoverYi": 5.8713,
         "ma": {
@@ -16515,7 +16530,7 @@
         "high": 0.379,
         "low": 0.37,
         "changePct": -0.79155672823219,
-        "volumeHands": 9352588.0,
+        "volumeHands": 9352588,
         "relativeVolume": 0.9283845764040165,
         "turnoverYi": 3.4994,
         "ma": {
@@ -17281,7 +17296,7 @@
             "code": "601601",
             "name": "中国太保",
             "industry": "金融",
-            "weight": 5.0
+            "weight": 5
           },
           {
             "code": "601688",
@@ -17439,7 +17454,7 @@
         "high": 0.768,
         "low": 0.756,
         "changePct": -1.1734028683181186,
-        "volumeHands": 3366667.0,
+        "volumeHands": 3366667,
         "relativeVolume": 0.966069777166176,
         "turnoverYi": 2.5635,
         "ma": {
@@ -18064,7 +18079,7 @@
                 "code": "601601",
                 "name": "中国太保",
                 "industry": "金融",
-                "weight": 5.0
+                "weight": 5
               },
               {
                 "code": "601628",
@@ -18381,7 +18396,7 @@
         "high": 0.338,
         "low": 0.33,
         "changePct": -1.4705882352941235,
-        "volumeHands": 15407851.0,
+        "volumeHands": 15407851,
         "relativeVolume": 1.0522092168354555,
         "turnoverYi": 5.1465,
         "ma": {
@@ -19311,7 +19326,7 @@
         "high": 1.252,
         "low": 1.222,
         "changePct": -0.6420545746388395,
-        "volumeHands": 1217769.0,
+        "volumeHands": 1217769,
         "relativeVolume": 0.2891000019941713,
         "turnoverYi": 1.5082,
         "ma": {
@@ -20260,7 +20275,7 @@
         "high": 1.617,
         "low": 1.562,
         "changePct": 0.6289308176100628,
-        "volumeHands": 3846999.0,
+        "volumeHands": 3846999,
         "relativeVolume": 1.115901369492995,
         "turnoverYi": 6.0914,
         "ma": {
@@ -21178,7 +21193,7 @@
         "high": 1.091,
         "low": 1.036,
         "changePct": 2.2684310018903586,
-        "volumeHands": 3019613.0,
+        "volumeHands": 3019613,
         "relativeVolume": 1.4327648703281253,
         "turnoverYi": 3.2052,
         "ma": {
@@ -22114,7 +22129,7 @@
         "high": 0.421,
         "low": 0.414,
         "changePct": -0.9546539379474916,
-        "volumeHands": 7638739.0,
+        "volumeHands": 7638739,
         "relativeVolume": 0.868154184541586,
         "turnoverYi": 3.1859,
         "ma": {
@@ -23050,7 +23065,7 @@
         "high": 0.871,
         "low": 0.861,
         "changePct": -0.4608294930875556,
-        "volumeHands": 12488253.0,
+        "volumeHands": 12488253,
         "relativeVolume": 1.064728303603478,
         "turnoverYi": 10.8123,
         "ma": {
@@ -23992,7 +24007,7 @@
         "high": 1.044,
         "low": 1.028,
         "changePct": -0.09652509652510188,
-        "volumeHands": 15875495.0,
+        "volumeHands": 15875495,
         "relativeVolume": 1.3339042909863112,
         "turnoverYi": 16.4398,
         "ma": {
@@ -24934,7 +24949,7 @@
         "high": 1.478,
         "low": 1.445,
         "changePct": 0.4781420765027411,
-        "volumeHands": 48618.0,
+        "volumeHands": 48618,
         "relativeVolume": 0.8569978107053337,
         "turnoverYi": 0.071,
         "ma": {
@@ -25803,7 +25818,7 @@
         "high": 1.006,
         "low": 0.988,
         "changePct": -0.5952380952380931,
-        "volumeHands": 14485409.0,
+        "volumeHands": 14485409,
         "relativeVolume": 0.8942144041754985,
         "turnoverYi": 14.4402,
         "ma": {
@@ -26659,7 +26674,7 @@
         "high": 1.749,
         "low": 1.718,
         "changePct": -0.2875215641173101,
-        "volumeHands": 17380895.0,
+        "volumeHands": 17380895,
         "relativeVolume": 1.30598763595454,
         "turnoverYi": 30.1014,
         "ma": {
@@ -27530,7 +27545,7 @@
         "high": 1.289,
         "low": 1.25,
         "changePct": -2.4539877300613466,
-        "volumeHands": 48590093.0,
+        "volumeHands": 48590093,
         "relativeVolume": 0.8623455714896741,
         "turnoverYi": 61.5274,
         "ma": {
@@ -28278,7 +28293,7 @@
         "high": 0.512,
         "low": 0.501,
         "changePct": -0.7782101167315147,
-        "volumeHands": 39876568.0,
+        "volumeHands": 39876568,
         "relativeVolume": 1.079708516427549,
         "turnoverYi": 20.2178,
         "ma": {
@@ -29077,7 +29092,7 @@
         "high": 1.856,
         "low": 1.832,
         "changePct": -0.37858301784747805,
-        "volumeHands": 1462481.0,
+        "volumeHands": 1462481,
         "relativeVolume": 0.847824902317708,
         "turnoverYi": 2.6944,
         "ma": {
@@ -29939,7 +29954,7 @@
         "high": 1.838,
         "low": 1.786,
         "changePct": -3.9742212674543587,
-        "volumeHands": 1824445.0,
+        "volumeHands": 1824445,
         "relativeVolume": 0.6475695161720144,
         "turnoverYi": 3.288,
         "ma": {
@@ -30562,7 +30577,7 @@
               {
                 "code": "AMGN",
                 "name": "安进",
-                "weight": 8.0
+                "weight": 8
               },
               {
                 "code": "GILD",
@@ -30801,7 +30816,7 @@
         "high": 4.373,
         "low": 4.211,
         "changePct": -2.711251694532313,
-        "volumeHands": 29962016.0,
+        "volumeHands": 29962016,
         "relativeVolume": 1.7227602240233373,
         "turnoverYi": 128.8008,
         "ma": {
@@ -31663,7 +31678,7 @@
         "high": 1.589,
         "low": 1.565,
         "changePct": 0.9554140127388422,
-        "volumeHands": 2450218.0,
+        "volumeHands": 2450218,
         "relativeVolume": 2.34022373986821,
         "turnoverYi": 3.8672,
         "ma": {
@@ -32534,7 +32549,7 @@
         "high": 1.437,
         "low": 1.421,
         "changePct": -0.972897845726195,
-        "volumeHands": 2554643.0,
+        "volumeHands": 2554643,
         "relativeVolume": 1.1947255806523,
         "turnoverYi": 3.6502,
         "ma": {
@@ -33296,7 +33311,7 @@
             "code": "000858",
             "name": "五 粮 液",
             "industry": "主要消费",
-            "weight": 13.0
+            "weight": 13
           },
           {
             "code": "600809",
@@ -33466,7 +33481,7 @@
         "high": 0.463,
         "low": 0.457,
         "changePct": -0.8658008658008698,
-        "volumeHands": 1340619.0,
+        "volumeHands": 1340619,
         "relativeVolume": 1.0520479330289871,
         "turnoverYi": 0.6166,
         "ma": {
@@ -34091,7 +34106,7 @@
                 "code": "000858",
                 "name": "五 粮 液",
                 "industry": "主要消费",
-                "weight": 13.0
+                "weight": 13
               },
               {
                 "code": "600809",
@@ -34408,7 +34423,7 @@
         "high": 1.129,
         "low": 1.109,
         "changePct": -0.08912655971480277,
-        "volumeHands": 492122.0,
+        "volumeHands": 492122,
         "relativeVolume": 0.866106089997089,
         "turnoverYi": 0.5499,
         "ma": {
@@ -35344,7 +35359,7 @@
         "high": 1.297,
         "low": 1.265,
         "changePct": 1.4128728414442682,
-        "volumeHands": 5646175.0,
+        "volumeHands": 5646175,
         "relativeVolume": 1.0362321300921036,
         "turnoverYi": 7.2648,
         "ma": {
@@ -36280,7 +36295,7 @@
         "high": 0.76,
         "low": 0.734,
         "changePct": -1.0526315789473717,
-        "volumeHands": 2713435.0,
+        "volumeHands": 2713435,
         "relativeVolume": 1.8598860503765307,
         "turnoverYi": 2.022,
         "ma": {
@@ -37210,7 +37225,7 @@
         "high": 1.541,
         "low": 1.495,
         "changePct": -0.19672131147540073,
-        "volumeHands": 651814.0,
+        "volumeHands": 651814,
         "relativeVolume": 1.2768454015943183,
         "turnoverYi": 0.9866,
         "ma": {
@@ -38146,7 +38161,7 @@
         "high": 2.199,
         "low": 2.127,
         "changePct": -2.073940486925152,
-        "volumeHands": 836142.0,
+        "volumeHands": 836142,
         "relativeVolume": 1.3890504927135412,
         "turnoverYi": 1.8025,
         "ma": {
@@ -38666,7 +38681,7 @@
           },
           {
             "date": "2026-06-18",
-            "close": 3.0
+            "close": 3
           },
           {
             "date": "2026-06-26",
@@ -39052,7 +39067,7 @@
         "high": 1.893,
         "low": 1.807,
         "changePct": 1.3513513513513375,
-        "volumeHands": 2795826.0,
+        "volumeHands": 2795826,
         "relativeVolume": 0.9973439605352545,
         "turnoverYi": 5.173,
         "ma": {
@@ -39970,7 +39985,7 @@
         "high": 0.956,
         "low": 0.943,
         "changePct": -0.3144654088050314,
-        "volumeHands": 399388.0,
+        "volumeHands": 399388,
         "relativeVolume": 0.8213327542290447,
         "turnoverYi": 0.3796,
         "ma": {
@@ -40906,7 +40921,7 @@
         "high": 1.461,
         "low": 1.403,
         "changePct": 0.7649513212795611,
-        "volumeHands": 952933.0,
+        "volumeHands": 952933,
         "relativeVolume": 1.0537445282707578,
         "turnoverYi": 1.367,
         "ma": {

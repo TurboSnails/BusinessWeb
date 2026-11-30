@@ -71,13 +71,27 @@ export function parseTencentQuote(fields) {
 }
 
 /**
+ * 盘中：若最新日线就是报价日（当日未收盘 bar），剔除后再取前一交易日。
+ * 收盘后保留当日 bar。
+ */
+export function settledDailyBars(daily, quote, { closeHHMMSS = 150000 } = {}) {
+  const bars = (daily ?? []).filter(r => r?.[0] && r[1] > 0)
+  const afterClose = quote?.hhmmss != null && quote.hhmmss >= closeHHMMSS
+  if (afterClose || !quote?.date || !bars.length) return bars
+  if (bars[bars.length - 1][0] === quote.date) return bars.slice(0, -1)
+  return bars
+}
+
+/**
  * 只在「收盘后」且「报价日 = 最新日线日」时采信行情最新价与 IOPV；否则用日线收盘、清空 IOPV。
+ * 盘中若最后一条日线就是当日未收盘 bar，先剔除再取前一交易日。
  * A 股 / 跨境 ETF 常规收盘 15:00 → hhmmss >= 150000。
  */
 export function settleSessionQuote(quote, daily, { closeHHMMSS = 150000 } = {}) {
-  const lastBar = [...(daily ?? [])].reverse().find(r => r?.[0] && r[1] > 0) ?? null
-  if (!lastBar) return { date: null, close: null, iopv: null, source: 'none' }
   const afterClose = quote?.hhmmss != null && quote.hhmmss >= closeHHMMSS
+  const bars = settledDailyBars(daily, quote, { closeHHMMSS })
+  const lastBar = [...bars].reverse().find(r => r?.[0] && r[1] > 0) ?? null
+  if (!lastBar) return { date: null, close: null, iopv: null, source: 'none' }
   const sameDay = !!quote?.date && quote.date === lastBar[0]
   if (afterClose && sameDay && quote.last > 0) {
     return { date: quote.date, close: quote.last, iopv: quote.iopv ?? null, source: 'quote' }
@@ -135,7 +149,9 @@ export function buildFundEntry(spec, { daily = [], navs = [], quote = null, prev
       : session.close
         ? { date: session.date, close: session.close, iopv: null }
         : null
-  const history = mergeFundHistory(previous?.history, { daily, navs, quote: quoteForMerge })
+  // 盘中剔除当日未收盘日线，避免把盘中 bar 写进 history
+  const dailyForMerge = spec.kind === 'otc' ? daily : settledDailyBars(daily, quote)
+  const history = mergeFundHistory(previous?.history, { daily: dailyForMerge, navs, quote: quoteForMerge })
   const lastNav = navs.at(-1) ?? null
   const prevLatest = previous?.latest ?? {}
   // 最新已公布净值：天天基金为准，取不到时沿用上一份

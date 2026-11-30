@@ -21,7 +21,8 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Collect + 重建约占大半；FX/QDII/CA 各自限时且 continue-on-error，须给 Validate/Publish 留余量。
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
@@ -90,25 +91,28 @@ jobs:
       - name: Refresh FX rates
         if: env.SKIP != '1'
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 5
         run: node scripts/fx-rates.mjs
       - name: Refresh QDII / cross-border funds
         if: env.SKIP != '1'
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 8
         run: node scripts/qdii-funds.mjs
       - name: Refresh corporate actions
         if: env.SKIP != '1'
         # 必须在 build-company-index 之后：主数据刚重建，按最新股票池轮换刷新。
+        # 单步不可占满 job 时限，否则 Validate/Publish 来不及跑。
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 12
         run: node scripts/corporate-actions.mjs
       - name: Validate research data
         if: env.SKIP != '1'
+        timeout-minutes: 5
         run: npx vitest run src/data
       - name: Publish
         if: env.SKIP != '1'
         id: commit
+        timeout-minutes: 5
         shell: bash
         run: |
           set -euo pipefail

@@ -2,11 +2,11 @@ import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { tableFixture, tableHistBankFixture, tableHistFixture } from '../../features/jixing-table/fixtures'
+import { tableFileFixture, tableFixture, tableHistBankFixture, tableHistFixture } from '../../features/jixing-table/fixtures'
 import { asJixingTable } from '../../features/jixing-table/model'
 import JixingTable from './JixingTable'
 
-function renderPage(body: unknown = tableFixture, ok = true, entry = '/jixing/table', histOk = true) {
+function renderPage(body: unknown = tableFileFixture, ok = true, entry = '/jixing/table', histOk = true) {
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo) => {
     const url = String(input)
     if (url.includes('jixing-table-hist-399986')) {
@@ -47,14 +47,14 @@ describe('估值表', () => {
   })
 
   it('hist 懒加载失败时显示空曲线提示', async () => {
-    renderPage(tableFixture, true, '/jixing/table', false)
+    renderPage(tableFileFixture, true, '/jixing/table', false)
     const table = await screen.findByRole('table')
     fireEvent.click(within(table).getByRole('button', { name: '沪深300' }))
     expect(await screen.findByText('暂无该指数历史曲线。')).toBeTruthy()
   })
 
   it('?code=000985 自动打开中证全指详情', async () => {
-    renderPage(tableFixture, true, '/jixing/table?code=000985')
+    renderPage(tableFileFixture, true, '/jixing/table?code=000985')
     expect(await screen.findByRole('dialog')).toBeTruthy()
     expect(screen.getByText(/中证全指 · 000985/)).toBeTruthy()
   })
@@ -123,12 +123,20 @@ describe('估值表', () => {
 
   it('运行时校验拒绝过期行、非法历史以及重复代码', () => {
     const [first] = tableFixture.rows
-    expect(asJixingTable(tableFixture)).toEqual(tableFixture)
+    expect(asJixingTable(tableFileFixture)).toEqual(tableFixture)
     for (const rows of [
       [{ ...first, date: '2026-11-16' }],
       [{ ...first, peSeries: [['2026-11-31', 15]] }],
       [{ ...first, pbPct: 0.4 }],
       [first, first],
     ]) expect(asJixingTable({ ...tableFixture, rows })).toBeNull()
+  })
+
+  it('股息率：schemaVersion 2 起存小数；旧文件的百分数换成小数，页面都显示百分数', () => {
+    const legacy = { ...tableFixture, rows: tableFixture.rows.map(r => (r.dp === null ? r : { ...r, dp: r.dp * 100 })) }
+    expect(asJixingTable(legacy)?.rows[0].dp).toBeCloseTo(0.0305, 10)
+    expect(asJixingTable(tableFileFixture)?.rows[0].dp).toBe(0.0305)
+    renderPage()
+    return screen.findAllByText('3.05%').then(cells => expect(cells.length).toBeGreaterThan(0))
   })
 })

@@ -12,6 +12,7 @@ import type { CronLog } from './functions/cron-auth.js'
 import { codeKey, venueOf } from '../src/features/candidates/markets.js'
 import { priceObservations, VENUE_CURRENCY, type PriceObservation } from '../src/features/candidates/priceAlert.js'
 import { candidateKey, type CandidateItem, type CandidateMarket } from '../src/features/candidates/validation.js'
+import { researchKeysOf } from '../src/features/candidates/identity.js'
 import { autoDcfKey, parseAutoSummary } from '../src/features/dcf/autoDcfSummary.js'
 import {
   addDays, asCycleReport, asEarningsCalendar, asLedger, asMacro, beijingDay, buildWeeklySummary, companyIndexFrom, completedWeek, composeWeeklyEmail,
@@ -155,7 +156,8 @@ export function createWeeklyDigest({ env, now, log, site, logTable, fetchJson, r
     for (const item of items) {
       if (!item.alert) continue
       const venue = venueOf(item.market)
-      const ref = Object.hasOwn(refs, candidateKey(item)) ? refs[candidateKey(item)] : undefined
+      const refKey = researchKeysOf(item).find(k => Object.hasOwn(refs, k))
+      const ref = refKey ? refs[refKey] : undefined
       observations.set(candidateKey(item), priceObservations({ venueCurrency: VENUE_CURRENCY[venue], autoDcf: auto.get(autoDcfKey(venue, codeKey(venue, item.code))), marketRefresh: ref?.q }))
     }
     let logged: PriceHit[] = []

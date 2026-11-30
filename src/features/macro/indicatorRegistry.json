@@ -1,0 +1,67 @@
+{
+  "$comment": "指标注册表的可共享常量。src/features/macro/indicatorRegistry.ts 引入本文件；指数全景（tools/index-panorama，纯静态页）经 scripts/index-panorama-sync.mjs 生成的 indicator-registry.js 引用同一份。改这里后跑 node scripts/index-panorama-sync.mjs registry 再提交。",
+  "pePercentile": {
+    "years": 10,
+    "minMonths": 24,
+    "label": "近 10 年"
+  },
+  "pricePercentile": {
+    "years": 10,
+    "minMonths": 120,
+    "label": "近 10 年"
+  },
+  "cnErp": {
+    "canonical": {
+      "id": "csi300-legulegu",
+      "name": "股债利差（沪深 300）",
+      "formula": "100 ÷ 沪深 300 滚动市盈率 − 10 年期国债收益率（百分点）",
+      "index": "沪深 300（000300）",
+      "pe": "乐咕乐股沪深 300 滚动市盈率",
+      "yield": "10 年期国债收益率（乐咕乐股，经 AkShare）",
+      "since": "2005-04",
+      "pages": [
+        "指数估值 · 股债息差",
+        "宏观温度 · 中国市场",
+        "研究 L-057（A 股股债性价比三档）"
+      ]
+    },
+    "variants": [
+      {
+        "id": "csi-all-share",
+        "name": "股债性价比（中证全指）",
+        "formula": "100 ÷ 中证全指滚动市盈率 − 10 年期国债收益率（百分点）",
+        "index": "中证全指（000985），含金融",
+        "pe": "中证官网滚动市盈率（接口字段 peg）",
+        "yield": "10 年期国债收益率（中债口径，经东方财富）",
+        "pages": [
+          "今天几星 · 星级与信号板"
+        ],
+        "why": "照「今天几星」的全市场口径做；中证全指含小盘股，市盈率高于沪深 300，所以数值低于规范口径（2026-11-30 为 4.63 对 6.16）。"
+      },
+      {
+        "id": "csi300-official",
+        "name": "简化 ERP（沪深 300，中证官网 PE）",
+        "formula": "100 ÷ 沪深 300 滚动市盈率 − 10 年期国债收益率，再取近 5 年滚动 z 分数",
+        "index": "沪深 300（000300）",
+        "pe": "中证官网滚动市盈率",
+        "yield": "10 年期国债收益率（东方财富转载）",
+        "pages": [
+          "牛熊周期面板（沪深 300 估值维度）"
+        ],
+        "why": "牛熊周期面板只看相对近 5 年的位置（z 分数），不用水平值；市盈率取官网、与规范口径的乐咕数值有小差异。"
+      },
+      {
+        "id": "csi300-median",
+        "name": "股债利差（沪深 300 中位数）",
+        "formula": "100 ÷ 沪深 300 成分股 PE 中位数 − 10 年期国债收益率",
+        "index": "沪深 300（000300）",
+        "pe": "乐咕乐股成分股 PE 中位数（月度）",
+        "yield": "同规范口径",
+        "pages": [
+          "指数估值 · 股债息差（另一口径对照）"
+        ],
+        "why": "降低少数大权重股的影响，只作对照。"
+      }
+    ]
+  }
+}

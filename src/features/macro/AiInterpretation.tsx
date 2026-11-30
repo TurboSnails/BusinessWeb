@@ -66,7 +66,7 @@ export default function AiInterpretation({ us, cn, onRefresh }: Snapshots & { on
   const [outdated, setOutdated] = useState(false)
   const [bridgeVersion, setBridgeVersion] = useState<string | null>(null)
   const stop = useRef<(() => void) | null>(null)
-  const asOf = us.fetchedAt?.slice(0, 10) ?? us.generatedAt
+  const asOf = (us.fetchedAt ?? us.generatedAt).slice(0, 10)
 
   // auto：页面打开时的自动连接，线上页面只在该浏览器连上过时才探测本机
   async function connect(launch = true, auto = false): Promise<void> {

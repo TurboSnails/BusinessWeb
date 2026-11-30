@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { companySignals, ratingBucket } from './companySignals'
+import { parseScenarioPriceText as sp } from '../../data/scenarioPrice'
 
-const scen = (bear: string, base: string, bull = '200') => [{ name: '悲观', price: bear }, { name: '基准', price: base }, { name: '乐观', price: bull }]
+const scen = (bear: string, base: string, bull = '200') => [{ name: '悲观', price: sp(bear) }, { name: '基准', price: sp(base) }, { name: '乐观', price: sp(bull) }]
 const byId = (s: ReturnType<typeof companySignals>, id: string) => s.signals.find(x => x.id === id)!
 
 describe('ratingBucket', () => {
@@ -18,7 +19,7 @@ describe('companySignals', () => {
   it('情景按现价算基准涨幅；[MISSING] 与口径不符的价格不参与', () => {
     expect(byId(companySignals({ rating: '观察', price: 100, scenarios: scen('80 元', '120 元（估值初稿）'), today: '2026-10-20' }), 'scenario')).toMatchObject({ verdict: '基准 +20%', direction: 1 })
     expect(byId(companySignals({ rating: '观察', price: 100, scenarios: scen('[MISSING]（未认证）', '[MISSING]（未认证）'), today: '2026-10-20' }), 'scenario')).toMatchObject({ verdict: '情景价未认证', direction: null })
-    expect(byId(companySignals({ rating: '观察', price: 100, scenarios: [{ name: '中性', price: '$5000' }], today: '2026-10-20' }), 'scenario').direction).toBeNull()
+    expect(byId(companySignals({ rating: '观察', price: 100, scenarios: [{ name: '中性', price: sp('$5000') }], today: '2026-10-20' }), 'scenario').direction).toBeNull()
     expect(byId(companySignals({ rating: '观察', scenarios: scen('80', '120'), today: '2026-10-20' }), 'scenario').detail).toContain('缺少可交易的最新价')
   })
 
@@ -44,6 +45,7 @@ describe('companySignals', () => {
     expect(dcf(-0.05).direction).toBe(0)
     expect(dcf(0.25, { credibility: 'low' }).direction).toBeNull()
     expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'financial' }, today: '2026-10-20' }), 'dcf').verdict).toBe('金融企业不适用')
+    expect(byId(companySignals({ rating: '观察', dcf: { price: null, mos: null, status: 'outlier' }, today: '2026-10-20' }), 'dcf')).toMatchObject({ verdict: '合理价异常，需人工核对', direction: null })
   })
 
   it('有方向的信号相反时列出分歧，并提示过期价格与到期复查', () => {

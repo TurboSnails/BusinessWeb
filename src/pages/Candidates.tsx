@@ -24,6 +24,8 @@ import { autoDcfOf, dcfOf, MARKET_LABEL, researchToCandidate, toolProgress, venu
 import { useToolSources } from '../features/candidates/useToolSources'
 import MarketCompaniesLoader, { type MarketCompaniesSlice } from '../features/candidates/MarketCompaniesLoader'
 import { marketsForTab, RESEARCH_US_MARKETS } from '../features/candidates/marketsNeeded'
+import { hasCandidate } from '../features/candidates/store'
+import { lookupByResearchKey } from '../features/candidates/identity'
 import { ratingConflict } from '../features/research/rating'
 import { useCompanyRatings } from '../features/research/companyRatings'
 import '../styles/candidates.css'
@@ -86,7 +88,7 @@ export default function Candidates(): JSX.Element {
   const alerts = useMemo(() => candidateAlerts(cand.items, tools, today, new Map(companies.map(c => [`${c.market}:${c.code}`, c.rating])), anchorPrices, valuationReliabilityByCode), [cand.items, tools, today, companies, anchorPrices, valuationReliabilityByCode])
   // 本周变化里的「本周触及条件价」：与今日待处理同一价格来源（自动 DCF 预填库收盘价 + 公司页价格锚点）
   const weeklyObservations = useMemo(() => new Map<string, PriceObservation[]>(cand.items.filter(i => i.alert).map(i => [`${i.market}:${i.code}`, [
-    ...priceObservations({ venueCurrency: VENUE_CURRENCY[venueOf(i.market)], autoDcf: autoDcfOf(i.market, i.code, tools) }), ...(anchorPrices.get(`${i.market}:${i.code}`) ?? []),
+    ...priceObservations({ venueCurrency: VENUE_CURRENCY[venueOf(i.market)], autoDcf: autoDcfOf(i.market, i.code, tools) }), ...(lookupByResearchKey(anchorPrices, i) ?? []),
   ]])), [cand.items, tools, anchorPrices])
   const alertStates = useMemo(() => priceAlertStates(cand.items, tools, today, anchorPrices, valuationReliabilityByCode), [cand.items, tools, today, anchorPrices, valuationReliabilityByCode])
   const pausedAlerts = [...alertStates.values()].filter(r => r.status === 'skipped' && (r.reason === 'stale' || r.reason === 'currency-mismatch' || r.reason === 'no-price' || r.reason === 'valuation-unreliable')).length
@@ -126,7 +128,7 @@ export default function Candidates(): JSX.Element {
   const addAction = (r: ResearchSummary): React.ReactNode => {
     const target = researchToCandidate(r, usLists)
     if (!target) return <span className="cand-add cand-add--off" title="目前只支持美股、港股与 A 股">该市场暂不支持</span>
-    const on = cand.items.some(i => i.market === target.market && i.code === target.code)
+    const on = hasCandidate(cand.items, target.market, target.code)
     const conflict = ratingConflict(libraryRatings?.get(`${target.market}:${target.code}`), r.rating)
     return (
       <>

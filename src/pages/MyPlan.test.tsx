@@ -82,7 +82,7 @@ describe('MyPlan', () => {
     expect(fetchSpy).not.toHaveBeenCalled()
   })
 
-  it('SectionChrome+MyPlan：仅一个面包屑与一个 h1；规则组链接正确', () => {
+  it('SectionChrome+MyPlan：仅一个面包屑与一个 h1；我的组合组链接正确', () => {
     renderWithChrome()
     const crumbs = screen.getAllByRole('navigation', { name: '面包屑' })
     expect(crumbs).toHaveLength(1)

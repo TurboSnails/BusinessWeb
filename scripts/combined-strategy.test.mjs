@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
-  buildHeadline, buildInstruction, buildOfficial, buildSteps, heatFromRadarCurrent,
-  lastUsTradingDayOfMonth, nextReviewDate,
+  buildCurrent, buildHeadline, buildInputs, buildInstruction, buildOfficial, buildSteps, heatFromRadarCurrent,
+  lastUsTradingDayOfMonth, nextReviewDate, oldestScored,
 } from './lib/combined-strategy/current.mjs'
 import {
   buildFusionVerdict, fusionTier, passAdoptGate, passTrainGate, pickAdopted,
@@ -12,7 +12,7 @@ import {
   buildEvidence, buildMatrix, CELL_ACTIONS, CELL_MEANINGS, CELL_NAMES, forward12,
   MATRIX_ORDER, macroSide,
 } from './lib/combined-strategy/matrix.mjs'
-import { buildRationale, RATIONALE_THEORY } from './lib/combined-strategy/rationale.mjs'
+import { buildRationale, loadPrimaryCaliber, PRIMARY_CALIBER_LABEL, RATIONALE_THEORY } from './lib/combined-strategy/rationale.mjs'
 import {
   allocateMonthlyToWeeks, alignWeekly, monthEndNavDiff, weekEndsFromDaily, weekMonday,
   weeklyPerformance,
@@ -521,4 +521,74 @@ test('weeklyPerformance：年化波动用 √52，最差一周/一月', () => {
   assert.ok(m.vol > 0)
   assert.ok(m.maxDd < 0)
   assert.ok(m.switchesPerYear > 0)
+})
+
+test('数据日期（TODO 5.6）：页面日期取计分项里最旧的一项，雷达诊断项与外圈不参与', () => {
+  const posture = {
+    current: {
+      asOf: '2026-11-27',
+      final: { tier: 'lean-offense', equityShare: 0.85 },
+      dates: [
+        { label: '宏观月度', date: '2026 年 10 月', observedOn: '2026-10-01', frequency: 'monthly' },
+        { label: '宏观周度', date: '11 月 21 日当周', observedOn: '2026-11-21', frequency: 'weekly' },
+        { label: '企业债利差', date: '2026 年 10 月', observedOn: '2026-10-01', frequency: 'monthly' },
+        { label: '标普收盘', date: '11 月 27 日', observedOn: '2026-11-27', frequency: 'daily' },
+        { label: '外圈市场数据', date: '4 月 1 日', observedOn: '2026-04-01', frequency: 'daily' },
+      ],
+    },
+    backtest: { timeline: [] },
+  }
+  const ind = (id, label, dimension, observedOn, frequency = 'monthly') => ({
+    id, label, dimension, observedOn, frequency, inScore: true, status: 'fresh', ageDays: 10,
+  })
+  const indicators = [
+    ind('pe', '市盈率', 'valuation', '2026-11-20'),
+    ind('equityShare', '家庭股票占比', 'crowding', '2026-06-30', 'quarterly'),
+    ind('cashShare', '家庭现金占比', 'crowding', '2026-06-30', 'quarterly'),
+    ind('breadth', '行业宽度', 'trading', '2026-01-31'),
+    { ...ind('vix', 'VIX', 'trading', '2025-01-01'), inScore: false },
+  ]
+  const inputs = buildInputs({ posture, indicators })
+  assert.equal(inputs.length, 5 + 4)
+  assert.equal(inputs.find(row => row.label === '外圈市场数据').scored, false)
+  const breadth = inputs.find(row => row.label === '行业宽度')
+  assert.equal(breadth.scored, false)
+  assert.equal(breadth.group, '市场雷达综合档（诊断）')
+  assert.equal(inputs.find(row => row.label === '家庭股票占比').frequencyText, '季频')
+  assert.equal(inputs.find(row => row.label === '宏观月度').frequencyText, '月频')
+  assert.deepEqual(oldestScored(inputs), { date: '2026-06-30', labels: ['家庭股票占比', '家庭现金占比'] })
+  const missingOneDate = inputs.map(row => row.label === '宏观月度' ? { ...row, observedOn: null } : row)
+  assert.equal(oldestScored(missingOneDate), null)
+
+  const radar = { dimensions: [{ id: 'valuation', score: -1 }, { id: 'crowding', score: -0.5 }], tier: 'neutral' }
+  const current = buildCurrent({ posture, radar, matrix: [], today: '2026-11-28', indicators })
+  assert.deepEqual(current.inputsAsOf, { date: '2026-06-30', labels: ['家庭股票占比', '家庭现金占比'] })
+  assert.deepEqual(current.dates[1], { label: '市场冷热（最旧一项）', date: '2026 年 6 月 30 日' })
+
+  // 旧版宏观攻守文件没有 ISO 日期、也没有雷达逐项：退回生成日并如实标注
+  const legacy = buildCurrent({
+    posture: { ...posture, current: { ...posture.current, dates: [{ label: '宏观月度', date: '2026 年 10 月' }] } },
+    radar, matrix: [], today: '2026-11-28',
+  })
+  assert.equal(legacy.inputsAsOf, null)
+  assert.deepEqual(legacy.dates[1], { label: '市场雷达（生成日）', date: '2026 年 11 月 28 日' })
+})
+
+test('回撤主口径（TODO 5.7）：读 L-014 的 E1 按日净值；第一条证据以它为准，其他口径标明为对照', () => {
+  const caliber = loadPrimaryCaliber()
+  assert.equal(caliber.label, PRIMARY_CALIBER_LABEL)
+  assert.equal(caliber.signals, '1973-01 至 2026-08')
+  const strategy = caliber.rows.find(row => row.id === 'strategy')
+  assert.ok(Math.abs(strategy.maxDd - -0.33) < 0.001)
+  assert.equal(strategy.period, '2020 年 2 月至 3 月')
+  assert.ok(Math.abs(caliber.rows.find(row => row.id === 'buyhold').maxDd - -0.5525) < 0.001)
+  assert.equal(loadPrimaryCaliber(new URL('file:///nonexistent.json')), null)
+
+  const macroFull = { cagr: 0.1018, maxDd: -0.2, sharpe: 0.715, avgEquity: 0.68, switchesPerYear: 3.9 }
+  const fusion = { rows: ['macro', 'm1'].map(id => ({ id, train: macroFull, test: macroFull, full: macroFull })) }
+  const weekly = { rows: [{ id: 'macro', full: { ...macroFull, maxDd: -0.28 } }], controls: [{ id: 'buyhold', full: { ...macroFull, maxDd: -0.53 } }] }
+  const [first] = buildRationale({ matrix: [], fusion, weekly, buyholdFull: { cagr: 0.111, maxDd: -0.489 }, dailyStudy: null, caliber })
+  assert.match(first.evidence, /按次月第 3 个交易日收盘成交、按日净值，最大回撤 −33\.0%（2020 年 2 月至 3 月），全程持有标普 −55\.3%/)
+  assert.match(first.evidence, /年化 10\.3% 对 11\.1%，夏普 0\.59 对 0\.46/)
+  assert.match(first.evidence, /其他口径会把回撤算浅（按周记账 −28\.0%、月均价 −20\.0%），不作为预期/)
 })

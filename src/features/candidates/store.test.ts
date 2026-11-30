@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
-import { loadLocal, markAlertSeen, mergeCandidates, moveCandidate, readCloud, saveLocal, setCandidateAlert, setCandidateNote, snoozeAlert, toggleCandidate, writeCloud } from './store'
+import { addDecision, CANDIDATES_KEY, findCandidate, hasCandidate, loadLocal, markAlertSeen, mergeCandidates, moveCandidate, readCloud, removeCandidate, saveLocal, setCandidateAlert, setCandidateNote, snoozeAlert, toggleCandidate, writeCloud } from './store'
 import { validCandidatesPayload } from './validation'
 import type { CandidateAlertRule, CandidateItem } from './validation'
 
@@ -107,5 +107,47 @@ describe('cloud client', () => {
     const mk = (status: number) => (async () => new Response(JSON.stringify({ error: 'e' }), { status })) as unknown as typeof fetch
     await expect(readCloud('t', mk(401), 'https://x')).rejects.toMatchObject({ kind: 'auth' })
     await expect(writeCloud('t', [], 1, mk(409), 'https://x')).rejects.toMatchObject({ kind: 'conflict' })
+  })
+})
+
+describe('按证券身份匹配（6.2）', () => {
+  it('ndx:NVDA 找得到存成 us:NVDA 的条目，hk:700 找得到 hk:00700；切换不会再加出第二条', () => {
+    const l = [item('NVDA'), item('00700', 'hk')]
+    expect(hasCandidate(l, 'ndx', 'NVDA')).toBe(true)
+    expect(hasCandidate(l, 'hk', '700')).toBe(true)
+    expect(findCandidate(l, 'adr:NVDA')).toBe(l[0])
+    expect(codes(toggleCandidate(l, 'ndx', 'NVDA'))).toEqual(['00700'])
+    expect(codes(removeCandidate(l, 'hk', '0700.HK'))).toEqual(['NVDA'])
+    expect(setCandidateNote(l, 'adr', 'NVDA', '看数据中心')[0].note).toBe('看数据中心')
+    const r = { at: '2026-11-01T00:00:00.000Z', action: 'watch' as const, why: 'a', wrong: 'b', nextCheck: '2027-01-01' }
+    expect(addDecision(l, 'ndx', 'NVDA', r)[0].decisions).toEqual([r])
+  })
+  it('新加入的条目存规范代码', () => {
+    expect(toggleCandidate([], 'hk', '700', '2026-12-01T00:00:00.000Z')).toEqual([{ market: 'hk', code: '00700', addedAt: '2026-12-01T00:00:00.000Z' }])
+  })
+  it('合并出的长备注编辑时不被截短到 500 字，但不能再变长', () => {
+    const long = 'x'.repeat(800)
+    const l = [{ ...item('A'), note: long }]
+    expect(setCandidateNote(l, 'us', 'A', `${long}yyy`)[0].note).toHaveLength(800)
+  })
+  it('首次连接云端按身份合并：本机 ndx:NVDA 不会追加到云端 us:NVDA 后面', () => {
+    expect(mergeCandidates([item('NVDA')], [item('NVDA', 'ndx'), item('5', 'hk')]).map(i => `${i.market}:${i.code}`)).toEqual(['us:NVDA', 'hk:00005'])
+  })
+  it('本机缓存是 v1 写法时读出即升级并写回；再读不再改写', () => {
+    localStorage.setItem(CANDIDATES_KEY, JSON.stringify([item('NVDA', 'ndx'), item('700', 'hk'), item('NVDA', 'us')]))
+    const first = loadLocal()
+    expect(first.map(i => `${i.market}:${i.code}`)).toEqual(['us:NVDA', 'hk:00700'])
+    expect(JSON.parse(localStorage.getItem(CANDIDATES_KEY) ?? 'null')).toEqual(first)
+    const setItem = vi.spyOn(Storage.prototype, 'setItem')
+    expect(loadLocal()).toEqual(first)
+    expect(setItem).not.toHaveBeenCalled()
+    setItem.mockRestore()
+  })
+  it('云端读到 v1 时升级；写入带 schemaVersion 2', async () => {
+    const f = vi.fn(async () => new Response(JSON.stringify({ schemaVersion: 1, items: [item('NVDA'), item('NVDA', 'ndx')] }), { status: 200, headers: { 'X-Revision': '3' } }))
+    expect((await readCloud('t'.repeat(32), f as never, '/x')).items).toEqual([item('NVDA')])
+    const put = vi.fn(async () => new Response('{"ok":true}', { status: 200 }))
+    await writeCloud('t'.repeat(32), [item('NVDA')], 3, put as never, '/x')
+    expect(JSON.parse(String(((put.mock.calls[0] as unknown[])[1] as RequestInit).body))).toEqual({ schemaVersion: 2, items: [item('NVDA')] })
   })
 })

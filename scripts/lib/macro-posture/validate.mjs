@@ -81,7 +81,7 @@ const current = shape({
     level: oneOf('high', 'medium', 'low'), agree: int, total: int, notes: texts,
     counts: shape({ positive: int, neutral: int, negative: int }),
   }),
-  dates: list(shape({ label: nonempty, date: nonempty })),
+  dates: list(shape({ label: nonempty, date: nonempty, observedOn: optional(nullable(isoDate)), frequency: optional(oneOf('daily', 'weekly', 'monthly')) })),
   breakers: list(breaker),
   distance: shape({ up: optional(move), down: optional(move), nearest: list(shape({ componentId: component, text: nonempty })), tactical: optional(nonempty) }),
   warnings: shape({ on: int, total: int, names: texts }),

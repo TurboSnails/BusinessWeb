@@ -1,5 +1,6 @@
 // 候选池「触及条件价」规则：纯函数，不读 DOM / localStorage，日后服务端定时任务可直接复用。
 // 只按收盘价判断；行情过期、币种不同、盘中价都不比较，并说明原因。这是复核提示，不是买卖信号。
+import { reconcileValuations, type Reconciliation } from '../valuation-reconcile/reconcile.js'
 import { thresholdInRange, validAlertRule, ALERT_ANCHOR_LABEL } from './validation.js'
 import type { AlertAnchor, AlertAnchorType, AlertCurrency, AlertDirection, CandidateAlertRule } from './validation.js'
 
@@ -86,21 +87,42 @@ export function evaluatePriceAlert(alert: CandidateAlertRule, observations: Pric
   return { status: 'hit', observation }
 }
 
-// ── 预填：条件价从研究数据来，每个候选都写明来源与日期 ──
+// ── 预填：条件价从研究数据来，每个候选都写明来源与日期；研究与自动 DCF 先对账再并排列出（TODO 4.1）──
 export interface AnchorOption extends AlertAnchor { currency: AlertCurrency; label: string; note?: string }
 
 /** 研究估值区间（CompanyValuation.value）与自动 DCF 的必要字段，避免本模块依赖页面数据层 */
 export interface AnchorInputs {
-  valuation?: { currency: string; asOf: string; value: null | { low: number; base: number; date: string | null; primaryMethod: string } }
+  valuation?: { currency: string; asOf: string; value: null | { low: number; base: number; high?: number; date: string | null; primaryMethod: string } }
   valuationReliable?: boolean
-  autoDcf?: { buyBelow: number | null; currency: string; credibility: string | null; priceDate?: string | null }
+  autoDcf?: {
+    buyBelow: number | null
+    currency: string
+    credibility: string | null
+    priceDate?: string | null
+    /** 合理价：对账用（与 buyBelow 不同）；缺省时用 buyBelow 近似 */
+    fair?: number | null
+    current?: number | null
+  }
+  /** 现价（与估值同币种时才比较方向）；缺省时用 autoDcf.current */
+  price?: number | null
+  /** 判断日 YYYY-MM-DD；缺省时不对账日期降权（用估值 asOf） */
+  today?: string
+}
+
+export interface AnchorBundle {
+  options: AnchorOption[]
+  /** 研究基准与自动 DCF 的对账结果；不足两套可比方法时为 null */
+  reconcile: Reconciliation | null
+  /** 方向相反或分歧过大时的短提示（对话框顶部展示） */
+  conflictNote?: string
 }
 
 const isCurrency = (c: string): c is AlertCurrency => c === 'CNY' || c === 'HKD' || c === 'USD'
 const ok = (n: number | null | undefined): n is number => typeof n === 'number' && Number.isFinite(n) && n > 0
 
-/** 可选的条件价锚点，按优先级：研究悲观价 > 研究基准价 > 自动 DCF 买入参考价 */
-export function anchorOptions({ valuation, valuationReliable, autoDcf }: AnchorInputs): AnchorOption[] {
+/** 可选的条件价锚点：研究悲观/基准与自动 DCF 买入参考价；两套相对现价方向相反时带对账说明，不再静默并排 */
+export function anchorOptions(input: AnchorInputs): AnchorBundle {
+  const { valuation, valuationReliable, autoDcf } = input
   const out: AnchorOption[] = []
   const v = valuation?.value
   if (valuation && valuationReliable !== false && v && isCurrency(valuation.currency) && validDay(v.date ?? valuation.asOf)) {
@@ -116,7 +138,37 @@ export function anchorOptions({ valuation, valuationReliable, autoDcf }: AnchorI
       currency: autoDcf.currency, label: ALERT_ANCHOR_LABEL['dcf-buy-below'], ...(autoDcf.credibility === 'low' ? { note: '可信度低，仅供参考' } : {}),
     })
   }
-  return out
+
+  const researchBase = valuation && valuationReliable !== false && v && isCurrency(valuation.currency) && ok(v.base) ? v.base : null
+  const dcfFair = autoDcf && isCurrency(autoDcf.currency) && ok(autoDcf.fair) ? autoDcf.fair
+    : autoDcf && isCurrency(autoDcf.currency) && ok(autoDcf.buyBelow) ? autoDcf.buyBelow : null
+  const ccy = (valuation && isCurrency(valuation.currency) ? valuation.currency : null)
+    ?? (autoDcf && isCurrency(autoDcf.currency) ? autoDcf.currency : null)
+  const price = ok(input.price) ? input.price : (ok(autoDcf?.current) ? autoDcf!.current : null)
+  const today = input.today && validDay(input.today) ? input.today : (valuation?.asOf && validDay(valuation.asOf) ? valuation.asOf : autoDcf?.priceDate && validDay(autoDcf.priceDate) ? autoDcf.priceDate : null)
+
+  let reconcile: Reconciliation | null = null
+  if (researchBase != null && dcfFair != null && ccy && today) {
+    const cred = autoDcf?.credibility === 'high' || autoDcf?.credibility === 'medium' || autoDcf?.credibility === 'low' ? autoDcf.credibility : null
+    reconcile = reconcileValuations([
+      { kind: 'research-valuation', base: researchBase, low: v && ok(v.low) ? v.low : null, high: v && ok(v.high) ? v.high : null, currency: ccy, asOf: valuation?.asOf ?? null },
+      { kind: 'dcf-auto', base: dcfFair, currency: autoDcf!.currency, asOf: autoDcf?.priceDate ?? null, credibility: cred },
+    ], { price, currency: ccy, today })
+  }
+
+  const conflictNote = reconcile && (reconcile.grade === 'conflict' || reconcile.grade === 'wide')
+    ? reconcile.summary
+    : reconcile && reconcile.grade === 'spread'
+      ? `各方法有分歧（离散度 ${reconcile.dispersion!.toFixed(2)} 倍）：选条件价前先核对假设`
+      : undefined
+  if (conflictNote) {
+    for (const o of out) {
+      if (o.type === 'dcf-buy-below' || o.type === 'research-bear' || o.type === 'research-base') {
+        o.note = [o.note, reconcile!.grade === 'conflict' ? '与另一估值相对现价方向相反' : reconcile!.grade === 'wide' ? '与另一估值分歧过大' : '与另一估值有分歧'].filter(Boolean).join('；')
+      }
+    }
+  }
+  return { options: out, reconcile, ...(conflictNote ? { conflictNote } : {}) }
 }
 
 /** 手动锚点：以当时现价作参照（用于合理性检查），日期为当天 */

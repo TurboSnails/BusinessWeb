@@ -3,7 +3,7 @@ import { cycleReadout } from './cycle'
 import type { MacroSnapshot } from './indicators'
 
 const ser = (hist: number[]) => ({ unit: '', latest: { date: '2026-10-01', value: hist[hist.length - 1] }, history: hist.map((v, i) => [`2026-${String(i + 1).padStart(2, '0')}-01`, v] as [string, number]) })
-const snap = (o: Record<string, number[]>): MacroSnapshot => ({ generatedAt: '2026-10-13', source: 't', series: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, ser(v)])) } as unknown as MacroSnapshot)
+const snap = (o: Record<string, number[]>): MacroSnapshot => ({ generatedAt: '2026-10-13', sourceNote: 't', series: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, ser(v)])) } as unknown as MacroSnapshot)
 
 describe('周期定位', () => {
   it('增长回升 + 通胀回落 = 最友好象限', () => {

@@ -2,8 +2,10 @@
 import { evaluate, safeUrl, validDate } from '../src/features/market-cycle/engine.ts'
 import { automaticRows, factUsable, parseAutomaticSnapshot, parseBreadthSnapshot, shadowState } from '../src/features/market-cycle/automation.ts'
 import { createHash } from 'node:crypto'
-import { readFile, writeFile, rename } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { META_KEYS, isDatasetEnvelope } from './lib/dataset-envelope.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 export function parseMacroInput(body) {
   if (!body || typeof body.series !== 'object' || !body.series || Array.isArray(body.series)) throw new Error('Missing macro series')
@@ -21,6 +23,17 @@ export function parsePriceInput(body) {
       || [...price.week, ...price.month].some(b => !b || typeof b.date !== 'string' || !validDate(b.date) || !Number.isFinite(b.close) || b.close <= 0 || !Number.isFinite(b.volume) || b.volume < 0))) throw new Error('Invalid market price')
   }
   return body
+}
+
+// 输入文件接入统一外壳（inline）后，外壳字段与原有键并列在顶层。外壳里 source 数组、asOf、frequency、units、status 等
+// 都是按规则从载荷推出来的元数据，不是周报的输入；指纹只取载荷：去掉这些外壳字段，保留原本就在载荷里的
+// schemaVersion 与 generatedAt。这样同一份数据接入外壳前后指纹不变（已留档记录的 inputHash 不重算、不校验，
+// 只对新记录生效），外壳规则调整（单位说明、允许滞后、来源列表）也不会改动指纹。
+const ENVELOPE_ONLY = META_KEYS.filter(key => key !== 'schemaVersion' && key !== 'generatedAt')
+const payloadOnly = body => (isDatasetEnvelope(body) ? Object.fromEntries(Object.entries(body).filter(([key]) => !ENVELOPE_ONLY.includes(key))) : body)
+export function inputHash(inputs) {
+  const view = Object.fromEntries(Object.entries(inputs ?? {}).map(([key, body]) => [key, payloadOnly(body)]))
+  return createHash('sha256').update(JSON.stringify(view)).digest('hex')
 }
 
 export function weekEnding(asOf) {
@@ -56,7 +69,7 @@ export function buildReport(inputs, previous = null, now = new Date().toISOStrin
   // Re-running within the same week replaces that week's snapshot; confirmations only advance across weeks.
   const last = history.find(r => (Date.parse(week) - Date.parse(r.weekEnding)) / 86400000 === 7)
   const record = { weekEnding: week, decisionAt: now, ruleVersion: 'cycle-shadow-v2',
-    inputHash: createHash('sha256').update(JSON.stringify(inputs)).digest('hex'), markets: {} }
+    inputHash: inputHash(inputs), markets: {} }
   for (const market of ['csi300', 'hsi', 'hstech', 'spx', 'ndx']) {
     const price = inputs.price?.markets?.[market]
     const base = evaluate(market, price, {}, inputs.cn, inputs.us, asOf)
@@ -84,9 +97,8 @@ export async function writeReport(extraIssues = []) {
   let previous = null
   try { previous = JSON.parse(await readFile(new URL('market-cycle-report.json', root), 'utf8')) } catch { /* first archive */ }
   const report = buildReport(inputs, previous, new Date().toISOString(), issues)
-  const target = fileURLToPath(new URL('market-cycle-report.json', root))
-  await writeFile(`${target}.tmp`, `${JSON.stringify(report)}\n`)
-  await rename(`${target}.tmp`, target)
+  // 统一外壳（inline）：数据日取最新一条记录的 weekEnding；周报读不到合格输入或采集脚本整体失败时记 partial
+  writeDatasetFile(fileURLToPath(new URL('market-cycle-report.json', root)), report)
   console.log(`周期周报：${report.records[0].weekEnding}，${report.records.length}周记录，${report.issues.length}项质量问题`)
   return report
 }

@@ -1,5 +1,5 @@
 // 同花顺 · 港股通与AH 数据模型。四个数据块各带自己的日期（港股日历与 A 股不同）；缺值为 null。
-// 金额单位：南向成交历史为百万港元；十大成交股、持股市值、卖空金额为港元。
+// 金额单位：一律港元原值（南向成交历史 2026-12-01 起由百万港元改存港元，外壳 schemaVersion 2；旧文件读入时换算，TODO 3.6）。
 export type SouthDay = { date: string; net: number | null; netSh: number | null; netSz: number | null; buy: number | null; sell: number | null; turnover: number | null }
 export type TopTrade = { rank: number; code: string; name: string; buy: number | null; sell: number | null; total: number | null; net: number | null }
 export type South = { asOf: string; history: SouthDay[]; top10: { sh: TopTrade[] | null; sz: TopTrade[] | null } }
@@ -51,14 +51,20 @@ export function asThsHk(x: unknown): ThsHkData | null {
   const checks: Array<[unknown, (v: unknown) => boolean]> = [[x.south, south], [x.ah, ah], [x.holdings, holdings], [x.short, short]]
   if (checks.every(([v]) => v === null) || !checks.every(([v, ok]) => v === null || ok(v))) return null
   if (!Array.isArray(x.sources) || !x.sources.length || !x.sources.every(s => obj(s) && text(s.label) && typeof s.url === 'string' && /^https:\/\/[a-z0-9.-]+\.(eastmoney\.com|hkex\.com\.hk|hkexnews\.hk|gtimg\.cn)\//.test(s.url))) return null
-  return x as unknown as ThsHkData
+  const data = x as unknown as ThsHkData
+  // 旧文件（schemaVersion < 2）的南向历史是百万港元，换成港元原值
+  if (data.south && !(typeof x.schemaVersion === 'number' && x.schemaVersion >= 2)) {
+    const hkd = (v: number | null): number | null => (v === null ? null : Math.round(v * 1e6))
+    return { ...data, south: { ...data.south, history: data.south.history.map(d => ({ ...d, net: hkd(d.net), netSh: hkd(d.netSh), netSz: hkd(d.netSz), buy: hkd(d.buy), sell: hkd(d.sell), turnover: hkd(d.turnover) })) } }
+  }
+  return data
 }
 
 // ---------- 格式 ----------
 const minus = (s: string): string => s.replace('-', '−')
 export const signed = (x: number | null, d = 2, unit = ''): string => (x === null ? '—' : `${x > 0 ? '+' : ''}${minus(x.toFixed(d))}${unit}`)
-/** 百万港元 → 亿港元 */
-export const hkdMillion = (x: number | null, sign = true): string => (x === null ? '—' : sign ? signed(x / 100, 2, ' 亿') : `${(x / 100).toFixed(2)} 亿`)
+/** 港元 → 亿港元（南向资金一律按亿显示） */
+export const hkdYi = (x: number | null, sign = true): string => (x === null ? '—' : sign ? signed(x / 1e8, 2, ' 亿') : `${(x / 1e8).toFixed(2)} 亿`)
 /** 港元 → 亿 / 万港元 */
 export const hkd = (x: number | null, sign = false): string => {
   if (x === null) return '—'
@@ -69,11 +75,11 @@ export const tone = (x: number | null): string => (x === null || x === 0 ? '' : 
 /** 最近 n 天净买入合计（任一天缺失则不给结果，避免少算） */
 export function sumLast(history: SouthDay[], n: number): number | null {
   const xs = history.slice(-n).map(d => d.net)
-  return xs.length < n || xs.some(v => v === null) ? null : Math.round((xs as number[]).reduce((s, v) => s + v, 0) * 100) / 100
+  return xs.length < n || xs.some(v => v === null) ? null : (xs as number[]).reduce((s, v) => s + v, 0)
 }
 
 export const METHOD = {
-  south: '南向资金 = 港股通（沪）+ 港股通（深）的买入成交额 − 卖出成交额，单位百万港元（展示换算成亿港元）。东方财富历史与 HKEX 每日统计逐数一致，脚本会核对两边的当日成交额。南向数据只在内地与香港都开市的日子产生；香港假期没有新日期，不补零。',
+  south: '南向资金 = 港股通（沪）+ 港股通（深）的买入成交额 − 卖出成交额，文件存港元原值（展示换算成亿港元）。东方财富历史与 HKEX 每日统计逐数一致，脚本会核对两边的当日成交额。南向数据只在内地与香港都开市的日子产生；香港假期没有新日期，不补零。',
   top10: '十大成交股来自 HKEX 每日统计，按买入 + 卖出成交额排名；净买入 = 买入 − 卖出。沪、深两条通道分开排名，同一股票可同时出现在两张表里。',
   ah: 'AH 溢价率 =（A 股收盘价 ÷（H 股收盘价 × 港元兑人民币中间价）− 1）× 100%。正值表示 A 股比 H 股贵。汇率用中国外汇交易中心当日港元兑人民币中间价（经东方财富），A、H 收盘价取腾讯行情并核对报价日期；停牌或报价日期不符的个股溢价留空。AH 名单来自东方财富 AH 股比价板块。',
   ahIndex: '恒生沪深港通 AH 股溢价指数（HSAHP）由恒生指数公司编制，100 表示 A、H 同价，高于 100 表示 A 股整体溢价。分位 = 近 1 年或近 3 年里收盘不高于当前值的交易日占比。东方财富的 HSAHP 在部分香港假期也有 K 线，已按恒生指数的交易日剔除。',

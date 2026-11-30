@@ -602,7 +602,7 @@ describe('loadReadings', () => {
       'us-market-data.json': { series: {} },
       'us-market-breadth.json': { breadth: {} },
       'us-market-slices.json': { slices: [] },
-      'macro-us.json': { generatedAt: '2026-11-20', source: 't', series: {} },
+      'macro-us.json': { generatedAt: '2026-11-20', sourceNote: 't', series: {} },
       'us-equity-bond-spread.json': { real: [] },
       'macro-masters-fred.json': { generatedAt: '2026-11-20', series: {} },
     })

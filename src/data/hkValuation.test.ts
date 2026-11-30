@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import previous from '../../public/research/hk-2026-10-07/previous.json'
 import { hkValuationDetails } from './details/hkValuation'
 import { parseDetails } from './detailParser'
+import { scenarioPriceText } from './scenarioPrice'
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 const valuation = read('public/research/hk-valuation-2026-10-20/audit.json')
@@ -42,8 +43,8 @@ describe('HK 2026-10-20 valuation overlay', () => {
       expect(scenarios.every(({ prob }) => prob?.includes('[MISSING]')), key).toBe(true)
       const cap = item?.discipline?.invalid ?? ''
       const current = priceOf(item?.ratioNote)
-      const bear = priceOf(scenarios[0].price)
-      const base = priceOf(scenarios[1].price)
+      const bear = priceOf(scenarioPriceText(scenarios[0].price))
+      const base = priceOf(scenarioPriceText(scenarios[1].price))
       const numeric = current !== null && bear !== null && base !== null && current > bear
       const ratio = numeric ? (base! - current!) / (current! - bear!) : null
       const displayedRatio = item?.ratioNote?.match(/=(-?[\d.]+):1/)
@@ -117,13 +118,13 @@ describe('HK 2026-10-20 valuation overlay', () => {
         if (missing) {
           expect(row.scenarios, code).toHaveLength(0)
           expect(row.missing, code).toMatch(/股息率|币种/)
-          for (const scenario of item.scenarios!) expect(scenario.price, code).toContain('[MISSING]')
+          for (const scenario of item.scenarios!) expect(scenarioPriceText(scenario.price), code).toContain('[MISSING]')
         } else {
           dividendPriced++
           expect(row.calculation.fx, code).toBe(1) // dividendRate is HKD even when financialCurrency is USD/CNY
           const prices = [0.8, 1, 1.05].map((factor, i) => Number((dps * factor / ([7, 5, 4][i] / 100) + 1e-10).toFixed(2)))
           expect(row.scenarios.map((s: { price: number }) => s.price), code).toEqual(prices)
-          expect(item.scenarios!.map(s => priceOf(s.price)), code).toEqual(prices)
+          expect(item.scenarios!.map(s => priceOf(scenarioPriceText(s.price))), code).toEqual(prices)
           for (const scenario of item.scenarios!) expect(scenario.assumption, code).toContain('特别股息未经公司公告核验')
         }
         expect(row.method, code).toContain('单一方法')
@@ -133,7 +134,7 @@ describe('HK 2026-10-20 valuation overlay', () => {
         expect(row.scenarios.map((s: { price: number }) => s.price), code)
           .toEqual(['bear', 'base', 'bull'].map(k => Number(models[code][k].toFixed(2))))
       }
-      const prices = item.scenarios!.map(s => priceOf(s.price))
+      const prices = item.scenarios!.map(s => priceOf(scenarioPriceText(s.price)))
       const [bear, base] = prices
       const ratio = bear !== null && base !== null && p > bear ? (base - p) / (p - bear) : null
       const loss = q?.trailingEps < 0

@@ -111,6 +111,10 @@
     "inline": 1,
     "color": 0
   },
+  "pages/InvestHub.tsx": {
+    "inline": 1,
+    "color": 0
+  },
   "pages/InvestmentPlan2026.tsx": {
     "inline": 3,
     "color": 0

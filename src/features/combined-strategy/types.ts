@@ -70,6 +70,42 @@ export type FusionRow = {
   passTrain: boolean | null
 }
 
+/** 一项输入的数据日（TODO 5.6）。scored = 进入本页结论（宏观档位或市场冷热）。 */
+export type InputFreshness = {
+  group: string
+  label: string
+  /** ISO 日期；旧版宏观攻守文件没有逐项 ISO 日期时为 null，只有 dateText */
+  observedOn: string | null
+  dateText: string
+  frequency: string | null
+  frequencyText?: string | null
+  scored: boolean
+  status: string | null
+  ageDays?: number | null
+}
+
+/** 主口径的一行（TODO 5.7）：maxDd 按日净值，maxDdMonthly 同一成交时点按月记账 */
+export type CaliberRow = {
+  id: 'strategy' | 'static70' | 'buyhold'
+  label: string
+  cagr: number
+  sharpe: number
+  vol: number
+  maxDd: number
+  maxDdMonthly: number
+  peak: string | null
+  trough: string | null
+  period: string | null
+}
+
+/** 回撤主口径：次月第 3 个交易日收盘成交、按日净值（L-014 的 E1）。全站引用回撤以它为准。 */
+export type PrimaryCaliber = {
+  label: string
+  signals: string
+  source: string
+  rows: CaliberRow[]
+}
+
 export type CombinedStrategyFile = {
   generatedAt: string
   ruleVersion: 'fusion-v1'
@@ -88,6 +124,10 @@ export type CombinedStrategyFile = {
     cell: MatrixCell | null
     /** 数据日期说明，如 [{ label: '宏观攻守', date: '2026 年 11 月 23 日' }, …] */
     dates: { label: string; date: string }[]
+    /** 每项输入的数据日；2026-12 起新增，旧文件没有 */
+    inputs?: InputFreshness[]
+    /** 计分输入里最旧的数据日（页面日期取它，不取生成日）与对应项 */
+    inputsAsOf?: { date: string; labels: string[] } | null
     /** 一句话指令，如「股票仓位保持在你上限的 85%，本月不用调。」 */
     instruction: string
     /** 这个月要做的事，三条：仓位、做法、下次定档 */
@@ -97,6 +137,8 @@ export type CombinedStrategyFile = {
     /** 下次正式定档日（本月最后一个交易日，ISO 日期）；算不出时为 null */
     nextReview: string | null
   }
+  /** 回撤主口径（2026-12 起新增；旧文件没有） */
+  caliber?: PrimaryCaliber | null
   /** 为什么这么做：每条一个道理加一句由数据生成的证据 */
   rationale: { title: string; theory: string; evidence: string }[]
   /** 九格，顺序：进攻侧 → 中性 → 防守侧；每组内 偏冷 → 居中 → 偏热 */
@@ -112,8 +154,8 @@ export type CombinedStrategyFile = {
     disclosures: string[]
   }
   /**
-   * 按周记账（规则与按月调仓不变）。主显示回撤/波动用这里；
-   * fusion 里仍是月度口径，作对照。缺数据时为 null / 省略。
+   * 按周记账（规则与按月调仓不变），只作对照；
+   * fusion 里是月度口径，caliber 是按日净值主口径。缺数据时为 null / 省略。
    */
   weekly?: {
     start: string

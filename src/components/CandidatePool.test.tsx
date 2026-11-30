@@ -195,6 +195,21 @@ describe('CandidatePool：按 DCF 筛选', () => {
   })
 })
 
+describe('按同一证券找公司资料（6.2）', () => {
+  it('条目记成 ndx:ARM、研究池在 adr：仍显示公司名，标签与链接用研究池分组', () => {
+    const noop = (): void => undefined
+    render(
+      <MemoryRouter>
+        <CandidatePool items={[{ market: 'ndx', code: 'ARM', addedAt: '2026-10-02T00:00:00.000Z' }]} companies={[company('ARM', 'adr')]} state="no-token" message=""
+          onMove={noop} onRemove={noop} onDecision={noop} onNote={noop} onClear={noop} onConnect={() => false} onRetry={noop} />
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('link', { name: '公司ARM ARM' }).getAttribute('href')).toBe('/research-notes/adr/ARM')
+    expect(screen.getByRole('link', { name: '研究笔记' }).getAttribute('href')).toBe('/research-notes/company/adr/ARM/notes')
+    expect(screen.getByText(/美股非标普/)).toBeTruthy()
+  })
+})
+
 describe('决策记录', () => {
   beforeEach(() => { localStorage.clear(); vi.stubGlobal('fetch', vi.fn(async () => new Response('{}', { status: 503 }))) })
   afterEach(() => vi.unstubAllGlobals())

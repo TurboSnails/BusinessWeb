@@ -1,14 +1,16 @@
 // A-share index slices for the 中国市场 tab: 10 years of closes and turnover from
 // Eastmoney, joined with the weekly PE history the jixing/ths collectors already keep.
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import { compactPrices } from './us-market-slices.mjs'
 import { toEastmoneySecid } from './lib/security-id.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchDailyKline } from './lib/em-kline.mjs'
+import { EM_HEADERS } from './lib/eastmoney.mjs'
 
 const OUTPUT = fileURLToPath(new URL('../public/data/cn-market-slices.json', import.meta.url))
 const DATA = fileURLToPath(new URL('../public/data/', import.meta.url))
-const KLINE = 'https://push2his.eastmoney.com/api/qt/stock/kline/get'
 const CSINDEX = 'https://www.csindex.com.cn/#/indices/family/detail?indexCode='
 const CNINDEX = 'https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode='
 const START = '20161101'
@@ -92,10 +94,18 @@ async function readJson(file) {
 }
 
 async function fetchKline(code) {
-  const query = new URLSearchParams({ secid: secidOf(code), fields1: 'f1,f2,f3', fields2: 'f51,f53,f57', klt: '101', fqt: '0', beg: START, end: '20500101' })
-  const response = await fetch(`${KLINE}?${query}`, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://quote.eastmoney.com/' }, signal: AbortSignal.timeout(15000) })
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  return response.json()
+  // 含 f57（成交额）时腾讯补不了，东财失败就失败；能补的列仍走统一入口记来源
+  const { body } = await fetchDailyKline(
+    { secid: secidOf(code), fields1: 'f1,f2,f3', fields2: 'f51,f53,f57', fqt: 0, beg: START, end: '20500101' },
+    {
+      get: async (url, opts) => {
+        const response = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0', ...(opts?.headers ?? EM_HEADERS) }, signal: AbortSignal.timeout(15000) })
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        return response.json()
+      },
+    },
+  )
+  return body
 }
 
 export async function buildCnSlices(previous, { load = fetchKline, now = new Date(), sources }) {
@@ -128,9 +138,7 @@ async function main() {
   const histories = Object.fromEntries(await Promise.all(CN_SLICES.map(async ({ code }) => [code, await readJson(`jixing-table-hist-${code}.json`)])))
   const { slices, issues } = await buildCnSlices(previous, { sources: { jixingRows: jixing?.rows ?? [], thsValuation: ths?.valuation ?? [], histories } })
   if (!slices.length) throw new Error('没有任何指数更新成功')
-  const tmp = `${OUTPUT}.tmp`
-  await writeFile(tmp, JSON.stringify({ generatedAt: new Date().toISOString(), slices }) + '\n')
-  await rename(tmp, OUTPUT)
+  writeDatasetFile(OUTPUT, { generatedAt: new Date().toISOString(), slices }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   console.log(`A 股分类行情：${slices.length - issues.length}/${CN_SLICES.length} 项更新${issues.length ? '；' + issues.join('；') : ''}`)
 }
 

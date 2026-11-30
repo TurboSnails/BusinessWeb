@@ -1,6 +1,5 @@
-import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { readFile, writeFile, rename, unlink } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseMultpl } from './us-market-data.mjs'
@@ -14,6 +13,7 @@ import {
 import { HISTORY_CACHE, loadVintageHistory, loadVintages } from './lib/macro-posture/vintages.mjs'
 import { buildOuter, LOCAL_SOURCES } from './lib/macro-posture/outer.mjs'
 import { validateComposite } from './lib/macro-posture/validate.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { buildDaily, DAILY_CACHE, DAILY_CACHE_FILE, loadDailyCloses, writeDaily } from './lib/macro-posture/daily.mjs'
 
 export { validateComposite }
@@ -344,13 +344,9 @@ export async function refreshMacroPostureWithStats({
   const body = json(file)
   const serialized = JSON.parse(body)
   validateComposite(serialized)
-  const temporary = output + '.' + randomUUID() + '.tmp'
-  try {
-    await writeFile(temporary, body)
-    await rename(temporary, output)
-  } finally {
-    await unlink(temporary).catch(() => {})
-  }
+  // 统一外壳（inline）：外壳字段与原字段并列；数据日取 current.asOf，有来源失败时记 partial。
+  // 载荷用按小数位取整后的 serialized；除生成时间外内容没变就不动文件
+  writeDatasetFile(output, serialized)
   const historyLoaded = vintages && loadHistory && historyDirectory
     ? await loadVintageHistory({ directory: historyDirectory, seed: vintages, fetcher, now }).catch(error => {
       warn(`历史版本库更新失败：${error.message}`)

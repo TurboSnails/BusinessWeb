@@ -18,7 +18,9 @@ export type ValuationRow = {
   date: string
   pe: number
   pb: number | null
+  /** 股息率，小数（0.0351 = 3.51%） */
   dp: number | null
+  /** PB ÷ PE，小数 */
   roe: number | null
   pePct: number | null
   pbPct: number | null
@@ -131,7 +133,11 @@ export function asJixingTable(v: unknown): JixingTableData | null {
   if (rows.length !== v.rows.length || new Set(rows.map(row => row.code)).size !== rows.length) return null
   const sources = v.sources.filter((source): source is JixingTableData['sources'][number] =>
     record(source) && typeof source.label === 'string' && !!source.label.trim() && typeof source.url === 'string' && /^https:\/\//.test(source.url))
-  return sources.length === v.sources.length ? { version: 1, asOf, generatedAt: v.generatedAt, rows, sources } : null
+  if (sources.length !== v.sources.length) return null
+  // 股息率 dp：外壳 schemaVersion 2 起存小数（TODO 3.6）；旧文件是百分数，这里统一成小数
+  const legacyDp = !(typeof v.schemaVersion === 'number' && v.schemaVersion >= 2)
+  const normalized = legacyDp ? rows.map(row => (row.dp === null ? row : { ...row, dp: row.dp / 100 })) : rows
+  return { version: 1, asOf, generatedAt: v.generatedAt, rows: normalized, sources }
 }
 
 export function asJixingTableHist(v: unknown, code: string, asOf: string): JixingTableHist | null {

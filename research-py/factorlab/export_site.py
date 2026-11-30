@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 from collections import Counter
@@ -21,6 +22,8 @@ LEDGER = Path(__file__).resolve().parents[1] / "factor-ledger"
 LOCKBOX = Path(__file__).resolve().parent / "lockbox.json"
 ROUNDS = ROOT / "docs/research/factorlab/rounds"
 OUT = ROOT / "public/data/factorlab.json"
+# 统一外壳读写（scripts/dataset_envelope.py，规则登记在 scripts/lib/dataset-specs/us.mjs）
+ENVELOPE = ROOT / "scripts/dataset_envelope.py"
 
 MARKETS = [
     ("cn", "A 股", "日线（腾讯 + 新浪乘法复权因子），含退市股；巨潮点时 ST、行业、总股本"),
@@ -133,7 +136,8 @@ def _merge_data(fresh: list[dict]) -> list[dict]:
         old = json.loads(OUT.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return fresh
-    by = {d["market"]: d for d in old.get("data") or [] if isinstance(d, dict) and d.get("market")}
+    # 数据集清单：接入统一外壳后叫 datasets（旧文件叫 data）
+    by = {d["market"]: d for d in old.get("datasets") or old.get("data") or [] if isinstance(d, dict) and d.get("market")}
     for d in fresh:
         by[d["market"]] = d
     order = [m for m, *_ in MARKETS] + ["us_sec"]
@@ -146,7 +150,7 @@ def build() -> dict:
     data = _merge_data(data_summary())
     out = {
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "data": data,
+        "datasets": data,
         "validation": VALIDATION,
         "ledger": ledger_summary(),
         "guard": guard_summary(),
@@ -158,11 +162,20 @@ def build() -> dict:
     return out
 
 
+def _envelope():
+    """按文件路径加载 scripts/dataset_envelope.py（不把 scripts/ 加进 sys.path，免得同名模块互相遮挡）。"""
+    spec = importlib.util.spec_from_file_location("dataset_envelope", ENVELOPE)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main() -> None:
     d = build()
-    OUT.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # 写载荷后由 node 按登记规则补外壳；除生成时间外内容没变时保留原文件
+    _envelope().write_enveloped(OUT, d, indent=2)
     mt = "有" if d.get("multipleTesting") and not d["multipleTesting"].get("unavailable") else "无"
-    print(f"已写 {OUT.relative_to(ROOT)}：{len(d['data'])} 个数据集，登记簿 {sum(v['trials'] for v in d['ledger'].values())} 次试验，多重检验摘要 {mt}")
+    print(f"已写 {OUT.relative_to(ROOT)}：{len(d['datasets'])} 个数据集，登记簿 {sum(v['trials'] for v in d['ledger'].values())} 次试验，多重检验摘要 {mt}")
 
 
 if __name__ == "__main__":

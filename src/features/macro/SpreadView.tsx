@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { ToneBadge } from './MacroViews'
 import type { Tone } from './stages'
 import { HORIZONS, average, niceTicks, signed, baselineReturn, buildChannel, forwardReturn, sigmaOf, touchEvents, zoneOf, type SpreadSeries, type SpreadSnapshot, type Zone } from './spread'
+import { CN_ERP } from './indicatorRegistry'
 import './macro.css'
 
 const W = 720
@@ -188,7 +189,8 @@ function SpreadPanel({ data, name, label, note }: { data: SpreadSnapshot; name: 
           <li>触轨表用于核对{name} 在历次触轨后的实际指数表现；上下轨都不能直接当成买卖依据。</li>
           <li>局限：样本只有十几次，每次间隔一两年；窗口和倍数是事先选定的，换一组参数结果会有出入；历史表现不代表以后。这里只给位置，不做预测。</li>
           {note && <li>当前口径：{note}</li>}
-          <li>数据：{data.source}，更新于 {data.generatedAt}。更新命令：<code>npm run spread:update</code>。</li>
+          <li data-testid="spread-registry">口径对账（指标注册表）：本站 A 股股债利差的规范口径是{CN_ERP.canonical.name}，{CN_ERP.canonical.formula}；{CN_ERP.variants.map(v => `${v.pages.join('、')}用的「${v.name}」是变体`).join('；')}。同一天几个页面数值不同，是指数和市盈率不同，不是算错。</li>
+          <li>数据：{data.sourceNote}，更新于 {data.generatedAt.slice(0, 10)}。更新命令：<code>npm run spread:update</code>。</li>
         </ul>
       </section>
     </div>

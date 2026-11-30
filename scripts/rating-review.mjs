@@ -6,8 +6,10 @@
 // alphalens 的分位数分组、日频远期收益与换手分析在这里用不上，反而要引入 pandas 依赖。这里的统计只有均值、
 // 中位数、胜率与档位差，几十行纯函数即可，与台账写入脚本同用 Node，测试走 node --test。
 // 输出只由台账与指数周K决定（不读当前时间），重复运行结果一致。
-import { readFile, readdir, writeFile, rename } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { writeDataset } from './lib/dataset-envelope.mjs'
+import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 
 /** 与 src/features/signals/ledger.ts 的 RATING_CODES 前四档同序（台账里存的是下标）；第 5 档「未估值」不参与。 */
 export const BUCKETS = ['优先关注', '条件关注', '观察', '回避']
@@ -144,8 +146,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ledger = mergeLedgers(await Promise.all(files.map(async f => JSON.parse(await readFile(`${root}public/data/${f}`, 'utf8')))))
   const marketCycle = JSON.parse(await readFile(`${root}public/data/market-cycle.json`, 'utf8'))
   const review = buildReview(ledger, marketCycle)
-  await writeFile(`${output}.tmp`, JSON.stringify(review) + '\n')
-  await rename(`${output}.tmp`, output)
+  // 统一外壳（inline，数据日 = 台账最新一期）；--out 可指向任意路径，按发布文件名取规则。输入没变时内容不变、不动文件
+  const key = 'rating-review.json'
+  writeDataset(output, envelopeFor(key, review), { serialize: env => serializeDataset(key, env) })
   for (const h of review.horizons) {
     const all = h.markets.all.cells
     console.log(`${h.weeks}w ${h.reached ? `${h.pairs} 期配对 ${h.observations} 条` : '待积累'} | ${BUCKETS.map(b => `${b} n=${all[b].nExcess} ${all[b].status}${all[b].meanExcess != null ? ` 超额 ${(all[b].meanExcess * 100).toFixed(2)}%` : ''}`).join(' | ')}`)

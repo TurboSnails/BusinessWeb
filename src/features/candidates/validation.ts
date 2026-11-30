@@ -1,4 +1,7 @@
 // 候选池云同步的严格校验：服务端（api/candidates-sync.ts）与客户端共用。
+// schemaVersion 2（2026-12-01，6.2 候选身份规范化）：条目结构不变，额外要求代码是规范写法、同一证券（主键）只出现一次；
+// 合并重复时备注与决策记录可以超过单条编辑上限（不丢内容）。v1 仍按原规则校验，由 migrate.ts 升级。
+import { candidateIdentity, canonicalCandidateCode } from './identity.js'
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value)
 export type CandidateMarket = 'us' | 'cn' | 'hk' | 'adr' | 'ndx'
 export type CandidateItem = { market: CandidateMarket; code: string; addedAt: string; note?: string; decisions?: DecisionRecord[]; alert?: CandidateAlertRule }
@@ -90,15 +93,21 @@ export function validDecisionRecord(value: unknown): value is DecisionRecord {
     && (value.snapshot === undefined || validSnapshot(value.snapshot))
 }
 
-/** 版本按记录时间先后排列，最多 MAX_DECISIONS 条 */
-function validDecisions(value: unknown): boolean {
-  return Array.isArray(value) && value.length > 0 && value.length <= MAX_DECISIONS && value.every(validDecisionRecord)
+/** 版本按记录时间先后排列，最多 max 条（v1 为 MAX_DECISIONS；v2 合并重复后可到 MAX_MERGED_DECISIONS） */
+function validDecisions(value: unknown, max = MAX_DECISIONS): boolean {
+  return Array.isArray(value) && value.length > 0 && value.length <= max && value.every(validDecisionRecord)
     && value.every((r, i) => i === 0 || Date.parse(r.at) >= Date.parse(value[i - 1].at))
 }
-export type CandidatesPayload = { schemaVersion: 1; items: CandidateItem[] }
+export const CANDIDATES_SCHEMA_VERSION = 2
+export type CandidatesPayload = { schemaVersion: 2; items: CandidateItem[] }
+export type CandidatesPayloadV1 = { schemaVersion: 1; items: CandidateItem[] }
 
 export const MAX_CANDIDATES = 2000
+/** 单条备注的编辑上限 */
 export const MAX_NOTE = 500
+/** v2 存储上限：合并重复条目时备注拼接、决策记录取并集，可超过编辑上限（超过后不能再追加，需先导出） */
+export const MAX_MERGED_NOTE = 1600
+export const MAX_MERGED_DECISIONS = 90
 const MARKETS = new Set<string>(['us', 'cn', 'hk', 'adr', 'ndx'])
 const ITEM_KEYS = new Set(['market', 'code', 'addedAt', 'note', 'decisions', 'alert'])
 const ALERT_KEYS = new Set(['kind', 'threshold', 'currency', 'anchor', 'enabled', 'createdAt', 'snoozedUntil', 'lastSeenAt'])
@@ -130,19 +139,39 @@ export function validAlertRule(value: unknown): value is CandidateAlertRule {
 
 export const candidateKey = (item: { market: string; code: string }): string => `${item.market}:${item.code}`
 
-export function validCandidateItem(value: unknown): value is CandidateItem {
+type ItemLimits = { note: number; decisions: number }
+const V1_LIMITS: ItemLimits = { note: MAX_NOTE, decisions: MAX_DECISIONS }
+const V2_LIMITS: ItemLimits = { note: MAX_MERGED_NOTE, decisions: MAX_MERGED_DECISIONS }
+
+/** 单个条目的结构（默认按 v1 的编辑上限） */
+export function validCandidateItem(value: unknown, limits: ItemLimits = V1_LIMITS): value is CandidateItem {
   return object(value)
     && Object.keys(value).every(k => ITEM_KEYS.has(k))
     && typeof value.market === 'string' && MARKETS.has(value.market)
     && typeof value.code === 'string' && /^[\w.\-^=]{1,32}$/.test(value.code)
     && typeof value.addedAt === 'string' && !Number.isNaN(Date.parse(value.addedAt))
-    && (value.note === undefined || (typeof value.note === 'string' && value.note.length <= MAX_NOTE))
-    && (value.decisions === undefined || validDecisions(value.decisions))
+    && (value.note === undefined || (typeof value.note === 'string' && value.note.length <= limits.note))
+    && (value.decisions === undefined || validDecisions(value.decisions, limits.decisions))
     && (value.alert === undefined || validAlertRule(value.alert))
 }
 
-export function validCandidatesPayload(value: unknown): value is CandidatesPayload {
-  if (!object(value) || value.schemaVersion !== 1 || Object.keys(value).some(k => k !== 'schemaVersion' && k !== 'items')) return false
-  if (!Array.isArray(value.items) || value.items.length > MAX_CANDIDATES || !value.items.every(validCandidateItem)) return false
-  return new Set(value.items.map(candidateKey)).size === value.items.length
+const envelope = (value: unknown, version: number): value is { schemaVersion: number; items: unknown[] } =>
+  object(value) && value.schemaVersion === version && Object.keys(value).every(k => k === 'schemaVersion' || k === 'items')
+  && Array.isArray(value.items) && value.items.length <= MAX_CANDIDATES
+
+/** v1（2026-12-01 之前的写法）：market:code 不重复即可，us:NVDA 与 ndx:NVDA、hk:700 与 hk:00700 可以并存 */
+export function validCandidatesPayloadV1(value: unknown): value is CandidatesPayloadV1 {
+  if (!envelope(value, 1) || !value.items.every(i => validCandidateItem(i))) return false
+  return new Set((value.items as CandidateItem[]).map(candidateKey)).size === value.items.length
 }
+
+/** v2：代码是规范写法，同一证券（candidateIdentity）只出现一次 */
+export function validCandidatesPayloadV2(value: unknown): value is CandidatesPayload {
+  if (!envelope(value, 2) || !value.items.every(i => validCandidateItem(i, V2_LIMITS))) return false
+  const items = value.items as CandidateItem[]
+  return items.every(i => canonicalCandidateCode(i.market, i.code) === i.code) && new Set(items.map(candidateIdentity)).size === items.length
+}
+
+/** 线上 / 存储里可能出现的两种版本之一（需要统一成 v2 时用 migrate.ts 的 parseCandidatesPayload） */
+export const validCandidatesPayload = (value: unknown): value is CandidatesPayload | CandidatesPayloadV1 =>
+  validCandidatesPayloadV2(value) || validCandidatesPayloadV1(value)

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { collectCore } from './macro-posture.mjs'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { radarAsOf } from './lib/dataset-specs/macro.mjs'
 import { makePanel, monthEnd } from './lib/macro-posture/panel.mjs'
 import { RULE_VERSION } from './lib/macro-posture/model.mjs'
 import { buildCombinedStrategy } from './lib/combined-strategy/build.mjs'
@@ -128,8 +129,9 @@ export async function runRadar({
   }
   if (write) {
     if (writeRadar) {
-      writeJsonIfChanged(OUTPUT, file)
-      writeJsonIfChanged(SUMMARY_OUTPUT, buildRadarSummary(file))
+      // 统一外壳（inline）：数据日取各指标最新观测日（计分项里最旧的数据日见 TODO 5.6）；摘要没有观测日，按完整文件传入
+      writeDatasetFile(OUTPUT, file)
+      writeDatasetFile(SUMMARY_OUTPUT, buildRadarSummary(file), { asOf: radarAsOf(file) })
       const log = readJson(LIVE_LOG, [])
       const nextLog = appendLiveLog(log, backtest.timeline, generatedAt)
       if (nextLog !== log) writeJsonIfChanged(LIVE_LOG, nextLog)
@@ -139,6 +141,7 @@ export async function runRadar({
       const spxDailyFile = readJson(resolve(ROOT, 'data-raw/macro-posture-daily/spx-daily.json'), null)
       const combined = buildCombinedStrategy({
         signals, panel, today, posture: masters, radar, generatedAt, buyholdFull,
+        radarIndicators: indicators,
         dailyRows: dailyRows.map(([d, close]) => [d, close]),
         dailyMeta: {
           source: spxDailyFile?.source ?? 'Yahoo Finance ^GSPC 日收盘（不含股息）',
@@ -146,7 +149,8 @@ export async function runRadar({
           to: spxDailyFile?.rows?.at(-1)?.[0],
         },
       })
-      // 统一外壳与原字段并列；数据日取宏观攻守读数日（仓位档位由它决定；市场雷达实际数据日见 TODO 5.6）
+      // 统一外壳与原字段并列；数据日取宏观攻守读数日（仓位档位由它决定）。逐项数据日与「计分项里最旧的一项」
+      // 写在 current.inputs / current.inputsAsOf（TODO 5.6），页面按它们展示，不把生成日当数据日。
       writeDatasetFile(COMBINED_OUTPUT, combined, { asOf: masters?.current?.asOf ?? null })
       file.combined = combined
     } catch (error) {
@@ -160,7 +164,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const dryRun = process.argv.includes('--dry-run')
   // --summary-only：只从现有 market-radar.json 重写 market-radar-summary.json，不联网
   if (process.argv.includes('--summary-only')) {
-    const changed = writeJsonIfChanged(SUMMARY_OUTPUT, buildRadarSummary(readJson(OUTPUT, null)))
+    const full = readJson(OUTPUT, null)
+    const changed = writeDatasetFile(SUMMARY_OUTPUT, buildRadarSummary(full), { asOf: radarAsOf(full) })
     console.log(changed ? '已重写 market-radar-summary.json' : 'market-radar-summary.json 无变化')
     process.exit(0)
   }

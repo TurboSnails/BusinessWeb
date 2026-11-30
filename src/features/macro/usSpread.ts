@@ -6,8 +6,10 @@ import { average, baselineReturn, buildChannel, forwardReturn, touchEvents, type
 /** [日期, 息差（百分点）, 标普500 收盘, Forward PE, 10 年期美债收益率] */
 export type UsSpreadRow = [string, number, number, number, number]
 export interface UsSpreadSnapshot {
+  /** 生成时间（ISO；旧快照只有日期），显示时取前 10 位 */
   generatedAt: string
-  source: string
+  /** 来源说明（文件顶层 source 是统一外壳的结构化来源列表） */
+  sourceNote: string
   /** FRED 上 10 年期美债的最新观测，可能比 PE 序列新 */
   latestYield?: { date: string; value: number }
   /** FRED 上 10 年期 TIPS 实际利率的最新观测 */

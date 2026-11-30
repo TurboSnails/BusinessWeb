@@ -1,10 +1,12 @@
-import { randomUUID } from 'node:crypto'
-import { readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { parseCsv, round } from '../server/macro.mjs'
+import { writeDataset } from './lib/dataset-envelope.mjs'
+import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 
 const FRED = 'https://fred.stlouisfed.org'
-const OUTPUT = fileURLToPath(new URL('../public/data/macro-masters-fred.json', import.meta.url))
+const NAME = 'macro-masters-fred.json'
+const OUTPUT = fileURLToPath(new URL(`../public/data/${NAME}`, import.meta.url))
 const DAY_MS = 86_400_000
 const START_1990 = '1990-01-01'
 
@@ -131,17 +133,13 @@ export async function updateFredFile({
   }
   if (results.every(result => result.status === 'rejected')) throw new Error('FRED 序列全部刷新失败，未写入数据文件')
 
-  const data = { generatedAt: today, source: 'FRED, Federal Reserve Bank of St. Louis', series }
-  // Keep each observation on a single line for small, readable data diffs.
-  const content = JSON.stringify(data, null, 2).replace(/\[\n {10}("\d{4}-\d{2}-\d{2}"),\n {10}([^\n]+)\n {8}\]/g, '[$1, $2]') + '\n'
-  const temporary = `${output}.${randomUUID()}.tmp`
-  try {
-    await writeFile(temporary, content)
-    await rename(temporary, output)
-  } finally {
-    await rm(temporary, { force: true })
-  }
-  return { data, bytes: Buffer.byteLength(content) }
+  const data = { sourceNote: 'FRED, Federal Reserve Bank of St. Louis', series }
+  // 统一外壳按 macro-masters-fred.json 的登记规则生成（测试写临时文件，文件名不同，所以按登记名取规则）；
+  // 每个观测点一行（见规则里的 serialize），除生成时间外内容没变就不动文件
+  const envelope = envelopeFor(NAME, data)
+  const content = serializeDataset(NAME, envelope)
+  writeDataset(output, envelope, { serialize: () => content })
+  return { data: envelope, bytes: Buffer.byteLength(content) }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

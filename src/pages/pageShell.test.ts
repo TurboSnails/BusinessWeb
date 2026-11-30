@@ -34,7 +34,8 @@ function shellSource(name: string): string {
 
 describe('页面外壳', () => {
   it('App.tsx 里每个路由页面都用 <Page> 作为根（书稿阅读器保留 reader-layout）', () => {
-    const missing = routed.filter(name => {
+    // 旧地址跳转组件（LegacyRedirect 等）只做重定向，不是页面
+    const missing = routed.filter(name => !/Redirect$/.test(name)).filter(name => {
       const src = shellSource(name)
       return !/<Page\b/.test(src) && !/className="[^"]*\breader-layout\b[^"]*"/.test(src)
     })

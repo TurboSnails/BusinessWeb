@@ -1,7 +1,9 @@
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 import { NYSE_SHORT_SESSIONS, NYSE_SHORT_SESSIONS_SOURCE } from './lib/us-market-calendar.mjs'
+import { META_KEYS, isDatasetEnvelope } from './lib/dataset-envelope.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 import { parseFred } from './us-market-data.mjs'
 
@@ -256,17 +258,23 @@ async function readSnapshot(url) {
   }
 }
 
+/** 去掉统一外壳字段（生成时间除外，载荷本身也带），只比较载荷是否变化 */
+export function withoutEnvelope(snapshot) {
+  if (!isDatasetEnvelope(snapshot)) return snapshot
+  return Object.fromEntries(Object.entries(snapshot).filter(([key]) => key === 'generatedAt' || !META_KEYS.includes(key)))
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [previous, indexHistory] = await Promise.all([readSnapshot(FILE), readSnapshot(INDEX_HISTORY)])
+  const [stored, indexHistory] = await Promise.all([readSnapshot(FILE), readSnapshot(INDEX_HISTORY)])
+  const previous = withoutEnvelope(stored)
   const result = await buildUsMarketSlices({ previous, indexHistory })
   for (const warning of [...result.warnings, ...result.fundWarnings]) console.warn(warning)
   if (result.warnings.length === result.slices.length) throw new Error('各分类均未取得新行情，保留原文件')
   if (result === previous) {
     console.log('美股分类快照数据未变动')
   } else {
-    const temporary = new URL(`./us-market-slices.json.${process.pid}.tmp`, FILE)
-    await writeFile(temporary, `${JSON.stringify(result)}\n`)
-    await rename(temporary, FILE)
+    // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）
+    writeDatasetFile(fileURLToPath(FILE), result)
     console.log(`美股分类行情：${result.slices.length - result.warnings.length}/${result.slices.length} 项更新`)
   }
 }

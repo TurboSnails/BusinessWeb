@@ -28,7 +28,8 @@ export default function Results({
     [notice, setNotice] = useState(""),
     [adjusted, setAdjusted] = useState(false);
   const current = report.assumptions.scenarios[scenario],
-    price = report.snapshot.facts.price?.value;
+    price = report.snapshot.facts.price?.value,
+    financial = report.snapshot.financial === true;
   function edit(key: keyof ScenarioAssumptions, value: string) {
     const assumptions = structuredClone(report.assumptions);
     const entry = assumptions.scenarios[scenario];
@@ -98,12 +99,13 @@ export default function Results({
               {METHODS.map((m) => (
                 <tr key={m}>
                   <th>
-                    {METHOD_LABELS[m]}
+                    {financial && m === "pb" ? "PB-ROE（金融企业）" : METHOD_LABELS[m]}
                     <label>
                       <input
                         type="checkbox"
-                        aria-label={METHOD_LABELS[m] + "适用"}
-                        checked={
+                        aria-label={(financial && m === "pb" ? "PB-ROE（金融企业）" : METHOD_LABELS[m]) + "适用"}
+                        disabled={financial && (m === "dcf" || m === "multistage")}
+                        checked={financial && (m === "dcf" || m === "multistage") ? false :
                           report.assumptions.methodSuitability[m].applicable
                         }
                         onChange={(e) => {
@@ -131,7 +133,8 @@ export default function Results({
                       参与计算
                     </label>
                     <small>
-                      {report.assumptions.methodSuitability[m].reason}
+                      {financial && (m === "dcf" || m === "multistage") ? "金融企业不适用；改用 PB-ROE，股息贴现作对照" :
+                        report.assumptions.methodSuitability[m].reason}
                     </small>
                   </th>
                   {SCENARIOS.map((k) => {
@@ -163,6 +166,11 @@ export default function Results({
             </tbody>
           </table>
         </div>
+        {financial && (
+          <p className="valuation-warning">
+            金融企业估值：不适用 DCF / 多阶段 DCF。PB 行按 PB-ROE 口径解释，合理市净率 =（ROE − 永续增长）÷（股权成本 − 永续增长）；股息贴现只作对照，需结合资产质量、拨备与资本充足率。
+          </p>
+        )}
         <p className="valuation-muted">
           乘数法显示指定年度预测价格；DCF
           显示估值基准日价值。各方法分别判断，不自动平均。

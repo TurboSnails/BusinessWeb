@@ -8,7 +8,7 @@ const rule = (over: Partial<CandidateAlertRule> = {}): CandidateAlertRule => ({
 })
 const item = { market: 'cn', code: '600519', addedAt: '2026-01-01T00:00:00.000Z' }
 
-describe('候选池 payload：价位提醒为可选字段，schemaVersion 仍为 1', () => {
+describe('候选池 payload：价位提醒为可选字段（v1 / v2 都接受）', () => {
   it('旧数据（没有 alert）照常通过', () => {
     expect(validCandidatesPayload({ schemaVersion: 1, items: [item, { ...item, code: '000001', note: 'n' }] })).toBe(true)
   })
@@ -17,8 +17,9 @@ describe('候选池 payload：价位提醒为可选字段，schemaVersion 仍为
     expect(validCandidatesPayload({ schemaVersion: 1, items: [{ ...item, alert: rule() }, { ...item, code: '000001', alert: full }] })).toBe(true)
     expect(validAlertRule(rule({ kind: 'price-above', anchor: { type: 'manual', value: 100, asOf: '2026-11-14' } }))).toBe(true)
   })
-  it('schemaVersion 不是 1 或条目外多字段仍然拒绝', () => {
-    expect(validCandidatesPayload({ schemaVersion: 2, items: [{ ...item, alert: rule() }] })).toBe(false)
+  it('未知 schemaVersion 或条目外多字段仍然拒绝', () => {
+    expect(validCandidatesPayload({ schemaVersion: 2, items: [{ ...item, alert: rule() }] })).toBe(true)
+    expect(validCandidatesPayload({ schemaVersion: 3, items: [{ ...item, alert: rule() }] })).toBe(false)
     expect(validCandidateItem({ ...item, alerts: [rule()] })).toBe(false)
   })
 })

@@ -50,7 +50,7 @@ describe('候选池页', () => {
     expect(marketRequests(fetch.mock.calls.map(([url]) => String(url)))).toEqual([])
   })
 
-  it('只有美股候选时只请求美股相关公司库', async () => {
+  it('只有美股候选时只请求三组美股公司库（纳指新增为手工页，只有估值文件）', async () => {
     seed([{ market: 'us', code: 'AAPL', addedAt: '2026-10-02T00:00:00.000Z' }])
     const fetch = vi.fn(async (_input: RequestInfo | URL) => ({ ok: true, json: async () => [] }))
     vi.stubGlobal('fetch', fetch)
@@ -59,7 +59,7 @@ describe('候选池页', () => {
     expect(screen.getAllByRole('status').some(status => status.textContent === '正在加载公司资料…')).toBe(true)
     expect(screen.queryByText('候选池还是空的。')).toBeNull()
     await waitFor(() => expect(marketRequests(fetch.mock.calls.map(([url]) => String(url))))
-      .toEqual(['/data/us.json', '/data/company-valuations/us.json']))
+      .toEqual(['/data/us.json', '/data/company-valuations/us.json', '/data/company-valuations/ndx.json', '/data/adr.json', '/data/company-valuations/adr.json']))
     await waitFor(() => expect(screen.queryByText('正在加载公司资料…')).toBeNull())
   })
 

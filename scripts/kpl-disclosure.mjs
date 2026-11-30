@@ -13,6 +13,8 @@ import {
   lastTradingDays, paginate, parseAdjKline, parseBlock, parseConsensus, parseExpress, parseFinance, parseForecasts, parseReports, parseSnapshot, parseSurveys, perfAfter,
   periodLabel, publishDecision, sameContent, secidOf, stDiff,
 } from './kpl-disclosure-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
 
 const OUT = 'public/data/kpl-disclosure.json'
 const RAW = 'data-raw/kpl-disclosure'
@@ -168,7 +170,7 @@ const disclosure = await section('disclosure', async () => {
   const adj = new Map()
   for (const code of new Set(kept.map((x) => x.code).filter((c) => ex.has(c)))) {
     const q = new URLSearchParams({ secid: secidOf(code), fields1: 'f1,f2,f3', fields2: 'f51,f53', klt: '101', fqt: '1', beg: dates[0].replaceAll('-', ''), end: asOf.replaceAll('-', '') })
-    const body = await getJson(`https://push2his.eastmoney.com/api/qt/stock/kline/get?${q}`).catch((e) => { throw new Error(`${code} 前复权 K 线：${e.message}`) })
+    const body = await fetchDailyKlineFromUrl(`https://push2his.eastmoney.com/api/qt/stock/kline/get?${q}`, { get: (u) => getJson(u) }).catch((e) => { throw new Error(`${code} 前复权 K 线：${e.message}`) })
     adj.set(code, parseAdjKline(body, code))
     await sleep(300)
   }
@@ -258,7 +260,7 @@ const out = {
 const decision = publishDecision(failed, prevOut, asOf)
 if (!decision.ok) { console.log(`放弃发布，保留上一份文件：${decision.reason}`); process.exit(1) }
 if (sameContent(out, prevOut)) { console.log(`${asOf} 内容无变化，不写文件`); process.exit(0) }
-write(OUT, out)
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({
   asOf, items: disclosure?.items.length, counts: disclosure?.counts, calendar: disclosure?.calendar.total, progress: disclosure?.progress,
   st: risk?.st.count, stAdded: risk?.st.added?.length, face: risk?.face.length, cap: risk?.cap.length, span: risk?.span,

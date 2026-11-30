@@ -26,9 +26,58 @@ export const RATIONALE_THEORY = [
   },
 ]
 
-function evidence1({ macroFull, buyholdFull, weeklyMacro, weeklyBuyhold }) {
+/** 主口径（TODO 5.7）：次月第 3 个美股交易日收盘成交、按日净值算回撤。全站引用回撤时以它为准，其他口径要标明。 */
+export const PRIMARY_CALIBER_LABEL = '次月第 3 个交易日收盘成交、按日净值'
+
+const MONTH_TEXT = d => `${Number(d.slice(0, 4))} 年 ${Number(d.slice(5, 7))} 月`
+function troughText(peak, trough) {
+  if (!peak || !trough) return null
+  const a = MONTH_TEXT(peak)
+  const b = MONTH_TEXT(trough)
+  if (a === b) return a
+  return peak.slice(0, 4) === trough.slice(0, 4) ? `${a}至 ${Number(trough.slice(5, 7))} 月` : `${a}至 ${b}`
+}
+
+/**
+ * 主口径数字取自 2026-11-25 预注册的月末收盘价检验（docs/research/month-end-close-2026-11-25，L-014）的 E1：
+ * 信号 1973-01 至 2026-08，档位不变，只换成交时点与记账频率。读不到时返回 null（页面退回按周口径并标明）。
+ */
+export function loadPrimaryCaliber(path = new URL('../../../docs/research/month-end-close-2026-11-25/results.json', import.meta.url)) {
+  try {
+    const r = JSON.parse(readFileSync(path, 'utf8'))
+    const row = (id, label) => {
+      const m = r.table.E1[id]
+      const d = r.e1DailyDrawdown[id]
+      return {
+        id, label,
+        cagr: m.cagr, sharpe: m.sharpe, vol: m.vol,
+        maxDd: d.maxDd, maxDdMonthly: m.maxDd,
+        peak: d.peak, trough: d.trough, period: troughText(d.peak, d.trough),
+      }
+    }
+    return {
+      label: PRIMARY_CALIBER_LABEL,
+      signals: `${r.inputs.signals.first} 至 ${r.inputs.signals.last}`,
+      source: 'docs/research/month-end-close-2026-11-25（L-014，2026-11-25 预注册）',
+      rows: [row('strategy', '本策略（宏观攻守 v2.2）'), row('static70', '恒定七成股票'), row('buyhold', '全程持有标普')],
+    }
+  } catch {
+    return null
+  }
+}
+
+function evidence1({ macroFull, buyholdFull, weeklyMacro, weeklyBuyhold, caliber }) {
   const a = pct1(macroFull.cagr)
   const b = pct1(buyholdFull.cagr)
+  const strategy = caliber?.rows?.find(row => row.id === 'strategy')
+  const hold = caliber?.rows?.find(row => row.id === 'buyhold')
+  if (strategy && hold) {
+    const others = [
+      weeklyMacro ? `按周记账 ${pct1(weeklyMacro.maxDd)}` : null,
+      `月均价 ${pct1(macroFull.maxDd)}`,
+    ].filter(Boolean).join('、')
+    return `1973 年以来按宏观档位调仓，按${caliber.label}，最大回撤 ${pct1(strategy.maxDd)}${strategy.period ? `（${strategy.period}）` : ''}，全程持有标普 ${pct1(hold.maxDd)}；年化 ${pct1(strategy.cagr)} 对 ${pct1(hold.cagr)}，夏普 ${Number(strategy.sharpe).toFixed(2)} 对 ${Number(hold.sharpe).toFixed(2)}。其他口径会把回撤算浅（${others}），不作为预期。`
+  }
   if (weeklyMacro && weeklyBuyhold) {
     return `1973 年以来按宏观档位调仓，按周记账最大回撤 ${pct1(weeklyMacro.maxDd)}（月度口径 ${pct1(macroFull.maxDd)}），全程持有标普按周 ${pct1(weeklyBuyhold.maxDd)}（月度 ${pct1(buyholdFull.maxDd)}）；年化收益 ${a} 对 ${b}。只看月末会低估急跌时的回撤。`
   }
@@ -85,7 +134,7 @@ function evidence4({ macroFull, dailyStudy }) {
   return `${base}改成每天按档位调仓（2026-11-25 预注册检验）：每年调仓 ${m.tradesPerYear.toFixed(1)} → ${d.tradesPerYear.toFixed(1)} 次，扣成本后夏普 ${sharpeText(m.sharpeNet)} → ${sharpeText(d.sharpeNet)}；按日最大回撤 ${pct0(m.dailyMaxDd)} → ${pct0(d.dailyMaxDd)} 的改善只来自 2020 年一次，2020 年以外反而略深。月中按跌幅或跌破均线减仓的 4 种写法同样没通过。`
 }
 
-export function buildRationale({ matrix, fusion, weekly = null, buyholdFull, dailyStudy = loadDailyStudy() }) {
+export function buildRationale({ matrix, fusion, weekly = null, buyholdFull, dailyStudy = loadDailyStudy(), caliber = null }) {
   const macroFull = fusion.rows.find(row => row.id === 'macro').full
   const evidences = [
     evidence1({
@@ -93,6 +142,7 @@ export function buildRationale({ matrix, fusion, weekly = null, buyholdFull, dai
       buyholdFull,
       weeklyMacro: weekly?.rows?.find(row => row.id === 'macro')?.full,
       weeklyBuyhold: weekly?.controls?.find(row => row.id === 'buyhold')?.full,
+      caliber,
     }),
     evidence2({ matrix, fusion }),
     evidence3({ matrix }),

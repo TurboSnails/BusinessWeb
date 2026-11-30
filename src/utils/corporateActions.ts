@@ -8,13 +8,15 @@ export { splitFactor }
 export type { CorporateActionEntry }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
+const isoDateOrNull = z.union([z.string().regex(ISO_DATE), z.null()])
 const entrySchema = z.object({
   ccy: z.string().nullable(),
   s: z.array(z.tuple([z.string().regex(ISO_DATE), z.number().positive(), z.number().positive()])),
   d: z.array(z.tuple([z.string().regex(ISO_DATE), z.number().positive()])),
   ttm: z.number().nonnegative().nullable(),
-  checkedAt: z.string().regex(ISO_DATE),
-  lastSuccessfulAt: z.string().regex(ISO_DATE).optional(),
+  /** 成功核对日；新证券首次失败可为 null */
+  checkedAt: isoDateOrNull,
+  lastSuccessfulAt: isoDateOrNull.optional(),
   attemptedAt: z.string().regex(ISO_DATE).optional(),
   err: z.string().optional(),
 })

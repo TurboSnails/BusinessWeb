@@ -13,6 +13,8 @@ import {
   parseSinaGc, lastClosedGcDate, treasuryRealUrl, parseTreasuryReal, parseBlsCpi, buildGold,
   carryRows, shouldWrite, asOfOf, validDate, THRESHOLDS, WINDOWS,
 } from './jixing-global-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { inlinePayload } from './lib/dataset-specs-cn-tabs.mjs'
 
 const OUT = fileURLToPath(new URL('../public/data/jixing-global.json', import.meta.url))
 const RAW = fileURLToPath(new URL('../data-raw/jixing-global/', import.meta.url))
@@ -241,8 +243,8 @@ export async function main({ now = new Date().toISOString() } = {}) {
     ],
   }
   out.asOf = asOfOf(out)
-  const decision = shouldWrite(prev, out)
-  if (decision.write) await writeAtomic(OUT, out)
+  const decision = shouldWrite(prev && inlinePayload(prev), out)
+  if (decision.write) writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   console.log(`jixing-global：${decision.write ? '已写入' : '未写入'}（${decision.reason}）；数据日 ${out.asOf}；港股 ${hkRows.filter(r => r.pe !== null || r.dy !== null).length}/${hkRows.length} 行，全球 ${globalRows.filter(r => r.pe !== null).length}/${globalRows.length} 行，黄金 ${gold ? gold.date : '无'}；请求 ${requests} 次，用时 ${((Date.now() - t0) / 1000).toFixed(1)} 秒；警告 ${warnings.length} 条`)
   return { out, decision, warnings }
 }

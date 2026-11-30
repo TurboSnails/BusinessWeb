@@ -3,12 +3,12 @@ export type CorporateActionEntry = {
   s: [string, number, number][]
   d: [string, number][]
   ttm: number | null
-  /** 最近一次成功拉取日；失败不推进 */
+  /** 最近一次成功拉取日；失败不推进；首次失败可为 null */
   lastSuccessfulAt?: string | null
   /** 最近一次尝试日（含失败） */
   attemptedAt?: string | null
-  /** 与 lastSuccessfulAt 同义（旧字段，兼容读取） */
-  checkedAt: string
+  /** 与 lastSuccessfulAt 同义（旧字段）；首次失败可为 null */
+  checkedAt: string | null
   err?: string
 }
 export type CorporateActionData = { securities: Record<string, CorporateActionEntry> }

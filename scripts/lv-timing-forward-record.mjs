@@ -9,7 +9,8 @@
 // 用法：node scripts/lv-timing-forward-record.mjs           正常记录（2026-12-01 之前只写 2026-11-30 基点行）
 //       node scripts/lv-timing-forward-record.mjs --probe   只检查各接口可用（只打印行数与日期，不计算、不写文件）
 import { fileURLToPath } from 'node:url'
-import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { readJson } from './lib/json-io.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { CODES, REPLAY_FROM, buildRecord, frozenViolations, parseCsindex } from './lib/lv-timing-forward.mjs'
 
 const OUT = fileURLToPath(new URL('../public/data/lv-timing-forward/l110.json', import.meta.url))
@@ -87,7 +88,8 @@ async function main() {
     console.error(`L-110 已冻结内容被改写：${broken.join('、')}，停止（未写入）`)
     process.exit(2)
   }
-  writeJsonIfChanged(OUT, record, { pretty: true })
+  // 统一外壳（规则见 scripts/lib/dataset-specs/forward.mjs）：只在顶层加字段，冻结的读数 / 行原样
+  writeDatasetFile(OUT, record)
   const s = record.state
   const f2 = record.summary?.strategies?.LVF2, mix = record.summary?.strategies?.LVMIX50, hold = record.summary?.strategies?.HOLD300
   const pct = (x) => (x === null || x === undefined ? '—' : `${(x * 100).toFixed(2)}%`)

@@ -2,6 +2,7 @@
 // 用法：node scripts/research/etf-strategy-oos/publish.mjs（在仓库根目录运行；shadow.mjs / bt-index.mjs 结束时也会调用）
 import fs from 'node:fs'
 import { parallelStatus, readRecords } from './lowvol-parallel.mjs'
+import { writeDatasetFile } from '../../lib/dataset-specs.mjs'
 
 const SHADOW_DIR = 'data-raw/etf-timing-shadow'
 const RESEARCH = 'data-raw/etf-timing-research/long-history.json'
@@ -36,7 +37,7 @@ export function publish() {
     lowvolParallel: lowvolParallel(),
   }
   fs.mkdirSync('public/data', { recursive: true })
-  fs.writeFileSync(OUT, JSON.stringify(out))
+  writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   return { out: OUT, snapshots: snaps.length, research: !!research }
 }
 

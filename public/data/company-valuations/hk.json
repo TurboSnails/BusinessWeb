@@ -1,6 +1,44 @@
 {
   "schemaVersion": 1,
+  "source": [
+    {
+      "id": "snap-quote",
+      "url": "src/data/companyMarketSnapshot.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "yahoo-batch",
+      "url": "public/research/data-refresh-2026-10-20/yahoo-quote-batch.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "universe-hk",
+      "url": "public/research/comprehensive-valuation-2026-10-22/universe-hk.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "hk-audit",
+      "url": "public/research/hk-valuation-2026-10-20/audit.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "lynch",
+      "url": "public/data/lynch.json",
+      "fetchedAt": null
+    }
+  ],
   "asOf": "2026-11-29",
+  "generatedAt": "2026-11-30T19:24:01.736Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "us",
+  "units": {
+    "records[].price.value": "上市地币种（见 records[].price.currency）",
+    "records[].value.low|base|high": "上市地币种（每股）",
+    "records[].comparison.low|base|high": "ratio（估值 / 现价 − 1）"
+  },
+  "currency": "HKD",
+  "status": "complete",
   "generatedBy": "scripts/build-company-valuations-international.py",
   "records": [
     {
@@ -47,9 +85,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 64.2,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -217,9 +255,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 79.1,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -388,9 +426,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 7.24,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -603,9 +641,9 @@
             "dividendYield": 2.41,
             "currency": "HKD",
             "targetYields": [
-              7.0,
-              5.0,
-              4.0
+              7,
+              5,
+              4
             ]
           },
           "values": [
@@ -732,9 +770,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 64.8,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -903,9 +941,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 28.4,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -1074,9 +1112,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 107.7,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -1245,9 +1283,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 33.22,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -1415,9 +1453,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 32.22,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -1585,9 +1623,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 6.115,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -1756,9 +1794,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 13.35,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -1927,9 +1965,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 2.835,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -2098,9 +2136,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 11.97,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -2269,9 +2307,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 7.96,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -2425,9 +2463,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 18.54,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -2596,9 +2634,9 @@
             "financialCurrency": "USD",
             "priceUsed": 6.795,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -2767,9 +2805,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 21.22,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -2938,9 +2976,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 100.2,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -3074,7 +3112,7 @@
       "currency": "HKD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 152.0,
+        "value": 152,
         "date": "2026-11-27",
         "currency": "HKD",
         "source": "snap-quote"
@@ -3090,7 +3128,7 @@
       },
       "comparison": {
         "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 152.0,
+        "priceValue": 152,
         "priceDate": "2026-11-27",
         "low": -0.41,
         "base": -0.19,
@@ -3107,11 +3145,11 @@
             "epsForward": 11.161793,
             "quoteCurrency": "HKD",
             "financialCurrency": "USD",
-            "priceUsed": 152.0,
+            "priceUsed": 152,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -3281,9 +3319,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 12.94,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -3452,9 +3490,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 4.48,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -3668,9 +3706,9 @@
             "dividendYield": 4.09,
             "currency": "HKD",
             "targetYields": [
-              7.0,
-              5.0,
-              4.0
+              7,
+              5,
+              4
             ]
           },
           "values": [
@@ -3796,9 +3834,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 2.73,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -3968,9 +4006,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 86.7,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -4138,9 +4176,9 @@
             "financialCurrency": "USD",
             "priceUsed": 134.8,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -4309,9 +4347,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 10.94,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -4446,7 +4484,7 @@
       "currency": "HKD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 352.0,
+        "value": 352,
         "date": "2026-11-27",
         "currency": "HKD",
         "source": "snap-quote"
@@ -4462,7 +4500,7 @@
       },
       "comparison": {
         "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 352.0,
+        "priceValue": 352,
         "priceDate": "2026-11-27",
         "low": 0.14,
         "base": 0.52,
@@ -4479,11 +4517,11 @@
             "epsForward": 33.368446,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
-            "priceUsed": 352.0,
+            "priceUsed": 352,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -4652,9 +4690,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 4.39,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -4823,9 +4861,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 5.28,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -4994,9 +5032,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 8.165,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -5165,9 +5203,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 19.66,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -5336,9 +5374,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 9.705,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -5508,9 +5546,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 7.815,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -5826,9 +5864,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 21.42,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -5998,9 +6036,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 17.29,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -6317,9 +6355,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 77.75,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -6636,9 +6674,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 1.73,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -6807,9 +6845,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 53.4,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -7110,9 +7148,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 20.96,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -7281,9 +7319,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 70.25,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -7452,9 +7490,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 20.88,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -7597,7 +7635,7 @@
       "value": {
         "low": 26.29,
         "base": 36.15,
-        "high": 46.0,
+        "high": 46,
         "kind": "undated",
         "date": null,
         "primaryMethod": "PE"
@@ -7623,15 +7661,15 @@
             "financialCurrency": "CNY",
             "priceUsed": 39.1,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
             26.29,
             36.15,
-            46.0
+            46
           ],
           "sourceIds": [
             "yahoo-batch",
@@ -7795,9 +7833,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 8.035,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -7966,9 +8004,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 16.89,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -8137,9 +8175,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 28.02,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -8309,9 +8347,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 48.2,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -8480,9 +8518,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 10.68,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -8652,9 +8690,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 5.685,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -8823,9 +8861,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 3.78,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -8995,9 +9033,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 38.28,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -9132,7 +9170,7 @@
       "currency": "HKD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 59.0,
+        "value": 59,
         "date": "2026-11-27",
         "currency": "HKD",
         "source": "snap-quote"
@@ -9148,7 +9186,7 @@
       },
       "comparison": {
         "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 59.0,
+        "priceValue": 59,
         "priceDate": "2026-11-27",
         "low": -0.2,
         "base": 0.09,
@@ -9165,11 +9203,11 @@
             "epsForward": 5.8659024,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
-            "priceUsed": 59.0,
+            "priceUsed": 59,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -9780,9 +9818,9 @@
             "financialCurrency": "USD",
             "priceUsed": 78.15,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -9936,9 +9974,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 17.29,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -10108,9 +10146,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 20.7,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -10573,9 +10611,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 20.36,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -10745,9 +10783,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 28.06,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -10901,9 +10939,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 3.15,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -11073,9 +11111,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 87.45,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -11229,9 +11267,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 27.8,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -11385,9 +11423,9 @@
             "financialCurrency": "USD",
             "priceUsed": 6.26,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -11556,9 +11594,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 9.63,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -11728,9 +11766,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 17.15,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -11900,9 +11938,9 @@
             "financialCurrency": "USD",
             "priceUsed": 10.5,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -12071,9 +12109,9 @@
             "financialCurrency": "HKD",
             "priceUsed": 11.65,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -12652,9 +12690,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 82.4,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -12823,9 +12861,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 160.8,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -12995,9 +13033,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 15.34,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -13278,7 +13316,7 @@
       "currency": "HKD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 42.0,
+        "value": 42,
         "date": "2026-11-27",
         "currency": "HKD",
         "source": "snap-quote"
@@ -13294,9 +13332,9 @@
       },
       "comparison": {
         "label": "相对现价差额（估值 / 现价 − 1）",
-        "priceValue": 42.0,
+        "priceValue": 42,
         "priceDate": "2026-11-27",
-        "low": 0.0,
+        "low": 0,
         "base": 0.31,
         "high": 0.61
       },
@@ -13311,11 +13349,11 @@
             "epsForward": 4.217766,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
-            "priceUsed": 42.0,
+            "priceUsed": 42,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -13528,9 +13566,9 @@
             "dividendYield": 6.09,
             "currency": "HKD",
             "targetYields": [
-              7.0,
-              5.0,
-              4.0
+              7,
+              5,
+              4
             ]
           },
           "values": [
@@ -13657,9 +13695,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 21.36,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -13828,9 +13866,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 12.82,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -13999,9 +14037,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 5.645,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -14135,7 +14173,7 @@
       "currency": "HKD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 98.0,
+        "value": 98,
         "date": "2026-11-27",
         "currency": "HKD",
         "source": "snap-quote"
@@ -14154,7 +14192,7 @@
             "epsForward": 10.7343,
             "quoteCurrency": "HKD",
             "financialCurrency": "USD",
-            "priceUsed": 98.0
+            "priceUsed": 98
           },
           "values": null,
           "sourceIds": [
@@ -14318,9 +14356,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 64.75,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -14533,9 +14571,9 @@
             "dividendYield": 4.66,
             "currency": "HKD",
             "targetYields": [
-              7.0,
-              5.0,
-              4.0
+              7,
+              5,
+              4
             ]
           },
           "values": [
@@ -14661,9 +14699,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 6.205,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -14877,9 +14915,9 @@
             "dividendYield": 6.8,
             "currency": "HKD",
             "targetYields": [
-              7.0,
-              5.0,
-              4.0
+              7,
+              5,
+              4
             ]
           },
           "values": [
@@ -15006,9 +15044,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 8.89,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -15206,9 +15244,9 @@
             "dividendYield": 4.84,
             "currency": "HKD",
             "targetYields": [
-              7.0,
-              5.0,
-              4.0
+              7,
+              5,
+              4
             ]
           },
           "values": [
@@ -15335,9 +15373,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 49.36,
             "multiples": [
-              8.0,
-              10.0,
-              12.0
+              8,
+              10,
+              12
             ]
           },
           "values": [
@@ -15480,7 +15518,7 @@
       "status": "conditional",
       "value": {
         "low": 31.28,
-        "base": 43.0,
+        "base": 43,
         "high": 54.73,
         "kind": "undated",
         "date": null,
@@ -15507,14 +15545,14 @@
             "financialCurrency": "CNY",
             "priceUsed": 24.76,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
             31.28,
-            43.0,
+            43,
             54.73
           ],
           "sourceIds": [
@@ -15973,9 +16011,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 51.8,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -16276,9 +16314,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 33.48,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -16447,9 +16485,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 21.08,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -17104,9 +17142,9 @@
             "dividendYield": 3.89,
             "currency": "HKD",
             "targetYields": [
-              7.0,
-              5.0,
-              4.0
+              7,
+              5,
+              4
             ]
           },
           "values": [
@@ -17381,9 +17419,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 4.87,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -17526,7 +17564,7 @@
       "status": "conditional",
       "value": {
         "low": 99.75,
-        "base": 133.0,
+        "base": 133,
         "high": 166.25,
         "kind": "undated",
         "date": null,
@@ -17553,14 +17591,14 @@
             "financialCurrency": "USD",
             "priceUsed": 256.6,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
             99.75,
-            133.0,
+            133,
             166.25
           ],
           "sourceIds": [
@@ -17709,9 +17747,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 2.825,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -17880,9 +17918,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 36.68,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -18036,9 +18074,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 21.62,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -18190,7 +18228,7 @@
         "label": "相对现价差额（估值 / 现价 − 1）",
         "priceValue": 9.745,
         "priceDate": "2026-11-27",
-        "low": 0.0,
+        "low": 0,
         "base": 0.3,
         "high": 0.6
       },
@@ -18207,9 +18245,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 9.745,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -18422,9 +18460,9 @@
             "dividendYield": 6.77,
             "currency": "HKD",
             "targetYields": [
-              7.0,
-              5.0,
-              4.0
+              7,
+              5,
+              4
             ]
           },
           "values": [
@@ -18551,9 +18589,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 106.2,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -18722,9 +18760,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 95.6,
             "multiples": [
-              8.0,
-              11.0,
-              14.0
+              8,
+              11,
+              14
             ]
           },
           "values": [
@@ -18878,9 +18916,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 46.08,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -19049,9 +19087,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 13.48,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -19600,9 +19638,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 315.2,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -19756,9 +19794,9 @@
             "financialCurrency": "USD",
             "priceUsed": 406.6,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -19927,9 +19965,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 88.3,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -20098,9 +20136,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 141.2,
             "multiples": [
-              10.0,
-              13.0,
-              16.0
+              10,
+              13,
+              16
             ]
           },
           "values": [
@@ -20269,9 +20307,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 167.6,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -20440,9 +20478,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 44.02,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -20596,9 +20634,9 @@
             "financialCurrency": "CNY",
             "priceUsed": 195.7,
             "multiples": [
-              12.0,
-              16.0,
-              20.0
+              12,
+              16,
+              20
             ]
           },
           "values": [
@@ -22264,7 +22302,7 @@
       "currency": "HKD",
       "asOf": "2026-11-29",
       "price": {
-        "value": 28.0,
+        "value": 28,
         "date": "2026-11-27",
         "currency": "HKD",
         "source": "snap-quote"
@@ -22283,7 +22321,7 @@
             "epsForward": 3.6161861,
             "quoteCurrency": "HKD",
             "financialCurrency": "CNY",
-            "priceUsed": 28.0
+            "priceUsed": 28
           },
           "values": null,
           "sourceIds": [

@@ -23,15 +23,16 @@
   - [x] CI：`scripts/security-master.test.mjs`（`npm run test:scripts`，pages.yml check 任务）检查公司列表、company-index/refs、林奇、估值覆盖层、DCF 预填与摘要、信号台账的全部 `market:code`（去重后约 1 万个）都能在主数据找到；研究池文件同一证券不重复；dcf-prefill 的 10 只 `us:` 关联到 `adr:`（ARM/ASML/MELI/PDD/SHOP）与 `ndx:`（ALNY/ALAB/CRWV/MSTR/RKLB）；指数 `CN.IDX.SH000001`（上证指数）与 `CN.SZ.000001`（平安银行）分开。检查用按当前输入现建的主数据（DCF 预填工作流先于主数据更新，按已提交文件比对会挡部署）。
   - [x] HONA：已是标普500成分，手工研究页迁到 `src/data/details/ndxToSp500.ts`（us 分组），纳指新增名单改为 9 家；`ndx:HONA` 从行情快照、林奇、估值覆盖层、company-index/refs 删除。
   - [x] 26 处换算改用共享模块：开盘啦 9 个脚本（竞价、公告、板块、打板 ×2、排行、个股、时间线、异动、复盘）、同花顺数据中心与 ETF、A 股指数切片、几星指数日 K、国家队、牛熊宽度（腾讯、东财 A 股与港股）、恒指成分池、DCF 预填（Yahoo、腾讯、F10）、财报日历、林奇输入、估值服务交易所、公司走势图。顺带修正北交所 92xxxx 被当沪市、B 股与 ETF 被当深市、中证指数 93xxxx 被当沪市、估值服务把北交所标深交所。
-  - [ ] 有意未动的调用点（各有原因，等对应任务一起改）：`ths-cbond-lib`/`ths-cbond.mjs:120`/`kpl-rank-lib:59`（按 .SH/.SZ 后缀判断，本来就对，空后缀回退行为不同）；`kpl-abnormal-lib` exOf（写进 kpl-abnormal.json 的 `ex` 字段，改 bj 会变数据）；`market-mood-lib` boardOf（板块分类不是代码换算）；`collect-market-refresh.mjs:77-82`（每日公司行情刷新，压缩写法、无测试）；`finra-universe` normalizeSymbol、`us-daily-common` normalizeTicker（以 BRK.B 点号为键写进 finra-*/us-* 产物）；`server/stockLookup.mjs` normalizeSymbol 与 `stock-lookup/panels/symbolParse.ts`（个股查询接口契约，北交所有意不支持）；`grid-trading/types.ts` symbolOf（与 Vercel 函数共用，未验证 api 打包引入 scripts/lib）；`candidates/markets.ts` codeKey、`candidates/links.ts:120-135`、`dcf/storage.ts` makeDcfKey（键存在用户本地与云端，改格式要迁移，归 6.2）；`research/etf-strategy-oos/sources.mjs`（冻结研究，保持可复现）；`kpl-irm-lib`、`ths-hk-lib`、`SectorRotation.tsx`、`heatmapQuotes.ts`（按接口返回的交易所字段拼接，不是按代码猜）。
+  - [ ] 有意未动的调用点（各有原因，等对应任务一起改）：`ths-cbond-lib`/`ths-cbond.mjs:120`/`kpl-rank-lib:59`（按 .SH/.SZ 后缀判断，本来就对，空后缀回退行为不同）；`kpl-abnormal-lib` exOf（写进 kpl-abnormal.json 的 `ex` 字段，改 bj 会变数据）；`market-mood-lib` boardOf（板块分类不是代码换算）；`collect-market-refresh.mjs:77-82`（每日公司行情刷新，压缩写法、无测试）；`finra-universe` normalizeSymbol、`us-daily-common` normalizeTicker（以 BRK.B 点号为键写进 finra-*/us-* 产物）；`server/stockLookup.mjs` normalizeSymbol 与 `stock-lookup/panels/symbolParse.ts`（个股查询接口契约，北交所有意不支持）；`grid-trading/types.ts` symbolOf（与 Vercel 函数共用，未验证 api 打包引入 scripts/lib）；`candidates/markets.ts` codeKey、`candidates/links.ts:120-135`、`dcf/storage.ts` makeDcfKey（6.2 已改为主键并迁移）；`research/etf-strategy-oos/sources.mjs`（冻结研究，保持可复现）；`kpl-irm-lib`、`ths-hk-lib`、`SectorRotation.tsx`、`heatmapQuotes.ts`（按接口返回的交易所字段拼接，不是按代码猜）。
   - [ ] 存托凭证比例缺 20 只（研究页写 `ADS底层比例 [MISSING]`）：TSM、NVO、TM、SONY、AZN、NVS、GSK、SHEL、TTE、BP、MUFG、ARM、LYG、ZTO、HDB、PBR、RIO、UL、DEO、BTI；SOFI 没有证券单位说明。美股交易所未知 4 只：CBOE、OKTA、TWLO、VYLR（usExchanges.json 未覆盖）。英文长名只有 Yahoo 简称（shortName）。
   - [ ] 前端与估值页还没读主数据：候选池 us/ndx/adr 三条合并（6.2）、ADR 估值按比例换算（4.5）、A/H 统一财务（4.2）接上后再删各处旧键逻辑。
 - [ ] 3.2 **统一文件外壳**：每个 `public/data` 文件顶层带 `schemaVersion / source[{id,url,fetchedAt}] / asOf（数据日）/ generatedAt（UTC ISO）/ frequency / expectedLagDays / units{字段:单位} / currency / status: complete|partial`。比例一律存小数、金额存原值并标币种、缺失一律 null（不用 0、"—"、带单位字符串）。先改 22 个没有任何日期的核心文件（cn/hk/us/adr.json、company-index、lynch、daily-analysis、signal-ledger、kpl-stock-*、us-market-data）。验收：巡检脚本按外壳自动覆盖全部文件。
   - [x] 第一批（2026-12-01）：规范定为 TS 类型 + zod（`src/utils/datasetEnvelope.ts`，另加 `calendar: cn|hk|us|days` 字段，算过期离不开它），脚本侧 `scripts/lib/dataset-envelope.mjs`（读写）+ `scripts/lib/dataset-specs.mjs`（每个文件的频率、日历、允许滞后、单位、数据日推算）+ `scripts/dataset_envelope.py`（Python 沿用原外壳）。原本是对象的文件外壳并列在顶层、旧读法不变；数组 / 映射文件（cn/hk/us/adr、lynch、kpl-stock-*）载荷放进 `data`。
   - [x] 22 个核心文件已带外壳并改完生产脚本与全部读取方：cn/hk/us/adr.json、company-index、lynch、daily-analysis（含 -latest）、signal-ledger-2026、kpl-stock.json + 14 个 kpl-stock-NNN 分片、us-market-data；为页面显示日期另加 dcf-prefill、dcf-auto、combined-strategy（共 28 个文件）。读取方覆盖 src、vite-plugins、scripts（含巡检）、Python 研究脚本；server/api 读的都是外壳并列的对象文件，无需改。
   - [x] 巡检 `checkEnvelopes` 按外壳自动发现：凡带外壳的文件按自身 asOf / calendar / expectedLagDays 判断，外壳不合规或已登记却丢了外壳报错，status=partial 提示；另出覆盖率一条。
-  - [ ] 其余 216 个文件仍是旧格式（巡检覆盖率条目逐个列出），先补有日期但口径分散的日更文件：kpl-*、ths-tab-*、market-mood、ths-mood、cn-market-*、etf-*、macro-*、index-history、market-cycle-*、company-valuations/*、national-team/*。全部迁完后验收「巡检按外壳覆盖全部文件」才算满足。
-  - [ ] 「比例存小数、金额标币种、缺失一律 null」本轮没改数值口径：已迁文件只在 units 里如实声明现状（kpl 涨跌幅是 %、公司库 metrics / scenarios[].price 仍是带单位字符串），改口径随 3.6 做。
+  - [x] A 股三方平台页签家族（2026-12-01）：`scripts/lib/dataset-specs-cn-tabs.mjs` 登记 kpl-*、ths-*、jixing-*、cn-market-*、market-mood*、etf-flow / etf-technical-latest / etf-timing、etf-uptrend/*（含 days 分片；detail 映射走 wrapped）；生产脚本一律 `writeDatasetFile`；`workflow-outputs.mjs` 按顶层 asOf/date/series 取日仍可用。etf-uptrend 由 `etf-uptrend-wrap-envelope.mjs` / Python export 后套外壳。
+  - [x] 其余文件迁移（2026-12-01 完成）：macro-*、macro-posture*、market-radar*、index-history、market-cycle-*、company-valuations/*、national-team/*、美股与组合价格、前推 / 影子台账及冻结研究快照全部接入；`node scripts/migrate-dataset-envelope.mjs --check` 显示 245 个已注册文件一致，巡检 `envelope.coverage` 为 245 / 245、旧格式 0。数值口径未随外壳迁移改写，见下一项。
+  - [ ] 「比例存小数、金额标币种、缺失一律 null」：三方平台三处已随 3.6 改（见下）；其余已迁文件只在 units 里如实声明现状（kpl 涨跌幅是 %、公司库 metrics / scenarios[].price 仍是带单位字符串）。
   - [ ] combined-strategy 的 asOf 暂取宏观攻守读数日；市场雷达实际数据日（计分项里最旧的）见 5.6。
 - [x] 3.3 **共享读取器** `loadDataset(name, schema)`（在 `src/utils/dataJson.ts` 上扩展）：zod 校验外壳与结构；按 expectedLagDays + 交易日历算过期；HTML 回退报「文件缺失」而不是「暂无数据」；结果交给 `PageDataFreshness` 显示「已过期」。验收：候选池、机会雷达、DCF、综合策略都显示数据日期与过期状态。
   - 2026-12-01：`loadDataset(name, schema, options)` 在 `src/utils/dataJson.ts`，与 loadDataJson 共用请求去重和会话缓存；外壳用 zod 校验，载荷可传 zod schema；按 expectedLagDays + 交易日历（与巡检 judgeDate 同算法）算 `freshness`；404 / HTML 回退抛 `DatasetLoadError('missing')`，页面显示「数据文件缺失」；旧文件可传 `legacyMeta` 过渡。`PageDataFreshness` 新增 `datasets`，过期项标「已过期」并写明落后几个交易日。
@@ -43,9 +44,14 @@
   - [ ] 观察一周：统计各工作流标红天数与对应产物，确认 `readyAfter` 与 T+1 宽限没有误报（尤其 `ths-tab-etf` 上交所份额晚间发布、`jixing-signals` 落后 1 天的口径）。
 - [ ] 3.5 **去重**：macro-cn/us/hk.json 由 macro-snapshot.yml 与 market-cycle.yml 双写（竞态）→ 只留一个生产者；东财涨停池 11 个脚本各自请求 → 一个产物多处读；同一证券价格 4–5 份 → 收盘价 + 日期为准，盘中价单独放 `live`。
   - [x] 宏观单一生产者（2026-12-01）：`macro-cn/us/hk.json` 只由 `macro-snapshot.yml` 写（同任务的宏观攻守、市场雷达要读刚抓到的值），`market-cycle.yml` 删掉「Refresh macro background independently」与这三个文件的 `git add`，周期周报读已提交版本。顺带发现 `market-cycle.json` 也是双写（两边都跑 `market-cycle-snapshot.mjs`），改为只由 `market-cycle.yml` 写。本地全量刷新（如 `8f4f4048`）仍会手动改宏观文件，属人工操作。
-  - [ ] 东财股池一个产物多处读（方案，未做）：现有 12 处各自请求 `push2ex.eastmoney.com/getTopic{ZT,ZB,DT}Pool`、`getYesterdayZTPool`——`server/daily-analysis.mjs`（含 `daily-backfill.mjs`、`market-sentiment-sources.mjs`）、`market-mood`、`ths-mood`、`kpl-daban / review / plates / auction / timeline / stock`、`cn-market-data`、`limitdown-forward-record`。① 新建 `scripts/lib/em-pools.mjs`：`fetchPools(date, kinds)` 统一做 `rc=0`、`qdate===date`、`tc===rows.length` 校验，返回原始行（各脚本现有 `mapZt/mapZb/mapDt/mapYzt` 不动）；② 每日分析工作流（链条最前，Vercel Cron 16:00 / 18:00）把当天四个池原样写进 `data-raw/em-pools/YYYY-MM-DD.json`（`{date, fetchedAt, complete, pools}`）随数据提交；③ `loadPools(date)`：存档存在且 `complete` 就读存档，否则现取并在本任务里补写；下游 `workflow_run` 任务都是 `ref: main` 检出，能读到；④ 好处：一天一份口径（现在同日各页涨停家数可能不同）、东财只给当天的数据有了存档（11-25 那种整天缺档可以从存档补）、股池请求从「每个脚本每次运行各取一遍」降到每天一组。验收：`push2ex` 只出现在 lib 里；同一天 market-mood / ths-mood / kpl-daban / daily-analysis 的涨停、炸板、跌停家数一致。
-  - [ ] 价格一份为准（方案，未做）：以贵州茅台为例，`src/data/companyMarketSnapshot.json`（结构化 price + date + provider，11-27 1472.36）是源，`public/data/cn.json` 价格锚点是它的字符串副本「1,472.36 元（2026-11-27T16:14…）」，`company-valuations/cn.json` `price` 再抄一份（`source: snap-cn`），`dcf-prefill.json` 自己另取（11-30 1465.5，日期和数都不同），`lynch.json` 存由价格算出的 PE。① 主数据（3.1 键）下只留 `companyMarketSnapshot` 一份 `close + closeDate + provider`；② `dcf-prefill` 改读它，确需当日价时写 `live: {price, at}`，不覆盖 close；③ `cn/hk/us/adr.json` 的价格锚点改为渲染时从快照取（3.2 外壳完成后去掉字符串字段）；④ 估值层只存 `priceRef: {key, closeDate}`。验收：同一证券在各文件的价格日期一致，或差异显式标为 `live`。
+  - [x] 东财股池一个产物多处读（2026-12-01，页签家族）：`scripts/lib/em-pools.mjs` + `scripts/em-pools-archive.mjs`；每日分析工作流第一步写 `data-raw/em-pools/YYYY-MM-DD.json`（五池：涨停/炸板/跌停/昨日涨停/次新）；`market-mood`、`ths-mood`、`kpl-daban / review / plates / auction / timeline / stock`、`cn-market-data`（回补优先读存档）经 `createPoolLoader` 读。`limitdown-forward-record` 按冻结 SPEC 不改；`server/daily-analysis.mjs`（含 backfill / sentiment）仍各自请求，不在本家族范围。
+    - [ ] 验收尾巴：把 `server/daily-analysis` 也改读存档后，同日 market-mood / ths-mood / kpl-daban / daily-analysis 涨停家数才能完全一致；`push2ex` 股池 URL 仍会出现在 server 与 forward-record。
+  - [ ] 价格一份为准（公司库侧已做，其余待做）：以贵州茅台为例，`src/data/companyMarketSnapshot.json`（结构化 price + date + provider，11-27 1472.36）是源，`public/data/cn.json` 价格锚点是它的字符串副本「1,472.36 元（2026-11-27T16:14…）」，`company-valuations/cn.json` `price` 再抄一份（`source: snap-cn`），`dcf-prefill.json` 自己另取（11-30 1465.5，日期和数都不同），`lynch.json` 存由价格算出的 PE。① 主数据（3.1 键）下只留 `companyMarketSnapshot` 一份 `close + closeDate + provider`；② `dcf-prefill` 改读它，确需当日价时写 `live: {price, at}`，不覆盖 close；③ `cn/hk/us/adr.json` 的价格锚点改为渲染时从快照取（3.2 外壳完成后去掉字符串字段）；④ 估值层只存 `priceRef: {key, closeDate}`。验收：同一证券在各文件的价格日期一致，或差异显式标为 `live`。
+    - [x] 公司库侧（2026-12-01，3eb7c443c）：`companyMarketSnapshot` 的 `price + date` 只放收盘价；常规收盘前的报价不覆盖收盘价，另存 `live {price, at, checkedAt, provider, source}`，半日市保守按常规收盘判断。公司库 `marketRefresh` / 价格锚点文字、估值覆盖层与林奇只从收盘价更新；`scripts/price-source-of-truth.test.mjs` 核对副本同源。
+    - [ ] 剩余：`dcf-prefill` 仍自行取价；公司库与估值覆盖层仍保存同源副本，尚未改成渲染时读快照 / `priceRef`。
 - [ ] 3.6 **单位修正**：jixing-table 同行 `dp=3.51`（%）与 `roe=0.0983`（小数）；ths-tab-etf `flow` 单位元、etf-flow `flow_all` 单位亿元；ths-tab-hk `south.history.net` 百万港元只写在注释里；研究档案 `scenarios[].price` 存成「9.3 元」字符串约 3000 处、`"[MISSING]（未认证）"` 579 处。
+  - [x] 三方平台三处（2026-12-01，外壳 schemaVersion 2）：`jixing-table` 股息率 `dp` 改存小数（页面 ×100 显示 %）；`etf-flow` 的 `flow_*` / kpi 改存元原值（`asEtfFlow` 换成亿元展示，与 ths-tab-etf 的 flow 同口径）；`ths-tab-hk` 南向 `history` 改存港元原值（页面按亿显示，旧文件读入时 ×1e6）。
+  - [x] 研究档案情景价（2026-12-01）：`src/data/scenarioPrice.ts` 定 `ScenarioPrice {status,value,high?,currency,note?,fmt?}`；`public/data/{cn,hk,us,adr}.json` 3675 处转对象（ok 2934、missing 741），schemaVersion 3；A 股 JSON 研究页与 companyDetails、深度页 `s:` 行经 `detailParser` 结构化；展示一律 `scenarioPriceText` 逐字复现，计算方读 `value`。覆盖层脚本仍按文本生成深度页，读入时解析。
 - [x] 3.7 **覆盖缺口**：QDII/LOF 场内溢价、IOPV、基金净值日更（L-112 要用）；统一汇率表（dcf-prefill 报 RUB/USD 404，ths-tab-hk 内嵌 0.8558）；分红拆股只覆盖 40 个代码。
   - 2026-12-01：`public/data/fx.json`（CFETS 中间价为主，ECB / Yahoo 补缺）+ `scripts/lib/fx-core.mjs` / `scripts/lib/fx.mjs` / `src/utils/fx.ts`；`qdii-funds.json` 21 只（含 159920、159687），场内收盘 / IOPV / 净值 / 同日溢价 / 申购状态；`corporate-actions.json` 覆盖研究池 1661 只（covered 1660），脚本与前端读取器 `corporate-actions-reader.mjs` / `src/utils/corporateActions.ts`。三者挂进 `company-refresh.yml` 日更（主数据重建之后）。
   - [ ] 调用点尚未迁到共享汇率表（其他 worker 负责，勿改）：`scripts/dcf-prefill.mjs` 仍直打 frankfurter（RUB/USD 等）；`scripts/ths-hk.mjs` / `ths-hk-lib.mjs` 用东财 `120.HKDCNYC` 当日中间价（历史内嵌约 0.8558 的口径应改读 `fx.json`）。
@@ -53,12 +59,14 @@
 
 ### 第四步：估值对账（依赖 3.1）
 
-- [ ] 4.1 **估值对账层**：同一公司最多 5 个估值来源（研究三情景、DCF 预填、DCF 记录、估值工作台、综合估值草稿）。输出「区间 + 方法权重 + 离散度」，离散度大时降级。验收：两套都有的 333 家里 152 家（46%）一个在现价上、一个在现价下的情况在页面上显式标出（如英伟达 465 对 50、微软 703 对 218）；`priceAlert.ts:102-118` 不再并排给两个锚点而不对账。
-- [ ] 4.2 **紫金 A/H 合理价不一致**：H 股 18.1 港元 vs A 股 25.4 元（约 29.9 港元）。负债 94.5 vs 164.5 亿、投资 17.3 vs 81.7 亿口径不同，折现率按两地分别算。A+H 公司统一用一套财务数据和一个 WACC，H 股价值 = A 股价值 × 汇率。
-- [ ] 4.3 **DCF 方法**：FCF 三种定义统一（美股扣股权激励、港股 A 股不扣、工作台 OCF−CapEx）；中国会计准则利息在筹资活动，FCFF/FCFE 混用；只用年报 → 加 TTM 与最新季报；永续增长一律 2.5% 高于中国 10 年国债 1.6%，按币种取；港股人民币现金流用美债利率折现。
-- [ ] 4.4 **缺失值当 0**：`dcf-prefill.mjs:248/322` `?? 0` 把缺失负债填 0（22 家有利息却负债 0）；12 家合理价为负仍 status ok → 保留 null、标数据不全。
-- [ ] 4.5 **ADR 换算**：拼多多股数用普通股、价格用 ADS（1 ADS = 4 股），手动补齐后价值只有 1/4。依赖 3.1 的 ADR 比例。
-- [ ] 4.6 **金融股**：另建 PB-ROE / 股息模型，不套 DCF。
+- [x] 4.1 **估值对账层**（2026-12-01）：`src/features/valuation-reconcile/`（`reconcile.ts` 纯函数 + `sources.ts` 收五类来源 + `ReconcileCard`）。公司页「信号分歧」旁挂对账结论并渲染对账卡；候选提醒 `anchorOptions` 先对账再并排列出，方向相反/分歧过大带 `conflictNote`。现算：研究估值 ∩ 自动 DCF 且同币种 322 家，其中 154 家（47.8%） straddling（NVDA 研究 465 vs DCF 50、MSFT 703 vs 218；现价随行情漂移）。离散度 ≤1.3 一致、1.3–2 降档、>2 或方向相反不合成。
+- [x] 4.2 **紫金 A/H 合理价不一致**：H 股 18.1 港元 vs A 股 25.4 元（约 29.9 港元）。负债 94.5 vs 164.5 亿、投资 17.3 vs 81.7 亿口径不同，折现率按两地分别算。A+H 公司统一用一套财务数据和一个 WACC，H 股价值 = A 股价值 × 汇率。（2026-12-01 完成：`dcf-prefill` 按主数据可靠配对复用 A 股财务、总股本、β 与 WACC；22 条 H 股记录统一，14 对可比 DCF 的汇率等式最大序列化误差 0.0011 港元。紫金 A/H 由 25.4229 元 / 18.0850 港元变为 32.3029 元 / 38.0334 港元，38.0334 ≈ 32.3029 × 1.1774；TTM 去重后的复核变化见 4.3）
+  - [ ] 汇率仍取 dcf-prefill 当前采集值；另一任务完成 `public/data/fx.json` 后切换到统一汇率表。
+- [x] 4.3 **DCF 方法**：FCF 三种定义统一（美股扣股权激励、港股 A 股不扣、工作台 OCF−CapEx）；中国会计准则利息在筹资活动，FCFF/FCFE 混用；只用年报 → 加 TTM 与最新季报；永续增长一律 2.5% 高于中国 10 年国债 1.6%，按币种取；港股人民币现金流用美债利率折现。（2026-12-01 完成：`scripts/lib/fcf.mjs` 统一 FCFF = OCF−CapEx−SBC+经营活动税后已付利息，预填、同行、可信度、历史收益率与工作台共用；549 家有 TTM / 最新期数据，TTM 取代最近财年、只与此前两个财年平均，不重复加权（紫金基期 FCFF 471.1→344.4 亿，A/H 合理价 45.3818/53.4325→32.3029/38.0334；茅台 837.6→856.2 亿，合理价 1980.49→2023.66 元）；人民币现金流按中债、美元/港元按美债，永续增长分别约 1.5% / 2.5%；`docs/dcf-methods.md` 与 DCF 页「估值口径」同步说明）
+- [x] 4.4 **缺失值当 0**：`dcf-prefill.mjs:248/322` `?? 0` 把缺失负债填 0（22 家有利息却负债 0）；12 家合理价为负仍 status ok → 保留 null、标数据不全。（2026-12-01 完成：缺失负债不再按利息大小猜 0；32 家非金融企业负债为 null，0 条仍以 status ok 出价；剩余 2 条负债 0 但有利息均为 incomplete。负合理价由 12 条降为 0 条，非正股权价值在引擎与摘要均返回 null / incomplete；原 12 条中 3 条因新 TTM/FCFF 口径转正，其余按负现金流或数据不全分类。另将合理价 > 现价 3 倍单独标 `outlier`、合理价与买入参考价置 null，43 条异常记录均退出默认筛选/提醒，`status=ok` 且 >3 倍为 0；<1/3 仍保留且可信度至多为中）
+- [x] 4.5 **ADR 换算**：拼多多股数用普通股、价格用 ADS（1 ADS = 4 股），手动补齐后价值只有 1/4。依赖 3.1 的 ADR 比例。（2026-12-01 完成：普通股数 ÷ 主数据比例得到 ADS 当量，股息 × 比例，历史 FCF 收益率同步换算；比例 null 时不预填股数、不出价。回归测试验证同口径每份 ADS 价值 = 普通股 ×4；PDD 已发布 `{per:4}`）
+  - PDD 的 SEC 数据仍缺 2021 年以后资本开支标签及最新债务标签，因此真实条目继续标数据不全、合理价 null；这是源数据缺口，不用假设补价。
+- [x] 4.6 **金融股**：另建 PB-ROE / 股息模型，不套 DCF。（2026-12-01 完成：`financialModel.ts` 以近 3 年平均普通股权益 ROE 算合理 PB，股权成本独立下限 10%（平安银行 8%→10%，合理价 35.4032→27.0730 元、买参 28.3226→21.6584 元），股息贴现仅作对照；DCF 页、候选池与信号明确标 PB-ROE，工作台前后端禁止金融股 DCF。98 家金融企业中 95 家有独立 PB-ROE 结果；MSTR、PNC、TFC 因 ROE/净利润数据不足保留空价，不强行估值）
 - [ ] 4.7 **指数估值口径统一**：沪深 300 PE 分位指数估值页 59%（2011 起月度）、今天几星 52%（近 10 年日度）、指数全景近 10 年；中证 `peg` 字段三处标注互相矛盾；股债利差 4.6 对 6.16。标普汇总剔除亏损股、谷歌 A/C 重复计市值（`server/indexes.mjs:110-115`），且把汇总值写进「手动录入」序列（`:210`）。定一个指标注册表：PE 口径、分位窗口（默认 10 年日度）、利差用哪个指数和收益率。
   - 2026-12-01 已做：
     - 标普汇总：雅虎每个类别都报整家公司市值（GOOGL 3,599 亿 ×10、GOOG 3,557 亿 ×10，实测），`dedupeShareClasses` 每家只留主类；`BRK.B`/`BF.B` 名单用点号、雅虎要连字符，此前伯克希尔（约 1.22 万亿美元）整只取不到、市值记 0，`yahooSymbol` 换写法后取到。
@@ -66,21 +74,31 @@
     - 「手动录入」序列：`setFpe` 加 `source`，自动汇总标 `fpeSource=members`；有成分股名单的指数拒绝手动录入，不再把两种口径混进一条序列。
     - 指标注册表 `src/features/macro/indicatorRegistry.ts`：PE 分位窗口近 10 年（以最新观测为终点），口径文字。指数估值页 PE 分位、区间、中位数改为近 10 年：沪深 300 由 59.2%（2011 年起 184 个月）变为 52.5%（120 个月），与今天几星 52% 一致。
     - 中证 `peg` 字段：今天几星数据源标签「peg，非 PE(TTM)」与另两处矛盾，按官网文案「PETTM:滚动市盈率」改为「字段 peg = PE TTM，不是 PEG 比率」（数据文件下次刷新时更新）。
-  - [ ] 未做：股债利差 4.6 对 6.16 两处口径（指数与收益率）对账，并登记进注册表；`index-history.json` 里的标普汇总要等下次 macro-snapshot 运行才按新口径更新；指数全景页尚未引用注册表常量。
+  - [x] 股债利差 4.6 对 6.16 对账（2026-12-01）：不是算错，是指数不同。6.16 = 指数估值页「股债息差」= 100 ÷ 沪深 300 滚动市盈率（乐咕乐股）− 10 年期国债（乐咕乐股，经 AkShare）；4.63 = 今天几星「股债性价比」= 100 ÷ 中证全指滚动市盈率（中证官网 `peg`）− 10 年期国债（中债口径，经东方财富），中证全指含小盘股、市盈率更高。另有牛熊周期面板的沪深 300 简化 ERP（中证官网 PE、东财转载国债，只取近 5 年 z 分数）和指数估值页的沪深 300 中位数口径。注册表 `indicatorRegistry.json` / `CN_ERP` 定沪深 300（乐咕乐股）为规范口径，其余三种登记为变体；今天几星两页、牛熊周期面板读数旁写「口径变体」，指数估值页写规范口径与变体清单。
+  - [x] 指数全景引用注册表（2026-12-01）：注册表的共享常量移到 `src/features/macro/indicatorRegistry.json`（TS 引入同一份）；`node scripts/index-panorama-sync.mjs registry` 生成 `indicator-registry.js`（白名单文件），`home.js` / `app.js` 默认分位窗口读 `window.PANO_REGISTRY`，表格口径说明写明「默认窗口取自站内指标注册表」；`check` 子命令与 `scripts/index-panorama-sync.test.mjs` 核对生成文件与 JSON 一致。
+  - [ ] 未做：`index-history.json` 里的标普汇总要等下次 macro-snapshot 运行才按新口径更新。
 
 ### 第五步：仓位信号（需要预注册的研究，按 LEDGER 规则走）
 
 - [ ] 5.1 **三地分仓位**：宏观攻守与市场雷达全是美国数据，A 股 36%、港股 21% 没有仓位规则。各市场自己的估值、趋势、流动性输入，统一按人民币全收益计；美国宏观降为全球风险因子。需预注册。
   - 2026-12-01：L-117 C1「按票数比例」历史未证伪（2007-04 至 2026-10 年化 6.81% / −45.25% 对固定 6.64% / −58.20%，余量薄、好处大半来自 2008），C2 不通过；已放「通过检验」。生产改法（月度票读数、页面旁注、前推）见 `docs/research/three-market-sizing-2026-12-01/INTEGRATION.md` §8，等用户决定后再做。
-- [ ] 5.2 **一个权威状态机**：综合策略、市场雷达、market-cycle、/monitor 阶段灯、宏观大师 200 日线同时给攻守结论，没有调和规则；标普趋势有三种定义（10 个月均线、20 周线、200 日线）。保留一个主结论，其余降为诊断并标出分歧。
+- [x] 5.2 **一个权威状态机**（2026-12-01，只改展示）：综合策略档位是唯一仓位结论；市场雷达综合档、牛熊周期面板、风险预算阶段灯、宏观大师/外圈 200 日线一律作诊断，综合策略页「主结论与诊断」逐项标一致/分歧/已计入/不同问题（`authority.ts` + `DiagnosticsPanel.tsx`）。标普三种趋势定义登记在 `indicatorRegistry.ts` 的 `SPX_TREND`（十个月均线 primary，20 周线与 200 日线 diagnostic）；说明书 v1.3.3 第十二章写明。不改信号逻辑或阈值。
 - [ ] 5.3 **热度分位基准漂移**：从 1900/1945 年起的扩展窗口分位，导致 2000 年后「偏冷」0 个月、衰退底部区 71 个月全在 2000 年前（`indicators.mjs:604-612`）；雷达综合分直接套宏观攻守分档线（`:880`）。改滚动 20 年或去趋势分位，雷达分档单独标定。需预注册。
   - 2026-12-01：仓位检验按 LEDGER 规则跳过（L-114：滚动 20 年 / 对称分档即 L-008 F1/F2，冷却至 2027-02-22）；展示层改法见 `docs/research/heat-percentile-2026-12-01/INTEGRATION.md`（未做）。
 - [ ] 5.4 **重复计票**：PE 与股债利差、家庭股票占比与现金占比各自高度相关；企业债利差半年变化在三处出现。相关系数 > 0.7 先合成一项（合成后当前「偏热」压在边界上）。
   - 2026-12-01：未开始；合并家庭占比两项即 L-008 F4（不通过），同方法冷却至 2027-02-22，到期前不做仓位检验。
 - [ ] 5.5 **档位缓冲带**：每日档位 2025 年翻 9 次、2026 年 7 次（06-04 转中性、06-05 又转回）。加缓冲带或连续两期确认。需预注册。
-  - 2026-12-01：L-115 不通过（调档 3.91 → 2.81 次/年，但 1987 年没及时降档，回撤 −24.57% 对 −20.06%）。规则不变；日度展示加「待月末确认」（展示层，未做）。
+  - [x] 仓位缓冲带 L-115（2026-12-01）**不通过**：不在 `scripts/lib/macro-posture/*` 加缓冲；日度来回翻改展示层处理。
+  - [x] 展示层（2026-12-01）：宏观攻守结论卡日度档与上月末正式档不同时显示「待月末确认（上月末正式档：X）」；综合策略诊断区同步提示。日度时间线虚线/浅色（INTEGRATION §7）未做。
 - [ ] 5.6 **新鲜度如实展示**：综合策略页雷达日期写成当天（`combined-strategy/current.mjs:159`），但家庭占比、盈利同比停在 06-30，行业宽度停在 09-30，过期指标照常计分（`indicators.mjs:938`）。页面日期取计分项里最旧的；低频数据超最长沿用期不计分。
-- [ ] 5.7 **回撤口径统一**：同一策略有 −20%（月均价）、−28%（按周）、−33%（按日真实成交）三个数，主口径改「次月第 3 个交易日成交、按日净值」。
+  - [x] 展示部分（2026-12-01）：`buildCurrent` 新增 `current.inputs`（宏观攻守四类读数 + 市场冷热的计分指标 + 雷达其余计分指标标「诊断」，外圈标不进入结论）与 `current.inputsAsOf`（计分项里最旧的数据日与对应项）；「数据更新」第二行由「市场雷达 = 生成日」改为「市场冷热（最旧一项）」，拿不到逐项日期时写「生成日」。宏观攻守 `current.dates` 补 `observedOn` / `frequency`（加字段，`validate.mjs` 放行）。页面「数据截至 2026 年 6 月 30 日：计分项里最旧的是『家庭股票占比、家庭现金占比』」，点开逐项列日期、频率与「读数较旧」。外壳 `asOf` 仍取宏观攻守读数日（数据外壳由他人维护，未改）。任一计分项缺 ISO 日期时 `inputsAsOf` 为 null（不冒充已找到全部最旧项）；混合分组只给未计分项标「不进入本页结论」。
+  - [ ] 「低频数据超最长沿用期不计分」**需要预注册，未实现**：这会改雷达计分（radar-v1 冻结规则）与 1973–2026 回测（已用数据），按 LEDGER 规则 3、7 算规则改动，占美股当季确认名额。现状：实时读数按 `staleDays`（季度 200 天、行业宽度 100 天、月度 75 天）判 `stale` 但照常计分；回测 `scoredIndicatorsAt` 用 `valueAt`，不论多旧都沿用。今天没有任何计分项超期（家庭占比 151 天 < 200，行业宽度 59 天 < 100），所以眼下不改任何读数。可直接提交的预注册草案（编号提交时取下一个空号）：
+    - 假设：计分指标的最新读数超过其最长沿用期时按缺值处理（该维度用其余指标平均；维度全缺则该维度不计），比照常沿用更不容易在数据中断期给出错误冷热。
+    - 候选（确认 1 个）：C1 = 超期即不计分，最长沿用期取现行 `staleDays`（`STALE_BY_FREQ` + 各指标覆盖值），**事先固定、不调**；回测与实时同一函数。探索格（不判等级）：沿用期 × 0.5 / × 1.5。
+    - 数据：美国 1973–2026 月度雷达回测（已用）；无锁箱。先报告 1973–2026 有多少个月、哪些指标会因超期退出计分；若少于 12 个月，直接判「无实质差别」不进入门槛比较。
+    - 主判定：热度档（偏热 / 居中 / 偏冷）与现行逐月一致率；九格矩阵各格之后 12 个月标普收益差。门槛：一致率 ≥ 98% 判「无实质差别，按数据纪律采用」（只改不影响结论的数据处理）；< 98% 时训练期（1973–1999）矩阵进攻偏热格与防守偏热格的 12 个月收益差都不变号才「采用」，否则「不采用」。仓位（宏观攻守）不受影响，只影响「做法」格。
+    - 第二实现：Python 复算超期月份清单与热度档，逐月一致。
+- [x] 5.7 **回撤口径统一**（2026-12-01）：主口径「次月第 3 个交易日成交、按日净值」（L-014 E1：本策略 −33.0%、持有标普 −55.3%）；月均价 / 按周 / 按月记账标为对照。综合策略页「回撤按哪个口径」表、融合检验、收益目标、上限说明、宏观攻守回测与摘要卡、策略实验室均标明；说明书升 v1.3.3（旧版归档，不改历史正文）。
 - [x] 5.8 **周线成交量 bug**：`src/features/market-cycle/engine.ts:113` 去重时 Yahoo 半日残缺周 bar 覆盖完整周 bar（标普显示 0.07 倍、纳指 0.02 倍）。同一周保留完整 bar。小修，可随时做。
 - [ ] 5.9 **停更数据源**：美股前瞻股债利差停在 08-05（117 天）；恒指 PE 历史停在 10-30；深交所 ETF 海外 IP 被拒；etf-hs300-timing / etf-watch-pool / etf-macd-good 11-10 起没有生产脚本。
   - [x] 恒指 PE 历史（2026-12-01）：亿牛 `eniu.com/chart/peindex/hkhsi` 仍可访问（HTTP 200），但指数序列（含 `/t/all`、恒生国企）停在 10-30，是供应商停更不是被拒。今天几星港股页签每天存的恒生官方每日指数报表 PE（`data-raw/jixing-global/hk-daily.json`，运行器可达）与亿牛重叠 20 个交易日最大差 0.02 倍，`market-cycle-hk-pe-history.mjs` 改为停更后接官方日值，每次复核重叠期；巡检去掉这项白名单。
@@ -95,10 +113,17 @@
   - 2026-12-01 完成：`src/features/research/rating.ts` 定义 `parseRating → { level: avoid|watch|conditional|priority|unrated, caution, label }`、`ratingTone`、`isRatedUp`、`ratingConflict`；`signals/ratingBucket.ts`（信号账本、提醒邮件）、`notionNotes.ts` 的 `toneOf`（公司页、公司列表）、`earnings/model.ts` 的 `ratingTone/isRatedUp`（财报前瞻）三套正则改为都从它派生（`tsconfig.server.json` 已加入）。按开头用语归档，括号里的修饰只影响「谨慎」色，不再出现「观察（不回避…）」被判红。
   - 冲突提示：公司页「信号分歧」列出「评级冲突：公司库「回避」、主题研究「观察／等待估值证据」，以公司库为准」（按需加载主题研究索引）；候选池「研究筛出」逐行标出（读 `company-refs.json`，不加载整份公司库）。按名称匹配当前 26 家冲突（科大讯飞、用友网络、Lumentum、软通动力、昆仑万维…；审计时 41 家，数据已变）。
   - 未做：数据文件仍存评级原文，没有落 `ratingLevel` 字段（前端统一派生，暂不需要）；主题研究库 625 家几乎都是「观察／等待估值证据」占位，真正的分歧要等主题研究逐家复核后才有意义。
-- [ ] 6.2 **候选身份规范化**：同一代码可能存成 us/ndx/adr 三条（`validation.ts:3`、`Radar.tsx:290`、`links.ts:132-135`）。统一发行人代码，迁移时合并重复。
+- [x] 6.2 **候选身份规范化**：同一代码可能存成 us/ndx/adr 三条（`validation.ts:3`、`Radar.tsx:290`、`links.ts:132-135`）。统一发行人代码，迁移时合并重复。
+  - 2026-12-01 完成：候选身份取证券主数据主键（`src/features/candidates/identity.ts`，直接用 `scripts/lib/security-id.mjs`，服务端与 Vercel 函数可引入，`test:functions` 已复制 scripts/lib），us/ndx/adr → `US.*`、hk:700 → `HK.00700`，对不上主键的代码保留 `market:code`。条目仍存 market + code（market 只是加入时的研究池分组，显示与链接按研究池实际分组查），查找、去重一律按身份。
+  - 候选池升到 schemaVersion 2（`migrate.ts`，纯函数、幂等）：代码规范写法，同一证券合并——位置取最先出现的、加入时间取最早、备注去重拼接、决策记录并集按时间排序去重、价位提醒同条件合并已看过/暂停，不同条件取启用中→创建较晚，另一条写进备注；分组 us > ndx > adr。合并后备注、决策记录可超编辑上限（v2 上限 1600 字 / 90 条），不截断。本机缓存读到 v1 即升级写回；云端写 v2。
+  - 服务端：GET 统一升级成 v2 返回（旧客户端读到 v2 会报结构无效、拿不到版本号，写不进来）；PUT 接受 v1 并升级合并后再存，If-Match 保证旧客户端只能覆盖它读到的 v1 版本，不会冲掉 v2。库约束需执行 `supabase/migrations/202612010001_candidates_schema_v2.sql`；未执行时退回存 v1 外壳（条目超 v1 上限则 503，本机数据不受影响）。提醒邮件与每周摘要读快照时同样升级，邮件去重指纹仍用 market:code。
+  - DCF 本机记录键改为 `dcf|<主键>`（对不上主键时沿用 `dcf|市场|代码|名称`），读出即迁移写回、同一证券留最新一条；旧键仍可查、可删。DCF 记录不上云。
+  - 消费方：雷达、DCF 页、公司页、研究笔记列表、候选池页「研究筛出」按身份判断是否在池；候选列表、今日待处理按同一证券找公司资料（有美股条目时三组美股公司库都读）；`links.ts` 工具记录按主键匹配。
+  - [ ] 遗留：「我的计划」`HoldingFields.tsx:69` 仍按 market + code 精确匹配 `candidateRef`（该目录他人并行修改，未动）；迁移后存成 ndx:NVDA 的引用会显示「已不在候选池」，应改用 `findCandidate(candidates, row.candidateRef)`（`candidates/identity.ts`，接受旧写法与主键），关联时也可改存主键。
+  - [ ] 遗留：首页 `Home.tsx` 用 `candidateKey` 查 company-refs，美股分组不一致时取不到（首页本轮不动，可改用 `lookupByResearchKey`）；类别股 GOOG/GOOGL 等仍是两条候选（不同证券，未按发行人归并）；本机 DCF 记录同一证券不同名称的旧分析迁移时只留最新一条。
 - [x] 6.3 **持仓接决策记录**：「我的计划」研究持仓的 `candidateRef`/`instrument` 永远 null（`AllocationEditor.tsx:32-40`）。加「关联候选」下拉，行内显示「什么情况说明我错了」与下次检查日。
   - 2026-12-01 完成：研究持仓「关联候选」下拉（只读本机候选池缓存，不联网），写 `candidateRef`（候选池 market:code）与交易地 `instrument`；行内显示最新决策记录的「什么情况说明我错了」与下次检查日，到期标出。计划文档升到 schemaVersion 2（`candidateRef` 市场扩到 cn/hk/us/adr/ndx），v1 在 `parsePlanDocument` 里无损升级，plan-sync 共用同一解析。
-  - [ ] 遗留：候选池不在本机时（只在云端）下拉为空，需先打开候选池页同步一次；下拉只显示市场+代码，没有公司名（取名要加载公司索引，会多一次请求）。等 6.2 统一发行人代码后，`candidateRef` 的 us/ndx/adr 三种写法需随迁移合并。
+  - [ ] 遗留：候选池不在本机时（只在云端）下拉为空，需先打开候选池页同步一次；下拉只显示市场+代码，没有公司名（取名要加载公司索引，会多一次请求）。等 6.2 统一发行人代码后，`candidateRef` 的 us/ndx/adr 三种写法需随迁移合并（6.2 已提供兼容旧写法的 `findCandidate`，待本模块改用，见 6.2 遗留）。
 - [x] 6.4 **作者示例页不再存用户数据**：`InvestmentPlan2026.tsx:57-75` 把持仓、再平衡、下单前检查、币种敞口、压力测试存在 `plan2026:*`，比「我的计划」功能还多。改只读 + 「复制到我的计划」；`Candidates.tsx:128` 链接改指「我的计划」。
   - 2026-12-01 完成：投资计划页所有输入只在本次打开有效，不再读写 `plan2026:*`（可试算，刷新即恢复作者示例）；页首说明「作者示例，不保存」。本机若还有旧记录，页首列出能带过去 / 带不过去的项，提供「复制到我的计划」（`/invest/my-plan?from=plan2026`）、下载原记录、隐藏。已有计划时只填空着的项（预算、单只上限、配置类别、月支出、备用金），不覆盖；交易前检查、日历勾选、年度复盘、股息率不搬，逐项说明并可下载原文。旧键只读不删。候选池页「按计划执行」改链「我的计划」，选股流程链接标为作者示例。
   - [ ] 遗留：交易前检查单 / 冷静期在「我的计划」与候选池都没有对应功能（示例页刷新即清空），是否要在候选池决策记录里加「冷静期」需要再定。
@@ -130,7 +155,9 @@
   - 2026-12-01：`vite.config.js` node 项目 include 加 `server/*.test.ts`，4 个文件 22 项通过，`npm test` 与 CI 起都会跑。
 - [x] 第三方接口风险：A 股、港股行情几乎全依赖东财 push2/datacenter（带 ut token）、新浪、腾讯非公开接口，东财是单点故障；评估备用源。
   - 2026-12-01 评估完成：[docs/research/THIRD-PARTY-SOURCE-RISK-2026-12-01.md](research/THIRD-PARTY-SOURCE-RISK-2026-12-01.md)。28 个脚本只用东财无备用；最要紧的是 L-087、L-093 前推记录（漏一天补不回，且源已冻结在 SPEC）。
-  - [ ] 后续：前推记录原始快照留档 + 第二读数只核对（需写 CLARIFY）；日 K 线腾讯备用、`ut` 参数集中（等 3.1 合并后做）。
+  - [x] 日 K 腾讯备用 + 固定 ut 集中（2026-12-01，三方平台家族）：`scripts/lib/em-kline.mjs`（东财 push2his 失败改取 web.ifzq.gtimg.cn，外壳 source 追加 tencent-kline）；`scripts/lib/eastmoney.mjs` 的 `EM_PUSH2EX_UT`；页签脚本日 K 经 `fetchDailyKline` / `fetchDailyKlineFromUrl`。含 f57/f61 或非沪深京 secid 的请求腾讯补不了，照旧只靠东财。
+  - [x] 前推记录原始快照留档（2026-12-01，建议 1）：`scripts/lib/raw-archive.mjs` 将 L-087 / L-093 本次新增冻结内容实际使用的接口 JSON 压缩写入 `data-raw/<记录>/raw/YYYY-MM-DD.json.gz`，工作流随台账提交；只作证据、不作计算输入，不回补历史，写失败只发 warning。两份 `CLARIFY-1.md` 已登记，留档规则与体积有离线测试。
+  - [ ] 后续：第二读数只核对（需写 CLARIFY）；server/daily-analysis 与 forward-record 的 ut / 股池仍各自写死。
 
 ## 降低波动路线图（2026-11-25 登记，同日经两份独立评审修订）
 

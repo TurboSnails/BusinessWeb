@@ -38,7 +38,8 @@ function BacktestSummary({ data }: { data: CompositeFile }): JSX.Element | null 
 
   return (
     <p className="macro-summary__backtest">
-      回测 {data.backtest.start.slice(0, 4)} 年以来（最保守口径）：年化 {formatPct1(conservative.cagr)} / 最大回撤 {formatPct1(conservative.maxDd)}，同期持有标普 {formatPct1(buyhold.cagr)} / {formatPct1(buyhold.maxDd)}
+      回测 {data.backtest.start.slice(0, 4)} 年以来（月均价、按月记账的对照，不含金融条件指数）：年化 {formatPct1(conservative.cagr)} / 最大回撤 {formatPct1(conservative.maxDd)}，同期持有标普 {formatPct1(buyhold.cagr)} / {formatPct1(buyhold.maxDd)}。
+      回撤主口径是「次月第 3 个交易日成交、按日净值」：现行策略约 −33%，持有标普约 −55%，见<Link to="/invest/strategy#cs-caliber">综合策略</Link>。
     </p>
   )
 }

@@ -7,8 +7,9 @@
 // - 10 年期 TIPS 实际利率：FRED DFII10（2003 年起），用于「盈利收益率 − 实际利率」口径
 // - 标普500 收盘：Yahoo ^GSPC 周线（价格指数，不含分红）
 // 只保存原始序列，分位、分组和通道回测都在前端计算。用法：npm run spread:us-update
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const INDEX_FILE = fileURLToPath(new URL('../public/data/index-history.json', import.meta.url))
 const OUT = fileURLToPath(new URL('../public/data/us-equity-bond-spread.json', import.meta.url))
@@ -59,8 +60,8 @@ async function main() {
   }
   if (rows.length < 1000) throw new Error(`只拼出 ${rows.length} 行，疑似上游异常，未写入`)
   const snapshot = {
-    generatedAt: new Date().toISOString().slice(0, 10),
-    source: `Forward PE：${spx.ref.source}；10 年期美债：FRED DGS10；10 年期 TIPS 实际利率：FRED DFII10；标普500：Yahoo ^GSPC 周线收盘（价格指数，不含分红）`,
+    generatedAt: new Date().toISOString(),
+    sourceNote: `Forward PE：${spx.ref.source}；10 年期美债：FRED DGS10；10 年期 TIPS 实际利率：FRED DFII10；标普500：Yahoo ^GSPC 周线收盘（价格指数，不含分红）`,
     latestYield: { date: y10.dates.at(-1), value: y10.values.at(-1) },
     latestReal: { date: tips.dates.at(-1), value: tips.values.at(-1) },
     window: 156,
@@ -68,7 +69,8 @@ async function main() {
     rows,
     real,
   }
-  await writeFile(OUT, JSON.stringify(snapshot) + '\n')
+  // 统一外壳：按 dataset-specs 登记规则补外壳（数据日取文件里最新的观测），除生成时间外内容没变就不动文件
+  writeDatasetFile(OUT, snapshot)
   const last = rows.at(-1)
   console.log(`已写入 ${OUT}：${rows.length} 行，${rows[0][0]} 至 ${last[0]}，最新息差 ${last[1]}（PE ${last[3]}，10Y ${last[4]}）；TIPS ${real.length} 周，自 ${real[0]?.[0]}`)
 }

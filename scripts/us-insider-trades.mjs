@@ -9,6 +9,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
 import { daysBetween, fetchText, loadLibrary, normalizeTicker } from './lib/us-daily-common.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -180,7 +181,8 @@ async function main() {
   const { snapshot, errors } = buildSnapshot({ results, previous: readJson(out, null), fetchedAt: new Date().toISOString() })
   if (errors.length === 3) { console.error('三个页面都没取到，保留原文件'); process.exit(1) }
   if (args.includes('--dry-run')) console.log(JSON.stringify(snapshot, null, 2).slice(0, 2000))
-  else console.log(writeJsonIfChanged(out, snapshot) ? `已写入 ${out}（观测日 ${snapshot.asOf}）` : '内容未变')
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写
+  else console.log(writeJsonIfChanged(out, envelopeFor('us-insider-trades.json', snapshot)) ? `已写入 ${out}（观测日 ${snapshot.asOf}）` : '内容未变')
   if (errors.length) { console.error(`部分页面失败：${errors.join('；')}`); process.exit(1) }
 }
 

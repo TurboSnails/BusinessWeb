@@ -8,12 +8,12 @@ export const RESEARCH_STAGE: Record<ResearchStage, { label: string; desc: string
   verified: { label: '事实已复核', desc: '已核读公司原件；估值仍是未认证的草案' },
 }
 
-// 只看情景价文本：公司库精简载荷的 scenarios 只带 price
+// 只看情景价：公司库精简载荷的 scenarios 只带 price
 type Scenario = NonNullable<Company['scenarios']>[number]
 type StageInput = Pick<Company, 'auto' | 'reviewed' | 'researchReport'> & { scenarios?: (Pick<Scenario, 'price'> & Partial<Scenario>)[] }
 
 const hasNumericScenario = (c: Pick<StageInput, 'scenarios'>): boolean =>
-  !!c.scenarios?.some(s => !/MISSING/.test(s.price) && /\d/.test(s.price))
+  !!c.scenarios?.some(s => s.price.status === 'ok' || (s.price.status === 'text' && /\d/.test(s.price.text ?? '')))
 
 export function researchStage(c: StageInput): ResearchStage {
   if (c.reviewed || c.researchReport) return 'verified'

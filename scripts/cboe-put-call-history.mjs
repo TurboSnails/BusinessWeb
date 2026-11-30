@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // 首次补建或修复 Cboe Put/Call 历史；日常更新仍由 macro-snapshot.mjs 追加最新日值。
 // --prepend-archive：只把 Cboe 早期存档（1995-09 至 2006-10）按月末交易日补到现有 long 序列前面，不重抓近年日页面。
-import { readFile, writeFile, rename } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { fetchCboePutCallDay, monthly, packPutCall, parseCboeArchiveCsv, parseCboeRatioCsv, US_SOURCE } from '../server/macro.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const FILE = fileURLToPath(new URL('../public/data/macro-us.json', import.meta.url))
 const ARCHIVE = 'https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/totalpc.csv'
@@ -61,9 +62,8 @@ async function main() {
   const snapshot = JSON.parse(await readFile(FILE, 'utf8'))
   if (process.argv.includes('--prepend-archive')) {
     const putCall = await prependArchive(snapshot)
-    const temp = `${FILE}.${process.pid}.tmp`
-    await writeFile(temp, `${JSON.stringify({ ...snapshot, series: { ...snapshot.series, putCall } })}\n`)
-    await rename(temp, FILE)
+    // 统一外壳（inline）：载荷就是整份文件，按登记规则重算数据日与外壳
+    writeDatasetFile(FILE, { ...snapshot, series: { ...snapshot.series, putCall } }, { generatedAt: new Date().toISOString() })
     return
   }
   const archiveResponse = await fetch(ARCHIVE, { signal: AbortSignal.timeout(12_000) })
@@ -74,10 +74,8 @@ async function main() {
   const latest = await fetchCboePutCallDay()
   if (!latest) throw new Error('Cboe 最新日值尚未发布')
   const putCall = packPutCall([...archive, ...recent, [latest.date, latest.value]])
-  const next = { ...snapshot, source: US_SOURCE, series: { ...snapshot.series, putCall } }
-  const temp = `${FILE}.${process.pid}.tmp`
-  await writeFile(temp, `${JSON.stringify(next)}\n`)
-  await rename(temp, FILE)
+  const next = { ...snapshot, sourceNote: US_SOURCE, series: { ...snapshot.series, putCall } }
+  writeDatasetFile(FILE, next, { generatedAt: new Date().toISOString() })
   console.log(`已写入 ${putCall.long.length} 个历史月份；最新 ${latest.date} = ${latest.value}`)
 }
 

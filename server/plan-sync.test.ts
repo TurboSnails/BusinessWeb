@@ -1,7 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createPlanSyncHandler, PLAN_PAYLOAD_LIMIT_V3_MIGRATION } from './plan-sync'
+import {
+  createPlanSyncHandler,
+  PLAN_PAYLOAD_LIMIT_V3_MIGRATION,
+  PLAN_SCHEMA_MIGRATION,
+  pgJsonbTextBytes,
+  simulatePgJsonbText,
+} from './plan-sync'
 import { largeRawDocument } from '../src/features/investment-plan/largePlan.fixture'
-import { createEmptyPlan, MAX_PLAN_V2_BYTES } from '../src/features/investment-plan/types'
+import { createEmptyPlan, MAX_PLAN_V3_BYTES } from '../src/features/investment-plan/types'
 import { parsePlanDocument } from '../src/features/investment-plan/validation'
 import { parsePlanDocument as parseV1PlanDocument } from '../src/features/investment-plan/validation.v1.fixture'
 import { parsePlanDocument as parseV2PlanDocument } from '../src/features/investment-plan/validation.v2.fixture'
@@ -254,11 +260,18 @@ describe('plan-sync', () => {
     expect(JSON.stringify(r.body)).not.toContain('secret')
   })
 
-  it('旧库 payload 上限拒绝大计划 → 413 + 迁移文件名，不是 502', async () => {
-    const raw = largeRawDocument(3, MAX_PLAN_V2_BYTES, 200)
+  it('最大 v3 在 jsonb::text 口径下仍低于 2 MiB 库上限；旧库拒大计划 → 503 提示 0003', async () => {
+    const raw = largeRawDocument(3, MAX_PLAN_V3_BYTES, 200)
     const parsed = parsePlanDocument(JSON.stringify(raw))
     expect(parsed.ok).toBe(true)
     if (!parsed.ok) return
+    const compact = Buffer.byteLength(JSON.stringify(parsed.value), 'utf8')
+    const pg = pgJsonbTextBytes(parsed.value)
+    expect(compact).toBe(MAX_PLAN_V3_BYTES)
+    expect(pg).toBeGreaterThan(compact)
+    expect(pg).toBeLessThanOrEqual(2_097_152)
+    expect(simulatePgJsonbText({ a: 1, b: [2, 3] })).toBe('{"a": 1, "b": [2, 3]}')
+
     const fetchImpl = vi.fn(async () => ({
       ok: false,
       status: 400,
@@ -274,12 +287,11 @@ describe('plan-sync', () => {
       }),
       r,
     )
-    expect(r.code).toBe(413)
-    expect(r.body).toEqual({
-      error: `云端计划容量仍是旧上限，请执行迁移 supabase/migrations/${PLAN_PAYLOAD_LIMIT_V3_MIGRATION}`,
-      code: 'needs-db-migration',
-      migration: PLAN_PAYLOAD_LIMIT_V3_MIGRATION,
-    })
+    // 大文档可无损降成 v1，但降级后再拒 → 提示容量迁移（也可能同时缺 schema）
+    expect(r.code).toBe(503)
+    expect((r.body as { code: string }).code).toBe('needs-db-migration')
+    expect((r.body as { migrations: string[] }).migrations).toContain(PLAN_PAYLOAD_LIMIT_V3_MIGRATION)
+    expect((r.body as { error: string }).error).toContain(PLAN_PAYLOAD_LIMIT_V3_MIGRATION)
   })
 
   it('旧客户端用原 v1 parser 完成 GET → PUT → GET；云端原样保存 v1', async () => {
@@ -329,6 +341,50 @@ describe('plan-sync', () => {
     await handler(req({ headers: { 'x-plan-max-schema-version': '3' } }), current)
     expect(current.code).toBe(200)
     expect((current.body as { document: { schemaVersion: number } }).document.schemaVersion).toBe(1)
+  })
+
+  it('数据库约束仍只收 v1（未执行迁移）：可无损时存 v1，不可无损时 503 提示 0002', async () => {
+    const upgraded = parsePlanDocument(makeV1Document())
+    expect(upgraded.ok).toBe(true)
+    if (!upgraded.ok) return
+    const withExposure = JSON.parse(JSON.stringify(upgraded.value)) as typeof upgraded.value
+    withExposure.core[0].exposure.currency = 'USD'
+    for (const [payload, lossless] of [[upgraded.value, true], [withExposure, false]] as const) {
+      const posts: unknown[] = []
+      const fetchImpl = vi.fn(async (_url: string, init?: { method?: string; body?: string }) => {
+        if (init?.method === 'POST') {
+          const next = (JSON.parse(init.body ?? '{}') as { next_payload: { schemaVersion: number } }).next_payload
+          posts.push(next)
+          if (next.schemaVersion !== 1) {
+            return { ok: false, status: 400, json: async () => ({}), text: async () => '{"code":"P0001","message":"invalid plan payload"}' }
+          }
+          return { ok: true, json: async () => 5 }
+        }
+        return { ok: true, json: async () => [{ revision: 4, payload: null }] }
+      })
+      const handler = createPlanSyncHandler({ env: ENV, fetch: fetchImpl as unknown as typeof fetch })
+      const put = res()
+      await handler(
+        req({
+          method: 'PUT',
+          headers: { 'content-type': 'application/json', 'if-match': '"4"', 'x-plan-max-schema-version': '3' },
+          body: { schemaVersion: 1, document: payload },
+        }),
+        put,
+      )
+      if (lossless) {
+        expect(put.code).toBe(200)
+        expect(posts).toHaveLength(2)
+        expect((posts[1] as { schemaVersion: number }).schemaVersion).toBe(1)
+        expect(parseV1PlanDocument(posts[1]).ok).toBe(true)
+      } else {
+        expect(put.code).toBe(503)
+        expect(posts).toHaveLength(1)
+        expect((put.body as { code: string }).code).toBe('needs-db-migration')
+        expect((put.body as { migrations: string[] }).migrations).toContain(PLAN_SCHEMA_MIGRATION)
+        expect((put.body as { error: string }).error).toContain('202612010002_plan_payload_schema_v1_v3.sql')
+      }
+    }
   })
 
   it('v3 只有空新增字段时向 v1 / v2 客户端无损降级；v3 客户端仍读原文档', async () => {

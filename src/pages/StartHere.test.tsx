@@ -134,7 +134,7 @@ describe('StartHere', () => {
     expect(text).toContain('书中给的起点上限是参考总额')
     expect(text).toContain('的 5%，可以为 0')
     expect(text).toContain('候选池里观察 1 家')
-    expect(text).toContain('观察不等于买入')
+    expect(text).toContain('进候选池不等于买入')
     expect(text).not.toMatch(/最多\s*\d+\s*只|10%/)
     expect(text).not.toMatch(TRADE_ORDER)
     expect(screen.queryByText(/我的主动额度上限/)).toBeNull()

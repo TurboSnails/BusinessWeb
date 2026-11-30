@@ -29,7 +29,7 @@ const fmt = (v: number, digits: number) => v.toFixed(digits)
 
 /** 新旧数据标记：实时刷新后，每项要么是这次刚拉到的，要么是沿用旧值的；没刷新过则统一是快照 */
 export function freshnessOf(snap: MacroSnapshot<string>, d: SeriesData): { kind: 'live' | 'old' | 'snap'; text: string } {
-  if (!snap.fetchedAt) return { kind: 'snap', text: `快照 ${snap.generatedAt.slice(5)}` }
+  if (!snap.fetchedAt) return { kind: 'snap', text: `快照 ${snap.generatedAt.slice(5, 10)}` }
   return d.live === true ? { kind: 'live', text: `实时 ${snap.fetchedAt.slice(11, 16)} UTC` } : { kind: 'old', text: `沿用旧值 · ${d.latest.date.slice(0, 10)}` }
 }
 
@@ -44,7 +44,7 @@ function DataStamp({ snap, label = '美国' }: { snap: MacroSnapshot<string>; la
   const old = snap.fetchedAt ? all.filter(d => d.live !== true).length : 0
   return (
     <p className={`macro-stamp${stale || old > 0 ? ' is-stale' : ''}`}>
-      {label}数据{snap.fetchedAt ? '实时拉取于' : '更新于'} {snap.fetchedAt ? snap.fetchedAt.slice(0, 16).replace('T', ' ') + ' UTC' : snap.generatedAt} · 来源 {snap.source}
+      {label}数据{snap.fetchedAt ? '实时拉取于' : '更新于'} {snap.fetchedAt ? snap.fetchedAt.slice(0, 16).replace('T', ' ') + ' UTC' : snap.generatedAt.slice(0, 10)} · 来源 {snap.sourceNote}
       {snap.checkedAt && ` · 本轮核验 ${snap.checkedAt.slice(0, 16).replace('T', ' ')} UTC；各指标观测日另列，核验不代表已有新一期`}
       {snap.fetchedAt && ` · ${all.length - old} 项实时${old > 0 ? `，${old} 项沿用旧值（卡片上有标记）` : ''}`}
       {stale && ' · 已超过 40 天未更新，建议点右上角「刷新最新数据」'}
@@ -291,7 +291,7 @@ function CountryView<K extends string>({ snap, modules, indicators, label, quali
 
 export const UsView = ({ snap }: { snap: MacroSnapshot }): JSX.Element => <CountryView snap={snap} modules={MODULES} indicators={INDICATORS} label="美国" quality={checkQuality(snap, null).us} />
 export const HkView = ({ snap }: { snap: MacroSnapshot<HkKey> }): JSX.Element => <CountryView snap={snap} modules={HK_MODULES} indicators={HK_INDICATORS} label="港股" quality={checkHkQuality(snap)} />
-export const ChinaView = ({ snap }: { snap: MacroSnapshot<CnKey> }): JSX.Element => <CountryView snap={snap} modules={CN_MODULES} indicators={CN_INDICATORS} label="中国" quality={checkQuality({ generatedAt: snap.generatedAt, source: '', series: {} } as unknown as MacroSnapshot, snap).cn} />
+export const ChinaView = ({ snap }: { snap: MacroSnapshot<CnKey> }): JSX.Element => <CountryView snap={snap} modules={CN_MODULES} indicators={CN_INDICATORS} label="中国" quality={checkQuality({ generatedAt: snap.generatedAt, sourceNote: '', series: {} } as unknown as MacroSnapshot, snap).cn} />
 
 export function StagesView({ snap }: { snap: MacroSnapshot }): JSX.Element {
   const { stage, entered, values } = stageFromSnapshot(snap)

@@ -12,6 +12,10 @@
   var CATEGORIES = ['全局坐标', '核心宽基', '宽基谱系', '行业与主题', '行业指数', '跨境对照'];
   var RANGES = [['1', '近1年'], ['3', '近3年'], ['5', '近5年'], ['10', '近10年'], ['all', '全部']];
   var RANGE_LABEL = { '1': '近1年', '3': '近3年', '5': '近5年', '10': '近10年', 'all': '全部历史' };
+  // 默认 PE 分位窗口取站内指标注册表（indicator-registry.js 由 src/features/macro/indicatorRegistry.json 生成，
+  // 与指数估值页、今天几星同一份常量）；注册表未加载时按 10 年
+  var REG_PE = root.PANO_REGISTRY && root.PANO_REGISTRY.pePercentile;
+  var DEFAULT_RANGE = REG_PE && RANGE_LABEL[String(REG_PE.years)] ? String(REG_PE.years) : '10';
   // 四条大盘主线：按代码精确匹配，代码不在数据里则显示缺失卡
   var MAIN_LINES = [
     { code: '000001.SH', name: '上证指数', hint: '全市场方向' },
@@ -131,7 +135,7 @@
     cat: 'all', overlay: null, onClick: null, onChange: null, onResize: null, resizeTimer: 0
   };
 
-  function rangeOf() { return st.opts.range || '10'; }
+  function rangeOf() { return st.opts.range || DEFAULT_RANGE; }
   function favSet() {
     var f = dict(); (st.opts.favorites || []).forEach(function (c) { f[c] = true; }); return f;
   }
@@ -287,7 +291,7 @@
         '<td><span class="go" aria-hidden="true">详情 ›</span></td>' +
         '</tr>';
     }).join('');
-    var note = math() ? 'PE 分位 = ' + RANGE_LABEL[rangeOf()] + '内实际非空 PE 观测中 ≤ 最新值的占比，n 为区间内实际样本数（非日频标注来源声明频率；选择区间长度不代表数据已覆盖该区间）；不足 ' + MIN_HIST + ' 个观测标“' + SPARSE_TXT + '”、不评冷热、排序置后。低于 20% 绿色、高于 80% 红色。灰色小字为该字段自身日期（与收盘日不同）。成交额统一为人民币亿元，港股按来源注明的同日参考汇率换算（详见各指数详情“来源与覆盖”）。' :
+    var note = math() ? 'PE 分位 = ' + RANGE_LABEL[rangeOf()] + '内实际非空 PE 观测中 ≤ 最新值的占比，n 为区间内实际样本数（非日频标注来源声明频率；选择区间长度不代表数据已覆盖该区间）；不足 ' + MIN_HIST + ' 个观测标“' + SPARSE_TXT + '”、不评冷热、排序置后。默认窗口' + RANGE_LABEL[DEFAULT_RANGE] + '取自站内指标注册表，与指数估值页、今天几星的 PE 分位窗口相同。低于 20% 绿色、高于 80% 红色。灰色小字为该字段自身日期（与收盘日不同）。成交额统一为人民币亿元，港股按来源注明的同日参考汇率换算（详见各指数详情“来源与覆盖”）。' :
       '统计模块 analytics.js 未加载，PE 分位暂不可用。';
     return '<section class="card" aria-labelledby="hRank">' + head +
       '<div class="table-wrap" tabindex="0" role="region" aria-label="指数全景榜，可横向滚动"><table class="grid"><thead><tr>' +
@@ -596,7 +600,7 @@
     var o = options || {};
     for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) st.opts[k] = o[k];
     st.opts.favorites = Array.isArray(o.favorites) ? o.favorites.slice() : [];
-    if (!RANGE_LABEL[st.opts.range]) st.opts.range = '10';
+    if (!RANGE_LABEL[st.opts.range]) st.opts.range = DEFAULT_RANGE;
     st.onClick = handleClick; st.onChange = handleChange;
     container.addEventListener('click', st.onClick);
     container.addEventListener('change', st.onChange);

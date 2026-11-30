@@ -131,18 +131,23 @@ describe("calculateSheetDcf 边界与降级", () => {
     expect(r.warnings.join()).toContain("安全边际");
   });
 
-  it("现金与负债留空按 0 计入并提示", () => {
-    const r = calculateSheetDcf(sampleInput({ cash: null, debt: null }));
-    expect(r.status).toBe("calculated");
-    expect(r.equityValue).toBeCloseTo(GOLDEN.enterpriseValue, 6);
-    expect(r.warnings).toHaveLength(2);
+  it("现金留空可按 0 提示，有息负债留空则不出价", () => {
+    const cashOnly = calculateSheetDcf(sampleInput({ cash: null }));
+    expect(cashOnly.status).toBe("calculated");
+    expect(cashOnly.equityValue).toBeCloseTo(GOLDEN.enterpriseValue - 200, 6);
+    expect(cashOnly.warnings).toEqual(["现金及其他投资未填，按 0 计入"]);
+    const missingDebt = calculateSheetDcf(sampleInput({ debt: null }));
+    expect(missingDebt.status).toBe("missingData");
+    expect(missingDebt.price).toBeNull();
+    expect(missingDebt.reason).toContain("不能按 0");
   });
 
-  it("负债超过企业价值时结果为负但照常返回", () => {
+  it("股权价值非正时标数据不全，合理价保留 null", () => {
     const r = calculateSheetDcf(sampleInput({ debt: 9999 }));
-    expect(r.status).toBe("calculated");
-    expect(r.price!).toBeLessThan(0);
-    expect(r.warnings.join()).toContain("股权价值为负");
+    expect(r.status).toBe("missingData");
+    expect(r.price).toBeNull();
+    expect(r.equityValue!).toBeLessThan(0);
+    expect(r.warnings.join()).toContain("不发布零或负合理价");
   });
 
   it("终值占比过高时给出敏感度提示", () => {

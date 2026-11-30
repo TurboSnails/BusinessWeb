@@ -38,12 +38,13 @@ test('腾讯行情字段位置：IOPV 是第 78 项、最新净值是第 81 项�
   assert.throws(() => parseTencentQuote(['1', 'x']), /字段不足/)
 })
 
-test('收盘后且与日线同日才采信行情最新价；盘中或日期不符改用日线并清空 IOPV', () => {
+test('收盘后且与日线同日才采信行情最新价；盘中剔除当日未收盘日线改用前一交易日', () => {
   const daily = [['2026-11-27', 2.543], ['2026-11-30', 2.558]]
   const afterClose = settleSessionQuote(parseTencentQuote(qtFields({ time: '20261130150100' })), daily)
   assert.deepEqual(afterClose, { date: '2026-11-30', close: 2.558, iopv: 2.3139, source: 'quote' })
-  const midday = settleSessionQuote(parseTencentQuote(qtFields({ time: '20261130103000', close: '2.600' })), daily)
-  assert.deepEqual(midday, { date: '2026-11-30', close: 2.558, iopv: null, source: 'daily' })
+  // 盘中：最新日线就是当日未收盘 bar（即使报价与日线同值），剔除后用 11-27
+  const midday = settleSessionQuote(parseTencentQuote(qtFields({ time: '20261130103000', close: '2.558' })), daily)
+  assert.deepEqual(midday, { date: '2026-11-27', close: 2.543, iopv: null, source: 'daily' })
   const mismatch = settleSessionQuote(parseTencentQuote(qtFields({ time: '20261129160100', close: '2.500' })), daily)
   assert.deepEqual(mismatch, { date: '2026-11-30', close: 2.558, iopv: null, source: 'daily' })
 })

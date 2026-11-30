@@ -110,11 +110,13 @@ export type DatasetFreshness = {
 const todayOf = (now: Date): string => now.toISOString().slice(0, 10)
 
 /** 与 scripts/data-freshness-check.mjs 的 judgeDate 同一算法：交易日按「应已落地的最近交易日」计滞后，自然日按今天计。 */
-export function datasetFreshness(meta: Pick<DatasetMeta, 'asOf' | 'expectedLagDays' | 'calendar'>, now: Date = new Date()): DatasetFreshness {
+export function datasetFreshness(meta: Pick<DatasetMeta, 'asOf' | 'expectedLagDays' | 'calendar'> & { frequency?: DatasetFrequency }, now: Date = new Date()): DatasetFreshness {
   const { asOf, expectedLagDays: max, calendar } = meta
   const unit = calendar === 'days' ? 'days' : 'trading'
   const unitText = unit === 'trading' ? '个交易日' : '天'
   const expected = calendar === 'days' ? todayOf(now) : latestReadySession(calendar, now)
+  // 冻结研究快照不再更新，不算过期（与巡检 checkEnvelopes 一致）
+  if (meta.frequency === 'static') return { asOf: asOf ?? null, expected, lag: null, unit, stale: false, detail: asOf ? `冻结快照，数据日 ${asOf}` : '冻结快照' }
   if (!asOf || !ISO_DATE.test(asOf)) return { asOf: null, expected, lag: null, unit, stale: true, detail: '文件没有写数据日期' }
   if (asOf > addDays(expected, 3)) return { asOf, expected, lag: null, unit, stale: true, detail: `数据日 ${asOf} 晚于应到日 ${expected}，日期疑似有误` }
   const lag = calendar === 'days' ? Math.max(0, daysBetween(asOf, expected)) : tradingDaysBetween(calendar, asOf, expected)

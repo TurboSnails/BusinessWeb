@@ -127,7 +127,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 35 亿元（研究假设）÷参考股数 42.0801 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "14.97 元（估值初稿）",
+        "price": {"status": "ok", "value": 14.97, "currency": "CNY", "note": "估值初稿"},
         "change": "-58.1%",
         "trigger": "压力假设：H1收入仅增3.92%、扣非增6.82%，不足以证明机器人利润已进入高增长；不能把汽车批量供应等同执行器交付"
       },
@@ -136,7 +136,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 50 亿元（研究假设）÷参考股数 42.0801 亿股×25倍PE；不是公司指引",
         "multiple": "25× PE（研究假设，未校准历史分位）",
-        "price": "29.71 元（估值初稿）",
+        "price": {"status": "ok", "value": 29.71, "currency": "CNY", "note": "估值初稿"},
         "change": "-16.8%",
         "trigger": "基准验证：汽车零部件毛利率、执行器收入及回款、汇兑与股份支付；下一份财报须显示扣非和回款改善"
       },
@@ -145,7 +145,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 65 亿元（研究假设）÷参考股数 42.0801 亿股×32倍PE；不是公司指引",
         "multiple": "32× PE（研究假设，未校准历史分位）",
-        "price": "49.43 元（估值初稿）",
+        "price": {"status": "ok", "value": 49.43, "currency": "CNY", "note": "估值初稿"},
         "change": "+38.4%",
         "trigger": "乐观验证：汽车零部件毛利率、执行器收入及回款、汇兑与股份支付与利润率、自由现金流同步改善"
       }
@@ -317,7 +317,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 8 亿元（研究假设）÷参考股数 8.5000 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "14.12 元（估值初稿）",
+        "price": {"status": "ok", "value": 14.12, "currency": "CNY", "note": "估值初稿"},
         "change": "-62.9%",
         "trigger": "压力假设：H1扣非下降3.76%，乘用车齿轮毛利率下降1.72个百分点；智能执行机构收入不等同全部为人形机器人"
       },
@@ -326,7 +326,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 12 亿元（研究假设）÷参考股数 8.5000 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "31.06 元（估值初稿）",
+        "price": {"status": "ok", "value": 31.06, "currency": "CNY", "note": "估值初稿"},
         "change": "-18.5%",
         "trigger": "基准验证：智能执行机构收入毛利率、乘用车齿轮毛利率、海外回款；下一份财报须显示扣非和回款改善"
       },
@@ -335,7 +335,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 16 亿元（研究假设）÷参考股数 8.5000 亿股×30倍PE；不是公司指引",
         "multiple": "30× PE（研究假设，未校准历史分位）",
-        "price": "56.47 元（估值初稿）",
+        "price": {"status": "ok", "value": 56.47, "currency": "CNY", "note": "估值初稿"},
         "change": "+48.3%",
         "trigger": "乐观验证：智能执行机构收入毛利率、乘用车齿轮毛利率、海外回款与利润率、自由现金流同步改善"
       }
@@ -507,7 +507,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 22 亿元（研究假设）÷参考股数 13.4082 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "29.53 元（估值初稿）",
+        "price": {"status": "ok", "value": 29.53, "currency": "CNY", "note": "估值初稿"},
         "change": "-67.3%",
         "trigger": "压力假设：收入增长32.13%但扣非下降5.01%，液压产品扩张尚未兑现利润增长；机器人收入贡献未单列核实"
       },
@@ -516,7 +516,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 30 亿元（研究假设）÷参考股数 13.4082 亿股×26倍PE；不是公司指引",
         "multiple": "26× PE（研究假设，未校准历史分位）",
-        "price": "58.17 元（估值初稿）",
+        "price": {"status": "ok", "value": 58.17, "currency": "CNY", "note": "估值初稿"},
         "change": "-35.6%",
         "trigger": "基准验证：油缸与泵阀毛利率、非挖产品占比、新产能回报；下一份财报须显示扣非和回款改善"
       },
@@ -525,7 +525,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 40 亿元（研究假设）÷参考股数 13.4082 亿股×34倍PE；不是公司指引",
         "multiple": "34× PE（研究假设，未校准历史分位）",
-        "price": "101.43 元（估值初稿）",
+        "price": {"status": "ok", "value": 101.43, "currency": "CNY", "note": "估值初稿"},
         "change": "+12.3%",
         "trigger": "乐观验证：油缸与泵阀毛利率、非挖产品占比、新产能回报与利润率、自由现金流同步改善"
       }
@@ -697,7 +697,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 55 亿元（研究假设）÷参考股数 117.1121 亿股×10倍PE；不是公司指引",
         "multiple": "10× PE（研究假设，未校准历史分位）",
-        "price": "4.70 元（估值初稿）",
+        "price": {"status": "ok", "value": 4.7, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-34.8%",
         "trigger": "压力假设：H1扣非下降14.28%，高空作业收入下降26.53%；出海增长不能消除应收占用与扩产压力；H1简式FCF为-6.99 亿元，需验证扩产支出回报"
       },
@@ -706,7 +706,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 80 亿元（研究假设）÷参考股数 117.1121 亿股×14倍PE；不是公司指引",
         "multiple": "14× PE（研究假设，未校准历史分位）",
-        "price": "9.56 元（估值初稿）",
+        "price": {"status": "ok", "value": 9.56, "currency": "CNY", "note": "估值初稿"},
         "change": "+32.8%",
         "trigger": "基准验证：外销毛利率、应收回款、土方与高机盈利、资本开支；下一份财报须显示扣非和回款改善"
       },
@@ -715,7 +715,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 105 亿元（研究假设）÷参考股数 117.1121 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "16.14 元（估值初稿）",
+        "price": {"status": "ok", "value": 16.14, "currency": "CNY", "note": "估值初稿"},
         "change": "+124.1%",
         "trigger": "乐观验证：外销毛利率、应收回款、土方与高机盈利、资本开支与利润率、自由现金流同步改善"
       }
@@ -887,7 +887,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 200 亿元（研究假设）÷参考股数 91.1720 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "26.32 元（估值初稿）",
+        "price": {"status": "ok", "value": 26.32, "currency": "CNY", "note": "估值初稿"},
         "change": "-68.4%",
         "trigger": "压力假设：总收入下降7.13%、扣非下降9.02%，境内收入下降30.68%；本期资本开支高于经营现金；H1简式FCF为-73.68 亿元，需验证扩产支出回报"
       },
@@ -896,7 +896,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 320 亿元（研究假设）÷参考股数 91.1720 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "63.18 元（估值初稿）",
+        "price": {"status": "ok", "value": 63.18, "currency": "CNY", "note": "估值初稿"},
         "change": "-24.2%",
         "trigger": "基准验证：境内外销量、汽车毛利率、单车利润、库存及现金资本开支；下一份财报须显示扣非和回款改善"
       },
@@ -905,7 +905,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 450 亿元（研究假设）÷参考股数 91.1720 亿股×24倍PE；不是公司指引",
         "multiple": "24× PE（研究假设，未校准历史分位）",
-        "price": "118.46 元（估值初稿）",
+        "price": {"status": "ok", "value": 118.46, "currency": "CNY", "note": "估值初稿"},
         "change": "+42.2%",
         "trigger": "乐观验证：境内外销量、汽车毛利率、单车利润、库存及现金资本开支与利润率、自由现金流同步改善"
       }
@@ -1077,7 +1077,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "亏损或现金占用延续：H1扣非亏23.79亿元、经营现金流出123.76亿元，管理层说明涉及车型过渡、零部件涨价及承兑到期；H1简式FCF为-156.25 亿元，需验证扩产支出回报；核现金跑道、到期债务和可回收资产",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "下一份财报扣非亏损扩大，或现金及融资覆盖不足"
       },
@@ -1086,7 +1086,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "先证明车型交付、单车毛利、扣非盈亏平衡、承兑付款与现金跑道改善，再用分部营收×正常利润率及现金流重建",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "至少连续两个季度扣非为正，并披露现金及资本开支桥接"
       },
@@ -1095,7 +1095,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "车型迭代及品牌合作若恢复交付，可带来经营杠杆，须先以销量和单车利润证明兑现；仍需核产品利润率、研发和摊薄成本",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "新增业务贡献可核实收入、正毛利及净现金，而非仅定点或研发进度"
       }
@@ -1267,7 +1267,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 25 亿元（研究假设）÷参考股数 85.7820 亿股×8倍PE；不是公司指引",
         "multiple": "8× PE（研究假设，未校准历史分位）",
-        "price": "2.33 元（估值初稿）",
+        "price": {"status": "ok", "value": 2.33, "currency": "CNY", "note": "估值初稿"},
         "change": "-83.0%",
         "trigger": "压力假设：H1收入增10.58%但扣非降55.04%，量增尚未带来股东盈利改善"
       },
@@ -1276,7 +1276,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 50 亿元（研究假设）÷参考股数 85.7820 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "6.99 元（估值初稿）",
+        "price": {"status": "ok", "value": 6.99, "currency": "CNY", "note": "估值初稿"},
         "change": "-49.1%",
         "trigger": "基准验证：整车毛利率、单车盈利、出口回款及非经常损益；下一份财报须显示扣非和回款改善"
       },
@@ -1285,7 +1285,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 80 亿元（研究假设）÷参考股数 85.7820 亿股×16倍PE；不是公司指引",
         "multiple": "16× PE（研究假设，未校准历史分位）",
-        "price": "14.92 元（估值初稿）",
+        "price": {"status": "ok", "value": 14.92, "currency": "CNY", "note": "估值初稿"},
         "change": "+8.7%",
         "trigger": "乐观验证：整车毛利率、单车盈利、出口回款及非经常损益与利润率、自由现金流同步改善"
       }
@@ -1457,7 +1457,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 3 亿元（研究假设）÷参考股数 99.1291 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "0.36 元（估值初稿）",
+        "price": {"status": "ok", "value": 0.36, "currency": "CNY", "note": "估值初稿"},
         "change": "-94.9%",
         "trigger": "压力假设：扣非仅2.51亿元且下降83.01%，OCF为负；出海收入并未抵消国内收入和利润压力；H1简式FCF为-135.07 亿元，需验证扩产支出回报"
       },
@@ -1466,7 +1466,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 12 亿元（研究假设）÷参考股数 99.1291 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "2.18 元（估值初稿）",
+        "price": {"status": "ok", "value": 2.18, "currency": "CNY", "note": "估值初稿"},
         "change": "-69.4%",
         "trigger": "基准验证：境内外毛利率、扣非修复、品牌投资回报、增发后股数；下一份财报须显示扣非和回款改善"
       },
@@ -1475,7 +1475,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 25 亿元（研究假设）÷参考股数 99.1291 亿股×25倍PE；不是公司指引",
         "multiple": "25× PE（研究假设，未校准历史分位）",
-        "price": "6.30 元（估值初稿）",
+        "price": {"status": "ok", "value": 6.3, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-11.3%",
         "trigger": "乐观验证：境内外毛利率、扣非修复、品牌投资回报、增发后股数与利润率、自由现金流同步改善"
       }
@@ -1647,7 +1647,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "亏损或现金占用延续：H1收入增长14.31%但扣非亏9.91亿元、OCF为负；合作品牌热度不能替代利润；H1简式FCF为-66.90 亿元，需验证扩产支出回报；核现金跑道、到期债务和可回收资产",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "下一份财报扣非亏损扩大，或现金及融资覆盖不足"
       },
@@ -1656,7 +1656,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "先证明合作车型交付与毛利、原有业务减值、现金与融资覆盖改善，再用分部营收×正常利润率及现金流重建",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "至少连续两个季度扣非为正，并披露现金及资本开支桥接"
       },
@@ -1665,7 +1665,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "合作车型若扩大交付并贡献正毛利，有望改善原有经营结构兑现；仍需核产品利润率、研发和摊薄成本",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "新增业务贡献可核实收入、正毛利及净现金，而非仅定点或研发进度"
       }
@@ -1837,7 +1837,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 650 亿元（研究假设）÷参考股数 46.2725 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "252.85 元（估值初稿）",
+        "price": {"status": "ok", "value": 252.85, "currency": "CNY", "note": "估值初稿"},
         "change": "-13.1%",
         "trigger": "压力假设：动力和储能毛利率分别下降1.78和1.56个百分点；销量增长仍要覆盖价格压力、回购分红及扩产"
       },
@@ -1846,7 +1846,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 900 亿元（研究假设）÷参考股数 46.2725 亿股×24倍PE；不是公司指引",
         "multiple": "24× PE（研究假设，未校准历史分位）",
-        "price": "466.80 元（估值初稿）",
+        "price": {"status": "ok", "value": 466.8, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "+60.4%",
         "trigger": "基准验证：分产品毛利率、产能利用率、经营现金、回购注销与激励摊薄；下一份财报须显示扣非和回款改善"
       },
@@ -1855,7 +1855,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 1150 亿元（研究假设）÷参考股数 46.2725 亿股×30倍PE；不是公司指引",
         "multiple": "30× PE（研究假设，未校准历史分位）",
-        "price": "745.58 元（估值初稿）",
+        "price": {"status": "ok", "value": 745.58, "currency": "CNY", "note": "估值初稿"},
         "change": "+156.1%",
         "trigger": "乐观验证：分产品毛利率、产能利用率、经营现金、回购注销与激励摊薄与利润率、自由现金流同步改善"
       }
@@ -2027,7 +2027,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 30 亿元（研究假设）÷参考股数 21.7330 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "20.71 元（估值初稿）",
+        "price": {"status": "ok", "value": 20.71, "currency": "CNY", "note": "估值初稿"},
         "change": "-58.4%",
         "trigger": "压力假设：OCF转负，扩产支出占用现金；归母与扣非差额须拆参股收益等来源；H1简式FCF为-57.31 亿元，需验证扩产支出回报"
       },
@@ -2036,7 +2036,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 60 亿元（研究假设）÷参考股数 21.7330 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "60.74 元（估值初稿）",
+        "price": {"status": "ok", "value": 60.74, "currency": "CNY", "note": "估值初稿"},
         "change": "+21.9%",
         "trigger": "基准验证：电池分产品利润率、扩产回报、参股收益、现金回款；下一份财报须显示扣非和回款改善"
       },
@@ -2045,7 +2045,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 90 亿元（研究假设）÷参考股数 21.7330 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "115.95 元（估值初稿）",
+        "price": {"status": "ok", "value": 115.95, "currency": "CNY", "note": "估值初稿"},
         "change": "+132.8%",
         "trigger": "乐观验证：电池分产品利润率、扩产回报、参股收益、现金回款与利润率、自由现金流同步改善"
       }
@@ -2217,7 +2217,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 2 亿元（研究假设）÷参考股数 18.1473 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "1.98 元（估值初稿）",
+        "price": {"status": "ok", "value": 1.98, "currency": "CNY", "note": "估值初稿"},
         "change": "-93.3%",
         "trigger": "压力假设：归母13.86亿元但扣非仅1.07亿元，公允价值变动利润不是电池经营利润；储能收入下降19.14%；H1简式FCF为-93.51 亿元，需验证扩产支出回报"
       },
@@ -2226,7 +2226,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 6 亿元（研究假设）÷参考股数 18.1473 亿股×25倍PE；不是公司指引",
         "multiple": "25× PE（研究假设，未校准历史分位）",
-        "price": "8.27 元（估值初稿）",
+        "price": {"status": "ok", "value": 8.27, "currency": "CNY", "note": "估值初稿"},
         "change": "-72.0%",
         "trigger": "基准验证：动力电池单位盈利、储能订单、投资收益桥接、资本开支；下一份财报须显示扣非和回款改善"
       },
@@ -2235,7 +2235,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 12 亿元（研究假设）÷参考股数 18.1473 亿股×32倍PE；不是公司指引",
         "multiple": "32× PE（研究假设，未校准历史分位）",
-        "price": "21.16 元（估值初稿）",
+        "price": {"status": "ok", "value": 21.16, "currency": "CNY", "note": "估值初稿"},
         "change": "-28.3%",
         "trigger": "乐观验证：动力电池单位盈利、储能订单、投资收益桥接、资本开支与利润率、自由现金流同步改善"
       }
@@ -2407,7 +2407,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 1.5 亿元（研究假设）÷参考股数 18.4746 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "1.22 元（估值初稿）",
+        "price": {"status": "ok", "value": 1.22, "currency": "CNY", "note": "估值初稿"},
         "change": "-94.5%",
         "trigger": "压力假设：扣非下降83.32%至0.97亿元，OCF为负；增长消耗资本，少数股东与费用也影响归母；H1简式FCF为-72.43 亿元，需验证扩产支出回报"
       },
@@ -2416,7 +2416,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 5 亿元（研究假设）÷参考股数 18.4746 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "5.95 元（估值初稿）",
+        "price": {"status": "ok", "value": 5.95, "currency": "CNY", "note": "估值初稿"},
         "change": "-72.9%",
         "trigger": "基准验证：动力业务毛利率、少数股东损益、费用和回款；下一份财报须显示扣非和回款改善"
       },
@@ -2425,7 +2425,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 10 亿元（研究假设）÷参考股数 18.4746 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "15.16 元（估值初稿）",
+        "price": {"status": "ok", "value": 15.16, "currency": "CNY", "note": "估值初稿"},
         "change": "-31.1%",
         "trigger": "乐观验证：动力业务毛利率、少数股东损益、费用和回款与利润率、自由现金流同步改善"
       }
@@ -2597,7 +2597,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 30 亿元（研究假设）÷参考股数 8.4773 亿股×10倍PE；不是公司指引",
         "multiple": "10× PE（研究假设，未校准历史分位）",
-        "price": "35.39 元（估值初稿）",
+        "price": {"status": "ok", "value": 35.39, "currency": "CNY", "note": "估值初稿"},
         "change": "-30.2%",
         "trigger": "压力假设：H1利润受低基数及量价共同拉动，OCF仍负；不能把854.20%扣非增速延续到2027；H1简式FCF为-23.19 亿元，需验证扩产支出回报"
       },
@@ -2606,7 +2606,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 55 亿元（研究假设）÷参考股数 8.4773 亿股×16倍PE；不是公司指引",
         "multiple": "16× PE（研究假设，未校准历史分位）",
-        "price": "103.81 元（估值初稿）",
+        "price": {"status": "ok", "value": 103.81, "currency": "CNY", "note": "估值初稿"},
         "change": "+104.8%",
         "trigger": "基准验证：吨加工利润、采购定价、应收及存货、扩产投放；下一份财报须显示扣非和回款改善"
       },
@@ -2615,7 +2615,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 80 亿元（研究假设）÷参考股数 8.4773 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "207.61 元（估值初稿）",
+        "price": {"status": "ok", "value": 207.61, "currency": "CNY", "note": "估值初稿"},
         "change": "+309.6%",
         "trigger": "乐观验证：吨加工利润、采购定价、应收及存货、扩产投放与利润率、自由现金流同步改善"
       }
@@ -2787,7 +2787,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 6 亿元（研究假设）÷参考股数 5.4429 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "13.23 元（估值初稿）",
+        "price": {"status": "ok", "value": 13.23, "currency": "CNY", "note": "估值初稿"},
         "change": "-66.0%",
         "trigger": "压力假设：多元材料毛利率下降5.78个百分点，OCF同比下降77.97%；原料涨价扩大收入也扩大营运资金；H1简式FCF为-17.25 亿元，需验证扩产支出回报"
       },
@@ -2796,7 +2796,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 11 亿元（研究假设）÷参考股数 5.4429 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "36.38 元（估值初稿）",
+        "price": {"status": "ok", "value": 36.38, "currency": "CNY", "note": "估值初稿"},
         "change": "-6.4%",
         "trigger": "基准验证：产品吨利润、多元材料毛利率、新正极放量及现金；下一份财报须显示扣非和回款改善"
       },
@@ -2805,7 +2805,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 16 亿元（研究假设）÷参考股数 5.4429 亿股×24倍PE；不是公司指引",
         "multiple": "24× PE（研究假设，未校准历史分位）",
-        "price": "70.55 元（估值初稿）",
+        "price": {"status": "ok", "value": 70.55, "currency": "CNY", "note": "估值初稿"},
         "change": "+81.5%",
         "trigger": "乐观验证：产品吨利润、多元材料毛利率、新正极放量及现金与利润率、自由现金流同步改善"
       }
@@ -2977,7 +2977,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 8 亿元（研究假设）÷参考股数 22.4564 亿股×10倍PE；不是公司指引",
         "multiple": "10× PE（研究假设，未校准历史分位）",
-        "price": "3.56 元（估值初稿）",
+        "price": {"status": "ok", "value": 3.56, "currency": "CNY", "note": "估值初稿"},
         "change": "-69.0%",
         "trigger": "压力假设：扣非增长362.55%含低基数修复，OCF下降42.96%；控股股东与关联管理事项需单独审查"
       },
@@ -2986,7 +2986,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 16 亿元（研究假设）÷参考股数 22.4564 亿股×16倍PE；不是公司指引",
         "multiple": "16× PE（研究假设，未校准历史分位）",
-        "price": "11.40 元（估值初稿）",
+        "price": {"status": "ok", "value": 11.4, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-1.0%",
         "trigger": "基准验证：负极吨利润、偏光片回款、关联交易和控制权风险；下一份财报须显示扣非和回款改善"
       },
@@ -2995,7 +2995,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 24 亿元（研究假设）÷参考股数 22.4564 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "23.51 元（估值初稿）",
+        "price": {"status": "ok", "value": 23.51, "currency": "CNY", "note": "估值初稿"},
         "change": "+104.3%",
         "trigger": "乐观验证：负极吨利润、偏光片回款、关联交易和控制权风险与利润率、自由现金流同步改善"
       }
@@ -3167,7 +3167,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 2.5 亿元（研究假设）÷参考股数 14.9542 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "2.51 元（估值初稿）",
+        "price": {"status": "ok", "value": 2.51, "currency": "CNY", "note": "估值初稿"},
         "change": "-84.1%",
         "trigger": "压力假设：扣非增长297.03%含低基数，OCF下降27.06%；新产能折旧与价格竞争可能压低回报；H1简式FCF为-3.84 亿元，需验证扩产支出回报"
       },
@@ -3176,7 +3176,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 5 亿元（研究假设）÷参考股数 14.9542 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "7.36 元（估值初稿）",
+        "price": {"status": "ok", "value": 7.36, "currency": "CNY", "note": "估值初稿"},
         "change": "-53.3%",
         "trigger": "基准验证：隔膜平方米售价成本、产能利用率、海外项目资本开支；下一份财报须显示扣非和回款改善"
       },
@@ -3185,7 +3185,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 8 亿元（研究假设）÷参考股数 14.9542 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "14.98 元（估值初稿）",
+        "price": {"status": "ok", "value": 14.98, "currency": "CNY", "note": "估值初稿"},
         "change": "-4.8%",
         "trigger": "乐观验证：隔膜平方米售价成本、产能利用率、海外项目资本开支与利润率、自由现金流同步改善"
       }
@@ -3357,7 +3357,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 25 亿元（研究假设）÷参考股数 20.3856 亿股×10倍PE；不是公司指引",
         "multiple": "10× PE（研究假设，未校准历史分位）",
-        "price": "12.26 元（估值初稿）",
+        "price": {"status": "ok", "value": 12.26, "currency": "CNY", "note": "估值初稿"},
         "change": "-60.7%",
         "trigger": "压力假设：扣非增长1096.69%不能作为可持续增速；OCF仅3.97亿元，远低于28.07亿元扣非；H1简式FCF为-1.68 亿元，需验证扩产支出回报"
       },
@@ -3366,7 +3366,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 50 亿元（研究假设）÷参考股数 20.3856 亿股×16倍PE；不是公司指引",
         "multiple": "16× PE（研究假设，未校准历史分位）",
-        "price": "39.24 元（估值初稿）",
+        "price": {"status": "ok", "value": 39.24, "currency": "CNY", "note": "估值初稿"},
         "change": "+25.8%",
         "trigger": "基准验证：电解液及六氟价格、吨利润、回款、H股发行状态；下一份财报须显示扣非和回款改善"
       },
@@ -3375,7 +3375,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 75 亿元（研究假设）÷参考股数 20.3856 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "80.94 元（估值初稿）",
+        "price": {"status": "ok", "value": 80.94, "currency": "CNY", "note": "估值初稿"},
         "change": "+159.4%",
         "trigger": "乐观验证：电解液及六氟价格、吨利润、回款、H股发行状态与利润率、自由现金流同步改善"
       }
@@ -3547,7 +3547,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 14 亿元（研究假设）÷参考股数 7.5389 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "27.86 元（估值初稿）",
+        "price": {"status": "ok", "value": 27.86, "currency": "CNY", "note": "估值初稿"},
         "change": "-58.1%",
         "trigger": "压力假设：电池化学品扩量但总毛利率下降1.14个百分点，有机氟收入下降1.88%；多业务不等于无周期"
       },
@@ -3556,7 +3556,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 22 亿元（研究假设）÷参考股数 7.5389 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "64.20 元（估值初稿）",
+        "price": {"status": "ok", "value": 64.2, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-3.5%",
         "trigger": "基准验证：三类产品毛利贡献、回款、产能利用率、H股稀释；下一份财报须显示扣非和回款改善"
       },
@@ -3565,7 +3565,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 30 亿元（研究假设）÷参考股数 7.5389 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "111.42 元（估值初稿）",
+        "price": {"status": "ok", "value": 111.42, "currency": "CNY", "note": "估值初稿"},
         "change": "+67.5%",
         "trigger": "乐观验证：三类产品毛利贡献、回款、产能利用率、H股稀释与利润率、自由现金流同步改善"
       }
@@ -3737,7 +3737,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 14 亿元（研究假设）÷参考股数 2.8633 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "73.34 元（估值初稿）",
+        "price": {"status": "ok", "value": 73.34, "currency": "CNY", "note": "估值初稿"},
         "change": "-52.9%",
         "trigger": "压力假设：锂电结构件毛利率下降2.40个百分点，OCF下降41.50%；海外扩产可能消耗现金；H1简式FCF为-1.19 亿元，需验证扩产支出回报"
       },
@@ -3746,7 +3746,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 22 亿元（研究假设）÷参考股数 2.8633 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "169.03 元（估值初稿）",
+        "price": {"status": "ok", "value": 169.03, "currency": "CNY", "note": "估值初稿"},
         "change": "+8.5%",
         "trigger": "基准验证：结构件单件毛利、海外产线利用率、客户资本开支与回款；下一份财报须显示扣非和回款改善"
       },
@@ -3755,7 +3755,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 30 亿元（研究假设）÷参考股数 2.8633 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "293.37 元（估值初稿）",
+        "price": {"status": "ok", "value": 293.37, "currency": "CNY", "note": "估值初稿"},
         "change": "+88.3%",
         "trigger": "乐观验证：结构件单件毛利、海外产线利用率、客户资本开支与回款与利润率、自由现金流同步改善"
       }
@@ -3927,7 +3927,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "亏损或现金占用延续：H1归母和扣非均亏、OCF为负；一体化压铸概念尚未覆盖亏损与资产减值风险；H1简式FCF为-4.61 亿元，需验证扩产支出回报；核现金跑道、到期债务和可回收资产",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "下一份财报扣非亏损扩大，或现金及融资覆盖不足"
       },
@@ -3936,7 +3936,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "先证明国内外工厂毛利率、产能利用率、亏损订单及融资覆盖改善，再用分部营收×正常利润率及现金流重建",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "至少连续两个季度扣非为正，并披露现金及资本开支桥接"
       },
@@ -3945,7 +3945,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "新车型与轻量化订单若提高产能利用率，可改善铸造规模经济兑现；仍需核产品利润率、研发和摊薄成本",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "新增业务贡献可核实收入、正毛利及净现金，而非仅定点或研发进度"
       }
@@ -4117,7 +4117,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 0.3 亿元（研究假设）÷参考股数 6.6282 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "0.54 元（估值初稿）",
+        "price": {"status": "ok", "value": 0.54, "currency": "CNY", "note": "估值初稿"},
         "change": "-93.7%",
         "trigger": "压力假设：H1扣非下降75.56%，收入亦下降；微薄盈利不足以支撑高成长倍数；H1简式FCF为-1.80 亿元，需验证扩产支出回报"
       },
@@ -4126,7 +4126,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 1 亿元（研究假设）÷参考股数 6.6282 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "2.72 元（估值初稿）",
+        "price": {"status": "ok", "value": 2.72, "currency": "CNY", "note": "估值初稿"},
         "change": "-68.3%",
         "trigger": "基准验证：产品毛利率、定点投产利润、应收及新产能折旧；下一份财报须显示扣非和回款改善"
       },
@@ -4135,7 +4135,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 2 亿元（研究假设）÷参考股数 6.6282 亿股×24倍PE；不是公司指引",
         "multiple": "24× PE（研究假设，未校准历史分位）",
-        "price": "7.24 元（估值初稿）",
+        "price": {"status": "ok", "value": 7.24, "currency": "CNY", "note": "估值初稿"},
         "change": "-15.5%",
         "trigger": "乐观验证：产品毛利率、定点投产利润、应收及新产能折旧与利润率、自由现金流同步改善"
       }
@@ -4312,7 +4312,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 14 亿元（研究假设）÷参考股数 17.3784 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "14.50 元（估值初稿）",
+        "price": {"status": "ok", "value": 14.5, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-68.8%",
         "trigger": "压力假设：扣非下降21.87%，收入仅增9.78%；机器人执行器需单列商业化，不能给汽车盈利重复概念溢价"
       },
@@ -4321,7 +4321,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 23 亿元（研究假设）÷参考股数 17.3784 亿股×26倍PE；不是公司指引",
         "multiple": "26× PE（研究假设，未校准历史分位）",
-        "price": "34.41 元（估值初稿）",
+        "price": {"status": "ok", "value": 34.41, "currency": "CNY", "note": "估值初稿"},
         "change": "-26.0%",
         "trigger": "基准验证：底盘与热管理毛利率、客户销量、机器人收入及新增产能；下一份财报须显示扣非和回款改善"
       },
@@ -4330,7 +4330,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 34 亿元（研究假设）÷参考股数 17.3784 亿股×34倍PE；不是公司指引",
         "multiple": "34× PE（研究假设，未校准历史分位）",
-        "price": "66.52 元（估值初稿）",
+        "price": {"status": "ok", "value": 66.52, "currency": "CNY", "note": "估值初稿"},
         "change": "+43.0%",
         "trigger": "乐观验证：底盘与热管理毛利率、客户销量、机器人收入及新增产能与利润率、自由现金流同步改善"
       }
@@ -4502,7 +4502,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 6 亿元（研究假设）÷参考股数 8.4682 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "10.63 元（估值初稿）",
+        "price": {"status": "ok", "value": 10.63, "currency": "CNY", "note": "估值初稿"},
         "change": "-68.7%",
         "trigger": "压力假设：扣非仅增5.33%，OCF下降14.27%；液冷增长需抵消费用、价格及资本开支；H1简式FCF为-2.64 亿元，需验证扩产支出回报"
       },
@@ -4511,7 +4511,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 10 亿元（研究假设）÷参考股数 8.4682 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "25.98 元（估值初稿）",
+        "price": {"status": "ok", "value": 25.98, "currency": "CNY", "note": "估值初稿"},
         "change": "-23.5%",
         "trigger": "基准验证：各业务毛利率、数字能源收入、费用及可转债摊薄；下一份财报须显示扣非和回款改善"
       },
@@ -4520,7 +4520,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 15 亿元（研究假设）÷参考股数 8.4682 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "49.60 元（估值初稿）",
+        "price": {"status": "ok", "value": 49.6, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "+46.1%",
         "trigger": "乐观验证：各业务毛利率、数字能源收入、费用及可转债摊薄与利润率、自由现金流同步改善"
       }
@@ -4692,7 +4692,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 45 亿元（研究假设）÷参考股数 27.0978 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "29.89 元（估值初稿）",
+        "price": {"status": "ok", "value": 29.89, "currency": "CNY", "note": "估值初稿"},
         "change": "-42.4%",
         "trigger": "压力假设：扣非仅增3.15%、OCF下降34.60%；新业务投入与工控价格竞争影响利润兑现"
       },
@@ -4701,7 +4701,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 65 亿元（研究假设）÷参考股数 27.0978 亿股×26倍PE；不是公司指引",
         "multiple": "26× PE（研究假设，未校准历史分位）",
-        "price": "62.37 元（估值初稿）",
+        "price": {"status": "ok", "value": 62.37, "currency": "CNY", "note": "估值初稿"},
         "change": "+20.2%",
         "trigger": "基准验证：自动化与电驱毛利率、研发费用、现金及海外订单；下一份财报须显示扣非和回款改善"
       },
@@ -4710,7 +4710,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 85 亿元（研究假设）÷参考股数 27.0978 亿股×34倍PE；不是公司指引",
         "multiple": "34× PE（研究假设，未校准历史分位）",
-        "price": "106.65 元（估值初稿）",
+        "price": {"status": "ok", "value": 106.65, "currency": "CNY", "note": "估值初稿"},
         "change": "+105.5%",
         "trigger": "乐观验证：自动化与电驱毛利率、研发费用、现金及海外订单与利润率、自由现金流同步改善"
       }
@@ -4882,7 +4882,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 4 亿元（研究假设）÷参考股数 15.6212 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "3.07 元（估值初稿）",
+        "price": {"status": "ok", "value": 3.07, "currency": "CNY", "note": "估值初稿"},
         "change": "-88.4%",
         "trigger": "压力假设：收入下降7.02%、扣非下降37.18%，简式FCF接近零；不能把全部工业电机收入计为新能源车或机器人"
       },
@@ -4891,7 +4891,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 7 亿元（研究假设）÷参考股数 15.6212 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "8.07 元（估值初稿）",
+        "price": {"status": "ok", "value": 8.07, "currency": "CNY", "note": "估值初稿"},
         "change": "-69.4%",
         "trigger": "基准验证：工业电机毛利率、汽车电驱订单、关联业务与资本开支；下一份财报须显示扣非和回款改善"
       },
@@ -4900,7 +4900,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 11 亿元（研究假设）÷参考股数 15.6212 亿股×25倍PE；不是公司指引",
         "multiple": "25× PE（研究假设，未校准历史分位）",
-        "price": "17.60 元（估值初稿）",
+        "price": {"status": "ok", "value": 17.6, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-33.3%",
         "trigger": "乐观验证：工业电机毛利率、汽车电驱订单、关联业务与资本开支与利润率、自由现金流同步改善"
       }
@@ -5072,7 +5072,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 16 亿元（研究假设）÷参考股数 21.0025 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "11.43 元（估值初稿）",
+        "price": {"status": "ok", "value": 11.43, "currency": "CNY", "note": "估值初稿"},
         "change": "-65.7%",
         "trigger": "压力假设：收入仅增0.50%、扣非下降23.38%，OCF低于利润；汽车连接器只是组合的一部分；H1简式FCF为-6.21 亿元，需验证扩产支出回报"
       },
@@ -5081,7 +5081,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 24 亿元（研究假设）÷参考股数 21.0025 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "25.14 元（估值初稿）",
+        "price": {"status": "ok", "value": 25.14, "currency": "CNY", "note": "估值初稿"},
         "change": "-24.6%",
         "trigger": "基准验证：产品毛利率、客户验收回款、汽车业务占比及扩产；下一份财报须显示扣非和回款改善"
       },
@@ -5090,7 +5090,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 34 亿元（研究假设）÷参考股数 21.0025 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "45.33 元（估值初稿）",
+        "price": {"status": "ok", "value": 45.33, "currency": "CNY", "note": "估值初稿"},
         "change": "+36.0%",
         "trigger": "乐观验证：产品毛利率、客户验收回款、汽车业务占比及扩产与利润率、自由现金流同步改善"
       }
@@ -5262,7 +5262,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 25 亿元（研究假设）÷参考股数 23.2434 亿股×25倍PE；不是公司指引",
         "multiple": "25× PE（研究假设，未校准历史分位）",
-        "price": "26.89 元（估值初稿）",
+        "price": {"status": "ok", "value": 26.89, "currency": "CNY", "note": "估值初稿"},
         "change": "-88.1%",
         "trigger": "压力假设：OCF转负且增速低于收入增速，需查预付采购、备货与研发；国产替代不能屏蔽软件生态竞争；H1简式FCF为-13.42 亿元，需验证扩产支出回报"
       },
@@ -5271,7 +5271,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 45 亿元（研究假设）÷参考股数 23.2434 亿股×40倍PE；不是公司指引",
         "multiple": "40× PE（研究假设，未校准历史分位）",
-        "price": "77.44 元（估值初稿）",
+        "price": {"status": "ok", "value": 77.44, "currency": "CNY", "note": "估值初稿"},
         "change": "-65.9%",
         "trigger": "基准验证：产品收入与毛利、研发投入、预付存货、回购注销及激励；下一份财报须显示扣非和回款改善"
       },
@@ -5280,7 +5280,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 70 亿元（研究假设）÷参考股数 23.2434 亿股×55倍PE；不是公司指引",
         "multiple": "55× PE（研究假设，未校准历史分位）",
-        "price": "165.64 元（估值初稿）",
+        "price": {"status": "ok", "value": 165.64, "currency": "CNY", "note": "估值初稿"},
         "change": "-27.0%",
         "trigger": "乐观验证：产品收入与毛利、研发投入、预付存货、回购注销及激励与利润率、自由现金流同步改善"
       }
@@ -5452,7 +5452,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 25 亿元（研究假设）÷参考股数 6.2885 亿股×25倍PE；不是公司指引",
         "multiple": "25× PE（研究假设，未校准历史分位）",
-        "price": "99.39 元（估值初稿）",
+        "price": {"status": "ok", "value": 99.39, "currency": "CNY", "note": "估值初稿"},
         "change": "-90.2%",
         "trigger": "压力假设：OCF下降65.83%且简式FCF为负；客户集中、研发投入与供应链使高利润不等于高可分配现金；H1简式FCF为-1.29 亿元，需验证扩产支出回报"
       },
@@ -5461,7 +5461,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 55 亿元（研究假设）÷参考股数 6.2885 亿股×40倍PE；不是公司指引",
         "multiple": "40× PE（研究假设，未校准历史分位）",
-        "price": "349.84 元（估值初稿）",
+        "price": {"status": "ok", "value": 349.84, "currency": "CNY", "note": "估值初稿"},
         "change": "-65.3%",
         "trigger": "基准验证：客户回款、产品毛利率、研发与采购承诺、存货；下一份财报须显示扣非和回款改善"
       },
@@ -5470,7 +5470,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 90 亿元（研究假设）÷参考股数 6.2885 亿股×55倍PE；不是公司指引",
         "multiple": "55× PE（研究假设，未校准历史分位）",
-        "price": "787.15 元（估值初稿）",
+        "price": {"status": "ok", "value": 787.15, "currency": "CNY", "note": "估值初稿"},
         "change": "-22.0%",
         "trigger": "乐观验证：客户回款、产品毛利率、研发与采购承诺、存货与利润率、自由现金流同步改善"
       }
@@ -5642,7 +5642,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "亏损或现金占用延续：H1收入仅2.72亿元，扣非亏2.41亿元、OCF为负；研发路线未等于商业回报；H1简式FCF为-1.13 亿元，需验证扩产支出回报；核现金跑道、到期债务和可回收资产",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "下一份财报扣非亏损扩大，或现金及融资覆盖不足"
       },
@@ -5651,7 +5651,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "先证明芯片出货毛利、软件适配客户、研发现金与增发改善，再用分部营收×正常利润率及现金流重建",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "至少连续两个季度扣非为正，并披露现金及资本开支桥接"
       },
@@ -5660,7 +5660,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "自主指令集及软件适配若扩大可盈利出货，有技术路线价值兑现；仍需核产品利润率、研发和摊薄成本",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "新增业务贡献可核实收入、正毛利及净现金，而非仅定点或研发进度"
       }
@@ -5832,7 +5832,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 200 亿元（研究假设）÷参考股数 11.7791 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "305.63 元（估值初稿）",
+        "price": {"status": "ok", "value": 305.63, "currency": "CNY", "note": "估值初稿"},
         "change": "-62.2%",
         "trigger": "压力假设：OCF仅17.997亿元而扣非130.92亿元，扩产和应收存货占用大；价格已对应很高的现金要求；H1简式FCF为-30.02 亿元，需验证扩产支出回报"
       },
@@ -5841,7 +5841,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 330 亿元（研究假设）÷参考股数 11.7791 亿股×26倍PE；不是公司指引",
         "multiple": "26× PE（研究假设，未校准历史分位）",
-        "price": "728.41 元（估值初稿）",
+        "price": {"status": "ok", "value": 728.41, "currency": "CNY", "note": "估值初稿"},
         "change": "-9.9%",
         "trigger": "基准验证：高速产品结构、应收存货周转、扩产回报、客户资本开支；下一份财报须显示扣非和回款改善"
       },
@@ -5850,7 +5850,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 480 亿元（研究假设）÷参考股数 11.7791 亿股×34倍PE；不是公司指引",
         "multiple": "34× PE（研究假设，未校准历史分位）",
-        "price": "1385.51 元（估值初稿）",
+        "price": {"status": "ok", "value": 1385.51, "currency": "CNY", "note": "估值初稿"},
         "change": "+71.4%",
         "trigger": "乐观验证：高速产品结构、应收存货周转、扩产回报、客户资本开支与利润率、自由现金流同步改善"
       }
@@ -6022,7 +6022,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 110 亿元（研究假设）÷参考股数 13.9474 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "141.96 元（估值初稿）",
+        "price": {"status": "ok", "value": 141.96, "currency": "CNY", "note": "估值初稿"},
         "change": "-63.5%",
         "trigger": "压力假设：应收和存货随收入大增，现金转化仍弱于利润；海外客户采购和技术路线变化可能压缩高毛利"
       },
@@ -6031,7 +6031,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 190 亿元（研究假设）÷参考股数 13.9474 亿股×26倍PE；不是公司指引",
         "multiple": "26× PE（研究假设，未校准历史分位）",
-        "price": "354.19 元（估值初稿）",
+        "price": {"status": "ok", "value": 354.19, "currency": "CNY", "note": "估值初稿"},
         "change": "-8.9%",
         "trigger": "基准验证：光模块ASP与产品组合、回款和存货、客户与海外交付；下一份财报须显示扣非和回款改善"
       },
@@ -6040,7 +6040,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 280 亿元（研究假设）÷参考股数 13.9474 亿股×34倍PE；不是公司指引",
         "multiple": "34× PE（研究假设，未校准历史分位）",
-        "price": "682.57 元（估值初稿）",
+        "price": {"status": "ok", "value": 682.57, "currency": "CNY", "note": "估值初稿"},
         "change": "+75.5%",
         "trigger": "乐观验证：光模块ASP与产品组合、回款和存货、客户与海外交付与利润率、自由现金流同步改善"
       }
@@ -6212,7 +6212,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 18 亿元（研究假设）÷参考股数 10.9083 亿股×20倍PE；不是公司指引",
         "multiple": "20× PE（研究假设，未校准历史分位）",
-        "price": "33.00 元（估值初稿）",
+        "price": {"status": "ok", "value": 33, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-87.3%",
         "trigger": "压力假设：有源光器件收入下降19.57%，总体收入增速15.15%，不能把全部产品都按高速光模块高增速定价"
       },
@@ -6221,7 +6221,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 30 亿元（研究假设）÷参考股数 10.9083 亿股×30倍PE；不是公司指引",
         "multiple": "30× PE（研究假设，未校准历史分位）",
-        "price": "82.51 元（估值初稿）",
+        "price": {"status": "ok", "value": 82.51, "currency": "CNY", "note": "估值初稿"},
         "change": "-68.4%",
         "trigger": "基准验证：无源和有源产品毛利贡献、物料供给、研发费用及现金；下一份财报须显示扣非和回款改善"
       },
@@ -6230,7 +6230,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 45 亿元（研究假设）÷参考股数 10.9083 亿股×40倍PE；不是公司指引",
         "multiple": "40× PE（研究假设，未校准历史分位）",
-        "price": "165.01 元（估值初稿）",
+        "price": {"status": "ok", "value": 165.01, "currency": "CNY", "note": "估值初稿"},
         "change": "-36.7%",
         "trigger": "乐观验证：无源和有源产品毛利贡献、物料供给、研发费用及现金与利润率、自由现金流同步改善"
       }
@@ -6402,7 +6402,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 350 亿元（研究假设）÷参考股数 198.4409 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "21.16 元（估值初稿）",
+        "price": {"status": "ok", "value": 21.16, "currency": "CNY", "note": "估值初稿"},
         "change": "-63.6%",
         "trigger": "压力假设：资本开支高于OCF，整机制造现金周转与客户集中制约回报；不能只看代工收入规模；H1简式FCF为-17.00 亿元，需验证扩产支出回报"
       },
@@ -6411,7 +6411,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 550 亿元（研究假设）÷参考股数 198.4409 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "49.89 元（估值初稿）",
+        "price": {"status": "ok", "value": 49.89, "currency": "CNY", "note": "估值初稿"},
         "change": "-14.3%",
         "trigger": "基准验证：云计算毛利与利润、应收存货、资本开支与客户订单；下一份财报须显示扣非和回款改善"
       },
@@ -6420,7 +6420,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 750 亿元（研究假设）÷参考股数 198.4409 亿股×24倍PE；不是公司指引",
         "multiple": "24× PE（研究假设，未校准历史分位）",
-        "price": "90.71 元（估值初稿）",
+        "price": {"status": "ok", "value": 90.71, "currency": "CNY", "note": "估值初稿"},
         "change": "+55.9%",
         "trigger": "乐观验证：云计算毛利与利润、应收存货、资本开支与客户订单与利润率、自由现金流同步改善"
       }
@@ -6592,7 +6592,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 30 亿元（研究假设）÷参考股数 14.6848 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "24.52 元（估值初稿）",
+        "price": {"status": "ok", "value": 24.52, "currency": "CNY", "note": "估值初稿"},
         "change": "-62.8%",
         "trigger": "压力假设：总收入仅增5.22%，OCF为负、存货占资产48.29%，增发计划影响融资与摊薄；H1简式FCF为-75.33 亿元，需验证扩产支出回报"
       },
@@ -6601,7 +6601,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 60 亿元（研究假设）÷参考股数 14.6848 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "73.55 元（估值初稿）",
+        "price": {"status": "ok", "value": 73.55, "currency": "CNY", "note": "估值初稿"},
         "change": "+11.6%",
         "trigger": "基准验证：服务器毛利率、存货消化、供应链与增发实施；下一份财报须显示扣非和回款改善"
       },
@@ -6610,7 +6610,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 90 亿元（研究假设）÷参考股数 14.6848 亿股×25倍PE；不是公司指引",
         "multiple": "25× PE（研究假设，未校准历史分位）",
-        "price": "153.22 元（估值初稿）",
+        "price": {"status": "ok", "value": 153.22, "currency": "CNY", "note": "估值初稿"},
         "change": "+132.4%",
         "trigger": "乐观验证：服务器毛利率、存货消化、供应链与增发实施与利润率、自由现金流同步改善"
       }
@@ -6782,7 +6782,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 12 亿元（研究假设）÷参考股数 14.6312 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "12.30 元（估值初稿）",
+        "price": {"status": "ok", "value": 12.3, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-84.5%",
         "trigger": "压力假设：OCF仍负且资本开支继续占用现金；长期股权投资收益需与主营利润分开；H1简式FCF为-10.83 亿元，需验证扩产支出回报"
       },
@@ -6791,7 +6791,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 22 亿元（研究假设）÷参考股数 14.6312 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "33.08 元（估值初稿）",
+        "price": {"status": "ok", "value": 33.08, "currency": "CNY", "note": "估值初稿"},
         "change": "-58.4%",
         "trigger": "基准验证：产品毛利率、项目验收回款、投资收益及回购注销；下一份财报须显示扣非和回款改善"
       },
@@ -6800,7 +6800,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 34 亿元（研究假设）÷参考股数 14.6312 亿股×30倍PE；不是公司指引",
         "multiple": "30× PE（研究假设，未校准历史分位）",
-        "price": "69.71 元（估值初稿）",
+        "price": {"status": "ok", "value": 69.71, "currency": "CNY", "note": "估值初稿"},
         "change": "-12.3%",
         "trigger": "乐观验证：产品毛利率、项目验收回款、投资收益及回购注销与利润率、自由现金流同步改善"
       }
@@ -6972,7 +6972,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 20 亿元（研究假设）÷参考股数 12.2054 亿股×20倍PE；不是公司指引",
         "multiple": "20× PE（研究假设，未校准历史分位）",
-        "price": "32.77 元（估值初稿）",
+        "price": {"status": "ok", "value": 32.77, "currency": "CNY", "note": "估值初稿"},
         "change": "-83.8%",
         "trigger": "压力假设：归母增长72.33%高于扣非21.17%，投资及公允价值收益6.82亿元不应永久化"
       },
@@ -6981,7 +6981,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 34 亿元（研究假设）÷参考股数 12.2054 亿股×30倍PE；不是公司指引",
         "multiple": "30× PE（研究假设，未校准历史分位）",
-        "price": "83.57 元（估值初稿）",
+        "price": {"status": "ok", "value": 83.57, "currency": "CNY", "note": "估值初稿"},
         "change": "-58.7%",
         "trigger": "基准验证：互连芯片新品收入、DDR5子代切换、库存及激励摊薄；下一份财报须显示扣非和回款改善"
       },
@@ -6990,7 +6990,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 50 亿元（研究假设）÷参考股数 12.2054 亿股×40倍PE；不是公司指引",
         "multiple": "40× PE（研究假设，未校准历史分位）",
-        "price": "163.86 元（估值初稿）",
+        "price": {"status": "ok", "value": 163.86, "currency": "CNY", "note": "估值初稿"},
         "change": "-19.0%",
         "trigger": "乐观验证：互连芯片新品收入、DDR5子代切换、库存及激励摊薄与利润率、自由现金流同步改善"
       }
@@ -7162,7 +7162,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 35 亿元（研究假设）÷参考股数 9.8278 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "53.42 元（估值初稿）",
+        "price": {"status": "ok", "value": 53.42, "currency": "CNY", "note": "估值初稿"},
         "change": "-74.6%",
         "trigger": "压力假设：扣非仅增12.50%，资本开支70.76亿元使简式FCF转负；不能延续旧PEG或忽略新产能；H1简式FCF为-41.65 亿元，需验证扩产支出回报"
       },
@@ -7171,7 +7171,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 60 亿元（研究假设）÷参考股数 9.8278 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "134.31 元（估值初稿）",
+        "price": {"status": "ok", "value": 134.31, "currency": "CNY", "note": "估值初稿"},
         "change": "-36.1%",
         "trigger": "基准验证：高端PCB产品结构、良率、产线利用率、扩产回报；下一份财报须显示扣非和回款改善"
       },
@@ -7180,7 +7180,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 90 亿元（研究假设）÷参考股数 9.8278 亿股×30倍PE；不是公司指引",
         "multiple": "30× PE（研究假设，未校准历史分位）",
-        "price": "274.73 元（估值初稿）",
+        "price": {"status": "ok", "value": 274.73, "currency": "CNY", "note": "估值初稿"},
         "change": "+30.6%",
         "trigger": "乐观验证：高端PCB产品结构、良率、产线利用率、扩产回报与利润率、自由现金流同步改善"
       }
@@ -7352,7 +7352,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 40 亿元（研究假设）÷参考股数 19.2436 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "31.18 元（估值初稿）",
+        "price": {"status": "ok", "value": 31.18, "currency": "CNY", "note": "估值初稿"},
         "change": "-73.1%",
         "trigger": "压力假设：智能汽车毛利率下降6.22个百分点，OCF下降45.14%且扩产支出较大；组合不能统一给AI倍数；H1简式FCF为-24.51 亿元，需验证扩产支出回报"
       },
@@ -7361,7 +7361,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 65 亿元（研究假设）÷参考股数 19.2436 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "74.31 元（估值初稿）",
+        "price": {"status": "ok", "value": 74.31, "currency": "CNY", "note": "估值初稿"},
         "change": "-35.9%",
         "trigger": "基准验证：数据通讯毛利率、泰国产能良率、回款及资本开支；下一份财报须显示扣非和回款改善"
       },
@@ -7370,7 +7370,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 95 亿元（研究假设）÷参考股数 19.2436 亿股×30倍PE；不是公司指引",
         "multiple": "30× PE（研究假设，未校准历史分位）",
-        "price": "148.10 元（估值初稿）",
+        "price": {"status": "ok", "value": 148.1, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "+27.8%",
         "trigger": "乐观验证：数据通讯毛利率、泰国产能良率、回款及资本开支与利润率、自由现金流同步改善"
       }
@@ -7542,7 +7542,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 16 亿元（研究假设）÷参考股数 8.6026 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "27.90 元（估值初稿）",
+        "price": {"status": "ok", "value": 27.9, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-74.2%",
         "trigger": "压力假设：资本开支超过OCF，9月增发改变股本；旧股数会高估EPS与情景价；H1简式FCF为-3.51 亿元，需验证扩产支出回报"
       },
@@ -7551,7 +7551,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 28 亿元（研究假设）÷参考股数 8.6026 亿股×22倍PE；不是公司指引",
         "multiple": "22× PE（研究假设，未校准历史分位）",
-        "price": "71.61 元（估值初稿）",
+        "price": {"status": "ok", "value": 71.61, "currency": "CNY", "note": "估值初稿"},
         "change": "-33.7%",
         "trigger": "基准验证：PCB毛利率、客户需求、募投回报、发行后股本；下一份财报须显示扣非和回款改善"
       },
@@ -7560,7 +7560,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 42 亿元（研究假设）÷参考股数 8.6026 亿股×30倍PE；不是公司指引",
         "multiple": "30× PE（研究假设，未校准历史分位）",
-        "price": "146.47 元（估值初稿）",
+        "price": {"status": "ok", "value": 146.47, "currency": "CNY", "note": "估值初稿"},
         "change": "+35.6%",
         "trigger": "乐观验证：PCB毛利率、客户需求、募投回报、发行后股本与利润率、自由现金流同步改善"
       }
@@ -7732,7 +7732,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 2.5 亿元（研究假设）÷参考股数 12.7883 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "3.52 元（估值初稿）",
+        "price": {"status": "ok", "value": 3.52, "currency": "CNY", "note": "估值初稿"},
         "change": "-93.5%",
         "trigger": "压力假设：扣非下降13.22%、OCF只有0.62亿元，液冷景气未自动转化为当期利润增长；H1简式FCF为-1.57 亿元，需验证扩产支出回报"
       },
@@ -7741,7 +7741,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 5 亿元（研究假设）÷参考股数 12.7883 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "10.95 元（估值初稿）",
+        "price": {"status": "ok", "value": 10.95, "currency": "CNY", "note": "估值初稿"},
         "change": "-79.7%",
         "trigger": "基准验证：机房温控毛利率、液冷收入与费用、订单回款；下一份财报须显示扣非和回款改善"
       },
@@ -7750,7 +7750,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 9 亿元（研究假设）÷参考股数 12.7883 亿股×38倍PE；不是公司指引",
         "multiple": "38× PE（研究假设，未校准历史分位）",
-        "price": "26.74 元（估值初稿）",
+        "price": {"status": "ok", "value": 26.74, "currency": "CNY", "note": "估值初稿"},
         "change": "-50.4%",
         "trigger": "乐观验证：机房温控毛利率、液冷收入与费用、订单回款与利润率、自由现金流同步改善"
       }
@@ -7922,7 +7922,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 0.3 亿元（研究假设）÷参考股数 3.0525 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "1.77 元（估值初稿）",
+        "price": {"status": "ok", "value": 1.77, "currency": "CNY", "note": "估值初稿"},
         "change": "-94.4%",
         "trigger": "压力假设：利润体量小、OCF为负，不能把工业水冷全部归为AI数据中心液冷；H1简式FCF为-0.35 亿元，需验证扩产支出回报"
       },
@@ -7931,7 +7931,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 0.8 亿元（研究假设）÷参考股数 3.0525 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "7.34 元（估值初稿）",
+        "price": {"status": "ok", "value": 7.34, "currency": "CNY", "note": "估值初稿"},
         "change": "-76.6%",
         "trigger": "基准验证：数据中心业务收入、产品毛利率、应收及项目回款；下一份财报须显示扣非和回款改善"
       },
@@ -7940,7 +7940,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 1.5 亿元（研究假设）÷参考股数 3.0525 亿股×38倍PE；不是公司指引",
         "multiple": "38× PE（研究假设，未校准历史分位）",
-        "price": "18.67 元（估值初稿）",
+        "price": {"status": "ok", "value": 18.67, "currency": "CNY", "note": "估值初稿"},
         "change": "-40.5%",
         "trigger": "乐观验证：数据中心业务收入、产品毛利率、应收及项目回款与利润率、自由现金流同步改善"
       }
@@ -8112,7 +8112,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 1.5 亿元（研究假设）÷参考股数 5.8501 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "4.62 元（估值初稿）",
+        "price": {"status": "ok", "value": 4.62, "currency": "CNY", "note": "估值初稿"},
         "change": "-96.0%",
         "trigger": "压力假设：归母增45.21%但扣非降16.13%，OCF接近零；AI电源研发和少数股权收购需资金；H1简式FCF为-1.60 亿元，需验证扩产支出回报"
       },
@@ -8121,7 +8121,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 4 亿元（研究假设）÷参考股数 5.8501 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "19.14 元（估值初稿）",
+        "price": {"status": "ok", "value": 19.14, "currency": "CNY", "note": "估值初稿"},
         "change": "-83.5%",
         "trigger": "基准验证：AI电源收入与毛利、扣非桥接、收购现金及研发投入；下一份财报须显示扣非和回款改善"
       },
@@ -8130,7 +8130,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 8 亿元（研究假设）÷参考股数 5.8501 亿股×38倍PE；不是公司指引",
         "multiple": "38× PE（研究假设，未校准历史分位）",
-        "price": "51.96 元（估值初稿）",
+        "price": {"status": "ok", "value": 51.96, "currency": "CNY", "note": "估值初稿"},
         "change": "-55.1%",
         "trigger": "乐观验证：AI电源收入与毛利、扣非桥接、收购现金及研发投入与利润率、自由现金流同步改善"
       }
@@ -8302,7 +8302,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "亏损或现金占用延续：扣非亏损扩大且OCF为负；模型能力、项目中标和政府应收不是可分配现金；H1简式FCF为-26.74 亿元，需验证扩产支出回报；核现金跑道、到期债务和可回收资产",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "下一份财报扣非亏损扩大，或现金及融资覆盖不足"
       },
@@ -8311,7 +8311,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "先证明付费收入与续费、毛利与研发、应收回款及融资覆盖改善，再用分部营收×正常利润率及现金流重建",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "至少连续两个季度扣非为正，并披露现金及资本开支桥接"
       },
@@ -8320,7 +8320,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "教育及行业产品若提高付费与回款，模型研发可能转为可盈利应用兑现；仍需核产品利润率、研发和摊薄成本",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "新增业务贡献可核实收入、正毛利及净现金，而非仅定点或研发进度"
       }
@@ -8492,7 +8492,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 12 亿元（研究假设）÷参考股数 4.6401 亿股×20倍PE；不是公司指引",
         "multiple": "20× PE（研究假设，未校准历史分位）",
-        "price": "51.72 元（估值初稿）",
+        "price": {"status": "ok", "value": 51.72, "currency": "CNY", "note": "估值初稿"},
         "change": "-76.4%",
         "trigger": "压力假设：扣非24.87亿元仍受基金投资收益影响；调整后利润又剔除股份支付，不能直接当GAAP EPS"
       },
@@ -8501,7 +8501,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 20 亿元（研究假设）÷参考股数 4.6401 亿股×30倍PE；不是公司指引",
         "multiple": "30× PE（研究假设，未校准历史分位）",
-        "price": "129.31 元（估值初稿）",
+        "price": {"status": "ok", "value": 129.31, "currency": "CNY", "note": "估值初稿"},
         "change": "-40.9%",
         "trigger": "基准验证：订阅付费与留存、AI服务成本、基金收益和股份支付桥接；下一份财报须显示扣非和回款改善"
       },
@@ -8510,7 +8510,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 30 亿元（研究假设）÷参考股数 4.6401 亿股×40倍PE；不是公司指引",
         "multiple": "40× PE（研究假设，未校准历史分位）",
-        "price": "258.61 元（估值初稿）",
+        "price": {"status": "ok", "value": 258.61, "currency": "CNY", "note": "估值初稿"},
         "change": "+18.2%",
         "trigger": "乐观验证：订阅付费与留存、AI服务成本、基金收益和股份支付桥接与利润率、自由现金流同步改善"
       }
@@ -8682,7 +8682,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 3 亿元（研究假设）÷参考股数 4.6172 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "11.70 元（估值初稿）",
+        "price": {"status": "ok", "value": 11.7, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-77.9%",
         "trigger": "压力假设：OCF转负，资本化研发与项目验收需核；端侧AI合作未等于稳定授权现金；H1简式FCF为-5.98 亿元，需验证扩产支出回报"
       },
@@ -8691,7 +8691,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 6 亿元（研究假设）÷参考股数 4.6172 亿股×26倍PE；不是公司指引",
         "multiple": "26× PE（研究假设，未校准历史分位）",
-        "price": "33.79 元（估值初稿）",
+        "price": {"status": "ok", "value": 33.79, "currency": "CNY", "note": "估值初稿"},
         "change": "-36.1%",
         "trigger": "基准验证：软件汽车物联网毛利率、研发资本化、客户验收回款；下一份财报须显示扣非和回款改善"
       },
@@ -8700,7 +8700,7 @@ export const cnFourSectorResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 10 亿元（研究假设）÷参考股数 4.6172 亿股×34倍PE；不是公司指引",
         "multiple": "34× PE（研究假设，未校准历史分位）",
-        "price": "73.64 元（估值初稿）",
+        "price": {"status": "ok", "value": 73.64, "currency": "CNY", "note": "估值初稿"},
         "change": "+39.2%",
         "trigger": "乐观验证：软件汽车物联网毛利率、研发资本化、客户验收回款与利润率、自由现金流同步改善"
       }

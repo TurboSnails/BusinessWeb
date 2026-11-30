@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { datasetPayload, isDatasetEnvelope, readDataset, unwrapDataset, writeDataset } from './lib/dataset-envelope.mjs'
-import { envelopeFor, specFor, writeDatasetFile } from './lib/dataset-specs.mjs'
+import { ENVELOPED_FILES, datasetKey, envelopeFor, preparePayload, specFor, writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const rows = [
   { code: 'AAA', marketRefresh: { priceDate: '2026-11-27', checkedAt: '2026-11-27T22:00:00Z', source: 'research/data-refresh-2026-11-28/tencent-quotes.json' } },
@@ -16,7 +16,7 @@ const rows = [
 
 test('公司库：数组放进 data，数据日取最新行情日，来源列出行情文件，过期行占比超一成标 partial', () => {
   const env = envelopeFor('public/data/us.json', rows, { generatedAt: '2026-11-28T00:00:00.000Z' })
-  assert.equal(env.schemaVersion, 2)
+  assert.equal(env.schemaVersion, 3)
   assert.deepEqual([env.asOf, env.calendar, env.currency, env.status, env.expectedLagDays], ['2026-11-27', 'us', 'USD', 'complete', 3])
   assert.deepEqual(env.source.map(s => [s.id, s.fetchedAt]), [['research-archive', null], ['tencent-quotes', '2026-11-27T22:05:00Z']])
   assert.deepEqual(env.data, rows)
@@ -30,10 +30,36 @@ test('对象文件外壳与原字段并列；子目录同名文件不套用顶�
   assert.equal(env.status, 'complete')
   assert.ok(Array.isArray(env.snapshots))
   assert.equal('data' in env, false)
-  assert.equal(specFor('public/data/company-valuations/us.json'), null)
+  // 子目录文件按完整相对路径登记：估值覆盖层有自己的规则，不套用顶层公司库 us.json
+  assert.equal(specFor('public/data/company-valuations/us.json').shape, 'inline')
+  assert.equal(specFor('public/data/company-valuations/us.json').calendar, 'us')
+  assert.equal(specFor('public/data/company-valuations/zz.json'), null)
   assert.equal(specFor('/tmp/x/public/data/kpl-stock-600.json').shape, 'wrapped')
   assert.equal(specFor('signal-ledger-2027.json').calendar, 'days')
   assert.throws(() => envelopeFor('unknown.json', {}), /没有外壳规则/)
+})
+
+test('注册表键：public/data 下取相对路径（含子目录），临时目录只取文件名；同一文件不重复登记', () => {
+  assert.equal(datasetKey('/r/public/data/national-team/meta.json'), 'national-team/meta.json')
+  assert.equal(datasetKey('public/data/macro-us.json'), 'macro-us.json')
+  assert.equal(datasetKey('/tmp/dataset-x/us.json'), 'us.json')
+  assert.equal(datasetKey('company-valuations/us.json'), 'company-valuations/us.json')
+  assert.equal(new Set(ENVELOPED_FILES).size, ENVELOPED_FILES.length)
+})
+
+test('inline 载荷与外壳同名键：rename 改名后包壳，含义相同的放行，其余报错；已带外壳的载荷原样重包', () => {
+  const spec = { shape: 'inline', schemaVersion: 1, currency: 'USD', rename: { source: 'sourceNote', generatedAt: 'dataDate' } }
+  const out = preparePayload(spec, { generatedAt: '2026-11-30', source: 'FRED', series: {}, asOf: '2026-11-27', currency: 'USD', schemaVersion: 1 })
+  assert.deepEqual(Object.keys(out), ['dataDate', 'sourceNote', 'series', 'asOf', 'currency', 'schemaVersion'])
+  assert.throws(() => preparePayload({ shape: 'inline', schemaVersion: 1 }, { source: 'FRED' }), /source=.*rename/)
+  assert.throws(() => preparePayload({ shape: 'inline', schemaVersion: 1 }, { generatedAt: '2026-11-30' }), /generatedAt/)
+  assert.throws(() => preparePayload({ shape: 'inline', schemaVersion: 2 }, { schemaVersion: 1 }), /schemaVersion/)
+  assert.throws(() => preparePayload({ shape: 'inline', schemaVersion: 1 }, { data: [] }), /data=/)
+  assert.throws(() => preparePayload(spec, { source: 'a', sourceNote: 'b' }), /已有 sourceNote/)
+  const enveloped = envelopeFor('daily-analysis.json', { snapshots: [] })
+  assert.equal(preparePayload(spec, enveloped), enveloped)
+  // 数组 / wrapped 载荷不处理
+  assert.deepEqual(preparePayload({ shape: 'wrapped' }, [1]), [1])
 })
 
 test('拆外壳兼容旧文件；外壳字段不合规时抛错', () => {
