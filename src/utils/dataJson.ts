@@ -15,6 +15,8 @@
 // 不会取消底层共享请求——别的调用方可能还在等，下载完的结果也会进缓存供下次使用。
 // 底层请求只受自身超时约束（超时后拒绝并清掉进行中的记录，之后可重试）。
 
+import { datasetFreshness, unwrapDataset, type DatasetFreshness, type DatasetMeta, type Unwrapped } from './datasetEnvelope'
+
 type Fetcher = typeof fetch
 
 export type LoadDataJsonOptions = {
@@ -180,4 +182,84 @@ export function isMissingDataError(error: unknown): boolean {
 /** 测试用：清空所有会话缓存与进行中记录。 */
 export function resetDataJsonCache(): void {
   stores = new WeakMap()
+}
+
+// ───────── 带外壳的数据集读取（docs/TODO-投资工具优化.md 3.3；外壳规范见 ./datasetEnvelope.ts）─────────
+
+/** 读数据集失败的原因：missing = 文件缺失（404 或静态托管回退成 HTML）；invalid = 外壳或结构不合规；http / network 其余。 */
+export type DatasetErrorKind = 'missing' | 'invalid' | 'http' | 'network'
+
+export class DatasetLoadError extends Error {
+  constructor(message: string, readonly kind: DatasetErrorKind, readonly dataset: string, readonly status?: number) {
+    super(message)
+    this.name = 'DatasetLoadError'
+  }
+}
+
+/** 旧文件（还没有外壳）的过期判断依据：过渡期给页面显示日期用 */
+export type LegacyDatasetMeta = Pick<DatasetMeta, 'asOf' | 'expectedLagDays' | 'calendar'>
+
+export type LoadDatasetOptions = LoadDataJsonOptions & {
+  /** 判断过期用的当前时间（测试用）；默认现在 */
+  now?: Date
+  /** 旧文件的数据日推算；返回 null 表示不知道 */
+  legacyMeta?: (data: unknown) => LegacyDatasetMeta | null
+}
+
+export type DatasetResult<T> = {
+  data: T
+  /** 外壳；旧文件为 null */
+  meta: DatasetMeta | null
+  /** 按 expectedLagDays + 交易日历算出的新鲜度；没有外壳也没有 legacyMeta 时为 null */
+  freshness: DatasetFreshness | null
+}
+
+/** 载荷校验：zod schema 或任何有同样 safeParse 的对象 */
+export type DatasetSchema<T> = {
+  safeParse: (data: unknown) => { success: true; data: T } | { success: false; error: { issues: readonly { path: readonly PropertyKey[]; message: string }[] } }
+}
+
+/**
+ * 读 public/data/<name>：拆外壳（旧文件照常读）→ 用 schema（zod，可省略）校验载荷 → 按外壳算新鲜度。
+ * 与 loadDataJson 共用请求去重与会话缓存。失败统一抛 DatasetLoadError，调用方的中止照常抛 AbortError。
+ * 文件缺失（404、HTML 回退）报「文件缺失」，不要显示成「暂无数据」。
+ */
+export async function loadDataset<T = unknown>(name: string, schema?: DatasetSchema<T> | null, options: LoadDatasetOptions = {}): Promise<DatasetResult<T>> {
+  const { now, legacyMeta, ...loadOptions } = options
+  let raw: unknown
+  try {
+    raw = await loadDataJson<unknown>(name, loadOptions)
+  } catch (error) {
+    if (isAbortError(error)) throw error
+    if (error instanceof SyntaxError) throw new DatasetLoadError(`文件缺失：data/${name}（服务器返回的不是 JSON）`, 'missing', name)
+    if (error instanceof DataJsonError) {
+      if (error.status === 404) throw new DatasetLoadError(`文件缺失：data/${name}`, 'missing', name, 404)
+      throw new DatasetLoadError(`读取 data/${name} 失败：HTTP ${error.status ?? '未知'}`, 'http', name, error.status)
+    }
+    throw new DatasetLoadError(`读取 data/${name} 失败：${error instanceof Error ? error.message : String(error)}`, 'network', name)
+  }
+  let unwrapped: Unwrapped
+  try {
+    unwrapped = unwrapDataset(raw)
+  } catch (error) {
+    throw new DatasetLoadError(`data/${name} ${error instanceof Error ? error.message : String(error)}`, 'invalid', name)
+  }
+  let data = unwrapped.data as T
+  if (schema) {
+    const parsed = schema.safeParse(unwrapped.data)
+    if (!parsed.success) {
+      const issue = parsed.error.issues[0]
+      const where = issue ? issue.path.map(String).join('.') || '(顶层)' : ''
+      throw new DatasetLoadError(`data/${name} 结构不符：${issue ? `${where} ${issue.message}` : '校验失败'}`, 'invalid', name)
+    }
+    data = parsed.data
+  }
+  const basis = unwrapped.meta ?? legacyMeta?.(unwrapped.data) ?? null
+  return { data, meta: unwrapped.meta, freshness: basis ? datasetFreshness(basis, now) : null }
+}
+
+/** 页面提示用的短语：文件缺失 / 结构异常 / 读取失败 */
+export function datasetErrorText(error: unknown): string {
+  if (error instanceof DatasetLoadError) return error.kind === 'missing' ? '数据文件缺失' : error.kind === 'invalid' ? '数据结构异常' : '数据读取失败'
+  return '数据读取失败'
 }
