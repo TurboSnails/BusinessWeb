@@ -68,7 +68,7 @@
 
 ### 其他
 
-- [ ] 本机 `npm run test:scripts` 的「index-panorama 发布目录与源目录一致」失败（本机源目录与发布包不一致，CI 通过），查清是本机源目录旧还是需要 `npm run index-panorama:publish`。
+- [x] 本机 `npm run test:scripts` 的「index-panorama 发布目录与源目录一致」失败（本机源目录与发布包不一致，CI 通过）：原因是源目录的 `data-bundle.js` 被 `.gitignore` 忽略，旧电脑留有以前刷新的本地副本，而发布包由 CI 每天更新。仓库一致性测试改为不比较这份不入库的副本（`check({ compareBundle: false })`），命令行 `index-panorama:check` 照旧比较（2026-12-01）。
 - [ ] 第三方接口风险：A 股、港股行情几乎全依赖东财 push2/datacenter（带 ut token）、新浪、腾讯非公开接口，东财是单点故障；评估备用源。
 
 ## 降低波动路线图（2026-11-25 登记，同日经两份独立评审修订）
