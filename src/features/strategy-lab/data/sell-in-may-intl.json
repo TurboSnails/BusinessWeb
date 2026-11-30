@@ -1,0 +1,688 @@
+{
+ "study": "L-104",
+ "date": "2026-11-30",
+ "prereg": "fd33702e",
+ "window": {
+  "start": "2001-01",
+  "end": "2026-10"
+ },
+ "verdict": {
+  "C1": "部分成立（历史）",
+  "C2": "历史通过"
+ },
+ "answer": "普遍成立",
+ "failed": {
+  "C1": [
+   "R3"
+  ],
+  "C2": []
+ },
+ "main": [
+  {
+   "key": "H",
+   "label": "一直持有 20 个市场等权（美元、含股息）",
+   "kind": "对照",
+   "cagr": 9.17,
+   "mdd": -60.48,
+   "sharpe": 0.469,
+   "avgPos": 1.0
+  },
+  {
+   "key": "C1",
+   "label": "C1 五月卖出：5–10 月只拿一半",
+   "kind": "防守型",
+   "cagr": 9.74,
+   "mdd": -43.76,
+   "sharpe": 0.59,
+   "avgPos": 0.748
+  },
+  {
+   "key": "Bavg",
+   "label": "同平均仓位恒定持有",
+   "kind": "对照",
+   "cagr": 7.65,
+   "mdd": -48.85,
+   "sharpe": 0.469,
+   "avgPos": 0.748
+  }
+ ],
+ "periods": [
+  {
+   "key": "h1",
+   "label": "前半 2001-01 至 2013-11",
+   "H": {
+    "cagr": 11.69,
+    "mdd": -60.48
+   },
+   "C1": {
+    "cagr": 12.29,
+    "mdd": -43.76
+   },
+   "count": 20
+  },
+  {
+   "key": "h2",
+   "label": "后半 2013-12 起",
+   "H": {
+    "cagr": 6.72,
+    "mdd": -36.36
+   },
+   "C1": {
+    "cagr": 7.26,
+    "mdd": -30.06
+   },
+   "count": 19
+  },
+  {
+   "key": "from2003",
+   "label": "2003 年起（原论文刊出后）",
+   "H": {
+    "cagr": 10.43,
+    "mdd": -60.48
+   },
+   "C1": {
+    "cagr": 10.19,
+    "mdd": -43.76
+   },
+   "count": 20
+  },
+  {
+   "key": "from2012_05",
+   "label": "2012-05 起（所有论文都没看过）",
+   "H": {
+    "cagr": 7.08,
+    "mdd": -36.36
+   },
+   "C1": {
+    "cagr": 7.48,
+    "mdd": -30.06
+   },
+   "count": 19
+  },
+  {
+   "key": "from2015",
+   "label": "2015 年起（近期门槛）",
+   "H": {
+    "cagr": 7.73,
+    "mdd": -36.36
+   },
+   "C1": {
+    "cagr": 8.13,
+    "mdd": -30.06
+   },
+   "count": 17
+  },
+  {
+   "key": "from2020",
+   "label": "2020 年起（只报告）",
+   "H": {
+    "cagr": 10.81,
+    "mdd": -30.06
+   },
+   "C1": {
+    "cagr": 9.87,
+    "mdd": -30.06
+   },
+   "count": 10
+  },
+  {
+   "key": "from2023",
+   "label": "2023 年起（只报告）",
+   "H": {
+    "cagr": 18.01,
+    "mdd": -12.39
+   },
+   "C1": {
+    "cagr": 16.46,
+    "mdd": -7.75
+   },
+   "count": 13
+  }
+ ],
+ "gates": {
+  "C1": [
+   {
+    "id": "D1",
+    "label": "最大回撤比持有浅 ≥ 10 个百分点",
+    "pass": true,
+    "text": "+16.71 个百分点"
+   },
+   {
+    "id": "D2",
+    "label": "年化不低于持有 − 1 个百分点",
+    "pass": true,
+    "text": "+0.57 个百分点"
+   },
+   {
+    "id": "D3",
+    "label": "年化胜过同平均仓位恒定持有",
+    "pass": true,
+    "text": "+2.09 个百分点"
+   },
+   {
+    "id": "R1",
+    "label": "前后两半都成立",
+    "pass": true,
+    "text": "回撤差 +16.71 / +6.30，年化差 +0.60 / +0.54"
+   },
+   {
+    "id": "R2",
+    "label": "晚一个月（6–11 月半仓）",
+    "pass": true,
+    "text": "回撤差 +21.33，年化差 −0.25"
+   },
+   {
+    "id": "R3",
+    "label": "924 种「任选 6 个月半仓」比回撤（20 个市场同步，Holm）",
+    "pass": false,
+    "text": "第 149 名，p 0.161，校正后 0.161"
+   },
+   {
+    "id": "R4",
+    "label": "去掉防守最多的一段大跌",
+    "pass": true,
+    "text": "去掉 2007-10 至 2009-02 后回撤差 +6.30"
+   },
+   {
+    "id": "R5",
+    "label": "成本翻倍",
+    "pass": true,
+    "text": "回撤差 +16.63，年化差 +0.46"
+   },
+   {
+    "id": "R6",
+    "label": "2015 年起仍成立",
+    "pass": true,
+    "text": "回撤差 +6.30，年化差 +0.40"
+   }
+  ],
+  "C2": [
+   {
+    "id": "主门槛",
+    "label": "同时满足 D1–D3 的市场 ≥ 12 个",
+    "pass": true,
+    "text": "19 / 20"
+   },
+   {
+    "id": "R1",
+    "label": "两半各自「回撤更浅、年化差 ≥ −2」的市场数",
+    "pass": true,
+    "text": "20 / 19"
+   },
+   {
+    "id": "R2",
+    "label": "晚一个月仍满足 D1–D2 的市场数",
+    "pass": true,
+    "text": "14"
+   },
+   {
+    "id": "R3",
+    "label": "924 种同步挑法里，达标市场数的排名（Holm）",
+    "pass": true,
+    "text": "p 0.004，校正后 0.009"
+   },
+   {
+    "id": "R4",
+    "label": "各自去掉防守最多一段后回撤仍更浅的市场数",
+    "pass": true,
+    "text": "20"
+   },
+   {
+    "id": "R5",
+    "label": "成本翻倍仍满足 D1–D2 的市场数",
+    "pass": true,
+    "text": "19"
+   },
+   {
+    "id": "R6",
+    "label": "2015 年起「回撤更浅、年化差 ≥ −2」的市场数",
+    "pass": true,
+    "text": "17"
+   }
+  ]
+ },
+ "markets": [
+  {
+   "key": "Argentina",
+   "zh": "阿根廷",
+   "class": "新兴",
+   "hCagr": 9.85,
+   "hMdd": -79.45,
+   "cCagr": 11.03,
+   "cMdd": -64.71,
+   "bCagr": 9.88,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 0.78,
+   "seasonT": 0.58
+  },
+  {
+   "key": "Austria",
+   "zh": "奥地利",
+   "class": "发达",
+   "hCagr": 8.69,
+   "hMdd": -78.6,
+   "cCagr": 10.1,
+   "cMdd": -61.18,
+   "bCagr": 7.73,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.64,
+   "seasonT": 1.83
+  },
+  {
+   "key": "Brazil",
+   "zh": "巴西",
+   "class": "新兴",
+   "hCagr": 8.11,
+   "hMdd": -72.64,
+   "cCagr": 10.1,
+   "cMdd": -53.3,
+   "bCagr": 7.73,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.59,
+   "seasonT": 1.43
+  },
+  {
+   "key": "Chile",
+   "zh": "智利",
+   "class": "新兴",
+   "hCagr": 6.72,
+   "hMdd": -62.43,
+   "cCagr": 8.76,
+   "cMdd": -47.04,
+   "bCagr": 6.03,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.83,
+   "seasonT": 2.51
+  },
+  {
+   "key": "Finland",
+   "zh": "芬兰",
+   "class": "发达",
+   "hCagr": 2.94,
+   "hMdd": -70.56,
+   "cCagr": 4.78,
+   "cMdd": -58.62,
+   "bCagr": 3.38,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.2,
+   "seasonT": 1.56
+  },
+  {
+   "key": "Greece",
+   "zh": "希腊",
+   "class": "新兴",
+   "hCagr": -5.05,
+   "hMdd": -98.15,
+   "cCagr": -0.49,
+   "cMdd": -92.81,
+   "bCagr": -2.13,
+   "D1": false,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.39,
+   "seasonT": 1.28
+  },
+  {
+   "key": "Indonesia",
+   "zh": "印尼",
+   "class": "新兴",
+   "hCagr": 9.09,
+   "hMdd": -66.88,
+   "cCagr": 9.95,
+   "cMdd": -48.7,
+   "bCagr": 8.12,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.33,
+   "seasonT": 1.23
+  },
+  {
+   "key": "Ireland",
+   "zh": "爱尔兰",
+   "class": "发达",
+   "hCagr": 3.53,
+   "hMdd": -82.66,
+   "cCagr": 6.8,
+   "cMdd": -67.39,
+   "bCagr": 3.63,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 2.12,
+   "seasonT": 2.97
+  },
+  {
+   "key": "Jordan",
+   "zh": "约旦",
+   "class": "新兴",
+   "hCagr": 5.85,
+   "hMdd": -82.94,
+   "cCagr": 5.81,
+   "cMdd": -68.69,
+   "bCagr": 5.24,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 0.63,
+   "seasonT": 0.99
+  },
+  {
+   "key": "Korea",
+   "zh": "韩国",
+   "class": "新兴",
+   "hCagr": 13.43,
+   "hMdd": -68.34,
+   "cCagr": 14.35,
+   "cMdd": -53.49,
+   "bCagr": 11.32,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 2.15,
+   "seasonT": 2.35
+  },
+  {
+   "key": "Malaysia",
+   "zh": "马来西亚",
+   "class": "新兴",
+   "hCagr": 6.08,
+   "hMdd": -44.81,
+   "cCagr": 6.85,
+   "cMdd": -27.97,
+   "bCagr": 5.26,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.08,
+   "seasonT": 1.77
+  },
+  {
+   "key": "Mexico",
+   "zh": "墨西哥",
+   "class": "新兴",
+   "hCagr": 9.46,
+   "hMdd": -60.69,
+   "cCagr": 10.21,
+   "cMdd": -44.19,
+   "bCagr": 8.07,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.51,
+   "seasonT": 2.16
+  },
+  {
+   "key": "NewZealand",
+   "zh": "新西兰",
+   "class": "发达",
+   "hCagr": 8.87,
+   "hMdd": -63.14,
+   "cCagr": 9.26,
+   "cMdd": -48.22,
+   "bCagr": 7.49,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.19,
+   "seasonT": 1.87
+  },
+  {
+   "key": "Philippines",
+   "zh": "菲律宾",
+   "class": "新兴",
+   "hCagr": 6.27,
+   "hMdd": -53.2,
+   "cCagr": 6.43,
+   "cMdd": -41.05,
+   "bCagr": 5.65,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 0.64,
+   "seasonT": 0.86
+  },
+  {
+   "key": "Portugal",
+   "zh": "葡萄牙",
+   "class": "发达",
+   "hCagr": 2.44,
+   "hMdd": -68.91,
+   "cCagr": 4.48,
+   "cMdd": -47.9,
+   "bCagr": 2.74,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.21,
+   "seasonT": 1.69
+  },
+  {
+   "key": "Singapore",
+   "zh": "新加坡",
+   "class": "发达",
+   "hCagr": 7.67,
+   "hMdd": -59.16,
+   "cCagr": 8.44,
+   "cMdd": -41.79,
+   "bCagr": 6.61,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.21,
+   "seasonT": 1.61
+  },
+  {
+   "key": "SouthAfrica",
+   "zh": "南非",
+   "class": "新兴",
+   "hCagr": 9.27,
+   "hMdd": -54.93,
+   "cCagr": 10.55,
+   "cMdd": -40.3,
+   "bCagr": 8.03,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.79,
+   "seasonT": 2.16
+  },
+  {
+   "key": "Taiwan",
+   "zh": "台湾",
+   "class": "新兴",
+   "hCagr": 12.62,
+   "hMdd": -57.35,
+   "cCagr": 12.44,
+   "cMdd": -40.31,
+   "bCagr": 10.42,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.43,
+   "seasonT": 1.59
+  },
+  {
+   "key": "Thailand",
+   "zh": "泰国",
+   "class": "新兴",
+   "hCagr": 11.25,
+   "hMdd": -57.12,
+   "cCagr": 11.56,
+   "cMdd": -35.51,
+   "bCagr": 9.47,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.46,
+   "seasonT": 1.68
+  },
+  {
+   "key": "Turkey",
+   "zh": "土耳其",
+   "class": "新兴",
+   "hCagr": 3.53,
+   "hMdd": -72.02,
+   "cCagr": 6.16,
+   "cMdd": -59.49,
+   "bCagr": 4.78,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "seasonDiff": 1.6,
+   "seasonT": 1.32
+  }
+ ],
+ "count": 19,
+ "X": 12,
+ "r3": {
+  "c1Rank": 149,
+  "c1P": 0.1613,
+  "c1Holm": 0.1613,
+  "c1MedianMdd": -49.49,
+  "c2P": 0.0043,
+  "c2Holm": 0.0087,
+  "c2Ge": 4,
+  "c2Median": 2,
+  "annRank": 21
+ },
+ "season": {
+  "full": {
+   "winter": 1.43,
+   "summer": 0.05,
+   "t": 2.21
+  },
+  "from2012_05": {
+   "winter": 1.13,
+   "summer": -0.02,
+   "t": 1.75
+  },
+  "from2015": {
+   "winter": 1.16,
+   "summer": -0.02,
+   "t": 1.57
+  }
+ },
+ "sensitivity": [
+  {
+   "key": "GRTR",
+   "label": "主判定：含毛股息（美元）",
+   "dMdd": 16.71,
+   "dCagr": 0.57,
+   "dBavg": 2.09,
+   "count": "19 / 20"
+  },
+  {
+   "key": "NETR",
+   "label": "扣股息预扣税（美元）",
+   "dMdd": 16.7,
+   "dCagr": 0.71,
+   "dBavg": 2.09,
+   "count": "19 / 20"
+  },
+  {
+   "key": "STRD",
+   "label": "价格指数、不含股息（论文常用口径）",
+   "dMdd": 16.63,
+   "dCagr": 1.45,
+   "dBavg": 2.07,
+   "count": "18 / 20"
+  },
+  {
+   "key": "LOCAL",
+   "label": "本币、半仓部分不计利息（15 个市场）",
+   "dMdd": 13.6,
+   "dCagr": -0.47,
+   "dBavg": 1.49,
+   "count": "9 / 15"
+  },
+  {
+   "key": "DM6",
+   "label": "只看 6 个发达市场",
+   "dMdd": 15.67,
+   "dCagr": 1.28,
+   "dBavg": 2.15,
+   "count": "—"
+  },
+  {
+   "key": "EM14",
+   "label": "只看 14 个新兴 / 前沿市场",
+   "dMdd": 17.09,
+   "dCagr": 0.33,
+   "dBavg": 2.05,
+   "count": "—"
+  }
+ ],
+ "explore": [
+  {
+   "key": "E1_summer0",
+   "id": "E1",
+   "label": "夏季全清（原论文写法）",
+   "cagr": 9.75,
+   "mdd": -30.06,
+   "dCagr": 0.58,
+   "dMdd": 30.41,
+   "dBavg": 3.85,
+   "count": 19,
+   "dCagr2015": 0.5
+  },
+  {
+   "key": "E2_summer70",
+   "id": "E2",
+   "label": "夏季 70%",
+   "cagr": 9.59,
+   "mdd": -50.91,
+   "dCagr": 0.41,
+   "dMdd": 9.57,
+   "dBavg": 1.3,
+   "count": 5,
+   "dCagr2015": 0.28
+  },
+  {
+   "key": "E3_apr_sep",
+   "id": "E3",
+   "label": "提前一个月（4–9 月半仓）",
+   "cagr": 8.45,
+   "mdd": -53.79,
+   "dCagr": -0.73,
+   "dMdd": 6.68,
+   "dBavg": 0.79,
+   "count": 5,
+   "dCagr2015": -0.8
+  }
+ ],
+ "crisis": [
+  {
+   "peak": "2001-01",
+   "trough": "2001-09",
+   "H": -27.09,
+   "C1": -18.27
+  },
+  {
+   "peak": "2007-10",
+   "trough": "2009-02",
+   "H": -60.48,
+   "C1": -43.76
+  },
+  {
+   "peak": "2018-01",
+   "trough": "2020-03",
+   "H": -36.36,
+   "C1": -29.69
+  }
+ ],
+ "replication": {
+  "fields": 97,
+  "maxDiff": 0.0
+ }
+}
