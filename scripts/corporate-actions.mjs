@@ -69,7 +69,19 @@ export async function run({ fetchImpl = fetch, now = new Date(), out = DEFAULT_O
       } catch (e) {
         failed++
         const prev = previous[id]
-        data[id] = prev ? { ...prev, checkedAt: today, err: e.message } : { ccy: null, s: [], d: [], ttm: null, checkedAt: today, err: e.message }
+        // 失败只记 attemptedAt + err，不改 lastSuccessfulAt / checkedAt，避免 asOf / oldestCheck 被失败推进
+        data[id] = prev
+          ? { ...prev, attemptedAt: today, err: e.message }
+          : {
+              ccy: null,
+              s: [],
+              d: [],
+              ttm: null,
+              lastSuccessfulAt: null,
+              attemptedAt: today,
+              checkedAt: null,
+              err: e.message,
+            }
       }
       if ((ok + failed) % 200 === 0) log(`已处理 ${ok + failed}/${due.length}（失败 ${failed}）`)
       await sleep(250)

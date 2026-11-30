@@ -77,7 +77,11 @@ export function costInCny(holding: Holding): Yuan | null {
   return multiplyYuanByRate(holding.cost, holding.fx.rate)
 }
 
-/** 人民币盈亏（分，可负）；缺数据返回 null */
+/**
+ * 按「当前折算汇率」把原币盈亏换成人民币分（可负）。
+ * 注意：成本与市值共用 holding.fx，这不是真实人民币盈亏（漏了汇兑损益）。
+ * UI 只能标「按当前汇率折算」，不能叫「人民币盈亏」。
+ */
 export function pnlCnyFen(mark: Mark, holding: Holding | null): bigint | null {
   if (!holding || !mark.value || holding.cost === null) return null
   const cost = costInCny(holding)

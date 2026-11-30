@@ -48,21 +48,41 @@ const num = v => {
 export const ratio = n => (n == null || !Number.isFinite(n) ? null : Math.round(n * 1e6) / 1e6)
 const premiumOf = (close, base) => (close > 0 && base > 0 ? ratio(close / base - 1) : null)
 
-/** 腾讯行情字段数组（qt 数组或 v_xxx="..." 按 ~ 拆开）→ 最新一笔：名称、收盘、时间、IOPV、最新净值 */
+/** 腾讯行情字段数组（qt 数组或 v_xxx="..." 按 ~ 拆开）→ 最新一笔：名称、最新价、时分秒、IOPV、最新净值 */
 export function parseTencentQuote(fields) {
   if (!Array.isArray(fields) || fields.length < 82) throw new Error('腾讯行情字段不足（不是基金行情，或字段位置变了）')
   const t = String(fields[30] ?? '')
   const date = /^\d{14}$/.test(t) ? `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)}` : null
-  const close = num(fields[3])
+  const hhmmss = /^\d{14}$/.test(t) ? Number(t.slice(8)) : null
+  // 字段 3 是「最新价」，收盘后才等于收盘价；盘中不能当收盘
+  const last = num(fields[3])
   const iopv = num(fields[78])
   return {
     name: String(fields[1] ?? '').trim() || null,
     date,
-    close: close > 0 ? close : null,
+    hhmmss,
+    last: last > 0 ? last : null,
+    /** @deprecated 兼容旧测试：等同 last，真正收盘请走 settleSessionQuote */
+    close: last > 0 ? last : null,
     iopv: iopv > 0 ? iopv : null,
     vendorPremiumPct: num(fields[77]),
     latestNav: num(fields[81]) > 0 ? num(fields[81]) : null,
   }
+}
+
+/**
+ * 只在「收盘后」且「报价日 = 最新日线日」时采信行情最新价与 IOPV；否则用日线收盘、清空 IOPV。
+ * A 股 / 跨境 ETF 常规收盘 15:00 → hhmmss >= 150000。
+ */
+export function settleSessionQuote(quote, daily, { closeHHMMSS = 150000 } = {}) {
+  const lastBar = [...(daily ?? [])].reverse().find(r => r?.[0] && r[1] > 0) ?? null
+  if (!lastBar) return { date: null, close: null, iopv: null, source: 'none' }
+  const afterClose = quote?.hhmmss != null && quote.hhmmss >= closeHHMMSS
+  const sameDay = !!quote?.date && quote.date === lastBar[0]
+  if (afterClose && sameDay && quote.last > 0) {
+    return { date: quote.date, close: quote.last, iopv: quote.iopv ?? null, source: 'quote' }
+  }
+  return { date: lastBar[0], close: lastBar[1], iopv: null, source: 'daily' }
 }
 
 /** 腾讯 fqkline 返回 → { daily: [[date, close]], quote }（日线不复权，与 L-112 一致） */
@@ -106,9 +126,16 @@ export function mergeFundHistory(previous, { daily = [], navs = [], quote = null
   })
 }
 
-/** 一只基金的条目：latest 摘要 + history */
-export function buildFundEntry(spec, { daily = [], navs = [], quote = null, previous = null }) {
-  const history = mergeFundHistory(previous?.history, { daily, navs, quote })
+/** 一只基金的条目：latest 摘要 + history；session 决定收盘价来源 */
+export function buildFundEntry(spec, { daily = [], navs = [], quote = null, previous = null, expectedAsOf = null }) {
+  const session = spec.kind === 'otc' ? { date: null, close: null, iopv: null, source: 'none' } : settleSessionQuote(quote, daily)
+  const quoteForMerge =
+    session.source === 'quote'
+      ? { date: session.date, close: session.close, iopv: session.iopv }
+      : session.close
+        ? { date: session.date, close: session.close, iopv: null }
+        : null
+  const history = mergeFundHistory(previous?.history, { daily, navs, quote: quoteForMerge })
   const lastNav = navs.at(-1) ?? null
   const prevLatest = previous?.latest ?? {}
   // 最新已公布净值：天天基金为准，取不到时沿用上一份
@@ -116,22 +143,27 @@ export function buildFundEntry(spec, { daily = [], navs = [], quote = null, prev
   const navDate = lastNav?.date ?? prevLatest.navDate ?? null
   const lastClose = [...history].reverse().find(r => r[1] != null)
   const lastSameDay = [...history].reverse().find(r => r[3] != null)
-  const latest = spec.kind === 'otc' || (spec.kind === 'lof' && !quote && !lastClose)
+  const closeDate = session.date ?? lastClose?.[0] ?? null
+  const close = session.close ?? lastClose?.[1] ?? null
+  const iopv = session.source === 'quote' ? session.iopv : null
+  const latest = spec.kind === 'otc' || (spec.kind === 'lof' && !close)
     ? { nav, navDate, purchase: lastNav?.purchase ?? prevLatest.purchase ?? null, redeem: lastNav?.redeem ?? prevLatest.redeem ?? null }
     : {
-        date: quote?.date ?? lastClose?.[0] ?? null,
-        close: quote?.close ?? lastClose?.[1] ?? null,
-        iopv: quote?.iopv ?? null,
-        premiumIopv: quote ? premiumOf(quote.close, quote.iopv) : null,
+        date: closeDate,
+        close,
+        iopv,
+        premiumIopv: premiumOf(close, iopv),
         nav,
         navDate,
-        navPremium: premiumOf(quote?.close ?? lastClose?.[1], nav),
+        navPremium: premiumOf(close, nav),
         // 最近一个「收盘与净值同日」的溢价（L-112 口径）
         premium: lastSameDay?.[3] ?? null,
         premiumDate: lastSameDay?.[0] ?? null,
         purchase: lastNav?.purchase ?? prevLatest.purchase ?? null,
         redeem: lastNav?.redeem ?? prevLatest.redeem ?? null,
+        quoteSource: session.source,
       }
+  const stale = !!(expectedAsOf && closeDate && closeDate < expectedAsOf)
   return {
     code: spec.code,
     name: quote?.name ?? previous?.name ?? spec.name ?? null,
@@ -141,5 +173,6 @@ export function buildFundEntry(spec, { daily = [], navs = [], quote = null, prev
     market: spec.market,
     latest,
     history,
+    ...(stale ? { stale: true } : {}),
   }
 }

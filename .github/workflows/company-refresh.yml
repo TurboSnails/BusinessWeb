@@ -86,14 +86,23 @@ jobs:
         # company-refs.json（公司名、评级、价格锚点）由公司数据派生；行情变了要一起重建再提交，
         # 否则仓库里的副本落后于行情，每次本地构建都会冒出几百行与改动无关的 diff。
         run: node scripts/build-company-index.mjs
-      - name: Refresh FX, cross-border funds and corporate actions
+      # 以下三步彼此隔离：任一失败（continue-on-error）不挡 Validate / Publish，已成功的公司行情仍可提交。
+      - name: Refresh FX rates
         if: env.SKIP != '1'
-        # 公司行动必须在 build-company-index 之后：主数据刚重建，按最新 1661 只股票轮换刷新。
-        run: |
-          set -euo pipefail
-          node scripts/fx-rates.mjs
-          node scripts/qdii-funds.mjs
-          node scripts/corporate-actions.mjs
+        continue-on-error: true
+        timeout-minutes: 10
+        run: node scripts/fx-rates.mjs
+      - name: Refresh QDII / cross-border funds
+        if: env.SKIP != '1'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: node scripts/qdii-funds.mjs
+      - name: Refresh corporate actions
+        if: env.SKIP != '1'
+        # 必须在 build-company-index 之后：主数据刚重建，按最新股票池轮换刷新。
+        continue-on-error: true
+        timeout-minutes: 30
+        run: node scripts/corporate-actions.mjs
       - name: Validate research data
         if: env.SKIP != '1'
         run: npx vitest run src/data

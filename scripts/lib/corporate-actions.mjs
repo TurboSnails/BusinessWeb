@@ -12,7 +12,10 @@
 //   分红金额是 Yahoo 按之后的拆股调整过的每股金额（与 portfolio-prices 同口径），币种是 Yahoo 的报价币种。
 // 格式（按证券主数据主键）：
 //   { ccy, s: [[除权日, 分子, 分母]]（全部拆股 / 送转，1 股变 分子/分母 股）, d: [[除息日, 每股金额]]（最近 5 年）,
-//     ttm: 近 365 天每股分红合计, checkedAt: 最近一次核对日, err?: 最近一次失败原因（保留上次成功的事件） }
+//     ttm: 近 365 天每股分红合计,
+//     lastSuccessfulAt: 最近一次成功拉取日, attemptedAt: 最近一次尝试日,
+//     checkedAt: 与 lastSuccessfulAt 同义（旧字段，兼容读取）,
+//     err?: 最近一次失败原因（保留上次成功的事件；失败不改 lastSuccessfulAt） }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 export const DIVIDEND_YEARS = 5
@@ -51,16 +54,29 @@ export function buildEntry(parsed, today) {
   const yearAgo = minusDays(today, 365)
   const d = parsed.dividends.filter(([date]) => date >= since)
   const ttm = round6(parsed.dividends.filter(([date]) => date > yearAgo && date <= today).reduce((s, [, a]) => s + a, 0))
-  return { ccy: parsed.ccy, s: parsed.splits, d, ttm, checkedAt: today }
+  return {
+    ccy: parsed.ccy,
+    s: parsed.splits,
+    d,
+    ttm,
+    lastSuccessfulAt: today,
+    attemptedAt: today,
+    checkedAt: today,
+  }
+}
+
+/** 成功核对日：优先 lastSuccessfulAt，兼容旧文件只有 checkedAt */
+export function successfulAt(entry) {
+  return entry?.lastSuccessfulAt ?? entry?.checkedAt ?? ''
 }
 
 /**
- * 本次要刷新的证券：没条目的优先，其次按 checkedAt 从旧到新，超过 ttlDays 才刷新；最多 budget 只。
- * 失败过的（有 err）按它的 checkedAt 排，不会每次都卡在前面。
+ * 本次要刷新的证券：没条目的优先，其次按成功核对日从旧到新，超过 ttlDays 才刷新；最多 budget 只。
+ * 失败只改 attemptedAt，不推进成功日，所以不会靠失败把「最旧」刷掉。
  */
 export function pickDue(ids, previous, today, { ttlDays = 5, budget = Infinity } = {}) {
   const cutoff = minusDays(today, ttlDays)
-  const age = id => previous?.[id]?.checkedAt ?? ''
+  const age = id => successfulAt(previous?.[id])
   return ids
     .filter(id => !previous?.[id] || age(id) <= cutoff)
     .sort((a, b) => age(a).localeCompare(age(b)) || a.localeCompare(b))
@@ -77,7 +93,7 @@ export function splitFactor(entry, from, to = '9999-12-31') {
   return f
 }
 
-/** 覆盖统计：总数、已核对、有拆股、有分红、失败 */
+/** 覆盖统计：总数、已核对、有拆股、有分红、失败；oldestCheck 只看成功日 */
 export function coverage(data, ids) {
   const rows = ids.map(id => data[id]).filter(Boolean)
   return {
@@ -87,6 +103,6 @@ export function coverage(data, ids) {
     withSplits: rows.filter(r => r.s.length).length,
     withDividends: rows.filter(r => r.d.length).length,
     errors: rows.filter(r => r.err).length,
-    oldestCheck: rows.map(r => r.checkedAt).filter(Boolean).sort()[0] ?? null,
+    oldestCheck: rows.map(r => successfulAt(r)).filter(Boolean).sort()[0] ?? null,
   }
 }

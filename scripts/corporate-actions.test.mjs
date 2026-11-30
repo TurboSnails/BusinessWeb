@@ -85,7 +85,28 @@ test('生产脚本：写带外壳的文件；失败保留上次事件并记 err�
     assert.deepEqual(Object.keys(env2.securities), ['US.NVDA'])
     assert.deepEqual(env2.securities['US.NVDA'].s, [['2024-06-10', 10, 1]])
     assert.equal(env2.securities['US.NVDA'].err, 'HTTP 500')
+    assert.equal(env2.securities['US.NVDA'].lastSuccessfulAt, '2026-11-30')
+    assert.equal(env2.securities['US.NVDA'].checkedAt, '2026-11-30')
+    assert.equal(env2.securities['US.NVDA'].attemptedAt, '2026-12-08')
     assert.equal(env2.status, 'partial')
     assert.equal(coverage(env2.securities, ['US.NVDA']).errors, 1)
+    // asOf / oldestCheck 只看成功日，失败不得推进
+    assert.equal(env2.asOf, '2026-11-30')
+    assert.equal(env2.coverage.oldestCheck, '2026-11-30')
   } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('最旧条目失败：coverage.oldestCheck 只看 lastSuccessfulAt，attemptedAt 再新也不算', () => {
+  const data = {
+    'US.OLD': {
+      ccy: 'USD', s: [], d: [], ttm: 0,
+      lastSuccessfulAt: '2026-11-10', checkedAt: '2026-11-10', attemptedAt: '2026-11-30', err: 'HTTP 500',
+    },
+    'US.NEW': {
+      ccy: 'USD', s: [], d: [], ttm: 0,
+      lastSuccessfulAt: '2026-11-28', checkedAt: '2026-11-28', attemptedAt: '2026-11-28',
+    },
+  }
+  assert.equal(coverage(data, ['US.OLD', 'US.NEW']).oldestCheck, '2026-11-10')
+  assert.equal(coverage(data, ['US.OLD', 'US.NEW']).errors, 1)
 })

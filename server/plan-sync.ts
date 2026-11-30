@@ -32,6 +32,20 @@ const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 const DEFAULT_ORIGIN = 'https://business-web-black.vercel.app'
 /** document 使用 v3 上限，另留 1 KiB 包装开销。 */
 const MAX_WRAPPER_BYTES = MAX_PLAN_V3_BYTES + 1024
+/** 旧库 CHECK/RPC 上限（202611140002）；撞上时提示执行新迁移。 */
+const LEGACY_DB_PAYLOAD_BYTES = 524_288
+export const PLAN_PAYLOAD_LIMIT_V3_MIGRATION = '202612010001_plan_payload_limit_v3.sql'
+
+function looksLikePayloadLimitRejection(bodyText: string): boolean {
+  const t = bodyText.toLowerCase()
+  return (
+    t.includes('invalid plan payload')
+    || t.includes('octet_length')
+    || t.includes('businessweb_plan_snapshot_payload')
+    || t.includes('check constraint')
+    || t.includes('23514')
+  )
+}
 
 function header(req: Request, name: string): string {
   const v = req.headers[name] ?? req.headers[name.toLowerCase()]
@@ -277,7 +291,25 @@ export function createPlanSyncHandler(deps: PlanSyncDeps) {
         redirect: 'error',
         body: JSON.stringify({ expected_revision: expectedRevision, next_payload: nextDocument }),
       })
-      if (!upstream.ok) return res.status(502).json({ error: '数据库暂时不可用，请检查服务配置' })
+      if (!upstream.ok) {
+        let errText = ''
+        try {
+          const u = upstream as { text?: () => Promise<string>; json?: () => Promise<unknown> }
+          if (typeof u.text === 'function') errText = await u.text()
+          else if (typeof u.json === 'function') errText = JSON.stringify(await u.json())
+        } catch {
+          /* 固定错误即可 */
+        }
+        const overLegacy = nextDocument != null && documentBytes(nextDocument) > LEGACY_DB_PAYLOAD_BYTES
+        if (overLegacy && looksLikePayloadLimitRejection(errText)) {
+          return res.status(413).json({
+            error: `云端计划容量仍是旧上限，请执行迁移 supabase/migrations/${PLAN_PAYLOAD_LIMIT_V3_MIGRATION}`,
+            code: 'needs-db-migration',
+            migration: PLAN_PAYLOAD_LIMIT_V3_MIGRATION,
+          })
+        }
+        return res.status(502).json({ error: '数据库暂时不可用，请检查服务配置' })
+      }
       const data: unknown = await upstream.json()
       if (data === null) {
         // CAS 冲突：再读当前 revision，不回显金额

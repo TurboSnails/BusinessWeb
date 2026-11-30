@@ -51,4 +51,31 @@ describe('holdingMath', () => {
     expect(perSharePrice('80.00', '10')).toBe('8')
     expect(perSharePrice('100.00', '10')).toBe('10')
   })
+
+  it('汇率变动：成本日 6、现价日 7 时真实人民币盈亏 220，pnlCnyFen 只给按当前汇率折算的 140', () => {
+    // 成本 80 USD @6 = 480 CNY；市值 100 USD @7 = 700 CNY → 真实人民币盈亏 220
+    const trueCnyPnlFen = 70000n - 48000n
+    expect(trueCnyPnlFen).toBe(22000n)
+    const holding: Holding = {
+      currency: 'USD',
+      amount: '100.00',
+      cost: '80.00',
+      shares: '10',
+      // 模型只存当前折算汇率，成本也按它折 → 漏汇兑损益
+      fx: { rate: '7.00', asOf: '2026-11-14', source: 'cfets-ccpr' },
+    }
+    expect(pnlOriginalFen(holding)).toBe(2000n)
+    expect(
+      pnlCnyFen(
+        { value: { currency: 'CNY', amount: '700.00' }, asOf: '2026-11-14', source: 'manual', verifiedAt: NOW },
+        holding,
+      ),
+    ).toBe(14000n)
+    expect(
+      pnlCnyFen(
+        { value: { currency: 'CNY', amount: '700.00' }, asOf: '2026-11-14', source: 'manual', verifiedAt: NOW },
+        holding,
+      ),
+    ).not.toBe(trueCnyPnlFen)
+  })
 })

@@ -120,7 +120,8 @@ export function PortfolioView({ doc }: { doc: PlanDocument }): JSX.Element {
                   <th scope="col">原币市值</th>
                   <th scope="col">成本</th>
                   <th scope="col">份额</th>
-                  <th scope="col">人民币盈亏</th>
+                  <th scope="col">原币盈亏</th>
+                  <th scope="col">按当前汇率折算</th>
                 </tr>
               </thead>
               <tbody>
@@ -135,6 +136,15 @@ export function PortfolioView({ doc }: { doc: PlanDocument }): JSX.Element {
                       </td>
                       <td className="ip-num">{h.holding?.cost ?? '—'}</td>
                       <td className="ip-num">{h.holding?.shares ?? '—'}</td>
+                      <td
+                        className={
+                          h.pnl.pnlOriginalFen == null ? undefined : h.pnl.pnlOriginalFen < 0n ? 'is-down' : 'is-up'
+                        }
+                      >
+                        {h.pnl.pnlOriginalFen == null
+                          ? '—'
+                          : `${signedFen(h.pnl.pnlOriginalFen)}${h.holding ? ` ${h.holding.currency}` : ''}`}
+                      </td>
                       <td className={h.pnlCnyFen == null ? undefined : h.pnlCnyFen < 0n ? 'is-down' : 'is-up'}>
                         {signedFen(h.pnlCnyFen)}
                       </td>
@@ -143,6 +153,9 @@ export function PortfolioView({ doc }: { doc: PlanDocument }): JSX.Element {
               </tbody>
             </table>
           )}
+          <p className="ip-muted">
+            「按当前汇率折算」= 原币盈亏 × 当前折算汇率，不含汇兑损益，不要当成人民币盈亏（成本日汇率不同时两者会差一截）。
+          </p>
           {view.inferred.length > 0 && (
             <p className="ip-muted">
               按证券交易地、公司库行业或名称推断的：{view.inferred.join('、')}。不对的话，在「配置类别」里逐行改标注。

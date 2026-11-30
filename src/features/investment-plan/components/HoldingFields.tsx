@@ -13,7 +13,14 @@ import {
   candidateVenue,
   type SectorLookup,
 } from '../exposure'
-import { formatFxRate, holdingFxFromRate, markFromHolding, pnlCnyFen, perSharePrice } from '../holdingMath'
+import {
+  formatFxRate,
+  holdingFxFromRate,
+  markFromHolding,
+  pnlCnyFen,
+  pnlOriginalFen,
+  perSharePrice,
+} from '../holdingMath'
 import { fenToYuan, normalizeYuanInput } from '../money'
 import type {
   Allocation,
@@ -112,15 +119,24 @@ export function HoldingDetailFields({
   const [shares, setShares] = useState(h?.shares ?? '')
   const [asOf, setAsOf] = useState(row.mark.asOf ?? today)
   const [manualRate, setManualRate] = useState(h?.fx?.source === 'manual' ? h.fx.rate : '')
+  const [forceStaleFx, setForceStaleFx] = useState(false)
+  const [pendingFxHint, setPendingFxHint] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
   const avg = h?.cost && h.shares ? perSharePrice(h.cost, h.shares) : null
   const last = h?.amount && h.shares ? perSharePrice(h.amount, h.shares) : null
-  const pnlFen = pnlCnyFen(row.mark, h)
+  const atCurrentFxFen = pnlCnyFen(row.mark, h)
+  const originalPnlFen = pnlOriginalFen(h)
+  const signedYuan = (fen: bigint | null): string => {
+    if (fen === null) return '—'
+    const abs = fen < 0n ? -fen : fen
+    return `${fen > 0n ? '+' : fen < 0n ? '−' : ''}${fenToYuan(abs)}`
+  }
 
   const clearHolding = async (): Promise<void> => {
     setError('')
+    setPendingFxHint('')
     await onSave(null, row.mark)
   }
 
@@ -165,11 +181,22 @@ export function HoldingDetailFields({
             return
           }
           fx = holdingFxFromRate(rate, asOf || today, 'manual')
+          setPendingFxHint(`将用手填汇率 1 ${HOLDING_CCY_LABEL[currency]} = ${rate} 元（估值日 ${asOf || today}）落盘。`)
         } else {
-          const table = await loadFxTable()
-          const quote = cnyPer(table.data, currency, asOf || null)
+          const loaded = await loadFxTable()
+          if (loaded.freshness?.stale && !forceStaleFx) {
+            setError(
+              `汇率表已过期（asOf ${loaded.meta?.asOf ?? '未知'}）。请手填汇率，或勾选「确认使用过期汇率表」后再保存。`,
+            )
+            return
+          }
+          const quote = cnyPer(loaded.data, currency, asOf || null)
           if (!quote) {
-            setError(`汇率表没有 ${currency}`)
+            setError(
+              asOf
+                ? `汇率表没有不晚于 ${asOf} 的 ${currency} 中间价（可能早于历史首日，或该币种无历史）。请改估值日或手填汇率。`
+                : `汇率表没有 ${currency}`,
+            )
             return
           }
           const rate = formatFxRate(quote.cny)
@@ -178,8 +205,16 @@ export function HoldingDetailFields({
             return
           }
           const source = quote.source === 'identity' ? 'manual' : (quote.source as NonNullable<Holding['fx']>['source'])
-          fx = holdingFxFromRate(rate, (quote.date as Day) || asOf || today, source)
+          const fxDay = (quote.date as Day) || asOf || today
+          const matchNote =
+            quote.match === 'prior-session'
+              ? `（估值日 ${asOf} 无中间价，改用上一交易日 ${fxDay}）`
+              : `（汇率日 ${fxDay}）`
+          setPendingFxHint(`将用表内汇率 1 ${HOLDING_CCY_LABEL[currency]} = ${rate} 元${matchNote}落盘。`)
+          fx = holdingFxFromRate(rate, fxDay, source)
         }
+      } else {
+        setPendingFxHint('')
       }
       const holding: Holding = {
         currency,
@@ -194,6 +229,7 @@ export function HoldingDetailFields({
         return
       }
       await onSave(holding, marked.mark)
+      setForceStaleFx(false)
     } catch {
       setError('读取汇率表失败')
     } finally {
@@ -205,11 +241,15 @@ export function HoldingDetailFields({
     <div className="ip-holding-fields">
       <p className="ip-muted">
         原币明细可选。填了外币市值后点「保存并折算」，按统一汇率表写入人民币市值（仍可在上方改人民币市值）。
-        {h?.fx ? ` 当前汇率 1 ${HOLDING_CCY_LABEL[h.currency]} = ${h.fx.rate} 元（${fxSourceLabel(h.fx.source)}，${h.fx.asOf}）。` : ''}
+        {h?.fx ? ` 折算汇率 1 ${HOLDING_CCY_LABEL[h.currency]} = ${h.fx.rate} 元（${fxSourceLabel(h.fx.source)}，${h.fx.asOf}）。` : ''}
         {avg ? ` 均价 ${avg}。` : ''}
         {last ? ` 现价 ${last}。` : ''}
-        {pnlFen !== null ? ` 人民币盈亏 ${pnlFen >= 0n ? '+' : '−'}${fenToYuan(pnlFen < 0n ? -pnlFen : pnlFen)} 元。` : ''}
+        {originalPnlFen !== null ? ` 原币盈亏 ${signedYuan(originalPnlFen)} ${h?.currency ?? ''}。` : ''}
+        {atCurrentFxFen !== null
+          ? ` 按当前汇率折算 ${signedYuan(atCurrentFxFen)} 元（不含汇兑损益，不是人民币盈亏）。`
+          : ''}
       </p>
+      {pendingFxHint && <p className="ip-muted">{pendingFxHint}</p>}
       <label className="ip-field">
         <span>原币</span>
         <select value={currency} onChange={e => setCurrency(e.target.value as HoldingCurrency)}>
@@ -237,10 +277,16 @@ export function HoldingDetailFields({
         <input type="date" value={asOf} max={today} onChange={e => setAsOf(e.target.value)} />
       </label>
       {currency !== 'CNY' && (
-        <label className="ip-field">
-          <span>手填汇率（留空则用汇率表；1 原币 = ? 元）</span>
-          <input inputMode="decimal" value={manualRate} onChange={e => setManualRate(e.target.value)} placeholder="例如 7.10" />
-        </label>
+        <>
+          <label className="ip-field">
+            <span>手填汇率（留空则用汇率表；1 原币 = ? 元）</span>
+            <input inputMode="decimal" value={manualRate} onChange={e => setManualRate(e.target.value)} placeholder="例如 7.10" />
+          </label>
+          <label className="ip-check">
+            <input type="checkbox" checked={forceStaleFx} onChange={e => setForceStaleFx(e.target.checked)} />
+            <span>确认使用过期汇率表（默认拒绝自动折算）</span>
+          </label>
+        </>
       )}
       <div className="ip-actions">
         <button type="button" className="tool-btn ip-btn" disabled={busy} onClick={() => void save()}>

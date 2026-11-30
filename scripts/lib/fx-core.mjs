@@ -175,20 +175,40 @@ export function mergeHistory(previous, cfets, keepDays = 400) {
 }
 
 /**
- * 1 单位 currency 折合人民币。date 给出时按中间价历史取「不晚于 date 的最近一天」（没有历史的币种退回最新值，并在 exact=false 里说明）。
- * 返回 { cny, date, source, exact } 或 null（表里没有这个币种）。
+ * 1 单位 currency 折合人民币。
+ * - 不传 date：用表里最新值。
+ * - 传 date：只接受历史里「不晚于 date」的观测；命中当日 → exact:true / match:'exact'；
+ *   命中更早的交易日（常见：估值日是周末/假日，取上一交易日中间价）→ exact:false / match:'prior-session'；
+ *   请求日早于历史首日、或该币种没有覆盖到该日的历史 → 返回 null（不可用，绝不拿今天的最新价冒充历史日）。
+ * 返回 { cny, date, source, exact, match } 或 null。
  */
 export function cnyPer(table, currency, date = null) {
-  if (currency === 'CNY') return { cny: 1, date: date ?? table?.date ?? null, source: 'identity', exact: true }
+  if (currency === 'CNY') {
+    return { cny: 1, date: date ?? table?.date ?? null, source: 'identity', exact: true, match: 'exact' }
+  }
   const latest = table?.rates?.[currency]
-  if (date && table?.history?.series?.[currency]) {
-    const { dates, series } = table.history
-    for (let i = dates.length - 1; i >= 0; i--) {
-      if (dates[i] <= date && series[currency][i] != null) return { cny: series[currency][i], date: dates[i], source: 'cfets-ccpr', exact: dates[i] === date }
+  if (date) {
+    const series = table?.history?.series?.[currency]
+    const dates = table?.history?.dates
+    if (Array.isArray(dates) && Array.isArray(series)) {
+      for (let i = dates.length - 1; i >= 0; i--) {
+        if (dates[i] <= date && series[i] != null) {
+          const exact = dates[i] === date
+          return {
+            cny: series[i],
+            date: dates[i],
+            source: 'cfets-ccpr',
+            exact,
+            match: exact ? 'exact' : 'prior-session',
+          }
+        }
+      }
     }
+    // 没有「不晚于请求日」的历史点：不可用（含请求日早于首日、或该币种根本没历史）
+    return null
   }
   if (!latest) return null
-  return { cny: latest.cny, date: latest.date, source: latest.source, exact: !date || latest.date === date }
+  return { cny: latest.cny, date: latest.date, source: latest.source, exact: true, match: 'exact' }
 }
 
 /**
@@ -196,13 +216,17 @@ export function cnyPer(table, currency, date = null) {
  * 返回 { rate, date（两边较早的日期）, sources, exact } 或 null。
  */
 export function fxRate(table, from, to, { date = null } = {}) {
-  if (from === to) return { rate: 1, date: date ?? table?.date ?? null, sources: ['identity'], exact: true }
+  if (from === to) {
+    return { rate: 1, date: date ?? table?.date ?? null, sources: ['identity'], exact: true, match: 'exact' }
+  }
   const a = cnyPer(table, from, date)
   const b = cnyPer(table, to, date)
   if (!a || !b) return null
   const dates = [a.date, b.date].filter(Boolean).sort()
   const sources = [...new Set([a.source, b.source].filter(s => s !== 'identity'))]
-  return { rate: a.cny / b.cny, date: dates[0] ?? null, sources, exact: a.exact && b.exact }
+  const exact = a.exact && b.exact
+  const match = a.match === 'exact' && b.match === 'exact' ? 'exact' : 'prior-session'
+  return { rate: a.cny / b.cny, date: dates[0] ?? null, sources, exact, match }
 }
 
 /** 金额换算：amount（from 币种）→ to 币种；表里缺币种时返回 null */

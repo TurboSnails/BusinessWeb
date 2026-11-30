@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { QDII_UNIVERSE, buildFundEntry, mergeFundHistory, parseEastmoneyNav, parseTencentKline, parseTencentQuote } from './lib/qdii-funds.mjs'
+import { QDII_UNIVERSE, buildFundEntry, mergeFundHistory, parseEastmoneyNav, parseTencentKline, parseTencentQuote, settleSessionQuote } from './lib/qdii-funds.mjs'
 import { run } from './qdii-funds.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname
@@ -29,10 +29,23 @@ function qtFields({ name = '标普500ETF博时', close = '2.558', time = '202611
   return f
 }
 
-test('腾讯行情字段位置：IOPV 是第 78 项、最新净值是第 81 项', () => {
+test('腾讯行情字段位置：IOPV 是第 78 项、最新净值是第 81 项；字段 30 带时分秒', () => {
   const q = parseTencentQuote(qtFields())
-  assert.deepEqual(q, { name: '标普500ETF博时', date: '2026-11-30', close: 2.558, iopv: 2.3139, vendorPremiumPct: 10.55, latestNav: 2.3144 })
+  assert.deepEqual(q, {
+    name: '标普500ETF博时', date: '2026-11-30', hhmmss: 161447, last: 2.558, close: 2.558,
+    iopv: 2.3139, vendorPremiumPct: 10.55, latestNav: 2.3144,
+  })
   assert.throws(() => parseTencentQuote(['1', 'x']), /字段不足/)
+})
+
+test('收盘后且与日线同日才采信行情最新价；盘中或日期不符改用日线并清空 IOPV', () => {
+  const daily = [['2026-11-27', 2.543], ['2026-11-30', 2.558]]
+  const afterClose = settleSessionQuote(parseTencentQuote(qtFields({ time: '20261130150100' })), daily)
+  assert.deepEqual(afterClose, { date: '2026-11-30', close: 2.558, iopv: 2.3139, source: 'quote' })
+  const midday = settleSessionQuote(parseTencentQuote(qtFields({ time: '20261130103000', close: '2.600' })), daily)
+  assert.deepEqual(midday, { date: '2026-11-30', close: 2.558, iopv: null, source: 'daily' })
+  const mismatch = settleSessionQuote(parseTencentQuote(qtFields({ time: '20261129160100', close: '2.500' })), daily)
+  assert.deepEqual(mismatch, { date: '2026-11-30', close: 2.558, iopv: null, source: 'daily' })
 })
 
 test('日线与净值解析', () => {
@@ -55,12 +68,18 @@ test('同日溢价 = 收盘 ÷ 同一估值日净值 − 1；净值未公布的�
   assert.deepEqual(h[1], ['2026-11-27', 2.543, 2.3144, Math.round((2.543 / 2.3144 - 1) * 1e6) / 1e6, null])
   assert.deepEqual(h[2], ['2026-11-30', 2.558, null, null, 2.3139])
   const spec = QDII_UNIVERSE.find(f => f.code === '513500')
-  const e = buildFundEntry(spec, { daily: [['2026-11-27', 2.543], ['2026-11-30', 2.558]], navs: [{ date: '2026-11-27', nav: 2.3144, purchase: '暂停申购', redeem: '场内卖出' }], quote: parseTencentQuote(qtFields()), previous: { history: prev } })
+  const e = buildFundEntry(spec, {
+    daily: [['2026-11-27', 2.543], ['2026-11-30', 2.558]],
+    navs: [{ date: '2026-11-27', nav: 2.3144, purchase: '暂停申购', redeem: '场内卖出' }],
+    quote: parseTencentQuote(qtFields({ time: '20261130160100' })),
+    previous: { history: prev },
+  })
   assert.equal(e.latest.premiumDate, '2026-11-27')
   assert.equal(e.latest.premium, Math.round((2.543 / 2.3144 - 1) * 1e6) / 1e6)
   assert.equal(e.latest.premiumIopv, Math.round((2.558 / 2.3139 - 1) * 1e6) / 1e6)
   assert.equal(e.latest.navDate, '2026-11-27')
   assert.equal(e.latest.purchase, '暂停申购')
+  assert.equal(e.latest.quoteSource, 'quote')
   const otc = buildFundEntry(QDII_UNIVERSE.find(f => f.code === '050025'), { navs: [{ date: '2026-11-27', nav: 5.2846, purchase: '暂停申购', redeem: '开放赎回' }] })
   assert.deepEqual(otc.latest, { nav: 5.2846, navDate: '2026-11-27', purchase: '暂停申购', redeem: '开放赎回' })
   assert.equal(otc.name, '博时标普500ETF联接A')
@@ -74,7 +93,7 @@ function fakeFetch({ failCode = null } = {}) {
     if (m) {
       if (m[2] === failCode || m[2] === '160213') return { ok: false, status: 500, text: async () => '' }
       const sym = m[1] + m[2]
-      return ok({ data: { [sym]: { day: [['2026-11-27', '1', '2.543', '1', '1', '1'], ['2026-11-30', '1', '2.558', '1', '1', '1']], qt: { [sym]: qtFields() } } } })
+      return ok({ data: { [sym]: { day: [['2026-11-27', '1', '2.543', '1', '1', '1'], ['2026-11-30', '1', '2.558', '1', '1', '1']], qt: { [sym]: qtFields({ time: '20261130160100' }) } } } })
     }
     const n = /fundCode=(\d{6})/.exec(u)
     if (n) return ok({ Data: { LSJZList: [{ FSRQ: '2026-11-27', DWJZ: '2.3144', LJJZ: '4.6', SGZT: '暂停申购', SHZT: '场内卖出' }] } })
@@ -101,5 +120,46 @@ test('生产脚本：写带外壳的 qdii-funds.json；单只失败保留旧条�
     assert.equal(env2.status, 'partial')
     assert.equal(env2.funds.find(f => f.code === '159941').latest.close, 2.558)
     assert.match(env2.failures[0], /^159941：腾讯行情/)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+function fakeFetchLagOne({ lagCode }) {
+  return async url => {
+    const u = String(url)
+    const ok = body => ({ ok: true, status: 200, text: async () => JSON.stringify(body) })
+    const m = /param=(sh|sz)(\d{6})/.exec(u)
+    if (m) {
+      const sym = m[1] + m[2]
+      const day = m[2] === lagCode
+        ? [['2026-11-27', '1', '2.543', '1', '1', '1']]
+        : [['2026-11-27', '1', '2.543', '1', '1', '1'], ['2026-11-30', '1', '2.558', '1', '1', '1']]
+      const time = m[2] === lagCode ? '20261127160100' : '20261130160100'
+      return ok({ data: { [sym]: { day, qt: { [sym]: qtFields({ time, close: m[2] === lagCode ? '2.543' : '2.558' }) } } } })
+    }
+    const n = /fundCode=(\d{6})/.exec(u)
+    if (n) return ok({ Data: { LSJZList: [{ FSRQ: '2026-11-27', DWJZ: '2.3144', LJJZ: '4.6', SGZT: '暂停申购', SHZT: '场内卖出' }] } })
+    throw new Error(`unexpected ${u}`)
+  }
+}
+
+test('落后应到交易日的单只标 stale，整份 status=partial', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'qdii-stale-'))
+  const universe = QDII_UNIVERSE.filter(f => ['513500', '159941'].includes(f.code))
+  try {
+    const out = join(dir, 'qdii-funds.json')
+    const r = await run({
+      fetchImpl: fakeFetchLagOne({ lagCode: '159941' }),
+      out,
+      log: () => {},
+      sleep: async () => {},
+      universe,
+    })
+    assert.equal(r.status, 'partial')
+    assert.equal(r.staleCount, 1)
+    const env = JSON.parse(readFileSync(out, 'utf8'))
+    assert.equal(env.status, 'partial')
+    assert.equal(env.asOf, '2026-11-30')
+    assert.equal(env.funds.find(f => f.code === '159941').stale, true)
+    assert.equal(env.funds.find(f => f.code === '513500').stale, undefined)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })

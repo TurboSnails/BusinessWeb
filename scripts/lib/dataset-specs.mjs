@@ -281,7 +281,9 @@ const corporateActionsSpec = {
     'securities.*.s[]': '[YYYY-MM-DD 除权日, 分子, 分母]（1 股变 分子/分母 股）',
     'securities.*.d[]': '[YYYY-MM-DD 除息日, 每股金额（ccy 币种，已按之后拆股调整）]',
     'securities.*.ttm': '每股金额（ccy 币种，近 365 天合计）',
-    'securities.*.checkedAt': 'YYYY-MM-DD（最近一次向来源核对的日期）',
+    'securities.*.checkedAt': 'YYYY-MM-DD（最近一次成功核对日；兼容旧字段）',
+    'securities.*.lastSuccessfulAt': 'YYYY-MM-DD（最近一次成功拉取；失败不推进）',
+    'securities.*.attemptedAt': 'YYYY-MM-DD（最近一次尝试，含失败）',
   },
   derive: body => ({
     asOf: body?.coverage?.oldestCheck ?? null,

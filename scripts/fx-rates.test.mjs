@@ -88,10 +88,18 @@ test('历史合并：新值覆盖同日、按自然日滚动保留；按日期�
   assert.deepEqual(merged.series.HKD, [0.85582, 0.8558, 0.85656])
   assert.deepEqual(merged.series.USD, [6.7096, 6.7075, 6.708])
   const table = { date: '2026-11-30', rates: { USD: { cny: 6.708, date: '2026-11-30', source: 'cfets-ccpr' }, HKD: { cny: 0.85656, date: '2026-11-30', source: 'cfets-ccpr' }, INR: { cny: 0.0727, date: '2026-11-30', source: 'ecb' } }, history: merged }
-  assert.deepEqual(cnyPer(table, 'HKD', '2026-11-28'), { cny: 0.8558, date: '2026-11-27', source: 'cfets-ccpr', exact: false })
-  assert.equal(cnyPer(table, 'HKD', '2026-11-27').exact, true)
-  // 没有历史的币种按日期查退回最新值，并标 exact=false
-  assert.equal(cnyPer(table, 'INR', '2026-11-27').exact, false)
+  assert.deepEqual(cnyPer(table, 'HKD', '2026-11-28'), {
+    cny: 0.8558, date: '2026-11-27', source: 'cfets-ccpr', exact: false, match: 'prior-session',
+  })
+  assert.deepEqual(cnyPer(table, 'HKD', '2026-11-27'), {
+    cny: 0.8558, date: '2026-11-27', source: 'cfets-ccpr', exact: true, match: 'exact',
+  })
+  // 请求日早于历史首日 / 无该币种历史 → 不可用（绝不拿最新价冒充）
+  assert.equal(cnyPer(table, 'HKD', '2026-11-01'), null)
+  assert.equal(cnyPer(table, 'INR', '2026-11-27'), null)
+  // 未来日期：仍可取到不晚于该日的最近观测（表内最新日）
+  assert.equal(cnyPer(table, 'USD', '2099-01-01').date, '2026-11-30')
+  assert.equal(cnyPer(table, 'USD', '2099-01-01').match, 'prior-session')
   assert.equal(fxRate(table, 'CNY', 'CNY').rate, 1)
   assert.equal(fxRate(table, 'XYZ', 'CNY'), null)
   assert.ok(Math.abs(fxRate(table, 'USD', 'HKD', { date: '2026-11-26' }).rate - 6.7096 / 0.85582) < 1e-9)

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createPlanSyncHandler } from './plan-sync'
-import { createEmptyPlan } from '../src/features/investment-plan/types'
+import { createPlanSyncHandler, PLAN_PAYLOAD_LIMIT_V3_MIGRATION } from './plan-sync'
+import { largeRawDocument } from '../src/features/investment-plan/largePlan.fixture'
+import { createEmptyPlan, MAX_PLAN_V2_BYTES } from '../src/features/investment-plan/types'
 import { parsePlanDocument } from '../src/features/investment-plan/validation'
 import { parsePlanDocument as parseV1PlanDocument } from '../src/features/investment-plan/validation.v1.fixture'
 import { parsePlanDocument as parseV2PlanDocument } from '../src/features/investment-plan/validation.v2.fixture'
@@ -251,6 +252,34 @@ describe('plan-sync', () => {
     expect(r.code).toBe(502)
     expect(JSON.stringify(r.body)).not.toContain(TOKEN)
     expect(JSON.stringify(r.body)).not.toContain('secret')
+  })
+
+  it('旧库 payload 上限拒绝大计划 → 413 + 迁移文件名，不是 502', async () => {
+    const raw = largeRawDocument(3, MAX_PLAN_V2_BYTES, 200)
+    const parsed = parsePlanDocument(JSON.stringify(raw))
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) return
+    const fetchImpl = vi.fn(async () => ({
+      ok: false,
+      status: 400,
+      text: async () => JSON.stringify({ code: 'P0001', message: 'invalid plan payload' }),
+    }))
+    const h = createPlanSyncHandler({ env: ENV, fetch: fetchImpl as unknown as typeof fetch })
+    const r = res()
+    await h(
+      req({
+        method: 'PUT',
+        headers: { 'content-type': 'application/json', 'if-match': '"0"', 'x-plan-max-schema-version': '3' },
+        body: { schemaVersion: 1, document: parsed.value },
+      }),
+      r,
+    )
+    expect(r.code).toBe(413)
+    expect(r.body).toEqual({
+      error: `云端计划容量仍是旧上限，请执行迁移 supabase/migrations/${PLAN_PAYLOAD_LIMIT_V3_MIGRATION}`,
+      code: 'needs-db-migration',
+      migration: PLAN_PAYLOAD_LIMIT_V3_MIGRATION,
+    })
   })
 
   it('旧客户端用原 v1 parser 完成 GET → PUT → GET；云端原样保存 v1', async () => {

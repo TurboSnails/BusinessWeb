@@ -14,6 +14,8 @@ const entrySchema = z.object({
   d: z.array(z.tuple([z.string().regex(ISO_DATE), z.number().positive()])),
   ttm: z.number().nonnegative().nullable(),
   checkedAt: z.string().regex(ISO_DATE),
+  lastSuccessfulAt: z.string().regex(ISO_DATE).optional(),
+  attemptedAt: z.string().regex(ISO_DATE).optional(),
   err: z.string().optional(),
 })
 

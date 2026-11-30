@@ -66,11 +66,13 @@ export async function run({ fetchImpl = fetch, out = DEFAULT_OUT, log = console.
           // LOF 没有场内行情是常态（160213），只记净值；ETF 取不到行情算失败
           if (spec.kind === 'etf') throw new Error(`腾讯行情：${e.message}`)
         }
+        if (spec.kind === 'etf' && !daily.length) throw new Error('腾讯日线为空')
         await sleep(300)
       }
       const navs = await fetchNavs(fetchImpl, spec.code, (prev?.history?.length ?? 0) >= 40 ? 1 : 4, sleep)
       if (!navs.length) throw new Error('天天基金没有净值')
       navAt = new Date().toISOString()
+      // 先推一遍拿 asOf 候选；整份 expectedAsOf 在循环后取全体最新收盘日
       const entry = buildFundEntry(spec, { daily, navs, quote, previous: prev })
       funds.push(entry)
       const l = entry.latest
@@ -97,14 +99,21 @@ export async function run({ fetchImpl = fetch, out = DEFAULT_OUT, log = console.
     funds,
   }
   const asOf = funds.map(f => f.latest?.date).filter(Boolean).sort().at(-1) ?? null
+  // 按应到交易日（本批最新收盘日）给落后单只标 stale，并重算条目
+  const stamped = funds.map(f => {
+    if (!asOf || !f.latest?.date || f.latest.date >= asOf || f.kind === 'otc') return f
+    return { ...f, stale: true }
+  })
+  payload.funds = stamped
   const source = [
     { id: 'tencent-quote', url: `${KLINE}?param={sh|sz}{code},day,,,80,`, fetchedAt: klineAt },
     { id: 'eastmoney-fund-nav', url: `${LSJZ}?fundCode={code}`, fetchedAt: navAt },
   ]
-  const status = failures.length ? 'partial' : 'complete'
+  const staleCount = stamped.filter(f => f.stale).length
+  const status = failures.length || staleCount ? 'partial' : 'complete'
   const written = writeDatasetFile(out, payload, { asOf, source, status })
-  log(`${written ? '已写入' : '内容未变'} ${out}：${funds.length} 只，失败 ${failures.length}，asOf ${asOf}，status=${status}`)
-  return { ok: true, written, status, failures }
+  log(`${written ? '已写入' : '内容未变'} ${out}：${stamped.length} 只，失败 ${failures.length}，stale ${staleCount}，asOf ${asOf}，status=${status}`)
+  return { ok: true, written, status, failures, staleCount }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
