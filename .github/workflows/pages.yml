@@ -52,7 +52,6 @@ jobs:
       - run: npm run test:scripts
       - run: npm run test:valuation-server
       - run: npm run test:knowledge
-      - run: npm run test:train-worker
       - run: npm ci --prefix obsidian-plugin
       - run: npm test -- --run --config vitest.sync.config.ts
       - run: npm run typecheck --prefix obsidian-plugin
@@ -76,6 +75,8 @@ jobs:
           VITE_SUPABASE_ANON_KEY: sb_publishable_CFCGBLTX_TjBesEHPJxE4Q_66VGzCQm
       # 线上对找不到的地址返回首页 HTML，失效的站内链接从外面看不出来，所以在产物上检查
       - run: node scripts/check-links.mjs --base /BusinessWeb/
+      # Train 提醒 Worker 的测试要用 train/notes-site 的依赖（build:pages 里的 build-train 会装好），所以放在构建之后
+      - run: npm run test:train-worker
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
