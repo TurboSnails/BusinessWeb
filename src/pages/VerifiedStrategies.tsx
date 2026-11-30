@@ -9,6 +9,7 @@ import SectorRotationStudy from '../features/strategy-lab/SectorRotationStudy'
 import StyleRotationStudy from '../features/strategy-lab/StyleRotationStudy'
 import ManagedFuturesStudy from '../features/strategy-lab/ManagedFuturesStudy'
 import StrategyOptimizeR2Study from '../features/strategy-lab/StrategyOptimizeR2Study'
+import EtfRotationCnStudy from '../features/strategy-lab/EtfRotationCnStudy'
 import RefillShadowRecord from '../features/strategy-lab/RefillShadowRecord'
 import { VERIFIED_OVERVIEW } from '../features/strategy-lab/verified-overview'
 import '../styles/combined-strategy.css'
@@ -20,7 +21,7 @@ import '../styles/verified.css'
 export const VERIFIED_LEAD =
   '预注册检验通过的策略放在这里。通过检验不等于写进仓位规则：下面每一项都没有加入综合策略。每个页签依次是：这是什么、优点与缺点（缺点就是没加入的理由）、建议、回测总览，最后是可展开的完整研究。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
 
-export type VerifiedTab = 'sector' | 'tilt' | 'style' | 'mf' | 'refill'
+export type VerifiedTab = 'sector' | 'tilt' | 'style' | 'mf' | 'refill' | 'etf-rotation'
 
 interface VerifiedItem {
   id: VerifiedTab
@@ -160,6 +161,30 @@ export const VERIFIED: VerifiedItem[] = [
     advice: '本页最值得跟踪的一项，2026-12 起已建前推影子记录（L-086），用 DBMF / KMLM 的实际收益代替模拟的管理期货。现在不改仓位，综合策略照旧；管理期货部分 2029-11 满 36 个月时判定，回补部分要等新的谷底触发满 3 段。',
     shadow: '2026-12 起每月初结算上个月：股票比例用上月末宏观攻守实际公布的档位，回补信号按研究原规则读标普日收盘，股票与持有用 SPY、管理期货用 DBMF / KMLM 各半、现金用 BIL，对比 R2、现行、现行 + 管理期货（不回补）与持有 SPY。判定事先写定（L-086 SPEC）：管理期货部分满 36 个月（2026-12 至 2029-11）时，「现行 + 管理期货」年化高于现行、回撤不深超过 1 个百分点、夏普不低于现行才算前推确认；回补部分满 3 段才判，任何一段 R2 比不回补少赚 5% 以上立即判不成立，不满 3 段最迟 2036-11-30 描述一次。2027-12、2028-12 只描述不判定。期内很可能一次回补都不触发，那时只能检验管理期货部分。',
   },
+  {
+    id: 'etf-rotation',
+    label: 'A 股 ETF 动量轮动',
+    anchor: 'lab-etf-rotation-cn',
+    Component: EtfRotationCnStudy,
+    ledger: 'L-092',
+    role: '人民币资金在 A 股、纳指、黄金、国债之间挑最强',
+    explain: '国内社区最流行的写法：在沪深 300、创业板、纳指、黄金四只 ETF 里，每天收盘看过去 25 个交易日谁涨得最稳最快（走势斜率 × 拟合度），第二天收盘全仓换到最强的那一只；四只都在走弱就换成国债。一次只持一只，平均每年换 17 次。',
+    pros: [
+      '2006–2026 年化 25.70%、最大回撤 −38.34%，持有沪深 300 只有 9.03% / −72.04%，五只等权 11.12% / −44.84%；事先写定的进攻型门槛与稳健性全部通过。',
+      '不是偶然：再晚一天换仓 21.82%、成本翻倍 21.47%，随机挪动换仓时点 p 0.0002；去掉纳指或黄金、只在两只 A 股指数间轮动仍远高于持有。',
+      '近期仍有效：2015 年起 24.12% 对持有 3.49%，2020 年起 21.29% 对 2.32%；换成真实 ETF 价格（2013-09 起）25.16% / −28.16%。',
+    ],
+    reasons: [
+      '资产池是社区事后挑的：大家选这四只，正是因为它们过去轮流走出过大行情；数据也都被站内其他研究看过，只能判「历史未证伪」，不是样本外确认。',
+      '和综合策略不是一回事：综合策略只决定美股放多少，这是人民币资金的跨资产轮动，口径不同，不能直接拼进去。',
+      '很激进，也不是年年赢：单只全仓、年化波动约 24%，最大回撤 −38% 比综合策略深得多；2009 年只涨 14.6%（沪深 300 涨 98.6%），2024 年只涨 1.6%（持有 18.2%），2026 年至今 −11.5%。',
+      '纳指 ETF 溢价是真实风险：513100 在 2025 年几乎全年、2026 年大部分时间暂停申购，2026 年平均溢价 9.4%、最高 25%；回测里真实 ETF 版本有一部分收益来自溢价扩大，以后可能亏回去。',
+      '优势在缩小：2023 年起对五只等权只领先约 4 个百分点；文献更看好的 12 个月动量版本时点检验不显著，与「A 股短期反转」的学术结论相反，原因还说不清。',
+    ],
+    adviceTag: '建议建影子记录（待你决定）',
+    advice: '目前站内 A 股唯一通过的进攻型写法，值得前推跟踪；建议从 2026-12 起每日记录信号与四只 ETF 的真实收益（含纳指溢价），一年后复盘，要你点头才建。现在不改任何仓位规则；真要用，先只拿一小部分 A 股仓位试，并避开溢价高时买纳指 ETF。',
+    shadow: '暂不建，等你决定。草案：2026-12 至 2027-11 每个 A 股交易日记录四只 ETF 的 25 日读数、当日入选、次日持仓，用 510300、159915、513100（记录溢价）、518880、511010 的真实收盘算收益，对比持有沪深 300 与五只等权，2027-12 复盘；判定条件在第一笔数据前写定。',
+  },
 ]
 
 const isTab = (v: string | null): v is VerifiedTab => VERIFIED.some(x => x.id === v)
@@ -224,7 +249,7 @@ export default function VerifiedStrategies(): JSX.Element {
       </header>
 
       <section className="vf-glance" aria-labelledby="verified-glance-title" data-testid="verified-glance">
-        <h2 id="verified-glance-title" className="vf-glance__title">五项一览</h2>
+        <h2 id="verified-glance-title" className="vf-glance__title">{VERIFIED.length} 项一览</h2>
         <TableWrap label="通过检验的策略一览">
           <table className="cs-table vf-table">
             <thead>
@@ -238,7 +263,7 @@ export default function VerifiedStrategies(): JSX.Element {
                     <span className="vf-muted"> {x.ledger}</span>
                   </th>
                   <td>{x.role}</td>
-                  <td><span className={`vf-tag vf-tag--${x.id === 'refill' ? 'go' : x.id === 'mf' ? 'no' : 'wait'}`}>{x.adviceTag}</span></td>
+                  <td><span className={`vf-tag vf-tag--${x.id === 'refill' || x.id === 'etf-rotation' ? 'go' : x.id === 'mf' ? 'no' : 'wait'}`}>{x.adviceTag}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -277,7 +302,7 @@ export default function VerifiedStrategies(): JSX.Element {
         <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-advice">
           <h2 id="verified-advice-title"><span className="vf-step__no">3</span>建议</h2>
           <div className="vf-advice">
-            <p className="vf-advice__head"><span className={`vf-tag vf-tag--${item.id === 'refill' ? 'go' : item.id === 'mf' ? 'no' : 'wait'}`}>{item.adviceTag}</span></p>
+            <p className="vf-advice__head"><span className={`vf-tag vf-tag--${item.id === 'refill' || item.id === 'etf-rotation' ? 'go' : item.id === 'mf' ? 'no' : 'wait'}`}>{item.adviceTag}</span></p>
             <p className="ss-p">{item.advice}</p>
             <p className="ss-p"><strong>影子记录：</strong>{item.shadow}</p>
             {item.id === 'refill' && <RefillShadowRecord />}

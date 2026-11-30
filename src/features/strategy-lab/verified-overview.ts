@@ -4,6 +4,7 @@ import tilt from './data/defensive-tilt.json'
 import style from './data/style-rotation.json'
 import mf from './data/managed-futures.json'
 import r2 from './data/strategy-optimize-r2.json'
+import rot from './data/etf-rotation-cn.json'
 
 export interface OverviewRow {
   label: string
@@ -107,10 +108,29 @@ function refillOverview(): Overview {
   }
 }
 
+function rotationOverview(): Overview {
+  const m = rot.main
+  const r = (label: string, x: { cagr: number; mdd: number; sharpe: number }, self = false): OverviewRow =>
+    ({ label, cagr: pctPts(x.cagr), mdd: pctPts(x.mdd), sharpe: x.sharpe.toFixed(2), self })
+  const s15 = rot.segments.find(x => x.key === 'since2015')
+  return {
+    window: `${rot.window.start} 至 ${rot.window.end}，每日收盘出信号、次日收盘换仓，每次换仓 0.2% 成本；ETF 上市前用指数代理`,
+    rows: [
+      r('社区原样：每天挑 25 日走势最强的一只', m.C1, true),
+      r('文献版：每月按 12 个月动量挑（部分成立）', m.C2),
+      r('五只等权，每月调回', m.EW5),
+      r('朋友 ETF 择时（沪深 300）', m.F),
+      r('一直持有沪深 300 全收益', m.H),
+    ],
+    note: s15 ? `2015 年起社区原样 ${pctPts(s15.C1.cagr)}、持有沪深 300 ${pctPts(s15.H.cagr)}；2023 年起对五只等权的领先缩到约 4 个百分点。` : '',
+  }
+}
+
 export const VERIFIED_OVERVIEW = {
   sector: sectorOverview,
   tilt: tiltOverview,
   style: styleOverview,
   mf: mfOverview,
   refill: refillOverview,
+  'etf-rotation': rotationOverview,
 } as const
