@@ -27,6 +27,48 @@ const VERDICT_HINT: Record<Verdict, string> = {
 }
 const STATUS_ATTR: Record<Verdict, string> = { adopted: 'pass', works: 'pass', conditional: 'partial', audit: 'muted', pending: 'pending', unreliable: 'fail', withdrawn: 'muted' }
 
+/** 简单视图：把细分结论归成三档，外加不是策略的「体检记录」 */
+export type Tier = 'use' | 'watch' | 'skip' | 'checkup'
+export const TIER_ORDER: Tier[] = ['use', 'watch', 'skip', 'checkup']
+export const TIER_OF: Record<Verdict, Tier> = {
+  adopted: 'use',
+  works: 'watch',
+  conditional: 'watch',
+  pending: 'watch',
+  unreliable: 'skip',
+  withdrawn: 'skip',
+  audit: 'checkup',
+}
+export const TIER_LABEL: Record<Tier, string> = { use: '能用', watch: '观察', skip: '不用', checkup: '体检记录' }
+const TIER_HINT: Record<Tier, string> = {
+  use: '已经写进正在执行的规则，照着做就行。',
+  watch: '有希望，但证据还不够；可以关注，先别据此加仓或改规则。',
+  skip: '没过事先定好的门槛，或已撤回；不要照着做。',
+  checkup: '不是策略，是给研究本身做的检查。',
+}
+const TIER_ATTR: Record<Tier, string> = { use: 'pass', watch: 'pending', skip: 'fail', checkup: 'muted' }
+const TIER_FOLDED: Tier[] = ['skip', 'checkup']
+
+type View = 'simple' | 'detail'
+const VIEW_KEY = 'strategy-summary:view'
+const EXPLAIN_KEY = 'strategy-summary:explain'
+
+function readStore(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function writeStore(key: string, value: string): void {
+  try {
+    window.localStorage.setItem(key, value)
+  } catch {
+    /* 隐私模式等情况下存不了，忽略 */
+  }
+}
+
 const ENTRY_BY_ID = new Map(STRATEGY_SUMMARY.map(e => [e.id, e]))
 
 function hrefOf(e: StrategyEntry): string | null {
@@ -40,13 +82,16 @@ function matches(e: StrategyEntry, q: string): boolean {
   return q.toLowerCase().split(/\s+/).filter(Boolean).every(w => text.includes(w))
 }
 
-function EntryRow({ e }: { e: StrategyEntry }): JSX.Element {
+function EntryRow({ e, simple = false }: { e: StrategyEntry; simple?: boolean }): JSX.Element {
   const href = hrefOf(e)
   return (
     <li className="sm-entry" data-verdict={e.verdict} id={`sm-${e.id}`} tabIndex={-1}>
       <div className="sm-entry__head">
         <span className="sm-entry__id">{e.id}</span>
-        <span className="sm-pill" data-s={STATUS_ATTR[e.verdict]}>{e.verdictText}</span>
+        {simple ? <span className="sm-pill" data-s={STATUS_ATTR[e.verdict]}>{VERDICT_LABEL[e.verdict]}</span> : null}
+        {simple && e.verdictText === VERDICT_LABEL[e.verdict] ? null : (
+          <span className={simple ? 'sm-entry__vt' : 'sm-pill'} data-s={simple ? undefined : STATUS_ATTR[e.verdict]}>{e.verdictText}</span>
+        )}
         <span className="sm-tag">{MARKET_LABEL[e.market]}</span>
         <span className="sm-tag">{e.family}</span>
         <span className="sm-entry__date">{e.date}</span>
@@ -84,7 +129,64 @@ function Refs({ ids }: { ids: string[] }): JSX.Element {
   )
 }
 
+function Explainer(): JSX.Element {
+  const [open, setOpen] = useState(() => readStore(EXPLAIN_KEY) !== 'closed')
+  return (
+    <details
+      className="sm-explain"
+      open={open}
+      onToggle={ev => {
+        const next = ev.currentTarget.open
+        setOpen(next)
+        writeStore(EXPLAIN_KEY, next ? 'open' : 'closed')
+      }}
+      data-testid="sm-explain"
+    >
+      <summary className="sm-explain__summary">这些结论是什么意思</summary>
+      <div className="sm-explain__body">
+        <dl className="sm-explain__tiers">
+          <div>
+            <dt><span className="sm-pill" data-s={TIER_ATTR.use}>能用</span></dt>
+            <dd>已经写进我们正在执行的规则。照着综合策略和说明书做就行。</dd>
+          </div>
+          <div>
+            <dt><span className="sm-pill" data-s={TIER_ATTR.watch}>观察</span></dt>
+            <dd>有希望，但证据还不够。可以关注、小额跟踪，先别据此加仓或改规则。条目上写着它卡在哪一步：通过检验、有条件可行，或待定。</dd>
+          </div>
+          <div>
+            <dt><span className="sm-pill" data-s={TIER_ATTR.skip}>不用</span></dt>
+            <dd>没过事先定好的门槛，或者已经撤回。不要照着做。留着它，是为了记住哪些路走不通，别再绕回去。</dd>
+          </div>
+          <div>
+            <dt><span className="sm-pill" data-s={TIER_ATTR.checkup}>体检记录</span></dt>
+            <dd>不是策略，是给研究本身做的检查，见下文。</dd>
+          </div>
+        </dl>
+
+        <h4 className="sm-explain__title">为什么「待定」「前推中」要等好几年</h4>
+        <ul className="sm-explain__list">
+          <li>定规则时用过的历史，不能再拿来证明这条规则。就像不能用做过的原题给自己判分，只有规则定下之后才出现的新数据才算数。</li>
+          <li>新数据只能按日历一天天长出来。按月调仓的规则，一年只多 12 个数据点，太少，看不出真假。</li>
+          <li>防守类规则要遇到熊市才看得出用处。过去 53 年里，跌 20% 以上的熊市只有 6 次，大约 9 年才一次。</li>
+          <li>所以边走边记录的主要用处，是及早发现规则失灵、核对实际能不能照着执行，而不是很快证明它更好。</li>
+        </ul>
+
+        <h4 className="sm-explain__title">为什么「体检记录」不是策略</h4>
+        <ul className="sm-explain__list">
+          <li>它不告诉你买什么、卖什么，而是检查研究本身：数据有没有算错，好结果是不是挑出来的，最近还管不管用。</li>
+          <li>
+            体检结果会改变我们对某条策略的信任程度。比如：发现基金价格的复权算歪了<Refs ids={['L-095']} />；
+            发现现行规则的优势可能部分来自挑选<Refs ids={['L-028']} />；发现几条规则近几年失效了<Refs ids={['L-094']} />。
+          </li>
+        </ul>
+      </div>
+    </details>
+  )
+}
+
 export default function StrategySummary(): JSX.Element {
+  const [view, setViewState] = useState<View>(() => (readStore(VIEW_KEY) === 'detail' ? 'detail' : 'simple'))
+  const [tier, setTier] = useState<Tier | 'all'>('all')
   const [verdict, setVerdict] = useState<Verdict | 'all'>('all')
   const [market, setMarket] = useState<Market | 'all'>('all')
   const [query, setQuery] = useState('')
@@ -94,11 +196,23 @@ export default function StrategySummary(): JSX.Element {
     for (const e of STRATEGY_SUMMARY) c[e.verdict] += 1
     return c
   }, [])
+  const tierCounts = useMemo(() => {
+    const c = Object.fromEntries(TIER_ORDER.map(t => [t, 0])) as Record<Tier, number>
+    for (const e of STRATEGY_SUMMARY) c[TIER_OF[e.verdict]] += 1
+    return c
+  }, [])
   const markets = useMemo(() => [...new Set(STRATEGY_SUMMARY.map(e => e.market))], [])
 
+  const simple = view === 'simple'
+  const setView = (v: View): void => {
+    setViewState(v)
+    writeStore(VIEW_KEY, v)
+  }
   const filtered = STRATEGY_SUMMARY.filter(e =>
-    (verdict === 'all' || e.verdict === verdict) && (market === 'all' || e.market === market) && matches(e, query.trim()))
-  const filtering = verdict !== 'all' || market !== 'all' || query.trim() !== ''
+    (simple ? tier === 'all' || TIER_OF[e.verdict] === tier : verdict === 'all' || e.verdict === verdict)
+    && (market === 'all' || e.market === market) && matches(e, query.trim()))
+  const filtering = (simple ? tier !== 'all' : verdict !== 'all') || market !== 'all' || query.trim() !== ''
+  const byVerdictOrder = (a: StrategyEntry, b: StrategyEntry): number => VERDICT_ORDER.indexOf(a.verdict) - VERDICT_ORDER.indexOf(b.verdict)
 
   return (
     <div className="sm" data-testid="strategy-summary">
@@ -109,17 +223,43 @@ export default function StrategySummary(): JSX.Element {
           只是索引，结论以各自的研究页为准；按新目标（年化高于大盘且回撤更浅）读出的差别只在理由里注明，不改原结论。更新到 {SUMMARY_AS_OF}。
         </p>
 
+        <Explainer />
+
         <div className="sm-filters" role="group" aria-label="筛选">
-          <div className="lab-chips" role="group" aria-label="按结论">
-            <button type="button" className="lab-chip" aria-pressed={verdict === 'all'} onClick={() => setVerdict('all')}>
-              全部 <span className="lab-chip__count">{STRATEGY_SUMMARY.length}</span>
-            </button>
-            {VERDICT_ORDER.map(v => (
-              <button key={v} type="button" className="lab-chip" aria-pressed={verdict === v} onClick={() => setVerdict(v)} data-testid={`sm-chip-${v}`}>
-                {VERDICT_LABEL[v]} <span className="lab-chip__count">{counts[v]}</span>
-              </button>
-            ))}
+          <div className="sm-view" role="group" aria-label="视图">
+            <button type="button" className="sm-view__btn" aria-pressed={simple} onClick={() => setView('simple')} data-testid="sm-view-simple">简单视图</button>
+            <button type="button" className="sm-view__btn" aria-pressed={!simple} onClick={() => setView('detail')} data-testid="sm-view-detail">按原结论细分</button>
           </div>
+          {simple ? (
+            <div className="lab-chips" role="group" aria-label="按档位">
+              <button type="button" className="lab-chip" aria-pressed={tier === 'all'} onClick={() => setTier('all')}>
+                全部 <span className="lab-chip__count">{STRATEGY_SUMMARY.length}</span>
+              </button>
+              {TIER_ORDER.map(t => (
+                <button
+                  key={t}
+                  type="button"
+                  className={t === 'checkup' ? 'lab-chip sm-chip--aside' : 'lab-chip'}
+                  aria-pressed={tier === t}
+                  onClick={() => setTier(t)}
+                  data-testid={`sm-tier-${t}`}
+                >
+                  {TIER_LABEL[t]} <span className="lab-chip__count">{tierCounts[t]}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="lab-chips" role="group" aria-label="按结论">
+              <button type="button" className="lab-chip" aria-pressed={verdict === 'all'} onClick={() => setVerdict('all')}>
+                全部 <span className="lab-chip__count">{STRATEGY_SUMMARY.length}</span>
+              </button>
+              {VERDICT_ORDER.map(v => (
+                <button key={v} type="button" className="lab-chip" aria-pressed={verdict === v} onClick={() => setVerdict(v)} data-testid={`sm-chip-${v}`}>
+                  {VERDICT_LABEL[v]} <span className="lab-chip__count">{counts[v]}</span>
+                </button>
+              ))}
+            </div>
+          )}
           <div className="sm-filters__row">
             <label className="sm-select">
               <span>市场</span>
@@ -136,7 +276,32 @@ export default function StrategySummary(): JSX.Element {
           </div>
         </div>
 
-        {VERDICT_ORDER.map(v => {
+        {simple ? TIER_ORDER.map(t => {
+          const list = filtered.filter(e => TIER_OF[e.verdict] === t).sort(byVerdictOrder)
+          if (!list.length) return null
+          const body = <ol className="sm-list">{list.map(e => <EntryRow key={e.id} e={e} simple />)}</ol>
+          const head = (
+            <>
+              <span className="sm-pill" data-s={TIER_ATTR[t]}>{TIER_LABEL[t]}</span>
+              {list.length} 项
+            </>
+          )
+          if (TIER_FOLDED.includes(t) && !filtering) {
+            return (
+              <details key={t} className="lab-fails sm-group" data-testid={`sm-tiergroup-${t}`}>
+                <summary className="lab-fails__summary">{head}<span className="lab-fails__hint">{TIER_HINT[t]}</span></summary>
+                <div className="lab-fails__body">{body}</div>
+              </details>
+            )
+          }
+          return (
+            <section key={t} className="sm-group" aria-label={TIER_LABEL[t]} data-testid={`sm-tiergroup-${t}`}>
+              <h3 className="sm-group__title">{head}</h3>
+              <p className="sm-group__hint">{TIER_HINT[t]}</p>
+              {body}
+            </section>
+          )
+        }) : VERDICT_ORDER.map(v => {
           const list = filtered.filter(e => e.verdict === v)
           if (!list.length) return null
           const body = <ol className="sm-list">{list.map(e => <EntryRow key={e.id} e={e} />)}</ol>
