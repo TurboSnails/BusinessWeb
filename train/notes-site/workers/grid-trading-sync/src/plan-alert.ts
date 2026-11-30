@@ -99,13 +99,14 @@ export const isPlanWarmTime = (scheduledTime: number) => {
 export const marketSymbol = (code: string) => /^(sh|sz)\d{6}$/.test(code) ? code : `${/^[569]/.test(code) ? 'sh' : 'sz'}${code}`;
 
 /**
- * 择时比值里的 ETF（创业板 159915、红利 510880）取后复权日线：腾讯前复权对 ETF 是按累计分红减固定金额，
- * 分红多的红利 ETF 涨跌幅被放大，比值与研究回测（加回分红）口径不一致；后复权与研究基本一致（同向约 99.5%）。
- * 指数（sh000300）无复权问题。这些代码不能同时是买卖标的（标的买卖点仍用前复权）。
+ * 择时比值里的 ETF（创业板 159915、红利 510880）取按分红比例复权日线（fq = 'tr'，不复权 + 前复权合成，见 tr-bars.ts）。
+ * 【本站改动，L-095 第 8.4 节，2026-11-30】原为腾讯后复权（hfq）：后复权是「加法」复权（早年价格加上之前的累计分红），
+ * 与前复权的「减法」一样会扭曲百分比收益，分红多的红利 ETF 失真最大，2026 年里沪深300 / 创业板择时各有 6 / 8 天牛熊与比例复权相反。
+ * 指数（sh000300）没有分红，不涉及复权。这些代码不能同时是买卖标的（标的买卖点、成交价仍用前复权，与实际成交价可比）。
  */
-export const RATIO_HFQ_SYMBOLS = new Set([R2_CODES, H1_CODES].flatMap(codes => [codes.growth, codes.defensive]).filter(code => !/^(sh|sz)/.test(code)).map(marketSymbol));
+export const RATIO_TR_SYMBOLS = new Set([R2_CODES, H1_CODES].flatMap(codes => [codes.growth, codes.defensive]).filter(code => !/^(sh|sz)/.test(code)).map(marketSymbol));
 
-/** 后复权日线并入实时报价：报价是不复权价格，按当日涨跌幅换算；没有涨跌幅时不并入。 */
+/** 比例复权日线并入实时报价：报价是不复权价格，按当日涨跌幅换算（除息日涨跌幅以除息参考价计，等于含息收益）；没有涨跌幅时不并入。 */
 export function mergeLiveByChange(bars: PlanBar[], quote: Quote | undefined, today: string): PlanBar[] {
   if (!quote || quote.date !== today || quote.changePercent === undefined || !bars.length) return bars;
   const last = bars.at(-1)!;
@@ -295,10 +296,13 @@ export const allSymbols = (groups: GroupDef[] = PLAN_GROUPS) => [...new Set([
   ...groups.flatMap(group => group.items.map(item => item.code)),
 ].map(marketSymbol))];
 
+/** 择时日线口径：qfq = 前复权（买卖标的、指数），tr = 按分红比例复权（择时比值里的 ETF）。 */
+export type PlanFq = 'qfq' | 'tr';
+
 export type AlertDeps = {
   today: string;
-  /** 取某行情代码近两年多的日线（升序）；默认前复权，择时比值里的 ETF 传 'hfq' 取后复权。 */
-  loadBars: (symbol: string, fq?: 'qfq' | 'hfq', options?: { fresh?: boolean }) => Promise<PlanBar[]>;
+  /** 取某行情代码近两年多的日线（升序）；默认前复权，择时比值里的 ETF 传 'tr' 取按分红比例复权。 */
+  loadBars: (symbol: string, fq?: PlanFq, options?: { fresh?: boolean }) => Promise<PlanBar[]>;
   loadQuotes?: (symbols: string[]) => Promise<Map<string, Quote>>;
   /** 详情页的手动选择；不传按默认分组。 */
   choices?: AlertChoice[];
@@ -318,8 +322,8 @@ export async function buildPlanAlert({ today, loadBars, loadQuotes = fetchLiveQu
     try {
       // 有实时报价时可以用缓存的历史日线（今天这根由报价补上）；没有报价时要现取，才有今天的K线
       const fresh = { fresh: quotes.get(symbol)?.date !== today };
-      barsOf.set(symbol, RATIO_HFQ_SYMBOLS.has(symbol)
-        ? mergeLiveByChange(await loadBars(symbol, 'hfq', fresh), quotes.get(symbol), today)
+      barsOf.set(symbol, RATIO_TR_SYMBOLS.has(symbol)
+        ? mergeLiveByChange(await loadBars(symbol, 'tr', fresh), quotes.get(symbol), today)
         : mergeLive(await loadBars(symbol, 'qfq', fresh), quotes.get(symbol), today));
     } catch (error) {
       console.error('择时提醒：日线失败', symbol, error);

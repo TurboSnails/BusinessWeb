@@ -10,6 +10,8 @@ import {
   splitCloudItems,
 } from './etf-review-meta';
 import { noteKey, readMeta, writeMeta } from './etf-review';
+// 【本站改动，L-095 第 8.4 节】按分红比例复权：主仓库共用的同一份实现（行情代理 adjust=tr、/lab/etf-signal-plans、提醒 Worker 都用它）。
+import { proportionalAdjust } from '../../../../scripts/lib/proportional-adjust.mjs';
 import { macdCloseSignals } from './macd-signals';
 import { cybPlan, hsPlan, type PlanKey, type PlanResult, type PlanSignal } from './plan-trades';
 import type { TurnoverTrendPoint } from './grid-turnover-trend';
@@ -301,7 +303,7 @@ const candleRequests = new Map<string, Promise<CandleCache>>();
 // v2 日线缓存没有开盘价，同样清理，页面会重新取数。
 try { Object.keys(localStorage).filter(key => key.startsWith('grid-trading-market-cache-v1:') || (key.startsWith('grid-trading-candles-v2:') || key.startsWith('grid-trading-candles-v3:'))).forEach(key => localStorage.removeItem(key)); } catch { /* ignore */ }
 
-async function downloadCandles(code: string, from: string, fq: 'qfq' | 'hfq' = 'qfq'): Promise<Candle[]> {
+async function downloadCandles(code: string, from: string, fq: 'qfq' | '' = 'qfq'): Promise<Candle[]> {
   const symbol = symbolOf(code);
   let end = marketToday(), lines: string[][] = [];
   // 前复权接口单次最多返回 640 根日线；起始日期较早时向前分段补齐。
@@ -319,7 +321,7 @@ async function downloadCandles(code: string, from: string, fq: 'qfq' | 'hfq' = '
       } catch { /* 尝试同源数据的备用入口。 */ }
     }
     if (!payload) throw new Error('行情服务暂不可用');
-    // 部分 ETF 的前复权接口以 day 返回日线，股票通常为 qfqday。
+    // 部分 ETF 的前复权接口以 day 返回日线，股票通常为 qfqday；fq 为空（不复权）时就是 day。
     const batch: string[][] = payload.data?.[symbol]?.[`${fq}day`] ?? payload.data?.[symbol]?.day ?? [];
     if (!batch.length) break;
     lines = [...batch, ...lines];
@@ -425,28 +427,39 @@ export async function fetchQuotes(codes: string[]): Promise<Map<string, Quote>> 
   return result;
 }
 
-/** 用实时报价补齐当日 K 线：已有当日日线则合并高低价，否则追加一根。 */
 /**
- * 后复权日线（择时比值用）：腾讯前复权对 ETF 是按累计分红「减固定金额」，分红多的 ETF（如红利 510880）早年价格被压低、涨跌幅被放大，
- * 算出的风格比值与研究回测（加回分红）口径不一致；后复权与研究口径基本一致。按自然日缓存，不走云端（云端只存前复权）。
+ * 按分红比例复权日线（择时比值与方案回测的收益统计用）。【本站改动，L-095 第 8.4 节，2026-11-30】原为 getHfqCandles（腾讯后复权）。
+ * 腾讯前复权是「减法」（早年价格减去之后的累计分红）、后复权是「加法」（加上之前的累计分红），百分比收益都失真，
+ * 分红多的红利 ETF（510880）最明显：择时比值 2026 年有 6 / 8 天牛熊读数与比例复权相反，单只 ETF 全历史年化 / 卡玛普遍变动。
+ * 做法：取不复权与前复权两份（各自按 640 根向前分页取全段），用 proportionalAdjust 合成；最后一天 = 不复权价。
+ * 只用于算收益（年化、回撤、卡玛、择时比值），网格价位、成交价、K 线显示仍用 getCandles（前复权），与实际成交价可比。
+ * 按自然日缓存，不走云端（云端只存不复权 + 前复权偏移，且只回填到近四年）；缓存键用新前缀 tr:，不会读到旧的 hfq 缓存。
  */
-const hfqRequests = new Map<string, Promise<Candle[]>>();
-export async function getHfqCandles(code: string, begin: string): Promise<Candle[]> {
-  const key = `${CANDLE_CACHE_PREFIX}hfq:${code.trim()}`, today = marketToday();
+const trRequests = new Map<string, Promise<Candle[]>>();
+export async function getTrCandles(code: string, begin: string): Promise<Candle[]> {
+  const key = `${CANDLE_CACHE_PREFIX}tr:${code.trim()}`, today = marketToday();
   const cached = readJson<CandleCache | null>(key, null);
   if (cached && cached.from <= begin && cached.candles.length && cached.fetchedOn === today) return cached.candles.filter(candle => candle.date >= begin);
-  let request = hfqRequests.get(key);
+  let request = trRequests.get(key);
   if (!request) {
-    request = downloadCandles(code, begin, 'hfq').then(candles => {
+    request = Promise.all([downloadCandles(code, begin, ''), downloadCandles(code, begin, 'qfq')]).then(([raw, qfq]) => {
+      const adjusted: Candle[] = proportionalAdjust(raw, qfq).bars;
+      if (raw.length && !adjusted.length) throw new Error('前复权日线为空，无法合成按分红比例复权');
+      // 前复权有时比不复权晚一根：最新几根按不复权价接上（比例复权最后一天 = 不复权价，尺度一致）
+      const last = adjusted.at(-1)?.date ?? '';
+      const candles = [...adjusted, ...raw.filter(candle => candle.date > last).map(({ date, open, close, high, low }) => ({ date, open, close, high, low }))];
       if (candles.length) writeJson(key, { fetchedOn: today, from: begin, candles });
       return candles;
-    }).finally(() => hfqRequests.delete(key));
-    hfqRequests.set(key, request);
+    }).finally(() => trRequests.delete(key));
+    trRequests.set(key, request);
   }
   return (await request).filter(candle => candle.date >= begin);
 }
 
-/** 后复权日线并入实时报价：报价是不复权价格，按当日涨跌幅换算到后复权口径；没有涨跌幅时不并入。 */
+// 旧的后复权缓存（getHfqCandles，已换成 getTrCandles）不再读取，清掉腾出存储额度。
+try { Object.keys(localStorage).filter(key => key.startsWith(`${CANDLE_CACHE_PREFIX}hfq:`)).forEach(key => localStorage.removeItem(key)); } catch { /* ignore */ }
+
+/** 比例复权日线并入实时报价：报价是不复权价格，按当日涨跌幅换算到比例复权口径（除息日涨跌幅以除息参考价计，即含息收益）；没有涨跌幅时不并入。 */
 export function mergeQuoteByChange(candles: Candle[], quote?: Quote): Candle[] {
   if (!quote || quote.changePercent === undefined || !candles.length) return candles;
   const index = candles.findIndex(candle => candle.date === quote.date);
@@ -461,6 +474,7 @@ export function mergeQuoteByChange(candles: Candle[], quote?: Quote): Candle[] {
   return [...candles, { date: quote.date, open: close, close, high: close, low: close }];
 }
 
+/** 用实时报价补齐当日 K 线：已有当日日线则合并高低价，否则追加一根。 */
 export function mergeQuote(candles: Candle[], quote?: Quote): Candle[] {
   if (!quote) return candles;
   const index = candles.findIndex(candle => candle.date === quote.date);

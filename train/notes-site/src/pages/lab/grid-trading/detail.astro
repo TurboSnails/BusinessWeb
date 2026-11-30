@@ -138,7 +138,7 @@ const etfReviewUrl = href('lab/etf-review');
 
 <script>
   import {
-    calculateGrid, adjustmentsOf, getCandles, getHfqCandles, fetchQuotes, mergeQuote, mergeQuoteByChange, refreshRecord, readRecords, saveRecord, pushRecord, pullRecord, recordByCode, pullByCode, newWatchRecord, watchIdOf,
+    calculateGrid, adjustmentsOf, getCandles, getTrCandles, fetchQuotes, mergeQuote, mergeQuoteByChange, refreshRecord, readRecords, saveRecord, pushRecord, pullRecord, recordByCode, pullByCode, newWatchRecord, watchIdOf,
     renderEquityChart, renderCompareChart, parseLevels, normalizeLevels, parseFib, fibFromDates, normalizeFibSets, normalizeView, MAX_FIB_SETS, type FibSet, MAX_LEVELS, type Candle, type Levels, type Fib, type View, holdingValue, openingOf, createBackup, replayBackup, refreshBackupSnapshot, upgradeBackup, formatMoney, formatAmount, formatPercent, tick,
     blockCopy, fetchMinuteBars, fetchLatestMinuteBars, syncMinuteBars, fetchMinuteStatus, readSyncKey, marketToday, symbolOf, type MinuteBar, type ChartIndicators, type RatioPanels,
     type SavedRecord, type Trade, type Adjustments, type GridResult, type Backup, type CompareMetric, type EquityPoint,
@@ -170,7 +170,8 @@ const etfReviewUrl = href('lab/etf-review');
   // 「全部」用一个足够早的起点去取日线，实际起点由下面夹到第一根日线（即上市日或行情源能给到的最早一天）。
   type ChartInput = { series: EquityPoint[]; nextBuy: number; nextSell: number; trades: Trade[]; marker?: { date: string; label: string }; gridStep: { down: number; up: number }; code: string; openDate: string; levels?: Levels; fib?: Fib; view?: View; watch?: boolean };
   let chartInput: ChartInput | undefined;
-  let chartCandles: { code: string; begin: string; candles: Candle[] } | undefined;
+  // stats：按分红比例复权日线（【本站改动，L-095 第 8.4 节】只用于方案卡片的收益统计）；取不到时为 undefined，统计退回前复权 candles。
+  let chartCandles: { code: string; begin: string; candles: Candle[]; stats?: Candle[] } | undefined;
   const ALL_FROM = '1990-01-01';
   let rangeFrom: string | undefined = ALL_FROM, rangeTo: string | undefined, rangeKey = 'all', chartRun = 0;
   const equitySvg = document.querySelector('#equity-chart') as SVGSVGElement;
@@ -264,7 +265,7 @@ const etfReviewUrl = href('lab/etf-review');
       actionSlot.innerHTML = `<span class="signal-label">买卖信号</span><span>${text}</span>`;
     }
   }
-  // R2 风格比值：两只 ETF 的前复权日线 + 实时报价；失败时只是不显示，不影响主图。
+  // R2 风格比值：两只 ETF 的按分红比例复权日线 + 实时报价；失败时只是不显示，不影响主图。
   let ratioPoints: RatioPanels = {};
   let ratioBegin = '';
   async function loadRatios(begin: string) {
@@ -274,10 +275,11 @@ const etfReviewUrl = href('lab/etf-review');
     const next: RatioPanels = {};
     await Promise.all(pairs.map(async ([key, codes]) => {
       try {
-        // 指数（sh/sz 前缀）不涉及分红复权；ETF 用后复权，与研究回测口径一致（前复权对分红多的红利 ETF 会扭曲比值）。
+        // 指数（sh/sz 前缀）不涉及分红复权；ETF 用按分红比例复权，与研究回测口径一致。
+        // 【本站改动，L-095 第 8.4 节】原为后复权：腾讯后复权是加法、前复权是减法，都会扭曲红利 ETF 的比值（2026 年 6 / 8 天牛熊相反）。
         const series = async (code: string) => /^(sh|sz)/.test(code)
           ? mergeQuote(await getCandles(code, begin), quotes.get(code))
-          : mergeQuoteByChange(await getHfqCandles(code, begin), quotes.get(code));
+          : mergeQuoteByChange(await getTrCandles(code, begin), quotes.get(code));
         const [growth, defensive] = await Promise.all([series(codes.growth), series(codes.defensive)]);
         next[key] = styleRatio(growth, defensive);
       } catch { /* 单个比值取数失败只是不显示 */ }
@@ -374,10 +376,16 @@ const etfReviewUrl = href('lab/etf-review');
     try {
       // 已有的显示用日线起点不晚于需要的起点就复用（getCandles 本身还有按代码的本地缓存）。
       if (!chartCandles || chartCandles.code !== input.code || chartCandles.begin > begin) {
-        const [main] = await Promise.all([getCandles(input.code, begin), loadRatios(begin < '2011-01-01' ? '2011-01-01' : begin)]);
-        const candles = mergeQuote(main, (await fetchQuotes([input.code])).get(input.code));
+        // 显示、网格价位、买卖点用前复权（与成交价可比）；方案卡片的收益统计另取按分红比例复权（【本站改动，L-095 第 8.4 节】）
+        const [main, trMain] = await Promise.all([
+          getCandles(input.code, begin),
+          getTrCandles(input.code, begin).catch(error => { console.error('按分红比例复权日线取数失败，方案统计暂用前复权', error); return undefined; }),
+          loadRatios(begin < '2011-01-01' ? '2011-01-01' : begin),
+        ]);
+        const quote = (await fetchQuotes([input.code])).get(input.code);
+        const candles = mergeQuote(main, quote);
         if (run !== chartRun) return;
-        chartCandles = { code: input.code, begin, candles };
+        chartCandles = { code: input.code, begin, candles, ...(trMain?.length ? { stats: mergeQuoteByChange(trMain, quote) } : {}) };
       }
     } catch {
       if (run !== chartRun) return;
@@ -473,7 +481,9 @@ const etfReviewUrl = href('lab/etf-review');
     }
     const plans = renderEquityChart(equitySvg, input.series, input.nextBuy, input.nextSell, input.trades, input.marker, input.gridStep, candles, { from, to: rangeTo }, shown(input).levels ? input.levels : undefined, shown(input).fib ? input.fib : undefined, shown(input).grid, indicators, ratioPoints, history?.points, b20?.series);
     void plans; // 图上勾选的方案只用于画买卖点；卡片统计固定算三个方案
-    renderPlanStats(allPlans(candles), candles);
+    // 持仓徽章与图上买卖点一样按前复权信号；回测统计（年化 / 回撤 / 卡玛 / 逐年）按分红比例复权，取不到时退回前复权
+    const stats = chartCandles.stats;
+    renderPlanStats(allPlans(candles), candles, stats ? { plans: statPlans(stats), candles: stats, tr: true } : undefined);
   }
   // 三个方案的连续信号（持仓状态用）：按日线与择时数据缓存，拖动缩放时不重算。
   let plansCache: { key: string; plans: PlanResult[] } | undefined;
@@ -483,11 +493,20 @@ const etfReviewUrl = href('lab/etf-review');
     if (plansCache?.key !== key) plansCache = { key, plans: [cybPlan(candles, ratioPoints.r2 ?? []), hsPlan(candles, ratioPoints.h1 ?? []), macdPlan(candles)] };
     return plansCache.plans;
   }
+  // 收益统计用的三个方案（按分红比例复权日线）：同样按日线与择时数据缓存。
+  let statPlansCache: { key: string; plans: PlanResult[] } | undefined;
+  function statPlans(candles: Candle[]): PlanResult[] {
+    const last = candles.at(-1);
+    const key = `${chartCandles?.code}|${candles.length}|${candles[0]?.close}|${last?.date}|${last?.close}|${ratioPoints.r2?.length}|${ratioPoints.h1?.length}`;
+    if (statPlansCache?.key !== key) statPlansCache = { key, plans: [cybPlan(candles, ratioPoints.r2 ?? []), hsPlan(candles, ratioPoints.h1 ?? []), macdPlan(candles)] };
+    return statPlansCache.plans;
+  }
   // 顶部方案卡片里：三个方案按研究口径回测——全历史一行 + 逐年汇总一行（点开看每年明细）。不随图表区间变化。
   const planStatsBox = document.querySelector('#plan-stats') as HTMLElement;
   const expandedYears = new Set<string>();
   const backtestCache = new Map<string, { full?: PlanBacktest; yearly: ReturnType<typeof backtestPlanYearly> }>();
-  let lastPlanStats: [PlanResult[], Candle[]] | undefined;
+  type StatInput = { plans: PlanResult[]; candles: Candle[]; tr: boolean };
+  let lastPlanStats: [PlanResult[], Candle[], StatInput | undefined] | undefined;
   planTagsBox.addEventListener('click', event => {
     const toggle = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-years]');
     if (!toggle || !lastPlanStats) return;
@@ -499,7 +518,7 @@ const etfReviewUrl = href('lab/etf-review');
   function planBacktests(plan: PlanResult, candles: Candle[]) {
     const points = plan.key === 'cyb' ? ratioPoints.r2 ?? [] : ratioPoints.h1 ?? [];
     const last = candles.at(-1);
-    const cacheKey = `${chartCandles?.code}|${plan.key}|${candles.length}|${last?.date}|${last?.close}|${points.length}|${points.at(-1)?.date}`;
+    const cacheKey = `${chartCandles?.code}|${plan.key}|${candles.length}|${candles[0]?.close}|${last?.date}|${last?.close}|${points.length}|${points.at(-1)?.date}`;
     let hit = backtestCache.get(cacheKey);
     if (!hit) {
       const bull = bullLookup(points);
@@ -527,9 +546,11 @@ const etfReviewUrl = href('lab/etf-review');
       }
     });
   }
-  function renderPlanStats(plans: PlanResult[], candles: Candle[]) {
-    lastPlanStats = [plans, candles];
+  function renderPlanStats(plans: PlanResult[], candles: Candle[], statInput?: StatInput) {
+    lastPlanStats = [plans, candles, statInput];
     renderHoldBadges(plans, candles);
+    // 以下收益统计改用按分红比例复权的日线与信号（statInput）；没有时退回前复权
+    const stat = statInput ?? { plans, candles, tr: false };
     planStatsBox.hidden = !plans.length;
     if (!plans.length) { planStatsBox.innerHTML = ''; return; }
     const pctText = (value: number | undefined, signed = true) => value === undefined ? '—' : `${signed && value > 0 ? '+' : ''}${(value * 100).toFixed(1)}%`;
@@ -543,7 +564,7 @@ const etfReviewUrl = href('lab/etf-review');
       + `<td>${r.natural ? `${r.natural}（${r.wins} / ${r.natural - r.wins}）` : '0'}</td><td>${pctText(r.winRate, false)}</td><td>${num(r.payoff)}</td><td class="${cls(r.avgRet)}">${pctText(r.avgRet)}</td>`
       + `<td><span class="${cls(r.best)}">${pctText(r.best)}</span> / <span class="${cls(r.worst)}">${pctText(r.worst)}</span></td>`;
     const statsOf = (plan: PlanResult) => {
-      const { full, yearly } = planBacktests(plan, candles);
+      const { full, yearly } = planBacktests(plan, stat.candles);
       const metric = (label: string, value: string, tone = '', tip = '') => `<div class="plan-metric"${tip ? ` title="${tip}"` : ''}><dt>${label}</dt><dd class="${tone}">${value}</dd></div>`;
       const overview = full
         ? `<div class="plan-period"><span>全历史回测</span><span>${full.first} — ${full.last}<i>·</i>${full.years.toFixed(1)} 年${plan.holding ? '<i>·</i>未卖出的一笔暂不计入' : ''}</span></div>`
@@ -560,23 +581,25 @@ const etfReviewUrl = href('lab/etf-review');
     };
     // 标签上的收益摘要、最优高亮、勾选框状态
     // 「卡玛最优」按已平仓的交易比较（全历史回测已截到未平仓那笔开仓前）。
-    const calmarOf = new Map(plans.map(plan => [plan.key, planBacktests(plan, candles).full?.calmar ?? -Infinity]));
+    const calmarOf = new Map(stat.plans.map(plan => [plan.key, planBacktests(plan, stat.candles).full?.calmar ?? -Infinity]));
     const bestKey = [...calmarOf.entries()].sort((a, b) => b[1] - a[1])[0];
-    for (const plan of plans) {
+    for (const plan of stat.plans) {
       const block = planTagsBox.querySelector<HTMLElement>(`[data-plan-block="${plan.key}"]`);
       block?.classList.toggle('is-best', !!bestKey && bestKey[1] > -Infinity && bestKey[0] === plan.key);
       const table = planTagsBox.querySelector<HTMLElement>(`[data-plan-stats="${plan.key}"]`);
       if (table) {
         table.innerHTML = statsOf(plan);
         // 未取整的指标，供核对与分组统计读取
-        const { full, yearly } = planBacktests(plan, candles), sum = yearlySummary(yearly);
+        const { full, yearly } = planBacktests(plan, stat.candles), sum = yearlySummary(yearly);
         table.dataset.metrics = JSON.stringify({ first: full?.first, last: full?.last, cagr: full?.cagr, mdd: full?.mdd, calmar: full?.calmar, total: full?.total, years: sum.years, positive: sum.positive, avg: sum.avg, worst: sum.worst, yearly: yearly.map(({ year, result }) => [year, result.total]) });
       }
       const def = PLAN_DEFS.find(item => item.key === plan.key)!;
       const view = planTagsBox.querySelector<HTMLInputElement>(`[data-plan-view="${plan.key}"]`);
       if (view) view.checked = (document.querySelector(def.trades) as HTMLInputElement).checked;
     }
-    planStatsBox.innerHTML = '<details class="plan-method"><summary>回测口径与指标说明</summary><div class="plan-note">回测与研究口径一致：满仓进出、单边 0.1% 成本、上市第 121 根日线起交易。逐年 = 每个自然年单独回测：年初空仓起算、年末收盘平仓，当年可交易日不足 120 天不计。只算已平仓的交易：最后一笔还没卖出时先不计入（当作空仓，照样算到最新一天），卖出后再计入。年化需满一年；卡玛 = 年化 ÷ |最大回撤|；盈亏比 = 平均盈利 ÷ |平均亏损|；单笔平均 = 已完成交易收益的算术平均（不含期末强制平仓）；一直持有 = 同一时段首日次日开盘买入、末日收盘卖出。</div></details>';
+    planStatsBox.innerHTML = '<details class="plan-method"><summary>回测口径与指标说明</summary><div class="plan-note">回测与研究口径一致：满仓进出、单边 0.1% 成本、上市第 121 根日线起交易。逐年 = 每个自然年单独回测：年初空仓起算、年末收盘平仓，当年可交易日不足 120 天不计。只算已平仓的交易：最后一笔还没卖出时先不计入（当作空仓，照样算到最新一天），卖出后再计入。年化需满一年；卡玛 = 年化 ÷ |最大回撤|；盈亏比 = 平均盈利 ÷ |平均亏损|；单笔平均 = 已完成交易收益的算术平均（不含期末强制平仓）；一直持有 = 同一时段首日次日开盘买入、末日收盘卖出。'
+      + (stat.tr ? '收益统计按分红比例复权（不复权 + 前复权合成，含分红再投资）计算；图上 K 线、买卖点、当前持仓与网格价位仍用前复权，与实际成交价可比。' : '按分红比例复权日线暂时取不到，本次收益统计暂用前复权（分红多的标的会有偏差）。')
+      + '</div></details>';
   }
 
   function bindRange() {
