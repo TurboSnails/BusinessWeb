@@ -152,6 +152,30 @@ const lvTimingSpec = ledgerSpec({
   ],
 })
 
+// L-117：每月末冻结 A 股 / 港股四张票（面板「月末读数」按 45 天判滞后）
+const threeMarketSpec = ledgerSpec({
+  frequency: 'monthly', calendar: 'cn', expectedLagDays: 45,
+  units: {
+    'rows[].markets.*.share': 'ratio（有利票数 ÷ 4）',
+    'rows[].markets.*.favorable': '张',
+    'rows[].markets.*.inputs.pe.value': '倍（PE）',
+    'rows[].markets.*.inputs.price.value': '点',
+    'rows[].markets.*.inputs.rate.value': '%（短端利率）',
+  },
+  asOf: b => maxIsoDate([
+    ...rowsOf(b?.rows).map(r => (isMonth(r?.month) ? monthEnd(r.month) : null)),
+    observedForMonth(b?.current?.month),
+  ]),
+  source: b => [
+    src('legulegu-index-basic-pe', 'https://legulegu.com/api/stockdata/index-basic-pe', fetched(b)),
+    src('eniu-hsi-pe', 'https://eniu.com/chart/peindex/hkhsi/t/all', fetched(b)),
+    src('hkma-hibor', 'https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/hk-interbank-ir-endperiod', fetched(b)),
+    src('index-history', 'data/index-history.json'),
+    src('cn-market-data', 'data/cn-market-data.json'),
+    src('macro-posture', 'data/macro-posture.json'),
+  ],
+})
+
 // ---------------------------------------------------------------- 前推月度小结
 
 const DIGEST_SOURCE = [src('strategy-monitor-records', 'src/features/strategy-lab/monitor/records.ts')]
@@ -192,6 +216,7 @@ export const exact = {
   'cbond-forward/l093.json': cbondSpec,
   'gsr-silver-forward/l069.json': gsrSilverSpec,
   'lv-timing-forward/l110.json': lvTimingSpec,
+  'three-market-votes.json': threeMarketSpec,
   'forward-digest/index.json': digestIndexSpec,
 }
 
