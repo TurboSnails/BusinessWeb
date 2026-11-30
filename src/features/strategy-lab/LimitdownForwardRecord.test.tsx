@@ -5,7 +5,12 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import LimitdownForwardRecord, { type LimitdownForwardFile } from './LimitdownForwardRecord'
 
-const INITIAL = readFileSync(resolve(__dirname, '../../../public/data/limitdown-forward/l087.json'), 'utf8')
+// 线上文件会被工作流不断追加读数；这里保留它的元数据、把记录部分清空，模拟初始文件。
+const INITIAL = JSON.stringify({
+  ...JSON.parse(readFileSync(resolve(__dirname, '../../../public/data/limitdown-forward/l087.json'), 'utf8')),
+  readings: [], missing: [], closes: [], latest: null, summary: null, current: null, decision: null, events: [], daily: [],
+  state: { asOf: null, exposureNext: 1, exposureAfter: 1, lastTrigger: null, halfDaysLeft: 0 },
+})
 
 function stub(responses: Array<() => Response>): ReturnType<typeof vi.fn> {
   let i = 0

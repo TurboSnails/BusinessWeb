@@ -5,7 +5,12 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import CbondForwardRecord, { type CbondForwardFile } from './CbondForwardRecord'
 
-const INITIAL = readFileSync(resolve(__dirname, '../../../public/data/cbond-forward/l093.json'), 'utf8')
+// 线上文件会被工作流不断追加记录；这里保留它的元数据、把记录部分清空，模拟「还没有名单」的初始文件。
+const INITIAL = JSON.stringify({
+  ...JSON.parse(readFileSync(resolve(__dirname, '../../../public/data/cbond-forward/l093.json'), 'utf8')),
+  rankings: [], missedRankings: [], bonds: {}, prices: [], index: [], ended: [], recoveries: [],
+  latestRanking: null, holdings: [], sleeves: [], periods: [], summary: null, current: null, decision: null, daily: [],
+})
 
 function stub(responses: Array<() => Response>): ReturnType<typeof vi.fn> {
   let i = 0
