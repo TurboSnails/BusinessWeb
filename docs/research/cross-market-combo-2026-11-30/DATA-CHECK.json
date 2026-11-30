@@ -1,0 +1,175 @@
+{
+ "hkcny_vs_csi_implied": {
+  "months": 143,
+  "mean_abs_monthly_diff": 0.001490959841472519,
+  "max_abs_monthly_diff": 0.009000631857776775,
+  "cum_drift_implied_over_fred": -0.00030587343284704804
+ },
+ "coverage": {
+  "H00300": {
+   "first": "2004-12",
+   "last": "2026-11",
+   "missing_in_2007-06..2026-10": {
+    "count": 0,
+    "first": null,
+    "last": null
+   }
+  },
+  "SP500TR": {
+   "first": "1988-01",
+   "last": "2026-11",
+   "missing_in_2007-06..2026-10": {
+    "count": 0,
+    "first": null,
+    "last": null
+   }
+  },
+  "DEXCHUS": {
+   "first": "1981-01",
+   "last": "2026-11",
+   "missing_in_2007-06..2026-10": {
+    "count": 0,
+    "first": null,
+    "last": null
+   }
+  },
+  "DEXHKUS": {
+   "first": "1981-01",
+   "last": "2026-11",
+   "missing_in_2007-06..2026-10": {
+    "count": 0,
+    "first": null,
+    "last": null
+   }
+  },
+  "H20915": {
+   "first": "2014-11",
+   "last": "2026-11",
+   "missing_in_2007-06..2026-10": {
+    "count": 89,
+    "first": "2007-06",
+    "last": "2014-10"
+   }
+  },
+  "H20914": {
+   "first": "2014-11",
+   "last": "2026-11",
+   "missing_in_2007-06..2026-10": {
+    "count": 89,
+    "first": "2007-06",
+    "last": "2014-10"
+   }
+  },
+  "HSHDYI": {
+   "first": "2007-06",
+   "last": "2026-11",
+   "missing_in_2007-06..2026-10": {
+    "count": 0,
+    "first": null,
+    "last": null
+   }
+  },
+  "HSI": {
+   "first": "1986-12",
+   "last": "2026-11",
+   "missing_in_2007-06..2026-10": {
+    "count": 0,
+    "first": null,
+    "last": null
+   }
+  },
+  "2800": {
+   "first": "1999-11",
+   "last": "2026-11",
+   "missing_in_2007-06..2026-10": {
+    "count": 0,
+    "first": null,
+    "last": null
+   }
+  },
+  "IR3TIB": {
+   "first": "1997-06",
+   "last": "2026-09",
+   "missing_in_2007-06..2026-10": {
+    "count": 1,
+    "first": "2026-10",
+    "last": "2026-10"
+   }
+  }
+ },
+ "v22_tiers_signal_2014-11..2026-09": {
+  "defense": 9,
+  "lean-defense": 14,
+  "lean-offense": 52,
+  "neutral": 46,
+  "offense": 22
+ },
+ "v22_tiers_last": "2026-10",
+ "cbond_navMonthly_keys": {
+  "C1": [
+   "list",
+   [
+    [
+     "2018-01-31",
+     1.02666
+    ],
+    [
+     "2018-02-28",
+     1.02265
+    ]
+   ]
+  ],
+  "C2": [
+   "list",
+   [
+    [
+     "2018-01-31",
+     1.02666
+    ],
+    [
+     "2018-02-28",
+     1.02265
+    ]
+   ]
+  ],
+  "EW": [
+   "list",
+   [
+    [
+     "2018-01-31",
+     1.02093
+    ],
+    [
+     "2018-02-28",
+     1.02229
+    ]
+   ]
+  ],
+  "H": [
+   "list",
+   [
+    [
+     "2018-01-31",
+     1.05682
+    ],
+    [
+     "2018-02-28",
+     1.04014
+    ]
+   ]
+  ],
+  "H300": [
+   "list",
+   [
+    [
+     "2018-01-31",
+     1.04629
+    ],
+    [
+     "2018-02-28",
+     0.98456
+    ]
+   ]
+  ]
+ }
+}

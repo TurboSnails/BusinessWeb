@@ -1,0 +1,13 @@
+{
+ "fred_dexhkus": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXHKUS",
+  "fetched_at": "2026-11-30T10:26:49Z",
+  "rows": 11514,
+  "first": "1981-01-02",
+  "last": "2026-11-20",
+  "note": "港元 / 美元日度；月末取当月最后一个有值日；HKDCNY = DEXCHUS / DEXHKUS"
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "1f6c19a0c10d06b879e357f32870af5bef5677ceb04454a3152755222e082b0c"
+ }
+}
