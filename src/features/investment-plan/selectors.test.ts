@@ -28,7 +28,8 @@ function coreRows(specs: { id: string; target: number; band: number; amount: str
     relativeBandBps: s.band,
     mark: mark(s.amount, s.asOf === undefined ? '2026-11-10' : s.asOf, s.source ?? 'manual'),
     riskTags: [],
-    exposure: { currency: null, market: null },
+    exposure: { currency: null, market: null, sector: null },
+    holding: null,
   }))
 }
 

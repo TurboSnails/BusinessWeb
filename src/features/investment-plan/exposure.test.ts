@@ -3,7 +3,7 @@ import { inferExposureFromName, resolveExposure, selectExposure, selectStress, s
 import { createEmptyPlan, type Allocation, type Exposure, type Mark, type ResearchPosition } from './types'
 
 const NOW = '2026-11-14T12:00:00.000Z'
-const none: Exposure = { currency: null, market: null }
+const none: Exposure = { currency: null, market: null, sector: null }
 const mark = (amount: string | null, asOf: string | null = '2026-11-01'): Mark =>
   amount === null
     ? { value: null, asOf: null, source: 'manual', verifiedAt: null }
@@ -16,6 +16,7 @@ const core = (label: string, amount: string | null, exposure: Exposure = none, r
   mark: mark(amount),
   riskTags,
   exposure,
+  holding: null,
 })
 const research = (label: string, amount: string | null, over: Partial<ResearchPosition> = {}): ResearchPosition => ({
   id: 'r-1',
@@ -25,6 +26,7 @@ const research = (label: string, amount: string | null, over: Partial<ResearchPo
   candidateRef: null,
   riskTags: [],
   exposure: none,
+  holding: null,
   ...over,
 })
 const plan = (c: Allocation[], r: ResearchPosition[] = []) => ({ ...createEmptyPlan(NOW, 'p'), core: c, research: r })
@@ -49,7 +51,7 @@ describe('inferExposureFromName', () => {
 
 describe('resolveExposure', () => {
   it('本人标注优先于交易地与名称；各维度分别取', () => {
-    const r = resolveExposure({ label: '标普500', exposure: { currency: null, market: 'other' } })
+    const r = resolveExposure({ label: '标普500', exposure: { currency: null, market: 'other', sector: null } })
     expect(r).toEqual({ currency: 'USD', currencySource: 'name', market: 'other', marketSource: 'manual' })
   })
   it('研究持仓按关联候选的交易地：纳指 / 非标普都算美股', () => {
@@ -117,7 +119,7 @@ describe('selectExposure', () => {
 describe('stress', () => {
   it('名称对得上用原名；股票类按标注市场用宽基近似；研究持仓按交易地近似', () => {
     const doc = plan(
-      [core('债券类', '500.00'), core('股票类', '300.00', { currency: 'CNY', market: 'cn' }), core('黄金类', '0.00')],
+      [core('债券类', '500.00'), core('股票类', '300.00', { currency: 'CNY', market: 'cn', sector: null }), core('黄金类', '0.00')],
       [research('英伟达', '200.00', { candidateRef: { market: 'ndx', code: 'NVDA' } })],
     )
     const rows = stressInputs(doc)

@@ -26,7 +26,8 @@ describe('AllocationEditor P1', () => {
           relativeBandBps: 2500,
           mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
           riskTags: [],
-          exposure: { currency: null, market: null },
+          exposure: { currency: null, market: null, sector: null },
+          holding: null,
         },
       ],
     }
@@ -80,7 +81,8 @@ describe('AllocationEditor P1', () => {
             verifiedAt: NOW,
           },
           riskTags: [],
-          exposure: { currency: null, market: null },
+          exposure: { currency: null, market: null, sector: null },
+          holding: null,
         },
       ],
     }
@@ -129,7 +131,8 @@ describe('AllocationEditor P1', () => {
             verifiedAt: null,
           },
           riskTags: [],
-          exposure: { currency: null, market: null },
+          exposure: { currency: null, market: null, sector: null },
+          holding: null,
         },
       ],
     }
@@ -164,7 +167,8 @@ describe('AllocationEditor P1', () => {
           instrument: null,
           candidateRef: null,
           riskTags: [],
-          exposure: { currency: null, market: null },
+          exposure: { currency: null, market: null, sector: null },
+          holding: null,
         },
       ],
     }
@@ -210,7 +214,8 @@ describe('AllocationEditor P1', () => {
             verifiedAt: null,
           },
           riskTags: [],
-          exposure: { currency: null, market: null },
+          exposure: { currency: null, market: null, sector: null },
+          holding: null,
         },
       ],
       localRevision: 1,
@@ -260,7 +265,8 @@ describe('AllocationEditor P1', () => {
           relativeBandBps: 2500,
           mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
           riskTags: [],
-          exposure: { currency: null, market: null },
+          exposure: { currency: null, market: null, sector: null },
+          holding: null,
         },
       ],
     }
@@ -296,7 +302,8 @@ describe('AllocationEditor 关联候选与敞口（6.3 / 6.5）', () => {
     instrument: null,
     candidateRef: null,
     riskTags: [],
-    exposure: { currency: null, market: null },
+    exposure: { currency: null, market: null, sector: null },
+    holding: null,
   }
   const candidates = [
     { market: 'cn' as const, code: '600519', addedAt: NOW },

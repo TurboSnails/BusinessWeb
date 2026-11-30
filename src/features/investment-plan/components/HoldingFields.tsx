@@ -11,7 +11,7 @@ import { EXPOSURE_CURRENCIES, EXPOSURE_MARKETS } from '../types'
 type Row = Pick<Allocation, 'id' | 'label' | 'exposure'> & Partial<Pick<ResearchPosition, 'instrument' | 'candidateRef'>>
 
 export function ExposureFields({ row, onChange }: { row: Row; onChange: (next: Exposure) => void }): JSX.Element {
-  const auto = resolveExposure({ ...row, exposure: { currency: null, market: null } })
+  const auto = resolveExposure({ ...row, exposure: { currency: null, market: null, sector: null } })
   const autoText = (value: string | null, source: keyof typeof SOURCE_LABEL): string =>
     value ? `自动：${value}（${SOURCE_LABEL[source]}）` : '未标注'
   return (

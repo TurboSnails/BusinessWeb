@@ -9,6 +9,7 @@ import type {
   AnnualReview,
   CandidateRefMarket,
   Exposure,
+  Holding,
   Budget,
   CheckSnapshot,
   Contribution,
@@ -20,7 +21,15 @@ import type {
   ReviewRecord,
   ValidationIssue,
 } from './types.js'
-import { EXPOSURE_CURRENCIES, EXPOSURE_MARKETS, MAX_PLAN_BYTES, MAX_PLAN_V2_BYTES, PLAN_SCHEMA_VERSION } from './types.js'
+import {
+  EXPOSURE_CURRENCIES,
+  EXPOSURE_MARKETS,
+  HOLDING_CURRENCIES,
+  MAX_PLAN_BYTES,
+  MAX_PLAN_V2_BYTES,
+  MAX_PLAN_V3_BYTES,
+  PLAN_SCHEMA_VERSION,
+} from './types.js'
 
 const ID_RE = /^[a-z0-9-]{1,64}$/
 const CODE_RE = /^[A-Za-z0-9.-]{1,24}$/
@@ -179,7 +188,7 @@ function parseExposure(v: unknown, path: string, issues: ValidationIssue[]): Exp
     issues.push(issue(path, 'invalid-exposure'))
     return null
   }
-  if (!expectKeys(v, ['currency', 'market'], path, issues)) return null
+  if (!expectKeys(v, ['currency', 'market', 'sector'], path, issues)) return null
   if (v.currency !== null && !(EXPOSURE_CURRENCIES as readonly unknown[]).includes(v.currency)) {
     issues.push(issue(`${path}.currency`, 'invalid-enum'))
     return null
@@ -188,7 +197,75 @@ function parseExposure(v: unknown, path: string, issues: ValidationIssue[]): Exp
     issues.push(issue(`${path}.market`, 'invalid-enum'))
     return null
   }
-  return { currency: v.currency as Exposure['currency'], market: v.market as Exposure['market'] }
+  if (!('sector' in v) || (v.sector !== null && !(typeof v.sector === 'string' && v.sector.trim().length >= 1 && v.sector.length <= 32))) {
+    issues.push(issue(`${path}.sector`, 'invalid-sector'))
+    return null
+  }
+  return { currency: v.currency as Exposure['currency'], market: v.market as Exposure['market'], sector: v.sector as string | null }
+}
+
+/** 份额：正数，最多 12 位整数、4 位小数 */
+export const SHARES_RE = /^(0|[1-9]\d{0,11})(\.\d{1,4})?$/
+/** 汇率：正数，最多 4 位整数、8 位小数（1 单位原币折合多少人民币） */
+export const RATE_RE = /^(0|[1-9]\d{0,3})(\.\d{1,8})?$/
+const positiveDecimal = (v: unknown, re: RegExp): v is string => typeof v === 'string' && re.test(v) && /[1-9]/.test(v)
+const FX_SOURCES = ['cfets-ccpr', 'ecb', 'yahoo', 'manual'] as const
+
+function parseHolding(v: unknown, path: string, issues: ValidationIssue[]): Holding | null | undefined {
+  if (v === null) return null
+  if (!isObj(v)) {
+    issues.push(issue(path, 'invalid-holding'))
+    return undefined
+  }
+  if (!expectKeys(v, ['currency', 'amount', 'cost', 'shares', 'fx'], path, issues)) return undefined
+  if (!(HOLDING_CURRENCIES as readonly unknown[]).includes(v.currency)) {
+    issues.push(issue(`${path}.currency`, 'invalid-enum'))
+    return undefined
+  }
+  for (const k of ['amount', 'cost'] as const) {
+    if (!(k in v) || (v[k] !== null && !isYuan(v[k]))) {
+      issues.push(issue(`${path}.${k}`, 'invalid-amount'))
+      return undefined
+    }
+  }
+  if (!('shares' in v) || (v.shares !== null && !positiveDecimal(v.shares, SHARES_RE))) {
+    issues.push(issue(`${path}.shares`, 'invalid-shares'))
+    return undefined
+  }
+  let fx: Holding['fx'] = null
+  if (!('fx' in v)) {
+    issues.push(issue(`${path}.fx`, 'invalid-fx'))
+    return undefined
+  }
+  if (v.fx !== null) {
+    const f = v.fx
+    if (!isObj(f)) {
+      issues.push(issue(`${path}.fx`, 'invalid-fx'))
+      return undefined
+    }
+    if (!expectKeys(f, ['rate', 'asOf', 'source'], `${path}.fx`, issues)) return undefined
+    if (!positiveDecimal(f.rate, RATE_RE) || !isDay(f.asOf) || !(FX_SOURCES as readonly unknown[]).includes(f.source)) {
+      issues.push(issue(`${path}.fx`, 'invalid-fx'))
+      return undefined
+    }
+    fx = { rate: f.rate, asOf: f.asOf as Day, source: f.source as NonNullable<Holding['fx']>['source'] }
+  }
+  // 人民币资产不需要汇率；外币资产记了原币市值就得记折算汇率（否则说不清人民币市值从哪来）
+  if (v.currency === 'CNY' && fx !== null) {
+    issues.push(issue(`${path}.fx`, 'cny-with-fx'))
+    return undefined
+  }
+  if (v.currency !== 'CNY' && v.amount !== null && fx === null) {
+    issues.push(issue(`${path}.fx`, 'missing-fx'))
+    return undefined
+  }
+  return {
+    currency: v.currency as Holding['currency'],
+    amount: v.amount as Holding['amount'],
+    cost: v.cost as Holding['cost'],
+    shares: v.shares as Holding['shares'],
+    fx,
+  }
 }
 
 function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], today?: Day): Allocation | null {
@@ -196,7 +273,7 @@ function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], to
     issues.push(issue(path, 'invalid-allocation'))
     return null
   }
-  if (!expectKeys(v, ['id', 'label', 'targetBps', 'relativeBandBps', 'mark', 'riskTags', 'exposure'], path, issues)) return null
+  if (!expectKeys(v, ['id', 'label', 'targetBps', 'relativeBandBps', 'mark', 'riskTags', 'exposure', 'holding'], path, issues)) return null
   if (typeof v.id !== 'string' || !ID_RE.test(v.id)) {
     issues.push(issue(`${path}.id`, 'invalid-id'))
     return null
@@ -222,6 +299,8 @@ function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], to
   if (!riskTags) return null
   const exposure = parseExposure(v.exposure, `${path}.exposure`, issues)
   if (!exposure) return null
+  const holding = parseHolding(v.holding, `${path}.holding`, issues)
+  if (holding === undefined) return null
   return {
     id: v.id,
     label: v.label,
@@ -230,6 +309,7 @@ function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], to
     mark,
     riskTags,
     exposure,
+    holding,
   }
 }
 
@@ -238,7 +318,7 @@ function parseResearch(v: unknown, path: string, issues: ValidationIssue[], toda
     issues.push(issue(path, 'invalid-research'))
     return null
   }
-  if (!expectKeys(v, ['id', 'label', 'mark', 'instrument', 'candidateRef', 'riskTags', 'exposure'], path, issues)) return null
+  if (!expectKeys(v, ['id', 'label', 'mark', 'instrument', 'candidateRef', 'riskTags', 'exposure', 'holding'], path, issues)) return null
   if (typeof v.id !== 'string' || !ID_RE.test(v.id)) {
     issues.push(issue(`${path}.id`, 'invalid-id'))
     return null
@@ -257,7 +337,9 @@ function parseResearch(v: unknown, path: string, issues: ValidationIssue[], toda
   if (!riskTags) return null
   const exposure = parseExposure(v.exposure, `${path}.exposure`, issues)
   if (!exposure) return null
-  return { id: v.id, label: v.label, mark, instrument, candidateRef, riskTags, exposure }
+  const holding = parseHolding(v.holding, `${path}.holding`, issues)
+  if (holding === undefined) return null
+  return { id: v.id, label: v.label, mark, instrument, candidateRef, riskTags, exposure, holding }
 }
 
 function sequenceDates(anchor: string, intervalMonths: 1 | 3 | 6, dates: string[], path: string, issues: ValidationIssue[]): boolean {
@@ -503,30 +585,32 @@ function uniqueIds(ids: string[], path: string, issues: ValidationIssue[]): bool
   return true
 }
 
+type Upgrade = { ok: true; value: Record<string, unknown> } | { ok: false; issue: ValidationIssue }
+
 /**
- * v1 → v2 无损升级（只加字段，不改已有值）：
- * - core / research / history[].snapshot 里的每一行补 exposure: { currency: null, market: null }
- * - v1 的 candidateRef 只有 cn/hk/us，本身就是 v2 的子集，原样保留
- * v1 行里本来就有 exposure 视为未知字段拒绝（v1 合约里没有这个键）。只处理形状，其余仍走 v2 严格校验。
+ * 对文档里所有持仓行（core / research / history[].snapshot.core / research）做同一种行级升级。
+ * rowFn 返回 { row: 升级后的行 }，或 { issue } 表示该行本来就带着新版本才有的键（旧合约里没有，按未知字段拒绝）。
  */
-function upgradeV1Raw(raw: Record<string, unknown>): { ok: true; value: Record<string, unknown> } | { ok: false; issue: ValidationIssue } {
+type RowUpgrade = { row: Record<string, unknown> } | { issue: ValidationIssue }
+function upgradeRows(raw: Record<string, unknown>, version: number, rowFn: (row: Record<string, unknown>, path: string) => RowUpgrade): Upgrade {
   let bad: ValidationIssue | null = null
-  const addExposure = (rows: unknown, path: string): unknown => {
+  const mapRows = (rows: unknown, path: string): unknown => {
     if (!Array.isArray(rows)) return rows
     return rows.map((row: unknown, i: number) => {
       if (!isObj(row)) return row
-      if ('exposure' in row) {
-        bad ??= issue(`${path}[${i}].exposure`, 'unknown-field')
+      const next = rowFn(row, `${path}[${i}]`)
+      if ('issue' in next) {
+        bad ??= next.issue
         return row
       }
-      return { ...row, exposure: { currency: null, market: null } }
+      return next.row
     })
   }
   const value: Record<string, unknown> = {
     ...raw,
-    schemaVersion: PLAN_SCHEMA_VERSION,
-    core: addExposure(raw.core, 'core'),
-    research: addExposure(raw.research, 'research'),
+    schemaVersion: version,
+    core: mapRows(raw.core, 'core'),
+    research: mapRows(raw.research, 'research'),
   }
   if (Array.isArray(raw.history)) {
     value.history = raw.history.map((rec: unknown, i: number) => {
@@ -535,8 +619,8 @@ function upgradeV1Raw(raw: Record<string, unknown>): { ok: true; value: Record<s
         ...rec,
         snapshot: {
           ...rec.snapshot,
-          core: addExposure(rec.snapshot.core, `history[${i}].snapshot.core`),
-          research: addExposure(rec.snapshot.research, `history[${i}].snapshot.research`),
+          core: mapRows(rec.snapshot.core, `history[${i}].snapshot.core`),
+          research: mapRows(rec.snapshot.research, `history[${i}].snapshot.research`),
         },
       }
     })
@@ -545,39 +629,93 @@ function upgradeV1Raw(raw: Record<string, unknown>): { ok: true; value: Record<s
   return { ok: true, value }
 }
 
+/**
+ * v1 → v2 无损升级（只加字段，不改已有值）：
+ * - core / research / history[].snapshot 里的每一行补 exposure: { currency: null, market: null }
+ * - v1 的 candidateRef 只有 cn/hk/us，本身就是 v2 的子集，原样保留
+ * v1 行里本来就有 exposure 视为未知字段拒绝（v1 合约里没有这个键）。只处理形状，其余仍走严格校验。
+ */
+function upgradeV1Raw(raw: Record<string, unknown>): Upgrade {
+  return upgradeRows(raw, 2, (row, path) =>
+    'exposure' in row ? { issue: issue(`${path}.exposure`, 'unknown-field') } : { row: { ...row, exposure: { currency: null, market: null } } },
+  )
+}
+
+/**
+ * v2 → v3 无损升级（只加字段，不改已有值）：
+ * - 每一行的 exposure 补 sector: null；每一行补 holding: null
+ * v2 行里本来就有 holding、exposure 里本来就有 sector 视为未知字段拒绝（v2 合约里没有）。
+ * exposure 不是对象时原样留给严格校验报错。
+ */
+function upgradeV2Raw(raw: Record<string, unknown>): Upgrade {
+  return upgradeRows(raw, 3, (row, path) => {
+    if ('holding' in row) return { issue: issue(`${path}.holding`, 'unknown-field') }
+    const exposure = row.exposure
+    if (isObj(exposure) && 'sector' in exposure) return { issue: issue(`${path}.exposure.sector`, 'unknown-field') }
+    return { row: { ...row, exposure: isObj(exposure) ? { ...exposure, sector: null } : exposure, holding: null } }
+  })
+}
+
 export type DowngradePlanResult =
   | { ok: true; value: Record<string, unknown> }
-  | { ok: false; reason: 'v2-only-data' | 'payload-too-large' }
+  | { ok: false; reason: 'v2-only-data' | 'v3-only-data' | 'payload-too-large' }
 
-/** 仅在 v2 新增信息都为空时生成旧客户端可解析的 v1；否则明确拒绝。 */
-export function downgradePlanDocumentToV1(doc: PlanDocument): DowngradePlanResult {
+/** 仅在 v3 新增信息都为空时生成 v2；否则明确拒绝，绝不静默删持仓或行业。 */
+export function downgradePlanDocumentToV2(doc: PlanDocument): DowngradePlanResult {
   let lossless = true
-  const allocation = (row: Allocation): Record<string, unknown> => {
-    if (row.exposure.currency !== null || row.exposure.market !== null) lossless = false
-    const { exposure: _exposure, ...rest } = row
+  const strip = (row: Allocation | ResearchPosition): Record<string, unknown> => {
+    if (row.holding !== null || row.exposure.sector !== null) lossless = false
+    const { holding: _holding, ...rest } = row
+    return { ...rest, exposure: { currency: row.exposure.currency, market: row.exposure.market } }
+  }
+  const value = {
+    ...doc,
+    schemaVersion: 2,
+    core: doc.core.map(strip),
+    research: doc.research.map(strip),
+    history: doc.history.map(record => ({
+      ...record,
+      snapshot: {
+        ...record.snapshot,
+        core: record.snapshot.core.map(strip),
+        research: record.snapshot.research.map(strip),
+      },
+    })),
+  }
+  if (!lossless) return { ok: false, reason: 'v3-only-data' }
+  if (utf8Len(JSON.stringify(value)) > MAX_PLAN_V2_BYTES) return { ok: false, reason: 'payload-too-large' }
+  return { ok: true, value }
+}
+
+/** 仅在 v2 / v3 新增信息都为空时生成旧客户端可解析的 v1；否则明确拒绝。 */
+export function downgradePlanDocumentToV1(doc: PlanDocument): DowngradePlanResult {
+  let required: 1 | 2 | 3 = 1
+  const strip = (row: Allocation | ResearchPosition): Record<string, unknown> => {
+    if (row.holding !== null || row.exposure.sector !== null) required = 3
+    if (row.exposure.currency !== null || row.exposure.market !== null) required = Math.max(required, 2) as 2 | 3
+    const { exposure: _exposure, holding: _holding, ...rest } = row
     return rest
   }
   const research = (row: ResearchPosition): Record<string, unknown> => {
-    if (row.exposure.currency !== null || row.exposure.market !== null) lossless = false
-    if (row.candidateRef !== null && !['cn', 'hk', 'us'].includes(row.candidateRef.market)) lossless = false
-    const { exposure: _exposure, ...rest } = row
-    return rest
+    if (row.candidateRef !== null && !['cn', 'hk', 'us'].includes(row.candidateRef.market)) required = Math.max(required, 2) as 2 | 3
+    return strip(row)
   }
   const value = {
     ...doc,
     schemaVersion: 1,
-    core: doc.core.map(allocation),
+    core: doc.core.map(strip),
     research: doc.research.map(research),
     history: doc.history.map(record => ({
       ...record,
       snapshot: {
         ...record.snapshot,
-        core: record.snapshot.core.map(allocation),
+        core: record.snapshot.core.map(strip),
         research: record.snapshot.research.map(research),
       },
     })),
   }
-  if (!lossless) return { ok: false, reason: 'v2-only-data' }
+  if (required === 3) return { ok: false, reason: 'v3-only-data' }
+  if (required === 2) return { ok: false, reason: 'v2-only-data' }
   if (utf8Len(JSON.stringify(value)) > MAX_PLAN_BYTES) return { ok: false, reason: 'payload-too-large' }
   return { ok: true, value }
 }
@@ -595,7 +733,7 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   let inputBytes: number | null = null
   if (typeof input === 'string') {
     inputBytes = utf8Len(input)
-    if (inputBytes > MAX_PLAN_V2_BYTES) {
+    if (inputBytes > MAX_PLAN_V3_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
     }
     try {
@@ -609,7 +747,7 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
       const serialized = JSON.stringify(input)
       if (typeof serialized !== 'string') return { ok: false, issues: [issue('$', 'invalid-json')] }
       inputBytes = utf8Len(serialized)
-      if (inputBytes > MAX_PLAN_V2_BYTES) {
+      if (inputBytes > MAX_PLAN_V3_BYTES) {
         return { ok: false, issues: [issue('$', 'payload-too-large')] }
       }
     } catch {
@@ -618,6 +756,7 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   }
 
   if (!isObj(raw)) return { ok: false, issues: [issue('$', 'not-object')] }
+  // 逐级升级：v1 → v2 → v3；每一步只加字段（见 upgradeV1Raw / upgradeV2Raw）
   if (raw.schemaVersion === 1) {
     if (inputBytes !== null && inputBytes > MAX_PLAN_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
@@ -628,7 +767,19 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     if (utf8Len(JSON.stringify(raw)) > MAX_PLAN_V2_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
     }
-  } else if (raw.schemaVersion !== PLAN_SCHEMA_VERSION) {
+  }
+  if (raw.schemaVersion === 2) {
+    if (inputBytes !== null && inputBytes > MAX_PLAN_V2_BYTES) {
+      return { ok: false, issues: [issue('$', 'payload-too-large')] }
+    }
+    const upgraded = upgradeV2Raw(raw)
+    if (!upgraded.ok) return { ok: false, issues: [upgraded.issue] }
+    raw = upgraded.value
+    if (utf8Len(JSON.stringify(raw)) > MAX_PLAN_V3_BYTES) {
+      return { ok: false, issues: [issue('$', 'payload-too-large')] }
+    }
+  }
+  if (raw.schemaVersion !== PLAN_SCHEMA_VERSION) {
     return { ok: false, issues: [issue('schemaVersion', 'unsupported-schema')] }
   }
   if (!isObj(raw)) return { ok: false, issues: [issue('$', 'not-object')] }

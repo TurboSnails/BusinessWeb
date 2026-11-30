@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { buildEntry, coverage, localDate, parseYahooEvents, pickDue, splitFactor } from './lib/corporate-actions.mjs'
 import { loadUniverse, run } from './corporate-actions.mjs'
+import { corporateActionFor, readCorporateActions } from './lib/corporate-actions-reader.mjs'
 
 const body = ({ currency = 'USD', gmtoffset = -18000, splits = {}, dividends = {} } = {}) => ({ chart: { result: [{ meta: { currency, gmtoffset }, events: { splits, dividends } }], error: null } })
 
@@ -71,6 +72,11 @@ test('生产脚本：写带外壳的文件；失败保留上次事件并记 err�
     assert.deepEqual([env.asOf, env.calendar, env.expectedLagDays], ['2026-11-30', 'days', 10])
     assert.deepEqual(env.securities['US.NVDA'].s, [['2024-06-10', 10, 1]])
     assert.deepEqual(env.coverage, { universe: 2, covered: 2, withSplits: 2, withDividends: 1, errors: 0, oldestCheck: '2026-11-30' })
+    const table = readCorporateActions(out)
+    assert.equal(table.meta.asOf, '2026-11-30')
+    assert.equal(corporateActionFor(table, { market: 'ndx', code: 'NVDA' }), table.securities['US.NVDA'])
+    assert.equal(corporateActionFor(table, { market: 'hk', code: '700' }), table.securities['HK.00700'])
+    assert.equal(splitFactor(corporateActionFor(table, { market: 'us', code: 'NVDA' }), '2024-06-09'), 10)
 
     const fetchFail = async () => ({ ok: false, status: 500, text: async () => '' })
     const universe2 = new Map([['US.NVDA', 'NVDA']])

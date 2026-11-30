@@ -1,6 +1,7 @@
 // PlanDocument：唯一领域契约（docs/reviews/2026-11-14-my-plan-spec.md §3）。
 // v2（2026-12）：配置类别与研究持仓加 exposure（定价币种 / 市场），研究持仓 candidateRef 可指向候选池全部五个市场。
-// v1 文档在 parsePlanDocument 里无损升级（exposure 补 null），本机键名不变；下次保存时写成 v2。
+// v3（2026-12）：exposure 加 sector（行业，本人标注），配置类别与研究持仓加 holding（原币市值、成本、份额与折算汇率）。
+// v1 / v2 文档在 parsePlanDocument 里逐级无损升级（新字段补 null），本机键名不变；下次保存时写成 v3。
 // Day / Answers / Route 复用 invest-start，不另定义冲突名。
 import type { Answers, Day, Route } from '../invest-start/types'
 import type { Money, Yuan } from './money'
@@ -35,12 +36,39 @@ export type PlanReview = {
 export type ExposureCurrency = 'CNY' | 'USD' | 'HKD' | 'XAU' | 'OTHER'
 /** 市场：标的所在 / 跟踪的市场 */
 export type ExposureMarket = 'cn' | 'hk' | 'us' | 'other'
-/** 本人标注；null 表示没标，页面按候选代码或类别名推断并注明「推断」 */
-export type Exposure = { currency: ExposureCurrency | null; market: ExposureMarket | null }
+/**
+ * 本人标注；null 表示没标，页面按候选代码或类别名推断并注明「推断」。
+ * sector（v3）：行业，自由文字（1–32 字）；没标时研究持仓按公司库行业推断，配置类别归「宽基 / 未分行业」或「非股票」。
+ */
+export type Exposure = { currency: ExposureCurrency | null; market: ExposureMarket | null; sector: string | null }
 
 export const EXPOSURE_CURRENCIES: readonly ExposureCurrency[] = ['CNY', 'USD', 'HKD', 'XAU', 'OTHER']
 export const EXPOSURE_MARKETS: readonly ExposureMarket[] = ['cn', 'hk', 'us', 'other']
-export const emptyExposure = (): Exposure => ({ currency: null, market: null })
+export const emptyExposure = (): Exposure => ({ currency: null, market: null, sector: null })
+
+/** 原币（交易币种）：三地市场的报价币种 */
+export type HoldingCurrency = 'CNY' | 'USD' | 'HKD'
+export const HOLDING_CURRENCIES: readonly HoldingCurrency[] = ['CNY', 'USD', 'HKD']
+/** 十进制数字串（不用浮点）：原币金额两位小数（与 Yuan 同格式）、份额最多 4 位小数、汇率最多 8 位小数 */
+export type DecimalString = string
+/** 折算人民币用的汇率：1 单位原币 = rate 元；source 记汇率来源（统一汇率表的币种来源或本人填写） */
+export type HoldingFx = { rate: DecimalString; asOf: Day; source: 'cfets-ccpr' | 'ecb' | 'yahoo' | 'manual' }
+
+/**
+ * 原币持仓明细（v3，可选）。人民币市值仍以 mark 为准（所有偏离、额度计算都用它）；
+ * 「保存并折算」时 mark.value = amount × fx.rate（half-up 到分），两者同一估值日（mark.asOf）。
+ * 人民币资产 fx 为 null、amount 等于 mark.value。
+ */
+export type Holding = {
+  currency: HoldingCurrency
+  /** 原币市值（与 mark 同一估值日） */
+  amount: Yuan | null
+  /** 原币总成本（含费用） */
+  cost: Yuan | null
+  /** 份额 / 股数（可选；有了才能算均价与现价） */
+  shares: DecimalString | null
+  fx: HoldingFx | null
+}
 
 /** 交易地（证券实际挂牌的市场） */
 export type Venue = 'cn' | 'hk' | 'us'
@@ -55,6 +83,7 @@ export type Allocation = {
   mark: Mark
   riskTags: string[]
   exposure: Exposure
+  holding: Holding | null
 }
 
 export type ResearchPosition = {
@@ -67,6 +96,7 @@ export type ResearchPosition = {
   candidateRef: { market: CandidateRefMarket; code: string } | null
   riskTags: string[]
   exposure: Exposure
+  holding: Holding | null
 }
 
 export type Contribution = {
@@ -108,10 +138,10 @@ export type AnnualReview = {
   nextVerification: string
 }
 
-export const PLAN_SCHEMA_VERSION = 2
+export const PLAN_SCHEMA_VERSION = 3
 
 export interface PlanDocument {
-  schemaVersion: 2
+  schemaVersion: 3
   id: string
   localRevision: number
   createdAt: Instant
