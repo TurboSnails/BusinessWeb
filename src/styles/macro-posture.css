@@ -487,9 +487,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.mp-pillar__score.is-positive { color: var(--down-ink, var(--text-primary)); }
+.mp-pillar__score.is-good { color: var(--down-ink, var(--text-primary)); }
 .mp-pillar__score.is-caution { color: var(--warm-ink, var(--text-primary)); }
-.mp-pillar__score.is-negative { color: var(--up-ink, var(--text-primary)); }
+.mp-pillar__score.is-bad { color: var(--up-ink, var(--text-primary)); }
 .mp-pillar__score.is-unknown,
 .mp-pillar__score.is-neutral { color: var(--text-primary); }
 
@@ -1085,9 +1085,9 @@
   color: var(--text-primary);
 }
 
-.mp-signal__label.is-positive { color: var(--down-ink, var(--text-primary)); }
+.mp-signal__label.is-good { color: var(--down-ink, var(--text-primary)); }
 .mp-signal__label.is-caution { color: var(--warm-ink, var(--text-primary)); }
-.mp-signal__label.is-negative { color: var(--up-ink, var(--text-primary)); }
+.mp-signal__label.is-bad { color: var(--up-ink, var(--text-primary)); }
 .mp-signal__label.is-unknown,
 .mp-signal__label.is-neutral { color: var(--text-primary); }
 
@@ -1197,9 +1197,9 @@
   color: var(--text-primary);
 }
 
-.mp-index__status.is-positive { color: var(--down-ink, var(--text-primary)); }
+.mp-index__status.is-good { color: var(--down-ink, var(--text-primary)); }
 .mp-index__status.is-caution { color: var(--warm-ink, var(--text-primary)); }
-.mp-index__status.is-negative { color: var(--up-ink, var(--text-primary)); }
+.mp-index__status.is-bad { color: var(--up-ink, var(--text-primary)); }
 
 .mp-index__detail {
   margin: 0 0 12px;
@@ -1494,11 +1494,11 @@
   font-weight: 650;
 }
 
-.mp-candidate-research .is-positive {
+.mp-candidate-research .is-good {
   color: var(--down-ink, #0f766e);
 }
 
-.mp-candidate-research .is-negative {
+.mp-candidate-research .is-bad {
   color: var(--up-ink, #b42318);
 }
 
@@ -1897,8 +1897,8 @@
   color: var(--text-secondary);
 }
 
-.mp-market .is-positive { color: var(--down-ink, #0f766e); }
-.mp-market .is-negative { color: var(--up-ink, #b42318); }
+.mp-market .is-good { color: var(--down-ink, #0f766e); }
+.mp-market .is-bad { color: var(--up-ink, #b42318); }
 
 .mp-market__disclosures {
   margin: 0;

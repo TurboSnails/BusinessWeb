@@ -1,6 +1,6 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Radar from './Radar'
 
@@ -72,5 +72,22 @@ describe('机会雷达页', () => {
     const growth = screen.getByRole('list', { name: '快速增长公司列表' })
     expect(within(growth).getByRole('link', { name: '快增' })).toBeTruthy()
     expect(within(growth).getAllByRole('term').map(t => t.textContent)).toEqual(expect.arrayContaining(['现价', 'PE', 'PE 上限', '余量']))
+  })
+  it('市场与主线写进网址：从 ?market=&lane= 恢复，回到默认时删掉参数', async () => {
+    const Search = () => <output data-testid="search">{useLocation().search}</output>
+    render(<MemoryRouter initialEntries={['/radar?lane=growth']}><Radar /><Search /></MemoryRouter>)
+    expect(await screen.findByRole('link', { name: '快增' })).toBeTruthy()
+    expect(screen.queryByRole('link', { name: '稳价' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /港股/ }))
+    expect(new URLSearchParams(screen.getByTestId('search').textContent!).toString()).toBe('lane=growth&market=hk')
+    expect(screen.queryByRole('link', { name: '快增' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /价值回归/ }))
+    fireEvent.click(screen.getByRole('button', { name: /全部/ }))
+    expect(screen.getByTestId('search').textContent).toBe('')
+    expect(screen.getByRole('link', { name: '稳价' })).toBeTruthy()
+    cleanup()
+    render(<MemoryRouter initialEntries={['/radar?market=xx&lane=yy']}><Radar /></MemoryRouter>)
+    expect(await screen.findByRole('link', { name: '稳价' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /全部/ }).getAttribute('aria-pressed')).toBe('true')
   })
 })

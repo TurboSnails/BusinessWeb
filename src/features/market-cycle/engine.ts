@@ -104,13 +104,18 @@ const mean = (v: number[]) => v.reduce((s, n) => s + n, 0) / v.length
 const missing = (id: string, name: string, detail: string): Evidence => ({ id, name, signal: 'missing', detail, available: false })
 const evidence = (id: string, name: string, signal: Signal, detail: string, date: string, source: string, headline?: string): Evidence => ({ id, name, signal, detail, headline, date, source, available: true })
 
-/** Conservatively exclude the current calendar week/month, even after Friday's close. */
+/** Conservatively exclude the current calendar week/month, even after Friday's close.
+ *  Yahoo sometimes returns a period-start bar plus a trailing single-day bar for the same period (e.g. the
+ *  post-Thanksgiving half day). Volume is additive, so the larger volume is the bar covering more of the period;
+ *  the latest-dated bar carries the period's final close. Merge them instead of letting the stub overwrite. */
 export function completedBars(input: Bar[], period: 'week' | 'month', asOf: string): Bar[] {
   const byPeriod = new Map<string, Bar>()
   for (const b of [...input].sort((a, b) => a.date.localeCompare(b.date))) {
     if (!validDate(b.date) || !Number.isFinite(b.close) || b.close <= 0 || !Number.isFinite(b.volume) || b.volume < 0) continue
     const end = period === 'week' ? weekEnd(b.date) : monthEnd(b.date)
-    if (end <= asOf && b.date <= asOf && (period !== 'month' || b.date.slice(0, 7) < asOf.slice(0, 7))) byPeriod.set(end, { ...b })
+    if (end > asOf || b.date > asOf || (period === 'month' && b.date.slice(0, 7) >= asOf.slice(0, 7))) continue
+    const prior = byPeriod.get(end)
+    byPeriod.set(end, { ...b, volume: Math.max(b.volume, prior?.volume ?? 0) })
   }
   return [...byPeriod.values()]
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Earnings from './Earnings'
 import { calendar, item } from '../features/earnings/fixtures'
@@ -10,6 +10,7 @@ import { CANDIDATES_KEY } from '../features/candidates/store'
 const NOW = new Date('2026-11-16T02:00:00Z')
 const okFetch = (body: unknown) => vi.fn(async () => ({ ok: true, json: async () => body }))
 const renderPage = (now = NOW) => render(<MemoryRouter><Earnings now={now} /></MemoryRouter>)
+const Search = () => <output data-testid="search">{useLocation().search}</output>
 
 beforeEach(() => { localStorage.clear() })
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
@@ -121,5 +122,25 @@ describe('财报前瞻页', () => {
     renderPage(new Date('2026-11-14T02:00:00Z'))
     expect(await screen.findByRole('button', { name: '下周 11/16–11/20' })).toBeTruthy()
     expect(screen.getByRole('button', { name: '再下周 11/23–11/27' })).toBeTruthy()
+  })
+  it('市场与只看候选池写进网址：从 ?venue=&mine=1 恢复，回到默认时删掉参数', async () => {
+    localStorage.setItem(CANDIDATES_KEY, JSON.stringify([{ market: 'ndx', code: 'WMT', addedAt: '2026-11-01T00:00:00Z' }]))
+    vi.stubGlobal('fetch', okFetch(calendar()))
+    render(<MemoryRouter initialEntries={['/earnings?venue=hk']}><Earnings now={NOW} /><Search /></MemoryRouter>)
+    expect(await screen.findByRole('article', { name: '腾讯控股 财报' })).toBeTruthy()
+    expect(screen.queryByRole('article', { name: '英伟达 财报' })).toBeNull()
+    expect(screen.getByRole('button', { name: /港股/ }).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: /全部/ }))
+    expect(screen.getByTestId('search').textContent).toBe('')
+    fireEvent.click(screen.getByRole('button', { name: '只看候选池' }))
+    expect(screen.getByTestId('search').textContent).toBe('?mine=1')
+    expect(screen.getAllByRole('article').map(a => a.getAttribute('aria-label'))).toEqual(['沃尔玛 财报'])
+    fireEvent.click(screen.getByRole('button', { name: /美股/ }))
+    expect(new URLSearchParams(screen.getByTestId('search').textContent!).toString()).toBe('mine=1&venue=us')
+    cleanup()
+    render(<MemoryRouter initialEntries={['/earnings?mine=1&venue=nope']}><Earnings now={NOW} /></MemoryRouter>)
+    expect(await screen.findByRole('article', { name: '沃尔玛 财报' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '只看候选池' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('button', { name: /全部/ }).getAttribute('aria-pressed')).toBe('true')
   })
 })

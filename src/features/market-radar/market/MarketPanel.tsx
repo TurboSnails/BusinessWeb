@@ -304,7 +304,7 @@ function MarketReady({ data, researchMode }: { data: MarketFile; researchMode?: 
       <ul className="mp-market__checks" data-testid="mp-market-checks">
         {stage2.checks.map(check => (
           <li key={check.id} data-testid={`mp-market-check-${check.id}`}>
-            <span className={check.pass ? 'is-positive' : 'is-negative'}>{check.pass ? '通过' : '未通过'}</span>
+            <span className={check.pass ? 'is-good' : 'is-bad'}>{check.pass ? '通过' : '未通过'}</span>
             <strong>{check.label}</strong>
             <p>{visibleText(check.detail)}</p>
           </li>
