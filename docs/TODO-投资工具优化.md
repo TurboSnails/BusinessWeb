@@ -19,7 +19,15 @@
 
 - [ ] 3.1 **证券主数据** `public/data/security-master.json` + `scripts/lib/security-id.mjs`：主键 `CN.SH.600519` / `CN.SZ.000001` / `CN.IDX.SH000001` / `HK.00700` / `US.BRK-B`；字段 assetType、exchange、currency、标准名、aliases（全角半角、-U、英文长名）、vendorIds{em,tencent,sina,yahoo}、indexMemberships（NDX 不再当市场）、A/H 对应、ADR 换算比例、多类股归并。替换 scripts/src 里约 26 份各自的代码转换函数。验收：CI 检查所有数据文件的键都能在主数据找到；指数 `000001` 与平安银行不再撞号；`us:HONA`/`ndx:HONA` 重复消失；dcf-prefill 的 10 只 `us:` 与主表 `adr:`/`ndx:` 能关联。
 - [ ] 3.2 **统一文件外壳**：每个 `public/data` 文件顶层带 `schemaVersion / source[{id,url,fetchedAt}] / asOf（数据日）/ generatedAt（UTC ISO）/ frequency / expectedLagDays / units{字段:单位} / currency / status: complete|partial`。比例一律存小数、金额存原值并标币种、缺失一律 null（不用 0、"—"、带单位字符串）。先改 22 个没有任何日期的核心文件（cn/hk/us/adr.json、company-index、lynch、daily-analysis、signal-ledger、kpl-stock-*、us-market-data）。验收：巡检脚本按外壳自动覆盖全部文件。
-- [ ] 3.3 **共享读取器** `loadDataset(name, schema)`（在 `src/utils/dataJson.ts` 上扩展）：zod 校验外壳与结构；按 expectedLagDays + 交易日历算过期；HTML 回退报「文件缺失」而不是「暂无数据」；结果交给 `PageDataFreshness` 显示「已过期」。验收：候选池、机会雷达、DCF、综合策略都显示数据日期与过期状态。
+  - [x] 第一批（2026-12-01）：规范定为 TS 类型 + zod（`src/utils/datasetEnvelope.ts`，另加 `calendar: cn|hk|us|days` 字段，算过期离不开它），脚本侧 `scripts/lib/dataset-envelope.mjs`（读写）+ `scripts/lib/dataset-specs.mjs`（每个文件的频率、日历、允许滞后、单位、数据日推算）+ `scripts/dataset_envelope.py`（Python 沿用原外壳）。原本是对象的文件外壳并列在顶层、旧读法不变；数组 / 映射文件（cn/hk/us/adr、lynch、kpl-stock-*）载荷放进 `data`。
+  - [x] 22 个核心文件已带外壳并改完生产脚本与全部读取方：cn/hk/us/adr.json、company-index、lynch、daily-analysis（含 -latest）、signal-ledger-2026、kpl-stock.json + 14 个 kpl-stock-NNN 分片、us-market-data；为页面显示日期另加 dcf-prefill、dcf-auto、combined-strategy（共 28 个文件）。读取方覆盖 src、vite-plugins、scripts（含巡检）、Python 研究脚本；server/api 读的都是外壳并列的对象文件，无需改。
+  - [x] 巡检 `checkEnvelopes` 按外壳自动发现：凡带外壳的文件按自身 asOf / calendar / expectedLagDays 判断，外壳不合规或已登记却丢了外壳报错，status=partial 提示；另出覆盖率一条。
+  - [ ] 其余 216 个文件仍是旧格式（巡检覆盖率条目逐个列出），先补有日期但口径分散的日更文件：kpl-*、ths-tab-*、market-mood、ths-mood、cn-market-*、etf-*、macro-*、index-history、market-cycle-*、company-valuations/*、national-team/*。全部迁完后验收「巡检按外壳覆盖全部文件」才算满足。
+  - [ ] 「比例存小数、金额标币种、缺失一律 null」本轮没改数值口径：已迁文件只在 units 里如实声明现状（kpl 涨跌幅是 %、公司库 metrics / scenarios[].price 仍是带单位字符串），改口径随 3.6 做。
+  - [ ] combined-strategy 的 asOf 暂取宏观攻守读数日；市场雷达实际数据日（计分项里最旧的）见 5.6。
+- [x] 3.3 **共享读取器** `loadDataset(name, schema)`（在 `src/utils/dataJson.ts` 上扩展）：zod 校验外壳与结构；按 expectedLagDays + 交易日历算过期；HTML 回退报「文件缺失」而不是「暂无数据」；结果交给 `PageDataFreshness` 显示「已过期」。验收：候选池、机会雷达、DCF、综合策略都显示数据日期与过期状态。
+  - 2026-12-01：`loadDataset(name, schema, options)` 在 `src/utils/dataJson.ts`，与 loadDataJson 共用请求去重和会话缓存；外壳用 zod 校验，载荷可传 zod schema；按 expectedLagDays + 交易日历（与巡检 judgeDate 同算法）算 `freshness`；404 / HTML 回退抛 `DatasetLoadError('missing')`，页面显示「数据文件缺失」；旧文件可传 `legacyMeta` 过渡。`PageDataFreshness` 新增 `datasets`，过期项标「已过期」并写明落后几个交易日。
+  - 验收：机会雷达（DCF 预填库价格、林奇分类 PE）、DCF（预填库价格）、综合策略（宏观攻守读数）都走 loadDataset；候选池显示各市场公司库行情日与自动 DCF 价格日。候选池的公司库仍走 companies.ts 原有读取（保留原错误文案与重试语义），只是拆外壳后把外壳交给页面，没有直接调 loadDataset。
 - [ ] 3.4 **失败不再被吞**：`kpl-tabs.yml` 单脚本失败只打 warning（11-30 两次 success 但 18 个文件停在 11-27）；`status:partial` 或文件没更新时工作流判失败；`data-freshness-check.mjs` 覆盖 kpl-*、ths-tab-*、market-mood、ths-mood、cn-market-*、etf-timing。
 - [ ] 3.5 **去重**：macro-cn/us/hk.json 由 macro-snapshot.yml 与 market-cycle.yml 双写（竞态）→ 只留一个生产者；东财涨停池 11 个脚本各自请求 → 一个产物多处读；同一证券价格 4–5 份 → 收盘价 + 日期为准，盘中价单独放 `live`。
 - [ ] 3.6 **单位修正**：jixing-table 同行 `dp=3.51`（%）与 `roe=0.0983`（小数）；ths-tab-etf `flow` 单位元、etf-flow `flow_all` 单位亿元；ths-tab-hk `south.history.net` 百万港元只写在注释里；研究档案 `scenarios[].price` 存成「9.3 元」字符串约 3000 处、`"[MISSING]（未认证）"` 579 处。
@@ -61,7 +69,8 @@
 - [ ] 7.1 **首页按 5 个主任务重组**（`siteMap.ts` + `InvestHub.tsx`）：我的组合 / 今天做什么（观察盘 + 综合策略合并，宏观攻守、市场雷达、宏观温度、全球行情降为页签）/ 研究一家公司 / 候选与决策（雷达、研究筛出、财报日历作页签）/ 估值与工具（DCF、综合估值、估值工作台作模式页签；指数全景作指数估值的页签；ETF 四页合成一个选品页）。顶级投资人并入宏观大师。现在 58 个入口、至少 5 处回答「该攻还是该守」。
 - [ ] 7.2 首页叙述与书冲突：第 1 步「观察盘·每天看一眼」与 `/invest/start` 的「这些先别开」（全球行情、每日分析）矛盾（`siteMap.ts:56`、`invest-start/content.ts:530-533`）。
 - [ ] 7.3 筛选写进网址：机会雷达 `?market=&lane=`（`Radar.tsx:272`）、财报前瞻 `?venue=&mine=1`（`Earnings.tsx:236`）。
-- [ ] 7.4 补数据日期：候选池、机会雷达、DCF、网格用 `PageDataFreshness`（现在只有 26 页在用）。
+- [x] 7.4 补数据日期：候选池、机会雷达、DCF、网格用 `PageDataFreshness`（现在只有 26 页在用）。
+  - 2026-12-01：候选池、机会雷达、DCF、网格、综合策略都加了 `PageDataFreshness`（现 31 个页面 / 组件在用）。网格行情不是 public/data 文件，显示最后一根日线日期，按 A 股交易日历超过 1 个交易日标过期；设了结束日期时只显示「回测截至」。
 - [ ] 7.5 债基报告涨跌色反了：`bond-fund-report.css:34-35` 正收益绿、负收益红，对调；新增 `.is-good/.is-bad` 语义类，把宏观攻守的 is-positive 迁过去。
 - [ ] 7.6 数字格式收口：102 个文件各写 pct/money，先把财报前瞻、机会雷达、候选池换成 `utils/format.ts`（统一负号和小数位）。
 - [ ] 7.7 术语统一：候选池 / 观察池 / 观察名单 / 自选并存（19 / 7 / 3 / 5 个组件）；CSS 断点 40 种。
