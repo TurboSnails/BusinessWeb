@@ -301,6 +301,49 @@ describe('plan-sync', () => {
     expect((current.body as { document: { schemaVersion: number } }).document.schemaVersion).toBe(1)
   })
 
+  it('数据库约束仍只收 v1（未执行迁移）：可无损时存 v1，不可无损时 503 提示迁移', async () => {
+    const upgraded = parsePlanDocument(makeV1Document())
+    expect(upgraded.ok).toBe(true)
+    if (!upgraded.ok) return
+    const withExposure = JSON.parse(JSON.stringify(upgraded.value)) as typeof upgraded.value
+    withExposure.core[0].exposure.currency = 'USD'
+    for (const [payload, lossless] of [[upgraded.value, true], [withExposure, false]] as const) {
+      const posts: unknown[] = []
+      const fetchImpl = vi.fn(async (_url: string, init?: { method?: string; body?: string }) => {
+        if (init?.method === 'POST') {
+          const next = (JSON.parse(init.body ?? '{}') as { next_payload: { schemaVersion: number } }).next_payload
+          posts.push(next)
+          if (next.schemaVersion !== 1) {
+            return { ok: false, status: 400, json: async () => ({}), text: async () => '{"code":"P0001","message":"invalid plan payload"}' }
+          }
+          return { ok: true, json: async () => 5 }
+        }
+        return { ok: true, json: async () => [{ revision: 4, payload: null }] }
+      })
+      const handler = createPlanSyncHandler({ env: ENV, fetch: fetchImpl as unknown as typeof fetch })
+      const put = res()
+      await handler(
+        req({
+          method: 'PUT',
+          headers: { 'content-type': 'application/json', 'if-match': '"4"', 'x-plan-max-schema-version': '2' },
+          body: { schemaVersion: 1, document: payload },
+        }),
+        put,
+      )
+      if (lossless) {
+        expect(put.code).toBe(200)
+        expect(posts).toHaveLength(2)
+        expect((posts[1] as { schemaVersion: number }).schemaVersion).toBe(1)
+        expect(parseV1PlanDocument(posts[1]).ok).toBe(true)
+      } else {
+        expect(put.code).toBe(503)
+        expect(posts).toHaveLength(1)
+        expect((put.body as { code: string }).code).toBe('needs-db-migration')
+        expect((put.body as { error: string }).error).toContain('202612010002_plan_payload_schema_v1_v3.sql')
+      }
+    }
+  })
+
   it('v2 只有空新增字段时向旧客户端无损返回 v1；新客户端仍读原 v2', async () => {
     const upgraded = parsePlanDocument(makeV1Document())
     expect(upgraded.ok).toBe(true)

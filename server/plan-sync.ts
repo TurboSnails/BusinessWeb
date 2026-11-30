@@ -112,6 +112,19 @@ function documentBytes(doc: unknown): number {
   return Buffer.byteLength(JSON.stringify(doc), 'utf8')
 }
 
+/** 放开 schemaVersion 1/2/3 的数据库迁移（未执行时 PUT 会降级或提示） */
+export const PLAN_SCHEMA_MIGRATION = 'supabase/migrations/202612010002_plan_payload_schema_v1_v3.sql'
+
+/** PostgREST 把 RPC 里 raise exception 'invalid plan payload' 转成 4xx，消息在 JSON 的 message 字段 */
+async function isInvalidPayloadError(response: { text(): Promise<string> }): Promise<boolean> {
+  try {
+    const text = await response.text()
+    return text.includes('invalid plan payload')
+  } catch {
+    return false
+  }
+}
+
 function validateCloudDocument(payload: unknown): { raw: Record<string, unknown>; value: PlanDocument } | null {
   if (!object(payload)) return null
   const parsed = parsePlanDocument(payload)
@@ -253,13 +266,25 @@ export function createPlanSyncHandler(deps: PlanSyncDeps) {
       }
 
       // PUT
-      const upstream = await deps.fetch(`${supabaseOrigin}/rest/v1/rpc/businessweb_put_plan_snapshot`, {
-        method: 'POST',
-        headers,
-        signal: controller.signal,
-        redirect: 'error',
-        body: JSON.stringify({ expected_revision: expectedRevision, next_payload: nextDocument }),
-      })
+      const putSnapshot = (doc: Record<string, unknown> | null) =>
+        deps.fetch(`${supabaseOrigin}/rest/v1/rpc/businessweb_put_plan_snapshot`, {
+          method: 'POST',
+          headers,
+          signal: controller.signal,
+          redirect: 'error',
+          body: JSON.stringify({ expected_revision: expectedRevision, next_payload: doc }),
+        })
+      let upstream = await putSnapshot(nextDocument)
+      // 数据库约束仍只收 schemaVersion 1（未执行 202612010002_plan_payload_schema_v1_v3.sql）时，RPC 抛 invalid plan payload：
+      // 能无损降成 v1 就存 v1（v2 新字段都为空时），否则明确提示执行迁移，不再统一报 502。
+      if (!upstream.ok && nextDocument && nextDocument.schemaVersion !== 1 && (await isInvalidPayloadError(upstream))) {
+        const parsedNext = parsePlanDocument(nextDocument)
+        const downgraded = parsedNext.ok ? downgradePlanDocumentToV1(parsedNext.value) : null
+        if (!downgraded?.ok) {
+          return res.status(503).json({ error: `云端数据库还不支持新版计划文档，请在 Supabase 执行 ${PLAN_SCHEMA_MIGRATION} 后再保存`, code: 'needs-db-migration' })
+        }
+        upstream = await putSnapshot(downgraded.value)
+      }
       if (!upstream.ok) return res.status(502).json({ error: '数据库暂时不可用，请检查服务配置' })
       const data: unknown = await upstream.json()
       if (data === null) {
