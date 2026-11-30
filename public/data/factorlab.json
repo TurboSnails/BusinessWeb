@@ -1,6 +1,21 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "factorlab",
+      "url": "research-py/factorlab/export_site.py",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-11-26",
   "generatedAt": "2026-11-28T04:38:24+00:00",
-  "data": [
+  "frequency": "irregular",
+  "expectedLagDays": 45,
+  "calendar": "days",
+  "units": {},
+  "currency": null,
+  "status": "complete",
+  "datasets": [
     {
       "market": "cn",
       "label": "A 股",
@@ -468,8 +483,8 @@
         "tGe2Actual": 17,
         "tGe2Expected": 2.452,
         "tGe2Ci90": [
-          0.0,
-          10.0
+          0,
+          10
         ]
       },
       {
@@ -481,8 +496,8 @@
         "tGe2Actual": 2,
         "tGe2Expected": 0.714,
         "tGe2Ci90": [
-          0.0,
-          3.0
+          0,
+          3
         ]
       },
       {
@@ -494,8 +509,8 @@
         "tGe2Actual": 2,
         "tGe2Expected": 0.5295,
         "tGe2Ci90": [
-          0.0,
-          2.0
+          0,
+          2
         ]
       }
     ],

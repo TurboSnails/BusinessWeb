@@ -1,5 +1,26 @@
 {
-  "source": "yfinance get_multiple_tickers_info",
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "yahoo-finance",
+      "url": "https://finance.yahoo.com",
+      "fetchedAt": "2026-09-30"
+    },
+    {
+      "id": "company-market-snapshot",
+      "url": "src/data/companyMarketSnapshot.json",
+      "fetchedAt": "2026-09-30"
+    }
+  ],
+  "asOf": "2026-09-30",
+  "generatedAt": "2026-11-30T19:18:31.443Z",
+  "frequency": "static",
+  "expectedLagDays": 0,
+  "calendar": "days",
+  "units": {},
+  "currency": "USD",
+  "status": "complete",
+  "sourceNote": "yfinance get_multiple_tickers_info",
   "retrievalDate": "2026-09-30",
   "note": "盘中报价；非收盘价；第三方财务字段未经统一期别复核，不用于替代公司公告",
   "snapshots": {

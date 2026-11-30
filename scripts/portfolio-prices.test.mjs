@@ -140,7 +140,7 @@ test('腾讯不可用时仍写入 Yahoo 数据并标记 crossCheck unavailable',
     assert.deepEqual(index.items.map(i => i.crossCheck), ['unavailable', 'unavailable', 'unavailable'])
     assert.ok(index.items.every(i => i.status === 'ok'))
     const body = JSON.parse(await readFile(join(out, 'AVGO.json'), 'utf8'))
-    assert.equal(body.source.crossCheck, '交叉核对暂不可用（腾讯无响应），仅 Yahoo')
+    assert.equal(body.sourceDetail.crossCheck, '交叉核对暂不可用（腾讯无响应），仅 Yahoo')
   } finally {
     if (oldCommand === undefined) delete process.env.PORTFOLIO_YF_CMD
     else process.env.PORTFOLIO_YF_CMD = oldCommand

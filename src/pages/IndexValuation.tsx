@@ -130,7 +130,7 @@ export default function IndexValuation(): JSX.Element {
           checkedAt={indexes.checkedAt}
           dataLabel="指数数据日期"
           dataDates={Object.values(indexes.indexes).flatMap(index => [index.latest.date, index.agg?.date])}
-          note={`快照生成于 ${indexes.generatedAt}。`}
+          note={`快照生成于 ${indexes.generatedAt.slice(0, 10)}。`}
         />
       )}
       <div>

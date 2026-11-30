@@ -84,10 +84,16 @@ export async function mapPool(items, concurrency, fn) {
   return out
 }
 
-/** 写 JSON；除 fetchedAt 外内容没变就不写，避免重跑时产生只改取数时间的提交 */
+/**
+ * 写 JSON；除 fetchedAt 外内容没变就不写，避免重跑时产生只改取数时间的提交。
+ * 带统一外壳的文件同时忽略外壳的 generatedAt 与 source[].fetchedAt（每次运行都会变）。
+ */
 export function sameExceptFetchedAt(a, b) {
   if (!a || !b) return false
-  const strip = ({ fetchedAt: _fetchedAt, ...rest }) => JSON.stringify(rest)
+  const strip = ({ fetchedAt: _fetchedAt, generatedAt: _generatedAt, source, ...rest }) => JSON.stringify({
+    ...rest,
+    source: Array.isArray(source) ? source.map(s => (s && typeof s === 'object' ? { ...s, fetchedAt: null } : s)) : source,
+  })
   return strip(a) === strip(b)
 }
 

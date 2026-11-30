@@ -110,6 +110,8 @@ const str = (value: unknown): string => (typeof value === 'string' ? value : fai
 const optStr = (value: unknown): string | null => (typeof value === 'string' ? value : null)
 const optNum = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null)
 const num = (value: unknown): number => optNum(value) ?? fail()
+/** 来源说明：接入统一外壳后写在 sourceNote（顶层 source 是外壳的来源数组）；旧文件仍是字符串 source */
+const sourceNote = (data: Record<string, unknown>): string => str(data.sourceNote ?? data.source)
 const lib = (value: unknown): LibMarket | null => (value === 'us' || value === 'ndx' || value === 'adr' ? value : null)
 
 function section<T>(value: unknown, row: (item: Record<string, unknown>) => T): Section<T> {
@@ -133,7 +135,7 @@ export function parseInsider(value: unknown): InsiderData {
   const screens = record(data.screens)
   const screen = (input: unknown) => { const s = record(input); return { minValueK: num(s.minValueK), filedWithinDays: num(s.filedWithinDays) } }
   return {
-    source: str(data.source), sourceUrl: str(data.sourceUrl), fetchedAt: str(data.fetchedAt), asOf: optStr(data.asOf),
+    source: sourceNote(data), sourceUrl: str(data.sourceUrl), fetchedAt: str(data.fetchedAt), asOf: optStr(data.asOf),
     clusterWindowDays: num(data.clusterWindowDays),
     screens: { buys: screen(screens.buys), sells: screen(screens.sells) },
     sections: {
@@ -160,7 +162,7 @@ export function parseRatings(value: unknown): RatingsData {
     if (market) symbols[code] = { m: market, n: optStr(item.n) ?? '' }
   }
   return {
-    source: str(data.source), sourceUrl: str(data.sourceUrl), fetchedAt: str(data.fetchedAt), asOf: optStr(data.asOf),
+    source: sourceNote(data), sourceUrl: str(data.sourceUrl), fetchedAt: str(data.fetchedAt), asOf: optStr(data.asOf),
     windowDays: num(data.windowDays),
     universe: { label: str(universe.label), count: num(universe.count), failed: optNum(universe.failed) ?? 0 },
     truncated: data.truncated === true,

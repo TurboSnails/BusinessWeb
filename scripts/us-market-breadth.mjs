@@ -4,6 +4,7 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL, fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const output = fileURLToPath(new URL('../public/data/us-market-breadth.json', import.meta.url))
 const cacheDir = fileURLToPath(new URL('../.cache/us-market-breadth', import.meta.url))
@@ -403,7 +404,8 @@ async function main() {
   }
   const breadth = mergeBreadth(prior, next)
   if (JSON.stringify(breadth) !== JSON.stringify(prior)) {
-    await writeJson(output, { breadth })
+    // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）
+    writeDatasetFile(output, { breadth })
   }
   console.log(JSON.stringify({ updated: Object.keys(next), retained: Object.keys(prior).filter(key => !next[key]), issues }))
   if (!Object.keys(next).length && !Object.keys(prior).length) process.exitCode = 1

@@ -1,9 +1,11 @@
 // Portfolio price pipeline: Yahoo adjusted history, Tencent raw-close cross-check.
 // Local acceptance must use PORTFOLIO_YF_CMD with the offline fixture; do not query Yahoo locally.
-import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { readFile, mkdir } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { writeDataset } from './lib/dataset-envelope.mjs'
+import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const UNIVERSE_FILE = join(ROOT, 'scripts/portfolio-prices/universe.json')
@@ -176,6 +178,15 @@ export async function fetchTencentWithFallback(configured, start, end, options =
   return { symbol: null, rows: [], unavailable: true, error: message }
 }
 
+/**
+ * 按 public/data/portfolio-prices/<name> 的统一外壳规则写文件（规则见 scripts/lib/dataset-specs/us.mjs；
+ * --out 指到别的目录时也用同一规则）。除生成 / 取数时间外没变就不动文件。
+ */
+function writePriceFile(outDir, name, payload) {
+  const key = `portfolio-prices/${name}`
+  return writeDataset(join(outDir, name), envelopeFor(key, payload), { serialize: env => serializeDataset(key, env) })
+}
+
 async function readJson(path, fallback) { try { return JSON.parse(await readFile(path, 'utf8')) } catch (e) { if (e.code === 'ENOENT') return fallback; throw e } }
 
 export async function main(args = process.argv.slice(2), options = {}) {
@@ -235,13 +246,13 @@ export async function main(args = process.argv.slice(2), options = {}) {
     }
     const asOf = series.dates.at(-1)
     const dividendStatus = dividendState(previous, yf.dividends)
-    const body = { schemaVersion: 1, symbol: item.symbol, name: item.name, type: item.type, currency: 'USD', asOf, fetchedAt: new Date().toISOString(), source: { prices: 'Yahoo Finance（yfinance 1.8.0），复权收盘价含拆股与分红', crossCheck: crossCheckDescription ?? `腾讯不复权日线，最近 2 年 ${yahooRowsInRecentWindow(yf.rows, asOf)} 日一致` }, status: 'ok', dividendStatus, splits: yf.splits ?? [], dividends: yf.dividends ?? [], dates: series.dates, adjClose: series.adjClose, close: series.close }
+    const body = { schemaVersion: 1, symbol: item.symbol, name: item.name, type: item.type, currency: 'USD', asOf, fetchedAt: new Date().toISOString(), sourceDetail: { prices: 'Yahoo Finance（yfinance 1.8.0），复权收盘价含拆股与分红', crossCheck: crossCheckDescription ?? `腾讯不复权日线，最近 2 年 ${yahooRowsInRecentWindow(yf.rows, asOf)} 日一致` }, seriesStatus: 'ok', dividendStatus, splits: yf.splits ?? [], dividends: yf.dividends ?? [], dates: series.dates, adjClose: series.adjClose, close: series.close }
     const bytes = JSON.stringify(body).length
     if (bytes > 150_000) delete body.close
-    await writeFile(join(outDir, `${item.symbol}.json`), `${JSON.stringify(body)}\n`)
+    writePriceFile(outDir, `${item.symbol}.json`, body)
     results.push({ ...item, first: asOf && series.dates[0], last: asOf, asOf, status: 'ok', dividendStatus, crossCheck: crossCheckStatus })
   }
-  await writeFile(join(outDir, 'index.json'), `${JSON.stringify(mergeIndex(priorIndex, results), null, 2)}\n`)
+  writePriceFile(outDir, 'index.json', mergeIndex(priorIndex, results))
   if (failures) process.exitCode = 1
 }
 

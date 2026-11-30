@@ -3,7 +3,8 @@
 // expectedLagDays 与巡检 THRESHOLDS 对齐：日频行情 3 个交易日、每日分析 1 个交易日、周频 10 天、周期页日频事实 5 个交易日。
 // 单位只如实声明现有口径（3.6 再统一）；百分数写 '%'，小数比例写 'ratio'，金额写币种。
 import { basename } from 'node:path'
-import { maxIsoDate, maxIsoTime, wrapDataset, writeDataset } from './dataset-envelope.mjs'
+import { META_KEYS, isDatasetEnvelope, maxIsoDate, maxIsoTime, wrapDataset, writeDataset } from './dataset-envelope.mjs'
+import { FAMILY_SPECS } from './dataset-specs/index.mjs'
 import { CN_TAB_EXACT, CN_TAB_PATTERNS } from './dataset-specs-cn-tabs.mjs'
 
 /** 单条记录过期占比超过它就算 partial（与巡检 THRESHOLDS.staleShare 一致） */
@@ -256,31 +257,81 @@ const PATTERNS = [
   ...CN_TAB_PATTERNS,
 ]
 
+/**
+ * 注册表用的相对路径：public/data 下的路径（含子目录，如 national-team/meta.json）；
+ * 不在 public/data 下的绝对路径只取文件名（测试写临时目录）；相对路径原样（如 'company-valuations/us.json'）。
+ */
+export function datasetKey(file) {
+  const path = String(file).replace(/\\/g, '/')
+  const m = path.match(/(?:^|\/)public\/data\/(.+)$/)
+  if (m) return m[1]
+  if (path.startsWith('/') || /^[A-Za-z]:\//.test(path)) return basename(path)
+  return path.replace(/^\.\//, '')
+}
+
+// 各家族的规则（A 股页签族以外：宏观、周期、美股、公司估值、国家队、前推记录、研究快照等）见 dataset-specs/*.mjs。
+// 键是 public/data 下的相对路径；顶层文件与上面 EXACT 同名时以 EXACT 为准（不允许重复登记，由测试检查）。
+const FAMILY_EXACT = Object.assign({}, ...FAMILY_SPECS.map(f => f.exact ?? {}))
+const FAMILY_PATTERNS = FAMILY_SPECS.flatMap(f => f.patterns ?? [])
+
 /** 文件名（或路径）对应的外壳规则；未接入的文件返回 null */
 export function specFor(file) {
-  const norm = String(file).replace(/\\/g, '/')
-  // etf-uptrend/* 是本家族唯一接入的子目录（其余子目录如同名 us.json 不是同一份数据）
-  const uptrend = norm.match(/(?:^|\/)(?:public\/data\/)?(etf-uptrend\/.+)$/)
-  if (uptrend) {
-    const rel = uptrend[1]
-    return EXACT[rel] ?? PATTERNS.find(([re]) => re.test(rel))?.[1] ?? null
+  const key = datasetKey(file)
+  if (key.includes('/')) {
+    // 子目录文件只认按完整相对路径登记的规则：company-valuations/us.json 不是顶层 us.json
+    return FAMILY_EXACT[key] ?? EXACT[key] ?? FAMILY_PATTERNS.find(([re]) => re.test(key))?.[1] ?? PATTERNS.find(([re]) => re.test(key))?.[1] ?? null
   }
-  if (/(^|\/)public\/data\/[^/]+\//.test(norm)) return null
-  const name = basename(file)
-  return EXACT[name] ?? PATTERNS.find(([re]) => re.test(name))?.[1] ?? null
+  return EXACT[key] ?? FAMILY_EXACT[key] ?? PATTERNS.find(([re]) => re.test(key))?.[1] ?? FAMILY_PATTERNS.find(([re]) => re.test(key))?.[1] ?? null
 }
 
 /** 已接入外壳的文件名清单（含模式），供测试与巡检说明使用 */
-export const ENVELOPED_FILES = [...Object.keys(EXACT), ...PATTERNS.map(([re]) => re.source)]
+export const ENVELOPED_FILES = [
+  ...Object.keys(EXACT), ...PATTERNS.map(([re]) => re.source),
+  ...Object.keys(FAMILY_EXACT), ...FAMILY_PATTERNS.map(([re]) => re.source),
+]
+
+const ISO_TIME = s => typeof s === 'string' && !Number.isNaN(Date.parse(s)) && /T.*(Z|[+-]\d{2}:\d{2})$/.test(s)
+const isRecord = v => typeof v === 'object' && v !== null && !Array.isArray(v)
+
+/**
+ * inline 载荷与外壳字段同名时的处理（外壳字段会覆盖载荷里的同名键，含义不同就会丢数据）：
+ * - spec.rename { 旧键: 新键 }：先把载荷里的旧键改名（如字符串 source → sourceNote、日期型 generatedAt → dataDate），
+ *   读取方改读新键；
+ * - 改名后仍同名的只允许含义相同的：schemaVersion（与规则一致）、asOf（YYYY-MM-DD 或 null）、
+ *   generatedAt（带时区的 ISO 时间）、currency（与规则一致）；其余直接报错，免得悄悄覆盖。
+ * 载荷本身已带外壳（重包已迁移的文件）时不改名、不检查：同名键就是上一版外壳。
+ */
+export function preparePayload(spec, payload, name = '') {
+  if (spec.shape !== 'inline' || !isRecord(payload) || isDatasetEnvelope(payload)) return payload
+  const rename = spec.rename ?? {}
+  for (const [from, to] of Object.entries(rename)) {
+    if (from in payload && to in payload) throw new Error(`${name}：改名 ${from} → ${to} 时载荷里已有 ${to}`)
+  }
+  // 新键放在旧键的位置，保持原键顺序
+  const out = Object.fromEntries(Object.entries(payload).map(([k, v]) => [rename[k] ?? k, v]))
+  const bad = []
+  for (const key of [...META_KEYS, 'data']) {
+    if (!(key in out)) continue
+    const v = out[key]
+    if (key === 'schemaVersion' && v === spec.schemaVersion) continue
+    if (key === 'asOf' && (v === null || (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)))) continue
+    if (key === 'generatedAt' && ISO_TIME(v)) continue
+    if (key === 'currency' && v === spec.currency) continue
+    bad.push(`${key}=${JSON.stringify(v)?.slice(0, 40)}`)
+  }
+  if (bad.length) throw new Error(`${name}：载荷键与外壳字段冲突（${bad.join('，')}），在规则里用 rename 改名`)
+  return out
+}
 
 /**
  * 按注册规则为载荷生成带外壳的文件内容。overrides 可覆盖推算出的 asOf / source / status / units 等。
- * generatedAt 默认取当前时间（UTC ISO）。
+ * generatedAt 默认取载荷自带的（带时区 ISO），否则当前时间（UTC ISO）。
  */
 export function envelopeFor(file, payload, overrides = {}) {
   const spec = specFor(file)
-  if (!spec) throw new Error(`${basename(file)} 没有外壳规则（scripts/lib/dataset-specs.mjs）`)
-  const derived = spec.derive(payload)
+  if (!spec) throw new Error(`${datasetKey(file)} 没有外壳规则（scripts/lib/dataset-specs.mjs）`)
+  const body = preparePayload(spec, payload, datasetKey(file))
+  const derived = spec.derive(body)
   const meta = {
     schemaVersion: spec.schemaVersion,
     frequency: spec.frequency,
@@ -289,11 +340,11 @@ export function envelopeFor(file, payload, overrides = {}) {
     currency: spec.currency,
     units: spec.units ?? {},
     // 载荷自带生成时间的（kpl-stock.json、dcf-prefill.json）沿用它，与文件里其他时间一致
-    generatedAt: typeof payload?.generatedAt === 'string' && !Array.isArray(payload) ? payload.generatedAt : new Date().toISOString(),
+    generatedAt: isRecord(body) && ISO_TIME(body.generatedAt) ? body.generatedAt : new Date().toISOString(),
     ...derived,
     ...overrides,
   }
-  return wrapDataset(meta, payload, spec.shape)
+  return wrapDataset(meta, body, spec.shape)
 }
 
 /** 按注册规则序列化（indent 0 = 紧凑；有自定义 serialize 的按它排版） */

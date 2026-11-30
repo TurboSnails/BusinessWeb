@@ -20,6 +20,8 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { writeDataset } from './lib/dataset-envelope.mjs'
+import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 
 export const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const DIGEST_DIR = 'data/forward-digest'
@@ -208,11 +210,19 @@ export function buildDigest({ mod, loaded, now, month }) {
   }
 }
 
+/**
+ * 按统一外壳写一份文件（规则见 scripts/lib/dataset-specs/forward.mjs）。规则按 public/data 下的相对路径查，
+ * 与实际写到哪个目录无关（测试写临时目录）；除生成时间外内容没变就不动文件。
+ */
+function writeEnveloped(file, key, payload) {
+  writeDataset(file, envelopeFor(key, payload), { serialize: env => serializeDataset(key, env) })
+}
+
 /** 写当月文件并更新 index.json（月份倒序、去重）；返回写入的路径 */
 export function writeDigest(outDir, digest) {
   mkdirSync(outDir, { recursive: true })
   const file = join(outDir, `${digest.month}.json`)
-  writeFileSync(file, `${JSON.stringify(digest, null, 2)}\n`)
+  writeEnveloped(file, `forward-digest/${digest.month}.json`, digest)
   const indexFile = join(outDir, 'index.json')
   let months = []
   try {
@@ -226,7 +236,7 @@ export function writeDigest(outDir, digest) {
     attention: digest.attention.filter(a => a.level !== 'info').length,
   }
   months = [entry, ...months.filter(m => m.month !== digest.month)].sort((a, b) => b.month.localeCompare(a.month))
-  writeFileSync(indexFile, `${JSON.stringify({ version: DIGEST_VERSION, latest: months[0].month, months }, null, 2)}\n`)
+  writeEnveloped(indexFile, 'forward-digest/index.json', { version: DIGEST_VERSION, latest: months[0].month, months })
   return file
 }
 

@@ -1,5 +1,20 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "etf-research-2026-10-13",
+      "url": "docs/research",
+      "fetchedAt": null
+    }
+  ],
   "asOf": "2026-10-13",
+  "generatedAt": "2026-11-30T19:18:31.383Z",
+  "frequency": "static",
+  "expectedLagDays": 0,
+  "calendar": "days",
+  "units": {},
+  "currency": null,
+  "status": "complete",
   "selectionBasis": "普通境内券商账户、中小额中长期持有；同指数低费率优先，兼顾披露规模与成交基础，低流动性时优先容量。非全市场穷举，不代表收益排名。",
   "dataNotes": "规模为2026-06-30披露净资产；成交额为2026-10-13单日腾讯行情快照，不能代表长期流动性；费率为10月13日档案查询，管理+托管不是全部持有成本。未获得同口径实际跟踪误差，不按跟踪精度排名。",
   "families": [
@@ -1098,7 +1113,7 @@
           "indexName": "纳斯达克100指数",
           "managementFeePct": 0.8,
           "custodyFeePct": 0.2,
-          "annualFeePct": 1.0,
+          "annualFeePct": 1,
           "aumYi": 346.82,
           "aumAsOf": "2026-06-30",
           "turnoverYi": 11.9843,
@@ -1129,7 +1144,7 @@
           "managementFeePct": 0.6,
           "custodyFeePct": 0.2,
           "annualFeePct": 0.8,
-          "aumYi": 113.0,
+          "aumYi": 113,
           "aumAsOf": "2026-06-30",
           "turnoverYi": 4.0313,
           "quoteAsOf": "2026-10-13",

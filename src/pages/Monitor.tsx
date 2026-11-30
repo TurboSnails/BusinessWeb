@@ -179,7 +179,7 @@ export default function Monitor(): JSX.Element {
           : <p role="status" className="macro-muted">正在加载宏观数据…</p>)}
         {snap && needsData && (
           <div className="page-toolbar">
-            <span className="page-toolbar__note" role="status">{notice || (snap.fetchedAt ? `实时数据 · 拉取于 ${timeText(snap.fetchedAt)}` : `当前为 ${snap.generatedAt} 的快照，可刷新获取最新读数`)}</span>
+            <span className="page-toolbar__note" role="status">{notice || (snap.fetchedAt ? `实时数据 · 拉取于 ${timeText(snap.fetchedAt)}` : `当前为 ${snap.generatedAt.slice(0, 10)} 的快照，可刷新获取最新读数`)}</span>
             <button type="button" className="tool-btn tool-btn--primary" onClick={() => void refresh()} disabled={refreshing}>
               <RefreshCw size={15} className={refreshing ? 'animate-spin' : ''} aria-hidden="true" />{refreshing ? '正在拉取…' : '刷新最新数据'}
             </button>

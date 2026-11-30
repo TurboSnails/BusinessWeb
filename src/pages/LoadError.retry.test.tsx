@@ -158,7 +158,7 @@ describe('观察盘 L13：复盘 10 秒超时', () => {
     vi.stubGlobal('fetch', vi.fn(async () => ({
       ok: true,
       json: async () => ({
-        generatedAt: '2026-10-08', source: 'test',
+        generatedAt: '2026-10-08', sourceNote: 'test',
         series: {
           sahm: { unit: '', latest: { date: '2026-10-08', value: 0.1 }, history: [] },
           claims: { unit: '', latest: { date: '2026-10-08', value: 220 }, history: [] },

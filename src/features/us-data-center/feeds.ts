@@ -61,9 +61,11 @@ export function parseUsNews(value: unknown): UsNewsData {
       tickers: Array.isArray(row.tickers) ? row.tickers.filter((item): item is string => typeof item === 'string') : [],
     })
   }
-  const status = data.status && typeof data.status === 'object' ? data.status as Record<string, unknown> : {}
+  // 抓取情况接入统一外壳后叫 fetchStatus（顶层 status 是外壳的 complete / partial）；来源说明叫 sourceNote
+  const fetchStatus = data.fetchStatus ?? data.status
+  const status = fetchStatus && typeof fetchStatus === 'object' ? fetchStatus as Record<string, unknown> : {}
   return {
-    fetchedAt: text(data.fetchedAt), source: text(data.source), sourceUrl: safeLink(data.sourceUrl) ?? 'https://finance.yahoo.com/',
+    fetchedAt: text(data.fetchedAt), source: text(data.sourceNote ?? data.source), sourceUrl: safeLink(data.sourceUrl) ?? 'https://finance.yahoo.com/',
     searchFailed: Array.isArray(status.searchFailed) ? status.searchFailed.filter((item): item is string => typeof item === 'string') : [],
     items,
   }
@@ -183,7 +185,7 @@ export function parseMemory(value: unknown): MemoryData {
       history,
     })
   }
-  return { fetchedAt: text(data.fetchedAt), source: text(data.source), sourceUrl: safeLink(data.sourceUrl) ?? 'https://www.dramexchange.com/', unit: typeof data.unit === 'string' ? data.unit : 'USD', groups, items }
+  return { fetchedAt: text(data.fetchedAt), source: text(data.sourceNote ?? data.source), sourceUrl: safeLink(data.sourceUrl) ?? 'https://www.dramexchange.com/', unit: typeof data.unit === 'string' ? data.unit : 'USD', groups, items }
 }
 
 export type ChangeWindow = 'd1' | 'w1' | 'm1'

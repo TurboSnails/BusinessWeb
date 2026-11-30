@@ -3,9 +3,10 @@
 // 用法：npm run macro:update；只补美国长历史：npm run macro:update -- --us-long-only
 // 自动：工作日 UTC 22:00 由 Vercel Cron 派发 macro-snapshot.yml（GitHub 22:30 兜底）；周六 UTC 06:00 再补一轮。
 // 某个数据源失败时保留上一次的读数并打印警告，不会把已有数据清空。
-import { readFile, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { buildSnapshots, drawdown, monthly, parseCsv, round, subtract, yoy } from '../server/macro.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 export const DATA_FILES = {
   us: fileURLToPath(new URL('../public/data/macro-us.json', import.meta.url)),
@@ -127,7 +128,8 @@ export async function updateSnapshotFiles({ usLongOnly = false } = {}) {
     const previous = await readJson(DATA_FILES.us)
     if (!previous) throw new Error('无法读取现有美国快照')
     const result = await refreshUsLong(previous)
-    await writeFile(DATA_FILES.us, JSON.stringify(result.us) + '\n')
+    // 载荷是上一版带外壳的文件：生成时间按本次算（内容没变时 writeDatasetFile 不动文件）
+    writeDatasetFile(DATA_FILES.us, result.us, { generatedAt: new Date().toISOString() })
     return result
   }
   const previous = { us: await readJson(DATA_FILES.us), cn: await readJson(DATA_FILES.cn), hk: await readJson(DATA_FILES.hk) }
@@ -135,12 +137,11 @@ export async function updateSnapshotFiles({ usLongOnly = false } = {}) {
   const extended = await refreshUsLong(result.us, previous.us)
   result.us = extended.us
   result.warnings.push(...extended.warnings)
-  // 文件里只保留日期，避免每次运行都产生无意义的改动
-  // live 标记只在实时刷新时有意义，不写进文件
+  // 统一外壳：除生成时间外内容没变就不动文件，避免每次运行都产生无意义的改动；拉取时间 fetchedAt 不写进文件
+  // live 标记只在实时刷新时有意义，不写进文件；本次有读数没拉到（live=false，沿用旧值）时外壳记 partial
   const strip = ({ fetchedAt, series, ...rest }) => ({ ...rest, series: Object.fromEntries(Object.entries(series).map(([k, { live, ...v }]) => [k, v])) })
-  await writeFile(DATA_FILES.us, JSON.stringify(strip(result.us)) + '\n')
-  await writeFile(DATA_FILES.cn, JSON.stringify(strip(result.cn)) + '\n')
-  await writeFile(DATA_FILES.hk, JSON.stringify(strip(result.hk)) + '\n')
+  const status = set => (Object.values(set.series).some(v => v.live === false) ? { status: 'partial' } : {})
+  for (const market of ['us', 'cn', 'hk']) writeDatasetFile(DATA_FILES[market], strip(result[market]), status(result[market]))
   return result
 }
 

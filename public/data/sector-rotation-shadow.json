@@ -1,5 +1,29 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "yahoo-chart",
+      "url": "https://query2.finance.yahoo.com/v8/finance/chart/",
+      "fetchedAt": null
+    },
+    {
+      "id": "etf-daily-cache",
+      "url": "data-raw/sector-rotation-shadow/etf-daily.json",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-11-26",
   "generatedAt": "2026-11-26T09:00:24.593Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "us",
+  "units": {
+    "current.ret.*": "ratio（当月收益，小数）",
+    "rows[].ret.*": "ratio（月收益，小数）",
+    "summary.cumulative.*": "ratio"
+  },
+  "currency": null,
+  "status": "complete",
   "rule": "每月初按上月底的数据，在 9 只板块 SPDR（XLB、XLE、XLF、XLI、XLK、XLP、XLU、XLV、XLY）里等权持有动量最强的 3 只。S1：按 t−12 至 t−2 月的累计收益（跳过最近一个月）；S2：按截至上月底的 3、6、12 个月收益的平均。对照：9 只等权、SPY。收益按月末复权收盘（含分红），不扣交易成本。",
   "since": "2026-12",
   "until": "2027-11",

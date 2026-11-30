@@ -159,7 +159,7 @@ export function buildOuter(local, panel, asOf, spxUrl = FRED_SPX_URL) {
       }, (value, rank) => `${formatReading(rank, '百分位')}（${formatReading(value, '倍')}）`)),
     c('巴菲特指标', 'buffett', '估值', [BUFFETT], '市值与经济规模的比值适合长期估值比较，转折时间不稳定。', fred('NCBEILQ027S'), () =>
       history(macro.buffett, '%', '股票市值相对经济规模偏贵，长期估值留给回报的空间较小', '市值相对经济规模偏低，长期估值压力较轻', '市值与经济规模的关系接近历史常态')),
-    c('股债利差', 'equityBondSpread', '估值', [SHILLER, MARKS], '盈利收益率与国债利率的差距可能多年维持同一方向。', bond?.source, () =>
+    c('股债利差', 'equityBondSpread', '估值', [SHILLER, MARKS], '盈利收益率与国债利率的差距可能多年维持同一方向。', bond?.sourceNote, () =>
       history({ history: bond?.rows }, '百分点', '股票相对国债的盈利收益率优势较大', '股票相对国债的盈利收益率优势较小', '股票相对国债的盈利收益率优势接近历史常态')),
     c('证券融资余额同比', 'finraDebtYoy', '仓位', [MARKS, JONES], '融资增长常随行情变化，单靠它很难判断转折。', market.finraDebtYoy?.source, () =>
       history(market.finraDebtYoy, '%', '融资增长较快，遇到下跌时杠杆可能放大波动', '融资增速偏低，杠杆扩张压力较轻', '融资增长接近历史常态')),

@@ -46,7 +46,7 @@ describe('pctTone', () => {
 })
 
 describe('ValuationView', () => {
-  const data: IndexSnapshot = { generatedAt: '2026-10-08', source: '雅虎财经；手动录入', indexes: { ndx: ix(), hsi: ix({ name: '恒生指数', group: '港股', symbol: '^HSI' }) } }
+  const data: IndexSnapshot = { generatedAt: '2026-10-08', sourceNote: '雅虎财经；手动录入', indexes: { ndx: ix(), hsi: ix({ name: '恒生指数', group: '港股', symbol: '^HSI' }) } }
   it('按市场分组显示，点指数名展开长历史图', () => {
     render(<ValuationView data={data} />)
     expect(screen.getByRole('heading', { name: '美股' })).toBeTruthy()
@@ -58,7 +58,7 @@ describe('ValuationView', () => {
 
 describe('成分股', () => {
   it('展开后显示成分股 PE 和相对指数的高低', () => {
-    const d: IndexSnapshot = { generatedAt: 'x', source: 'y', indexes: { sox: ix({ name: '费城半导体', agg: { date: '2026-10-08', fwd: 16.5, fwdCovered: 1, fwdCount: 2, ttm: 34, medianFwd: 27, total: 2, got: 2 }, fpe: [['2026-10-01', 16.5]],
+    const d: IndexSnapshot = { generatedAt: 'x', sourceNote: 'y', indexes: { sox: ix({ name: '费城半导体', agg: { date: '2026-10-08', fwd: 16.5, fwdCovered: 1, fwdCount: 2, ttm: 34, medianFwd: 27, total: 2, got: 2 }, fpe: [['2026-10-01', 16.5]],
       members: [{ code: 'NVDA', name: 'NVIDIA', mcap: 5700, fwd: 14.9, ttm: 29.9 }, { code: 'INTC', name: 'Intel', mcap: 580, fwd: 52.9, ttm: null }] }) } }
     render(<ValuationView data={d} />)
     fireEvent.click(screen.getByRole('button', { name: /费城半导体/, expanded: false }))
@@ -103,8 +103,8 @@ describe('estimateFpe / mergeLive', () => {
   })
   it('刷新合并：新价格覆盖旧的，已记录的月度 PE 保留并加入当月新点', async () => {
     const { mergeLive } = await import('./valuation')
-    const old: IndexSnapshot = { generatedAt: 'a', source: 's', indexes: { ndx: ix({ fpe: [['2026-09-01', 21]], ref: { source: 'r', points: [['2025-06-30', 27]] } }) } }
-    const fresh: IndexSnapshot = { generatedAt: 'b', source: 's', indexes: { ndx: ix({ latest: { date: '2026-10-09', value: 99 }, fpe: [['2026-10-01', 20.5]], ref: undefined }) } }
+    const old: IndexSnapshot = { generatedAt: 'a', sourceNote: 's', indexes: { ndx: ix({ fpe: [['2026-09-01', 21]], ref: { source: 'r', points: [['2025-06-30', 27]] } }) } }
+    const fresh: IndexSnapshot = { generatedAt: 'b', sourceNote: 's', indexes: { ndx: ix({ latest: { date: '2026-10-09', value: 99 }, fpe: [['2026-10-01', 20.5]], ref: undefined }) } }
     const m = mergeLive(old, fresh).indexes.ndx
     expect(m.latest.value).toBe(99)
     expect(m.fpe.map(p => p[1])).toEqual([21, 20.5])
@@ -129,7 +129,7 @@ describe('Forward PE 走势图：鼠标悬停', () => {
 
 describe('没有 PE 历史的指数', () => {
   it('只显示价格图，不显示 Forward PE 走势', () => {
-    const d: IndexSnapshot = { generatedAt: 'x', source: 'y', indexes: { rut: ix({ name: '罗素 2000', fpe: [] }) } }
+    const d: IndexSnapshot = { generatedAt: 'x', sourceNote: 'y', indexes: { rut: ix({ name: '罗素 2000', fpe: [] }) } }
     const { container } = render(<ValuationView data={d} />)
     fireEvent.click(screen.getByRole('button', { name: /罗素 2000/, expanded: false }))
     const heads = Array.from(container.querySelectorAll('h4')).map(h => h.textContent)
@@ -140,7 +140,7 @@ describe('没有 PE 历史的指数', () => {
 
 describe('展开标记', () => {
   it('收起时箭头不旋转，展开后加 is-open，再点一次恢复', () => {
-    const d: IndexSnapshot = { generatedAt: 'x', source: 'y', indexes: { rut: ix({ name: '罗素 2000' }) } }
+    const d: IndexSnapshot = { generatedAt: 'x', sourceNote: 'y', indexes: { rut: ix({ name: '罗素 2000' }) } }
     const { container } = render(<ValuationView data={d} />)
     const btn = screen.getByRole('button', { name: /罗素 2000/, expanded: false })
     const chev = () => container.querySelector('.macro-val__chev')!
@@ -156,7 +156,7 @@ describe('展开标记', () => {
 
 describe('外部链接', () => {
   it('展开后显示外部查看入口，新窗口打开', () => {
-    const d: IndexSnapshot = { generatedAt: 'x', source: 'y', indexes: { rsp: ix({ name: '标普 500 等权重 SPW', fpe: [], links: [{ label: '彭博 SPW', url: 'https://www.bloomberg.com/quote/SPW:IND' }] }) } }
+    const d: IndexSnapshot = { generatedAt: 'x', sourceNote: 'y', indexes: { rsp: ix({ name: '标普 500 等权重 SPW', fpe: [], links: [{ label: '彭博 SPW', url: 'https://www.bloomberg.com/quote/SPW:IND' }] }) } }
     render(<ValuationView data={d} />)
     fireEvent.click(screen.getByRole('button', { name: /等权重/, expanded: false }))
     const a = screen.getByRole('link', { name: '彭博 SPW' }) as HTMLAnchorElement

@@ -18,7 +18,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dataset_envelope import read_dataset, rewrap, payload as dataset_payload, write_json  # noqa: E402  public/data 统一外壳
+from dataset_envelope import read_dataset, rewrap, payload as dataset_payload, write_json, write_output  # noqa: E402  public/data 统一外壳
 from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parent.parent
@@ -474,7 +474,7 @@ def main():
     document = {'schemaVersion': 1, 'asOf': args.as_of, 'generatedBy': 'scripts/build-company-valuations-us.py',
                 'records': records}
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(document, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    write_output(args.output, document)  # 输出到 public/data 时加统一外壳
 
     counts = {}
     for rec in records:

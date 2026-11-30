@@ -12,6 +12,7 @@ import {
   matureEnds, quarterEnds, summarizePeriod,
 } from './lib/national-team.mjs'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const RAW_DIR = join(ROOT, 'data-raw/national-team')
@@ -113,13 +114,14 @@ if (missing.length) {
 
 // 4) 构建并写盘
 const data = buildDataset(periods, industryMap, { generatedAt: new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('Z', '+08:00') })
-writeJson(join(OUT_DIR, 'meta.json'), data.meta, true)
-writeJson(join(OUT_DIR, 'stocks.json'), data.stocks)
-writeJson(join(OUT_DIR, 'industries.json'), data.industries)
-writeJson(join(OUT_DIR, 'top10.json'), data.top10)
-writeJson(join(OUT_DIR, 'history.json'), data.history)
-writeJson(join(OUT_DIR, 'series.json'), data.series)
-writeJson(join(OUT_DIR, 'changes.json'), data.changes)
+// 统一外壳（scripts/lib/dataset-specs/cycle-reference.mjs）：数据日 = 最新报告期；stocks / industries / top10 / history
+// 是数组或「代码 → 记录」映射，载荷在 data。有报告期抓取失败时（沿用原始层旧数据）记 partial。
+// 除生成时间外内容没变就不动文件。
+const envelope = { asOf: data.meta.reportDate, ...(errors.length ? { status: 'partial' } : {}) }
+for (const [name, payload] of [['meta', data.meta], ['stocks', data.stocks], ['industries', data.industries], ['top10', data.top10],
+  ['history', data.history], ['series', data.series], ['changes', data.changes]]) {
+  writeDatasetFile(join(OUT_DIR, `${name}.json`), payload, envelope)
+}
 log(`写盘完成：个股 ${data.stocks.length}、行业 ${data.industries.length}、报告期 ${data.series.periods.length}，最新期 ${data.meta.reportDate}，合计市值 ${(data.meta.totalMv / 1e8).toFixed(0)} 亿`)
 
 if (errors.length) {

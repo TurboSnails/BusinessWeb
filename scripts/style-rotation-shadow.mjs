@@ -6,6 +6,7 @@
 // 用法：node scripts/style-rotation-shadow.mjs
 import { fileURLToPath } from 'node:url'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { mergeAdjusted } from './lib/defensive-tilt-shadow.mjs'
 import { monthAfter } from './lib/late-cycle-shadow.mjs'
 import { SHADOW_SINCE, SYMBOLS, buildShadow, frozenViolations } from './lib/style-rotation-shadow.mjs'
@@ -39,6 +40,7 @@ async function main() {
   const today = now.toISOString().slice(0, 10)
   const cache = readJson(CACHE, {})
   const symbols = { ...(cache.symbols ?? {}) }
+  const failed = []
   for (const symbol of SYMBOLS) {
     try {
       const incoming = parseYahooAdjusted(await chart(symbol, now), symbol, now)
@@ -47,6 +49,7 @@ async function main() {
       if (!merged) throw new Error('新旧数据无重叠，无法对齐复权口径')
       symbols[symbol] = { fetchedAt: now.toISOString(), rows: merged.map(([d, v]) => [d, Math.round(v * 1e4) / 1e4]) }
     } catch (error) {
+      failed.push(symbol)
       console.warn(`::warning::${symbol} 行情抓取失败（${error.message}），沿用缓存（${symbols[symbol]?.rows?.at(-1)?.[0] ?? '无'}）`)
     }
   }
@@ -60,7 +63,8 @@ async function main() {
     console.error(`已冻结的风格轮动影子行被改写：${broken.join('、')}，停止`)
     process.exit(2)
   }
-  writeJsonIfChanged(OUT, next, { pretty: true })
+  // 统一外壳（规则见 scripts/lib/dataset-specs/forward.mjs）；有行情抓取失败、沿用缓存时标 partial
+  writeDatasetFile(OUT, next, failed.length ? { status: 'partial' } : {})
   const r = next.radar
   const fmt = g => (r[g] ? `R1 ${r[g].r1.join('、')}` : '—')
   console.log(`风格轮动影子运行：冻结 ${next.rows.length} 个月；风格雷达 ${r.month}：美国 ${fmt('us')}；海外 ${fmt('intl')}`)

@@ -303,7 +303,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
           <li><b>原因三，滚动窗口会适应新常态：</b>3 年窗口的通道会跟着息差整体漂移。息差长期处在低位时，通道也一起下移，结果显示"中轨附近"，看不出风险。打开图上的"叠加 A 股式通道"可以直接看到。</li>
           <li><b>还剩下的用处：</b>息差水平对 1 年后的涨跌几乎没有解释力（相关系数 {fmtR(pairs1.r)}），对 3 年后的年化收益有一定参考（{fmtR(pairs3.r)}，只看 PE 倒数是 {fmtR(ey3.r)}）。分组表里最低一档 1 年内照样可能大涨（1995–1999 年泡沫期），但 3 年后的表现明显最差。所以这里只把它当慢变量：看现在处在历史哪一档、那一档过去 3 年的平均表现，不给买卖时点。</li>
           <li><b>局限：</b>分位和分组用的是全样本，包含了"未来"数据，只能描述历史，不能当实时可得的规则；3 年前瞻收益的样本大量重叠，真正独立的观测只有十来段，相关系数看着比实际更可靠；1990–1997 年的 Forward PE 只有季度数据，按周计数的分位和分组里这段权重偏小，结论更偏向 1998 年以后；指数不含分红（年化少约 1.5～2 个百分点）；Forward PE 与 A 股版的 TTM PE 口径不同，两边数值不能直接比较。</li>
-          <li><b>数据：</b>{data.source}。快照生成于 {data.generatedAt}，更新命令：<code>npm run spread:us-update</code>（先跑 <code>npm run index:update</code> 才能拿到新的 Forward PE）。</li>
+          <li><b>数据：</b>{data.sourceNote}。快照生成于 {data.generatedAt.slice(0, 10)}，更新命令：<code>npm run spread:us-update</code>（先跑 <code>npm run index:update</code> 才能拿到新的 Forward PE）。</li>
         </ul>
       </section>
     </div>

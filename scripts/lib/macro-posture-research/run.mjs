@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
+import { writeDatasetFile } from '../dataset-specs.mjs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { collectCore } from '../../macro-posture.mjs'
@@ -162,7 +163,8 @@ export async function runResearch({
   }
 
   await mkdir(dirname(outputJson), { recursive: true })
-  await writeFile(outputJson, json(file))
+  // 统一外壳（inline）：数据日取各候选当前读数的最新观测日；载荷按小数位取整，除生成时间外内容没变就不动文件
+  writeDatasetFile(outputJson, JSON.parse(json(file)))
   if (writeDocs) {
     await mkdir(dirname(outputMd), { recursive: true })
     await writeFile(outputMd, renderResearchMarkdown(mdFile))

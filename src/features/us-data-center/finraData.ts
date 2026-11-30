@@ -98,7 +98,7 @@ export function parseShortVolume(value: unknown): ShortVolumeData {
   const data = record(value)
   const dates = array(data.dates).map(date)
   return {
-    asOf: date(data.asOf), dates, source: text(data.source), sourceUrl: text(data.sourceUrl), fileUrl: text(data.fileUrl),
+    asOf: date(data.asOf), dates, source: text(data.sourceNote ?? data.source), sourceUrl: text(data.sourceUrl), fileUrl: text(data.fileUrl),
     fetchedAt: text(data.fetchedAt), method: text(data.method), universe: parseUniverse(data.universe),
     rows: array(data.rows).map(item => {
       const row = record(item)
@@ -115,7 +115,7 @@ export function parseShortVolume(value: unknown): ShortVolumeData {
 export function parseAtsWeekly(value: unknown): AtsWeeklyData {
   const data = record(value)
   return {
-    latestWeek: date(data.latestWeek), weeks: array(data.weeks).map(date), source: text(data.source), sourceUrl: text(data.sourceUrl),
+    latestWeek: date(data.latestWeek), weeks: array(data.weeks).map(date), source: text(data.sourceNote ?? data.source), sourceUrl: text(data.sourceUrl),
     volumeSource: text(data.volumeSource), fetchedAt: text(data.fetchedAt), method: text(data.method), universe: parseUniverse(data.universe),
     rows: array(data.rows).map(item => {
       const row = record(item)

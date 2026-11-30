@@ -1,5 +1,34 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "spx-daily",
+      "url": "data-raw/macro-posture-daily/spx-daily.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "macro-posture",
+      "url": "data/macro-posture.json",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-11-27",
   "generatedAt": "2026-11-28T15:13:39.937Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "us",
+  "units": {
+    "current.sigma": "ratio（最近 20 日年化波动）",
+    "current.sigmaStar": "ratio（1950 年以来 20 日波动中位数）",
+    "current.k": "ratio（缩放系数）",
+    "current.equityShare": "ratio（自设股票上限的比例）",
+    "rows[].sigma": "ratio",
+    "rows[].sigmaStar": "ratio",
+    "rows[].k": "ratio",
+    "rows[].equityShare": "ratio"
+  },
+  "currency": null,
+  "status": "complete",
   "rule": "VT3：k = min(1, 1950 年以来 20 日波动中位数 ÷ 最近 20 日波动)，按月末读数，次月第 3 个交易日按「档位仓位 × k」执行（仅影子记录）",
   "since": "2026-11",
   "note": "影子读数：只记录、不操作，用来在前推中检验波动率目标；现行仓位仍按宏观攻守执行。完整月份按最后一个交易日冻结，之后不再改动。",

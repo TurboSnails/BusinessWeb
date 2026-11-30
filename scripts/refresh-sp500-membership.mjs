@@ -5,6 +5,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { datasetPayload } from './lib/dataset-envelope.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -156,16 +157,18 @@ async function main() {
   }
   const evidencePath = join(outDir, `sp500-constituents-${TODAY}.json`)
   await writeFile(evidencePath, JSON.stringify(membersDoc, null, 2) + '\n')
-  await writeFile(membersOut, JSON.stringify({
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）：核对结论写 verification、出处说明写 sourceNote，
+  // 不与外壳的 status / source 同名
+  writeDatasetFile(membersOut, {
     schemaVersion: 1,
     asOf: membersDoc.asOf,
     checkedAt: membersDoc.checkedAt,
-    status: membersDoc.status,
-    source: membersDoc.source,
+    verification: membersDoc.status,
+    sourceNote: membersDoc.source,
     evidence: `research/data-refresh-${TODAY}/official/sp500-constituents-${TODAY}.json`,
     securityCount: membersDoc.securityCount,
     symbols: membersDoc.symbols,
-  }, null, 2) + '\n')
+  })
 
   const symbolsLiteral = membersDoc.symbols.map(s => JSON.stringify(s)).join(', ')
   await writeFile(membersModuleOut, `// 由 scripts/refresh-sp500-membership.mjs 生成；勿手改。asOf=${TODAY}

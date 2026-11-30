@@ -82,7 +82,12 @@ test('partial refresh retains failed series, omits missing series and clears rec
     },
   })
   const result = JSON.parse(await readFile(output, 'utf8'))
-  assert.equal(result.generatedAt, '2025-02-22')
+  // 统一外壳：生成时间是带时区的 ISO 时间，数据日取各序列最新观测（点阵图取发布日），有序列沿用旧数据时记 partial
+  assert.match(result.generatedAt, /^\d{4}-\d{2}-\d{2}T.*Z$/)
+  assert.equal(result.asOf, '2025-02-01')
+  assert.equal(result.status, 'partial')
+  assert.equal(result.sourceNote, 'FRED, Federal Reserve Bank of St. Louis')
+  assert.deepEqual(result.source.map(s => s.id), ['fred'])
   assert.deepEqual(Object.keys(result.series), ['fedFunds', 'dotMedian', 'primeRate'])
   assert.deepEqual(result.series.fedFunds.history, [['2025-02-01', 4.123]])
   assert.equal(result.series.fedFunds.refreshError, undefined)

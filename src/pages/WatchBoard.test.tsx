@@ -14,7 +14,7 @@ vi.mock('../features/daily-analysis/data', () => ({ loadDailySnapshots: () => []
 
 const series = (value: number, date = '2026-10-08') => ({ unit: '', latest: { date, value }, history: [] })
 const macro = {
-  generatedAt: '2026-10-08', source: 'test',
+  generatedAt: '2026-10-08', sourceNote: 'test',
   series: { sahm: series(0.1), claims: series(220), hy: series(300), vix: series(15), dd: series(-3), kre: series(-5), tenYear: series(4.2), dxy: series(102.4), gold: series(4143), wti: series(92.3) },
 }
 const snapshot: DailySnapshot = {

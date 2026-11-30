@@ -14,8 +14,9 @@ import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import {
-  SYMBOL_RE, getJson, latestUsSession, libraryIndex, mapPool, ndxSymbols, nyDate, readJson, round, writeJson, yahooAuth,
+  SYMBOL_RE, getJson, latestUsSession, libraryIndex, mapPool, ndxSymbols, nyDate, readJson, round, yahooAuth,
 } from './lib/us-scan-common.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const OUTPUT = resolve(ROOT, 'public/data/us-volume-surge.json')
@@ -197,7 +198,8 @@ async function main() {
     session, rows, lists, details, library, issues, now,
     universe: { spx: spx.length, ndx: ndx.symbols.length, ndxAsOf: ndx.asOf, library: library.size, screener: extra.length, total: symbols.length },
   })
-  await writeJson(OUTPUT, document)
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs；source 改名 sourceNote）
+  writeDatasetFile(OUTPUT, document)
   console.log(JSON.stringify({ asOf: session, scanned: rows.length, total: symbols.length, volume: lists.volume.length, move1d: lists.move1d.length, move5d: lists.move5d.length, issues }))
 }
 

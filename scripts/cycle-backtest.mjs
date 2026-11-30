@@ -2,8 +2,10 @@
 // Node 24 直接剥离类型，复用 src/features/market-cycle/engine.ts 的完整周K、20周线与判定函数，不另写一套规则。
 // 用法：node scripts/cycle-backtest.mjs [--in public/data/market-cycle.json] [--out public/data/market-cycle-backtest.json]
 // 输出只取决于输入行情（不读当前时间），重复运行结果一致。
-import { readFile, writeFile, rename } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { writeDataset } from './lib/dataset-envelope.mjs'
+import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 import { completedBars, MARKETS, RULE_VERSION, technicalEvidence, technicalSeries, trendBroken } from '../src/features/market-cycle/engine.ts'
 
 export const BACKTEST_VERSION = 'cycle-trend-backtest-v1'
@@ -179,8 +181,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback }
   const input = arg('--in', `${root}public/data/market-cycle.json`), output = arg('--out', `${root}public/data/market-cycle-backtest.json`)
   const result = buildBacktest(JSON.parse(await readFile(input, 'utf8')))
-  await writeFile(`${output}.tmp`, JSON.stringify(result) + '\n')
-  await rename(`${output}.tmp`, output)
+  // 统一外壳（inline，数据日 = 最后完整周）；--out 可指向任意路径，按发布文件名取规则。输入没变时内容不变、不动文件
+  const key = 'market-cycle-backtest.json'
+  writeDataset(output, envelopeFor(key, result), { serialize: env => serializeDataset(key, env) })
   for (const [id, m] of Object.entries(result.markets)) {
     console.log(`${id} ${m.start}→${m.end} 买入持有 CAGR ${(m.buyHold.cagr * 100).toFixed(1)}% 回撤 ${(m.buyHold.maxDrawdown * 100).toFixed(1)}% | 防守 CAGR ${(m.defense.cagr * 100).toFixed(1)}% 回撤 ${(m.defense.maxDrawdown * 100).toFixed(1)}% | 防守 ${(m.timeInDefense * 100).toFixed(0)}% 切换 ${m.defense.switches} 打脸 ${m.whipsaws}/${m.closedEpisodes}`)
   }

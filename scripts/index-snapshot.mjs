@@ -4,18 +4,19 @@
 //   npm run index:ref-import -- hsi 文件.csv "来源说明" [trailing]   导入长历史 PE（表头 date,value）
 //   npm run index:fpe-import -- 文件.csv        批量补录（表头 month,<指数>…；有成分股名单的 ndx/sox/spx/A 股宽基由成分股自动汇总，不接受手动值）
 //   npm run index:fpe -- ndx 27.1 [2026-09]     录入某月 Forward PE（日期缺省为当月）
-import { readFile, writeFile, rename } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { buildIndexSnapshot, setFpe, setRef } from '../server/indexes.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { assertIndexSnapshot, keepRegressedMonthly } from './lib/index-snapshot-validation.mjs'
 
 const FILE = fileURLToPath(new URL('../public/data/index-history.json', import.meta.url))
 const read = async () => { try { return JSON.parse(await readFile(FILE, 'utf8')) } catch { return null } }
-const save = async (s, previous = null, manual = false) => {
+// 统一外壳：手动录入时载荷是上一版带外壳的文件，生成时间按本次算；除生成时间外内容没变就不动文件。
+// 本次有数据源失败（warnings）时外壳记 partial。
+const save = async (s, previous = null, manual = false, warnings = []) => {
   assertIndexSnapshot(s, previous, undefined, { allowHistoryRewrite: manual })
-  const temp = `${FILE}.${process.pid}.tmp`
-  await writeFile(temp, JSON.stringify(s) + '\n')
-  await rename(temp, FILE)
+  writeDatasetFile(FILE, s, { generatedAt: new Date().toISOString(), ...(warnings.length ? { status: 'partial' } : {}) })
 }
 
 async function main() {
@@ -50,7 +51,7 @@ async function main() {
   const { snapshot, warnings } = await buildIndexSnapshot(previous)
   if (!Object.keys(snapshot.indexes).length) throw new Error('所有数据源都失败，未写入')
   warnings.push(...keepRegressedMonthly(snapshot, previous))
-  await save(snapshot, previous)
+  await save(snapshot, previous, false, warnings)
   for (const w of warnings) console.warn(`⚠ ${w}`)
   for (const [k, v] of Object.entries(snapshot.indexes)) console.log(`${k.padEnd(7)} ${String(v.latest.value).padStart(10)} ${v.latest.date}  月线 ${v.monthly.length} 点  PE ${v.fpe.length} 点`)
 }

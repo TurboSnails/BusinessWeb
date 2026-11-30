@@ -174,8 +174,9 @@ export type PriceFile = {
   currency: 'USD'
   asOf: string
   fetchedAt: string
-  source: { prices: string; crossCheck: string }
-  status: 'ok' | 'stale'
+  /** 价格与交叉核对说明（接入统一外壳后由 source 改名；顶层 source / status 是外壳字段） */
+  sourceDetail: { prices: string; crossCheck: string }
+  seriesStatus: 'ok' | 'stale'
   dividendStatus: 'ok' | 'missing' | 'none'
   splits: Array<[string, number]>
   dates: string[]

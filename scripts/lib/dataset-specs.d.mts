@@ -5,3 +5,5 @@ export function specFor(file: string): { shape: 'wrapped' | 'inline'; schemaVers
 export function envelopeFor(file: string, payload: unknown, overrides?: Record<string, unknown>): Record<string, unknown>
 export function serializeDataset(file: string, envelope: Record<string, unknown>): string
 export function writeDatasetFile(file: string, payload: unknown, overrides?: Record<string, unknown>, options?: { force?: boolean }): boolean
+export function datasetKey(file: string): string
+export function preparePayload(spec: Record<string, unknown>, payload: unknown, name?: string): unknown

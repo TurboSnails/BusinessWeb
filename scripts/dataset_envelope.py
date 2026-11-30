@@ -9,11 +9,17 @@ expectedLagDays / status 才算带外壳；有 data 键时载荷是 data，否�
     doc, rows = read_dataset(path)          # doc 是原文件内容，rows 是载荷
     ...修改 rows...
     write_json(path, rewrap(doc, rows, asOf='2026-11-27'))
+
+新接入外壳的文件（规则已在 dataset-specs.mjs 登记）用 write_enveloped：先写旧格式载荷，再调
+node scripts/migrate-dataset-envelope.mjs 按登记规则补外壳（数据日等由 JS 规则推算，Python 不另写一套）。
 """
 import copy
 import datetime as dt
 import json
+import subprocess
 from pathlib import Path
+
+MIGRATE = Path(__file__).resolve().parent / 'migrate-dataset-envelope.mjs'
 
 MARKER_KEYS = ('source', 'generatedAt', 'frequency', 'expectedLagDays', 'status')
 META_KEYS = ('schemaVersion', 'source', 'asOf', 'generatedAt', 'frequency', 'expectedLagDays', 'calendar', 'units', 'currency', 'status')
@@ -85,3 +91,29 @@ def write_json(path, value, compact=False, indent=2):
         text = json.dumps(value, ensure_ascii=False, allow_nan=False, indent=indent)
     temporary.write_text(text + '\n')
     temporary.replace(path)
+
+
+def write_enveloped(path, data, compact=False, indent=2):
+    """写 data（旧格式载荷），再按 dataset-specs.mjs 的登记规则补外壳。
+    除生成时间、取数时间外内容和原文件相同时恢复原文件（不产生无意义的提交）。需要本机有 node。"""
+    path = Path(path)
+    previous = path.read_text() if path.exists() else None
+    write_json(path, payload(data) if is_envelope(data) else data, compact=compact, indent=indent)
+    subprocess.run(['node', str(MIGRATE), str(path.resolve())], check=True, stdout=subprocess.DEVNULL)
+    if previous is not None:
+        try:
+            old = json.loads(previous)
+        except ValueError:
+            return
+        if is_envelope(old) and _stable(old) == _stable(json.loads(path.read_text())):
+            path.write_text(previous)
+
+
+def write_output(path, data, compact=False, indent=2):
+    """输出在仓库 public/data 下时按登记规则加外壳（write_enveloped），否则（临时目录等）原样写旧格式。
+    临时文件名可能与顶层文件同名（如 cn.json），不能按文件名套规则，由调用方（如 rebuild-company-valuations.mjs）替换后再加外壳。"""
+    path = Path(path)
+    if (Path(__file__).resolve().parents[1] / 'public' / 'data') in path.resolve().parents:
+        write_enveloped(path, data, compact=compact, indent=indent)
+    else:
+        write_json(path, data, compact=compact, indent=indent)

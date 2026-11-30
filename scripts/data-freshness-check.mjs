@@ -75,6 +75,7 @@ export const ALLOWLIST = [
   { id: 'macro.us.ccDelinq', until: '2026-12-31', reason: '美联储信用卡拖欠率季度发布，滞后约一个季度' },
   { id: 'macro.us.saving', until: '2026-12-15', reason: 'BEA 个人储蓄率按统计月月初标日期、次月末发布，月中观测龄常落在 60–90 天，略超 70 天阈值；统计月份未变不补造' },
   { id: 'nationalTeam.etfHolders', observedDate: '2025-12-31', until: '2027-04-30', reason: '实名持有人榜单源最新仍为 2025-12-31；2026H1 原件只披露匿名结构（etf.json holderFreshnessNote）' },
+  { id: 'envelope.national-team/etf', observedDate: '2025-12-31', until: '2027-04-30', reason: '同上：etf.json 外壳数据日即实名持有人报告期，源最新仍为 2025-12-31' },
 ]
 
 const ALARM_STATUSES = new Set(['stale', 'error'])
@@ -681,6 +682,11 @@ export function checkEnvelopes(root, now) {
     const meta = pickMeta(body)
     const problems = metaProblems(meta)
     if (problems.length) { out.push({ ...base, status: 'error', detail: `外壳字段不合规：${problems.join('；')}` }); continue }
+    if (meta.frequency === 'static') {
+      // 冻结研究快照：不再更新，不判过期，只核对外壳合规
+      out.push({ ...base, observed: meta.asOf, status: 'ok', detail: 'static（冻结快照，不判过期）' })
+      continue
+    }
     const unit = meta.calendar === 'days' ? 'days' : 'trading'
     const judged = judgeDate({ observed: meta.asOf, market: unit === 'trading' ? meta.calendar : 'cn', unit, max: meta.expectedLagDays, now })
     const partial = meta.status === 'partial'

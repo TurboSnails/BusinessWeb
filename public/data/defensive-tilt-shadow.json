@@ -1,5 +1,36 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "yahoo-chart",
+      "url": "https://query2.finance.yahoo.com/v8/finance/chart/",
+      "fetchedAt": null
+    },
+    {
+      "id": "etf-daily-cache",
+      "url": "data-raw/defensive-tilt-shadow/etf-daily.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "ken-french-49-industry",
+      "url": "data-raw/market-radar/industry-returns.json",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-11-27",
   "generatedAt": "2026-11-28T04:04:21.344Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "us",
+  "units": {
+    "current.etf.*": "ratio（当月收益，小数）",
+    "current.S1": "ratio",
+    "current.S2": "ratio",
+    "current.S2b": "ratio",
+    "rows[]": "收益均为小数（ratio）"
+  },
+  "currency": null,
+  "status": "complete",
   "rule": "股票部分 70% SPY + 30% 防守腿，每月初再平衡。S1：防守腿 = XLP、XLV、XLU 等权（对应 P1 防守九行业）；S2：防守腿 = USMV（对应 P2 低波十行业），S2b 用 SPLV。研究口径对照：P1 = Food、Soda、Beer、Smoke、Hshld、Hlth、MedEq、Drugs、Util 等权；P2 = 该月之前 36 个月月收益无缺失的行业中样本标准差最低的 10 个等权（同值按行业顺序）。ETF 月收益按月末复权收盘（含分红）。",
   "since": "2026-12",
   "until": "2027-11",

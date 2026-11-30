@@ -37,7 +37,8 @@ export function keepRegressedMonthly(next, previous) {
 export function assertIndexSnapshot(next, previous = null, asOf = new Date().toISOString().slice(0, 10), options = {}) {
   const entries = Object.entries(next?.indexes ?? {})
   if (!entries.length) throw new Error('没有可发布的指数')
-  const cutoff = next?.generatedAt ?? asOf
+  // generatedAt 是 ISO 时间（统一外壳）；旧快照只写日期，取日期部分两者通用
+  const cutoff = typeof next?.generatedAt === 'string' ? next.generatedAt.slice(0, 10) : asOf
   const realDate = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d
   const validDate = d => realDate(d) && d <= asOf && d <= cutoff
   if (!realDate(asOf) || !realDate(cutoff) || cutoff > asOf) throw new Error('快照日期无效或超出截止日')

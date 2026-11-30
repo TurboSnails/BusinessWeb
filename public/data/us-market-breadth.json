@@ -1,4 +1,40 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "yahoo-chart",
+      "url": "https://query2.finance.yahoo.com/v8/finance/chart/",
+      "fetchedAt": null
+    },
+    {
+      "id": "github.com",
+      "url": "https://github.com/datasets/s-and-p-500-companies",
+      "fetchedAt": null
+    },
+    {
+      "id": "indexes.nasdaqomx.com",
+      "url": "https://indexes.nasdaqomx.com/index/weighting/ndx",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-11-27",
+  "generatedAt": "2026-11-30T19:29:09.895Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "us",
+  "units": {
+    "breadth.*.above50": "%",
+    "breadth.*.above200": "%",
+    "breadth.*.history[][1]": "%（站上 200 日线占比）",
+    "breadth.*.backfill[][1]": "%（站上 200 日线占比）",
+    "breadth.*.netHighs[][1]": "%",
+    "breadth.*.highsLows.netHighsPct": "%",
+    "breadth.*.comparison.above50": "%",
+    "breadth.*.comparison.above200": "%",
+    "breadth.*.advDec[][1..4]": "只"
+  },
+  "currency": null,
+  "status": "complete",
   "breadth": {
     "spx": {
       "date": "2026-11-27",

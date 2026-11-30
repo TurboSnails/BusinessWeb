@@ -162,7 +162,7 @@ describe('UsValuationHeatmap', () => {
 
 describe('ValuationView · 估值热力图', () => {
   it('估值页直接内嵌热力图，图下附 Finviz 原图外链', () => {
-    const data: IndexSnapshot = { generatedAt: '2026-11-20', source: 'test', indexes: { spx: ix() } }
+    const data: IndexSnapshot = { generatedAt: '2026-11-20', sourceNote: 'test', indexes: { spx: ix() } }
     render(<ValuationView data={data} />)
     expect(screen.getByRole('heading', { name: '估值热力图' })).toBeTruthy()
     expect(screen.getAllByRole('link').filter(a => (a.getAttribute('href') ?? '').includes('finviz.com/map'))).toHaveLength(4)

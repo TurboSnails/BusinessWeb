@@ -12,6 +12,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseAnalystData } from '../server/stockLookup.mjs'
 import { writeJsonIfChanged } from './lib/json-io.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
 import { daysBetween, loadLibrary, mapPool, nyDate, yahooJson, yahooSession } from './lib/us-daily-common.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -127,7 +128,8 @@ async function main() {
   if (suspiciousEmpty(rows.length, library.length)) { console.error('窗口内一条评级都没有，疑似源站返回空历史，保留原文件'); process.exit(1) }
   const snapshot = buildSnapshot({ rows, library: libraryMap, universe: library.length, failed, fetchedAt: now.toISOString() })
   if (daysBetween(snapshot.asOf ?? since, nyDate(now)) > 7) console.error(`警告：最新评级日期 ${snapshot.asOf} 偏旧`)
-  console.log(writeJsonIfChanged(out, snapshot) ? `已写入 ${out}（观测日 ${snapshot.asOf}）` : '内容未变')
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写
+  console.log(writeJsonIfChanged(out, envelopeFor('us-analyst-ratings.json', snapshot)) ? `已写入 ${out}（观测日 ${snapshot.asOf}）` : '内容未变')
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

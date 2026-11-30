@@ -174,7 +174,9 @@ test('已发布数据不含误伤持有人且口径自洽', async () => {
   const { readFileSync, existsSync } = await import('node:fs')
   const file = new URL('../public/data/national-team/stocks.json', import.meta.url)
   if (!existsSync(file)) return
-  const stocks = JSON.parse(readFileSync(file, 'utf8'))
+  // 统一外壳：数组载荷在 data
+  const { datasetPayload } = await import('./lib/dataset-envelope.mjs')
+  const stocks = datasetPayload(JSON.parse(readFileSync(file, 'utf8')))
   assert.ok(stocks.length > 300, '个股数量异常偏少')
   for (const s of stocks) {
     for (const h of s.holders) assert.notEqual(classifyHolder(h.h), '', `${s.c} ${h.h} 不应被认作国家队`)

@@ -11,8 +11,10 @@ export interface SpreadSeries {
   rows: SpreadRow[]
 }
 export interface SpreadSnapshot {
+  /** 生成时间（ISO；旧快照只有日期），显示时取前 10 位 */
   generatedAt: string
-  source: string
+  /** 来源说明（文件顶层 source 是统一外壳的结构化来源列表） */
+  sourceNote: string
   /** 滚动窗口（交易日）与标准差倍数 */
   window: number
   k: number

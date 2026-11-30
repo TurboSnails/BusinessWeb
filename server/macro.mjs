@@ -460,10 +460,11 @@ export async function buildSnapshots(previous = null) {
 
   const [us, cn, hk] = await Promise.all([usTask, cnTask, hkTask])
   const fetchedAt = new Date().toISOString()
+  // 与 public/data/macro-*.json 同结构：sourceNote 是来源说明（统一外壳的 source 是结构化来源列表），generatedAt 为 ISO 时间
   return {
-    us: { generatedAt: fetchedAt.slice(0, 10), fetchedAt, source: US_SOURCE, series: us },
-    cn: { generatedAt: fetchedAt.slice(0, 10), fetchedAt, source: CN_SOURCE, series: cn },
-    hk: { generatedAt: fetchedAt.slice(0, 10), fetchedAt, source: HK_SOURCE, series: hk },
+    us: { generatedAt: fetchedAt, fetchedAt, sourceNote: US_SOURCE, series: us },
+    cn: { generatedAt: fetchedAt, fetchedAt, sourceNote: CN_SOURCE, series: cn },
+    hk: { generatedAt: fetchedAt, fetchedAt, sourceNote: HK_SOURCE, series: hk },
     warnings,
   }
 }

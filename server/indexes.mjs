@@ -274,7 +274,8 @@ export async function buildIndexSnapshot(previous = null) {
   }
   // 保持 INDEXES 的顺序
   const ordered = Object.fromEntries(INDEXES.filter(ix => out[ix.key]).map(ix => [ix.key, out[ix.key]]))
-  return { snapshot: { generatedAt: new Date().toISOString().slice(0, 10), source: '雅虎财经（指数月收盘、成分股 PE 与市值）；有成分股名单的指数 Forward PE 为成分股汇总（fpeSource=members，多类股只计一次、亏损股按负盈利计入），其余为手动录入（fpeSource=manual）', indexes: ordered, ...(maps ? { maps } : {}) }, warnings }
+  // sourceNote：来源说明（public/data/index-history.json 的统一外壳 source 是结构化来源列表）；generatedAt 为 ISO 时间
+  return { snapshot: { generatedAt: new Date().toISOString(), sourceNote: '雅虎财经（指数月收盘、成分股 PE 与市值）；有成分股名单的指数 Forward PE 为成分股汇总（fpeSource=members，多类股只计一次、亏损股按负盈利计入），其余为手动录入（fpeSource=manual）', indexes: ordered, ...(maps ? { maps } : {}) }, warnings }
 }
 
 /** 录入或覆盖某月的 Forward PE（同一个月只保留一个点） */

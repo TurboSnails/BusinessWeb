@@ -51,7 +51,7 @@ async function collectCompanies() {
     await writeFile(file, res.outputFiles[0].text)
     const { collect } = await import(pathToFileURL(file).href)
     const readJson = async relativePath => {
-      // 统一外壳：公司数组在 data 里（company-valuations 还没有外壳，原样返回）
+      // 统一外壳：公司数组在 data 里；company-valuations 外壳与原字段并列（records 照常读）
       try { return datasetPayload(JSON.parse(await readFile(join(ROOT, 'public/data', relativePath), 'utf8'))) } catch { return undefined }
     }
     return await collect(MARKETS, readJson)
@@ -120,15 +120,6 @@ export function toRefs(rows) {
   }
   return items
 }
-export const serializeRefs = items => `{"version":1,"items":{\n${Object.entries(items).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}}\n`
-
-async function writeIfChanged(file, text, label) {
-  let prev = ''
-  try { prev = await readFile(file, 'utf8') } catch { /* 首次生成 */ }
-  if (prev === text) return console.log(`[company-index] ${label} 未变化`)
-  await writeFile(file, text)
-  console.log(`[company-index] 已写入 ${label}，${(Buffer.byteLength(text) / 1024).toFixed(1)} KB`)
-}
 
 // 每家公司一行，方便看 diff（旧格式，不带外壳；正式文件由 dataset-specs 的同款排版写出）
 export const serialize = items => `{"version":1,"count":${items.length},"items":[\n${items.map(i => JSON.stringify(i)).join(',\n')}\n]}\n`
@@ -147,7 +138,9 @@ async function main() {
   const asOf = maxIsoDate(rows.map(r => r.q?.priceDate))
   const written = writeDatasetFile(OUT, { version: 1, count: items.length, items }, { asOf })
   console.log(`[company-index] ${written ? '已写入' : '未变化'} company-index.json（${items.length} 家）`)
-  await writeIfChanged(REFS_OUT, serializeRefs(toRefs(rows)), 'company-refs.json')
+  // company-refs.json 同样带外壳（inline，scripts/lib/dataset-specs/cycle-reference.mjs）：数据日取 items 里最新的行情日
+  const refsWritten = writeDatasetFile(REFS_OUT, { version: 1, items: toRefs(rows) })
+  console.log(`[company-index] ${refsWritten ? '已写入' : '未变化'} company-refs.json`)
   // 证券主数据随研究池一起重建（docs/TODO-投资工具优化.md 3.1）；失败不影响构建
   try {
     const { writeSecurityMaster } = await import('./build-security-master.mjs')

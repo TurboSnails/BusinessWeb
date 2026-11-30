@@ -1,9 +1,11 @@
 // Automatic fact collection for the long-cycle board: CSI300 ERP z-score, HSI/HSTECH monthly PE,
 // SSE+SZSE official margin buying, FRED HKD, Yahoo CNH, SSE/SZSE ETF shares. Facts only; no signals, no trading claims.
 // Each source is isolated (own timeout); a failed source keeps its previous facts with the original dates.
-import { readFile, writeFile, rename } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { writeDataset } from './lib/dataset-envelope.mjs'
+import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 import { collectHkLiquidity } from './market-cycle-liquidity.mjs'
 import { collectHsiPeHistory } from './market-cycle-hk-pe-history.mjs'
 import { officialMonthlyPePercentile } from './market-cycle-hk-official-pe.mjs'
@@ -645,9 +647,14 @@ export async function buildAutoSnapshot(previous, {
 /** CLI exit rule: fatal only when no valid fact survives (invalid or unsupported previous facts do not count). */
 export const isFatal = result => !result.facts.length
 
+/**
+ * 带统一外壳原子写入（inline，规则见 scripts/lib/dataset-specs/cycle-reference.mjs）：数据日取最新事实观测日，
+ * issues 非空记 partial。--out 可写到任意路径，所以按 market-cycle-auto.json 的规则加外壳，不按目标文件名查。
+ * 除生成时间外内容没变时不动文件。
+ */
 export async function writeAtomic(file, data) {
-  await writeFile(`${file}.tmp`, `${JSON.stringify(data, null, 1)}\n`)
-  await rename(`${file}.tmp`, file)
+  const key = 'market-cycle-auto.json'
+  writeDataset(file, envelopeFor(key, data), { serialize: env => serializeDataset(key, env) })
 }
 
 async function main() {

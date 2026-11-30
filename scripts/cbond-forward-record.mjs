@@ -7,9 +7,13 @@
 // 用法：node scripts/cbond-forward-record.mjs                     正常记录（第一个排序日 2026-11-30 收盘前什么都不抓、不写）
 //       node scripts/cbond-forward-record.mjs --probe             只检查各接口可用（只打印行数，不排序、不写文件）
 //       node scripts/cbond-forward-record.mjs --dump-list <file>  把东财转债清单（全部列）存到 <file>（口径核对用）
+// 原始响应留档：本次写入了新的冻结内容时，把用到的接口响应原样压缩存到 data-raw/cbond-forward/raw/YYYY-MM-DD.json.gz
+// （只作证据，不参与计算；见 docs/research/cbond-forward-2026-11-30/CLARIFY-1.md）。留档失败只发 warning，不改退出码。
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { readJson } from './lib/json-io.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { cbondArchivePlan, createRawLog, digestEntry, reportRawArchive, writeRawArchive } from './lib/raw-archive.mjs'
 import {
   SINCE, STALE_DAYS, bondInfo, buildRanking, codesToWatch, complete, day10, derive, emptyRecord, endKind, frozenViolations, indexRowsToAppend,
   lastTradeDate, listedCount, neededCodes, num, parseCsindex, parseDailyRows, parseKlineCloses, parseKlineDates, pendingRankDates,
@@ -23,15 +27,20 @@ const DC_TOKEN = '894050c76af8597a853f5b408b759f5d' // 东财数据中心公开�
 const probe = process.argv.includes('--probe')
 const dumpAt = process.argv.indexOf('--dump-list')
 const RECOVERY_WAIT = 60 // 退出后 60 个工作日仍没有退债成交，按最后收盘计终值
+const RAW_DIR = fileURLToPath(new URL('../data-raw/cbond-forward/raw/', import.meta.url))
+// 本次运行收到的接口响应（按标签记下，记录写完后挑出用到的留档）
+const raw = createRawLog()
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-async function req(url, { referer = 'https://data.eastmoney.com/', tries = 3 } = {}) {
+async function req(url, { referer = 'https://data.eastmoney.com/', tries = 3, tag = null } = {}) {
   let last
   for (let attempt = 0; attempt < tries; attempt++) {
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA, referer }, signal: AbortSignal.timeout(30000) })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      return await res.json()
+      const body = await res.json()
+      if (tag) raw.add(tag, url, body)
+      return body
     } catch (error) {
       last = error
       await sleep(2000 * (attempt + 1))
@@ -45,7 +54,7 @@ async function cbList() {
   const rows = []
   for (let pg = 1; ; pg++) {
     const qs = new URLSearchParams({ sortColumns: 'PUBLIC_START_DATE', sortTypes: '-1', pageSize: '500', pageNumber: String(pg), reportName: 'RPT_BOND_CB_LIST', columns: 'ALL', source: 'WEB', client: 'WEB' })
-    const body = await req(`${DC}/v1/get?${qs}`)
+    const body = await req(`${DC}/v1/get?${qs}`, { tag: 'list' })
     const res = body?.result
     if (!res || !Array.isArray(res.data)) throw new Error('转债清单返回异常')
     rows.push(...res.data)
@@ -57,23 +66,23 @@ async function cbList() {
 }
 
 /** 数据中心 RPTA_WEB_KZZ_LS：按日期取当天全部转债，或按代码取单只全部历史 */
-async function dailyRows(filter, date = null) {
+async function dailyRows(filter, date = null, tag = null) {
   const qs = new URLSearchParams({ sty: 'ALL', token: DC_TOKEN, st: date ? 'zcode' : 'date', sr: '1', source: 'WEB', type: 'RPTA_WEB_KZZ_LS', filter, p: '1', ps: '8000' })
-  const body = await req(`${DC}/get?${qs}`)
+  const body = await req(`${DC}/get?${qs}`, { tag })
   if (body?.result?.pages > 1) throw new Error('数据中心分页超过 1 页')
   return parseDailyRows(body, date)
 }
-const byDate = (d) => dailyRows(`(DATE='${d}')`, d)
-const byCode = (c) => dailyRows(`(zcode="${c}")`)
+const byDate = (d) => dailyRows(`(DATE='${d}')`, d, `daily:${d}`)
+const byCode = (c) => dailyRows(`(zcode="${c}")`, null, `code:${c}`)
 
 async function calendarAndEm() {
-  const body = await req('https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000832&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&end=20500101&lmt=400', { referer: 'https://quote.eastmoney.com/' })
+  const body = await req('https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000832&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&end=20500101&lmt=400', { referer: 'https://quote.eastmoney.com/', tag: 'calendar' })
   return { cal: parseKlineDates(body), em: parseKlineCloses(body) }
 }
 
 async function csindex(from, to) {
   const url = `https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000832&startDate=${from.replaceAll('-', '')}&endDate=${to.replaceAll('-', '')}`
-  return parseCsindex(await req(url, { referer: 'https://www.csindex.com.cn/' }))
+  return parseCsindex(await req(url, { referer: 'https://www.csindex.com.cn/', tag: 'csindex' }))
 }
 
 function beijingNow(now) {
@@ -124,6 +133,8 @@ async function main() {
   const listRows = await cbList()
   const list = new Map(listRows.map((r) => [String(r.SECURITY_CODE), r]))
   const notes = []
+  const rankingDays = [] // 本次排序用到的数据中心日期（排序日及之前 STALE_DAYS 天）
+  let csUsed = false
 
   // 1. 月末名单（须在成交日 15:00 前写入；过时限的记漏记、不补录）
   const { rankDate, missed } = pendingRankDates(record, cal, closedDay, now.getTime())
@@ -146,6 +157,7 @@ async function main() {
       // 缺行按前一日收盘补（停牌日数据中心通常沿用旧价）
       for (const arr of history.values()) for (let q = 1; q < arr.length; q++) if (arr[q] === null) arr[q] = arr[q - 1]
       const R = buildRanking(rankDate, rowsT, list, history)
+      for (let k = ti - STALE_DAYS; k <= ti; k++) rankingDays.push(cal[k])
       record.rankings.push({ rankDate, recordedAt: now.toISOString(), listed: R.listed, rows: R.rows, eligible: R.eligible, excluded: R.reasons, picks: R.picks })
       for (const [code] of R.picks) if (!record.bonds[code]) record.bonds[code] = bondInfo(list.get(code))
       notes.push(`${rankDate} 名单已写入（可入选 ${R.eligible} 只，取 ${R.picks.length} 只）`)
@@ -166,7 +178,7 @@ async function main() {
   // 3. 中证转债收盘
   if (record.rankings.length) {
     let cs = new Map()
-    try { cs = await csindex(record.rankings[0].rankDate, today) } catch (error) { notes.push(`中证官网取不到：${error.message}`) }
+    try { cs = await csindex(record.rankings[0].rankDate, today); csUsed = true } catch (error) { notes.push(`中证官网取不到：${error.message}`) }
     record.index.push(...indexRowsToAppend(record, cal, closedDay, cs, em))
   }
 
@@ -208,7 +220,23 @@ async function main() {
     console.error(`L-093 前推已冻结内容被改写：${broken.join('、')}，停止`)
     process.exit(2)
   }
-  writeJsonIfChanged(OUT, out, { pretty: true })
+  // 统一外壳（规则见 scripts/lib/dataset-specs/forward.mjs）：只在顶层加字段，冻结的读数 / 行原样
+  writeDatasetFile(OUT, out)
+  // 原始响应留档（证据，不参与计算）：只留本次写入内容用到的响应；出任何错都只发 warning
+  try {
+    const plan = cbondArchivePlan({ previous, record: out, closedDay })
+    if (plan.archive) {
+      const days = new Set([...rankingDays, ...plan.prices])
+      const keep = (tag) => tag === 'calendar' || (tag === 'csindex' && csUsed) || (tag === 'list' && plan.fullList)
+        || (tag.startsWith('daily:') && days.has(tag.slice(6))) || (tag.startsWith('code:') && plan.events)
+      const omitted = plan.fullList ? [] : raw.pick((tag) => tag === 'list').map((e) => digestEntry(e, '转债清单当天只用于完整性核对，只留校验值'))
+      reportRawArchive('L-093', writeRawArchive({
+        dir: RAW_DIR, ledger: 'L-093', date: closedDay, fetchedAt: now.toISOString(), responses: raw.pick(keep), omitted, replace: plan.replace,
+      }))
+    }
+  } catch (error) {
+    console.warn(`::warning::L-093 原始响应留档出错（${error.message}），前推记录照常写入`)
+  }
   const s = out.summary
   console.log(`L-093 前推：名单 ${out.rankings.length} 份，漏记 ${out.missedRankings.length} 个月，逐日收盘 ${out.prices.length} 天；`
     + (s ? `${s.from} 至 ${s.through} 双低 ${(s.strategy.total * 100).toFixed(2)}%、中证转债 ${(s.hold.total * 100).toFixed(2)}%` : '尚未开始记账')

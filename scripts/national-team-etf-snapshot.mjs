@@ -8,6 +8,8 @@ import {
   buildEtfDataset, fetchEtfUniverse, fetchLastClose, fetchNationalTeamHolders, fetchReportDates,
 } from './lib/national-team-etf.mjs'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { writeDataset } from './lib/dataset-envelope.mjs'
+import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CACHE_FILE = join(ROOT, 'data-raw/national-team/etf-holders.json')
@@ -82,5 +84,12 @@ if (!data.etfs.length) {
   console.error('没有识别到任何国家队 ETF，不覆盖已发布数据')
   process.exit(1)
 }
-writeJson(OUT_FILE, data)
+// 统一外壳（inline，scripts/lib/dataset-specs/cycle-reference.mjs）：数据日 = 最新实名持有人报告期 meta.latestDate；
+// 本轮有 ETF 持有人抓取失败（沿用缓存）时记 partial。比较时忽略外壳与 meta 里的 generatedAt，内容没变就不动文件。
+const envelope = envelopeFor(OUT_FILE, data, failed ? { status: 'partial' } : {})
+const dropTimes = (key, value) => (key === 'generatedAt' ? undefined : value)
+const previous = readJson(OUT_FILE, null)
+if (!previous || JSON.stringify(previous, dropTimes) !== JSON.stringify(envelope, dropTimes)) {
+  writeDataset(OUT_FILE, envelope, { serialize: env => serializeDataset(OUT_FILE, env), force: true })
+}
 log(`写盘完成：国家队 ETF ${data.meta.numHolding} 只在持、${data.meta.numExited} 只已退出，估算持有市值 ${(data.meta.totalMv / 1e8).toFixed(0)} 亿，最新报告期 ${data.meta.latestDate}`)

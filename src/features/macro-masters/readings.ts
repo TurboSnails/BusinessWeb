@@ -121,7 +121,7 @@ type FredSeries = {
 
 type FredFile = {
   generatedAt?: string
-  source?: string
+  sourceNote?: string
   series?: Record<string, FredSeries>
 }
 

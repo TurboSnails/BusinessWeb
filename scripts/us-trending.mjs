@@ -12,6 +12,7 @@
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
 import { fetchJson, fetchText, finite, loadLibrary, normalizeTicker, nyDate, yahooJson, yahooQuotes, yahooSession } from './lib/us-daily-common.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -143,7 +144,8 @@ async function main() {
   }
   const { snapshot, errors } = buildSnapshot({ results, previous: readJson(out, null), fetchedAt: new Date().toISOString() })
   if (!results.yahoo?.rows && !results.apewisdom?.rows) { console.error('Yahoo 与 ApeWisdom 都没取到，保留原文件'); process.exit(1) }
-  console.log(writeJsonIfChanged(out, snapshot) ? `已写入 ${out}（行情日 ${snapshot.asOf}）` : '内容未变')
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写
+  console.log(writeJsonIfChanged(out, envelopeFor('us-trending.json', snapshot)) ? `已写入 ${out}（行情日 ${snapshot.asOf}）` : '内容未变')
   if (errors.length) { console.error(`部分来源失败：${errors.join('；')}`); process.exit(1) }
 }
 

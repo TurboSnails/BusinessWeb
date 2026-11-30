@@ -20,9 +20,12 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { addDays } from './lib/trading-calendar.mjs'
 import { loadUniverse, mapPool, normalizeSymbol, round, sameExceptFetchedAt, universeMeta, yahooSymbol } from './lib/finra-universe.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const OUT_FILE = 'public/data/finra-ats-weekly.json'
+/** 外壳规则登记名（--out 写到别处时也按它加外壳） */
+const DATASET = 'finra-ats-weekly.json'
 export const API_URL = 'https://api.finra.org/data/group/otcMarket/name/weeklySummary'
 export const SOURCE_URL = 'https://otctransparency.finra.org/otctransparency/AtsIssueData'
 export const HISTORY_WEEKS = 8
@@ -243,11 +246,13 @@ async function main(argv = process.argv.slice(2)) {
   const volumes = await fetchWeeklyVolumes({ symbols: [...covered], log })
   const document = buildAtsWeekly({ atsRows, volumes, universe, fetchedAt: new Date().toISOString() })
   const previous = readPrevious(out)
-  if (!shouldWrite(previous, document)) {
+  // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs；source 改名 sourceNote），与旧文件比较时忽略生成 / 取数时间
+  const enveloped = envelopeFor(DATASET, document)
+  if (!shouldWrite(previous, enveloped)) {
     console.log(`finra-ats-weekly: 无变化或周次未前进（旧 ${previous?.latestWeek ?? '无'}，新 ${document.latestWeek}），不写盘`)
     return
   }
-  writeFileSync(out, JSON.stringify(document) + '\n')
+  writeFileSync(out, JSON.stringify(enveloped) + '\n')
   console.log(`finra-ats-weekly: 最新周 ${document.latestWeek} · ${document.rows.length}/${symbols.length} 只 → ${out}`)
 }
 
