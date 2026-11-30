@@ -5,6 +5,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { datasetPayload } from '../scripts/lib/dataset-envelope.mjs'
 
 export const SHARD_MARKETS = Object.freeze(['us', 'cn', 'hk', 'adr', 'ndx'])
 export const HAS_GENERATED = Object.freeze({ us: true, cn: true, hk: true, adr: true, ndx: false })
@@ -19,12 +20,13 @@ export function indexCompanySources(dataDir = defaultPublicDataDir) {
   const companies = new Map()
   const valuationDocs = new Map()
   const valuationByCode = new Map()
-  const lynch = JSON.parse(fs.readFileSync(path.join(dataDir, 'lynch.json'), 'utf8'))
+  // 统一外壳：映射 / 数组在 data 里；旧格式整份即载荷
+  const lynch = datasetPayload(JSON.parse(fs.readFileSync(path.join(dataDir, 'lynch.json'), 'utf8')))
   if (!isRecord(lynch)) throw new Error('lynch.json 不是对象')
 
   for (const market of SHARD_MARKETS) {
     if (HAS_GENERATED[market]) {
-      const list = JSON.parse(fs.readFileSync(path.join(dataDir, `${market}.json`), 'utf8'))
+      const list = datasetPayload(JSON.parse(fs.readFileSync(path.join(dataDir, `${market}.json`), 'utf8')))
       if (!Array.isArray(list)) throw new Error(`${market}.json 不是数组`)
       for (const row of list) {
         if (!isRecord(row) || typeof row.code !== 'string') continue

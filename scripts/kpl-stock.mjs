@@ -7,6 +7,8 @@ import { performance } from 'node:perf_hooks'
 import { fileURLToPath } from 'node:url'
 import { toEastmoneySecid } from './lib/security-id.mjs'
 import { parsePool, prevTradingDay } from './market-mood-lib.mjs'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
 import { cyq, intervalStats, mergeUniverse, monthlyReturns, num, parseKlines, parseLhb, parseTop, parseValuation, snapshotAllowed, valuationBand } from './kpl-stock-lib.mjs'
 
 const OUT = 'public/data/kpl-stock.json', RAW = 'data-raw/kpl-stock'
@@ -66,7 +68,8 @@ export async function run({ now = new Date(), get: suppliedGet, root = '.', budg
     const oldIndex = read(file(OUT)), oldShards = new Map()
     const previous = code => {
       const name = shardFile(code)
-      if (!oldShards.has(name)) oldShards.set(name, read(file(`public/data/${name}`), {}))
+      // 分片带统一外壳（映射在 data 里）；旧格式整份即映射
+      if (!oldShards.has(name)) oldShards.set(name, datasetPayload(read(file(`public/data/${name}`), {})))
       return oldShards.get(name)?.[code] ?? null
     }
     const references = new Map()
@@ -164,14 +167,15 @@ export async function run({ now = new Date(), get: suppliedGet, root = '.', budg
       shards.get(name)[stock.code] = d
       return { code: stock.code, name: d.name, industry: d.industry, pct: d.pct, lists: stock.lists, date: d.asOf, lastSeen: stock.lastSeen, ...(stock.lists.includes('amount') ? { rank: stock.rank } : {}) }
     })
-    const output = { version: 1, asOf: date, generatedAt: now.toISOString(), lhbPending, stocks }
+    // 统一外壳：索引外壳与原字段并列（asOf / generatedAt 同名同义），分片的映射放进 data（scripts/lib/dataset-specs.mjs）
+    const output = envelopeFor(OUT, { version: 1, asOf: date, generatedAt: now.toISOString(), lhbPending, stocks })
     const index = encode(output)
     if (Buffer.byteLength(index) > 150 * 1024) throw new Error('索引超过 150 KB')
     // 原始历史仅保留每日候选池；公开详情的周频历史足够复用，避免重复保存大体积日 K。
     // 暂存所有分片，发布索引前逐个原子替换，索引引用的证券与日期在前端再次校验。
     const staged = file(`${RAW}/staging`)
     fs.mkdirSync(staged, { recursive: true })
-    for (const [name, payload] of shards) fs.writeFileSync(path.join(staged, name), encode(payload))
+    for (const [name, payload] of shards) fs.writeFileSync(path.join(staged, name), encode(envelopeFor(name, payload, { generatedAt: now.toISOString() })))
     fs.writeFileSync(path.join(staged, 'index.json'), index)
     fs.mkdirSync(file('public/data'), { recursive: true })
     for (const name of shards.keys()) fs.renameSync(path.join(staged, name), file(`public/data/${name}`))
@@ -180,7 +184,7 @@ export async function run({ now = new Date(), get: suppliedGet, root = '.', budg
     // 删除整片及片内退出候选池的股票；同一前缀仍有股票时已被上面的完整分片替换。
     for (const name of fs.readdirSync(file('public/data'))) if (/^kpl-stock-\d{3}\.json$/.test(name) && !shards.has(name)) fs.rmSync(file(`public/data/${name}`))
     fs.rmSync(staged, { recursive: true, force: true })
-    return { written: true, date, stocks: stocks.length, current: universe.days[date].length, shards: shards.size, indexBytes: Buffer.byteLength(index), detailBytes: [...shards.values()].reduce((s, v) => s + Buffer.byteLength(encode(v)), 0), reused, valuationMissing: valuationErrors.length, failed: failures.length, seconds: Math.round((performance.now() - started) / 100) / 10, previousDate: oldIndex?.asOf ?? null }
+    return { written: true, date, stocks: stocks.length, current: universe.days[date].length, shards: shards.size, indexBytes: Buffer.byteLength(index), detailBytes: [...shards].reduce((s, [name, v]) => s + Buffer.byteLength(encode(envelopeFor(name, v, { generatedAt: now.toISOString() }))), 0), reused, valuationMissing: valuationErrors.length, failed: failures.length, seconds: Math.round((performance.now() - started) / 100) / 10, previousDate: oldIndex?.asOf ?? null }
   } catch (e) {
     return { written: false, date, reason: e.message, seconds: Math.round((performance.now() - started) / 100) / 10 }
   }

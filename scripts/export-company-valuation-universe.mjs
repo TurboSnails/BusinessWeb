@@ -2,6 +2,7 @@
 import { createServer } from 'vite'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
 const args = process.argv.slice(2)
 const output = resolve(args.includes('--out') ? args[args.indexOf('--out') + 1] : '.local/comprehensive-valuation')
 const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
@@ -11,7 +12,7 @@ try {
   const universe = []
   for (const market of ['us', 'cn', 'hk', 'adr', 'ndx']) {
     let generated = []
-    try { generated = JSON.parse(await readFile(`public/data/${market}.json`, 'utf8')) } catch (error) { if (error.code !== 'ENOENT') throw error }
+    try { generated = datasetPayload(JSON.parse(await readFile(`public/data/${market}.json`, 'utf8'))) } catch (error) { if (error.code !== 'ENOENT') throw error }
     const rows = (await resolveMarket(market)).merge(generated)
     universe.push(...rows)
     await writeFile(resolve(output, `${market}.json`), JSON.stringify(rows, null, 2))

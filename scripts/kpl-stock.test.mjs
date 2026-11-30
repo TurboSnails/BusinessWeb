@@ -154,18 +154,23 @@ test('完整发布：≤6 并发、索引大小、行业/概念来源、分片�
     assert.ok(result.indexBytes < 150 * 1024)
     assert.ok(fixture.stats().max <= 6)
     const file = path.join(root, 'public/data/kpl-stock-000.json')
-    let detail = JSON.parse(fs.readFileSync(file))
+    const shard = JSON.parse(fs.readFileSync(file))
+    // 分片带统一外壳：映射在 data 里，数据日为最新个股行情日
+    assert.equal(shard.schemaVersion, 2)
+    assert.equal(shard.calendar, 'cn')
+    assert.equal(shard.asOf, shard.data['000001'].asOf)
+    let detail = shard.data
     assert.equal(detail['000001'].industry, '银行')
     assert.equal(detail['000002'].industry, '行业样本')
     assert.deepEqual(detail['000001'].concepts, ['公开概念'])
     fs.writeFileSync(path.join(root, 'public/data/kpl-stock-999.json'), '{}')
     detail['999999'] = detail['000001']
-    fs.writeFileSync(file, JSON.stringify(detail))
+    fs.writeFileSync(file, JSON.stringify(shard))
     const second = await run({ now, root, get: fixture.get })
     assert.equal(second.reused, 100)
     assert.equal(fixture.stats().fullKlines, 100)
     assert.equal(fs.existsSync(path.join(root, 'public/data/kpl-stock-999.json')), false)
-    detail = JSON.parse(fs.readFileSync(file))
+    detail = JSON.parse(fs.readFileSync(file)).data
     assert.equal(detail['999999'], undefined)
     assert.equal(second.valuationMissing, 0)
   } finally { fs.rmSync(root, { recursive: true, force: true }) }
@@ -192,7 +197,7 @@ test('估值缺失可发布，负 PE 保留亏损状态，运行预算不足拒�
     const fixture = sourceFixture({ loss: true })
     const result = await run({ now, root, get: fixture.get })
     assert.equal(result.written, true, result.reason)
-    const detail = JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock-000.json')))
+    const detail = JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock-000.json'))).data
     assert.equal(detail['000001'].valuation.pe.status, 'loss')
     assert.equal(detail['000001'].valuation.pb.status, 'ok')
     const out = fs.readFileSync(path.join(root, 'public/data/kpl-stock.json'), 'utf8')
@@ -203,7 +208,7 @@ test('估值缺失可发布，负 PE 保留亏损状态，运行预算不足拒�
     const missing = await run({ now, root, get: async url => url.includes('RPT_VALUEANALYSIS_DET') ? { code: 9201 } : fixture.get(url) })
     assert.equal(missing.written, true)
     assert.equal(missing.valuationMissing, 100)
-    const missingDetail = JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock-000.json')))
+    const missingDetail = JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock-000.json'))).data
     assert.equal(missingDetail['000001'].valuation, null)
     assert.match(missingDetail['000001'].valuationReason, /报告为空/)
   } finally { fs.rmSync(root, { recursive: true, force: true }) }
@@ -231,6 +236,9 @@ test('龙虎榜未发布时照常发布并标记 lhbPending，之后的运行补
     assert.equal(result.written, true, result.reason)
     const index = JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock.json'), 'utf8'))
     assert.equal(index.lhbPending, true)
+    // 统一外壳：龙虎榜未到时本次发布标 partial
+    assert.equal(index.status, 'partial')
+    assert.equal(index.frequency, 'daily')
     assert.ok(index.stocks.every(r => !r.lists.includes('lhb')))
     const later = await run({ now, root, get: sourceFixture().get })
     assert.equal(later.written, true, later.reason)

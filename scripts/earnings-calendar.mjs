@@ -21,6 +21,7 @@ import { join, resolve, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { writeJsonIfChanged } from './lib/json-io.mjs'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { toYahooSymbol } from './lib/security-id.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -453,12 +454,12 @@ async function loadLibrary() {
     await writeFile(file, res.outputFiles[0].text)
     const { collect } = await import(pathToFileURL(file).href)
     const jsonOf = {}
-    for (const m of MARKETS) { try { jsonOf[m] = JSON.parse(await readFile(join(ROOT, 'public/data', `${m}.json`), 'utf8')) } catch { jsonOf[m] = [] } }
+    for (const m of MARKETS) { try { jsonOf[m] = datasetPayload(JSON.parse(await readFile(join(ROOT, 'public/data', `${m}.json`), 'utf8'))) } catch { jsonOf[m] = [] } }
     const list = await collect(MARKETS, m => jsonOf[m])
     const map = new Map()
     for (const c of list) if (c?.code && MARKETS.includes(c.market) && !map.has(keyOf(c.market, c.code))) map.set(keyOf(c.market, c.code), c)
     let lynch = {}
-    try { lynch = JSON.parse(await readFile(join(ROOT, 'public/data/lynch.json'), 'utf8')) } catch { /* 没有林奇数据就不写 */ }
+    try { lynch = datasetPayload(JSON.parse(await readFile(join(ROOT, 'public/data/lynch.json'), 'utf8'))) } catch { /* 没有林奇数据就不写 */ }
     return { map, lynch }
   } finally {
     await rm(dir, { recursive: true, force: true })

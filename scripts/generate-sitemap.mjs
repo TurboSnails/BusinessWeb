@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { blogPaths } from './lib/blog-routes.mjs'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ORIGIN = (process.env.VITE_SITE_URL || 'https://business-web-black.vercel.app').replace(/\/+$/, '')
@@ -19,7 +20,7 @@ const chapters = [...book.matchAll(/file: '([^']+\.md)', status: '(?:done|draft)
 // 公司研究页：只收有情景推演的页面，避免把空壳页交给搜索引擎
 const companies = []
 for (const market of ['us', 'cn', 'hk', 'adr']) {
-  const list = JSON.parse(readFileSync(resolve(ROOT, `public/data/${market}.json`), 'utf8'))
+  const list = datasetPayload(JSON.parse(readFileSync(resolve(ROOT, `public/data/${market}.json`), 'utf8')))
   for (const c of list) if (c.scenarios?.length) companies.push(`/research-notes/${market}/${encodeURIComponent(c.code)}`)
 }
 

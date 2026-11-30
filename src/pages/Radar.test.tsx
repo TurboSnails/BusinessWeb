@@ -73,6 +73,24 @@ describe('机会雷达页', () => {
     expect(within(growth).getByRole('link', { name: '快增' })).toBeTruthy()
     expect(within(growth).getAllByRole('term').map(t => t.textContent)).toEqual(expect.arrayContaining(['现价', 'PE', 'PE 上限', '余量']))
   })
+
+  it('页头显示两份数据的数据日；带统一外壳且落后超过允许天数时标「已过期」，HTML 回退报文件缺失', async () => {
+    const envelope = (asOf: string) => ({
+      schemaVersion: 2, source: [{ id: 'lynch-inputs', url: null, fetchedAt: null }], asOf, generatedAt: `${asOf}T22:00:00Z`,
+      frequency: 'daily', expectedLagDays: 3, calendar: 'us', units: {}, currency: null, status: 'complete',
+    })
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url.includes('lynch.json')) return { ok: true, status: 200, json: async () => ({ ...envelope('2026-10-01'), data: lynch }) } as unknown as Response
+      if (url.includes('dcf-prefill')) return { ok: true, status: 200, json: async () => { throw new SyntaxError("Unexpected token '<'") } } as unknown as Response
+      return { ok: false, status: 404, json: async () => null } as unknown as Response
+    }))
+    render(<MemoryRouter><Radar /></MemoryRouter>)
+    const note = await screen.findByRole('note', { name: '数据更新时间' })
+    await vi.waitFor(() => expect(note.textContent).toContain('林奇分类 PE 2026-10-01'))
+    expect(within(note).getByText('已过期')).toBeTruthy()
+    await vi.waitFor(() => expect(note.textContent).toContain('DCF 预填库价格 数据文件缺失'))
+  })
+
   it('市场与主线写进网址：从 ?market=&lane= 恢复，回到默认时删掉参数', async () => {
     const Search = () => <output data-testid="search">{useLocation().search}</output>
     render(<MemoryRouter initialEntries={['/radar?lane=growth']}><Radar /><Search /></MemoryRouter>)

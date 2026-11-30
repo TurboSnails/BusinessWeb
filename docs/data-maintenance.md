@@ -21,6 +21,8 @@
 | 按计划维护 | 尚在当前维护窗口内 | 到期检查，不因旧报告期自动重抓 |
 | 历史归档／教学样例 | 固定案例、历史回测、假设输入或旧版留痕 | 不做日常刷新，纠错或新版本另建记录 |
 
+**统一文件外壳（2026-12-01 起）**：`public/data` 文件顶层带 `schemaVersion / source / asOf / generatedAt / frequency / expectedLagDays / calendar / units / currency / status`，规范写在 [datasetEnvelope.ts](../src/utils/datasetEnvelope.ts) 文件头。外壳的 `asOf` 由生产脚本从载荷里的真实观测日期推算（例如公司库取最新 `marketRefresh.priceDate`），不是生成时间。原本是对象的文件把外壳并列在顶层；数组、映射文件（cn/hk/us/adr、lynch、kpl-stock-*）的载荷放进 `data`。各文件的频率、日历、允许滞后、单位登记在 [dataset-specs.mjs](../scripts/lib/dataset-specs.mjs)，生产脚本用 `writeDatasetFile()` 写，Python 用 [dataset_envelope.py](../scripts/dataset_envelope.py) 沿用原外壳；读取一律经 `unwrapDataset` / `datasetPayload`（旧文件照常读）。前端用 `loadDataset(name, schema)` 读并把新鲜度交给 `PageDataFreshness`。规则调整后用 `node scripts/migrate-dataset-envelope.mjs` 统一重写，`--check` 只检查。巡检 `checkEnvelopes` 会自动覆盖所有带外壳的文件。
+
 现有量化规则：公司价格超过 **7 个自然日**才触发提示，见 [priceAnchor.ts](../src/features/dcf/priceAnchor.ts)；宏观使用 [quality.ts](../src/features/macro/quality.ts) 的逐指标阈值。提示未超期也不等于价格实时可用。月度指标日期通常代表统计月份，季度指标代表报告期间；阈值越界只表示需要查新，不证明源已经发布下一期。交易日判断以市场日历和接口实际行情日期为准，不按自然日机械补档。
 
 ## 2026-12-01 收盘后页签采集失败不再被吞；宏观文件只留一个生产者

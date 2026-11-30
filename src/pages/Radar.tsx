@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { loadDataJson } from '../utils/dataJson'
+import { datasetErrorText, loadDataJson, loadDataset } from '../utils/dataJson'
+import type { DatasetFreshness } from '../utils/datasetEnvelope'
 import { Link } from 'react-router-dom'
-import { Page, TableWrap } from '../components/ui'
+import { Page, PageDataFreshness, TableWrap } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
 import CandidateButton from '../components/CandidateButton'
 import SignalReview from '../components/SignalReview'
@@ -277,10 +278,22 @@ export default function Radar(): JSX.Element {
   const cand = useCandidates(true)
   const narrow = useNarrow()
 
+  // 预填库与林奇分类两份数据的数据日与是否过期（统一外壳 + 交易日历）；读取失败时记下原因（文件缺失 / 结构异常）
+  const [fresh, setFresh] = useState<Record<'lib' | 'lynch', { freshness: DatasetFreshness | null; error: string | null }>>({ lib: { freshness: null, error: null }, lynch: { freshness: null, error: null } })
   useEffect(() => {
     let active = true
-    getJson<PrefillLibrary>('dcf-prefill.json').then(body => { if (active) setLib(body?.schemaVersion === 1 ? body : 'error') }).catch(() => active && setLib('error'))
-    getJson<Record<string, RadarLynch>>('lynch.json').then(body => { if (active) setLynch(body && typeof body === 'object' ? body : 'error') }).catch(() => active && setLynch('error'))
+    const note = (key: 'lib' | 'lynch', freshness: DatasetFreshness | null, error: string | null) => setFresh(prev => ({ ...prev, [key]: { freshness, error } }))
+    loadDataset<PrefillLibrary>('dcf-prefill.json').then(({ data, freshness }) => {
+      if (!active) return
+      setLib(data?.schemaVersion === 1 ? data : 'error')
+      note('lib', freshness, data?.schemaVersion === 1 ? null : '数据结构异常')
+    }).catch((e: unknown) => { if (active) { setLib('error'); note('lib', null, datasetErrorText(e)) } })
+    loadDataset<Record<string, RadarLynch>>('lynch.json').then(({ data, freshness }) => {
+      if (!active) return
+      const ok = !!data && typeof data === 'object'
+      setLynch(ok ? data : 'error')
+      note('lynch', freshness, ok ? null : '数据结构异常')
+    }).catch((e: unknown) => { if (active) { setLynch('error'); note('lynch', null, datasetErrorText(e)) } })
     getJson<CycleReport>('market-cycle-report.json').then(b => active && setCycle(b)).catch(() => undefined)
     return () => { active = false }
   }, [])
@@ -298,6 +311,10 @@ export default function Radar(): JSX.Element {
   return (
     <Page className="radar-page">
       <PageTitle>机会雷达</PageTitle>
+      <PageDataFreshness datasets={[
+        { label: 'DCF 预填库价格', freshness: fresh.lib.freshness, error: fresh.lib.error },
+        { label: '林奇分类 PE', freshness: fresh.lynch.freshness, error: fresh.lynch.error },
+      ]} />
       <section className="radar-intro">
         <p className="radar-summary">先分类，再按公司类型找价值回归与快速增长的线索。这是研究线索，不是买入建议。</p>
         <details className="radar-method">

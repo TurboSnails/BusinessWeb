@@ -1,0 +1,300 @@
+// 已接入统一外壳的 public/data 文件：频率、日历、允许滞后、单位、币种，以及从载荷推算数据日 / 来源 / 完整度的规则。
+// 生产脚本写文件时调 envelopeFor(文件名, 载荷, 覆盖项)，一次性迁移（scripts/migrate-dataset-envelope.mjs）用同一套规则。
+// expectedLagDays 与巡检 THRESHOLDS 对齐：日频行情 3 个交易日、每日分析 1 个交易日、周频 10 天、周期页日频事实 5 个交易日。
+// 单位只如实声明现有口径（3.6 再统一）；百分数写 '%'，小数比例写 'ratio'，金额写币种。
+import { basename } from 'node:path'
+import { maxIsoDate, maxIsoTime, wrapDataset, writeDataset } from './dataset-envelope.mjs'
+
+/** 单条记录过期占比超过它就算 partial（与巡检 THRESHOLDS.staleShare 一致） */
+export const PARTIAL_SHARE = 0.1
+
+const shareBehind = (dates, asOf) => {
+  if (!dates.length || !asOf) return 0
+  return dates.filter(d => !d || d < asOf).length / dates.length
+}
+
+// ---------------------------------------------------------------- 公司库（研究档案 + 行情）
+
+const COMPANY_CURRENCY = { cn: 'CNY', hk: 'HKD', us: 'USD', adr: 'USD' }
+const COMPANY_CALENDAR = { cn: 'cn', hk: 'hk', us: 'us', adr: 'us' }
+const COMPANY_UNITS = {
+  'data[].marketRefresh.price': '报价币种（见 marketRefresh.currency）',
+  'data[].marketRefresh.priceDate': 'YYYY-MM-DD（行情日）',
+  'data[].metrics': '展示文本：数值与单位写在同一字符串里（3.6 待拆成数值字段）',
+  'data[].scenarios[].price': '展示文本（带币种字样，如「9.3 元」）',
+}
+
+function companySpec(market) {
+  return {
+    shape: 'wrapped', schemaVersion: 2, frequency: 'daily', calendar: COMPANY_CALENDAR[market], expectedLagDays: 3,
+    // cn / us 体积大（8 MB / 2 MB）沿用紧凑格式，hk / adr 沿用两格缩进
+    indent: market === 'cn' || market === 'us' ? 0 : 2,
+    currency: COMPANY_CURRENCY[market], units: COMPANY_UNITS,
+    derive(rows) {
+      const refresh = rows.map(r => r?.marketRefresh).filter(Boolean)
+      const asOf = maxIsoDate(refresh.map(q => q.priceDate))
+      const bySource = new Map()
+      for (const q of refresh) {
+        if (!q.source || q.priceDate !== asOf) continue
+        const prev = bySource.get(q.source)
+        bySource.set(q.source, maxIsoTime([prev, q.checkedAt]))
+      }
+      const quotes = [...bySource].map(([url, fetchedAt]) => ({ id: basename(url).replace(/\.json$/, ''), url, fetchedAt }))
+      return {
+        asOf,
+        source: [{ id: 'research-archive', url: null, fetchedAt: null }, ...quotes],
+        status: shareBehind(rows.map(r => r?.marketRefresh?.priceDate ?? null), asOf) > PARTIAL_SHARE ? 'partial' : 'complete',
+      }
+    },
+  }
+}
+
+// ---------------------------------------------------------------- 林奇分类
+
+const lynchSpec = {
+  shape: 'wrapped', schemaVersion: 2, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: null, indent: 0,
+  units: {
+    'data.*.pe': '倍', 'data.*.pb': '倍', 'data.*.peg': '倍',
+    'data.*.g': '%（最新 TTM 盈利较一年前）', 'data.*.c': '%（两年年化盈利增速）', 'data.*.rg': '%（营收增速）', 'data.*.dy': '%（股息率）',
+    'data.*.peAsOf': 'YYYY-MM-DD（PE 行情日）',
+  },
+  derive(map) {
+    const dates = Object.values(map ?? {}).map(v => v?.peAsOf ?? null)
+    const asOf = maxIsoDate(dates)
+    return {
+      asOf,
+      source: [
+        { id: 'lynch-inputs', url: 'scripts/build-lynch-inputs.mjs', fetchedAt: null },
+        { id: 'lynch-classification', url: 'scripts/rebuild-lynch-classification.mjs', fetchedAt: null },
+        { id: 'market-refresh', url: 'scripts/normalize-market-refresh.py', fetchedAt: null },
+      ],
+      status: shareBehind(dates, asOf) > PARTIAL_SHARE ? 'partial' : 'complete',
+    }
+  },
+}
+
+// ---------------------------------------------------------------- 开盘啦 · 个股
+
+const KPL_SOURCE = [{ id: 'eastmoney-datacenter', url: 'https://datacenter-web.eastmoney.com/api/data/v1/get', fetchedAt: null }]
+const kplStockIndexSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 3, currency: 'CNY', indent: 0,
+  units: { 'stocks[].pct': '%（当日涨跌幅）' },
+  derive(index) {
+    return {
+      asOf: index?.asOf ?? null,
+      source: KPL_SOURCE.map(s => ({ ...s, fetchedAt: index?.generatedAt ?? null })),
+      // 龙虎榜晚于收盘发布，未到时本次先发其余列表
+      status: index?.lhbPending ? 'partial' : 'complete',
+    }
+  },
+}
+const kplStockShardSpec = {
+  shape: 'wrapped', schemaVersion: 2, frequency: 'daily', calendar: 'cn', expectedLagDays: 3, currency: 'CNY', indent: 0,
+  units: {
+    'data.*.close': 'CNY（前复权收盘）', 'data.*.pct': '%',
+    'data.*.intervals[].change': '%', 'data.*.intervals[].drawdown': '%', 'data.*.intervals[].amplitude': '%',
+    'data.*.intervals[].avgTurnover': '%', 'data.*.intervals[].amount': 'CNY',
+    'data.*.months[].value': '%', 'data.*.chips.profit': '%', 'data.*.chips.buckets[].weight': 'ratio',
+    'data.*.valuation.pe': '倍（PE_TTM）', 'data.*.valuation.pb': '倍（PB_MRQ）',
+  },
+  derive(map) {
+    const entries = Object.values(map ?? {})
+    const asOf = maxIsoDate(entries.map(d => d?.asOf))
+    return {
+      asOf,
+      source: KPL_SOURCE.map(s => ({ ...s, fetchedAt: null })),
+      status: entries.some(d => d?.stale) ? 'partial' : 'complete',
+    }
+  },
+}
+
+// ---------------------------------------------------------------- 公司搜索索引
+
+const companyIndexSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: null, units: {},
+  // 每家公司一行，方便看 diff
+  serialize: env => {
+    const { items = [], ...head } = env
+    return `${JSON.stringify(head).slice(0, -1)},"items":[\n${items.map(i => JSON.stringify(i)).join(',\n')}\n]}\n`
+  },
+  // 索引只有名称与分类，数据日取所依据的公司库行情日（生成时由 build-company-index.mjs 传入）
+  derive: () => ({
+    asOf: null,
+    source: ['cn', 'hk', 'us', 'adr'].map(m => ({ id: `company-archive-${m}`, url: `data/${m}.json`, fetchedAt: null })),
+    status: 'complete',
+  }),
+}
+
+// ---------------------------------------------------------------- 每日分析
+
+const dailyAnalysisSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 1, currency: 'CNY', indent: 2,
+  units: { 'snapshots[].indices[].pct': '%', 'snapshots[].metrics': '见各指标 unit 字段' },
+  derive(body) {
+    const snaps = Array.isArray(body?.snapshots) ? body.snapshots : []
+    const latest = snaps.find(s => s?.dataDate === maxIsoDate(snaps.map(x => x?.dataDate)))
+    const sources = Array.isArray(latest?.sources) ? latest.sources : []
+    return {
+      asOf: latest?.dataDate ?? null,
+      source: sources.length
+        ? sources.map(s => ({ id: String(s.id), url: typeof s.url === 'string' ? s.url : null, fetchedAt: typeof s.fetchedAt === 'string' ? s.fetchedAt : null }))
+        : [{ id: 'daily-analysis', url: null, fetchedAt: latest?.fetchedAt ?? null }],
+      status: latest && latest.session === 'closed' && sources.every(s => s.status === 'ready') ? 'complete' : 'partial',
+    }
+  },
+}
+
+// ---------------------------------------------------------------- 信号台账
+
+const signalLedgerSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'weekly', calendar: 'days', expectedLagDays: 10, currency: null, indent: 0,
+  units: { 'snapshots.*.*[1]': '研究评级档位（整数编码，见 src/features/signals/ledger.ts）', 'snapshots.*.*[2]': '收盘价（上市地币种）' },
+  derive: body => ({
+    asOf: maxIsoDate(Object.keys(body?.snapshots ?? {})),
+    source: [
+      { id: 'company-archive', url: 'data/{us,cn,hk,adr}.json', fetchedAt: null },
+      { id: 'dcf-prefill', url: 'data/dcf-prefill.json', fetchedAt: null },
+      { id: 'lynch', url: 'data/lynch.json', fetchedAt: null },
+    ],
+    status: 'complete',
+  }),
+}
+
+// ---------------------------------------------------------------- 美股市场补充数据
+
+const usMarketDataSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 5, currency: null, indent: 2,
+  derive(body) {
+    const series = Object.entries(body?.series ?? {})
+    const fetched = new Map()
+    for (const [, s] of series) if (typeof s?.source === 'string' && /^https?:/.test(s.source)) {
+      try { const host = new URL(s.source).host; if (!fetched.has(host)) fetched.set(host, s.source) } catch { /* 非网址 */ }
+    }
+    return {
+      asOf: maxIsoDate(series.map(([, s]) => (Array.isArray(s?.history) ? s.history.at(-1)?.[0] : null))),
+      source: fetched.size ? [...fetched].map(([id, url]) => ({ id, url, fetchedAt: null })) : [{ id: 'us-market-data', url: null, fetchedAt: null }],
+      units: Object.fromEntries(series.filter(([, s]) => typeof s?.unit === 'string').map(([key, s]) => [`series.${key}.history[][1]`, s.unit])),
+      status: series.some(([, s]) => s?.refreshError) ? 'partial' : 'complete',
+    }
+  },
+}
+
+// ---------------------------------------------------------------- DCF 预填 / 自动 DCF
+
+const dcfPrefillSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: null, indent: 0,
+  units: {
+    'items[].px': '上市地币种（见 items[].ccy）', 'items[].years[][1..5]': '财报币种原值', 'items[].shares': '股',
+    'riskFree.*.value': '%', 'items[].beta': '倍',
+  },
+  derive(body) {
+    const items = Array.isArray(body?.items) ? body.items : []
+    const asOf = maxIsoDate(items.map(i => i?.pxDate))
+    return {
+      asOf,
+      source: [
+        { id: 'eastmoney', url: 'https://datacenter.eastmoney.com', fetchedAt: body?.generatedAt ?? null },
+        { id: 'sec-edgar', url: 'https://data.sec.gov', fetchedAt: body?.generatedAt ?? null },
+      ],
+      status: (body?.issues?.length ?? 0) > 0 || shareBehind(items.map(i => i?.pxDate ?? null), asOf) > PARTIAL_SHARE ? 'partial' : 'complete',
+    }
+  },
+}
+const dcfAutoSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: null, indent: 0,
+  units: { 'items.*[4]': '上市地币种（见 items.*[5]）', 'items.*[6]': 'YYYY-MM-DD（价格日）' },
+  derive(body) {
+    const rows = Object.values(body?.items ?? {})
+    return {
+      asOf: maxIsoDate(rows.map(r => (Array.isArray(r) ? r[6] : null))),
+      source: [{ id: 'dcf-prefill', url: 'data/dcf-prefill.json', fetchedAt: body?.generatedAt ?? null }],
+      status: 'complete',
+    }
+  },
+}
+
+// ---------------------------------------------------------------- 综合策略
+
+const combinedStrategySpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 5, currency: null, indent: 0,
+  units: { 'current.equityShare': 'ratio（自设股票上限的比例）', 'current.cell.*.fwd12': 'ratio', 'current.cell.*.maxDd12': 'ratio', 'timeline[].spx': '点' },
+  // asOf 由生产脚本传入宏观攻守读数的数据日（市场雷达的实际数据日见 TODO 5.6）
+  derive: body => ({
+    asOf: null,
+    source: [
+      { id: 'macro-posture', url: 'data/macro-posture.json', fetchedAt: null },
+      { id: 'market-radar', url: 'data/market-radar.json', fetchedAt: body?.generatedAt ?? null },
+    ],
+    status: 'complete',
+  }),
+}
+
+// ---------------------------------------------------------------- 注册表
+
+const EXACT = {
+  'cn.json': companySpec('cn'),
+  'hk.json': companySpec('hk'),
+  'us.json': companySpec('us'),
+  'adr.json': companySpec('adr'),
+  'lynch.json': lynchSpec,
+  'kpl-stock.json': kplStockIndexSpec,
+  'company-index.json': companyIndexSpec,
+  'daily-analysis.json': dailyAnalysisSpec,
+  'daily-analysis-latest.json': dailyAnalysisSpec,
+  'us-market-data.json': usMarketDataSpec,
+  'dcf-prefill.json': dcfPrefillSpec,
+  'dcf-auto.json': dcfAutoSpec,
+  'combined-strategy.json': combinedStrategySpec,
+}
+const PATTERNS = [
+  [/^kpl-stock-\d{3}\.json$/, kplStockShardSpec],
+  [/^signal-ledger-\d{4}\.json$/, signalLedgerSpec],
+]
+
+/** 文件名（或路径）对应的外壳规则；未接入的文件返回 null */
+export function specFor(file) {
+  // 只认 public/data 顶层文件：company-valuations/us.json 之类子目录里的同名文件不是同一份数据
+  if (/(^|\/)public\/data\/[^/]+\//.test(String(file).replace(/\\/g, '/'))) return null
+  const name = basename(file)
+  return EXACT[name] ?? PATTERNS.find(([re]) => re.test(name))?.[1] ?? null
+}
+
+/** 已接入外壳的文件名清单（含模式），供测试与巡检说明使用 */
+export const ENVELOPED_FILES = [...Object.keys(EXACT), ...PATTERNS.map(([re]) => re.source)]
+
+/**
+ * 按注册规则为载荷生成带外壳的文件内容。overrides 可覆盖推算出的 asOf / source / status / units 等。
+ * generatedAt 默认取当前时间（UTC ISO）。
+ */
+export function envelopeFor(file, payload, overrides = {}) {
+  const spec = specFor(file)
+  if (!spec) throw new Error(`${basename(file)} 没有外壳规则（scripts/lib/dataset-specs.mjs）`)
+  const derived = spec.derive(payload)
+  const meta = {
+    schemaVersion: spec.schemaVersion,
+    frequency: spec.frequency,
+    calendar: spec.calendar,
+    expectedLagDays: spec.expectedLagDays,
+    currency: spec.currency,
+    units: spec.units ?? {},
+    // 载荷自带生成时间的（kpl-stock.json、dcf-prefill.json）沿用它，与文件里其他时间一致
+    generatedAt: typeof payload?.generatedAt === 'string' && !Array.isArray(payload) ? payload.generatedAt : new Date().toISOString(),
+    ...derived,
+    ...overrides,
+  }
+  return wrapDataset(meta, payload, spec.shape)
+}
+
+/** 按注册规则序列化（indent 0 = 紧凑；有自定义 serialize 的按它排版） */
+export function serializeDataset(file, envelope) {
+  const spec = specFor(file)
+  if (spec?.serialize) return spec.serialize(envelope)
+  return `${JSON.stringify(envelope, null, spec?.indent || undefined)}\n`
+}
+
+/**
+ * 生产脚本的一步写入：按注册规则加外壳、按注册格式排版；除生成时间外内容没变就不动文件。返回是否写入。
+ */
+export function writeDatasetFile(file, payload, overrides = {}, { force = false } = {}) {
+  return writeDataset(file, envelopeFor(file, payload, overrides), { serialize: env => serializeDataset(file, env), force })
+}

@@ -5,8 +5,10 @@ import CandidatePool from '../components/CandidatePool'
 import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import { DcfCell, DcfFilterChips } from '../components/DcfCell'
 import { DCF_FILTERS, matchDcfFilter, type DcfFilterId } from '../features/dcf/filter'
-import { Page } from '../components/ui'
-import type { Company, Market } from '../data/companies'
+import { Page, PageDataFreshness, type DatasetFreshnessItem } from '../components/ui'
+import { companyDatasetMeta, type Company, type Market } from '../data/companies'
+import { autoDcfDatasetMeta } from '../features/dcf/autoDcf'
+import { datasetFreshness } from '../utils/datasetEnvelope'
 import { valuationReliability } from '../features/company-valuation/model'
 import { localDay } from '../components/DecisionDialog'
 import { isReviewDue } from '../features/candidates/store'
@@ -95,6 +97,20 @@ export default function Candidates(): JSX.Element {
     failedLibraries.length && `${failedLibraries.join('、')}公司资料未能读取。`,
     !tools.auto ? '正在读取自动 DCF。' : !tools.auto.size && '暂无可用的自动 DCF 数据。',
   ].filter(Boolean).join('')
+  // 数据日期与是否过期：公司库行情（cn.json 等的统一外壳）与自动 DCF 摘要（dcf-auto.json）
+  const freshnessItems = useMemo<DatasetFreshnessItem[]>(() => {
+    const out: DatasetFreshnessItem[] = []
+    for (const m of neededMarkets) {
+      const slice = slices[m]
+      if (!slice || slice.loading) continue
+      if (slice.failed) { out.push({ label: `${MARKET_LABEL[m]}行情`, freshness: null, error: '公司资料未能读取' }); continue }
+      const meta = companyDatasetMeta(m)
+      if (meta) out.push({ label: `${MARKET_LABEL[m]}行情`, freshness: datasetFreshness(meta) })
+    }
+    const auto = tools.auto ? autoDcfDatasetMeta() : null
+    if (auto) out.push({ label: '自动 DCF 价格', freshness: datasetFreshness(auto) })
+    return out
+  }, [neededMarkets, slices, tools.auto])
   // 财报临近：与「本周变化」的下周财报共用一次 earnings-calendar.json 请求（模块级缓存）
   const { cal: earningsCal } = useEarningsCalendar(tab === 'mine' && cand.items.length > 0)
 
@@ -131,6 +147,7 @@ export default function Candidates(): JSX.Element {
         <MarketCompaniesLoader key={m} market={m} onUpdate={onMarketUpdate} />
       ))}
       <PageTitle>候选池</PageTitle>
+      <PageDataFreshness datasets={freshnessItems} />
       <p className="cand-lead">分析筛选之后的落脚点：研究筛出的公司和你自己挑的公司都在这里。逐家估值、写下等待的条件，价格到了再按<Link to="/invest/my-plan">我的计划</Link>执行。筛选顺序见<Link to="/investment-plan-2026?tab=screening">作者示例 · 选股流程</Link>。</p>
 
       {cand.items.length > 0 ? (

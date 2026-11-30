@@ -10,6 +10,7 @@
 // 每条记录的 legacyKeys 是它在研究池里的旧键（us:/ndx:/adr:/hk:/cn:），dcf-prefill 等交易地口径的 us:XXX 通过主键关联。
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { datasetPayload } from './dataset-envelope.mjs'
 import {
   CURRENCY, LEGACY_VENUE, fromLegacyKey, fromVendorSymbol, issuerKey, normalizeAlias, parseSecurityId, securityId, vendorIds,
 } from './security-id.mjs'
@@ -63,7 +64,8 @@ const latestRefreshDir = root => {
 export function loadMasterInputs(root) {
   const read = (rel, fallback) => {
     const file = join(root, rel)
-    return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback
+    // 统一外壳：cn/hk/us/adr、lynch 的载荷在 data 里；对象文件外壳与原字段并列，旧格式原样
+    return existsSync(file) ? datasetPayload(JSON.parse(readFileSync(file, 'utf8'))) : fallback
   }
   const text = (rel, fallback = '') => (existsSync(join(root, rel)) ? readFileSync(join(root, rel), 'utf8') : fallback)
   const refresh = latestRefreshDir(root)

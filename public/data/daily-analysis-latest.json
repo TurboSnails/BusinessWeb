@@ -1,5 +1,53 @@
 {
   "schemaVersion": 1,
+  "source": [
+    {
+      "id": "indices",
+      "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sz399006",
+      "fetchedAt": "2026-11-30T10:11:08.318Z"
+    },
+    {
+      "id": "limitUp",
+      "url": "https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261130",
+      "fetchedAt": "2026-11-30T10:11:08.318Z"
+    },
+    {
+      "id": "brokenUp",
+      "url": "https://push2ex.eastmoney.com/getTopicZBPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261130",
+      "fetchedAt": "2026-11-30T10:11:08.318Z"
+    },
+    {
+      "id": "limitDown",
+      "url": "https://push2ex.eastmoney.com/getTopicDTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fund%3Aasc&date=20261130",
+      "fetchedAt": "2026-11-30T10:11:08.318Z"
+    },
+    {
+      "id": "amountRank",
+      "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=amount&asc=0&num=5&page=1",
+      "fetchedAt": "2026-11-30T10:11:08.318Z"
+    },
+    {
+      "id": "turnoverRank",
+      "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=turnoverratio&asc=0&num=5&page=1",
+      "fetchedAt": "2026-11-30T10:11:08.318Z"
+    },
+    {
+      "id": "flows",
+      "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/MoneyFlow.ssl_bkzj_bk?paixu=op%2Fturnover&fenlei=0",
+      "fetchedAt": "2026-11-30T10:11:08.318Z"
+    }
+  ],
+  "asOf": "2026-11-30",
+  "generatedAt": "2026-11-30T18:21:35.054Z",
+  "frequency": "daily",
+  "expectedLagDays": 1,
+  "calendar": "cn",
+  "units": {
+    "snapshots[].indices[].pct": "%",
+    "snapshots[].metrics": "见各指标 unit 字段"
+  },
+  "currency": "CNY",
+  "status": "partial",
   "snapshots": [
     {
       "schemaVersion": 1,

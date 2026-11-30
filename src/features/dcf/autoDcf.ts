@@ -4,6 +4,7 @@ import { deriveAutoFill, type AutoStatus, type PrefillLibrary } from "./autofill
 import { assess, type Credibility } from "./assessment.ts";
 import { calculateSheetDcf } from "./engine.ts";
 import type { DcfSheetInput } from "./types.ts";
+import { unwrapDataset, type DatasetMeta } from "../../utils/datasetEnvelope.ts";
 import { AUTO_STATUS, autoDcfKey, parseAutoSummary, type AutoDcf, type AutoSummaryCredibility, type AutoSummaryStatus, type SummaryRow } from "./autoDcfSummary.ts";
 export { autoDcfKey, parseAutoSummary, type AutoDcf };
 
@@ -43,17 +44,25 @@ export function encodeAutoSummary(map: Map<string, AutoDcf>, generatedAt: string
 }
 
 let pending: Promise<Map<string, AutoDcf>> | null = null;
+let summaryMeta: DatasetMeta | null = null;
+/** 最近一次读到的 dcf-auto.json 外壳（数据日、允许滞后）；退回预填库现算或未读到时为 null */
+export const autoDcfDatasetMeta = (): DatasetMeta | null => summaryMeta;
 /** 全站共用一次加载：优先用约 30KB 的预算摘要，缺失时退回下载整个预填库现算；都失败返回空表，不影响页面其他内容 */
 export function loadAutoDcf(fetchImpl: typeof fetch = fetch): Promise<Map<string, AutoDcf>> {
   if (!pending) {
     const base = (import.meta as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? "/";
     const get = (name: string) => fetchImpl(`${base}data/${name}`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
     pending = get("dcf-auto.json")
-      .then((body) => parseAutoSummary(body) ?? Promise.reject(new Error("bad summary")))
+      .then((body) => {
+        const parsed = parseAutoSummary(body);
+        if (!parsed) return Promise.reject(new Error("bad summary"));
+        try { summaryMeta = unwrapDataset(body).meta; } catch { summaryMeta = null; }
+        return parsed;
+      })
       .catch(() => get("dcf-prefill.json").then((lib: PrefillLibrary) => (lib?.schemaVersion === 1 && Array.isArray(lib.items) ? buildAutoDcf(lib) : new Map())))
       .catch(() => { pending = null; return new Map<string, AutoDcf>(); });
   }
   return pending;
 }
 /** 仅测试用 */
-export function resetAutoDcf(): void { pending = null; }
+export function resetAutoDcf(): void { pending = null; summaryMeta = null; }

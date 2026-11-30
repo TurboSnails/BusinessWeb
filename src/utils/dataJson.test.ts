@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { DATA_JSON_CACHE_LIMIT, DataJsonError, dataJsonUrl, isAbortError, isMissingDataError, loadDataJson, loadDataText, loadSiteText, resetDataJsonCache, siteFileUrl } from './dataJson'
+import { z } from 'zod'
+import { DATA_JSON_CACHE_LIMIT, DataJsonError, DatasetLoadError, dataJsonUrl, datasetErrorText, isAbortError, isMissingDataError, loadDataJson, loadDataset, loadDataText, loadSiteText, resetDataJsonCache, siteFileUrl } from './dataJson'
 
 type Deferred = { resolve: (body: unknown) => void; reject: (error: unknown) => void; init?: RequestInit }
 
@@ -224,5 +225,59 @@ describe('isMissingDataError', () => {
     for (let i = 0; i < 3; i += 1) await loadDataJson('x.json', { fetcher }).catch((e: unknown) => errors.push(e))
     expect(errors.map(isMissingDataError)).toEqual([true, true, false])
     expect(isMissingDataError(new TypeError('Failed to fetch'))).toBe(false)
+  })
+})
+
+describe('loadDataset', () => {
+  const meta = {
+    schemaVersion: 2, source: [{ id: 'q', url: null, fetchedAt: null }], asOf: '2026-11-27', generatedAt: '2026-11-27T22:00:00Z',
+    frequency: 'daily', expectedLagDays: 3, calendar: 'us', units: {}, currency: 'USD', status: 'complete',
+  }
+  const now = new Date('2026-11-30T18:00:00Z')
+  const rows = z.array(z.object({ code: z.string() }))
+
+  it('拆外壳、按 schema 校验载荷、按交易日历给出新鲜度', async () => {
+    const { fetcher } = okFetcher(() => ({ ...meta, data: [{ code: 'AAA' }] }))
+    const result = await loadDataset('us.json', rows, { fetcher, now })
+    expect(result.data).toEqual([{ code: 'AAA' }])
+    expect(result.meta?.asOf).toBe('2026-11-27')
+    expect(result.freshness).toMatchObject({ asOf: '2026-11-27', lag: 0, stale: false })
+  })
+
+  it('数据日落后超过 expectedLagDays 时标过期', async () => {
+    const { fetcher } = okFetcher(() => ({ ...meta, asOf: '2026-11-18', data: [] }))
+    expect((await loadDataset('us.json', null, { fetcher, now })).freshness).toMatchObject({ stale: true, lag: 6 })
+  })
+
+  it('旧文件（没有外壳）照常读，meta 为 null；可给 legacyMeta 推算数据日', async () => {
+    const { fetcher } = okFetcher(() => [{ code: 'AAA', date: '2026-11-27' }])
+    const plain = await loadDataset('legacy.json', rows, { fetcher, now })
+    expect([plain.meta, plain.freshness]).toEqual([null, null])
+    const dated = await loadDataset('legacy.json', null, { fetcher, now, legacyMeta: () => ({ asOf: '2026-11-27', calendar: 'us', expectedLagDays: 3 }) })
+    expect(dated.freshness?.stale).toBe(false)
+  })
+
+  it('404 与 HTML 回退报「文件缺失」，结构不符报 invalid，其余 HTTP 错误带状态码', async () => {
+    const fetcher = vi.fn()
+      .mockResolvedValueOnce(new Response('', { status: 404 }))
+      .mockResolvedValueOnce(new Response('<!doctype html><html></html>', { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ ...meta, data: [{ code: 1 }] }), { status: 200 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ ...meta, asOf: '27/11/2026', data: [] }), { status: 200 }))
+      .mockResolvedValueOnce(new Response('', { status: 503 })) as unknown as typeof fetch
+    const errors: DatasetLoadError[] = []
+    for (const name of ['a.json', 'b.json', 'c.json', 'd.json', 'e.json']) await loadDataset(name, rows, { fetcher, now }).catch((e: DatasetLoadError) => errors.push(e))
+    expect(errors.map(e => [e.kind, e.dataset])).toEqual([['missing', 'a.json'], ['missing', 'b.json'], ['invalid', 'c.json'], ['invalid', 'd.json'], ['http', 'e.json']])
+    expect(errors[0].message).toMatch(/文件缺失/)
+    expect(errors[1].message).toMatch(/文件缺失/)
+    expect(errors[2].message).toMatch(/0\.code/)
+    expect(errors.map(datasetErrorText)).toEqual(['数据文件缺失', '数据文件缺失', '数据结构异常', '数据结构异常', '数据读取失败'])
+  })
+
+  it('调用方中止照常抛 AbortError（不包成数据错误）', async () => {
+    const { fetcher } = deferredFetcher()
+    const controller = new AbortController()
+    const pending = loadDataset('slow.json', null, { fetcher, signal: controller.signal })
+    controller.abort()
+    await expect(pending).rejects.toSatisfy(isAbortError)
   })
 })

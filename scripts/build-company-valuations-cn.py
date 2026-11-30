@@ -29,6 +29,8 @@ import argparse
 import json
 import re
 from pathlib import Path
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dataset_envelope import read_dataset, rewrap, payload as dataset_payload, write_json  # noqa: E402  public/data 统一外壳
 
 REPO = Path(__file__).resolve().parent.parent
 SNAPSHOT = REPO / 'src/data/companyMarketSnapshot.json'
@@ -598,7 +600,7 @@ def main():
     snapshot = load_json(SNAPSHOT)
     yahoo_doc = load_json(args.yahoo or latest_yahoo_batch())
     yahoo = yahoo_doc['quotes']
-    lynch = load_json(LYNCH)
+    lynch = dataset_payload(load_json(LYNCH))  # 统一外壳：映射在 data 里
     dcf = {row['c']: row for row in load_json(DCF_PREFILL)['items'] if row.get('m') == 'cn'}
     yahoo_checked = yahoo_doc['checkedAt'][:10]
 

@@ -3,6 +3,7 @@ import { loadCompanyValuations, type CompanyValuation } from '../features/compan
 import { loadCompanyShard } from './companyShard'
 import { parseCompanyListPayload, type ListCompany } from './companyList'
 import { DataJsonError, loadDataJson } from '../utils/dataJson'
+import { unwrapDataset, type DatasetMeta } from '../utils/datasetEnvelope'
 export type { ListCompany } from './companyList'
 // 数据来源：Notion「投资计划 / 标普500分类」及「沪深产业分类」下的公司研究页，汇总于 2026-09-29。
 // 仅为个人研究笔记，情景价值与价位均为研究假设，不构成目标价或投资建议。
@@ -113,12 +114,26 @@ const readCompanyFile = async (name: string): Promise<unknown> => {
   }
 }
 
+// 补全 JSON 的统一外壳（数据日、允许滞后）；页面据此显示数据日期与是否过期。旧文件（没有外壳）为 null。
+const generatedMeta: Partial<Record<Market, DatasetMeta | null>> = {}
+/** 最近一次成功读到的公司库补全 JSON 外壳（cn.json 等）；未读或旧文件为 null */
+export const companyDatasetMeta = (market: Market): DatasetMeta | null => generatedMeta[market] ?? null
+
 const fetchGenerated = async (market: Market): Promise<Company[]> => {
   if (!HAS_GENERATED[market]) return []
   const name = `${market}.json`
-  const data = await readCompanyFile(name)
+  let unwrapped: { meta: DatasetMeta | null; data: unknown }
+  try {
+    unwrapped = unwrapDataset(await readCompanyFile(name))
+  } catch (e) {
+    if (e instanceof CompanyDataError) throw e
+    invalidFiles.add(name)
+    throw new CompanyDataError(e instanceof Error ? e.message : String(e))
+  }
+  const { meta, data } = unwrapped
   if (!Array.isArray(data)) { invalidFiles.add(name); throw new CompanyDataError('返回内容不是公司数组') }
   invalidFiles.delete(name)
+  generatedMeta[market] = meta
   return data as Company[]
 }
 
@@ -360,8 +375,8 @@ let lynchCache: Promise<LynchLoadResult> | null = null
 export const loadLynch = (): Promise<LynchLoadResult> => {
   if (!lynchCache) {
     // 与机会雷达共享 lynch.json 的请求与会话缓存
-    lynchCache = loadDataJson<Record<string, LynchInfo>>('lynch.json')
-      .then(data => ({ data, ok: true }))
+    lynchCache = loadDataJson<unknown>('lynch.json')
+      .then(raw => ({ data: unwrapDataset(raw).data as Record<string, LynchInfo>, ok: true }))
       .catch(() => ({ data: {} as Record<string, LynchInfo>, ok: false }))
   }
   return lynchCache

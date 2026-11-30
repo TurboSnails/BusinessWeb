@@ -82,7 +82,12 @@ test('保存归档时同时写只含最新快照的 -latest.json，格式与归�
     assert.equal(latestPath(file), join(dir, 'daily-analysis-latest.json'))
     await writeFile(file, JSON.stringify({ schemaVersion: 1, snapshots: [snapshot('2026-10-09'), snapshot('2026-10-08')] }))
     assert.equal(await syncLatest(file), '2026-10-09')
-    assert.deepEqual(JSON.parse(await readFile(latestPath(file), 'utf8')), { schemaVersion: 1, snapshots: [snapshot('2026-10-09')] })
+    const synced = JSON.parse(await readFile(latestPath(file), 'utf8'))
+    assert.deepEqual({ schemaVersion: synced.schemaVersion, snapshots: synced.snapshots }, { schemaVersion: 1, snapshots: [snapshot('2026-10-09')] })
+    // 统一外壳与 snapshots 并列：数据日为最新快照日，按 A 股交易日历判断过期
+    assert.equal(synced.asOf, '2026-10-09')
+    assert.equal(synced.calendar, 'cn')
+    assert.equal(synced.frequency, 'daily')
     await updateDailyArchive({ file, now, build: async () => snapshot('2026-10-12') })
     const latest = JSON.parse(await readFile(latestPath(file), 'utf8'))
     assert.equal(latest.schemaVersion, 1)

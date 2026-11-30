@@ -2,6 +2,7 @@
 // 侵入点：market-cycle-update 在港股检查旁调用（此时 market-cycle-universes.json 的 csi300 刚被官方 xls 刷新）。
 // 纳指：优先 Nasdaq 公开 list-type；备选 Invesco QQQ 持仓（发行人代理，非 GIW 官方权重）。
 import { readFileSync } from 'node:fs'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { fileURLToPath } from 'node:url'
 
 export const UNIVERSE_FILE = fileURLToPath(new URL('../public/data/market-cycle-universes.json', import.meta.url))
@@ -135,8 +136,9 @@ export function researchCodesFromJsonFiles(companies, { pad = normUs } = {}) {
   return [...new Set(companies.map(c => pad(c.code)).filter(c => c && c !== '000000'))].sort()
 }
 
+/** 读 public/data 文件并拆统一外壳（公司数组在 data 里；company-index 外壳与 items 并列） */
 function readJson(path) {
-  return JSON.parse(readFileSync(path, 'utf8'))
+  return datasetPayload(JSON.parse(readFileSync(path, 'utf8')))
 }
 
 function researchUsCodes({ companyIndex = COMPANY_INDEX, usJson = US_JSON } = {}) {

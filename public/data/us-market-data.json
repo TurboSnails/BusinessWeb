@@ -1,4 +1,190 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "www.aaii.com",
+      "url": "https://www.aaii.com/assetallocationsurvey",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.ici.org",
+      "url": "https://www.ici.org/research/stats/mmf",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.cboe.com",
+      "url": "https://www.cboe.com/markets/us/equities/market-statistics/historical-market-volume",
+      "fetchedAt": null
+    },
+    {
+      "id": "publicreporting.cftc.gov",
+      "url": "https://publicreporting.cftc.gov/Commitments-of-Traders/TFF-Futures-Only/gpe5-46if",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.finra.org",
+      "url": "https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics",
+      "fetchedAt": null
+    },
+    {
+      "id": "fred.stlouisfed.org",
+      "url": "https://fred.stlouisfed.org/data/BAMLH0A0HYM2",
+      "fetchedAt": null
+    },
+    {
+      "id": "cdn.cboe.com",
+      "url": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+      "fetchedAt": null
+    },
+    {
+      "id": "macenews.com",
+      "url": "https://macenews.com/bofa-global-research-fund-manager-survey-fading-inflation-jitters-prompt-shift-out-of-cash-into-fixed-income/",
+      "fetchedAt": null
+    },
+    {
+      "id": "advantage.factset.com",
+      "url": "https://advantage.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_112026.pdf",
+      "fetchedAt": null
+    },
+    {
+      "id": "am.jpmorgan.com",
+      "url": "https://am.jpmorgan.com/content/dam/jpm-am-aem/americas/us/en/mod/pdfs/insights/MI-GTM-ML.pdf",
+      "fetchedAt": null
+    },
+    {
+      "id": "longbridge.com",
+      "url": "https://longbridge.com/en/news/304943152",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.tickmill.com",
+      "url": "https://www.tickmill.com/blog/institutional-insights-goldman-sachs-us-equity-positioning-levels-171126",
+      "fetchedAt": null
+    },
+    {
+      "id": "fortune.com",
+      "url": "https://fortune.com/2026/11/17/ai-bubble-popping-bofa-fund-manager-survey-largest-cut-since-2006/",
+      "fetchedAt": null
+    },
+    {
+      "id": "insight.factset.com",
+      "url": "https://insight.factset.com/hubfs/Website/Resources%20Section/Research%20Desk/Earnings%20Insight/EarningsInsight_111326.pdf",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.financialresearch.gov",
+      "url": "https://www.financialresearch.gov/hedge-fund-monitor/datasets/fpf/",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.multpl.com",
+      "url": "https://www.multpl.com/s-p-500-pe-ratio",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.cnn.com",
+      "url": "https://www.cnn.com/markets/fear-and-greed",
+      "fetchedAt": null
+    },
+    {
+      "id": "naaim.org",
+      "url": "https://naaim.org/programs/naaim-exposure-index/",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.ssga.com",
+      "url": "https://www.ssga.com/us/en/institutional/etfs/state-street-spdr-sp-500-etf-trust-spy",
+      "fetchedAt": null
+    },
+    {
+      "id": "finance.yahoo.com",
+      "url": "https://finance.yahoo.com/quote/HG=F/",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-11-30",
+  "generatedAt": "2026-11-30T18:47:02.337Z",
+  "frequency": "daily",
+  "expectedLagDays": 5,
+  "calendar": "us",
+  "units": {
+    "series.retailCash.history[][1]": "%",
+    "series.retailStocks.history[][1]": "%",
+    "series.retailBull.history[][1]": "%",
+    "series.retailBear.history[][1]": "%",
+    "series.mmfTotal.history[][1]": "亿美元",
+    "series.mmfRetail.history[][1]": "亿美元",
+    "series.mmfInstitutional.history[][1]": "亿美元",
+    "series.domesticFlows.history[][1]": "亿美元",
+    "series.fundLiquidity.history[][1]": "%",
+    "series.volume.history[][1]": "亿股",
+    "series.volumeRatio.history[][1]": "倍",
+    "series.cftcSpxLev.history[][1]": "%",
+    "series.cftcSpxAsset.history[][1]": "%",
+    "series.cftcNdxLev.history[][1]": "%",
+    "series.cftcNdxAsset.history[][1]": "%",
+    "series.finraDebt.history[][1]": "亿美元",
+    "series.finraCashDebt.history[][1]": "%",
+    "series.hyDaily.history[][1]": "bp",
+    "series.vixDaily.history[][1]": "点",
+    "series.managerCash.history[][1]": "%",
+    "series.spxFactSetFpe.history[][1]": "倍",
+    "series.spxCape.history[][1]": "倍",
+    "series.finraDebtYoy.history[][1]": "%",
+    "series.primeEquityLs.history[][1]": "倍",
+    "series.primeGross.history[][1]": "%",
+    "series.primeNet.history[][1]": "%",
+    "series.primeTechLs.history[][1]": "倍",
+    "series.managerUsOverweight.history[][1]": "%",
+    "series.managerTechOverweight.history[][1]": "%",
+    "series.xlyFactSetFpe.history[][1]": "倍",
+    "series.xlpFactSetFpe.history[][1]": "倍",
+    "series.xliFactSetFpe.history[][1]": "倍",
+    "series.xlvFactSetFpe.history[][1]": "倍",
+    "series.xlreFactSetFpe.history[][1]": "倍",
+    "series.xlkFactSetFpe.history[][1]": "倍",
+    "series.xlbFactSetFpe.history[][1]": "倍",
+    "series.xluFactSetFpe.history[][1]": "倍",
+    "series.xlcFactSetFpe.history[][1]": "倍",
+    "series.xlfFactSetFpe.history[][1]": "倍",
+    "series.xleFactSetFpe.history[][1]": "倍",
+    "series.spxEarningsNow.history[][1]": "%",
+    "series.spxEarningsNextQuarter.history[][1]": "%",
+    "series.spxEarningsThisYear.history[][1]": "%",
+    "series.spxEarningsNextYear.history[][1]": "%",
+    "series.spxForwardEpsChange.history[][1]": "%",
+    "series.spxTrailingFpe.history[][1]": "倍",
+    "series.ofrEquityGross.history[][1]": "亿美元",
+    "series.ofrCashEquityLs.history[][1]": "倍",
+    "series.tenYearDaily.history[][1]": "%",
+    "series.skew.history[][1]": "点",
+    "series.spxPe.history[][1]": "倍",
+    "series.spxDividendYield.history[][1]": "%",
+    "series.fearGreed.history[][1]": "分",
+    "series.cnnMomentum.history[][1]": "分",
+    "series.cnnStrength.history[][1]": "分",
+    "series.cnnBreadth.history[][1]": "分",
+    "series.cnnPutCall.history[][1]": "分",
+    "series.cnnVolatility.history[][1]": "分",
+    "series.cnnSafeHaven.history[][1]": "分",
+    "series.cnnJunkBond.history[][1]": "分",
+    "series.baaAaa.history[][1]": "个百分点",
+    "series.naaim.history[][1]": "%",
+    "series.shillerCape.history[][1]": "倍",
+    "series.fedAssets.history[][1]": "十亿美元",
+    "series.bankReserves.history[][1]": "十亿美元",
+    "series.treasuryCash.history[][1]": "十亿美元",
+    "series.overnightRrp.history[][1]": "十亿美元",
+    "series.sofr.history[][1]": "%",
+    "series.iorb.history[][1]": "%",
+    "series.spyQuotedSpread.history[][1]": "bp",
+    "series.spsmQuotedSpread.history[][1]": "bp",
+    "series.copperDaily.history[][1]": "美元/磅",
+    "series.goldDaily.history[][1]": "美元/盎司",
+    "series.copperGold.history[][1]": "倍"
+  },
+  "currency": null,
+  "status": "partial",
   "series": {
     "retailCash": {
       "name": "散户现金仓位（AAII）",

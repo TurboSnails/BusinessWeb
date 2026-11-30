@@ -7,7 +7,8 @@
 // - retailBull / retailBear：data-raw/market-radar/aaii-sentiment.json，AAII 官方免费提供的 1987 年起情绪调查全表
 //   （由 scripts/aaii-sentiment-history.py 整理成调查截止周三、一位小数的站内口径）。
 import { existsSync, readFileSync } from 'node:fs'
-import { readFile, rename, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { fileURLToPath } from 'node:url'
 import { unzipEntry } from '../server/macro.mjs'
 import { CBOE, CBOE_CORE_VENUES, compactHistory, mergeSeries, parseVolume } from './us-market-data.mjs'
@@ -93,9 +94,8 @@ async function main() {
     }
   }
 
-  const output = JSON.stringify({ ...snapshot, series }, null, 2) + '\n'
-  await writeFile(OUTPUT + '.tmp', output)
-  await rename(OUTPUT + '.tmp', OUTPUT)
+  // 统一外壳按回补后的序列重算（数据日、单位、完整度）
+  writeDatasetFile(OUTPUT, { ...snapshot, series })
   for (const key of ['volume', 'volumeRatio', 'naaim', 'spxFactSetFpe', 'retailBull', 'retailBear']) report(series, key)
 }
 

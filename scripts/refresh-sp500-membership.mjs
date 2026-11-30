@@ -4,6 +4,7 @@
 // 圆桌快照：Yahoo 批量报价，只覆盖既有圆桌标的与 ^GSPC，不重写研究结论。
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -202,7 +203,7 @@ export const SPX_SECTORS = ${JSON.stringify(Object.fromEntries(rows.filter(r => 
   // 研究池覆盖：us.json 有多少落在成分内
   let coverage = null
   try {
-    const us = JSON.parse(await readFile(join(ROOT, 'public/data/us.json'), 'utf8'))
+    const us = datasetPayload(JSON.parse(await readFile(join(ROOT, 'public/data/us.json'), 'utf8')))
     const pool = new Set((Array.isArray(us) ? us : []).map(r => r.code || r.c).filter(Boolean))
     const hit = membersDoc.symbols.filter(s => pool.has(s))
     coverage = { poolSize: pool.size, constituents: membersDoc.securityCount, inPool: hit.length, missingFromPool: membersDoc.securityCount - hit.length }

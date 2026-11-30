@@ -1,9 +1,10 @@
 import { execFile } from 'node:child_process'
-import { readFile, rename, unlink, writeFile } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 import { computeEquityLongShort, parseFinraMargin, parseOfrTimeseries, sharedStrings, unzipEntry } from '../server/macro.mjs'
 import { localParts, MARKETS } from './lib/trading-calendar.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { NYSE_HISTORICAL_SHORT_SESSIONS, NYSE_SHORT_SESSIONS } from './lib/us-market-calendar.mjs'
 
 const BASE = 'https://www.ici.org'
@@ -772,16 +773,9 @@ async function main() {
   })
   const { snapshot, warnings, sourcesUpdated } = await collectUsMarketData(previous)
   for (const warning of warnings) console.warn(warning)
-  const output = JSON.stringify(snapshot, null, 2) + '\n'
-  if (output !== JSON.stringify(previous, null, 2) + '\n') {
-    const temporary = OUTPUT + '.' + process.pid + '.tmp'
-    try {
-      await writeFile(temporary, output)
-      await rename(temporary, OUTPUT)
-    } finally {
-      await unlink(temporary).catch(() => {})
-    }
-  }
+  // 统一外壳与 series 并列：数据日 = 各序列最新观测里最晚的一天；有序列本次刷新失败时 status 为 partial；
+  // 除生成时间外内容不变就不动文件（scripts/lib/dataset-specs.mjs）
+  writeDatasetFile(OUTPUT, snapshot)
   if (!sourcesUpdated) throw new Error('美股市场补充数据源均不可用，保留上一份观测值')
   console.log('美股市场补充数据：' + sourcesUpdated + ' 个来源可用，' + Object.keys(snapshot.series).length + ' 项序列')
 }

@@ -8,9 +8,11 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildSecurityMaster, createMasterIndex, loadMasterInputs, parseAdrUnits, serializeMaster, MASTER_FILE } from './lib/security-master.mjs'
 import { fromLegacyKey, securityId } from './lib/security-id.mjs'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const readData = rel => JSON.parse(readFileSync(join(ROOT, 'public/data', rel), 'utf8'))
+// 统一外壳：数组 / 映射文件的载荷在 data 里，先拆外壳再取键
+const readData = rel => datasetPayload(JSON.parse(readFileSync(join(ROOT, 'public/data', rel), 'utf8')))
 
 const emptyInput = () => ({
   companyIndex: [], lists: {}, usExchanges: {}, spx: [], ndx: [], universes: {}, ahRows: [], adrUnits: new Map(),

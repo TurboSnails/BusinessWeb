@@ -17,6 +17,8 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dataset_envelope import read_dataset, rewrap, payload as dataset_payload, write_json  # noqa: E402  public/data 统一外壳
 from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parent.parent
@@ -461,7 +463,7 @@ def main():
     yahoo_path = args.yahoo or latest_yahoo_batch()
     yahoo_doc = load_json(yahoo_path)
     yahoo = yahoo_doc['quotes']
-    lynch = load_json(LYNCH)
+    lynch = dataset_payload(load_json(LYNCH))  # 统一外壳：映射在 data 里
     dcf = {row['c']: row for row in load_json(DCF_PREFILL)['items'] if row.get('m') == 'us'}
 
     yahoo_checked = yahoo_doc['checkedAt'][:10]

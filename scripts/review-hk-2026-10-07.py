@@ -6,6 +6,8 @@ No revenue-to-EPS extrapolation and no uniform PE ranking.
 import json, csv, math, re, html
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
+import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dataset_envelope import read_dataset, rewrap, payload as dataset_payload, write_json  # noqa: E402  public/data 统一外壳
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'public/research/hk-2026-10-07';LOCAL=ROOT/'.local/hk-2026-10-07'
 DATE='2026-10-07';HKT=timezone(timedelta(hours=8))
 old=json.loads((OUT/'previous.json').read_text())['companies'];order=[c['code'] for c in old]
@@ -184,7 +186,7 @@ intro+='## 先看这些变化\n\n- 建设银行、农业银行等区分集团净
 intro+='## 分批对照\n\n'+'\n'.join(f'- [{b["id"]} · {b["family"]}]({b["id"]}.html)：'+ '、'.join(recordby[c]['name'] for c in b['codes']) for b in batches)+'\n\n## 全部公司\n\n| 代码 | 公司 | 行业 | 判断 | 本轮核心发现 |\n|---|---|---|---|---|\n'+'\n'.join(f'| {r["code"]} | [{r["name"]}]({r["report"]}) | {r["sector"]} | {r["rating"]} | {r["judgment"]} |' for r in records)+'\n\n## 下载与复现\n\n[audit.csv](audit.csv) · [audit.json](audit.json) · [来源/快照](input.json) · [模型及假设](models.json) · [旧页存档](previous.json)。本轮未认证旧价位不作为目前研究区间。\n\n'+DISCLAIMER
 (OUT/'index.md').write_text(intro)
 # Update original public rows and manual detail source; keep one archived old snapshot.
-raw=json.loads((ROOT/'public/data/hk.json').read_text());updated=[{**r,**patches[r['code']]} for r in raw];(ROOT/'public/data/hk.json').write_text(json.dumps(updated,ensure_ascii=False,indent=2))
+hk_doc,raw=read_dataset(ROOT/'public/data/hk.json');updated=[{**r,**patches[r['code']]} for r in raw];write_json(ROOT/'public/data/hk.json',rewrap(hk_doc,updated))
 keys={'rating':'rt','headline':'h','certainty':'cert','duration':'dur','ratioNote':'ratio','aiNote':'ai','profile':'pf'};arrays={'thesis':'t','growth':'g','moat':'o','risk':'rk','pitfalls':'x','calendar':'c','pros':'pro','cons':'con','industry':'ind'}
 compact=[]
 for c in order:

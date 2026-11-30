@@ -11,6 +11,9 @@ import {
   ALLOWLIST, applyAllowlist, checkTabOutputs, checkWorkflows, dispatchDelays, expectedReportPeriod, firesBetween, judgeCollection, judgeDate,
   judgeWorkflow, listScheduledWorkflows, parseCron, renderMarkdown, runFreshnessCheck, scheduleDelays, US_SCAN_FILES,
 } from './data-freshness-check.mjs'
+import { checkEnvelopes } from './data-freshness-check.mjs'
+import { isDatasetEnvelope } from './lib/dataset-envelope.mjs'
+import { envelopeFor, specFor } from './lib/dataset-specs.mjs'
 
 globalThis.fetch = async () => { throw new Error('Network forbidden in offline tests') }
 const noGh = () => { const e = new Error('gh: To use GitHub CLI in a GitHub Actions workflow, set the GH_TOKEN environment variable'); throw e }
@@ -26,14 +29,15 @@ const HK_KEYS = ['hsiDd', 'hsi12m', 'hkd', 'fed', 'south']
 const VALUE = { hy: 300, gold: 2000, silver: 30, wti: 70, dxy: 100, claims: 220, equityShare: 40, buffett: 150, debtService: 10, pmi: 50, nmpmi: 50, hkd: 7.8 }
 const macro = (keys, date) => ({ series: Object.fromEntries(keys.map(k => [k, { latest: { date, value: VALUE[k] ?? 5 } }])) })
 const anchor = date => [['价格锚点', `1.00（${date}T16:00:00+08:00；腾讯延迟行情）`]]
+const quote = date => ({ priceDate: date, checkedAt: `${date}T22:00:00Z`, source: 'research/data-refresh/tencent-quotes.json' })
 
 function healthyFiles(day = '2026-11-13') {
   const cnDays = recentTradingDays('cn', day, 12)
   return {
-    'public/data/us.json': [{ code: 'AAA', metrics: anchor(day) }, { code: 'BBB', metrics: anchor(day) }],
-    'public/data/cn.json': [{ code: '000001', metrics: anchor(day) }],
-    'public/data/hk.json': [{ code: '00001', metrics: anchor(day) }],
-    'public/data/adr.json': [{ code: 'TSM', metrics: anchor(day) }],
+    'public/data/us.json': [{ code: 'AAA', metrics: anchor(day), marketRefresh: quote(day) }, { code: 'BBB', metrics: anchor(day), marketRefresh: quote(day) }],
+    'public/data/cn.json': [{ code: '000001', metrics: anchor(day), marketRefresh: quote(day) }],
+    'public/data/hk.json': [{ code: '00001', metrics: anchor(day), marketRefresh: quote(day) }],
+    'public/data/adr.json': [{ code: 'TSM', metrics: anchor(day), marketRefresh: quote(day) }],
     'src/data/companyMarketSnapshot.json': { 'us:AAA': { date: day }, 'cn:000001': { date: day }, 'hk:00001': { date: day } },
     'public/data/lynch.json': { 'us:AAA': { peAsOf: day }, 'cn:000001': { peAsOf: day } },
     'public/data/company-valuations/us.json': { asOf: day, records: [{ key: 'us:AAA', price: { date: day } }, { key: 'us:BBB', price: null }] },
@@ -122,10 +126,15 @@ function healthyShadows(day = '2026-11-13') {
   }
 }
 
+/** 已登记统一外壳的文件按生产脚本的方式加外壳（fixture 里写载荷，落盘与线上同形） */
+const asWritten = (rel, body) => (typeof body === 'string' || isDatasetEnvelope(body) || !specFor(rel) ? body
+  : envelopeFor(rel, body, { generatedAt: '2026-11-14T00:00:00.000Z' }))
+
 async function withRepo(files, fn) {
   const root = mkdtempSync(join(tmpdir(), 'freshness-'))
   try {
-    for (const [rel, body] of Object.entries(files)) {
+    for (const [rel, raw] of Object.entries(files)) {
+      const body = asWritten(rel, raw)
       mkdirSync(dirname(join(root, rel)), { recursive: true })
       writeFileSync(join(root, rel), typeof body === 'string' ? body : JSON.stringify(body))
     }
@@ -645,6 +654,39 @@ test('FINRA 做空比例按美股交易日（3 天）判断，暗池周度按最
     const result = await runFreshnessCheck({ root, now: NOW, gh: () => '[]' })
     assert.equal(result.items.find(i => i.id === 'finra.shortVolume').status, 'error')
     assert.equal(result.items.find(i => i.id === 'finra.load').status, 'error')
+  })
+})
+
+// ---------------------------------------------------------------- 统一外壳自动发现
+
+test('envelope discovery: every enveloped file is judged by its own asOf / calendar / expectedLagDays', async () => {
+  const meta = over => ({
+    schemaVersion: 1, source: [{ id: 's', url: null, fetchedAt: null }], generatedAt: '2026-11-14T00:00:00Z',
+    frequency: 'daily', expectedLagDays: 3, calendar: 'us', units: {}, currency: null, status: 'complete', ...over,
+  })
+  const files = {
+    'public/data/fresh-thing.json': { ...meta({ asOf: '2026-11-13' }), rows: [] },
+    'public/data/stale-thing.json': { ...meta({ asOf: '2026-11-03' }), rows: [] },
+    'public/data/partial-thing.json': { ...meta({ asOf: '2026-11-13', status: 'partial' }), data: [] },
+    'public/data/weekly-thing.json': { ...meta({ asOf: '2026-11-01', calendar: 'days', expectedLagDays: 10, frequency: 'weekly' }), rows: [] },
+    'public/data/bad-thing.json': { ...meta({ asOf: '2026/11/13' }), rows: [] },
+    'public/data/sub/nested-thing.json': { ...meta({ asOf: '2026-11-13' }), rows: [] },
+    'public/data/legacy-thing.json': { rows: [] },
+    // 已登记外壳规则却写成旧格式（字符串原样落盘，绕过 fixture 的自动加外壳）
+    'public/data/lynch.json': JSON.stringify({ 'us:AAA': { peAsOf: '2026-11-13' } }),
+  }
+  await withRepo(files, async root => {
+    const items = Object.fromEntries(checkEnvelopes(root, NOW).map(i => [i.id, i]))
+    assert.equal(items['envelope.fresh-thing'].status, 'ok')
+    assert.deepEqual([items['envelope.stale-thing'].status, items['envelope.stale-thing'].lag], ['stale', 8])
+    assert.equal(items['envelope.partial-thing'].status, 'warn')
+    assert.deepEqual([items['envelope.weekly-thing'].status, items['envelope.weekly-thing'].unit], ['stale', 'days'])
+    assert.equal(items['envelope.bad-thing'].status, 'error')
+    assert.equal(items['envelope.sub/nested-thing'].status, 'ok')
+    assert.equal(items['envelope.lynch'].status, 'error')
+    assert.equal(items['envelope.legacy-thing'], undefined)
+    assert.equal(items['envelope.coverage'].status, 'warn')
+    assert.match(items['envelope.coverage'].detail, /legacy-thing\.json/)
   })
 })
 

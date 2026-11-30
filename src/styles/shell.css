@@ -1094,6 +1094,16 @@ a.chapter-nav__item:hover {
 
 .page-data-freshness strong { color: var(--text-primary); font-weight: 600; }
 .page-data-freshness__note { flex-basis: 100%; }
+.page-data-freshness__dataset.is-stale { color: var(--warn, #b45309); }
+.page-data-freshness__badge {
+  margin-left: 6px;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-style: normal;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
 
 .page-toolbar__note {
   margin-right: auto;

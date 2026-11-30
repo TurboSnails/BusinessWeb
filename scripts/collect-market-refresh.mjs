@@ -14,10 +14,13 @@ const beganAt = new Date().toISOString()
 if(kind === 'apply-companies'){
   const {applyCompanyMarketRefresh}=await import(`${root}/src/data/companyMarketRefresh.ts`)
   const snapshot=await read('src/data/companyMarketSnapshot.json'),results={}
+  const {datasetPayload}=await import(`${root}/scripts/lib/dataset-envelope.mjs`)
+  const {writeDatasetFile}=await import(`${root}/scripts/lib/dataset-specs.mjs`)
   for(const market of ['us','cn','hk','adr']){
-    const file=`public/data/${market}.json`,previous=await read(file)
+    // 统一外壳：公司数组在 data 里；写回时按 dataset-specs 重算数据日（最新行情日）、来源与完整度
+    const file=`public/data/${market}.json`,previous=datasetPayload(await read(file))
     const rows=previous.map(c=>applyCompanyMarketRefresh(c,snapshot[`${market}:${c.code}`]))
-    await writeFile(`${root}/${file}`,JSON.stringify(rows,null,['us','cn'].includes(market)?undefined:2)+'\n')
+    writeDatasetFile(`${root}/${file}`,rows)
     results[market]={total:rows.length,changed:rows.filter((c,i)=>c!==previous[i]).length,quoteDates:[...new Set(rows.map(c=>c.marketRefresh?.priceDate).filter(Boolean))].sort()}
   }
   await save('company-json-results.json',results)
