@@ -26,6 +26,7 @@ function emptyRow(id: string, label: string, targetBps: number | null): Allocati
     relativeBandBps: targetBps !== null ? DEFAULT_RELATIVE_BAND_BPS : null,
     mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
     riskTags: [],
+    exposure: { currency: null, market: null },
   }
 }
 
@@ -37,6 +38,7 @@ function emptyResearch(id: string): ResearchPosition {
     instrument: null,
     candidateRef: null,
     riskTags: [],
+    exposure: { currency: null, market: null },
   }
 }
 

@@ -207,4 +207,38 @@ describe('plan-sync', () => {
     expect(JSON.stringify(r.body)).not.toContain(TOKEN)
     expect(JSON.stringify(r.body)).not.toContain('secret')
   })
+
+  it('云端旧的 v1 计划：GET 升级为 v2 返回；旧客户端 PUT 的 v1 文档按 v2 存', async () => {
+    const v1 = {
+      ...JSON.parse(JSON.stringify(doc)),
+      schemaVersion: 1,
+      core: [
+        {
+          id: 'core-a',
+          label: '股票类',
+          targetBps: null,
+          relativeBandBps: null,
+          mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
+          riskTags: [],
+        },
+      ],
+    }
+    const getFetch = vi.fn(async () => ({ ok: true, json: async () => [{ revision: 4, payload: v1 }] }))
+    const g = res()
+    await createPlanSyncHandler({ env: ENV, fetch: getFetch as unknown as typeof fetch })(req(), g)
+    expect(g.code).toBe(200)
+    const body = g.body as { document: { schemaVersion: number; core: { exposure: unknown }[] } }
+    expect(body.document.schemaVersion).toBe(2)
+    expect(body.document.core[0].exposure).toEqual({ currency: null, market: null })
+
+    const putFetch = vi.fn(async (_url: string, _init: { body: string }) => ({ ok: true, json: async () => 5 }))
+    const p = res()
+    await createPlanSyncHandler({ env: ENV, fetch: putFetch as unknown as typeof fetch })(
+      req({ method: 'PUT', headers: { 'content-type': 'application/json', 'if-match': '"4"' }, body: { schemaVersion: 1, document: v1 } }),
+      p,
+    )
+    expect(p.code).toBe(200)
+    const sent = JSON.parse(putFetch.mock.calls[0][1].body) as { next_payload: { schemaVersion: number } }
+    expect(sent.next_payload.schemaVersion).toBe(2)
+  })
 })

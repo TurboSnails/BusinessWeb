@@ -26,6 +26,7 @@ describe('AllocationEditor P1', () => {
           relativeBandBps: 2500,
           mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
           riskTags: [],
+          exposure: { currency: null, market: null },
         },
       ],
     }
@@ -79,6 +80,7 @@ describe('AllocationEditor P1', () => {
             verifiedAt: NOW,
           },
           riskTags: [],
+          exposure: { currency: null, market: null },
         },
       ],
     }
@@ -127,6 +129,7 @@ describe('AllocationEditor P1', () => {
             verifiedAt: null,
           },
           riskTags: [],
+          exposure: { currency: null, market: null },
         },
       ],
     }
@@ -161,6 +164,7 @@ describe('AllocationEditor P1', () => {
           instrument: null,
           candidateRef: null,
           riskTags: [],
+          exposure: { currency: null, market: null },
         },
       ],
     }
@@ -206,6 +210,7 @@ describe('AllocationEditor P1', () => {
             verifiedAt: null,
           },
           riskTags: [],
+          exposure: { currency: null, market: null },
         },
       ],
       localRevision: 1,
@@ -255,6 +260,7 @@ describe('AllocationEditor P1', () => {
           relativeBandBps: 2500,
           mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
           riskTags: [],
+          exposure: { currency: null, market: null },
         },
       ],
     }

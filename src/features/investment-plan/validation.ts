@@ -7,6 +7,8 @@ import { isYuan } from './money.js'
 import type {
   Allocation,
   AnnualReview,
+  CandidateRefMarket,
+  Exposure,
   Budget,
   CheckSnapshot,
   Contribution,
@@ -18,7 +20,7 @@ import type {
   ReviewRecord,
   ValidationIssue,
 } from './types.js'
-import { MAX_PLAN_BYTES } from './types.js'
+import { EXPOSURE_CURRENCIES, EXPOSURE_MARKETS, MAX_PLAN_BYTES, PLAN_SCHEMA_VERSION } from './types.js'
 
 const ID_RE = /^[a-z0-9-]{1,64}$/
 const CODE_RE = /^[A-Za-z0-9.-]{1,24}$/
@@ -146,18 +148,22 @@ function parseRiskTags(v: unknown, path: string, issues: ValidationIssue[]): str
   return out
 }
 
-function parseInstrument(
+const VENUES = ['cn', 'hk', 'us'] as const
+const CANDIDATE_MARKETS = ['cn', 'hk', 'us', 'adr', 'ndx'] as const
+
+function parseInstrument<M extends string>(
   v: unknown,
   path: string,
   issues: ValidationIssue[],
-): { market: 'cn' | 'hk' | 'us'; code: string } | null | undefined {
+  markets: readonly M[],
+): { market: M; code: string } | null | undefined {
   if (v === null) return null
   if (!isObj(v)) {
     issues.push(issue(path, 'invalid-instrument'))
     return undefined
   }
   if (!expectKeys(v, ['market', 'code'], path, issues)) return undefined
-  if (v.market !== 'cn' && v.market !== 'hk' && v.market !== 'us') {
+  if (typeof v.market !== 'string' || !(markets as readonly string[]).includes(v.market)) {
     issues.push(issue(`${path}.market`, 'invalid-enum'))
     return undefined
   }
@@ -165,7 +171,24 @@ function parseInstrument(
     issues.push(issue(`${path}.code`, 'invalid-code'))
     return undefined
   }
-  return { market: v.market, code: v.code }
+  return { market: v.market as M, code: v.code }
+}
+
+function parseExposure(v: unknown, path: string, issues: ValidationIssue[]): Exposure | null {
+  if (!isObj(v)) {
+    issues.push(issue(path, 'invalid-exposure'))
+    return null
+  }
+  if (!expectKeys(v, ['currency', 'market'], path, issues)) return null
+  if (v.currency !== null && !(EXPOSURE_CURRENCIES as readonly unknown[]).includes(v.currency)) {
+    issues.push(issue(`${path}.currency`, 'invalid-enum'))
+    return null
+  }
+  if (v.market !== null && !(EXPOSURE_MARKETS as readonly unknown[]).includes(v.market)) {
+    issues.push(issue(`${path}.market`, 'invalid-enum'))
+    return null
+  }
+  return { currency: v.currency as Exposure['currency'], market: v.market as Exposure['market'] }
 }
 
 function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], today?: Day): Allocation | null {
@@ -173,7 +196,7 @@ function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], to
     issues.push(issue(path, 'invalid-allocation'))
     return null
   }
-  if (!expectKeys(v, ['id', 'label', 'targetBps', 'relativeBandBps', 'mark', 'riskTags'], path, issues)) return null
+  if (!expectKeys(v, ['id', 'label', 'targetBps', 'relativeBandBps', 'mark', 'riskTags', 'exposure'], path, issues)) return null
   if (typeof v.id !== 'string' || !ID_RE.test(v.id)) {
     issues.push(issue(`${path}.id`, 'invalid-id'))
     return null
@@ -197,6 +220,8 @@ function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], to
   if (!mark) return null
   const riskTags = parseRiskTags(v.riskTags, `${path}.riskTags`, issues)
   if (!riskTags) return null
+  const exposure = parseExposure(v.exposure, `${path}.exposure`, issues)
+  if (!exposure) return null
   return {
     id: v.id,
     label: v.label,
@@ -204,6 +229,7 @@ function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], to
     relativeBandBps: v.relativeBandBps as number | null,
     mark,
     riskTags,
+    exposure,
   }
 }
 
@@ -212,7 +238,7 @@ function parseResearch(v: unknown, path: string, issues: ValidationIssue[], toda
     issues.push(issue(path, 'invalid-research'))
     return null
   }
-  if (!expectKeys(v, ['id', 'label', 'mark', 'instrument', 'candidateRef', 'riskTags'], path, issues)) return null
+  if (!expectKeys(v, ['id', 'label', 'mark', 'instrument', 'candidateRef', 'riskTags', 'exposure'], path, issues)) return null
   if (typeof v.id !== 'string' || !ID_RE.test(v.id)) {
     issues.push(issue(`${path}.id`, 'invalid-id'))
     return null
@@ -223,13 +249,15 @@ function parseResearch(v: unknown, path: string, issues: ValidationIssue[], toda
   }
   const mark = parseMark(v.mark, `${path}.mark`, issues, today)
   if (!mark) return null
-  const instrument = parseInstrument(v.instrument, `${path}.instrument`, issues)
+  const instrument = parseInstrument(v.instrument, `${path}.instrument`, issues, VENUES)
   if (instrument === undefined) return null
-  const candidateRef = parseInstrument(v.candidateRef, `${path}.candidateRef`, issues)
+  const candidateRef = parseInstrument<CandidateRefMarket>(v.candidateRef, `${path}.candidateRef`, issues, CANDIDATE_MARKETS)
   if (candidateRef === undefined) return null
   const riskTags = parseRiskTags(v.riskTags, `${path}.riskTags`, issues)
   if (!riskTags) return null
-  return { id: v.id, label: v.label, mark, instrument, candidateRef, riskTags }
+  const exposure = parseExposure(v.exposure, `${path}.exposure`, issues)
+  if (!exposure) return null
+  return { id: v.id, label: v.label, mark, instrument, candidateRef, riskTags, exposure }
 }
 
 function sequenceDates(anchor: string, intervalMonths: 1 | 3 | 6, dates: string[], path: string, issues: ValidationIssue[]): boolean {
@@ -475,6 +503,48 @@ function uniqueIds(ids: string[], path: string, issues: ValidationIssue[]): bool
   return true
 }
 
+/**
+ * v1 → v2 无损升级（只加字段，不改已有值）：
+ * - core / research / history[].snapshot 里的每一行补 exposure: { currency: null, market: null }
+ * - v1 的 candidateRef 只有 cn/hk/us，本身就是 v2 的子集，原样保留
+ * v1 行里本来就有 exposure 视为未知字段拒绝（v1 合约里没有这个键）。只处理形状，其余仍走 v2 严格校验。
+ */
+function upgradeV1Raw(raw: Record<string, unknown>): { ok: true; value: Record<string, unknown> } | { ok: false; issue: ValidationIssue } {
+  let bad: ValidationIssue | null = null
+  const addExposure = (rows: unknown, path: string): unknown => {
+    if (!Array.isArray(rows)) return rows
+    return rows.map((row: unknown, i: number) => {
+      if (!isObj(row)) return row
+      if ('exposure' in row) {
+        bad ??= issue(`${path}[${i}].exposure`, 'unknown-field')
+        return row
+      }
+      return { ...row, exposure: { currency: null, market: null } }
+    })
+  }
+  const value: Record<string, unknown> = {
+    ...raw,
+    schemaVersion: PLAN_SCHEMA_VERSION,
+    core: addExposure(raw.core, 'core'),
+    research: addExposure(raw.research, 'research'),
+  }
+  if (Array.isArray(raw.history)) {
+    value.history = raw.history.map((rec: unknown, i: number) => {
+      if (!isObj(rec) || !isObj(rec.snapshot)) return rec
+      return {
+        ...rec,
+        snapshot: {
+          ...rec.snapshot,
+          core: addExposure(rec.snapshot.core, `history[${i}].snapshot.core`),
+          research: addExposure(rec.snapshot.research, `history[${i}].snapshot.research`),
+        },
+      }
+    })
+  }
+  if (bad) return { ok: false, issue: bad }
+  return { ok: true, value }
+}
+
 export type ParsePlanResult = { ok: true; value: PlanDocument } | { ok: false; issues: ValidationIssue[] }
 
 /**
@@ -506,7 +576,14 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   }
 
   if (!isObj(raw)) return { ok: false, issues: [issue('$', 'not-object')] }
-  if (raw.schemaVersion !== 1) return { ok: false, issues: [issue('schemaVersion', 'unsupported-schema')] }
+  if (raw.schemaVersion === 1) {
+    const upgraded = upgradeV1Raw(raw)
+    if (!upgraded.ok) return { ok: false, issues: [upgraded.issue] }
+    raw = upgraded.value
+  } else if (raw.schemaVersion !== PLAN_SCHEMA_VERSION) {
+    return { ok: false, issues: [issue('schemaVersion', 'unsupported-schema')] }
+  }
+  if (!isObj(raw)) return { ok: false, issues: [issue('$', 'not-object')] }
 
   const topKeys = [
     'schemaVersion',
@@ -782,7 +859,7 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   if (issues.length) return { ok: false, issues }
 
   const value: PlanDocument = {
-    schemaVersion: 1,
+    schemaVersion: PLAN_SCHEMA_VERSION,
     id: raw.id as string,
     localRevision: raw.localRevision as number,
     createdAt: raw.createdAt as Instant,
