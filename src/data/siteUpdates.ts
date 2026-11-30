@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-execution-audit-cn-2026-11-30',
+    date: '2026-11-30',
+    title: '研究中新增「A 股前推规则实盘能不能照做」：涨跌停、停牌、费用、冲击要打多少折',
+    description: '正在前推的 A 股 ETF 择时、可转债双低、跌停潮半仓，以及作对照的五月卖出，回测大多按收盘价、固定成本成交。我们按实盘重算：涨跌停封死和停牌就顺延、佣金万 2.5 最低 5 元、按当天成交额估冲击、指数换成实际能买的沪深 300 ETF。结果相对对照的方向都没有变坏，折扣每年不超过 0.7 个百分点；转债双低的成本其实比原假设低，但停牌的债会卖不掉（2025 年普利转债一笔就少了 3.6 个百分点）；资金放大 10 倍后 ETF 择时和转债双低每年少 3 个百分点以上（L-108）。',
+    href: '/invest/strategy-lab?tab=audit#lab-execution-audit-cn',
+  },
+  {
     id: 'summary-simple-view-2026-11-30',
     date: '2026-11-30',
     title: '「全部汇总」新增简单视图',
