@@ -229,6 +229,25 @@ const combinedStrategySpec = {
   }),
 }
 
+// ---------------------------------------------------------------- 统一汇率表
+
+// 生产脚本 scripts/fx-rates.mjs 传入 asOf（美元的数据日）、source（本次实际用到的来源）与 status
+const fxSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 3, currency: 'CNY', indent: 0,
+  units: {
+    'rates.*.cny': 'CNY（1 单位该币种折合人民币）',
+    'rates.*.date': 'YYYY-MM-DD（该币种汇率的公布日）',
+    'pairs.*.rate': '1 单位前一币种折合后一币种',
+    'history.series.*[]': 'CNY（人民币汇率中间价，与 history.dates 同位置）',
+    'checks[].diff': 'ratio（第二来源 ÷ 主来源 − 1）',
+  },
+  derive: body => ({
+    asOf: body?.rates?.USD?.date ?? null,
+    source: [{ id: 'cfets-ccpr', url: 'https://www.chinamoney.com.cn/chinese/bkccpr/', fetchedAt: null }],
+    status: 'complete',
+  }),
+}
+
 // ---------------------------------------------------------------- 注册表
 
 const EXACT = {
@@ -245,6 +264,7 @@ const EXACT = {
   'dcf-prefill.json': dcfPrefillSpec,
   'dcf-auto.json': dcfAutoSpec,
   'combined-strategy.json': combinedStrategySpec,
+  'fx.json': fxSpec,
 }
 const PATTERNS = [
   [/^kpl-stock-\d{3}\.json$/, kplStockShardSpec],
