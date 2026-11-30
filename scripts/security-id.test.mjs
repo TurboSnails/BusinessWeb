@@ -101,6 +101,7 @@ test('各数据源代码：个股', () => {
   assert.equal(toTencentSymbol('cn:600519'), 'sh600519')
   assert.equal(toYahooSymbol({ market: 'hk', code: '700' }), '0700.HK')
   assert.equal(toTencentSymbol('not-a-code!'), null)
+  assert.equal(toSinaSymbol('US.BF-B'), 'gb_bf.b')
 })
 
 test('各数据源代码：指数', () => {

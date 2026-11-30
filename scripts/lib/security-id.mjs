@@ -24,7 +24,7 @@ export const LEGACY_MEMBERSHIP = { ndx: 'US.IDX.NDX' }
 
 /** 全角 ASCII（！到～）与全角空格转半角 */
 export function toHalfWidth(value) {
-  return String(value ?? '').replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0)).replace(/　/g, ' ')
+  return String(value ?? '').replace(/[\uff01-\uff5e]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xfee0)).replace(/\u3000/g, ' ')
 }
 
 /** 别名比对用的规范写法：半角、去首尾空白、连续空白合一、拉丁字母大写 */
@@ -290,7 +290,7 @@ export function fromVendorSymbol(symbol) {
   }
   m = /^(?:rt_)?hk(\d{1,5})$/i.exec(raw) ?? /^(\d{1,5})\.HK$/i.exec(raw)
   if (m) return securityId({ market: 'HK', code: m[1] })
-  m = /^us([A-Z][A-Z0-9.\-]*)$/.exec(raw) ?? /^gb_([a-z][a-z0-9.\-]*)$/.exec(raw)
+  m = /^us([A-Z][A-Z0-9.-]*)$/.exec(raw) ?? /^gb_([a-z][a-z0-9.-]*)$/.exec(raw)
   if (m) return securityId({ market: 'US', code: m[1] })
   if (/^\^[A-Z0-9]+$/.test(raw)) return null // 未登记的 Yahoo 指数
   if (/^\d{6}$/.test(raw)) return securityId({ market: 'CN', code: raw })
