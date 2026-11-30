@@ -8,7 +8,7 @@ import type { Allocation, Day, Instant, Mark, PlanDocument, ResearchPosition } f
 import { DEFAULT_RELATIVE_BAND_BPS } from '../types'
 import { bandLabel, dataLabel, FX_HINT, writeReasonLabel } from '../uiLabels'
 import type { CandidateItem } from '../../candidates/validation'
-import { CandidateLinkField, ExposureFields, linkCandidate } from './HoldingFields'
+import { CandidateLinkField, ExposureFields, HoldingDetailFields, linkCandidate } from './HoldingFields'
 
 function freshId(prefix: string): string {
   return `${prefix}-${crypto.randomUUID?.() ?? Date.now()}`
@@ -28,7 +28,8 @@ function emptyRow(id: string, label: string, targetBps: number | null): Allocati
     relativeBandBps: targetBps !== null ? DEFAULT_RELATIVE_BAND_BPS : null,
     mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
     riskTags: [],
-    exposure: { currency: null, market: null },
+    exposure: { currency: null, market: null, sector: null },
+    holding: null,
   }
 }
 
@@ -40,7 +41,8 @@ function emptyResearch(id: string): ResearchPosition {
     instrument: null,
     candidateRef: null,
     riskTags: [],
-    exposure: { currency: null, market: null },
+    exposure: { currency: null, market: null, sector: null },
+    holding: null,
   }
 }
 
@@ -641,6 +643,21 @@ export function AllocationEditor({
                     />
                   </label>
                   <ExposureFields row={row} onChange={exposure => void updateRowFields(row.id, { exposure })} />
+                  <HoldingDetailFields
+                    row={row}
+                    today={today}
+                    now={now}
+                    onSave={async (holding, mark) => {
+                      const r = await onPatch(
+                        latest => ({
+                          ...latest,
+                          core: latest.core.map(c => (c.id === row.id ? { ...c, holding, mark } : c)),
+                        }),
+                        doc.localRevision,
+                      )
+                      if (!r.ok) setRowError(e => ({ ...e, [row.id]: writeReasonLabel(r.reason ?? 'invalid') }))
+                    }}
+                  />
                   <p className="ip-muted">状态：{bandLabel(view.rows.find(r => r.id === row.id)?.band ?? 'unknown')}</p>
                   {rowError[row.id] && (
                     <p className="ip-error" role="alert">
@@ -710,6 +727,21 @@ export function AllocationEditor({
                   onLink={item => void updateResearchRow(row.id, r => linkCandidate(r, item))}
                 />
                 <ExposureFields row={row} onChange={exposure => void updateResearchRow(row.id, r => ({ ...r, exposure }))} />
+                <HoldingDetailFields
+                  row={row}
+                  today={today}
+                  now={now}
+                  onSave={async (holding, mark) => {
+                    const r = await onPatch(
+                      latest => ({
+                        ...latest,
+                        research: latest.research.map(x => (x.id === row.id ? { ...x, holding, mark } : x)),
+                      }),
+                      doc.localRevision,
+                    )
+                    if (!r.ok) setResearchRowError(e => ({ ...e, [row.id]: writeReasonLabel(r.reason ?? 'invalid') }))
+                  }}
+                />
                 {researchRowError[row.id] && (
                   <p className="ip-error" role="alert">
                     {researchRowError[row.id]}

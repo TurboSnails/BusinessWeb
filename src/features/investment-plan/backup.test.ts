@@ -1,15 +1,17 @@
 import { describe, expect, it } from 'vitest'
 import {
   BACKUP_FILENAME,
+  MAX_BACKUP_BYTES,
   buildBackup,
   parseBackupPayload,
   readDocumentRaw,
   restoreFromBackup,
   serializeBackup,
 } from './backup'
-import { PLAN_KEYS } from './types'
+import { largeRawDocument } from './largePlan.fixture'
 import { createPlanRepository, type StorageLike } from './repository'
-import { createEmptyPlan } from './types'
+import { createEmptyPlan, MAX_PLAN_V2_BYTES, MAX_PLAN_V3_BYTES, PLAN_KEYS } from './types'
+import { parsePlanDocument } from './validation'
 
 const NOW = '2026-11-14T12:00:00.000Z'
 
@@ -83,5 +85,34 @@ describe('backup', () => {
     expect(ok.document.id).toBe('p1') // 保留本机 id
     expect(ok.document.wizard.nextStep).toBe(3)
     expect(ok.document.localRevision).toBe(2)
+  })
+
+  it('v3 最大尺寸导出→解析往返不 too-large', () => {
+    const raw = largeRawDocument(3, MAX_PLAN_V3_BYTES, 200)
+    const parsed = parsePlanDocument(JSON.stringify(raw))
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) return
+    const text = serializeBackup(buildBackup(parsed.value, NOW))
+    const bytes = new TextEncoder().encode(text).length
+    expect(bytes).toBeLessThanOrEqual(MAX_BACKUP_BYTES)
+    const round = parseBackupPayload(text)
+    expect(round.ok).toBe(true)
+    if (!round.ok) return
+    expect(round.backup.document.schemaVersion).toBe(3)
+    expect(new TextEncoder().encode(JSON.stringify(round.backup.document)).length).toBe(MAX_PLAN_V3_BYTES)
+  })
+
+  it('v2 最大尺寸升级后导出→解析往返不 too-large', () => {
+    const raw = largeRawDocument(2, MAX_PLAN_V2_BYTES, 200)
+    const parsed = parsePlanDocument(JSON.stringify(raw))
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) return
+    expect(parsed.value.schemaVersion).toBe(3)
+    const text = serializeBackup(buildBackup(parsed.value, NOW))
+    expect(new TextEncoder().encode(text).length).toBeLessThanOrEqual(MAX_BACKUP_BYTES)
+    const round = parseBackupPayload(text)
+    expect(round.ok).toBe(true)
+    if (!round.ok) return
+    expect(round.backup.document.schemaVersion).toBe(3)
   })
 })

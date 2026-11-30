@@ -1,9 +1,10 @@
-// 组合视图：按定价币种 / 市场看投资资产（配置类别 + 研究持仓；应急备用金不算）。
-// 金额一律是本人按估值日折好的人民币（FX_HINT），本页不换汇、不联网；敞口只是把同一批人民币金额换个维度分组。
-// 来源优先级：本人标注 → 研究持仓的交易地（关联候选或证券代码）→ 按类别名推断 → 未标注。推断与未标注都在页面上写明。
+// 组合视图：按定价币种 / 市场 / 行业看投资资产（配置类别 + 研究持仓；应急备用金不算）。
+// 人民币市值以 mark 为准（可经原币×汇率表折算后写入）；敞口只是把同一批人民币金额换个维度分组。
+// 来源优先级：本人标注 → 研究持仓的交易地 / 公司索引行业 → 按类别名推断 → 未标注。推断与未标注都在页面上写明。
 import { matchRiskAsset, type RiskAssetId } from '../plan/riskContribution'
 import { runAllStressScenarios, type StressResult } from '../plan/stressTest'
 import { classifyAllocation } from './equityShare'
+import { pnlCnyFen, selectHoldingPnl, type HoldingPnlView } from './holdingMath'
 import { yuanToFen } from './money'
 import type {
   Allocation,
@@ -11,6 +12,7 @@ import type {
   Day,
   ExposureCurrency,
   ExposureMarket,
+  Holding,
   Mark,
   PlanDocument,
   ResearchPosition,
@@ -32,15 +34,25 @@ export const MARKET_LABEL: Record<ExposureMarket, string> = {
   other: '其他 / 全球',
 }
 
-export type ExposureSource = 'manual' | 'instrument' | 'name' | 'unknown'
+export type ExposureSource = 'manual' | 'instrument' | 'name' | 'unknown' | 'company'
 export const SOURCE_LABEL: Record<ExposureSource, string> = {
   manual: '本人标注',
   instrument: '按证券交易地',
   name: '按名称推断',
+  company: '按公司库行业',
   unknown: '未标注',
 }
 
+/** 公司索引行业查找：键为 `market:code`（与候选池一致，含 ndx/adr） */
+export type SectorLookup = ReadonlyMap<string, string>
+
+export const SECTOR_BROAD = '宽基 / 未分行业'
+export const SECTOR_NON_EQUITY = '非股票'
+
 export const candidateVenue = (market: CandidateRefMarket): Venue => (market === 'cn' ? 'cn' : market === 'hk' ? 'hk' : 'us')
+
+const refKey = (ref: { market: string; code: string } | null | undefined): string | null =>
+  ref ? `${ref.market}:${ref.code}` : null
 
 const VENUE_EXPOSURE: Record<Venue, { currency: ExposureCurrency; market: ExposureMarket }> = {
   cn: { currency: 'CNY', market: 'cn' },
@@ -78,20 +90,38 @@ export function inferExposureFromName(label: string): { currency: ExposureCurren
   return null
 }
 
-type Row = Pick<Allocation, 'label' | 'exposure'> & Partial<Pick<ResearchPosition, 'instrument' | 'candidateRef'>>
+type Row = Pick<Allocation, 'label' | 'exposure'> &
+  Partial<Pick<ResearchPosition, 'instrument' | 'candidateRef'>> & { riskTags?: string[]; holding?: Holding | null }
 
 export type ResolvedExposure = {
   currency: ExposureCurrency | null
   market: ExposureMarket | null
+  sector: string | null
   currencySource: ExposureSource
   marketSource: ExposureSource
+  sectorSource: ExposureSource
 }
 
-/** 单行的有效敞口：每个维度各自按「本人标注 → 交易地 → 名称」取第一个有的 */
-export function resolveExposure(row: Row): ResolvedExposure {
+function inferSectorFromRow(row: Row, lookup?: SectorLookup): { sector: string; source: ExposureSource } | null {
+  const key = refKey(row.candidateRef) ?? refKey(row.instrument ? { market: row.instrument.market, code: row.instrument.code } : null)
+  if (key && lookup?.has(key)) {
+    const sector = lookup.get(key)!.trim()
+    if (sector) return { sector: sector.slice(0, 32), source: 'company' }
+  }
+  // 研究持仓没关联到公司库时，不瞎猜行业
+  if (row.instrument || row.candidateRef) return null
+  const kind = classifyAllocation(row.label, row.riskTags ?? [])
+  if (kind === 'equity') return { sector: SECTOR_BROAD, source: 'name' }
+  if (kind === 'defensive') return { sector: SECTOR_NON_EQUITY, source: 'name' }
+  return null
+}
+
+/** 单行的有效敞口：每个维度各自按「本人标注 → 交易地 / 公司库 → 名称」取第一个有的 */
+export function resolveExposure(row: Row, lookup?: SectorLookup): ResolvedExposure {
   const venue = row.instrument?.market ?? (row.candidateRef ? candidateVenue(row.candidateRef.market) : null)
   const byVenue = venue ? VENUE_EXPOSURE[venue] : null
   const byName = inferExposureFromName(row.label)
+  const bySector = inferSectorFromRow(row, lookup)
   const pick = <T>(manual: T | null, venueValue: T | undefined, nameValue: T | undefined): [T | null, ExposureSource] => {
     if (manual !== null) return [manual, 'manual']
     if (venueValue !== undefined) return [venueValue, 'instrument']
@@ -100,10 +130,30 @@ export function resolveExposure(row: Row): ResolvedExposure {
   }
   const [currency, currencySource] = pick(row.exposure.currency, byVenue?.currency, byName?.currency)
   const [market, marketSource] = pick(row.exposure.market, byVenue?.market, byName?.market)
-  return { currency, market, currencySource, marketSource }
+  let sector: string | null = null
+  let sectorSource: ExposureSource = 'unknown'
+  if (row.exposure.sector !== null) {
+    sector = row.exposure.sector
+    sectorSource = 'manual'
+  } else if (bySector) {
+    sector = bySector.sector
+    sectorSource = bySector.source
+  }
+  return { currency, market, sector, currencySource, marketSource, sectorSource }
 }
 
 export type Bucket<K extends string> = { key: K | 'unknown'; fen: bigint; bps: number; labels: string[] }
+
+export type HoldingRowView = {
+  id: string
+  label: string
+  kind: 'core' | 'research'
+  fen: bigint
+  mark: Mark
+  holding: Holding | null
+  pnl: HoldingPnlView
+  pnlCnyFen: bigint | null
+}
 
 export type ExposureView =
   | { state: 'empty'; reason: string }
@@ -112,19 +162,29 @@ export type ExposureView =
       totalFen: bigint
       byCurrency: Bucket<ExposureCurrency>[]
       byMarket: Bucket<ExposureMarket>[]
+      bySector: Bucket<string>[]
       /** 非人民币定价（美元、港币、黄金、其他外币）占全部已记金额的比例；未标注的不算外币 */
       foreignBps: number
-      /** 用了推断（交易地或名称）的行 */
+      /** 用了推断（交易地、公司库或名称）的行 */
       inferred: string[]
       /** 还没填金额、没计入的行 */
       missingAmount: string[]
       /** 只记了合计、拆不出币种和市场的部分 */
       totalOnly: string[]
+      holdings: HoldingRowView[]
       asOf: Day | null
       undated: boolean
     }
 
-type Item = { label: string; fen: bigint; mark: Mark; exposure: ResolvedExposure | null }
+type Item = {
+  id: string
+  label: string
+  kind: 'core' | 'research'
+  fen: bigint
+  mark: Mark
+  holding: Holding | null
+  exposure: ResolvedExposure | null
+}
 
 function fenOf(mark: Mark): bigint | null {
   return mark.value ? yuanToFen(mark.value.amount) : null
@@ -149,39 +209,69 @@ function bucketize<K extends string>(items: Item[], keyOf: (e: ResolvedExposure)
 const CURRENCY_ORDER: readonly ExposureCurrency[] = ['CNY', 'USD', 'HKD', 'XAU', 'OTHER']
 const MARKET_ORDER: readonly ExposureMarket[] = ['cn', 'hk', 'us', 'other']
 
-export function selectExposure(doc: PlanDocument): ExposureView {
+export function selectExposure(doc: PlanDocument, lookup?: SectorLookup): ExposureView {
   const items: Item[] = []
   const missingAmount: string[] = []
   const inferred: string[] = []
   const totalOnly: string[] = []
-  const add = (row: Row & { mark: Mark }): void => {
+  const add = (row: Row & { id: string; mark: Mark; holding?: Holding | null }, kind: 'core' | 'research'): void => {
     const fen = fenOf(row.mark)
     if (fen === null) {
       missingAmount.push(row.label)
       return
     }
     if (fen === 0n) return
-    const exposure = resolveExposure(row)
+    const exposure = resolveExposure(row, lookup)
     if (
-      (exposure.currencySource === 'instrument' || exposure.currencySource === 'name') ||
-      (exposure.marketSource === 'instrument' || exposure.marketSource === 'name')
-    ) inferred.push(row.label)
-    items.push({ label: row.label, fen, mark: row.mark, exposure })
+      exposure.currencySource === 'instrument' ||
+      exposure.currencySource === 'name' ||
+      exposure.marketSource === 'instrument' ||
+      exposure.marketSource === 'name' ||
+      exposure.sectorSource === 'company' ||
+      exposure.sectorSource === 'name'
+    ) {
+      inferred.push(row.label)
+    }
+    items.push({
+      id: row.id,
+      label: row.label,
+      kind,
+      fen,
+      mark: row.mark,
+      holding: row.holding ?? null,
+      exposure,
+    })
   }
-  if (doc.core.length) doc.core.forEach(add)
+  if (doc.core.length) doc.core.forEach(r => add(r, 'core'))
   else if (doc.coreTotalOnly?.value) {
     const fen = fenOf(doc.coreTotalOnly)
     if (fen && fen > 0n) {
       totalOnly.push('配置底仓合计')
-      items.push({ label: '配置底仓合计', fen, mark: doc.coreTotalOnly, exposure: null })
+      items.push({
+        id: 'core-total',
+        label: '配置底仓合计',
+        kind: 'core',
+        fen,
+        mark: doc.coreTotalOnly,
+        holding: null,
+        exposure: null,
+      })
     }
   }
-  if (doc.research.length) doc.research.forEach(add)
+  if (doc.research.length) doc.research.forEach(r => add(r, 'research'))
   else if (doc.researchTotalOnly?.value) {
     const fen = fenOf(doc.researchTotalOnly)
     if (fen && fen > 0n) {
       totalOnly.push('研究持仓合计')
-      items.push({ label: '研究持仓合计', fen, mark: doc.researchTotalOnly, exposure: null })
+      items.push({
+        id: 'research-total',
+        label: '研究持仓合计',
+        kind: 'research',
+        fen,
+        mark: doc.researchTotalOnly,
+        holding: null,
+        exposure: null,
+      })
     }
   }
   const totalFen = items.reduce((s, i) => s + i.fen, 0n)
@@ -193,17 +283,35 @@ export function selectExposure(doc: PlanDocument): ExposureView {
   }
   const byCurrency = bucketize(items, e => e.currency, CURRENCY_ORDER, totalFen)
   const byMarket = bucketize(items, e => e.market, MARKET_ORDER, totalFen)
+  const sectorKeys = [
+    ...new Set(items.map(i => i.exposure?.sector).filter((s): s is string => !!s)),
+  ].sort((a, b) => a.localeCompare(b, 'zh-CN'))
+  const bySector = bucketize(items, e => e.sector, sectorKeys, totalFen)
   const foreignFen = byCurrency.filter(b => b.key !== 'CNY' && b.key !== 'unknown').reduce((s, b) => s + b.fen, 0n)
   const days = items.map(i => i.mark.asOf).filter((d): d is Day => !!d).sort()
+  const holdings: HoldingRowView[] = items
+    .filter(i => i.holding !== null || i.kind === 'research')
+    .map(i => ({
+      id: i.id,
+      label: i.label,
+      kind: i.kind,
+      fen: i.fen,
+      mark: i.mark,
+      holding: i.holding,
+      pnl: selectHoldingPnl(i.mark, i.holding),
+      pnlCnyFen: pnlCnyFen(i.mark, i.holding),
+    }))
   return {
     state: 'ok',
     totalFen,
     byCurrency,
     byMarket,
+    bySector,
     foreignBps: Number((foreignFen * 10000n) / totalFen),
     inferred,
     missingAmount,
     totalOnly,
+    holdings,
     asOf: days[0] ?? null,
     undated: days.length < items.length || items.some(i => i.mark.source === 'legacy'),
   }

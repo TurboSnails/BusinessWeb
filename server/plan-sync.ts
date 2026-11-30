@@ -1,7 +1,11 @@
 // 站长计划云同步：鉴权 / 校验 / ETag CAS。可注入 env/fetch；禁止日志输出 body/金额/token。
 import { timingSafeEqual } from 'node:crypto'
-import { downgradePlanDocumentToV1, parsePlanDocument } from '../src/features/investment-plan/validation.js'
-import { MAX_PLAN_V2_BYTES, type PlanDocument } from '../src/features/investment-plan/types.js'
+import {
+  downgradePlanDocumentToV1,
+  downgradePlanDocumentToV2,
+  parsePlanDocument,
+} from '../src/features/investment-plan/validation.js'
+import { MAX_PLAN_V3_BYTES, type PlanDocument } from '../src/features/investment-plan/types.js'
 
 type HeaderValue = string | string[] | undefined
 type Request = {
@@ -26,8 +30,35 @@ export interface PlanSyncDeps {
 
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 const DEFAULT_ORIGIN = 'https://business-web-black.vercel.app'
-/** document 使用 v2 上限，另留 1 KiB 包装开销。 */
-const MAX_WRAPPER_BYTES = MAX_PLAN_V2_BYTES + 1024
+/** document 使用 v3 上限，另留 1 KiB 包装开销。 */
+const MAX_WRAPPER_BYTES = MAX_PLAN_V3_BYTES + 1024
+/** 0002 仍沿用的旧库大小上限（octet_length）；超过则需 0003。 */
+const LEGACY_DB_PAYLOAD_BYTES = 524_288
+/** 放开 schemaVersion 1/2/3（大小仍 512 KiB） */
+export const PLAN_SCHEMA_MIGRATION = 'supabase/migrations/202612010002_plan_payload_schema_v1_v3.sql'
+/** 只提高大小上限；schema 判断沿用 0002 */
+export const PLAN_PAYLOAD_LIMIT_V3_MIGRATION = 'supabase/migrations/202612010003_plan_payload_limit_v3.sql'
+
+/**
+ * 模拟 PostgreSQL `jsonb::text`：对象键排序，值前 `: `、元素间 `, `。
+ * 服务端 compact JSON 比这更短；库侧 octet_length 以本格式为准。
+ */
+export function simulatePgJsonbText(value: unknown): string {
+  if (value === null) return 'null'
+  if (typeof value === 'boolean') return value ? 'true' : 'false'
+  if (typeof value === 'number') return Number.isFinite(value) ? String(value) : 'null'
+  if (typeof value === 'string') return JSON.stringify(value)
+  if (Array.isArray(value)) return `[${value.map(simulatePgJsonbText).join(', ')}]`
+  if (typeof value === 'object') {
+    const keys = Object.keys(value as object).sort()
+    return `{${keys.map(k => `${JSON.stringify(k)}: ${simulatePgJsonbText((value as Record<string, unknown>)[k])}`).join(', ')}}`
+  }
+  return 'null'
+}
+
+export function pgJsonbTextBytes(value: unknown): number {
+  return Buffer.byteLength(simulatePgJsonbText(value), 'utf8')
+}
 
 function header(req: Request, name: string): string {
   const v = req.headers[name] ?? req.headers[name.toLowerCase()]
@@ -112,17 +143,45 @@ function documentBytes(doc: unknown): number {
   return Buffer.byteLength(JSON.stringify(doc), 'utf8')
 }
 
-/** 放开 schemaVersion 1/2/3 的数据库迁移（未执行时 PUT 会降级或提示） */
-export const PLAN_SCHEMA_MIGRATION = 'supabase/migrations/202612010002_plan_payload_schema_v1_v3.sql'
-
 /** PostgREST 把 RPC 里 raise exception 'invalid plan payload' 转成 4xx，消息在 JSON 的 message 字段 */
-async function isInvalidPayloadError(response: { text(): Promise<string> }): Promise<boolean> {
+async function isInvalidPayloadError(response: {
+  text?: () => Promise<string>
+  json?: () => Promise<unknown>
+}): Promise<boolean> {
   try {
-    const text = await response.text()
+    let text = ''
+    if (typeof response.text === 'function') text = await response.text()
+    else if (typeof response.json === 'function') text = JSON.stringify(await response.json())
     return text.includes('invalid plan payload')
   } catch {
     return false
   }
+}
+
+function needsDbMigrationResponse(
+  res: Response,
+  nextDocument: Record<string, unknown> | null,
+  couldNotLosslessDowngrade: boolean,
+) {
+  const missing: string[] = []
+  const schemaVersion = nextDocument ? Number(nextDocument.schemaVersion) : 1
+  const overLegacy =
+    nextDocument != null
+    && (documentBytes(nextDocument) > LEGACY_DB_PAYLOAD_BYTES
+      || pgJsonbTextBytes(nextDocument) > LEGACY_DB_PAYLOAD_BYTES)
+  // 高版本且无法无损降成 v1 → 缺 0002；超旧上限 → 缺 0003。两者可同时缺。
+  if (schemaVersion > 1 && couldNotLosslessDowngrade) missing.push(PLAN_SCHEMA_MIGRATION)
+  if (overLegacy) missing.push(PLAN_PAYLOAD_LIMIT_V3_MIGRATION)
+  if (missing.length === 0) {
+    // 仍是 invalid plan payload：优先提示 schema 迁移（旧库只收 v1 时最常见）
+    missing.push(schemaVersion > 1 ? PLAN_SCHEMA_MIGRATION : PLAN_PAYLOAD_LIMIT_V3_MIGRATION)
+  }
+  const list = missing.join('、')
+  return res.status(503).json({
+    error: `云端数据库计划快照约束不足，请在 Supabase 执行 ${list} 后再保存`,
+    code: 'needs-db-migration',
+    migrations: missing,
+  })
 }
 
 function validateCloudDocument(payload: unknown): { raw: Record<string, unknown>; value: PlanDocument } | null {
@@ -219,7 +278,7 @@ export function createPlanSyncHandler(deps: PlanSyncDeps) {
       if (!object(documentPayload)) {
         return res.status(400).json({ error: '计划文档无效' })
       }
-      if (documentBytes(documentPayload) > MAX_PLAN_V2_BYTES) {
+      if (documentBytes(documentPayload) > MAX_PLAN_V3_BYTES) {
         return res.status(413).json({ error: '同步数据过大' })
       }
       const parsed = parsePlanDocument(documentPayload)
@@ -250,16 +309,29 @@ export function createPlanSyncHandler(deps: PlanSyncDeps) {
         const stored = validateCloudDocument(row.payload)
         if (!stored) return res.status(502).json({ error: '云端数据结构无效，请检查数据库迁移' })
         let responseDocument = stored.raw
-        if (stored.raw.schemaVersion === 2 && maxSchemaVersion < 2) {
-          const downgraded = downgradePlanDocumentToV1(stored.value)
-          if (!downgraded.ok) {
-            return res.status(426).json({
-              error: '云端计划需要新版客户端才能读取',
-              code: 'needs-newer-client',
-              requiredSchemaVersion: 2,
-            })
+        const storedVersion = Number(stored.raw.schemaVersion)
+        if (Number.isFinite(storedVersion) && storedVersion > maxSchemaVersion) {
+          if (maxSchemaVersion < 2) {
+            const downgraded = downgradePlanDocumentToV1(stored.value)
+            if (!downgraded.ok) {
+              return res.status(426).json({
+                error: '云端计划需要新版客户端才能读取',
+                code: 'needs-newer-client',
+                requiredSchemaVersion: downgraded.reason === 'v3-only-data' ? 3 : 2,
+              })
+            }
+            responseDocument = downgraded.value
+          } else {
+            const downgraded = downgradePlanDocumentToV2(stored.value)
+            if (!downgraded.ok) {
+              return res.status(426).json({
+                error: '云端计划需要新版客户端才能读取',
+                code: 'needs-newer-client',
+                requiredSchemaVersion: 3,
+              })
+            }
+            responseDocument = downgraded.value
           }
-          responseDocument = downgraded.value
         }
         setRevisionHeaders(res, revision)
         return res.status(200).json({ schemaVersion: 1, document: responseDocument })
@@ -275,15 +347,19 @@ export function createPlanSyncHandler(deps: PlanSyncDeps) {
           body: JSON.stringify({ expected_revision: expectedRevision, next_payload: doc }),
         })
       let upstream = await putSnapshot(nextDocument)
-      // 数据库约束仍只收 schemaVersion 1（未执行 202612010002_plan_payload_schema_v1_v3.sql）时，RPC 抛 invalid plan payload：
-      // 能无损降成 v1 就存 v1（v2 新字段都为空时），否则明确提示执行迁移，不再统一报 502。
-      if (!upstream.ok && nextDocument && nextDocument.schemaVersion !== 1 && (await isInvalidPayloadError(upstream))) {
-        const parsedNext = parsePlanDocument(nextDocument)
-        const downgraded = parsedNext.ok ? downgradePlanDocumentToV1(parsedNext.value) : null
-        if (!downgraded?.ok) {
-          return res.status(503).json({ error: `云端数据库还不支持新版计划文档，请在 Supabase 执行 ${PLAN_SCHEMA_MIGRATION} 后再保存`, code: 'needs-db-migration' })
+      // invalid plan payload：先尝试无损降成 v1（兼容未跑 0002 的旧库）；仍拒绝则提示缺 0002 / 0003，不报泛化 502。
+      if (!upstream.ok && nextDocument && (await isInvalidPayloadError(upstream))) {
+        if (nextDocument.schemaVersion !== 1) {
+          const parsedNext = parsePlanDocument(nextDocument)
+          const downgraded = parsedNext.ok ? downgradePlanDocumentToV1(parsedNext.value) : null
+          if (!downgraded?.ok) return needsDbMigrationResponse(res, nextDocument, true)
+          upstream = await putSnapshot(downgraded.value)
+          if (!upstream.ok && (await isInvalidPayloadError(upstream))) {
+            return needsDbMigrationResponse(res, nextDocument, false)
+          }
+        } else {
+          return needsDbMigrationResponse(res, nextDocument, false)
         }
-        upstream = await putSnapshot(downgraded.value)
       }
       if (!upstream.ok) return res.status(502).json({ error: '数据库暂时不可用，请检查服务配置' })
       const data: unknown = await upstream.json()

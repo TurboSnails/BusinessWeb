@@ -9,6 +9,7 @@ import type {
   AnnualReview,
   CandidateRefMarket,
   Exposure,
+  Holding,
   Budget,
   CheckSnapshot,
   Contribution,
@@ -20,7 +21,15 @@ import type {
   ReviewRecord,
   ValidationIssue,
 } from './types.js'
-import { EXPOSURE_CURRENCIES, EXPOSURE_MARKETS, MAX_PLAN_BYTES, MAX_PLAN_V2_BYTES, PLAN_SCHEMA_VERSION } from './types.js'
+import {
+  EXPOSURE_CURRENCIES,
+  EXPOSURE_MARKETS,
+  HOLDING_CURRENCIES,
+  MAX_PLAN_BYTES,
+  MAX_PLAN_V2_BYTES,
+  MAX_PLAN_V3_BYTES,
+  PLAN_SCHEMA_VERSION,
+} from './types.js'
 
 const ID_RE = /^[a-z0-9-]{1,64}$/
 const CODE_RE = /^[A-Za-z0-9.-]{1,24}$/
@@ -179,7 +188,7 @@ function parseExposure(v: unknown, path: string, issues: ValidationIssue[]): Exp
     issues.push(issue(path, 'invalid-exposure'))
     return null
   }
-  if (!expectKeys(v, ['currency', 'market'], path, issues)) return null
+  if (!expectKeys(v, ['currency', 'market', 'sector'], path, issues)) return null
   if (v.currency !== null && !(EXPOSURE_CURRENCIES as readonly unknown[]).includes(v.currency)) {
     issues.push(issue(`${path}.currency`, 'invalid-enum'))
     return null
@@ -188,7 +197,75 @@ function parseExposure(v: unknown, path: string, issues: ValidationIssue[]): Exp
     issues.push(issue(`${path}.market`, 'invalid-enum'))
     return null
   }
-  return { currency: v.currency as Exposure['currency'], market: v.market as Exposure['market'] }
+  if (!('sector' in v) || (v.sector !== null && !(typeof v.sector === 'string' && v.sector.trim().length >= 1 && v.sector.length <= 32))) {
+    issues.push(issue(`${path}.sector`, 'invalid-sector'))
+    return null
+  }
+  return { currency: v.currency as Exposure['currency'], market: v.market as Exposure['market'], sector: v.sector as string | null }
+}
+
+/** 份额：正数，最多 12 位整数、4 位小数 */
+export const SHARES_RE = /^(0|[1-9]\d{0,11})(\.\d{1,4})?$/
+/** 汇率：正数，最多 4 位整数、8 位小数（1 单位原币折合多少人民币） */
+export const RATE_RE = /^(0|[1-9]\d{0,3})(\.\d{1,8})?$/
+const positiveDecimal = (v: unknown, re: RegExp): v is string => typeof v === 'string' && re.test(v) && /[1-9]/.test(v)
+const FX_SOURCES = ['cfets-ccpr', 'ecb', 'yahoo', 'manual'] as const
+
+function parseHolding(v: unknown, path: string, issues: ValidationIssue[]): Holding | null | undefined {
+  if (v === null) return null
+  if (!isObj(v)) {
+    issues.push(issue(path, 'invalid-holding'))
+    return undefined
+  }
+  if (!expectKeys(v, ['currency', 'amount', 'cost', 'shares', 'fx'], path, issues)) return undefined
+  if (!(HOLDING_CURRENCIES as readonly unknown[]).includes(v.currency)) {
+    issues.push(issue(`${path}.currency`, 'invalid-enum'))
+    return undefined
+  }
+  for (const k of ['amount', 'cost'] as const) {
+    if (!(k in v) || (v[k] !== null && !isYuan(v[k]))) {
+      issues.push(issue(`${path}.${k}`, 'invalid-amount'))
+      return undefined
+    }
+  }
+  if (!('shares' in v) || (v.shares !== null && !positiveDecimal(v.shares, SHARES_RE))) {
+    issues.push(issue(`${path}.shares`, 'invalid-shares'))
+    return undefined
+  }
+  let fx: Holding['fx'] = null
+  if (!('fx' in v)) {
+    issues.push(issue(`${path}.fx`, 'invalid-fx'))
+    return undefined
+  }
+  if (v.fx !== null) {
+    const f = v.fx
+    if (!isObj(f)) {
+      issues.push(issue(`${path}.fx`, 'invalid-fx'))
+      return undefined
+    }
+    if (!expectKeys(f, ['rate', 'asOf', 'source'], `${path}.fx`, issues)) return undefined
+    if (!positiveDecimal(f.rate, RATE_RE) || !isDay(f.asOf) || !(FX_SOURCES as readonly unknown[]).includes(f.source)) {
+      issues.push(issue(`${path}.fx`, 'invalid-fx'))
+      return undefined
+    }
+    fx = { rate: f.rate, asOf: f.asOf as Day, source: f.source as NonNullable<Holding['fx']>['source'] }
+  }
+  // 人民币资产不需要汇率；外币资产记了原币市值就得记折算汇率（否则说不清人民币市值从哪来）
+  if (v.currency === 'CNY' && fx !== null) {
+    issues.push(issue(`${path}.fx`, 'cny-with-fx'))
+    return undefined
+  }
+  if (v.currency !== 'CNY' && v.amount !== null && fx === null) {
+    issues.push(issue(`${path}.fx`, 'missing-fx'))
+    return undefined
+  }
+  return {
+    currency: v.currency as Holding['currency'],
+    amount: v.amount as Holding['amount'],
+    cost: v.cost as Holding['cost'],
+    shares: v.shares as Holding['shares'],
+    fx,
+  }
 }
 
 function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], today?: Day): Allocation | null {
@@ -196,7 +273,7 @@ function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], to
     issues.push(issue(path, 'invalid-allocation'))
     return null
   }
-  if (!expectKeys(v, ['id', 'label', 'targetBps', 'relativeBandBps', 'mark', 'riskTags', 'exposure'], path, issues)) return null
+  if (!expectKeys(v, ['id', 'label', 'targetBps', 'relativeBandBps', 'mark', 'riskTags', 'exposure', 'holding'], path, issues)) return null
   if (typeof v.id !== 'string' || !ID_RE.test(v.id)) {
     issues.push(issue(`${path}.id`, 'invalid-id'))
     return null
@@ -222,6 +299,8 @@ function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], to
   if (!riskTags) return null
   const exposure = parseExposure(v.exposure, `${path}.exposure`, issues)
   if (!exposure) return null
+  const holding = parseHolding(v.holding, `${path}.holding`, issues)
+  if (holding === undefined) return null
   return {
     id: v.id,
     label: v.label,
@@ -230,6 +309,7 @@ function parseAllocation(v: unknown, path: string, issues: ValidationIssue[], to
     mark,
     riskTags,
     exposure,
+    holding,
   }
 }
 
@@ -238,7 +318,7 @@ function parseResearch(v: unknown, path: string, issues: ValidationIssue[], toda
     issues.push(issue(path, 'invalid-research'))
     return null
   }
-  if (!expectKeys(v, ['id', 'label', 'mark', 'instrument', 'candidateRef', 'riskTags', 'exposure'], path, issues)) return null
+  if (!expectKeys(v, ['id', 'label', 'mark', 'instrument', 'candidateRef', 'riskTags', 'exposure', 'holding'], path, issues)) return null
   if (typeof v.id !== 'string' || !ID_RE.test(v.id)) {
     issues.push(issue(`${path}.id`, 'invalid-id'))
     return null
@@ -257,7 +337,9 @@ function parseResearch(v: unknown, path: string, issues: ValidationIssue[], toda
   if (!riskTags) return null
   const exposure = parseExposure(v.exposure, `${path}.exposure`, issues)
   if (!exposure) return null
-  return { id: v.id, label: v.label, mark, instrument, candidateRef, riskTags, exposure }
+  const holding = parseHolding(v.holding, `${path}.holding`, issues)
+  if (holding === undefined) return null
+  return { id: v.id, label: v.label, mark, instrument, candidateRef, riskTags, exposure, holding }
 }
 
 function sequenceDates(anchor: string, intervalMonths: 1 | 3 | 6, dates: string[], path: string, issues: ValidationIssue[]): boolean {
@@ -503,30 +585,32 @@ function uniqueIds(ids: string[], path: string, issues: ValidationIssue[]): bool
   return true
 }
 
+type Upgrade = { ok: true; value: Record<string, unknown> } | { ok: false; issue: ValidationIssue }
+
 /**
- * v1 → v2 无损升级（只加字段，不改已有值）：
- * - core / research / history[].snapshot 里的每一行补 exposure: { currency: null, market: null }
- * - v1 的 candidateRef 只有 cn/hk/us，本身就是 v2 的子集，原样保留
- * v1 行里本来就有 exposure 视为未知字段拒绝（v1 合约里没有这个键）。只处理形状，其余仍走 v2 严格校验。
+ * 对文档里所有持仓行（core / research / history[].snapshot.core / research）做同一种行级升级。
+ * rowFn 返回 { row: 升级后的行 }，或 { issue } 表示该行本来就带着新版本才有的键（旧合约里没有，按未知字段拒绝）。
  */
-function upgradeV1Raw(raw: Record<string, unknown>): { ok: true; value: Record<string, unknown> } | { ok: false; issue: ValidationIssue } {
+type RowUpgrade = { row: Record<string, unknown> } | { issue: ValidationIssue }
+function upgradeRows(raw: Record<string, unknown>, version: number, rowFn: (row: Record<string, unknown>, path: string) => RowUpgrade): Upgrade {
   let bad: ValidationIssue | null = null
-  const addExposure = (rows: unknown, path: string): unknown => {
+  const mapRows = (rows: unknown, path: string): unknown => {
     if (!Array.isArray(rows)) return rows
     return rows.map((row: unknown, i: number) => {
       if (!isObj(row)) return row
-      if ('exposure' in row) {
-        bad ??= issue(`${path}[${i}].exposure`, 'unknown-field')
+      const next = rowFn(row, `${path}[${i}]`)
+      if ('issue' in next) {
+        bad ??= next.issue
         return row
       }
-      return { ...row, exposure: { currency: null, market: null } }
+      return next.row
     })
   }
   const value: Record<string, unknown> = {
     ...raw,
-    schemaVersion: PLAN_SCHEMA_VERSION,
-    core: addExposure(raw.core, 'core'),
-    research: addExposure(raw.research, 'research'),
+    schemaVersion: version,
+    core: mapRows(raw.core, 'core'),
+    research: mapRows(raw.research, 'research'),
   }
   if (Array.isArray(raw.history)) {
     value.history = raw.history.map((rec: unknown, i: number) => {
@@ -535,8 +619,8 @@ function upgradeV1Raw(raw: Record<string, unknown>): { ok: true; value: Record<s
         ...rec,
         snapshot: {
           ...rec.snapshot,
-          core: addExposure(rec.snapshot.core, `history[${i}].snapshot.core`),
-          research: addExposure(rec.snapshot.research, `history[${i}].snapshot.research`),
+          core: mapRows(rec.snapshot.core, `history[${i}].snapshot.core`),
+          research: mapRows(rec.snapshot.research, `history[${i}].snapshot.research`),
         },
       }
     })
@@ -545,39 +629,97 @@ function upgradeV1Raw(raw: Record<string, unknown>): { ok: true; value: Record<s
   return { ok: true, value }
 }
 
+/**
+ * v1 → v2 无损升级（只加字段，不改已有值）：
+ * - core / research / history[].snapshot 里的每一行补 exposure: { currency: null, market: null }
+ * - v1 的 candidateRef 只有 cn/hk/us，本身就是 v2 的子集，原样保留
+ * v1 行里本来就有 exposure 视为未知字段拒绝（v1 合约里没有这个键）。只处理形状，其余仍走严格校验。
+ */
+function upgradeV1Raw(raw: Record<string, unknown>): Upgrade {
+  return upgradeRows(raw, 2, (row, path) =>
+    'exposure' in row ? { issue: issue(`${path}.exposure`, 'unknown-field') } : { row: { ...row, exposure: { currency: null, market: null } } },
+  )
+}
+
+/**
+ * v2 → v3 无损升级（只加字段，不改已有值）：
+ * - 每一行的 exposure 补 sector: null；每一行补 holding: null
+ * v2 行里本来就有 holding、exposure 里本来就有 sector 视为未知字段拒绝（v2 合约里没有）。
+ * exposure 不是对象时原样留给严格校验报错。
+ */
+function upgradeV2Raw(raw: Record<string, unknown>): Upgrade {
+  return upgradeRows(raw, 3, (row, path) => {
+    if ('holding' in row) return { issue: issue(`${path}.holding`, 'unknown-field') }
+    const exposure = row.exposure
+    if (isObj(exposure) && 'sector' in exposure) return { issue: issue(`${path}.exposure.sector`, 'unknown-field') }
+    return { row: { ...row, exposure: isObj(exposure) ? { ...exposure, sector: null } : exposure, holding: null } }
+  })
+}
+
 export type DowngradePlanResult =
   | { ok: true; value: Record<string, unknown> }
-  | { ok: false; reason: 'v2-only-data' | 'payload-too-large' }
+  | { ok: false; reason: 'v2-only-data' | 'v3-only-data' | 'payload-too-large' }
 
-/** 仅在 v2 新增信息都为空时生成旧客户端可解析的 v1；否则明确拒绝。 */
-export function downgradePlanDocumentToV1(doc: PlanDocument): DowngradePlanResult {
+/** 仅在 v3 新增信息都为空时生成 v2；否则明确拒绝，绝不静默删持仓或行业。 */
+export function downgradePlanDocumentToV2(doc: PlanDocument): DowngradePlanResult {
   let lossless = true
-  const allocation = (row: Allocation): Record<string, unknown> => {
-    if (row.exposure.currency !== null || row.exposure.market !== null) lossless = false
-    const { exposure: _exposure, ...rest } = row
+  const strip = (row: Allocation | ResearchPosition): Record<string, unknown> => {
+    if (row.holding !== null || row.exposure.sector !== null) lossless = false
+    const { holding: _holding, ...rest } = row
+    return { ...rest, exposure: { currency: row.exposure.currency, market: row.exposure.market } }
+  }
+  const value = {
+    ...doc,
+    schemaVersion: 2,
+    core: doc.core.map(strip),
+    research: doc.research.map(strip),
+    history: doc.history.map(record => ({
+      ...record,
+      snapshot: {
+        ...record.snapshot,
+        core: record.snapshot.core.map(strip),
+        research: record.snapshot.research.map(strip),
+      },
+    })),
+  }
+  if (!lossless) return { ok: false, reason: 'v3-only-data' }
+  if (utf8Len(JSON.stringify(value)) > MAX_PLAN_V2_BYTES) return { ok: false, reason: 'payload-too-large' }
+  return { ok: true, value }
+}
+
+/** 仅在 v2 / v3 新增信息都为空时生成旧客户端可解析的 v1；否则明确拒绝。 */
+export function downgradePlanDocumentToV1(doc: PlanDocument): DowngradePlanResult {
+  // 用可变盒装，避免回调里赋值后 TS 仍把字面量收窄成 1
+  const need = { v: 1 }
+  const bump = (n: 2 | 3): void => {
+    if (n > need.v) need.v = n
+  }
+  const strip = (row: Allocation | ResearchPosition): Record<string, unknown> => {
+    if (row.holding !== null || row.exposure.sector !== null) bump(3)
+    if (row.exposure.currency !== null || row.exposure.market !== null) bump(2)
+    const { exposure: _exposure, holding: _holding, ...rest } = row
     return rest
   }
   const research = (row: ResearchPosition): Record<string, unknown> => {
-    if (row.exposure.currency !== null || row.exposure.market !== null) lossless = false
-    if (row.candidateRef !== null && !['cn', 'hk', 'us'].includes(row.candidateRef.market)) lossless = false
-    const { exposure: _exposure, ...rest } = row
-    return rest
+    if (row.candidateRef !== null && !['cn', 'hk', 'us'].includes(row.candidateRef.market)) bump(2)
+    return strip(row)
   }
   const value = {
     ...doc,
     schemaVersion: 1,
-    core: doc.core.map(allocation),
+    core: doc.core.map(strip),
     research: doc.research.map(research),
     history: doc.history.map(record => ({
       ...record,
       snapshot: {
         ...record.snapshot,
-        core: record.snapshot.core.map(allocation),
+        core: record.snapshot.core.map(strip),
         research: record.snapshot.research.map(research),
       },
     })),
   }
-  if (!lossless) return { ok: false, reason: 'v2-only-data' }
+  if (need.v === 3) return { ok: false, reason: 'v3-only-data' }
+  if (need.v === 2) return { ok: false, reason: 'v2-only-data' }
   if (utf8Len(JSON.stringify(value)) > MAX_PLAN_BYTES) return { ok: false, reason: 'payload-too-large' }
   return { ok: true, value }
 }
@@ -595,7 +737,7 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   let inputBytes: number | null = null
   if (typeof input === 'string') {
     inputBytes = utf8Len(input)
-    if (inputBytes > MAX_PLAN_V2_BYTES) {
+    if (inputBytes > MAX_PLAN_V3_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
     }
     try {
@@ -609,7 +751,7 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
       const serialized = JSON.stringify(input)
       if (typeof serialized !== 'string') return { ok: false, issues: [issue('$', 'invalid-json')] }
       inputBytes = utf8Len(serialized)
-      if (inputBytes > MAX_PLAN_V2_BYTES) {
+      if (inputBytes > MAX_PLAN_V3_BYTES) {
         return { ok: false, issues: [issue('$', 'payload-too-large')] }
       }
     } catch {
@@ -618,20 +760,34 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   }
 
   if (!isObj(raw)) return { ok: false, issues: [issue('$', 'not-object')] }
-  if (raw.schemaVersion === 1) {
+  let docRaw: Record<string, unknown> = raw
+  // 逐级升级：v1 → v2 → v3；每一步只加字段（见 upgradeV1Raw / upgradeV2Raw）
+  if (docRaw.schemaVersion === 1) {
     if (inputBytes !== null && inputBytes > MAX_PLAN_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
     }
-    const upgraded = upgradeV1Raw(raw)
+    const upgraded = upgradeV1Raw(docRaw)
     if (!upgraded.ok) return { ok: false, issues: [upgraded.issue] }
-    raw = upgraded.value
-    if (utf8Len(JSON.stringify(raw)) > MAX_PLAN_V2_BYTES) {
+    docRaw = upgraded.value
+    if (utf8Len(JSON.stringify(docRaw)) > MAX_PLAN_V2_BYTES) {
       return { ok: false, issues: [issue('$', 'payload-too-large')] }
     }
-  } else if (raw.schemaVersion !== PLAN_SCHEMA_VERSION) {
+  }
+  if (docRaw.schemaVersion === 2) {
+    if (inputBytes !== null && inputBytes > MAX_PLAN_V2_BYTES) {
+      return { ok: false, issues: [issue('$', 'payload-too-large')] }
+    }
+    const upgraded = upgradeV2Raw(docRaw)
+    if (!upgraded.ok) return { ok: false, issues: [upgraded.issue] }
+    docRaw = upgraded.value
+    if (utf8Len(JSON.stringify(docRaw)) > MAX_PLAN_V3_BYTES) {
+      return { ok: false, issues: [issue('$', 'payload-too-large')] }
+    }
+  }
+  if (docRaw.schemaVersion !== PLAN_SCHEMA_VERSION) {
     return { ok: false, issues: [issue('schemaVersion', 'unsupported-schema')] }
   }
-  if (!isObj(raw)) return { ok: false, issues: [issue('$', 'not-object')] }
+  const parsedRaw = docRaw
 
   const topKeys = [
     'schemaVersion',
@@ -655,39 +811,39 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     'migration',
     'notifications',
   ] as const
-  if (!expectKeys(raw, topKeys, '$', issues)) return { ok: false, issues }
+  if (!expectKeys(parsedRaw, topKeys, '$', issues)) return { ok: false, issues }
 
-  if (typeof raw.id !== 'string' || !ID_RE.test(raw.id)) issues.push(issue('id', 'invalid-id'))
+  if (typeof parsedRaw.id !== 'string' || !ID_RE.test(parsedRaw.id)) issues.push(issue('id', 'invalid-id'))
   if (
-    typeof raw.localRevision !== 'number' ||
-    !Number.isInteger(raw.localRevision) ||
-    raw.localRevision < 1 ||
-    !Number.isSafeInteger(raw.localRevision)
+    typeof parsedRaw.localRevision !== 'number' ||
+    !Number.isInteger(parsedRaw.localRevision) ||
+    parsedRaw.localRevision < 1 ||
+    !Number.isSafeInteger(parsedRaw.localRevision)
   ) {
     issues.push(issue('localRevision', 'invalid-revision'))
   }
-  if (!isInstant(raw.createdAt)) issues.push(issue('createdAt', 'invalid-instant'))
-  if (!isInstant(raw.updatedAt)) issues.push(issue('updatedAt', 'invalid-instant'))
+  if (!isInstant(parsedRaw.createdAt)) issues.push(issue('createdAt', 'invalid-instant'))
+  if (!isInstant(parsedRaw.updatedAt)) issues.push(issue('updatedAt', 'invalid-instant'))
 
-  if (!isObj(raw.wizard) || !expectKeys(raw.wizard, ['nextStep', 'completed', 'skippedSteps'], 'wizard', issues)) {
+  if (!isObj(parsedRaw.wizard) || !expectKeys(parsedRaw.wizard, ['nextStep', 'completed', 'skippedSteps'], 'wizard', issues)) {
     return { ok: false, issues: issues.length ? issues : [issue('wizard', 'invalid')] }
   }
-  const step = raw.wizard.nextStep
+  const step = parsedRaw.wizard.nextStep
   if (step !== 1 && step !== 2 && step !== 3 && step !== 4) issues.push(issue('wizard.nextStep', 'invalid-step'))
-  if (typeof raw.wizard.completed !== 'boolean') issues.push(issue('wizard.completed', 'invalid-boolean'))
+  if (typeof parsedRaw.wizard.completed !== 'boolean') issues.push(issue('wizard.completed', 'invalid-boolean'))
   if (
-    !Array.isArray(raw.wizard.skippedSteps) ||
-    !raw.wizard.skippedSteps.every((s: unknown) => s === 1 || s === 2 || s === 3 || s === 4)
+    !Array.isArray(parsedRaw.wizard.skippedSteps) ||
+    !parsedRaw.wizard.skippedSteps.every((s: unknown) => s === 1 || s === 2 || s === 3 || s === 4)
   ) {
     issues.push(issue('wizard.skippedSteps', 'invalid-steps'))
   }
 
   let assessment: PlanDocument['assessment'] = null
-  if (raw.assessment !== null) {
-    if (!isObj(raw.assessment) || !expectKeys(raw.assessment, ['questionnaireVersion', 'rulesVersion', 'answers', 'assessedAt', 'selectedRoute', 'importedAt'], 'assessment', issues)) {
+  if (parsedRaw.assessment !== null) {
+    if (!isObj(parsedRaw.assessment) || !expectKeys(parsedRaw.assessment, ['questionnaireVersion', 'rulesVersion', 'answers', 'assessedAt', 'selectedRoute', 'importedAt'], 'assessment', issues)) {
       return { ok: false, issues }
     }
-    const a = raw.assessment
+    const a = parsedRaw.assessment
     if (typeof a.questionnaireVersion !== 'number' || !Number.isInteger(a.questionnaireVersion) || a.questionnaireVersion < 1) {
       issues.push(issue('assessment.questionnaireVersion', 'invalid-version'))
     }
@@ -712,13 +868,13 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     }
   }
 
-  if (!isObj(raw.funding)) {
+  if (!isObj(parsedRaw.funding)) {
     issues.push(issue('funding', 'invalid'))
     return { ok: false, issues }
   }
   if (
     !expectKeys(
-      raw.funding,
+      parsedRaw.funding,
       [
         'monthlyNecessaryExpense',
         'emergencyMonths',
@@ -735,7 +891,7 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   ) {
     return { ok: false, issues }
   }
-  const f = raw.funding
+  const f = parsedRaw.funding
   const monthlyNecessaryExpense = f.monthlyNecessaryExpense === null ? null : parseMoney(f.monthlyNecessaryExpense, 'funding.monthlyNecessaryExpense', issues)
   if (f.monthlyNecessaryExpense !== null && !monthlyNecessaryExpense) return { ok: false, issues }
   if (
@@ -759,10 +915,10 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   const legacyAnnualExpense = f.legacyAnnualExpense === null ? null : parseMoney(f.legacyAnnualExpense, 'funding.legacyAnnualExpense', issues)
   if (f.legacyAnnualExpense !== null && !legacyAnnualExpense) return { ok: false, issues }
 
-  if (!isObj(raw.limits) || !expectKeys(raw.limits, ['researchCapBps', 'singleStockCapBps', 'confirmedAt', 'increaseAcknowledgedAt'], 'limits', issues)) {
+  if (!isObj(parsedRaw.limits) || !expectKeys(parsedRaw.limits, ['researchCapBps', 'singleStockCapBps', 'confirmedAt', 'increaseAcknowledgedAt'], 'limits', issues)) {
     return { ok: false, issues }
   }
-  const lim = raw.limits
+  const lim = parsedRaw.limits
   if (
     lim.researchCapBps !== null &&
     !(typeof lim.researchCapBps === 'number' && Number.isInteger(lim.researchCapBps) && lim.researchCapBps >= 0 && lim.researchCapBps <= 2000)
@@ -788,78 +944,78 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     issues.push(issue('limits.increaseAcknowledgedAt', 'required-for-high-cap'))
   }
 
-  if (!Array.isArray(raw.core) || !Array.isArray(raw.research)) {
+  if (!Array.isArray(parsedRaw.core) || !Array.isArray(parsedRaw.research)) {
     issues.push(issue('core', 'invalid-array'))
     return { ok: false, issues }
   }
-  if (raw.core.length + raw.research.length > 200) {
+  if (parsedRaw.core.length + parsedRaw.research.length > 200) {
     issues.push(issue('core', 'too-many-rows'))
     return { ok: false, issues }
   }
   const core: Allocation[] = []
-  for (let i = 0; i < raw.core.length; i++) {
-    const row = parseAllocation(raw.core[i], `core[${i}]`, issues, today)
+  for (let i = 0; i < parsedRaw.core.length; i++) {
+    const row = parseAllocation(parsedRaw.core[i], `core[${i}]`, issues, today)
     if (!row) return { ok: false, issues }
     core.push(row)
   }
   const research: ResearchPosition[] = []
-  for (let i = 0; i < raw.research.length; i++) {
-    const row = parseResearch(raw.research[i], `research[${i}]`, issues, today)
+  for (let i = 0; i < parsedRaw.research.length; i++) {
+    const row = parseResearch(parsedRaw.research[i], `research[${i}]`, issues, today)
     if (!row) return { ok: false, issues }
     research.push(row)
   }
   if (!uniqueIds(core.map(c => c.id), 'core', issues)) return { ok: false, issues }
   if (!uniqueIds(research.map(c => c.id), 'research', issues)) return { ok: false, issues }
 
-  const coreTotalOnly = raw.coreTotalOnly === null ? null : parseMark(raw.coreTotalOnly, 'coreTotalOnly', issues, today)
-  if (raw.coreTotalOnly !== null && !coreTotalOnly) return { ok: false, issues }
+  const coreTotalOnly = parsedRaw.coreTotalOnly === null ? null : parseMark(parsedRaw.coreTotalOnly, 'coreTotalOnly', issues, today)
+  if (parsedRaw.coreTotalOnly !== null && !coreTotalOnly) return { ok: false, issues }
   if (core.length > 0 && coreTotalOnly !== null) {
     issues.push(issue('coreTotalOnly', 'mutex-with-core'))
     return { ok: false, issues }
   }
-  const researchTotalOnly = raw.researchTotalOnly === null ? null : parseMark(raw.researchTotalOnly, 'researchTotalOnly', issues, today)
-  if (raw.researchTotalOnly !== null && !researchTotalOnly) return { ok: false, issues }
+  const researchTotalOnly = parsedRaw.researchTotalOnly === null ? null : parseMark(parsedRaw.researchTotalOnly, 'researchTotalOnly', issues, today)
+  if (parsedRaw.researchTotalOnly !== null && !researchTotalOnly) return { ok: false, issues }
   if (research.length > 0 && researchTotalOnly !== null) {
     issues.push(issue('researchTotalOnly', 'mutex-with-research'))
     return { ok: false, issues }
   }
-  if (raw.researchCompleteAt !== null && !isInstant(raw.researchCompleteAt)) {
+  if (parsedRaw.researchCompleteAt !== null && !isInstant(parsedRaw.researchCompleteAt)) {
     issues.push(issue('researchCompleteAt', 'invalid-instant'))
   }
 
-  const review = raw.review === null ? null : parsePlanReview(raw.review, 'review', issues)
-  if (raw.review !== null && !review) return { ok: false, issues }
+  const review = parsedRaw.review === null ? null : parsePlanReview(parsedRaw.review, 'review', issues)
+  if (parsedRaw.review !== null && !review) return { ok: false, issues }
 
-  if (!Array.isArray(raw.contributions) || raw.contributions.length > 30) {
+  if (!Array.isArray(parsedRaw.contributions) || parsedRaw.contributions.length > 30) {
     issues.push(issue('contributions', 'too-many'))
     return { ok: false, issues }
   }
   const contributions: Contribution[] = []
-  for (let i = 0; i < raw.contributions.length; i++) {
-    const row = parseContribution(raw.contributions[i], `contributions[${i}]`, issues)
+  for (let i = 0; i < parsedRaw.contributions.length; i++) {
+    const row = parseContribution(parsedRaw.contributions[i], `contributions[${i}]`, issues)
     if (!row) return { ok: false, issues }
     contributions.push(row)
   }
   if (!uniqueIds(contributions.map(c => c.id), 'contributions', issues)) return { ok: false, issues }
 
-  if (!Array.isArray(raw.history) || raw.history.length > 100) {
+  if (!Array.isArray(parsedRaw.history) || parsedRaw.history.length > 100) {
     issues.push(issue('history', 'too-many'))
     return { ok: false, issues }
   }
   const history: ReviewRecord[] = []
-  for (let i = 0; i < raw.history.length; i++) {
-    const row = parseHistory(raw.history[i], `history[${i}]`, issues, today)
+  for (let i = 0; i < parsedRaw.history.length; i++) {
+    const row = parseHistory(parsedRaw.history[i], `history[${i}]`, issues, today)
     if (!row) return { ok: false, issues }
     history.push(row)
   }
 
-  if (!Array.isArray(raw.annualReviews) || raw.annualReviews.length > 20) {
+  if (!Array.isArray(parsedRaw.annualReviews) || parsedRaw.annualReviews.length > 20) {
     issues.push(issue('annualReviews', 'too-many'))
     return { ok: false, issues }
   }
   const annualReviews: AnnualReview[] = []
-  for (let i = 0; i < raw.annualReviews.length; i++) {
-    const row = parseAnnual(raw.annualReviews[i], `annualReviews[${i}]`, issues)
+  for (let i = 0; i < parsedRaw.annualReviews.length; i++) {
+    const row = parseAnnual(parsedRaw.annualReviews[i], `annualReviews[${i}]`, issues)
     if (!row) return { ok: false, issues }
     annualReviews.push(row)
   }
@@ -867,11 +1023,11 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
   if (!uniqueIds(allIds, 'history+annualReviews', issues)) return { ok: false, issues }
 
   let migration: PlanDocument['migration'] = null
-  if (raw.migration !== null) {
-    if (!isObj(raw.migration) || !expectKeys(raw.migration, ['confirmedAt', 'legacy', 'start'], 'migration', issues)) {
+  if (parsedRaw.migration !== null) {
+    if (!isObj(parsedRaw.migration) || !expectKeys(parsedRaw.migration, ['confirmedAt', 'legacy', 'start'], 'migration', issues)) {
       return { ok: false, issues }
     }
-    const migrationRaw = raw.migration as Record<string, unknown>
+    const migrationRaw = parsedRaw.migration as Record<string, unknown>
     if (!isInstant(migrationRaw.confirmedAt)) issues.push(issue('migration.confirmedAt', 'invalid-instant'))
     const parseSrc = (key: 'legacy' | 'start'): { fingerprint: string; imported: boolean } | null => {
       const src = migrationRaw[key]
@@ -897,10 +1053,10 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     }
   }
 
-  if (!isObj(raw.notifications) || !expectKeys(raw.notifications, ['ownerWeeklyEnabled'], 'notifications', issues)) {
+  if (!isObj(parsedRaw.notifications) || !expectKeys(parsedRaw.notifications, ['ownerWeeklyEnabled'], 'notifications', issues)) {
     return { ok: false, issues }
   }
-  if (typeof raw.notifications.ownerWeeklyEnabled !== 'boolean') {
+  if (typeof parsedRaw.notifications.ownerWeeklyEnabled !== 'boolean') {
     issues.push(issue('notifications.ownerWeeklyEnabled', 'invalid-boolean'))
   }
 
@@ -908,14 +1064,14 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
 
   const value: PlanDocument = {
     schemaVersion: PLAN_SCHEMA_VERSION,
-    id: raw.id as string,
-    localRevision: raw.localRevision as number,
-    createdAt: raw.createdAt as Instant,
-    updatedAt: raw.updatedAt as Instant,
+    id: parsedRaw.id as string,
+    localRevision: parsedRaw.localRevision as number,
+    createdAt: parsedRaw.createdAt as Instant,
+    updatedAt: parsedRaw.updatedAt as Instant,
     wizard: {
-      nextStep: raw.wizard.nextStep as 1 | 2 | 3 | 4,
-      completed: raw.wizard.completed as boolean,
-      skippedSteps: [...(raw.wizard.skippedSteps as (1 | 2 | 3 | 4)[])],
+      nextStep: parsedRaw.wizard.nextStep as 1 | 2 | 3 | 4,
+      completed: parsedRaw.wizard.completed as boolean,
+      skippedSteps: [...(parsedRaw.wizard.skippedSteps as (1 | 2 | 3 | 4)[])],
     },
     assessment,
     funding: {
@@ -938,13 +1094,13 @@ export function parsePlanDocument(input: unknown, today?: Day): ParsePlanResult 
     coreTotalOnly,
     research,
     researchTotalOnly,
-    researchCompleteAt: raw.researchCompleteAt as Instant | null,
+    researchCompleteAt: parsedRaw.researchCompleteAt as Instant | null,
     review,
     contributions,
     history,
     annualReviews,
     migration,
-    notifications: { ownerWeeklyEnabled: raw.notifications.ownerWeeklyEnabled as boolean },
+    notifications: { ownerWeeklyEnabled: parsedRaw.notifications.ownerWeeklyEnabled as boolean },
   }
   return { ok: true, value }
 }

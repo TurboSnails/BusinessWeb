@@ -288,7 +288,8 @@ function mapHoldings(rows: LegacyRow[]): {
       relativeBandBps,
       mark,
       riskTags: [],
-      exposure: { currency: null, market: null },
+      exposure: { currency: null, market: null, sector: null },
+      holding: null,
     })
   })
   return { holdings, skipped, warnings }

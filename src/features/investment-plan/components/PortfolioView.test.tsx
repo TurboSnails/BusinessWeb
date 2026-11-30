@@ -7,7 +7,7 @@ import { PortfolioView } from './PortfolioView'
 afterEach(() => cleanup())
 
 const NOW = '2026-11-14T12:00:00.000Z'
-const row = (id: string, label: string, amount: string, exposure: Exposure = { currency: null, market: null }): Allocation => ({
+const row = (id: string, label: string, amount: string, exposure: Exposure = { currency: null, market: null, sector: null }): Allocation => ({
   id,
   label,
   targetBps: null,
@@ -15,6 +15,7 @@ const row = (id: string, label: string, amount: string, exposure: Exposure = { c
   mark: { value: { currency: 'CNY', amount }, asOf: '2026-11-01', source: 'manual', verifiedAt: NOW },
   riskTags: [],
   exposure,
+  holding: null,
 })
 
 describe('PortfolioView', () => {

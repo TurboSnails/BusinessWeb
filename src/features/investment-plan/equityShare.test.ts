@@ -10,10 +10,10 @@ const mark = (amount: string | null, asOf: string | null = '2026-11-28'): Mark =
   verifiedAt: amount == null || !asOf ? null : NOW,
 })
 const core = (label: string, amount: string | null, riskTags: string[] = []): Allocation => ({
-  id: label, label, targetBps: null, relativeBandBps: null, mark: mark(amount), riskTags, exposure: { currency: null, market: null },
+  id: label, label, targetBps: null, relativeBandBps: null, mark: mark(amount), riskTags, exposure: { currency: null, market: null, sector: null }, holding: null,
 })
 const research = (label: string, amount: string | null): ResearchPosition => ({
-  id: label, label, mark: mark(amount), instrument: null, candidateRef: null, riskTags: [], exposure: { currency: null, market: null },
+  id: label, label, mark: mark(amount), instrument: null, candidateRef: null, riskTags: [], exposure: { currency: null, market: null, sector: null }, holding: null,
 })
 
 describe('classifyAllocation', () => {

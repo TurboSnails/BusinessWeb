@@ -157,7 +157,8 @@ describe('复制进已有计划', () => {
           relativeBandBps: null,
           mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
           riskTags: [],
-          exposure: { currency: null, market: null },
+          exposure: { currency: null, market: null, sector: null },
+          holding: null,
         },
       ],
     }

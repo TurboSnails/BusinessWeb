@@ -30,8 +30,8 @@ describe('parsePlanDocument', () => {
       verifiedAt: NOW,
     }
     doc.core = [
-      { id: 'a', label: 'A', targetBps: 5000, relativeBandBps: 2500, mark, riskTags: [], exposure: { currency: null, market: null } },
-      { id: 'a', label: 'B', targetBps: 5000, relativeBandBps: 2500, mark, riskTags: [], exposure: { currency: null, market: null } },
+      { id: 'a', label: 'A', targetBps: 5000, relativeBandBps: 2500, mark, riskTags: [], exposure: { currency: null, market: null, sector: null }, holding: null },
+      { id: 'a', label: 'B', targetBps: 5000, relativeBandBps: 2500, mark, riskTags: [], exposure: { currency: null, market: null, sector: null }, holding: null },
     ]
     expect(parsePlanDocument(doc).ok).toBe(false)
   })
@@ -45,8 +45,8 @@ describe('parsePlanDocument', () => {
       verifiedAt: NOW,
     }
     doc.core = [
-      { id: 'a', label: 'A', targetBps: 3000, relativeBandBps: 2500, mark, riskTags: [], exposure: { currency: null, market: null } },
-      { id: 'b', label: 'B', targetBps: 3000, relativeBandBps: 2500, mark, riskTags: [], exposure: { currency: null, market: null } },
+      { id: 'a', label: 'A', targetBps: 3000, relativeBandBps: 2500, mark, riskTags: [], exposure: { currency: null, market: null, sector: null }, holding: null },
+      { id: 'b', label: 'B', targetBps: 3000, relativeBandBps: 2500, mark, riskTags: [], exposure: { currency: null, market: null, sector: null }, holding: null },
     ]
     expect(parsePlanDocument(doc).ok).toBe(true)
   })
@@ -70,7 +70,8 @@ describe('parsePlanDocument', () => {
         relativeBandBps: 2500,
         mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
         riskTags: [],
-        exposure: { currency: null, market: null },
+        exposure: { currency: null, market: null, sector: null },
+        holding: null,
       },
     ]
     doc.coreTotalOnly = { value: { currency: 'CNY', amount: '1.00' }, asOf: '2026-11-01', source: 'manual', verifiedAt: NOW }

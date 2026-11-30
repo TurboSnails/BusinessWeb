@@ -248,6 +248,69 @@ const combinedStrategySpec = {
   }),
 }
 
+// ---------------------------------------------------------------- 统一汇率表
+
+// 生产脚本 scripts/fx-rates.mjs 传入 asOf（美元的数据日）、source（本次实际用到的来源）与 status
+const fxSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 3, currency: 'CNY', indent: 0,
+  units: {
+    'rates.*.cny': 'CNY（1 单位该币种折合人民币）',
+    'rates.*.date': 'YYYY-MM-DD（该币种汇率的公布日）',
+    'pairs.*.rate': '1 单位前一币种折合后一币种',
+    'history.series.*[]': 'CNY（人民币汇率中间价，与 history.dates 同位置）',
+    'checks[].diff': 'ratio（第二来源 ÷ 主来源 − 1）',
+  },
+  derive: body => ({
+    asOf: body?.rates?.USD?.date ?? null,
+    source: [{ id: 'cfets-ccpr', url: 'https://www.chinamoney.com.cn/chinese/bkccpr/', fetchedAt: null }],
+    status: 'complete',
+  }),
+}
+
+// ---------------------------------------------------------------- QDII / 跨境基金日更
+
+// 生产脚本 scripts/qdii-funds.mjs 传入 asOf（最新场内收盘日）、source 与 status
+const qdiiFundsSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 3, currency: 'CNY', indent: 0,
+  units: {
+    'funds[].latest.close': 'CNY（场内收盘价）',
+    'funds[].latest.iopv': 'CNY（收盘时基金份额参考净值）',
+    'funds[].latest.nav': 'CNY（单位净值）',
+    'funds[].latest.premium': 'ratio（同一估值日：收盘 ÷ 净值 − 1）',
+    'funds[].latest.premiumIopv': 'ratio（收盘 ÷ IOPV − 1）',
+    'funds[].latest.navPremium': 'ratio（收盘 ÷ 最新已公布净值 − 1）',
+    'funds[].history[]': '[YYYY-MM-DD, 收盘 CNY, 单位净值 CNY, 同日溢价 ratio, 收盘 IOPV CNY]',
+  },
+  derive: body => ({
+    asOf: maxIsoDate((body?.funds ?? []).map(f => f?.latest?.date)),
+    source: [
+      { id: 'tencent-quote', url: 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get', fetchedAt: null },
+      { id: 'eastmoney-fund-nav', url: 'https://api.fund.eastmoney.com/f10/lsjz', fetchedAt: null },
+    ],
+    status: (body?.failures ?? []).length ? 'partial' : 'complete',
+  }),
+}
+
+// ---------------------------------------------------------------- 分红与拆股
+
+// 每天轮换刷新一部分：asOf 取最旧的核对日（生产脚本 scripts/corporate-actions.mjs 传入），超过 10 天说明轮换停了
+const corporateActionsSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'days', expectedLagDays: 10, currency: null, indent: 0,
+  units: {
+    'securities.*.s[]': '[YYYY-MM-DD 除权日, 分子, 分母]（1 股变 分子/分母 股）',
+    'securities.*.d[]': '[YYYY-MM-DD 除息日, 每股金额（ccy 币种，已按之后拆股调整）]',
+    'securities.*.ttm': '每股金额（ccy 币种，近 365 天合计）',
+    'securities.*.checkedAt': 'YYYY-MM-DD（最近一次成功核对日；兼容旧字段）',
+    'securities.*.lastSuccessfulAt': 'YYYY-MM-DD（最近一次成功拉取；失败不推进）',
+    'securities.*.attemptedAt': 'YYYY-MM-DD（最近一次尝试，含失败）',
+  },
+  derive: body => ({
+    asOf: body?.coverage?.oldestCheck ?? null,
+    source: [{ id: 'yahoo-chart-events', url: 'https://query1.finance.yahoo.com/v8/finance/chart/', fetchedAt: null }],
+    status: 'complete',
+  }),
+}
+
 // ---------------------------------------------------------------- 注册表
 
 const EXACT = {
@@ -264,6 +327,9 @@ const EXACT = {
   'dcf-prefill.json': dcfPrefillSpec,
   'dcf-auto.json': dcfAutoSpec,
   'combined-strategy.json': combinedStrategySpec,
+  'fx.json': fxSpec,
+  'qdii-funds.json': qdiiFundsSpec,
+  'corporate-actions.json': corporateActionsSpec,
   // A 股三方平台页签（开盘啦、同花顺、今天几星、中国市场、短线情绪、ETF）：规则在 dataset-specs-cn-tabs.mjs
   ...CN_TAB_EXACT,
 }
