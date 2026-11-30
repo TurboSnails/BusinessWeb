@@ -173,19 +173,20 @@ export const VERIFIED: VerifiedItem[] = [
     explain: '国内社区最流行的写法：在沪深 300、创业板、纳指、黄金四只 ETF 里，每天收盘看过去 25 个交易日谁涨得最稳最快（走势斜率 × 拟合度），第二天收盘全仓换到最强的那一只；四只都在走弱就换成国债。一次只持一只，平均每年换 17 次。',
     pros: [
       '2006–2026 年化 25.70%、最大回撤 −38.34%，持有沪深 300 只有 9.03% / −72.04%，五只等权 11.12% / −44.84%；事先写定的进攻型门槛与稳健性全部通过。',
-      '不是偶然：再晚一天换仓 21.82%、成本翻倍 21.47%，随机挪动换仓时点 p 0.0002；去掉纳指或黄金、只在两只 A 股指数间轮动仍远高于持有。',
+      '不是偶然：再晚一天换仓 21.82%、成本翻倍 21.47%，随机挪动换仓时点 p 0.0002；去掉纳指或黄金、只在两只 A 股指数间轮动仍远高于持有（但那仍是在同一个事后挑过的池子里删资产；换成事先写定的池子就不成立，见 L-099）。',
       '近期仍有效：2015 年起 24.12% 对持有 3.49%，2020 年起 21.29% 对 2.32%；换成真实 ETF 价格（2013-09 起）25.16% / −28.16%。',
     ],
     reasons: [
       '资产池是社区事后挑的：大家选这四只，正是因为它们过去轮流走出过大行情；数据也都被站内其他研究看过，只能判「历史未证伪」，不是样本外确认。',
+      '换池复核没通过（L-099）：同一规则一个参数不改，换到美国 SPY / QQQ / EFA / GLD 上年化 7.70%，不如一直持有 SPY 的 10.72%；换到按「每类上市最早」机械选出的 A 股池（上证 50 / 恒生 / 黄金）上 9.71%，只比持有沪深 300 多 0.7 个百分点，2015 年起反而落后。把 21 只人民币资产的全部 5,985 种 4 只组合都跑一遍，这四只排第 1；2015 年起多数组合连自己池子的等权都跑不赢。也就是说，25.7% 主要来自池子挑得好，不是规则本身在别处也灵。',
       '和综合策略不是一回事：综合策略只决定美股放多少，这是人民币资金的跨资产轮动，口径不同，不能直接拼进去。',
       '很激进，也不是年年赢：单只全仓、年化波动约 24%，最大回撤 −38% 比综合策略深得多；2009 年只涨 14.6%（沪深 300 涨 98.6%），2024 年只涨 1.6%（持有 18.2%），2026 年至今 −11.5%。',
       '纳指 ETF 溢价是真实风险：513100 在 2025 年几乎全年、2026 年大部分时间暂停申购，2026 年平均溢价 9.4%、最高 25%；回测里真实 ETF 版本有一部分收益来自溢价扩大，以后可能亏回去。',
       '优势在缩小：2023 年起对五只等权只领先约 4 个百分点；文献更看好的 12 个月动量版本时点检验不显著，与「A 股短期反转」的学术结论相反，原因还说不清。',
     ],
-    adviceTag: '建议建影子记录（待你决定）',
-    advice: '目前站内 A 股唯一通过的进攻型写法，值得前推跟踪；建议从 2026-12 起每日记录信号与四只 ETF 的真实收益（含纳指溢价），一年后复盘，要你点头才建。现在不改任何仓位规则；真要用，先只拿一小部分 A 股仓位试，并避开溢价高时买纳指 ETF。',
-    shadow: '暂不建，等你决定。草案：2026-12 至 2027-11 每个 A 股交易日记录四只 ETF 的 25 日读数、当日入选、次日持仓，用 510300、159915、513100（记录溢价）、518880、511010 的真实收盘算收益，对比持有沪深 300 与五只等权，2027-12 复盘；判定条件在第一笔数据前写定。',
+    adviceTag: '换池不成立，预期大幅打折',
+    advice: 'L-099 发现换成事先写定的资产池后这条规则不再成立，原池在所有 5,985 种组合里排第一，属于典型的事后挑选；我收回「建前推记录」的建议，不建议照做。它的历史判定（预注册门槛全过）不改，留在本页供参考；若仍想试，只拿很小一部分 A 股仓位，并避开纳指 ETF 溢价高的时候。',
+    shadow: '不建（换池复核不成立，见研究中「ETF 动量轮动换一组资产还灵吗」L-099）。',
   },
   {
     id: 'calendar-cn',
@@ -313,7 +314,7 @@ export default function VerifiedStrategies(): JSX.Element {
                     <span className="vf-muted"> {x.ledger}</span>
                   </th>
                   <td>{x.role}</td>
-                  <td><span className={`vf-tag vf-tag--${x.id === 'refill' || x.id === 'etf-rotation' ? 'go' : x.id === 'mf' ? 'no' : 'wait'}`}>{x.adviceTag}</span></td>
+                  <td><span className={`vf-tag vf-tag--${x.id === 'refill' ? 'go' : x.id === 'mf' || x.id === 'etf-rotation' ? 'no' : 'wait'}`}>{x.adviceTag}</span></td>
                 </tr>
               ))}
             </tbody>
@@ -352,7 +353,7 @@ export default function VerifiedStrategies(): JSX.Element {
         <section className="ss-section vf-step" aria-labelledby="verified-advice-title" data-testid="verified-advice">
           <h2 id="verified-advice-title"><span className="vf-step__no">3</span>建议</h2>
           <div className="vf-advice">
-            <p className="vf-advice__head"><span className={`vf-tag vf-tag--${item.id === 'refill' || item.id === 'etf-rotation' ? 'go' : item.id === 'mf' ? 'no' : 'wait'}`}>{item.adviceTag}</span></p>
+            <p className="vf-advice__head"><span className={`vf-tag vf-tag--${item.id === 'refill' ? 'go' : item.id === 'mf' || item.id === 'etf-rotation' ? 'no' : 'wait'}`}>{item.adviceTag}</span></p>
             <p className="ss-p">{item.advice}</p>
             <p className="ss-p"><strong>影子记录：</strong>{item.shadow}</p>
             {item.id === 'refill' && <RefillShadowRecord />}
