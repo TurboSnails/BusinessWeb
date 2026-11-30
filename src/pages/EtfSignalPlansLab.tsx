@@ -112,7 +112,7 @@ export default function EtfSignalPlansLab(): JSX.Element {
     <Page title="三方案回测（实验）">
       <PageToolbar note="创业板择时 / 沪深300择时 / 纯MACD 的研究口径回测。独立实验页，不并入网格主流程；不发提醒。" />
       <Callout tone="warn" title="观察中 · 不是买卖指令">
-        满仓进出、单边 0.1% 成本、前 120 根预热。日线与择时比值一律用腾讯后复权数据。逐年=自然年单独回测（不足 120 交易日不计）；年化需满一年；卡玛=年化÷|最大回撤|。历史统计不代表未来。
+        满仓进出、单边 0.1% 成本、前 120 根预热。日线与择时比值一律用腾讯日线按分红比例复权（2026-11-30 起；此前为后复权，即加法复权，2026 年有 6 / 8 天择时读数与比例复权相反，见 L-095）。逐年=自然年单独回测（不足 120 交易日不计）；年化需满一年；卡玛=年化÷|最大回撤|。历史统计不代表未来。
       </Callout>
       <form className="lab-hub-links lab-hub-links--center" onSubmit={e => { e.preventDefault(); run() }}>
         <label>代码 <input value={input} onChange={e => setInput(e.target.value)} maxLength={6} inputMode="numeric" /></label>

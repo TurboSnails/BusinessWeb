@@ -1,18 +1,32 @@
 // 第 ② 步：影子运行。每个工作日收盘后记录一次冻结名单（universe.json）上「择时＋只认金叉」的状态，只存档，不在网站展示。
 // 输出：data-raw/etf-timing-shadow/<YYYY-MM-DD>.json（以最近交易日命名，节假日重跑覆盖同一文件），并刷新 public/data/etf-timing.json（实验页与择时观察邮件读取）。
-// 数据：腾讯前复权日线为主；腾讯拦截（GitHub 机器常见）时回落东财前复权日线（fqt=1），每只记录 src。
+// 数据：腾讯日线为主；腾讯拦截（GitHub 机器常见）时回落东财日线，每只记录 src。
+// 复权（2026-11-30 起，L-095 修复，见 docs/research/etf-adjust-audit-2026-11-30/FIX-NOTES.md）：前复权是减法复权，
+// 有分红 / 拆分的 ETF（adjust-events.json，或存档收盘与新取前复权对不上的）多取一份不复权日线，用 proportionalFromPair 合成
+// 按分红比例复权，记 adjust: 'tr'；其余 ETF 前复权 = 不复权 = 比例复权，只取前复权，记 adjust: 'qfq'。已写入的快照不改。
+// 腾讯每段最多回 640 根：分段 2 年一段，并断言每段未触顶、相邻两根相隔不超过 15 个自然日。
 // 单只两个源都失败记入 missing，不中断。新浪日线不复权（分红日跳空会造成假死叉），不作备用。历史统计，不构成投资建议。
 // 日期对齐：asOf = 三只基准最后日期中最早的一个；每只 ETF 截到 asOf，最后一根不是 asOf 的算缺失（不把别的日子的状态记成这一天）。
 // 完整性：已完整的快照冻结不改；最终快照不完整时退出码 3（工作流照常提交，最后一步失败，数据巡检告警）。
 import fs from 'node:fs'
 import { ratioTiming, timingGold } from './strategies.mjs'
 import { publish } from './publish.mjs'
-import { EM_KLINE_HOSTS, alignBars, commonAsOf, eastmoneyUrl, isComplete, parseEastmoney, shouldOverwrite, snapshotExitCode } from './sources.mjs'
+import {
+  EM_KLINE_HOSTS, alignBars, archiveCloses, assertContinuous, assertSegmentComplete, commonAsOf, eastmoneyUrl, isComplete, needsProportional,
+  parseEastmoney, proportionalFromPair, shouldOverwrite, snapshotExitCode, tencentSegments,
+} from './sources.mjs'
 import { recordParallel } from './lowvol-parallel.mjs'
 import { isTradingDay } from '../../lib/trading-calendar.mjs'
 
 const here = new URL('.', import.meta.url).pathname
 const universe = JSON.parse(fs.readFileSync(here + 'universe.json', 'utf8'))
+// 分红送配表（L-095 冻结，截至 2026-11-27）：决定哪些 ETF 要合成比例复权；拆分比例直接传给 proportionalFromPair
+const ADJUST_EVENTS = JSON.parse(fs.readFileSync(here + 'adjust-events.json', 'utf8'))
+const SHADOW_DIR = 'data-raw/etf-timing-shadow'
+// 存档快照记下的逐日收盘：与新取的前复权对不上，说明之后发生了新的分红 / 拆分（分红表之外的新事件靠它发现）
+const ARCHIVE = archiveCloses(fs.existsSync(SHADOW_DIR)
+  ? fs.readdirSync(SHADOW_DIR).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).map((f) => JSON.parse(fs.readFileSync(`${SHADOW_DIR}/${f}`, 'utf8')))
+  : [])
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 // 整轮抓取的时间预算：GitHub 任务限时 45 分钟，超时被杀会连已取到的一起丢掉，所以到点就停下保存已有结果
 const DEADLINE = Date.now() + 25 * 60_000
@@ -37,32 +51,45 @@ async function getJson(url, headers = {}, retries = 1) {
 }
 const sym = (c) => (/^(5|6)/.test(c) ? 'sh' : 'sz') + c
 const clean = (list) => list.sort((a, b) => a.date.localeCompare(b.date)).filter((b) => b.open > 0 && b.close > 0 && b.date <= bjToday && !(beforeClose && b.date === bjToday))
-async function tencentBars(code) {
-  const out = new Map(); const end = new Date().getFullYear()
-  for (let y = 2010; y <= end; y += 3) {
-    const host = y % 2 ? 'https://proxy.finance.qq.com/ifzqgtimg' : 'https://web.ifzq.gtimg.cn'
-    // 结束日期不能写到未来：腾讯在结束日晚于今天时只返回到昨天（2026-11-17 实测），所以最多截到北京当天
-    const stop = `${y + 2}-12-31` < bjToday ? `${y + 2}-12-31` : bjToday
-    const url = `${host}/appstock/app/fqkline/get?param=${sym(code)},day,${y}-01-01,${stop},1000,qfq`
+// 数据本身有问题（触顶、缺口、两份对不上），不是被拦截：不计入腾讯连续失败次数
+const dataIssue = (fn) => { try { return fn() } catch (e) { e.dataIssue = true; throw e } }
+// kind：'qfq' 前复权 / 'raw' 不复权。每 2 年一段（约 490 根，腾讯每段上限 640 根），结束日期最多截到北京当天
+async function tencentBars(code, kind = 'qfq') {
+  const out = new Map()
+  for (const [i, [from, to]] of tencentSegments(2010, bjToday).entries()) {
+    const host = i % 2 ? 'https://proxy.finance.qq.com/ifzqgtimg' : 'https://web.ifzq.gtimg.cn'
+    const url = `${host}/appstock/app/fqkline/get?param=${sym(code)},day,${from},${to},1000,${kind === 'raw' ? '' : 'qfq'}`
     const j = await getJson(url)
-    const d = j?.data?.[sym(code)]; for (const r of d?.qfqday || d?.day || []) out.set(r[0], { date: r[0], open: +r[1], close: +r[2], high: +r[3], low: +r[4] })
+    const d = j?.data?.[sym(code)]
+    const rows = (kind === 'raw' ? d?.day : d?.qfqday || d?.day) || []
+    dataIssue(() => assertSegmentComplete(rows, from, to))
+    for (const r of rows) out.set(r[0], { date: r[0], open: +r[1], close: +r[2], high: +r[3], low: +r[4] })
     await sleep(400)
   }
-  return clean([...out.values()])
+  return dataIssue(() => assertContinuous(clean([...out.values()]), code))
 }
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 // 东财：主域名不可达（GitHub 运行器上常见 fetch failed）时依次换同源备用域名
-async function eastmoneyBars(code) {
+async function eastmoneyBars(code, kind = 'qfq') {
   const errors = []
   for (const host of EM_KLINE_HOSTS) {
     if (overBudget()) break
     try {
-      const b = clean(parseEastmoney(await getJson(eastmoneyUrl(code, bjToday, host), { 'user-agent': UA, referer: 'https://quote.eastmoney.com/' }, 0), code))
+      const b = clean(parseEastmoney(await getJson(eastmoneyUrl(code, bjToday, host, kind === 'raw' ? 0 : 1), { 'user-agent': UA, referer: 'https://quote.eastmoney.com/' }, 0), code))
       await sleep(300)
       return b
     } catch (e) { errors.push(`${new URL(host).host} ${String(e.message).slice(0, 40)}`) }
   }
   throw new Error(errors.join(' | ') || 'time budget exceeded')
+}
+// 同一数据源取前复权；有分红 / 拆分的再取不复权，合成按分红比例复权（只对这些 ETF 多一次请求，控制限流）
+async function adjustedBars(code, get) {
+  const q = await get(code, 'qfq')
+  if (!needsProportional(code, q, { events: ADJUST_EVENTS, archive: ARCHIVE })) return { bars: q, adjust: 'qfq' }
+  const raw = await get(code, 'raw')
+  const b = proportionalFromPair(raw, q, { splits: ADJUST_EVENTS.splits?.[code] ?? [] })
+  dataIssue(() => { if (!b.length || b.at(-1).date !== q.at(-1).date || b.length < q.length * 0.98) throw new Error(`不复权与前复权日期对不上（${b.length}/${q.length}）`) })
+  return { bars: b, adjust: 'tr' }
 }
 // 腾讯连续失败 5 次后认为整轮被拦，后面的直接先走东财，省掉每只的退避等待
 let tencentStreak = 0
@@ -72,15 +99,15 @@ async function bars(code, want = null) {
   const errors = []
   for (const [src, get] of sources) {
     if (overBudget()) break
-    let raw = null
+    let got = null
     try {
-      raw = await get(code)
-      const b = alignBars(raw, want)
+      got = await adjustedBars(code, get)
+      const b = alignBars(got.bars, want)
       if (src === 'tencent') tencentStreak = 0
-      return { bars: b, src }
+      return { bars: b, src, adjust: got.adjust }
     } catch (e) {
-      // 取到了数据、只是没更新到 want：不算被拦截
-      if (src === 'tencent') tencentStreak = raw ? 0 : tencentStreak + 1
+      // 取到了数据、只是没更新到 want，或数据本身有问题：不算被拦截
+      if (src === 'tencent') tencentStreak = got || e.dataIssue ? 0 : tencentStreak + 1
       errors.push(`${src}: ${String(e.message).slice(0, 60)}`)
     }
   }
@@ -94,8 +121,8 @@ async function benchBars(code) {
   const want = beforeClose ? null : bjToday
   if (first.src !== 'tencent' || !want || first.bars.at(-1).date >= want) return first
   try {
-    const em = await eastmoneyBars(code)
-    if (em.length >= 150 && em.at(-1).date > first.bars.at(-1).date) return { bars: em, src: 'em' }
+    const em = await adjustedBars(code, eastmoneyBars)
+    if (em.bars.length >= 150 && em.bars.at(-1).date > first.bars.at(-1).date) return { bars: em.bars, src: 'em', adjust: em.adjust }
   } catch { /* 用腾讯那份 */ }
   return first
 }
@@ -127,9 +154,9 @@ async function collect(list) {
   for (const { code, name } of list) {
     if (overBudget()) { failed.push({ code, name, error: 'time budget exceeded' }); continue }
     try {
-      const { bars: b, src } = await bars(code, asOf)
+      const { bars: b, src, adjust } = await bars(code, asOf)
       kept.set(code, { bars: b, src })
-      items.push({ code, name, close: b.at(-1).close, date: b.at(-1).date, src, hs: pick(timingGold(b, tHs)), cyb: pick(timingGold(b, tCyb)) })
+      items.push({ code, name, close: b.at(-1).close, date: b.at(-1).date, src, adjust, hs: pick(timingGold(b, tHs)), cyb: pick(timingGold(b, tCyb)) })
     } catch (e) { failed.push({ code, name, error: e.message.slice(0, 160) }) }
   }
   return failed
@@ -148,13 +175,16 @@ const snap = {
   asOf, generatedAt: new Date().toISOString(), universeVersion: universe.version,
   timing: { hs300Bull: [...tHs.values()].at(-1), cybBull: [...tCyb.values()].at(-1) },
   summary: { n: items.length, hsHolding: items.filter((x) => x.hs.holding).length, cybHolding: items.filter((x) => x.cyb.holding).length, missing: missing.length },
-  // 数据来源：腾讯与东财都是前复权，但复权算法可能有细微差别，事后检验时可按 src 分开看
-  sources: { benchmarks: Object.fromEntries(['510300', '510880', '159915'].map((c, i) => [c, bench[i].src])), tencent: items.filter((x) => x.src === 'tencent').length, em: items.filter((x) => x.src === 'em').length },
+  // 数据来源：腾讯或东财；adjust = 'tr' 为「不复权 + 前复权」合成的按分红比例复权（2026-11-30 起），'qfq' 为没有分红 / 拆分、前复权即比例复权
+  sources: {
+    benchmarks: Object.fromEntries(['510300', '510880', '159915'].map((c, i) => [c, bench[i].src])), tencent: items.filter((x) => x.src === 'tencent').length, em: items.filter((x) => x.src === 'em').length,
+    adjust: { benchmarks: Object.fromEntries(['510300', '510880', '159915'].map((c, i) => [c, bench[i].adjust])), tr: items.filter((x) => x.adjust === 'tr').length, qfq: items.filter((x) => x.adjust === 'qfq').length },
+  },
   items, missing,
   note: '影子运行存档：用于事后检验规则，不是买卖指令。',
 }
-fs.mkdirSync('data-raw/etf-timing-shadow', { recursive: true })
-const file = `data-raw/etf-timing-shadow/${asOf}.json`
+fs.mkdirSync(SHADOW_DIR, { recursive: true })
+const file = `${SHADOW_DIR}/${asOf}.json`
 // 同一数据日期重跑（兜底排程、节假日）时：已完整的快照冻结不改；不完整的不用更不完整的结果覆盖
 const prev = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null
 let final = snap

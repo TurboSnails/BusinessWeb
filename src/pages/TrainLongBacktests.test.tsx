@@ -47,9 +47,10 @@ describe('Train 长历史回测', () => {
 
   it('2021 年起可直接打开，并切换完整窗口样本', () => {
     render(<MemoryRouter initialEntries={['/invest/train-backtests?window=since2021&coverage=full']}><TrainLongBacktests /></MemoryRouter>)
-    expect(screen.getByText('31 / 40 同时做到年化更高、回撤更浅', { selector: 'article:first-child p' })).toBeTruthy()
+    expect(screen.getByText('32 / 40 同时做到年化更高、回撤更浅', { selector: 'article:first-child p' })).toBeTruthy()
     fireEvent.click(screen.getByRole('checkbox', { name: '只看覆盖整个窗口的标的' }))
-    expect(screen.getByText('68 / 91 同时做到年化更高、回撤更浅')).toBeTruthy()
+    // 比例复权后创业板择时 Y1 也是 68 / 91，只核对第一张（沪深 300 择时）卡片
+    expect(screen.getByText('68 / 91 同时做到年化更高、回撤更浅', { selector: 'article:first-child p' })).toBeTruthy()
   })
 
   it('使用独立的冻结构件，并为创业板择时保留真实的数据边界', () => {

@@ -1,9 +1,14 @@
-// 影子运行（shadow.mjs）的日线数据源解析：东财前复权（fqt=1）作为腾讯被拦时的备用。纯函数，便于测试。
+// 影子运行（shadow.mjs）的日线数据源解析：东财（fqt=0 不复权 / fqt=1 前复权）作为腾讯被拦时的备用。纯函数，便于测试。
+// 2026-11-30（L-095 修复，docs/research/etf-adjust-audit-2026-11-30/FIX-NOTES.md）：前复权是减法复权，
+// 有分红 / 拆分的 ETF 改为「不复权 + 前复权」合成按分红比例复权（proportionalFromPair）；腾讯分段改 2 年一段并加连续性断言。
+export { proportionalAdjust, proportionalFromPair } from '../../lib/proportional-adjust.mjs'
+
 export const emMarket = (code) => (/^(5|6)/.test(code) ? 1 : 0)
 // 东财历史 K 线的同源备用域名（2026-11-28 实测返回相同内容）：GitHub 运行器上主域名常 fetch failed，依次回退
 export const EM_KLINE_HOSTS = ['https://push2his.eastmoney.com', 'https://33.push2his.eastmoney.com', 'https://91.push2his.eastmoney.com', 'https://7.push2his.eastmoney.com']
-export const eastmoneyUrl = (code, endDay, host = EM_KLINE_HOSTS[0]) =>
-  `${host}/api/qt/stock/kline/get?secid=${emMarket(code)}.${code}&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&klt=101&fqt=1&beg=20100101&end=${endDay.replaceAll('-', '')}&lmt=10000`
+/** fqt：1 = 前复权（默认，减法复权），0 = 不复权（与前复权合成比例复权用），2 = 后复权（加法复权，不要再用） */
+export const eastmoneyUrl = (code, endDay, host = EM_KLINE_HOSTS[0], fqt = 1) =>
+  `${host}/api/qt/stock/kline/get?secid=${emMarket(code)}.${code}&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55&klt=101&fqt=${fqt}&beg=20100101&end=${endDay.replaceAll('-', '')}&lmt=10000`
 
 /** 东财 K 线 → [{date, open, close, high, low}]；校验返回的代码与交易所，防止串号 */
 export function parseEastmoney(j, code) {
@@ -46,3 +51,62 @@ export function shouldOverwrite(prev, next) {
 
 /** 本次运行的退出码：0 = 这一天的快照完整；3 = 已保存但不完整（工作流在提交后据此失败，数据巡检告警） */
 export const snapshotExitCode = (finalSnap) => (isComplete(finalSnap) ? 0 : 3)
+
+// ---------------------------------------------------------------- 腾讯分段与连续性（L-095：每段最多只回最近 640 根）
+// 旧写法每 3 年一段（约 730 根），每段开头 1–5 个月被截掉：2013、2016、2019、2022 年 1–5 月整段缺失。
+export const TENCENT_MAX_ROWS = 640
+
+/** 腾讯日线分段：startYear 起每 2 年一段（约 490 根 < 640），结束日期不写到 today 之后（腾讯在结束日晚于今天时只回到昨天） */
+export function tencentSegments(startYear, today) {
+  const out = []
+  for (let y = startYear; y <= +today.slice(0, 4); y += 2) {
+    const stop = `${y + 1}-12-31`
+    out.push([`${y}-01-01`, stop < today ? stop : today])
+  }
+  return out
+}
+
+/** 一段返回满 640 根说明被截断（该段开头缺行情），不能静默使用 */
+export function assertSegmentComplete(rows, from, to) {
+  if ((rows?.length ?? 0) >= TENCENT_MAX_ROWS) throw new Error(`腾讯 ${from}–${to} 返回 ${rows.length} 根，已触及上限，该段开头缺行情`)
+}
+
+/**
+ * 相邻两根间隔不超过 maxGapDays 个自然日：A 股最长的春节 / 国庆休市（含 2020 年春节延长）不超过 12 天，15 天以上视为缺行情。
+ * 成交稀少、本来就有长时间无成交的品种（161716 债券 LOF：2015–2018 年多次 17–31 天无成交）列入 SPARSE_CODES 跳过。
+ */
+export const SPARSE_CODES = new Set(['161716'])
+export function assertContinuous(bars, code = '', maxGapDays = 15) {
+  if (SPARSE_CODES.has(code)) return bars
+  for (let i = 1; i < bars.length; i++) {
+    const gap = (Date.parse(bars[i].date) - Date.parse(bars[i - 1].date)) / 86_400_000
+    if (gap > maxGapDays) throw new Error(`${code} 日线 ${bars[i - 1].date} 至 ${bars[i].date} 相隔 ${gap} 天，疑似缺行情`)
+  }
+  return bars
+}
+
+// ---------------------------------------------------------------- 哪些 ETF 要合成比例复权（多取一份不复权日线）
+
+/** 存档快照 → Map(code → [[date, close]])：快照里记的是当天收盘（前复权最新一天 = 不复权价） */
+export function archiveCloses(snapshots) {
+  const out = new Map()
+  for (const s of snapshots) for (const it of s?.items ?? []) {
+    if (!(it?.close > 0) || !it.date) continue
+    if (!out.has(it.code)) out.set(it.code, [])
+    out.get(it.code).push([it.date, it.close])
+  }
+  return out
+}
+
+/**
+ * 是否需要「不复权 + 前复权」合成：分红送配表（adjust-events.json）里有分红或拆分的；
+ * 或者存档快照记下的某天收盘，与这次取到的前复权同一天对不上（说明那天之后发生了新的分红 / 拆分，前复权整段被改写）。
+ * 其余 ETF 前复权 = 不复权 = 比例复权，不必多取（控制腾讯限流）。
+ */
+export function needsProportional(code, qfqBars, { events = {}, archive = new Map() } = {}) {
+  if (events.dividends?.[code]?.length || events.splits?.[code]?.length) return true
+  const seen = archive.get(code)
+  if (!seen?.length) return false
+  const q = new Map(qfqBars.map((b) => [b.date, b.close]))
+  return seen.some(([date, close]) => q.has(date) && Math.abs(q.get(date) - close) > 0.0005)
+}
