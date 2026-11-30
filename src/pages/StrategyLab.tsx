@@ -92,6 +92,7 @@ const MOVED: Record<string, string> = {
   'lab-etf-rotation-cn': '/invest/verified?tab=etf-rotation',
   'lab-calendar-cn': '/invest/verified?tab=calendar-cn',
   'lab-hk-dividend': '/invest/verified?tab=hk-dividend',
+  'lab-three-market-sizing': '/invest/verified?tab=three-market',
 }
 
 export type LabTab = 'overview' | 'summary' | 'rank' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn' | 'map' | 'monitor'
