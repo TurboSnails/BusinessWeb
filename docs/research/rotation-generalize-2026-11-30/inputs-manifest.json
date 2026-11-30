@@ -1,0 +1,438 @@
+{
+ "csi_H00300": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20041128&endDate=20090105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20081228&endDate=20130105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20121230&endDate=20170105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20161225&endDate=20210105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20201227&endDate=20250105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20241229&endDate=20261130",
+  "fetched_at": "2026-11-30T00:53:59Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "afcccc38acb4b15195ded9f5dc8d825421ba11851266b759c322ce76fa67003b",
+  "note": "复制自 L-092 冻结快照：沪深300全收益（对照 H、候选资产）"
+ },
+ "csi_H00905": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20041128&endDate=20090105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20081228&endDate=20130105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20121230&endDate=20170105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20161225&endDate=20210105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20201227&endDate=20250105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20241229&endDate=20261130",
+  "fetched_at": "2026-11-30T00:55:25Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "98187e13740991f47bb7c537535c86f14f92f400e2637d7d9f338c5ac27296b9",
+  "note": "复制自 L-092 冻结快照：中证500全收益（2011-06 前代理创业板位置）"
+ },
+ "csi_H11025": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20041128&endDate=20090105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20081228&endDate=20130105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20121230&endDate=20170105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20161225&endDate=20210105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20201227&endDate=20250105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20241229&endDate=20261130",
+  "fetched_at": "2026-11-30T00:59:11Z",
+  "rows": 4938,
+  "first": "2005-12-30",
+  "last": "2026-11-26",
+  "sha256_rows": "ed72b661f6fd0fd2b4ddcb3f1c5b5f4888886571d87564730c8395ca7c6f55e2",
+  "note": "复制自 L-092 冻结快照：中证货币基金指数（现金收益、夏普无风险利率）"
+ },
+ "em_399606": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.399606&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:13Z",
+  "rows": 4005,
+  "first": "2010-06-01",
+  "last": "2026-11-27",
+  "sha256_rows": "7d3c36352872b32964de23a1480ce4a1aecd8e96dd651848ff9bc08bccfc85b8",
+  "note": "复制自 L-092 冻结快照：创业板R 全收益（2010-06-01 起）"
+ },
+ "em_000012": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000012&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:21Z",
+  "rows": 5772,
+  "first": "2003-02-24",
+  "last": "2026-11-27",
+  "sha256_rows": "a5c8acbe358b4e571d367ad718e0af3ae1605f07a434e93a02f0e7db4f2600f5",
+  "note": "复制自 L-092 冻结快照：上证国债指数（国债腿代理，2003 起）"
+ },
+ "em_au9999": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=118.AU9999&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:26Z",
+  "rows": 5573,
+  "first": "2004-01-02",
+  "last": "2026-11-30",
+  "sha256_rows": "2e367cde8434e59ea5b1732bcf60ea8c4f6c4cc84d85f926ab364d3319b3a445",
+  "note": "复制自 L-092 冻结快照：上海黄金交易所 Au99.99 现货收盘（元/克，黄金腿代理，2004 起）"
+ },
+ "yahoo_ndx": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=0&period2=1800000000&interval=1d",
+  "fetched_at": "2026-11-30T01:00:38Z",
+  "rows": 10370,
+  "first": "1985-10-01",
+  "last": "2026-11-27",
+  "sha256_rows": "75c85f4451d5fa9855d2df8b492369bab7433362b1b6feeecb352a95f4da90bf",
+  "note": "复制自 L-092 冻结快照：纳斯达克100 价格指数收盘，美东日期"
+ },
+ "yahoo_qqq_close": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T01:00:42Z",
+  "rows": 6974,
+  "first": "1999-03-10",
+  "last": "2026-11-27",
+  "sha256_rows": "12bdf6ffbc6f40d25dba892ed582e4f69c5c073f4bde3c89475f75c8dd66e5c6",
+  "note": "复制自 L-092 冻结快照：QQQ 不复权收盘（只用于把分红换成股息率）"
+ },
+ "yahoo_qqq_div": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T01:00:42Z",
+  "rows": 90,
+  "first": "2003-12-24",
+  "last": "2026-09-21",
+  "sha256_rows": "a5b8c0f213ec94b52e57c94454072b626079325e8d8410fc8fe1cdaad6602e93",
+  "note": "复制自 L-092 冻结快照：QQQ 每股分红，除息日（美东）"
+ },
+ "fred_dexchus": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCHUS",
+  "fetched_at": "2026-11-30T01:00:45Z",
+  "rows": 11454,
+  "first": "1981-01-02",
+  "last": "2026-11-20",
+  "sha256_rows": "9babc2ddc7912f57a9318a8af1bebf00e23e6b0bbd3cfd97f2d04c9be71a553c",
+  "note": "复制自 L-092 冻结快照：人民币/美元"
+ },
+ "hkma_daily_liquidity": {
+  "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?sortby=end_of_date&sortorder=asc&pagesize=1000&offset={0,1000,…}",
+  "fetched_at": "2026-11-29T23:09:03Z",
+  "rows": 6379,
+  "first": "2002-01-02",
+  "last": "2026-11-27",
+  "sha256_rows": "8533826ec62f2304547b444dd704eef216fed866010cd27c1b33e68e3172989e",
+  "note": "复制自 L-083 冻结快照。列：日期, 总结余收市, 1 个月 HIBOR 定价, 基本利率, 隔夜 HIBOR（年化 %）"
+ },
+ "csi_H00016": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00016&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:08:17Z",
+  "rows": 5345,
+  "first": "2004-11-29",
+  "last": "2026-11-27",
+  "sha256_rows": "eb342540d4b42aebe0634f974a7bf878ee456e7b98139621d440a4ad71ef5580",
+  "note": "上证50全收益（C2 宽基腿；随机池全集）"
+ },
+ "csi_H00852": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00852&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:08:37Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "db8a3f5f0b583feb061ed42001b1a8df0d73520afb8fd4237678ca8c16eed92a",
+  "note": "中证1000全收益（随机池全集）"
+ },
+ "csi_H00922": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00922&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:08:51Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "665a99d08f21540d094f92dd294db90dba9e0918dbd7bd1646dfc314473d10c8",
+  "note": "中证红利全收益（随机池全集）"
+ },
+ "csi_H00986": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00986&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:09:09Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "1d09fd36920a5db6188d0e384d5b28415800bbecbd584f532d23febf2cb4771b",
+  "note": "中证全指一级行业全收益（行业池探索、随机池全集）"
+ },
+ "csi_H00987": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00987&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:09:26Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "ce5787968e85f31beacd62ac90d401713a35deb6e303a6c249ef9cc50f5bffe2",
+  "note": "中证全指一级行业全收益（行业池探索、随机池全集）"
+ },
+ "csi_H00988": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00988&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:09:44Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "8e02bb0c025a1eb93d888ba5592d0509c4b1aac19f9228e3034fe183446ad0b8",
+  "note": "中证全指一级行业全收益（行业池探索、随机池全集）"
+ },
+ "csi_H00989": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00989&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:09:57Z",
+  "rows": 5320,
+  "first": "2004-12-31",
+  "last": "2026-11-26",
+  "sha256_rows": "5c41a183ab9deef1a1a3f711213243d2eee9b2a6625bd3c80c0b8f9b2e87950b",
+  "note": "中证全指一级行业全收益（行业池探索、随机池全集）"
+ },
+ "csi_H00990": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00990&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:10:14Z",
+  "rows": 5320,
+  "first": "2004-12-31",
+  "last": "2026-11-26",
+  "sha256_rows": "5dc75db7cda5a73c53906ae1c1a01b75efd071ff0f03b2d89537a16eef787129",
+  "note": "中证全指一级行业全收益（行业池探索、随机池全集）"
+ },
+ "csi_H00991": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00991&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:10:32Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "2facb508ab998246dbd694066673da73aabeae6b513d3028cf32b7d3668b767a",
+  "note": "中证全指一级行业全收益（行业池探索、随机池全集）"
+ },
+ "csi_H00992": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00992&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:10:47Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "5a7a4820383fb30a2c3bb336c12cdece5870771d61074b3757d90a5b1fa93fda",
+  "note": "中证全指一级行业全收益（行业池探索、随机池全集）"
+ },
+ "csi_H00993": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00993&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:11:06Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "0b111eed93de1f4a5ae27ef5ebc90d77a74b15a4c5f5ffc4e35588c966b6e790",
+  "note": "中证全指一级行业全收益（行业池探索、随机池全集）"
+ },
+ "csi_H00994": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00994&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:11:23Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "8464d0a7c311ec7c7b440179a3baafef23703fdad5d815970100ca0a96327b4a",
+  "note": "中证全指一级行业全收益（行业池探索、随机池全集）"
+ },
+ "csi_H00995": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00995&startDate=20041128&endDate=20261130",
+  "fetched_at": "2026-11-30T03:11:39Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "f13500d1d7c5f6ee5038d45ca68b2f1e153c9a38faa18de1a13bcbeacb7dcb14",
+  "note": "中证全指一级行业全收益（行业池探索、随机池全集）"
+ },
+ "em_hk_2800_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02800&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:11:49Z",
+  "rows": 6643,
+  "first": "1999-11-12",
+  "last": "2026-11-30",
+  "sha256_rows": "e0167b9a32e3eb7e5ab01b148e3cd0923502754c4eb634d84382d02a482a442f",
+  "note": "盈富基金（恒指）：C2 跨境腿代理；fqt0"
+ },
+ "em_hk_2800_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02800&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:11:54Z",
+  "rows": 6643,
+  "first": "1999-11-12",
+  "last": "2026-11-30",
+  "sha256_rows": "23a723fe139f65fb37864ae849348b6bd81719a6a713d7f24952e472f6037cb0",
+  "note": "盈富基金（恒指）：C2 跨境腿代理；fqt2"
+ },
+ "em_hk_2828_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02828&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:11:58Z",
+  "rows": 4579,
+  "first": "2003-12-10",
+  "last": "2026-11-30",
+  "sha256_rows": "f4cff6172b41a97435a82c21bd5ea5c06e15e1cd9d5cb7c1a2dfbbbfca056c74",
+  "note": "恒生中国企业 ETF：探索 / 随机池；fqt0"
+ },
+ "em_hk_2828_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02828&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:12:03Z",
+  "rows": 4579,
+  "first": "2003-12-10",
+  "last": "2026-11-30",
+  "sha256_rows": "4915f7328e2e6a22f6932f6b0c831c32545584eb9c0f0ed8a96acc804ec11442",
+  "note": "恒生中国企业 ETF：探索 / 随机池；fqt2"
+ },
+ "em_hk_3110_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.03110&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:12:07Z",
+  "rows": 2821,
+  "first": "2014-04-11",
+  "last": "2026-11-30",
+  "sha256_rows": "ab7a9fe6dfe6c76b9922bb3cc7225cb0f1be209c320be92d34066800d3e80c55",
+  "note": "恒生高股息率 ETF：港股池探索；fqt0"
+ },
+ "em_hk_3110_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.03110&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:12:12Z",
+  "rows": 2821,
+  "first": "2014-04-11",
+  "last": "2026-11-30",
+  "sha256_rows": "17123d3bd37c2ff3b864ad4553d5b03b975bc486f2be05efdac9ab4ebe5a904b",
+  "note": "恒生高股息率 ETF：港股池探索；fqt2"
+ },
+ "em_hk_2840_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02840&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:12:16Z",
+  "rows": 3439,
+  "first": "2008-07-31",
+  "last": "2026-11-30",
+  "sha256_rows": "cbdf9381e1deb2a26e8523d7343c0c612be1018aa5f90654211b8444d3006c1b",
+  "note": "SPDR 金 ETF（港元）：港股池探索；fqt0"
+ },
+ "em_hk_2840_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.02840&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:12:20Z",
+  "rows": 3439,
+  "first": "2008-07-31",
+  "last": "2026-11-30",
+  "sha256_rows": "cbdf9381e1deb2a26e8523d7343c0c612be1018aa5f90654211b8444d3006c1b",
+  "note": "SPDR 金 ETF（港元）：港股池探索；fqt2"
+ },
+ "em_hk_3033_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.03033&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:12:24Z",
+  "rows": 1538,
+  "first": "2020-08-28",
+  "last": "2026-11-30",
+  "sha256_rows": "d7822fd4bd3d44e5499418319c4faf3b054502a5b995ce1f4852ad6abb93a0fd",
+  "note": "恒生科技 ETF：港股池探索（2020 起）；fqt0"
+ },
+ "em_hk_3033_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=116.03033&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T03:12:28Z",
+  "rows": 1538,
+  "first": "2020-08-28",
+  "last": "2026-11-30",
+  "sha256_rows": "d7822fd4bd3d44e5499418319c4faf3b054502a5b995ce1f4852ad6abb93a0fd",
+  "note": "恒生科技 ETF：港股池探索（2020 起）；fqt2"
+ },
+ "em_etf_listing": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=<各代码>&klt=101&fqt=0",
+  "fetched_at": "2026-11-30T03:13:27Z",
+  "rows": 18,
+  "first": "2005-02-23",
+  "last": "2014-12-16",
+  "sha256_rows": "9a7f5a576162df8cc21689e1e98b52963e675ebdcb6c9f9615ff0b2ceee55cd3",
+  "note": "列：首个交易日, secid, 东财名称（只用于 C2 机械选池的上市先后）"
+ },
+ "yahoo_SPY": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:13:28Z",
+  "rows": 8516,
+  "first": "1993-01-29",
+  "last": "2026-11-27",
+  "sha256_rows": "e0212f04c3c82cd671eb603f588b009d7b73acf0f14137990616591ae8a2b945",
+  "note": "C1 美国大盘；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "yahoo_QQQ": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:13:32Z",
+  "rows": 6974,
+  "first": "1999-03-10",
+  "last": "2026-11-27",
+  "sha256_rows": "1dc56ce413b0da5bebe0ac00478481c7a7b6286be1b91f0b2ebddbbf8e6b3685",
+  "note": "C1 美国成长（纳指 100）；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "yahoo_EFA": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/EFA?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:13:35Z",
+  "rows": 6351,
+  "first": "2001-08-27",
+  "last": "2026-11-27",
+  "sha256_rows": "54ec5760206c880bcb21f89172acc5dccb2ecd6d6e8f60df05b5860c3e56ad7a",
+  "note": "C1 海外发达股票；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "yahoo_GLD": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/GLD?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:13:37Z",
+  "rows": 5541,
+  "first": "2004-11-18",
+  "last": "2026-11-27",
+  "sha256_rows": "3c6bb77b96adbd0b72def2d309c58854c9a9d81b76b77489cc0ad9efaa4731fd",
+  "note": "C1 黄金；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "yahoo_IEF": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/IEF?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:13:41Z",
+  "rows": 6123,
+  "first": "2002-07-30",
+  "last": "2026-11-27",
+  "sha256_rows": "78809961486b701969916076ef374e40f498767e36688b128e587701f10f0762",
+  "note": "C1 避险腿 7–10 年国债；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "yahoo_TLT": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/TLT?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:13:44Z",
+  "rows": 6123,
+  "first": "2002-07-30",
+  "last": "2026-11-27",
+  "sha256_rows": "5e687bf463b7f37835ea9515d355937dfca2578ac0c9bcec8064db0543070c80",
+  "note": "探索：长期国债；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "yahoo_SHY": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/SHY?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:13:48Z",
+  "rows": 6123,
+  "first": "2002-07-30",
+  "last": "2026-11-27",
+  "sha256_rows": "9bb0c87a437de7610cd7a547bf96004b98c82f415e575e9faf2ebfe0399af137",
+  "note": "探索：1–3 年国债；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "yahoo_IWM": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/IWM?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:13:51Z",
+  "rows": 6666,
+  "first": "2000-05-26",
+  "last": "2026-11-27",
+  "sha256_rows": "f4a8f5cc17abc9aff1e1487a08bbc07941969a7ba77de047dfcbb1b999d6cb3c",
+  "note": "探索：小盘；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "yahoo_idx_SP500TR": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESP500TR?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:13:54Z",
+  "rows": 9800,
+  "first": "1988-01-04",
+  "last": "2026-11-27",
+  "sha256_rows": "5c7008463b16768b86ef217438b43fcf23f823c5fd4124fc8b4dad20f2ff3ad0",
+  "note": "标普 500 全收益指数（随机池全集：人民币标普）；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "yahoo_idx_HSI": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSI?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:13:57Z",
+  "rows": 9851,
+  "first": "1986-12-31",
+  "last": "2026-11-30",
+  "sha256_rows": "4cb9f08cd96ed6983a9a27088adaf57ccf34b6ccad5bead007d1e8ff5da8af67",
+  "note": "恒指价格（核对）；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "yahoo_idx_HSCE": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EHSCE?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T03:14:00Z",
+  "rows": 8233,
+  "first": "1993-07-15",
+  "last": "2026-11-30",
+  "sha256_rows": "ce8e76d4f88cac08c207854784a550eaa5d167607a2dffd125ccca1621731863",
+  "note": "国企指数价格（核对）；列：日期, 收盘, 复权收盘（美东 / 本地日期）"
+ },
+ "fred_dexhkus": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXHKUS",
+  "fetched_at": "2026-11-30T03:14:03Z",
+  "rows": 11514,
+  "first": "1981-01-02",
+  "last": "2026-11-20",
+  "sha256_rows": "d9ecf304d22dcde62e5ea2d2533bd69d6d7393bdb632cfd63ee7b0792fe91068",
+  "note": "港元/美元（纽约中午买入价）"
+ },
+ "fred_dtb3": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
+  "fetched_at": "2026-11-30T03:14:04Z",
+  "rows": 18216,
+  "first": "1954-01-04",
+  "last": "2026-11-25",
+  "sha256_rows": "aacd5f7af7f245fa2435f1433680ba16b8de93814f35b413cdc95fa7a2ca764f",
+  "note": "3 个月国库券二级市场收益率（%，C1 夏普的无风险利率）"
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "78256acdf2c4d99904b4d15b48547bafc848ab833adc003e5c7a905e7f715c89",
+  "written_at": "2026-11-30T03:14:05Z"
+ }
+}
