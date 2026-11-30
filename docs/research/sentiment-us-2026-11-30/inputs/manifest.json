@@ -1,0 +1,38 @@
+{
+ "downloaded": "2026-11-30",
+ "bw": {
+  "url": "https://pages.stern.nyu.edu/~jwurgler/data/SENTIMENT.xlsx",
+  "sha256": "3580398aaba6b72ad988844416c7b0ac9caca24fd2ab1d9149a983ec63b9f7a2",
+  "updated": "UPDATED: March, 2026",
+  "columns": [
+   "month",
+   "SENT",
+   "SENT_ORTH",
+   "pdnd",
+   "ripo",
+   "nipo",
+   "cefd",
+   "s"
+  ],
+  "first": "1958-01",
+  "last": "2025-12"
+ },
+ "umich": {
+  "url": "https://www.sca.isr.umich.edu/files/tbmics.csv",
+  "sha256": "48002174ac4187e0f748552bce50cc1a95807d7f7802c746d92e9f7ad7c15697",
+  "first": "1978-01",
+  "last": "2026-11"
+ },
+ "aaii": {
+  "source": "public/data/us-market-data.json retailBull / retailBear（站内已展示）",
+  "first": "1987-07-22",
+  "last": "2026-11-25",
+  "n": 2026
+ },
+ "sha256": {
+  "aaii_weekly.json": "d911fcecbfaf57023214f8d852095c7c5ab464e92186462c6cba174eb27d855a",
+  "bw.json": "89342580e983c8c354e6ce10e55f67d0777fbc876f186cb3f1fac9c01d08c6aa",
+  "umich.json": "06ce47e546623cdf112615823dffd9186e80d93e81df89e32222871a4e1ea5fe",
+  "SENTIMENT.xlsx": "3580398aaba6b72ad988844416c7b0ac9caca24fd2ab1d9149a983ec63b9f7a2"
+ }
+}
