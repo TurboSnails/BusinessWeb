@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-predictor-zoo-us-2026-11-30',
+    date: '2026-11-30',
+    title: '研究中新增「几十个预测变量合起来」：组合预测 2015 年后也失效，给综合策略升降一档都不通过',
+    description: '先读 Goyal-Welch（2008 与 2024 更新）、Campbell-Thompson、Rapach 等关于股市收益预测的经典论文，用 Goyal 主页公开的月度数据（截至 2025-12）检验 14 个宏观变量和 8 个均线信号。单个变量大多比不过历史平均；22 个一起平均 1950–2014 年确实准一点，但 2015–2025 年也变成负的。拿它给现行策略升降一档：偏高时升一档年化 10.79%（现行 9.94%），只多 0.85 个百分点、回撤深 3.61 个百分点；偏低时降一档回撤只浅 1.27 个百分点。两个都不通过，综合策略不改（L-090）。',
+    href: '/invest/strategy-lab?tab=late#lab-predictor-zoo-us',
+  },
+  {
     id: 'lab-option-income-us-2026-11-30',
     date: '2026-11-30',
     title: '研究中新增「卖期权收权利金当股票部分」：少跌不明显，少赚太多',

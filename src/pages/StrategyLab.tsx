@@ -44,6 +44,7 @@ import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
+import PredictorZooUsStudy from '../features/strategy-lab/PredictorZooUsStudy'
 import OptionIncomeUsStudy from '../features/strategy-lab/OptionIncomeUsStudy'
 import RecentHealthStudy from '../features/strategy-lab/RecentHealthStudy'
 import CanaryTaaStudy from '../features/strategy-lab/CanaryTaaStudy'
@@ -142,6 +143,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-heat-more', tab: 'late', group: 'heat', title: '更多过热读数：小盘、港股、A 股、能源、金融与 49 个行业', date: '2026-11-26', status: 'fail', statusText: '没有预测力', summary: '罗素 2000、恒生、上证远高于均线，能源、金融占比偏高，之后一年都不更差；49 个行业一起看也不显著。作为展示指标加入雷达。', Component: HeatMoreStudy },
   { id: 'lab-nasdaq-semis', tab: 'late', group: 'heat', title: '纳斯达克与半导体的超配 / 过热读数', date: '2026-11-26', status: 'fail', statusText: '没有预测力', summary: '纳指、半导体过热或拥挤之后一年并没有更差；四种口径都没有预测力，作为展示指标加入雷达。', Component: NasdaqSemisHeatStudy },
   { id: 'lab-liquidity', tab: 'late', group: 'signal', title: '流动性能不能加进宏观攻守', date: '2026-11-26', status: 'fail', statusText: '不采用', summary: '政策流动性已在规则里；再加实际 M2 或美联储净流动性，规则反而变差。', Component: LiquidityStudy },
+  { id: 'lab-predictor-zoo-us', tab: 'late', group: 'signal', title: '几十个预测变量合起来，能不能帮综合策略升降一档（美股）', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '把估值、利率、利差、通胀与均线等 22 个读数各自预测下个月收益再取平均（文献里最稳的「组合预测」）：1950–2014 年确实比历史平均准一点，2015–2025 年也失效了。偏高时升一档年化 10.79%（现行 9.94%），只多 0.85 个百分点、回撤还深 3.61 个百分点；偏低时降一档回撤只浅 1.27 个百分点，晚一个月就没效果。两个都不通过，综合策略不改。', Component: PredictorZooUsStudy },
   { id: 'lab-late-warning', tab: 'late', group: 'signal', title: '牛市后期多维预警', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '利差走阔、VIX 放大、新高变少、防守轮动、大盘停滞，7 种写法都不通过：这些现象多在回调开始后才凑齐。', Component: LateWarningStudy },
   { id: 'lab-divergent-late-cycle', tab: 'late', group: 'signal', title: '牛市后期 / 过热 / 预警反过来用：发散再研究', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '把预警反过来用：裂缝不亮、趋势向上时满仓，年化 10.55%；再加「破位且裂缝 ≥ 3 时降到三成」10.25%；都没超过持有标普的 11.09%（回撤 −25.3% 对 −49.0%），8 道门槛都只过 1 道。不看裂缝、只看趋势反而 11.29%：裂缝连当「全清确认」都在帮倒忙，跌破均线且裂缝凑齐时多是恐慌底部。试了 9 个新点子、22 个探索写法，没有找到更好的；不改仓位规则。', Component: DivergentLateCycleStudy },
   { id: 'lab-radar-vix', tab: 'late', group: 'signal', title: '雷达加企业利差与 VIX 变化趋势', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '两种计分写法验证期都更差；VIX 变化趋势改为只展示。', Component: RadarVixStudy },
