@@ -207,8 +207,8 @@ function persist(records: DcfRecord[]): { ok: boolean; error?: string } {
 }
 
 /**
- * 保存一次分析。同一家公司（市场+代码+名称）只保留最新一条并置顶，
- * 再次分析即覆盖上一次的记录。
+ * 保存一次分析。同一证券按 makeDcfKey 只保留最新一条并置顶，
+ * 再次分析即覆盖上一次的记录；无法识别主键时才按市场+代码+名称区分。
  */
 export function saveDcfRecord(
   record: DcfRecord,
