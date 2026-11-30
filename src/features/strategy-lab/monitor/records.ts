@@ -10,7 +10,7 @@ import {
 } from './freshness'
 import { arr, lastMonthOf, num, obj, shadowChecks, str, type Check } from './shadowChecks'
 
-export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill'
+export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown'
 
 /** 前端读取的现有数据文件（相对站点根目录）；jsonl 为逐行追加的前推留档 */
 export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }> = {
@@ -25,6 +25,7 @@ export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }
   erp: { path: 'data/erp-forward/l057.jsonl', kind: 'jsonl' },
   gsrSilver: { path: 'data/gsr-silver-forward/l069.json', kind: 'json' },
   refill: { path: 'data/refill-shadow/l086.json', kind: 'json' },
+  limitdown: { path: 'data/limitdown-forward/l087.json', kind: 'json' },
 }
 
 /** 每个来源的读取结果：json 解析后的对象，或 jsonl 原文（文件还不存在时为空串）；error 为读取失败 */
@@ -770,8 +771,57 @@ const refill: MonitorRecord = {
   },
 }
 
+const LIMITDOWN_START = '2026-12-01'
+const LIMITDOWN_EVENTS = 10
+const limitdown: MonitorRecord = {
+  id: 'limitdown-l087',
+  name: 'A 股跌停潮半仓前推',
+  ledger: 'L-087（规则即 L-047 C1）',
+  verdict: { kind: 'pending', text: 'L-047 C1「部分成立」：2006–2023 年最大回撤 −71.6% → −58.9%、两半都有效，但时机检验 Holm p 0.141 未过。L-084 按攻守二选一口径挑为 A 股防守型线索，2026-12 起前推确认。不改仓位规则。' },
+  market: 'A 股',
+  start: '2026-12-01 起，每个 A 股交易日一行',
+  cadence: '收盘后用东财全市场快照算跌停占比；≥ 5% 次日收盘降到半仓，持续 20 个交易日；标的沪深 300 全收益；只追加',
+  sources: ['limitdown'],
+  reviews: [{ date: '2036-11-30', label: '第一次判定未确认也未否定、或不满 10 个窗口时，最迟判定 / 描述一次' }],
+  rules: [
+    { text: '第 10 个半仓窗口结束时判定：遇到 20% 以上大跌，窗口合计相对满仓为正，最大回撤浅 ≥ 3 个百分点，年化比持有少不超过 1 个百分点，胜过同平均仓位 → 前推确认。', source: 'L-087 SPEC 第 5 节' },
+    { text: '窗口合计为负且不胜过同平均仓位；或遇到大跌但回撤没浅 3 个百分点、窗口合计也为负 → 前推不成立。漏记交易日按未触发处理，不补录；已写入内容只追加。', source: 'L-087 SPEC 第 4、5 节' },
+  ],
+  expected: { text: '2006–2023 年按同一口径约每年 2 个半仓窗口（共 34 个），等到第 10 个窗口大约 3–7 年、中位约 5 年。', source: 'L-087 SPEC 第 5.2、6 节' },
+  evaluate(loaded, now) {
+    const fail = failed(loaded, ['limitdown'])
+    if (fail) return fail
+    const d = obj(loaded.limitdown?.data)
+    const readings = arr(d?.readings).filter(Array.isArray) as unknown[][]
+    const missing = arr(d?.missing)
+    const events = arr(d?.events).map(obj).filter((e): e is Obj => !!e)
+    const state = obj(d?.state)
+    const last = readings.at(-1)
+    const lastDate = typeof last?.[0] === 'string' ? last[0] : null
+    const checks: Check[] = [
+      { label: '逐日读数', ...readingStatus({ observed: lastDate, threshold: FRESHNESS.dailyQuote, now, market: 'cn', notBefore: '2026-12-03' }) },
+    ]
+    const closed = events.filter(e => e.status === 'closed').length
+    const half = (num(state?.exposureNext) ?? 1) < 1 || (num(state?.exposureAfter) ?? 1) < 1
+    return combine(checks, {
+      accumulated: readings.length ? `${readings.length} 个交易日读数，${events.length} 个半仓窗口（已结束 ${closed}）${missing.length ? `，漏记 ${missing.length} 天` : ''}` : '尚无记录',
+      latest: lastDate
+        ? `${lastDate}：跌停占比 ${pct(num(last?.[1]), 2)}${last?.[4] ? '，触发' : ''}；${half ? `半仓窗口中（最后触发 ${str(state?.lastTrigger) ?? '—'}）` : '满仓'}`
+        : `尚无记录（${LIMITDOWN_START} 起每个交易日一行）`,
+      gauges: [{
+        label: '判定条件：第 10 个半仓窗口结束',
+        value: `${closed} 个`,
+        target: `≥ ${LIMITDOWN_EVENTS} 个`,
+        distance: closed >= LIMITDOWN_EVENTS ? '已满足，按 SPEC 判定' : `还差 ${LIMITDOWN_EVENTS - closed} 个`,
+        progress: Math.min(1, closed / LIMITDOWN_EVENTS),
+      }],
+      ...(missing.length ? { notes: [`漏记交易日：${missing.join('、')}（按未触发处理）`] } : {}),
+    })
+  },
+}
+
 export const MONITOR_RECORDS: MonitorRecord[] = [
-  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, factorCn, factorHk, factorUs,
+  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, limitdown, factorCn, factorHk, factorUs,
 ]
 
 /** 下一个复核日：今天及以后最早的一个（年月按当月计） */

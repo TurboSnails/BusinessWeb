@@ -86,7 +86,7 @@ export const RESEARCH_MAP: MapRow[] = [
       { s: 'fail', text: '过热 / 预警反过来用：全清满仓、双确认减仓（L-072；裂缝是反向指标）' },
     ],
     cn: [
-      { s: 'partial', text: '跌停潮防守（L-047 部分成立）' },
+      { s: 'partial', text: '跌停潮防守（L-047 部分成立，L-087 前推中）' },
       { s: 'fail', text: '主线退潮减仓（L-052 C2，事件太少）' },
     ],
     hk: [{ s: 'todo', text: '没有做过' }],

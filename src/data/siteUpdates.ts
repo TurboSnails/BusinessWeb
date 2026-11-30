@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-limitdown-forward-2026-11-30',
+    date: '2026-11-30',
+    title: 'A 股「跌停潮半仓」2026-12-01 起自动前推记录',
+    description: '按你的同意，把 L-047 的跌停潮规则原样放到新数据上：每个 A 股交易日收盘后用东财全市场快照算跌停占比（非 ST、有成交、上市满 60 个交易日的股票里收盘跌停的比例），达到 5% 就在次日收盘把 A 股仓位降到一半、持续 20 个交易日，标的沪深 300 全收益。判定写在前推开始之前：第 10 个半仓窗口结束时判一次（历史上约每年 2 个窗口），要求遇到 20% 以上的大跌时回撤至少浅 3 个百分点、半仓窗口合计不亏、年化少不超过 1 个百分点、胜过同平均仓位。不改仓位规则。',
+    href: '/invest/strategy-lab?tab=cn#lab-liquidity-defense',
+  },
+  {
     id: 'verified-refill-shadow-2026-11-30',
     date: '2026-11-30',
     title: '通过检验页「谷底回补 + 管理期货」开始前推影子记录',
