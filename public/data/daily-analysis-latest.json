@@ -4,7 +4,7 @@
     {
       "schemaVersion": 1,
       "dataDate": "2026-11-30",
-      "fetchedAt": "2026-11-30T08:46:43.409Z",
+      "fetchedAt": "2026-11-30T10:11:08.318Z",
       "sentiment": {
         "asOf": "2026-11-30",
         "breadth": {
@@ -197,7 +197,7 @@
             "label": "新浪A股总数",
             "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeStockCount?node=hs_a",
             "date": null,
-            "fetchedAt": "2026-11-30T08:46:43.409Z",
+            "fetchedAt": "2026-11-30T10:11:08.318Z",
             "status": "undated",
             "note": "hs_a A股；无源交易日期，仅代表本次采集"
           },
@@ -206,7 +206,7 @@
             "label": "新浪A股分页行情（无交易日期）",
             "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=symbol&asc=1&num=80&page=1",
             "date": null,
-            "fetchedAt": "2026-11-30T08:46:43.409Z",
+            "fetchedAt": "2026-11-30T10:11:08.318Z",
             "status": "undated",
             "note": "hs_a A股；无源交易日期，仅代表本次采集"
           },
@@ -215,7 +215,7 @@
             "label": "东方财富昨日涨停股池",
             "url": "https://push2ex.eastmoney.com/getYesterdayZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=zs%3Adesc&date=20261130",
             "date": "2026-11-30",
-            "fetchedAt": "2026-11-30T08:46:43.409Z",
+            "fetchedAt": "2026-11-30T10:11:08.318Z",
             "status": "ready",
             "note": ""
           },
@@ -224,7 +224,7 @@
             "label": "腾讯主要指数与蓝筹批量行情",
             "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sh000300,sh000016,sz399006,sh600519,sz300750,sh600036,sh601318,sh601398,sh601939,sh601288,sh601988,sh601857,sh600028,sh600900,sh601088,sh600030,sh601166,sh600276,sh600887,sz000858,sz000333,sz000651,sz002594",
             "date": "2026-11-30",
-            "fetchedAt": "2026-11-30T08:46:43.409Z",
+            "fetchedAt": "2026-11-30T10:11:08.318Z",
             "status": "ready",
             "note": ""
           },
@@ -233,7 +233,7 @@
             "label": "腾讯昨日涨停股今日行情",
             "url": "https://qt.gtimg.cn/q=sz000021,sz000026,sz000029,sz000032,sz000034,sz000062,sz000066,sz000070,sz000158,sz000409,sz000426,sz000510,sz000555,sz000571,sz000573,sz000603,sz000628,sz000636,sz000657,sz000700,sz000766,sz000811,sz000818,sz000859,sz000889,sz000935,sz000938,sz000948,sz000962,sz000977,sz000988,sz001212,sz001225,sz001267,sz001306,sz001309,sz001326,sz001339,sz001373,sz001388,sz001389,sz001393,sz002008,sz002025,sz002046,sz002048,sz002065,sz002077,sz002081,sz002119,sz002122,sz002123,sz002144,sz002152,sz002156,sz002164,sz002185,sz002190,sz002197,sz002199,sz002213,sz002222,sz002253,sz002261,sz002272,sz002281,sz002290,sz002298,sz002331,sz002335,sz002338,sz002344,sz002353,sz002364,sz002368,sz002371,sz002384,sz002396,sz002403,sz002406",
             "date": "2026-11-30",
-            "fetchedAt": "2026-11-30T08:46:43.409Z",
+            "fetchedAt": "2026-11-30T10:11:08.318Z",
             "status": "ready",
             "note": ""
           },
@@ -242,7 +242,7 @@
             "label": "腾讯昨日涨停股今日行情",
             "url": "https://qt.gtimg.cn/q=sz002409,sz002428,sz002436,sz002453,sz002463,sz002480,sz002484,sz002491,sz002492,sz002527,sz002536,sz002552,sz002565,sz002575,sz002631,sz002636,sz002642,sz002647,sz002649,sz002651,sz002655,sz002657,sz002670,sz002674,sz002687,sz002708,sz002713,sz002723,sz002730,sz002757,sz002768,sz002779,sz002785,sz002787,sz002815,sz002819,sz002825,sz002837,sz002843,sz002850,sz002851,sz002855,sz002859,sz002870,sz002871,sz002872,sz002885,sz002889,sz002897,sz002903,sz002913,sz002916,sz002921,sz002929,sz002930,sz002938,sz002943,sz002947,sz002957,sz002963,sz002971,sz002972,sz002975,sz002979,sz002980,sz002988,sz002990,sz003005,sz003007,sz003018,sz003019,sz003021,sz003026,sz003031,sz003033,sz003036,sz003040,sz003043,sz300047,sz300085",
             "date": "2026-11-30",
-            "fetchedAt": "2026-11-30T08:46:43.409Z",
+            "fetchedAt": "2026-11-30T10:11:08.318Z",
             "status": "ready",
             "note": ""
           },
@@ -251,7 +251,7 @@
             "label": "腾讯昨日涨停股今日行情",
             "url": "https://qt.gtimg.cn/q=sz300192,sz300324,sz300339,sz300363,sz300377,sz300461,sz300473,sz300480,sz300502,sz300508,sz300567,sz300598,sz300604,sz300663,sz300666,sz300672,sz300684,sz300820,sz300843,sz300862,sz300870,sz300925,sz300939,sz300943,sz301086,sz301107,sz301172,sz301178,sz301209,sz301236,sz301259,sz301316,sz301391,sz301392,sz301396,sz301421,sz301611,sz301660,sz301717,sh600071,sh600095,sh600105,sh600114,sh600162,sh600176,sh600183,sh600186,sh600206,sh600246,sh600280,sh600330,sh600345,sh600353,sh600378,sh600410,sh600446,sh600460,sh600487,sh600498,sh600520,sh600536,sh600552,sh600567,sh600571,sh600584,sh600589,sh600602,sh600619,sh600641,sh600651,sh600666,sh600667,sh600683,sh600797,sh600825,sh600839,sh600850,sh600895,sh601133,sh601208",
             "date": "2026-11-30",
-            "fetchedAt": "2026-11-30T08:46:43.409Z",
+            "fetchedAt": "2026-11-30T10:11:08.318Z",
             "status": "ready",
             "note": ""
           },
@@ -260,7 +260,7 @@
             "label": "腾讯昨日涨停股今日行情",
             "url": "https://qt.gtimg.cn/q=sh601519,sh601789,sh601869,sh603002,sh603005,sh603009,sh603015,sh603019,sh603030,sh603031,sh603033,sh603037,sh603038,sh603040,sh603045,sh603051,sh603052,sh603061,sh603063,sh603067,sh603068,sh603078,sh603080,sh603083,sh603090,sh603119,sh603124,sh603127,sh603138,sh603163,sh603171,sh603172,sh603175,sh603186,sh603203,sh603213,sh603220,sh603228,sh603236,sh603256,sh603283,sh603285,sh603296,sh603297,sh603303,sh603305,sh603306,sh603316,sh603319,sh603322,sh603337,sh603358,sh603373,sh603375,sh603380,sh603386,sh603400,sh603407,sh603421,sh603459,sh603496,sh603608,sh603626,sh603629,sh603636,sh603650,sh603655,sh603661,sh603663,sh603667,sh603679,sh603680,sh603683,sh603687,sh603688,sh603690,sh603722,sh603738,sh603739,sh603757",
             "date": "2026-11-30",
-            "fetchedAt": "2026-11-30T08:46:43.409Z",
+            "fetchedAt": "2026-11-30T10:11:08.318Z",
             "status": "ready",
             "note": ""
           },
@@ -269,7 +269,7 @@
             "label": "腾讯昨日涨停股今日行情",
             "url": "https://qt.gtimg.cn/q=sh603773,sh603800,sh603859,sh603893,sh603895,sh603901,sh603912,sh603917,sh603918,sh603927,sh603929,sh603931,sh603936,sh603938,sh603950,sh603955,sh603956,sh603960,sh603978,sh603986,sh603990,sh603997,sh605111,sh605118,sh605168,sh605178,sh605208,sh605255,sh605289,sh605318,sh605358,sh605376,sh605389,sh605398,sh605588,sh688012,sh688019,sh688035,sh688037,sh688048,sh688069,sh688072,sh688082,sh688120,sh688141,sh688143,sh688147,sh688172,sh688195,sh688200,sh688205,sh688313,sh688343,sh688347,sh688361,sh688362,sh688371,sh688372,sh688409,sh688419,sh688432,sh688485,sh688498,sh688502,sh688515,sh688521,sh688530,sh688535,sh688545,sh688552,sh688585,sh688593,sh688596,sh688605,sh688610,sh688627,sh688629,sh688630,sh688636,sh688652",
             "date": "2026-11-30",
-            "fetchedAt": "2026-11-30T08:46:43.409Z",
+            "fetchedAt": "2026-11-30T10:11:08.318Z",
             "status": "ready",
             "note": ""
           },
@@ -278,7 +278,7 @@
             "label": "腾讯昨日涨停股今日行情",
             "url": "https://qt.gtimg.cn/q=sh688668,sh688691,sh688693,sh688702,sh688729,sh688757,sh688785,sh688788,sh688797,sh688807,sh688809,sh688820,sh688827,bj920092,bj920298,bj920592,bj920799",
             "date": "2026-11-30",
-            "fetchedAt": "2026-11-30T08:46:43.409Z",
+            "fetchedAt": "2026-11-30T10:11:08.318Z",
             "status": "ready",
             "note": ""
           }
@@ -2210,7 +2210,58 @@
         }
       ],
       "rankings": {
-        "amount": [],
+        "amount": [
+          {
+            "symbol": "sz300308",
+            "code": "300308",
+            "name": "中际旭创",
+            "date": "2026-11-30",
+            "price": 532.19,
+            "change": 3.11,
+            "amount": 349.94,
+            "turnover": 6.14
+          },
+          {
+            "symbol": "sz300502",
+            "code": "300502",
+            "name": "新易盛",
+            "date": "2026-11-30",
+            "price": 240.4,
+            "change": 5.98,
+            "amount": 289.2,
+            "turnover": 10.08
+          },
+          {
+            "symbol": "sh688825",
+            "code": "688825",
+            "name": "长鑫科技",
+            "date": "2026-11-30",
+            "price": 39.82,
+            "change": 7.83,
+            "amount": 225.5,
+            "turnover": 13.08
+          },
+          {
+            "symbol": "sh688256",
+            "code": "688256",
+            "name": "寒武纪",
+            "date": "2026-11-30",
+            "price": 1144.99,
+            "change": 2.32,
+            "amount": 202.17,
+            "turnover": 2.9
+          },
+          {
+            "symbol": "sz300750",
+            "code": "300750",
+            "name": "宁德时代",
+            "date": "2026-11-30",
+            "price": 218.8,
+            "change": 1.35,
+            "amount": 160.95,
+            "turnover": 1.76
+          }
+        ],
         "turnover": [
           {
             "symbol": "sz301313",
@@ -2316,7 +2367,7 @@
           "label": "腾讯指数行情",
           "url": "https://qt.gtimg.cn/q=sh000001,sz399001,sz399006",
           "date": "2026-11-30",
-          "fetchedAt": "2026-11-30T08:46:43.409Z",
+          "fetchedAt": "2026-11-30T10:11:08.318Z",
           "status": "ready",
           "note": ""
         },
@@ -2325,7 +2376,7 @@
           "label": "东方财富涨停股池",
           "url": "https://push2ex.eastmoney.com/getTopicZTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261130",
           "date": "2026-11-30",
-          "fetchedAt": "2026-11-30T08:46:43.409Z",
+          "fetchedAt": "2026-11-30T10:11:08.318Z",
           "status": "ready",
           "note": ""
         },
@@ -2334,7 +2385,7 @@
           "label": "东方财富炸板股池",
           "url": "https://push2ex.eastmoney.com/getTopicZBPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fbt%3Aasc&date=20261130",
           "date": "2026-11-30",
-          "fetchedAt": "2026-11-30T08:46:43.409Z",
+          "fetchedAt": "2026-11-30T10:11:08.318Z",
           "status": "ready",
           "note": ""
         },
@@ -2343,7 +2394,7 @@
           "label": "东方财富跌停股池",
           "url": "https://push2ex.eastmoney.com/getTopicDTPool?ut=7eea3edcaed734bea9cbfc24409ed989&dpt=wz.ztzt&Pageindex=0&pagesize=10000&sort=fund%3Aasc&date=20261130",
           "date": "2026-11-30",
-          "fetchedAt": "2026-11-30T08:46:43.409Z",
+          "fetchedAt": "2026-11-30T10:11:08.318Z",
           "status": "ready",
           "note": ""
         },
@@ -2351,17 +2402,17 @@
           "id": "amountRank",
           "label": "新浪成交额排名 / 腾讯报价",
           "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=amount&asc=0&num=5&page=1",
-          "date": null,
-          "fetchedAt": "2026-11-30T08:46:43.409Z",
-          "status": "unavailable",
-          "note": "fetch failed"
+          "date": "2026-11-30",
+          "fetchedAt": "2026-11-30T10:11:08.318Z",
+          "status": "ready",
+          "note": ""
         },
         {
           "id": "turnoverRank",
           "label": "新浪换手率排名 / 腾讯报价",
           "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData?node=hs_a&sort=turnoverratio&asc=0&num=5&page=1",
           "date": "2026-11-30",
-          "fetchedAt": "2026-11-30T08:46:43.409Z",
+          "fetchedAt": "2026-11-30T10:11:08.318Z",
           "status": "ready",
           "note": ""
         },
@@ -2370,7 +2421,7 @@
           "label": "新浪行业资金流",
           "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/MoneyFlow.ssl_bkzj_bk?paixu=op%2Fturnover&fenlei=0",
           "date": null,
-          "fetchedAt": "2026-11-30T08:46:43.409Z",
+          "fetchedAt": "2026-11-30T10:11:08.318Z",
           "status": "undated",
           "note": "源未标注交易日期；仅代表本次获取的行业资金流快照，非主力净流入口径"
         }
