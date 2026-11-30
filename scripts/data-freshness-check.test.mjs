@@ -49,7 +49,7 @@ function healthyFiles(day = '2026-11-13') {
       { market: 'hsi', metricId: 'pe', frequency: 'monthly', kind: 'observed', observationDate: '2026-10-30' },
       // FRED H.10 is published every Monday through the prior Friday: an 8-day-old Friday is the normal state.
       { market: 'all', metricId: 'hkd', frequency: 'daily', kind: 'observed', observationDate: '2026-11-06' },
-      { market: 'hsi', metricId: 'pe_history_5y_percentile', frequency: 'daily', kind: 'observed', observationDate: '2026-10-30' },
+      { market: 'hsi', metricId: 'pe_history_5y_percentile', frequency: 'daily', kind: 'observed', observationDate: '2026-11-11' }, // 10-30 亿牛停更后接恒生官方日报
     ] },
     'public/data/market-cycle-breadth.json': { markets: { csi300: { observationDate: '2026-11-06' } } },
     'public/data/market-cycle-hk-pe-history.json': { rows: [{ date: '2026-10-31' }] },
@@ -313,7 +313,7 @@ test('healthy fixture: no alarm; known source stops are acknowledged, not alarme
     assert.deepEqual(bad.map(i => `${i.id}: ${i.detail}`), [])
     assert.equal(result.alarm, false)
     const known = result.items.filter(i => i.status === 'known').map(i => i.id).sort()
-    assert.deepEqual(known, ['cycle.fact.hsi.pe_history_5y_percentile', 'cycle.fact.spx.fwd_pe', 'nationalTeam.etfHolders', 'spread.us.forwardPe'])
+    assert.deepEqual(known, ['cycle.fact.spx.fwd_pe', 'nationalTeam.etfHolders', 'spread.us.forwardPe'])
     assert.equal(result.items.find(i => i.id === 'cycle.fact.all.hkd').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'portfolioPrices.index').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'jixing.table').status, 'ok')

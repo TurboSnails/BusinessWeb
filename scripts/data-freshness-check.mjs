@@ -67,7 +67,6 @@ export const ALLOWLIST = [
   { id: 'spread.us.forwardPe', observedDate: '2026-08-05', until: '2027-06-30', reason: 'History of Market 的标普/纳指 Forward PE 周度序列自 2026-08-05 起停更（market-cycle-report 同样记为不计票），等待替代源' },
   { id: 'cycle.fact.spx.fwd_pe*', observedDate: '2026-08-05', until: '2027-06-30', reason: '同上：History of Market Forward PE 停更于 2026-08-05' },
   { id: 'cycle.fact.ndx.fwd_pe*', observedDate: '2026-08-05', until: '2027-06-30', reason: '同上：History of Market Forward PE 停更于 2026-08-05' },
-  { id: 'cycle.fact.hsi.pe_history_5y_percentile', observedDate: '2026-10-30', until: '2027-03-31', reason: '亿牛网恒指日频PE序列（eniu.com/chart/peindex/hkhsi）自 2026-10-30 起停更（其个股序列仍日更）；无同口径替代源（蛋卷HKHSI为周频且PE约10.8，与恒生官方口径不符）。该指标仅作参考不计票，估值维度用恒生官方月末PE分位' },
   { id: 'macro.us.equityShare', until: '2026-12-31', reason: '美联储 Z.1 资金流量表季度发布（日期标季初），2026Q3 版预计 12 月中旬发布' },
   { id: 'macro.us.buffett', until: '2026-12-31', reason: '分子取 Z.1 季度数据，随 Z.1 发布节奏更新' },
   { id: 'macro.us.debtService', until: '2026-12-31', reason: '美联储家庭偿债比季度发布，滞后约一个季度' },
