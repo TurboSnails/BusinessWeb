@@ -1,0 +1,53 @@
+name: Record L-093 convertible-bond double-low forward
+
+# L-093 前推记录（docs/research/cbond-forward-2026-11-30/SPEC.md）：每月最后一个交易日收盘后用东财数据中心当日转债数据排序，
+# 写下「价格 + 转股溢价率」最低的 20 只（须在下一个交易日北京 15:00 成交前写入，过时限记漏记、不补录）；
+# 之后逐个交易日记持有转债与中证转债收盘，推出净值与判定，写入 public/data/cbond-forward/l093.json。
+# 北京 16:10 / 18:40 / 22:10（UTC 08:10 / 10:40 / 14:10，周一至周五）收盘后各跑一次；
+# 次日北京 08:30（UTC 00:30，周一至周五）、13:30（UTC 05:30，周一至周五，成交日收盘前写名单的最后一次机会）再跑。
+# 已写入的内容只追加；被改写时脚本退出码 2，新记下漏记月份时退出码 1 → 工作流失败 → data-freshness 巡检告警。
+on:
+  schedule:
+    - cron: '10 8 * * 1-5'
+    - cron: '40 10 * * 1-5'
+    - cron: '10 14 * * 1-5'
+    - cron: '30 0 * * 1-5'
+    - cron: '30 5 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-publish
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Record double-low ranking and daily ledger
+        id: rec
+        continue-on-error: true
+        run: node scripts/cbond-forward-record.mjs
+      - name: Commit if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/cbond-forward/l093.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(cbond): L-093 前推记录 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh
+      - name: Fail if the recorder failed
+        if: steps.rec.outcome == 'failure'
+        run: |
+          echo '::error::L-093 前推记录脚本失败（抓取失败、漏记月份或冻结内容被改写），见上一步日志'
+          exit 1

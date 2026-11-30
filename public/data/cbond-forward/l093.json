@@ -1,0 +1,41 @@
+{
+  "ledger": "L-093",
+  "record": "前推",
+  "since": "2026-11-30",
+  "generatedAt": "2026-11-30T08:00:00.000Z",
+  "spec": "docs/research/cbond-forward-2026-11-30/SPEC.md",
+  "rule": "每月最后一个交易日收盘后，在可入选的可转债里取「收盘价 + 转股溢价率（%）」最低的 20 只，下一个交易日收盘等权买入、持有到下次调仓；单边成本 0.15%；对照中证转债指数。",
+  "params": {
+    "n": 20,
+    "cost": 0.0015,
+    "cashAnnual": 0.015,
+    "knownEndWeekdays": 13,
+    "staleDays": 6,
+    "minCoverage": 0.97,
+    "index": "000832",
+    "decisionMonths": 36,
+    "finalMonths": 60
+  },
+  "rankingColumns": [
+    "代码",
+    "简称",
+    "收盘",
+    "转股溢价率%",
+    "双低值"
+  ],
+  "rankings": [],
+  "missedRankings": [],
+  "bonds": {},
+  "prices": [],
+  "index": [],
+  "ended": [],
+  "recoveries": [],
+  "latestRanking": null,
+  "holdings": [],
+  "sleeves": [],
+  "periods": [],
+  "summary": null,
+  "current": null,
+  "decision": null,
+  "daily": []
+}

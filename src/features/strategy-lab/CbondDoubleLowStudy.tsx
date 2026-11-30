@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/cbond-double-low.json'
+import CbondForwardRecord from './CbondForwardRecord'
 
 /** L-093 A 股可转债「双低」轮动（进攻型，对照中证转债）。数字来自 docs/research/cbond-double-low-2026-11-30/results.json（export_ui.py 导出，第二实现一致） */
 
@@ -204,6 +205,16 @@ export default function CbondDoubleLowStudy(): JSX.Element {
         预注册、文献、诊断、逐条门槛和探索明细见 docs/research/cbond-double-low-2026-11-30/（LITERATURE、IDEAS、SPEC、CLARIFY-1、RESULTS、INTEGRATION）。第二实现不用主实现的代码，独立重算 {data.replication.items} 个判定数字，与主实现一致（最大差 {data.replication.maxDiff}）。
         数据：东方财富数据中心（转债逐日价格与溢价率、中证转债）；中证指数公司（中证转债、沪深 300 全收益）；新浪财经（核对）；全国银行间同业拆借中心 Shibor（经 AkShare）。
       </p>
+
+      <h4 className="ss-h3" id="lab-cbond-forward-title">C1 前推记录（2026-11-30 起）</h4>
+      <p className="ss-p">
+        按你的决定，把双低原样放到以后的新数据上记录，看它在没见过的行情里是否还有效：每月最后一个交易日收盘后，用东方财富数据中心当天的转债价格和溢价率排出 20 只，
+        名单必须在下一个交易日收盘成交前写下，过了时限就记为漏记、这个月不调仓，不事后补；之后每天记账，对照中证转债。
+        为了不用到「事后才知道」的信息，「快到最后交易日的不买」改成看已经公告的到期日、强赎登记日和摘牌日。
+        判定写在记录开始之前，门槛与上面相同：年化至少多 2 个百分点、最大回撤不深 3 个百分点以上、夏普不低于指数。满 3 年判一次，三条都过算「前推确认」，没跑赢指数算「前推不成立」，其余满 5 年再判。
+        事先要说清楚：用同样的规则回放历史，从每个月末起算满 3 年，71 次里只有 8 次三条都过，大多数卡在回撤比指数深——所以最可能的结局是「多赚了、但回撤不达标」。不改任何仓位规则。
+      </p>
+      <CbondForwardRecord />
     </article>
   )
 }
