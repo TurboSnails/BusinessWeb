@@ -151,6 +151,7 @@ export function buildInputs({ posture, indicators = [] }) {
     observedOn: /^\d{4}-\d{2}-\d{2}$/.test(row.observedOn ?? '') ? row.observedOn : null,
     dateText: row.date,
     frequency: row.frequency ?? null,
+    frequencyText: FREQ_LABEL[row.frequency] ?? null,
     scored: POSTURE_SCORED[row.label] ?? false,
     status: null,
   }))
@@ -171,10 +172,11 @@ export function buildInputs({ posture, indicators = [] }) {
   return [...macro, ...radar]
 }
 
-/** 计分输入里最旧的数据日与对应项；缺 ISO 日期的项不参与比较。 */
+/** 计分输入里最旧的数据日与对应项；任一计分项缺 ISO 日期时不冒充已经找到全部输入里的最旧项。 */
 export function oldestScored(inputs) {
-  const dated = inputs.filter(row => row.scored && row.observedOn)
-  if (!dated.length) return null
+  const scored = inputs.filter(row => row.scored)
+  if (!scored.length || scored.some(row => !row.observedOn)) return null
+  const dated = scored
   const date = dated.map(row => row.observedOn).sort()[0]
   return { date, labels: dated.filter(row => row.observedOn === date).map(row => row.label) }
 }

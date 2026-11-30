@@ -1,4 +1,4 @@
-import { SPEC_V1_3_2 } from './specs/v1.3.2'
+import { SPEC_V1_3_3 } from './specs/v1.3.3'
 import type { StrategySpec } from './types'
 
 /**
@@ -9,12 +9,13 @@ import type { StrategySpec } from './types'
  * 这里把 CURRENT_SPEC 改成新版本，并在 SPEC_VERSIONS 最前面加一行。章节 id 尽量沿用，便于逐章对比。
  * specs.test.ts 核对这里与 specs/ 下的文件一致。
  */
-export const CURRENT_SPEC: StrategySpec = SPEC_V1_3_2
+export const CURRENT_SPEC: StrategySpec = SPEC_V1_3_3
 
 export type SpecVersionInfo = { version: string; date: string }
 
 /** 全部版本，新版本在前（版本选择器用，不含正文） */
 export const SPEC_VERSIONS: SpecVersionInfo[] = [
+  { version: '1.3.3', date: '2026-12-01' },
   { version: '1.3.2', date: '2026-11-30' },
   { version: '1.3.1', date: '2026-11-29' },
   { version: '1.3.0', date: '2026-11-28' },

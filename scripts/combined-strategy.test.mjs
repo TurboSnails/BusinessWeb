@@ -555,7 +555,10 @@ test('数据日期（TODO 5.6）：页面日期取计分项里最旧的一项，
   assert.equal(breadth.scored, false)
   assert.equal(breadth.group, '市场雷达综合档（诊断）')
   assert.equal(inputs.find(row => row.label === '家庭股票占比').frequencyText, '季频')
+  assert.equal(inputs.find(row => row.label === '宏观月度').frequencyText, '月频')
   assert.deepEqual(oldestScored(inputs), { date: '2026-06-30', labels: ['家庭股票占比', '家庭现金占比'] })
+  const missingOneDate = inputs.map(row => row.label === '宏观月度' ? { ...row, observedOn: null } : row)
+  assert.equal(oldestScored(missingOneDate), null)
 
   const radar = { dimensions: [{ id: 'valuation', score: -1 }, { id: 'crowding', score: -0.5 }], tier: 'neutral' }
   const current = buildCurrent({ posture, radar, matrix: [], today: '2026-11-28', indicators })

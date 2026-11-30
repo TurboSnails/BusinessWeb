@@ -9,8 +9,12 @@ export function isoText(date: string): string {
   return `${y} 年 ${m} 月 ${d} 日`
 }
 
-function Row({ row }: { row: InputFreshness }): JSX.Element {
-  const extra = [row.frequencyText, row.status ? STATUS[row.status] : null].filter(Boolean).join('，')
+function Row({ row, markDiagnostic = false }: { row: InputFreshness; markDiagnostic?: boolean }): JSX.Element {
+  const extra = [
+    row.frequencyText,
+    row.status ? STATUS[row.status] : null,
+    markDiagnostic && !row.scored ? '不进入本页结论' : null,
+  ].filter(Boolean).join('，')
   return (
     <li>
       {row.label}：{row.dateText}{extra ? `（${extra}）` : ''}
@@ -55,17 +59,22 @@ export default function InputDates({ current }: { current: CombinedStrategyFile[
       <p className="cs-inputs__note">
         结论里用到的每项数据各有自己的日期，页面日期取其中最旧的一项，不取生成日。季度数据（家庭配置、盈利同比）要等一个多季度才发布，属正常滞后。
       </p>
-      {groups.map(group => (
-        <div key={group} className="cs-inputs__group">
-          <h4 className="cs-inputs__title">
-            {group}
-            {inputs.some(row => row.group === group && !row.scored) ? '（不进入本页结论）' : ''}
-          </h4>
-          <ul>
-            {inputs.filter(row => row.group === group).map(row => <Row key={`${group}-${row.label}`} row={row} />)}
-          </ul>
-        </div>
-      ))}
+      {groups.map(group => {
+        const rows = inputs.filter(row => row.group === group)
+        const diagnostic = rows.every(row => !row.scored)
+        const mixed = !diagnostic && rows.some(row => !row.scored)
+        return (
+          <div key={group} className="cs-inputs__group">
+            <h4 className="cs-inputs__title">
+              {group}
+              {diagnostic ? '（不进入本页结论）' : ''}
+            </h4>
+            <ul>
+              {rows.map(row => <Row key={`${group}-${row.label}`} row={row} markDiagnostic={mixed} />)}
+            </ul>
+          </div>
+        )
+      })}
     </details>
   )
 }

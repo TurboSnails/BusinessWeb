@@ -49,6 +49,19 @@ describe('NowPanel', () => {
     expect(box.textContent).toContain('行业宽度：2026 年 9 月 30 日（月频，读数较旧）')
   })
 
+  it('混合分组只给外圈项标不进入结论，不误标整组宏观攻守', () => {
+    const data = combinedStrategyFixture()
+    data.current.inputs = [
+      { group: '宏观攻守', label: '宏观月度', observedOn: '2026-10-31', dateText: '2026 年 10 月', frequency: 'monthly', frequencyText: '月频', scored: true, status: null },
+      { group: '宏观攻守', label: '外圈市场数据', observedOn: '2026-11-27', dateText: '11 月 27 日', frequency: 'daily', frequencyText: '日频', scored: false, status: null },
+    ]
+    data.current.inputsAsOf = { date: '2026-10-31', labels: ['宏观月度'] }
+    wrap(<NowPanel data={data} />)
+    const box = screen.getByTestId('cs-dates')
+    expect(box.querySelector('.cs-inputs__title')?.textContent).toBe('宏观攻守')
+    expect(box.textContent).toContain('外圈市场数据：11 月 27 日（日频，不进入本页结论）')
+  })
+
   it('偏热时显示纪律与损失预期，不偏热时不显示', () => {
     wrap(<NowPanel data={combinedStrategyFixture()} />)
     const box = screen.getByTestId('cs-discipline')

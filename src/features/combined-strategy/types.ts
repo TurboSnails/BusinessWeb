@@ -154,8 +154,8 @@ export type CombinedStrategyFile = {
     disclosures: string[]
   }
   /**
-   * 按周记账（规则与按月调仓不变）。主显示回撤/波动用这里；
-   * fusion 里仍是月度口径，作对照。缺数据时为 null / 省略。
+   * 按周记账（规则与按月调仓不变），只作对照；
+   * fusion 里是月度口径，caliber 是按日净值主口径。缺数据时为 null / 省略。
    */
   weekly?: {
     start: string
