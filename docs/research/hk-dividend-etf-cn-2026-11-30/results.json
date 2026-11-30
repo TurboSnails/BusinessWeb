@@ -1,0 +1,4413 @@
+{
+ "meta": {
+  "spec": "SPEC.md",
+  "end": "2026-11-27",
+  "w2_start": "2024-09-02",
+  "w3_start_floor": "2022-12-30",
+  "last1y_from": "2025-11-28",
+  "inputs_sha256": "907631c545c7329ce146c4d634c2d967b405af7e399f23ddbf0f5f117992d07b",
+  "inputs_fx_sha256": "1c316913f9a59a10c317ea03bf2ee0b990f2ceff1d08133d8ad3a0fec6db76e9",
+  "units": "百分数（年化、回撤、溢价、差）；adv 亿元；sum_per_unit 元/份"
+ },
+ "rule": {
+  "control": [
+   "159920"
+  ],
+  "indexRule": "跟踪标的名称含（港股通|恒生|香港|港股）且含（高股息|红利|股息）",
+  "listedBy": "2024-11-29",
+  "plus": "另加跟踪「中证港股通高股息投资」指数（L-098 的 H20914/H20915 所属指数）且满 2 年的全部 ETF",
+  "rank": "净资产规模（jbgk 页，2026-09-30 季报）从大到小，取前 6 只",
+  "topN": 6
+ },
+ "etfs": {
+  "513630": {
+   "name": "港股低波红利ETF摩根",
+   "trackIndex": "标普港股通低波红利指数",
+   "firstTrade": "2023-12-08",
+   "netAssets": "108.42亿元",
+   "mgmtFee": "0.50%",
+   "custodyFee": "0.10%",
+   "fee_total_pct": 0.6,
+   "qdiiStructure": false,
+   "qdiiQuotaInScope": false,
+   "ownIndexAvailable": null,
+   "W1": {
+    "start": "2023-12-08",
+    "end": "2026-11-27",
+    "days": 1085,
+    "price_ann": 17.1474,
+    "price_mdd": -16.388,
+    "price_mdd_peak": "2026-02-24",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 17.4803,
+    "nav_mdd": -16.0883,
+    "price_cum": 60.0202,
+    "vs_h20915_price": {
+     "etf_ann": 17.1474,
+     "idx_ann": 19.988,
+     "diff_pp": -2.8407,
+     "te_weekly": 8.0584,
+     "n": 698
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 17.4803,
+     "idx_ann": 19.988,
+     "diff_pp": -2.5078,
+     "te_weekly": 8.2586,
+     "n": 698
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 17.1474,
+     "idx_ann": 20.549,
+     "diff_pp": -3.4016,
+     "te_weekly": 8.1258,
+     "n": 698
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 17.4803,
+     "idx_ann": 20.549,
+     "diff_pp": -3.0687,
+     "te_weekly": 7.9678,
+     "n": 698
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 20.549,
+     "hsi_tr_mid_ann": 13.0706,
+     "excess_pp": 7.4784
+    },
+    "index_excess": {
+     "h20915_ann": 19.988,
+     "hsi_tr_cny_ann": 12.5444,
+     "excess_pp": 7.4436
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 17.1474,
+      "c159920_ann": 11.0311,
+      "excess_pp": 6.1163,
+      "retention": 0.821676
+     },
+     "nav": {
+      "etf_ann": 17.4803,
+      "c159920_ann": 11.7206,
+      "excess_pp": 5.7597,
+      "retention": 0.773769
+     }
+    },
+    "premium": {
+     "n": 719,
+     "mean": 0.3448,
+     "median": 0.215,
+     "p05": -1.093,
+     "p95": 2.2097,
+     "max": 4.2014,
+     "max_date": "2024-07-01",
+     "min": -2.2013,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.8322,
+     "last1y_mean": -0.6293,
+     "last1y_max": 0.4078,
+     "last1y_min": -1.8983
+    },
+    "premium_hk_open": {
+     "n": 698,
+     "mean": 0.3355,
+     "p05": -1.087,
+     "p95": 2.1782,
+     "max": 3.4921,
+     "max_date": "2025-02-13",
+     "min": -1.9162,
+     "min_date": "2024-10-09",
+     "mean_abs": 0.817,
+     "last1y_mean": -0.6269,
+     "hk_closed_days": 21
+    },
+    "adv_yi": 2.596421,
+    "adv_last250_yi": 3.724589,
+    "dividends": {
+     "count": 12,
+     "sum_per_unit": 0.024
+    }
+   },
+   "W2": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 15.298,
+    "price_mdd": -16.388,
+    "price_mdd_peak": "2026-02-24",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 15.5851,
+    "nav_mdd": -16.0883,
+    "price_cum": 37.4406,
+    "vs_h20915_price": {
+     "etf_ann": 15.298,
+     "idx_ann": 15.9492,
+     "diff_pp": -0.6512,
+     "te_weekly": 7.8743,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 15.5851,
+     "idx_ann": 15.9492,
+     "diff_pp": -0.3641,
+     "te_weekly": 7.5591,
+     "n": 526
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 15.298,
+     "idx_ann": 16.3504,
+     "diff_pp": -1.0524,
+     "te_weekly": 8.0805,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 15.5851,
+     "idx_ann": 16.3504,
+     "diff_pp": -0.7654,
+     "te_weekly": 7.3926,
+     "n": 526
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 15.298,
+      "c159920_ann": 10.2715,
+      "excess_pp": 5.0265,
+      "retention": 1.582466
+     },
+     "nav": {
+      "etf_ann": 15.5851,
+      "c159920_ann": 10.6615,
+      "excess_pp": 4.9236,
+      "retention": 1.550052
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": 0.0675,
+     "median": -0.066,
+     "p05": -1.127,
+     "p95": 1.7176,
+     "max": 3.4921,
+     "max_date": "2025-02-13",
+     "min": -2.2013,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7002,
+     "last1y_mean": -0.6293,
+     "last1y_max": 0.4078,
+     "last1y_min": -1.8983
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": 0.065,
+     "p05": -1.1198,
+     "p95": 1.6949,
+     "max": 3.4921,
+     "max_date": "2025-02-13",
+     "min": -1.9162,
+     "min_date": "2024-10-09",
+     "mean_abs": 0.6884,
+     "last1y_mean": -0.6269,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 3.157046,
+    "adv_last250_yi": 3.724589,
+    "dividends": {
+     "count": 12,
+     "sum_per_unit": 0.024
+    }
+   },
+   "W3": {
+    "start": "2023-12-08",
+    "end": "2026-11-27",
+    "days": 1085,
+    "price_ann": 17.1474,
+    "price_mdd": -16.388,
+    "price_mdd_peak": "2026-02-24",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 17.4803,
+    "nav_mdd": -16.0883,
+    "price_cum": 60.0202,
+    "vs_h20915_price": {
+     "etf_ann": 17.1474,
+     "idx_ann": 19.988,
+     "diff_pp": -2.8407,
+     "te_weekly": 8.0584,
+     "n": 698
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 17.4803,
+     "idx_ann": 19.988,
+     "diff_pp": -2.5078,
+     "te_weekly": 8.2586,
+     "n": 698
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 17.1474,
+     "idx_ann": 20.549,
+     "diff_pp": -3.4016,
+     "te_weekly": 8.1258,
+     "n": 698
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 17.4803,
+     "idx_ann": 20.549,
+     "diff_pp": -3.0687,
+     "te_weekly": 7.9678,
+     "n": 698
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 20.549,
+     "hsi_tr_mid_ann": 13.0706,
+     "excess_pp": 7.4784
+    },
+    "index_excess": {
+     "h20915_ann": 19.988,
+     "hsi_tr_cny_ann": 12.5444,
+     "excess_pp": 7.4436
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 17.1474,
+      "c159920_ann": 11.0311,
+      "excess_pp": 6.1163,
+      "retention": 0.821676
+     },
+     "nav": {
+      "etf_ann": 17.4803,
+      "c159920_ann": 11.7206,
+      "excess_pp": 5.7597,
+      "retention": 0.773769
+     }
+    },
+    "premium": {
+     "n": 719,
+     "mean": 0.3448,
+     "median": 0.215,
+     "p05": -1.093,
+     "p95": 2.2097,
+     "max": 4.2014,
+     "max_date": "2024-07-01",
+     "min": -2.2013,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.8322,
+     "last1y_mean": -0.6293,
+     "last1y_max": 0.4078,
+     "last1y_min": -1.8983
+    },
+    "premium_hk_open": {
+     "n": 698,
+     "mean": 0.3355,
+     "p05": -1.087,
+     "p95": 2.1782,
+     "max": 3.4921,
+     "max_date": "2025-02-13",
+     "min": -1.9162,
+     "min_date": "2024-10-09",
+     "mean_abs": 0.817,
+     "last1y_mean": -0.6269,
+     "hk_closed_days": 21
+    },
+    "adv_yi": 2.596421,
+    "adv_last250_yi": 3.724589,
+    "dividends": {
+     "count": 12,
+     "sum_per_unit": 0.024
+    }
+   },
+   "W3_equals_W1": true,
+   "calendar": {
+    "2024": {
+     "etf": 27.7014,
+     "h20915": 36.6537,
+     "c159920": 24.0722,
+     "hsi_tr_cny": 26.4423,
+     "partial_from": null
+    },
+    "2025": {
+     "etf": 23.614,
+     "h20915": 19.1934,
+     "c159920": 25.5457,
+     "hsi_tr_cny": 25.7565,
+     "partial_from": null
+    },
+    "2026": {
+     "etf": -2.4135,
+     "h20915": -0.2453,
+     "c159920": -14.6813,
+     "hsi_tr_cny": -13.5815,
+     "partial_from": null
+    }
+   },
+   "quality": {
+    "tx_rows": 719,
+    "sina_rows": 719,
+    "common": 719,
+    "tx_only": 0,
+    "sina_only": 0,
+    "max_abs_close_diff": 0.0,
+    "n_diff_gt_0.0005": 0,
+    "fhsp_divs_to_end": 12,
+    "nav_unitMoney_div_dates": 12,
+    "fhsp_ex_matched_nav_date": 12,
+    "fhsp_unmatched": [],
+    "nav_only": [],
+    "jumps_gt_12pct": []
+   },
+   "td_by_year": null,
+   "td_by_year_mid": null
+  },
+  "159545": {
+   "name": "港股通红利低波ETF易方达",
+   "trackIndex": "恒生港股通红利低波动指数",
+   "firstTrade": "2024-04-15",
+   "netAssets": "65.62亿元",
+   "mgmtFee": "0.15%",
+   "custodyFee": "0.05%",
+   "fee_total_pct": 0.2,
+   "qdiiStructure": false,
+   "qdiiQuotaInScope": false,
+   "ownIndexAvailable": null,
+   "W1": {
+    "start": "2024-04-15",
+    "end": "2026-11-27",
+    "days": 956,
+    "price_ann": 13.7978,
+    "price_mdd": -20.9704,
+    "price_mdd_peak": "2026-02-11",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 14.4287,
+    "nav_mdd": -20.7245,
+    "price_cum": 40.2567,
+    "vs_h20915_price": {
+     "etf_ann": 13.7978,
+     "idx_ann": 17.2212,
+     "diff_pp": -3.4235,
+     "te_weekly": 7.4876,
+     "n": 620
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 14.4287,
+     "idx_ann": 17.2212,
+     "diff_pp": -2.7926,
+     "te_weekly": 7.2664,
+     "n": 620
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 13.7978,
+     "idx_ann": 18.4377,
+     "diff_pp": -4.64,
+     "te_weekly": 7.5181,
+     "n": 620
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 14.4287,
+     "idx_ann": 18.4377,
+     "diff_pp": -4.0091,
+     "te_weekly": 6.9739,
+     "n": 620
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 18.4377,
+     "hsi_tr_mid_ann": 14.4781,
+     "excess_pp": 3.9596
+    },
+    "index_excess": {
+     "h20915_ann": 17.2212,
+     "hsi_tr_cny_ann": 13.3023,
+     "excess_pp": 3.919
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 13.7978,
+      "c159920_ann": 11.6932,
+      "excess_pp": 2.1046,
+      "retention": 0.537027
+     },
+     "nav": {
+      "etf_ann": 14.4287,
+      "c159920_ann": 12.8683,
+      "excess_pp": 1.5604,
+      "retention": 0.398162
+     }
+    },
+    "premium": {
+     "n": 637,
+     "mean": 0.2636,
+     "median": 0.0904,
+     "p05": -0.999,
+     "p95": 1.9394,
+     "max": 3.3002,
+     "max_date": "2025-02-13",
+     "min": -3.2311,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7479,
+     "last1y_mean": -0.5355,
+     "last1y_max": 0.7089,
+     "last1y_min": -1.6323
+    },
+    "premium_hk_open": {
+     "n": 620,
+     "mean": 0.2611,
+     "p05": -0.997,
+     "p95": 1.9256,
+     "max": 3.3002,
+     "max_date": "2025-02-13",
+     "min": -1.3836,
+     "min_date": "2026-09-17",
+     "mean_abs": 0.7341,
+     "last1y_mean": -0.5331,
+     "hk_closed_days": 17
+    },
+    "adv_yi": 0.954137,
+    "adv_last250_yi": 1.421934,
+    "dividends": {
+     "count": 10,
+     "sum_per_unit": 0.137
+    }
+   },
+   "W2": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 12.0912,
+    "price_mdd": -20.9704,
+    "price_mdd_peak": "2026-02-11",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 12.1666,
+    "nav_mdd": -20.7245,
+    "price_cum": 29.0468,
+    "vs_h20915_price": {
+     "etf_ann": 12.0912,
+     "idx_ann": 15.9492,
+     "diff_pp": -3.858,
+     "te_weekly": 7.0155,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 12.1666,
+     "idx_ann": 15.9492,
+     "diff_pp": -3.7826,
+     "te_weekly": 6.5692,
+     "n": 526
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 12.0912,
+     "idx_ann": 16.3504,
+     "diff_pp": -4.2592,
+     "te_weekly": 7.1317,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 12.1666,
+     "idx_ann": 16.3504,
+     "diff_pp": -4.1838,
+     "te_weekly": 6.3093,
+     "n": 526
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 12.0912,
+      "c159920_ann": 10.2715,
+      "excess_pp": 1.8198,
+      "retention": 0.572904
+     },
+     "nav": {
+      "etf_ann": 12.1666,
+      "c159920_ann": 10.6615,
+      "excess_pp": 1.5051,
+      "retention": 0.47384
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": 0.0946,
+     "median": -0.0304,
+     "p05": -1.0356,
+     "p95": 1.7265,
+     "max": 3.3002,
+     "max_date": "2025-02-13",
+     "min": -3.2311,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.6568,
+     "last1y_mean": -0.5355,
+     "last1y_max": 0.7089,
+     "last1y_min": -1.6323
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": 0.0937,
+     "p05": -1.0261,
+     "p95": 1.69,
+     "max": 3.3002,
+     "max_date": "2025-02-13",
+     "min": -1.3836,
+     "min_date": "2026-09-17",
+     "mean_abs": 0.6431,
+     "last1y_mean": -0.5331,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 1.089299,
+    "adv_last250_yi": 1.421934,
+    "dividends": {
+     "count": 9,
+     "sum_per_unit": 0.121
+    }
+   },
+   "W3": {
+    "start": "2024-04-15",
+    "end": "2026-11-27",
+    "days": 956,
+    "price_ann": 13.7978,
+    "price_mdd": -20.9704,
+    "price_mdd_peak": "2026-02-11",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 14.4287,
+    "nav_mdd": -20.7245,
+    "price_cum": 40.2567,
+    "vs_h20915_price": {
+     "etf_ann": 13.7978,
+     "idx_ann": 17.2212,
+     "diff_pp": -3.4235,
+     "te_weekly": 7.4876,
+     "n": 620
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 14.4287,
+     "idx_ann": 17.2212,
+     "diff_pp": -2.7926,
+     "te_weekly": 7.2664,
+     "n": 620
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 13.7978,
+     "idx_ann": 18.4377,
+     "diff_pp": -4.64,
+     "te_weekly": 7.5181,
+     "n": 620
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 14.4287,
+     "idx_ann": 18.4377,
+     "diff_pp": -4.0091,
+     "te_weekly": 6.9739,
+     "n": 620
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 18.4377,
+     "hsi_tr_mid_ann": 14.4781,
+     "excess_pp": 3.9596
+    },
+    "index_excess": {
+     "h20915_ann": 17.2212,
+     "hsi_tr_cny_ann": 13.3023,
+     "excess_pp": 3.919
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 13.7978,
+      "c159920_ann": 11.6932,
+      "excess_pp": 2.1046,
+      "retention": 0.537027
+     },
+     "nav": {
+      "etf_ann": 14.4287,
+      "c159920_ann": 12.8683,
+      "excess_pp": 1.5604,
+      "retention": 0.398162
+     }
+    },
+    "premium": {
+     "n": 637,
+     "mean": 0.2636,
+     "median": 0.0904,
+     "p05": -0.999,
+     "p95": 1.9394,
+     "max": 3.3002,
+     "max_date": "2025-02-13",
+     "min": -3.2311,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7479,
+     "last1y_mean": -0.5355,
+     "last1y_max": 0.7089,
+     "last1y_min": -1.6323
+    },
+    "premium_hk_open": {
+     "n": 620,
+     "mean": 0.2611,
+     "p05": -0.997,
+     "p95": 1.9256,
+     "max": 3.3002,
+     "max_date": "2025-02-13",
+     "min": -1.3836,
+     "min_date": "2026-09-17",
+     "mean_abs": 0.7341,
+     "last1y_mean": -0.5331,
+     "hk_closed_days": 17
+    },
+    "adv_yi": 0.954137,
+    "adv_last250_yi": 1.421934,
+    "dividends": {
+     "count": 10,
+     "sum_per_unit": 0.137
+    }
+   },
+   "W3_equals_W1": true,
+   "calendar": {
+    "2024": {
+     "etf": 29.4063,
+     "h20915": 27.4766,
+     "c159920": 24.6976,
+     "hsi_tr_cny": 27.5928,
+     "partial_from": "2024-04-15"
+    },
+    "2025": {
+     "etf": 19.5721,
+     "h20915": 19.1934,
+     "c159920": 25.5457,
+     "hsi_tr_cny": 25.7565,
+     "partial_from": null
+    },
+    "2026": {
+     "etf": -9.3561,
+     "h20915": -0.2453,
+     "c159920": -14.6813,
+     "hsi_tr_cny": -13.5815,
+     "partial_from": null
+    }
+   },
+   "quality": {
+    "tx_rows": 637,
+    "sina_rows": 637,
+    "common": 637,
+    "tx_only": 0,
+    "sina_only": 0,
+    "max_abs_close_diff": 0.0,
+    "n_diff_gt_0.0005": 0,
+    "fhsp_divs_to_end": 10,
+    "nav_unitMoney_div_dates": 10,
+    "fhsp_ex_matched_nav_date": 10,
+    "fhsp_unmatched": [],
+    "nav_only": [],
+    "jumps_gt_12pct": []
+   },
+   "td_by_year": null,
+   "td_by_year_mid": null
+  },
+  "513530": {
+   "name": "港股通红利ETF华泰柏瑞",
+   "trackIndex": "中证港股通高股息投资港元指数",
+   "firstTrade": "2022-04-25",
+   "netAssets": "53.65亿元",
+   "mgmtFee": "0.50%",
+   "custodyFee": "0.10%",
+   "fee_total_pct": 0.6,
+   "qdiiStructure": true,
+   "qdiiQuotaInScope": true,
+   "ownIndexAvailable": "H20915",
+   "W1": {
+    "start": "2022-04-25",
+    "end": "2026-11-27",
+    "days": 1677,
+    "price_ann": 12.8769,
+    "price_mdd": -24.6717,
+    "price_mdd_peak": "2022-06-09",
+    "price_mdd_trough": "2022-10-31",
+    "nav_ann": 12.8754,
+    "nav_mdd": -25.0588,
+    "price_cum": 74.3934,
+    "vs_h20915_price": {
+     "etf_ann": 12.8769,
+     "idx_ann": 15.7709,
+     "diff_pp": -2.894,
+     "te_weekly": 4.0323,
+     "n": 1086
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 12.8754,
+     "idx_ann": 15.7709,
+     "diff_pp": -2.8955,
+     "te_weekly": 2.7038,
+     "n": 1086
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 12.8754,
+     "idx_ann": 15.7709,
+     "td_pp": -2.8955,
+     "te_weekly": 2.7038,
+     "n": 1086,
+     "start": "2022-04-25"
+    },
+    "tax": {
+     "index_div_part_pp": 9.501,
+     "fee_pp": 0.6,
+     "est_drag_qdii_h_10_pp": 0.9501,
+     "est_drag_connect_20_pp": 1.9002,
+     "est_drag_redchip_28_pp": 2.6603,
+     "implied_drag_ex_fee_pp": 2.2955,
+     "implied_rate": 0.241607,
+     "implied_drag_ex_fee_mid_pp": 2.7129,
+     "implied_rate_mid": 0.285539
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 12.8769,
+     "idx_ann": 16.1883,
+     "diff_pp": -3.3114,
+     "te_weekly": 4.4786,
+     "n": 1086
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 12.8754,
+     "idx_ann": 16.1883,
+     "diff_pp": -3.3129,
+     "te_weekly": 0.9195,
+     "n": 1086
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 12.8754,
+     "idx_ann": 16.1883,
+     "td_pp": -3.3129,
+     "te_weekly": 0.9195,
+     "n": 1086,
+     "start": "2022-04-25"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.1883,
+     "hsi_tr_mid_ann": 7.6683,
+     "excess_pp": 8.5199
+    },
+    "index_excess": {
+     "h20915_ann": 15.7709,
+     "hsi_tr_cny_ann": 7.2816,
+     "excess_pp": 8.4893
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 12.8769,
+      "c159920_ann": 5.3724,
+      "excess_pp": 7.5045,
+      "retention": 0.88399
+     },
+     "nav": {
+      "etf_ann": 12.8754,
+      "c159920_ann": 5.7144,
+      "excess_pp": 7.161,
+      "retention": 0.843531
+     }
+    },
+    "premium": {
+     "n": 1115,
+     "mean": 0.162,
+     "median": 0.0787,
+     "p05": -0.9185,
+     "p95": 1.6945,
+     "max": 4.5229,
+     "max_date": "2024-05-13",
+     "min": -3.0154,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.6022,
+     "last1y_mean": -0.5608,
+     "last1y_max": 0.7408,
+     "last1y_min": -1.6355
+    },
+    "premium_hk_open": {
+     "n": 1086,
+     "mean": 0.1553,
+     "p05": -0.9183,
+     "p95": 1.6772,
+     "max": 4.5229,
+     "max_date": "2024-05-13",
+     "min": -2.1318,
+     "min_date": "2022-11-11",
+     "mean_abs": 0.5911,
+     "last1y_mean": -0.5718,
+     "hk_closed_days": 29
+    },
+    "adv_yi": 0.890025,
+    "adv_last250_yi": 2.188909,
+    "dividends": {
+     "count": 18,
+     "sum_per_unit": 0.2
+    }
+   },
+   "W2": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 12.9674,
+    "price_mdd": -17.7773,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 13.06,
+    "nav_mdd": -16.528,
+    "price_cum": 31.3112,
+    "vs_h20915_price": {
+     "etf_ann": 12.9674,
+     "idx_ann": 15.9492,
+     "diff_pp": -2.9818,
+     "te_weekly": 3.8218,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 13.06,
+     "idx_ann": 15.9492,
+     "diff_pp": -2.8893,
+     "te_weekly": 1.9786,
+     "n": 526
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 13.06,
+     "idx_ann": 15.9492,
+     "td_pp": -2.8893,
+     "te_weekly": 1.9786,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "tax": {
+     "index_div_part_pp": 7.7329,
+     "fee_pp": 0.6,
+     "est_drag_qdii_h_10_pp": 0.7733,
+     "est_drag_connect_20_pp": 1.5466,
+     "est_drag_redchip_28_pp": 2.1652,
+     "implied_drag_ex_fee_pp": 2.2893,
+     "implied_rate": 0.296041,
+     "implied_drag_ex_fee_mid_pp": 2.6905,
+     "implied_rate_mid": 0.347927
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 12.9674,
+     "idx_ann": 16.3504,
+     "diff_pp": -3.3831,
+     "te_weekly": 4.2886,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 13.06,
+     "idx_ann": 16.3504,
+     "diff_pp": -3.2905,
+     "te_weekly": 0.8705,
+     "n": 526
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 13.06,
+     "idx_ann": 16.3504,
+     "td_pp": -3.2905,
+     "te_weekly": 0.8705,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 12.9674,
+      "c159920_ann": 10.2715,
+      "excess_pp": 2.6959,
+      "retention": 0.84874
+     },
+     "nav": {
+      "etf_ann": 13.06,
+      "c159920_ann": 10.6615,
+      "excess_pp": 2.3985,
+      "retention": 0.755085
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": 0.0523,
+     "median": -0.0442,
+     "p05": -1.0197,
+     "p95": 1.5343,
+     "max": 2.8743,
+     "max_date": "2024-12-25",
+     "min": -3.0154,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.631,
+     "last1y_mean": -0.5608,
+     "last1y_max": 0.7408,
+     "last1y_min": -1.6355
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": 0.0428,
+     "p05": -1.0195,
+     "p95": 1.4884,
+     "max": 2.7147,
+     "max_date": "2025-04-07",
+     "min": -1.6355,
+     "min_date": "2026-02-27",
+     "mean_abs": 0.6173,
+     "last1y_mean": -0.5718,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 1.466816,
+    "adv_last250_yi": 2.188909,
+    "dividends": {
+     "count": 18,
+     "sum_per_unit": 0.2
+    }
+   },
+   "W3": {
+    "start": "2022-12-30",
+    "end": "2026-11-27",
+    "days": 1428,
+    "price_ann": 13.0481,
+    "price_mdd": -17.7773,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 13.0293,
+    "nav_mdd": -16.528,
+    "price_cum": 61.5255,
+    "vs_h20915_price": {
+     "etf_ann": 13.0481,
+     "idx_ann": 16.1824,
+     "diff_pp": -3.1343,
+     "te_weekly": 3.9326,
+     "n": 921
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 13.0293,
+     "idx_ann": 16.1824,
+     "diff_pp": -3.1531,
+     "te_weekly": 2.1339,
+     "n": 921
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 13.0293,
+     "idx_ann": 16.1824,
+     "td_pp": -3.1531,
+     "te_weekly": 2.1339,
+     "n": 921,
+     "start": "2022-12-30"
+    },
+    "tax": {
+     "index_div_part_pp": 8.8453,
+     "fee_pp": 0.6,
+     "est_drag_qdii_h_10_pp": 0.8845,
+     "est_drag_connect_20_pp": 1.7691,
+     "est_drag_redchip_28_pp": 2.4767,
+     "implied_drag_ex_fee_pp": 2.5531,
+     "implied_rate": 0.288643,
+     "implied_drag_ex_fee_mid_pp": 2.7073,
+     "implied_rate_mid": 0.306074
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 13.0481,
+     "idx_ann": 16.3366,
+     "diff_pp": -3.2885,
+     "te_weekly": 4.2301,
+     "n": 921
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 13.0293,
+     "idx_ann": 16.3366,
+     "diff_pp": -3.3073,
+     "te_weekly": 0.7779,
+     "n": 921
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 13.0293,
+     "idx_ann": 16.3366,
+     "td_pp": -3.3073,
+     "te_weekly": 0.7779,
+     "n": 921,
+     "start": "2022-12-30"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3366,
+     "hsi_tr_mid_ann": 5.9891,
+     "excess_pp": 10.3476
+    },
+    "index_excess": {
+     "h20915_ann": 16.1824,
+     "hsi_tr_cny_ann": 5.8486,
+     "excess_pp": 10.3338
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 13.0481,
+      "c159920_ann": 4.3453,
+      "excess_pp": 8.7028,
+      "retention": 0.842165
+     },
+     "nav": {
+      "etf_ann": 13.0293,
+      "c159920_ann": 4.5867,
+      "excess_pp": 8.4426,
+      "retention": 0.816986
+     }
+    },
+    "premium": {
+     "n": 946,
+     "mean": 0.2015,
+     "median": 0.105,
+     "p05": -0.9108,
+     "p95": 1.8612,
+     "max": 4.5229,
+     "max_date": "2024-05-13",
+     "min": -3.0154,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.6145,
+     "last1y_mean": -0.5608,
+     "last1y_max": 0.7408,
+     "last1y_min": -1.6355
+    },
+    "premium_hk_open": {
+     "n": 921,
+     "mean": 0.1923,
+     "p05": -0.9114,
+     "p95": 1.7768,
+     "max": 4.5229,
+     "max_date": "2024-05-13",
+     "min": -1.6355,
+     "min_date": "2026-02-27",
+     "mean_abs": 0.6028,
+     "last1y_mean": -0.5718,
+     "hk_closed_days": 25
+    },
+    "adv_yi": 0.981808,
+    "adv_last250_yi": 2.188909,
+    "dividends": {
+     "count": 18,
+     "sum_per_unit": 0.2
+    }
+   },
+   "W3_equals_W1": false,
+   "calendar": {
+    "2022": {
+     "etf": 7.9665,
+     "h20915": 8.9763,
+     "c159920": 7.6775,
+     "hsi_tr_cny": 10.5711,
+     "partial_from": "2022-04-25"
+    },
+    "2023": {
+     "etf": 6.9903,
+     "h20915": 10.6292,
+     "c159920": -11.1408,
+     "hsi_tr_cny": -9.1174,
+     "partial_from": null
+    },
+    "2024": {
+     "etf": 32.3049,
+     "h20915": 36.6537,
+     "c159920": 24.0722,
+     "hsi_tr_cny": 26.4423,
+     "partial_from": null
+    },
+    "2025": {
+     "etf": 16.3224,
+     "h20915": 19.1934,
+     "c159920": 25.5457,
+     "hsi_tr_cny": 25.7565,
+     "partial_from": null
+    },
+    "2026": {
+     "etf": -1.9026,
+     "h20915": -0.2453,
+     "c159920": -14.6813,
+     "hsi_tr_cny": -13.5815,
+     "partial_from": null
+    }
+   },
+   "quality": {
+    "tx_rows": 1115,
+    "sina_rows": 1115,
+    "common": 1115,
+    "tx_only": 0,
+    "sina_only": 0,
+    "max_abs_close_diff": 0.0,
+    "n_diff_gt_0.0005": 0,
+    "fhsp_divs_to_end": 18,
+    "nav_unitMoney_div_dates": 18,
+    "fhsp_ex_matched_nav_date": 18,
+    "fhsp_unmatched": [],
+    "nav_only": [],
+    "jumps_gt_12pct": []
+   },
+   "td_by_year": {
+    "2022": {
+     "nav": 8.03,
+     "index": 8.9763,
+     "diff_pp": -0.9463,
+     "from": "2022-04-25"
+    },
+    "2023": {
+     "nav": 7.1532,
+     "index": 10.6292,
+     "diff_pp": -3.476,
+     "from": "2022-12-30"
+    },
+    "2024": {
+     "nav": 30.1532,
+     "index": 36.6537,
+     "diff_pp": -6.5005,
+     "from": "2023-12-29"
+    },
+    "2025": {
+     "nav": 17.8995,
+     "index": 19.1934,
+     "diff_pp": -1.294,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -1.8282,
+     "index": -0.2453,
+     "diff_pp": -1.5829,
+     "from": "2025-12-31"
+    }
+   },
+   "td_by_year_mid": {
+    "2022": {
+     "nav": 8.03,
+     "index": 10.219,
+     "diff_pp": -2.189,
+     "from": "2022-04-25"
+    },
+    "2023": {
+     "nav": 7.1532,
+     "index": 10.206,
+     "diff_pp": -3.0528,
+     "from": "2022-12-30"
+    },
+    "2024": {
+     "nav": 30.1532,
+     "index": 34.8919,
+     "diff_pp": -4.7387,
+     "from": "2023-12-29"
+    },
+    "2025": {
+     "nav": 17.8995,
+     "index": 21.7171,
+     "diff_pp": -3.8177,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -1.8282,
+     "index": -0.1414,
+     "diff_pp": -1.6868,
+     "from": "2025-12-31"
+    }
+   }
+  },
+  "159691": {
+   "name": "港股红利ETF工银",
+   "trackIndex": "中证港股通高股息精选港元指数",
+   "firstTrade": "2023-04-21",
+   "netAssets": "43.17亿元",
+   "mgmtFee": "0.45%",
+   "custodyFee": "0.07%",
+   "fee_total_pct": 0.52,
+   "qdiiStructure": false,
+   "qdiiQuotaInScope": true,
+   "ownIndexAvailable": "H20840",
+   "W1": {
+    "start": "2023-04-21",
+    "end": "2026-11-27",
+    "days": 1316,
+    "price_ann": 3.2197,
+    "price_mdd": -22.4087,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 3.521,
+    "nav_mdd": -22.2245,
+    "price_cum": 12.0951,
+    "vs_h20915_price": {
+     "etf_ann": 3.2197,
+     "idx_ann": 14.211,
+     "diff_pp": -10.9913,
+     "te_weekly": 9.1365,
+     "n": 850
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 3.521,
+     "idx_ann": 14.211,
+     "diff_pp": -10.6899,
+     "te_weekly": 8.1456,
+     "n": 850
+    },
+    "own_index": {
+     "index": "H20840",
+     "nav_ann": 3.521,
+     "idx_ann": 7.8036,
+     "td_pp": -4.2826,
+     "te_weekly": 2.4621,
+     "n": 850,
+     "start": "2023-04-21"
+    },
+    "tax": {
+     "index_div_part_pp": 8.2089,
+     "fee_pp": 0.52,
+     "est_drag_qdii_h_10_pp": 0.8209,
+     "est_drag_connect_20_pp": 1.6418,
+     "est_drag_redchip_28_pp": 2.2985,
+     "implied_drag_ex_fee_pp": 3.7626,
+     "implied_rate": 0.458358,
+     "implied_drag_ex_fee_mid_pp": 4.0316,
+     "implied_rate_mid": 0.491125
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 3.2197,
+     "idx_ann": 14.4959,
+     "diff_pp": -11.2762,
+     "te_weekly": 9.4031,
+     "n": 850
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 3.521,
+     "idx_ann": 14.4959,
+     "diff_pp": -10.9749,
+     "te_weekly": 8.0414,
+     "n": 850
+    },
+    "own_index_mid": {
+     "index": "H20839×中间价",
+     "nav_ann": 3.521,
+     "idx_ann": 8.0726,
+     "td_pp": -4.5516,
+     "te_weekly": 1.5305,
+     "n": 850,
+     "start": "2023-04-21"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 14.4959,
+     "hsi_tr_mid_ann": 6.6526,
+     "excess_pp": 7.8433
+    },
+    "index_excess": {
+     "h20915_ann": 14.211,
+     "hsi_tr_cny_ann": 6.3872,
+     "excess_pp": 7.8238
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 3.2197,
+      "c159920_ann": 4.7497,
+      "excess_pp": -1.53,
+      "retention": -0.195555
+     },
+     "nav": {
+      "etf_ann": 3.521,
+      "c159920_ann": 5.1142,
+      "excess_pp": -1.5932,
+      "retention": -0.20363
+     }
+    },
+    "premium": {
+     "n": 873,
+     "mean": 0.1497,
+     "median": 0.0504,
+     "p05": -1.1993,
+     "p95": 2.1294,
+     "max": 4.4271,
+     "max_date": "2024-07-01",
+     "min": -2.5331,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7652,
+     "last1y_mean": -0.7458,
+     "last1y_max": 0.4454,
+     "last1y_min": -1.9331
+    },
+    "premium_hk_open": {
+     "n": 850,
+     "mean": 0.1429,
+     "p05": -1.1995,
+     "p95": 2.1247,
+     "max": 3.4037,
+     "max_date": "2024-12-24",
+     "min": -2.106,
+     "min_date": "2023-12-05",
+     "mean_abs": 0.7531,
+     "last1y_mean": -0.7531,
+     "hk_closed_days": 23
+    },
+    "adv_yi": 1.638087,
+    "adv_last250_yi": 2.47605,
+    "dividends": {
+     "count": 2,
+     "sum_per_unit": 0.0227
+    }
+   },
+   "W2": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 2.8279,
+    "price_mdd": -22.4087,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 3.1608,
+    "nav_mdd": -22.2245,
+    "price_cum": 6.4283,
+    "vs_h20915_price": {
+     "etf_ann": 2.8279,
+     "idx_ann": 15.9492,
+     "diff_pp": -13.1213,
+     "te_weekly": 9.2175,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 3.1608,
+     "idx_ann": 15.9492,
+     "diff_pp": -12.7884,
+     "te_weekly": 8.7228,
+     "n": 526
+    },
+    "own_index": {
+     "index": "H20840",
+     "nav_ann": 3.1608,
+     "idx_ann": 7.011,
+     "td_pp": -3.8502,
+     "te_weekly": 2.4841,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "tax": {
+     "index_div_part_pp": 6.2882,
+     "fee_pp": 0.52,
+     "est_drag_qdii_h_10_pp": 0.6288,
+     "est_drag_connect_20_pp": 1.2576,
+     "est_drag_redchip_28_pp": 1.7607,
+     "implied_drag_ex_fee_pp": 3.3302,
+     "implied_rate": 0.529598,
+     "implied_drag_ex_fee_mid_pp": 3.7005,
+     "implied_rate_mid": 0.58849
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 2.8279,
+     "idx_ann": 16.3504,
+     "diff_pp": -13.5225,
+     "te_weekly": 9.6249,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 3.1608,
+     "idx_ann": 16.3504,
+     "diff_pp": -13.1896,
+     "te_weekly": 8.7443,
+     "n": 526
+    },
+    "own_index_mid": {
+     "index": "H20839×中间价",
+     "nav_ann": 3.1608,
+     "idx_ann": 7.3814,
+     "td_pp": -4.2205,
+     "te_weekly": 1.6957,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 2.8279,
+      "c159920_ann": 10.2715,
+      "excess_pp": -7.4435,
+      "retention": -2.343393
+     },
+     "nav": {
+      "etf_ann": 3.1608,
+      "c159920_ann": 10.6615,
+      "excess_pp": -7.5007,
+      "retention": -2.361379
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": -0.0294,
+     "median": -0.1121,
+     "p05": -1.205,
+     "p95": 1.7537,
+     "max": 3.4037,
+     "max_date": "2024-12-24",
+     "min": -2.5331,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7198,
+     "last1y_mean": -0.7458,
+     "last1y_max": 0.4454,
+     "last1y_min": -1.9331
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": -0.0356,
+     "p05": -1.2049,
+     "p95": 1.7474,
+     "max": 3.4037,
+     "max_date": "2024-12-24",
+     "min": -1.9331,
+     "min_date": "2026-06-16",
+     "mean_abs": 0.7108,
+     "last1y_mean": -0.7531,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 2.208924,
+    "adv_last250_yi": 2.47605,
+    "dividends": {
+     "count": 1,
+     "sum_per_unit": 0.0124
+    }
+   },
+   "W3": {
+    "start": "2023-04-21",
+    "end": "2026-11-27",
+    "days": 1316,
+    "price_ann": 3.2197,
+    "price_mdd": -22.4087,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 3.521,
+    "nav_mdd": -22.2245,
+    "price_cum": 12.0951,
+    "vs_h20915_price": {
+     "etf_ann": 3.2197,
+     "idx_ann": 14.211,
+     "diff_pp": -10.9913,
+     "te_weekly": 9.1365,
+     "n": 850
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 3.521,
+     "idx_ann": 14.211,
+     "diff_pp": -10.6899,
+     "te_weekly": 8.1456,
+     "n": 850
+    },
+    "own_index": {
+     "index": "H20840",
+     "nav_ann": 3.521,
+     "idx_ann": 7.8036,
+     "td_pp": -4.2826,
+     "te_weekly": 2.4621,
+     "n": 850,
+     "start": "2023-04-21"
+    },
+    "tax": {
+     "index_div_part_pp": 8.2089,
+     "fee_pp": 0.52,
+     "est_drag_qdii_h_10_pp": 0.8209,
+     "est_drag_connect_20_pp": 1.6418,
+     "est_drag_redchip_28_pp": 2.2985,
+     "implied_drag_ex_fee_pp": 3.7626,
+     "implied_rate": 0.458358,
+     "implied_drag_ex_fee_mid_pp": 4.0316,
+     "implied_rate_mid": 0.491125
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 3.2197,
+     "idx_ann": 14.4959,
+     "diff_pp": -11.2762,
+     "te_weekly": 9.4031,
+     "n": 850
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 3.521,
+     "idx_ann": 14.4959,
+     "diff_pp": -10.9749,
+     "te_weekly": 8.0414,
+     "n": 850
+    },
+    "own_index_mid": {
+     "index": "H20839×中间价",
+     "nav_ann": 3.521,
+     "idx_ann": 8.0726,
+     "td_pp": -4.5516,
+     "te_weekly": 1.5305,
+     "n": 850,
+     "start": "2023-04-21"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 14.4959,
+     "hsi_tr_mid_ann": 6.6526,
+     "excess_pp": 7.8433
+    },
+    "index_excess": {
+     "h20915_ann": 14.211,
+     "hsi_tr_cny_ann": 6.3872,
+     "excess_pp": 7.8238
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 3.2197,
+      "c159920_ann": 4.7497,
+      "excess_pp": -1.53,
+      "retention": -0.195555
+     },
+     "nav": {
+      "etf_ann": 3.521,
+      "c159920_ann": 5.1142,
+      "excess_pp": -1.5932,
+      "retention": -0.20363
+     }
+    },
+    "premium": {
+     "n": 873,
+     "mean": 0.1497,
+     "median": 0.0504,
+     "p05": -1.1993,
+     "p95": 2.1294,
+     "max": 4.4271,
+     "max_date": "2024-07-01",
+     "min": -2.5331,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7652,
+     "last1y_mean": -0.7458,
+     "last1y_max": 0.4454,
+     "last1y_min": -1.9331
+    },
+    "premium_hk_open": {
+     "n": 850,
+     "mean": 0.1429,
+     "p05": -1.1995,
+     "p95": 2.1247,
+     "max": 3.4037,
+     "max_date": "2024-12-24",
+     "min": -2.106,
+     "min_date": "2023-12-05",
+     "mean_abs": 0.7531,
+     "last1y_mean": -0.7531,
+     "hk_closed_days": 23
+    },
+    "adv_yi": 1.638087,
+    "adv_last250_yi": 2.47605,
+    "dividends": {
+     "count": 2,
+     "sum_per_unit": 0.0227
+    }
+   },
+   "W3_equals_W1": true,
+   "calendar": {
+    "2023": {
+     "etf": -4.4204,
+     "h20915": -0.6621,
+     "c159920": -11.0616,
+     "hsi_tr_cny": -9.0395,
+     "partial_from": "2023-04-21"
+    },
+    "2024": {
+     "etf": 15.3838,
+     "h20915": 36.6537,
+     "c159920": 24.0722,
+     "hsi_tr_cny": 26.4423,
+     "partial_from": null
+    },
+    "2025": {
+     "etf": 15.7374,
+     "h20915": 19.1934,
+     "c159920": 25.5457,
+     "hsi_tr_cny": 25.7565,
+     "partial_from": null
+    },
+    "2026": {
+     "etf": -12.1781,
+     "h20915": -0.2453,
+     "c159920": -14.6813,
+     "hsi_tr_cny": -13.5815,
+     "partial_from": null
+    }
+   },
+   "quality": {
+    "tx_rows": 873,
+    "sina_rows": 873,
+    "common": 873,
+    "tx_only": 0,
+    "sina_only": 0,
+    "max_abs_close_diff": 0.0,
+    "n_diff_gt_0.0005": 0,
+    "fhsp_divs_to_end": 2,
+    "nav_unitMoney_div_dates": 2,
+    "fhsp_ex_matched_nav_date": 2,
+    "fhsp_unmatched": [],
+    "nav_only": [],
+    "jumps_gt_12pct": []
+   },
+   "td_by_year": {
+    "2023": {
+     "nav": -3.3356,
+     "index": 0.2294,
+     "diff_pp": -3.565,
+     "from": "2023-04-21"
+    },
+    "2024": {
+     "nav": 12.3495,
+     "index": 22.1404,
+     "diff_pp": -9.7909,
+     "from": "2023-12-29"
+    },
+    "2025": {
+     "nav": 18.1793,
+     "index": 20.0547,
+     "diff_pp": -1.8754,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -11.7389,
+     "index": -10.8041,
+     "diff_pp": -0.9349,
+     "from": "2025-12-31"
+    }
+   },
+   "td_by_year_mid": {
+    "2023": {
+     "nav": -3.3356,
+     "index": 0.2254,
+     "diff_pp": -3.5611,
+     "from": "2023-04-21"
+    },
+    "2024": {
+     "nav": 12.3495,
+     "index": 20.5659,
+     "diff_pp": -8.2163,
+     "from": "2023-12-29"
+    },
+    "2025": {
+     "nav": 18.1793,
+     "index": 22.5965,
+     "diff_pp": -4.4172,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -11.7389,
+     "index": -10.711,
+     "diff_pp": -1.0279,
+     "from": "2025-12-31"
+    }
+   }
+  },
+  "513920": {
+   "name": "港股通央企红利ETF华安",
+   "trackIndex": "恒生港股通中国央企红利指数",
+   "firstTrade": "2024-01-05",
+   "netAssets": "35.10亿元",
+   "mgmtFee": "0.50%",
+   "custodyFee": "0.10%",
+   "fee_total_pct": 0.6,
+   "qdiiStructure": false,
+   "qdiiQuotaInScope": false,
+   "ownIndexAvailable": null,
+   "W1": {
+    "start": "2024-01-05",
+    "end": "2026-11-27",
+    "days": 1057,
+    "price_ann": 18.8737,
+    "price_mdd": -18.8679,
+    "price_mdd_peak": "2026-03-03",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 19.126,
+    "nav_mdd": -18.4145,
+    "price_cum": 64.9268,
+    "vs_h20915_price": {
+     "etf_ann": 18.8737,
+     "idx_ann": 17.3542,
+     "diff_pp": 1.5195,
+     "te_weekly": 8.3759,
+     "n": 681
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 19.126,
+     "idx_ann": 17.3542,
+     "diff_pp": 1.7718,
+     "te_weekly": 6.7354,
+     "n": 681
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 18.8737,
+     "idx_ann": 17.9855,
+     "diff_pp": 0.8882,
+     "te_weekly": 8.3729,
+     "n": 681
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 19.126,
+     "idx_ann": 17.9855,
+     "diff_pp": 1.1405,
+     "te_weekly": 6.3596,
+     "n": 681
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 17.9855,
+     "hsi_tr_mid_ann": 13.0063,
+     "excess_pp": 4.9792
+    },
+    "index_excess": {
+     "h20915_ann": 17.3542,
+     "hsi_tr_cny_ann": 12.4017,
+     "excess_pp": 4.9525
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 18.8737,
+      "c159920_ann": 10.9849,
+      "excess_pp": 7.8888,
+      "retention": 1.59288
+     },
+     "nav": {
+      "etf_ann": 19.126,
+      "c159920_ann": 11.6099,
+      "excess_pp": 7.5161,
+      "retention": 1.517635
+     }
+    },
+    "premium": {
+     "n": 700,
+     "mean": 0.2668,
+     "median": 0.1052,
+     "p05": -1.1415,
+     "p95": 2.1799,
+     "max": 4.6888,
+     "max_date": "2024-07-01",
+     "min": -2.784,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.8441,
+     "last1y_mean": -0.6697,
+     "last1y_max": 0.9078,
+     "last1y_min": -1.8167
+    },
+    "premium_hk_open": {
+     "n": 681,
+     "mean": 0.2523,
+     "p05": -1.1278,
+     "p95": 2.1298,
+     "max": 3.7037,
+     "max_date": "2024-12-24",
+     "min": -2.1215,
+     "min_date": "2024-09-27",
+     "mean_abs": 0.8233,
+     "last1y_mean": -0.6759,
+     "hk_closed_days": 19
+    },
+    "adv_yi": 1.429767,
+    "adv_last250_yi": 1.969686,
+    "dividends": {
+     "count": 7,
+     "sum_per_unit": 0.104
+    }
+   },
+   "W2": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 17.1531,
+    "price_mdd": -18.8679,
+    "price_mdd_peak": "2026-03-03",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 17.6375,
+    "nav_mdd": -18.4145,
+    "price_cum": 42.4303,
+    "vs_h20915_price": {
+     "etf_ann": 17.1531,
+     "idx_ann": 15.9492,
+     "diff_pp": 1.2039,
+     "te_weekly": 8.4912,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 17.6375,
+     "idx_ann": 15.9492,
+     "diff_pp": 1.6883,
+     "te_weekly": 6.5826,
+     "n": 526
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 17.1531,
+     "idx_ann": 16.3504,
+     "diff_pp": 0.8027,
+     "te_weekly": 8.4767,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 17.6375,
+     "idx_ann": 16.3504,
+     "diff_pp": 1.287,
+     "te_weekly": 6.1083,
+     "n": 526
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 17.1531,
+      "c159920_ann": 10.2715,
+      "excess_pp": 6.8817,
+      "retention": 2.166507
+     },
+     "nav": {
+      "etf_ann": 17.6375,
+      "c159920_ann": 10.6615,
+      "excess_pp": 6.976,
+      "retention": 2.196186
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": 0.0115,
+     "median": -0.1136,
+     "p05": -1.1682,
+     "p95": 1.7498,
+     "max": 3.7037,
+     "max_date": "2024-12-24",
+     "min": -2.784,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7239,
+     "last1y_mean": -0.6697,
+     "last1y_max": 0.9078,
+     "last1y_min": -1.8167
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": 0.0037,
+     "p05": -1.1669,
+     "p95": 1.7142,
+     "max": 3.7037,
+     "max_date": "2024-12-24",
+     "min": -2.1215,
+     "min_date": "2024-09-27",
+     "mean_abs": 0.7075,
+     "last1y_mean": -0.6759,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 1.780208,
+    "adv_last250_yi": 1.969686,
+    "dividends": {
+     "count": 7,
+     "sum_per_unit": 0.104
+    }
+   },
+   "W3": {
+    "start": "2024-01-05",
+    "end": "2026-11-27",
+    "days": 1057,
+    "price_ann": 18.8737,
+    "price_mdd": -18.8679,
+    "price_mdd_peak": "2026-03-03",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 19.126,
+    "nav_mdd": -18.4145,
+    "price_cum": 64.9268,
+    "vs_h20915_price": {
+     "etf_ann": 18.8737,
+     "idx_ann": 17.3542,
+     "diff_pp": 1.5195,
+     "te_weekly": 8.3759,
+     "n": 681
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 19.126,
+     "idx_ann": 17.3542,
+     "diff_pp": 1.7718,
+     "te_weekly": 6.7354,
+     "n": 681
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 18.8737,
+     "idx_ann": 17.9855,
+     "diff_pp": 0.8882,
+     "te_weekly": 8.3729,
+     "n": 681
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 19.126,
+     "idx_ann": 17.9855,
+     "diff_pp": 1.1405,
+     "te_weekly": 6.3596,
+     "n": 681
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 17.9855,
+     "hsi_tr_mid_ann": 13.0063,
+     "excess_pp": 4.9792
+    },
+    "index_excess": {
+     "h20915_ann": 17.3542,
+     "hsi_tr_cny_ann": 12.4017,
+     "excess_pp": 4.9525
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 18.8737,
+      "c159920_ann": 10.9849,
+      "excess_pp": 7.8888,
+      "retention": 1.59288
+     },
+     "nav": {
+      "etf_ann": 19.126,
+      "c159920_ann": 11.6099,
+      "excess_pp": 7.5161,
+      "retention": 1.517635
+     }
+    },
+    "premium": {
+     "n": 700,
+     "mean": 0.2668,
+     "median": 0.1052,
+     "p05": -1.1415,
+     "p95": 2.1799,
+     "max": 4.6888,
+     "max_date": "2024-07-01",
+     "min": -2.784,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.8441,
+     "last1y_mean": -0.6697,
+     "last1y_max": 0.9078,
+     "last1y_min": -1.8167
+    },
+    "premium_hk_open": {
+     "n": 681,
+     "mean": 0.2523,
+     "p05": -1.1278,
+     "p95": 2.1298,
+     "max": 3.7037,
+     "max_date": "2024-12-24",
+     "min": -2.1215,
+     "min_date": "2024-09-27",
+     "mean_abs": 0.8233,
+     "last1y_mean": -0.6759,
+     "hk_closed_days": 19
+    },
+    "adv_yi": 1.429767,
+    "adv_last250_yi": 1.969686,
+    "dividends": {
+     "count": 7,
+     "sum_per_unit": 0.104
+    }
+   },
+   "W3_equals_W1": true,
+   "calendar": {
+    "2024": {
+     "etf": 37.5252,
+     "h20915": 33.6403,
+     "c159920": 26.2245,
+     "hsi_tr_cny": 29.061,
+     "partial_from": "2024-01-05"
+    },
+    "2025": {
+     "etf": 22.9946,
+     "h20915": 19.1934,
+     "c159920": 25.5457,
+     "hsi_tr_cny": 25.7565,
+     "partial_from": null
+    },
+    "2026": {
+     "etf": -2.4959,
+     "h20915": -0.2453,
+     "c159920": -14.6813,
+     "hsi_tr_cny": -13.5815,
+     "partial_from": null
+    }
+   },
+   "quality": {
+    "tx_rows": 700,
+    "sina_rows": 700,
+    "common": 700,
+    "tx_only": 0,
+    "sina_only": 0,
+    "max_abs_close_diff": 0.0,
+    "n_diff_gt_0.0005": 0,
+    "fhsp_divs_to_end": 7,
+    "nav_unitMoney_div_dates": 7,
+    "fhsp_ex_matched_nav_date": 7,
+    "fhsp_unmatched": [],
+    "nav_only": [],
+    "jumps_gt_12pct": []
+   },
+   "td_by_year": null,
+   "td_by_year_mid": null
+  },
+  "513690": {
+   "name": "港股红利ETF博时",
+   "trackIndex": "恒生港股通红利指数",
+   "firstTrade": "2021-05-20",
+   "netAssets": "34.38亿元",
+   "mgmtFee": "0.50%",
+   "custodyFee": "0.10%",
+   "fee_total_pct": 0.6,
+   "qdiiStructure": false,
+   "qdiiQuotaInScope": false,
+   "ownIndexAvailable": null,
+   "W1": {
+    "start": "2021-05-20",
+    "end": "2026-11-27",
+    "days": 2017,
+    "price_ann": 2.9323,
+    "price_mdd": -38.0502,
+    "price_mdd_peak": "2021-05-27",
+    "price_mdd_trough": "2022-10-31",
+    "nav_ann": 2.9641,
+    "nav_mdd": -38.8911,
+    "price_cum": 17.3041,
+    "vs_h20915_price": {
+     "etf_ann": 2.9323,
+     "idx_ann": 10.8794,
+     "diff_pp": -7.9472,
+     "te_weekly": 9.884,
+     "n": 1306
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 2.9641,
+     "idx_ann": 10.8794,
+     "diff_pp": -7.9154,
+     "te_weekly": 9.932,
+     "n": 1306
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 2.9323,
+     "idx_ann": 10.9949,
+     "diff_pp": -8.0626,
+     "te_weekly": 9.9094,
+     "n": 1306
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 2.9641,
+     "idx_ann": 10.9949,
+     "diff_pp": -8.0308,
+     "te_weekly": 9.5969,
+     "n": 1306
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 10.9949,
+     "hsi_tr_mid_ann": -0.0495,
+     "excess_pp": 11.0444
+    },
+    "index_excess": {
+     "h20915_ann": 10.8794,
+     "hsi_tr_cny_ann": -0.1534,
+     "excess_pp": 11.0329
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 2.9323,
+      "c159920_ann": -1.9113,
+      "excess_pp": 4.8436,
+      "retention": 0.439012
+     },
+     "nav": {
+      "etf_ann": 2.9641,
+      "c159920_ann": -1.7926,
+      "excess_pp": 4.7566,
+      "retention": 0.431131
+     }
+    },
+    "premium": {
+     "n": 1341,
+     "mean": -0.1024,
+     "median": -0.0685,
+     "p05": -1.2712,
+     "p95": 1.711,
+     "max": 4.1083,
+     "max_date": "2024-07-01",
+     "min": -10.4632,
+     "min_date": "2022-08-17",
+     "mean_abs": 0.8096,
+     "last1y_mean": -0.8431,
+     "last1y_max": 0.4822,
+     "last1y_min": -1.6901
+    },
+    "premium_hk_open": {
+     "n": 1306,
+     "mean": -0.1055,
+     "p05": -1.2528,
+     "p95": 1.6971,
+     "max": 2.9145,
+     "max_date": "2024-07-02",
+     "min": -10.4632,
+     "min_date": "2022-08-17",
+     "mean_abs": 0.8019,
+     "last1y_mean": -0.8419,
+     "hk_closed_days": 35
+    },
+    "adv_yi": 0.927919,
+    "adv_last250_yi": 1.953547,
+    "dividends": {
+     "count": 4,
+     "sum_per_unit": 0.0368
+    }
+   },
+   "W2": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 16.5057,
+    "price_mdd": -15.3589,
+    "price_mdd_peak": "2026-04-29",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 16.991,
+    "nav_mdd": -15.0274,
+    "price_cum": 40.6777,
+    "vs_h20915_price": {
+     "etf_ann": 16.5057,
+     "idx_ann": 15.9492,
+     "diff_pp": 0.5565,
+     "te_weekly": 6.0,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 16.991,
+     "idx_ann": 15.9492,
+     "diff_pp": 1.0418,
+     "te_weekly": 5.4066,
+     "n": 526
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 16.5057,
+     "idx_ann": 16.3504,
+     "diff_pp": 0.1553,
+     "te_weekly": 6.304,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 16.991,
+     "idx_ann": 16.3504,
+     "diff_pp": 0.6406,
+     "te_weekly": 5.1814,
+     "n": 526
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 16.5057,
+      "c159920_ann": 10.2715,
+      "excess_pp": 6.2342,
+      "retention": 1.962678
+     },
+     "nav": {
+      "etf_ann": 16.991,
+      "c159920_ann": 10.6615,
+      "excess_pp": 6.3295,
+      "retention": 1.992668
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": -0.1121,
+     "median": -0.1883,
+     "p05": -1.2894,
+     "p95": 1.5788,
+     "max": 2.9195,
+     "max_date": "2024-12-25",
+     "min": -2.8685,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7434,
+     "last1y_mean": -0.8431,
+     "last1y_max": 0.4822,
+     "last1y_min": -1.6901
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": -0.1132,
+     "p05": -1.2806,
+     "p95": 1.5706,
+     "max": 2.5198,
+     "max_date": "2025-02-13",
+     "min": -1.6901,
+     "min_date": "2026-06-16",
+     "mean_abs": 0.7306,
+     "last1y_mean": -0.8419,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 1.666778,
+    "adv_last250_yi": 1.953547,
+    "dividends": {
+     "count": 2,
+     "sum_per_unit": 0.0198
+    }
+   },
+   "W3": {
+    "start": "2022-12-30",
+    "end": "2026-11-27",
+    "days": 1428,
+    "price_ann": 11.3689,
+    "price_mdd": -17.2522,
+    "price_mdd_peak": "2023-05-08",
+    "price_mdd_trough": "2024-01-22",
+    "nav_ann": 11.6278,
+    "nav_mdd": -16.8716,
+    "price_cum": 52.3461,
+    "vs_h20915_price": {
+     "etf_ann": 11.3689,
+     "idx_ann": 16.1824,
+     "diff_pp": -4.8135,
+     "te_weekly": 6.6237,
+     "n": 921
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 11.6278,
+     "idx_ann": 16.1824,
+     "diff_pp": -4.5546,
+     "te_weekly": 6.5037,
+     "n": 921
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 11.3689,
+     "idx_ann": 16.3366,
+     "diff_pp": -4.9677,
+     "te_weekly": 6.5291,
+     "n": 921
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 11.6278,
+     "idx_ann": 16.3366,
+     "diff_pp": -4.7088,
+     "te_weekly": 6.0039,
+     "n": 921
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3366,
+     "hsi_tr_mid_ann": 5.9891,
+     "excess_pp": 10.3476
+    },
+    "index_excess": {
+     "h20915_ann": 16.1824,
+     "hsi_tr_cny_ann": 5.8486,
+     "excess_pp": 10.3338
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 11.3689,
+      "c159920_ann": 4.3453,
+      "excess_pp": 7.0236,
+      "retention": 0.679672
+     },
+     "nav": {
+      "etf_ann": 11.6278,
+      "c159920_ann": 4.5867,
+      "excess_pp": 7.0411,
+      "retention": 0.681368
+     }
+    },
+    "premium": {
+     "n": 946,
+     "mean": 0.1534,
+     "median": 0.096,
+     "p05": -1.2128,
+     "p95": 1.8975,
+     "max": 4.1083,
+     "max_date": "2024-07-01",
+     "min": -2.8685,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7361,
+     "last1y_mean": -0.8431,
+     "last1y_max": 0.4822,
+     "last1y_min": -1.6901
+    },
+    "premium_hk_open": {
+     "n": 921,
+     "mean": 0.1521,
+     "p05": -1.1997,
+     "p95": 1.8847,
+     "max": 2.9145,
+     "max_date": "2024-07-02",
+     "min": -1.6901,
+     "min_date": "2026-06-16",
+     "mean_abs": 0.7245,
+     "last1y_mean": -0.8419,
+     "hk_closed_days": 25
+    },
+    "adv_yi": 1.176318,
+    "adv_last250_yi": 1.953547,
+    "dividends": {
+     "count": 3,
+     "sum_per_unit": 0.0268
+    }
+   },
+   "W3_equals_W1": false,
+   "calendar": {
+    "2021": {
+     "etf": -12.551,
+     "h20915": -11.2071,
+     "c159920": -17.7748,
+     "hsi_tr_cny": -17.2408,
+     "partial_from": "2021-05-20"
+    },
+    "2022": {
+     "etf": -11.9505,
+     "h20915": 10.8214,
+     "c159920": -7.4257,
+     "hsi_tr_cny": -4.0621,
+     "partial_from": null
+    },
+    "2023": {
+     "etf": -1.9936,
+     "h20915": 10.6292,
+     "c159920": -11.1408,
+     "hsi_tr_cny": -9.1174,
+     "partial_from": null
+    },
+    "2024": {
+     "etf": 25.9354,
+     "h20915": 36.6537,
+     "c159920": 24.0722,
+     "hsi_tr_cny": 26.4423,
+     "partial_from": null
+    },
+    "2025": {
+     "etf": 19.4038,
+     "h20915": 19.1934,
+     "c159920": 25.5457,
+     "hsi_tr_cny": 25.7565,
+     "partial_from": null
+    },
+    "2026": {
+     "etf": 3.3739,
+     "h20915": -0.2453,
+     "c159920": -14.6813,
+     "hsi_tr_cny": -13.5815,
+     "partial_from": null
+    }
+   },
+   "quality": {
+    "tx_rows": 1341,
+    "sina_rows": 1341,
+    "common": 1341,
+    "tx_only": 0,
+    "sina_only": 0,
+    "max_abs_close_diff": 0.0,
+    "n_diff_gt_0.0005": 0,
+    "fhsp_divs_to_end": 4,
+    "nav_unitMoney_div_dates": 4,
+    "fhsp_ex_matched_nav_date": 4,
+    "fhsp_unmatched": [],
+    "nav_only": [],
+    "jumps_gt_12pct": []
+   },
+   "td_by_year": null,
+   "td_by_year_mid": null
+  },
+  "513820": {
+   "name": "港股通红利ETF汇添富",
+   "trackIndex": "中证港股通高股息投资港元指数",
+   "firstTrade": "2024-05-16",
+   "netAssets": "20.88亿元",
+   "mgmtFee": "0.50%",
+   "custodyFee": "0.10%",
+   "fee_total_pct": 0.6,
+   "qdiiStructure": false,
+   "qdiiQuotaInScope": false,
+   "ownIndexAvailable": "H20915",
+   "W1": {
+    "start": "2024-05-16",
+    "end": "2026-11-27",
+    "days": 925,
+    "price_ann": 7.4132,
+    "price_mdd": -18.0362,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 7.7456,
+    "nav_mdd": -16.7183,
+    "price_cum": 19.8545,
+    "vs_h20915_price": {
+     "etf_ann": 7.4132,
+     "idx_ann": 10.6735,
+     "diff_pp": -3.2603,
+     "te_weekly": 3.8974,
+     "n": 601
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 7.7456,
+     "idx_ann": 10.6735,
+     "diff_pp": -2.9279,
+     "te_weekly": 2.244,
+     "n": 601
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 7.7456,
+     "idx_ann": 10.6735,
+     "td_pp": -2.9279,
+     "te_weekly": 2.244,
+     "n": 601,
+     "start": "2024-05-16"
+    },
+    "tax": {
+     "index_div_part_pp": 8.4235,
+     "fee_pp": 0.6,
+     "est_drag_qdii_h_10_pp": 0.8423,
+     "est_drag_connect_20_pp": 1.6847,
+     "est_drag_redchip_28_pp": 2.3586,
+     "implied_drag_ex_fee_pp": 2.3279,
+     "implied_rate": 0.276359,
+     "implied_drag_ex_fee_mid_pp": 3.3442,
+     "implied_rate_mid": 0.397006
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 7.4132,
+     "idx_ann": 11.6898,
+     "diff_pp": -4.2765,
+     "te_weekly": 4.267,
+     "n": 601
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 7.7456,
+     "idx_ann": 11.6898,
+     "diff_pp": -3.9442,
+     "te_weekly": 1.3419,
+     "n": 601
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 7.7456,
+     "idx_ann": 11.6898,
+     "td_pp": -3.9442,
+     "te_weekly": 1.3419,
+     "n": 601,
+     "start": "2024-05-16"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 11.6898,
+     "hsi_tr_mid_ann": 7.6352,
+     "excess_pp": 4.0546
+    },
+    "index_excess": {
+     "h20915_ann": 10.6735,
+     "hsi_tr_cny_ann": 6.6558,
+     "excess_pp": 4.0177
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 7.4132,
+      "c159920_ann": 5.4636,
+      "excess_pp": 1.9497,
+      "retention": 0.48527
+     },
+     "nav": {
+      "etf_ann": 7.7456,
+      "c159920_ann": 6.3393,
+      "excess_pp": 1.4063,
+      "retention": 0.35003
+     }
+    },
+    "premium": {
+     "n": 617,
+     "mean": 0.1036,
+     "median": 0.0179,
+     "p05": -1.1529,
+     "p95": 1.9603,
+     "max": 3.1608,
+     "max_date": "2024-07-01",
+     "min": -3.0504,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7815,
+     "last1y_mean": -0.7373,
+     "last1y_max": 1.7656,
+     "last1y_min": -1.6104
+    },
+    "premium_hk_open": {
+     "n": 601,
+     "mean": 0.0944,
+     "p05": -1.1505,
+     "p95": 1.9467,
+     "max": 2.8996,
+     "max_date": "2025-02-13",
+     "min": -1.6104,
+     "min_date": "2026-02-27",
+     "mean_abs": 0.7682,
+     "last1y_mean": -0.7561,
+     "hk_closed_days": 16
+    },
+    "adv_yi": 0.795676,
+    "adv_last250_yi": 1.080396,
+    "dividends": {
+     "count": 29,
+     "sum_per_unit": 0.1023
+    }
+   },
+   "W2": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 11.7466,
+    "price_mdd": -18.0362,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 12.1401,
+    "nav_mdd": -16.7183,
+    "price_cum": 28.1621,
+    "vs_h20915_price": {
+     "etf_ann": 11.7466,
+     "idx_ann": 15.9492,
+     "diff_pp": -4.2026,
+     "te_weekly": 3.6395,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 12.1401,
+     "idx_ann": 15.9492,
+     "diff_pp": -3.8091,
+     "te_weekly": 2.2189,
+     "n": 526
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 12.1401,
+     "idx_ann": 15.9492,
+     "td_pp": -3.8091,
+     "te_weekly": 2.2189,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "tax": {
+     "index_div_part_pp": 7.7329,
+     "fee_pp": 0.6,
+     "est_drag_qdii_h_10_pp": 0.7733,
+     "est_drag_connect_20_pp": 1.5466,
+     "est_drag_redchip_28_pp": 2.1652,
+     "implied_drag_ex_fee_pp": 3.2091,
+     "implied_rate": 0.414997,
+     "implied_drag_ex_fee_mid_pp": 3.6104,
+     "implied_rate_mid": 0.466883
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 11.7466,
+     "idx_ann": 16.3504,
+     "diff_pp": -4.6038,
+     "te_weekly": 4.0676,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 12.1401,
+     "idx_ann": 16.3504,
+     "diff_pp": -4.2104,
+     "te_weekly": 1.3688,
+     "n": 526
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 12.1401,
+     "idx_ann": 16.3504,
+     "td_pp": -4.2104,
+     "te_weekly": 1.3688,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 11.7466,
+      "c159920_ann": 10.2715,
+      "excess_pp": 1.4752,
+      "retention": 0.464411
+     },
+     "nav": {
+      "etf_ann": 12.1401,
+      "c159920_ann": 10.6615,
+      "excess_pp": 1.4786,
+      "retention": 0.465487
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": -0.0218,
+     "median": -0.1072,
+     "p05": -1.1845,
+     "p95": 1.7656,
+     "max": 3.0822,
+     "max_date": "2024-12-26",
+     "min": -3.0504,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7381,
+     "last1y_mean": -0.7373,
+     "last1y_max": 1.7656,
+     "last1y_min": -1.6104
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": -0.03,
+     "p05": -1.1769,
+     "p95": 1.7295,
+     "max": 2.8996,
+     "max_date": "2025-02-13",
+     "min": -1.6104,
+     "min_date": "2026-02-27",
+     "mean_abs": 0.7261,
+     "last1y_mean": -0.7561,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 0.872323,
+    "adv_last250_yi": 1.080396,
+    "dividends": {
+     "count": 27,
+     "sum_per_unit": 0.0933
+    }
+   },
+   "W3": {
+    "start": "2024-05-16",
+    "end": "2026-11-27",
+    "days": 925,
+    "price_ann": 7.4132,
+    "price_mdd": -18.0362,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 7.7456,
+    "nav_mdd": -16.7183,
+    "price_cum": 19.8545,
+    "vs_h20915_price": {
+     "etf_ann": 7.4132,
+     "idx_ann": 10.6735,
+     "diff_pp": -3.2603,
+     "te_weekly": 3.8974,
+     "n": 601
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 7.7456,
+     "idx_ann": 10.6735,
+     "diff_pp": -2.9279,
+     "te_weekly": 2.244,
+     "n": 601
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 7.7456,
+     "idx_ann": 10.6735,
+     "td_pp": -2.9279,
+     "te_weekly": 2.244,
+     "n": 601,
+     "start": "2024-05-16"
+    },
+    "tax": {
+     "index_div_part_pp": 8.4235,
+     "fee_pp": 0.6,
+     "est_drag_qdii_h_10_pp": 0.8423,
+     "est_drag_connect_20_pp": 1.6847,
+     "est_drag_redchip_28_pp": 2.3586,
+     "implied_drag_ex_fee_pp": 2.3279,
+     "implied_rate": 0.276359,
+     "implied_drag_ex_fee_mid_pp": 3.3442,
+     "implied_rate_mid": 0.397006
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 7.4132,
+     "idx_ann": 11.6898,
+     "diff_pp": -4.2765,
+     "te_weekly": 4.267,
+     "n": 601
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 7.7456,
+     "idx_ann": 11.6898,
+     "diff_pp": -3.9442,
+     "te_weekly": 1.3419,
+     "n": 601
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 7.7456,
+     "idx_ann": 11.6898,
+     "td_pp": -3.9442,
+     "te_weekly": 1.3419,
+     "n": 601,
+     "start": "2024-05-16"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 11.6898,
+     "hsi_tr_mid_ann": 7.6352,
+     "excess_pp": 4.0546
+    },
+    "index_excess": {
+     "h20915_ann": 10.6735,
+     "hsi_tr_cny_ann": 6.6558,
+     "excess_pp": 4.0177
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 7.4132,
+      "c159920_ann": 5.4636,
+      "excess_pp": 1.9497,
+      "retention": 0.48527
+     },
+     "nav": {
+      "etf_ann": 7.7456,
+      "c159920_ann": 6.3393,
+      "excess_pp": 1.4063,
+      "retention": 0.35003
+     }
+    },
+    "premium": {
+     "n": 617,
+     "mean": 0.1036,
+     "median": 0.0179,
+     "p05": -1.1529,
+     "p95": 1.9603,
+     "max": 3.1608,
+     "max_date": "2024-07-01",
+     "min": -3.0504,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7815,
+     "last1y_mean": -0.7373,
+     "last1y_max": 1.7656,
+     "last1y_min": -1.6104
+    },
+    "premium_hk_open": {
+     "n": 601,
+     "mean": 0.0944,
+     "p05": -1.1505,
+     "p95": 1.9467,
+     "max": 2.8996,
+     "max_date": "2025-02-13",
+     "min": -1.6104,
+     "min_date": "2026-02-27",
+     "mean_abs": 0.7682,
+     "last1y_mean": -0.7561,
+     "hk_closed_days": 16
+    },
+    "adv_yi": 0.795676,
+    "adv_last250_yi": 1.080396,
+    "dividends": {
+     "count": 29,
+     "sum_per_unit": 0.1023
+    }
+   },
+   "W3_equals_W1": true,
+   "calendar": {
+    "2024": {
+     "etf": 7.7104,
+     "h20915": 8.7314,
+     "c159920": 6.8221,
+     "hsi_tr_cny": 8.3263,
+     "partial_from": "2024-05-16"
+    },
+    "2025": {
+     "etf": 13.9783,
+     "h20915": 19.1934,
+     "c159920": 25.5457,
+     "hsi_tr_cny": 25.7565,
+     "partial_from": null
+    },
+    "2026": {
+     "etf": -2.372,
+     "h20915": -0.2453,
+     "c159920": -14.6813,
+     "hsi_tr_cny": -13.5815,
+     "partial_from": null
+    }
+   },
+   "quality": {
+    "tx_rows": 617,
+    "sina_rows": 617,
+    "common": 617,
+    "tx_only": 0,
+    "sina_only": 0,
+    "max_abs_close_diff": 0.0,
+    "n_diff_gt_0.0005": 0,
+    "fhsp_divs_to_end": 29,
+    "nav_unitMoney_div_dates": 29,
+    "fhsp_ex_matched_nav_date": 29,
+    "fhsp_unmatched": [],
+    "nav_only": [],
+    "jumps_gt_12pct": []
+   },
+   "td_by_year": {
+    "2024": {
+     "nav": 5.5134,
+     "index": 8.7314,
+     "diff_pp": -3.218,
+     "from": "2024-05-16"
+    },
+    "2025": {
+     "nav": 16.5491,
+     "index": 19.1934,
+     "diff_pp": -2.6443,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -1.772,
+     "index": -0.2453,
+     "diff_pp": -1.5267,
+     "from": "2025-12-31"
+    }
+   },
+   "td_by_year_mid": {
+    "2024": {
+     "nav": 5.5134,
+     "index": 8.8572,
+     "diff_pp": -3.3438,
+     "from": "2024-05-16"
+    },
+    "2025": {
+     "nav": 16.5491,
+     "index": 21.7171,
+     "diff_pp": -5.168,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -1.772,
+     "index": -0.1414,
+     "diff_pp": -1.6306,
+     "from": "2025-12-31"
+    }
+   }
+  },
+  "159331": {
+   "name": "红利港股ETF国泰",
+   "trackIndex": "中证港股通高股息投资港元指数",
+   "firstTrade": "2024-08-01",
+   "netAssets": "2.02亿元",
+   "mgmtFee": "0.50%",
+   "custodyFee": "0.10%",
+   "fee_total_pct": 0.6,
+   "qdiiStructure": false,
+   "qdiiQuotaInScope": false,
+   "ownIndexAvailable": "H20915",
+   "W1": {
+    "start": "2024-08-01",
+    "end": "2026-11-27",
+    "days": 848,
+    "price_ann": 11.9866,
+    "price_mdd": -18.5626,
+    "price_mdd_peak": "2024-12-26",
+    "price_mdd_trough": "2025-04-07",
+    "nav_ann": 12.47,
+    "nav_mdd": -16.0656,
+    "price_cum": 30.0615,
+    "vs_h20915_price": {
+     "etf_ann": 11.9866,
+     "idx_ann": 14.787,
+     "diff_pp": -2.8004,
+     "te_weekly": 3.8817,
+     "n": 548
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 12.47,
+     "idx_ann": 14.787,
+     "diff_pp": -2.317,
+     "te_weekly": 2.0349,
+     "n": 548
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 12.47,
+     "idx_ann": 14.787,
+     "td_pp": -2.317,
+     "te_weekly": 2.0349,
+     "n": 548,
+     "start": "2024-08-01"
+    },
+    "tax": {
+     "index_div_part_pp": 7.5492,
+     "fee_pp": 0.6,
+     "est_drag_qdii_h_10_pp": 0.7549,
+     "est_drag_connect_20_pp": 1.5098,
+     "est_drag_redchip_28_pp": 2.1138,
+     "implied_drag_ex_fee_pp": 1.717,
+     "implied_rate": 0.227437,
+     "implied_drag_ex_fee_mid_pp": 2.8063,
+     "implied_rate_mid": 0.371736
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 11.9866,
+     "idx_ann": 15.8764,
+     "diff_pp": -3.8897,
+     "te_weekly": 4.1358,
+     "n": 548
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 12.47,
+     "idx_ann": 15.8764,
+     "diff_pp": -3.4063,
+     "te_weekly": 0.7985,
+     "n": 548
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 12.47,
+     "idx_ann": 15.8764,
+     "td_pp": -3.4063,
+     "te_weekly": 0.7985,
+     "n": 548,
+     "start": "2024-08-01"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 15.8764,
+     "hsi_tr_mid_ann": 13.6113,
+     "excess_pp": 2.2651
+    },
+    "index_excess": {
+     "h20915_ann": 14.787,
+     "hsi_tr_cny_ann": 12.5432,
+     "excess_pp": 2.2438
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 11.9866,
+      "c159920_ann": 10.1778,
+      "excess_pp": 1.8088,
+      "retention": 0.806132
+     },
+     "nav": {
+      "etf_ann": 12.47,
+      "c159920_ann": 11.2793,
+      "excess_pp": 1.1908,
+      "retention": 0.530714
+     }
+    },
+    "premium": {
+     "n": 563,
+     "mean": -0.0738,
+     "median": -0.22,
+     "p05": -1.1876,
+     "p95": 1.2436,
+     "max": 15.3082,
+     "max_date": "2024-12-26",
+     "min": -2.3511,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.6972,
+     "last1y_mean": -0.7497,
+     "last1y_max": 0.2934,
+     "last1y_min": -1.6856
+    },
+    "premium_hk_open": {
+     "n": 548,
+     "mean": -0.1144,
+     "p05": -1.1876,
+     "p95": 1.1919,
+     "max": 3.3955,
+     "max_date": "2024-12-27",
+     "min": -1.6856,
+     "min_date": "2026-08-21",
+     "mean_abs": 0.658,
+     "last1y_mean": -0.7627,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 0.163173,
+    "adv_last250_yi": 0.093945,
+    "dividends": {
+     "count": 27,
+     "sum_per_unit": 0.0807
+    }
+   },
+   "W2": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 12.7388,
+    "price_mdd": -18.5626,
+    "price_mdd_peak": "2024-12-26",
+    "price_mdd_trough": "2025-04-07",
+    "nav_ann": 12.8368,
+    "nav_mdd": -16.0656,
+    "price_cum": 30.7184,
+    "vs_h20915_price": {
+     "etf_ann": 12.7388,
+     "idx_ann": 15.9492,
+     "diff_pp": -3.2104,
+     "te_weekly": 3.8882,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 12.8368,
+     "idx_ann": 15.9492,
+     "diff_pp": -3.1124,
+     "te_weekly": 1.9572,
+     "n": 526
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 12.8368,
+     "idx_ann": 15.9492,
+     "td_pp": -3.1124,
+     "te_weekly": 1.9572,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "tax": {
+     "index_div_part_pp": 7.7329,
+     "fee_pp": 0.6,
+     "est_drag_qdii_h_10_pp": 0.7733,
+     "est_drag_connect_20_pp": 1.5466,
+     "est_drag_redchip_28_pp": 2.1652,
+     "implied_drag_ex_fee_pp": 2.5124,
+     "implied_rate": 0.324897,
+     "implied_drag_ex_fee_mid_pp": 2.9136,
+     "implied_rate_mid": 0.376783
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 12.7388,
+     "idx_ann": 16.3504,
+     "diff_pp": -3.6116,
+     "te_weekly": 4.1945,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 12.8368,
+     "idx_ann": 16.3504,
+     "diff_pp": -3.5136,
+     "te_weekly": 0.8093,
+     "n": 526
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 12.8368,
+     "idx_ann": 16.3504,
+     "td_pp": -3.5136,
+     "te_weekly": 0.8093,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 12.7388,
+      "c159920_ann": 10.2715,
+      "excess_pp": 2.4674,
+      "retention": 0.776783
+     },
+     "nav": {
+      "etf_ann": 12.8368,
+      "c159920_ann": 10.6615,
+      "excess_pp": 2.1753,
+      "retention": 0.684835
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": -0.0661,
+     "median": -0.2176,
+     "p05": -1.1916,
+     "p95": 1.2612,
+     "max": 15.3082,
+     "max_date": "2024-12-26",
+     "min": -2.3511,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7131,
+     "last1y_mean": -0.7497,
+     "last1y_max": 0.2934,
+     "last1y_min": -1.6856
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": -0.1082,
+     "p05": -1.1906,
+     "p95": 1.2231,
+     "max": 3.3955,
+     "max_date": "2024-12-27",
+     "min": -1.6856,
+     "min_date": "2026-08-21",
+     "mean_abs": 0.6727,
+     "last1y_mean": -0.7627,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 0.162539,
+    "adv_last250_yi": 0.093945,
+    "dividends": {
+     "count": 27,
+     "sum_per_unit": 0.0807
+    }
+   },
+   "W3": {
+    "start": "2024-08-01",
+    "end": "2026-11-27",
+    "days": 848,
+    "price_ann": 11.9866,
+    "price_mdd": -18.5626,
+    "price_mdd_peak": "2024-12-26",
+    "price_mdd_trough": "2025-04-07",
+    "nav_ann": 12.47,
+    "nav_mdd": -16.0656,
+    "price_cum": 30.0615,
+    "vs_h20915_price": {
+     "etf_ann": 11.9866,
+     "idx_ann": 14.787,
+     "diff_pp": -2.8004,
+     "te_weekly": 3.8817,
+     "n": 548
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 12.47,
+     "idx_ann": 14.787,
+     "diff_pp": -2.317,
+     "te_weekly": 2.0349,
+     "n": 548
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 12.47,
+     "idx_ann": 14.787,
+     "td_pp": -2.317,
+     "te_weekly": 2.0349,
+     "n": 548,
+     "start": "2024-08-01"
+    },
+    "tax": {
+     "index_div_part_pp": 7.5492,
+     "fee_pp": 0.6,
+     "est_drag_qdii_h_10_pp": 0.7549,
+     "est_drag_connect_20_pp": 1.5098,
+     "est_drag_redchip_28_pp": 2.1138,
+     "implied_drag_ex_fee_pp": 1.717,
+     "implied_rate": 0.227437,
+     "implied_drag_ex_fee_mid_pp": 2.8063,
+     "implied_rate_mid": 0.371736
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 11.9866,
+     "idx_ann": 15.8764,
+     "diff_pp": -3.8897,
+     "te_weekly": 4.1358,
+     "n": 548
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 12.47,
+     "idx_ann": 15.8764,
+     "diff_pp": -3.4063,
+     "te_weekly": 0.7985,
+     "n": 548
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 12.47,
+     "idx_ann": 15.8764,
+     "td_pp": -3.4063,
+     "te_weekly": 0.7985,
+     "n": 548,
+     "start": "2024-08-01"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 15.8764,
+     "hsi_tr_mid_ann": 13.6113,
+     "excess_pp": 2.2651
+    },
+    "index_excess": {
+     "h20915_ann": 14.787,
+     "hsi_tr_cny_ann": 12.5432,
+     "excess_pp": 2.2438
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 11.9866,
+      "c159920_ann": 10.1778,
+      "excess_pp": 1.8088,
+      "retention": 0.806132
+     },
+     "nav": {
+      "etf_ann": 12.47,
+      "c159920_ann": 11.2793,
+      "excess_pp": 1.1908,
+      "retention": 0.530714
+     }
+    },
+    "premium": {
+     "n": 563,
+     "mean": -0.0738,
+     "median": -0.22,
+     "p05": -1.1876,
+     "p95": 1.2436,
+     "max": 15.3082,
+     "max_date": "2024-12-26",
+     "min": -2.3511,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.6972,
+     "last1y_mean": -0.7497,
+     "last1y_max": 0.2934,
+     "last1y_min": -1.6856
+    },
+    "premium_hk_open": {
+     "n": 548,
+     "mean": -0.1144,
+     "p05": -1.1876,
+     "p95": 1.1919,
+     "max": 3.3955,
+     "max_date": "2024-12-27",
+     "min": -1.6856,
+     "min_date": "2026-08-21",
+     "mean_abs": 0.658,
+     "last1y_mean": -0.7627,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 0.163173,
+    "adv_last250_yi": 0.093945,
+    "dividends": {
+     "count": 27,
+     "sum_per_unit": 0.0807
+    }
+   },
+   "W3_equals_W1": true,
+   "calendar": {
+    "2024": {
+     "etf": 13.1204,
+     "h20915": 15.8423,
+     "c159920": 16.9187,
+     "hsi_tr_cny": 21.0629,
+     "partial_from": "2024-08-01"
+    },
+    "2025": {
+     "etf": 17.114,
+     "h20915": 19.1934,
+     "c159920": 25.5457,
+     "hsi_tr_cny": 25.7565,
+     "partial_from": null
+    },
+    "2026": {
+     "etf": -1.8254,
+     "h20915": -0.2453,
+     "c159920": -14.6813,
+     "hsi_tr_cny": -13.5815,
+     "partial_from": null
+    }
+   },
+   "quality": {
+    "tx_rows": 563,
+    "sina_rows": 563,
+    "common": 563,
+    "tx_only": 0,
+    "sina_only": 0,
+    "max_abs_close_diff": 0.0,
+    "n_diff_gt_0.0005": 0,
+    "fhsp_divs_to_end": 27,
+    "nav_unitMoney_div_dates": 27,
+    "fhsp_ex_matched_nav_date": 27,
+    "fhsp_unmatched": [],
+    "nav_only": [],
+    "jumps_gt_12pct": []
+   },
+   "td_by_year": {
+    "2024": {
+     "nav": 13.5947,
+     "index": 15.8423,
+     "diff_pp": -2.2476,
+     "from": "2024-08-01"
+    },
+    "2025": {
+     "nav": 17.8618,
+     "index": 19.1934,
+     "diff_pp": -1.3316,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -1.8792,
+     "index": -0.2453,
+     "diff_pp": -1.6339,
+     "from": "2025-12-31"
+    }
+   },
+   "td_by_year_mid": {
+    "2024": {
+     "nav": 13.5947,
+     "index": 15.8349,
+     "diff_pp": -2.2402,
+     "from": "2024-08-01"
+    },
+    "2025": {
+     "nav": 17.8618,
+     "index": 21.7171,
+     "diff_pp": -3.8553,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -1.8792,
+     "index": -0.1414,
+     "diff_pp": -1.7378,
+     "from": "2025-12-31"
+    }
+   }
+  },
+  "159302": {
+   "name": "港股高股息ETF银华",
+   "trackIndex": "中证港股通高股息投资港元指数",
+   "firstTrade": "2024-09-02",
+   "netAssets": "0.63亿元",
+   "mgmtFee": "0.15%",
+   "custodyFee": "0.05%",
+   "fee_total_pct": 0.2,
+   "qdiiStructure": false,
+   "qdiiQuotaInScope": false,
+   "ownIndexAvailable": "H20915",
+   "W1": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 11.5008,
+    "price_mdd": -18.5185,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 11.3815,
+    "nav_mdd": -17.0728,
+    "price_cum": 27.5333,
+    "vs_h20915_price": {
+     "etf_ann": 11.5008,
+     "idx_ann": 15.9492,
+     "diff_pp": -4.4484,
+     "te_weekly": 3.8407,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 11.3815,
+     "idx_ann": 15.9492,
+     "diff_pp": -4.5677,
+     "te_weekly": 2.2615,
+     "n": 526
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 11.3815,
+     "idx_ann": 15.9492,
+     "td_pp": -4.5677,
+     "te_weekly": 2.2615,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "tax": {
+     "index_div_part_pp": 7.7329,
+     "fee_pp": 0.2,
+     "est_drag_qdii_h_10_pp": 0.7733,
+     "est_drag_connect_20_pp": 1.5466,
+     "est_drag_redchip_28_pp": 2.1652,
+     "implied_drag_ex_fee_pp": 4.3677,
+     "implied_rate": 0.564824,
+     "implied_drag_ex_fee_mid_pp": 4.769,
+     "implied_rate_mid": 0.61671
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 11.5008,
+     "idx_ann": 16.3504,
+     "diff_pp": -4.8496,
+     "te_weekly": 4.1142,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 11.3815,
+     "idx_ann": 16.3504,
+     "diff_pp": -4.969,
+     "te_weekly": 1.5001,
+     "n": 526
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 11.3815,
+     "idx_ann": 16.3504,
+     "td_pp": -4.969,
+     "te_weekly": 1.5001,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 11.5008,
+      "c159920_ann": 10.2715,
+      "excess_pp": 1.2294,
+      "retention": 0.387038
+     },
+     "nav": {
+      "etf_ann": 11.3815,
+      "c159920_ann": 10.6615,
+      "excess_pp": 0.72,
+      "retention": 0.226664
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": -0.2778,
+     "median": -0.2973,
+     "p05": -1.2185,
+     "p95": 0.8152,
+     "max": 1.9921,
+     "max_date": "2025-02-13",
+     "min": -4.0661,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.6002,
+     "last1y_mean": -0.7238,
+     "last1y_max": 1.2697,
+     "last1y_min": -1.5333
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": -0.279,
+     "p05": -1.2177,
+     "p95": 0.8073,
+     "max": 1.9921,
+     "max_date": "2025-02-13",
+     "min": -2.2331,
+     "min_date": "2024-10-10",
+     "mean_abs": 0.5941,
+     "last1y_mean": -0.7339,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 0.124046,
+    "adv_last250_yi": 0.097204,
+    "dividends": {
+     "count": 0,
+     "sum_per_unit": 0.0
+    }
+   },
+   "W2": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 11.5008,
+    "price_mdd": -18.5185,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 11.3815,
+    "nav_mdd": -17.0728,
+    "price_cum": 27.5333,
+    "vs_h20915_price": {
+     "etf_ann": 11.5008,
+     "idx_ann": 15.9492,
+     "diff_pp": -4.4484,
+     "te_weekly": 3.8407,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 11.3815,
+     "idx_ann": 15.9492,
+     "diff_pp": -4.5677,
+     "te_weekly": 2.2615,
+     "n": 526
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 11.3815,
+     "idx_ann": 15.9492,
+     "td_pp": -4.5677,
+     "te_weekly": 2.2615,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "tax": {
+     "index_div_part_pp": 7.7329,
+     "fee_pp": 0.2,
+     "est_drag_qdii_h_10_pp": 0.7733,
+     "est_drag_connect_20_pp": 1.5466,
+     "est_drag_redchip_28_pp": 2.1652,
+     "implied_drag_ex_fee_pp": 4.3677,
+     "implied_rate": 0.564824,
+     "implied_drag_ex_fee_mid_pp": 4.769,
+     "implied_rate_mid": 0.61671
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 11.5008,
+     "idx_ann": 16.3504,
+     "diff_pp": -4.8496,
+     "te_weekly": 4.1142,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 11.3815,
+     "idx_ann": 16.3504,
+     "diff_pp": -4.969,
+     "te_weekly": 1.5001,
+     "n": 526
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 11.3815,
+     "idx_ann": 16.3504,
+     "td_pp": -4.969,
+     "te_weekly": 1.5001,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 11.5008,
+      "c159920_ann": 10.2715,
+      "excess_pp": 1.2294,
+      "retention": 0.387038
+     },
+     "nav": {
+      "etf_ann": 11.3815,
+      "c159920_ann": 10.6615,
+      "excess_pp": 0.72,
+      "retention": 0.226664
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": -0.2778,
+     "median": -0.2973,
+     "p05": -1.2185,
+     "p95": 0.8152,
+     "max": 1.9921,
+     "max_date": "2025-02-13",
+     "min": -4.0661,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.6002,
+     "last1y_mean": -0.7238,
+     "last1y_max": 1.2697,
+     "last1y_min": -1.5333
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": -0.279,
+     "p05": -1.2177,
+     "p95": 0.8073,
+     "max": 1.9921,
+     "max_date": "2025-02-13",
+     "min": -2.2331,
+     "min_date": "2024-10-10",
+     "mean_abs": 0.5941,
+     "last1y_mean": -0.7339,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 0.124046,
+    "adv_last250_yi": 0.097204,
+    "dividends": {
+     "count": 0,
+     "sum_per_unit": 0.0
+    }
+   },
+   "W3": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 11.5008,
+    "price_mdd": -18.5185,
+    "price_mdd_peak": "2025-11-12",
+    "price_mdd_trough": "2026-06-30",
+    "nav_ann": 11.3815,
+    "nav_mdd": -17.0728,
+    "price_cum": 27.5333,
+    "vs_h20915_price": {
+     "etf_ann": 11.5008,
+     "idx_ann": 15.9492,
+     "diff_pp": -4.4484,
+     "te_weekly": 3.8407,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 11.3815,
+     "idx_ann": 15.9492,
+     "diff_pp": -4.5677,
+     "te_weekly": 2.2615,
+     "n": 526
+    },
+    "own_index": {
+     "index": "H20915",
+     "nav_ann": 11.3815,
+     "idx_ann": 15.9492,
+     "td_pp": -4.5677,
+     "te_weekly": 2.2615,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "tax": {
+     "index_div_part_pp": 7.7329,
+     "fee_pp": 0.2,
+     "est_drag_qdii_h_10_pp": 0.7733,
+     "est_drag_connect_20_pp": 1.5466,
+     "est_drag_redchip_28_pp": 2.1652,
+     "implied_drag_ex_fee_pp": 4.3677,
+     "implied_rate": 0.564824,
+     "implied_drag_ex_fee_mid_pp": 4.769,
+     "implied_rate_mid": 0.61671
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 11.5008,
+     "idx_ann": 16.3504,
+     "diff_pp": -4.8496,
+     "te_weekly": 4.1142,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 11.3815,
+     "idx_ann": 16.3504,
+     "diff_pp": -4.969,
+     "te_weekly": 1.5001,
+     "n": 526
+    },
+    "own_index_mid": {
+     "index": "H20914×中间价",
+     "nav_ann": 11.3815,
+     "idx_ann": 16.3504,
+     "td_pp": -4.969,
+     "te_weekly": 1.5001,
+     "n": 526,
+     "start": "2024-09-02"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "vs_159920": {
+     "price": {
+      "etf_ann": 11.5008,
+      "c159920_ann": 10.2715,
+      "excess_pp": 1.2294,
+      "retention": 0.387038
+     },
+     "nav": {
+      "etf_ann": 11.3815,
+      "c159920_ann": 10.6615,
+      "excess_pp": 0.72,
+      "retention": 0.226664
+     }
+    },
+    "premium": {
+     "n": 541,
+     "mean": -0.2778,
+     "median": -0.2973,
+     "p05": -1.2185,
+     "p95": 0.8152,
+     "max": 1.9921,
+     "max_date": "2025-02-13",
+     "min": -4.0661,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.6002,
+     "last1y_mean": -0.7238,
+     "last1y_max": 1.2697,
+     "last1y_min": -1.5333
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": -0.279,
+     "p05": -1.2177,
+     "p95": 0.8073,
+     "max": 1.9921,
+     "max_date": "2025-02-13",
+     "min": -2.2331,
+     "min_date": "2024-10-10",
+     "mean_abs": 0.5941,
+     "last1y_mean": -0.7339,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 0.124046,
+    "adv_last250_yi": 0.097204,
+    "dividends": {
+     "count": 0,
+     "sum_per_unit": 0.0
+    }
+   },
+   "W3_equals_W1": true,
+   "calendar": {
+    "2024": {
+     "etf": 14.1249,
+     "h20915": 17.0561,
+     "c159920": 16.1502,
+     "hsi_tr_cny": 20.3627,
+     "partial_from": "2024-09-02"
+    },
+    "2025": {
+     "etf": 13.9013,
+     "h20915": 19.1934,
+     "c159920": 25.5457,
+     "hsi_tr_cny": 25.7565,
+     "partial_from": null
+    },
+    "2026": {
+     "etf": -1.8898,
+     "h20915": -0.2453,
+     "c159920": -14.6813,
+     "hsi_tr_cny": -13.5815,
+     "partial_from": null
+    }
+   },
+   "quality": {
+    "tx_rows": 541,
+    "sina_rows": 541,
+    "common": 541,
+    "tx_only": 0,
+    "sina_only": 0,
+    "max_abs_close_diff": 0.0,
+    "n_diff_gt_0.0005": 0,
+    "fhsp_divs_to_end": 0,
+    "nav_unitMoney_div_dates": 0,
+    "fhsp_ex_matched_nav_date": 0,
+    "fhsp_unmatched": [],
+    "nav_only": [],
+    "jumps_gt_12pct": []
+   },
+   "td_by_year": {
+    "2024": {
+     "nav": 12.6458,
+     "index": 17.0561,
+     "diff_pp": -4.4103,
+     "from": "2024-09-02"
+    },
+    "2025": {
+     "nav": 15.2233,
+     "index": 19.1934,
+     "diff_pp": -3.9702,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -1.9767,
+     "index": -0.2453,
+     "diff_pp": -1.7314,
+     "from": "2025-12-31"
+    }
+   },
+   "td_by_year_mid": {
+    "2024": {
+     "nav": 12.6458,
+     "index": 15.3969,
+     "diff_pp": -2.7511,
+     "from": "2024-09-02"
+    },
+    "2025": {
+     "nav": 15.2233,
+     "index": 21.7171,
+     "diff_pp": -6.4938,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -1.9767,
+     "index": -0.1414,
+     "diff_pp": -1.8354,
+     "from": "2025-12-31"
+    }
+   }
+  },
+  "159920": {
+   "name": "恒生ETF华夏",
+   "trackIndex": "恒生指数",
+   "firstTrade": "2012-10-22",
+   "netAssets": "82.43亿元",
+   "mgmtFee": "0.60%",
+   "custodyFee": "0.15%",
+   "fee_total_pct": 0.75,
+   "qdiiStructure": false,
+   "qdiiQuotaInScope": false,
+   "ownIndexAvailable": "HSIGTRI×FX",
+   "W1": {
+    "start": "2012-10-22",
+    "end": "2026-11-27",
+    "days": 5149,
+    "price_ann": 2.4106,
+    "price_mdd": -47.0481,
+    "price_mdd_peak": "2018-01-24",
+    "price_mdd_trough": "2022-10-28",
+    "nav_ann": 2.3808,
+    "nav_mdd": -47.4686,
+    "price_cum": 39.9053,
+    "vs_h20915_price": {
+     "etf_ann": 1.6895,
+     "idx_ann": 12.1703,
+     "diff_pp": -10.4808,
+     "te_weekly": 14.3731,
+     "n": 2862
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 1.9291,
+     "idx_ann": 12.1703,
+     "diff_pp": -10.2412,
+     "te_weekly": 13.7682,
+     "n": 2863
+    },
+    "own_index": {
+     "index": "HSIGTRI×FX",
+     "nav_ann": -0.8517,
+     "idx_ann": 0.863,
+     "td_pp": -1.7147,
+     "te_weekly": 2.4848,
+     "n": 1717,
+     "start": "2019-08-12"
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 1.6895,
+     "idx_ann": 12.2192,
+     "diff_pp": -10.5298,
+     "te_weekly": 14.2094,
+     "n": 2862
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 1.9291,
+     "idx_ann": 12.2192,
+     "diff_pp": -10.2901,
+     "te_weekly": 13.2777,
+     "n": 2863
+    },
+    "own_index_mid": {
+     "index": "HSIGTRI×中间价",
+     "nav_ann": -0.8517,
+     "idx_ann": 1.0465,
+     "td_pp": -1.8982,
+     "te_weekly": 0.3714,
+     "n": 1717,
+     "start": "2019-08-12"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 12.2192,
+     "hsi_tr_mid_ann": 3.4744,
+     "excess_pp": 8.7448
+    },
+    "index_excess": {
+     "h20915_ann": 12.1703,
+     "hsi_tr_cny_ann": 3.4293,
+     "excess_pp": 8.741
+    },
+    "premium": {
+     "n": 3425,
+     "mean": -0.0461,
+     "median": -0.1258,
+     "p05": -1.3297,
+     "p95": 1.5099,
+     "max": 23.6224,
+     "max_date": "2015-04-07",
+     "min": -4.1083,
+     "min_date": "2015-07-08",
+     "mean_abs": 0.6247,
+     "last1y_mean": -0.7077,
+     "last1y_max": 0.2487,
+     "last1y_min": -1.6319
+    },
+    "premium_hk_open": {
+     "n": 2862,
+     "mean": 0.0635,
+     "p05": -0.9469,
+     "p95": 1.5751,
+     "max": 23.6224,
+     "max_date": "2015-04-07",
+     "min": -4.1083,
+     "min_date": "2015-07-08",
+     "mean_abs": 0.5524,
+     "last1y_mean": -0.7129,
+     "hk_closed_days": 563
+    },
+    "adv_yi": 5.009243,
+    "adv_last250_yi": 4.173452,
+    "dividends": {
+     "count": 1,
+     "sum_per_unit": 0.076
+    }
+   },
+   "W2": {
+    "start": "2024-09-02",
+    "end": "2026-11-27",
+    "days": 816,
+    "price_ann": 10.2715,
+    "price_mdd": -23.6795,
+    "price_mdd_peak": "2026-01-29",
+    "price_mdd_trough": "2026-11-25",
+    "nav_ann": 10.6615,
+    "nav_mdd": -23.6485,
+    "price_cum": 24.4131,
+    "vs_h20915_price": {
+     "etf_ann": 10.2715,
+     "idx_ann": 15.9492,
+     "diff_pp": -5.6778,
+     "te_weekly": 14.9595,
+     "n": 526
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 10.6615,
+     "idx_ann": 15.9492,
+     "diff_pp": -5.2877,
+     "te_weekly": 14.6899,
+     "n": 526
+    },
+    "own_index": {
+     "index": "HSIGTRI×FX",
+     "nav_ann": 10.6615,
+     "idx_ann": 11.968,
+     "td_pp": -1.3065,
+     "te_weekly": 1.7873,
+     "n": 525,
+     "start": "2024-09-02"
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 10.2715,
+     "idx_ann": 16.3504,
+     "diff_pp": -6.079,
+     "te_weekly": 14.6838,
+     "n": 526
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 10.6615,
+     "idx_ann": 16.3504,
+     "diff_pp": -5.6889,
+     "te_weekly": 14.1884,
+     "n": 526
+    },
+    "own_index_mid": {
+     "index": "HSIGTRI×中间价",
+     "nav_ann": 10.6615,
+     "idx_ann": 12.3555,
+     "td_pp": -1.694,
+     "te_weekly": 0.2238,
+     "n": 525,
+     "start": "2024-09-02"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3504,
+     "hsi_tr_mid_ann": 13.1631,
+     "excess_pp": 3.1874
+    },
+    "index_excess": {
+     "h20915_ann": 15.9492,
+     "hsi_tr_cny_ann": 12.7728,
+     "excess_pp": 3.1764
+    },
+    "premium": {
+     "n": 541,
+     "mean": -0.1358,
+     "median": -0.227,
+     "p05": -1.1557,
+     "p95": 1.1667,
+     "max": 4.303,
+     "max_date": "2025-04-07",
+     "min": -2.9973,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.6183,
+     "last1y_mean": -0.7077,
+     "last1y_max": 0.2487,
+     "last1y_min": -1.6319
+    },
+    "premium_hk_open": {
+     "n": 526,
+     "mean": -0.1379,
+     "p05": -1.1542,
+     "p95": 1.1571,
+     "max": 4.303,
+     "max_date": "2025-04-07",
+     "min": -2.2676,
+     "min_date": "2024-12-09",
+     "mean_abs": 0.6121,
+     "last1y_mean": -0.7129,
+     "hk_closed_days": 15
+    },
+    "adv_yi": 7.019648,
+    "adv_last250_yi": 4.173452,
+    "dividends": {
+     "count": 0,
+     "sum_per_unit": 0.0
+    }
+   },
+   "W3": {
+    "start": "2022-12-30",
+    "end": "2026-11-27",
+    "days": 1428,
+    "price_ann": 4.3453,
+    "price_mdd": -26.7327,
+    "price_mdd_peak": "2023-01-30",
+    "price_mdd_trough": "2024-01-22",
+    "nav_ann": 4.5867,
+    "nav_mdd": -27.278,
+    "price_cum": 18.0927,
+    "vs_h20915_price": {
+     "etf_ann": 4.3453,
+     "idx_ann": 16.1824,
+     "diff_pp": -11.8371,
+     "te_weekly": 14.9531,
+     "n": 921
+    },
+    "vs_h20915_nav": {
+     "etf_ann": 4.5867,
+     "idx_ann": 16.1824,
+     "diff_pp": -11.5957,
+     "te_weekly": 15.2091,
+     "n": 921
+    },
+    "own_index": {
+     "index": "HSIGTRI×FX",
+     "nav_ann": 4.5867,
+     "idx_ann": 6.2595,
+     "td_pp": -1.6728,
+     "te_weekly": 1.9948,
+     "n": 917,
+     "start": "2022-12-30"
+    },
+    "vs_h20914mid_price": {
+     "etf_ann": 4.3453,
+     "idx_ann": 16.3366,
+     "diff_pp": -11.9913,
+     "te_weekly": 14.5197,
+     "n": 921
+    },
+    "vs_h20914mid_nav": {
+     "etf_ann": 4.5867,
+     "idx_ann": 16.3366,
+     "diff_pp": -11.7499,
+     "te_weekly": 14.5597,
+     "n": 921
+    },
+    "own_index_mid": {
+     "index": "HSIGTRI×中间价",
+     "nav_ann": 4.5867,
+     "idx_ann": 6.4005,
+     "td_pp": -1.8138,
+     "te_weekly": 0.2519,
+     "n": 917,
+     "start": "2022-12-30"
+    },
+    "index_excess_mid": {
+     "h20914mid_ann": 16.3366,
+     "hsi_tr_mid_ann": 5.9891,
+     "excess_pp": 10.3476
+    },
+    "index_excess": {
+     "h20915_ann": 16.1824,
+     "hsi_tr_cny_ann": 5.8486,
+     "excess_pp": 10.3338
+    },
+    "premium": {
+     "n": 946,
+     "mean": 0.2541,
+     "median": 0.0954,
+     "p05": -1.0245,
+     "p95": 1.8769,
+     "max": 4.303,
+     "max_date": "2025-04-07",
+     "min": -2.9973,
+     "min_date": "2024-10-11",
+     "mean_abs": 0.7521,
+     "last1y_mean": -0.7077,
+     "last1y_max": 0.2487,
+     "last1y_min": -1.6319
+    },
+    "premium_hk_open": {
+     "n": 921,
+     "mean": 0.2477,
+     "p05": -1.0259,
+     "p95": 1.8637,
+     "max": 4.303,
+     "max_date": "2025-04-07",
+     "min": -2.2676,
+     "min_date": "2024-12-09",
+     "mean_abs": 0.7436,
+     "last1y_mean": -0.7129,
+     "hk_closed_days": 25
+    },
+    "adv_yi": 6.520858,
+    "adv_last250_yi": 4.173452,
+    "dividends": {
+     "count": 0,
+     "sum_per_unit": 0.0
+    }
+   },
+   "W3_equals_W1": false,
+   "calendar": {
+    "2021": {
+     "etf": -15.304,
+     "h20915": -0.6531,
+     "c159920": -15.304,
+     "hsi_tr_cny": -14.5459,
+     "partial_from": null
+    },
+    "2022": {
+     "etf": -7.4257,
+     "h20915": 10.8214,
+     "c159920": -7.4257,
+     "hsi_tr_cny": -4.0621,
+     "partial_from": null
+    },
+    "2023": {
+     "etf": -11.1408,
+     "h20915": 10.6292,
+     "c159920": -11.1408,
+     "hsi_tr_cny": -9.1174,
+     "partial_from": null
+    },
+    "2024": {
+     "etf": 24.0722,
+     "h20915": 36.6537,
+     "c159920": 24.0722,
+     "hsi_tr_cny": 26.4423,
+     "partial_from": null
+    },
+    "2025": {
+     "etf": 25.5457,
+     "h20915": 19.1934,
+     "c159920": 25.5457,
+     "hsi_tr_cny": 25.7565,
+     "partial_from": null
+    },
+    "2026": {
+     "etf": -14.6813,
+     "h20915": -0.2453,
+     "c159920": -14.6813,
+     "hsi_tr_cny": -13.5815,
+     "partial_from": null
+    }
+   },
+   "quality": {
+    "tx_rows": 3426,
+    "sina_rows": 2999,
+    "common": 2999,
+    "tx_only": 427,
+    "sina_only": 0,
+    "max_abs_close_diff": 0.0,
+    "n_diff_gt_0.0005": 0,
+    "fhsp_divs_to_end": 1,
+    "nav_unitMoney_div_dates": 1,
+    "fhsp_ex_matched_nav_date": 1,
+    "fhsp_unmatched": [],
+    "nav_only": [],
+    "jumps_gt_12pct": [
+     {
+      "series": "nav_tr",
+      "date": "2025-04-07",
+      "ret": -12.9407
+     }
+    ]
+   },
+   "td_by_year": {
+    "2019": {
+     "nav": 9.2442,
+     "index": 9.7673,
+     "diff_pp": -0.5231,
+     "from": "2019-08-12"
+    },
+    "2020": {
+     "nav": -7.909,
+     "index": -6.2487,
+     "diff_pp": -1.6603,
+     "from": "2019-12-31"
+    },
+    "2021": {
+     "nav": -15.5495,
+     "index": -14.471,
+     "diff_pp": -1.0786,
+     "from": "2020-12-31"
+    },
+    "2022": {
+     "nav": -7.2013,
+     "index": -4.596,
+     "diff_pp": -2.6053,
+     "from": "2021-12-31"
+    },
+    "2023": {
+     "nav": -10.8874,
+     "index": -8.8093,
+     "diff_pp": -2.0781,
+     "from": "2022-12-30"
+    },
+    "2024": {
+     "nav": 23.1854,
+     "index": 27.2625,
+     "diff_pp": -4.0771,
+     "from": "2023-12-29"
+    },
+    "2025": {
+     "nav": 27.2624,
+     "index": 26.5668,
+     "diff_pp": 0.6956,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -14.7003,
+     "index": -13.6788,
+     "diff_pp": -1.0214,
+     "from": "2025-12-31"
+    }
+   },
+   "td_by_year_mid": {
+    "2019": {
+     "nav": 9.2442,
+     "index": 10.4045,
+     "diff_pp": -1.1603,
+     "from": "2019-08-12"
+    },
+    "2020": {
+     "nav": -7.909,
+     "index": -6.3117,
+     "diff_pp": -1.5972,
+     "from": "2019-12-31"
+    },
+    "2021": {
+     "nav": -15.5495,
+     "index": -14.3484,
+     "diff_pp": -1.2012,
+     "from": "2020-12-31"
+    },
+    "2022": {
+     "nav": -7.2013,
+     "index": -4.4505,
+     "diff_pp": -2.7508,
+     "from": "2021-12-31"
+    },
+    "2023": {
+     "nav": -10.8874,
+     "index": -9.1581,
+     "diff_pp": -1.7293,
+     "from": "2022-12-30"
+    },
+    "2024": {
+     "nav": 23.1854,
+     "index": 25.6218,
+     "diff_pp": -2.4364,
+     "from": "2023-12-29"
+    },
+    "2025": {
+     "nav": 27.2624,
+     "index": 29.2466,
+     "diff_pp": -1.9842,
+     "from": "2024-12-31"
+    },
+    "2026": {
+     "nav": -14.7003,
+     "index": -13.5889,
+     "diff_pp": -1.1114,
+     "from": "2025-12-31"
+    }
+   }
+  }
+ },
+ "closest_to_L098_W2": [
+  {
+   "code": "513690",
+   "name": "港股红利ETF博时",
+   "abs_diff_pp": 0.5565,
+   "diff_pp": 0.5565,
+   "te_weekly": 6.0,
+   "premium_last1y_mean": -0.8431
+  },
+  {
+   "code": "513630",
+   "name": "港股低波红利ETF摩根",
+   "abs_diff_pp": 0.6512,
+   "diff_pp": -0.6512,
+   "te_weekly": 7.8743,
+   "premium_last1y_mean": -0.6293
+  },
+  {
+   "code": "513920",
+   "name": "港股通央企红利ETF华安",
+   "abs_diff_pp": 1.2039,
+   "diff_pp": 1.2039,
+   "te_weekly": 8.4912,
+   "premium_last1y_mean": -0.6697
+  },
+  {
+   "code": "513530",
+   "name": "港股通红利ETF华泰柏瑞",
+   "abs_diff_pp": 2.9818,
+   "diff_pp": -2.9818,
+   "te_weekly": 3.8218,
+   "premium_last1y_mean": -0.5608
+  },
+  {
+   "code": "159331",
+   "name": "红利港股ETF国泰",
+   "abs_diff_pp": 3.2104,
+   "diff_pp": -3.2104,
+   "te_weekly": 3.8882,
+   "premium_last1y_mean": -0.7497
+  },
+  {
+   "code": "159545",
+   "name": "港股通红利低波ETF易方达",
+   "abs_diff_pp": 3.858,
+   "diff_pp": -3.858,
+   "te_weekly": 7.0155,
+   "premium_last1y_mean": -0.5355
+  },
+  {
+   "code": "513820",
+   "name": "港股通红利ETF汇添富",
+   "abs_diff_pp": 4.2026,
+   "diff_pp": -4.2026,
+   "te_weekly": 3.6395,
+   "premium_last1y_mean": -0.7373
+  },
+  {
+   "code": "159302",
+   "name": "港股高股息ETF银华",
+   "abs_diff_pp": 4.4484,
+   "diff_pp": -4.4484,
+   "te_weekly": 3.8407,
+   "premium_last1y_mean": -0.7238
+  },
+  {
+   "code": "159691",
+   "name": "港股红利ETF工银",
+   "abs_diff_pp": 13.1213,
+   "diff_pp": -13.1213,
+   "te_weekly": 9.2175,
+   "premium_last1y_mean": -0.7458
+  }
+ ],
+ "background": {
+  "L098_index_excess_pp_hkd_fee060": 8.11,
+  "h20915_div_part_pp_since_2014_11": 7.3922,
+  "fx_note": "汇率 = H20915 / H20914"
+ }
+}
