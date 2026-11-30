@@ -1,0 +1,276 @@
+{
+ "csi_H00300": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20041128&endDate=20090105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20081228&endDate=20130105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20121230&endDate=20170105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20161225&endDate=20210105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20201227&endDate=20250105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00300&startDate=20241229&endDate=20261130",
+  "fetched_at": "2026-11-30T00:53:59Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "afcccc38acb4b15195ded9f5dc8d825421ba11851266b759c322ce76fa67003b",
+  "note": "沪深300全收益（对照 H、候选资产）"
+ },
+ "csi_H00905": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20041128&endDate=20090105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20081228&endDate=20130105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20121230&endDate=20170105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20161225&endDate=20210105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20201227&endDate=20250105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H00905&startDate=20241229&endDate=20261130",
+  "fetched_at": "2026-11-30T00:55:25Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "98187e13740991f47bb7c537535c86f14f92f400e2637d7d9f338c5ac27296b9",
+  "note": "中证500全收益（2011-06 前代理创业板位置）"
+ },
+ "csi_000300": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20041128&endDate=20090105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20081228&endDate=20130105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20121230&endDate=20170105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20161225&endDate=20210105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20201227&endDate=20250105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000300&startDate=20241229&endDate=20261130",
+  "fetched_at": "2026-11-30T00:56:41Z",
+  "rows": 5344,
+  "first": "2004-11-29",
+  "last": "2026-11-27",
+  "sha256_rows": "30b09842c1a8802645c84562cedf3cfb752afd8f90c82e6586829c38b7ebbb1f",
+  "note": "沪深300价格（朋友择时比值分子）"
+ },
+ "csi_000922": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000922&startDate=20041128&endDate=20090105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000922&startDate=20081228&endDate=20130105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000922&startDate=20121230&endDate=20170105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000922&startDate=20161225&endDate=20210105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000922&startDate=20201227&endDate=20250105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000922&startDate=20241229&endDate=20261130",
+  "fetched_at": "2026-11-30T00:57:50Z",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "273287d7a0015128398c00a7b0da2df71765e5b12df205bb89b80bf3a15ead4d",
+  "note": "中证红利价格（朋友择时比值分母）"
+ },
+ "csi_H11025": {
+  "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20041128&endDate=20090105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20081228&endDate=20130105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20121230&endDate=20170105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20161225&endDate=20210105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20201227&endDate=20250105 | https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=H11025&startDate=20241229&endDate=20261130",
+  "fetched_at": "2026-11-30T00:59:11Z",
+  "rows": 4938,
+  "first": "2005-12-30",
+  "last": "2026-11-26",
+  "sha256_rows": "ed72b661f6fd0fd2b4ddcb3f1c5b5f4888886571d87564730c8395ca7c6f55e2",
+  "note": "中证货币基金指数（现金收益、夏普无风险利率）"
+ },
+ "em_399606": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.399606&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:13Z",
+  "rows": 4005,
+  "first": "2010-06-01",
+  "last": "2026-11-27",
+  "sha256_rows": "7d3c36352872b32964de23a1480ce4a1aecd8e96dd651848ff9bc08bccfc85b8",
+  "note": "创业板R 全收益（2010-06-01 起）"
+ },
+ "em_399006": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.399006&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:17Z",
+  "rows": 4005,
+  "first": "2010-06-01",
+  "last": "2026-11-27",
+  "sha256_rows": "2b5fe294e7cf9403e48c5bbd3d6fa48c1c8f09cc4992bc797e79e649ca86b63d",
+  "note": "创业板指价格（核对）"
+ },
+ "em_000012": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000012&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:21Z",
+  "rows": 5772,
+  "first": "2003-02-24",
+  "last": "2026-11-27",
+  "sha256_rows": "a5c8acbe358b4e571d367ad718e0af3ae1605f07a434e93a02f0e7db4f2600f5",
+  "note": "上证国债指数（国债腿代理，2003 起）"
+ },
+ "em_au9999": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=118.AU9999&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:26Z",
+  "rows": 5573,
+  "first": "2004-01-02",
+  "last": "2026-11-30",
+  "sha256_rows": "2e367cde8434e59ea5b1732bcf60ea8c4f6c4cc84d85f926ab364d3319b3a445",
+  "note": "上海黄金交易所 Au99.99 现货收盘（元/克，黄金腿代理，2004 起）"
+ },
+ "em_etf_510300_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510300&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:30Z",
+  "rows": 3525,
+  "first": "2012-05-28",
+  "last": "2026-11-27",
+  "sha256_rows": "5fe8c4fe9408c2fdcc84b99ad18996a0e7fa675ec489bd0adf061d35cc13f363",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_510300_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510300&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:34Z",
+  "rows": 3525,
+  "first": "2012-05-28",
+  "last": "2026-11-27",
+  "sha256_rows": "e8d621eb7aa8ca910550bfb1e947da874cd40c86a818d79316b7e96c811caf4b",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_159915_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159915&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:38Z",
+  "rows": 3633,
+  "first": "2011-12-09",
+  "last": "2026-11-27",
+  "sha256_rows": "8e3e435cfa8e4c061cb340e815e2d395066214dbfb2fcd2bcb836e408bf1b39c",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_159915_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159915&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:42Z",
+  "rows": 3633,
+  "first": "2011-12-09",
+  "last": "2026-11-27",
+  "sha256_rows": "8e3e435cfa8e4c061cb340e815e2d395066214dbfb2fcd2bcb836e408bf1b39c",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_513100_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513100&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:47Z",
+  "rows": 3291,
+  "first": "2013-05-15",
+  "last": "2026-11-27",
+  "sha256_rows": "e0c05326b51fff0d7d968c2743d1c8401635afb94b420fb91df0a2e54957b080",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_513100_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.513100&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:51Z",
+  "rows": 3291,
+  "first": "2013-05-15",
+  "last": "2026-11-27",
+  "sha256_rows": "22eadceadcf7a0190e874f6f208eceb09c7461f44b1917e3402cd4da4a663885",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_159941_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159941&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T00:59:56Z",
+  "rows": 2765,
+  "first": "2015-07-13",
+  "last": "2026-11-27",
+  "sha256_rows": "968bc6817065473e6558061fe6729e9766c66710df8fab98ebe878b7968ce6d2",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_159941_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159941&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:00:00Z",
+  "rows": 2765,
+  "first": "2015-07-13",
+  "last": "2026-11-27",
+  "sha256_rows": "36e9cf26c0d22fca3309d99b1bd978de6bfe077aecf9765c60e267bd2b40dd9c",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_518880_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.518880&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:00:04Z",
+  "rows": 3242,
+  "first": "2013-07-29",
+  "last": "2026-11-27",
+  "sha256_rows": "7b6e091a7c7df076a36a3958c825120b7efa7643a86f4aa674a30f2c84f64431",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_518880_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.518880&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:00:08Z",
+  "rows": 3242,
+  "first": "2013-07-29",
+  "last": "2026-11-27",
+  "sha256_rows": "7b6e091a7c7df076a36a3958c825120b7efa7643a86f4aa674a30f2c84f64431",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_511010_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.511010&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:00:13Z",
+  "rows": 3324,
+  "first": "2013-03-25",
+  "last": "2026-11-27",
+  "sha256_rows": "241b6f39424eef598855d2f139d2e6db11a26cbc6c762d1ec31801176754d288",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_511010_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.511010&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:00:17Z",
+  "rows": 3324,
+  "first": "2013-03-25",
+  "last": "2026-11-27",
+  "sha256_rows": "664eb669552c0e7e7b9794701c9cbf6300f9570f9909c5fd3bf71501643f342c",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_511880_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.511880&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:00:21Z",
+  "rows": 3308,
+  "first": "2013-04-18",
+  "last": "2026-11-27",
+  "sha256_rows": "f125fa9155898efff534474598add13630bb2f42f62b3c01806bfe1fc26c9378",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_511880_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.511880&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:00:25Z",
+  "rows": 3308,
+  "first": "2013-04-18",
+  "last": "2026-11-27",
+  "sha256_rows": "1bc7c9501f4b11daa746584c4ec7ca6048bc2a5ea5f294641d0b89cc3d3b8e39",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_510500_fqt0": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510500&klt=101&fqt=0&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:00:30Z",
+  "rows": 3328,
+  "first": "2013-03-15",
+  "last": "2026-11-27",
+  "sha256_rows": "39b8cc8643663fb37eb4799aee70e75aa8db3cdfef3c1dba8ad268ece579e42e",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "em_etf_510500_fqt2": {
+  "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.510500&klt=101&fqt=2&beg=19000101&end=20500101&fields1=f1,f2,f3&fields2=f51,f53",
+  "fetched_at": "2026-11-30T01:00:34Z",
+  "rows": 3328,
+  "first": "2013-03-15",
+  "last": "2026-11-27",
+  "sha256_rows": "c6a01c08b510a25e376aa6d9522abf0c2f9efb5709d03f8dbc26b2c80a85beeb",
+  "note": "ETF 收盘；fqt0 不复权，fqt2 后复权"
+ },
+ "yahoo_ndx": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=0&period2=1800000000&interval=1d",
+  "fetched_at": "2026-11-30T01:00:38Z",
+  "rows": 10370,
+  "first": "1985-10-01",
+  "last": "2026-11-27",
+  "sha256_rows": "75c85f4451d5fa9855d2df8b492369bab7433362b1b6feeecb352a95f4da90bf",
+  "note": "纳斯达克100 价格指数收盘，美东日期"
+ },
+ "yahoo_qqq_close": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T01:00:42Z",
+  "rows": 6974,
+  "first": "1999-03-10",
+  "last": "2026-11-27",
+  "sha256_rows": "12bdf6ffbc6f40d25dba892ed582e4f69c5c073f4bde3c89475f75c8dd66e5c6",
+  "note": "QQQ 不复权收盘（只用于把分红换成股息率）"
+ },
+ "yahoo_qqq_div": {
+  "url": "https://query1.finance.yahoo.com/v8/finance/chart/QQQ?period1=0&period2=1800000000&interval=1d&events=div",
+  "fetched_at": "2026-11-30T01:00:42Z",
+  "rows": 90,
+  "first": "2003-12-24",
+  "last": "2026-09-21",
+  "sha256_rows": "a5b8c0f213ec94b52e57c94454072b626079325e8d8410fc8fe1cdaad6602e93",
+  "note": "QQQ 每股分红，除息日（美东）"
+ },
+ "fred_dexchus": {
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCHUS",
+  "fetched_at": "2026-11-30T01:00:45Z",
+  "rows": 11454,
+  "first": "1981-01-02",
+  "last": "2026-11-20",
+  "sha256_rows": "9babc2ddc7912f57a9318a8af1bebf00e23e6b0bbd3cfd97f2d04c9be71a553c",
+  "note": "人民币/美元"
+ },
+ "em_nav_513100": {
+  "url": "https://api.fund.eastmoney.com/f10/lsjz?fundCode=513100&pageIndex={1..164}&pageSize=20",
+  "fetched_at": "2026-11-30T01:07:53Z",
+  "rows": 3262,
+  "first": "2013-04-25",
+  "last": "2026-11-26",
+  "sha256_rows": "e2d5e11999719c93ae293a0509930978126a38857c736247c4f8013027913200",
+  "note": "列：净值日期, 单位净值, 累计净值, 申购状态, 赎回状态（状态为东财记录的该日状态）"
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "3fd7339a53afc9efbc7b93a94d5112435603a6729258ce9aac86f639f3394e73",
+  "written_at": "2026-11-30T01:07:54Z"
+ }
+}
