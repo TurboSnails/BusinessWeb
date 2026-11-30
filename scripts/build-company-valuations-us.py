@@ -335,13 +335,14 @@ def build_record(entry, asof, snapshot, yahoo, yahoo_checked, lynch, dcf, dcf_au
         anchor = ('NAV/AFFO', True, '需先核实是否为 REIT：是则用 AFFO 与物业 NAV；否则需分部资产估值。'
                   '供应商长名「' + long_name + '」不能可靠识别身份，本批次无 AFFO 或物业估值数据，缺项')
     if anchor:
-        name, applicable, reason = anchor
-        methods.append({'name': name, 'applicable': applicable, 'reason': reason,
+        # Do not reuse `name`: it holds the company name written into the record below.
+        anchor_name, applicable, reason = anchor
+        methods.append({'name': anchor_name, 'applicable': applicable, 'reason': reason,
                         'formula': '行业辅锚，需对应口径的分母与倍数依据（本批次未计值）',
                         'inputs': {'longName': long_name, 'bookValuePerShare': book}, 'values': None,
                         'sourceIds': ['yahoo-batch'] if quote else []})
         if applicable:
-            missing.append(f'行业辅锚 {name} 缺输入，未计值')
+            missing.append(f'行业辅锚 {anchor_name} 缺输入，未计值')
 
     # ---- record-level value
     value = None

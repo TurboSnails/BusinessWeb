@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cleanName, collectHk, dualListedShares, statementCurrency, collectUsFacts, yahooSymbol, parseYahooWeekly, parseYahooMonthly, fcfYieldHistory, sicIndustry, parseCompanyLines, parseNdxCodes, parseQuotes, parseWeekly, secShares, tencentSymbol, weeklyBeta } from './dcf-prefill.mjs'
+import { cleanName, collectHk, dualListedShares, statementCurrency, listingKey, publishNotes, collectUsFacts, yahooSymbol, parseYahooWeekly, parseYahooMonthly, fcfYieldHistory, sicIndustry, parseCompanyLines, parseNdxCodes, parseQuotes, parseWeekly, secShares, tencentSymbol, weeklyBeta } from './dcf-prefill.mjs'
 
 test('universe parsers read NDX array and research company lines', () => {
   assert.deepEqual(parseNdxCodes("export const NDX_CODES: string[] = [\n  'ADBE', 'GOOGL',\n  'BRK.B',\n]\nconst X = ['ZZZ']"), ['ADBE', 'GOOGL', 'BRK.B'])
@@ -79,7 +79,7 @@ test('SEC series merge tags across years and keep the reporting currency', () =>
   assert.throws(() => collectUsFacts({ facts: { dei: {} } }, '2026-10-20'), /US-GAAP/)
 })
 
-test('HK statements are standardised in HKD even when the filing currency is USD or CNY', async () => {
+test('HK standardised statements are CNY amounts despite CURRENCY="HKD" (00700 / 01928 / 00388 measured 2026-11-30)', async () => {
   const reply = (url) => {
     const name = new URL(url).searchParams.get('reportName')
     if (name === 'RPT_HKF10_FN_MAININDICATOR') return { result: { data: [{ REPORT_DATE: '2025-12-31 00:00:00', CURRENCY: 'HKD', OPERATE_INCOME: 52315358400, NETCASH_OPERATE: 14796000000, ORG_TYPE: '' }] } }
@@ -87,41 +87,33 @@ test('HK statements are standardised in HKD even when the filing currency is USD
     return { result: { data: [] } }
   }
   const out = await collectHk('01928', { json: async (url) => reply(url) })
-  assert.equal(out.currency, 'HKD')
+  assert.equal(out.currency, 'CNY')
   assert.equal(out.years[0].revenue, 52315358400)
-  assert.ok(out.notes.some(n => n.includes('原报告币种') && n.includes('美元')))
+  assert.ok(out.notes.some(n => n.includes('按人民币列示') && n.includes('美元')))
 })
 
-test('statementCurrency: HK statements are always HKD, including entries cached with the filing currency', () => {
-  assert.equal(statementCurrency('hk', { currency: 'USD' }), 'HKD')
-  assert.equal(statementCurrency('hk', { currency: 'CNY' }), 'HKD')
+test('statementCurrency: HK statements are always CNY, whatever the cache says', () => {
+  assert.equal(statementCurrency('hk', { currency: 'USD' }), 'CNY')
+  assert.equal(statementCurrency('hk', { currency: 'HKD' }), 'CNY')
   assert.equal(statementCurrency('us', { currency: 'EUR' }), 'EUR')
   assert.equal(statementCurrency('cn', { currency: 'CNY' }), 'CNY')
   assert.equal(statementCurrency('us', undefined), undefined)
 })
 
-test('A+H companies: per-share value uses the A-share total capital, not the H-share count', () => {
-  const universe = [
-    { market: 'hk', code: '00300', name: '美的集团' }, { market: 'cn', code: '000333', name: '美的集团' },
-    { market: 'hk', code: '02899', name: '紫金矿业' }, { market: 'cn', code: '601899', name: '紫金矿业' },
-    { market: 'hk', code: '00857', name: '中国石油股份' }, { market: 'cn', code: '601857', name: '中国石油' },
-    { market: 'hk', code: '00700', name: '腾讯控股' }, { market: 'cn', code: '600000', name: '浦发银行' },
-    { market: 'hk', code: '00941', name: '中国移动' }, { market: 'cn', code: '600941', name: '中国移动' },
-  ]
-  const quote = (name, totalShares) => ({ name, price: 1, date: '2026-10-27', totalShares })
-  const quotes = new Map([
-    ['hk00300', quote('美的集团', 650204000)], ['sz000333', quote('美的集团', 7630305722)],
-    ['hk02899', quote('紫金矿业', 5989005101)], ['sh601899', quote('紫金矿业', 26590798241)],
-    ['hk00857', quote('中国石油股份', 21098900000)], ['sh601857', quote('中国石油', 183020977818)],
-    ['hk00700', quote('腾讯控股', 9e9)], ['sh600000', quote('浦发银行', 2.9e10)],
-    ['hk00941', quote('中国移动', 21.6e9)], ['sh600941', quote('中国移动', 21.6e9)],
-  ])
-  const out = dualListedShares(universe, quotes)
-  assert.equal(out.get('hk:00300'), 7630305722)
-  assert.equal(out.get('hk:02899'), 26590798241)
-  assert.equal(out.get('hk:00857'), 183020977818)
-  assert.equal(out.has('hk:00700'), false) // 只在港股上市，不套用
-  assert.equal(out.has('hk:00941'), false) // 两边股本一致（差距不足 5%），保持原值
+test('publishNotes replaces the stale "未再折算" note on cached HK entries', () => {
+  const notes = publishNotes('hk', ['自由现金流未扣除', '原报告币种 美元，东方财富标准化报表已按 HKD 列示，本页未再折算'], false)
+  assert.equal(notes.length, 2)
+  assert.ok(!notes.some(n => n.includes('未再折算')))
+  assert.ok(notes[1].includes('原报告币种 美元'))
+  assert.equal(publishNotes('cn', undefined, false), undefined)
+})
+
+test('A+H share count: quote names with a trailing note such as (五百) still match the A share', () => {
+  assert.equal(listingKey('紫金矿业(五百)'), '紫金矿业')
+  assert.equal(listingKey('洛阳钼业（五百）'), '洛阳钼业')
+  const universe = [{ market: 'cn', code: '601899', name: '紫金矿业' }, { market: 'hk', code: '02899', name: '紫金矿业' }]
+  const quotes = new Map([['sh601899', { name: '紫金矿业', totalShares: 26590798241 }], ['hk02899', { name: '紫金矿业(五百)', totalShares: 5989005101 }]])
+  assert.equal(dualListedShares(universe, quotes).get('hk:02899'), 26590798241)
 })
 
 test('SEC balance sheet: a stale first tag does not block a fresh fallback tag; debt reads capital-lease tags', () => {

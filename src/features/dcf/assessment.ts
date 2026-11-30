@@ -74,18 +74,27 @@ export function assess(input: DcfSheetInput, item: PrefillItem | null, impliedGr
   const cred = credibility(item, base.terminalShare);
   let level = cred.level;
   const reasons = [...cred.reasons];
-  // 合理价远超现价时多半是口径问题（股本、现金、预收款推高的现金流），而不是真有几倍空间
-  if (input.currentPrice && input.currentPrice > 0 && base.price / input.currentPrice > ASSESSMENT_RULES.outlierMultiple) {
+  // 合理价远超现价时多半是口径问题（股本、币种、现金、预收款推高的现金流），而不是真有几倍空间：
+  // 可信度降为低，并且不给买入参考价——否则候选池提醒、机会雷达会把一个口径错误当成买点。
+  const ratio = input.currentPrice && input.currentPrice > 0 ? base.price / input.currentPrice : null;
+  const outlier = ratio != null && ratio > ASSESSMENT_RULES.outlierMultiple;
+  if (outlier) {
     level = "low";
-    reasons.push(`合理价超过现价 ${ASSESSMENT_RULES.outlierMultiple} 倍，常见原因是股本或现金口径、预收款推高的经营现金流，需人工核对`);
+    reasons.push(`合理价超过现价 ${ASSESSMENT_RULES.outlierMultiple} 倍，常见原因是股本（如 A+H 只算了 H 股）、财报币种或现金口径、预收款推高的经营现金流；未给买入参考价，需人工核对`);
+  } else if (ratio != null && ratio > 0 && ratio < 1 / ASSESSMENT_RULES.outlierMultiple && level === "high") {
+    // 反方向同样可疑：常见于资本开支高峰、高增长公司用历史现金流外推，可信度至多为中
+    level = "medium";
+    reasons.push(`合理价不到现价的 1/${ASSESSMENT_RULES.outlierMultiple}，历史现金流外推可能低估增长或处在资本开支高峰，需结合其他方法`);
   }
   const requiredMargin = ASSESSMENT_RULES.margin[level];
-  const buyBelow = base.price > 0 ? base.price * (1 - requiredMargin) : null;
+  const buyBelow = base.price > 0 && !outlier ? base.price * (1 - requiredMargin) : null;
   const price = input.currentPrice;
   const [bear, , bull] = list;
   let verdict: string, tone: Assessment["tone"];
   if (price == null || price <= 0) { verdict = "缺少现价，无法判断贵贱。"; tone = "neutral"; }
-  else if (level === "low") {
+  else if (outlier) {
+    verdict = `合理价是现价的 ${ratio!.toFixed(1)} 倍，更可能是数据口径问题而不是真有这么大空间；未给买入参考价，请先核对股本、币种与现金。`; tone = "caution";
+  } else if (level === "low") {
     verdict = "现金流不稳定，DCF 结果仅供参考，建议结合市销率、行业周期等其他方法判断。"; tone = "caution";
   } else if (buyBelow != null && price <= buyBelow) {
     verdict = `现价低于买入参考价（已留 ${requiredMargin * 100}% 安全边际），${bear.price != null && price <= bear.price ? "甚至低于悲观情景，" : ""}值得深入研究。`; tone = "good";

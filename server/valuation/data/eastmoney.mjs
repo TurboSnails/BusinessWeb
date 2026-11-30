@@ -418,12 +418,14 @@ export async function collectHongKong(security, { asOf, signal }) {
   const report = currencies.result?.data?.[0]?.REPORT_LIST?.find(
     (r) => r.REPORT_DATE.slice(0, 10) === date,
   );
-  const currency =
+  // 东方财富港股标准化报表的金额是人民币（按各期汇率把原报告币种统一折成人民币），CURRENCY 字段却写 HKD。
+  // 2026-11-30 实测：腾讯 2024 营收 660,257,000,000 = 年报人民币原值；港交所 2023 股东应占溢利 = 港元原值 × 0.906；
+  // 金沙中国 2023 营收 = 美元原值 × 7.08。按原报告币种标注会让港元报告少折一次、美元报告多乘约 7.8 倍。
+  const filingCurrency =
     { 人民币: "CNY", 港元: "HKD", 港币: "HKD", 美元: "USD", 欧元: "EUR" }[
       report?.CURRENCY
     ] || report?.CURRENCY;
-  if (!/^[A-Z]{3}$/.test(currency || ""))
-    throw new Error("无法核实港股财报币种");
+  const currency = "CNY";
   const missing = [];
   const load = async (d) => {
     const reports = [
@@ -505,7 +507,7 @@ export async function collectHongKong(security, { asOf, signal }) {
     sources: [
       {
         id: "eastmoney",
-        title: "东方财富港股财务指标与三张报表（币种由报表摘要核实）",
+        title: `东方财富港股财务指标与三张报表（标准化金额为人民币${filingCurrency && filingCurrency !== "CNY" ? `，原报告币种 ${filingCurrency} 已由数据源折算` : ""}）`,
         url,
       },
     ],

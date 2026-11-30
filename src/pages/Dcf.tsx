@@ -785,7 +785,7 @@ export default function Dcf(): JSX.Element {
           </span>
           <div>
             <h2>EBITDA 倍数（对照参考）</h2>
-            <p>隐含每股价格 = EBITDA × 倍数 ÷ 流通股数；金融股与亏损公司不适用。</p>
+            <p>隐含每股价格 =（EBITDA × 倍数 + 现金 − 有息负债 − 少数股东权益）÷ 总股本；倍数得到的是企业价值，须先扣净负债。金融股与亏损公司不适用。</p>
           </div>
         </div>
         <div className="dcf-form">

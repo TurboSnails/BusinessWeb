@@ -38,4 +38,18 @@ describe("估值判断", () => {
     expect(assess(input({ currentPrice: fair * 10 }), steady, 25)!.verdict).toContain("市场隐含未来五年增速约 25.0%");
     expect(assess(input({ baseFcf: -5 }), steady, null)).toBeNull();
   });
+  it("合理价超过现价 3 倍：可信度低、不给买入参考价（A+H 股本、币种口径错误不能变成买点）", () => {
+    const fair = calculateSheetDcf(input()).price!;
+    const odd = assess(input({ currentPrice: fair / 4 }), steady, null)!;
+    expect(odd.credibility).toBe("low");
+    expect(odd.buyBelow).toBeNull();
+    expect(odd.verdict).toContain("数据口径");
+    expect(odd.credibilityReasons.join()).toContain("未给买入参考价");
+  });
+  it("合理价不到现价 1/3：可信度至多为中", () => {
+    const fair = calculateSheetDcf(input()).price!;
+    const rich = assess(input({ currentPrice: fair * 4 }), steady, null)!;
+    expect(rich.credibility).toBe("medium");
+    expect(rich.buyBelow).toBeCloseTo(fair * 0.7, 6);
+  });
 });

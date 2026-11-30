@@ -190,8 +190,8 @@ const hkUrl = (report, code, filter, extra = {}) => {
 }
 const byCode = rows => new Map((rows ?? []).map(r => [r.STD_ITEM_CODE, Number(r.AMOUNT)]))
 const HK_CCY = { 人民币: 'CNY', 港元: 'HKD', 港币: 'HKD', 美元: 'USD', 欧元: 'EUR' }
-/** A+H 同名公司的匹配键：去掉港股后缀（-W/-S）与「股份」「有限公司」。 */
-const listingKey = name => cleanName(name).replace(/-(?:W|S|SW|R)+$/i, '').replace(/(?:股份)?(?:有限公司)?$/, '').trim()
+/** A+H 同名公司的匹配键：去掉行情名末尾的括注（如「紫金矿业(五百)」）、港股后缀（-W/-S）与「股份」「有限公司」。 */
+export const listingKey = name => cleanName(name).replace(/\([^)]*\)$/, '').replace(/-(?:W|S|SW|R)+$/i, '').replace(/(?:股份)?(?:有限公司)?$/, '').trim()
 /**
  * A+H 公司：港股行情里的总股本只含 H 股，而财报是全公司口径，直接相除会把每股价值放大数倍到二十倍。
  * 用同名 A 股行情里的总股本（含 H 股）代替；两边相差不足 5% 视为口径一致，保持原值。返回 'hk:代码' → 总股本。
@@ -210,9 +210,30 @@ export function dualListedShares(universe, quotes) {
   }
   return out
 }
-/** 财报金额实际所用币种：港股标准化报表恒为港元（旧缓存里存的是原报告币种，不能再据此折算）。 */
-export const statementCurrency = (market, cached) => market === 'hk' ? 'HKD' : cached?.currency
+/**
+ * 财报金额实际所用币种。东方财富港股标准化报表（指标、资产负债、利润、现金流）的 CURRENCY 字段写着 HKD，
+ * 但金额实际是人民币：按各期汇率把原报告币种统一折成了人民币。2026-11-30 实测：
+ *   腾讯 00700（人民币报告）2024 营收 660,257,000,000 = 年报人民币原值；紫金 02899 与 A 股 601899 营收逐位相同；
+ *   港交所 00388（港元报告）2023 股东应占溢利 10,749,581,640 = 港元 118.62 亿 × 0.906；
+ *   金沙中国 01928（美元报告）2023 营收 46,278,361,800 = 美元 65.3 亿 × 7.08（人民币汇率，不是港元联系汇率 7.8）。
+ * 所以港股一律按人民币处理，再折成港元报价币种（旧缓存里的 currency 字段不可信，不能据此折算）。
+ */
+export const statementCurrency = (market, cached) => market === 'hk' ? 'CNY' : cached?.currency
 const HK_CCY_NAME = { CNY: '人民币', HKD: '港元', USD: '美元', EUR: '欧元' }
+/** 港股财报币种说明；旧缓存里「本页未再折算」的说明是错的，发布时替换 */
+export const hkCurrencyNote = filing => `东方财富标准化报表按人民币列示${filing && filing !== 'CNY' ? `（原报告币种 ${HK_CCY_NAME[filing] ?? filing}，已由数据源按各期汇率折成人民币）` : ''}，本页再按人民币兑港元汇率折算`
+const STALE_HK_NOTE = /本页未再折算|东方财富标准化报表按人民币列示/
+/** 发布时整理说明：港股统一换成正确的币种说明（旧缓存可能带着错误的「未再折算」），A+H 公司补股本说明 */
+export function publishNotes(market, notes, dual) {
+  const out = (notes ?? []).filter(n => market !== 'hk' || !STALE_HK_NOTE.test(n))
+  if (market === 'hk') {
+    const filing = (notes ?? []).map(n => /原报告币种 (\S+?)[，）]/.exec(n)?.[1]).find(Boolean)
+    const code = filing ? Object.entries(HK_CCY_NAME).find(([, v]) => v === filing)?.[0] ?? filing : null
+    out.push(hkCurrencyNote(code))
+  }
+  if (dual) out.push('A+H 公司：每股价值按 A 股总股本（含 H 股）计算，港股报价仅为 H 股价格')
+  return out.length ? out : undefined
+}
 export async function collectHk(code, http) {
   const main = (await http.json(hkUrl('RPT_HKF10_FN_MAININDICATOR', code, '(DATE_TYPE_CODE="001")', { pageSize: String(YEARS + 1) }))).result?.data ?? []
   const row = main[0]
@@ -230,11 +251,9 @@ export async function collectHk(code, http) {
     industry = String(type?.INDUSTRY_TYPE ?? '').split('-')[1] || type?.BELONG_INDUSTRY || null
   } catch { /* optional */ }
   const report = summary.result?.data?.[0]?.REPORT_LIST?.find(r => day(r.REPORT_DATE) === date)
-  // 东方财富港股标准化报表（指标、资产负债、利润、现金流）一律是港元口径；「报告币种」只是原始财报币种，
-  // 不能据此再折算（实测 88 家折算过的公司，存储值/来源值恰好等于汇率）
+  // 标准化报表金额是人民币（见 statementCurrency 的实测说明）；「报告币种」只是原始财报币种，用于提示
   const filingCurrency = HK_CCY[report?.CURRENCY] ?? report?.CURRENCY
-  const currency = HK_CCY[row.CURRENCY] ?? row.CURRENCY ?? filingCurrency
-  if (!/^[A-Z]{3}$/.test(currency ?? '')) throw new Error('无法核实港股财报币种')
+  const currency = statementCurrency('hk')
   const cfRows = cf.result?.data ?? []
   const cfAt = (d, c) => { const r = cfRows.find(x => day(x.REPORT_DATE) === d && x.STD_ITEM_CODE === c); return r ? Number(r.AMOUNT) : null }
   const years = main.slice(0, YEARS).map(r => {
@@ -248,7 +267,7 @@ export async function collectHk(code, http) {
   const debt = num(e.debt) ?? 0
   if (num(e.debt) == null) notes.push('报表未列示银行贷款或应付票据，有息负债按0')
   notes.push('港股标准化现金流量表未单列股权激励，自由现金流未扣除；科技公司可能因此偏高')
-  if (filingCurrency && filingCurrency !== currency) notes.push(`原报告币种 ${HK_CCY_NAME[filingCurrency] ?? filingCurrency}，东方财富标准化报表已按 ${currency} 列示，本页未再折算`)
+  notes.push(hkCurrencyNote(filingCurrency))
   return {
     currency, financial: !!orgType && orgType !== '一般企业', orgType, industry, years, notes,
     latest: {
@@ -489,7 +508,7 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
       beta: c.beta?.adjusted ?? null, betaRaw: c.beta?.raw ?? null, betaWeeks: c.beta?.weeks ?? null,
       fx: conv ? { from: stmtCcy, rate: conv.rate, date: conv.date } : undefined,
       ind: c.industry || undefined, fyh: fcfYieldHistory(c.years, c.monthly, sharesOf(u, q, c), k, q.price) || undefined,
-      notes: (c.notes?.length || dual.has(`${u.market}:${u.code}`)) ? [...(c.notes ?? []), ...(dual.has(`${u.market}:${u.code}`) ? ['A+H 公司：每股价值按 A 股总股本（含 H 股）计算，港股报价仅为 H 股价格'] : [])] : undefined, src: c.source, at: c.fetchedAt.slice(0, 10),
+      notes: publishNotes(u.market, c.notes, dual.has(`${u.market}:${u.code}`)), src: c.source, at: c.fetchedAt.slice(0, 10),
     })
   }
   const out = { schemaVersion: 1, generatedAt: now.toISOString(), riskFree: await riskFree(), universe: universe.length, issues, items }
