@@ -10,7 +10,7 @@ import {
 } from './freshness'
 import { arr, lastMonthOf, num, obj, shadowChecks, str, type Check } from './shadowChecks'
 
-export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown'
+export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown' | 'cbond'
 
 /** 前端读取的现有数据文件（相对站点根目录）；jsonl 为逐行追加的前推留档 */
 export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }> = {
@@ -26,6 +26,7 @@ export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }
   gsrSilver: { path: 'data/gsr-silver-forward/l069.json', kind: 'json' },
   refill: { path: 'data/refill-shadow/l086.json', kind: 'json' },
   limitdown: { path: 'data/limitdown-forward/l087.json', kind: 'json' },
+  cbond: { path: 'data/cbond-forward/l093.json', kind: 'json' },
 }
 
 /** 每个来源的读取结果：json 解析后的对象，或 jsonl 原文（文件还不存在时为空串）；error 为读取失败 */
@@ -820,8 +821,62 @@ const limitdown: MonitorRecord = {
   },
 }
 
+const CBOND_FIRST_RANK = '2026-11-30'
+const CBOND_DECISION_MONTHS = 36
+const cbond: MonitorRecord = {
+  id: 'cbond-l093',
+  name: '可转债双低轮动前推',
+  ledger: 'L-093 前推（规则即 L-093 C1）',
+  verdict: { kind: 'pending', text: 'L-093 C1「部分成立（历史）」：2018–2026 年化 12.40% 对中证转债 4.78%，最大回撤 −22.53% 对 −21.85%，夏普 0.74 对 0.28；只差「前后两半都要过」这一条（前半段回撤深 8.4 个百分点）。双低在 2018–2021 年流行，历史不是样本外，2026-11-30 起前推确认。不改仓位规则。' },
+  market: 'A 股可转债',
+  start: '2026-11-30 起，每月最后一个交易日写一份名单，每个交易日记账',
+  cadence: '月末收盘后用东财数据中心当天转债价格与溢价率排序，「价格 + 溢价率」最低 20 只，须在下一交易日 15:00 成交前写入；之后逐日记持仓与中证转债收盘；只追加',
+  sources: ['cbond'],
+  reviews: [
+    { date: '2029-12-03', label: '满 36 个月第一次判定（起点月 + 36 个月之后的第一个交易日）' },
+    { date: '2031-12-01', label: '第一次「不确定」时，满 60 个月最后一次判定' },
+  ],
+  rules: [
+    { text: '年化至少比中证转债多 2 个百分点、最大回撤不深 3 个百分点以上、夏普不低于指数，三条都过 → 前推确认；没跑赢指数，或多赚不到 2 个百分点且夏普也更低 → 前推不成立；其余第一次判「不确定」，满 60 个月仍不满足的记「前推部分成立」。', source: 'L-093 前推 SPEC 第 5 节' },
+    { text: '名单须在成交日北京 15:00 前写入，过时限记漏记、这个月不调仓、不补录；漏记超过月数 1/6 只描述不判定；已写入内容只追加。', source: 'L-093 前推 SPEC 第 4、5 节' },
+  ],
+  expected: { text: '历史回放（样本内）：从每个月末起算满 36 个月，71 次里「前推确认」8 次、「不确定」62 次（63 个窗口回撤比指数深 3 个百分点以上）、「前推不成立」1 次；最可能的结局是「前推部分成立」。', source: 'L-093 前推 SPEC 第 6 节' },
+  evaluate(loaded, now) {
+    const fail = failed(loaded, ['cbond'])
+    if (fail) return fail
+    const d = obj(loaded.cbond?.data)
+    const rankings = arr(d?.rankings).map(obj).filter((e): e is Obj => !!e)
+    const missed = arr(d?.missedRankings)
+    const prices = arr(d?.prices).filter(Array.isArray) as unknown[][]
+    const summary = obj(d?.summary)
+    const current = obj(d?.current)
+    const lastRank = str(rankings.at(-1)?.rankDate) ?? null
+    const lastPrice = typeof prices.at(-1)?.[0] === 'string' ? prices.at(-1)![0] as string : null
+    const checks: Check[] = [
+      { label: '月末名单', ...readingStatus({ observed: lastRank, threshold: FRESHNESS.monthly, now, notBefore: '2026-12-02' }) },
+      { label: '逐日记账', ...readingStatus({ observed: lastPrice, threshold: FRESHNESS.dailyQuote, now, market: 'cn', notBefore: '2026-12-03' }) },
+    ]
+    const months = num(summary?.months) ?? 0
+    const s = obj(summary?.strategy), h = obj(summary?.hold)
+    return combine(checks, {
+      accumulated: rankings.length ? `${rankings.length} 份名单、${prices.length} 个交易日记账${missed.length ? `，漏记 ${missed.length} 个月` : ''}` : '尚无记录',
+      latest: summary
+        ? `${str(summary.from)} 至 ${str(summary.through)}：双低 ${pct(num(s?.total), 2)}、中证转债 ${pct(num(h?.total), 2)}；回撤 ${pct(num(s?.maxDrawdown), 2)} 对 ${pct(num(h?.maxDrawdown), 2)}${current ? `；O1 ${current.O1 ? '✓' : '✗'} O2 ${current.O2 ? '✓' : '✗'} O3 ${current.O3 ? '✓' : '✗'}（未到判定时点）` : ''}`
+        : lastRank ? `${lastRank} 名单已写入，等成交日收盘开始记账` : `尚无记录（${CBOND_FIRST_RANK} 起每月一份名单）`,
+      gauges: [{
+        label: '判定条件：满 36 个月',
+        value: `${months} 个月`,
+        target: `≥ ${CBOND_DECISION_MONTHS} 个月`,
+        distance: months >= CBOND_DECISION_MONTHS ? '已满足，按 SPEC 判定' : `还差约 ${CBOND_DECISION_MONTHS - months} 个月`,
+        progress: Math.min(1, months / CBOND_DECISION_MONTHS),
+      }],
+      ...(missed.length ? { notes: [`漏记月份：${missed.join('、')}（这个月不调仓，不补录）`] } : {}),
+    })
+  },
+}
+
 export const MONITOR_RECORDS: MonitorRecord[] = [
-  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, limitdown, factorCn, factorHk, factorUs,
+  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, limitdown, cbond, factorCn, factorHk, factorUs,
 ]
 
 /** 下一个复核日：今天及以后最早的一个（年月按当月计） */
