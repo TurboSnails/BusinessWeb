@@ -2,8 +2,11 @@ import { useCallback, useId, useState, type KeyboardEvent } from 'react'
 
 const EQUITY_CAP_KEY = 'mp-equity-cap'
 
-/** 建议上限（2026-11-25 起，以降低波动为目标；依据见说明书）。用户自己设过的值优先。 */
-export const RECOMMENDED_EQUITY_CAP = 80
+/**
+ * 建议上限：2026-11-30 起按用户最大回撤 25% 取 70%（1973–2026 按日回撤 −23.9%；80% 为 −27.0%，越线）。
+ * 依据见说明书 v1.3.2 第二章与 docs/research/vol-target-confirm-2026-11-25/cap-table.json。用户自己设过的值优先。
+ */
+export const RECOMMENDED_EQUITY_CAP = 70
 
 const RANGE_HINT = '上限在 0–100 之间'
 

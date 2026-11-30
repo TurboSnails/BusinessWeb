@@ -89,8 +89,8 @@ export default function VolConfirmStudy(): JSX.Element {
             </tr>
           </thead>
           <tbody>
-            {(['1', '0.8', '0.6'] as const).map(k => (
-              <tr key={k} className={k === '0.8' ? 'is-highlight' : undefined}>
+            {(['1', '0.8', '0.7', '0.6'] as const).map(k => (
+              <tr key={k} className={k === '0.7' ? 'is-highlight' : undefined}>
                 <th scope="row">{Number(k) * 100}%</th>
                 <td className="num">{pct(cap[k].cagr)}</td>
                 <td className="num">{pct(cap[k].vol)}</td>
@@ -107,7 +107,7 @@ export default function VolConfirmStudy(): JSX.Element {
         <li>「回撤较差 5% 情形」：把 1973 年以来的日收益按半年一块重新抽样 2,000 次，较差的 5% 路径里的最大回撤。历史只有一条路径，未来的最大回撤可能比表里的历史数字更深。</li>
         <li>调低上限会让波动和回撤按比例变小，夏普几乎不变，在 1973 年以后和 1959–1972 年都成立，不依赖任何择时判断，所以最可靠。代价也确定：收益按比例变少。</li>
         <li>在 1959–1972 年，上限 80% 的波动（{pct(cap59['0.8'].vol)}）和回撤（{pct(cap59['0.8'].dailyMaxDd)}）已经和波动率目标一样或更好。</li>
-        <li>怎么用：宏观攻守的档位仓位乘你的上限。例如上限 80%、现在偏进攻 85%，股票占总资产约 68%。</li>
+        <li>怎么用：宏观攻守的档位仓位乘你的上限。例如上限 70%、现在偏进攻 85%，美股资金里股票约占 60%。2026-11-30 起建议上限按最大回撤 25% 取 70%（上表高亮）；当时这项研究选的是 80%。</li>
       </ul>
 
       <p className="ss-note" role="note">

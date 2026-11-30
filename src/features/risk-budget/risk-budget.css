@@ -39,6 +39,10 @@
   background: var(--bg-primary);
 }
 
+/* 第三张卡（三地股票合计）占满一行 */
+.rb-card:nth-child(3) { grid-column: 1 / -1; }
+.rb-card.is-alert { box-shadow: inset 3px 0 0 var(--up); background: color-mix(in srgb, var(--up) 6%, var(--bg-primary)); }
+
 .rb-card h3,
 .rb-sub { margin: 0 0 6px; color: var(--text-secondary); font-size: 0.82rem; font-weight: 600; }
 .rb-sub { margin-top: var(--space-4); }

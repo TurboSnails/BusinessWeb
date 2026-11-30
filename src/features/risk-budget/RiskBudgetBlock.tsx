@@ -9,6 +9,7 @@ import { beijingToday, monthText, officialFreshness } from '../combined-strategy
 import { localToday } from '../invest-start/checks'
 import { usePlan } from '../investment-plan/usePlan'
 import type { PlanRepository } from '../investment-plan/repository'
+import { EQUITY_LINE_BPS, equityShareLine, selectEquityShare, type EquityShareView } from '../investment-plan/equityShare'
 import {
   DROP,
   RATIOS,
@@ -38,6 +39,8 @@ export interface RiskBudgetViewProps {
   /** null = 正在读取 */
   ratios: RatioReading[] | null
   macro: MacroReading[]
+  /** 三地股票合计占投资资产的比例（我的计划）；不传则不显示 */
+  equityShare?: EquityShareView | null
   /** 比值区是否展开；展开才去取日线文件（约 1.2 MB，gzip 约 350 KB） */
   ratiosOpen?: boolean
   onRatiosToggle?: (open: boolean) => void
@@ -114,6 +117,27 @@ function CashCard({ cash }: { cash: CashReading }): JSX.Element {
   )
 }
 
+function EquityShareCard({ view }: { view: EquityShareView | null }): JSX.Element {
+  const line = Math.round(EQUITY_LINE_BPS / 100)
+  return (
+    <div className={`rb-card${view?.state === 'breached' ? ' is-alert' : ''}`} data-testid="rb-equity-share">
+      <h3>三地股票合计</h3>
+      {view == null || view.state === 'unknown' ? (
+        <>
+          <p className="rb-muted">{view?.state === 'unknown' ? `暂时算不出：${view.reason}。` : '本机还没有计划。'}</p>
+          <p className="rb-action"><Link to="/invest/my-plan">去记录各类持仓金额<ArrowRight size={14} aria-hidden="true" /></Link></p>
+        </>
+      ) : (
+        <>
+          <p className="rb-big"><span>约占投资资产</span><strong>{Math.round(view.shareBps / 100)}%</strong><span>检查线 {line}%</span></p>
+          <p className="rb-formula">{equityShareLine(view)}</p>
+        </>
+      )}
+      <p className="rb-note">综合策略的上限只管美股那部分钱；A 股、港股没有仓位规则，整体回撤看这里。检查线来自 L-113（含 2008），不是保证。</p>
+    </div>
+  )
+}
+
 function RatioRow({ r }: { r: RatioReading }): JSX.Element {
   if (r.kind === 'na') {
     return (
@@ -137,7 +161,7 @@ function RatioRow({ r }: { r: RatioReading }): JSX.Element {
   )
 }
 
-export function RiskBudgetView({ loss, lossMeta, cash, ratios, macro, ratiosOpen = true, onRatiosToggle }: RiskBudgetViewProps): JSX.Element {
+export function RiskBudgetView({ loss, lossMeta, cash, ratios, macro, equityShare, ratiosOpen = true, onRatiosToggle }: RiskBudgetViewProps): JSX.Element {
   return (
     <section className="watch-block rb" aria-label="风险预算读数">
       <header className="rb-head">
@@ -150,6 +174,7 @@ export function RiskBudgetView({ loss, lossMeta, cash, ratios, macro, ratiosOpen
       <div className="rb-cards">
         <LossCard loss={loss} meta={lossMeta} />
         <CashCard cash={cash} />
+        {equityShare !== undefined && <EquityShareCard view={equityShare} />}
       </div>
 
       <details
@@ -255,6 +280,7 @@ export default function RiskBudgetBlock({ macro, now, fetcher, planRepo }: {
 
   const doc = snapshot.mode === 'ready' ? snapshot.document : null
   const cash = cashReading(doc, localToday(today))
+  const equityShare = doc ? selectEquityShare(doc) : null
   const ratios = slices === 'loading' ? null : RATIOS.map(def => ratioReading(def, slices === 'error' ? null : slices, today))
   const macroReadings = (['hy', 'vix'] as const).map(k => macroReading(k, macro, today))
 
@@ -266,6 +292,7 @@ export default function RiskBudgetBlock({ macro, now, fetcher, planRepo }: {
         cash={cash}
         ratios={ratios}
         macro={macroReadings}
+        equityShare={equityShare}
         ratiosOpen={ratiosOpen}
         onRatiosToggle={setRatiosOpen}
       />

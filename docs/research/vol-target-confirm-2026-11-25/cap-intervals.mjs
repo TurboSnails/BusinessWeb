@@ -131,7 +131,7 @@ for (let b = 0; b < DRAWS; b += 1) {
   draws.push(idx)
 }
 const out = { method: `分块自助法：日收益按 ${BLOCK} 个交易日一块重抽，${DRAWS} 次，种子 ${SEED}；E1 口径，1973-02 至 2026-10`, caps: {} }
-for (const cap of [1, 0.8, 0.6]) {
+for (const cap of [1, 0.8, 0.7, 0.6]) {
   const hist = stats(days.map((_, i) => i), cap)
   const sims = draws.map(idx => stats(idx, cap))
   out.caps[cap] = {

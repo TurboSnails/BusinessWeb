@@ -134,10 +134,17 @@ describe('StrategySpecView', () => {
     expect(changed).toEqual(['十一、执行', '十四、对照方案与已检验但未采用的改动', '十五、已知局限'])
   })
 
-  it('真实版本：现行 v1.3.1（不借钱），对比 v1.3.0 只改第二章与第十七章', () => {
+  it('真实版本：现行 v1.3.2（上限 70%、全组合 35% 检查线），对比 v1.3.1 改第二、十、十五章', () => {
     renderAt('/invest/strategy/spec')
-    expect(screen.getByTestId('ss-cover').textContent).toContain('v1.3.1')
+    expect(screen.getByTestId('ss-cover').textContent).toContain('v1.3.2')
     fireEvent.click(screen.getByTestId('ss-compare-start'))
+    expect(screen.getByTestId('ss-compare-summary').textContent).toMatch(/^v1\.3\.1 → v1\.3\.2：17 章里有 3 章不同。$/)
+    const changed = [...document.querySelectorAll('.ss-diff[data-status="changed"]')].map(node => node.querySelector('.ss-diff__title')?.textContent)
+    expect(changed).toEqual(['二、适用范围与前提', '十、九种状态与做法', '十五、已知局限'])
+  })
+
+  it('真实版本：v1.3.1（不借钱）对比 v1.3.0 只改第二章与第十七章', () => {
+    renderAt('/invest/strategy/spec?compare=1.3.0..1.3.1')
     expect(screen.getByTestId('ss-compare-summary').textContent).toMatch(/^v1\.3\.0 → v1\.3\.1：17 章里有 2 章不同。$/)
     const changed = [...document.querySelectorAll('.ss-diff[data-status="changed"]')].map(node => node.querySelector('.ss-diff__title')?.textContent)
     expect(changed).toHaveLength(2)

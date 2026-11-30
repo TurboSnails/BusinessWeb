@@ -121,7 +121,7 @@ const livePeriods = tiersIn.tiers.filter(([d]) => d >= '1973-01' && d <= '2026-0
 const holdPeriods = holdout.map(([d, t]) => usPeriod(d, t))
 const out = {}
 for (const [label, ps] of [['1973–2026', livePeriods], ['1959–1972', holdPeriods]]) {
-  out[label] = Object.fromEntries([1, 0.8, 0.6].map(cap => [cap, evaluateStrategy(us, ps, p => p.base * cap)]))
+  out[label] = Object.fromEntries([1, 0.8, 0.7, 0.6].map(cap => [cap, evaluateStrategy(us, ps, p => p.base * cap)]))
 }
 writeFileSync(here('./cap-table.json'), JSON.stringify(out, null, 2) + '\n')
 const pct = x => `${(x * 100).toFixed(1)}%`

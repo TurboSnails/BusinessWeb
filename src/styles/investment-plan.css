@@ -190,3 +190,13 @@
     transition: none !important;
   }
 }
+
+/* 全组合股票占比检查线（说明书 v1.3.2 第二章） */
+.ip-equity-share { margin: var(--space-2, 8px) 0 0; }
+.ip-equity-share.is-alert {
+  padding: 8px 12px;
+  border-left: 3px solid var(--up);
+  border-radius: var(--radius-sm, 6px);
+  background: color-mix(in srgb, var(--up) 7%, transparent);
+  color: var(--up-ink);
+}

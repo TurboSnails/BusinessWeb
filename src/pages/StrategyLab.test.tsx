@@ -370,10 +370,10 @@ describe('研究中页签', () => {
     expect(within(table).getAllByRole('row')).toHaveLength(5)
   })
 
-  it('降波动确认检验：10 个市场逐行、上限表 3 行', () => {
+  it('降波动确认检验：10 个市场逐行、上限表 4 行', () => {
     renderPage(at('vol'))
     expect(within(screen.getByTestId('lab-vol-confirm-table')).getAllByRole('row')).toHaveLength(1 + 1 + confirm.overseas.length)
-    expect(within(screen.getByTestId('lab-cap-table')).getAllByRole('row')).toHaveLength(4)
+    expect(within(screen.getByTestId('lab-cap-table')).getAllByRole('row')).toHaveLength(5)
     expect(screen.getByTestId('lab-vol-confirm-answer').textContent).toContain('部分成立')
   })
 

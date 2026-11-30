@@ -71,8 +71,8 @@ describe('VerdictBar', () => {
     wrap(<VerdictBar fetcher={okFetcher()} stage={STAGES[1]} />)
     await waitFor(() => {
       const text = screen.getByTestId('verdict-bar-equity').textContent ?? ''
-      expect(text).toContain('美股股票仓位约 68%')
-      expect(text).toContain('你的上限 80%')
+      expect(text).toContain('美股股票仓位约 60%')
+      expect(text).toContain('你的上限 70%')
       expect(text).toContain('当前档位 85%')
     })
     expect(screen.getByTestId('verdict-bar-stage').textContent).toBe('风险预算阶段：预警。暂停新增主动持仓')

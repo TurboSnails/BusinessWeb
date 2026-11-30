@@ -8,6 +8,7 @@ import { combinedStrategyFixture } from '../combined-strategy/fixture'
 import { resetCombinedStrategyCache } from '../combined-strategy/load'
 import { createPlanRepository, type StorageLike } from '../investment-plan/repository'
 import { createEmptyPlan, type PlanDocument } from '../investment-plan/types'
+import { selectEquityShare } from '../investment-plan/equityShare'
 import RiskBudgetBlock, { RiskBudgetView, SLICES_URL } from './RiskBudgetBlock'
 import {
   RATIOS,
@@ -235,5 +236,25 @@ describe('风险预算读数 · 取数', () => {
     expect(await screen.findByText('6.5')).toBeTruthy()
     openRatios()
     await waitFor(() => expect(screen.getAllByText(/暂无数据：A 股指数日线文件没取到/)).toHaveLength(3))
+  })
+})
+
+describe('风险预算读数 · 三地股票合计', () => {
+  it('超过 35% 检查线时标红并给出读数；没有计划时给链接', () => {
+    const doc = createEmptyPlan('2026-11-30T00:00:00.000Z', 'p')
+    const m = (amount: string) => ({ value: { currency: 'CNY' as const, amount }, asOf: '2026-11-28', source: 'manual' as const, verifiedAt: '2026-11-28T00:00:00.000Z' })
+    doc.core = [
+      { id: 's', label: '股票类', targetBps: null, relativeBandBps: null, mark: m('50.00'), riskTags: [] },
+      { id: 'b', label: '债券类', targetBps: null, relativeBandBps: null, mark: m('50.00'), riskTags: [] },
+    ]
+    const base = { loss: null, lossMeta: null, cash: { kind: 'empty' as const, reason: '无' }, ratios: [], macro: [] }
+    const { unmount } = render(<MemoryRouter><RiskBudgetView {...base} equityShare={selectEquityShare(doc)} /></MemoryRouter>)
+    const card = screen.getByTestId('rb-equity-share')
+    expect(card.className).toContain('is-alert')
+    expect(card.textContent).toContain('50%')
+    expect(card.textContent).toContain('超过 35% 检查线')
+    unmount()
+    render(<MemoryRouter><RiskBudgetView {...base} equityShare={null} /></MemoryRouter>)
+    expect(within(screen.getByTestId('rb-equity-share')).getByRole('link', { name: /去记录各类持仓金额/ })).toBeTruthy()
   })
 })

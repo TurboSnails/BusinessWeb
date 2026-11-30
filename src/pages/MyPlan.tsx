@@ -15,6 +15,7 @@ import { peekStartReview } from '../features/investment-plan/migration'
 import { createEmptyPlan, PLAN_KEYS } from '../features/investment-plan/types'
 import { getPlanRepository } from '../features/investment-plan/repository'
 import { selectPlanStatus } from '../features/investment-plan/selectors'
+import { equityShareLine, selectEquityShare } from '../features/investment-plan/equityShare'
 import { usePlan } from '../features/investment-plan/usePlan'
 import { PRIVACY_LOCAL, PRIVACY_OWNER_SYNCED, writeReasonLabel } from '../features/investment-plan/uiLabels'
 import '../styles/investment-plan.css'
@@ -328,6 +329,14 @@ export default function MyPlan(): JSX.Element {
             ) : (
               <p className="ip-muted">资料尚未齐备，不能说「今天没有例行检查待办」。</p>
             )}
+            {(() => {
+              const share = selectEquityShare(snapshot.document)
+              return (
+                <p className={share.state === 'breached' ? 'ip-equity-share is-alert' : 'ip-equity-share ip-muted'} data-testid="ip-equity-share">
+                  {equityShareLine(share)}
+                </p>
+              )
+            })()}
             {!snapshot.document.wizard.completed && (
               <div className="ip-actions">
                 <button type="button" className="tool-btn ip-btn" onClick={() => setMode('wizard')}>
