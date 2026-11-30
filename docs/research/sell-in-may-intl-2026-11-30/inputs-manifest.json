@@ -1,0 +1,1221 @@
+{
+ "source": "MSCI app2 getLevelDataForGraph END_OF_MONTH（2000-12 起）；Yahoo chart（只用于核对代码）；FRED",
+ "fetched_utc": "2026-11-30T09:05:51Z",
+ "markets": [
+  {
+   "market": "Argentina",
+   "zh": "阿根廷",
+   "msci_code": "903200",
+   "local_ccy": "ARS",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Argentina_GRTR_USD.json",
+     "sha256": "cbb13cefd61c5ca65fd132ae9efd85ff3f2845f0e43cf2577fc98d2c0746c091",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 6
+    },
+    "NETR_USD": {
+     "file": "Argentina_NETR_USD.json",
+     "sha256": "2cff671aa2ec55efbe9e819c9aad8283379700f274a7bd3ae86eb8bdd2489c81",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 6
+    },
+    "STRD_USD": {
+     "file": "Argentina_STRD_USD.json",
+     "sha256": "49162be72c6fcc1229535db85cfcf1bf75c5657379bbe4f0f7ad11d9434f0ee0",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 6
+    },
+    "GRTR_LOCAL": {
+     "file": "Argentina_GRTR_LOCAL.json",
+     "n": 0,
+     "note": "接口无数据"
+    }
+   },
+   "etf_check": {
+    "etf": "ARGT",
+    "months": 187,
+    "corr": 0.8971,
+    "first": "2011-04"
+   }
+  },
+  {
+   "market": "Austria",
+   "zh": "奥地利",
+   "msci_code": "904000",
+   "local_ccy": "EUR",
+   "class": "DM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Austria_GRTR_USD.json",
+     "sha256": "b307b4822dc484ee6aa238c018de1dab257f25dc346dcdeb93e780e08552f43b",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Austria_NETR_USD.json",
+     "sha256": "896e1f73e31d3a3c78a1928aec7623b6a8231345a57db7608539d4a993156859",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Austria_STRD_USD.json",
+     "sha256": "e08f4381078f0c521eb7e607169a20afe0587ee22a390153f5d4083a69852034",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Austria_GRTR_LOCAL.json",
+     "sha256": "0551aaa57b4c13eb246027f93e7c1633021e590bb72cb968187e5263ce5f7a14",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "EWO",
+    "months": 310,
+    "corr": 0.9701,
+    "first": "2001-01"
+   }
+  },
+  {
+   "market": "Brazil",
+   "zh": "巴西",
+   "msci_code": "907600",
+   "local_ccy": "BRL",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Brazil_GRTR_USD.json",
+     "sha256": "d1dca286e5a74c9ab31191d7962677ec3c32f525633f3a9509b5db7476fb7192",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Brazil_NETR_USD.json",
+     "sha256": "c7219d058d1f175d995dcbb19cb968a401d64228ac5930afe1463949e9685195",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Brazil_STRD_USD.json",
+     "sha256": "a631b71ae065f81ac480cb652ff470c6b05212784e3d1dad1c09ec4059bee9ff",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Brazil_GRTR_LOCAL.json",
+     "sha256": "f0b9730576b2642409ef618e122f92af281f99f5b8d8304076e58b3ffc6f87ca",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 2
+    }
+   },
+   "etf_check": {
+    "etf": "EWZ",
+    "months": 310,
+    "corr": 0.9905,
+    "first": "2001-01"
+   }
+  },
+  {
+   "market": "Chile",
+   "zh": "智利",
+   "msci_code": "915200",
+   "local_ccy": "CLP",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Chile_GRTR_USD.json",
+     "sha256": "c9830217deb90ce892437f1661bab95433631fc502043d0e2920a475fa6aadc3",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Chile_NETR_USD.json",
+     "sha256": "182e0e5ec361eb096a1b8f6dd61b2b76f9d8eefe3ff67e12c0e3a9221a7dbe8f",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Chile_STRD_USD.json",
+     "sha256": "5692354e5ef5a1d11679634e0f12dc4ee8b18e862017957e900b9c0fb5e18ada",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Chile_GRTR_LOCAL.json",
+     "sha256": "6789e80fe2cfc99c5b3d754e5c4aeefa2ed97f7ee457cc0e71794a1ca435be71",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "ECH",
+    "months": 227,
+    "corr": 0.9831,
+    "first": "2007-12"
+   }
+  },
+  {
+   "market": "Finland",
+   "zh": "芬兰",
+   "msci_code": "924600",
+   "local_ccy": "EUR",
+   "class": "DM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Finland_GRTR_USD.json",
+     "sha256": "e0bbd9b372d38bd1a80b8dcf10970326fb7518cb1570ca113b556d89704fb390",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Finland_NETR_USD.json",
+     "sha256": "32fc5a938faf4147f338369be108ebdc928e3a70ff8e7f14f95258c0f5c80b68",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Finland_STRD_USD.json",
+     "sha256": "912c970d5c94d8d128787cd0224e9775e449170c175c508d152a2c1ba134b06d",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Finland_GRTR_LOCAL.json",
+     "sha256": "471e588ed873bfea7acf5082168e98bbdb920c2128909bda8989ae755f0eb4bf",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "EFNL",
+    "months": 177,
+    "corr": 0.9647,
+    "first": "2012-02"
+   }
+  },
+  {
+   "market": "Greece",
+   "zh": "希腊",
+   "msci_code": "930000",
+   "local_ccy": "EUR",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Greece_GRTR_USD.json",
+     "sha256": "9f84912abbab295382bd428e14101a2f3d755a94e36ddf09882c319bda727e53",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Greece_NETR_USD.json",
+     "sha256": "6e5e80a4f33554dcdb0383d1415651bc394a667333add2603cec49e3a4a7ff59",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Greece_STRD_USD.json",
+     "sha256": "8944f1d5ec4e2ad28d3ae942472224792696f7d9ee286c530ff10f196c7c8d3e",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Greece_GRTR_LOCAL.json",
+     "sha256": "d84f46b02d30186e7e577ee51a981d2476603bf1fd5102d6fb9b247f30296b86",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 1,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "GREK",
+    "months": 178,
+    "corr": 0.86,
+    "first": "2012-01"
+   }
+  },
+  {
+   "market": "Indonesia",
+   "zh": "印尼",
+   "msci_code": "105767",
+   "local_ccy": "IDR",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Indonesia_GRTR_USD.json",
+     "sha256": "696e1f323eb125c02178d677cd1688791c5e0e16a60e0b0b82fac1e92fbe256b",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Indonesia_NETR_USD.json",
+     "sha256": "1f401a5825ba45e168c2fae17afa6e2d02cd9adb9d0e6aabcc683695762a0708",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Indonesia_STRD_USD.json",
+     "sha256": "5f8970d553ba873c7b49f6d1ec73229c331fc2bf33b6057d9097644d39efec42",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 3
+    },
+    "GRTR_LOCAL": {
+     "file": "Indonesia_GRTR_LOCAL.json",
+     "sha256": "e173939ea1a39c4e70833b3962dcb36bdfaa639956c2d09d67390bba8558fa25",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "EIDO",
+    "months": 197,
+    "corr": 0.9529,
+    "first": "2010-06"
+   }
+  },
+  {
+   "market": "Ireland",
+   "zh": "爱尔兰",
+   "msci_code": "937200",
+   "local_ccy": "EUR",
+   "class": "DM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Ireland_GRTR_USD.json",
+     "sha256": "d0c54b2fe9d2f71a2d3cc360152cab5f323779b27490075c60dc8035411ec1b4",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Ireland_NETR_USD.json",
+     "sha256": "70a0154bc02ef892a751dcdf6fe7cb2e532cd69d1a32dc44f3c5cd9eeef42009",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Ireland_STRD_USD.json",
+     "sha256": "96a758f262b2d6a55071941b051e667b6f3db23ba85b43d50669690d30751533",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Ireland_GRTR_LOCAL.json",
+     "sha256": "b1ef0f1295d8cdfc65d9e8a55c36bc0d15546ccb411bde3dad74f87785cc09ff",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "EIRL",
+    "months": 197,
+    "corr": 0.9078,
+    "first": "2010-06"
+   }
+  },
+  {
+   "market": "Jordan",
+   "zh": "约旦",
+   "msci_code": "940000",
+   "local_ccy": "JOD",
+   "class": "FM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Jordan_GRTR_USD.json",
+     "sha256": "36efab3785dce461b62e7996a1cf1626c7c18c53fa043f2f3c14aa6335a531fe",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Jordan_NETR_USD.json",
+     "sha256": "694929ebaf4777ea96b8b94d0628182ff09a6d08fa0479252e2ba28cdb9235d7",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Jordan_STRD_USD.json",
+     "sha256": "02f3190884e303ee562c8b722397be07c814787d1a4b3a2aace4752608badc4c",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Jordan_GRTR_LOCAL.json",
+     "n": 0,
+     "note": "接口无数据"
+    }
+   },
+   "etf_check": {
+    "etf": null,
+    "note": "无美国上市国家 ETF；用 NETR/STRD 与 GRTR 的一致性核对"
+   }
+  },
+  {
+   "market": "Korea",
+   "zh": "韩国",
+   "msci_code": "941000",
+   "local_ccy": "KRW",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Korea_GRTR_USD.json",
+     "sha256": "1b2a394a1e5606ab6b45cd17416455077c72a78f01d8f383c217318c5882f63c",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Korea_NETR_USD.json",
+     "sha256": "36c8c9d713d9498158a893eda8bafc3ee8256906e7f271ad70e46f24d576d584",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Korea_STRD_USD.json",
+     "sha256": "888ec38a7529570bf06db371d02d5748638c20b2972266dd2acc91a9c60930cd",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 1
+    },
+    "GRTR_LOCAL": {
+     "file": "Korea_GRTR_LOCAL.json",
+     "sha256": "b1601f267ded7e80700d5981a221c1bc87d0980996997a229300adb0eabe4f1f",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "EWY",
+    "months": 310,
+    "corr": 0.9782,
+    "first": "2001-01"
+   }
+  },
+  {
+   "market": "Malaysia",
+   "zh": "马来西亚",
+   "msci_code": "105768",
+   "local_ccy": "MYR",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Malaysia_GRTR_USD.json",
+     "sha256": "1965e429d05af2c43388dfda81c966c5c2247261e1716b0b4396b0163e3d3932",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Malaysia_NETR_USD.json",
+     "sha256": "a9e08e2adaa847723f338efe29fdec6228b5e32782fc2c1cd86ebe109b70c302",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Malaysia_STRD_USD.json",
+     "sha256": "3ba96167df3a812cc7e67e371d07ff48b839ffade2380779ef40731cd6e2c22a",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 1
+    },
+    "GRTR_LOCAL": {
+     "file": "Malaysia_GRTR_LOCAL.json",
+     "sha256": "c2177adfb24cf2593211b437738ab03df0e7878aafc7091fc10e9280b5a62ab5",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "EWM",
+    "months": 310,
+    "corr": 0.9604,
+    "first": "2001-01"
+   }
+  },
+  {
+   "market": "Mexico",
+   "zh": "墨西哥",
+   "msci_code": "848400",
+   "local_ccy": "MXN",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Mexico_GRTR_USD.json",
+     "sha256": "a4942ab431ae49207a011ad8547d154a60225575961308ed0179ee3497e10aef",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Mexico_NETR_USD.json",
+     "sha256": "fe98c3147e327e1f2a90014dc0407dec2b1fc93dee2fbf18419fb4b88aac9173",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Mexico_STRD_USD.json",
+     "sha256": "7d020fc8289c84d1d8ea47fbc97aa6ad84878d79f33fb8ea6df2cbe301feefa4",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Mexico_GRTR_LOCAL.json",
+     "sha256": "48c2cbfca36e79d5c8bde29448b3c9b9799603ad4dadfc9daf461f2174d441c5",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 2
+    }
+   },
+   "etf_check": {
+    "etf": "EWW",
+    "months": 310,
+    "corr": 0.9881,
+    "first": "2001-01"
+   }
+  },
+  {
+   "market": "NewZealand",
+   "zh": "新西兰",
+   "msci_code": "955400",
+   "local_ccy": "NZD",
+   "class": "DM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "NewZealand_GRTR_USD.json",
+     "sha256": "a912e6c82335f62c4c7245241f4ddb8668b0f35d368f2b1cf9433e482fc81c00",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "NewZealand_NETR_USD.json",
+     "sha256": "cb697658de20ab49a64b623bd57a6cd0dcaaa7a5465057a6c7845ee4f60eda75",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "NewZealand_STRD_USD.json",
+     "sha256": "25dcb0bc59902daa1fa025a868f1a889a814680cd90271f2dbb51b7214d2b239",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "NewZealand_GRTR_LOCAL.json",
+     "sha256": "a53cbe90eca9cfa377f30bd73d015e536a6d75ae0af5214fac7a551d321cc458",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "ENZL",
+    "months": 193,
+    "corr": 0.9507,
+    "first": "2010-10"
+   }
+  },
+  {
+   "market": "Philippines",
+   "zh": "菲律宾",
+   "msci_code": "860800",
+   "local_ccy": "PHP",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Philippines_GRTR_USD.json",
+     "sha256": "8e4393f7e624ff0b20e4ebd12c264b979367dfa4ba93eed82a72c0d9ea7d88ee",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Philippines_NETR_USD.json",
+     "sha256": "5f85a574f70b1736460ccb654012068cc872a76c3c9cf3dc08acda3c770ef302",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Philippines_STRD_USD.json",
+     "sha256": "c647956892940fe76d23bbaed49b6859988692759a762dd333d7bad09dbd7d2e",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 1
+    },
+    "GRTR_LOCAL": {
+     "file": "Philippines_GRTR_LOCAL.json",
+     "sha256": "4d83b379926d443f4d4bd15580b4b94063c38d9d4858f8a783dfdb6d986cafcb",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "EPHE",
+    "months": 193,
+    "corr": 0.9653,
+    "first": "2010-10"
+   }
+  },
+  {
+   "market": "Portugal",
+   "zh": "葡萄牙",
+   "msci_code": "962000",
+   "local_ccy": "EUR",
+   "class": "DM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Portugal_GRTR_USD.json",
+     "sha256": "043490a33f7a09e566039c9fe2542b34a765c77e1e231ebdf61f698fd212f80e",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Portugal_NETR_USD.json",
+     "sha256": "d8ee7f8be48c4823ec445adc358e6b18393f3e0a882ad853a55b53fc1a216cce",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Portugal_STRD_USD.json",
+     "sha256": "646f1a84bf5489bddf644cf1f8e1a0545b3bcca17beff06e0cd774d69ae6334f",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Portugal_GRTR_LOCAL.json",
+     "sha256": "bcc438579d4a55672436f45a8655400be991e3e30a2e6ef9f4a6855e4a438cd6",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "PGAL",
+    "error": "HTTP Error 404: Not Found"
+   }
+  },
+  {
+   "market": "Singapore",
+   "zh": "新加坡",
+   "msci_code": "998100",
+   "local_ccy": "SGD",
+   "class": "DM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Singapore_GRTR_USD.json",
+     "sha256": "f3e4b09d1c9c180fdd029711bdcce9b8e7a1e196d838da5c2d257bcd2dd0bad3",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Singapore_NETR_USD.json",
+     "sha256": "3d4db31852b911a10eccfaa120104c24889e336fae53b1f66b0ba233276a2bfd",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Singapore_STRD_USD.json",
+     "sha256": "525c103fc247f4a4e98d78f2faf0671a52cd7f5624988fe28e8d18f04eae7b81",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Singapore_GRTR_LOCAL.json",
+     "sha256": "912823cb60916c7f50c7036ca6829a7ea3c6e10dba47733efb4a635f6761b318",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "EWS",
+    "months": 310,
+    "corr": 0.9805,
+    "first": "2001-01"
+   }
+  },
+  {
+   "market": "SouthAfrica",
+   "zh": "南非",
+   "msci_code": "971000",
+   "local_ccy": "ZAR",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "SouthAfrica_GRTR_USD.json",
+     "sha256": "9a9c31419f898b3efabaddb204205a6e4acc0cceb78f6a904b8f633d8327c45f",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "SouthAfrica_NETR_USD.json",
+     "sha256": "673b733222a32a8373c29182cba753ac79238d586da45d8df241a31fc8a60d1b",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "SouthAfrica_STRD_USD.json",
+     "sha256": "92090ec5c17309e3e62e99d917b6d715a614a7709d0cbbb92d7f2bc9bc7fba99",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "SouthAfrica_GRTR_LOCAL.json",
+     "sha256": "5fbc65f09163c3f4c4375d12d763a390eb4534c59e671f36e33dfe1fc9ff15ec",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "EZA",
+    "months": 284,
+    "corr": 0.9809,
+    "first": "2003-03"
+   }
+  },
+  {
+   "market": "Taiwan",
+   "zh": "台湾",
+   "msci_code": "915800",
+   "local_ccy": "TWD",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Taiwan_GRTR_USD.json",
+     "sha256": "449d696f864919c1ef0ea04347e48dc5d55447e104ceec757d2ab0b645ddd4e5",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Taiwan_NETR_USD.json",
+     "sha256": "3e8307c50b9c0f50087ef7067e702f88f5b183ba85bbd0adaed94f8407d42ae1",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Taiwan_STRD_USD.json",
+     "sha256": "bc89469375c1d43694bde9f94cb26098e3b7ea82a10597599d9b132420e8ba21",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "GRTR_LOCAL": {
+     "file": "Taiwan_GRTR_LOCAL.json",
+     "sha256": "99d43ce2c5eef8bf3745eaf91fc8338a0a75c1d0a7bf292ef82494542b796346",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "EWT",
+    "months": 310,
+    "corr": 0.9593,
+    "first": "2001-01"
+   }
+  },
+  {
+   "market": "Thailand",
+   "zh": "泰国",
+   "msci_code": "105769",
+   "local_ccy": "THB",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Thailand_GRTR_USD.json",
+     "sha256": "8c8a5056e1d2df80e74e43b3bbb4d09f63ad5f9ed78ce8478f2aba751d74f40f",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "NETR_USD": {
+     "file": "Thailand_NETR_USD.json",
+     "sha256": "3422499cfa30455f36339c59598514bf1ed12d0443c652d36768f1834ce7ba14",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    },
+    "STRD_USD": {
+     "file": "Thailand_STRD_USD.json",
+     "sha256": "83e0d30c0db84b5b357476f33363dfdc4d77bd69722600772be7a5b66c2ce711",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 1
+    },
+    "GRTR_LOCAL": {
+     "file": "Thailand_GRTR_LOCAL.json",
+     "sha256": "c83aa9da7db9946c01b9f807fd09f29d1d590f291b4251b16bf8764a4f8d02fb",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 0
+    }
+   },
+   "etf_check": {
+    "etf": "THD",
+    "months": 222,
+    "corr": 0.976,
+    "first": "2008-05"
+   }
+  },
+  {
+   "market": "Turkey",
+   "zh": "土耳其",
+   "msci_code": "979200",
+   "local_ccy": "TRY",
+   "class": "EM",
+   "variants": {
+    "GRTR_USD": {
+     "file": "Turkey_GRTR_USD.json",
+     "sha256": "aa6ed755dde7b5e57916aabcf2eb2f6e3b25fce65fea1345128df76fbe57b79f",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 3
+    },
+    "NETR_USD": {
+     "file": "Turkey_NETR_USD.json",
+     "sha256": "15ddc2798e1402bed4040838065f5a829b6de587f1f8067f8b3619d05d128dc4",
+     "n": 311,
+     "first": "2000-12",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 3
+    },
+    "STRD_USD": {
+     "file": "Turkey_STRD_USD.json",
+     "sha256": "f0dab362d84b5f6e178c843ec0c42ed30186738457c70c7e5ebeb118a2878615",
+     "n": 358,
+     "first": "1997-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 5
+    },
+    "GRTR_LOCAL": {
+     "file": "Turkey_GRTR_LOCAL.json",
+     "sha256": "10b20c09893199a8ad557abcde0853931deda1e135ba1172fc1d81cdc90550c3",
+     "n": 262,
+     "first": "2005-01",
+     "last": "2026-10",
+     "missing_months": 0,
+     "nonpositive": 0,
+     "repeated_levels": 0,
+     "abs_ret_gt_40pct": 2
+    }
+   },
+   "etf_check": {
+    "etf": "TUR",
+    "months": 223,
+    "corr": 0.9826,
+    "first": "2008-04"
+   }
+  }
+ ],
+ "fred": {
+  "TB3MS": {
+   "first": "1934-01",
+   "last": "2026-10",
+   "n": 1114
+  },
+  "IR3TIB01BRM156N": {
+   "error": "HTTP Error 404: Not Found"
+  },
+  "IR3TIB01CLM156N": {
+   "first": "1997-07",
+   "last": "2026-10",
+   "n": 333
+  },
+  "IR3TIB01EZM156N": {
+   "first": "1994-01",
+   "last": "2026-01",
+   "n": 385
+  },
+  "IR3TIB01IDM156N": {
+   "first": "1998-01",
+   "last": "2025-12",
+   "n": 336
+  },
+  "IR3TIB01KRM156N": {
+   "first": "1991-01",
+   "last": "2026-10",
+   "n": 430
+  },
+  "IR3TIB01MXM156N": {
+   "first": "1997-01",
+   "last": "2026-10",
+   "n": 358
+  },
+  "IR3TIB01NZM156N": {
+   "first": "1973-12",
+   "last": "2026-10",
+   "n": 635
+  },
+  "IR3TIB01TRM156N": {
+   "first": "1991-07",
+   "last": "2008-04",
+   "n": 133
+  },
+  "IR3TIB01ZAM156N": {
+   "first": "1980-12",
+   "last": "2026-10",
+   "n": 551
+  }
+ },
+ "fred_sha256": "5263e6d524c3faaf1d00f042fe7fca2a540b96b4779f280a7f574f434ecd86e1"
+}
