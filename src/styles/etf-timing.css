@@ -30,7 +30,7 @@
 .et-summary__facts strong { font-size: 1.6rem; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .et-summary__facts span { color: var(--text-secondary); font-size: 0.8125rem; }
 .et-summary__note { margin: 0; color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.75; }
-@media (max-width: 560px) { .et-summary { padding: 16px; } .et-summary__head { font-size: 1.25rem; } .et-summary__facts { grid-template-columns: 1fr; } .et-summary__facts li { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 8px; } .et-summary__facts span { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .et-summary { padding: 16px; } .et-summary__head { font-size: 1.25rem; } .et-summary__facts { grid-template-columns: 1fr; } .et-summary__facts li { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 8px; } .et-summary__facts span { grid-column: 1 / -1; } }
 
 /* 通用区块 */
 .et-section { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; scroll-margin-top: 72px; }
@@ -70,7 +70,7 @@
 .et-verdict-box__bars strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .et-verdict-box details summary { cursor: pointer; color: var(--accent-ink); font-size: 0.875rem; }
 .et-verdict-box details p { margin-top: 6px; color: var(--text-secondary); }
-@media (max-width: 560px) { .et-verdict-box__bars { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .et-verdict-box__bars { grid-template-columns: 1fr; } }
 
 .et-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .et-seg-scroll { max-width: 100%; overflow-x: auto; }
@@ -107,7 +107,7 @@
 
 /* 图表：成对横条 + 状态总览格 */
 .et-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-@media (max-width: 860px) { .et-charts { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .et-charts { grid-template-columns: minmax(0, 1fr); } }
 .et-chart { margin: 0; padding: 14px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); display: grid; gap: 8px; min-width: 0; }
 .et-chart figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .et-chart__legend { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.8125rem; }

@@ -1,6 +1,6 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { Page } from '../components/ui'
+import { Link, useSearchParams } from 'react-router-dom'
+import { Page, PageTabs } from '../components/ui'
 import { buildCycleView } from '../features/macro-masters/cycleView'
 import OverviewCompare from '../features/macro-masters/OverviewCompare'
 import OverviewDimensions from '../features/macro-masters/OverviewDimensions'
@@ -10,6 +10,7 @@ import OverviewNav from '../features/macro-masters/OverviewNav'
 import OverviewNow from '../features/macro-masters/OverviewNow'
 import SummaryCard from '../features/macro-posture/composite/SummaryCard'
 import { useReadings } from '../features/macro-masters/readings'
+import TopMasters from './TopMasters'
 import '../styles/macro-masters.css'
 
 export const MACRO_MASTERS_FOOTER =
@@ -18,7 +19,38 @@ export const MACRO_MASTERS_FOOTER =
 export const MACRO_MASTERS_LEAD =
   '上方是本站综合攻守结论（规则公开、1973 年以来回测）；下方的当前位置、短线攻守与九位宏观投资人的读数是按各自方法做的映射，未经回测证实，不构成买卖建议。'
 
+type MastersView = 'all' | 'top'
+
+/** 九位全览 / 六位精简版（原顶级投资人页，7.1 并入）；视图写进网址 ?view=top */
+function MastersViewTabs({ value, onChange }: { value: MastersView; onChange(v: MastersView): void }): JSX.Element {
+  return (
+    <PageTabs<MastersView>
+      label="宏观大师视图"
+      value={value}
+      onChange={onChange}
+      items={[
+        { id: 'all', label: '九位全览' },
+        { id: 'top', label: '六位精简版' },
+      ]}
+    />
+  )
+}
+
 export default function MacroMasters(): JSX.Element {
+  const [params, setParams] = useSearchParams()
+  const view: MastersView = params.get('view') === 'top' ? 'top' : 'all'
+  const setView = (v: MastersView): void => {
+    const next = new URLSearchParams(params)
+    if (v === 'top') next.set('view', 'top')
+    else next.delete('view')
+    setParams(next)
+  }
+  const tabs = <MastersViewTabs value={view} onChange={setView} />
+  if (view === 'top') return <TopMasters tabs={tabs} />
+  return <NineMasters tabs={tabs} />
+}
+
+function NineMasters({ tabs }: { tabs: React.ReactNode }): JSX.Element {
   const readings = useReadings()
   const loading = readings.state === 'loading'
   const errored = readings.state === 'error'
@@ -30,6 +62,7 @@ export default function MacroMasters(): JSX.Element {
 
   return (
     <Page className="mm-overview">
+      {tabs}
       <header className="page-head mm-overview__head">
         <h1>宏观大师怎么看周期</h1>
         <p>{MACRO_MASTERS_LEAD}</p>

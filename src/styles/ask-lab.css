@@ -47,7 +47,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ask-lab__answer-card.is-busy::before, .ask-lab__steps li.is-active::before, .ask-lab__skeleton span, .ask-lab__caret { animation: none; }
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .ask-lab__card { padding: 14px; }
   .ask-lab__actions--login .tool-btn { flex: 1 1 100%; justify-content: center; }
 }

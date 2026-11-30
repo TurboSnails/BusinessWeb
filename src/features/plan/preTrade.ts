@@ -8,7 +8,7 @@ export const COOLING_MS = COOLING_HOURS * 3600 * 1000;
 
 export const PRE_TRADE_CHECKS = [
   "今天是预定的检查日，不是因为今天的涨跌临时起意",
-  "这个标的已在观察池跟踪超过 1 个月",
+  "这个标的已在候选池跟踪超过 1 个月",
   "已写下证伪条件，以及下季度要核查的事项",
   "买入后单一标的仍不超过参考总额的 4%~5%",
 ] as const;

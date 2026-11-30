@@ -2,6 +2,7 @@
 // 不读 DOM / localStorage / 网络；页面、候选池「财报临近」与每周摘要共用同一组判断。
 // 只整理事实（日期、一致预期、历史超预期幅度、实际结果）与站内已有研究，不做预测、不给买卖指令。
 import { codeKey, venueOf, type Venue } from '../candidates/markets'
+import { fmtCompactCn, fmtMoney, fmtNum, fmtPct as fmtPctBase } from '../../utils/format'
 import type { CandidateItem, CandidateMarket } from '../candidates/validation'
 
 export type EarningsMarket = CandidateMarket
@@ -223,19 +224,12 @@ export const ZONE_LABEL: Record<BandPosition['zone'], string> = { 'below-bear': 
 const CCY: Record<string, string> = { USD: '$', HKD: 'HK$', CNY: '¥', EUR: '€', GBP: '£', JPY: '¥', TWD: 'NT$' }
 export const MISSING = '缺失'
 export function fmtEps(v: number | null | undefined, currency?: string | null): string {
-  if (v == null || !Number.isFinite(v)) return MISSING
   const sym = currency ? CCY[currency] ?? `${currency} ` : ''
-  return `${v < 0 ? '−' : ''}${sym}${Math.abs(v).toFixed(Math.abs(v) >= 100 ? 1 : 2)}`
+  return fmtMoney(v, { symbol: sym, digits: v != null && Math.abs(v) >= 100 ? 1 : 2, group: false, missing: MISSING })
 }
 /** 大额：亿 / 万亿（带货币符号） */
 export function fmtAmount(v: number | null | undefined, currency?: string | null): string {
-  if (v == null || !Number.isFinite(v)) return MISSING
-  const sym = currency ? CCY[currency] ?? `${currency} ` : ''
-  const a = Math.abs(v), sign = v < 0 ? '−' : ''
-  if (a >= 1e12) return `${sign}${sym}${(a / 1e12).toFixed(2)} 万亿`
-  if (a >= 1e8) return `${sign}${sym}${(a / 1e8).toFixed(a >= 1e10 ? 0 : 1)} 亿`
-  if (a >= 1e4) return `${sign}${sym}${(a / 1e4).toFixed(0)} 万`
-  return `${sign}${sym}${a.toFixed(0)}`
+  return fmtCompactCn(v, { symbol: currency ? CCY[currency] ?? `${currency} ` : '', missing: MISSING })
 }
-export const fmtPct = (v: number | null | undefined, digits = 1): string => (v == null || !Number.isFinite(v) ? MISSING : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(digits)}%`)
-export const fmtPrice = (v: number | null | undefined): string => (v == null || !Number.isFinite(v) ? MISSING : v.toLocaleString('en-US', { maximumFractionDigits: v >= 100 ? 0 : 2 }))
+export const fmtPct = (v: number | null | undefined, digits = 1): string => fmtPctBase(v, { digits, signed: true, missing: MISSING })
+export const fmtPrice = (v: number | null | undefined): string => fmtNum(v, { digits: v != null && v >= 100 ? 0 : 2, trim: true, group: true, missing: MISSING })

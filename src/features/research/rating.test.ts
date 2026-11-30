@@ -68,6 +68,9 @@ describe('ratingConflict', () => {
     expect(ratingConflict('回避', '暂不考虑')).toBeNull()
     expect(ratingConflict('未估值（数据不足）', '回避')).toBeNull()
     expect(ratingConflict(undefined, '观察')).toBeNull()
+    expect(ratingConflict('回避', undefined)).toBeNull()
+    expect(ratingConflict('回避', '  ')).toBeNull()
+    expect(ratingConflict('', '回避')).toBeNull()
   })
 })
 

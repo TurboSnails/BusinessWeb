@@ -14,7 +14,8 @@ import {
 import '../styles/macro-masters.css'
 import '../styles/top-masters.css'
 
-export default function TopMasters(): JSX.Element {
+/** 六位精简版：现在是宏观大师页的「六位精简版」页签（/invest/macro-masters?view=top），旧地址 /invest/top-masters 跳转过来 */
+export default function TopMasters({ tabs }: { tabs?: React.ReactNode } = {}): JSX.Element {
   const readings = useReadings()
   const masters = useMemo(() => sortTopMasters(TOP_MASTERS), [])
   const view = readings.state === 'ok' ? buildCycleView(readings.readings) : null
@@ -27,6 +28,7 @@ export default function TopMasters(): JSX.Element {
 
   return (
     <Page className="tm-page">
+      {tabs}
       <TopHeader />
       {masters.length > 0 && <TopNav masters={masters} />}
       <ConsensusPanel masters={masters} takes={takes} readings={readings} />

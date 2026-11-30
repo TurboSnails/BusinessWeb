@@ -172,6 +172,8 @@ export const PLAN_KEYS = {
 } as const
 
 export const MAX_PLAN_BYTES = 262144
+// v1 升级为 v2 时，200 个顶层行与 100×200 个历史快照行各增加 43 字节空 exposure。
+export const MAX_PLAN_V2_BYTES = MAX_PLAN_BYTES + (200 + 100 * 200) * 43
 export const DEFAULT_RELATIVE_BAND_BPS = 2500
 
 export function createEmptyPlan(now: Instant, id: string): PlanDocument {

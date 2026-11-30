@@ -186,7 +186,7 @@
   .watch-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .watch-block { padding: var(--space-4); }
   .watch-readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .watch-flows { grid-template-columns: 1fr; }

@@ -80,7 +80,7 @@ export const ResultCard = forwardRef<HTMLHeadingElement, {
                   : candidateCount === 0
                     ? '候选池里还没有观察的公司。'
                     : `候选池里观察 ${candidateCount} 家。`}
-                观察名单可以放很多家，观察不等于买入；观察可以宽，资金要严（<Link to={chapterHref(REF.s36_4)}>36.4</Link>）。
+                候选池可以放很多家，进候选池不等于买入；观察可以宽，资金要严（<Link to={chapterHref(REF.s36_4)}>36.4</Link>）。
               </p>
               {route === 'research' && (
                 planExists ? (

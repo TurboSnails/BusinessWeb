@@ -120,6 +120,31 @@ describe('migration preview', () => {
     expect(p.candidates.holdings[0].id.startsWith('legacy-')).toBe(true)
   })
 
+  it('非空目标/阈值无法转换时逐字段警告并留空，不替换默认值', () => {
+    const s = memoryStorage({
+      ...DEFAULTS,
+      [LEGACY_KEYS.holdings]: JSON.stringify([
+        { id: 'h1', name: '第一行', role: '', target: '20', band: '0.001', amount: '10' },
+        { id: 'h2', name: '第二行', role: '', target: '0.001', band: '0', amount: '20' },
+        { id: 'h3', name: '第三行', role: '', target: '20', band: '', amount: '30' },
+        { id: 'h4', name: '第四行', role: '', target: 'abc', band: '25', amount: '' },
+      ]),
+    })
+    const p = buildMigrationPreview(s, TODAY)
+    expect(p.candidates.holdings.map(h => [h.targetBps, h.relativeBandBps])).toEqual([
+      [2000, null],
+      [null, null],
+      [2000, null],
+    ])
+    expect(p.candidates.holdingsWarnings).toEqual([
+      { index: 0, field: 'band', reason: 'precision' },
+      { index: 1, field: 'target', reason: 'precision' },
+      { index: 1, field: 'band', reason: 'zero' },
+      { index: 3, field: 'target', reason: 'invalid' },
+    ])
+    expect(p.candidates.holdingsSkipped).toEqual([{ index: 3, reason: 'unknown-amount' }])
+  })
+
   it('cashflow 两 reserve 不覆盖；默认不读 cashflow', () => {
     const s = memoryStorage({
       [LEGACY_KEYS.total]: JSON.stringify('50'),
@@ -275,8 +300,9 @@ describe('start:v1 migration', () => {
     }
     expect(JSON.parse(s.data[PLAN_KEYS.imports]!)).toEqual({
       schemaVersion: 1,
-      legacyConsumed: true,
+      legacyConsumed: false,
       startConsumed: true,
+      legacySections: [],
     })
     expect(s.data[START_KEY]).toBe(JSON.stringify(start))
 
@@ -421,6 +447,28 @@ describe('confirmMigration', () => {
     const preview2 = buildMigrationPreview(s, TODAY)
     const r2 = await confirmMigration(preview2, baseChoices({ importLegacyTotalSplit: true }), repo, s)
     expect(r2.ok).toBe(false)
+  })
+
+  it('确认导入也不写入替代阈值，收据只记 holdings 分节', async () => {
+    const s = memoryStorage({
+      ...DEFAULTS,
+      [LEGACY_KEYS.holdings]: JSON.stringify([
+        { id: 'h1', name: '第一行', role: '', target: '20', band: '0.001', amount: '10' },
+      ]),
+    })
+    const preview = buildMigrationPreview(s, TODAY)
+    const repo = createPlanRepository({ storage: s, clock: () => NOW, idFactory: () => 'migrated-1' })
+    const r = await confirmMigration(preview, baseChoices({ importLegacyHoldings: true }), repo, s)
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.document.core[0].targetBps).toBe(2000)
+    expect(r.document.core[0].relativeBandBps).toBeNull()
+    expect(JSON.parse(s.data[PLAN_KEYS.imports]!)).toEqual({
+      schemaVersion: 1,
+      legacyConsumed: false,
+      startConsumed: false,
+      legacySections: ['holdings'],
+    })
   })
 
   it('无 ownership 拒；取消无写入', async () => {

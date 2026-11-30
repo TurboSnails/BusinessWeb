@@ -6,7 +6,7 @@ import { CORE } from './futureTrendsCore'
 
 const companies = TRENDS.flatMap(t => t.chain.flatMap(l => [...l.cn, ...l.us]))
 
-describe('九赛道研究观察池', () => {
+describe('九赛道研究池', () => {
   it('每条业务关联说明敞口与证据边界，来源链接仅使用 HTTPS', () => {
     for (const company of companies) {
       expect(['直接业务', '多元业务', '研发验证', '间接配套']).toContain(company.exposure)

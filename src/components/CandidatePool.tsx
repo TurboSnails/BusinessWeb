@@ -14,6 +14,7 @@ import CandidateAlertDialog, { type AlertSaveResult } from './CandidateAlertDial
 import { matchDcfFilter, type DcfFilterId } from '../features/dcf/filter'
 import { DcfFilterChips } from './DcfCell'
 import { Badge, Card, TableWrap } from './ui'
+import { fmtMoney, fmtNum, fmtPct } from '../utils/format'
 import '../styles/research.css'
 import '../styles/candidates.css'
 
@@ -71,7 +72,7 @@ function NoteEditor({ code, value, onSave }: { code: string; value: string; onSa
   )
 }
 
-const money = (n: number, currency: string): string => `${currency} ${n.toLocaleString('zh-CN', { maximumFractionDigits: 2 })}`.trim()
+const money = (n: number, currency: string): string => fmtMoney(n, { symbol: currency ? `${currency} ` : '', trim: true })
 const day = (iso: string): string => iso.slice(0, 10)
 
 /** 工具进度：做过的显示结论，没做过的明确说「未估值」 */
@@ -79,8 +80,8 @@ function Progress({ p }: { p: ToolProgress }): JSX.Element {
   if (!p.dcf && !p.valuation && !p.grid) return <span className="cand-progress cand-progress--empty">尚未估值</span>
   return (
     <ul className="cand-progress">
-      {p.valuation && <li><span>估值</span>基准 {money(p.valuation.low, p.valuation.currency)}{p.valuation.high !== p.valuation.low && ` – ${p.valuation.high.toLocaleString('zh-CN', { maximumFractionDigits: 2 })}`}<small>{day(p.valuation.createdAt)}</small></li>}
-      {p.dcf && <li><span>DCF</span>{p.dcf.price === null ? '未算出' : money(p.dcf.price, p.dcf.currency)}{p.dcf.mos !== null && <em className={p.dcf.mos >= 0 ? 'is-good' : 'is-bad'}> 安全边际 {(p.dcf.mos * 100).toFixed(0)}%</em>}<small>{day(p.dcf.savedAt)}</small></li>}
+      {p.valuation && <li><span>估值</span>基准 {money(p.valuation.low, p.valuation.currency)}{p.valuation.high !== p.valuation.low && ` – ${fmtNum(p.valuation.high, { group: true, trim: true })}`}<small>{day(p.valuation.createdAt)}</small></li>}
+      {p.dcf && <li><span>DCF</span>{p.dcf.price === null ? '未算出' : money(p.dcf.price, p.dcf.currency)}{p.dcf.mos !== null && <em className={p.dcf.mos >= 0 ? 'is-good' : 'is-bad'}> 安全边际 {fmtPct(p.dcf.mos, { ratio: true, digits: 0 })}</em>}<small>{day(p.dcf.savedAt)}</small></li>}
       {p.grid && <li><span>网格</span><Link to={`/grid-trading/records/${encodeURIComponent(p.grid.id)}`} className="rn-link">盈亏 {money(p.grid.pnl, '¥')}</Link><small>{day(p.grid.savedAt)}</small></li>}
     </ul>
   )
@@ -111,7 +112,7 @@ function alertContext(item: CandidateItem, company: Company | undefined, tools: 
   return { anchors, currency, price: pickObservation(observations, wanted, today) ?? pickObservation(observations, observations[0]?.currency ?? currency, today) }
 }
 
-const money4 = (n: number): string => n.toLocaleString('zh-CN', { maximumFractionDigits: 4 })
+const money4 = (n: number): string => fmtNum(n, { digits: 4, group: true, trim: true })
 /** 提醒入口：没有提醒时写「提醒」，有提醒时显示条件和暂停原因 */
 function AlertCell({ item, state, onOpen }: { item: CandidateItem; state?: PriceAlertEvaluation; onOpen: () => void }): JSX.Element {
   const rule = item.alert

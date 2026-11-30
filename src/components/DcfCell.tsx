@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom'
 import { dcfLink, dcfOf, type ToolSources } from '../features/candidates/links'
 import type { CandidateMarket } from '../features/candidates/validation'
 import { DCF_FILTERS, type DcfFilterId } from '../features/dcf/filter'
+import { fmtNum, fmtPct } from '../utils/format'
 import '../styles/research.css'
 
 const NOT_APPLICABLE: Record<string, string> = { financial: '不适用（金融）', negativeFcf: '不适用（现金流为负）', incomplete: '数据不全' }
-const pct = (v: number): string => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(0)}%`
+const pct = (v: number): string => fmtPct(v, { ratio: true, digits: 0, signed: true })
 
 /** 列表里的 DCF 单元格：本人记录优先；有新鲜同币种现价才重算，否则中性显示保存时 MOS。点击进入 DCF 页重算或调整 */
 export function DcfCell({ market, code, name, price, tools }: { market: CandidateMarket; code: string; name: string; price?: number | null; tools: ToolSources }): JSX.Element {
@@ -20,10 +21,10 @@ export function DcfCell({ market, code, name, price, tools }: { market: Candidat
   // 低可信度自动 DCF 与缺新鲜现价的本人记录都用中性色，不暗示当前贵贱
   const low = dcf.source === 'auto' && dcf.credibility === 'low'
   const title = savedOnly
-    ? `本人保存于 ${dcf.savedAt?.slice(0, 10) ?? ''}，合理价 ${dcf.price.toFixed(2)}，显示保存时安全边际；待取得同币种新鲜现价后重算`
+    ? `本人保存于 ${dcf.savedAt?.slice(0, 10) ?? ''}，合理价 ${fmtNum(dcf.price)}，显示保存时安全边际；待取得同币种新鲜现价后重算`
     : dcf.source === 'mine'
-      ? `本人保存于 ${dcf.savedAt?.slice(0, 10) ?? ''}，合理价 ${dcf.price.toFixed(2)}${dcf.current ? `，按最新价 ${dcf.current} 计算` : '（未取得最新价，沿用保存时）'}`
-      : `按公开财报默认假设，合理价 ${dcf.price.toFixed(2)}，买入参考 ${dcf.buyBelow?.toFixed(2) ?? '—'}，现价 ${dcf.current ?? '—'}${low ? '；现金流不稳定，可信度低，仅供参考' : ''}；点击查看与调整`
+      ? `本人保存于 ${dcf.savedAt?.slice(0, 10) ?? ''}，合理价 ${fmtNum(dcf.price)}${dcf.current ? `，按最新价 ${dcf.current} 计算` : '（未取得最新价，沿用保存时）'}`
+      : `按公开财报默认假设，合理价 ${fmtNum(dcf.price)}，买入参考 ${fmtNum(dcf.buyBelow)}，现价 ${dcf.current ?? '—'}${low ? '；现金流不稳定，可信度低，仅供参考' : ''}；点击查看与调整`
   return (
     <Link className={`rn-dcf ${low || savedOnly ? 'is-na' : dcf.mos == null ? '' : dcf.mos >= 0 ? 'is-good' : 'is-bad'}`} to={to} title={title}
       aria-label={`DCF ${code} ${tag} 安全边际 ${dcf.mos == null ? '未知' : pct(dcf.mos)}${low ? ' 可信度低' : ''}`}>

@@ -328,3 +328,22 @@ describe('指标对照的大师覆盖与缺口', () => {
     expect(within(compare).getByRole('region', { name: '本站暂无的指标' })).toBeTruthy()
   })
 })
+
+describe('六位精简版（原顶级投资人页）并入宏观大师', () => {
+  it('?view=top 显示六位精简版，页签可切回九位全览', () => {
+    mockOk()
+    renderPage('/invest/macro-masters?view=top')
+    const tabs = screen.getByRole('tablist', { name: '宏观大师视图' })
+    expect(within(tabs).getByRole('tab', { name: '六位精简版' }).getAttribute('aria-selected')).toBe('true')
+    expect(document.querySelector('.tm-page')).toBeTruthy()
+    fireEvent.click(within(tabs).getByRole('tab', { name: '九位全览' }))
+    expect(screen.getByRole('heading', { level: 1, name: '宏观大师怎么看周期' })).toBeTruthy()
+    expect(document.querySelector('.tm-page')).toBeNull()
+  })
+
+  it('默认是九位全览', () => {
+    mockOk()
+    renderPage()
+    expect(screen.getByRole('tab', { name: '九位全览' }).getAttribute('aria-selected')).toBe('true')
+  })
+})

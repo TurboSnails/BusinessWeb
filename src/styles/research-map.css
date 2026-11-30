@@ -68,7 +68,7 @@
 .rm-gaps { margin: 0 0 12px; padding-left: 1.4em; display: grid; gap: 8px; font-size: 0.88rem; line-height: 1.65; }
 .rm-gaps__blocker { display: block; font-size: 0.8rem; color: var(--warm-ink); }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .rm-row { grid-template-columns: 1fr; gap: 8px; }
   .rm-cell__market { display: block; }
   .rm-colhead { display: none; }
