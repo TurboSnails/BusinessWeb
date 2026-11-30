@@ -1,7 +1,7 @@
 // 统一外壳的脚本侧工具：dataset-envelope.mjs（读写）、dataset-specs.mjs（各文件规则）、dataset_envelope.py（Python 生产脚本）。
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
@@ -131,6 +131,44 @@ test('写文件：除生成时间、取数时间外内容不变就不动文件�
     assert.equal(writeDataset(join(dir, 'x.json'), { ...envelopeFor('us.json', []), data: [] }), true)
     assert.ok(statSync(join(dir, 'x.json')).size > 3)
   } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('迁移重包保留规则外的运行时来源，按 id 去重且 --check 不误报', () => {
+  const root = mkdtempSync(join(tmpdir(), 'dataset-migrate-'))
+  const script = fileURLToPath(new URL('./migrate-dataset-envelope.mjs', import.meta.url))
+  try {
+    mkdirSync(join(root, 'public/data'), { recursive: true })
+    const name = 'ths-tab-etf.json'
+    const file = join(root, 'public/data', name)
+    const generatedAt = '2026-11-30T22:09:14.071Z'
+    const ruleSource = { id: 'eastmoney-kline', url: 'https://push2his.eastmoney.com/api/qt/stock/kline/get', fetchedAt: generatedAt }
+    const existing = envelopeFor(name, {
+      asOf: '2026-11-30', generatedAt,
+      sources: [{ id: ruleSource.id, url: ruleSource.url }],
+    }, { generatedAt })
+    const tencent = { id: 'tencent-kline', url: 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get', fetchedAt: '2026-11-30T22:09:14.071Z' }
+    const runtime = { id: 'runtime-source', url: null, fetchedAt: null }
+    existing.source = [
+      tencent,
+      { ...ruleSource, fetchedAt: '2026-01-01T00:00:00.000Z' },
+      runtime,
+      { ...tencent, url: 'https://duplicate.invalid', fetchedAt: '2026-01-01T00:00:00.000Z' },
+    ]
+    writeFileSync(file, `${JSON.stringify(existing, null, 2)}\n`)
+    const run = (...args) => spawnSync(process.execPath, [script, '--root', root, ...args], { encoding: 'utf8' })
+
+    const rewritten = run(name)
+    assert.equal(rewritten.status, 0, rewritten.stderr)
+    assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')).source, [ruleSource, tencent, runtime])
+    const once = readFileSync(file, 'utf8')
+    const unchanged = run(name)
+    assert.equal(unchanged.status, 0, unchanged.stderr)
+    assert.equal(unchanged.stdout.trim(), `未变 ${name}`)
+    assert.equal(readFileSync(file, 'utf8'), once)
+    const checked = run('--check', name)
+    assert.equal(checked.status, 0, checked.stderr)
+    assert.match(checked.stdout, /1 个已注册文件的外壳都与规则一致/)
+  } finally { rmSync(root, { recursive: true, force: true }) }
 })
 
 test('Python 工具与 JS 同一识别规则；沿用原外壳，内容不变不改生成时间', () => {
