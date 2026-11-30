@@ -6,11 +6,12 @@
 //   DATE=YYYY-MM-DD  补跑刚结束的交易日：只允许在该日 15:10 之后、下一个交易日 9:15 之前，且指数日 K 最后一根正是该日
 import fs from 'node:fs'
 import { mergeHistory } from './market-mood-lib.mjs'
+import { EM_HEADERS } from './lib/eastmoney.mjs'
+import { createPoolLoader } from './lib/em-pools.mjs'
 import { buildDay, hsAmounts, mergeZtStore, parseKline, parsePoolFull, parseQuote, pickPrevFcb, saveState, saveZtCodes, seedFromArchive, trendSeries, TEN_DAYS } from './ths-mood-lib.mjs'
 
 const OUT = 'public/data/ths-mood.json'
 const RAW = 'data-raw/ths-mood'
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 server/daily-analysis.mjs 相同）
 const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/'
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 
@@ -46,15 +47,16 @@ if (override) {
   if (minutes < 15 * 60 + 10 && process.env.FORCE !== '1') { console.log(`${today} 未收盘（北京 ${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}），跳过`); process.exit(0) }
 }
 
-const poolUrl = (ep, sort) => `https://push2ex.eastmoney.com/${ep}?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort, date: today.replaceAll('-', '') })}`
-async function pool(ep, sort) { return parsePoolFull(await get(poolUrl(ep, sort), { headers: { referer: 'https://quote.eastmoney.com/' } }), today) }
+// 股池先读每日分析工作流提交的当天存档（data-raw/em-pools），没有才现取（scripts/lib/em-pools.mjs）
+const loadPool = createPoolLoader({ date: today, get, log: console.log })
+async function pool(kind) { return parsePoolFull(await loadPool(kind), today) }
 
 let zt
-try { zt = await pool('getTopicZTPool', 'fbt:asc') } catch (e) { console.log(`${today} 没有当日涨停池（休市或尚未更新）：${e.message}`); process.exit(0) }
-const [zb, dt, yzt] = [await pool('getTopicZBPool', 'fbt:asc'), await pool('getTopicDTPool', 'fund:asc'), await pool('getYesterdayZTPool', 'zs:desc')]
+try { zt = await pool('zt') } catch (e) { console.log(`${today} 没有当日涨停池（休市或尚未更新）：${e.message}`); process.exit(0) }
+const [zb, dt, yzt] = [await pool('zb'), await pool('dt'), await pool('yzt')]
 
 // 指数日 K：上证综指（收盘、成交额）+ 深证综指（成交额）。补跑时必须拿到该日日 K，用来确认行情还停在该日
-const kline = async (secid) => parseKline(await get(`https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${secid}&fields1=f1,f2,f3&fields2=f51,f53,f57&klt=101&fqt=0&end=20500101&lmt=260`, { headers: { referer: 'https://quote.eastmoney.com/' } }))
+const kline = async (secid) => parseKline(await get(`https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${secid}&fields1=f1,f2,f3&fields2=f51,f53,f57&klt=101&fqt=0&end=20500101&lmt=260`, { headers: EM_HEADERS }))
 let sh = null, sz = null
 try { [sh, sz] = [await kline('1.000001'), await kline('0.399106')] } catch (e) { console.log(`指数日 K 获取失败：${e.message}`) }
 if (override && sh?.at(-1)?.date !== today) { console.error(`补跑 ${today}：指数日 K 最后一根是 ${sh?.at(-1)?.date ?? '无'}，行情可能已不是该日，放弃`); process.exit(1) }

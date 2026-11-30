@@ -10,6 +10,7 @@
 //   每次最多 REPAIR_MAX 只（默认 2000，0 = 关闭），进度 data-raw/kpl-review/repair.json，全部完成并通过校验才写出 closes/<日期>.csv。
 import fs from 'node:fs'
 import { toEastmoneySecid } from './lib/security-id.mjs'
+import { createPoolLoader } from './lib/em-pools.mjs'
 import { calendarCovers, isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import { mapDt, mapYzt, mapZb, mapZt, parseSinaFull, poolRaw } from './kpl-daban-lib.mjs'
 import {
@@ -20,7 +21,6 @@ import {
 const OUT = 'public/data/kpl-review.json'
 const RAW = 'data-raw/kpl-review'
 const CLOSES = `${RAW}/closes`
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 scripts/market-mood.mjs 相同）
 const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/'
 const EM_REF = { referer: 'https://quote.eastmoney.com/' }
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
@@ -207,15 +207,16 @@ if (bf?.complete) {
 }
 if (backfillOnly) process.exit(0)
 
-const poolUrl = (ep, sort) => `https://push2ex.eastmoney.com/${ep}?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort, date: date.replaceAll('-', '') })}`
-async function pool(ep, sort) { return poolRaw(await get(poolUrl(ep, sort), { headers: EM_REF }), date) }
+// 股池先读每日分析工作流提交的当天存档（data-raw/em-pools；指定日期补跑时也能用），没有才现取（scripts/lib/em-pools.mjs）
+const loadPool = createPoolLoader({ date, get, log: console.log })
+async function pool(kind) { return poolRaw(await loadPool(kind), date) }
 let pools
 try {
   pools = {
-    zt: (await pool('getTopicZTPool', 'fbt:asc')).map(mapZt),
-    zb: (await pool('getTopicZBPool', 'fbt:asc')).map(mapZb),
-    dt: (await pool('getTopicDTPool', 'fund:asc')).map(mapDt),
-    yzt: (await pool('getYesterdayZTPool', 'zs:desc')).map(mapYzt),
+    zt: (await pool('zt')).map(mapZt),
+    zb: (await pool('zb')).map(mapZb),
+    dt: (await pool('dt')).map(mapDt),
+    yzt: (await pool('yzt')).map(mapYzt),
   }
 } catch (e) { console.log(`${date} 股池日期校验未通过或尚未更新：${e.message}`); process.exit(0) }
 

@@ -15,6 +15,7 @@
 // 用法：node scripts/kpl-plates.mjs   （FORCE=1 [DATE=YYYY-MM-DD] 跳过收盘时间检查、只打印摘要；DUMP=<路径> 另存完整输出供排查。FORCE 产出不要提交）
 import fs from 'node:fs'
 import { isTradingDay, parsePool, prevTradingDay } from './market-mood-lib.mjs'
+import { createPoolLoader } from './lib/em-pools.mjs'
 import {
   CONCEPT_MIN_ZT, annotateBoards, boardSeries, catalogIndexMap, compactDay, conceptSnapshot, dabanSets, diffSnapshots, distTable, keepSameDay, linkBoardEtfs, mergeChanges,
   parseBoardRow, parseClistPage, parseEtfRow, parseFundIndex, parseKline, parseSnapshot, parseStockMeta, parseTrends, pickBase, pickIndexFetch, rangeReturn, secidOf, seedDays,
@@ -23,7 +24,6 @@ import {
 
 const OUT = 'public/data/kpl-plates.json'
 const RAW = 'data-raw/kpl-plates'
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 scripts/market-mood.mjs 相同）
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 // push2 在部分网络会 302 到 push2delay（收盘后两者数据相同），依次尝试
 const QUOTE_HOSTS = ['https://push2.eastmoney.com', 'https://push2delay.eastmoney.com', 'https://82.push2.eastmoney.com']
@@ -68,11 +68,11 @@ if (minutes < 15 * 60 + 10 && !FORCE) { console.log(`${today} 未收盘（北京
 // FORCE 时用最近一个有涨停池的交易日（午夜后排查用）
 const date = FORCE && process.env.DATE ? process.env.DATE : today
 
-// 1. 涨停池（带日期，校验 qdate 与条数）
+// 1. 涨停池（带日期，校验 qdate 与条数）：先读每日分析工作流提交的当天存档（data-raw/em-pools），没有才现取
+const loadPool = createPoolLoader({ date, get, log: console.log })
 let zt
 try {
-  const url = `https://push2ex.eastmoney.com/getTopicZTPool?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort: 'fbt:asc', date: date.replaceAll('-', '') })}`
-  zt = parsePool(await get(url), date)
+  zt = parsePool(await loadPool('zt'), date)
 } catch (e) { console.log(`${date} 没有当日涨停池（休市或尚未更新）：${e.message}`); process.exit(0) }
 
 // 2. 板块列表：分页取全（每页最多 100），再核总数
@@ -168,8 +168,8 @@ try {
   if (!sets) {
     // 打板页没有同一交易日的数据：直接取东财炸板 / 跌停股池（带日期），自然涨停、曾跌停拿不到，整列缺失
     distSource = 'pools'
-    const pool = async (ep, sort) => parsePool(await get(`https://push2ex.eastmoney.com/${ep}?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort, date: date.replaceAll('-', '') })}`), date).map((s) => s.code)
-    sets = { zt: zt.map((s) => s.code), zb: await pool('getTopicZBPool', 'fbt:asc'), dt: await pool('getTopicDTPool', 'fund:asc'), natural: null, touched: null }
+    const pool = async (kind) => parsePool(await loadPool(kind), date).map((s) => s.code)
+    sets = { zt: zt.map((s) => s.code), zb: await pool('zb'), dt: await pool('dt'), natural: null, touched: null }
   }
   const extra = [...new Set([sets.zb, sets.dt, sets.touched, sets.zt].flatMap((x) => x ?? []))].filter((c) => !meta.has(c))
   for (const [k, v] of await stockMeta(extra)) meta.set(k, v)

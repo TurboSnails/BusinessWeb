@@ -8,6 +8,7 @@
 import fs from 'node:fs'
 import { isTradingDay } from './market-mood-lib.mjs'
 import { toEastmoneySecid } from './lib/security-id.mjs'
+import { createPoolLoader } from './lib/em-pools.mjs'
 import {
   attachTopics, buildDaban, buildHistoryExport, f10Code, f10Due, mapDt, mapNew, mapYzt, mapZb, mapZt, mergeStocks, mergeStore, parseF10,
   parseSinaFull, parseTencent, poolRaw, pruneF10, seedFromArchive, touchCandidates,
@@ -15,7 +16,6 @@ import {
 
 const OUT = 'public/data/kpl-daban.json'
 const RAW = 'data-raw/kpl-daban'
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 scripts/market-mood.mjs 相同）
 const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/'
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 
@@ -117,16 +117,16 @@ const minutes = bj.getUTCHours() * 60 + bj.getUTCMinutes()
 if (!isTradingDay(today)) { console.log(`${today} 非交易日，跳过`); process.exit(0) }
 if (minutes < 15 * 60 + 10 && !force) { console.log(`${today} 未收盘（北京 ${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}），跳过`); process.exit(0) }
 
-const poolUrl = (ep, sort) => `https://push2ex.eastmoney.com/${ep}?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort, date: today.replaceAll('-', '') })}`
-// 排序字段必须是该池有的列，否则东财返回空池（tc 仍有值），校验会失败
-async function pool(ep, sort) { return poolRaw(await get(poolUrl(ep, sort), { headers: { referer: 'https://quote.eastmoney.com/' } }), today) }
+// 股池先读每日分析工作流提交的当天存档（data-raw/em-pools），没有才现取（scripts/lib/em-pools.mjs）
+const loadPool = createPoolLoader({ date: today, get, log: console.log })
+async function pool(kind) { return poolRaw(await loadPool(kind), today) }
 
 let zt
-try { zt = (await pool('getTopicZTPool', 'fbt:asc')).map(mapZt) } catch (e) { console.log(`${today} 没有当日涨停池（休市或尚未更新）：${e.message}`); process.exit(0) }
-const zb = (await pool('getTopicZBPool', 'fbt:asc')).map(mapZb)
-const dt = (await pool('getTopicDTPool', 'fund:asc')).map(mapDt)
-const yzt = (await pool('getYesterdayZTPool', 'zs:desc')).map(mapYzt)
-const cx = (await pool('getTopicCXPooll', 'ods:asc')).map(mapNew)
+try { zt = (await pool('zt')).map(mapZt) } catch (e) { console.log(`${today} 没有当日涨停池（休市或尚未更新）：${e.message}`); process.exit(0) }
+const zb = (await pool('zb')).map(mapZb)
+const dt = (await pool('dt')).map(mapDt)
+const yzt = (await pool('yzt')).map(mapYzt)
+const cx = (await pool('cx')).map(mapNew)
 
 // 新浪全市场：总数 → 分页（每页 80）→ 再核总数，任何一页不足都放弃本次（不写不完整的数据）
 async function sinaMarket() {

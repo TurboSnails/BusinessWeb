@@ -16,6 +16,7 @@ import {
   indexReturns, mergeHistory, parseChanges, parseKline, predictLhb, replaceRecord, sinaBar, summarizeRadar, tradingDaysBack,
   REG_DAYS, REG_KEEP_DAYS, addDays, attachToday, mergeReg, parseCninfoReplies, parseSseReg, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, regCounts,
 } from './kpl-abnormal-lib.mjs'
+import { EM_PUSH2EX_UT } from './lib/eastmoney.mjs'
 
 const OUT = 'public/data/kpl-abnormal.json'
 const RAW = 'data-raw/kpl-abnormal/days'
@@ -23,7 +24,6 @@ const REG_RAW = 'data-raw/kpl-abnormal/regulatory.json' // 监管问询存档（
 const LHB_RAW = 'data-raw/kpl-lhb/days'
 const LHB_OUT = 'public/data/kpl-lhb.json'
 const KEEP_RAW = HISTORY_DAYS + 5
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 scripts/market-mood.mjs 相同）
 const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/'
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 
@@ -215,7 +215,7 @@ if (live) {
     // 接口的 type 参数写成逗号列表时只认第一个类型（实测 "4,8,…" 只回 4 类的 125 条），所以逐个类型取，再合并
     const events = []
     for (const type of types) {
-      const body = await get(`https://push2ex.eastmoney.com/getAllStockChanges?${new URLSearchParams({ type: String(type), ut: POOL_TOKEN, pageindex: '0', pagesize: '50000', dpt: 'wzchanges' })}`, { headers: emHeaders })
+      const body = await get(`https://push2ex.eastmoney.com/getAllStockChanges?${new URLSearchParams({ type: String(type), ut: EM_PUSH2EX_UT, pageindex: '0', pagesize: '50000', dpt: 'wzchanges' })}`, { headers: emHeaders })
       const part = parseChanges(body)
       if (part.some((e) => e.type !== type)) throw new Error(`盘口异动 ${type} 类返回了其他类型`)
       events.push(...part)

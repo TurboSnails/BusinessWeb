@@ -10,6 +10,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { toEastmoneySecid } from './lib/security-id.mjs'
 import { isTradingDay, parsePool, prevTradingDay } from './market-mood-lib.mjs'
+import { EM_PUSH2EX_UT } from './lib/eastmoney.mjs'
+import { createPoolLoader } from './lib/em-pools.mjs'
 import {
   INDICES, boardTable, buildEvents, buildSlots, classifyBoards, conceptCounts, fromDaban, fromPoolRow, indexDay, mergeHistory,
   parseBkChanges, parseIndexTrends, parseStockMeta, radarOf, ztByBoard,
@@ -18,7 +20,6 @@ import {
 const OUT = 'public/data/kpl-timeline.json'
 const RAW = 'data-raw/kpl-timeline/days'
 const KEEP_RAW = 30
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 scripts/market-mood.mjs 相同）
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 const QUOTE_HOSTS = ['https://push2.eastmoney.com', 'https://push2delay.eastmoney.com', 'https://82.push2.eastmoney.com']
 
@@ -73,8 +74,10 @@ let pools = fromDaban(readJson('public/data/kpl-daban.json'), date)
 let poolSrc = pools ? 'daban' : null
 if (!pools) {
   try {
-    const pool = async (fn) => parsePool(await get(`https://push2ex.eastmoney.com/${fn}?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort: 'fbt:asc', date: date.replaceAll('-', '') })}`), date)
-    pools = { zt: (await pool('getTopicZTPool')).map(fromPoolRow), zb: (await pool('getTopicZBPool')).map(fromPoolRow) }
+    // 先读每日分析工作流提交的当天存档（data-raw/em-pools），没有才现取
+    const loadPool = createPoolLoader({ date, get, log: console.log })
+    const pool = async (kind) => parsePool(await loadPool(kind), date)
+    pools = { zt: (await pool('zt')).map(fromPoolRow), zb: (await pool('zb')).map(fromPoolRow) }
     poolSrc = 'pool'
   } catch (e) { console.log(`涨停池不可用（时间线不含涨停）：${e.message}`) }
 }
@@ -123,7 +126,7 @@ const groups = ztByBoard(zt, meta)
 let boards = prevSame?.boards ?? null
 if (kinds) {
   try {
-    const bk = parseBkChanges(await get(`https://push2ex.eastmoney.com/getAllBKChanges?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wzchanges', pageindex: '0', pagesize: '5000' })}`), date)
+    const bk = parseBkChanges(await get(`https://push2ex.eastmoney.com/getAllBKChanges?${new URLSearchParams({ ut: EM_PUSH2EX_UT, dpt: 'wzchanges', pageindex: '0', pagesize: '5000' })}`), date)
     const rows = classifyBoards(bk.boards, kinds)
     if (rows.length < 300) throw new Error(`分类后板块太少：${rows.length}`)
     boards = { asOf: bk.time, total: bk.boards.length, kept: rows.length, rows: boardTable(rows, groups, meta, counts) }
