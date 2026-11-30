@@ -12,6 +12,7 @@ import {
   CATS, HEAD_CHARS, KEEP_DAYS, KEYWORDS, LETTER_GROUPS, RULES, addDays, bjFromHttpDate, bjTime, dayFile, mergeItems, mergeLetters, nextTradingDay,
   parseQuotes, parseSseFeed, parseSseLetters, parseSzPage, parseSzseDiscipline, parseSzseInquiry, parseSzseMeasures, refreshDays, sameContent, summarize,
 } from './kpl-irm-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const PUB = 'public/data'
 const OUT = path.join(PUB, 'kpl-irm.json')
@@ -158,7 +159,7 @@ for (const [d, { old, items }] of dayData) {
     quotes, items,
   }
   if (old && sameContent(file, old)) continue
-  write(path.join(PUB, dayFile(d)), file)
+  writeDatasetFile(path.join(PUB, dayFile(d)), file) // 统一外壳（按周几轮换的分片）
   console.log(`${d} → ${dayFile(d)}：${items.length} 条（深 ${items.filter((x) => x.p === 'sz').length} / 沪 ${items.filter((x) => x.p === 'sh').length}）`)
 }
 
@@ -245,5 +246,5 @@ const out = {
   ],
 }
 if (sameContent(out, prevOut)) { console.log('索引内容无变化，不写文件'); process.exit(0) }
-write(OUT, out)
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 console.log(JSON.stringify({ asOf: out.asOf, days: summaries.map((s) => [s.date, s.total, s.sz, s.sh, s.quoteDay, s.quoteNext]), letters: letters.items.length, letterErrors }))

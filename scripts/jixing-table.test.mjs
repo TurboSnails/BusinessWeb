@@ -88,6 +88,7 @@ test('表格按近十年逐日样本计算，样本不足时保留起点和数�
   assert.equal(row.pePct, null)
   assert.equal(row.pbPct, null)
   assert.equal(row.roe, 0.1)
+  assert.equal(row.dp, 0.03) // 股息率存小数（输入 3 = 3%），与 roe 同一口径
   assert.equal(row.status, null)
   assert.deepEqual(row.peRefs, [10, 20])
   assert.deepEqual(row.peSeries.at(-1), [target, 20])

@@ -5,6 +5,7 @@
 import { basename } from 'node:path'
 import { META_KEYS, isDatasetEnvelope, maxIsoDate, maxIsoTime, wrapDataset, writeDataset } from './dataset-envelope.mjs'
 import { FAMILY_SPECS } from './dataset-specs/index.mjs'
+import { CN_TAB_EXACT, CN_TAB_PATTERNS } from './dataset-specs-cn-tabs.mjs'
 
 /** 单条记录过期占比超过它就算 partial（与巡检 THRESHOLDS.staleShare 一致） */
 export const PARTIAL_SHARE = 0.1
@@ -246,10 +247,13 @@ const EXACT = {
   'dcf-prefill.json': dcfPrefillSpec,
   'dcf-auto.json': dcfAutoSpec,
   'combined-strategy.json': combinedStrategySpec,
+  // A 股三方平台页签（开盘啦、同花顺、今天几星、中国市场、短线情绪、ETF）：规则在 dataset-specs-cn-tabs.mjs
+  ...CN_TAB_EXACT,
 }
 const PATTERNS = [
   [/^kpl-stock-\d{3}\.json$/, kplStockShardSpec],
   [/^signal-ledger-\d{4}\.json$/, signalLedgerSpec],
+  ...CN_TAB_PATTERNS,
 ]
 
 /**
@@ -274,7 +278,7 @@ export function specFor(file) {
   const key = datasetKey(file)
   if (key.includes('/')) {
     // 子目录文件只认按完整相对路径登记的规则：company-valuations/us.json 不是顶层 us.json
-    return FAMILY_EXACT[key] ?? FAMILY_PATTERNS.find(([re]) => re.test(key))?.[1] ?? null
+    return FAMILY_EXACT[key] ?? EXACT[key] ?? FAMILY_PATTERNS.find(([re]) => re.test(key))?.[1] ?? PATTERNS.find(([re]) => re.test(key))?.[1] ?? null
   }
   return EXACT[key] ?? FAMILY_EXACT[key] ?? PATTERNS.find(([re]) => re.test(key))?.[1] ?? FAMILY_PATTERNS.find(([re]) => re.test(key))?.[1] ?? null
 }

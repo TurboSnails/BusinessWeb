@@ -1,3 +1,4 @@
+/** 页面用的资金点：flow_* 为亿元（asEtfFlow 已按文件口径换算） */
 export interface FlowPoint {
   date: string
   flow_all: number | null
@@ -25,13 +26,22 @@ export interface EtfFlowData {
 
 const finite = (v: unknown): number | null => typeof v === 'number' && Number.isFinite(v) ? v : null
 
+/**
+ * etf-flow.json → 页面数据（金额统一为亿元，保留两位）。文件自外壳 schemaVersion 2（2026-12-01，TODO 3.6）起存元原值，
+ * 旧文件存亿元。这里不引入外壳模块（scripts/lib/etf-flow.mjs 复用本文件的 kpiOf，采集工作流不装 zod）。
+ */
 export function asEtfFlow(body: unknown): EtfFlowData | null {
   if (!body || typeof body !== 'object' || !('series' in body) || !Array.isArray(body.series)) return null
+  const yuan = 'schemaVersion' in body && typeof body.schemaVersion === 'number' && body.schemaVersion >= 2
+  const yi = (v: unknown): number | null => {
+    const n = finite(v)
+    return n === null || !yuan ? n : Number((n / 1e8).toFixed(2))
+  }
   const series: FlowPoint[] = []
   for (const row of body.series) {
     if (!row || typeof row.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(row.date)) return null
     if (series.length && series[series.length - 1].date >= row.date) return null
-    series.push({ date: row.date, flow_all: finite(row.flow_all), flow_broad: finite(row.flow_broad), index: finite(row.index) })
+    series.push({ date: row.date, flow_all: yi(row.flow_all), flow_broad: yi(row.flow_broad), index: finite(row.index) })
   }
   return {
     series,

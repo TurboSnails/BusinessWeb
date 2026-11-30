@@ -10,7 +10,7 @@ function open(id: string) {
 describe('固态电池公司二级研究页', () => {
   it('首页公司可进入独立页并返回固态 tab，实际展示财务和研究内容', () => {
     render(<MemoryRouter initialEntries={['/future-trends?tab=solid-state']}><Routes><Route path="/future-trends" element={<FutureTrends />} /><Route path="/future-trends/solid-state/:id" element={<SolidStateCompany />} /></Routes></MemoryRouter>)
-    const pool = screen.getByRole('region', { name: '公司观察池：从产业格局逐条提取' })
+    const pool = screen.getByRole('region', { name: '公司研究池：从产业格局逐条提取' })
     fireEvent.click(within(pool).getByRole('link', { name: '先导智能' }))
     expect(screen.getByRole('heading', { level: 1, name: '先导智能' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: '季度趋势 · 金额为财报币种的亿' })).toBeTruthy()

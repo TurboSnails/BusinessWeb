@@ -76,18 +76,20 @@ export const WORKFLOW_OUTPUTS = {
       // 信号取各指标最新日的最小值，常落后一个交易日
       { file: 'public/data/jixing-signals.json', script: 'scripts/jixing-signals.mjs', date: asOf, lag: 1 },
       { file: 'public/data/jixing-star.json', script: 'scripts/jixing-star.mjs', date: asOf },
+      // 指数日报跟随估值表（T+1）：latest.asOf 是最新一期日报的数据日（2026-12-01 Cursor 审查补登）
+      { file: 'public/data/jixing-daily.json', script: 'scripts/jixing-daily.mjs', date: j => j?.latest?.asOf ?? [...(j?.dates ?? [])].sort().at(-1), lag: 1 },
     ],
   },
   'market-mood': {
     // 东财股池只能查当天：主触发接每日分析（约北京 16:45、18:10），第二次起要求当天数据
-    label: '短线情绪', market: 'cn', readyAfter: '17:30',
+    label: '短线情绪', market: 'cn', readyAfter: '16:20', // 最后兜底排程 cron 20 8 UTC = 北京 16:20（原 17:30 晚于兜底，当天陈旧也判绿）
     files: [
       { file: 'public/data/market-mood.json', script: 'scripts/market-mood.mjs', date: asOf },
       { file: 'public/data/market-mood-margin.json', script: 'scripts/market-mood.mjs', date: asOf, lag: 1 },
     ],
   },
   'ths-mood': {
-    label: '同花顺情绪', market: 'cn', readyAfter: '17:30',
+    label: '同花顺情绪', market: 'cn', readyAfter: '16:25', // 最后兜底排程 cron 25 8 UTC = 北京 16:25
     files: [
       { file: 'public/data/ths-mood.json', script: 'scripts/ths-mood.mjs', date: asOf },
     ],

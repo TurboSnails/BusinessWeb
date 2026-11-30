@@ -45,8 +45,8 @@ const toRel = arg => {
   return arg.replace(/^\.?\/?public\/data\//, '')
 }
 
-// 公司库先于搜索索引处理（索引的数据日取自它们）
-const order = name => (name === 'company-index.json' ? 1 : 0)
+// 公司库先于搜索索引处理（索引的数据日取自它们）；etf-uptrend 子目录靠后处理
+const order = name => (name === 'company-index.json' ? 1 : name.startsWith('etf-uptrend/') ? 2 : 0)
 const names = (only.length ? only.map(toRel) : listJson()).filter(f => {
   if (specFor(f)) return true
   if (only.length) throw new Error(`${f} 没有外壳规则（scripts/lib/dataset-specs.mjs）`)

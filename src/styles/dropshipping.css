@@ -17,7 +17,7 @@
 .dropshipping-calculator [role="alert"] { color: var(--system-red); }
 .dropshipping-downloads { display: flex; flex-wrap: wrap; gap: 12px; }
 .dropshipping-downloads .learning-download { margin-top: 0; }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .dropshipping-calculator { padding: 16px; }
   .dropshipping-calculator__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
 }

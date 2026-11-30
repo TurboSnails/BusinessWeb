@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { BellRing } from 'lucide-react'
 import { Dialog, Field } from './ui'
+import { fmtNum } from '../utils/format'
 import '../styles/candidates.css'
 import { ALERT_ANCHOR_LABEL } from '../features/candidates/validation'
 import type { AlertCurrency, AlertDirection, CandidateAlertRule } from '../features/candidates/validation'
@@ -8,7 +9,7 @@ import { alertProblem, buildAlertRule, manualAnchor, STALE_TRADING_DAYS, type An
 
 export interface AlertSaveResult { synced: boolean; message?: string }
 
-const fmt = (n: number): string => n.toLocaleString('zh-CN', { maximumFractionDigits: 4 })
+const fmt = (n: number): string => fmtNum(n, { digits: 4, group: true, trim: true })
 const sameAnchor = (a: AnchorOption, rule: CandidateAlertRule): boolean =>
   a.type === rule.anchor.type && a.value === rule.anchor.value && a.asOf === rule.anchor.asOf && a.currency === rule.currency
 

@@ -6,7 +6,7 @@ import { PageTitle } from '../../components/ui/PageTabs'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import StockTable, { type Col } from '../../features/kpl-daban/StockTable'
-import { METHOD, SKIPPED, asThsHk, hkd, hkdMillion, signed, sumLast, tone, type AhRow, type HoldRow, type ShortRow, type ThsHkData, type TopTrade } from '../../features/ths-hk/model'
+import { METHOD, SKIPPED, asThsHk, hkd, hkdYi, signed, sumLast, tone, type AhRow, type HoldRow, type ShortRow, type ThsHkData, type TopTrade } from '../../features/ths-hk/model'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
@@ -57,15 +57,15 @@ function SouthSection({ data }: { data: NonNullable<ThsHkData['south']> }): JSX.
   return (
     <Card title="南向资金（港股通）" as="section" className="mm-card" description={asOfLine(data.asOf)}>
       <StatGrid className="th-stats">
-        <Stat label="南向净买入" value={<span className={tone(last.net)}>{hkdMillion(last.net)}</span>} sub="港元" />
-        <Stat label="港股通（沪）" value={<span className={tone(last.netSh)}>{hkdMillion(last.netSh)}</span>} />
-        <Stat label="港股通（深）" value={<span className={tone(last.netSz)}>{hkdMillion(last.netSz)}</span>} />
-        <Stat label="近 20 日累计" value={<span className={tone(sumLast(data.history, 20))}>{hkdMillion(sumLast(data.history, 20))}</span>} />
-        <Stat label="近 60 日累计" value={<span className={tone(sumLast(data.history, 60))}>{hkdMillion(sumLast(data.history, 60))}</span>} />
-        <Stat label="南向成交额" value={hkdMillion(last.turnover, false)} />
+        <Stat label="南向净买入" value={<span className={tone(last.net)}>{hkdYi(last.net)}</span>} sub="港元" />
+        <Stat label="港股通（沪）" value={<span className={tone(last.netSh)}>{hkdYi(last.netSh)}</span>} />
+        <Stat label="港股通（深）" value={<span className={tone(last.netSz)}>{hkdYi(last.netSz)}</span>} />
+        <Stat label="近 20 日累计" value={<span className={tone(sumLast(data.history, 20))}>{hkdYi(sumLast(data.history, 20))}</span>} />
+        <Stat label="近 60 日累计" value={<span className={tone(sumLast(data.history, 60))}>{hkdYi(sumLast(data.history, 60))}</span>} />
+        <Stat label="南向成交额" value={hkdYi(last.turnover, false)} />
       </StatGrid>
       <Segmented items={southRanges} value={range} onChange={setRange} label="南向历史范围" />
-      <MoodChart label="南向资金每日净买入" kind="bar" colorBy="sign" points={shown.map(d => ({ date: d.date, value: d.net === null ? null : d.net / 100 }))} format={v => `${v.toFixed(2)} 亿港元`} refs={[{ value: 0, label: '零' }]} />
+      <MoodChart label="南向资金每日净买入" kind="bar" colorBy="sign" points={shown.map(d => ({ date: d.date, value: d.net === null ? null : d.net / 1e8 }))} format={v => `${v.toFixed(2)} 亿港元`} refs={[{ value: 0, label: '零' }]} />
       <p className="mm-method">{METHOD.south}</p>
       <p className="mm-method">{METHOD.top10}</p>
       <div className="th-split">

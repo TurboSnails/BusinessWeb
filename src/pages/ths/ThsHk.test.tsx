@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import ThsHk from './ThsHk'
 import { hkFixture } from '../../features/ths-hk/fixtures'
-import { asThsHk, hkdMillion, sumLast } from '../../features/ths-hk/model'
+import { asThsHk, hkdYi, sumLast } from '../../features/ths-hk/model'
 
 const renderPage = () => render(<MemoryRouter initialEntries={['/ths-mood/hk']}><ThsHk /></MemoryRouter>)
 const table = (name: string) => within(screen.getByRole('region', { name })).getByRole('table')
@@ -112,10 +112,18 @@ describe('港股通与AH 运行时模型', () => {
     ]) { const x = hkFixture(); mutate(x); expect(asThsHk(x)).toBeNull() }
   })
   it('累计净买入：天数不足或有缺值时不给结果', () => {
-    const h = hkFixture().south!.history
-    expect(sumLast(h, 3)).toBe(310.37)
+    // 夹具是旧文件（百万港元），读入后换成港元原值
+    const h = asThsHk(hkFixture())!.south!.history
+    expect(sumLast(h, 3)).toBe(310370000)
     expect(sumLast(h, 4)).toBeNull()
     expect(sumLast([{ ...h[0], net: null }, h[1]], 2)).toBeNull()
-    expect(hkdMillion(-4226.73)).toBe('−42.27 亿')
+    expect(hkdYi(-4226.73e6)).toBe('−42.27 亿')
+  })
+  it('南向历史单位：schemaVersion 2 起是港元原值，不再换算', () => {
+    const legacy = hkFixture()
+    const last = legacy.south!.history.at(-1)!
+    const current = { ...legacy, schemaVersion: 2, south: { ...legacy.south!, history: legacy.south!.history.map(d => ({ ...d, net: d.net === null ? null : Math.round(d.net * 1e6) })) } }
+    expect(asThsHk(current)!.south!.history.at(-1)!.net).toBe(Math.round(last.net! * 1e6))
+    expect(asThsHk(legacy)!.south!.history.at(-1)!.net).toBe(Math.round(last.net! * 1e6))
   })
 })

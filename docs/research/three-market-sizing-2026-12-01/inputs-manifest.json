@@ -1,0 +1,13 @@
+{
+ "eniu_hsi_pe": {
+  "url": "https://eniu.com/chart/peindex/hkhsi/t/all",
+  "fetched_at": "2026-11-30T19:19:15Z",
+  "rows": 9410,
+  "first": "1973-05-31",
+  "last": "2026-10-30",
+  "note": "列：日期, 恒指 PE（亿牛，口径未公开；站内 market-cycle-hk-pe-history.mjs 已核对与恒生月报 PE 多个日期一致）, 恒指收盘；月末取当月最后一个有值日"
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "0438f894fab8f9ceefc7116fa42c48bf7e371ea3ba38275df6233c4964090886"
+ }
+}

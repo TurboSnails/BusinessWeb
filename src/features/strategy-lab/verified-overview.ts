@@ -7,6 +7,7 @@ import r2 from './data/strategy-optimize-r2.json'
 import rot from './data/etf-rotation-cn.json'
 import cal from './data/calendar-cn.json'
 import hkd from './data/hk-dividend.json'
+import tms from './data/three-market-sizing.json'
 
 export interface OverviewRow {
   label: string
@@ -159,6 +160,22 @@ function hkDividendOverview(): Overview {
   }
 }
 
+function threeMarketOverview(): Overview {
+  const m = tms.main
+  const r = (label: string, x: { cagr: number; mdd: number; sharpe: number }, self = false): OverviewRow =>
+    ({ label, cagr: pctPts(x.cagr), mdd: pctPts(x.mdd), sharpe: x.sharpe.toFixed(2), self })
+  return {
+    window: `${tms.window.join(' 至 ')}，人民币计，月末调仓，扣基金费与调仓成本`,
+    rows: [
+      r('C1：按票数比例定 A 股、港股仓位', m.C1, true),
+      r('C2：多数票全进全出（不通过）', m.C2),
+      r('固定 43 / 36 / 21', m.B),
+      r('同平均仓位恒定（A 78% / 港 79%）', m.K1),
+    ],
+    note: '余量很薄：只比同平均仓位多 0.14 个百分点；好处大半来自 2008；2020 年起少亏也少赚。',
+  }
+}
+
 export const VERIFIED_OVERVIEW = {
   sector: sectorOverview,
   tilt: tiltOverview,
@@ -168,4 +185,5 @@ export const VERIFIED_OVERVIEW = {
   'etf-rotation': rotationOverview,
   'calendar-cn': calendarCnOverview,
   'hk-dividend': hkDividendOverview,
+  'three-market': threeMarketOverview,
 } as const

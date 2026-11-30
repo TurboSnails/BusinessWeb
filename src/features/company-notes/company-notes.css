@@ -18,4 +18,4 @@
 .company-notes__document table { display: block; overflow-x: auto; max-width: 100%; }
 .company-notes__document pre { overflow-x: auto; }
 .company-notes__document img { max-width: 100%; }
-@media(max-width: 760px) { .company-notes__layout { grid-template-columns: 1fr; } .company-notes__list { max-height: 320px; overflow-y: auto; } .company-notes__document { padding: 16px; } }
+@media(max-width: 767px) { .company-notes__layout { grid-template-columns: 1fr; } .company-notes__list { max-height: 320px; overflow-y: auto; } .company-notes__document { padding: 16px; } }

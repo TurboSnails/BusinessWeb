@@ -21,6 +21,6 @@
 .blogger-view-document th, .blogger-view-document td { border: 1px solid var(--border-subtle); padding: 10px 14px; text-align: left; min-width: 110px; }
 .blogger-view-document th { background: var(--bg-card); }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .blogger-view-toc ol { grid-template-columns: 1fr; }
 }

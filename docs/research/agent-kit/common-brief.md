@@ -1,6 +1,6 @@
 ## 共用任务书（每个研究子 agent 都要遵守）
 
-你在 BusinessWeb 仓库（React + Vite 投资研究站）的独立 git worktree 里做一项量化研究。主仓库路径 /Users/hassan/WorkSpace/workspace/gupiaoWS/BusinessWeb（2026-11-30 换电脑后的新路径；Python 用主仓库 research-py/.venv/bin/python -I）；worktree 里没有的未入库数据（data-raw/、research-py/data/processed/ 等）可以**只读**引用主仓库的绝对路径，不要写主仓库。
+你在 BusinessWeb 仓库（React + Vite 投资研究站）的独立 git worktree 里做一项量化研究。主仓库路径 /Users/hassan/AndroidStudioProjects/WebWS/BusinessWeb（2026-12-01 起的路径；Python 用主仓库 research-py/.venv/bin/python -I）；worktree 里没有的未入库数据（data-raw/、research-py/data/processed/ 等）可以**只读**引用主仓库的绝对路径，不要写主仓库。
 
 用户要求（2026-11-30，原话要点）：看研究地图里还没做的、还能优化的，用发散性思维、**先读最可靠的论文**（顶刊/经典工作论文，注意发表后衰减 McLean & Pontiff 2016、数据挖掘 Harvey-Liu-Zhu 2016），找相关性和可靠度高的策略，再回测；用户追加「持续阅读各种论文、开源项目，发散各种思路，分别回测，**特别是最近是否有效**」——除论文外也要看相关开源项目（GitHub 上的实现、Quantpedia 免费策略库、Allocate Smartly 公开描述、聚宽 / 掘金等社区公开策略），注意它们的回测常有前视与幸存者偏差，要复核；**R6 近期有效门槛**必须写进 SPEC，2015 年起、2020 年起、2023 年起分段必报；论文发表后的样本单独报告（那是真正的样本外）。「进攻跟防守不一定同时拥有，一个有明显优势、另一个差不多也行」——门槛见 `docs/research/OFFENSE-OR-DEFENSE-2026-11-30.md`（必须读，按它写门槛）。
 

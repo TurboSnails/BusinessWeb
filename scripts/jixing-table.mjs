@@ -12,6 +12,7 @@ import {
   marketCloses, mergeHistory, parseCniSnapshot, parseCsiHistory, parseCsiSnapshot, parseDanjuanDetail,
   parseDanjuanHistory, planIndustryFetch, slimRow, sourceDate,
 } from './jixing-table-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const OUT = join(ROOT, 'public/data/jixing-table.json')
@@ -170,8 +171,8 @@ function writePublic(date, rows) {
     const m = file.match(/^jixing-table-hist-(.+)\.json$/)
     if (m && !keep.has(m[1])) fs.rmSync(join(ROOT, 'public/data', file), { force: true })
   }
-  for (const { row } of rows) writeJson(histPublic(row.code), histPayload(row))
-  writeJson(OUT, {
+  for (const { row } of rows) writeDatasetFile(histPublic(row.code), histPayload(row))
+  writeDatasetFile(OUT, {
     version: 1, asOf: date, generatedAt: new Date().toISOString(), sources: SOURCES,
     rows: rows.map(({ row }) => slimRow(row)),
   })

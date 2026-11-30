@@ -8,14 +8,15 @@
 import fs from 'node:fs'
 import { isTradingDay } from './market-mood-lib.mjs'
 import { toEastmoneySecid } from './lib/security-id.mjs'
+import { createPoolLoader } from './lib/em-pools.mjs'
 import {
   attachTopics, buildDaban, buildHistoryExport, f10Code, f10Due, mapDt, mapNew, mapYzt, mapZb, mapZt, mergeStocks, mergeStore, parseF10,
   parseSinaFull, parseTencent, poolRaw, pruneF10, seedFromArchive, touchCandidates,
 } from './kpl-daban-lib.mjs'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/kpl-daban.json'
 const RAW = 'data-raw/kpl-daban'
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 scripts/market-mood.mjs 相同）
 const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/'
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 
@@ -87,7 +88,7 @@ async function refreshRefs(out, store, fetchDate) {
     }
     const final = buildHistoryExport(store, stocks)
     fs.writeFileSync(`${RAW}/stocks.json`, JSON.stringify(final.stocks)) // 只留历史窗口里出现过的股票
-    fs.writeFileSync(HISTORY_OUT, JSON.stringify({ ...final, generatedAt: new Date().toISOString() }))
+    writeDatasetFile(HISTORY_OUT, { ...final, generatedAt: new Date().toISOString() }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   } catch (e) { console.log(`涨停历史导出失败：${e.message}`) }
   return out
 }
@@ -105,7 +106,7 @@ if (process.env.REFS_ONLY === '1') {
   if (!out?.asOf || !Array.isArray(out.zt)) { console.log('没有现成的 kpl-daban.json，跳过'); process.exit(0) }
   const store = readJson(`${RAW}/history.json`, { days: {} })
   await refreshRefs(out, store, new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10))
-  fs.writeFileSync(OUT, JSON.stringify(out))
+  writeDatasetFile(OUT, out)
   console.log(JSON.stringify({ asOf: out.asOf, f10: out.f10 }))
   process.exit(0)
 }
@@ -117,16 +118,16 @@ const minutes = bj.getUTCHours() * 60 + bj.getUTCMinutes()
 if (!isTradingDay(today)) { console.log(`${today} 非交易日，跳过`); process.exit(0) }
 if (minutes < 15 * 60 + 10 && !force) { console.log(`${today} 未收盘（北京 ${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}），跳过`); process.exit(0) }
 
-const poolUrl = (ep, sort) => `https://push2ex.eastmoney.com/${ep}?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort, date: today.replaceAll('-', '') })}`
-// 排序字段必须是该池有的列，否则东财返回空池（tc 仍有值），校验会失败
-async function pool(ep, sort) { return poolRaw(await get(poolUrl(ep, sort), { headers: { referer: 'https://quote.eastmoney.com/' } }), today) }
+// 股池先读每日分析工作流提交的当天存档（data-raw/em-pools），没有才现取（scripts/lib/em-pools.mjs）
+const loadPool = createPoolLoader({ date: today, get, log: console.log })
+async function pool(kind) { return poolRaw(await loadPool(kind), today) }
 
 let zt
-try { zt = (await pool('getTopicZTPool', 'fbt:asc')).map(mapZt) } catch (e) { console.log(`${today} 没有当日涨停池（休市或尚未更新）：${e.message}`); process.exit(0) }
-const zb = (await pool('getTopicZBPool', 'fbt:asc')).map(mapZb)
-const dt = (await pool('getTopicDTPool', 'fund:asc')).map(mapDt)
-const yzt = (await pool('getYesterdayZTPool', 'zs:desc')).map(mapYzt)
-const cx = (await pool('getTopicCXPooll', 'ods:asc')).map(mapNew)
+try { zt = (await pool('zt')).map(mapZt) } catch (e) { console.log(`${today} 没有当日涨停池（休市或尚未更新）：${e.message}`); process.exit(0) }
+const zb = (await pool('zb')).map(mapZb)
+const dt = (await pool('dt')).map(mapDt)
+const yzt = (await pool('yzt')).map(mapYzt)
+const cx = (await pool('cx')).map(mapNew)
 
 // 新浪全市场：总数 → 分页（每页 80）→ 再核总数，任何一页不足都放弃本次（不写不完整的数据）
 async function sinaMarket() {
@@ -182,6 +183,6 @@ const out = {
 await refreshRefs(out, merged, bj.toISOString().slice(0, 10))
 fs.mkdirSync(RAW, { recursive: true })
 fs.writeFileSync(`${RAW}/history.json`, JSON.stringify(merged))
-fs.writeFileSync(OUT, JSON.stringify(out))
+writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
 const s = payload.summary
 console.log(JSON.stringify({ date: today, zt: s.zt, zb: s.zb, dt: s.dt, natural: s.natural, touched: s.touched, newStocks: s.newStocks, auction: s.auction, gene: payload.gene }))

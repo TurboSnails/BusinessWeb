@@ -1,0 +1,11 @@
+{
+ "compared": 44,
+ "maxAbsDiff": 0.0,
+ "segmentsMatch": true,
+ "p3_mine": 0.6786606696651675,
+ "p3_main": 0.6856571714142928,
+ "runs": 84,
+ "events": 178,
+ "pageFinalReproduced": 646,
+ "ok": true
+}

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import type { MigrationChoices, MigrationPreview as Preview } from '../migration'
-import { buildMigrationPreview, confirmMigration } from '../migration'
+import { buildMigrationPreview, confirmMigration, legacyHoldingWarningMessage } from '../migration'
 import { bpsToPercent } from '../money'
 import type { PlanRepository, StorageLike } from '../repository'
 import type { Day, Instant } from '../types'
@@ -240,6 +240,11 @@ export function MigrationPreviewPanel({
                       : s.reason === 'invalid'
                         ? '金额无法识别，已跳过'
                         : `${s.reason}，已跳过`}
+                </p>
+              ))}
+              {preview.candidates.holdingsWarnings.map(warning => (
+                <p key={`${warning.index}-${warning.field}`} className="ip-muted" role="status">
+                  {legacyHoldingWarningMessage(warning)}
                 </p>
               ))}
               {preview.candidates.singleStockCapBps !== null && (

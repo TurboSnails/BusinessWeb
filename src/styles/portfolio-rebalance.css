@@ -863,7 +863,7 @@
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 640px) {
   .pr-workbench,
   .pr-comparison {
     padding: 16px;
@@ -1134,7 +1134,7 @@
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 640px) {
   .pr-refs {
     padding: 14px;
   }
@@ -1283,7 +1283,7 @@
   font-size: 0.75rem;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 640px) {
   .pr-config-summary {
     align-items: flex-start;
     flex-direction: column;
@@ -1424,7 +1424,7 @@
   white-space: normal;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 640px) {
   .pr-conclusions {
     padding: 16px;
   }

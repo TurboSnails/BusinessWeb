@@ -461,7 +461,7 @@ export const COMBINED_STEPS: StepGroup = {
     {
       id: 'decision-record',
       title: '把研究过的公司加入候选池，写下决策记录（为什么、看错的条件）',
-      detail: `观察可以宽，但要能说清生意和主要风险才进观察池；观察不等于持仓（36.4）。候选池里${LINK_CANDIDATES_NOTE}。`,
+      detail: `观察可以宽，但要能说清生意和主要风险才进候选池（书里叫观察池）；进候选池不等于持仓（36.4）。候选池里${LINK_CANDIDATES_NOTE}。`,
       links: [{ to: '/candidates', label: `候选池（${LINK_CANDIDATES_NOTE}）` }],
       refs: [REF.s37_4, REF.s36_4],
     },
@@ -526,11 +526,12 @@ export const ALL_STEP_IDS: string[] = [...new Set([FOUNDATION_STEPS, SIMPLE_STEP
 
 /* ───────── 这些先别开（省心 / 先打底） ───────── */
 
+// 名称与投资栏目页一致（7.1）：每日复盘、板块轮动、涨停收在「今天做什么 › 盘面细节（先别开）」，全球行情是综合策略的页签，机会雷达是候选池的页签
 export const NOT_YET: Array<{ label: string; why: string }> = [
-  { label: '每日分析、涨停分析', why: '每天的涨跌与题材，和检查日规则无关' },
-  { label: '板块轮动', why: '轮动不是再平衡，别混在一起（8.5）' },
+  { label: 'A股每日复盘、涨停板块', why: '每天的涨跌与题材，和检查日规则无关' },
+  { label: 'A 股板块轮动', why: '轮动不是再平衡，别混在一起（8.5）' },
   { label: '机会雷达', why: '研究线索库，留给结合 / 研究路线' },
-  { label: '全球行情脉搏', why: '看得越勤，看到下跌的次数越多，和检查日规则无关（34.1）' },
+  { label: '全球行情', why: '看得越勤，看到下跌的次数越多，和检查日规则无关（34.1）' },
 ]
 
 /* ───────── 可信度图例：来源类型与有效性是两回事，标识带文字（只列站内实际用到的标签） ───────── */
