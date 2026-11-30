@@ -287,3 +287,86 @@ describe('AllocationEditor P1', () => {
     expect(doc.core.find(c => c.label === '股票类')?.id).not.toBe('core-stock')
   })
 })
+
+describe('AllocationEditor 关联候选与敞口（6.3 / 6.5）', () => {
+  const researchRow = {
+    id: 'r1',
+    label: '研究持仓',
+    mark: { value: null, asOf: null, source: 'manual' as const, verifiedAt: null },
+    instrument: null,
+    candidateRef: null,
+    riskTags: [],
+    exposure: { currency: null, market: null },
+  }
+  const candidates = [
+    { market: 'cn' as const, code: '600519', addedAt: NOW },
+    {
+      market: 'ndx' as const,
+      code: 'NVDA',
+      addedAt: NOW,
+      decisions: [
+        { at: '2026-10-01T00:00:00.000Z', action: 'watch' as const, why: '算力', wrong: '数据中心收入连续两季下滑', nextCheck: '2026-12-31' },
+        { at: '2026-11-01T00:00:00.000Z', action: 'buy' as const, why: '算力', wrong: '毛利率跌破 60%', nextCheck: '2026-11-10' },
+      ],
+    },
+  ]
+
+  function setup() {
+    let doc = { ...createEmptyPlan(NOW, 'plan-1'), research: [researchRow] }
+    const onPatch = vi.fn(async (change: (d: typeof doc) => typeof doc) => {
+      const parsed = parsePlanDocument(change(doc), TODAY)
+      expect(parsed.ok).toBe(true)
+      if (parsed.ok) doc = parsed.value
+      return { ok: parsed.ok }
+    })
+    const ui = () => (
+      <MemoryRouter>
+        <AllocationEditor doc={doc} today={TODAY} now={NOW} onPatch={onPatch} candidates={candidates} />
+      </MemoryRouter>
+    )
+    const view = render(ui())
+    return {
+      get doc() {
+        return doc
+      },
+      rerender: () => view.rerender(ui()),
+    }
+  }
+
+  it('选关联候选写入 candidateRef 与交易地，行内显示最新决策的「什么情况说明我错了」和检查日', async () => {
+    const user = userEvent.setup()
+    const s = setup()
+    await user.click(screen.getByText(/主动（研究）持仓/))
+    await user.selectOptions(screen.getByLabelText(/关联候选/), 'ndx:NVDA')
+    await waitFor(() => expect(s.doc.research[0].candidateRef).toEqual({ market: 'ndx', code: 'NVDA' }))
+    expect(s.doc.research[0].instrument).toEqual({ market: 'us', code: 'NVDA' })
+    expect(s.doc.research[0].label).toBe('NVDA')
+    s.rerender()
+    const box = screen.getByTestId('ip-decision')
+    expect(box.textContent).toContain('毛利率跌破 60%')
+    expect(box.textContent).toContain('2026-11-10')
+    expect(box.textContent).toContain('已到，该复查了')
+    expect(box.textContent).not.toContain('数据中心收入')
+  })
+
+  it('无决策记录的候选给出去候选池的提示；取消关联清空 candidateRef 与 instrument', async () => {
+    const user = userEvent.setup()
+    const s = setup()
+    await user.click(screen.getByText(/主动（研究）持仓/))
+    await user.selectOptions(screen.getByLabelText(/关联候选/), 'cn:600519')
+    await waitFor(() => expect(s.doc.research[0].candidateRef).toEqual({ market: 'cn', code: '600519' }))
+    s.rerender()
+    expect(screen.getByText(/这家还没有决策记录/)).toBeTruthy()
+    await user.selectOptions(screen.getByLabelText(/关联候选/), '')
+    await waitFor(() => expect(s.doc.research[0].candidateRef).toBeNull())
+    expect(s.doc.research[0].instrument).toBeNull()
+  })
+
+  it('研究持仓可手动标注定价币种', async () => {
+    const user = userEvent.setup()
+    const s = setup()
+    await user.click(screen.getByText(/主动（研究）持仓/))
+    await user.selectOptions(screen.getByLabelText(/定价币种/), 'HKD')
+    await waitFor(() => expect(s.doc.research[0].exposure).toEqual({ currency: 'HKD', market: null }))
+  })
+})

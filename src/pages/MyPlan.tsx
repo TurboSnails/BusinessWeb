@@ -10,6 +10,8 @@ import { HistoryPanel } from '../features/investment-plan/components/HistoryPane
 import { ImportStartReviewPanel } from '../features/investment-plan/components/ImportStartReviewPanel'
 import { MigrationPreviewPanel } from '../features/investment-plan/components/MigrationPreview'
 import { PlanWizard } from '../features/investment-plan/components/PlanWizard'
+import { PortfolioView } from '../features/investment-plan/components/PortfolioView'
+import { loadLocal as loadLocalCandidates } from '../features/candidates/store'
 import { ReviewFlow } from '../features/investment-plan/components/ReviewFlow'
 import { peekStartReview } from '../features/investment-plan/migration'
 import { createEmptyPlan, PLAN_KEYS } from '../features/investment-plan/types'
@@ -56,6 +58,8 @@ export default function MyPlan(): JSX.Element {
   }, [])
 
   const startReview = peekStartReview(storage)
+  // 候选池只读本机缓存（候选池页负责云同步），不发网络请求
+  const [candidates] = useState(loadLocalCandidates)
 
   const ownerSynced = useMemo(() => {
     if (!storage) return false
@@ -357,7 +361,12 @@ export default function MyPlan(): JSX.Element {
               today={today}
               now={new Date().toISOString()}
               onPatch={doPatch}
+              candidates={candidates}
             />
+          </details>
+          <details className="ip-details">
+            <summary>组合视图：币种与市场敞口</summary>
+            <PortfolioView doc={snapshot.document} />
           </details>
           <details className="ip-details">
             <summary>检查日与定投备忘</summary>

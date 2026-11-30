@@ -7,6 +7,8 @@ import { selectAllocation } from '../selectors'
 import type { Allocation, Day, Instant, Mark, PlanDocument, ResearchPosition } from '../types'
 import { DEFAULT_RELATIVE_BAND_BPS } from '../types'
 import { bandLabel, dataLabel, FX_HINT, writeReasonLabel } from '../uiLabels'
+import type { CandidateItem } from '../../candidates/validation'
+import { CandidateLinkField, ExposureFields, linkCandidate } from './HoldingFields'
 
 function freshId(prefix: string): string {
   return `${prefix}-${crypto.randomUUID?.() ?? Date.now()}`
@@ -54,11 +56,14 @@ export function AllocationEditor({
   today,
   now,
   onPatch,
+  candidates = [],
 }: {
   doc: PlanDocument
   today: Day
   now: Instant
   onPatch: PlanPatchFn
+  /** 本机候选池（只读），研究持仓「关联候选」用 */
+  candidates?: CandidateItem[]
 }): JSX.Element {
   const view = selectAllocation(doc, today)
   const [mode, setMode] = useState<'rows' | 'total'>(doc.coreTotalOnly && !doc.core.length ? 'total' : 'rows')
@@ -216,7 +221,7 @@ export function AllocationEditor({
 
   const updateRowFields = async (
     id: string,
-    fields: Partial<Pick<Allocation, 'label' | 'targetBps' | 'relativeBandBps' | 'riskTags'>>,
+    fields: Partial<Pick<Allocation, 'label' | 'targetBps' | 'relativeBandBps' | 'riskTags' | 'exposure'>>,
   ): Promise<void> => {
     setRowError(e => {
       const next = { ...e }
@@ -443,6 +448,22 @@ export function AllocationEditor({
     )
   }
 
+  const updateResearchRow = async (id: string, change: (row: ResearchPosition) => ResearchPosition): Promise<void> => {
+    setResearchRowError(e => {
+      const next = { ...e }
+      delete next[id]
+      return next
+    })
+    const r = await onPatch(
+      latest => ({
+        ...latest,
+        research: latest.research.map(row => (row.id === id ? change(row) : row)),
+      }),
+      doc.localRevision,
+    )
+    if (!r.ok) setResearchRowError(e => ({ ...e, [id]: writeReasonLabel(r.reason ?? 'invalid') }))
+  }
+
   return (
     <section className="ip-alloc" aria-labelledby="ip-alloc-title">
       <h2 id="ip-alloc-title" className="ip-h2">配置类别与市值</h2>
@@ -619,6 +640,7 @@ export function AllocationEditor({
                       }}
                     />
                   </label>
+                  <ExposureFields row={row} onChange={exposure => void updateRowFields(row.id, { exposure })} />
                   <p className="ip-muted">状态：{bandLabel(view.rows.find(r => r.id === row.id)?.band ?? 'unknown')}</p>
                   {rowError[row.id] && (
                     <p className="ip-error" role="alert">
@@ -681,6 +703,13 @@ export function AllocationEditor({
                 <button type="button" className="tool-btn ip-btn" onClick={() => void saveResearchMark(row.id)}>
                   保存本条市值
                 </button>
+                <CandidateLinkField
+                  row={row}
+                  candidates={candidates}
+                  today={today}
+                  onLink={item => void updateResearchRow(row.id, r => linkCandidate(r, item))}
+                />
+                <ExposureFields row={row} onChange={exposure => void updateResearchRow(row.id, r => ({ ...r, exposure }))} />
                 {researchRowError[row.id] && (
                   <p className="ip-error" role="alert">
                     {researchRowError[row.id]}
