@@ -95,6 +95,15 @@ describe('研究中页签', () => {
     expect(screen.queryByTestId('lab-cards')).toBeNull()
   })
 
+  it('总览顶部有综合排名与监控两个入口', () => {
+    renderPage()
+    const start = screen.getByTestId('lab-start')
+    expect(within(start).getByTestId('lab-start-rank').textContent).toContain('综合排名')
+    expect(within(start).getByTestId('lab-start-monitor').textContent).toContain(`${MONITOR_RECORDS.length} 条`)
+    fireEvent.click(screen.getByTestId('lab-start-rank'))
+    expect(screen.getByRole('tab', { name: '综合排名' }).getAttribute('aria-selected')).toBe('true')
+  })
+
   it('旧链接 #lab-xxx 直接打开对应页签；?tab= 可分享', () => {
     renderPage('/invest/strategy-lab#lab-late-cycle')
     expect(screen.getByRole('tab', { name: /^防下跌/ }).getAttribute('aria-selected')).toBe('true')

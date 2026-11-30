@@ -350,6 +350,26 @@ export default function StrategyLab(): JSX.Element {
       <div className="ss-body lab-panel" ref={panelRef} role="tabpanel" aria-label={TAB_LABEL[tab]} data-testid={`lab-panel-${tab}`}>
         {tab === 'monitor' ? <StrategyMonitor /> : tab === 'map' ? <ResearchMap /> : tab === 'summary' ? <StrategySummary /> : tab === 'rank' ? <StrategyRanking /> : tab === 'overview' ? (
           <>
+            <section className="lab-overview" aria-labelledby="lab-start-title" data-testid="lab-start">
+              <h2 id="lab-start-title" className="lab-overview__title">先看这两页</h2>
+              <p className="lab-overview__hint">研究有上百项，拿来投资时最有用的是这两页：哪些策略靠得住，以及正在前推的记录走到哪了。</p>
+              <ol className="lab-rcards">
+                <li className="lab-rcard">
+                  <button type="button" className="lab-rcard__btn" onClick={() => go('rank')} data-testid="lab-start-rank">
+                    <span className="lab-rcard__title">综合排名</span>
+                    <span className="lab-rcard__summary">全部策略按稳健、逻辑、回测、可执行排成基准 / A / B / C / D 五档，每行附关键数字与出处，并给出只留一层降仓的示例组合。</span>
+                    <span className="lab-rcard__go" aria-hidden="true">查看 →</span>
+                  </button>
+                </li>
+                <li className="lab-rcard">
+                  <button type="button" className="lab-rcard__btn" onClick={() => go('monitor')} data-testid="lab-start-monitor">
+                    <span className="lab-rcard__title">监控</span>
+                    <span className="lab-rcard__summary">{MONITOR_RECORD_COUNT} 条影子 / 前推记录是否按时更新、离判定还差什么、哪天复核。历史只能证伪，是否成立看这里的新数据。</span>
+                    <span className="lab-rcard__go" aria-hidden="true">查看 →</span>
+                  </button>
+                </li>
+              </ol>
+            </section>
             <section className="lab-overview" aria-labelledby="lab-all-title">
               <h2 id="lab-all-title" className="lab-overview__title">全部研究</h2>
               <p className="lab-overview__hint">通过、部分成立、审计与核查的在上，不通过的在下，各自按日期从新到旧。点卡片看完整研究。</p>
