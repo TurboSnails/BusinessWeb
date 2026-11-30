@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadCompanies, type Company } from './companies'
+import { scenarioPriceText } from './scenarioPrice'
 
 const directory = 'public/research/hk-2026-10-07'
 const read = (name: string) => JSON.parse(readFileSync(resolve(directory, name), 'utf8'))
@@ -41,11 +42,11 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
       const c = companies.find(x => x.code === code)!
       expect(c.auto, code).toBeFalsy()
       expect(c.scenarios, code).toHaveLength(3)
-      expect(c.scenarios!.every(s => s.price.includes('[MISSING]')), code).toBe(true)
+      expect(c.scenarios!.every(s => scenarioPriceText(s.price).includes('[MISSING]')), code).toBe(true)
       expect(c.rating, code).not.toMatch(/^未估值/)
     }
     for (const c of screened) {
-      expect(c.scenarios?.some(s => /\d/.test(s.price) && !/MISSING/.test(s.price)) ?? false).toBe(false)
+      expect(c.scenarios?.some(s => /\d/.test(scenarioPriceText(s.price)) && !/MISSING/.test(scenarioPriceText(s.price))) ?? false).toBe(false)
       expect(c.rating).toMatch(/^未估值/)
     }
   })
@@ -76,9 +77,9 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
       const model = models[company.code]
       expect(model.certified).toBe(false)
       expect(model.independentMethodsClosed).toBe(false)
-      const prices = company.scenarios?.map(s => Number((s.price.match(/[0-9][0-9,]*(?:\.[0-9]+)?/) || [''])[0].replace(/,/g, '')))
-      const allMissing = company.scenarios?.every(s => s.price.includes('[MISSING]'))
-      const allDraftIncreasing = company.scenarios?.every(s => s.price.includes('估值初稿')) && prices![0] < prices![1] && prices![1] < prices![2]
+      const prices = company.scenarios?.map(s => Number((scenarioPriceText(s.price).match(/[0-9][0-9,]*(?:\.[0-9]+)?/) || [''])[0].replace(/,/g, '')))
+      const allMissing = company.scenarios?.every(s => scenarioPriceText(s.price).includes('[MISSING]'))
+      const allDraftIncreasing = company.scenarios?.every(s => scenarioPriceText(s.price).includes('估值初稿')) && prices![0] < prices![1] && prices![1] < prices![2]
       const unresolvedLoss = ['00881', '00960', '01997', '03323', '03690', '09888'].includes(company.code)
       expect(allMissing || allDraftIncreasing || unresolvedLoss).toBe(true)
       if (model.numericDraft) {

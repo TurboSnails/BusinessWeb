@@ -328,7 +328,9 @@ export function researchSummary(c, lynch) {
   const priceDate = refresh?.priceDate ?? (String(priceText ?? '').match(/20\d{2}-\d{2}-\d{2}/)?.[0] ?? null)
   let band = null
   const named = n => c.scenarios?.find(s => n.test(s.name))?.price
-  const fromScen = [named(/悲观|熊|Bear/i), named(/基准|中性|Base/i), named(/乐观|牛|Bull/i)].map(p => (p ? nums(p)[0] : undefined))
+  // 情景价是结构化对象（src/data/scenarioPrice.ts：status ok 才有数，区间取下限）；旧版字符串取第一个数字
+  const scenNum = p => (p && typeof p === 'object' ? (p.status === 'ok' && isNum(p.value) ? p.value : undefined) : p ? nums(p)[0] : undefined)
+  const fromScen = [named(/悲观|熊|Bear/i), named(/基准|中性|Base/i), named(/乐观|牛|Bull/i)].map(scenNum)
   const scenText = metric(SCEN_RE)
   const fromMetric = scenText && !/市值/.test(scenText) ? nums(scenText) : []
   const triple = fromScen.every(isNum) ? fromScen : fromMetric.length === 3 ? fromMetric : null

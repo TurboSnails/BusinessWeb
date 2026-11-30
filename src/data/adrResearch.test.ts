@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadCompanies, type Company } from './companies'
+import { scenarioPriceText } from './scenarioPrice'
 
 const directory = 'public/research/adr-2026-10-07'
 const read = (name: string) => JSON.parse(readFileSync(resolve(directory, name), 'utf8'))
@@ -25,7 +26,7 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
       expect(company.headline).toContain(row.judgment)
       expect(company.scenarios).toHaveLength(3)
       // 估值初稿覆盖层给出数字情景价的公司有条件研究门槛（带「不是已认证买入区」声明）；其余仍为 [MISSING]
-      const hasDraftPrice = company.scenarios?.every(sc => sc.price.includes('估值初稿'))
+      const hasDraftPrice = company.scenarios?.every(sc => scenarioPriceText(sc.price).includes('估值初稿'))
       expect(company.discipline?.zone).toContain(hasDraftPrice ? '不是已认证买入区' : '[MISSING]')
       // 盈亏比文字必须写明未认证：估值初稿为「估值初稿（未认证）…」，无情景价的初稿为「…不认证可交易赔率」，旧页为「…未完成认证」
       expect(company.ratioNote).toMatch(/未完成认证|估值初稿（未认证）|不认证/)
@@ -81,9 +82,9 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
       expect(model.certified).toBe(false)
       expect(model.independentMethodsClosed).toBe(false)
       // 情景价要么全为 [MISSING]，要么全部标注（估值初稿）且三档递增（2026-10-20 覆盖层）
-      const prices = company.scenarios?.map(sc => Number((sc.price.match(/[0-9][0-9,]*(?:\.[0-9]+)?/) || [''])[0].replace(/,/g, '')))
-      const allMissing = company.scenarios?.every(sc => sc.price.includes('[MISSING]'))
-      const allDraftIncreasing = company.scenarios?.every(sc => sc.price.includes('估值初稿')) && prices![0] < prices![1] && prices![1] < prices![2]
+      const prices = company.scenarios?.map(sc => Number((scenarioPriceText(sc.price).match(/[0-9][0-9,]*(?:\.[0-9]+)?/) || [''])[0].replace(/,/g, '')))
+      const allMissing = company.scenarios?.every(sc => scenarioPriceText(sc.price).includes('[MISSING]'))
+      const allDraftIncreasing = company.scenarios?.every(sc => scenarioPriceText(sc.price).includes('估值初稿')) && prices![0] < prices![1] && prices![1] < prices![2]
       expect(allMissing || allDraftIncreasing).toBe(true)
       if (model.numericDraft) {
         expect(model.bear).toBeLessThan(model.base)
@@ -100,7 +101,7 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(sofi.auto).toBe(false)
     expect(sofi.rating).toBe('观察')
     expect(sofi.scenarios?.map(s => s.name)).toEqual(['悲观', '基准', '乐观'])
-    expect(sofi.scenarios?.map(s => s.price)).toEqual(['$8', '$19', '$28'])
+    expect(sofi.scenarios?.map(s => scenarioPriceText(s.price))).toEqual(['$8', '$19', '$28'])
     expect(sofi.discipline?.zone).toContain('$11.7')
     // 行情每日刷新：按当前价格锚点复算赔率，而不是锁定某一天的价格
     const sofiPrice = Number(metric('SOFI', '价格锚点').match(/US\$([\d.]+)/)?.[1])

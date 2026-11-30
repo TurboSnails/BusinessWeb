@@ -1,4 +1,6 @@
 import type { Company } from './companies'
+// 带扩展名：本文件也被 scripts/collect-market-refresh.mjs 在 Node 里直接加载
+import { scenarioPoint, type ScenarioPrice } from './scenarioPrice.ts'
 
 export interface MarketRefreshQuote {
   price: number
@@ -66,14 +68,11 @@ export function applyCompanyMarketRefresh(company: Company, quote?: MarketRefres
   // 估值初稿：10-07 起 A 股逐家复核页、2026-10-20 起港股／ADR 覆盖层，情景价都带「（估值初稿）」后缀；
   // 港股／ADR 覆盖层的口径行还以「估值初稿（未认证）」开头（情景价全为 MISSING 的初稿靠它识别）。
   // 它们不是旧研究，不能被说成「旧情景未重估」；价格变动时机械复算相对现价与盈亏比，评级仍按生成日价格判定。
-  const draftScenarios = Boolean(company.scenarios?.length) && company.scenarios!.every(sc => /（估值初稿）\s*$/.test(sc.price))
+  const draftScenarios = Boolean(company.scenarios?.length) && company.scenarios!.every(sc => sc.price.status === 'ok' && sc.price.note === '估值初稿')
   const draft = draftScenarios || Boolean(company.pitfalls?.some(p => p.startsWith('估值初稿（未认证）')))
   // 带「（估值初稿）」后缀的价格只在覆盖层（draft）下解析；A 股 10-07 估值初稿沿用原行为，由既有测试锁定为「不认证赔率」
-  const scenarioPrice = (text: string) => {
-    const match = text.trim().match(/^(?:US\$|HK\$|CNY|USD|HKD|\$)?\s*([\d,]+(?:\.\d+)?)\s*(?:元|美元|港元)?$/)
-      ?? (draft ? text.trim().match(/^(?:US\$|HK\$|CNY|USD|HKD|\$)?\s*([\d,]+(?:\.\d+)?)\s*(?:元|美元|港元)?\s*（估值初稿）$/) : null)
-    return match ? Number(match[1].replace(/,/g, '')) : null
-  }
+  // 单一每股价且没有括注；括注只认「估值初稿」且仅在覆盖层下（与结构化之前按原文匹配的规则一致）
+  const scenarioPrice = (p: ScenarioPrice) => (!p.note || (draft && p.note === '估值初稿') ? scenarioPoint(p) : null)
   const bear = company.scenarios?.find(s => /悲观|熊市/.test(s.name))
   const base = company.scenarios?.find(s => /基准|中性/.test(s.name))
   const bearPrice = bear ? scenarioPrice(bear.price) : null

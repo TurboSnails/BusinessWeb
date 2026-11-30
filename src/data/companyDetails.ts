@@ -3,6 +3,7 @@
 // 情景价、概率与期望收益均为研究假设，不是目标价，也不是历史回测胜率。
 import type { Company, Market } from './companies'
 import { parseDetails, mergeDetails } from './detailParser'
+import { scenarioAmount } from './scenarioPrice'
 
 const manual: Record<string, Partial<Company>> = {
   'us:PEP': {
@@ -46,9 +47,9 @@ const manual: Record<string, Partial<Company>> = {
       '规模采购与分销密度；但护城河正被北美需求走弱与健康化趋势侵蚀',
     ],
     scenarios: [
-      { name: '悲观', prob: '25%', assumption: 'FY27E EPS 8.65（低于共识）：北美销量继续下滑、利润率未修复、去杠杆压力', multiple: '13.3×', price: '$115', change: '−10%', trigger: '北美饮料销量连续第五个季度负增长；核心营业利润率跌破 16%' },
-      { name: '基准', prob: '50%', assumption: 'FY27E EPS 8.96（共识）', multiple: '15.5×', price: '$139', change: '+8%', trigger: '北美企稳、国际维持双位数、核心 EPS +4%~6% 兑现' },
-      { name: '乐观', prob: '25%', assumption: 'FY27E EPS 9.30', multiple: '17.0×', price: '$158', change: '+23%', trigger: '北美销量转正 + 利润率修复 + 利率回落带动高息股重估' },
+      { name: '悲观', prob: '25%', assumption: 'FY27E EPS 8.65（低于共识）：北美销量继续下滑、利润率未修复、去杠杆压力', multiple: '13.3×', price: scenarioAmount(115, 'USD'), change: '−10%', trigger: '北美饮料销量连续第五个季度负增长；核心营业利润率跌破 16%' },
+      { name: '基准', prob: '50%', assumption: 'FY27E EPS 8.96（共识）', multiple: '15.5×', price: scenarioAmount(139, 'USD'), change: '+8%', trigger: '北美企稳、国际维持双位数、核心 EPS +4%~6% 兑现' },
+      { name: '乐观', prob: '25%', assumption: 'FY27E EPS 9.30', multiple: '17.0×', price: scenarioAmount(158, 'USD'), change: '+23%', trigger: '北美销量转正 + 利润率修复 + 利率回落带动高息股重估' },
     ],
     discipline: {
       zone: '旧研究区间 $116–124 基于 FY27E EPS 8.96；Q3 指引下调后暂停沿用，待依据新报价和盈利假设重新认证',
@@ -107,9 +108,9 @@ const manual: Record<string, Partial<Company>> = {
       '正在瓦解的部分：Blue Buffalo（80 亿美元收购）已减值 15 亿商誉，公司 10-Q 点名 Blue Buffalo 与 Progresso 品牌仍有覆盖度下降风险',
     ],
     scenarios: [
-      { name: '熊市', prob: '30%', assumption: '宠物/品牌再度减值、销量继续下滑、股息削减一半；FY28 EPS $2.85', multiple: '9×', price: '$25.5', change: '−24.2%（含股息 −22.4%）', trigger: '有机销售连续三个季度低于 −2%；股息削减；核心品牌再减记' },
-      { name: '基准', prob: '50%', assumption: '成本节省兑现、有机销售持平、宠物见底、股息维持；FY28 EPS $3.15', multiple: '11×', price: '$34.7', change: '+2.9%（含股息 +13.8%）', trigger: '成本节省进度 ≥7.5 亿，连续两个季度无新增减值' },
-      { name: '牛市', prob: '20%', assumption: '有机销售回正、宠物企稳、倍率修复；FY28 EPS $3.35', multiple: '13×', price: '$43.6', change: '+29.4%（含股息 +40.3%）', trigger: '北美宠物有机销售连续两个季度回到 0% 以上' },
+      { name: '熊市', prob: '30%', assumption: '宠物/品牌再度减值、销量继续下滑、股息削减一半；FY28 EPS $2.85', multiple: '9×', price: scenarioAmount(25.5, 'USD'), change: '−24.2%（含股息 −22.4%）', trigger: '有机销售连续三个季度低于 −2%；股息削减；核心品牌再减记' },
+      { name: '基准', prob: '50%', assumption: '成本节省兑现、有机销售持平、宠物见底、股息维持；FY28 EPS $3.15', multiple: '11×', price: scenarioAmount(34.7, 'USD'), change: '+2.9%（含股息 +13.8%）', trigger: '成本节省进度 ≥7.5 亿，连续两个季度无新增减值' },
+      { name: '牛市', prob: '20%', assumption: '有机销售回正、宠物企稳、倍率修复；FY28 EPS $3.35', multiple: '13×', price: scenarioAmount(43.6, 'USD'), change: '+29.4%（含股息 +40.3%）', trigger: '北美宠物有机销售连续两个季度回到 0% 以上' },
     ],
     discipline: {
       zone: '$30–33（对应 FY27E PE 9.7–10.7×，股息率 7.4%–8.2%）；现价 33.66 略高于区间上沿',
@@ -153,9 +154,9 @@ const manual: Record<string, Partial<Company>> = {
     ],
     growth: ['评级交易收入受发债窗口影响，不能永久化；需分开判断 Mobility 口径和内生收入', '指数资产挂钩费和数据业务是更稳定的增长来源'],
     scenarios: [
-      { name: '悲观', assumption: '发债与指数资产增长显著减速，估值压缩', price: '$352', change: '−12.5%', trigger: '债券发行量和评级交易收入明显下降' },
-      { name: '基准', assumption: '正常化 EPS $19.00', multiple: '27×', price: '$513', change: '+27.5%', trigger: '发行与指数挂钩费维持，回购推高每股价值' },
-      { name: '乐观', assumption: '发行周期与数据业务同时超预期', price: '$608', change: '+51.1%', trigger: '数据业务增长加速 + 发行景气延续' },
+      { name: '悲观', assumption: '发债与指数资产增长显著减速，估值压缩', price: scenarioAmount(352, 'USD'), change: '−12.5%', trigger: '债券发行量和评级交易收入明显下降' },
+      { name: '基准', assumption: '正常化 EPS $19.00', multiple: '27×', price: scenarioAmount(513, 'USD'), change: '+27.5%', trigger: '发行与指数挂钩费维持，回购推高每股价值' },
+      { name: '乐观', assumption: '发行周期与数据业务同时超预期', price: scenarioAmount(608, 'USD'), change: '+51.1%', trigger: '数据业务增长加速 + 发行景气延续' },
     ],
     discipline: {
       zone: '现价赔率已成立（Base/Bear 2.20×），条件是发行和指数资产增长不显著减速',
@@ -181,9 +182,9 @@ const manual: Record<string, Partial<Company>> = {
     thesis: ['估值已被腰斩，Base 上行 31.4%', '诊断 +12%、畜牧 +11% 提供部分对冲'],
     growth: ['美国伴侣动物收入 −11%、皮肤科组合 −16%，诊断和畜牧仅部分对冲', '杠杆抬高 ROE，不能只看高回报率'],
     scenarios: [
-      { name: '悲观', assumption: '正常化 EPS $5.80；美国宠物就诊、净价和份额继续恶化', multiple: '11×', price: '$63.8', change: '−10.6%', trigger: '美国伴侣动物收入继续下滑，皮肤科组合被竞争者侵蚀' },
-      { name: '基准', assumption: '正常化 EPS $6.25；指引守住、2027 恢复中个位数增长', multiple: '15×', price: '$93.8', change: '+31.4%', trigger: '指引兑现，宠物就诊量环比稳定' },
-      { name: '乐观', assumption: '正常化 EPS $6.80；伴侣动物恢复，诊断/畜牧及新品接力', multiple: '18×', price: '$122.4', change: '+71.6%', trigger: '伴侣动物恢复 + 新品放量' },
+      { name: '悲观', assumption: '正常化 EPS $5.80；美国宠物就诊、净价和份额继续恶化', multiple: '11×', price: scenarioAmount(63.8, 'USD'), change: '−10.6%', trigger: '美国伴侣动物收入继续下滑，皮肤科组合被竞争者侵蚀' },
+      { name: '基准', assumption: '正常化 EPS $6.25；指引守住、2027 恢复中个位数增长', multiple: '15×', price: scenarioAmount(93.8, 'USD'), change: '+31.4%', trigger: '指引兑现，宠物就诊量环比稳定' },
+      { name: '乐观', assumption: '正常化 EPS $6.80；伴侣动物恢复，诊断/畜牧及新品接力', multiple: '18×', price: scenarioAmount(122.4, 'USD'), change: '+71.6%', trigger: '伴侣动物恢复 + 新品放量' },
     ],
     discipline: {
       zone: '首次介入条件：美国伴侣动物收入、宠物就诊量与皮肤科/寄生虫药至少有一个季度环比稳定；否则 Bear 仍可能下移',
@@ -216,9 +217,9 @@ const manual: Record<string, Partial<Company>> = {
       'FY2027 指引上调 $0.40；7 月股息上调 15% 至 $0.94/股（连续第 10 年上调）',
     ],
     scenarios: [
-      { name: '悲观', assumption: '正常化 EPS $36.00：品牌药降价加速、GLP-1 季度波动破坏全年指引、Wellverse 分拆执行风险、CVS 合同不确定', multiple: '19.0×', price: '$684', change: '−22.8%', trigger: 'GLP-1 分销增速骤降；品牌药降价超预期' },
-      { name: '基准', assumption: '正常化 EPS $45.00：FY27 指引兑现、H2 投入在 FY28 见回报、分拆顺利', multiple: '22.0×', price: '$990', change: '+11.7%', trigger: '调整后 EPS 中值 $44.60 兑现' },
-      { name: '乐观', assumption: '正常化 EPS $49.00：肿瘤维持 20%+ 增长、Precision Medicine 整合顺利、GLP-1 超预期、FY28 EPS +15%', multiple: '25.0×', price: '$1,225', change: '+38.2%', trigger: '肿瘤与多专科维持 20%+，FY28 EPS 增长 15%+' },
+      { name: '悲观', assumption: '正常化 EPS $36.00：品牌药降价加速、GLP-1 季度波动破坏全年指引、Wellverse 分拆执行风险、CVS 合同不确定', multiple: '19.0×', price: scenarioAmount(684, 'USD'), change: '−22.8%', trigger: 'GLP-1 分销增速骤降；品牌药降价超预期' },
+      { name: '基准', assumption: '正常化 EPS $45.00：FY27 指引兑现、H2 投入在 FY28 见回报、分拆顺利', multiple: '22.0×', price: scenarioAmount(990, 'USD'), change: '+11.7%', trigger: '调整后 EPS 中值 $44.60 兑现' },
+      { name: '乐观', assumption: '正常化 EPS $49.00：肿瘤维持 20%+ 增长、Precision Medicine 整合顺利、GLP-1 超预期、FY28 EPS +15%', multiple: '25.0×', price: scenarioAmount(1225, 'USD', { fmt: { group: true } }), change: '+38.2%', trigger: '肿瘤与多专科维持 20%+，FY28 EPS 增长 15%+' },
     ],
     discipline: {
       zone: '复算赔率 0.51×，未达约 2:1；按页内 Base $990、Bear $684，价格降到约 $786 以下才达到 2:1（(990−P)/(P−684)=2），或 FY28 指引确认后上调 Base 再评估',
@@ -250,9 +251,9 @@ const manual: Record<string, Partial<Company>> = {
     ],
     thesis: ['Dupixent 是高质量核心增长引擎；Sanofi Development Balance 已在 Q2 全额偿还，Q3 起合作收入不再被冲减', '资本结构强（方向性结论；未将二手“净现金”精确数额作为模型事实）'],
     scenarios: [
-      { name: '悲观', assumption: '正常化 EPS $56.0：EYLEA 系列净价/份额恶化，眼科侵蚀快于新产品贡献', multiple: '12.5×', price: '$700', change: '−12.3%', trigger: 'EYLEA HD 无法守住净价和份额' },
-      { name: '基准', assumption: '正常化 EPS $60.0：Dupixent 延续高增长，EYLEA HD 部分对冲传统 EYLEA 下滑，协同收入恢复完整确认', multiple: '16.0×', price: '$960', change: '+20.3%', trigger: 'Dupixent 高增 + 眼科合计降幅收窄' },
-      { name: '乐观', assumption: '正常化 EPS $72.0：Dupixent、管线与新适应症兑现，眼科合计销售稳定', multiple: '18.0×', price: '$1,296', change: '+62.4%', trigger: '眼科合计企稳 + 管线兑现' },
+      { name: '悲观', assumption: '正常化 EPS $56.0：EYLEA 系列净价/份额恶化，眼科侵蚀快于新产品贡献', multiple: '12.5×', price: scenarioAmount(700, 'USD'), change: '−12.3%', trigger: 'EYLEA HD 无法守住净价和份额' },
+      { name: '基准', assumption: '正常化 EPS $60.0：Dupixent 延续高增长，EYLEA HD 部分对冲传统 EYLEA 下滑，协同收入恢复完整确认', multiple: '16.0×', price: scenarioAmount(960, 'USD'), change: '+20.3%', trigger: 'Dupixent 高增 + 眼科合计降幅收窄' },
+      { name: '乐观', assumption: '正常化 EPS $72.0：Dupixent、管线与新适应症兑现，眼科合计销售稳定', multiple: '18.0×', price: scenarioAmount(1296, 'USD', { fmt: { group: true } }), change: '+62.4%', trigger: '眼科合计企稳 + 管线兑现' },
     ],
     discipline: {
       zone: '约 $760 以下，或眼科合计降幅收窄、Dupixent 延续高增，使 Base/Bear 升至约 2:1',
@@ -279,9 +280,9 @@ const manual: Record<string, Partial<Company>> = {
     ],
     thesis: ['会员制卡费、消费与净利息收入带来高质量收入；2.0% 核销率显著优于同业 COF', 'Base：正常化 EPS $17.60 × 18.0× PE = $316.8'],
     scenarios: [
-      { name: '悲观', assumption: '信用成本回归、白金卡权益投入拖累利润率', price: '$229.4', change: '−25.5%', trigger: '核销率上升、费用增速持续高于收入' },
-      { name: '基准', assumption: '正常化 EPS $17.60', multiple: '18.0×', price: '$316.8', change: '+2.8%', trigger: '指引 EPS $17.30–17.90 兑现' },
-      { name: '乐观', assumption: '卡费增长加速、权益成本趋稳', price: '$400.0', change: '+29.8%', trigger: '卡费增速加速 + 拨备保持低位' },
+      { name: '悲观', assumption: '信用成本回归、白金卡权益投入拖累利润率', price: scenarioAmount(229.4, 'USD'), change: '−25.5%', trigger: '核销率上升、费用增速持续高于收入' },
+      { name: '基准', assumption: '正常化 EPS $17.60', multiple: '18.0×', price: scenarioAmount(316.8, 'USD'), change: '+2.8%', trigger: '指引 EPS $17.30–17.90 兑现' },
+      { name: '乐观', assumption: '卡费增长加速、权益成本趋稳', price: scenarioAmount(400, 'USD', { fmt: { dp: 1 } }), change: '+29.8%', trigger: '卡费增速加速 + 拨备保持低位' },
     ],
     discipline: {
       zone: '笔记中的买入价位 $310、分段止盈 $340–375；研究页给出的现价赔率不成立，待价格回落或权益成本趋稳',
@@ -308,9 +309,9 @@ const manual: Record<string, Partial<Company>> = {
     ],
     thesis: ['北美大账户和 E&S 财产险主动收缩，短期牺牲保费，不能误读为承保竞争力下降', 'Base：正常化 EPS $29 × 12× PE = $348'],
     scenarios: [
-      { name: '悲观', assumption: '软市场深化、准备金压力', price: '$252', change: '−24.6%', trigger: '综合成本率明显上升；长尾责任险准备金不足' },
-      { name: '基准', assumption: '正常化 EPS $29', multiple: '12×', price: '$348', change: '+4.2%', trigger: '价格纪律维持，缩量被其他业务补偿' },
-      { name: '乐观', assumption: '价格环境好转，国际与个人险增长', price: '$442', change: '+32.3%', trigger: '软市场结束 + 国际业务增长加速' },
+      { name: '悲观', assumption: '软市场深化、准备金压力', price: scenarioAmount(252, 'USD'), change: '−24.6%', trigger: '综合成本率明显上升；长尾责任险准备金不足' },
+      { name: '基准', assumption: '正常化 EPS $29', multiple: '12×', price: scenarioAmount(348, 'USD'), change: '+4.2%', trigger: '价格纪律维持，缩量被其他业务补偿' },
+      { name: '乐观', assumption: '价格环境好转，国际与个人险增长', price: scenarioAmount(442, 'USD'), change: '+32.3%', trigger: '软市场结束 + 国际业务增长加速' },
     ],
     discipline: {
       zone: '笔记中的买入价位 $341、年增速超过 15% 就暂时卖出；研究页判断现价空间有限，需等待更好的价格',
@@ -350,9 +351,9 @@ const manual: Record<string, Partial<Company>> = {
     ],
     moat: ['万智牌 30+ 年集换式卡牌特许经营，玩家基数与专业店生态形成网络效应，Universes Beyond 联名持续扩容受众', 'IP 组合（D&D、Monopoly、Transformers 等）与顶级授权（Disney、Nintendo）', '裂缝：Consumer Products 在关税下经营亏损，营业利润 >95% 来自 Wizards，护城河集中在单一 IP'],
     scenarios: [
-      { name: '悲观', prob: '25%', assumption: 'FY27E EPS 5.60（较共识 −14%）：万智牌增速降至个位数、关税侵蚀、娱乐拖累', multiple: '12.5×', price: '$70', change: '−21%', trigger: 'Q3/Q4 万智牌同比降至个位数；Consumer Products 全年经营亏损扩大；杠杆恶化' },
-      { name: '基准', prob: '50%', assumption: 'FY27E EPS 6.51（共识）', multiple: '15×', price: '$98', change: '+11%', trigger: '万智牌维持双位数增长、数字投入削减兑现' },
-      { name: '乐观', prob: '25%', assumption: 'FY27E EPS 7.20：万智牌延续 >17% 复利、塞尔达授权贡献', multiple: '16.5×', price: '$119', change: '+35%', trigger: '万智牌 2027 加速；Consumer Products 利润率回到 8%+' },
+      { name: '悲观', prob: '25%', assumption: 'FY27E EPS 5.60（较共识 −14%）：万智牌增速降至个位数、关税侵蚀、娱乐拖累', multiple: '12.5×', price: scenarioAmount(70, 'USD'), change: '−21%', trigger: 'Q3/Q4 万智牌同比降至个位数；Consumer Products 全年经营亏损扩大；杠杆恶化' },
+      { name: '基准', prob: '50%', assumption: 'FY27E EPS 6.51（共识）', multiple: '15×', price: scenarioAmount(98, 'USD'), change: '+11%', trigger: '万智牌维持双位数增长、数字投入削减兑现' },
+      { name: '乐观', prob: '25%', assumption: 'FY27E EPS 7.20：万智牌延续 >17% 复利、塞尔达授权贡献', multiple: '16.5×', price: scenarioAmount(119, 'USD'), change: '+35%', trigger: '万智牌 2027 加速；Consumer Products 利润率回到 8%+' },
     ],
     discipline: {
       zone: '$78–84（FY27E EPS 6.51 的 12.0–12.9×）；现价 88.17 略高于区间',
@@ -396,9 +397,9 @@ const manual: Record<string, Partial<Company>> = {
     ],
     moat: ['多元化买家结构（首次置业 39%、改善型 36%、活跃成人 25%）；Del Webb 活跃成人品牌', 'BTO 模式带来定价权与低现房库存；严格土地承销使毛利率结构性高于同行；行业本身仍属低壁垒强周期'],
     scenarios: [
-      { name: '悲观', prob: '30%', assumption: 'FY27E EPS 8.60（较共识 −22%）：订单转负、毛利率跌回 23% 以下、激励回升', multiple: '10.5×', price: '$92', change: '−22%', trigger: '利率维持 ≥7.5%；社区数增长停滞；BTO 转型拖累交付量' },
-      { name: '基准', prob: '45%', assumption: 'FY27E EPS 11.03（共识）', multiple: '12×', price: '$134', change: '+13%', trigger: '交付量守住 2.85 万套以上、毛利率维持 24.5%–25%' },
-      { name: '乐观', prob: '25%', assumption: 'FY27E EPS 12.60：毛利率回到 26%、BTO 达 60%、份额提升', multiple: '13.5×', price: '$168', change: '+42%', trigger: '利率回落至 6% 以下、活跃成人业务继续双位数增长' },
+      { name: '悲观', prob: '30%', assumption: 'FY27E EPS 8.60（较共识 −22%）：订单转负、毛利率跌回 23% 以下、激励回升', multiple: '10.5×', price: scenarioAmount(92, 'USD'), change: '−22%', trigger: '利率维持 ≥7.5%；社区数增长停滞；BTO 转型拖累交付量' },
+      { name: '基准', prob: '45%', assumption: 'FY27E EPS 11.03（共识）', multiple: '12×', price: scenarioAmount(134, 'USD'), change: '+13%', trigger: '交付量守住 2.85 万套以上、毛利率维持 24.5%–25%' },
+      { name: '乐观', prob: '25%', assumption: 'FY27E EPS 12.60：毛利率回到 26%、BTO 达 60%、份额提升', multiple: '13.5×', price: scenarioAmount(168, 'USD'), change: '+42%', trigger: '利率回落至 6% 以下、活跃成人业务继续双位数增长' },
     ],
     discipline: {
       zone: '$104–112（FY27E EPS 11.03 的 9.4–10.2×）；现价 118.07 略高于区间上沿',
@@ -426,10 +427,10 @@ const manual: Record<string, Partial<Company>> = {
     duration: '可持续但是“减速的可持续”：一致预期 2026–2028 归母 CAGR 约 23%，低于 2022–2025 的 23–35%，依赖毛利率企稳 + 墨西哥扭亏',
     ratioNote: '盈亏比 = 中性 +17.0% ÷ 悲观 20.4% ≈ 0.83:1，低于本站约 2:1 的门槛，所以“逢低增持”只在 23–26 元核心区成立（按 33.4/22.7 元的中性/悲观价算，约 26 元以下盈亏比才 ≥2:1），现价 28.54 元不满足。12 个月情景：悲观 −20.4% / 中性 +17.0% / 乐观 +48.2% / 极乐观 +95.1%；概率 20% / 45% / 28% / 7%，加权目标约 33.6 元（+17.7%）',
     scenarios: [
-      { name: '悲观', prob: '20%', assumption: '价格战加剧、毛利率跌破 18.5%、墨西哥扭亏延后、EMB 交付不及 10 亿；2027E 归母 17.0 亿', multiple: '12×', price: '22.7 元', change: '−20.4%', trigger: '单季毛利率连续两季 <18.5%' },
-      { name: '中性', prob: '45%', assumption: '毛利率企稳 19.5%、EMB/转向放量、墨西哥盈亏平衡；2027E 归母 20.0 亿', multiple: '15×', price: '33.4 元', change: '+17.0%', trigger: '毛利率不再下行，扣非与营收增速差收敛' },
-      { name: '乐观', prob: '28%', assumption: 'EMB 规模交付、机器人丝杠量产、海外订单加速；2027E 归母 20.0 亿', multiple: '19×', price: '42.3 元', change: '+48.2%', trigger: 'EMB 形成 10 亿级收入' },
-      { name: '极乐观', prob: '7%', assumption: '机器人业务形成实质收入、估值框架切换至“运动控制平台”', multiple: '25×', price: '55.7 元', change: '+95.1%', trigger: '机器人业务大规模兑现' },
+      { name: '悲观', prob: '20%', assumption: '价格战加剧、毛利率跌破 18.5%、墨西哥扭亏延后、EMB 交付不及 10 亿；2027E 归母 17.0 亿', multiple: '12×', price: scenarioAmount(22.7, 'CNY'), change: '−20.4%', trigger: '单季毛利率连续两季 <18.5%' },
+      { name: '中性', prob: '45%', assumption: '毛利率企稳 19.5%、EMB/转向放量、墨西哥盈亏平衡；2027E 归母 20.0 亿', multiple: '15×', price: scenarioAmount(33.4, 'CNY'), change: '+17.0%', trigger: '毛利率不再下行，扣非与营收增速差收敛' },
+      { name: '乐观', prob: '28%', assumption: 'EMB 规模交付、机器人丝杠量产、海外订单加速；2027E 归母 20.0 亿', multiple: '19×', price: scenarioAmount(42.3, 'CNY'), change: '+48.2%', trigger: 'EMB 形成 10 亿级收入' },
+      { name: '极乐观', prob: '7%', assumption: '机器人业务形成实质收入、估值框架切换至“运动控制平台”', multiple: '25×', price: scenarioAmount(55.7, 'CNY'), change: '+95.1%', trigger: '机器人业务大规模兑现' },
     ],
     discipline: {
       zone: '买入 23.0–29.5 元（核心加码区 23–26 元，完成 60–70% 建仓）；重仓区 20–23 元；现价 28.54 处于“可接受但非最优”，可建底仓 20–30%，不追高不满仓',

@@ -49,12 +49,12 @@
   - [ ] 价格一份为准（方案，未做）：以贵州茅台为例，`src/data/companyMarketSnapshot.json`（结构化 price + date + provider，11-27 1472.36）是源，`public/data/cn.json` 价格锚点是它的字符串副本「1,472.36 元（2026-11-27T16:14…）」，`company-valuations/cn.json` `price` 再抄一份（`source: snap-cn`），`dcf-prefill.json` 自己另取（11-30 1465.5，日期和数都不同），`lynch.json` 存由价格算出的 PE。① 主数据（3.1 键）下只留 `companyMarketSnapshot` 一份 `close + closeDate + provider`；② `dcf-prefill` 改读它，确需当日价时写 `live: {price, at}`，不覆盖 close；③ `cn/hk/us/adr.json` 的价格锚点改为渲染时从快照取（3.2 外壳完成后去掉字符串字段）；④ 估值层只存 `priceRef: {key, closeDate}`。验收：同一证券在各文件的价格日期一致，或差异显式标为 `live`。
 - [ ] 3.6 **单位修正**：jixing-table 同行 `dp=3.51`（%）与 `roe=0.0983`（小数）；ths-tab-etf `flow` 单位元、etf-flow `flow_all` 单位亿元；ths-tab-hk `south.history.net` 百万港元只写在注释里；研究档案 `scenarios[].price` 存成「9.3 元」字符串约 3000 处、`"[MISSING]（未认证）"` 579 处。
   - [x] 三方平台三处（2026-12-01，外壳 schemaVersion 2）：`jixing-table` 股息率 `dp` 改存小数（页面 ×100 显示 %）；`etf-flow` 的 `flow_*` / kpi 改存元原值（`asEtfFlow` 换成亿元展示，与 ths-tab-etf 的 flow 同口径）；`ths-tab-hk` 南向 `history` 改存港元原值（页面按亿显示，旧文件读入时 ×1e6）。
-  - [ ] 研究档案 `scenarios[].price` 字符串与 `"[MISSING]（未认证）"` 未动。
+  - [x] 研究档案情景价（2026-12-01）：`src/data/scenarioPrice.ts` 定 `ScenarioPrice {status,value,high?,currency,note?,fmt?}`；`public/data/{cn,hk,us,adr}.json` 3675 处转对象（ok 2934、missing 741），schemaVersion 3；A 股 JSON 研究页与 companyDetails、深度页 `s:` 行经 `detailParser` 结构化；展示一律 `scenarioPriceText` 逐字复现，计算方读 `value`。覆盖层脚本仍按文本生成深度页，读入时解析。
 - [ ] 3.7 **覆盖缺口**：QDII/LOF 场内溢价、IOPV、基金净值日更（L-112 要用）；统一汇率表（dcf-prefill 报 RUB/USD 404，ths-tab-hk 内嵌 0.8558）；分红拆股只覆盖 40 个代码。
 
 ### 第四步：估值对账（依赖 3.1）
 
-- [ ] 4.1 **估值对账层**：同一公司最多 5 个估值来源（研究三情景、DCF 预填、DCF 记录、估值工作台、综合估值草稿）。输出「区间 + 方法权重 + 离散度」，离散度大时降级。验收：两套都有的 333 家里 152 家（46%）一个在现价上、一个在现价下的情况在页面上显式标出（如英伟达 465 对 50、微软 703 对 218）；`priceAlert.ts:102-118` 不再并排给两个锚点而不对账。
+- [x] 4.1 **估值对账层**（2026-12-01）：`src/features/valuation-reconcile/`（`reconcile.ts` 纯函数 + `sources.ts` 收五类来源 + `ReconcileCard`）。公司页「信号分歧」旁挂对账结论并渲染对账卡；候选提醒 `anchorOptions` 先对账再并排列出，方向相反/分歧过大带 `conflictNote`。现算：研究估值 ∩ 自动 DCF 且同币种 322 家，其中 154 家（47.8%） straddling（NVDA 研究 465 vs DCF 50、MSFT 703 vs 218；现价随行情漂移）。离散度 ≤1.3 一致、1.3–2 降档、>2 或方向相反不合成。
 - [ ] 4.2 **紫金 A/H 合理价不一致**：H 股 18.1 港元 vs A 股 25.4 元（约 29.9 港元）。负债 94.5 vs 164.5 亿、投资 17.3 vs 81.7 亿口径不同，折现率按两地分别算。A+H 公司统一用一套财务数据和一个 WACC，H 股价值 = A 股价值 × 汇率。
 - [ ] 4.3 **DCF 方法**：FCF 三种定义统一（美股扣股权激励、港股 A 股不扣、工作台 OCF−CapEx）；中国会计准则利息在筹资活动，FCFF/FCFE 混用；只用年报 → 加 TTM 与最新季报；永续增长一律 2.5% 高于中国 10 年国债 1.6%，按币种取；港股人民币现金流用美债利率折现。
 - [ ] 4.4 **缺失值当 0**：`dcf-prefill.mjs:248/322` `?? 0` 把缺失负债填 0（22 家有利息却负债 0）；12 家合理价为负仍 status ok → 保留 null、标数据不全。

@@ -18,14 +18,20 @@ import { latestDecision } from '../features/candidates/store'
 import { useToolSources } from '../features/candidates/useToolSources'
 import { companySignals } from '../features/signals/companySignals'
 import { ownStage, researchStage } from '../features/signals/maturity'
-import { dcfOf, toolProgress } from '../features/candidates/links'
+import { autoDcfOf, dcfOf, toolProgress } from '../features/candidates/links'
 import SignalSummary from '../components/SignalSummary'
 import { localDay } from '../components/DecisionDialog'
 import { priceAnchorAge } from '../features/dcf/priceAnchor'
 import { buildDcfLink, dcfMarketOf } from '../features/dcf'
 import QuickDcf from '../components/QuickDcf'
 import { CompanyValuationDetail } from '../features/company-valuation/CompanyValuation'
+import { valuationReliability } from '../features/company-valuation/model'
+import { loadDraft } from '../features/comprehensive-valuation/draft'
+import { companyValuationSources } from '../features/valuation-reconcile/sources'
+import { reconcileValuations } from '../features/valuation-reconcile/reconcile'
+import ReconcileCard from '../features/valuation-reconcile/ReconcileCard'
 import { displayMissing } from '../utils/format'
+import { scenarioPriceText, type ScenarioPrice } from '../data/scenarioPrice'
 import { scrubMissing } from '../utils/scrubMissing'
 import { Badge, Card, EmptyState, Page, TableWrap } from '../components/ui'
 import CompanyChartSection from '../features/company-chart/CompanyChartSection'
@@ -173,6 +179,10 @@ export default function CompanyDetail(): JSX.Element {
         return [n, v.toLocaleString(), pct, trigger] as [string, string, string, string]
       })
     : null
+  // 指标「Bear / Base / Bull」拆出的三个数：原文不写币种，按本市场报价币种理解（与情景表同口径）
+  const scenRowScenarios: { name: string; price: ScenarioPrice }[] | undefined = scenRows
+    ? scenRows.map(([name], i) => ({ name, price: { status: 'ok', value: scenNums[i], currency: null, fmt: { sym: 'none', group: true } } }))
+    : undefined
   const pool = [...company.next, ...company.thesis, ...company.risk, ...activeMetrics.map(([l, v]) => `${l}：${v}`)]
   const pick = (re: RegExp): string | undefined => pool.find(t => re.test(t))
   const dz = company.discipline
@@ -184,7 +194,8 @@ export default function CompanyDetail(): JSX.Element {
     ['仓位原则', dz?.position || pick(/仓位|建议仓位|不超过|上限/)],
   ]
   // 缺项时按研究标准补默认条款，并明确标注（不冒充公司专属结论）
-  const bullPrice = company.scenarios?.find(x => x.name === '乐观' || x.name === '牛市')?.price || (scenRows ? `${scenRows[2][1]}` : undefined)
+  const bullScenario = company.scenarios?.find(x => x.name === '乐观' || x.name === '牛市')
+  const bullPrice = (bullScenario && scenarioPriceText(bullScenario.price)) || (scenRows ? `${scenRows[2][1]}` : undefined)
   const std = '（按研究标准默认条款）'
   if (!discipline[2][1]) discipline[2][1] = `${bullPrice ? `接近乐观情景价 ${bullPrice}，` : ''}或盈利预期不再改善、赔率变差时分批处理${std}`
   if (!discipline[4][1] && /观察|回避|暂不|等待|不追|谨慎/.test(company.rating)) discipline[4][1] = `赔率未达约 2:1，按研究标准只放候选池跟踪，不建仓${std}`
@@ -215,7 +226,7 @@ export default function CompanyDetail(): JSX.Element {
     price,
     priceDate: priceAge?.date,
     priceStale: priceAge?.stale,
-    scenarios: company.scenarios ?? scenRows?.map(([name, value]) => ({ name, price: value })),
+    scenarios: company.scenarios ?? scenRowScenarios,
     dcf: dcfSummary,
     lynch: lynchInfo && { type: lynchInfo.t, attention: lynchInfo.r, moat: lynchInfo.m ? `护城河财务证据 ${lynchInfo.m.s}/${lynchInfo.m.n} 项通过` : undefined },
     lynchStatus,
@@ -232,7 +243,7 @@ export default function CompanyDetail(): JSX.Element {
   const scenarioAsOf = dateOf(company.marketRefresh?.originalAsOf)
     || (company.asOf?.startsWith('行情 ') ? undefined : dateOf(company.asOf))
   const researchLabel = researchSourceLabel(scenarioAsOf)
-  const researchScenarios = company.scenarios ?? scenRows?.map(([name, value]) => ({ name, price: value }))
+  const researchScenarios = company.scenarios ?? scenRowScenarios
   // 头部可能用综合估值，信号表 / K 线 / 研究价位刻度用原研究情景：两套方向相反时进「信号分歧」
   const headerBundle = resolveHeaderScenarioBundle({
     valuation: company.valuation,
@@ -249,6 +260,30 @@ export default function CompanyDetail(): JSX.Element {
     researchPrice: price,
     researchLabel,
   })
+  // 估值对账（TODO 4.1）：研究三情景 / 自动 DCF / 本人 DCF / 工作台 / 综合草稿，方向相反时进「信号分歧」
+  const today = localDay()
+  const autoDcf = autoDcfOf(company.market, company.code, tools)
+  const progress = toolProgress(company.market, company.code, tools)
+  const refreshedQuote = company.marketRefresh?.tradability === 'unverified' ? undefined : company.marketRefresh
+  const reliability = company.valuation ? valuationReliability(company.valuation, refreshedQuote) : null
+  const draft = typeof window !== 'undefined' ? loadDraft() : null
+  const valuationReconcile = reconcileValuations(
+    companyValuationSources({
+      company: { name: company.name, code: company.code },
+      valuation: company.valuation,
+      valuationUnreliable: reliability && !reliability.ok ? reliability.reasons.map(r => r.short).join('、') : null,
+      scenarios: researchScenarios,
+      scenariosAsOf: scenarioAsOf,
+      autoDcf,
+      dcfRecord: progress.dcf ? { price: progress.dcf.price, currency: progress.dcf.currency, savedAt: progress.dcf.savedAt } : undefined,
+      workbench: progress.valuation,
+      draft,
+    }),
+    { price, currency: quoteCurrency || company.marketRefresh?.currency || company.valuation?.currency || null, today },
+  )
+  const reconcileConflict = valuationReconcile.grade === 'conflict' || valuationReconcile.grade === 'wide'
+    ? valuationReconcile.summary
+    : undefined
 
   return scrubMissing(
     <Page variant="reading" className="rn-page cd-page">
@@ -301,7 +336,7 @@ export default function CompanyDetail(): JSX.Element {
         <CompanyDetailToc items={tocItems} root={mainRef.current} />
         <div className="cd-main" ref={mainRef}>
           <div id="cd-signals" data-cd-title="决策信号汇总">
-            <SignalSummary summary={signals} sources={{ rating: `评级依据：${researchLabel}`, scenario: researchLabel }} extraConflicts={[modelConflict, ratingConflict(company.rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, (() => { const p = toolProgress(company.market, company.code, tools); return !!(p.dcf || p.valuation) })())} />
+            <SignalSummary summary={signals} sources={{ rating: `评级依据：${researchLabel}`, scenario: researchLabel }} extraConflicts={[modelConflict, reconcileConflict, ratingConflict(company.rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
           </div>
           <CompanyChartSection
             market={company.market}
@@ -318,6 +353,7 @@ export default function CompanyDetail(): JSX.Element {
             }}
           />
           <ResearchNotice />
+          <ReconcileCard rec={valuationReconcile} />
           <CompanyValuationDetail company={company} />
           <div id="cd-quick-dcf" data-cd-title="快速 DCF（简版）">
             <QuickDcf market={company.market} code={company.code} name={company.name} price={dcfPrice} priceDate={priceAge?.date} />
@@ -440,7 +476,7 @@ export default function CompanyDetail(): JSX.Element {
                 rows={company.scenarios.map(r => [
                   <span className="rn-nowrap">{r.name}{r.prob ? `（${r.prob}）` : ''}</span>,
                   <span className="rn-cell-wide">{r.assumption}{r.multiple ? `；倍数 ${r.multiple}` : ''}</span>,
-                  <strong className="rn-strong rn-nowrap">{r.price}</strong>,
+                  <strong className="rn-strong rn-nowrap">{scenarioPriceText(r.price)}</strong>,
                   <span className="rn-nowrap">{r.change}</span>,
                   <span className="rn-small-metrics">{r.trigger}</span>,
                 ])} />

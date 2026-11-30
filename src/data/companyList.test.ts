@@ -77,7 +77,9 @@ describe('公司库精简列表载荷', () => {
     expect(parseCompanyListPayload([], 'us')).toBeNull()
     expect(parseCompanyListPayload(full.us, 'us')).toBeNull()
     expect(parseCompanyListPayload({ ...ok, market: 'cn' }, 'us')).toBeNull()
-    expect(parseCompanyListPayload({ ...ok, schemaVersion: 2 }, 'us')).toBeNull()
+    expect(parseCompanyListPayload({ ...ok, schemaVersion: 1 }, 'us')).toBeNull()
+    // v1 的情景价是展示文本：即使版本号写对，字符串情景价也不当作列表（3.6）
+    expect(parseCompanyListPayload({ ...ok, companies: [{ ...ok.companies[0], scenarios: [{ price: '9.3 元' }] }] }, 'us')).toBeNull()
     expect(parseCompanyListPayload({ ...ok, companies: [{ code: 'X' }] }, 'us')).toBeNull()
     expect(parseCompanyListPayload('<!doctype html>', 'us')).toBeNull()
   })

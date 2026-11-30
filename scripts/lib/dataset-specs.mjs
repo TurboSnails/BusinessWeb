@@ -22,12 +22,13 @@ const COMPANY_UNITS = {
   'data[].marketRefresh.price': '报价币种（见 marketRefresh.currency）',
   'data[].marketRefresh.priceDate': 'YYYY-MM-DD（行情日）',
   'data[].metrics': '展示文本：数值与单位写在同一字符串里（3.6 待拆成数值字段）',
-  'data[].scenarios[].price': '展示文本（带币种字样，如「9.3 元」）',
+  'data[].scenarios[].price': '结构化情景价 {status: ok|missing|text, value: 每股价（区间为下限）|null, high?: 区间上限, currency: CNY|HKD|USD|null, note?: 括注或缺失原因, fmt?: 复现原写法的格式提示}；展示文本见 src/data/scenarioPrice.ts scenarioPriceText',
 }
 
 function companySpec(market) {
   return {
-    shape: 'wrapped', schemaVersion: 2, frequency: 'daily', calendar: COMPANY_CALENDAR[market], expectedLagDays: 3,
+    // v3：scenarios[].price 由展示文本改为结构化对象（TODO 3.6）
+    shape: 'wrapped', schemaVersion: 3, frequency: 'daily', calendar: COMPANY_CALENDAR[market], expectedLagDays: 3,
     // cn / us 体积大（8 MB / 2 MB）沿用紧凑格式，hk / adr 沿用两格缩进
     indent: market === 'cn' || market === 'us' ? 0 : 2,
     currency: COMPANY_CURRENCY[market], units: COMPANY_UNITS,

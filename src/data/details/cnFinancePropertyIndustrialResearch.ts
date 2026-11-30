@@ -121,7 +121,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE5%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS24.13元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.357×；未校准历史分位",
-        "price": "7.33元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 7.33, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-36.7%",
         "trigger": "下一份财报验证净息差、逾期60天贷款、不良与核心一级资本；该ROE/信用折价不是公司指引"
       },
@@ -130,7 +130,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE9%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS24.13元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.700×；未校准历史分位",
-        "price": "16.55元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 16.55, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+43.1%",
         "trigger": "下一份财报验证净息差、逾期60天贷款、不良与核心一级资本；该ROE/信用折价不是公司指引"
       },
@@ -139,7 +139,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS24.13元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.125×；未校准历史分位",
-        "price": "27.15元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 27.15, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+134.6%",
         "trigger": "下一份财报验证净息差、逾期60天贷款、不良与核心一级资本；该ROE/信用折价不是公司指引"
       }
@@ -294,7 +294,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "控股折价、子公司少数股东与利润上划约束兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；申万宏源证券分部、母公司现金和股权结构为主要验证项"
       },
@@ -303,7 +303,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券业务与控股层股权价值维持；下一份报告验证申万宏源证券分部、母公司现金和股权结构，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；申万宏源证券分部、母公司现金和股权结构为主要验证项"
       },
@@ -312,7 +312,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券业务与控股层股权价值改善且申万宏源证券分部、母公司现金和股权结构同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；申万宏源证券分部、母公司现金和股权结构为主要验证项"
       }
@@ -467,7 +467,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "不同金融业务不能用工业FCF估值兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、少数股东及可上划现金为主要验证项"
       },
@@ -476,7 +476,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "昆仑银行、信托租赁及参股保险证券维持；下一份报告验证分部利润、少数股东及可上划现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、少数股东及可上划现金为主要验证项"
       },
@@ -485,7 +485,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "昆仑银行、信托租赁及参股保险证券改善且分部利润、少数股东及可上划现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、少数股东及可上划现金为主要验证项"
       }
@@ -640,7 +640,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "自营回报及区域客户周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、自营收益与净资本占用为主要验证项"
       },
@@ -649,7 +649,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、投行及自营业务维持；下一份报告验证手续费、自营收益与净资本占用，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、自营收益与净资本占用为主要验证项"
       },
@@ -658,7 +658,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、投行及自营业务改善且手续费、自营收益与净资本占用同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、自营收益与净资本占用为主要验证项"
       }
@@ -813,7 +813,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "规模扩张不等于稳定ROE兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、投资损益与净资本为主要验证项"
       },
@@ -822,7 +822,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪及投资业务维持；下一份报告验证经纪净收入、投资损益与净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、投资损益与净资本为主要验证项"
       },
@@ -831,7 +831,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪及投资业务改善且经纪净收入、投资损益与净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、投资损益与净资本为主要验证项"
       }
@@ -986,7 +986,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投资收入增长可能掩盖手续费压力兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；基金管理收入、交易损益与普通股ROE为主要验证项"
       },
@@ -995,7 +995,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券、基金及财富管理业务维持；下一份报告验证基金管理收入、交易损益与普通股ROE，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；基金管理收入、交易损益与普通股ROE为主要验证项"
       },
@@ -1004,7 +1004,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券、基金及财富管理业务改善且基金管理收入、交易损益与普通股ROE同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；基金管理收入、交易损益与普通股ROE为主要验证项"
       }
@@ -1159,7 +1159,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "成交量弹性与投资损益波动兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪收入、资管费用和自营收益为主要验证项"
       },
@@ -1168,7 +1168,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、研究与机构业务维持；下一份报告验证经纪收入、资管费用和自营收益，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪收入、资管费用和自营收益为主要验证项"
       },
@@ -1177,7 +1177,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、研究与机构业务改善且经纪收入、资管费用和自营收益同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪收入、资管费用和自营收益为主要验证项"
       }
@@ -1340,7 +1340,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS36.76元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.571×；未校准历史分位",
-        "price": "17.85元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 17.85, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-49.6%",
         "trigger": "下一份财报验证净息差、非息收入、拨备覆盖与资本消耗；该ROE/信用折价不是公司指引"
       },
@@ -1349,7 +1349,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS36.76元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.000×；未校准历史分位",
-        "price": "36.02元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 36.02, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+1.7%",
         "trigger": "下一份财报验证净息差、非息收入、拨备覆盖与资本消耗；该ROE/信用折价不是公司指引"
       },
@@ -1358,7 +1358,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE15%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS36.76元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.500×；未校准历史分位",
-        "price": "55.14元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 55.14, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+55.6%",
         "trigger": "下一份财报验证净息差、非息收入、拨备覆盖与资本消耗；该ROE/信用折价不是公司指引"
       }
@@ -1513,7 +1513,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "会计投资收益不等于可分配现金兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、偿付能力及现金上划为主要验证项"
       },
@@ -1522,7 +1522,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "保险、期货及信托业务维持；下一份报告验证分部利润、偿付能力及现金上划，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、偿付能力及现金上划为主要验证项"
       },
@@ -1531,7 +1531,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "保险、期货及信托业务改善且分部利润、偿付能力及现金上划同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、偿付能力及现金上划为主要验证项"
       }
@@ -1686,7 +1686,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "期货现货贸易收入不能当高利润手续费兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、自营损益、风险资本为主要验证项"
       },
@@ -1695,7 +1695,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券及期货业务维持；下一份报告验证净手续费、自营损益、风险资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、自营损益、风险资本为主要验证项"
       },
@@ -1704,7 +1704,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券及期货业务改善且净手续费、自营损益、风险资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、自营损益、风险资本为主要验证项"
       }
@@ -1859,7 +1859,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "收购改变可比基数和股本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并范围、整合费用、净资本与摊薄股数为主要验证项"
       },
@@ -1868,7 +1868,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券业务与并购整合维持；下一份报告验证合并范围、整合费用、净资本与摊薄股数，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并范围、整合费用、净资本与摊薄股数为主要验证项"
       },
@@ -1877,7 +1877,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券业务与并购整合改善且合并范围、整合费用、净资本与摊薄股数同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并范围、整合费用、净资本与摊薄股数为主要验证项"
       }
@@ -2032,7 +2032,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "并购及市场景气影响利润可比性兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、整合成本和净资本为主要验证项"
       },
@@ -2041,7 +2041,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪财富、投行及投资业务维持；下一份报告验证分部利润、整合成本和净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、整合成本和净资本为主要验证项"
       },
@@ -2050,7 +2050,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪财富、投行及投资业务改善且分部利润、整合成本和净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、整合成本和净资本为主要验证项"
       }
@@ -2205,7 +2205,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "利率与资产管理费率变化兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；固收投资、资管净收入和净资本为主要验证项"
       },
@@ -2214,7 +2214,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "固定收益、资管及证券服务维持；下一份报告验证固收投资、资管净收入和净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；固收投资、资管净收入和净资本为主要验证项"
       },
@@ -2223,7 +2223,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "固定收益、资管及证券服务改善且固收投资、资管净收入和净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；固收投资、资管净收入和净资本为主要验证项"
       }
@@ -2378,7 +2378,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "信用减值与自营波动兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；信用减值、手续费和监管指标为主要验证项"
       },
@@ -2387,7 +2387,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富管理、投行和投资业务维持；下一份报告验证信用减值、手续费和监管指标，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；信用减值、手续费和监管指标为主要验证项"
       },
@@ -2396,7 +2396,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富管理、投行和投资业务改善且信用减值、手续费和监管指标同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；信用减值、手续费和监管指标为主要验证项"
       }
@@ -2551,7 +2551,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "自营占比带来利润周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投资损益、手续费占比与净资本为主要验证项"
       },
@@ -2560,7 +2560,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券投资及机构客户经营维持；下一份报告验证投资损益、手续费占比与净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投资损益、手续费占比与净资本为主要验证项"
       },
@@ -2569,7 +2569,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券投资及机构客户经营改善且投资损益、手续费占比与净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投资损益、手续费占比与净资本为主要验证项"
       }
@@ -2724,7 +2724,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "技术投入未必转化为持续净利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、费用率与关联交易为主要验证项"
       },
@@ -2733,7 +2733,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪及金融科技经营维持；下一份报告验证经纪净收入、费用率与关联交易，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、费用率与关联交易为主要验证项"
       },
@@ -2742,7 +2742,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪及金融科技经营改善且经纪净收入、费用率与关联交易同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、费用率与关联交易为主要验证项"
       }
@@ -2905,7 +2905,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE7%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS11.85元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.500×；未校准历史分位",
-        "price": "5.04元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 5.04, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-45.8%",
         "trigger": "下一份财报验证贷款结构、关注类迁徙与普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -2914,7 +2914,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE11%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS11.85元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.900×；未校准历史分位",
-        "price": "10.45元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 10.45, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+12.4%",
         "trigger": "下一份财报验证贷款结构、关注类迁徙与普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -2923,7 +2923,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE14%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS11.85元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.375×；未校准历史分位",
-        "price": "16.29元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 16.29, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+75.2%",
         "trigger": "下一份财报验证贷款结构、关注类迁徙与普通股ROE；该ROE/信用折价不是公司指引"
       }
@@ -3078,7 +3078,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "交易量与基金销量周期不等于长期EPS增速兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪佣金、代销收入、费用及基金保有量为主要验证项"
       },
@@ -3087,7 +3087,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券交易、基金代销与互联网平台维持；下一份报告验证经纪佣金、代销收入、费用及基金保有量，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪佣金、代销收入、费用及基金保有量为主要验证项"
       },
@@ -3096,7 +3096,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券交易、基金代销与互联网平台改善且经纪佣金、代销收入、费用及基金保有量同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪佣金、代销收入、费用及基金保有量为主要验证项"
       }
@@ -3259,7 +3259,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE4%、长期增长0%、Ke16%、普通股账面折价15%，均为研究假设；H1普通股BVPS22.63元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.250×；未校准历史分位",
-        "price": "4.81元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 4.81, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-49.3%",
         "trigger": "下一份财报验证不良生成、减值支出与净息差；该ROE/信用折价不是公司指引"
       },
@@ -3268,7 +3268,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长2%、Ke14%、普通股账面折价5%，均为研究假设；H1普通股BVPS22.63元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.500×；未校准历史分位",
-        "price": "10.75元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 10.75, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+13.4%",
         "trigger": "下一份财报验证不良生成、减值支出与净息差；该ROE/信用折价不是公司指引"
       },
@@ -3277,7 +3277,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE11%、长期增长3%、Ke13%、普通股账面折价0%，均为研究假设；H1普通股BVPS22.63元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "18.10元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 18.1, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"dp": 2, "tight": true}},
         "change": "+91.0%",
         "trigger": "下一份财报验证不良生成、减值支出与净息差；该ROE/信用折价不是公司指引"
       }
@@ -3440,7 +3440,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE4%、长期增长0%、Ke16%、普通股账面折价15%，均为研究假设；H1普通股BVPS20.13元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.250×；未校准历史分位",
-        "price": "4.28元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 4.28, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-31.8%",
         "trigger": "下一份财报验证信用成本、付息负债成本与核心一级资本；该ROE/信用折价不是公司指引"
       },
@@ -3449,7 +3449,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长2%、Ke14%、普通股账面折价5%，均为研究假设；H1普通股BVPS20.13元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.500×；未校准历史分位",
-        "price": "9.56元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 9.56, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+52.5%",
         "trigger": "下一份财报验证信用成本、付息负债成本与核心一级资本；该ROE/信用折价不是公司指引"
       },
@@ -3458,7 +3458,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE11%、长期增长3%、Ke13%、普通股账面折价0%，均为研究假设；H1普通股BVPS20.13元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "16.10元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 16.1, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"dp": 2, "tight": true}},
         "change": "+156.8%",
         "trigger": "下一份财报验证信用成本、付息负债成本与核心一级资本；该ROE/信用折价不是公司指引"
       }
@@ -3621,7 +3621,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE4%、长期增长0%、Ke16%、普通股账面折价15%，均为研究假设；H1普通股BVPS13.24元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.250×；未校准历史分位",
-        "price": "2.81元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 2.81, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-19.8%",
         "trigger": "下一份财报验证不良贷款、拨备覆盖和普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -3630,7 +3630,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE7%、长期增长2%、Ke14%、普通股账面折价5%，均为研究假设；H1普通股BVPS13.24元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.417×；未校准历史分位",
-        "price": "5.24元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 5.24, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+49.3%",
         "trigger": "下一份财报验证不良贷款、拨备覆盖和普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -3639,7 +3639,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE10%、长期增长3%、Ke13%、普通股账面折价0%，均为研究假设；H1普通股BVPS13.24元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.700×；未校准历史分位",
-        "price": "9.27元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 9.27, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+164.0%",
         "trigger": "下一份财报验证不良贷款、拨备覆盖和普通股ROE；该ROE/信用折价不是公司指引"
       }
@@ -3794,7 +3794,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "利润与风险资产扩张需一同检查兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交易收益、手续费、风险资本与普通股ROE为主要验证项"
       },
@@ -3803,7 +3803,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投行、机构交易与财富资管平台维持；下一份报告验证交易收益、手续费、风险资本与普通股ROE，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交易收益、手续费、风险资本与普通股ROE为主要验证项"
       },
@@ -3812,7 +3812,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投行、机构交易与财富资管平台改善且交易收益、手续费、风险资本与普通股ROE同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交易收益、手续费、风险资本与普通股ROE为主要验证项"
       }
@@ -3975,7 +3975,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS45.4元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.571×；未校准历史分位",
-        "price": "22.05元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 22.05, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-46.6%",
         "trigger": "下一份财报验证净息差、手续费、零售逾期与普通股净资产；该ROE/信用折价不是公司指引"
       },
@@ -3984,7 +3984,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS45.4元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.000×；未校准历史分位",
-        "price": "44.49元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 44.49, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+7.8%",
         "trigger": "下一份财报验证净息差、手续费、零售逾期与普通股净资产；该ROE/信用折价不是公司指引"
       },
@@ -3993,7 +3993,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE15%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS45.4元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.500×；未校准历史分位",
-        "price": "68.10元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 68.1, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"dp": 2, "tight": true}},
         "change": "+65.1%",
         "trigger": "下一份财报验证净息差、手续费、零售逾期与普通股净资产；该ROE/信用折价不是公司指引"
       }
@@ -4148,7 +4148,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "控股层债务和子公司利润上划兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；母公司现金、分部利润及NAV折价为主要验证项"
       },
@@ -4157,7 +4157,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券信托期货及基金业务维持；下一份报告验证母公司现金、分部利润及NAV折价，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；母公司现金、分部利润及NAV折价为主要验证项"
       },
@@ -4166,7 +4166,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券信托期货及基金业务改善且母公司现金、分部利润及NAV折价同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；母公司现金、分部利润及NAV折价为主要验证项"
       }
@@ -4321,7 +4321,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "金融与工业资产混合损益兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、非经常性损益、股权资产为主要验证项"
       },
@@ -4330,7 +4330,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券及其他经营资产维持；下一份报告验证分部利润、非经常性损益、股权资产，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、非经常性损益、股权资产为主要验证项"
       },
@@ -4339,7 +4339,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券及其他经营资产改善且分部利润、非经常性损益、股权资产同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、非经常性损益、股权资产为主要验证项"
       }
@@ -4494,7 +4494,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "承销周期和交易收益波动兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投行收入、资管及自营贡献为主要验证项"
       },
@@ -4503,7 +4503,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富、投行与机构投资业务维持；下一份报告验证投行收入、资管及自营贡献，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投行收入、资管及自营贡献为主要验证项"
       },
@@ -4512,7 +4512,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富、投行与机构投资业务改善且投行收入、资管及自营贡献同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投行收入、资管及自营贡献为主要验证项"
       }
@@ -4667,7 +4667,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "固定成本与成交周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、投资收益和费用率为主要验证项"
       },
@@ -4676,7 +4676,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富管理、投行及投资业务维持；下一份报告验证净手续费、投资收益和费用率，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、投资收益和费用率为主要验证项"
       },
@@ -4685,7 +4685,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富管理、投行及投资业务改善且净手续费、投资收益和费用率同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、投资收益和费用率为主要验证项"
       }
@@ -4840,7 +4840,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "信用损失、控股负债与少数股东兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部资产质量、现金上划与SOTP桥接为主要验证项"
       },
@@ -4849,7 +4849,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "信托租赁证券及期货资产维持；下一份报告验证分部资产质量、现金上划与SOTP桥接，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部资产质量、现金上划与SOTP桥接为主要验证项"
       },
@@ -4858,7 +4858,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "信托租赁证券及期货资产改善且分部资产质量、现金上划与SOTP桥接同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部资产质量、现金上划与SOTP桥接为主要验证项"
       }
@@ -5013,7 +5013,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "历史风险处置和固有资产可回收性兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；诉讼、资产处置、固有净资产及受托规模为主要验证项"
       },
@@ -5022,7 +5022,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "信托受托管理与固有资产维持；下一份报告验证诉讼、资产处置、固有净资产及受托规模，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；诉讼、资产处置、固有净资产及受托规模为主要验证项"
       },
@@ -5031,7 +5031,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "信托受托管理与固有资产改善且诉讼、资产处置、固有净资产及受托规模同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；诉讼、资产处置、固有净资产及受托规模为主要验证项"
       }
@@ -5186,7 +5186,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "租赁客户信用、残值及融资成本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；不良融资租赁、拨备、利差与资本为主要验证项"
       },
@@ -5195,7 +5195,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "设备融资租赁与利差收入维持；下一份报告验证不良融资租赁、拨备、利差与资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；不良融资租赁、拨备、利差与资本为主要验证项"
       },
@@ -5204,7 +5204,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "设备融资租赁与利差收入改善且不良融资租赁、拨备、利差与资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；不良融资租赁、拨备、利差与资本为主要验证项"
       }
@@ -5359,7 +5359,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "自营收益及区域集中兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、自营损益与净资本为主要验证项"
       },
@@ -5368,7 +5368,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪和证券投资业务维持；下一份报告验证手续费、自营损益与净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、自营损益与净资本为主要验证项"
       },
@@ -5377,7 +5377,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪和证券投资业务改善且手续费、自营损益与净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、自营损益与净资本为主要验证项"
       }
@@ -5532,7 +5532,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "市场周期及风险资产回报兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；资管收入、投资收益和资本利用为主要验证项"
       },
@@ -5541,7 +5541,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪资管与投资业务维持；下一份报告验证资管收入、投资收益和资本利用，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；资管收入、投资收益和资本利用为主要验证项"
       },
@@ -5550,7 +5550,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪资管与投资业务改善且资管收入、投资收益和资本利用同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；资管收入、投资收益和资本利用为主要验证项"
       }
@@ -5705,7 +5705,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "分部周期与投资收益波动兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、基金业务、信用减值为主要验证项"
       },
@@ -5714,7 +5714,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券基金及国际业务维持；下一份报告验证手续费、基金业务、信用减值，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、基金业务、信用减值为主要验证项"
       },
@@ -5723,7 +5723,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券基金及国际业务改善且手续费、基金业务、信用减值同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、基金业务、信用减值为主要验证项"
       }
@@ -5886,7 +5886,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS14.79元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.571×；未校准历史分位",
-        "price": "7.18元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 7.18, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-42.0%",
         "trigger": "下一份财报验证贷款增量、非息收入、资本充足率；该ROE/信用折价不是公司指引"
       },
@@ -5895,7 +5895,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS14.79元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.000×；未校准历史分位",
-        "price": "14.49元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 14.49, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+17.1%",
         "trigger": "下一份财报验证贷款增量、非息收入、资本充足率；该ROE/信用折价不是公司指引"
       },
@@ -5904,7 +5904,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE15%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS14.79元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.500×；未校准历史分位",
-        "price": "22.18元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 22.18, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+79.2%",
         "trigger": "下一份财报验证贷款增量、非息收入、资本充足率；该ROE/信用折价不是公司指引"
       }
@@ -6067,7 +6067,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS19.84元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.571×；未校准历史分位",
-        "price": "9.64元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 9.64, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-43.7%",
         "trigger": "下一份财报验证不良、拨备覆盖、核心一级资本；该ROE/信用折价不是公司指引"
       },
@@ -6076,7 +6076,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS19.84元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.000×；未校准历史分位",
-        "price": "19.44元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 19.44, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+13.6%",
         "trigger": "下一份财报验证不良、拨备覆盖、核心一级资本；该ROE/信用折价不是公司指引"
       },
@@ -6085,7 +6085,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE15%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS19.84元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.500×；未校准历史分位",
-        "price": "29.76元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 29.76, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+73.9%",
         "trigger": "下一份财报验证不良、拨备覆盖、核心一级资本；该ROE/信用折价不是公司指引"
       }
@@ -6240,7 +6240,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "资管费率及自营市场风险兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；资管净收入、投资损益、净资本为主要验证项"
       },
@@ -6249,7 +6249,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "资产管理与证券投资业务维持；下一份报告验证资管净收入、投资损益、净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；资管净收入、投资损益、净资本为主要验证项"
       },
@@ -6258,7 +6258,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "资产管理与证券投资业务改善且资管净收入、投资损益、净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；资管净收入、投资损益、净资本为主要验证项"
       }
@@ -6413,7 +6413,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "交易景气和资本占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、机构交易、普通股ROE为主要验证项"
       },
@@ -6422,7 +6422,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富、机构及投行业务维持；下一份报告验证经纪净收入、机构交易、普通股ROE，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、机构交易、普通股ROE为主要验证项"
       },
@@ -6431,7 +6431,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富、机构及投行业务改善且经纪净收入、机构交易、普通股ROE同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、机构交易、普通股ROE为主要验证项"
       }
@@ -6594,7 +6594,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE7%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS15.62元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.500×；未校准历史分位",
-        "price": "6.64元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 6.64, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-44.6%",
         "trigger": "下一份财报验证净息差、投资收益与信用成本；该ROE/信用折价不是公司指引"
       },
@@ -6603,7 +6603,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE11%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS15.62元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.900×；未校准历史分位",
-        "price": "13.78元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 13.78, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+15.0%",
         "trigger": "下一份财报验证净息差、投资收益与信用成本；该ROE/信用折价不是公司指引"
       },
@@ -6612,7 +6612,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE14%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS15.62元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.375×；未校准历史分位",
-        "price": "21.48元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 21.48, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+79.3%",
         "trigger": "下一份财报验证净息差、投资收益与信用成本；该ROE/信用折价不是公司指引"
       }
@@ -6771,7 +6771,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "利润依赖交易周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、投资收益和风险资本为主要验证项"
       },
@@ -6780,7 +6780,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券及期货业务维持；下一份报告验证净手续费、投资收益和风险资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、投资收益和风险资本为主要验证项"
       },
@@ -6789,7 +6789,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券及期货业务改善且净手续费、投资收益和风险资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、投资收益和风险资本为主要验证项"
       }
@@ -6944,7 +6944,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "承销项目周期及市场回报兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；股债承销收入、自营与净资本为主要验证项"
       },
@@ -6953,7 +6953,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投资银行与机构业务维持；下一份报告验证股债承销收入、自营与净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；股债承销收入、自营与净资本为主要验证项"
       },
@@ -6962,7 +6962,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投资银行与机构业务改善且股债承销收入、自营与净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；股债承销收入、自营与净资本为主要验证项"
       }
@@ -7125,7 +7125,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE5%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS12.32元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.357×；未校准历史分位",
-        "price": "3.74元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 3.74, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-44.3%",
         "trigger": "下一份财报验证贷款迁徙、存款成本、普通股分红能力；该ROE/信用折价不是公司指引"
       },
@@ -7134,7 +7134,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE9%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS12.32元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.700×；未校准历史分位",
-        "price": "8.45元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 8.45, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+26.0%",
         "trigger": "下一份财报验证贷款迁徙、存款成本、普通股分红能力；该ROE/信用折价不是公司指引"
       },
@@ -7143,7 +7143,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS12.32元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.125×；未校准历史分位",
-        "price": "13.86元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 13.86, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+106.6%",
         "trigger": "下一份财报验证贷款迁徙、存款成本、普通股分红能力；该ROE/信用折价不是公司指引"
       }
@@ -7298,7 +7298,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "低盈利基数易夸大增长兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；正常手续费、信用减值及净资本为主要验证项"
       },
@@ -7307,7 +7307,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券经纪及投资业务维持；下一份报告验证正常手续费、信用减值及净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；正常手续费、信用减值及净资本为主要验证项"
       },
@@ -7316,7 +7316,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券经纪及投资业务改善且正常手续费、信用减值及净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；正常手续费、信用减值及净资本为主要验证项"
       }
@@ -7471,7 +7471,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投资回报和资管费率兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；资管净收入、子公司利润、资本为主要验证项"
       },
@@ -7480,7 +7480,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券、资管与基金业务维持；下一份报告验证资管净收入、子公司利润、资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；资管净收入、子公司利润、资本为主要验证项"
       },
@@ -7489,7 +7489,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券、资管与基金业务改善且资管净收入、子公司利润、资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；资管净收入、子公司利润、资本为主要验证项"
       }
@@ -7656,7 +7656,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS9.19元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.571×；未校准历史分位",
-        "price": "4.46元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 4.46, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-28.7%",
         "trigger": "下一份财报验证小微不良生成、拨备、净息差；该ROE/信用折价不是公司指引"
       },
@@ -7665,7 +7665,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS9.19元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.000×；未校准历史分位",
-        "price": "9.01元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 9.01, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+43.9%",
         "trigger": "下一份财报验证小微不良生成、拨备、净息差；该ROE/信用折价不是公司指引"
       },
@@ -7674,7 +7674,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE15%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS9.19元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.500×；未校准历史分位",
-        "price": "13.79元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 13.79, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+120.2%",
         "trigger": "下一份财报验证小微不良生成、拨备、净息差；该ROE/信用折价不是公司指引"
       }
@@ -7829,7 +7829,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投资收益可能超过稳定手续费兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；自营风险敞口、资管收入和净资本为主要验证项"
       },
@@ -7838,7 +7838,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、资管及自营业务维持；下一份报告验证自营风险敞口、资管收入和净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；自营风险敞口、资管收入和净资本为主要验证项"
       },
@@ -7847,7 +7847,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、资管及自营业务改善且自营风险敞口、资管收入和净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；自营风险敞口、资管收入和净资本为主要验证项"
       }
@@ -8002,7 +8002,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "资产减值、融资及治理约束兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净资本、信用减值、股东融资事项为主要验证项"
       },
@@ -8011,7 +8011,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券投资与机构服务维持；下一份报告验证净资本、信用减值、股东融资事项，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净资本、信用减值、股东融资事项为主要验证项"
       },
@@ -8020,7 +8020,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券投资与机构服务改善且净资本、信用减值、股东融资事项同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净资本、信用减值、股东融资事项为主要验证项"
       }
@@ -8183,7 +8183,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE6%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS39.63元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.429×；未校准历史分位",
-        "price": "14.44元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 14.44, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-20.0%",
         "trigger": "下一份财报验证净息差、手续费、资本及风险加权资产；该ROE/信用折价不是公司指引"
       },
@@ -8192,7 +8192,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE10%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS39.63元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "31.07元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 31.07, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+72.1%",
         "trigger": "下一份财报验证净息差、手续费、资本及风险加权资产；该ROE/信用折价不是公司指引"
       },
@@ -8201,7 +8201,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE13%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS39.63元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.250×；未校准历史分位",
-        "price": "49.54元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 49.54, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+174.4%",
         "trigger": "下一份财报验证净息差、手续费、资本及风险加权资产；该ROE/信用折价不是公司指引"
       }
@@ -8364,7 +8364,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE4%、长期增长0%、Ke16%、普通股账面折价15%，均为研究假设；H1普通股BVPS13.48元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.250×；未校准历史分位",
-        "price": "2.86元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 2.86, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-48.6%",
         "trigger": "下一份财报验证不良、信用成本、普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -8373,7 +8373,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长2%、Ke14%、普通股账面折价5%，均为研究假设；H1普通股BVPS13.48元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.500×；未校准历史分位",
-        "price": "6.40元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 6.4, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"dp": 2, "tight": true}},
         "change": "+15.0%",
         "trigger": "下一份财报验证不良、信用成本、普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -8382,7 +8382,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE11%、长期增长3%、Ke13%、普通股账面折价0%，均为研究假设；H1普通股BVPS13.48元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "10.78元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 10.78, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+93.6%",
         "trigger": "下一份财报验证不良、信用成本、普通股ROE；该ROE/信用折价不是公司指引"
       }
@@ -8541,7 +8541,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "并购预期不能当已实现协同兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并状态、投行收入、净资本为主要验证项"
       },
@@ -8550,7 +8550,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、投行及投资业务维持；下一份报告验证合并状态、投行收入、净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并状态、投行收入、净资本为主要验证项"
       },
@@ -8559,7 +8559,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、投行及投资业务改善且合并状态、投行收入、净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并状态、投行收入、净资本为主要验证项"
       }
@@ -8718,7 +8718,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "同控合并及整合费用改变同期口径兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；重述比较期、合并股数、整合费用为主要验证项"
       },
@@ -8727,7 +8727,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "合并后的财富机构投行平台维持；下一份报告验证重述比较期、合并股数、整合费用，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；重述比较期、合并股数、整合费用为主要验证项"
       },
@@ -8736,7 +8736,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "合并后的财富机构投行平台改善且重述比较期、合并股数、整合费用同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；重述比较期、合并股数、整合费用为主要验证项"
       }
@@ -8899,7 +8899,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE5%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS18.12元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.357×；未校准历史分位",
-        "price": "5.50元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 5.5, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"dp": 2, "tight": true}},
         "change": "-43.6%",
         "trigger": "下一份财报验证净息差、非息收入及拨备覆盖；该ROE/信用折价不是公司指引"
       },
@@ -8908,7 +8908,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE9%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS18.12元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.700×；未校准历史分位",
-        "price": "12.43元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 12.43, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+27.5%",
         "trigger": "下一份财报验证净息差、非息收入及拨备覆盖；该ROE/信用折价不是公司指引"
       },
@@ -8917,7 +8917,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS18.12元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.125×；未校准历史分位",
-        "price": "20.39元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 20.39, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+109.1%",
         "trigger": "下一份财报验证净息差、非息收入及拨备覆盖；该ROE/信用折价不是公司指引"
       }
@@ -9072,7 +9072,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "自营依赖与手续费基础兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投资损益、净手续费和资本占用为主要验证项"
       },
@@ -9081,7 +9081,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券投资与财富业务维持；下一份报告验证投资损益、净手续费和资本占用，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投资损益、净手续费和资本占用为主要验证项"
       },
@@ -9090,7 +9090,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券投资与财富业务改善且投资损益、净手续费和资本占用同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投资损益、净手续费和资本占用为主要验证项"
       }
@@ -9253,7 +9253,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE6%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS8.17元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.429×；未校准历史分位",
-        "price": "2.98元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 2.98, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-57.3%",
         "trigger": "下一份财报验证县域贷款风险、净息差、资本分红约束；该ROE/信用折价不是公司指引"
       },
@@ -9262,7 +9262,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE10%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS8.17元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "6.41元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 6.41, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-8.1%",
         "trigger": "下一份财报验证县域贷款风险、净息差、资本分红约束；该ROE/信用折价不是公司指引"
       },
@@ -9271,7 +9271,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE13%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS8.17元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.250×；未校准历史分位",
-        "price": "10.21元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 10.21, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+46.5%",
         "trigger": "下一份财报验证县域贷款风险、净息差、资本分红约束；该ROE/信用折价不是公司指引"
       }
@@ -9430,7 +9430,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投资利润反弹未必等于寿险经营价值增长兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；寿险NBV、营运利润、CSM及分部偿付能力为主要验证项"
       },
@@ -9439,7 +9439,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "寿险、产险、银行及资产管理维持；下一份报告验证寿险NBV、营运利润、CSM及分部偿付能力，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；寿险NBV、营运利润、CSM及分部偿付能力为主要验证项"
       },
@@ -9448,7 +9448,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "寿险、产险、银行及资产管理改善且寿险NBV、营运利润、CSM及分部偿付能力同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；寿险NBV、营运利润、CSM及分部偿付能力为主要验证项"
       }
@@ -9607,7 +9607,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "赔付与费用上升、投资回报波动兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；财险综合成本率、寿险价值及偿付能力为主要验证项"
       },
@@ -9616,7 +9616,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财险与人身险集团维持；下一份报告验证财险综合成本率、寿险价值及偿付能力，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；财险综合成本率、寿险价值及偿付能力为主要验证项"
       },
@@ -9625,7 +9625,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财险与人身险集团改善且财险综合成本率、寿险价值及偿付能力同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；财险综合成本率、寿险价值及偿付能力为主要验证项"
       }
@@ -9788,7 +9788,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE5%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS13.22元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.357×；未校准历史分位",
-        "price": "4.01元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 4.01, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-48.2%",
         "trigger": "下一份财报验证普通股权益、净息差与信用成本；该ROE/信用折价不是公司指引"
       },
@@ -9797,7 +9797,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE9%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS13.22元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.700×；未校准历史分位",
-        "price": "9.07元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 9.07, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+17.0%",
         "trigger": "下一份财报验证普通股权益、净息差与信用成本；该ROE/信用折价不是公司指引"
       },
@@ -9806,7 +9806,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS13.22元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.125×；未校准历史分位",
-        "price": "14.87元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 14.87, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+91.9%",
         "trigger": "下一份财报验证普通股权益、净息差与信用成本；该ROE/信用折价不是公司指引"
       }
@@ -9965,7 +9965,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "新单规模不等于NBV，投资及利差风险兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；NBV、NBV率、EV敏感性及偿付能力为主要验证项"
       },
@@ -9974,7 +9974,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "寿险保障与投资资产维持；下一份报告验证NBV、NBV率、EV敏感性及偿付能力，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；NBV、NBV率、EV敏感性及偿付能力为主要验证项"
       },
@@ -9983,7 +9983,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "寿险保障与投资资产改善且NBV、NBV率、EV敏感性及偿付能力同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；NBV、NBV率、EV敏感性及偿付能力为主要验证项"
       }
@@ -10138,7 +10138,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "基金费率和自营周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；基金管理净收入、投资损益与资本为主要验证项"
       },
@@ -10147,7 +10147,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券基金及资管平台维持；下一份报告验证基金管理净收入、投资损益与资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；基金管理净收入、投资损益与资本为主要验证项"
       },
@@ -10156,7 +10156,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券基金及资管平台改善且基金管理净收入、投资损益与资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；基金管理净收入、投资损益与资本为主要验证项"
       }
@@ -10319,7 +10319,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE6%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS11.12元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.429×；未校准历史分位",
-        "price": "4.05元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 4.05, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-51.1%",
         "trigger": "下一份财报验证普通股ROE、资本、风险加权资产；该ROE/信用折价不是公司指引"
       },
@@ -10328,7 +10328,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE10%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS11.12元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "8.72元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 8.72, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+5.3%",
         "trigger": "下一份财报验证普通股ROE、资本、风险加权资产；该ROE/信用折价不是公司指引"
       },
@@ -10337,7 +10337,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE13%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS11.12元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.250×；未校准历史分位",
-        "price": "13.90元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 13.9, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"dp": 2, "tight": true}},
         "change": "+67.9%",
         "trigger": "下一份财报验证普通股ROE、资本、风险加权资产；该ROE/信用折价不是公司指引"
       }
@@ -10492,7 +10492,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "并购重述和股本摊薄影响EPS兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并范围、比较期、整合成本与股数为主要验证项"
       },
@@ -10501,7 +10501,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "合并后的证券财富与投行业务维持；下一份报告验证合并范围、比较期、整合成本与股数，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并范围、比较期、整合成本与股数为主要验证项"
       },
@@ -10510,7 +10510,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "合并后的证券财富与投行业务改善且合并范围、比较期、整合成本与股数同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并范围、比较期、整合成本与股数为主要验证项"
       }
@@ -10665,7 +10665,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "承销及自营周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、投资收益与风险资本为主要验证项"
       },
@@ -10674,7 +10674,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、投行与投资业务维持；下一份报告验证净手续费、投资收益与风险资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、投资收益与风险资本为主要验证项"
       },
@@ -10683,7 +10683,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、投行与投资业务改善且净手续费、投资收益与风险资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、投资收益与风险资本为主要验证项"
       }
@@ -10846,7 +10846,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE6%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS18.89元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.429×；未校准历史分位",
-        "price": "6.88元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 6.88, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-29.1%",
         "trigger": "下一份财报验证贷款迁徙、关注类及净息差；该ROE/信用折价不是公司指引"
       },
@@ -10855,7 +10855,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE10%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS18.89元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "14.81元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 14.81, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+52.5%",
         "trigger": "下一份财报验证贷款迁徙、关注类及净息差；该ROE/信用折价不是公司指引"
       },
@@ -10864,7 +10864,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE13%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS18.89元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.250×；未校准历史分位",
-        "price": "23.61元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 23.61, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+143.2%",
         "trigger": "下一份财报验证贷款迁徙、关注类及净息差；该ROE/信用折价不是公司指引"
       }
@@ -11023,7 +11023,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "新业务价值与投资收益不能混作持续利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；寿险NBV及EV、财险成本率、偿付能力为主要验证项"
       },
@@ -11032,7 +11032,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "寿险、财险及资产管理维持；下一份报告验证寿险NBV及EV、财险成本率、偿付能力，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；寿险NBV及EV、财险成本率、偿付能力为主要验证项"
       },
@@ -11041,7 +11041,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "寿险、财险及资产管理改善且寿险NBV及EV、财险成本率、偿付能力同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；寿险NBV及EV、财险成本率、偿付能力为主要验证项"
       }
@@ -11200,7 +11200,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投资收益与保险服务利润错位兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；保险服务结果、NBV、EV及偿付能力为主要验证项"
       },
@@ -11209,7 +11209,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "寿险业务与投资资产经营维持；下一份报告验证保险服务结果、NBV、EV及偿付能力，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；保险服务结果、NBV、EV及偿付能力为主要验证项"
       },
@@ -11218,7 +11218,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "寿险业务与投资资产经营改善且保险服务结果、NBV、EV及偿付能力同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；保险服务结果、NBV、EV及偿付能力为主要验证项"
       }
@@ -11381,7 +11381,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE5%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS8.71元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.357×；未校准历史分位",
-        "price": "2.64元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 2.64, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-51.6%",
         "trigger": "下一份财报验证代理手续费、净息差和资本分红能力；该ROE/信用折价不是公司指引"
       },
@@ -11390,7 +11390,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE9%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS8.71元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.700×；未校准历史分位",
-        "price": "5.98元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 5.98, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+9.4%",
         "trigger": "下一份财报验证代理手续费、净息差和资本分红能力；该ROE/信用折价不是公司指引"
       },
@@ -11399,7 +11399,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS8.71元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.125×；未校准历史分位",
-        "price": "9.80元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 9.8, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"dp": 2, "tight": true}},
         "change": "+79.5%",
         "trigger": "下一份财报验证代理手续费、净息差和资本分红能力；该ROE/信用折价不是公司指引"
       }
@@ -11562,7 +11562,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE7%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS8.45元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.500×；未校准历史分位",
-        "price": "3.59元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 3.59, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-49.6%",
         "trigger": "下一份财报验证不良、拨备覆盖与核心一级资本；该ROE/信用折价不是公司指引"
       },
@@ -11571,7 +11571,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE11%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS8.45元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.900×；未校准历史分位",
-        "price": "7.45元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 7.45, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+4.5%",
         "trigger": "下一份财报验证不良、拨备覆盖与核心一级资本；该ROE/信用折价不是公司指引"
       },
@@ -11580,7 +11580,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE14%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS8.45元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.375×；未校准历史分位",
-        "price": "11.62元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 11.62, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+63.0%",
         "trigger": "下一份财报验证不良、拨备覆盖与核心一级资本；该ROE/信用折价不是公司指引"
       }
@@ -11735,7 +11735,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "平台获客和交易景气并不保证利润率兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；财富净收入、国际业务、投资回报与资本为主要验证项"
       },
@@ -11744,7 +11744,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富平台、机构及国际业务维持；下一份报告验证财富净收入、国际业务、投资回报与资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；财富净收入、国际业务、投资回报与资本为主要验证项"
       },
@@ -11753,7 +11753,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富平台、机构及国际业务改善且财富净收入、国际业务、投资回报与资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；财富净收入、国际业务、投资回报与资本为主要验证项"
       }
@@ -11908,7 +11908,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "关联客户、项目周期与资本占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投行和资管收入、净资本及信用减值为主要验证项"
       },
@@ -11917,7 +11917,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券服务与投资业务维持；下一份报告验证投行和资管收入、净资本及信用减值，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投行和资管收入、净资本及信用减值为主要验证项"
       },
@@ -11926,7 +11926,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券服务与投资业务改善且投行和资管收入、净资本及信用减值同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；投行和资管收入、净资本及信用减值为主要验证项"
       }
@@ -12081,7 +12081,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "历史信用风险及投资回报波动兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；减值、手续费及净资本为主要验证项"
       },
@@ -12090,7 +12090,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券财富、机构与资管业务维持；下一份报告验证减值、手续费及净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；减值、手续费及净资本为主要验证项"
       },
@@ -12099,7 +12099,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券财富、机构与资管业务改善且减值、手续费及净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；减值、手续费及净资本为主要验证项"
       }
@@ -12262,7 +12262,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE4%、长期增长0%、Ke16%、普通股账面折价15%，均为研究假设；H1普通股BVPS8.59元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.250×；未校准历史分位",
-        "price": "1.83元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 1.83, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-40.0%",
         "trigger": "下一份财报验证信用成本、手续费、普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -12271,7 +12271,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长2%、Ke14%、普通股账面折价5%，均为研究假设；H1普通股BVPS8.59元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.500×；未校准历史分位",
-        "price": "4.08元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 4.08, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+34.2%",
         "trigger": "下一份财报验证信用成本、手续费、普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -12280,7 +12280,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE11%、长期增长3%、Ke13%、普通股账面折价0%，均为研究假设；H1普通股BVPS8.59元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "6.87元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 6.87, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+126.1%",
         "trigger": "下一份财报验证信用成本、手续费、普通股ROE；该ROE/信用折价不是公司指引"
       }
@@ -12447,7 +12447,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE6%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS13.8元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.429×；未校准历史分位",
-        "price": "5.03元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 5.03, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-41.6%",
         "trigger": "下一份财报验证净息差、关注类贷款与分红约束；该ROE/信用折价不是公司指引"
       },
@@ -12456,7 +12456,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE10%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS13.8元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "10.82元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 10.82, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+25.7%",
         "trigger": "下一份财报验证净息差、关注类贷款与分红约束；该ROE/信用折价不是公司指引"
       },
@@ -12465,7 +12465,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE13%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS13.8元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.250×；未校准历史分位",
-        "price": "17.25元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 17.25, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+100.3%",
         "trigger": "下一份财报验证净息差、关注类贷款与分红约束；该ROE/信用折价不是公司指引"
       }
@@ -12628,7 +12628,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS21.76元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.571×；未校准历史分位",
-        "price": "10.57元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 10.57, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-45.3%",
         "trigger": "下一份财报验证贷款增长、资本补充与普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -12637,7 +12637,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS21.76元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.000×；未校准历史分位",
-        "price": "21.32元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 21.32, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+10.4%",
         "trigger": "下一份财报验证贷款增长、资本补充与普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -12646,7 +12646,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE15%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS21.76元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.500×；未校准历史分位",
-        "price": "32.64元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 32.64, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+69.0%",
         "trigger": "下一份财报验证贷款增长、资本补充与普通股ROE；该ROE/信用折价不是公司指引"
       }
@@ -12801,7 +12801,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "并购口径、期货贸易和市场周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并范围、净手续费、普通股股数为主要验证项"
       },
@@ -12810,7 +12810,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券与期货及并购平台维持；下一份报告验证合并范围、净手续费、普通股股数，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并范围、净手续费、普通股股数为主要验证项"
       },
@@ -12819,7 +12819,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "证券与期货及并购平台改善且合并范围、净手续费、普通股股数同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并范围、净手续费、普通股股数为主要验证项"
       }
@@ -12974,7 +12974,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "网络规模未必对应风险调整后ROE兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、自营和国际业务为主要验证项"
       },
@@ -12983,7 +12983,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "全国财富网络与机构业务维持；下一份报告验证经纪净收入、自营和国际业务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、自营和国际业务为主要验证项"
       },
@@ -12992,7 +12992,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "全国财富网络与机构业务改善且经纪净收入、自营和国际业务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；经纪净收入、自营和国际业务为主要验证项"
       }
@@ -13147,7 +13147,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投资收益和固定成本周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、费用率、信用减值为主要验证项"
       },
@@ -13156,7 +13156,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富与证券投资业务维持；下一份报告验证净手续费、费用率、信用减值，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、费用率、信用减值为主要验证项"
       },
@@ -13165,7 +13165,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "财富与证券投资业务改善且净手续费、费用率、信用减值同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；净手续费、费用率、信用减值为主要验证项"
       }
@@ -13328,7 +13328,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE4%、长期增长0%、Ke16%、普通股账面折价15%，均为研究假设；H1普通股BVPS6.61元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.250×；未校准历史分位",
-        "price": "1.40元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 1.4, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"dp": 2, "tight": true}},
         "change": "-51.2%",
         "trigger": "下一份财报验证信用减值、逾期贷款、核心一级资本；该ROE/信用折价不是公司指引"
       },
@@ -13337,7 +13337,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长2%、Ke14%、普通股账面折价5%，均为研究假设；H1普通股BVPS6.61元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.500×；未校准历史分位",
-        "price": "3.14元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 3.14, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+9.0%",
         "trigger": "下一份财报验证信用减值、逾期贷款、核心一级资本；该ROE/信用折价不是公司指引"
       },
@@ -13346,7 +13346,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE11%、长期增长3%、Ke13%、普通股账面折价0%，均为研究假设；H1普通股BVPS6.61元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "5.29元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 5.29, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+83.6%",
         "trigger": "下一份财报验证信用减值、逾期贷款、核心一级资本；该ROE/信用折价不是公司指引"
       }
@@ -13509,7 +13509,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE7%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS13.69元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.500×；未校准历史分位",
-        "price": "5.82元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 5.82, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-47.4%",
         "trigger": "下一份财报验证按揭及开发贷质量、净息差、普通股资本；该ROE/信用折价不是公司指引"
       },
@@ -13518,7 +13518,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE11%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS13.69元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.900×；未校准历史分位",
-        "price": "12.07元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 12.07, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+9.2%",
         "trigger": "下一份财报验证按揭及开发贷质量、净息差、普通股资本；该ROE/信用折价不是公司指引"
       },
@@ -13527,7 +13527,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE14%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS13.69元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.375×；未校准历史分位",
-        "price": "18.82元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 18.82, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+70.2%",
         "trigger": "下一份财报验证按揭及开发贷质量、净息差、普通股资本；该ROE/信用折价不是公司指引"
       }
@@ -13690,7 +13690,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE5%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS8.54元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.357×；未校准历史分位",
-        "price": "2.59元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 2.59, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-61.5%",
         "trigger": "下一份财报验证境内外利润、信用成本与资本；该ROE/信用折价不是公司指引"
       },
@@ -13699,7 +13699,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE9%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS8.54元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.700×；未校准历史分位",
-        "price": "5.86元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 5.86, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-13.0%",
         "trigger": "下一份财报验证境内外利润、信用成本与资本；该ROE/信用折价不是公司指引"
       },
@@ -13708,7 +13708,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE12%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS8.54元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.125×；未校准历史分位",
-        "price": "9.61元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 9.61, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+42.8%",
         "trigger": "下一份财报验证境内外利润、信用成本与资本；该ROE/信用折价不是公司指引"
       }
@@ -13863,7 +13863,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "区域集中及自营波动兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、自营收益和净资本为主要验证项"
       },
@@ -13872,7 +13872,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、投行与投资业务维持；下一份报告验证手续费、自营收益和净资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、自营收益和净资本为主要验证项"
       },
@@ -13881,7 +13881,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经纪、投行与投资业务改善且手续费、自营收益和净资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、自营收益和净资本为主要验证项"
       }
@@ -14040,7 +14040,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目周期与资本密集交易收益兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、交易收益、国际资本及信用损失为主要验证项"
       },
@@ -14049,7 +14049,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投行、国际机构及财富业务维持；下一份报告验证手续费、交易收益、国际资本及信用损失，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、交易收益、国际资本及信用损失为主要验证项"
       },
@@ -14058,7 +14058,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "投行、国际机构及财富业务改善且手续费、交易收益、国际资本及信用损失同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；手续费、交易收益、国际资本及信用损失为主要验证项"
       }
@@ -14221,7 +14221,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE4%、长期增长0%、Ke16%、普通股账面折价15%，均为研究假设；H1普通股BVPS18.06元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.250×；未校准历史分位",
-        "price": "3.84元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 3.84, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-31.6%",
         "trigger": "下一份财报验证逾期、关注类、拨备覆盖与普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -14230,7 +14230,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE8%、长期增长2%、Ke14%、普通股账面折价5%，均为研究假设；H1普通股BVPS18.06元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.500×；未校准历史分位",
-        "price": "8.58元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 8.58, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+52.9%",
         "trigger": "下一份财报验证逾期、关注类、拨备覆盖与普通股ROE；该ROE/信用折价不是公司指引"
       },
@@ -14239,7 +14239,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE11%、长期增长3%、Ke13%、普通股账面折价0%，均为研究假设；H1普通股BVPS18.06元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "14.45元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 14.45, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+157.5%",
         "trigger": "下一份财报验证逾期、关注类、拨备覆盖与普通股ROE；该ROE/信用折价不是公司指引"
       }
@@ -14402,7 +14402,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE6%、长期增长0%、Ke14%、普通股账面折价15%，均为研究假设；H1普通股BVPS13.42元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.429×；未校准历史分位",
-        "price": "4.89元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 4.89, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "-46.3%",
         "trigger": "下一份财报验证净息差、信用减值与资本分红能力；该ROE/信用折价不是公司指引"
       },
@@ -14411,7 +14411,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE10%、长期增长2%、Ke12%、普通股账面折价2%，均为研究假设；H1普通股BVPS13.42元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=0.800×；未校准历史分位",
-        "price": "10.52元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 10.52, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+15.6%",
         "trigger": "下一份财报验证净息差、信用减值与资本分红能力；该ROE/信用折价不是公司指引"
       },
@@ -14420,7 +14420,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027正常普通股ROE13%、长期增长3%、Ke11%、普通股账面折价0%，均为研究假设；H1普通股BVPS13.42元暂代2027账面值，后续留存与分红桥接未闭合",
         "multiple": "稳态PB=(ROE−g)/(Ke−g)=1.250×；未校准历史分位",
-        "price": "16.77元（PB敏感性草案，未认证）",
+        "price": {"status": "ok", "value": 16.77, "currency": "CNY", "note": "PB敏感性草案，未认证", "fmt": {"tight": true}},
         "change": "+84.3%",
         "trigger": "下一份财报验证净息差、信用减值与资本分红能力；该ROE/信用折价不是公司指引"
       }
@@ -14579,7 +14579,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "预售监管资金与账面现金不能等同自由现金兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；债务到期、受限资金、销售回款及减值为主要验证项"
       },
@@ -14588,7 +14588,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "销售回款、交付与债务安排决定股权剩余价值维持；下一份报告验证债务到期、受限资金、销售回款及减值，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；债务到期、受限资金、销售回款及减值为主要验证项"
       },
@@ -14597,7 +14597,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "销售回款、交付与债务安排决定股权剩余价值改善且债务到期、受限资金、销售回款及减值同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；债务到期、受限资金、销售回款及减值为主要验证项"
       }
@@ -14752,7 +14752,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "开发减值、投资物业资本占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；结算毛利、出租收入、销售回款及净债务为主要验证项"
       },
@@ -14761,7 +14761,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "开发业务与园区商业运营维持；下一份报告验证结算毛利、出租收入、销售回款及净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；结算毛利、出租收入、销售回款及净债务为主要验证项"
       },
@@ -14770,7 +14770,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "开发业务与园区商业运营改善且结算毛利、出租收入、销售回款及净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；结算毛利、出租收入、销售回款及净债务为主要验证项"
       }
@@ -14925,7 +14925,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "区域集中、权益比例与结算周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；权益销售、交付毛利、项目债务与可用现金为主要验证项"
       },
@@ -14934,7 +14934,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "区域住宅开发与销售回款维持；下一份报告验证权益销售、交付毛利、项目债务与可用现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；权益销售、交付毛利、项目债务与可用现金为主要验证项"
       },
@@ -14943,7 +14943,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "区域住宅开发与销售回款改善且权益销售、交付毛利、项目债务与可用现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；权益销售、交付毛利、项目债务与可用现金为主要验证项"
       }
@@ -15098,7 +15098,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "销售与结算错位、库存减值兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；权益销售、结算毛利、库存及资金限制为主要验证项"
       },
@@ -15107,7 +15107,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "住宅开发与物业服务维持；下一份报告验证权益销售、结算毛利、库存及资金限制，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；权益销售、结算毛利、库存及资金限制为主要验证项"
       },
@@ -15116,7 +15116,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "住宅开发与物业服务改善且权益销售、结算毛利、库存及资金限制同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；权益销售、结算毛利、库存及资金限制为主要验证项"
       }
@@ -15271,7 +15271,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "金融投资收益与土地资产估值不可重复相加兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、关联交易、金融持股和净债务为主要验证项"
       },
@@ -15280,7 +15280,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "地产与金融股权资产分别兑现价值维持；下一份报告验证分部利润、关联交易、金融持股和净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、关联交易、金融持股和净债务为主要验证项"
       },
@@ -15289,7 +15289,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "地产与金融股权资产分别兑现价值改善且分部利润、关联交易、金融持股和净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、关联交易、金融持股和净债务为主要验证项"
       }
@@ -15448,7 +15448,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高杠杆、项目回款与融资依赖兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；债务期限、销售回款、受限现金与减值为主要验证项"
       },
@@ -15457,7 +15457,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "地产开发与基建等综合经营维持；下一份报告验证债务期限、销售回款、受限现金与减值，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；债务期限、销售回款、受限现金与减值为主要验证项"
       },
@@ -15466,7 +15466,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "地产开发与基建等综合经营改善且债务期限、销售回款、受限现金与减值同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；债务期限、销售回款、受限现金与减值为主要验证项"
       }
@@ -15621,7 +15621,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "资产估值、空置率和融资成本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租金、出租率、物业估值与净债务为主要验证项"
       },
@@ -15630,7 +15630,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "写字楼商业出租与园区开发维持；下一份报告验证租金、出租率、物业估值与净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租金、出租率、物业估值与净债务为主要验证项"
       },
@@ -15639,7 +15639,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "写字楼商业出租与园区开发改善且租金、出租率、物业估值与净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租金、出租率、物业估值与净债务为主要验证项"
       }
@@ -15794,7 +15794,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "开发结算与稳定租金需分开兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租金、出租率、土地开发毛利和资本开支为主要验证项"
       },
@@ -15803,7 +15803,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "产业园开发出租及园区服务维持；下一份报告验证租金、出租率、土地开发毛利和资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租金、出租率、土地开发毛利和资本开支为主要验证项"
       },
@@ -15812,7 +15812,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "产业园开发出租及园区服务改善且租金、出租率、土地开发毛利和资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租金、出租率、土地开发毛利和资本开支为主要验证项"
       }
@@ -15967,7 +15967,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "开发风险可能占用商业现金流兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；购物中心租金、出租率、债务与受限现金为主要验证项"
       },
@@ -15976,7 +15976,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "住宅开发与商业租赁运营维持；下一份报告验证购物中心租金、出租率、债务与受限现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；购物中心租金、出租率、债务与受限现金为主要验证项"
       },
@@ -15985,7 +15985,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "住宅开发与商业租赁运营改善且购物中心租金、出租率、债务与受限现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；购物中心租金、出租率、债务与受限现金为主要验证项"
       }
@@ -16140,7 +16140,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "控股层权益和子公司利润不可重复计算兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；材料分部利润、少数股东与母公司现金为主要验证项"
       },
@@ -16149,7 +16149,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电池材料与多元股权资产维持；下一份报告验证材料分部利润、少数股东与母公司现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；材料分部利润、少数股东与母公司现金为主要验证项"
       },
@@ -16158,7 +16158,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电池材料与多元股权资产改善且材料分部利润、少数股东与母公司现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；材料分部利润、少数股东与母公司现金为主要验证项"
       }
@@ -16313,7 +16313,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工程收入增长伴随应收和合同资产占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程毛利、应收账龄、回款与算力资本开支为主要验证项"
       },
@@ -16322,7 +16322,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电子工程与数字基础设施维持；下一份报告验证工程毛利、应收账龄、回款与算力资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程毛利、应收账龄、回款与算力资本开支为主要验证项"
       },
@@ -16331,7 +16331,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电子工程与数字基础设施改善且工程毛利、应收账龄、回款与算力资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程毛利、应收账龄、回款与算力资本开支为主要验证项"
       }
@@ -16486,7 +16486,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "集装箱周期与多元业务资本占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；集装箱量价、海工订单、分部现金回报为主要验证项"
       },
@@ -16495,7 +16495,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "集装箱、车辆及能源装备维持；下一份报告验证集装箱量价、海工订单、分部现金回报，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；集装箱量价、海工订单、分部现金回报为主要验证项"
       },
@@ -16504,7 +16504,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "集装箱、车辆及能源装备改善且集装箱量价、海工订单、分部现金回报同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；集装箱量价、海工订单、分部现金回报为主要验证项"
       }
@@ -16659,7 +16659,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "贸易收入不能等同高附加值技术收入兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；存货减值、应收、毛利率与现金转化为主要验证项"
       },
@@ -16668,7 +16668,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电子元件渠道及交易平台维持；下一份报告验证存货减值、应收、毛利率与现金转化，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；存货减值、应收、毛利率与现金转化为主要验证项"
       },
@@ -16677,7 +16677,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电子元件渠道及交易平台改善且存货减值、应收、毛利率与现金转化同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；存货减值、应收、毛利率与现金转化为主要验证项"
       }
@@ -16832,7 +16832,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "权益法投资利润未必当期收到现金兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；港口投资分红、收费期限与扩建支出为主要验证项"
       },
@@ -16841,7 +16841,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口投资与公路收费维持；下一份报告验证港口投资分红、收费期限与扩建支出，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；港口投资分红、收费期限与扩建支出为主要验证项"
       },
@@ -16850,7 +16850,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口投资与公路收费改善且港口投资分红、收费期限与扩建支出同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；港口投资分红、收费期限与扩建支出为主要验证项"
       }
@@ -17005,7 +17005,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "出口收入受回款、渠道库存与汇率影响兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品量价、海外回款及应收减值为主要验证项"
       },
@@ -17014,7 +17014,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工程机械整机与海外经营维持；下一份报告验证产品量价、海外回款及应收减值，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品量价、海外回款及应收减值为主要验证项"
       },
@@ -17023,7 +17023,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工程机械整机与海外经营改善且产品量价、海外回款及应收减值同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品量价、海外回款及应收减值为主要验证项"
       }
@@ -17178,7 +17178,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "整机周期及境外分部利润波动兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；发动机结构、海外利润、订单与资本回报为主要验证项"
       },
@@ -17187,7 +17187,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "发动机与重型装备、境外业务维持；下一份报告验证发动机结构、海外利润、订单与资本回报，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；发动机结构、海外利润、订单与资本回报为主要验证项"
       },
@@ -17196,7 +17196,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "发动机与重型装备、境外业务改善且发动机结构、海外利润、订单与资本回报同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；发动机结构、海外利润、订单与资本回报为主要验证项"
       }
@@ -17355,7 +17355,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "招标规模不等于高毛利可回款订单兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；中标价格、订单交付、应收和现金为主要验证项"
       },
@@ -17364,7 +17364,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "输配电、保护及电力电子维持；下一份报告验证中标价格、订单交付、应收和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；中标价格、订单交付、应收和现金为主要验证项"
       },
@@ -17373,7 +17373,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "输配电、保护及电力电子改善且中标价格、订单交付、应收和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；中标价格、订单交付、应收和现金为主要验证项"
       }
@@ -17528,7 +17528,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航司信用、飞机残值及外币债务兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租金收现、出租率、租赁资产减值及债务期限为主要验证项"
       },
@@ -17537,7 +17537,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "飞机等资产经营租赁与融资租赁维持；下一份报告验证租金收现、出租率、租赁资产减值及债务期限，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租金收现、出租率、租赁资产减值及债务期限为主要验证项"
       },
@@ -17546,7 +17546,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "飞机等资产经营租赁与融资租赁改善且租金收现、出租率、租赁资产减值及债务期限同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租金收现、出租率、租赁资产减值及债务期限为主要验证项"
       }
@@ -17701,7 +17701,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "收费期限、车流与扩建负债兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车流收费、特许经营期限、维护扩建支出为主要验证项"
       },
@@ -17710,7 +17710,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速公路收费经营维持；下一份报告验证车流收费、特许经营期限、维护扩建支出，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车流收费、特许经营期限、维护扩建支出为主要验证项"
       },
@@ -17719,7 +17719,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速公路收费经营改善且车流收费、特许经营期限、维护扩建支出同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车流收费、特许经营期限、维护扩建支出为主要验证项"
       }
@@ -17874,7 +17874,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "军品交付与培育钻石周期混合兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部盈利、应收、存货及订单验收为主要验证项"
       },
@@ -17883,7 +17883,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "特种装备与超硬材料维持；下一份报告验证分部盈利、应收、存货及订单验收，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部盈利、应收、存货及订单验收为主要验证项"
       },
@@ -17892,7 +17892,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "特种装备与超硬材料改善且分部盈利、应收、存货及订单验收同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部盈利、应收、存货及订单验收为主要验证项"
       }
@@ -18047,7 +18047,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "收入增长可能伴随利润率及现金恶化兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；电动化产品毛利、海外回款与可转债摊薄为主要验证项"
       },
@@ -18056,7 +18056,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "土方机械与海外经营维持；下一份报告验证电动化产品毛利、海外回款与可转债摊薄，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；电动化产品毛利、海外回款与可转债摊薄为主要验证项"
       },
@@ -18065,7 +18065,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "土方机械与海外经营改善且电动化产品毛利、海外回款与可转债摊薄同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；电动化产品毛利、海外回款与可转债摊薄为主要验证项"
       }
@@ -18220,7 +18220,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "吞吐量增长受货种价格及扩建影响兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货种结构、吨货收益、资本开支与现金为主要验证项"
       },
@@ -18229,7 +18229,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口装卸与物流维持；下一份报告验证货种结构、吨货收益、资本开支与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货种结构、吨货收益、资本开支与现金为主要验证项"
       },
@@ -18238,7 +18238,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口装卸与物流改善且货种结构、吨货收益、资本开支与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货种结构、吨货收益、资本开支与现金为主要验证项"
       }
@@ -18393,7 +18393,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "订单恢复须转化为验收和回款兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；存货、应收、订单验收及军品毛利为主要验证项"
       },
@@ -18402,7 +18402,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高可靠电子元器件维持；下一份报告验证存货、应收、订单验收及军品毛利，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；存货、应收、订单验收及军品毛利为主要验证项"
       },
@@ -18411,7 +18411,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高可靠电子元器件改善且存货、应收、订单验收及军品毛利同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；存货、应收、订单验收及军品毛利为主要验证项"
       }
@@ -18566,7 +18566,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "研发与交付周期拉长现金转换兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；控制系统交付、毛利、存货及回款为主要验证项"
       },
@@ -18575,7 +18575,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空发动机控制系统维持；下一份报告验证控制系统交付、毛利、存货及回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；控制系统交付、毛利、存货及回款为主要验证项"
       },
@@ -18584,7 +18584,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空发动机控制系统改善且控制系统交付、毛利、存货及回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；控制系统交付、毛利、存货及回款为主要验证项"
       }
@@ -18739,7 +18739,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "军品交付集中与合同资产占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付节奏、预收款、存货和关联交易为主要验证项"
       },
@@ -18748,7 +18748,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "飞机制造及航空零部件维持；下一份报告验证交付节奏、预收款、存货和关联交易，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付节奏、预收款、存货和关联交易为主要验证项"
       },
@@ -18757,7 +18757,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "飞机制造及航空零部件改善且交付节奏、预收款、存货和关联交易同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付节奏、预收款、存货和关联交易为主要验证项"
       }
@@ -18912,7 +18912,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "出租率、租金与减值受地产链影响兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；出租率、同店租金、回款及投资物业为主要验证项"
       },
@@ -18921,7 +18921,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "家居卖场经营及服务维持；下一份报告验证出租率、同店租金、回款及投资物业，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；出租率、同店租金、回款及投资物业为主要验证项"
       },
@@ -18930,7 +18930,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "家居卖场经营及服务改善且出租率、同店租金、回款及投资物业同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；出租率、同店租金、回款及投资物业为主要验证项"
       }
@@ -19085,7 +19085,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "并购扩张与地产需求压力兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；石膏板量价、并购分部利润和应收为主要验证项"
       },
@@ -19094,7 +19094,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "石膏板与防水涂料业务维持；下一份报告验证石膏板量价、并购分部利润和应收，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；石膏板量价、并购分部利润和应收为主要验证项"
       },
@@ -19103,7 +19103,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "石膏板与防水涂料业务改善且石膏板量价、并购分部利润和应收同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；石膏板量价、并购分部利润和应收为主要验证项"
       }
@@ -19258,7 +19258,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "景气与出口不能脱离单车利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；销量结构、单车毛利、渠道库存及现金为主要验证项"
       },
@@ -19267,7 +19267,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "重卡整车制造维持；下一份报告验证销量结构、单车毛利、渠道库存及现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；销量结构、单车毛利、渠道库存及现金为主要验证项"
       },
@@ -19276,7 +19276,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "重卡整车制造改善且销量结构、单车毛利、渠道库存及现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；销量结构、单车毛利、渠道库存及现金为主要验证项"
       }
@@ -19431,7 +19431,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "出口及产品结构变化影响利润率兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；国内外销量、单车盈利、回款与关联交易为主要验证项"
       },
@@ -19440,7 +19440,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "重卡整车及零部件维持；下一份报告验证国内外销量、单车盈利、回款与关联交易，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；国内外销量、单车盈利、回款与关联交易为主要验证项"
       },
@@ -19449,7 +19449,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "重卡整车及零部件改善且国内外销量、单车盈利、回款与关联交易同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；国内外销量、单车盈利、回款与关联交易为主要验证项"
       }
@@ -19604,7 +19604,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "地产链需求、经销商信用与新股基数兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；瓷砖量价、经销回款、库存与募投产能为主要验证项"
       },
@@ -19613,7 +19613,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "建筑陶瓷经营维持；下一份报告验证瓷砖量价、经销回款、库存与募投产能，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；瓷砖量价、经销回款、库存与募投产能为主要验证项"
       },
@@ -19622,7 +19622,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "建筑陶瓷经营改善且瓷砖量价、经销回款、库存与募投产能同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；瓷砖量价、经销回款、库存与募投产能为主要验证项"
       }
@@ -19777,7 +19777,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "运价与飞机租赁资本成本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货运运价、载运率、国际航线及租赁本金为主要验证项"
       },
@@ -19786,7 +19786,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空货运与综合物流维持；下一份报告验证货运运价、载运率、国际航线及租赁本金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货运运价、载运率、国际航线及租赁本金为主要验证项"
       },
@@ -19795,7 +19795,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空货运与综合物流改善且货运运价、载运率、国际航线及租赁本金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货运运价、载运率、国际航线及租赁本金为主要验证项"
       }
@@ -19950,7 +19950,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "新业务叙事未必贡献当期利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；通机销量、发动机毛利、航空业务实收订单为主要验证项"
       },
@@ -19959,7 +19959,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "通用动力及摩托车发动机维持；下一份报告验证通机销量、发动机毛利、航空业务实收订单，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；通机销量、发动机毛利、航空业务实收订单为主要验证项"
       },
@@ -19968,7 +19968,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "通用动力及摩托车发动机改善且通机销量、发动机毛利、航空业务实收订单同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；通机销量、发动机毛利、航空业务实收订单为主要验证项"
       }
@@ -20123,7 +20123,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "权益法利润与合并现金不同兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；收费期限、路产分红、债务与扩建支出为主要验证项"
       },
@@ -20132,7 +20132,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速公路投资运营维持；下一份报告验证收费期限、路产分红、债务与扩建支出，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；收费期限、路产分红、债务与扩建支出为主要验证项"
       },
@@ -20141,7 +20141,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速公路投资运营改善且收费期限、路产分红、债务与扩建支出同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；收费期限、路产分红、债务与扩建支出为主要验证项"
       }
@@ -20296,7 +20296,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "设备订单、验收与资本占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；激光交付、PCB设备利润、应收与存货为主要验证项"
       },
@@ -20305,7 +20305,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工业激光与数控设备维持；下一份报告验证激光交付、PCB设备利润、应收与存货，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；激光交付、PCB设备利润、应收与存货为主要验证项"
       },
@@ -20314,7 +20314,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工业激光与数控设备改善且激光交付、PCB设备利润、应收与存货同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；激光交付、PCB设备利润、应收与存货为主要验证项"
       }
@@ -20469,7 +20469,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "军工验收与客户集中兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品毛利、军品验收、存货和回款为主要验证项"
       },
@@ -20478,7 +20478,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "连接器与继电器等元件维持；下一份报告验证产品毛利、军品验收、存货和回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品毛利、军品验收、存货和回款为主要验证项"
       },
@@ -20487,7 +20487,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "连接器与继电器等元件改善且产品毛利、军品验收、存货和回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品毛利、军品验收、存货和回款为主要验证项"
       }
@@ -20642,7 +20642,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "在手订单价格与实际盈利错位兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海外交付毛利、回款、库存及资本开支为主要验证项"
       },
@@ -20651,7 +20651,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "输配电设备与海外业务维持；下一份报告验证海外交付毛利、回款、库存及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海外交付毛利、回款、库存及资本开支为主要验证项"
       },
@@ -20660,7 +20660,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "输配电设备与海外业务改善且海外交付毛利、回款、库存及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海外交付毛利、回款、库存及资本开支为主要验证项"
       }
@@ -20815,7 +20815,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏低价及多业务资本分配兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；磁材与光伏分部毛利、存货及现金为主要验证项"
       },
@@ -20824,7 +20824,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "磁性材料、光伏及电池业务维持；下一份报告验证磁材与光伏分部毛利、存货及现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；磁材与光伏分部毛利、存货及现金为主要验证项"
       },
@@ -20833,7 +20833,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "磁性材料、光伏及电池业务改善且磁材与光伏分部毛利、存货及现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；磁材与光伏分部毛利、存货及现金为主要验证项"
       }
@@ -20988,7 +20988,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "单票价格下行与服务成本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；快递单量、单票收入成本及网络资本开支为主要验证项"
       },
@@ -20997,7 +20997,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "加盟快递网络运营维持；下一份报告验证快递单量、单票收入成本及网络资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；快递单量、单票收入成本及网络资本开支为主要验证项"
       },
@@ -21006,7 +21006,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "加盟快递网络运营改善且快递单量、单票收入成本及网络资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；快递单量、单票收入成本及网络资本开支为主要验证项"
       }
@@ -21165,7 +21165,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风机价格、质保与风场投资占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单价格、整机毛利、质保费用和现金为主要验证项"
       },
@@ -21174,7 +21174,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风机制造与风电服务运营维持；下一份报告验证订单价格、整机毛利、质保费用和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单价格、整机毛利、质保费用和现金为主要验证项"
       },
@@ -21183,7 +21183,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风机制造与风电服务运营改善且订单价格、整机毛利、质保费用和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单价格、整机毛利、质保费用和现金为主要验证项"
       }
@@ -21338,7 +21338,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "贸易规模及金属价格扰动利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；处理量、资源回收毛利、应收与现金为主要验证项"
       },
@@ -21347,7 +21347,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "环保资源处理与水电设备维持；下一份报告验证处理量、资源回收毛利、应收与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；处理量、资源回收毛利、应收与现金为主要验证项"
       },
@@ -21356,7 +21356,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "环保资源处理与水电设备改善且处理量、资源回收毛利、应收与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；处理量、资源回收毛利、应收与现金为主要验证项"
       }
@@ -21511,7 +21511,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "地产客户坏账和渠道价格压力兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；渠道收入、应收账龄、减值与回款为主要验证项"
       },
@@ -21520,7 +21520,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "防水材料与施工服务维持；下一份报告验证渠道收入、应收账龄、减值与回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；渠道收入、应收账龄、减值与回款为主要验证项"
       },
@@ -21529,7 +21529,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "防水材料与施工服务改善且渠道收入、应收账龄、减值与回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；渠道收入、应收账龄、减值与回款为主要验证项"
       }
@@ -21684,7 +21684,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "算力需求不能自动提高所有分部利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；UPS与数据中心盈利、回款和资产资本开支为主要验证项"
       },
@@ -21693,7 +21693,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "UPS、数据中心及新能源电源维持；下一份报告验证UPS与数据中心盈利、回款和资产资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；UPS与数据中心盈利、回款和资产资本开支为主要验证项"
       },
@@ -21702,7 +21702,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "UPS、数据中心及新能源电源改善且UPS与数据中心盈利、回款和资产资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；UPS与数据中心盈利、回款和资产资本开支为主要验证项"
       }
@@ -21857,7 +21857,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "金属价格和产能利用率周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；回收分部毛利、镍资产现金、存货减值为主要验证项"
       },
@@ -21866,7 +21866,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "金属回收与电池材料维持；下一份报告验证回收分部毛利、镍资产现金、存货减值，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；回收分部毛利、镍资产现金、存货减值为主要验证项"
       },
@@ -21875,7 +21875,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "金属回收与电池材料改善且回收分部毛利、镍资产现金、存货减值同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；回收分部毛利、镍资产现金、存货减值为主要验证项"
       }
@@ -22034,7 +22034,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "重资产网络投入与国际业务利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单票利润、分部现金、航空租赁及资本开支为主要验证项"
       },
@@ -22043,7 +22043,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "快递快运及综合供应链维持；下一份报告验证单票利润、分部现金、航空租赁及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单票利润、分部现金、航空租赁及资本开支为主要验证项"
       },
@@ -22052,7 +22052,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "快递快运及综合供应链改善且单票利润、分部现金、航空租赁及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单票利润、分部现金、航空租赁及资本开支为主要验证项"
       }
@@ -22207,7 +22207,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "军品订单节奏和新产能折旧兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付验收、存货、应收及器件毛利为主要验证项"
       },
@@ -22216,7 +22216,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "红外探测器与装备系统维持；下一份报告验证交付验收、存货、应收及器件毛利，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付验收、存货、应收及器件毛利为主要验证项"
       },
@@ -22225,7 +22225,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "红外探测器与装备系统改善且交付验收、存货、应收及器件毛利同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付验收、存货、应收及器件毛利为主要验证项"
       }
@@ -22380,7 +22380,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "关税、渠道去库存和并购整合兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；北美客户库存、产品毛利及并购现金回报为主要验证项"
       },
@@ -22389,7 +22389,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "手工具与消费工业工具维持；下一份报告验证北美客户库存、产品毛利及并购现金回报，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；北美客户库存、产品毛利及并购现金回报为主要验证项"
       },
@@ -22398,7 +22398,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "手工具与消费工业工具改善且北美客户库存、产品毛利及并购现金回报同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；北美客户库存、产品毛利及并购现金回报为主要验证项"
       }
@@ -22553,7 +22553,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目交付与海外项目回款兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；出口交付、海工毛利、在建工程和现金为主要验证项"
       },
@@ -22562,7 +22562,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风电塔筒及海工结构件维持；下一份报告验证出口交付、海工毛利、在建工程和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；出口交付、海工毛利、在建工程和现金为主要验证项"
       },
@@ -22571,7 +22571,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风电塔筒及海工结构件改善且出口交付、海工毛利、在建工程和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；出口交付、海工毛利、在建工程和现金为主要验证项"
       }
@@ -22726,7 +22726,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "扩产订单转化与单一客户集中兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；验收收入、产能利用率、应收和现金为主要验证项"
       },
@@ -22735,7 +22735,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "超材料产品及军工配套维持；下一份报告验证验收收入、产能利用率、应收和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；验收收入、产能利用率、应收和现金为主要验证项"
       },
@@ -22744,7 +22744,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "超材料产品及军工配套改善且验收收入、产能利用率、应收和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；验收收入、产能利用率、应收和现金为主要验证项"
       }
@@ -22899,7 +22899,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机器人概念未必形成可核收入兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品量价、新客户订单与研发资本开支为主要验证项"
       },
@@ -22908,7 +22908,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "微型传动系统维持；下一份报告验证产品量价、新客户订单与研发资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品量价、新客户订单与研发资本开支为主要验证项"
       },
@@ -22917,7 +22917,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "微型传动系统改善且产品量价、新客户订单与研发资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品量价、新客户订单与研发资本开支为主要验证项"
       }
@@ -23072,7 +23072,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "节能项目投资和应收占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；项目节能收益、回款、资本开支与债务为主要验证项"
       },
@@ -23081,7 +23081,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "综合能源及节能项目服务维持；下一份报告验证项目节能收益、回款、资本开支与债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；项目节能收益、回款、资本开支与债务为主要验证项"
       },
@@ -23090,7 +23090,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "综合能源及节能项目服务改善且项目节能收益、回款、资本开支与债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；项目节能收益、回款、资本开支与债务为主要验证项"
       }
@@ -23245,7 +23245,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "充电量扩张不等于每度电利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；充电量单价、利用率、设备毛利和资本开支为主要验证项"
       },
@@ -23254,7 +23254,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电力设备及充电网络维持；下一份报告验证充电量单价、利用率、设备毛利和资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；充电量单价、利用率、设备毛利和资本开支为主要验证项"
       },
@@ -23263,7 +23263,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电力设备及充电网络改善且充电量单价、利用率、设备毛利和资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；充电量单价、利用率、设备毛利和资本开支为主要验证项"
       }
@@ -23418,7 +23418,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "实验室扩张、收购和费用率兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；同店收入、实验室利用率、ROIC与现金为主要验证项"
       },
@@ -23427,7 +23427,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "第三方检测与认证服务维持；下一份报告验证同店收入、实验室利用率、ROIC与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；同店收入、实验室利用率、ROIC与现金为主要验证项"
       },
@@ -23436,7 +23436,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "第三方检测与认证服务改善且同店收入、实验室利用率、ROIC与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；同店收入、实验室利用率、ROIC与现金为主要验证项"
       }
@@ -23591,7 +23591,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目验收和规模毛利弱于订单叙事兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品收入、验收、毛利及现金跑道为主要验证项"
       },
@@ -23600,7 +23600,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工业机器人及自动化系统维持；下一份报告验证产品收入、验收、毛利及现金跑道，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品收入、验收、毛利及现金跑道为主要验证项"
       },
@@ -23609,7 +23609,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工业机器人及自动化系统改善且产品收入、验收、毛利及现金跑道同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品收入、验收、毛利及现金跑道为主要验证项"
       }
@@ -23764,7 +23764,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "国产替代需匹配客户导入和产能利用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；抛光垫等产品量价、研发及新增产能现金为主要验证项"
       },
@@ -23773,7 +23773,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "CMP等半导体材料及耗材维持；下一份报告验证抛光垫等产品量价、研发及新增产能现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；抛光垫等产品量价、研发及新增产能现金为主要验证项"
       },
@@ -23782,7 +23782,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "CMP等半导体材料及耗材改善且抛光垫等产品量价、研发及新增产能现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；抛光垫等产品量价、研发及新增产能现金为主要验证项"
       }
@@ -23937,7 +23937,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "特许经营投资和财政回款兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；垃圾处理费、应收账龄、资本开支及项目债为主要验证项"
       },
@@ -23946,7 +23946,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "垃圾处理与环保装备维持；下一份报告验证垃圾处理费、应收账龄、资本开支及项目债，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；垃圾处理费、应收账龄、资本开支及项目债为主要验证项"
       },
@@ -23955,7 +23955,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "垃圾处理与环保装备改善且垃圾处理费、应收账龄、资本开支及项目债同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；垃圾处理费、应收账龄、资本开支及项目债为主要验证项"
       }
@@ -24110,7 +24110,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "出口、储能低价及客户资本支出波动兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；储能系统毛利、逆变器量价、回款及质保为主要验证项"
       },
@@ -24119,7 +24119,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "逆变器与储能系统维持；下一份报告验证储能系统毛利、逆变器量价、回款及质保，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；储能系统毛利、逆变器量价、回款及质保为主要验证项"
       },
@@ -24128,7 +24128,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "逆变器与储能系统改善且储能系统毛利、逆变器量价、回款及质保同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；储能系统毛利、逆变器量价、回款及质保为主要验证项"
       }
@@ -24283,7 +24283,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏扩产收缩和订单延期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备交付验收、合同负债、存货及材料毛利为主要验证项"
       },
@@ -24292,7 +24292,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "晶体生长设备及材料维持；下一份报告验证设备交付验收、合同负债、存货及材料毛利，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备交付验收、合同负债、存货及材料毛利为主要验证项"
       },
@@ -24301,7 +24301,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "晶体生长设备及材料改善且设备交付验收、合同负债、存货及材料毛利同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备交付验收、合同负债、存货及材料毛利为主要验证项"
       }
@@ -24456,7 +24456,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "锂价反弹不能当永久盈利兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；锂盐量价、单位成本、参股收益和资本开支为主要验证项"
       },
@@ -24465,7 +24465,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "锂盐及电池材料投资维持；下一份报告验证锂盐量价、单位成本、参股收益和资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；锂盐量价、单位成本、参股收益和资本开支为主要验证项"
       },
@@ -24474,7 +24474,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "锂盐及电池材料投资改善且锂盐量价、单位成本、参股收益和资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；锂盐量价、单位成本、参股收益和资本开支为主要验证项"
       }
@@ -24629,7 +24629,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客户扩产放缓和设备验收兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单、验收、毛利、存货和预收款为主要验证项"
       },
@@ -24638,7 +24638,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电池及新能源生产设备维持；下一份报告验证订单、验收、毛利、存货和预收款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单、验收、毛利、存货和预收款为主要验证项"
       },
@@ -24647,7 +24647,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电池及新能源生产设备改善且订单、验收、毛利、存货和预收款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单、验收、毛利、存货和预收款为主要验证项"
       }
@@ -24802,7 +24802,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "分销毛利、库存价格及营运资本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；存储量价、存货、应收及授信现金需求为主要验证项"
       },
@@ -24811,7 +24811,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "存储芯片分销与相关产品维持；下一份报告验证存储量价、存货、应收及授信现金需求，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；存储量价、存货、应收及授信现金需求为主要验证项"
       },
@@ -24820,7 +24820,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "存储芯片分销与相关产品改善且存储量价、存货、应收及授信现金需求同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；存储量价、存货、应收及授信现金需求为主要验证项"
       }
@@ -24975,7 +24975,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "新品研发与客户验收时间差兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；半导体订单交付、费用、存货和回款为主要验证项"
       },
@@ -24984,7 +24984,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "显示与半导体检测设备维持；下一份报告验证半导体订单交付、费用、存货和回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；半导体订单交付、费用、存货和回款为主要验证项"
       },
@@ -24993,7 +24993,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "显示与半导体检测设备改善且半导体订单交付、费用、存货和回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；半导体订单交付、费用、存货和回款为主要验证项"
       }
@@ -25148,7 +25148,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机器人订单规模与竞争尚待核兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；现有轴承量价、研发、机器人实收收入为主要验证项"
       },
@@ -25157,7 +25157,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "自润滑轴承与运动部件维持；下一份报告验证现有轴承量价、研发、机器人实收收入，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；现有轴承量价、研发、机器人实收收入为主要验证项"
       },
@@ -25166,7 +25166,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "自润滑轴承与运动部件改善且现有轴承量价、研发、机器人实收收入同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；现有轴承量价、研发、机器人实收收入为主要验证项"
       }
@@ -25321,7 +25321,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客户资本支出及验收压力兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单取消、合同负债、减值和回款为主要验证项"
       },
@@ -25330,7 +25330,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏电池制造设备维持；下一份报告验证订单取消、合同负债、减值和回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单取消、合同负债、减值和回款为主要验证项"
       },
@@ -25339,7 +25339,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏电池制造设备改善且订单取消、合同负债、减值和回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单取消、合同负债、减值和回款为主要验证项"
       }
@@ -25494,7 +25494,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏换代扩产与客户偿付压力兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单验收、设备毛利、预收及存货为主要验证项"
       },
@@ -25503,7 +25503,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏及半导体显示制造设备维持；下一份报告验证订单验收、设备毛利、预收及存货，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单验收、设备毛利、预收及存货为主要验证项"
       },
@@ -25512,7 +25512,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏及半导体显示制造设备改善且订单验收、设备毛利、预收及存货同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单验收、设备毛利、预收及存货为主要验证项"
       }
@@ -25667,7 +25667,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目并购和新业务验收不等于稳定利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；光通信交付毛利、并购股本与现金为主要验证项"
       },
@@ -25676,7 +25676,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "自动化设备与光通信产线维持；下一份报告验证光通信交付毛利、并购股本与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；光通信交付毛利、并购股本与现金为主要验证项"
       },
@@ -25685,7 +25685,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "自动化设备与光通信产线改善且光通信交付毛利、并购股本与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；光通信交付毛利、并购股本与现金为主要验证项"
       }
@@ -25840,7 +25840,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "渠道库存和单价下行兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；逆变器出货毛利、海外回款及电站资本开支为主要验证项"
       },
@@ -25849,7 +25849,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏逆变器与电站经营维持；下一份报告验证逆变器出货毛利、海外回款及电站资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；逆变器出货毛利、海外回款及电站资本开支为主要验证项"
       },
@@ -25858,7 +25858,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏逆变器与电站经营改善且逆变器出货毛利、海外回款及电站资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；逆变器出货毛利、海外回款及电站资本开支为主要验证项"
       }
@@ -26013,7 +26013,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "资源项目和金属价格带来资本周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；前驱体单位利润、镍项目、现金与债务为主要验证项"
       },
@@ -26022,7 +26022,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电池前驱体与资源一体化维持；下一份报告验证前驱体单位利润、镍项目、现金与债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；前驱体单位利润、镍项目、现金与债务为主要验证项"
       },
@@ -26031,7 +26031,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电池前驱体与资源一体化改善且前驱体单位利润、镍项目、现金与债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；前驱体单位利润、镍项目、现金与债务为主要验证项"
       }
@@ -26186,7 +26186,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客户扩产与薄利产能投入兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；结构件毛利、产能利用率及资本开支为主要验证项"
       },
@@ -26195,7 +26195,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电机铁芯与电池结构件维持；下一份报告验证结构件毛利、产能利用率及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；结构件毛利、产能利用率及资本开支为主要验证项"
       },
@@ -26204,7 +26204,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电机铁芯与电池结构件改善且结构件毛利、产能利用率及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；结构件毛利、产能利用率及资本开支为主要验证项"
       }
@@ -26359,7 +26359,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "PCB客户扩产和设备验收兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单交付、设备毛利、存货与应收为主要验证项"
       },
@@ -26368,7 +26368,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "PCB钻孔成型设备维持；下一份报告验证订单交付、设备毛利、存货与应收，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单交付、设备毛利、存货与应收为主要验证项"
       },
@@ -26377,7 +26377,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "PCB钻孔成型设备改善且订单交付、设备毛利、存货与应收同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单交付、设备毛利、存货与应收为主要验证项"
       }
@@ -26532,7 +26532,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高端产品结构与客户扩产可持续性兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；钻针量价、毛利、新产能现金回报为主要验证项"
       },
@@ -26541,7 +26541,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "PCB微钻与精密刀具维持；下一份报告验证钻针量价、毛利、新产能现金回报，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；钻针量价、毛利、新产能现金回报为主要验证项"
       },
@@ -26550,7 +26550,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "PCB微钻与精密刀具改善且钻针量价、毛利、新产能现金回报同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；钻针量价、毛利、新产能现金回报为主要验证项"
       }
@@ -26705,7 +26705,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "重大资产重组后基数和关联交易兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；重述比较期、交付、股本、预收及存货为主要验证项"
       },
@@ -26714,7 +26714,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "飞机及航空零部件维持；下一份报告验证重述比较期、交付、股本、预收及存货，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；重述比较期、交付、股本、预收及存货为主要验证项"
       },
@@ -26723,7 +26723,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "飞机及航空零部件改善且重述比较期、交付、股本、预收及存货同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；重述比较期、交付、股本、预收及存货为主要验证项"
       }
@@ -26878,7 +26878,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "国际恢复需扣除折旧及新增投资兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；旅客量、商业收入、产能利用及扩建支出为主要验证项"
       },
@@ -26887,7 +26887,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空及非航商业经营维持；下一份报告验证旅客量、商业收入、产能利用及扩建支出，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；旅客量、商业收入、产能利用及扩建支出为主要验证项"
       },
@@ -26896,7 +26896,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空及非航商业经营改善且旅客量、商业收入、产能利用及扩建支出同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；旅客量、商业收入、产能利用及扩建支出为主要验证项"
       }
@@ -27051,7 +27051,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "免税经营与固定成本结构兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；国际旅客、免税收入、折旧及资本开支为主要验证项"
       },
@@ -27060,7 +27060,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机场航空与商业运营维持；下一份报告验证国际旅客、免税收入、折旧及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；国际旅客、免税收入、折旧及资本开支为主要验证项"
       },
@@ -27069,7 +27069,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机场航空与商业运营改善且国际旅客、免税收入、折旧及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；国际旅客、免税收入、折旧及资本开支为主要验证项"
       }
@@ -27224,7 +27224,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "贸易流、权益法收益与扩建投入兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；集装箱量价、投资分红、资本开支为主要验证项"
       },
@@ -27233,7 +27233,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "集装箱装卸及物流投资维持；下一份报告验证集装箱量价、投资分红、资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；集装箱量价、投资分红、资本开支为主要验证项"
       },
@@ -27242,7 +27242,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "集装箱装卸及物流投资改善且集装箱量价、投资分红、资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；集装箱量价、投资分红、资本开支为主要验证项"
       }
@@ -27397,7 +27397,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "运价和地缘事件具有周期性兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；运价、吨海里、船舶折旧与资本开支为主要验证项"
       },
@@ -27406,7 +27406,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "油运及能源运输维持；下一份报告验证运价、吨海里、船舶折旧与资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；运价、吨海里、船舶折旧与资本开支为主要验证项"
       },
@@ -27415,7 +27415,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "油运及能源运输改善且运价、吨海里、船舶折旧与资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；运价、吨海里、船舶折旧与资本开支为主要验证项"
       }
@@ -27570,7 +27570,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "油价、汇率及租赁负债兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客公里收益、客座率、油耗与租赁本金为主要验证项"
       },
@@ -27579,7 +27579,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客运与货运航空经营维持；下一份报告验证客公里收益、客座率、油耗与租赁本金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客公里收益、客座率、油耗与租赁本金为主要验证项"
       },
@@ -27588,7 +27588,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客运与货运航空经营改善且客公里收益、客座率、油耗与租赁本金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客公里收益、客座率、油耗与租赁本金为主要验证项"
       }
@@ -27743,7 +27743,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "出口周期、回款和渠道库存兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；挖机量价、海外利润、应收减值与现金为主要验证项"
       },
@@ -27752,7 +27752,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工程机械整机与出口业务维持；下一份报告验证挖机量价、海外利润、应收减值与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；挖机量价、海外利润、应收减值与现金为主要验证项"
       },
@@ -27761,7 +27761,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工程机械整机与出口业务改善且挖机量价、海外利润、应收减值与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；挖机量价、海外利润、应收减值与现金为主要验证项"
       }
@@ -27916,7 +27916,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "交付验收和重组可比性兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；直升机交付、合同负债、存货与关联交易为主要验证项"
       },
@@ -27925,7 +27925,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "直升机及相关配套维持；下一份报告验证直升机交付、合同负债、存货与关联交易，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；直升机交付、合同负债、存货与关联交易为主要验证项"
       },
@@ -27934,7 +27934,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "直升机及相关配套改善且直升机交付、合同负债、存货与关联交易同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；直升机交付、合同负债、存货与关联交易为主要验证项"
       }
@@ -28089,7 +28089,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目回款、资源投资与安全成本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收、矿业投资及净债务为主要验证项"
       },
@@ -28098,7 +28098,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "路桥建设及资源能源业务维持；下一份报告验证合同资产、应收、矿业投资及净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收、矿业投资及净债务为主要验证项"
       },
@@ -28107,7 +28107,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "路桥建设及资源能源业务改善且合同资产、应收、矿业投资及净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收、矿业投资及净债务为主要验证项"
       }
@@ -28262,7 +28262,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "出口增长和国内更新需求影响单车盈利兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；国内外销量、单车毛利、回款及分红覆盖为主要验证项"
       },
@@ -28271,7 +28271,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客车制造与海外销售维持；下一份报告验证国内外销量、单车毛利、回款及分红覆盖，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；国内外销量、单车毛利、回款及分红覆盖为主要验证项"
       },
@@ -28280,7 +28280,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客车制造与海外销售改善且国内外销量、单车毛利、回款及分红覆盖同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；国内外销量、单车毛利、回款及分红覆盖为主要验证项"
       }
@@ -28435,7 +28435,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "煤硅周期与电网设备利润应分开兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部毛利、煤硅单位利润、资本开支为主要验证项"
       },
@@ -28444,7 +28444,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "输变电、能源资源及新能源维持；下一份报告验证分部毛利、煤硅单位利润、资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部毛利、煤硅单位利润、资本开支为主要验证项"
       },
@@ -28453,7 +28453,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "输变电、能源资源及新能源改善且分部毛利、煤硅单位利润、资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部毛利、煤硅单位利润、资本开支为主要验证项"
       }
@@ -28608,7 +28608,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "燃油汇率与租赁偿债压力兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客座率、票价、单位成本和净债务为主要验证项"
       },
@@ -28617,7 +28617,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空客运及货运服务维持；下一份报告验证客座率、票价、单位成本和净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客座率、票价、单位成本和净债务为主要验证项"
       },
@@ -28626,7 +28626,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空客运及货运服务改善且客座率、票价、单位成本和净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客座率、票价、单位成本和净债务为主要验证项"
       }
@@ -28781,7 +28781,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目研发验收与商业卫星收入不确定兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；验收收入、合同负债、应收和现金为主要验证项"
       },
@@ -28790,7 +28790,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "卫星制造与卫星应用维持；下一份报告验证验收收入、合同负债、应收和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；验收收入、合同负债、应收和现金为主要验证项"
       },
@@ -28799,7 +28799,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "卫星制造与卫星应用改善且验收收入、合同负债、应收和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；验收收入、合同负债、应收和现金为主要验证项"
       }
@@ -28954,7 +28954,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "合并口径与船舶长周期订单兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并比较期、订单价、交付、预收和股本为主要验证项"
       },
@@ -28963,7 +28963,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "民用及军用船舶制造维持；下一份报告验证合并比较期、订单价、交付、预收和股本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并比较期、订单价、交付、预收和股本为主要验证项"
       },
@@ -28972,7 +28972,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "民用及军用船舶制造改善且合并比较期、订单价、交付、预收和股本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合并比较期、订单价、交付、预收和股本为主要验证项"
       }
@@ -29127,7 +29127,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "贸易营收不等于毛利，地产风险单列兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；供应链毛利、应收存货、地产回款及债务为主要验证项"
       },
@@ -29136,7 +29136,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "供应链经营与地产开发维持；下一份报告验证供应链毛利、应收存货、地产回款及债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；供应链毛利、应收存货、地产回款及债务为主要验证项"
       },
@@ -29145,7 +29145,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "供应链经营与地产开发改善且供应链毛利、应收存货、地产回款及债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；供应链毛利、应收存货、地产回款及债务为主要验证项"
       }
@@ -29300,7 +29300,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "产品销量和投资收益错位兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单车盈利、出口毛利、关联分部与现金为主要验证项"
       },
@@ -29309,7 +29309,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "商用车整车与相关服务维持；下一份报告验证单车盈利、出口毛利、关联分部与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单车盈利、出口毛利、关联分部与现金为主要验证项"
       },
@@ -29318,7 +29318,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "商用车整车与相关服务改善且单车盈利、出口毛利、关联分部与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单车盈利、出口毛利、关联分部与现金为主要验证项"
       }
@@ -29473,7 +29473,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目垫资和地产链回款兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收减值、项目现金及债务为主要验证项"
       },
@@ -29482,7 +29482,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "建筑施工、设计与城市建设维持；下一份报告验证合同资产、应收减值、项目现金及债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收减值、项目现金及债务为主要验证项"
       },
@@ -29491,7 +29491,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "建筑施工、设计与城市建设改善且合同资产、应收减值、项目现金及债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收减值、项目现金及债务为主要验证项"
       }
@@ -29646,7 +29646,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "经营改善与债务租赁重整分开兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；票价、客座率、现金债务及租赁偿付为主要验证项"
       },
@@ -29655,7 +29655,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空运输经营维持；下一份报告验证票价、客座率、现金债务及租赁偿付，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；票价、客座率、现金债务及租赁偿付为主要验证项"
       },
@@ -29664,7 +29664,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空运输经营改善且票价、客座率、现金债务及租赁偿付同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；票价、客座率、现金债务及租赁偿付为主要验证项"
       }
@@ -29823,7 +29823,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "价格竞争和枢纽投资兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单票利润、运价、网络利用率及资本开支为主要验证项"
       },
@@ -29832,7 +29832,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "加盟快递网络与航空货运维持；下一份报告验证单票利润、运价、网络利用率及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单票利润、运价、网络利用率及资本开支为主要验证项"
       },
@@ -29841,7 +29841,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "加盟快递网络与航空货运改善且单票利润、运价、网络利用率及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单票利润、运价、网络利用率及资本开支为主要验证项"
       }
@@ -29996,7 +29996,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "中标价和原料成本影响利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单交付、开关毛利、应收和现金为主要验证项"
       },
@@ -30005,7 +30005,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高压开关及输配电设备维持；下一份报告验证订单交付、开关毛利、应收和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单交付、开关毛利、应收和现金为主要验证项"
       },
@@ -30014,7 +30014,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高压开关及输配电设备改善且订单交付、开关毛利、应收和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单交付、开关毛利、应收和现金为主要验证项"
       }
@@ -30169,7 +30169,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "验收收入波动与研发费用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单验收、库存、费用率与现金为主要验证项"
       },
@@ -30178,7 +30178,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空产品制造维持；下一份报告验证订单验收、库存、费用率与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单验收、库存、费用率与现金为主要验证项"
       },
@@ -30187,7 +30187,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空产品制造改善且订单验收、库存、费用率与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单验收、库存、费用率与现金为主要验证项"
       }
@@ -30342,7 +30342,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "路产收费与工程业务回款错位兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车流收费、收费期限、投资分红与债务为主要验证项"
       },
@@ -30351,7 +30351,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速公路及路桥相关资产维持；下一份报告验证车流收费、收费期限、投资分红与债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车流收费、收费期限、投资分红与债务为主要验证项"
       },
@@ -30360,7 +30360,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速公路及路桥相关资产改善且车流收费、收费期限、投资分红与债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车流收费、收费期限、投资分红与债务为主要验证项"
       }
@@ -30515,7 +30515,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "军品交付和合并分部毛利兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；系统交付、分部毛利、存货及回款为主要验证项"
       },
@@ -30524,7 +30524,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机载系统及航空配套维持；下一份报告验证系统交付、分部毛利、存货及回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；系统交付、分部毛利、存货及回款为主要验证项"
       },
@@ -30533,7 +30533,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机载系统及航空配套改善且系统交付、分部毛利、存货及回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；系统交付、分部毛利、存货及回款为主要验证项"
       }
@@ -30688,7 +30688,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "收费年限及资本投入影响股息兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车流、收费期限、路产分红与扩建支出为主要验证项"
       },
@@ -30697,7 +30697,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速公路投资运营维持；下一份报告验证车流、收费期限、路产分红与扩建支出，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车流、收费期限、路产分红与扩建支出为主要验证项"
       },
@@ -30706,7 +30706,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速公路投资运营改善且车流、收费期限、路产分红与扩建支出同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车流、收费期限、路产分红与扩建支出为主要验证项"
       }
@@ -30861,7 +30861,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "研发及项目交付回款压力兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单交付、项目毛利、应收及资本开支为主要验证项"
       },
@@ -30870,7 +30870,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电网自动化及电力信息系统维持；下一份报告验证订单交付、项目毛利、应收及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单交付、项目毛利、应收及资本开支为主要验证项"
       },
@@ -30879,7 +30879,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电网自动化及电力信息系统改善且订单交付、项目毛利、应收及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单交付、项目毛利、应收及资本开支为主要验证项"
       }
@@ -31034,7 +31034,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "平台交易量不能直接当公司收入兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；市场租金、贸易毛利、支付业务实收利润为主要验证项"
       },
@@ -31043,7 +31043,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "市场经营、贸易与物流服务维持；下一份报告验证市场租金、贸易毛利、支付业务实收利润，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；市场租金、贸易毛利、支付业务实收利润为主要验证项"
       },
@@ -31052,7 +31052,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "市场经营、贸易与物流服务改善且市场租金、贸易毛利、支付业务实收利润同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；市场租金、贸易毛利、支付业务实收利润为主要验证项"
       }
@@ -31207,7 +31207,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "交付与验收波动、客户集中兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；军品收入、毛利、存货和关联回款为主要验证项"
       },
@@ -31216,7 +31216,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "导航控制及军工配套维持；下一份报告验证军品收入、毛利、存货和关联回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；军品收入、毛利、存货和关联回款为主要验证项"
       },
@@ -31225,7 +31225,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "导航控制及军工配套改善且军品收入、毛利、存货和关联回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；军品收入、毛利、存货和关联回款为主要验证项"
       }
@@ -31380,7 +31380,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏过剩、现金成本与减值兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；硅料电池单位成本、存货减值、资本开支为主要验证项"
       },
@@ -31389,7 +31389,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "多晶硅、电池及农业业务维持；下一份报告验证硅料电池单位成本、存货减值、资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；硅料电池单位成本、存货减值、资本开支为主要验证项"
       },
@@ -31398,7 +31398,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "多晶硅、电池及农业业务改善且硅料电池单位成本、存货减值、资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；硅料电池单位成本、存货减值、资本开支为主要验证项"
       }
@@ -31553,7 +31553,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "重组范围与船舶订单周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；动力交付、合并范围、合同负债与毛利为主要验证项"
       },
@@ -31562,7 +31562,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "船舶动力及相关系统维持；下一份报告验证动力交付、合并范围、合同负债与毛利，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；动力交付、合并范围、合同负债与毛利为主要验证项"
       },
@@ -31571,7 +31571,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "船舶动力及相关系统改善且动力交付、合并范围、合同负债与毛利同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；动力交付、合并范围、合同负债与毛利为主要验证项"
       }
@@ -31726,7 +31726,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "海外产能和参股利润占用资本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；机械订单、海外建材毛利、参股现金分红为主要验证项"
       },
@@ -31735,7 +31735,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "陶瓷机械与相关材料投资维持；下一份报告验证机械订单、海外建材毛利、参股现金分红，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；机械订单、海外建材毛利、参股现金分红为主要验证项"
       },
@@ -31744,7 +31744,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "陶瓷机械与相关材料投资改善且机械订单、海外建材毛利、参股现金分红同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；机械订单、海外建材毛利、参股现金分红为主要验证项"
       }
@@ -31899,7 +31899,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机场运营与物业价值需分部核对兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；机场现金、地产减值、受限资金与净债务为主要验证项"
       },
@@ -31908,7 +31908,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机场、商业及地产资产维持；下一份报告验证机场现金、地产减值、受限资金与净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；机场现金、地产减值、受限资金与净债务为主要验证项"
       },
@@ -31917,7 +31917,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机场、商业及地产资产改善且机场现金、地产减值、受限资金与净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；机场现金、地产减值、受限资金与净债务为主要验证项"
       }
@@ -32072,7 +32072,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "金融投资和设备利润不宜统一PE兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；金融分部风险、设备毛利及现金上划为主要验证项"
       },
@@ -32081,7 +32081,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电力设备与信托证券资产维持；下一份报告验证金融分部风险、设备毛利及现金上划，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；金融分部风险、设备毛利及现金上划为主要验证项"
       },
@@ -32090,7 +32090,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电力设备与信托证券资产改善且金融分部风险、设备毛利及现金上划同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；金融分部风险、设备毛利及现金上划为主要验证项"
       }
@@ -32245,7 +32245,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目订单验收与研发支出兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；雷达交付、费用、应收和合同负债为主要验证项"
       },
@@ -32254,7 +32254,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "雷达及电子系统维持；下一份报告验证雷达交付、费用、应收和合同负债，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；雷达交付、费用、应收和合同负债为主要验证项"
       },
@@ -32263,7 +32263,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "雷达及电子系统改善且雷达交付、费用、应收和合同负债同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；雷达交付、费用、应收和合同负债为主要验证项"
       }
@@ -32418,7 +32418,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "煤价和矿业资本支出周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；装备毛利、服务收入、回款及资本开支为主要验证项"
       },
@@ -32427,7 +32427,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "煤机装备及煤炭相关服务维持；下一份报告验证装备毛利、服务收入、回款及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；装备毛利、服务收入、回款及资本开支为主要验证项"
       },
@@ -32436,7 +32436,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "煤机装备及煤炭相关服务改善且装备毛利、服务收入、回款及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；装备毛利、服务收入、回款及资本开支为主要验证项"
       }
@@ -32591,7 +32591,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "新船订单盈利在交付前未兑现兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；船舶订单价、交付、预收和现金为主要验证项"
       },
@@ -32600,7 +32600,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "船舶制造与海工业务维持；下一份报告验证船舶订单价、交付、预收和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；船舶订单价、交付、预收和现金为主要验证项"
       },
@@ -32609,7 +32609,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "船舶制造与海工业务改善且船舶订单价、交付、预收和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；船舶订单价、交付、预收和现金为主要验证项"
       }
@@ -32764,7 +32764,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高营收薄利及信用风险兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；贸易毛利、应收存货、减值和实业资本回报为主要验证项"
       },
@@ -32773,7 +32773,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "大宗商品供应链与实业维持；下一份报告验证贸易毛利、应收存货、减值和实业资本回报，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；贸易毛利、应收存货、减值和实业资本回报为主要验证项"
       },
@@ -32782,7 +32782,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "大宗商品供应链与实业改善且贸易毛利、应收存货、减值和实业资本回报同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；贸易毛利、应收存货、减值和实业资本回报为主要验证项"
       }
@@ -32937,7 +32937,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "交付周期和客户集中兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；飞机验收、预收款、存货及关联交易为主要验证项"
       },
@@ -32946,7 +32946,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "飞机及航空配套维持；下一份报告验证飞机验收、预收款、存货及关联交易，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；飞机验收、预收款、存货及关联交易为主要验证项"
       },
@@ -32955,7 +32955,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "飞机及航空配套改善且飞机验收、预收款、存货及关联交易同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；飞机验收、预收款、存货及关联交易为主要验证项"
       }
@@ -33110,7 +33110,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "军品交付与经营现金错位兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品验收、毛利、存货和回款为主要验证项"
       },
@@ -33119,7 +33119,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "水下信息及电子装备维持；下一份报告验证产品验收、毛利、存货和回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品验收、毛利、存货和回款为主要验证项"
       },
@@ -33128,7 +33128,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "水下信息及电子装备改善且产品验收、毛利、存货和回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品验收、毛利、存货和回款为主要验证项"
       }
@@ -33283,7 +33283,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "订单转化、扩产折旧及材料成本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；锻件毛利、产能利用、应收与资本开支为主要验证项"
       },
@@ -33292,7 +33292,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空锻铸件及液压相关业务维持；下一份报告验证锻件毛利、产能利用、应收与资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；锻件毛利、产能利用、应收与资本开支为主要验证项"
       },
@@ -33301,7 +33301,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空锻铸件及液压相关业务改善且锻件毛利、产能利用、应收与资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；锻件毛利、产能利用、应收与资本开支为主要验证项"
       }
@@ -33456,7 +33456,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工程垫资和项目回款风险兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、工程回款、特许经营投资为主要验证项"
       },
@@ -33465,7 +33465,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "隧道及城市基础设施建设维持；下一份报告验证合同资产、工程回款、特许经营投资，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、工程回款、特许经营投资为主要验证项"
       },
@@ -33474,7 +33474,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "隧道及城市基础设施建设改善且合同资产、工程回款、特许经营投资同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、工程回款、特许经营投资为主要验证项"
       }
@@ -33629,7 +33629,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客户集中和产能兑现周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；复材交付、单位成本、存货及现金为主要验证项"
       },
@@ -33638,7 +33638,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空复合材料与相关装备维持；下一份报告验证复材交付、单位成本、存货及现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；复材交付、单位成本、存货及现金为主要验证项"
       },
@@ -33647,7 +33647,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空复合材料与相关装备改善且复材交付、单位成本、存货及现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；复材交付、单位成本、存货及现金为主要验证项"
       }
@@ -33802,7 +33802,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "长周期项目价及工程回款兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备订单、产品毛利、预收和现金为主要验证项"
       },
@@ -33811,7 +33811,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "发电设备与能源工程服务维持；下一份报告验证设备订单、产品毛利、预收和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备订单、产品毛利、预收和现金为主要验证项"
       },
@@ -33820,7 +33820,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "发电设备与能源工程服务改善且设备订单、产品毛利、预收和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备订单、产品毛利、预收和现金为主要验证项"
       }
@@ -33975,7 +33975,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "研发交付及存货占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付验收、分部毛利、存货和研发支出为主要验证项"
       },
@@ -33984,7 +33984,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航天电子及系统产品维持；下一份报告验证交付验收、分部毛利、存货和研发支出，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付验收、分部毛利、存货和研发支出为主要验证项"
       },
@@ -33993,7 +33993,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航天电子及系统产品改善且交付验收、分部毛利、存货和研发支出同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付验收、分部毛利、存货和研发支出为主要验证项"
       }
@@ -34148,7 +34148,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "产品结构和原料价格波动兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；高压直流等产品量价、毛利及产能现金为主要验证项"
       },
@@ -34157,7 +34157,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "继电器与电气元件维持；下一份报告验证高压直流等产品量价、毛利及产能现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；高压直流等产品量价、毛利及产能现金为主要验证项"
       },
@@ -34166,7 +34166,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "继电器与电气元件改善且高压直流等产品量价、毛利及产能现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；高压直流等产品量价、毛利及产能现金为主要验证项"
       }
@@ -34321,7 +34321,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "研发费用、在制品与交付验收兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；发动机交付、存货、合同负债和现金为主要验证项"
       },
@@ -34330,7 +34330,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空发动机及维修业务维持；下一份报告验证发动机交付、存货、合同负债和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；发动机交付、存货、合同负债和现金为主要验证项"
       },
@@ -34339,7 +34339,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空发动机及维修业务改善且发动机交付、存货、合同负债和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；发动机交付、存货、合同负债和现金为主要验证项"
       }
@@ -34494,7 +34494,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "军品验收与订单集中兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付、预收、存货及回款为主要验证项"
       },
@@ -34503,7 +34503,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "特种车辆及相关装备维持；下一份报告验证交付、预收、存货及回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付、预收、存货及回款为主要验证项"
       },
@@ -34512,7 +34512,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "特种车辆及相关装备改善且交付、预收、存货及回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付、预收、存货及回款为主要验证项"
       }
@@ -34667,7 +34667,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "国际项目回款与客户资本支出兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；在手订单、工程毛利、应收及海外现金为主要验证项"
       },
@@ -34676,7 +34676,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "水泥工程、运维及装备维持；下一份报告验证在手订单、工程毛利、应收及海外现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；在手订单、工程毛利、应收及海外现金为主要验证项"
       },
@@ -34685,7 +34685,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "水泥工程、运维及装备改善且在手订单、工程毛利、应收及海外现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；在手订单、工程毛利、应收及海外现金为主要验证项"
       }
@@ -34840,7 +34840,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "货种价格和区域竞争兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；吞吐量、吨货收益、资本开支及分红为主要验证项"
       },
@@ -34849,7 +34849,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口装卸及物流维持；下一份报告验证吞吐量、吨货收益、资本开支及分红，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；吞吐量、吨货收益、资本开支及分红为主要验证项"
       },
@@ -34858,7 +34858,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口装卸及物流改善且吞吐量、吨货收益、资本开支及分红同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；吞吐量、吨货收益、资本开支及分红为主要验证项"
       }
@@ -35013,7 +35013,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "货量结构、清算及维护成本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；运输量、单位收入、检修和分红覆盖为主要验证项"
       },
@@ -35022,7 +35022,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "煤炭等铁路运输维持；下一份报告验证运输量、单位收入、检修和分红覆盖，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；运输量、单位收入、检修和分红覆盖为主要验证项"
       },
@@ -35031,7 +35031,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "煤炭等铁路运输改善且运输量、单位收入、检修和分红覆盖同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；运输量、单位收入、检修和分红覆盖为主要验证项"
       }
@@ -35186,7 +35186,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "价格、技术切换和资产减值兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；组件硅片毛利、库存减值、产能及现金为主要验证项"
       },
@@ -35195,7 +35195,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "硅片电池组件及相关业务维持；下一份报告验证组件硅片毛利、库存减值、产能及现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；组件硅片毛利、库存减值、产能及现金为主要验证项"
       },
@@ -35204,7 +35204,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "硅片电池组件及相关业务改善且组件硅片毛利、库存减值、产能及现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；组件硅片毛利、库存减值、产能及现金为主要验证项"
       }
@@ -35359,7 +35359,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "吞吐量和投资收益现金错位兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货种量价、投资分红、扩建与现金为主要验证项"
       },
@@ -35368,7 +35368,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口装卸与物流服务维持；下一份报告验证货种量价、投资分红、扩建与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货种量价、投资分红、扩建与现金为主要验证项"
       },
@@ -35377,7 +35377,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口装卸与物流服务改善且货种量价、投资分红、扩建与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货种量价、投资分红、扩建与现金为主要验证项"
       }
@@ -35532,7 +35532,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高客座率不能抵消票价及燃油冲击兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客公里收益、单位成本、租赁与净现金为主要验证项"
       },
@@ -35541,7 +35541,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "低成本航空经营维持；下一份报告验证客公里收益、单位成本、租赁与净现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客公里收益、单位成本、租赁与净现金为主要验证项"
       },
@@ -35550,7 +35550,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "低成本航空经营改善且客公里收益、单位成本、租赁与净现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客公里收益、单位成本、租赁与净现金为主要验证项"
       }
@@ -35705,7 +35705,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "订单毛利和融资承受能力兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付验收、库存减值、经营现金及债务为主要验证项"
       },
@@ -35714,7 +35714,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "重型制造及工程装备维持；下一份报告验证交付验收、库存减值、经营现金及债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付验收、库存减值、经营现金及债务为主要验证项"
       },
@@ -35723,7 +35723,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "重型制造及工程装备改善且交付验收、库存减值、经营现金及债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付验收、库存减值、经营现金及债务为主要验证项"
       }
@@ -35878,7 +35878,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "扩表、燃油汇率与租赁债务兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；票价、客座率、单位成本和租赁偿付为主要验证项"
       },
@@ -35887,7 +35887,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空运输及相关业务维持；下一份报告验证票价、客座率、单位成本和租赁偿付，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；票价、客座率、单位成本和租赁偿付为主要验证项"
       },
@@ -35896,7 +35896,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空运输及相关业务改善且票价、客座率、单位成本和租赁偿付同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；票价、客座率、单位成本和租赁偿付为主要验证项"
       }
@@ -36051,7 +36051,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工程订单与实业投资现金回收兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程毛利、合同资产、实业现金及资本开支为主要验证项"
       },
@@ -36060,7 +36060,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "化工工程承包及实业维持；下一份报告验证工程毛利、合同资产、实业现金及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程毛利、合同资产、实业现金及资本开支为主要验证项"
       },
@@ -36069,7 +36069,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "化工工程承包及实业改善且工程毛利、合同资产、实业现金及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程毛利、合同资产、实业现金及资本开支为主要验证项"
       }
@@ -36224,7 +36224,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "运价周期与国际贸易风险兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货运运价、载运率、业务毛利及租赁成本为主要验证项"
       },
@@ -36233,7 +36233,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空货运及供应链服务维持；下一份报告验证货运运价、载运率、业务毛利及租赁成本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货运运价、载运率、业务毛利及租赁成本为主要验证项"
       },
@@ -36242,7 +36242,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空货运及供应链服务改善且货运运价、载运率、业务毛利及租赁成本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货运运价、载运率、业务毛利及租赁成本为主要验证项"
       }
@@ -36397,7 +36397,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目交付、原料与中标价格兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备毛利、订单、应收和现金为主要验证项"
       },
@@ -36406,7 +36406,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "输配电及特高压设备维持；下一份报告验证设备毛利、订单、应收和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备毛利、订单、应收和现金为主要验证项"
       },
@@ -36415,7 +36415,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "输配电及特高压设备改善且设备毛利、订单、应收和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备毛利、订单、应收和现金为主要验证项"
       }
@@ -36570,7 +36570,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "新增订单不能消除垫资和回款风险兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收、项目现金及债务为主要验证项"
       },
@@ -36579,7 +36579,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "铁路及综合工程承包维持；下一份报告验证合同资产、应收、项目现金及债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收、项目现金及债务为主要验证项"
       },
@@ -36588,7 +36588,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "铁路及综合工程承包改善且合同资产、应收、项目现金及债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收、项目现金及债务为主要验证项"
       }
@@ -36743,7 +36743,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "区域竞争和扩建折旧兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货种量价、资本开支、折旧与现金为主要验证项"
       },
@@ -36752,7 +36752,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "装卸与物流服务维持；下一份报告验证货种量价、资本开支、折旧与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货种量价、资本开支、折旧与现金为主要验证项"
       },
@@ -36761,7 +36761,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "装卸与物流服务改善且货种量价、资本开支、折旧与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；货种量价、资本开支、折旧与现金为主要验证项"
       }
@@ -36916,7 +36916,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "资产整合与货种结构变化兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；吞吐量、吨货收益、资产并购及现金为主要验证项"
       },
@@ -36925,7 +36925,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口装卸与综合物流维持；下一份报告验证吞吐量、吨货收益、资产并购及现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；吞吐量、吨货收益、资产并购及现金为主要验证项"
       },
@@ -36934,7 +36934,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口装卸与综合物流改善且吞吐量、吨货收益、资产并购及现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；吞吐量、吨货收益、资产并购及现金为主要验证项"
       }
@@ -37089,7 +37089,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "利润受垫资减值及资源投资影响兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程应收、合同资产、资源现金与净债务为主要验证项"
       },
@@ -37098,7 +37098,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "铁路基建及资源等业务维持；下一份报告验证工程应收、合同资产、资源现金与净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程应收、合同资产、资源现金与净债务为主要验证项"
       },
@@ -37107,7 +37107,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "铁路基建及资源等业务改善且工程应收、合同资产、资源现金与净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程应收、合同资产、资源现金与净债务为主要验证项"
       }
@@ -37262,7 +37262,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "订单兑现和资产减值压力兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品交付、毛利、存货减值及现金为主要验证项"
       },
@@ -37271,7 +37271,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "大型装备与工程服务维持；下一份报告验证产品交付、毛利、存货减值及现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品交付、毛利、存货减值及现金为主要验证项"
       },
@@ -37280,7 +37280,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "大型装备与工程服务改善且产品交付、毛利、存货减值及现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品交付、毛利、存货减值及现金为主要验证项"
       }
@@ -37435,7 +37435,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "海外客户集中和投资业务混合兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；计量订单毛利、回款、投资收益与分部现金为主要验证项"
       },
@@ -37444,7 +37444,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电能计量与相关电力业务维持；下一份报告验证计量订单毛利、回款、投资收益与分部现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；计量订单毛利、回款、投资收益与分部现金为主要验证项"
       },
@@ -37453,7 +37453,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电能计量与相关电力业务改善且计量订单毛利、回款、投资收益与分部现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；计量订单毛利、回款、投资收益与分部现金为主要验证项"
       }
@@ -37608,7 +37608,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "运价变动影响贸易规模与毛利兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单箱服务毛利、货量、应收与租赁本金为主要验证项"
       },
@@ -37617,7 +37617,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "货代、专业物流与电商物流维持；下一份报告验证单箱服务毛利、货量、应收与租赁本金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单箱服务毛利、货量、应收与租赁本金为主要验证项"
       },
@@ -37626,7 +37626,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "货代、专业物流与电商物流改善且单箱服务毛利、货量、应收与租赁本金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单箱服务毛利、货量、应收与租赁本金为主要验证项"
       }
@@ -37781,7 +37781,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "矿业投资周期和订单验收兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单毛利、交付、存货与经营现金为主要验证项"
       },
@@ -37790,7 +37790,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "矿山水泥等重型装备维持；下一份报告验证订单毛利、交付、存货与经营现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单毛利、交付、存货与经营现金为主要验证项"
       },
@@ -37799,7 +37799,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "矿山水泥等重型装备改善且订单毛利、交付、存货与经营现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；订单毛利、交付、存货与经营现金为主要验证项"
       }
@@ -37954,7 +37954,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "核电订单需核回款和垫资兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收、工程毛利与债务为主要验证项"
       },
@@ -37963,7 +37963,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "核电及工业工程施工维持；下一份报告验证合同资产、应收、工程毛利与债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收、工程毛利与债务为主要验证项"
       },
@@ -37972,7 +37972,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "核电及工业工程施工改善且合同资产、应收、工程毛利与债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、应收、工程毛利与债务为主要验证项"
       }
@@ -38127,7 +38127,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "整机薄利和风场资本占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；整机单位利润、质保、项目现金及债务为主要验证项"
       },
@@ -38136,7 +38136,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风机制造与风场经营维持；下一份报告验证整机单位利润、质保、项目现金及债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；整机单位利润、质保、项目现金及债务为主要验证项"
       },
@@ -38145,7 +38145,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风机制造与风场经营改善且整机单位利润、质保、项目现金及债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；整机单位利润、质保、项目现金及债务为主要验证项"
       }
@@ -38300,7 +38300,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "地产链、资源项目和回款风险兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、减值、经营现金与资源投资为主要验证项"
       },
@@ -38309,7 +38309,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "冶金工程及综合建设维持；下一份报告验证合同资产、减值、经营现金与资源投资，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、减值、经营现金与资源投资为主要验证项"
       },
@@ -38318,7 +38318,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "冶金工程及综合建设改善且合同资产、减值、经营现金与资源投资同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、减值、经营现金与资源投资为主要验证项"
       }
@@ -38477,7 +38477,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "建筑收入与地产风险应分拆兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；地产回款、工程应收、合同资产与债务为主要验证项"
       },
@@ -38486,7 +38486,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "房建、基建与地产开发维持；下一份报告验证地产回款、工程应收、合同资产与债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；地产回款、工程应收、合同资产与债务为主要验证项"
       },
@@ -38495,7 +38495,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "房建、基建与地产开发改善且地产回款、工程应收、合同资产与债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；地产回款、工程应收、合同资产与债务为主要验证项"
       }
@@ -38650,7 +38650,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目融资和工程垫资压力兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程毛利、合同资产、电站资本开支为主要验证项"
       },
@@ -38659,7 +38659,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "能源电力工程与电站运营维持；下一份报告验证工程毛利、合同资产、电站资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程毛利、合同资产、电站资本开支为主要验证项"
       },
@@ -38668,7 +38668,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "能源电力工程与电站运营改善且工程毛利、合同资产、电站资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；工程毛利、合同资产、电站资本开支为主要验证项"
       }
@@ -38823,7 +38823,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "煤机周期和汽车分部盈利不同兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部毛利、整合费用、现金及净债务为主要验证项"
       },
@@ -38832,7 +38832,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "煤矿设备与汽车零部件维持；下一份报告验证分部毛利、整合费用、现金及净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部毛利、整合费用、现金及净债务为主要验证项"
       },
@@ -38841,7 +38841,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "煤矿设备与汽车零部件改善且分部毛利、整合费用、现金及净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部毛利、整合费用、现金及净债务为主要验证项"
       }
@@ -38996,7 +38996,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "多分部低回报与资产减值兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、工程回款、减值及债务为主要验证项"
       },
@@ -39005,7 +39005,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "能源与工业装备、工程服务维持；下一份报告验证分部利润、工程回款、减值及债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、工程回款、减值及债务为主要验证项"
       },
@@ -39014,7 +39014,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "能源与工业装备、工程服务改善且分部利润、工程回款、减值及债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部利润、工程回款、减值及债务为主要验证项"
       }
@@ -39169,7 +39169,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "订单周期、海外回款和研发兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车辆交付、合同负债、分部毛利及现金为主要验证项"
       },
@@ -39178,7 +39178,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "铁路车辆与城轨装备维持；下一份报告验证车辆交付、合同负债、分部毛利及现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车辆交付、合同负债、分部毛利及现金为主要验证项"
       },
@@ -39187,7 +39187,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "铁路车辆与城轨装备改善且车辆交付、合同负债、分部毛利及现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；车辆交付、合同负债、分部毛利及现金为主要验证项"
       }
@@ -39342,7 +39342,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "国际项目风险与国内回款兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海外工程毛利、合同资产、应收和债务为主要验证项"
       },
@@ -39351,7 +39351,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "交通工程与港口公路建设维持；下一份报告验证海外工程毛利、合同资产、应收和债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海外工程毛利、合同资产、应收和债务为主要验证项"
       },
@@ -39360,7 +39360,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "交通工程与港口公路建设改善且海外工程毛利、合同资产、应收和债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海外工程毛利、合同资产、应收和债务为主要验证项"
       }
@@ -39515,7 +39515,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客流、票价和投资资产回报兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客流单位收入、清算成本、维护及分红为主要验证项"
       },
@@ -39524,7 +39524,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速铁路运输与相关资产维持；下一份报告验证客流单位收入、清算成本、维护及分红，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客流单位收入、清算成本、维护及分红为主要验证项"
       },
@@ -39533,7 +39533,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速铁路运输与相关资产改善且客流单位收入、清算成本、维护及分红同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客流单位收入、清算成本、维护及分红为主要验证项"
       }
@@ -39688,7 +39688,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "供需过剩和燃料价格挤压利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；玻璃售价、单位成本、库存与扩产现金为主要验证项"
       },
@@ -39697,7 +39697,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏玻璃与浮法玻璃维持；下一份报告验证玻璃售价、单位成本、库存与扩产现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；玻璃售价、单位成本、库存与扩产现金为主要验证项"
       },
@@ -39706,7 +39706,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏玻璃与浮法玻璃改善且玻璃售价、单位成本、库存与扩产现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；玻璃售价、单位成本、库存与扩产现金为主要验证项"
       }
@@ -39861,7 +39861,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "租赁债务、残值与周期性投资收益兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租赁收现、资产减值、投资分红及债务期限为主要验证项"
       },
@@ -39870,7 +39870,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "船舶租赁与集装箱业务维持；下一份报告验证租赁收现、资产减值、投资分红及债务期限，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租赁收现、资产减值、投资分红及债务期限为主要验证项"
       },
@@ -39879,7 +39879,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "船舶租赁与集装箱业务改善且租赁收现、资产减值、投资分红及债务期限同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；租赁收现、资产减值、投资分红及债务期限为主要验证项"
       }
@@ -40034,7 +40034,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工程规模增长占用营运资本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、经营现金、装备毛利及债务为主要验证项"
       },
@@ -40043,7 +40043,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "能源工程与装备运营维持；下一份报告验证合同资产、经营现金、装备毛利及债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、经营现金、装备毛利及债务为主要验证项"
       },
@@ -40052,7 +40052,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "能源工程与装备运营改善且合同资产、经营现金、装备毛利及债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；合同资产、经营现金、装备毛利及债务为主要验证项"
       }
@@ -40207,7 +40207,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "运价、汇率及船舶更新周期兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分船型运价、租赁、造船支出与现金为主要验证项"
       },
@@ -40216,7 +40216,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "油运散运及其他航运业务维持；下一份报告验证分船型运价、租赁、造船支出与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分船型运价、租赁、造船支出与现金为主要验证项"
       },
@@ -40225,7 +40225,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "油运散运及其他航运业务改善且分船型运价、租赁、造船支出与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分船型运价、租赁、造船支出与现金为主要验证项"
       }
@@ -40380,7 +40380,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电器利润与光伏资本占用需分开兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；低压电器毛利、光伏权益及现金回报为主要验证项"
       },
@@ -40389,7 +40389,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "低压电器与新能源资产维持；下一份报告验证低压电器毛利、光伏权益及现金回报，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；低压电器毛利、光伏权益及现金回报为主要验证项"
       },
@@ -40398,7 +40398,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "低压电器与新能源资产改善且低压电器毛利、光伏权益及现金回报同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；低压电器毛利、光伏权益及现金回报为主要验证项"
       }
@@ -40553,7 +40553,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "货种结构和区域产能竞争兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；吨货收益、吞吐量、资本开支与分红为主要验证项"
       },
@@ -40562,7 +40562,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口装卸与综合服务维持；下一份报告验证吨货收益、吞吐量、资本开支与分红，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；吨货收益、吞吐量、资本开支与分红为主要验证项"
       },
@@ -40571,7 +40571,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "港口装卸与综合服务改善且吨货收益、吞吐量、资本开支与分红同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；吨货收益、吞吐量、资本开支与分红为主要验证项"
       }
@@ -40726,7 +40726,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高利润运价不能当中周期常态兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；现货合约运价、箱量、新船及股息覆盖为主要验证项"
       },
@@ -40735,7 +40735,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "集装箱航运及码头维持；下一份报告验证现货合约运价、箱量、新船及股息覆盖，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；现货合约运价、箱量、新船及股息覆盖为主要验证项"
       },
@@ -40744,7 +40744,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "集装箱航运及码头改善且现货合约运价、箱量、新船及股息覆盖同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；现货合约运价、箱量、新船及股息覆盖为主要验证项"
       }
@@ -40899,7 +40899,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风电客户集中、新股及扩产基数兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；齿轮箱量价、质保、客户回款与募投资金为主要验证项"
       },
@@ -40908,7 +40908,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风电齿轮箱经营维持；下一份报告验证齿轮箱量价、质保、客户回款与募投资金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；齿轮箱量价、质保、客户回款与募投资金为主要验证项"
       },
@@ -40917,7 +40917,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风电齿轮箱经营改善且齿轮箱量价、质保、客户回款与募投资金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；齿轮箱量价、质保、客户回款与募投资金为主要验证项"
       }
@@ -41072,7 +41072,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "关税、渠道与产品结构影响单位利润兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；电动叉车占比、单车毛利及海外回款为主要验证项"
       },
@@ -41081,7 +41081,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工业车辆制造与海外销售维持；下一份报告验证电动叉车占比、单车毛利及海外回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；电动叉车占比、单车毛利及海外回款为主要验证项"
       },
@@ -41090,7 +41090,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工业车辆制造与海外销售改善且电动叉车占比、单车毛利及海外回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；电动叉车占比、单车毛利及海外回款为主要验证项"
       }
@@ -41245,7 +41245,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "新产品周期和扩产折旧兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；燃机航空件交付、毛利、研发及资本开支为主要验证项"
       },
@@ -41254,7 +41254,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高端铸件与航空动力相关业务维持；下一份报告验证燃机航空件交付、毛利、研发及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；燃机航空件交付、毛利、研发及资本开支为主要验证项"
       },
@@ -41263,7 +41263,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高端铸件与航空动力相关业务改善且燃机航空件交付、毛利、研发及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；燃机航空件交付、毛利、研发及资本开支为主要验证项"
       }
@@ -41418,7 +41418,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "出口价格、渠道库存和贸易风险兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单机毛利、海外回款、库存及产能现金为主要验证项"
       },
@@ -41427,7 +41427,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高空作业平台与海外销售维持；下一份报告验证单机毛利、海外回款、库存及产能现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单机毛利、海外回款、库存及产能现金为主要验证项"
       },
@@ -41436,7 +41436,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高空作业平台与海外销售改善且单机毛利、海外回款、库存及产能现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单机毛利、海外回款、库存及产能现金为主要验证项"
       }
@@ -41591,7 +41591,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "运价、运力扩张和周期性分红兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；内贸运价、箱量、船舶支出与净现金为主要验证项"
       },
@@ -41600,7 +41600,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "内贸集装箱运输与物流维持；下一份报告验证内贸运价、箱量、船舶支出与净现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；内贸运价、箱量、船舶支出与净现金为主要验证项"
       },
@@ -41609,7 +41609,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "内贸集装箱运输与物流改善且内贸运价、箱量、船舶支出与净现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；内贸运价、箱量、船舶支出与净现金为主要验证项"
       }
@@ -41764,7 +41764,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目投资、财政回款与新材料扩张兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；运营处理费、应收、设备毛利和新业务资本为主要验证项"
       },
@@ -41773,7 +41773,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "垃圾焚烧运营及设备等业务维持；下一份报告验证运营处理费、应收、设备毛利和新业务资本，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；运营处理费、应收、设备毛利和新业务资本为主要验证项"
       },
@@ -41782,7 +41782,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "垃圾焚烧运营及设备等业务改善且运营处理费、应收、设备毛利和新业务资本同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；运营处理费、应收、设备毛利和新业务资本为主要验证项"
       }
@@ -41937,7 +41937,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "海风项目节奏和铜价传导兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海缆交付毛利、订单价、回款及资本开支为主要验证项"
       },
@@ -41946,7 +41946,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "海缆与电力电缆系统维持；下一份报告验证海缆交付毛利、订单价、回款及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海缆交付毛利、订单价、回款及资本开支为主要验证项"
       },
@@ -41955,7 +41955,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "海缆与电力电缆系统改善且海缆交付毛利、订单价、回款及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海缆交付毛利、订单价、回款及资本开支为主要验证项"
       }
@@ -42110,7 +42110,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "油气投资及订单产品结构兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；高端阀门毛利、订单、海外回款与现金为主要验证项"
       },
@@ -42119,7 +42119,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工业阀门及能源领域服务维持；下一份报告验证高端阀门毛利、订单、海外回款与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；高端阀门毛利、订单、海外回款与现金为主要验证项"
       },
@@ -42128,7 +42128,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工业阀门及能源领域服务改善且高端阀门毛利、订单、海外回款与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；高端阀门毛利、订单、海外回款与现金为主要验证项"
       }
@@ -42283,7 +42283,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机器人概念与现有电机盈利不同兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品毛利、新业务收入、费用和现金为主要验证项"
       },
@@ -42292,7 +42292,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电机、驱动及相关系统维持；下一份报告验证产品毛利、新业务收入、费用和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品毛利、新业务收入、费用和现金为主要验证项"
       },
@@ -42301,7 +42301,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电机、驱动及相关系统改善且产品毛利、新业务收入、费用和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品毛利、新业务收入、费用和现金为主要验证项"
       }
@@ -42456,7 +42456,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "组件客户需求和售价下行兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；胶膜量价、单位成本、存货与客户回款为主要验证项"
       },
@@ -42465,7 +42465,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏封装胶膜及相关材料维持；下一份报告验证胶膜量价、单位成本、存货与客户回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；胶膜量价、单位成本、存货与客户回款为主要验证项"
       },
@@ -42474,7 +42474,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏封装胶膜及相关材料改善且胶膜量价、单位成本、存货与客户回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；胶膜量价、单位成本、存货与客户回款为主要验证项"
       }
@@ -42629,7 +42629,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "票价、油价汇率和租赁负债兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客公里收益、客座率、单位成本及租赁本金为主要验证项"
       },
@@ -42638,7 +42638,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空运输经营维持；下一份报告验证客公里收益、客座率、单位成本及租赁本金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客公里收益、客座率、单位成本及租赁本金为主要验证项"
       },
@@ -42647,7 +42647,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空运输经营改善且客公里收益、客座率、单位成本及租赁本金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；客公里收益、客座率、单位成本及租赁本金为主要验证项"
       }
@@ -42802,7 +42802,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "直销薄利与零售开店成本兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；传统文具毛利、直销回款、零售同店及现金为主要验证项"
       },
@@ -42811,7 +42811,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "文具、办公直销与零售维持；下一份报告验证传统文具毛利、直销回款、零售同店及现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；传统文具毛利、直销回款、零售同店及现金为主要验证项"
       },
@@ -42820,7 +42820,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "文具、办公直销与零售改善且传统文具毛利、直销回款、零售同店及现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；传统文具毛利、直销回款、零售同店及现金为主要验证项"
       }
@@ -42975,7 +42975,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "矿业项目回款和资源扩产投入兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；服务毛利、资源产量成本、回款与资本开支为主要验证项"
       },
@@ -42984,7 +42984,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "矿山工程服务与矿产资源维持；下一份报告验证服务毛利、资源产量成本、回款与资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；服务毛利、资源产量成本、回款与资本开支为主要验证项"
       },
@@ -42993,7 +42993,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "矿山工程服务与矿产资源改善且服务毛利、资源产量成本、回款与资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；服务毛利、资源产量成本、回款与资本开支为主要验证项"
       }
@@ -43148,7 +43148,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "渠道、贸易风险及储能竞争兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；逆变器量价、储能毛利、海外回款与现金为主要验证项"
       },
@@ -43157,7 +43157,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "逆变器、储能电池及家电相关产品维持；下一份报告验证逆变器量价、储能毛利、海外回款与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；逆变器量价、储能毛利、海外回款与现金为主要验证项"
       },
@@ -43166,7 +43166,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "逆变器、储能电池及家电相关产品改善且逆变器量价、储能毛利、海外回款与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；逆变器量价、储能毛利、海外回款与现金为主要验证项"
       }
@@ -43321,7 +43321,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "城市轨交建设及项目回款兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；控制系统毛利、工程应收、合同资产为主要验证项"
       },
@@ -43330,7 +43330,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "轨交信号控制与工程服务维持；下一份报告验证控制系统毛利、工程应收、合同资产，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；控制系统毛利、工程应收、合同资产为主要验证项"
       },
@@ -43339,7 +43339,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "轨交信号控制与工程服务改善且控制系统毛利、工程应收、合同资产同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；控制系统毛利、工程应收、合同资产为主要验证项"
       }
@@ -43494,7 +43494,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "机器人放量假设与产能折旧兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；减速器销量单价、毛利、产能利用和现金为主要验证项"
       },
@@ -43503,7 +43503,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "谐波减速器与精密零部件维持；下一份报告验证减速器销量单价、毛利、产能利用和现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；减速器销量单价、毛利、产能利用和现金为主要验证项"
       },
@@ -43512,7 +43512,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "谐波减速器与精密零部件改善且减速器销量单价、毛利、产能利用和现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；减速器销量单价、毛利、产能利用和现金为主要验证项"
       }
@@ -43667,7 +43667,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "轨交订单与半导体扩产回报分开兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；轨交交付、功率器件毛利、资本开支为主要验证项"
       },
@@ -43676,7 +43676,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "轨交电气与新兴电力电子维持；下一份报告验证轨交交付、功率器件毛利、资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；轨交交付、功率器件毛利、资本开支为主要验证项"
       },
@@ -43685,7 +43685,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "轨交电气与新兴电力电子改善且轨交交付、功率器件毛利、资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；轨交交付、功率器件毛利、资本开支为主要验证项"
       }
@@ -43840,7 +43840,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "激光设备资本开支和新品导入兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；控制系统结构、切割头毛利、研发及现金为主要验证项"
       },
@@ -43849,7 +43849,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "激光加工控制与智能装备软件维持；下一份报告验证控制系统结构、切割头毛利、研发及现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；控制系统结构、切割头毛利、研发及现金为主要验证项"
       },
@@ -43858,7 +43858,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "激光加工控制与智能装备软件改善且控制系统结构、切割头毛利、研发及现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；控制系统结构、切割头毛利、研发及现金为主要验证项"
       }
@@ -44017,7 +44017,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "售价下行、减值与负债约束兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；组件单位利润、现金成本、减值及净债务为主要验证项"
       },
@@ -44026,7 +44026,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏电池组件及相关业务维持；下一份报告验证组件单位利润、现金成本、减值及净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；组件单位利润、现金成本、减值及净债务为主要验证项"
       },
@@ -44035,7 +44035,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏电池组件及相关业务改善且组件单位利润、现金成本、减值及净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；组件单位利润、现金成本、减值及净债务为主要验证项"
       }
@@ -44190,7 +44190,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "储能项目与服务验收回款兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备毛利、服务验收、应收与现金为主要验证项"
       },
@@ -44199,7 +44199,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电力技术服务与智能设备维持；下一份报告验证设备毛利、服务验收、应收与现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备毛利、服务验收、应收与现金为主要验证项"
       },
@@ -44208,7 +44208,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电力技术服务与智能设备改善且设备毛利、服务验收、应收与现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；设备毛利、服务验收、应收与现金为主要验证项"
       }
@@ -44363,7 +44363,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "军工订单集中和研发费用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付、产品毛利、研发及存货为主要验证项"
       },
@@ -44372,7 +44372,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "特种功能材料维持；下一份报告验证交付、产品毛利、研发及存货，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付、产品毛利、研发及存货为主要验证项"
       },
@@ -44381,7 +44381,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "特种功能材料改善且交付、产品毛利、研发及存货同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；交付、产品毛利、研发及存货为主要验证项"
       }
@@ -44536,7 +44536,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "订单验收、出口和客户集中兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；无人机交付、合同负债、费用及回款为主要验证项"
       },
@@ -44545,7 +44545,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "无人机系统及服务维持；下一份报告验证无人机交付、合同负债、费用及回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；无人机交付、合同负债、费用及回款为主要验证项"
       },
@@ -44554,7 +44554,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "无人机系统及服务改善且无人机交付、合同负债、费用及回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；无人机交付、合同负债、费用及回款为主要验证项"
       }
@@ -44709,7 +44709,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "硅价与高固定成本导致周期亏损兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单位现金成本、售价、库存及资本开支为主要验证项"
       },
@@ -44718,7 +44718,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "多晶硅制造维持；下一份报告验证单位现金成本、售价、库存及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单位现金成本、售价、库存及资本开支为主要验证项"
       },
@@ -44727,7 +44727,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "多晶硅制造改善且单位现金成本、售价、库存及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；单位现金成本、售价、库存及资本开支为主要验证项"
       }
@@ -44882,7 +44882,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "价格、质保和风场投资回报兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；整机单位利润、订单价及风场现金为主要验证项"
       },
@@ -44891,7 +44891,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风机与风电运营维持；下一份报告验证整机单位利润、订单价及风场现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；整机单位利润、订单价及风场现金为主要验证项"
       },
@@ -44900,7 +44900,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "风机与风电运营改善且整机单位利润、订单价及风场现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；整机单位利润、订单价及风场现金为主要验证项"
       }
@@ -45055,7 +45055,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客户验收与扩产折旧兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品交付、毛利、存货及资本开支为主要验证项"
       },
@@ -45064,7 +45064,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "射频微波器件与组件维持；下一份报告验证产品交付、毛利、存货及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品交付、毛利、存货及资本开支为主要验证项"
       },
@@ -45073,7 +45073,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "射频微波器件与组件改善且产品交付、毛利、存货及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；产品交付、毛利、存货及资本开支为主要验证项"
       }
@@ -45228,7 +45228,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "订单毛利、供应商账期和现金占用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；储能交付、系统毛利、应收及质保为主要验证项"
       },
@@ -45237,7 +45237,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "储能系统集成与技术服务维持；下一份报告验证储能交付、系统毛利、应收及质保，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；储能交付、系统毛利、应收及质保为主要验证项"
       },
@@ -45246,7 +45246,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "储能系统集成与技术服务改善且储能交付、系统毛利、应收及质保同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；储能交付、系统毛利、应收及质保为主要验证项"
       }
@@ -45401,7 +45401,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "基建项目验收和客户信用兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；盾构交付、毛利、应收及经营现金为主要验证项"
       },
@@ -45410,7 +45410,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "隧道与地下施工装备维持；下一份报告验证盾构交付、毛利、应收及经营现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；盾构交付、毛利、应收及经营现金为主要验证项"
       },
@@ -45419,7 +45419,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "隧道与地下施工装备改善且盾构交付、毛利、应收及经营现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；盾构交付、毛利、应收及经营现金为主要验证项"
       }
@@ -45574,7 +45574,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "项目价值和贸易壁垒、资本开支兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；组件利润、储能验收、项目出售及净债务为主要验证项"
       },
@@ -45583,7 +45583,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏组件与储能项目维持；下一份报告验证组件利润、储能验收、项目出售及净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；组件利润、储能验收、项目出售及净债务为主要验证项"
       },
@@ -45592,7 +45592,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏组件与储能项目改善且组件利润、储能验收、项目出售及净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；组件利润、储能验收、项目出售及净债务为主要验证项"
       }
@@ -45747,7 +45747,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客户集中、扩产及新产品认证兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；材料交付、毛利、研发和募投现金回报为主要验证项"
       },
@@ -45756,7 +45756,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空材料与特种产品维持；下一份报告验证材料交付、毛利、研发和募投现金回报，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；材料交付、毛利、研发和募投现金回报为主要验证项"
       },
@@ -45765,7 +45765,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "航空材料与特种产品改善且材料交付、毛利、研发和募投现金回报同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；材料交付、毛利、研发和募投现金回报为主要验证项"
       }
@@ -45920,7 +45920,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "光伏周期与资产减值冲击股东价值兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部毛利、现金成本、库存及净债务为主要验证项"
       },
@@ -45929,7 +45929,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "组件、系统及储能业务维持；下一份报告验证分部毛利、现金成本、库存及净债务，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部毛利、现金成本、库存及净债务为主要验证项"
       },
@@ -45938,7 +45938,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "组件、系统及储能业务改善且分部毛利、现金成本、库存及净债务同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分部毛利、现金成本、库存及净债务为主要验证项"
       }
@@ -46093,7 +46093,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高速连接业务收入与概念错位兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分产品毛利、订单验收、研发及回款为主要验证项"
       },
@@ -46102,7 +46102,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "连接器与互连系统维持；下一份报告验证分产品毛利、订单验收、研发及回款，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分产品毛利、订单验收、研发及回款为主要验证项"
       },
@@ -46111,7 +46111,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "连接器与互连系统改善且分产品毛利、订单验收、研发及回款同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；分产品毛利、订单验收、研发及回款为主要验证项"
       }
@@ -46266,7 +46266,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "算力及海外需求需要订单毛利证据兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海外变压器交付、毛利、应收及扩产为主要验证项"
       },
@@ -46275,7 +46275,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "变压器与数字化工厂等业务维持；下一份报告验证海外变压器交付、毛利、应收及扩产，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海外变压器交付、毛利、应收及扩产为主要验证项"
       },
@@ -46284,7 +46284,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "变压器与数字化工厂等业务改善且海外变压器交付、毛利、应收及扩产同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；海外变压器交付、毛利、应收及扩产为主要验证项"
       }
@@ -46439,7 +46439,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "客户交付集中和新产能兑现兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；材料交付、毛利、研发、存货及资本开支为主要验证项"
       },
@@ -46448,7 +46448,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电磁功能与相关材料维持；下一份报告验证材料交付、毛利、研发、存货及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；材料交付、毛利、研发、存货及资本开支为主要验证项"
       },
@@ -46457,7 +46457,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "电磁功能与相关材料改善且材料交付、毛利、研发、存货及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；材料交付、毛利、研发、存货及资本开支为主要验证项"
       }
@@ -46612,7 +46612,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "海外及机器人新业务费用和回款兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；自动化毛利、软件实收收入、应收与研发为主要验证项"
       },
@@ -46621,7 +46621,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工业自动化与软件系统维持；下一份报告验证自动化毛利、软件实收收入、应收与研发，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；自动化毛利、软件实收收入、应收与研发为主要验证项"
       },
@@ -46630,7 +46630,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "工业自动化与软件系统改善且自动化毛利、软件实收收入、应收与研发同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；自动化毛利、软件实收收入、应收与研发为主要验证项"
       }
@@ -46785,7 +46785,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "原料价格与加工利润需分拆兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；正极量价、单位加工利润、存货及现金为主要验证项"
       },
@@ -46794,7 +46794,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "锂电正极材料维持；下一份报告验证正极量价、单位加工利润、存货及现金，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；正极量价、单位加工利润、存货及现金为主要验证项"
       },
@@ -46803,7 +46803,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "锂电正极材料改善且正极量价、单位加工利润、存货及现金同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；正极量价、单位加工利润、存货及现金为主要验证项"
       }
@@ -46958,7 +46958,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "铅价、渠道与新业务资本开支兑现；对受影响业务的价格、销量/周转、信用损失和现金占用做压力测试",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；铅酸单位利润、锂电亏损、库存及资本开支为主要验证项"
       },
@@ -46967,7 +46967,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "铅酸及锂电等电池业务维持；下一份报告验证铅酸单位利润、锂电亏损、库存及资本开支，只纳入已商业化利润",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；铅酸单位利润、锂电亏损、库存及资本开支为主要验证项"
       },
@@ -46976,7 +46976,7 @@ export const cnFinancePropertyIndustrialResearch: Record<string, Partial<Company
         "prob": "[MISSING]（未赋概率）",
         "assumption": "铅酸及锂电等电池业务改善且铅酸单位利润、锂电亏损、库存及资本开支同时兑现；新增盈利须有回款或资本分红能力支持",
         "multiple": "[MISSING]：正常化利润/现金或NAV/EV桥接未闭合",
-        "price": "[MISSING]（经营情景，尚非数值估值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "经营情景，尚非数值估值"},
         "change": "[MISSING]",
         "trigger": "2027-12-31前用后续财报检验；铅酸单位利润、锂电亏损、库存及资本开支为主要验证项"
       }

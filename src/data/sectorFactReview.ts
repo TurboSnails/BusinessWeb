@@ -1,4 +1,5 @@
 import type { Company } from './companies'
+import { scenarioPriceText } from './scenarioPrice'
 
 // 2026-10-05：公用事业、能源、通信服务的一手事实复核。
 // 原始报价与旧情景金额保留；缺少盈利桥接时只撤回模型认证，不生成新目标价。
@@ -124,7 +125,7 @@ export function applySectorFactReview(company: Company): Company {
   const updated: Company = {
     ...company,
     ...row.patch,
-    metrics: [['三板块复核日期', '2026-10-05（公告期别见证据；未更新报价）'], ['一手事实与口径', row.evidence], ...(row.withdraw ? [['上轮结论存档', company.headline] as [string, string], ['上轮情景假设存档', (company.scenarios || []).map(s => `${s.name}：${s.assumption}；${s.price}（${s.change}）`).join(' / ') || '原记录未给出 EPS 情景'] as [string, string]] : []), ...metrics],
+    metrics: [['三板块复核日期', '2026-10-05（公告期别见证据；未更新报价）'], ['一手事实与口径', row.evidence], ...(row.withdraw ? [['上轮结论存档', company.headline] as [string, string], ['上轮情景假设存档', (company.scenarios || []).map(s => `${s.name}：${s.assumption}；${scenarioPriceText(s.price)}（${s.change}）`).join(' / ') || '原记录未给出 EPS 情景'] as [string, string]] : []), ...metrics],
     asOf: `2026-10-05 公告及口径增补；报价与原始指标沿用旧时点：${company.asOf}`,
     pitfalls: [row.evidence, ...row.sources.map(url => `一手来源：${url}`), ...(company.pitfalls || [])],
     risk: [row.withdraw ? '持续盈利或并购后估值尚未认证；旧数值不可作为确定安全边际。' : row.evidence, ...company.risk],
