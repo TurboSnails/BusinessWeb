@@ -319,6 +319,11 @@ export function hkEntries(
     dividendsPaid: { value: get(cf, "007004"), note: "融资活动已付股息" },
     buybacks: { value: get(cf, "007008"), note: "回购股份支付的现金" },
     da: { value: get(cf, "001009"), note: "现金流量表：折旧及摊销" },
+    // 港股按公司选择把已付利息列经营或融资活动；列经营活动的要加回才是 FCFF（scripts/lib/fcf.mjs）
+    interestPaidInOcf: {
+      value: get(cf, "003002") ?? (cf.size ? 0 : null),
+      note: "已付利息(经营)；列在融资活动的不计入",
+    },
     equity: main.TOTAL_PARENT_EQUITY ?? get(bal, "004030999"),
     minority: get(bal, "004027999"),
     totalAssets: main.TOTAL_ASSETS ?? get(bal, "004009999"),

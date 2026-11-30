@@ -49,6 +49,9 @@ export async function collectSec(security, { asOf, signal }) {
     investingCashflow: ["NetCashProvidedByUsedInInvestingActivities"],
     financingCashflow: ["NetCashProvidedByUsedInFinancingActivities"],
     capex: ["PaymentsToAcquirePropertyPlantAndEquipment"],
+    // FCFF 统一口径（scripts/lib/fcf.mjs）：扣股权激励、加回经营活动中的税后已付利息
+    sbc: ["ShareBasedCompensation", "AllocatedShareBasedCompensationExpense"],
+    interestPaidInOcf: ["InterestPaidNet", "InterestPaid", "InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt"],
     ebit: ["OperatingIncomeLoss"],
     pretaxProfit: [
       "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
