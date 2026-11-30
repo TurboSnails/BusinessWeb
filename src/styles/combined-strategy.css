@@ -143,6 +143,49 @@
 }
 .cs-now__dates li { margin: 0 0 4px; }
 
+.cs-diag { margin: 0 0 28px; min-width: 0; }
+.cs-diag__primary {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--accent, #3b6d11);
+  background: var(--bg-secondary, #f7f6f2);
+  line-height: 1.7;
+}
+.cs-diag__primary strong { margin-right: 0.6em; }
+.cs-diag__pending {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--warm-ink, #b45309);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+.cs-diag__list { margin: 0; padding: 0; list-style: none; }
+.cs-diag__row { padding: 14px 0; border-top: 1px solid var(--border-subtle); }
+.cs-diag__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cs-diag__name { color: var(--text-primary); font-weight: 600; text-underline-offset: 3px; }
+.cs-diag__label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-secondary, #f7f6f2);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+.cs-diag__label--disagree { background: color-mix(in srgb, var(--warm-ink, #b45309) 12%, transparent); color: var(--warm-ink, #b45309); }
+.cs-diag__label--agree,
+.cs-diag__label--included { color: var(--accent-ink, var(--text-primary)); }
+.cs-diag__reading { margin: 6px 0 0; color: var(--text-primary); line-height: 1.6; }
+.cs-diag__where,
+.cs-diag__note { color: var(--text-secondary); }
+.cs-diag__note { margin: 4px 0 0; max-width: 52rem; font-size: 0.88rem; line-height: 1.65; }
+.cs-diag__more { margin: 4px 0 16px; }
+.cs-diag__more summary { min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--accent-ink, var(--text-primary)); }
+.cs-diag__trend { margin-top: 12px; }
+.cs-diag__trend a { color: var(--accent-ink, var(--text-primary)); text-underline-offset: 3px; }
+
 .cs-position, .cs-why, .cs-triggers, .cs-research { margin: 0 0 28px; min-width: 0; }
 .cs-position__cell { margin: 0 0 16px; }
 .cs-position__name {

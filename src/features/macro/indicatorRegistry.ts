@@ -89,7 +89,7 @@ export const SPX_TREND: Record<TrendDefinition['id'], TrendDefinition> = {
   'ten-month': {
     id: 'ten-month',
     name: '十个月均线',
-    rule: '标普 500 月均价对其最近 10 个月均价的平均；月末低于均线时，档位最多偏防守（下一个月执行）。',
+    rule: '标普 500 月均价对其最近 10 个月均价的平均；月末低于均线时，在熔断后的档位上下调一档，已在防守档则维持（下一个月执行）。',
     role: 'primary',
     usedBy: '综合策略 / 宏观攻守 v2.2 的战术修正层',
     evidence: 'L-027（1872–1934）、L-031（14 国）：作用真实但很小；随宏观攻守整体回测，见说明书第六章。',

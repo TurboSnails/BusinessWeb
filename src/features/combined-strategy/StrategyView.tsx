@@ -1,6 +1,7 @@
 import React from 'react'
 import { LoadError } from '../../components/ui'
 import AnchorNav from './AnchorNav'
+import DiagnosticsPanel from './DiagnosticsPanel'
 import MatrixPanel from './MatrixPanel'
 import NowPanel from './NowPanel'
 import PositionPanel from './PositionPanel'
@@ -39,6 +40,7 @@ export default function StrategyView({ state, onRetry }: {
     <div className="cs-body">
       <AnchorNav />
       <NowPanel data={data} watch={watch} />
+      <DiagnosticsPanel data={data} composite={composite.status === 'ready' ? composite.data : null} />
       <PositionPanel data={data} />
       <WhyPanel data={data} />
       <TriggersPanel />

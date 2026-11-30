@@ -20,6 +20,8 @@ describe('indicatorRegistry', () => {
 
   it('标普趋势三种定义：只有十个月均线进入仓位，另两种是诊断', () => {
     expect(SPX_TREND['ten-month'].role).toBe('primary')
+    expect(SPX_TREND['ten-month'].rule).toContain('下调一档')
+    expect(SPX_TREND['ten-month'].rule).not.toContain('最多偏防守')
     expect(SPX_TREND['twenty-week'].role).toBe('diagnostic')
     expect(SPX_TREND['two-hundred-day'].role).toBe('diagnostic')
   })

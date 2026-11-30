@@ -3,6 +3,7 @@ import SharedAnchorNav from '../../components/ui/AnchorNav'
 
 export const STRATEGY_NAV = [
   { id: 'cs-now', label: '现在怎么做' },
+  { id: 'cs-diagnostics', label: '主结论与诊断' },
   { id: 'cs-position', label: '现在的位置' },
   { id: 'cs-why', label: '为什么' },
   { id: 'cs-triggers', label: '什么时候动' },
