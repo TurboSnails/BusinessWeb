@@ -1,5 +1,7 @@
-import { MAX_DECISIONS, MAX_NOTE, candidateKey, validAlertRule, validCandidatesPayload } from './validation'
+import { CANDIDATES_SCHEMA_VERSION, MAX_DECISIONS, MAX_NOTE, validAlertRule } from './validation'
 import type { CandidateAlertRule, CandidateItem, CandidateMarket, DecisionRecord } from './validation'
+import { candidateIdentity, canonicalCandidateCode, findCandidate } from './identity'
+import { normalizeCandidates, parseCandidateList, parseCandidatesPayload } from './migrate'
 
 export const CANDIDATES_KEY = 'rn-candidates'
 export const CANDIDATES_TOKEN_KEY = 'rn-candidates-token'
@@ -7,23 +9,31 @@ const PULSE_CONFIG_KEY = 'pulse_sync_config'
 type FetchLike = typeof fetch
 
 // ── 纯函数：列表操作，顺序即用户排序 ──
-export const hasCandidate = (list: CandidateItem[], market: string, code: string): boolean => list.some(i => i.market === market && i.code === code)
+// 一律按证券身份匹配（identity.ts）：传 ndx:NVDA 也能找到存成 us:NVDA 的条目，hk:700 能找到 hk:00700
+const isTarget = (market: string, code: string): ((i: CandidateItem) => boolean) => {
+  const id = candidateIdentity({ market, code })
+  return i => candidateIdentity(i) === id
+}
+export const hasCandidate = (list: CandidateItem[], market: string, code: string): boolean => list.some(isTarget(market, code))
+export { findCandidate } from './identity'
 
 // 已有决策记录的公司不会被「切换」移出，避免在公司页等处误点删掉档案；需要时用 removeCandidate 明确移除
 export function toggleCandidate(list: CandidateItem[], market: CandidateMarket, code: string, now = new Date().toISOString()): CandidateItem[] {
-  const existing = list.find(i => i.market === market && i.code === code)
+  const existing = findCandidate(list, { market, code })
   if (existing?.decisions?.length) return list
-  return existing ? removeCandidate(list, market, code) : [...list, { market, code, addedAt: now }]
+  return existing ? removeCandidate(list, market, code) : [...list, { market, code: canonicalCandidateCode(market, code), addedAt: now }]
 }
 
 export function removeCandidate(list: CandidateItem[], market: string, code: string): CandidateItem[] {
-  return list.filter(i => candidateKey(i) !== `${market}:${code}`)
+  const target = isTarget(market, code)
+  return list.filter(i => !target(i))
 }
 
 // ── 决策记录：只追加，不修改已有版本；超过上限时拒绝（返回原列表） ──
 export function addDecision(list: CandidateItem[], market: string, code: string, record: DecisionRecord): CandidateItem[] {
+  const target = isTarget(market, code)
   return list.map(i => {
-    if (i.market !== market || i.code !== code) return i
+    if (!target(i)) return i
     const decisions = i.decisions ?? []
     if (decisions.length >= MAX_DECISIONS) return i
     return { ...i, decisions: [...decisions, record] }
@@ -35,14 +45,17 @@ export { isReviewDue, latestDecision } from './alertRules'
 // ── 价位提醒：每家公司最多一条；传 undefined 删除。规则不合规时拒绝（返回原列表） ──
 export function setCandidateAlert(list: CandidateItem[], market: string, code: string, alert: CandidateAlertRule | undefined): CandidateItem[] {
   if (alert !== undefined && !validAlertRule(alert)) return list
+  const target = isTarget(market, code)
   return list.map(i => {
-    if (i.market !== market || i.code !== code) return i
+    if (!target(i)) return i
     const { alert: _old, ...rest } = i
     return alert ? { ...rest, alert } : rest
   })
 }
-const patchAlert = (list: CandidateItem[], market: string, code: string, patch: Partial<CandidateAlertRule>): CandidateItem[] =>
-  list.map(i => (i.market === market && i.code === code && i.alert ? { ...i, alert: { ...i.alert, ...patch } } : i))
+const patchAlert = (list: CandidateItem[], market: string, code: string, patch: Partial<CandidateAlertRule>): CandidateItem[] => {
+  const target = isTarget(market, code)
+  return list.map(i => (target(i) && i.alert ? { ...i, alert: { ...i.alert, ...patch } } : i))
+}
 /** 「已看过」：只标记已读，不删除提醒；同一行情日不再列出 */
 export const markAlertSeen = (list: CandidateItem[], market: string, code: string, at = new Date().toISOString()): CandidateItem[] => patchAlert(list, market, code, { lastSeenAt: at })
 /** 「暂停 N 天」：until 为恢复日 YYYY-MM-DD */
@@ -55,27 +68,32 @@ export function moveCandidate(list: CandidateItem[], from: number, to: number): 
   return next
 }
 
-// 备注：去掉首尾空白，空备注直接删除字段；超长截断
+// 备注：去掉首尾空白，空备注直接删除字段；超长截断（合并重复时拼接出的长备注不因编辑被截短，只是不能再变长）
 export function setCandidateNote(list: CandidateItem[], market: string, code: string, note: string): CandidateItem[] {
-  const text = note.trim().slice(0, MAX_NOTE)
+  const target = isTarget(market, code)
   return list.map(i => {
-    if (i.market !== market || i.code !== code) return i
+    if (!target(i)) return i
+    const text = note.trim().slice(0, Math.max(MAX_NOTE, i.note?.length ?? 0))
     const { note: _old, ...rest } = i
     return text ? { ...rest, note: text } : rest
   })
 }
 
-// 首次连接云端：以云端顺序为准，本机独有的追加在后面
+// 首次连接云端：以云端顺序为准，本机独有（按证券身份）的追加在后面
 export function mergeCandidates(cloud: CandidateItem[], local: CandidateItem[]): CandidateItem[] {
-  const seen = new Set(cloud.map(candidateKey))
-  return [...cloud, ...local.filter(i => !seen.has(candidateKey(i)))]
+  const seen = new Set(cloud.map(candidateIdentity))
+  return normalizeCandidates([...cloud, ...local.filter(i => !seen.has(candidateIdentity(i)))])
 }
 
-// ── 本机缓存 ──
+// ── 本机缓存（只存条目数组）：读到 v1 写法时升级为 v2（规范代码、合并重复）并写回；迁移幂等，每次读都可以跑 ──
 export function loadLocal(): CandidateItem[] {
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(CANDIDATES_KEY) ?? 'null')
-    return validCandidatesPayload({ schemaVersion: 1, items: parsed }) ? (parsed as CandidateItem[]) : []
+    const raw = localStorage.getItem(CANDIDATES_KEY)
+    const parsed: unknown = JSON.parse(raw ?? 'null')
+    const items = parseCandidateList(parsed)
+    if (!items) return []
+    if (JSON.stringify(items) !== raw) saveLocal(items)
+    return items
   } catch { return [] }
 }
 export function saveLocal(list: CandidateItem[]): boolean {
@@ -124,8 +142,10 @@ export async function readCloud(token: string, fetchImpl: FetchLike = fetch, end
   // CDN 压缩响应时会把强 ETag 改成弱 ETag（W/"3"），所以优先读不会被改写的 X-Revision，ETag 兼容弱校验写法
   const revision = Number(/^(?:W\/)?"?(\d+)"?$/.exec(res.headers.get('X-Revision') ?? res.headers.get('ETag') ?? '')?.[1])
   if (!Number.isSafeInteger(revision)) throw { kind: 'unavailable', message: '云端响应缺少版本号，请稍后重试' } satisfies CloudError
-  if (!validCandidatesPayload(body)) throw { kind: 'unavailable', message: '云端数据无效（结构校验失败，可能含重复或不合规条目）' } satisfies CloudError
-  return { items: body.items, revision }
+  // 服务端已统一返回 v2；仍接受 v1（升级后使用），兼容尚未更新的服务端
+  const payload = parseCandidatesPayload(body)
+  if (!payload) throw { kind: 'unavailable', message: '云端数据无效（结构校验失败，可能含重复或不合规条目）' } satisfies CloudError
+  return { items: payload.items, revision }
 }
 
 export async function writeCloud(token: string, items: CandidateItem[], revision: number, fetchImpl: FetchLike = fetch, endpoint = candidatesEndpoint()): Promise<void> {
@@ -134,7 +154,7 @@ export async function writeCloud(token: string, items: CandidateItem[], revision
     res = await fetchImpl(endpoint, {
       method: 'PUT',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'If-Match': `"${revision}"` },
-      body: JSON.stringify({ schemaVersion: 1, items }),
+      body: JSON.stringify({ schemaVersion: CANDIDATES_SCHEMA_VERSION, items }),
     })
   } catch { throw { kind: 'unavailable', message: '无法连接云端' } satisfies CloudError }
   if (!res.ok) throw await parseError(res)

@@ -286,6 +286,25 @@ describe('evaluateDigest 与站内规则一致', () => {
     expect(composeDigest([hit], TODAY).text).toContain('- 700 · 港股')
   })
 
+  it('美股条目的分组与研究池不同（ndx:AAPL，研究池在 us）：仍按同一证券找到公司参考数据，链接用研究池分组', () => {
+    const [review] = evaluateDigest([item('ndx', 'AAPL', { decisions: [decision(TODAY)] })], TODAY, new Map(), REFS)
+    expect(review).toMatchObject({ kind: 'review', name: '苹果', companyUrl: `${SITE}/research-notes/us/AAPL` })
+  })
+
+  it('云端快照还是 v1（含 us/ndx 重复）时升级后再判断，同一家只出一条', async () => {
+    const dup = [item('us', 'AAPL', { decisions: [decision(TODAY)] }), item('ndx', 'AAPL', { decisions: [decision(TODAY)] })]
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url.includes('businessweb_candidates_snapshot')) return { ok: true, status: 200, json: async () => [{ payload: { schemaVersion: 1, items: dup } }] }
+      if (url.includes('businessweb_candidate_alert_log')) return { ok: true, status: 200, json: async () => [] }
+      return { ok: false, status: 404, json: async () => null }
+    })
+    const digest = createCandidateAlertsDigest({ fetchImpl, env: ENV, now: () => NOW, log: { info() {}, warn() {}, error() {} } })
+    const r = res()
+    await digest({ method: 'GET', headers: { authorization: `Bearer ${SECRET}` }, query: { dryRun: '1' } }, r)
+    expect(r.code).toBe(200)
+    expect(r.body.items.map((i: { kind: string; market: string; code: string }) => `${i.kind}|${i.market}:${i.code}`)).toEqual(['review|us:AAPL'])
+  })
+
   it('上一次定时运行日：北京周二至周六', () => {
     expect(previousRunDay('2026-11-17')).toBe('2026-11-14') // 周二 ← 周六
     expect(previousRunDay('2026-11-18')).toBe('2026-11-17')
