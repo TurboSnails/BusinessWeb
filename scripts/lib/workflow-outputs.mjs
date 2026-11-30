@@ -69,8 +69,9 @@ export const WORKFLOW_OUTPUTS = {
   'jixing-tabs': {
     label: '今天几星页签', market: 'cn', readyAfter: '23:30',
     files: [
-      { file: 'public/data/jixing-table.json', script: 'scripts/jixing-table.mjs', date: asOf },
-      { file: 'public/data/jixing-threshold.json', script: 'scripts/jixing-threshold.mjs', date: asOf },
+      // 国证估值（cnindex）当日数据次日凌晨后才发布（2026-11-30 北京次日 02:24 仍未出），估值表与阀值表按 T+1 允许
+      { file: 'public/data/jixing-table.json', script: 'scripts/jixing-table.mjs', date: asOf, lag: 1 },
+      { file: 'public/data/jixing-threshold.json', script: 'scripts/jixing-threshold.mjs', date: asOf, lag: 1 },
       { file: 'public/data/jixing-global.json', script: 'scripts/jixing-global.mjs', date: asOf },
       // 信号取各指标最新日的最小值，常落后一个交易日
       { file: 'public/data/jixing-signals.json', script: 'scripts/jixing-signals.mjs', date: asOf, lag: 1 },
