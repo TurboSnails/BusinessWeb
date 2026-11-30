@@ -68,6 +68,8 @@ export interface RatingConflict {
  * 冲突时以公司库为准（公司库逐家复核、更新更勤；主题研究库是初筛）。
  */
 export function ratingConflict(primaryRaw: string | null | undefined, otherRaw: string | null | undefined): RatingConflict | null {
+  // 任一边没有评级（未收录、读取失败）不算表态，不比较（2026-12-01 Kimi 审查：空串会被归成「观察」，误报冲突）
+  if (!primaryRaw?.trim() || !otherRaw?.trim()) return null
   const primary = parseRating(primaryRaw)
   const other = parseRating(otherRaw)
   if (primary.level === 'unrated' || other.level === 'unrated') return null
