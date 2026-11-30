@@ -8,6 +8,7 @@
 // 用法：node scripts/kpl-rank.mjs
 import fs from 'node:fs'
 import path from 'node:path'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 import {
   INST_WINDOWS, LIST_LIMIT, NET_WINDOWS, STOCK_WINDOWS, assertFresh, buildBoardKind, buildPopularity, cutTo, inflowDays, instWindow,
   keepBetterBoards, lastClosedDay, parseCurrentList, parseFflow, parseHisList, parseQuotes, parseSurgeList, snapshotAllowed, snapshotStillValid, stockRangeRows, stockrankData, tradingDaysBack,
@@ -55,7 +56,7 @@ async function pool(items, n, fn) {
   }))
   return out
 }
-const secidOf = (code) => `${/^6/.test(code) ? 1 : 0}.${code}`
+const secidOf = (code) => toEastmoneySecid({ market: 'cn', code })
 
 const nowBj = () => { const d = new Date(Date.now() + 8 * 3600_000); return { today: d.toISOString().slice(0, 10), minutes: d.getUTCHours() * 60 + d.getUTCMinutes() } }
 const { today, minutes } = nowBj()

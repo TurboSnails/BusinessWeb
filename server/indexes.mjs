@@ -106,14 +106,39 @@ export async function fetchCsindexPe(code) {
   return points
 }
 
-/** 市值加权调和平均 PE：= Σ市值 ÷ Σ(市值/PE)，相当于"成分股总市值 ÷ 总盈利"，亏损股（PE ≤ 0 或缺失）不计入 */
+/**
+ * 市值加权调和平均 PE：= Σ市值 ÷ Σ(市值/PE)，相当于"成分股总市值 ÷ 总盈利"。
+ * 亏损股（PE < 0，雅虎对预期亏损给负的 Forward PE）按负盈利计入，不剔除——剔除会同时去掉市值和亏损，系统性压低指数 PE；
+ * PE 缺失（雅虎对 TTM 亏损不给 trailingPE）只能不计入，体现在 covered 里。总盈利 ≤ 0 时 PE 无意义，返回 null。
+ */
 export function weightedPe(rows, field) {
-  const ok = rows.filter(r => r.mcap > 0 && r[field] > 0 && Number.isFinite(r[field]))
+  const ok = rows.filter(r => r.mcap > 0 && Number.isFinite(r[field]) && r[field] !== 0)
   if (!ok.length) return null
   const cap = ok.reduce((a, r) => a + r.mcap, 0)
   const earn = ok.reduce((a, r) => a + r.mcap / r[field], 0)
-  return { pe: cap / earn, covered: cap / rows.reduce((a, r) => a + (r.mcap || 0), 0), count: ok.length }
+  if (!(earn > 0)) return null
+  return { pe: cap / earn, covered: cap / rows.reduce((a, r) => a + (r.mcap || 0), 0), count: ok.length, losers: ok.filter(r => r[field] < 0).length }
 }
+
+/**
+ * 同一公司的多类股：雅虎给每一类都报整家公司的总市值（GOOGL、GOOG 各约 3.4 万亿美元），
+ * 直接相加会把市值和盈利都算两遍。每组只留第一类（主类），其余记在 alsoListed。
+ */
+export const SHARE_CLASS_GROUPS = [['GOOGL', 'GOOG'], ['BRK.B', 'BRK.A'], ['FOXA', 'FOX'], ['NWSA', 'NWS'], ['BF.B', 'BF.A']]
+export function dedupeShareClasses(rows) {
+  const drop = new Map()
+  for (const group of SHARE_CLASS_GROUPS) {
+    const present = group.filter(c => rows.some(r => r.code === c))
+    for (const c of present.slice(1)) drop.set(c, present[0])
+  }
+  const also = new Map()
+  for (const [c, keep] of drop) also.set(keep, [...(also.get(keep) ?? []), c])
+  return rows.filter(r => !drop.has(r.code)).map(r => (also.has(r.code) ? { ...r, alsoListed: also.get(r.code) } : r))
+}
+
+/** 名单代码 → 雅虎代码：雅虎多类股用连字符（BRK.B → BRK-B、BF.B → BF-B），不换会整只取不到 */
+export const yahooSymbol = code => (/^[A-Z]+\.[A-Z]$/.test(code) ? code.replace('.', '-') : code)
+
 export function medianOf(rows, field) {
   const v = rows.map(r => r[field]).filter(x => x > 0 && Number.isFinite(x)).sort((a, b) => a - b)
   if (!v.length) return null
@@ -170,11 +195,13 @@ export async function fetchQuotes(symbols) {
   const { cookie, crumb } = await yahooSession()
   const out = new Map()
   const batches = []
-  for (let i = 0; i < symbols.length; i += 40) batches.push(symbols.slice(i, i + 40))
+  const back = new Map(symbols.map(c => [yahooSymbol(c), c]))
+  const query = [...back.keys()]
+  for (let i = 0; i < query.length; i += 40) batches.push(query.slice(i, i + 40))
   await Promise.all(batches.map(async batch => {
     const res = await fetch(`https://query1.finance.yahoo.com/v7/finance/quote?symbols=${batch.join(',')}&crumb=${encodeURIComponent(crumb)}`, { headers: { ...UA, cookie }, signal: AbortSignal.timeout(TIMEOUT_MS) })
     if (!res.ok) throw new Error(`quote: HTTP ${res.status}`)
-    for (const q of (await res.json()).quoteResponse.result) out.set(q.symbol, { code: q.symbol, name: q.shortName ?? q.symbol, mcap: q.marketCap ?? 0, fwd: q.forwardPE ?? null, ttm: q.trailingPE ?? null, ...(q.netAssets ? { netAssets: q.netAssets } : {}) })
+    for (const q of (await res.json()).quoteResponse.result) out.set(back.get(q.symbol) ?? q.symbol, { code: back.get(q.symbol) ?? q.symbol, name: q.shortName ?? q.symbol, mcap: q.marketCap ?? 0, fwd: q.forwardPE ?? null, ttm: q.trailingPE ?? null, ...(q.netAssets ? { netAssets: q.netAssets } : {}) })
   }))
   return out
 }
@@ -201,13 +228,13 @@ export async function buildIndexSnapshot(previous = null) {
     const quotes = await fetchQuotes(symbols)
     for (const key of Object.keys(MEMBERS)) {
       if (!out[key]) continue
-      const members = MEMBERS[key].map(c => quotes.get(c)).filter(Boolean).sort((a, b) => b.mcap - a.mcap)
+      const members = dedupeShareClasses(MEMBERS[key].map(c => quotes.get(c)).filter(Boolean)).sort((a, b) => b.mcap - a.mcap)
       const fwd = weightedPe(members, 'fwd'), ttm = weightedPe(members, 'ttm')
       if (!fwd) { warnings.push(`${out[key].name}：成分股没有拿到 Forward PE`); continue }
       const date = new Date().toISOString().slice(0, 10)
       out[key].members = members.map(m => ({ ...m, mcap: round(m.mcap / 1e9, 1), fwd: m.fwd && round(m.fwd, 1), ttm: m.ttm && round(m.ttm, 1), ...memberExtra(key, m.code) }))
-      out[key].agg = { date, fwd: round(fwd.pe, 1), fwdCovered: round(fwd.covered, 3), fwdCount: fwd.count, ttm: ttm && round(ttm.pe, 1), medianFwd: round(medianOf(members, 'fwd'), 1), total: MEMBERS[key].length, got: members.length }
-      setFpe({ indexes: out }, key, round(fwd.pe, 1), date)
+      out[key].agg = { date, fwd: round(fwd.pe, 1), fwdCovered: round(fwd.covered, 3), fwdCount: fwd.count, fwdLosers: fwd.losers, ttm: ttm && round(ttm.pe, 1), ttmCovered: ttm && round(ttm.covered, 3), medianFwd: round(medianOf(members, 'fwd'), 1), total: MEMBERS[key].length, got: members.length }
+      setFpe({ indexes: out }, key, round(fwd.pe, 1), date, 'members')
     }
   } catch (e) {
     warnings.push(`成分股 PE：${e instanceof Error ? e.message : '拉取失败'}，沿用旧数据`)
@@ -247,16 +274,23 @@ export async function buildIndexSnapshot(previous = null) {
   }
   // 保持 INDEXES 的顺序
   const ordered = Object.fromEntries(INDEXES.filter(ix => out[ix.key]).map(ix => [ix.key, out[ix.key]]))
-  return { snapshot: { generatedAt: new Date().toISOString().slice(0, 10), source: '雅虎财经（指数月收盘、成分股 PE 与市值）；无成分股名单的指数 Forward PE 为手动录入', indexes: ordered, ...(maps ? { maps } : {}) }, warnings }
+  return { snapshot: { generatedAt: new Date().toISOString().slice(0, 10), source: '雅虎财经（指数月收盘、成分股 PE 与市值）；有成分股名单的指数 Forward PE 为成分股汇总（fpeSource=members，多类股只计一次、亏损股按负盈利计入），其余为手动录入（fpeSource=manual）', indexes: ordered, ...(maps ? { maps } : {}) }, warnings }
 }
 
 /** 录入或覆盖某月的 Forward PE（同一个月只保留一个点） */
-export function setFpe(snapshot, key, value, date) {
+/**
+ * 写入某月 Forward PE 点。source：'members' = 成分股汇总（buildIndexSnapshot 自动写），'manual' = 手动录入（npm run index:fpe）。
+ * 两种口径不同（自建调和平均 vs 外部机构的预期盈利），不在同一条序列里混用：
+ * 有成分股名单的指数只接受汇总值，手动录入会报错，避免把外部口径的点混进自建序列。
+ */
+export function setFpe(snapshot, key, value, date, source = 'manual') {
   const ix = snapshot.indexes[key]
   if (!ix) throw new Error(`未知指数 ${key}，可选：${Object.keys(snapshot.indexes).join('、')}`)
   if (!Number.isFinite(value) || value <= 0 || value > 200) throw new Error('Forward PE 应是 0–200 之间的数字')
+  if (source === 'manual' && MEMBERS[key]) throw new Error(`${ix.name ?? key} 的 Forward PE 由成分股自动汇总，不接受手动录入（口径不同，不能混在一条序列里）`)
   const month = date.slice(0, 7)
-  ix.fpe = [...ix.fpe.filter(([d]) => d.slice(0, 7) !== month), [`${month}-01`, value]].sort((a, b) => a[0].localeCompare(b[0]))
+  ix.fpe = [...(ix.fpe ?? []).filter(([d]) => d.slice(0, 7) !== month), [`${month}-01`, value]].sort((a, b) => a[0].localeCompare(b[0]))
+  ix.fpeSource = source
   return snapshot
 }
 

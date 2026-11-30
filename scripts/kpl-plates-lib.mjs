@@ -2,6 +2,7 @@
 // 数据全部来自公开行情：东财板块行情（申万二级行业、概念板块）、东财涨停股池、东财个股所属行业 / 概念、东财板块日 K。
 // 开盘啦的板块强度在它的服务器上计算，安装包里没有算法；这里的公式为本站自定，页面上写明口径。只做盘后统计，不构成投资建议。
 import { lin } from './market-mood-lib.mjs'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 
 export const MIN_MEMBERS = 10 // 成分股不足 10 只的板块不计强度（两三只股票同时涨停就会排到最前，失真）
 export const FRESH_SHARE = 0.95 // 至少 95% 的板块最后更新时间是当天收盘后，才认为是当天收盘数据
@@ -14,7 +15,7 @@ export const num = (x) => (x === null || x === undefined || typeof x === 'boolea
 const str = (x) => (typeof x === 'string' && x.trim() && x.trim() !== '-' ? x.trim() : null)
 
 /** 东财 secid：沪市（6 开头，含科创板）为 1，深市与北证为 0 */
-export const secidOf = (code) => `${/^6/.test(code) ? 1 : 0}.${code}`
+export const secidOf = (code) => toEastmoneySecid({ market: 'cn', code })
 
 /** 东财时间戳（秒）→ 北京时间 { date: 'YYYY-MM-DD', minutes } */
 export function bjTime(sec) {

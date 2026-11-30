@@ -1,0 +1,168 @@
+// 证券主数据：构建规则的单元测试 + 全仓数据键检查（CI：npm run test:scripts）。
+// 全仓检查用「按当前仓库输入现建」的主数据：dcf-prefill 等工作流会先于主数据更新，按已提交文件比对会误报并挡住部署；
+// 已提交的 security-master.json 与 company-index.json 由 build-company-index.mjs 一起生成，单独检查二者一致。
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { buildSecurityMaster, createMasterIndex, loadMasterInputs, parseAdrUnits, serializeMaster, MASTER_FILE } from './lib/security-master.mjs'
+import { fromLegacyKey, securityId } from './lib/security-id.mjs'
+import { datasetPayload } from './lib/dataset-envelope.mjs'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+// 统一外壳：数组 / 映射文件的载荷在 data 里，先拆外壳再取键
+const readData = rel => datasetPayload(JSON.parse(readFileSync(join(ROOT, 'public/data', rel), 'utf8')))
+
+const emptyInput = () => ({
+  companyIndex: [], lists: {}, usExchanges: {}, spx: [], ndx: [], universes: {}, ahRows: [], adrUnits: new Map(),
+  tencentQuotes: {}, yahooQuotes: {}, refreshDir: null, indexHistory: {}, jixingRows: [], jixingHistCodes: [], etfCatalog: [], prefillItems: [], ledgerKeys: [],
+})
+
+test('构建：us 与 ndx 同一代码只有一条记录，ndx 记为纳指成分', () => {
+  const doc = buildSecurityMaster({
+    ...emptyInput(),
+    companyIndex: [{ m: 'us', c: 'HONA', n: '霍尼韦尔航空航天' }, { m: 'ndx', c: 'HONA', n: '霍尼韦尔航空航天' }, { m: 'adr', c: 'TSM', n: '台积电' }],
+    usExchanges: { HONA: 'NASDAQ', TSM: 'NYSE' },
+    spx: ['HONA'],
+  })
+  const hona = doc.records.filter(r => r.code === 'HONA')
+  assert.equal(hona.length, 1)
+  assert.deepEqual(hona[0].legacyKeys, ['ndx:HONA', 'us:HONA'])
+  assert.deepEqual(hona[0].indexMemberships, ['US.IDX.NDX', 'US.IDX.SPX'])
+  assert.equal(hona[0].vendorIds.em, '105.HONA')
+  const idx = createMasterIndex(doc)
+  assert.equal(idx.resolveKey('us:TSM').id, 'US.TSM', '交易地口径 us: 关联到 adr: 那条')
+  assert.equal(idx.resolveVendor('106.TSM').id, 'US.TSM')
+})
+
+test('构建：指数与个股分开，A/H 对应、类别股、存托凭证比例', () => {
+  const doc = buildSecurityMaster({
+    ...emptyInput(),
+    companyIndex: [
+      { m: 'cn', c: '000001', n: '平安银行' }, { m: 'cn', c: '601899', n: '紫金矿业' }, { m: 'hk', c: '09988', n: '阿里巴巴-W' },
+      { m: 'adr', c: 'BABA', n: '阿里巴巴' }, { m: 'us', c: 'GOOGL', n: '谷歌-A' }, { m: 'us', c: 'GOOG', n: '谷歌-C' }, { m: 'adr', c: 'TSM', n: '台积电' },
+    ],
+    jixingRows: [{ code: '000001', name: '上证指数' }],
+    ahRows: [{ name: '紫金矿业', aCode: '601899', hCode: '02899' }],
+    adrUnits: parseAdrUnits('@adr:BABA\nm: 证券单位|1 ADS = 8 股普通股；实施日期\n@adr:TSM\nm: 证券单位|ADS底层比例 [MISSING]；公司直接披露\n'),
+  })
+  const idx = createMasterIndex(doc)
+  assert.equal(idx.get('CN.IDX.SH000001').name, '上证指数')
+  assert.equal(idx.get('CN.SZ.000001').name, '平安银行')
+  assert.deepEqual(idx.get('CN.SH.601899').related, [{ id: 'HK.02899', rel: 'A+H', source: 'ths-tab-hk.ah' }])
+  assert.equal(idx.get('HK.02899').origin, 'ths-tab-hk.ah', '研究池外的 H 股也收，并注明来源')
+  assert.deepEqual(idx.get('US.GOOG').related, [{ id: 'US.GOOGL', rel: 'share-class', source: 'name-match' }])
+  assert.deepEqual(idx.get('US.BABA').depositary, { form: 'ADS', ordinaryPerUnit: 8, underlyingClass: 'ordinary', underlying: 'HK.09988', source: 'src/data/details/adr.ts「证券单位」（2026-10-07 原件复核）' })
+  assert.equal(idx.get('US.TSM').depositary.ordinaryPerUnit, null, '比例查不到就留空，不猜')
+  assert.deepEqual(doc.unresolved.adrRatioMissing, ['US.TSM'])
+})
+
+test('存托凭证单位解析：倍数、反向比例、优先股、直接上市', () => {
+  const units = parseAdrUnits([
+    '@adr:TAL\nm: 证券单位|3 ADS = 1 股普通股（1 ADS = 1/3 普通股）；x',
+    '@adr:ITUB\nm: 证券单位|1 ADS = 1 股优先股；x',
+    '@adr:SHOP\nm: 证券单位|美国交易的是直接上市/注册普通股；不能套用ADR倍率',
+    '@adr:SKHY\nm: 证券单位|1 ADS = 0.1 股普通股；x',
+  ].join('\n'))
+  assert.equal(units.get('TAL').ordinaryPerUnit, 0.333333)
+  assert.equal(units.get('ITUB').underlyingClass, 'preferred')
+  assert.equal(units.get('SHOP').form, 'direct')
+  assert.equal(units.get('SKHY').ordinaryPerUnit, 0.1)
+})
+
+// ---------- 全仓检查 ----------
+
+const master = buildSecurityMaster(loadMasterInputs(ROOT))
+const index = createMasterIndex(master)
+const LEGACY_RE = /^(cn|hk|us|adr|ndx):[A-Za-z0-9.-]+$/
+
+/** 文件里出现的所有 market:code（对象键或字符串值） */
+function legacyKeysIn(value, out = new Set()) {
+  if (typeof value === 'string') { if (LEGACY_RE.test(value)) out.add(value) } else if (Array.isArray(value)) for (const v of value) legacyKeysIn(v, out)
+  else if (value && typeof value === 'object') for (const [k, v] of Object.entries(value)) { if (LEGACY_RE.test(k)) out.add(k); legacyKeysIn(v, out) }
+  return out
+}
+const listItems = doc => (Array.isArray(doc) ? doc : doc?.items ?? [])
+
+// 研究池口径（us/ndx/adr 是分组）的文件：同一证券只能出现一次
+const POOL_FILES = ['company-refs.json', 'lynch.json', 'company-valuations/cn.json', 'company-valuations/hk.json', 'company-valuations/us.json', 'company-valuations/adr.json', 'company-valuations/ndx.json']
+// 交易地口径（us = 全部美股）的文件
+const VENUE_FILES = ['dcf-auto.json', 'signal-ledger-2026.json']
+
+const fileKeys = () => {
+  const out = new Map()
+  for (const f of [...POOL_FILES, ...VENUE_FILES]) out.set(f, [...legacyKeysIn(readData(f))])
+  out.set('company-index.json', readData('company-index.json').items.map(i => `${i.m}:${i.c}`))
+  out.set('dcf-prefill.json', readData('dcf-prefill.json').items.map(i => `${i.m}:${i.c}`))
+  for (const m of ['cn', 'hk', 'us', 'adr']) out.set(`${m}.json`, listItems(readData(`${m}.json`)).map(r => `${r.market ?? m}:${r.code}`))
+  return out
+}
+
+test('全仓：所有数据文件的 market:code 键都能在主数据找到', () => {
+  const missing = []
+  let total = 0
+  for (const [file, keys] of fileKeys()) {
+    for (const key of keys) {
+      total++
+      if (!index.resolveKey(key)) missing.push(`${file} ${key}`)
+    }
+  }
+  assert.ok(total > 5000, `检查的键太少（${total}），文件结构可能变了`)
+  assert.deepEqual(missing, [], '这些键在主数据里找不到；若是新证券，确认它在研究池或数据源里，再运行 node scripts/build-security-master.mjs')
+  assert.deepEqual(master.unresolved.keys, [])
+})
+
+test('全仓：研究池口径的文件里同一证券不重复（us:HONA / ndx:HONA 那种）', () => {
+  const keys = fileKeys()
+  const dupes = []
+  for (const file of [...POOL_FILES, 'company-index.json']) {
+    const seen = new Map()
+    for (const key of keys.get(file)) {
+      const id = fromLegacyKey(key)?.id
+      if (!id) continue
+      if (seen.has(id) && seen.get(id) !== key) dupes.push(`${file} ${seen.get(id)} = ${key} → ${id}`)
+      else seen.set(id, key)
+    }
+  }
+  assert.deepEqual(dupes, [])
+  assert.deepEqual(index.get('US.HONA').legacyKeys, ['us:HONA'])
+})
+
+test('全仓：dcf-prefill 的 us: 与研究池 adr:/ndx: 记录关联', () => {
+  const linked = []
+  for (const item of readData('dcf-prefill.json').items) {
+    if (item.m !== 'us') continue
+    const rec = index.resolveKey(`us:${item.c}`)
+    assert.ok(rec, `us:${item.c}`)
+    if (!rec.legacyKeys.includes(`us:${item.c}`) && rec.legacyKeys.length) linked.push(`${item.c}→${rec.legacyKeys.join(',')}`)
+  }
+  for (const code of ['ARM', 'ASML', 'MELI', 'PDD', 'SHOP']) assert.ok(linked.includes(`${code}→adr:${code}`), `${code} 应关联到 adr:${code}`)
+  for (const code of ['ALNY', 'ALAB', 'CRWV', 'MSTR', 'RKLB']) assert.ok(linked.includes(`${code}→ndx:${code}`), `${code} 应关联到 ndx:${code}`)
+  assert.equal(linked.length, 10, linked.join(' '))
+})
+
+test('全仓：指数代码都在主数据，且与同号个股分开', () => {
+  const histCodes = readdirSync(join(ROOT, 'public/data')).map(f => /^jixing-table-hist-([0-9A-Z]+)\.json$/.exec(f)?.[1]).filter(Boolean)
+  const codes = [...histCodes, ...readData('jixing-table.json').rows.map(r => r.code)]
+  assert.ok(codes.length > 40)
+  for (const code of codes) assert.ok(index.get(securityId({ market: 'CN', code, assetType: 'index' })), code)
+  for (const [key, ix] of Object.entries(readData('index-history.json').indexes)) assert.ok(index.resolveVendor(ix.symbol)?.assetType === 'index', `index-history ${key} ${ix.symbol}`)
+  assert.equal(index.get('CN.IDX.SH000001').name, '上证指数')
+  assert.equal(index.get('CN.SZ.000001').name, '平安银行')
+  assert.equal(index.resolveVendor('sh000001').id, 'CN.IDX.SH000001')
+  assert.equal(index.resolveVendor('sz000001').id, 'CN.SZ.000001')
+})
+
+test('已提交的 security-master.json 与 company-index.json 同步（二者由 build-company-index.mjs 一起生成）', () => {
+  const committed = JSON.parse(readFileSync(join(ROOT, MASTER_FILE), 'utf8'))
+  assert.equal(committed.schemaVersion, 1)
+  const committedIndex = createMasterIndex(committed)
+  const missing = readData('company-index.json').items.map(i => `${i.m}:${i.c}`).filter(k => !committedIndex.byId.get(fromLegacyKey(k)?.id)?.legacyKeys.includes(k))
+  assert.deepEqual(missing, [], '运行 node scripts/build-company-index.mjs（会顺带重建 security-master.json）')
+  const ids = committed.records.map(r => r.id)
+  assert.equal(new Set(ids).size, ids.length, '主键唯一')
+  assert.deepEqual(ids, [...ids].sort(), '按主键排序')
+  // 序列化稳定：同一内容两次输出一致、可解析
+  assert.deepEqual(JSON.parse(serializeMaster(master)), master)
+})

@@ -562,7 +562,7 @@ describe('MacroPosture r4 风险预算与候选检验', () => {
     expect(table.textContent).toContain('后段')
     expect(table.textContent).toContain('+0.1 个百分点')
     expect(table.textContent).toContain('+0.03')
-    expect(table.querySelector('td.is-positive')).toBeTruthy()
+    expect(table.querySelector('td.is-good')).toBeTruthy()
     expect(screen.getByTestId('mp-candidate-check-adopted-sharpeBoth').textContent).toContain('通过')
 
     const rejected = screen.getByTestId('mp-candidate-rejected')

@@ -1,6 +1,6 @@
 import React from 'react'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Radar from './Radar'
 
@@ -89,5 +89,23 @@ describe('机会雷达页', () => {
     await vi.waitFor(() => expect(note.textContent).toContain('林奇分类 PE 2026-10-01'))
     expect(within(note).getByText('已过期')).toBeTruthy()
     await vi.waitFor(() => expect(note.textContent).toContain('DCF 预填库价格 数据文件缺失'))
+  })
+
+  it('市场与主线写进网址：从 ?market=&lane= 恢复，回到默认时删掉参数', async () => {
+    const Search = () => <output data-testid="search">{useLocation().search}</output>
+    render(<MemoryRouter initialEntries={['/radar?lane=growth']}><Radar /><Search /></MemoryRouter>)
+    expect(await screen.findByRole('link', { name: '快增' })).toBeTruthy()
+    expect(screen.queryByRole('link', { name: '稳价' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /港股/ }))
+    expect(new URLSearchParams(screen.getByTestId('search').textContent!).toString()).toBe('lane=growth&market=hk')
+    expect(screen.queryByRole('link', { name: '快增' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /价值回归/ }))
+    fireEvent.click(screen.getByRole('button', { name: /全部/ }))
+    expect(screen.getByTestId('search').textContent).toBe('')
+    expect(screen.getByRole('link', { name: '稳价' })).toBeTruthy()
+    cleanup()
+    render(<MemoryRouter initialEntries={['/radar?market=xx&lane=yy']}><Radar /></MemoryRouter>)
+    expect(await screen.findByRole('link', { name: '稳价' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /全部/ }).getAttribute('aria-pressed')).toBe('true')
   })
 })

@@ -2,7 +2,7 @@
 // 生成 public/data/index-history.json（取数逻辑见 server/indexes.mjs）。
 //   npm run index:update                        更新全部指数价格，保留已录入的 Forward PE
 //   npm run index:ref-import -- hsi 文件.csv "来源说明" [trailing]   导入长历史 PE（表头 date,value）
-//   npm run index:fpe-import -- 文件.csv        批量补录（表头 month,ndx,sox）
+//   npm run index:fpe-import -- 文件.csv        批量补录（表头 month,<指数>…；有成分股名单的 ndx/sox/spx/A 股宽基由成分股自动汇总，不接受手动值）
 //   npm run index:fpe -- ndx 27.1 [2026-09]     录入某月 Forward PE（日期缺省为当月）
 import { readFile, writeFile, rename } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'

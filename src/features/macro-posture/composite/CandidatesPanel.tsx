@@ -58,7 +58,7 @@ function deltaText(id: MetricId, delta: number): string {
 function deltaClass(delta: number, lowerIsBetter = false): string {
   if (delta === 0) return 'is-neutral'
   const improved = lowerIsBetter ? delta < 0 : delta > 0
-  return improved ? 'is-positive' : 'is-negative'
+  return improved ? 'is-good' : 'is-bad'
 }
 
 function ComparisonTable({ candidate }: { candidate: CandidateResult }): JSX.Element {
@@ -166,7 +166,7 @@ function CandidateCard({ candidate }: { candidate: CandidateResult }): JSX.Eleme
         <ul className="mp-candidate-research__checks">
           {candidate.checks.map(check => (
             <li key={check.id} data-testid={`mp-candidate-check-${candidate.id}-${check.id}`}>
-              <span className={check.pass ? 'is-positive' : 'is-negative'}>{check.pass ? '通过' : '未通过'}</span>
+              <span className={check.pass ? 'is-good' : 'is-bad'}>{check.pass ? '通过' : '未通过'}</span>
               <strong>{check.label}</strong>
               <p>{visibleText(check.detail)}</p>
             </li>

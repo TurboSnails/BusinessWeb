@@ -165,5 +165,6 @@ test('publish/check/restore：白名单复制、删除多余文件、拒绝退�
 
 test('仓库内的发布目录与源目录一致，数据包有效', () => {
   assert.ok(existsSync(join(PUBLIC_DIR, 'index.html')), 'public/index-panorama/index.html 存在')
-  assert.deepEqual(check(), [])
+  // 源目录的数据包不入库，本机可能留有旧副本；仓库测试只比较入库文件
+  assert.deepEqual(check({ compareBundle: false }), [])
 })

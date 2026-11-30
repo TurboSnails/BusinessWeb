@@ -14,6 +14,7 @@ import {
 } from './lib/trading-calendar.mjs'
 import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta } from './lib/dataset-envelope.mjs'
 import { specFor } from './lib/dataset-specs.mjs'
+import { WORKFLOW_OUTPUTS } from './lib/workflow-outputs.mjs'
 
 const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -51,6 +52,9 @@ export const THRESHOLDS = {
   memoryWeekly: { unit: 'days', max: 21 },
   // FINRA ATS 周度：一档股票晚约 2 周发布，最新一周的周一正常距今 14–28 天；再留 10 天给假日顺延与一次失败
   finraAtsWeekly: { unit: 'days', max: 38 },
+  // 收盘后批量采集的页签产物（开盘啦、同花顺、今天几星、短线情绪、中国市场）：工作流自己已在当天判失败，
+  // 巡检再兜一层，连续 2 个交易日没更新才告警（应到交易日按各工作流 readyAfter 推算，见 scripts/lib/workflow-outputs.mjs）
+  cnTabs: { unit: 'trading', max: 1 },
   disclosureSlackDays: 14,
   staleShare: 0.1,
 }
@@ -65,7 +69,6 @@ export const ALLOWLIST = [
   { id: 'spread.us.forwardPe', observedDate: '2026-08-05', until: '2027-06-30', reason: 'History of Market 的标普/纳指 Forward PE 周度序列自 2026-08-05 起停更（market-cycle-report 同样记为不计票），等待替代源' },
   { id: 'cycle.fact.spx.fwd_pe*', observedDate: '2026-08-05', until: '2027-06-30', reason: '同上：History of Market Forward PE 停更于 2026-08-05' },
   { id: 'cycle.fact.ndx.fwd_pe*', observedDate: '2026-08-05', until: '2027-06-30', reason: '同上：History of Market Forward PE 停更于 2026-08-05' },
-  { id: 'cycle.fact.hsi.pe_history_5y_percentile', observedDate: '2026-10-30', until: '2027-03-31', reason: '亿牛网恒指日频PE序列（eniu.com/chart/peindex/hkhsi）自 2026-10-30 起停更（其个股序列仍日更）；无同口径替代源（蛋卷HKHSI为周频且PE约10.8，与恒生官方口径不符）。该指标仅作参考不计票，估值维度用恒生官方月末PE分位' },
   { id: 'macro.us.equityShare', until: '2026-12-31', reason: '美联储 Z.1 资金流量表季度发布（日期标季初），2026Q3 版预计 12 月中旬发布' },
   { id: 'macro.us.buffett', until: '2026-12-31', reason: '分子取 Z.1 季度数据，随 Z.1 发布节奏更新' },
   { id: 'macro.us.debtService', until: '2026-12-31', reason: '美联储家庭偿债比季度发布，滞后约一个季度' },
@@ -694,6 +697,32 @@ export function checkEnvelopes(root, now) {
   return out
 }
 
+/**
+ * 收盘后批量采集工作流的产物（清单与工作流末尾的 check-workflow-outputs.mjs 共用 scripts/lib/workflow-outputs.mjs）。
+ * 已有专门检查的两份（jixing-table、etf-flow）跳过，免得同一文件两条告警；status: partial 算过期，已知降级只提示。
+ */
+const TAB_OUTPUTS_COVERED = new Set(['public/data/jixing-table.json', 'public/data/etf-flow.json'])
+export function checkTabOutputs(root, now) {
+  const out = []
+  for (const [name, spec] of Object.entries(WORKFLOW_OUTPUTS)) {
+    const expected = latestReadySession(spec.market, now, spec.readyAfter)
+    for (const entry of spec.files) {
+      if (TAB_OUTPUTS_COVERED.has(entry.file)) continue
+      const stem = entry.file.replace(/^.*\//, '').replace(/\.json$/, '')
+      const id = `tabs.${name}.${stem}${entry.key ? `.${entry.key}` : ''}`
+      out.push(...guarded(id, entry.file, () => {
+        const json = readJson(root, entry.file)
+        const base = { id, group: `页签产物 · ${spec.label}`, label: `${entry.label ?? stem} 观测日`, file: entry.file, market: spec.market }
+        const judged = judgeDate({ observed: entry.date(json) ?? null, market: spec.market, unit: THRESHOLDS.cnTabs.unit, max: THRESHOLDS.cnTabs.max + (entry.lag ?? 0), now, expected })
+        if (json?.status === 'partial') return [item(base, { ...judged, status: 'stale' }, { detail: '文件标记 status: partial' })]
+        const degraded = judged.status === 'ok' ? entry.degraded?.(json) : null
+        return [item(base, degraded ? { ...judged, status: 'warn' } : judged, { detail: degraded || undefined })]
+      }))
+    }
+  }
+  return out
+}
+
 export async function runDataChecks(root, now) {
   return [
     ...checkCompanyQuotes(root, now),
@@ -716,6 +745,7 @@ export async function runDataChecks(root, now) {
     ...checkUsFeeds(root, now),
     ...checkUsScans(root, now),
     ...checkFinra(root, now),
+    ...checkTabOutputs(root, now),
     ...await checkShadowRecords(root, now),
     ...checkEnvelopes(root, now),
   ]

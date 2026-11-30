@@ -22,6 +22,7 @@ import { tmpdir } from 'node:os'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { writeJsonIfChanged } from './lib/json-io.mjs'
 import { datasetPayload } from './lib/dataset-envelope.mjs'
+import { toYahooSymbol } from './lib/security-id.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const OUT_FILE = join(ROOT, 'public/data/earnings-calendar.json')
@@ -74,9 +75,8 @@ export const beijingToday = (now = new Date()) => zoned(now.toISOString(), 'Asia
 
 /** 公司库代码 → Yahoo 代码：BRK.B → BRK-B；港股 00700 → 0700.HK */
 export function yahooSymbol(market, code) {
-  if (market === 'hk') return /^\d{1,5}$/.test(code) ? `${String(Number(code)).padStart(4, '0')}.HK` : null
   if (market === 'cn') return null
-  return code.replace(/\./g, '-')
+  return toYahooSymbol({ market, code })
 }
 
 // ───────── Yahoo（yfinance 输出）规范化 ─────────

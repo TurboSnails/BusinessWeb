@@ -31,8 +31,8 @@
 .bond-report th, .bond-report td { min-width: 88px; padding: 9px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
 .bond-report th { background: var(--bg-secondary); color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
 .bond-report tr:nth-child(even) td { background: color-mix(in srgb, var(--accent) 3%, var(--bg-card)); }
-.bond-report .pos { color: var(--down-ink); font-weight: 600; }
-.bond-report .neg { color: var(--up-ink); font-weight: 600; }
+.bond-report .pos { color: var(--up-ink); font-weight: 600; }
+.bond-report .neg { color: var(--down-ink); font-weight: 600; }
 .bond-report .pill { display: inline-block; margin: 1px 2px; padding: 1px 7px; border-radius: var(--radius-full); background: var(--accent-soft); color: var(--accent-ink); font-size: 0.75rem; }
 .bond-report .pill.warn { background: var(--accent-warm-soft); color: var(--warm-ink); }
 .bond-report ul { margin: 8px 0; padding-left: 20px; }

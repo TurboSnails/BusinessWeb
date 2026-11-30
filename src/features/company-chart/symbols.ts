@@ -8,6 +8,7 @@
 // 只用于生成「在 TradingView 查看」外链，不按 us/adr/ndx 分组猜 NASDAQ；查不到时用不带前缀的代码。
 import type { Market } from '../../data/companies'
 import usExchanges from './usExchanges.json'
+import { cnExchangeOf as sharedCnExchangeOf } from '../../../scripts/lib/security-id.mjs'
 
 export type UsExchange = 'NASDAQ' | 'NYSE' | 'AMEX'
 export type CnExchange = 'SSE' | 'SZSE' | 'BSE'
@@ -44,14 +45,11 @@ export function usTradingViewSymbol(code: string): string | null {
   return ex ? `${ex}:${c}` : c
 }
 
-/** A 股交易所：6/9 开头上交所，0/2/3 开头深交所，4/8/92 开头北交所 */
+const CN_EXCHANGE = { SH: 'SSE', SZ: 'SZSE', BJ: 'BSE' } as const
+/** A 股交易所（规则统一取 scripts/lib/security-id.mjs）：6/9 开头上交所，0/2/3 开头深交所，4/8/92 开头北交所；基金按交易所归属 */
 export function cnExchangeOf(code: string): CnExchange | null {
-  const c = code.trim()
-  if (!/^\d{6}$/.test(c)) return null
-  if (/^(92|8|4)/.test(c)) return 'BSE'
-  if (/^[69]/.test(c)) return 'SSE'
-  if (/^[023]/.test(c)) return 'SZSE'
-  return null
+  const ex = sharedCnExchangeOf(code.trim())
+  return ex ? CN_EXCHANGE[ex] : null
 }
 
 /** 仅用于外链：SSE:600519 / SZSE:000001；北交所返回 null */

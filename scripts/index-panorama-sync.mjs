@@ -239,7 +239,9 @@ export function restore({ source = SOURCE_DIR, target = PUBLIC_DIR } = {}) {
 }
 
 /** 核对：发布目录只含白名单文件；前端文件与源目录逐字节一致；数据包有效（源目录有数据包时也须一致）。 */
-export function check({ source = SOURCE_DIR, target = PUBLIC_DIR } = {}) {
+// compareBundle：源目录的 data-bundle.js 不入库（.gitignore），只是本机刷新留下的副本；
+// 命令行 check 用来确认刷新后已 publish，仓库一致性测试传 false，避免旧副本让本机测试失败而 CI 通过。
+export function check({ source = SOURCE_DIR, target = PUBLIC_DIR, compareBundle = true } = {}) {
   const problems = []
   const keep = new Set(PUBLIC_FILES)
   for (const f of listFiles(target)) if (!keep.has(f)) problems.push(`发布目录有多余文件：${f}`)
@@ -247,7 +249,7 @@ export function check({ source = SOURCE_DIR, target = PUBLIC_DIR } = {}) {
     const pub = join(target, f)
     if (!existsSync(pub)) { problems.push(`发布目录缺少 ${f}`); continue }
     const src = join(source, f)
-    if (f === BUNDLE && !existsSync(src)) continue
+    if (f === BUNDLE && (!compareBundle || !existsSync(src))) continue
     if (!existsSync(src)) { problems.push(`源目录缺少 ${f}`); continue }
     if (!readFileSync(src).equals(readFileSync(pub))) problems.push(`${f} 与源目录不一致，请运行 npm run index-panorama:publish`)
   }

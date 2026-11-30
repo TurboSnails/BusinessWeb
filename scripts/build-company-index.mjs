@@ -7,6 +7,7 @@
 //
 // 同一次合并顺带生成 public/data/company-refs.json：公司名称、研究评级、公司页价格锚点（marketRefresh）和已知的估值可靠性，
 // 供服务端每日候选池提醒邮件（server/functions/candidate-alerts-digest.js）按站内同一口径判断，不用下载 cn.json 这类大文件。
+// 最后顺带重建证券主数据 public/data/security-master.json（scripts/build-security-master.mjs）。
 import { readFile, writeFile, rm, mkdtemp } from 'node:fs/promises'
 import { join, resolve, dirname } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -147,6 +148,13 @@ async function main() {
   const written = writeDatasetFile(OUT, { version: 1, count: items.length, items }, { asOf })
   console.log(`[company-index] ${written ? '已写入' : '未变化'} company-index.json（${items.length} 家）`)
   await writeIfChanged(REFS_OUT, serializeRefs(toRefs(rows)), 'company-refs.json')
+  // 证券主数据随研究池一起重建（docs/TODO-投资工具优化.md 3.1）；失败不影响构建
+  try {
+    const { writeSecurityMaster } = await import('./build-security-master.mjs')
+    await writeSecurityMaster(ROOT)
+  } catch (e) {
+    console.warn(`[security-master] 生成失败，保留现有文件：${e.message}`)
+  }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) await main()

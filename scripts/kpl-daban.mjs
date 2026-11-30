@@ -7,6 +7,7 @@
 //       REFS_ONLY=1 node scripts/kpl-daban.mjs  只给现有 kpl-daban.json 补题材要点并重新导出涨停历史，不碰行情数据
 import fs from 'node:fs'
 import { isTradingDay } from './market-mood-lib.mjs'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 import {
   attachTopics, buildDaban, buildHistoryExport, f10Code, f10Due, mapDt, mapNew, mapYzt, mapZb, mapZt, mergeStocks, mergeStore, parseF10,
   parseSinaFull, parseTencent, poolRaw, pruneF10, seedFromArchive, touchCandidates,
@@ -36,7 +37,7 @@ async function get(url, { kind = 'json', headers = {} } = {}) {
 
 const HISTORY_OUT = 'public/data/kpl-daban-history.json'
 const readJson = (f, fallback) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return fallback } }
-const secidOf = (code) => `${/^6/.test(code) ? 1 : 0}.${code}`
+const secidOf = (code) => toEastmoneySecid({ market: 'cn', code })
 
 /**
  * 参考资料：给 out.zt 挂 F10 题材要点，更新名录并导出涨停历史。只读写参考文件，任何一步失败都只记日志。

@@ -8,13 +8,14 @@ import { mkdir, readFile, writeFile, rename } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { computeWeeklyTurnoverRatio } from './market-cycle-liquidity.mjs'
+import { toTencentSymbol } from './lib/security-id.mjs'
 
 const UNIVERSES = fileURLToPath(new URL('../public/data/market-cycle-universes.json', import.meta.url))
 export const POOL_TOLERANCE = 0.005
 const MIN_TURNOVER_SHARE = 0.95
 const dateOK = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s
 const add = (date, n) => new Date(Date.parse(date) + n * 864e5).toISOString().slice(0, 10)
-const symbol = code => `hk${String(code).padStart(5, '0')}`
+const symbol = code => toTencentSymbol({ market: 'hk', code: String(code) })
 
 export function poolBarsUrl(code, today) {
   return `https://web.ifzq.gtimg.cn/appstock/app/hkfqkline/get?param=${symbol(code)},day,${add(today, -400)},${today},320,qfq`

@@ -1,0 +1,60 @@
+// 收盘后批量采集工作流的最后一步：检查各产物文件的观测日期是否已更新到应到交易日，没更新或 status: partial 就让任务失败。
+// 规则与清单在 scripts/lib/workflow-outputs.mjs（每日巡检 data-freshness-check.mjs 共用）。
+//
+// 用法：node scripts/check-workflow-outputs.mjs <workflow> [--failed FILE] [--now ISO] [--root DIR]
+//   <workflow>：kpl-tabs | ths-tabs | jixing-tabs | market-mood | ths-mood | cn-market
+//   --failed：工作流运行脚本时追加的「脚本 退出码」记录，用来把脚本失败和产物对上（文件不存在视为没有失败）
+// 退出码：0 全部已更新（可能有提示）；1 有产物没更新 / partial / 读不到；2 参数错误。
+// 设置了 GITHUB_STEP_SUMMARY 时把表格写进 Job summary，并为每个问题输出 ::error / ::warning 注解。
+import { appendFileSync, existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { WORKFLOW_OUTPUTS, checkWorkflowOutputs, parseFailedScripts, renderMarkdown } from './lib/workflow-outputs.mjs'
+
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url))
+
+export function parseArgs(argv) {
+  const opts = { root: REPO_ROOT }
+  const rest = []
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]
+    if (a === '--failed') opts.failed = argv[++i]
+    else if (a === '--now') opts.now = argv[++i]
+    else if (a === '--root') opts.root = resolve(argv[++i])
+    else rest.push(a)
+  }
+  opts.workflow = rest[0]
+  return opts
+}
+
+const escapeAnnotation = text => String(text).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')
+
+export function annotations(report) {
+  const out = []
+  for (const it of report.items) {
+    if (it.status === 'ok') continue
+    const level = it.status === 'warn' ? 'warning' : 'error'
+    out.push(`::${level} file=${it.file}::${escapeAnnotation(`${it.label}：${it.detail ?? it.status}（观测 ${it.observed ?? '无'}，应到 ${report.expected}）`)}`)
+  }
+  for (const f of report.orphanFailures) out.push(`::warning::${escapeAnnotation(`${f} 失败，清单里没有登记它的产物`)}`)
+  return out
+}
+
+async function main() {
+  const opts = parseArgs(process.argv.slice(2))
+  if (!opts.workflow || !WORKFLOW_OUTPUTS[opts.workflow]) {
+    console.error(`用法：node scripts/check-workflow-outputs.mjs <${Object.keys(WORKFLOW_OUTPUTS).join('|')}> [--failed FILE] [--now ISO] [--root DIR]`)
+    process.exit(2)
+  }
+  const now = opts.now ? new Date(opts.now) : new Date()
+  if (Number.isNaN(now.getTime())) { console.error(`--now 不是有效时间：${opts.now}`); process.exit(2) }
+  const failedScripts = opts.failed && existsSync(opts.failed) ? parseFailedScripts(readFileSync(opts.failed, 'utf8')) : new Map()
+  const report = checkWorkflowOutputs(opts.workflow, { root: opts.root, now, failedScripts })
+  const md = renderMarkdown(report, now)
+  console.log(md)
+  if (process.env.GITHUB_ACTIONS) for (const line of annotations(report)) console.log(line)
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md)
+  process.exit(report.failed ? 1 : 0)
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main()

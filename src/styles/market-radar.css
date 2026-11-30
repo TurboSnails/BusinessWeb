@@ -945,8 +945,8 @@
 }
 .mp-market__checks li > span { font-weight: 650; }
 .mp-market__checks p { grid-column: 2; margin: 0; color: var(--text-secondary); }
-.mp-market .is-positive { color: var(--down-ink, #0f766e); }
-.mp-market .is-negative { color: var(--up-ink, #b42318); }
+.mp-market .is-good { color: var(--down-ink, #0f766e); }
+.mp-market .is-bad { color: var(--up-ink, #b42318); }
 .mp-market__disclosures {
   margin: 0;
   padding-left: 1.2em;

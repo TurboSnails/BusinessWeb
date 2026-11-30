@@ -11,6 +11,16 @@ describe('长周期指标与证据纪律', () => {
     expect(completedBars(input, 'week', '2026-10-16')).toHaveLength(1)
     expect(completedBars(input, 'week', '2026-10-17')).toHaveLength(2)
   })
+  it('同一周出现 Yahoo 半日残缺 bar 时保留完整周成交量，收盘取最新', () => {
+    // 2026-11-23 当周：Yahoo 周线给出周一日期的整周 bar，外加感恩节后周五半日的单日 bar（同收盘、成交量只有一天）。
+    const input = [{ date: '2026-11-16', close: 6910.39, volume: 28078220000 }, { date: '2026-11-23', close: 7297.49, volume: 19308890000 }, { date: '2026-11-27', close: 7297.49, volume: 1715427000 }]
+    const out = completedBars(input, 'week', '2026-11-30')
+    expect(out).toHaveLength(2)
+    expect(out[1]).toEqual({ date: '2026-11-27', close: 7297.49, volume: 19308890000 })
+    // 顺序反过来（残缺 bar 日期更早）也取较大的成交量，收盘仍取日期最新的一根。
+    const reversed = completedBars([{ date: '2026-11-23', close: 7200, volume: 1715427000 }, { date: '2026-11-27', close: 7297.49, volume: 19308890000 }], 'week', '2026-11-30')
+    expect(reversed).toEqual([{ date: '2026-11-27', close: 7297.49, volume: 19308890000 }])
+  })
   it('Wilder RSI对持续上涨、下跌与横盘给出100、0、50', () => {
     expect(technicalSeries(bars(70)).at(-1)?.rsi).toBe(100)
     expect(technicalSeries(bars(70).map(b => ({ ...b, close: 300 - b.close }))).at(-1)?.rsi).toBe(0)

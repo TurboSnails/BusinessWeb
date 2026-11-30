@@ -9,6 +9,7 @@
 // 缺口修补：快照仓窗口内漏掉的过去交易日（上证指数日 K 与交易日历都认定开市），用东财前复权日 K 逐股重建，
 //   每次最多 REPAIR_MAX 只（默认 2000，0 = 关闭），进度 data-raw/kpl-review/repair.json，全部完成并通过校验才写出 closes/<日期>.csv。
 import fs from 'node:fs'
+import { toEastmoneySecid } from './lib/security-id.mjs'
 import { calendarCovers, isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import { mapDt, mapYzt, mapZb, mapZt, parseSinaFull, poolRaw } from './kpl-daban-lib.mjs'
 import {
@@ -149,7 +150,7 @@ async function repairGaps(meta) {
       while (cursor < todo.length) {
         const code = todo[cursor++]
         const next = rep.plan[code]
-        const secid = `${marketOf.get(code) ?? (code.startsWith('6') ? 1 : 0)}.${code}`
+        const secid = marketOf.has(code) ? `${marketOf.get(code)}.${code}` : toEastmoneySecid({ market: 'cn', code })
         const end = (next ?? gap).replaceAll('-', '')
         const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?${new URLSearchParams({ secid, fields1: 'f1,f2,f3', fields2: 'f51,f52,f53,f54,f55,f60', klt: '101', fqt: '1', beg: gap.replaceAll('-', ''), end })}`
         try {

@@ -2,6 +2,7 @@
 // 与个股「溢价基因」。数据全部来自公开行情（东财股池、新浪全市场、腾讯报价），不调用开盘啦接口。
 // 只做盘后统计：「即将涨停」需要盘中实时数据，不做；「竞价」只用开盘价对比昨收，没有竞价成交明细。不构成投资建议。
 import { isNew, parsePool, parseSinaRow, prevTradingDay } from './market-mood-lib.mjs'
+import { toTencentSymbol } from './lib/security-id.mjs'
 
 export const DT_PRE = -4.8 // 曾跌停候选：最低价较昨收跌幅 ≤ −4.8%（覆盖 5% 档），再用腾讯报价里的跌停价逐只确认
 export const PREMIUM = 5 // 溢价 5%：次日最高价较涨停收盘价（即次日昨收）涨 ≥ 5%
@@ -260,7 +261,7 @@ const F10_EVENT = new Set(['重大事项', '对外扩张', '对内扩张', '规�
 const F10_MAX = 140
 
 /** 东财 F10 代码前缀：沪市 SH、北交所 BJ（4 / 8 / 92 开头）、其余深市 SZ */
-export const f10Code = (code) => `${/^6/.test(code) ? 'SH' : /^(4|8|92)/.test(code) ? 'BJ' : 'SZ'}${code}`
+export const f10Code = (code) => toTencentSymbol({ market: 'cn', code })?.toUpperCase() ?? null
 
 const clip = (s) => { const t = String(s ?? '').replace(/\s+/g, ' ').trim(); return t.length > F10_MAX ? `${t.slice(0, F10_MAX)}…` : t }
 

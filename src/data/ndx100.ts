@@ -33,14 +33,14 @@ export const NDX_MEMBERSHIP_CHECK = {
   }],
 } as const
 
-// 纳指100 新增 10 家的基础记录；评级、结论、情景等由 details/ndx.ts 覆盖。
+// 纳指100 新增（不在标普500、也不在「美股非标普」池内）9 家的基础记录；评级、结论、情景等由 details/ndx.ts 覆盖。
+// HONA 2026-06-29 分拆上市后进入标普500，研究页已迁到 details/ndxToSp500.ts（us 分组），这里不再重复一条 ndx:HONA。
 const NEW: [string, string, string][] = [
   ['ALNY', 'Alnylam', '医疗保健'],
   ['ALAB', 'Astera Labs', '信息技术'],
   ['CCEP', '可口可乐欧洲太平洋', '日常消费'],
   ['CRWV', 'CoreWeave', '信息技术'],
   ['FER', 'Ferrovial', '工业'],
-  ['HONA', '霍尼韦尔航空航天', '工业'],
   ['MSTR', 'Strategy（MicroStrategy）', '信息技术'],
   ['NBIS', 'Nebius', '信息技术'],
   ['RKLB', 'Rocket Lab', '工业'],

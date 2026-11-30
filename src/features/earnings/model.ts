@@ -150,17 +150,10 @@ export const venueKey = (market: EarningsMarket, code: string): string => { cons
 export const candidateKeys = (items: CandidateItem[]): Set<string> => new Set(items.map(i => venueKey(i.market, i.code)))
 export const companyHref = (i: { market: string; code: string }): string => `/research-notes/${i.market}/${encodeURIComponent(i.code)}`
 
-// ── 站内评级 ──
-/** 「条件关注」及以上：优先关注 / 优先跟踪 / 条件关注 */
-export const isRatedUp = (rating: string | null | undefined): boolean => !!rating && /优先关注|优先跟踪|条件关注/.test(rating)
-export type RatingTone = 'good' | 'watch' | 'warn' | 'bad' | 'none'
-export function ratingTone(rating: string | null | undefined): RatingTone {
-  if (!rating) return 'none'
-  if (/回避|暂不/.test(rating)) return 'bad'
-  if (/高风险|高位|透支|不追/.test(rating)) return 'warn'
-  if (/条件关注|优先|首选|核心/.test(rating)) return 'good'
-  return 'watch'
-}
+// ── 站内评级 ──（口径见 features/research/rating.ts）
+import { isRatedUp } from '../research/rating'
+export { isRatedUp }
+export { ratingTone, type RatingTone } from '../research/rating'
 
 // ── 筛选 ──
 export interface Filters { venue: VenueFilter; onlyCandidates: boolean; onlyRated: boolean; query: string }

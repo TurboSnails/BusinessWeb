@@ -1,3 +1,4 @@
+import { ratingTone, type RatingTone } from '../features/research/rating'
 // 数据来源：Notion「Turbo」工作区，汇总于 2026-09-29。仅为个人研究笔记，不构成投资建议。
 
 export const NOTION_SYNC_DATE = '2026-09-29'
@@ -297,13 +298,9 @@ export const newMaterialRanking = [
 // ───────── 研究进度 ─────────
 export type Tone = 'green' | 'blue' | 'orange' | 'red' | 'gray'
 
-export const toneOf = (label: string): Tone => {
-  if (/回避|暂不/.test(label)) return 'red'
-  if (/高风险|高位|周期|不追价|透支/.test(label)) return 'orange'
-  if (/条件关注|优先|首选|核心|买入|增持|均衡优选|达标/.test(label)) return 'green'
-  if (/观察|中性|待/.test(label)) return 'blue'
-  return 'gray'
-}
+const TONE_COLOR: Record<RatingTone, Tone> = { bad: 'red', warn: 'orange', good: 'green', watch: 'blue', none: 'gray' }
+/** 评级 → 颜色；归档口径见 features/research/rating.ts */
+export const toneOf = (label: string): Tone => TONE_COLOR[ratingTone(label)]
 
 export const healthProgress = {
   total: 33,
