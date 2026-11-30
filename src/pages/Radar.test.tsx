@@ -23,7 +23,7 @@ beforeEach(() => {
   localStorage.clear()
   vi.stubGlobal('fetch', vi.fn(async (url: string) => {
     const body = url.includes('dcf-prefill') ? lib : url.includes('lynch.json') ? lynch : null
-    return { ok: !!body, json: async () => body } as unknown as Response
+    return new Response(body ? JSON.stringify(body) : '', { status: body ? 200 : 404 })
   }))
 })
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
@@ -80,9 +80,9 @@ describe('机会雷达页', () => {
       frequency: 'daily', expectedLagDays: 3, calendar: 'us', units: {}, currency: null, status: 'complete',
     })
     vi.stubGlobal('fetch', vi.fn(async (url: string) => {
-      if (url.includes('lynch.json')) return { ok: true, status: 200, json: async () => ({ ...envelope('2026-10-01'), data: lynch }) } as unknown as Response
-      if (url.includes('dcf-prefill')) return { ok: true, status: 200, json: async () => { throw new SyntaxError("Unexpected token '<'") } } as unknown as Response
-      return { ok: false, status: 404, json: async () => null } as unknown as Response
+      if (url.includes('lynch.json')) return new Response(JSON.stringify({ ...envelope('2026-10-01'), data: lynch }), { status: 200 })
+      if (url.includes('dcf-prefill')) return new Response('<!doctype html><html></html>', { status: 200, headers: { 'content-type': 'text/html' } })
+      return new Response('', { status: 404 })
     }))
     render(<MemoryRouter><Radar /></MemoryRouter>)
     const note = await screen.findByRole('note', { name: '数据更新时间' })

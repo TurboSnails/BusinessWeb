@@ -216,14 +216,16 @@ describe('loadDataText / loadSiteText', () => {
 })
 
 describe('isMissingDataError', () => {
-  it('treats 404 and the SPA index.html fallback (invalid JSON) as missing, other failures not', async () => {
+  it('treats only 404 and the SPA index.html fallback as missing, not other invalid JSON or failures', async () => {
     const fetcher = vi.fn()
       .mockResolvedValueOnce(new Response('', { status: 404 }))
       .mockResolvedValueOnce(new Response('<!doctype html>', { status: 200 }))
-      .mockResolvedValueOnce(new Response('', { status: 500 })) as unknown as typeof fetch
+      .mockResolvedValueOnce(new Response('', { status: 500 }))
+      .mockResolvedValueOnce(new Response('{"items":', { status: 200, headers: { 'content-type': 'application/json' } })) as unknown as typeof fetch
     const errors: unknown[] = []
-    for (let i = 0; i < 3; i += 1) await loadDataJson('x.json', { fetcher }).catch((e: unknown) => errors.push(e))
-    expect(errors.map(isMissingDataError)).toEqual([true, true, false])
+    for (let i = 0; i < 4; i += 1) await loadDataJson('x.json', { fetcher }).catch((e: unknown) => errors.push(e))
+    expect(errors.map(isMissingDataError)).toEqual([true, true, false, false])
+    expect(isMissingDataError(new SyntaxError('bad JSON'))).toBe(false)
     expect(isMissingDataError(new TypeError('Failed to fetch'))).toBe(false)
   })
 })
@@ -249,6 +251,21 @@ describe('loadDataset', () => {
     expect((await loadDataset('us.json', null, { fetcher, now })).freshness).toMatchObject({ stale: true, lag: 6 })
   })
 
+  it('混合市场按各自日历判断，并保留 status=partial', async () => {
+    const mixed = await loadDataset('lynch.json', null, {
+      fetcher: okFetcher(() => ({ ...meta, currency: null, asOfByMarket: { us: '2026-11-27', cn: '2026-11-20', hk: '2026-11-27' }, data: [] })).fetcher,
+      now,
+    })
+    expect(mixed.freshness).toMatchObject({ stale: true, partial: true })
+    expect(mixed.freshness?.byMarket?.cn?.stale).toBe(true)
+    expect(mixed.freshness?.byMarket?.us?.stale).toBe(false)
+    expect(mixed.freshness?.detail).toContain('部分数据未更新')
+
+    const partial = await loadDataset('dcf-prefill.json', null, { fetcher: okFetcher(() => ({ ...meta, status: 'partial', data: [] })).fetcher, now })
+    expect(partial.freshness).toMatchObject({ stale: false, partial: true })
+    expect(partial.freshness?.detail).toContain('部分数据未更新')
+  })
+
   it('旧文件（没有外壳）照常读，meta 为 null；可给 legacyMeta 推算数据日', async () => {
     const { fetcher } = okFetcher(() => [{ code: 'AAA', date: '2026-11-27' }])
     const plain = await loadDataset('legacy.json', rows, { fetcher, now })
@@ -257,20 +274,35 @@ describe('loadDataset', () => {
     expect(dated.freshness?.stale).toBe(false)
   })
 
-  it('404 与 HTML 回退报「文件缺失」，结构不符报 invalid，其余 HTTP 错误带状态码', async () => {
+  it('非法日历日期无论来自外壳还是 legacyMeta 都归为 invalid', async () => {
+    for (const asOf of ['2026-02-30', '2025-99-99']) {
+      const enveloped = await loadDataset('invalid-date.json', null, { fetcher: okFetcher(() => ({ ...meta, asOf, data: [] })).fetcher, now }).catch((error: unknown) => error)
+      expect(enveloped).toBeInstanceOf(DatasetLoadError)
+      expect(enveloped).toMatchObject({ kind: 'invalid' })
+    }
+    const legacy = await loadDataset('legacy-invalid.json', null, {
+      fetcher: okFetcher(() => []).fetcher, now,
+      legacyMeta: () => ({ asOf: '2025-99-99', calendar: 'us', expectedLagDays: 3 }),
+    }).catch((error: unknown) => error)
+    expect(legacy).toMatchObject({ kind: 'invalid' })
+  })
+
+  it('404 与 HTML 回退报「文件缺失」，损坏 JSON 报「数据文件损坏」，结构不符报 invalid，其余 HTTP 错误带状态码', async () => {
     const fetcher = vi.fn()
       .mockResolvedValueOnce(new Response('', { status: 404 }))
       .mockResolvedValueOnce(new Response('<!doctype html><html></html>', { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ ...meta, data: [{ code: 1 }] }), { status: 200 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ ...meta, asOf: '27/11/2026', data: [] }), { status: 200 }))
+      .mockResolvedValueOnce(new Response('{"items":', { status: 200, headers: { 'content-type': 'application/json' } }))
       .mockResolvedValueOnce(new Response('', { status: 503 })) as unknown as typeof fetch
     const errors: DatasetLoadError[] = []
-    for (const name of ['a.json', 'b.json', 'c.json', 'd.json', 'e.json']) await loadDataset(name, rows, { fetcher, now }).catch((e: DatasetLoadError) => errors.push(e))
-    expect(errors.map(e => [e.kind, e.dataset])).toEqual([['missing', 'a.json'], ['missing', 'b.json'], ['invalid', 'c.json'], ['invalid', 'd.json'], ['http', 'e.json']])
+    for (const name of ['a.json', 'b.json', 'c.json', 'd.json', 'e.json', 'f.json']) await loadDataset(name, rows, { fetcher, now }).catch((e: DatasetLoadError) => errors.push(e))
+    expect(errors.map(e => [e.kind, e.dataset])).toEqual([['missing', 'a.json'], ['missing', 'b.json'], ['invalid', 'c.json'], ['invalid', 'd.json'], ['invalid', 'e.json'], ['http', 'f.json']])
     expect(errors[0].message).toMatch(/文件缺失/)
     expect(errors[1].message).toMatch(/文件缺失/)
     expect(errors[2].message).toMatch(/0\.code/)
-    expect(errors.map(datasetErrorText)).toEqual(['数据文件缺失', '数据文件缺失', '数据结构异常', '数据结构异常', '数据读取失败'])
+    expect(errors[4].message).toMatch(/数据文件损坏/)
+    expect(errors.map(datasetErrorText)).toEqual(['数据文件缺失', '数据文件缺失', '数据结构异常', '数据结构异常', '数据文件损坏', '数据读取失败'])
   })
 
   it('调用方中止照常抛 AbortError（不包成数据错误）', async () => {

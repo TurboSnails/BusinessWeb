@@ -4,6 +4,7 @@
 //   schemaVersion   文件结构版本（整数）
 //   source          [{ id, url, fetchedAt }]：数据来源；url / fetchedAt 不知道时写 null
 //   asOf            数据日（YYYY-MM-DD，最新一条真实观测的日期；不是生成时间）
+//   asOfByMarket    混合市场文件的可选数据日 { cn | hk | us: YYYY-MM-DD | null }，分别按各市场交易日历判断
 //   generatedAt     生成时间（UTC ISO）
 //   frequency       更新频率：intraday | daily | weekly | monthly | quarterly | irregular | static
 //   expectedLagDays 允许落后的天数：calendar 为交易所时按交易日计（截至「应已落地的最近交易日」），days 时按自然日计
@@ -23,13 +24,23 @@ import { addDays, daysBetween, latestReadySession, tradingDaysBetween } from '..
 
 export const DATASET_FREQUENCIES = ['intraday', 'daily', 'weekly', 'monthly', 'quarterly', 'irregular', 'static'] as const
 export const DATASET_CALENDARS = ['cn', 'hk', 'us', 'days'] as const
+export const DATASET_MARKETS = ['cn', 'hk', 'us'] as const
 export const DATASET_STATUSES = ['complete', 'partial'] as const
 
 export type DatasetFrequency = typeof DATASET_FREQUENCIES[number]
 export type DatasetCalendar = typeof DATASET_CALENDARS[number]
+export type DatasetMarket = typeof DATASET_MARKETS[number]
 export type DatasetStatus = typeof DATASET_STATUSES[number]
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
+
+export function isCalendarDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !ISO_DATE.test(value)) return false
+  const time = Date.parse(`${value}T00:00:00.000Z`)
+  return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === value
+}
+
+const calendarDateSchema = z.string().refine(isCalendarDate, '应为真实存在的 YYYY-MM-DD 日期')
 
 export const datasetSourceSchema = z.object({
   id: z.string().min(1),
@@ -40,7 +51,8 @@ export const datasetSourceSchema = z.object({
 export const datasetMetaSchema = z.object({
   schemaVersion: z.number().int().positive(),
   source: z.array(datasetSourceSchema).min(1),
-  asOf: z.string().regex(ISO_DATE).nullable(),
+  asOf: calendarDateSchema.nullable(),
+  asOfByMarket: z.partialRecord(z.enum(DATASET_MARKETS), calendarDateSchema.nullable()).optional(),
   generatedAt: z.string().refine(s => !Number.isNaN(Date.parse(s)) && /T.*(Z|[+-]\d{2}:\d{2})$/.test(s), '应为带时区的 ISO 时间'),
   frequency: z.enum(DATASET_FREQUENCIES),
   expectedLagDays: z.number().int().nonnegative(),
@@ -94,30 +106,38 @@ export function datasetPayload<T = unknown>(json: unknown): T {
 }
 
 export type DatasetFreshness = {
-  /** 数据日；外壳没写时为 null */
+  /** 数据日；外壳没写时为 null。混合市场文件仍为全局最新日，逐项结果见 byMarket */
   asOf: string | null
   /** 按日历应已有数据的最近一天（交易日历为应已落地的最近交易日，days 为今天） */
   expected: string
   /** 落后天数（交易日或自然日，见 unit）；asOf 缺失或晚于应到日时为 null */
   lag: number | null
   unit: 'trading' | 'days'
-  /** 超过 expectedLagDays，或缺数据日、日期在未来 */
+  /** 超过 expectedLagDays，或缺数据日、日期在未来；混合市场任一市场过期也为 true */
   stale: boolean
+  /** 外壳标了 partial，或混合市场任一市场过期 */
+  partial?: boolean
+  /** 混合市场文件按各自交易日历计算的新鲜度 */
+  byMarket?: Partial<Record<DatasetMarket, DatasetFreshness>>
   /** 给页面显示的一句话 */
   detail: string
 }
 
+export type DatasetFreshnessMeta = Pick<DatasetMeta, 'asOf' | 'expectedLagDays' | 'calendar'> & Partial<Pick<DatasetMeta, 'frequency' | 'status' | 'asOfByMarket'>>
+
 const todayOf = (now: Date): string => now.toISOString().slice(0, 10)
+const MARKET_LABEL: Record<DatasetMarket, string> = { cn: 'A 股', hk: '港股', us: '美股' }
 
 /** 与 scripts/data-freshness-check.mjs 的 judgeDate 同一算法：交易日按「应已落地的最近交易日」计滞后，自然日按今天计。 */
-export function datasetFreshness(meta: Pick<DatasetMeta, 'asOf' | 'expectedLagDays' | 'calendar'> & { frequency?: DatasetFrequency }, now: Date = new Date()): DatasetFreshness {
+function singleDatasetFreshness(meta: Pick<DatasetMeta, 'asOf' | 'expectedLagDays' | 'calendar'> & { frequency?: DatasetFrequency }, now: Date): DatasetFreshness {
   const { asOf, expectedLagDays: max, calendar } = meta
   const unit = calendar === 'days' ? 'days' : 'trading'
   const unitText = unit === 'trading' ? '个交易日' : '天'
   const expected = calendar === 'days' ? todayOf(now) : latestReadySession(calendar, now)
   // 冻结研究快照不再更新，不算过期（与巡检 checkEnvelopes 一致）
   if (meta.frequency === 'static') return { asOf: asOf ?? null, expected, lag: null, unit, stale: false, detail: asOf ? `冻结快照，数据日 ${asOf}` : '冻结快照' }
-  if (!asOf || !ISO_DATE.test(asOf)) return { asOf: null, expected, lag: null, unit, stale: true, detail: '文件没有写数据日期' }
+  if (!asOf) return { asOf: null, expected, lag: null, unit, stale: true, detail: '文件没有写数据日期' }
+  if (!isCalendarDate(asOf)) return { asOf: null, expected, lag: null, unit, stale: true, detail: '文件没有有效数据日期' }
   if (asOf > addDays(expected, 3)) return { asOf, expected, lag: null, unit, stale: true, detail: `数据日 ${asOf} 晚于应到日 ${expected}，日期疑似有误` }
   const lag = calendar === 'days' ? Math.max(0, daysBetween(asOf, expected)) : tradingDaysBetween(calendar, asOf, expected)
   const stale = lag > max
@@ -125,4 +145,24 @@ export function datasetFreshness(meta: Pick<DatasetMeta, 'asOf' | 'expectedLagDa
     ? `数据日 ${asOf}，已是最新`
     : `数据日 ${asOf}，落后 ${lag} ${unitText}（超过 ${max} ${unitText}算过期）`
   return { asOf, expected, lag, unit, stale, detail }
+}
+
+export function datasetFreshness(meta: DatasetFreshnessMeta, now: Date = new Date()): DatasetFreshness {
+  const base = singleDatasetFreshness(meta, now)
+  const dates = meta.asOfByMarket
+  const byMarket = dates
+    ? Object.fromEntries(DATASET_MARKETS.filter(market => market in dates).map(market => [market, singleDatasetFreshness({
+      asOf: dates[market] ?? null,
+      expectedLagDays: meta.expectedLagDays,
+      calendar: market,
+      frequency: meta.frequency,
+    }, now)]))
+    : undefined
+  const staleMarkets = DATASET_MARKETS.filter(market => byMarket?.[market]?.stale)
+  const partial = meta.status === 'partial' || staleMarkets.length > 0
+  if (!byMarket && !partial) return base
+  const detail = partial
+    ? ['部分数据未更新', ...staleMarkets.map(market => `${MARKET_LABEL[market]}：${byMarket![market]!.detail}`), ...(staleMarkets.length ? [] : [base.detail])].join('；')
+    : base.detail
+  return { ...base, stale: base.stale || staleMarkets.length > 0, partial, byMarket, detail }
 }

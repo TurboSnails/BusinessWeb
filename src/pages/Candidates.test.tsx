@@ -32,7 +32,7 @@ beforeEach(() => {
   localStorage.clear()
   vi.stubGlobal('scrollTo', () => {})
   // 公司库补全数据：测试里只用内置的手工研究公司
-  vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => [] }) as unknown as Response)
+  vi.stubGlobal('fetch', async () => new Response('[]', { status: 200 }))
 })
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 
@@ -42,7 +42,7 @@ describe('候选池页', () => {
   )
 
   it('空候选不请求任何市场公司库', () => {
-    const fetch = vi.fn(async (_input: RequestInfo | URL) => ({ ok: true, json: async () => [] }))
+    const fetch = vi.fn(async (_input: RequestInfo | URL) => new Response('[]', { status: 200 }))
     vi.stubGlobal('fetch', fetch)
     renderAt()
 
@@ -52,7 +52,7 @@ describe('候选池页', () => {
 
   it('只有美股候选时只请求三组美股公司库（纳指新增为手工页，只有估值文件）', async () => {
     seed([{ market: 'us', code: 'AAPL', addedAt: '2026-10-02T00:00:00.000Z' }])
-    const fetch = vi.fn(async (_input: RequestInfo | URL) => ({ ok: true, json: async () => [] }))
+    const fetch = vi.fn(async (_input: RequestInfo | URL) => new Response('[]', { status: 200 }))
     vi.stubGlobal('fetch', fetch)
     renderAt()
 

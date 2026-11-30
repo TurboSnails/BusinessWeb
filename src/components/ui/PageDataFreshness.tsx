@@ -15,7 +15,7 @@ interface PageDataFreshnessProps {
   dataDates?: Array<string | null | undefined>
   researchAsOf?: string | null
   note?: string
-  /** 按数据集逐项显示数据日与是否过期（过期的标「已过期」） */
+  /** 按数据集逐项显示数据日；过期标「已过期」，partial 或任一市场过期标「部分数据未更新」 */
   datasets?: DatasetFreshnessItem[]
 }
 
@@ -29,10 +29,13 @@ function DatasetEntry({ item }: { item: DatasetFreshnessItem }): JSX.Element | n
   const { label, freshness, error } = item
   if (error) return <span className="page-data-freshness__dataset is-stale" data-stale="true"><strong>{label}</strong> {error}</span>
   if (!freshness) return null
+  const attention = freshness.stale || freshness.partial
   return (
-    <span className={`page-data-freshness__dataset${freshness.stale ? ' is-stale' : ''}`} data-stale={freshness.stale ? 'true' : 'false'} title={freshness.detail}>
+    <span className={`page-data-freshness__dataset${attention ? ' is-stale' : ''}`} data-stale={attention ? 'true' : 'false'} title={freshness.detail}>
       <strong>{label}</strong> {freshness.asOf ?? '缺数据日期'}
-      {freshness.stale && <em className="page-data-freshness__badge">已过期</em>}
+      {freshness.partial
+        ? <em className="page-data-freshness__badge">部分数据未更新</em>
+        : freshness.stale && <em className="page-data-freshness__badge">已过期</em>}
     </span>
   )
 }
@@ -43,7 +46,7 @@ export function PageDataFreshness({ checkedAt, dataLabel = '数据日期', dataD
   const research = dateText(researchAsOf)
   const shown = datasets.filter(d => d.error || d.freshness)
   if (!checked && !dates.length && !research && !note && !shown.length) return null
-  const stale = shown.filter(d => d.error || d.freshness?.stale)
+  const stale = shown.filter(d => d.error || d.freshness?.stale || d.freshness?.partial)
   return <div className="page-data-freshness" role="note" aria-label="数据更新时间">
     {checked && <span><strong>核验日期</strong> {checked}</span>}
     {!!dates.length && <span><strong>{dataLabel}</strong> {dates.join('、')}</span>}

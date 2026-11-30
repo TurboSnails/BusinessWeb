@@ -22,7 +22,7 @@ from pathlib import Path
 MIGRATE = Path(__file__).resolve().parent / 'migrate-dataset-envelope.mjs'
 
 MARKER_KEYS = ('source', 'generatedAt', 'frequency', 'expectedLagDays', 'status')
-META_KEYS = ('schemaVersion', 'source', 'asOf', 'generatedAt', 'frequency', 'expectedLagDays', 'calendar', 'units', 'currency', 'status')
+META_KEYS = ('schemaVersion', 'source', 'asOf', 'asOfByMarket', 'generatedAt', 'frequency', 'expectedLagDays', 'calendar', 'units', 'currency', 'status')
 
 
 def is_envelope(doc):
@@ -65,7 +65,7 @@ def rewrap(previous, data, **overrides):
     原文件没有外壳时原样返回 data（不编造外壳）。"""
     if not is_envelope(previous):
         return data
-    meta = {k: previous.get(k) for k in META_KEYS}
+    meta = {k: previous.get(k) for k in META_KEYS if k != 'asOfByMarket' or k in previous}
     meta.update(overrides)
     if 'data' in previous:
         out = {**meta, 'data': data}

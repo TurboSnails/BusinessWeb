@@ -3,7 +3,7 @@
 // expectedLagDays 与巡检 THRESHOLDS 对齐：日频行情 3 个交易日、每日分析 1 个交易日、周频 10 天、周期页日频事实 5 个交易日。
 // 单位只如实声明现有口径（3.6 再统一）；百分数写 '%'，小数比例写 'ratio'，金额写币种。
 import { basename } from 'node:path'
-import { META_KEYS, isDatasetEnvelope, maxIsoDate, maxIsoTime, wrapDataset, writeDataset } from './dataset-envelope.mjs'
+import { META_KEYS, isDatasetEnvelope, marketIsoDates, maxIsoDate, maxIsoTime, wrapDataset, writeDataset } from './dataset-envelope.mjs'
 import { FAMILY_SPECS } from './dataset-specs/index.mjs'
 import { CN_TAB_EXACT, CN_TAB_PATTERNS } from './dataset-specs-cn-tabs.mjs'
 
@@ -13,6 +13,14 @@ export const PARTIAL_SHARE = 0.1
 const shareBehind = (dates, asOf) => {
   if (!dates.length || !asOf) return 0
   return dates.filter(d => !d || d < asOf).length / dates.length
+}
+
+const shareBehindByMarket = (rows, marketOf, dateOf) => {
+  const dates = marketIsoDates(rows, marketOf, dateOf)
+  return Math.max(0, ...Object.keys(dates).map(market => shareBehind(rows.filter(row => {
+    const m = marketOf(row)
+    return (m === 'adr' || m === 'ndx' ? 'us' : m) === market
+  }).map(dateOf), dates[market])))
 }
 
 // ---------------------------------------------------------------- 公司库（研究档案 + 行情）
@@ -62,16 +70,19 @@ const lynchSpec = {
     'data.*.peAsOf': 'YYYY-MM-DD（PE 行情日）',
   },
   derive(map) {
-    const dates = Object.values(map ?? {}).map(v => v?.peAsOf ?? null)
-    const asOf = maxIsoDate(dates)
+    const entries = Object.entries(map ?? {})
+    const marketOf = ([key]) => key.split(':')[0]
+    const dateOf = ([, value]) => value?.peAsOf ?? null
+    const asOfByMarket = marketIsoDates(entries, marketOf, dateOf)
     return {
-      asOf,
+      asOf: maxIsoDate(Object.values(asOfByMarket)),
+      asOfByMarket,
       source: [
         { id: 'lynch-inputs', url: 'scripts/build-lynch-inputs.mjs', fetchedAt: null },
         { id: 'lynch-classification', url: 'scripts/rebuild-lynch-classification.mjs', fetchedAt: null },
         { id: 'market-refresh', url: 'scripts/normalize-market-refresh.py', fetchedAt: null },
       ],
-      status: shareBehind(dates, asOf) > PARTIAL_SHARE ? 'partial' : 'complete',
+      status: shareBehindByMarket(entries, marketOf, dateOf) > PARTIAL_SHARE ? 'partial' : 'complete',
     }
   },
 }
@@ -120,7 +131,7 @@ const companyIndexSpec = {
     const { items = [], ...head } = env
     return `${JSON.stringify(head).slice(0, -1)},"items":[\n${items.map(i => JSON.stringify(i)).join(',\n')}\n]}\n`
   },
-  // 索引只有名称与分类，数据日取所依据的公司库行情日（生成时由 build-company-index.mjs 传入）
+  // 索引只有名称与分类，全局与各市场数据日取所依据的公司库行情日（生成时由 build-company-index.mjs 传入）
   derive: () => ({
     asOf: null,
     source: ['cn', 'hk', 'us', 'adr'].map(m => ({ id: `company-archive-${m}`, url: `data/${m}.json`, fetchedAt: null })),
@@ -192,14 +203,15 @@ const dcfPrefillSpec = {
   },
   derive(body) {
     const items = Array.isArray(body?.items) ? body.items : []
-    const asOf = maxIsoDate(items.map(i => i?.pxDate))
+    const asOfByMarket = marketIsoDates(items, item => item?.m, item => item?.pxDate)
     return {
-      asOf,
+      asOf: maxIsoDate(Object.values(asOfByMarket)),
+      asOfByMarket,
       source: [
         { id: 'eastmoney', url: 'https://datacenter.eastmoney.com', fetchedAt: body?.generatedAt ?? null },
         { id: 'sec-edgar', url: 'https://data.sec.gov', fetchedAt: body?.generatedAt ?? null },
       ],
-      status: (body?.issues?.length ?? 0) > 0 || shareBehind(items.map(i => i?.pxDate ?? null), asOf) > PARTIAL_SHARE ? 'partial' : 'complete',
+      status: (body?.issues?.length ?? 0) > 0 || shareBehindByMarket(items, item => item?.m, item => item?.pxDate) > PARTIAL_SHARE ? 'partial' : 'complete',
     }
   },
 }
@@ -207,11 +219,15 @@ const dcfAutoSpec = {
   shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: null, indent: 0,
   units: { 'items.*[4]': '上市地币种（见 items.*[5]）', 'items.*[6]': 'YYYY-MM-DD（价格日）' },
   derive(body) {
-    const rows = Object.values(body?.items ?? {})
+    const rows = Object.entries(body?.items ?? {})
+    const marketOf = ([key]) => key.split(':')[0]
+    const dateOf = ([, row]) => (Array.isArray(row) ? row[6] : null)
+    const asOfByMarket = marketIsoDates(rows, marketOf, dateOf)
     return {
-      asOf: maxIsoDate(rows.map(r => (Array.isArray(r) ? r[6] : null))),
+      asOf: maxIsoDate(Object.values(asOfByMarket)),
+      asOfByMarket,
       source: [{ id: 'dcf-prefill', url: 'data/dcf-prefill.json', fetchedAt: body?.generatedAt ?? null }],
-      status: 'complete',
+      status: shareBehindByMarket(rows, marketOf, dateOf) > PARTIAL_SHARE ? 'partial' : 'complete',
     }
   },
 }

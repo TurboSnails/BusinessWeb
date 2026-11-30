@@ -1,7 +1,7 @@
 // 各家族外壳规则共用的小工具（规则本身见同目录 *.mjs，注册入口 index.mjs，读写见 ../dataset-specs.mjs）。
 import { maxIsoDate } from '../dataset-envelope.mjs'
 
-export { maxIsoDate, maxIsoTime } from '../dataset-envelope.mjs'
+export { marketIsoDates, maxIsoDate, maxIsoTime } from '../dataset-envelope.mjs'
 
 /** YYYY-MM-DD 或 null（接受 ISO 时间串，取日期部分） */
 export const isoDay = v => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) ? v.slice(0, 10) : null)
