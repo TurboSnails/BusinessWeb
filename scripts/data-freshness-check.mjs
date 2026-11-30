@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url'
 import {
   daysBetween, latestReadySession, recentTradingDays, tradingDaysBetween, addDays,
 } from './lib/trading-calendar.mjs'
+import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta } from './lib/dataset-envelope.mjs'
+import { specFor } from './lib/dataset-specs.mjs'
 
 const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -144,6 +146,8 @@ export function applyAllowlist(items, allowlist, now) {
 // ---------------------------------------------------------------- data checks
 
 const readJson = (root, rel) => JSON.parse(readFileSync(join(root, rel), 'utf8'))
+/** 读文件并拆统一外壳（旧文件原样）：数组 / 映射载荷在 data 里 */
+const readPayload = (root, rel) => datasetPayload(readJson(root, rel))
 
 /** 包一层：读文件或解析失败时给出 error 条目，不让一处坏文件拖垮整份报告 */
 function guarded(group, file, fn) {
@@ -155,7 +159,7 @@ function guarded(group, file, fn) {
 function checkCompanyQuotes(root, now) {
   return ['us', 'cn', 'hk', 'adr'].flatMap(m => guarded('quotes', `public/data/${m}.json`, () => {
     const file = `public/data/${m}.json`
-    const rows = readJson(root, file)
+    const rows = readPayload(root, file)
     const entries = rows.map(r => ({ key: r.code, date: firstDate((r.metrics ?? []).find(x => x[0] === '价格锚点')?.[1]) }))
     return [judgeCollection({ base: { id: `quotes.${m}`, group: '公司行情', label: `${m} 价格锚点`, file, market: m }, entries, market: m, threshold: THRESHOLDS.dailyQuote, now })]
   }))
@@ -175,7 +179,7 @@ function checkMarketSnapshot(root, now) {
 
 function checkLynch(root, now) {
   const file = 'public/data/lynch.json'
-  return guarded('lynch', file, () => Object.entries(groupByPrefix(readJson(root, file), v => v?.peAsOf ?? null)).map(([m, entries]) =>
+  return guarded('lynch', file, () => Object.entries(groupByPrefix(readPayload(root, file), v => v?.peAsOf ?? null)).map(([m, entries]) =>
     judgeCollection({ base: { id: `lynch.${m}`, group: '林奇 PE', label: `peAsOf ${m}`, file, market: m }, entries, market: m, threshold: THRESHOLDS.dailyQuote, now })))
 }
 
@@ -630,6 +634,66 @@ export async function checkShadowRecords(root, now) {
   return out
 }
 
+// ---------------------------------------------------------------- 统一外壳（按外壳自动发现）
+
+/** public/data 下全部 .json（相对仓库根的路径，含子目录） */
+function listDataFiles(root, dir = 'public/data') {
+  const out = []
+  for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
+    const rel = `${dir}/${entry.name}`
+    if (entry.isDirectory()) out.push(...listDataFiles(root, rel))
+    else if (entry.name.endsWith('.json')) out.push(rel)
+  }
+  return out.sort()
+}
+
+/**
+ * 按统一外壳（docs/TODO-投资工具优化.md 3.2）自动覆盖：public/data 下凡是带外壳的文件，
+ * 都按外壳自己声明的 asOf / calendar / expectedLagDays 判断是否过期，不用在这里逐个登记。
+ * - 外壳字段不合规：error；status=partial：提示（本次有来源失败或部分记录没更新）；
+ * - 已在 scripts/lib/dataset-specs.mjs 登记、却没有外壳的文件：error（生产脚本写丢了外壳）；
+ * - 另出一条覆盖率提示：多少文件已带外壳、多少还是旧格式（逐步迁移）。
+ * asOf 是外壳声明的数据日（生产脚本从载荷里的真实观测日期推算），不是生成时间。
+ */
+export function checkEnvelopes(root, now) {
+  let files
+  try { files = listDataFiles(root) } catch (error) {
+    return [{ id: 'envelope.load', group: '统一外壳', label: 'public/data 目录', status: 'error', detail: error.message }]
+  }
+  const out = []
+  const legacy = []
+  for (const file of files) {
+    const rel = file.replace(/^public\/data\//, '')
+    const base = { id: `envelope.${rel.replace(/\.json$/, '')}`, group: '统一外壳', label: rel, file }
+    let body
+    try { body = readJson(root, file) } catch (error) {
+      out.push({ ...base, status: 'error', detail: `读取失败：${error.message}` })
+      continue
+    }
+    if (!isDatasetEnvelope(body)) {
+      if (specFor(file)) out.push({ ...base, status: 'error', detail: '已登记统一外壳（dataset-specs.mjs），文件却没有外壳' })
+      else legacy.push(rel)
+      continue
+    }
+    const meta = pickMeta(body)
+    const problems = metaProblems(meta)
+    if (problems.length) { out.push({ ...base, status: 'error', detail: `外壳字段不合规：${problems.join('；')}` }); continue }
+    const unit = meta.calendar === 'days' ? 'days' : 'trading'
+    const judged = judgeDate({ observed: meta.asOf, market: unit === 'trading' ? meta.calendar : 'cn', unit, max: meta.expectedLagDays, now })
+    const partial = meta.status === 'partial'
+    const status = judged.status === 'ok' && partial ? 'warn' : judged.status
+    out.push(item({ ...base, market: unit === 'trading' ? meta.calendar : undefined }, { ...judged, status },
+      { detail: [`${meta.frequency}`, partial ? 'status=partial（本次有来源失败或部分记录未更新）' : null].filter(Boolean).join('；') }))
+  }
+  const enveloped = out.length
+  out.push({
+    id: 'envelope.coverage', group: '统一外壳', label: '外壳覆盖率', status: legacy.length ? 'warn' : 'ok',
+    detail: `${enveloped} 个文件带外壳，${legacy.length} 个仍是旧格式${legacy.length ? `：${legacy.slice(0, 12).join('、')}${legacy.length > 12 ? ' 等' : ''}` : ''}`,
+    total: files.length, enveloped, legacy: legacy.length,
+  })
+  return out
+}
+
 export async function runDataChecks(root, now) {
   return [
     ...checkCompanyQuotes(root, now),
@@ -653,6 +717,7 @@ export async function runDataChecks(root, now) {
     ...checkUsScans(root, now),
     ...checkFinra(root, now),
     ...await checkShadowRecords(root, now),
+    ...checkEnvelopes(root, now),
   ]
 }
 
