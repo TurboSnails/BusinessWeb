@@ -82,10 +82,16 @@ describe('策略监控页签', () => {
     expect(within(screen.getByTestId('mon-gauges-factorlab-cn')).getByText(/四因子组合/)).toBeTruthy()
     expect(within(screen.getByTestId('mon-gauges-factorlab-hk')).getAllByText(/还差 24 期/)).toHaveLength(1)
 
-    // 没写定的：照实标「未事先写定」，不补门槛
-    expect(screen.getByTestId('mon-unwritten-late-cycle').textContent).toContain('未事先写定')
-    expect(screen.getByTestId('mon-review-late-cycle').textContent).toContain('未事先写定')
-    expect(screen.getByTestId('mon-review-macro-posture').textContent).toContain('未事先写定')
+    // L-107 补写的判定时点：宏观先到 60 个月的保险费检查，牛市后期按事件判、只写最迟日
+    expect(screen.getByTestId('mon-review-macro-posture').textContent).toContain('2031-11')
+    expect(screen.getByTestId('mon-review-late-cycle').textContent).toContain('2036-11-30')
+    expect(screen.getByTestId('mon-review-sector-rotation').textContent).toContain('2027-12')
+    for (const id of ['macro-posture', 'vol-target', 'defensive-tilt', 'sector-rotation', 'style-rotation', 'late-cycle', 'etf-timing']) {
+      expect(MONITOR_RECORDS.find(r => r.id === id)!.rules.some(q => q.source.startsWith('L-107 SPEC')), id).toBe(true)
+    }
+    // 仍没写定的：照实标「未事先写定」，不补门槛
+    expect(screen.getByTestId('mon-unwritten-factorlab-us').textContent).toContain('未事先写定')
+    expect(screen.getByTestId('mon-review-factorlab-us').textContent).toContain('未事先写定')
     expect(within(card('vol-target')).queryByTestId('mon-gauges-vol-target')).toBeNull()
   })
 
