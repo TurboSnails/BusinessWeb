@@ -11,6 +11,11 @@
       "permanent": true
     },
     {
+      "source": "/invest/top-masters",
+      "destination": "/invest/macro-masters?view=top",
+      "permanent": true
+    },
+    {
       "source": "/ai-skills/dev-team-README.md",
       "destination": "/ai/dev-team",
       "permanent": false
