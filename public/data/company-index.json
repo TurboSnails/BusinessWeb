@@ -1,4 +1,4 @@
-{"version":1,"count":1556,"items":[
+{"version":1,"count":1555,"items":[
 {"c":"MSFT","n":"微软","m":"us","s":"信息技术","p":"wr","q":"weiruan"},
 {"c":"NVDA","n":"英伟达","m":"us","s":"信息技术","p":"ywd","q":"yingweida"},
 {"c":"AVGO","n":"博通","m":"us","s":"信息技术","p":"bt","q":"botong"},
@@ -510,7 +510,6 @@
 {"c":"CCEP","n":"可口可乐欧洲太平洋","m":"ndx","s":"日常消费","p":"kkkloztpy","q":"kekoukeleouzhoutaipingyang"},
 {"c":"CRWV","n":"CoreWeave","m":"ndx","s":"信息技术"},
 {"c":"FER","n":"Ferrovial","m":"ndx","s":"工业"},
-{"c":"HONA","n":"霍尼韦尔航空航天","m":"ndx","s":"工业","p":"hnwehkht","q":"huoniweierhangkonghangtian"},
 {"c":"MSTR","n":"Strategy（MicroStrategy）","m":"ndx","s":"信息技术"},
 {"c":"NBIS","n":"Nebius","m":"ndx","s":"信息技术"},
 {"c":"RKLB","n":"Rocket Lab","m":"ndx","s":"工业"},

@@ -34123,28 +34123,6 @@
     "mcpStatus": "资料已取回，第三方字段待原件核实",
     "symbol": "FER"
   },
-  "ndx:HONA": {
-    "price": 167.6,
-    "currency": "USD",
-    "marketTime": "2026-11-27T13:00:01-05:00",
-    "date": "2026-11-27",
-    "checkedAt": "2026-11-28T18:13:37.064381+00:00",
-    "provider": "腾讯延迟行情",
-    "source": "research/data-refresh-2026-11-29/tencent-quotes.json",
-    "session": "供应商最后报价，非交易所认证收盘",
-    "financialPeriod": "2026-09-26",
-    "financialSource": "research/data-refresh-2026-11-29/mcp/yfinance-info-123.json",
-    "financialCheckedAt": "2026-11-28T18:20:05.934794+00:00",
-    "financialCurrency": "USD",
-    "trailingPE": 44.693336,
-    "forwardPE": 19.180744,
-    "low52": 147.4,
-    "high52": 297.5,
-    "valuationMarketTime": "2026-11-27T13:00:01-05:00",
-    "valuationSource": "research/data-refresh-2026-11-29/yahoo-quote-batch.json",
-    "mcpStatus": "资料已取回，第三方字段待原件核实",
-    "symbol": "HONA"
-  },
   "ndx:MSTR": {
     "price": 81.62,
     "currency": "USD",
