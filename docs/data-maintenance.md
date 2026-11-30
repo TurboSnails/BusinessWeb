@@ -163,7 +163,7 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 - 派发前查该工作流最近 10 次运行：已有排队／运行中的 → 跳过；`company-refresh`、`spread-snapshot`、`etf-technical` 6 小时内已有成功运行 → 跳过；`daily-analysis` 只看排队／运行中（一天两次核验，第二次不能因第一次成功跳过）。查询失败时照常派发（宁可重复不漏跑），响应里 `duplicateCheck` 写明原因。
 - `daily-analysis-snapshot.yml`：幂等（只追加缺失日期、无变化不提交），迟到的兜底排程再跑一次也无害，还顺带回补。
 - `spread-snapshot.yml`、`etf-technical.yml`：生成最新快照，无变化不提交；重复运行无害。
-- `company-refresh.yml`：兜底排程改为与 Vercel 相同的 `0 22 * * 1-5`，并且 **schedule 事件下 20 小时内已有 `data(companies): 行情刷新` 提交就跳过**——否则迟到 6–10 小时的兜底会落在亚洲盘中，用盘中价覆盖刚存的收盘价。Vercel 未配置时兜底照常运行（届时港股/A 股为盘中价，次日准点运行会覆盖）。手动全量刷新目录（无 `AUTO.txt`）仍保护不被覆盖。
+- `company-refresh.yml`：兜底排程改为与 Vercel 相同的 `0 22 * * 1-5`，并且 **schedule 事件下 20 小时内已有 `data(companies): 行情刷新` 提交就跳过**——否则迟到 6–10 小时的兜底会落在亚洲盘中。2026-12-01 起 `normalize-market-refresh.py` 会把常规收盘前的报价单独放进 `companyMarketSnapshot.json` 的 `live`，不覆盖收盘价；公司库、估值覆盖层与林奇只按收盘价更新。Vercel 未配置时兜底照常运行，盘中运行因此也不会把盘中价写成 close。手动全量刷新目录（无 `AUTO.txt`）仍保护不被覆盖。
 - `company-refresh.yml` 的日期变量 `D` 由 `TZ=Asia/Yerevan` 改为 `TZ=America/New_York`：22:00 UTC 时埃里温已是次日 02:00，周五收盘会被记成周六的目录／快照日期，手动目录检查也会对错日子；纽约日期在 22:00 UTC 正好等于刚收盘的交易日（也是 A/H 股当天）。`AUTO.txt` 标记与 14 天清理逻辑不变。
 
 **巡检**：`scripts/data-freshness-check.mjs` 从 `vercel.json` 读出这些 cron，报告多一列「Vercel Cron 派发 · 近 10 次延迟」（`workflow_dispatch` 运行配对到它之前 2 小时内的触发时刻；Hobby 下含小时内抖动）；准点派发的运行也算「排程已执行」；最近一个触发前 6 小时到后 2 小时内没有任何运行时提示「Vercel Cron … 前后没有运行」。环境变量配好之前，这条提示会一直出现（只是提示，不开告警 issue）。

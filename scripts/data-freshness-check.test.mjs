@@ -117,7 +117,8 @@ function healthyShadows(day = '2026-11-13') {
   return {
     'public/data/vol-target-shadow.json': { since: '2026-11', current: { date: day }, rows: [] },
     'public/data/defensive-tilt-shadow.json': { since: '2026-12', until: '2027-11', current: { month: '2026-11', period: ['2026-11-03', day] }, rows: [] },
-    'public/data/sector-rotation-shadow.json': { since: '2026-12', until: '2027-11', current: null, upcoming: { month: '2026-12' }, rows: [] },
+    // 影子期开始前没有读数：外壳数据日取「起点前一天，不晚于生成日」（scripts/lib/dataset-specs/forward.mjs），生产脚本总会写 generatedAt
+    'public/data/sector-rotation-shadow.json': { generatedAt: '2026-11-13T22:00:00.000Z', since: '2026-12', until: '2027-11', current: null, upcoming: { month: '2026-12' }, rows: [] },
     'public/data/style-rotation-shadow.json': { since: '2026-12', until: '2027-11', radar: { month: '2026-11' }, rows: [] },
     'public/data/late-cycle-shadow.json': { since: '2026-11', current: { month: '2026-11' }, rows: [] },
     'public/data/etf-timing.json': {
@@ -323,7 +324,8 @@ test('healthy fixture: no alarm; known source stops are acknowledged, not alarme
     assert.deepEqual(bad.map(i => `${i.id}: ${i.detail}`), [])
     assert.equal(result.alarm, false)
     const known = result.items.filter(i => i.status === 'known').map(i => i.id).sort()
-    assert.deepEqual(known, ['cycle.fact.spx.fwd_pe', 'nationalTeam.etfHolders', 'spread.us.forwardPe'])
+    // envelope.national-team/etf：etf.json 外壳数据日即实名持有人报告期，与 nationalTeam.etfHolders 同一停更
+    assert.deepEqual(known, ['cycle.fact.spx.fwd_pe', 'envelope.national-team/etf', 'nationalTeam.etfHolders', 'spread.us.forwardPe'])
     assert.equal(result.items.find(i => i.id === 'cycle.fact.all.hkd').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'portfolioPrices.index').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'jixing.table').status, 'ok')
