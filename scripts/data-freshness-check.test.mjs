@@ -6,8 +6,9 @@ import test from 'node:test'
 import {
   isTradingDay, latestReadySession, tradingDaysBetween, recentTradingDays,
 } from './lib/trading-calendar.mjs'
+import { WORKFLOW_OUTPUTS } from './lib/workflow-outputs.mjs'
 import {
-  ALLOWLIST, applyAllowlist, checkWorkflows, dispatchDelays, expectedReportPeriod, firesBetween, judgeCollection, judgeDate,
+  ALLOWLIST, applyAllowlist, checkTabOutputs, checkWorkflows, dispatchDelays, expectedReportPeriod, firesBetween, judgeCollection, judgeDate,
   judgeWorkflow, listScheduledWorkflows, parseCron, renderMarkdown, runFreshnessCheck, scheduleDelays, US_SCAN_FILES,
 } from './data-freshness-check.mjs'
 
@@ -86,9 +87,24 @@ function healthyFiles(day = '2026-11-13') {
     'public/data/finra-short-volume.json': { schemaVersion: 1, asOf: day, dates: [day], rows: [] },
     'public/data/finra-ats-weekly.json': { schemaVersion: 1, latestWeek: '2026-10-26', weeks: ['2026-10-26'], rows: [] },
     ...healthyShadows(day),
+    ...healthyTabOutputs(day),
     '.github/workflows/demo.yml': "name: Demo job\non:\n  schedule:\n    - cron: '40 10 * * 1-5'\n",
     '.github/workflows/data-freshness.yml': "name: Monitor\non:\n  schedule:\n    - cron: '20 23 * * *'\n",
   }
+}
+
+/** 收盘后批量采集的页签产物（清单 scripts/lib/workflow-outputs.mjs）：观测日都是 day；已有专门检查的两份不覆盖 */
+function healthyTabOutputs(day = '2026-11-13') {
+  const out = {}
+  for (const spec of Object.values(WORKFLOW_OUTPUTS)) {
+    for (const f of spec.files) {
+      if (f.file.endsWith('jixing-table.json') || f.file.endsWith('etf-flow.json')) continue
+      if (f.file.endsWith('cn-market-data.json')) out[f.file] = { series: Object.fromEntries(['cnAmount', 'cnLimitUp', 'cnMarginBalance'].map(k => [k, { history: [[day, 1]] }])) }
+      else if (f.file.endsWith('cn-market-slices.json')) out[f.file] = { slices: [{ history: [[day, 1]] }] }
+      else out[f.file] = { asOf: day, date: day, to: day }
+    }
+  }
+  return out
 }
 
 /** 影子记录（规则与策略监控面板共用 shadowChecks.ts）：NOW 时各项都在阈值内或尚未开始 */
@@ -631,3 +647,28 @@ test('FINRA 做空比例按美股交易日（3 天）判断，暗池周度按最
     assert.equal(result.items.find(i => i.id === 'finra.load').status, 'error')
   })
 })
+
+test('页签产物：连续 2 个交易日没更新才告警，两融等 T+1 多给 1 天，partial 算过期，已知降级只提示', () => withRepo({
+  ...healthyTabOutputs('2026-11-13'),
+  'public/data/kpl-funds.json': { asOf: '2026-11-12' }, // 落后 1 个交易日：工作流当天已标红，巡检不重复告警
+  'public/data/kpl-auction.json': { asOf: '2026-11-11' }, // 落后 2 个交易日 → 过期
+  'public/data/kpl-holders.json': { asOf: '2026-11-11' }, // 两融 T+1：允许 2
+  'public/data/ths-mood.json': { asOf: '2026-11-13', status: 'partial' },
+  'public/data/ths-tab-etf.json': { asOf: '2026-11-13', exchanges: { szse: { status: 'unavailable', reason: '深交所站点不可达' } } },
+}, root => {
+  const items = checkTabOutputs(root, NOW)
+  const by = id => items.find(i => i.id === id)
+  assert.equal(by('tabs.kpl-tabs.kpl-funds').status, 'ok')
+  assert.equal(by('tabs.kpl-tabs.kpl-auction').status, 'stale')
+  assert.equal(by('tabs.kpl-tabs.kpl-holders').status, 'ok')
+  assert.equal(by('tabs.ths-mood.ths-mood').status, 'stale')
+  assert.match(by('tabs.ths-mood.ths-mood').detail, /partial/)
+  assert.equal(by('tabs.ths-tabs.ths-tab-etf').status, 'warn')
+  assert.equal(by('tabs.cn-market.cn-market-data.cnMarginBalance').status, 'ok')
+  // 已有专门检查（jixing.table、etfFlow.series）的文件不再重复出条目
+  assert.ok(!items.some(i => /jixing-table|etf-flow/.test(i.id)))
+  // 覆盖范围：开盘啦、同花顺页签、短线情绪、同花顺情绪、中国市场
+  for (const prefix of ['tabs.kpl-tabs.', 'tabs.ths-tabs.ths-tab-', 'tabs.market-mood.', 'tabs.ths-mood.', 'tabs.cn-market.cn-market-']) {
+    assert.ok(items.some(i => i.id.startsWith(prefix)), prefix)
+  }
+}))

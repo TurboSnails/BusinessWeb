@@ -1,7 +1,8 @@
 name: Update Jixing tabs
 
 # 「三方平台 · 今天几星」各页签：收盘后各跑一次自己的脚本 scripts/jixing-<页签>.mjs，
-# 产出 public/data/jixing-<页签>.json 与 data-raw/jixing-<页签>/。单个脚本失败只记警告，不影响其他页签。
+# 产出 public/data/jixing-<页签>.json 与 data-raw/jixing-<页签>/。单个脚本失败不影响其他页签：已跑完的照常提交，
+# 最后一步按产物观测日期判断（scripts/check-workflow-outputs.mjs，规则在 scripts/lib/workflow-outputs.mjs），有产物没更新到应到交易日就让任务失败。
 # 顺序：table → threshold（读 table）→ global → signals → star → daily（读 table/star/global）。
 # 主触发接在「Update daily analysis」之后；中证估值等晚间才发布，兜底北京 18:30、20:30、22:30、23:30（脚本幂等，日期未变不写）。
 on:
@@ -70,6 +71,7 @@ jobs:
               124|137) echo "::warning::$file 超时（上限 ${limit} 秒），保留上一份数据" ;;
               *) echo "::warning::$file 运行失败（退出码 ${status}），保留上一份数据" ;;
             esac
+            echo "$file $status" >> "$RUNNER_TEMP/failed-scripts.txt"
           }
 
           budget=$(( JOB_MINUTES * 60 - 300 ))
@@ -77,7 +79,7 @@ jobs:
             f="scripts/jixing-$tab.mjs"
             [ -f "$f" ] || continue
             left=$(( budget - SECONDS ))
-            if [ "$left" -lt 60 ]; then echo "::warning::时间预算用完，跳过 $f 及之后的脚本"; break; fi
+            if [ "$left" -lt 60 ]; then echo "::warning::时间预算用完，跳过 $f 及之后的脚本"; echo "$f budget" >> "$RUNNER_TEMP/failed-scripts.txt"; break; fi
             run_tab_script "$f" "$left"
           done
         env:
@@ -110,3 +112,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
+      # 放在提交与部署之后：已更新的页签照常发布，再按产物观测日期判定（脚本「放弃本次」退出码 0 或失败只打 warning 都会在这里现形）
+      - name: Fail if an output did not update
+        if: ${{ !cancelled() }}
+        run: node scripts/check-workflow-outputs.mjs jixing-tabs --failed "$RUNNER_TEMP/failed-scripts.txt"
