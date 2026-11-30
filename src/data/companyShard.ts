@@ -1,5 +1,6 @@
 import { parseValuationDocument, type CompanyValuation } from '../features/company-valuation/model'
 import type { Company, LynchInfo, Market } from './companies'
+import { normalizeScenarioList } from './scenarioPrice'
 
 export interface CompanyShardPayload {
   market: Market
@@ -63,8 +64,12 @@ async function fetchCompanyShard(market: Market, code: string): Promise<CompanyS
   }
   const payload = parseCompanyShardPayload(raw, market, code)
   if (!payload) return null
+  // 旧分片（情景价仍是字符串）当场转成结构化情景价
+  const company = payload.company && payload.company.scenarios?.some(s => typeof s.price === 'string')
+    ? { ...payload.company, scenarios: normalizeScenarioList(payload.company.scenarios, market) }
+    : payload.company
   return {
-    company: payload.company,
+    company,
     valuation: valuationFromDoc(payload.valuationDoc, market, code),
     lynch: payload.lynch,
     lynchKey: `${market}:${code}`,

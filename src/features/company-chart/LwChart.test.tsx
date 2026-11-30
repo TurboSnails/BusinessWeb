@@ -37,6 +37,7 @@ import { MemoryRouter } from 'react-router-dom'
 import LwChart from './LwChart'
 import CompanyChartSection from './CompanyChartSection'
 import type { PriceLevelsInput } from './levelsModel'
+import { parseScenarioPriceText as sp } from '../../data/scenarioPrice'
 
 const day = (date: string, close: number): string[] => [date, String(close - 0.2), String(close), String(close + 0.5), String(close - 0.5), '1000']
 const days = (n: number, start = 100): string[][] => Array.from({ length: n }, (_, i) => day(new Date(Date.UTC(2026, 0, 5 + i)).toISOString().slice(0, 10), start + i))
@@ -45,7 +46,7 @@ const ok = (symbol: string, rows: unknown[][], extra: Record<string, unknown> = 
 const levels: PriceLevelsInput = {
   market: 'cn',
   anchor: { price: 160, currency: 'CNY', date: '2026-03-01' },
-  scenarios: [{ name: '悲观', price: '120 元' }, { name: '基准', price: '180 元' }, { name: '乐观', price: '9000 元' }],
+  scenarios: [{ name: '悲观', price: sp('120 元') }, { name: '基准', price: sp('180 元') }, { name: '乐观', price: sp('9000 元') }],
   dcf: { status: 'ok', source: 'auto', currency: 'USD', price: 30, buyBelow: 20, mos: null },
 }
 
@@ -100,7 +101,7 @@ describe('LwChart', () => {
   it('美股：绿涨红跌，Yahoo 来源标注拆股调整；十字线移动更新读数', async () => {
     const rows = [['2026-11-12', 350, 355, 356, 349, 100], ['2026-11-13', 357.96, 356.27, 360.83, 355.75, 200]]
     const fetchImpl = ok('usAAPL', rows, { source: 'yahoo' })
-    render(<LwChart candleSymbol="usAAPL" market="us" currency="USD" name="苹果" levels={{ market: 'us', anchor: { price: 356, currency: 'USD' }, scenarios: [{ name: '基准', price: '$400' }] }} fetchImpl={fetchImpl as unknown as typeof fetch} />)
+    render(<LwChart candleSymbol="usAAPL" market="us" currency="USD" name="苹果" levels={{ market: 'us', anchor: { price: 356, currency: 'USD' }, scenarios: [{ name: '基准', price: sp('$400') }] }} fetchImpl={fetchImpl as unknown as typeof fetch} />)
     await load()
     await waitFor(() => expect(calls.charts.length).toBe(1))
     const candles = calls.charts[0].series[0]

@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { loadCompanies, type Company } from './companies'
 import { cnFinancePropertyIndustrialResearch } from './details/cnFinancePropertyIndustrialResearch'
+import { scenarioPriceText } from './scenarioPrice'
 
 const directory = 'public/research/cn-finance-property-industrial-2026-10-07'
 const read = (name: string) => JSON.parse(readFileSync(resolve(directory, name), 'utf8'))
@@ -27,7 +28,7 @@ describe('金融、房地产、工业复核的证据边界', () => {
       expect(company.researchReport).toBe(`research/cn-finance-property-industrial-2026-10-07/${row.code}.md`)
       expect(company.scenarios).toHaveLength(3)
       expect(company.discipline?.zone).toContain('[MISSING]')
-      if (!row.numericDraft) expect(company.scenarios?.every(s => s.price.includes('[MISSING]'))).toBe(true)
+      if (!row.numericDraft) expect(company.scenarios?.every(s => scenarioPriceText(s.price).includes('[MISSING]'))).toBe(true)
       expect(row.certified).toBe(false)
     }
     expect(read('batches.json')).toHaveLength(55)
@@ -58,7 +59,7 @@ describe('金融、房地产、工业复核的证据边界', () => {
     expect(read('models.json')['002352'].referenceShares).toBe(5105148078)
     expect(findCompany('cn', '600606')?.rating).toBe('回避')
     expect(findCompany('cn', '600606')?.metrics.find(([k]) => k === '原件专项核读')?.[1]).toContain('338.42')
-    expect(findCompany('cn', '000002')?.scenarios?.every(s => s.price.includes('[MISSING]'))).toBe(true)
+    expect(findCompany('cn', '000002')?.scenarios?.every(s => scenarioPriceText(s.price).includes('[MISSING]'))).toBe(true)
     expect(findCompany('cn', '601059')?.metrics.find(([k]) => k === '价格锚点')?.[1]).toContain('可交易性未认证')
   })
 })

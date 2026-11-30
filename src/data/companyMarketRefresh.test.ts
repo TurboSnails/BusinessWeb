@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { applyCompanyMarketRefresh } from './companyMarketRefresh'
 import type { Company } from './companies'
+import { parseScenarioPriceText as sp } from './scenarioPrice'
 
 const company = (): Company => ({
   market:'us',code:'TEST',name:'测试公司',sector:'测试',batch:'测试',rating:'观察',
   headline:'基于旧价格的研究判断',asOf:'研究 2026-09-30',
   metrics:[['价格锚点','$100（2026-09-30 收盘）'],['TTM PE','20×'],['最新单季','2026Q2']],
   thesis:[],risk:[],next:[],ratioNote:'旧赔率 2:1',
-  scenarios:[{name:'悲观',price:'$80',change:'−20%',assumption:'旧假设',trigger:'待验证'},
-    {name:'基准',price:'$140',change:'+40%',assumption:'旧假设',trigger:'待验证'}],
+  scenarios:[{name:'悲观',price:sp('$80'),change:'−20%',assumption:'旧假设',trigger:'待验证'},
+    {name:'基准',price:sp('$140'),change:'+40%',assumption:'旧假设',trigger:'待验证'}],
 })
 const quote = {price:120,currency:'USD',marketTime:'2026-10-12T16:00:02-04:00',date:'2026-10-12',
   checkedAt:'2026-10-13T09:00:00Z',source:'research/data-refresh-2026-10-13/tencent-quotes.json',
@@ -89,8 +90,8 @@ describe('本轮行情与旧研究模型分别标时',()=>{
     const draft=():Company=>({...company(),
       pitfalls:['估值初稿（未认证）；旧事实复核源 public/research/hk-2026-10-07；价格 2026-10-20'],
       ratioNote:'现价 US$100；(140−100)÷(100−80)=2.00:1',
-      scenarios:[{name:'悲观',price:'US$80.00（估值初稿）',change:'-20%',assumption:'前瞻 EPS × 行业 PE',trigger:'待验证'},
-        {name:'基准',price:'US$140.00（估值初稿）',change:'+40%',assumption:'前瞻 EPS × 行业 PE',trigger:'待验证'}]})
+      scenarios:[{name:'悲观',price:sp('US$80.00（估值初稿）'),change:'-20%',assumption:'前瞻 EPS × 行业 PE',trigger:'待验证'},
+        {name:'基准',price:sp('US$140.00（估值初稿）'),change:'+40%',assumption:'前瞻 EPS × 行业 PE',trigger:'待验证'}]})
     it('带「（估值初稿）」后缀的情景价也按新价复算，不被当作旧情景或解析失败',()=>{
       const updated=applyCompanyMarketRefresh(draft(),quote)
       expect(updated.scenarios?.[1].change).toBe('+16.7%（估值初稿／新报价）')
@@ -109,8 +110,8 @@ describe('本轮行情与旧研究模型分别标时',()=>{
     })
     it('A 股 10-07 估值初稿（元为单位、无口径行标记）同样按新价复算，并保留「不认证可交易赔率」',()=>{
       const cn:Company={...company(),market:'cn',pitfalls:['财务来源：公司公告'],
-        scenarios:[{name:'悲观',price:'80.00 元（估值初稿）',change:'-20%',assumption:'扣非 EPS × PE',trigger:'待验证'},
-          {name:'基准',price:'140.00 元（估值初稿）',change:'+40%',assumption:'扣非 EPS × PE',trigger:'待验证'}]}
+        scenarios:[{name:'悲观',price:sp('80.00 元（估值初稿）'),change:'-20%',assumption:'扣非 EPS × PE',trigger:'待验证'},
+          {name:'基准',price:sp('140.00 元（估值初稿）'),change:'+40%',assumption:'扣非 EPS × PE',trigger:'待验证'}]}
       const updated=applyCompanyMarketRefresh(cn,{...quote,currency:'CNY'})
       expect(updated.scenarios?.[1].change).toBe('+16.7%（估值初稿／新报价）')
       expect(updated.scenarios?.[1].assumption).toBe('扣非 EPS × PE')
@@ -120,8 +121,8 @@ describe('本轮行情与旧研究模型分别标时',()=>{
     })
     it('旧版适配器已写进静态数据的「原研究假设（未重估）」前缀，估值初稿重新应用时被去掉',()=>{
       const cn:Company={...company(),market:'cn',
-        scenarios:[{name:'悲观',price:'80.00 元（估值初稿）',change:'待核',assumption:'原研究假设（未重估）：扣非 EPS × PE',trigger:'待验证'},
-          {name:'基准',price:'140.00 元（估值初稿）',change:'待核',assumption:'原研究假设（未重估）：扣非 EPS × PE',trigger:'待验证'}]}
+        scenarios:[{name:'悲观',price:sp('80.00 元（估值初稿）'),change:'待核',assumption:'原研究假设（未重估）：扣非 EPS × PE',trigger:'待验证'},
+          {name:'基准',price:sp('140.00 元（估值初稿）'),change:'待核',assumption:'原研究假设（未重估）：扣非 EPS × PE',trigger:'待验证'}]}
       const updated=applyCompanyMarketRefresh(cn,{...quote,currency:'CNY'})
       expect(updated.scenarios?.every(sc=>sc.assumption==='扣非 EPS × PE')).toBe(true)
     })
@@ -132,7 +133,7 @@ describe('本轮行情与旧研究模型分别标时',()=>{
     })
     it('情景价全为 MISSING 的初稿保留自己的说明，不被改写成旧情景话术',()=>{
       const missing={...draft(),ratioNote:'现价 US$100；[MISSING]：TTM EPS 为负，不给赔率',
-        scenarios:draft().scenarios!.map(sc=>({...sc,price:'[MISSING]（未建立可核验价值）'}))}
+        scenarios:draft().scenarios!.map(sc=>({...sc,price:sp('[MISSING]（未建立可核验价值）')}))}
       const updated=applyCompanyMarketRefresh(missing,quote)
       expect(updated.ratioNote).toBe('现价 US$100；[MISSING]：TTM EPS 为负，不给赔率')
       expect(updated.scenarios?.every(sc=>sc.change==='不适用／待核')).toBe(true)

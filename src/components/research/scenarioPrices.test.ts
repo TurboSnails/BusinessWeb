@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { CompanyValuation } from '../../features/company-valuation/model'
+import { parseScenarioPriceText as sp } from '../../data/scenarioPrice'
 import {
   formatPremiumVsBase,
   parseScenarioPrice,
@@ -65,9 +66,9 @@ describe('parseScenarioPrice', () => {
 describe('pickScenarioTriple / premium', () => {
   it('maps bear/base/bull and computes premium only for base points', () => {
     const t = pickScenarioTriple([
-      { name: '悲观', price: '$180' },
-      { name: '基准', price: '$215' },
-      { name: '乐观', price: '$260' },
+      { name: '悲观', price: sp('$180') },
+      { name: '基准', price: sp('$215') },
+      { name: '乐观', price: sp('$260') },
     ])
     expect(t.base?.parsed).toEqual({ kind: 'point', value: 215, display: '$215' })
     expect(premiumToBase(232.5, 215)).toBeCloseTo(8.139, 2)
@@ -98,9 +99,9 @@ describe('priceLabelAlign', () => {
 
 describe('resolveHeaderScenarioBundle', () => {
   const research = [
-    { name: '悲观', price: '$215' },
-    { name: '基准', price: '$317' },
-    { name: '乐观', price: '$400' },
+    { name: '悲观', price: sp('$215') },
+    { name: '基准', price: sp('$317') },
+    { name: '乐观', price: sp('$400') },
   ]
   const valuation = {
     key: 'us:AAPL',

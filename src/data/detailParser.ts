@@ -3,11 +3,12 @@
 //   rt 评级 | h 结论 | cert 确定性 | dur 增长期限 | ratio 盈亏比说明 | ai AI 的位置
 //   m 指标（标签|值，出现则整体替换原指标）
 //   t 核心逻辑 | g 增长来源 | o 护城河 | rk 风险与证伪 | x 口径与陷阱 | c 验证日历
-//   s 情景（名称|概率|假设|倍数|隐含价|相对现价|触发）
+//   s 情景（名称|概率|假设|倍数|隐含价|相对现价|触发）；隐含价按原文解析成数值 + 币种（parseScenarioPriceText），原文不写币种时按 @市场 理解
 //   z 合理买入区 | a 确认加仓 | r 减仓止盈 | i 失效条件 | p 仓位原则
 //   pf 公司简介 | seg 业务分布（名称|占比|说明）| pro 优势 | con 缺点 | ind 行业趋势
 //   bull / bear / verdict 多空交锋
 import type { Company } from './companies'
+import { parseScenarioPriceText } from './scenarioPrice'
 
 export const parseDetails = (text: string): Record<string, Partial<Company>> => {
   const out: Record<string, Partial<Company>> = {}
@@ -49,7 +50,7 @@ export const parseDetails = (text: string): Record<string, Partial<Company>> => 
       case 'c': cur.calendar = push(cur.calendar, v); break
       case 's': {
         const [name, prob, assumption, multiple, price, change, trigger] = v.split('|').map(x => x.trim())
-        cur.scenarios = push(cur.scenarios, { name, prob: prob || undefined, assumption, multiple: multiple || undefined, price, change, trigger: trigger || '' })
+        cur.scenarios = push(cur.scenarios, { name, prob: prob || undefined, assumption, multiple: multiple || undefined, price: parseScenarioPriceText(price ?? '', key.split(':')[0]), change, trigger: trigger || '' })
         break
       }
       case 'pf': cur.profile = v; break

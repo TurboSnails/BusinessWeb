@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "source": [
     {
       "id": "research-archive",
@@ -21,7 +21,7 @@
     "data[].marketRefresh.price": "报价币种（见 marketRefresh.currency）",
     "data[].marketRefresh.priceDate": "YYYY-MM-DD（行情日）",
     "data[].metrics": "展示文本：数值与单位写在同一字符串里（3.6 待拆成数值字段）",
-    "data[].scenarios[].price": "展示文本（带币种字样，如「9.3 元」）"
+    "data[].scenarios[].price": "结构化情景价 {status: ok|missing|text, value: 每股价（区间为下限）|null, high?: 区间上限, currency: CNY|HKD|USD|null, note?: 括注或缺失原因, fmt?: 复现原写法的格式提示}；展示文本见 src/data/scenarioPrice.ts scenarioPriceText"
   },
   "currency": "USD",
   "status": "complete",
@@ -144,7 +144,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：客户AI开支集中、海外工厂折旧及地缘风险兑现，HPC收入占比、3nm/2nm利用率、CoWoS扩产、毛利率及资本开支恶化，重新下调正常化盈利",
           "multiple": "适用：正常化每ADS EPS与股权现金流DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；HPC收入占比、3nm/2nm利用率、CoWoS扩产、毛利率及资本开支"
         },
@@ -153,7 +158,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：先进制程晶圆需求、HPC结构与封装产能能否把资本开支转化为自由现金流得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化每ADS EPS与股权现金流DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；HPC收入占比、3nm/2nm利用率、CoWoS扩产、毛利率及资本开支"
         },
@@ -162,7 +172,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：HPC收入占比、3nm/2nm利用率、CoWoS扩产、毛利率及资本开支改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化每ADS EPS与股权现金流DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；HPC收入占比、3nm/2nm利用率、CoWoS扩产、毛利率及资本开支"
         }
@@ -355,7 +370,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：订单季度波动、出口许可与客户资本开支推迟兑现，系统收入、服务收入、订单、积压与毛利率恶化，重新下调正常化盈利",
           "multiple": "适用：周期正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；系统收入、服务收入、订单、积压与毛利率"
         },
@@ -364,7 +384,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：EUV与High-NA出货、服务升级和订单转换影响收入确认得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：周期正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；系统收入、服务收入、订单、积压与毛利率"
         },
@@ -373,7 +398,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：系统收入、服务收入、订单、积压与毛利率改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：周期正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；系统收入、服务收入、订单、积压与毛利率"
         }
@@ -566,7 +596,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：竞品、美国净价压力、复合药与临床结果兑现，Ozempic/Wegovy销售、量价、美国净价格、研发及指引恶化，重新下调正常化盈利",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Ozempic/Wegovy销售、量价、美国净价格、研发及指引"
         },
@@ -575,7 +610,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：GLP-1销量、净实现价格与新增适应症决定盈利持续性得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Ozempic/Wegovy销售、量价、美国净价格、研发及指引"
         },
@@ -584,7 +624,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：Ozempic/Wegovy销售、量价、美国净价格、研发及指引改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Ozempic/Wegovy销售、量价、美国净价格、研发及指引"
         }
@@ -777,7 +822,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：云迁移延误、重组调整与SBC对现金和摊薄的影响兑现，当前云积压、云收入、IFRS利润、FCF和SBC恶化，重新下调正常化盈利",
           "multiple": "适用：EPS与扣SBC后的股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；当前云积压、云收入、IFRS利润、FCF和SBC"
         },
@@ -786,7 +836,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：云积压转为收入、迁移客户与费用率推动利润得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：EPS与扣SBC后的股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；当前云积压、云收入、IFRS利润、FCF和SBC"
         },
@@ -795,7 +850,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：当前云积压、云收入、IFRS利润、FCF和SBC改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：EPS与扣SBC后的股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；当前云积压、云收入、IFRS利润、FCF和SBC"
         }
@@ -988,7 +1048,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：关税、日元、材料和质量召回兑现，销量、汽车营业利润、汇率敏感性、金融信用成本恶化，重新下调正常化盈利",
           "multiple": "适用：汽车DCF加金融SOTP与中周期EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；销量、汽车营业利润、汇率敏感性、金融信用成本"
         },
@@ -997,7 +1062,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：混动结构、销量和地域定价推动利润，金融业务须单独估值得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：汽车DCF加金融SOTP与中周期EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；销量、汽车营业利润、汇率敏感性、金融信用成本"
         },
@@ -1006,7 +1076,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：销量、汽车营业利润、汇率敏感性、金融信用成本改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：汽车DCF加金融SOTP与中周期EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；销量、汽车营业利润、汇率敏感性、金融信用成本"
         }
@@ -1199,7 +1274,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：游戏硬件周期、影视项目波动及金融分拆口径兑现，G&NS利润、音乐利润、I&SS毛利率、分拆后持续经营EPS恶化，重新下调正常化盈利",
           "multiple": "适用：分部SOTP与持续经营DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；G&NS利润、音乐利润、I&SS毛利率、分拆后持续经营EPS"
         },
@@ -1208,7 +1288,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：游戏服务、音乐版权复购与传感器结构驱动利润得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：分部SOTP与持续经营DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；G&NS利润、音乐利润、I&SS毛利率、分拆后持续经营EPS"
         },
@@ -1217,7 +1302,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：G&NS利润、音乐利润、I&SS毛利率、分拆后持续经营EPS改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：分部SOTP与持续经营DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；G&NS利润、音乐利润、I&SS毛利率、分拆后持续经营EPS"
         }
@@ -1410,7 +1500,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：专利到期、临床失败、合规与核心EPS调整兑现，产品收入、恒汇率增长、reported/core EPS桥接、研发恶化，重新下调正常化盈利",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产品收入、恒汇率增长、reported/core EPS桥接、研发"
         },
@@ -1419,7 +1514,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：新药上市、适应症扩展和地域渗透推动增长得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产品收入、恒汇率增长、reported/core EPS桥接、研发"
         },
@@ -1428,7 +1528,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：产品收入、恒汇率增长、reported/core EPS桥接、研发改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产品收入、恒汇率增长、reported/core EPS桥接、研发"
         }
@@ -1621,7 +1726,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：专利损失、单品集中与收购整合兑现，产品销量、core/IFRS盈利桥接、FCF、专利时间恶化，重新下调正常化盈利",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产品销量、core/IFRS盈利桥接、FCF、专利时间"
         },
@@ -1630,7 +1740,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：核心药物推广、适应症扩张与研发效率推动收入得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产品销量、core/IFRS盈利桥接、FCF、专利时间"
         },
@@ -1639,7 +1754,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：产品销量、core/IFRS盈利桥接、FCF、专利时间改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产品销量、core/IFRS盈利桥接、FCF、专利时间"
         }
@@ -1832,7 +1952,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：单品集中、消费者业务处置一次性收益及研发失败兑现，Dupixent收入、疫苗、持续经营IFRS/business EPS、净债务恶化，重新下调正常化盈利",
           "multiple": "适用：产品DCF与持续经营EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Dupixent收入、疫苗、持续经营IFRS/business EPS、净债务"
         },
@@ -1841,7 +1966,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：Dupixent渗透、新药与疫苗带来结构变化得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：产品DCF与持续经营EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Dupixent收入、疫苗、持续经营IFRS/business EPS、净债务"
         },
@@ -1850,7 +1980,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：Dupixent收入、疫苗、持续经营IFRS/business EPS、净债务改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：产品DCF与持续经营EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Dupixent收入、疫苗、持续经营IFRS/business EPS、净债务"
         }
@@ -2043,7 +2178,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：疫苗需求波动、专利、诉讼拨备与调整口径兑现，产品销售、reported/core EPS、诉讼拨备、现金分派覆盖恶化，重新下调正常化盈利",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产品销售、reported/core EPS、诉讼拨备、现金分派覆盖"
         },
@@ -2052,7 +2192,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：呼吸/免疫药、HIV与疫苗的销量及产品结构得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产品销售、reported/core EPS、诉讼拨备、现金分派覆盖"
         },
@@ -2061,7 +2206,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：产品销售、reported/core EPS、诉讼拨备、现金分派覆盖改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：产品DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产品销售、reported/core EPS、诉讼拨备、现金分派覆盖"
         }
@@ -2254,7 +2404,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：油气价格下行、项目成本和资产减值兑现，LNG产量、realised价格、CFFO、现金资本开支、净债务恶化，重新下调正常化盈利",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；LNG产量、realised价格、CFFO、现金资本开支、净债务"
         },
@@ -2263,7 +2418,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：LNG产销和综合业务现金流提供穿越周期能力得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；LNG产量、realised价格、CFFO、现金资本开支、净债务"
         },
@@ -2272,7 +2432,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：LNG产量、realised价格、CFFO、现金资本开支、净债务改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；LNG产量、realised价格、CFFO、现金资本开支、净债务"
         }
@@ -2465,7 +2630,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：商品周期、项目执行和低碳投入回报兑现，产量、adjusted net income与IFRS、现金流、净债务恶化，重新下调正常化盈利",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产量、adjusted net income与IFRS、现金流、净债务"
         },
@@ -2474,7 +2644,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：上游产量、LNG和电力组合提高多元现金流得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产量、adjusted net income与IFRS、现金流、净债务"
         },
@@ -2483,7 +2658,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：产量、adjusted net income与IFRS、现金流、净债务改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产量、adjusted net income与IFRS、现金流、净债务"
         }
@@ -2676,7 +2856,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：较高负债、减值、处置收益及能源转型投资兑现，underlying RC利润桥接、净债务、CFFO、资本开支恶化，重新下调正常化盈利",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；underlying RC利润桥接、净债务、CFFO、资本开支"
         },
@@ -2685,7 +2870,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：上游产量、成本重整和资本配置能否恢复现金得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；underlying RC利润桥接、净债务、CFFO、资本开支"
         },
@@ -2694,7 +2884,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：underlying RC利润桥接、净债务、CFFO、资本开支改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；underlying RC利润桥接、净债务、CFFO、资本开支"
         }
@@ -2891,7 +3086,14 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：研究假设：2027普通股ROE 8%、股权成本Ke 12%、长期g 2%、权益减记10%；固定本期BV，未预测2027BV",
           "multiple": "PB 0.600×（ROE−g）/（Ke−g）",
-          "price": "US$27.22",
+          "price": {
+            "status": "ok",
+            "value": 27.22,
+            "currency": "USD",
+            "fmt": {
+              "sym": "US$"
+            }
+          },
           "change": "-67.4%（旧情景／新报价）",
           "trigger": "仅作敏感性；后续两次财报核对普通股ROE、信用成本、CET1及股息资本约束，研究假设未获认证"
         },
@@ -2900,7 +3102,15 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：研究假设：2027普通股ROE 12%、股权成本Ke 11%、长期g 2%、权益减记0%；固定本期BV，未预测2027BV",
           "multiple": "PB 1.111×（ROE−g）/（Ke−g）",
-          "price": "US$56.00",
+          "price": {
+            "status": "ok",
+            "value": 56,
+            "currency": "USD",
+            "fmt": {
+              "sym": "US$",
+              "dp": 2
+            }
+          },
           "change": "-32.8%（旧情景／新报价）",
           "trigger": "仅作敏感性；后续两次财报核对普通股ROE、信用成本、CET1及股息资本约束，研究假设未获认证"
         },
@@ -2909,7 +3119,15 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：研究假设：2027普通股ROE 15%、股权成本Ke 10%、长期g 2%、权益减记0%；固定本期BV，未预测2027BV",
           "multiple": "PB 1.625×（ROE−g）/（Ke−g）",
-          "price": "US$81.90",
+          "price": {
+            "status": "ok",
+            "value": 81.9,
+            "currency": "USD",
+            "fmt": {
+              "sym": "US$",
+              "dp": 2
+            }
+          },
           "change": "-1.8%（旧情景／新报价）",
           "trigger": "仅作敏感性；后续两次财报核对普通股ROE、信用成本、CET1及股息资本约束，研究假设未获认证"
         }
@@ -3102,7 +3320,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：证券估值、信用成本、交叉持股及汇率兑现，净利息收入、信用成本、普通股ROE、CET1恶化，重新下调正常化盈利",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；净利息收入、信用成本、普通股ROE、CET1"
         },
@@ -3111,7 +3334,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：日元利率变化、贷款需求与海外业务推动利差得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；净利息收入、信用成本、普通股ROE、CET1"
         },
@@ -3120,7 +3348,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：净利息收入、信用成本、普通股ROE、CET1改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；净利息收入、信用成本、普通股ROE、CET1"
         }
@@ -3313,7 +3546,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：债券价格、信用成本与股本变动兑现，NIM、信用成本、普通股ROE、CET1与股数恶化，重新下调正常化盈利",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、信用成本、普通股ROE、CET1与股数"
         },
@@ -3322,7 +3560,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：利率正常化、费用业务和资产配置影响回报得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、信用成本、普通股ROE、CET1与股数"
         },
@@ -3331,7 +3574,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：NIM、信用成本、普通股ROE、CET1与股数改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、信用成本、普通股ROE、CET1与股数"
         }
@@ -3528,7 +3776,14 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：研究假设：2027普通股ROE 8%、股权成本Ke 12%、长期g 2%、权益减记10%；固定本期BV，未预测2027BV",
           "multiple": "PB 0.600×（ROE−g）/（Ke−g）",
-          "price": "US$26.45",
+          "price": {
+            "status": "ok",
+            "value": 26.45,
+            "currency": "USD",
+            "fmt": {
+              "sym": "US$"
+            }
+          },
           "change": "-77.4%（旧情景／新报价）",
           "trigger": "仅作敏感性；后续两次财报核对普通股ROE、信用成本、CET1及股息资本约束，研究假设未获认证"
         },
@@ -3537,7 +3792,14 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：研究假设：2027普通股ROE 12%、股权成本Ke 11%、长期g 2%、权益减记0%；固定本期BV，未预测2027BV",
           "multiple": "PB 1.111×（ROE−g）/（Ke−g）",
-          "price": "US$54.42",
+          "price": {
+            "status": "ok",
+            "value": 54.42,
+            "currency": "USD",
+            "fmt": {
+              "sym": "US$"
+            }
+          },
           "change": "-53.4%（旧情景／新报价）",
           "trigger": "仅作敏感性；后续两次财报核对普通股ROE、信用成本、CET1及股息资本约束，研究假设未获认证"
         },
@@ -3546,7 +3808,14 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：研究假设：2027普通股ROE 15%、股权成本Ke 10%、长期g 2%、权益减记0%；固定本期BV，未预测2027BV",
           "multiple": "PB 1.625×（ROE−g）/（Ke−g）",
-          "price": "US$79.59",
+          "price": {
+            "status": "ok",
+            "value": 79.59,
+            "currency": "USD",
+            "fmt": {
+              "sym": "US$"
+            }
+          },
           "change": "-31.9%（旧情景／新报价）",
           "trigger": "仅作敏感性；后续两次财报核对普通股ROE、信用成本、CET1及股息资本约束，研究假设未获认证"
         }
@@ -3739,7 +4008,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：信用损失、住房风险及并购整合兑现，分部利润、信用成本、CET1、reported/adjusted EPS恶化，重新下调正常化盈利",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；分部利润、信用成本、CET1、reported/adjusted EPS"
         },
@@ -3748,7 +4022,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：银行、财富与资本市场的收入多元化得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；分部利润、信用成本、CET1、reported/adjusted EPS"
         },
@@ -3757,7 +4036,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：分部利润、信用成本、CET1、reported/adjusted EPS改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；分部利润、信用成本、CET1、reported/adjusted EPS"
         }
@@ -3950,7 +4234,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：商户消费周期、支付低毛利结构、SBC与投资重估兑现，GMV、merchant/subscription收入、FCF、SBC、投资损益恶化，重新下调正常化盈利",
           "multiple": "适用：扣投资重估EPS与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；GMV、merchant/subscription收入、FCF、SBC、投资损益"
         },
@@ -3959,7 +4248,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：GMV、支付渗透和商户订阅推动增长得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：扣投资重估EPS与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；GMV、merchant/subscription收入、FCF、SBC、投资损益"
         },
@@ -3968,7 +4262,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：GMV、merchant/subscription收入、FCF、SBC、投资损益改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：扣投资重估EPS与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；GMV、merchant/subscription收入、FCF、SBC、投资损益"
         }
@@ -4161,7 +4460,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：版权成本、广告周期、工资税与SBC波动兑现，付费用户、ARPU、毛利率、operating income及FCF恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；付费用户、ARPU、毛利率、operating income及FCF"
         },
@@ -4170,7 +4474,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：付费用户、ARPU、版权结构和广告变现得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；付费用户、ARPU、毛利率、operating income及FCF"
         },
@@ -4179,7 +4488,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：付费用户、ARPU、毛利率、operating income及FCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；付费用户、ARPU、毛利率、operating income及FCF"
         }
@@ -4372,7 +4686,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：大客户集中、许可收入时点、SBC及控股股东兑现，royalty/licensing、Armv9占比、GAAP与adjusted盈利、SBC恶化，重新下调正常化盈利",
           "multiple": "适用：授权/版税DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；royalty/licensing、Armv9占比、GAAP与adjusted盈利、SBC"
         },
@@ -4381,7 +4700,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：新架构版税、计算平台渗透与授权合同得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：授权/版税DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；royalty/licensing、Armv9占比、GAAP与adjusted盈利、SBC"
         },
@@ -4390,7 +4714,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：royalty/licensing、Armv9占比、GAAP与adjusted盈利、SBC改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：授权/版税DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；royalty/licensing、Armv9占比、GAAP与adjusted盈利、SBC"
         }
@@ -4579,7 +4908,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：汽车关税、EV投入、重组与汇率兑现，摩托车/汽车利润、资本开支、金融信用成本恶化，重新下调正常化盈利",
           "multiple": "适用：制造DCF加金融SOTP与中周期EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；摩托车/汽车利润、资本开支、金融信用成本"
         },
@@ -4588,7 +4922,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：摩托车现金流、混动车型及销量结构得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：制造DCF加金融SOTP与中周期EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；摩托车/汽车利润、资本开支、金融信用成本"
         },
@@ -4597,7 +4936,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：摩托车/汽车利润、资本开支、金融信用成本改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：制造DCF加金融SOTP与中周期EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；摩托车/汽车利润、资本开支、金融信用成本"
         }
@@ -4790,7 +5134,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：商品价格、化工亏损及伙伴出售/项目融资兑现，产量、adjusted/IFRS利润、现金资本开支与净债务恶化，重新下调正常化盈利",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产量、adjusted/IFRS利润、现金资本开支与净债务"
         },
@@ -4799,7 +5148,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：油气产量和天然气组合提供经营现金得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产量、adjusted/IFRS利润、现金资本开支与净债务"
         },
@@ -4808,7 +5162,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：产量、adjusted/IFRS利润、现金资本开支与净债务改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：中周期DCF与分部SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产量、adjusted/IFRS利润、现金资本开支与净债务"
         }
@@ -5001,7 +5360,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：宏观需求、天气、劳动和资本开支兑现，RTM、price/mix、operating ratio、FCF恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与FCF贴现；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；RTM、price/mix、operating ratio、FCF"
         },
@@ -5010,7 +5374,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：货运量、价格及营运效率推动现金流得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与FCF贴现；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；RTM、price/mix、operating ratio、FCF"
         },
@@ -5019,7 +5388,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：RTM、price/mix、operating ratio、FCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与FCF贴现；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；RTM、price/mix、operating ratio、FCF"
         }
@@ -5212,7 +5586,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：按揭竞争、汽车金融赔偿、信用成本与资本限制兑现，NIM、汽车金融拨备、RoTE、CET1及普通股BVPS恶化，重新下调正常化盈利",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、汽车金融拨备、RoTE、CET1及普通股BVPS"
         },
@@ -5221,7 +5600,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：英国存贷款利差、费用及业务数字化得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、汽车金融拨备、RoTE、CET1及普通股BVPS"
         },
@@ -5230,7 +5614,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：NIM、汽车金融拨备、RoTE、CET1及普通股BVPS改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、汽车金融拨备、RoTE、CET1及普通股BVPS"
         }
@@ -5423,7 +5812,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：即时零售投入、竞争、投资损益与现金流下滑兑现，电商EBITA、云外部收入、即时零售亏损、FCF、SBC恶化，重新下调正常化盈利",
           "multiple": "适用：分部SOTP与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；电商EBITA、云外部收入、即时零售亏损、FCF、SBC"
         },
@@ -5432,7 +5826,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：云AI收入、电商变现和国际规模经济能否覆盖补贴投入得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：分部SOTP与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；电商EBITA、云外部收入、即时零售亏损、FCF、SBC"
         },
@@ -5441,7 +5840,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：电商EBITA、云外部收入、即时零售亏损、FCF、SBC改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：分部SOTP与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；电商EBITA、云外部收入、即时零售亏损、FCF、SBC"
         }
@@ -5634,7 +6038,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：政策、关税、补贴竞争及跨境业务披露不足兑现，交易服务/营销收入、营业利润、商户补贴、现金受限恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交易服务/营销收入、营业利润、商户补贴、现金受限"
         },
@@ -5643,7 +6052,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：国内商户服务与跨境交易的量价及投入回报得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交易服务/营销收入、营业利润、商户补贴、现金受限"
         },
@@ -5652,7 +6066,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：交易服务/营销收入、营业利润、商户补贴、现金受限改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交易服务/营销收入、营业利润、商户补贴、现金受限"
         }
@@ -5845,7 +6264,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：外卖/新业务亏损、零售利润率及营运资本兑现，JD Retail利润、物流外部收入、新业务亏损、FCF恶化，重新下调正常化盈利",
           "multiple": "适用：分部SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；JD Retail利润、物流外部收入、新业务亏损、FCF"
         },
@@ -5854,7 +6278,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：零售效率、物流外部客户及投入回报得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：分部SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；JD Retail利润、物流外部收入、新业务亏损、FCF"
         },
@@ -5863,7 +6292,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：JD Retail利润、物流外部收入、新业务亏损、FCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：分部SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；JD Retail利润、物流外部收入、新业务亏损、FCF"
         }
@@ -6056,7 +6490,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：广告下滑、AI资本开支、商业化与投资重估兑现，core收入、云收入、广告、FCF与SBC恶化，重新下调正常化盈利",
           "multiple": "适用：分部SOTP与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；core收入、云收入、广告、FCF与SBC"
         },
@@ -6065,7 +6504,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：云算力和AI产品能否抵消传统广告压力得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：分部SOTP与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；core收入、云收入、广告、FCF与SBC"
         },
@@ -6074,7 +6518,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：core收入、云收入、广告、FCF与SBC改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：分部SOTP与扣SBC股权DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；core收入、云收入、广告、FCF与SBC"
         }
@@ -6267,7 +6716,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：上线审批、爆款依赖、递延收入与投资损益兑现，游戏净收入、递延收入、毛利率、经营现金流恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；游戏净收入、递延收入、毛利率、经营现金流"
         },
@@ -6276,7 +6730,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：老游戏流水、新产品与海外增长得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；游戏净收入、递延收入、毛利率、经营现金流"
         },
@@ -6285,7 +6744,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：游戏净收入、递延收入、毛利率、经营现金流改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；游戏净收入、递延收入、毛利率、经营现金流"
         }
@@ -6478,7 +6942,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：反垄断处罚、整改、竞争与一次性项目兑现，国内/国际预订、reported/adjusted净利、处罚现金和整改恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与扣处罚现金DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；国内/国际预订、reported/adjusted净利、处罚现金和整改"
         },
@@ -6487,7 +6956,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：出境游与国际平台增长能否抵消监管后影响得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与扣处罚现金DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；国内/国际预订、reported/adjusted净利、处罚现金和整改"
         },
@@ -6496,7 +6970,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：国内/国际预订、reported/adjusted净利、处罚现金和整改改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与扣处罚现金DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；国内/国际预订、reported/adjusted净利、处罚现金和整改"
         }
@@ -6689,7 +7168,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：价格促销、消费者需求、租赁与食品安全兑现，KFC/Pizza Hut同店、净开店、餐厅利润率、现金回报恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与含租赁DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；KFC/Pizza Hut同店、净开店、餐厅利润率、现金回报"
         },
@@ -6698,7 +7182,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：同店销量、门店扩张、加盟和效率提高得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与含租赁DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；KFC/Pizza Hut同店、净开店、餐厅利润率、现金回报"
         },
@@ -6707,7 +7196,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：KFC/Pizza Hut同店、净开店、餐厅利润率、现金回报改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与含租赁DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；KFC/Pizza Hut同店、净开店、餐厅利润率、现金回报"
         }
@@ -6896,7 +7390,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：亏损、价格竞争、融资摊薄与换电交易条件兑现，交付、车辆毛利、GAAP/adjusted利润、自由现金流恶化，重新下调正常化盈利",
           "multiple": "适用：车型DCF与净现金/资产压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交付、车辆毛利、GAAP/adjusted利润、自由现金流"
         },
@@ -6905,7 +7404,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：交付、车辆毛利和品牌结构改善现金消耗得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：车型DCF与净现金/资产压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交付、车辆毛利、GAAP/adjusted利润、自由现金流"
         },
@@ -6914,7 +7418,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：交付、车辆毛利、GAAP/adjusted利润、自由现金流改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：车型DCF与净现金/资产压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交付、车辆毛利、GAAP/adjusted利润、自由现金流"
         }
@@ -7099,7 +7608,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：价格竞争、研发开支、现金消耗和摊薄兑现，交付、汽车毛利、技术服务、GAAP利润与现金恶化，重新下调正常化盈利",
           "multiple": "适用：车型DCF与净现金/资产压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交付、汽车毛利、技术服务、GAAP利润与现金"
         },
@@ -7108,7 +7622,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：交付、车型结构及技术收入改善盈利得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：车型DCF与净现金/资产压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交付、汽车毛利、技术服务、GAAP利润与现金"
         },
@@ -7117,7 +7636,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：交付、汽车毛利、技术服务、GAAP利润与现金改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：车型DCF与净现金/资产压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交付、汽车毛利、技术服务、GAAP利润与现金"
         }
@@ -7306,7 +7830,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：车型换代、价格竞争、费用与库存兑现，交付、车辆毛利、GAAP利润、库存和FCF恶化，重新下调正常化盈利",
           "multiple": "适用：车型DCF与净现金/资产压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交付、车辆毛利、GAAP利润、库存和FCF"
         },
@@ -7315,7 +7844,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：新车型销量、毛利和渠道恢复能否扭转亏损得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：车型DCF与净现金/资产压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交付、车辆毛利、GAAP利润、库存和FCF"
         },
@@ -7324,7 +7858,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：交付、车辆毛利、GAAP利润、库存和FCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：车型DCF与净现金/资产压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；交付、车辆毛利、GAAP利润、库存和FCF"
         }
@@ -7517,7 +8056,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：价格竞争、补贴、资本开支与网络份额兑现，包裹量、单票价格/成本、毛利率、OCF及资本开支恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；包裹量、单票价格/成本、毛利率、OCF及资本开支"
         },
@@ -7526,7 +8070,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：包裹量、单票收入及单票成本决定利润得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；包裹量、单票价格/成本、毛利率、OCF及资本开支"
         },
@@ -7535,7 +8084,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：包裹量、单票价格/成本、毛利率、OCF及资本开支改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；包裹量、单票价格/成本、毛利率、OCF及资本开支"
         }
@@ -7728,7 +8282,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：地产成交下降、垫资、家装履约与新业务投入兑现，存量/新房GTV、收入确认、家装利润和FCF恶化，重新下调正常化盈利",
           "multiple": "适用：分部SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；存量/新房GTV、收入确认、家装利润和FCF"
         },
@@ -7737,7 +8296,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：存量房交易和家装渗透影响服务利润得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：分部SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；存量/新房GTV、收入确认、家装利润和FCF"
         },
@@ -7746,7 +8310,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：存量/新房GTV、收入确认、家装利润和FCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：分部SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；存量/新房GTV、收入确认、家装利润和FCF"
         }
@@ -7939,7 +8508,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：竞争、版权成本、收购整合及社交业务变化兑现，付费用户、ARPPU、在线音乐/社交收入、SBC和FCF恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；付费用户、ARPPU、在线音乐/社交收入、SBC和FCF"
         },
@@ -7948,7 +8522,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：订阅人数、ARPPU和版权变现推动现金得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；付费用户、ARPPU、在线音乐/社交收入、SBC和FCF"
         },
@@ -7957,7 +8536,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：付费用户、ARPPU、在线音乐/社交收入、SBC和FCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；付费用户、ARPPU、在线音乐/社交收入、SBC和FCF"
         }
@@ -8150,7 +8734,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：需求疲弱、品牌供给、获客成本及竞争兑现，活跃客户、GMV、利润率、库存与FCF恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；活跃客户、GMV、利润率、库存与FCF"
         },
@@ -8159,7 +8748,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：客户复购、客单价与履约效率得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；活跃客户、GMV、利润率、库存与FCF"
         },
@@ -8168,7 +8762,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：活跃客户、GMV、利润率、库存与FCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；活跃客户、GMV、利润率、库存与FCF"
         }
@@ -8361,7 +8960,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：内容成本、游戏波动、SBC与adjusted转盈误读兑现，广告/游戏收入、DAU、GAAP营业利润、SBC和OCF恶化，重新下调正常化盈利",
           "multiple": "适用：分部DCF与正常化利润压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；广告/游戏收入、DAU、GAAP营业利润、SBC和OCF"
         },
@@ -8370,7 +8974,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：广告负载、游戏流水和费用控制推动盈利得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：分部DCF与正常化利润压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；广告/游戏收入、DAU、GAAP营业利润、SBC和OCF"
         },
@@ -8379,7 +8988,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：广告/游戏收入、DAU、GAAP营业利润、SBC和OCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：分部DCF与正常化利润压力；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；广告/游戏收入、DAU、GAAP营业利润、SBC和OCF"
         }
@@ -8572,7 +9186,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：加盟店库存、IP授权、并购及线下消费兑现，海外同店、门店数、TOP TOY收入、现金/并购债务恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；海外同店、门店数、TOP TOY收入、现金/并购债务"
         },
@@ -8581,7 +9200,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：MINISO海外开店和TOP TOY扩张提高规模得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；海外同店、门店数、TOP TOY收入、现金/并购债务"
         },
@@ -8590,7 +9214,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：海外同店、门店数、TOP TOY收入、现金/并购债务改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；海外同店、门店数、TOP TOY收入、现金/并购债务"
         }
@@ -8783,7 +9412,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：旅游需求、租赁杠杆、海外酒店和季节性兑现，RevPAR、ADR/入住率、开店、经营现金与租赁恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与含租赁DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；RevPAR、ADR/入住率、开店、经营现金与租赁"
         },
@@ -8792,7 +9426,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：加盟扩张、RevPAR和直营成本带来利润得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与含租赁DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；RevPAR、ADR/入住率、开店、经营现金与租赁"
         },
@@ -8801,7 +9440,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：RevPAR、ADR/入住率、开店、经营现金与租赁改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与含租赁DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；RevPAR、ADR/入住率、开店、经营现金与租赁"
         }
@@ -8994,7 +9638,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：市场周期、跨境监管及客户现金隔离兑现，付费客户、客户资产、佣金/利息、资本约束恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与资本约束DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；付费客户、客户资产、佣金/利息、资本约束"
         },
@@ -9003,7 +9652,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：客户资产、交易量和净息收入驱动利润得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与资本约束DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；付费客户、客户资产、佣金/利息、资本约束"
         },
@@ -9012,7 +9666,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：付费客户、客户资产、佣金/利息、资本约束改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与资本约束DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；付费客户、客户资产、佣金/利息、资本约束"
         }
@@ -9205,7 +9864,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：教育政策、扩张费用、季节性及AI硬件库存兑现，学习服务收入、内容毛利、GAAP/adjusted利润、SBC恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；学习服务收入、内容毛利、GAAP/adjusted利润、SBC"
         },
@@ -9214,7 +9878,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：学习中心、课程招生和内容销售增长得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；学习服务收入、内容毛利、GAAP/adjusted利润、SBC"
         },
@@ -9223,7 +9892,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：学习服务收入、内容毛利、GAAP/adjusted利润、SBC改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；学习服务收入、内容毛利、GAAP/adjusted利润、SBC"
         }
@@ -9416,7 +10090,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：政策、扩张成本及电商组合变动兑现，分部收入、GAAP/adjusted利润、中心数、OCF恶化，重新下调正常化盈利",
           "multiple": "适用：教育DCF加持股SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；分部收入、GAAP/adjusted利润、中心数、OCF"
         },
@@ -9425,7 +10104,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：非学科、留学培训和教育服务增长得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：教育DCF加持股SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；分部收入、GAAP/adjusted利润、中心数、OCF"
         },
@@ -9434,7 +10118,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：分部收入、GAAP/adjusted利润、中心数、OCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：教育DCF加持股SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；分部收入、GAAP/adjusted利润、中心数、OCF"
         }
@@ -9627,7 +10316,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：补贴竞争、金融亏损、信贷风险及SBC兑现，出行/配送EBITDA、GAAP利润、金融贷款与损失恶化，重新下调正常化盈利",
           "multiple": "适用：分部DCF与正常化营业利润；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；出行/配送EBITDA、GAAP利润、金融贷款与损失"
         },
@@ -9636,7 +10330,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：GMV、变现率和单位经济改善得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：分部DCF与正常化营业利润；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；出行/配送EBITDA、GAAP利润、金融贷款与损失"
         },
@@ -9645,7 +10344,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：出行/配送EBITDA、GAAP利润、金融贷款与损失改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：分部DCF与正常化营业利润；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；出行/配送EBITDA、GAAP利润、金融贷款与损失"
         }
@@ -9838,7 +10542,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：补贴竞争、信贷质量、游戏生命周期与SBC兑现，GMV、分部营业利润、贷款/逾期、bookings恶化，重新下调正常化盈利",
           "multiple": "适用：分部SOTP与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；GMV、分部营业利润、贷款/逾期、bookings"
         },
@@ -9847,7 +10556,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：Shopee盈利、Monee信贷和Garena流水增长得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：分部SOTP与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；GMV、分部营业利润、贷款/逾期、bookings"
         },
@@ -9856,7 +10570,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：GMV、分部营业利润、贷款/逾期、bookings改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：分部SOTP与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；GMV、分部营业利润、贷款/逾期、bookings"
         }
@@ -10049,7 +10768,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：信用损失、汇率、竞争与资本需求兑现，GMV、TPV、信用组合、NPL、营业利润和现金恶化，重新下调正常化盈利",
           "multiple": "适用：电商DCF加金融SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；GMV、TPV、信用组合、NPL、营业利润和现金"
         },
@@ -10058,7 +10782,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：电商渗透、物流效率、支付和信贷增长得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：电商DCF加金融SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；GMV、TPV、信用组合、NPL、营业利润和现金"
         },
@@ -10067,7 +10796,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：GMV、TPV、信用组合、NPL、营业利润和现金改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：电商DCF加金融SOTP与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；GMV、TPV、信用组合、NPL、营业利润和现金"
         }
@@ -10260,7 +10994,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：信用扩张、逾期、地域监管与FX兑现，活跃客户、ARPAC、信用损失、ROE与资本恶化，重新下调正常化盈利",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；活跃客户、ARPAC、信用损失、ROE与资本"
         },
@@ -10269,7 +11008,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：活跃客户、每客户收入和低成本获客改善回报得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；活跃客户、ARPAC、信用损失、ROE与资本"
         },
@@ -10278,7 +11022,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：活跃客户、ARPAC、信用损失、ROE与资本改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；活跃客户、ARPAC、信用损失、ROE与资本"
         }
@@ -10467,7 +11216,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：新业务亏损、监管、履约成本及SBC兑现，Product Commerce利润、Developing Offerings亏损、FCF恶化，重新下调正常化盈利",
           "multiple": "适用：分部DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Product Commerce利润、Developing Offerings亏损、FCF"
         },
@@ -10476,7 +11230,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：产品电商效率、WOW复购与海外规模得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：分部DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Product Commerce利润、Developing Offerings亏损、FCF"
         },
@@ -10485,7 +11244,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：Product Commerce利润、Developing Offerings亏损、FCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：分部DCF与正常化EPS；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Product Commerce利润、Developing Offerings亏损、FCF"
         }
@@ -10678,7 +11442,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：IT预算放缓、AI定价压力和薪资成本兑现，恒汇率收入、订单TCV、利润率、员工利用率恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；恒汇率收入、订单TCV、利润率、员工利用率"
         },
@@ -10687,7 +11456,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：客户预算、大单转换及交付效率得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；恒汇率收入、订单TCV、利润率、员工利用率"
         },
@@ -10696,7 +11470,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：恒汇率收入、订单TCV、利润率、员工利用率改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；恒汇率收入、订单TCV、利润率、员工利用率"
         }
@@ -10889,7 +11668,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：存贷错配、信用成本及资本约束兑现，NIM、贷款/存款、NPA、CET1、普通股ROE恶化，重新下调正常化盈利",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、贷款/存款、NPA、CET1、普通股ROE"
         },
@@ -10898,7 +11682,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：合并后存款、贷款与负债优化改善回报得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、贷款/存款、NPA、CET1、普通股ROE"
         },
@@ -10907,7 +11696,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：NIM、贷款/存款、NPA、CET1、普通股ROE改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、贷款/存款、NPA、CET1、普通股ROE"
         }
@@ -11100,7 +11894,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：信用扩张、利差压力及监管兑现，NIM、NPA、贷款/存款、普通股ROE及CET1恶化，重新下调正常化盈利",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、NPA、贷款/存款、普通股ROE及CET1"
         },
@@ -11109,7 +11908,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：贷款增长、资金成本与费用收入改善利润得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、NPA、贷款/存款、普通股ROE及CET1"
         },
@@ -11118,7 +11922,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：NIM、NPA、贷款/存款、普通股ROE及CET1改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；NIM、NPA、贷款/存款、普通股ROE及CET1"
         }
@@ -11311,7 +12120,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：矿价、尾矿治理、赔偿和项目成本兑现，销量、实现价格、C1成本、赔偿现金与净债务恶化，重新下调正常化盈利",
           "multiple": "适用：中周期DCF与矿山NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；销量、实现价格、C1成本、赔偿现金与净债务"
         },
@@ -11320,7 +12134,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：铁矿品位、产量和成本带来现金，金属项目改变结构得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：中周期DCF与矿山NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；销量、实现价格、C1成本、赔偿现金与净债务"
         },
@@ -11329,7 +12148,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：销量、实现价格、C1成本、赔偿现金与净债务改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：中周期DCF与矿山NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；销量、实现价格、C1成本、赔偿现金与净债务"
         }
@@ -11522,7 +12346,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：政府控股、燃油定价、资本开支及分红政策兑现，产量、FCF、资本开支、净债务与股息覆盖恶化，重新下调正常化盈利",
           "multiple": "适用：中周期DCF与NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产量、FCF、资本开支、净债务与股息覆盖"
         },
@@ -11531,7 +12360,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：盐下油田产量和成本优势形成现金得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：中周期DCF与NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产量、FCF、资本开支、净债务与股息覆盖"
         },
@@ -11540,7 +12374,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：产量、FCF、资本开支、净债务与股息覆盖改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：中周期DCF与NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；产量、FCF、资本开支、净债务与股息覆盖"
         }
@@ -11733,7 +12572,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：贷款损失、利率与巴西政治/FX兑现，recurring/IFRS利润桥接、NPL、ROE、资本恶化，重新下调正常化盈利",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；recurring/IFRS利润桥接、NPL、ROE、资本"
         },
@@ -11742,7 +12586,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：信贷结构、服务费用与数字效率支持回报得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；recurring/IFRS利润桥接、NPL、ROE、资本"
         },
@@ -11751,7 +12600,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：recurring/IFRS利润桥接、NPL、ROE、资本改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：普通股ROE-PB与DDM；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；recurring/IFRS利润桥接、NPL、ROE、资本"
         }
@@ -11944,7 +12798,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：信贷损失、竞争费率、软件处置与股数兑现，TPV、take rate、贷款逾期、持续经营利润恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与资本约束DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；TPV、take rate、贷款逾期、持续经营利润"
         },
@@ -11953,7 +12812,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：商户支付、存款和信贷提高单位经济得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与资本约束DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；TPV、take rate、贷款逾期、持续经营利润"
         },
@@ -11962,7 +12826,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：TPV、take rate、贷款逾期、持续经营利润改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与资本约束DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；TPV、take rate、贷款逾期、持续经营利润"
         }
@@ -12155,7 +13024,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：竞争、贷款风险、资金成本与回购兑现，TPV、银行客户、信贷损失、净利润/现金恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与资本约束DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；TPV、银行客户、信贷损失、净利润/现金"
         },
@@ -12164,7 +13038,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：商户支付和银行客户提高收入及存款得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与资本约束DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；TPV、银行客户、信贷损失、净利润/现金"
         },
@@ -12173,7 +13052,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：TPV、银行客户、信贷损失、净利润/现金改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与资本约束DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；TPV、银行客户、信贷损失、净利润/现金"
         }
@@ -12366,7 +13250,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：存储周期、客户集中、资本开支与新ADS摊薄兑现，HBM收入、DRAM/NAND价格、资本开支、ADS股数恶化，重新下调正常化盈利",
           "multiple": "适用：中周期EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；HBM收入、DRAM/NAND价格、资本开支、ADS股数"
         },
@@ -12375,7 +13264,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：HBM出货和高端结构提升利润，但须看周期现金得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：中周期EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；HBM收入、DRAM/NAND价格、资本开支、ADS股数"
         },
@@ -12384,7 +13278,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：HBM收入、DRAM/NAND价格、资本开支、ADS股数改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：中周期EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；HBM收入、DRAM/NAND价格、资本开支、ADS股数"
         }
@@ -12577,7 +13476,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：高资本开支、关联交易、股权激励与业务组合变化兑现，分部收入、现金资本开支、SBC、普通股总数与关联交易恶化，重新下调正常化盈利",
           "multiple": "适用：分部DCF与SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；分部收入、现金资本开支、SBC、普通股总数与关联交易"
         },
@@ -12586,7 +13490,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：Starlink复购、发射服务和上市后资本配置得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：分部DCF与SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；分部收入、现金资本开支、SBC、普通股总数与关联交易"
         },
@@ -12595,7 +13504,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：分部收入、现金资本开支、SBC、普通股总数与关联交易改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：分部DCF与SOTP；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；分部收入、现金资本开支、SBC、普通股总数与关联交易"
         }
@@ -12788,7 +13702,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：矿价、矿山安全、项目开支及合资权益兑现，铁矿/铜产量、unit cost、FCF、钾肥项目及净债务恶化，重新下调正常化盈利",
           "multiple": "适用：中周期DCF与矿山NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；铁矿/铜产量、unit cost、FCF、钾肥项目及净债务"
         },
@@ -12797,7 +13716,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：资源产量、成本和铜需求决定穿越周期现金得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：中周期DCF与矿山NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；铁矿/铜产量、unit cost、FCF、钾肥项目及净债务"
         },
@@ -12806,7 +13730,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：铁矿/铜产量、unit cost、FCF、钾肥项目及净债务改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：中周期DCF与矿山NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；铁矿/铜产量、unit cost、FCF、钾肥项目及净债务"
         }
@@ -12999,7 +13928,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：中国需求、项目延误、环保和并购资本兑现，Pilbara产量、实现价格、FCF、Simandou进度和债务恶化，重新下调正常化盈利",
           "multiple": "适用：中周期DCF与矿山NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Pilbara产量、实现价格、FCF、Simandou进度和债务"
         },
@@ -13008,7 +13942,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：产量、品位、成本和新矿投产影响现金流得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：中周期DCF与矿山NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Pilbara产量、实现价格、FCF、Simandou进度和债务"
         },
@@ -13017,7 +13956,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：Pilbara产量、实现价格、FCF、Simandou进度和债务改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：中周期DCF与矿山NAV；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；Pilbara产量、实现价格、FCF、Simandou进度和债务"
         }
@@ -13210,7 +14154,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：品牌份额、冰淇淋分拆比较口径、FX和重组兑现，USG量价、分部利润、持续经营EPS、现金分派覆盖恶化，重新下调正常化盈利",
           "multiple": "适用：持续经营EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；USG量价、分部利润、持续经营EPS、现金分派覆盖"
         },
@@ -13219,7 +14168,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：真实销量、价格和产品结构推动持续经营增长得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：持续经营EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；USG量价、分部利润、持续经营EPS、现金分派覆盖"
         },
@@ -13228,7 +14182,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：USG量价、分部利润、持续经营EPS、现金分派覆盖改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：持续经营EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；USG量价、分部利润、持续经营EPS、现金分派覆盖"
         }
@@ -13421,7 +14380,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：经销商库存、美国需求、净债务与财年错位兑现，有机量价、地区销售、库存、FCF和净债务恶化，重新下调正常化盈利",
           "multiple": "适用：中周期EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；有机量价、地区销售、库存、FCF和净债务"
         },
@@ -13430,7 +14394,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：品牌价格、渠道去库存与销量恢复决定利润得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：中周期EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；有机量价、地区销售、库存、FCF和净债务"
         },
@@ -13439,7 +14408,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：有机量价、地区销售、库存、FCF和净债务改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：中周期EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；有机量价、地区销售、库存、FCF和净债务"
         }
@@ -13632,7 +14606,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：销量下滑、监管、美国资产减值及分红覆盖兑现，销量/价格、新品类利润、adjusted/IFRS EPS、FCF恶化，重新下调正常化盈利",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；销量/价格、新品类利润、adjusted/IFRS EPS、FCF"
         },
@@ -13641,7 +14620,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：定价、燃烧类现金与新品类盈亏平衡得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；销量/价格、新品类利润、adjusted/IFRS EPS、FCF"
         },
@@ -13650,7 +14634,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：销量/价格、新品类利润、adjusted/IFRS EPS、FCF改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：正常化EPS与DCF；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；销量/价格、新品类利润、adjusted/IFRS EPS、FCF"
         }
@@ -13843,7 +14832,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：单品集中、临床失败、SBC和管线投入兑现，BRUKINSA收入、GAAP营业利润、研发、SBC与现金恶化，重新下调正常化盈利",
           "multiple": "适用：产品DCF加管线rNPV与净现金；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；BRUKINSA收入、GAAP营业利润、研发、SBC与现金"
         },
@@ -13852,7 +14846,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：BRUKINSA等产品放量与研发杠杆能否形成现金盈利得到后续两次财报验证，盈利与现金流同向改善",
           "multiple": "适用：产品DCF加管线rNPV与净现金；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；BRUKINSA收入、GAAP营业利润、研发、SBC与现金"
         },
@@ -13861,7 +14860,12 @@
           "prob": "[MISSING]",
           "assumption": "原研究假设（未重估）：BRUKINSA收入、GAAP营业利润、研发、SBC与现金改善超过现有指引且经常性盈利、现金和摊薄后每股价值共同增长",
           "multiple": "适用：产品DCF加管线rNPV与净现金；定价输入[MISSING]",
-          "price": "[MISSING]（未认证）",
+          "price": {
+            "status": "missing",
+            "value": null,
+            "currency": null,
+            "note": "未认证"
+          },
           "change": "不适用／待核",
           "trigger": "后续两次业绩披露（日期待公告）；BRUKINSA收入、GAAP营业利润、研发、SBC与现金"
         }

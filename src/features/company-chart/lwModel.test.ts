@@ -4,6 +4,7 @@ import { aggregateCandles } from '../../components/pulse/chinaHistory'
 import { chartLevels, chartSummary, isRedUp, movingAverage, toCandleData, toVolumeData, withAlpha } from './lwModel'
 import { candlesUrl, parseCandleRows, parseCandlesPayload } from './candles'
 import type { PriceLevelsInput } from './levelsModel'
+import { parseScenarioPriceText as sp } from '../../data/scenarioPrice'
 
 const bar = (date: string, close: number, open = close - 1): HistoryCandle => ({ date, open, close, high: Math.max(open, close) + 1, low: Math.min(open, close) - 1, volume: 100 })
 
@@ -40,7 +41,7 @@ describe('研究价位线选择（沿用 levelsModel 的守卫，并用图表最
   const base: PriceLevelsInput = {
     market: 'us',
     anchor: { price: 100, currency: 'USD', date: '2026-11-13' },
-    scenarios: [{ name: '悲观', price: '$70' }, { name: '基准', price: '$120' }, { name: '乐观', price: '$200' }],
+    scenarios: [{ name: '悲观', price: sp('$70') }, { name: '基准', price: sp('$120') }, { name: '乐观', price: sp('$200') }],
     dcf: { status: 'ok', source: 'auto', currency: 'USD', price: 110, buyBelow: 80, mos: null },
   }
   it('可比较的价位全部画出，带简称', () => {
@@ -55,7 +56,7 @@ describe('研究价位线选择（沿用 levelsModel 的守卫，并用图表最
     expect(m.notDrawn.find(l => l.key === 'dcf-fair')!.reason).toContain('币种不同')
   })
   it('与价格锚点相差 10 倍以上不画', () => {
-    const m = chartLevels({ ...base, scenarios: [{ name: '乐观', price: '$5000' }] }, 'USD', 101)
+    const m = chartLevels({ ...base, scenarios: [{ name: '乐观', price: sp('$5000') }] }, 'USD', 101)
     expect(m.drawn.find(l => l.key === 'bull')).toBeUndefined()
     expect(m.notDrawn.find(l => l.key === 'bull')!.reason).toContain('10 倍')
   })
@@ -69,7 +70,7 @@ describe('研究价位线选择（沿用 levelsModel 的守卫，并用图表最
     expect(m.notDrawn[0].reason).toContain('走势图最新收盘')
   })
   it('缺价格锚点时也要复核；走势图币种与价位币种不符不画', () => {
-    const noAnchor: PriceLevelsInput = { market: 'hk', anchor: {}, scenarios: [{ name: '基准', price: 'HK$450' }, { name: '乐观', price: '600 元' }] }
+    const noAnchor: PriceLevelsInput = { market: 'hk', anchor: {}, scenarios: [{ name: '基准', price: sp('HK$450') }, { name: '乐观', price: sp('600 元') }] }
     const m = chartLevels(noAnchor, 'HKD', 390)
     expect(m.drawn.map(l => l.key)).toEqual(['base'])
     expect(m.notDrawn[0]).toMatchObject({ key: 'bull' })

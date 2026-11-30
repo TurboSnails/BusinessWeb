@@ -4,11 +4,14 @@ import { loadCompanyShard } from './companyShard'
 import { parseCompanyListPayload, type ListCompany } from './companyList'
 import { DataJsonError, loadDataJson } from '../utils/dataJson'
 import { unwrapDataset, type DatasetMeta } from '../utils/datasetEnvelope'
+import { normalizeScenarioList, type ScenarioPrice } from './scenarioPrice'
 export type { ListCompany } from './companyList'
 // 数据来源：Notion「投资计划 / 标普500分类」及「沪深产业分类」下的公司研究页，汇总于 2026-09-29。
 // 仅为个人研究笔记，情景价值与价位均为研究假设，不构成目标价或投资建议。
 
 export type Market = 'us' | 'cn' | 'hk' | 'adr' | 'ndx'
+
+export interface CompanyScenario { name: string; prob?: string; assumption: string; multiple?: string; price: ScenarioPrice; change: string; trigger: string }
 
 export interface Company {
   valuation?: CompanyValuation
@@ -33,7 +36,7 @@ export interface Company {
   duration?: string // 增长可持续期限
   moat?: string[] // 护城河
   growth?: string[] // 增长来源拆解
-  scenarios?: { name: string; prob?: string; assumption: string; multiple?: string; price: string; change: string; trigger: string }[]
+  scenarios?: CompanyScenario[] // 情景价是结构化数值（见 scenarioPrice.ts），展示文本用 scenarioPriceText
   ratioNote?: string // 盈亏比推导与概率说明
   discipline?: { zone?: string; add?: string; trim?: string; invalid?: string; position?: string }
   bullBear?: { bull: string; bear: string; verdict: string } // 整理自研究页，非独立对抗检验
@@ -50,6 +53,12 @@ export interface Company {
   researchReport?: string // 当前复核报告，相对站点根路径
 }
 
+
+/** 读入边界：旧版数据（情景价为字符串）当场转成结构化；已是结构化的原样返回 */
+export function withScenarioPrices<T extends { scenarios?: { price: unknown }[] }>(c: T, market?: Market): T {
+  if (!c.scenarios?.some(s => typeof s.price === 'string')) return c
+  return { ...c, scenarios: normalizeScenarioList(c.scenarios, market) }
+}
 
 export const sectorsOf = (list: readonly Pick<Company, 'sector'>[]): string[] => Array.from(new Set(list.map(c => c.sector)))
 
@@ -134,7 +143,7 @@ const fetchGenerated = async (market: Market): Promise<Company[]> => {
   if (!Array.isArray(data)) { invalidFiles.add(name); throw new CompanyDataError('返回内容不是公司数组') }
   invalidFiles.delete(name)
   generatedMeta[market] = meta
-  return data as Company[]
+  return (data as Company[]).map(c => withScenarioPrices(c, market))
 }
 
 // 同一 SPA 中切换沪深详情和公司库时复用下载与解析，失败后允许重试。

@@ -4,6 +4,7 @@
 // 本文件只放类型、投影与载荷校验，不引用 companyCore，避免把重数据带进列表页的包。
 import type { Company, Market } from './companies'
 import type { CompanyValuation, ValuationCore } from '../features/company-valuation/model'
+import { isScenarioPrice, type ScenarioPrice } from './scenarioPrice'
 
 /** 列表行情锚点：估值格子（price/priceDate/currency/tradability）与「行情日期」（checkedAt/priceDate） */
 export type ListMarketRefresh = Pick<NonNullable<Company['marketRefresh']>, 'checkedAt' | 'priceDate' | 'price' | 'currency' | 'tradability'>
@@ -18,12 +19,13 @@ export type ListMarketRefresh = Pick<NonNullable<Company['marketRefresh']>, 'che
  * 完整 Company 结构上兼容它，所以全量回退路径的结果可以直接当列表用。
  */
 export type ListCompany = Pick<Company, 'code' | 'name' | 'market' | 'sector' | 'batch' | 'theme' | 'region' | 'rating' | 'headline' | 'asOf' | 'auto' | 'reviewed' | 'researchReport'> & {
-  scenarios?: { price: string }[]
+  scenarios?: { price: ScenarioPrice }[]
   marketRefresh?: ListMarketRefresh
   valuation?: ValuationCore
 }
 
-export const LIST_SCHEMA_VERSION = 1
+/** v2：情景价由展示文本改为结构化对象（3.6） */
+export const LIST_SCHEMA_VERSION = 2
 
 export interface CompanyListPayload {
   schemaVersion: typeof LIST_SCHEMA_VERSION
@@ -78,6 +80,7 @@ export function parseCompanyListPayload(raw: unknown, market: Market): ListCompa
   for (const c of raw.companies) {
     if (!isRecord(c) || typeof c.code !== 'string' || typeof c.name !== 'string' || typeof c.market !== 'string'
       || typeof c.sector !== 'string' || typeof c.rating !== 'string' || typeof c.headline !== 'string' || typeof c.batch !== 'string') return null
+    if (c.scenarios !== undefined && (!Array.isArray(c.scenarios) || !c.scenarios.every(s => isRecord(s) && isScenarioPrice(s.price)))) return null
   }
   return raw.companies as ListCompany[]
 }

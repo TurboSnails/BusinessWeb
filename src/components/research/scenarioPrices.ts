@@ -1,6 +1,7 @@
 /** 情景价严格解析：不编中点、不吞无关数字。 */
 
 import type { Company } from '../../data/companies'
+import { scenarioPriceText, type ScenarioPrice } from '../../data/scenarioPrice'
 import {
   compareValuation,
   STATUS_LABEL,
@@ -83,29 +84,38 @@ function cleanPointDisplay(raw: string, value: number, currency?: string): strin
   return formatMoneyAmount(value, currency)
 }
 
+/** 结构化情景价 → 刻度用的解析结果：单值只显示币种+数字（口径后缀留给标题），区间与缺失照原文显示 */
+export function scenarioParsed(p: ScenarioPrice, currency?: string): ParsedScenario {
+  const display = scenarioPriceText(p)
+  if (!display.trim()) return { kind: 'none', display: '未取得' }
+  if (p.status !== 'ok' || p.value == null || !(p.value > 0)) return { kind: 'none', display }
+  if (p.high != null) return p.high > 0 ? { kind: 'range', low: Math.min(p.value, p.high), high: Math.max(p.value, p.high), display } : { kind: 'none', display }
+  const shown = p.fmt?.sym === 'none' || !p.currency ? formatMoneyAmount(p.value, currency)
+    : p.currency === 'USD' ? formatMoneyAmount(p.value, currency === 'HKD' ? 'USD' : (currency || 'USD'))
+    : formatMoneyAmount(p.value, p.currency)
+  return { kind: 'point', value: p.value, display: shown }
+}
+
 export function pickScenarioTriple(
-  scenarios?: { name: string; price: string }[] | null,
+  scenarios?: { name: string; price: ScenarioPrice }[] | null,
   rows?: [string, string, string, string][] | null,
   currency?: string,
 ): ScenarioTriple {
   const out: ScenarioTriple = {}
-  const put = (name: string, price: string) => {
-    const parsed0 = parseScenarioPrice(price)
-    // 单值：只显示币种+数字，状态/草案后缀留给标题
-    const parsed: ParsedScenario = parsed0.kind === 'point'
-      ? { kind: 'point', value: parsed0.value, display: cleanPointDisplay(price, parsed0.value, currency) }
-      : parsed0
-    const entry: ScenarioEntry = {
-      label: name,
-      display: parsed.kind === 'none' && (!price || !price.trim()) ? '未取得' : parsed.display,
-      parsed,
-    }
+  const put = (name: string, parsed: ParsedScenario) => {
+    const entry: ScenarioEntry = { label: name, display: parsed.display, parsed }
     if (NAME_BEAR.test(name) && !NAME_BASE.test(name)) out.bear = entry
     else if (NAME_BASE.test(name)) out.base = entry
     else if (NAME_BULL.test(name)) out.bull = entry
   }
-  if (scenarios?.length) scenarios.forEach(s => put(s.name, s.price))
-  else if (rows?.length) rows.forEach(([name, price]) => put(name, price))
+  if (scenarios?.length) scenarios.forEach(s => put(s.name, scenarioParsed(s.price, currency)))
+  else if (rows?.length) {
+    rows.forEach(([name, price]) => {
+      const parsed0 = parseScenarioPrice(price)
+      // 指标「Bear / Base / Bull」拆出的文本：单值只显示币种+数字
+      put(name, parsed0.kind === 'point' ? { kind: 'point', value: parsed0.value, display: cleanPointDisplay(price, parsed0.value, currency) } : parsed0)
+    })
+  }
   return out
 }
 
@@ -216,7 +226,7 @@ export function resolveHeaderScenarioBundle(input: {
   marketRefresh?: Company['marketRefresh']
   price?: number
   currency?: string
-  scenarios?: { name: string; price: string }[] | null
+  scenarios?: { name: string; price: ScenarioPrice }[] | null
   scenRows?: [string, string, string, string][] | null
   researchAsOf?: string
 }): HeaderScenarioBundle {

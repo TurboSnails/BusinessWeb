@@ -9,6 +9,7 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import ResearchNotes from './ResearchNotes'
 import CompanyDetail from './CompanyDetail'
 import { loadBaseCompanies, loadCompanies, type Company, type Market } from '../data/companies'
+import { scenarioPriceText } from '../data/scenarioPrice'
 
 // 手工研究页（不含程序化补全），与原先同步导出的 usCompanies / cnCompanies 等价
 const base: Partial<Record<Market, Company[]>> = {}
@@ -160,7 +161,7 @@ it('四分类复核在异步补全后仍保留，亏损公司不恢复旧PE价�
     expect(company.scenarios?.length).toBe(3)
     if (row.filing.core < 0) {
       expect(row.model).toBeNull()
-      expect(company.scenarios?.every(s => s.price.includes('[MISSING]'))).toBe(true)
+      expect(company.scenarios?.every(s => scenarioPriceText(s.price).includes('[MISSING]'))).toBe(true)
     }
   }
   const byCode = Object.fromEntries(audit.map((row: { code: string }) => [row.code, row]))
@@ -281,7 +282,7 @@ it('两分类40家公司在初始与异步数据都显示原件复核，亏损�
     expect(findCompany('cn', company.code)?.headline).toBe(company.headline)
   }
   for (const code of ['688326', '002036', '688048', '688052', '688126']) {
-    expect(rows.find(c => c.code === code)?.scenarios?.every(s => s.price.includes('[MISSING]'))).toBe(true)
+    expect(rows.find(c => c.code === code)?.scenarios?.every(s => scenarioPriceText(s.price).includes('[MISSING]'))).toBe(true)
   }
   expect(rows.find(c => c.code === '603501')?.name).toBe('豪威集团')
   expect(rows.find(c => c.code === '688779')?.name).toBe('五矿新能')

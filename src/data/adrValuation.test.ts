@@ -5,6 +5,7 @@ import valuation from '../../public/research/adr-valuation-2026-10-20/valuation.
 import snapshot from './companyMarketSnapshot.json'
 import { adrValuationDetails } from './details/adrValuation'
 import { parseDetails } from './detailParser'
+import { scenarioPriceText } from './scenarioPrice'
 
 const usd = (text?: string) => {
   if (!text || text.includes('[MISSING]')) return null
@@ -46,13 +47,13 @@ describe('ADR 2026-10-20 valuation overlay', () => {
 
       const P = (snapshot as Record<string, { price: number }>)[key].price
       expect(Number(item.ratioNote!.match(/现价 US\$([\d,.]+)/)?.[1].replace(/,/g, '')), key).toBe(P)
-      const [bear, base, bull] = scenarios.map(s => usd(s.price))
+      const [bear, base, bull] = scenarios.map(s => usd(scenarioPriceText(s.price)))
       const numeric = bear !== null && base !== null && bull !== null
       const loss = scenarios[0].assumption.includes('TTM EPS 为负')
       const pitfalls = (item.pitfalls ?? []).join('\n')
       const flagged = pitfalls.includes('数据不稳定标记') || (numeric && bear! >= P)
       if (!numeric) {
-        for (const s of scenarios) expect(s.price, key).toContain('[MISSING]')
+        for (const s of scenarios) expect(scenarioPriceText(s.price), key).toContain('[MISSING]')
         expect(item.ratioNote, key).toContain('[MISSING]')
       } else {
         const ratio = bear! < P && P < base! ? (base! - P) / (P - bear!) : null

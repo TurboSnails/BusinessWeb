@@ -119,7 +119,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 36 亿元（研究假设）÷参考股数 27.4994 亿股×9倍PE；不是公司指引",
         "multiple": "9× PE（研究假设，未校准历史分位）",
-        "price": "11.78 元（估值初稿）",
+        "price": {"status": "ok", "value": 11.78, "currency": "CNY", "note": "估值初稿"},
         "change": "-39.4%",
         "trigger": "压力假设：煤化工受煤炭与天然气价差波动影响，部分产品如DMF和尿素面临国内新增产能压力"
       },
@@ -128,7 +128,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 46 亿元（研究假设）÷参考股数 27.4994 亿股×11倍PE；不是公司指引",
         "multiple": "11× PE（研究假设，未校准历史分位）",
-        "price": "18.40 元（估值初稿）",
+        "price": {"status": "ok", "value": 18.4, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-5.3%",
         "trigger": "基准验证：荆州基地二期爬坡进度、DMF与醋酸价差以及单季经营现金流持续性；下一份财报须显示扣非和回款改善"
       },
@@ -137,7 +137,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 56 亿元（研究假设）÷参考股数 27.4994 亿股×14倍PE；不是公司指引",
         "multiple": "14× PE（研究假设，未校准历史分位）",
-        "price": "28.51 元（估值初稿）",
+        "price": {"status": "ok", "value": 28.51, "currency": "CNY", "note": "估值初稿"},
         "change": "+46.7%",
         "trigger": "乐观验证：荆州基地二期爬坡进度、DMF与醋酸价差以及单季经营现金流持续性与利润率、自由现金流同步改善"
       }
@@ -301,7 +301,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 12 亿元（研究假设）÷参考股数 4.0411 亿股×10倍PE；不是公司指引",
         "multiple": "10× PE（研究假设，未校准历史分位）",
-        "price": "29.69 元（估值初稿）",
+        "price": {"status": "ok", "value": 29.69, "currency": "CNY", "note": "估值初稿"},
         "change": "-42.0%",
         "trigger": "压力假设：全球农药渠道库存去化节奏扰动产品ASP，海外农化需求复苏斜率存在不确定性"
       },
@@ -310,7 +310,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 16 亿元（研究假设）÷参考股数 4.0411 亿股×13倍PE；不是公司指引",
         "multiple": "13× PE（研究假设，未校准历史分位）",
-        "price": "51.47 元（估值初稿）",
+        "price": {"status": "ok", "value": 51.47, "currency": "CNY", "note": "估值初稿"},
         "change": "+0.6%",
         "trigger": "基准验证：原药出口价格企稳信号、辽宁葫芦岛一期产能稼动率及毛利率回升；下一份财报须显示扣非和回款改善"
       },
@@ -319,7 +319,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 20 亿元（研究假设）÷参考股数 4.0411 亿股×16倍PE；不是公司指引",
         "multiple": "16× PE（研究假设，未校准历史分位）",
-        "price": "79.19 元（估值初稿）",
+        "price": {"status": "ok", "value": 79.19, "currency": "CNY", "note": "估值初稿"},
         "change": "+54.7%",
         "trigger": "乐观验证：原药出口价格企稳信号、辽宁葫芦岛一期产能稼动率及毛利率回升与利润率、自由现金流同步改善"
       }
@@ -483,7 +483,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 140 亿元（研究假设）÷参考股数 73.3336 亿股×8倍PE；不是公司指引",
         "multiple": "8× PE（研究假设，未校准历史分位）",
-        "price": "15.27 元（估值初稿）",
+        "price": {"status": "ok", "value": 15.27, "currency": "CNY", "note": "估值初稿"},
         "change": "-32.0%",
         "trigger": "压力假设：在建工程规模庞大带来较高持续资本开支，流动比率偏低需维持充足授信与再融资能力"
       },
@@ -492,7 +492,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 180 亿元（研究假设）÷参考股数 73.3336 亿股×10倍PE；不是公司指引",
         "multiple": "10× PE（研究假设，未校准历史分位）",
-        "price": "24.55 元（估值初稿）",
+        "price": {"status": "ok", "value": 24.55, "currency": "CNY", "note": "估值初稿"},
         "change": "+9.3%",
         "trigger": "基准验证：内蒙项目达产负荷与单吨烯烃成本、国际原油与动力煤价差、资本开支现金流匹配度；下一份财报须显示扣非和回款改善"
       },
@@ -501,7 +501,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 220 亿元（研究假设）÷参考股数 73.3336 亿股×13倍PE；不是公司指引",
         "multiple": "13× PE（研究假设，未校准历史分位）",
-        "price": "39.00 元（估值初稿）",
+        "price": {"status": "ok", "value": 39, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "+73.6%",
         "trigger": "乐观验证：内蒙项目达产负荷与单吨烯烃成本、国际原油与动力煤价差、资本开支现金流匹配度与利润率、自由现金流同步改善"
       }
@@ -660,7 +660,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 80 亿元（研究假设）÷参考股数 52.9157 亿股×8倍PE；不是公司指引",
         "multiple": "8× PE（研究假设，未校准历史分位）",
-        "price": "12.09 元（估值初稿）",
+        "price": {"status": "ok", "value": 12.09, "currency": "CNY", "note": "估值初稿"},
         "change": "-49.2%",
         "trigger": "压力假设：碳酸锂价格中枢波动对锂盐利润贡献产生扰动，氯化钾受国家保供稳价政策约束"
       },
@@ -669,7 +669,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 110 亿元（研究假设）÷参考股数 52.9157 亿股×11倍PE；不是公司指引",
         "multiple": "11× PE（研究假设，未校准历史分位）",
-        "price": "22.87 元（估值初稿）",
+        "price": {"status": "ok", "value": 22.87, "currency": "CNY", "note": "估值初稿"},
         "change": "-4.0%",
         "trigger": "基准验证：秋季钾肥集采定价、4万吨基础锂盐项目爬坡以及中国盐湖集团协同效应兑现；下一份财报须显示扣非和回款改善"
       },
@@ -678,7 +678,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 140 亿元（研究假设）÷参考股数 52.9157 亿股×14倍PE；不是公司指引",
         "multiple": "14× PE（研究假设，未校准历史分位）",
-        "price": "37.04 元（估值初稿）",
+        "price": {"status": "ok", "value": 37.04, "currency": "CNY", "note": "估值初稿"},
         "change": "+55.4%",
         "trigger": "乐观验证：秋季钾肥集采定价、4万吨基础锂盐项目爬坡以及中国盐湖集团协同效应兑现与利润率、自由现金流同步改善"
       }
@@ -842,7 +842,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 42 亿元（研究假设）÷参考股数 18.2299 亿股×7倍PE；不是公司指引",
         "multiple": "7× PE（研究假设，未校准历史分位）",
-        "price": "16.13 元（估值初稿）",
+        "price": {"status": "ok", "value": 16.13, "currency": "CNY", "note": "估值初稿"},
         "change": "-42.1%",
         "trigger": "压力假设：磷矿开采环保与安全监管趋严，磷酸铁等新能源材料产能过剩压制新业务盈利弹性"
       },
@@ -851,7 +851,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 54 亿元（研究假设）÷参考股数 18.2299 亿股×9倍PE；不是公司指引",
         "multiple": "9× PE（研究假设，未校准历史分位）",
-        "price": "26.66 元（估值初稿）",
+        "price": {"status": "ok", "value": 26.66, "currency": "CNY", "note": "估值初稿"},
         "change": "-4.3%",
         "trigger": "基准验证：磷矿石外售价格与磷铵出口配额执行、主营毛利率与资产负债率去化节奏；下一份财报须显示扣非和回款改善"
       },
@@ -860,7 +860,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 66 亿元（研究假设）÷参考股数 18.2299 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "43.45 元（估值初稿）",
+        "price": {"status": "ok", "value": 43.45, "currency": "CNY", "note": "估值初稿"},
         "change": "+55.9%",
         "trigger": "乐观验证：磷矿石外售价格与磷铵出口配额执行、主营毛利率与资产负债率去化节奏与利润率、自由现金流同步改善"
       }
@@ -1019,7 +1019,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 150 亿元（研究假设）÷参考股数 31.3047 亿股×9倍PE；不是公司指引",
         "multiple": "9× PE（研究假设，未校准历史分位）",
-        "price": "43.12 元（估值初稿）",
+        "price": {"status": "ok", "value": 43.12, "currency": "CNY", "note": "估值初稿"},
         "change": "-37.4%",
         "trigger": "压力假设：资产负债率抬升与高资本开支压制短期自由现金流转正幅度，石化大宗品利差周期承压"
       },
@@ -1028,7 +1028,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 190 亿元（研究假设）÷参考股数 31.3047 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "72.83 元（估值初稿）",
+        "price": {"status": "ok", "value": 72.83, "currency": "CNY", "note": "估值初稿"},
         "change": "+5.7%",
         "trigger": "基准验证：MDI全球供需格局与出口价差、烟台乙烯二期及福建基地投产进度、FCF与杠杆改善；下一份财报须显示扣非和回款改善"
       },
@@ -1037,7 +1037,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 240 亿元（研究假设）÷参考股数 31.3047 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "115.00 元（估值初稿）",
+        "price": {"status": "ok", "value": 115, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "+66.9%",
         "trigger": "乐观验证：MDI全球供需格局与出口价差、烟台乙烯二期及福建基地投产进度、FCF与杠杆改善与利润率、自由现金流同步改善"
       }
@@ -1196,7 +1196,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 45 亿元（研究假设）÷参考股数 15.6891 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "34.42 元（估值初稿）",
+        "price": {"status": "ok", "value": 34.42, "currency": "CNY", "note": "估值初稿"},
         "change": "-51.3%",
         "trigger": "压力假设：主营营业收入体量较小（H1仅20.7亿），净利润对巨龙铜业投资收益依赖度超65%，经营现金对净利覆盖度低"
       },
@@ -1205,7 +1205,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 60 亿元（研究假设）÷参考股数 15.6891 亿股×16倍PE；不是公司指引",
         "multiple": "16× PE（研究假设，未校准历史分位）",
-        "price": "61.19 元（估值初稿）",
+        "price": {"status": "ok", "value": 61.19, "currency": "CNY", "note": "估值初稿"},
         "change": "-13.4%",
         "trigger": "基准验证：巨龙铜业二期扩产分红节奏、碳酸锂生产单吨成本与实际回收率、实控人相关历史治理阴影消除；下一份财报须显示扣非和回款改善"
       },
@@ -1214,7 +1214,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 75 亿元（研究假设）÷参考股数 15.6891 亿股×20倍PE；不是公司指引",
         "multiple": "20× PE（研究假设，未校准历史分位）",
-        "price": "95.61 元（估值初稿）",
+        "price": {"status": "ok", "value": 95.61, "currency": "CNY", "note": "估值初稿"},
         "change": "+35.3%",
         "trigger": "乐观验证：巨龙铜业二期扩产分红节奏、碳酸锂生产单吨成本与实际回收率、实控人相关历史治理阴影消除与利润率、自由现金流同步改善"
       }
@@ -1373,7 +1373,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 26 亿元（研究假设）÷参考股数 49.6254 亿股×9倍PE；不是公司指引",
         "multiple": "9× PE（研究假设，未校准历史分位）",
-        "price": "4.72 元（估值初稿）",
+        "price": {"status": "ok", "value": 4.72, "currency": "CNY", "note": "估值初稿"},
         "change": "-51.1%",
         "trigger": "压力假设：氨纶全行业产能阶段性过剩导致产品价格低位震荡，行业全面出清与小产能淘汰尚需时间"
       },
@@ -1382,7 +1382,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 36 亿元（研究假设）÷参考股数 49.6254 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "8.71 元（估值初稿）",
+        "price": {"status": "ok", "value": 8.71, "currency": "CNY", "note": "估值初稿"},
         "change": "-9.8%",
         "trigger": "基准验证：氨纶与主要原料纯MDI/PTMEG价差走势、重庆基地产能利用率以及行业老旧产能退出进度；下一份财报须显示扣非和回款改善"
       },
@@ -1391,7 +1391,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 46 亿元（研究假设）÷参考股数 49.6254 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "13.90 元（估值初稿）",
+        "price": {"status": "ok", "value": 13.9, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "+44.1%",
         "trigger": "乐观验证：氨纶与主要原料纯MDI/PTMEG价差走势、重庆基地产能利用率以及行业老旧产能退出进度与利润率、自由现金流同步改善"
       }
@@ -1550,7 +1550,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 35 亿元（研究假设）÷参考股数 26.9975 亿股×14倍PE；不是公司指引",
         "multiple": "14× PE（研究假设，未校准历史分位）",
-        "price": "18.15 元（估值初稿）",
+        "price": {"status": "ok", "value": 18.15, "currency": "CNY", "note": "估值初稿"},
         "change": "-45.2%",
         "trigger": "压力假设：氟聚合物及基础化工板块受下游光伏/锂电需求景气波动扰动，在建工程资本开支大导致当期FCF为负；H1简式FCF为-19.35 亿元，需验证扩产资本支出回报"
       },
@@ -1559,7 +1559,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 48 亿元（研究假设）÷参考股数 26.9975 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "32.00 元（估值初稿）",
+        "price": {"status": "ok", "value": 32, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-3.4%",
         "trigger": "基准验证：外贸与内销制冷剂长协价格变动、PVDF/PTFE产能稼动率、扩产资本开支峰值过后FCF转正节奏；下一份财报须显示扣非和回款改善"
       },
@@ -1568,7 +1568,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 62 亿元（研究假设）÷参考股数 26.9975 亿股×23倍PE；不是公司指引",
         "multiple": "23× PE（研究假设，未校准历史分位）",
-        "price": "52.82 元（估值初稿）",
+        "price": {"status": "ok", "value": 52.82, "currency": "CNY", "note": "估值初稿"},
         "change": "+59.4%",
         "trigger": "乐观验证：外贸与内销制冷剂长协价格变动、PVDF/PTFE产能稼动率、扩产资本开支峰值过后FCF转正节奏与利润率、自由现金流同步改善"
       }
@@ -1727,7 +1727,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 60 亿元（研究假设）÷参考股数 99.8944 亿股×11倍PE；不是公司指引",
         "multiple": "11× PE（研究假设，未校准历史分位）",
-        "price": "6.61 元（估值初稿）",
+        "price": {"status": "ok", "value": 6.61, "currency": "CNY", "note": "估值初稿"},
         "change": "-50.4%",
         "trigger": "压力假设：资产负债率高达74.48%，短期债务与财务费用压力沉重，炼化价差受国际地缘油价剧烈波动"
       },
@@ -1736,7 +1736,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 85 亿元（研究假设）÷参考股数 99.8944 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "12.76 元（估值初稿）",
+        "price": {"status": "ok", "value": 12.76, "currency": "CNY", "note": "估值初稿"},
         "change": "-4.2%",
         "trigger": "基准验证：浙石化芳烃与烯烃装置开工率、与沙特阿美后续合作落地、资产负债率与净借款压降进度；下一份财报须显示扣非和回款改善"
       },
@@ -1745,7 +1745,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 115 亿元（研究假设）÷参考股数 99.8944 亿股×20倍PE；不是公司指引",
         "multiple": "20× PE（研究假设，未校准历史分位）",
-        "price": "23.02 元（估值初稿）",
+        "price": {"status": "ok", "value": 23.02, "currency": "CNY", "note": "估值初稿"},
         "change": "+72.7%",
         "trigger": "乐观验证：浙石化芳烃与烯烃装置开工率、与沙特阿美后续合作落地、资产负债率与净借款压降进度与利润率、自由现金流同步改善"
       }
@@ -1909,7 +1909,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 70 亿元（研究假设）÷参考股数 70.3910 亿股×8倍PE；不是公司指引",
         "multiple": "8× PE（研究假设，未校准历史分位）",
-        "price": "7.96 元（估值初稿）",
+        "price": {"status": "ok", "value": 7.96, "currency": "CNY", "note": "估值初稿"},
         "change": "-50.5%",
         "trigger": "压力假设：资产负债率超73%，大宗石化产品受国内需求端与油价双向挤压，毛利率中枢面临波动"
       },
@@ -1918,7 +1918,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 95 亿元（研究假设）÷参考股数 70.3910 亿股×11倍PE；不是公司指引",
         "multiple": "11× PE（研究假设，未校准历史分位）",
-        "price": "14.85 元（估值初稿）",
+        "price": {"status": "ok", "value": 14.85, "currency": "CNY", "note": "估值初稿"},
         "change": "-7.6%",
         "trigger": "基准验证：煤化工副产物综合利用、康辉新材分拆/上市重组进展、单季经营现金流对到期负债覆盖；下一份财报须显示扣非和回款改善"
       },
@@ -1927,7 +1927,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 125 亿元（研究假设）÷参考股数 70.3910 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "26.64 元（估值初稿）",
+        "price": {"status": "ok", "value": 26.64, "currency": "CNY", "note": "估值初稿"},
         "change": "+65.8%",
         "trigger": "乐观验证：煤化工副产物综合利用、康辉新材分拆/上市重组进展、单季经营现金流对到期负债覆盖与利润率、自由现金流同步改善"
       }
@@ -2086,7 +2086,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 45 亿元（研究假设）÷参考股数 66.1123 亿股×10倍PE；不是公司指引",
         "multiple": "10× PE（研究假设，未校准历史分位）",
-        "price": "6.81 元（估值初稿）",
+        "price": {"status": "ok", "value": 6.81, "currency": "CNY", "note": "估值初稿"},
         "change": "-47.2%",
         "trigger": "压力假设：光伏行业主产业链阶段性供需失衡导致EVA粒子价格大幅承压，高负债率下利息支出吞噬利润"
       },
@@ -2095,7 +2095,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 65 亿元（研究假设）÷参考股数 66.1123 亿股×14倍PE；不是公司指引",
         "multiple": "14× PE（研究假设，未校准历史分位）",
-        "price": "13.76 元（估值初稿）",
+        "price": {"status": "ok", "value": 13.76, "currency": "CNY", "note": "估值初稿"},
         "change": "+6.8%",
         "trigger": "基准验证：光伏EVA粒子出货量与价差修复、连云港炼化装置负荷及经营净现金流对债务的持续覆盖；下一份财报须显示扣非和回款改善"
       },
@@ -2104,7 +2104,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 90 亿元（研究假设）÷参考股数 66.1123 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "24.50 元（估值初稿）",
+        "price": {"status": "ok", "value": 24.5, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "+90.1%",
         "trigger": "乐观验证：光伏EVA粒子出货量与价差修复、连云港炼化装置负荷及经营净现金流对债务的持续覆盖与利润率、自由现金流同步改善"
       }
@@ -2263,7 +2263,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 35 亿元（研究假设）÷参考股数 41.1159 亿股×8倍PE；不是公司指引",
         "multiple": "8× PE（研究假设，未校准历史分位）",
-        "price": "6.81 元（估值初稿）",
+        "price": {"status": "ok", "value": 6.81, "currency": "CNY", "note": "估值初稿"},
         "change": "-56.4%",
         "trigger": "压力假设：2026H1经营活动现金流为负（-4.88亿），资本开支大导致FCF深度为负（-36.8亿），表观扣非激增但现金质量极弱；H1简式FCF为-36.82 亿元，需验证扩产资本支出回报"
       },
@@ -2272,7 +2272,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 55 亿元（研究假设）÷参考股数 41.1159 亿股×11倍PE；不是公司指引",
         "multiple": "11× PE（研究假设，未校准历史分位）",
-        "price": "14.71 元（估值初稿）",
+        "price": {"status": "ok", "value": 14.71, "currency": "CNY", "note": "估值初稿"},
         "change": "-5.9%",
         "trigger": "基准验证：文莱二期投资节奏与融资安排、单季经营现金流能否转正、PTA加工差能否维持在盈利区间；下一份财报须显示扣非和回款改善"
       },
@@ -2281,7 +2281,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 75 亿元（研究假设）÷参考股数 41.1159 亿股×14倍PE；不是公司指引",
         "multiple": "14× PE（研究假设，未校准历史分位）",
-        "price": "25.54 元（估值初稿）",
+        "price": {"status": "ok", "value": 25.54, "currency": "CNY", "note": "估值初稿"},
         "change": "+63.4%",
         "trigger": "乐观验证：文莱二期投资节奏与融资安排、单季经营现金流能否转正、PTA加工差能否维持在盈利区间与利润率、自由现金流同步改善"
       }
@@ -2445,7 +2445,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 3.5 亿元（研究假设）÷参考股数 10.8695 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "3.86 元（估值初稿）",
+        "price": {"status": "ok", "value": 3.86, "currency": "CNY", "note": "估值初稿"},
         "change": "-66.5%",
         "trigger": "压力假设：产品多为大宗周期初级品，价格弹性完全依赖化肥与纯碱大周期，H1扣非利润同比下滑25%；H1简式FCF为-7.81 亿元，需验证扩产资本支出回报"
       },
@@ -2454,7 +2454,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 5.5 亿元（研究假设）÷参考股数 10.8695 亿股×16倍PE；不是公司指引",
         "multiple": "16× PE（研究假设，未校准历史分位）",
-        "price": "8.10 元（估值初稿）",
+        "price": {"status": "ok", "value": 8.1, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-29.7%",
         "trigger": "基准验证：田家河新材料项目各装置达产率、磷矿石自给率提升进度以及化肥化销淡季控费能力；下一份财报须显示扣非和回款改善"
       },
@@ -2463,7 +2463,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 8 亿元（研究假设）÷参考股数 10.8695 亿股×20倍PE；不是公司指引",
         "multiple": "20× PE（研究假设，未校准历史分位）",
-        "price": "14.72 元（估值初稿）",
+        "price": {"status": "ok", "value": 14.72, "currency": "CNY", "note": "估值初稿"},
         "change": "+27.8%",
         "trigger": "乐观验证：田家河新材料项目各装置达产率、磷矿石自给率提升进度以及化肥化销淡季控费能力与利润率、自由现金流同步改善"
       }
@@ -2622,7 +2622,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 3 亿元（研究假设）÷参考股数 13.4960 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "4.00 元（估值初稿）",
+        "price": {"status": "ok", "value": 4, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-62.2%",
         "trigger": "压力假设：有机硅行业全国性产能大幅过剩导致单体价格长期贴近成本线运行，整体ROE偏弱（H1不足2%）；H1简式FCF为-0.66 亿元，需验证扩产资本支出回报"
       },
@@ -2631,7 +2631,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 4.5 亿元（研究假设）÷参考股数 13.4960 亿股×25倍PE；不是公司指引",
         "multiple": "25× PE（研究假设，未校准历史分位）",
-        "price": "8.34 元（估值初稿）",
+        "price": {"status": "ok", "value": 8.34, "currency": "CNY", "note": "估值初稿"},
         "change": "-21.3%",
         "trigger": "基准验证：有机硅单体行业开工率及价格回暖信号、草甘膦海外订单恢复情况、特种有机硅下游导入；下一份财报须显示扣非和回款改善"
       },
@@ -2640,7 +2640,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 6.5 亿元（研究假设）÷参考股数 13.4960 亿股×32倍PE；不是公司指引",
         "multiple": "32× PE（研究假设，未校准历史分位）",
-        "price": "15.41 元（估值初稿）",
+        "price": {"status": "ok", "value": 15.41, "currency": "CNY", "note": "估值初稿"},
         "change": "+45.5%",
         "trigger": "乐观验证：有机硅单体行业开工率及价格回暖信号、草甘膦海外订单恢复情况、特种有机硅下游导入与利润率、自由现金流同步改善"
       }
@@ -2794,7 +2794,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 40 亿元（研究假设）÷参考股数 17.1311 亿股×9倍PE；不是公司指引",
         "multiple": "9× PE（研究假设，未校准历史分位）",
-        "price": "21.01 元（估值初稿）",
+        "price": {"status": "ok", "value": 21.01, "currency": "CNY", "note": "估值初稿"},
         "change": "-47.8%",
         "trigger": "压力假设：锂行业处于深度供需再平衡期，SQM投资收益与所得税结算等海外政治/会计政策存在扰动风险"
       },
@@ -2803,7 +2803,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 60 亿元（研究假设）÷参考股数 17.1311 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "42.03 元（估值初稿）",
+        "price": {"status": "ok", "value": 42.03, "currency": "CNY", "note": "估值初稿"},
         "change": "+4.4%",
         "trigger": "基准验证：格林布什化学级锂精矿定价机制调整执行、海外SQM权益收益税务争议处置进展、国内工厂利用率；下一份财报须显示扣非和回款改善"
       },
@@ -2812,7 +2812,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 85 亿元（研究假设）÷参考股数 17.1311 亿股×16倍PE；不是公司指引",
         "multiple": "16× PE（研究假设，未校准历史分位）",
-        "price": "79.39 元（估值初稿）",
+        "price": {"status": "ok", "value": 79.39, "currency": "CNY", "note": "估值初稿"},
         "change": "+97.2%",
         "trigger": "乐观验证：格林布什化学级锂精矿定价机制调整执行、海外SQM权益收益税务争议处置进展、国内工厂利用率与利润率、自由现金流同步改善"
       }
@@ -2971,7 +2971,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 40 亿元（研究假设）÷参考股数 20.9669 亿股×10倍PE；不是公司指引",
         "multiple": "10× PE（研究假设，未校准历史分位）",
-        "price": "19.08 元（估值初稿）",
+        "price": {"status": "ok", "value": 19.08, "currency": "CNY", "note": "估值初稿"},
         "change": "-56.1%",
         "trigger": "压力假设：产业链一体化拉长导致库存管理与资产减值敞口增加，多元化资本开支持续消耗经营现金；H1简式FCF为-4.72 亿元，需验证扩产资本支出回报"
       },
@@ -2980,7 +2980,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 62 亿元（研究假设）÷参考股数 20.9669 亿股×14倍PE；不是公司指引",
         "multiple": "14× PE（研究假设，未校准历史分位）",
-        "price": "41.40 元（估值初稿）",
+        "price": {"status": "ok", "value": 41.4, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-4.7%",
         "trigger": "基准验证：海外阿根廷Cauchari-Olaroz等盐湖达产爬坡单吨成本、电池制造业务毛利及单季存货减值测试；下一份财报须显示扣非和回款改善"
       },
@@ -2989,7 +2989,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 90 亿元（研究假设）÷参考股数 20.9669 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "77.26 元（估值初稿）",
+        "price": {"status": "ok", "value": 77.26, "currency": "CNY", "note": "估值初稿"},
         "change": "+77.9%",
         "trigger": "乐观验证：海外阿根廷Cauchari-Olaroz等盐湖达产爬坡单吨成本、电池制造业务毛利及单季存货减值测试与利润率、自由现金流同步改善"
       }
@@ -3148,7 +3148,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "亏损或现金占用延续：扣非净利润仍处于微亏状态（-3000万元），资产负债率达62.5%且流动比率仅0.27，流动性与偿债压力沉重；核现金跑道、到期债务和可回收资产",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "下一份财报扣非亏损扩大，或现金及融资覆盖不足"
       },
@@ -3157,7 +3157,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "先证明工业硅行业落后产能出清进度、主营业务扣非连续两季转正证据、短期债务滚动与银行授信维持改善，再用分部营收×正常利润率及现金流重建",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "至少连续两个季度扣非为正，并披露现金及资本开支桥接"
       },
@@ -3166,7 +3166,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "新疆煤电硅一体化布局，具备自备电厂与高品位硅石资源自供带来的极低电价和生产成本底座兑现；仍需核产品利润率、研发和摊薄成本",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "新增业务贡献可核实收入、正毛利及净现金，而非仅定点或研发进度"
       }
@@ -3320,7 +3320,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 3.5 亿元（研究假设）÷参考股数 5.6832 亿股×15倍PE；不是公司指引",
         "multiple": "15× PE（研究假设，未校准历史分位）",
-        "price": "9.24 元（估值初稿）",
+        "price": {"status": "ok", "value": 9.24, "currency": "CNY", "note": "估值初稿"},
         "change": "-56.5%",
         "trigger": "压力假设：下游食品饮料消费需求复苏斜率平缓，竞争对手扩产导致三氯蔗糖价格仍在历史偏低分位磨底"
       },
@@ -3329,7 +3329,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 5 亿元（研究假设）÷参考股数 5.6832 亿股×20倍PE；不是公司指引",
         "multiple": "20× PE（研究假设，未校准历史分位）",
-        "price": "17.60 元（估值初稿）",
+        "price": {"status": "ok", "value": 17.6, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-17.1%",
         "trigger": "基准验证：三氯蔗糖行业开工率及价格提振持续性、定远二期精细化工新产品放量进度、扣非净利率回升；下一份财报须显示扣非和回款改善"
       },
@@ -3338,7 +3338,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 7 亿元（研究假设）÷参考股数 5.6832 亿股×26倍PE；不是公司指引",
         "multiple": "26× PE（研究假设，未校准历史分位）",
-        "price": "32.02 元（估值初稿）",
+        "price": {"status": "ok", "value": 32.02, "currency": "CNY", "note": "估值初稿"},
         "change": "+50.8%",
         "trigger": "乐观验证：三氯蔗糖行业开工率及价格提振持续性、定远二期精细化工新产品放量进度、扣非净利率回升与利润率、自由现金流同步改善"
       }
@@ -3497,7 +3497,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "亏损或现金占用延续：主营扣非连续处于亏损状态（H1扣非-1.12亿），炭黑行业门槛低竞争激烈，导电炭黑国产化放量仍未弥补传统亏损；H1简式FCF为-0.40 亿元，需验证扩产资本支出回报；核现金跑道、到期债务和可回收资产",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "下一份财报扣非亏损扩大，或现金及融资覆盖不足"
       },
@@ -3506,7 +3506,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "先证明传统炭黑行业落后产能停产淘汰进度、导电炭黑在主流动力电池厂验证及规模化供货证据、扣非扭亏改善，再用分部营收×正常利润率及现金流重建",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "至少连续两个季度扣非为正，并披露现金及资本开支桥接"
       },
@@ -3515,7 +3515,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "国内炭黑产销规模绝对第一，产能布局紧密贴合下游轮胎产业集群，具备副产尾气发电综合利用兑现；仍需核产品利润率、研发和摊薄成本",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "新增业务贡献可核实收入、正毛利及净现金，而非仅定点或研发进度"
       }
@@ -3674,7 +3674,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 6.5 亿元（研究假设）÷参考股数 2.1336 亿股×18倍PE；不是公司指引",
         "multiple": "18× PE（研究假设，未校准历史分位）",
-        "price": "54.84 元（估值初稿）",
+        "price": {"status": "ok", "value": 54.84, "currency": "CNY", "note": "估值初稿"},
         "change": "-60.7%",
         "trigger": "压力假设：工程总包业务具有结算节点集中和应收账款占用特点，2026H1经营现金净流出1.31亿元，PB高达14.6倍；H1简式FCF为-1.34 亿元，需验证扩产资本支出回报"
       },
@@ -3683,7 +3683,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 9 亿元（研究假设）÷参考股数 2.1336 亿股×24倍PE；不是公司指引",
         "multiple": "24× PE（研究假设，未校准历史分位）",
-        "price": "101.24 元（估值初稿）",
+        "price": {"status": "ok", "value": 101.24, "currency": "CNY", "note": "估值初稿"},
         "change": "-27.4%",
         "trigger": "基准验证：新加坡项目回款与后续二期订单定点、国内12英寸晶圆厂洁净工程中标份额、单季经营现金流转正；下一份财报须显示扣非和回款改善"
       },
@@ -3692,7 +3692,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 12 亿元（研究假设）÷参考股数 2.1336 亿股×30倍PE；不是公司指引",
         "multiple": "30× PE（研究假设，未校准历史分位）",
-        "price": "168.73 元（估值初稿）",
+        "price": {"status": "ok", "value": 168.73, "currency": "CNY", "note": "估值初稿"},
         "change": "+21.0%",
         "trigger": "乐观验证：新加坡项目回款与后续二期订单定点、国内12英寸晶圆厂洁净工程中标份额、单季经营现金流转正与利润率、自由现金流同步改善"
       }
@@ -3851,7 +3851,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 25 亿元（研究假设）÷参考股数 17.7564 亿股×12倍PE；不是公司指引",
         "multiple": "12× PE（研究假设，未校准历史分位）",
-        "price": "16.90 元（估值初稿）",
+        "price": {"status": "ok", "value": 16.9, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-46.4%",
         "trigger": "压力假设：矿山采选受采矿权审批、安全环保检查及国际大宗金属（白银/锡）金融属性价格波动制约"
       },
@@ -3860,7 +3860,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 34 亿元（研究假设）÷参考股数 17.7564 亿股×16倍PE；不是公司指引",
         "multiple": "16× PE（研究假设，未校准历史分位）",
-        "price": "30.64 元（估值初稿）",
+        "price": {"status": "ok", "value": 30.64, "currency": "CNY", "note": "估值初稿"},
         "change": "-2.7%",
         "trigger": "基准验证：银漫矿业二期扩产建设投产节点、白银及锡矿石出矿品位与综合回款率、单季经营现金流稳定性；下一份财报须显示扣非和回款改善"
       },
@@ -3869,7 +3869,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 45 亿元（研究假设）÷参考股数 17.7564 亿股×21倍PE；不是公司指引",
         "multiple": "21× PE（研究假设，未校准历史分位）",
-        "price": "53.22 元（估值初稿）",
+        "price": {"status": "ok", "value": 53.22, "currency": "CNY", "note": "估值初稿"},
         "change": "+69.0%",
         "trigger": "乐观验证：银漫矿业二期扩产建设投产节点、白银及锡矿石出矿品位与综合回款率、单季经营现金流稳定性与利润率、自由现金流同步改善"
       }
@@ -4028,7 +4028,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 2.2 亿元（研究假设）÷参考股数 1.6900 亿股×28倍PE；不是公司指引",
         "multiple": "28× PE（研究假设，未校准历史分位）",
-        "price": "36.45 元（估值初稿）",
+        "price": {"status": "ok", "value": 36.45, "currency": "CNY", "note": "估值初稿"},
         "change": "-63.5%",
         "trigger": "压力假设：测试设备重资本开支导致折旧压力沉重（H1购建资产达17.35亿），毛利率连续数季处于下行通道（滑至33%左右）；H1简式FCF为-11.88 亿元，需验证扩产资本支出回报"
       },
@@ -4037,7 +4037,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 3.2 亿元（研究假设）÷参考股数 1.6900 亿股×38倍PE；不是公司指引",
         "multiple": "38× PE（研究假设，未校准历史分位）",
-        "price": "71.95 元（估值初稿）",
+        "price": {"status": "ok", "value": 71.95, "currency": "CNY", "note": "估值初稿"},
         "change": "-27.9%",
         "trigger": "基准验证：高端测试机台平均稼动率与测试单价、资本开支高峰后折旧占收入比例下降拐点、经营现金流转正弥补Capex；下一份财报须显示扣非和回款改善"
       },
@@ -4046,7 +4046,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 4.5 亿元（研究假设）÷参考股数 1.6900 亿股×48倍PE；不是公司指引",
         "multiple": "48× PE（研究假设，未校准历史分位）",
-        "price": "127.81 元（估值初稿）",
+        "price": {"status": "ok", "value": 127.81, "currency": "CNY", "note": "估值初稿"},
         "change": "+28.0%",
         "trigger": "乐观验证：高端测试机台平均稼动率与测试单价、资本开支高峰后折旧占收入比例下降拐点、经营现金流转正弥补Capex与利润率、自由现金流同步改善"
       }
@@ -4205,7 +4205,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 5 亿元（研究假设）÷参考股数 4.4238 亿股×35倍PE；不是公司指引",
         "multiple": "35× PE（研究假设，未校准历史分位）",
-        "price": "39.56 元（估值初稿）",
+        "price": {"status": "ok", "value": 39.56, "currency": "CNY", "note": "估值初稿"},
         "change": "-65.2%",
         "trigger": "压力假设：当前静态与TTM PE仍处87倍以上高位，存储行业具有典型高景气后去库降价周期特征，低成本晶圆库存消化后毛利面临回落"
       },
@@ -4214,7 +4214,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 8 亿元（研究假设）÷参考股数 4.4238 亿股×50倍PE；不是公司指引",
         "multiple": "50× PE（研究假设，未校准历史分位）",
-        "price": "90.42 元（估值初稿）",
+        "price": {"status": "ok", "value": 90.42, "currency": "CNY", "note": "估值初稿"},
         "change": "-20.6%",
         "trigger": "基准验证：资本公积转增4.9股后股本摊薄计算、Q3/Q4存储产品合约价格走势、新产品工艺节点向先进制程迁移良率；下一份财报须显示扣非和回款改善"
       },
@@ -4223,7 +4223,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 12 亿元（研究假设）÷参考股数 4.4238 亿股×70倍PE；不是公司指引",
         "multiple": "70× PE（研究假设，未校准历史分位）",
-        "price": "189.88 元（估值初稿）",
+        "price": {"status": "ok", "value": 189.88, "currency": "CNY", "note": "估值初稿"},
         "change": "+66.8%",
         "trigger": "乐观验证：资本公积转增4.9股后股本摊薄计算、Q3/Q4存储产品合约价格走势、新产品工艺节点向先进制程迁移良率与利润率、自由现金流同步改善"
       }
@@ -4382,7 +4382,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 0.6 亿元（研究假设）÷参考股数 11.2663 亿股×45倍PE；不是公司指引",
         "multiple": "45× PE（研究假设，未校准历史分位）",
-        "price": "2.40 元（估值初稿）",
+        "price": {"status": "ok", "value": 2.4, "currency": "CNY", "note": "估值初稿", "fmt": {"dp": 2}},
         "change": "-80.5%",
         "trigger": "压力假设：归母扣非盈利体量仅数千万元，估值PE超100倍严重透支，光刻胶业务收入占比仅一成多无法支撑百倍估值；H1简式FCF为-0.77 亿元，需验证扩产资本支出回报"
       },
@@ -4391,7 +4391,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 1 亿元（研究假设）÷参考股数 11.2663 亿股×65倍PE；不是公司指引",
         "multiple": "65× PE（研究假设，未校准历史分位）",
-        "price": "5.77 元（估值初稿）",
+        "price": {"status": "ok", "value": 5.77, "currency": "CNY", "note": "估值初稿"},
         "change": "-53.2%",
         "trigger": "基准验证：KrF光刻胶主流晶圆产线批量供货订单确认、电子级高纯硫酸产能利用率、主营净利率能否突破8%；下一份财报须显示扣非和回款改善"
       },
@@ -4400,7 +4400,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 1.6 亿元（研究假设）÷参考股数 11.2663 亿股×90倍PE；不是公司指引",
         "multiple": "90× PE（研究假设，未校准历史分位）",
-        "price": "12.78 元（估值初稿）",
+        "price": {"status": "ok", "value": 12.78, "currency": "CNY", "note": "估值初稿"},
         "change": "+3.7%",
         "trigger": "乐观验证：KrF光刻胶主流晶圆产线批量供货订单确认、电子级高纯硫酸产能利用率、主营净利率能否突破8%与利润率、自由现金流同步改善"
       }
@@ -4559,7 +4559,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 0.3 亿元（研究假设）÷参考股数 11.4132 亿股×40倍PE；不是公司指引",
         "multiple": "40× PE（研究假设，未校准历史分位）",
-        "price": "1.05 元（估值初稿）",
+        "price": {"status": "ok", "value": 1.05, "currency": "CNY", "note": "估值初稿"},
         "change": "-89.8%",
         "trigger": "压力假设：主营主导产品为常规薄膜导致行业严重同质化产能过剩，H1扣非利润仅600万元，与高算力AI关联度极低"
       },
@@ -4568,7 +4568,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 0.8 亿元（研究假设）÷参考股数 11.4132 亿股×60倍PE；不是公司指引",
         "multiple": "60× PE（研究假设，未校准历史分位）",
-        "price": "4.21 元（估值初稿）",
+        "price": {"status": "ok", "value": 4.21, "currency": "CNY", "note": "估值初稿"},
         "change": "-59.4%",
         "trigger": "基准验证：高端光学基膜及MLCC离型膜客户批量供货证据、传统包装薄膜开工率与毛利率修复、扣非利润率回升；下一份财报须显示扣非和回款改善"
       },
@@ -4577,7 +4577,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "2027 正常化归母利润 1.5 亿元（研究假设）÷参考股数 11.4132 亿股×85倍PE；不是公司指引",
         "multiple": "85× PE（研究假设，未校准历史分位）",
-        "price": "11.17 元（估值初稿）",
+        "price": {"status": "ok", "value": 11.17, "currency": "CNY", "note": "估值初稿"},
         "change": "+7.9%",
         "trigger": "乐观验证：高端光学基膜及MLCC离型膜客户批量供货证据、传统包装薄膜开工率与毛利率修复、扣非利润率回升与利润率、自由现金流同步改善"
       }
@@ -4736,7 +4736,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "亏损或现金占用延续：2026H1巨额亏损2.91亿元，资产负债率高达74.48%，商誉与应收账款规模庞大，多期经营与筹资现金流承压；核现金跑道、到期债务和可回收资产",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "下一份财报扣非亏损扩大，或现金及融资覆盖不足"
       },
@@ -4745,7 +4745,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "先证明下半年湿法设备大客户验收确收进度、扣非净利扭亏转正证据、债务重组与授信维持改善，再用分部营收×正常利润率及现金流重建",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "至少连续两个季度扣非为正，并披露现金及资本开支桥接"
       },
@@ -4754,7 +4754,7 @@ export const cnChemGoldmanResearch: Record<string, Partial<Company>> = {
         "prob": "[MISSING]（未赋概率）",
         "assumption": "高纯工艺系统国内老牌供应商，半导体湿法清洗设备打入国内头部先进制程晶圆制造客户产线兑现；仍需核产品利润率、研发和摊薄成本",
         "multiple": "不适用持续盈利PE；PS/NAV输入待核",
-        "price": "[MISSING]（未建立可核验价值）",
+        "price": {"status": "missing", "value": null, "currency": null, "note": "未建立可核验价值"},
         "change": "[MISSING]",
         "trigger": "新增业务贡献可核实收入、正毛利及净现金，而非仅定点或研发进度"
       }

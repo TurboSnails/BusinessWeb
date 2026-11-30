@@ -2,6 +2,7 @@
 // 规则：不补默认值；缺什么就不画什么；币种不一致或数值偏离 10 倍以上（疑似口径不同）时不比较。
 import type { Market } from '../../data/companies'
 import type { DcfSummary } from '../dcf/filter'
+import { scenarioPriceText, type ScenarioPrice } from '../../data/scenarioPrice'
 
 export type Currency = 'USD' | 'CNY' | 'HKD'
 
@@ -16,7 +17,7 @@ export interface PriceAnchorInput {
 export interface PriceLevelsInput {
   market: Market
   anchor: PriceAnchorInput
-  scenarios?: { name: string; price: string }[]
+  scenarios?: { name: string; price: ScenarioPrice }[]
   /** 三情景价的来源（模型 · 日期，如「原研究情景 · 2026-09-30」），写进刻度标题与 K 线图例 */
   scenarioSource?: string
   dcf?: DcfSummary
@@ -57,19 +58,12 @@ export function normalizeCurrency(c: string | undefined | null): Currency | null
   return null
 }
 
-/** 从情景价原文读出单一价格与币种；读不出时返回 null，出现多个币种返回 'ambiguous' */
-export function parseLevelPrice(text: string): { value: number; currency: Currency | null; note?: string } | null | 'ambiguous' {
-  if (!text || /MISSING|缺|待补|未认证|撤回/.test(text)) return null
-  const found = new Set<Currency>()
-  let rest = text
-  if (/HK\$|港元|港币/.test(rest)) { found.add('HKD'); rest = rest.replace(/HK\$|港元|港币/g, ' ') }
-  if (/US\$|\$|美元/.test(rest)) { found.add('USD'); rest = rest.replace(/US\$|\$|美元/g, ' ') }
-  if (/元|¥|￥|人民币|RMB/.test(rest)) found.add('CNY')
-  if (found.size > 1) return 'ambiguous'
-  const nums = (text.replace(/（[^）]*）|\([^)]*\)/g, ' ').match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map(n => Number(n.replace(/,/g, '')))
-  if (nums.length !== 1 || !Number.isFinite(nums[0]) || nums[0] <= 0) return nums.length > 1 ? 'ambiguous' : null
-  const note = text.match(/（([^）]+)）|\(([^)]+)\)/)
-  return { value: nums[0], currency: found.size ? [...found][0] : null, note: note ? (note[1] ?? note[2]) : undefined }
+/** 结构化情景价 → 单一价位；缺失返回 null，区间与非每股价写法返回 'ambiguous'（列进「读不出单一数值」） */
+export function levelPrice(p: ScenarioPrice): { value: number; currency: Currency | null; note?: string } | null | 'ambiguous' {
+  if (p.status === 'missing') return null
+  if (p.status === 'text' || p.high != null) return 'ambiguous'
+  if (p.value == null || !Number.isFinite(p.value) || p.value <= 0) return null
+  return { value: p.value, currency: p.fmt?.sym === 'none' ? null : p.currency, ...(p.note ? { note: p.note } : {}) }
 }
 
 const SCENARIO_KEY: [RegExp, LevelKey, string][] = [
@@ -92,8 +86,8 @@ export function buildPriceLevels(input: PriceLevelsInput): PriceLevelsModel {
   for (const s of input.scenarios ?? []) {
     const hit = SCENARIO_KEY.find(([re]) => re.test(s.name))
     if (!hit || raw.some(r => r.key === hit[1])) continue
-    const parsed = parseLevelPrice(s.price)
-    if (parsed === 'ambiguous') { skipped.push(`${hit[2]}：${s.price}`); continue }
+    const parsed = levelPrice(s.price)
+    if (parsed === 'ambiguous') { skipped.push(`${hit[2]}：${scenarioPriceText(s.price)}`); continue }
     if (!parsed) continue
     // 原文没写币种时按本市场的报价币种理解（情景表与价格锚点同口径）
     raw.push({ key: hit[1], label: hit[2], value: parsed.value, currency: parsed.currency ?? defaultCurrency, note: parsed.note })

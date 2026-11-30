@@ -26,6 +26,7 @@ import { buildDcfLink, dcfMarketOf } from '../features/dcf'
 import QuickDcf from '../components/QuickDcf'
 import { CompanyValuationDetail } from '../features/company-valuation/CompanyValuation'
 import { displayMissing } from '../utils/format'
+import { scenarioPriceText, type ScenarioPrice } from '../data/scenarioPrice'
 import { scrubMissing } from '../utils/scrubMissing'
 import { Badge, Card, EmptyState, Page, TableWrap } from '../components/ui'
 import CompanyChartSection from '../features/company-chart/CompanyChartSection'
@@ -173,6 +174,10 @@ export default function CompanyDetail(): JSX.Element {
         return [n, v.toLocaleString(), pct, trigger] as [string, string, string, string]
       })
     : null
+  // 指标「Bear / Base / Bull」拆出的三个数：原文不写币种，按本市场报价币种理解（与情景表同口径）
+  const scenRowScenarios: { name: string; price: ScenarioPrice }[] | undefined = scenRows
+    ? scenRows.map(([name], i) => ({ name, price: { status: 'ok', value: scenNums[i], currency: null, fmt: { sym: 'none', group: true } } }))
+    : undefined
   const pool = [...company.next, ...company.thesis, ...company.risk, ...activeMetrics.map(([l, v]) => `${l}：${v}`)]
   const pick = (re: RegExp): string | undefined => pool.find(t => re.test(t))
   const dz = company.discipline
@@ -184,7 +189,8 @@ export default function CompanyDetail(): JSX.Element {
     ['仓位原则', dz?.position || pick(/仓位|建议仓位|不超过|上限/)],
   ]
   // 缺项时按研究标准补默认条款，并明确标注（不冒充公司专属结论）
-  const bullPrice = company.scenarios?.find(x => x.name === '乐观' || x.name === '牛市')?.price || (scenRows ? `${scenRows[2][1]}` : undefined)
+  const bullScenario = company.scenarios?.find(x => x.name === '乐观' || x.name === '牛市')
+  const bullPrice = (bullScenario && scenarioPriceText(bullScenario.price)) || (scenRows ? `${scenRows[2][1]}` : undefined)
   const std = '（按研究标准默认条款）'
   if (!discipline[2][1]) discipline[2][1] = `${bullPrice ? `接近乐观情景价 ${bullPrice}，` : ''}或盈利预期不再改善、赔率变差时分批处理${std}`
   if (!discipline[4][1] && /观察|回避|暂不|等待|不追|谨慎/.test(company.rating)) discipline[4][1] = `赔率未达约 2:1，按研究标准只放观察名单，不建仓${std}`
@@ -215,7 +221,7 @@ export default function CompanyDetail(): JSX.Element {
     price,
     priceDate: priceAge?.date,
     priceStale: priceAge?.stale,
-    scenarios: company.scenarios ?? scenRows?.map(([name, value]) => ({ name, price: value })),
+    scenarios: company.scenarios ?? scenRowScenarios,
     dcf: dcfSummary,
     lynch: lynchInfo && { type: lynchInfo.t, attention: lynchInfo.r, moat: lynchInfo.m ? `护城河财务证据 ${lynchInfo.m.s}/${lynchInfo.m.n} 项通过` : undefined },
     lynchStatus,
@@ -232,7 +238,7 @@ export default function CompanyDetail(): JSX.Element {
   const scenarioAsOf = dateOf(company.marketRefresh?.originalAsOf)
     || (company.asOf?.startsWith('行情 ') ? undefined : dateOf(company.asOf))
   const researchLabel = researchSourceLabel(scenarioAsOf)
-  const researchScenarios = company.scenarios ?? scenRows?.map(([name, value]) => ({ name, price: value }))
+  const researchScenarios = company.scenarios ?? scenRowScenarios
   // 头部可能用综合估值，信号表 / K 线 / 研究价位刻度用原研究情景：两套方向相反时进「信号分歧」
   const headerBundle = resolveHeaderScenarioBundle({
     valuation: company.valuation,
@@ -440,7 +446,7 @@ export default function CompanyDetail(): JSX.Element {
                 rows={company.scenarios.map(r => [
                   <span className="rn-nowrap">{r.name}{r.prob ? `（${r.prob}）` : ''}</span>,
                   <span className="rn-cell-wide">{r.assumption}{r.multiple ? `；倍数 ${r.multiple}` : ''}</span>,
-                  <strong className="rn-strong rn-nowrap">{r.price}</strong>,
+                  <strong className="rn-strong rn-nowrap">{scenarioPriceText(r.price)}</strong>,
                   <span className="rn-nowrap">{r.change}</span>,
                   <span className="rn-small-metrics">{r.trigger}</span>,
                 ])} />
