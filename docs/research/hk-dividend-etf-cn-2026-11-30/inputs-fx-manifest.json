@@ -1,0 +1,17 @@
+{
+ "safe_hkdcny_mid": {
+  "url_example": "https://www.safe.gov.cn/AppStructured/hlw/RMBQuery.do startDate=2012-01-01&endDate=2012-12-31",
+  "requests": 15,
+  "rows": 3617,
+  "first": "2012-01-04",
+  "last": "2026-11-27",
+  "fetched_at": "2026-11-30T15:33:46Z",
+  "headers_seen": [
+   "美元 欧元 日元 港元"
+  ],
+  "note": "人民币汇率中间价 HKD/CNY（页面为 100 港元兑人民币，已除以 100），国家外汇管理局"
+ },
+ "_file": {
+  "inputs-fx.json.gz_sha256_uncompressed": "1c316913f9a59a10c317ea03bf2ee0b990f2ceff1d08133d8ad3a0fec6db76e9"
+ }
+}

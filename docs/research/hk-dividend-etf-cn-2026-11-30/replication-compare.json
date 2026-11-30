@@ -1,0 +1,3579 @@
+{
+ "checked": 396,
+ "mismatch_beyond_rounding": [],
+ "max_abs_diff": {
+  "code": "513920",
+  "window": "W1",
+  "metric": "vs_h20915_price_diff",
+  "main": 1.5195,
+  "second": 1.5194500006990186,
+  "abs_diff": 4.999930098148475e-05,
+  "within_rounding": true
+ },
+ "rows": [
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "price_ann",
+   "main": 11.5008,
+   "second": 11.500844399768816,
+   "abs_diff": 4.4399768816205665e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "price_mdd",
+   "main": -18.5185,
+   "second": -18.51851851851857,
+   "abs_diff": 1.8518518569266007e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "nav_ann",
+   "main": 11.3815,
+   "second": 11.381489194877581,
+   "abs_diff": 1.0805122419910163e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "nav_mdd",
+   "main": -17.0728,
+   "second": -17.07282715875462,
+   "abs_diff": 2.715875461944961e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "vs_h20915_price_diff",
+   "main": -4.4484,
+   "second": -4.44837148996553,
+   "abs_diff": 2.8510034470130563e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "vs_h20915_price_te",
+   "main": 3.8407,
+   "second": 3.8407462874208163,
+   "abs_diff": 4.6287420816248925e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -4.8496,
+   "second": -4.849600971362045,
+   "abs_diff": 9.713620450213512e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "own_td",
+   "main": -4.5677,
+   "second": -4.567726694856766,
+   "abs_diff": 2.6694856765985264e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "own_te",
+   "main": 2.2615,
+   "second": 2.261528860335556,
+   "abs_diff": 2.8860335556046834e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "own_mid_td",
+   "main": -4.969,
+   "second": -4.968956176253281,
+   "abs_diff": 4.382374671951794e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "own_mid_te",
+   "main": 1.5001,
+   "second": 1.5000914349784547,
+   "abs_diff": 8.565021545337004e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "excess_vs_159920",
+   "main": 1.2294,
+   "second": 1.2293857848344691,
+   "abs_diff": 1.4215165530906404e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "retention",
+   "main": 0.387038,
+   "second": 0.38703771894242095,
+   "abs_diff": 2.810575790435088e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W1",
+   "metric": "premium_mean",
+   "main": -0.2778,
+   "second": -0.27778535542952043,
+   "abs_diff": 1.4644570479560581e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "price_ann",
+   "main": 11.5008,
+   "second": 11.500844399768816,
+   "abs_diff": 4.4399768816205665e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "price_mdd",
+   "main": -18.5185,
+   "second": -18.51851851851857,
+   "abs_diff": 1.8518518569266007e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "nav_ann",
+   "main": 11.3815,
+   "second": 11.381489194877581,
+   "abs_diff": 1.0805122419910163e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "nav_mdd",
+   "main": -17.0728,
+   "second": -17.07282715875462,
+   "abs_diff": 2.715875461944961e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "vs_h20915_price_diff",
+   "main": -4.4484,
+   "second": -4.44837148996553,
+   "abs_diff": 2.8510034470130563e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "vs_h20915_price_te",
+   "main": 3.8407,
+   "second": 3.8407462874208163,
+   "abs_diff": 4.6287420816248925e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -4.8496,
+   "second": -4.849600971362045,
+   "abs_diff": 9.713620450213512e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "own_td",
+   "main": -4.5677,
+   "second": -4.567726694856766,
+   "abs_diff": 2.6694856765985264e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "own_te",
+   "main": 2.2615,
+   "second": 2.261528860335556,
+   "abs_diff": 2.8860335556046834e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "own_mid_td",
+   "main": -4.969,
+   "second": -4.968956176253281,
+   "abs_diff": 4.382374671951794e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "own_mid_te",
+   "main": 1.5001,
+   "second": 1.5000914349784547,
+   "abs_diff": 8.565021545337004e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "excess_vs_159920",
+   "main": 1.2294,
+   "second": 1.2293857848344691,
+   "abs_diff": 1.4215165530906404e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "retention",
+   "main": 0.387038,
+   "second": 0.38703771894242095,
+   "abs_diff": 2.810575790435088e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W2",
+   "metric": "premium_mean",
+   "main": -0.2778,
+   "second": -0.27778535542952043,
+   "abs_diff": 1.4644570479560581e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "price_ann",
+   "main": 11.5008,
+   "second": 11.500844399768816,
+   "abs_diff": 4.4399768816205665e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "price_mdd",
+   "main": -18.5185,
+   "second": -18.51851851851857,
+   "abs_diff": 1.8518518569266007e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "nav_ann",
+   "main": 11.3815,
+   "second": 11.381489194877581,
+   "abs_diff": 1.0805122419910163e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "nav_mdd",
+   "main": -17.0728,
+   "second": -17.07282715875462,
+   "abs_diff": 2.715875461944961e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "vs_h20915_price_diff",
+   "main": -4.4484,
+   "second": -4.44837148996553,
+   "abs_diff": 2.8510034470130563e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "vs_h20915_price_te",
+   "main": 3.8407,
+   "second": 3.8407462874208163,
+   "abs_diff": 4.6287420816248925e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -4.8496,
+   "second": -4.849600971362045,
+   "abs_diff": 9.713620450213512e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "own_td",
+   "main": -4.5677,
+   "second": -4.567726694856766,
+   "abs_diff": 2.6694856765985264e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "own_te",
+   "main": 2.2615,
+   "second": 2.261528860335556,
+   "abs_diff": 2.8860335556046834e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "own_mid_td",
+   "main": -4.969,
+   "second": -4.968956176253281,
+   "abs_diff": 4.382374671951794e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "own_mid_te",
+   "main": 1.5001,
+   "second": 1.5000914349784547,
+   "abs_diff": 8.565021545337004e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "excess_vs_159920",
+   "main": 1.2294,
+   "second": 1.2293857848344691,
+   "abs_diff": 1.4215165530906404e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "retention",
+   "main": 0.387038,
+   "second": 0.38703771894242095,
+   "abs_diff": 2.810575790435088e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159302",
+   "window": "W3",
+   "metric": "premium_mean",
+   "main": -0.2778,
+   "second": -0.27778535542952043,
+   "abs_diff": 1.4644570479560581e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "price_ann",
+   "main": 11.9866,
+   "second": 11.986616117288529,
+   "abs_diff": 1.6117288529571283e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "price_mdd",
+   "main": -18.5626,
+   "second": -18.562591978247067,
+   "abs_diff": 8.021752933018433e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "nav_ann",
+   "main": 12.47,
+   "second": 12.470044855483863,
+   "abs_diff": 4.485548386234939e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "nav_mdd",
+   "main": -16.0656,
+   "second": -16.065569483513563,
+   "abs_diff": 3.0516486436482637e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "vs_h20915_price_diff",
+   "main": -2.8004,
+   "second": -2.8003909019326922,
+   "abs_diff": 9.098067307533597e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "vs_h20915_price_te",
+   "main": 3.8817,
+   "second": 3.8816590367651047,
+   "abs_diff": 4.096323489521936e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -3.8897,
+   "second": -3.889735185311083,
+   "abs_diff": 3.5185311082930326e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "own_td",
+   "main": -2.317,
+   "second": -2.316962163737357,
+   "abs_diff": 3.783626264297624e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "own_te",
+   "main": 2.0349,
+   "second": 2.0349351584125426,
+   "abs_diff": 3.515841254264629e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "own_mid_td",
+   "main": -3.4063,
+   "second": -3.406306447115748,
+   "abs_diff": 6.447115747931775e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "own_mid_te",
+   "main": 0.7985,
+   "second": 0.7984632036206729,
+   "abs_diff": 3.679637932707536e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "index_excess",
+   "main": 2.2438,
+   "second": 2.243759127541045,
+   "abs_diff": 4.087245895467717e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "excess_vs_159920",
+   "main": 1.8088,
+   "second": 1.8087665180351653,
+   "abs_diff": 3.3481964834658484e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "retention",
+   "main": 0.806132,
+   "second": 0.8061322161694816,
+   "abs_diff": 2.161694816482651e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W1",
+   "metric": "premium_mean",
+   "main": -0.0738,
+   "second": -0.07382472685546207,
+   "abs_diff": 2.472685546206499e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "price_ann",
+   "main": 12.7388,
+   "second": 12.738830516977572,
+   "abs_diff": 3.051697757250338e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "price_mdd",
+   "main": -18.5626,
+   "second": -18.562591978247067,
+   "abs_diff": 8.021752933018433e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "nav_ann",
+   "main": 12.8368,
+   "second": 12.836820748984646,
+   "abs_diff": 2.074898464599073e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "nav_mdd",
+   "main": -16.0656,
+   "second": -16.065569483513563,
+   "abs_diff": 3.0516486436482637e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "vs_h20915_price_diff",
+   "main": -3.2104,
+   "second": -3.2103853727567744,
+   "abs_diff": 1.4627243225540099e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "vs_h20915_price_te",
+   "main": 3.8882,
+   "second": 3.8881933591881594,
+   "abs_diff": 6.640811840430416e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -3.6116,
+   "second": -3.611614854153289,
+   "abs_diff": 1.4854153288723637e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "own_td",
+   "main": -3.1124,
+   "second": -3.112395140749702,
+   "abs_diff": 4.859250298139273e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "own_te",
+   "main": 1.9572,
+   "second": 1.9571997341789609,
+   "abs_diff": 2.658210391803806e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "own_mid_td",
+   "main": -3.5136,
+   "second": -3.5136246221462164,
+   "abs_diff": 2.4622146216568552e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "own_mid_te",
+   "main": 0.8093,
+   "second": 0.8092802135935521,
+   "abs_diff": 1.9786406447952487e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "excess_vs_159920",
+   "main": 2.4674,
+   "second": 2.467371902043225,
+   "abs_diff": 2.809795677505278e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "retention",
+   "main": 0.776783,
+   "second": 0.7767830119151848,
+   "abs_diff": 1.1915184838784398e-08,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W2",
+   "metric": "premium_mean",
+   "main": -0.0661,
+   "second": -0.0661204554667804,
+   "abs_diff": 2.045546678039467e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "price_ann",
+   "main": 11.9866,
+   "second": 11.986616117288529,
+   "abs_diff": 1.6117288529571283e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "price_mdd",
+   "main": -18.5626,
+   "second": -18.562591978247067,
+   "abs_diff": 8.021752933018433e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "nav_ann",
+   "main": 12.47,
+   "second": 12.470044855483863,
+   "abs_diff": 4.485548386234939e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "nav_mdd",
+   "main": -16.0656,
+   "second": -16.065569483513563,
+   "abs_diff": 3.0516486436482637e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "vs_h20915_price_diff",
+   "main": -2.8004,
+   "second": -2.8003909019326922,
+   "abs_diff": 9.098067307533597e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "vs_h20915_price_te",
+   "main": 3.8817,
+   "second": 3.8816590367651047,
+   "abs_diff": 4.096323489521936e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -3.8897,
+   "second": -3.889735185311083,
+   "abs_diff": 3.5185311082930326e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "own_td",
+   "main": -2.317,
+   "second": -2.316962163737357,
+   "abs_diff": 3.783626264297624e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "own_te",
+   "main": 2.0349,
+   "second": 2.0349351584125426,
+   "abs_diff": 3.515841254264629e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "own_mid_td",
+   "main": -3.4063,
+   "second": -3.406306447115748,
+   "abs_diff": 6.447115747931775e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "own_mid_te",
+   "main": 0.7985,
+   "second": 0.7984632036206729,
+   "abs_diff": 3.679637932707536e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "index_excess",
+   "main": 2.2438,
+   "second": 2.243759127541045,
+   "abs_diff": 4.087245895467717e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "excess_vs_159920",
+   "main": 1.8088,
+   "second": 1.8087665180351653,
+   "abs_diff": 3.3481964834658484e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "retention",
+   "main": 0.806132,
+   "second": 0.8061322161694816,
+   "abs_diff": 2.161694816482651e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159331",
+   "window": "W3",
+   "metric": "premium_mean",
+   "main": -0.0738,
+   "second": -0.07382472685546207,
+   "abs_diff": 2.472685546206499e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "price_ann",
+   "main": 13.7978,
+   "second": 13.79776295484274,
+   "abs_diff": 3.704515725999613e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "price_mdd",
+   "main": -20.9704,
+   "second": -20.970419768117544,
+   "abs_diff": 1.9768117542895425e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "nav_ann",
+   "main": 14.4287,
+   "second": 14.42867602356368,
+   "abs_diff": 2.397643631901758e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "nav_mdd",
+   "main": -20.7245,
+   "second": -20.724450202901167,
+   "abs_diff": 4.979709883201622e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "vs_h20915_price_diff",
+   "main": -3.4235,
+   "second": -3.423470497097325,
+   "abs_diff": 2.9502902675115905e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "vs_h20915_price_te",
+   "main": 7.4876,
+   "second": 7.487614377869026,
+   "abs_diff": 1.4377869026027668e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -4.64,
+   "second": -4.639968811473327,
+   "abs_diff": 3.1188526672387695e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "index_excess",
+   "main": 3.919,
+   "second": 3.918963777374107,
+   "abs_diff": 3.6222625892978755e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "excess_vs_159920",
+   "main": 2.1046,
+   "second": 2.104588794150719,
+   "abs_diff": 1.1205849280937485e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "retention",
+   "main": 0.537027,
+   "second": 0.5370268554921154,
+   "abs_diff": 1.4450788465847353e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W1",
+   "metric": "premium_mean",
+   "main": 0.2636,
+   "second": 0.2635877482737596,
+   "abs_diff": 1.2251726240419814e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "price_ann",
+   "main": 12.0912,
+   "second": 12.091230640094185,
+   "abs_diff": 3.064009418451974e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "price_mdd",
+   "main": -20.9704,
+   "second": -20.970419768117544,
+   "abs_diff": 1.9768117542895425e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "nav_ann",
+   "main": 12.1666,
+   "second": 12.166616293153009,
+   "abs_diff": 1.6293153008106742e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "nav_mdd",
+   "main": -20.7245,
+   "second": -20.724450202901167,
+   "abs_diff": 4.979709883201622e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "vs_h20915_price_diff",
+   "main": -3.858,
+   "second": -3.857985249640161,
+   "abs_diff": 1.4750359838888727e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "vs_h20915_price_te",
+   "main": 7.0155,
+   "second": 7.015496371603079,
+   "abs_diff": 3.6283969215844536e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -4.2592,
+   "second": -4.259214731036676,
+   "abs_diff": 1.4731036675819098e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "excess_vs_159920",
+   "main": 1.8198,
+   "second": 1.8197720251598382,
+   "abs_diff": 2.7974840161926195e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "retention",
+   "main": 0.572904,
+   "second": 0.5729043090472425,
+   "abs_diff": 3.0904724257485583e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W2",
+   "metric": "premium_mean",
+   "main": 0.0946,
+   "second": 0.09455868003912231,
+   "abs_diff": 4.131996087769485e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "price_ann",
+   "main": 13.7978,
+   "second": 13.79776295484274,
+   "abs_diff": 3.704515725999613e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "price_mdd",
+   "main": -20.9704,
+   "second": -20.970419768117544,
+   "abs_diff": 1.9768117542895425e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "nav_ann",
+   "main": 14.4287,
+   "second": 14.42867602356368,
+   "abs_diff": 2.397643631901758e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "nav_mdd",
+   "main": -20.7245,
+   "second": -20.724450202901167,
+   "abs_diff": 4.979709883201622e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "vs_h20915_price_diff",
+   "main": -3.4235,
+   "second": -3.423470497097325,
+   "abs_diff": 2.9502902675115905e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "vs_h20915_price_te",
+   "main": 7.4876,
+   "second": 7.487614377869026,
+   "abs_diff": 1.4377869026027668e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -4.64,
+   "second": -4.639968811473327,
+   "abs_diff": 3.1188526672387695e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "index_excess",
+   "main": 3.919,
+   "second": 3.918963777374107,
+   "abs_diff": 3.6222625892978755e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "excess_vs_159920",
+   "main": 2.1046,
+   "second": 2.104588794150719,
+   "abs_diff": 1.1205849280937485e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "retention",
+   "main": 0.537027,
+   "second": 0.5370268554921154,
+   "abs_diff": 1.4450788465847353e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159545",
+   "window": "W3",
+   "metric": "premium_mean",
+   "main": 0.2636,
+   "second": 0.2635877482737596,
+   "abs_diff": 1.2251726240419814e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "price_ann",
+   "main": 3.2197,
+   "second": 3.219691338639996,
+   "abs_diff": 8.661360003880958e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "price_mdd",
+   "main": -22.4087,
+   "second": -22.40868069670726,
+   "abs_diff": 1.9303292738470645e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "nav_ann",
+   "main": 3.521,
+   "second": 3.5210433560117105,
+   "abs_diff": 4.335601171057135e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "nav_mdd",
+   "main": -22.2245,
+   "second": -22.224503116117333,
+   "abs_diff": 3.1161173339455672e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "vs_h20915_price_diff",
+   "main": -10.9913,
+   "second": -10.99126568151798,
+   "abs_diff": 3.4318482020623264e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "vs_h20915_price_te",
+   "main": 9.1365,
+   "second": 9.136508510739928,
+   "abs_diff": 8.510739927913846e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -11.2762,
+   "second": -11.276236371023396,
+   "abs_diff": 3.637102339659748e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "own_td",
+   "main": -4.2826,
+   "second": -4.282598442895558,
+   "abs_diff": 1.5571044427176162e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "own_te",
+   "main": 2.4621,
+   "second": 2.462052725786407,
+   "abs_diff": 4.727421359307371e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "own_mid_td",
+   "main": -4.5516,
+   "second": -4.551598677955293,
+   "abs_diff": 1.3220447065975804e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "own_mid_te",
+   "main": 1.5305,
+   "second": 1.5305166526991525,
+   "abs_diff": 1.6652699152519546e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "index_excess",
+   "main": 7.8238,
+   "second": 7.823780284373605,
+   "abs_diff": 1.9715626395466757e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "excess_vs_159920",
+   "main": -1.53,
+   "second": -1.5299776413352895,
+   "abs_diff": 2.235866471056447e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "retention",
+   "main": -0.195555,
+   "second": -0.19555478115753144,
+   "abs_diff": 2.1884246856340717e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W1",
+   "metric": "premium_mean",
+   "main": 0.1497,
+   "second": 0.14974272594104465,
+   "abs_diff": 4.272594104465233e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "price_ann",
+   "main": 2.8279,
+   "second": 2.8279099677945396,
+   "abs_diff": 9.967794539544883e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "price_mdd",
+   "main": -22.4087,
+   "second": -22.40868069670726,
+   "abs_diff": 1.9303292738470645e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "nav_ann",
+   "main": 3.1608,
+   "second": 3.1608347720645025,
+   "abs_diff": 3.477206450241965e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "nav_mdd",
+   "main": -22.2245,
+   "second": -22.224503116117333,
+   "abs_diff": 3.1161173339455672e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "vs_h20915_price_diff",
+   "main": -13.1213,
+   "second": -13.121305921939808,
+   "abs_diff": 5.921939807862486e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "vs_h20915_price_te",
+   "main": 9.2175,
+   "second": 9.217507237447577,
+   "abs_diff": 7.237447578134493e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -13.5225,
+   "second": -13.522535403336322,
+   "abs_diff": 3.5403336321238044e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "own_td",
+   "main": -3.8502,
+   "second": -3.850211297841777,
+   "abs_diff": 1.1297841776780615e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "own_te",
+   "main": 2.4841,
+   "second": 2.484054550773095,
+   "abs_diff": 4.544922690508102e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "own_mid_td",
+   "main": -4.2205,
+   "second": -4.220542521798065,
+   "abs_diff": 4.252179806485401e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "own_mid_te",
+   "main": 1.6957,
+   "second": 1.695660056839796,
+   "abs_diff": 3.994316020405897e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "excess_vs_159920",
+   "main": -7.4435,
+   "second": -7.443548647139808,
+   "abs_diff": 4.8647139808011275e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "retention",
+   "main": -2.343393,
+   "second": -2.3433930380233234,
+   "abs_diff": 3.8023323600810954e-08,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W2",
+   "metric": "premium_mean",
+   "main": -0.0294,
+   "second": -0.029422205781389568,
+   "abs_diff": 2.220578138956847e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "price_ann",
+   "main": 3.2197,
+   "second": 3.219691338639996,
+   "abs_diff": 8.661360003880958e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "price_mdd",
+   "main": -22.4087,
+   "second": -22.40868069670726,
+   "abs_diff": 1.9303292738470645e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "nav_ann",
+   "main": 3.521,
+   "second": 3.5210433560117105,
+   "abs_diff": 4.335601171057135e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "nav_mdd",
+   "main": -22.2245,
+   "second": -22.224503116117333,
+   "abs_diff": 3.1161173339455672e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "vs_h20915_price_diff",
+   "main": -10.9913,
+   "second": -10.99126568151798,
+   "abs_diff": 3.4318482020623264e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "vs_h20915_price_te",
+   "main": 9.1365,
+   "second": 9.136508510739928,
+   "abs_diff": 8.510739927913846e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -11.2762,
+   "second": -11.276236371023396,
+   "abs_diff": 3.637102339659748e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "own_td",
+   "main": -4.2826,
+   "second": -4.282598442895558,
+   "abs_diff": 1.5571044427176162e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "own_te",
+   "main": 2.4621,
+   "second": 2.462052725786407,
+   "abs_diff": 4.727421359307371e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "own_mid_td",
+   "main": -4.5516,
+   "second": -4.551598677955293,
+   "abs_diff": 1.3220447065975804e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "own_mid_te",
+   "main": 1.5305,
+   "second": 1.5305166526991525,
+   "abs_diff": 1.6652699152519546e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "index_excess",
+   "main": 7.8238,
+   "second": 7.823780284373605,
+   "abs_diff": 1.9715626395466757e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "excess_vs_159920",
+   "main": -1.53,
+   "second": -1.5299776413352895,
+   "abs_diff": 2.235866471056447e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "retention",
+   "main": -0.195555,
+   "second": -0.19555478115753144,
+   "abs_diff": 2.1884246856340717e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159691",
+   "window": "W3",
+   "metric": "premium_mean",
+   "main": 0.1497,
+   "second": 0.14974272594104465,
+   "abs_diff": 4.272594104465233e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "price_ann",
+   "main": 2.4106,
+   "second": 2.410599541087688,
+   "abs_diff": 4.589123121512273e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "price_mdd",
+   "main": -47.0481,
+   "second": -47.04814894820111,
+   "abs_diff": 4.8948201111898015e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "nav_ann",
+   "main": 2.3808,
+   "second": 2.3807782278292056,
+   "abs_diff": 2.1772170794243095e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "nav_mdd",
+   "main": -47.4686,
+   "second": -47.46863858223384,
+   "abs_diff": 3.858223383446102e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "vs_h20915_price_diff",
+   "main": -10.4808,
+   "second": -10.480834477061741,
+   "abs_diff": 3.4477061740645354e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "vs_h20915_price_te",
+   "main": 14.3731,
+   "second": 14.373139324890067,
+   "abs_diff": 3.932489006608364e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -10.5298,
+   "second": -10.529784041225332,
+   "abs_diff": 1.5958774667979014e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "own_td",
+   "main": -1.7147,
+   "second": -1.7147041776217398,
+   "abs_diff": 4.177621739875903e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "own_te",
+   "main": 2.4848,
+   "second": 2.4848422304783466,
+   "abs_diff": 4.223047834672755e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "own_mid_td",
+   "main": -1.8982,
+   "second": -1.8981878234153315,
+   "abs_diff": 1.2176584668566193e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "own_mid_te",
+   "main": 0.3714,
+   "second": 0.37136714971653206,
+   "abs_diff": 3.2850283467944497e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "index_excess",
+   "main": 8.741,
+   "second": 8.741015974868983,
+   "abs_diff": 1.597486898319289e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W1",
+   "metric": "premium_mean",
+   "main": -0.0461,
+   "second": -0.04608432383721201,
+   "abs_diff": 1.567616278799061e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "price_ann",
+   "main": 10.2715,
+   "second": 10.271458614934348,
+   "abs_diff": 4.1385065651766695e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "price_mdd",
+   "main": -23.6795,
+   "second": -23.679525222552055,
+   "abs_diff": 2.5222552054060543e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "nav_ann",
+   "main": 10.6615,
+   "second": 10.661513483339725,
+   "abs_diff": 1.3483339724729149e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "nav_mdd",
+   "main": -23.6485,
+   "second": -23.648489140698747,
+   "abs_diff": 1.0859301251997522e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "vs_h20915_price_diff",
+   "main": -5.6778,
+   "second": -5.677757274799999,
+   "abs_diff": 4.272520000103697e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "vs_h20915_price_te",
+   "main": 14.9595,
+   "second": 14.959485894658867,
+   "abs_diff": 1.4105341133330285e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -6.079,
+   "second": -6.078986756196514,
+   "abs_diff": 1.3243803485885053e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "own_td",
+   "main": -1.3065,
+   "second": -1.3065127581082026,
+   "abs_diff": 1.2758108202559626e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "own_te",
+   "main": 1.7873,
+   "second": 1.7873092051972799,
+   "abs_diff": 9.205197279760213e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "own_mid_td",
+   "main": -1.694,
+   "second": -1.6939657715427048,
+   "abs_diff": 3.422845729517121e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "own_mid_te",
+   "main": 0.2238,
+   "second": 0.22384359474616086,
+   "abs_diff": 4.359474616086323e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W2",
+   "metric": "premium_mean",
+   "main": -0.1358,
+   "second": -0.1357780439466205,
+   "abs_diff": 2.1956053379512674e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "price_ann",
+   "main": 4.3453,
+   "second": 4.345328391332459,
+   "abs_diff": 2.83913324592433e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "price_mdd",
+   "main": -26.7327,
+   "second": -26.732673267326625,
+   "abs_diff": 2.6732673376272942e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "nav_ann",
+   "main": 4.5867,
+   "second": 4.586698322019833,
+   "abs_diff": 1.6779801672583972e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "nav_mdd",
+   "main": -27.278,
+   "second": -27.277984304006576,
+   "abs_diff": 1.5695993422326637e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "vs_h20915_price_diff",
+   "main": -11.8371,
+   "second": -11.83711852075966,
+   "abs_diff": 1.8520759660134445e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "vs_h20915_price_te",
+   "main": 14.9531,
+   "second": 14.953110838850616,
+   "abs_diff": 1.0838850617034268e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -11.9913,
+   "second": -11.991286966985593,
+   "abs_diff": 1.3033014408136978e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "own_td",
+   "main": -1.6728,
+   "second": -1.6727635287312026,
+   "abs_diff": 3.647126879746665e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "own_te",
+   "main": 1.9948,
+   "second": 1.9947790995868686,
+   "abs_diff": 2.0900413131297313e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "own_mid_td",
+   "main": -1.8138,
+   "second": -1.8137646572642163,
+   "abs_diff": 3.5342735783761015e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "own_mid_te",
+   "main": 0.2519,
+   "second": 0.25186887653264656,
+   "abs_diff": 3.11234673534555e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "index_excess",
+   "main": 10.3338,
+   "second": 10.333838779649597,
+   "abs_diff": 3.8779649596420995e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "159920",
+   "window": "W3",
+   "metric": "premium_mean",
+   "main": 0.2541,
+   "second": 0.2540541625634354,
+   "abs_diff": 4.583743656461081e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "price_ann",
+   "main": 12.8769,
+   "second": 12.87692283068651,
+   "abs_diff": 2.283068651109943e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "price_mdd",
+   "main": -24.6717,
+   "second": -24.671669793620964,
+   "abs_diff": 3.0206379037167608e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "nav_ann",
+   "main": 12.8754,
+   "second": 12.875387928819704,
+   "abs_diff": 1.207118029711296e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "nav_mdd",
+   "main": -25.0588,
+   "second": -25.05876821814773,
+   "abs_diff": 3.178185227170616e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "vs_h20915_price_diff",
+   "main": -2.894,
+   "second": -2.8939745249790816,
+   "abs_diff": 2.5475020918541702e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "vs_h20915_price_te",
+   "main": 4.0323,
+   "second": 4.032279498804768,
+   "abs_diff": 2.0501195232114355e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -3.3114,
+   "second": -3.3113691711584847,
+   "abs_diff": 3.082884151517362e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "own_td",
+   "main": -2.8955,
+   "second": -2.895509426845888,
+   "abs_diff": 9.42684588789433e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "own_te",
+   "main": 2.7038,
+   "second": 2.703755091244625,
+   "abs_diff": 4.490875537532801e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "own_mid_td",
+   "main": -3.3129,
+   "second": -3.312904073025291,
+   "abs_diff": 4.073025291262411e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "own_mid_te",
+   "main": 0.9195,
+   "second": 0.9194997872457771,
+   "abs_diff": 2.127542229057866e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "index_excess",
+   "main": 8.4893,
+   "second": 8.489338479591414,
+   "abs_diff": 3.847959141367596e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "excess_vs_159920",
+   "main": 7.5045,
+   "second": 7.504493727006989,
+   "abs_diff": 6.2729930112581656e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "retention",
+   "main": 0.88399,
+   "second": 0.8839904010245302,
+   "abs_diff": 4.010245301389048e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W1",
+   "metric": "premium_mean",
+   "main": 0.162,
+   "second": 0.1620164484495788,
+   "abs_diff": 1.64484495787931e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "price_ann",
+   "main": 12.9674,
+   "second": 12.967394980548196,
+   "abs_diff": 5.019451803534025e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "price_mdd",
+   "main": -17.7773,
+   "second": -17.777289748896674,
+   "abs_diff": 1.0251103326197608e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "nav_ann",
+   "main": 13.06,
+   "second": 13.059963603868674,
+   "abs_diff": 3.639613132655484e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "nav_mdd",
+   "main": -16.528,
+   "second": -16.527954931589107,
+   "abs_diff": 4.506841089124691e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "vs_h20915_price_diff",
+   "main": -2.9818,
+   "second": -2.9818209091861503,
+   "abs_diff": 2.0909186150497305e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "vs_h20915_price_te",
+   "main": 3.8218,
+   "second": 3.821773869252845,
+   "abs_diff": 2.613074715496211e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -3.3831,
+   "second": -3.3830503905826648,
+   "abs_diff": 4.960941733544999e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "own_td",
+   "main": -2.8893,
+   "second": -2.8892522858656733,
+   "abs_diff": 4.7714134326692914e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "own_te",
+   "main": 1.9786,
+   "second": 1.978601642933267,
+   "abs_diff": 1.6429332669876118e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "own_mid_td",
+   "main": -3.2905,
+   "second": -3.2904817672621878,
+   "abs_diff": 1.823273781242918e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "own_mid_te",
+   "main": 0.8705,
+   "second": 0.8705053682810925,
+   "abs_diff": 5.368281092432703e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "excess_vs_159920",
+   "main": 2.6959,
+   "second": 2.695936365613849,
+   "abs_diff": 3.636561384912085e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "retention",
+   "main": 0.84874,
+   "second": 0.8487401385575621,
+   "abs_diff": 1.3855756209046888e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W2",
+   "metric": "premium_mean",
+   "main": 0.0523,
+   "second": 0.052260561776590615,
+   "abs_diff": 3.943822340938402e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "price_ann",
+   "main": 13.0481,
+   "second": 13.048128669921578,
+   "abs_diff": 2.866992157812831e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "price_mdd",
+   "main": -17.7773,
+   "second": -17.777289748896674,
+   "abs_diff": 1.0251103326197608e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "nav_ann",
+   "main": 13.0293,
+   "second": 13.029302916690376,
+   "abs_diff": 2.916690377219311e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "nav_mdd",
+   "main": -16.528,
+   "second": -16.527954931589107,
+   "abs_diff": 4.506841089124691e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "vs_h20915_price_diff",
+   "main": -3.1343,
+   "second": -3.134318242170542,
+   "abs_diff": 1.8242170541693525e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "vs_h20915_price_te",
+   "main": 3.9326,
+   "second": 3.9326364270270773,
+   "abs_diff": 3.642702707740142e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -3.2885,
+   "second": -3.2884866883964747,
+   "abs_diff": 1.331160352524563e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "own_td",
+   "main": -3.1531,
+   "second": -3.1531439954017415,
+   "abs_diff": 4.3995401741714346e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "own_te",
+   "main": 2.1339,
+   "second": 2.1339327086531634,
+   "abs_diff": 3.270865316329363e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "own_mid_td",
+   "main": -3.3073,
+   "second": -3.3073124416276745,
+   "abs_diff": 1.2441627674331102e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "own_mid_te",
+   "main": 0.7779,
+   "second": 0.7778610985953158,
+   "abs_diff": 3.890140468421066e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "index_excess",
+   "main": 10.3338,
+   "second": 10.333838779649597,
+   "abs_diff": 3.8779649596420995e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "excess_vs_159920",
+   "main": 8.7028,
+   "second": 8.702800278589118,
+   "abs_diff": 2.785891179968303e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "retention",
+   "main": 0.842165,
+   "second": 0.8421652847659595,
+   "abs_diff": 2.847659594795715e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513530",
+   "window": "W3",
+   "metric": "premium_mean",
+   "main": 0.2015,
+   "second": 0.2015003362710278,
+   "abs_diff": 3.3627102780098284e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "price_ann",
+   "main": 17.1474,
+   "second": 17.14737395732535,
+   "abs_diff": 2.6042674651449715e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "price_mdd",
+   "main": -16.388,
+   "second": -16.387967812873548,
+   "abs_diff": 3.2187126453919745e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "nav_ann",
+   "main": 17.4803,
+   "second": 17.48026731148662,
+   "abs_diff": 3.2688513378786865e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "nav_mdd",
+   "main": -16.0883,
+   "second": -16.088250625545207,
+   "abs_diff": 4.937445479313851e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "vs_h20915_price_diff",
+   "main": -2.8407,
+   "second": -2.8406544315077387,
+   "abs_diff": 4.5568492261338633e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "vs_h20915_price_te",
+   "main": 8.0584,
+   "second": 8.058374164918067,
+   "abs_diff": 2.5835081933323067e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -3.4016,
+   "second": -3.4016409525123192,
+   "abs_diff": 4.0952512319059053e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "index_excess",
+   "main": 7.4436,
+   "second": 7.443627319246793,
+   "abs_diff": 2.731924679277853e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "excess_vs_159920",
+   "main": 6.1163,
+   "second": 6.116253043452269,
+   "abs_diff": 4.69565477310141e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "retention",
+   "main": 0.821676,
+   "second": 0.8216764194571688,
+   "abs_diff": 4.1945716888758255e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W1",
+   "metric": "premium_mean",
+   "main": 0.3448,
+   "second": 0.3447751177277952,
+   "abs_diff": 2.488227220481809e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "price_ann",
+   "main": 15.298,
+   "second": 15.29800001334598,
+   "abs_diff": 1.334598032087797e-08,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "price_mdd",
+   "main": -16.388,
+   "second": -16.387967812873548,
+   "abs_diff": 3.2187126453919745e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "nav_ann",
+   "main": 15.5851,
+   "second": 15.585094421526735,
+   "abs_diff": 5.578473265543948e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "nav_mdd",
+   "main": -16.0883,
+   "second": -16.088250625545207,
+   "abs_diff": 4.937445479313851e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "vs_h20915_price_diff",
+   "main": -0.6512,
+   "second": -0.6512158763883669,
+   "abs_diff": 1.5876388366864447e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "vs_h20915_price_te",
+   "main": 7.8743,
+   "second": 7.874284814813868,
+   "abs_diff": 1.5185186131638773e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -1.0524,
+   "second": -1.0524453577848814,
+   "abs_diff": 4.535778488135023e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "excess_vs_159920",
+   "main": 5.0265,
+   "second": 5.0265413984116325,
+   "abs_diff": 4.139841163208757e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "retention",
+   "main": 1.582466,
+   "second": 1.5824659281161542,
+   "abs_diff": 7.188384576473084e-08,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W2",
+   "metric": "premium_mean",
+   "main": 0.0675,
+   "second": 0.06753112646900179,
+   "abs_diff": 3.112646900178817e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "price_ann",
+   "main": 17.1474,
+   "second": 17.14737395732535,
+   "abs_diff": 2.6042674651449715e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "price_mdd",
+   "main": -16.388,
+   "second": -16.387967812873548,
+   "abs_diff": 3.2187126453919745e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "nav_ann",
+   "main": 17.4803,
+   "second": 17.48026731148662,
+   "abs_diff": 3.2688513378786865e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "nav_mdd",
+   "main": -16.0883,
+   "second": -16.088250625545207,
+   "abs_diff": 4.937445479313851e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "vs_h20915_price_diff",
+   "main": -2.8407,
+   "second": -2.8406544315077387,
+   "abs_diff": 4.5568492261338633e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "vs_h20915_price_te",
+   "main": 8.0584,
+   "second": 8.058374164918067,
+   "abs_diff": 2.5835081933323067e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -3.4016,
+   "second": -3.4016409525123192,
+   "abs_diff": 4.0952512319059053e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "index_excess",
+   "main": 7.4436,
+   "second": 7.443627319246793,
+   "abs_diff": 2.731924679277853e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "excess_vs_159920",
+   "main": 6.1163,
+   "second": 6.116253043452269,
+   "abs_diff": 4.69565477310141e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "retention",
+   "main": 0.821676,
+   "second": 0.8216764194571688,
+   "abs_diff": 4.1945716888758255e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513630",
+   "window": "W3",
+   "metric": "premium_mean",
+   "main": 0.3448,
+   "second": 0.3447751177277952,
+   "abs_diff": 2.488227220481809e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "price_ann",
+   "main": 2.9323,
+   "second": 2.93228963105967,
+   "abs_diff": 1.0368940329907872e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "price_mdd",
+   "main": -38.0502,
+   "second": -38.050244707252446,
+   "abs_diff": 4.4707252449427415e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "nav_ann",
+   "main": 2.9641,
+   "second": 2.964063196911826,
+   "abs_diff": 3.680308817433087e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "nav_mdd",
+   "main": -38.8911,
+   "second": -38.89113681794246,
+   "abs_diff": 3.68179424583559e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "vs_h20915_price_diff",
+   "main": -7.9472,
+   "second": -7.94715385832736,
+   "abs_diff": 4.614167263916613e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "vs_h20915_price_te",
+   "main": 9.884,
+   "second": 9.883973146135034,
+   "abs_diff": 2.6853864966369656e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -8.0626,
+   "second": -8.06259569435117,
+   "abs_diff": 4.305648829472375e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "index_excess",
+   "main": 11.0329,
+   "second": 11.032889956221737,
+   "abs_diff": 1.0043778262414094e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "excess_vs_159920",
+   "main": 4.8436,
+   "second": 4.843571313989314,
+   "abs_diff": 2.8686010685952112e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "retention",
+   "main": 0.439012,
+   "second": 0.439012020713385,
+   "abs_diff": 2.0713385007198326e-08,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W1",
+   "metric": "premium_mean",
+   "main": -0.1024,
+   "second": -0.10242893809244355,
+   "abs_diff": 2.893809244354506e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "price_ann",
+   "main": 16.5057,
+   "second": 16.50570406244496,
+   "abs_diff": 4.062444958208289e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "price_mdd",
+   "main": -15.3589,
+   "second": -15.358931552587707,
+   "abs_diff": 3.155258770703995e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "nav_ann",
+   "main": 16.991,
+   "second": 16.99101980529225,
+   "abs_diff": 1.9805292250651974e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "nav_mdd",
+   "main": -15.0274,
+   "second": -15.027413191560058,
+   "abs_diff": 1.3191560057634888e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "vs_h20915_price_diff",
+   "main": 0.5565,
+   "second": 0.5564881727106119,
+   "abs_diff": 1.1827289388088857e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "vs_h20915_price_te",
+   "main": 6.0,
+   "second": 5.999980516085983,
+   "abs_diff": 1.9483914017293102e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "vs_h20914mid_price_diff",
+   "main": 0.1553,
+   "second": 0.15525869131409742,
+   "abs_diff": 4.130868590257464e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "excess_vs_159920",
+   "main": 6.2342,
+   "second": 6.234245447510611,
+   "abs_diff": 4.544751061086316e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "retention",
+   "main": 1.962678,
+   "second": 1.962677759167813,
+   "abs_diff": 2.40832186859663e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W2",
+   "metric": "premium_mean",
+   "main": -0.1121,
+   "second": -0.11211864716838969,
+   "abs_diff": 1.8647168389687718e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "price_ann",
+   "main": 11.3689,
+   "second": 11.368946043651462,
+   "abs_diff": 4.604365146221312e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "price_mdd",
+   "main": -17.2522,
+   "second": -17.2522349737539,
+   "abs_diff": 3.4973753901823557e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "nav_ann",
+   "main": 11.6278,
+   "second": 11.627848209434566,
+   "abs_diff": 4.820943456529392e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "nav_mdd",
+   "main": -16.8716,
+   "second": -16.87157711410552,
+   "abs_diff": 2.2885894480850766e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "vs_h20915_price_diff",
+   "main": -4.8135,
+   "second": -4.813500868440657,
+   "abs_diff": 8.68440656276448e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "vs_h20915_price_te",
+   "main": 6.6237,
+   "second": 6.623717410420695,
+   "abs_diff": 1.7410420694474738e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -4.9677,
+   "second": -4.96766931466659,
+   "abs_diff": 3.068533341021862e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "index_excess",
+   "main": 10.3338,
+   "second": 10.333838779649597,
+   "abs_diff": 3.8779649596420995e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "excess_vs_159920",
+   "main": 7.0236,
+   "second": 7.023617652319003,
+   "abs_diff": 1.765231900296982e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "retention",
+   "main": 0.679672,
+   "second": 0.6796716885259132,
+   "abs_diff": 3.1147408685594513e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513690",
+   "window": "W3",
+   "metric": "premium_mean",
+   "main": 0.1534,
+   "second": 0.15339302399064977,
+   "abs_diff": 6.97600935023468e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "price_ann",
+   "main": 7.4132,
+   "second": 7.413230100733625,
+   "abs_diff": 3.0100733625637588e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "price_mdd",
+   "main": -18.0362,
+   "second": -18.03623503507036,
+   "abs_diff": 3.503507035773623e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "nav_ann",
+   "main": 7.7456,
+   "second": 7.745581422000192,
+   "abs_diff": 1.857799980786723e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "nav_mdd",
+   "main": -16.7183,
+   "second": -16.718328974702036,
+   "abs_diff": 2.897470203677699e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "vs_h20915_price_diff",
+   "main": -3.2603,
+   "second": -3.260251666588654,
+   "abs_diff": 4.8333411346135335e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "vs_h20915_price_te",
+   "main": 3.8974,
+   "second": 3.897350774839728,
+   "abs_diff": 4.922516027239254e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -4.2765,
+   "second": -4.2765325847935465,
+   "abs_diff": 3.258479354606436e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "own_td",
+   "main": -2.9279,
+   "second": -2.9279003453220875,
+   "abs_diff": 3.453220873694818e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "own_te",
+   "main": 2.244,
+   "second": 2.2439721145225127,
+   "abs_diff": 2.7885477487554766e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "own_mid_td",
+   "main": -3.9442,
+   "second": -3.94418126352698,
+   "abs_diff": 1.8736473019753674e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "own_mid_te",
+   "main": 1.3419,
+   "second": 1.3418597289041299,
+   "abs_diff": 4.0271095870236806e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "index_excess",
+   "main": 4.0177,
+   "second": 4.017669787909095,
+   "abs_diff": 3.0212090904591093e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "excess_vs_159920",
+   "main": 1.9497,
+   "second": 1.9496561638916665,
+   "abs_diff": 4.383610833347262e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "retention",
+   "main": 0.48527,
+   "second": 0.4852703847785163,
+   "abs_diff": 3.847785163269002e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W1",
+   "metric": "premium_mean",
+   "main": 0.1036,
+   "second": 0.10355839986546281,
+   "abs_diff": 4.160013453718969e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "price_ann",
+   "main": 11.7466,
+   "second": 11.746612722239202,
+   "abs_diff": 1.2722239201679031e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "price_mdd",
+   "main": -18.0362,
+   "second": -18.03623503507036,
+   "abs_diff": 3.503507035773623e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "nav_ann",
+   "main": 12.1401,
+   "second": 12.140084686847196,
+   "abs_diff": 1.5313152804452557e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "nav_mdd",
+   "main": -16.7183,
+   "second": -16.718328974702036,
+   "abs_diff": 2.897470203677699e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "vs_h20915_price_diff",
+   "main": -4.2026,
+   "second": -4.202603167495145,
+   "abs_diff": 3.167495144396071e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "vs_h20915_price_te",
+   "main": 3.6395,
+   "second": 3.6395450320544858,
+   "abs_diff": 4.503205448580516e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -4.6038,
+   "second": -4.603832648891659,
+   "abs_diff": 3.2648891659547985e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "own_td",
+   "main": -3.8091,
+   "second": -3.8091312028871505,
+   "abs_diff": 3.120288715052766e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "own_te",
+   "main": 2.2189,
+   "second": 2.218861108907195,
+   "abs_diff": 3.889109280530434e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "own_mid_td",
+   "main": -4.2104,
+   "second": -4.210360684283665,
+   "abs_diff": 3.931571633497555e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "own_mid_te",
+   "main": 1.3688,
+   "second": 1.368785853645209,
+   "abs_diff": 1.414635479091153e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "excess_vs_159920",
+   "main": 1.4752,
+   "second": 1.4751541073048546,
+   "abs_diff": 4.589269514543304e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "retention",
+   "main": 0.464411,
+   "second": 0.46441099923462065,
+   "abs_diff": 7.65379370992747e-10,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W2",
+   "metric": "premium_mean",
+   "main": -0.0218,
+   "second": -0.021756034912838434,
+   "abs_diff": 4.3965087161566135e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "price_ann",
+   "main": 7.4132,
+   "second": 7.413230100733625,
+   "abs_diff": 3.0100733625637588e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "price_mdd",
+   "main": -18.0362,
+   "second": -18.03623503507036,
+   "abs_diff": 3.503507035773623e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "nav_ann",
+   "main": 7.7456,
+   "second": 7.745581422000192,
+   "abs_diff": 1.857799980786723e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "nav_mdd",
+   "main": -16.7183,
+   "second": -16.718328974702036,
+   "abs_diff": 2.897470203677699e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "vs_h20915_price_diff",
+   "main": -3.2603,
+   "second": -3.260251666588654,
+   "abs_diff": 4.8333411346135335e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "vs_h20915_price_te",
+   "main": 3.8974,
+   "second": 3.897350774839728,
+   "abs_diff": 4.922516027239254e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "vs_h20914mid_price_diff",
+   "main": -4.2765,
+   "second": -4.2765325847935465,
+   "abs_diff": 3.258479354606436e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "own_td",
+   "main": -2.9279,
+   "second": -2.9279003453220875,
+   "abs_diff": 3.453220873694818e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "own_te",
+   "main": 2.244,
+   "second": 2.2439721145225127,
+   "abs_diff": 2.7885477487554766e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "own_mid_td",
+   "main": -3.9442,
+   "second": -3.94418126352698,
+   "abs_diff": 1.8736473019753674e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "own_mid_te",
+   "main": 1.3419,
+   "second": 1.3418597289041299,
+   "abs_diff": 4.0271095870236806e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "index_excess",
+   "main": 4.0177,
+   "second": 4.017669787909095,
+   "abs_diff": 3.0212090904591093e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "excess_vs_159920",
+   "main": 1.9497,
+   "second": 1.9496561638916665,
+   "abs_diff": 4.383610833347262e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "retention",
+   "main": 0.48527,
+   "second": 0.4852703847785163,
+   "abs_diff": 3.847785163269002e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513820",
+   "window": "W3",
+   "metric": "premium_mean",
+   "main": 0.1036,
+   "second": 0.10355839986546281,
+   "abs_diff": 4.160013453718969e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "price_ann",
+   "main": 18.8737,
+   "second": 18.873685617109448,
+   "abs_diff": 1.4382890551445371e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "price_mdd",
+   "main": -18.8679,
+   "second": -18.867924528301906,
+   "abs_diff": 2.452830190691202e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "nav_ann",
+   "main": 19.126,
+   "second": 19.12599212091606,
+   "abs_diff": 7.879083941730869e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "nav_mdd",
+   "main": -18.4145,
+   "second": -18.414467697907135,
+   "abs_diff": 3.230209286542163e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "vs_h20915_price_diff",
+   "main": 1.5195,
+   "second": 1.5194500006990186,
+   "abs_diff": 4.999930098148475e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "vs_h20915_price_te",
+   "main": 8.3759,
+   "second": 8.37591819201987,
+   "abs_diff": 1.8192019870966192e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "vs_h20914mid_price_diff",
+   "main": 0.8882,
+   "second": 0.888233217096035,
+   "abs_diff": 3.321709603498757e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "index_excess",
+   "main": 4.9525,
+   "second": 4.952515877906527,
+   "abs_diff": 1.587790652735066e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "excess_vs_159920",
+   "main": 7.8888,
+   "second": 7.8887642673622915,
+   "abs_diff": 3.573263770828561e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "retention",
+   "main": 1.59288,
+   "second": 1.592880156640092,
+   "abs_diff": 1.5664009200833107e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W1",
+   "metric": "premium_mean",
+   "main": 0.2668,
+   "second": 0.26680178570506474,
+   "abs_diff": 1.785705064760723e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "price_ann",
+   "main": 17.1531,
+   "second": 17.153146570862464,
+   "abs_diff": 4.657086246595554e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "price_mdd",
+   "main": -18.8679,
+   "second": -18.867924528301906,
+   "abs_diff": 2.452830190691202e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "nav_ann",
+   "main": 17.6375,
+   "second": 17.63747379895615,
+   "abs_diff": 2.620104384831734e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "nav_mdd",
+   "main": -18.4145,
+   "second": -18.414467697907135,
+   "abs_diff": 3.230209286542163e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "vs_h20915_price_diff",
+   "main": 1.2039,
+   "second": 1.203930681128118,
+   "abs_diff": 3.0681128118104084e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "vs_h20915_price_te",
+   "main": 8.4912,
+   "second": 8.491165938517856,
+   "abs_diff": 3.406148214324389e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "vs_h20914mid_price_diff",
+   "main": 0.8027,
+   "second": 0.8027011997316036,
+   "abs_diff": 1.1997316036183037e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "index_excess",
+   "main": 3.1764,
+   "second": 3.176397866837788,
+   "abs_diff": 2.1331622122033878e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "excess_vs_159920",
+   "main": 6.8817,
+   "second": 6.881687955928117,
+   "abs_diff": 1.2044071882932883e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "retention",
+   "main": 2.166507,
+   "second": 2.166506918977084,
+   "abs_diff": 8.10229163761278e-08,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W2",
+   "metric": "premium_mean",
+   "main": 0.0115,
+   "second": 0.011489880607778192,
+   "abs_diff": 1.0119392221808257e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "price_ann",
+   "main": 18.8737,
+   "second": 18.873685617109448,
+   "abs_diff": 1.4382890551445371e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "price_mdd",
+   "main": -18.8679,
+   "second": -18.867924528301906,
+   "abs_diff": 2.452830190691202e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "nav_ann",
+   "main": 19.126,
+   "second": 19.12599212091606,
+   "abs_diff": 7.879083941730869e-06,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "nav_mdd",
+   "main": -18.4145,
+   "second": -18.414467697907135,
+   "abs_diff": 3.230209286542163e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "vs_h20915_price_diff",
+   "main": 1.5195,
+   "second": 1.5194500006990186,
+   "abs_diff": 4.999930098148475e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "vs_h20915_price_te",
+   "main": 8.3759,
+   "second": 8.37591819201987,
+   "abs_diff": 1.8192019870966192e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "vs_h20914mid_price_diff",
+   "main": 0.8882,
+   "second": 0.888233217096035,
+   "abs_diff": 3.321709603498757e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "index_excess",
+   "main": 4.9525,
+   "second": 4.952515877906527,
+   "abs_diff": 1.587790652735066e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "excess_vs_159920",
+   "main": 7.8888,
+   "second": 7.8887642673622915,
+   "abs_diff": 3.573263770828561e-05,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "retention",
+   "main": 1.59288,
+   "second": 1.592880156640092,
+   "abs_diff": 1.5664009200833107e-07,
+   "within_rounding": true
+  },
+  {
+   "code": "513920",
+   "window": "W3",
+   "metric": "premium_mean",
+   "main": 0.2668,
+   "second": 0.26680178570506474,
+   "abs_diff": 1.785705064760723e-06,
+   "within_rounding": true
+  }
+ ]
+}
