@@ -25,11 +25,11 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      # 本任务是 macro-cn/us/hk.json 的唯一生产者；market-cycle.json 只由 market-cycle.yml 生产（2026-12-01 去重，TODO 3.5）
       - name: Fetch FRED / Yahoo / Eastmoney data
         run: |
           node scripts/macro-snapshot.mjs
           node scripts/index-snapshot.mjs
-          node scripts/market-cycle-snapshot.mjs
           node scripts/macro-posture.mjs || echo "::warning::Macro posture refresh failed"
           node scripts/macro-posture-research.mjs || echo "::warning::Macro posture candidates refresh failed"
           node scripts/macro-posture-market.mjs || echo "::warning::Macro posture market refresh failed"
@@ -82,7 +82,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add public/data/macro-us.json public/data/macro-cn.json public/data/macro-hk.json public/data/index-history.json public/data/market-cycle.json public/data/macro-posture.json public/data/macro-posture-candidates.json data-raw/macro-posture-vintages/ data-raw/macro-posture-vintage-history/ public/data/macro-posture-market.json data-raw/macro-posture-market/ public/data/macro-posture-daily.json data-raw/macro-posture-daily/ public/data/market-radar.json public/data/market-radar-summary.json public/data/combined-strategy.json data-raw/market-radar/ public/data/vol-target-shadow.json public/data/late-cycle-shadow.json public/data/defensive-tilt-shadow.json data-raw/defensive-tilt-shadow/ public/data/sector-rotation-shadow.json data-raw/sector-rotation-shadow/ public/data/style-rotation-shadow.json data-raw/style-rotation-shadow/
+          git add public/data/macro-us.json public/data/macro-cn.json public/data/macro-hk.json public/data/index-history.json public/data/macro-posture.json public/data/macro-posture-candidates.json data-raw/macro-posture-vintages/ data-raw/macro-posture-vintage-history/ public/data/macro-posture-market.json data-raw/macro-posture-market/ public/data/macro-posture-daily.json data-raw/macro-posture-daily/ public/data/market-radar.json public/data/market-radar-summary.json public/data/combined-strategy.json data-raw/market-radar/ public/data/vol-target-shadow.json public/data/late-cycle-shadow.json public/data/defensive-tilt-shadow.json data-raw/defensive-tilt-shadow/ public/data/sector-rotation-shadow.json data-raw/sector-rotation-shadow/ public/data/style-rotation-shadow.json data-raw/style-rotation-shadow/
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
