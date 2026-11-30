@@ -8,7 +8,8 @@ import { monthAfter } from './late-cycle-shadow.mjs'
 import { closeAt } from './sector-rotation-shadow.mjs'
 
 export const SHADOW_SINCE = '2026-12'
-export const SHADOW_UNTIL = '2027-11'
+// L-107（2026-11-30）：判定放在 36 / 60 个月，影子续记到最后一个判定时点（原定 2027-11）
+export const SHADOW_UNTIL = '2031-11'
 export const LOOKBACK = 12
 export const TOP = 2
 

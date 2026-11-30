@@ -6,7 +6,8 @@
 import { INDUSTRIES, monthAfter } from './late-cycle-shadow.mjs'
 
 export const SHADOW_SINCE = '2026-12'
-export const SHADOW_UNTIL = '2027-11'
+// L-107（2026-11-30）：判定放在 36 / 60 个月，影子续记到最后一个判定时点（原定 2027-11）
+export const SHADOW_UNTIL = '2031-11'
 export const SYMBOLS = ['SPY', 'XLP', 'XLV', 'XLU', 'USMV', 'SPLV']
 export const P1_ETFS = ['XLP', 'XLV', 'XLU']
 export const TILT = 0.3

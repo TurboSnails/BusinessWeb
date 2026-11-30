@@ -44,6 +44,7 @@ import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
+import CrossMarketComboStudy from '../features/strategy-lab/CrossMarketComboStudy'
 import DrawdownControlStudy from '../features/strategy-lab/DrawdownControlStudy'
 import SellInMayIntlStudy from '../features/strategy-lab/SellInMayIntlStudy'
 import CnUsAllocationStudy from '../features/strategy-lab/CnUsAllocationStudy'
@@ -194,6 +195,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-spx-qqq-tilt', tab: 'vol', group: 'lever', title: '股票部分 30% 大盘成长倾斜，与深度回调后有限加杠杆（1.3 倍）', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '成长倾斜的波动、回撤几乎和大盘一样（17.95% 对 17.96%，−83.7% 对 −84.1%），没降波动；回调后加到 1.3 倍回撤更深、风险调整后更差。代用品比纳指 100 温和，不能直接外推。两个都不通过，不改仓位规则。', Component: SpxQqqTiltStudy },
   { id: 'lab-trend-momentum', tab: 'rotate', group: 'multi', title: '多资产趋势 + 动量轮动（美股、海外股、国债、黄金）', date: '2026-11-26', status: 'fail', statusText: '不通过（不稳定）', summary: '大熊市里明显少亏、时机显著；但趋势 + 动量晚一个月执行就变差，只看趋势 2010 年后一直落后。不新开页签，方案不变。', Component: TrendMomentumStudy },
   { id: 'lab-country-momentum', tab: 'rotate', group: 'country', title: '跨国动量轮动：美国与海外之间切换', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '美国 / 海外二选一和各持一半打平；挑最强 5 个市场 2001 年后反而更差；2014 年后只持有美国最好。方案不轮动。', Component: CountryMomentumStudy },
+  { id: 'lab-cross-market-combo', tab: 'rotate', group: 'country', title: 'A 股、港股、美股各拿一块已检验过的策略合在一起，能不能明显少亏？', date: '2026-11-30', status: 'fail', statusText: '不通过（少亏不够明显）', summary: '人民币计，2014-12 至 2026-10 美股 v2.2、港股高股息、A 股五月卖出三块等分年化 9.92%、回撤 −19.59%；按波动分配 9.58% / −15.06%；三个市场指数等分 7.68% / −23.59%。多赚又少亏，但回撤只浅 4.0 / 8.5 个百分点（门槛 10），不通过；一直持有标普人民币 13.09% / −18.44% 仍更好。少亏的部分约一半来自跨市场分散，多赚几乎全靠港股高股息，v2.2 这 12 年是拖累；2020 年 3 月急跌三地一起跌，组合没帮上忙。', Component: CrossMarketComboStudy },
   { id: 'lab-range-compression', tab: 'cn', group: 'timing', title: '缩量横盘突破：「横有多长，竖有多高」', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '严格口径（40 日窄幅+缩量再突破）在 15 个中证指数上几乎无信号；「横越久涨越多」相关为负。放宽后全期好看但 2019 起踏空。不改规则。', Component: RangeCompressionStudy },
   { id: 'lab-liquidity-defense', tab: 'cn', group: 'timing', title: 'A 股流动性踩踏防守：跌停潮、冲击成本飙升时减仓', date: '2026-11-28', status: 'partial', statusText: '部分成立', summary: '跌停潮出现就减到半仓一个月：夏普 0.485 → 0.549、最大回撤 −72% → −59%，两段都有效，但时机检验不显著；冲击成本写法不稳定。不改仓位规则。', Component: LiquidityDefenseStudy },
   { id: 'lab-divergent-cn-timing', tab: 'cn', group: 'timing', title: 'A 股择时按专长分工：急跌、慢熊、泡沫各交给擅长的信号', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '发散后没有找到更好的：跌停潮 + 12 个月动量 + 成交额翻倍合成后，沪深 300 全收益 2006–2023 年夏普 0.411 / 0.427，低于满仓 0.430，更低于跌停潮单项 0.514；动量和成交额两条腿在 A 股本身是负贡献。C1 不通过、C2 部分成立。探索里只有「高波动减仓」看起来有用（事后拆出，待前推）。不改仓位规则。', Component: DivergentCnTimingStudy },
