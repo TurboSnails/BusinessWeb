@@ -114,7 +114,7 @@ async function fetchEastmoneyBars({ secid, code, market, fetchImpl, today }) {
 }
 
 async function fetchEastmoneyHkBars({ code, fetchImpl, today }) {
-  return fetchEastmoneyBars({ secid: `116.${String(code).padStart(5, '0')}`, code, market: 116, fetchImpl, today })
+  return fetchEastmoneyBars({ secid: toEastmoneySecid({ market: 'hk', code: String(code) }), code, market: 116, fetchImpl, today })
 }
 
 async function fetchEastmoneyCnBars({ code, fetchImpl, today }) {

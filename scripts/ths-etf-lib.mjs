@@ -3,6 +3,7 @@
 // 价格为 T 日场内收盘价（腾讯行情带时间戳 / 东方财富日 K，均带日期）。这是按份额变化推算的资金，不代表一定是某类资金。
 import { inflateRawSync } from 'node:zlib'
 import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
+import { cnExchangeOf } from './lib/security-id.mjs'
 
 export const validDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s
 export const num = (x) => {
@@ -152,7 +153,7 @@ export function parseSzseRows(rows) {
 // 价格：腾讯 qt 批量（字段 3 现价、字段 30 时间戳 yyyymmddHHMMSS）；东方财富日 K（不复权）
 // ---------------------------------------------------------------------------
 export const tencentUrl = (codes) => `https://qt.gtimg.cn/q=${codes.map(c => `${marketOf(c)}${c}`).join(',')}`
-export const marketOf = (code) => (/^(5|6)/.test(code) ? 'sh' : 'sz')
+export const marketOf = (code) => (cnExchangeOf(code) === 'SH' ? 'sh' : 'sz') // 交易所规则见 scripts/lib/security-id.mjs
 /** 只接受时间戳日期 = date 且时间 ≥ 15:00 的收盘价。 */
 export function parseTencent(text, date) {
   const out = {}
