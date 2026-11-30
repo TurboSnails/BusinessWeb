@@ -100,15 +100,24 @@ function snapshotOf(company: Company | undefined, rating: string, p: ToolProgres
 }
 
 /** 一家候选可用的收盘价与条件价来源（纯计算，供提醒对话框与决策记录预填） */
-function alertContext(item: CandidateItem, company: Company | undefined, tools: ToolSources, today: string): { anchors: AnchorOption[]; price?: PriceObservation; currency: 'CNY' | 'HKD' | 'USD' } {
+function alertContext(item: CandidateItem, company: Company | undefined, tools: ToolSources, today: string): { anchors: AnchorOption[]; conflictNote?: string; price?: PriceObservation; currency: 'CNY' | 'HKD' | 'USD' } {
   const currency = VENUE_CURRENCY[venueOf(item.market)]
   const auto = autoDcfOf(item.market, item.code, tools)
   const refreshed = company?.marketRefresh?.tradability === 'unverified' ? undefined : company?.marketRefresh
   const reliable = company?.valuation ? valuationReliability(company.valuation, refreshed).ok : undefined
-  const anchors = anchorOptions({ valuation: company?.valuation, valuationReliable: reliable, autoDcf: auto })
   const observations = priceObservations({ venueCurrency: currency, autoDcf: auto, marketRefresh: company?.marketRefresh })
-  const wanted = anchors[0]?.currency ?? currency
-  return { anchors, currency, price: pickObservation(observations, wanted, today) ?? pickObservation(observations, observations[0]?.currency ?? currency, today) }
+  const price = pickObservation(observations, currency, today) ?? pickObservation(observations, observations[0]?.currency ?? currency, today)
+  const bundle = anchorOptions({
+    valuation: company?.valuation, valuationReliable: reliable, autoDcf: auto,
+    price: price?.price, today,
+  })
+  const wanted = bundle.options[0]?.currency ?? currency
+  return {
+    anchors: bundle.options,
+    conflictNote: bundle.conflictNote,
+    currency,
+    price: pickObservation(observations, wanted, today) ?? price,
+  }
 }
 
 const money4 = (n: number): string => n.toLocaleString('zh-CN', { maximumFractionDigits: 4 })
@@ -400,7 +409,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
         const d = describe(item)
         const ctx = alertContext(item, byKey.get(`${item.market}:${item.code}`), tools, today)
         return <CandidateAlertDialog key={alerting ?? ''} open onClose={() => setAlerting(null)} name={`${d.name || item.code} ${item.code}`} rule={item.alert}
-          anchors={ctx.anchors} price={ctx.price} currency={ctx.currency} cloud={state === 'synced' || state === 'syncing'} today={today} onSave={rule => onAlert(item, rule)} />
+          anchors={ctx.anchors} conflictNote={ctx.conflictNote} price={ctx.price} currency={ctx.currency} cloud={state === 'synced' || state === 'syncing'} today={today} onSave={rule => onAlert(item, rule)} />
       })()}
       {narrow
         ? <p className="cand-foot">点「展开」看备注、研究结论、估值与排序；备注 Enter 或点别处保存，Esc 放弃。仅为个人研究清单，不构成投资建议。</p>

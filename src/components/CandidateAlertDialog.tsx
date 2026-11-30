@@ -22,13 +22,15 @@ function optionsWith(anchors: AnchorOption[], rule: CandidateAlertRule | undefin
  * 候选公司的价位提醒：条件价从研究数据预填（每个来源写明日期），可改。
  * 触发时只在「今日待处理」提示复核，不是买卖信号。
  */
-export default function CandidateAlertDialog({ open, onClose, name, rule, anchors, price, currency, cloud, today, onSave }: {
+export default function CandidateAlertDialog({ open, onClose, name, rule, anchors, conflictNote, price, currency, cloud, today, onSave }: {
   open: boolean
   onClose: () => void
   name: string
   rule?: CandidateAlertRule
   /** 研究数据给出的条件价候选（悲观价、基准价、自动 DCF 买入参考价） */
   anchors: AnchorOption[]
+  /** 研究估值与自动 DCF 相对现价方向相反或分歧过大时的对账说明 */
+  conflictNote?: string
   /** 最新收盘价（显示用，也作为手动条件价的参照） */
   price?: PriceObservation
   /** 交易地币种，手动填写时使用 */
@@ -91,6 +93,7 @@ export default function CandidateAlertDialog({ open, onClose, name, rule, anchor
       <p className="alert-price">
         {price ? <>最新收盘价 {price.currency} {fmt(price.price)}<small>（{price.date}，{price.source}）</small></> : '暂无带日期的收盘价，保存后等行情更新再判断。'}
       </p>
+      {conflictNote && <p role="status" className="alert-note alert-note--warn">估值对账：{conflictNote}</p>}
       <fieldset className="alert-sources">
         <legend>条件价来源</legend>
         {options.map((a, n) => (

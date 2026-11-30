@@ -18,13 +18,18 @@ import { latestDecision } from '../features/candidates/store'
 import { useToolSources } from '../features/candidates/useToolSources'
 import { companySignals } from '../features/signals/companySignals'
 import { ownStage, researchStage } from '../features/signals/maturity'
-import { dcfOf, toolProgress } from '../features/candidates/links'
+import { autoDcfOf, dcfOf, toolProgress } from '../features/candidates/links'
 import SignalSummary from '../components/SignalSummary'
 import { localDay } from '../components/DecisionDialog'
 import { priceAnchorAge } from '../features/dcf/priceAnchor'
 import { buildDcfLink, dcfMarketOf } from '../features/dcf'
 import QuickDcf from '../components/QuickDcf'
 import { CompanyValuationDetail } from '../features/company-valuation/CompanyValuation'
+import { valuationReliability } from '../features/company-valuation/model'
+import { loadDraft } from '../features/comprehensive-valuation/draft'
+import { companyValuationSources } from '../features/valuation-reconcile/sources'
+import { reconcileValuations } from '../features/valuation-reconcile/reconcile'
+import ReconcileCard from '../features/valuation-reconcile/ReconcileCard'
 import { displayMissing } from '../utils/format'
 import { scenarioPriceText, type ScenarioPrice } from '../data/scenarioPrice'
 import { scrubMissing } from '../utils/scrubMissing'
@@ -255,6 +260,30 @@ export default function CompanyDetail(): JSX.Element {
     researchPrice: price,
     researchLabel,
   })
+  // 估值对账（TODO 4.1）：研究三情景 / 自动 DCF / 本人 DCF / 工作台 / 综合草稿，方向相反时进「信号分歧」
+  const today = localDay()
+  const autoDcf = autoDcfOf(company.market, company.code, tools)
+  const progress = toolProgress(company.market, company.code, tools)
+  const refreshedQuote = company.marketRefresh?.tradability === 'unverified' ? undefined : company.marketRefresh
+  const reliability = company.valuation ? valuationReliability(company.valuation, refreshedQuote) : null
+  const draft = typeof window !== 'undefined' ? loadDraft() : null
+  const valuationReconcile = reconcileValuations(
+    companyValuationSources({
+      company: { name: company.name, code: company.code },
+      valuation: company.valuation,
+      valuationUnreliable: reliability && !reliability.ok ? reliability.reasons.map(r => r.short).join('、') : null,
+      scenarios: researchScenarios,
+      scenariosAsOf: scenarioAsOf,
+      autoDcf,
+      dcfRecord: progress.dcf ? { price: progress.dcf.price, currency: progress.dcf.currency, savedAt: progress.dcf.savedAt } : undefined,
+      workbench: progress.valuation,
+      draft,
+    }),
+    { price, currency: quoteCurrency || company.marketRefresh?.currency || company.valuation?.currency || null, today },
+  )
+  const reconcileConflict = valuationReconcile.grade === 'conflict' || valuationReconcile.grade === 'wide'
+    ? valuationReconcile.summary
+    : undefined
 
   return scrubMissing(
     <Page variant="reading" className="rn-page cd-page">
@@ -307,7 +336,7 @@ export default function CompanyDetail(): JSX.Element {
         <CompanyDetailToc items={tocItems} root={mainRef.current} />
         <div className="cd-main" ref={mainRef}>
           <div id="cd-signals" data-cd-title="决策信号汇总">
-            <SignalSummary summary={signals} sources={{ rating: `评级依据：${researchLabel}`, scenario: researchLabel }} extraConflicts={[modelConflict, ratingConflict(company.rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, (() => { const p = toolProgress(company.market, company.code, tools); return !!(p.dcf || p.valuation) })())} />
+            <SignalSummary summary={signals} sources={{ rating: `评级依据：${researchLabel}`, scenario: researchLabel }} extraConflicts={[modelConflict, reconcileConflict, ratingConflict(company.rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
           </div>
           <CompanyChartSection
             market={company.market}
@@ -324,6 +353,7 @@ export default function CompanyDetail(): JSX.Element {
             }}
           />
           <ResearchNotice />
+          <ReconcileCard rec={valuationReconcile} />
           <CompanyValuationDetail company={company} />
           <div id="cd-quick-dcf" data-cd-title="快速 DCF（简版）">
             <QuickDcf market={company.market} code={company.code} name={company.name} price={dcfPrice} priceDate={priceAge?.date} />

@@ -31,6 +31,12 @@ describe('CandidateAlertDialog', () => {
     expect(screen.queryByText(/买入信号/)).toBeNull()
   })
 
+  it('研究与自动 DCF 相对现价方向相反时，顶部展示对账说明', () => {
+    render(<CandidateAlertDialog {...props} conflictNote="估值方向相反：研究估值高于现价，自动 DCF 低于现价" onSave={vi.fn()} />)
+    expect(screen.getByRole('status').textContent).toContain('估值对账')
+    expect(screen.getByRole('status').textContent).toContain('方向相反')
+  })
+
   it('保存时带上来源与研究版本；保存中按钮禁用，完成后关闭', async () => {
     let resolve!: () => void
     const onSave = vi.fn(() => new Promise<void>(r => { resolve = r }))
