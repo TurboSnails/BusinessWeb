@@ -1,5 +1,20 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "etf-research-2026-10-13",
+      "url": "docs/research",
+      "fetchedAt": null
+    }
+  ],
   "asOf": "2026-10-13",
+  "generatedAt": "2026-11-30T19:18:31.375Z",
+  "frequency": "static",
+  "expectedLagDays": 0,
+  "calendar": "days",
+  "units": {},
+  "currency": null,
+  "status": "complete",
   "methodology": "日周均线、MA20/60及MA250的20交易日变化；±1%长期走平观察带；两日及1.3倍相对量为未回测观察规则；行业及份额口径逐项注明",
   "records": [
     {
@@ -10460,7 +10475,7 @@
         "PS": {
           "value": 3.54,
           "claimedYears": "10",
-          "percentile": 25.0
+          "percentile": 25
         }
       },
       "valuationPercentilesAccepted": true,
@@ -13071,7 +13086,7 @@
         "PS": {
           "value": 8.6,
           "claimedYears": "10",
-          "percentile": 74.0
+          "percentile": 74
         }
       },
       "valuationPercentilesAccepted": false,

@@ -1,5 +1,26 @@
 {
-  "source": "companyMarketSnapshot + yahoo-quote-batch + index-history spx（Yahoo 直连失败：Yahoo quote HTTP 401）",
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "yahoo-finance",
+      "url": "https://finance.yahoo.com",
+      "fetchedAt": "2026-11-07"
+    },
+    {
+      "id": "company-market-snapshot",
+      "url": "src/data/companyMarketSnapshot.json",
+      "fetchedAt": "2026-11-07"
+    }
+  ],
+  "asOf": "2026-11-07",
+  "generatedAt": "2026-11-30T19:18:31.446Z",
+  "frequency": "static",
+  "expectedLagDays": 0,
+  "calendar": "days",
+  "units": {},
+  "currency": "USD",
+  "status": "complete",
+  "sourceNote": "companyMarketSnapshot + yahoo-quote-batch + index-history spx（Yahoo 直连失败：Yahoo quote HTTP 401）",
   "retrievalDate": "2026-11-07",
   "note": "供应商延迟/收盘报价；第三方财务字段未经统一期别复核，不用于替代公司公告。圆桌研究结论仍以 2026-09-30 报告为准；本文件只刷新价格锚点。",
   "previousSnapshot": "public/data/sp500-review-snapshot-2026-09-30.json",

@@ -1,5 +1,20 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "etf-research-2026-10-13",
+      "url": "docs/research",
+      "fetchedAt": null
+    }
+  ],
   "asOf": "2026-10-13",
+  "generatedAt": "2026-11-30T19:18:31.408Z",
+  "frequency": "static",
+  "expectedLagDays": 0,
+  "calendar": "days",
+  "units": {},
+  "currency": null,
+  "status": "complete",
   "methodology": {
     "daily": "有效交易日收盘均线；qfqday或day以各条记录priceSeries为准",
     "weekly": "ISO周最后一根日K，含未完成当前周",
@@ -4860,7 +4875,7 @@
         },
         {
           "date": "2026-08-28",
-          "close": 1.0
+          "close": 1
         },
         {
           "date": "2026-09-04",
@@ -19452,7 +19467,7 @@
         },
         {
           "date": "2025-08-29",
-          "close": 1.0
+          "close": 1
         },
         {
           "date": "2025-09-05",
@@ -46130,7 +46145,7 @@
         },
         {
           "date": "2025-09-05",
-          "close": 1.0
+          "close": 1
         },
         {
           "date": "2025-09-12",
@@ -90606,7 +90621,7 @@
         },
         {
           "date": "2026-02-06",
-          "close": 3.0
+          "close": 3
         },
         {
           "date": "2026-02-13",
@@ -90678,7 +90693,7 @@
         },
         {
           "date": "2026-06-18",
-          "close": 3.0
+          "close": 3
         },
         {
           "date": "2026-06-26",
@@ -102972,7 +102987,7 @@
         },
         {
           "date": "2026-04-17",
-          "close": 2.0
+          "close": 2
         },
         {
           "date": "2026-04-24",

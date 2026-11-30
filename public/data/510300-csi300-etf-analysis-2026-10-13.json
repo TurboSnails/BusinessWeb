@@ -1,5 +1,20 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "etf-research-2026-10-13",
+      "url": "docs/research",
+      "fetchedAt": null
+    }
+  ],
   "asOf": "2026-10-13",
+  "generatedAt": "2026-11-30T19:18:31.365Z",
+  "frequency": "static",
+  "expectedLagDays": 0,
+  "calendar": "days",
+  "units": {},
+  "currency": null,
+  "status": "complete",
   "trend": {
     "code": "510300",
     "name": "沪深300ETF华泰柏瑞",
@@ -2489,7 +2504,7 @@
       },
       {
         "name": "原材料",
-        "weightPct": 9.0
+        "weightPct": 9
       },
       {
         "name": "主要消费",
@@ -2505,7 +2520,7 @@
       },
       {
         "name": "公用事业",
-        "weightPct": 3.0
+        "weightPct": 3
       },
       {
         "name": "能源",
