@@ -119,11 +119,13 @@
   - 服务端：GET 统一升级成 v2 返回（旧客户端读到 v2 会报结构无效、拿不到版本号，写不进来）；PUT 接受 v1 并升级合并后再存，If-Match 保证旧客户端只能覆盖它读到的 v1 版本，不会冲掉 v2。库约束需执行 `supabase/migrations/202612010001_candidates_schema_v2.sql`；未执行时退回存 v1 外壳（条目超 v1 上限则 503，本机数据不受影响）。提醒邮件与每周摘要读快照时同样升级，邮件去重指纹仍用 market:code。
   - DCF 本机记录键改为 `dcf|<主键>`（对不上主键时沿用 `dcf|市场|代码|名称`），读出即迁移写回、同一证券留最新一条；旧键仍可查、可删。DCF 记录不上云。
   - 消费方：雷达、DCF 页、公司页、研究笔记列表、候选池页「研究筛出」按身份判断是否在池；候选列表、今日待处理按同一证券找公司资料（有美股条目时三组美股公司库都读）；`links.ts` 工具记录按主键匹配。
-  - [ ] 遗留：「我的计划」`HoldingFields.tsx:69` 仍按 market + code 精确匹配 `candidateRef`（该目录他人并行修改，未动）；迁移后存成 ndx:NVDA 的引用会显示「已不在候选池」，应改用 `findCandidate(candidates, row.candidateRef)`（`candidates/identity.ts`，接受旧写法与主键），关联时也可改存主键。
-  - [ ] 遗留：首页 `Home.tsx` 用 `candidateKey` 查 company-refs，美股分组不一致时取不到（首页本轮不动，可改用 `lookupByResearchKey`）；类别股 GOOG/GOOGL 等仍是两条候选（不同证券，未按发行人归并）；本机 DCF 记录同一证券不同名称的旧分析迁移时只留最新一条。
+  - [x] 遗留：「我的计划」`HoldingFields.tsx` 关联候选改用 `findCandidate`（us/ndx/adr、港股 700/00700 都能对上），计划里仍存原 `candidateRef` 写法、不改 schema。
+  - [x] 遗留：首页 `Home.tsx` 查 company-refs 改用 `lookupByResearchKey`；DCF 同证券不同名称保存/迁移只留最新一条（`makeDcfKey` + 测试）。
+  - [ ] 遗留：类别股 GOOG/GOOGL、FOX/FOXA、NWS/NWSA 仍是两条候选。证券主数据虽有 `related.share-class`，但 `identity.ts` 只走代码→主键规则、不读主数据文件（服务端/脚本无 deps 约束），且类别股本身是不同可交易证券（`US.GOOG` ≠ `US.GOOGL`），发行人归并要另接主数据或显式映射，本轮不做。
 - [x] 6.3 **持仓接决策记录**：「我的计划」研究持仓的 `candidateRef`/`instrument` 永远 null（`AllocationEditor.tsx:32-40`）。加「关联候选」下拉，行内显示「什么情况说明我错了」与下次检查日。
   - 2026-12-01 完成：研究持仓「关联候选」下拉（只读本机候选池缓存，不联网），写 `candidateRef`（候选池 market:code）与交易地 `instrument`；行内显示最新决策记录的「什么情况说明我错了」与下次检查日，到期标出。计划文档升到 schemaVersion 2（`candidateRef` 市场扩到 cn/hk/us/adr/ndx），v1 在 `parsePlanDocument` 里无损升级，plan-sync 共用同一解析。
-  - [ ] 遗留：候选池不在本机时（只在云端）下拉为空，需先打开候选池页同步一次；下拉只显示市场+代码，没有公司名（取名要加载公司索引，会多一次请求）。等 6.2 统一发行人代码后，`candidateRef` 的 us/ndx/adr 三种写法需随迁移合并（6.2 已提供兼容旧写法的 `findCandidate`，待本模块改用，见 6.2 遗留）。
+  - [x] 遗留（部分）：`CandidateLinkField` 已改用 `findCandidate`，旧 us/ndx/adr / 港股短码引用能关联且不改写计划里的 `candidateRef`。
+  - [ ] 遗留：候选池不在本机时（只在云端）下拉为空，需先打开候选池页同步一次；下拉只显示市场+代码，没有公司名（取名要加载公司索引，会多一次请求）。
 - [x] 6.4 **作者示例页不再存用户数据**：`InvestmentPlan2026.tsx:57-75` 把持仓、再平衡、下单前检查、币种敞口、压力测试存在 `plan2026:*`，比「我的计划」功能还多。改只读 + 「复制到我的计划」；`Candidates.tsx:128` 链接改指「我的计划」。
   - 2026-12-01 完成：投资计划页所有输入只在本次打开有效，不再读写 `plan2026:*`（可试算，刷新即恢复作者示例）；页首说明「作者示例，不保存」。本机若还有旧记录，页首列出能带过去 / 带不过去的项，提供「复制到我的计划」（`/invest/my-plan?from=plan2026`）、下载原记录、隐藏。已有计划时只填空着的项（预算、单只上限、配置类别、月支出、备用金），不覆盖；交易前检查、日历勾选、年度复盘、股息率不搬，逐项说明并可下载原文。旧键只读不删。候选池页「按计划执行」改链「我的计划」，选股流程链接标为作者示例。
   - [ ] 遗留：交易前检查单 / 冷静期在「我的计划」与候选池都没有对应功能（示例页刷新即清空），是否要在候选池决策记录里加「冷静期」需要再定。
