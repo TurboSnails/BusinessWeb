@@ -1,0 +1,89 @@
+// 统一外壳的脚本侧工具：dataset-envelope.mjs（读写）、dataset-specs.mjs（各文件规则）、dataset_envelope.py（Python 生产脚本）。
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { datasetPayload, isDatasetEnvelope, readDataset, unwrapDataset, writeDataset } from './lib/dataset-envelope.mjs'
+import { envelopeFor, specFor, writeDatasetFile } from './lib/dataset-specs.mjs'
+
+const rows = [
+  { code: 'AAA', marketRefresh: { priceDate: '2026-11-27', checkedAt: '2026-11-27T22:00:00Z', source: 'research/data-refresh-2026-11-28/tencent-quotes.json' } },
+  { code: 'BBB', marketRefresh: { priceDate: '2026-11-27', checkedAt: '2026-11-27T22:05:00Z', source: 'research/data-refresh-2026-11-28/tencent-quotes.json' } },
+]
+
+test('公司库：数组放进 data，数据日取最新行情日，来源列出行情文件，过期行占比超一成标 partial', () => {
+  const env = envelopeFor('public/data/us.json', rows, { generatedAt: '2026-11-28T00:00:00.000Z' })
+  assert.equal(env.schemaVersion, 2)
+  assert.deepEqual([env.asOf, env.calendar, env.currency, env.status, env.expectedLagDays], ['2026-11-27', 'us', 'USD', 'complete', 3])
+  assert.deepEqual(env.source.map(s => [s.id, s.fetchedAt]), [['research-archive', null], ['tencent-quotes', '2026-11-27T22:05:00Z']])
+  assert.deepEqual(env.data, rows)
+  const stale = envelopeFor('public/data/hk.json', [...rows, { code: 'CCC', marketRefresh: { priceDate: '2026-11-20' } }])
+  assert.deepEqual([stale.calendar, stale.currency, stale.status], ['hk', 'HKD', 'partial'])
+})
+
+test('对象文件外壳与原字段并列；子目录同名文件不套用顶层规则', () => {
+  const env = envelopeFor('daily-analysis.json', { schemaVersion: 1, snapshots: [{ dataDate: '2026-11-27', session: 'closed', fetchedAt: '2026-11-27T08:00:00Z', sources: [{ id: 'limitUp', url: 'https://x', fetchedAt: '2026-11-27T08:00:00Z', status: 'ready' }] }] })
+  assert.equal(env.asOf, '2026-11-27')
+  assert.equal(env.status, 'complete')
+  assert.ok(Array.isArray(env.snapshots))
+  assert.equal('data' in env, false)
+  assert.equal(specFor('public/data/company-valuations/us.json'), null)
+  assert.equal(specFor('/tmp/x/public/data/kpl-stock-600.json').shape, 'wrapped')
+  assert.equal(specFor('signal-ledger-2027.json').calendar, 'days')
+  assert.throws(() => envelopeFor('unknown.json', {}), /没有外壳规则/)
+})
+
+test('拆外壳兼容旧文件；外壳字段不合规时抛错', () => {
+  const env = envelopeFor('lynch.json', { 'us:AAA': { peAsOf: '2026-11-27' } })
+  assert.deepEqual(datasetPayload(env), { 'us:AAA': { peAsOf: '2026-11-27' } })
+  assert.deepEqual(unwrapDataset([1]), { meta: null, data: [1] })
+  assert.equal(isDatasetEnvelope({ schemaVersion: 1, generatedAt: 'x' }), false)
+  assert.throws(() => unwrapDataset({ ...env, calendar: 'moon' }), /calendar/)
+})
+
+test('写文件：除生成时间、取数时间外内容不变就不动文件；内容变了才写', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'dataset-'))
+  try {
+    const file = join(dir, 'us.json')
+    assert.equal(writeDatasetFile(file, rows, { generatedAt: '2026-11-28T00:00:00.000Z' }), true)
+    const first = readFileSync(file, 'utf8')
+    // cn / us 沿用紧凑格式
+    assert.equal(first.split('\n').length, 2)
+    assert.equal(writeDatasetFile(file, rows, { generatedAt: '2026-11-29T00:00:00.000Z' }), false)
+    assert.equal(readFileSync(file, 'utf8'), first)
+    assert.equal(writeDatasetFile(file, [...rows, { code: 'CCC' }]), true)
+    assert.equal(readDataset(file).data.length, 3)
+    // 旧文件（无外壳）会被改写成带外壳
+    writeFileSync(join(dir, 'x.json'), '[1]')
+    assert.equal(writeDataset(join(dir, 'x.json'), { ...envelopeFor('us.json', []), data: [] }), true)
+    assert.ok(statSync(join(dir, 'x.json')).size > 3)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('Python 工具与 JS 同一识别规则；沿用原外壳，内容不变不改生成时间', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'dataset-py-'))
+  try {
+    const file = join(dir, 'lynch.json')
+    writeDatasetFile(file, { 'us:AAA': { peAsOf: '2026-11-27', pe: 10 } }, { generatedAt: '2026-11-28T00:00:00.000Z' })
+    const script = [
+      'import json, sys',
+      `sys.path.insert(0, ${JSON.stringify(fileURLToPath(new URL('.', import.meta.url)))})`,
+      'from dataset_envelope import read_dataset, rewrap, max_date',
+      'doc, data = read_dataset(sys.argv[1])',
+      'same = rewrap(doc, data)',
+      "data['us:AAA']['pe'] = 11",
+      "changed = rewrap(doc, data, asOf=max_date([v.get('peAsOf') for v in data.values()]))",
+      "print(json.dumps({'same': same['generatedAt'], 'changed': changed['generatedAt'], 'asOf': changed['asOf'], 'pe': changed['data']['us:AAA']['pe'], 'legacy': rewrap([1], [2])}))",
+    ].join('\n')
+    const r = spawnSync('python3', ['-I', '-c', script, file], { encoding: 'utf8' })
+    assert.equal(r.status, 0, r.stderr)
+    const out = JSON.parse(r.stdout)
+    assert.equal(out.same, '2026-11-28T00:00:00.000Z')
+    assert.notEqual(out.changed, '2026-11-28T00:00:00.000Z')
+    assert.match(out.changed, /T.*Z$/)
+    assert.deepEqual([out.asOf, out.pe, out.legacy], ['2026-11-27', 11, [2]])
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
