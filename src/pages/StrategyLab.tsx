@@ -44,6 +44,7 @@ import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
+import RecentHealthStudy from '../features/strategy-lab/RecentHealthStudy'
 import CanaryTaaStudy from '../features/strategy-lab/CanaryTaaStudy'
 import TrendOffenseCnStudy from '../features/strategy-lab/TrendOffenseCnStudy'
 import CalendarUsStudy from '../features/strategy-lab/CalendarUsStudy'
@@ -136,6 +137,7 @@ export interface LabStudy {
 export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-overfit-audit', tab: 'audit', group: 'rules', title: '现行规则的过拟合审计', date: '2026-11-26', status: 'note', statusText: '审计', summary: '算上试过的 86 种写法，不能排除优势来自挑选；参数过拟合风险高；整类宏观写法仍有显著好于恒定仓位的。规则不变，预期打折。', Component: OverfitAuditStudy },
   { id: 'lab-offense-defense-rerank', tab: 'audit', group: 'rules', title: '按「攻守二选一」重新排一遍已经算过的策略', date: '2026-11-30', status: 'note', statusText: '描述（不判定）', summary: '把 135 行已经算过的候选和探索按新口径（进攻或防守一边明显占优、另一边差不多）重新比了一遍，不重算收益、不改任何原判定。不借钱的写法里进攻型够格 29 行、防守型 14 行、两边都够 5 行；美股进攻型大多用到同一个模块（现金放管理期货）。挑出 3 条值得建前推记录的线索：管理期货补位、A 股跌停潮半仓、A 股红利低波替代。', Component: OffenseDefenseRerankStudy },
+  { id: 'lab-recent-health', tab: 'audit', group: 'rules', title: '在用规则近期体检：最近还管不管用？', date: '2026-11-30', status: 'note', statusText: '描述（不判定）', summary: '12 条正在用或正在跟踪的规则，用 2015、2020、2023 年起的数据各和自己的对照比一遍：仍有效 7 条、减弱 2 条、已失效 3 条。现行综合策略防守还在但每年少赚 3.7 个百分点；谷底回补对现行仍多 2 个百分点；管理期货补位只剩零头；M13、板块轮动、防守倾斜最近都不管用了。不改任何原结论。', Component: RecentHealthStudy },
   { id: 'lab-heat-more', tab: 'late', group: 'heat', title: '更多过热读数：小盘、港股、A 股、能源、金融与 49 个行业', date: '2026-11-26', status: 'fail', statusText: '没有预测力', summary: '罗素 2000、恒生、上证远高于均线，能源、金融占比偏高，之后一年都不更差；49 个行业一起看也不显著。作为展示指标加入雷达。', Component: HeatMoreStudy },
   { id: 'lab-nasdaq-semis', tab: 'late', group: 'heat', title: '纳斯达克与半导体的超配 / 过热读数', date: '2026-11-26', status: 'fail', statusText: '没有预测力', summary: '纳指、半导体过热或拥挤之后一年并没有更差；四种口径都没有预测力，作为展示指标加入雷达。', Component: NasdaqSemisHeatStudy },
   { id: 'lab-liquidity', tab: 'late', group: 'signal', title: '流动性能不能加进宏观攻守', date: '2026-11-26', status: 'fail', statusText: '不采用', summary: '政策流动性已在规则里；再加实际 M2 或美联储净流动性，规则反而变差。', Component: LiquidityStudy },
