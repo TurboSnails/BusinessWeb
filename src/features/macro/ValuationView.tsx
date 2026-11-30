@@ -129,7 +129,7 @@ export function ValuationView({ data: initial, onData }: { data: IndexSnapshot; 
         <p>一张表看各大指数<b>现在站在历史的什么位置</b>：离最高点多远、价格在近十年里的分位、PE 在自己近 10 年里的分位（各页统一窗口）。分位高说明相对自己的过去偏贵，<b>不是卖出信号</b>——高估值可以持续很久，它只用来调整长期回报预期和仓位预算。点指数名展开长历史图。</p>
       </section>
       <div className="page-toolbar">
-        <span className="page-toolbar__note" role="status">{notice || `快照更新于 ${data.generatedAt}，可刷新获取实时价格与成分股 PE`}</span>
+        <span className="page-toolbar__note" role="status">{notice || `快照更新于 ${data.generatedAt.slice(0, 10)}，可刷新获取实时价格与成分股 PE`}</span>
         <button type="button" className="tool-btn tool-btn--primary" onClick={() => void refresh()} disabled={busy}>
           <RefreshCw size={15} className={busy ? 'animate-spin' : ''} aria-hidden="true" />{busy ? '正在拉取…' : '刷新最新数据'}
         </button>
@@ -156,7 +156,7 @@ export function ValuationView({ data: initial, onData }: { data: IndexSnapshot; 
       <section className="macro-card">
         <h3>数据说明与录入</h3>
         <ul>
-          <li>价格：{data.source.split('；')[0]}，月收盘；A股注册指数使用腾讯指数月线，具体观测日期见各指数展开说明。GitHub Action 每周六随宏观数据更新，抓取时间不代表每个字段的实际观测日期。</li>
+          <li>价格：{data.sourceNote.split('；')[0]}，月收盘；A股注册指数使用腾讯指数月线，具体观测日期见各指数展开说明。GitHub Action 每周六随宏观数据更新，抓取时间不代表每个字段的实际观测日期。</li>
           <li>NDX、SOX 的 PE：没有免费的指数 PE 接口，所以逐只取成分股的 Forward PE（未来 12 个月预期）和市值，按市值加权汇总。成分股名单是近似的，未与官方名单核对，权重也不是指数的实际权重，读数与官方或 FactSet 口径会有出入，适合和自己的历史比。历史从第一次更新起每月记一个点，满 24 个月才显示分位。</li>
           <li>标普 500、NDX、SOX 的历史线：来自 <a href="https://historyofmarket.com/" target="_blank" rel="noreferrer">History of Market</a>（CC BY 4.0）的 12 个月一致预期 Forward PE 周度序列。标普 500 取 1990 年起的全部读数；NDX、SOX 取 2011 年起（SOX 在 2011 年前盈利接近零或为负，PE 失真，所以不取，且剔除超过 50 倍的值；NDX 2001 年有互联网泡沫的极端值，也不取）。该来源更新有滞后，最后一个读数可能早于今天。</li>
           <li>恒生、上证只有 Siblis Research 免费版的 8 个半年快照（2023-12 至 2026-06），再用每日价格估算成逐日线，图上标明是估算。想要 2008 年起的完整历史，请导出 CSV 后用 npm run index:ref-import 导入。</li>

@@ -7,6 +7,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { fetchHkUniverse, isOfficialHkSource } from './market-cycle-hk-universe.mjs'
 import { cnExchangeOf, toEastmoneySecid, toTencentSymbol } from './lib/security-id.mjs'
+import { writeDataset } from './lib/dataset-envelope.mjs'
+import { envelopeFor, serializeDataset } from './lib/dataset-specs.mjs'
 
 export const OUT_FILE = fileURLToPath(new URL('../public/data/market-cycle-breadth.json', import.meta.url))
 export const UNIVERSE_FILE = fileURLToPath(new URL('../public/data/market-cycle-universes.json', import.meta.url))
@@ -278,6 +280,15 @@ async function writeJson(file, value) {
   await rename(tmp, file)
 }
 
+/**
+ * 发布文件带统一外壳（inline，规则见 scripts/lib/dataset-specs/cycle-reference.mjs）。测试会把输出写到临时文件名，
+ * 所以按发布文件名 key 取规则；除生成时间、取数时间外内容没变时不动文件。
+ */
+async function writePublished(file, key, value) {
+  await mkdir(path.dirname(file), { recursive: true })
+  writeDataset(file, envelopeFor(key, value), { serialize: env => serializeDataset(key, env) })
+}
+
 async function fetchJson(fetchImpl, url) {
   const res = await fetchImpl(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
   if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -545,9 +556,9 @@ export async function run(opts = {}) {
       universes[m] = { id: MARKETS[m].id, status: 'missing', reason: configured?.status === 'ok' ? '静态名单来源不在官方白名单' : (configured?.reason ?? '官方全成分端点获取失败且无已确认名单；不使用静态旧名单冒充当期') }
     }
   }
-  await writeJson(universeFile, { schemaVersion: 1, generatedAt: now.toISOString(), universes })
+  await writePublished(universeFile, 'market-cycle-universes.json', { schemaVersion: 1, generatedAt: now.toISOString(), universes })
   const snapshot = { schemaVersion: 1, generatedAt: now.toISOString(), markets, issues }
-  await writeJson(outFile, snapshot)
+  await writePublished(outFile, 'market-cycle-breadth.json', snapshot)
   return { snapshot, requests: used }
 }
 

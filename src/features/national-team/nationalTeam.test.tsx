@@ -9,10 +9,12 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import NationalTeam from '../../pages/NationalTeam'
 import { changeRate, formatChange, formatShares, formatYuan, shortPeriod } from './format'
 import type { NtMeta, StockRow } from './types'
+import { datasetPayload } from '../../utils/datasetEnvelope'
 
 const read = <T,>(file: string): T => JSON.parse(readFileSync(resolve('public/data/national-team', file), 'utf8')) as T
 const meta = read<NtMeta>('meta.json')
-const stocks = read<StockRow[]>('stocks.json')
+// 统一外壳：数组文件的载荷在 data
+const stocks = datasetPayload<StockRow[]>(read('stocks.json'))
 
 beforeAll(() => {
   vi.stubGlobal('scrollTo', () => {})

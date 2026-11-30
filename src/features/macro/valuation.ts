@@ -31,7 +31,8 @@ export interface IndexData {
 }
 /** 估值热力图的非指数图（全球在美上市外国公司、ETF）：sector 存分组名（国家 / 资产类别），ETF 的 mcap 为基金规模 */
 export interface HeatMapData { date: string; source: string; total: number; /** 市值币种，缺省美元 */ currency?: 'HKD'; members: Member[] }
-export interface IndexSnapshot { generatedAt: string; checkedAt?: string; source: string; indexes: Record<string, IndexData>; maps?: { hsi?: HeatMapData; adr?: HeatMapData; etf?: HeatMapData } }
+// sourceNote：来源说明（文件顶层 source 是统一外壳的结构化来源列表）；generatedAt 为 ISO 时间（旧快照只有日期）
+export interface IndexSnapshot { generatedAt: string; checkedAt?: string; sourceNote: string; indexes: Record<string, IndexData>; maps?: { hsi?: HeatMapData; adr?: HeatMapData; etf?: HeatMapData } }
 
 export interface IndexStats {
   /** 距历史最高月收盘的回撤（%，≤0） */

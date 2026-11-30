@@ -49,7 +49,7 @@ describe('股债息差视图', () => {
   // 前 40 天平稳小幅波动，第 40 天息差跳高触及上轨
   const spreads = Array.from({ length: 60 }, (_, i) => 5 + (i % 2 ? 0.1 : -0.1))
   spreads[40] = 8
-  const data: SpreadSnapshot = { generatedAt: '2026-11-10', source: '测试源', window: 20, k: 2, rows: rowsOf(spreads) }
+  const data: SpreadSnapshot = { generatedAt: '2026-11-10', sourceNote: '测试源', window: 20, k: 2, rows: rowsOf(spreads) }
 
   it('显示当前位置、图和历次触轨表', () => {
     render(<SpreadView data={data} />)

@@ -51,7 +51,7 @@ describe('美股股债息差计算', () => {
 
   it('实际口径：盈利收益率减同日 TIPS，没有 TIPS 的周留空', () => {
     const rows = rowsOf(3, () => 2)
-    const snap: UsSpreadSnapshot = { generatedAt: '', source: '', window: 156, k: 2, rows, real: [[rows[1][0], 1.5], [rows[2][0], 2]] }
+    const snap: UsSpreadSnapshot = { generatedAt: '', sourceNote: '', window: 156, k: 2, rows, real: [[rows[1][0], 1.5], [rows[2][0], 2]] }
     const real = realSpreads(snap)
     expect(real[0]).toBeUndefined()
     expect(real[1]).toBeCloseTo(100 / 20 - 1.5)
@@ -70,7 +70,7 @@ describe('美股股债息差计算', () => {
   it('回到中位数：利率不变时的目标 PE、所需利率与横盘年数', () => {
     // 息差 2 和 4 混合；最后一周 PE 20（盈利收益率 5%）、10Y 3
     const rows = rowsOf(100, i => (i < 50 ? 2 : 4)).map((r, i, all) => (i === all.length - 1 ? [r[0], 2, r[2], 20, 3] as UsSpreadRow : r))
-    const snap: UsSpreadSnapshot = { generatedAt: '', source: '', window: 156, k: 2, rows }
+    const snap: UsSpreadSnapshot = { generatedAt: '', sourceNote: '', window: 156, k: 2, rows }
     const [nominal] = reversionScenarios(snap, rows.map(() => undefined), 0.1)
     expect([2, 3, 4]).toContain(Math.round(nominal.median))
     expect(nominal.targetPe).toBeCloseTo(100 / (nominal.median + 3))
@@ -86,7 +86,7 @@ describe('美股股债息差计算', () => {
     const day0 = (y: number, w: number): string => new Date(Date.UTC(y, 0, 1 + w * 7)).toISOString().slice(0, 10)
     const rows: UsSpreadRow[] = [2004, 2015, 2023].flatMap(y => Array.from({ length: 30 }, (_, w) => [day0(y, w), 1, 100, 20, 3] as UsSpreadRow))
     const tipsOf = (d: string): number => (d < '2009' ? 1 : d < '2022' ? 0 : 2)
-    const snap: UsSpreadSnapshot = { generatedAt: '', source: '', window: 156, k: 2, rows, real: rows.map(r => [r[0], tipsOf(r[0])]) }
+    const snap: UsSpreadSnapshot = { generatedAt: '', sourceNote: '', window: 156, k: 2, rows, real: rows.map(r => [r[0], tipsOf(r[0])]) }
     const labels = reversionScenarios(snap, realSpreads(snap), 0.07).map(r => r.label)
     expect(labels.filter(l => l.startsWith('扣除通胀'))).toHaveLength(3)
     const pre = reversionScenarios(snap, realSpreads(snap), 0.07).find(r => r.label.includes('2003–2008'))!
@@ -105,7 +105,7 @@ describe('美股股债息差计算', () => {
 
 describe('UsSpreadView', () => {
   const snap: UsSpreadSnapshot = {
-    generatedAt: '2026-11-10', source: '测试', window: 156, k: 2,
+    generatedAt: '2026-11-10', sourceNote: '测试', window: 156, k: 2,
     latestYield: { date: '2099-01-01', value: 4.1 },
     rows: rowsOf(600, i => 3 + Math.sin(i / 40)),
     real: rowsOf(600, () => 0).slice(300).map(r => [r[0], 2]),

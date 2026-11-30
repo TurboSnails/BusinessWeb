@@ -1,6 +1,62 @@
 {
  "schemaVersion": 1,
+ "source": [
+  {
+   "id": "datacenter-web.eastmoney.com",
+   "url": "https://datacenter-web.eastmoney.com",
+   "fetchedAt": "2026-11-30T20:15:55.226Z"
+  },
+  {
+   "id": "eniu.com",
+   "url": "https://eniu.com",
+   "fetchedAt": "2026-11-30T20:15:55.226Z"
+  },
+  {
+   "id": "fred.stlouisfed.org",
+   "url": "https://fred.stlouisfed.org",
+   "fetchedAt": "2026-11-30T20:15:55.226Z"
+  },
+  {
+   "id": "historyofmarket.com",
+   "url": "https://historyofmarket.com",
+   "fetchedAt": "2026-11-30T20:15:55.226Z"
+  },
+  {
+   "id": "query.sse.com.cn",
+   "url": "https://query.sse.com.cn",
+   "fetchedAt": "2026-11-30T20:15:55.226Z"
+  },
+  {
+   "id": "query1.finance.yahoo.com",
+   "url": "https://query1.finance.yahoo.com",
+   "fetchedAt": "2026-11-30T20:15:55.226Z"
+  },
+  {
+   "id": "web.ifzq.gtimg.cn",
+   "url": "https://web.ifzq.gtimg.cn",
+   "fetchedAt": "2026-11-30T20:15:55.226Z"
+  },
+  {
+   "id": "www.csindex.com.cn",
+   "url": "https://www.csindex.com.cn",
+   "fetchedAt": "2026-11-30T20:15:55.226Z"
+  },
+  {
+   "id": "www.hsi.com.hk",
+   "url": "https://www.hsi.com.hk",
+   "fetchedAt": "2026-11-30T20:15:55.226Z"
+  }
+ ],
+ "asOf": "2026-11-30",
  "generatedAt": "2026-11-30T20:15:55.226Z",
+ "frequency": "daily",
+ "expectedLagDays": 7,
+ "calendar": "days",
+ "units": {
+  "facts[].value": "见 facts[].unit"
+ },
+ "currency": null,
+ "status": "partial",
  "facts": [
   {
    "market": "csi300",

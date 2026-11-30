@@ -6,7 +6,7 @@ name: Weekly method review
 # 2. 趋势规则回测 public/data/market-cycle-backtest.json：读 market-cycle.json（market-cycle 工作流 UTC 07:15 / 19:15 刷新，
 #    周六那次归档完整周）。
 # 排在周六 UTC 09:30（周五台账与周六行情归档之后）；周日同一时间兜底重跑。两个脚本只由输入决定、不读当前时间，
-# 输入没变就不会产生提交。
+# 输入没变就不会产生提交（两份输出带统一外壳，外壳 generatedAt 只在内容变化时更新）。
 on:
   schedule:
     - cron: '30 9 * * 6,0'

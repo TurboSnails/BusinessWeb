@@ -1,6 +1,7 @@
 // 从人工核实的一手公开材料构建小型关系目录；不会访问朋友服务或推断同名产品。
-import { readFile, writeFile, rename } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 const registry = JSON.parse(await readFile(new URL('../src/features/index-catalog/registry.json', import.meta.url), 'utf8'))
 const officialHosts = new Set(['www.sse.com.cn', 'disc.static.szse.cn', 'www.gffunds.com.cn', 'www.99fund.com', 'www.csindex.com.cn', 'oss-ch.csindex.com.cn'])
 export function validateCatalog(data) {
@@ -30,9 +31,8 @@ export async function buildCatalog() {
   const errors = validateCatalog(data)
   if (errors.length) throw new Error(errors.join('\n'))
   data.relations.sort((a, b) => a.code.localeCompare(b.code))
-  const tmp = `${fileURLToPath(dst)}.tmp`
-  await writeFile(tmp, `${JSON.stringify(data, null, 2)}\n`)
-  await rename(tmp, dst)
+  // 统一外壳（inline，scripts/lib/dataset-specs/cycle-reference.mjs）：数据日 = 最近一次人工核验日 verifiedAt
+  writeDatasetFile(fileURLToPath(dst), data)
   return data.relations.length
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) buildCatalog().then(n => console.log(`已生成 ${n} 条官方材料核验关系（未刷新披露日期）`)).catch(e => { console.error(e.message); process.exitCode = 1 })

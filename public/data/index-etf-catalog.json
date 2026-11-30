@@ -1,5 +1,35 @@
 {
   "schemaVersion": 1,
+  "source": [
+    {
+      "id": "disc.static.szse.cn",
+      "url": "https://disc.static.szse.cn",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.99fund.com",
+      "url": "https://www.99fund.com",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.gffunds.com.cn",
+      "url": "https://www.gffunds.com.cn",
+      "fetchedAt": null
+    },
+    {
+      "id": "www.sse.com.cn",
+      "url": "https://www.sse.com.cn",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-11-16",
+  "generatedAt": "2026-11-30T19:29:59.793Z",
+  "frequency": "irregular",
+  "expectedLagDays": 365,
+  "calendar": "days",
+  "units": {},
+  "currency": null,
+  "status": "complete",
   "scope": "人工核验的少量代表产品，非全市场清单；按基金代码排序，非推荐排名。核验日与资料披露日分别记录。",
   "relations": [
     {

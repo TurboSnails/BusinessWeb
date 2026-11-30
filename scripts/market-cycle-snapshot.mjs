@@ -1,6 +1,7 @@
 // Weekly/monthly snapshot for the long-cycle observation board. No trading/backtest claims.
-import { readFile, writeFile, rename } from 'node:fs/promises'
+import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
+import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const FILE = fileURLToPath(new URL('../public/data/market-cycle.json', import.meta.url))
 const SYMBOLS = { csi300: 'sh000300', hsi: 'hkHSI', hstech: 'hkHSTECH', spx: 'yahoo:^GSPC', ndx: 'yahoo:^NDX' }
@@ -68,8 +69,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try { previous = JSON.parse(await readFile(FILE, 'utf8')) } catch { /* first run */ }
   const result = await buildSnapshot(previous)
   if (!Object.keys(result.markets).length) throw new Error(`全部取数失败，未写入：${result.warnings.join('; ')}`)
-  await writeFile(`${FILE}.tmp`, `${JSON.stringify(result)}\n`)
-  await rename(`${FILE}.tmp`, FILE)
+  // 统一外壳（inline）：数据日取各指数最新一根K线日，warnings 非空记 partial（scripts/lib/dataset-specs/cycle-reference.mjs）
+  writeDatasetFile(FILE, result)
   for (const [market, d] of Object.entries(result.markets)) console.log(`${market}: ${d.week.length}周 / ${d.month.length}月，抓取于 ${d.fetchedAt}`)
   for (const w of result.warnings) console.warn(w)
   // Partial success is publishable. Per-market warnings and original dates expose failures.
