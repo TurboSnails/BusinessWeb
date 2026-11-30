@@ -3,7 +3,7 @@ import { TableWrap } from '../../components/ui'
 import { formatNum2, formatPct1, visibleText } from './labels'
 import type { CombinedStrategyFile, StrategyMetrics, WeeklyStrategyMetrics } from './types'
 
-/** 回撤：按周为主，括号内月末口径（只出现一次）。 */
+/** 回撤：本表比较各写法，用按周记账（对照口径），括号内月末口径；主口径（按日净值）见「为什么这么做」。 */
 function DrawdownCell({
   weekly,
   monthly,
@@ -65,7 +65,8 @@ export default function FusionPanel({
       {weekly ? (
         <p className="cs-lead" data-testid="cs-weekly-note">
           {visibleText(weekly.note)}
-          {' '}回撤以按周记账为主，括号内是月末口径——只看月末会低估急跌时的回撤；夏普仍按月收益计算。
+          {' '}本表用来比较各写法：回撤按周记账，括号内是月末口径——只看月末会低估急跌时的回撤；夏普仍按月收益计算。
+          {data.caliber ? <> 这两种都是对照口径；回撤主口径是{data.caliber.label}，现行策略为 {formatPct1(data.caliber.rows.find(row => row.id === 'strategy')?.maxDd)}，见<a href="#cs-caliber">回撤按哪个口径</a>。</> : null}
         </p>
       ) : null}
 

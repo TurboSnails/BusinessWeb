@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import { TableWrap } from '../../../components/ui'
 import { formatNum1, formatNum2, formatPct1, formatSharePct, singleSpreadLabel, TIER_ORDER_DEFENSE_LEFT } from './labels'
 import TimelineChart from './TimelineChart'
@@ -66,6 +67,9 @@ export default function BacktestPanel({ data }: { data: CompositeFile }): JSX.El
         {conservative && buyhold ? (
           <>最保守口径（实时数据且去掉金融条件指数）：年化 {formatPct1(conservative.cagr)}、最大回撤 {formatPct1(conservative.maxDd)}；同期持有标普 {formatPct1(buyhold.cagr)}、{formatPct1(buyhold.maxDd)}。</>
         ) : '下方是完整模型相对几种简化规则的对照。'}
+      </p>
+      <p className="mp-section-lead" data-testid="mp-backtest-caliber">
+        本节的收益与回撤按标普月均价、按月记账，适合比较各写法，但会把急跌算浅。回撤主口径是「次月第 3 个交易日收盘成交、按日净值」：现行策略（上限 100%）约 −33%（2020 年 2–3 月），持有标普约 −55%，见<Link to="/invest/strategy#cs-caliber">综合策略 · 回撤按哪个口径</Link>。
       </p>
 
       <h3>时间线</h3>

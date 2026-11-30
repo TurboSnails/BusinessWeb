@@ -1,4 +1,5 @@
 import React from 'react'
+import CaliberTable from './CaliberTable'
 import { visibleText } from './labels'
 import type { CombinedStrategyFile } from './types'
 
@@ -18,6 +19,7 @@ export default function WhyPanel({ data }: { data: CombinedStrategyFile }): JSX.
           </li>
         ))}
       </ol>
+      <CaliberTable data={data} />
     </section>
   )
 }

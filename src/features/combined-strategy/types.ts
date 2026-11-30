@@ -84,6 +84,28 @@ export type InputFreshness = {
   ageDays?: number | null
 }
 
+/** 主口径的一行（TODO 5.7）：maxDd 按日净值，maxDdMonthly 同一成交时点按月记账 */
+export type CaliberRow = {
+  id: 'strategy' | 'static70' | 'buyhold'
+  label: string
+  cagr: number
+  sharpe: number
+  vol: number
+  maxDd: number
+  maxDdMonthly: number
+  peak: string | null
+  trough: string | null
+  period: string | null
+}
+
+/** 回撤主口径：次月第 3 个交易日收盘成交、按日净值（L-014 的 E1）。全站引用回撤以它为准。 */
+export type PrimaryCaliber = {
+  label: string
+  signals: string
+  source: string
+  rows: CaliberRow[]
+}
+
 export type CombinedStrategyFile = {
   generatedAt: string
   ruleVersion: 'fusion-v1'
@@ -115,6 +137,8 @@ export type CombinedStrategyFile = {
     /** 下次正式定档日（本月最后一个交易日，ISO 日期）；算不出时为 null */
     nextReview: string | null
   }
+  /** 回撤主口径（2026-12 起新增；旧文件没有） */
+  caliber?: PrimaryCaliber | null
   /** 为什么这么做：每条一个道理加一句由数据生成的证据 */
   rationale: { title: string; theory: string; evidence: string }[]
   /** 九格，顺序：进攻侧 → 中性 → 防守侧；每组内 偏冷 → 居中 → 偏热 */

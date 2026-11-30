@@ -109,7 +109,7 @@ export function EquityCapInput({ equityShare }: { equityShare: number | null }):
       )}
       <p className="mp-equity-cap__def">「上限」就是你计划里的股票目标权重。</p>
       <p className="mp-equity-cap__def" data-testid="mp-equity-cap-recommend">
-        {isRecommended ? '这是建议值' : `建议 ${RECOMMENDED_EQUITY_CAP}%`}：按最大回撤不超过 25% 定，上限取打算投入美股资金的 {RECOMMENDED_EQUITY_CAP}%（每月按当前总值算），其余放现金或短期国债。1973 年以来按日最大回撤约 −24%（100% 为 −33%），年化少约 1.6 个百分点。三地股票合计最好不超过总资产的 35%。
+        {isRecommended ? '这是建议值' : `建议 ${RECOMMENDED_EQUITY_CAP}%`}：按最大回撤不超过 25% 定，上限取打算投入美股资金的 {RECOMMENDED_EQUITY_CAP}%（每月按当前总值算），其余放现金或短期国债。1973 年以来最大回撤约 −24%（次月第 3 个交易日成交、按日净值；100% 为 −33%），年化少约 1.6 个百分点。三地股票合计最好不超过总资产的 35%。
         {' '}<Link to="/invest/strategy/spec">依据</Link>
       </p>
       <p id={hintId} className="mp-equity-cap__hint" data-testid="mp-equity-cap-implied" aria-live="polite">

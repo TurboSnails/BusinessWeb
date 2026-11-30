@@ -101,7 +101,7 @@ export default function ReturnObjectivePanel({
         </table>
       </TableWrap>
       <p className="cs-muted" data-testid="cs-return-basis">
-        口径与宏观攻守页的回测相同：按月调仓、标普月均价含股息、现金按 3 个月国库券计息、不计交易成本；借款利率按无风险利率 + {(source.spreadMain * 100).toFixed(1)}%。月均价会让回撤看起来比按每天收盘浅。
+        口径与宏观攻守页的回测相同：按月调仓、标普月均价含股息、现金按 3 个月国库券计息、不计交易成本；借款利率按无风险利率 + {(source.spreadMain * 100).toFixed(1)}%。月均价会让回撤看起来比按每天收盘浅，这里的回撤是对照口径，不是主口径（次月第 3 个交易日成交、按日净值，见「为什么这么做」）。
       </p>
 
       <h3 className="cs-subhead">必须先知道的限制</h3>

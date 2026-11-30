@@ -12,7 +12,7 @@ import {
   buildEvidence, buildMatrix, CELL_ACTIONS, CELL_MEANINGS, CELL_NAMES, forward12,
   MATRIX_ORDER, macroSide,
 } from './lib/combined-strategy/matrix.mjs'
-import { buildRationale, RATIONALE_THEORY } from './lib/combined-strategy/rationale.mjs'
+import { buildRationale, loadPrimaryCaliber, PRIMARY_CALIBER_LABEL, RATIONALE_THEORY } from './lib/combined-strategy/rationale.mjs'
 import {
   allocateMonthlyToWeeks, alignWeekly, monthEndNavDiff, weekEndsFromDaily, weekMonday,
   weeklyPerformance,
@@ -569,4 +569,23 @@ test('数据日期（TODO 5.6）：页面日期取计分项里最旧的一项，
   })
   assert.equal(legacy.inputsAsOf, null)
   assert.deepEqual(legacy.dates[1], { label: '市场雷达（生成日）', date: '2026 年 11 月 28 日' })
+})
+
+test('回撤主口径（TODO 5.7）：读 L-014 的 E1 按日净值；第一条证据以它为准，其他口径标明为对照', () => {
+  const caliber = loadPrimaryCaliber()
+  assert.equal(caliber.label, PRIMARY_CALIBER_LABEL)
+  assert.equal(caliber.signals, '1973-01 至 2026-08')
+  const strategy = caliber.rows.find(row => row.id === 'strategy')
+  assert.ok(Math.abs(strategy.maxDd - -0.33) < 0.001)
+  assert.equal(strategy.period, '2020 年 2 月至 3 月')
+  assert.ok(Math.abs(caliber.rows.find(row => row.id === 'buyhold').maxDd - -0.5525) < 0.001)
+  assert.equal(loadPrimaryCaliber(new URL('file:///nonexistent.json')), null)
+
+  const macroFull = { cagr: 0.1018, maxDd: -0.2, sharpe: 0.715, avgEquity: 0.68, switchesPerYear: 3.9 }
+  const fusion = { rows: ['macro', 'm1'].map(id => ({ id, train: macroFull, test: macroFull, full: macroFull })) }
+  const weekly = { rows: [{ id: 'macro', full: { ...macroFull, maxDd: -0.28 } }], controls: [{ id: 'buyhold', full: { ...macroFull, maxDd: -0.53 } }] }
+  const [first] = buildRationale({ matrix: [], fusion, weekly, buyholdFull: { cagr: 0.111, maxDd: -0.489 }, dailyStudy: null, caliber })
+  assert.match(first.evidence, /按次月第 3 个交易日收盘成交、按日净值，最大回撤 −33\.0%（2020 年 2 月至 3 月），全程持有标普 −55\.3%/)
+  assert.match(first.evidence, /年化 10\.3% 对 11\.1%，夏普 0\.59 对 0\.46/)
+  assert.match(first.evidence, /其他口径会把回撤算浅（按周记账 −28\.0%、月均价 −20\.0%），不作为预期/)
 })
