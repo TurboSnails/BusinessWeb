@@ -2,6 +2,7 @@ import React from 'react'
 import { Badge } from '../../components/ui'
 import {
   HEAT_LABEL,
+  indicatorStatusMark,
   scoreBadge,
   statusLabel,
   visibleText,
@@ -30,7 +31,9 @@ function sparkWindow(history: [string, number][]): [string, number][] {
 
 export function heatNaReason(item: RadarIndicator): string {
   if (item.status !== 'fresh') {
-    if (item.status === 'stale') return statusLabel(item.status, item.ageDays) ?? '滞后'
+    if (item.status === 'stale') {
+      return indicatorStatusMark(item, statusLabel) ?? '滞后'
+    }
     if (item.status === 'discontinued') return '停更'
     return '零星读数'
   }
@@ -95,11 +98,18 @@ function ChangeCell({ item }: { item: RadarIndicator }): JSX.Element {
 }
 
 function UpdateCell({ item }: { item: RadarIndicator }): JSX.Element {
-  const mark = statusLabel(item.status, item.ageDays)
+  const mark = indicatorStatusMark(item, statusLabel)
   return (
     <span className="mr-ind-row__update" data-testid={`mr-update-${item.id}`}>
       <time dateTime={item.observedOn ?? undefined}>{item.observedOn ?? '—'}</time>
-      {mark ? <span className={`mr-ind-row__status mr-ind-row__status--${item.status}`}>{mark}</span> : null}
+      {mark ? (
+        <span
+          className={`mr-ind-row__status mr-ind-row__status--${item.status}`}
+          data-testid={item.inScore && item.status === 'stale' ? `mr-stale-carry-${item.id}` : undefined}
+        >
+          {mark}
+        </span>
+      ) : null}
     </span>
   )
 }
@@ -131,7 +141,7 @@ export default function IndicatorRow({
 }): JSX.Element {
   const scored = item.score != null
   const sparkHistory = sparkWindow(item.history)
-  const statusMark = statusLabel(item.status, item.ageDays)
+  const statusMark = indicatorStatusMark(item, statusLabel)
 
   return (
     <div
@@ -159,7 +169,14 @@ export default function IndicatorRow({
           ) : null}
         </span>
         <span className="mr-ind-row__meta">
-          <span className="mr-ind-row__value" data-testid={`mr-value-${item.id}`}>{visibleText(item.valueText)}</span>
+          <span className="mr-ind-row__value" data-testid={`mr-value-${item.id}`}>
+            {visibleText(item.valueText)}
+            {item.inScore && item.status === 'stale' && statusMark ? (
+              <span className="mr-ind-row__stale-carry" data-testid={`mr-value-stale-${item.id}`}>
+                {' '}{statusMark}
+              </span>
+            ) : null}
+          </span>
           <span className="mr-ind-row__change-wrap"><ChangeCell item={item} /></span>
         </span>
         <span className="mr-ind-row__pos">

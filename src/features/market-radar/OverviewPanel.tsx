@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useMemo, useRef } from 'react'
-import { DIMENSION_ORDER, DIMENSION_TITLE, HEAT_LABEL, statusLabel, visibleText } from './labels'
+import { DIMENSION_ORDER, DIMENSION_TITLE, HEAT_LABEL, indicatorStatusMark, statusLabel, visibleText } from './labels'
 import type { RadarDimensionId, RadarHeat, RadarIndicator } from './types'
 
 const HEAT_ORDER: RadarHeat[] = ['hot', 'warm', 'neutral', 'cool', 'cold', 'na']
@@ -12,10 +12,14 @@ function countHeat(items: readonly RadarIndicator[]): Record<RadarHeat, number> 
 
 function cellSecondLine(item: RadarIndicator): string {
   const reading = visibleText(item.valueText)
-  if (item.percentile == null) return reading
-  const full = `${reading} · ${Math.round(item.percentile)} 分位`
-  if (item.percentile20y == null) return full
-  return `${full}（近 20 年 ${Math.round(item.percentile20y)}）`
+  const base = item.percentile == null
+    ? reading
+    : item.percentile20y == null
+      ? `${reading} · ${Math.round(item.percentile)} 分位`
+      : `${reading} · ${Math.round(item.percentile)} 分位（近 20 年 ${Math.round(item.percentile20y)}）`
+  const carry = indicatorStatusMark(item, statusLabel)
+  if (item.inScore && item.status === 'stale' && carry) return `${base} · ${carry}`
+  return base
 }
 
 export default function OverviewPanel({
@@ -77,7 +81,7 @@ export default function OverviewPanel({
               <h3 className="mr-overview__dim-title">{DIMENSION_TITLE[dimId]}</h3>
               <div className="mr-overview__cells">
                 {items.map(item => {
-                  const statusText = statusLabel(item.status, item.ageDays)
+                  const statusText = indicatorStatusMark(item, statusLabel)
                   const striped = item.status !== 'fresh'
                   const aria = [
                     item.label,

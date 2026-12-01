@@ -9,8 +9,8 @@ import {
 } from './lib/trading-calendar.mjs'
 import { WORKFLOW_OUTPUTS } from './lib/workflow-outputs.mjs'
 import {
-  ALLOWLIST, applyAllowlist, checkHolidayCoverage, checkTabOutputs, checkWorkflows, dispatchDelays, expectedReportPeriod, firesBetween, judgeCollection, judgeDate,
-  judgeWorkflow, listScheduledWorkflows, parseCron, renderMarkdown, runFreshnessCheck, scheduleDelays, US_SCAN_FILES,
+  ALLOWLIST, applyAllowlist, checkHolidayCoverage, checkRadarScoredStale, checkTabOutputs, checkWorkflows, dispatchDelays, expectedReportPeriod, firesBetween, judgeCollection, judgeDate,
+  judgeWorkflow, listScheduledWorkflows, parseCron, radarScoredOverdueDetail, renderMarkdown, runFreshnessCheck, scheduleDelays, US_SCAN_FILES,
 } from './data-freshness-check.mjs'
 import { checkEnvelopes } from './data-freshness-check.mjs'
 import { isDatasetEnvelope } from './lib/dataset-envelope.mjs'
@@ -785,3 +785,38 @@ test('页签产物：连续 2 个交易日没更新才告警，两融等 T+1 多
     assert.ok(items.some(i => i.id.startsWith(prefix)), prefix)
   }
 }))
+
+test('市场雷达计分项超过最长沿用期 → warn（L-118 文案），未超期不出条目', async () => {
+  const detail = radarScoredOverdueDetail('行业宽度（10 个月均线）', 130, 100)
+  assert.match(detail, /超过最长沿用期 100 天/)
+  assert.match(detail, /L-118/)
+
+  await withRepo({
+    'public/data/market-radar.json': {
+      indicators: [
+        { id: 'breadth', label: '行业宽度（10 个月均线）', inScore: true, observedOn: '2026-07-07' },
+        { id: 'pe', label: '过去 12 个月市盈率', inScore: true, observedOn: '2026-10-01' },
+        { id: 'hy', label: '高收益债利差', inScore: false, observedOn: '2025-01-01' },
+      ],
+    },
+  }, root => {
+    const items = checkRadarScoredStale(root, NOW)
+    assert.equal(items.length, 1)
+    assert.equal(items[0].id, 'radar.scored.breadth')
+    assert.equal(items[0].status, 'warn')
+    assert.equal(items[0].lag, 130)
+    assert.equal(items[0].max, 100)
+    assert.equal(items[0].detail, detail)
+  })
+
+  await withRepo({
+    'public/data/market-radar.json': {
+      indicators: [
+        { id: 'breadth', label: '行业宽度（10 个月均线）', inScore: true, observedOn: '2026-09-30' },
+        { id: 'pe', label: '过去 12 个月市盈率', inScore: true, observedOn: '2026-10-31' },
+      ],
+    },
+  }, root => {
+    assert.deepEqual(checkRadarScoredStale(root, NOW), [])
+  })
+})
