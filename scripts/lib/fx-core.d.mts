@@ -8,4 +8,6 @@ export type FxRateResult = { rate: number; date: string | null; sources: string[
 export const FX_SOURCES: Record<string, { label: string; url: string }>
 export function cnyPer(table: FxTable, currency: string, date?: string | null): FxQuote | null
 export function fxRate(table: FxTable, from: string, to: string, options?: { date?: string | null }): FxRateResult | null
+export type FxRateOnResult = FxRateResult & { basis: 'history' | 'latest' | 'mixed' }
+export function fxRateOn(table: FxTable, from: string, to: string, date: string): FxRateOnResult | null
 export function convertAmount(table: FxTable, amount: number, from: string, to: string, options?: { date?: string | null }): number | null
