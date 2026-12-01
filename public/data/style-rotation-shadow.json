@@ -13,7 +13,7 @@
     }
   ],
   "asOf": "2026-10-31",
-  "generatedAt": "2026-11-30T22:47:13.041Z",
+  "generatedAt": "2026-12-01T11:03:27.040Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "days",
@@ -120,7 +120,64 @@
       }
     }
   },
-  "current": null,
+  "current": {
+    "month": "2026-12",
+    "groups": {
+      "us": {
+        "reading": null,
+        "ret": {
+          "R1": null,
+          "R2": null,
+          "EW6": null,
+          "STATIC": null,
+          "MKT": null
+        },
+        "etf": {
+          "V+": null,
+          "V-": null,
+          "M+": null,
+          "P+": null,
+          "S+": null,
+          "MKT": null
+        }
+      },
+      "intl": {
+        "reading": null,
+        "ret": {
+          "R1": null,
+          "R2": null,
+          "EW6": null,
+          "STATIC": null,
+          "MKT": null
+        },
+        "etf": {
+          "V+": null,
+          "V-": null,
+          "M+": null,
+          "P+": null,
+          "S+": null,
+          "MKT": null
+        }
+      }
+    },
+    "missing": [
+      "IVE",
+      "IVW",
+      "MTUM",
+      "QUAL",
+      "IJR",
+      "IVV",
+      "美国读数",
+      "EFV",
+      "EFG",
+      "IMTM",
+      "IQLT",
+      "SCZ",
+      "EFA",
+      "海外发达市场读数"
+    ],
+    "estimate": true
+  },
   "rows": [],
   "summary": {
     "through": null,

@@ -18,7 +18,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-11-30T22:47:11.833Z",
+  "generatedAt": "2026-12-01T11:03:25.581Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -36,23 +36,20 @@
   "until": "2031-11",
   "note": "影子运行：只记录、不操作，现行仓位仍按宏观攻守执行。L-026 的预注册下一步，只检验 ETF 执行与研究口径是否一致（看跟踪差），不对收益做判定；期满由用户决定是否采用。研究口径篮子用 Ken French 49 行业数据，约晚 1–2 个月发布，完整月份在 ETF 行情与研究数据都齐全后冻结（超过 3 个月仍缺则带缺项冻结），之后不再改动。收益均为小数。",
   "current": {
-    "month": "2026-11",
+    "month": "2026-12",
     "etf": {
-      "SPY": -0.03017,
-      "XLP": 0.020018,
-      "XLV": -0.008492,
-      "XLU": 0.002993,
-      "USMV": -0.006801,
-      "SPLV": 0.015992
+      "SPY": null,
+      "XLP": null,
+      "XLV": null,
+      "XLU": null,
+      "USMV": null,
+      "SPLV": null
     },
-    "period": [
-      "2026-10-30",
-      "2026-11-30"
-    ],
-    "p1Etf": 0.00484,
-    "S1": -0.019667,
-    "S2": -0.023159,
-    "S2b": -0.016321,
+    "period": null,
+    "p1Etf": null,
+    "S1": null,
+    "S2": null,
+    "S2b": null,
     "research": {
       "p1": null,
       "p2": null,
@@ -64,6 +61,12 @@
       "p2Splv": null
     },
     "missing": [
+      "SPY",
+      "XLP",
+      "XLV",
+      "XLU",
+      "USMV",
+      "SPLV",
       "研究 P1",
       "研究 P2"
     ],

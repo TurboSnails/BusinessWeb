@@ -27,8 +27,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-10-31",
-  "generatedAt": "2026-11-28T15:13:40.076Z",
+  "asOf": "2026-11-30",
+  "generatedAt": "2026-12-01T11:03:03.560Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "days",
@@ -39,36 +39,36 @@
   "since": "2026-11",
   "note": "影子读数：只记录、不操作。L-023 至 L-025 的历史检验都没通过（裂缝多在回调开始后才出现），这里只为在真实行情里检验它亮在高点之前还是之后；现行仓位仍按宏观攻守执行。完整月份在数据齐全后冻结，之后不再改动。",
   "current": {
-    "month": "2026-11",
+    "month": "2026-12",
     "tier": "lean-offense",
     "heat": "hot",
     "G": true,
     "H": true,
     "values": {
       "baaChange": null,
-      "volTrend": 0.4273,
-      "nearHigh": 0.9494,
-      "highsLatest": 8.2,
-      "highsMax12": 63.3,
-      "defRel3m": 0.027,
-      "spx6m": -0.0373,
-      "spx2m": -0.0463
+      "volTrend": null,
+      "nearHigh": null,
+      "highsLatest": null,
+      "highsMax12": null,
+      "defRel3m": null,
+      "spx6m": null,
+      "spx2m": null
     },
     "cracks": {
       "C1": null,
-      "C2": true,
-      "C3": false,
-      "C4": false,
-      "C5": true,
-      "C5b": true
+      "C2": null,
+      "C3": null,
+      "C4": null,
+      "C5": null,
+      "C5b": null
     },
     "counts": {
-      "n": 2,
-      "nA": 1,
-      "nB": 2,
-      "nD": 2,
-      "nE": 1,
-      "nF": 2
+      "n": 0,
+      "nA": 0,
+      "nB": 0,
+      "nD": 0,
+      "nE": 0,
+      "nF": 0
     },
     "flags": {
       "W1": false,
@@ -76,36 +76,43 @@
       "B": false
     },
     "trendCap": {
-      "below": false,
-      "triggerPrice": 7328.51,
-      "monthAvg": 7392.6,
-      "c2Tier": "lean-offense"
+      "below": null,
+      "triggerPrice": 7383.66,
+      "monthAvg": null,
+      "c2Tier": null
     },
     "panicValueTrend": {
       "panic": {
         "baaChange": null,
-        "volTrend": 0.4273,
+        "volTrend": null,
         "hit": null
       },
       "valuation": {
-        "cape": 36.44,
-        "percentile": 95.9,
+        "cape": null,
+        "percentile": null,
         "percentileSince": "1900-01",
         "source": "market-radar.shillerCape"
       },
       "trend": {
-        "below": false,
-        "monthAvg": 7392.6,
-        "ma10": 7334.92,
-        "close": 7297.49
+        "below": null,
+        "monthAvg": null,
+        "ma10": null,
+        "close": null
       },
       "macroTier": "lean-offense",
       "missing": [
-        "恐慌利差"
+        "恐慌利差",
+        "恐慌VIX",
+        "CAPE",
+        "趋势均线"
       ]
     },
     "missing": [
-      "C1 利差"
+      "C1 利差",
+      "C2 VIX",
+      "C3 新高行业",
+      "C4 防守轮动",
+      "C5 6 个月涨幅"
     ],
     "estimate": true,
     "heatFrom": "2026-10"

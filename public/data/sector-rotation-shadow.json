@@ -13,7 +13,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-11-30T22:47:12.272Z",
+  "generatedAt": "2026-12-01T11:03:26.108Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -40,7 +40,8 @@
     "SPY": "标普 500"
   },
   "note": "影子运行：只记录、不操作，现行仓位仍按宏观攻守执行，股票部分仍买宽基。L-037 预注册「通过」后的落地规则：12 个月统计上说明不了什么，主要看执行是否顺畅、与研究口径是否一致；期满由用户决定。完整月份在 10 只 ETF 行情齐全后冻结（超过 3 个月仍缺则带缺项冻结），之后不再改动。收益均为小数，不扣成本。",
-  "upcoming": {
+  "upcoming": null,
+  "current": {
     "month": "2026-12",
     "picks": {
       "S1": [
@@ -49,9 +50,41 @@
         "XLB"
       ],
       "S2": null
-    }
+    },
+    "ret": {
+      "S1": null,
+      "S2": null,
+      "EW9": null,
+      "SPY": null
+    },
+    "etf": {
+      "XLB": null,
+      "XLE": null,
+      "XLF": null,
+      "XLI": null,
+      "XLK": null,
+      "XLP": null,
+      "XLU": null,
+      "XLV": null,
+      "XLY": null,
+      "SPY": null
+    },
+    "period": null,
+    "missing": [
+      "XLB",
+      "XLE",
+      "XLF",
+      "XLI",
+      "XLK",
+      "XLP",
+      "XLU",
+      "XLV",
+      "XLY",
+      "SPY",
+      "S2 入选"
+    ],
+    "estimate": true
   },
-  "current": null,
   "rows": [],
   "summary": {
     "through": null,
