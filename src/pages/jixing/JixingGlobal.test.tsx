@@ -39,16 +39,14 @@ describe('今天几星 · 港股全球', () => {
     expect(document.body.textContent).not.toMatch(/建议买入|建议卖出|定投建议/)
   })
 
-  it('全球表：拼接说明、估算标记、无数据行与暂未纳入', async () => {
+  it('全球表：自算序列说明、估算标记、无数据行与暂未纳入', async () => {
     stub(globalFixture()); renderPage()
     await screen.findByRole('table')
     fireEvent.click(within(screen.getByRole('group', { name: '港股全球分区' })).getByText('全球'))
     const rows = within(screen.getByRole('table')).getAllByRole('row')
     expect(rows).toHaveLength(4)
-    expect(screen.getByText(/2026-08-05 之后为 History of Market 自算/)).toBeTruthy()
-    expect(within(rows[1]).getByText('29.6%')).toBeTruthy() // 分位照列
-    expect(within(rows[1]).getByText('不判定')).toBeTruthy()
-    expect(screen.getByText('序列拼接（2026-08-05 前后口径可能不同），只列分位不判定。')).toBeTruthy()
+    expect(screen.getByText(/自 2026-08-05 起为 History of Market 自算/)).toBeTruthy()
+    expect(screen.getByText(/此前终端授权序列不再再分发/)).toBeTruthy()
     expect(within(rows[3]).getAllByText('—').length).toBeGreaterThan(3) // 缺值不写 0
     expect(screen.getByText(/日经 225/)).toBeTruthy()
     fireEvent.click(within(rows[2]).getByRole('button', { name: '标普500' }))

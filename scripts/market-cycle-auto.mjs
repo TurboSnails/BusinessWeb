@@ -616,6 +616,8 @@ export async function buildAutoSnapshot(previous, {
     if (p) issues.push(`旧数据丢弃：${f?.metricId}/${f?.market}/${f?.observationDate} ${p}`)
     else kept.push(f)
   }
+  // 成功源宣称的 produces：若本次未写出该序列（如样本不足不算分位），丢掉旧序列，避免授权口径残留
+  const claimedSeries = new Set()
   const outcomes = await pool(sources.map(src => async () => {
     const ac = new AbortController()
     const timeoutMs = src.timeoutMs ?? sourceTimeoutMs
@@ -634,6 +636,7 @@ export async function buildAutoSnapshot(previous, {
         else facts.push(full)
       }
       if (!facts.length) throw new Error('无有效事实')
+      for (const [m, mk] of src.produces) claimedSeries.add(`${m}|${mk}`)
       return facts
     } catch (e) {
       const olds = kept.filter(f => src.produces.some(([m, mk]) => m === f.metricId && mk === f.market))
@@ -642,7 +645,18 @@ export async function buildAutoSnapshot(previous, {
       return []
     } finally { clearTimeout(timer); ac.abort(new Error('数据源已结束')) }
   }), maxConcurrency)
-  return { schemaVersion: 1, generatedAt: now, facts: mergeFacts(kept, outcomes.flat()), issues }
+  const fresh = outcomes.flat()
+  const freshSeries = new Set(fresh.map(seriesKey))
+  // 成功源 produces 里本次零产出的序列：只丢掉 claimed 口径（观测旧值仍由失败路径保留，如 erp_z）
+  const emptyClaimed = new Set([...claimedSeries].filter(s => !freshSeries.has(s)))
+  const keptAfter = kept.filter(f => {
+    const key = seriesKey(f)
+    if (emptyClaimed.has(key) && f.kind === 'claimed') return false
+    // 停发的终端授权文案：成功改用自算后不得再混进同序列历史
+    if (claimedSeries.has(key) && /一致预期/.test(f.description ?? '')) return false
+    return true
+  })
+  return { schemaVersion: 1, generatedAt: now, facts: mergeFacts(keptAfter, fresh), issues }
 }
 
 /** CLI exit rule: fatal only when no valid fact survives (invalid or unsupported previous facts do not count). */

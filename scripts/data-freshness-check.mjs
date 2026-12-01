@@ -67,9 +67,6 @@ export const THRESHOLDS = {
  * - until：到期后自动失效，逼着人重新核实。
  */
 export const ALLOWLIST = [
-  { id: 'spread.us.forwardPe', observedDate: '2026-08-05', until: '2027-06-30', reason: 'History of Market 的标普/纳指 Forward PE 周度序列自 2026-08-05 起停更（market-cycle-report 同样记为不计票），等待替代源' },
-  { id: 'cycle.fact.spx.fwd_pe*', observedDate: '2026-08-05', until: '2027-06-30', reason: '同上：History of Market Forward PE 停更于 2026-08-05' },
-  { id: 'cycle.fact.ndx.fwd_pe*', observedDate: '2026-08-05', until: '2027-06-30', reason: '同上：History of Market Forward PE 停更于 2026-08-05' },
   { id: 'macro.us.equityShare', until: '2026-12-31', reason: '美联储 Z.1 资金流量表季度发布（日期标季初），2026Q3 版预计 12 月中旬发布' },
   { id: 'macro.us.buffett', until: '2026-12-31', reason: '分子取 Z.1 季度数据，随 Z.1 发布节奏更新' },
   { id: 'macro.us.debtService', until: '2026-12-31', reason: '美联储家庭偿债比季度发布，滞后约一个季度' },
@@ -330,17 +327,28 @@ const INDEX_MARKET = { '美股': 'us', '港股': 'hk', 'A 股': 'cn', 'A股': 'c
 
 function checkIndexHistory(root, now) {
   const file = 'public/data/index-history.json'
-  return guarded('index', file, () => Object.entries(readJson(root, file).indexes ?? {}).flatMap(([k, v]) => {
-    const m = INDEX_MARKET[v.group] ?? 'us'
-    const out = [item({ id: `index.${k}.price`, group: '指数', label: `${k} 最新价`, file, market: m },
-      judgeDate({ observed: v.latest?.date ?? null, market: m, ...THRESHOLDS.dailyQuote, now }))]
-    // 空 fpe 序列多为本来没有免费源，不算过期；有序列才检查
-    if (Array.isArray(v.fpe) && v.fpe.length) {
-      out.push(item({ id: `index.${k}.fpe`, group: '指数', label: `${k} Forward PE（月）`, file, market: m },
-        judgeDate({ observed: maxDate(v.fpe.map(r => r[0])), ...THRESHOLDS.fpe, now })))
+  return guarded('index', file, () => {
+    const body = readJson(root, file)
+    const out = Object.entries(body.indexes ?? {}).flatMap(([k, v]) => {
+      const m = INDEX_MARKET[v.group] ?? 'us'
+      const rows = [item({ id: `index.${k}.price`, group: '指数', label: `${k} 最新价`, file, market: m },
+        judgeDate({ observed: v.latest?.date ?? null, market: m, ...THRESHOLDS.dailyQuote, now }))]
+      // 空 fpe 序列多为本来没有免费源，不算过期；有序列才检查
+      if (Array.isArray(v.fpe) && v.fpe.length) {
+        rows.push(item({ id: `index.${k}.fpe`, group: '指数', label: `${k} Forward PE（月）`, file, market: m },
+          judgeDate({ observed: maxDate(v.fpe.map(r => r[0])), ...THRESHOLDS.fpe, now })))
+      }
+      return rows
+    })
+    // keepRewrittenRefOwn / 取数失败等写入 body.warnings 后立刻 warn，不等 asOf 过期
+    if (Array.isArray(body.warnings) && body.warnings.length) {
+      const preview = body.warnings.slice(0, 5).join('；')
+      const more = body.warnings.length > 5 ? ` 等 ${body.warnings.length} 条` : ''
+      out.push(item({ id: 'index.warnings', group: '指数', label: 'index-history 取数告警', file },
+        { status: 'warn', detail: `${preview}${more}` }))
     }
     return out
-  }))
+  })
 }
 
 function checkSpreads(root, now) {

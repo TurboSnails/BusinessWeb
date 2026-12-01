@@ -106,6 +106,7 @@ describe('美股股债息差计算', () => {
 describe('UsSpreadView', () => {
   const snap: UsSpreadSnapshot = {
     generatedAt: '2026-11-10', sourceNote: '测试', window: 156, k: 2,
+    unavailableBefore: '2026-08-05', caliberBreakAt: '2026-08-05',
     latestYield: { date: '2099-01-01', value: 4.1 },
     rows: rowsOf(600, i => 3 + Math.sin(i / 40)),
     real: rowsOf(600, () => 0).slice(300).map(r => [r[0], 2]),
@@ -115,6 +116,8 @@ describe('UsSpreadView', () => {
     render(<UsSpreadView data={snap} />)
     expect(screen.getByRole('heading', { level: 2 }).textContent).toContain(snap.rows.at(-1)![1].toFixed(2))
     expect(screen.getByText(/不拼进序列/)).toBeTruthy()
+    expect(screen.getByText(/终端授权 Forward PE 历史不可用/)).toBeTruthy()
+    expect(screen.getByText(/自有序列起点/)).toBeTruthy()
     expect(screen.getByText(/把 A 股的通道规则原样套到美股/)).toBeTruthy()
     expect(screen.getByText(/换成实际口径/)).toBeTruthy()
     expect(screen.getByText(/如果回到历史中位数/)).toBeTruthy()
@@ -124,5 +127,21 @@ describe('UsSpreadView', () => {
     const toggle = screen.getByRole('button', { name: '叠加 A 股式通道' })
     fireEvent.click(toggle)
     expect(toggle.getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('短样本只显示当前值与样本不足，不渲染分位徽章与长历史模块', () => {
+    const short: UsSpreadSnapshot = {
+      generatedAt: '2026-11-28', sourceNote: '短', window: 156, k: 2,
+      unavailableBefore: '2026-08-05', caliberBreakAt: '2026-08-05',
+      rows: rowsOf(16, () => 0.8),
+    }
+    render(<UsSpreadView data={short} />)
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toContain('0.80')
+    expect(screen.getByText('样本不足')).toBeTruthy()
+    expect(screen.queryByText(/把 A 股的通道规则原样套到美股/)).toBeNull()
+    expect(screen.queryByText(/如果回到历史中位数/)).toBeNull()
+    expect(screen.queryByText(/按息差高低分五组/)).toBeNull()
+    expect(screen.queryByText(/息差与 3 年后年化收益/)).toBeNull()
+    expect(screen.queryByText(/样本最低 20%/)).toBeNull()
   })
 })

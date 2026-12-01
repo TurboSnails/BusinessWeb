@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { assertIndexSnapshot, assertRetained, assertYahooMonthLabels, keepRegressedMonthly } from './lib/index-snapshot-validation.mjs'
+import { assertIndexSnapshot, assertRetained, assertYahooMonthLabels, keepRegressedMonthly, keepRewrittenRefOwn } from './lib/index-snapshot-validation.mjs'
 
 // 雅虎月线按交易所当地时间标在当月 1 日
 const months = n => Array.from({ length: n }, (_, i) => [new Date(Date.UTC(2024, i, 1)).toISOString().slice(0, 10), 100 + i])
@@ -45,6 +45,26 @@ test('keepRegressedMonthly leaves an index untouched when its old entry was reus
   const next = { indexes: { sse: old } }
   assert.deepEqual(keepRegressedMonthly(next, { indexes: { sse: old } }), [])
   assert.equal(next.indexes.sse, old)
+})
+
+test('keepRewrittenRefOwn 保留旧 refOwn 并告警，不中止整份快照', () => {
+  const monthly = months(30)
+  const oldOwn = { source: 'HoM own', points: [['2026-08-05', 20], ['2026-08-12', 21], ['2026-08-19', 22]] }
+  const previous = { indexes: { spx: index(monthly, { name: '标普 500', refOwn: oldOwn }) } }
+  const next = {
+    generatedAt: '2026-08-20',
+    indexes: {
+      spx: index(monthly, {
+        name: '标普 500',
+        refOwn: { source: 'HoM own', points: [['2026-08-05', 19.5], ['2026-08-12', 21], ['2026-08-19', 22]] },
+      }),
+    },
+  }
+  const warnings = keepRewrittenRefOwn(next, previous)
+  assert.equal(warnings.length, 1)
+  assert.match(warnings[0], /沿用旧 refOwn/)
+  assert.deepEqual(next.indexes.spx.refOwn, oldOwn)
+  assert.doesNotThrow(() => assertIndexSnapshot(next, previous, '2026-08-20'))
 })
 
 test('Yahoo monthly labels must be the 1st of the month (exchange local time); a trailing latest-price row may carry its own date', () => {

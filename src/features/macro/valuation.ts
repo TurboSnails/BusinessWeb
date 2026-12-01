@@ -27,6 +27,16 @@ export interface IndexData {
   /** 近 5 年日收盘（仅有外部参考序列的指数才有），用于估算每日 Forward PE */
   daily?: [string, number][]
   ref?: { source: string; points: [string, number][]; /** true：参考的是口径不同的近似指数，不做估算 */ proxy?: boolean; /** 手动导入，更新时不被覆盖 */ manual?: boolean; /** 'trailing'：滚动 PE，缺省为 Forward PE */ kind?: 'trailing' }
+  /** History of Market 自算 FY1/FY2 混合 Forward PE（可再分发；与已停发的终端授权序列不拼接） */
+  refOwn?: {
+    source: string
+    points: [string, number][]
+    from?: string
+    license?: string
+    licenseException?: string
+    method?: string
+    updated?: string
+  }
   agg?: IndexAgg
 }
 /** 估值热力图的非指数图（全球在美上市外国公司、ETF）：sector 存分组名（国家 / 资产类别），ETF 的 mcap 为基金规模 */
@@ -121,7 +131,17 @@ export function mergeLive(old: IndexSnapshot, fresh: IndexSnapshot): IndexSnapsh
   for (const [k, f] of Object.entries(fresh.indexes)) {
     const o = old.indexes[k]
     const month = new Set(f.fpe.map(p => p[0].slice(0, 7)))
-    indexes[k] = { ...f, fpe: [...(o?.fpe ?? []).filter(p => !month.has(p[0].slice(0, 7))), ...f.fpe].sort((a, b) => a[0].localeCompare(b[0])), ref: f.ref ?? o?.ref, members: f.members ?? o?.members, daily: f.daily ?? o?.daily, agg: f.agg ?? o?.agg }
+    const licensedHomRef = (s?: string) => !!s && s.includes('History of Market') && s.includes('12 个月一致预期 Forward PE')
+    const keepOldRef = o?.ref && !licensedHomRef(o.ref.source) ? o.ref : undefined
+    indexes[k] = {
+      ...f,
+      fpe: [...(o?.fpe ?? []).filter(p => !month.has(p[0].slice(0, 7))), ...f.fpe].sort((a, b) => a[0].localeCompare(b[0])),
+      ref: f.ref ?? keepOldRef,
+      refOwn: f.refOwn ?? o?.refOwn,
+      members: f.members ?? o?.members,
+      daily: f.daily ?? o?.daily,
+      agg: f.agg ?? o?.agg,
+    }
   }
   return { ...fresh, indexes, maps: fresh.maps ?? old.maps }
 }

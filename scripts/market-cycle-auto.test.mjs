@@ -452,6 +452,32 @@ test('treasury failure keeps the official PE and old ERP facts, with an issue', 
   assert.equal(out.facts.some(f => f.metricId === 'cn10y'), false)
 })
 
+test('成功源同序列会丢掉带一致预期的旧 claimed，观测旧值仍保留', async () => {
+  const oldClaimed = fact({
+    metricId: 'fwd_pe', market: 'spx', value: 20.12, observationDate: '2026-10-09', kind: 'claimed', frequency: 'weekly',
+    description: '标普500 12个月一致预期 Forward PE 20.12倍',
+  })
+  const oldOwn = fact({
+    metricId: 'fwd_pe', market: 'spx', value: 18.5, observationDate: '2026-10-02', kind: 'observed', frequency: 'weekly',
+    description: '自算 Forward PE',
+  })
+  const sources = [{
+    id: 'us-fwd-pe',
+    produces: [['fwd_pe', 'spx']],
+    run: async () => [fact({
+      metricId: 'fwd_pe', market: 'spx', value: 17.43, observationDate: '2026-10-16', kind: 'observed', frequency: 'weekly',
+      description: '自算 Forward PE', firstSeenAt: NOW, fetchedAt: NOW,
+    })],
+  }]
+  const out = await buildAutoSnapshot(
+    { schemaVersion: 1, facts: [oldClaimed, oldOwn] },
+    { sources, now: NOW, fetchImpl: async () => ({ ok: true }) },
+  )
+  assert.equal(out.facts.some(f => f.kind === 'claimed' || /一致预期/.test(f.description)), false)
+  assert.ok(out.facts.some(f => f.value === 17.43))
+  assert.ok(out.facts.some(f => f.value === 18.5))
+})
+
 test('unsupported previous schemaVersion is ignored; bad-only previous is fatal', async () => {
   const failAll = async () => { throw new Error('offline') }
   for (const previous of [{ schemaVersion: 2, facts: [fact()] }, { facts: [fact()] }, { schemaVersion: 1, facts: [fact({ value: NaN })] }]) {

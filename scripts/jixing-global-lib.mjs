@@ -334,18 +334,30 @@ export function parseMultplTable(html, today = '9999-12-31') {
 }
 
 /**
- * History of Market forward-pe.json → 升序周度 [{date, value, own}]。
- * forward 为终端 12 个月一致预期（周度）；其最后一个日期之后用 forwardOwn（HoM 按 ETF 持仓自算的 FY1/FY2 混合预期，日度，按周取最后一天），own = true。
+ * History of Market forward-pe.json → 升序周度 [{date, value, own:true}]。
+ * 只取可再分发的 forwardOwn（HoM 按 ETF 持仓自算的 FY1/FY2 混合预期，日度，按周取最后一天）。
+ * 授权终端 `forward` 声明 display only / do not redistribute，本站不再再分发、也不与自算序列拼接。
  */
 export function parseHomForward(body) {
-  const fw = Array.isArray(body?.forward) ? body.forward : null
-  if (!fw || fw.length < 100) throw new Error('History of Market forward 序列缺失')
-  const pts = fw.filter(p => validDate(p?.date) && num(p?.value) !== null && p.value > 0).map(p => ({ date: p.date, value: p.value, own: false }))
-  pts.sort((a, b) => a.date.localeCompare(b.date))
-  const lastTerm = pts.at(-1)?.date
-  const own = (Array.isArray(body.forwardOwn) ? body.forwardOwn : []).filter(p => validDate(p?.date) && num(p?.value) !== null && p.value > 0 && p.date > lastTerm)
-    .map(p => ({ date: p.date, value: p.value, own: true })).sort((a, b) => a.date.localeCompare(b.date))
-  return { points: weekEnds([...pts, ...own]), spliceDate: own.length ? lastTerm : null, updated: validDate(body.updated) ? body.updated : null }
+  const ownRaw = Array.isArray(body?.forwardOwn) ? body.forwardOwn : null
+  if (!ownRaw || ownRaw.length < 4) throw new Error('History of Market forwardOwn 序列缺失')
+  const own = ownRaw
+    .filter(p => validDate(p?.date) && num(p?.value) !== null && p.value > 0 && p.date >= '2026-08-05')
+    .map(p => ({ date: p.date, value: p.value, own: true }))
+    .sort((a, b) => a.date.localeCompare(b.date))
+  if (own.length < 4) throw new Error('History of Market forwardOwn 有效点不足')
+  const weekly = weekEnds(own)
+  // 跳变剔除只在 index-snapshot 对 spx/ndx/sox 三指数求交集后做；这里只有单序列，独跳保留
+  if (weekly.length < 4) throw new Error('History of Market forwardOwn 有效点不足')
+  return {
+    points: weekly,
+    jumpWarnings: [],
+    spliceDate: null,
+    unavailableBefore: '2026-08-05',
+    license: typeof body?._license === 'string' ? body._license : null,
+    licenseException: body?._license_exceptions?.forward ?? null,
+    updated: validDate(body.updated) ? body.updated : null,
+  }
 }
 
 /** 全球表行：samples 升序（最后一个是最新值）。 */

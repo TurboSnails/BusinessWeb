@@ -29,21 +29,61 @@ async function fetchSiblis(ticker) {
   if (!points.length) throw new Error(`Siblis ${ticker}: 无数据`)
   return points
 }
-// History of Market（CC BY 4.0，使用须署名）的周度 12 个月一致预期 Forward PE：NDX 自 2001、SOX 自 2002 起。
-// SOX 2011 年前盈利接近零或为负，PE 失真（最高 195 倍），只取 2011 年起并剔除 >50 的值；NDX 自 2001 年起的读数连贯，但按需求只取 2011 年起（避开 2001 年互联网泡沫的极端值，分位更贴近近 15 年）
+// History of Market：接口里的 `forward` / sectors.*.series 是第三方终端授权序列（display only，不在 CC BY 4.0 内，禁止再分发），本站不再写入 public/data。
+// 可再分发的是同接口的 `forwardOwn`（站方按 ETF 持仓自算的 FY1/FY2 混合预期，日频，自 2026-08-05；数据 CC BY 4.0），按周取末值另存为 refOwn，与旧终端序列不拼接。
+const HOM_OWN_FROM = '2026-08-05'
 const HOM = {
-  ndx: { url: 'https://historyofmarket.com/api/ndx/forward-pe.json', pick: d => d.forward, from: '2011-01-01', cap: 150 },
-  spx: { url: 'https://historyofmarket.com/api/sp500/forward-pe.json', pick: d => d.forward, from: '1990-01-01', cap: 60 },
-  sox: { url: 'https://historyofmarket.com/api/sectors/forward-pe.json', pick: d => d.sectors?.sox?.series, from: '2011-01-01', cap: 50 },
+  ndx: { url: 'https://historyofmarket.com/api/ndx/forward-pe.json', pickOwn: d => d.forwardOwn, cap: 150 },
+  spx: { url: 'https://historyofmarket.com/api/sp500/forward-pe.json', pickOwn: d => d.forwardOwn, cap: 60 },
+  sox: { url: 'https://historyofmarket.com/api/sectors/forward-pe.json', pickOwn: d => d.sectors?.sox?.forwardOwn, cap: 50 },
 }
-export const HOM_SOURCE = 'History of Market（historyofmarket.com，CC BY 4.0）：12 个月一致预期 Forward PE，周度（标普 500 自 1990 年，NDX、SOX 自 2011 年）'
-export async function fetchHistoryOfMarket(key) {
-  const { url, pick, from, cap } = HOM[key]
-  const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) })
+/** 旧版曾把授权终端序列写成 ref.source；识别后勿再沿用或合并回 public/data */
+export const HOM_LICENSED_REF_SOURCE = 'History of Market（historyofmarket.com，CC BY 4.0）：12 个月一致预期 Forward PE，周度（标普 500 自 1990 年，NDX、SOX 自 2011 年）'
+export const HOM_OWN_SOURCE = 'History of Market（historyofmarket.com，CC BY 4.0）自算 Forward PE：FY1/FY2 混合预期按已公布 ETF 持仓加权，日频按周取末值；自 2026-08-05 起，与终端授权序列口径不同、不拼接。接口声明：Licensed terminal series（forward）display only, do not redistribute；本站只发布 forwardOwn。'
+export const HOM_OWN_LICENSE = 'Data (/api/**.json): CC BY 4.0（forward / sectors.*.series 除外：Licensed terminal series, display only, do not redistribute）. Attribution: History of Market (historyofmarket.com).'
+/** @deprecated 名称保留给旧测试/引用；已不再拉取授权终端序列 */
+export const HOM_SOURCE = HOM_OWN_SOURCE
+
+/** 日度 points → 每周最后一个交易日（与 weeklyPoints 同周界） */
+export function weeklyLastOwn(rows) {
+  return weeklyPoints(rows)
+}
+
+export function parseHomOwnBody(body, { pickOwn, cap }) {
+  const license = typeof body?._license === 'string' ? body._license : HOM_OWN_LICENSE
+  const exception = body?._license_exceptions?.forward
+    ?? body?._license_exceptions?.['sectors.*.series']
+    ?? 'Licensed terminal series (third-party data): display only. Not covered by CC BY 4.0; do not redistribute.'
+  const raw = pickOwn(body) ?? []
+  const daily = raw
+    .filter(p => p?.date >= HOM_OWN_FROM && Number(p.value) > 0 && Number(p.value) <= cap)
+    .map(p => [p.date, Number(p.value)])
+    .sort((a, b) => a[0].localeCompare(b[0]))
+  const weekly = weeklyLastOwn(daily)
+  // 跳变剔除改到 buildIndexSnapshot：须 spx/ndx/sox 同日齐跳才丢，单指数尖刺保留
+  if (weekly.length < 4) throw new Error('History of Market forwardOwn 不足')
+  return {
+    points: weekly,
+    source: HOM_OWN_SOURCE,
+    from: HOM_OWN_FROM,
+    license,
+    licenseException: exception,
+    method: body?.source?.forwardOwnMethod ?? 'Blended forward 12M: FY1/FY2 consensus net income weighted by published ETF holdings; one point per day.',
+    updated: typeof body?.updated === 'string' ? body.updated : null,
+  }
+}
+
+export async function fetchHistoryOfMarketOwn(key) {
+  const cfg = HOM[key]
+  if (!cfg) throw new Error(`未知 History of Market 指数 ${key}`)
+  const res = await fetch(cfg.url, { signal: AbortSignal.timeout(TIMEOUT_MS) })
   if (!res.ok) throw new Error(`History of Market ${key}: HTTP ${res.status}`)
-  const points = (pick(await res.json()) ?? []).filter(p => p.date >= from && p.value > 0 && p.value <= cap).map(p => [p.date, p.value])
-  if (points.length < 100) throw new Error(`History of Market ${key}: 数据不足`)
-  return points
+  return parseHomOwnBody(await res.json(), cfg)
+}
+
+/** @deprecated 勿再调用：会拉取不可再分发的授权终端序列 */
+export async function fetchHistoryOfMarket(key) {
+  throw new Error(`History of Market ${key}: 授权终端 forward 序列已停发，请改用 fetchHistoryOfMarketOwn / refOwn`)
 }
 
 /** 美股成分股 GICS 一级行业：标普 500 取公开成分表；纳指 100 里不在标普 500 的公司手工补齐（按其 GICS 分类） */
@@ -96,6 +136,69 @@ export function weeklyPoints(rows) {
     byWeek.set(monday, [d, v])
   }
   return [...byWeek.values()]
+}
+
+/**
+ * 周度 Forward PE 尖刺候选日：相对前周 |Δ|≥threshold，且次周反向跳回 ≥0.7×threshold。
+ * 与 scrubWeeklyJumps 同一判定；单独导出以便跨指数求交集。
+ */
+export function weeklyJumpDates(points, { threshold = 0.1 } = {}) {
+  const dates = new Set()
+  if (!Array.isArray(points) || points.length < 3) return dates
+  let prev = points[0]
+  for (let i = 1; i < points.length; i++) {
+    const cur = points[i]
+    const next = points[i + 1]
+    const chg = (cur[1] - prev[1]) / prev[1]
+    if (next && Math.abs(chg) >= threshold) {
+      const reb = (next[1] - cur[1]) / cur[1]
+      if (Math.sign(chg) !== Math.sign(reb) && Math.abs(reb) >= threshold * 0.7) {
+        dates.add(cur[0])
+        continue
+      }
+    }
+    prev = cur
+  }
+  return dates
+}
+
+/**
+ * 至少 minSeries 条序列同时出现的尖刺日（默认 3：spx/ndx/sox 齐跳才剔除）。
+ * 单指数独跳（如 sox 2026-11-06）视为真实波动，不进集合。
+ */
+export function sharedWeeklyJumpDates(seriesList, { threshold = 0.1, minSeries = 3 } = {}) {
+  if (!Array.isArray(seriesList) || seriesList.length < minSeries) return new Set()
+  const sets = seriesList.map(pts => weeklyJumpDates(pts, { threshold }))
+  const [first, ...rest] = sets
+  return new Set([...first].filter(d => rest.every(s => s.has(d))))
+}
+
+/**
+ * 周度 Forward PE 跳变门禁：丢掉尖刺周。
+ * onlyDates：若给出 Set，只剔除其中的候选日（生产路径用三指数交集）；缺省则剔除全部候选（单测 / 旧行为）。
+ * 例：2026-11-20 spx/ndx/sox 同跌约 12%、次周反弹——齐跳才丢；sox 独跳 11-06 保留。
+ */
+export function scrubWeeklyJumps(points, { threshold = 0.1, onlyDates = null } = {}) {
+  if (!Array.isArray(points) || points.length < 3) return { points: points ?? [], warnings: [] }
+  const keep = [points[0]]
+  const warnings = []
+  for (let i = 1; i < points.length; i++) {
+    const prev = keep.at(-1)
+    const cur = points[i]
+    const next = points[i + 1]
+    const chg = (cur[1] - prev[1]) / prev[1]
+    if (next && Math.abs(chg) >= threshold) {
+      const reb = (next[1] - cur[1]) / cur[1]
+      if (Math.sign(chg) !== Math.sign(reb) && Math.abs(reb) >= threshold * 0.7) {
+        if (onlyDates == null || onlyDates.has(cur[0])) {
+          warnings.push(`${cur[0]} 周度值相对前周 ${(chg * 100).toFixed(1)}%、次周又 ${(reb * 100).toFixed(1)}%，疑似源数据异常，已跳过`)
+          continue
+        }
+      }
+    }
+    keep.push(cur)
+  }
+  return { points: keep, warnings }
 }
 export async function fetchCsindexPe(code) {
   const end = new Date().toISOString().slice(0, 10).replaceAll('-', '')
@@ -256,10 +359,39 @@ export async function buildIndexSnapshot(previous = null) {
   } catch (e) {
     warnings.push(`热力图（全球 / ETF）：${e instanceof Error ? e.message : '拉取失败'}${maps ? '，沿用旧数据' : ''}`)
   }
+  /** @type {Record<string, Awaited<ReturnType<typeof fetchHistoryOfMarketOwn>>>} */
+  const fetchedOwn = {}
   for (const key of Object.keys(HOM)) {
     if (!out[key]) continue
-    try { out[key].ref = { source: HOM_SOURCE, points: await fetchHistoryOfMarket(key) } }
-    catch (e) { warnings.push(`${out[key].name} 参考序列：${e instanceof Error ? e.message : '拉取失败'}${previous?.indexes?.[key]?.ref ? '，沿用旧数据' : ''}`); out[key].ref = previous?.indexes?.[key]?.ref }
+    // 授权终端序列一律不写进 ref；旧快照里的 HOM 授权 ref 也不再沿用
+    if (out[key].ref?.source === HOM_LICENSED_REF_SOURCE || previous?.indexes?.[key]?.ref?.source === HOM_LICENSED_REF_SOURCE) delete out[key].ref
+    try {
+      fetchedOwn[key] = await fetchHistoryOfMarketOwn(key)
+    } catch (e) {
+      const prevOwn = previous?.indexes?.[key]?.refOwn
+      warnings.push(`${out[key].name} 自算 Forward PE：${e instanceof Error ? e.message : '拉取失败'}${prevOwn ? '，沿用旧数据' : ''}`)
+      if (prevOwn) out[key].refOwn = prevOwn
+    }
+  }
+  const dropDates = sharedWeeklyJumpDates(Object.values(fetchedOwn).map(o => o.points))
+  for (const [key, own] of Object.entries(fetchedOwn)) {
+    const { points, warnings: jumpWarnings } = scrubWeeklyJumps(own.points, { onlyDates: dropDates })
+    for (const w of jumpWarnings) warnings.push(`${out[key].name} 自算 Forward PE：${w}`)
+    if (points.length < 4) {
+      const prevOwn = previous?.indexes?.[key]?.refOwn
+      warnings.push(`${out[key].name} 自算 Forward PE：齐跳过滤后点数不足${prevOwn ? '，沿用旧数据' : ''}`)
+      if (prevOwn) out[key].refOwn = prevOwn
+      continue
+    }
+    out[key].refOwn = {
+      source: own.source,
+      points,
+      from: own.from,
+      license: own.license,
+      licenseException: own.licenseException,
+      method: own.method,
+      ...(own.updated ? { updated: own.updated } : {}),
+    }
   }
   for (const [key, code] of Object.entries(CSINDEX_PE)) {
     if (!out[key]) continue

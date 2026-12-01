@@ -77,6 +77,7 @@ const indexHistorySpec = {
   units: {
     'indexes.*.latest.value': '点', 'indexes.*.monthly[][1]': '点（月收盘，不含分红）',
     'indexes.*.fpe[][1]': '倍（Forward PE，来源见 fpeSource）', 'indexes.*.ref.points[][1]': '倍（PE，口径见 ref.kind / ref.source）',
+    'indexes.*.refOwn.points[][1]': '倍（History of Market 自算 FY1/FY2 Forward PE，周度末值）',
     'indexes.*.members[].mcap': '十亿（上市地币种）', 'indexes.*.members[].fwd': '倍', 'indexes.*.members[].ttm': '倍',
     'indexes.*.agg.fwdCovered': 'ratio', 'maps.*.members[].mcap': '十亿（见 maps.*.currency）',
   },
@@ -117,11 +118,11 @@ const usSpreadSpec = {
   rename: RENAME_SOURCE,
   units: {
     'rows[][1]': '百分点（100 / Forward PE − 10 年期美债收益率）', 'rows[][2]': '点（标普 500 周收盘，不含分红）',
-    'rows[][3]': '倍（Forward PE）', 'rows[][4]': '%（10 年期美债收益率）', 'real[][1]': '%（10 年期 TIPS 实际利率）',
+    'rows[][3]': '倍（Forward PE，口径见 rows[][5]）', 'rows[][4]': '%（10 年期美债收益率）', 'rows[][5]': '口径标记（own=HoM forwardOwn）',
+    'real[][1]': '%（10 年期 TIPS 实际利率）',
     'latestYield.value': '%', 'latestReal.value': '%', window: '周', k: '倍标准差',
   },
-  // Forward PE 周度行自 2026-08-05 起源头停更（巡检 spread.us.forwardPe 已登记为已知停更），
-  // 数据日取文件里最新的真实观测（FRED 收益率），不让停更的 PE 拖住整份文件
+  // 自 2026-08-05 起用可再分发的 forwardOwn；数据日取文件最新观测（PE 行或 FRED）
   derive: body => ({
     asOf: maxIsoDate([lastDate(body?.rows), lastDate(body?.real), body?.latestYield?.date, body?.latestReal?.date]),
     source: [src('history-of-market', 'https://historyofmarket.com'), FRED, YAHOO],

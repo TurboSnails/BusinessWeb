@@ -601,6 +601,20 @@ test('outer source loss degrades to na and records failures; long SP500 history 
   assert.ok(!failedSources.includes('ISM 制造业采购经理指数'))
 })
 
+test('equityBondSpread 短样本（<156 周）不分位，返回 na', () => {
+  const bond = {
+    sourceNote: 'test',
+    rows: Array.from({ length: 20 }, (_, i) => {
+      const d = new Date(Date.UTC(2026, 7, 5 + i * 7)).toISOString().slice(0, 10)
+      return [d, 0.5 + i * 0.01, 5000, 18, 4, 'own']
+    }),
+  }
+  const { outer } = buildOuter({ 'us-equity-bond-spread': bond }, {}, '2026-12-01')
+  const item = outer.find(x => x.id === 'equityBondSpread')
+  assert.equal(item.status, 'na')
+  assert.match(item.signal, /暂缺/)
+})
+
 test('B warnings expire after 14 days or 21 days for weekly liquidity', () => {
   const market = { series: {
     vixDaily: { history: [['2026-11-01', 35]] },

@@ -14,7 +14,10 @@ test('Forward PE 分位只用最新点之前5年的周度样本', () => {
   assert.ok(pct.value > 15 && pct.value < 25, `got ${pct.value}`)
 })
 
-test('近5年周度点不足时拒绝给分位', () => {
-  assert.throws(() => forwardPeFacts('ndx', weekly('2025-01-03', 60, () => 20)), /近5年/)
+test('近5年周度点不足时仍给最新 PE，但不给分位', () => {
+  const facts = forwardPeFacts('ndx', weekly('2025-01-03', 60, () => 20))
+  assert.equal(facts.length, 1)
+  assert.equal(facts[0].metricId, 'fwd_pe')
+  assert.equal(facts[0].value, 20)
   assert.throws(() => forwardPeFacts('ndx', []), /无Forward PE/)
 })

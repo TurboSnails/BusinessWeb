@@ -154,29 +154,24 @@ test('multpl 表格：升序、估算标记、丢弃未来日期', () => {
   assert.throws(() => parseMultplTable('<html></html>'), /数据表/)
 })
 
-test('History of Market：终端周度 + 自算日度按周拼接，记录拼接日', () => {
-  const forward = Array.from({ length: 120 }, (_, i) => ({ date: new Date(Date.UTC(2024, 0, 5 + 7 * i)).toISOString().slice(0, 10), value: 20 }))
-  const last = forward.at(-1).date
-  const own = [{ date: last, value: 19 }, { date: '2026-11-16', value: 18 }, { date: '2026-11-17', value: 17.6 }]
-  const h = parseHomForward({ forward, forwardOwn: own, updated: '2026-11-18' })
-  assert.equal(h.spliceDate, last)
+test('History of Market：只取 forwardOwn 周度末值，不拼接授权终端序列', () => {
+  const own = Array.from({ length: 20 }, (_, i) => ({ date: new Date(Date.UTC(2026, 7, 5 + i)).toISOString().slice(0, 10), value: 20 - i * 0.1 }))
+  own.push({ date: '2026-11-16', value: 18 }, { date: '2026-11-17', value: 17.6 })
+  const h = parseHomForward({
+    forward: Array.from({ length: 120 }, (_, i) => ({ date: new Date(Date.UTC(2024, 0, 5 + 7 * i)).toISOString().slice(0, 10), value: 20 })),
+    forwardOwn: own,
+    updated: '2026-11-18',
+    _license_exceptions: { forward: 'Licensed terminal series: display only' },
+  })
+  assert.equal(h.spliceDate, null)
+  assert.equal(h.unavailableBefore, '2026-08-05')
   assert.equal(h.points.at(-1).value, 17.6)
-  assert.equal(h.points.at(-1).own, true)
-  assert.ok(!h.points.some(p => p.date === last && p.own)) // 拼接日用终端值
-  assert.throws(() => parseHomForward({ forward: [] }), /缺失/)
+  assert.ok(h.points.every(p => p.own && p.date >= '2026-08-05'))
+  assert.throws(() => parseHomForward({ forwardOwn: [] }), /缺失/)
   const row = buildGlobalRow({ key: 'x', name: 'X', freq: '周', peKind: 'Forward PE', source: 's' }, h.points.map(p => ({ date: p.date, pe: p.value, dy: null })))
   assert.equal(row.date, '2026-11-17')
   assert.equal(row.history.at(-1)[1], 17.6)
-  assert.equal(row.window.spliced, false) // 未传拼接日
-  // 传入拼接日：最新值在拼接后、窗口含拼接前 → 照列分位，但不判定
-  const sp = buildGlobalRow({ key: 'x', name: 'X', freq: '周', peKind: 'Forward PE', source: 's' }, h.points.map(p => ({ date: p.date, pe: p.value, dy: null })), { spliceDate: h.spliceDate })
-  assert.ok(sp.pePct !== null)
-  assert.equal(sp.state, null)
-  assert.equal(sp.window.spliced, true)
-  assert.equal(sp.window.spliceDate, last)
-  // 最新值就在拼接日及以前（或窗口全在拼接后）时不触发
-  const pre = valuationStats(h.points.filter(p => p.date <= last).map(p => ({ date: p.date, pe: p.value, dy: null })), { years: 10, freq: '周', basis: 'pe', spliceDate: last })
-  assert.equal(pre.window.spliced, false)
+  assert.equal(row.window.spliced, false)
 })
 
 test('黄金：新浪日线、收盘判定、财政部 CSV、BLS 缺月、实际金价分位', () => {

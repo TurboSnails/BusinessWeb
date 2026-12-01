@@ -77,8 +77,8 @@ const incompleteWarning = observedOn => ({ observedOn, status: 'na', signal: '�
 const fred = id => `https://fred.stlouisfed.org/series/${id}`
 const href = source => typeof source === 'string' && /^https?:\/\//.test(source) ? source : undefined
 
-function historicalReading(rows, unit, meanings, render = value => formatReading(value, unit)) {
-  if (rows.length < 2) return null
+function historicalReading(rows, unit, meanings, render = value => formatReading(value, unit), { minSamples = 2 } = {}) {
+  if (rows.length < minSamples) return rows.length ? incompleteWarning(rows.at(-1)[0]) : null
   const [observedOn, value, details] = rows.at(-1)
   const rank = percentile(value, rows.map(([, n]) => n))
   const level = rank >= HISTORICAL_POSITION.high ? 'high' : rank <= HISTORICAL_POSITION.low ? 'low' : 'neutral'
@@ -160,7 +160,12 @@ export function buildOuter(local, panel, asOf, spxUrl = FRED_SPX_URL) {
     c('巴菲特指标', 'buffett', '估值', [BUFFETT], '市值与经济规模的比值适合长期估值比较，转折时间不稳定。', fred('NCBEILQ027S'), () =>
       history(macro.buffett, '%', '股票市值相对经济规模偏贵，长期估值留给回报的空间较小', '市值相对经济规模偏低，长期估值压力较轻', '市值与经济规模的关系接近历史常态')),
     c('股债利差', 'equityBondSpread', '估值', [SHILLER, MARKS], '盈利收益率与国债利率的差距可能多年维持同一方向。', bond?.sourceNote, () =>
-      history({ history: bond?.rows }, '百分点', '股票相对国债的盈利收益率优势较大', '股票相对国债的盈利收益率优势较小', '股票相对国债的盈利收益率优势接近历史常态')),
+      // 自有 Forward PE 序列自 2026-08 起才可再分发，短样本上的分位没有信息量；至少约 3 年周度（156）才给分位
+      historicalReading(get({ history: bond?.rows }), '百分点', {
+        high: '股票相对国债的盈利收益率优势较大',
+        low: '股票相对国债的盈利收益率优势较小',
+        neutral: '股票相对国债的盈利收益率优势接近历史常态',
+      }, undefined, { minSamples: 156 })),
     c('证券融资余额同比', 'finraDebtYoy', '仓位', [MARKS, JONES], '融资增长常随行情变化，单靠它很难判断转折。', market.finraDebtYoy?.source, () =>
       history(market.finraDebtYoy, '%', '融资增长较快，遇到下跌时杠杆可能放大波动', '融资增速偏低，杠杆扩张压力较轻', '融资增长接近历史常态')),
     c('标普期货杠杆基金净仓', 'cftcSpxLev', '仓位', [JONES], '期货空仓可能用于对冲其他头寸。', market.cftcSpxLev?.source, () =>
