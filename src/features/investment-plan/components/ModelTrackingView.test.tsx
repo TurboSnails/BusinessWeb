@@ -51,27 +51,44 @@ describe('ModelTrackingView', () => {
     expect(screen.getByRole('status').textContent).toContain('还没有记了份额的研究持仓')
   })
 
-  it('按份额买入持有，和 QQQ / SPY 同样本金对比；没价格的注明、贡献表可排序、可切美元', async () => {
+  it('按份额买入持有，和 QQQ / SPY 同样本金对比：关键数字、持仓表（可排序、可筛选）、没价格的注明、可切美元', async () => {
     render(<ModelTrackingView doc={doc()} />)
     const summary = await screen.findByTestId('ip-track-summary')
+    const kpis = screen.getByTestId('ip-kpis')
     // 起点 1000 + 4000 + 9000 = 14000；截至 1000 + 4123.5 + 9512.34 = 14635.84 → +4.54%
     expect(screen.getByText(/本金 \$14,000\.00（含现金 \$1,000\.00）/)).toBeTruthy()
     expect(summary.textContent).toContain('+4.54%')
+    expect(summary.textContent).toContain('+$636')
     // QQQ 500 → 510 = +2%，超额 2.54 个百分点
-    expect(summary.textContent).toContain('+2.54 个百分点')
+    expect(kpis.textContent).toContain('+2.54 个百分点')
     expect(summary.textContent).toContain('满一年后显示年化')
+    expect(kpis.textContent).toContain('$14,636')
     expect(screen.getByTestId('ip-track-excluded').textContent).toContain('00700 港股样例')
-    expect(screen.getByText(/没记份额、未计入：GLD 没份额/)).toBeTruthy()
+    expect(screen.getByText(/没记份额、未计入收益：GLD 没份额/)).toBeTruthy()
     expect(screen.getByText(/纸面组合/)).toBeTruthy()
 
-    const table = screen.getByRole('table', { name: '每条持仓的收益与贡献' })
-    const firstRow = () => within(table).getAllByRole('row')[1].textContent
-    expect(firstRow()).toContain('BTC') // 默认按贡献从大到小
-    fireEvent.click(within(table).getByRole('button', { name: /收益/ }))
+    const table = screen.getByTestId('ip-holdings-table')
+    const bodyRows = () => within(table).getAllByRole('row').filter(r => r.closest('tbody'))
+    const firstRow = () => bodyRows()[0].textContent
+    expect(firstRow()).toContain('BTC') // 默认按市值从大到小
+    const btc = bodyRows()[0]
+    expect(btc.textContent).toContain('$90,000.00') // 成本价 = 9000 / 0.1
+    expect(btc.textContent).toContain('$95,123.40')
+    expect(btc.querySelector('td.is-up')).toBeTruthy() // 涨红
+    fireEvent.click(within(table).getByRole('button', { name: /^收益/ }))
     expect(firstRow()).toContain('BTC')
-    fireEvent.click(within(table).getByRole('button', { name: /收益/ }))
+    fireEvent.click(within(table).getByRole('button', { name: /^收益/ }))
     expect(firstRow()).toContain('MSFT')
-    expect(within(table).getByText('现金')).toBeTruthy()
+    expect(within(table).getByRole('button', { name: /^收益/ }).closest('th')!.getAttribute('aria-sort')).toBe('ascending')
+    // 没有价格的照样列出（现价、收益为 —），现金固定在最后
+    expect(table.textContent).toContain('00700')
+    expect(bodyRows()[bodyRows().length - 1].textContent).toContain('现金')
+
+    const filter = screen.getByRole('group', { name: '按主题筛选持仓' })
+    fireEvent.click(within(filter).getByRole('button', { name: /^加密/ }))
+    expect(bodyRows()).toHaveLength(1)
+    fireEvent.click(within(filter).getByRole('button', { name: /^全部/ }))
+    expect(bodyRows().length).toBeGreaterThan(1)
 
     const svg = screen.getByRole('img', { name: /组合与 QQQ、SPY/ })
     fireEvent.keyDown(svg, { key: 'Home' })
@@ -79,6 +96,17 @@ describe('ModelTrackingView', () => {
     fireEvent.click(screen.getByRole('button', { name: '美元市值' }))
     expect(screen.getByRole('img', { name: /美元市值走势/ })).toBeTruthy()
     expect(screen.getByText(/截至 2026-11-27/)).toBeTruthy()
+  })
+
+  it('建仓日之后还没有收盘价：关键数字显示建仓时的值，不留空图', async () => {
+    render(<ModelTrackingView doc={doc()} />)
+    const input = (await screen.findByLabelText('起点')) as HTMLInputElement
+    fireEvent.change(input, { target: { value: DAY } })
+    expect(await screen.findByTestId('ip-track-waiting')).toBeTruthy()
+    const kpis = screen.getByTestId('ip-kpis')
+    expect(kpis.getAttribute('data-waiting')).toBe('true')
+    expect(kpis.textContent).toContain('下一个收盘后开始计算')
+    expect(screen.queryByRole('img', { name: /组合与 QQQ、SPY/ })).toBeNull()
   })
 
   it('自选起点：同样份额从那天起算，可回到建仓日', async () => {

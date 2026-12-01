@@ -1,6 +1,6 @@
-// 「我的计划与持仓」首页布局：持仓优先，计划工具收在最下方。持仓数据全是虚构的。
+// 「我的计划与持仓」首页布局：顶部永远是作者持仓（这里换成虚构组合），本机计划收在最下方。持仓数据全是虚构的。
 import React from 'react'
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resetPlanRepositoryForTests } from '../features/investment-plan/repository'
@@ -8,6 +8,7 @@ import { createEmptyPlan, PLAN_KEYS, type PlanDocument, type ResearchPosition } 
 import { DAY0 } from '../features/investment-plan/components/modelPortfolioTestData'
 import MyPlan from './MyPlan'
 
+vi.mock('../features/investment-plan/ownerPortfolio', async () => (await import('../features/investment-plan/components/modelPortfolioTestData')).fakeOwnerModule())
 vi.mock('../features/portfolio-rebalance/data', async () => (await import('../features/investment-plan/components/modelPortfolioTestData')).priceDataMock)
 vi.mock('../utils/fx', async importOriginal => {
   const actual = await importOriginal<typeof import('../utils/fx')>()
@@ -20,6 +21,7 @@ vi.mock('../utils/dataJson', async importOriginal => {
 })
 
 const NOW = '2026-11-28T12:00:00.000Z'
+const TOOLS = '计划工具（可选）：预算、配置类别、检查日、复盘、备份'
 const row = (id: string, label: string, code: string | null, shares: string, usd: string, tag: string): ResearchPosition => ({
   id,
   label,
@@ -54,6 +56,9 @@ const outline = (): string[] =>
     .filter(el => el.tagName !== 'SUMMARY' || el.parentElement?.classList.contains('ip-tools'))
     .map(el => el.textContent?.trim() ?? '')
 
+const holdingsTable = () => screen.getByTestId('ip-holdings-table')
+const bodyRows = () => within(holdingsTable()).getAllByRole('row').filter(r => r.closest('tbody'))
+
 beforeEach(() => {
   vi.stubGlobal('fetch', vi.fn())
   localStorage.clear()
@@ -66,18 +71,34 @@ afterEach(() => {
   resetPlanRepositoryForTests()
 })
 
-describe('MyPlan 首页布局（持仓优先）', () => {
-  it('有持仓：收益对比 → 仓位分布 → 折叠的计划工具；编辑区折叠；没有教学模板', async () => {
-    seed({ research: [row('a', 'MSFT 样例', 'MSFT', '10', '4000.00', '科技'), row('b', 'GLD 样例', 'GLD', '20', '5000.00', '防守')] })
+describe('MyPlan 首页布局（作者持仓在上）', () => {
+  it('没有本机计划：照样显示作者持仓、关键数字和仓位分布；新建计划在页尾折叠栏里；没有「添加 / 调整持仓」', async () => {
     renderPage()
-    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', '计划工具（可选）：预算、配置类别、检查日、复盘、备份'])
-
+    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', TOOLS])
     const holdings = screen.getByRole('region', { name: '我的持仓与收益' })
-    expect(await within(holdings).findByTestId('ip-track-summary')).toBeTruthy()
-    const edit = within(holdings).getByText('添加 / 调整持仓').closest('details')!
-    expect(edit.open).toBe(false)
-    expect(within(edit).getByTestId('ip-research-import')).toBeTruthy()
-    expect(within(edit).getAllByLabelText(/^市值（元）$/)).toHaveLength(2)
+    const kpis = within(holdings).getByTestId('ip-kpis')
+    // 起点 1000 + 4000 + 3400 + 9000 = 17400；截至 1000 + 4123.5 + 3610 + 9512.34 = 18245.84
+    await waitFor(() => expect(kpis.textContent).toContain('$18,246'))
+    for (const label of ['当前市值', '累计收益', '对比 QQQ', '对比 SPY', '现金占比', '持仓数']) expect(kpis.textContent).toContain(label)
+    expect(kpis.textContent).toContain('+$846')
+    expect(kpis.textContent).toContain('3 只')
+    expect(bodyRows()).toHaveLength(4)
+    expect(screen.queryByText('添加 / 调整持仓')).toBeNull()
+    expect(screen.queryByTestId('ip-research-import')).toBeNull()
+
+    const tools = document.querySelector('details.ip-tools') as HTMLDetailsElement
+    expect(tools.open).toBe(false)
+    expect(within(tools).getByRole('button', { name: '新建我的计划' })).toBeTruthy()
+    await waitFor(() => expect(screen.getByTestId('ip-composition').textContent).not.toContain('正在载入'))
+  })
+
+  it('有本机计划：顶部仍是作者持仓，本机计划的研究持仓不在顶部显示；计划工具折叠', async () => {
+    seed({ research: [row('a', 'ZZZ 本机样例', 'MSFT', '10', '4000.00', '本机主题')] })
+    renderPage()
+    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', TOOLS])
+    await waitFor(() => expect(bodyRows()).toHaveLength(4))
+    expect(holdingsTable().textContent).not.toContain('ZZZ 本机样例')
+    expect(screen.getByRole('table', { name: /^按主题/ }).textContent).not.toContain('本机主题')
 
     const tools = document.querySelector('details.ip-tools') as HTMLDetailsElement
     expect(tools.open).toBe(false)
@@ -88,16 +109,52 @@ describe('MyPlan 首页布局（持仓优先）', () => {
     await waitFor(() => expect(screen.getByTestId('ip-composition').textContent).not.toContain('正在载入'))
   })
 
-  it('没有持仓：直接显示批量粘贴，不显示仓位分布和收益对比', () => {
-    seed()
+  it('持仓表点表头排序；主题筛选（筛选栏、主题表、表内主题）可用「全部」复位；超上限的主题标出', async () => {
     renderPage()
-    const holdings = screen.getByRole('region', { name: '我的持仓与收益' })
-    const panel = within(holdings).getByTestId('ip-research-import')
-    expect(panel.closest('details')).toBeNull()
-    expect(screen.queryByRole('heading', { name: '仓位分布与风险' })).toBeNull()
-    expect(screen.queryByText('添加 / 调整持仓')).toBeNull()
-    expect(screen.queryByTestId('ip-track-summary')).toBeNull()
-    expect(outline()).toEqual(['我的持仓与收益', '计划工具（可选）：预算、配置类别、检查日、复盘、备份'])
+    await waitFor(() => expect(screen.getByTestId('ip-kpis').textContent).toContain('$18,246'))
+    const firstCode = () => bodyRows()[0].querySelector('th')!.textContent
+    // 默认按市值从大到小，现金固定在最后
+    expect(firstCode()).toContain('BTC')
+    expect(bodyRows()[3].textContent).toContain('现金')
+    const valueHead = within(holdingsTable()).getByRole('button', { name: /^市值/ }).closest('th')!
+    expect(valueHead.getAttribute('aria-sort')).toBe('descending')
+    fireEvent.click(within(holdingsTable()).getByRole('button', { name: /^市值/ }))
+    expect(valueHead.getAttribute('aria-sort')).toBe('ascending')
+    expect(firstCode()).toContain('GOOGL')
+    fireEvent.click(within(holdingsTable()).getByRole('button', { name: /^收益/ }))
+    expect(firstCode()).toContain('GOOGL') // 6.18% 最高
+
+    const filter = screen.getByRole('group', { name: '按主题筛选持仓' })
+    fireEvent.click(within(filter).getByRole('button', { name: /^科技/ }))
+    expect(bodyRows()).toHaveLength(2)
+    expect(holdingsTable().querySelector('tfoot')!.textContent).toContain('「科技」小计')
+    fireEvent.click(within(filter).getByRole('button', { name: /^全部/ }))
+    expect(bodyRows()).toHaveLength(4)
+
+    // 下面主题表点主题名，上面的持仓表跟着筛选
+    const themeTable = screen.getByRole('table', { name: /按主题/ })
+    fireEvent.click(within(themeTable).getByRole('button', { name: '筛选持仓：只看「加密」' }))
+    expect(bodyRows()).toHaveLength(1)
+    expect(bodyRows()[0].textContent).toContain('BTC')
+    expect(within(filter).getByRole('button', { name: /^加密/ }).getAttribute('aria-pressed')).toBe('true')
+    // 表内主题按钮再点一次取消
+    fireEvent.click(within(holdingsTable()).getByRole('button', { name: '只看「加密」' }))
+    expect(bodyRows()).toHaveLength(4)
+
+    // 「按主题」环形图的图例也能筛选
+    await waitFor(() => expect(screen.getByTestId('ip-donut-theme')).toBeTruthy())
+    const legend = within(screen.getByTestId('ip-donut-theme')).getByRole('button', { name: /科技/ })
+    fireEvent.click(legend)
+    expect(legend.getAttribute('aria-pressed')).toBe('true')
+    expect(bodyRows()).toHaveLength(2)
+    fireEvent.click(within(filter).getByRole('button', { name: /^全部/ }))
+    expect(legend.getAttribute('aria-pressed')).toBe('false')
+
+    // 主题按美元现价市值汇总，写死的上限只读显示；加密 9600 / 18333.5 ≈ 52% > 20%
+    expect(within(themeTable).getByTestId('ip-theme-加密').className).toContain('is-over')
+    expect(themeTable.textContent).toContain('市值（美元）')
+    expect(within(themeTable).queryByRole('textbox')).toBeNull()
+    expect(screen.getByText(/有 1 个主题超过建议上限/)).toBeTruthy()
   })
 
   it('向导没走完：计划工具默认展开，能看到「继续向导」', () => {

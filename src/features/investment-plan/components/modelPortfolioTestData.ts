@@ -35,3 +35,28 @@ export const TEST_FX = {
   rates: { USD: { cny: 7.1, date: DAY, source: 'cfets-ccpr' as const } },
   history: { dates: [DAY0, DAY1, DAY], series: { USD: [7.1, 7.1, 7.1] } },
 }
+
+/** 页面测试用：顶部「作者持仓」换成虚构组合（vi.mock('…/ownerPortfolio', () => FAKE_OWNER_MODULE)） */
+const fakeRow = (id: string, label: string, code: string | null, shares: string | null, usd: string, tag: string) => ({
+  id,
+  label,
+  mark: { value: { currency: 'CNY' as const, amount: (Number(usd) * 7.1).toFixed(2) }, asOf: DAY0, source: 'manual' as const, verifiedAt: '2026-11-25T21:00:00.000Z' },
+  instrument: code ? { market: 'us' as const, code } : null,
+  candidateRef: null,
+  riskTags: [tag],
+  exposure: { currency: null, market: null, sector: null },
+  holding: { currency: 'USD' as const, amount: usd, cost: usd, shares, fx: { rate: '7.1', asOf: DAY0, source: 'cfets-ccpr' as const } },
+})
+export const FAKE_OWNER_ROWS = [
+  fakeRow('o-msft', 'MSFT 微软', 'MSFT', '10', '4000.00', '科技'),
+  fakeRow('o-googl', 'GOOGL 谷歌', 'GOOGL', '20', '3400.00', '科技'),
+  fakeRow('o-btc', 'BTC 比特币', null, '0.1', '9000.00', '加密'),
+  fakeRow('o-cash', '美元现金（建仓余数）', null, null, '1000.00', '现金'),
+]
+export const fakeOwnerModule = async () => {
+  const { createEmptyPlan } = await import('../types')
+  return {
+    ownerPlanDocument: () => ({ ...createEmptyPlan('2026-11-25T21:00:00.000Z', 'owner-fake'), research: FAKE_OWNER_ROWS.map(r => ({ ...r })) }),
+    ownerThemeCaps: () => ({ 科技: 5000, 加密: 2000 }),
+  }
+}

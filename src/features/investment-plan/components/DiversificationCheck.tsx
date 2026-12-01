@@ -177,7 +177,10 @@ export function DiversificationCheck({
               </table>
             </div>
           )}
-          <p className="ip-muted">{notes.join('')}</p>
+          <details className="ip-note">
+            <summary>说明</summary>
+            <p>{notes.join('')}</p>
+          </details>
         </>
       )}
     </div>

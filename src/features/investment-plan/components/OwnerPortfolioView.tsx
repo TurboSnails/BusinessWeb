@@ -1,0 +1,35 @@
+// /invest/my-plan 顶部两块：作者写死的持仓（ownerPortfolio.ts）——「我的持仓与收益」和「仓位分布与风险」。
+// 对所有访客一样显示，不读本机计划；两块共用一个主题筛选：在主题表或「按主题」环形图点主题，上面的持仓表只看这个主题。
+import React, { useCallback, useMemo, useState } from 'react'
+import { ownerPlanDocument, ownerThemeCaps } from '../ownerPortfolio'
+import { ModelTrackingView } from './ModelTrackingView'
+import { ThemeRiskView } from './ThemeRiskView'
+
+export function OwnerPortfolioView(): JSX.Element {
+  const doc = useMemo(() => ownerPlanDocument(), [])
+  const caps = useMemo(() => ownerThemeCaps(doc.research), [doc])
+  const [theme, setTheme] = useState<string | null>(null)
+  // 从下面「仓位分布与风险」点主题：筛选后把焦点移到持仓表上方的筛选栏（顺带滚过去）
+  const pickFromBelow = useCallback((t: string | null) => {
+    setTheme(t)
+    if (t === null) return
+    requestAnimationFrame(() => {
+      const el = document.getElementById('ip-holdings-filter')
+      if (!el) return
+      el.focus({ preventScroll: true })
+      el.scrollIntoView?.({ block: 'start', behavior: 'smooth' })
+    })
+  }, [])
+
+  return (
+    <>
+      <section className="ip-holdings" aria-labelledby="ip-holdings-title">
+        <h2 id="ip-holdings-title" className="ip-h2">
+          我的持仓与收益
+        </h2>
+        <ModelTrackingView doc={doc} themeFilter={theme} onThemeFilter={setTheme} />
+      </section>
+      <ThemeRiskView doc={doc} fixedCaps={caps} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
+    </>
+  )
+}

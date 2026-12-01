@@ -241,3 +241,63 @@ export function computeTracking(input: {
     cappedBy: end0 < latestBench ? end0 : null,
   }
 }
+
+/** 持仓表的一行：跟踪结果里有的用现价，没有的用记录的美元金额（现价、收益为 null） */
+export type HoldingRow = {
+  id: string
+  /** 代码（美股代码 / BTC 等）；现金为 null */
+  code: string | null
+  name: string
+  label: string
+  themes: string[]
+  sharesText: string | null
+  costPrice: number | null
+  price: number | null
+  /** 现在的美元市值 */
+  value: number | null
+  /** 起点美元市值（跟踪到的才有） */
+  value0: number | null
+  /** 占本表合计市值 */
+  weight: number | null
+  ret: number | null
+  contrib: number | null
+  cash: boolean
+}
+
+const CODE_RE = /^[A-Z0-9][A-Z0-9.-]{0,11}$/
+
+/** 研究持仓 + 跟踪结果 → 持仓表（顺序同研究持仓，现金也是一行） */
+export function buildHoldingRows(research: readonly ResearchPosition[], result: TrackingResult | null): HoldingRow[] {
+  const tracked = new Map(result?.state === 'ok' ? result.rows.map(r => [r.id, r]) : [])
+  const ok = result?.state === 'ok'
+  const rows: HoldingRow[] = research.map(row => {
+    const cash = isCashRow(row)
+    const h = row.holding
+    const first = row.label.split(/\s+/)[0]
+    const code = cash ? null : row.instrument?.code ?? (CODE_RE.test(first) ? first : null)
+    const name = code && row.label.startsWith(code) ? row.label.slice(code.length).trim() || code : row.label
+    const shares = h?.shares ? Number(h.shares) : null
+    const cost = h?.cost != null ? Number(h.cost) : null
+    const recorded = h?.currency === 'USD' && h.amount !== null ? Number(h.amount) : null
+    const t = tracked.get(row.id)
+    return {
+      id: row.id,
+      code,
+      name,
+      label: row.label,
+      themes: row.riskTags,
+      sharesText: h?.shares ?? null,
+      costPrice: shares && cost !== null && shares > 0 ? cost / shares : null,
+      price: t ? t.p1 : null,
+      value: t ? t.v1 : recorded,
+      value0: t ? t.v0 : cash ? recorded : null,
+      weight: null,
+      ret: t ? t.ret : cash && ok ? 0 : null,
+      contrib: t ? t.contrib : cash && ok ? 0 : null,
+      cash,
+    }
+  })
+  const total = rows.reduce((a, r) => a + (r.value ?? 0), 0)
+  for (const r of rows) r.weight = r.value !== null && total > 0 ? r.value / total : null
+  return rows
+}

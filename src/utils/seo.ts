@@ -45,7 +45,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/ai/ai-skills': { title: 'AI Skills 工具库｜AI实验室', description: '可下载的 AI Skills：Orca 开发团队、投资分析、视频创作与小说写作，含安装方法和提示词示例。' },
   '/industry-etf': { title: 'ETF 与债券基金清单', description: '宽基、策略、商品、货币 ETF、场外债基与 7 个行业组 59 只行业 ETF，附日周月均线、MACD、RSI 技术面与研究备注。' },
   '/invest/start': { title: '从这里开始｜普通人投资入门自测', description: '5 分钟自测：先确认该不该投，再看适合先打底、省心、结合还是研究路线；定下检查日。答案只存在你的浏览器，不构成投资建议、不承诺收益。' },
-  '/invest/my-plan': { title: '我的计划与持仓｜持仓、仓位分布与收益对比', description: '在本机记录持仓（可批量粘贴清单），按主题看仓位分布，和 QQQ / SPY 对比收益；预算、配置类别、检查日与复盘为可选工具。不构成投资建议、不承诺收益；服务器默认收不到本机计划。', noindex: true },
+  '/invest/my-plan': { title: '我的计划与持仓｜持仓、仓位分布与收益对比', description: '作者的持仓（2026-11-30 建仓，本金 10 万美元，调仓时更新）：收益对比 QQQ / SPY、每只持仓的盈亏与贡献、按主题的仓位分布与风险；你自己的预算、配置类别、检查日与复盘为可选工具，只存本机。不构成投资建议、不承诺收益。', noindex: true },
   '/invest/etf': { title: 'ETF 投资指南', description: 'ETF 的选择、定投与网格交易思路。' },
   '/invest/tech-etf-compare': { title: '科技 ETF 对比｜XLK、VGT、SMH 等能长期跑赢 QQQ 吗', description: '16 只美股科技与成长 ETF 对比纳指 100（QQQ）：各期年化收益与超额、最大回撤（含 2000、2008、2020、2022 年）、波动、夏普、滚动 5 年跑赢比例、起点不同结论怎么变，官方持仓前十大与和 QQQ 的重合度；收盘后自动更新，不构成买卖建议。' },
   '/invest/fundamental-quant': { title: '基本面量化｜书籍方法、因子与策略验证', description: '从《投资策略实战分析》出发，整理基本面量化方法、因子口径、策略研究卡及 A 股验证路径，与林奇式公司研究衔接。' },
