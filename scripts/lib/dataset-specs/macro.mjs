@@ -198,6 +198,23 @@ const radarSummarySpec = {
   derive: body => ({ asOf: isoDay(body?.asOf), source: [src('market-radar', 'data/market-radar.json')], status: 'complete' }),
 }
 
+// ---------------------------------------------------------------- 美银临界压力信号复刻（L-119，只作提示）
+
+// 每个美股交易日收盘后重算（macro-snapshot 工作流），数据日取 MSCI ACWI 主轴最后一天；某个来源没取到时 partial
+const stressSignalSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: null, indent: 0,
+  units: {
+    'latest.share': 'ratio（Δ10 > 0.5 的分项数 ÷ 有读数的分项数）', 'recent[][1]': 'ratio（同 latest.share）', 'recent[][2]': '0 / 1（开启）',
+    'ofr.ratio': '倍（OFR 金融压力指数 10 日变化 ÷ 其扩张标准差）', 'latest.acwi': '点（MSCI ACWI 价格指数）',
+    'forward[].r21': 'ratio（t+1 收盘买入持有 21 个交易日的 ACWI 收益）', 'forward[].r63': 'ratio（同上，63 个交易日）',
+  },
+  derive: body => ({
+    asOf: isoDay(body?.latest?.date),
+    source: [src('yahoo-chart', 'https://query1.finance.yahoo.com/v8/finance/chart/'), src('fred', 'https://fred.stlouisfed.org/graph/fredgraph.csv'), src('cboe-index-history', 'https://cdn.cboe.com/api/global/us_indices/daily_prices/'), src('ofr-fsi', 'https://www.financialresearch.gov/financial-stress-index/data/fsi.csv')],
+    status: (Array.isArray(body?.sources) ? body.sources : []).some(s => s?.ok === false) ? 'partial' : 'complete',
+  }),
+}
+
 export const exact = {
   'macro-us.json': macroSpec('us'),
   'macro-cn.json': macroSpec('cn'),
@@ -212,5 +229,6 @@ export const exact = {
   'macro-posture-market.json': postureMarketSpec,
   'market-radar.json': radarSpec,
   'market-radar-summary.json': radarSummarySpec,
+  'stress-signal.json': stressSignalSpec,
 }
 export const patterns = []

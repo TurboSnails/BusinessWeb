@@ -57,6 +57,22 @@ jobs:
             echo "::error::Three-market votes forward refresh failed (exit $code); other data is still committed, the job fails at the end"
             echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }three-market-votes" >> "$GITHUB_ENV"
           fi
+      # L-119 美银临界压力信号复刻读数（只作提示，不进评分与综合策略）：同上用 timeout 包 node；退出码 2 = 前推冻结行被改写，立即失败；其他非零先记下
+      - name: Update BofA stress signal replica reading (display only)
+        shell: bash
+        run: |
+          set +e
+          timeout 180 node scripts/stress-signal.mjs
+          code=$?
+          if [ "$code" -eq 124 ]; then
+            echo "::error::Stress signal replica timed out after 180s"
+            echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }stress-signal" >> "$GITHUB_ENV"
+          elif [ "$code" -eq 2 ]; then
+            exit 1
+          elif [ "$code" -ne 0 ]; then
+            echo "::error::Stress signal replica refresh failed (exit $code); other data is still committed, the job fails at the end"
+            echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }stress-signal" >> "$GITHUB_ENV"
+          fi
       # 影子步骤：退出码 2 = 已冻结的行被改写，立即失败、不提交；其他失败（抓取 / 计算）先记下，照常提交其余数据，最后一步再让任务失败（数据巡检据此告警）
       - name: Update defensive-tilt ETF shadow run (frozen months are never rewritten)
         shell: bash
@@ -98,7 +114,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add public/data/macro-us.json public/data/macro-cn.json public/data/macro-hk.json public/data/index-history.json public/data/macro-posture.json public/data/macro-posture-candidates.json data-raw/macro-posture-vintages/ data-raw/macro-posture-vintage-history/ public/data/macro-posture-market.json data-raw/macro-posture-market/ public/data/macro-posture-daily.json data-raw/macro-posture-daily/ public/data/market-radar.json public/data/market-radar-summary.json public/data/combined-strategy.json data-raw/market-radar/ public/data/vol-target-shadow.json public/data/late-cycle-shadow.json public/data/defensive-tilt-shadow.json data-raw/defensive-tilt-shadow/ public/data/sector-rotation-shadow.json data-raw/sector-rotation-shadow/ public/data/style-rotation-shadow.json data-raw/style-rotation-shadow/ public/data/three-market-votes.json
+          git add public/data/macro-us.json public/data/macro-cn.json public/data/macro-hk.json public/data/index-history.json public/data/macro-posture.json public/data/macro-posture-candidates.json data-raw/macro-posture-vintages/ data-raw/macro-posture-vintage-history/ public/data/macro-posture-market.json data-raw/macro-posture-market/ public/data/macro-posture-daily.json data-raw/macro-posture-daily/ public/data/market-radar.json public/data/market-radar-summary.json public/data/combined-strategy.json data-raw/market-radar/ public/data/vol-target-shadow.json public/data/late-cycle-shadow.json public/data/defensive-tilt-shadow.json data-raw/defensive-tilt-shadow/ public/data/sector-rotation-shadow.json data-raw/sector-rotation-shadow/ public/data/style-rotation-shadow.json data-raw/style-rotation-shadow/ public/data/three-market-votes.json public/data/stress-signal.json
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
