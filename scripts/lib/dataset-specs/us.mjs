@@ -310,7 +310,34 @@ const cboePutCallDailySpec = {
   },
 }
 
+// ---------------------------------------------------------------- 科技 ETF 对比（us-data-center-daily.yml）
+
+const techEtfCompareSpec = {
+  // 价格按纽约收盘后的最新交易日；持仓按各基金公司文件日期（Vanguard 按月）。价格有基金没取到、或持仓有基金沿用旧文件 / 缺失时 partial
+  ...usDailyBase, currency: 'USD',
+  units: {
+    'funds[].windows.*.ret': 'ratio（区间累计收益，分红再投资）', 'funds[].windows.*.ann': 'ratio（年化）', 'funds[].windows.*.excess': 'ratio（基金年化 − QQQ 年化）',
+    'funds[].windows.*.maxDD': 'ratio（≤ 0）', 'funds[].windows.*.vol': 'ratio（年化波动）', 'funds[].windows.*.sharpe': '倍',
+    'funds[].meta.expenseRatio': 'ratio（年费率）', 'funds[].meta.aum': 'USD',
+    'holdings.*.top[].weight': 'ratio', 'holdings.*.top10': 'ratio', 'overlapQqq.*': 'ratio', 'matrix.weights.*[]': 'ratio',
+    'weekly.funds.*.v[]': 'USD（复权收盘，周最后一个交易日）',
+  },
+  derive(body) {
+    const failed = (Array.isArray(body?.priceFailures) ? body.priceFailures.length : 0) + (Array.isArray(body?.holdingFailures) ? body.holdingFailures.length : 0)
+    return {
+      asOf: isoDay(body?.asOf),
+      source: [
+        src('yahoo-chart', 'https://query2.finance.yahoo.com/v8/finance/chart/', typeof body?.fetchedAt === 'string' ? body.fetchedAt : null),
+        src('issuer-holdings', null, null),
+      ],
+      ...stampedAt(body?.fetchedAt),
+      status: failed ? 'partial' : 'complete',
+    }
+  },
+}
+
 export const exact = {
+  'tech-etf-compare.json': techEtfCompareSpec,
   'cboe-putcall-daily.json': cboePutCallDailySpec,
   'us-analyst-ratings.json': analystRatingsSpec,
   'us-insider-trades.json': insiderTradesSpec,

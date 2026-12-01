@@ -1,6 +1,7 @@
 name: Update US data center daily snapshots
 
 # 美股数据中心三个每日快照：公司内部交易（OpenInsider）、分析师评级变动（Yahoo，站内美股公司库）、今日热门股（Yahoo / ApeWisdom）；
+# 科技 ETF 对比页（public/data/tech-etf-compare.json，持仓缓存 data-raw/tech-etf-compare/holdings.json）每天重算，单独提交。
 # 另给「全市场看跌 / 看涨比」长历史（public/data/cboe-putcall-daily.json）追加 Cboe 新交易日、重试近 20 天缺的日子。
 # Cboe 当晚可能还没发布，收盘后那次取不到就留到次日早上那次补。
 # 纽约收盘后跑一次（UTC 22:20 = 冬令时 17:20 / 夏令时 18:20），次日早上 UTC 11:40 再补一次（晚间才申报的 Form 4、次日补发的评级）。
@@ -49,6 +50,11 @@ jobs:
         id: putcall
         continue-on-error: true
         run: node scripts/cboe-putcall-daily.mjs
+      # 科技 ETF 对比页（/invest/tech-etf-compare）：价格 + 各基金公司持仓，单独提交，不和上面的快照混在一起
+      - name: Update tech ETF comparison
+        id: techetf
+        continue-on-error: true
+        run: node scripts/tech-etf-compare.mjs
       - name: Commit if changed
         shell: bash
         run: |
@@ -59,13 +65,23 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "data(us-data-center): 更新内部交易、评级变动、热门股、看跌看涨比 $(TZ=America/New_York date +%Y-%m-%d)"
           bash scripts/git-push-retry.sh
+      - name: Commit tech ETF comparison if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/tech-etf-compare.json data-raw/tech-etf-compare/holdings.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(tech-etf): 科技 ETF 对比 $(TZ=America/New_York date +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh
       # 内容未变也派发一次 Pages，避免上一次派发丢失后站点一直停在旧版本。
       - name: Deploy GitHub Pages
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
       - name: Fail if a snapshot failed
-        if: steps.insider.outcome == 'failure' || steps.ratings.outcome == 'failure' || steps.trending.outcome == 'failure' || steps.putcall.outcome == 'failure'
+        if: steps.insider.outcome == 'failure' || steps.ratings.outcome == 'failure' || steps.trending.outcome == 'failure' || steps.putcall.outcome == 'failure' || steps.techetf.outcome == 'failure'
         run: |
-          echo "::error::美股数据中心快照失败：内部交易=${{ steps.insider.outcome }} 评级变动=${{ steps.ratings.outcome }} 热门股=${{ steps.trending.outcome }} 看跌看涨比=${{ steps.putcall.outcome }}，见对应步骤输出"
+          echo "::error::美股数据中心快照失败：内部交易=${{ steps.insider.outcome }} 评级变动=${{ steps.ratings.outcome }} 热门股=${{ steps.trending.outcome }} 看跌看涨比=${{ steps.putcall.outcome }} 科技ETF对比=${{ steps.techetf.outcome }}，见对应步骤输出"
           exit 1

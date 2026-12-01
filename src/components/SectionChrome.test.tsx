@@ -50,10 +50,10 @@ describe('SectionChrome', () => {
     expect(current?.textContent).toBe('网格交易')
   })
 
-  it('ETF 四页是一个选品页的页签，笔记详情页高亮「研究笔记」', () => {
+  it('ETF 五页是一个选品页的页签，笔记详情页高亮「研究笔记」', () => {
     renderAt('/notes/some-etf')
     const links = within(screen.getByRole('navigation', { name: '页签' })).getAllByRole('link')
-    expect(links.map(a => a.textContent)).toEqual(['流派地图', 'ETF 清单', '研究笔记', '债基报告'])
+    expect(links.map(a => a.textContent)).toEqual(['流派地图', 'ETF 清单', '科技 ETF 对比', '研究笔记', '债基报告'])
     expect(links.find(a => a.getAttribute('aria-current') === 'page')?.textContent).toBe('研究笔记')
   })
 

@@ -125,8 +125,9 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/invest/comprehensive-valuation', label: '综合估值', short: '四维方法、情景测算与研究卡', tabOf: '/dcf', desc: '资产质量、交叉估值、预期差与风险预算；三情景收益及赔率测算，导出研究卡；公司估值的模式页签' },
       { path: '/invest/index-valuation', label: '指数估值', short: '主要宽基分位与股债息差', family: { label: '指数估值', short: '宽基分位，行业主题看全景' }, desc: '只看美股、A 股、港股的主要宽基指数：离高点多远、价格与市盈率的历史分位、估值热力图，以及沪深300与标普500的股债息差；要看行业与主题指数用「指数全景」页签' },
       { path: '/index-panorama/', label: '指数全景', short: '宽基加行业主题，附 ETF', tabOf: '/invest/index-valuation', desc: '覆盖最全：A 股、港股、美股宽基与行业主题指数的点位与估值分位，详情附已核实相关 ETF；可加十字参考线；静态数据包，工作日可刷新' },
-      { path: '/invest/etf', label: 'ETF 流派地图', tab: '流派地图', short: '各类 ETF 与主要风险', family: { label: 'ETF 选品', short: '流派、清单、笔记与债基' }, desc: '宽基、因子、主题、债券、商品等流派的主要 ETF 与风险；ETF 选品的第一个页签' },
+      { path: '/invest/etf', label: 'ETF 流派地图', tab: '流派地图', short: '各类 ETF 与主要风险', family: { label: 'ETF 选品', short: '流派、清单、对比与债基' }, desc: '宽基、因子、主题、债券、商品等流派的主要 ETF 与风险；ETF 选品的第一个页签' },
       { path: '/industry-etf', label: 'ETF 清单', short: '宽基与行业 ETF 选品', tabOf: '/invest/etf', desc: '宽基首选与 7 个行业组共 59 只 ETF，附趋势备注与独立分析笔记' },
+      { path: '/invest/tech-etf-compare', label: '科技 ETF 对比', tab: '科技 ETF 对比', short: 'XLK 等对比 QQQ', tabOf: '/invest/etf', desc: 'XLK、VGT、SMH、SOXX、IGV、MGK 等 16 只美股科技与成长 ETF 对比纳指 100（QQQ）：1 年到 20 年及成立以来的年化收益、超额、最大回撤（含 2000、2008、2020、2022 年）、波动、夏普、滚动 5 年跑赢比例、起点不同结论怎么变，以及官方持仓前十大、集中度和与 QQQ 的重合度；每个美股交易日收盘后更新；不构成买卖建议' },
       { path: '/notes', label: 'ETF 研究笔记', tab: '研究笔记', short: 'ETF 估值与趋势分析', tabOf: '/invest/etf', desc: '逐只 ETF 的估值、权重、趋势与失效条件分析笔记' },
       { path: '/invest/bond-fund-report', label: '债基研究报告', tab: '债基报告', short: '1—3 年持有的债基梳理', tabOf: '/invest/etf', desc: '2026 年 10 月债券基金报告原文：中短债、纯债与二级债基的历史数据和风险提示' },
       { path: '/grid-trading', label: '网格交易', short: 'A 股 / ETF 网格回测', desc: 'A 股与 ETF 网格模拟、回测与记录' },
@@ -272,7 +273,7 @@ const PAGE_PINYIN: Record<string, string> = {
   综合投资策略框架: 'zhtzclkj', 'A 股观察池（AI 扩散）': 'aggccai', 美股观察池: 'mggcc',
   '每日分析 · 历史旧版': 'mrfxlsjb', 从这里开始: 'czlks', 'Human 3.0 人生规划': 'human30rsgh',
   书的目录: 'sdml', 网格记录: 'wgjl', 'ETF 复盘 · 旧版': 'etffpjb', 'Train 策略': 'traincl', 全栈学习路线: 'qzxxlx',
-  'dev-team 使用说明': 'devteamsysm', 美股数据中心: 'mgsjzx',
+  'dev-team 使用说明': 'devteamsysm', 美股数据中心: 'mgsjzx', '科技 ETF 对比': 'kjetfdb',
 }
 
 const withPinyin = (page: SearchablePage): SearchablePage => {

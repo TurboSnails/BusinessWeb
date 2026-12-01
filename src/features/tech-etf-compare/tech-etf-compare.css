@@ -1,0 +1,147 @@
+/* 科技 ETF 对比页（/invest/tech-etf-compare）。表格沿用 us-data-center.css 的 .usdc-dt / .usdc-table；
+   美股习惯绿涨红跌：借用全站墨色（--down-ink 是绿、--up-ink 是红）。
+   图表分类色按 dataviz 参考色板的固定顺序，槽 0 是基准 QQQ（中性墨色）。 */
+.tec-page {
+  --usdc-up: var(--down-ink); --usdc-down: var(--up-ink);
+  --tec-risk: var(--up-ink);
+  --tec-s0: var(--text-primary);
+  --tec-s1: #2a78d6; --tec-s2: #eb6834; --tec-s3: #1baf7a; --tec-s4: #eda100; --tec-s5: #e87ba4; --tec-s6: #6250d6;
+  --tec-heat-1: color-mix(in srgb, var(--accent) 8%, var(--bg-card));
+  --tec-heat-2: color-mix(in srgb, var(--accent) 18%, var(--bg-card));
+  --tec-heat-3: color-mix(in srgb, var(--accent) 30%, var(--bg-card));
+  --tec-heat-4: color-mix(in srgb, var(--accent) 44%, var(--bg-card));
+  --tec-heat-5: color-mix(in srgb, var(--accent) 60%, var(--bg-card));
+  max-width: 1180px;
+}
+.tec-hero { max-width: 780px; padding: 6px 0 14px; }
+.tec-eyebrow { margin: 0 0 6px; color: var(--accent-ink); font-size: .78rem; font-weight: 700; letter-spacing: .12em; }
+.tec-hero__title { margin: 0 0 8px; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.tec-hero > p:not(.tec-eyebrow) { margin: 0; color: var(--text-secondary); line-height: 1.75; }
+.tec-empty { color: var(--text-secondary); }
+.tec-note { margin: 6px 0; color: var(--text-secondary); font-size: .8rem; line-height: 1.6; }
+.tec-lead { margin: 0 0 12px; color: var(--text-secondary); font-size: .9rem; line-height: 1.7; }
+.tec-disclaimer { margin: 10px 0 0; color: var(--text-secondary); font-size: .8rem; }
+.tec-na { color: var(--text-secondary); opacity: .7; font-size: .74rem; }
+
+.tec-glance { margin: 14px 0 8px; padding: 18px 20px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); }
+.tec-glance h2 { margin: 0 0 10px; font-size: 1.2rem; }
+.tec-glance__list { display: grid; gap: 10px; margin: 0; padding-left: 1.2em; line-height: 1.75; }
+.tec-glance__list strong { color: var(--text-primary); }
+
+.tec-section { min-width: 0; margin-top: 28px; }
+.tec-section > h2 { margin: 0 0 6px; font-size: 1.28rem; }
+.tec-sub { margin: 18px 0 4px; font-size: 1.02rem; }
+
+/* 对比表 */
+.tec-table { min-width: 0; }
+.tec-table__bar > * { min-width: 0; max-width: 100%; }
+.tec-table__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.tec-fund { display: flex; flex-direction: column; gap: 1px; }
+.tec-fund small { color: var(--text-secondary); font-size: .7rem; font-weight: 400; white-space: nowrap; }
+.tec-dt .usdc-dt__table th.tec-col-win, .tec-dt .usdc-dt__table td.tec-col-win { background-color: color-mix(in srgb, var(--accent) 6%, var(--bg-card)); }
+.tec-dt .usdc-dt__table td, .tec-dt .usdc-dt__table th { white-space: nowrap; }
+.tec-page [data-risk="over"] { color: var(--tec-risk); }
+.tec-page [data-stale="true"] { color: var(--tec-risk); }
+.tec-page td small { display: block; margin-top: 1px; color: var(--text-secondary); font-size: .68rem; font-weight: 400; }
+
+/* 选基金、区间 */
+.tec-growth { min-width: 0; }
+.tec-growth__controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
+.tec-picker { min-width: 0; margin: 0; padding: 0; border: 0; }
+.tec-picker legend { margin-bottom: 6px; color: var(--text-secondary); font-size: .8rem; }
+.tec-picker__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tec-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 4px 10px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: .8rem; font-variant-numeric: tabular-nums; cursor: pointer; }
+.tec-chip[aria-pressed="true"] { border-color: var(--text-primary); font-weight: 650; }
+.tec-chip:disabled { opacity: .45; cursor: not-allowed; }
+.tec-growth__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-width: 0; }
+.tec-check { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: .85rem; cursor: pointer; }
+
+.tec-swatch { display: inline-block; flex: 0 0 auto; width: 10px; height: 10px; border-radius: 2px; background: var(--tec-swatch, var(--tec-s0)); }
+[data-slot="0"] { --tec-swatch: var(--tec-s0); }
+[data-slot="1"] { --tec-swatch: var(--tec-s1); }
+[data-slot="2"] { --tec-swatch: var(--tec-s2); }
+[data-slot="3"] { --tec-swatch: var(--tec-s3); }
+[data-slot="4"] { --tec-swatch: var(--tec-s4); }
+[data-slot="5"] { --tec-swatch: var(--tec-s5); }
+[data-slot="6"] { --tec-swatch: var(--tec-s6); }
+
+.tec-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 8px; padding: 0; list-style: none; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.tec-legend li { display: inline-flex; align-items: center; gap: 5px; }
+.tec-legend small { color: var(--text-secondary); font-size: .7rem; }
+.tec-legend__dd { color: var(--text-secondary); }
+
+/* 图表 */
+.tec-chart__title { margin: 12px 0 4px; font-size: .88rem; font-weight: 650; }
+.tec-chart { min-width: 0; }
+.tec-chart__plot { position: relative; width: 100%; min-width: 0; }
+.tec-chart__plot svg { display: block; touch-action: pan-y; outline: none; }
+.tec-chart__plot svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.tec-chart__grid { stroke: var(--border-subtle); stroke-width: 1; }
+.tec-chart__zero { stroke: var(--text-secondary); stroke-width: 1; opacity: .6; }
+.tec-chart__tick { fill: var(--text-secondary); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.tec-chart__ref line { stroke: var(--tec-risk); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.tec-chart__ref text { fill: var(--tec-risk); font-family: var(--font-sans); paint-order: stroke; stroke: var(--bg-card); stroke-width: 3px; stroke-linejoin: round; }
+.tec-chart__cursor { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 3 3; }
+.tec-line { fill: none; stroke: var(--tec-swatch); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.tec-line[data-slot="0"] { stroke-width: 2.4; }
+.tec-dot { fill: var(--tec-swatch); stroke: var(--bg-card); stroke-width: 2; }
+.tec-chart__tip { position: absolute; top: 6px; left: var(--tec-tip-x, 50%); z-index: 2; display: grid; gap: 2px; width: max-content; max-width: min(220px, 70%); padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-card); box-shadow: 0 4px 14px color-mix(in srgb, var(--text-primary) 14%, transparent); font-size: .76rem; line-height: 1.45; font-variant-numeric: tabular-nums; pointer-events: none; transform: translateX(12px); }
+.tec-chart__tip[data-side="left"] { transform: translateX(calc(-100% - 12px)); }
+.tec-chart__tip time { font-weight: 700; }
+.tec-chart__tip-row { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 6px; }
+.tec-chart__tip-row strong { text-align: right; }
+
+/* 起点敏感度 / 大跌表 */
+.tec-since th, .tec-since td, .tec-crisis th, .tec-crisis td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tec-since td[data-change="up"] { color: var(--usdc-up); }
+.tec-since td[data-change="down"] { color: var(--usdc-down); }
+.tec-crisis sup { color: var(--text-secondary); }
+.tec-row-bench > * { background-color: var(--bg-primary); }
+
+/* 持仓 */
+.tec-matrix th, .tec-matrix td { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; font-size: .78rem; }
+.tec-matrix th[scope="row"], .tec-matrix thead th:first-child { text-align: left; }
+.tec-matrix th[scope="row"] small { margin-left: 4px; color: var(--tec-risk); font-size: .66rem; font-weight: 400; }
+.tec-matrix td[data-level="1"] { background: var(--tec-heat-1); }
+.tec-matrix td[data-level="2"] { background: var(--tec-heat-2); }
+.tec-matrix td[data-level="3"] { background: var(--tec-heat-3); }
+.tec-matrix td[data-level="4"] { background: var(--tec-heat-4); }
+.tec-matrix td[data-level="5"] { background: var(--tec-heat-5); font-weight: 700; }
+.tec-matrix__bench > * { border-bottom-width: 2px; }
+.tec-holdings__list { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 8px; margin-top: 8px; }
+.tec-hold { min-width: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-card); }
+.tec-hold > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-height: 44px; padding: 10px 12px; cursor: pointer; }
+.tec-hold__meta { color: var(--text-secondary); font-size: .78rem; font-variant-numeric: tabular-nums; }
+.tec-hold__meta em { margin-left: 6px; color: var(--tec-risk); font-style: normal; }
+.tec-hold__body { padding: 0 12px 12px; }
+.tec-hold__top { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; counter-reset: hold; }
+.tec-hold__top li { position: relative; display: grid; grid-template-columns: 4.6em minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 3px 0; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.tec-hold__ticker { font-weight: 650; }
+.tec-hold__name { overflow: hidden; color: var(--text-secondary); white-space: nowrap; text-overflow: ellipsis; }
+.tec-hold__w { text-align: right; }
+.tec-hold__bar { position: absolute; bottom: 0; left: 0; height: 2px; border-radius: 1px; background: var(--accent); opacity: .55; }
+.tec-hold__bar[data-level="1"] { width: 8%; }
+.tec-hold__bar[data-level="2"] { width: 20%; }
+.tec-hold__bar[data-level="3"] { width: 40%; }
+.tec-hold__bar[data-level="4"] { width: 65%; }
+.tec-hold__bar[data-level="5"] { width: 100%; }
+.tec-hold__sectors, .tec-hold__src { margin: 8px 0 0; color: var(--text-secondary); font-size: .76rem; line-height: 1.6; }
+.tec-hold__src a { color: var(--accent-ink); }
+
+.tec-howto ol { display: grid; gap: 8px; margin: 0; padding-left: 1.3em; line-height: 1.75; }
+.tec-notes { display: grid; gap: 10px; margin: 0; }
+.tec-notes > div { padding: 10px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-card); }
+.tec-notes dt small { display: block; margin-top: 2px; color: var(--text-secondary); font-size: .74rem; }
+.tec-notes dd { margin: 6px 0 0; color: var(--text-secondary); font-size: .84rem; line-height: 1.7; }
+.tec-method { margin: 28px 0 10px; font-size: .84rem; }
+.tec-method summary { min-height: 40px; padding: 8px 0; color: var(--accent-ink); cursor: pointer; }
+.tec-method ul { margin: 0; padding-left: 1.2em; color: var(--text-secondary); line-height: 1.75; }
+
+@media (max-width: 640px) {
+  .tec-glance { padding: 14px 13px; }
+  .tec-glance__list { font-size: .9rem; }
+  .tec-chart__tip { max-width: 62%; font-size: .72rem; }
+}
+@media (pointer: coarse) {
+  .tec-chip { min-height: 40px; }
+}

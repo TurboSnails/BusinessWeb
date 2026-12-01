@@ -45,7 +45,7 @@ describe('INVEST_GROUPS', () => {
   it('收纳全部入口（顶级投资人并入宏观大师，研究筛出作候选池页签），且无重复', () => {
     const all = allLinks.map(l => l.path).sort()
     expect(all).toEqual([
-      '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/investment-plan-2026',
+      '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/investment-plan-2026',
       '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
       '/mainland-investment-targets',
       '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
@@ -103,11 +103,11 @@ describe('INVEST_GROUPS', () => {
     expect(tabLabel(groupOf('candidates').links.find(l => l.path === '/earnings')!)).toBe('财报日历')
   })
 
-  it('估值与工具：DCF / 估值工作台 / 综合估值是模式页签，指数全景是指数估值的页签，ETF 四页合成一个选品页', () => {
+  it('估值与工具：DCF / 估值工作台 / 综合估值是模式页签，指数全景是指数估值的页签，ETF 五页合成一个选品页', () => {
     expect(top('tools')).toEqual(['/dcf', '/invest/index-valuation', '/invest/etf', '/grid-trading', '/invest/blogger-views'])
     expect(tabsOf('/valuation')).toEqual(['/dcf', '/valuation', '/invest/comprehensive-valuation'])
     expect(tabsOf('/index-panorama/')).toEqual(['/invest/index-valuation', '/index-panorama/'])
-    expect(tabsOf('/notes')).toEqual(['/invest/etf', '/industry-etf', '/notes', '/invest/bond-fund-report'])
+    expect(tabsOf('/notes')).toEqual(['/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report'])
     expect(topLevelLinks(groupOf('tools')).map(entryLabel)).toEqual(['公司估值', '指数估值', 'ETF 选品', '网格交易', '博主观点整理'])
     expect(INVEST_GROUPS.find(g => g.id === 'third-party')!.links.map(l => [l.path, l.label])).toEqual([['/market-mood', '开盘啦'], ['/ths-mood', '同花顺'], ['/jixing', '今天几星']])
     const related = INVEST_GROUPS.find(g => g.id === 'related')!

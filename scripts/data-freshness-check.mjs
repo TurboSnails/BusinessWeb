@@ -531,7 +531,7 @@ function checkUsScans(root, now) {
 
 /**
  * 美股数据中心每日快照（us-data-center-daily.yml）：内部交易看最新申报日，评级变动看最新评级日，热门股看报价所属纽约交易日，
- * Cboe 看跌看涨比长历史看最后一行的交易日。
+ * Cboe 看跌看涨比长历史看最后一行的交易日，科技 ETF 对比看价格截至日。
  * 都按美股交易日 3 天阈值；文件里某一部分 / 来源这次没取到（ok:false，沿用旧数据）时降为提示。
  */
 export const US_DATA_CENTER_FILES = [
@@ -539,6 +539,8 @@ export const US_DATA_CENTER_FILES = [
   { id: 'usdc.ratings', file: 'public/data/us-analyst-ratings.json', label: '美股分析师评级变动 最新评级日', parts: () => null },
   { id: 'usdc.trending', file: 'public/data/us-trending.json', label: '美股热门股 报价交易日', parts: body => body.sources },
   { id: 'usdc.putcall', file: 'public/data/cboe-putcall-daily.json', label: 'Cboe 看跌看涨比 最新交易日', parts: () => null },
+  // 科技 ETF 对比：价格截至日按美股交易日；持仓有基金沿用旧文件时降为提示
+  { id: 'usdc.techEtf', file: 'public/data/tech-etf-compare.json', label: '科技 ETF 对比 价格截至', parts: body => Object.fromEntries((body.holdingFailures ?? []).map(s => [`${s} 持仓`, { ok: false }])) },
 ]
 function checkUsDataCenter(root, now) {
   return US_DATA_CENTER_FILES.flatMap(({ id, file, label, parts }) => guarded('usdc', file, () => {
