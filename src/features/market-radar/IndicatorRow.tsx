@@ -65,6 +65,11 @@ function HistoryPosition({ indicator, compact }: { indicator: RadarIndicator; co
       </svg>
       <div className="mr-pos__meta">
         <span className="mr-pos__num">{pct == null ? '—' : `${Math.round(pct)}`}</span>
+        {indicator.percentile20y != null ? (
+          <span className="mr-pos__hint" data-testid={`mr-pct20-${indicator.id}`}>
+            近 20 年 {Math.round(indicator.percentile20y)}
+          </span>
+        ) : null}
         {!compact && indicator.direction === 'cold' ? (
           <span className="mr-pos__hint">数值越高越冷</span>
         ) : null}

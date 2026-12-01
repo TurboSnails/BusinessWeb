@@ -39,4 +39,12 @@ describe('MatrixPanel', () => {
     expect(table.textContent).toContain('—')
     expect(table.textContent).not.toContain('按档位持有')
   })
+
+  it('全样本且 2000 年以后 0 个月时注明统计来自 1973–1999', () => {
+    render(<MatrixPanel data={combinedStrategyFixture()} />)
+    const notes = screen.getAllByTestId('cs-matrix-pre2000')
+    expect(notes.length).toBeGreaterThan(0)
+    expect(notes[0].textContent).toContain('2000 年以后没有出现过')
+    expect(notes[0].textContent).toContain('1973–1999')
+  })
 })

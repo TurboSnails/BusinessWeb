@@ -281,7 +281,7 @@ describe('综合分月度档位时间线（单带，在折叠区内）', () => {
     expect(within(timeline).getByRole('button', { name: '近 10 年' }).getAttribute('aria-pressed')).toBe('true')
     expect([...chart.querySelectorAll('.mp-timeline__band-label')].map(node => node.textContent)).toEqual(['综合分档位'])
     expect(chart.querySelectorAll('[data-band="regime"]').length).toBe(0)
-    expect(document.querySelector('.mp-timeline__legend-note')?.textContent).toContain('只作历史检验')
+    expect(document.querySelector('.mp-timeline__legend-note')?.textContent).toContain('借用宏观攻守分档线，不用于定仓位')
     expect(screen.getByText('灰色阴影为美国官方认定的衰退期（NBER）')).toBeTruthy()
     expect(screen.getByRole('heading', { level: 3, name: '综合分月度档位' })).toBeTruthy()
   })

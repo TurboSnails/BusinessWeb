@@ -73,6 +73,8 @@ function indicator(
     percentile: 55,
     percentileSince: '1950-01',
     percentileBasis: '月度样本',
+    percentile20y: 48,
+    percentile20ySince: '2006-10',
     heatRank: 55,
     heat: 'neutral',
     score,

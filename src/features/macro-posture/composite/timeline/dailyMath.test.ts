@@ -8,8 +8,10 @@ import {
   indexAtOrBefore,
   latestDayLabel,
   lowerBoundDate,
+  mergeDailyBands,
   mergeRuns,
   monthStartIndices,
+  parseDailyBandToken,
   recentMonthsRange,
   segmentsInRange,
   shiftMonths,
@@ -32,6 +34,18 @@ describe('每日行转换', () => {
       { d: '2026-11-18', spx: 6500, regime: null, final: 'neutral', official: 0, rec: 0 },
       { d: '2026-11-20', spx: 6538.76, regime: 'offense', final: 'defense', official: 0, rec: 1 },
     ])
+  })
+})
+
+describe('日度色带按月末正式定档拆段', () => {
+  it('同档位月中与月末拆成两段，parse 回档位与 official', () => {
+    const slice = points.filter(p => p.d >= '2026-10-01' && p.d <= '2026-10-31')
+    const bands = mergeDailyBands(slice, point => point.final)
+    expect(bands.length).toBeGreaterThanOrEqual(2)
+    const parsed = bands.map(segment => parseDailyBandToken(segment.value))
+    expect(parsed.some(row => row.official === 0)).toBe(true)
+    expect(parsed.some(row => row.official === 1)).toBe(true)
+    expect(parsed.at(-1)?.official).toBe(1)
   })
 })
 

@@ -132,6 +132,28 @@ export function mergeRuns<T>(points: readonly ChartPoint[], pick: (point: ChartP
   return segments
 }
 
+/**
+ * 日度色带合并键：档位 + 是否月末正式定档（字符串，mergeRuns 用 ===）。
+ * 月中预估画浅色/虚线，月末正式定档画实线。
+ */
+export function dailyBandToken(value: string | null, official: 0 | 1 | undefined): string {
+  return `${value ?? ''}\0${official ? 1 : 0}`
+}
+
+export function parseDailyBandToken(token: string): { value: string | null; official: 0 | 1 } {
+  const sep = token.indexOf('\0')
+  if (sep < 0) return { value: token || null, official: 1 }
+  const raw = token.slice(0, sep)
+  return { value: raw === '' ? null : raw, official: token.slice(sep + 1) === '1' ? 1 : 0 }
+}
+
+export function mergeDailyBands(
+  points: readonly ChartPoint[],
+  pick: (point: ChartPoint) => string | null,
+): Segment<string>[] {
+  return mergeRuns(points, point => dailyBandToken(pick(point), point.official))
+}
+
 /** 可见区间内的区段（二分找到第一个与区间相交的区段）。 */
 export function segmentsInRange<T>(segments: readonly Segment<T>[], range: VisibleRange): Segment<T>[] {
   let lo = 0

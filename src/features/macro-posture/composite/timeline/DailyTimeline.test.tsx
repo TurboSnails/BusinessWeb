@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { dailyFixture } from '../daily.fixture'
 import TimelineView from './TimelineView'
 import { CHART_LEFT, CHART_RIGHT } from './chartMath'
-import { indexAtOrBefore, mergeRuns, segmentsInRange, toDailyPoints } from './dailyMath'
+import { indexAtOrBefore, mergeDailyBands, segmentsInRange, toDailyPoints } from './dailyMath'
 import { mockSvgGeometry } from './testUtils'
 
 // 1976-01-02 … 2026-11-20 的工作日，约 1.33 万行。
@@ -87,14 +87,17 @@ describe('每日时间线：默认视图与区间', () => {
 })
 
 describe('每日时间线：绘制', () => {
-  it('色带按连续相同档位合并成区段，而不是每天一个矩形', () => {
+  it('色带按连续相同档位合并成区段，而不是每天一个矩形；月中/月末拆开', () => {
     const { chart } = setup()
     const range = { start: indexAtOrBefore(points, '2023-11-20'), end: lastIndex }
-    const expectedFinal = segmentsInRange(mergeRuns(points, point => point.final), range).length
-    const expectedRegime = segmentsInRange(mergeRuns(points, point => point.regime), range).length
+    const expectedFinal = segmentsInRange(mergeDailyBands(points, point => point.final), range).length
+    const expectedRegime = segmentsInRange(mergeDailyBands(points, point => point.regime), range).length
     expect(chart.querySelectorAll('rect[data-band="final"]').length).toBe(expectedFinal)
     expect(chart.querySelectorAll('rect[data-band="regime"]').length).toBe(expectedRegime)
     expect(expectedFinal).toBeLessThan(range.end - range.start)
+    expect(chart.querySelectorAll('rect[data-band="final"][data-official="0"]').length).toBeGreaterThan(0)
+    expect(chart.querySelectorAll('rect[data-band="final"][data-official="1"]').length).toBeGreaterThan(0)
+    expect(screen.getByTestId('mp-timeline-legend-provisional').textContent).toContain('月中预估')
   })
 
   it('全部视图按像素抽稀价格线；近 2 年及更短逐日绘制', () => {

@@ -7,7 +7,8 @@ import {
 import { heatFromRadarCurrent } from './lib/combined-strategy/current.mjs'
 import {
   aggregateScores, buildCurrent, buildIndicators, buildChanges, dimensionScoresAt,
-  percentileSample, rankAt, scoreAt, scoreIndicator, weeklyLastSample,
+  percentileSample, rankAt, rankInSample, recentPercentileSample, scoreAt, scoreIndicator,
+  weeklyLastSample,
 } from './lib/market-radar/indicators.mjs'
 import {
   buildRadarSeries, changeOverDays, fillVolumeRatioGaps, isQuarterEndMonth, parseOfrFsi,
@@ -59,9 +60,42 @@ test('扩张百分位按可得日截断并对并列取中位排名', () => {
   assert.equal(currentPe.percentileSince, '1972-06-30')
   // 历史不足 3 年：不给百分位与冷热
   assert.equal(currentPe.percentile, null)
+  assert.equal(currentPe.percentile20y, null)
   assert.equal(currentPe.heat, 'na')
   assert.match(currentPe.note, /历史不足 3 年/)
   assert.deepEqual(currentPe.history.map(([d]) => d), pe.slice(0, 4).map(row => row.observedOn))
+})
+
+test('近 20 年分位只展示、不计分；全史分位仍进打分', () => {
+  const rows = []
+  for (let year = 1980; year <= 2026; year += 1) {
+    for (const month of [3, 6, 9, 12]) {
+      const d = `${year}-${String(month).padStart(2, '0')}-28`
+      // 早期低、近年高：全史分位偏热，近 20 年分位更居中
+      const value = year < 2006 ? 10 + (year - 1980) * 0.1 : 18 + (year - 2006) * 0.2
+      rows.push([d, value])
+    }
+  }
+  const pe = marketSeries(rows, 3)
+  const date = '2026-09-30'
+  const sampleAll = percentileSample(pe, { frequency: 'monthly' })
+  const full = rankAt(pe, date, { sample: sampleAll })
+  const row = buildIndicators({ pe }, {}, date).find(item => item.id === 'pe')
+  const sample20 = recentPercentileSample(
+    sampleAll.filter(r => r.availableOn <= date),
+    row.observedOn,
+    20,
+  )
+  const pct20 = rankInSample(full.point.value, sample20)
+  assert.ok(sample20.length >= 2)
+  assert.ok(sample20[0].availableOn >= '2006-01-01')
+  assert.ok(pct20 != null)
+  assert.notEqual(full.percentile, pct20)
+  assert.equal(row.percentile, full.percentile)
+  assert.equal(row.percentile20y, pct20)
+  assert.ok(row.percentile20ySince)
+  assert.equal(row.score, scoreIndicator('pe', full.point, full.percentile))
+  assert.match(row.note, /计分仍用全史分位/)
 })
 
 test('当前 PE 使用已发布读数，历史 PE 按季末阶梯折算，家庭配置和盈利遵守各自滞后', () => {
