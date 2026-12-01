@@ -1,0 +1,692 @@
+{
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "strategy-monitor-records",
+      "url": "src/features/strategy-lab/monitor/records.ts",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-12-02",
+  "generatedAt": "2026-12-01T17:03:57.667Z",
+  "frequency": "static",
+  "expectedLagDays": 0,
+  "calendar": "days",
+  "units": {},
+  "currency": null,
+  "status": "complete",
+  "version": 1,
+  "month": "2026-12",
+  "counts": {
+    "ok": 7,
+    "pending": 10,
+    "none": 1
+  },
+  "attention": [
+    {
+      "level": "warn",
+      "kind": "review-due",
+      "recordId": "factorlab-cn",
+      "record": "A 股因子锁箱候选前推记账",
+      "text": "本月（2026-12）到达判定时点：补齐 11 月行情后解封锁箱，做确认判定。"
+    },
+    {
+      "level": "warn",
+      "kind": "review-due",
+      "recordId": "factorlab-hk",
+      "record": "港股因子候选前推记账",
+      "text": "本月（2026-12）到达判定时点：全量重下日线后解封锁箱，做确认判定（预注册「操作（12 月）」）。"
+    }
+  ],
+  "records": [
+    {
+      "id": "macro-posture",
+      "name": "宏观攻守 v2.2 月末正式定档",
+      "market": "美股",
+      "verdict": "live",
+      "verdictText": "现行规则",
+      "status": "ok",
+      "statusText": "正常更新",
+      "accumulated": "已正式冻结 1 个月",
+      "latest": "2026-11-30：偏进攻，股票仓位为上限的 85%（当月为预估，月末正式定档后冻结）",
+      "gauges": [
+        {
+          "label": "放弃条件的前提：标普下跌 25% 以上",
+          "value": "—",
+          "target": "−25%",
+          "distance": "读数缺失"
+        },
+        {
+          "label": "谷底前仓位应降到 50% 或以下",
+          "value": "当前为上限的 85%",
+          "target": "≤ 50%",
+          "distance": "高于条件 35 个百分点（只在大跌发生时才用来判断）"
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "当月预估",
+          "status": "ok",
+          "detail": "最新读数 2026-11-30，落后 0 个交易日（超过 3 个交易日算滞后）"
+        },
+        {
+          "label": "月末冻结",
+          "status": "ok",
+          "detail": "最近冻结 2026-11；下一行 2026-12 在该月结束后写入（距上一冻结月末超过 45 天仍未写算滞后）"
+        }
+      ],
+      "nextReview": {
+        "date": "2031-11",
+        "label": "满 60 个月：第一次检查保险费是否过高（之后每年 11 月一次）",
+        "until": "约 4.9 年后"
+      },
+      "reviewText": "约 4.9 年后（2031-11）"
+    },
+    {
+      "id": "vol-target",
+      "name": "波动率目标 VT3 影子读数",
+      "market": "美股",
+      "verdict": "failed",
+      "verdictText": "未通过 · 仅记录",
+      "status": "ok",
+      "statusText": "正常更新",
+      "accumulated": "已冻结 1 个月",
+      "latest": "2026-11-30：缩放系数 0.36，假想仓位为上限的 31%",
+      "gauges": [],
+      "notes": [],
+      "checks": [
+        {
+          "label": "当月读数",
+          "status": "ok",
+          "detail": "最新读数 2026-11-30，落后 0 个交易日（超过 3 个交易日算滞后）"
+        },
+        {
+          "label": "月末冻结",
+          "status": "ok",
+          "detail": "最近冻结 2026-11；下一行 2026-12 在该月结束后写入（距上一冻结月末超过 45 天仍未写算滞后）"
+        }
+      ],
+      "nextReview": {
+        "date": "2027-11",
+        "label": "满 12 个月，报告实际表现，不做采用判定",
+        "until": "约 11 个月后"
+      },
+      "reviewText": "约 11 个月后（2027-11）"
+    },
+    {
+      "id": "defensive-tilt",
+      "name": "防守倾斜 ETF 影子运行",
+      "market": "美股",
+      "verdict": "passed",
+      "verdictText": "通过检验",
+      "status": "pending",
+      "statusText": "未开始",
+      "accumulated": "已冻结 0 个月（记录期 12 个月）",
+      "latest": "2026-12（截至 —，月中预估）：防守三行业倾斜 —，低波倾斜 —，标普 500 —",
+      "gauges": [],
+      "notes": [
+        "当月研究口径数据未到（8 项），跟踪差要等研究数据发布后才算得出。"
+      ],
+      "checks": [
+        {
+          "label": "当月预估",
+          "status": "pending",
+          "detail": "第一笔记录应在 2026-12-07 前后出现"
+        },
+        {
+          "label": "月度冻结",
+          "status": "pending",
+          "detail": "第一个冻结月是 2026-12，月末后才会写入"
+        }
+      ],
+      "nextReview": {
+        "date": "2027-12",
+        "label": "满 12 个月：只核对 ETF 写法与研究口径是否一致，决定是否续记",
+        "until": "约 12 个月后"
+      },
+      "reviewText": "约 12 个月后（2027-12）"
+    },
+    {
+      "id": "sector-rotation",
+      "name": "美股板块轮动 ETF 影子记录",
+      "market": "美股",
+      "verdict": "passed",
+      "verdictText": "通过检验",
+      "status": "pending",
+      "statusText": "未开始",
+      "accumulated": "已冻结 0 个月（记录期 12 个月）",
+      "latest": "2026-12入选：动量写法一 能源、科技、原材料；写法二 尚未算出",
+      "gauges": [],
+      "notes": [],
+      "checks": [
+        {
+          "label": "当月预估",
+          "status": "pending",
+          "detail": "第一笔记录应在 2026-12-07 前后出现"
+        },
+        {
+          "label": "月度冻结",
+          "status": "pending",
+          "detail": "第一个冻结月是 2026-12，月末后才会写入"
+        }
+      ],
+      "nextReview": {
+        "date": "2027-12",
+        "label": "满 12 个月：只描述执行是否顺畅，不判定",
+        "until": "约 12 个月后"
+      },
+      "reviewText": "约 12 个月后（2027-12）"
+    },
+    {
+      "id": "style-rotation",
+      "name": "风格轮动 ETF 影子记录",
+      "market": "美股 / 海外发达市场",
+      "verdict": "passed",
+      "verdictText": "通过检验",
+      "status": "ok",
+      "statusText": "正常更新",
+      "accumulated": "已冻结 0 个月（记录期 12 个月）",
+      "latest": "2026-11 读数：近 12 个月最强两种风格，美国 小盘、价值；海外发达市场 价值、高盈利",
+      "gauges": [],
+      "notes": [],
+      "checks": [
+        {
+          "label": "风格读数",
+          "status": "ok",
+          "detail": "最新读数 2026-10-31，落后 31 天（超过 45 天算滞后）"
+        },
+        {
+          "label": "月度冻结",
+          "status": "pending",
+          "detail": "第一个冻结月是 2026-12，月末后才会写入"
+        }
+      ],
+      "nextReview": {
+        "date": "2027-12",
+        "label": "满 12 个月：只描述执行是否顺畅，不判定",
+        "until": "约 12 个月后"
+      },
+      "reviewText": "约 12 个月后（2027-12）"
+    },
+    {
+      "id": "late-cycle",
+      "name": "牛市后期预警影子读数（含破位封顶记录）",
+      "market": "美股",
+      "verdict": "failed",
+      "verdictText": "未通过 · 仅记录",
+      "status": "ok",
+      "statusText": "正常更新",
+      "accumulated": "已冻结 0 个月",
+      "latest": "2026-12（月中预估）：宏观非防守，雷达偏热，五道裂缝亮 0 道（5 项数据未到）",
+      "gauges": [],
+      "notes": [],
+      "checks": [
+        {
+          "label": "当月预估",
+          "status": "ok",
+          "detail": "最新读数 2026-11-30，落后 1 天（超过 45 天算滞后）"
+        },
+        {
+          "label": "月度冻结",
+          "status": "ok",
+          "detail": "2026-11 是第一个冻结月，尚未写入（月末后 93 天内应写入）"
+        }
+      ],
+      "nextReview": {
+        "date": "2036-11-30",
+        "label": "裂缝预警不足 3 次回调、或破位封顶没遇到熊市时，最迟描述一次并停止",
+        "until": "约 10 年后"
+      },
+      "reviewText": "约 10 年后（2036-11-30）"
+    },
+    {
+      "id": "etf-timing",
+      "name": "A 股 ETF「择时 + 只认金叉」影子运行",
+      "market": "A 股",
+      "verdict": "failed",
+      "verdictText": "未通过 · 仅记录",
+      "status": "ok",
+      "statusText": "正常更新",
+      "accumulated": "13 份交易日快照（约 1 个月）",
+      "latest": "2026-12-01：沪深 300 择时为牛，创业板择时为牛；名单 76 只中 43 只处于持有",
+      "gauges": [],
+      "notes": [
+        "已有 3 份快照不完整（部分 ETF 行情没取到），复核时按完整快照复算。"
+      ],
+      "checks": [
+        {
+          "label": "每日快照",
+          "status": "ok",
+          "detail": "最新读数 2026-12-01，落后 0 个交易日（超过 3 个交易日算滞后）"
+        },
+        {
+          "label": "快照完整",
+          "status": "ok",
+          "detail": "最新快照 2026-12-01 完整"
+        }
+      ],
+      "nextReview": {
+        "date": "2027-05",
+        "label": "中期复核：只核对快照完整、复算与记录一致，不判收益",
+        "until": "约 5 个月后"
+      },
+      "reviewText": "约 5 个月后（2027-05）"
+    },
+    {
+      "id": "crypto-l039",
+      "name": "BTC 单币择时三年前推",
+      "market": "加密",
+      "verdict": "failed",
+      "verdictText": "未通过 · 仅记录",
+      "status": "pending",
+      "statusText": "未开始",
+      "accumulated": "尚无记录",
+      "latest": "尚无记录（2026-12-01 起每天一行）",
+      "gauges": [
+        {
+          "label": "留档覆盖：完整三年",
+          "value": "0 天",
+          "target": "1097 天",
+          "distance": "还差 1097 天",
+          "progress": 0
+        },
+        {
+          "label": "覆盖条件：至少 5 次可执行的 200 日线下穿",
+          "value": "0 次",
+          "target": "≥ 5 次",
+          "distance": "还差 5 次（按信号由持有转现金的次数估算，判定时按真实减仓核对）",
+          "progress": 0
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "逐日留档",
+          "status": "pending",
+          "detail": "第一笔记录应在 2026-12-02 前后出现"
+        }
+      ],
+      "nextReview": {
+        "date": "2029-12-01",
+        "label": "满三年一次揭盲判定",
+        "until": "约 3 年后"
+      },
+      "reviewText": "约 3 年后（2029-12-01）"
+    },
+    {
+      "id": "erp-l057",
+      "name": "A 股股债性价比（ERP）三档前推",
+      "market": "A 股",
+      "verdict": "failed",
+      "verdictText": "未通过 · 仅记录",
+      "status": "pending",
+      "statusText": "未开始",
+      "accumulated": "尚无记录",
+      "latest": "尚无记录（2026-12-31 收盘后写第一行）",
+      "gauges": [
+        {
+          "label": "判定前提一：贵档新进入次数",
+          "value": "0 次",
+          "target": "≥ 3 次",
+          "distance": "还差 3 次",
+          "progress": 0
+        },
+        {
+          "label": "判定前提二：前推收益期（自 2027-01 起）",
+          "value": "0 个月",
+          "target": "60 个月",
+          "distance": "还差 60 个月",
+          "progress": 0
+        },
+        {
+          "label": "判定门槛：波动比 ≤ 0.99 且回撤不更深",
+          "value": "记录里没有收益",
+          "target": "≤ 0.99",
+          "distance": "只在判定时点用前推期日收益计算，这里不提前估算"
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "月度写入",
+          "status": "pending",
+          "detail": "第一笔记录应在 2027-01-08 前后出现"
+        }
+      ],
+      "nextReview": {
+        "date": "2029-12",
+        "label": "满 36 个月中期报告：只做描述，不判定、不调整规则",
+        "until": "约 3 年后"
+      },
+      "reviewText": "约 3 年后（2029-12）"
+    },
+    {
+      "id": "gsr-silver-l069",
+      "name": "金银比 + VIX 双高全仓白银两个月前推",
+      "market": "美股 / 白银",
+      "verdict": "pending",
+      "verdictText": "待判定",
+      "status": "pending",
+      "statusText": "未开始",
+      "accumulated": "尚无记录",
+      "latest": "尚无记录（2026-12-01 起每个交易日一行）",
+      "gauges": [
+        {
+          "label": "判定条件：前推结算满 5 笔",
+          "value": "0 笔",
+          "target": "≥ 5 笔",
+          "distance": "还差 5 笔",
+          "progress": 0
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "逐日读数",
+          "status": "pending",
+          "detail": "第一笔记录应在 2026-12-03 前后出现"
+        }
+      ],
+      "nextReview": {
+        "date": "2036-11-30",
+        "label": "不满 5 笔时最迟描述一次（不判定）",
+        "until": "约 10 年后"
+      },
+      "reviewText": "约 10 年后（2036-11-30）"
+    },
+    {
+      "id": "refill-l086",
+      "name": "谷底回补 + 管理期货补位前推影子记录",
+      "market": "美股",
+      "verdict": "pending",
+      "verdictText": "待判定",
+      "status": "pending",
+      "statusText": "未开始",
+      "accumulated": "尚无前推收益月",
+      "latest": "尚无起点读数（2026-11 月末读数在 2026-12 初写入，2026-12 起每月一行）",
+      "gauges": [
+        {
+          "label": "管理期货部分：满 36 个月判定",
+          "value": "0 个月（积累中）",
+          "target": "36 个月（2029-11）",
+          "distance": "还差 36 个月",
+          "progress": 0
+        },
+        {
+          "label": "回补部分：满 3 段判定",
+          "value": "0 段（积累中）",
+          "target": "≥ 3 段",
+          "distance": "还差 3 段",
+          "progress": 0
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "月末读数",
+          "status": "pending",
+          "detail": "第一笔记录应在 2026-12-10 前后出现"
+        }
+      ],
+      "nextReview": {
+        "date": "2027-12",
+        "label": "满 12 个月：只描述，不判定",
+        "until": "约 12 个月后"
+      },
+      "reviewText": "约 12 个月后（2027-12）"
+    },
+    {
+      "id": "limitdown-l087",
+      "name": "A 股跌停潮半仓前推",
+      "market": "A 股",
+      "verdict": "pending",
+      "verdictText": "待判定",
+      "status": "pending",
+      "statusText": "未开始",
+      "accumulated": "尚无记录",
+      "latest": "尚无记录（2026-12-01 起每个交易日一行）",
+      "gauges": [
+        {
+          "label": "判定条件：第 10 个半仓窗口结束",
+          "value": "0 个",
+          "target": "≥ 10 个",
+          "distance": "还差 10 个",
+          "progress": 0
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "逐日读数",
+          "status": "pending",
+          "detail": "第一笔记录应在 2026-12-03 前后出现"
+        }
+      ],
+      "nextReview": {
+        "date": "2036-11-30",
+        "label": "第一次判定未确认也未否定、或不满 10 个窗口时，最迟判定 / 描述一次",
+        "until": "约 10 年后"
+      },
+      "reviewText": "约 10 年后（2036-11-30）"
+    },
+    {
+      "id": "cbond-l093",
+      "name": "可转债双低轮动前推",
+      "market": "A 股可转债",
+      "verdict": "pending",
+      "verdictText": "待判定",
+      "status": "ok",
+      "statusText": "正常更新",
+      "accumulated": "1 份名单、1 个交易日记账",
+      "latest": "2026-11-30 名单已写入，等成交日收盘开始记账",
+      "gauges": [
+        {
+          "label": "判定条件：满 36 个月",
+          "value": "0 个月",
+          "target": "≥ 36 个月",
+          "distance": "还差约 36 个月",
+          "progress": 0
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "月末名单",
+          "status": "ok",
+          "detail": "最新读数 2026-11-30，落后 1 天（超过 45 天算滞后）"
+        },
+        {
+          "label": "逐日记账",
+          "status": "ok",
+          "detail": "最新读数 2026-12-01，落后 0 个交易日（超过 3 个交易日算滞后）"
+        }
+      ],
+      "nextReview": {
+        "date": "2029-12-03",
+        "label": "满 36 个月第一次判定（起点月 + 36 个月之后的第一个交易日）",
+        "until": "约 3 年后"
+      },
+      "reviewText": "约 3 年后（2029-12-03）"
+    },
+    {
+      "id": "lv-timing-l110",
+      "name": "红利低波底仓 + 沪深 300 影子择时前推",
+      "market": "A 股",
+      "verdict": "pending",
+      "verdictText": "待判定",
+      "status": "ok",
+      "statusText": "正常更新",
+      "accumulated": "1 个交易日记账",
+      "latest": "2026-12-01 至 2026-12-01：C1 -0.40%、C2 -0.40%、沪深 300 -0.88%；回撤 -0.4% / -0.4% / -0.9%。影子持有沪深 300，息差 z -0.14，C1 下一交易日红利低波 50%、沪深 300 50%（不含当天可能的死叉）",
+      "gauges": [
+        {
+          "label": "判定条件一：满 36 个月",
+          "value": "0 个月",
+          "target": "≥ 36 个月",
+          "distance": "还差约 36 个月",
+          "progress": 0
+        },
+        {
+          "label": "判定条件二：区间内沪深 300 回撤 ≥ 20%",
+          "value": "最深 -0.9%",
+          "target": "≥ 20%",
+          "distance": "未出现时只能判「暂未证伪」"
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "逐日记账",
+          "status": "ok",
+          "detail": "最新读数 2026-12-01，落后 0 个交易日（超过 3 个交易日算滞后）"
+        }
+      ],
+      "nextReview": {
+        "date": "2029-12-03",
+        "label": "满 36 个月第一次判定（区间 2026-12-01 至 2029-11-30）",
+        "until": "约 3 年后"
+      },
+      "reviewText": "约 3 年后（2029-12-03）"
+    },
+    {
+      "id": "three-market-l117",
+      "name": "三地分仓位前推（A 股 / 港股四票）",
+      "market": "跨市场",
+      "verdict": "pending",
+      "verdictText": "待判定",
+      "status": "pending",
+      "statusText": "未开始",
+      "accumulated": "尚无冻结行（2026-12 月末起写入）",
+      "latest": "当月预估 2026-12：A 75%、港 —（尚未冻结）",
+      "gauges": [
+        {
+          "label": "判定条件：满 36 个有效信号月（missing 不计、可顺延）",
+          "value": "0 个月",
+          "target": "≥ 36 个月（终判 60 有效月）",
+          "distance": "还差 36 个有效月",
+          "progress": 0
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "月末读数",
+          "status": "pending",
+          "detail": "第一笔记录应在 2027-01-10 前后出现"
+        }
+      ],
+      "nextReview": {
+        "date": "2027-12",
+        "label": "满 12 个月：只描述，不判定",
+        "until": "约 12 个月后"
+      },
+      "reviewText": "约 12 个月后（2027-12）"
+    },
+    {
+      "id": "factorlab-cn",
+      "name": "A 股因子锁箱候选前推记账",
+      "market": "A 股",
+      "verdict": "pending",
+      "verdictText": "待判定",
+      "status": "pending",
+      "statusText": "未开始",
+      "accumulated": "尚无记账月份",
+      "latest": "尚无记账月份：锁箱 2026-11-30 结束，约 2026-12 月末起记第一期（4 个候选）",
+      "gauges": [
+        {
+          "label": "盈余惊喜：撤下条件",
+          "value": "0 期 · 累计 t 值尚无",
+          "target": "满 24 期且 t 值 < −1",
+          "distance": "还差 24 期才进入撤下判断",
+          "progress": 0
+        },
+        {
+          "label": "营收惊喜：撤下条件",
+          "value": "0 期 · 累计 t 值尚无",
+          "target": "满 24 期且 t 值 < −1",
+          "distance": "还差 24 期才进入撤下判断",
+          "progress": 0
+        },
+        {
+          "label": "换手波动（20 日）：撤下条件",
+          "value": "0 期 · 累计 t 值尚无",
+          "target": "满 24 期且 t 值 < −1",
+          "distance": "还差 24 期才进入撤下判断",
+          "progress": 0
+        },
+        {
+          "label": "四因子组合：撤下条件",
+          "value": "0 期 · 累计 t 值尚无",
+          "target": "满 24 期且 t 值 < −1",
+          "distance": "还差 24 期才进入撤下判断",
+          "progress": 0
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "月度记账",
+          "status": "pending",
+          "detail": "第一个冻结月是 2026-12，月末后才会写入"
+        }
+      ],
+      "nextReview": {
+        "date": "2026-12",
+        "label": "补齐 11 月行情后解封锁箱，做确认判定",
+        "until": "本月"
+      },
+      "reviewText": "本月（2026-12）"
+    },
+    {
+      "id": "factorlab-hk",
+      "name": "港股因子候选前推记账",
+      "market": "港股",
+      "verdict": "pending",
+      "verdictText": "待判定",
+      "status": "pending",
+      "statusText": "未开始",
+      "accumulated": "尚无记账月份",
+      "latest": "尚无记账月份：港股锁箱 2026-11-30 结束，约 2026-12 月末起记第一期（1 个候选）",
+      "gauges": [
+        {
+          "label": "港股四因子组合：撤下条件",
+          "value": "0 期 · 累计 t 值尚无",
+          "target": "满 24 期且 t 值 < −1",
+          "distance": "还差 24 期才进入撤下判断",
+          "progress": 0
+        }
+      ],
+      "notes": [],
+      "checks": [
+        {
+          "label": "月度记账",
+          "status": "pending",
+          "detail": "第一个冻结月是 2026-12，月末后才会写入"
+        }
+      ],
+      "nextReview": {
+        "date": "2026-12",
+        "label": "全量重下日线后解封锁箱，做确认判定（预注册「操作（12 月）」）",
+        "until": "本月"
+      },
+      "reviewText": "本月（2026-12）"
+    },
+    {
+      "id": "factorlab-us",
+      "name": "美股因子候选前推",
+      "market": "美股",
+      "verdict": "pending",
+      "verdictText": "待判定",
+      "status": "none",
+      "statusText": "未建立",
+      "accumulated": "—",
+      "latest": "没有前推记录",
+      "gauges": [],
+      "notes": [],
+      "checks": [],
+      "nextReview": null,
+      "reviewText": "未事先写定"
+    }
+  ]
+}
