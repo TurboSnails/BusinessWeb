@@ -33,11 +33,9 @@ export const LATE_LIMIT = 5; // 月末后 5 个交易日内补写，超过记 mi
 export const MAX_HOLIDAY_GAP = 5; // 见 monthData
 const TZ = 'Asia/Shanghai';
 
-// 交易日历：scripts/lib/trading-calendar.mjs 只含 2026 年休市日；之后的年份在此补充（上交所每年 12 月公布次年安排）。
+// 交易日历：scripts/lib/trading-calendar.mjs 已含 2026–2027（2027 暂按国务院放假通知）；之后年份在此补充。
 // 未列出的年份只排除周末——月末若恰逢未列出的休市日，会按数据实际日期晚一天补写（标 late）。
-export const EXTRA_CN_CLOSED = [
-  ['2027-01-01', '2027-01-01'], // 元旦（法定，确定）；2027 年其余休市日待上交所公布后补
-];
+export const EXTRA_CN_CLOSED = [];
 export const isTradingDay = (d) => libIsTradingDay('cn', d) && !EXTRA_CN_CLOSED.some(([a, b]) => d >= a && d <= b);
 
 // ---------------------------------------------------------------- 小工具
