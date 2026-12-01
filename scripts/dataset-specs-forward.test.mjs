@@ -18,6 +18,7 @@ import * as lv from './lib/lv-timing-forward.mjs'
 import * as refill from './lib/refill-shadow.mjs'
 import * as sector from './lib/sector-rotation-shadow.mjs'
 import * as style from './lib/style-rotation-shadow.mjs'
+import * as threeMarket from './lib/three-market-votes.mjs'
 import * as volTarget from './lib/vol-target-shadow.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -66,6 +67,18 @@ const LEDGERS = {
   'refill-shadow/l086.json': {
     frequency: 'monthly', calendar: 'days', lag: 45, frozen: ['readings', 'months'], lib: refill,
     rebuild: previous => refill.buildRecord({ previous, closes: { gspc: new Map(), spy: new Map(), dbmf: new Map(), kmlm: new Map(), bil: new Map() }, liveRows: [], generatedAt: GEN }),
+  },
+  'three-market-votes.json': {
+    frequency: 'monthly', calendar: 'cn', lag: 45, frozen: ['rows', 'missing', 'returns'], lib: threeMarket,
+    rebuild: previous => {
+      const { blocked: _b, newlyMissing: _n, ...record } = threeMarket.buildRecord({
+        previous,
+        series: { A: { pe: new Map(), px: new Map(), rate: new Map() }, H: { pe: new Map(), px: new Map(), rate: new Map() }, tiers: new Map() },
+        sources: { A: { pe: 't', px: 't', rate: 't' }, H: { pe: 't', px: 't', rate: 't' }, tier: 't' },
+        today: TODAY, generatedAt: GEN, liveRows: [],
+      })
+      return record
+    },
   },
   'limitdown-forward/l087.json': {
     frequency: 'daily', calendar: 'cn', lag: 3, frozen: ['readings', 'closes', 'missing'], lib: limitdown,

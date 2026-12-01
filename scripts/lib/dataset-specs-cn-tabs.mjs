@@ -177,7 +177,8 @@ const ths = {
   // schemaVersion 2（2026-12-01，3.6）：south.history 由百万港元改存港元原值，与 top10 / 持股 / 卖空同一口径
   'ths-tab-hk.json': tab({
     schemaVersion: 2, currency: null, klineFallback: true,
-    partial: p => ['south', 'ah', 'holdings', 'short'].some(k => p?.[k] === null),
+    // AH 的港元中间价若是 fx.json 尚未刷新到当天时的上一期（ah.fx.stale），也记 partial，不静默
+    partial: p => ['south', 'ah', 'holdings', 'short'].some(k => p?.[k] === null) || p?.ah?.fx?.stale === true,
     units: {
       'south.history[].net|netSh|netSz|buy|sell|turnover': 'HKD', 'south.top10.*[].buy|sell|total|net': 'HKD',
       'ah.rows[].premium': '%', 'ah.fx.rate': 'CNY per HKD', 'holdings.*[].ratio': '%（占已发行股份）', 'holdings.*[].ratioChg': '百分点',

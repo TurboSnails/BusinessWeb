@@ -11,6 +11,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   daysBetween, latestReadySession, recentTradingDays, tradingDaysBetween, addDays,
+  HOLIDAY_COVERAGE_THROUGH, holidayCoverageGaps, MARKETS,
 } from './lib/trading-calendar.mjs'
 import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta } from './lib/dataset-envelope.mjs'
 import { specFor } from './lib/dataset-specs.mjs'
@@ -326,17 +327,28 @@ const INDEX_MARKET = { '美股': 'us', '港股': 'hk', 'A 股': 'cn', 'A股': 'c
 
 function checkIndexHistory(root, now) {
   const file = 'public/data/index-history.json'
-  return guarded('index', file, () => Object.entries(readJson(root, file).indexes ?? {}).flatMap(([k, v]) => {
-    const m = INDEX_MARKET[v.group] ?? 'us'
-    const out = [item({ id: `index.${k}.price`, group: '指数', label: `${k} 最新价`, file, market: m },
-      judgeDate({ observed: v.latest?.date ?? null, market: m, ...THRESHOLDS.dailyQuote, now }))]
-    // 空 fpe 序列多为本来没有免费源，不算过期；有序列才检查
-    if (Array.isArray(v.fpe) && v.fpe.length) {
-      out.push(item({ id: `index.${k}.fpe`, group: '指数', label: `${k} Forward PE（月）`, file, market: m },
-        judgeDate({ observed: maxDate(v.fpe.map(r => r[0])), ...THRESHOLDS.fpe, now })))
+  return guarded('index', file, () => {
+    const body = readJson(root, file)
+    const out = Object.entries(body.indexes ?? {}).flatMap(([k, v]) => {
+      const m = INDEX_MARKET[v.group] ?? 'us'
+      const rows = [item({ id: `index.${k}.price`, group: '指数', label: `${k} 最新价`, file, market: m },
+        judgeDate({ observed: v.latest?.date ?? null, market: m, ...THRESHOLDS.dailyQuote, now }))]
+      // 空 fpe 序列多为本来没有免费源，不算过期；有序列才检查
+      if (Array.isArray(v.fpe) && v.fpe.length) {
+        rows.push(item({ id: `index.${k}.fpe`, group: '指数', label: `${k} Forward PE（月）`, file, market: m },
+          judgeDate({ observed: maxDate(v.fpe.map(r => r[0])), ...THRESHOLDS.fpe, now })))
+      }
+      return rows
+    })
+    // keepRewrittenRefOwn / 取数失败等写入 body.warnings 后立刻 warn，不等 asOf 过期
+    if (Array.isArray(body.warnings) && body.warnings.length) {
+      const preview = body.warnings.slice(0, 5).join('；')
+      const more = body.warnings.length > 5 ? ` 等 ${body.warnings.length} 条` : ''
+      out.push(item({ id: 'index.warnings', group: '指数', label: 'index-history 取数告警', file },
+        { status: 'warn', detail: `${preview}${more}` }))
     }
     return out
-  }))
+  })
 }
 
 function checkSpreads(root, now) {
@@ -726,8 +738,29 @@ export function checkTabOutputs(root, now) {
   return out
 }
 
+/** 12 月若下一年假期未录入 → warn（不进 alarm），避免跨年后把公休当交易日 */
+export function checkHolidayCoverage(now = new Date(), gaps = holidayCoverageGaps(now)) {
+  const byMarket = new Map(gaps.map(g => [g.market, g]))
+  return Object.keys(MARKETS).map(market => {
+    const through = HOLIDAY_COVERAGE_THROUGH[market]
+    const gap = byMarket.get(market)
+    if (!gap) {
+      return {
+        id: `calendar.coverage.${market}`, group: '交易日历', label: `${market} 假期覆盖至 ${through ?? '无'}`,
+        status: 'ok', detail: through == null ? '无休市日表（只排周末）' : `覆盖到 ${through} 年`,
+      }
+    }
+    return {
+      id: `calendar.coverage.${market}`, group: '交易日历', label: `${market} 假期覆盖至 ${through ?? '无'}`,
+      status: 'warn',
+      detail: `本地 ${gap.localDate} 已进入 ${gap.need - 1} 年 12 月，假期表未含 ${gap.need} 年；跨年后公休会被当成交易日，请补休市日`,
+    }
+  })
+}
+
 export async function runDataChecks(root, now) {
   return [
+    ...checkHolidayCoverage(now),
     ...checkCompanyQuotes(root, now),
     ...checkMarketSnapshot(root, now),
     ...checkLynch(root, now),

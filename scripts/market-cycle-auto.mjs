@@ -14,6 +14,7 @@ import { collectCnFunding, collectExchangeMarginBuy } from './market-cycle-cn-fu
 import { collectCnTurnover, CN_TURNOVER_CACHE } from './market-cycle-cn-turnover.mjs'
 import { collectHsiTurnover } from './market-cycle-hsi-turnover.mjs'
 import { collectUsForwardPe } from './market-cycle-us-valuation.mjs'
+import { yahooBarDate } from './lib/yahoo-bar-date.mjs'
 
 export const OUT_FILE = fileURLToPath(new URL('../public/data/market-cycle-auto.json', import.meta.url))
 const XLSX_PY = fileURLToPath(new URL('./market-cycle-xlsx.py', import.meta.url))
@@ -467,7 +468,7 @@ export function parseYahooCnh(body) {
     if (close[i] == null) continue
     const value = Number(close[i])
     if (!Number.isFinite(value) || value < 3 || value > 12) throw new Error('CNH超出合理范围')
-    return { date: new Date(ts[i] * 1000).toISOString().slice(0, 10), value: round(value, 5) }
+    return { date: yahooBarDate(ts[i], r.meta), value: round(value, 5) }
   }
   throw new Error('Yahoo CNH无有效收盘价')
 }
@@ -615,6 +616,8 @@ export async function buildAutoSnapshot(previous, {
     if (p) issues.push(`旧数据丢弃：${f?.metricId}/${f?.market}/${f?.observationDate} ${p}`)
     else kept.push(f)
   }
+  // 成功源宣称的 produces：若本次未写出该序列（如样本不足不算分位），丢掉旧序列，避免授权口径残留
+  const claimedSeries = new Set()
   const outcomes = await pool(sources.map(src => async () => {
     const ac = new AbortController()
     const timeoutMs = src.timeoutMs ?? sourceTimeoutMs
@@ -633,6 +636,7 @@ export async function buildAutoSnapshot(previous, {
         else facts.push(full)
       }
       if (!facts.length) throw new Error('无有效事实')
+      for (const [m, mk] of src.produces) claimedSeries.add(`${m}|${mk}`)
       return facts
     } catch (e) {
       const olds = kept.filter(f => src.produces.some(([m, mk]) => m === f.metricId && mk === f.market))
@@ -641,7 +645,18 @@ export async function buildAutoSnapshot(previous, {
       return []
     } finally { clearTimeout(timer); ac.abort(new Error('数据源已结束')) }
   }), maxConcurrency)
-  return { schemaVersion: 1, generatedAt: now, facts: mergeFacts(kept, outcomes.flat()), issues }
+  const fresh = outcomes.flat()
+  const freshSeries = new Set(fresh.map(seriesKey))
+  // 成功源 produces 里本次零产出的序列：只丢掉 claimed 口径（观测旧值仍由失败路径保留，如 erp_z）
+  const emptyClaimed = new Set([...claimedSeries].filter(s => !freshSeries.has(s)))
+  const keptAfter = kept.filter(f => {
+    const key = seriesKey(f)
+    if (emptyClaimed.has(key) && f.kind === 'claimed') return false
+    // 停发的终端授权文案：成功改用自算后不得再混进同序列历史
+    if (claimedSeries.has(key) && /一致预期/.test(f.description ?? '')) return false
+    return true
+  })
+  return { schemaVersion: 1, generatedAt: now, facts: mergeFacts(keptAfter, fresh), issues }
 }
 
 /** CLI exit rule: fatal only when no valid fact survives (invalid or unsupported previous facts do not count). */

@@ -1,6 +1,8 @@
 // 一次性回补历史交易日：东方财富股池按 date 参数返回历史数据（其 qdate 字段只是最新交易日，不是请求日期），
 // 因此每个日期都用财联社的最高板、连板股数交叉核验，对不上就丢弃，不写入归档。
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989'
+// 股池先读当日存档 data-raw/em-pools/<日期>.json（readArchive，qdate 已校验等于该日；与 market-mood、开盘啦同一份，TODO 3.5），
+// 存档缺的池才现取；地址统一用 scripts/lib/em-pools.mjs 的 poolUrl。
+import { archivedBody, poolUrl } from '../scripts/lib/em-pools.mjs'
 const INDEXES = { sh000001: '上证指数', sz399001: '深证成指', sz399006: '创业板指' }
 const round = (value, places = 2) => Math.round(value * 10 ** places) / 10 ** places
 const compact = date => date.replace(/-/g, '')
@@ -41,16 +43,21 @@ export function parsePoolForDate(body, withBoards) {
   return rows
 }
 
-const poolUrl = (kind, sort, date) => `https://push2ex.eastmoney.com/getTopic${kind}?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort, date: compact(date) })}`
-
-async function fetchPools(fetchImpl, date) {
-  const up = parsePoolForDate(await getJson(fetchImpl, poolUrl('ZTPool', 'fbt:asc', date)), true)
+/** 某日三个池：存档里校验通过的直接用，其余现取。origins 记每个池来自 'archive' 还是 'live' */
+export async function fetchPools(fetchImpl, date, archive = null) {
+  const origins = {}
+  const body = async kind => {
+    const cached = archivedBody(archive, kind, date)
+    origins[kind] = cached ? 'archive' : 'live'
+    return cached ?? getJson(fetchImpl, poolUrl(kind, date))
+  }
+  const up = parsePoolForDate(await body('zt'), true)
   if (!up.length) return null // 休市日或超出东方财富保留期
   const [broken, down] = await Promise.all([
-    getJson(fetchImpl, poolUrl('ZBPool', 'fbt:asc', date)).then(body => parsePoolForDate(body, false)),
-    getJson(fetchImpl, poolUrl('DTPool', 'fund:asc', date)).then(body => parsePoolForDate(body, false)),
+    body('zb').then(b => parsePoolForDate(b, false)),
+    body('dt').then(b => parsePoolForDate(b, false)),
   ])
-  return { up, broken, down }
+  return { up, broken, down, origins }
 }
 
 async function clsBoards(fetchImpl, date) {
@@ -61,13 +68,13 @@ async function clsBoards(fetchImpl, date) {
   return { maxBoard: Math.max(0, ...levels.map(level => level.height)), lbCount: levels.filter(level => level.height >= 2).reduce((sum, level) => sum + level.stock_list.length, 0) }
 }
 
-export async function buildBackfill({ fetchImpl = fetch, days = 25, now = new Date(), history = [] } = {}) {
+export async function buildBackfill({ fetchImpl = fetch, days = 25, now = new Date(), history = [], readArchive = () => null } = {}) {
   const calendar = await fetchCalendar(fetchImpl, days + 15)
   const dates = calendar.sh000001.map(row => row.date)
   const have = new Set(history.filter(row => row.sources?.some(source => source.id === 'limitUp' && source.status === 'ready')).map(row => row.dataDate))
   const targets = dates.slice(1).slice(-days).filter(date => !have.has(date))
   const poolsOf = new Map()
-  const poolFor = async date => { if (!poolsOf.has(date)) poolsOf.set(date, fetchPools(fetchImpl, date).catch(() => undefined)); return poolsOf.get(date) }
+  const poolFor = async date => { if (!poolsOf.has(date)) poolsOf.set(date, fetchPools(fetchImpl, date, readArchive(date)).catch(() => undefined)); return poolsOf.get(date) }
   const snapshots = [], skipped = []
   for (const date of targets) {
     const pools = await poolFor(date)
@@ -86,7 +93,8 @@ export async function buildBackfill({ fetchImpl = fetch, days = 25, now = new Da
     })
     const boards = new Map()
     for (const row of pools.up) if (row.boards >= 2) boards.set(row.boards, [...(boards.get(row.boards) ?? []), row])
-    const note = '按日期回补，最高板与连板股数已用财联社交叉核验'
+    const fromArchive = Object.values(pools.origins ?? {}).every(o => o === 'archive')
+    const note = `按日期回补，最高板与连板股数已用财联社交叉核验${fromArchive ? `；股池读自存档 data-raw/em-pools/${date}.json` : ''}`
     snapshots.push({
       schemaVersion: 1, dataDate: date, fetchedAt: now.toISOString(), session: 'closed',
       metrics: {
@@ -101,8 +109,8 @@ export async function buildBackfill({ fetchImpl = fetch, days = 25, now = new Da
       sources: [
         { id: 'indices', label: '腾讯指数日 K 线', url: 'https://web.ifzq.gtimg.cn/', date: indices.length === 3 ? date : null, status: indices.length === 3 ? 'ready' : indices.length ? 'partial' : 'unavailable', note: '历史回补，涨跌幅由相邻收盘价计算' },
         { id: 'limitUp', label: '东方财富涨停股池', url: 'https://quote.eastmoney.com/ztb/', date, status: 'ready', note },
-        { id: 'brokenUp', label: '东方财富炸板股池', url: 'https://quote.eastmoney.com/ztb/', date, status: 'ready', note: '按日期回补' },
-        { id: 'limitDown', label: '东方财富跌停股池', url: 'https://quote.eastmoney.com/ztb/', date, status: 'ready', note: '按日期回补' },
+        { id: 'brokenUp', label: '东方财富炸板股池', url: 'https://quote.eastmoney.com/ztb/', date, status: 'ready', note: pools.origins?.zb === 'archive' ? '按日期回补；读自股池存档' : '按日期回补' },
+        { id: 'limitDown', label: '东方财富跌停股池', url: 'https://quote.eastmoney.com/ztb/', date, status: 'ready', note: pools.origins?.dt === 'archive' ? '按日期回补；读自股池存档' : '按日期回补' },
         { id: 'amountRank', label: '新浪成交额排名 / 腾讯报价', url: 'https://finance.sina.com.cn/', date: null, status: 'unavailable', note: '历史回补不含榜单' },
         { id: 'turnoverRank', label: '新浪换手率排名 / 腾讯报价', url: 'https://finance.sina.com.cn/', date: null, status: 'unavailable', note: '历史回补不含榜单' },
         { id: 'flows', label: '新浪行业资金流', url: 'https://finance.sina.com.cn/', date: null, status: 'unavailable', note: '历史回补不含资金流' },

@@ -1,8 +1,8 @@
 /** 股债息差通道：沪深300 盈利收益率减 10 年期国债收益率，配滚动均值加减 k 倍标准差。
  * 通道只用当天及之前的数据计算，不含未来数值。 */
 
-/** [日期, 息差（百分点）, 指数收盘, ...其他字段] —— 美股版额外带 Forward PE 与 10 年期收益率 */
-export type SpreadRow = [string, number, number, ...number[]]
+/** [日期, 息差（百分点）, 指数收盘, ...其他字段] —— 美股版额外带 Forward PE、10 年期收益率，以及可选口径标签（如 'own'） */
+export type SpreadRow = [string, number, number, ...(number | string)[]]
 export interface SpreadSeries {
   id: string
   name: string

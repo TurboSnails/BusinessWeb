@@ -2,6 +2,7 @@
 // 美国：FRED 公开 CSV；KRE 对标普：雅虎财经周线；中国：国家统计局 / 人民银行数据（经东方财富数据中心）。
 const FRED = id => `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`
 import { inflateRawSync } from 'node:zlib'
+import { yahooBarDate } from '../scripts/lib/yahoo-bar-date.mjs'
 
 const HISTORY_MONTHS = 24
 const FINRA_MARGIN = 'https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx'
@@ -232,7 +233,7 @@ async function yahooDaily(symbol, range = '10y') {
   if (!res.ok) throw new Error(`${symbol}: HTTP ${res.status}`)
   const r = (await res.json()).chart.result[0]
   const close = r.indicators.quote[0].close
-  return r.timestamp.map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), close[i] === null ? null : round(close[i], 2)]).filter(([, v]) => v !== null)
+  return r.timestamp.map((t, i) => [yahooBarDate(t, r.meta), close[i] === null ? null : round(close[i], 2)]).filter(([, v]) => v !== null)
 }
 
 async function yahooWeekly(symbol, range = '1y') {
@@ -240,8 +241,8 @@ async function yahooWeekly(symbol, range = '1y') {
   if (!res.ok) throw new Error(`${symbol}: HTTP ${res.status}`)
   const r = (await res.json()).chart.result[0]
   const close = r.indicators.quote[0].close
-  // 只用已收盘的完整周，去掉本周未完成的最后一根
-  return r.timestamp.map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), close[i]]).filter(([, v]) => v !== null).slice(0, -1)
+  // 只用已收盘的完整周，去掉本周未完成的最后一根；日期按交易所当地时间（恒指周线是周一，按 UTC 会标成周日）
+  return r.timestamp.map((t, i) => [yahooBarDate(t, r.meta), close[i]]).filter(([, v]) => v !== null).slice(0, -1)
 }
 
 /** 滚动窗口求和（按时间升序的 [日期, 值]），窗口不足时跳过 */

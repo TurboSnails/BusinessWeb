@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { weightedPe, medianOf } from './indexes.mjs'
+import { weightedPe, medianOf, parseMonthly } from './indexes.mjs'
+import { yahooBarDate } from '../scripts/lib/yahoo-bar-date.mjs'
 
 test('加权 PE 是调和平均：总市值 ÷ 总盈利', () => {
   const rows = [{ mcap: 100, fwd: 10 }, { mcap: 100, fwd: 20 }]
@@ -34,19 +35,32 @@ test('导入数据不足 24 行时报错', () => {
   assert.throws(() => setRef({ indexes: { hsi: {} } }, 'hsi', [['2020-01-01', '10']], 's'), /不足 24/)
 })
 
-import { weeklyPoints, parseHomOwnBody, fetchHistoryOfMarket, scrubWeeklyJumps } from './indexes.mjs'
+import { weeklyPoints, parseHomOwnBody, fetchHistoryOfMarket, scrubWeeklyJumps, sharedWeeklyJumpDates } from './indexes.mjs'
 test('日度 PE 按周压缩：每周留最后一个交易日', () => {
   const rows = [['2026-09-28', 10], ['2026-09-29', 11], ['2026-10-02', 12], ['2026-10-05', 13]]
   assert.deepEqual(weeklyPoints(rows), [['2026-10-02', 12], ['2026-10-05', 13]])
 })
-test('周度跳变：单周大跌次周反弹则丢掉尖刺周', () => {
-  const { points, warnings } = scrubWeeklyJumps([
+test('周度跳变：缺省剔除全部候选；onlyDates 限制时只丢交集日', () => {
+  const spike = [
     ['2026-11-13', 18.09],
     ['2026-11-20', 15.98],
     ['2026-11-27', 17.43],
-  ])
-  assert.deepEqual(points.map(p => p[0]), ['2026-11-13', '2026-11-27'])
-  assert.match(warnings[0], /2026-11-20/)
+  ]
+  const all = scrubWeeklyJumps(spike)
+  assert.deepEqual(all.points.map(p => p[0]), ['2026-11-13', '2026-11-27'])
+  assert.match(all.warnings[0], /2026-11-20/)
+  const keep = scrubWeeklyJumps(spike, { onlyDates: new Set() })
+  assert.deepEqual(keep.points.map(p => p[0]), ['2026-11-13', '2026-11-20', '2026-11-27'])
+  assert.equal(keep.warnings.length, 0)
+})
+test('三指数齐跳才进共享剔除集；sox 独跳 11-06 不进', () => {
+  const spx = [['2026-10-30', 18.19], ['2026-11-06', 17.52], ['2026-11-13', 18.09], ['2026-11-20', 15.98], ['2026-11-27', 17.43]]
+  const ndx = [['2026-10-30', 19.48], ['2026-11-06', 18.07], ['2026-11-13', 18.86], ['2026-11-20', 16.42], ['2026-11-27', 18.08]]
+  const sox = [['2026-10-30', 15.76], ['2026-11-06', 13.22], ['2026-11-13', 14.4], ['2026-11-20', 11.69], ['2026-11-27', 12.86]]
+  const shared = sharedWeeklyJumpDates([spx, ndx, sox])
+  assert.deepEqual([...shared].sort(), ['2026-11-20'])
+  const scrubbed = scrubWeeklyJumps(sox, { onlyDates: shared })
+  assert.deepEqual(scrubbed.points.map(p => p[0]), ['2026-10-30', '2026-11-06', '2026-11-13', '2026-11-27'])
 })
 test('forwardOwn 按周取末值并记录许可证例外；不再拉取授权 forward', async () => {
   const daily = Array.from({ length: 20 }, (_, i) => ({ date: `2026-08-${String(5 + i).padStart(2, '0')}`, value: 20 - i * 0.05 }))
@@ -87,4 +101,31 @@ test('有成分股名单的指数不接受手动 Forward PE，自动汇总标记
   assert.deepEqual(snap.indexes.spx.fpe, [['2026-11-01', 21.5]]); assert.equal(snap.indexes.spx.fpeSource, 'members')
   setFpe(snap, 'hsi', 11, '2026-11-15')
   assert.equal(snap.indexes.hsi.fpeSource, 'manual')
+})
+
+// 雅虎月线时间戳 = 交易所当地当月 1 日 00:00（下面的时间戳取自 2026-12-01 实际返回）
+const chart = (meta, timestamp, close) => ({ chart: { result: [{ meta, timestamp, indicators: { quote: [{ close }] } }] } })
+test('月线日期按交易所当地时间：恒指 00:00 HKT 的 1 日不再标成上月月末', () => {
+  const hk = { symbol: '^HSI', gmtoffset: 28800, exchangeTimezoneName: 'Asia/Hong_Kong', regularMarketTime: 1796026118 }
+  // 1790784000 = 2026-09-30T16:00Z = 2026-10-01 00:00 HKT；1793462400 = 2026-11-01 00:00 HKT；最后一根 12 月尚无收盘
+  const r = parseMonthly(chart(hk, [1790784000, 1793462400, 1796054400], [23294.419921875, 22694.76953125, null]))
+  assert.deepEqual(r.rows, [['2026-10-01', 23294.42], ['2026-11-01', 22694.77]])
+  assert.equal(r.latestDate, '2026-11-30')
+  // 只有 gmtoffset、没有时区名时按偏移换算
+  assert.deepEqual(parseMonthly(chart({ gmtoffset: 28800 }, [1793462400], [1])).rows, [['2026-11-01', 1]])
+})
+test('月线日期按交易所当地时间：美股 00:00 纽约（夏令时与冬令时）及末尾当日最新价', () => {
+  const us = { symbol: '^GSPC', gmtoffset: -18000, exchangeTimezoneName: 'America/New_York', regularMarketTime: 1796074890 }
+  // 1790827200 = 2026-10-01T04:00Z（EDT）；1793505600 = 2026-11-01T04:00Z；1796074890 = 2026-11-30 16:41 EST（当日最新价）
+  const r = parseMonthly(chart(us, [1790827200, 1793505600, 1796074890], [7580.06982421875, 7297.490234375, 7344.72998046875]))
+  assert.deepEqual(r.rows, [['2026-10-01', 7580.07], ['2026-11-01', 7297.49], ['2026-11-30', 7344.73]])
+  assert.equal(r.latestDate, '2026-11-30')
+  // 1764565200 = 2025-12-01T05:00Z（EST）
+  assert.deepEqual(parseMonthly(chart(us, [1764565200], [6845.5])).rows, [['2025-12-01', 6845.5]])
+})
+test('yahooBarDate：外汇按伦敦夏令时取日期；没有 meta 时按 UTC；未知时区退回 gmtoffset', () => {
+  // HKD=X 日线 1783897200 = 2026-07-12T23:00Z = 伦敦 2026-07-13 00:00（BST）
+  assert.equal(yahooBarDate(1783897200, { gmtoffset: 0, exchangeTimezoneName: 'Europe/London' }), '2026-07-13')
+  assert.equal(yahooBarDate(1783897200, undefined), '2026-07-12')
+  assert.equal(yahooBarDate(1783897200, { exchangeTimezoneName: 'Not/AZone', gmtoffset: 3600 }), '2026-07-13')
 })

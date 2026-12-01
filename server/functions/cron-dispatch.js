@@ -25,6 +25,8 @@ export const WORKFLOWS = Object.freeze({
   'earnings-calendar.yml': { skipIfSucceededWithinMinutes: 360 },
   // ETF 择时影子运行：工作日 A 股收盘后（UTC 8 点 = 北京 16:00–16:59），次日早上的择时观察邮件读取它的产物
   'etf-timing-shadow.yml': { skipIfSucceededWithinMinutes: 360 },
+  // 统一汇率表：工作日北京 10 点档（中间价 9:15 公布后），当天同花顺 AH 与 DCF 预填按行情日读它
+  'fx-rates.yml': { skipIfSucceededWithinMinutes: 360 },
 })
 
 const ACTIVE = new Set(['queued', 'in_progress', 'waiting', 'requested', 'pending'])

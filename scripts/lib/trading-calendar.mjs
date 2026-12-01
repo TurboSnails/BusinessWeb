@@ -1,16 +1,29 @@
 // 三市场交易日：周末 + 已公布的休市日。没有列出的年份或市场只排除周末（宁可多报一天滞后，不猜假期）。
 // 仅供监控/统计用；落盘与补档仍以接口返回的实际行情日期为准（docs/data-maintenance.md「如何判断过期」）。
 
-/** 上交所 2026 休市通知（与 src/services/limitUp.ts 同源）：
- * https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml */
+/**
+ * 上交所 2026：https://www.sse.com.cn/disclosure/announcement/general/c/c_20251222_10802507.shtml
+ * 2027：上交所正式休市通知尚未发布；先按国务院办公厅国办发明电〔2026〕10 号
+ * （https://www.gov.cn/zhengce/content/202611/content_7085101.htm）的放假调休区间写入
+ * （节假日含调休周末，与沪深交易所惯例一致；周末上班日交易所仍休市，不必单列）。
+ * 上交所正式公告若有出入再改。
+ */
 const CN_CLOSED = [
   ['2026-01-01', '2026-01-03'], ['2026-02-15', '2026-02-23'], ['2026-04-04', '2026-04-06'],
   ['2026-05-01', '2026-05-05'], ['2026-06-19', '2026-06-21'], ['2026-09-25', '2026-09-27'], ['2026-10-01', '2026-10-07'],
+  ['2027-01-01', '2027-01-03'], ['2027-02-05', '2027-02-13'], ['2027-04-03', '2027-04-05'],
+  ['2027-05-01', '2027-05-05'], ['2027-06-09', '2027-06-09'], ['2027-09-15', '2027-09-15'], ['2027-10-01', '2027-10-07'],
 ]
-/** NYSE 2026 全日休市（按交易所固定规则：元旦、MLK、总统日、耶稣受难日、阵亡将士、六月节、独立日补休、劳动节、感恩节、圣诞） */
+
+/**
+ * NYSE 全日休市（半日市不进 closed）：https://www.nyse.com/markets/hours-calendars
+ * 2026–2027 见该页与 ICE 新闻稿；感恩节次日 / 圣诞前一日等 early close 仍算交易日。
+ */
 const US_CLOSED = [
   '2026-01-01', '2026-01-19', '2026-02-16', '2026-04-03', '2026-05-25',
   '2026-06-19', '2026-07-03', '2026-09-07', '2026-11-26', '2026-12-25',
+  '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31',
+  '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24',
 ].map(d => [d, d])
 
 /**
@@ -43,6 +56,46 @@ export const MARKETS = {
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/
+
+function coverageThroughYear(closed) {
+  let year = 0
+  for (const [from, to] of closed) {
+    year = Math.max(year, Number(from.slice(0, 4)), Number(to.slice(0, 4)))
+  }
+  return year || null
+}
+
+/** 各市场假期表覆盖到的最后年份（由 closed 区间推导；空表为 null） */
+export const HOLIDAY_COVERAGE_THROUGH = Object.fromEntries(
+  Object.entries(MARKETS).map(([market, cfg]) => [market, coverageThroughYear(cfg.closed)]),
+)
+
+export function holidayCoverageThrough(market) {
+  return HOLIDAY_COVERAGE_THROUGH[market] ?? null
+}
+
+/**
+ * 本地日期进入某年 12 月、而下一年假期尚未录入时返回缺口（供巡检 warn）。
+ * 例：2026-12 需要覆盖到 ≥2027；不在 12 月不报警，避免全年噪音。
+ */
+export function holidayCoverageGapFor({ market, localDate, through }) {
+  const year = Number(localDate.slice(0, 4))
+  const month = Number(localDate.slice(5, 7))
+  if (month < 12) return null
+  const need = year + 1
+  if (through == null || through < need) return { market, localDate, through: through ?? null, need }
+  return null
+}
+
+export function holidayCoverageGaps(now = new Date()) {
+  const gaps = []
+  for (const [market, cfg] of Object.entries(MARKETS)) {
+    const { date } = localParts(now, cfg.tz)
+    const gap = holidayCoverageGapFor({ market, localDate: date, through: holidayCoverageThrough(market) })
+    if (gap) gaps.push(gap)
+  }
+  return gaps
+}
 
 export function addDays(date, n) {
   const d = new Date(`${date}T00:00:00Z`)

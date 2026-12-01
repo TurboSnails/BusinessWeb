@@ -1,13 +1,15 @@
 // 同花顺 · 港股通与AH：南向资金、AH 溢价、港股通持股、港股卖空。只用公开来源，均为带日期的数据。
 // 四个数据块各自校验、各自带日期；某块失败时沿用上一份文件里的该块（页面显示它自己的日期），全部没有更新则不写文件。
 // 港股交易日历取恒生 AH 溢价指数日 K 的日期，不用 A 股日历。BACKFILL=1 时补齐 HKEX 日报表存档里缺的卖空数据。
+// AH 溢价的港元中间价读统一汇率表 public/data/fx.json（TODO 3.7，hkdCnyFromFxTable）；只有 fx.json 整个文件缺失时才现取东财 120.HKDCNYC。
 import fs from 'node:fs'
 import {
-  FX_SECID, HK_CLOSE_MIN, HSAHP_SECID, HSI_SECID, hkOnly, SOUTH_TYPES, ahListUrl, buildAh, buildHoldings, buildShort, buildSouth, compactShort, southToHkd, connectStatUrl, dayQuoteUrl,
+  FX_SECID, HK_CLOSE_MIN, HSAHP_SECID, HSI_SECID, hkOnly, SOUTH_TYPES, ahFxSource, ahListUrl, buildAh, hkdCnyFromFxTable, hkdCnyFromKline, buildHoldings, buildShort, buildSouth, compactShort, southToHkd, connectStatUrl, dayQuoteUrl,
   holdUrl, klineUrl, latestHoldDate, parseAhList, parseConnectStat, parseKline, parseQt, parseShortSelling, parseSouthHistory, qtCodesFor, qtUrl, settledKline, shortCandidates, southUrl,
 } from './ths-hk-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
+import { readFxTableIfPresent } from './lib/fx.mjs'
 
 const OUT = 'public/data/ths-tab-hk.json'
 const RAW = 'data-raw/ths-tab-hk'
@@ -74,9 +76,10 @@ async function ah(index) {
     if (!res.ok) throw new Error(`腾讯行情 HTTP ${res.status}`)
     for (const [k, v] of parseQt(new TextDecoder('gbk').decode(await res.arrayBuffer()))) quotes.set(k, v)
   }
-  const fxRows = parseKline(await getJson(klineUrl(FX_SECID, 10)))
-  const fx = fxRows.at(-1)
-  return buildAh(pairs, quotes, { date: fx.date, rate: fx.close }, index, now)
+  const table = readFxTableIfPresent()
+  if (table) return buildAh(pairs, quotes, date => hkdCnyFromFxTable(table, date), index, now)
+  console.error('public/data/fx.json 不存在：港元中间价改为现取东财 120.HKDCNYC（兜底）')
+  return buildAh(pairs, quotes, hkdCnyFromKline(parseKline(await getJson(klineUrl(FX_SECID, 10)))), index, now)
 }
 
 async function holdings() {
@@ -150,7 +153,10 @@ async function main() {
   for (const [key, run] of [['south', south], ['ah', () => ah(index)], ['holdings', holdings], ['short', () => (prevShortAsOf === calendar.at(-1) && !backfill ? Promise.resolve(prev.short) : short(calendar))]]) {
     try {
       out[key] = await run()
-      if (out[key]?.asOf !== prev?.[key]?.asOf) fresh.push(`${key}@${out[key].asOf}`)
+      // AH 同一天汇率从「上一期中间价（stale）」补到当天也算更新（fx.json 晚于本工作流刷新时，后面的补跑会重写）
+      const fxChanged = key === 'ah' && JSON.stringify(out.ah?.fx ?? null) !== JSON.stringify(prev?.ah?.fx ?? null)
+      if (out[key]?.asOf !== prev?.[key]?.asOf || fxChanged) fresh.push(`${key}@${out[key].asOf}${fxChanged && out[key]?.asOf === prev?.[key]?.asOf ? '（汇率）' : ''}`)
+      if (key === 'ah' && out.ah?.fx?.stale) console.error(`AH 汇率用的是 ${out.ah.fx.date} 的中间价（fx.json 尚未刷新到 ${out.ah.asOf}），文件标 partial`)
     } catch (e) {
       console.error(`${key} 未更新：${e.message}`)
       out[key] = prev?.[key] ?? null
@@ -166,7 +172,7 @@ async function main() {
     { label: 'HKEX · 沪深港通每日统计（十大成交股）', url: 'https://www.hkex.com.hk/Mutual-Market/Stock-Connect/Statistics/Historical-Daily?sc_lang=zh-HK' },
     { label: '东方财富 · AH 股比价列表', url: ahListUrl(1) },
     { label: '腾讯行情 · A/H 收盘价', url: 'https://qt.gtimg.cn/' },
-    { label: '东方财富 · 港元人民币中间价', url: klineUrl(FX_SECID, 10) },
+    ahFxSource(out.ah?.fx),
     { label: '东方财富 · 恒生 AH 股溢价指数', url: klineUrl(HSAHP_SECID, 760) },
     { label: '东方财富 · 港股通持股', url: holdUrl(out.holdings?.asOf ?? null, 1) },
     { label: 'HKEX · 港股通持股披露（核对口径）', url: 'https://www3.hkexnews.hk/sdw/search/mutualmarket_c.aspx?t=hk' },

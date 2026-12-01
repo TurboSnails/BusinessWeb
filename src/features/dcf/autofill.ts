@@ -18,7 +18,10 @@ export interface PrefillItem {
   cash: N; inv: N; debt: N; mi?: N; shares: N
   interest: N; pretax: N; tax: N; ebitda: N; ni: N
   beta: N; betaRaw: N; betaWeeks: N
-  fx?: { from: string; rate: number; date: string }; notes?: string[]; src: string; at: string
+  /** 财报币种 → 报价币种的汇率；src 为统一汇率表 fx.json 里的来源（cfets-ccpr / ecb / yahoo，交叉时用 + 连接），旧数据没有 */
+  fx?: { from: string; rate: number; date: string; src?: string }; notes?: string[]; src: string; at: string
+  /** 汇率表缺这对币种（如 "RUB/USD"）：条目沿用上次发布的折算数据，自动估值记数据不全 */
+  fxGap?: string
   /** 价格取自收盘前的盘中报价（pxTime 为报价时刻 HH:MM），不是收盘价 */
   pxLive?: boolean; pxTime?: string
   /** 行业（A股东财一级、港股二级、美股 SIC 归并） */
@@ -138,7 +141,7 @@ export function deriveAutoFill(item: PrefillItem, riskFree: PrefillLibrary["risk
   const fyYear = item.fy.slice(0, 4)
   const report = item.m === "us" ? "10-K" : "年报"
   const bsLabel = item.bs ? `${item.bs} 季报` : `${fyYear}${report}`
-  if (item.fx && !item.ah) notes.push(`财报以 ${item.fx.from} 披露，已按 ${item.fx.date} 汇率 ${fmt(item.fx.rate, 4)} 折算为 ${item.ccy}`)
+  if (item.fx && !item.ah) notes.push(`财报以 ${item.fx.from} 披露，已按 ${item.fx.date} 汇率 ${fmt(item.fx.rate, 4)}${item.fx.src ? `（${fxSrcText(item.fx.src)}）` : ""} 折算为 ${item.ccy}`)
   const rf = riskFreeFor(item, riskFree)
   const basis = marketBasis(item)
 
@@ -254,7 +257,8 @@ export function deriveAutoFill(item: PrefillItem, riskFree: PrefillLibrary["risk
   if (item.ah) method.push({ label: "A+H", value: `财务数据、股本、β 与折现率同 A 股 ${item.ah.code}；H 股合理价 = A 股合理价 × 人民币兑港元 ${fmt(item.fx?.rate ?? 1, 4)}` })
 
   let status: AutoStatus = "ok", statusText = "已按公开财报自动估算，可逐项修改"
-  if (item.fin) { status = "financial"; statusText = `${item.org || "金融"}企业的现金流含存贷款、保费等业务资金，不适用 DCF；已改用 PB-ROE 模型（见下方「金融企业估值」），股息模型作对照` }
+  if (item.fxGap) { status = "incomplete"; statusText = `站内汇率表缺 ${item.fxGap} 汇率，财报金额无法按当日汇率折成报价币种；汇率补齐前不给自动估值` }
+  else if (item.fin) { status = "financial"; statusText = `${item.org || "金融"}企业的现金流含存贷款、保费等业务资金，不适用 DCF；已改用 PB-ROE 模型（见下方「金融企业估值」），股息模型作对照` }
   else if (adrBlocked) { status = "incomplete"; statusText = "存托凭证换算比例未知，不能把普通股口径的价值直接和 ADS 价格比较；补齐比例（ADS 当量股数）后再看结果" }
   else if (avgFcf == null || shares == null) { status = "incomplete"; statusText = "关键财报数据不全，已填入可取得的部分，请补齐后再看结果" }
   else if (debtMissing) { status = "incomplete"; statusText = debtMissing }
@@ -263,6 +267,9 @@ export function deriveAutoFill(item: PrefillItem, riskFree: PrefillLibrary["risk
   return { meta: { company: item.n, code: item.c, market: item.m, currency: item.ccy, baseYear: fyYear }, values, sources, status, statusText, notes, alternatives, method }
 }
 const num = (s: string | undefined) => s == null || s === "" ? null : Number(s)
+const FX_SRC_TEXT: Record<string, string> = { "cfets-ccpr": "人民币汇率中间价", ecb: "欧洲央行参考汇率", yahoo: "Yahoo 报价", "ecb-frankfurter": "欧洲央行参考汇率（兜底）" }
+/** 汇率来源短名：交叉汇率的多个来源用「、」连接 */
+const fxSrcText = (src: string) => src.split("+").map(s => FX_SRC_TEXT[s] ?? s).join("、")
 
 /** 按名称或代码搜索：精确代码优先，其次代码前缀、名称前缀，再次名称包含 */
 export function searchPrefill(items: PrefillItem[], query: string, limit = 8): PrefillItem[] {

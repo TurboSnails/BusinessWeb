@@ -7,6 +7,7 @@ import { CSI300_MEMBERS, CSI500_MEMBERS, CHINEXT_MEMBERS } from './indexMembersC
 import { SPX_MEMBERS, SPX_ASOF, SPX_SOURCE, SPX_SECTORS } from './sp500Members.mjs'
 import { MAP_SYMBOLS, buildMaps } from './usMaps.mjs'
 import { CSI300_INFO } from './heatmapCnHk.mjs'
+import { yahooBarDate } from '../scripts/lib/yahoo-bar-date.mjs'
 const TIMEOUT_MS = 12000
 const UA = { 'User-Agent': 'Mozilla/5.0' }
 
@@ -59,11 +60,10 @@ export function parseHomOwnBody(body, { pickOwn, cap }) {
     .map(p => [p.date, Number(p.value)])
     .sort((a, b) => a[0].localeCompare(b[0]))
   const weekly = weeklyLastOwn(daily)
-  const { points, warnings: jumpWarnings } = scrubWeeklyJumps(weekly)
-  if (points.length < 4) throw new Error('History of Market forwardOwn 不足')
+  // 跳变剔除改到 buildIndexSnapshot：须 spx/ndx/sox 同日齐跳才丢，单指数尖刺保留
+  if (weekly.length < 4) throw new Error('History of Market forwardOwn 不足')
   return {
-    points,
-    jumpWarnings,
+    points: weekly,
     source: HOM_OWN_SOURCE,
     from: HOM_OWN_FROM,
     license,
@@ -139,10 +139,46 @@ export function weeklyPoints(rows) {
 }
 
 /**
- * 周度 Forward PE 跳变门禁：单周相对前周 |Δ|≥threshold，且次周反向跳回 ≥0.7×threshold，视为源数据尖刺，丢掉中间周。
- * 例：2026-11-20 spx/ndx/sox 同跌约 12%、次周反弹——日频按周取末值时偶发坏点。
+ * 周度 Forward PE 尖刺候选日：相对前周 |Δ|≥threshold，且次周反向跳回 ≥0.7×threshold。
+ * 与 scrubWeeklyJumps 同一判定；单独导出以便跨指数求交集。
  */
-export function scrubWeeklyJumps(points, { threshold = 0.1 } = {}) {
+export function weeklyJumpDates(points, { threshold = 0.1 } = {}) {
+  const dates = new Set()
+  if (!Array.isArray(points) || points.length < 3) return dates
+  let prev = points[0]
+  for (let i = 1; i < points.length; i++) {
+    const cur = points[i]
+    const next = points[i + 1]
+    const chg = (cur[1] - prev[1]) / prev[1]
+    if (next && Math.abs(chg) >= threshold) {
+      const reb = (next[1] - cur[1]) / cur[1]
+      if (Math.sign(chg) !== Math.sign(reb) && Math.abs(reb) >= threshold * 0.7) {
+        dates.add(cur[0])
+        continue
+      }
+    }
+    prev = cur
+  }
+  return dates
+}
+
+/**
+ * 至少 minSeries 条序列同时出现的尖刺日（默认 3：spx/ndx/sox 齐跳才剔除）。
+ * 单指数独跳（如 sox 2026-11-06）视为真实波动，不进集合。
+ */
+export function sharedWeeklyJumpDates(seriesList, { threshold = 0.1, minSeries = 3 } = {}) {
+  if (!Array.isArray(seriesList) || seriesList.length < minSeries) return new Set()
+  const sets = seriesList.map(pts => weeklyJumpDates(pts, { threshold }))
+  const [first, ...rest] = sets
+  return new Set([...first].filter(d => rest.every(s => s.has(d))))
+}
+
+/**
+ * 周度 Forward PE 跳变门禁：丢掉尖刺周。
+ * onlyDates：若给出 Set，只剔除其中的候选日（生产路径用三指数交集）；缺省则剔除全部候选（单测 / 旧行为）。
+ * 例：2026-11-20 spx/ndx/sox 同跌约 12%、次周反弹——齐跳才丢；sox 独跳 11-06 保留。
+ */
+export function scrubWeeklyJumps(points, { threshold = 0.1, onlyDates = null } = {}) {
   if (!Array.isArray(points) || points.length < 3) return { points: points ?? [], warnings: [] }
   const keep = [points[0]]
   const warnings = []
@@ -154,8 +190,10 @@ export function scrubWeeklyJumps(points, { threshold = 0.1 } = {}) {
     if (next && Math.abs(chg) >= threshold) {
       const reb = (next[1] - cur[1]) / cur[1]
       if (Math.sign(chg) !== Math.sign(reb) && Math.abs(reb) >= threshold * 0.7) {
-        warnings.push(`${cur[0]} 周度值相对前周 ${(chg * 100).toFixed(1)}%、次周又 ${(reb * 100).toFixed(1)}%，疑似源数据异常，已跳过`)
-        continue
+        if (onlyDates == null || onlyDates.has(cur[0])) {
+          warnings.push(`${cur[0]} 周度值相对前周 ${(chg * 100).toFixed(1)}%、次周又 ${(reb * 100).toFixed(1)}%，疑似源数据异常，已跳过`)
+          continue
+        }
       }
     }
     keep.push(cur)
@@ -213,11 +251,16 @@ export function medianOf(rows, field) {
 
 export const round = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n
 
+/**
+ * 雅虎 chart → [[日期, 收盘]]。日期按交易所当地时间取（见 yahooBarDate）：月线标成当月 1 日（美股、港股、A 股一致），
+ * 末尾可能多一行当日最新价（标当天日期）；同月取最后一条由下游 monthlySeries 负责。
+ */
 export function parseMonthly(json) {
   const r = json.chart.result[0]
   const close = r.indicators.quote[0].close
-  const rows = r.timestamp.map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), close[i]]).filter(([, v]) => v !== null && Number.isFinite(v))
-  return { rows: rows.map(([d, v]) => [d, round(v, 2)]), latestTime: r.meta.regularMarketTime ?? null }
+  const rows = r.timestamp.map((t, i) => [yahooBarDate(t, r.meta), close[i]]).filter(([, v]) => v !== null && Number.isFinite(v))
+  const latestTime = r.meta.regularMarketTime ?? null
+  return { rows: rows.map(([d, v]) => [d, round(v, 2)]), latestTime, latestDate: latestTime ? yahooBarDate(latestTime, r.meta) : null }
 }
 
 // 注意：range=max 时雅虎会把月线悄悄合并成季线，所以用 period1/period2 取真正的月线
@@ -235,7 +278,7 @@ export async function fetchTencentMonthly(code) {
   const k = (await res.json()).data?.[code]
   const raw = k?.month ?? k?.qfqmonth ?? []
   const rows = raw.map(r => [r[0], round(Number(r[2]), 2)]).filter(([, v]) => Number.isFinite(v) && v > 0)
-  return { rows, latestTime: null }
+  return { rows, latestTime: null, latestDate: null }
 }
 
 /** 近 N 年日收盘，用来把半年一个点的参考序列估算成每天一个点 */
@@ -279,9 +322,9 @@ export async function buildIndexSnapshot(previous = null) {
   await Promise.all(INDEXES.map(async ix => {
     const old = previous?.indexes?.[ix.key]
     try {
-      const { rows, latestTime } = ix.tencent ? await fetchTencentMonthly(ix.tencent) : await fetchMonthly(ix.symbol)
+      const { rows, latestDate } = ix.tencent ? await fetchTencentMonthly(ix.tencent) : await fetchMonthly(ix.symbol)
       if (rows.length < 24) throw new Error('历史数据不足')
-      const date = latestTime ? new Date(latestTime * 1000).toISOString().slice(0, 10) : rows[rows.length - 1][0]
+      const date = latestDate ?? rows[rows.length - 1][0]
       out[ix.key] = { symbol: ix.symbol, name: ix.name, group: ix.group, note: ix.note, links: ix.links, priceSource: ix.tencent ? '腾讯证券指数月线（不含分红）' : 'Yahoo Finance 指数月线（不含分红）', latest: { date, value: rows[rows.length - 1][1] }, monthly: rows, fpe: old?.fpe ?? [] }
     } catch (e) {
       warnings.push(`${ix.name}：${e instanceof Error ? e.message : '拉取失败'}${old ? '，沿用旧数据' : ''}`)
@@ -316,26 +359,38 @@ export async function buildIndexSnapshot(previous = null) {
   } catch (e) {
     warnings.push(`热力图（全球 / ETF）：${e instanceof Error ? e.message : '拉取失败'}${maps ? '，沿用旧数据' : ''}`)
   }
+  /** @type {Record<string, Awaited<ReturnType<typeof fetchHistoryOfMarketOwn>>>} */
+  const fetchedOwn = {}
   for (const key of Object.keys(HOM)) {
     if (!out[key]) continue
     // 授权终端序列一律不写进 ref；旧快照里的 HOM 授权 ref 也不再沿用
     if (out[key].ref?.source === HOM_LICENSED_REF_SOURCE || previous?.indexes?.[key]?.ref?.source === HOM_LICENSED_REF_SOURCE) delete out[key].ref
     try {
-      const own = await fetchHistoryOfMarketOwn(key)
-      for (const w of own.jumpWarnings ?? []) warnings.push(`${out[key].name} 自算 Forward PE：${w}`)
-      out[key].refOwn = {
-        source: own.source,
-        points: own.points,
-        from: own.from,
-        license: own.license,
-        licenseException: own.licenseException,
-        method: own.method,
-        ...(own.updated ? { updated: own.updated } : {}),
-      }
+      fetchedOwn[key] = await fetchHistoryOfMarketOwn(key)
     } catch (e) {
       const prevOwn = previous?.indexes?.[key]?.refOwn
       warnings.push(`${out[key].name} 自算 Forward PE：${e instanceof Error ? e.message : '拉取失败'}${prevOwn ? '，沿用旧数据' : ''}`)
       if (prevOwn) out[key].refOwn = prevOwn
+    }
+  }
+  const dropDates = sharedWeeklyJumpDates(Object.values(fetchedOwn).map(o => o.points))
+  for (const [key, own] of Object.entries(fetchedOwn)) {
+    const { points, warnings: jumpWarnings } = scrubWeeklyJumps(own.points, { onlyDates: dropDates })
+    for (const w of jumpWarnings) warnings.push(`${out[key].name} 自算 Forward PE：${w}`)
+    if (points.length < 4) {
+      const prevOwn = previous?.indexes?.[key]?.refOwn
+      warnings.push(`${out[key].name} 自算 Forward PE：齐跳过滤后点数不足${prevOwn ? '，沿用旧数据' : ''}`)
+      if (prevOwn) out[key].refOwn = prevOwn
+      continue
+    }
+    out[key].refOwn = {
+      source: own.source,
+      points,
+      from: own.from,
+      license: own.license,
+      licenseException: own.licenseException,
+      method: own.method,
+      ...(own.updated ? { updated: own.updated } : {}),
     }
   }
   for (const [key, code] of Object.entries(CSINDEX_PE)) {

@@ -134,7 +134,7 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 
 已有 GitHub Actions：公司库行情与宏观快照工作日美股收盘后 **UTC 22:00**（`company-refresh.yml`／`macro-snapshot.yml`，由 Vercel Cron 准点触发，见下文「Vercel Cron 准点触发」）；DCF 预填库每日两次（`dcf-prefill.yml`）；每日分析工作日北京时间 **16 点、18 点**（Vercel Cron；GitHub 排程 15:35、17:10 兜底）；国家队每周一 **10:30**。配置见 [.github/workflows](../.github/workflows)。任务存在不等于已经成功运行。
 
-**数据新鲜度巡检**（2026-11-14 新增，`data-freshness.yml`，每日 UTC 23:20＋手动）：起因是 2026-11-12 `company-refresh.yml` 因价格耦合测试失败、`daily-analysis-snapshot.yml` 因排程迟到约 8.5 小时没拿到当日收盘快照而空跑，均无人察觉。巡检读各文件内的观测日期（公司 `价格锚点`、行情快照 `date`、林奇 `peAsOf`、估值覆盖层记录 `price.date`、每日分析 `dataDate`、宏观逐指标（直接调用 `quality.ts`）、周期事实 `observationDate`、指数、股债利差、ETF 技术面、国家队报告期、DCF `pxDate`／无风险利率），按市场交易日（`scripts/lib/trading-calendar.mjs`：A 股含上交所 2026 休市、美股含 NYSE 2026 假期、港股含港交所 2025–2027 全日休市；半日市仍算交易日）推算「应已落地」的最近交易日。主要阈值：日频行情 >3 个交易日；每日分析落后 1 个交易日或近 10 个交易日有缺档；周期日频事实 >5 个交易日；周度 >10 天；月末 >45 天；国家队按披露截止日 +14 天。另用 `gh` 汇总各定时工作流最近结论与排程延迟（近 10 次中位／最大），最近完成的运行失败或工作流被停用也告警。有告警时创建／更新唯一的「数据新鲜度告警」issue（标签 `data-freshness`，告警项变化才追加评论），恢复后自动评论并关闭；不提交报告文件。
+**数据新鲜度巡检**（2026-11-14 新增，`data-freshness.yml`，每日 UTC 23:20＋手动）：起因是 2026-11-12 `company-refresh.yml` 因价格耦合测试失败、`daily-analysis-snapshot.yml` 因排程迟到约 8.5 小时没拿到当日收盘快照而空跑，均无人察觉。巡检读各文件内的观测日期（公司 `价格锚点`、行情快照 `date`、林奇 `peAsOf`、估值覆盖层记录 `price.date`、每日分析 `dataDate`、宏观逐指标（直接调用 `quality.ts`）、周期事实 `observationDate`、指数、股债利差、ETF 技术面、国家队报告期、DCF `pxDate`／无风险利率），按市场交易日（`scripts/lib/trading-calendar.mjs`：A 股含上交所 2026 + 国务院 2027 放假区间、美股含 NYSE 2026–2027、港股含港交所 2025–2027 全日休市；半日市仍算交易日）推算「应已落地」的最近交易日。每年 12 月若下一年假期未录入，巡检出 `calendar.coverage.*` 提示（warn，不告警），避免跨年后静默把公休当交易日。主要阈值：日频行情 >3 个交易日；每日分析落后 1 个交易日或近 10 个交易日有缺档；周期日频事实 >5 个交易日；周度 >10 天；月末 >45 天；国家队按披露截止日 +14 天。另用 `gh` 汇总各定时工作流最近结论与排程延迟（近 10 次中位／最大），最近完成的运行失败或工作流被停用也告警。有告警时创建／更新唯一的「数据新鲜度告警」issue（标签 `data-freshness`，告警项变化才追加评论），恢复后自动评论并关闭；不提交报告文件。
 
 2026-10-23 观察：`company-refresh.yml` 的行情步骤自 2026-10-20 起没有产出可提交的新值（远端四市场报价停滞于 10-19／10-20），而每日分析、DCF 预填、周期复盘仍持续提交。工作流的发布步骤排在 `npx vitest run src/data` 之后，验证失败即不提交；本轮修复的 4 处价格强耦合断言原先会在价格漂移后让该步骤失败。根因需 `gh` 登录后查运行日志；若确认为采集步骤失败，可先给工作流补 `SSL_CERT_FILE=$(uvx --python 3.12 --from yfinance-mcp-server==1.0.4 python -c "import certifi;print(certifi.where())")` 再重跑。
 
@@ -153,10 +153,11 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 | `0 22 * * 1-5` | `company-refresh.yml` | 纽约 17:00（冬令时）／18:00（夏令时） | 美股 16:00 收盘后，三地市场当天都已收盘；冬令时收盘是 21:00 UTC，所以不用 21 点档 |
 | `0 22 * * 1-5` | `macro-snapshot.yml` | 同上 | 宏观温度日频指标（VIX/利率/HY/Put/Call 等）阈值约 7 天；周更会过期。与行情刷新同窗，GitHub 兜底 `30 22 * * 1-5`，周六 `0 6 * * 6` 再补一轮 |
 | `0 8 * * 1-5` | `etf-timing-shadow.yml` | 北京 16:00–16:59 | A 股收盘后记录择时影子运行并刷新 `public/data/etf-timing.json`；次日早上的择时观察邮件读取它（GitHub 兜底 `45 8 * * 1-5`） |
+| `0 2 * * 1-5` | `fx-rates.yml` | 北京 10:00–10:59 | 人民币汇率中间价 9:15 公布之后刷新统一汇率表 `public/data/fx.json`（唯一生产者，2026-12-01 从 `company-refresh` 移出）；当天北京 15:35 起的同花顺 AH 溢价与 UTC 09:30 的 DCF 预填按行情日读它，汇率落后会把产物标 partial（GitHub 兜底 `40 1 * * 1-5`） |
 
 未纳入：`dcf-prefill`（基本面按周、价格不要求当日）、`market-cycle`（每日两次增量采集，美股成分股宽度另有盘后排程）、`national-team`（每周）、`data-freshness`（按实际运行时刻推算，迟到不误报）。
 
-**Hobby 计划限制**（[官方](https://vercel.com/docs/cron-jobs/usage-and-pricing)）：每个 cron 每天最多一次（更频繁的表达式会让部署失败）；只保证在指定的**那个小时内**触发（`0 8` 可能是 08:00–08:59 任一时刻），所以上表按「整小时窗口都可接受」选档、分钟一律写 0。Pro 计划精确到分钟。每项目 100 个 cron，本项目用 11 个（8 条派发工作流 + 候选池每日提醒邮件 + 每周变化摘要 + ETF 择时观察邮件）。Vercel 不重试失败的调用，也可能偶尔重复调用；cron 只在 Production 部署上运行。
+**Hobby 计划限制**（[官方](https://vercel.com/docs/cron-jobs/usage-and-pricing)）：每个 cron 每天最多一次（更频繁的表达式会让部署失败）；只保证在指定的**那个小时内**触发（`0 8` 可能是 08:00–08:59 任一时刻），所以上表按「整小时窗口都可接受」选档、分钟一律写 0。Pro 计划精确到分钟。每项目 100 个 cron，本项目用 12 个（9 条派发工作流 + 候选池每日提醒邮件 + 每周变化摘要 + ETF 择时观察邮件）。Vercel 不重试失败的调用，也可能偶尔重复调用；cron 只在 Production 部署上运行。
 
 **重复运行的处理**（GitHub `schedule` 保留为兜底，未删除）：
 
@@ -185,7 +186,7 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
      ```
 4. **重新部署 Production**：环境变量只对之后的部署生效。推送含本改动的提交到 `main`，或 Vercel → Deployments → 最新 Production → ⋯ → Redeploy。
 5. **验证**：
-   - Vercel → 项目 → **Schedules → Cron Jobs**（旧界面为 Settings → Cron Jobs）应列出 5 个 `/api/market-data/cron-dispatch?workflow=…`；对 `company-refresh.yml` 那条点 **Run**（盘中手动运行会取到盘中价，可以改选 `spread-snapshot.yml` 验证），再点 **View Logs**，应看到 200 和 `[cron-dispatch] … 已派发`，或 `跳过：…`。
+   - Vercel → 项目 → **Schedules → Cron Jobs**（旧界面为 Settings → Cron Jobs）应列出 9 个 `/api/market-data/cron-dispatch?workflow=…`（含 2026-12 新增的 `fx-rates.yml`）；对 `company-refresh.yml` 那条点 **Run**（盘中手动运行会取到盘中价，可以改选 `spread-snapshot.yml` 验证），再点 **View Logs**，应看到 200 和 `[cron-dispatch] … 已派发`，或 `跳过：…`。
    - GitHub → Actions → 对应工作流应出现一条 Event 为 **workflow_dispatch** 的运行（`gh run list --workflow spread-snapshot.yml --limit 3` 的 EVENT 列）。
    - 命令行自测：`curl -s -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.vercel.app/api/market-data/cron-dispatch?workflow=spread-snapshot.yml"`；不带头应返回 401。
    - 排错：401 = `CRON_SECRET` 不一致或部署早于设置（重新部署）；503 = 变量没配到 Production；502 + `HTTP 401/403/404` = PAT 过期、权限不足或没选中本仓库。
