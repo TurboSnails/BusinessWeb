@@ -1,6 +1,7 @@
 // 美银临界压力信号复刻（scripts/lib/stress-signal.mjs）的快速单元测试：小规模合成数据，不联网、不读原始文件。
 // 与 Python 参考实现的逐日核对见 docs/research/bofa-css-2026-12-01/parity.mjs（本机跑，不进 CI）。
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { envelopeFor } from './lib/dataset-specs.mjs'
@@ -8,6 +9,11 @@ import {
   COMPONENTS, SINCE, weeklyHistory, alignToAxis, buildForward, buildPayload, computeStressSignal, episodesOf, expandingStd, expandingZ,
   forwardReturn, forwardViolations, tenMonthTrendOk, parseCboeCsv, parseFredCsv, parseOfrCsv, parseYahooChart, realizedVol, rollingStd, shareSeries,
 } from './lib/stress-signal.mjs'
+import {
+  ESTR_TO_EONIA, ICI_LAG_DAYS, V2_COMPONENTS, buildV2Payload, computeStressSignalV2, moneyFundFlowV2, parseBundesbankCsv, parseEcbCsv,
+  parseIciRetail, parseStoxxTxt, shareFromDelta,
+} from './lib/stress-signal.mjs'
+import { excelSerialToIso, readXls } from './lib/xls-lite.mjs'
 
 const close = (a, b, eps = 1e-12) => assert.ok(Math.abs(a - b) <= eps, `${a} ≠ ${b}`)
 
@@ -207,6 +213,16 @@ test('仓库里的 stress-signal.json：外壳合规，读数与规则自洽，�
   assert.ok(body.history.length > 1800 && body.history[0][0] >= '1990-01-01')
   assert.equal(body.history.at(-1)[0], body.latest.date)
   assert.ok(body.forward.every(r => r.start >= body.since))
+  // 扩充版 v2（L-124，参考读数）：与 v1 同一天、28 项、读数自洽
+  assert.ok(body.v2, '缺 v2')
+  assert.equal(body.v2.latest.date, body.latest.date)
+  assert.equal(body.v2.rule.components, 28)
+  assert.equal(body.v2.components.length, 28)
+  assert.equal(body.v2.latest.hits, body.v2.latest.hitNames.length)
+  assert.ok(body.v2.latest.n >= 8)
+  assert.ok(Math.abs(body.v2.latest.share - body.v2.latest.hits / body.v2.latest.n) < 1e-4)
+  assert.equal(body.v2.history.at(-1)[0], body.latest.date)
+  assert.ok(body.v2.episodes.length >= 40)
 })
 
 test('L-121 V2 十个月均线：上月月均价对最近 10 个完整月平均；不足 10 个月为 null', () => {
@@ -227,4 +243,227 @@ test('forward 行带 trendOk，冻结后被改写会报', () => {
   const prev = [{ start: '2027-01-05', seenOn: '2027-01-05', share: 0.41, n: 21, hits: [], entry: '2027-01-06', trendOk: true, r21: null, r63: null }]
   const next = [{ ...prev[0], trendOk: false }]
   assert.deepEqual(forwardViolations(prev, next), ['forward 2027-01-05.trendOk'])
+})
+
+// ================================================================ 扩充版 v2（L-124）
+
+// ---- FIXTURE START
+/** 确定性的合成输入：所有 v1 来源（可选 v2 来源），约 900 个工作日，第 760 天起一段压力冲击 */
+function fixtureSrc({ withV2 = false } = {}) {
+  const axis = []
+  for (let t = Date.parse('1988-01-04T00:00:00Z'); axis.length < 900; t += 864e5) {
+    const d = new Date(t)
+    if (d.getUTCDay() !== 0 && d.getUTCDay() !== 6) axis.push(d.toISOString().slice(0, 10))
+  }
+  let seed = 20261201
+  const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648 - 0.5 }
+  const shock = i => (i >= 760 && i < 790 ? (i - 760) / 30 : i >= 790 && i < 820 ? (820 - i) / 30 : 0)
+  /** 价格类：几何随机游走，冲击期波动放大、价格下跌 */
+  const price = (base, vol, sign = -1) => {
+    let p = base
+    return { d: axis, v: axis.map((_, i) => { p *= Math.exp(vol * (1 + 4 * shock(i)) * rand() * 2 + sign * 0.004 * shock(i)); return Number(p.toFixed(6)) }) }
+  }
+  /** 水平类：均值回复，冲击期抬升 */
+  const level = (base, amp, up) => ({ d: axis, v: axis.map((_, i) => Number((base + amp * Math.sin(i / 37) + amp * 0.3 * rand() + up * shock(i)).toFixed(6))) })
+  const src = {
+    yahoo: {
+      acwi: price(100, 0.008), n225: price(20000, 0.012), hsi: price(9000, 0.013), ftse: price(1800, 0.009), gdaxi: price(1000, 0.011),
+      gold: price(400, 0.009, 1), copper: price(1, 0.012), eem: price(30, 0.014), vwehx: price(7, 0.003), vfitx: price(10, 0.002, 1),
+      vix: level(18, 3, 25), vix3m: level(20, 2, 12),
+    },
+    fred: {
+      DGS10: level(8, 0.4, 0.8), DEXJPUS: price(130, 0.006), DEXUSEU: price(1.1, 0.005), DEXUSUK: price(1.6, 0.005), DCOILWTICO: price(18, 0.02),
+      BAA10Y: level(2, 0.2, 1.5), AAA10Y: level(1, 0.1, 0.4), TEDRATE: level(0.6, 0.1, 1), DTB3: level(6, 0.3, -1), DCPF3M: level(6.4, 0.3, 0.2),
+      DFF: level(6.5, 0.3, 0), DEXUSAL: price(0.7, 0.007), WRMFNS: price(300, 0.004, 1),
+    },
+    cboe: { VIX: level(18, 3, 25), SKEW: level(120, 4, 10) },
+    ofr: level(0, 0.5, 4),
+  }
+  if (withV2) {
+    src.v2 = {
+      yahoo: { move: level(100, 10, 60), nkvi: level(22, 3, 20) },
+      cboe: { OVX: level(35, 5, 30), GVZ: level(18, 2, 10), VXEEM: level(25, 3, 20), VXFXI: level(28, 3, 20) },
+      stoxx: level(22, 3, 25), bbk: level(6, 0.3, 0.6),
+      ecb: { yc10all: level(5, 0.3, 1.2), yc10aaa: level(4.5, 0.3, 0.1), yc3maaa: level(3, 0.2, -0.8), eonia: level(3.2, 0.2, 0), estr: null },
+      ici: { d: axis.filter((_, i) => i % 5 === 2), v: axis.filter((_, i) => i % 5 === 2).map((_, k) => 2800000 + 1000 * k) },
+    }
+  }
+  return src
+}
+// ---- FIXTURE END
+
+/** 冻结提交 19a080528 的 v1 代码对 fixtureSrc() 的 buildPayload 输出（JSON.stringify）的 sha256：v1 逐字节不变 */
+const V1_GOLDEN_SHA256 = '357757a11f9fab0a5f65ab69944cbf67723bd2052b7a261e05f21c1ecbc27483'
+const v1Payload = src => buildPayload({ res: computeStressSignal(src), previous: null, sources: [], generatedAt: '2026-12-01T00:00:00.000Z' })
+const sha = obj => createHash('sha256').update(JSON.stringify(obj)).digest('hex')
+
+test('v2 不动 v1：固定输入上 v1 载荷与冻结版本逐字节相同；有没有 v2 来源都一样', () => {
+  assert.equal(sha(v1Payload(fixtureSrc())), V1_GOLDEN_SHA256)
+  const src = fixtureSrc({ withV2: true })
+  const res = computeStressSignal(src)
+  computeStressSignalV2(src, res) // 算 v2 不改 v1 结果对象
+  assert.equal(sha(buildPayload({ res, previous: null, sources: [], generatedAt: '2026-12-01T00:00:00.000Z' })), V1_GOLDEN_SHA256)
+})
+
+test('v2：28 项，每项一票；隐含波动在 Δ10 层拼接，读数与规则自洽', () => {
+  const src = fixtureSrc({ withV2: true })
+  const v1 = computeStressSignal(src)
+  const v2 = computeStressSignalV2(src, v1)
+  assert.equal(V2_COMPONENTS.length, 28)
+  assert.equal(v2.items.length, 28)
+  const last = v2.axis.length - 1
+  const p = buildV2Payload(v2, [{ id: 'stoxx:V2TX', ok: true, last: v2.axis[last] }])
+  assert.equal(p.rule.components, 28)
+  assert.equal(p.rule.threshold, 0.4)
+  assert.equal(p.latest.n, 28) // 合成数据在 1991 年前结束，TED 也有读数
+  assert.equal(p.latest.hits, p.latest.hitNames.length)
+  assert.ok(Math.abs(p.latest.share - p.latest.hits / p.latest.n) < 1e-4)
+  assert.ok(p.history.length > 50 && p.history.every(r => r.length === 3))
+  // 拼接：R5 有 VSTOXX 时用它的 Δ10，与直接算的一致
+  const r5 = v2.items.find(c => c.id === 'R5')
+  assert.equal(r5.usedImplied[last], 1)
+  const z = expandingZ(alignToAxis(src.v2.stoxx, v2.axis))
+  close(r5.d10[last], z[last] - z[last - 10])
+  // 没有隐含波动的分项与 v1 的 Δ10 一致
+  const k = v1.components.findIndex(c => c.id === 'R4')
+  close(v2.items.find(c => c.id === 'R4').d10[last], v1.z[k][last] - v1.z[k][last - 10])
+  // 计数规则与 v1 shareSeries 相同（喂 v1 的 z 时结果一致）
+  const viaDelta = shareFromDelta(v1.z.map(col => Float64Array.from(col, (v, i) => (i < 10 ? NaN : v - col[i - 10]))))
+  assert.deepEqual(Array.from(viaDelta.n), Array.from(v1.n))
+  assert.deepEqual(Array.from(viaDelta.share).map(x => (Number.isNaN(x) ? null : x)), Array.from(v1.share).map(x => (Number.isNaN(x) ? null : x)))
+})
+
+test('v2：来源失败只让对应分项缺失（隐含波动失败退回已实现），v1 不受影响', () => {
+  const src = fixtureSrc({ withV2: true })
+  src.v2.stoxx = null
+  src.v2.bbk = null
+  src.v2.ecb.yc10all = null
+  const v1 = computeStressSignal(src)
+  const v2 = computeStressSignalV2(src, v1)
+  const last = v2.axis.length - 1
+  const r5 = v2.items.find(c => c.id === 'R5')
+  assert.equal(r5.usedImplied[last], 0)
+  const k = v1.components.findIndex(c => c.id === 'R5')
+  close(r5.d10[last], v1.z[k][last] - v1.z[k][last - 10]) // 退回 DAX 已实现波动
+  const p = buildV2Payload(v2)
+  const byId = Object.fromEntries(p.components.map(c => [c.id, c]))
+  assert.equal(byId.R5.status, 'ok')
+  assert.equal(byId.R5.implied, false)
+  assert.equal(byId.R14.status, 'failed')
+  assert.equal(byId.C4.status, 'failed')
+  assert.ok(p.latest.missingNames.includes('德债 10 年利率波动'))
+  assert.equal(sha(buildPayload({ res: v1, previous: null, sources: [], generatedAt: '2026-12-01T00:00:00.000Z' })), V1_GOLDEN_SHA256)
+  // 完全没有 v2 来源：v2 只剩 v1 那些分项与 S4 / S5（都来自 FRED），照样能算
+  const bare = fixtureSrc()
+  const v2b = computeStressSignalV2(bare, computeStressSignal(bare))
+  assert.ok(Number.isFinite(v2b.share[last]))
+  assert.equal(buildV2Payload(v2b).components.find(c => c.id === 'S5').status, 'ok')
+})
+
+test('v2 解析：ECB csvdata、德国央行、STOXX、ICI 表', () => {
+  const ecb = 'KEY,FREQ,TIME_PERIOD,OBS_VALUE,TITLE\nYC.B,B,2026-11-26,3.9,"a, b"\nYC.B,B,2026-11-27,,"x"\nYC.B,B,2026-11-30,3.95,"c"\n'
+  assert.deepEqual(parseEcbCsv(ecb), { d: ['2026-11-26', '2026-11-30'], v: [3.9, 3.95] })
+  assert.throws(() => parseEcbCsv('<html>'), /ECB/)
+  const bbk = '"",BBSIS.D.I.ZST,BBSIS.D.I.ZST_FLAGS\n"",Term structure,\nunit,Prozent,\n2026-11-28,.,No value available\n2026-11-27,2.71,\n2026-11-30,2.74,\n'
+  assert.deepEqual(parseBundesbankCsv(bbk), { d: ['2026-11-27', '2026-11-30'], v: [2.71, 2.74] })
+  assert.throws(() => parseBundesbankCsv('<html>'), /德国央行/)
+  assert.deepEqual(parseStoxxTxt('Date;Symbol;Indexvalue\n27.11.2026;V2TX;19.5\n30.11.2026;V2TX;20.989\n'), { d: ['2026-11-27', '2026-11-30'], v: [19.5, 20.989] })
+  const sheets = [{
+    name: 'Public Report',
+    rows: [
+      ['Investment Company Institute'],
+      ['DATE', 'TOTAL - ALL MONEY MARKET FUNDS', null, null, 'RETAIL MONEY MARKET FUNDS'],
+      [null, '# Classes', 'TNA', null, '# Classes', 'TNA'],
+      ['07/15/2026 ', 993, 7883315, null, 472, 3084210],
+      [46225, 993, 7860746, null, 472, 3083835],
+      ['note', 1, 2, null, 3, 4],
+    ],
+  }]
+  assert.deepEqual(parseIciRetail(sheets), { d: ['2026-07-15', '2026-07-22'], v: [3084210, 3083835] })
+  assert.equal(excelSerialToIso(46225), '2026-07-22')
+})
+
+test('v2 W1：WRMFNS 4 周变化率晚 7 天已知；其最后观测日之后接 ICI 自身 4 周变化率，晚 2 天已知', () => {
+  const wr = { d: ['2026-10-05', '2026-10-12', '2026-10-19', '2026-10-26', '2026-11-02'], v: [100, 101, 102, 103, 104] }
+  const ici = { d: ['2026-10-07', '2026-10-14', '2026-10-21', '2026-10-28', '2026-11-04', '2026-11-11'], v: [200, 202, 204, 206, 208, 210] }
+  const w = moneyFundFlowV2(wr, ici)
+  assert.equal(ICI_LAG_DAYS, 2)
+  assert.deepEqual(w.d, ['2026-11-06', '2026-11-09', '2026-11-13'])
+  close(w.v[0], (208 / 200 - 1) * 100) // ICI 11-04（晚于 WRMFNS 最后 11-02）+2 天
+  close(w.v[1], (104 / 100 - 1) * 100) // WRMFNS 11-02 +7 天
+  close(w.v[2], (210 / 202 - 1) * 100)
+  assert.deepEqual(moneyFundFlowV2(null, ici).d, ['2026-11-06', '2026-11-13'])
+  assert.equal(ESTR_TO_EONIA, 0.085)
+})
+
+/** 手搓一个最小 .xls（OLE 复合文档 + BIFF8）：SST 里一个字符串跨 CONTINUE，含 LABELSST / NUMBER / RK / MULRK，流 ≥ 4096 字节走普通 FAT */
+function tinyXls() {
+  const rec = (type, data) => { const h = Buffer.alloc(4); h.writeUInt16LE(type, 0); h.writeUInt16LE(data.length, 2); return Buffer.concat([h, data]) }
+  const u16 = n => { const b = Buffer.alloc(2); b.writeUInt16LE(n); return b }
+  const u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n >>> 0); return b }
+  const f64 = n => { const b = Buffer.alloc(8); b.writeDoubleLE(n); return b }
+  const str16 = s => Buffer.concat([u16(s.length), Buffer.from([0]), Buffer.from(s, 'latin1')])
+  // SST：'DATE'、'TNA'、'07/15/2026 '、'RETAIL MONEY MARKET FUNDS'（后半段放进 CONTINUE，CONTINUE 开头 1 字节编码标志）
+  const long = 'RETAIL MONEY MARKET FUNDS'
+  const sstHead = Buffer.concat([u32(4), u32(4), str16('DATE'), str16('TNA'), str16('07/15/2026 '), u16(long.length), Buffer.from([0]), Buffer.from(long.slice(0, 10), 'latin1')])
+  const cont = Buffer.concat([Buffer.from([0]), Buffer.from(long.slice(10), 'latin1')])
+  const labelsst = (r, c, i) => rec(0x00fd, Buffer.concat([u16(r), u16(c), u16(0), u32(i)]))
+  const rkInt = n => (n << 2) | 2
+  const sheet = Buffer.concat([
+    rec(0x0809, Buffer.alloc(16)),
+    labelsst(0, 0, 0), labelsst(0, 2, 3), labelsst(1, 3, 1),
+    labelsst(2, 0, 2), rec(0x0203, Buffer.concat([u16(2), u16(3), u16(0), f64(3084210)])),
+    rec(0x0203, Buffer.concat([u16(3), u16(0), u16(0), f64(46225)])), rec(0x027e, Buffer.concat([u16(3), u16(3), u16(0), u32(rkInt(3083835))])),
+    rec(0x0203, Buffer.concat([u16(4), u16(0), u16(0), f64(46232)])),
+    rec(0x00bd, Buffer.concat([u16(4), u16(2), u16(0), u32(rkInt(7)), u16(0), u32(rkInt(3090000)), u16(3)])),
+    rec(0x000a, Buffer.alloc(0)),
+  ])
+  const sheetName = 'Public Report'
+  const globalsWithout = pos => Buffer.concat([
+    rec(0x0809, Buffer.alloc(16)),
+    rec(0x0085, Buffer.concat([u32(pos), Buffer.from([0, 0, sheetName.length, 0]), Buffer.from(sheetName, 'latin1')])),
+    rec(0x00fc, sstHead), rec(0x003c, cont),
+    rec(0x000a, Buffer.alloc(0)),
+  ])
+  const globals = globalsWithout(globalsWithout(0).length)
+  const pad = rec(0x1234, Buffer.alloc(4500)) // 未知记录：让流超过 4096 字节
+  const wb = Buffer.concat([globals, sheet, pad])
+  const SEC = 512
+  const nWb = Math.ceil(wb.length / SEC)
+  const header = Buffer.alloc(SEC, 0)
+  Buffer.from('d0cf11e0a1b11ae1', 'hex').copy(header, 0)
+  header.writeUInt16LE(0x3e, 0x18); header.writeUInt16LE(3, 0x1a); header.writeUInt16LE(0xfffe, 0x1c)
+  header.writeUInt16LE(9, 0x1e); header.writeUInt16LE(6, 0x20)
+  header.writeUInt32LE(1, 0x2c); header.writeUInt32LE(1, 0x30); header.writeUInt32LE(4096, 0x38)
+  header.writeUInt32LE(0xfffffffe, 0x3c); header.writeUInt32LE(0, 0x40); header.writeUInt32LE(0xfffffffe, 0x44); header.writeUInt32LE(0, 0x48)
+  for (let i = 0; i < 109; i += 1) header.writeUInt32LE(i === 0 ? 0 : 0xffffffff, 0x4c + i * 4)
+  const fat = Buffer.alloc(SEC, 0xff)
+  fat.writeUInt32LE(0xfffffffd, 0); fat.writeUInt32LE(0xfffffffe, 4)
+  for (let k = 0; k < nWb; k += 1) fat.writeUInt32LE(k === nWb - 1 ? 0xfffffffe : 3 + k, (2 + k) * 4)
+  const dir = Buffer.alloc(SEC, 0)
+  const entry = (off, name, type, start, size) => {
+    Buffer.from(`${name}\0`, 'utf16le').copy(dir, off)
+    dir.writeUInt16LE((name.length + 1) * 2, off + 0x40); dir.writeUInt8(type, off + 0x42)
+    dir.writeUInt32LE(0xffffffff, off + 0x44); dir.writeUInt32LE(0xffffffff, off + 0x48); dir.writeUInt32LE(type === 5 ? 1 : 0xffffffff, off + 0x4c)
+    dir.writeUInt32LE(start, off + 0x74); dir.writeUInt32LE(size, off + 0x78)
+  }
+  entry(0, 'Root Entry', 5, 0xfffffffe, 0)
+  entry(128, 'Workbook', 2, 2, wb.length)
+  const body = Buffer.alloc(nWb * SEC, 0)
+  wb.copy(body)
+  return Buffer.concat([header, fat, dir, body])
+}
+
+test('xls-lite：读 OLE 复合文档里的 BIFF8 工作表（SST 跨 CONTINUE、LABELSST、NUMBER、RK、MULRK）', () => {
+  const sheets = readXls(tinyXls())
+  assert.equal(sheets.length, 1)
+  assert.equal(sheets[0].name, 'Public Report')
+  const rows = sheets[0].rows
+  assert.equal(rows[0][2], 'RETAIL MONEY MARKET FUNDS')
+  assert.equal(rows[1][3], 'TNA')
+  assert.deepEqual([rows[2][0], rows[2][3]], ['07/15/2026 ', 3084210])
+  assert.deepEqual([rows[3][0], rows[3][3]], [46225, 3083835])
+  assert.deepEqual([rows[4][2], rows[4][3]], [7, 3090000])
+  assert.deepEqual(parseIciRetail(sheets), { d: ['2026-07-15', '2026-07-22', '2026-07-29'], v: [3084210, 3083835, 3090000] })
+  assert.throws(() => readXls(Buffer.from('not an xls file at all, definitely not')), /复合文档/)
 })

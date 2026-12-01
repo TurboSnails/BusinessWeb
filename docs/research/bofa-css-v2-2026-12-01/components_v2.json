@@ -1,0 +1,838 @@
+{
+ "spec": "SPEC.md",
+ "cutoff": "2026-11-30",
+ "axis": [
+  "1988-01-04",
+  "2026-11-30"
+ ],
+ "components": [
+  {
+   "id": "R1",
+   "name": "VIX",
+   "base": "R1",
+   "implied": null,
+   "first": "1990-01-02",
+   "last": "2026-11-30",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1991-12-20"
+  },
+  {
+   "id": "R2",
+   "name": "日经波动",
+   "base": "R2",
+   "implied": "日经 VI",
+   "first": "1970-02-04",
+   "last": "2026-12-01",
+   "impliedFirst": "2018-01-22",
+   "impliedLast": "2026-12-01",
+   "impliedTakesOver": "2020-02-06",
+   "impliedShareOfDaysSince": 1,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "R3",
+   "name": "恒指波动",
+   "base": "R3",
+   "implied": "VXFXI",
+   "first": "1987-02-03",
+   "last": "2026-12-01",
+   "impliedFirst": "2011-03-16",
+   "impliedLast": "2026-11-30",
+   "impliedTakesOver": "2013-04-01",
+   "impliedShareOfDaysSince": 0.7361,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "R4",
+   "name": "富时已实现波动",
+   "base": "R4",
+   "implied": null,
+   "first": "1984-02-01",
+   "last": "2026-11-30",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "R5",
+   "name": "欧洲股市波动",
+   "base": "R5",
+   "implied": "VSTOXX",
+   "first": "1988-02-01",
+   "last": "2026-11-30",
+   "impliedFirst": "1999-01-04",
+   "impliedLast": "2026-11-30",
+   "impliedTakesOver": "2000-12-21",
+   "impliedShareOfDaysSince": 1,
+   "firstDelta": "1990-01-18"
+  },
+  {
+   "id": "R6",
+   "name": "美债利率波动",
+   "base": "R6",
+   "implied": "MOVE",
+   "first": "1962-01-31",
+   "last": "2026-11-27",
+   "impliedFirst": "2002-11-12",
+   "impliedLast": "2026-11-30",
+   "impliedTakesOver": "2004-11-03",
+   "impliedShareOfDaysSince": 1,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "R7",
+   "name": "美元兑日元波动",
+   "base": "R7",
+   "implied": null,
+   "first": "1971-02-02",
+   "last": "2026-11-23",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "R8",
+   "name": "欧元兑美元波动",
+   "base": "R8",
+   "implied": null,
+   "first": "1999-02-03",
+   "last": "2026-11-23",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "2001-01-22"
+  },
+  {
+   "id": "R9",
+   "name": "英镑兑美元波动",
+   "base": "R9",
+   "implied": null,
+   "first": "1971-02-02",
+   "last": "2026-11-23",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "R10",
+   "name": "原油波动",
+   "base": "R10",
+   "implied": "OVX",
+   "first": "1986-02-03",
+   "last": "2026-11-24",
+   "impliedFirst": "2009-09-18",
+   "impliedLast": "2026-11-30",
+   "impliedTakesOver": "2011-10-03",
+   "impliedShareOfDaysSince": 1,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "R11",
+   "name": "黄金波动",
+   "base": "R11",
+   "implied": "GVZ",
+   "first": "2000-09-29",
+   "last": "2026-12-01",
+   "impliedFirst": "2009-09-18",
+   "impliedLast": "2026-11-30",
+   "impliedTakesOver": "2011-10-03",
+   "impliedShareOfDaysSince": 1,
+   "firstDelta": "2002-09-18"
+  },
+  {
+   "id": "R12",
+   "name": "铜波动",
+   "base": "R12",
+   "implied": null,
+   "first": "2000-09-29",
+   "last": "2026-12-01",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "2002-09-18"
+  },
+  {
+   "id": "R13",
+   "name": "新兴市场股票波动",
+   "base": "R13",
+   "implied": "VXEEM",
+   "first": "2003-05-14",
+   "last": "2026-11-30",
+   "impliedFirst": "2011-03-16",
+   "impliedLast": "2026-11-30",
+   "impliedTakesOver": "2013-04-01",
+   "impliedShareOfDaysSince": 1,
+   "firstDelta": "2005-05-04"
+  },
+  {
+   "id": "C1",
+   "name": "Baa 与国债利差",
+   "base": "C1",
+   "implied": null,
+   "first": "1986-01-02",
+   "last": "2026-11-27",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "C2",
+   "name": "Baa 与 Aaa 利差",
+   "base": "C2",
+   "implied": null,
+   "first": "1986-01-02",
+   "last": "2026-11-27",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "C3",
+   "name": "高收益债相对回撤",
+   "base": "C3",
+   "implied": null,
+   "first": "1992-10-23",
+   "last": "2026-11-30",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1994-10-12"
+  },
+  {
+   "id": "F1",
+   "name": "TED 利差",
+   "base": "F1",
+   "implied": null,
+   "first": "1986-01-02",
+   "last": "2022-01-21",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "F2",
+   "name": "商业票据与国债利差",
+   "base": "F2",
+   "implied": null,
+   "first": "1997-01-02",
+   "last": "2026-11-23",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1998-12-22"
+  },
+  {
+   "id": "F3",
+   "name": "联邦基金与国债利差",
+   "base": "F3",
+   "implied": null,
+   "first": "1954-07-01",
+   "last": "2026-11-27",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "S1",
+   "name": "SKEW",
+   "base": "S1",
+   "implied": null,
+   "first": "1990-01-02",
+   "last": "2026-11-30",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1991-12-20"
+  },
+  {
+   "id": "S2",
+   "name": "VIX / VIX3M",
+   "base": "S2",
+   "implied": null,
+   "first": "2006-07-17",
+   "last": "2026-11-30",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "2008-07-22"
+  },
+  {
+   "id": "S3",
+   "name": "澳元兑日元下跌",
+   "base": "S3",
+   "implied": null,
+   "first": "1971-02-02",
+   "last": "2026-11-23",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "W1",
+   "name": "货币基金流入",
+   "base": null,
+   "implied": null,
+   "first": "1980-03-10",
+   "last": "2026-11-26",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1989-12-21"
+  },
+  {
+   "id": "R14",
+   "name": "德债 10 年利率波动",
+   "base": null,
+   "implied": null,
+   "first": "1997-09-05",
+   "last": "2026-11-30",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1999-08-25"
+  },
+  {
+   "id": "C4",
+   "name": "欧元区主权利差",
+   "base": null,
+   "implied": null,
+   "first": "2004-09-06",
+   "last": "2026-11-27",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "2006-08-24"
+  },
+  {
+   "id": "F4",
+   "name": "欧元隔夜与政府短债利差",
+   "base": null,
+   "implied": null,
+   "first": "2004-09-06",
+   "last": "2026-11-27",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "2006-08-24"
+  },
+  {
+   "id": "S4",
+   "name": "欧元兑日元下跌",
+   "base": null,
+   "implied": null,
+   "first": "1999-02-03",
+   "last": "2026-11-23",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "2001-01-22"
+  },
+  {
+   "id": "S5",
+   "name": "美元兑日元下跌",
+   "base": null,
+   "implied": null,
+   "first": "1971-02-02",
+   "last": "2026-11-23",
+   "impliedFirst": null,
+   "impliedLast": null,
+   "impliedTakesOver": null,
+   "impliedShareOfDaysSince": null,
+   "firstDelta": "1989-12-21"
+  }
+ ],
+ "recent": [
+  {
+   "date": "2026-11-09",
+   "v1": {
+    "share": 0.0909,
+    "n": 22,
+    "on": 0,
+    "hits": [
+     "黄金波动",
+     "新兴市场股票波动"
+    ]
+   },
+   "v2": {
+    "share": 0.037,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "日经波动"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "v1": {
+    "share": 0.2273,
+    "n": 22,
+    "on": 0,
+    "hits": [
+     "日经已实现波动",
+     "黄金波动",
+     "新兴市场股票波动",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.1111,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "日经波动",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-11",
+   "v1": {
+    "share": 0.1818,
+    "n": 22,
+    "on": 0,
+    "hits": [
+     "日经已实现波动",
+     "黄金波动",
+     "新兴市场股票波动",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.037,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-12",
+   "v1": {
+    "share": 0.3182,
+    "n": 22,
+    "on": 0,
+    "hits": [
+     "日经已实现波动",
+     "美债 10 年利率波动",
+     "原油波动",
+     "黄金波动",
+     "新兴市场股票波动",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.1481,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "日经波动",
+     "黄金波动",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "v1": {
+    "share": 0.2273,
+    "n": 22,
+    "on": 0,
+    "hits": [
+     "日经已实现波动",
+     "美债 10 年利率波动",
+     "黄金波动",
+     "新兴市场股票波动",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.037,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-16",
+   "v1": {
+    "share": 0.2273,
+    "n": 22,
+    "on": 0,
+    "hits": [
+     "日经已实现波动",
+     "美债 10 年利率波动",
+     "黄金波动",
+     "新兴市场股票波动",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.037,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-17",
+   "v1": {
+    "share": 0.2857,
+    "n": 21,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "日经已实现波动",
+     "美债 10 年利率波动",
+     "黄金波动",
+     "新兴市场股票波动",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.1111,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "新兴市场股票波动",
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-18",
+   "v1": {
+    "share": 0.3333,
+    "n": 21,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "日经已实现波动",
+     "美债 10 年利率波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.2963,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "日经波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "VIX / VIX3M",
+     "澳元兑日元下跌",
+     "欧元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-19",
+   "v1": {
+    "share": 0.1429,
+    "n": 21,
+    "on": 0,
+    "hits": [
+     "日经已实现波动",
+     "铜波动",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.1111,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "黄金波动",
+     "铜波动",
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-20",
+   "v1": {
+    "share": 0.3333,
+    "n": 21,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "美债 10 年利率波动",
+     "黄金波动",
+     "铜波动",
+     "商业票据与国债利差",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.2963,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "欧洲股市波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-23",
+   "v1": {
+    "share": 0.3333,
+    "n": 21,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.2963,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "恒指波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-24",
+   "v1": {
+    "share": 0.381,
+    "n": 21,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "DAX 已实现波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.2963,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "欧洲股市波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "v1": {
+    "share": 0.381,
+    "n": 21,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "DAX 已实现波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.2963,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "欧洲股市波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "v1": {
+    "share": 0.381,
+    "n": 21,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "DAX 已实现波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.3333,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "VIX",
+     "恒指波动",
+     "欧洲股市波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "VIX / VIX3M",
+     "澳元兑日元下跌"
+    ]
+   }
+  },
+  {
+   "date": "2026-11-30",
+   "v1": {
+    "share": 0.3333,
+    "n": 21,
+    "on": 0,
+    "hits": [
+     "富时已实现波动",
+     "DAX 已实现波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "澳元兑日元下跌"
+    ]
+   },
+   "v2": {
+    "share": 0.2593,
+    "n": 27,
+    "on": 0,
+    "hits": [
+     "恒指波动",
+     "富时已实现波动",
+     "黄金波动",
+     "铜波动",
+     "新兴市场股票波动",
+     "商业票据与国债利差",
+     "澳元兑日元下跌"
+    ]
+   }
+  }
+ ],
+ "rawSha256": {
+  "bbk_de10y.csv": "5082586756d8f8ba9e920335f7a58e7782aa81ed9eb9a2a6e55a38eb35ba2828",
+  "cboe_gvz_history.csv": "7aa3f9fcd9a2d70b22086799dee2e051be00b0fd61b606b54cdf698d0ec3b4b0",
+  "cboe_ovx_history.csv": "4bfa2a7ad52772d182f28694903dda93dd6488f58d219e31dfabdc8a23034579",
+  "cboe_skew_history.csv": "89c8f87584f7c050d766d5b5946277c7dd94c1994c5c6bc748e1feab8aa1a030",
+  "cboe_vix_history.csv": "acccc015bd21c0e497543fa9c0707a65a08fbc1165463ea63fdb9c9d50cd699e",
+  "cboe_vxeem_history.csv": "4f8d2d6e25b587c3c221896cbc64cdb8036be642d9b5ce53a2dfeaa3d728dbd4",
+  "cboe_vxfxi_history.csv": "9ecb568e84a79d47ee9e31ac82f0b13bd2406ead707869a6c83e940c5f4eb44c",
+  "ecb_eonia.csv": "e3dab718d57b468346ac7639480d47800fc73215cc6575fb840308dc14481cd8",
+  "ecb_estr.csv": "44341feda59a048b60009fcaf311b773b3ec630fa57b47770cb2176bcc0221cc",
+  "ecb_yc10aaa.csv": "dd5f6435e4dfec61f058ea1a9e57e9bc02e2f11da10bc9eaaf00a34a10e49f3c",
+  "ecb_yc10all.csv": "0b945ce62f198b535e64bbf95f7f65661794a81f3d49f3bacf1b7253e884466e",
+  "ecb_yc3maaa.csv": "9b962b944c62f76da410698088e0d97c3e3dd88e36571b8eca064263f4a7a16b",
+  "fred_AAA10Y.csv": "beb42650a4452ad00d766e47d0ffac4e952df42e4041419cff88978cde8c6e52",
+  "fred_BAA10Y.csv": "44c060992f4c72a2408c73926bd6629ab144b472fdcc673d598f736056164543",
+  "fred_DCOILWTICO.csv": "ac63b46195f29dece8ff7e87a756740e4acc3915c4fade329d38ef591b4e0fe0",
+  "fred_DCPF3M.csv": "e40294838bd6cdc8b066f105207402ec86a42789eb792c99f983d5bd028dc03c",
+  "fred_DEXJPUS.csv": "82965465f2113c9668762ad02a098af268f321b806252b152c21075a14aa93e4",
+  "fred_DEXUSAL.csv": "8e153032ced9007dd5ce2a377d658b3f80dced11f9ad543d440625eca66180e9",
+  "fred_DEXUSEU.csv": "46d87ba1f5b16bd74c404f45a21810f3632b6276c1aec647820c49ad07c46ca6",
+  "fred_DEXUSUK.csv": "7a17529ba4c51acce2ec55fc8e8d12509dc1b39a18c6b0dadb8be609b8b73de8",
+  "fred_DFF.csv": "65bffaeafa0de1aa426ec8247654084f3d228eeb3660a639127be9661d17837f",
+  "fred_DGS10.csv": "dde947abf55f09aa523175847d839741b4f79fa32368e453f4b5b00450465899",
+  "fred_DTB3.csv": "4c15fa99d4a5348aa3ec6aabfc9ca8caebda02327cc4deb87ca6dc2110a97945",
+  "fred_TEDRATE.csv": "291d6007c287e3a1a56fff7879dcfa5aaa44620bc0a68cb2ab8ccf032795c99d",
+  "fred_WRMFNS.csv": "70c287f5cd177b19337736b3e71d5019387fe1dac0c6a7761a87506e2351b1bc",
+  "ici_mm_summary_data_2025.xls": "d9cc6048e2d52491af564ac42d2f3f4301343783d21de42a7dc8e54da524b980",
+  "ici_mm_summary_data_2026.xls": "d9cc6048e2d52491af564ac42d2f3f4301343783d21de42a7dc8e54da524b980",
+  "ofr_fsi.csv": "6d41b026fd5b6c8f9b6d64e92199d1a80559508fbc909b50a5d0c791fd73ca9a",
+  "stoxx_h_v2tx.txt": "ecba06d4d03e32b669d6535417fd151d5a0effae4d4767c261d95215eceed698",
+  "yahoo_892400-USD-STRD.json": "527bacbf75c57fcf3954c29a6c5986eee9a3d22603316594245edff0cf7c2917",
+  "yahoo_EEM.json": "99cf93a27a45ce01e56b909ee1f78cd5f54695401ec918f20edc0d362d0257f0",
+  "yahoo_FTSE.json": "96bedac329115c84ce6fcb65d2b3407a41a3097a74433971260616bad38c6b1b",
+  "yahoo_GCF.json": "6ea51b9a0474df35aa9a2b2323bbf352a2d58404e165210f9db6507be15df9b8",
+  "yahoo_GDAXI.json": "9548981e0ef07cbb7343c9bd1baa8d2a64aa4b6b45fda802b862df5b6545e73d",
+  "yahoo_HGF.json": "432a8183928c25b458a8b3dde7c24ba8e09d6439ea60621d5d83612da7c3dbda",
+  "yahoo_HSI.json": "619b7d70434a28b7660b9a85cfbe3176414d35abcc2cba58ea564baf4af30245",
+  "yahoo_MOVE.json": "52a7e2ce0c144813f28a53d14d4776708874a0887b3860b66875fe95dada8b80",
+  "yahoo_N225.json": "90abaaded52521bf085c4ff6d3e677621a34cf62247756a679dbc628cf0b4da7",
+  "yahoo_NKVI.OS.json": "588388fb70b49d45ed3cc5c5e88bceb8db19984d0e894c0da5093133640958bd",
+  "yahoo_VFITX.json": "601eb53c5626d6716950f8edbf7cd24fe0d9d2b152e888a5042ddda6e75eeff7",
+  "yahoo_VIX.json": "b230f37b6975b53d6ae20b4e76b63804d7900e4a10f93964dac960936efd2722",
+  "yahoo_VIX3M.json": "492ab08a80e82be0111ab0c0cab48c40d4c226b58db0dd0bd099fdd07c6e61d3",
+  "yahoo_VWEHX.json": "c6d60c15f27958335c3bc7a2c7ccec843fa0c78b9fe8b92750262c62baf65787"
+ }
+}

@@ -527,3 +527,22 @@
 @media (max-width: 640px) {
   .us-copper__stats { grid-template-columns: minmax(0, 1fr); }
 }
+/* 压力信号：扩充版参考读数与美银 41 项对照（L-124） */
+.us-stress__v2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; margin: 0; padding: .45rem .75rem; border-radius: var(--radius-sm, 6px); border: 1px dashed var(--border-subtle); font-size: .85rem; line-height: 1.5; }
+.us-stress__v2-label { font-size: .78rem; color: var(--text-secondary); }
+.us-stress__v2-value { font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.us-stress__v2[data-on="true"] .us-stress__v2-value { color: var(--lean-defense); }
+.us-stress__v2-note { flex-basis: 100%; font-size: .78rem; }
+.us-stress__map-group { margin-block: .6rem; }
+.us-stress__map-group h5 { margin: 0 0 .35rem; font-size: .85rem; }
+.us-stress__map-group ul { display: grid; gap: .3rem; margin: 0; padding: 0; list-style: none; }
+.us-stress__map-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .6rem; padding: .35rem .55rem; border-radius: var(--radius-sm, 6px); background: var(--bg-primary); font-size: .82rem; line-height: 1.45; min-width: 0; }
+.us-stress__map-name { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+.us-stress__map-name .us-market__muted { font-weight: 400; font-size: .75rem; }
+.us-stress__map-tags { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem; align-self: start; }
+.us-stress__map-detail { grid-column: 1 / -1; color: var(--text-secondary); font-size: .78rem; overflow-wrap: anywhere; }
+.us-stress__tag { display: inline-block; padding: .02rem .45rem; border-radius: 999px; border: 1px solid var(--border-subtle); font-size: .72rem; white-space: nowrap; color: var(--text-secondary); }
+.us-stress__tag[data-status="replicated"] { color: var(--accent); border-color: currentColor; }
+.us-stress__tag[data-status="added"] { color: var(--lean-offense); border-color: currentColor; }
+.us-stress__tag[data-status="hit"] { color: var(--lean-defense); border-color: currentColor; font-weight: 650; }
+.us-stress__map-item[data-status="unavailable"] .us-stress__map-name { color: var(--text-secondary); }

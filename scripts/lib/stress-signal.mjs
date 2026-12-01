@@ -7,8 +7,9 @@
 // - 对照：OFR 金融压力指数 10 日变化 ÷ 其扩张标准差（至少 504 个），超过 1.5 倍算触发。
 // 只用 Node 内置模块：数据工作流不跑 npm ci（见 scripts/no-deps-imports.test.mjs）。
 // 本地核对：docs/research/bofa-css-2026-12-01/parity.mjs（与 signals.csv 逐日比对）。
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { excelSerialToIso, readXls } from './xls-lite.mjs'
 
 export const THRESHOLD = 0.4
 export const Z_MIN = 504
@@ -590,4 +591,370 @@ export function loadRawInputs(dir) {
   }
   const ofrText = read('ofr_fsi.csv')
   return { yahoo, fred, cboe, ofr: ofrText ? parseOfrCsv(ofrText) : null }
+}
+
+// ================================================================ 扩充版 v2（L-124，参考读数；v1 上面的代码与输出一概不动）
+// 口径：docs/research/bofa-css-v2-2026-12-01/SPEC.md。v1 的 23 项 + 新增 R14 / C4 / F4 / S4 / S5 共 28 项，每项一票；
+// 7 个波动分项在 Δ10 层拼接隐含波动（当天隐含波动 Δ10 有值用它，否则用已实现波动 Δ10）；W1 在 WRMFNS 之后接 ICI 每周规模。
+// 其余规则与 v1 相同，θ 固定 40%。v2 的来源单独记在 v2.sources，失败不影响 v1 外壳状态。
+
+/** v2 额外 Yahoo 品种 */
+export const V2_YAHOO = { move: '^MOVE', nkvi: '^NKVI.OS' }
+/** v2 额外 CBOE 指数：键 → [文件代码, 取值列] */
+export const V2_CBOE = { OVX: ['OVX', 'OVX'], GVZ: ['GVZ', 'GVZ'], VXEEM: ['VXEEM', 'CLOSE'], VXFXI: ['VXFXI', 'CLOSE'] }
+/** ECB 数据门户序列：键 → 序列键 */
+export const V2_ECB = {
+  yc10all: 'YC/B.U2.EUR.4F.G_N_C.SV_C_YM.SR_10Y',
+  yc10aaa: 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y',
+  yc3maaa: 'YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_3M',
+  eonia: 'EON/D.EONIA_TO.RATE',
+  estr: 'EST/B.EU000A2X2A25.WT',
+}
+/** 德国央行 10 年期联邦债券零息收益率（Svensson，日度） */
+export const V2_BBK_DE10Y = 'BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A'
+/** €STR 换算成 EONIA：EONIA 自 2019-10-02 起按定义 = €STR + 8.5 个基点 */
+export const ESTR_TO_EONIA = 0.085
+/** ICI 周截止日加几天才算已知（第二天发布，再保守一天） */
+export const ICI_LAG_DAYS = 2
+
+export const v2SourceIds = () => [
+  ...Object.values(V2_YAHOO).map(s => `yahoo:${s}`),
+  ...Object.values(V2_CBOE).map(([f]) => `cboe:${f}`),
+  'stoxx:V2TX', 'bbk:DE10Y', ...Object.keys(V2_ECB).map(k => `ecb:${k}`), 'ici:retail',
+]
+
+/** 简单 CSV 行拆分（支持双引号里的逗号） */
+function splitCsvLine(line) {
+  const out = []
+  let cur = ''
+  let q = false
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i]
+    if (q) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i += 1 } else if (ch === '"') q = false
+      else cur += ch
+    } else if (ch === '"') q = true
+    else if (ch === ',') { out.push(cur); cur = '' } else cur += ch
+  }
+  out.push(cur)
+  return out
+}
+
+/** ECB 数据门户 format=csvdata → 序列（TIME_PERIOD、OBS_VALUE 两列） */
+export function parseEcbCsv(text) {
+  const lines = String(text).trim().split(/\r?\n/)
+  const header = splitCsvLine(lines[0] ?? '')
+  const di = header.indexOf('TIME_PERIOD')
+  const vi = header.indexOf('OBS_VALUE')
+  if (di < 0 || vi < 0) throw new Error(`ECB 表头异常：${(lines[0] ?? '').slice(0, 60)}`)
+  const map = new Map()
+  for (const line of lines.slice(1)) {
+    const cells = splitCsvLine(line)
+    const d = cells[di]
+    const raw = cells[vi]
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d ?? '') || raw === undefined || raw.trim() === '') continue
+    map.set(d, Number(raw))
+  }
+  return fromMap(map)
+}
+
+/** 德国央行时间序列下载 CSV：数据行「YYYY-MM-DD,值,标记」，"." 为无值 */
+export function parseBundesbankCsv(text) {
+  const lines = String(text).trim().split(/\r?\n/)
+  if (!/BBSIS|BBK/.test(lines[0] ?? '')) throw new Error(`德国央行表头异常：${(lines[0] ?? '').slice(0, 60)}`)
+  const map = new Map()
+  for (const line of lines) {
+    const [d, raw] = line.split(',')
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d ?? '') || !raw || raw.trim() === '.' || raw.trim() === '') continue
+    map.set(d, Number(raw))
+  }
+  return fromMap(map)
+}
+
+/** STOXX 历史文本（Date;Symbol;Indexvalue，日期 DD.MM.YYYY）→ 序列 */
+export function parseStoxxTxt(text) {
+  const lines = String(text).trim().split(/\r?\n/)
+  if (!/^Date;/i.test(lines[0] ?? '')) throw new Error(`STOXX 表头异常：${(lines[0] ?? '').slice(0, 60)}`)
+  const map = new Map()
+  for (const line of lines.slice(1)) {
+    const [dRaw, , raw] = line.split(';')
+    const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(dRaw?.trim() ?? '')
+    if (!m || !raw || raw.trim() === '') continue
+    map.set(`${m[3]}-${m[2]}-${m[1]}`, Number(raw))
+  }
+  return fromMap(map)
+}
+
+/**
+ * ICI 每周货币基金规模表（readXls 的结果）→ 零售货币基金总 TNA（百万美元）周度序列。
+ * 按表头找列：含「RETAIL MONEY MARKET FUNDS」的列起，第一个「TNA」列；日期为「MM/DD/YYYY」文本或 Excel 序列号。
+ */
+export function parseIciRetail(sheets) {
+  const map = new Map()
+  for (const { rows } of sheets) {
+    let retailCol = -1
+    let tnaCol = -1
+    for (const row of rows) {
+      const cells = row ?? []
+      if (retailCol < 0) {
+        const c = cells.findIndex(x => typeof x === 'string' && /RETAIL MONEY MARKET FUNDS/i.test(x))
+        if (c >= 0) retailCol = c
+        continue
+      }
+      if (tnaCol < 0) {
+        const c = cells.findIndex((x, i) => i >= retailCol && typeof x === 'string' && x.trim().toUpperCase() === 'TNA')
+        if (c >= 0) tnaCol = c
+        continue
+      }
+      const d0 = cells[0]
+      let d = null
+      if (typeof d0 === 'string') {
+        const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(d0.trim())
+        if (m) d = `${m[3]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}`
+      } else if (typeof d0 === 'number' && d0 > 30000 && d0 < 80000) d = excelSerialToIso(d0)
+      const v = cells[tnaCol]
+      if (d && typeof v === 'number' && Number.isFinite(v) && v > 0) map.set(d, v)
+    }
+  }
+  return fromMap(map)
+}
+
+/** 21 个观测日对数涨跌取负号（%）：S3 写法 */
+const minusLog21 = a => withValues(a, a.v.map((v, i) => (i < 21 ? NaN : -Math.log(v / a.v[i - 21]) * 100)))
+/** 日变动（×100 基点）的 21 日标准差：R6 写法 */
+const bpVol21 = x => withValues(x, rollingStd(x.v.map((v, i) => (i === 0 ? NaN : (v - x.v[i - 1]) * 100)), 21))
+
+/** W1 延长：WRMFNS 4 周变化率（+7 天已知）；其最后观测日之后的 ICI 周用 ICI 自身 4 周变化率（+ICI_LAG_DAYS 天已知） */
+export function moneyFundFlowV2(wrmfns, ici) {
+  const map = new Map()
+  let lastObs = null
+  if (wrmfns?.d.length) {
+    wrmfns.d.forEach((d, i) => { map.set(addDays(d, 7), i < 4 ? NaN : (wrmfns.v[i] / wrmfns.v[i - 4] - 1) * 100) })
+    lastObs = wrmfns.d.at(-1)
+  }
+  if (ici?.d.length) {
+    ici.d.forEach((d, i) => {
+      if (i < 4 || (lastObs && d <= lastObs)) return
+      map.set(addDays(d, ICI_LAG_DAYS), (ici.v[i] / ici.v[i - 4] - 1) * 100)
+    })
+  }
+  return fromMap(map)
+}
+
+/**
+ * v2 分项。base：沿用的 v1 分项 id（其已实现 / 原读数）；implied：拼接用的隐含波动（needs 来源键，build 序列）；
+ * own：v2 自己的序列（新增分项，或替换 v1 写法的 W1）。来源键：v2:yahoo:move、v2:cboe:OVX、v2:stoxx、v2:bbk、v2:ecb:yc10all、v2:ici。
+ */
+export const V2_COMPONENTS = [
+  { id: 'R1', base: 'R1', name: 'VIX' },
+  { id: 'R2', base: 'R2', name: '日经波动', implied: { label: '日经 VI', needs: ['v2:yahoo:nkvi'], build: s => s.v2.yahoo.nkvi } },
+  { id: 'R3', base: 'R3', name: '恒指波动', implied: { label: 'VXFXI', needs: ['v2:cboe:VXFXI'], build: s => s.v2.cboe.VXFXI } },
+  { id: 'R4', base: 'R4', name: '富时已实现波动' },
+  { id: 'R5', base: 'R5', name: '欧洲股市波动', implied: { label: 'VSTOXX', needs: ['v2:stoxx'], build: s => s.v2.stoxx } },
+  { id: 'R6', base: 'R6', name: '美债利率波动', implied: { label: 'MOVE', needs: ['v2:yahoo:move'], build: s => s.v2.yahoo.move } },
+  { id: 'R7', base: 'R7', name: '美元兑日元波动' },
+  { id: 'R8', base: 'R8', name: '欧元兑美元波动' },
+  { id: 'R9', base: 'R9', name: '英镑兑美元波动' },
+  { id: 'R10', base: 'R10', name: '原油波动', implied: { label: 'OVX', needs: ['v2:cboe:OVX'], build: s => s.v2.cboe.OVX } },
+  { id: 'R11', base: 'R11', name: '黄金波动', implied: { label: 'GVZ', needs: ['v2:cboe:GVZ'], build: s => s.v2.cboe.GVZ } },
+  { id: 'R12', base: 'R12', name: '铜波动' },
+  { id: 'R13', base: 'R13', name: '新兴市场股票波动', implied: { label: 'VXEEM', needs: ['v2:cboe:VXEEM'], build: s => s.v2.cboe.VXEEM } },
+  { id: 'C1', base: 'C1', name: 'Baa 与国债利差' },
+  { id: 'C2', base: 'C2', name: 'Baa 与 Aaa 利差' },
+  { id: 'C3', base: 'C3', name: '高收益债相对回撤' },
+  { id: 'F1', base: 'F1', name: 'TED 利差' },
+  { id: 'F2', base: 'F2', name: '商业票据与国债利差' },
+  { id: 'F3', base: 'F3', name: '联邦基金与国债利差' },
+  { id: 'S1', base: 'S1', name: 'SKEW' },
+  { id: 'S2', base: 'S2', name: 'VIX / VIX3M' },
+  { id: 'S3', base: 'S3', name: '澳元兑日元下跌' },
+  {
+    id: 'W1', base: null, name: '货币基金流入', needs: ['fred:WRMFNS'], optional: ['v2:ici'],
+    build: s => moneyFundFlowV2(s.fred.WRMFNS, s.v2?.ici ?? null),
+  },
+  { id: 'R14', base: null, name: '德债 10 年利率波动', needs: ['v2:bbk'], build: s => bpVol21(s.v2.bbk) },
+  { id: 'C4', base: null, name: '欧元区主权利差', needs: ['v2:ecb:yc10all', 'v2:ecb:yc10aaa'], build: s => combine(s.v2.ecb.yc10all, s.v2.ecb.yc10aaa, (a, b) => a - b) },
+  {
+    id: 'F4', base: null, name: '欧元隔夜与政府短债利差', needs: ['v2:ecb:yc3maaa'],
+    build: s => {
+      const eonia = s.v2.ecb.eonia
+      const estr = s.v2.ecb.estr
+      if (!eonia?.d.length && !estr?.d.length) return null
+      const map = new Map()
+      const end = eonia?.d.at(-1) ?? ''
+      eonia?.d.forEach((d, i) => map.set(d, eonia.v[i]))
+      estr?.d.forEach((d, i) => { if (d > end) map.set(d, estr.v[i] + ESTR_TO_EONIA) })
+      return combine(fromMap(map), s.v2.ecb.yc3maaa, (a, b) => a - b)
+    },
+  },
+  {
+    id: 'S4', base: null, name: '欧元兑日元下跌', needs: ['fred:DEXUSEU', 'fred:DEXJPUS'],
+    build: s => minusLog21(combine(s.fred.DEXUSEU, s.fred.DEXJPUS, (x, y) => x * y)),
+  },
+  { id: 'S5', base: null, name: '美元兑日元下跌', needs: ['fred:DEXJPUS'], build: s => minusLog21(s.fred.DEXJPUS) },
+]
+
+/** v2 来源键是否可用（v2:* 读 src.v2，其余同 v1） */
+const hasV2 = (src, key) => {
+  if (!key.startsWith('v2:')) return has(src, key)
+  const [, kind, id] = key.split(':')
+  const box = src.v2?.[kind]
+  const s = id === undefined ? box : box?.[id]
+  return Boolean(s && Array.isArray(s.d) && s.d.length)
+}
+
+/** z 列 → Δ10 列（主轴行） */
+const delta10 = (z, lookback = LOOKBACK) => Float64Array.from(z, (v, i) => (i < lookback ? NaN : v - z[i - lookback]))
+
+/** Δ10 矩阵 → share、n、命中（与 shareSeries 同一计数规则，只是直接吃 Δ10） */
+export function shareFromDelta(dCols, { delta = DELTA, minComponents = MIN_COMPONENTS } = {}) {
+  const len = dCols[0]?.length ?? 0
+  const share = new Float64Array(len).fill(NaN)
+  const n = new Int32Array(len)
+  const hit = dCols.map(() => new Uint8Array(len))
+  for (let i = 0; i < len; i += 1) {
+    let avail = 0
+    let hits = 0
+    dCols.forEach((d, k) => {
+      if (!Number.isFinite(d[i])) return
+      avail += 1
+      if (d[i] > delta) { hits += 1; hit[k][i] = 1 }
+    })
+    n[i] = avail
+    if (avail >= minComponents) share[i] = hits / avail
+  }
+  return { share, n, hit }
+}
+
+/**
+ * v2 主计算。v1 = computeStressSignal(src) 的结果（共用主轴与 v1 分项的 z）；src.v2 缺失时 v2 只少掉相应分项。
+ * 每个分项返回 d10（拼接后）、usedImplied（每天是否用了隐含波动）、状态信息。
+ */
+export function computeStressSignalV2(src, v1) {
+  const axis = v1.axis
+  const byId = new Map(v1.components.map((c, k) => [c.id, k]))
+  const items = V2_COMPONENTS.map(spec => {
+    let base = null
+    let own = null
+    let missingSources = []
+    if (spec.base) {
+      const k = byId.get(spec.base)
+      base = delta10(v1.z[k])
+      if (v1.components[k].series === null) missingSources = [...v1.components[k].missingSources]
+    } else {
+      missingSources = spec.needs.filter(key => !hasV2(src, key))
+      const series = missingSources.length ? null : spec.build(src)
+      if (series && series.d.length) own = { series, d10: delta10(expandingZ(alignToAxis(series, axis))) }
+      else if (!missingSources.length) missingSources = ['没有可用观测']
+    }
+    let implied = null
+    if (spec.implied) {
+      const miss = spec.implied.needs.filter(key => !hasV2(src, key))
+      if (!miss.length) {
+        const series = spec.implied.build(src)
+        implied = { series, d10: delta10(expandingZ(alignToAxis(series, axis))) }
+      } else implied = { series: null, d10: null, missing: miss }
+    }
+    const fallback = base ?? own?.d10 ?? new Float64Array(axis.length).fill(NaN)
+    const usedImplied = new Uint8Array(axis.length)
+    const d10 = Float64Array.from(fallback, (v, i) => {
+      const iv = implied?.d10?.[i]
+      if (Number.isFinite(iv)) { usedImplied[i] = 1; return iv }
+      return v
+    })
+    const firstImplied = usedImplied.indexOf(1)
+    const lastObs = own?.series.d.at(-1) ?? (spec.base ? v1.components[byId.get(spec.base)].series?.d.at(-1) ?? null : null)
+    return {
+      id: spec.id, name: spec.name, base: spec.base, impliedLabel: spec.implied?.label ?? null,
+      d10, usedImplied, firstImpliedDate: firstImplied >= 0 ? axis[firstImplied] : null,
+      impliedLastObs: implied?.series?.d.at(-1) ?? null, impliedMissing: implied?.missing ?? [],
+      failed: d10.every(v => !Number.isFinite(v)) && (missingSources.length > 0 || (!base && !own)),
+      missingSources, lastObs,
+      firstObs: own?.series.d[0] ?? (spec.base ? v1.components[byId.get(spec.base)].series?.d[0] ?? null : null),
+      impliedFirstObs: implied?.series?.d[0] ?? null,
+    }
+  })
+  const { share, n, hit } = shareFromDelta(items.map(c => c.d10))
+  const trig = Array.from(share, s => s >= THRESHOLD)
+  const { on, eps } = episodesOf(trig)
+  return { axis, acwi: v1.acwi, items, share, n, hit, trig, on, eps }
+}
+
+/** v2 载荷：规则、分项状态、最新读数、周度长历史 [日期, 周内最高 share, 周内开启过]、1990 年起信号区间、v2 来源状态 */
+export function buildV2Payload(v2, sources = []) {
+  const last = v2.axis.length - 1
+  const dateOf = i => v2.axis[i]
+  const components = v2.items.map((c, k) => ({
+    id: c.id,
+    name: c.name,
+    status: c.failed ? 'failed' : Number.isFinite(c.d10[last]) ? 'ok' : 'missing',
+    hit: Boolean(v2.hit[k][last]),
+    implied: c.impliedLabel ? Boolean(c.usedImplied[last]) : null,
+    impliedLabel: c.impliedLabel,
+    lastObs: c.lastObs,
+  }))
+  const hitNames = components.filter(c => c.hit).map(c => c.name)
+  let lastTrig = -1
+  for (let i = last; i >= 0; i -= 1) if (v2.trig[i]) { lastTrig = i; break }
+  return {
+    rule: {
+      threshold: THRESHOLD, delta: DELTA, lookback: LOOKBACK, onWindow: ON_WINDOW, zMinObs: Z_MIN,
+      minComponents: MIN_COMPONENTS, ffillLimit: FFILL_LIMIT, components: V2_COMPONENTS.length, splice: 'delta10', ledger: 'L-124',
+    },
+    latest: {
+      date: dateOf(last),
+      share: round(v2.share[last], 4),
+      hits: hitNames.length,
+      n: v2.n[last],
+      triggered: Boolean(v2.trig[last]),
+      on: Boolean(v2.on[last]),
+      hitNames,
+      missingNames: components.filter(c => c.status !== 'ok').map(c => c.name),
+    },
+    lastTrigger: lastTrig >= 0 ? { date: dateOf(lastTrig), share: round(v2.share[lastTrig], 4) } : null,
+    components,
+    history: weeklyHistory(v2).map(([d, s, , o]) => [d, s, o]),
+    episodes: v2.eps.filter(([s]) => dateOf(s) >= EPISODES_FROM).map(([s, e]) => [dateOf(s), e === null ? null : dateOf(e)]),
+    sources,
+  }
+}
+
+/** 研究原始文件夹里的 v2 额外来源（文件名见 v2RawFileName） */
+export function v2RawFileName(id) {
+  const [kind, key] = id.split(/:(.*)/s)
+  if (kind === 'yahoo') return yahooFileName(key)
+  if (kind === 'cboe') return `cboe_${key.toLowerCase()}_history.csv`
+  if (kind === 'stoxx') return 'stoxx_h_v2tx.txt'
+  if (kind === 'bbk') return 'bbk_de10y.csv'
+  if (kind === 'ecb') return `ecb_${key}.csv`
+  throw new Error(`未知 v2 来源 ${id}`)
+}
+
+/** 读 v2 额外来源的原始文件（ICI：ici_mm_summary_data_<年>.xls，全部读入） */
+export function loadRawInputsV2(dir) {
+  const read = name => {
+    const p = join(dir, name)
+    return existsSync(p) ? readFileSync(p, 'utf8') : null
+  }
+  const yahoo = {}
+  for (const [key, symbol] of Object.entries(V2_YAHOO)) {
+    const text = read(yahooFileName(symbol))
+    yahoo[key] = text ? parseYahooChart(JSON.parse(text)) : null
+  }
+  const cboe = {}
+  for (const [key, [file, col]] of Object.entries(V2_CBOE)) {
+    const text = read(`cboe_${file.toLowerCase()}_history.csv`)
+    cboe[key] = text ? parseCboeCsv(text, col) : null
+  }
+  const ecb = {}
+  for (const key of Object.keys(V2_ECB)) {
+    const text = read(`ecb_${key}.csv`)
+    ecb[key] = text ? parseEcbCsv(text) : null
+  }
+  const stoxxText = read('stoxx_h_v2tx.txt')
+  const bbkText = read('bbk_de10y.csv')
+  let ici = null
+  const iciFiles = existsSync(dir) ? readdirSync(dir).filter(f => /^ici_mm_summary_data_\d{4}\.xls$/.test(f)).sort() : []
+  if (iciFiles.length) ici = parseIciRetail(iciFiles.flatMap(f => readXls(readFileSync(join(dir, f)))))
+  return { yahoo, cboe, ecb, stoxx: stoxxText ? parseStoxxTxt(stoxxText) : null, bbk: bbkText ? parseBundesbankCsv(bbkText) : null, ici }
 }

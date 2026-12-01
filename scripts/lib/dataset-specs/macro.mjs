@@ -208,10 +208,12 @@ const stressSignalSpec = {
     'history[][1]': 'ratio（该周 share 最高值）', 'history[][2]': '点（该周最后一个交易日 MSCI ACWI 收盘）', 'history[][3]': '0 / 1（该周开启过）',
     'ofr.ratio': '倍（OFR 金融压力指数 10 日变化 ÷ 其扩张标准差）', 'latest.acwi': '点（MSCI ACWI 价格指数）',
     'forward[].r21': 'ratio（t+1 收盘买入持有 21 个交易日的 ACWI 收益）', 'forward[].r63': 'ratio（同上，63 个交易日）',
+    'v2.latest.share': 'ratio（扩充版 v2，L-124：28 项里 Δ10 > 0.5 的分项数 ÷ 有读数的分项数；只作参考）',
+    'v2.history[][1]': 'ratio（扩充版该周 share 最高值）', 'v2.history[][2]': '0 / 1（扩充版该周开启过）',
   },
   derive: body => ({
     asOf: isoDay(body?.latest?.date),
-    source: [src('yahoo-chart', 'https://query1.finance.yahoo.com/v8/finance/chart/'), src('fred', 'https://fred.stlouisfed.org/graph/fredgraph.csv'), src('cboe-index-history', 'https://cdn.cboe.com/api/global/us_indices/daily_prices/'), src('ofr-fsi', 'https://www.financialresearch.gov/financial-stress-index/data/fsi.csv')],
+    source: [src('yahoo-chart', 'https://query1.finance.yahoo.com/v8/finance/chart/'), src('fred', 'https://fred.stlouisfed.org/graph/fredgraph.csv'), src('cboe-index-history', 'https://cdn.cboe.com/api/global/us_indices/daily_prices/'), src('ofr-fsi', 'https://www.financialresearch.gov/financial-stress-index/data/fsi.csv'), src('stoxx-vstoxx', 'https://www.stoxx.com/document/Indices/Current/HistoricalData/h_v2tx.txt'), src('bundesbank-bbsis', 'https://api.statistiken.bundesbank.de/rest/download/'), src('ecb-data-portal', 'https://data-api.ecb.europa.eu/service/data/'), src('ici-mmf-weekly', 'https://www.ici.org/weekly-money-market-mutual-fund-assets')],
     status: (Array.isArray(body?.sources) ? body.sources : []).some(s => s?.ok === false) ? 'partial' : 'complete',
   }),
 }

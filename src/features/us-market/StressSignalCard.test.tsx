@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import StressSignalCard, { STRESS_CONCLUSION, STRESS_NOTE, StressSignalView, rowsFor, type StressSignalData } from './StressSignalCard'
 import { resetDataJsonCache } from '../../utils/dataJson'
+import { BOFA_COUNTS, BOFA_ITEMS, EXTRA_PROXIES } from './stressComponents'
 import type { DatasetFreshness } from '../../utils/datasetEnvelope'
 
 afterEach(() => {
@@ -36,7 +37,7 @@ describe('StressSignalCard', () => {
     expect(within(region).getByText(/21 项里 8 项在上升/)).toBeTruthy()
     expect(within(region).getAllByText('40% 算触发', { exact: false }).length).toBeGreaterThan(0)
     expect(within(region).getAllByText('未触发').length).toBeGreaterThan(0)
-    expect(within(region).getAllByRole('listitem').map(li => li.textContent)).toEqual(['VIX', 'DAX 已实现波动', '黄金波动'])
+    expect(Array.from(region.querySelectorAll('.us-stress__hits li')).map(li => li.textContent)).toEqual(['VIX', 'DAX 已实现波动', '黄金波动'])
     expect(within(region).getByText(/暂缺 TED 利差、货币基金流入/)).toBeTruthy()
     expect(within(region).getByText('2025-04-21')).toBeTruthy()
     expect(within(region).getByText(/0\.77 倍标准差/)).toBeTruthy()
@@ -84,6 +85,64 @@ describe('StressSignalCard', () => {
     expect(screen.getByRole('img', { name: /近一年走势：2026-11-24 至 2026-11-27/ })).toBeTruthy()
     expect(rowsFor(data, '1y')[0]).toEqual({ d: '2026-11-24', s: 0.381, a: 1070, on: false })
     expect(rowsFor(data, '5y').map(r => r.d)).toEqual(['2025-04-04', '2026-11-27'])
+  })
+
+  it('旧文件没有 v2：不显示扩充版那一行，41 项对照照常显示（今天上升按 v1 标）', () => {
+    view({ data: sample() })
+    expect(document.querySelector('.us-stress__v2')).toBeNull()
+    expect(screen.getByText(`美银 41 个分项对照：复刻 19 项 · 扩充版新增 5 项 · 拿不到 17 项`)).toBeTruthy()
+    expect(document.querySelectorAll('[data-status="hit"]').length).toBe(0)
+  })
+
+  it('有 v2 时：主读数下方显示扩充版参考读数，41 项对照默认折叠、按三类列出并标出今天上升的分项', () => {
+    const data = sample()
+    data.components = [{ id: 'R1', name: 'VIX', status: 'ok', hit: true }]
+    data.v2 = {
+      rule: { threshold: 0.4, components: 28 },
+      latest: { date: '2026-11-27', share: 0.3333, hits: 9, n: 27, triggered: false, on: false, hitNames: ['VIX', '恒指波动'], missingNames: ['TED 利差'] },
+      components: [
+        { id: 'R1', name: 'VIX', status: 'ok', hit: true, implied: null, impliedLabel: null },
+        { id: 'R3', name: '恒指波动', status: 'ok', hit: true, implied: true, impliedLabel: 'VXFXI' },
+        { id: 'C4', name: '欧元区主权利差', status: 'ok', hit: false, implied: null, impliedLabel: null },
+        { id: 'F2', name: '商业票据与国债利差', status: 'ok', hit: true, implied: null, impliedLabel: null },
+      ],
+      episodes: [['2025-04-04', '2025-04-30']],
+    }
+    view({ data })
+    const region = screen.getByRole('region', { name: '美银临界压力信号（复刻）' })
+    const line = region.querySelector('.us-stress__v2')!
+    expect(line.textContent).toMatch(/扩充版（28 项）33%· 未触发27 项里 9 项在上升/)
+    expect(line.textContent).toContain('记录与判断以上面的 23 项复刻为准')
+    // 主读数不变
+    expect(within(region).getByText(/21 项里 8 项在上升/)).toBeTruthy()
+    const details = within(region).getByText(/美银 41 个分项对照/).closest('details')!
+    expect(details.open).toBe(false)
+    expect(within(details).getByRole('region', { name: '风险分项' }).querySelectorAll('li').length).toBe(29)
+    expect(within(details).getByRole('region', { name: '偏斜（对冲需求）分项' }).querySelectorAll('li').length).toBe(8)
+    expect(within(details).getByRole('region', { name: '资金流向分项' }).querySelectorAll('li').length).toBe(4)
+    expect(within(details).getByRole('region', { name: '不与美银一一对应的代用' }).querySelectorAll('li').length).toBe(4)
+    const hsi = within(details).getByText('HSI Imp Vol').closest('li')!
+    expect(hsi.textContent).toContain('今天上升')
+    expect(hsi.textContent).toContain('VXFXI')
+    expect(within(details).getByText('Euro member Bond Spread').closest('li')!.textContent).toMatch(/扩充版新增.*ECB/)
+    expect(within(details).getByText('Tibor-OIS').closest('li')!.textContent).toMatch(/拿不到.*付费终端/)
+    expect(within(details).getByText('Bond Basis USD').closest('li')!.textContent).toMatch(/已停发/)
+    expect(within(details).getByText('商业票据与国债利差').closest('li')!.textContent).toContain('今天上升')
+  })
+
+  it('41 项对照数据：三类 29 / 8 / 4，ids 都是载荷里的分项 id，拿不到的都写了原因', () => {
+    expect(BOFA_COUNTS).toEqual({ total: 41, replicated: 19, added: 5, unavailable: 17, implied: 6 })
+    expect(BOFA_ITEMS.filter(i => i.group === 'risk').length).toBe(29)
+    expect(BOFA_ITEMS.filter(i => i.group === 'skew').length).toBe(8)
+    expect(BOFA_ITEMS.filter(i => i.group === 'flow').length).toBe(4)
+    expect(new Set(BOFA_ITEMS.map(i => i.bofa)).size).toBe(41)
+    const v2Ids = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'C1', 'C2', 'C3', 'F1', 'F2', 'F3', 'S1', 'S2', 'S3', 'W1', 'R14', 'C4', 'F4', 'S4', 'S5']
+    const used = [...BOFA_ITEMS.flatMap(i => i.ids), ...EXTRA_PROXIES.map(x => x.id)]
+    expect([...used].sort()).toEqual([...v2Ids].sort()) // 28 个分项各出现一次
+    for (const i of BOFA_ITEMS) {
+      if (i.status === 'unavailable') expect(i.reason && i.note && i.ids.length === 0).toBeTruthy()
+      else expect(i.ids.length).toBe(1)
+    }
   })
 
   it('读取失败时显示原因，不显示读数', () => {
