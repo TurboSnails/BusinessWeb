@@ -47,6 +47,11 @@ export default function PositionPanel({ data }: { data: CombinedStrategyFile }):
         <div className="cs-position__cell" data-testid="cs-position-cell">
           <h3 className="cs-position__name" data-testid="cs-position-name">{cell.name}</h3>
           <p className="cs-position__meaning" data-testid="cs-position-meaning">{visibleText(cell.meaning)}</p>
+          {cell.evidence ? (
+            <p className="cs-position__evidence" data-testid="cs-position-cell-evidence">
+              {visibleText(cell.evidence)}
+            </p>
+          ) : null}
           <p className="cs-position__aside">
             <a href="#cs-matrix">九种状态之一，见下方</a>
           </p>

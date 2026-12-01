@@ -33,6 +33,7 @@ function CellBody({
       </div>
     )
   }
+  const pre2000Only = mode === 'all' && cell.all.months > 0 && cell.since2000.months === 0
   return (
     <div className="cs-matrix__stats">
       {cell?.name ? (
@@ -42,6 +43,11 @@ function CellBody({
       <span>之后 12 个月均值 {formatPct1(stats.fwd12)}</span>
       <span>为负 {formatPct1(stats.neg12)}</span>
       <span>平均最大回撤 {formatPct1(stats.maxDd12)}</span>
+      {pre2000Only ? (
+        <span className="cs-muted" data-testid="cs-matrix-pre2000">
+          2000 年以后没有出现过，统计全部来自 1973–1999 年。
+        </span>
+      ) : null}
       {mode === 'all' ? (
         <span className="cs-matrix__action">{visibleText(cell.action)}</span>
       ) : null}
