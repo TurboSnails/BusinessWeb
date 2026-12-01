@@ -6,7 +6,7 @@ import { PageTitle } from '../../components/ui/PageTabs'
 import ThsTabs, { THS_DISCLAIMER } from '../../features/ths-tabs/ThsTabs'
 import MoodChart from '../../features/market-mood/MoodChart'
 import StockTable, { type Col } from '../../features/kpl-daban/StockTable'
-import { METHOD, SKIPPED, asThsHk, hkd, hkdYi, signed, sumLast, tone, type AhRow, type HoldRow, type ShortRow, type ThsHkData, type TopTrade } from '../../features/ths-hk/model'
+import { METHOD, SKIPPED, ahFxLine, asThsHk, hkd, hkdYi, signed, sumLast, tone, type AhRow, type HoldRow, type ShortRow, type ThsHkData, type TopTrade } from '../../features/ths-hk/model'
 import { loadDataJson } from '../../utils/dataJson'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-daban.css'
@@ -88,7 +88,7 @@ function AhSection({ data }: { data: NonNullable<ThsHkData['ah']> }): JSX.Elemen
   const valid = data.rows.filter(r => r.premium !== null)
   const discount = valid.filter(r => (r.premium as number) < 0).length
   return (
-    <Card title="AH 溢价" as="section" className="mm-card" description={`${asOfLine(data.asOf)} · 港元兑人民币中间价 ${data.fx.rate.toFixed(4)}（${data.fx.date}）`}>
+    <Card title="AH 溢价" as="section" className="mm-card" description={`${asOfLine(data.asOf)} · ${ahFxLine(data.fx)}`}>
       <h3 className="th-sub">恒生沪深港通 AH 股溢价指数（HSAHP）</h3>
       <StatGrid className="th-stats">
         <Stat label="最新收盘" value={stats.close.toFixed(2)} sub={data.index.asOf} />
