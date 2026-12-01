@@ -2,9 +2,11 @@
 // 纯函数，与 docs/research/three-market-sizing-2026-12-01/run.py 的票规则一致；回放测试用研究冻结快照对 f_series 零差。
 // 前推台账：每月末冻结一行，只追加、不改已写入行；未就绪月份 break（不跳过），过期写 missing。
 
+import { addDays, isTradingDay } from './trading-calendar.mjs'
+
 export const LEDGER = 'L-117'
 export const SINCE = '2026-12'
-/** 满 36 个信号月末读数（2026-12 至 2029-11）；对应收益月到 2029-12，最早判定 2030-01 */
+/** 满 36 个成功冻结的信号月（missing 不计入）；对应收益月到 2029-12，最早判定 2030-01 */
 export const DECISION_MONTHS = 36
 export const DECISION_THROUGH = '2029-11'
 /** 收益月滞后信号月 1 个月；36 个信号月的收益窗终点 */
@@ -21,9 +23,9 @@ export const RULE = [
   'L-117 C1：A 股、港股各数四张票（本地估值 / 趋势 / 资金面 + 美国 v2.2）；',
   '不利 = PE 近 10 年分位 ≥ 80%、月末价低于 10 个月均线、短端利率 3 个月升 ≥ 1 个百分点、v2.2 为 defense / lean-defense；',
   '仓位 = 有利票数 ÷ 4。美股 43% 不动。',
-  '组合收益按 SPEC 第 2 节人民币全收益（美股/A 股/港股扣年费、现金 = 上月末中国 3M 利率/1200、调仓 κ=0.15%）与 L-106 组合引擎计算；',
-  '信号月 m 的 f 用于收益月 t = m+1；36 个信号月（2026-12～2029-11）对应收益月到 2029-12，最早判定 2030-01；',
-  '第一次不确定则满 60 个月（约 2031-12）终判。',
+  'returns[] 只冻结收益月目标权重；组合损益在判定时按 SPEC 第 2 节人民币全收益与 L-106 引擎统一计算（不回写已冻 returns）。',
+  '信号月 m 的 f 用于收益月 t = m+1；判定只数成功冻结的 rows（missing 月不计入 36）；',
+  '满 36 个冻结信号月（至多到 2029-11）且收益窗齐后最早 2030-01 判定；不确定则满 60 个月（约 2031-12）终判。',
 ].join('')
 
 export const DEFENSE_TIERS = new Set(['defense', 'lean-defense'])
@@ -98,6 +100,13 @@ export function monthEndDay(month) {
   return new Date(Date.UTC(y, mo, 0)).toISOString().slice(0, 10)
 }
 
+/** 该月最后一个交易日（日历：cn / hk） */
+export function lastTradingDayOfMonth(month, market = 'cn') {
+  let d = monthEndDay(month)
+  while (!isTradingDay(market, d)) d = addDays(d, -1)
+  return d
+}
+
 /** today 距该月日历月末的日历天数（月末当天为 0） */
 export function daysPastMonthEnd(month, today) {
   return Math.floor((Date.parse(today) - Date.parse(monthEndDay(month))) / 86400000)
@@ -116,33 +125,63 @@ export function pendingMonths(previous, today) {
 }
 
 /**
- * 月末输入是否齐：各序列日期落在 M 月、利率 M 与 M−3 为原生值、v2.2 正式定档。
- * series.rate* 用于验票；rate*Raw 用于验「非 ffill」。
+ * 月度 Map 是否已结算（参照 refill settled / erp 月末交易日）：
+ * 已有更晚月份的观测，或本月观测日等于该市场月末最后交易日。
+ * 月中任意一日 ≠ 结算，不能冻结。
+ */
+export function monthSettled(byMonth, month, market = 'cn') {
+  for (const m of byMonth.keys()) {
+    if (m > month) return true
+  }
+  const row = byMonth.get(month)
+  if (row == null) return false
+  const date = typeof row === 'number' ? null : row?.date
+  if (typeof date !== 'string' || date.slice(0, 7) !== month) return false
+  return date === lastTradingDayOfMonth(month, market)
+}
+
+/**
+ * 月末输入是否齐：各序列已结算、利率 M 与 M−3 为原生且已结算、v2.2 正式定档。
+ * rate*Raw：未 ffill 的原生月度利率。
  */
 export function monthReady(month, {
   peA, peH, pxA, pxH, rateA, rateH, rateARaw, rateHRaw, official, requireOfficialTier = true,
 }) {
   const reasons = []
   if (requireOfficialTier && !official) reasons.push('缺 v2.2 正式定档')
-  const checkObs = (label, map) => {
+  const checkObs = (label, map, market) => {
     const row = map?.get(month)
     const date = row == null ? null : (typeof row === 'number' ? null : row.date)
     if (row == null || (typeof row !== 'number' && (row.value == null || !Number.isFinite(row.value)))) {
       reasons.push(`${label} 缺 ${month} 读数`)
-    } else if (date && date.slice(0, 7) !== month) {
+      return
+    }
+    if (date && date.slice(0, 7) !== month) {
       reasons.push(`${label} 日期 ${date} 不在 ${month}`)
+      return
+    }
+    if (!monthSettled(map, month, market)) {
+      reasons.push(`${label} ${month} 未结算（需有更晚月或观测日=月末交易日，当前 ${date ?? '无日期'}）`)
     }
   }
-  checkObs('A股PE', peA)
-  checkObs('港股PE', peH)
-  checkObs('A股价', pxA)
-  checkObs('港股价', pxH)
-  if (!liquidityNativeReady(rateARaw ?? rateA, month)) {
-    reasons.push(`A股利率缺 ${month} 或 ${addMonth(month, -LIQ_LOOKBACK)} 当月真实值（禁止用向前填充冻结）`)
+  checkObs('A股PE', peA, 'cn')
+  checkObs('港股PE', peH, 'hk')
+  checkObs('A股价', pxA, 'cn')
+  checkObs('港股价', pxH, 'hk')
+
+  const checkRate = (label, raw, market) => {
+    if (!liquidityNativeReady(raw, month)) {
+      reasons.push(`${label}缺 ${month} 或 ${addMonth(month, -LIQ_LOOKBACK)} 当月真实值（禁止用向前填充冻结）`)
+      return
+    }
+    for (const m of [month, addMonth(month, -LIQ_LOOKBACK)]) {
+      if (!monthSettled(raw, m, market)) {
+        reasons.push(`${label}${m} 未结算（月中值不能冻结）`)
+      }
+    }
   }
-  if (!liquidityNativeReady(rateHRaw ?? rateH, month)) {
-    reasons.push(`港股利率缺 ${month} 或 ${addMonth(month, -LIQ_LOOKBACK)} 当月真实值（禁止用向前填充冻结）`)
-  }
+  checkRate('A股利率', rateARaw ?? rateA, 'cn')
+  checkRate('港股利率', rateHRaw ?? rateH, 'hk')
   return { ready: reasons.length === 0, reasons }
 }
 
@@ -314,21 +353,22 @@ export function freezeMonth(month, series, sources, { tierStatus = null, frozenA
   return { month, markets, frozenAt }
 }
 
-/** 信号月冻结后，记下对应收益月的目标权重（实际损益按 SPEC §2 引擎另算 / 另冻） */
+/** 信号月冻结后，记下对应收益月的目标权重（损益在判定时按 SPEC §2 统一算，不回写本行） */
 export function returnTargetFromSignal(row) {
   const fA = row.markets.A.share
   const fH = row.markets.H.share
   if (fA == null || fH == null) return null
   const wUs = 0.43
-  const wA = 0.36 * fA
-  const wH = 0.21 * fH
+  const wA = round(0.36 * fA, 6)
+  const wH = round(0.21 * fH, 6)
+  const cash = round(1 - wUs - wA - wH, 6)
   return {
     month: addMonth(row.month, 1),
     signalMonth: row.month,
     fA,
     fH,
-    weights: { us: wUs, a: wA, h: wH, cash: 1 - wUs - wA - wH },
-    algorithm: 'SPEC §2 人民币全收益 + L-106 引擎（年费、现金利率、κ=0.15%）；本行先冻目标权重，损益待收益月收齐后写入',
+    weights: { us: wUs, a: wA, h: wH, cash },
+    algorithm: '只冻目标权重；判定时按 SPEC §2 人民币全收益 + L-106 引擎（年费、现金利率、κ=0.15%）统一计算损益，不回写本行',
     frozenAt: row.frozenAt,
   }
 }
@@ -388,6 +428,7 @@ export function buildRecord({
       if (late) {
         const entry = { month, reasons, markedAt: today }
         missing.push(entry)
+        missSet.add(month)
         newlyMissing.push(entry)
       } else {
         blocked = { month, reasons }
@@ -409,6 +450,7 @@ export function buildRecord({
       if (late) {
         const entry = { month, reasons, markedAt: today }
         missing.push(entry)
+        missSet.add(month)
         newlyMissing.push(entry)
       } else {
         blocked = { month, reasons }
@@ -453,9 +495,9 @@ export function buildRecord({
     finalMonths: FINAL_MONTHS,
     finalJudge: FINAL_JUDGE,
     note: [
-      '前推读数：只记录、不操作。完整月份按月末四张票冻结后不再改动；',
-      `收益按 SPEC §2（人民币全收益、年费、现金利率、κ=0.15%）与 L-106 引擎，信号月 f 用于下一收益月；`,
-      `36 个信号月对应收益到 ${RETURN_THROUGH}，最早判定 ${FIRST_JUDGE}；不确定则满 ${FINAL_MONTHS} 个月（${FINAL_JUDGE}）终判。`,
+      '前推读数：只记录、不操作。完整月份按月末四张票冻结后不再改动；missing 与 returns 同样只追加。',
+      `returns[] 只冻收益月目标权重；损益在判定时按 SPEC §2 与 L-106 引擎统一计算。`,
+      `判定只数 rows（missing 不计入 ${DECISION_MONTHS}）；满 ${DECISION_MONTHS} 个冻结信号月且收益到 ${RETURN_THROUGH} 后最早 ${FIRST_JUDGE} 判定；不确定则满 ${FINAL_MONTHS} 个月（${FINAL_JUDGE}）终判。`,
     ].join(''),
     current,
     rows,
@@ -466,8 +508,20 @@ export function buildRecord({
   }
 }
 
-/** 已冻结的行不能改、不能删 */
+/** 已冻结的 rows / missing / returns 不能改、不能删 */
 export function frozenViolations(previous, next) {
-  const after = new Map((next?.rows ?? []).map(r => [r.month, JSON.stringify(r)]))
-  return (previous?.rows ?? []).filter(r => after.get(r.month) !== JSON.stringify(r)).map(r => r.month)
+  const issues = []
+  const afterRows = new Map((next?.rows ?? []).map(r => [r.month, JSON.stringify(r)]))
+  for (const r of previous?.rows ?? []) {
+    if (afterRows.get(r.month) !== JSON.stringify(r)) issues.push(r.month)
+  }
+  const afterMiss = new Map((next?.missing ?? []).map(r => [r.month, JSON.stringify(r)]))
+  for (const r of previous?.missing ?? []) {
+    if (afterMiss.get(r.month) !== JSON.stringify(r)) issues.push(`missing ${r.month}`)
+  }
+  const afterRet = new Map((next?.returns ?? []).map(r => [r.month, JSON.stringify(r)]))
+  for (const r of previous?.returns ?? []) {
+    if (afterRet.get(r.month) !== JSON.stringify(r)) issues.push(`returns ${r.month}`)
+  }
+  return issues
 }

@@ -69,7 +69,7 @@ const LEDGERS = {
     rebuild: previous => refill.buildRecord({ previous, closes: { gspc: new Map(), spy: new Map(), dbmf: new Map(), kmlm: new Map(), bil: new Map() }, liveRows: [], generatedAt: GEN }),
   },
   'three-market-votes.json': {
-    frequency: 'monthly', calendar: 'cn', lag: 45, frozen: ['rows'], lib: threeMarket,
+    frequency: 'monthly', calendar: 'cn', lag: 45, frozen: ['rows', 'missing', 'returns'], lib: threeMarket,
     rebuild: previous => {
       const { blocked: _b, newlyMissing: _n, ...record } = threeMarket.buildRecord({
         previous,

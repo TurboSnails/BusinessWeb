@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // L-117 三地分仓位前推：每月末冻结 A 股 / 港股四张票与仓位，写入 public/data/three-market-votes.json。
 // 只追加；已冻结行被改写 → 退出码 2。待冻结月过期未齐 → 写 missing 并以非零退出。
-// 无待冻结月时远端取数失败只告警。用法：node scripts/three-market-votes-record.mjs
+// 无待冻结月时远端取数失败只告警（status: partial，fetchedAt 不刷新）。用法：node scripts/three-market-votes-record.mjs
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
@@ -14,18 +14,18 @@ import { beijingDate, leguleguToken } from './lib/legulegu-token.mjs'
 const root = p => fileURLToPath(new URL(`../${p}`, import.meta.url))
 const OUT = root('public/data/three-market-votes.json')
 const UA = 'Mozilla/5.0 (compatible; BusinessWeb-three-market-votes/1.0)'
+const HKMA_DAILY = 'https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity'
 
 const SOURCES = {
   A: {
     pe: 'legulegu:index-basic-pe addTtmPe（沪深300 滚动市盈率）',
     px: 'index-history.json indexes.csi300.monthly',
-    rate: 'cn-market-data.json series.cnShibor3m（3M Shibor 月末原生值；研究用 FRED 中国 3M 银行间月均值，见 CLARIFY-2）',
+    rate: 'cn-market-data.json series.cnShibor3m（3M Shibor 月末结算值；研究用 FRED，见 CLARIFY-2）',
   },
   H: {
     pe: 'eniu.com/chart/peindex/hkhsi/t/all + data-raw/jixing-global/hk-daily.json 官方日报拼接',
-    // Yahoo 1mo bar 时区错位，hsi.monthly 差一个月；改用 daily 按月取最后一个交易日
     px: 'index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）',
-    rate: 'HKMA hk-interbank-ir-endperiod ir_1m（当月真实值；禁止用 ffill 冻结前沿月）',
+    rate: 'HKMA daily-figures-interbank-liquidity hibor_fixing_1m → 月末最后营业日（不用月度公报，避免发布滞后）',
   },
   tier: 'macro-posture.json backtest.live.rows 月末正式定档',
 }
@@ -85,17 +85,25 @@ async function fetchEniuHsiPe() {
   return rows
 }
 
-/** 港金管局月末 1M HIBOR */
-async function fetchHibor() {
-  const base = 'https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/hk-interbank-ir-endperiod'
-  const { body } = await fetchJson(`${base}?pagesize=1000&offset=0&sortby=end_of_month&sortorder=asc`, {
-    headers: { 'user-agent': 'research-script/0.1' },
-  })
-  const recs = body?.result?.records
-  if (!Array.isArray(recs) || !recs.length) throw new Error('HKMA HIBOR 无数据')
-  return recs
-    .filter(r => r?.end_of_month != null && r.ir_1m != null)
-    .map(r => [String(r.end_of_month).slice(0, 7), Number(r.ir_1m)])
+/** 港金管局日度 1M HIBOR fixing → [[date, value], ...]（升序） */
+async function fetchHiborDaily() {
+  const rows = []
+  for (let offset = 0; offset < 8000; offset += 1000) {
+    const { body } = await fetchJson(
+      `${HKMA_DAILY}?pagesize=1000&offset=${offset}&sortby=end_of_date&sortorder=desc`,
+      { headers: { 'user-agent': 'research-script/0.1' } },
+    )
+    const recs = body?.result?.records
+    if (!Array.isArray(recs) || !recs.length) break
+    for (const r of recs) {
+      if (r?.end_of_date == null || r.hibor_fixing_1m == null) continue
+      rows.push([String(r.end_of_date).slice(0, 10), Number(r.hibor_fixing_1m)])
+    }
+    const oldest = recs.at(-1)?.end_of_date
+    if (typeof oldest === 'string' && oldest < '2015-01-01') break
+  }
+  if (!rows.length) throw new Error('HKMA 日度 HIBOR 无数据')
+  return rows.sort((a, b) => a[0].localeCompare(b[0]))
 }
 
 function readLocal(rel, fallback = null) {
@@ -133,13 +141,14 @@ async function main() {
   const settled = await Promise.allSettled([
     fetchLeguPe(now),
     fetchEniuHsiPe(),
-    fetchHibor(),
+    fetchHiborDaily(),
   ])
   const legu = settledMessage(settled[0])
   const eniu = settledMessage(settled[1])
   const hibor = settledMessage(settled[2])
+  const remoteOk = legu.ok && eniu.ok && hibor.ok
 
-  if (!legu.ok || !eniu.ok || !hibor.ok) {
+  if (!remoteOk) {
     const fails = [
       !legu.ok && `乐咕：${legu.error}`,
       !eniu.ok && `亿牛：${eniu.error}`,
@@ -153,7 +162,7 @@ async function main() {
 
   const lgRows = legu.ok ? legu.value : []
   const eniuRows = eniu.ok ? eniu.value : []
-  const hiborRows = hibor.ok ? hibor.value : []
+  const hiborDaily = hibor.ok ? hibor.value : []
 
   // 港股 PE：亿牛 + 官方日报拼接（与 market-cycle-hk-pe-history 同逻辑）
   let hkPeDaily = eniuRows
@@ -170,7 +179,7 @@ async function main() {
   const pxH = lastByMonth(indexHistory.indexes.hsi.daily)
   const rateARaw = shiborMonthEnd(cnMarket.series.cnShibor3m.history)
   const rateA = monthlyFfillToLastObs(rateARaw, '2006-10', today.slice(0, 7))
-  const rateHRaw = new Map(hiborRows.map(([m, v]) => [m, { date: `${m}-01`, value: v }]))
+  const rateHRaw = lastByMonth(hiborDaily)
   const rateH = monthlyFfillToLastObs(rateHRaw, '1996-07', today.slice(0, 7))
 
   const liveRows = macro.backtest?.live?.rows ?? []
@@ -202,9 +211,21 @@ async function main() {
     process.exit(2)
   }
 
-  // 写入前去掉运行态字段
   const { blocked, newlyMissing, ...payload } = next
-  writeDatasetFile(OUT, payload)
+  // 告警路径：partial，且远端 source.fetchedAt 置 null（不假装刚取成功）
+  const sourceAt = remoteOk ? now.toISOString() : null
+  const overrides = {
+    source: [
+      { id: 'legulegu-index-basic-pe', url: 'https://legulegu.com/api/stockdata/index-basic-pe', fetchedAt: sourceAt },
+      { id: 'eniu-hsi-pe', url: 'https://eniu.com/chart/peindex/hkhsi/t/all', fetchedAt: sourceAt },
+      { id: 'hkma-hibor-daily', url: HKMA_DAILY, fetchedAt: sourceAt },
+      { id: 'index-history', url: 'data/index-history.json', fetchedAt: null },
+      { id: 'cn-market-data', url: 'data/cn-market-data.json', fetchedAt: null },
+      { id: 'macro-posture', url: 'data/macro-posture.json', fetchedAt: null },
+    ],
+    ...(remoteOk ? {} : { status: 'partial' }),
+  }
+  writeDatasetFile(OUT, payload, overrides)
 
   if (newlyMissing?.length) {
     console.error(`L-117 月末超过宽限仍未就绪，已记 missing：${newlyMissing.map(m => `${m.month}（${m.reasons.join('；')}）`).join('、')}`)
@@ -219,7 +240,8 @@ async function main() {
       ? `最新 ${last.month} A ${last.markets.A.share} / 港 ${last.markets.H.share}`
       : `尚无冻结行（等 ${SINCE} 月末收盘与 v2.2 正式定档）`)
     + (payload.current ? `；当月 ${payload.current.month} 预估 A ${payload.current.markets.A.share} / 港 ${payload.current.markets.H.share}` : '')
-    + (payload.returns?.length ? `；收益月目标权重 ${payload.returns.length} 条` : ''))
+    + (payload.returns?.length ? `；收益月目标权重 ${payload.returns.length} 条` : '')
+    + (remoteOk ? '' : '；远端取数 partial'))
 }
 
 await main().catch(error => {

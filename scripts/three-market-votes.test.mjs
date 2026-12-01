@@ -7,9 +7,10 @@ import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import {
   FIRST_JUDGE, LATE_DAYS, RETURN_THROUGH, SINCE, addMonth, buildRecord, daysPastMonthEnd,
-  fSeriesForReturns, freezeMonth, frozenViolations, lastByMonth, liquidityNativeReady,
-  liquidityUnfavorable, marketReading, monthReady, monthlyFfill, monthlyFfillToLastObs,
-  pendingMonths, shareFromVotes, trendUnfavorable, valuationUnfavorableStrict,
+  fSeriesForReturns, freezeMonth, frozenViolations, lastByMonth, lastTradingDayOfMonth,
+  liquidityNativeReady, liquidityUnfavorable, marketReading, monthReady, monthSettled,
+  monthlyFfill, monthlyFfillToLastObs, pendingMonths, returnTargetFromSignal,
+  shareFromVotes, trendUnfavorable, valuationUnfavorableStrict,
 } from './lib/three-market-votes.mjs'
 import { beijingDate, leguleguToken } from './lib/legulegu-token.mjs'
 
@@ -102,7 +103,7 @@ test('前推台账：只追加、已冻结行改写被检出；起点前不写�
   }
   const px = new Map(pe)
   const rate = new Map()
-  for (const m of pe.keys()) rate.set(m, { date: `${m}-01`, value: 2 })
+  for (const m of pe.keys()) rate.set(m, { date: lastTradingDayOfMonth(m, 'cn'), value: 2 })
   const tiers = new Map([['2026-11', 'neutral'], ['2026-12', 'lean-defense'], ['2027-01', 'offense']])
   const series = { A: { pe, px, rate }, H: { pe, px, rate }, tiers }
   const sources = {
@@ -122,6 +123,8 @@ test('前推台账：只追加、已冻结行改写被检出；起点前不写�
   assert.equal(first.returnThrough, RETURN_THROUGH)
   assert.equal(first.returns[0]?.month, '2027-01')
   assert.equal(first.returns[0]?.fA, first.rows[0].markets.A.share)
+  assert.equal(first.returns[0]?.weights.cash, returnTargetFromSignal(first.rows[0]).weights.cash)
+  assert.ok(!String(first.returns[0].weights.cash).includes('000000000'))
 
   const again = buildRecord({ previous: first, series, sources, today: '2027-01-06', generatedAt: 't1', liveRows })
   assert.deepEqual(again.rows, first.rows)
@@ -130,25 +133,25 @@ test('前推台账：只追加、已冻结行改写被检出；起点前不写�
   const tampered = { ...again, rows: [{ ...again.rows[0], markets: { ...again.rows[0].markets, A: { ...again.rows[0].markets.A, share: 0 } } }] }
   assert.deepEqual(frozenViolations(first, tampered), ['2026-12'])
 
+  const missTampered = { ...again, missing: [] }
+  const withMiss = { ...again, missing: [{ month: '2027-01', reasons: ['x'], markedAt: '2027-02-01' }] }
+  assert.deepEqual(frozenViolations(withMiss, missTampered), ['missing 2027-01'])
+  const retTampered = { ...again, returns: [{ ...again.returns[0], fA: 0 }] }
+  assert.deepEqual(frozenViolations(again, retTampered), ['returns 2027-01'])
+
   // 缺 2027-01 正式档：即使后面有 2027-02 也不跳过追加（today 仍在宽限内 → blocked，不 missing）
   const liveGap = [
     ...liveRows,
     { d: '2027-02', final: 'offense', status: 'official' },
   ]
+  const peGap = new Map([...pe, ['2027-01', { date: '2027-01-29', value: 12 }], ['2027-02', { date: '2027-02-26', value: 12 }]])
+  const rateGap = new Map([...rate, ['2027-01', { date: '2027-01-29', value: 2 }], ['2027-02', { date: '2027-02-26', value: 2 }]])
   const withGap = buildRecord({
     previous: first,
     series: {
       ...series,
-      A: {
-        pe: new Map([...pe, ['2027-01', { date: '2027-01-29', value: 12 }], ['2027-02', { date: '2027-02-26', value: 12 }]]),
-        px: new Map([...px, ['2027-01', { date: '2027-01-29', value: 12 }], ['2027-02', { date: '2027-02-26', value: 12 }]]),
-        rate: new Map([...rate, ['2027-01', { date: '2027-01-01', value: 2 }], ['2027-02', { date: '2027-02-01', value: 2 }]]),
-      },
-      H: {
-        pe: new Map([...pe, ['2027-01', { date: '2027-01-29', value: 12 }], ['2027-02', { date: '2027-02-26', value: 12 }]]),
-        px: new Map([...px, ['2027-01', { date: '2027-01-29', value: 12 }], ['2027-02', { date: '2027-02-26', value: 12 }]]),
-        rate: new Map([...rate, ['2027-01', { date: '2027-01-01', value: 2 }], ['2027-02', { date: '2027-02-01', value: 2 }]]),
-      },
+      A: { pe: peGap, px: peGap, rate: rateGap },
+      H: { pe: peGap, px: peGap, rate: rateGap },
     },
     sources,
     today: '2027-02-05',
@@ -286,10 +289,10 @@ test('monthReady：利率缺原生月则未就绪', () => {
   const pe = new Map([['2026-12', { date: '2026-12-31', value: 10 }]])
   const px = new Map(pe)
   const rateFilled = new Map([
-    ['2026-09', { date: '2026-09-01', value: 1 }],
+    ['2026-09', { date: '2026-09-30', value: 1 }],
     ['2026-12', { date: '2026-11-01', value: 2 }], // 假填
   ])
-  const rateRaw = new Map([['2026-09', { date: '2026-09-01', value: 1 }], ['2026-11', { date: '2026-11-01', value: 2 }]])
+  const rateRaw = new Map([['2026-09', { date: '2026-09-30', value: 1 }], ['2026-11', { date: '2026-11-30', value: 2 }]])
   const check = monthReady('2026-12', {
     peA: pe, peH: pe, pxA: px, pxH: px,
     rateA: rateFilled, rateH: rateFilled,
@@ -298,4 +301,52 @@ test('monthReady：利率缺原生月则未就绪', () => {
   })
   assert.equal(check.ready, false)
   assert.ok(check.reasons.some(r => /利率缺/.test(r)))
+})
+
+test('monthReady：月中数据不能冻结（仅日期在月内不够）', () => {
+  const pe = new Map([['2026-12', { date: '2026-12-02', value: 10 }]])
+  const px = new Map([['2026-12', { date: '2026-12-02', value: 100 }]])
+  const rate = new Map([
+    ['2026-09', { date: '2026-09-30', value: 1.5 }],
+    ['2026-12', { date: '2026-12-15', value: 2.0 }],
+  ])
+  assert.equal(monthSettled(pe, '2026-12', 'cn'), false)
+  assert.equal(monthSettled(rate, '2026-12', 'cn'), false)
+  const check = monthReady('2026-12', {
+    peA: pe, peH: pe, pxA: px, pxH: px,
+    rateA: rate, rateH: rate, rateARaw: rate, rateHRaw: rate,
+    official: { d: '2026-12', status: 'official', final: 'neutral' },
+  })
+  assert.equal(check.ready, false)
+  assert.ok(check.reasons.some(r => /未结算/.test(r)))
+
+  // 有更晚月 → 结算
+  const peDone = new Map([...pe, ['2027-01', { date: '2027-01-05', value: 11 }]])
+  assert.equal(monthSettled(peDone, '2026-12', 'cn'), true)
+  // 观测日 = 月末交易日 → 结算
+  const peEnd = new Map([['2026-12', { date: lastTradingDayOfMonth('2026-12', 'cn'), value: 10 }]])
+  assert.equal(monthSettled(peEnd, '2026-12', 'cn'), true)
+})
+
+test('HKMA 日度 hibor_fixing_1m 月末 = 研究月度 ir_1m（2026-08/09/10）', () => {
+  const study = Object.fromEntries(
+    readGz('docs/research/hk-timing-2026-11-30/inputs.json.gz').hkma_hibor_month_end
+      .map(r => [String(r[0]).slice(0, 7), Number(r[1])]),
+  )
+  // 用已核对的月末点构造日度序列（含月中噪声），lastByMonth 应落到公报值
+  const daily = [
+    ['2026-08-15', 2.9],
+    ['2026-08-31', 2.85],
+    ['2026-09-10', 2.95],
+    ['2026-09-30', 3.00518],
+    ['2026-10-15', 2.8],
+    ['2026-10-30', 2.70923],
+    ['2026-11-02', 2.7],
+  ]
+  const byMonth = lastByMonth(daily)
+  for (const m of ['2026-08', '2026-09', '2026-10']) {
+    assert.equal(byMonth.get(m).value, study[m], m)
+  }
+  assert.equal(byMonth.get('2026-08').date, '2026-08-31')
+  assert.equal(byMonth.get('2026-10').date, '2026-10-30')
 })

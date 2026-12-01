@@ -169,7 +169,7 @@ const threeMarketSpec = ledgerSpec({
   source: b => [
     src('legulegu-index-basic-pe', 'https://legulegu.com/api/stockdata/index-basic-pe', fetched(b)),
     src('eniu-hsi-pe', 'https://eniu.com/chart/peindex/hkhsi/t/all', fetched(b)),
-    src('hkma-hibor', 'https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/hk-interbank-ir-endperiod', fetched(b)),
+    src('hkma-hibor-daily', 'https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity', fetched(b)),
     src('index-history', 'data/index-history.json'),
     src('cn-market-data', 'data/cn-market-data.json'),
     src('macro-posture', 'data/macro-posture.json'),
