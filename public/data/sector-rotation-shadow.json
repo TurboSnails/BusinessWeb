@@ -12,8 +12,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-11-30",
-  "generatedAt": "2026-12-01T11:03:26.108Z",
+  "asOf": "2026-12-01",
+  "generatedAt": "2026-12-01T22:47:38.224Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -49,40 +49,35 @@
         "XLK",
         "XLB"
       ],
-      "S2": null
+      "S2": [
+        "XLE",
+        "XLV",
+        "XLP"
+      ]
     },
     "ret": {
-      "S1": null,
-      "S2": null,
-      "EW9": null,
-      "SPY": null
+      "S1": 0.01136,
+      "S2": -0.002425,
+      "EW9": 0.005286,
+      "SPY": 0.008364
     },
     "etf": {
-      "XLB": null,
-      "XLE": null,
-      "XLF": null,
-      "XLI": null,
-      "XLK": null,
-      "XLP": null,
-      "XLU": null,
-      "XLV": null,
-      "XLY": null,
-      "SPY": null
+      "XLB": -0.002701,
+      "XLE": 0.013983,
+      "XLF": -0.000528,
+      "XLI": 0.018389,
+      "XLK": 0.022799,
+      "XLP": -0.007565,
+      "XLU": 0.007576,
+      "XLV": -0.013693,
+      "XLY": 0.009311,
+      "SPY": 0.008364
     },
-    "period": null,
-    "missing": [
-      "XLB",
-      "XLE",
-      "XLF",
-      "XLI",
-      "XLK",
-      "XLP",
-      "XLU",
-      "XLV",
-      "XLY",
-      "SPY",
-      "S2 入选"
+    "period": [
+      "2026-11-30",
+      "2026-12-01"
     ],
+    "missing": [],
     "estimate": true
   },
   "rows": [],

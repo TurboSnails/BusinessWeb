@@ -4,17 +4,17 @@
     {
       "id": "legulegu-index-basic-pe",
       "url": "https://legulegu.com/api/stockdata/index-basic-pe",
-      "fetchedAt": "2026-12-01T11:03:03.625Z"
+      "fetchedAt": "2026-12-01T22:47:09.068Z"
     },
     {
       "id": "eniu-hsi-pe",
       "url": "https://eniu.com/chart/peindex/hkhsi/t/all",
-      "fetchedAt": "2026-12-01T11:03:03.625Z"
+      "fetchedAt": "2026-12-01T22:47:09.068Z"
     },
     {
       "id": "hkma-hibor-daily",
       "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=100&offset=0&sortby=end_of_date&sortorder=desc",
-      "fetchedAt": "2026-12-01T11:03:03.625Z"
+      "fetchedAt": "2026-12-01T22:47:09.068Z"
     },
     {
       "id": "index-history",
@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-01T11:03:03.625Z",
+  "generatedAt": "2026-12-01T22:47:09.068Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -104,8 +104,8 @@
       "H": {
         "votes": {
           "valuation": false,
-          "trend": true,
-          "liquidity": null,
+          "trend": null,
+          "liquidity": false,
           "global": false
         },
         "favorable": null,
@@ -118,13 +118,13 @@
             "percentile": 0.6125
           },
           "price": {
-            "value": 22800.89,
-            "date": "2026-12-01",
+            "value": null,
+            "date": null,
             "source": "index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）"
           },
           "rate": {
-            "value": null,
-            "date": null,
+            "value": 3.54857,
+            "date": "2026-12-01",
             "source": "HKMA daily-figures-interbank-liquidity hibor_fixing_1m → 月末最后营业日（不用月度公报，避免发布滞后）"
           },
           "ratePrev3": {

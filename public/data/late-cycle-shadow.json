@@ -28,7 +28,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-01T11:03:03.560Z",
+  "generatedAt": "2026-12-01T22:47:09.002Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "days",
@@ -115,7 +115,75 @@
       "C5 6 个月涨幅"
     ],
     "estimate": true,
-    "heatFrom": "2026-10"
+    "heatFrom": "2026-11"
   },
-  "rows": []
+  "rows": [
+    {
+      "month": "2026-11",
+      "tier": "lean-offense",
+      "heat": "hot",
+      "G": true,
+      "H": true,
+      "values": {
+        "baaChange": -0.09,
+        "volTrend": 0.422,
+        "nearHigh": 0.9556,
+        "highsLatest": 8.2,
+        "highsMax12": 63.3,
+        "defRel3m": 0.027,
+        "spx6m": -0.031,
+        "spx2m": -0.0401
+      },
+      "cracks": {
+        "C1": false,
+        "C2": true,
+        "C3": true,
+        "C4": false,
+        "C5": true,
+        "C5b": true
+      },
+      "counts": {
+        "n": 3,
+        "nA": 2,
+        "nB": 3,
+        "nD": 2,
+        "nE": 1,
+        "nF": 2
+      },
+      "flags": {
+        "W1": true,
+        "W2": true,
+        "B": true
+      },
+      "trendCap": {
+        "below": false,
+        "triggerPrice": 7328.51,
+        "monthAvg": 7390.2,
+        "c2Tier": "lean-offense"
+      },
+      "panicValueTrend": {
+        "panic": {
+          "baaChange": -0.09,
+          "volTrend": 0.422,
+          "hit": false
+        },
+        "valuation": {
+          "cape": 36.44,
+          "percentile": 95.9,
+          "percentileSince": "1900-01",
+          "source": "market-radar.shillerCape"
+        },
+        "trend": {
+          "below": false,
+          "monthAvg": 7390.2,
+          "ma10": 7334.68,
+          "close": 7344.73
+        },
+        "macroTier": "lean-offense",
+        "missing": []
+      },
+      "missing": [],
+      "frozenAt": "2026-12-01"
+    }
+  ]
 }
