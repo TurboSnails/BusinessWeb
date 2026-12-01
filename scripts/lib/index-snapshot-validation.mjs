@@ -50,11 +50,12 @@ export function assertIndexSnapshot(next, previous = null, asOf = new Date().toI
   }
   for (const key of Object.keys(previous?.indexes ?? {})) if (!next.indexes[key]) throw new Error(`${key} 指数消失，保留原快照`)
   for (const [key, ix] of entries) {
-    if (!ix.latest || !Number.isFinite(ix.latest.value) || ix.latest.value <= 0 || !validDate(ix.latest.date) || !valid(ix.monthly) || !ix.monthly.length || !valid(ix.fpe) || (ix.ref && !valid(ix.ref.points))) throw new Error(`${key} 指数数据结构或观测无效`)
+    if (!ix.latest || !Number.isFinite(ix.latest.value) || ix.latest.value <= 0 || !validDate(ix.latest.date) || !valid(ix.monthly) || !ix.monthly.length || !valid(ix.fpe) || (ix.ref && !valid(ix.ref.points)) || (ix.refOwn && !valid(ix.refOwn.points))) throw new Error(`${key} 指数数据结构或观测无效`)
     const old = previous?.indexes?.[key]
     retain(old?.monthly, ix.monthly, `${key} 月线`, 'month')
     retain(old?.fpe, ix.fpe, `${key} 本站PE`, 'month')
     if (old?.ref && old.ref.source === ix.ref?.source) retain(old.ref.points, ix.ref?.points, `${key} 参考PE`, 'last')
+    if (old?.refOwn && old.refOwn.source === ix.refOwn?.source) retain(old.refOwn.points, ix.refOwn?.points, `${key} 自算Forward PE`, 'last')
     if (old?.latest?.date > ix.latest.date) throw new Error(`${key} 最新观测回退，保留原快照`)
   }
 }

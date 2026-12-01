@@ -71,8 +71,13 @@ function Row({ id, ix, open, onToggle }: { id: string; ix: IndexData; open: bool
           <td colSpan={9} className="macro-val__detail">
             {ix.note && <p className="macro-muted">{ix.note}</p>}
             {ix.links && ix.links.length > 0 && <p className="macro-muted">外部查看：{ix.links.map((l, i) => <React.Fragment key={l.url}>{i > 0 && ' · '}<a href={l.url} target="_blank" rel="noreferrer noopener">{l.label}</a></React.Fragment>)}</p>}
-            {(ix.ref || ix.fpe.length > 0) && <h4>{ix.ref?.kind === 'trailing' ? '滚动 PE（TTM）走势' : 'Forward PE 走势'}</h4>}
-            {(ix.ref || ix.fpe.length > 0) && <FpeChart own={ix.fpe} refPoints={ix.ref?.points} est={est} refSource={ix.ref?.source} label={`${ix.name} ${ix.ref?.kind === 'trailing' ? '滚动 PE' : 'Forward PE'}`} />}
+            {(ix.ref || ix.refOwn || ix.fpe.length > 0) && <h4>{ix.ref?.kind === 'trailing' ? '滚动 PE（TTM）走势' : 'Forward PE 走势'}</h4>}
+            {(ix.ref || ix.refOwn || ix.fpe.length > 0) && <FpeChart own={ix.fpe} refPoints={ix.ref?.points ?? ix.refOwn?.points} est={est} refSource={ix.ref?.source ?? ix.refOwn?.source} label={`${ix.name} ${ix.ref?.kind === 'trailing' ? '滚动 PE' : 'Forward PE'}`} />}
+            {ix.refOwn && !ix.ref && (
+              <p className="macro-muted" role="note">
+                终端授权 Forward PE 历史不再再分发；图上自 {ix.refOwn.from ?? '2026-08-05'} 起为 History of Market 自算 FY1/FY2 混合序列（CC BY 4.0），与旧终端序列不拼接、不可直接对比。
+              </p>
+            )}
             {ix.agg && ix.members && (
               <>
                 <h4>成分股 PE</h4>
@@ -158,7 +163,7 @@ export function ValuationView({ data: initial, onData }: { data: IndexSnapshot; 
         <ul>
           <li>价格：{data.sourceNote.split('；')[0]}，月收盘；A股注册指数使用腾讯指数月线，具体观测日期见各指数展开说明。GitHub Action 每周六随宏观数据更新，抓取时间不代表每个字段的实际观测日期。</li>
           <li>NDX、SOX 的 PE：没有免费的指数 PE 接口，所以逐只取成分股的 Forward PE（未来 12 个月预期）和市值，按市值加权汇总。成分股名单是近似的，未与官方名单核对，权重也不是指数的实际权重，读数与官方或 FactSet 口径会有出入，适合和自己的历史比。历史从第一次更新起每月记一个点，满 24 个月才显示分位。</li>
-          <li>标普 500、NDX、SOX 的历史线：来自 <a href="https://historyofmarket.com/" target="_blank" rel="noreferrer">History of Market</a>（CC BY 4.0）的 12 个月一致预期 Forward PE 周度序列。标普 500 取 1990 年起的全部读数；NDX、SOX 取 2011 年起（SOX 在 2011 年前盈利接近零或为负，PE 失真，所以不取，且剔除超过 50 倍的值；NDX 2001 年有互联网泡沫的极端值，也不取）。该来源更新有滞后，最后一个读数可能早于今天。</li>
+          <li>标普 500、NDX、SOX 的外部历史线：只发布 <a href="https://historyofmarket.com/" target="_blank" rel="noreferrer">History of Market</a> 自算的 FY1/FY2 混合 Forward PE（日频按周取末值，CC BY 4.0，自 2026-08-05）。接口里的终端授权 `forward` 序列声明为 display only、禁止再分发，本站已撤下；此前依赖该序列的更早历史标为不可用，两段不拼接。</li>
           <li>恒生、上证只有 Siblis Research 免费版的 8 个半年快照（2023-12 至 2026-06），再用每日价格估算成逐日线，图上标明是估算。想要 2008 年起的完整历史，请导出 CSV 后用 npm run index:ref-import 导入。</li>
           <li>其他指数没有成分股名单，Forward PE 可手动录入：<code>npm run index:fpe -- spx 22.5 2026-09</code>（指数代号：{Object.keys(data.indexes).join('、')}），来源自己定，同一指数固定一个来源。</li>
           <li>批量补录历史：准备 CSV（表头 <code>month,ndx,sox</code>，每行一个月，如 <code>2024-06,26.1,24.3</code>），运行 <code>npm run index:fpe-import -- 文件.csv</code>。</li>

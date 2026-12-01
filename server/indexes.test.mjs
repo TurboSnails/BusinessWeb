@@ -34,10 +34,26 @@ test('导入数据不足 24 行时报错', () => {
   assert.throws(() => setRef({ indexes: { hsi: {} } }, 'hsi', [['2020-01-01', '10']], 's'), /不足 24/)
 })
 
-import { weeklyPoints } from './indexes.mjs'
+import { weeklyPoints, parseHomOwnBody, fetchHistoryOfMarket } from './indexes.mjs'
 test('日度 PE 按周压缩：每周留最后一个交易日', () => {
   const rows = [['2026-09-28', 10], ['2026-09-29', 11], ['2026-10-02', 12], ['2026-10-05', 13]]
   assert.deepEqual(weeklyPoints(rows), [['2026-10-02', 12], ['2026-10-05', 13]])
+})
+test('forwardOwn 按周取末值并记录许可证例外；不再拉取授权 forward', async () => {
+  const daily = Array.from({ length: 20 }, (_, i) => ({ date: `2026-08-${String(5 + i).padStart(2, '0')}`, value: 20 - i * 0.05 }))
+  const own = parseHomOwnBody({
+    forwardOwn: daily,
+    forward: [{ date: '1990-06-29', value: 14 }],
+    _license: 'Data: CC BY 4.0',
+    _license_exceptions: { forward: 'Licensed terminal series: display only' },
+    source: { forwardOwnMethod: 'FY1/FY2 blend' },
+    updated: '2026-11-28',
+  }, { pickOwn: d => d.forwardOwn, cap: 60 })
+  assert.ok(own.points.length >= 2)
+  assert.equal(own.from, '2026-08-05')
+  assert.match(own.licenseException, /display only/)
+  assert.equal(own.method, 'FY1/FY2 blend')
+  await assert.rejects(() => fetchHistoryOfMarket('spx'), /停发/)
 })
 
 import { dedupeShareClasses, setFpe, yahooSymbol } from './indexes.mjs'
