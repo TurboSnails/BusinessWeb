@@ -25,6 +25,18 @@ function stubFetch(override?: Override): void {
   }))
 }
 
+/**
+ * ETF 影子快照每个工作日都会更新：测试把「今天」固定在 2026-11-28，读真实文件时日期会晚于「今天」、
+ * 当天还可能不完整，结果随数据漂移。这里把它冻结成 NOW 前一个交易日的完整快照，其余字段沿用真实文件。
+ */
+const frozenEtfTiming: Override = path => {
+  if (path !== 'data/etf-timing.json') return null
+  const body = JSON.parse(readFileSync(resolve(PUBLIC, path), 'utf8')) as { latest?: Record<string, unknown>; asOf?: string }
+  const summary = { ...(body.latest?.summary as Record<string, unknown> | undefined), missing: 0 }
+  const latest = { ...body.latest, asOf: '2026-11-27', complete: true, missing: [], summary }
+  return new Response(JSON.stringify({ ...body, asOf: '2026-11-27', latest }), { status: 200, headers: { 'content-type': 'application/json' } })
+}
+
 afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
@@ -53,7 +65,7 @@ describe('策略监控页签', () => {
   })
 
   it('每条记录一张卡片，写明纪律；名称、起始、最新读数、下一个复核都在', async () => {
-    stubFetch()
+    stubFetch(frozenEtfTiming)
     render(<StrategyMonitor now={NOW} />)
     await waitFor(() => expect(screen.getByTestId('mon-summary')).toBeTruthy())
     expect(screen.getByTestId('mon-discipline').textContent).toBe(MONITOR_DISCIPLINE)
