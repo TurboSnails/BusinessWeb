@@ -7,15 +7,14 @@ import { fileURLToPath } from 'node:url'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { spliceOfficialDaily, parseOfficialDaily, ENIU_HSI_PE_STOPPED_ON } from './market-cycle-hk-pe-history.mjs'
 import {
-  SINCE, buildRecord, frozenViolations, lastByMonth, monthlyFfillToLastObs, pendingMonths,
+  SINCE, buildRecord, frozenViolations, hiborDailyListUrl, lastByMonth, monthlyFfillToLastObs,
+  pendingMonths,
 } from './lib/three-market-votes.mjs'
 import { beijingDate, leguleguToken } from './lib/legulegu-token.mjs'
 
 const root = p => fileURLToPath(new URL(`../${p}`, import.meta.url))
 const OUT = root('public/data/three-market-votes.json')
 const UA = 'Mozilla/5.0 (compatible; BusinessWeb-three-market-votes/1.0)'
-const HKMA_DAILY = 'https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity'
-
 const SOURCES = {
   A: {
     pe: 'legulegu:index-basic-pe addTtmPe（沪深300 滚动市盈率）',
@@ -85,24 +84,19 @@ async function fetchEniuHsiPe() {
   return rows
 }
 
-/** 港金管局日度 1M HIBOR fixing → [[date, value], ...]（升序） */
+/** 港金管局日度 1M HIBOR fixing：单页 pagesize=100（约 4 个月），够 M−3～M；不分页 */
 async function fetchHiborDaily() {
+  const { body } = await fetchJson(hiborDailyListUrl(), {
+    headers: { 'user-agent': 'research-script/0.1' },
+  })
+  const recs = body?.result?.records
+  if (!Array.isArray(recs) || !recs.length) throw new Error('HKMA 日度 HIBOR 无数据')
   const rows = []
-  for (let offset = 0; offset < 8000; offset += 1000) {
-    const { body } = await fetchJson(
-      `${HKMA_DAILY}?pagesize=1000&offset=${offset}&sortby=end_of_date&sortorder=desc`,
-      { headers: { 'user-agent': 'research-script/0.1' } },
-    )
-    const recs = body?.result?.records
-    if (!Array.isArray(recs) || !recs.length) break
-    for (const r of recs) {
-      if (r?.end_of_date == null || r.hibor_fixing_1m == null) continue
-      rows.push([String(r.end_of_date).slice(0, 10), Number(r.hibor_fixing_1m)])
-    }
-    const oldest = recs.at(-1)?.end_of_date
-    if (typeof oldest === 'string' && oldest < '2015-01-01') break
+  for (const r of recs) {
+    if (r?.end_of_date == null || r.hibor_fixing_1m == null) continue
+    rows.push([String(r.end_of_date).slice(0, 10), Number(r.hibor_fixing_1m)])
   }
-  if (!rows.length) throw new Error('HKMA 日度 HIBOR 无数据')
+  if (!rows.length) throw new Error('HKMA 日度 HIBOR 无有效 fixing')
   return rows.sort((a, b) => a[0].localeCompare(b[0]))
 }
 
@@ -218,7 +212,7 @@ async function main() {
     source: [
       { id: 'legulegu-index-basic-pe', url: 'https://legulegu.com/api/stockdata/index-basic-pe', fetchedAt: sourceAt },
       { id: 'eniu-hsi-pe', url: 'https://eniu.com/chart/peindex/hkhsi/t/all', fetchedAt: sourceAt },
-      { id: 'hkma-hibor-daily', url: HKMA_DAILY, fetchedAt: sourceAt },
+      { id: 'hkma-hibor-daily', url: hiborDailyListUrl(), fetchedAt: sourceAt },
       { id: 'index-history', url: 'data/index-history.json', fetchedAt: null },
       { id: 'cn-market-data', url: 'data/cn-market-data.json', fetchedAt: null },
       { id: 'macro-posture', url: 'data/macro-posture.json', fetchedAt: null },

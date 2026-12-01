@@ -6,11 +6,12 @@ import { gunzipSync } from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import {
-  FIRST_JUDGE, LATE_DAYS, RETURN_THROUGH, SINCE, addMonth, buildRecord, daysPastMonthEnd,
-  fSeriesForReturns, freezeMonth, frozenViolations, lastByMonth, lastTradingDayOfMonth,
+  FIRST_JUDGE, HIBOR_DAILY_PAGESIZE, LATE_DAYS, LATEST_FIRST_JUDGE, LATEST_SIGNAL_THROUGH,
+  RETURN_THROUGH, SINCE, addMonth, buildRecord, daysPastMonthEnd, fSeriesForReturns,
+  freezeMonth, frozenViolations, hiborDailyListUrl, lastByMonth, lastTradingDayOfMonth,
   liquidityNativeReady, liquidityUnfavorable, marketReading, monthReady, monthSettled,
-  monthlyFfill, monthlyFfillToLastObs, pendingMonths, returnTargetFromSignal,
-  shareFromVotes, trendUnfavorable, valuationUnfavorableStrict,
+  monthlyFfill, monthlyFfillToLastObs, pendingMonths, returnTargetForMissingSignal,
+  returnTargetFromSignal, shareFromVotes, trendUnfavorable, valuationUnfavorableStrict,
 } from './lib/three-market-votes.mjs'
 import { beijingDate, leguleguToken } from './lib/legulegu-token.mjs'
 
@@ -178,27 +179,18 @@ test('freezeMonth 带上输入值与来源', () => {
   assert.equal(row.frozenAt, '2026-11-01')
 })
 
-test('港股月末价：生产 hsi.daily lastByMonth 与研究 yahoo_hsi_daily 近月一致；hsi.monthly 错位', () => {
+test('港股月末价：生产 hsi.daily lastByMonth 与研究 yahoo_hsi_daily 近月一致', () => {
   const ih = readJson('public/data/index-history.json')
   const study = lastByMonth(readGz('docs/research/hk-timing-2026-11-30/inputs.json.gz').yahoo_hsi_daily)
   const fromDaily = lastByMonth(ih.indexes.hsi.daily)
-  const fromMonthly = lastByMonth(ih.indexes.hsi.monthly)
-  // 日线自 2021-11，够 10 个月趋势窗；核对重叠近月
   const overlap = [...fromDaily.keys()].filter(m => study.has(m) && m >= '2025-01').sort()
   assert.ok(overlap.length >= 6, `重叠近月太少：${overlap.length}`)
   const near = (a, b) => Math.abs(a - b) < 0.05
   for (const m of overlap) {
     assert.ok(near(fromDaily.get(m).value, study.get(m).value), `daily ${m}: ${fromDaily.get(m).value} vs ${study.get(m).value}`)
   }
-  // monthly 相对 daily 错位一个月（Yahoo 1mo 时区）：至少近几个月有不一致
-  let mismatches = 0
-  for (const m of overlap) {
-    if (!fromMonthly.has(m) || !near(fromMonthly.get(m).value, fromDaily.get(m).value)) mismatches += 1
-  }
-  assert.ok(mismatches >= 3, `期望 hsi.monthly 相对 daily 多月错位，实际 ${mismatches}`)
-  // 2026-10：daily 月末是 10-30≈23294.42；monthly 的 2026-10-31 实际是 11 月收盘
+  // 前推用 daily；main 已修 parseMonthly 后 monthly 可与 daily 对齐，不再断言错位
   assert.ok(near(fromDaily.get('2026-10')?.value, 23294.42))
-  assert.ok(near(fromMonthly.get('2026-10')?.value, 22694.77))
   assert.ok(near(fromDaily.get('2026-11')?.value, 22694.77))
 })
 
@@ -223,25 +215,59 @@ test('利率：ffill 不到未发布月；冻结要求 M 与 M−3 原生值', (
   assert.equal(liquidityUnfavorable(bad, '2026-12'), liquidityUnfavorable(filled, '2026-11'))
 })
 
-test('过期未就绪写入 missing；pendingMonths 不含已 missing', () => {
+test('过期未就绪写入 missing；下一收益月沿用权重；pendingMonths 不含已 missing', () => {
   const pe = new Map()
-  for (let i = 0; i < 130; i += 1) {
-    const m = addMonth('2016-01', i)
-    pe.set(m, { date: `${m}-28`, value: 12 })
+  for (let m = '2016-01'; m <= '2027-02'; m = addMonth(m, 1)) {
+    pe.set(m, { date: lastTradingDayOfMonth(m, 'cn'), value: 12 })
   }
   const px = new Map(pe)
-  const rate = new Map([...pe.keys()].map(m => [m, { date: `${m}-01`, value: 2 }]))
-  // 故意不给 2026-12 正式档
-  const series = { A: { pe, px, rate }, H: { pe, px, rate }, tiers: new Map() }
+  const rate = new Map([...pe.keys()].map(m => [m, { date: lastTradingDayOfMonth(m, 'cn'), value: 2 }]))
   const sources = { A: { pe: 't', px: 't', rate: 't' }, H: { pe: 't', px: 't', rate: 't' }, tier: 't' }
-  assert.ok(daysPastMonthEnd('2026-12', '2027-01-15') > LATE_DAYS)
+  // 先冻 2026-12，再让 2027-01 missing
+  const live12 = [{ d: '2026-12', final: 'offense', status: 'official' }]
+  const series = { A: { pe, px, rate }, H: { pe, px, rate }, tiers: new Map([['2026-12', 'offense']]) }
+  const first = buildRecord({ previous: null, series, sources, today: '2027-01-05', generatedAt: 't0', liveRows: live12 })
+  assert.equal(first.rows[0]?.month, '2026-12')
+  assert.ok(daysPastMonthEnd('2027-01', '2027-02-15') > LATE_DAYS)
   const late = buildRecord({
-    previous: null, series, sources, today: '2027-01-15', generatedAt: 't', liveRows: [], lateDays: LATE_DAYS,
+    previous: first, series, sources, today: '2027-02-15', generatedAt: 't1', liveRows: live12, lateDays: LATE_DAYS,
   })
-  assert.equal(late.rows.length, 0)
-  assert.equal(late.newlyMissing[0]?.month, '2026-12')
-  assert.deepEqual(pendingMonths(late, '2027-01-16'), []) // 2026-12 已 missing；当前月不进待冻
-  assert.deepEqual(pendingMonths(late, '2027-02-01'), ['2027-01'])
+  assert.equal(late.newlyMissing[0]?.month, '2027-01')
+  const missRet = late.returns.find(r => r.signalMonth === '2027-01')
+  assert.equal(missRet?.signalStatus, 'missing')
+  assert.equal(missRet?.carryFrom, '2026-12')
+  assert.equal(missRet?.fA, first.rows[0].markets.A.share)
+  assert.equal(missRet?.month, '2027-02')
+  // 尚无成功月时 missing → f≡1
+  const bare = returnTargetForMissingSignal('2026-12', [], '2027-01-15')
+  assert.equal(bare.fA, 1)
+  assert.equal(bare.fH, 1)
+  assert.equal(bare.carryFrom, null)
+  assert.deepEqual(pendingMonths(late, '2027-02-16'), [])
+  assert.deepEqual(pendingMonths(late, '2027-03-01'), ['2027-02'])
+  assert.equal(LATEST_SIGNAL_THROUGH, '2031-11')
+  assert.equal(LATEST_FIRST_JUDGE, '2032-01')
+})
+
+test('HIBOR 日度取数：单页 pagesize=100，URL 不分页', () => {
+  assert.equal(HIBOR_DAILY_PAGESIZE, 100)
+  const url = hiborDailyListUrl()
+  assert.match(url, /pagesize=100/)
+  assert.match(url, /offset=0/)
+  assert.match(url, /sortorder=desc/)
+  assert.equal(url.includes('offset=1000'), false)
+  // 约 4 个月营业日（单页额度内）→ lastByMonth 覆盖 M 与 M−3
+  const daily = []
+  for (let d = new Date(Date.UTC(2026, 10, 30)); daily.length < 90; d.setUTCDate(d.getUTCDate() - 1)) {
+    if (d.getUTCDay() === 0 || d.getUTCDay() === 6) continue
+    daily.push([d.toISOString().slice(0, 10), 2 + daily.length * 0.001])
+  }
+  daily.reverse()
+  assert.ok(daily.length <= HIBOR_DAILY_PAGESIZE)
+  const by = lastByMonth(daily)
+  assert.ok(by.has('2026-11'))
+  assert.ok(by.has('2026-08'), '单页应覆盖约 4 个月（含 M−3）')
+  assert.ok(liquidityNativeReady(by, '2026-11'))
 })
 
 test('数据源适配：FRED IR3TIB01CNM156N vs 生产 Shibor3m 流动性票 2007-04～2026-09', () => {

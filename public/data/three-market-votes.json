@@ -4,17 +4,17 @@
     {
       "id": "legulegu-index-basic-pe",
       "url": "https://legulegu.com/api/stockdata/index-basic-pe",
-      "fetchedAt": "2026-12-01T00:26:16.452Z"
+      "fetchedAt": "2026-12-01T00:37:16.725Z"
     },
     {
       "id": "eniu-hsi-pe",
       "url": "https://eniu.com/chart/peindex/hkhsi/t/all",
-      "fetchedAt": "2026-12-01T00:26:16.452Z"
+      "fetchedAt": "2026-12-01T00:37:16.725Z"
     },
     {
       "id": "hkma-hibor-daily",
-      "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity",
-      "fetchedAt": "2026-12-01T00:26:16.452Z"
+      "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=100&offset=0&sortby=end_of_date&sortorder=desc",
+      "fetchedAt": "2026-12-01T00:37:16.725Z"
     },
     {
       "id": "index-history",
@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-01T00:26:16.452Z",
+  "generatedAt": "2026-12-01T00:37:16.725Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -47,15 +47,19 @@
   "currency": null,
   "status": "complete",
   "ledger": "L-117",
-  "rule": "L-117 C1：A 股、港股各数四张票（本地估值 / 趋势 / 资金面 + 美国 v2.2）；不利 = PE 近 10 年分位 ≥ 80%、月末价低于 10 个月均线、短端利率 3 个月升 ≥ 1 个百分点、v2.2 为 defense / lean-defense；仓位 = 有利票数 ÷ 4。美股 43% 不动。returns[] 只冻结收益月目标权重；组合损益在判定时按 SPEC 第 2 节人民币全收益与 L-106 引擎统一计算（不回写已冻 returns）。信号月 m 的 f 用于收益月 t = m+1；判定只数成功冻结的 rows（missing 月不计入 36）；满 36 个冻结信号月（至多到 2029-11）且收益窗齐后最早 2030-01 判定；不确定则满 60 个月（约 2031-12）终判。",
+  "rule": "L-117 C1：A 股、港股各数四张票（本地估值 / 趋势 / 资金面 + 美国 v2.2）；不利 = PE 近 10 年分位 ≥ 80%、月末价低于 10 个月均线、短端利率 3 个月升 ≥ 1 个百分点、v2.2 为 defense / lean-defense；仓位 = 有利票数 ÷ 4。美股 43% 不动。returns[] 只冻结收益月目标权重；组合损益在判定时按 SPEC 第 2 节人民币全收益与 L-106 引擎统一计算（不回写已冻 returns）。信号月 m 的 f 用于收益月 t = m+1；判定只数成功冻结的 rows（missing 不计入）。凑满 36 个有效冻结月才第一次判定：名义无 missing 时信号至 2029-11、收益到 2029-12、判定 2030-01；有 missing 则顺延窗口继续记，最晚信号 2031-11、最晚第一次判定 2032-01。missing 信号月的下一收益月：沿用上一成功冻结月的目标权重；尚无成功月则 f≡1（固定 43/36/21）。不确定则满 60 个有效月终判（名义 2031-12，顺延时最晚 2033-12）。",
   "since": "2026-12",
   "decisionMonths": 36,
   "decisionThrough": "2029-11",
   "returnThrough": "2029-12",
   "firstJudge": "2030-01",
+  "latestSignalThrough": "2031-11",
+  "latestReturnThrough": "2031-12",
+  "latestFirstJudge": "2032-01",
   "finalMonths": 60,
   "finalJudge": "2031-12",
-  "note": "前推读数：只记录、不操作。完整月份按月末四张票冻结后不再改动；missing 与 returns 同样只追加。returns[] 只冻收益月目标权重；损益在判定时按 SPEC §2 与 L-106 引擎统一计算。判定只数 rows（missing 不计入 36）；满 36 个冻结信号月且收益到 2029-12 后最早 2030-01 判定；不确定则满 60 个月（2031-12）终判。",
+  "latestFinalJudge": "2033-12",
+  "note": "前推读数：只记录、不操作。完整月份按月末四张票冻结后不再改动；missing 与 returns 同样只追加。returns[] 只冻收益月目标权重；missing 信号月的下一收益月沿用上一冻结权重（无则 43/36/21）。凑满 36 个有效冻结月才第一次判定（missing 不计）；名义 2030-01，有 missing 顺延至最晚 2032-01；不确定则满 60 个有效月终判（名义 2031-12，顺延最晚 2033-12）。",
   "current": null,
   "rows": [],
   "returns": [],

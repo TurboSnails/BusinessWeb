@@ -6,26 +6,45 @@ import { addDays, isTradingDay } from './trading-calendar.mjs'
 
 export const LEDGER = 'L-117'
 export const SINCE = '2026-12'
-/** 满 36 个成功冻结的信号月（missing 不计入）；对应收益月到 2029-12，最早判定 2030-01 */
+/** 第一次判定需要的成功冻结信号月数（missing 不计入，凑满才判） */
 export const DECISION_MONTHS = 36
-export const DECISION_THROUGH = '2029-11'
-/** 收益月滞后信号月 1 个月；36 个信号月的收益窗终点 */
-export const RETURN_THROUGH = '2029-12'
-/** 第一次判定不早于收益窗结束后的下月初 */
-export const FIRST_JUDGE = '2030-01'
-/** L-107 风格：第一次不确定时满 60 个月再判 */
+/** 名义信号窗（零 missing）：2026-12～2029-11 → 收益到 2029-12 → 判定 2030-01 */
+export const NOMINAL_DECISION_THROUGH = '2029-11'
+export const NOMINAL_RETURN_THROUGH = '2029-12'
+export const NOMINAL_FIRST_JUDGE = '2030-01'
+/** 有 missing 则顺延直至凑满 36 个有效月；信号最多收到 2031-11，最晚第一次判定 2032-01 */
+export const LATEST_SIGNAL_THROUGH = '2031-11'
+export const LATEST_RETURN_THROUGH = '2031-12'
+export const LATEST_FIRST_JUDGE = '2032-01'
+/** 兼容旧字段：名义终点 */
+export const DECISION_THROUGH = NOMINAL_DECISION_THROUGH
+export const RETURN_THROUGH = NOMINAL_RETURN_THROUGH
+export const FIRST_JUDGE = NOMINAL_FIRST_JUDGE
+/** L-107 风格：第一次不确定则满 60 个有效月再终判 */
 export const FINAL_MONTHS = 60
 export const FINAL_JUDGE = '2031-12'
+export const LATEST_FINAL_JUDGE = '2033-12'
 /** 月末过后仍未就绪超过该日历天数 → 写入 missing 并以非零退出 */
 export const LATE_DAYS = 10
+
+/** HKMA 日度 1M HIBOR：单页足够覆盖 M−3～M（约 4 个月交易日）；API 日期过滤无效，勿分页拉多年 */
+export const HKMA_HIBOR_DAILY_URL = 'https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity'
+export const HIBOR_DAILY_PAGESIZE = 100
+
+export function hiborDailyListUrl({ pagesize = HIBOR_DAILY_PAGESIZE } = {}) {
+  return `${HKMA_HIBOR_DAILY_URL}?pagesize=${pagesize}&offset=0&sortby=end_of_date&sortorder=desc`
+}
 
 export const RULE = [
   'L-117 C1：A 股、港股各数四张票（本地估值 / 趋势 / 资金面 + 美国 v2.2）；',
   '不利 = PE 近 10 年分位 ≥ 80%、月末价低于 10 个月均线、短端利率 3 个月升 ≥ 1 个百分点、v2.2 为 defense / lean-defense；',
   '仓位 = 有利票数 ÷ 4。美股 43% 不动。',
   'returns[] 只冻结收益月目标权重；组合损益在判定时按 SPEC 第 2 节人民币全收益与 L-106 引擎统一计算（不回写已冻 returns）。',
-  '信号月 m 的 f 用于收益月 t = m+1；判定只数成功冻结的 rows（missing 月不计入 36）；',
-  '满 36 个冻结信号月（至多到 2029-11）且收益窗齐后最早 2030-01 判定；不确定则满 60 个月（约 2031-12）终判。',
+  '信号月 m 的 f 用于收益月 t = m+1；判定只数成功冻结的 rows（missing 不计入）。',
+  '凑满 36 个有效冻结月才第一次判定：名义无 missing 时信号至 2029-11、收益到 2029-12、判定 2030-01；',
+  '有 missing 则顺延窗口继续记，最晚信号 2031-11、最晚第一次判定 2032-01。',
+  'missing 信号月的下一收益月：沿用上一成功冻结月的目标权重；尚无成功月则 f≡1（固定 43/36/21）。',
+  '不确定则满 60 个有效月终判（名义 2031-12，顺延时最晚 2033-12）。',
 ].join('')
 
 export const DEFENSE_TIERS = new Set(['defense', 'lean-defense'])
@@ -353,23 +372,51 @@ export function freezeMonth(month, series, sources, { tierStatus = null, frozenA
   return { month, markets, frozenAt }
 }
 
+function weightsFromShares(fA, fH) {
+  const wUs = 0.43
+  const wA = round(0.36 * fA, 6)
+  const wH = round(0.21 * fH, 6)
+  const cash = round(1 - wUs - wA - wH, 6)
+  return { us: wUs, a: wA, h: wH, cash }
+}
+
 /** 信号月冻结后，记下对应收益月的目标权重（损益在判定时按 SPEC §2 统一算，不回写本行） */
 export function returnTargetFromSignal(row) {
   const fA = row.markets.A.share
   const fH = row.markets.H.share
   if (fA == null || fH == null) return null
-  const wUs = 0.43
-  const wA = round(0.36 * fA, 6)
-  const wH = round(0.21 * fH, 6)
-  const cash = round(1 - wUs - wA - wH, 6)
   return {
     month: addMonth(row.month, 1),
     signalMonth: row.month,
+    signalStatus: 'frozen',
     fA,
     fH,
-    weights: { us: wUs, a: wA, h: wH, cash },
+    weights: weightsFromShares(fA, fH),
     algorithm: '只冻目标权重；判定时按 SPEC §2 人民币全收益 + L-106 引擎（年费、现金利率、κ=0.15%）统一计算损益，不回写本行',
     frozenAt: row.frozenAt,
+  }
+}
+
+/**
+ * missing 信号月 → 下一收益月权重：沿用上一成功冻结月的 f；尚无则 f≡1（固定 43/36/21）。
+ * 回撤 / 年化判定必须用这条，不能跳过收益月。
+ */
+export function returnTargetForMissingSignal(signalMonth, previousRows, frozenAt) {
+  const prior = [...(previousRows ?? [])].filter(r => r.month < signalMonth).sort((a, b) => a.month.localeCompare(b.month)).at(-1)
+  const fA = prior?.markets?.A?.share ?? 1
+  const fH = prior?.markets?.H?.share ?? 1
+  return {
+    month: addMonth(signalMonth, 1),
+    signalMonth,
+    signalStatus: 'missing',
+    carryFrom: prior?.month ?? null,
+    fA,
+    fH,
+    weights: weightsFromShares(fA, fH),
+    algorithm: prior
+      ? `missing 信号月：沿用 ${prior.month} 冻结仓位；判定时按 SPEC §2 / L-106 引擎算损益`
+      : 'missing 信号月且尚无成功冻结：f≡1（固定 43/36/21）；判定时按 SPEC §2 / L-106 引擎算损益',
+    frozenAt,
   }
 }
 
@@ -394,8 +441,25 @@ export function buildRecord({
   const newlyMissing = []
   let blocked = null
 
+  const markMissing = (month, reasons) => {
+    const entry = { month, reasons, markedAt: today }
+    missing.push(entry)
+    missSet.add(month)
+    newlyMissing.push(entry)
+    const target = returnTargetForMissingSignal(month, rows, today)
+    if (target && !returnHave.has(target.month)) {
+      returns.push(target)
+      returnHave.add(target.month)
+    }
+  }
+
   for (let month = SINCE; month < currentMonth; month = addMonth(month, 1)) {
     if (have.has(month) || missSet.has(month)) continue
+    // 名义窗之后仍可顺延，但不超过最晚信号月
+    if (month > LATEST_SIGNAL_THROUGH) {
+      blocked = { month, reasons: [`已过最晚信号月 ${LATEST_SIGNAL_THROUGH}，仍不足 ${DECISION_MONTHS} 个有效月`] }
+      break
+    }
     const official = officialOf(month)
     const check = monthReady(month, {
       peA: series.A.pe,
@@ -411,28 +475,15 @@ export function buildRecord({
     })
     if (!check.ready) {
       const late = daysPastMonthEnd(month, today) > lateDays
-      if (late) {
-        const entry = { month, reasons: check.reasons, markedAt: today }
-        missing.push(entry)
-        missSet.add(month)
-        newlyMissing.push(entry)
-      } else {
-        blocked = { month, reasons: check.reasons }
-      }
+      if (late) markMissing(month, check.reasons)
+      else blocked = { month, reasons: check.reasons }
       break
     }
     const tier = official?.final ?? series.tiers.get(month)
     if (tier == null) {
       const late = daysPastMonthEnd(month, today) > lateDays
-      const reasons = ['缺档位']
-      if (late) {
-        const entry = { month, reasons, markedAt: today }
-        missing.push(entry)
-        missSet.add(month)
-        newlyMissing.push(entry)
-      } else {
-        blocked = { month, reasons }
-      }
+      if (late) markMissing(month, ['缺档位'])
+      else blocked = { month, reasons: ['缺档位'] }
       break
     }
     const tagged = {
@@ -446,15 +497,8 @@ export function buildRecord({
     })
     if (row.markets.A.share == null || row.markets.H.share == null) {
       const late = daysPastMonthEnd(month, today) > lateDays
-      const reasons = ['四张票未齐（估值窗 / 趋势窗不足）']
-      if (late) {
-        const entry = { month, reasons, markedAt: today }
-        missing.push(entry)
-        missSet.add(month)
-        newlyMissing.push(entry)
-      } else {
-        blocked = { month, reasons }
-      }
+      if (late) markMissing(month, ['四张票未齐（估值窗 / 趋势窗不足）'])
+      else blocked = { month, reasons: ['四张票未齐（估值窗 / 趋势窗不足）'] }
       break
     }
     rows.push(row)
@@ -492,12 +536,17 @@ export function buildRecord({
     decisionThrough: DECISION_THROUGH,
     returnThrough: RETURN_THROUGH,
     firstJudge: FIRST_JUDGE,
+    latestSignalThrough: LATEST_SIGNAL_THROUGH,
+    latestReturnThrough: LATEST_RETURN_THROUGH,
+    latestFirstJudge: LATEST_FIRST_JUDGE,
     finalMonths: FINAL_MONTHS,
     finalJudge: FINAL_JUDGE,
+    latestFinalJudge: LATEST_FINAL_JUDGE,
     note: [
       '前推读数：只记录、不操作。完整月份按月末四张票冻结后不再改动；missing 与 returns 同样只追加。',
-      `returns[] 只冻收益月目标权重；损益在判定时按 SPEC §2 与 L-106 引擎统一计算。`,
-      `判定只数 rows（missing 不计入 ${DECISION_MONTHS}）；满 ${DECISION_MONTHS} 个冻结信号月且收益到 ${RETURN_THROUGH} 后最早 ${FIRST_JUDGE} 判定；不确定则满 ${FINAL_MONTHS} 个月（${FINAL_JUDGE}）终判。`,
+      `returns[] 只冻收益月目标权重；missing 信号月的下一收益月沿用上一冻结权重（无则 43/36/21）。`,
+      `凑满 ${DECISION_MONTHS} 个有效冻结月才第一次判定（missing 不计）；名义 ${FIRST_JUDGE}，有 missing 顺延至最晚 ${LATEST_FIRST_JUDGE}；`,
+      `不确定则满 ${FINAL_MONTHS} 个有效月终判（名义 ${FINAL_JUDGE}，顺延最晚 ${LATEST_FINAL_JUDGE}）。`,
     ].join(''),
     current,
     rows,
