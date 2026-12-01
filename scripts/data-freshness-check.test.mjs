@@ -49,7 +49,7 @@ function healthyFiles(day = '2026-11-13') {
     'public/data/market-cycle-auto.json': { facts: [
       { market: 'csi300', metricId: 'pe', frequency: 'daily', kind: 'observed', observationDate: '2026-11-11' },
       { market: 'csi300', metricId: 'pe', frequency: 'daily', kind: 'observed', observationDate: '2026-10-01' },
-      { market: 'spx', metricId: 'fwd_pe', frequency: 'weekly', kind: 'observed', observationDate: '2026-08-05' },
+      { market: 'spx', metricId: 'fwd_pe', frequency: 'weekly', kind: 'observed', observationDate: '2026-11-12' },
       { market: 'hsi', metricId: 'pe', frequency: 'monthly', kind: 'observed', observationDate: '2026-10-30' },
       // FRED H.10 is published every Monday through the prior Friday: an 8-day-old Friday is the normal state.
       { market: 'all', metricId: 'hkd', frequency: 'daily', kind: 'observed', observationDate: '2026-11-06' },
@@ -64,7 +64,7 @@ function healthyFiles(day = '2026-11-13') {
       csi300: { group: 'A 股', latest: { date: day } },
     } },
     'public/data/equity-bond-spread.json': { rows: [['2026-11-13', 6.1, 4000]] },
-    'public/data/us-equity-bond-spread.json': { latestYield: { date: '2026-11-12', value: 4.8 }, latestReal: { date: '2026-11-12', value: 2.6 }, rows: [['2026-08-05', 0.3]] },
+    'public/data/us-equity-bond-spread.json': { latestYield: { date: '2026-11-12', value: 4.8 }, latestReal: { date: '2026-11-12', value: 2.6 }, rows: [['2026-11-12', 0.3, 6800, 18, 4.1, 'own']], unavailableBefore: '2026-08-05', caliberBreakAt: '2026-08-05' },
     'public/data/etf-technical-latest.json': { asOf: '2026-11-14', records: [{ code: '510300', asOf: day }], errors: [] },
     'public/data/national-team/meta.json': { reportDate: '2026-09-30' },
     'public/data/national-team/etf.json': { meta: { latestDate: '2025-12-31', priceAsOf: day } },
@@ -325,7 +325,7 @@ test('healthy fixture: no alarm; known source stops are acknowledged, not alarme
     assert.equal(result.alarm, false)
     const known = result.items.filter(i => i.status === 'known').map(i => i.id).sort()
     // envelope.national-team/etf：etf.json 外壳数据日即实名持有人报告期，与 nationalTeam.etfHolders 同一停更
-    assert.deepEqual(known, ['cycle.fact.spx.fwd_pe', 'envelope.national-team/etf', 'nationalTeam.etfHolders', 'spread.us.forwardPe'])
+    assert.deepEqual(known, ['envelope.national-team/etf', 'nationalTeam.etfHolders'])
     assert.equal(result.items.find(i => i.id === 'cycle.fact.all.hkd').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'portfolioPrices.index').status, 'ok')
     assert.equal(result.items.find(i => i.id === 'jixing.table').status, 'ok')

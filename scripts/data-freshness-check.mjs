@@ -66,9 +66,6 @@ export const THRESHOLDS = {
  * - until：到期后自动失效，逼着人重新核实。
  */
 export const ALLOWLIST = [
-  { id: 'spread.us.forwardPe', observedDate: '2026-08-05', until: '2027-06-30', reason: 'History of Market 的标普/纳指 Forward PE 周度序列自 2026-08-05 起停更（market-cycle-report 同样记为不计票），等待替代源' },
-  { id: 'cycle.fact.spx.fwd_pe*', observedDate: '2026-08-05', until: '2027-06-30', reason: '同上：History of Market Forward PE 停更于 2026-08-05' },
-  { id: 'cycle.fact.ndx.fwd_pe*', observedDate: '2026-08-05', until: '2027-06-30', reason: '同上：History of Market Forward PE 停更于 2026-08-05' },
   { id: 'macro.us.equityShare', until: '2026-12-31', reason: '美联储 Z.1 资金流量表季度发布（日期标季初），2026Q3 版预计 12 月中旬发布' },
   { id: 'macro.us.buffett', until: '2026-12-31', reason: '分子取 Z.1 季度数据，随 Z.1 发布节奏更新' },
   { id: 'macro.us.debtService', until: '2026-12-31', reason: '美联储家庭偿债比季度发布，滞后约一个季度' },
