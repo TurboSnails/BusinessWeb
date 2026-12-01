@@ -3,8 +3,10 @@ import { ExternalLink } from 'lucide-react'
 import { EmptyState, LoadError, Stat, StatGrid } from '../../components/ui'
 import { parsePutCall, usdcUrl, useUsdcQuery } from './api'
 import { Loading, RefreshButton } from './DataChrome'
+import { DataTable, type Col } from './DataTable'
 import { formatNyTime, formatVolume } from './format'
-import type { PricePoint, PutCallData, PutCallRatio } from './types'
+import { PanelGuide } from './PanelGuide'
+import type { PricePoint, PutCallData, PutCallRatio, PutCallRow } from './types'
 
 const W = 760, H = 280, LEFT = 48, RIGHT = 52, TOP = 22, BOTTOM = 38
 const ratioValue = (row: PutCallData['rows'][number], key: 'total' | 'equity' | 'index') => row[key].ratio
@@ -58,6 +60,14 @@ function spyCloseAt(spy: PricePoint[], date: string): number | null {
   return spy.find(point => point.date === date)?.close ?? null
 }
 
+const dailyCols = (spy: PricePoint[]): Col<PutCallRow>[] => [
+  { id: 'date', head: '日期', sortValue: row => row.date, firstDir: 'desc', render: row => row.date },
+  { id: 'total', head: '总量', num: true, hint: '全部期权的看跌成交 ÷ 看涨成交。', sortValue: row => row.total.ratio, render: row => row.total.ratio.toFixed(2) },
+  { id: 'equity', head: '股票期权', num: true, hint: '只算个股期权。', sortValue: row => row.equity.ratio, render: row => row.equity.ratio.toFixed(2) },
+  { id: 'index', head: '指数期权', num: true, hint: '只算指数期权。', sortValue: row => row.index.ratio, render: row => row.index.ratio.toFixed(2) },
+  { id: 'spy', head: 'SPY 收盘价', num: true, sortValue: row => spyCloseAt(spy, row.date), render: row => spyCloseAt(spy, row.date)?.toFixed(2) ?? '—' },
+]
+
 export default function PutCallPanel(): JSX.Element {
   const { state, retry } = useUsdcQuery(usdcUrl('usdc-putcall'), parsePutCall)
   const latest = state.status === 'ready' ? state.data.rows.at(-1) : undefined
@@ -66,6 +76,16 @@ export default function PutCallPanel(): JSX.Element {
       <div><h2 id="usdc-putcall-title">全市场看跌 / 看涨比</h2><p>每天看跌期权成交量除以看涨期权成交量，分别看总量、股票期权和指数期权。</p></div>
       <RefreshButton onClick={retry} loading={state.status === 'loading'} />
     </div>
+    <PanelGuide
+      what="Cboe（美国最大的期权交易所）每天统计的「看跌期权成交量 ÷ 看涨期权成交量」，分总量、股票期权、指数期权三条线，并叠加 SPY 走势对照。"
+      how="比值越高，说明当天看跌期权（常用来防下跌）的成交相对越多；重点看它比自己最近几周偏高还是偏低，再对照同期 SPY 涨跌。"
+      watch="指数期权常被用来给整个持仓做保险，比值天然高于股票期权；单日数值说明不了方向。"
+      terms={[
+        ['看跌 / 看涨比（Put/Call Ratio）', '看跌期权成交张数 ÷ 看涨期权成交张数。1 表示两边一样多。'],
+        ['股票期权', '以单只股票为标的的期权，如苹果、特斯拉的期权。'],
+        ['指数期权', '以标普 500 等指数为标的的期权，多用于对冲整体下跌。'],
+      ]}
+    />
     <p className="usdc-explain">比值升高表示当日看跌成交相对更多，降低则表示看涨成交相对更多；它只是成交结构，不单独代表后市方向。</p>
     {state.status === 'loading' && <Loading label="正在核对 Cboe 逐日统计…" />}
     {state.status === 'error' && <LoadError reason="Cboe 每日统计暂时取不到，请稍后重试。" detail={state.error} onRetry={retry} />}
@@ -76,11 +96,10 @@ export default function PutCallPanel(): JSX.Element {
         <StatGrid className="usdc-pc-stats"><RatioStat label="总量" value={latest.total} /><RatioStat label="股票期权" value={latest.equity} /><RatioStat label="指数期权" value={latest.index} /></StatGrid>
         {state.data.rows.length >= 2 && <PutCallChart data={state.data} />}
         <p className="usdc-note">Cboe 官方旧下载表停在 2019 年，本图改用仍可按日期查询的官方每日页面，不用旧表冒充近期历史。个别日期未取到时不会补值。</p>
-        <details className="usdc-daily-details"><summary>查看逐日数值</summary><div className="usdc-table-wrap"><table className="usdc-table">
-          <caption className="visually-hidden">逐日看跌看涨比与 SPY 收盘价</caption>
-          <thead><tr><th scope="col">日期</th><th scope="col">总量</th><th scope="col">股票期权</th><th scope="col">指数期权</th><th scope="col">SPY 收盘价</th></tr></thead>
-          <tbody>{[...state.data.rows].reverse().map(row => <tr key={row.date}><th scope="row">{row.date}</th><td data-label="总量">{row.total.ratio.toFixed(2)}</td><td data-label="股票期权">{row.equity.ratio.toFixed(2)}</td><td data-label="指数期权">{row.index.ratio.toFixed(2)}</td><td data-label="SPY 收盘价">{spyCloseAt(state.data.spy, row.date)?.toFixed(2) ?? '—'}</td></tr>)}</tbody>
-        </table></div></details>
+        <details className="usdc-daily-details"><summary>查看逐日数值</summary>
+          <DataTable rows={[...state.data.rows].reverse()} cols={dailyCols(state.data.spy)} rowKey={row => row.date} pageSize={0}
+            caption="逐日看跌看涨比与 SPY 收盘价" defaultOrder="按日期从新到旧" />
+        </details>
       </>}
     </>}
   </section>

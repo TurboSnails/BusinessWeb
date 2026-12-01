@@ -5,6 +5,7 @@ import { Callout, EmptyState, LoadError } from '../../components/ui'
 import { Loading, RefreshButton } from './DataChrome'
 import { hoursSince, isLinkableTicker, parseUsNews, relativeTime, tickerLabel, topTickers, useStaticData } from './feeds'
 import { formatNyTime, stockPath } from './format'
+import { PanelGuide } from './PanelGuide'
 import './feeds.css'
 
 const PAGE = 30
@@ -25,6 +26,11 @@ export default function UsNewsPanel(): JSX.Element {
       <div><h2 id="usdc-news-title">美股新闻</h2><p>大盘指数、宽基 ETF 和大市值龙头的相关新闻，按发布时间倒序，保留原文标题。</p></div>
       <RefreshButton onClick={retry} loading={state.status === 'loading'} />
     </div>
+    <PanelGuide
+      what="和标普 500、纳指等大盘指数、宽基 ETF 以及大市值龙头公司相关的新闻标题，每天更新 2 次。"
+      how="点上方的代码标签只看某只股票或指数的新闻；点标题在新窗口打开原文，点标题下的代码可查这只股票。"
+      watch="标题保留英文原文，内容未经本站核实；要看突发消息，用「全球快讯」。"
+    />
     {state.status === 'loading' && <Loading label="正在读取新闻列表…" />}
     {state.status === 'error' && <LoadError detail={state.error} onRetry={retry} />}
     {data && <>

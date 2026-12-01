@@ -77,6 +77,32 @@ describe('美股数据中心', () => {
     expect(within(table).getByRole('columnheader', { name: /1 日/ }).getAttribute('aria-sort')).toBe('descending')
   })
 
+  it('新手入口、两级窄屏导航与每个面板的白话说明', async () => {
+    renderPage()
+    const starters = screen.getByRole('group', { name: '新手先看' })
+    expect(within(starters).getAllByRole('button')).toHaveLength(3)
+    expect(screen.getByRole('note', { name: '新手说明' }).textContent).toMatch(/这是什么.*怎么看.*注意/)
+    await screen.findByRole('link', { name: 'AAPL' })
+    // 表头可排序，并有白话解释
+    const ratio = screen.getByRole('columnheader', { name: /量比/ })
+    expect(ratio.getAttribute('title')).toMatch(/近 3 个月日均成交量/)
+    fireEvent.click(within(ratio).getByRole('button'))
+    expect(ratio.getAttribute('aria-sort')).toBe('descending')
+    expect(within(screen.getByRole('table')).getAllByRole('row')[1].textContent).toContain('SURG')
+    // 按代码筛选
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'aapl' } })
+    expect(within(screen.getByRole('table')).getAllByRole('row')).toHaveLength(2)
+
+    // 窄屏导航：先选分组再选功能，同样写进地址
+    fireEvent.click(within(screen.getByRole('group', { name: '功能分组' })).getByRole('button', { name: /资金与期权/ }))
+    expect(screen.getByText('交易结构的线索，适合有一定基础再看', { selector: '.usdc-mnav__blurb' })).toBeTruthy()
+    fireEvent.click(within(starters).getByRole('button', { name: /板块追踪/ }))
+    expect(locationSearch).toBe('?tab=sectors')
+    expect(await screen.findByText('信息技术')).toBeTruthy()
+    fireEvent.click(screen.getByTestId('usdc-mnav-ipo'))
+    expect(locationSearch).toBe('?tab=ipo')
+  })
+
   it('看跌看涨页叠加 SPY，并披露来源与旧下载表限制', async () => {
     renderPage('/invest/us-data?tab=putcall')
     expect(await screen.findByRole('img', { name: /每日看跌看涨比/ })).toBeTruthy()

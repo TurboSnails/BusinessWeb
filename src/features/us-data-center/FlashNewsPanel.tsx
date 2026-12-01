@@ -4,6 +4,7 @@ import { Callout, EmptyState, LoadError } from '../../components/ui'
 import { Loading, RefreshButton } from './DataChrome'
 import { FLASH_SOURCE_URL, parseFlash, type FlashItem } from './feeds'
 import { usdcUrl } from './api'
+import { PanelGuide } from './PanelGuide'
 import './feeds.css'
 
 /** 自动刷新间隔：2 分钟；页面在后台（document.hidden）时不请求，回到前台若已超过间隔立即补一次 */
@@ -86,6 +87,11 @@ export default function FlashNewsPanel(): JSX.Element {
       <div><h2 id="usdc-flash-title">全球快讯（7×24）</h2><p>宏观、地缘、央行与公司要闻的滚动快讯，标红为源站标注的重要消息。时间为北京时间。</p></div>
       <RefreshButton onClick={() => void reload()} loading={loading} />
     </div>
+    <PanelGuide
+      what="东方财富 7×24 小时滚动快讯：宏观数据、央行、地缘事件和公司要闻，一两句话一条，最新的在最上面。"
+      how="想少看一些就点「只看重要」（源站标红的消息）；打开页面时每 2 分钟自动刷新，新出现的条目标「新」。"
+      watch="快讯追求快，可能有后续更正，重要消息请点开原文核对。"
+    />
     <div className="usdcf-toolbar">
       <div className="usdcf-chips" role="group" aria-label="快讯筛选">
         <button type="button" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>全部</button>

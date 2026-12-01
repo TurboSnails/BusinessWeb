@@ -3,7 +3,9 @@ import { ExternalLink } from 'lucide-react'
 import { Callout, EmptyState, LoadError } from '../../components/ui'
 import { Loading, RefreshButton } from './DataChrome'
 import { CHANGE_WINDOWS, daysBetween, parseMemory, periodChange, useStaticData, type ChangeWindow, type MemoryData, type MemoryItem } from './feeds'
+import { DataTable, type Col } from './DataTable'
 import { formatChange, formatNyTime } from './format'
+import { PanelGuide } from './PanelGuide'
 import './feeds.css'
 
 const WINDOWS: ChangeWindow[] = ['d1', 'w1', 'm1']
@@ -54,6 +56,30 @@ function TrendChart({ item }: { item: MemoryItem }): JSX.Element {
   </figure>
 }
 
+const memCols = (group: MemoryData['groups'][number], selected: string | null, onSelect: (id: string) => void): Col<MemoryItem>[] => [
+  {
+    id: 'name', head: '品项', sortValue: item => item.name,
+    render: item => <>
+      <button type="button" className="usdcf-mem-name" aria-pressed={item.id === selected} onClick={() => onSelect(item.id)} title="在上方显示这个品项的完整走势">{item.name}</button>
+      {item.latest.high !== null && item.latest.low !== null && <small>{group.rangeLabel} {money(item.latest.low)}–{money(item.latest.high)}</small>}
+    </>,
+  },
+  { id: 'avg', head: '均价（美元）', num: true, hint: '源站报价的现货平均成交价，单位以源站为准。', sortValue: item => item.latest.avg, render: item => money(item.latest.avg), className: 'usdcf-mem-price' },
+  ...WINDOWS.map((window): Col<MemoryItem> => ({
+    id: window, head: CHANGE_WINDOWS[window].label, num: true, hint: `用本站逐日留存的均价计算；对比日没有报价时显示「—」。`,
+    sortValue: item => periodChange(item.history, window).pct, render: item => formatChange(periodChange(item.history, window).pct),
+    cellProps: item => {
+      const change = periodChange(item.history, window)
+      return { 'data-change': tone(change.pct), title: change.base ? `对比 ${change.base}` : '缺少对比日的报价' }
+    },
+  })),
+  {
+    id: 'source', head: '源站本期', num: true, hint: '源站表格自带的「较上一期」涨跌，按源站自己的更新周期计算。',
+    sortValue: item => item.latest.change, render: item => formatChange(item.latest.change), cellProps: item => ({ 'data-change': tone(item.latest.change) }),
+  },
+  { id: 'spark', head: '走势', className: 'usdcf-mem-spark', render: item => <Sparkline history={item.history} /> },
+]
+
 function GroupTable({ data, groupId, selected, onSelect }: { data: MemoryData; groupId: string; selected: string | null; onSelect: (id: string) => void }): JSX.Element | null {
   const group = data.groups.find(entry => entry.id === groupId)
   const rows = data.items.filter(item => item.group === groupId && group && item.latest.date === group.date)
@@ -63,26 +89,8 @@ function GroupTable({ data, groupId, selected, onSelect }: { data: MemoryData; g
       <h3 id={`usdcf-mem-${group.id}`}>{group.label}</h3>
       <p>报价日 {group.date}{group.time ? ` ${group.time}（台北时间）` : ''} · {group.note}</p>
     </div>
-    <div className="usdc-table-wrap"><table className="usdc-table usdcf-mem-table">
-      <caption className="visually-hidden">{group.label}：现货均价与区间涨跌</caption>
-      <thead><tr><th scope="col">品项</th><th scope="col">均价（美元）</th>{WINDOWS.map(window => <th key={window} scope="col">{CHANGE_WINDOWS[window].label}</th>)}<th scope="col">源站本期</th><th scope="col">走势</th></tr></thead>
-      <tbody>{rows.map(item => {
-        const active = item.id === selected
-        return <tr key={item.id} className={active ? 'is-selected' : undefined}>
-          <th scope="row">
-            <button type="button" className="usdcf-mem-name" aria-pressed={active} onClick={() => onSelect(item.id)}>{item.name}</button>
-            {item.latest.high !== null && item.latest.low !== null && <small>{group.rangeLabel} {money(item.latest.low)}–{money(item.latest.high)}</small>}
-          </th>
-          <td data-label="均价（美元）" className="usdcf-mem-price">{money(item.latest.avg)}</td>
-          {WINDOWS.map(window => {
-            const change = periodChange(item.history, window)
-            return <td key={window} data-label={CHANGE_WINDOWS[window].label} data-change={tone(change.pct)} title={change.base ? `对比 ${change.base}` : '缺少对比日的报价'}>{formatChange(change.pct)}</td>
-          })}
-          <td data-label="源站本期" data-change={tone(item.latest.change)} title="源站表格自带的较上一期涨跌">{formatChange(item.latest.change)}</td>
-          <td data-label="走势" className="usdcf-mem-spark"><Sparkline history={item.history} /></td>
-        </tr>
-      })}</tbody>
-    </table></div>
+    <DataTable rows={rows} cols={memCols(group, selected, onSelect)} rowKey={item => item.id} pageSize={0} className="usdcf-mem-table"
+      caption={`${group.label}：现货均价与区间涨跌`} defaultOrder="按源站表格顺序" rowClassName={item => (item.id === selected ? 'is-selected' : undefined)} />
   </section>
 }
 
@@ -105,6 +113,16 @@ export default function MemoryPricePanel(): JSX.Element {
       <div><h2 id="usdc-memory-title">存储芯片价格追踪</h2><p>DRAM 与 NAND 现货价，跟踪美光、SK 海力士、三星、闪迪等存储公司所处的价格周期。</p></div>
       <RefreshButton onClick={retry} loading={state.status === 'loading'} />
     </div>
+    <PanelGuide
+      what="内存（DRAM）和闪存（NAND）芯片的现货价格。美光、SK 海力士、三星、闪迪等存储公司的利润，和这个价格的涨跌周期关系很大。"
+      how="看表里多数品项的 1 周、1 月涨跌是普遍为正（涨价阶段）还是普遍为负（降价阶段）；点品项名，上方图表会换成它的完整走势。"
+      watch="现货成交量小、波动大，和大厂与客户签的合约价不是一回事；早期数据有缺口。"
+      terms={[
+        ['DRAM', '电脑、手机、服务器里的内存芯片，如 DDR4、DDR5。'],
+        ['NAND', '固态硬盘、手机存储里的闪存芯片；晶圆是还没封装切割的原片。'],
+        ['现货价 / 合约价', '现货是渠道市场随买随卖的价格；合约价是大厂与客户按月或季度谈定的价格。'],
+      ]}
+    />
     <p className="usdc-explain">现货价是渠道市场的即时成交报价，量小、波动大，通常领先大厂与客户签的合约价。1 日 / 1 周 / 1 月涨跌按本站逐日留存的均价计算，对比日没有报价时显示「—」；点品项名可在上方看完整走势。</p>
     {state.status === 'loading' && <Loading label="正在读取存储芯片现货价…" />}
     {state.status === 'error' && <LoadError detail={state.error} onRetry={retry} />}

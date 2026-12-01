@@ -22,8 +22,6 @@
 .usdc-finra-bars rect { fill: color-mix(in srgb, var(--accent) 38%, var(--bg-card)); }
 .usdc-finra-bars rect.is-latest { fill: var(--accent); }
 .usdc-finra-bars figcaption { display: flex; justify-content: space-between; color: var(--text-secondary); font-size: .7rem; font-variant-numeric: tabular-nums; }
-.usdc-finra-table-wrap { margin-top: 12px; }
-.usdc-finra-table tbody th.usdc-finra-symbol small { font-size: .72rem; }
 .usdc-finra-table .usdc-finra-key { font-weight: 700; color: var(--text-primary); }
 .usdc-finra-footer { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: .78rem; text-align: right; }
 @media (max-width: 640px) {
@@ -32,7 +30,5 @@
   .usdc-finra-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .usdc-finra-stats .ui-stat { padding: 10px 12px; }
   .usdc-finra-stats .ui-stat__value { font-size: 1.3rem; }
-  .usdc-finra-table tbody th.usdc-finra-symbol { flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
-  .usdc-finra-table tbody th.usdc-finra-symbol small { margin: 0; }
   .usdc-finra-footer { text-align: left; }
 }

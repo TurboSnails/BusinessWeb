@@ -2,7 +2,9 @@ import React, { useMemo, useState } from 'react'
 import { ExternalLink } from 'lucide-react'
 import { Callout, EmptyState, LoadError, Segmented, Stat, StatGrid } from '../../components/ui'
 import { Loading, RefreshButton } from './DataChrome'
-import { FinraFooter, FinraLookup, MiniBars, SymbolCell } from './FinraChrome'
+import { DataTable, type Col } from './DataTable'
+import { FinraFooter, FinraLookup, FinraSymbol, MiniBars } from './FinraChrome'
+import { PanelGuide } from './PanelGuide'
 import { formatNumber, formatNyTime, formatVolume } from './format'
 import {
   ATS_TOP, ATS_WEEKLY_FILE, atsLag, formatPct, formatPoints, parseAtsWeekly, topAtsRows, useStaticData, weekRange,
@@ -31,20 +33,17 @@ function AtsCard({ row, weeks }: { row: AtsRow; weeks: string[] }): JSX.Element 
   </>
 }
 
-function AtsTable({ rows, mode }: { rows: AtsRow[]; mode: AtsMode }): JSX.Element {
-  return <div className="usdc-table-wrap usdc-finra-table-wrap"><table className="usdc-table usdc-finra-table">
-    <caption className="visually-hidden">{MODES.find(item => item.id === mode)?.label}</caption>
-    <thead><tr><th scope="col">代码</th><th scope="col">暗池成交（股）</th><th scope="col">平均每笔（股）</th><th scope="col">全市场成交（股）</th><th scope="col">暗池占比</th><th scope="col">较上周（百分点）</th></tr></thead>
-    <tbody>{rows.map(row => <tr key={row.symbol}>
-      <SymbolCell symbol={row.symbol} name={row.name} />
-      <td data-label="暗池成交" className={mode === 'volume' ? 'usdc-finra-key' : undefined}>{formatVolume(row.atsShares)}</td>
-      <td data-label="平均每笔">{row.avgTradeSize === null ? '—' : formatNumber(row.avgTradeSize)}</td>
-      <td data-label="全市场成交">{row.totalVolume === null ? '—' : formatVolume(row.totalVolume)}</td>
-      <td data-label="暗池占比" className={mode === 'share' ? 'usdc-finra-key' : undefined}>{formatPct(row.share)}</td>
-      <td data-label="较上周" className={mode === 'rise' ? 'usdc-finra-key' : undefined}>{formatPoints(row.change)}</td>
-    </tr>)}</tbody>
-  </table></div>
-}
+const ATS_ORDER: Record<AtsMode, string> = { volume: '按暗池成交量从高到低', share: '按暗池占比从高到低', rise: '按占比较上周升幅从大到小' }
+const key = (on: boolean) => () => ({ className: on ? 'usdc-finra-key' : undefined })
+
+const atsCols = (mode: AtsMode): Col<AtsRow>[] => [
+  { id: 'symbol', head: '代码 / 名称', sortValue: row => row.symbol, render: row => <FinraSymbol symbol={row.symbol} name={row.name} /> },
+  { id: 'ats', head: '暗池成交（股）', num: true, hint: '这一周在暗池（ATS）成交的股数合计。', sortValue: row => row.atsShares, render: row => formatVolume(row.atsShares), cellProps: key(mode === 'volume') },
+  { id: 'avg', head: '平均每笔（股）', num: true, hint: '暗池成交股数 ÷ 成交笔数。大单常被拆成很多小笔，所以这个数通常不大。', sortValue: row => row.avgTradeSize, render: row => (row.avgTradeSize === null ? '—' : formatNumber(row.avgTradeSize)) },
+  { id: 'total', head: '全市场成交（股）', num: true, hint: '同一周这只股票在所有场所的成交股数合计。', sortValue: row => row.totalVolume, render: row => (row.totalVolume === null ? '—' : formatVolume(row.totalVolume)) },
+  { id: 'share', head: '暗池占比', num: true, hint: '暗池成交 ÷ 全市场成交。', sortValue: row => row.share, render: row => formatPct(row.share), cellProps: key(mode === 'share') },
+  { id: 'change', head: '较上周（百分点）', num: true, hint: '本周暗池占比 − 上一可得周的暗池占比。', sortValue: row => row.change, render: row => formatPoints(row.change), cellProps: key(mode === 'rise') },
+]
 
 function Ready({ data }: { data: AtsWeeklyData }): JSX.Element {
   const [mode, setMode] = useState<AtsMode>('volume')
@@ -59,7 +58,9 @@ function Ready({ data }: { data: AtsWeeklyData }): JSX.Element {
     <FinraLookup rows={data.rows} placeholder="代码或中文名，如 AAPL" emptyHint="不在本页股票范围内，或 FINRA 近几周没有它的暗池成交记录。"
       render={row => <AtsCard row={row} weeks={data.weeks} />} />
     <Segmented label="暗池榜单" items={MODES} value={mode} onChange={setMode} />
-    {top.length === 0 ? <EmptyState title="这一榜暂时没有可比较的股票"><p>可以切换榜单或稍后刷新。</p></EmptyState> : <AtsTable rows={top} mode={mode} />}
+    {top.length === 0 ? <EmptyState title="这一榜暂时没有可比较的股票"><p>可以切换榜单或稍后刷新。</p></EmptyState>
+      : <DataTable key={mode} rows={top} cols={atsCols(mode)} rowKey={row => row.symbol} className="usdc-finra-table"
+        caption={MODES.find(item => item.id === mode)?.label ?? mode} defaultOrder={ATS_ORDER[mode]} />}
     <p className="usdc-note">榜单只比较同一周（{weekRange(data.latestWeek)}，{sameWeek} 只），各取前 {ATS_TOP} 名；FINRA 二档股票发布更晚，只能在上方查询里看到它们较早一周的数据。{data.method}。</p>
   </>
 }
@@ -71,6 +72,16 @@ export default function DarkPoolPanel(): JSX.Element {
       <div><h2 id="usdc-darkpool-title">暗池（周度近似）</h2><p>各股票一周内在另类交易系统（ATS，俗称暗池）成交的股数，及其占全市场成交的比例。</p></div>
       <RefreshButton onClick={retry} loading={state.status === 'loading'} />
     </div>
+    <PanelGuide
+      what="「暗池」是交易所之外、不公开显示报价的交易系统。这里是 FINRA 公布的每只股票一周在暗池成交的股数，以及占全市场成交的比例。"
+      how="先在上面查你关心的股票，看暗池占比和最近几周比有没有明显变化；下面的榜单可以按成交量、占比、升幅排序。"
+      watch="数据晚 2–4 周才公布，而且是整周合计，看不到单笔大单和买卖方向。"
+      terms={[
+        ['暗池（ATS）', '另类交易系统：不在交易所、事先不公开报价的撮合平台，大额订单常在这里成交以减少对价格的冲击。'],
+        ['FINRA 一档 / 二档', 'FINRA 按股票分两批公布：一档（多为大盘股）约晚 2 周，二档约晚 4 周。'],
+        ['百分点', '两个百分比直接相减的差，如 20% 变成 22% 是上升 2 个百分点。'],
+      ]}
+    />
     <Callout tone="warn" className="usdc-filter usdc-finra-explain">
       <strong>FINRA 暗池周度数据，延迟约 2–4 周，不是实时大单。</strong>
       这里是整周合计，看不到单笔大单、买卖方向和成交价格；暗池成交多来自机构拆单和券商撮合，占比高低本身不代表看多或看空。

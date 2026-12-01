@@ -5,12 +5,9 @@ import { stockPath } from './format'
 import { searchRows } from './finraData'
 import './finra-panels.css'
 
-/** 代码 + 中文名（链接到个股查询） */
-export function SymbolCell({ symbol, name }: { symbol: string; name?: string }): JSX.Element {
-  return <th scope="row" className="usdc-finra-symbol">
-    <Link className="usdc-symbol" to={stockPath(symbol)}>{symbol}</Link>
-    {name && <small>{name}</small>}
-  </th>
+/** 表格首列内容：代码（链接到个股查询）+ 中文名 */
+export function FinraSymbol({ symbol, name }: { symbol: string; name?: string }): JSX.Element {
+  return <><Link className="usdc-symbol" to={stockPath(symbol)} title="在个股查询中查看行情">{symbol}</Link>{name && <small className="usdc-dt__name">{name}</small>}</>
 }
 
 /** 逐日 / 逐周小柱图：缺数据的位置留空。label 给读屏用 */
