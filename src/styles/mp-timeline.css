@@ -102,6 +102,14 @@
 .mp-timeline__swatch--heat-mid { background: color-mix(in srgb, var(--text-secondary) 28%, transparent); }
 .mp-timeline__swatch--heat-cold { background: color-mix(in srgb, var(--down-ink, #0f766e) 70%, transparent); }
 .mp-timeline__swatch--rec { background: color-mix(in srgb, var(--text-secondary) 32%, transparent); }
+.mp-timeline__swatch--provisional {
+  background: color-mix(in srgb, var(--mp-tier-neutral) 40%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--text-secondary) 55%, transparent);
+  box-sizing: border-box;
+}
+.mp-timeline__swatch--official {
+  background: color-mix(in srgb, var(--mp-tier-neutral) 88%, transparent);
+}
 
 .mp-timeline__chart,
 .mp-timeline__overview-wrap {
@@ -184,6 +192,17 @@
 .mp-timeline__band--neutral { fill: color-mix(in srgb, var(--mp-tier-neutral) 80%, transparent); }
 .mp-timeline__band--lean-defense { fill: color-mix(in srgb, var(--mp-tier-lean-defense) 84%, transparent); }
 .mp-timeline__band--defense { fill: color-mix(in srgb, var(--mp-tier-defense) 88%, transparent); }
+/* 日度：月中预估浅色 + 虚线描边；月末正式定档保持实心 */
+.mp-timeline__band.is-provisional {
+  opacity: 0.42;
+  stroke: color-mix(in srgb, var(--text-secondary) 55%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+  vector-effect: non-scaling-stroke;
+}
+.mp-timeline__band.is-official {
+  opacity: 1;
+}
 /* 冷热下带（综合策略）：与市场雷达「股市偏热 / 偏冷」同色，居中用中性灰 */
 .mp-timeline__band--heat-hot { fill: color-mix(in srgb, var(--warm-ink, #b45309) 70%, transparent); }
 .mp-timeline__band--heat-mid { fill: color-mix(in srgb, var(--text-secondary) 28%, transparent); }
