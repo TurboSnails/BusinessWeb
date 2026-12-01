@@ -1,0 +1,938 @@
+{
+ "id": "L-118",
+ "generatedFrom": "inputs/radar-inputs.json",
+ "today": "2026-11-30",
+ "selfCheck": {
+  "months": 646,
+  "compositeMaxErr": 0.0,
+  "tierMatch": 646,
+  "heatMatch": 646,
+  "availNotMonotone": [],
+  "prodRadarBacktest": {
+   "cagr": 0.09747161849265451,
+   "maxDd": -0.31252467064901557,
+   "sharpe": 0.590463094999955,
+   "avgEquity": 0.7477484472049689,
+   "switchesPerYear": 2.9254658385093166,
+   "months": 644,
+   "from": "1973-03",
+   "to": "2026-10"
+  }
+ },
+ "maxAge": {
+  "baaChange": {
+   "max": 30,
+   "maxSince2000": 30,
+   "limit": 75,
+   "firstMonthScored": "1973-01",
+   "latestObserved": "2026-10-01"
+  },
+  "pe": {
+   "max": 30,
+   "maxSince2000": 30,
+   "limit": 75,
+   "firstMonthScored": "1973-01",
+   "latestObserved": "2026-10-01"
+  },
+  "erp": {
+   "max": 30,
+   "maxSince2000": 30,
+   "limit": 75,
+   "firstMonthScored": "1973-01",
+   "latestObserved": "2026-10-01"
+  },
+  "equityShare": {
+   "max": 153,
+   "maxSince2000": 153,
+   "limit": 200,
+   "firstMonthScored": "1973-01",
+   "latestObserved": "2026-06-30"
+  },
+  "cashShare": {
+   "max": 153,
+   "maxSince2000": 153,
+   "limit": 200,
+   "firstMonthScored": "1973-01",
+   "latestObserved": "2026-06-30"
+  },
+  "finraDebtYoy": {
+   "max": 31,
+   "maxSince2000": 31,
+   "limit": 75,
+   "firstMonthScored": "1998-02",
+   "latestObserved": "2026-10-31"
+  },
+  "breadth": {
+   "max": 62,
+   "maxSince2000": 62,
+   "limit": 100,
+   "firstMonthScored": "1973-01",
+   "latestObserved": "2026-09-30"
+  },
+  "volume": {
+   "max": 0,
+   "maxSince2000": 0,
+   "limit": 75,
+   "firstMonthScored": "1973-01",
+   "latestObserved": "2026-10-31"
+  },
+  "epsYoy": {
+   "max": 153,
+   "maxSince2000": 153,
+   "limit": 200,
+   "firstMonthScored": "1973-01",
+   "latestObserved": "2026-06-30"
+  }
+ },
+ "lastSignalMonth": "2026-10",
+ "lastAges": {
+  "baaChange": 30,
+  "pe": 30,
+  "erp": 30,
+  "equityShare": 123,
+  "cashShare": 123,
+  "finraDebtYoy": 31,
+  "breadth": 61,
+  "volume": 0,
+  "epsYoy": 123
+ },
+ "replay": {
+  "label": "C1 主写法（实际数据）",
+  "droppedMonthsByIndicator": {
+   "baaChange": 0,
+   "pe": 0,
+   "erp": 0,
+   "equityShare": 0,
+   "cashShare": 0,
+   "finraDebtYoy": 0,
+   "breadth": 0,
+   "volume": 0,
+   "epsYoy": 0
+  },
+  "droppedExamples": {},
+  "monthsWithAnyDrop": 0,
+  "tierAgreement": 1.0,
+  "heatAgreement": 1.0,
+  "tierDiffMonths": [],
+  "heatDiffMonths": [],
+  "perf": {
+   "main": {
+    "B": {
+     "cagr": 0.09747161849265451,
+     "maxDd": -0.31252467064901557,
+     "sharpe": 0.590463094999955,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.09747161849265451,
+     "maxDd": -0.31252467064901557,
+     "sharpe": 0.590463094999955,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    }
+   },
+   "half1": {
+    "B": {
+     "cagr": 0.11913091241210028,
+     "maxDd": -0.31252467064901557,
+     "sharpe": 0.5058753249871549,
+     "avgEquity": 0.7894409937888198,
+     "switchesPerYear": 3.5031055900621118,
+     "months": 322,
+     "from": "1973-03",
+     "to": "1999-12"
+    },
+    "C1": {
+     "cagr": 0.11913091241210028,
+     "maxDd": -0.31252467064901557,
+     "sharpe": 0.5058753249871549,
+     "avgEquity": 0.7894409937888198,
+     "switchesPerYear": 3.5031055900621118,
+     "months": 322,
+     "from": "1973-03",
+     "to": "1999-12"
+    }
+   },
+   "half2": {
+    "B": {
+     "cagr": 0.07623151146893825,
+     "maxDd": -0.26561947787656304,
+     "sharpe": 0.691598463524395,
+     "avgEquity": 0.706055900621118,
+     "switchesPerYear": 2.347826086956522,
+     "months": 322,
+     "from": "2000-01",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.07623151146893825,
+     "maxDd": -0.26561947787656304,
+     "sharpe": 0.691598463524395,
+     "avgEquity": 0.706055900621118,
+     "switchesPerYear": 2.347826086956522,
+     "months": 322,
+     "from": "2000-01",
+     "to": "2026-10"
+    }
+   },
+   "since2015": {
+    "B": {
+     "cagr": 0.10064367269918617,
+     "maxDd": -0.13209154021133185,
+     "sharpe": 0.9904013774174704,
+     "avgEquity": 0.678169014084507,
+     "switchesPerYear": 2.1971830985915495,
+     "months": 142,
+     "from": "2015-01",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.10064367269918617,
+     "maxDd": -0.13209154021133185,
+     "sharpe": 0.9904013774174704,
+     "avgEquity": 0.678169014084507,
+     "switchesPerYear": 2.1971830985915495,
+     "months": 142,
+     "from": "2015-01",
+     "to": "2026-10"
+    }
+   },
+   "since2020": {
+    "B": {
+     "cagr": 0.11692042986712448,
+     "maxDd": -0.13209154021133185,
+     "sharpe": 0.9483859092851767,
+     "avgEquity": 0.6774390243902438,
+     "switchesPerYear": 2.341463414634146,
+     "months": 82,
+     "from": "2020-01",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.11692042986712448,
+     "maxDd": -0.13209154021133185,
+     "sharpe": 0.9483859092851767,
+     "avgEquity": 0.6774390243902438,
+     "switchesPerYear": 2.341463414634146,
+     "months": 82,
+     "from": "2020-01",
+     "to": "2026-10"
+    }
+   },
+   "since2023": {
+    "B": {
+     "cagr": 0.1608437059466592,
+     "maxDd": -0.07468116298750804,
+     "sharpe": 1.5735057967490238,
+     "avgEquity": 0.6869565217391304,
+     "switchesPerYear": 2.0869565217391304,
+     "months": 46,
+     "from": "2023-01",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.1608437059466592,
+     "maxDd": -0.07468116298750804,
+     "sharpe": 1.5735057967490238,
+     "avgEquity": 0.6869565217391304,
+     "switchesPerYear": 2.0869565217391304,
+     "months": 46,
+     "from": "2023-01",
+     "to": "2026-10"
+    }
+   },
+   "lag3": {
+    "B": {
+     "cagr": 0.09911746583889403,
+     "maxDd": -0.2916306727469512,
+     "sharpe": 0.5991792646510994,
+     "avgEquity": 0.7478227060653188,
+     "switchesPerYear": 2.9300155520995332,
+     "months": 643,
+     "from": "1973-04",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.09911746583889403,
+     "maxDd": -0.2916306727469512,
+     "sharpe": 0.5991792646510994,
+     "avgEquity": 0.7478227060653188,
+     "switchesPerYear": 2.9300155520995332,
+     "months": 643,
+     "from": "1973-04",
+     "to": "2026-10"
+    }
+   },
+   "cost1x": {
+    "B": {
+     "cagr": 0.0969409929520828,
+     "maxDd": -0.31347127237869643,
+     "sharpe": 0.5850108868084091,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.0969409929520828,
+     "maxDd": -0.31347127237869643,
+     "sharpe": 0.5850108868084091,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    }
+   },
+   "cost2x": {
+    "B": {
+     "cagr": 0.09641053358160345,
+     "maxDd": -0.31441671548480776,
+     "sharpe": 0.579555612425916,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.09641053358160345,
+     "maxDd": -0.31441671548480776,
+     "sharpe": 0.579555612425916,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    }
+   },
+   "closeMain": {
+    "B": {
+     "cagr": 0.10110708490377451,
+     "maxDd": -0.3313260406620264,
+     "sharpe": 0.5263069696336471,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.10110708490377451,
+     "maxDd": -0.3313260406620264,
+     "sharpe": 0.5263069696336471,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    }
+   }
+  }
+ },
+ "N": {
+  "N0": true,
+  "main": {
+   "dCagrPp": 0.0,
+   "dMddPp": 0.0,
+   "N1": true,
+   "N2": true
+  },
+  "N3_heatAgreement": 1.0,
+  "N3": true,
+  "noMaterialDifference": true,
+  "lag3": {
+   "dCagrPp": 0.0,
+   "dMddPp": 0.0,
+   "N1": true,
+   "N2": true
+  },
+  "cost2x": {
+   "dCagrPp": 0.0,
+   "dMddPp": 0.0,
+   "N1": true,
+   "N2": true
+  },
+  "since2015": {
+   "dCagrPp": 0.0,
+   "dMddPp": 0.0,
+   "N1": true,
+   "N2": true
+  }
+ },
+ "outage": {
+  "length": 12,
+  "cells": 56919,
+  "all": {
+   "cellsTier": 56919,
+   "cellsHeat": 30291,
+   "H_B": 0.07074708659337757,
+   "H_C1": 0.18777854808358918,
+   "G_B": 0.1276550888104148,
+   "G_C1": 0.22152532546249934,
+   "maeScoreB": 0.04899477034583882,
+   "maeScoreC1": 0.07658792904495512,
+   "maeHeatB": 0.043786383194128066,
+   "maeHeatC1": 0.12760665984395805
+  },
+  "improvementHpp": -11.703146149021162,
+  "improvementGpp": -9.387023665208455,
+  "A1": false,
+  "A2": false,
+  "advantageMetric": "G",
+  "perIndicator": {
+   "baaChange": {
+    "cellsTier": 6974,
+    "cellsHeat": 0,
+    "H_B": null,
+    "H_C1": null,
+    "G_B": 0.31273300831660455,
+    "G_C1": 0.3543160309721824,
+    "maeScoreB": 0.12231144250071695,
+    "maeScoreC1": 0.11612178567625465,
+    "maeHeatB": null,
+    "maeHeatC1": null
+   },
+   "pe": {
+    "cellsTier": 6974,
+    "cellsHeat": 6974,
+    "H_B": 0.04301691998852882,
+    "H_C1": 0.24290220820189273,
+    "G_B": 0.05506165758531689,
+    "G_C1": 0.2509320332664181,
+    "maeScoreB": 0.017393174648695154,
+    "maeScoreC1": 0.07579581301978779,
+    "maeHeatB": 0.04348293662173788,
+    "maeHeatC1": 0.18948953254946946
+   },
+   "erp": {
+    "cellsTier": 6974,
+    "cellsHeat": 6974,
+    "H_B": 0.0983653570404359,
+    "H_C1": 0.2586750788643533,
+    "G_B": 0.06638944651562947,
+    "G_C1": 0.16317751648981932,
+    "maeScoreB": 0.02689991396616002,
+    "maeScoreC1": 0.07579581301978779,
+    "maeHeatB": 0.06724978491540005,
+    "maeHeatC1": 0.18948953254946946
+   },
+   "equityShare": {
+    "cellsTier": 6340,
+    "cellsHeat": 6340,
+    "H_B": 0.033123028391167195,
+    "H_C1": 0.04274447949526814,
+    "G_B": 0.043848580441640375,
+    "G_C1": 0.09321766561514196,
+    "maeScoreB": 0.010394321766845425,
+    "maeScoreC1": 0.028007360668091487,
+    "maeHeatB": 0.025985804416403784,
+    "maeHeatC1": 0.07001840168243952
+   },
+   "cashShare": {
+    "cellsTier": 6340,
+    "cellsHeat": 6340,
+    "H_B": 0.0804416403785489,
+    "H_C1": 0.11356466876971609,
+    "G_B": 0.02444794952681388,
+    "G_C1": 0.02302839116719243,
+    "maeScoreB": 0.010883280753044164,
+    "maeScoreC1": 0.022970557298154573,
+    "maeHeatB": 0.02720820189274448,
+    "maeHeatC1": 0.05742639327024185
+   },
+   "finraDebtYoy": {
+    "cellsTier": 3663,
+    "cellsHeat": 3663,
+    "H_B": 0.11930111930111931,
+    "H_C1": 0.32732732732732733,
+    "G_B": 0.06333606333606334,
+    "G_C1": 0.14523614523614523,
+    "maeScoreB": 0.02367822367968878,
+    "maeScoreC1": 0.04524524524984985,
+    "maeHeatB": 0.059195559195559196,
+    "maeHeatC1": 0.11311311311311315
+   },
+   "breadth": {
+    "cellsTier": 6974,
+    "cellsHeat": 0,
+    "H_B": null,
+    "H_C1": null,
+    "G_B": 0.17952394608546027,
+    "G_C1": 0.18640665328362488,
+    "maeScoreB": 0.06726412388872957,
+    "maeScoreC1": 0.07844852308574707,
+    "maeHeatB": null,
+    "maeHeatC1": null
+   },
+   "volume": {
+    "cellsTier": 6340,
+    "cellsHeat": 0,
+    "H_B": null,
+    "H_C1": null,
+    "G_B": 0.12429022082018927,
+    "G_C1": 0.25709779179810727,
+    "maeScoreB": 0.04298107255520505,
+    "maeScoreC1": 0.07845425867507887,
+    "maeHeatB": null,
+    "maeHeatC1": null
+   },
+   "epsYoy": {
+    "cellsTier": 6340,
+    "cellsHeat": 0,
+    "H_B": null,
+    "H_C1": null,
+    "G_B": 0.2417981072555205,
+    "G_C1": 0.48123028391167194,
+    "maeScoreB": 0.10466876971608834,
+    "maeScoreC1": 0.1512368559538486,
+    "maeHeatB": null,
+    "maeHeatC1": null
+   }
+  },
+  "windowReturns": {
+   "episodes": 5387,
+   "maeWindowReturnB_pp": 0.47993147902703276,
+   "maeWindowReturnC1_pp": 0.7394730358280092
+  }
+ },
+ "R": {
+  "R1": {
+   "first": {
+    "cellsTier": 27469,
+    "cellsHeat": 13861,
+    "H_B": 0.0420604573984561,
+    "H_C1": 0.09645768703556742,
+    "G_B": 0.13564381666605993,
+    "G_C1": 0.20535876806581965,
+    "maeScoreB": 0.050158360333627,
+    "maeScoreC1": 0.06989970512238887,
+    "maeHeatB": 0.04267368876704423,
+    "maeHeatC1": 0.10157997258495058
+   },
+   "second": {
+    "cellsTier": 29450,
+    "cellsHeat": 16430,
+    "H_B": 0.09494826536822885,
+    "H_C1": 0.26482045039561775,
+    "G_B": 0.12020373514431239,
+    "G_C1": 0.2366044142614601,
+    "maeScoreB": 0.04790945104619355,
+    "maeScoreC1": 0.08282625919534466,
+    "maeHeatB": 0.04472509636843173,
+    "maeHeatC1": 0.14956380604585107
+   },
+   "pass": false
+  },
+  "R2": {
+   "lag3": {
+    "dCagrPp": 0.0,
+    "dMddPp": 0.0,
+    "N1": true,
+    "N2": true
+   },
+   "pass": true
+  },
+  "R3": {
+   "metric": "G",
+   "improvementPp": -9.387023665208453,
+   "p": 1.0,
+   "holmM": 2,
+   "threshold": 0.05,
+   "pass": false
+  },
+  "R4": {
+   "dropped": "cashShare",
+   "rates": {
+    "cellsTier": 50579,
+    "cellsHeat": 23951,
+    "H_B": 0.06818086927476932,
+    "H_C1": 0.20742348962465032,
+    "G_B": 0.1405919452737302,
+    "G_C1": 0.24640661143953024,
+    "maeScoreB": 0.05377198705669349,
+    "maeScoreC1": 0.08330878427884102,
+    "maeHeatB": 0.04817474566128067,
+    "maeHeatC1": 0.1461838754123001
+   },
+   "pass": false
+  },
+  "R5": {
+   "cost2x": {
+    "dCagrPp": 0.0,
+    "dMddPp": 0.0,
+    "N1": true,
+    "N2": true
+   },
+   "pass": true
+  },
+  "R6": {
+   "outage2015": {
+    "cellsTier": 12350,
+    "cellsHeat": 6890,
+    "H_B": 0.0830188679245283,
+    "H_C1": 0.33381712626995647,
+    "G_B": 0.10259109311740891,
+    "G_C1": 0.2259919028340081,
+    "maeScoreB": 0.04758974358841296,
+    "maeScoreC1": 0.09044534412673684,
+    "maeHeatB": 0.03034591194968553,
+    "maeHeatC1": 0.1709966134494436
+   },
+   "outage2020": {
+    "cellsTier": 6650,
+    "cellsHeat": 3710,
+    "H_B": 0.0816711590296496,
+    "H_C1": 0.35902964959568734,
+    "G_B": 0.11263157894736842,
+    "G_C1": 0.23112781954887218,
+    "maeScoreB": 0.04966416039983459,
+    "maeScoreC1": 0.08757017543548873,
+    "maeHeatB": 0.03623090745732255,
+    "maeHeatC1": 0.15914195867026054
+   },
+   "outage2023": {
+    "cellsTier": 3230,
+    "cellsHeat": 1802,
+    "H_B": 0.04605993340732519,
+    "H_C1": 0.3246392896781354,
+    "G_B": 0.06470588235294118,
+    "G_C1": 0.21207430340557276,
+    "maeScoreB": 0.03629514963885449,
+    "maeScoreC1": 0.07851135190619195,
+    "maeHeatB": 0.023492415834258238,
+    "maeHeatC1": 0.14733629300776915
+   },
+   "replay2015": {
+    "dCagrPp": 0.0,
+    "dMddPp": 0.0,
+    "N1": true,
+    "N2": true
+   },
+   "pass": false
+  }
+ },
+ "Npass": true,
+ "Rpass": false,
+ "verdict": "不采用",
+ "explore": {
+  "E1": {
+   "replay": {
+    "droppedMonthsByIndicator": {
+     "baaChange": 0,
+     "pe": 0,
+     "erp": 0,
+     "equityShare": 431,
+     "cashShare": 431,
+     "finraDebtYoy": 0,
+     "breadth": 646,
+     "volume": 0,
+     "epsYoy": 431
+    },
+    "monthsWithAnyDrop": 646,
+    "tierAgreement": 0.6052631578947368,
+    "heatAgreement": 0.7383900928792569
+   },
+   "perfMain": {
+    "B": {
+     "cagr": 0.09747161849265451,
+     "maxDd": -0.31252467064901557,
+     "sharpe": 0.590463094999955,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.09386236586937158,
+     "maxDd": -0.2833482844255918,
+     "sharpe": 0.5759031977055321,
+     "avgEquity": 0.7013198757763974,
+     "switchesPerYear": 5.478260869565218,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    }
+   },
+   "outage": {
+    "cellsTier": 64226,
+    "cellsHeat": 34428,
+    "H_B": 0.0644533519228535,
+    "H_C1": 0.18357151156035784,
+    "G_B": 0.11819200946657117,
+    "G_C1": 0.2212032510198362,
+    "maeScoreB": 0.045167066296837734,
+    "maeScoreC1": 0.07631774255451375,
+    "maeHeatB": 0.039952945277100034,
+    "maeHeatC1": 0.12516943573060685
+   }
+  },
+  "E2": {
+   "replay": {
+    "droppedMonthsByIndicator": {
+     "baaChange": 0,
+     "pe": 0,
+     "erp": 0,
+     "equityShare": 0,
+     "cashShare": 0,
+     "finraDebtYoy": 0,
+     "breadth": 0,
+     "volume": 0,
+     "epsYoy": 0
+    },
+    "monthsWithAnyDrop": 0,
+    "tierAgreement": 1.0,
+    "heatAgreement": 1.0
+   },
+   "perfMain": {
+    "B": {
+     "cagr": 0.09747161849265451,
+     "maxDd": -0.31252467064901557,
+     "sharpe": 0.590463094999955,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.09747161849265451,
+     "maxDd": -0.31252467064901557,
+     "sharpe": 0.590463094999955,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    }
+   },
+   "outage": {
+    "cellsTier": 47670,
+    "cellsHeat": 24886,
+    "H_B": 0.07803584344611428,
+    "H_C1": 0.19926866511291488,
+    "G_B": 0.13775959723096287,
+    "G_C1": 0.22303335431088736,
+    "maeScoreB": 0.053154324872068386,
+    "maeScoreC1": 0.0773010628623453,
+    "maeHeatB": 0.04866859546197326,
+    "maeHeatC1": 0.13422540116263493
+   }
+  },
+  "E3": {
+   "outage": {
+    "cellsTier": 24735,
+    "cellsHeat": 13215,
+    "H_B": 0.04895951570185395,
+    "H_C1": 0.19190314037079076,
+    "G_B": 0.10228421265413382,
+    "G_C1": 0.22166969880735798,
+    "maeScoreB": 0.0387494104169436,
+    "maeScoreC1": 0.0769692069263675,
+    "maeHeatB": 0.033478370538529444,
+    "maeHeatC1": 0.13108840963551519
+   },
+   "length": 6
+  },
+  "E4": {
+   "outage": {
+    "cellsTier": 119343,
+    "cellsHeat": 63363,
+    "H_B": 0.09183592948566198,
+    "H_C1": 0.18730173760712088,
+    "G_B": 0.15472210351675422,
+    "G_C1": 0.22092623781872417,
+    "maeScoreB": 0.05914604682804186,
+    "maeScoreC1": 0.07645232648705497,
+    "maeHeatB": 0.057551988805243856,
+    "maeHeatC1": 0.12658675672974237
+   },
+   "length": 24
+  },
+  "E5": {
+   "replay": {
+    "droppedMonthsByIndicator": {
+     "baaChange": 0,
+     "pe": 0,
+     "erp": 0,
+     "equityShare": 0,
+     "cashShare": 0,
+     "finraDebtYoy": 0,
+     "breadth": 0,
+     "volume": 0,
+     "epsYoy": 0
+    },
+    "droppedExamples": {},
+    "monthsWithAnyDrop": 0,
+    "tierAgreement": 1.0,
+    "heatAgreement": 1.0
+   },
+   "perfMain": {
+    "B": {
+     "cagr": 0.09781184830980827,
+     "maxDd": -0.30688865633517626,
+     "sharpe": 0.5922298124426072,
+     "avgEquity": 0.7471273291925465,
+     "switchesPerYear": 2.8509316770186337,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.09781184830980827,
+     "maxDd": -0.30688865633517626,
+     "sharpe": 0.5922298124426072,
+     "avgEquity": 0.7471273291925465,
+     "switchesPerYear": 2.8509316770186337,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    }
+   },
+   "perfSince2015": {
+    "B": {
+     "cagr": 0.0989368902401524,
+     "maxDd": -0.13209154021133185,
+     "sharpe": 0.9764502408380263,
+     "avgEquity": 0.678169014084507,
+     "switchesPerYear": 2.028169014084507,
+     "months": 142,
+     "from": "2015-01",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.0989368902401524,
+     "maxDd": -0.13209154021133185,
+     "sharpe": 0.9764502408380263,
+     "avgEquity": 0.678169014084507,
+     "switchesPerYear": 2.028169014084507,
+     "months": 142,
+     "from": "2015-01",
+     "to": "2026-10"
+    }
+   }
+  },
+  "E6": {
+   "limits": {
+    "baaChange": 61,
+    "pe": 61,
+    "erp": 61,
+    "equityShare": 122,
+    "cashShare": 122,
+    "finraDebtYoy": 61,
+    "breadth": 61,
+    "volume": 61,
+    "epsYoy": 122
+   },
+   "replay": {
+    "droppedMonthsByIndicator": {
+     "baaChange": 0,
+     "pe": 0,
+     "erp": 0,
+     "equityShare": 323,
+     "cashShare": 323,
+     "finraDebtYoy": 0,
+     "breadth": 108,
+     "volume": 0,
+     "epsYoy": 323
+    },
+    "monthsWithAnyDrop": 323,
+    "tierAgreement": 0.760061919504644,
+    "heatAgreement": 0.7987616099071208
+   },
+   "perfMain": {
+    "B": {
+     "cagr": 0.09747161849265451,
+     "maxDd": -0.31252467064901557,
+     "sharpe": 0.590463094999955,
+     "avgEquity": 0.7477484472049689,
+     "switchesPerYear": 2.9254658385093166,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.09624716122287214,
+     "maxDd": -0.3006826367466382,
+     "sharpe": 0.5894316164417015,
+     "avgEquity": 0.7250776397515528,
+     "switchesPerYear": 5.6645962732919255,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    }
+   },
+   "perfSince2015": {
+    "B": {
+     "cagr": 0.10064367269918617,
+     "maxDd": -0.13209154021133185,
+     "sharpe": 0.9904013774174704,
+     "avgEquity": 0.678169014084507,
+     "switchesPerYear": 2.1971830985915495,
+     "months": 142,
+     "from": "2015-01",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.10240592510377056,
+     "maxDd": -0.13209154021133174,
+     "sharpe": 1.0195282678248818,
+     "avgEquity": 0.6704225352112675,
+     "switchesPerYear": 4.225352112676056,
+     "months": 142,
+     "from": "2015-01",
+     "to": "2026-10"
+    }
+   }
+  },
+  "E7": {
+   "replay": {
+    "droppedMonthsByIndicator": {
+     "baaChange": 0,
+     "pe": 0,
+     "erp": 0,
+     "equityShare": 0,
+     "cashShare": 0,
+     "finraDebtYoy": 0,
+     "breadth": 0,
+     "volume": 0,
+     "epsYoy": 0
+    },
+    "monthsWithAnyDrop": 0,
+    "tierAgreement": 1.0,
+    "heatAgreement": 1.0
+   },
+   "perfMain": {
+    "B": {
+     "cagr": 0.09720491424020317,
+     "maxDd": -0.3195428049920128,
+     "sharpe": 0.5838620721936959,
+     "avgEquity": 0.7474378881987577,
+     "switchesPerYear": 3.0,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    },
+    "C1": {
+     "cagr": 0.09720491424020317,
+     "maxDd": -0.3195428049920128,
+     "sharpe": 0.5838620721936959,
+     "avgEquity": 0.7474378881987577,
+     "switchesPerYear": 3.0,
+     "months": 644,
+     "from": "1973-03",
+     "to": "2026-10"
+    }
+   }
+  }
+ }
+}
