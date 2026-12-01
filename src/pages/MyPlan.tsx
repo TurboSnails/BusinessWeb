@@ -12,6 +12,7 @@ import { LegacyImportPanel } from '../features/investment-plan/components/Legacy
 import { MigrationPreviewPanel } from '../features/investment-plan/components/MigrationPreview'
 import { PlanWizard } from '../features/investment-plan/components/PlanWizard'
 import { PortfolioView } from '../features/investment-plan/components/PortfolioView'
+import { ThemeRiskView } from '../features/investment-plan/components/ThemeRiskView'
 import { loadLocal as loadLocalCandidates } from '../features/candidates/store'
 import { ReviewFlow } from '../features/investment-plan/components/ReviewFlow'
 import { peekStartReview } from '../features/investment-plan/migration'
@@ -72,6 +73,8 @@ export default function MyPlan(): JSX.Element {
   }, [fromLegacy])
   // 候选池只读本机缓存（候选池页负责云同步），不发网络请求
   const [candidates] = useState(loadLocalCandidates)
+  // 打开时才算（波动要拉价格文件）
+  const [themesOpen, setThemesOpen] = useState(false)
 
   const ownerSynced = useMemo(() => {
     if (!storage) return false
@@ -402,6 +405,10 @@ export default function MyPlan(): JSX.Element {
           <details className="ip-details">
             <summary>组合视图：币种与市场敞口</summary>
             <PortfolioView doc={snapshot.document} />
+          </details>
+          <details className="ip-details" onToggle={e => setThemesOpen(e.currentTarget.open)}>
+            <summary>研究持仓：主题与波动</summary>
+            {themesOpen && <ThemeRiskView doc={snapshot.document} />}
           </details>
           <details className="ip-details">
             <summary>检查日与定投备忘</summary>

@@ -9,6 +9,7 @@ import { DEFAULT_RELATIVE_BAND_BPS } from '../types'
 import { bandLabel, dataLabel, FX_HINT, writeReasonLabel } from '../uiLabels'
 import type { CandidateItem } from '../../candidates/validation'
 import { CandidateLinkField, ExposureFields, HoldingDetailFields, linkCandidate } from './HoldingFields'
+import { ResearchImportPanel } from './ResearchImportPanel'
 
 function freshId(prefix: string): string {
   return `${prefix}-${crypto.randomUUID?.() ?? Date.now()}`
@@ -44,6 +45,18 @@ function emptyResearch(id: string): ResearchPosition {
     exposure: { currency: null, market: null, sector: null },
     holding: null,
   }
+}
+
+/** 标签输入：逗号（含全角）或顿号分隔，去重，每个 1–32 字，最多 8 个（与校验上限一致） */
+export function parseTagInput(raw: string): string[] {
+  return [
+    ...new Set(
+      raw
+        .split(/[,，、]/)
+        .map(s => s.trim())
+        .filter(s => s.length >= 1 && s.length <= 32),
+    ),
+  ].slice(0, 8)
 }
 
 function bandRangeText(targetBps: number | null, bandBps: number | null): string | null {
@@ -679,6 +692,7 @@ export function AllocationEditor({
             添加研究持仓
           </button>
         </div>
+        <ResearchImportPanel doc={doc} onPatch={onPatch} candidates={candidates} />
         <ul className="ip-rows">
           {doc.research.map(row => {
             const amountVal = researchDraftAmounts[row.id] ?? row.mark.value?.amount ?? ''
@@ -720,6 +734,18 @@ export function AllocationEditor({
                 <button type="button" className="tool-btn ip-btn" onClick={() => void saveResearchMark(row.id)}>
                   保存本条市值
                 </button>
+                <label className="ip-field">
+                  <span>主题标签（逗号分隔，最多 8 个，用于「主题与波动」分组）</span>
+                  <input
+                    key={row.riskTags.join('\u0000')}
+                    defaultValue={row.riskTags.join(',')}
+                    onBlur={e => {
+                      const tags = parseTagInput(e.target.value)
+                      if (tags.join('\u0000') === row.riskTags.join('\u0000')) return
+                      void updateResearchRow(row.id, r => ({ ...r, riskTags: tags }))
+                    }}
+                  />
+                </label>
                 <CandidateLinkField
                   row={row}
                   candidates={candidates}

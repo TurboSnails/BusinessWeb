@@ -224,3 +224,88 @@
 .investment-plan .ip-table .is-up { color: var(--up-ink); }
 .investment-plan .ip-table .is-down { color: var(--down-ink); }
 .investment-plan .ip-table tr.is-unknown th { font-weight: 400; }
+
+/* 研究持仓批量添加：预览表（还没保存） */
+.investment-plan .ip-import {
+  margin: 12px 0 16px;
+  padding: 12px;
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.investment-plan .ip-import .ip-h3 { margin-top: 0; }
+.investment-plan .ip-import textarea { min-height: 8.5em; resize: vertical; }
+.investment-plan .ip-import-table td { vertical-align: top; }
+.investment-plan .ip-import-table tr.is-duplicate,
+.investment-plan .ip-import-table tr.is-repeat { color: var(--text-secondary); }
+.investment-plan .ip-import-table tr.is-error td:last-child strong { color: var(--up-ink); }
+.investment-plan .ip-import-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.investment-plan .ip-import-note.is-adjusted { color: var(--accent-ink); }
+
+/* 研究持仓：主题与波动 */
+.investment-plan .ip-themes { margin: 4px 0; }
+.investment-plan .ip-theme-table tr.is-over th,
+.investment-plan .ip-theme-table tr.is-over td { background: var(--accent-soft); }
+.investment-plan .ip-theme-table tr.is-over th { box-shadow: inset 3px 0 0 var(--accent); }
+.investment-plan .ip-theme-over {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--accent-ink);
+}
+.investment-plan .ip-cap-input {
+  width: 6.5em;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text);
+  font: inherit;
+}
+.investment-plan .ip-tier { white-space: nowrap; }
+.investment-plan .ip-tier--high { font-weight: 700; }
+.investment-plan .ip-stack-table { overflow-wrap: break-word; }
+.investment-plan .ip-stack-table .ip-code { white-space: nowrap; }
+
+/* 窄屏：预览表、主题表、波动表改成一行一张卡片，列名放在每格前面 */
+@media (max-width: 640px) {
+  .investment-plan .ip-stack-table,
+  .investment-plan .ip-stack-table tbody,
+  .investment-plan .ip-stack-table tr,
+  .investment-plan .ip-stack-table th,
+  .investment-plan .ip-stack-table td { display: block; width: 100%; }
+  .investment-plan .ip-stack-table caption { display: block; }
+  .investment-plan .ip-stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .investment-plan .ip-stack-table tr {
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+  .investment-plan .ip-stack-table th,
+  .investment-plan .ip-stack-table td { border: none; padding: 3px 0; white-space: normal; }
+  .investment-plan .ip-stack-table th[scope='row'] { font-weight: 650; padding-bottom: 4px; }
+  .investment-plan .ip-stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: inline-block;
+    min-width: 6.5em;
+    margin-right: 8px;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+  }
+  .investment-plan .ip-theme-table tr.is-over { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+  .investment-plan .ip-theme-table tr.is-over th,
+  .investment-plan .ip-theme-table tr.is-over td { background: none; box-shadow: none; }
+}

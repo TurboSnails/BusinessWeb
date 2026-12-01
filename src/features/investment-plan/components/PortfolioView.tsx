@@ -64,7 +64,10 @@ async function loadSectorLookup(): Promise<SectorLookup> {
   const data = await loadDataJson<{ items?: CompanyIndexEntry[] }>('company-index.json')
   const map = new Map<string, string>()
   for (const e of data.items ?? []) {
-    if (e.s) map.set(`${e.m}:${e.c}`, e.s)
+    if (!e.s) continue
+    map.set(`${e.m}:${e.c}`, e.s)
+    // 纳指 / 美股非标普分组的公司，研究持仓按交易地记成 us:代码，也要查得到
+    if ((e.m === 'ndx' || e.m === 'adr') && !map.has(`us:${e.c}`)) map.set(`us:${e.c}`, e.s)
   }
   return map
 }
