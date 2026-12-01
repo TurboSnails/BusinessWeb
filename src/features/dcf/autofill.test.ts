@@ -23,6 +23,15 @@ describe("DCF 自动预填", () => {
     expect(live.sources.currentPrice).not.toMatch(/(?<!非)收盘价/);
     expect(deriveAutoFill(moutai, riskFree).sources.currentPrice).toContain("收盘价");
   });
+  it("汇率表缺币种对（fxGap）时标数据不全；有汇率时说明里写明日期与来源", () => {
+    const gap = deriveAutoFill({ ...moutai, m: "us", c: "YNDX", ccy: "USD", fxGap: "RUB/USD", fin: true }, riskFree);
+    expect(gap.status).toBe("incomplete");
+    expect(gap.statusText).toContain("RUB/USD");
+    const conv = deriveAutoFill({ ...moutai, m: "us", c: "ASML", ccy: "USD", fx: { from: "EUR", rate: 1.0891, date: "2026-11-30", src: "cfets-ccpr" } }, riskFree);
+    expect(conv.notes.join("\n")).toContain("已按 2026-11-30 汇率 1.0891（人民币汇率中间价） 折算为 USD");
+    const cross = deriveAutoFill({ ...moutai, m: "us", c: "TSM", ccy: "USD", fx: { from: "TWD", rate: 0.0305, date: "2026-11-30", src: "yahoo+cfets-ccpr" } }, riskFree);
+    expect(cross.notes.join("\n")).toContain("（Yahoo 报价、人民币汇率中间价）");
+  });
   it("非金融公司现金与投资都未取到时标为数据不全，不静默当成 0", () => {
     const fill = deriveAutoFill({ ...moutai, cash: null, inv: null }, riskFree);
     expect(fill.status).toBe("incomplete");

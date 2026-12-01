@@ -9,6 +9,7 @@ import { annualFact } from '../server/valuation/data/normalize.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 import { cnExchangeOf, toTencentSymbol, toYahooSymbol } from './lib/security-id.mjs'
 import { fcff, shieldTaxRate } from './lib/fcf.mjs'
+import { FX_FILE, fxLagSessions, fxRateOn, readFxTableIfPresent, roundRate } from './lib/fx.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const OUT_FILE = join(ROOT, 'public/data/dcf-prefill.json')
@@ -606,7 +607,7 @@ export function publishItem(u, c, q, { k = 1, conv = null, stmtCcy, quoteCcy, sh
     interest: scale(c.latest.interest), pretax: scale(c.latest.pretax), tax: scale(c.latest.tax), ebitda: scale(c.latest.ebitda), ni: scale(c.latest.netIncome),
     dps: dps ?? undefined,
     beta: c.beta?.adjusted ?? null, betaRaw: c.beta?.raw ?? null, betaWeeks: c.beta?.weeks ?? null,
-    fx: conv ? { from: stmtCcy, rate: conv.rate, date: conv.date } : undefined, cfc: cashFlowCurrency(u.market, c),
+    fx: conv ? { from: stmtCcy, rate: conv.rate, date: conv.date, ...(conv.src ? { src: conv.src } : {}) } : undefined, cfc: cashFlowCurrency(u.market, c),
     adr: depositary?.form === 'ADS' ? { per: adrPer } : undefined,
     ind: c.industry || undefined, fyh,
     notes: publishNotes(u.market, notes, dual), src: c.source, at: c.fetchedAt.slice(0, 10),
@@ -637,7 +638,7 @@ export function unifyAPlusH(items, pairs, cnyHkd, fyhOf = h => h.fyh) {
       interest: s(a.interest), pretax: s(a.pretax), tax: s(a.tax), ebitda: s(a.ebitda), ni: s(a.ni),
       dps: a.dps != null ? Number((a.dps * k).toFixed(4)) : undefined,
       beta: a.beta, betaRaw: a.betaRaw, betaWeeks: a.betaWeeks, cfc: 'CNY',
-      fx: { from: 'CNY', rate: k, date: cnyHkd.date },
+      fx: { from: 'CNY', rate: k, date: cnyHkd.date, ...(cnyHkd.src ? { src: cnyHkd.src } : {}) },
       ah: { code: a.c, px: a.px, pxDate: a.pxDate, hBeta: prevAh?.hBeta ?? h.beta ?? null },
       fyh: fyhOf(h, a), notes: [...(a.notes ?? []), AH_NOTE(k)], src: a.src, at: a.at,
     }
@@ -677,18 +678,65 @@ function makeHttp(fetchImpl, concurrency = 3) {
 async function readJson(path, fallback) { try { return JSON.parse(await readFile(path, 'utf8')) } catch { return fallback } }
 async function writeJson(path, data) { await writeFile(`${path}.tmp`, JSON.stringify(data)); await rename(`${path}.tmp`, path) }
 
-async function fxRates(http, currencies, issues) {
-  const rates = {}
-  for (const [from, to] of currencies) {
+/** 汇率观测日最多落后行情日几个 A 股交易日：fx.json 由 fx-rates 工作流每个交易日写一次，落后超过 1 个交易日说明漏跑，记 issue（产物 partial） */
+export const FX_MAX_LAG_SESSIONS = 1
+const FX_TABLE_URL = 'data/fx.json'
+
+/**
+ * 财报币种 → 报价币种的汇率，取自统一汇率表 public/data/fx.json（TODO 3.7）。按行情日 asOf 查（fxRateOn）：
+ * 中间价历史有的币种取不晚于 asOf 的那期，没有历史的币种（欧洲央行 / Yahoo 补缺）只在最新值不晚于 asOf 时用；取不到就是缺失，不猜。
+ * 返回 { rates: { 'RUBUSD': { rate, date, src, match } }, missing: ['RUB/USD'], stale: ['…'] }；缺失与落后都写进 issues。
+ */
+export function fxFromTable(table, pairs, asOf, issues, maxLag = FX_MAX_LAG_SESSIONS) {
+  const rates = {}, missing = [], stale = []
+  for (const [from, to] of pairs) {
+    if (from === to || rates[`${from}${to}`]) continue
+    const r = fxRateOn(table, from, to, asOf)
+    if (!r) { missing.push(`${from}/${to}`); continue }
+    const lag = fxLagSessions(r.date, asOf)
+    rates[`${from}${to}`] = { rate: roundRate(r.rate), date: r.date, src: r.sources.join('+'), match: r.match }
+    if (lag > maxLag) {
+      stale.push(`${from}/${to}`)
+      issues.push(`汇率 ${from}/${to} 取自 fx.json 的 ${r.date}，比行情日 ${asOf} 落后 ${lag} 个交易日（汇率表未按时刷新）`)
+    }
+  }
+  return { rates, missing, stale }
+}
+
+/** fx.json 整个文件不存在时的兜底（只此一种情况）：逐对现取 frankfurter（欧洲央行参考汇率，没有卢布等币种）；产物记 issue → partial */
+async function fxFromFrankfurter(http, pairs, issues) {
+  const rates = {}, missing = []
+  for (const [from, to] of pairs) {
     if (from === to || rates[`${from}${to}`]) continue
     try {
       const body = await http.json(`https://api.frankfurter.dev/v1/latest?base=${from}&symbols=${to}`)
       const rate = body?.rates?.[to]
-      if (Number.isFinite(rate)) rates[`${from}${to}`] = { rate, date: body.date }
-    } catch (e) { issues.push(`汇率 ${from}/${to} 获取失败：${e.message}`) }
+      if (Number.isFinite(rate)) rates[`${from}${to}`] = { rate, date: body.date, src: 'ecb-frankfurter', match: 'latest' }
+      else missing.push(`${from}/${to}`)
+    } catch (e) { missing.push(`${from}/${to}`); issues.push(`汇率 ${from}/${to} 兜底获取失败：${e.message}`) }
   }
-  return rates
+  return { rates, missing, stale: [] }
 }
+
+/** 汇率：读 fx.json；文件缺失才兜底现取。返回 { rates, missing, stale, meta }（meta 写进产物顶层 fx，记录汇率表日期与来源） */
+export async function loadFx({ http, pairs, asOf, issues, file = FX_FILE }) {
+  const table = readFxTableIfPresent(file)
+  if (!table) {
+    issues.push('public/data/fx.json 不存在：汇率改为现取 frankfurter 兜底（欧洲央行参考汇率，口径与站内汇率表不同）')
+    const out = await fxFromFrankfurter(http, pairs, issues)
+    return { ...out, meta: { table: null, fallback: 'frankfurter', pairs: out.rates } }
+  }
+  const out = fxFromTable(table, pairs, asOf, issues)
+  return { ...out, meta: { table: FX_TABLE_URL, asOf: table.date ?? null, generatedAt: table.meta?.generatedAt ?? null, status: table.meta?.status ?? null, pairs: out.rates } }
+}
+
+/** 汇率缺失时沿用上次发布的条目要带的标记：fxGap = 缺的币种对；自动估值据此标「数据不全」，不拿旧汇率折算的数给结论 */
+export const FX_GAP_NOTE = pair => `汇率 ${pair} 不在站内汇率表（fx.json）：本条沿用上次发布的财报折算数据，仅更新现价；汇率补齐前不给自动估值`
+export function carryWithFxGap(old, pair) {
+  const notes = (old.notes ?? []).filter(n => !n.startsWith('汇率 ') || !n.includes('不在站内汇率表'))
+  return { ...old, fxGap: pair, notes: [FX_GAP_NOTE(pair), ...notes] }
+}
+
 async function riskFree() {
   const auto = await readJson(join(ROOT, 'public/data/market-cycle-auto.json'), { facts: [] })
   const cn = auto.facts.filter(f => f.metricId === 'cn10y').sort((a, b) => a.observationDate.localeCompare(b.observationDate)).at(-1)
@@ -749,7 +797,9 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
   // 4) FX for statements reported in a currency other than the quote currency
   const quoteCcy = { cn: 'CNY', hk: 'HKD', us: 'USD' }
   const pairs = universe.map(u => [statementCurrency(u.market, cached.get(`${u.market}:${u.code}`)), quoteCcy[u.market]]).filter(([a, b]) => a && a !== b)
-  const fx = await fxRates(http, [...new Map(pairs.map(p => [p.join(''), p])).values()], issues)
+  const fxLoaded = await loadFx({ http, pairs: [...new Map(pairs.map(p => [p.join(''), p])).values()], asOf, issues })
+  const fx = fxLoaded.rates
+  const fxGaps = new Map() // 'RUB/USD' → [代码…]
   // 5) publish; a company not yet in this machine's cache keeps its last published entry (with today's price)
   const master = await loadSecurityMaster()
   const dual = dualListedShares(universe, quotes, master.pairs)
@@ -764,7 +814,13 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
     const conv = c?.years && stmtCcy !== quoteCcy[u.market] ? fx[`${stmtCcy}${quoteCcy[u.market]}`] : null
     const usable = c?.years && q && (stmtCcy === quoteCcy[u.market] || conv)
     if (!usable) {
-      if (old) { items.push(q ? { ...old, px: q.price, pxDate: q.date, pxLive: undefined, pxTime: undefined, ...liveFields(q), ...(sharesOf(u, q, null) ? { shares: sharesOf(u, q, null) } : {}) } : old); carried++ }
+      // 汇率表里没有这对币种：不猜汇率，也不把旧汇率折算的数当成新的——沿用上次条目并标 fxGap（自动估值记数据不全）
+      const gap = c?.years && stmtCcy && stmtCcy !== quoteCcy[u.market] && !conv ? `${stmtCcy}/${quoteCcy[u.market]}` : null
+      if (gap) fxGaps.set(gap, [...(fxGaps.get(gap) ?? []), u.code])
+      if (old) {
+        const base = gap ? carryWithFxGap(old, gap) : old
+        items.push(q ? { ...base, px: q.price, pxDate: q.date, pxLive: undefined, pxTime: undefined, ...liveFields(q), ...(sharesOf(u, q, null) ? { shares: sharesOf(u, q, null) } : {}) } : base); carried++
+      }
       continue
     }
     const k = conv?.rate ?? 1
@@ -776,6 +832,7 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
     items.push(publishItem(u, c, q, { k, conv, stmtCcy, quoteCcy: quoteCcy[u.market], shares: ordinaryShares, dual: dual.has(`${u.market}:${u.code}`), depositary,
       fyh: fcfYieldHistory(c.years, c.monthly, valuationShares, k, q.price, taxRate) || undefined }))
   }
+  for (const [pair, codes] of fxGaps) issues.push(`汇率 ${pair} 不在 fx.json：${codes.length} 家（${codes.slice(0, 8).join('、')}${codes.length > 8 ? '…' : ''}）沿用上次发布的数据并标 fxGap，不给自动估值`)
   // A+H：H 股统一用 A 股的财务数据、股本与折现率（4.2）
   const cnyHkd = fx.CNYHKD
   const unified = unifyAPlusH(items, master.pairs, cnyHkd, (h, a) => {
@@ -783,7 +840,7 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
     return ac?.years && hc?.monthly ? fcfYieldHistory(ac.years, hc.monthly, a.shares, cnyHkd.rate, h.px, shieldTaxRate(ac.latest?.tax, ac.latest?.pretax)) || undefined : h.fyh
   })
   items.splice(0, items.length, ...unified)
-  const out = { schemaVersion: 1, generatedAt: now.toISOString(), riskFree: await riskFree(), universe: universe.length, issues, items }
+  const out = { schemaVersion: 1, generatedAt: now.toISOString(), riskFree: await riskFree(), fx: fxLoaded.meta, universe: universe.length, issues, items }
   // 统一外壳与原字段并列（数据日 = 最新现价日；有采集问题或过期价格占比超一成时 status 为 partial）
   await writeJson(OUT_FILE, envelopeFor(OUT_FILE, out))
   await writeJson(SUMMARY_FILE, envelopeFor(SUMMARY_FILE, await autoSummary(out)))

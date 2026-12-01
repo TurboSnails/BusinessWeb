@@ -1,5 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { FX_MAX_LAG_SESSIONS, carryWithFxGap, fxFromTable, loadFx } from './dcf-prefill.mjs'
 import { cleanName, collectHk, dualListedShares, statementCurrency, listingKey, publishNotes, collectUsFacts, yahooSymbol, parseYahooWeekly, parseYahooMonthly, fcfYieldHistory, sicIndustry, parseCompanyLines, parseNdxCodes, parseQuotes, parseWeekly, secShares, tencentSymbol, weeklyBeta, securityMasterMaps, unifyAPlusH, publishItem, cachedDebt, buildTtm, sicFinancialKind } from './dcf-prefill.mjs'
 
 test('universe parsers read NDX array and research company lines', () => {
@@ -203,4 +207,64 @@ test('names: full-width to half-width, CJK spaces removed, English spaces kept',
   assert.equal(cleanName('万  科Ａ'), '万科A')
   assert.equal(cleanName('Adobe  Inc.'), 'Adobe Inc.')
   assert.equal(cleanName('Meta Platforms'), 'Meta Platforms')
+})
+
+test('汇率读统一汇率表 fx.json：RUB/USD 有中间价即可折算；缺的币种对不猜、记 missing；落后超过 1 个交易日记 issue', async () => {
+  const table = {
+    date: '2026-11-30',
+    rates: { USD: { cny: 6.708, date: '2026-11-30', source: 'cfets-ccpr' }, HKD: { cny: 0.85656, date: '2026-11-30', source: 'cfets-ccpr' }, RUB: { cny: 0.081041218, date: '2026-11-30', source: 'cfets-ccpr' }, TWD: { cny: 0.20428174, date: '2026-11-30', source: 'yahoo', via: 'USD' } },
+    history: { dates: ['2026-11-26', '2026-11-27', '2026-11-30'], series: { USD: [6.7096, 6.7075, 6.708], HKD: [0.85582, 0.8558, 0.85656], RUB: [0.0805, 0.0808, 0.081041218] } },
+  }
+  const issues = []
+  const { rates, missing, stale } = fxFromTable(table, [['CNY', 'HKD'], ['RUB', 'USD'], ['TWD', 'USD'], ['XYZ', 'USD'], ['CNY', 'HKD']], '2026-11-30', issues)
+  assert.deepEqual(rates.CNYHKD, { rate: 1.1674605, date: '2026-11-30', src: 'cfets-ccpr', match: 'exact' })
+  assert.deepEqual(rates.RUBUSD, { rate: 0.012081279, date: '2026-11-30', src: 'cfets-ccpr', match: 'exact' })
+  assert.equal(rates.TWDUSD.src, 'yahoo+cfets-ccpr')
+  assert.deepEqual(missing, ['XYZ/USD'])
+  assert.deepEqual(stale, [])
+  assert.deepEqual(issues, [])
+  // 周末跑（行情日 = 周日）：取周五中间价，不算落后
+  assert.equal(fxFromTable(table, [['CNY', 'HKD']], '2026-11-29', []).rates.CNYHKD.date, '2026-11-27')
+  // 汇率表停在 11-26，行情日 11-30：落后 2 个交易日 → 照用但记 issue（产物 partial）
+  const lagIssues = []
+  const lagging = { ...table, history: { dates: ['2026-11-26'], series: { HKD: [0.85582], USD: [6.7096] } } }
+  const r = fxFromTable(lagging, [['CNY', 'HKD']], '2026-11-30', lagIssues)
+  assert.equal(FX_MAX_LAG_SESSIONS, 1)
+  assert.equal(r.rates.CNYHKD.date, '2026-11-26')
+  assert.deepEqual(r.stale, ['CNY/HKD'])
+  assert.match(lagIssues[0], /落后 2 个交易日/)
+
+  // loadFx：文件在 → 读表并记录表日期与来源；文件缺失 → 兜底现取并记 issue
+  const dir = mkdtempSync(join(tmpdir(), 'dcf-fx-'))
+  try {
+    const file = join(dir, 'fx.json')
+    writeFileSync(file, JSON.stringify({ ...table, schemaVersion: 1, source: [{ id: 'cfets-ccpr', url: 'https://x', fetchedAt: '2026-11-30T19:17:29Z' }], asOf: '2026-11-30', generatedAt: '2026-11-30T19:17:30Z', frequency: 'daily', expectedLagDays: 3, calendar: 'cn', units: {}, currency: 'CNY', status: 'complete', base: 'CNY' }))
+    const ok = await loadFx({ http: null, pairs: [['RUB', 'USD']], asOf: '2026-11-30', issues: [], file })
+    assert.deepEqual(ok.meta, { table: 'data/fx.json', asOf: '2026-11-30', generatedAt: '2026-11-30T19:17:30Z', status: 'complete', pairs: ok.rates })
+    const fbIssues = []
+    const http = { json: async url => { if (url.includes('base=RUB')) throw new Error('HTTP 404'); return { date: '2026-11-30', rates: { HKD: 1.1675 } } } }
+    const fb = await loadFx({ http, pairs: [['CNY', 'HKD'], ['RUB', 'USD']], asOf: '2026-11-30', issues: fbIssues, file: join(dir, 'missing.json') })
+    assert.deepEqual(fb.rates.CNYHKD, { rate: 1.1675, date: '2026-11-30', src: 'ecb-frankfurter', match: 'latest' })
+    assert.deepEqual(fb.missing, ['RUB/USD'])
+    assert.equal(fb.meta.table, null)
+    assert.match(fbIssues[0], /fx\.json 不存在/)
+    assert.match(fbIssues[1], /RUB\/USD 兜底获取失败：HTTP 404/)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+
+  // 缺汇率的公司沿用上次条目并标 fxGap；重复标记不叠加说明
+  const carried = carryWithFxGap(carryWithFxGap({ c: 'YNDX', notes: ['旧说明'] }, 'RUB/USD'), 'RUB/USD')
+  assert.equal(carried.fxGap, 'RUB/USD')
+  assert.equal(carried.notes.length, 2)
+  assert.match(carried.notes[0], /RUB\/USD 不在站内汇率表/)
+})
+
+test('publishItem 与 A+H 统一把汇率来源写进 fx.src', () => {
+  const c = { schema: 4, currency: 'CNY', financial: false, orgType: '', years: [{ fy: '2025-12-31', revenue: 100, ocf: 60, capex: 10 }], latest: { fy: '2025-12-31', debt: 1, shares: 400 }, notes: [], fetchedAt: '2026-11-30T00:00:00Z', source: 'em' }
+  const item = publishItem({ market: 'hk', code: '09999', name: 'x', groups: [] }, c, { name: 'x', price: 10, date: '2026-11-30' },
+    { k: 1.1674605, conv: { rate: 1.1674605, date: '2026-11-30', src: 'cfets-ccpr', match: 'exact' }, stmtCcy: 'CNY', quoteCcy: 'HKD', shares: 400 })
+  assert.deepEqual(item.fx, { from: 'CNY', rate: 1.1674605, date: '2026-11-30', src: 'cfets-ccpr' })
+  const cn = { m: 'cn', c: '601899', ccy: 'CNY', years: [['2025', 100, 60, 10]], px: 20, pxDate: '2026-11-30', shares: 1, notes: [] }
+  const hk = { m: 'hk', c: '02899', ccy: 'HKD', years: [], px: 15, pxDate: '2026-11-30', notes: [] }
+  const [, h] = unifyAPlusH([cn, hk], new Map([['02899', '601899']]), { rate: 1.1674605, date: '2026-11-30', src: 'cfets-ccpr' })
+  assert.deepEqual(h.fx, { from: 'CNY', rate: 1.1674605, date: '2026-11-30', src: 'cfets-ccpr' })
 })
