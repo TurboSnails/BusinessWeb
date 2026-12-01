@@ -38,7 +38,8 @@ function rowNotes(r: ValRow): string[] {
   if (w?.spliced) out.push(`序列拼接（${w.spliceDate} 前后口径可能不同），只列分位不判定。`)
   if (w?.distorted) out.push(`窗口内有 ${w.loss} 个亏损样本（PE 为负），超过 10%，PE 前后不可比，不判定估值状态。`)
   if (r.basis === 'pe' && r.history.some(p => p[1] !== null && (p[1] < 0 || p[1] > PE_CHART_CAP))) out.push(`图中 PE 为负（亏损）或超过 ${PE_CHART_CAP} 倍的月份留空，只影响作图。`)
-  if (r.spliceDate) out.push(`${r.spliceDate} 之后为 History of Market 自算的 Forward PE（终端序列止于该日；两段只在该日重合一个点，未做缩放）。`)
+  if (r.spliceDate) out.push(`${r.spliceDate} 之后为 History of Market 自算的 Forward PE（终端序列止于该日；两段只在该日重合一个点、未做缩放——旧口径，现已停发终端序列）。`)
+  if (r.key === 'spx_fwd' || r.key === 'ndx_fwd') out.push('Forward PE 自 2026-08-05 起为 History of Market 自算 FY1/FY2 混合序列（CC BY 4.0）；此前终端授权序列不再再分发，历史不可用，两段不拼接。')
   if (r.estimated) out.push('最新值为 multpl 标注的估算值（盈利尚未完整公布）。')
   if (r.carried) out.push('本次未取到该行数据，沿用上一次成功采集的结果（日期见表）。')
   return out

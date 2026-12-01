@@ -117,8 +117,8 @@ async function fetchCsi(today, warn) {
 // 全球
 // ---------------------------------------------------------------------------
 const GLOBAL_DEFS = [
-  { key: 'spx_fwd', name: '标普500', hom: 'spx', freq: '周', peKind: 'Forward PE（未来 12 个月一致预期）', source: 'History of Market（CC BY 4.0）' },
-  { key: 'ndx_fwd', name: '纳斯达克100', hom: 'ndx', freq: '周', peKind: 'Forward PE（未来 12 个月一致预期）', source: 'History of Market（CC BY 4.0）' },
+  { key: 'spx_fwd', name: '标普500', hom: 'spx', freq: '周', peKind: 'Forward PE（HoM 自算 FY1/FY2 混合）', source: 'History of Market 自算（CC BY 4.0；非终端授权序列）' },
+  { key: 'ndx_fwd', name: '纳斯达克100', hom: 'ndx', freq: '周', peKind: 'Forward PE（HoM 自算 FY1/FY2 混合）', source: 'History of Market 自算（CC BY 4.0；非终端授权序列）' },
   { key: 'spx_ttm', name: '标普500', multpl: 'pe', freq: '月', peKind: 'PE（TTM，月均价）', source: 'multpl.com' },
   { key: 'spx_cape', name: '标普500', multpl: 'cape', freq: '月', peKind: '席勒 PE（CAPE）', source: 'multpl.com' },
 ]
