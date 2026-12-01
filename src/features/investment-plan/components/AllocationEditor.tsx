@@ -9,6 +9,7 @@ import { DEFAULT_RELATIVE_BAND_BPS } from '../types'
 import { bandLabel, dataLabel, FX_HINT, writeReasonLabel } from '../uiLabels'
 import type { CandidateItem } from '../../candidates/validation'
 import { CandidateLinkField, ExposureFields, HoldingDetailFields, linkCandidate } from './HoldingFields'
+import { useCandidateNames } from './useCandidateNames'
 import { ResearchImportPanel } from './ResearchImportPanel'
 
 function freshId(prefix: string): string {
@@ -72,6 +73,7 @@ export function AllocationEditor({
   now,
   onPatch,
   candidates = [],
+  loadNames = false,
 }: {
   doc: PlanDocument
   today: Day
@@ -79,8 +81,12 @@ export function AllocationEditor({
   onPatch: PlanPatchFn
   /** 本机候选池（只读），研究持仓「关联候选」用 */
   candidates?: CandidateItem[]
+  /** 编辑区已展开：载入公司名给「关联候选」下拉（没展开时点到下拉也会载入） */
+  loadNames?: boolean
 }): JSX.Element {
   const view = selectAllocation(doc, today)
+  const [wantNames, setWantNames] = useState(false)
+  const candidateNames = useCandidateNames((loadNames || wantNames) && candidates.length > 0 && doc.research.length > 0)
   const [mode, setMode] = useState<'rows' | 'total'>(doc.coreTotalOnly && !doc.core.length ? 'total' : 'rows')
   const [totalAmount, setTotalAmount] = useState(doc.coreTotalOnly?.value?.amount ?? '')
   const [totalAsOf, setTotalAsOf] = useState(doc.coreTotalOnly?.asOf ?? '')
@@ -750,6 +756,8 @@ export function AllocationEditor({
                   row={row}
                   candidates={candidates}
                   today={today}
+                  names={candidateNames}
+                  onWantNames={() => setWantNames(true)}
                   onLink={item => void updateResearchRow(row.id, r => linkCandidate(r, item))}
                 />
                 <ExposureFields row={row} onChange={exposure => void updateResearchRow(row.id, r => ({ ...r, exposure }))} />

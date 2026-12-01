@@ -14,7 +14,7 @@ import { PlanWizard } from '../features/investment-plan/components/PlanWizard'
 import { PortfolioView } from '../features/investment-plan/components/PortfolioView'
 import { ThemeRiskView } from '../features/investment-plan/components/ThemeRiskView'
 import { ModelTrackingView } from '../features/investment-plan/components/ModelTrackingView'
-import { loadLocal as loadLocalCandidates } from '../features/candidates/store'
+import { CANDIDATES_KEY, loadLocal as loadLocalCandidates } from '../features/candidates/store'
 import { ReviewFlow } from '../features/investment-plan/components/ReviewFlow'
 import { peekStartReview } from '../features/investment-plan/migration'
 import { createEmptyPlan, PLAN_KEYS } from '../features/investment-plan/types'
@@ -72,11 +72,20 @@ export default function MyPlan(): JSX.Element {
     // 只在进入页面时响应一次入口参数
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fromLegacy])
-  // 候选池只读本机缓存（候选池页负责云同步），不发网络请求
-  const [candidates] = useState(loadLocalCandidates)
+  // 候选池只读本机缓存（候选池页负责云同步），不发网络请求；别的标签页同步了候选池时跟着刷新
+  const [candidates, setCandidates] = useState(loadLocalCandidates)
+  useEffect(() => {
+    const onStorage = (e: StorageEvent): void => {
+      if (e.key === CANDIDATES_KEY || e.key === null) setCandidates(loadLocalCandidates())
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
   // 打开时才算（波动要拉价格文件）
   const [themesOpen, setThemesOpen] = useState(false)
   const [trackOpen, setTrackOpen] = useState(false)
+  // 「配置类别」展开后才载入公司名（关联候选下拉用）
+  const [allocOpen, setAllocOpen] = useState(false)
 
   const ownerSynced = useMemo(() => {
     if (!storage) return false
@@ -394,7 +403,7 @@ export default function MyPlan(): JSX.Element {
             <summary>家庭资金与三预算</summary>
             <FundingEditor doc={snapshot.document} now={new Date().toISOString()} onPatch={doPatch} />
           </details>
-          <details className="ip-details">
+          <details className="ip-details" onToggle={e => setAllocOpen(e.currentTarget.open)}>
             <summary>配置类别</summary>
             <AllocationEditor
               doc={snapshot.document}
@@ -402,6 +411,7 @@ export default function MyPlan(): JSX.Element {
               now={new Date().toISOString()}
               onPatch={doPatch}
               candidates={candidates}
+              loadNames={allocOpen}
             />
           </details>
           <details className="ip-details">

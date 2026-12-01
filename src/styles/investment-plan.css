@@ -347,6 +347,12 @@
   .investment-plan .ip-donut__arc { transition: none; }
 }
 
+/* 虚假分散检查 */
+.investment-plan .ip-diversify { margin: 4px 0 16px; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+.investment-plan .ip-diversify__read { margin: 8px 0; padding-left: 1.2em; display: grid; gap: 4px; line-height: 1.6; }
+.investment-plan .ip-diversify__cards { grid-template-columns: repeat(auto-fit, minmax(12.5em, 1fr)); }
+.investment-plan .ip-diversify__table th .ip-muted { margin-left: 4px; font-weight: 400; }
+
 /* 组合跟踪 */
 .investment-plan .ip-track { margin: 4px 0; --ip-line-portfolio: var(--accent); --ip-line-qqq: var(--accent-warm); --ip-line-spy: var(--system-gray); }
 .investment-plan .ip-track-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; }

@@ -5,6 +5,7 @@ import { latestDecision } from '../../candidates/alertRules'
 import { findCandidate } from '../../candidates/identity'
 import { MARKET_LABEL as CANDIDATE_MARKET_LABEL } from '../../candidates/markets'
 import { DECISION_ACTIONS, type CandidateItem } from '../../candidates/validation'
+import { candidateOptionText, type CandidateNames } from '../candidateNames'
 import { cnyPer, fxSourceLabel, loadFxTable } from '../../../utils/fx'
 import {
   CURRENCY_LABEL,
@@ -319,11 +320,17 @@ export function CandidateLinkField({
   candidates,
   today,
   onLink,
+  names,
+  onWantNames,
 }: {
   row: ResearchPosition
   candidates: CandidateItem[]
   today: Day
   onLink: (item: CandidateItem | null) => void
+  /** 公司名（公司库，按需载入）；没有时只显示市场 + 代码 */
+  names?: CandidateNames | null
+  /** 点到下拉时请求载入公司名 */
+  onWantNames?: () => void
 }): JSX.Element {
   const linked = findCandidate(candidates, row.candidateRef)
   const key = refKey(linked ?? row.candidateRef)
@@ -335,26 +342,30 @@ export function CandidateLinkField({
         <span>关联候选（候选池里的公司，带出决策记录）</span>
         <select
           value={key}
+          onFocus={onWantNames}
+          onPointerDown={onWantNames}
           onChange={e => {
             const next = candidates.find(c => `${c.market}:${c.code}` === e.target.value) ?? null
             onLink(next)
           }}
         >
           <option value="">不关联</option>
-          {row.candidateRef && !linked && <option value={key}>{`${CANDIDATE_MARKET_LABEL[row.candidateRef.market]} ${row.candidateRef.code}（已不在候选池）`}</option>}
+          {row.candidateRef && !linked && <option value={key}>{`${candidateOptionText(row.candidateRef, names)}（已不在候选池）`}</option>}
           {candidates.filter(c => LINKABLE_CODE.test(c.code)).map(c => (
             <option key={`${c.market}:${c.code}`} value={`${c.market}:${c.code}`}>
-              {`${CANDIDATE_MARKET_LABEL[c.market]} ${c.code}${c.decisions?.length ? '' : '（无决策记录）'}`}
+              {`${candidateOptionText(c, names)}${c.decisions?.length ? '' : '（无决策记录）'}`}
             </option>
           ))}
         </select>
       </label>
-      {!candidates.length && !row.candidateRef && (
-        <p className="ip-muted">
-          这台设备上的候选池是空的。先在<Link to="/candidates">候选池</Link>加入公司并写决策记录，这里就能关联。
+      {!candidates.length && (
+        <p className="ip-muted" data-testid="ip-candidate-empty">
+          这台设备上的候选池是空的，下拉里没有可选的公司。候选池如果存在云端（在别的设备上加过并开了同步），先打开
+          <Link to="/candidates">候选池页面</Link>
+          同步一次再回来（在新标签页同步也行，这里会自动刷新）；还没有候选的话，在候选池加入公司并写决策记录，这里就能关联。
         </p>
       )}
-      {row.candidateRef && !linked && (
+      {row.candidateRef && !linked && candidates.length > 0 && (
         <p className="ip-muted">关联的 {CANDIDATE_MARKET_LABEL[row.candidateRef.market]} {row.candidateRef.code} 不在这台设备的候选池里，读不到决策记录。</p>
       )}
       {linked && !decision && (

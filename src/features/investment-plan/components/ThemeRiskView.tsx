@@ -7,7 +7,9 @@ import { parseCapInput, readThemeCaps, writeThemeCaps } from '../themeCaps'
 import { selectThemeView, UNTAGGED } from '../themes'
 import type { PlanDocument } from '../types'
 import { isCalendarDaySymbol, priceSymbolOf, readingFromSeries, VOL_TIER_BOUNDS, VOL_TIER_LABEL, type VolReading } from '../volatility'
+import { DIVERSIFY_BENCHMARKS } from '../diversification'
 import { CompositionDonuts } from './CompositionDonuts'
+import { DiversificationCheck } from './DiversificationCheck'
 import { useFxTable, usePriceData } from './usePriceData'
 
 const pctText = (bps: number | null): string => (bps === null ? '—' : `${bpsToPercent(Math.round(bps / 10) * 10)}%`)
@@ -25,7 +27,8 @@ export function ThemeRiskView({ doc, active = true }: { doc: PlanDocument; activ
     () => [...new Set(doc.research.map(priceSymbolOf).filter((s): s is string => !!s))].sort(),
     [doc.research],
   )
-  const prices = usePriceData(symbols, active)
+  // QQQ / SPY 的收盘价给「虚假分散」检查算相关系数（没有美股代码时不拉，相关性显示暂无）
+  const prices = usePriceData([...symbols, ...DIVERSIFY_BENCHMARKS], active && symbols.length > 0)
   const vol = useMemo(() => {
     const bySymbol: Record<string, VolReading> = {}
     if (prices.status === 'done' || prices.status === 'error')
@@ -112,6 +115,15 @@ export function ThemeRiskView({ doc, active = true }: { doc: PlanDocument; activ
           <p className="ip-muted">还没有可计算金额的研究持仓（记份额或金额后显示构成）。</p>
         )}
       </div>
+      {!pricesPending && composition.rows.length > 0 && (
+        <DiversificationCheck
+          rows={composition.rows}
+          themeSlices={composition.slices.theme}
+          book={prices.book}
+          pricesDone={!pricesPending}
+          active={active}
+        />
+      )}
       <p className="ip-muted">
         按每条研究持仓的「主题标签」分组。占投资资产 = 本主题金额 ÷（配置类别 + 研究持仓），应急备用金不算，与组合视图同一口径。
         {view.multiTagged ? ' 有持仓同时标了多个主题，它的金额在每个主题里都算一次，所以各主题占比相加会超过 100%。' : ''}
