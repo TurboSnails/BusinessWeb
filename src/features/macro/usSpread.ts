@@ -3,13 +3,20 @@
  * 通道只作为对照放在页面上，计算复用 spread.ts。 */
 import { average, baselineReturn, buildChannel, forwardReturn, touchEvents, type Band } from './spread'
 
-/** [日期, 息差（百分点）, 标普500 收盘, Forward PE, 10 年期美债收益率] */
-export type UsSpreadRow = [string, number, number, number, number]
+/** 行口径：own = History of Market forwardOwn（自算 FY1/FY2）；旧终端授权序列已停发 */
+export type UsSpreadCaliber = 'own'
+/** [日期, 息差（百分点）, 标普500 收盘, Forward PE, 10 年期美债收益率, 可选口径] */
+export type UsSpreadRow = [string, number, number, number, number] | [string, number, number, number, number, UsSpreadCaliber]
 export interface UsSpreadSnapshot {
   /** 生成时间（ISO；旧快照只有日期），显示时取前 10 位 */
   generatedAt: string
   /** 来源说明（文件顶层 source 是统一外壳的结构化来源列表） */
   sourceNote: string
+  /** 该日之前依赖授权终端 Forward PE 的历史不可用（不再再分发） */
+  unavailableBefore?: string
+  /** 自有序列起点；与旧终端序列不拼接 */
+  caliberBreakAt?: string
+  caliberNote?: string
   /** FRED 上 10 年期美债的最新观测，可能比 PE 序列新 */
   latestYield?: { date: string; value: number }
   /** FRED 上 10 年期 TIPS 实际利率的最新观测 */

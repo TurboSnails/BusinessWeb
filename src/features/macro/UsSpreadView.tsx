@@ -24,10 +24,10 @@ const GROWTHS = [0.05, 0.07, 0.1] as const
 const num = (v: number | undefined, d = 2, unit = ''): string => (v === undefined ? '—' : `${v.toFixed(d)}${unit}`)
 const fmtR = (r: number): string => (Number.isFinite(r) ? `${r >= 0 ? '+' : ''}${r.toFixed(2)}` : '—')
 
-function levelOf(pct: number): { tone: Tone; label: string; text: string } {
-  if (pct <= 20) return { tone: 'red', label: '历史最低 20%', text: '股票相对债券处在 1990 年以来偏贵的一端。' }
-  if (pct >= 80) return { tone: 'green', label: '历史最高 20%', text: '股票相对债券处在 1990 年以来偏便宜的一端。' }
-  return { tone: 'gray', label: '历史中间区域', text: '股票相对债券不算特别贵，也不算特别便宜。' }
+function levelOf(pct: number, sinceLabel: string): { tone: Tone; label: string; text: string } {
+  if (pct <= 20) return { tone: 'red', label: '样本最低 20%', text: `股票相对债券处在 ${sinceLabel}偏贵的一端。` }
+  if (pct >= 80) return { tone: 'green', label: '样本最高 20%', text: `股票相对债券处在 ${sinceLabel}偏便宜的一端。` }
+  return { tone: 'gray', label: '样本中间区域', text: '股票相对债券不算特别贵，也不算特别便宜。' }
 }
 
 /** 美股股债息差：全样本分位、分组后的长期收益、散点，以及把 A 股通道规则套过来的对照回测 */
@@ -55,10 +55,13 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
   }, [pairs3, real, rows])
 
   const last = rows.length - 1
-  if (last < 200) return <p role="alert" className="macro-muted">美股股债息差数据不足。</p>
+  if (last < 3) return <p role="alert" className="macro-muted">美股股债息差数据不足。</p>
   const now = rows[last]
+  const breakAt = data.caliberBreakAt ?? data.unavailableBefore ?? rows[0]?.[0]
+  const sinceLabel = `${rows[0][0].slice(0, 4)} 年自有序列以来`
   const pct = percentileRank(values, now[1])
-  const lv = levelOf(pct)
+  const lv = levelOf(pct, sinceLabel)
+  const longHistory = rows.length >= 200 && rows[0][0] < '2000'
   const cur3 = bucketOf(buckets, now[1])
   const pLines = [0.2, 0.5, 0.8].map(q => ({ q, v: quantile(sorted, q) }))
   const nowBand = check.bands[last]
@@ -130,7 +133,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
           <ToneBadge tone={lv.tone} label={lv.label} />
         </div>
         <h2 className="macro-hero__name">{now[1].toFixed(2)}<small className="macro-spread__unit"> 个百分点</small></h2>
-        <p className="macro-hero__summary">1990 年以来只有 {pct.toFixed(0)}% 的周份息差不高于现在。{lv.text}</p>
+        <p className="macro-hero__summary">{sinceLabel}只有 {pct.toFixed(0)}% 的周份息差不高于现在。{lv.text}</p>
         <dl className="macro-spread__stats">
           <div><dt>Forward PE</dt><dd>{now[3].toFixed(1)}</dd></div>
           <div><dt>盈利收益率</dt><dd>{(100 / now[3]).toFixed(2)}%</dd></div>
@@ -139,6 +142,12 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
         </dl>
         {realNow !== undefined && realPct !== undefined && <p className="macro-hero__summary">换成实际口径（盈利收益率 − 10 年期 TIPS 实际利率 {num(tipsNow, 2, '%')}）是 <b>{realNow.toFixed(2)}</b> 个百分点，在 {rows[realFirst][0].slice(0, 4)} 年以来排在 {realPct.toFixed(0)}% 分位：扣掉通胀的影响之后，股票多拿的补偿依然很薄。</p>}
         {(ly || lr) && <p className="macro-muted macro-spread__note">Forward PE 序列只更新到 {now[0]}；{ly && `10 年期美债最新为 ${ly.value.toFixed(2)}%（${ly.date}）`}{ly && lr && '，'}{lr && `TIPS 实际利率最新为 ${lr.value.toFixed(2)}%（${lr.date}）`}，没有同期 PE，不拼进序列。</p>}
+        {breakAt && (
+          <p className="macro-muted macro-spread__note" role="note">
+            {breakAt} 之前的终端授权 Forward PE 历史不可用（接口声明 display only、禁止再分发，本站已撤下）。当前序列为 History of Market 自算 FY1/FY2 混合预期，与旧终端序列口径不同、不拼接。
+            {data.caliberNote ? ` ${data.caliberNote}` : ''}
+          </p>
+        )}
       </section>
 
       <section className="macro-card" aria-label="走势">
@@ -159,6 +168,12 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
             {pLines.map(p => <g key={p.q}><line className="macro-spread__pct" x1={PAD.l} x2={W - PAD.r} y1={y1(p.v)} y2={y1(p.v)} /><text className="macro-long__label" x={W - PAD.r + 5} y={y1(p.v) + 3.5}>{p.q * 100}%</text></g>)}
             {showReal && <path className="macro-spread__real" d={line(i => real[i], y1)} />}
             <path className="macro-spread__line" d={line(i => rows[i][1], y1)} />
+            {breakAt && i0 === 0 && (
+              <g aria-label={`口径断点 ${breakAt}`}>
+                <line className="macro-spark__cross" x1={x(i0)} x2={x(i0)} y1={PAD.t} y2={H1 - PAD.b} strokeDasharray="3 3" />
+                <text className="macro-long__label" x={x(i0) + 4} y={PAD.t + 12}>自有序列起点 {breakAt}</text>
+              </g>
+            )}
             {hover !== null && <line className="macro-spark__cross" x1={x(hover)} x2={x(hover)} y1={PAD.t} y2={H1 - PAD.b} />}
             {showReal && real[cur] !== undefined && <circle className="macro-spread__realdot" cx={x(cur)} cy={y1(real[cur]!)} r={3.5} />}
             <circle className="macro-spark__dot" cx={x(cur)} cy={y1(rows[cur][1])} r={4} />
@@ -174,7 +189,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
           <figcaption className="macro-muted macro-spread__legend">
             <span><svg width="18" height="8" aria-hidden="true"><line className="macro-spread__line" x1="0" y1="4" x2="18" y2="4" /></svg>息差（对名义 10 年期）</span>
             {showReal && <span><svg width="18" height="8" aria-hidden="true"><line className="macro-spread__real" x1="0" y1="4" x2="18" y2="4" /></svg>扣除通胀后的息差（盈利收益率 − TIPS 实际利率，2003 年起）</span>}
-            <span><svg width="18" height="8" aria-hidden="true"><line className="macro-spread__pct" x1="0" y1="4" x2="18" y2="4" /></svg>1990 年以来 20% / 50% / 80% 分位</span>
+            <span><svg width="18" height="8" aria-hidden="true"><line className="macro-spread__pct" x1="0" y1="4" x2="18" y2="4" /></svg>{longHistory ? '1990 年以来' : '自有序列'} 20% / 50% / 80% 分位</span>
             {showBand && <span><svg width="18" height="10" aria-hidden="true"><rect className="macro-spread__band" width="18" height="10" /></svg>{data.window} 周 ±{data.k} 倍标准差通道</span>}
           </figcaption>
         </figure>
