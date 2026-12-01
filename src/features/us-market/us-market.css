@@ -445,10 +445,82 @@
 .us-copper__note { margin: 0; font-size: .82rem; line-height: 1.55; color: var(--text-secondary); }
 .us-copper__pending { margin: 0; font-size: .88rem; color: var(--text-secondary); }
 /* BofA stress signal replica (display only) */
-.us-stress__chip { align-self: flex-start; }
-.us-stress__chip[data-on="true"] { color: var(--accent-ink); border-color: currentColor; }
-.us-stress__hits { margin: 0; font-size: .88rem; line-height: 1.55; }
-.us-stress .macro-spark { margin: 0; }
+.us-stress { border-inline-start: 4px solid var(--accent); }
+.us-stress[data-on="true"] { border-inline-start-color: var(--lean-defense); }
+.us-stress__chip { align-self: flex-start; font-size: .85rem; padding: .2rem .7rem; }
+.us-stress__chip[data-on="true"] { color: var(--bg-card); background: var(--lean-defense); border-color: var(--lean-defense); }
+.us-stress__hero {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr) minmax(0, 1.3fr);
+  gap: 1rem 1.5rem;
+  align-items: center;
+  padding: .9rem 1rem;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+}
+.us-stress__reading { display: grid; gap: .15rem; min-width: 0; }
+.us-stress__label { font-size: .78rem; color: var(--text-secondary); }
+.us-stress__value { font-size: 2.4rem; line-height: 1.05; font-weight: 750; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.us-stress[data-on="true"] .us-stress__value { color: var(--lean-defense); }
+.us-stress__sub { font-size: .8rem; line-height: 1.45; }
+.us-stress__asof { white-space: nowrap; }
+.us-stress__gauge { display: grid; gap: .3rem; min-width: 0; }
+.us-stress__bar { position: relative; height: 12px; border-radius: 999px; background: var(--border-subtle); overflow: visible; }
+.us-stress__fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 999px; background: var(--accent); }
+.us-stress[data-on="true"] .us-stress__fill { background: var(--lean-defense); }
+.us-stress__mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-inline-start: -1px; background: var(--lean-defense); border-radius: 1px; }
+.us-stress__scale { position: relative; display: flex; justify-content: space-between; font-size: .72rem; color: var(--text-secondary); min-height: 1.1em; }
+.us-stress__scale-mark { position: absolute; transform: translateX(-50%); color: var(--lean-defense); font-weight: 650; white-space: nowrap; }
+.us-stress__gap { margin: 0; font-size: .88rem; font-weight: 650; }
+.us-stress__facts { display: grid; gap: .45rem; margin: 0; min-width: 0; }
+.us-stress__facts div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: .5rem; align-items: baseline; }
+.us-stress__facts dt { margin: 0; font-size: .75rem; color: var(--text-secondary); }
+.us-stress__facts dd { margin: 0; font-size: .86rem; line-height: 1.45; }
+.us-stress__hits { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .4rem; margin: 0; font-size: .85rem; line-height: 1.5; }
+.us-stress__hits ul { display: contents; list-style: none; }
+.us-stress__hits li { padding: .1rem .55rem; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-primary); font-size: .8rem; }
+.us-stress__chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.us-stress__chart-head h4 { margin: 0; font-size: .95rem; }
+.us-stress__chart-head .seg { margin: 0; }
+.us-stress__chart-head .seg__btn { min-height: 32px; min-width: 32px; padding-inline: 12px; font-size: .85rem; }
+.us-stress__chart { margin: 0; min-width: 0; display: grid; gap: .3rem; }
+.us-stress__plot { position: relative; height: 240px; margin-inline-start: 3.2rem; touch-action: pan-y; }
+.us-stress__plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.us-stress__band { fill: var(--lean-defense); opacity: .16; }
+.us-stress__grid { stroke: var(--border-subtle); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.us-stress__threshold { stroke: var(--lean-defense); stroke-width: 1.2; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.us-stress__line { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.us-stress__acwi { fill: none; stroke: var(--text-secondary); stroke-width: 1.1; opacity: .55; vector-effect: non-scaling-stroke; }
+.us-stress__ylabel { position: absolute; right: calc(100% + .4rem); transform: translateY(-50%); font-size: .7rem; color: var(--text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.us-stress__ylabel--threshold { color: var(--lean-defense); font-weight: 650; }
+.us-stress__cursor { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--text-secondary); opacity: .45; pointer-events: none; }
+.us-stress__dot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-card); pointer-events: none; }
+.us-stress__dot[data-on="true"] { background: var(--lean-defense); }
+.us-stress__xaxis { position: relative; height: 1.1em; margin-inline-start: 3.2rem; font-size: .7rem; color: var(--text-secondary); }
+.us-stress__xaxis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.us-stress__caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .8rem; font-size: .78rem; color: var(--text-secondary); }
+.us-stress__caption strong { color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.us-stress__caption-on { color: var(--lean-defense); font-weight: 650; }
+.us-stress__legends { display: flex; flex-wrap: wrap; gap: .3rem .75rem; }
+.us-stress__legend { display: inline-flex; align-items: center; gap: .35rem; }
+.us-stress__swatch { display: inline-block; width: 14px; height: 3px; border-radius: 1px; background: var(--accent); }
+.us-stress__swatch--threshold { background: repeating-linear-gradient(90deg, var(--lean-defense) 0 4px, transparent 4px 7px); }
+.us-stress__swatch--band { height: 10px; background: var(--lean-defense); opacity: .3; }
+.us-stress__swatch--acwi { background: var(--text-secondary); opacity: .6; }
+@media (max-width: 900px) {
+  .us-stress__hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .us-stress__facts { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .us-stress__hero { grid-template-columns: minmax(0, 1fr); }
+  .us-stress__plot { height: 190px; margin-inline-start: 2.6rem; }
+  .us-stress__xaxis { margin-inline-start: 2.6rem; }
+  .us-stress__ylabel-word { display: none; }
+}
+@media (pointer: coarse) {
+  .us-stress__chart-head .seg__btn { min-height: var(--tap, 44px); }
+}
 @media (pointer: coarse) {
   .us-copper__head .seg__btn { min-height: var(--tap, 44px); }
 }

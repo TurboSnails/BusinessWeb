@@ -359,6 +359,7 @@ export default function UsMarketView() {
         }}
       />
     )}
+    {group !== 'participants' && <StressSignalCard />}
     <div className="us-market__grid">
       {group !== 'participants' && <>
         <MarketCard title="估值与盈利" items={[
@@ -391,7 +392,6 @@ export default function UsMarketView() {
       </>}
     </div>
     {group !== 'participants' && <CopperCard series={snap.public?.series} asOf={asOf} />}
-    {group !== 'participants' && <StressSignalCard />}
     {matrix}
     <CycleReference s={snap} id={slice?.id} asOf={asOf} />
     <details className="us-market__reference"><summary><CircleHelp size={16} aria-hidden="true" />如何读图</summary>

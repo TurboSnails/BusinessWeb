@@ -204,7 +204,8 @@ const radarSummarySpec = {
 const stressSignalSpec = {
   shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: null, indent: 0,
   units: {
-    'latest.share': 'ratio（Δ10 > 0.5 的分项数 ÷ 有读数的分项数）', 'recent[][1]': 'ratio（同 latest.share）', 'recent[][2]': '0 / 1（开启）',
+    'latest.share': 'ratio（Δ10 > 0.5 的分项数 ÷ 有读数的分项数）', 'recent[][1]': 'ratio（同 latest.share）', 'recent[][2]': '0 / 1（开启）', 'recent[][3]': '点（MSCI ACWI 收盘）',
+    'history[][1]': 'ratio（该周 share 最高值）', 'history[][2]': '点（该周最后一个交易日 MSCI ACWI 收盘）', 'history[][3]': '0 / 1（该周开启过）',
     'ofr.ratio': '倍（OFR 金融压力指数 10 日变化 ÷ 其扩张标准差）', 'latest.acwi': '点（MSCI ACWI 价格指数）',
     'forward[].r21': 'ratio（t+1 收盘买入持有 21 个交易日的 ACWI 收益）', 'forward[].r63': 'ratio（同上，63 个交易日）',
   },

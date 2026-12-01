@@ -24,7 +24,7 @@ export const TED_END = '2022-01-21'
 export const SINCE = '2026-12-01'
 /** 输出里保留的近期读数条数（约一年） */
 export const RECENT_DAYS = 260
-/** 历史信号列表起点 */
+/** 历史信号列表起点（也是周度长历史 history 的起点） */
 export const EPISODES_FROM = '1990-01-01'
 export const FORWARD_HORIZONS = [21, 63]
 
@@ -473,6 +473,39 @@ export function forwardViolations(previous, next) {
   return out
 }
 
+/** 周一所在日期（UTC），用来把主轴交易日按自然周分组 */
+const weekKey = d => {
+  const t = Date.parse(`${d}T00:00:00Z`)
+  const w = (new Date(t).getUTCDay() + 6) % 7
+  return new Date(t - w * 86_400_000).toISOString().slice(0, 10)
+}
+
+/**
+ * 周度长历史（EPISODES_FROM 起）：[该周最后一个交易日, 该周最高 share, 该周最后 ACWI 收盘, 该周是否开启过]。
+ * share 取周内最高值，日线上一闪而过的触发不会被周度抽样漏掉；全周没有读数记 null。
+ */
+export function weeklyHistory(res, from = EPISODES_FROM) {
+  const out = []
+  let cur = null
+  for (let i = 0; i < res.axis.length; i += 1) {
+    const d = res.axis[i]
+    if (d < from) continue
+    const key = weekKey(d)
+    if (!cur || cur.key !== key) {
+      if (cur) out.push(cur.row)
+      cur = { key, row: [d, null, null, 0] }
+    }
+    const row = cur.row
+    row[0] = d
+    const s = res.share[i]
+    if (Number.isFinite(s) && (row[1] === null || s > row[1])) row[1] = s
+    if (Number.isFinite(res.acwi[i])) row[2] = res.acwi[i]
+    if (res.on[i]) row[3] = 1
+  }
+  if (cur) out.push(cur.row)
+  return out.map(([d, s, a, o]) => [d, s === null ? null : round(s, 3), a === null ? null : round(a, 1), o])
+}
+
 /**
  * 组装载荷。sources：[{ id, label, ok, last?, error? }]（每个来源本次是否取到）。
  * previous：上一份文件（只取 forward 冻结行）。
@@ -502,7 +535,7 @@ export function buildPayload({ res, previous = null, sources = [], generatedAt }
     }
     : null
   const recent = []
-  for (let i = Math.max(0, last - RECENT_DAYS + 1); i <= last; i += 1) recent.push([dateOf(i), round(res.share[i], 4), res.on[i]])
+  for (let i = Math.max(0, last - RECENT_DAYS + 1); i <= last; i += 1) recent.push([dateOf(i), round(res.share[i], 4), res.on[i], round(res.acwi[i], 1)])
   return {
     generatedAt,
     since: SINCE,
@@ -524,6 +557,7 @@ export function buildPayload({ res, previous = null, sources = [], generatedAt }
     lastTrigger: lastTrig >= 0 ? { date: dateOf(lastTrig), start: lastEp ? dateOf(lastEp[0]) : null, share: round(res.share[lastTrig], 4) } : null,
     ofr,
     recent,
+    history: weeklyHistory(res),
     episodes: res.eps.filter(([s]) => dateOf(s) >= EPISODES_FROM).map(([s, e]) => [dateOf(s), e === null ? null : dateOf(e)]),
     forward: buildForward(previous?.forward, res, asOf),
     components,

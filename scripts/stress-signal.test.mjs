@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 import {
-  COMPONENTS, SINCE, alignToAxis, buildForward, buildPayload, computeStressSignal, episodesOf, expandingStd, expandingZ,
+  COMPONENTS, SINCE, weeklyHistory, alignToAxis, buildForward, buildPayload, computeStressSignal, episodesOf, expandingStd, expandingZ,
   forwardReturn, forwardViolations, tenMonthTrendOk, parseCboeCsv, parseFredCsv, parseOfrCsv, parseYahooChart, realizedVol, rollingStd, shareSeries,
 } from './lib/stress-signal.mjs'
 
@@ -171,6 +171,16 @@ test('载荷：最新读数、上次触发、近一年读数与外壳（来源�
   assert.equal(partial.status, 'partial')
 })
 
+test('周度长历史：按自然周取周内最高 share、周末 ACWI 收盘、周内是否开启过', () => {
+  const res = fakeRes({ trigAt: ['2026-10-14'], days: 15, from: '2026-10-05' })
+  const rows = weeklyHistory(res, '2026-10-01')
+  assert.deepEqual(rows.map(r => r[0]), ['2026-10-09', '2026-10-16', '2026-10-23'])
+  assert.deepEqual(rows.map(r => r[1]), [0.1, 0.45, 0.1])
+  assert.deepEqual(rows.map(r => r[2]), [104, 109, 114])
+  assert.deepEqual(rows.map(r => r[3]), [0, 1, 1])
+  assert.deepEqual(weeklyHistory(res, '2026-10-12')[0][0], '2026-10-16')
+})
+
 test('主计算：缺 ACWI 直接报错；缺某个来源时相关分项记 failed，其余照常', () => {
   assert.throws(() => computeStressSignal({ yahoo: {}, fred: {}, cboe: {}, ofr: null }), /ACWI/)
   const axis = weekdays('1988-01-04', 700)
@@ -194,6 +204,8 @@ test('仓库里的 stress-signal.json：外壳合规，读数与规则自洽，�
   assert.ok(body.latest.n >= 8)
   assert.ok(Math.abs(body.latest.share - body.latest.hits / body.latest.n) < 1e-4)
   assert.ok(body.episodes.length >= 40)
+  assert.ok(body.history.length > 1800 && body.history[0][0] >= '1990-01-01')
+  assert.equal(body.history.at(-1)[0], body.latest.date)
   assert.ok(body.forward.every(r => r.start >= body.since))
 })
 
