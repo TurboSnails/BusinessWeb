@@ -13,13 +13,15 @@
 
 - [ ] 3.1 **证券主数据**（`public/data/security-master.json` + `scripts/lib/security-id.mjs`）：2026-12-01 主体完成，四条验收均已满足；剩下：
   - [ ] 有意未动的调用点（ths-cbond / kpl-rank 后缀判断、kpl-abnormal `exOf`、market-mood `boardOf`、`collect-market-refresh.mjs`、finra / us-daily 点号键、`server/stockLookup.mjs`、grid-trading `symbolOf`、冻结研究等，各有原因），等对应任务一起改；逐项原因见归档。
-  - [ ] 存托凭证比例缺 20 只（研究页写 `ADS底层比例 [MISSING]`）：TSM、NVO、TM、SONY、AZN、NVS、GSK、SHEL、TTE、BP、MUFG、ARM、LYG、ZTO、HDB、PBR、RIO、UL、DEO、BTI；SOFI 没有证券单位说明。美股交易所未知 4 只：CBOE、OKTA、TWLO、VYLR（usExchanges.json 未覆盖）。英文长名只有 Yahoo 简称（shortName）。
+  - [x] 存托凭证比例、美股交易所、英文长名（2026-12-01）：20 只逐条读 SEC 20-F 原件补齐，来源 URL、申报日、原文摘录与核对日在 `src/data/details/adrUnitSources.json`（`review-adr-2026-10-07.py` 据此生成研究页「证券单位」，主数据 `depositary.source` 写原件地址）。1 ADS = 1 股：NVO（B 股）、SONY、NVS、MUFG、ARM、ZTO（A 类）、RIO（Rio Tinto plc）、UL、BTI；= 2 股：GSK、SHEL、PBR（普通股 ADS）；= 3 股：HDB；= 4 股：LYG、DEO；= 5 股：TSM；= 6 股：BP；= 10 股：TM。AZN（2026-02-02 起）与 TTE（2025-12-08 起）已终止 ADR、普通股直接在 NYSE 上市（form=direct）。年报后的 8-A12B / 25-NSE / F-4 都是债券，无比例变更。SOFI 注明美国本土普通股（10-Q 封面）。研究页、adr.json、adrValuation.ts 已无 `ADS底层比例 [MISSING]`（dated 快照 data-refresh-10-13/10-20、future-trends、comprehensive-valuation 保持原样）。交易所与英文长名：`scripts/fetch-sec-tickers.mjs` 抓 SEC `company_tickers_exchange.json`（通用 UA，可用 SEC_USER_AGENT 覆盖）→ `data-raw/sec-tickers/company-tickers-exchange.json`（只留主数据里的 580 只美股）；主数据交易所 SEC 优先、yfinance 兜底，新增 `legalName`（EDGAR 登记名）并进 aliases；`build-us-exchanges.mjs` 同样 SEC 优先（加 `secOverrides`）。CBOE=Cboe BZX（东财无 secid）、OKTA=NASDAQ、TWLO=NYSE、VYLR=NYSE；顺带发现 GM、HLT 已于 2026-11 由 NYSE 转 Nasdaq（SEC 8-A12B / Form 25），旧 yfinance 记录过时。检查：`build-security-master` 日志点名交易所未知 / 不一致、比例缺失；`security-master.test.mjs` 卡研究池美股交易所未知、存托凭证比例缺失、研究页与来源表不一致。
+    - [ ] SEC 表里没有 KVUE、WBD（疑并购后退市）、BK / QRVO（已 inactive）：确认研究池是否移出 KVUE、WBD。
   - [ ] 前端与估值页还没读主数据：候选池 us/ndx/adr 三条合并（6.2）、ADR 估值按比例换算（4.5）、A/H 统一财务（4.2）接上后再删各处旧键逻辑。
 - [ ] 3.2 **统一文件外壳**：245 / 245 个已注册文件带外壳，巡检按外壳自动覆盖（2026-12-01）；剩下数值口径：
   - [ ] 「比例存小数、金额标币种、缺失一律 null」：三方平台三处已随 3.6 改（见下）；其余已迁文件只在 units 里如实声明现状（kpl 涨跌幅是 %、公司库 metrics / scenarios[].price 仍是带单位字符串）。
   - [ ] combined-strategy 的 asOf 暂取宏观攻守读数日；市场雷达实际数据日（计分项里最旧的）见 5.6。
-- [ ] 3.5 **去重**：宏观单一生产者、东财股池一个产物多处读已做；剩下「价格一份为准」——同一证券只留 `companyMarketSnapshot` 一份 `close + closeDate + provider`（公司库侧 3eb7c443c 已做）。验收：同一证券在各文件的价格日期一致，或差异显式标为 `live`。
-    - [ ] 剩余：`dcf-prefill` 仍自行取价；公司库与估值覆盖层仍保存同源副本，尚未改成渲染时读快照 / `priceRef`。
+- [x] 3.5 **去重**：宏观单一生产者、东财股池一个产物多处读已做；「价格一份为准」2026-12-01 完成——同一证券只留 `companyMarketSnapshot` 一份 `close + closeDate + provider`（公司库侧 3eb7c443c 已做）。验收：同一证券在各文件的价格日期一致，或差异显式标为 `live`。
+    - [x] `dcf-prefill` 现价改读 `companyMarketSnapshot` 收盘价（`snapshotQuote` / `resolveQuote`，美股按 us/adr/ndx 找；腾讯报价只再提供名称与总股本），快照没有的证券才用自取报价并标 `pxSrc: 'live'`（DCF 页注明）；A+H 的 `ah.px` 随 A 股条目同源。已发布的预填库按新规则离线改价（404 条 A/H 由 12-01 自取价改回 11-30 快照收盘）。副作用：09:30 UTC 那次运行不再带来当日 A/H 价，现价随 22:00 公司行情刷新后的 22:30 运行更新。公司库与估值格子前端本就经 `resolveMarket` 的 `refreshMarket` 读快照渲染（文件里的副本是生成时输入），未改。`scripts/price-source-of-truth.test.mjs` 新增：预填库（含 ah）与快照同日同价、不晚于快照、非快照来源必须标 live；dcf-auto 与预填库同价同日；全部副本汇总同一证券同一天只有一个价格，并输出各文件落后快照条数（当前全部为 0）。
+    - [ ] 可选收尾：公司库「价格锚点」字符串与估值层 `price` 副本随 3.2 数值口径一起换成 `priceRef`（现在由上面的测试保证同源）。
 - [x] 3.7 **覆盖缺口**（`fx.json`、`qdii-funds.json`、`corporate-actions.json` 已日更）；遗留：
   - [ ] 来源风险：QDII 依赖腾讯行情字段与天天基金净值（非官方）；公司行动依赖 Yahoo chart events（601059 无数据）。
 

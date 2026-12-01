@@ -1,8 +1,10 @@
 // 生成美股/ADR/纳指公司的上市交易所表，供公司页 TradingView 走势图拼符号（NASDAQ:AAPL / NYSE:KO）。
-// 来源：public/research/** 下 yfinance get_stock_info / get_multiple_tickers_info 原始返回里的 `exchange` 字段（Yahoo 交易所代码）。
+// 来源：public/research/** 下 yfinance get_stock_info / get_multiple_tickers_info 原始返回里的 `exchange` 字段（Yahoo 交易所代码）；
+// SEC 官方代码表快照（data-raw/sec-tickers/company-tickers-exchange.json，scripts/fetch-sec-tickers.mjs 抓取）有 Nasdaq / NYSE 的以 SEC 为准
+// （研究目录里的 yfinance 返回是历史快照，换所后会过时，如 2026-11 GM、HLT 由 NYSE 转 Nasdaq）。
 // 不按研究分组（us/adr/ndx）猜交易所；查不到或代码无法对应时不写入，前端改用不带前缀的代码交给 TradingView 自行解析。
 // 用法：node scripts/build-us-exchanges.mjs
-import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { datasetPayload } from './lib/dataset-envelope.mjs'
 
@@ -56,27 +58,37 @@ const ndxSrc = readFileSync(join(ROOT, 'src/data/ndx100.ts'), 'utf8')
 const ndxBlock = ndxSrc.match(/NDX_CODES: string\[\] = \[([\s\S]*?)\]/)?.[1] ?? ''
 for (const m of ndxBlock.matchAll(/'([A-Z.]+)'/g)) universe.add(m[1])
 
+const SEC_FILE = join(ROOT, 'data-raw/sec-tickers/company-tickers-exchange.json')
+const SEC_TO_TV = { Nasdaq: 'NASDAQ', NYSE: 'NYSE' }
+const sec = existsSync(SEC_FILE) ? JSON.parse(readFileSync(SEC_FILE, 'utf8')) : { tickers: {} }
+
 const map = {}
 const unresolved = []
 const conflicts = {}
+const secOverrides = {}
 for (const code of [...universe].sort()) {
+  const fromSec = SEC_TO_TV[sec.tickers?.[code.replace('.', '-')]?.exchange] ?? null
   const rec = seen.get(code)
-  if (!rec) { unresolved.push(code); continue }
-  const ranked = Object.entries(rec.counts).sort((a, b) => b[1] - a[1])
-  if (ranked.length > 1) conflicts[code] = rec.counts
-  const tv = YAHOO_TO_TV[ranked[0][0]]
-  if (tv) map[code] = tv
+  let tv = null
+  if (rec) {
+    const ranked = Object.entries(rec.counts).sort((a, b) => b[1] - a[1])
+    if (ranked.length > 1) conflicts[code] = rec.counts
+    tv = YAHOO_TO_TV[ranked[0][0]] ?? null
+  }
+  if (fromSec && tv && fromSec !== tv) secOverrides[code] = { yfinance: tv, sec: fromSec }
+  if (fromSec ?? tv) map[code] = fromSec ?? tv
   else unresolved.push(code)
 }
 
 const out = {
   generatedAt: new Date().toISOString().slice(0, 10),
-  source: 'public/research/**（yfinance 原始返回的 exchange 字段，Yahoo 交易所代码映射为 TradingView 前缀）',
+  source: `${sec.source ?? 'SEC company_tickers_exchange.json'}（${sec.fetchedAt?.slice(0, 10) ?? '未抓取'}，data-raw/sec-tickers）优先；public/research/**（yfinance 原始返回的 exchange 字段，Yahoo 交易所代码映射为 TradingView 前缀）兜底`,
   mapping: YAHOO_TO_TV,
-  note: '未列出的代码（unresolved）前端不加交易所前缀，由 TradingView 自行解析；多来源不一致时取出现次数最多者（conflicts）。',
+  note: '未列出的代码（unresolved）前端不加交易所前缀，由 TradingView 自行解析（CBOE 上市的 Cboe Global Markets 即如此）；yfinance 多来源不一致时取出现次数最多者（conflicts）；SEC 与 yfinance 不一致时取 SEC（secOverrides）。',
   unresolved,
   conflicts,
+  secOverrides,
   exchanges: map,
 }
 writeFileSync(OUT, `${JSON.stringify(out, null, 1)}\n`)
-console.log(`exchanges: ${Object.keys(map).length}, unresolved: ${unresolved.length} ${unresolved.join(',')}, conflicts: ${Object.keys(conflicts).join(',')}`)
+console.log(`exchanges: ${Object.keys(map).length}, unresolved: ${unresolved.length} ${unresolved.join(',')}, conflicts: ${Object.keys(conflicts).join(',')}, SEC overrides: ${Object.keys(secOverrides).join(',') || '-'}`)

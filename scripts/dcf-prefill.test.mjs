@@ -268,3 +268,28 @@ test('publishItem 与 A+H 统一把汇率来源写进 fx.src', () => {
   const [, h] = unifyAPlusH([cn, hk], new Map([['02899', '601899']]), { rate: 1.1674605, date: '2026-11-30', src: 'cfets-ccpr' })
   assert.deepEqual(h.fx, { from: 'CNY', rate: 1.1674605, date: '2026-11-30', src: 'cfets-ccpr' })
 })
+
+test('价格一份为准（3.5）：现价取公司库快照收盘价，快照没有才用自取报价并标 pxSrc: live', async () => {
+  const { snapshotQuote, resolveQuote } = await import('./dcf-prefill.mjs')
+  const snapshot = {
+    'cn:600519': { price: 1472.36, date: '2026-11-27', currency: 'CNY', live: { price: 1480, at: '2026-11-28T10:00:00+08:00' } },
+    'adr:TSM': { price: 300.5, date: '2026-11-30', currency: 'USD' },
+    'hk:00700': { price: 600, date: '2026-11-30', currency: 'USD' }, // 币种对不上不用
+  }
+  assert.equal(snapshotQuote(snapshot, 'us', 'TSM', 'USD').price, 300.5, '美股依次找 us / adr / ndx')
+  assert.equal(snapshotQuote(snapshot, 'hk', '00700', 'HKD'), null)
+  assert.equal(snapshotQuote(snapshot, 'cn', '000001', 'CNY'), null)
+  const tencent = { name: '贵州茅台', price: 1465.5, date: '2026-11-30', live: true, time: '10:31', totalShares: 1.25e9 }
+  const fromSnap = resolveQuote(tencent, snapshotQuote(snapshot, 'cn', '600519', 'CNY'))
+  assert.deepEqual(fromSnap, { name: '贵州茅台', price: 1472.36, date: '2026-11-27', totalShares: 1.25e9 }, '收盘价与日期取快照（不取快照的 live），名称与股本仍取腾讯')
+  assert.deepEqual(resolveQuote(null, snapshot['adr:TSM']), { price: 300.5, date: '2026-11-30' }, '腾讯没取到也能用快照')
+  assert.deepEqual(resolveQuote({ name: '平安银行', price: 12.16, date: '2026-12-01' }, null), { name: '平安银行', price: 12.16, date: '2026-12-01', src: 'live' })
+  assert.equal(resolveQuote(null, null), null)
+  const item = publishItem({ market: 'cn', code: '600519', name: '贵州茅台', groups: [] }, { latest: { fy: '2025-12-31' }, years: [], notes: [], source: 'x', fetchedAt: '2026-11-30T00:00:00Z' }, fromSnap, { stmtCcy: 'CNY', quoteCcy: 'CNY', shares: 1 })
+  assert.equal(item.px, 1472.36)
+  assert.equal(item.pxDate, '2026-11-27')
+  assert.equal(item.pxSrc, undefined)
+  assert.equal(item.pxLive, undefined)
+  const live = publishItem({ market: 'cn', code: '000001', name: '平安银行', groups: [] }, { latest: { fy: '2025-12-31' }, years: [], notes: [], source: 'x', fetchedAt: '2026-11-30T00:00:00Z' }, resolveQuote({ name: '平安银行', price: 12.16, date: '2026-12-01' }, null), { stmtCcy: 'CNY', quoteCcy: 'CNY', shares: 1 })
+  assert.equal(live.pxSrc, 'live')
+})

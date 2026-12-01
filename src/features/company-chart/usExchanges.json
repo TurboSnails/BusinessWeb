@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-11-14",
- "source": "public/research/**（yfinance 原始返回的 exchange 字段，Yahoo 交易所代码映射为 TradingView 前缀）",
+ "generatedAt": "2026-12-01",
+ "source": "https://www.sec.gov/files/company_tickers_exchange.json（2026-12-01，data-raw/sec-tickers）优先；public/research/**（yfinance 原始返回的 exchange 字段，Yahoo 交易所代码映射为 TradingView 前缀）兜底",
  "mapping": {
   "NMS": "NASDAQ",
   "NGM": "NASDAQ",
@@ -9,14 +9,28 @@
   "ASE": "AMEX",
   "PCX": "AMEX"
  },
- "note": "未列出的代码（unresolved）前端不加交易所前缀，由 TradingView 自行解析；多来源不一致时取出现次数最多者（conflicts）。",
+ "note": "未列出的代码（unresolved）前端不加交易所前缀，由 TradingView 自行解析（CBOE 上市的 Cboe Global Markets 即如此）；yfinance 多来源不一致时取出现次数最多者（conflicts）；SEC 与 yfinance 不一致时取 SEC（secOverrides）。",
  "unresolved": [
   "CBOE"
  ],
  "conflicts": {
+  "GM": {
+   "NYQ": 4,
+   "NMS": 1
+  },
   "HLT": {
    "NYQ": 3,
-   "NMS": 1
+   "NMS": 2
+  }
+ },
+ "secOverrides": {
+  "GM": {
+   "yfinance": "NYSE",
+   "sec": "NASDAQ"
+  },
+  "HLT": {
+   "yfinance": "NYSE",
+   "sec": "NASDAQ"
   }
  },
  "exchanges": {
@@ -91,7 +105,6 @@
   "BIDU": "NASDAQ",
   "BIIB": "NASDAQ",
   "BILI": "NASDAQ",
-  "BK": "NYSE",
   "BKNG": "NASDAQ",
   "BKR": "NASDAQ",
   "BLK": "NYSE",
@@ -249,7 +262,7 @@
   "GIS": "NYSE",
   "GL": "NYSE",
   "GLW": "NYSE",
-  "GM": "NYSE",
+  "GM": "NASDAQ",
   "GNRC": "NYSE",
   "GOOG": "NASDAQ",
   "GOOGL": "NASDAQ",
@@ -268,7 +281,7 @@
   "HDB": "NYSE",
   "HIG": "NYSE",
   "HII": "NYSE",
-  "HLT": "NYSE",
+  "HLT": "NASDAQ",
   "HMC": "NYSE",
   "HON": "NASDAQ",
   "HONA": "NASDAQ",
@@ -411,6 +424,7 @@
   "O": "NYSE",
   "ODFL": "NASDAQ",
   "OKE": "NYSE",
+  "OKTA": "NASDAQ",
   "OMC": "NYSE",
   "ON": "NASDAQ",
   "ONC": "NASDAQ",
@@ -446,14 +460,12 @@
   "PPL": "NYSE",
   "PRU": "NYSE",
   "PSA": "NYSE",
-  "SKYD": "NYSE",
   "PSX": "NYSE",
   "PTC": "NASDAQ",
   "PWR": "NYSE",
   "PYPL": "NASDAQ",
   "Q": "NYSE",
   "QCOM": "NASDAQ",
-  "QRVO": "NASDAQ",
   "RCL": "NYSE",
   "RDDT": "NYSE",
   "REG": "NASDAQ",
@@ -482,6 +494,7 @@
   "SHW": "NYSE",
   "SJM": "NYSE",
   "SKHY": "NASDAQ",
+  "SKYD": "NYSE",
   "SLB": "NYSE",
   "SMCI": "NASDAQ",
   "SMFG": "NYSE",
@@ -541,6 +554,7 @@
   "TT": "NYSE",
   "TTE": "NYSE",
   "TTWO": "NASDAQ",
+  "TWLO": "NYSE",
   "TXN": "NASDAQ",
   "TXT": "NYSE",
   "TYL": "NYSE",
@@ -571,6 +585,7 @@
   "VST": "NYSE",
   "VTR": "NYSE",
   "VTRS": "NASDAQ",
+  "VYLR": "NYSE",
   "VZ": "NYSE",
   "WAB": "NYSE",
   "WAT": "NYSE",

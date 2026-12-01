@@ -18,6 +18,13 @@ import { parseNdxCodes } from './finra-universe.mjs'
 
 export const MASTER_FILE = 'public/data/security-master.json'
 const ADR_UNIT_SOURCE = 'src/data/details/adr.ts「证券单位」（2026-10-07 原件复核）'
+/** 存托凭证单位的逐条一手来源（2026-12-01 补核的 20 只 + SOFI）：有条目的记录 depositary.source 写原件地址 */
+export const ADR_UNIT_SOURCES_FILE = 'src/data/details/adrUnitSources.json'
+/** SEC 官方代码表（scripts/fetch-sec-tickers.mjs 抓取，只留主数据里的美股）：美股交易所优先取它，其次 yfinance（usExchanges.json） */
+export const SEC_TICKERS_FILE = 'data-raw/sec-tickers/company-tickers-exchange.json'
+/** SEC 表的交易所写法 → 主数据 exchange（CBOE = Cboe BZX，东财无对应 secid） */
+const SEC_EXCHANGE = { Nasdaq: 'NASDAQ', NYSE: 'NYSE', CBOE: 'CBOE' }
+const US_EXCHANGES = ['NASDAQ', 'NYSE', 'AMEX', 'CBOE']
 
 /** 已移出研究池、但信号台账历史快照里还有的代码（名称与原因取自移出时的提交说明） */
 export const RETIRED = {
@@ -79,7 +86,11 @@ export function loadMasterInputs(root) {
     ndx: parseNdxCodes(text('src/data/ndx100.ts', "NDX_CODES = []")),
     universes: read('public/data/market-cycle-universes.json', { universes: {} }).universes ?? {},
     ahRows: read('public/data/ths-tab-hk.json', {}).ah?.rows ?? [],
-    adrUnits: parseAdrUnits(text('src/data/details/adr.ts')),
+    // SOFI 的研究页单独放在 sofi.ts（同样是 @adr: 块）
+    adrUnits: parseAdrUnits(`${text('src/data/details/adr.ts')}\n${text('src/data/details/sofi.ts')}`),
+    adrUnitSources: read(ADR_UNIT_SOURCES_FILE, { units: {} }).units ?? {},
+    secTickers: read(SEC_TICKERS_FILE, { tickers: {} }).tickers ?? {},
+    secTickersFetchedAt: read(SEC_TICKERS_FILE, {}).fetchedAt ?? null,
     tencentQuotes: refresh ? JSON.parse(readFileSync(join(refresh, 'tencent-quotes.json'), 'utf8')).quotes ?? {} : {},
     yahooQuotes: refresh && existsSync(join(refresh, 'yahoo-quote-batch.json')) ? JSON.parse(readFileSync(join(refresh, 'yahoo-quote-batch.json'), 'utf8')).quotes ?? {} : {},
     refreshDir: refresh ? refresh.slice(root.length + 1) : null,
@@ -228,30 +239,41 @@ export function buildSecurityMaster(input) {
   // 6. 存托凭证：adr 分组的「证券单位」
   const adrRatioMissing = []
   const depositaryUnknown = []
+  const unitSourceMismatch = [] // 研究页「证券单位」与来源表不一致
   for (const rec of records.values()) {
     const adrKey = rec.legacyKeys.find(k => k.startsWith('adr:'))
     if (!adrKey) continue
     const unit = input.adrUnits.get(adrKey.slice(4))
     const hk = rec.related?.find(r => r.rel === 'US+HK')?.id ?? null
-    if (!unit) { depositaryUnknown.push(rec.id); continue } // 研究页没写证券单位（如 SOFI 是美国本土公司），不建 depositary
-    rec.depositary = { form: unit.form, ordinaryPerUnit: unit.ordinaryPerUnit, underlyingClass: unit.underlyingClass, underlying: unit.form === 'ADS' ? hk : null, source: ADR_UNIT_SOURCE }
+    if (!unit) { depositaryUnknown.push(rec.id); continue } // 研究页没写证券单位，不建 depositary
+    const cited = input.adrUnitSources?.[adrKey.slice(4)]
+    const source = cited ? `${cited.sourceForm} ${cited.sourceFiled} ${cited.source}（${cited.checkedAt} 核对）` : ADR_UNIT_SOURCE
+    rec.depositary = { form: unit.form, ordinaryPerUnit: unit.ordinaryPerUnit, underlyingClass: unit.underlyingClass, underlying: unit.form === 'ADS' ? hk : null, source }
+    if (cited && (cited.form !== unit.form || (cited.form === 'ADS' && cited.ordinaryPerUnit !== unit.ordinaryPerUnit))) unitSourceMismatch.push(rec.id)
     if (unit.form === 'ADS' && unit.ordinaryPerUnit == null) adrRatioMissing.push(rec.id)
   }
 
   // 7. 名称别名、数据源代码、美股交易所
   const usExchangeUnknown = []
+  const usExchangeConflicts = [] // SEC 与 yfinance 不一致（以 SEC 为准，如 2026-11 GM、HLT 由 NYSE 转 Nasdaq）
   for (const rec of records.values()) {
+    let sec = null
     if (rec.assetType === 'stock') {
       if (rec.market === 'US') {
-        const ex = input.usExchanges[rec.code.replace(/-/g, '.')] ?? input.usExchanges[rec.code] ?? null
-        rec.exchange = ['NASDAQ', 'NYSE', 'AMEX'].includes(ex) ? ex : null
+        sec = input.secTickers?.[rec.code] ?? null
+        const yf = input.usExchanges[rec.code.replace(/-/g, '.')] ?? input.usExchanges[rec.code] ?? null
+        const secEx = SEC_EXCHANGE[sec?.exchange] ?? null
+        const yfEx = US_EXCHANGES.includes(yf) ? yf : null
+        rec.exchange = secEx ?? yfEx
+        if (secEx && yfEx && secEx !== yfEx) usExchangeConflicts.push(`${rec.id} SEC=${secEx} yfinance=${yfEx}`)
         if (!rec.exchange && rec.status !== 'inactive') usExchangeUnknown.push(rec.id)
+        if (sec?.name) rec.legalName = sec.name // EDGAR 登记名（英文长名，SEC 原样大小写）
       }
       rec.vendorIds = vendorIds(rec.id, { usExchange: rec.exchange })
       const tencent = input.tencentQuotes[rec.vendorIds.tencent]?.name
       const yahoo = input.yahooQuotes[rec.vendorIds.yahoo]?.shortName ?? input.yahooQuotes[rec.vendorIds.yahoo]?.longName
       const stripped = rec.name ? issuerKey(rec.name) : null
-      rec.aliases = uniqAliases(rec.name ?? '', [...rec.aliases, tencent, yahoo, stripped && stripped !== normalizeAlias(rec.name) ? stripped : null])
+      rec.aliases = uniqAliases(rec.name ?? '', [...rec.aliases, tencent, yahoo, sec?.name, stripped && stripped !== normalizeAlias(rec.name) ? stripped : null])
     } else {
       rec.vendorIds = vendorIds(rec.id)
     }
@@ -268,10 +290,12 @@ export function buildSecurityMaster(input) {
     description: '证券主数据：主键 CN.SH.600519 / CN.SZ.000001 / CN.IDX.SH000001 / HK.00700 / US.BRK-B；legacyKeys 为研究池旧键（us = 标普500、ndx = 纳指100 补充、adr = 美股非标普，都是美股，ndx 只是 indexMemberships 里的纳指成分）。由 scripts/build-security-master.mjs 从仓库数据生成，勿手改。',
     sources: [
       'public/data/company-index.json + public/data/{cn,hk,us,adr}.json（研究池）',
-      'src/features/company-chart/usExchanges.json（美股交易所）',
+      `${SEC_TICKERS_FILE}（SEC company_tickers_exchange.json${input.secTickersFetchedAt ? ` ${input.secTickersFetchedAt.slice(0, 10)}` : ''}：美股交易所优先、EDGAR 登记名 legalName）`,
+      'src/features/company-chart/usExchanges.json（美股交易所，SEC 表没有时用）',
       'public/data/sp500-members.json、src/data/ndx100.ts NDX_CODES、public/data/market-cycle-universes.json（指数成分）',
       'public/data/ths-tab-hk.json ah（A/H 对应）',
       ADR_UNIT_SOURCE,
+      `${ADR_UNIT_SOURCES_FILE}（证券单位逐条一手来源）`,
       `${input.refreshDir ?? 'public/research/data-refresh-*'}/tencent-quotes.json、yahoo-quote-batch.json（行情名与英文简称别名）`,
       'public/data/index-history.json、jixing-table*.json、index-etf-catalog.json（指数）',
       'public/data/dcf-prefill.json（DCF 预填库跟踪的指数成分）',
@@ -287,7 +311,10 @@ export function buildSecurityMaster(input) {
       aPlusH: count(r => r.market === 'CN' && r.related?.some(x => x.rel === 'A+H')),
       depositaryWithRatio: count(r => r.depositary?.ordinaryPerUnit != null),
     },
-    unresolved: { adrRatioMissing: adrRatioMissing.sort(), depositaryUnknown: depositaryUnknown.sort(), usExchangeUnknown: usExchangeUnknown.sort(), keys: [...new Set(unresolvedKeys)].sort() },
+    unresolved: {
+      adrRatioMissing: adrRatioMissing.sort(), depositaryUnknown: depositaryUnknown.sort(), unitSourceMismatch: unitSourceMismatch.sort(),
+      usExchangeUnknown: usExchangeUnknown.sort(), usExchangeConflicts: usExchangeConflicts.sort(), keys: [...new Set(unresolvedKeys)].sort(),
+    },
     records: list,
   }
 }

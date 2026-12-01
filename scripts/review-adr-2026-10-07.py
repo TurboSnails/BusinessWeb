@@ -54,7 +54,8 @@ assert set(order) == set(focus) == set(notes) == set(sources) == set(quotes)
 assert all(q['currency'] == 'USD' and q['regularMarketPrice'] > 0 for q in quotes.values())
 assert all(d.get('primaryVerified') for d in sources.values())
 
-# Values below were read in the issuer filings. Unverified instruments stay missing.
+# Values below were read in the issuer filings (2026-10-07). Unverified instruments stay missing;
+# later verified units live in src/data/details/adrUnitSources.json (see sourced()).
 ratios = {'HSBC': 5, 'SNY': .5, 'SAP': 1, 'SMFG': .6, 'HMC': 3, 'E': 2,
           'BABA': 8, 'PDD': 4, 'JD': 2, 'BIDU': 8, 'NTES': 5, 'TCOM': 1,
           'NIO': 1, 'XPEV': 2, 'LI': 2, 'BEKE': 3, 'TME': 2, 'VIPS': .2,
@@ -63,7 +64,18 @@ ratios = {'HSBC': 5, 'SNY': .5, 'SAP': 1, 'SMFG': .6, 'HMC': 3, 'E': 2,
           'ONC': 13, 'SKHY': .1}
 direct = {'ASML', 'TD', 'RY', 'SHOP', 'SPOT', 'CNI', 'YUMC', 'GRAB', 'MELI', 'NU',
           'CPNG', 'STNE', 'PAGS', 'SPCX'}
+# 2026-12-01 补核（TODO 3.1）：逐条读 SEC 20-F 原件的证券单位，来源与原文见 adrUnitSources.json。
+unit_sources = json.loads((ROOT / 'src/data/details/adrUnitSources.json').read_text())['units']
+def sourced(c):
+    u = unit_sources[c]
+    cite = f'{u["sourceForm"]} {u["sourceFiled"]} 原件，{u["checkedAt"]} 补核'
+    if u['form'] == 'direct':
+        return f'美国交易的是直接上市/注册普通股（{u["since"]} 起原ADR终止、普通股直接上市；{cite}）；不能套用ADR倍率；股本与类别变化仍需核对'
+    note = f'{u["shareClass"]}；' if u.get('shareClass') else ''
+    return f'1 ADS = {u["ordinaryPerUnit"]:.10g} 股{u["underlying"]}（{note}{cite}）；实施日期、后续发行/回购仍需逐项桥接'
 def instrument(c):
+    if c in unit_sources and c not in ratios and c not in direct:
+        return sourced(c)
     if c == 'TAL':
         return '3 ADS = 1 股普通股（1 ADS = 1/3 普通股）；实施日期、后续发行/回购仍需逐项桥接'
     if c in ratios:

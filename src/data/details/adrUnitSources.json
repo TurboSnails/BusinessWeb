@@ -1,0 +1,219 @@
+{
+ "description": "美股存托凭证「证券单位」一手来源（docs/TODO-投资工具优化.md 3.1）。scripts/review-adr-2026-10-07.py 据此写 src/data/details/adr.ts「证券单位」，scripts/lib/security-master.mjs 据此给 depositary.source。只收逐条读过原件的条目；未核的不写，研究页保持 [MISSING]。",
+ "method": "读 SEC EDGAR 最新年报（20-F）封面 Section 12(b) 表或 Item 9/10/12 的 ADS 说明原文；再查年报之后的 EDGAR 申报（8-A12B / 25-NSE / F-6 / F-4），确认至 checkedAt 没有新的股权类别登记或比例变更（年报后的 8-A12B / 25-NSE 均为债券）。form=direct 表示美国交易的已是普通股本身。",
+ "checkedAt": "2026-12-01",
+ "units": {
+  "ARM": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares, each representing one Ordinary Share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-05-26",
+   "checkedAt": "2026-12-01"
+  },
+  "AZN": {
+   "form": "direct",
+   "since": "2026-02-02",
+   "quote": "In 2026, the Company terminated its American Depositary Receipt (“ADR”) programme and directly listed all of its Ordinary Shares on the New York Stock Exchange. The effective date of the direct listing ... was 2 February 2026.",
+   "source": "https://www.sec.gov/Archives/edgar/data/901832/000110465926019130/azn-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-24",
+   "checkedAt": "2026-12-01"
+  },
+  "BP": {
+   "form": "ADS",
+   "ordinaryPerUnit": 6,
+   "underlying": "普通股",
+   "quote": "Each ADS represents six ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/313807/000031380726000006/bp-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-03-06",
+   "checkedAt": "2026-12-01"
+  },
+  "BTI": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "quote": "Each ADS represents one ordinary share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1303523/000130352326000017/bti-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-13",
+   "checkedAt": "2026-12-01"
+  },
+  "DEO": {
+   "form": "ADS",
+   "ordinaryPerUnit": 4,
+   "underlying": "普通股",
+   "quote": "Each ADS represents an ownership interest in four ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/835403/000162828026057529/deo-20260630.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-08-18",
+   "checkedAt": "2026-12-01"
+  },
+  "GSK": {
+   "form": "ADS",
+   "ordinaryPerUnit": 2,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares, each representing 2 Ordinary Shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1131399/000113139926000004/gsk-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-03-06",
+   "checkedAt": "2026-12-01"
+  },
+  "HDB": {
+   "form": "ADS",
+   "ordinaryPerUnit": 3,
+   "underlying": "普通股",
+   "shareClass": "equity shares",
+   "quote": "One ADS represents three equity shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1144967/000119312526322004/d88195d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-07-29",
+   "checkedAt": "2026-12-01"
+  },
+  "LYG": {
+   "form": "ADS",
+   "ordinaryPerUnit": 4,
+   "underlying": "普通股",
+   "quote": "Each ADS represents four ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1160106/000116010626000010/lyg-20251231_d2.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-13",
+   "checkedAt": "2026-12-01"
+  },
+  "MUFG": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "quote": "ADSs, each representing one share of our common stock",
+   "source": "https://www.sec.gov/Archives/edgar/data/67088/000162828026047095/mufg-20260331.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-07-06",
+   "checkedAt": "2026-12-01"
+  },
+  "NVO": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "shareClass": "B股",
+   "quote": "American Depositary Receipts, each representing one B Share",
+   "source": "https://www.sec.gov/Archives/edgar/data/353278/000035327826000012/nvo-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-04",
+   "checkedAt": "2026-12-01"
+  },
+  "NVS": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares each representing 1 share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1114448/000111444826000004/nvs-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-04",
+   "checkedAt": "2026-12-01"
+  },
+  "PBR": {
+   "form": "ADS",
+   "ordinaryPerUnit": 2,
+   "underlying": "普通股",
+   "quote": "Petrobras American Depositary Shares ... each representing two Common Shares (PBR; PBR.A = two Preferred Shares)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1119639/000129281426002168/pbrform20f_2025.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-09",
+   "checkedAt": "2026-12-01"
+  },
+  "RIO": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "shareClass": "Rio Tinto plc",
+   "quote": "Each American Depositary Share Represents one Rio Tinto plc Ordinary Shares of 10p each",
+   "source": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009531/rio-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-02-19",
+   "checkedAt": "2026-12-01"
+  },
+  "SHEL": {
+   "form": "ADS",
+   "ordinaryPerUnit": 2,
+   "underlying": "普通股",
+   "quote": "Each ADS represents two ordinary shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-03-12",
+   "checkedAt": "2026-12-01"
+  },
+  "SOFI": {
+   "form": "direct",
+   "domestic": true,
+   "quote": "Securities registered pursuant to Section 12(b) of the Act: Common stock, $0.0001 par value per share SOFI The Nasdaq Global Select Market",
+   "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+   "sourceForm": "10-Q",
+   "sourceFiled": "2026-11-05",
+   "checkedAt": "2026-12-01",
+   "note": "美国本土公司普通股，不是存托凭证；研究页在 src/data/details/sofi.ts（不由 review-adr-2026-10-07.py 生成）"
+  },
+  "SONY": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "quote": "Each ADS represents one share of Common Stock",
+   "source": "https://www.sec.gov/Archives/edgar/data/313838/000119312526274893/d28719d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-06-18",
+   "checkedAt": "2026-12-01"
+  },
+  "TM": {
+   "form": "ADS",
+   "ordinaryPerUnit": 10,
+   "underlying": "普通股",
+   "quote": "Each American Depositary Share representing ten shares of the registrant’s Common Stock",
+   "source": "https://www.sec.gov/Archives/edgar/data/1094517/000119312526264811/d101983d20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-06-10",
+   "checkedAt": "2026-12-01"
+  },
+  "TSM": {
+   "form": "ADS",
+   "ordinaryPerUnit": 5,
+   "underlying": "普通股",
+   "quote": "each ADS represents five (5) common shares",
+   "source": "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-16",
+   "checkedAt": "2026-12-01"
+  },
+  "TTE": {
+   "form": "direct",
+   "since": "2025-12-08",
+   "quote": "On December 8, 2025, TotalEnergies converted its American Depositary Shares (“ADSs”) into ordinary shares listed on the NYSE.",
+   "source": "https://www.sec.gov/Archives/edgar/data/879764/000110465926035876/tot-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-03-27",
+   "checkedAt": "2026-12-01"
+  },
+  "UL": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "quote": "American Depositary Shares ... each representing one ordinary share of the nominal amount of 3 1/2 pence each",
+   "source": "https://www.sec.gov/Archives/edgar/data/217410/000021741026000007/ul-20251231.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-03-12",
+   "checkedAt": "2026-12-01"
+  },
+  "ZTO": {
+   "form": "ADS",
+   "ordinaryPerUnit": 1,
+   "underlying": "普通股",
+   "shareClass": "A类",
+   "quote": "American depositary shares, each representing one Class A ordinary share",
+   "source": "https://www.sec.gov/Archives/edgar/data/1677250/000110465926044613/zto-20251231x20f.htm",
+   "sourceForm": "20-F",
+   "sourceFiled": "2026-04-17",
+   "checkedAt": "2026-12-01"
+  }
+ }
+}

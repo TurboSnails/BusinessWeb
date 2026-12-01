@@ -21,7 +21,14 @@ export async function writeSecurityMaster(root = ROOT) {
   const key = 'security-master.json'
   const written = writeDataset(file, envelopeFor(key, doc), { serialize: env => serializeDataset(key, env) })
   console.log(`[security-master] ${written ? '已写入' : '未变化'}：${summary}`)
-  if (doc.unresolved.keys.length) console.warn(`[security-master] 无法解析的旧键：${doc.unresolved.keys.join(' ')}`)
+  const u = doc.unresolved
+  if (u.keys.length) console.warn(`[security-master] 无法解析的旧键：${u.keys.join(' ')}`)
+  // 缺口照常写出（不挡构建），在日志里点名；研究池内的缺口由 security-master.test.mjs 卡住
+  if (u.usExchangeUnknown.length) console.warn(`[security-master] 美股交易所未知（先跑 node scripts/fetch-sec-tickers.mjs）：${u.usExchangeUnknown.join(' ')}`)
+  if (u.usExchangeConflicts.length) console.warn(`[security-master] 交易所 SEC 与 yfinance 不一致（取 SEC）：${u.usExchangeConflicts.join('；')}`)
+  if (u.adrRatioMissing.length) console.warn(`[security-master] 存托凭证比例缺失（补 src/data/details/adrUnitSources.json）：${u.adrRatioMissing.join(' ')}`)
+  if (u.depositaryUnknown.length) console.warn(`[security-master] 存托凭证分组里没写证券单位：${u.depositaryUnknown.join(' ')}`)
+  if (u.unitSourceMismatch.length) console.warn(`[security-master] 研究页证券单位与来源表不一致：${u.unitSourceMismatch.join(' ')}`)
   return doc
 }
 

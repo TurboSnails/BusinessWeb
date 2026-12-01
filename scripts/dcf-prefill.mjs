@@ -16,6 +16,8 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const OUT_FILE = join(ROOT, 'public/data/dcf-prefill.json')
 /** 列表页用的自动 DCF 摘要（约 30KB），与 DCF 页一键估算同一规则，避免每个列表页下载并现算整个预填库 */
 export const SUMMARY_FILE = join(ROOT, 'public/data/dcf-auto.json')
+/** 公司库行情快照：每只证券唯一的收盘价来源（docs/TODO-投资工具优化.md 3.5「价格一份为准」） */
+export const SNAPSHOT_FILE = join(ROOT, 'src/data/companyMarketSnapshot.json')
 const CACHE = process.env.DCF_CACHE_DIR || join(ROOT, '.cache/dcf-prefill')
 const UA = 'Mozilla/5.0 (BusinessWeb DCF research)'
 // SEC 要求 UA 写明联系邮箱（拒绝 noreply 与含 github 的写法）；生产用 SEC_USER_AGENT 密钥填真实联系方式
@@ -126,7 +128,31 @@ export function parseWeekly(body, symbol) {
   return rows.filter(r => /^\d{4}-\d{2}-\d{2}$/.test(r?.[0]) && Number(r[2]) > 0).map(r => [r[0], Number(r[2])])
 }
 
-const liveFields = q => q.live ? { pxLive: true, pxTime: q.time } : {}
+/** 盘中价标 pxLive / pxTime；快照里没有、由本脚本自取的报价标 pxSrc: 'live'（与公司库快照不是同一份，日期可能不同） */
+const liveFields = q => ({ ...(q.live ? { pxLive: true, pxTime: q.time } : {}), ...(q.src === 'live' ? { pxSrc: 'live' } : {}) })
+
+/** 快照里这只证券的收盘价；美股研究池分 us / adr / ndx 三组，同一代码只在一组（security-master.test 保证） */
+export function snapshotQuote(snapshot, market, code, currency) {
+  const keys = market === 'us' ? [`us:${code}`, `adr:${code}`, `ndx:${code}`] : [`${market}:${code}`]
+  for (const key of keys) {
+    const s = snapshot?.[key]
+    if (s && Number(s.price) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(s.date ?? '') && (!currency || !s.currency || s.currency === currency)) return s
+  }
+  return null
+}
+
+/**
+ * 价格一份为准（3.5）：现价取公司库快照的收盘价 price + date（快照只放收盘价，盘中价在它的 live 里、这里不用），
+ * 与公司库、估值覆盖层是同一份；快照没有这只证券时才用本脚本自取的腾讯报价，并标 src: 'live'。
+ * 腾讯报价照样提供名称与总股本。两边都没有返回 null。
+ */
+export function resolveQuote(q, snap) {
+  if (snap) {
+    const { live: _live, time: _time, ...rest } = q ?? {}
+    return { ...rest, price: Number(snap.price), date: snap.date }
+  }
+  return q ? { ...q, src: 'live' } : null
+}
 
 /** 收盘前取到的 A 股/港股报价是盘中价，不是收盘价；返回 'HH:MM'，已收盘或美股返回 null。 */
 export function liveQuoteTime(symbol, raw) {
@@ -806,10 +832,13 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
   const dual = dualListedShares(universe, quotes, master.pairs)
   const sharesOf = (u, q, c) => dual.get(`${u.market}:${u.code}`) ?? q?.totalShares ?? c?.latest?.shares ?? null
   const previous = new Map(((await readJson(OUT_FILE, null))?.items ?? []).map(i => [`${i.m}:${i.c}`, i]))
+  const snapshot = await readJson(SNAPSHOT_FILE, {})
   const items = []
-  let carried = 0
+  let carried = 0, livePriced = 0
   for (const u of universe) {
-    const c = cached.get(`${u.market}:${u.code}`), q = quotes.get(tencentSymbol(u.market, u.code))
+    const c = cached.get(`${u.market}:${u.code}`)
+    const q = resolveQuote(quotes.get(tencentSymbol(u.market, u.code)), snapshotQuote(snapshot, u.market, u.code, quoteCcy[u.market]))
+    if (q?.src === 'live') livePriced++
     const old = previous.get(`${u.market}:${u.code}`)
     const stmtCcy = statementCurrency(u.market, c)
     const conv = c?.years && stmtCcy !== quoteCcy[u.market] ? fx[`${stmtCcy}${quoteCcy[u.market]}`] : null
@@ -820,7 +849,7 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
       if (gap) fxGaps.set(gap, [...(fxGaps.get(gap) ?? []), u.code])
       if (old) {
         const base = gap ? carryWithFxGap(old, gap) : old
-        items.push(q ? { ...base, px: q.price, pxDate: q.date, pxLive: undefined, pxTime: undefined, ...liveFields(q), ...(sharesOf(u, q, null) ? { shares: sharesOf(u, q, null) } : {}) } : base); carried++
+        items.push(q ? { ...base, px: q.price, pxDate: q.date, pxLive: undefined, pxTime: undefined, pxSrc: undefined, ...liveFields(q), ...(sharesOf(u, q, null) ? { shares: sharesOf(u, q, null) } : {}) } : base); carried++
       }
       continue
     }
@@ -833,6 +862,8 @@ export async function run({ fetchImpl = fetch, now = new Date(), timeLimitMs = N
     items.push(publishItem(u, c, q, { k, conv, stmtCcy, quoteCcy: quoteCcy[u.market], shares: ordinaryShares, dual: dual.has(`${u.market}:${u.code}`), depositary,
       fyh: fcfYieldHistory(c.years, c.monthly, valuationShares, k, q.price, taxRate) || undefined }))
   }
+  // 不进 issues（那会把产物标 partial）：自取报价是正常兜底，条目上已标 pxSrc: live
+  if (livePriced) log(`DCF预填：${livePriced} 家不在公司库行情快照（companyMarketSnapshot），现价用本脚本自取的腾讯报价并标 pxSrc: live`)
   for (const [pair, codes] of fxGaps) issues.push(`汇率 ${pair} 不在 fx.json：${codes.length} 家（${codes.slice(0, 8).join('、')}${codes.length > 8 ? '…' : ''}）沿用上次发布的数据并标 fxGap，不给自动估值`)
   // A+H：H 股统一用 A 股的财务数据、股本与折现率（4.2）
   const cnyHkd = fx.CNYHKD

@@ -24,6 +24,8 @@ export interface PrefillItem {
   fxGap?: string
   /** 价格取自收盘前的盘中报价（pxTime 为报价时刻 HH:MM），不是收盘价 */
   pxLive?: boolean; pxTime?: string
+  /** 现价不是公司库行情快照（companyMarketSnapshot）那一份：快照里没有这只证券，预填库自取报价（3.5 价格一份为准） */
+  pxSrc?: "live"
   /** 行业（A股东财一级、港股二级、美股 SIC 归并） */
   ind?: string
   /** 近5年自由现金流收益率位置（%）：当前、分位、中位、最低、最高、样本月数 */
@@ -201,7 +203,8 @@ export function deriveAutoFill(item: PrefillItem, riskFree: PrefillLibrary["risk
       method.push({ label: "存托凭证", value: `1 ADS = ${item.adr.per} 股普通股，股数折成 ADS 当量后与 ADS 价格相除` })
     }
   } else set("shares", item.shares, item.ah ? `A 股总股本（含 H 股），与 A 股相同` : `${fyYear}${report}总股本`)
-  set("currentPrice", item.px, item.pxLive ? `${item.pxDate ?? ""} 盘中价（${item.pxTime ?? "收盘前"}，非收盘价）` : `${item.pxDate ?? ""} 收盘价`, false)
+  const pxOrigin = item.pxSrc === "live" ? "；公司库行情快照无此证券，预填库自取报价" : ""
+  set("currentPrice", item.px, item.pxLive ? `${item.pxDate ?? ""} 盘中价（${item.pxTime ?? "收盘前"}，非收盘价${pxOrigin}）` : `${item.pxDate ?? ""} 收盘价${pxOrigin ? `（${pxOrigin.slice(1)}）` : ""}`, false)
   // WACC 用的市值：A+H 的 H 股按 A 股市值折港元（两地同一折现率）
   const marketCap = shares == null ? null : item.ah ? item.ah.px * (item.fx?.rate ?? 1) * shares : item.px * shares
 

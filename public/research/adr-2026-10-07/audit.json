@@ -23,7 +23,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:03 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 5 股普通股（20-F 2026-04-16 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-15"
     },
     {
@@ -55,7 +55,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 1 股普通股（B股；20-F 2026-02-04 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-01"
     },
     {
@@ -87,7 +87,7 @@
       "sourceStatus": "公司IR原件已核读",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 10 股普通股（20-F 2026-06-10 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-01"
     },
     {
@@ -103,7 +103,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 1 股普通股（20-F 2026-06-18 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-01"
     },
     {
@@ -119,7 +119,7 @@
       "sourceStatus": "公司原网页已通过浏览器核读；直接下载403",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "美国交易的是直接上市/注册普通股（2026-02-02 起原ADR终止、普通股直接上市；20-F 2026-02-24 原件，2026-12-01 补核）；不能套用ADR倍率；股本与类别变化仍需核对",
       "batch": "batch-02"
     },
     {
@@ -135,7 +135,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 1 股普通股（20-F 2026-02-04 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-02"
     },
     {
@@ -167,7 +167,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 2 股普通股（20-F 2026-03-06 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-02"
     },
     {
@@ -183,7 +183,7 @@
       "sourceStatus": "公司IR原件已核读",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 2 股普通股（20-F 2026-03-12 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-02"
     },
     {
@@ -199,7 +199,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "美国交易的是直接上市/注册普通股（2025-12-08 起原ADR终止、普通股直接上市；20-F 2026-03-27 原件，2026-12-01 补核）；不能套用ADR倍率；股本与类别变化仍需核对",
       "batch": "batch-03"
     },
     {
@@ -215,7 +215,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:03 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 6 股普通股（20-F 2026-03-06 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-03"
     },
     {
@@ -247,7 +247,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 1 股普通股（20-F 2026-07-06 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-03"
     },
     {
@@ -343,7 +343,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:01 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 1 股普通股（20-F 2026-05-26 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-15"
     },
     {
@@ -407,7 +407,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 4 股普通股（20-F 2026-02-13 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-05"
     },
     {
@@ -583,7 +583,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 1 股普通股（A类；20-F 2026-04-17 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-09"
     },
     {
@@ -839,7 +839,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 3 股普通股（equity shares；20-F 2026-07-29 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-13"
     },
     {
@@ -887,7 +887,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:03 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 2 股普通股（20-F 2026-04-09 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-13"
     },
     {
@@ -999,7 +999,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 1 股普通股（Rio Tinto plc；20-F 2026-02-19 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-05"
     },
     {
@@ -1015,7 +1015,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 1 股普通股（20-F 2026-03-12 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-06"
     },
     {
@@ -1031,7 +1031,7 @@
       "sourceStatus": "监管原件已核验",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 4 股普通股（20-F 2026-08-18 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-06"
     },
     {
@@ -1047,7 +1047,7 @@
       "sourceStatus": "公司IR原件已核读",
       "quoteTime": "2026-10-06 20:00:02 UTC",
       "rating": "观察",
-      "instrument": "ADS底层比例 [MISSING]；公司直接披露的每ADS美元盈利可引用，不能据本币普通股EPS猜倍率",
+      "instrument": "1 ADS = 1 股普通股（20-F 2026-02-13 原件，2026-12-01 补核）；实施日期、后续发行/回购仍需逐项桥接",
       "batch": "batch-06"
     },
     {

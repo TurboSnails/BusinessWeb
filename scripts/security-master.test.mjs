@@ -58,6 +58,32 @@ test('构建：指数与个股分开，A/H 对应、类别股、存托凭证比�
   assert.deepEqual(doc.unresolved.adrRatioMissing, ['US.TSM'])
 })
 
+test('构建：美股交易所 SEC 优先、与 yfinance 不一致时点名，EDGAR 登记名进 legalName；证券单位写逐条来源', () => {
+  const doc = buildSecurityMaster({
+    ...emptyInput(),
+    companyIndex: [{ m: 'us', c: 'GM', n: '通用汽车' }, { m: 'us', c: 'CBOE', n: 'Cboe Global Markets' }, { m: 'us', c: 'KO', n: '可口可乐' }, { m: 'adr', c: 'TSM', n: '台积电' }, { m: 'adr', c: 'BP', n: 'BP' }],
+    usExchanges: { GM: 'NYSE', KO: 'NYSE' },
+    secTickers: { GM: { cik: 1467858, name: 'General Motors Co', exchange: 'Nasdaq' }, CBOE: { cik: 1374310, name: 'Cboe Global Markets, Inc.', exchange: 'CBOE' }, TSM: { cik: 1046179, name: 'TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD', exchange: 'NYSE' }, BP: { cik: 313807, name: 'BP PLC', exchange: 'NYSE' } },
+    adrUnits: parseAdrUnits('@adr:TSM\nm: 证券单位|1 ADS = 5 股普通股（20-F 2026-04-16 原件）；x\n@adr:BP\nm: 证券单位|1 ADS = 4 股普通股；x\n'),
+    adrUnitSources: {
+      TSM: { form: 'ADS', ordinaryPerUnit: 5, source: 'https://www.sec.gov/tsm.htm', sourceForm: '20-F', sourceFiled: '2026-04-16', checkedAt: '2026-12-01' },
+      BP: { form: 'ADS', ordinaryPerUnit: 6, source: 'https://www.sec.gov/bp.htm', sourceForm: '20-F', sourceFiled: '2026-03-06', checkedAt: '2026-12-01' },
+    },
+  })
+  const idx = createMasterIndex(doc)
+  assert.equal(idx.get('US.GM').exchange, 'NASDAQ', 'SEC 表更新更及时（2026-11 GM 转 Nasdaq）')
+  assert.equal(idx.get('US.GM').vendorIds.em, '105.GM')
+  assert.deepEqual(doc.unresolved.usExchangeConflicts, ['US.GM SEC=NASDAQ yfinance=NYSE'])
+  assert.equal(idx.get('US.CBOE').exchange, 'CBOE')
+  assert.equal(idx.get('US.CBOE').vendorIds.em, null, 'Cboe BZX 东财无对应 secid，不猜')
+  assert.equal(idx.get('US.KO').exchange, 'NYSE', 'SEC 表没有时用 yfinance')
+  assert.equal(idx.get('US.TSM').legalName, 'TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD')
+  assert.ok(idx.get('US.TSM').aliases.includes('TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD'))
+  assert.equal(idx.get('US.TSM').depositary.source, '20-F 2026-04-16 https://www.sec.gov/tsm.htm（2026-12-01 核对）')
+  assert.deepEqual(doc.unresolved.unitSourceMismatch, ['US.BP'], '研究页写 4、来源表写 6 → 点名')
+  assert.deepEqual(doc.unresolved.usExchangeUnknown, [])
+})
+
 test('存托凭证单位解析：倍数、反向比例、优先股、直接上市', () => {
   const units = parseAdrUnits([
     '@adr:TAL\nm: 证券单位|3 ADS = 1 股普通股（1 ADS = 1/3 普通股）；x',
@@ -111,6 +137,24 @@ test('全仓：所有数据文件的 market:code 键都能在主数据找到', (
   assert.ok(total > 5000, `检查的键太少（${total}），文件结构可能变了`)
   assert.deepEqual(missing, [], '这些键在主数据里找不到；若是新证券，确认它在研究池或数据源里，再运行 node scripts/build-security-master.mjs')
   assert.deepEqual(master.unresolved.keys, [])
+})
+
+test('全仓：研究池美股都有交易所，存托凭证都有证券单位且与一手来源表一致', () => {
+  const pool = new Set(master.records.filter(r => r.legacyKeys.length).map(r => r.id))
+  assert.deepEqual(master.unresolved.usExchangeUnknown.filter(id => pool.has(id)), [], '研究池美股交易所未知：运行 node scripts/fetch-sec-tickers.mjs 后再 node scripts/build-security-master.mjs；SEC 表也没有的写进 usExchanges.json 并注明来源')
+  assert.deepEqual(master.unresolved.adrRatioMissing, [], '存托凭证比例缺失：读 20-F / F-6 原件后补 src/data/details/adrUnitSources.json，再跑 review-adr-2026-10-07.py 生成研究页')
+  assert.deepEqual(master.unresolved.depositaryUnknown, [], 'adr 分组里有公司没写「证券单位」')
+  assert.deepEqual(master.unresolved.unitSourceMismatch, [], '研究页「证券单位」与 adrUnitSources.json 不一致')
+  const sources = JSON.parse(readFileSync(join(ROOT, 'src/data/details/adrUnitSources.json'), 'utf8')).units
+  for (const [code, u] of Object.entries(sources)) {
+    assert.match(u.source, /^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\//, `${code} 来源应为 EDGAR 原件`)
+    assert.match(u.sourceFiled, /^\d{4}-\d{2}-\d{2}$/, code)
+    assert.match(u.checkedAt, /^\d{4}-\d{2}-\d{2}$/, code)
+    assert.ok(u.quote, `${code} 应摘录原文`)
+    const rec = index.resolveKey(`adr:${code}`)
+    assert.equal(rec?.depositary?.form, u.form, code)
+    if (u.form === 'ADS') assert.equal(rec.depositary.ordinaryPerUnit, u.ordinaryPerUnit, code)
+  }
 })
 
 test('全仓：研究池口径的文件里同一证券不重复（us:HONA / ndx:HONA 那种）', () => {
