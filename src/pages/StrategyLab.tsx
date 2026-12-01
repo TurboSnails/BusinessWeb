@@ -47,6 +47,7 @@ import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
 import StaleScoringStudy from '../features/strategy-lab/StaleScoringStudy'
+import BofaCssStudy from '../features/strategy-lab/BofaCssStudy'
 import TierBufferStudy from '../features/strategy-lab/TierBufferStudy'
 import ExecutionAuditCnStudy from '../features/strategy-lab/ExecutionAuditCnStudy'
 import CrossMarketComboStudy from '../features/strategy-lab/CrossMarketComboStudy'
@@ -201,6 +202,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-tier-switch', tab: 'rotate', group: 'industry', title: '按宏观档位切换行业：偏防守买防守行业，偏进攻买进攻行业', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '防守侧换防守行业方向对，进攻侧换进攻行业在每段历史都拖后腿；合起来几乎没有好处，还不如一直放防守行业。股票部分维持全买宽基。', Component: TierSwitchStudy },
   { id: 'lab-divergent-vol', tab: 'vol', group: 'lever', title: '发散再研究：恐慌消退后再加仓（1.3 倍标普或满仓纳指）', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '重看波动率目标、加杠杆、白银替代后，改成恐慌和深跌之后等波动回落 40%、站回十个月均线再加仓半年。1.3 倍标普年化 11.67%、回撤 −35.86%，满仓纳指 11.60% / −36.49%，都胜过持有标普（11.09% / −48.95%），但 2002 年假底让回撤比现行 v2.2（−19.99%）深约 16 个百分点，按事先规则不通过。探索：金银比双高 + 等消退 12.06% / −21.37%，只是线索；只在波动上升时降仓收回波动目标一半的收益代价。', Component: DivergentVolStudy },
   { id: 'lab-gsr-silver-forward', tab: 'vol', group: 'panic', title: '金银比 + VIX 双高：全部买白银，固定拿两个月（用户选定）', date: '2026-11-30', status: 'partial', statusText: '前推中 · 待确认', summary: '信号出现后全部买 SLV，拿满两个月换回标普。历史 12 笔平均 +7.08%，标普 +3.21%，白银赢 7 笔；回撤也最深（平均 −12.36%，2008 年最深 −33.71%）。看过结果后选定，2026-12-01 起自动记录新事件，满 5 笔判定；不改综合策略仓位规则。卡片内归纳了之前的加杠杆（L-060）、全买白银对比（L-066）、一半一半（L-068）三轮研究。', Component: GsrSilverForwardStudy },
+  { id: 'lab-bofa-css', tab: 'vol', group: 'panic', title: '美银「临界压力信号」复刻：16 次里 15 次在底部附近，算不算准？', date: '2026-12-01', status: 'note', statusText: '探索：底部说法不超基准率', summary: '美银说 2013 年以来 16 次信号有 15 次在全球股市低点 5% 以内，但同样长的窗口随便放平均也有 14.2 次（p 0.45）。用 23 个免费分项复刻，对上美银 31 次里 17 次：触发后一个月平均比平时多涨 2–3 个百分点，3 个月以上不稳定；逆向加仓、触发避险都不比同平均仓位好。现在复刻 38%，差一点到 40% 门槛。不进综合策略。', Component: BofaCssStudy },
   { id: 'lab-spx-qqq-tilt', tab: 'vol', group: 'lever', title: '股票部分 30% 大盘成长倾斜，与深度回调后有限加杠杆（1.3 倍）', date: '2026-11-28', status: 'fail', statusText: '不通过', summary: '成长倾斜的波动、回撤几乎和大盘一样（17.95% 对 17.96%，−83.7% 对 −84.1%），没降波动；回调后加到 1.3 倍回撤更深、风险调整后更差。代用品比纳指 100 温和，不能直接外推。两个都不通过，不改仓位规则。', Component: SpxQqqTiltStudy },
   { id: 'lab-trend-momentum', tab: 'rotate', group: 'multi', title: '多资产趋势 + 动量轮动（美股、海外股、国债、黄金）', date: '2026-11-26', status: 'fail', statusText: '不通过（不稳定）', summary: '大熊市里明显少亏、时机显著；但趋势 + 动量晚一个月执行就变差，只看趋势 2010 年后一直落后。不新开页签，方案不变。', Component: TrendMomentumStudy },
   { id: 'lab-country-momentum', tab: 'rotate', group: 'country', title: '跨国动量轮动：美国与海外之间切换', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '美国 / 海外二选一和各持一半打平；挑最强 5 个市场 2001 年后反而更差；2014 年后只持有美国最好。方案不轮动。', Component: CountryMomentumStudy },
