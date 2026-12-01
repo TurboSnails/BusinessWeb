@@ -16,6 +16,7 @@
   {"symbol":"BAC","name":"美国银行","type":"stock","group":"growth","tencent":"usBAC.N","holders":[{"who":"巴菲特（伯克希尔）","weight":0.082,"asOf":"2026-09-30"}]},
   {"symbol":"PANW","name":"派拓网络","type":"stock","group":"growth","tencent":"usPANW.OQ"},
   {"symbol":"ORCL","name":"甲骨文","type":"stock","group":"growth","tencent":"usORCL.N"},
+  {"symbol":"CBRS","name":"Cerebras","type":"stock","group":"highVol","tencent":"usCBRS.OQ","validFrom":"2026-05-14"},
   {"symbol":"JBHT","name":"J.B. Hunt 运输","type":"stock","group":"growth","tencent":"usJBHT.OQ"},
   {"symbol":"RKLB","name":"Rocket Lab","type":"stock","group":"highVol","tencent":"usRKLB.OQ","validFrom":"2021-08-25"},
   {"symbol":"SOFI","name":"SoFi","type":"stock","group":"highVol","tencent":"usSOFI.OQ","validFrom":"2021-06-01"},
