@@ -11,6 +11,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   daysBetween, latestReadySession, recentTradingDays, tradingDaysBetween, addDays,
+  HOLIDAY_COVERAGE_THROUGH, holidayCoverageGaps, MARKETS,
 } from './lib/trading-calendar.mjs'
 import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta } from './lib/dataset-envelope.mjs'
 import { specFor } from './lib/dataset-specs.mjs'
@@ -729,8 +730,29 @@ export function checkTabOutputs(root, now) {
   return out
 }
 
+/** 12 月若下一年假期未录入 → warn（不进 alarm），避免跨年后把公休当交易日 */
+export function checkHolidayCoverage(now = new Date(), gaps = holidayCoverageGaps(now)) {
+  const byMarket = new Map(gaps.map(g => [g.market, g]))
+  return Object.keys(MARKETS).map(market => {
+    const through = HOLIDAY_COVERAGE_THROUGH[market]
+    const gap = byMarket.get(market)
+    if (!gap) {
+      return {
+        id: `calendar.coverage.${market}`, group: '交易日历', label: `${market} 假期覆盖至 ${through ?? '无'}`,
+        status: 'ok', detail: through == null ? '无休市日表（只排周末）' : `覆盖到 ${through} 年`,
+      }
+    }
+    return {
+      id: `calendar.coverage.${market}`, group: '交易日历', label: `${market} 假期覆盖至 ${through ?? '无'}`,
+      status: 'warn',
+      detail: `本地 ${gap.localDate} 已进入 ${gap.need - 1} 年 12 月，假期表未含 ${gap.need} 年；跨年后公休会被当成交易日，请补休市日`,
+    }
+  })
+}
+
 export async function runDataChecks(root, now) {
   return [
+    ...checkHolidayCoverage(now),
     ...checkCompanyQuotes(root, now),
     ...checkMarketSnapshot(root, now),
     ...checkLynch(root, now),

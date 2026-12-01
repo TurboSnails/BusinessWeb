@@ -5,10 +5,11 @@ import { dirname, join } from 'node:path'
 import test from 'node:test'
 import {
   isTradingDay, latestReadySession, tradingDaysBetween, recentTradingDays,
+  HOLIDAY_COVERAGE_THROUGH, holidayCoverageGapFor, holidayCoverageGaps,
 } from './lib/trading-calendar.mjs'
 import { WORKFLOW_OUTPUTS } from './lib/workflow-outputs.mjs'
 import {
-  ALLOWLIST, applyAllowlist, checkTabOutputs, checkWorkflows, dispatchDelays, expectedReportPeriod, firesBetween, judgeCollection, judgeDate,
+  ALLOWLIST, applyAllowlist, checkHolidayCoverage, checkTabOutputs, checkWorkflows, dispatchDelays, expectedReportPeriod, firesBetween, judgeCollection, judgeDate,
   judgeWorkflow, listScheduledWorkflows, parseCron, renderMarkdown, runFreshnessCheck, scheduleDelays, US_SCAN_FILES,
 } from './data-freshness-check.mjs'
 import { checkEnvelopes } from './data-freshness-check.mjs'
@@ -160,6 +161,15 @@ test('trading calendar: weekends, SSE holidays, NYSE holidays and ready cut-off'
   assert.equal(isTradingDay('hk', '2026-04-07'), false) // 复活节星期一翌日
   assert.equal(isTradingDay('hk', '2026-12-25'), false) // 圣诞
   assert.equal(isTradingDay('hk', '2026-03-11'), true) // 普通周三
+  assert.equal(isTradingDay('us', '2027-01-18'), false) // MLK
+  assert.equal(isTradingDay('us', '2027-12-24'), false) // 圣诞补休
+  assert.equal(isTradingDay('us', '2027-11-26'), true) // 感恩节次日半日市仍开
+  assert.equal(isTradingDay('cn', '2027-02-08'), false) // 春节（国务院放假区间）
+  assert.equal(isTradingDay('cn', '2027-10-07'), false) // 国庆
+  assert.equal(isTradingDay('cn', '2027-10-08'), true)
+  assert.equal(HOLIDAY_COVERAGE_THROUGH.cn, 2027)
+  assert.equal(HOLIDAY_COVERAGE_THROUGH.us, 2027)
+  assert.equal(HOLIDAY_COVERAGE_THROUGH.hk, 2027)
   assert.equal(latestReadySession('cn', new Date('2026-11-13T09:00:00Z')), '2026-11-12') // 北京 17:00，未到 18:00
   assert.equal(latestReadySession('cn', new Date('2026-11-13T10:30:00Z')), '2026-11-13')
   assert.equal(latestReadySession('us', new Date('2026-11-13T23:30:00Z')), '2026-11-12') // 纽约 18:30，未到 19:00
@@ -171,6 +181,28 @@ test('trading calendar: weekends, SSE holidays, NYSE holidays and ready cut-off'
   assert.equal(tradingDaysBetween('us', '2026-11-25', '2026-11-27'), 1)
   assert.equal(tradingDaysBetween('cn', '2026-11-13', '2026-11-13'), 0)
   assert.equal(tradingDaysBetween('hk', '2026-02-13', '2026-02-20'), 2) // 13 五、16 半日；17–19 休市，20 五
+})
+
+test('holiday coverage: December warns when next year is missing; earlier months stay quiet', () => {
+  assert.deepEqual(
+    holidayCoverageGapFor({ market: 'cn', localDate: '2026-12-15', through: 2026 }),
+    { market: 'cn', localDate: '2026-12-15', through: 2026, need: 2027 },
+  )
+  assert.equal(holidayCoverageGapFor({ market: 'cn', localDate: '2026-12-15', through: 2027 }), null)
+  assert.equal(holidayCoverageGapFor({ market: 'cn', localDate: '2026-11-30', through: 2026 }), null)
+
+  // 现表已覆盖 2027：2026-12 不报；11 月也不报
+  assert.deepEqual(holidayCoverageGaps(new Date('2026-12-01T04:00:00Z')), [])
+  assert.ok(checkHolidayCoverage(new Date('2026-12-01T04:00:00Z')).every(i => i.status === 'ok'))
+  assert.deepEqual(holidayCoverageGaps(new Date('2026-11-15T04:00:00Z')), [])
+  assert.equal(HOLIDAY_COVERAGE_THROUGH.cn, 2027)
+
+  const warned = checkHolidayCoverage(new Date(), [
+    { market: 'us', localDate: '2026-12-15', through: 2026, need: 2027 },
+  ])
+  assert.equal(warned.find(i => i.id === 'calendar.coverage.us')?.status, 'warn')
+  assert.match(warned.find(i => i.id === 'calendar.coverage.us').detail, /未含 2027/)
+  assert.equal(warned.find(i => i.id === 'calendar.coverage.cn')?.status, 'ok')
 })
 
 // ---------------------------------------------------------------- judging
