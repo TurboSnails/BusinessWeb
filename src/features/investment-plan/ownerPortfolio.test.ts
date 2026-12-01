@@ -8,13 +8,13 @@ import { priceSymbolOf } from './volatility'
 describe('ownerPortfolio', () => {
   const rows = ownerResearchRows()
 
-  it('13 条持仓 + 1 条现金，成本加现金正好 10 万美元', () => {
-    expect(rows).toHaveLength(14)
+  it('14 条持仓 + 1 条现金，成本加现金正好 10 万美元', () => {
+    expect(rows).toHaveLength(15)
     const cash = rows.filter(isCashRow)
     expect(cash).toHaveLength(1)
-    expect(cash[0].holding).toMatchObject({ currency: 'USD', amount: '6106.64', shares: null })
+    expect(cash[0].holding).toMatchObject({ currency: 'USD', amount: '1357.72', shares: null })
     const stockCents = rows.filter(r => !isCashRow(r)).reduce((a, r) => a + Math.round(Number(r.holding!.amount) * 100), 0)
-    expect(stockCents).toBe(9389336)
+    expect(stockCents).toBe(9864228)
     expect(rows.find(r => r.id === 'owner-slv')).toBeUndefined()
     const totalCents = rows.reduce((a, r) => a + Math.round(Number(r.holding!.amount) * 100), 0)
     expect(Math.abs(totalCents / 100 - OWNER_CAPITAL_USD)).toBeLessThanOrEqual(0.01)
@@ -34,9 +34,9 @@ describe('ownerPortfolio', () => {
     expect(priceSymbolOf(btc)).toBe('BTC-USD')
     expect(rows.find(r => r.id === 'owner-googl')!.instrument).toEqual({ market: 'us', code: 'GOOGL' })
     const t = trackInputs(rows)
-    expect(t.positions).toHaveLength(13)
+    expect(t.positions).toHaveLength(14)
     expect(t.noShares).toEqual([])
-    expect(t.cashUsd).toBeCloseTo(6106.64, 2)
+    expect(t.cashUsd).toBeCloseTo(1357.72, 2)
   })
 
   it('文档通过计划校验；每个主题上限 20%，现金不设', () => {
@@ -44,6 +44,7 @@ describe('ownerPortfolio', () => {
     const caps = ownerThemeCaps()
     expect(caps['降息周期']).toBe(2000)
     expect(caps['现金']).toBeUndefined()
-    expect(Object.keys(caps)).toHaveLength(11)
+    expect(Object.keys(caps)).toHaveLength(12)
+    expect(rows.find(r => r.id === 'owner-orcl')!.riskTags).toEqual(['AI趋势·云算力'])
   })
 })
