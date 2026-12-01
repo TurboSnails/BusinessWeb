@@ -201,3 +201,107 @@ describe('ResearchHoldingsEditor 关联候选与敞口（6.3 / 6.5）', () => {
     await waitFor(() => expect(s.doc.research[0].exposure).toEqual({ currency: 'HKD', market: null, sector: null }))
   })
 })
+
+describe('ResearchHoldingsEditor 删除与全部清空（页内两步确认）', () => {
+  const made = (id: string, label: string): ResearchPosition => ({
+    id,
+    label,
+    mark: { value: { currency: 'CNY', amount: '1000.00' }, asOf: TODAY, source: 'manual', verifiedAt: NOW },
+    instrument: null,
+    candidateRef: null,
+    riskTags: ['样例主题'],
+    exposure: { currency: null, market: null, sector: null },
+    holding: null,
+  })
+
+  function setup() {
+    let doc: PlanDocument = {
+      ...createEmptyPlan(NOW, 'plan-del'),
+      research: [made('r-a', '样例甲'), made('r-b', '样例乙'), made('r-c', '样例丙')],
+      researchCompleteAt: NOW,
+      localRevision: 3,
+    }
+    const onPatch = vi.fn(async (change: (d: PlanDocument) => PlanDocument, expected?: number) => {
+      expect(expected).toBe(doc.localRevision)
+      const parsed = parsePlanDocument(change(doc), TODAY)
+      expect(parsed.ok).toBe(true)
+      if (parsed.ok) doc = { ...parsed.value, localRevision: doc.localRevision + 1 }
+      return { ok: parsed.ok, document: doc }
+    })
+    const ui = () => (
+      <MemoryRouter>
+        <ResearchHoldingsEditor doc={doc} today={TODAY} now={NOW} onPatch={onPatch} />
+      </MemoryRouter>
+    )
+    const view = render(ui())
+    return {
+      onPatch,
+      get doc() {
+        return doc
+      },
+      rerender: () => view.rerender(ui()),
+    }
+  }
+  const rowOf = (label: string): HTMLElement => screen.getByDisplayValue(label).closest('li')!
+
+  it('删除一行：先变成「确认删除 / 取消」，取消不写；确认后经 onPatch 只删这一行，不弹窗', async () => {
+    const user = userEvent.setup()
+    const confirm = vi.spyOn(window, 'confirm')
+    const s = setup()
+    await user.click(within(rowOf('样例乙')).getByRole('button', { name: '删除' }))
+    expect(within(rowOf('样例乙')).getByRole('button', { name: '确认删除' })).toBeTruthy()
+    // 别的行不受影响
+    expect(within(rowOf('样例甲')).queryByRole('button', { name: '确认删除' })).toBeNull()
+    await user.click(within(rowOf('样例乙')).getByRole('button', { name: '取消' }))
+    expect(within(rowOf('样例乙')).getByRole('button', { name: '删除' })).toBeTruthy()
+    expect(s.onPatch).not.toHaveBeenCalled()
+
+    await user.click(within(rowOf('样例乙')).getByRole('button', { name: '删除' }))
+    await user.click(within(rowOf('样例乙')).getByRole('button', { name: '确认删除' }))
+    await waitFor(() => expect(s.doc.research.map(r => r.id)).toEqual(['r-a', 'r-c']))
+    expect(s.onPatch).toHaveBeenCalledTimes(1)
+    expect(s.doc.researchCompleteAt).toBeNull()
+    s.rerender()
+    expect(screen.queryByDisplayValue('样例乙')).toBeNull()
+    expect(screen.getAllByRole('button', { name: '删除' })).toHaveLength(2)
+    expect(confirm).not.toHaveBeenCalled()
+    confirm.mockRestore()
+  })
+
+  it('全部清空：两步确认，取消不写；确认后清空研究持仓，配置类别不动，不弹窗', async () => {
+    const user = userEvent.setup()
+    const confirm = vi.spyOn(window, 'confirm')
+    const s = setup()
+    await user.click(screen.getByRole('button', { name: '全部清空' }))
+    expect(screen.getByRole('group', { name: '全部清空持仓' }).textContent).toContain('清空全部 3 条持仓')
+    await user.click(within(screen.getByRole('group', { name: '全部清空持仓' })).getByRole('button', { name: '取消' }))
+    expect(s.onPatch).not.toHaveBeenCalled()
+
+    await user.click(screen.getByRole('button', { name: '全部清空' }))
+    await user.click(screen.getByRole('button', { name: '确认清空' }))
+    await waitFor(() => expect(s.doc.research).toHaveLength(0))
+    expect(s.onPatch).toHaveBeenCalledTimes(1)
+    expect(s.doc.core).toEqual([])
+    expect(s.doc.researchCompleteAt).toBeNull()
+    s.rerender()
+    expect(screen.queryByRole('button', { name: '全部清空' })).toBeNull()
+    expect(screen.queryByRole('button', { name: '删除' })).toBeNull()
+    expect(confirm).not.toHaveBeenCalled()
+    confirm.mockRestore()
+  })
+
+  it('写入失败时留在原处并给出提示', async () => {
+    const user = userEvent.setup()
+    const doc: PlanDocument = { ...createEmptyPlan(NOW, 'plan-fail'), research: [made('r-a', '样例甲')] }
+    const onPatch = vi.fn(async () => ({ ok: false, reason: 'revision-conflict' as const }))
+    render(
+      <MemoryRouter>
+        <ResearchHoldingsEditor doc={doc} today={TODAY} now={NOW} onPatch={onPatch} />
+      </MemoryRouter>,
+    )
+    await user.click(screen.getByRole('button', { name: '删除' }))
+    await user.click(screen.getByRole('button', { name: '确认删除' }))
+    expect(await within(rowOf('样例甲')).findByRole('alert')).toBeTruthy()
+    expect(screen.getByRole('button', { name: '删除' })).toBeTruthy()
+  })
+})

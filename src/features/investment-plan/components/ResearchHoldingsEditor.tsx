@@ -66,6 +66,9 @@ export function ResearchHoldingsEditor({
   const [totalAsOf, setTotalAsOf] = useState(doc.researchTotalOnly?.asOf ?? '')
   const [totalVerify, setTotalVerify] = useState(false)
   const [error, setError] = useState('')
+  // 页内两步确认（不弹窗）：正在确认删除的那一行 / 全部清空
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null)
+  const [confirmClear, setConfirmClear] = useState(false)
 
   const clearRowError = (id: string): void =>
     setRowError(e => {
@@ -186,6 +189,56 @@ export function ResearchHoldingsEditor({
     if (!r.ok) setRowError(e => ({ ...e, [id]: writeReasonLabel(r.reason ?? 'invalid') }))
   }
 
+  const dropDrafts = (ids: string[]): void => {
+    const strip = <T,>(m: Record<string, T>): Record<string, T> => {
+      const next = { ...m }
+      for (const id of ids) delete next[id]
+      return next
+    }
+    setDraftAmounts(strip)
+    setDraftAsOf(strip)
+    setVerifyIds(strip)
+    setRowError(strip)
+  }
+
+  const removeRow = async (id: string): Promise<void> => {
+    clearRowError(id)
+    const r = await onPatch(
+      latest => ({
+        ...latest,
+        research: latest.research.filter(row => row.id !== id),
+        researchCompleteAt: null,
+      }),
+      doc.localRevision,
+    )
+    setConfirmDelete(null)
+    if (!r.ok) {
+      setRowError(e => ({ ...e, [id]: writeReasonLabel(r.reason ?? 'invalid') }))
+      return
+    }
+    dropDrafts([id])
+  }
+
+  const clearAll = async (): Promise<void> => {
+    setError('')
+    const ids = doc.research.map(row => row.id)
+    const r = await onPatch(
+      latest => ({
+        ...latest,
+        research: [],
+        researchCompleteAt: null,
+      }),
+      doc.localRevision,
+    )
+    setConfirmClear(false)
+    if (!r.ok) {
+      setError(writeReasonLabel(r.reason ?? 'invalid'))
+      return
+    }
+    setConfirmDelete(null)
+    dropDrafts(ids)
+  }
+
   return (
     <div className="ip-research" data-testid="ip-research-editor">
       <ResearchImportPanel doc={doc} onPatch={onPatch} candidates={candidates} />
@@ -198,6 +251,25 @@ export function ResearchHoldingsEditor({
         <>
           <h3 className="ip-h3">逐条调整（{doc.research.length} 条）</h3>
           <p className="ip-muted">{FX_HINT}</p>
+          <div className="ip-actions" role="group" aria-label="全部清空持仓">
+            {confirmClear ? (
+              <>
+                <span className="ip-warn-inline" role="status">
+                  清空全部 {doc.research.length} 条持仓？配置类别和预算不受影响，清空前可先在「计划工具」里备份。
+                </span>
+                <button type="button" className="tool-btn tool-btn--danger ip-btn" onClick={() => void clearAll()}>
+                  确认清空
+                </button>
+                <button type="button" className="tool-btn ip-btn" onClick={() => setConfirmClear(false)} autoFocus>
+                  取消
+                </button>
+              </>
+            ) : (
+              <button type="button" className="tool-btn ip-btn" onClick={() => setConfirmClear(true)}>
+                全部清空
+              </button>
+            )}
+          </div>
         </>
       )}
       <ul className="ip-rows">
@@ -274,6 +346,25 @@ export function ResearchHoldingsEditor({
                   if (!r.ok) setRowError(e => ({ ...e, [row.id]: writeReasonLabel(r.reason ?? 'invalid') }))
                 }}
               />
+              <div className="ip-actions" role="group" aria-label={`删除「${row.label}」`}>
+                {confirmDelete === row.id ? (
+                  <>
+                    <span className="ip-warn-inline" role="status">
+                      删除后收益对比和仓位分布都不再计入这条。
+                    </span>
+                    <button type="button" className="tool-btn tool-btn--danger ip-btn" onClick={() => void removeRow(row.id)}>
+                      确认删除
+                    </button>
+                    <button type="button" className="tool-btn ip-btn" onClick={() => setConfirmDelete(null)} autoFocus>
+                      取消
+                    </button>
+                  </>
+                ) : (
+                  <button type="button" className="tool-btn ip-btn" onClick={() => setConfirmDelete(row.id)}>
+                    删除
+                  </button>
+                )}
+              </div>
               {rowError[row.id] && (
                 <p className="ip-error" role="alert">
                   {rowError[row.id]}

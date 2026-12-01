@@ -502,3 +502,5 @@
 @media (max-width: 480px) {
   .investment-plan .ip-details .ip-details { padding: 6px 10px; }
 }
+/* 持仓删除 / 全部清空的页内确认提示 */
+.investment-plan .ip-warn-inline { flex-basis: 100%; color: var(--up-ink); font-size: 0.88rem; line-height: 1.6; }
