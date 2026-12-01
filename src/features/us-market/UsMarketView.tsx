@@ -18,6 +18,7 @@ import WeeklyMarketBrief, { type BriefSignal } from './WeeklyMarketBrief'
 import UsLiquidity from './UsLiquidity'
 import AdvanceDecline from './AdvanceDecline'
 import CopperCard from './CopperCard'
+import StressSignalCard from './StressSignalCard'
 import './us-market.css'
 
 type View = MarketGroup | 'liquidity'
@@ -390,6 +391,7 @@ export default function UsMarketView() {
       </>}
     </div>
     {group !== 'participants' && <CopperCard series={snap.public?.series} asOf={asOf} />}
+    {group !== 'participants' && <StressSignalCard />}
     {matrix}
     <CycleReference s={snap} id={slice?.id} asOf={asOf} />
     <details className="us-market__reference"><summary><CircleHelp size={16} aria-hidden="true" />如何读图</summary>

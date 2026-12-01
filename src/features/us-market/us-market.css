@@ -444,6 +444,11 @@
 .us-copper__swatch--yield { background: var(--text-secondary); }
 .us-copper__note { margin: 0; font-size: .82rem; line-height: 1.55; color: var(--text-secondary); }
 .us-copper__pending { margin: 0; font-size: .88rem; color: var(--text-secondary); }
+/* BofA stress signal replica (display only) */
+.us-stress__chip { align-self: flex-start; }
+.us-stress__chip[data-on="true"] { color: var(--accent-ink); border-color: currentColor; }
+.us-stress__hits { margin: 0; font-size: .88rem; line-height: 1.55; }
+.us-stress .macro-spark { margin: 0; }
 @media (pointer: coarse) {
   .us-copper__head .seg__btn { min-height: var(--tap, 44px); }
 }

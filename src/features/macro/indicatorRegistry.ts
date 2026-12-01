@@ -135,3 +135,38 @@ export const SPX_TREND: Record<TrendDefinition['id'], TrendDefinition> = {
     evidence: '月中跌破均线就减仓（L-016）、改成按日调档（L-017）都检验过，不通过；只作提示。',
   },
 }
+
+/** 只作提示的诊断读数（不进评分、档位与综合策略） */
+export interface DiagnosticSignalDefinition {
+  id: string
+  name: string
+  /** 怎么算、什么算触发 */
+  rule: string
+  role: 'diagnostic'
+  /** 哪个页面在用、用来回答什么 */
+  usedBy: string
+  /** 研究出处与结论 */
+  evidence: string
+  /** 读数文件（public/data 下） */
+  file: string
+  /** 研究卡片 */
+  studyLink: string
+  /** 触发门槛（share，0–1） */
+  threshold: number
+}
+
+/**
+ * 美银临界压力信号（CSS）复刻（L-119，2026-12-01 接入宏观温度 · 美股市场）。每个美股交易日由 scripts/stress-signal.mjs 重算，
+ * 与研究的 run.py 逐日一致（docs/research/bofa-css-2026-12-01/parity.mjs）。研究结论不支持拿它调仓，只显示读数。
+ */
+export const STRESS_SIGNAL: DiagnosticSignalDefinition = {
+  id: 'bofa-css-replica',
+  name: '美银临界压力信号（复刻）',
+  rule: '23 个免费日线分项（各国股市与汇率波动、信用与资金利差、SKEW、VIX 期限结构、货币基金流入）各按截至当天的历史标准化；10 个交易日内升幅超过 0.5 个标准差算「上升」。上升的占有读数分项（至少 8 个）的 40% 及以上算触发，之后 10 个交易日内都算「触发中」。',
+  role: 'diagnostic',
+  usedBy: '宏观温度 · 美股市场的「压力信号」卡片；不进宏观攻守、市场雷达评分与综合策略',
+  evidence: 'L-119（探索）：「16 次里 15 次在低点附近」不超基准率；触发后一个月平均比平时多涨 2–3 个百分点（1990 年代与 2013 年后），3 个月以上不稳定；逆向加仓、触发时减仓都不比固定仓位好。L-120：触发后加到 1.3 倍也不比固定仓位好，全期回撤深 5.7 个百分点。',
+  file: 'stress-signal.json',
+  studyLink: '/invest/strategy-lab?tab=vol#lab-bofa-css',
+  threshold: 0.4,
+}

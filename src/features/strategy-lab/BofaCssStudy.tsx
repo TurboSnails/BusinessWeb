@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { TableWrap } from '../../components/ui'
 import data from './data/bofa-css.json'
 
@@ -256,11 +257,12 @@ export default function BofaCssStudy(): JSX.Element {
         </li>
       </ul>
 
-      <h4 className="ss-h3">之后怎么记录（只定口径，暂不建前推）</h4>
+      <h4 className="ss-h3">之后怎么记录</h4>
       <ul className="ss-list">
         <li>每天按本文的复刻规则（门槛 {rep.theta}%、标准差只用当时以前的数据、过去 10 日内触发算开启）计算。</li>
         <li>记下开始日和之后 21 / 63 日的 ACWI 收益，满 8 次再看 21 日超额是否仍为正。</li>
         <li>美银自己的信号（新闻能看到的开始日）同样记录，作为对照。</li>
+        <li>每日读数与 2026-12 起的前推记录见<Link to="/monitor?tab=us-market">宏观温度 · 美股市场</Link>的「美银临界压力信号（复刻）」卡片，只作提示，不改仓位。</li>
       </ul>
 
       <h4 className="ss-h3">局限</h4>

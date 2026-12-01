@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CN_ERP, erpVariantNote, PE_PERCENTILE, RADAR_PERCENTILE, SPX_TREND } from './indicatorRegistry'
+import { CN_ERP, erpVariantNote, PE_PERCENTILE, RADAR_PERCENTILE, SPX_TREND, STRESS_SIGNAL } from './indicatorRegistry'
 
 describe('indicatorRegistry', () => {
   it('PE 分位窗口：近 10 年、满 24 个月（与指数全景生成的 indicator-registry.js 同源）', () => {
@@ -37,5 +37,14 @@ describe('indicatorRegistry', () => {
     })
     expect(RADAR_PERCENTILE.vsIndexValuation.peYears).toBe(PE_PERCENTILE.years)
     expect(RADAR_PERCENTILE.vsIndexValuation.note).toContain('近 10 年')
+  })
+
+  it('美银压力信号复刻：只作诊断，门槛 40%，出处 L-119 / L-120，不进综合策略', () => {
+    expect(STRESS_SIGNAL.role).toBe('diagnostic')
+    expect(STRESS_SIGNAL.threshold).toBe(0.4)
+    expect(STRESS_SIGNAL.evidence).toContain('L-119')
+    expect(STRESS_SIGNAL.evidence).toContain('L-120')
+    expect(STRESS_SIGNAL.usedBy).toContain('不进')
+    expect(STRESS_SIGNAL.studyLink).toBe('/invest/strategy-lab?tab=vol#lab-bofa-css')
   })
 })

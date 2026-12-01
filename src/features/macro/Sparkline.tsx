@@ -5,12 +5,16 @@ const H = 56
 const PAD = 4
 
 /** 近两年迷你走势：弱化色的线 + 强调色的最新点；虚线是黄/红阈值；悬停显示日期与数值 */
-export default function Sparkline({ points, thresholds = [], digits = 1, unit = '', label }: {
+export default function Sparkline({ points, thresholds = [], digits = 1, unit = '', label, rangeLabel = '近两年', daily = false }: {
   points: [string, number][]
   thresholds?: number[]
   digits?: number
   unit?: string
   label: string
+  /** 读屏文字里的时间范围（默认「近两年」） */
+  rangeLabel?: string
+  /** 日度序列：日期显示到日（默认只到月） */
+  daily?: boolean
 }): JSX.Element | null {
   const [hover, setHover] = useState<number | null>(null)
   if (points.length < 2) return null
@@ -24,6 +28,7 @@ export default function Sparkline({ points, thresholds = [], digits = 1, unit = 
   const last = points.length - 1
   const shown = hover ?? last
   const fmt = (v: number) => `${v.toFixed(digits)}${unit}`
+  const day = (d: string) => d.slice(0, daily ? 10 : 7)
 
   const onMove = (e: React.PointerEvent<SVGSVGElement>): void => {
     const box = e.currentTarget.getBoundingClientRect()
@@ -34,7 +39,7 @@ export default function Sparkline({ points, thresholds = [], digits = 1, unit = 
   return (
     <figure className="macro-spark">
       <svg viewBox={`0 0 ${W} ${H}`} role="img"
-        aria-label={`${label}近两年走势：${points[0][0].slice(0, 7)} ${fmt(points[0][1])}，${points[last][0].slice(0, 7)} ${fmt(points[last][1])}`}
+        aria-label={`${label}${rangeLabel}走势：${day(points[0][0])} ${fmt(points[0][1])}，${day(points[last][0])} ${fmt(points[last][1])}`}
         onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
         {thresholds.map(t => <line key={t} className="macro-spark__threshold" x1={PAD} x2={W - PAD} y1={y(t)} y2={y(t)} />)}
         <path className="macro-spark__line" d={path} />
@@ -42,7 +47,7 @@ export default function Sparkline({ points, thresholds = [], digits = 1, unit = 
         <circle className="macro-spark__dot" cx={x(shown)} cy={y(points[shown][1])} r={3.5} />
       </svg>
       <figcaption className="macro-spark__caption">
-        <span>{points[shown][0].slice(0, 7)}</span>
+        <span>{day(points[shown][0])}</span>
         <span>{fmt(points[shown][1])}</span>
       </figcaption>
     </figure>

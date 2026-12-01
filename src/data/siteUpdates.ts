@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'macro-stress-signal-2026-12-01',
+    date: '2026-12-01',
+    title: '宏观温度 · 美股市场新增「美银临界压力信号（复刻）」每日读数',
+    description: '每个美股交易日收盘后按 L-119 的复刻规则重算：23 个分项里 10 个交易日内明显上升的占多少，40% 算触发；同时给出正在上升的分项、上次触发日、OFR 金融压力指数对照和近一年走势。研究结论是底部说法不超基准率，只作提示，不改仓位，不进综合策略。',
+    href: '/monitor?tab=us-market',
+  },
+  {
     id: 'lab-bofa-css-2026-12-01',
     date: '2026-12-01',
     title: '研究中新增「美银临界压力信号复刻」：底部说法不超基准率',
