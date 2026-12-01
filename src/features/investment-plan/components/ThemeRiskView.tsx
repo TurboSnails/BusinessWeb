@@ -1,53 +1,19 @@
 // 研究持仓：按主题看仓位（条数、金额、占研究持仓 / 占投资资产）+ 本机主题上限 + 每条的历史波动分档。只读计划文档。
-import React, { useEffect, useMemo, useState } from 'react'
-import { loadPriceBook, loadPriceIndex } from '../../portfolio-rebalance/data'
+import React, { useMemo, useState } from 'react'
+import { cnyPer } from '../../../utils/fx'
+import { basisCounts, buildSlices, COMPOSITION_VIEWS, valueRows, type CompositionView, type PriceInfo, type Slice } from '../composition'
 import { bpsToPercent, fenToYuan } from '../money'
 import { parseCapInput, readThemeCaps, writeThemeCaps } from '../themeCaps'
 import { selectThemeView, UNTAGGED } from '../themes'
 import type { PlanDocument } from '../types'
-import { priceSymbolOf, readingFromSeries, VOL_TIER_BOUNDS, VOL_TIER_LABEL, type VolReading } from '../volatility'
+import { isCalendarDaySymbol, priceSymbolOf, readingFromSeries, VOL_TIER_BOUNDS, VOL_TIER_LABEL, type VolReading } from '../volatility'
+import { CompositionDonuts } from './CompositionDonuts'
+import { useFxTable, usePriceData } from './usePriceData'
 
 const pctText = (bps: number | null): string => (bps === null ? '—' : `${bpsToPercent(Math.round(bps / 10) * 10)}%`)
 const yuanText = (fen: bigint): string => {
   const [int, frac] = fenToYuan(fen).split('.')
   return `${int.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}.${frac}`
-}
-
-type VolState = { status: 'idle' | 'loading' | 'done'; bySymbol: Record<string, VolReading> }
-
-/** 只拉研究持仓里有价格文件的美股代码；单个文件失败只影响那一只（显示「暂无」） */
-function useVolatility(symbols: string[], active: boolean): VolState {
-  const key = symbols.join(',')
-  const [state, setState] = useState<VolState>({ status: 'idle', bySymbol: {} })
-  useEffect(() => {
-    if (!active) return
-    if (!key) {
-      setState({ status: 'done', bySymbol: {} })
-      return
-    }
-    let cancelled = false
-    setState(s => ({ ...s, status: 'loading' }))
-    const wanted = key.split(',')
-    loadPriceIndex()
-      .then(async index => {
-        const available = new Set(index.items.map(i => i.symbol))
-        const found = wanted.filter(s => available.has(s))
-        const results = await Promise.allSettled(found.map(s => loadPriceBook([s])))
-        const bySymbol: Record<string, VolReading> = {}
-        for (const s of wanted) bySymbol[s] = { state: 'none' }
-        results.forEach((r, i) => {
-          if (r.status === 'fulfilled') bySymbol[found[i]] = readingFromSeries(r.value[found[i]])
-        })
-        if (!cancelled) setState({ status: 'done', bySymbol })
-      })
-      .catch(() => {
-        if (!cancelled) setState({ status: 'done', bySymbol: {} })
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [key, active])
-  return state
 }
 
 export function ThemeRiskView({ doc, active = true }: { doc: PlanDocument; active?: boolean }): JSX.Element {
@@ -59,7 +25,31 @@ export function ThemeRiskView({ doc, active = true }: { doc: PlanDocument; activ
     () => [...new Set(doc.research.map(priceSymbolOf).filter((s): s is string => !!s))].sort(),
     [doc.research],
   )
-  const vol = useVolatility(symbols, active)
+  const prices = usePriceData(symbols, active)
+  const vol = useMemo(() => {
+    const bySymbol: Record<string, VolReading> = {}
+    if (prices.status === 'done' || prices.status === 'error')
+      for (const s of symbols) bySymbol[s] = readingFromSeries(prices.book[s], isCalendarDaySymbol(s))
+    return { status: prices.status === 'done' || prices.status === 'error' ? 'done' : 'loading', bySymbol }
+  }, [prices, symbols])
+
+  // 构成饼图：份额 × 最新收盘价 → 记录的美元金额 → 人民币市值按美元汇率折算
+  const lastPrices = useMemo(() => {
+    const out: Record<string, PriceInfo> = {}
+    for (const [sym, ser] of Object.entries(prices.book)) out[sym] = { last: ser.adjClose[ser.adjClose.length - 1], name: prices.names[sym] }
+    for (const [sym, name] of Object.entries(prices.names)) if (!out[sym]) out[sym] = { last: NaN, name }
+    return out
+  }, [prices.book, prices.names])
+  const rowFxUsd = doc.research.find(r => r.holding?.currency === 'USD' && r.holding.fx)?.holding?.fx?.rate
+  const needFx = active && !rowFxUsd && doc.research.some(r => r.mark.value && !(r.holding?.currency === 'USD' && r.holding.amount))
+  const fxTable = useFxTable(needFx)
+  const usdCny = rowFxUsd ? Number(rowFxUsd) : fxTable.data ? cnyPer(fxTable.data, 'USD')?.cny ?? null : null
+  const composition = useMemo(() => {
+    const { rows, skipped } = valueRows(doc.research, lastPrices, usdCny)
+    const slices = Object.fromEntries(COMPOSITION_VIEWS.map(v => [v, buildSlices(v, rows, vol.bySymbol, lastPrices)])) as Record<CompositionView, Slice[]>
+    return { rows, skipped, slices, basis: basisCounts(rows), multi: doc.research.some(r => r.riskTags.length > 1) }
+  }, [doc.research, lastPrices, usdCny, vol.bySymbol])
+  const pricesPending = symbols.length > 0 && vol.status !== 'done'
 
   const commitCap = (tag: string, raw: string): void => {
     const p = parseCapInput(raw)
@@ -101,6 +91,27 @@ export function ThemeRiskView({ doc, active = true }: { doc: PlanDocument; activ
       <h2 id="ip-themes-title" className="ip-h2">
         研究持仓：主题与波动
       </h2>
+      <div className="ip-composition" data-testid="ip-composition">
+        <h3 className="ip-h3">研究持仓构成</h3>
+        {pricesPending ? (
+          <p className="ip-muted" role="status">正在载入收盘价…</p>
+        ) : composition.rows.length ? (
+          <>
+            <CompositionDonuts slices={composition.slices} />
+            <p className="ip-muted">
+              口径：
+              {composition.basis.market ? `${composition.basis.market} 条按现价市值（份额 × 最新收盘价，和组合跟踪同一份价格）` : ''}
+              {composition.basis.market && composition.basis.recorded ? '，' : ''}
+              {composition.basis.recorded ? `${composition.basis.recorded} 条按记录的金额（美元原币，或人民币市值按 1 美元 = ${usdCny ? usdCny.toFixed(4) : '—'} 元折算）` : ''}
+              。占比都是占研究持仓合计；低于 2% 的几类并成「其他」（现金单列）。
+              {composition.multi ? ' 标了多个主题的持仓，饼图只按第一个主题算，各片相加正好 100%；下面的主题表仍每个主题都算一次。' : ''}
+              {composition.skipped.length ? ` 没有金额、未计入：${composition.skipped.join('、')}。` : ''}
+            </p>
+          </>
+        ) : (
+          <p className="ip-muted">还没有可计算金额的研究持仓（记份额或金额后显示构成）。</p>
+        )}
+      </div>
       <p className="ip-muted">
         按每条研究持仓的「主题标签」分组。占投资资产 = 本主题金额 ÷（配置类别 + 研究持仓），应急备用金不算，与组合视图同一口径。
         {view.multiTagged ? ' 有持仓同时标了多个主题，它的金额在每个主题里都算一次，所以各主题占比相加会超过 100%。' : ''}
@@ -214,7 +225,7 @@ export function ThemeRiskView({ doc, active = true }: { doc: PlanDocument; activ
       <p className="ip-muted">
         波动 = 最近约一年（252 个交易日）日收益的标准差年化，用本站已有的美股复权收盘价；分档线：低于 {VOL_TIER_BOUNDS.mid * 100}% 为低、
         {VOL_TIER_BOUNDS.mid * 100}%–{VOL_TIER_BOUNDS.high * 100}% 为中、{VOL_TIER_BOUNDS.high * 100}% 及以上为超高。
-        本站没有价格数据的（港股、A 股、未收录的美股、加密资产与实物黄金白银等）显示「暂无」，不拿相似标的顶替。
+        比特币用本站的 BTC-USD 日线（7 天都有，按近 365 天年化）。本站没有价格数据的（港股、A 股、未收录的美股、比特币以外的加密资产、实物黄金白银等）显示「暂无」，不拿相似标的顶替。
         分档只描述过去一年的价格起伏，不预测未来，也不是买卖建议。
       </p>
     </section>

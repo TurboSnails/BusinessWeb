@@ -3,8 +3,10 @@ import type { CandidateItem } from '../candidates/validation'
 import {
   buildCompanyBook,
   buildResearchRows,
+  extractAllocField,
   IMPORT_LIMITS,
   NON_SECURITY_EXPOSURE,
+  parseAlloc,
   parseResearchPaste,
   parseSecurityCode,
   researchRowKey,
@@ -196,5 +198,67 @@ describe('buildResearchRows', () => {
     const out = buildResearchRows(r.lines, { includeDuplicates: false, room: 2, makeId: i => `research-${i}` })
     expect(out.rows).toHaveLength(2)
     expect(out.overflow.map(l => l.code)).toEqual(['00700'])
+  })
+})
+
+describe('行尾比例 / 金额', () => {
+  it('parseAlloc：15% → 1500 基点；$15000 / USD 15,000.5 / 15000 美元 → 美元金额；纯数字分不清', () => {
+    expect(parseAlloc('15%')).toEqual({ ok: true, alloc: { kind: 'weight', bps: 1500, text: '15%' } })
+    expect(parseAlloc('12.5 ％')).toMatchObject({ ok: true, alloc: { kind: 'weight', bps: 1250 } })
+    expect(parseAlloc('$15000')).toMatchObject({ ok: true, alloc: { kind: 'amount', usd: '15000.00' } })
+    expect(parseAlloc('USD 15,000.5')).toMatchObject({ ok: true, alloc: { kind: 'amount', usd: '15000.50' } })
+    expect(parseAlloc('15000 美元')).toMatchObject({ ok: true, alloc: { kind: 'amount', usd: '15000.00' } })
+    expect(parseAlloc('15')).toEqual({ ok: false, reason: 'ambiguous' })
+    expect(parseAlloc('120%')).toEqual({ ok: false, reason: 'invalid' })
+    expect(parseAlloc('0%')).toEqual({ ok: false, reason: 'invalid' })
+    expect(parseAlloc('$1,50,00')).toEqual({ ok: false, reason: 'invalid' })
+    expect(parseAlloc('$0')).toEqual({ ok: false, reason: 'invalid' })
+  })
+
+  it('extractAllocField：| 或 Tab 隔开的比例列被取出，其余原样交给 splitLine', () => {
+    expect(extractAllocField('MSFT 微软 | 云计算 | 15%')).toEqual({ rest: 'MSFT 微软 | 云计算 ', field: '15%' })
+    expect(extractAllocField('MSFT | $15000')).toEqual({ rest: 'MSFT ', field: '$15000' })
+    expect(extractAllocField('MSFT\t云计算\t15%')).toEqual({ rest: 'MSFT\t云计算', field: '15%' })
+    expect(extractAllocField('MSFT 微软 | 云计算')).toEqual({ rest: 'MSFT 微软 | 云计算', field: null })
+    expect(extractAllocField('MSFT 15%')).toEqual({ rest: 'MSFT 15%', field: null })
+  })
+
+  it('解析：比例 / 金额写进 alloc，主题不受影响；价格代码按 Yahoo 写法；BTC、BTC-USD 都是无代码的加密行并对到 BTC-USD 价格', () => {
+    const r = parseResearchPaste('MSFT 微软 | 云计算 | 40%\nBRK.B | $15000\nBTC | 加密 | 10%\nBTC-USD\n00700 | 互联网 | 5%\nAAPL | 消费 | 15', { companies: book })
+    const [msft, brk, btc, btcDup, hk, aapl] = r.lines
+    expect(msft).toMatchObject({ themes: ['云计算'], alloc: { kind: 'weight', bps: 4000 }, priceSymbol: 'MSFT' })
+    expect(brk).toMatchObject({ themes: [], alloc: { kind: 'amount', usd: '15000.00' }, priceSymbol: 'BRK-B' })
+    expect(btc).toMatchObject({ kind: 'crypto', code: null, alloc: { kind: 'weight', bps: 1000 }, priceSymbol: 'BTC-USD', themes: ['加密'] })
+    expect(btcDup).toMatchObject({ kind: 'crypto', status: 'repeat', priceSymbol: 'BTC-USD' })
+    expect(hk).toMatchObject({ venue: 'hk', priceSymbol: null, alloc: { bps: 500 } })
+    expect(aapl.alloc).toBeNull()
+    expect(aapl.themes).toEqual(['消费'])
+    expect(aapl.warnings.join()).toMatch(/看不出是比例还是金额/)
+    expect(parseResearchPaste('ETH | 加密 | 5%').lines[0]).toMatchObject({ kind: 'crypto', priceSymbol: null })
+  })
+
+  it('buildResearchRows：有建仓明细的行写 holding 与 mark，尾行（现金）在行数够时追加；能过计划文档校验', () => {
+    const r = parseResearchPaste('MSFT | 云计算 | 50%\n600519 | 消费', { companies: book })
+    const fx = { rate: '7.1', asOf: '2026-11-13', source: 'cfets-ccpr' as const }
+    const holding = { currency: 'USD' as const, amount: '400.00', cost: '400.00', shares: '1', fx }
+    const mark = { value: { currency: 'CNY' as const, amount: '2840.00' }, asOf: '2026-11-13', source: 'manual' as const, verifiedAt: '2026-11-14T00:00:00.000Z' }
+    const cash = {
+      label: '美元现金（建仓余数）',
+      mark: { ...mark, value: { currency: 'CNY' as const, amount: '710.00' } },
+      instrument: null,
+      candidateRef: null,
+      riskTags: ['现金'],
+      exposure: { currency: 'USD' as const, market: 'other' as const, sector: '现金' },
+      holding: { currency: 'USD' as const, amount: '100.00', cost: '100.00', shares: null, fx },
+    }
+    const out = buildResearchRows(r.lines, { includeDuplicates: false, room: 10, makeId: i => `research-${i}`, fills: new Map([[1, { holding, mark }]]), tail: [cash] })
+    expect(out.rows.map(x => x.label)).toEqual(['MSFT 微软', '600519 贵州茅台', '美元现金（建仓余数）'])
+    expect(out.rows[0]).toMatchObject({ holding, mark })
+    expect(out.rows[1].holding).toBeNull()
+    expect(out.rows[2].id).toBe('research-2')
+    const doc = { ...createEmptyPlan('2026-11-14T00:00:00.000Z', 'p'), research: out.rows }
+    expect(parsePlanDocument(doc, '2026-11-14').ok).toBe(true)
+    const tight = buildResearchRows(r.lines, { includeDuplicates: false, room: 2, makeId: i => `r-${i}`, tail: [cash] })
+    expect(tight.rows).toHaveLength(2)
   })
 })

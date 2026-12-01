@@ -13,6 +13,7 @@ import { MigrationPreviewPanel } from '../features/investment-plan/components/Mi
 import { PlanWizard } from '../features/investment-plan/components/PlanWizard'
 import { PortfolioView } from '../features/investment-plan/components/PortfolioView'
 import { ThemeRiskView } from '../features/investment-plan/components/ThemeRiskView'
+import { ModelTrackingView } from '../features/investment-plan/components/ModelTrackingView'
 import { loadLocal as loadLocalCandidates } from '../features/candidates/store'
 import { ReviewFlow } from '../features/investment-plan/components/ReviewFlow'
 import { peekStartReview } from '../features/investment-plan/migration'
@@ -75,6 +76,7 @@ export default function MyPlan(): JSX.Element {
   const [candidates] = useState(loadLocalCandidates)
   // 打开时才算（波动要拉价格文件）
   const [themesOpen, setThemesOpen] = useState(false)
+  const [trackOpen, setTrackOpen] = useState(false)
 
   const ownerSynced = useMemo(() => {
     if (!storage) return false
@@ -409,6 +411,10 @@ export default function MyPlan(): JSX.Element {
           <details className="ip-details" onToggle={e => setThemesOpen(e.currentTarget.open)}>
             <summary>研究持仓：主题与波动</summary>
             {themesOpen && <ThemeRiskView doc={snapshot.document} />}
+          </details>
+          <details className="ip-details" onToggle={e => setTrackOpen(e.currentTarget.open)}>
+            <summary>组合跟踪：对比 QQQ / SPY</summary>
+            {trackOpen && <ModelTrackingView doc={snapshot.document} />}
           </details>
           <details className="ip-details">
             <summary>检查日与定投备忘</summary>

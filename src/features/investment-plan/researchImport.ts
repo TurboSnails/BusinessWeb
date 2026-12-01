@@ -1,11 +1,13 @@
 // 研究持仓批量添加：把粘贴的清单（每行「代码 名称 | 主题」）解析成预览行，确认后再生成 ResearchPosition。
 // 纯函数，不读写存储；公司库（company-index.json）与本机候选池由调用方传入，只用来核对代码、补名称和自动关联候选。
-// 金额一律留空（用户照常逐条填）；非证券（比特币等加密资产、没给代码的黄金 / 白银）记成 instrument: null 的研究行。
+// 金额默认留空（用户照常逐条填）；行尾可加一列比例（15%）或美元金额（$15000），配合「总资金 + 建仓日」按收盘价算股数
+// （算法见 modelPortfolio.ts）。非证券（比特币等加密资产、没给代码的黄金 / 白银）记成 instrument: null 的研究行。
 import { findCandidate } from '../candidates/identity'
 import type { CandidateItem } from '../candidates/validation'
 import { legacyUsCode, normalizeHkCode, normalizeUsTicker, toHalfWidth } from '../../../scripts/lib/security-id.mjs'
 import { candidateVenue } from './exposure'
-import type { CandidateRefMarket, Exposure, ResearchPosition, Venue } from './types'
+import { normalizeYuanInput, percentToBps, type Yuan } from './money'
+import type { CandidateRefMarket, Exposure, Holding, Mark, ResearchPosition, Venue } from './types'
 
 /** 与 company-index.json 的条目同形（只用到代码、名称、市场、行业） */
 export type CompanyRef = { c: string; n: string; m: CandidateRefMarket; s?: string }
@@ -13,6 +15,9 @@ export type CompanyRef = { c: string; n: string; m: CandidateRefMarket; s?: stri
 export type ImportKind = 'security' | 'crypto' | 'gold' | 'silver'
 /** new：会添加；duplicate：和已有研究持仓重复（默认跳过）；repeat：清单里前面已出现过（总是跳过）；error：没认出来 */
 export type ImportStatus = 'new' | 'duplicate' | 'repeat' | 'error'
+
+/** 行尾的建仓比例或美元金额（可选）。weight：基点（15% = 1500）；amount：美元，两位小数 */
+export type ImportAlloc = { kind: 'weight'; bps: number; text: string } | { kind: 'amount'; usd: Yuan; text: string }
 
 export type ImportLine = {
   /** 原文第几行（从 1 起） */
@@ -36,6 +41,10 @@ export type ImportLine = {
   /** 为了满足校验上限做过的改动（截断主题 / 标签等） */
   adjustments: string[]
   error: string | null
+  /** 行尾写的比例 / 金额；没写为 null */
+  alloc: ImportAlloc | null
+  /** 本站价格文件的代码（美股按 Yahoo 写法；比特币 → BTC-USD）；没有价格来源为 null */
+  priceSymbol: string | null
 }
 
 export const IMPORT_LIMITS = {
@@ -54,6 +63,10 @@ const CRYPTO_NAMES: { re: RegExp; symbol: string }[] = [
   { re: /以太坊|以太币|ethereum/i, symbol: 'ETH' },
 ]
 const CRYPTO_GENERIC = /加密货币|加密资产|数字货币|虚拟货币|crypto/i
+/** BTC-USD / BTCUSDT 这类交易对写法 → 币种 */
+const CRYPTO_PAIR = /^(BTC|ETH|SOL|BNB|XRP|DOGE|ADA)[-/]?USDT?$/
+/** 有价格文件的加密资产（portfolio-prices 里的代码）；其余加密资产没有价格 */
+export const CRYPTO_PRICE_SYMBOL: Readonly<Record<string, string>> = { BTC: 'BTC-USD' }
 const GOLD_RE = /黄金|金条|实物金|积存金|^gold$|^xau$|au9999/i
 const SILVER_RE = /白银|银条|实物银|^silver$|^xag$/i
 
@@ -105,6 +118,8 @@ function nonSecurityOf(text: string): { kind: Exclude<ImportKind, 'security'>; k
   if (!t) return null
   const up = t.toUpperCase()
   if (CRYPTO_TICKERS.has(up)) return { kind: 'crypto', key: `crypto:${up}` }
+  const pair = CRYPTO_PAIR.exec(up)
+  if (pair) return { kind: 'crypto', key: `crypto:${pair[1]}` }
   for (const c of CRYPTO_NAMES) if (c.re.test(t)) return { kind: 'crypto', key: `crypto:${c.symbol}` }
   if (CRYPTO_GENERIC.test(t)) return { kind: 'crypto', key: `crypto:${t}` }
   if (GOLD_RE.test(t)) return { kind: 'gold', key: 'gold' }
@@ -113,7 +128,7 @@ function nonSecurityOf(text: string): { kind: Exclude<ImportKind, 'security'>; k
 }
 
 /** 整段名称（可能是「BTC 比特币」）里任一词认出非证券就算 */
-function nonSecurityOfText(text: string): { kind: Exclude<ImportKind, 'security'>; key: string } | null {
+export function nonSecurityOfText(text: string): { kind: Exclude<ImportKind, 'security'>; key: string } | null {
   const whole = nonSecurityOf(text)
   if (whole) return whole
   for (const tok of text.split(/\s+/)) {
@@ -182,6 +197,48 @@ function clampLabel(label: string, adjustments: string[]): string {
   return label.slice(0, IMPORT_LIMITS.labelMax).trim()
 }
 
+const ALLOC_LIKE = /^(?:US\$|USD|\$)?\s*[\d,]+(?:\.\d+)?\s*(?:%|USD|美元)?$/i
+
+/**
+ * 解析行尾的比例 / 金额：15%、12.5%；$15000、$15,000.50、USD 15000、15000 美元。
+ * 纯数字（没有 % 或 $）分不清是比例还是金额，返回 ambiguous，由调用方提示。
+ */
+export function parseAlloc(field: string): { ok: true; alloc: ImportAlloc } | { ok: false; reason: 'ambiguous' | 'invalid' } {
+  const text = toHalfWidth(field).trim()
+  const compact = text.replace(/\s+/g, '')
+  if (compact.endsWith('%')) {
+    const r = percentToBps(compact.slice(0, -1))
+    if (!r.ok || r.bps <= 0) return { ok: false, reason: 'invalid' }
+    return { ok: true, alloc: { kind: 'weight', bps: r.bps, text } }
+  }
+  const m = /^(US\$|USD|\$)?([\d,]+(?:\.\d+)?)(USD|美元)?$/i.exec(compact)
+  if (!m) return { ok: false, reason: 'invalid' }
+  if (!m[1] && !m[3]) return { ok: false, reason: 'ambiguous' }
+  const digits = m[2]
+  if (digits.includes(',') && !/^\d{1,3}(,\d{3})*(\.\d+)?$/.test(digits)) return { ok: false, reason: 'invalid' }
+  const usd = normalizeYuanInput(digits.replace(/,/g, ''))
+  if (!usd || usd === '0.00') return { ok: false, reason: 'invalid' }
+  return { ok: true, alloc: { kind: 'amount', usd, text } }
+}
+
+/**
+ * 从一行里取出比例 / 金额那一列（| 或 Tab 隔开的某一列，通常是最后一列），返回去掉这一列后的原文。
+ * 只看第一列之后的列，免得把代码当成金额。
+ */
+export function extractAllocField(raw: string): { rest: string; field: string | null } {
+  const bar = /[|｜]/.test(raw)
+  if (!bar && !raw.includes('\t')) return { rest: raw, field: null }
+  const parts = raw.split(bar ? /[|｜]/ : '\t')
+  for (let i = parts.length - 1; i >= 1; i--) {
+    if (ALLOC_LIKE.test(toHalfWidth(parts[i]).trim())) {
+      const field = parts[i].trim()
+      const rest = [...parts.slice(0, i), ...parts.slice(i + 1)].join(bar ? '|' : '\t')
+      return { rest, field }
+    }
+  }
+  return { rest: raw, field: null }
+}
+
 /** 一行 → 左边（代码 + 名称）与右边（主题）。主题用 | 或全角｜分隔，也可以用 Tab（最后一列是主题） */
 export function splitLine(raw: string): { left: string; right: string } {
   const bar = raw.search(/[|｜]/)
@@ -228,6 +285,8 @@ const blankLine = (line: number, raw: string): ImportLine => ({
   warnings: [],
   adjustments: [],
   error: null,
+  alloc: null,
+  priceSymbol: null,
 })
 
 /** 解析整段粘贴文本。空行、# 或 // 开头的注释行忽略。 */
@@ -247,7 +306,18 @@ export function parseResearchPaste(text: string, ctx: ParseContext = {}): ParseR
       continue
     }
     const out = blankLine(i + 1, trimmed)
-    const { left, right } = splitLine(raw)
+    const { rest, field } = extractAllocField(raw)
+    if (field !== null) {
+      const a = parseAlloc(field)
+      if (a.ok) out.alloc = a.alloc
+      else
+        out.warnings.push(
+          a.reason === 'ambiguous'
+            ? `「${field}」看不出是比例还是金额：比例写 15%，美元金额写 $15000；这一列已忽略`
+            : `「${field}」不是有效的比例（0.01%–100%，最多两位小数）或美元金额；这一列已忽略`,
+        )
+    }
+    const { left, right } = splitLine(rest)
     out.themes = cleanTags(right, out.adjustments)
     const tokens = toHalfWidth(left).split(/\s+/).filter(Boolean)
     if (!tokens.length) {
@@ -293,6 +363,7 @@ export function parseResearchPaste(text: string, ctx: ParseContext = {}): ParseR
       out.nameSource = 'input'
       out.label = clampLabel(text0, out.adjustments)
       out.exposure = { ...NON_SECURITY_EXPOSURE[nonSec.kind] }
+      out.priceSymbol = nonSec.kind === 'crypto' ? CRYPTO_PRICE_SYMBOL[nonSec.key.slice('crypto:'.length)] ?? null : null
       out.status = 'new'
       if (existingKeys.has(nonSec.key)) {
         out.status = 'duplicate'
@@ -321,6 +392,7 @@ export function parseResearchPaste(text: string, ctx: ParseContext = {}): ParseR
     out.name = inputName || company?.n || null
     out.nameSource = inputName ? 'input' : company ? 'company' : null
     out.label = clampLabel(out.name ? `${parsed.code} ${out.name}` : parsed.code, out.adjustments)
+    out.priceSymbol = parsed.venue === 'us' ? parsed.code.toUpperCase().replace(/\./g, '-') : null
     if (companies && !company) out.warnings.push('公司库里没有这个代码（ETF、未收录的公司都会这样），名称和行业请自己核对')
     if (company && inputName && !sameName(inputName, company.n)) out.warnings.push(`公司库里这个代码是「${company.n}」，请确认代码没写错`)
     const candidate = ctx.candidates?.length
@@ -342,12 +414,19 @@ export function parseResearchPaste(text: string, ctx: ParseContext = {}): ParseR
   return { lines, truncatedLines }
 }
 
+/** 按比例 / 金额算好的建仓明细（原币持仓 + 人民币市值），按原文行号对应 */
+export type ImportFill = { holding: Holding; mark: Mark }
+
 export type BuildOptions = {
   /** 和已有研究持仓重复的也添加 */
   includeDuplicates: boolean
   /** 还能加几行（200 − 配置类别 − 研究持仓） */
   room: number
   makeId: (index: number) => string
+  /** 行号 → 建仓明细；没有的行金额留空 */
+  fills?: ReadonlyMap<number, ImportFill>
+  /** 跟在清单后面添加的行（建仓剩余的现金）；行数不够时不加 */
+  tail?: readonly Omit<ResearchPosition, 'id'>[]
 }
 
 export type BuildResult = { rows: ResearchPosition[]; selected: ImportLine[]; overflow: ImportLine[] }
@@ -362,15 +441,22 @@ export function buildResearchRows(lines: readonly ImportLine[], opts: BuildOptio
   const room = Math.max(0, opts.room)
   const selected = wanted.slice(0, room)
   const overflow = wanted.slice(room)
-  const rows = selected.map((l, i): ResearchPosition => ({
-    id: opts.makeId(i),
-    label: l.label,
-    mark: { value: null, asOf: null, source: 'manual', verifiedAt: null },
-    instrument: l.kind === 'security' && l.venue && l.code ? { market: l.venue, code: l.code } : null,
-    candidateRef: l.candidateRef,
-    riskTags: [...l.themes],
-    exposure: { ...l.exposure },
-    holding: null,
-  }))
+  const rows = selected.map((l, i): ResearchPosition => {
+    const fill = opts.fills?.get(l.line)
+    return {
+      id: opts.makeId(i),
+      label: l.label,
+      mark: fill ? { ...fill.mark } : { value: null, asOf: null, source: 'manual', verifiedAt: null },
+      instrument: l.kind === 'security' && l.venue && l.code ? { market: l.venue, code: l.code } : null,
+      candidateRef: l.candidateRef,
+      riskTags: [...l.themes],
+      exposure: { ...l.exposure },
+      holding: fill ? { ...fill.holding } : null,
+    }
+  })
+  for (const t of opts.tail ?? []) {
+    if (rows.length >= room) break
+    rows.push({ ...t, id: opts.makeId(rows.length) })
+  }
   return { rows, selected, overflow }
 }

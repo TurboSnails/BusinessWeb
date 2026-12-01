@@ -1,0 +1,37 @@
+// 组件测试共用的虚构价格与汇率（不对应真实行情）
+import type { PriceSeries } from '../modelPortfolio'
+
+export const DAY0 = '2026-11-25'
+export const DAY1 = '2026-11-26'
+export const DAY = '2026-11-27'
+const ser = (vals: [number, number, number]): PriceSeries => ({ dates: [DAY0, DAY1, DAY], adjClose: [...vals] })
+
+export const TEST_BOOK: Record<string, PriceSeries> = {
+  MSFT: ser([400, 405, 412.35]),
+  GOOGL: ser([170, 175, 180.5]),
+  GLD: ser([250, 249, 250.1]),
+  'BTC-USD': { dates: [DAY0, DAY1, DAY, '2026-11-28'], adjClose: [90000, 92000, 95123.4, 96000] },
+  QQQ: ser([500, 505, 510]),
+  SPY: ser([600, 603, 606]),
+}
+export const TEST_NAMES: Record<string, string> = { MSFT: '微软', GOOGL: '谷歌 A', GLD: 'SPDR 黄金 ETF', 'BTC-USD': '比特币（美元计价）', QQQ: 'Invesco 纳指 100 ETF', SPY: 'SPDR 标普 500 ETF' }
+
+export const priceDataMock = {
+  loadPriceIndex: async () => ({
+    schemaVersion: 1,
+    generatedAt: '',
+    items: Object.entries(TEST_NAMES).map(([symbol, name]) => ({ symbol, name })),
+  }),
+  loadPriceBook: async (symbols: string[]) => {
+    const s = symbols[0]
+    if (!TEST_BOOK[s]) throw new Error('missing')
+    return { [s]: TEST_BOOK[s] }
+  },
+}
+
+export const TEST_FX = {
+  base: 'CNY' as const,
+  date: DAY,
+  rates: { USD: { cny: 7.1, date: DAY, source: 'cfets-ccpr' as const } },
+  history: { dates: [DAY0, DAY1, DAY], series: { USD: [7.1, 7.1, 7.1] } },
+}

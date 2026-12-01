@@ -273,6 +273,177 @@
 .investment-plan .ip-stack-table { overflow-wrap: break-word; }
 .investment-plan .ip-stack-table .ip-code { white-space: nowrap; }
 
+/* 批量添加：建仓参数（总资金、建仓日）与合计 */
+.investment-plan .ip-import-alloc { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.investment-plan .ip-import-alloc .ip-field { flex: 1 1 12em; min-width: 0; }
+.investment-plan .ip-import-sum { margin: 4px 0 8px; }
+.investment-plan .ip-import-sum p { margin: 4px 0; }
+.investment-plan .ip-num-cell { font-variant-numeric: tabular-nums; }
+
+/* 分类配色（饼图）：全站变量轮换；现金 / 其他 / 暂无用中性灰 */
+.investment-plan {
+  --ip-cat-1: var(--accent);
+  --ip-cat-2: var(--accent-warm);
+  --ip-cat-3: var(--system-yellow);
+  --ip-cat-4: var(--system-teal);
+  --ip-cat-5: var(--system-purple);
+  --ip-cat-6: var(--up);
+  --ip-cat-7: var(--system-cyan);
+  --ip-cat-8: var(--accent-ink);
+  --ip-cat-cash: var(--system-gray2);
+  --ip-cat-other: var(--system-gray);
+  --ip-cat-none: var(--system-gray3);
+}
+.investment-plan .ip-cat--1 { --ip-cat: var(--ip-cat-1); }
+.investment-plan .ip-cat--2 { --ip-cat: var(--ip-cat-2); }
+.investment-plan .ip-cat--3 { --ip-cat: var(--ip-cat-3); }
+.investment-plan .ip-cat--4 { --ip-cat: var(--ip-cat-4); }
+.investment-plan .ip-cat--5 { --ip-cat: var(--ip-cat-5); }
+.investment-plan .ip-cat--6 { --ip-cat: var(--ip-cat-6); }
+.investment-plan .ip-cat--7 { --ip-cat: var(--ip-cat-7); }
+.investment-plan .ip-cat--8 { --ip-cat: var(--ip-cat-8); }
+.investment-plan .ip-cat--cash { --ip-cat: var(--ip-cat-cash); }
+.investment-plan .ip-cat--other { --ip-cat: var(--ip-cat-other); }
+.investment-plan .ip-cat--none { --ip-cat: var(--ip-cat-none); }
+
+/* 研究持仓构成：三个环形图，宽屏并排、窄屏上下排 */
+.investment-plan .ip-composition { margin: 0 0 12px; }
+.investment-plan .ip-composition .ip-h3 { margin-top: 4px; }
+.investment-plan .ip-donuts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13.5em, 1fr)); gap: 12px; margin: 8px 0; }
+.investment-plan .ip-donut { margin: 0; padding: 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); min-width: 0; }
+.investment-plan .ip-donut__title { font-weight: 650; margin-bottom: 6px; }
+.investment-plan .ip-donut__body { display: grid; gap: 8px; justify-items: center; }
+.investment-plan .ip-donut__svg { width: 150px; height: 150px; display: block; }
+.investment-plan .ip-donut__arc { fill: var(--ip-cat); stroke: var(--bg-card); stroke-width: 1.5; transition: opacity 0.15s; cursor: pointer; }
+.investment-plan .ip-donut__arc[data-dim='true'] { opacity: 0.25; }
+.investment-plan .ip-donut__center { fill: var(--text-primary); font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.investment-plan .ip-donut__center-sub { fill: var(--text-secondary); font-size: 11px; }
+.investment-plan .ip-donut__legend { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 2px; }
+.investment-plan .ip-donut__item {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto auto;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.84rem;
+  text-align: left;
+  cursor: pointer;
+}
+.investment-plan .ip-donut__item:hover,
+.investment-plan .ip-donut__item[aria-pressed='true'] { background: var(--accent-soft); }
+.investment-plan .ip-donut__item:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.investment-plan .ip-donut__item[data-dim='true'] { opacity: 0.55; }
+.investment-plan .ip-donut__swatch { width: 12px; height: 12px; border-radius: 3px; background: var(--ip-cat); }
+.investment-plan .ip-donut__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.investment-plan .ip-donut__usd { color: var(--text-secondary); }
+@media (prefers-reduced-motion: reduce) {
+  .investment-plan .ip-donut__arc { transition: none; }
+}
+
+/* 组合跟踪 */
+.investment-plan .ip-track { margin: 4px 0; --ip-line-portfolio: var(--accent); --ip-line-qqq: var(--accent-warm); --ip-line-spy: var(--system-gray); }
+.investment-plan .ip-track-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; }
+.investment-plan .ip-track-controls .ip-field { margin: 6px 0; }
+.investment-plan .ip-seg { display: inline-flex; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; margin: 6px 0; }
+.investment-plan .ip-seg button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.investment-plan .ip-seg button + button { border-left: 1px solid var(--border-subtle); }
+.investment-plan .ip-seg button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 650; }
+.investment-plan .ip-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.investment-plan .ip-track-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5em, 1fr)); gap: 8px; margin: 10px 0; }
+.investment-plan .ip-track-card { display: grid; gap: 2px; padding: 8px 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); min-width: 0; }
+.investment-plan .ip-track-card span { color: var(--text-secondary); font-size: 0.82rem; }
+.investment-plan .ip-track-card strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.investment-plan .ip-track-card small { color: var(--text-secondary); font-size: 0.78rem; line-height: 1.5; }
+.investment-plan .ip-track-card .is-up { color: var(--up-ink); }
+.investment-plan .ip-track-card .is-down { color: var(--down-ink); }
+.investment-plan .ip-track-chart { margin: 8px 0 0; }
+.investment-plan .ip-track-plot { position: relative; min-width: 0; }
+.investment-plan .ip-track-plot svg { display: block; overflow: visible; touch-action: pan-y; cursor: crosshair; }
+.investment-plan .ip-track-plot svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.investment-plan .ip-chart-grid { stroke: var(--border-subtle); stroke-width: 1; }
+.investment-plan .ip-chart-tick { fill: var(--text-secondary); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.investment-plan .ip-track-line { fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.investment-plan .ip-track-line--portfolio { stroke: var(--ip-line-portfolio); stroke-width: 2.2; }
+.investment-plan .ip-track-line--QQQ { stroke: var(--ip-line-qqq); }
+.investment-plan .ip-track-line--SPY { stroke: var(--ip-line-spy); stroke-dasharray: 5 4; }
+.investment-plan .ip-track-cursor { stroke: var(--text-secondary); stroke-width: 1; }
+.investment-plan .ip-track-dot { stroke: var(--bg-card); stroke-width: 1.5; }
+.investment-plan .ip-track-dot--portfolio { fill: var(--ip-line-portfolio); }
+.investment-plan .ip-track-dot--QQQ { fill: var(--ip-line-qqq); }
+.investment-plan .ip-track-dot--SPY { fill: var(--ip-line-spy); }
+.investment-plan .ip-track-tip {
+  position: absolute;
+  top: 8px;
+  left: var(--ip-tip-x, 50%);
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  width: max-content;
+  max-width: min(250px, 70%);
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transform: translateX(12px);
+}
+.investment-plan .ip-track-tip[data-side='left'] { transform: translateX(calc(-100% - 12px)); }
+.investment-plan .ip-track-tip time { font-weight: 700; }
+.investment-plan .ip-track-read { display: block; }
+.investment-plan .ip-track-read::before,
+.investment-plan .ip-track-legend li::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  margin: 0 6px 3px 0;
+  border-radius: 2px;
+  background: var(--ip-line);
+}
+.investment-plan [data-series='portfolio'] { --ip-line: var(--ip-line-portfolio); }
+.investment-plan [data-series='QQQ'] { --ip-line: var(--ip-line-qqq); }
+.investment-plan [data-series='SPY'] { --ip-line: var(--ip-line-spy); }
+.investment-plan .ip-track-readout { margin: 4px 0; font-size: 0.84rem; display: flex; flex-wrap: wrap; gap: 4px 12px; font-variant-numeric: tabular-nums; }
+.investment-plan .ip-track-readout .ip-track-read { display: inline; }
+.investment-plan .ip-track-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 0.84rem; color: var(--text-secondary); }
+.investment-plan .ip-track-table td.is-up { color: var(--up-ink); }
+.investment-plan .ip-track-table td.is-down { color: var(--down-ink); }
+.investment-plan .ip-sort {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.investment-plan .ip-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .investment-plan .ip-track-tip { max-width: 62%; font-size: 0.72rem; }
+}
+
 /* 窄屏：预览表、主题表、波动表改成一行一张卡片，列名放在每格前面 */
 @media (max-width: 640px) {
   .investment-plan .ip-stack-table,
