@@ -46,6 +46,31 @@ const doc = (): PlanDocument => ({
 })
 
 describe('ModelTrackingView', () => {
+  it('给了档位：多一列「档位」并默认按档排序，占比下写目标、偏离大的标出；点档位卡片只看这一档，选主题会清掉档位筛选', async () => {
+    // MSFT 目标 20%（实际约 28%，偏离大）、BTC 目标 65%
+    const tiers = { m: { tier: 2, label: '第二档', target: 20 }, b: { tier: 1, label: '第一档', target: 65 } }
+    render(<ModelTrackingView doc={doc()} tiers={tiers} />)
+    await screen.findByTestId('ip-track-summary')
+    const table = screen.getByTestId('ip-holdings-table')
+    expect(within(table).getByRole('columnheader', { name: /档位/ }).getAttribute('aria-sort')).toBe('ascending')
+    const codes = within(table).getAllByRole('rowheader').map(h => h.textContent)
+    expect(codes[0]).toContain('BTC')
+    expect(codes[1]).toContain('MSFT')
+    const msftRow = within(table).getAllByRole('row').find(row => row.textContent?.includes('MSFT'))!
+    expect(msftRow.querySelector('.ip-target.is-drift')?.textContent).toMatch(/目标 20% ↑/)
+
+    const strip = screen.getByTestId('ip-tiers')
+    const first = within(strip).getByRole('button', { name: /第一档/ })
+    fireEvent.click(first)
+    expect(first.getAttribute('aria-pressed')).toBe('true')
+    expect(within(table).getAllByRole('rowheader').map(h => h.textContent).join()).not.toContain('MSFT')
+    expect(within(table).getByText(/「第一档」小计/)).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: /^云/ }))
+    expect(first.getAttribute('aria-pressed')).toBe('false')
+    expect(within(table).getAllByRole('rowheader').map(h => h.textContent).join()).toContain('MSFT')
+  })
+
   it('没有记份额的研究持仓时给出指引', () => {
     render(<ModelTrackingView doc={createEmptyPlan(NOW, 'p')} />)
     expect(screen.getByRole('status').textContent).toContain('还没有记了份额的研究持仓')

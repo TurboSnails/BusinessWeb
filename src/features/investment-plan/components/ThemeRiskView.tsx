@@ -71,6 +71,12 @@ export function ThemeRiskView({
       for (const s of symbols) bySymbol[s] = readingFromSeries(prices.book[s], isCalendarDaySymbol(s))
     return { status: prices.status === 'done' || prices.status === 'error' ? 'done' : 'loading', bySymbol }
   }, [prices, symbols])
+  // 波动表的「截至」日期：大多数持仓相同，写在表头一次；个别日期不同的才在那一格单独注明
+  const volAsOf = useMemo(() => {
+    const count = new Map<string, number>()
+    for (const r of Object.values(vol.bySymbol)) if (r.state === 'ok') count.set(r.asOf, (count.get(r.asOf) ?? 0) + 1)
+    return [...count.entries()].sort((x, y) => y[1] - x[1] || y[0].localeCompare(x[0]))[0]?.[0] ?? null
+  }, [vol.bySymbol])
 
   // 构成饼图：份额 × 最新收盘价 → 记录的美元金额 → 人民币市值按美元汇率折算
   const lastPrices = useMemo(() => {
@@ -332,7 +338,10 @@ export function ThemeRiskView({
 
       <div className="ip-table-wrap">
         <table className="ip-table ip-vol-table ip-stack-table">
-          <caption>每条持仓的历史波动</caption>
+          <caption>
+            每条持仓的历史波动
+            {volAsOf ? <span className="ip-caption-note">截至 {volAsOf}</span> : null}
+          </caption>
           <thead>
             <tr>
               <th scope="col">持仓</th>
@@ -353,7 +362,7 @@ export function ThemeRiskView({
                   <td data-label="主题">{p.tags.length ? p.tags.join('、') : <span className="ip-muted">未标</span>}</td>
                   <td className="ip-num" data-label={usdMode ? '占组合' : '占投资资产'}>{positionShare(p)}</td>
                   <td className="ip-num" data-label="近一年波动">
-                    {loading ? '载入中…' : r?.state === 'ok' ? `${(r.vol * 100).toFixed(1)}%（截至 ${r.asOf}）` : '暂无'}
+                    {loading ? '载入中…' : r?.state === 'ok' ? `${(r.vol * 100).toFixed(1)}%${r.asOf !== volAsOf ? `（截至 ${r.asOf}）` : ''}` : '暂无'}
                   </td>
                   <td className={r?.state === 'ok' ? `ip-tier ip-tier--${r.tier}` : 'ip-tier'} data-label="波动分档">
                     {loading ? '—' : r?.state === 'ok' ? VOL_TIER_LABEL[r.tier] : '暂无'}

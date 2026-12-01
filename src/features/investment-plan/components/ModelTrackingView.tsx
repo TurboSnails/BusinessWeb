@@ -15,9 +15,10 @@ const usd = (v: number, digits = 0): string =>
 const signedUsd = (v: number): string => (Math.abs(v) < 0.5 ? '$0' : `${v > 0 ? '+' : ''}${usd(v)}`)
 const tone = (v: number | null | undefined): string | undefined => (v === null || v === undefined || Math.abs(v) < 1e-9 ? undefined : v > 0 ? 'is-up' : 'is-down')
 
-type SortKey = 'label' | 'theme' | 'shares' | 'costPrice' | 'price' | 'value' | 'weight' | 'ret' | 'contrib'
+type SortKey = 'label' | 'tier' | 'theme' | 'shares' | 'costPrice' | 'price' | 'value' | 'weight' | 'ret' | 'contrib'
 const COLUMNS: { key: SortKey; label: string; full: string; num: boolean }[] = [
   { key: 'label', label: '持仓', full: '持仓', num: false },
+  { key: 'tier', label: '档位', full: '档位（目标占比）', num: false },
   { key: 'theme', label: '主题', full: '主题', num: false },
   { key: 'shares', label: '股数', full: '股数', num: true },
   { key: 'costPrice', label: '成本价', full: '成本价', num: true },
@@ -27,10 +28,16 @@ const COLUMNS: { key: SortKey; label: string; full: string; num: boolean }[] = [
   { key: 'ret', label: '收益', full: '收益', num: true },
   { key: 'contrib', label: '贡献', full: '贡献（百分点）', num: true },
 ]
+/** 仓位档位（作者持仓才有）：行 id → 第几档、档名、目标占比（%） */
+export type TierInfo = { tier: number; label: string; target: number }
+/** 实际占比离目标超过这么多个百分点就提示 */
+const DRIFT_ALERT_PTS = 1.5
 const SERIES_LABEL: Record<string, string> = { portfolio: '我的组合', QQQ: 'QQQ', SPY: 'SPY' }
 
-function sortValue(r: HoldingRow, key: SortKey): number | string | null {
+function sortValue(r: HoldingRow, key: SortKey, tiers?: Record<string, TierInfo>): number | string | null {
   switch (key) {
+    case 'tier':
+      return tiers?.[r.id] ? tiers[r.id].tier : null
     case 'label':
       return r.code ?? r.name
     case 'theme':
@@ -42,12 +49,14 @@ function sortValue(r: HoldingRow, key: SortKey): number | string | null {
   }
 }
 
-function compareRows(a: HoldingRow, b: HoldingRow, key: SortKey, dir: 1 | -1): number {
-  const x = sortValue(a, key)
-  const y = sortValue(b, key)
+function compareRows(a: HoldingRow, b: HoldingRow, key: SortKey, dir: 1 | -1, tiers?: Record<string, TierInfo>): number {
+  const x = sortValue(a, key, tiers)
+  const y = sortValue(b, key, tiers)
   // 空值总在最后
   if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1
   if (typeof x === 'string' || typeof y === 'string') return String(x).localeCompare(String(y), 'zh') * dir
+  // 同档按市值从大到小
+  if (key === 'tier' && x === y) return (b.value ?? 0) - (a.value ?? 0)
   return (x - y) * dir
 }
 
@@ -56,13 +65,18 @@ export function ModelTrackingView({
   active = true,
   themeFilter,
   onThemeFilter,
+  tiers: tiersProp,
 }: {
   doc: PlanDocument
   active?: boolean
   /** 受控的主题筛选（null = 全部）；不传则组件自己管 */
   themeFilter?: string | null
   onThemeFilter?: (theme: string | null) => void
+  /** 仓位档位（作者持仓）：给了就多一列「档位」、一排档位概览，默认按档位排序 */
+  tiers?: Record<string, TierInfo>
 }): JSX.Element {
+  // 空的档位表当作没有档位
+  const tiers = tiersProp && Object.keys(tiersProp).length > 0 ? tiersProp : undefined
   const inputs = useMemo(() => trackInputs(doc.research), [doc.research])
   const symbols = useMemo(
     () => (inputs.positions.length ? [...inputs.positions.map(p => p.symbol).filter((s): s is string => !!s), ...BENCHMARKS] : []),
@@ -71,10 +85,21 @@ export function ModelTrackingView({
   const prices = usePriceData(symbols, active)
   const [startInput, setStartInput] = useState('')
   const [mode, setMode] = useState<'usd' | 'index'>('index')
-  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: 'value', dir: -1 })
+  const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>(tiers ? { key: 'tier', dir: 1 } : { key: 'value', dir: -1 })
   const [ownFilter, setOwnFilter] = useState<string | null>(null)
+  const [tierFilter, setTierFilter] = useState<number | null>(null)
   const filter = themeFilter !== undefined ? themeFilter : ownFilter
-  const setFilter = onThemeFilter ?? setOwnFilter
+  const setThemeOnly = onThemeFilter ?? setOwnFilter
+  // 主题筛选和档位筛选二选一：选了一个就清掉另一个
+  const setFilter = (t: string | null): void => {
+    setThemeOnly(t)
+    if (t !== null) setTierFilter(null)
+  }
+  const pickTier = (t: number | null): void => {
+    setTierFilter(t)
+    if (t !== null) setThemeOnly(null)
+  }
+  const columns = tiers ? COLUMNS : COLUMNS.filter(c => c.key !== 'tier')
 
   const result = useMemo(
     () => (prices.status === 'done' ? computeTracking({ positions: inputs.positions, cashUsd: inputs.cashUsd, book: prices.book, start: startInput || null }) : null),
@@ -203,11 +228,35 @@ export function ModelTrackingView({
     }
   const themeList = [...themeTotals.entries()].sort((a, b) => Number(a[1].cash) - Number(b[1].cash) || b[1].value - a[1].value)
   const activeFilter = filter && themeTotals.has(filter) ? filter : null
-  const visible = activeFilter ? holdings.filter(r => r.themes.includes(activeFilter)) : holdings
-  const sorted = [...visible.filter(r => !r.cash).sort((a, b) => compareRows(a, b, sort.key, sort.dir)), ...visible.filter(r => r.cash)]
+  // 档位概览：按档汇总目标与实际占比
+  const tierGroups = tiers
+    ? (() => {
+        const m = new Map<number, { tier: number; label: string; rows: { code: string; target: number; weight: number | null }[]; target: number; weight: number }>()
+        for (const r of holdings) {
+          const t = tiers[r.id]
+          if (!t) continue
+          const g = m.get(t.tier) ?? { tier: t.tier, label: t.label, rows: [], target: 0, weight: 0 }
+          g.rows.push({ code: r.code ?? r.name, target: t.target, weight: r.weight })
+          g.target += t.target
+          g.weight += (r.weight ?? 0) * 100
+          m.set(t.tier, g)
+        }
+        return [...m.values()].sort((a, b) => a.tier - b.tier)
+      })()
+    : []
+  // 外面（主题表、环形图）选了主题时档位筛选自动让位
+  const activeTier = !activeFilter && tierFilter !== null && tierGroups.some(g => g.tier === tierFilter) ? tierFilter : null
+  const activeTierLabel = activeTier !== null ? tierGroups.find(g => g.tier === activeTier)?.label ?? null : null
+  const filterName = activeFilter ?? activeTierLabel
+  const visible = activeFilter
+    ? holdings.filter(r => r.themes.includes(activeFilter))
+    : activeTier !== null
+      ? holdings.filter(r => tiers?.[r.id]?.tier === activeTier)
+      : holdings
+  const sorted = [...visible.filter(r => !r.cash).sort((a, b) => compareRows(a, b, sort.key, sort.dir, tiers)), ...visible.filter(r => r.cash)]
   const toggleSort = (key: SortKey): void =>
-    setSort(cur => (cur.key === key ? { key, dir: cur.dir === 1 ? -1 : 1 } : { key, dir: key === 'label' || key === 'theme' ? 1 : -1 }))
-  const sub = activeFilter
+    setSort(cur => (cur.key === key ? { key, dir: cur.dir === 1 ? -1 : 1 } : { key, dir: key === 'label' || key === 'theme' || key === 'tier' ? 1 : -1 }))
+  const sub = filterName
     ? (() => {
         const v1 = visible.reduce((a, r) => a + (r.value ?? 0), 0)
         const tracked = visible.filter(r => r.value0 !== null && r.value !== null && r.ret !== null)
@@ -277,7 +326,8 @@ export function ModelTrackingView({
         )}
       </p>
 
-      {ok && (
+      {/* 建仓后还没有新收盘时起点只能是建仓日，选择器没用，先不显示；自己选过起点的仍保留「回到建仓日」 */}
+      {ok && (s || startInput) && (
         <div className="ip-track-controls">
           <label className="ip-field ip-field--inline">
             <span>起点</span>
@@ -307,11 +357,56 @@ export function ModelTrackingView({
       )}
       {chartArea}
 
+      {tierGroups.length > 0 && (
+        <div className="ip-tiers" role="group" aria-label="按仓位档位筛选持仓" data-testid="ip-tiers">
+          {tierGroups.map(g => {
+            const drift = g.weight - g.target
+            const targets = [...new Set(g.rows.map(r => r.target))]
+            return (
+              <button
+                key={g.tier}
+                type="button"
+                className="ip-tier-card"
+                data-tier={g.tier}
+                aria-pressed={activeTier === g.tier}
+                onClick={() => pickTier(activeTier === g.tier ? null : g.tier)}
+              >
+                <span className="ip-tier-card__head">
+                  <strong>{g.label}</strong>
+                  <span className="ip-tier-card__target">每只 {targets.map(t => `${t}%`).join(' / ')}</span>
+                </span>
+                <span className="ip-tier-card__codes">{g.rows.map(r => r.code).join(' · ')}</span>
+                {/* 进度条：满格 = 30%（最高一档合计约 28%） */}
+                <svg className="ip-tier-card__bar" viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <rect className="ip-tier-card__track" width="100" height="4" rx="2" />
+                  <rect className="ip-tier-card__fill" width={Math.min(100, (g.weight / 30) * 100)} height="4" rx="2" />
+                </svg>
+                <span className="ip-tier-card__sum">
+                  合计 <b>{g.weight.toFixed(1)}%</b>
+                  <span className={Math.abs(drift) >= DRIFT_ALERT_PTS ? 'is-drift' : undefined}>
+                    {' '}
+                    目标 {g.target}%{Math.abs(drift) >= 0.5 ? `（${drift > 0 ? '+' : '−'}${Math.abs(drift).toFixed(1)}）` : ''}
+                  </span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+
       <div className="ip-filter" id="ip-holdings-filter" tabIndex={-1} role="group" aria-label="按主题筛选持仓">
         <span className="ip-filter__label" aria-hidden="true">
           主题
         </span>
-        <button type="button" className="ip-chip" aria-pressed={!activeFilter} onClick={() => setFilter(null)}>
+        <button
+          type="button"
+          className="ip-chip"
+          aria-pressed={!activeFilter && activeTier === null}
+          onClick={() => {
+            setFilter(null)
+            pickTier(null)
+          }}
+        >
           全部 <span className="ip-num">{holdings.length}</span>
         </button>
         {themeList.map(([t, g]) => (
@@ -321,18 +416,18 @@ export function ModelTrackingView({
         ))}
       </div>
       <p className="ip-sr-only" aria-live="polite">
-        {activeFilter ? `只看「${activeFilter}」：${visible.length} 条` : ''}
+        {filterName ? `只看「${filterName}」：${visible.length} 条` : ''}
       </p>
 
       <div className="ip-table-wrap">
         <table className="ip-table ip-track-table ip-holdings-table ip-stack-table ip-compact-cards" data-testid="ip-holdings-table">
           <caption>
-            持仓明细{activeFilter ? `：${activeFilter}` : ''}
+            持仓明细{filterName ? `：${filterName}` : ''}
             <span className="ip-caption-note">点表头排序</span>
           </caption>
           <thead>
             <tr>
-              {COLUMNS.map(c => (
+              {columns.map(c => (
                 <th key={c.key} scope="col" className={c.num ? 'ip-num' : undefined} aria-sort={sort.key === c.key ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
                   <button type="button" className="ip-sort" onClick={() => toggleSort(c.key)} title={c.full !== c.label ? c.full : undefined}>
                     {c.label}
@@ -349,6 +444,24 @@ export function ModelTrackingView({
                   {r.code ? <span className="ip-code">{r.code}</span> : null}
                   <span className="ip-holding-name">{r.cash ? '现金' : r.name}</span>
                 </th>
+                {tiers && (
+                  <td data-label="档位" className="ip-holding-tier">
+                    {tiers[r.id] ? (
+                      <button
+                        type="button"
+                        className="ip-tier-badge"
+                        data-tier={tiers[r.id].tier}
+                        aria-pressed={activeTier === tiers[r.id].tier}
+                        aria-label={`只看${tiers[r.id].label}`}
+                        onClick={() => pickTier(activeTier === tiers[r.id].tier ? null : tiers[r.id].tier)}
+                      >
+                        {tiers[r.id].label}
+                      </button>
+                    ) : (
+                      <span className="ip-muted">—</span>
+                    )}
+                  </td>
+                )}
                 <td data-label="主题" className="ip-holding-theme">
                   {r.themes.map(t => (
                     <button
@@ -367,7 +480,10 @@ export function ModelTrackingView({
                 <td className="ip-num" data-label="成本价">{r.costPrice !== null ? usd(r.costPrice, 2) : '—'}</td>
                 <td className="ip-num" data-label="现价">{r.price !== null ? usd(r.price, 2) : '—'}</td>
                 <td className="ip-num" data-label="市值">{r.value !== null ? usd(r.value) : '—'}</td>
-                <td className="ip-num" data-label="占比">{share(r.weight)}</td>
+                <td className="ip-num" data-label="占比">
+                  {share(r.weight)}
+                  {tiers?.[r.id] && r.weight !== null ? <TargetNote actual={r.weight * 100} target={tiers[r.id].target} /> : null}
+                </td>
                 <td className={`ip-num ${tone(r.ret) ?? ''}`} data-label="收益">{pct(r.ret, 2)}</td>
                 <td className={`ip-num ${tone(r.contrib) ?? ''}`} data-label="贡献（百分点）">{r.contrib === null ? '—' : pts(r.contrib)}</td>
               </tr>
@@ -376,7 +492,8 @@ export function ModelTrackingView({
           {sub && (
             <tfoot>
               <tr>
-                <th scope="row">「{activeFilter}」小计</th>
+                <th scope="row">「{filterName}」小计</th>
+                {tiers && <td data-label="档位" />}
                 <td data-label="主题" className="ip-muted">{visible.length} 条</td>
                 <td className="ip-num" data-label="股数" />
                 <td className="ip-num" data-label="成本价" />
@@ -390,9 +507,16 @@ export function ModelTrackingView({
           )}
         </table>
       </div>
-      {activeFilter && (
+      {filterName && (
         <p className="ip-actions ip-filter-reset">
-          <button type="button" className="tool-btn ip-btn" onClick={() => setFilter(null)}>
+          <button
+            type="button"
+            className="tool-btn ip-btn"
+            onClick={() => {
+              setFilter(null)
+              pickTier(null)
+            }}
+          >
             显示全部 {holdings.length} 条
           </button>
         </p>
@@ -401,5 +525,16 @@ export function ModelTrackingView({
       {noSharesNote}
       {method}
     </section>
+  )
+}
+
+/** 占比格下的小字：目标占比；偏离超过 DRIFT_ALERT_PTS 个百分点时标出来（价格涨跌带来的偏离，提示是否需要再平衡） */
+function TargetNote({ actual, target }: { actual: number; target: number }): JSX.Element {
+  const drift = actual - target
+  const alert = Math.abs(drift) >= DRIFT_ALERT_PTS
+  return (
+    <small className={alert ? 'ip-target is-drift' : 'ip-target'} title={alert ? `偏离目标 ${drift > 0 ? '+' : '−'}${Math.abs(drift).toFixed(1)} 个百分点` : undefined}>
+      目标 {target}%{alert ? ` ${drift > 0 ? '↑' : '↓'}${Math.abs(drift).toFixed(1)}` : ''}
+    </small>
   )
 }

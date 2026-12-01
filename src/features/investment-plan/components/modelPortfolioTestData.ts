@@ -58,5 +58,6 @@ export const fakeOwnerModule = async () => {
   return {
     ownerPlanDocument: () => ({ ...createEmptyPlan('2026-11-25T21:00:00.000Z', 'owner-fake'), research: FAKE_OWNER_ROWS.map(r => ({ ...r })) }),
     ownerThemeCaps: () => ({ 科技: 5000, 加密: 2000 }),
+    ownerTiers: () => ({}),
   }
 }
