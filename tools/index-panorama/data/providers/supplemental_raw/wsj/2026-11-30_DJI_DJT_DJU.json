@@ -1,0 +1,58 @@
+{
+ "note": "WSJ peyields 页面内嵌 mdc_peAndYields 数据块（原样）",
+ "url": "https://www.wsj.com/market-data/stocks/peyields",
+ "retrievedAt": "2026-12-01T03:10:06Z",
+ "footnote": "P/E data based on as-reported earnings; estimate data based on operating earnings.",
+ "block": {
+  "timestamp": "Monday, November 30, 2026",
+  "tradeDate": "2026-11-30T16:00:00",
+  "instruments": [
+   {
+    "instrumentId": "343338",
+    "name": "Dow Jones Industrial Average",
+    "priceEarningsRatio": "19.62",
+    "priceEarningsRatioEstimate": "18.6452452639362",
+    "priceEarningsRatio52WeekAgo": "24.63",
+    "ticker": "DJI",
+    "yield": "1.55",
+    "yield52WeekAgo": "1.71",
+    "formattedPriceEarningsRatio": "19.62",
+    "formattedPriceEarningsRatio52WeekAgo": "24.63",
+    "formattedPriceEarningsRatioEstimate": "18.65",
+    "formattedYield": "1.55",
+    "formattedYield52WeekAgo": "1.71"
+   },
+   {
+    "instrumentId": "343339",
+    "name": "Dow Jones Transportation Average",
+    "priceEarningsRatio": "27.64",
+    "priceEarningsRatioEstimate": "25.0190935161248",
+    "priceEarningsRatio52WeekAgo": "34.55",
+    "ticker": "DJT",
+    "yield": "1.27",
+    "yield52WeekAgo": "1.58",
+    "formattedPriceEarningsRatio": "27.64",
+    "formattedPriceEarningsRatio52WeekAgo": "34.55",
+    "formattedPriceEarningsRatioEstimate": "25.02",
+    "formattedYield": "1.27",
+    "formattedYield52WeekAgo": "1.58"
+   },
+   {
+    "instrumentId": "343340",
+    "name": "Dow Jones Utility Average",
+    "priceEarningsRatio": "18.23",
+    "priceEarningsRatioEstimate": "24.141132305578",
+    "priceEarningsRatio52WeekAgo": "21.24",
+    "ticker": "DJU",
+    "yield": "2.91",
+    "yield52WeekAgo": "2.82",
+    "formattedPriceEarningsRatio": "18.23",
+    "formattedPriceEarningsRatio52WeekAgo": "21.24",
+    "formattedPriceEarningsRatioEstimate": "24.14",
+    "formattedYield": "2.91",
+    "formattedYield52WeekAgo": "2.82"
+   }
+  ],
+  "formattedTradeDate": "11/30/26"
+ }
+}
