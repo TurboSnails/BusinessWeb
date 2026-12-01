@@ -1,0 +1,352 @@
+{
+ "meta": {
+  "title": "OpenAI 与 Anthropic 的收入数字（年化收入与季度收入）",
+  "retrievedAt": "2026-12-01",
+  "frequency": "irregular",
+  "units": {
+   "valueB": "十亿美元"
+  },
+  "notes": [
+   "只收有出处的数字：公司公告、招股书（经媒体报道，未直接读到 SEC 原文）、主要媒体援引知情人士；付费墙原文打不开时用转载页核对，outlet 里写明。",
+   "年化收入（run-rate）是把近期一个月或 28 天的收入外推到一年，与会计年度收入差别很大：Anthropic 2025 年底年化约 90 亿，但招股书里 2025 全年收入 45.9 亿。",
+   "Anthropic 把经 AWS、Google 云市场的销售按总额确认收入；据报道 OpenAI 只确认自己分到的净额。两家直接比较会高估 Anthropic。",
+   "日期是数字所指的时点（月份不明时取月中或月底，note 里说明），不是报道日期。",
+   "未收：预测与目标、聚合网站的估算、与其他来源冲突且无出处的数字。"
+  ]
+ },
+ "points": [
+  {
+   "company": "Anthropic",
+   "date": "2023-09-15",
+   "metric": "年化收入",
+   "valueB": 0.1,
+   "sourceType": "公开报道",
+   "outlet": "路透社援引 The Information（The Star 转载）",
+   "url": "https://www.thestar.com.my/tech/tech-news/2023/12/27/anthropic-forecasts-more-than-850-million-in-annualized-revenue-rate-by-2024-end---report",
+   "note": "日期为约数：2023-12 报道称约三个月前"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2025-01-01",
+   "metric": "年化收入",
+   "valueB": 1.0,
+   "sourceType": "公司公告",
+   "outlet": "Anthropic F 轮融资公告",
+   "url": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation",
+   "note": "「约 10 亿美元」，2025 年初"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2025-03-31",
+   "metric": "年化收入",
+   "valueB": 2.0,
+   "sourceType": "公开报道",
+   "outlet": "路透社（The Star 转载）",
+   "url": "https://www.thestar.com.my/tech/tech-news/2025/05/31/exclusive-anthropic-hits-3-billion-in-annualized-revenue-on-business-demand-for-ai",
+   "note": "3 月底前后突破 20 亿"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2025-05-31",
+   "metric": "年化收入",
+   "valueB": 3.0,
+   "sourceType": "公开报道",
+   "outlet": "路透社（The Star 转载）",
+   "url": "https://www.thestar.com.my/tech/tech-news/2025/05/31/exclusive-anthropic-hits-3-billion-in-annualized-revenue-on-business-demand-for-ai",
+   "note": "5 月底"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2025-08-31",
+   "metric": "年化收入",
+   "valueB": 5.0,
+   "sourceType": "公司公告",
+   "outlet": "Anthropic F 轮融资公告",
+   "url": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation",
+   "note": "「超过 50 亿」，2025 年 8 月"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2025-10-15",
+   "metric": "年化收入",
+   "valueB": 7.0,
+   "sourceType": "公司公告",
+   "outlet": "Anthropic 对路透社表述（雅虎财经转载）",
+   "url": "https://finance.yahoo.com/news/exclusive-anthropic-aims-nearly-triple-170234463.html",
+   "note": "「接近 70 亿」"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2025-12-31",
+   "metric": "年化收入",
+   "valueB": 9.0,
+   "sourceType": "公司公告",
+   "outlet": "Anthropic 公告（与 Google、博通的算力合作）",
+   "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute",
+   "note": "「约 90 亿」，2025 年底"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2026-02-12",
+   "metric": "年化收入",
+   "valueB": 14.0,
+   "sourceType": "公司公告",
+   "outlet": "Anthropic G 轮融资公告",
+   "url": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2026-03-03",
+   "metric": "年化收入",
+   "valueB": 19.0,
+   "sourceType": "公开报道",
+   "outlet": "彭博社（Entrepreneur 转述）",
+   "url": "https://www.entrepreneur.com/business-news/anthropic-doubles-revenue-to-nearly-20b-in-mere-months/503170",
+   "note": "「超过 190 亿」；彭博原文标题为「接近 200 亿」，原文未能打开"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2026-04-06",
+   "metric": "年化收入",
+   "valueB": 30.0,
+   "sourceType": "公司公告",
+   "outlet": "Anthropic 公告（与 Google、博通的算力合作）",
+   "url": "https://www.anthropic.com/news/google-broadcom-partnership-compute",
+   "note": "「超过 300 亿」"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2026-05-15",
+   "metric": "年化收入",
+   "valueB": 47.0,
+   "sourceType": "公司公告",
+   "outlet": "Anthropic H 轮融资公告",
+   "url": "https://www.anthropic.com/news/series-h",
+   "note": "「本月早些时候突破 470 亿」，日期取月中"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2026-07-31",
+   "metric": "年化收入",
+   "valueB": 65.0,
+   "sourceType": "公开报道",
+   "outlet": "路透社（The Star 转载），彭博社同样报道",
+   "url": "https://www.thestar.com.my/tech/tech-news/2026/08/18/anthropic-revenue-run-rate-tops-65-billion-source-says",
+   "note": "「7 月底超过 650 亿」"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2026-09-30",
+   "metric": "年化收入",
+   "valueB": 71.0,
+   "sourceType": "招股书（媒体报道）",
+   "outlet": "修订版招股书，Fortune 报道",
+   "url": "https://fortune.com/2026/11/10/anthropic-ipo-price-range-ai-stock-sell-off/",
+   "note": "「约 710 亿」，9 月底；CNBC 称 10 月底比上月多 100 亿，与此一致"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2026-10-31",
+   "metric": "年化收入",
+   "valueB": 81.0,
+   "sourceType": "招股书（媒体报道）",
+   "outlet": "修订版招股书，CNBC 报道",
+   "url": "https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html",
+   "note": "「约 810 亿」，10 月底"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2023-08-30",
+   "metric": "年化收入",
+   "valueB": 1.0,
+   "sourceType": "公开报道",
+   "outlet": "路透社援引 The Information（The Star 转载）",
+   "url": "https://thestar.com.my/tech/tech-news/2023/08/30/openai-on-track-to-generate-more-than-1-billion-revenue-over-12-months---the-information",
+   "note": "「未来 12 个月超过 10 亿」"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2023-10-12",
+   "metric": "年化收入",
+   "valueB": 1.3,
+   "sourceType": "公开报道",
+   "outlet": "金融时报援引 The Information（Irish Times 转载）",
+   "url": "https://www.irishtimes.com/business/2024/02/09/openai-on-track-to-hit-2bn-revenue-milestone-as-growth-rockets"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2023-12-31",
+   "metric": "年化收入",
+   "valueB": 2.0,
+   "sourceType": "公司公告",
+   "outlet": "OpenAI 首席财务官博客",
+   "url": "https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/",
+   "note": "「2023 年 ARR 20 亿」；金融时报同期报道「超过 20 亿」"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2024-06-13",
+   "metric": "年化收入",
+   "valueB": 3.4,
+   "sourceType": "公开报道",
+   "outlet": "彭博社援引 The Information（雅虎财经转载）",
+   "url": "https://ca.finance.yahoo.com/news/openai-doubles-annualized-revenue-3-232851705.html"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2024-12-31",
+   "metric": "年化收入",
+   "valueB": 6.0,
+   "sourceType": "公司公告",
+   "outlet": "OpenAI 首席财务官博客",
+   "url": "https://openai.com/index/a-business-that-scales-with-the-value-of-intelligence/",
+   "note": "「2024 年 60 亿」"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2025-06-09",
+   "metric": "年化收入",
+   "valueB": 10.0,
+   "sourceType": "公司公告",
+   "outlet": "OpenAI 发言人对 CNBC",
+   "url": "https://www.cnbc.com/2025/06/09/openai-hits-10-billion-in-annualized-revenue-fueled-by-chatgpt-growth.html",
+   "note": "不含微软授权收入与大额一次性合同"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2025-08-01",
+   "metric": "年化收入",
+   "valueB": 13.0,
+   "sourceType": "公开报道",
+   "outlet": "CNBC（知情人士）",
+   "url": "https://cnbc.com/2025/08/01/openai-raise-chatgpt-users.html"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2025-12-31",
+   "metric": "年化收入",
+   "valueB": 21.4,
+   "sourceType": "公开报道",
+   "outlet": "路透社援引 The Information（RTE 转载）",
+   "url": "https://rte.ie/news/business/2026/0305/1561832-openai-tops-25-billion-in-annualised-revenue-report/",
+   "note": "公司首席财务官的说法是「200 亿以上」"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2026-02-28",
+   "metric": "年化收入",
+   "valueB": 25.0,
+   "sourceType": "公开报道",
+   "outlet": "路透社援引 The Information（RTE 转载）",
+   "url": "https://rte.ie/news/business/2026/0305/1561832-openai-tops-25-billion-in-annualised-revenue-report/",
+   "note": "「超过 250 亿」"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2026-08-13",
+   "metric": "年化收入",
+   "valueB": 40.0,
+   "sourceType": "公开报道",
+   "outlet": "彭博社（IBTimes 转述）",
+   "url": "https://www.ibtimes.com/openais-revenue-soaring-topping-40-billion-ahead-its-ipo-3806424",
+   "note": "「约为 2025 年底的两倍」，Semafor 标题为超过 400 亿"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2026-10-08",
+   "metric": "年化收入",
+   "valueB": 50.0,
+   "sourceType": "公开报道",
+   "outlet": "彭博社（金融时报首发）",
+   "url": "https://news.bgov.com/artificial-intelligence/openais-annualized-revenue-nears-50-billion-ft-says",
+   "note": "按 OpenAI 自己的（净额）口径约 500 亿；Axios、路透社 9 月底报道的「接近 700 亿」是投资人按 Anthropic 总额口径换算的，未画入"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2025-06-30",
+   "metric": "季度收入",
+   "valueB": 0.787,
+   "sourceType": "招股书（媒体报道）",
+   "outlet": "招股书，The Motley Fool 报道",
+   "url": "https://www.fool.com/investing/2026/10/26/5-key-numbers-from-anthropic-s-s-1-filing/",
+   "note": "2025 年二季度"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2025-09-30",
+   "metric": "季度收入",
+   "valueB": 1.4,
+   "sourceType": "招股书（媒体报道）",
+   "outlet": "修订版招股书，Fortune 报道",
+   "url": "https://fortune.com/2026/11/02/anthropics-growth-slowed-and-costs-jumped-in-the-third-quarter-updated-ipo-filing-shows/",
+   "note": "2025 年三季度，约数"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2026-03-31",
+   "metric": "季度收入",
+   "valueB": 4.73,
+   "sourceType": "公开报道",
+   "outlet": "CNBC 援引彭博社看到的文件",
+   "url": "https://www.cnbc.com/2026/08/15/anthropic-revenue-jumps-to-over-11point5-billion-in-q2-report.html",
+   "note": "招股书为「约 47 亿」"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2026-06-30",
+   "metric": "季度收入",
+   "valueB": 11.6,
+   "sourceType": "招股书（媒体报道）",
+   "outlet": "招股书，The Motley Fool 报道",
+   "url": "https://www.fool.com/investing/2026/10/26/5-key-numbers-from-anthropic-s-s-1-filing/"
+  },
+  {
+   "company": "Anthropic",
+   "date": "2026-09-30",
+   "metric": "季度收入",
+   "valueB": 17.0,
+   "sourceType": "招股书（媒体报道）",
+   "outlet": "修订版招股书，Fortune 报道",
+   "url": "https://fortune.com/2026/11/02/anthropics-growth-slowed-and-costs-jumped-in-the-third-quarter-updated-ipo-filing-shows/",
+   "note": "约数；前九个月合计 332.4 亿（CNBC）"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2024-12-31",
+   "metric": "季度收入",
+   "valueB": 1.0,
+   "sourceType": "公司公告",
+   "outlet": "OpenAI 融资公告",
+   "url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+   "note": "「到 2024 年底每季度 10 亿」，整数"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2026-03-31",
+   "metric": "季度收入",
+   "valueB": 5.7,
+   "sourceType": "公开报道",
+   "outlet": "华尔街日报（SiliconANGLE 转述）",
+   "url": "https://siliconangle.com/2026/08/18/openai-falls-further-behind-anthropic-with-disappointing-revenue-growth-and-mounting-losses/"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2026-06-30",
+   "metric": "季度收入",
+   "valueB": 6.7,
+   "sourceType": "公开报道",
+   "outlet": "华尔街日报（SiliconANGLE 转述）",
+   "url": "https://siliconangle.com/2026/08/18/openai-falls-further-behind-anthropic-with-disappointing-revenue-growth-and-mounting-losses/"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2026-09-30",
+   "metric": "季度收入",
+   "valueB": 10.0,
+   "sourceType": "公开报道",
+   "outlet": "彭博社（Bloomberg Tax 转载）",
+   "url": "https://news.bloombergtax.com/private-equity/openai-third-quarter-revenue-soars-nearly-50-to-10-billion",
+   "note": "首次单季 100 亿"
+  }
+ ]
+}
