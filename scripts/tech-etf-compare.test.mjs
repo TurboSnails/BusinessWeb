@@ -151,14 +151,16 @@ test('持仓缓存：本次取到的写入，取不到的沿用上次并标 stal
   assert.deepEqual(next.funds.XLK, cache.funds.XLK)
 })
 
-test('外壳：有价格失败或持仓沿用时 partial；工作流接线只提交自己的文件', () => {
+test('外壳：有价格失败或持仓沿用时 partial；工作流接线与其余快照同一次提交', () => {
   const base = { schemaVersion: 1, asOf: '2026-11-30', fetchedAt: '2026-11-30T22:30:00.000Z', funds: [], priceFailures: [], holdingFailures: [] }
   assert.equal(envelopeFor('tech-etf-compare.json', base).status, 'complete')
   assert.equal(envelopeFor('tech-etf-compare.json', { ...base, holdingFailures: ['VGT'] }).status, 'partial')
   assert.equal(envelopeFor('tech-etf-compare.json', base).asOf, '2026-11-30')
   const yml = readFileSync(new URL('../.github/workflows/us-data-center-daily.yml', import.meta.url), 'utf8')
   assert.match(yml, /run: node scripts\/tech-etf-compare\.mjs/)
-  assert.match(yml, /git add -- public\/data\/tech-etf-compare\.json data-raw\/tech-etf-compare\/holdings\.json\n/)
+  // 与其余美股快照同一次提交（每次推送触发一次 Vercel 部署）
+  assert.match(yml, /git add -- [^\n]*public\/data\/tech-etf-compare\.json data-raw\/tech-etf-compare\/holdings\.json\n/)
+  assert.equal(yml.match(/git commit /g)?.length, 1)
   assert.match(yml, /steps\.techetf\.outcome == 'failure'/)
 })
 
