@@ -9,6 +9,8 @@
 //   3. yahoo：Yahoo Finance 外汇报价（非官方），只补前两者都没有的币种（TWD、ARS、COP…），同样经美元交叉。
 // history 只存中间价（官方、按交易日公布），供「按某天的汇率」查询；其余币种只有最新值。
 
+import { yahooBarDate } from './yahoo-bar-date.mjs'
+
 export const FX_SOURCES = {
   'cfets-ccpr': { label: '中国外汇交易中心 · 人民币汇率中间价', url: 'https://www.chinamoney.com.cn/chinese/bkccpr/' },
   ecb: { label: '欧洲央行参考汇率（frankfurter.dev）', url: 'https://api.frankfurter.dev/v1/latest?base=USD' },
@@ -68,10 +70,10 @@ export function parseYahooFx(body, currency) {
   const ts = r.timestamp ?? []
   const close = r.indicators?.quote?.[0]?.close ?? []
   for (let i = ts.length - 1; i >= 0; i--) {
-    if (Number(close[i]) > 0) return { date: new Date(ts[i] * 1000).toISOString().slice(0, 10), perUsd: Number(close[i]) }
+    if (Number(close[i]) > 0) return { date: yahooBarDate(ts[i], r.meta), perUsd: Number(close[i]) }
   }
   const p = Number(r.meta?.regularMarketPrice)
-  if (p > 0 && r.meta?.regularMarketTime) return { date: new Date(r.meta.regularMarketTime * 1000).toISOString().slice(0, 10), perUsd: p }
+  if (p > 0 && r.meta?.regularMarketTime) return { date: yahooBarDate(r.meta.regularMarketTime, r.meta), perUsd: p }
   throw new Error(`Yahoo ${currency}=X 没有收盘价`)
 }
 

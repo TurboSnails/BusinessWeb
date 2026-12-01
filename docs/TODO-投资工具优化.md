@@ -166,6 +166,10 @@
   - [x] 日 K 腾讯备用 + 固定 ut 集中（2026-12-01，三方平台家族）：`scripts/lib/em-kline.mjs`（东财 push2his 失败改取 web.ifzq.gtimg.cn，外壳 source 追加 tencent-kline）；`scripts/lib/eastmoney.mjs` 的 `EM_PUSH2EX_UT`；页签脚本日 K 经 `fetchDailyKline` / `fetchDailyKlineFromUrl`。含 f57/f61 或非沪深京 secid 的请求腾讯补不了，照旧只靠东财。
   - [x] 前推记录原始快照留档（2026-12-01，建议 1）：`scripts/lib/raw-archive.mjs` 将 L-087 / L-093 本次新增冻结内容实际使用的接口 JSON 压缩写入 `data-raw/<记录>/raw/YYYY-MM-DD.json.gz`，工作流随台账提交；只作证据、不作计算输入，不回补历史，写失败只发 warning。两份 `CLARIFY-1.md` 已登记，留档规则与体积有离线测试。
   - [ ] 后续：第二读数只核对（需写 CLARIFY）；server/daily-analysis 与 forward-record 的 ut / 股池仍各自写死。
+- [x] 恒指、上证月线错位一个月（2026-12-01 代码审查发现并修复）：`server/indexes.mjs` 的 `parseMonthly` 用 `toISOString()` 取 UTC 日期，雅虎月线时间戳是交易所当地当月 1 日 00:00，东八区换成 UTC 落在上月最后一天，于是每根月线都标成了上个月月末（`hsi.monthly['2026-10-31'] = 22694.77` 其实是 11-27 收盘）。美股（UTC 以西）和腾讯来源的 A 股指数不受影响。
+  - 修复：新增 `scripts/lib/yahoo-bar-date.mjs`（按 `meta.exchangeTimezoneName` 取当地日期，退回 `gmtoffset`），雅虎月线统一标当月 1 日；同类写法一并改掉：`server/macro.mjs` 日 / 周线（恒指周线原标成周日）、`scripts/dcf-prefill.mjs` 周线、`scripts/lib/fx-core.mjs` 与 `market-cycle-auto.mjs` 的外汇（伦敦夏令时早一天）。
+  - 存量：`scripts/fix-index-monthly-labels.mjs` 一次性、可重复地把 hsi（480 点）、sse（353 点）的月末标签挪到次日，修正后与各自日线逐月核对 59 个月全部一致；`index-snapshot.mjs` 读上一版时先过一遍同一修正，`keepRegressedMonthly` 与发布门禁另查「雅虎月线除末点外须标在 1 日」，防止错位日期回流。
+  - 页面影响（指数估值页）：恒指近 1 年涨幅 −11.45% → −12.24%、价格分位 32.0% → 31.0%；上证近 1 年 −9.13% → −7.25%、分位不变 87.0%；回撤数值不变（峰值月份标签从 2017-12 / 2007-09 改为 2018-01 / 2007-10）。指数对比图里恒指、上证此前比其他指数错前一个月，现已对齐。
 
 ## 降低波动路线图（2026-11-25 登记，同日经两份独立评审修订）
 

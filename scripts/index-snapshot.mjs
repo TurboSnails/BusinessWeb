@@ -9,9 +9,12 @@ import { fileURLToPath } from 'node:url'
 import { buildIndexSnapshot, setFpe, setRef } from '../server/indexes.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { assertIndexSnapshot, keepRegressedMonthly } from './lib/index-snapshot-validation.mjs'
+import { relabelShiftedMonthly } from './fix-index-monthly-labels.mjs'
 
 const FILE = fileURLToPath(new URL('../public/data/index-history.json', import.meta.url))
-const read = async () => { try { return JSON.parse(await readFile(FILE, 'utf8')) } catch { return null } }
+// 上一版若还带着旧版按 UTC 标的东八区雅虎月线日期（恒指、上证标成上月月末），先改成当月 1 日再比对与合并，
+// 否则新拉的正确日期会被当成「改写历史」而整条沿用旧月线。
+const read = async () => { try { return relabelShiftedMonthly(JSON.parse(await readFile(FILE, 'utf8'))).snapshot } catch { return null } }
 // 统一外壳：手动录入时载荷是上一版带外壳的文件，生成时间按本次算；除生成时间外内容没变就不动文件。
 // 本次有数据源失败（warnings）时外壳记 partial。
 const save = async (s, previous = null, manual = false, warnings = []) => {
