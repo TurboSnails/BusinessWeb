@@ -178,7 +178,7 @@ test('freezeMonth 带上输入值与来源', () => {
   assert.equal(row.frozenAt, '2026-11-01')
 })
 
-test('港股月末价：生产 hsi.daily lastByMonth 与研究 yahoo_hsi_daily 近月一致；hsi.monthly 错位', () => {
+test('港股月末价：生产 hsi.daily lastByMonth 与研究 yahoo_hsi_daily 近月一致；hsi.monthly 已按当地时间订正后与 daily 一致', () => {
   const ih = readJson('public/data/index-history.json')
   const study = lastByMonth(readGz('docs/research/hk-timing-2026-11-30/inputs.json.gz').yahoo_hsi_daily)
   const fromDaily = lastByMonth(ih.indexes.hsi.daily)
@@ -190,15 +190,12 @@ test('港股月末价：生产 hsi.daily lastByMonth 与研究 yahoo_hsi_daily �
   for (const m of overlap) {
     assert.ok(near(fromDaily.get(m).value, study.get(m).value), `daily ${m}: ${fromDaily.get(m).value} vs ${study.get(m).value}`)
   }
-  // monthly 相对 daily 错位一个月（Yahoo 1mo 时区）：至少近几个月有不一致
-  let mismatches = 0
+  // 2026-12-01 起 index-history 的雅虎月线按交易所当地时间标日期（scripts/fix-index-monthly-labels.mjs），与 daily 月末一致；
+  // 台账仍只用 daily（monthly 末行可能是当月未收盘的最新价）
   for (const m of overlap) {
-    if (!fromMonthly.has(m) || !near(fromMonthly.get(m).value, fromDaily.get(m).value)) mismatches += 1
+    if (fromMonthly.has(m) && m < [...fromDaily.keys()].sort().at(-1)) assert.ok(near(fromMonthly.get(m).value, fromDaily.get(m).value), `monthly ${m}: ${fromMonthly.get(m).value} vs daily ${fromDaily.get(m).value}`)
   }
-  assert.ok(mismatches >= 3, `期望 hsi.monthly 相对 daily 多月错位，实际 ${mismatches}`)
-  // 2026-10：daily 月末是 10-30≈23294.42；monthly 的 2026-10-31 实际是 11 月收盘
   assert.ok(near(fromDaily.get('2026-10')?.value, 23294.42))
-  assert.ok(near(fromMonthly.get('2026-10')?.value, 22694.77))
   assert.ok(near(fromDaily.get('2026-11')?.value, 22694.77))
 })
 
