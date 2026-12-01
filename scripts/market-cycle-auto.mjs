@@ -14,6 +14,7 @@ import { collectCnFunding, collectExchangeMarginBuy } from './market-cycle-cn-fu
 import { collectCnTurnover, CN_TURNOVER_CACHE } from './market-cycle-cn-turnover.mjs'
 import { collectHsiTurnover } from './market-cycle-hsi-turnover.mjs'
 import { collectUsForwardPe } from './market-cycle-us-valuation.mjs'
+import { yahooBarDate } from './lib/yahoo-bar-date.mjs'
 
 export const OUT_FILE = fileURLToPath(new URL('../public/data/market-cycle-auto.json', import.meta.url))
 const XLSX_PY = fileURLToPath(new URL('./market-cycle-xlsx.py', import.meta.url))
@@ -467,7 +468,7 @@ export function parseYahooCnh(body) {
     if (close[i] == null) continue
     const value = Number(close[i])
     if (!Number.isFinite(value) || value < 3 || value > 12) throw new Error('CNH超出合理范围')
-    return { date: new Date(ts[i] * 1000).toISOString().slice(0, 10), value: round(value, 5) }
+    return { date: yahooBarDate(ts[i], r.meta), value: round(value, 5) }
   }
   throw new Error('Yahoo CNH无有效收盘价')
 }

@@ -9,6 +9,7 @@ import { annualFact } from '../server/valuation/data/normalize.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 import { cnExchangeOf, toTencentSymbol, toYahooSymbol } from './lib/security-id.mjs'
 import { fcff, shieldTaxRate } from './lib/fcf.mjs'
+import { yahooBarDate } from './lib/yahoo-bar-date.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const OUT_FILE = join(ROOT, 'public/data/dcf-prefill.json')
@@ -90,7 +91,7 @@ export function weeklyBeta(stock, bench, { minWeeks = 52, maxWeeks = 104 } = {})
 export function parseYahooWeekly(body) {
   const r = body?.chart?.result?.[0], ts = r?.timestamp, close = r?.indicators?.adjclose?.[0]?.adjclose
   if (!Array.isArray(ts) || !Array.isArray(close)) throw new Error('Yahoo周线无效')
-  return ts.map((t, i) => [new Date(t * 1000).toISOString().slice(0, 10), close[i]]).filter(([, c]) => Number(c) > 0)
+  return ts.map((t, i) => [yahooBarDate(t, r.meta), close[i]]).filter(([, c]) => Number(c) > 0)
 }
 /** 月末收盘价（未复权，用于与当期财报算收益率）：[[YYYY-MM, close]] */
 export function parseYahooMonthly(body) {

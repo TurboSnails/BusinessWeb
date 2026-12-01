@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { weightedPe, medianOf } from './indexes.mjs'
+import { weightedPe, medianOf, parseMonthly } from './indexes.mjs'
+import { yahooBarDate } from '../scripts/lib/yahoo-bar-date.mjs'
 
 test('加权 PE 是调和平均：总市值 ÷ 总盈利', () => {
   const rows = [{ mcap: 100, fwd: 10 }, { mcap: 100, fwd: 20 }]
@@ -62,4 +63,31 @@ test('有成分股名单的指数不接受手动 Forward PE，自动汇总标记
   assert.deepEqual(snap.indexes.spx.fpe, [['2026-11-01', 21.5]]); assert.equal(snap.indexes.spx.fpeSource, 'members')
   setFpe(snap, 'hsi', 11, '2026-11-15')
   assert.equal(snap.indexes.hsi.fpeSource, 'manual')
+})
+
+// 雅虎月线时间戳 = 交易所当地当月 1 日 00:00（下面的时间戳取自 2026-12-01 实际返回）
+const chart = (meta, timestamp, close) => ({ chart: { result: [{ meta, timestamp, indicators: { quote: [{ close }] } }] } })
+test('月线日期按交易所当地时间：恒指 00:00 HKT 的 1 日不再标成上月月末', () => {
+  const hk = { symbol: '^HSI', gmtoffset: 28800, exchangeTimezoneName: 'Asia/Hong_Kong', regularMarketTime: 1796026118 }
+  // 1790784000 = 2026-09-30T16:00Z = 2026-10-01 00:00 HKT；1793462400 = 2026-11-01 00:00 HKT；最后一根 12 月尚无收盘
+  const r = parseMonthly(chart(hk, [1790784000, 1793462400, 1796054400], [23294.419921875, 22694.76953125, null]))
+  assert.deepEqual(r.rows, [['2026-10-01', 23294.42], ['2026-11-01', 22694.77]])
+  assert.equal(r.latestDate, '2026-11-30')
+  // 只有 gmtoffset、没有时区名时按偏移换算
+  assert.deepEqual(parseMonthly(chart({ gmtoffset: 28800 }, [1793462400], [1])).rows, [['2026-11-01', 1]])
+})
+test('月线日期按交易所当地时间：美股 00:00 纽约（夏令时与冬令时）及末尾当日最新价', () => {
+  const us = { symbol: '^GSPC', gmtoffset: -18000, exchangeTimezoneName: 'America/New_York', regularMarketTime: 1796074890 }
+  // 1790827200 = 2026-10-01T04:00Z（EDT）；1793505600 = 2026-11-01T04:00Z；1796074890 = 2026-11-30 16:41 EST（当日最新价）
+  const r = parseMonthly(chart(us, [1790827200, 1793505600, 1796074890], [7580.06982421875, 7297.490234375, 7344.72998046875]))
+  assert.deepEqual(r.rows, [['2026-10-01', 7580.07], ['2026-11-01', 7297.49], ['2026-11-30', 7344.73]])
+  assert.equal(r.latestDate, '2026-11-30')
+  // 1764565200 = 2025-12-01T05:00Z（EST）
+  assert.deepEqual(parseMonthly(chart(us, [1764565200], [6845.5])).rows, [['2025-12-01', 6845.5]])
+})
+test('yahooBarDate：外汇按伦敦夏令时取日期；没有 meta 时按 UTC；未知时区退回 gmtoffset', () => {
+  // HKD=X 日线 1783897200 = 2026-07-12T23:00Z = 伦敦 2026-07-13 00:00（BST）
+  assert.equal(yahooBarDate(1783897200, { gmtoffset: 0, exchangeTimezoneName: 'Europe/London' }), '2026-07-13')
+  assert.equal(yahooBarDate(1783897200, undefined), '2026-07-12')
+  assert.equal(yahooBarDate(1783897200, { exchangeTimezoneName: 'Not/AZone', gmtoffset: 3600 }), '2026-07-13')
 })

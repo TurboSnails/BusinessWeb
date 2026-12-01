@@ -14,6 +14,16 @@ export function assertRetained(old, fresh, label, open = null) {
 }
 
 /**
+ * 雅虎月线按交易所当地时间标在当月 1 日（parseMonthly → yahooBarDate），末尾可多一行当日最新价。
+ * 其他日期说明日期换算回退了（例如又按 UTC 把东八区月线标成上月月末），不能发布。
+ */
+export function assertYahooMonthLabels(ix, label) {
+  if (!/Yahoo/i.test(ix?.priceSource ?? '') || !Array.isArray(ix?.monthly)) return
+  const bad = ix.monthly.slice(0, -1).find(([d]) => typeof d !== 'string' || !d.endsWith('-01'))
+  if (bad) throw new Error(`${label} 雅虎月线日期应为当月 1 日（交易所当地时间），出现 ${bad[0]}，保留原快照`)
+}
+
+/**
  * 自动更新时逐个指数把关月线：某个指数这次拿到的历史变短、改写了已收盘月份或最新日期回退，
  * 只让这个指数沿用旧的月线和最新价并返回警告，其余指数照常更新，避免一个来源异常拖垮整份快照。
  */
@@ -23,6 +33,7 @@ export function keepRegressedMonthly(next, previous) {
     const old = previous?.indexes?.[key]
     if (!old?.monthly?.length || ix === old) continue
     try {
+      assertYahooMonthLabels(ix, `${key} 月线`)
       assertRetained(old.monthly, ix.monthly, `${key} 月线`, 'month')
       if (old.latest?.date > ix.latest?.date) throw new Error(`${key} 最新观测回退，保留原快照`)
     } catch (error) {
@@ -44,13 +55,15 @@ export function assertIndexSnapshot(next, previous = null, asOf = new Date().toI
   if (!realDate(asOf) || !realDate(cutoff) || cutoff > asOf) throw new Error('快照日期无效或超出截止日')
   const valid = rows => Array.isArray(rows) && rows.every((p, i) => Array.isArray(p) && validDate(p[0]) && Number.isFinite(p[1]) && p[1] > 0 && (!i || rows[i - 1][0] < p[0]))
   // 月线最后一根是当月未收盘的 K 线（本站 PE 当月值同理，随月内刷新变化），旧快照末尾还可能追加了当日最新价，二者每次运行都会变；
-  // 雅虎按 UTC 给港股、A 股月线标日期，当月 K 线会落在上月最后一天（如 11 月标成 10-31），所以可变区从上月最后一天算起。
+  // 可变区从上月最后一天算起：腾讯月线标在当月最后一个交易日，上月最后一天之后的点都属于当月或更晚。
+  // （雅虎月线 2026-12 起按交易所当地时间标在当月 1 日；此前恒指、上证按 UTC 标成上月月末，已由 scripts/fix-index-monthly-labels.mjs 修正。）
   const retain = (old, fresh, label, open = null) => {
     if (!options.allowHistoryRewrite) assertRetained(old, fresh, label, open)
   }
   for (const key of Object.keys(previous?.indexes ?? {})) if (!next.indexes[key]) throw new Error(`${key} 指数消失，保留原快照`)
   for (const [key, ix] of entries) {
     if (!ix.latest || !Number.isFinite(ix.latest.value) || ix.latest.value <= 0 || !validDate(ix.latest.date) || !valid(ix.monthly) || !ix.monthly.length || !valid(ix.fpe) || (ix.ref && !valid(ix.ref.points))) throw new Error(`${key} 指数数据结构或观测无效`)
+    assertYahooMonthLabels(ix, key)
     const old = previous?.indexes?.[key]
     retain(old?.monthly, ix.monthly, `${key} 月线`, 'month')
     retain(old?.fpe, ix.fpe, `${key} 本站PE`, 'month')
