@@ -9,6 +9,8 @@ import {
   type SensitivityInput, type Snapshot,
 } from '../features/ai-token-economics/data'
 import { useLatestSnapshot, type RefreshState } from '../features/ai-token-economics/useLatestSnapshot'
+import TimeSeriesSection from '../features/ai-token-economics/TimeSeriesSection'
+import SnapshotTable from '../features/ai-token-economics/SnapshotTable'
 import '../styles/ai-token-economics.css'
 
 const pct = (v: number, digits = 1) => Number.isFinite(v) ? `${v >= 0 ? '+' : '−'}${(Math.abs(v) * 100).toFixed(digits)}%` : '—'
@@ -51,7 +53,7 @@ function Sensitivity(): JSX.Element {
 const REFRESH_TEXT: Record<RefreshState, string> = {
   idle: '',
   loading: '正在向 Ramp 取最新一期…',
-  newer: '已取到更新的一期，仅本次浏览显示；每月 16 日自动保存。',
+  newer: '已取到更新的一期，仅本次浏览显示；每周一、四自动保存。',
   same: '已是最新一期，无需更新。',
   error: '暂时取不到 Ramp 数据，仍显示已保存的一期。',
 }
@@ -62,7 +64,7 @@ function DataBar({ snapshot, saved, state, refresh }: { snapshot: Snapshot; save
       <p>
         <b>数据截至 {snapshot.weekEnding} 当周</b>（对比 {snapshot.comparedWeekEnding} 当周）
         {snapshot.weekEnding !== saved.weekEnding && <span className="ate-tag">未保存</span>}
-        <small>已保存最新一期：{saved.weekEnding} · 来源 Ramp AI Index · 每月自动更新</small>
+        <small>已保存最新一期：{saved.weekEnding} · 来源 Ramp AI Index · 每周一、四自动更新</small>
       </p>
       <button type="button" className="ate-reset" onClick={refresh} disabled={state === 'loading'}>
         <RefreshCw size={15} aria-hidden="true" />{state === 'loading' ? '刷新中…' : '刷新最新数据'}
@@ -89,13 +91,15 @@ export default function AiTokenEconomics(): JSX.Element {
         <h1>模型降价与利润：需求涨得比价格跌得快吗</h1>
         <p className="ate-lead">用量还在涨得比价格跌得快，客户总支出仍在增长；Anthropic 招股书显示它 2026 年二季度营业利润已转正，但只有一个季度，OpenAI 没有可比数据。</p>
         <p className="ate-note" role="note">
-          思路整理自 2026-10-25 的一段 AI 对话，2026-11-28 按最新数据刷新。Ramp 的数字（用量、支出、综合单价、份额）由脚本直接解析自 Ramp AI Index 页面；API 价格核对了 OpenAI、Anthropic 官方价格页；Anthropic 财务来自其招股书，经雅虎财经等多家报道交叉核对（未能直接读到美国证监会的原文）。仍标“对话所述”的条目没有找到原始来源。标为“可复算”的值由页面内公式推出。研究参考，不构成买卖建议。
+          思路整理自 2026-10-25 的一段 AI 对话，2026-11-28 按最新数据刷新，2026-12-01 补充了逐日、月度、周度的时间序列（Ramp、OpenRouter、Epoch AI，部分历史从网页存档补齐）。Ramp 的数字（用量、支出、综合单价、份额）由脚本直接解析自 Ramp AI Index 页面；API 价格核对了 OpenAI、Anthropic 官方价格页；Anthropic 财务来自其招股书，经雅虎财经等多家报道交叉核对（未能直接读到美国证监会的原文）。仍标“对话所述”的条目没有找到原始来源。标为“可复算”的值由页面内公式推出。研究参考，不构成买卖建议。
         </p>
       </header>
 
+      <TimeSeriesSection snapshots={history} />
+
       <section className="ate-section" aria-labelledby="ate-concentration">
         <h2 id="ate-concentration">一、“80% 收入来自 1% 用户”对不对</h2>
-        <p>说法来自媒体转述的 Ramp 首席经济学家观点：头部 1% 企业客户贡献约 80% 的 OpenAI / Anthropic 相关支出（Ramp 指数页面没有直接写出这句，属对话所述）。页面上能核对的是：AI 支出最高的 1% 企业，每名员工每月花在 AI 上的中位数约 1.02 万美元。这是 Ramp 观察到的样本，不是两家公司经审计的全部收入结构。</p>
+        <p>说法来自媒体转述的 Ramp 首席经济学家观点：头部 1% 企业客户贡献约 80% 的 OpenAI / Anthropic 相关支出（Ramp 指数页面没有直接写出这句，属对话所述）。页面上能核对的是：AI 支出最高的 1% 企业，每名员工每月花在 AI 上的中位数约 1.02 万美元（2026 年 10 月，月度走势见上方「付费企业每名员工每月的 AI 支出」图）。这是 Ramp 观察到的样本，不是两家公司经审计的全部收入结构。</p>
         <p>更直接的证据在 Anthropic 的招股书：约五分之一的收入来自两名客户（雅虎财经报道）。截至 2026 年 9 月，过去 12 个月付费超过 100 万美元的客户约 1,900 家。</p>
         <p>收入集中本身不是坏事——大企业年付数千万美元，个人用户月付 20 美元，自然集中。要警惕的是头部客户主要是靠融资买 API 的 AI 初创公司，收入循环依赖，终端付费能否覆盖，才决定可持续性。</p>
       </section>
@@ -128,6 +132,7 @@ export default function AiTokenEconomics(): JSX.Element {
           unit=" · 美元，按实际模型组合加权，非官方标价"
           format={usd}
           groups={vendors.map(v => ({ label: v.name, before: v.before, after: v.after }))}
+          legend={[`前（${snapshot.comparedWeekEnding} 当周）`, `后（${snapshot.weekEnding} 当周）`]}
         />
         <div className="ate-table-wrap">
           <table>
@@ -142,12 +147,8 @@ export default function AiTokenEconomics(): JSX.Element {
 
       {history.length > 1 && <section className="ate-section" aria-labelledby="ate-history">
         <h2 id="ate-history">历次快照</h2>
-        <div className="ate-table-wrap">
-          <table>
-            <thead><tr><th>当周截至</th><th>Token 用量</th><th>Token 支出</th><th>两家综合单价</th></tr></thead>
-            <tbody>{[...history].reverse().map(h => <tr key={h.weekEnding}><th scope="row">{h.weekEnding}</th><td>{pct(h.tokenUsage)}</td><td>{pct(h.tokenSpend)}</td><td>${h.price.combined.now.toFixed(2)}（{pct(h.price.combined.change)}）</td></tr>)}</tbody>
-          </table>
-        </div>
+        <p>Ramp Tokenomics 表每 1–2 周换一期。每周一、四自动抓取；2026-10-23 当周原先漏抓，已从互联网档案馆的网页存档补齐，表中注明了每期来自哪次存档。</p>
+        <SnapshotTable history={history} />
       </section>}
 
       <section className="ate-section" aria-labelledby="ate-margin">
@@ -162,6 +163,7 @@ export default function AiTokenEconomics(): JSX.Element {
             { label: '成本', before: before.cost, after: after.cost },
             { label: '毛利润', before: grossPerUnit(before), after: grossPerUnit(after) },
           ]}
+          legend={['降价前', '降价后']}
         />
         <p>售价 {pct(changeOf(before.price, after.price), 0)}，成本 {pct(changeOf(before.cost, after.cost), 0)}，单位毛利润 {pct(changeOf(grossPerUnit(before), grossPerUnit(after)), 0)}。要维持毛利总额，销量要达到原来的 <b>{volumeMultipleToKeepGross(before, after)} 倍</b>（即增长 150%）。</p>
         <Sensitivity />
@@ -197,7 +199,7 @@ export default function AiTokenEconomics(): JSX.Element {
           <li>营业亏损收窄到 {yi(fin.operatingLossH1_2026)} 亿美元：一季度亏损约 17 亿，<b>二季度营业利润 {yi(fin.operatingIncomeQ2_2026)} 亿</b>。</li>
           <li>上半年净亏损 {yi(fin.netLossH1_2026)} 亿美元，其中约 {yi(fin.nonCashFairValueH1_2026)} 亿是可转债等按公允价值重估的非现金损失，不反映经营。</li>
         </ul>
-        <p>这说明至少在 Anthropic，到 2026 年二季度为止，用量和收入的增长盖过了降价。但只有一个季度；它已锁定的云算力合约规模巨大（媒体报道约 4,300 亿美元），算力支出能否持续低于收入增长，要看后续季度。</p>
+        <p>这说明至少在 Anthropic，到 2026 年二季度为止，用量和收入的增长盖过了降价。但只有一个季度（修订版招股书显示三季度收入约 170 亿美元，Fortune 报道；三季度的利润数字本页尚未核对，收入走势见页首「季度收入」图）；它已锁定的云算力合约规模巨大（媒体报道约 4,300 亿美元），算力支出能否持续低于收入增长，要看后续季度。</p>
         <p className="ate-note">收入口径也不同：对话称路透社报道 OpenAI 对部分云渠道收入按净额确认，Anthropic 按总额确认，直接比较两家收入会失真（对话所述，未找到原文）。</p>
       </section>
 

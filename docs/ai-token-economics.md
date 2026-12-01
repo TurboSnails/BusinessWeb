@@ -1,25 +1,51 @@
 # AI 降价与利润页的数据维护
 
-页面：`/invest/ai-token-economics`（`src/pages/AiTokenEconomics.tsx`）。
+页面：`/invest/ai-token-economics`（`src/pages/AiTokenEconomics.tsx`）。数据都在 `src/features/ai-token-economics/`。
 
-## 数据来源与更新方式
+## 数据文件
+
+| 文件 | 内容 | 来源 | 频率 / 范围 | 怎么更新 |
+| --- | --- | --- | --- | --- |
+| `snapshots.json` | Ramp Tokenomics 表各期：当周对比 4 周前的用量、支出变化，OpenAI / Anthropic / 两家综合的每百万 Token 价格，各供应商支出与用量份额 | [Ramp AI Index](https://ramp.com/data/ai-index) | 不定期，每 6–14 天换一期；2026-10-11 起 | 自动（追加）；2026-10 的缺期由回填脚本从网页存档补齐，`archive` 字段是存档地址 |
+| `ramp-token-daily.json` | 逐日（7 日滚动合计）Token 数与花费，OpenAI / Anthropic | Ramp 页面内嵌的 `tokenPrices` 图表数据，取自 [2026-10-21 的网页存档](https://web.archive.org/web/20261021125628/https://ramp.com/data/ai-index) | 逐日，2025-01-01 至 2026-10-11 | **冻结**：Ramp 在 2026-10-22 前后把这张图撤下，线上页面不再有 |
+| `ramp-monthly.json` | 企业 AI 采用率（全部 / Anthropic / OpenAI / xAI / DeepSeek / Mistral）、AI 占企业非薪酬支出、付费企业人均 AI 支出（中位数、最高 10%、最高 1%） | Ramp 页面内嵌的图表数据 | 月度，2023-07 起 | 自动；Ramp 每月修订旧月份，整段换成最新一版 |
+| `openrouter-weekly.json` | 每周处理的 Token 总量（含 / 不含 BYOK）与各开发商 Token（每周前 9 名 + 其他） | OpenRouter 排行榜接口 `model-rankings-chart`、`author-market-share`（滚动最近一年）；更早的来自[排行榜页面](https://openrouter.ai/rankings)的网页存档（2025-03、06、09、12，2026-03 五版） | 周度，2024-03-11 起 | 自动（追加，同周覆盖，旧周保留） |
+| `price-trends.json` | 在某基准上达到某门槛的最便宜模型及其价格（输入输出 3:1 加权） | [Epoch AI](https://epoch.ai/data-insights/llm-inference-price-trends)，CC BY | 不定期，2021-11 至 2025-02 | 自动重取 CSV（Epoch 不更新就不变） |
+| `revenue.json` | OpenAI、Anthropic 的年化收入与季度收入，每条带出处链接与来源类型 | 公司公告、招股书（经媒体报道）、主要媒体援引知情人士 | 不定期，2023 起 | **手工**：找到新的有出处数字时追加 |
+
+`data.ts` 里的手工数据（Anthropic 招股书财务、官方价格变化、结论核对表）不随自动任务更新。
+
+## 更新方式
 
 | 方式 | 说明 |
 | --- | --- |
-| 每月自动 | `.github/workflows/ai-token-economics.yml` 每月 16 日抓取 [Ramp AI Index](https://ramp.com/data/ai-index) 的 Tokenomics 表，追加到 `src/features/ai-token-economics/snapshots.json`，提交后触发 Pages 部署。 |
+| 自动 | `.github/workflows/ai-token-economics.yml` 每周一、四 UTC 06:00 运行 `scripts/ai-token-economics.mjs`。2026-10/11 的存档显示 Tokenomics 表在 10-22、10-28、11-11、11-19 换期，原来每月一次会漏期（10-23 当周就漏了）；OpenRouter 周一出上一周，周四再取一次修订值。 |
 | 本地手动 | `npm run ai-token:update`，效果与 Action 相同。 |
-| 页面手动 | 页面上的「刷新最新数据」调用 `/api/ai-token-economics`（本地由 Vite 中间件、线上由 Vercel 函数），取到更新一期只在本次浏览中覆盖显示，**不写入文件**。 |
+| 页面手动 | 「刷新最新数据」调用 `/api/ai-token-economics`（本地 Vite 中间件、线上 Vercel 函数），只抓 Ramp Tokenomics，取到更新一期只在本次浏览中显示，**不写入文件**。 |
+| 重建历史 | `node scripts/ai-token-backfill.mjs [--cache <目录>]`：从网页存档重新生成 `ramp-token-daily.json`、补 `snapshots.json` 的存档期、重建 `openrouter-weekly.json`。用到的存档时间戳写在脚本顶部。 |
 
-解析代码：`server/ramp-ai-index.mjs`，测试：`scripts/ai-token-economics.test.mjs`（样本 `scripts/fixtures/ramp-ai-index.html`）。
+代码：解析在 `server/ai-token-sources.mjs`（时间序列）与 `server/ramp-ai-index.mjs`（Tokenomics 表），只用 Node 内置模块；测试 `scripts/ai-token-economics.test.mjs`；页面换算在 `series.ts`（测试 `series.test.ts`）。
 
 ## 失败处理
 
-- Ramp 页面结构变化或抓取失败：脚本抛错、非零退出、不改动 `snapshots.json`，Action 报红。修复解析后重跑。
+- 四个来源（Ramp Tokenomics、Ramp 月度、OpenRouter、Epoch）互不影响：哪个抓取或解析失败，就跳过它、保留旧文件，其余照常写入并提交；脚本最后以非零状态退出，Action 在提交成功部分之后报红。
+- 解析函数在结构对不上时抛错，不返回残缺数据；Ramp 月度序列变短时拒绝覆盖。
+- 只在数据真的变了时写文件（`retrievedAt` 不算），没有新数据就不提交、不部署。
+- Tokenomics 同一周：数字没变保留旧记录（含存档出处）；Ramp 修订了数字则换新数并写 `revisedAt`。
 - 页面刷新失败：继续显示已保存数据，并提示。
-- 同一周重复抓取按 `weekEnding` 覆盖；历史升序保留。
 
 ## 口径提醒
 
-- `tokenUsage`、`tokenSpend` 覆盖 Ramp 样本内全部模型供应商；`price.combined` 只覆盖 OpenAI + Anthropic，两者不能直接相乘（页面有演算）。
-- Ramp 样本来自使用其 Token 管理产品的企业，不代表全市场；不含模型公司的成本和利润。
-- 2026-11-28 手工刷新：Anthropic 财务改用招股书数字（经雅虎财经等报道交叉核对，SEC 原文需带联系邮箱的 User-Agent 才能下载，未下载）；价格变化核对了 OpenAI、Anthropic 官方价格页；无法找到原文的对话内容已删除或仍标「对话所述」。这些手工数据在 `data.ts`，不随每月任务更新，需要时手工更新。
+- **Ramp 样本**：使用 Ramp 的美国企业，Token 数据更窄，只含用 Ramp Token 支出管理产品的企业。新客户接入会抬高用量和花费的绝对值（2025 年初每周花费只有几万美元），所以页面上的用量 / 花费图默认看近一年、以区间首日为 100；花费 ÷ 用量得到的单价不受样本扩张影响。花费按 API 标价折算，不一定是实际账单。
+- `tokenUsage`、`tokenSpend` 覆盖 Ramp 样本内全部模型供应商；`price.combined` 与逐日数据只覆盖 OpenAI + Anthropic。逐日数据与 Tokenomics 表同一口径（已核对 2026-09-13、10-11 两期的三组价格到分），所以价格图在 2026-10-11 之后接上表里各期的点。
+- 2026-10-23 当周 Ramp 修订过：10-28 的存档为综合价 0.59 / 0.77 美元，10-31 起为 0.56 / 0.76，取修订后的数。
+- **OpenRouter**：开发者中转渠道，偏向低价和开源模型，不含 OpenAI、Anthropic 自家渠道。2024-09-09 之前的周只有 2025-03 / 06 两版旧存档，比后来的版本低 2%–15%（统计口径变过），图上画「换口径」线；2025-03 之前的存档图只有前若干名、没有「其他」，合计不是总量，没用。自 2026-08-31 起总量含「显著的 BYOK 流量」，`organic` 为不含的数。开发商份额只有每周前 9 名，不在前 9 名的周是缺口；2025-11-30 之前的份额按周日起算，之后按周一。每条记录的 `vintage` 写明来自哪版存档或哪天的接口。
+- **Epoch AI**：数据只到 2025-02；每个点是当时达到门槛的最便宜模型（按发布日期），两点之间价格不变。
+- **收入**：年化收入（run-rate）≠ 会计年度收入；Anthropic 按总额、OpenAI 按净额确认经云平台的销售，直接比较会高估 Anthropic。OpenAI 2026 年 9 月底有「接近 700 亿」（按 Anthropic 口径换算）与「约 500 亿」（自身口径）两种说法，只画后者。预测、目标、聚合网站估算不收。
+- 2026-11-28 手工刷新：Anthropic 财务改用招股书数字（经雅虎财经等报道交叉核对，SEC 原文需带联系邮箱的 User-Agent 才能下载，未下载）；价格变化核对了 OpenAI、Anthropic 官方价格页；无法找到原文的对话内容已删除或仍标「对话所述」。
+
+## 考察过但没用的数据
+
+- Ramp 页面的 `modelShareCurated`（各型号支出份额）：只有按州、行业、规模、融资状态切分的数，没有全部企业的合计，无法画总体走势。
+- 2024-12 及更早的 OpenRouter 存档图：只有前若干名模型、没有「其他」，加起来不是总量。
+- OpenAI / Anthropic 官方 API 标价的完整历史：工作量大且与「实付单价」不是一回事；页面用 Epoch（同等能力最低价）和 Ramp（实付均价）两条连续序列代替，近期标价变化仍在第五节手工列出。

@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'ai-token-economics-timeseries-2026-12-01',
+    date: '2026-12-01',
+    title: 'AI 降价与利润页新增「时间序列」：用量、单价、份额、采用率、收入都能连续看走势',
+    description: '页首新增 11 张可悬停的走势图，缺数据的时段留空、不插值：Ramp 企业样本 2025-01 至 2026-10 的逐日 Token 用量、花费与每百万 Token 均价（OpenAI、Anthropic 分开），以及 Anthropic 在两家中的份额；Ramp 2023-07 起的月度企业 AI 采用率（全部、Anthropic、OpenAI、xAI 等）、人均 AI 支出和 AI 占企业支出比例；OpenRouter 2024-03 起每周处理的 Token 与各开发商份额；Epoch AI 整理的「达到同等能力的最低价格」；OpenAI、Anthropic 有出处的年化收入与季度收入（每个点列出原文链接）。每张图配一两句怎么读、看到了什么和样本局限，可切换显示哪些线、看哪段区间，鼠标悬停或键盘方向键显示当天数值和来源。「历次快照」改成可排序表并能下载 CSV，补上了原先漏抓的 2026-10-23 一期，每期注明来自哪次网页存档。数据改为每周一、四自动更新。',
+    href: '/invest/ai-token-economics',
+  },
+  {
     id: 'us-data-putcall-history-2026-12-01',
     date: '2026-12-01',
     title: '美股数据中心「全市场看跌 / 看涨比」改版：1995 年至今逐日可查，图表能悬停，逐日表能排序、下载',

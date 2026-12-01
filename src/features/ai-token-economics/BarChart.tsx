@@ -31,7 +31,7 @@ export default function BarChart({ title, bars, format, unit }: { title: string;
 }
 
 /** 前后对比的分组竖条图 */
-export function PairChart({ title, groups, unit, format }: { title: string; groups: Array<{ label: string; before: number; after: number }>; unit?: string; format: (v: number) => string }): JSX.Element {
+export function PairChart({ title, groups, unit, format, legend = ['前', '后'] }: { title: string; groups: Array<{ label: string; before: number; after: number }>; unit?: string; format: (v: number) => string; legend?: [string, string] }): JSX.Element {
   const width = 640, height = 260, left = 20, bottom = 44, top = 24
   const max = Math.max(...groups.flatMap(g => [g.before, g.after])) * 1.15
   const plotH = height - top - bottom
@@ -52,7 +52,7 @@ export function PairChart({ title, groups, unit, format }: { title: string; grou
           </g>
         })}
       </svg>
-      <p className="ate-legend"><span className="ate-swatch ate-swatch--b" />前（09-13 周 / 降价前）<span className="ate-swatch ate-swatch--a" />后（10-11 周 / 降价后）</p>
+      <p className="ate-legend"><span className="ate-swatch ate-swatch--b" />{legend[0]}<span className="ate-swatch ate-swatch--a" />{legend[1]}</p>
     </figure>
   )
 }

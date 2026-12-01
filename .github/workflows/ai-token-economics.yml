@@ -2,8 +2,9 @@ name: Update AI token economics
 
 on:
   schedule:
-    # 每月 16 日 UTC 06:00：Ramp AI Index 按周更新，月中取一期最新完整周
-    - cron: '0 6 16 * *'
+    # 每周一、四 UTC 06:00。2026-10/11 的网页存档显示 Ramp Tokenomics 表每 6–14 天换一期（10-22、10-28、11-11、11-19），
+    # 每月一次会漏期（10-23 当周就漏过）；OpenRouter 周度数据每周一出上一周，周四再取一次修订值。
+    - cron: '0 6 * * 1,4'
   workflow_dispatch:
 
 permissions:
@@ -23,22 +24,25 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      # 抓取或解析失败时脚本非零退出，Action 报红，不提交残缺数据
-      - name: Fetch Ramp AI Index
+      # 四个来源各自独立：失败的来源保留旧文件，其余照常写入；脚本非零退出时先提交成功的部分，最后再让 Action 报红
+      - name: Fetch AI token data
+        id: fetch
+        continue-on-error: true
         run: node scripts/ai-token-economics.mjs
       - name: Commit if changed
         id: commit
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- src/features/ai-token-economics/snapshots.json; then
+          files=(src/features/ai-token-economics/snapshots.json src/features/ai-token-economics/ramp-monthly.json src/features/ai-token-economics/openrouter-weekly.json src/features/ai-token-economics/price-trends.json)
+          if git diff --quiet -- "${files[@]}"; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/features/ai-token-economics/snapshots.json
-          git commit -m "data(ai-token): 更新 Ramp AI Index $(date -u +%Y-%m-%d)"
+          git add -- "${files[@]}"
+          git commit -m "data(ai-token): 更新 AI 降价与利润页数据 $(date -u +%Y-%m-%d)"
           bash scripts/git-push-retry.sh
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Deploy GitHub Pages
@@ -46,3 +50,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main
+      - name: Fail if a source failed
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "有数据来源抓取失败，见 Fetch AI token data 步骤日志；成功的部分已提交。"
+          exit 1

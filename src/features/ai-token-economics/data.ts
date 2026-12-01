@@ -2,10 +2,11 @@
 // Ramp 数字由脚本解析自 Ramp AI Index；API 价格核对了 OpenAI、Anthropic 官方价格页；
 // Anthropic 财务来自其招股书（S-1，2026-10-26 公开递交），经雅虎财经等媒体报道交叉核对，SEC 原文未能直接下载。
 // 仍标「对话所述」的条目没有找到原始来源。推导值在下面用函数复算。
+// 2026-12-01 补充时间序列（逐日 / 月度 / 周度），见 series.ts 与 docs/ai-token-economics.md。
 
 import raw from './snapshots.json'
 
-export type Verification = '已核对 Ramp' | '官方价格页' | '招股书（媒体报道）' | '页面查看' | '对话所述' | '可复算' | '假设'
+export type Verification = '已核对 Ramp' | '官方价格页' | '招股书（媒体报道）' | '公司公告' | '公开报道' | '网页存档' | '页面查看' | '对话所述' | '可复算' | '假设'
 
 export interface PricePoint { now: number; prev: number; change: number }
 export interface ShareChange { now: number; prev: number }
@@ -21,9 +22,15 @@ export interface Snapshot {
   spendShare: Record<string, ShareChange>
   volumeShare: Record<string, ShareChange>
   source: string
+  /** 回填自网页存档时的存档地址（https://web.archive.org/web/<时间戳>/…） */
+  archive?: string
+  /** Ramp 修订过本期等说明 */
+  note?: string
+  /** 自动更新时发现 Ramp 改了已保存的数字，记下改动日期 */
+  revisedAt?: string
 }
 
-/** 已保存的历史快照（每月自动追加），升序 */
+/** 已保存的历史快照（每周一、四自动追加；2026-10 的缺期从网页存档补齐），升序 */
 export const SAVED_SNAPSHOTS = (raw as { snapshots: Snapshot[] }).snapshots
 
 /** 取更晚的一期；同一周时以 candidate（刚抓取的）为准 */
@@ -186,5 +193,5 @@ export const PRICE_EVENTS: PriceEvent[] = [
   { item: 'OpenAI GPT-6.2 Astra', change: '8 / 40 美元；GPT-6 Astra 为 10 / 50，低 20%；缓存输入 1.00 → 0.40 美元', status: '官方价格页' },
   { item: 'OpenAI GPT-6 Sol / Luna', change: 'Sol 2 / 10、Luna 0.10 / 0.50 美元；GPT-5.6 同档为 4 / 20、0.20 / 1.20，约低一半', status: '官方价格页' },
   { item: 'OpenAI 后台请求', change: '允许 2 小时内完成便宜 30%，允许 8 小时内完成便宜 40%', status: '官方价格页' },
-  { item: 'OpenRouter 周榜', change: '用量第一的 DeepSeek V4.1 Flash 约 83 万亿 Token / 周，是第二名的两倍多，低价模型占走大部分调用量（榜单未注明日期）', status: '页面查看' },
+  { item: 'OpenRouter 周榜', change: '用量第一的 DeepSeek V4.1 Flash 约 107 万亿 Token / 周，是第二名（腾讯 Hy4 Flash，约 25 万亿）的四倍多，低价模型占走大部分调用量（2026-12-01 查看 openrouter.ai/rankings.md；11-28 查看时约 83 万亿，榜单未注明日期）。逐周走势见页首 OpenRouter 图', status: '页面查看' },
 ]

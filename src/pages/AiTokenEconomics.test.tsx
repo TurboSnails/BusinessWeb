@@ -66,6 +66,45 @@ describe('AI 降价与利润页', () => {
     expect(screen.getByRole('img', { name: new RegExp(`Ramp 样本：对应周变化.*Token 用量 ${usage}`) })).toBeTruthy()
   })
 
+  it('时间序列：多张图，键盘可逐点查看读数（日期、数值、来源）', () => {
+    const { container } = renderPage()
+    expect(screen.getByRole('heading', { name: '时间序列：需求、价格、份额怎么一起变' })).toBeTruthy()
+    const charts = container.querySelectorAll('.ate-ts')
+    expect(charts.length).toBeGreaterThanOrEqual(10)
+    const price = screen.getByRole('img', { name: /每百万 Token 平均价格/ })
+    fireEvent.keyDown(price, { key: 'Home' })
+    const tip = container.querySelector('.ate-ts-tip')
+    expect(tip?.textContent).toContain('2025-01-01')
+    expect(tip?.textContent).toContain('来源：Ramp 逐日（网页存档）')
+    fireEvent.keyDown(price, { key: 'Escape' })
+    expect(container.querySelector('.ate-ts-tip')).toBeNull()
+  })
+
+  it('时间序列：可关掉某条线，也可切换区间', () => {
+    const { container } = renderPage()
+    const fig = [...container.querySelectorAll('.ate-ts')].find(f => f.textContent?.includes('为 AI 付费的企业占比'))!
+    const toggle = [...fig.querySelectorAll('button')].find(b => b.textContent === 'OpenAI')!
+    expect(toggle.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(toggle)
+    expect(toggle.getAttribute('aria-pressed')).toBe('false')
+    expect(fig.querySelector('.ate-ts-readout')?.textContent).not.toContain('OpenAI')
+    const half = [...fig.querySelectorAll('button')].find(b => b.textContent === '近半年')!
+    fireEvent.click(half)
+    expect(half.getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('历次快照：默认最新在前，点表头可排序', () => {
+    const { container } = renderPage()
+    const table = container.querySelector('.ate-snap-table')!
+    const firstRow = () => table.querySelector('tbody tr th')?.textContent
+    expect(firstRow()).toBe(latest.weekEnding)
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(SAVED_SNAPSHOTS.length)
+    fireEvent.click([...table.querySelectorAll('thead button')].find(b => b.textContent === 'Token 用量')!)
+    const top = [...SAVED_SNAPSHOTS].sort((a, b) => b.tokenUsage - a.tokenUsage)[0]
+    expect(firstRow()).toBe(top.weekEnding)
+    expect(screen.getByRole('button', { name: '下载 CSV' })).toBeTruthy()
+  })
+
   it('敏感性滑块即时重算毛利', () => {
     const { container } = renderPage()
     expect(container.querySelector('.ate-result')?.textContent).toContain('60.8')
