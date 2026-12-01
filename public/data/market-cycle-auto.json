@@ -19,7 +19,7 @@
   {
    "id": "historyofmarket.com",
    "url": "https://historyofmarket.com",
-   "fetchedAt": null
+   "fetchedAt": "2026-11-30T22:07:11.532Z"
   },
   {
    "id": "query.sse.com.cn",
@@ -7305,7 +7305,10 @@
    "metricId": "fwd_pe",
    "value": 17.43,
    "unit": "倍",
-   "description": "History of Market（CC BY 4.0）标普500 自算 FY1/FY2 混合 Forward PE，日频按周取末值（自 2026-08-05）；与已停发的终端授权序列不拼接。"
+   "description": "History of Market（CC BY 4.0）标普500 自算 FY1/FY2 混合 Forward PE，日频按周取末值（自 2026-08-05）；与已停发的终端授权序列不拼接。",
+   "availableAt": null,
+   "firstSeenAt": "2026-11-30T22:07:11.532Z",
+   "fetchedAt": "2026-11-30T22:07:11.532Z"
   },
   {
    "market": "ndx",
@@ -7316,7 +7319,10 @@
    "metricId": "fwd_pe",
    "value": 18.08,
    "unit": "倍",
-   "description": "History of Market（CC BY 4.0）纳指100 自算 FY1/FY2 混合 Forward PE，日频按周取末值（自 2026-08-05）；与已停发的终端授权序列不拼接。"
+   "description": "History of Market（CC BY 4.0）纳指100 自算 FY1/FY2 混合 Forward PE，日频按周取末值（自 2026-08-05）；与已停发的终端授权序列不拼接。",
+   "availableAt": null,
+   "firstSeenAt": "2026-11-30T22:07:11.532Z",
+   "fetchedAt": "2026-11-30T22:07:11.532Z"
   }
  ],
  "issues": [
