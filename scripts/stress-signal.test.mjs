@@ -6,7 +6,7 @@ import test from 'node:test'
 import { envelopeFor } from './lib/dataset-specs.mjs'
 import {
   COMPONENTS, SINCE, alignToAxis, buildForward, buildPayload, computeStressSignal, episodesOf, expandingStd, expandingZ,
-  forwardReturn, forwardViolations, parseCboeCsv, parseFredCsv, parseOfrCsv, parseYahooChart, realizedVol, rollingStd, shareSeries,
+  forwardReturn, forwardViolations, tenMonthTrendOk, parseCboeCsv, parseFredCsv, parseOfrCsv, parseYahooChart, realizedVol, rollingStd, shareSeries,
 } from './lib/stress-signal.mjs'
 
 const close = (a, b, eps = 1e-12) => assert.ok(Math.abs(a - b) <= eps, `${a} ≠ ${b}`)
@@ -195,4 +195,24 @@ test('仓库里的 stress-signal.json：外壳合规，读数与规则自洽，�
   assert.ok(Math.abs(body.latest.share - body.latest.hits / body.latest.n) < 1e-4)
   assert.ok(body.episodes.length >= 40)
   assert.ok(body.forward.every(r => r.start >= body.since))
+})
+
+test('L-121 V2 十个月均线：上月月均价对最近 10 个完整月平均；不足 10 个月为 null', () => {
+  const axis = weekdays('2025-01-01', 290) // 约 13 个多月
+  const rising = axis.map((_, i) => 100 + i)
+  const falling = axis.map((_, i) => 400 - i)
+  const last = axis.length - 1
+  assert.equal(tenMonthTrendOk(axis, rising, last), true)
+  assert.equal(tenMonthTrendOk(axis, falling, last), false)
+  assert.equal(tenMonthTrendOk(axis, rising, 150), null) // 2025-08 只有 7 个完整月
+  // 同月内不同日结果相同（只看完整月）
+  const lastMonth = axis[last].slice(0, 7)
+  const first = axis.findIndex(d => d.startsWith(lastMonth))
+  assert.equal(tenMonthTrendOk(axis, falling, first), tenMonthTrendOk(axis, falling, last))
+})
+
+test('forward 行带 trendOk，冻结后被改写会报', () => {
+  const prev = [{ start: '2027-01-05', seenOn: '2027-01-05', share: 0.41, n: 21, hits: [], entry: '2027-01-06', trendOk: true, r21: null, r63: null }]
+  const next = [{ ...prev[0], trendOk: false }]
+  assert.deepEqual(forwardViolations(prev, next), ['forward 2027-01-05.trendOk'])
 })

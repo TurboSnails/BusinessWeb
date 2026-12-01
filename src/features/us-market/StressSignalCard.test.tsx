@@ -52,14 +52,14 @@ describe('StressSignalCard', () => {
 
   it('触发中、来源失败、数据过期都写明', () => {
     const data = { ...sample({ share: 0.45, hits: 9, n: 20, triggered: true, on: true }), sources: [{ id: 'fred:DTB3', ok: false, last: null, error: 'HTTP 500' }] }
-    data.forward = [{ start: '2026-12-04', seenOn: '2026-12-04', share: 0.45, n: 20, hits: [], entry: '2026-12-07', r21: 0.0312, r63: null }]
+    data.forward = [{ start: '2026-12-04', seenOn: '2026-12-04', share: 0.45, n: 20, hits: [], entry: '2026-12-07', trendOk: false, r21: 0.0312, r63: null }]
     const freshness: DatasetFreshness = { asOf: '2026-11-27', expected: '2026-12-08', lag: 6, unit: 'trading', stale: true, detail: '数据日 2026-11-27，落后 6 个交易日（超过 3 个交易日算过期）' }
     view({ data, freshness })
     expect(screen.getByText(/45%（20 项里 9 项）· 触发中/)).toBeTruthy()
     expect(document.querySelector('.us-stress__chip')?.getAttribute('data-on')).toBe('true')
     expect(screen.getByText(/本次没取到：fred:DTB3/)).toBeTruthy()
     expect(screen.getByText(/数据已过期/)).toBeTruthy()
-    expect(screen.getByText(/2026-12-04 开始，1 个月 \+3\.1%，3 个月 未满期/)).toBeTruthy()
+    expect(screen.getByText(/2026-12-04 开始（趋势已坏），1 个月 \+3\.1%，3 个月 未满期/)).toBeTruthy()
   })
 
   it('读取失败时显示原因，不显示读数', () => {

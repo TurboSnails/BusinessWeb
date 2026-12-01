@@ -24,7 +24,7 @@ export interface StressSignalData {
   ofr: { date: string; ratio: number | null; triggered: boolean; on: boolean; k: number } | null
   recent: [string, number | null, number][]
   episodes: [string, string | null][]
-  forward: { start: string; seenOn: string; share: number | null; n: number; hits: string[]; entry: string | null; r21: number | null; r63: number | null }[]
+  forward: { start: string; seenOn: string; share: number | null; n: number; hits: string[]; entry: string | null; trendOk?: boolean | null; r21: number | null; r63: number | null }[]
   sources: { id: string; ok: boolean; last: string | null; error?: string }[]
 }
 
@@ -101,8 +101,8 @@ export function StressSignalView({ data, freshness = null, error = null }: { dat
         <p className="us-copper__note">{STRESS_SIGNAL.rule}</p>
         <p className="us-copper__note">1990 年以来复刻出的信号开始日：{data.episodes.map(([s]) => s).join('、')}。</p>
         <p className="us-copper__note">
-          前推：{data.since} 起的新信号记下开始日与之后 21、63 个交易日的全球股市（MSCI ACWI）涨跌，满 8 次再看。
-          {data.forward.length === 0 ? '目前还没有新信号。' : data.forward.map(r => `${r.start} 开始，1 个月 ${signedPct(r.r21)}，3 个月 ${signedPct(r.r63)}`).join('；') + '。'}
+          前推：{data.since} 起的新信号记下开始日与之后 21、63 个交易日的全球股市（MSCI ACWI）涨跌，满 8 次再看；并行记下当时长期趋势坏没坏（L-121：上月月均价不低于十个月均线才买的写法，1974–1989 年新样本里只是略好）。
+          {data.forward.length === 0 ? '目前还没有新信号。' : data.forward.map(r => `${r.start} 开始${r.trendOk === true ? '（趋势没坏）' : r.trendOk === false ? '（趋势已坏）' : ''}，1 个月 ${signedPct(r.r21)}，3 个月 ${signedPct(r.r63)}`).join('；') + '。'}
         </p>
       </details>
     </section>

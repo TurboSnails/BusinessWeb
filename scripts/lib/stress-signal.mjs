@@ -399,6 +399,26 @@ export function forwardReturn(acwi, i, h) {
 }
 
 /**
+ * L-121 V2「趋势没坏才买」：开始日所在月的上一个完整月 ACWI 月均价 ≥ 最近 10 个完整月月均价的平均。
+ * 不足 10 个完整月返回 null。只作前推并行记录，不改读数。
+ */
+export function tenMonthTrendOk(axis, acwi, i) {
+  const month = axis[i].slice(0, 7)
+  const sums = new Map()
+  for (let k = 0; k <= i; k++) {
+    const m = axis[k].slice(0, 7)
+    if (m >= month) break
+    const cur = sums.get(m) ?? [0, 0]
+    cur[0] += acwi[k]; cur[1] += 1
+    sums.set(m, cur)
+  }
+  const avgs = [...sums.values()].map(([t, c]) => t / c)
+  if (avgs.length < 10) return null
+  const last10 = avgs.slice(-10)
+  return avgs[avgs.length - 1] >= last10.reduce((a, b) => a + b, 0) / 10
+}
+
+/**
  * 前推记录：起点（SINCE）及以后开始的信号，按首次看到时写一行并冻结；满 21 / 63 个交易日后补收益，补上后不再改。
  * 本次计算里的某个区间若已有记录（记录的开始日落在「区间开始前 10 个交易日 ～ 区间结束」内）就不重复记。
  */
@@ -417,6 +437,7 @@ export function buildForward(previous, res, asOf, since = SINCE) {
       n: res.n[s],
       hits: hitsAt(res, s),
       entry: res.axis[s + 1] ?? null,
+      trendOk: tenMonthTrendOk(res.axis, res.acwi, s),
       r21: null,
       r63: null,
     })
@@ -447,6 +468,7 @@ export function forwardViolations(previous, next) {
       if (p[key] !== null && p[key] !== undefined && p[key] !== r[key]) out.push(`forward ${p.start}.${key}`)
     }
     if (p.entry && p.entry !== r.entry) out.push(`forward ${p.start}.entry`)
+    if ('trendOk' in p && p.trendOk !== r.trendOk) out.push(`forward ${p.start}.trendOk`)
   }
   return out
 }
