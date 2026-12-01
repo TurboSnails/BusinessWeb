@@ -151,6 +151,8 @@
 
 ### 其他
 
+- [x] 港股交易日历（2026-12-01）：`scripts/lib/trading-calendar.mjs` 的 `hk.closed` 原先为空，港股公休被当成交易日、新鲜度误报 stale。已写入港交所证券假期 2025–2027（CT/063/24、CT/075/25、CT/077/26：[2025](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2024/ce_SEHK_CT_063_2024.pdf)、[2026](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2025/ce_SEHK_CT_075_2025.pdf)、[2027](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/ce_SEHK_CT_077_2026.pdf)）；半日市不进 `closed`（与美股 early close 同口径）。`docs/data-maintenance.md` 同步改掉「港股暂只排周末」。
+
 - [x] `scripts/migrate-dataset-envelope.mjs` 重包外壳时按规则重建 `source`，会丢掉生产脚本运行时追加的来源（如日 K 走腾讯备用时的 `tencent-kline`，`ths-tab-etf` / `ths-tab-cbond` 实测）。重包应保留已有 `source` 里不在规则内的条目（2026-12-01 合并时发现，手工还原）。
 
 - [x] 本机 `npm run test:scripts` 的「index-panorama 发布目录与源目录一致」失败（本机源目录与发布包不一致，CI 通过）：原因是源目录的 `data-bundle.js` 被 `.gitignore` 忽略，旧电脑留有以前刷新的本地副本，而发布包由 CI 每天更新。仓库一致性测试改为不比较这份不入库的副本（`check({ compareBundle: false })`），命令行 `index-panorama:check` 照旧比较（2026-12-01）。
