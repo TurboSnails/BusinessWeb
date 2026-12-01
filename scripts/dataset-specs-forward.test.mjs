@@ -176,7 +176,8 @@ test('前推月度小结：每月一份按冻结快照登记，索引按月判�
   const index = data('forward-digest/index.json')
   assert.equal(pickMeta(index).frequency, 'monthly')
   assert.equal(index.expectedLagDays, 45)
-  assert.equal(index.asOf, '2026-11-30')
+  // 索引的 asOf 跟着最新一个月走（北京日期），每月新增小结后会前进，不写死日期
+  assert.equal(index.asOf, data(`forward-digest/${index.latest}.json`).asOf)
   assert.equal(index.generatedAt, index.months[0].generatedAt)
 })
 
