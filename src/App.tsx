@@ -106,6 +106,7 @@ const SolidStateCompany = lazy(() => import('./pages/SolidStateCompany'))
 const FutureTrendCompany = lazy(() => import('./pages/FutureTrendCompany'))
 const IndustryLandscape = lazy(() => import('./pages/IndustryLandscape'))
 const KnowledgeCenter = lazy(() => import('./pages/KnowledgeCenter'))
+const SiteExplore = lazy(() => import('./features/site-explore/SiteExplore'))
 const EtfGuide = lazy(() => import('./pages/EtfGuide'))
 const BondFundReport = lazy(() => import('./pages/BondFundReport'))
 const StartHere = lazy(() => import('./pages/StartHere'))
@@ -223,6 +224,7 @@ export default function App(): JSX.Element {
           <Route path="/ai/dev-team" element={<DevTeamGuide />} />
           <Route path="/ai/:slug" element={<AiLabDirection />} />
           <Route path="/knowledge" element={<KnowledgeCenter />} />
+          <Route path="/explore" element={<SiteExplore />} />
           <Route path="/life" element={<LifeLab />} />
           <Route path="/life/human-3" element={<HumanLifePlan />} />
           <Route path="/life/my-analysis" element={<PersonalLifeAnalysis />} />

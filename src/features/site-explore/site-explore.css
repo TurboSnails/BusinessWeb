@@ -1,0 +1,4 @@
+.site-explore__title { font-size: 28px; margin: 12px 0; }
+.site-explore__summary { font-size: 13px; line-height: 1.7; color: var(--text-secondary, #7A766B); margin: 8px 0 14px; }
+.site-explore__code { margin-left: 8px; font-size: 12px; font-weight: 500; color: var(--text-secondary, #96958c); }
+@media (max-width: 800px) { .site-explore__title { font-size: 23px; } }

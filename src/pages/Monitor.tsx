@@ -1,3 +1,4 @@
+import { TABS, type TabId } from './Monitor.data'
 import React, { lazy, Suspense, useEffect, useState } from 'react'
 import { loadDataJson } from '../utils/dataJson'
 import { RefreshCw } from 'lucide-react'
@@ -26,21 +27,9 @@ const MarketCycleView = lazy(() => import('../features/market-cycle/MarketCycleV
 const UsMarketView = lazy(() => import('../features/us-market/UsMarketView'))
 const CnMarketView = lazy(() => import('../features/cn-market/CnMarketView'))
 
-type TabId = 'overview' | 'us-market' | 'cn-market' | 'us' | 'cn' | 'hk' | 'market-cycle' | 'cycles' | 'method'
 type MethodId = 'stages' | 'guide' | 'archive'
 const LEGACY_METHOD = new Set<string>(['stages', 'guide', 'archive'])
 
-const TABS: TabItem<TabId>[] = [
-  { id: 'overview', label: '温度总览' },
-  { id: 'us-market', label: '美股市场', group: '市场', shortLabel: '美股' },
-  { id: 'cn-market', label: '中国市场', group: '市场', shortLabel: '中国市场' },
-  { id: 'us', label: '美国宏观', group: '宏观', shortLabel: '美国' },
-  { id: 'cn', label: '中国宏观', group: '宏观', shortLabel: '中国宏观' },
-  { id: 'hk', label: '港股宏观', group: '宏观', shortLabel: '港股' },
-  { id: 'market-cycle', label: '牛熊周期', group: '周期' },
-  { id: 'cycles', label: '周期位置', group: '周期' },
-  { id: 'method', label: '方法' },
-]
 
 const METHOD_ITEMS: TabItem<MethodId>[] = [
   { id: 'stages', label: '阶段与动作' },

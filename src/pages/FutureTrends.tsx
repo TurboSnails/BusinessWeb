@@ -12,6 +12,7 @@ import FutureTrendsCore from './FutureTrendsCore'
 import FutureTrendsSolidState from './FutureTrendsSolidState'
 import { ADAS_EXTRA_LEVELS, ADAS_EXTRA_PICKS, AI_EXTRA_LEVELS, AI_EXTRA_PICKS, SECTOR_PICKS, SECTOR_PICKS_ASOF, US_PICKS } from '../data/futureTrendsSectorPicks'
 import { Page, TableWrap } from '../components/ui'
+import { CORE_ID, SOLID_ID, TREND_TABS } from './FutureTrends.data'
 
 function Companies({ title, list }: { title: string; list: TrendCompany[] }): JSX.Element {
   return (
@@ -115,13 +116,10 @@ function UsPicksSection({ id }: { id: string }): JSX.Element | null {
   )
 }
 
-const CORE_ID = 'core'
-const SOLID_ID = 'solid-state'
-
 export default function FutureTrends(): JSX.Element {
   const [searchParams, setSearchParams] = useSearchParams()
   const selected = searchParams.get('tab')
-  const id = selected && [...TRENDS.map(t => t.id), CORE_ID, SOLID_ID].includes(selected) ? selected : CORE_ID
+  const id = selected && TREND_TABS.some(tab => tab.id === selected) ? selected : CORE_ID
   const setId = (next: string): void => { setSearchParams({ tab: next }) }
   const trend = TRENDS.find(t => t.id === id) ?? TRENDS[0]
   const coverage = trendCoverage()
@@ -134,8 +132,7 @@ export default function FutureTrends(): JSX.Element {
   return (
     <Page>
       <PageTitle>主题研究</PageTitle>
-      <PageTabs label="主题研究赛道" value={id} onChange={setId}
-        items={[{ id: CORE_ID, label: '核心' }, { id: SOLID_ID, label: '固态电池' }, ...TRENDS.map(t => ({ id: t.id, label: t.name.replace(/（.*?）/, '').replace(/，.*/, '') }))]} />
+      <PageTabs label="主题研究赛道" value={id} onChange={setId} items={TREND_TABS} />
       <PageDataFreshness checkedAt={RESEARCH_INDEX.map(r => r.priceCheckedAt).filter(Boolean).sort().at(-1)} dataLabel="行情日期" dataDates={RESEARCH_INDEX.map(r => r.priceDate)} researchAsOf={RESEARCH_ASOF} note="候选研究池汇总；不同公司行情日期可能不同。" />
       <div>
         {id !== CORE_ID && id !== SOLID_ID && <p role="note" className="ftx-note">产业目录截至 {FUTURE_TRENDS_ASOF}。点击公司名称查看详细研究；查看推荐顺序请进入核心，或到<Link to="/candidates?tab=research">候选池</Link>看研究筛出的公司。</p>}

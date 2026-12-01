@@ -1,6 +1,7 @@
+import { TABS, type TabId } from './NationalTeam.data'
 import React, { useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { PageTabs, PageTitle, type TabItem } from '../components/ui/PageTabs'
+import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import EtfView from '../features/national-team/EtfView'
 import GuideView from '../features/national-team/GuideView'
 import IndustriesView from '../features/national-team/IndustriesView'
@@ -12,15 +13,6 @@ import type { EtfData, IndustryRow, NtChanges, NtMeta, NtSeries, StockRow } from
 import '../features/national-team/national-team.css'
 import { Page } from '../components/ui'
 
-type TabId = 'overview' | 'stocks' | 'industries' | 'trend' | 'etf' | 'guide'
-const TABS: TabItem<TabId>[] = [
-  { id: 'overview', label: '总览' },
-  { id: 'stocks', label: '个股' },
-  { id: 'industries', label: '行业' },
-  { id: 'trend', label: '走势' },
-  { id: 'etf', label: 'ETF' },
-  { id: 'guide', label: '口径说明' },
-]
 
 export default function NationalTeam(): JSX.Element {
   const [params, setParams] = useSearchParams()

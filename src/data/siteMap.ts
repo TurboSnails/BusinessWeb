@@ -258,7 +258,7 @@ export interface WorkbenchTool {
 
 // 页面名拼音首字母（与 ⌘K 公司索引同口径；手写维护，覆盖中文标签）
 const PAGE_PINYIN: Record<string, string> = {
-  首页: 'sy', 投资: 'tz', AI实验室: 'aisys', 博客: 'bk', 知识图谱: 'zstp', 自由之路: 'zyzl', 关于: 'gy',
+  首页: 'sy', 全站蒲公英: 'qzpgy', 投资: 'tz', AI实验室: 'aisys', 博客: 'bk', 知识图谱: 'zstp', 自由之路: 'zyzl', 关于: 'gy',
   我的书: 'wds', 我的计划与持仓: 'wdjhycc', '2026 投资计划（作者示例）': '2026tzjhzzsl',
   观察盘: 'gcp', 综合策略: 'zhcl', 宏观攻守: 'hggs', 市场雷达: 'scld', 宏观温度: 'hgwd', 全球行情: 'qqhq',
   'A股每日复盘': 'agmrfp', 'A 股板块轮动': 'agbkld', 涨停板块: 'ztbk', 产业格局: 'cygj', 主题研究: 'ztyj',
@@ -283,6 +283,7 @@ const withPinyin = (page: SearchablePage): SearchablePage => {
 
 // 不在导航和投资分组里、但有固定路径的页面（含并入别页的旧页面，地址指向它现在的页签）
 const EXTRA_PAGES: SearchablePage[] = [
+  { path: '/explore', label: '全站蒲公英', group: '栏目', desc: '全站地图与搜索：站内每个页面、页签、书的章节、ETF 笔记、主题研究与公司都是一颗种子，按栏目聚团，亮线是真实的站内链接；可搜索、聚焦关联、直接打开' },
   { path: '/invest/macro-masters?view=top', label: '顶级投资人', group: '投资 · 今天做什么', desc: '并入宏观大师的「六位精简版」页签（原 /invest/top-masters）：从九位宏观投资人中按可核对的长期业绩选出德鲁肯米勒、索罗斯、邓普顿、都铎·琼斯、达利欧、马克斯六位，各自的业绩与来源、怎么看周期、按其方法现在怎么看；读数为本站映射，不构成买卖建议' },
   { path: '/invest/start', label: '从这里开始', group: '投资 · 规则', desc: '新手入门：5 分钟自测该不该投、走哪条路线（先打底 / 省心 / 结合 / 研究），了解定投与检查日；答案只存在本机' },
   { path: '/life/human-3', label: 'Human 3.0 人生规划', group: '自由之路', desc: '心智、身体、精神、事业四象限访谈与90天行动计划' },

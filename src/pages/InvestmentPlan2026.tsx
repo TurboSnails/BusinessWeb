@@ -1,3 +1,4 @@
+import { TABS as TAB_DATA, type TabId } from './InvestmentPlan2026.data'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { SIGNALS, computeStage, signalTone, type Stage } from '../features/macro/stages'
 import { ageInDays, signalValues } from '../features/macro/indicators'
@@ -1718,17 +1719,17 @@ const Review: React.FC = () => {
 
 /* ───────────────────────── 页面 ───────────────────────── */
 
-type TabId = 'overview' | 'industry' | 'screening' | 'allocation' | 'dashboard' | 'calendar' | 'sentiment' | 'review'
-const TABS: { id: TabId; label: string; icon: React.ReactNode }[] = [
-  { id: 'overview', label: '总览', icon: <LayoutDashboard size={17} /> },
-  { id: 'industry', label: '产业趋势', icon: <Factory size={17} /> },
-  { id: 'screening', label: '选股流程', icon: <Filter size={17} /> },
-  { id: 'allocation', label: '配置与纪律', icon: <PieChart size={17} /> },
-  { id: 'dashboard', label: '风险仪表盘', icon: <Gauge size={17} /> },
-  { id: 'calendar', label: '日历与财报', icon: <CalendarDays size={17} /> },
-  { id: 'sentiment', label: '情绪工具', icon: <Thermometer size={17} /> },
-  { id: 'review', label: '年度复盘', icon: <ClipboardCheck size={17} /> }
-]
+const tabIcons = {
+  'overview': <LayoutDashboard size={17} />,
+  'industry': <Factory size={17} />,
+  'screening': <Filter size={17} />,
+  'allocation': <PieChart size={17} />,
+  'dashboard': <Gauge size={17} />,
+  'calendar': <CalendarDays size={17} />,
+  'sentiment': <Thermometer size={17} />,
+  'review': <ClipboardCheck size={17} />,
+}
+const TABS = TAB_DATA.map(tab => ({ ...tab, icon: tabIcons[tab.id] }))
 
 const InvestmentPlan2026 = () => {
   // 页签记在 URL 里：刷新、分享、浏览器返回都停在同一处；默认「总览」

@@ -2,17 +2,10 @@ import React from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { PageTabs } from '../../components/ui/PageTabs'
 
-// 「三方平台 · 今天几星」的一级页签：对照微信小程序「今天几星」（银行螺丝钉）的几个主要页面
-export const JIXING_TABS = [
-  { id: '/jixing', label: '今日星级' },
-  { id: '/jixing/table', label: '估值表' },
-  { id: '/jixing/threshold', label: '阀值表' },
-  { id: '/jixing/map', label: '指数地图' },
-  { id: '/jixing/daily', label: '指数日报' },
-  { id: '/jixing/global', label: '港股全球' },
-  { id: '/jixing/signals', label: '牛熊信号板' },
-] as const
-export type JixingTab = (typeof JIXING_TABS)[number]['id']
+import { JIXING_TABS, type JixingTab } from './JixingTabs.data'
+
+export { JIXING_TABS } from './JixingTabs.data'
+export type { JixingTab } from './JixingTabs.data'
 
 export default function JixingTabs(): JSX.Element {
   const { pathname } = useLocation()

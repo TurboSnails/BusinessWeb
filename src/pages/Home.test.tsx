@@ -37,7 +37,7 @@ describe('Home', () => {
   it('第一屏是工作台：标题、跳转按钮、8 个常用工具', () => {
     render(<MemoryRouter><Home /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 1, name: '工作台' })).toBeTruthy()
-    expect(screen.getByRole('button', { name: /跳转到页面/ })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /搜索全站/ })).toBeTruthy()
     const tools = within(screen.getByRole('region', { name: '常用工具' })).getAllByRole('link')
     expect(tools.map(a => a.getAttribute('href'))).toEqual(WORKBENCH_TOOLS.map(t => t.path))
   })

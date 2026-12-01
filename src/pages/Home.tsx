@@ -118,11 +118,12 @@ export default function Home(): JSX.Element {
     <Page className="home">
       <header className="home-desk">
         <h1>工作台</h1>
-        <button type="button" className="home-jump" aria-label="跳转到页面" onClick={palette.open}>
+        <button type="button" className="home-jump" aria-label="搜索全站" onClick={palette.open}>
           <Search size={18} aria-hidden="true" />
-          <span className="home-jump__text">跳转到页面…</span>
+          <span className="home-jump__text">搜索页面、文章、正文和公司…</span>
           <kbd className="home-jump__kbd">{SHORTCUT.keys}</kbd>
         </button>
+        <Link to="/explore" className="home-explore">全站蒲公英 →</Link>
       </header>
 
       {!hasPlan && (

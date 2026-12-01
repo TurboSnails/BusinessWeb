@@ -126,6 +126,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/earnings': { title: '财报前瞻', description: '公司库未来六周的财报日、一致预期与历史超预期幅度，附站内评级、三情景位置与这次要验证的事项。不预测、不荐股。' },
   '/radar': { title: '机会雷达', description: '按林奇分类分两条线的研究短名单：价值回归（正常盈利 + DCF 买入参考价）与快速增长（增速持续 + PE 压力条件），护城河与财务稳健加减分，每日更新。' },
   '/knowledge': { title: '知识中心', noindex: true },
+  '/explore': { title: '全站蒲公英', description: '全站地图与搜索：每个页面、页签、章节、笔记、主题研究与公司都是一颗种子，按栏目聚团，亮线是真实的站内链接。' },
   '/monitor': { title: '监控面板', noindex: true },
 }
 

@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CommandPaletteProvider, useCommandPalette } from './CommandPalette'
 import { RECENT_PAGES_KEY } from '../features/recent-pages/store'
 import { searchCompanies, type CompanyIndexEntry } from '../data/siteMap'
+import { resetSiteTextCache } from '../features/site-search/load'
+import type { SiteIndex, SiteTextShard } from '../features/site-search/types'
 
 const INDEX: CompanyIndexEntry[] = [
   { c: 'MSFT', n: '微软', m: 'us', s: '信息技术', p: 'wr', q: 'weiruan' },
@@ -21,10 +23,36 @@ const INDEX: CompanyIndexEntry[] = [
   { c: '601857', n: '中石', m: 'cn', p: 'zs', q: 'zhongshi' },
 ]
 
-const okFetch = () => vi.fn(async () => new Response(JSON.stringify({ version: 1, count: INDEX.length, items: INDEX }), { status: 200 }))
+const SITE: SiteIndex = {
+  version: 1,
+  generatedAt: '2026-12-01',
+  clusters: [{ id: 'third', label: '三方平台' }, { id: 'book', label: '规则与书' }, { id: 'tools', label: '估值与工具' }],
+  entries: [
+    { id: '/market-mood', u: '/market-mood', t: '开盘啦', k: 'page', c: 'third', p: 'kpl' },
+    { id: '/market-mood/lhb', u: '/market-mood/lhb', t: '龙虎榜', k: 'tab', c: 'third', p: 'lhb', up: 0 },
+    { id: '/first-book/read/26.md', u: '/first-book/read/26.md', t: '第26章 公司', k: 'chapter', c: 'book' },
+    { id: '/index-panorama/', u: '/index-panorama/', t: '指数全景', k: 'page', c: 'tools', f: 1 },
+  ],
+  edges: [],
+  text: [{ kind: 'chapter', file: 'site-text-chapter.json', chunks: 1 }],
+}
+const SHARD: SiteTextShard = {
+  kind: 'chapter',
+  chunks: [{ e: '/first-book/read/26.md', h: '护城河', u: '/first-book/read/26.md#chapter-section-2', x: '护城河决定了一家公司能否长期赚钱。' }],
+}
+
+const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200 })
+/** 按地址返回：公司索引总是有；站点索引和全文默认 404（旧行为），withSite 时返回夹具 */
+const okFetch = (withSite = false) => vi.fn(async (url: string) => {
+  if (String(url).endsWith('company-index.json')) return json({ version: 1, count: INDEX.length, items: INDEX })
+  if (withSite && String(url).endsWith('site-index.json')) return json(SITE)
+  if (withSite && String(url).endsWith('site-text-chapter.json')) return json(SHARD)
+  return new Response('nope', { status: 404 })
+})
+const callsTo = (name: string) => fetchMock.mock.calls.filter(c => String(c[0]).endsWith(name)).length
 let fetchMock: ReturnType<typeof vi.fn>
 beforeEach(() => { fetchMock = okFetch(); vi.stubGlobal('fetch', fetchMock) })
-afterEach(() => { vi.unstubAllGlobals() })
+afterEach(() => { vi.unstubAllGlobals(); resetSiteTextCache() })
 
 afterEach(() => { cleanup(); localStorage.clear(); document.body.style.overflow = '' })
 
@@ -40,7 +68,7 @@ const setup = (path = '/') => render(
     </CommandPaletteProvider>
   </MemoryRouter>
 )
-const dialog = () => screen.queryByRole('dialog', { name: '跳转到页面' })
+const dialog = () => screen.queryByRole('dialog', { name: '搜索全站' })
 
 describe('CommandPalette', () => {
   it('⌘K 打开并聚焦输入框，Esc 关闭并把焦点还回去', () => {
@@ -85,7 +113,7 @@ describe('CommandPalette', () => {
   it('Enter 跳转后原焦点已卸载：再开再关回落到顶栏跳转按钮', () => {
     const search = document.createElement('button')
     search.className = 'site-search-btn'
-    search.textContent = '跳转'
+    search.textContent = '搜索'
     document.body.appendChild(search)
 
     function TransientOpener(): JSX.Element {
@@ -203,13 +231,13 @@ describe('CommandPalette', () => {
     setup()
     expect(fetchMock).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole('button', { name: '打开' }))
-    expect(fetchMock).toHaveBeenCalledTimes(1)
-    expect(String(fetchMock.mock.calls[0][0])).toMatch(/data\/company-index\.json$/)
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1))
+    expect(callsTo('company-index.json')).toBe(1)
+    expect(callsTo('site-index.json')).toBe(1)
+    await waitFor(() => expect(callsTo('company-index.json')).toBe(1))
     fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape' })
     fireEvent.click(screen.getByRole('button', { name: '打开' }))
     await screen.findByRole('combobox')
-    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(callsTo('company-index.json')).toBe(1)
   })
 
   it('「公司」分组排在页面前，回车进入研究页', async () => {
@@ -273,8 +301,53 @@ describe('CommandPalette', () => {
     expect(screen.getByText('没有匹配的页面或公司')).toBeTruthy()
     fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape' })
     fireEvent.click(screen.getByRole('button', { name: '打开' }))
-    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(callsTo('company-index.json')).toBe(2)
     await waitFor(() => expect(screen.queryByRole('status')).toBeNull())
+  })
+})
+
+describe('CommandPalette · 全站索引', () => {
+  beforeEach(() => { fetchMock = okFetch(true); vi.stubGlobal('fetch', fetchMock) })
+
+  it('页签进「页面与页签」，标出所属页面；回车跳到子页签', async () => {
+    setup()
+    fireEvent.click(screen.getByRole('button', { name: '打开' }))
+    const box = screen.getByRole('combobox')
+    fireEvent.change(box, { target: { value: '龙虎榜' } })
+    const group = await screen.findByRole('group', { name: '页面与页签' })
+    expect(group.textContent).toContain('页签 · 开盘啦')
+    fireEvent.keyDown(box, { key: 'Enter' })
+    expect(screen.getByTestId('where').textContent).toBe('/market-mood/lhb')
+  })
+
+  it('正文命中显示片段并标记命中词，跳到小节锚点', async () => {
+    setup()
+    fireEvent.click(screen.getByRole('button', { name: '打开' }))
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: '长期赚钱' } })
+    const group = await screen.findByRole('group', { name: '正文命中' }, { timeout: 2000 })
+    expect(group.querySelector('mark')?.textContent).toBe('长期赚钱')
+    expect(group.querySelector('[role="option"]')?.getAttribute('data-path')).toBe('/first-book/read/26.md#chapter-section-2')
+    expect(callsTo('site-text-chapter.json')).toBe(1)
+  })
+
+  it('末尾有「在全站蒲公英中查看」，带上查询词', async () => {
+    setup()
+    fireEvent.click(screen.getByRole('button', { name: '打开' }))
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: '龙虎榜' } })
+    const more = await screen.findByRole('group', { name: '更多' })
+    expect(more.querySelector('[role="option"]')?.getAttribute('data-path')).toBe('/explore?q=%E9%BE%99%E8%99%8E%E6%A6%9C')
+  })
+
+  it('需整页跳转的条目用 location.assign', async () => {
+    const assign = vi.fn()
+    vi.stubGlobal('location', { ...window.location, assign })
+    setup()
+    fireEvent.click(screen.getByRole('button', { name: '打开' }))
+    const box = screen.getByRole('combobox')
+    fireEvent.change(box, { target: { value: '指数全景' } })
+    await screen.findByRole('group', { name: '页面与页签' })
+    fireEvent.keyDown(box, { key: 'Enter' })
+    expect(assign).toHaveBeenCalledWith('/index-panorama/')
   })
 })
 
@@ -361,5 +434,42 @@ describe('searchCompanies', () => {
     const many = Array.from({ length: 20 }, (_, i): CompanyIndexEntry => ({ c: `X${i}`, n: `测试${i}`, m: 'us' }))
     expect(searchCompanies('测试', many)).toHaveLength(8)
     expect(searchCompanies('测试', many, 3)).toHaveLength(3)
+  })
+})
+
+describe('CommandPalette · 正文异步补入', () => {
+  beforeEach(() => { fetchMock = okFetch(true); vi.stubGlobal('fetch', fetchMock) })
+
+  it('没动过高亮：正文补进来后停在第一项', async () => {
+    setup()
+    fireEvent.click(screen.getByRole('button', { name: '打开' }))
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: '长期赚钱' } })
+    const text = await screen.findByRole('group', { name: '正文命中' }, { timeout: 2000 })
+    expect(text.querySelector('[aria-selected="true"]')).toBeTruthy()
+  })
+
+  it('用户移到「更多」后正文结果补进来，回车仍打开「更多」', async () => {
+    setup()
+    fireEvent.click(screen.getByRole('button', { name: '打开' }))
+    const box = screen.getByRole('combobox')
+    fireEvent.change(box, { target: { value: '公司' } })
+    await screen.findByRole('group', { name: '更多' })
+    expect(screen.queryByRole('group', { name: '正文命中' })).toBeNull()
+    fireEvent.keyDown(box, { key: 'ArrowUp' })
+    expect(screen.getByRole('group', { name: '更多' }).querySelector('[aria-selected="true"]')).toBeTruthy()
+    await screen.findByRole('group', { name: '正文命中' }, { timeout: 2000 })
+    expect(screen.getByRole('group', { name: '更多' }).querySelector('[aria-selected="true"]')).toBeTruthy()
+    fireEvent.keyDown(box, { key: 'Enter' })
+    expect(screen.getByTestId('where').textContent).toBe('/explore')
+  })
+
+  it('换词后旧的正文结果立即不显示', async () => {
+    setup()
+    fireEvent.click(screen.getByRole('button', { name: '打开' }))
+    const box = screen.getByRole('combobox')
+    fireEvent.change(box, { target: { value: '长期赚钱' } })
+    await screen.findByRole('group', { name: '正文命中' }, { timeout: 2000 })
+    fireEvent.change(box, { target: { value: '长期赚钱x' } })
+    expect(screen.queryByRole('group', { name: '正文命中' })).toBeNull()
   })
 })

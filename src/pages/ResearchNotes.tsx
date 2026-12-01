@@ -1,3 +1,4 @@
+import { COMPANY_VIEWS, MARKETS, NOTE_VIEWS, TABS as TAB_DATA, type TabId } from './ResearchNotes.data'
 import React, { lazy, Suspense, useState, useEffect } from 'react'
 import { Link, Navigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import { PageTabs, PageTitle, Segmented } from '../components/ui/PageTabs'
@@ -52,21 +53,18 @@ import { NDX_CODES, NDX_ASOF } from '../data/ndx100'
 import { Callout, Page, PageDataFreshness, Stat, TableWrap } from '../components/ui'
 import '../styles/research.css'
 
-type TabId = 'companies' | 'lookup' | 'pool' | 'watch' | 'method' | 'notes'
 
 const StockLookup = lazy(() => import('../features/stock-lookup/StockLookup'))
 
 // 顺序按使用频率：先查公司，个股查询次之；方法和配套笔记放后面，存档垫底。候选池已独立成 /candidates 页
-const tabs: { id: TabId; label: string; icon: React.ElementType }[] = [
-  { id: 'companies', label: '公司库', icon: Grid3x3 },
-  { id: 'lookup', label: '个股查询', icon: Search },
-  { id: 'method', label: '研究方法', icon: Compass },
-  { id: 'notes', label: '配置笔记', icon: Layers },
-  // 历史买卖价位与“潜力标的”和书的“不荐股”相悖，只留存档，放最后
-  { id: 'watch', label: '历史价位（存档）', icon: Crosshair },
-]
-
-const markets: [Market, string][] = [['us', '标普500'], ['ndx', '纳指100'], ['adr', '美股非标普'], ['hk', '港股'], ['cn', '沪深']]
+const tabIcons = {
+  'companies': Grid3x3,
+  'lookup': Search,
+  'method': Compass,
+  'notes': Layers,
+  'watch': Crosshair,
+}
+const tabs = TAB_DATA.map(tab => ({ ...tab, icon: tabIcons[tab.id] }))
 
 const marketLabel = (m: Market): string => (m === 'us' ? '标普500' : m === 'hk' ? '港股' : m === 'adr' ? '美股非标普' : m === 'ndx' ? '纳指100' : '沪深')
 
@@ -548,11 +546,11 @@ export default function ResearchNotes(): JSX.Element {
 
   const viewSwitch = (): JSX.Element => (
     <Segmented label="视图" value={view} onChange={v => updateParams({ v: v === 'list' ? null : v })}
-      items={[{ id: 'list', label: '评级列表' }, { id: 'lynch', label: '林奇分类' }, { id: 'combined', label: '综合筛选' }, { id: 'overview', label: '覆盖与进度' }]} />
+      items={[...COMPANY_VIEWS]} />
   )
 
   const marketSwitch = (value: Market, onChange: (m: Market) => void): JSX.Element => (
-    <Segmented label="市场" value={value} onChange={onChange} items={markets.map(([id, label]) => ({ id, label }))} />
+    <Segmented label="市场" value={value} onChange={onChange} items={[...MARKETS]} />
   )
 
   const watchView = (
@@ -633,7 +631,7 @@ export default function ResearchNotes(): JSX.Element {
           <div>
             {hint(<>资产配置相关的 Notion 笔记，和 <Link to="/investment-plan-2026" className="rn-link">投资计划</Link> 配合阅读。</>)}
             <Segmented label="配置笔记" value={notesView} onChange={v => updateParams({ n: v === 'framework' ? null : v })}
-              items={[{ id: 'framework', label: '投资框架' }, { id: 'v6', label: '家庭组合 v6' }]} />
+              items={[...NOTE_VIEWS]} />
           </div>
         )}
 

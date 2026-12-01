@@ -18,9 +18,9 @@ const renderAt = (path: string) =>
   )
 
 describe('Header', () => {
-  it('有「跳转到页面」搜索按钮', () => {
+  it('有「搜索全站」按钮', () => {
     renderAt('/')
-    expect(screen.getAllByRole('button', { name: /跳转到页面/ }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: /搜索全站/ }).length).toBeGreaterThan(0)
   })
 
   it('品牌名是Live，链接回首页', () => {
@@ -120,7 +120,7 @@ describe('Header', () => {
       removeEventListener: () => {},
     }))
     renderAt('/')
-    expect(screen.getByRole('button', { name: '跳转到页面' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '搜索全站' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: /⌘K|Ctrl/ })).toBeNull()
     vi.unstubAllGlobals()
   })

@@ -1,3 +1,4 @@
+import { MASTER_VIEWS, type MastersView } from './MacroMasters.data'
 import React from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Page, PageTabs } from '../components/ui'
@@ -19,7 +20,6 @@ export const MACRO_MASTERS_FOOTER =
 export const MACRO_MASTERS_LEAD =
   '上方是本站综合攻守结论（规则公开、1973 年以来回测）；下方的当前位置、短线攻守与九位宏观投资人的读数是按各自方法做的映射，未经回测证实，不构成买卖建议。'
 
-type MastersView = 'all' | 'top'
 
 /** 九位全览 / 六位精简版（原顶级投资人页，7.1 并入）；视图写进网址 ?view=top */
 function MastersViewTabs({ value, onChange }: { value: MastersView; onChange(v: MastersView): void }): JSX.Element {
@@ -28,10 +28,7 @@ function MastersViewTabs({ value, onChange }: { value: MastersView; onChange(v: 
       label="宏观大师视图"
       value={value}
       onChange={onChange}
-      items={[
-        { id: 'all', label: '九位全览' },
-        { id: 'top', label: '六位精简版' },
-      ]}
+      items={MASTER_VIEWS}
     />
   )
 }

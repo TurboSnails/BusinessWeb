@@ -1,3 +1,4 @@
+import { TABS, type TabId } from './IndexValuation.data'
 import React, { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { PageTabs, PageTitle, Segmented, type TabItem } from '../components/ui/PageTabs'
@@ -13,11 +14,6 @@ import type { UsSpreadSnapshot } from '../features/macro/usSpread'
 import '../styles/monitor.css'
 import { loadDataJson } from '../utils/dataJson'
 
-type TabId = 'valuation' | 'spread'
-const TABS: TabItem<TabId>[] = [
-  { id: 'valuation', label: '估值位置' },
-  { id: 'spread', label: '股债息差' },
-]
 
 type SpreadMarket = 'cn' | 'us'
 const SPREAD_MARKETS: TabItem<SpreadMarket>[] = [

@@ -128,7 +128,7 @@ export default function Header(): JSX.Element {
     }
   }, [open])
 
-  const searchLabel = narrow ? '跳转到页面' : `跳转到页面（${SHORTCUT.spoken}）`
+  const searchLabel = narrow ? '搜索全站' : `搜索全站（${SHORTCUT.spoken}）`
 
   return (
     <header className="site-header">
@@ -164,7 +164,7 @@ export default function Header(): JSX.Element {
           }}
         >
           <Search size={18} aria-hidden="true" />
-          <span className="site-search-btn__text">跳转</span>
+          <span className="site-search-btn__text">搜索</span>
           <kbd className="site-search-btn__kbd">{SHORTCUT.keys}</kbd>
         </button>
 
