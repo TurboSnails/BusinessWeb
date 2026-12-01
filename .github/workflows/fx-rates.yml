@@ -1,0 +1,58 @@
+name: Refresh FX rates
+
+# 统一汇率表 public/data/fx.json（scripts/fx-rates.mjs，口径见 scripts/lib/fx-core.mjs）的唯一生产者。
+# 时点：北京 09:40（UTC 01:40）——人民币汇率中间价 9:15 公布之后，前一天欧洲央行参考汇率（16:00 CET）也早已发布。
+# 为什么不放在 company-refresh（UTC 22:00 = 北京次日 06:00）：当天的中间价要到次日清晨才进表，而当天北京 15:35 起的
+# 同花顺页签（AH 溢价）与 UTC 09:30 的 DCF 预填都按当天行情日读 fx.json（TODO 3.7），只能读到上一期；汇率表落后会把产物标 partial。
+# Vercel Cron（vercel.json `0 2 * * 1-5`，Hobby 在该小时内触发 = 北京 10:00–10:59）调用 workflow_dispatch；下面的 schedule
+# 是 GitHub 自带排程（北京 09:40，常迟到），两者都跑也无害（脚本幂等，同一份中间价不重复提交）。
+on:
+  schedule:
+    - cron: '40 1 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fx-rates
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Refresh FX rates
+        # 中间价失败时按欧洲央行交叉写出并标 partial；三个来源都失败则不写文件、退出码 1（保留上一份）
+        timeout-minutes: 5
+        run: node scripts/fx-rates.mjs
+      - name: Validate
+        run: node --test scripts/fx-rates.test.mjs
+      - name: Publish
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add public/data/fx.json
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(fx): 汇率表 $(TZ=Asia/Shanghai date +%F)"
+          GIT_PUSH_RETRY_STRATEGY=theirs bash scripts/git-push-retry.sh
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - name: Deploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

@@ -2,7 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  ahIndexStats, buildAh, buildHoldings, buildShort, buildSouth, compactShort, hkOnly, numberOrNull, parseAhList, parseConnectStat, parseKline, parseQt,
+  ahFxSource, ahIndexStats, buildAh, buildHoldings, hkdCnyFromFxTable, hkdCnyFromKline, buildShort, buildSouth, compactShort, hkOnly, numberOrNull, parseAhList, parseConnectStat, parseKline, parseQt,
   parseShortSelling, parseSouthHistory, settled, settledKline, shortLabel, validDate,
 } from './ths-hk-lib.mjs'
 
@@ -102,6 +102,35 @@ test('AH：溢价率按中间价换算；停牌（报价日期不符）置空；
   assert.throws(() => buildAh(pairs, quotes, { date: '2026-11-16', rate: 0.9 }, idx, afterClose), /中间价/)
   assert.throws(() => buildAh(pairs, quotes, { date, rate: 0.9 }, idx, beforeClose), /未收盘/)
   assert.throws(() => parseAhList([{ rc: 0, data: { total: 211, diff: [] } }]))
+
+  // 统一汇率表 fx.json（TODO 3.7）：当天中间价 → exact；fx.json 只到上一交易日 → 照算但 stale（文件 partial）；覆盖不到 → 拒绝
+  const table = { rates: { HKD: { cny: 0.9, date: '2026-11-16', source: 'cfets-ccpr' } }, history: { dates: ['2026-11-13', '2026-11-16', '2026-11-17'], series: { HKD: [0.88, 0.89, 0.9] } } }
+  const exact = buildAh(pairs, quotes, d => hkdCnyFromFxTable(table, d), idx, afterClose)
+  assert.deepEqual(exact.fx, { date, rate: 0.9, source: 'cfets-ccpr', table: 'fx.json', match: 'exact' })
+  assert.equal(exact.rows.find(x => x.hCode === '00001').premium, 0)
+  const lagging = { ...table, history: { dates: ['2026-11-13', '2026-11-16'], series: { HKD: [0.88, 0.89] } } }
+  const stale = buildAh(pairs, quotes, d => hkdCnyFromFxTable(lagging, d), idx, afterClose)
+  assert.deepEqual(stale.fx, { date: '2026-11-16', rate: 0.89, source: 'cfets-ccpr', table: 'fx.json', match: 'prior-session', stale: true })
+  assert.equal(stale.rows.find(x => x.hCode === '00001').premium, 1.12) // 9 / (10 × 0.89) − 1
+  // 内地休市（2026-10-05 国庆）港股开市：当天本无中间价，取上一期不算 stale
+  assert.deepEqual(hkdCnyFromFxTable({ history: { dates: ['2026-09-30'], series: { HKD: [0.91] } } }, '2026-10-05'),
+    { date: '2026-09-30', rate: 0.91, source: 'cfets-ccpr', table: 'fx.json', match: 'prior-session' })
+  assert.throws(() => hkdCnyFromFxTable({ history: { dates: ['2026-11-18'], series: { HKD: [0.9] } } }, date), /没有 2026-11-17/)
+  assert.throws(() => buildAh(pairs, quotes, { date: '2026-11-16', rate: 0.9, match: 'exact' }, idx, afterClose), /中间价/)
+  // fx.json 缺失时兜底东财日 K：仍只认同日
+  assert.deepEqual(hkdCnyFromKline([{ date: '2026-11-16', close: 0.89 }, { date, close: 0.9 }]), { date, rate: 0.9, source: 'eastmoney', table: null, match: 'exact' })
+  assert.throws(() => buildAh(pairs, quotes, hkdCnyFromKline([{ date: '2026-11-16', close: 0.89 }]), idx, afterClose), /中间价/)
+  assert.match(ahFxSource(exact.fx).url, /chinamoney/)
+  assert.match(ahFxSource(hkdCnyFromKline([{ date, close: 0.9 }])).url, /HKDCNYC/)
+})
+
+test('ths-tab-hk 外壳：AH 汇率 stale 记 partial', async () => {
+  const { specFor } = await import('./lib/dataset-specs.mjs')
+  const spec = specFor('public/data/ths-tab-hk.json')
+  const body = { asOf: '2026-11-17', south: {}, ah: { fx: { date: '2026-11-16', rate: 0.89, match: 'prior-session', stale: true } }, holdings: {}, short: {} }
+  assert.equal(spec.derive(body).status, 'partial')
+  body.ah.fx = { date: '2026-11-17', rate: 0.9, match: 'exact' }
+  assert.equal(spec.derive(body).status, 'complete')
 })
 
 test('AH 溢价指数：近 1 年均值与分位；历史不足 3 年时 3 年统计为空', () => {

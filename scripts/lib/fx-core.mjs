@@ -231,6 +231,43 @@ export function fxRate(table, from, to, { date = null } = {}) {
   return { rate: a.cny / b.cny, date: dates[0] ?? null, sources, exact, match }
 }
 
+/**
+ * 「行情日 / 估值日 date 该用哪个汇率」（调用点迁移用：dcf-prefill、ths-hk）。每个币种分别取：
+ * - 有中间价历史的币种：按 cnyPer(date) 取不晚于 date 的观测（exact / prior-session）；历史覆盖不到 date → 不可用（null）；
+ * - 没有历史的币种（欧洲央行 / Yahoo 补缺，只有最新值）：最新值的日期不晚于 date 才用（basis 'latest'），否则不可用。
+ * 绝不拿晚于 date 的汇率冒充。返回 { rate, date（各腿较早的日期）, sources, exact, match, basis } 或 null；
+ * match：各腿观测日都等于 date 为 'exact'，否则 'prior-session'；basis：'history' | 'latest' | 'mixed'。
+ */
+export function fxRateOn(table, from, to, date) {
+  if (!ISO.test(date ?? '')) throw new Error(`fxRateOn 需要 YYYY-MM-DD 日期，收到 ${date}`)
+  const leg = currency => {
+    if (currency === 'CNY') return { cny: 1, date, source: 'identity', basis: null }
+    const series = table?.history?.series?.[currency]
+    if (Array.isArray(series) && series.some(v => v != null)) {
+      const q = cnyPer(table, currency, date)
+      return q ? { ...q, basis: 'history' } : null
+    }
+    const latest = table?.rates?.[currency]
+    if (!latest || !ISO.test(latest.date ?? '') || latest.date > date) return null
+    return { cny: latest.cny, date: latest.date, source: latest.source, basis: 'latest' }
+  }
+  if (from === to) return { rate: 1, date, sources: ['identity'], exact: true, match: 'exact', basis: 'history' }
+  const a = leg(from), b = leg(to)
+  if (!a || !b) return null
+  const legs = [a, b].filter(l => l.source !== 'identity')
+  const dates = legs.map(l => l.date).sort()
+  const exact = legs.every(l => l.date === date)
+  const bases = [...new Set(legs.map(l => l.basis))]
+  return {
+    rate: a.cny / b.cny,
+    date: dates[0] ?? date,
+    sources: [...new Set(legs.map(l => l.source))],
+    exact,
+    match: exact ? 'exact' : 'prior-session',
+    basis: bases.length === 1 ? bases[0] : 'mixed',
+  }
+}
+
 /** 金额换算：amount（from 币种）→ to 币种；表里缺币种时返回 null */
 export function convertAmount(table, amount, from, to, options) {
   const r = fxRate(table, from, to, options)

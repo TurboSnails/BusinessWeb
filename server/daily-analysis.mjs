@@ -1,9 +1,40 @@
 import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { ALL_KINDS, ARCHIVE_DIR, POOL_KINDS, archivedBody, poolUrl as archivePoolUrl, readPoolArchive } from '../scripts/lib/em-pools.mjs'
 import { buildMarketSentiment } from './market-sentiment-sources.mjs'
 
 const INDEX_NAMES = { sh000001: '上证指数', sz399001: '深证成指', sz399006: '创业板指' }
 const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/'
-const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989'
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url))
+const KIND_OF_ENDPOINT = Object.fromEntries(ALL_KINDS.map(kind => [POOL_KINDS[kind].ep, kind]))
+
+/**
+ * 东财股池地址与当日存档（docs/TODO-投资工具优化.md 3.5）：每日分析工作流第一步把当天五个池的原始响应写进
+ * data-raw/em-pools/<日期>.json，market-mood、ths-mood、开盘啦页签都读这一份。这里同样先读存档（只认 qdate 等于今天且条数校验通过的池），
+ * 存档里没有的池才现取——于是同一天各页的涨停 / 炸板 / 跌停家数一致。Vercel 上的实时接口不读存档（也没有 data-raw），照常现取。
+ * 返回 { poolUrl(path, sort), archived(url) → 原始响应或 null, origins: Map<url, 'archive'|'live'>, file }。
+ */
+export function createPoolSource(today, archive) {
+  const kindOfUrl = new Map(ALL_KINDS.map(kind => [archivePoolUrl(kind, today), kind]))
+  const origins = new Map()
+  return {
+    file: `${ARCHIVE_DIR}/${today}.json`,
+    origins,
+    poolUrl(path, sort) {
+      const kind = KIND_OF_ENDPOINT[path]
+      if (!kind || POOL_KINDS[kind].sort !== sort) throw new Error(`未登记的东财股池 ${path}（${sort}）`)
+      return archivePoolUrl(kind, today)
+    },
+    archived(url) {
+      const kind = kindOfUrl.get(url)
+      if (!kind) return null
+      const body = archivedBody(archive, kind, today)
+      origins.set(url, body ? 'archive' : 'live')
+      return body
+    },
+  }
+}
+const archiveNote = file => `读自当日股池存档 ${file}（与短线情绪、开盘啦页签同一份）`
 const round = (value, places = 2) => Math.round(value * 10 ** places) / 10 ** places
 const shanghaiDate = date => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(date)
 const number = value => value !== null && value !== undefined && String(value).trim() !== '' && Number.isFinite(Number(value)) ? Number(value) : null
@@ -83,11 +114,16 @@ export async function readDailyArchive() {
   } catch { return [] }
 }
 
-export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), history, sentimentOptions = {} } = {}) {
+export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), history, sentimentOptions = {}, poolArchive = null } = {}) {
   const today = shanghaiDate(now)
   const fetchedAt = now.toISOString()
   const sources = []
+  // poolArchive：当日股池存档（readPoolArchive 的结果；'repo' = 读仓库 data-raw）。默认不读——Vercel 实时接口与单测都现取，
+  // 归档脚本 scripts/daily-analysis-snapshot.mjs 传 'repo'。
+  const pools = createPoolSource(today, poolArchive === 'repo' ? readPoolArchive(today, { root: REPO_ROOT }) : poolArchive ?? null)
   const get = async (url, kind = 'json') => {
+    const archived = pools.archived(url)
+    if (archived) return archived
     const response = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0', Referer: 'https://finance.sina.com.cn/' }, signal: AbortSignal.timeout(7000), redirect: 'error' })
     if (!response.ok) throw new Error(`数据源 HTTP ${response.status}`)
     return kind === 'quotes' ? new TextDecoder('gb18030').decode(await response.arrayBuffer()) : response.json()
@@ -98,7 +134,7 @@ export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), 
     try { return { source, value: parser(await get(url, kind)) } }
     catch (error) { source.note = error instanceof Error ? error.message : '数据源暂时不可用'; return { source, value: null } }
   }
-  const poolUrl = (path, sort) => `https://push2ex.eastmoney.com/${path}?${new URLSearchParams({ ut: POOL_TOKEN, dpt: 'wz.ztzt', Pageindex: '0', pagesize: '10000', sort, date: today.replace(/-/g, '') })}`
+  const poolUrl = pools.poolUrl
   const rankUrl = sort => `${SINA}Market_Center.getHQNodeData?${new URLSearchParams({ node: 'hs_a', sort, asc: '0', num: '5', page: '1' })}`
   const [indices, up, broken, down, amount, turnover, flows] = await Promise.all([
     collect('indices', '腾讯指数行情', `https://qt.gtimg.cn/q=${Object.keys(INDEX_NAMES).join(',')}`, raw => parseQuotes(raw, today), 'quotes'),
@@ -158,6 +194,10 @@ export async function buildDailyAnalysis({ fetchImpl = fetch, now = new Date(), 
   const sentiment = await buildMarketSentiment({ get, poolUrl, parsePool, parseQuotes,
     dataDate, today, fetchedAt, history: archives, previousDates, up, broken, down, indexRows,
     blueChipSymbols: sentimentOptions.blueChipSymbols, drawdownThreshold: sentimentOptions.drawdownThreshold })
+  // 读自存档且已就绪的股池来源注明出处（现取的保持原样）
+  for (const source of [...sources, ...(sentiment?.sources ?? [])]) {
+    if (pools.origins.get(source.url) === 'archive' && source.status === 'ready' && !source.note) source.note = archiveNote(pools.file)
+  }
   return {
     schemaVersion: 1, dataDate, fetchedAt, sentiment,
     session: dataDate !== today ? 'previous' : localHour >= 1515 ? 'closed' : 'intraday',

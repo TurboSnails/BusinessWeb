@@ -210,6 +210,10 @@ const dcfPrefillSpec = {
       source: [
         { id: 'eastmoney', url: 'https://datacenter.eastmoney.com', fetchedAt: body?.generatedAt ?? null },
         { id: 'sec-edgar', url: 'https://data.sec.gov', fetchedAt: body?.generatedAt ?? null },
+        // 财报币种折算用的汇率：站内统一汇率表（TODO 3.7）；fx.json 缺失时兜底 frankfurter（issues 里写明，status 为 partial）
+        ...(body?.fx ? [body.fx.table
+          ? { id: 'fx', url: body.fx.table, fetchedAt: body.fx.generatedAt ?? null }
+          : { id: 'fx-frankfurter', url: 'https://api.frankfurter.dev/v1/latest', fetchedAt: body?.generatedAt ?? null }] : []),
       ],
       status: (body?.issues?.length ?? 0) > 0 || shareBehindByMarket(items, item => item?.m, item => item?.pxDate) > PARTIAL_SHARE ? 'partial' : 'complete',
     }

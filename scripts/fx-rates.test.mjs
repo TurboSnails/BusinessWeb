@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { buildFxPayload, cfetsHeadToCny, cnyPer, fxRate, mergeHistory, parseCfetsHistory, parseEcb, parseYahooFx } from './lib/fx-core.mjs'
+import { buildFxPayload, cfetsHeadToCny, cnyPer, fxRate, fxRateOn, mergeHistory, parseCfetsHistory, parseEcb, parseYahooFx } from './lib/fx-core.mjs'
 import { readFxTable } from './lib/fx.mjs'
 import { run } from './fx-rates.mjs'
 
@@ -103,6 +103,41 @@ test('历史合并：新值覆盖同日、按自然日滚动保留；按日期�
   assert.equal(fxRate(table, 'CNY', 'CNY').rate, 1)
   assert.equal(fxRate(table, 'XYZ', 'CNY'), null)
   assert.ok(Math.abs(fxRate(table, 'USD', 'HKD', { date: '2026-11-26' }).rate - 6.7096 / 0.85582) < 1e-9)
+})
+
+test('fxRateOn：有历史的币种按日期取（exact / prior-session / 覆盖不到为 null）；无历史的币种只在最新值不晚于该日时可用', () => {
+  const history = { dates: ['2026-11-26', '2026-11-27', '2026-11-30'], series: { USD: [6.7096, 6.7075, 6.708], RUB: [0.0805, 0.0808, 0.081041218] } }
+  const table = {
+    date: '2026-11-30', history,
+    rates: { USD: { cny: 6.708, date: '2026-11-30', source: 'cfets-ccpr' }, RUB: { cny: 0.081041218, date: '2026-11-30', source: 'cfets-ccpr' }, TWD: { cny: 0.2043, date: '2026-11-30', source: 'yahoo', via: 'USD' } },
+  }
+  const rub = fxRateOn(table, 'RUB', 'USD', '2026-11-30')
+  assert.ok(Math.abs(rub.rate - 0.081041218 / 6.708) < 1e-12)
+  assert.deepEqual({ ...rub, rate: undefined }, { rate: undefined, date: '2026-11-30', sources: ['cfets-ccpr'], exact: true, match: 'exact', basis: 'history' })
+  // 周末：取周五（上一期），match prior-session
+  assert.deepEqual(fxRateOn(table, 'RUB', 'USD', '2026-11-29').date, '2026-11-27')
+  assert.equal(fxRateOn(table, 'RUB', 'USD', '2026-11-29').match, 'prior-session')
+  // 历史覆盖不到请求日 → 不可用
+  assert.equal(fxRateOn(table, 'USD', 'CNY', '2026-11-01'), null)
+  // 无历史币种（Yahoo 补的 TWD）：最新值日期不晚于请求日 → 可用（basis latest / mixed）；早于最新值日期 → 不可用，不拿未来冒充
+  assert.equal(fxRateOn(table, 'TWD', 'CNY', '2026-12-01').basis, 'latest')
+  assert.equal(fxRateOn(table, 'TWD', 'CNY', '2026-12-01').match, 'prior-session')
+  assert.equal(fxRateOn(table, 'TWD', 'USD', '2026-11-30').basis, 'mixed')
+  assert.equal(fxRateOn(table, 'TWD', 'USD', '2026-11-30').exact, true)
+  assert.equal(fxRateOn(table, 'TWD', 'USD', '2026-11-27'), null)
+  // 表里根本没有的币种
+  assert.equal(fxRateOn(table, 'XYZ', 'USD', '2026-11-30'), null)
+  assert.equal(fxRateOn(table, 'CNY', 'CNY', '2026-11-30').rate, 1)
+  assert.throws(() => fxRateOn(table, 'USD', 'CNY', '2026/11/30'), /YYYY-MM-DD/)
+})
+
+test('fxLagSessions：按 A 股交易日数落后天数；周末、假日不算落后；读不到文件返回 null', async () => {
+  const { fxLagSessions, readFxTableIfPresent } = await import('./lib/fx.mjs')
+  assert.equal(fxLagSessions('2026-11-30', '2026-11-30'), 0)
+  assert.equal(fxLagSessions('2026-11-27', '2026-11-29'), 0) // 周五 → 周日
+  assert.equal(fxLagSessions('2026-11-27', '2026-11-30'), 1) // 周一已有新中间价
+  assert.equal(fxLagSessions('2026-09-30', '2026-10-07'), 0) // 国庆休市
+  assert.equal(readFxTableIfPresent(join(tmpdir(), 'no-such-dir-fx', 'fx.json')), null)
 })
 
 function fakeFetch({ cfetsFails = false } = {}) {

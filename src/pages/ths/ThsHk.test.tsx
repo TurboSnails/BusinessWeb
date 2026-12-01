@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import ThsHk from './ThsHk'
 import { hkFixture } from '../../features/ths-hk/fixtures'
-import { asThsHk, hkdYi, sumLast } from '../../features/ths-hk/model'
+import { ahFxLine, asThsHk, hkdYi, sumLast } from '../../features/ths-hk/model'
 
 const renderPage = () => render(<MemoryRouter initialEntries={['/ths-mood/hk']}><ThsHk /></MemoryRouter>)
 const table = (name: string) => within(screen.getByRole('region', { name })).getByRole('table')
@@ -22,7 +22,7 @@ describe('港股通与AH 页', () => {
     expect(screen.getByRole('img', { name: '南向资金每日净买入' })).toBeTruthy()
     expect(screen.getByRole('img', { name: '恒生 AH 股溢价指数走势' })).toBeTruthy()
     expect(screen.getByRole('img', { name: '港股全市场卖空占比走势' })).toBeTruthy()
-    expect(screen.getByText(/港元兑人民币中间价 0.8556/)).toBeTruthy()
+    expect(screen.getByText(/港元兑人民币 0\.8556（2026-11-17，中间价）/)).toBeTruthy()
     expect(screen.getByText(/港股 T\+2 交收/)).toBeTruthy()
     expect(screen.getByText(/分位 ≥ 80 记「较高」/)).toBeTruthy()
     expect(screen.getByText('港股通机会（新纳入 / 预期纳入）')).toBeTruthy()
@@ -100,6 +100,7 @@ describe('港股通与AH 运行时模型', () => {
       (x: any) => { x.south.top10.sh.pop() },
       (x: any) => { x.south.top10.sh[0].net = '1' },
       (x: any) => { x.ah.fx.date = '2026-11-16' },
+      (x: any) => { x.ah.fx.date = '2026-11-18'; x.ah.fx.match = 'prior-session' },
       (x: any) => { x.ah.rows[1].hCode = x.ah.rows[0].hCode },
       (x: any) => { x.ah.rows[0].premium = Infinity },
       (x: any) => { x.ah.index.history.at(-1).date = '2026-11-18' },
@@ -110,6 +111,14 @@ describe('港股通与AH 运行时模型', () => {
       (x: any) => { x.sources[0].url = 'javascript:alert(1)' },
       (x: any) => { x.south = null; x.ah = null; x.holdings = null; x.short = null },
     ]) { const x = hkFixture(); mutate(x); expect(asThsHk(x)).toBeNull() }
+  })
+  it('AH 汇率：读 fx.json 的写明来源；上一期中间价只在标了 prior-session 时接受，并说明原因', () => {
+    const x = hkFixture()
+    x.ah!.fx = { date: '2026-11-14', rate: 0.8556, source: 'cfets-ccpr', table: 'fx.json', match: 'prior-session', stale: true }
+    expect(asThsHk(x)).not.toBeNull()
+    expect(ahFxLine(x.ah!.fx)).toBe('港元兑人民币 0.8556（2026-11-14，人民币汇率中间价（站内汇率表））；汇率表尚未刷新到行情日，暂用上一期中间价')
+    expect(ahFxLine({ date: '2026-11-14', rate: 0.8556, source: 'cfets-ccpr', table: 'fx.json', match: 'prior-session' })).toMatch(/内地休市无中间价，取上一期$/)
+    expect(ahFxLine({ date: '2026-11-17', rate: 0.85656, source: 'eastmoney', table: null, match: 'exact' })).toBe('港元兑人民币 0.8566（2026-11-17，东方财富（汇率表缺失时兜底））')
   })
   it('累计净买入：天数不足或有缺值时不给结果', () => {
     // 夹具是旧文件（百万港元），读入后换成港元原值

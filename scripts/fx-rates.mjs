@@ -1,7 +1,8 @@
 // 统一汇率表 public/data/fx.json（TODO 3.7）：人民币汇率中间价为主，欧洲央行参考汇率、Yahoo 外汇报价补缺与兜底。
 // 口径与来源优先级见 scripts/lib/fx-core.mjs 文件头；读取用 scripts/lib/fx.mjs（脚本）或 src/utils/fx.ts（前端）。
 // 运行：node scripts/fx-rates.mjs [--out public/data/fx.json]
-// 每个工作日由 company-refresh.yml（UTC 22:00，北京次日 06:00）跑一次：当天 9:15 的中间价早已公布，欧洲央行当天 16:00 CET 定盘也已发布。
+// 每个工作日由 fx-rates.yml（GitHub 排程北京 09:40，Vercel Cron 10 点档派发）跑：当天 9:15 的中间价刚公布，前一天欧洲央行
+// 16:00 CET 定盘也已发布。原先挂在 company-refresh（北京次日 06:00），当天下午的同花顺 AH、DCF 预填只能读到前一天的中间价。
 // 中间价历史首跑补一年（接口每页最多 50 行），之后每次只取最近两周合并。任何来源失败都不覆盖已有好数据：
 // 中间价失败时按欧洲央行交叉写出并标 partial；三处都失败则不写文件、退出码 1。
 import { dirname, join, resolve } from 'node:path'

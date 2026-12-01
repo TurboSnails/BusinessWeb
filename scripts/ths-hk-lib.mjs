@@ -1,5 +1,8 @@
 // 同花顺 · 港股通与AH：纯解析与计算。港股交易日历和 A 股不同，这里不用 A 股 isTradingDay；
 // 每个数据块只认来源自带的日期，缺失为 null，不补零、不拿更早一天顶替。
+// 例外：AH 溢价的港元中间价读统一汇率表 public/data/fx.json（TODO 3.7），判断「当天有没有中间价」要用 A 股（银行间）日历。
+import { FX_SOURCES, cnyPer } from './lib/fx-core.mjs'
+import { tradingDaysBetween } from './lib/trading-calendar.mjs'
 
 export const validDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(`${s}T00:00:00Z`)) && new Date(`${s}T00:00:00Z`).toISOString().slice(0, 10) === s
 /** 数字或带千分位的数字串；null / '' / '-' 视为缺失 */
@@ -37,6 +40,7 @@ export const ahListUrl = (pn) => 'https://push2delay.eastmoney.com/api/qt/clist/
 export const klineUrl = (secid, lmt) => 'https://push2his.eastmoney.com/api/qt/stock/kline/get?' + new URLSearchParams({ secid, klt: '101', fqt: '0', lmt: String(lmt), end: '20500101', fields1: 'f1,f2,f3', fields2: 'f51,f53' })
 export const HSAHP_SECID = '100.HSAHP'
 export const HSI_SECID = '100.HSI'
+/** 东财港元人民币中间价日 K：只在 public/data/fx.json 整个文件缺失时兜底（见 hkdCnyFromFxTable） */
 export const FX_SECID = '120.HKDCNYC'
 export const qtUrl = (codes) => `https://qt.gtimg.cn/q=${codes.join(',')}`
 export const dayQuoteUrl = (date) => `https://www.hkex.com.hk/chi/stat/smstat/dayquot/d${yyyymmdd(date).slice(2)}c.htm`
@@ -203,15 +207,48 @@ export function ahIndexStats(rows) {
 }
 
 /**
- * AH 溢价率 =（A 股价 ÷（H 股价 × 港元兑人民币中间价）− 1）× 100，正值表示 A 股比 H 股贵。
- * 目标日 = H 股报价里最多的日期；A、H 报价和汇率都必须是这一天，停牌等日期不符的个股溢价置空。
+ * AH 溢价用的港元兑人民币中间价，取自统一汇率表 public/data/fx.json（readFxTable 的结果），按行情日 date 查：
+ * - 表里有 date 当天的中间价（exact）→ 用它；
+ * - 只有更早的观测（prior-session）：date 不是 A 股（银行间）交易日——港股开市、内地休市，当天本就没有中间价——用上一期，正常；
+ *   date 是交易日 → 表还没刷新到当天（fx.json 由 fx-rates 工作流在 9:15 中间价公布后写入），照用但标 stale，文件 status 记 partial；
+ * - 表里覆盖不到 date（请求日早于历史首日、没有港元历史）→ 抛错，AH 块不更新（不拿别的日期冒充）。
+ * 返回 { date, rate, source: 'cfets-ccpr', table: 'fx.json', match, stale? }。
  */
-export function buildAh(pairs, quotes, fx, index, now) {
+export function hkdCnyFromFxTable(table, date) {
+  const q = cnyPer(table, 'HKD', date)
+  if (!q) throw new Error(`汇率表 fx.json 没有 ${date} 及之前的港元人民币中间价`)
+  const stale = q.match !== 'exact' && tradingDaysBetween('cn', q.date, date) > 0
+  return { date: q.date, rate: q.cny, source: q.source, table: 'fx.json', match: q.match, ...(stale ? { stale: true } : {}) }
+}
+/** fx.json 整个文件缺失时的兜底：东财 120.HKDCNYC 日 K 最后一根（只认与行情同日） */
+export const hkdCnyFromKline = (rows) => {
+  const last = rows.at(-1)
+  return last ? { date: last.date, rate: last.close, source: 'eastmoney', table: null, match: 'exact' } : null
+}
+/** AH 页面「来源」里汇率那一条：读 fx.json 时指向中间价官方页，兜底时指向东财日 K */
+export const ahFxSource = (fx) => fx?.table === 'fx.json'
+  ? { label: `${FX_SOURCES['cfets-ccpr'].label}（港元，经站内统一汇率表 fx.json）`, url: FX_SOURCES['cfets-ccpr'].url }
+  : { label: '东方财富 · 港元人民币中间价（fx.json 缺失时兜底）', url: klineUrl(FX_SECID, 10) }
+
+/** H 股报价里最多的日期（AH 目标日） */
+export function ahTargetDate(pairs, quotes) {
   const dates = new Map()
   for (const p of pairs) { const d = quotes.get(`hk${p.hCode}`)?.date; if (d) dates.set(d, (dates.get(d) ?? 0) + 1) }
-  const date = [...dates.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]
+  return [...dates.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]
+}
+
+/**
+ * AH 溢价率 =（A 股价 ÷（H 股价 × 港元兑人民币中间价）− 1）× 100，正值表示 A 股比 H 股贵。
+ * 目标日 = H 股报价里最多的日期；A、H 报价必须是这一天，停牌等日期不符的个股溢价置空。
+ * fx：{ date, rate, source?, table?, match?, stale? }，或 (目标日) => 同样的对象。汇率须是目标日当天；
+ * 只有 match === 'prior-session'（hkdCnyFromFxTable 给出）才接受更早一天，且原样记下日期、来源与 stale。
+ */
+export function buildAh(pairs, quotes, fx, index, now) {
+  const date = ahTargetDate(pairs, quotes)
   if (!validDate(date) || !settled(date, now, HK_CLOSE_MIN)) throw new Error('H 股报价未收盘或无日期')
-  if (!fx || fx.date !== date || !(fx.rate > 0.5 && fx.rate < 1.2)) throw new Error('港元中间价日期与行情不一致')
+  const rate = typeof fx === 'function' ? fx(date) : fx
+  const dateOk = rate && (rate.date === date || (rate.match === 'prior-session' && validDate(rate.date) && rate.date < date))
+  if (!dateOk || !(rate.rate > 0.5 && rate.rate < 1.2)) throw new Error('港元中间价日期与行情不一致')
   const rows = pairs.map(p => {
     const h = quotes.get(`hk${p.hCode}`), a = quotes.get(`${p.aMarket}${p.aCode}`)
     const hOk = h && h.date === date && h.price !== null
@@ -221,14 +258,17 @@ export function buildAh(pairs, quotes, fx, index, now) {
       name: p.name, aCode: p.aCode, hCode: p.hCode,
       aPrice: aOk ? a.price : null, aPct: aOk ? round(a.pct) : null,
       hPrice: hOk ? h.price : null, hPct: hOk ? round(h.pct) : null,
-      premium: aOk && hOk ? round((a.price / (h.price * fx.rate) - 1) * 100) : null,
+      premium: aOk && hOk ? round((a.price / (h.price * rate.rate) - 1) * 100) : null,
     }
   })
   const valid = rows.filter(r => r.premium !== null).length
   if (valid < pairs.length * 0.9) throw new Error(`AH 有效报价不足：${valid}/${pairs.length}`)
   rows.sort((x, y) => (x.premium === null) - (y.premium === null) || (y.premium ?? 0) - (x.premium ?? 0))
   if (!index.length) throw new Error('恒生 AH 溢价指数为空')
-  return { asOf: date, fx: { date: fx.date, rate: fx.rate }, rows, index: { asOf: index.at(-1).date, history: index, stats: ahIndexStats(index) } }
+  const fxOut = { date: rate.date, rate: rate.rate }
+  for (const k of ['source', 'table', 'match']) if (rate[k] !== undefined) fxOut[k] = rate[k]
+  if (rate.stale) fxOut.stale = true
+  return { asOf: date, fx: fxOut, rows, index: { asOf: index.at(-1).date, history: index, stats: ahIndexStats(index) } }
 }
 
 // ---------- 港股卖空 ----------

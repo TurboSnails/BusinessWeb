@@ -21,7 +21,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    # Collect + 重建约占大半；FX/QDII/CA 各自限时且 continue-on-error，须给 Validate/Publish 留余量。
+    # Collect + 重建约占大半；QDII/CA 各自限时且 continue-on-error，须给 Validate/Publish 留余量。
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -87,12 +87,8 @@ jobs:
         # company-refs.json（公司名、评级、价格锚点）由公司数据派生；行情变了要一起重建再提交，
         # 否则仓库里的副本落后于行情，每次本地构建都会冒出几百行与改动无关的 diff。
         run: node scripts/build-company-index.mjs
-      # 以下三步彼此隔离：任一失败（continue-on-error）不挡 Validate / Publish，已成功的公司行情仍可提交。
-      - name: Refresh FX rates
-        if: env.SKIP != '1'
-        continue-on-error: true
-        timeout-minutes: 5
-        run: node scripts/fx-rates.mjs
+      # 以下两步彼此隔离：任一失败（continue-on-error）不挡 Validate / Publish，已成功的公司行情仍可提交。
+      # 统一汇率表 fx.json 改由 fx-rates.yml 在北京 09:40（当天中间价公布后）生产，见该文件说明（TODO 3.7）。
       - name: Refresh QDII / cross-border funds
         if: env.SKIP != '1'
         continue-on-error: true

@@ -15,7 +15,8 @@ export async function updateDailyArchive({ file = DEFAULT_FILE, now = new Date()
     if (body.schemaVersion !== 1 || !Array.isArray(body.snapshots)) throw new Error('归档格式无效，未覆盖原文件')
     history = body.snapshots
   } catch (error) { if (error.code !== 'ENOENT') throw error }
-  const snapshot = await build({ now, history })
+  // 股池先读当日存档 data-raw/em-pools/<日期>.json（本工作流第一步写入，与 market-mood / ths-mood / 开盘啦同一份），缺的池才现取
+  const snapshot = await build({ now, history, poolArchive: 'repo' })
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
   if (snapshot.dataDate !== today || snapshot.session !== 'closed') return { saved: false, dataDate: snapshot.dataDate, reason: '未取得当日收盘快照，保留已有归档' }
   const previous = history.find(row => row.dataDate === snapshot.dataDate)

@@ -5,7 +5,12 @@ export type TopTrade = { rank: number; code: string; name: string; buy: number |
 export type South = { asOf: string; history: SouthDay[]; top10: { sh: TopTrade[] | null; sz: TopTrade[] | null } }
 export type AhRow = { name: string; aCode: string; hCode: string; aPrice: number | null; aPct: number | null; hPrice: number | null; hPct: number | null; premium: number | null }
 export type IndexStat = { mean: number | null; pctile: number | null; n: number }
-export type Ah = { asOf: string; fx: { date: string; rate: number }; rows: AhRow[]; index: { asOf: string; history: Array<{ date: string; close: number }>; stats: { close: number; y1: IndexStat; y3: IndexStat } } }
+/**
+ * 港元兑人民币中间价：source 'cfets-ccpr' + table 'fx.json' 为站内统一汇率表（TODO 3.7），'eastmoney' 为 fx.json 缺失时的兜底；
+ * 旧文件没有 source / table / match。match 'prior-session' 只在行情日没有当日中间价时出现：内地休市为正常，stale 为汇率表未刷新到当天。
+ */
+export type AhFx = { date: string; rate: number; source?: string; table?: string | null; match?: 'exact' | 'prior-session'; stale?: boolean }
+export type Ah = { asOf: string; fx: AhFx; rows: AhRow[]; index: { asOf: string; history: Array<{ date: string; close: number }>; stats: { close: number; y1: IndexStat; y3: IndexStat } } }
 export type HoldRow = { code: string; name: string; ratio: number | null; ratioChg: number | null; cap: number | null; capChg: number | null; shareChg: number | null; close: number | null; pct: number | null; industry: string | null }
 export type Holdings = { asOf: string; count: number; top: HoldRow[]; ratioUp: HoldRow[]; ratioDown: HoldRow[] }
 export type ShortRow = { code: string; name: string; short: number; turnover: number; ratio: number; pctile: number | null; label: '较高' | '正常' | '较低' | null; n: number }
@@ -27,8 +32,17 @@ function south(x: unknown): boolean {
   const t = x.top10
   return (t.sh !== null || t.sz !== null) && [t.sh, t.sz].every(list => list === null || (Array.isArray(list) && list.length === 10 && uniqueBy(list, 'code') && list.every(r => obj(r) && num(r.rank) && typeof r.code === 'string' && /^\d{5}$/.test(r.code) && text(r.name) && ['buy', 'sell', 'total', 'net'].every(k => nullable(r[k])))))
 }
+/** 汇率日须是行情日；只有显式标了 prior-session 的才可以早于行情日 */
+const fxDateOk = (fx: Record<string, unknown>, asOf: string): boolean => fx.date === asOf || (fx.match === 'prior-session' && date(fx.date) && fx.date < asOf)
+/** AH 卡片说明里的汇率一句：日期、来源；用了更早一期时写明原因 */
+export function ahFxLine(fx: AhFx): string {
+  const src = fx.table === 'fx.json' ? '人民币汇率中间价（站内汇率表）' : fx.source === 'eastmoney' ? '东方财富（汇率表缺失时兜底）' : '中间价'
+  const base = `港元兑人民币 ${fx.rate.toFixed(4)}（${fx.date}，${src}）`
+  if (fx.match !== 'prior-session') return base
+  return fx.stale ? `${base}；汇率表尚未刷新到行情日，暂用上一期中间价` : `${base}；行情日内地休市无中间价，取上一期`
+}
 function ah(x: unknown): boolean {
-  if (!obj(x) || !date(x.asOf) || !obj(x.fx) || x.fx.date !== x.asOf || !num(x.fx.rate) || !Array.isArray(x.rows) || x.rows.length < 50 || !uniqueBy(x.rows, 'hCode')) return false
+  if (!obj(x) || !date(x.asOf) || !obj(x.fx) || !fxDateOk(x.fx, x.asOf) || !num(x.fx.rate) || !Array.isArray(x.rows) || x.rows.length < 50 || !uniqueBy(x.rows, 'hCode')) return false
   if (!x.rows.every(r => obj(r) && text(r.name) && typeof r.aCode === 'string' && /^\d{6}$/.test(r.aCode) && typeof r.hCode === 'string' && /^\d{5}$/.test(r.hCode) && ['aPrice', 'aPct', 'hPrice', 'hPct', 'premium'].every(k => nullable(r[k])))) return false
   const idx = x.index
   if (!obj(idx) || !date(idx.asOf) || !Array.isArray(idx.history) || !ascending(idx.history, idx.asOf) || !idx.history.every(r => obj(r) && num(r.close))) return false

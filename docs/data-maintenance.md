@@ -153,10 +153,11 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 | `0 22 * * 1-5` | `company-refresh.yml` | 纽约 17:00（冬令时）／18:00（夏令时） | 美股 16:00 收盘后，三地市场当天都已收盘；冬令时收盘是 21:00 UTC，所以不用 21 点档 |
 | `0 22 * * 1-5` | `macro-snapshot.yml` | 同上 | 宏观温度日频指标（VIX/利率/HY/Put/Call 等）阈值约 7 天；周更会过期。与行情刷新同窗，GitHub 兜底 `30 22 * * 1-5`，周六 `0 6 * * 6` 再补一轮 |
 | `0 8 * * 1-5` | `etf-timing-shadow.yml` | 北京 16:00–16:59 | A 股收盘后记录择时影子运行并刷新 `public/data/etf-timing.json`；次日早上的择时观察邮件读取它（GitHub 兜底 `45 8 * * 1-5`） |
+| `0 2 * * 1-5` | `fx-rates.yml` | 北京 10:00–10:59 | 人民币汇率中间价 9:15 公布之后刷新统一汇率表 `public/data/fx.json`（唯一生产者，2026-12-01 从 `company-refresh` 移出）；当天北京 15:35 起的同花顺 AH 溢价与 UTC 09:30 的 DCF 预填按行情日读它，汇率落后会把产物标 partial（GitHub 兜底 `40 1 * * 1-5`） |
 
 未纳入：`dcf-prefill`（基本面按周、价格不要求当日）、`market-cycle`（每日两次增量采集，美股成分股宽度另有盘后排程）、`national-team`（每周）、`data-freshness`（按实际运行时刻推算，迟到不误报）。
 
-**Hobby 计划限制**（[官方](https://vercel.com/docs/cron-jobs/usage-and-pricing)）：每个 cron 每天最多一次（更频繁的表达式会让部署失败）；只保证在指定的**那个小时内**触发（`0 8` 可能是 08:00–08:59 任一时刻），所以上表按「整小时窗口都可接受」选档、分钟一律写 0。Pro 计划精确到分钟。每项目 100 个 cron，本项目用 11 个（8 条派发工作流 + 候选池每日提醒邮件 + 每周变化摘要 + ETF 择时观察邮件）。Vercel 不重试失败的调用，也可能偶尔重复调用；cron 只在 Production 部署上运行。
+**Hobby 计划限制**（[官方](https://vercel.com/docs/cron-jobs/usage-and-pricing)）：每个 cron 每天最多一次（更频繁的表达式会让部署失败）；只保证在指定的**那个小时内**触发（`0 8` 可能是 08:00–08:59 任一时刻），所以上表按「整小时窗口都可接受」选档、分钟一律写 0。Pro 计划精确到分钟。每项目 100 个 cron，本项目用 12 个（9 条派发工作流 + 候选池每日提醒邮件 + 每周变化摘要 + ETF 择时观察邮件）。Vercel 不重试失败的调用，也可能偶尔重复调用；cron 只在 Production 部署上运行。
 
 **重复运行的处理**（GitHub `schedule` 保留为兜底，未删除）：
 
@@ -185,7 +186,7 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
      ```
 4. **重新部署 Production**：环境变量只对之后的部署生效。推送含本改动的提交到 `main`，或 Vercel → Deployments → 最新 Production → ⋯ → Redeploy。
 5. **验证**：
-   - Vercel → 项目 → **Schedules → Cron Jobs**（旧界面为 Settings → Cron Jobs）应列出 5 个 `/api/market-data/cron-dispatch?workflow=…`；对 `company-refresh.yml` 那条点 **Run**（盘中手动运行会取到盘中价，可以改选 `spread-snapshot.yml` 验证），再点 **View Logs**，应看到 200 和 `[cron-dispatch] … 已派发`，或 `跳过：…`。
+   - Vercel → 项目 → **Schedules → Cron Jobs**（旧界面为 Settings → Cron Jobs）应列出 9 个 `/api/market-data/cron-dispatch?workflow=…`（含 2026-12 新增的 `fx-rates.yml`）；对 `company-refresh.yml` 那条点 **Run**（盘中手动运行会取到盘中价，可以改选 `spread-snapshot.yml` 验证），再点 **View Logs**，应看到 200 和 `[cron-dispatch] … 已派发`，或 `跳过：…`。
    - GitHub → Actions → 对应工作流应出现一条 Event 为 **workflow_dispatch** 的运行（`gh run list --workflow spread-snapshot.yml --limit 3` 的 EVENT 列）。
    - 命令行自测：`curl -s -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.vercel.app/api/market-data/cron-dispatch?workflow=spread-snapshot.yml"`；不带头应返回 401。
    - 排错：401 = `CRON_SECRET` 不一致或部署早于设置（重新部署）；503 = 变量没配到 Production；502 + `HTTP 401/403/404` = PAT 过期、权限不足或没选中本仓库。
