@@ -14,27 +14,55 @@ const VERIFIED_AT = '2026-11-30T21:00:00.000Z'
 /** 每个主题的建议上限（占组合）：20% */
 export const OWNER_THEME_CAP_BPS = 2000
 
-type OwnerLine = { code: string; name: string; theme: string; shares: string; price: string; costUsd: string; kind?: 'crypto' }
+/** 仓位档位：1 最高 … 5 最低（作者按档分配，同档目标比例相同；个别持仓可另定目标，如 LEN 在第五档但只配 3%） */
+export type OwnerTier = 1 | 2 | 3 | 4 | 5
+export const OWNER_TIER_LABEL: Record<OwnerTier, string> = { 1: '第一档', 2: '第二档', 3: '第三档', 4: '第四档', 5: '第五档' }
 
-/** 建仓清单：股数、成交价、成本（美元）按 2026-11-30 收盘写死（2026-12-01 作者把白银 SLV 换成比特币、并用现金加了甲骨文 ORCL，都按同一天收盘价计） */
+type OwnerLine = {
+  code: string
+  name: string
+  theme: string
+  tier: OwnerTier
+  /** 目标占比（%，占本金） */
+  target: number
+  shares: string
+  price: string
+  costUsd: string
+  kind?: 'crypto'
+}
+
+/**
+ * 建仓清单：股数、成交价、成本（美元）按 2026-11-30 收盘写死。
+ * 2026-12-01 作者按五档重配（同一天收盘价计）：AVGO、CBRS 第一档 14%；BTC 第二档 12%；RKLB、JBHT 第三档 9%；
+ * CB、AXP、META 第四档 6%；PANW、PLTR、INTC、SOFI 第五档 5%；LEN 降到 3%；去掉 ORCL、PDD、GOOGL；余下现金。
+ * 股数按「目标 × 本金 ÷ 收盘价」取最近的整数（BTC 取 4 位小数），实际占比和目标差一点。
+ */
 export const OWNER_LINES: readonly OwnerLine[] = [
-  { code: 'CB', name: '安达保险', theme: '防守', shares: '13', price: '377.24', costUsd: '4904.12' },
-  { code: 'AXP', name: '美国运通', theme: '防守', shares: '15', price: '315.85', costUsd: '4737.75' },
-  { code: 'GOOGL', name: '谷歌', theme: 'AI趋势·模型', shares: '37', price: '295.16', costUsd: '10920.92' },
-  { code: 'AVGO', name: '博通', theme: 'AI趋势·芯片', shares: '31', price: '324.30', costUsd: '10053.30' },
-  { code: 'PANW', name: '派拓网络', theme: 'AI趋势·安全', shares: '18', price: '403.96', costUsd: '7271.28' },
-  { code: 'PLTR', name: 'Palantir', theme: 'AI趋势·应用', shares: '24', price: '168.39', costUsd: '4041.36' },
-  { code: 'ORCL', name: '甲骨文', theme: 'AI趋势·云算力', shares: '43', price: '110.44', costUsd: '4748.92' },
-  { code: 'INTC', name: '英特尔', theme: '美国半导体制造', shares: '76', price: '59.20', costUsd: '4499.20' },
-  { code: 'JBHT', name: 'JB亨特', theme: '降油价', shares: '46', price: '232.35', costUsd: '10688.10' },
-  { code: 'LEN', name: 'Lennar', theme: '降息周期', shares: '114', price: '82.28', costUsd: '9379.92' },
-  { code: 'SOFI', name: 'SoFi', theme: '降息周期', shares: '356', price: '13.48', costUsd: '4798.88' },
-  { code: 'PDD', name: '拼多多', theme: '中国供应链+防守', shares: '54', price: '88.16', costUsd: '4760.64' },
-  { code: 'RKLB', name: 'Rocket Lab', theme: '航天', shares: '88', price: '54.27', costUsd: '4775.76' },
-  { code: 'BTC', name: '比特币', theme: '加密', shares: '0.2194', price: '59535.7', costUsd: '13062.13', kind: 'crypto' },
+  { code: 'AVGO', name: '博通', theme: 'AI趋势·芯片', tier: 1, target: 14, shares: '43', price: '324.30', costUsd: '13944.90' },
+  { code: 'CBRS', name: 'Cerebras', theme: 'AI趋势·算力', tier: 1, target: 14, shares: '141', price: '99.56', costUsd: '14037.96' },
+  { code: 'BTC', name: '比特币', theme: '加密', tier: 2, target: 12, shares: '0.2016', price: '59535.7', costUsd: '12002.40', kind: 'crypto' },
+  { code: 'RKLB', name: 'Rocket Lab', theme: '航天', tier: 3, target: 9, shares: '166', price: '54.27', costUsd: '9008.82' },
+  { code: 'JBHT', name: 'JB亨特', theme: '降油价', tier: 3, target: 9, shares: '39', price: '232.35', costUsd: '9061.65' },
+  { code: 'CB', name: '安达保险', theme: '防守', tier: 4, target: 6, shares: '16', price: '377.24', costUsd: '6035.84' },
+  { code: 'AXP', name: '美国运通', theme: '防守', tier: 4, target: 6, shares: '19', price: '315.85', costUsd: '6001.15' },
+  { code: 'META', name: 'Meta', theme: 'AI趋势·应用', tier: 4, target: 6, shares: '9', price: '633.47', costUsd: '5701.23' },
+  { code: 'PANW', name: '派拓网络', theme: 'AI趋势·安全', tier: 5, target: 5, shares: '12', price: '403.96', costUsd: '4847.52' },
+  { code: 'PLTR', name: 'Palantir', theme: 'AI趋势·应用', tier: 5, target: 5, shares: '30', price: '168.39', costUsd: '5051.70' },
+  { code: 'INTC', name: '英特尔', theme: '美国半导体制造', tier: 5, target: 5, shares: '84', price: '59.20', costUsd: '4972.80' },
+  { code: 'SOFI', name: 'SoFi', theme: '降息周期', tier: 5, target: 5, shares: '371', price: '13.48', costUsd: '5001.08' },
+  { code: 'LEN', name: 'Lennar', theme: '降息周期', tier: 5, target: 3, shares: '36', price: '82.28', costUsd: '2962.08' },
 ]
 /** 建仓余下的美元现金 */
-export const OWNER_CASH_USD = '1357.72'
+export const OWNER_CASH_USD = '1370.87'
+
+export type OwnerTierInfo = { tier: OwnerTier; label: string; target: number }
+/** 研究持仓行 id → 档位与目标占比（给持仓表的「档位」列和档位概览用；现金不在里面） */
+export function ownerTiers(): Record<string, OwnerTierInfo> {
+  const out: Record<string, OwnerTierInfo> = {}
+  for (const l of OWNER_LINES) out[ownerRowId(l.code)] = { tier: l.tier, label: OWNER_TIER_LABEL[l.tier], target: l.target }
+  return out
+}
+const ownerRowId = (code: string): string => `owner-${code.toLowerCase()}`
 
 /** 美元 × 汇率 → 人民币，half-up 到分（和「保存并折算」同一舍入） */
 function toCny(usd: string): string {
@@ -53,10 +81,10 @@ const markOf = (usd: string): ResearchPosition['mark'] => ({
   verifiedAt: VERIFIED_AT,
 })
 
-/** 作者持仓 → 研究持仓行（14 条持仓 + 1 条现金） */
+/** 作者持仓 → 研究持仓行（13 条持仓 + 1 条现金） */
 export function ownerResearchRows(): ResearchPosition[] {
   const rows: ResearchPosition[] = OWNER_LINES.map(l => ({
-    id: `owner-${l.code.toLowerCase()}`,
+    id: ownerRowId(l.code),
     label: `${l.code} ${l.name}`,
     mark: markOf(l.costUsd),
     instrument: l.kind === 'crypto' ? null : { market: 'us', code: l.code },
