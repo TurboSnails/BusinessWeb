@@ -139,7 +139,8 @@ test('全仓：dcf-prefill 的 us: 与研究池 adr:/ndx: 记录关联', () => {
   }
   for (const code of ['ARM', 'ASML', 'MELI', 'PDD', 'SHOP']) assert.ok(linked.includes(`${code}→adr:${code}`), `${code} 应关联到 adr:${code}`)
   for (const code of ['ALNY', 'ALAB', 'CRWV', 'MSTR', 'RKLB']) assert.ok(linked.includes(`${code}→ndx:${code}`), `${code} 应关联到 ndx:${code}`)
-  assert.equal(linked.length, 10, linked.join(' '))
+  // 预填库每次刷新可能新增 us: 公司，只要求上面点名的 10 家都已关联，不卡总数
+  assert.ok(linked.length >= 10, linked.join(' '))
 })
 
 test('全仓：指数代码都在主数据，且与同号个股分开', () => {
