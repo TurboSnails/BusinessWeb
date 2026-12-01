@@ -12,6 +12,15 @@ const NOW = new Date('2026-11-28T12:00:00Z')
 
 type Override = (path: string) => Response | null | undefined
 
+function isAfterNow(line: string): boolean {
+  try {
+    const date = (JSON.parse(line) as { date?: unknown }).date
+    return typeof date === 'string' && date > NOW.toISOString().slice(0, 10)
+  } catch {
+    return false
+  }
+}
+
 /** 用仓库里的真实数据文件模拟前端请求；逐行留档文件不存在时按站点回退返回网页（200 + text/html） */
 function stubFetch(override?: Override): void {
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
@@ -21,7 +30,10 @@ function stubFetch(override?: Override): void {
     const file = resolve(PUBLIC, path)
     if (!existsSync(file)) return new Response('<!doctype html><html></html>', { status: 200, headers: { 'content-type': 'text/html' } })
     const type = path.endsWith('.json') ? 'application/json' : 'text/plain'
-    return new Response(readFileSync(file, 'utf8'), { status: 200, headers: { 'content-type': type } })
+    let text = readFileSync(file, 'utf8')
+    // 逐行留档每天由定时任务追加：只留 NOW 当天及以前的行，否则「尚未开始」的记录会随数据变成有读数
+    if (path.endsWith('.jsonl')) text = text.split('\n').filter(line => !line.trim() || !isAfterNow(line)).join('\n')
+    return new Response(text, { status: 200, headers: { 'content-type': type } })
   }))
 }
 
