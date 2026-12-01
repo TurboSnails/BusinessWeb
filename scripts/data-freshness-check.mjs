@@ -6,7 +6,7 @@
 // 未给 --json/--md 时把 Markdown 打到 stdout。退出码恒为 0；是否告警看 JSON 的 alarm 字段。
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
@@ -16,6 +16,7 @@ import {
 import { datasetPayload, isDatasetEnvelope, metaProblems, pickMeta } from './lib/dataset-envelope.mjs'
 import { specFor } from './lib/dataset-specs.mjs'
 import { WORKFLOW_OUTPUTS } from './lib/workflow-outputs.mjs'
+import { DEFINITIONS, staleLimitOf } from './lib/market-radar/indicators.mjs'
 
 const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -739,6 +740,41 @@ export function checkTabOutputs(root, now) {
 }
 
 /** 12 月若下一年假期未录入 → warn（不进 alarm），避免跨年后把公休当交易日 */
+/** L-118：计分雷达指标超过最长沿用期 → warn（不改计分；正常节奏下不应出现） */
+export function radarScoredOverdueDetail(label, ageDays, limit) {
+  return `计分指标「${label}」读数滞后 ${ageDays} 天，超过最长沿用期 ${limit} 天；按规则沿用最后一个读数（L-118：数据停更时沿用比不计分更接近真实读数）。`
+}
+
+export function checkRadarScoredStale(root, now) {
+  const file = 'public/data/market-radar.json'
+  if (!existsSync(join(root, file))) return []
+  return guarded('radar', file, () => {
+    const body = readJson(root, file)
+    const today = now.toISOString().slice(0, 10)
+    const out = []
+    for (const row of body.indicators ?? []) {
+      if (!row?.inScore || !row.observedOn) continue
+      const def = DEFINITIONS[row.id]
+      if (!def?.score) continue
+      const limit = staleLimitOf(def)
+      const age = daysBetween(row.observedOn, today)
+      if (!(age > limit)) continue
+      out.push(item(
+        { id: `radar.scored.${row.id}`, group: '市场雷达', label: `计分·${row.label}`, file, market: 'us' },
+        {
+          status: 'warn',
+          observed: row.observedOn,
+          lag: age,
+          max: limit,
+          unit: 'days',
+          detail: radarScoredOverdueDetail(row.label, age, limit),
+        },
+      ))
+    }
+    return out
+  })
+}
+
 export function checkHolidayCoverage(now = new Date(), gaps = holidayCoverageGaps(now)) {
   const byMarket = new Map(gaps.map(g => [g.market, g]))
   return Object.keys(MARKETS).map(market => {
@@ -767,6 +803,7 @@ export async function runDataChecks(root, now) {
     ...checkValuations(root, now),
     ...checkDailyAnalysis(root, now),
     ...await checkMacro(root, now),
+    ...checkRadarScoredStale(root, now),
     ...checkMarketCycle(root, now),
     ...checkIndexHistory(root, now),
     ...checkSpreads(root, now),

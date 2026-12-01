@@ -31,6 +31,11 @@ const STALE_BY_FREQ = {
   daily: 10, weekly: 21, monthly: 75, quarterly: 200, irregular: 60,
 }
 
+/** 展示 / 巡检用：与 statusOf 同一上限，不改计分 */
+export function staleLimitOf(def) {
+  return def.staleDays ?? STALE_BY_FREQ[def.frequency] ?? 45
+}
+
 /** A1 固定修正记录（数字已由 manager 独立核对，运行时不再重算旧口径）。 */
 export const REVISION_A1 = '2026 年 11 月 24 日修正了回测里每股盈利与市盈率的取数时点：席勒表的非季末月是季末之间的插值，等于提前用了下一个季末的盈利；现在只用季末值，季末后第 3 个月末才可得。属于看过原结果后的数据修正：全样本夏普由 0.586 变为 0.591，最大回撤不变，646 个月里 35 个月的雷达档位、40 个月的估值维度分、50 个月的盈利维度分发生变化。'
 
@@ -676,8 +681,7 @@ function statusOf(def, known, point, date) {
   if (def.discontinued) return 'discontinued'
   if (known.length < 3) return 'sparse'
   if (!point) return 'sparse'
-  const limit = def.staleDays ?? STALE_BY_FREQ[def.frequency] ?? 45
-  return ageDays(date, point.observedOn) > limit ? 'stale' : 'fresh'
+  return ageDays(date, point.observedOn) > staleLimitOf(def) ? 'stale' : 'fresh'
 }
 
 function changeWindows(frequency) {
@@ -963,7 +967,10 @@ export function buildCurrent(indicators) {
   const household = householdMergeCaveat(indicators, heatScore, heat)
   if (household) caveats.push(household)
   for (const row of indicators.filter(item => item.inScore && item.status === 'stale')) {
-    caveats.push(`计分指标「${row.label}」读数滞后 ${row.ageDays} 天，仍按冻结规则计分。`)
+    const limit = staleLimitOf(DEFINITIONS[row.id] ?? { frequency: row.frequency })
+    caveats.push(
+      `计分指标「${row.label}」读数滞后 ${row.ageDays} 天，超过最长沿用期 ${limit} 天；按规则沿用最后一个读数（L-118：数据停更时沿用比不计分更接近真实读数）。`,
+    )
   }
   return { ...current, heatScore, heat, headline, counts, caveats }
 }

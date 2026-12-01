@@ -50,6 +50,8 @@ export function statusLabel(status: RadarStatus, ageDays: number | null): string
   return '零星读数'
 }
 
+export { indicatorStatusMark, staleCarryText, staleLimitDays } from './staleCarry'
+
 /** ASCII 负号换成「−」；小数点前的除外 */
 export function visibleText(text: string): string {
   return text.replace(/(?<![\d.])-(?=\d)/g, '−')
