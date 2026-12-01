@@ -182,6 +182,41 @@ export default function BofaCssStudy(): JSX.Element {
         <li>两种用法刚好在 2013 年前后对调，事先选哪一种，等于押注下一个十年像哪一段。</li>
       </ul>
 
+      <h4 className="ss-h3">如果触发时加到 1.3 倍呢（L-120，看过结果后才提，只作探索）</h4>
+      <p className="ss-p">
+        平时 100%，触发后次日收盘加到 1.3 倍、持有 63 个交易日；借款按 3 个月国债 + 1% 付息。预注册 {data.levPrereg}。
+      </p>
+      <TableWrap label="触发后加到 1.3 倍">
+        <table className="cs-table" data-testid="lab-bofa-css-leverage">
+          <caption>触发后加到 1.3 倍：年化 / 最大回撤 / 夏普</caption>
+          <thead>
+            <tr>
+              <th scope="col">信号</th>
+              <th scope="col">时期</th>
+              <th scope="col" className="num">加到 1.3 倍</th>
+              <th scope="col" className="num">一直持有 100%</th>
+              <th scope="col" className="num">同平均倍数恒定持有</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.leverage.map(s => (
+              <tr key={`${s.signal}-${s.period}`}>
+                <th scope="row">{s.signal}</th>
+                <td>{s.period}</td>
+                <td className="num">{perf(s.strategy)}</td>
+                <td className="num">{perf(s.hold)}</td>
+                <td className="num">{perf(s.const)}（{num(s.avgLev)} 倍）</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableWrap>
+      <ul className="ss-list">
+        <li>加杠杆没有带来择时收益：1990 年代输给同平均倍数恒定持有，全期回撤比一直持有深 5.7 个百分点。</li>
+        <li>最差的加仓窗口正是最大的危机：2008-09-15 触发后 63 天又跌 27.5%；2020-02 那次让 2013 年后的最大回撤从 −33.9% 加深到 −40.4%。压力急升分不出是底部还是崩盘刚开始。</li>
+        <li>借款贵一点或便宜一点，结论都不变。只持有 21 天在复刻上略好（全期 5.89% 对 5.60%），但这是看过结果才挑的，美银官方信号上同样写法反而更差（4.01% 对 4.30%）。</li>
+      </ul>
+
       <h4 className="ss-h3">现在的读数</h4>
       <TableWrap label="复刻近几天读数">
         <table className="cs-table" data-testid="lab-bofa-css-recent">

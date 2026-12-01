@@ -1,0 +1,2489 @@
+{
+ "spec": "SPEC-L120.md",
+ "rows": [
+  {
+   "signals": "bofa",
+   "hold": 21,
+   "spread": 0.005,
+   "segs": {
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.55,
+      "mdd": -65.03,
+      "sharpe": -0.099
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.16,
+      "mdd": -60.75,
+      "sharpe": -0.035
+     },
+     "avg_lev": 1.028
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.62,
+      "mdd": -40.81,
+      "sharpe": 0.559
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.76,
+      "mdd": -34.73,
+      "sharpe": 0.533
+     },
+     "avg_lev": 1.029
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 4.02,
+      "mdd": -65.03,
+      "sharpe": 0.202
+     },
+     "hold100": {
+      "cagr": 4.3,
+      "mdd": -59.61,
+      "sharpe": 0.221
+     },
+     "same_avg_const": {
+      "cagr": 4.31,
+      "mdd": -60.76,
+      "sharpe": 0.221
+     },
+     "avg_lev": 1.029
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -22.41,
+     "full": true
+    },
+    {
+     "start": "2020-02-25",
+     "acwi_ret": -17.14,
+     "full": true
+    },
+    {
+     "start": "2011-07-12",
+     "acwi_ret": -11.83,
+     "full": true
+    }
+   ],
+   "n_windows": 31,
+   "win_rate": 0.613
+  },
+  {
+   "signals": "bofa",
+   "hold": 21,
+   "spread": 0.01,
+   "segs": {
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.56,
+      "mdd": -65.04,
+      "sharpe": -0.1
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.18,
+      "mdd": -60.75,
+      "sharpe": -0.036
+     },
+     "avg_lev": 1.028
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.6,
+      "mdd": -40.81,
+      "sharpe": 0.558
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.74,
+      "mdd": -34.73,
+      "sharpe": 0.532
+     },
+     "avg_lev": 1.029
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 4.01,
+      "mdd": -65.04,
+      "sharpe": 0.201
+     },
+     "hold100": {
+      "cagr": 4.3,
+      "mdd": -59.61,
+      "sharpe": 0.221
+     },
+     "same_avg_const": {
+      "cagr": 4.3,
+      "mdd": -60.76,
+      "sharpe": 0.22
+     },
+     "avg_lev": 1.029
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -22.41,
+     "full": true
+    },
+    {
+     "start": "2020-02-25",
+     "acwi_ret": -17.14,
+     "full": true
+    },
+    {
+     "start": "2011-07-12",
+     "acwi_ret": -11.83,
+     "full": true
+    }
+   ],
+   "n_windows": 31,
+   "win_rate": 0.613
+  },
+  {
+   "signals": "bofa",
+   "hold": 21,
+   "spread": 0.02,
+   "segs": {
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.59,
+      "mdd": -65.05,
+      "sharpe": -0.101
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.2,
+      "mdd": -60.77,
+      "sharpe": -0.038
+     },
+     "avg_lev": 1.028
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.57,
+      "mdd": -40.83,
+      "sharpe": 0.557
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.71,
+      "mdd": -34.73,
+      "sharpe": 0.53
+     },
+     "avg_lev": 1.029
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 3.98,
+      "mdd": -65.05,
+      "sharpe": 0.199
+     },
+     "hold100": {
+      "cagr": 4.3,
+      "mdd": -59.61,
+      "sharpe": 0.221
+     },
+     "same_avg_const": {
+      "cagr": 4.27,
+      "mdd": -60.78,
+      "sharpe": 0.218
+     },
+     "avg_lev": 1.029
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -22.41,
+     "full": true
+    },
+    {
+     "start": "2020-02-25",
+     "acwi_ret": -17.14,
+     "full": true
+    },
+    {
+     "start": "2011-07-12",
+     "acwi_ret": -11.83,
+     "full": true
+    }
+   ],
+   "n_windows": 31,
+   "win_rate": 0.613
+  },
+  {
+   "signals": "bofa",
+   "hold": 63,
+   "spread": 0.005,
+   "segs": {
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.55,
+      "mdd": -66.9,
+      "sharpe": -0.075
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.39,
+      "mdd": -62.78,
+      "sharpe": -0.037
+     },
+     "avg_lev": 1.081
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 10.17,
+      "mdd": -40.81,
+      "sharpe": 0.568
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 9.06,
+      "mdd": -36.35,
+      "sharpe": 0.531
+     },
+     "avg_lev": 1.086
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 4.29,
+      "mdd": -66.9,
+      "sharpe": 0.214
+     },
+     "hold100": {
+      "cagr": 4.3,
+      "mdd": -59.61,
+      "sharpe": 0.221
+     },
+     "same_avg_const": {
+      "cagr": 4.33,
+      "mdd": -62.88,
+      "sharpe": 0.219
+     },
+     "avg_lev": 1.084
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -27.52,
+     "full": true
+    },
+    {
+     "start": "2002-07-01",
+     "acwi_ret": -14.31,
+     "full": true
+    },
+    {
+     "start": "2011-07-12",
+     "acwi_ret": -13.27,
+     "full": true
+    }
+   ],
+   "n_windows": 31,
+   "win_rate": 0.645
+  },
+  {
+   "signals": "bofa",
+   "hold": 63,
+   "spread": 0.01,
+   "segs": {
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.59,
+      "mdd": -66.93,
+      "sharpe": -0.077
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.43,
+      "mdd": -62.8,
+      "sharpe": -0.039
+     },
+     "avg_lev": 1.081
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 10.12,
+      "mdd": -40.81,
+      "sharpe": 0.565
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 9.02,
+      "mdd": -36.35,
+      "sharpe": 0.528
+     },
+     "avg_lev": 1.086
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 4.24,
+      "mdd": -66.93,
+      "sharpe": 0.211
+     },
+     "hold100": {
+      "cagr": 4.3,
+      "mdd": -59.61,
+      "sharpe": 0.221
+     },
+     "same_avg_const": {
+      "cagr": 4.29,
+      "mdd": -62.9,
+      "sharpe": 0.217
+     },
+     "avg_lev": 1.084
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -27.52,
+     "full": true
+    },
+    {
+     "start": "2002-07-01",
+     "acwi_ret": -14.31,
+     "full": true
+    },
+    {
+     "start": "2011-07-12",
+     "acwi_ret": -13.27,
+     "full": true
+    }
+   ],
+   "n_windows": 31,
+   "win_rate": 0.645
+  },
+  {
+   "signals": "bofa",
+   "hold": 63,
+   "spread": 0.02,
+   "segs": {
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.67,
+      "mdd": -66.98,
+      "sharpe": -0.081
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.51,
+      "mdd": -62.85,
+      "sharpe": -0.043
+     },
+     "avg_lev": 1.081
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 10.03,
+      "mdd": -40.83,
+      "sharpe": 0.56
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.92,
+      "mdd": -36.36,
+      "sharpe": 0.523
+     },
+     "avg_lev": 1.086
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 4.16,
+      "mdd": -66.98,
+      "sharpe": 0.207
+     },
+     "hold100": {
+      "cagr": 4.3,
+      "mdd": -59.61,
+      "sharpe": 0.221
+     },
+     "same_avg_const": {
+      "cagr": 4.2,
+      "mdd": -62.94,
+      "sharpe": 0.212
+     },
+     "avg_lev": 1.084
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -27.52,
+     "full": true
+    },
+    {
+     "start": "2002-07-01",
+     "acwi_ret": -14.31,
+     "full": true
+    },
+    {
+     "start": "2011-07-12",
+     "acwi_ret": -13.27,
+     "full": true
+    }
+   ],
+   "n_windows": 31,
+   "win_rate": 0.645
+  },
+  {
+   "signals": "bofa",
+   "hold": 126,
+   "spread": 0.005,
+   "segs": {
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.44,
+      "mdd": -68.07,
+      "sharpe": -0.056
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.69,
+      "mdd": -65.2,
+      "sharpe": -0.038
+     },
+     "avg_lev": 1.147
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 10.28,
+      "mdd": -40.84,
+      "sharpe": 0.559
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 9.39,
+      "mdd": -38.08,
+      "sharpe": 0.529
+     },
+     "avg_lev": 1.149
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 4.4,
+      "mdd": -68.07,
+      "sharpe": 0.218
+     },
+     "hold100": {
+      "cagr": 4.3,
+      "mdd": -59.61,
+      "sharpe": 0.221
+     },
+     "same_avg_const": {
+      "cagr": 4.35,
+      "mdd": -65.23,
+      "sharpe": 0.217
+     },
+     "avg_lev": 1.148
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -35.27,
+     "full": true
+    },
+    {
+     "start": "2000-09-08",
+     "acwi_ret": -14.63,
+     "full": true
+    },
+    {
+     "start": "2021-11-26",
+     "acwi_ret": -11.56,
+     "full": true
+    }
+   ],
+   "n_windows": 31,
+   "win_rate": 0.613
+  },
+  {
+   "signals": "bofa",
+   "hold": 126,
+   "spread": 0.01,
+   "segs": {
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.51,
+      "mdd": -68.12,
+      "sharpe": -0.059
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.77,
+      "mdd": -65.23,
+      "sharpe": -0.042
+     },
+     "avg_lev": 1.147
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 10.2,
+      "mdd": -40.85,
+      "sharpe": 0.555
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 9.3,
+      "mdd": -38.09,
+      "sharpe": 0.525
+     },
+     "avg_lev": 1.149
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 4.33,
+      "mdd": -68.12,
+      "sharpe": 0.215
+     },
+     "hold100": {
+      "cagr": 4.3,
+      "mdd": -59.61,
+      "sharpe": 0.221
+     },
+     "same_avg_const": {
+      "cagr": 4.27,
+      "mdd": -65.26,
+      "sharpe": 0.213
+     },
+     "avg_lev": 1.148
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -35.27,
+     "full": true
+    },
+    {
+     "start": "2000-09-08",
+     "acwi_ret": -14.63,
+     "full": true
+    },
+    {
+     "start": "2021-11-26",
+     "acwi_ret": -11.56,
+     "full": true
+    }
+   ],
+   "n_windows": 31,
+   "win_rate": 0.613
+  },
+  {
+   "signals": "bofa",
+   "hold": 126,
+   "spread": 0.02,
+   "segs": {
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.65,
+      "mdd": -68.21,
+      "sharpe": -0.066
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.91,
+      "mdd": -65.3,
+      "sharpe": -0.049
+     },
+     "avg_lev": 1.147
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 10.03,
+      "mdd": -40.87,
+      "sharpe": 0.546
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 9.14,
+      "mdd": -38.1,
+      "sharpe": 0.515
+     },
+     "avg_lev": 1.149
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 4.17,
+      "mdd": -68.21,
+      "sharpe": 0.207
+     },
+     "hold100": {
+      "cagr": 4.3,
+      "mdd": -59.61,
+      "sharpe": 0.221
+     },
+     "same_avg_const": {
+      "cagr": 4.11,
+      "mdd": -65.33,
+      "sharpe": 0.205
+     },
+     "avg_lev": 1.148
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -35.27,
+     "full": true
+    },
+    {
+     "start": "2000-09-08",
+     "acwi_ret": -14.63,
+     "full": true
+    },
+    {
+     "start": "2021-11-26",
+     "acwi_ret": -11.56,
+     "full": true
+    }
+   ],
+   "n_windows": 31,
+   "win_rate": 0.613
+  },
+  {
+   "signals": "replica",
+   "hold": 21,
+   "spread": 0.005,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.97,
+      "mdd": -27.97,
+      "sharpe": 0.437
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.16,
+      "mdd": -27.07,
+      "sharpe": 0.385
+     },
+     "avg_lev": 1.046
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.48,
+      "mdd": -62.62,
+      "sharpe": -0.041
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.17,
+      "mdd": -60.82,
+      "sharpe": -0.036
+     },
+     "avg_lev": 1.03
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.26,
+      "mdd": -40.4,
+      "sharpe": 0.544
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.71,
+      "mdd": -34.47,
+      "sharpe": 0.533
+     },
+     "avg_lev": 1.02
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.9,
+      "mdd": -62.62,
+      "sharpe": 0.267
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.62,
+      "mdd": -60.84,
+      "sharpe": 0.254
+     },
+     "avg_lev": 1.031
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -22.41,
+     "full": true
+    },
+    {
+     "start": "2020-02-28",
+     "acwi_ret": -16.29,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -7.67,
+     "full": true
+    }
+   ],
+   "n_windows": 46,
+   "win_rate": 0.674
+  },
+  {
+   "signals": "replica",
+   "hold": 21,
+   "spread": 0.01,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.95,
+      "mdd": -28.01,
+      "sharpe": 0.435
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.13,
+      "mdd": -27.09,
+      "sharpe": 0.383
+     },
+     "avg_lev": 1.046
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.5,
+      "mdd": -62.64,
+      "sharpe": -0.041
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.19,
+      "mdd": -60.83,
+      "sharpe": -0.036
+     },
+     "avg_lev": 1.03
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.24,
+      "mdd": -40.4,
+      "sharpe": 0.544
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.7,
+      "mdd": -34.47,
+      "sharpe": 0.533
+     },
+     "avg_lev": 1.02
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.89,
+      "mdd": -62.64,
+      "sharpe": 0.266
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.6,
+      "mdd": -60.85,
+      "sharpe": 0.253
+     },
+     "avg_lev": 1.031
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -22.41,
+     "full": true
+    },
+    {
+     "start": "2020-02-28",
+     "acwi_ret": -16.29,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -7.67,
+     "full": true
+    }
+   ],
+   "n_windows": 46,
+   "win_rate": 0.674
+  },
+  {
+   "signals": "replica",
+   "hold": 21,
+   "spread": 0.02,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.9,
+      "mdd": -28.08,
+      "sharpe": 0.431
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.08,
+      "mdd": -27.11,
+      "sharpe": 0.379
+     },
+     "avg_lev": 1.046
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.53,
+      "mdd": -62.67,
+      "sharpe": -0.043
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.22,
+      "mdd": -60.84,
+      "sharpe": -0.038
+     },
+     "avg_lev": 1.03
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.22,
+      "mdd": -40.41,
+      "sharpe": 0.542
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.68,
+      "mdd": -34.47,
+      "sharpe": 0.531
+     },
+     "avg_lev": 1.02
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.86,
+      "mdd": -62.67,
+      "sharpe": 0.264
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.57,
+      "mdd": -60.86,
+      "sharpe": 0.251
+     },
+     "avg_lev": 1.031
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -22.41,
+     "full": true
+    },
+    {
+     "start": "2020-02-28",
+     "acwi_ret": -16.29,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -7.67,
+     "full": true
+    }
+   ],
+   "n_windows": 46,
+   "win_rate": 0.674
+  },
+  {
+   "signals": "replica",
+   "hold": 63,
+   "spread": 0.005,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 8.94,
+      "mdd": -32.23,
+      "sharpe": 0.343
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.35,
+      "mdd": -28.98,
+      "sharpe": 0.383
+     },
+     "avg_lev": 1.117
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.73,
+      "mdd": -65.23,
+      "sharpe": -0.036
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.41,
+      "mdd": -62.9,
+      "sharpe": -0.037
+     },
+     "avg_lev": 1.084
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.56,
+      "mdd": -40.4,
+      "sharpe": 0.545
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.92,
+      "mdd": -35.6,
+      "sharpe": 0.532
+     },
+     "avg_lev": 1.059
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.65,
+      "mdd": -65.23,
+      "sharpe": 0.246
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.67,
+      "mdd": -62.89,
+      "sharpe": 0.253
+     },
+     "avg_lev": 1.084
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -27.52,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -15.48,
+     "full": true
+    },
+    {
+     "start": "1990-01-24",
+     "acwi_ret": -10.72,
+     "full": true
+    }
+   ],
+   "n_windows": 46,
+   "win_rate": 0.674
+  },
+  {
+   "signals": "replica",
+   "hold": 63,
+   "spread": 0.01,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 8.88,
+      "mdd": -32.3,
+      "sharpe": 0.339
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.29,
+      "mdd": -29.01,
+      "sharpe": 0.378
+     },
+     "avg_lev": 1.117
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.77,
+      "mdd": -65.27,
+      "sharpe": -0.038
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.45,
+      "mdd": -62.92,
+      "sharpe": -0.039
+     },
+     "avg_lev": 1.084
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.53,
+      "mdd": -40.4,
+      "sharpe": 0.543
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.89,
+      "mdd": -35.6,
+      "sharpe": 0.53
+     },
+     "avg_lev": 1.059
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.6,
+      "mdd": -65.27,
+      "sharpe": 0.243
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.63,
+      "mdd": -62.91,
+      "sharpe": 0.25
+     },
+     "avg_lev": 1.084
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -27.52,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -15.48,
+     "full": true
+    },
+    {
+     "start": "1990-01-24",
+     "acwi_ret": -10.72,
+     "full": true
+    }
+   ],
+   "n_windows": 46,
+   "win_rate": 0.674
+  },
+  {
+   "signals": "replica",
+   "hold": 63,
+   "spread": 0.02,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 8.75,
+      "mdd": -32.44,
+      "sharpe": 0.33
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.16,
+      "mdd": -29.07,
+      "sharpe": 0.369
+     },
+     "avg_lev": 1.117
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.86,
+      "mdd": -65.35,
+      "sharpe": -0.042
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.53,
+      "mdd": -62.96,
+      "sharpe": -0.044
+     },
+     "avg_lev": 1.084
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.47,
+      "mdd": -40.41,
+      "sharpe": 0.539
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.82,
+      "mdd": -35.6,
+      "sharpe": 0.526
+     },
+     "avg_lev": 1.059
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.52,
+      "mdd": -65.35,
+      "sharpe": 0.239
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.54,
+      "mdd": -62.95,
+      "sharpe": 0.245
+     },
+     "avg_lev": 1.084
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -27.52,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -15.48,
+     "full": true
+    },
+    {
+     "start": "1990-01-24",
+     "acwi_ret": -10.72,
+     "full": true
+    }
+   ],
+   "n_windows": 46,
+   "win_rate": 0.674
+  },
+  {
+   "signals": "replica",
+   "hold": 126,
+   "spread": 0.005,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.53,
+      "mdd": -32.23,
+      "sharpe": 0.373
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.5,
+      "mdd": -30.42,
+      "sharpe": 0.381
+     },
+     "avg_lev": 1.172
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.14,
+      "mdd": -69.95,
+      "sharpe": -0.044
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.69,
+      "mdd": -65.18,
+      "sharpe": -0.038
+     },
+     "avg_lev": 1.147
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.29,
+      "mdd": -40.4,
+      "sharpe": 0.514
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 9.16,
+      "mdd": -36.89,
+      "sharpe": 0.531
+     },
+     "avg_lev": 1.106
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.55,
+      "mdd": -69.95,
+      "sharpe": 0.238
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.72,
+      "mdd": -64.89,
+      "sharpe": 0.251
+     },
+     "avg_lev": 1.139
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -35.27,
+     "full": true
+    },
+    {
+     "start": "2008-03-11",
+     "acwi_ret": -13.11,
+     "full": true
+    },
+    {
+     "start": "2001-03-22",
+     "acwi_ret": -11.83,
+     "full": true
+    }
+   ],
+   "n_windows": 46,
+   "win_rate": 0.652
+  },
+  {
+   "signals": "replica",
+   "hold": 126,
+   "spread": 0.01,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.44,
+      "mdd": -32.3,
+      "sharpe": 0.367
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.41,
+      "mdd": -30.46,
+      "sharpe": 0.374
+     },
+     "avg_lev": 1.172
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.21,
+      "mdd": -70.01,
+      "sharpe": -0.047
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.76,
+      "mdd": -65.22,
+      "sharpe": -0.042
+     },
+     "avg_lev": 1.147
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.23,
+      "mdd": -40.4,
+      "sharpe": 0.511
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 9.11,
+      "mdd": -36.89,
+      "sharpe": 0.527
+     },
+     "avg_lev": 1.106
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.48,
+      "mdd": -70.01,
+      "sharpe": 0.234
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.65,
+      "mdd": -64.92,
+      "sharpe": 0.247
+     },
+     "avg_lev": 1.139
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -35.27,
+     "full": true
+    },
+    {
+     "start": "2008-03-11",
+     "acwi_ret": -13.11,
+     "full": true
+    },
+    {
+     "start": "2001-03-22",
+     "acwi_ret": -11.83,
+     "full": true
+    }
+   ],
+   "n_windows": 46,
+   "win_rate": 0.652
+  },
+  {
+   "signals": "replica",
+   "hold": 126,
+   "spread": 0.02,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.25,
+      "mdd": -32.44,
+      "sharpe": 0.355
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.22,
+      "mdd": -30.56,
+      "sharpe": 0.362
+     },
+     "avg_lev": 1.172
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.36,
+      "mdd": -70.13,
+      "sharpe": -0.054
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.91,
+      "mdd": -65.28,
+      "sharpe": -0.049
+     },
+     "avg_lev": 1.147
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.11,
+      "mdd": -40.41,
+      "sharpe": 0.504
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.99,
+      "mdd": -36.9,
+      "sharpe": 0.52
+     },
+     "avg_lev": 1.106
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.33,
+      "mdd": -70.13,
+      "sharpe": 0.226
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.5,
+      "mdd": -64.99,
+      "sharpe": 0.239
+     },
+     "avg_lev": 1.139
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -35.27,
+     "full": true
+    },
+    {
+     "start": "2008-03-11",
+     "acwi_ret": -13.11,
+     "full": true
+    },
+    {
+     "start": "2001-03-22",
+     "acwi_ret": -11.83,
+     "full": true
+    }
+   ],
+   "n_windows": 46,
+   "win_rate": 0.652
+  },
+  {
+   "signals": "replica_dd10",
+   "hold": 21,
+   "spread": 0.005,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.67,
+      "mdd": -26.97,
+      "sharpe": 0.422
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.09,
+      "mdd": -26.42,
+      "sharpe": 0.386
+     },
+     "avg_lev": 1.022
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.22,
+      "mdd": -62.27,
+      "sharpe": -0.029
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.12,
+      "mdd": -60.37,
+      "sharpe": -0.035
+     },
+     "avg_lev": 1.019
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.06,
+      "mdd": -40.4,
+      "sharpe": 0.534
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.68,
+      "mdd": -34.32,
+      "sharpe": 0.533
+     },
+     "avg_lev": 1.014
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.86,
+      "mdd": -62.27,
+      "sharpe": 0.265
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.6,
+      "mdd": -60.34,
+      "sharpe": 0.255
+     },
+     "avg_lev": 1.018
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -22.41,
+     "full": true
+    },
+    {
+     "start": "2020-02-28",
+     "acwi_ret": -16.29,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -7.67,
+     "full": true
+    }
+   ],
+   "n_windows": 27,
+   "win_rate": 0.741
+  },
+  {
+   "signals": "replica_dd10",
+   "hold": 21,
+   "spread": 0.01,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.66,
+      "mdd": -27.0,
+      "sharpe": 0.421
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.08,
+      "mdd": -26.43,
+      "sharpe": 0.385
+     },
+     "avg_lev": 1.022
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.23,
+      "mdd": -62.28,
+      "sharpe": -0.03
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.13,
+      "mdd": -60.38,
+      "sharpe": -0.036
+     },
+     "avg_lev": 1.019
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.06,
+      "mdd": -40.4,
+      "sharpe": 0.534
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.67,
+      "mdd": -34.32,
+      "sharpe": 0.533
+     },
+     "avg_lev": 1.014
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.85,
+      "mdd": -62.28,
+      "sharpe": 0.264
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.6,
+      "mdd": -60.34,
+      "sharpe": 0.254
+     },
+     "avg_lev": 1.018
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -22.41,
+     "full": true
+    },
+    {
+     "start": "2020-02-28",
+     "acwi_ret": -16.29,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -7.67,
+     "full": true
+    }
+   ],
+   "n_windows": 27,
+   "win_rate": 0.741
+  },
+  {
+   "signals": "replica_dd10",
+   "hold": 21,
+   "spread": 0.02,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.64,
+      "mdd": -27.05,
+      "sharpe": 0.42
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.05,
+      "mdd": -26.44,
+      "sharpe": 0.383
+     },
+     "avg_lev": 1.022
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.24,
+      "mdd": -62.31,
+      "sharpe": -0.031
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.15,
+      "mdd": -60.39,
+      "sharpe": -0.037
+     },
+     "avg_lev": 1.019
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.04,
+      "mdd": -40.41,
+      "sharpe": 0.533
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.66,
+      "mdd": -34.32,
+      "sharpe": 0.532
+     },
+     "avg_lev": 1.014
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.83,
+      "mdd": -62.31,
+      "sharpe": 0.263
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.58,
+      "mdd": -60.35,
+      "sharpe": 0.253
+     },
+     "avg_lev": 1.018
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -22.41,
+     "full": true
+    },
+    {
+     "start": "2020-02-28",
+     "acwi_ret": -16.29,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -7.67,
+     "full": true
+    }
+   ],
+   "n_windows": 27,
+   "win_rate": 0.741
+  },
+  {
+   "signals": "replica_dd10",
+   "hold": 63,
+   "spread": 0.005,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.52,
+      "mdd": -29.52,
+      "sharpe": 0.397
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.19,
+      "mdd": -27.35,
+      "sharpe": 0.385
+     },
+     "avg_lev": 1.056
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.89,
+      "mdd": -63.7,
+      "sharpe": -0.049
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.26,
+      "mdd": -61.67,
+      "sharpe": -0.036
+     },
+     "avg_lev": 1.052
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.53,
+      "mdd": -40.4,
+      "sharpe": 0.548
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.84,
+      "mdd": -35.14,
+      "sharpe": 0.532
+     },
+     "avg_lev": 1.043
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.73,
+      "mdd": -63.7,
+      "sharpe": 0.253
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.64,
+      "mdd": -61.58,
+      "sharpe": 0.254
+     },
+     "avg_lev": 1.05
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -27.52,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -15.48,
+     "full": true
+    },
+    {
+     "start": "2000-12-05",
+     "acwi_ret": -7.71,
+     "full": true
+    }
+   ],
+   "n_windows": 27,
+   "win_rate": 0.704
+  },
+  {
+   "signals": "replica_dd10",
+   "hold": 63,
+   "spread": 0.01,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.49,
+      "mdd": -29.58,
+      "sharpe": 0.395
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.16,
+      "mdd": -27.36,
+      "sharpe": 0.383
+     },
+     "avg_lev": 1.056
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.91,
+      "mdd": -63.74,
+      "sharpe": -0.05
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.29,
+      "mdd": -61.68,
+      "sharpe": -0.037
+     },
+     "avg_lev": 1.052
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.51,
+      "mdd": -40.4,
+      "sharpe": 0.547
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.81,
+      "mdd": -35.14,
+      "sharpe": 0.531
+     },
+     "avg_lev": 1.043
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.71,
+      "mdd": -63.74,
+      "sharpe": 0.251
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.61,
+      "mdd": -61.6,
+      "sharpe": 0.252
+     },
+     "avg_lev": 1.05
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -27.52,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -15.48,
+     "full": true
+    },
+    {
+     "start": "2000-12-05",
+     "acwi_ret": -7.71,
+     "full": true
+    }
+   ],
+   "n_windows": 27,
+   "win_rate": 0.704
+  },
+  {
+   "signals": "replica_dd10",
+   "hold": 63,
+   "spread": 0.02,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.43,
+      "mdd": -29.69,
+      "sharpe": 0.391
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.09,
+      "mdd": -27.39,
+      "sharpe": 0.378
+     },
+     "avg_lev": 1.056
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -0.96,
+      "mdd": -63.81,
+      "sharpe": -0.053
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.34,
+      "mdd": -61.71,
+      "sharpe": -0.04
+     },
+     "avg_lev": 1.052
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.46,
+      "mdd": -40.41,
+      "sharpe": 0.544
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.76,
+      "mdd": -35.14,
+      "sharpe": 0.528
+     },
+     "avg_lev": 1.043
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.65,
+      "mdd": -63.81,
+      "sharpe": 0.248
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.56,
+      "mdd": -61.62,
+      "sharpe": 0.249
+     },
+     "avg_lev": 1.05
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -27.52,
+     "full": true
+    },
+    {
+     "start": "2002-07-02",
+     "acwi_ret": -15.48,
+     "full": true
+    },
+    {
+     "start": "2000-12-05",
+     "acwi_ret": -7.71,
+     "full": true
+    }
+   ],
+   "n_windows": 27,
+   "win_rate": 0.704
+  },
+  {
+   "signals": "replica_dd10",
+   "hold": 126,
+   "spread": 0.005,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.67,
+      "mdd": -29.52,
+      "sharpe": 0.398
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.27,
+      "mdd": -28.16,
+      "sharpe": 0.384
+     },
+     "avg_lev": 1.086
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.37,
+      "mdd": -68.05,
+      "sharpe": -0.062
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.44,
+      "mdd": -63.22,
+      "sharpe": -0.037
+     },
+     "avg_lev": 1.093
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.31,
+      "mdd": -40.4,
+      "sharpe": 0.522
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 9.02,
+      "mdd": -36.12,
+      "sharpe": 0.531
+     },
+     "avg_lev": 1.078
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.51,
+      "mdd": -68.05,
+      "sharpe": 0.237
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.67,
+      "mdd": -62.94,
+      "sharpe": 0.253
+     },
+     "avg_lev": 1.086
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -35.27,
+     "full": true
+    },
+    {
+     "start": "2008-03-11",
+     "acwi_ret": -13.11,
+     "full": true
+    },
+    {
+     "start": "2001-03-22",
+     "acwi_ret": -11.83,
+     "full": true
+    }
+   ],
+   "n_windows": 27,
+   "win_rate": 0.593
+  },
+  {
+   "signals": "replica_dd10",
+   "hold": 126,
+   "spread": 0.01,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.62,
+      "mdd": -29.58,
+      "sharpe": 0.395
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.22,
+      "mdd": -28.18,
+      "sharpe": 0.38
+     },
+     "avg_lev": 1.086
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.41,
+      "mdd": -68.1,
+      "sharpe": -0.064
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.49,
+      "mdd": -63.24,
+      "sharpe": -0.04
+     },
+     "avg_lev": 1.093
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.26,
+      "mdd": -40.4,
+      "sharpe": 0.519
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.98,
+      "mdd": -36.13,
+      "sharpe": 0.529
+     },
+     "avg_lev": 1.078
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.46,
+      "mdd": -68.1,
+      "sharpe": 0.235
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.63,
+      "mdd": -62.97,
+      "sharpe": 0.25
+     },
+     "avg_lev": 1.086
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -35.27,
+     "full": true
+    },
+    {
+     "start": "2008-03-11",
+     "acwi_ret": -13.11,
+     "full": true
+    },
+    {
+     "start": "2001-03-22",
+     "acwi_ret": -11.83,
+     "full": true
+    }
+   ],
+   "n_windows": 27,
+   "win_rate": 0.593
+  },
+  {
+   "signals": "replica_dd10",
+   "hold": 126,
+   "spread": 0.02,
+   "segs": {
+    "1990-1999": {
+     "strategy": {
+      "cagr": 9.53,
+      "mdd": -29.69,
+      "sharpe": 0.389
+     },
+     "hold100": {
+      "cagr": 9.03,
+      "mdd": -25.83,
+      "sharpe": 0.387
+     },
+     "same_avg_const": {
+      "cagr": 9.13,
+      "mdd": -28.23,
+      "sharpe": 0.373
+     },
+     "avg_lev": 1.086
+    },
+    "2000-2012": {
+     "strategy": {
+      "cagr": -1.51,
+      "mdd": -68.21,
+      "sharpe": -0.068
+     },
+     "hold100": {
+      "cagr": -0.04,
+      "mdd": -59.61,
+      "sharpe": -0.035
+     },
+     "same_avg_const": {
+      "cagr": -0.58,
+      "mdd": -63.28,
+      "sharpe": -0.044
+     },
+     "avg_lev": 1.093
+    },
+    "2013-2026": {
+     "strategy": {
+      "cagr": 9.18,
+      "mdd": -40.41,
+      "sharpe": 0.514
+     },
+     "hold100": {
+      "cagr": 8.6,
+      "mdd": -33.9,
+      "sharpe": 0.534
+     },
+     "same_avg_const": {
+      "cagr": 8.89,
+      "mdd": -36.13,
+      "sharpe": 0.524
+     },
+     "avg_lev": 1.078
+    },
+    "全期": {
+     "strategy": {
+      "cagr": 5.37,
+      "mdd": -68.21,
+      "sharpe": 0.23
+     },
+     "hold100": {
+      "cagr": 5.58,
+      "mdd": -59.61,
+      "sharpe": 0.255
+     },
+     "same_avg_const": {
+      "cagr": 5.54,
+      "mdd": -63.01,
+      "sharpe": 0.245
+     },
+     "avg_lev": 1.086
+    }
+   },
+   "worst3": [
+    {
+     "start": "2008-09-15",
+     "acwi_ret": -35.27,
+     "full": true
+    },
+    {
+     "start": "2008-03-11",
+     "acwi_ret": -13.11,
+     "full": true
+    },
+    {
+     "start": "2001-03-22",
+     "acwi_ret": -11.83,
+     "full": true
+    }
+   ],
+   "n_windows": 27,
+   "win_rate": 0.593
+  }
+ ]
+}

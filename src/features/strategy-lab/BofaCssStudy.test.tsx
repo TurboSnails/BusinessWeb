@@ -59,4 +59,14 @@ describe('研究中 · L-119 美银临界压力信号复刻', () => {
     expect(cur).toContain('VIX')
     expect(cur).toContain(data.current.date)
   })
+
+  it('L-120 加到 1.3 倍：全期回撤更深、夏普不胜一直持有', () => {
+    render(<BofaCssStudy />)
+    const full = data.leverage.find(s => s.signal === '复刻' && s.period === '1990–2026')!
+    expect(full.strategy.mdd).toBeLessThan(full.hold.mdd - 3)
+    expect(full.strategy.sharpe).toBeLessThan(full.hold.sharpe)
+    const table = screen.getByTestId('lab-bofa-css-leverage')
+    expect(within(table).getAllByRole('row')).toHaveLength(data.leverage.length + 1)
+    expect(screen.getByTestId('lab-bofa-css').textContent).toContain(data.levPrereg)
+  })
 })

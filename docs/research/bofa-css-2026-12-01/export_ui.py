@@ -115,6 +115,28 @@ for kind, rows in STRAT_ROWS.items():
 check("逆向 复刻 全期", strategies["contrarian"][5]["strategy"]["cagr"], 5.33)
 check("规避 美银 2000-2012", strategies["riskoff"][0]["strategy"]["cagr"], 3.03)
 
+# ---------- L-120 触发后加到 1.3 倍（用户要求的事后变体） ----------
+lev = json.loads((HERE / "lev.json").read_text())
+
+
+def lev_row(sig, h=63, spread=0.010):
+    return next(x for x in lev["rows"] if x["signals"] == sig and x["hold"] == h and x["spread"] == spread)
+
+
+leverage = []
+for sig, per in [("replica", "1990-1999"), ("replica", "2000-2012"), ("replica", "2013-2026"), ("replica", "全期"),
+                 ("bofa", "全期")]:
+    s = lev_row(sig)["segs"][per]
+    leverage.append({"signal": SIGNAL_LABEL[sig], "period": "2000–2026" if sig == "bofa" else PERIOD_LABEL[per],
+                     "strategy": perf(s["strategy"]), "hold": perf(s["hold100"]), "const": perf(s["same_avg_const"]),
+                     "avgLev": s["avg_lev"]})
+check("L-120 复刻全期", leverage[3]["strategy"]["cagr"], 5.60)
+check("L-120 复刻全期回撤", leverage[3]["strategy"]["mdd"], -65.3)
+lev_worst = lev_row("replica")["worst3"][0]
+check("L-120 最差窗口", (lev_worst["start"], lev_worst["acwi_ret"]), ("2008-09-15", -27.52))
+lev_h21 = lev_row("replica", 21)["segs"]["全期"]
+check("L-120 21 日全期", (lev_h21["strategy"]["cagr"], lev_h21["same_avg_const"]["cagr"]), (5.89, 5.6))
+
 # ---------- 当下读数 ----------
 recent = [{"date": d["date"], "share": round(d["share"] * 100), "hitsN": len(d["hits"]), "n": d["n"],
            "ofr": d["ofr_d10_over_sd"]} for d in r["recent"][-6:]]
@@ -147,6 +169,7 @@ out = {
     "study": "L-119", "date": "2026-12-01", "prereg": PREREG, "dataTo": r["axis"][1],
     "replication": replication, "baseRate": base_rate, "events": events, "strategies": strategies,
     "current": current, "recent": recent, "explore": explore,
+    "leverage": leverage, "levPrereg": "2392dd3c9",
 }
 dest = ROOT / "src/features/strategy-lab/data/bofa-css.json"
 dest.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
