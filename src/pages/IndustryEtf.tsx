@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react'
-import { ListChecks, SearchX } from 'lucide-react'
-import PageHero from '../components/PageHero'
+import { Link } from 'react-router-dom'
+import { SearchX } from 'lucide-react'
+import { PageTitle } from '../components/ui/PageTabs'
 import { EmptyState, Page } from '../components/ui'
 import { ETF_TECHNICAL_FILE, useEtfTechnicalState } from '../data/etfTechnical'
 import { INDUSTRY_GROUPS, TOTAL_ETF_COUNT } from '../data/industryEtf'
@@ -85,12 +86,11 @@ export default function IndustryEtf(): JSX.Element {
 
   return (
     <Page className="industry-etf-page">
-      <PageHero
-        icon={<ListChecks size={22} />}
-        title="ETF 与债券基金清单"
-        subtitle={`${BROAD_COUNT} 类宽基；${OTHER_ETFS.length} 只策略、商品与货币 ETF；${BOND_FUNDS.length} 只债券基金（场外）；${INDUSTRY_GROUPS.length} 个行业组，共 ${TOTAL_ETF_COUNT} 只行业 ETF。价格、涨跌和走势每个交易日收盘后自动更新；宽基、因子与主题的流派说明请看「ETF 流派地图」。`}
-      />
-      <p className="industry-etf-disclaimer" role="note">本页为公开资料整理与个人研究记录，不构成投资建议；ETF 价格会波动，决策请自行判断并承担风险。</p>
+      <PageTitle>ETF 与债券基金清单</PageTitle>
+      <p className="industry-etf-meta" role="note">
+        共 {BROAD_COUNT + OTHER_ETFS.length + BOND_FUNDS.length + TOTAL_ETF_COUNT} 只：宽基 {BROAD_COUNT} · 行业 {TOTAL_ETF_COUNT}（{INDUSTRY_GROUPS.length} 组）· 策略商品货币 {OTHER_ETFS.length} · 场外债基 {BOND_FUNDS.length}。
+        流派区别见<Link to="/invest/etf">流派地图</Link>。仅供研究，不构成投资建议。
+      </p>
 
       <EtfOverview summary={summary} status={status} onRetry={retry} onPickGroup={pickGroup} />
       <EtfHowToRead />

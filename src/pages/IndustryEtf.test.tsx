@@ -12,7 +12,7 @@ const renderPage = () => render(<MemoryRouter><IndustryEtf /></MemoryRouter>)
 describe('IndustryEtf', () => {
   it('显示 7 个行业组与 59 只 ETF，总数与各组数量一致，且行业组为二级分类', () => {
     renderPage()
-    expect(screen.getByText(/7 个行业组，共 59 只行业 ETF/)).toBeTruthy()
+    expect(screen.getByRole('note').textContent).toMatch(/行业 59（7 组）/)
     expect(screen.getAllByRole('table')).toHaveLength(10)
     const rows = screen.getAllByRole('row').filter(r => !r.closest('#broad-etf') && !r.closest('#other-etf') && !r.closest('#bond-fund') && within(r).queryAllByRole('columnheader').length === 0)
     expect(rows).toHaveLength(59)

@@ -169,16 +169,13 @@
 /* ---------- ETF 清单（/industry-etf） ---------- */
 /* 颜色只用 index.css 令牌：A 股红涨绿跌（--up / --down），震荡用暖色（--accent-warm）。 */
 
-.industry-etf-disclaimer {
-  margin: 16px 0 0;
-  padding: 12px 16px;
-  background: var(--accent-soft);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius-sm);
+.industry-etf-meta {
+  margin: 4px 0 0;
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   line-height: 1.6;
 }
+.industry-etf-meta a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 
 .etf-tone-up { color: var(--up-ink); }
 .etf-tone-down { color: var(--down-ink); }
