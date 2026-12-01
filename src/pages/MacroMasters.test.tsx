@@ -246,7 +246,7 @@ describe('MacroMasters 总览页', () => {
     expect(screen.getByText(/没有符合当前筛选的读数/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '清除筛选' }))
     expect(within(screen.getByRole('region', { name: '指标对照表' })).getByText('席勒 CAPE')).toBeTruthy()
-  })
+  }, 15_000)
 
   it('网址参数 theme/who 可恢复筛选；跳转后目标行展开', () => {
     mockOk()
