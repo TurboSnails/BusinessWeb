@@ -128,4 +128,20 @@ describe('UsSpreadView', () => {
     fireEvent.click(toggle)
     expect(toggle.getAttribute('aria-pressed')).toBe('true')
   })
+
+  it('短样本只显示当前值与样本不足，不渲染分位徽章与长历史模块', () => {
+    const short: UsSpreadSnapshot = {
+      generatedAt: '2026-11-28', sourceNote: '短', window: 156, k: 2,
+      unavailableBefore: '2026-08-05', caliberBreakAt: '2026-08-05',
+      rows: rowsOf(16, () => 0.8),
+    }
+    render(<UsSpreadView data={short} />)
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toContain('0.80')
+    expect(screen.getByText('样本不足')).toBeTruthy()
+    expect(screen.queryByText(/把 A 股的通道规则原样套到美股/)).toBeNull()
+    expect(screen.queryByText(/如果回到历史中位数/)).toBeNull()
+    expect(screen.queryByText(/按息差高低分五组/)).toBeNull()
+    expect(screen.queryByText(/息差与 3 年后年化收益/)).toBeNull()
+    expect(screen.queryByText(/样本最低 20%/)).toBeNull()
+  })
 })

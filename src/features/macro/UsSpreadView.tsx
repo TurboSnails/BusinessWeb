@@ -10,6 +10,8 @@ const PAD = { l: 38, r: 44, t: 12, b: 20 }
 const H1 = 260
 const H2 = 150
 const HS = 300
+/** 约 3 年周度：不足时分位/分组/散点/通道/回归情景都没有信息量 */
+const MIN_LONG_SAMPLE = 156
 const RANGES = [{ id: '10y', label: '10 年', years: 10 }, { id: '20y', label: '20 年', years: 20 }, { id: 'all', label: '全部', years: 0 }] as const
 type RangeId = (typeof RANGES)[number]['id']
 const GROUP_NAMES = ['最低 20%', '20%–40%', '40%–60%', '60%–80%', '最高 20%']
@@ -58,10 +60,11 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
   if (last < 3) return <p role="alert" className="macro-muted">美股股债息差数据不足。</p>
   const now = rows[last]
   const breakAt = data.caliberBreakAt ?? data.unavailableBefore ?? rows[0]?.[0]
+  const shortSample = rows.length < MIN_LONG_SAMPLE
   const sinceLabel = `${rows[0][0].slice(0, 4)} 年自有序列以来`
   const pct = percentileRank(values, now[1])
   const lv = levelOf(pct, sinceLabel)
-  const longHistory = rows.length >= 200 && rows[0][0] < '2000'
+  const longHistory = !shortSample && rows.length >= 200 && rows[0][0] < '2000'
   const cur3 = bucketOf(buckets, now[1])
   const pLines = [0.2, 0.5, 0.8].map(q => ({ q, v: quantile(sorted, q) }))
   const nowBand = check.bands[last]
@@ -74,6 +77,41 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
   const realFirst = real.findIndex(v => v !== undefined)
   const realPct = realNow === undefined ? undefined : percentileRank(realVals, realNow)
   const tipsNow = realNow === undefined ? undefined : 100 / now[3] - realNow
+
+  if (shortSample) {
+    return (
+      <div className="macro-stack">
+        <section className="macro-hero" aria-label="当前位置">
+          <div className="macro-hero__head">
+            <span className="macro-muted">100 ÷ 标普500 Forward PE − 10 年期美债收益率 · 截至 {now[0]}</span>
+            <span className="macro-muted">样本不足</span>
+          </div>
+          <h2 className="macro-hero__name">{now[1].toFixed(2)}<small className="macro-spread__unit"> 个百分点</small></h2>
+          <p className="macro-hero__summary">
+            自有 Forward PE 序列自 {breakAt ?? rows[0][0]} 起才可再分发，目前只有 {rows.length} 周（需约 {MIN_LONG_SAMPLE} 周才给分位、分组与回归情景）。当前只展示最新读数，不给分位徽章与长历史对照。
+          </p>
+          <dl className="macro-spread__stats">
+            <div><dt>Forward PE</dt><dd>{now[3].toFixed(1)}</dd></div>
+            <div><dt>盈利收益率</dt><dd>{(100 / now[3]).toFixed(2)}%</dd></div>
+            <div><dt>10 年期美债</dt><dd>{now[4].toFixed(2)}%</dd></div>
+            <div><dt>标普500</dt><dd>{now[2].toFixed(0)}</dd></div>
+          </dl>
+          {realNow !== undefined && <p className="macro-hero__summary">扣除通胀后的息差（盈利收益率 − TIPS）为 <b>{realNow.toFixed(2)}</b> 个百分点；TIPS 实际利率 {num(tipsNow, 2, '%')}。</p>}
+          {(ly || lr) && <p className="macro-muted macro-spread__note">Forward PE 序列只更新到 {now[0]}；{ly && `10 年期美债最新为 ${ly.value.toFixed(2)}%（${ly.date}）`}{ly && lr && '，'}{lr && `TIPS 实际利率最新为 ${lr.value.toFixed(2)}%（${lr.date}）`}，没有同期 PE，不拼进序列。</p>}
+          {breakAt && (
+            <p className="macro-muted macro-spread__note" role="note">
+              {breakAt} 之前的终端授权 Forward PE 历史不可用（接口声明 display only、禁止再分发，本站已撤下）。当前序列为 History of Market 自算 FY1/FY2 混合预期，与旧终端序列口径不同、不拼接。
+              {data.caliberNote ? ` ${data.caliberNote}` : ''}
+            </p>
+          )}
+        </section>
+        <section className="macro-card">
+          <h3>数据</h3>
+          <p className="macro-muted">{data.sourceNote}。快照生成于 {data.generatedAt.slice(0, 10)}，更新命令：<code>npm run spread:us-update</code>（先跑 <code>npm run index:update</code> 才能拿到新的 Forward PE）。</p>
+        </section>
+      </div>
+    )
+  }
 
   // —— 走势图 ——
   const years = RANGES.find(r => r.id === range)!.years

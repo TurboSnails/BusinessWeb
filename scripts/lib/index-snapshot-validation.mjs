@@ -33,6 +33,26 @@ export function keepRegressedMonthly(next, previous) {
   return warnings
 }
 
+/**
+ * HoM 偶发修订已落盘的 forwardOwn 周度点时，不要整次 index:update 中止：
+ * 只把该指数的 refOwn 退回上一版并告警（与 keepRegressedMonthly 同思路）。
+ */
+export function keepRewrittenRefOwn(next, previous) {
+  const warnings = []
+  for (const [key, ix] of Object.entries(next?.indexes ?? {})) {
+    const old = previous?.indexes?.[key]?.refOwn
+    if (!old?.points?.length || !ix.refOwn || ix.refOwn === old) continue
+    if (old.source !== ix.refOwn.source) continue
+    try {
+      assertRetained(old.points, ix.refOwn.points, `${key} 自算Forward PE`, 'last')
+    } catch (error) {
+      next.indexes[key] = { ...ix, refOwn: old }
+      warnings.push(`${ix.name ?? key}：${error.message.replace('，保留原快照', '')}，沿用旧 refOwn`)
+    }
+  }
+  return warnings
+}
+
 /** 写盘前验证：自动更新不得静默改写历史；人工导入可明确修订，但仍须通过结构与日期门禁。 */
 export function assertIndexSnapshot(next, previous = null, asOf = new Date().toISOString().slice(0, 10), options = {}) {
   const entries = Object.entries(next?.indexes ?? {})
@@ -55,6 +75,7 @@ export function assertIndexSnapshot(next, previous = null, asOf = new Date().toI
     retain(old?.monthly, ix.monthly, `${key} 月线`, 'month')
     retain(old?.fpe, ix.fpe, `${key} 本站PE`, 'month')
     if (old?.ref && old.ref.source === ix.ref?.source) retain(old.ref.points, ix.ref?.points, `${key} 参考PE`, 'last')
+    // refOwn：HoM 偶发修订由 keepRewrittenRefOwn 先退回旧序列；此处仍硬校验，避免漏网改写进盘
     if (old?.refOwn && old.refOwn.source === ix.refOwn?.source) retain(old.refOwn.points, ix.refOwn?.points, `${key} 自算Forward PE`, 'last')
     if (old?.latest?.date > ix.latest.date) throw new Error(`${key} 最新观测回退，保留原快照`)
   }

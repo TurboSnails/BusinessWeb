@@ -205,6 +205,12 @@ const jixingDailySpec = tab({ currency: null, units: JIXING_ROW_UNITS })
 const jixing = {
   'jixing-daily.json': tab({ asOf: p => p?.latest?.asOf ?? maxIsoDate(p?.dates ?? []), currency: null, fallbackSources: [{ id: 'jixing-table', url: 'data/jixing-table.json' }], units: { 'latest.rows[].pe|pb': '倍', 'latest.rows[].pePct|pbPct': 'ratio（0–1 分位）' } }),
   'jixing-global.json': tab({
+    // 载荷 asOf 优先；缺省时取港股/全球行与黄金的最新观测日，避免 scrub 重写后外壳 asOf=null
+    asOf: p => p?.asOf ?? maxIsoDate([
+      ...(p?.hk?.rows ?? []).map(r => r?.date),
+      ...(p?.global?.rows ?? []).map(r => r?.date),
+      p?.gold?.date,
+    ]),
     partial: p => Boolean(p?.goldError), currency: null,
     units: { '*.rows[].pe': '倍', '*.rows[].dy': '%', '*.rows[].pePct|dyPct|valPct': '0–100（分位）', 'gold.price': 'USD/oz', 'gold.realYield.value': '%' },
   }),

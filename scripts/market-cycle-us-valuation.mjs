@@ -34,7 +34,8 @@ export async function collectUsForwardPe(ctx, file = INDEX_FILE) {
   const facts = []
   for (const market of ['spx', 'ndx']) {
     try {
-      const points = indexes[market]?.refOwn?.points ?? indexes[market]?.ref?.points
+      const points = indexes[market]?.refOwn?.points
+      if (!points?.length) throw new Error(`${market}: 缺少 refOwn（已停用授权终端 ref）`)
       facts.push(...forwardPeFacts(market, points))
     } catch (e) { ctx?.issue?.(`us-fwd-pe: ${e.message}`) }
   }

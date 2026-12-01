@@ -58,10 +58,12 @@ export function parseHomOwnBody(body, { pickOwn, cap }) {
     .filter(p => p?.date >= HOM_OWN_FROM && Number(p.value) > 0 && Number(p.value) <= cap)
     .map(p => [p.date, Number(p.value)])
     .sort((a, b) => a[0].localeCompare(b[0]))
-  const points = weeklyLastOwn(daily)
+  const weekly = weeklyLastOwn(daily)
+  const { points, warnings: jumpWarnings } = scrubWeeklyJumps(weekly)
   if (points.length < 4) throw new Error('History of Market forwardOwn 不足')
   return {
     points,
+    jumpWarnings,
     source: HOM_OWN_SOURCE,
     from: HOM_OWN_FROM,
     license,
@@ -134,6 +136,31 @@ export function weeklyPoints(rows) {
     byWeek.set(monday, [d, v])
   }
   return [...byWeek.values()]
+}
+
+/**
+ * 周度 Forward PE 跳变门禁：单周相对前周 |Δ|≥threshold，且次周反向跳回 ≥0.7×threshold，视为源数据尖刺，丢掉中间周。
+ * 例：2026-11-20 spx/ndx/sox 同跌约 12%、次周反弹——日频按周取末值时偶发坏点。
+ */
+export function scrubWeeklyJumps(points, { threshold = 0.1 } = {}) {
+  if (!Array.isArray(points) || points.length < 3) return { points: points ?? [], warnings: [] }
+  const keep = [points[0]]
+  const warnings = []
+  for (let i = 1; i < points.length; i++) {
+    const prev = keep.at(-1)
+    const cur = points[i]
+    const next = points[i + 1]
+    const chg = (cur[1] - prev[1]) / prev[1]
+    if (next && Math.abs(chg) >= threshold) {
+      const reb = (next[1] - cur[1]) / cur[1]
+      if (Math.sign(chg) !== Math.sign(reb) && Math.abs(reb) >= threshold * 0.7) {
+        warnings.push(`${cur[0]} 周度值相对前周 ${(chg * 100).toFixed(1)}%、次周又 ${(reb * 100).toFixed(1)}%，疑似源数据异常，已跳过`)
+        continue
+      }
+    }
+    keep.push(cur)
+  }
+  return { points: keep, warnings }
 }
 export async function fetchCsindexPe(code) {
   const end = new Date().toISOString().slice(0, 10).replaceAll('-', '')
@@ -295,6 +322,7 @@ export async function buildIndexSnapshot(previous = null) {
     if (out[key].ref?.source === HOM_LICENSED_REF_SOURCE || previous?.indexes?.[key]?.ref?.source === HOM_LICENSED_REF_SOURCE) delete out[key].ref
     try {
       const own = await fetchHistoryOfMarketOwn(key)
+      for (const w of own.jumpWarnings ?? []) warnings.push(`${out[key].name} 自算 Forward PE：${w}`)
       out[key].refOwn = {
         source: own.source,
         points: own.points,

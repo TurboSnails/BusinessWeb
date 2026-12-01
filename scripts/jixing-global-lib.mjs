@@ -346,8 +346,28 @@ export function parseHomForward(body) {
     .map(p => ({ date: p.date, value: p.value, own: true }))
     .sort((a, b) => a.date.localeCompare(b.date))
   if (own.length < 4) throw new Error('History of Market forwardOwn 有效点不足')
+  const weekly = weekEnds(own)
+  // 与 server/indexes.scrubWeeklyJumps 同规则：单周 |Δ|≥10% 且次周反向跳回，丢掉尖刺周
+  const points = []
+  const jumpWarnings = []
+  for (let i = 0; i < weekly.length; i++) {
+    const prev = points.at(-1)
+    const cur = weekly[i]
+    const next = weekly[i + 1]
+    if (prev && next) {
+      const chg = (cur.value - prev.value) / prev.value
+      const reb = (next.value - cur.value) / cur.value
+      if (Math.abs(chg) >= 0.1 && Math.sign(chg) !== Math.sign(reb) && Math.abs(reb) >= 0.07) {
+        jumpWarnings.push(`${cur.date} 周度 Forward PE 跳变 ${(chg * 100).toFixed(1)}%→次周 ${(reb * 100).toFixed(1)}%，已跳过`)
+        continue
+      }
+    }
+    points.push(cur)
+  }
+  if (points.length < 4) throw new Error('History of Market forwardOwn 有效点不足')
   return {
-    points: weekEnds(own),
+    points,
+    jumpWarnings,
     spliceDate: null,
     unavailableBefore: '2026-08-05',
     license: typeof body?._license === 'string' ? body._license : null,

@@ -27,6 +27,19 @@ function lastOnOrBefore(dates, values, day) {
   return hit >= 0 ? { date: dates[hit], value: values[hit] } : null
 }
 
+/** FRED DFII10 日频 → 每周最后一个观测（ISO 周一起算，与 PE 行无关） */
+function weeklyLastTips(dates, values) {
+  const byWeek = new Map()
+  for (let i = 0; i < dates.length; i++) {
+    const d = dates[i], v = values[i]
+    if (!(v > -5 && v < 20)) continue
+    const t = new Date(`${d}T00:00:00Z`)
+    const monday = new Date(t.getTime() - ((t.getUTCDay() + 6) % 7) * 86400000).toISOString().slice(0, 10)
+    byWeek.set(monday, [d, v])
+  }
+  return [...byWeek.values()]
+}
+
 async function fred(id) {
   const res = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=1989-01-01`, { headers: UA, signal: AbortSignal.timeout(TIMEOUT_MS) })
   if (!res.ok) throw new Error(`FRED ${id} HTTP ${res.status}`)
@@ -66,21 +79,20 @@ async function main() {
     yahooWeekly().catch(async e => { console.warn(`Yahoo 周线失败，改用 market-cycle：${e.message}`); return spxWeeklyFallback() }),
   ])
   const rows = []
-  /** [日期, TIPS 实际利率]，只收 TIPS 已有观测、且该观测不早于 10 天前的周 */
-  const real = []
   for (const [day, pe] of fpe) {
     const y = lastOnOrBefore(y10.dates, y10.values, day)
     const p = lastOnOrBefore(px.dates, px.values, day)
     if (!y || !p || !(pe > 0)) continue
     rows.push([day, Number((100 / pe - y.value).toFixed(3)), Number(p.value.toFixed(2)), pe, y.value, CALIBER_OWN])
-    const t = lastOnOrBefore(tips.dates, tips.values, day)
-    if (t && (Date.parse(day) - Date.parse(t.date)) / 86400000 <= 10) real.push([day, t.value])
   }
   if (rows.length < 4) throw new Error(`只拼出 ${rows.length} 行，疑似上游异常，未写入`)
+  // TIPS 实际利率独立按周取末值（2003 年起），不依赖 Forward PE 行——否则 macro-masters realYield10 会只剩几周
+  const real = weeklyLastTips(tips.dates, tips.values)
+  if (real.length < 52) throw new Error(`DFII10 周度点过少（${real.length}），疑似上游异常，未写入`)
   const sourceLabel = own?.source ?? 'History of Market 自算 Forward PE（FY1/FY2 混合）'
   const snapshot = {
     generatedAt: new Date().toISOString(),
-    sourceNote: `Forward PE：${sourceLabel}；${own?.license ? `许可证摘录：${own.license}；` : ''}10 年期美债：FRED DGS10；10 年期 TIPS 实际利率：FRED DFII10；标普500：${px.label}。${OWN_FROM} 之前曾依赖的终端授权 Forward PE 不再再分发，历史标为不可用；自有序列与旧终端序列不拼接。`,
+    sourceNote: `Forward PE：${sourceLabel}；${own?.license ? `许可证摘录：${own.license}；` : ''}10 年期美债：FRED DGS10；10 年期 TIPS 实际利率：FRED DFII10（独立周度末值，自 2003，不与 PE 行对齐）；标普500：${px.label}。${OWN_FROM} 之前曾依赖的终端授权 Forward PE 不再再分发，历史标为不可用；自有序列与旧终端序列不拼接。`,
     unavailableBefore: OWN_FROM,
     caliberBreakAt: OWN_FROM,
     caliberNote: 'rows[][5]=own 表示 History of Market forwardOwn（自算 FY1/FY2）；与已停发的终端授权 forward 不拼接。',

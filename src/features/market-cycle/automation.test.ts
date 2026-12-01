@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { automaticRows, breadthIssue, factUsable, parseAutomaticSnapshot, shadowState } from './automation'
+import { automaticRows, breadthIssue, factLabel, factUsable, parseAutomaticSnapshot, shadowState } from './automation'
 import type { AutomaticFact, BreadthSnapshot } from './automation'
 import type { Evidence } from './engine'
 
@@ -51,6 +53,22 @@ describe('自动证据与影子规则', () => {
     const body = (facts: AutomaticFact[]) => ({ schemaVersion: 1, generatedAt: now, facts, issues: [] })
     expect(parseAutomaticSnapshot(body([fact()])).facts).toHaveLength(1)
     for (const facts of [[fact(), fact()], [fact({ value: Infinity })], [fact({ observationDate: '2026-02-30' })], [fact({ observationDate: '2026-10-18' })], [fact({ fetchedAt: 'tomorrow' })]]) expect(() => parseAutomaticSnapshot(body(facts))).toThrow()
+  })
+  it('已提交的 market-cycle-auto.json 能通过 parseAutomaticSnapshot', () => {
+    const path = fileURLToPath(new URL('../../../public/data/market-cycle-auto.json', import.meta.url))
+    expect(() => parseAutomaticSnapshot(JSON.parse(readFileSync(path, 'utf8')))).not.toThrow()
+  })
+  it('美股有 PE 无分位时标样本不足；文案不再写 12 个月一致预期', () => {
+    expect(factLabel('fwd_pe')).not.toMatch(/一致预期/)
+    const pe = fact({
+      market: 'spx', metricId: 'fwd_pe', value: 17.4, unit: '倍', frequency: 'weekly',
+      observationDate: '2026-10-16', description: 'History of Market 自算 FY1/FY2',
+    })
+    const r = automaticRows('spx', { schemaVersion: 1, generatedAt: now, facts: [pe], issues: [] }, null, '2026-10-17').valuation
+    expect(r?.pendingReason).toBe('样本不足')
+    expect(r?.available).toBe(false)
+    expect(r?.detail).toContain('样本不足')
+    expect(r?.detail).not.toMatch(/一致预期/)
   })
   it('日频过期或未来可得数据不计票；月PE保持可见但不伪造长期分位', () => {
     const snap = { schemaVersion: 1 as const, generatedAt: now, facts: [fact()], issues: [] }
