@@ -2,6 +2,7 @@
 // 用法：node scripts/research/etf-strategy-oos/publish.mjs（在仓库根目录运行；shadow.mjs / bt-index.mjs 结束时也会调用）
 import fs from 'node:fs'
 import { parallelStatus, readRecords } from './lowvol-parallel.mjs'
+import { readY1Records, y1Status } from './y1-parallel.mjs'
 import { writeDatasetFile } from '../../lib/dataset-specs.mjs'
 
 const SHADOW_DIR = 'data-raw/etf-timing-shadow'
@@ -11,6 +12,9 @@ const OUT = 'public/data/etf-timing.json'
 // 并行记录读不出来（文件损坏等）不能拖垮整份数据：记成 error，其余字段照常发布
 function lowvolParallel() {
   try { return parallelStatus(readRecords()) } catch (e) { return { status: 'error', error: String(e.message).slice(0, 160) } }
+}
+function y1Parallel() {
+  try { return y1Status(readY1Records()) } catch (e) { return { status: 'error', error: String(e.message).slice(0, 160) } }
 }
 
 export function publish() {
@@ -35,6 +39,8 @@ export function publish() {
     research,
     // L-062 并行记录（空仓时持 512890）的汇总：2026-12-01 之前为「未开始」。新增字段，上面的原有字段不变
     lowvolParallel: lowvolParallel(),
+    // L-123 并行记录（朋友规则 Y1，只记录、不作买卖依据）的汇总：2026-11-30 基线之前为「未开始」。新增字段
+    y1Parallel: y1Parallel(),
   }
   fs.mkdirSync('public/data', { recursive: true })
   writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）

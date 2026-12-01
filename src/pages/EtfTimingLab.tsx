@@ -11,6 +11,7 @@ import { loadDataJson } from '../utils/dataJson'
 import '../styles/etf-timing.css'
 import { PlanChartLoader } from '../features/etf-signal-plans/PlanChartLoader'
 import { PairBars, StatusGrid, priceChartPath } from '../features/etf-timing/charts'
+import { Y1ParallelSection } from '../features/etf-timing/Y1ParallelSection'
 type Load = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ok'; data: EtfTiming }
 
 function useEtfTiming(): Load {
@@ -271,7 +272,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
       </header>
       <Callout tone="danger" title="观察中，未验证，不是买卖指令">历史统计不代表未来；页面只记录规则的机械状态，供事后检验。不构成投资建议。</Callout>
       <nav className="et-toc" aria-label="本页目录">
-        <a href="#et-shadow">本周名单</a><a href="#et-long">长历史检验</a><a href="#et-oos">样本外检验</a><a href="#et-more">相关</a>
+        <a href="#et-shadow">本周名单</a><a href="#et-y1">并行观察 Y1</a><a href="#et-long">长历史检验</a><a href="#et-oos">样本外检验</a><a href="#et-more">相关</a>
       </nav>
       <ol className="et-steps" aria-label="验证进度">
         <li className="is-partial"><strong>① 长历史检验</strong><span>部分通过</span></li>
@@ -297,6 +298,7 @@ export default function EtfTimingLab({ now }: { now?: Date } = {}): JSX.Element 
               </TableWrap>
             </section>
           )}
+          <Y1ParallelSection y1={data.y1Parallel} />
           {data.research ? <ResearchSection r={data.research} /> : <p className="et-lead">长历史检验结果暂缺。</p>}
         </>
       )}

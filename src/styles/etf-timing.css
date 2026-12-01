@@ -166,3 +166,23 @@
 
   .et-verdict-box details summary { min-height: var(--tap); }
 }
+
+/* 并行观察：朋友规则 Y1（L-123，只记录） */
+.et-y1 { padding: 18px 20px; border: 1px dashed var(--border-subtle); border-radius: var(--radius-lg, 14px); background: var(--bg-card); }
+.et-y1 > h2 { margin-top: -6px; }
+.et-y1__facts { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.et-y1__facts li { display: grid; gap: 2px; align-content: start; padding: 10px 12px; border-radius: var(--radius-md); background: var(--bg-primary); min-width: 0; }
+.et-y1__facts span, .et-y1__facts small { color: var(--text-secondary); font-size: 0.8125rem; }
+.et-y1__facts strong { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.et-y1__facts strong.is-bull { color: var(--et-pass); }
+.et-y1__facts strong.is-bear { color: var(--et-fail); }
+.et-y1__signals { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.et-y1__signals li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-primary); min-width: 0; }
+.et-y1__name { font-weight: 600; overflow-wrap: anywhere; }
+.et-y1__name code { margin-left: 6px; color: var(--text-secondary); font-size: 0.8125rem; font-family: inherit; font-weight: 400; font-variant-numeric: tabular-nums; }
+.et-y1__why { color: var(--text-secondary); font-size: 0.8125rem; }
+.et-y1__note { display: grid; gap: 8px; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
+.et-y1__note p { margin: 0; max-width: 52em; color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.8; }
+.et-y1__note strong { color: var(--text-primary); }
+.et-y1__links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+@media (max-width: 640px) { .et-y1 { padding: 14px; } .et-y1__facts { grid-template-columns: 1fr; } }

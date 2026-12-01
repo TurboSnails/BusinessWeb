@@ -16,6 +16,7 @@ import {
   parseEastmoney, proportionalFromPair, shouldOverwrite, snapshotExitCode, tencentSegments,
 } from './sources.mjs'
 import { recordParallel } from './lowvol-parallel.mjs'
+import { recordY1 } from './y1-parallel.mjs'
 import { isTradingDay } from '../../lib/trading-calendar.mjs'
 
 const here = new URL('.', import.meta.url).pathname
@@ -145,7 +146,7 @@ if (!beforeClose && isTradingDay('cn', bjToday) && asOf < bjToday) {
   console.log(`::warning::基准日线只到 ${asOf}，今天（${bjToday}）的快照要等数据源更新后由下一次排程补跑`)
 }
 const items = []
-// 本次取到的日线（code → { bars, src }），只给 L-062 并行记录用；快照内容不受影响
+// 本次取到的日线（code → { bars, src }），只给 L-062 / L-123 并行记录用；快照内容不受影响
 const kept = new Map()
 let missing = []
 const pick = (r) => ({ holding: r.pos.at(-1) === 1, pending: r.pending ?? null, lastSignal: r.lastSignal ?? null })
@@ -197,6 +198,9 @@ console.log(JSON.stringify({ asOf, timing: snap.timing, summary: snap.summary })
 // L-062 并行记录（同一套信号，空仓时改持 512890）：只追加、不回改；2026-12-01 之前只报「未开始」、不写文件。
 // 只记录、不判定；这里出错不影响上面的快照与退出码。存档 data-raw/etf-timing-shadow/lowvol/，汇总由 publish() 写进 etf-timing.json 的 lowvolParallel。
 try { console.log(JSON.stringify({ lowvolParallel: recordParallel({ asOf, universe: universe.items, kept, bull: tHs }) })) } catch (e) { console.log(`::warning::红利低波并行记录失败：${String(e.message).slice(0, 160)}`) }
+// L-123 并行记录（朋友规则 Y1：创业板÷红利择时 + KD10，同一批 ETF、同一份日线；日线本来就带最高 / 最低价，KDJ 直接用）：只追加、不回改；
+// 2026-11-30 为基线、之前不写。只记录、不判定；这里出错只告警，不影响上面的快照与退出码。存档 data-raw/etf-timing-shadow/y1/，汇总由 publish() 写进 y1Parallel。
+try { console.log(JSON.stringify({ y1Parallel: recordY1({ asOf, universe: universe.items, kept, timingCyb: tCyb, timingHs: tHs }) })) } catch (e) { console.log(`::warning::Y1 并行记录失败：${String(e.message).slice(0, 160)}`) }
 console.log(publish())
 process.exitCode = snapshotExitCode(final)
 if (process.exitCode) console.log(`::error::${asOf} 快照不完整：${final.missing.length} 只 ETF 行情没取到（已保存；下一次排程会补跑）`)

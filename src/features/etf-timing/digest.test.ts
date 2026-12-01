@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { asEtfTiming } from './model'
-import { fixture } from './fixtures'
-import { buildTimingDigest, composeTimingEmail, missedWeekdays, previousWeekday, staleTimingAlert, TIMING_FOOTER } from './digest'
+import { fixture, y1Fixture } from './fixtures'
+import { buildTimingDigest, composeTimingEmail, missedWeekdays, previousWeekday, staleTimingAlert, TIMING_FOOTER, Y1_TITLE } from './digest'
 
 const rule = (holding: boolean, date?: string, side: 'buy' | 'sell' = 'buy', pending: 'buy' | 'sell' | null = null) => ({ holding, pending, lastSignal: date ? { date, side } : null })
 
@@ -129,6 +129,56 @@ describe('composeTimingEmail', () => {
     expect(m.subject).toBe('ETF 择时观察 · 11-13 · 择时转偏防守')
     expect(m.text).toContain('与 2026-11-12 相比由偏进攻转为偏防守')
     expect(m.text).toContain('不开新仓')
+  })
+})
+
+describe('并行观察（朋友规则 Y1）段落', () => {
+  const mail = (over: Record<string, unknown> = {}, today = '2026-11-14') => {
+    const r = buildTimingDigest(data(over), today)
+    if (!('digest' in r)) throw new Error('expected digest')
+    return { d: r.digest, m: composeTimingEmail(r.digest, 'https://x.test') }
+  }
+
+  it('没有 y1Parallel（第一次运行前）、未开始或日期对不上时不出现，原消息逐字不变', () => {
+    const base = mail()
+    expect(base.d.y1).toBeNull()
+    expect(base.m.text).not.toContain('并行观察')
+    for (const y1 of [{ status: 'not-started', startsOn: '2026-11-30', days: 0 }, y1Fixture('2026-11-12'), { status: 'error', error: 'x' }, 'bad']) {
+      const r = mail({ y1Parallel: y1 })
+      expect(r.d.y1).toBeNull()
+      expect(r.m).toEqual(base.m)
+    }
+  })
+
+  it('同一数据日：列 Y1 新买入信号（代码 + 名称 + 原因），标出本站同日也买的，卖出不列；放在原有内容之后', () => {
+    const { d, m } = mail({ y1Parallel: y1Fixture() })
+    expect(d.y1!.buys.map(b => b.code)).toEqual(['159915', '512760'])
+    const base = mail().m
+    expect(m.subject).toBe(base.subject)
+    const at = m.text.indexOf(Y1_TITLE)
+    expect(at).toBeGreaterThan(m.text.indexOf('新出现的卖出信号'))
+    expect(m.text.slice(0, at)).toBe(base.text.slice(0, at))
+    expect(m.text).toContain('- 159915 创业板ETF（站上10日线）')
+    expect(m.text).toContain('- 512760 芯片ETF（金叉；本站规则同日也有买入信号）')
+    expect(m.text).toContain('Y1 持有 13 / 76 只，本站规则持有 17 只')
+    expect(m.text).not.toContain('上证50ETF（熊市破10日线')
+    expect(m.html).toContain(`<h3 style="margin:16px 0 6px;font-size:15px">${Y1_TITLE}</h3>`)
+  })
+
+  it('最多列 15 只，其余写「另有 N 只」；Y1 有信号也不让本来为空的消息发出去', () => {
+    const { m } = mail({ y1Parallel: y1Fixture('2026-11-13', 15) })
+    expect(m.text).toContain('Y1 新买入信号 17 只')
+    expect(m.text).toContain('另有 2 只，见实验页')
+    const quiet = data({ y1Parallel: y1Fixture('2026-11-13', 15) })
+    quiet.latest!.items = quiet.latest!.items.filter(i => i.code === '159915')
+    const r = buildTimingDigest(quiet, '2026-11-14')
+    expect('digest' in r && r.digest.empty).toBe(true)
+  })
+
+  it('Y1 没有新买入信号时写明', () => {
+    const y1 = y1Fixture()
+    y1.latest.signals = y1.latest.signals.filter(s => s.side === 'sell')
+    expect(mail({ y1Parallel: y1 }).m.text).toContain('Y1 今天没有新买入信号。')
   })
 })
 

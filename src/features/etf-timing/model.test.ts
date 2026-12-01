@@ -1,7 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { asEtfTiming, filterItems, isRecent, staleDays, verdictSummary, type ShadowItem } from './model'
-import { fixture } from './fixtures'
+import { asEtfTiming, asY1Parallel, filterItems, isRecent, staleDays, verdictSummary, type ShadowItem } from './model'
+import { fixture, y1Fixture } from './fixtures'
 
+
+describe('asY1Parallel', () => {
+  it('解析 running 汇总，丢弃坏信号；缺失、未开始、出错都可用', () => {
+    const y = y1Fixture()
+    ;(y.latest.signals as unknown[]).push({ code: 'x' }, { code: '1', name: 'n', side: 'hold', at: 'close' })
+    const p = asY1Parallel(y)!
+    expect(p.latest!.signals.map(s => s.code)).toEqual(['159915', '512760', '510050'])
+    expect(p.latest!.cybBull).toBe(true)
+    expect([p.latest!.y1Holding, p.latest!.lHolding, p.latest!.both]).toEqual([13, 17, 9])
+    expect(asY1Parallel(undefined)).toBeNull()
+    expect(asY1Parallel({ status: 'weird' })).toBeNull()
+    expect(asY1Parallel({ status: 'not-started', startsOn: '2026-11-30', days: 0 })).toEqual({ status: 'not-started', startsOn: '2026-11-30', forwardFrom: '', days: 0, latest: null })
+    expect(asY1Parallel({ status: 'error', error: 'x' })!.latest).toBeNull()
+    expect(asEtfTiming(fixture())!.y1Parallel).toBeNull()
+  })
+})
 
 describe('asEtfTiming', () => {
   it('解析合法数据，丢弃坏条目', () => {

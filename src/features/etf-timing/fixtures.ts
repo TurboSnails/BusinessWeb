@@ -29,3 +29,22 @@ export const fixture = () => ({
     errors: [],
   },
 })
+
+// L-123 并行记录（朋友规则 Y1）的汇总，形状同 y1-parallel.mjs 的 y1Status（合成数据）
+const y1Sig = (code: string, name: string, side: 'buy' | 'sell', reason: string, lSame = false, at: 'close' | 'next-open' = side === 'buy' ? 'next-open' : 'close') => ({ code, name, side, reason, at, lSame })
+export const y1Fixture = (asOf = '2026-11-13', extraBuys = 0) => ({
+  status: 'running', startsOn: '2026-11-30', forwardFrom: '2026-12-01', days: 1, firstAsOf: '2026-11-30', lastAsOf: asOf, incompleteDays: 0,
+  latest: {
+    asOf, baseline: false, timing: { cybBull: true, cybRatioBull: true, hsBull: true }, n: 76, missing: 0,
+    y1Holding: 13, lHolding: 17, both: 9, onlyY1: 4, onlyL: 8,
+    signals: [
+      y1Sig('159915', '创业板ETF', 'buy', '站上10日线'),
+      y1Sig('512760', '芯片ETF', 'buy', '金叉', true),
+      y1Sig('510050', '上证50ETF', 'sell', '熊市破10日线'),
+      ...Array.from({ length: extraBuys }, (_, i) => y1Sig(`5880${String(i).padStart(2, '0')}`, `测试ETF${i}`, 'buy', '金叉')),
+    ],
+    lOnly: [{ code: '159995', name: '芯片ETF华夏', side: 'sell', at: 'close' }],
+    lCheck: { compared: 76, mismatched: [], snapshot: true },
+  },
+  forward: null,
+})

@@ -5,8 +5,12 @@ import type { EtfTiming, ShadowItem } from './model'
 
 export const TIMING_SITE_PATH = '/lab/etf-timing'
 const MAX_LIST = 30
+/** 并行观察（Y1）只列买入信号、最多这么多只 */
+const MAX_Y1 = 15
 
 export type SignalLine = { code: string; name: string; close: number; side: 'buy' | 'sell'; nextOpen: boolean; date: string }
+/** L-123 并行记录（朋友规则 Y1）在同一数据日的摘要；只在 y1Parallel 有这一天的记录时出现，不影响是否发送 */
+export type Y1DigestPart = { asOf: string; cybBull: boolean | null; n: number; y1Holding: number; lHolding: number; buys: Array<{ code: string; name: string; reason: string; lSame: boolean }> }
 export type TimingDigest = {
   asOf: string
   key: string
@@ -24,6 +28,7 @@ export type TimingDigest = {
   complete: boolean
   missing: number
   empty: boolean
+  y1: Y1DigestPart | null
 }
 export type TimingSkip = 'no-data' | 'stale'
 
@@ -64,13 +69,31 @@ export function buildTimingDigest(data: EtfTiming | null, today: string): { dige
       asOf: latest.asOf, key: timingKey(latest.asOf), bull, prevBull, prevAsOf: prev?.asOf ?? null, prevComplete: prev?.complete ?? true, flipped, buys, sells,
       holding: latest.summary.hsHolding, n: latest.summary.n, complete: latest.complete, missing: latest.summary.missing,
       empty: !flipped && !buys.length && !sells.length,
+      y1: y1Part(data, latest.asOf),
     },
   }
+}
+
+/** 并行观察：只取与影子快照同一数据日的 Y1 记录（日期对不上就不写，避免把别的日子的信号当成今天的） */
+function y1Part(data: EtfTiming, asOf: string): Y1DigestPart | null {
+  const l = data.y1Parallel?.status === 'running' ? data.y1Parallel.latest : null
+  if (!l || l.asOf !== asOf) return null
+  const buys = l.signals.filter(x => x.side === 'buy').sort((a, b) => a.code.localeCompare(b.code)).map(x => ({ code: x.code, name: x.name, reason: x.reason, lSame: x.lSame }))
+  return { asOf: l.asOf, cybBull: l.cybBull, n: l.n, y1Holding: l.y1Holding, lHolding: l.lHolding, buys }
 }
 
 const state = (b: boolean | null) => (b === null ? '无数据' : b ? '偏进攻' : '偏防守')
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 const fmtLine = (asOf: string) => (l: SignalLine) => `${l.code} ${l.name}　收盘 ${Number.isFinite(l.close) ? l.close : '—'}${l.side === 'sell' ? (l.nextOpen ? '（下一交易日开盘离场）' : '（已按当日收盘离场）') : ''}${l.date !== asOf ? `　信号日 ${l.date}` : ''}`
+
+export const Y1_TITLE = '并行观察（朋友规则 Y1，不作买卖依据）'
+/** Y1 段落：择时、持有只数对比、新买入信号（最多 MAX_Y1 只） */
+export function y1Lines(y: Y1DigestPart): string[] {
+  const head = `Y1（创业板÷红利择时 + KD10）${state(y.cybBull)}；Y1 持有 ${y.y1Holding} / ${y.n} 只，本站规则持有 ${y.lHolding} 只。`
+  if (!y.buys.length) return [head, 'Y1 今天没有新买入信号。']
+  const list = y.buys.slice(0, MAX_Y1).map(b => `${b.code} ${b.name}（${b.reason || '买入信号'}${b.lSame ? '；本站规则同日也有买入信号' : ''}）`)
+  return [head, `Y1 新买入信号 ${y.buys.length} 只（规则在下一交易日开盘买入）：`, ...list, ...(y.buys.length > MAX_Y1 ? [`另有 ${y.buys.length - MAX_Y1} 只，见实验页`] : []), '只记录、不作买卖依据；L-122 回测里两条规则互有胜负，2027-11 起按事先写好的规则复核。']
+}
 
 export const TIMING_FOOTER = '观察中、未通过验证（影子运行需连续 6～12 个月对照回测），不是买卖指令。'
 export const TIMING_CAVEAT = '长历史检验：这条规则对中小盘、周期与成长类回撤保护较好，对大盘蓝筹和红利的收益代价大于好处。'
@@ -85,6 +108,7 @@ export function composeTimingEmail(d: TimingDigest, site: string): { subject: st
   const since = d.prevAsOf ? `（${d.prevAsOf} ${d.prevComplete ? '之后' : '起'}）` : ''
   if (d.buys.length) sections.push({ title: `新出现的买入信号${since}（规则在信号次日开盘进场）`, lines: list(d.buys) })
   if (d.sells.length) sections.push({ title: `新出现的卖出信号${since}（MACD 死叉）`, lines: list(d.sells) })
+  if (d.y1) sections.push({ title: Y1_TITLE, lines: y1Lines(d.y1) })
   const scope = d.missing ? `冻结名单 ${d.n + d.missing} 只（本次取到 ${d.n} 只）` : `冻结名单 ${d.n} 只`
   const head = `数据日期 ${d.asOf}（收盘），${scope}，规则「沪深300择时＋只认金叉」；取到的标的中规则持有 ${d.holding} / ${d.n} 只。`
   const notes = [...(d.complete ? [] : [`数据不完整：缺 ${d.missing} 只，本封只按已取到的判断。`]), TIMING_CAVEAT, TIMING_FOOTER]

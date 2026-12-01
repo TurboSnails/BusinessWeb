@@ -20,7 +20,23 @@ export type StrategyKey = 'hold' | 'hs' | 'cyb' | 'macd' | 'ma20'
 export type ResearchRow = { code: string; name: string; start: string; end: string; windows: Record<string, Record<StrategyKey, WindowStat>> }
 export type Verdict = { code: string; name: string; ddPass: boolean; annualPass: boolean }
 export type Research = { generatedAt: string; windows: Array<[string, string, string | null]>; verdict: Verdict[]; results: ResearchRow[]; errors: string[] }
-export type EtfTiming = { version: 1; generatedAt: string; latest: ShadowLatest | null; history: HistoryRow[]; research: Research | null }
+/** L-123 并行记录（朋友规则 Y1：创业板÷红利择时 + KD10）：只记录、不作买卖依据。publish.mjs 的 y1Status 生成 */
+export type Y1Signal = { code: string; name: string; side: 'buy' | 'sell'; reason: string; at: 'close' | 'next-open'; lSame: boolean }
+export type Y1LOnly = { code: string; name: string; side: 'buy' | 'sell'; at: 'close' | 'next-open' }
+export type Y1Latest = {
+  asOf: string
+  baseline: boolean
+  cybBull: boolean | null
+  n: number
+  missing: number
+  y1Holding: number
+  lHolding: number
+  both: number
+  signals: Y1Signal[]
+  lOnly: Y1LOnly[]
+}
+export type Y1Parallel = { status: 'not-started' | 'running' | 'error'; startsOn: string; forwardFrom: string; days: number; latest: Y1Latest | null }
+export type EtfTiming = { version: 1; generatedAt: string; latest: ShadowLatest | null; history: HistoryRow[]; research: Research | null; y1Parallel: Y1Parallel | null }
 
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 const isStr = (x: unknown): x is string => typeof x === 'string'
@@ -32,6 +48,29 @@ function asRuleState(x: unknown): RuleState | null {
   const lastSignal: Signal | null = isObj(ls) && isStr(ls.date) && (side === 'buy' || side === 'sell') ? { date: ls.date, side } : null
   const pending = x.pending === 'buy' || x.pending === 'sell' ? x.pending : null
   return { holding: x.holding, pending, lastSignal }
+}
+
+const isSide = (x: unknown): x is 'buy' | 'sell' => x === 'buy' || x === 'sell'
+const isAt = (x: unknown): x is 'close' | 'next-open' => x === 'close' || x === 'next-open'
+
+/** y1Parallel 宽松校验：缺字段或结构不对返回 null（页面与消息据此不显示该节）；单条坏信号丢弃 */
+export function asY1Parallel(x: unknown): Y1Parallel | null {
+  if (!isObj(x) || !(x.status === 'not-started' || x.status === 'running' || x.status === 'error')) return null
+  let latest: Y1Latest | null = null
+  const l = x.latest
+  if (x.status === 'running' && isObj(l) && isStr(l.asOf)) {
+    const t = isObj(l.timing) ? l.timing : {}
+    const signals = (Array.isArray(l.signals) ? l.signals : []).filter((s): s is Y1Signal => isObj(s) && isStr(s.code) && isStr(s.name) && isSide(s.side) && isAt(s.at))
+      .map(s => ({ code: s.code, name: s.name, side: s.side, reason: isStr(s.reason) ? s.reason : '', at: s.at, lSame: s.lSame === true }))
+    const lOnly = (Array.isArray(l.lOnly) ? l.lOnly : []).filter((s): s is Y1LOnly => isObj(s) && isStr(s.code) && isStr(s.name) && isSide(s.side) && isAt(s.at))
+      .map(s => ({ code: s.code, name: s.name, side: s.side, at: s.at }))
+    latest = {
+      asOf: l.asOf, baseline: l.baseline === true, cybBull: typeof t.cybBull === 'boolean' ? t.cybBull : null,
+      n: Number(l.n) || 0, missing: Number(l.missing) || 0, y1Holding: Number(l.y1Holding) || 0, lHolding: Number(l.lHolding) || 0, both: Number(l.both) || 0,
+      signals, lOnly,
+    }
+  }
+  return { status: x.status, startsOn: isStr(x.startsOn) ? x.startsOn : '', forwardFrom: isStr(x.forwardFrom) ? x.forwardFrom : '', days: Number(x.days) || 0, latest }
 }
 
 /** 宽松校验：结构不对返回 null；单条坏数据丢弃，不让整页报错 */
@@ -66,7 +105,7 @@ export function asEtfTiming(body: unknown): EtfTiming | null {
       errors: Array.isArray(r.errors) ? (r.errors as unknown[]).filter(isStr) : [],
     }
   }
-  return { version: 1, generatedAt: isStr(body.generatedAt) ? body.generatedAt : '', latest, history, research }
+  return { version: 1, generatedAt: isStr(body.generatedAt) ? body.generatedAt : '', latest, history, research, y1Parallel: asY1Parallel(body.y1Parallel) }
 }
 
 export type ItemFilter = 'all' | 'holding' | 'recent'
