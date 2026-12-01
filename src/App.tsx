@@ -8,6 +8,7 @@ import RouteSeo from './components/RouteSeo'
 import ScrollToHash from './components/ScrollToHash'
 import ScrollManager from './components/ScrollManager'
 import BackToTop from './components/BackToTop'
+import SongPlayerLauncher from './features/song-player/SongPlayerLauncher'
 import { CommandPaletteProvider } from './components/CommandPalette'
 import { useTrackRecent } from './features/recent-pages/useTrackRecent'
 import NotFound from './pages/NotFound'
@@ -309,6 +310,7 @@ export default function App(): JSX.Element {
         </RoutedBoundary>
         <Footer />
         <BackToTop />
+        <SongPlayerLauncher />
         </CommandPaletteProvider>
       </BrowserRouter>
     </div>

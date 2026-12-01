@@ -1,0 +1,344 @@
+/* 歌曲播放器面板：随懒加载块下发，不进首屏 CSS。入口按钮 .song-launcher 在 shell.css */
+
+.song-player,
+.song-mini {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 95;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 30px rgb(58 58 52 / 0.14);
+  animation: song-pop 0.18s ease-out;
+}
+
+@keyframes song-pop {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 低优先级重置，下面的类名样式可直接覆盖 */
+:where(.song-player, .song-mini) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.song-player button:focus-visible,
+.song-mini button:focus-visible,
+.song-player__range:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- 展开面板 ---------- */
+.song-player {
+  width: min(340px, calc(100vw - 24px));
+  border-radius: var(--radius-lg, 14px);
+  overflow: hidden;
+}
+
+.song-player__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 8px 10px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.song-player__cover {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm, 8px);
+  object-fit: cover;
+  background: var(--accent-soft);
+}
+
+.song-player__meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.song-player__title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.02rem;
+  line-height: 1.3;
+}
+
+.song-player__status {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-player__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+}
+
+.song-player__icon:hover {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.song-player__icon.is-on {
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+/* ---------- 版本切换（按顺序连播） ---------- */
+.song-player__tracks {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 0;
+}
+
+.song-player__track {
+  flex: 1;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 4px 6px;
+  border-radius: var(--radius-full, 9999px);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.song-player__track:hover {
+  background: var(--accent-soft);
+}
+
+.song-player__track.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.song-player__track-time {
+  font-size: 0.7rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+/* ---------- 滚动歌词 ---------- */
+.song-lyrics {
+  position: relative;
+  height: 176px;
+  overflow: hidden;
+  /* clip 连脚本滚动（聚焦、scrollIntoView）也禁止，位置只由 transform 决定 */
+  overflow: clip;
+  /* 上下渐隐 */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+
+.song-lyrics__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateY(var(--lyric-offset, 0px));
+  will-change: transform;
+}
+
+.song-lyrics__list.is-animated {
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.song-lyrics__line button {
+  display: block;
+  width: 100%;
+  padding: 5px 16px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-tertiary, #6E6A5F);
+  opacity: 0.7;
+  transition: color 0.25s, opacity 0.25s, transform 0.25s;
+}
+
+.song-lyrics__line button:hover {
+  opacity: 1;
+}
+
+.song-lyrics__line.is-interlude button {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+
+.song-lyrics__line.is-active button {
+  color: var(--accent-ink);
+  opacity: 1;
+  font-weight: 600;
+  transform: scale(1.06);
+}
+
+.song-lyrics__section {
+  display: block;
+  margin-bottom: 1px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--accent-warm);
+}
+
+/* ---------- 进度与控制 ---------- */
+.song-player__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 10px 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.song-player__play,
+.song-mini__play {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+}
+
+.song-player__progress {
+  flex: 1;
+  min-width: 0;
+}
+
+.song-player__range {
+  display: block;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 轨道：已播放（主色）> 已缓冲（浅）> 未缓冲（底色） */
+.song-player__range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right,
+    var(--accent) var(--played), var(--system-gray3, #CFC9BB) var(--played),
+    var(--system-gray3, #CFC9BB) var(--buffered), var(--system-gray5, #E6DFD0) var(--buffered));
+}
+
+.song-player__range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right,
+    var(--accent) var(--played), var(--system-gray3, #CFC9BB) var(--played),
+    var(--system-gray3, #CFC9BB) var(--buffered), var(--system-gray5, #E6DFD0) var(--buffered));
+}
+
+.song-player__range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent-ink);
+}
+
+.song-player__range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--accent-ink);
+}
+
+.song-player__time {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.song-player__spin {
+  animation: song-spin 0.9s linear infinite;
+}
+
+@keyframes song-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- 收起后的小条 ---------- */
+.song-mini {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: min(300px, calc(100vw - 80px));
+  padding: 4px;
+  border-radius: var(--radius-full, 9999px);
+  overflow: hidden;
+}
+
+.song-mini__play {
+  width: 36px;
+  height: 36px;
+}
+
+.song-mini__line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 8px 0 4px;
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+}
+
+.song-mini__text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-mini__bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: var(--played);
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .song-player,
+  .song-mini { animation: none; }
+  .song-lyrics__line button { transition: none; }
+  .song-lyrics__line.is-active button { transform: none; }
+}

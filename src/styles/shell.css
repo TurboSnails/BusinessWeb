@@ -1457,8 +1457,47 @@ a.chapter-nav__item:hover {
   outline-offset: 3px;
 }
 
+.song-launcher {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap, 44px);
+  height: var(--tap, 44px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 50%;
+  background: var(--bg-card);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-lg, 0 8px 24px rgb(0 0 0 / 0.14));
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+
+.song-launcher:hover {
+  opacity: 1;
+  background: var(--accent-soft);
+}
+
+.song-launcher.is-busy {
+  opacity: 1;
+  animation: song-launcher-pulse 1s ease-in-out infinite;
+}
+
+@keyframes song-launcher-pulse {
+  50% { box-shadow: 0 0 0 6px var(--accent-soft); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .song-launcher.is-busy { animation: none; }
+}
+
 @media (max-width: 767px) {
-  .app:has(.back-to-top) .site-footer {
+  .app:has(.back-to-top) .site-footer,
+  .app:has(.song-launcher, .song-player, .song-mini) .site-footer {
     padding-bottom: calc(96px + var(--safe-bottom));
   }
 
