@@ -3,7 +3,6 @@
 //
 // 仍各自写死的副本（不归本模块的调用方，改动要走各自的流程）：
 // - scripts/limitdown-forward-record.mjs（L-087 前推记录，冻结 SPEC 规定的取数方式不改）；
-// - server/daily-analysis.mjs、server/daily-backfill.mjs（每日分析生产者）；
 // - src/services/api.ts（前端个股行情，另一组 ut）。
 
 /** push2ex（涨停 / 炸板 / 跌停 / 昨日涨停 / 次新股池、盘口异动、板块异动）用的 ut：quote.eastmoney.com/ztb 页面里的固定值 */

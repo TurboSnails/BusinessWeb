@@ -9,8 +9,8 @@
 //   下游工作流不提交存档（只有每日分析工作流提交，避免几个工作流同时新增同一文件、变基冲突把整次推送拖垮）。
 // - 存档保存的是东财原始响应（{ rc, data: { tc, qdate, pool } }），各脚本原有的 parsePool / mapZt 等解析不变。
 //
-// 不走这里的：scripts/limitdown-forward-record.mjs（L-087 冻结 SPEC 规定直接请求跌停池）、server/daily-analysis.mjs 与
-// daily-backfill.mjs（每日分析自己的取数，另行迁移）。
+// 每日分析 server/daily-analysis.mjs（含情绪的昨日涨停池）与 daily-backfill.mjs 也先读存档、缺的池才现取（地址同用 poolUrl；
+// Vercel 实时接口不读存档）。不走这里的：scripts/limitdown-forward-record.mjs（L-087 冻结 SPEC 规定直接请求跌停池）。
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { EM_HEADERS, EM_PUSH2EX_UT } from './eastmoney.mjs'
