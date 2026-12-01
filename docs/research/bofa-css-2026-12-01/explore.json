@@ -1,0 +1,1274 @@
+{
+ "cells": 27,
+ "rows": [
+  {
+   "theta": 0.35,
+   "dd_filter": 0.0,
+   "hold": 21,
+   "segs": {
+    "1990-1999": {
+     "n": 30,
+     "excess_mean": 0.81,
+     "excess_median": 0.12,
+     "perm_p": 0.1196,
+     "strat_minus_const": {
+      "cagr": 0.34,
+      "sharpe": 0.025,
+      "mdd": -0.01
+     }
+    },
+    "2000-2012": {
+     "n": 24,
+     "excess_mean": 0.46,
+     "excess_median": 0.14,
+     "perm_p": 0.345,
+     "strat_minus_const": {
+      "cagr": 0.04,
+      "sharpe": 0.009,
+      "mdd": 0.08
+     }
+    },
+    "2013-2026": {
+     "n": 18,
+     "excess_mean": 1.16,
+     "excess_median": 1.17,
+     "perm_p": 0.1084,
+     "strat_minus_const": {
+      "cagr": 0.22,
+      "sharpe": -0.006,
+      "mdd": -4.0
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.18,
+      "sharpe": 0.009,
+      "mdd": 0.14
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.35,
+   "dd_filter": 0.0,
+   "hold": 63,
+   "segs": {
+    "1990-1999": {
+     "n": 30,
+     "excess_mean": 0.36,
+     "excess_median": -0.38,
+     "perm_p": 0.3778,
+     "strat_minus_const": {
+      "cagr": 0.02,
+      "sharpe": -0.006,
+      "mdd": -0.97
+     }
+    },
+    "2000-2012": {
+     "n": 24,
+     "excess_mean": 0.23,
+     "excess_median": 1.37,
+     "perm_p": 0.4651,
+     "strat_minus_const": {
+      "cagr": -0.44,
+      "sharpe": -0.017,
+      "mdd": -0.88
+     }
+    },
+    "2013-2026": {
+     "n": 18,
+     "excess_mean": 2.47,
+     "excess_median": 3.27,
+     "perm_p": 0.0496,
+     "strat_minus_const": {
+      "cagr": 0.25,
+      "sharpe": -0.007,
+      "mdd": -2.87
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.1,
+      "sharpe": -0.012,
+      "mdd": -0.92
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.35,
+   "dd_filter": 0.0,
+   "hold": 126,
+   "segs": {
+    "1990-1999": {
+     "n": 30,
+     "excess_mean": -0.2,
+     "excess_median": -1.66,
+     "perm_p": 0.5604,
+     "strat_minus_const": {
+      "cagr": -0.32,
+      "sharpe": -0.033,
+      "mdd": -0.37
+     }
+    },
+    "2000-2012": {
+     "n": 24,
+     "excess_mean": -0.74,
+     "excess_median": -2.78,
+     "perm_p": 0.5924,
+     "strat_minus_const": {
+      "cagr": -0.2,
+      "sharpe": -0.004,
+      "mdd": -2.71
+     }
+    },
+    "2013-2026": {
+     "n": 18,
+     "excess_mean": 1.24,
+     "excess_median": 2.51,
+     "perm_p": 0.2755,
+     "strat_minus_const": {
+      "cagr": 0.23,
+      "sharpe": -0.001,
+      "mdd": -1.72
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.12,
+      "sharpe": -0.012,
+      "mdd": -2.97
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.35,
+   "dd_filter": 0.05,
+   "hold": 21,
+   "segs": {
+    "1990-1999": {
+     "n": 18,
+     "excess_mean": 1.34,
+     "excess_median": 0.93,
+     "perm_p": 0.0675,
+     "strat_minus_const": {
+      "cagr": 0.33,
+      "sharpe": 0.025,
+      "mdd": -0.52
+     }
+    },
+    "2000-2012": {
+     "n": 21,
+     "excess_mean": 0.49,
+     "excess_median": 0.24,
+     "perm_p": 0.342,
+     "strat_minus_const": {
+      "cagr": 0.03,
+      "sharpe": 0.009,
+      "mdd": -0.1
+     }
+    },
+    "2013-2026": {
+     "n": 14,
+     "excess_mean": 1.26,
+     "excess_median": 1.63,
+     "perm_p": 0.1234,
+     "strat_minus_const": {
+      "cagr": 0.17,
+      "sharpe": -0.01,
+      "mdd": -4.15
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.15,
+      "sharpe": 0.006,
+      "mdd": -0.23
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.35,
+   "dd_filter": 0.05,
+   "hold": 63,
+   "segs": {
+    "1990-1999": {
+     "n": 18,
+     "excess_mean": 1.7,
+     "excess_median": 1.09,
+     "perm_p": 0.1165,
+     "strat_minus_const": {
+      "cagr": 0.19,
+      "sharpe": 0.009,
+      "mdd": -1.99
+     }
+    },
+    "2000-2012": {
+     "n": 21,
+     "excess_mean": 0.32,
+     "excess_median": 1.5,
+     "perm_p": 0.4525,
+     "strat_minus_const": {
+      "cagr": -0.39,
+      "sharpe": -0.012,
+      "mdd": -1.35
+     }
+    },
+    "2013-2026": {
+     "n": 14,
+     "excess_mean": 3.46,
+     "excess_median": 3.57,
+     "perm_p": 0.0208,
+     "strat_minus_const": {
+      "cagr": 0.38,
+      "sharpe": 0.003,
+      "mdd": -3.25
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.01,
+      "sharpe": -0.006,
+      "mdd": -1.74
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.35,
+   "dd_filter": 0.05,
+   "hold": 126,
+   "segs": {
+    "1990-1999": {
+     "n": 18,
+     "excess_mean": -0.11,
+     "excess_median": -2.82,
+     "perm_p": 0.5261,
+     "strat_minus_const": {
+      "cagr": -0.1,
+      "sharpe": -0.017,
+      "mdd": -1.54
+     }
+    },
+    "2000-2012": {
+     "n": 21,
+     "excess_mean": -0.72,
+     "excess_median": -5.34,
+     "perm_p": 0.6007,
+     "strat_minus_const": {
+      "cagr": -0.14,
+      "sharpe": 0.001,
+      "mdd": -3.32
+     }
+    },
+    "2013-2026": {
+     "n": 14,
+     "excess_mean": 2.76,
+     "excess_median": 2.51,
+     "perm_p": 0.1138,
+     "strat_minus_const": {
+      "cagr": 0.28,
+      "sharpe": 0.0,
+      "mdd": -2.31
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.04,
+      "sharpe": -0.008,
+      "mdd": -4.01
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.35,
+   "dd_filter": 0.1,
+   "hold": 21,
+   "segs": {
+    "1990-1999": {
+     "n": 6,
+     "excess_mean": 5.42,
+     "excess_median": 5.39,
+     "perm_p": 0.0004,
+     "strat_minus_const": {
+      "cagr": 0.61,
+      "sharpe": 0.056,
+      "mdd": 0.3
+     }
+    },
+    "2000-2012": {
+     "n": 14,
+     "excess_mean": 1.07,
+     "excess_median": 1.3,
+     "perm_p": 0.2215,
+     "strat_minus_const": {
+      "cagr": 0.11,
+      "sharpe": 0.015,
+      "mdd": -0.46
+     }
+    },
+    "2013-2026": {
+     "n": 10,
+     "excess_mean": 1.15,
+     "excess_median": 4.33,
+     "perm_p": 0.1764,
+     "strat_minus_const": {
+      "cagr": 0.05,
+      "sharpe": -0.018,
+      "mdd": -4.3
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.21,
+      "sharpe": 0.011,
+      "mdd": -0.65
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.35,
+   "dd_filter": 0.1,
+   "hold": 63,
+   "segs": {
+    "1990-1999": {
+     "n": 6,
+     "excess_mean": 6.19,
+     "excess_median": 5.67,
+     "perm_p": 0.0093,
+     "strat_minus_const": {
+      "cagr": 0.59,
+      "sharpe": 0.049,
+      "mdd": -1.13
+     }
+    },
+    "2000-2012": {
+     "n": 14,
+     "excess_mean": -0.68,
+     "excess_median": 1.78,
+     "perm_p": 0.6196,
+     "strat_minus_const": {
+      "cagr": -0.45,
+      "sharpe": -0.016,
+      "mdd": -1.06
+     }
+    },
+    "2013-2026": {
+     "n": 10,
+     "excess_mean": 4.92,
+     "excess_median": 4.97,
+     "perm_p": 0.0063,
+     "strat_minus_const": {
+      "cagr": 0.44,
+      "sharpe": 0.008,
+      "mdd": -3.67
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.11,
+      "sharpe": 0.001,
+      "mdd": -1.54
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.35,
+   "dd_filter": 0.1,
+   "hold": 126,
+   "segs": {
+    "1990-1999": {
+     "n": 6,
+     "excess_mean": -0.88,
+     "excess_median": -3.36,
+     "perm_p": 0.6207,
+     "strat_minus_const": {
+      "cagr": 0.32,
+      "sharpe": 0.02,
+      "mdd": -1.3
+     }
+    },
+    "2000-2012": {
+     "n": 14,
+     "excess_mean": -2.22,
+     "excess_median": -8.39,
+     "perm_p": 0.7253,
+     "strat_minus_const": {
+      "cagr": -0.51,
+      "sharpe": -0.018,
+      "mdd": -3.3
+     }
+    },
+    "2013-2026": {
+     "n": 10,
+     "excess_mean": 5.02,
+     "excess_median": 4.9,
+     "perm_p": 0.0343,
+     "strat_minus_const": {
+      "cagr": 0.36,
+      "sharpe": 0.005,
+      "mdd": -3.05
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.03,
+      "sharpe": -0.009,
+      "mdd": -4.13
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.4,
+   "dd_filter": 0.0,
+   "hold": 21,
+   "segs": {
+    "1990-1999": {
+     "n": 19,
+     "excess_mean": 1.65,
+     "excess_median": 0.04,
+     "perm_p": 0.0312,
+     "strat_minus_const": {
+      "cagr": 0.55,
+      "sharpe": 0.044,
+      "mdd": -0.61
+     }
+    },
+    "2000-2012": {
+     "n": 16,
+     "excess_mean": -0.32,
+     "excess_median": -0.22,
+     "perm_p": 0.6123,
+     "strat_minus_const": {
+      "cagr": -0.19,
+      "sharpe": -0.004,
+      "mdd": -1.39
+     }
+    },
+    "2013-2026": {
+     "n": 11,
+     "excess_mean": 2.76,
+     "excess_median": 3.4,
+     "perm_p": 0.009,
+     "strat_minus_const": {
+      "cagr": 0.39,
+      "sharpe": 0.01,
+      "mdd": -4.26
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.21,
+      "sharpe": 0.011,
+      "mdd": -1.38
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.4,
+   "dd_filter": 0.0,
+   "hold": 63,
+   "segs": {
+    "1990-1999": {
+     "n": 19,
+     "excess_mean": -0.55,
+     "excess_median": -1.5,
+     "perm_p": 0.6576,
+     "strat_minus_const": {
+      "cagr": -0.26,
+      "sharpe": -0.033,
+      "mdd": -2.31
+     }
+    },
+    "2000-2012": {
+     "n": 16,
+     "excess_mean": 1.19,
+     "excess_median": 1.78,
+     "perm_p": 0.2989,
+     "strat_minus_const": {
+      "cagr": -0.17,
+      "sharpe": 0.001,
+      "mdd": -1.78
+     }
+    },
+    "2013-2026": {
+     "n": 11,
+     "excess_mean": 3.13,
+     "excess_median": 4.1,
+     "perm_p": 0.0498,
+     "strat_minus_const": {
+      "cagr": 0.45,
+      "sharpe": 0.011,
+      "mdd": -3.45
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.01,
+      "sharpe": -0.005,
+      "mdd": -1.79
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.4,
+   "dd_filter": 0.0,
+   "hold": 126,
+   "segs": {
+    "1990-1999": {
+     "n": 19,
+     "excess_mean": 0.74,
+     "excess_median": -0.73,
+     "perm_p": 0.3331,
+     "strat_minus_const": {
+      "cagr": 0.04,
+      "sharpe": -0.006,
+      "mdd": -1.28
+     }
+    },
+    "2000-2012": {
+     "n": 16,
+     "excess_mean": 0.7,
+     "excess_median": -2.32,
+     "perm_p": 0.4381,
+     "strat_minus_const": {
+      "cagr": -0.26,
+      "sharpe": -0.005,
+      "mdd": -4.0
+     }
+    },
+    "2013-2026": {
+     "n": 11,
+     "excess_mean": 2.26,
+     "excess_median": 4.41,
+     "perm_p": 0.1935,
+     "strat_minus_const": {
+      "cagr": 0.11,
+      "sharpe": -0.014,
+      "mdd": -2.52
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.08,
+      "sharpe": -0.011,
+      "mdd": -4.24
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.4,
+   "dd_filter": 0.05,
+   "hold": 21,
+   "segs": {
+    "1990-1999": {
+     "n": 14,
+     "excess_mean": 1.63,
+     "excess_median": -0.16,
+     "perm_p": 0.052,
+     "strat_minus_const": {
+      "cagr": 0.38,
+      "sharpe": 0.029,
+      "mdd": -0.84
+     }
+    },
+    "2000-2012": {
+     "n": 14,
+     "excess_mean": -0.19,
+     "excess_median": 0.3,
+     "perm_p": 0.5761,
+     "strat_minus_const": {
+      "cagr": -0.14,
+      "sharpe": -0.002,
+      "mdd": -1.23
+     }
+    },
+    "2013-2026": {
+     "n": 10,
+     "excess_mean": 2.72,
+     "excess_median": 3.79,
+     "perm_p": 0.0149,
+     "strat_minus_const": {
+      "cagr": 0.33,
+      "sharpe": 0.006,
+      "mdd": -4.29
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.16,
+      "sharpe": 0.007,
+      "mdd": -1.26
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.4,
+   "dd_filter": 0.05,
+   "hold": 63,
+   "segs": {
+    "1990-1999": {
+     "n": 14,
+     "excess_mean": 0.19,
+     "excess_median": -1.09,
+     "perm_p": 0.4518,
+     "strat_minus_const": {
+      "cagr": -0.18,
+      "sharpe": -0.029,
+      "mdd": -2.94
+     }
+    },
+    "2000-2012": {
+     "n": 14,
+     "excess_mean": 1.82,
+     "excess_median": 3.08,
+     "perm_p": 0.2308,
+     "strat_minus_const": {
+      "cagr": -0.02,
+      "sharpe": 0.011,
+      "mdd": -0.81
+     }
+    },
+    "2013-2026": {
+     "n": 10,
+     "excess_mean": 4.12,
+     "excess_median": 4.97,
+     "perm_p": 0.0178,
+     "strat_minus_const": {
+      "cagr": 0.54,
+      "sharpe": 0.019,
+      "mdd": -3.56
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.12,
+      "sharpe": 0.002,
+      "mdd": -0.96
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.4,
+   "dd_filter": 0.05,
+   "hold": 126,
+   "segs": {
+    "1990-1999": {
+     "n": 14,
+     "excess_mean": 1.67,
+     "excess_median": 3.09,
+     "perm_p": 0.2006,
+     "strat_minus_const": {
+      "cagr": 0.16,
+      "sharpe": 0.003,
+      "mdd": -2.1
+     }
+    },
+    "2000-2012": {
+     "n": 14,
+     "excess_mean": 1.05,
+     "excess_median": 0.9,
+     "perm_p": 0.4028,
+     "strat_minus_const": {
+      "cagr": -0.28,
+      "sharpe": -0.004,
+      "mdd": -4.33
+     }
+    },
+    "2013-2026": {
+     "n": 10,
+     "excess_mean": 4.04,
+     "excess_median": 4.9,
+     "perm_p": 0.071,
+     "strat_minus_const": {
+      "cagr": 0.26,
+      "sharpe": -0.002,
+      "mdd": -2.64
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.0,
+      "sharpe": -0.006,
+      "mdd": -4.78
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.4,
+   "dd_filter": 0.1,
+   "hold": 21,
+   "segs": {
+    "1990-1999": {
+     "n": 9,
+     "excess_mean": 2.54,
+     "excess_median": 0.04,
+     "perm_p": 0.0232,
+     "strat_minus_const": {
+      "cagr": 0.39,
+      "sharpe": 0.031,
+      "mdd": -0.36
+     }
+    },
+    "2000-2012": {
+     "n": 10,
+     "excess_mean": 0.39,
+     "excess_median": 0.91,
+     "perm_p": 0.4215,
+     "strat_minus_const": {
+      "cagr": -0.04,
+      "sharpe": 0.005,
+      "mdd": -1.47
+     }
+    },
+    "2013-2026": {
+     "n": 8,
+     "excess_mean": 2.88,
+     "excess_median": 4.33,
+     "perm_p": 0.0161,
+     "strat_minus_const": {
+      "cagr": 0.27,
+      "sharpe": 0.001,
+      "mdd": -4.37
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.19,
+      "sharpe": 0.009,
+      "mdd": -1.49
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.4,
+   "dd_filter": 0.1,
+   "hold": 63,
+   "segs": {
+    "1990-1999": {
+     "n": 9,
+     "excess_mean": 3.11,
+     "excess_median": -0.69,
+     "perm_p": 0.0655,
+     "strat_minus_const": {
+      "cagr": 0.23,
+      "sharpe": 0.011,
+      "mdd": -1.52
+     }
+    },
+    "2000-2012": {
+     "n": 10,
+     "excess_mean": 0.18,
+     "excess_median": 1.78,
+     "perm_p": 0.4845,
+     "strat_minus_const": {
+      "cagr": -0.37,
+      "sharpe": -0.011,
+      "mdd": -1.5
+     }
+    },
+    "2013-2026": {
+     "n": 8,
+     "excess_mean": 4.56,
+     "excess_median": 4.97,
+     "perm_p": 0.0184,
+     "strat_minus_const": {
+      "cagr": 0.49,
+      "sharpe": 0.014,
+      "mdd": -3.78
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.1,
+      "sharpe": 0.0,
+      "mdd": -1.57
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.4,
+   "dd_filter": 0.1,
+   "hold": 126,
+   "segs": {
+    "1990-1999": {
+     "n": 9,
+     "excess_mean": 1.49,
+     "excess_median": 4.03,
+     "perm_p": 0.2737,
+     "strat_minus_const": {
+      "cagr": 0.28,
+      "sharpe": 0.013,
+      "mdd": -0.95
+     }
+    },
+    "2000-2012": {
+     "n": 10,
+     "excess_mean": -0.66,
+     "excess_median": -7.12,
+     "perm_p": 0.5659,
+     "strat_minus_const": {
+      "cagr": -0.57,
+      "sharpe": -0.021,
+      "mdd": -3.93
+     }
+    },
+    "2013-2026": {
+     "n": 8,
+     "excess_mean": 4.61,
+     "excess_median": 4.9,
+     "perm_p": 0.0632,
+     "strat_minus_const": {
+      "cagr": 0.22,
+      "sharpe": -0.008,
+      "mdd": -3.07
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.07,
+      "sharpe": -0.013,
+      "mdd": -4.15
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.45,
+   "dd_filter": 0.0,
+   "hold": 21,
+   "segs": {
+    "1990-1999": {
+     "n": 9,
+     "excess_mean": 2.35,
+     "excess_median": 0.04,
+     "perm_p": 0.03,
+     "strat_minus_const": {
+      "cagr": 0.37,
+      "sharpe": 0.027,
+      "mdd": -0.41
+     }
+    },
+    "2000-2012": {
+     "n": 13,
+     "excess_mean": -0.03,
+     "excess_median": 0.56,
+     "perm_p": 0.5313,
+     "strat_minus_const": {
+      "cagr": -0.11,
+      "sharpe": 0.001,
+      "mdd": -1.6
+     }
+    },
+    "2013-2026": {
+     "n": 8,
+     "excess_mean": 0.5,
+     "excess_median": 1.62,
+     "perm_p": 0.373,
+     "strat_minus_const": {
+      "cagr": -0.03,
+      "sharpe": -0.022,
+      "mdd": -4.21
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.04,
+      "sharpe": -0.002,
+      "mdd": -1.74
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.45,
+   "dd_filter": 0.0,
+   "hold": 63,
+   "segs": {
+    "1990-1999": {
+     "n": 9,
+     "excess_mean": 0.52,
+     "excess_median": -4.08,
+     "perm_p": 0.3962,
+     "strat_minus_const": {
+      "cagr": -0.29,
+      "sharpe": -0.041,
+      "mdd": -2.52
+     }
+    },
+    "2000-2012": {
+     "n": 13,
+     "excess_mean": 1.09,
+     "excess_median": 4.16,
+     "perm_p": 0.339,
+     "strat_minus_const": {
+      "cagr": -0.23,
+      "sharpe": -0.001,
+      "mdd": -2.62
+     }
+    },
+    "2013-2026": {
+     "n": 8,
+     "excess_mean": 3.06,
+     "excess_median": 2.84,
+     "perm_p": 0.0867,
+     "strat_minus_const": {
+      "cagr": 0.28,
+      "sharpe": 0.0,
+      "mdd": -3.62
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.08,
+      "sharpe": -0.013,
+      "mdd": -2.98
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.45,
+   "dd_filter": 0.0,
+   "hold": 126,
+   "segs": {
+    "1990-1999": {
+     "n": 9,
+     "excess_mean": 2.6,
+     "excess_median": 2.14,
+     "perm_p": 0.1473,
+     "strat_minus_const": {
+      "cagr": -0.16,
+      "sharpe": -0.031,
+      "mdd": -2.09
+     }
+    },
+    "2000-2012": {
+     "n": 13,
+     "excess_mean": 0.21,
+     "excess_median": -3.21,
+     "perm_p": 0.4906,
+     "strat_minus_const": {
+      "cagr": -0.22,
+      "sharpe": 0.0,
+      "mdd": -4.92
+     }
+    },
+    "2013-2026": {
+     "n": 8,
+     "excess_mean": 2.93,
+     "excess_median": 4.9,
+     "perm_p": 0.1724,
+     "strat_minus_const": {
+      "cagr": 0.24,
+      "sharpe": -0.001,
+      "mdd": -2.75
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.07,
+      "sharpe": -0.013,
+      "mdd": -5.56
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.45,
+   "dd_filter": 0.05,
+   "hold": 21,
+   "segs": {
+    "1990-1999": {
+     "n": 7,
+     "excess_mean": 2.29,
+     "excess_median": 0.04,
+     "perm_p": 0.0515,
+     "strat_minus_const": {
+      "cagr": 0.27,
+      "sharpe": 0.017,
+      "mdd": -0.51
+     }
+    },
+    "2000-2012": {
+     "n": 11,
+     "excess_mean": -0.2,
+     "excess_median": 0.56,
+     "perm_p": 0.5697,
+     "strat_minus_const": {
+      "cagr": -0.13,
+      "sharpe": -0.001,
+      "mdd": -1.44
+     }
+    },
+    "2013-2026": {
+     "n": 8,
+     "excess_mean": 0.5,
+     "excess_median": 1.62,
+     "perm_p": 0.3679,
+     "strat_minus_const": {
+      "cagr": -0.03,
+      "sharpe": -0.022,
+      "mdd": -4.21
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.0,
+      "sharpe": -0.005,
+      "mdd": -1.54
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.45,
+   "dd_filter": 0.05,
+   "hold": 63,
+   "segs": {
+    "1990-1999": {
+     "n": 7,
+     "excess_mean": 3.08,
+     "excess_median": -0.35,
+     "perm_p": 0.0945,
+     "strat_minus_const": {
+      "cagr": -0.02,
+      "sharpe": -0.015,
+      "mdd": -2.73
+     }
+    },
+    "2000-2012": {
+     "n": 11,
+     "excess_mean": 1.49,
+     "excess_median": 4.16,
+     "perm_p": 0.2972,
+     "strat_minus_const": {
+      "cagr": -0.12,
+      "sharpe": 0.006,
+      "mdd": -1.64
+     }
+    },
+    "2013-2026": {
+     "n": 8,
+     "excess_mean": 3.06,
+     "excess_median": 2.84,
+     "perm_p": 0.0822,
+     "strat_minus_const": {
+      "cagr": 0.28,
+      "sharpe": 0.0,
+      "mdd": -3.62
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.04,
+      "sharpe": -0.005,
+      "mdd": -1.91
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.45,
+   "dd_filter": 0.05,
+   "hold": 126,
+   "segs": {
+    "1990-1999": {
+     "n": 7,
+     "excess_mean": 4.22,
+     "excess_median": 4.58,
+     "perm_p": 0.0658,
+     "strat_minus_const": {
+      "cagr": 0.1,
+      "sharpe": -0.006,
+      "mdd": -2.31
+     }
+    },
+    "2000-2012": {
+     "n": 11,
+     "excess_mean": 0.15,
+     "excess_median": -3.21,
+     "perm_p": 0.5088,
+     "strat_minus_const": {
+      "cagr": -0.3,
+      "sharpe": -0.005,
+      "mdd": -5.2
+     }
+    },
+    "2013-2026": {
+     "n": 8,
+     "excess_mean": 2.93,
+     "excess_median": 4.9,
+     "perm_p": 0.1737,
+     "strat_minus_const": {
+      "cagr": 0.24,
+      "sharpe": -0.001,
+      "mdd": -2.75
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.04,
+      "sharpe": -0.01,
+      "mdd": -5.76
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.45,
+   "dd_filter": 0.1,
+   "hold": 21,
+   "segs": {
+    "1990-1999": {
+     "n": 6,
+     "excess_mean": 2.73,
+     "excess_median": 0.72,
+     "perm_p": 0.0394,
+     "strat_minus_const": {
+      "cagr": 0.28,
+      "sharpe": 0.019,
+      "mdd": -0.55
+     }
+    },
+    "2000-2012": {
+     "n": 9,
+     "excess_mean": 0.3,
+     "excess_median": 0.95,
+     "perm_p": 0.4422,
+     "strat_minus_const": {
+      "cagr": -0.05,
+      "sharpe": 0.004,
+      "mdd": -1.55
+     }
+    },
+    "2013-2026": {
+     "n": 5,
+     "excess_mean": 3.82,
+     "excess_median": 4.48,
+     "perm_p": 0.011,
+     "strat_minus_const": {
+      "cagr": 0.26,
+      "sharpe": 0.02,
+      "mdd": 0.18
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": 0.15,
+      "sharpe": 0.008,
+      "mdd": -1.67
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.45,
+   "dd_filter": 0.1,
+   "hold": 63,
+   "segs": {
+    "1990-1999": {
+     "n": 6,
+     "excess_mean": 3.64,
+     "excess_median": -0.03,
+     "perm_p": 0.0697,
+     "strat_minus_const": {
+      "cagr": -0.02,
+      "sharpe": -0.013,
+      "mdd": -2.87
+     }
+    },
+    "2000-2012": {
+     "n": 9,
+     "excess_mean": 0.62,
+     "excess_median": 4.16,
+     "perm_p": 0.4318,
+     "strat_minus_const": {
+      "cagr": -0.29,
+      "sharpe": -0.005,
+      "mdd": -1.71
+     }
+    },
+    "2013-2026": {
+     "n": 5,
+     "excess_mean": 4.5,
+     "excess_median": 6.6,
+     "perm_p": 0.0503,
+     "strat_minus_const": {
+      "cagr": 0.29,
+      "sharpe": 0.02,
+      "mdd": 0.55
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.03,
+      "sharpe": -0.008,
+      "mdd": -2.0
+     }
+    }
+   }
+  },
+  {
+   "theta": 0.45,
+   "dd_filter": 0.1,
+   "hold": 126,
+   "segs": {
+    "1990-1999": {
+     "n": 6,
+     "excess_mean": 2.89,
+     "excess_median": 3.36,
+     "perm_p": 0.1678,
+     "strat_minus_const": {
+      "cagr": -0.14,
+      "sharpe": -0.026,
+      "mdd": -2.58
+     }
+    },
+    "2000-2012": {
+     "n": 9,
+     "excess_mean": -0.45,
+     "excess_median": -3.21,
+     "perm_p": 0.5539,
+     "strat_minus_const": {
+      "cagr": -0.38,
+      "sharpe": -0.01,
+      "mdd": -4.19
+     }
+    },
+    "2013-2026": {
+     "n": 5,
+     "excess_mean": 2.53,
+     "excess_median": 4.41,
+     "perm_p": 0.2509,
+     "strat_minus_const": {
+      "cagr": 0.1,
+      "sharpe": 0.006,
+      "mdd": 1.1
+     }
+    },
+    "全期": {
+     "strat_minus_const": {
+      "cagr": -0.17,
+      "sharpe": -0.019,
+      "mdd": -4.81
+     }
+    }
+   }
+  }
+ ]
+}
