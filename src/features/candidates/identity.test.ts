@@ -55,4 +55,13 @@ describe('候选身份 = 证券主数据主键', () => {
     expect(lookupByResearchKey(map, { market: 'hk', code: '700' })).toBe('腾讯')
     expect(lookupByResearchKey(undefined, { market: 'us', code: 'NVDA' })).toBeUndefined()
   })
+  // 类别股在证券主数据是两条主键（related.share-class），identity 只认代码规则、不读主数据，故不归并
+  it('类别股 GOOG/GOOGL、FOX/FOXA、NWS/NWSA 各是不同证券身份', () => {
+    expect(candidateSecurityId('us', 'GOOG')).toBe('US.GOOG')
+    expect(candidateSecurityId('us', 'GOOGL')).toBe('US.GOOGL')
+    expect(sameCandidate({ market: 'us', code: 'GOOG' }, { market: 'us', code: 'GOOGL' })).toBe(false)
+    expect(sameCandidate({ market: 'us', code: 'FOX' }, { market: 'us', code: 'FOXA' })).toBe(false)
+    expect(sameCandidate({ market: 'us', code: 'NWS' }, { market: 'us', code: 'NWSA' })).toBe(false)
+    expect(findCandidate([{ market: 'us', code: 'GOOGL' }], 'us:GOOG')).toBeUndefined()
+  })
 })

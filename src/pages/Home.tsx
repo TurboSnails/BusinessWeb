@@ -8,6 +8,7 @@ import { WORKBENCH_TOOLS, findSearchablePage, type SearchablePage } from '../dat
 import { readRecent } from '../features/recent-pages/store'
 import { summarizeLocalRecords } from '../features/workbench/localRecords'
 import { loadLocal } from '../features/candidates/store'
+import { lookupByResearchKey } from '../features/candidates/identity'
 import { candidateKey, type CandidateItem } from '../features/candidates/validation'
 import { useToolSources } from '../features/candidates/useToolSources'
 import { ALERT_LABEL, candidateAlerts, countAlerts, type AlertKind } from '../features/candidates/alerts'
@@ -61,12 +62,12 @@ function TodayStrip(): JSX.Element | null {
       try {
         const body = await loadDataJson<{ version?: unknown; items?: unknown }>('company-refs.json')
         if (body.version !== 1 || !body.items || typeof body.items !== 'object' || Array.isArray(body.items)) throw new Error('invalid')
-        const records = body.items as Record<string, { v?: unknown }>
+        const records = new Map(Object.entries(body.items as Record<string, { v?: unknown }>))
         const values = new Map<string, boolean>()
         let complete = true
         for (const item of research) {
           const key = candidateKey(item)
-          const value = records[key]?.v
+          const value = lookupByResearchKey(records, item)?.v
           if (typeof value === 'boolean') values.set(key, value)
           else { values.set(key, false); complete = false }
         }

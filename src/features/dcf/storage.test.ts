@@ -70,6 +70,14 @@ describe("dcf 记录持久化", () => {
     expect(all[0].result.mos).toBeCloseTo((129.621189 - 30) / 30, 5);
   });
 
+  it("同一证券使用不同名称再次保存时也只留最新一条", () => {
+    saveDcfRecord(record({ market: "us", code: "NVDA", company: "英伟达" }, "2026-10-01T00:00:00.000Z"));
+    saveDcfRecord(record({ market: "us", code: "NVDA", company: "NVIDIA" }, "2026-10-07T00:00:00.000Z"));
+    const all = loadDcfRecords();
+    expect(all).toHaveLength(1);
+    expect(all[0]).toMatchObject({ key: "dcf|US.NVDA", company: "NVIDIA", savedAt: "2026-10-07T00:00:00.000Z" });
+  });
+
   it("不同公司各存一条，新的置顶", () => {
     saveDcfRecord(record({ code: "600519" }));
     saveDcfRecord(record({ code: "000001", company: "平安银行" }));

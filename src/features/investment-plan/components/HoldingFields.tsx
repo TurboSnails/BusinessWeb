@@ -2,6 +2,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { latestDecision } from '../../candidates/alertRules'
+import { findCandidate } from '../../candidates/identity'
 import { MARKET_LABEL as CANDIDATE_MARKET_LABEL } from '../../candidates/markets'
 import { DECISION_ACTIONS, type CandidateItem } from '../../candidates/validation'
 import { cnyPer, fxSourceLabel, loadFxTable } from '../../../utils/fx'
@@ -324,8 +325,8 @@ export function CandidateLinkField({
   today: Day
   onLink: (item: CandidateItem | null) => void
 }): JSX.Element {
-  const key = refKey(row.candidateRef)
-  const linked = row.candidateRef ? candidates.find(c => c.market === row.candidateRef!.market && c.code === row.candidateRef!.code) : undefined
+  const linked = findCandidate(candidates, row.candidateRef)
+  const key = refKey(linked ?? row.candidateRef)
   const decision = linked ? latestDecision(linked) : undefined
   const due = !!decision && decision.nextCheck <= today
   return (
