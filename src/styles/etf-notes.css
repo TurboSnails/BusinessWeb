@@ -166,26 +166,8 @@
   vertical-align: top;
 }
 
-/* ---------- 行业 / 宽基 ETF 清单 ---------- */
-.industry-etf-nav { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-.industry-etf-nav__group,
-.industry-etf-nav__subgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.industry-etf-nav__group-label { color: var(--text-secondary); font-size: 0.85rem; }
-.industry-etf-nav__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-full);
-  background: var(--bg-card);
-  color: var(--text-primary);
-  font-size: 0.85rem;
-  text-decoration: none;
-}
-.industry-etf-nav__pill--primary { border-color: var(--accent); color: var(--accent-ink); }
-.industry-etf-nav__pill:hover { background: var(--accent-soft); }
-.industry-etf-nav__count { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+/* ---------- ETF 清单（/industry-etf） ---------- */
+/* 颜色只用 index.css 令牌：A 股红涨绿跌（--up / --down），震荡用暖色（--accent-warm）。 */
 
 .industry-etf-disclaimer {
   margin: 16px 0 0;
@@ -198,6 +180,175 @@
   line-height: 1.6;
 }
 
+.etf-tone-up { color: var(--up-ink); }
+.etf-tone-down { color: var(--down-ink); }
+.etf-tone-flat { color: var(--warm-ink); }
+.etf-chg--up { color: var(--up-ink); }
+.etf-chg--down { color: var(--down-ink); }
+.etf-chg--flat { color: var(--text-secondary); }
+
+.etf-linkbtn {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.etf-linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 页顶「今天一眼看」 */
+.etf-overview {
+  margin-top: 20px;
+  padding: 20px 22px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+.etf-overview__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.etf-overview__title { margin: 0; font-size: 1.15rem; }
+.etf-overview__asof { color: var(--text-secondary); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.etf-overview__asof strong { color: var(--text-primary); font-weight: 600; }
+.etf-overview__lead { margin: 12px 0 14px; font-size: 1rem; line-height: 1.8; color: var(--text-primary); }
+.etf-overview__lead strong { font-variant-numeric: tabular-nums; }
+.etf-overview__muted { margin: 14px 0 0; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.6; }
+.etf-overview > .etf-overview__muted:only-child { margin: 0; }
+
+.etf-trendbar { display: flex; height: 12px; overflow: hidden; border-radius: var(--radius-full); background: var(--bg-secondary); gap: 2px; }
+.etf-trendbar__seg { display: block; height: 100%; min-width: 4px; }
+.etf-trendbar__seg--up { background: var(--up); }
+.etf-trendbar__seg--sideways { background: var(--accent-warm); opacity: 0.55; }
+.etf-trendbar__seg--down { background: var(--down); }
+.etf-trendbar__seg--na { background: var(--system-gray3); }
+.etf-trendbar__legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--text-secondary); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.etf-trendbar__legend span { display: inline-flex; align-items: center; gap: 6px; }
+.etf-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.etf-dot--up { background: var(--up); }
+.etf-dot--sideways { background: var(--accent-warm); opacity: 0.55; }
+.etf-dot--down { background: var(--down); }
+
+.etf-overview__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px 32px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+.etf-overview__block h3 { margin: 0 0 8px; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+.etf-overview__block h3 + .etf-movers + h3 { margin-top: 12px; }
+
+.etf-groupbars { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.etf-groupbars li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 4.5em; align-items: center; gap: 10px; }
+.etf-groupbars__name {
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+}
+.etf-groupbars__name:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+.etf-groupbars__name:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.etf-groupbars__track { position: relative; height: 10px; }
+.etf-groupbars__track::before { content: ''; position: absolute; top: -3px; bottom: -3px; left: 50%; width: 1px; background: var(--border-subtle); }
+.etf-groupbars__bar { position: absolute; top: 0; height: 100%; min-width: 2px; border-radius: 2px; }
+.etf-groupbars__bar--up { background: var(--up); }
+.etf-groupbars__bar--down { background: var(--down); }
+.etf-groupbars__bar--flat { background: var(--system-gray3); }
+.etf-groupbars__val { font-size: 0.85rem; font-variant-numeric: tabular-nums; text-align: right; }
+
+.etf-movers { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.etf-movers li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 26px; font-size: 0.85rem; }
+.etf-movers li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etf-movers small { margin-left: 6px; color: var(--text-tertiary); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; }
+.etf-movers b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* 「怎么看」 */
+.etf-howto {
+  margin-top: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+.etf-howto summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  color: var(--accent-ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.etf-howto summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--radius-md); }
+.etf-howto dl { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 8px 16px; margin: 0; padding: 4px 18px 16px; font-size: 0.86rem; line-height: 1.7; }
+.etf-howto dt { font-weight: 600; color: var(--text-primary); }
+.etf-howto dd { margin: 0; color: var(--text-secondary); }
+
+/* 工具栏 */
+.etf-list-anchor { scroll-margin-top: 72px; }
+.etf-toolbar { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+.etf-toolbar__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.etf-search {
+  position: relative;
+  display: flex;
+  flex: 1 1 280px;
+  align-items: center;
+  min-width: 0;
+  color: var(--text-tertiary);
+}
+.etf-search > svg { position: absolute; left: 12px; pointer-events: none; }
+.etf-search input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 36px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+}
+.etf-search input::-webkit-search-cancel-button { display: none; }
+.etf-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.etf-search__clear {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.etf-search__clear:hover { background: var(--bg-secondary); }
+.etf-select { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 0.85rem; }
+.etf-select select {
+  min-height: 40px;
+  max-width: 100%;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.88rem;
+}
+.etf-select select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.etf-trend-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.etf-trend-chip--up[aria-pressed='true'] { border-color: var(--up); background: color-mix(in srgb, var(--up) 10%, var(--bg-card)); color: var(--up-ink); }
+.etf-trend-chip--down[aria-pressed='true'] { border-color: var(--down); background: color-mix(in srgb, var(--down) 10%, var(--bg-card)); color: var(--down-ink); }
+.etf-trend-chip--sideways[aria-pressed='true'] { border-color: var(--accent-warm); background: var(--accent-warm-soft); color: var(--warm-ink); }
+.etf-trend-chip--up[aria-pressed='true'] .ui-chip__count { color: var(--up-ink); }
+.etf-trend-chip--down[aria-pressed='true'] .ui-chip__count { color: var(--down-ink); }
+.etf-trend-chip--sideways[aria-pressed='true'] .ui-chip__count { color: var(--warm-ink); }
+.etf-toolbar__count { margin: 0 0 0 auto; color: var(--text-secondary); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.etf-empty { margin-top: 20px; border: 1px dashed var(--border-subtle); border-radius: var(--radius-md); }
+
+/* 分组卡片 */
 .industry-etf-main-section { margin-top: 36px; scroll-margin-top: 76px; }
 .industry-etf-main-header {
   display: flex;
@@ -205,19 +356,20 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 16px;
+  margin-bottom: 4px;
   padding-bottom: 10px;
   border-bottom: 2px solid var(--border-subtle);
 }
 .industry-etf-main-title { margin: 0; font-size: 1.35rem; }
 .industry-etf-main-count { font-size: 0.9rem; color: var(--text-secondary); }
 
-.industry-group-section { margin-top: 24px; scroll-margin-top: 76px; }
+.industry-group-section { margin-top: 20px; scroll-margin-top: 76px; }
 .industry-group-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  overflow: hidden;
+  /* clip 不产生滚动容器，表头才能贴着页面顶栏吸顶 */
+  overflow: clip;
 }
 .industry-group-header {
   display: flex;
@@ -225,11 +377,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 14px 20px;
+  padding: 12px 18px;
   background: var(--system-gray6);
   border-bottom: 1px solid var(--border-subtle);
 }
-.industry-group-title { margin: 0; font-size: 1.1rem; }
+.industry-group-title { margin: 0; font-size: 1.05rem; }
 .industry-group-count {
   font-size: 0.8rem;
   color: var(--text-secondary);
@@ -237,165 +389,251 @@
   padding: 3px 10px;
   border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
-}
-
-.industry-table-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.industry-etf-table {
-  table-layout: fixed;
-  width: 100%;
-  min-width: 1030px;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-.industry-etf-table th {
-  background: var(--system-gray6);
-  color: var(--text-secondary);
-  font-weight: 600;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border-subtle);
-  text-align: left;
-  white-space: nowrap;
-}
-.industry-etf-table td {
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border-subtle);
-  vertical-align: middle;
-  line-height: 1.5;
-}
-.industry-etf-table tbody tr:last-child td { border-bottom: none; }
-.industry-etf-table tbody tr:hover { background: var(--accent-soft); }
-
-.industry-etf-table .etf-code-cell {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
 }
-.industry-etf-table .etf-code-link { color: var(--accent-ink); text-decoration: none; }
-.industry-etf-table .etf-name-cell {
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.industry-etf-table .etf-name-link { color: var(--text-primary); text-decoration: none; }
-.industry-etf-table .etf-code-link:hover,
-.industry-etf-table .etf-name-link:hover,
-.industry-etf-table .etf-ref-link:hover { text-decoration: underline; }
-.industry-etf-table .etf-name-link:hover { color: var(--accent-ink); }
+.etf-section-note { margin: 0; padding: 10px 18px 14px; border-top: 1px solid var(--border-subtle); }
 
-.industry-etf-table .subtheme-list { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
-.industry-etf-table .subtheme-tag {
-  display: inline-block;
-  padding: 3px 8px;
+/* 表格 */
+.etf-table-wrap.ui-table-wrap { border: 0; border-radius: 0; }
+.etf-table { table-layout: fixed; min-width: 960px; font-size: 0.86rem; }
+.etf-table th,
+.etf-table td { padding: 10px 10px; vertical-align: top; }
+.etf-table thead th { padding-top: 8px; padding-bottom: 8px; }
+.etf-table .etf-col-name { width: 150px; }
+.etf-table .etf-col-trend { width: 140px; }
+.etf-table .etf-col-num { width: 76px; }
+.etf-table .etf-col-profile { width: 176px; }
+.etf-table .etf-col-links { width: 112px; }
+
+.etf-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: -4px -6px;
+  padding: 4px 6px;
+  border: 0;
   border-radius: var(--radius-sm);
-  background: var(--bg-primary);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.8rem;
-  line-height: 1.4;
-  white-space: normal;
-  word-break: break-word;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
-.industry-etf-table .subtheme-tag--block { display: block; width: fit-content; white-space: nowrap; }
-.industry-etf-table .etf-remark-cell {
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  line-height: 1.55;
-  word-break: break-word;
-}
-.broad-etf-table .etf-subtheme-cell p { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.55; }
+.etf-sort:hover { background: var(--accent-soft); color: var(--accent-ink); }
+.etf-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.etf-sort__icon { color: var(--text-tertiary); font-size: 0.75rem; }
+th[aria-sort='ascending'] .etf-sort,
+th[aria-sort='descending'] .etf-sort { color: var(--accent-ink); }
+th[aria-sort='ascending'] .etf-sort__icon,
+th[aria-sort='descending'] .etf-sort__icon { color: var(--accent-ink); }
 
-/* 趋势结论：A 股红涨绿跌，对应 --up / --down；震荡用暖黄 */
-.industry-etf-table .etf-trend { font-weight: 700; }
-.industry-etf-table .etf-trend--up { color: var(--up-ink); }
-.industry-etf-table .etf-trend--down { color: var(--down-ink); }
-.industry-etf-table .etf-trend--sideways {
-  color: var(--warm-ink);
-  background: var(--accent-warm-soft);
-  border-radius: 3px;
-  padding: 0 2px;
+.etf-table .etf-c-name { font-weight: 400; white-space: normal; }
+.etf-name-link,
+.etf-name { display: block; color: var(--text-primary); font-weight: 600; line-height: 1.45; text-decoration: none; overflow-wrap: anywhere; }
+.etf-code { display: block; margin-top: 2px; color: var(--text-tertiary); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.etf-code-link { color: inherit; text-decoration: none; }
+.etf-name-link:hover,
+.etf-code-link:hover { color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.etf-trend-cell__main { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.etf-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 9px;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.7;
+  white-space: nowrap;
+  cursor: help;
+}
+.etf-status--up { background: color-mix(in srgb, var(--up) 11%, transparent); color: var(--up-ink); }
+.etf-status--down { background: color-mix(in srgb, var(--down) 12%, transparent); color: var(--down-ink); }
+.etf-status--sideways { background: var(--accent-warm-soft); color: var(--warm-ink); }
+.etf-status--na { border: 1px solid var(--border-subtle); color: var(--text-tertiary); font-weight: 500; }
+.etf-status__glyph { font-weight: 700; }
+.etf-status__hint { color: var(--text-secondary); font-size: 0.76rem; white-space: nowrap; }
+.etf-why { margin-top: 4px; font-size: 0.78rem; }
+.etf-why summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--accent-ink);
+}
+.etf-why summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.etf-why p { margin: 4px 0 6px; color: var(--text-secondary); line-height: 1.55; }
+.etf-why .etf-tech { min-width: 0; }
+.etf-why .etf-tech__chip { gap: 3px; padding: 0 6px; font-size: 0.72rem; white-space: nowrap; }
+@media (min-width: 640px) {
+  .etf-table-wrap.ui-table-wrap--sticky .etf-table tbody tr:hover > th:first-child { background: color-mix(in srgb, var(--accent) 4%, var(--bg-card)); }
 }
 
-.industry-etf-table .etf-ref-link {
-  display: inline-block;
-  max-width: 100%;
+.etf-table .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.etf-c-price { color: var(--text-primary); }
+.etf-chg { font-weight: 600; }
+.etf-date { display: block; color: var(--text-tertiary); font-size: 0.72rem; font-weight: 400; }
+
+.etf-c-profile strong { display: block; font-weight: 600; }
+.etf-profile-text { display: block; color: var(--text-secondary); font-size: 0.8rem; }
+.etf-profile-note {
+  display: -webkit-box;
+  margin-top: 4px;
   overflow: hidden;
+  color: var(--text-tertiary);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.etf-holdings { display: flex; flex-direction: column; gap: 1px; margin: 0; padding: 0; list-style: none; font-size: 0.78rem; line-height: 1.55; }
+.etf-holdings li { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.etf-holdings__label { flex: 1 1 auto; min-width: 0; overflow: hidden; color: var(--text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.etf-holdings__pct { flex: none; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.etf-holdings__more {
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.etf-holdings__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* 研究笔记备注：先写笔记日期，正文弱化，趋势词只加粗不着色（和今天的走势标签区分） */
+.etf-note { color: var(--text-secondary); font-size: 0.8rem; line-height: 1.6; overflow-wrap: anywhere; }
+.etf-note__date {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: help;
+}
+.etf-note__text.is-clamped { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.etf-note .etf-trend { font-weight: 600; color: var(--text-primary); background: none; padding: 0; }
+.etf-note__more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.etf-note__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.etf-links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.etf-ref-link {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 28px;
+  overflow: hidden;
+  color: var(--accent-ink);
+  font-size: 0.8rem;
+  text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--accent-ink);
-  text-decoration: none;
-  font-size: 0.82rem;
-  vertical-align: middle;
 }
-.industry-etf-table .etf-empty-cell { color: var(--text-tertiary); }
+.etf-ref-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.etf-empty-cell { color: var(--text-tertiary); }
 
-/* 列宽：行业/宽基表 代码 / 名称 / 分布 / 技术面 / 备注(自适应) / 参考 / 网格 */
-.industry-etf-table { min-width: 1180px; }
-.industry-etf-table col:nth-child(1) { width: 84px; }
-.industry-etf-table col:nth-child(2) { width: 190px; }
-.industry-etf-table col:nth-child(3) { width: 220px; }
-.industry-etf-table col:nth-child(4) { width: 200px; }
-.industry-etf-table col:nth-child(6) { width: 110px; }
-.industry-etf-table col:nth-child(7) { width: 84px; }
-/* 策略/商品/货币：代码 / 名称 / 类别 / 收盘 / 技术面 / 备注(自适应) / 网格 */
-.other-etf-table { min-width: 1060px; }
-.other-etf-table col:nth-child(3) { width: 150px; }
-.other-etf-table col:nth-child(4) { width: 110px; }
-.other-etf-table col:nth-child(5) { width: 200px; }
-.other-etf-table col:nth-child(6) { width: auto; }
-.other-etf-table col:nth-child(7) { width: 84px; }
-/* 债基：代码 / 名称 / 净值 / 近20日 / 技术面 / 参考 */
-.bond-fund-table { min-width: 860px; }
-.bond-fund-table col:nth-child(2) { width: 260px; }
-.bond-fund-table col:nth-child(3) { width: 140px; }
-.bond-fund-table col:nth-child(4) { width: 100px; }
-.bond-fund-table col:nth-child(5) { width: 200px; }
-.bond-fund-table col:nth-child(6) { width: auto; }
-.industry-etf-table .etf-num-cell { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.industry-etf-table .etf-num-cell small { display: block; color: var(--text-secondary); font-size: .78rem; }
-.industry-etf-table .etf-tech-cell { vertical-align: top; }
-.industry-etf-table td { vertical-align: top; }
-.industry-etf-table .etf-tech { min-width: 0; }
-.industry-etf-table .etf-tech__chip { white-space: nowrap; }
+/* 宽屏：表格不用横滑，表头贴着页面顶栏吸顶 */
+@media (min-width: 640px) {
+  .etf-profile-note { display: none; }
+}
+@media (min-width: 1024px) {
+  .etf-table-wrap.ui-table-wrap { overflow: visible; background: var(--bg-card); }
+  .etf-table { min-width: 0; }
+  .etf-table thead th { top: 56px; }
+  .etf-table-wrap.ui-table-wrap--sticky .etf-table tbody th:first-child { position: static; box-shadow: none; }
+  .etf-table-wrap.ui-table-wrap--sticky .etf-table thead th:first-child { left: auto; box-shadow: none; }
+}
 
-@media (min-width: 1280px) {
-  .industry-etf-table { min-width: 0; }
-  .industry-etf-table th,
-  .industry-etf-table td { padding-right: 10px; padding-left: 10px; }
-  .broad-etf-table col:nth-child(1),
-  .industry-sector-table col:nth-child(1) { width: 72px; }
-  .broad-etf-table col:nth-child(2),
-  .industry-sector-table col:nth-child(2) { width: 148px; }
-  .broad-etf-table col:nth-child(3),
-  .industry-sector-table col:nth-child(3) { width: 140px; }
-  .industry-etf-table .etf-name-cell { overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
-  .broad-etf-table col:nth-child(4),
-  .industry-sector-table col:nth-child(4) { width: 150px; }
-  .broad-etf-table col:nth-child(6),
-  .broad-etf-table col:nth-child(7),
-  .industry-sector-table col:nth-child(6),
-  .industry-sector-table col:nth-child(7) { width: 72px; }
-  .broad-etf-table :is(.etf-ref-cell, .etf-grid-cell, .etf-tech-cell),
-  .industry-sector-table :is(.etf-ref-cell, .etf-grid-cell, .etf-tech-cell) { padding-right: 4px; padding-left: 4px; }
-  .broad-etf-table .etf-ref-link,
-  .industry-sector-table .etf-ref-link { font-size: 0.75rem; }
-  .broad-etf-table .etf-remark-cell,
-  .industry-sector-table .etf-remark-cell { font-size: 0.8rem; }
-  .industry-etf-table .etf-tech__chip { gap: 3px; padding-right: 6px; padding-left: 6px; }
-  .other-etf-table col:nth-child(7),
-  .bond-fund-table col:nth-child(6) { width: 90px; }
+/* 平板：横向滑动，首列（名称）固定 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .etf-table-wrap.ui-table-wrap { box-shadow: none; }
+}
+
+/* 手机：每只基金一张卡片，排序用工具栏里的下拉框 */
+@media (max-width: 639px) {
+  .etf-overview { padding: 16px; }
+  .etf-overview__lead { font-size: 0.95rem; }
+  .etf-overview__grid { grid-template-columns: minmax(0, 1fr); }
+  .etf-howto summary { padding: 0 14px; }
+  .etf-howto dl { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 0 14px 14px; }
+  .etf-howto dd { margin-bottom: 8px; }
+  .etf-search { flex-basis: 100%; }
+  .etf-select { flex: 1 1 140px; min-width: 0; }
+  .etf-select select { flex: 1 1 0; width: 0; min-width: 0; }
+  .etf-toolbar__count { margin-left: 0; flex-basis: 100%; }
+  .industry-group-header { padding: 10px 14px; }
+
+  .etf-table-wrap.ui-table-wrap { overflow: visible; background: none; }
+  .etf-table { display: block; min-width: 0; }
+  .etf-table colgroup,
+  .etf-table thead { display: none; }
+  .etf-table tbody { display: block; }
+  .etf-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name price'
+      'name chg'
+      'trend ret'
+      'profile profile'
+      'note note'
+      'links links';
+    gap: 4px 12px;
+    padding: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .etf-table tbody tr:last-child { border-bottom: 0; }
+  .etf-table-wrap.ui-table-wrap--sticky .etf-table tbody tr > * {
+    position: static;
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .etf-table-wrap.ui-table-wrap--sticky .etf-table tbody tr:hover > * { background: none; }
+  .etf-table .etf-c-name { grid-area: name; }
+  .etf-table .etf-c-trend { grid-area: trend; align-self: start; }
+  .etf-table .etf-c-price { grid-area: price; font-weight: 600; font-size: 0.95rem; }
+  .etf-table .etf-c-price .etf-date { display: inline; margin-left: 4px; }
+  .etf-table .etf-chg:nth-child(4) { grid-area: chg; }
+  .etf-table .etf-chg:nth-child(5) { grid-area: ret; align-self: start; padding-top: 2px; }
+  .etf-table td.etf-chg::before { content: attr(data-label) ' '; color: var(--text-tertiary); font-size: 0.74rem; font-weight: 400; }
+  .etf-table .etf-c-profile { grid-area: profile; margin-top: 6px; }
+  .etf-table .etf-c-profile strong,
+  .etf-table .etf-profile-text { display: inline; margin-right: 6px; }
+  .etf-table .etf-c-note { grid-area: note; }
+  .etf-table .etf-c-note:has(> .etf-empty-cell) { display: none; }
+  .etf-table .etf-c-links { grid-area: links; margin-top: 2px; }
+  .etf-links { flex-direction: row; flex-wrap: wrap; gap: 0 14px; }
+  .etf-ref-link { max-width: 100%; min-height: 32px; }
+  .etf-name-link,
+  .etf-name { font-size: 0.95rem; }
+  .etf-code { display: inline; margin-left: 0; }
+}
+
+@media (pointer: coarse) {
+  .etf-ref-link,
+  .etf-why summary,
+  .etf-groupbars__name { min-height: 36px; }
 }
 
 .etf-other-note { margin: 8px 0 0; font-size: .82rem; color: var(--text-secondary); line-height: 1.6; }
 
-.etf-method ul { margin: 8px 0 0; padding-left: 1.2em; font-size: .88rem; line-height: 1.8; color: var(--text-secondary); }
+.etf-method { padding-bottom: 14px; }
+.etf-method > .industry-group-title { padding: 12px 18px; background: var(--system-gray6); border-bottom: 1px solid var(--border-subtle); }
+.etf-method ul { margin: 8px 0 0; padding: 0 18px 0 calc(18px + 1.2em); font-size: .88rem; line-height: 1.8; color: var(--text-secondary); }
+.etf-method > .etf-other-note { padding: 0 18px; }
 .etf-method strong { color: var(--text-primary); }
-@media (max-width: 720px) { .industry-table-wrapper { box-shadow: inset -12px 0 10px -12px rgba(0,0,0,.25); } .industry-table-wrapper::before { content: '← 左右滑动查看全部列'; display: block; padding: 6px 14px 0; font-size: .75rem; color: var(--text-tertiary); } }
-
-
-/* 清单链接的点击目标；不改变笔记正文排版 */
-.industry-etf-nav__pill { min-height: 32px; }
-.industry-etf-table .etf-ref-link { display: inline-flex; align-items: center; min-height: 32px; }
-
-@media (pointer: coarse) {
-  .industry-etf-nav__pill { min-height: var(--tap); }
-}

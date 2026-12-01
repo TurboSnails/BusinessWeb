@@ -1,211 +1,156 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { ListChecks } from 'lucide-react'
+import React, { useMemo, useRef, useState } from 'react'
+import { ListChecks, SearchX } from 'lucide-react'
 import PageHero from '../components/PageHero'
-import { Page } from '../components/ui'
-import EtfTechCell from '../components/EtfTechCell'
-import { ETF_TECHNICAL_FILE, useEtfTechnical } from '../data/etfTechnical'
-import { OtherEtfList, BondFundList, OTHER_ETFS, BOND_FUNDS } from './EtfOtherList'
+import { EmptyState, Page } from '../components/ui'
+import { ETF_TECHNICAL_FILE, useEtfTechnicalState } from '../data/etfTechnical'
+import { INDUSTRY_GROUPS, TOTAL_ETF_COUNT } from '../data/industryEtf'
 import '../styles/etf-notes.css'
-import BroadEtfList from './BroadEtfList'
-import EtfDocumentRemark from './EtfDocumentRemark'
-import { latestEtfNote } from '../utils/etfJudgment'
-import { BROAD_ETFS } from '../data/broadEtf'
-import { INDUSTRY_GROUPS, TOTAL_ETF_COUNT, internalNoteSlug, type EtfItem } from '../data/industryEtf'
+import EtfListTable from '../features/etf-list/EtfListTable'
+import EtfListToolbar, { type SectionOption } from '../features/etf-list/EtfListToolbar'
+import EtfOverview, { EtfHowToRead } from '../features/etf-list/EtfOverview'
+import {
+  BOND_FUNDS, DEFAULT_FILTERS, OTHER_ETFS, SECTION_BOND, SECTION_BROAD, SECTION_OTHER,
+  buildRows, filterRows, joinTech, matchesQuery, matchesSection, nextSort, sortRows, summarize,
+  type EtfFilters, type EtfView, type SortKey, type SortState, type TrendStatus,
+} from '../features/etf-list/model'
 
-// 该 ETF 自己的研究笔记：笔记 slug 以「代码-」开头（如 159928-consumer-etf-analysis）。
-const etfNoteOf = (item: EtfItem) => latestEtfNote(item.code)
+const ROWS = buildRows()
+const BROAD_COUNT = ROWS.filter(r => r.category === 'broad').length
 
-function Reference({ item }: { item: EtfItem }): JSX.Element {
-  const own = etfNoteOf(item)
-  if (!item.referenceUrl) {
-    return own ? (
-      <Link to={`/notes/${own.slug}`} className="etf-ref-link" title={own.title}>
-        {own.title}
-      </Link>
-    ) : (
-      <span className="etf-empty-cell">—</span>
-    )
-  }
-  const slug = internalNoteSlug(item.referenceUrl)
-  const label = item.referenceTitle || '参考'
-  if (slug) {
-    return (
-      <Link to={`/notes/${slug}`} className="etf-ref-link" title={label}>
-        {label}
-      </Link>
-    )
-  }
+type SectionDef = { id: string; title: string; level: 2 | 3; profileLabel: string; note?: string }
+const TOP_SECTIONS: SectionDef[] = [
+  { id: SECTION_BROAD.id, title: '宽基 ETF 清单', level: 2, profileLabel: '跟踪指数' },
+  { id: SECTION_OTHER.id, title: SECTION_OTHER.name, level: 2, profileLabel: '类别' },
+  {
+    id: SECTION_BOND.id, title: SECTION_BOND.name, level: 2, profileLabel: '类别',
+    note: '净值为实际披露净值（分红再投资口径），按披露日计算，不用估算净值。债基净值走势平滑，RSI 常年偏高，「超买」不等于该卖出，技术指标对债基参考价值有限。',
+  },
+]
+const GROUP_SECTIONS: SectionDef[] = INDUSTRY_GROUPS.map(g => ({ id: g.id, title: g.name, level: 3, profileLabel: '主要持仓' }))
+
+const SECTION_OPTIONS: SectionOption[] = [
+  { value: 'all', label: '全部', count: ROWS.length },
+  { value: SECTION_BROAD.id, label: SECTION_BROAD.name, count: BROAD_COUNT },
+  { value: SECTION_OTHER.id, label: '策略/商品/货币 ETF', count: OTHER_ETFS.length },
+  { value: SECTION_BOND.id, label: SECTION_BOND.name, count: BOND_FUNDS.length },
+  { value: 'industry', label: '行业 ETF（全部）', count: TOTAL_ETF_COUNT },
+  ...INDUSTRY_GROUPS.map(g => ({ value: g.id, label: g.name, count: g.items.length, indent: true })),
+]
+
+/** 概览里点板块名 → 分类筛选值 */
+const groupToSection = (name: string): string =>
+  name === '宽基' ? SECTION_BROAD.id : INDUSTRY_GROUPS.find(g => g.name === name)?.id ?? 'all'
+
+function ListSection({ def, views, sort, onSort, asOf }: {
+  def: SectionDef; views: EtfView[]; sort: SortState; onSort(key: SortKey): void; asOf: string | null
+}): JSX.Element {
+  const Heading = def.level === 2 ? 'h2' : 'h3'
   return (
-    <a href={item.referenceUrl} target="_blank" rel="noopener noreferrer" className="etf-ref-link">
-      {label} ↗
-    </a>
-  )
-}
-
-function NoteCells({ item }: { item: EtfItem }): JSX.Element {
-  // 有研究笔记就点代码/名称直接跳转；优先该 ETF 自己的分析笔记，其次是清单里登记的站内参考。
-  const slug = etfNoteOf(item)?.slug ?? internalNoteSlug(item.referenceUrl)
-  if (!slug) {
-    return (
-      <>
-        <td className="etf-code-cell">{item.code}</td>
-        <td className="etf-name-cell">{item.name}</td>
-      </>
-    )
-  }
-  const to = `/notes/${slug}`
-  return (
-    <>
-      <td className="etf-code-cell">
-        <Link to={to} className="etf-code-link" title="查看分析笔记">
-          {item.code}
-        </Link>
-      </td>
-      <td className="etf-name-cell">
-        <Link to={to} className="etf-name-link" title="查看分析笔记">
-          {item.name}
-        </Link>
-      </td>
-    </>
-  )
-}
-
-// 网格入口：跳到本站网格计算器并带上代码与名称。
-const gridDetailHref = (item: EtfItem) => `/grid-trading?code=${item.code}&name=${encodeURIComponent(item.name)}`
-
-function splitSubTheme(subTheme: string): string[] {
-  if (subTheme.includes('%')) {
-    const list = subTheme.split(/(?<=%)[、\s]*/).map(s => s.trim()).filter(Boolean)
-    if (list.length > 0) return list
-  }
-  return subTheme.includes('、') ? subTheme.split('、').map(s => s.trim()).filter(Boolean) : [subTheme]
-}
-
-function SubThemeCell({ subTheme }: { subTheme: string }): JSX.Element {
-  const items = splitSubTheme(subTheme)
-  if (items.length <= 1) {
-    return (
-      <td className="etf-subtheme-cell">
-        <span className="subtheme-tag">{subTheme}</span>
-      </td>
-    )
-  }
-  return (
-    <td className="etf-subtheme-cell">
-      <div className="subtheme-list">
-        {items.map((text, idx) => (
-          <span key={idx} className="subtheme-tag subtheme-tag--block">
-            {text}
-          </span>
-        ))}
+    <section id={def.id} className="industry-group-section" aria-labelledby={`${def.id}-title`}>
+      <div className="industry-group-card">
+        <div className="industry-group-header">
+          <Heading id={`${def.id}-title`} className="industry-group-title">{def.title}</Heading>
+          <span className="industry-group-count">{views.length} 只</span>
+        </div>
+        <EtfListTable label={def.title} views={views} sort={sort} onSort={onSort} asOf={asOf} profileLabel={def.profileLabel} />
+        {def.note && <p className="etf-other-note etf-section-note">{def.note}</p>}
       </div>
-    </td>
+    </section>
   )
 }
 
 export default function IndustryEtf(): JSX.Element {
-  const tech = useEtfTechnical()
-  const asOf = [...tech.values()][0]?.day.asOf
+  const { map: tech, status, retry } = useEtfTechnicalState()
+  const [filters, setFilters] = useState<EtfFilters>(DEFAULT_FILTERS)
+  const [sort, setSort] = useState<SortState>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+
+  const views = useMemo(() => joinTech(ROWS, tech), [tech])
+  const summary = useMemo(() => summarize(views), [views])
+  const visible = useMemo(() => sortRows(filterRows(views, filters), sort), [views, filters, sort])
+  const trendCounts = useMemo(() => {
+    const base = views.filter(v => matchesSection(v, filters.section) && matchesQuery(v, filters.q))
+    const n = (s: TrendStatus) => base.filter(v => v.trend.status === s).length
+    return { all: base.length, up: n('up'), sideways: n('sideways'), down: n('down'), na: n('na') }
+  }, [views, filters.section, filters.q])
+
+  const bySection = (id: string) => visible.filter(v => v.sectionId === id)
+  const onHeaderSort = (key: SortKey) => setSort(cur => nextSort(cur, key))
+  const pickGroup = (name: string) => {
+    setFilters(f => ({ ...f, section: groupToSection(name) }))
+    listRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'start' })
+  }
+  const groupViews = GROUP_SECTIONS.map(def => ({ def, rows: bySection(def.id) })).filter(g => g.rows.length > 0)
+  const industryShown = groupViews.reduce((s, g) => s + g.rows.length, 0)
+
   return (
     <Page className="industry-etf-page">
       <PageHero
         icon={<ListChecks size={22} />}
         title="ETF 与债券基金清单"
-        subtitle={`${BROAD_ETFS.length} 类宽基；${OTHER_ETFS.length} 只策略、商品与货币 ETF；${BOND_FUNDS.length} 只债券基金（场外）；${INDUSTRY_GROUPS.length} 个行业组，共 ${TOTAL_ETF_COUNT} 只行业 ETF。宽基、因子与主题的流派说明请看「ETF 流派地图」。${asOf ? `技术面按 ${asOf} 收盘（场外基金按实际披露净值日）计算。` : ''}`}
+        subtitle={`${BROAD_COUNT} 类宽基；${OTHER_ETFS.length} 只策略、商品与货币 ETF；${BOND_FUNDS.length} 只债券基金（场外）；${INDUSTRY_GROUPS.length} 个行业组，共 ${TOTAL_ETF_COUNT} 只行业 ETF。价格、涨跌和走势每个交易日收盘后自动更新；宽基、因子与主题的流派说明请看「ETF 流派地图」。`}
       />
       <p className="industry-etf-disclaimer" role="note">本页为公开资料整理与个人研究记录，不构成投资建议；ETF 价格会波动，决策请自行判断并承担风险。</p>
-      <div>
-        <nav className="industry-etf-nav" aria-label="行业目录">
-          <div className="industry-etf-nav__group">
-            <span className="industry-etf-nav__group-label">一级分类：</span>
-            <a href="#broad-etf" className="industry-etf-nav__pill industry-etf-nav__pill--primary"><span>宽基 ETF</span><span className="industry-etf-nav__count">{BROAD_ETFS.length}</span></a>
-            <a href="#other-etf" className="industry-etf-nav__pill industry-etf-nav__pill--primary"><span>策略/商品/货币 ETF</span><span className="industry-etf-nav__count">{OTHER_ETFS.length}</span></a>
-            <a href="#bond-fund" className="industry-etf-nav__pill industry-etf-nav__pill--primary"><span>债券基金（场外）</span><span className="industry-etf-nav__count">{BOND_FUNDS.length}</span></a>
-            <a href="#industry-etf" className="industry-etf-nav__pill industry-etf-nav__pill--primary"><span>行业 ETF</span><span className="industry-etf-nav__count">{TOTAL_ETF_COUNT}</span></a>
-          </div>
-          <div className="industry-etf-nav__subgroup" aria-label="行业 ETF 二级分类">
-            <span className="industry-etf-nav__group-label">行业 ETF 二级分类：</span>
-            {INDUSTRY_GROUPS.map(g => (
-              <a key={g.id} href={`#${g.id}`} className="industry-etf-nav__pill">
-                <span>{g.name}</span>
-                <span className="industry-etf-nav__count">{g.items.length}</span>
-              </a>
-            ))}
-          </div>
-        </nav>
+
+      <EtfOverview summary={summary} status={status} onRetry={retry} onPickGroup={pickGroup} />
+      <EtfHowToRead />
+
+      <div ref={listRef} className="etf-list-anchor">
+        <EtfListToolbar
+          filters={filters}
+          onChange={setFilters}
+          sort={sort}
+          onSort={setSort}
+          sections={SECTION_OPTIONS}
+          trendCounts={trendCounts}
+          shown={visible.length}
+          total={views.length}
+        />
       </div>
 
-      <BroadEtfList tech={tech} />
-      <OtherEtfList tech={tech} />
-      <BondFundList tech={tech} />
-
-      <section id="industry-etf" className="industry-etf-main-section" aria-labelledby="industry-etf-main-title">
-        <div className="industry-etf-main-header">
-          <h2 id="industry-etf-main-title" className="industry-etf-main-title">
-            行业 ETF
-          </h2>
-          <span className="industry-etf-main-count">{INDUSTRY_GROUPS.length} 个二级行业组 · 共 {TOTAL_ETF_COUNT} 只 ETF</span>
+      {visible.length === 0 && (
+        <div className="etf-empty">
+          <EmptyState
+            icon={<SearchX size={28} />}
+            title="没有符合条件的基金"
+            action={<button type="button" className="etf-linkbtn" onClick={() => { setFilters(DEFAULT_FILTERS); setSort(null) }}>清除筛选</button>}
+          >
+            换个关键词，或把走势、分类改回「全部」试试。
+          </EmptyState>
         </div>
+      )}
 
-        {INDUSTRY_GROUPS.map(group => (
-          <section key={group.id} id={group.id} className="industry-group-section" aria-labelledby={`${group.id}-title`}>
-            <div className="industry-group-card">
-              <div className="industry-group-header">
-                <h3 id={`${group.id}-title`} className="industry-group-title">
-                  {group.name}
-                </h3>
-                <span className="industry-group-count">{group.items.length} 只 ETF</span>
-              </div>
-            <div className="industry-table-wrapper" role="region" aria-label={`${group.name} ETF 表格`} tabIndex={0}>
-              <table className="report-table industry-etf-table industry-sector-table">
-                <colgroup>
-                  <col /><col /><col /><col /><col /><col /><col />
-                </colgroup>
-                <thead>
-                  <tr>
-                    <th>代码</th>
-                    <th>名称</th>
-                    <th>行业分布</th>
-                    <th>技术面</th>
-                    <th>备注</th>
-                    <th>参考</th>
-                    <th>网格</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {group.items.map(item => (
-                    <tr key={`${item.code}-${item.name}`}>
-                      <NoteCells item={item} />
-                      <SubThemeCell subTheme={item.subTheme} />
-                      <td className="etf-tech-cell"><EtfTechCell rec={tech.get(item.code)} /></td>
-                      <td className="etf-remark-cell"><EtfDocumentRemark code={item.code} /></td>
-                      <td className="etf-ref-cell">
-                        <Reference item={item} />
-                      </td>
-                      <td className="etf-grid-cell">
-                        <Link to={gridDetailHref(item)} className="etf-ref-link" title="打开网格交易计算器并带入该 ETF">
-                          行情·网格
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+      {TOP_SECTIONS.map(def => {
+        const rows = bySection(def.id)
+        return rows.length > 0 ? <ListSection key={def.id} def={def} views={rows} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} /> : null
+      })}
+
+      {groupViews.length > 0 && (
+        <section id="industry-etf" className="industry-etf-main-section" aria-labelledby="industry-etf-main-title">
+          <div className="industry-etf-main-header">
+            <h2 id="industry-etf-main-title" className="industry-etf-main-title">行业 ETF</h2>
+            <span className="industry-etf-main-count">
+              {industryShown === TOTAL_ETF_COUNT
+                ? `${INDUSTRY_GROUPS.length} 个二级行业组 · 共 ${TOTAL_ETF_COUNT} 只 ETF`
+                : `显示 ${groupViews.length} 个行业组 · ${industryShown} / ${TOTAL_ETF_COUNT} 只 ETF`}
+            </span>
           </div>
+          {groupViews.map(({ def, rows }) => (
+            <ListSection key={def.id} def={def} views={rows} sort={sort} onSort={onHeaderSort} asOf={summary.asOf} />
+          ))}
         </section>
-      ))}
-      </section>
+      )}
 
       <section id="etf-method" className="industry-group-section" aria-labelledby="etf-method-title">
         <div className="industry-group-card etf-method">
           <h2 id="etf-method-title" className="industry-group-title">指标依据</h2>
           <ul>
+            <li><strong>走势标签</strong>：周线均线多头且日线不是空头为「上升趋势」；周线均线空头且日线不是多头为「下降趋势」；其余为「震荡」。日线与周线方向不一致时，另标「短期转强 / 转弱 / 回调 / 反弹」。货币 ETF 不判断。</li>
             <li><strong>均线</strong>：收盘价 &gt; MA5 &gt; MA10 &gt; MA20 为多头，反之为空头，其余为震荡；K 线不足 20 根不判断。</li>
             <li><strong>MACD</strong>：DIF = EMA12 − EMA26，DEA = EMA9(DIF)，柱 = 2 × (DIF − DEA)；DIF 在 DEA 之上为偏多，之下为偏空。</li>
             <li><strong>RSI</strong>：Wilder 14 周期；≥70 超买，≤30 超卖。债基净值走势平滑，RSI 常年偏高，参考价值有限。</li>
             <li><strong>周线、月线</strong>：由日线聚合，周线按周五收盘完成，月线本月未结束时随行情变化，悬停标签可看是否已完成。</li>
+            <li><strong>近 20 日</strong>：最近 20 个交易日的收盘价涨跌幅；板块平均为该组 ETF 的简单平均。</li>
             <li><strong>数据来源</strong>：ETF 为腾讯行情前复权日线（无复权数据时用不复权）；场外债基为天天基金披露净值，按实际披露日计算，不用估算净值。</li>
           </ul>
           <p className="etf-other-note">技术指标只描述价格走势，不判断估值高低，也不构成投资建议。<a href={`${import.meta.env.BASE_URL}data/${ETF_TECHNICAL_FILE}`} target="_blank" rel="noopener noreferrer">查看行情复算数据 ↗</a></p>

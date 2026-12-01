@@ -1,9 +1,11 @@
 import React from 'react'
-import { cleanup, render, screen, within, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import IndustryEtf from './IndustryEtf'
+import { clearEtfTechnicalCache, type EtfTechRecord, type TechPeriod } from '../data/etfTechnical'
 
+beforeEach(() => clearEtfTechnicalCache())
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 const renderPage = () => render(<MemoryRouter><IndustryEtf /></MemoryRouter>)
 
@@ -36,15 +38,17 @@ describe('IndustryEtf', () => {
     expect(within(row).getByText('沪深300')).toBeTruthy()
     expect(within(section).queryByRole('columnheader', { name: /费用/ })).toBeNull()
     expect(within(section).queryByRole('columnheader', { name: '选择理由' })).toBeNull()
-    expect(within(section).getByRole('columnheader', { name: '备注' })).toBeTruthy()
-    await waitFor(() => expect(row.textContent).toContain('2026-10-14 收盘｜短期震荡偏强；这是最新文档判断。'))
+    expect(within(section).getByRole('columnheader', { name: '研究笔记' })).toBeTruthy()
+    // 笔记判断前面写清笔记日期和距今天数，避免当成今天的看法
+    await waitFor(() => expect(row.textContent).toMatch(/10-14 笔记( · \d+ 天前)?短期震荡偏强；这是最新文档判断。/))
+    expect(within(row).getByTitle(/数据基准是 2026-10-14 收盘/)).toBeTruthy()
     expect(row.textContent).not.toContain('与510310')
     expect(row.textContent).not.toContain('不应显示后续章节判断')
     expect(within(row).getByRole('link', { name: '分析报告' }).getAttribute('href')).toBe('/notes/510300-csi300-etf-analysis')
     expect(within(row).getByRole('link', { name: '510300' }).getAttribute('href')).toBe('/notes/510300-csi300-etf-analysis')
     for (const row of rows) {
       expect(within(row).getByRole('link', { name: '基金档案 ↗' }).getAttribute('href')).toMatch(/^https:\/\/fundf10.eastmoney.com/)
-      expect(within(row).getByRole('link', { name: '行情·网格' }).getAttribute('href')).toContain(`code=${row.firstElementChild!.textContent}`)
+      expect(within(row).getByRole('link', { name: '行情·网格' }).getAttribute('href')).toContain(`code=${row.querySelector('.etf-code')!.textContent}`)
     }
   })
 
@@ -127,5 +131,125 @@ describe('IndustryEtf', () => {
       expect(a.getAttribute('target')).toBe('_blank')
       expect(a.getAttribute('rel')).toBe('noopener noreferrer')
     }
+  })
+})
+
+// ---------- 概览、走势标签、排序与筛选（用一份假行情） ----------
+
+type Ma = TechPeriod['ma']
+const period = (ma: Ma): TechPeriod => ({
+  asOf: '2026-11-30', complete: true, count: 200, ma, macd: '偏多', dif: 0.1, dea: 0, histogram: 0.2, rsi: 55, rsiState: '中性',
+})
+const techRec = (code: string, kind: EtfTechRecord['kind'], day: Ma, week: Ma, changePct: number, ret20: number): EtfTechRecord => ({
+  code, name: `行情名${code}`, kind, asOf: '2026-11-30', retrievedAt: '2026-11-30T08:00:00Z', priceSeries: 'qfqday',
+  close: 1.234, previousClose: 1.2, changePct, return20SessionsPct: ret20,
+  day: period(day), week: period(week), month: period('震荡'),
+})
+const TECH: EtfTechRecord[] = [
+  techRec('510300', '宽基', '多头', '多头', 1.5, 6),
+  techRec('159593', '宽基', '震荡', '空头', -2.25, -4),
+  techRec('510500', '宽基', '多头', '震荡', 0.3, 2),
+  techRec('588200', '行业', '震荡', '震荡', 5.08, 22.4),
+  techRec('511880', '货币', '多头', '多头', 0.01, 0.1),
+  techRec('000015', '债基', '空头', '震荡', 0.07, -0.04),
+]
+const rowOf = (code: string) => screen.getAllByText(code).map(el => el.closest('tr')).find(Boolean)!
+const stubData = () => vi.stubGlobal('fetch', vi.fn(async (url: string) => ({
+  ok: true,
+  text: async () => (url.includes('etf-technical-latest.json') ? JSON.stringify({ asOf: '2026-11-30', records: TECH }) : ''),
+})))
+
+describe('IndustryEtf 概览与交互', () => {
+  it('页顶概览：按走势计数（不计货币 ETF 和债基），写明数据日和板块强弱', async () => {
+    stubData()
+    renderPage()
+    const overview = await screen.findByRole('region', { name: '今天一眼看' })
+    expect(overview.textContent).toContain('数据截至 2026-11-30 收盘')
+    expect(overview.textContent).toMatch(/4 只场内 ETF 里，1 只处在上升趋势，2 只在震荡，1 只处在下降趋势/)
+    expect(overview.textContent).toContain('3 只上涨、1 只下跌')
+    expect(within(overview).getByRole('img', { name: '上升趋势 1 只，震荡 2 只，下降趋势 1 只' })).toBeTruthy()
+    // 板块平均：TMT +22.4% 在前，宽基 (6 − 4 + 2) / 3 ≈ +1.3%
+    const groups = within(overview).getAllByRole('button').map(b => b.textContent)
+    expect(groups).toEqual(['TMT科技', '宽基'])
+    expect(overview.textContent).toContain('+1.3%')
+    expect(overview.textContent).toContain('不是买卖建议')
+  })
+
+  it('每只 ETF 一个走势标签，带依据；价格与涨跌右对齐着色', async () => {
+    stubData()
+    renderPage()
+    await screen.findAllByText('510300')
+    const row = rowOf('510300')
+    await waitFor(() => expect(within(row).getByText('上升趋势')).toBeTruthy())
+    expect(within(row).getByText('上升趋势').closest('.etf-status')!.getAttribute('title')).toContain('周线：均线向上排开')
+    expect(within(row).getByText('为什么')).toBeTruthy()
+    const change = within(row).getByText('+1.50%')
+    expect(change.className).toContain('etf-chg--up')
+    expect(change.className).toContain('num')
+    const down = rowOf('159593')
+    expect(within(down).getByText('下降趋势')).toBeTruthy()
+    expect(within(down).getByText('−2.25%').className).toContain('etf-chg--down')
+    const mid = rowOf('510500')
+    expect(mid.querySelector('.etf-status')!.textContent).toBe('→震荡')
+    expect(within(mid).getByText('短期转强')).toBeTruthy()
+    expect(within(rowOf('511880')).getByText('现金类')).toBeTruthy()
+  })
+
+  it('点表头按近 20 日排序：aria-sort 依次为降序、升序、默认；各分组内排序', async () => {
+    stubData()
+    renderPage()
+    const section = screen.getByRole('heading', { name: '宽基 ETF 清单' }).closest('section')!
+    await within(section).findByText('上升趋势')
+    const header = within(section).getByRole('button', { name: /近 20 日/ }).closest('th')!
+    expect(header.getAttribute('aria-sort')).toBe('none')
+    const codes = () => within(section).getAllByRole('row').slice(1).map(r => r.querySelector('.etf-code')!.textContent)
+    fireEvent.click(within(header).getByRole('button'))
+    expect(header.getAttribute('aria-sort')).toBe('descending')
+    expect(codes().slice(0, 3)).toEqual(['510300', '510500', '159593'])
+    // 没行情的排在最后
+    expect(codes()).toHaveLength(10)
+    fireEvent.click(within(header).getByRole('button'))
+    expect(header.getAttribute('aria-sort')).toBe('ascending')
+    expect(codes().slice(0, 3)).toEqual(['159593', '510500', '510300'])
+    fireEvent.click(within(header).getByRole('button'))
+    expect(header.getAttribute('aria-sort')).toBe('none')
+    expect(codes()[0]).toBe('510300')
+    expect(codes()[1]).toBe('159593')
+    // 表头是可聚焦的按钮（键盘可用）
+    expect(within(header).getByRole('button').tagName).toBe('BUTTON')
+  })
+
+  it('搜索、分类和走势筛选可叠加，可一键重置；没有结果时给出提示', async () => {
+    stubData()
+    renderPage()
+    await screen.findAllByText('上升趋势')
+    const search = screen.getByRole('searchbox', { name: '搜索 ETF 代码、名称或行业' })
+    fireEvent.change(search, { target: { value: '510300' } })
+    expect(screen.getAllByRole('row').filter(r => r.closest('tbody'))).toHaveLength(1)
+    expect(screen.getByText(/显示 1 \/ 79 只/)).toBeTruthy()
+    fireEvent.change(search, { target: { value: '' } })
+
+    fireEvent.click(screen.getByRole('button', { name: /^下降趋势/ }))
+    const rows = screen.getAllByRole('row').filter(r => r.closest('tbody'))
+    expect(rows.map(r => r.querySelector('.etf-code')!.textContent)).toEqual(['159593'])
+
+    fireEvent.click(screen.getByRole('button', { name: /^全部/ }))
+    fireEvent.change(screen.getByRole('combobox', { name: '分类' }), { target: { value: 'ETF-01_TMT科技' } })
+    expect(screen.getAllByRole('row').filter(r => r.closest('tbody'))).toHaveLength(16)
+    expect(screen.queryByRole('heading', { name: '宽基 ETF 清单' })).toBeNull()
+
+    fireEvent.change(search, { target: { value: '查无此基' } })
+    expect(screen.getByText('没有符合条件的基金')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '清除筛选' }))
+    expect(screen.getAllByRole('row').filter(r => r.closest('tbody'))).toHaveLength(79)
+  })
+
+  it('概览里点板块名，按该板块筛选', async () => {
+    stubData()
+    renderPage()
+    const overview = await screen.findByRole('region', { name: '今天一眼看' })
+    fireEvent.click(within(overview).getByRole('button', { name: '宽基' }))
+    expect((screen.getByRole('combobox', { name: '分类' }) as HTMLSelectElement).value).toBe('broad-etf')
+    expect(screen.getAllByRole('row').filter(r => r.closest('tbody'))).toHaveLength(10)
   })
 })
