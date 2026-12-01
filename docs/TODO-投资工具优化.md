@@ -3,6 +3,10 @@
 来源：2026-10-07 对 Gemini 的网站优化建议做职业投资人视角筛选，并按体验审查补充。
 筛选标准：能否在情绪冲动时改变决策；数据维护成本是否低；是否符合“不盯盘、不预测”。
 
+## 待用户处理（会话里提醒）
+
+- [ ] **因子锁箱确认缺原始财报快照**（2026-12-01 登记）：L-038 / L-043（A 股）、L-045（港股）的锁箱确认，卡在本机 `datapack status` 三个冻结文件 MISMATCH——`factor-data/cn/fin_pit.parquet`、`factor-data/cn/shares_pit.parquet`、`factor-data/hk/fin_pit.parquet`（本机 11-27 重新下载，原快照在用户家里那台电脑）。**用户要做的**：在家里那台电脑的仓库里先跑 `cd research-py && uv run python -m factorlab.datapack status` 确认三个文件是 OK，再 `uv run python -m factorlab.datapack pack --out ~/factorlab-datapack.tar`，把包拷到这台 Mac；或者直接在那台电脑上按 RUNBOOK 跑确认。拿到后：`datapack unpack --force` → `datapack status` 全 OK → 补 A 股行情到 2026-11-30 之后（`cn_update`，不重建 fin_pit）、港股 `hk fetch --refresh` → 解封确认 → 写 LEDGER、因子实验室页面与更新说明。11-30 锁箱窗口已结束，行情这一项随时可补。备选（用户不提供原包时）：解封前写 CLARIFY 改用本机快照重新登记哈希，结论标「快照重建」。
+
 ## 投资模块专业审计后续（2026-11-30 登记）
 
 来源：2026-11-30 四路只读审计（估值体系、宏观与仓位信号、数据层、研究流程与信息架构）。已完成的两批见文末「已完成」；其余按顺序做。每项写明要改的文件和验收标准。
@@ -484,7 +488,7 @@
 - [x] **A 股行情增量更新**（2026-11-27 完成，模块名改为 `factorlab.sources.cn_update`，不改后台下载在用的 `cn.py`：合成数据写入真实缓存后跑真实 `build_cn`，截尾再增量，逐列一致，含除权日落在新增区间、跨月末两种情况；3 只真实股票联网演练一致；全市场增量等本机行情下完再跑）`factorlab.sources.cn update`：只补最后一个交易日之后的行情与复权因子，不动 `fin_pit.parquet`（PREREG 冻结了它的 sha256）；用合成数据测「增量 = 全量重建」。**12 月锁箱确认前必须完成**（现在只能 `cn fetch --refresh` 全量重下，要几个小时）。
 - [x] **前推记录脚本**（2026-11-27 完成：`factorlab.forward run|status|holm`，运行前核对 3 个候选的源码 / 参数 / 配置哈希与预注册逐位一致；`RUNBOOK.md` 写好 7 步与不可回头点；尚未在真实行情上跑，等 12 月）`factorlab.forward run --market cn`：3 个候选从 2026-12 起按月记账（K1/K2 判主口径、K3 判等权），写 `docs/research/factorlab-confirm-2026Q4/forward.json`，连续 24 个月 t < −1 撤下；同时写 12 月确认的逐步操作清单 `RUNBOOK.md`（核对冻结哈希 → 增量补行情 → 解封 2026Q4 → 逐个确认一次 → Holm → 按三档判定 → 更新 LEDGER 与页面）。
 - [x] **多重检验总报告**（2026-11-27 完成并上线：A 股 t≥2 实际 8 个对运气 0–4，但 A 股 PBO 0.64、三个候选 DSR 0.66–0.71 都低于 0.95）`factorlab.multiple`：按收益相关聚类算有效试验数，3 个候选的 DSR，CSCV 的 PBO，「靠运气能过 t≥2 的有几个」；写 `docs/research/factorlab/MULTIPLE-TESTING.md`，并在因子实验室页面加「试了这么多次，会不会是运气」一节。
-- [ ] 2026-12 上旬：按 RUNBOOK 做 A 股锁箱确认（每个候选只确认一次），结果写 L-038、页面与更新说明。**同批加入 L-043**（cn_multi4，K4 按整批 4 个做 Holm）；**港股同时确认 L-045**（hk_vqs52，先 `hk fetch --refresh` 全量重下日线，不重建 fin_pit；步骤见 RUNBOOK 附录）。
+- [ ] 2026-12 上旬（**卡在原始财报快照，见文首「待用户处理」**）：按 RUNBOOK 做 A 股锁箱确认（每个候选只确认一次），结果写 L-038、页面与更新说明。**同批加入 L-043**（cn_multi4，K4 按整批 4 个做 Holm）；**港股同时确认 L-045**（hk_vqs52，先 `hk fetch --refresh` 全量重下日线，不重建 fin_pit；步骤见 RUNBOOK 附录）。
 - [ ] 2026-12 上旬（A 股锁箱解封后）：L-047 跌停潮防守用 2023-11 至 2026-11 的留出数据只读一次（含 2024 年初微盘股踩踏），同时补算预注册报告项 2（触发后大盘与小盘的差别）、报告项 4（两融余额）。
 - [ ] 2027-01：写 L-044 预注册（R9 美国：4 因子等权组合、低特质波动、高盈利收益率〔标「部分泄露」〕、净回购），解封 us_kf 2027Q1 批次；高经营盈利、低投资、动量只进前推记录。
 - [ ] R16 盈余公告窗口收益（EAR）：等 12 月确认结束、冻结解除后，给财报提供方加公告日字段再测。
