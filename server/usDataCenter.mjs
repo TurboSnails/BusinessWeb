@@ -351,9 +351,15 @@ function cboeVolume(html, name) {
   return match ? { callVolume: Number(match[1]), putVolume: Number(match[2]) } : null
 }
 
+/**
+ * Cboe 历史日页面（RSC 数据）→ { date, total, equity, index }，每项含比率与看跌 / 看涨成交张数。
+ * 没有选中日期，或页面明确写着当天没有数据（optionsData: null，休市日、尚未发布）时返回 null；
+ * 有数据但比率与成交量对不上时抛错。scripts/cboe-putcall-daily.mjs 的长历史补档也用它。
+ */
 export function parseCboeDaily(html) {
+  if (typeof html !== 'string') return null
   const date = html.match(/\\?"selectedDate\\?":\\?"(\d{4}-\d{2}-\d{2})/)?.[1]
-  if (!date || typeof html !== 'string') return null
+  if (!date || /\\?"optionsData\\?":null/.test(html)) return null
   const definitions = [
     ['total', 'TOTAL PUT/CALL RATIO', 'SUM OF ALL PRODUCTS'],
     ['equity', 'EQUITY PUT/CALL RATIO', 'EQUITY OPTIONS'],
@@ -383,12 +389,19 @@ function recentWeekdays(count, now = new Date()) {
   return dates
 }
 
+/** 取一天的 Cboe 日页面并解析；网络 / HTTP 错误照常抛出，没有数据返回 null。 */
+export async function fetchCboeDailyStats(date, timeoutMs = 12_000) {
+  const html = await (await upstream(`${CBOE_DAILY}?dt=${date}`, { headers: BROWSER_HEADERS }, timeoutMs)).text()
+  return parseCboeDaily(html)
+}
+
+export { CBOE_DAILY }
+
 async function handlePutCall() {
   const dates = recentWeekdays(CBOE_DAYS)
   const cboePromise = mapPool(dates, CBOE_CONCURRENCY, async date => {
     try {
-      const html = await (await upstream(`${CBOE_DAILY}?dt=${date}`, { headers: BROWSER_HEADERS }, 12_000)).text()
-      return parseCboeDaily(html)
+      return await fetchCboeDailyStats(date)
     } catch {
       return null
     }

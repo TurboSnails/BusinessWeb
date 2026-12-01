@@ -3,6 +3,7 @@
 // 允许滞后与巡检 THRESHOLDS / 各文件专门检查一致：美股日频 3 个交易日；新闻 2 天；存储芯片 7 天；
 // FINRA 暗池周度按最新一周的周一 38 天；财报前瞻 3 天；组合价格 5 天。
 // 载荷里的字符串 source（说明文字）改名 sourceNote，与外壳 source 数组区分；读取方读 sourceNote。
+import { serializeDailyFile } from '../cboe-putcall.mjs'
 import { isoDay, maxIsoDate, src } from './common.mjs'
 
 /** 失败 / 缺失占比超过它算 partial（与 ../dataset-specs.mjs 的 PARTIAL_SHARE、巡检 staleShare 一致；不反向引用以免循环导入） */
@@ -282,7 +283,35 @@ const factorlabSpec = {
   }),
 }
 
+// ---------------------------------------------------------------- Cboe 看跌 / 看涨比长历史（us-data-center-daily.yml）
+
+const cboePutCallDailySpec = {
+  // 1995 年起逐日；纽约收盘后与次日早上各追加一次。最近 5 个交易日里有登记为缺失的日子时 partial
+  ...usDailyBase, currency: null,
+  // rows 每行一条，逐日追加时 diff 只多一行
+  serialize: serializeDailyFile,
+  units: {
+    'rows[][1]': '倍（总量：看跌成交张数 ÷ 看涨成交张数）', 'rows[][2]': '倍（股票期权）', 'rows[][3]': '倍（指数期权）',
+    'rows[][4..9]': '张（期权合约，看跌 / 看涨成交量：总量、股票、指数）',
+  },
+  derive(body) {
+    const rows = Array.isArray(body?.rows) ? body.rows : []
+    const recent = rows.slice(-5).map(r => r?.[0])
+    const since = recent[0] ?? null
+    const missing = Array.isArray(body?.missing) ? body.missing : []
+    return {
+      asOf: isoDay(rows.at(-1)?.[0]),
+      source: [
+        src('cboe-volume-put-call-archive', 'https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/', null),
+        src('cboe-daily-market-statistics', 'https://www.cboe.com/markets/us/options/market-statistics/daily/', null),
+      ],
+      status: since && missing.some(d => d >= since) ? 'partial' : 'complete',
+    }
+  },
+}
+
 export const exact = {
+  'cboe-putcall-daily.json': cboePutCallDailySpec,
   'us-analyst-ratings.json': analystRatingsSpec,
   'us-insider-trades.json': insiderTradesSpec,
   'us-trending.json': trendingSpec,

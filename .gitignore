@@ -75,3 +75,6 @@ data-raw/gsr-vix/raw/
 data-raw/bofa-css/raw/
 docs/research/dead-cat-bounce-us-2026-11-30/events*.csv
 docs/research/dead-cat-bounce-us-2026-11-30/*.quick.*
+
+# Cboe 看跌看涨比补档进度与旧下载表原文（scripts/cboe-putcall-daily.mjs --backfill），产物是 public/data/cboe-putcall-daily.json
+data-raw/cboe-putcall/

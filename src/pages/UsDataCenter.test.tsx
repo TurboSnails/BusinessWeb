@@ -103,14 +103,13 @@ describe('美股数据中心', () => {
     expect(locationSearch).toBe('?tab=ipo')
   })
 
-  it('看跌看涨页叠加 SPY，并披露来源与旧下载表限制', async () => {
+  it('看跌看涨页叠加 SPY、披露来源；长历史读不到时仍用现取的几周，逐日表默认可见', async () => {
     renderPage('/invest/us-data?tab=putcall')
     expect(await screen.findByRole('img', { name: /每日看跌看涨比/ })).toBeTruthy()
-    expect(screen.getByText('股票期权', { selector: 'li' })).toBeTruthy()
-    expect(screen.getByText(/SPY 起点=100/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: '股票期权' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('button', { name: 'SPY' }).getAttribute('aria-pressed')).toBe('true')
     expect(screen.getByRole('link', { name: /Cboe 每日期权市场统计/ }).getAttribute('href')).toContain('cboe.com')
-    expect(screen.getByText(/旧下载表停在 2019 年/)).toBeTruthy()
-    fireEvent.click(screen.getByText('查看逐日数值'))
+    expect(await screen.findByText(/长历史文件暂时没读到/)).toBeTruthy()
     expect(screen.getByRole('table', { name: '逐日看跌看涨比与 SPY 收盘价' }).textContent).toContain('2026-11-27')
   })
 

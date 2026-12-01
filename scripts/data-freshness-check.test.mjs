@@ -88,6 +88,7 @@ function healthyFiles(day = '2026-11-13') {
     'public/data/us-insider-trades.json': { schemaVersion: 1, asOf: day, sections: { clusters: { ok: true, rows: [] }, buys: { ok: true, rows: [] }, sells: { ok: true, rows: [] } } },
     'public/data/us-analyst-ratings.json': { schemaVersion: 1, asOf: day, rows: [] },
     'public/data/us-trending.json': { schemaVersion: 1, asOf: day, sources: { yahoo: { ok: true, rows: [] }, stocktwits: { ok: false, blocked: true, rows: [] } } },
+    'public/data/cboe-putcall-daily.json': { schemaVersion: 1, asOf: day, rows: [[day, 0.9, 0.6, 1.2]] },
     'public/data/dcf-prefill.json': { riskFree: { cn: { date: '2026-11-11', label: '中国10年期国债' } }, issues: [], items: [{ m: 'cn', c: '000001', pxDate: day }] },
     'public/data/finra-short-volume.json': { schemaVersion: 1, asOf: day, dates: [day], rows: [] },
     'public/data/finra-ats-weekly.json': { schemaVersion: 1, latestWeek: '2026-10-26', weeks: ['2026-10-26'], rows: [] },
