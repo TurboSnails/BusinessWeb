@@ -1,0 +1,15 @@
+{
+ "study": "L-122 第二实现",
+ "fields": 9111,
+ "maxAbs": 4.997278146845474e-10,
+ "worst": "q1.W2023.159901.L.annual",
+ "mismatches": 0,
+ "mismatchSample": [],
+ "listMismatch": [],
+ "lists": {
+  "reSel": 26,
+  "2023-01-01": 22,
+  "2024-01-01": 22,
+  "2024-07-01": 16
+ }
+}
