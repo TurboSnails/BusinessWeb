@@ -46,6 +46,7 @@ import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
+import StaleScoringStudy from '../features/strategy-lab/StaleScoringStudy'
 import TierBufferStudy from '../features/strategy-lab/TierBufferStudy'
 import ExecutionAuditCnStudy from '../features/strategy-lab/ExecutionAuditCnStudy'
 import CrossMarketComboStudy from '../features/strategy-lab/CrossMarketComboStudy'
@@ -168,6 +169,7 @@ export const LAB_STUDIES: LabStudy[] = [
   { id: 'lab-late-warning', tab: 'late', group: 'signal', title: '牛市后期多维预警', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '利差走阔、VIX 放大、新高变少、防守轮动、大盘停滞，7 种写法都不通过：这些现象多在回调开始后才凑齐。', Component: LateWarningStudy },
   { id: 'lab-divergent-late-cycle', tab: 'late', group: 'signal', title: '牛市后期 / 过热 / 预警反过来用：发散再研究', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '把预警反过来用：裂缝不亮、趋势向上时满仓，年化 10.55%；再加「破位且裂缝 ≥ 3 时降到三成」10.25%；都没超过持有标普的 11.09%（回撤 −25.3% 对 −49.0%），8 道门槛都只过 1 道。不看裂缝、只看趋势反而 11.29%：裂缝连当「全清确认」都在帮倒忙，跌破均线且裂缝凑齐时多是恐慌底部。试了 9 个新点子、22 个探索写法，没有找到更好的；不改仓位规则。', Component: DivergentLateCycleStudy },
   { id: 'lab-radar-vix', tab: 'late', group: 'signal', title: '雷达加企业利差与 VIX 变化趋势', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '两种计分写法验证期都更差；VIX 变化趋势改为只展示。', Component: RadarVixStudy },
+  { id: 'lab-stale-scoring', tab: 'late', group: 'signal', title: '数据过期了还算不算分：低频指标超期不计分', date: '2026-12-01', status: 'fail', statusText: '不采用', summary: '正常发布节奏下 1973–2026 年一个月都不会超期，回测完全相同；模拟数据源停更 12 个月，「过期就不计分」热度判错 18.8%，沿用旧值只有 7.1%。雷达计分不改，过期只在页面写清楚。', Component: StaleScoringStudy },
   { id: 'lab-druckenmiller', tab: 'late', group: 'case', title: '德鲁肯米勒「逃顶」核查', date: '2026-11-26', status: 'note', statusText: '核查', summary: '只对了一半：公开说不做多股票时，标普已从高点回落约 6%。', Component: DruckenmillerNote },
   { id: 'lab-divergent-trend', tab: 'trend', group: 'ma', title: '趋势 / 防下跌族发散再研究：均线改成「管杠杆」、快速回场、只在擅长环境启用等 12 个新点子', date: '2026-11-30', status: 'fail', statusText: '不通过（不稳定）', summary: '按预注册没有找到比现行规则更好的写法。最接近的是「趋势管杠杆」（站上十个月均线 1.3 倍、跌破 0.5 倍）：1973–2026 年年化 12.15%，持有标普 11.09%，M13 11.54%；回撤 −32.4%，持有 −49.0%，M13 −26.0%。七道门槛过六道，只差时点安慰剂（Holm p 0.119），记为不稳定。「M13 + 快速回场」比 M13 更差，随机解除破位都比它好（p 0.994）。探索里「只在宏观偏防守时才听均线」最好看，但只能探索。不改仓位规则。', Component: DivergentTrendStudy },
   { id: 'lab-trend-14', tab: 'trend', group: 'ma', title: '十个月均线：14 国确认检验', date: '2026-11-26', status: 'fail', statusText: '不通过', summary: '14 国全部少跌、时机显著，但只少跌约 3.5%，全周期一半赚一半亏，晚一个月执行就亏；退路改为只保留上限。', Component: Trend14Study },

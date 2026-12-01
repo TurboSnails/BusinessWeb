@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-stale-scoring-2026-12-01',
+    date: '2026-12-01',
+    title: '研究中新增「数据过期了还算不算分」：不采用',
+    description: '市场雷达的家庭股票占比、每股盈利等是季度数据。检验「超过最长沿用期就不计分」：按真实发布节奏 1973–2026 年一个月都不会超期，回测完全相同；模拟数据源停更一年，不计分反而更容易判错冷热（18.8% 对 7.1%）。雷达计分不改，过期情况在页面写清楚（L-118）。',
+    href: '/invest/strategy-lab?tab=late#lab-stale-scoring',
+  },
+  {
     id: 'lab-three-market-sizing-2026-12-01',
     date: '2026-12-01',
     title: '通过检验新增「三地分仓位」：A 股、港股看自己的估值、趋势、资金面和美国宏观定仓位，组合少亏约 13 个百分点',
