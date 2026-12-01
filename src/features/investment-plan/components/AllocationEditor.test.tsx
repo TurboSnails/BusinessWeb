@@ -3,7 +3,7 @@ import { cleanup, render, screen, waitFor, within } from '@testing-library/react
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createEmptyPlan, type PlanDocument } from '../types'
+import { createEmptyPlan, type PlanDocument, type ResearchPosition } from '../types'
 import { parsePlanDocument } from '../validation'
 import { AllocationEditor } from './AllocationEditor'
 
@@ -295,7 +295,7 @@ describe('AllocationEditor P1', () => {
 })
 
 describe('AllocationEditor 关联候选与敞口（6.3 / 6.5）', () => {
-  const researchRow = {
+  const researchRow: ResearchPosition = {
     id: 'r1',
     label: '研究持仓',
     mark: { value: null, asOf: null, source: 'manual' as const, verifiedAt: null },
@@ -307,6 +307,7 @@ describe('AllocationEditor 关联候选与敞口（6.3 / 6.5）', () => {
   }
   const candidates = [
     { market: 'cn' as const, code: '600519', addedAt: NOW },
+    { market: 'hk' as const, code: '00700', addedAt: NOW },
     {
       market: 'ndx' as const,
       code: 'NVDA',
@@ -318,8 +319,8 @@ describe('AllocationEditor 关联候选与敞口（6.3 / 6.5）', () => {
     },
   ]
 
-  function setup() {
-    let doc: PlanDocument = { ...createEmptyPlan(NOW, 'plan-1'), research: [researchRow] }
+  function setup(candidateRef: ResearchPosition['candidateRef'] = null) {
+    let doc: PlanDocument = { ...createEmptyPlan(NOW, 'plan-1'), research: [{ ...researchRow, candidateRef }] }
     const onPatch = vi.fn(async (change: (d: typeof doc) => typeof doc) => {
       const parsed = parsePlanDocument(change(doc), TODAY)
       expect(parsed.ok).toBe(true)
@@ -354,6 +355,26 @@ describe('AllocationEditor 关联候选与敞口（6.3 / 6.5）', () => {
     expect(box.textContent).toContain('2026-11-10')
     expect(box.textContent).toContain('已到，该复查了')
     expect(box.textContent).not.toContain('数据中心收入')
+  })
+
+  it.each(['us', 'ndx', 'adr'] as const)('旧引用 %s:NVDA 能关联 ndx:NVDA，且不改写计划里的引用', async market => {
+    const user = userEvent.setup()
+    const s = setup({ market, code: 'NVDA' })
+    await user.click(screen.getByText(/主动（研究）持仓/))
+    expect((screen.getByLabelText(/关联候选/) as HTMLSelectElement).value).toBe('ndx:NVDA')
+    expect(screen.getByTestId('ip-decision').textContent).toContain('毛利率跌破 60%')
+    expect(screen.queryByText(/已不在候选池|不在这台设备的候选池/)).toBeNull()
+    expect(s.doc.research[0].candidateRef).toEqual({ market, code: 'NVDA' })
+  })
+
+  it('旧引用 hk:700 能关联候选 hk:00700', async () => {
+    const user = userEvent.setup()
+    const s = setup({ market: 'hk', code: '700' })
+    await user.click(screen.getByText(/主动（研究）持仓/))
+    expect((screen.getByLabelText(/关联候选/) as HTMLSelectElement).value).toBe('hk:00700')
+    expect(screen.getByText(/这家还没有决策记录/)).toBeTruthy()
+    expect(screen.queryByText(/已不在候选池|不在这台设备的候选池/)).toBeNull()
+    expect(s.doc.research[0].candidateRef).toEqual({ market: 'hk', code: '700' })
   })
 
   it('无决策记录的候选给出去候选池的提示；取消关联清空 candidateRef 与 instrument', async () => {

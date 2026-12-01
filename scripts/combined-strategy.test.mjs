@@ -183,7 +183,10 @@ test('evidence 与 headline 文字：thin、since2000 空、没出现过、缺�
     { months: 3, fwd12: 0.009, neg12: 0, maxDd12: -0.041 },
     { months: 0, fwd12: null, neg12: null, maxDd12: null },
   )
-  assert.equal(thin, '这一格历史上有 3 个月，之后 12 个月标普平均 0.9%，0% 的时候为负，期间平均最大回撤 −4.1%。样本少，仅供参考。')
+  assert.equal(
+    thin,
+    '这一格历史上有 3 个月，之后 12 个月标普平均 0.9%，0% 的时候为负，期间平均最大回撤 −4.1%。2000 年以后没有出现过，统计全部来自 1973–1999 年。样本少，仅供参考。',
+  )
 
   const full = buildEvidence(
     { months: 122, fwd12: 0.135, neg12: 0.1475, maxDd12: -0.075 },

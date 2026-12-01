@@ -75,11 +75,15 @@ export type RadarIndicator = {
   /** 最新观测距数据生成日的天数 */
   ageDays: number | null
   direction: RadarDirection
-  /** 原始历史百分位（0–100）：数值在自身历史里的位置，窗口见 percentileSince；样本见 percentileBasis */
+  /** 原始历史百分位（0–100）：数值在自身历史里的位置，窗口见 percentileSince；样本见 percentileBasis；计分用这个 */
   percentile: number | null
   percentileSince: string | null
   /** 百分位的样本口径，如「月度样本」「每周最后一个观测」「季度样本」 */
   percentileBasis: string | null
+  /** 近 20 年分位（只展示、不计分）；旧数据没有 */
+  percentile20y?: number | null
+  /** 近 20 年分位窗口起点；旧数据没有 */
+  percentile20ySince?: string | null
   /** 方向调整后的位置（0–100，越高越热）；direction 为 none 或没有百分位时为 null */
   heatRank: number | null
   heat: RadarHeat

@@ -53,6 +53,8 @@ function cell(
   ]
   if (since2000.months > 0) {
     parts.push(`2000 年以后 ${since2000.months} 个月，平均 ${((since2000.fwd12 ?? 0) * 100).toFixed(1)}%。`)
+  } else if (all.months > 0) {
+    parts.push('2000 年以后没有出现过，统计全部来自 1973–1999 年。')
   }
   if (thin) parts.push('样本少，仅供参考。')
   return {

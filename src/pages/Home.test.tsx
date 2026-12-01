@@ -257,6 +257,14 @@ describe('今日待办：研究锚点可靠性', () => {
     else expect(screen.queryByRole('link', { name: /触及条件价/ })).toBeNull()
   })
 
+  it('候选存在 ndx 分组时也能读取 us:PEP 的研究依据', async () => {
+    localStorage.setItem('rn-candidates', JSON.stringify([{ ...candidate('PEP', 'research-bear'), market: 'ndx' }]))
+    stubData(['PEP'], async () => refsOk(true))
+    render(<MemoryRouter><Home /></MemoryRouter>)
+    expect(await screen.findByRole('link', { name: /触及条件价 1/ })).toBeTruthy()
+    expect(screen.queryByText(/研究条件价依据不完整/)).toBeNull()
+  })
+
   it('已有记录缺少可选 v 时暂停命中，并提示依据不完整', async () => {
     localStorage.setItem('rn-candidates', JSON.stringify([candidate('PEP', 'research-bear')]))
     stubData(['PEP'], async () => refsOk())

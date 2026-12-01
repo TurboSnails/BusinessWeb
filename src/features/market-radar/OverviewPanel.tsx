@@ -13,7 +13,9 @@ function countHeat(items: readonly RadarIndicator[]): Record<RadarHeat, number> 
 function cellSecondLine(item: RadarIndicator): string {
   const reading = visibleText(item.valueText)
   if (item.percentile == null) return reading
-  return `${reading} · ${Math.round(item.percentile)} 分位`
+  const full = `${reading} · ${Math.round(item.percentile)} 分位`
+  if (item.percentile20y == null) return full
+  return `${full}（近 20 年 ${Math.round(item.percentile20y)}）`
 }
 
 export default function OverviewPanel({
@@ -48,7 +50,7 @@ export default function OverviewPanel({
     <section className="mr-overview" id="mr-overview" aria-labelledby="mr-overview-title">
       <h2 id="mr-overview-title">总览</h2>
       <p className="mr-overview__legend">
-        热 = 乐观、昂贵、拥挤或景气强；冷相反。冷热不等于加分扣分，带角标的九项才计分。
+        热 = 乐观、昂贵、拥挤或景气强；冷相反。冷热不等于加分扣分，带角标的九项才计分。分位主数是全史，括号内近 20 年只作对照。
       </p>
 
       <div

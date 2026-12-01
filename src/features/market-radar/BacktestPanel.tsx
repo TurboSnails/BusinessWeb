@@ -105,7 +105,7 @@ const RADAR_LABELS: Partial<TimelineLabels> = {
   bottom: '综合分档位',
   tooltipTop: '综合分档位',
   tooltipBottom: '综合分档位',
-  legendNote: '色带是五维综合分按当时可得数据的月度分档，名称沿用宏观攻守的刻度，只作历史检验',
+  legendNote: '色带是五维综合分按当时可得数据的月度分档；档位名借用宏观攻守分档线，不用于定仓位',
 }
 
 function FadeTable({
@@ -204,7 +204,7 @@ export default function BacktestPanel({ data }: { data: RadarFile }): JSX.Elemen
         </summary>
         <div className="mr-bt__fold-body">
           <p className="mr-muted" data-testid="mr-backtest-range">
-            综合分是五个维度分的等权平均，按宏观攻守的刻度分五档，按档持 30%～100% 股票。回测 {bt.start} 至 {bt.end}；训练期 {bt.trainRange} 定规则，验证期 {bt.testRange} 只原样报告。快指标（流动性、交易结构、盈利）多跟随过去的涨跌，估值与拥挤度方向常相反。
+            综合分是五个维度分的等权平均，按宏观攻守的刻度分五档（借用宏观攻守分档线，不用于定仓位），按档持 30%～100% 股票只作历史对照。回测 {bt.start} 至 {bt.end}；训练期 {bt.trainRange} 定规则，验证期 {bt.testRange} 只原样报告。快指标（流动性、交易结构、盈利）多跟随过去的涨跌，估值与拥挤度方向常相反。
           </p>
           {bt.verdict ? (
             <p className="mr-verdict" data-testid="mr-backtest-verdict">{visibleText(bt.verdict)}</p>

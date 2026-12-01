@@ -84,12 +84,13 @@
   - 2026-12-01：L-117 C1「按票数比例」历史未证伪（2007-04 至 2026-10 年化 6.81% / −45.25% 对固定 6.64% / −58.20%，余量薄、好处大半来自 2008），C2 不通过；已放「通过检验」。生产改法（月度票读数、页面旁注、前推）见 `docs/research/three-market-sizing-2026-12-01/INTEGRATION.md` §8，等用户决定后再做。
 - [x] 5.2 **一个权威状态机**（2026-12-01，只改展示）：综合策略档位是唯一仓位结论；市场雷达综合档、牛熊周期面板、风险预算阶段灯、宏观大师/外圈 200 日线一律作诊断，综合策略页「主结论与诊断」逐项标一致/分歧/已计入/不同问题（`authority.ts` + `DiagnosticsPanel.tsx`）。标普三种趋势定义登记在 `indicatorRegistry.ts` 的 `SPX_TREND`（十个月均线 primary，20 周线与 200 日线 diagnostic）；说明书 v1.3.3 第十二章写明。不改信号逻辑或阈值。
 - [ ] 5.3 **热度分位基准漂移**：从 1900/1945 年起的扩展窗口分位，导致 2000 年后「偏冷」0 个月、衰退底部区 71 个月全在 2000 年前（`indicators.mjs:604-612`）；雷达综合分直接套宏观攻守分档线（`:880`）。改滚动 20 年或去趋势分位，雷达分档单独标定。需预注册。
-  - 2026-12-01：仓位检验按 LEDGER 规则跳过（L-114：滚动 20 年 / 对称分档即 L-008 F1/F2，冷却至 2027-02-22）；展示层改法见 `docs/research/heat-percentile-2026-12-01/INTEGRATION.md`（未做）。
+  - 2026-12-01：仓位检验按 LEDGER 规则跳过（L-114：滚动 20 年 / 对称分档即 L-008 F1/F2，冷却至 2027-02-22）；展示层改法见 `docs/research/heat-percentile-2026-12-01/INTEGRATION.md`。
+  - [x] 展示层（2026-12-01）：九格 `since2000.months === 0` 补「2000 年以后没有出现过…」；雷达档位旁标「借用宏观攻守分档线，不用于定仓位」；指标卡并列「近 20 年分位」（只展示），注册表 `RADAR_PERCENTILE` 登记与 PE 近 10 年差异。不改 `rankAt` / `classifyHeat` / `fusion`。
 - [ ] 5.4 **重复计票**：PE 与股债利差、家庭股票占比与现金占比各自高度相关；企业债利差半年变化在三处出现。相关系数 > 0.7 先合成一项（合成后当前「偏热」压在边界上）。
   - 2026-12-01：未开始；合并家庭占比两项即 L-008 F4（不通过），同方法冷却至 2027-02-22，到期前不做仓位检验。
 - [ ] 5.5 **档位缓冲带**：每日档位 2025 年翻 9 次、2026 年 7 次（06-04 转中性、06-05 又转回）。加缓冲带或连续两期确认。需预注册。
   - [x] 仓位缓冲带 L-115（2026-12-01）**不通过**：不在 `scripts/lib/macro-posture/*` 加缓冲；日度来回翻改展示层处理。
-  - [x] 展示层（2026-12-01）：宏观攻守结论卡日度档与上月末正式档不同时显示「待月末确认（上月末正式档：X）」；综合策略诊断区同步提示。日度时间线虚线/浅色（INTEGRATION §7）未做。
+  - [x] 展示层（2026-12-01）：宏观攻守结论卡日度档与上月末正式档不同时显示「待月末确认（上月末正式档：X）」；综合策略诊断区同步提示。日度时间线月中预估浅色虚线、月末正式定档实线（INTEGRATION §7）。
 - [ ] 5.6 **新鲜度如实展示**：综合策略页雷达日期写成当天（`combined-strategy/current.mjs:159`），但家庭占比、盈利同比停在 06-30，行业宽度停在 09-30，过期指标照常计分（`indicators.mjs:938`）。页面日期取计分项里最旧的；低频数据超最长沿用期不计分。
   - [x] 展示部分（2026-12-01）：`buildCurrent` 新增 `current.inputs`（宏观攻守四类读数 + 市场冷热的计分指标 + 雷达其余计分指标标「诊断」，外圈标不进入结论）与 `current.inputsAsOf`（计分项里最旧的数据日与对应项）；「数据更新」第二行由「市场雷达 = 生成日」改为「市场冷热（最旧一项）」，拿不到逐项日期时写「生成日」。宏观攻守 `current.dates` 补 `observedOn` / `frequency`（加字段，`validate.mjs` 放行）。页面「数据截至 2026 年 6 月 30 日：计分项里最旧的是『家庭股票占比、家庭现金占比』」，点开逐项列日期、频率与「读数较旧」。外壳 `asOf` 仍取宏观攻守读数日（数据外壳由他人维护，未改）。任一计分项缺 ISO 日期时 `inputsAsOf` 为 null（不冒充已找到全部最旧项）；混合分组只给未计分项标「不进入本页结论」。
   - [ ] 「低频数据超最长沿用期不计分」**需要预注册，未实现**：这会改雷达计分（radar-v1 冻结规则）与 1973–2026 回测（已用数据），按 LEDGER 规则 3、7 算规则改动，占美股当季确认名额。现状：实时读数按 `staleDays`（季度 200 天、行业宽度 100 天、月度 75 天）判 `stale` 但照常计分；回测 `scoredIndicatorsAt` 用 `valueAt`，不论多旧都沿用。今天没有任何计分项超期（家庭占比 151 天 < 200，行业宽度 59 天 < 100），所以眼下不改任何读数。可直接提交的预注册草案（编号提交时取下一个空号）：
@@ -120,11 +121,13 @@
   - 服务端：GET 统一升级成 v2 返回（旧客户端读到 v2 会报结构无效、拿不到版本号，写不进来）；PUT 接受 v1 并升级合并后再存，If-Match 保证旧客户端只能覆盖它读到的 v1 版本，不会冲掉 v2。库约束需执行 `supabase/migrations/202612010001_candidates_schema_v2.sql`；未执行时退回存 v1 外壳（条目超 v1 上限则 503，本机数据不受影响）。提醒邮件与每周摘要读快照时同样升级，邮件去重指纹仍用 market:code。
   - DCF 本机记录键改为 `dcf|<主键>`（对不上主键时沿用 `dcf|市场|代码|名称`），读出即迁移写回、同一证券留最新一条；旧键仍可查、可删。DCF 记录不上云。
   - 消费方：雷达、DCF 页、公司页、研究笔记列表、候选池页「研究筛出」按身份判断是否在池；候选列表、今日待处理按同一证券找公司资料（有美股条目时三组美股公司库都读）；`links.ts` 工具记录按主键匹配。
-  - [ ] 遗留：「我的计划」`HoldingFields.tsx:69` 仍按 market + code 精确匹配 `candidateRef`（该目录他人并行修改，未动）；迁移后存成 ndx:NVDA 的引用会显示「已不在候选池」，应改用 `findCandidate(candidates, row.candidateRef)`（`candidates/identity.ts`，接受旧写法与主键），关联时也可改存主键。
-  - [ ] 遗留：首页 `Home.tsx` 用 `candidateKey` 查 company-refs，美股分组不一致时取不到（首页本轮不动，可改用 `lookupByResearchKey`）；类别股 GOOG/GOOGL 等仍是两条候选（不同证券，未按发行人归并）；本机 DCF 记录同一证券不同名称的旧分析迁移时只留最新一条。
+  - [x] 遗留：「我的计划」`HoldingFields.tsx` 关联候选改用 `findCandidate`（us/ndx/adr、港股 700/00700 都能对上），计划里仍存原 `candidateRef` 写法、不改 schema。
+  - [x] 遗留：首页 `Home.tsx` 查 company-refs 改用 `lookupByResearchKey`；DCF 同证券不同名称保存/迁移只留最新一条（`makeDcfKey` + 测试）。
+  - [ ] 遗留：类别股 GOOG/GOOGL、FOX/FOXA、NWS/NWSA 仍是两条候选。证券主数据虽有 `related.share-class`，但 `identity.ts` 只走代码→主键规则、不读主数据文件（服务端/脚本无 deps 约束），且类别股本身是不同可交易证券（`US.GOOG` ≠ `US.GOOGL`），发行人归并要另接主数据或显式映射，本轮不做。
 - [x] 6.3 **持仓接决策记录**：「我的计划」研究持仓的 `candidateRef`/`instrument` 永远 null（`AllocationEditor.tsx:32-40`）。加「关联候选」下拉，行内显示「什么情况说明我错了」与下次检查日。
   - 2026-12-01 完成：研究持仓「关联候选」下拉（只读本机候选池缓存，不联网），写 `candidateRef`（候选池 market:code）与交易地 `instrument`；行内显示最新决策记录的「什么情况说明我错了」与下次检查日，到期标出。计划文档升到 schemaVersion 2（`candidateRef` 市场扩到 cn/hk/us/adr/ndx），v1 在 `parsePlanDocument` 里无损升级，plan-sync 共用同一解析。
-  - [ ] 遗留：候选池不在本机时（只在云端）下拉为空，需先打开候选池页同步一次；下拉只显示市场+代码，没有公司名（取名要加载公司索引，会多一次请求）。等 6.2 统一发行人代码后，`candidateRef` 的 us/ndx/adr 三种写法需随迁移合并（6.2 已提供兼容旧写法的 `findCandidate`，待本模块改用，见 6.2 遗留）。
+  - [x] 遗留（部分）：`CandidateLinkField` 已改用 `findCandidate`，旧 us/ndx/adr / 港股短码引用能关联且不改写计划里的 `candidateRef`。
+  - [ ] 遗留：候选池不在本机时（只在云端）下拉为空，需先打开候选池页同步一次；下拉只显示市场+代码，没有公司名（取名要加载公司索引，会多一次请求）。
 - [x] 6.4 **作者示例页不再存用户数据**：`InvestmentPlan2026.tsx:57-75` 把持仓、再平衡、下单前检查、币种敞口、压力测试存在 `plan2026:*`，比「我的计划」功能还多。改只读 + 「复制到我的计划」；`Candidates.tsx:128` 链接改指「我的计划」。
   - 2026-12-01 完成：投资计划页所有输入只在本次打开有效，不再读写 `plan2026:*`（可试算，刷新即恢复作者示例）；页首说明「作者示例，不保存」。本机若还有旧记录，页首列出能带过去 / 带不过去的项，提供「复制到我的计划」（`/invest/my-plan?from=plan2026`）、下载原记录、隐藏。已有计划时只填空着的项（预算、单只上限、配置类别、月支出、备用金），不覆盖；交易前检查、日历勾选、年度复盘、股息率不搬，逐项说明并可下载原文。旧键只读不删。候选池页「按计划执行」改链「我的计划」，选股流程链接标为作者示例。
   - [ ] 遗留：交易前检查单 / 冷静期在「我的计划」与候选池都没有对应功能（示例页刷新即清空），是否要在候选池决策记录里加「冷静期」需要再定。
@@ -151,6 +154,8 @@
   - 2026-12-01：个股统一「候选池」（书里观察池首次可注）；观察名单指个股处清零；「观察池」只留 ETF/Train/存档页名；「自选」只留 ETF 加星与第三方产品名。短词汇表：`docs/design/投资术语与界面约定.md`。断点标准档 `src/styles/breakpoints.ts`（phone/sm/md/nav/lg/xl），便宜档 520…850 已并进 640/767/900（40 文件 55 处，@media 宽度值 32→25）；`breakpoints.test.ts` 拦新非标准值。遗留：`LEGACY_BREAKPOINTS`（360/390/420/430/560/720/740/800/860/960/1060/1099/1100/1199/1200），其中 560/860 仅 `candidates.css`（他项进行中暂不碰）；固态分层 JSON 的 tier「观察池」、已舍弃页原文、笔记模板「观察名单」枚举未改。
 
 ### 其他
+
+- [x] 港股交易日历（2026-12-01）：`scripts/lib/trading-calendar.mjs` 的 `hk.closed` 原先为空，港股公休被当成交易日、新鲜度误报 stale。已写入港交所证券假期 2025–2027（CT/063/24、CT/075/25、CT/077/26：[2025](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2024/ce_SEHK_CT_063_2024.pdf)、[2026](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2025/ce_SEHK_CT_075_2025.pdf)、[2027](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/ce_SEHK_CT_077_2026.pdf)）；半日市不进 `closed`（与美股 early close 同口径）。`docs/data-maintenance.md` 同步改掉「港股暂只排周末」。
 
 - [x] `scripts/migrate-dataset-envelope.mjs` 重包外壳时按规则重建 `source`，会丢掉生产脚本运行时追加的来源（如日 K 走腾讯备用时的 `tencent-kline`，`ths-tab-etf` / `ths-tab-cbond` 实测）。重包应保留已有 `source` 里不在规则内的条目（2026-12-01 合并时发现，手工还原）。
 

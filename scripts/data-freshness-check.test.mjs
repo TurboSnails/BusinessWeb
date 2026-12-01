@@ -151,14 +151,26 @@ test('trading calendar: weekends, SSE holidays, NYSE holidays and ready cut-off'
   assert.equal(isTradingDay('cn', '2026-10-09'), true)
   assert.equal(isTradingDay('us', '2026-11-26'), false) // 感恩节
   assert.equal(isTradingDay('hk', '2026-11-14'), false) // 周六
+  assert.equal(isTradingDay('hk', '2026-02-17'), false) // 农历新年
+  assert.equal(isTradingDay('hk', '2026-02-18'), false)
+  assert.equal(isTradingDay('hk', '2026-02-19'), false)
+  assert.equal(isTradingDay('hk', '2026-02-16'), true) // 除夕半日市仍算交易日
+  assert.equal(isTradingDay('hk', '2026-04-03'), false) // 耶稣受难日
+  assert.equal(isTradingDay('hk', '2026-04-06'), false) // 清明翌日
+  assert.equal(isTradingDay('hk', '2026-04-07'), false) // 复活节星期一翌日
+  assert.equal(isTradingDay('hk', '2026-12-25'), false) // 圣诞
+  assert.equal(isTradingDay('hk', '2026-03-11'), true) // 普通周三
   assert.equal(latestReadySession('cn', new Date('2026-11-13T09:00:00Z')), '2026-11-12') // 北京 17:00，未到 18:00
   assert.equal(latestReadySession('cn', new Date('2026-11-13T10:30:00Z')), '2026-11-13')
   assert.equal(latestReadySession('us', new Date('2026-11-13T23:30:00Z')), '2026-11-12') // 纽约 18:30，未到 19:00
   assert.equal(latestReadySession('us', new Date('2026-11-14T01:00:00Z')), '2026-11-13')
+  assert.equal(latestReadySession('hk', new Date('2026-02-20T02:00:00Z')), '2026-02-16') // 港 10:00，农历年假后回退到除夕半日市
+  assert.equal(latestReadySession('hk', new Date('2026-02-16T12:00:00Z')), '2026-02-16') // 港 20:00，半日市已过 readyAfter
   assert.equal(latestReadySession('cn', NOW), '2026-11-13')
   assert.equal(tradingDaysBetween('cn', '2026-09-30', '2026-10-09'), 2) // 休市 10-01～10-07，只算 10-08、10-09
   assert.equal(tradingDaysBetween('us', '2026-11-25', '2026-11-27'), 1)
   assert.equal(tradingDaysBetween('cn', '2026-11-13', '2026-11-13'), 0)
+  assert.equal(tradingDaysBetween('hk', '2026-02-13', '2026-02-20'), 2) // 13 五、16 半日；17–19 休市，20 五
 })
 
 // ---------------------------------------------------------------- judging

@@ -28,8 +28,10 @@ import {
   indexAtOrBefore,
   latestDayLabel,
   lowerBoundDate,
+  mergeDailyBands,
   mergeRuns,
   monthStartIndices,
+  parseDailyBandToken,
   recentMonthsRange,
   segmentsInRange,
   stepByMonths,
@@ -175,7 +177,7 @@ function defaultLabels(mode: TimelineMode): TimelineLabels {
     top: '最终档位',
     bottom: '周期档位',
     legendNote: isDay
-      ? '上带「最终档位」含战术修正与修复确认；下带「周期档位」只看经济周期。每天按当天已发布的数据定档，月中为预估、月末为正式定档；色带上方的小三角是档位变化日'
+      ? '上带「最终档位」含战术修正与修复确认；下带「周期档位」只看经济周期。每天按当天已发布的数据定档；月中预估色带更浅、虚线描边，月末正式定档为实线；色带上方的小三角是档位变化日'
       : '上带「最终档位」含战术修正与修复确认；下带「周期档位」只看经济周期',
     tooltipTop: '最终档位',
     tooltipBottom: '周期档位',
@@ -308,15 +310,27 @@ export default function TimelineView({
     }
     return marks.sort((a, b) => a.index - b.index)
   }, [changes, pts])
-  const finalSegments = useMemo(() => mergeRuns(pts, point => point.final), [pts])
-  const regimeSegments = useMemo<Segment<string | null>[]>(
-    () => mergeRuns<string | null>(pts, point => (bottomBand ? bottomBand.value(point) : point.regime)),
-    [pts, bottomBand],
+  const finalSegments = useMemo(
+    () => (isDay ? mergeDailyBands(pts, point => point.final) : mergeRuns(pts, point => point.final)),
+    [pts, isDay],
   )
-  const bottomClass = useCallback((value: string | null) => {
-    if (!value) return 'mp-timeline__band'
-    return `mp-timeline__band mp-timeline__band--${bottomBand ? bottomBand.classSuffix(value) : value}`
-  }, [bottomBand])
+  const regimeSegments = useMemo<Segment<string | null>[]>(() => {
+    const pick = (point: ChartPoint) => (bottomBand ? bottomBand.value(point) : point.regime)
+    return isDay ? mergeDailyBands(pts, pick) : mergeRuns(pts, pick)
+  }, [pts, bottomBand, isDay])
+  const readBand = useCallback((raw: string | null | undefined, forDay: boolean) => {
+    if (!forDay) return { value: raw ?? null, official: 1 as const }
+    return parseDailyBandToken(raw ?? '')
+  }, [])
+  const bandClass = useCallback((tier: string | null | undefined, official: 0 | 1, layer: 'final' | 'regime') => {
+    const base = layer === 'regime'
+      ? (tier
+        ? `mp-timeline__band mp-timeline__band--${bottomBand ? bottomBand.classSuffix(tier) : tier}`
+        : 'mp-timeline__band')
+      : `mp-timeline__band${tier ? ` mp-timeline__band--${tier}` : ''}`
+    if (!isDay) return base
+    return `${base}${official ? ' is-official' : ' is-provisional'}`
+  }, [bottomBand, isDay])
   const bottomLabel = useCallback(
     (point: ChartPoint) => (bottomBand ? bottomBand.label(bottomBand.value(point)) : tierLabel(point.regime)),
     [bottomBand],
@@ -482,11 +496,13 @@ export default function TimelineView({
       })}
       {visibleFinal.map(segment => {
         const rect = segmentRect(segment)
+        const { value: tier, official } = readBand(segment.value, isDay)
         return (
           <rect
             key={`final-${segment.start}`}
-            className={`mp-timeline__band${segment.value ? ` mp-timeline__band--${segment.value}` : ''}`}
+            className={bandClass(tier, official, 'final')}
             data-band="final"
+            data-official={isDay ? official : undefined}
             x={rect.x}
             y={finalBandY}
             width={rect.width}
@@ -496,11 +512,13 @@ export default function TimelineView({
       })}
       {!singleBand ? visibleRegime.map(segment => {
         const rect = segmentRect(segment)
+        const { value: tier, official } = readBand(segment.value, isDay)
         return (
           <rect
             key={`regime-${segment.start}`}
-            className={bottomClass(segment.value)}
+            className={bandClass(tier, official, 'regime')}
             data-band="regime"
+            data-official={isDay ? official : undefined}
             x={rect.x}
             y={regimeBandY}
             width={rect.width}
@@ -509,7 +527,7 @@ export default function TimelineView({
         )
       }) : null}
     </>
-  ), [recessionSegments, visibleFinal, visibleRegime, rangeStart, rangeEnd, segmentRect, height, finalBandY, regimeBandY, singleBand, bottomClass])
+  ), [recessionSegments, visibleFinal, visibleRegime, rangeStart, rangeEnd, segmentRect, height, finalBandY, regimeBandY, singleBand, bandClass, readBand, isDay])
 
   // 档位变化日：色带上方的小三角，同一像素只画一个；每层最近一次变化加重显示。
   const changeTicks = useMemo(() => {
@@ -560,16 +578,15 @@ export default function TimelineView({
     const d = indices.map((pointIndex, offset) => (
       `${offset ? 'L' : 'M'}${overviewX(pointIndex).toFixed(2)},${overviewY(prices[pointIndex]).toFixed(2)}`
     )).join('')
-    const band = (segment: Segment<string | null>, y: number, layer: string) => {
+    const band = (segment: Segment<string | null>, y: number, layer: 'final' | 'regime') => {
       const x0 = overviewX(segment.start) - overviewStep / 2
       const x1 = overviewX(segment.end) + overviewStep / 2
-      const className = layer === 'regime'
-        ? bottomClass(segment.value)
-        : `mp-timeline__band${segment.value ? ` mp-timeline__band--${segment.value}` : ''}`
+      const { value: tier, official } = readBand(segment.value, isDay)
       return (
         <rect
           key={`overview-${layer}-${segment.start}`}
-          className={className}
+          className={bandClass(tier, official, layer)}
+          data-official={isDay ? official : undefined}
           x={x0}
           y={y}
           width={Math.max(0.5, x1 - x0 + 0.2)}
@@ -586,7 +603,7 @@ export default function TimelineView({
         </g>
       </>
     )
-  }, [total, prices, plotWidth, overviewX, overviewY, overviewStep, finalSegments, regimeSegments, overviewClipId, singleBand, bottomClass])
+  }, [total, prices, plotWidth, overviewX, overviewY, overviewStep, finalSegments, regimeSegments, overviewClipId, singleBand, bandClass, readBand, isDay])
 
   const updateHover = useCallback((clientX: number, clientY: number, svg: SVGSVGElement): void => {
     const nextIndex = indexFromClientX(svg, clientX, rangeRef.current, width)
@@ -889,6 +906,18 @@ export default function TimelineView({
             {item.label}
           </li>
         )) : null}
+        {isDay ? (
+          <li data-testid="mp-timeline-legend-provisional">
+            <span className="mp-timeline__swatch mp-timeline__swatch--provisional" aria-hidden="true" />
+            月中预估（浅色虚线）
+          </li>
+        ) : null}
+        {isDay ? (
+          <li data-testid="mp-timeline-legend-official">
+            <span className="mp-timeline__swatch mp-timeline__swatch--official" aria-hidden="true" />
+            月末正式定档
+          </li>
+        ) : null}
         <li className="mp-timeline__legend-note">{labels.legendNote}</li>
         {labels.recession !== null ? (
           <li>

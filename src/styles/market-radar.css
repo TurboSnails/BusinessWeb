@@ -833,6 +833,14 @@
   line-height: 1.2;
   color: var(--text-primary);
 }
+.mp-market__tier-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
 .mp-market__tier--offense { color: var(--mp-tier-offense); }
 .mp-market__tier--lean-offense { color: var(--mp-tier-lean-offense); }
 .mp-market__tier--neutral { color: var(--mp-tier-neutral); }
