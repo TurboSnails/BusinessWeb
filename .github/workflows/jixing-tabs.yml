@@ -4,15 +4,15 @@ name: Update Jixing tabs
 # 产出 public/data/jixing-<页签>.json 与 data-raw/jixing-<页签>/。单个脚本失败不影响其他页签：已跑完的照常提交，
 # 最后一步按产物观测日期判断（scripts/check-workflow-outputs.mjs，规则在 scripts/lib/workflow-outputs.mjs），有产物没更新到应到交易日就让任务失败。
 # 顺序：table → threshold（读 table）→ global → signals → star → daily（读 table/star/global）。
-# 主触发接在「Update daily analysis」之后；中证估值等晚间才发布，兜底北京 18:30、20:30、22:30、23:30（脚本幂等，日期未变不写）。
+# 主触发接在「Update daily analysis」之后；中证估值等晚间才发布，兜底北京 18:30、23:30（脚本幂等，日期未变不写）。
+# 部署预算（2026-12-01）：原有 20:30、22:30 两次兜底已删——GitHub 排程实际迟到 10–13 小时，四次兜底都挤到次日上午各提交一次，
+# 每次占一个 Vercel 部署额度；保留的 18:30 实际多在次日早上跑，正好接国证凌晨后才发布的估值。见 docs/data-maintenance.md「部署预算」。
 on:
   workflow_run:
     workflows: ['Update daily analysis']
     types: [completed]
   schedule:
     - cron: '30 10 * * 1-5'
-    - cron: '30 12 * * 1-5'
-    - cron: '30 14 * * 1-5'
     - cron: '30 15 * * 1-5'
   push:
     branches: [main]
@@ -31,6 +31,9 @@ concurrency:
 
 jobs:
   update:
+    # 部署预算：只接准点的「每日分析」（Vercel Cron 派发 = workflow_dispatch，北京约 16:45、18:10）。它的 GitHub 兜底排程常迟到 10–13 小时，
+    # 跑到深夜或次日再连带本工作流提交一次，只占 Vercel 部署额度（docs/data-maintenance.md「部署预算」）；本工作流另有自己的兜底排程。
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -102,6 +105,9 @@ jobs:
           set -euo pipefail
           git add -A -- 'public/data/jixing-*.json' 'data-raw/jixing-*' 2>/dev/null || true
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # 部署预算：只改了生成时间戳（20 小时内）就不提交——每次推 main 都占一次 Vercel 部署额度（docs/data-maintenance.md「部署预算」）
+          gate=0; node scripts/data-commit-gate.mjs || gate=$?
+          if [ "$gate" = 10 ]; then git reset -q; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "data(jixing): 今天几星页签数据 $(TZ=Asia/Shanghai date +%Y-%m-%d)"

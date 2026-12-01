@@ -27,11 +27,11 @@ function repo() {
     execFileSync('git', ['commit', '-q', '-m', 'c'], { cwd: dir, env: { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t', GIT_COMMITTER_DATE: when, GIT_AUTHOR_DATE: when } })
     return git('rev-parse', 'HEAD')
   }
-  const run = (cur) => spawnSync('bash', [SCRIPT], { cwd: dir, encoding: 'utf8', env: { ...process.env, VERCEL_GIT_PREVIOUS_SHA: base, VERCEL_GIT_COMMIT_SHA: cur } }).status
+  const run = (cur, extra = {}) => spawnSync('bash', [SCRIPT], { cwd: dir, encoding: 'utf8', env: { ...process.env, VERCEL_SKIP_WINDOW_SECONDS: '', ...extra, VERCEL_GIT_PREVIOUS_SHA: base, VERCEL_GIT_COMMIT_SHA: cur } }).status
   return { dir, commit, run }
 }
 
-test('只改不进构建产物的研究文档：跳过（不受 60 分钟限制）', () => {
+test('只改不进构建产物的研究文档：跳过（与时间无关）', () => {
   const r = repo()
   try { assert.equal(r.run(r.commit(['docs/research/x/RESULTS.md'], 600)), 0) } finally { rmSync(r.dir, { recursive: true, force: true }) }
 })
@@ -46,11 +46,21 @@ test('改了代码：构建', () => {
   try { assert.equal(r.run(r.commit(['docs/research/x/RESULTS.md', 'src/a.ts'])), 1) } finally { rmSync(r.dir, { recursive: true, force: true }) }
 })
 
-test('数据 + 研究文档：按数据规则（60 分钟内跳过，满 60 分钟构建）', () => {
+test('只改数据：默认构建（跳过也计入 Vercel 部署额度，跳过只会让数据晚到）', () => {
   const r = repo()
-  try { assert.equal(r.run(r.commit(['public/data/a.json', 'docs/research/x/RESULTS.md'], 10)), 0) } finally { rmSync(r.dir, { recursive: true, force: true }) }
+  try {
+    assert.equal(r.run(r.commit(['public/data/a.json'], 10)), 1)
+  } finally { rmSync(r.dir, { recursive: true, force: true }) }
   const s = repo()
-  try { assert.equal(s.run(s.commit(['public/data/a.json', 'docs/research/x/RESULTS.md'], 61)), 1) } finally { rmSync(s.dir, { recursive: true, force: true }) }
+  try { assert.equal(s.run(s.commit(['public/data/a.json', 'docs/research/x/RESULTS.md'], 10)), 1) } finally { rmSync(s.dir, { recursive: true, force: true }) }
+})
+
+test('显式设了 VERCEL_SKIP_WINDOW_SECONDS：数据 + 研究文档按窗口（窗口内跳过，满窗口构建）', () => {
+  const env = { VERCEL_SKIP_WINDOW_SECONDS: '3600' }
+  const r = repo()
+  try { assert.equal(r.run(r.commit(['public/data/a.json', 'docs/research/x/RESULTS.md'], 10), env), 0) } finally { rmSync(r.dir, { recursive: true, force: true }) }
+  const s = repo()
+  try { assert.equal(s.run(s.commit(['public/data/a.json', 'docs/research/x/RESULTS.md'], 61), env), 1) } finally { rmSync(s.dir, { recursive: true, force: true }) }
 })
 
 test('研究目录里没被引用的 json / py / csv：跳过；被 src 引用的 json：构建', () => {

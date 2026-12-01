@@ -45,6 +45,9 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add public/data/daily-analysis.json public/data/daily-analysis-latest.json data-raw/em-pools
+          # 部署预算：只改了生成时间戳（20 小时内）就不提交——每次推 main 都占一次 Vercel 部署额度（docs/data-maintenance.md「部署预算」）
+          gate=0; node scripts/data-commit-gate.mjs || gate=$?
+          if [ "$gate" = 10 ]; then git reset -q; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "data(daily-analysis): archive verified market snapshot"
           bash scripts/git-push-retry.sh
           echo "changed=true" >> "$GITHUB_OUTPUT"

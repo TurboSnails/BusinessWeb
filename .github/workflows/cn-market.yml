@@ -26,6 +26,11 @@ concurrency:
 
 jobs:
   update:
+    # 部署预算：只接准点链路上的「短线情绪」（它由每日分析的 workflow_run 或手动派发触发）；短线情绪的迟到兜底排程、改脚本的 push 运行、
+    # 被跳过的运行都不再连带本工作流（docs/data-maintenance.md「部署预算」）。本工作流另有自己的兜底排程。
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event != 'schedule' && github.event.workflow_run.event != 'push' && github.event.workflow_run.conclusion != 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -52,6 +57,9 @@ jobs:
           set -euo pipefail
           git add public/data/cn-market-data.json public/data/cn-market-slices.json
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # 部署预算：只改了生成时间戳（20 小时内）就不提交——每次推 main 都占一次 Vercel 部署额度（docs/data-maintenance.md「部署预算」）
+          gate=0; node scripts/data-commit-gate.mjs || gate=$?
+          if [ "$gate" = 10 ]; then git reset -q; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "data(cn-market): 中国市场 $(TZ=Asia/Shanghai date +%Y-%m-%d)"

@@ -138,6 +138,39 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 
 2026-10-23 观察：`company-refresh.yml` 的行情步骤自 2026-10-20 起没有产出可提交的新值（远端四市场报价停滞于 10-19／10-20），而每日分析、DCF 预填、周期复盘仍持续提交。工作流的发布步骤排在 `npx vitest run src/data` 之后，验证失败即不提交；本轮修复的 4 处价格强耦合断言原先会在价格漂移后让该步骤失败。根因需 `gh` 登录后查运行日志；若确认为采集步骤失败，可先给工作流补 `SSL_CERT_FILE=$(uvx --python 3.12 --from yfinance-mcp-server==1.0.4 python -c "import certifi;print(certifi.where())")` 再重跑。
 
+## 部署预算（2026-12-01）
+
+**约束**：Vercel 为每次推到 `main` 的提交建一次部署，Hobby 每天上限 100 次；超了以后后续提交显示「Deployment rate limited — retry in 24 hours」，站上数据与代码都停在最后一次成功部署。2026-11-24、11-29、11-30 至 12-01 都撞过。**被 Ignored Build Step（`scripts/vercel-ignore-build.sh`）取消的部署照样计数**（[Vercel 文档](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step)：canceled builds … still count towards your deployment quotas），所以 11-25 加的「只改数据且距上次部署不到 60 分钟就跳过」规则从来没省过额度，只让 Vercel 上的数据晚到下一次部署；12-01 起默认关闭（`VERCEL_SKIP_WINDOW_SECONDS` 默认 0，需要时在 Vercel 环境变量里设秒数打开），只保留「只改未被页面引用的 docs → 跳过」（省构建时间、不影响内容）。**能省额度的只有少推 `main`。**
+
+**实测**（GitHub Deployments API 的 Production 部署数，UTC 日）：11-27 79（机器人 38／人 41）、11-28 54（10／44）、11-29 70（13／57）、11-30 96（50／46）、12-01 截至 13:00 40（27／13，另有 20 次被限流）。人手推送约占一半（每天 41–57 次，一次推送多个提交只算一次）。机器人数据提交按「北京收盘后到次日收盘前」的 24 小时窗口统计：
+
+| 工作流（提交前缀） | 触发 | 周五 11-27 窗口 | 周一 11-30 窗口 | 页面可见？时效 |
+| --- | --- | --- | --- | --- |
+| `jixing-tabs`（`data(jixing)`） | 每日分析完成后 ×2（准点）＋迟到兜底 ×2＋排程 4 次＋改脚本 push | 10 | 13 | 是；收盘后数据，估值 T+1 |
+| `ths-tabs`（`data(ths)`） | 同上 | 9 | 12 | 是；收盘后，龙虎榜 18 点后、ETF 份额晚间 |
+| `cn-market`（`data(cn-market)`） | 短线情绪完成后（任何触发）＋排程＋push | 10 | 9 | 是；收盘后 |
+| `kpl-tabs`（`data(kpl)`） | 每日分析完成后＋排程＋push | 6 | 3 | 是；收盘后 |
+| `market-mood` / `ths-mood` | 每日分析完成后＋排程＋push | 4 / 4 | 2 / 2 | 是；东财股池只能当天取 |
+| `daily-analysis-snapshot` | Vercel Cron 08:00、10:00 UTC＋GitHub 兜底 2 次 | 1 | 2 | 是；收盘后 |
+| `market-cycle`（`data(cycle)`） | 07:15、19:15 UTC＋push（路径较宽） | 5 | 9 | 是；日频 |
+| `dcf-prefill`（`data(dcf)`） | 22:30、09:30 UTC＋push | 2 | 7 | 是；日频 |
+| `etf-technical` / `etf-timing-shadow` | 各 2 次排程＋Vercel Cron | 3 / 3 | 3 / 1 | 是；日频 |
+| 其余约 25 个（宏观、公司行情、财报、息差、前推记录、美股扫描等） | 多为每天 1 次 | 合计 10 | 合计 11 | 是；日频或更低 |
+| **合计** | | **67** | **74** | 周末 11-28 窗口 13 |
+
+**浪费从哪来**：①只改了时间戳的提交 25 / 198（11-27 至 12-01，`cn-market` 7、`jixing` 7、`market-mood`/`ths-mood` 6）；②GitHub 排程实际迟到 10–13 小时（如 `daily-analysis` 07:35 的兜底在 20:28 UTC 才跑），迟到的每日分析兜底完成后又把 5 个页签工作流连带跑一遍，各提交一次（隔夜行情、时间戳）；③今天几星、同花顺各 4 次晚间兜底全挤到次日上午，几乎每次都提交；④开发日改脚本触发的 push 重跑（11-30 约 20 次）。
+
+**规则（2026-12-01 起）**：
+1. **时间戳闸门** `scripts/data-commit-gate.mjs`：11 个高频数据工作流（`daily-analysis-snapshot`、`jixing-tabs`、`ths-tabs`、`kpl-tabs`、`market-mood`、`ths-mood`、`cn-market`、`dcf-prefill`、`etf-technical`、`etf-timing-shadow`、`market-cycle`）在 `git add` 之后、`git commit` 之前调用：暂存区里只有 `generatedAt`／`updatedAt`／`fetchedAt`／`checkedAt`／`capturedAt` 字符串变化、且旧时间戳不到 20 小时 → 退出码 10，`git reset` 后不提交、不派发 Pages（工作区文件保留，末尾的产物检查照常读）。旧时间戳满 20 小时仍提交一次（心跳），页面「N 天未更新」与巡检不会误报；新增/删除文件、非 JSON、解析失败、任何实质变化一律提交。巡检（`data-freshness-check.mjs`）与产物检查只看观测日期，阈值不变。
+2. **只接准点链路**：五个页签/情绪工作流的 `workflow_run` 只接 `workflow_dispatch`（Vercel Cron 准点派发，北京约 16:45、18:10）或手动触发的每日分析，不接它迟到的 GitHub 兜底排程（job `if:`）；`cn-market` 只接由准点链路或手动触发的短线情绪，短线情绪的兜底排程、push 运行、被跳过的运行都不再连带。各工作流自己的兜底排程不变；Vercel Cron 失灵时退化为只靠这些兜底（与此前迟到兜底的效果相同）。
+3. **兜底排程减半**：今天几星、同花顺页签删掉北京 20:30、22:30 两次，保留 18:30、23:30（23:30 与产物检查 `readyAfter` 对齐）。按实际迟到，保留的两次多在次日早上与中午跑，仍能接国证凌晨后发布的估值。
+
+**预计**（用上面两个工作日窗口逐条回放：闸门按提交内容判定，链路按触发它的运行与上游事件判定，排程按当天第 2、3 次兜底判定）：周五 67 → 43（闸门 −14、链路 −8、排程 −2），周一 74 → 56（闸门 −9、链路 −6、排程 −3）；周一剩下的约 20 次来自开发中的 push 重跑（`market-cycle`、`dcf-prefill`、页签脚本）。即**普通工作日机器人 ≈ 45 次、开发密集日 ≈ 55 次、周末 ≈ 13 次**，加人手推送（批量推则约 20–30 次）后低于 100。
+
+**要盯的**：一周后（约 12-08）按 `gh api 'repos/TurboSnails/BusinessWeb/deployments?environment=Production&per_page=100'` 数每天的 Production 部署，机器人应 ≤ 50；`data(...)` 提交里不应再有只改时间戳的；页签数据的到达时间与产物检查结论不应变差。若仍超：①人手推送攒批（一次推送 = 一次部署 + 一次 push 重跑）；②收窄 `market-cycle` 的 push 路径；③在 Vercel 控制台改用「部署分支」节流（见下）。
+
+**彻底的办法（需要控制台，未做）**：Vercel → Settings → Git → Production Branch 改为 `deploy`，并在 `vercel.json` 加 `"git": {"deploymentEnabled": {"main": false}}`（否则 `main` 每次推送仍建 Preview 部署、照样计数）；再加一个 GitHub Actions 工作流在推到 `main` 后决定何时 `git push origin main:deploy`（改代码立刻推；只改数据时至多每 N 分钟推一次）。这样部署次数完全由仓库控制，但两站会有最多 N 分钟差异、改动是单向门，需要用户决定后再做。
+
 ## Vercel Cron 准点触发（2026-11-14 新增）
 
 **为什么**：GitHub 的 `schedule` 实测迟到 6–10 小时（2026-11-14 统计近 10 次中位 5h44m–8h04m，最大 10h36m）。每日分析跑到北京时间次日凌晨，当天收盘快照已取不到；公司行情 cron 10:40 UTC 实际约 18:00 UTC 才跑，正值美股盘中，存进去的美股价是盘中价。

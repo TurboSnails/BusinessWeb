@@ -10,10 +10,9 @@ on:
     workflows: ['Update daily analysis']
     types: [completed]
   schedule:
-    # 北京 18:30 兜底；中证估值、上交所 ETF 份额等晚间才发布，再在 20:30、22:30、23:30 补跑（脚本幂等，日期未变不写）
+    # 北京 18:30 兜底；中证估值、上交所 ETF 份额等晚间才发布，再在 23:30 补跑（脚本幂等，日期未变不写）。
+    # 部署预算（2026-12-01）：原有 20:30、22:30 两次已删——GitHub 排程实际迟到 10–13 小时，四次都挤到次日上午各提交一次（docs/data-maintenance.md「部署预算」）
     - cron: '30 10 * * 1-5'
-    - cron: '30 12 * * 1-5'
-    - cron: '30 14 * * 1-5'
     - cron: '30 15 * * 1-5'
   push:
     branches: [main]
@@ -34,6 +33,9 @@ concurrency:
 
 jobs:
   update:
+    # 部署预算：只接准点的「每日分析」（Vercel Cron 派发 = workflow_dispatch，北京约 16:45、18:10）。它的 GitHub 兜底排程常迟到 10–13 小时，
+    # 跑到深夜或次日再连带本工作流提交一次，只占 Vercel 部署额度（docs/data-maintenance.md「部署预算」）；本工作流另有自己的兜底排程。
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -107,6 +109,9 @@ jobs:
           set -euo pipefail
           git add public/data/ths-tab-*.json public/data/etf-flow.json data-raw/ths-tab-* 2>/dev/null || true
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # 部署预算：只改了生成时间戳（20 小时内）就不提交——每次推 main 都占一次 Vercel 部署额度（docs/data-maintenance.md「部署预算」）
+          gate=0; node scripts/data-commit-gate.mjs || gate=$?
+          if [ "$gate" = 10 ]; then git reset -q; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "data(ths): 同花顺页签数据 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
