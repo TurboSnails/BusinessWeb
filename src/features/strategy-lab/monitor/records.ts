@@ -995,6 +995,7 @@ const lvTiming: MonitorRecord = {
 
 const THREE_MARKET_START = '2026-12'
 const THREE_MARKET_MONTHS = 36
+const THREE_MARKET_FINAL_MONTHS = 60
 const threeMarket: MonitorRecord = {
   id: 'three-market-l117',
   name: '三地分仓位前推（A 股 / 港股四票）',
@@ -1002,16 +1003,18 @@ const threeMarket: MonitorRecord = {
   verdict: { kind: 'pending', text: 'L-117 C1「历史未证伪」：2007-04 至 2026-10 三地组合年化 6.81%、回撤 −45.25%，固定 43/36/21 为 6.64% / −58.20%；余量薄、好处大半来自 2008。数据都已看过，是否成立看 2026-12 起的前推。不改综合策略。' },
   market: '跨市场',
   start: '2026-12 起，每月末一行',
-  cadence: '每月末读 A 股 / 港股四张票（乐咕 PE、000300 / 恒指均线、Shibor 3M / 1M HIBOR、v2.2 正式定档），冻结有利票数与仓位；只追加',
+  cadence: '每月末读 A 股 / 港股四张票（乐咕 PE、000300 / 恒指日线月末、Shibor 3M / 1M HIBOR 原生月、v2.2 正式定档），冻结有利票数、仓位与下一收益月目标权重；只追加',
   sources: ['threeMarket'],
   reviews: [
     { date: '2027-12', label: '满 12 个月：只描述，不判定' },
     { date: '2028-12', label: '满 24 个月：只描述，不判定' },
-    { date: '2029-12', label: '满 36 个月（2026-12 至 2029-11）第一次判定' },
+    { date: '2030-01', label: '36 个信号月（至 2029-11）对应收益到 2029-12 后，最早第一次判定' },
+    { date: '2031-12', label: '第一次「不确定」时，满 60 个月最后一次判定' },
   ],
   rules: [
-    { text: '满 36 个月末读数（2026-12 至 2029-11）后判定：三地组合（美股 43% 固定 + A 股 36%×f_A + 港股 21%×f_H，f = 有利票数 ÷ 4）的最大回撤浅于固定 43/36/21，且年化差 ≥ −1 个百分点 → 前推确认；回撤更深或年化低 1 个百分点以上 → 前推不成立。', source: 'L-117 INTEGRATION §8；L-107 风格到期判定' },
-    { text: '前推期内不改四张票定义、阈值与合成方式；已写入的月末读数只追加。生产资金面用 Shibor 3M 代替研究里的 FRED 银行间月均值（见 CLARIFY-2）。', source: 'L-117 CLARIFY-2；SPEC 第 3 节' },
+    { text: '收益按 SPEC 第 2 节人民币全收益（美股/A 股/港股扣年费、现金 = 上月末中国 3M 利率/1200、调仓 κ=0.15%）与 L-106 组合引擎；信号月 m 的 f 用于收益月 t=m+1。台账同步冻 returns[] 目标权重。', source: 'L-117 SPEC 第 2 节；CLARIFY-2' },
+    { text: '满 36 个信号月（2026-12 至 2029-11，收益窗到 2029-12）后最早于 2030-01 判定：三地组合（美股 43% 固定 + A 股 36%×f_A + 港股 21%×f_H，f = 有利票数 ÷ 4）最大回撤浅于固定 43/36/21，且年化差 ≥ −1 个百分点 → 前推确认；回撤更深或年化低 1 个百分点以上 → 前推不成立；其余「不确定」，满 60 个月（约 2031-12）终判。', source: 'L-117 CLARIFY-2；L-107 风格 36/60 与不确定等级' },
+    { text: '前推期内不改四张票定义、阈值与合成方式；已写入的月末读数只追加。港股价用 hsi.daily 月末；资金面要求 M 与 M−3 为当月真实利率（见 CLARIFY-2：Shibor vs FRED 234 月中 13 月不一致）。', source: 'L-117 CLARIFY-2；SPEC 第 3 节' },
   ],
   expected: { text: '历史余量薄（对同平均仓位恒定只多 0.14 个百分点），36 个月内更可能「差不多」或略差；要遇到类似 2008 的三地同步大跌，回撤优势才容易再现。', source: 'L-117 RESULTS' },
   evaluate(loaded, now) {
@@ -1031,7 +1034,7 @@ const threeMarket: MonitorRecord = {
     const curH = obj(obj(current?.markets)?.H)
     return combine(checks, {
       accumulated: rows.length
-        ? `${rows.length} 个前推月末读数（目标 ${THREE_MARKET_MONTHS}；至 ${str(d?.decisionThrough) ?? '2029-11'}）`
+        ? `${rows.length} 个前推月末读数（目标 ${THREE_MARKET_MONTHS}；至 ${str(d?.decisionThrough) ?? '2029-11'}；最早判定 ${str(d?.firstJudge) ?? '2030-01'}）`
         : `尚无冻结行（${THREE_MARKET_START} 月末起写入）`,
       latest: last
         ? `${lastMonth}：A 股 ${pct(num(a?.share))}（有利 ${num(a?.favorable) ?? '—'} / 4）、港股 ${pct(num(h?.share))}（有利 ${num(h?.favorable) ?? '—'} / 4）`
@@ -1039,10 +1042,10 @@ const threeMarket: MonitorRecord = {
           ? `当月预估 ${str(current.month)}：A ${pct(num(curA?.share))}、港 ${pct(num(curH?.share))}（尚未冻结）`
           : `尚无读数（等 ${THREE_MARKET_START} 月末与 v2.2 正式定档）`,
       gauges: [{
-        label: '判定条件：满 36 个月',
+        label: '判定条件：满 36 个信号月（收益齐后最早 2030-01）',
         value: `${rows.length} 个月`,
-        target: `≥ ${THREE_MARKET_MONTHS} 个月（2029-11）`,
-        distance: rows.length >= THREE_MARKET_MONTHS ? '已满足，按规则判定' : `还差 ${THREE_MARKET_MONTHS - rows.length} 个月`,
+        target: `≥ ${THREE_MARKET_MONTHS} 个月（终判 ${THREE_MARKET_FINAL_MONTHS}）`,
+        distance: rows.length >= THREE_MARKET_MONTHS ? '已满足信号月，按收益窗与规则判定' : `还差 ${THREE_MARKET_MONTHS - rows.length} 个月`,
         progress: Math.min(1, rows.length / THREE_MARKET_MONTHS),
       }],
     })

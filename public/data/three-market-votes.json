@@ -4,17 +4,17 @@
     {
       "id": "legulegu-index-basic-pe",
       "url": "https://legulegu.com/api/stockdata/index-basic-pe",
-      "fetchedAt": "2026-11-30T23:53:30.719Z"
+      "fetchedAt": "2026-12-01T00:13:24.970Z"
     },
     {
       "id": "eniu-hsi-pe",
       "url": "https://eniu.com/chart/peindex/hkhsi/t/all",
-      "fetchedAt": "2026-11-30T23:53:30.719Z"
+      "fetchedAt": "2026-12-01T00:13:24.970Z"
     },
     {
       "id": "hkma-hibor",
       "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/monthly-statistical-bulletin/er-ir/hk-interbank-ir-endperiod",
-      "fetchedAt": "2026-11-30T23:53:30.719Z"
+      "fetchedAt": "2026-12-01T00:13:24.970Z"
     },
     {
       "id": "index-history",
@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-11-30T23:53:30.719Z",
+  "generatedAt": "2026-12-01T00:13:24.970Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -47,11 +47,17 @@
   "currency": null,
   "status": "complete",
   "ledger": "L-117",
-  "rule": "L-117 C1：A 股、港股各数四张票（本地估值 / 趋势 / 资金面 + 美国 v2.2）；不利 = PE 近 10 年分位 ≥ 80%、月末价低于 10 个月均线、短端利率 3 个月升 ≥ 1 个百分点、v2.2 为 defense / lean-defense；仓位 = 有利票数 ÷ 4。美股 43% 不动。",
+  "rule": "L-117 C1：A 股、港股各数四张票（本地估值 / 趋势 / 资金面 + 美国 v2.2）；不利 = PE 近 10 年分位 ≥ 80%、月末价低于 10 个月均线、短端利率 3 个月升 ≥ 1 个百分点、v2.2 为 defense / lean-defense；仓位 = 有利票数 ÷ 4。美股 43% 不动。组合收益按 SPEC 第 2 节人民币全收益（美股/A 股/港股扣年费、现金 = 上月末中国 3M 利率/1200、调仓 κ=0.15%）与 L-106 组合引擎计算；信号月 m 的 f 用于收益月 t = m+1；36 个信号月（2026-12～2029-11）对应收益月到 2029-12，最早判定 2030-01；第一次不确定则满 60 个月（约 2031-12）终判。",
   "since": "2026-12",
   "decisionMonths": 36,
   "decisionThrough": "2029-11",
-  "note": "前推读数：只记录、不操作。完整月份按月末四张票冻结后不再改动；判定见 L-117 / L-107 风格规则（满 36 个月看组合回撤与年化）。",
+  "returnThrough": "2029-12",
+  "firstJudge": "2030-01",
+  "finalMonths": 60,
+  "finalJudge": "2031-12",
+  "note": "前推读数：只记录、不操作。完整月份按月末四张票冻结后不再改动；收益按 SPEC §2（人民币全收益、年费、现金利率、κ=0.15%）与 L-106 引擎，信号月 f 用于下一收益月；36 个信号月对应收益到 2029-12，最早判定 2030-01；不确定则满 60 个月（2031-12）终判。",
   "current": null,
-  "rows": []
+  "rows": [],
+  "returns": [],
+  "missing": []
 }

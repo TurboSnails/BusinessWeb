@@ -70,12 +70,15 @@ const LEDGERS = {
   },
   'three-market-votes.json': {
     frequency: 'monthly', calendar: 'cn', lag: 45, frozen: ['rows'], lib: threeMarket,
-    rebuild: previous => threeMarket.buildRecord({
-      previous,
-      series: { A: { pe: new Map(), px: new Map(), rate: new Map() }, H: { pe: new Map(), px: new Map(), rate: new Map() }, tiers: new Map() },
-      sources: { A: { pe: 't', px: 't', rate: 't' }, H: { pe: 't', px: 't', rate: 't' }, tier: 't' },
-      today: TODAY, generatedAt: GEN, liveRows: [],
-    }),
+    rebuild: previous => {
+      const { blocked: _b, newlyMissing: _n, ...record } = threeMarket.buildRecord({
+        previous,
+        series: { A: { pe: new Map(), px: new Map(), rate: new Map() }, H: { pe: new Map(), px: new Map(), rate: new Map() }, tiers: new Map() },
+        sources: { A: { pe: 't', px: 't', rate: 't' }, H: { pe: 't', px: 't', rate: 't' }, tier: 't' },
+        today: TODAY, generatedAt: GEN, liveRows: [],
+      })
+      return record
+    },
   },
   'limitdown-forward/l087.json': {
     frequency: 'daily', calendar: 'cn', lag: 3, frozen: ['readings', 'closes', 'missing'], lib: limitdown,

@@ -41,14 +41,19 @@ jobs:
         run: node scripts/vol-target-shadow.mjs
       - name: Update late-cycle warning shadow readings (frozen months are never rewritten)
         run: node scripts/late-cycle-shadow.mjs
-      # L-117 三地分仓位：月末未齐（缺正式档位）时脚本不写新行、正常退出；已冻结行被改写则失败
+      # L-117 三地分仓位：用 timeout 包 node（不用 step timeout-minutes，以免跳过提交）；退出码 2 = 冻结行被改写，立即失败；其他非零先记下
       - name: Update three-market votes forward readings (frozen months are never rewritten)
         shell: bash
         run: |
           set +e
-          node scripts/three-market-votes-record.mjs
+          timeout 180 node scripts/three-market-votes-record.mjs
           code=$?
-          if [ "$code" -ne 0 ]; then
+          if [ "$code" -eq 124 ]; then
+            echo "::error::Three-market votes forward timed out after 180s"
+            echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }three-market-votes" >> "$GITHUB_ENV"
+          elif [ "$code" -eq 2 ]; then
+            exit 1
+          elif [ "$code" -ne 0 ]; then
             echo "::error::Three-market votes forward refresh failed (exit $code); other data is still committed, the job fails at the end"
             echo "SHADOW_FAILED=${SHADOW_FAILED:+$SHADOW_FAILED, }three-market-votes" >> "$GITHUB_ENV"
           fi

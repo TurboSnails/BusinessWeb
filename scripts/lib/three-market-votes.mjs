@@ -1,13 +1,31 @@
 // L-117 C1 三地分仓位：A 股 / 港股各四张票（估值、趋势、资金面、全球）→ 仓位 = 有利票数 ÷ 4。
 // 纯函数，与 docs/research/three-market-sizing-2026-12-01/run.py 的票规则一致；回放测试用研究冻结快照对 f_series 零差。
-// 前推台账：每月末冻结一行，只追加、不改已写入行。
+// 前推台账：每月末冻结一行，只追加、不改已写入行；未就绪月份 break（不跳过），过期写 missing。
 
 export const LEDGER = 'L-117'
 export const SINCE = '2026-12'
-/** 满 36 个前推月末读数后判定（2026-12 至 2029-11） */
+/** 满 36 个信号月末读数（2026-12 至 2029-11）；对应收益月到 2029-12，最早判定 2030-01 */
 export const DECISION_MONTHS = 36
 export const DECISION_THROUGH = '2029-11'
-export const RULE = 'L-117 C1：A 股、港股各数四张票（本地估值 / 趋势 / 资金面 + 美国 v2.2）；不利 = PE 近 10 年分位 ≥ 80%、月末价低于 10 个月均线、短端利率 3 个月升 ≥ 1 个百分点、v2.2 为 defense / lean-defense；仓位 = 有利票数 ÷ 4。美股 43% 不动。'
+/** 收益月滞后信号月 1 个月；36 个信号月的收益窗终点 */
+export const RETURN_THROUGH = '2029-12'
+/** 第一次判定不早于收益窗结束后的下月初 */
+export const FIRST_JUDGE = '2030-01'
+/** L-107 风格：第一次不确定时满 60 个月再判 */
+export const FINAL_MONTHS = 60
+export const FINAL_JUDGE = '2031-12'
+/** 月末过后仍未就绪超过该日历天数 → 写入 missing 并以非零退出 */
+export const LATE_DAYS = 10
+
+export const RULE = [
+  'L-117 C1：A 股、港股各数四张票（本地估值 / 趋势 / 资金面 + 美国 v2.2）；',
+  '不利 = PE 近 10 年分位 ≥ 80%、月末价低于 10 个月均线、短端利率 3 个月升 ≥ 1 个百分点、v2.2 为 defense / lean-defense；',
+  '仓位 = 有利票数 ÷ 4。美股 43% 不动。',
+  '组合收益按 SPEC 第 2 节人民币全收益（美股/A 股/港股扣年费、现金 = 上月末中国 3M 利率/1200、调仓 κ=0.15%）与 L-106 组合引擎计算；',
+  '信号月 m 的 f 用于收益月 t = m+1；36 个信号月（2026-12～2029-11）对应收益月到 2029-12，最早判定 2030-01；',
+  '第一次不确定则满 60 个月（约 2031-12）终判。',
+].join('')
+
 export const DEFENSE_TIERS = new Set(['defense', 'lean-defense'])
 export const VALUATION_THR = 0.8
 export const VALUATION_MIN = 24
@@ -51,6 +69,81 @@ export function monthlyFfill(byMonth, start, end) {
     if (last != null) out.set(m, typeof last === 'object' && last !== null && 'value' in last ? last : { date: `${m}-01`, value: last })
   }
   return out
+}
+
+/**
+ * 只填到最后一个真实观测月（含），绝不把滞后月份填成「当月」。
+ * 历史内部缺口可填；前沿未发布的月份保持缺失。
+ */
+export function monthlyFfillToLastObs(byMonth, start, end) {
+  const months = [...byMonth.keys()].filter(m => m >= start && m <= end).sort()
+  const lastObs = months.at(-1)
+  if (!lastObs || lastObs < start) return new Map()
+  return monthlyFfill(byMonth, start, lastObs)
+}
+
+/** 该月是否有真实观测（非向前填充） */
+export function hasNativeMonth(byMonth, month) {
+  return byMonth.has(month)
+}
+
+/** 资金面冻结就绪：M 与 M−3 都必须是当月真实值 */
+export function liquidityNativeReady(rateRaw, month) {
+  return hasNativeMonth(rateRaw, month) && hasNativeMonth(rateRaw, addMonth(month, -LIQ_LOOKBACK))
+}
+
+/** 日历月末日 YYYY-MM-DD */
+export function monthEndDay(month) {
+  const [y, mo] = month.split('-').map(Number)
+  return new Date(Date.UTC(y, mo, 0)).toISOString().slice(0, 10)
+}
+
+/** today 距该月日历月末的日历天数（月末当天为 0） */
+export function daysPastMonthEnd(month, today) {
+  return Math.floor((Date.parse(today) - Date.parse(monthEndDay(month))) / 86400000)
+}
+
+/** 待冻结信号月（SINCE … currentMonth−1，排除已冻结与已记 missing） */
+export function pendingMonths(previous, today) {
+  const currentMonth = today.slice(0, 7)
+  const have = new Set((previous?.rows ?? []).map(r => r.month))
+  const miss = new Set((previous?.missing ?? []).map(r => r.month))
+  const out = []
+  for (let m = SINCE; m < currentMonth; m = addMonth(m, 1)) {
+    if (!have.has(m) && !miss.has(m)) out.push(m)
+  }
+  return out
+}
+
+/**
+ * 月末输入是否齐：各序列日期落在 M 月、利率 M 与 M−3 为原生值、v2.2 正式定档。
+ * series.rate* 用于验票；rate*Raw 用于验「非 ffill」。
+ */
+export function monthReady(month, {
+  peA, peH, pxA, pxH, rateA, rateH, rateARaw, rateHRaw, official, requireOfficialTier = true,
+}) {
+  const reasons = []
+  if (requireOfficialTier && !official) reasons.push('缺 v2.2 正式定档')
+  const checkObs = (label, map) => {
+    const row = map?.get(month)
+    const date = row == null ? null : (typeof row === 'number' ? null : row.date)
+    if (row == null || (typeof row !== 'number' && (row.value == null || !Number.isFinite(row.value)))) {
+      reasons.push(`${label} 缺 ${month} 读数`)
+    } else if (date && date.slice(0, 7) !== month) {
+      reasons.push(`${label} 日期 ${date} 不在 ${month}`)
+    }
+  }
+  checkObs('A股PE', peA)
+  checkObs('港股PE', peH)
+  checkObs('A股价', pxA)
+  checkObs('港股价', pxH)
+  if (!liquidityNativeReady(rateARaw ?? rateA, month)) {
+    reasons.push(`A股利率缺 ${month} 或 ${addMonth(month, -LIQ_LOOKBACK)} 当月真实值（禁止用向前填充冻结）`)
+  }
+  if (!liquidityNativeReady(rateHRaw ?? rateH, month)) {
+    reasons.push(`港股利率缺 ${month} 或 ${addMonth(month, -LIQ_LOOKBACK)} 当月真实值（禁止用向前填充冻结）`)
+  }
+  return { ready: reasons.length === 0, reasons }
 }
 
 /** 与 run.py 完全一致的窗口：pe.index > m-120 且 ≤ m（Period 减法） */
@@ -221,23 +314,86 @@ export function freezeMonth(month, series, sources, { tierStatus = null, frozenA
   return { month, markets, frozenAt }
 }
 
+/** 信号月冻结后，记下对应收益月的目标权重（实际损益按 SPEC §2 引擎另算 / 另冻） */
+export function returnTargetFromSignal(row) {
+  const fA = row.markets.A.share
+  const fH = row.markets.H.share
+  if (fA == null || fH == null) return null
+  const wUs = 0.43
+  const wA = 0.36 * fA
+  const wH = 0.21 * fH
+  return {
+    month: addMonth(row.month, 1),
+    signalMonth: row.month,
+    fA,
+    fH,
+    weights: { us: wUs, a: wA, h: wH, cash: 1 - wUs - wA - wH },
+    algorithm: 'SPEC §2 人民币全收益 + L-106 引擎（年费、现金利率、κ=0.15%）；本行先冻目标权重，损益待收益月收齐后写入',
+    frozenAt: row.frozenAt,
+  }
+}
+
 /**
- * 在已有记录上追加已结束月份（≥ SINCE、< currentMonth），已有月跳过。
- * 缺任一侧 share（票不全）或缺正式档位时跳过该月，下一次再试。
+ * 在已有记录上按月顺序追加已结束月份（≥ SINCE、< currentMonth）。
+ * 遇到未就绪月份 break（不 continue 跳过）；超过 LATE_DAYS 写入 missing。
+ * rateARaw / rateHRaw：未 ffill 的原生月度利率，用于就绪检查。
  */
-export function buildRecord({ previous, series, sources, today, generatedAt, requireOfficialTier = true, liveRows = [] }) {
+export function buildRecord({
+  previous, series, sources, today, generatedAt,
+  requireOfficialTier = true, liveRows = [],
+  rateARaw = null, rateHRaw = null, lateDays = LATE_DAYS,
+}) {
   const currentMonth = today.slice(0, 7)
   const rows = [...(previous?.rows ?? [])]
+  const missing = [...(previous?.missing ?? [])]
+  const returns = [...(previous?.returns ?? [])]
   const have = new Set(rows.map(r => r.month))
+  const missSet = new Set(missing.map(r => r.month))
+  const returnHave = new Set(returns.map(r => r.month))
   const officialOf = m => (liveRows ?? []).find(r => r?.d === m && r.status === 'official')
+  const newlyMissing = []
+  let blocked = null
 
-  for (const month of [...series.tiers.keys()].sort()) {
-    if (month < SINCE || month >= currentMonth || have.has(month)) continue
+  for (let month = SINCE; month < currentMonth; month = addMonth(month, 1)) {
+    if (have.has(month) || missSet.has(month)) continue
     const official = officialOf(month)
-    if (requireOfficialTier && !official) continue
+    const check = monthReady(month, {
+      peA: series.A.pe,
+      peH: series.H.pe,
+      pxA: series.A.px,
+      pxH: series.H.px,
+      rateA: series.A.rate,
+      rateH: series.H.rate,
+      rateARaw: rateARaw ?? series.A.rate,
+      rateHRaw: rateHRaw ?? series.H.rate,
+      official,
+      requireOfficialTier,
+    })
+    if (!check.ready) {
+      const late = daysPastMonthEnd(month, today) > lateDays
+      if (late) {
+        const entry = { month, reasons: check.reasons, markedAt: today }
+        missing.push(entry)
+        missSet.add(month)
+        newlyMissing.push(entry)
+      } else {
+        blocked = { month, reasons: check.reasons }
+      }
+      break
+    }
     const tier = official?.final ?? series.tiers.get(month)
-    if (tier == null) continue
-    // 用正式档位覆盖
+    if (tier == null) {
+      const late = daysPastMonthEnd(month, today) > lateDays
+      const reasons = ['缺档位']
+      if (late) {
+        const entry = { month, reasons, markedAt: today }
+        missing.push(entry)
+        newlyMissing.push(entry)
+      } else {
+        blocked = { month, reasons }
+      }
+      break
+    }
     const tagged = {
       A: series.A,
       H: series.H,
@@ -247,9 +403,25 @@ export function buildRecord({ previous, series, sources, today, generatedAt, req
       tierStatus: official ? 'official' : 'estimate',
       frozenAt: today,
     })
-    if (row.markets.A.share == null || row.markets.H.share == null) continue
+    if (row.markets.A.share == null || row.markets.H.share == null) {
+      const late = daysPastMonthEnd(month, today) > lateDays
+      const reasons = ['四张票未齐（估值窗 / 趋势窗不足）']
+      if (late) {
+        const entry = { month, reasons, markedAt: today }
+        missing.push(entry)
+        newlyMissing.push(entry)
+      } else {
+        blocked = { month, reasons }
+      }
+      break
+    }
     rows.push(row)
     have.add(month)
+    const target = returnTargetFromSignal(row)
+    if (target && !returnHave.has(target.month)) {
+      returns.push(target)
+      returnHave.add(target.month)
+    }
   }
 
   // 当月预估（不冻结）
@@ -258,11 +430,11 @@ export function buildRecord({ previous, series, sources, today, generatedAt, req
     const live = liveRows.find(r => r?.d === currentMonth)
     const tier = live?.final ?? series.tiers.get(currentMonth) ?? null
     if (tier != null) {
-      const tagged = { A: series.A, H: series.H, tiers: new Map([[currentMonth, tier]]) }
-      // 补齐 pe/px/rate 仍用完整 series
-      tagged.A = series.A
-      tagged.H = series.H
-      tagged.tiers = new Map([...series.tiers])
+      const tagged = {
+        A: series.A,
+        H: series.H,
+        tiers: new Map([...series.tiers]),
+      }
       tagged.tiers.set(currentMonth, tier)
       const est = freezeMonth(currentMonth, tagged, sources, { tierStatus: live?.status ?? 'estimate', frozenAt: null })
       current = { month: currentMonth, markets: est.markets, tierStatus: live?.status ?? 'estimate' }
@@ -276,9 +448,21 @@ export function buildRecord({ previous, series, sources, today, generatedAt, req
     since: SINCE,
     decisionMonths: DECISION_MONTHS,
     decisionThrough: DECISION_THROUGH,
-    note: '前推读数：只记录、不操作。完整月份按月末四张票冻结后不再改动；判定见 L-117 / L-107 风格规则（满 36 个月看组合回撤与年化）。',
+    returnThrough: RETURN_THROUGH,
+    firstJudge: FIRST_JUDGE,
+    finalMonths: FINAL_MONTHS,
+    finalJudge: FINAL_JUDGE,
+    note: [
+      '前推读数：只记录、不操作。完整月份按月末四张票冻结后不再改动；',
+      `收益按 SPEC §2（人民币全收益、年费、现金利率、κ=0.15%）与 L-106 引擎，信号月 f 用于下一收益月；`,
+      `36 个信号月对应收益到 ${RETURN_THROUGH}，最早判定 ${FIRST_JUDGE}；不确定则满 ${FINAL_MONTHS} 个月（${FINAL_JUDGE}）终判。`,
+    ].join(''),
     current,
     rows,
+    returns,
+    missing,
+    blocked,
+    newlyMissing,
   }
 }
 

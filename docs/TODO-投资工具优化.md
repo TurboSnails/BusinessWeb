@@ -82,7 +82,8 @@
 
 - [ ] 5.1 **三地分仓位**：宏观攻守与市场雷达全是美国数据，A 股 36%、港股 21% 没有仓位规则。各市场自己的估值、趋势、流动性输入，统一按人民币全收益计；美国宏观降为全球风险因子。需预注册。
   - 2026-12-01：L-117 C1「按票数比例」历史未证伪（2007-04 至 2026-10 年化 6.81% / −45.25% 对固定 6.64% / −58.20%，余量薄、好处大半来自 2008），C2 不通过；已放「通过检验」。生产改法（月度票读数、页面旁注、前推）见 `docs/research/three-market-sizing-2026-12-01/INTEGRATION.md` §8，等用户决定后再做。
-  - [x] 5.1 前推台账（2026-12-01，manager 决定建）：`scripts/lib/three-market-votes.mjs` + `scripts/three-market-votes-record.mjs` → `public/data/three-market-votes.json`（月末追加，macro-snapshot 工作流）；回放钉死 `f_series`；策略监控 / forward-digest 登记；通过检验页 shadow 改为实际记录；**不改综合策略与说明书**。满 36 个月（2029-11）看组合回撤与年化。
+  - [x] 5.1 前推台账（2026-12-01，manager 决定建）：`scripts/lib/three-market-votes.mjs` + `scripts/three-market-votes-record.mjs` → `public/data/three-market-votes.json`（月末追加，macro-snapshot 工作流）；回放钉死 `f_series`；策略监控 / forward-digest 登记；通过检验页 shadow 改为实际记录；**不改综合策略与说明书**。36 个信号月至 2029-11、收益到 2029-12，最早判定 2030-01（不确定则 60 个月终判）。
+  - [ ] 5.1.a **`parseMonthly` 时区错位**（Yahoo `interval=1mo`）：bar 时间戳是交易所时区每月 1 日 00:00，`toISOString` 变成上月最后一天，导致 `index-history.json` 的 `hsi.monthly` / `sse.monthly` 整列错一个月。L-117 前推已改用 `hsi.daily` → `lastByMonth` 规避；其他仍读 `*.monthly` 的页面需另修 `server/indexes.mjs` 的 `parseMonthly`（本分支不改）。
 - [x] 5.2 **一个权威状态机**（2026-12-01，只改展示）：综合策略档位是唯一仓位结论；市场雷达综合档、牛熊周期面板、风险预算阶段灯、宏观大师/外圈 200 日线一律作诊断，综合策略页「主结论与诊断」逐项标一致/分歧/已计入/不同问题（`authority.ts` + `DiagnosticsPanel.tsx`）。标普三种趋势定义登记在 `indicatorRegistry.ts` 的 `SPX_TREND`（十个月均线 primary，20 周线与 200 日线 diagnostic）；说明书 v1.3.3 第十二章写明。不改信号逻辑或阈值。
 - [ ] 5.3 **热度分位基准漂移**：从 1900/1945 年起的扩展窗口分位，导致 2000 年后「偏冷」0 个月、衰退底部区 71 个月全在 2000 年前（`indicators.mjs:604-612`）；雷达综合分直接套宏观攻守分档线（`:880`）。改滚动 20 年或去趋势分位，雷达分档单独标定。需预注册。
   - 2026-12-01：仓位检验按 LEDGER 规则跳过（L-114：滚动 20 年 / 对称分档即 L-008 F1/F2，冷却至 2027-02-22）；展示层改法见 `docs/research/heat-percentile-2026-12-01/INTEGRATION.md`（未做）。
