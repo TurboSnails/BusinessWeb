@@ -158,6 +158,7 @@
 
 ### 其他
 
+- [x] Supabase 迁移已在 BusinessWeb 项目（`wrcxymsdfpgontzbxozt`）SQL Editor 依次执行（2026-12-01）：`202612010001_candidates_schema_v2.sql`、`202612010002_plan_payload_schema_v1_v3.sql`、`202612010003_plan_payload_limit_v3.sql`。执行前核对现存数据（计划 v1、961 字节；候选 v1、10 条）可通过新约束；执行后核对：候选约束接受 schemaVersion 1/2，计划约束接受 1/2/3、上限 2 MiB，`businessweb_put_plan_snapshot` 已更新（security invoker，EXECUTE 仅 postgres / service_role）。
 - [x] 港股交易日历（2026-12-01）：`scripts/lib/trading-calendar.mjs` 的 `hk.closed` 原先为空，港股公休被当成交易日、新鲜度误报 stale。已写入港交所证券假期 2025–2027（CT/063/24、CT/075/25、CT/077/26：[2025](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2024/ce_SEHK_CT_063_2024.pdf)、[2026](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2025/ce_SEHK_CT_075_2025.pdf)、[2027](https://www.hkex.com.hk/-/media/HKEX-Market/Services/Circulars-and-Notices/Participant-and-Members-Circulars/SEHK/2026/ce_SEHK_CT_077_2026.pdf)）；半日市不进 `closed`（与美股 early close 同口径）。`docs/data-maintenance.md` 同步改掉「港股暂只排周末」。
 
 - [x] `scripts/migrate-dataset-envelope.mjs` 重包外壳时按规则重建 `source`，会丢掉生产脚本运行时追加的来源（如日 K 走腾讯备用时的 `tencent-kline`，`ths-tab-etf` / `ths-tab-cbond` 实测）。重包应保留已有 `source` 里不在规则内的条目（2026-12-01 合并时发现，手工还原）。
