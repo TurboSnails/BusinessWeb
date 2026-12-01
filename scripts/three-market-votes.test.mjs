@@ -184,7 +184,9 @@ test('港股月末价：生产 hsi.daily lastByMonth 与研究 yahoo_hsi_daily �
   const study = lastByMonth(readGz('docs/research/hk-timing-2026-11-30/inputs.json.gz').yahoo_hsi_daily)
   const fromDaily = lastByMonth(ih.indexes.hsi.daily)
   const fromMonthly = lastByMonth(ih.indexes.hsi.monthly)
-  const overlap = [...fromDaily.keys()].filter(m => study.has(m) && m >= '2025-01').sort()
+  // 研究快照取于 2026-11-30 当天，最后一个月可能还没收盘（快照里是月中最新价），只比较它之前的完整月份
+  const studyLast = [...study.keys()].sort().at(-1)
+  const overlap = [...fromDaily.keys()].filter(m => study.has(m) && m >= '2025-01' && m < studyLast).sort()
   assert.ok(overlap.length >= 6, `重叠近月太少：${overlap.length}`)
   const near = (a, b) => Math.abs(a - b) < 0.05
   for (const m of overlap) {
@@ -196,7 +198,6 @@ test('港股月末价：生产 hsi.daily lastByMonth 与研究 yahoo_hsi_daily �
     if (fromMonthly.has(m) && m < [...fromDaily.keys()].sort().at(-1)) assert.ok(near(fromMonthly.get(m).value, fromDaily.get(m).value), `monthly ${m}: ${fromMonthly.get(m).value} vs daily ${fromDaily.get(m).value}`)
   }
   assert.ok(near(fromDaily.get('2026-10')?.value, 23294.42))
-  assert.ok(near(fromDaily.get('2026-11')?.value, 22694.77))
 })
 
 test('利率：ffill 不到未发布月；冻结要求 M 与 M−3 原生值', () => {

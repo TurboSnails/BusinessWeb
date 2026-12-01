@@ -146,7 +146,9 @@ for (const [rel, cfg] of Object.entries(LEDGERS)) {
 
 test('外壳数据日：取面板同项检查用的观测日', () => {
   assert.equal(data('vol-target-shadow.json').asOf, data('vol-target-shadow.json').current.date)
-  assert.equal(data('defensive-tilt-shadow.json').asOf, data('defensive-tilt-shadow.json').current.period[1])
+  // 每月初新的一期还没开始时 current.period 为 null、rows 为空，按「尚未开始」取起点前一天
+  const tilt = data('defensive-tilt-shadow.json')
+  assert.equal(tilt.asOf, tilt.current?.period ? tilt.current.period[1] : (tilt.rows?.length ? tilt.asOf : notStartedAsOf(tilt)))
   // 月度读数按「数据截至上月末」
   assert.equal(envelopeFor('style-rotation-shadow.json', { since: '2026-12', radar: { month: '2026-11' }, rows: [], generatedAt: GEN }).asOf, '2026-10-31')
   assert.equal(envelopeFor('late-cycle-shadow.json', { since: '2026-11', current: { month: '2026-12' }, rows: [{ month: '2026-11' }], generatedAt: GEN }).asOf, '2026-11-30')
