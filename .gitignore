@@ -71,5 +71,7 @@ data-raw/etf-flow-signal-cn/derived/
 .claude/worktrees/
 # L-060 金银比 + VIX 原始下载只留本机；来源、时间与校验值见 data-raw/gsr-vix/SOURCES.md
 data-raw/gsr-vix/raw/
+# L-119 美银 CSS 复刻原始下载只留本机；来源与校验值见 data-raw/bofa-css/SOURCES.md
+data-raw/bofa-css/raw/
 docs/research/dead-cat-bounce-us-2026-11-30/events*.csv
 docs/research/dead-cat-bounce-us-2026-11-30/*.quick.*
