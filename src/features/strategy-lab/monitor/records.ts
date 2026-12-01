@@ -12,7 +12,7 @@ import {
 } from './freshness'
 import { arr, lastMonthOf, num, obj, shadowChecks, str, type Check } from './shadowChecks'
 
-export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown' | 'cbond' | 'lvTiming'
+export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown' | 'cbond' | 'lvTiming' | 'threeMarket'
 
 /** 前端读取的现有数据文件（相对站点根目录）；jsonl 为逐行追加的前推留档 */
 export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }> = {
@@ -30,6 +30,7 @@ export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }
   limitdown: { path: 'data/limitdown-forward/l087.json', kind: 'json' },
   cbond: { path: 'data/cbond-forward/l093.json', kind: 'json' },
   lvTiming: { path: 'data/lv-timing-forward/l110.json', kind: 'json' },
+  threeMarket: { path: 'data/three-market-votes.json', kind: 'json' },
 }
 
 /** 每个来源的读取结果：json 解析后的对象，或 jsonl 原文（文件还不存在时为空串）；error 为读取失败 */
@@ -992,8 +993,67 @@ const lvTiming: MonitorRecord = {
   },
 }
 
+const THREE_MARKET_START = '2026-12'
+const THREE_MARKET_MONTHS = 36
+const THREE_MARKET_FINAL_MONTHS = 60
+const threeMarket: MonitorRecord = {
+  id: 'three-market-l117',
+  name: '三地分仓位前推（A 股 / 港股四票）',
+  ledger: 'L-117',
+  verdict: { kind: 'pending', text: 'L-117 C1「历史未证伪」：2007-04 至 2026-10 三地组合年化 6.81%、回撤 −45.25%，固定 43/36/21 为 6.64% / −58.20%；余量薄、好处大半来自 2008。数据都已看过，是否成立看 2026-12 起的前推。不改综合策略。' },
+  market: '跨市场',
+  start: '2026-12 起，每月末一行',
+  cadence: '每月末读 A 股 / 港股四张票（乐咕 PE、000300 / 恒指日线月末、Shibor 3M / 1M HIBOR 原生月、v2.2 正式定档），冻结有利票数、仓位与下一收益月目标权重；只追加',
+  sources: ['threeMarket'],
+  reviews: [
+    { date: '2027-12', label: '满 12 个月：只描述，不判定' },
+    { date: '2028-12', label: '满 24 个月：只描述，不判定' },
+    { date: '2030-01', label: '36 个信号月（至 2029-11）对应收益到 2029-12 后，最早第一次判定' },
+    { date: '2031-12', label: '第一次「不确定」时，满 60 个月最后一次判定' },
+  ],
+  rules: [
+    { text: '收益按 SPEC 第 2 节人民币全收益（美股/A 股/港股扣年费、现金 = 上月末中国 3M 利率/1200、调仓 κ=0.15%）与 L-106 组合引擎；信号月 m 的 f 用于收益月 t=m+1。returns[] 只冻目标权重，损益在判定时统一计算、不回写。', source: 'L-117 SPEC 第 2 节；CLARIFY-2' },
+    { text: '满 36 个成功冻结的信号月（只数 rows，missing 不计入；至多到 2029-11，收益窗到 2029-12）后最早于 2030-01 判定：三地组合（美股 43% 固定 + A 股 36%×f_A + 港股 21%×f_H，f = 有利票数 ÷ 4）最大回撤浅于固定 43/36/21，且年化差 ≥ −1 个百分点 → 前推确认；回撤更深或年化低 1 个百分点以上 → 前推不成立；其余「不确定」，满 60 个月（约 2031-12）终判。', source: 'L-117 CLARIFY-2；L-107 风格 36/60 与不确定等级' },
+    { text: '前推期内不改四张票定义、阈值与合成方式；rows / missing / returns 只追加。港股价用 hsi.daily 月末；HIBOR 用日度 hibor_fixing_1m 月末营业日；各源须已结算（更晚月或月末交易日），月中值不能冻。', source: 'L-117 CLARIFY-2；SPEC 第 3 节' },
+  ],
+  expected: { text: '历史余量薄（对同平均仓位恒定只多 0.14 个百分点），36 个月内更可能「差不多」或略差；要遇到类似 2008 的三地同步大跌，回撤优势才容易再现。', source: 'L-117 RESULTS' },
+  evaluate(loaded, now) {
+    const fail = failed(loaded, ['threeMarket'])
+    if (fail) return fail
+    const d = obj(loaded.threeMarket?.data)
+    const rows = arr(d?.rows).map(obj).filter((r): r is Obj => !!r)
+    const current = obj(d?.current)
+    const last = rows.at(-1)
+    const lastMonth = str(last?.month)
+    const checks: Check[] = [
+      { label: '月末读数', ...readingStatus({ observed: lastMonth ? monthEnd(lastMonth) : null, threshold: FRESHNESS.monthly, now, notBefore: '2027-01-10' }) },
+    ]
+    const a = obj(obj(last?.markets)?.A)
+    const h = obj(obj(last?.markets)?.H)
+    const curA = obj(obj(current?.markets)?.A)
+    const curH = obj(obj(current?.markets)?.H)
+    return combine(checks, {
+      accumulated: rows.length
+        ? `${rows.length} 个前推月末读数（目标 ${THREE_MARKET_MONTHS}；至 ${str(d?.decisionThrough) ?? '2029-11'}；最早判定 ${str(d?.firstJudge) ?? '2030-01'}）`
+        : `尚无冻结行（${THREE_MARKET_START} 月末起写入）`,
+      latest: last
+        ? `${lastMonth}：A 股 ${pct(num(a?.share))}（有利 ${num(a?.favorable) ?? '—'} / 4）、港股 ${pct(num(h?.share))}（有利 ${num(h?.favorable) ?? '—'} / 4）`
+        : current
+          ? `当月预估 ${str(current.month)}：A ${pct(num(curA?.share))}、港 ${pct(num(curH?.share))}（尚未冻结）`
+          : `尚无读数（等 ${THREE_MARKET_START} 月末与 v2.2 正式定档）`,
+      gauges: [{
+        label: '判定条件：满 36 个信号月（收益齐后最早 2030-01）',
+        value: `${rows.length} 个月`,
+        target: `≥ ${THREE_MARKET_MONTHS} 个月（终判 ${THREE_MARKET_FINAL_MONTHS}）`,
+        distance: rows.length >= THREE_MARKET_MONTHS ? '已满足信号月，按收益窗与规则判定' : `还差 ${THREE_MARKET_MONTHS - rows.length} 个月`,
+        progress: Math.min(1, rows.length / THREE_MARKET_MONTHS),
+      }],
+    })
+  },
+}
+
 export const MONITOR_RECORDS: MonitorRecord[] = [
-  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, limitdown, cbond, lvTiming, factorCn, factorHk, factorUs,
+  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, limitdown, cbond, lvTiming, threeMarket, factorCn, factorHk, factorUs,
 ]
 
 /** 下一个复核日：今天及以后最早的一个（年月按当月计） */
