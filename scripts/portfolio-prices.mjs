@@ -18,6 +18,7 @@ export const knownEvents = {
   PDD: [{ date: '2022-03-16', min: 0.5, max: 0.6, note: 'PDD 2022-03-16 单日约 +56%' }],
 }
 const round6 = n => Number(Number(n).toPrecision(6))
+const utcToday = () => new Date().toISOString().slice(0, 10)
 const errorText = e => String(e?.message ?? e).slice(0, 180)
 
 /** 腾讯不复权收盘价 ÷ 所有 date > d 的拆股比率之积，对齐 Yahoo Close（已按拆股调整）。 */
@@ -48,10 +49,15 @@ function yahooRowsInRecentWindow(rows, asOf) {
   return new Set(rows.filter(r => DAY.test(r[0]) && r[0] >= cutoff && r[0] <= asOf).map(r => r[0])).size
 }
 
-export function buildSeries(rows, { validFrom } = {}) {
+/**
+ * validFrom：早于这天的行丢弃。before：只留早于这天的行——加密资产（BTC-USD 这类 7×24 交易、按 UTC 自然日出日线）
+ * 传当天 UTC 日期，丢掉还没收完的当天那根；日线照原样按自然日存，页面对比美股时再对齐到美股交易日。
+ */
+export function buildSeries(rows, { validFrom, before } = {}) {
   const byDate = new Map()
   for (const row of rows ?? []) {
     if (!Array.isArray(row) || !DAY.test(row[0])) continue
+    if (before && row[0] >= before) continue
     const close = Number(row[1]), adjClose = Number(row[2])
     if (Number.isFinite(close) && close > 0 && Number.isFinite(adjClose) && adjClose > 0 && (!validFrom || row[0] >= validFrom)) byDate.set(row[0], { date: row[0], close: round6(close), adjClose: round6(adjClose) })
   }
@@ -214,12 +220,17 @@ export async function main(args = process.argv.slice(2), options = {}) {
     let crossCheckDescription = null
     if (!reason) {
       try {
-        const clean = buildSeries(yf.rows, { validFrom: item.validFrom })
+        const isCrypto = item.type === 'crypto'
+        const clean = buildSeries(yf.rows, { validFrom: item.validFrom, before: isCrypto ? utcToday() : undefined })
         if (clean.dates.length < 2) throw new Error('有效日线不足')
         const from = clean.dates.at(-1) < '2024-01-01' ? '2024-01-01' : `${Number(clean.dates.at(-1).slice(0, 4)) - 2}${clean.dates.at(-1).slice(4)}`
         // A supplied collector command is reserved for offline fixtures and integration checks.
         let crossCheck
-        if (fixtureWithoutTencent) {
+        if (!item.tencent) {
+          // 腾讯没有这类代码（加密资产）：不做交叉核对，只用 Yahoo，并在 sourceDetail 里写明
+          crossCheckStatus = 'unavailable'
+          crossCheckDescription = '交叉核对不适用（腾讯行情没有此代码），仅 Yahoo'
+        } else if (fixtureWithoutTencent) {
           tq = clean.dates.map((date, i) => [date, clean.close[i]])
           crossCheck = crossCheckRows(yf.rows, tq, clean.dates.at(-1), yf.splits)
         } else {

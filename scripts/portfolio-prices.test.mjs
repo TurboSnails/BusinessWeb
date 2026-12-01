@@ -38,6 +38,21 @@ test('buildSeries 按 validFrom 截断并升序', () => {
   assert.deepEqual(series.dates, ['2021-08-25', '2021-08-26'])
 })
 
+test('buildSeries 的 before：加密资产丢掉当天还没收完的那根日线，周末日线照原样保留', () => {
+  const rows = [['2026-11-28', 96000, 96000], ['2026-11-29', 97000, 97000], ['2026-11-30', 98000, 98000], ['2026-12-01', 99000, 99000]]
+  assert.deepEqual(buildSeries(rows, { before: '2026-12-01' }).dates, ['2026-11-28', '2026-11-29', '2026-11-30'])
+  assert.equal(buildSeries(rows).dates.length, 4)
+})
+
+test('universe：每只都有分组；没有腾讯代码的只能是加密资产（不做交叉核对）', async () => {
+  const universe = JSON.parse(await readFile(new URL('./portfolio-prices/universe.json', import.meta.url), 'utf8'))
+  for (const item of universe) {
+    assert.ok(['growth', 'highVol', 'stable', 'benchmark'].includes(item.group), item.symbol)
+    if (!item.tencent) assert.equal(item.type, 'crypto', item.symbol)
+  }
+  for (const s of ['QQQ', 'SPY', 'BTC-USD']) assert.ok(universe.some(item => item.symbol === s), s)
+})
+
 test('单日复权收益超过 ±50% 且不在 knownEvents 中则标记 stale', () => {
   assert.equal(assessSeries({ dates: ['2022-01-01', '2022-01-02'], adjClose: [100, 160] }).status, 'stale')
 })
