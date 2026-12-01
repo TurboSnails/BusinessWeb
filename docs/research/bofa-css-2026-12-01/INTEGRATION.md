@@ -1,6 +1,6 @@
 # L-119 接入说明
 
-研究本身（SPEC、run.py、explore.py、results.json、explore.json、signals.csv、RESULTS）已在 f7017a202 / 829d1e10f 提交；本次只做页面发布，没有改任何数字或结论。
+研究本身（SPEC、run.py、explore.py、results.json、explore.json、signals.csv、RESULTS）已在 e71e19e70 / 829d1e10f 提交；本次只做页面发布，没有改任何数字或结论。
 
 ## 改了什么
 

@@ -18,7 +18,7 @@ ROOT = HERE.parents[2]
 r = json.loads((HERE / "results.json").read_text())
 ex = json.loads((HERE / "explore.json").read_text())
 
-PREREG = "f7017a202"
+PREREG = "e71e19e70"
 THETA = f"{r['theta']['expanding']:.2f}"
 HORIZONS = ("21", "63", "126", "252")
 PERIOD_LABEL = {"1990-1999": "1990–1999", "2000-2012": "2000–2012", "2013-2026": "2013–2026", "全期": "1990–2026"}
