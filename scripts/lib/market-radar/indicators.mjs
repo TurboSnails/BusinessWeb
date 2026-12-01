@@ -612,6 +612,19 @@ export function rankAt(series, date, { sample = null } = {}) {
   }
 }
 
+/** 只展示用：截到锚定日往前 years 年的样本（availableOn），不计分。 */
+export function recentPercentileSample(sampleRows, date, years) {
+  const endMs = Date.parse(`${date}T00:00:00Z`)
+  if (!Number.isFinite(endMs) || !(years > 0)) return []
+  const cutoff = new Date(endMs - years * 365.2425 * 86_400_000).toISOString().slice(0, 10)
+  return sampleRows.filter(row => row.availableOn <= date && row.availableOn >= cutoff)
+}
+
+export function rankInSample(pointValue, sampleRows) {
+  if (!Number.isFinite(pointValue) || sampleRows.length < 2) return null
+  return percentile(pointValue, sampleRows.map(row => row.value))
+}
+
 /** 日频 / 周频：按周取每周最后一个观测，并始终加上最新观测。 */
 export function weeklyLastSample(rows) {
   if (!rows.length) return []
@@ -796,6 +809,19 @@ export function buildIndicators(series, sources, date) {
       status === 'stale' ? '读数较旧' : '',
     ].filter(Boolean)
     const sparse = status === 'sparse'
+    // 近 20 年分位只展示、不计分；计分与 heat 仍用全史分位（L-114）。
+    const sample20 = point && !sparse
+      ? recentPercentileSample(sampleKnown, point.observedOn, 20)
+      : []
+    const rank20 = point && !sparse && years >= 3
+      ? rankInSample(point.value, sample20)
+      : null
+    const percentile20y = rank20 == null || years < 3 ? null : rank20
+    const percentile20ySince = percentile20y == null || !sample20.length ? null : sample20[0].observedOn
+    const scoreNote = def.score && rank != null
+      ? '计分仍用全史分位：2000 年后盈利结构、利率与回购使估值长期上移，全史分位更容易落在偏热一侧；近 20 年分位只作对照。'
+      : ''
+    const allNotes = [...notes, scoreNote].filter(Boolean)
     return {
       id,
       dimension: def.dimension,
@@ -814,6 +840,8 @@ export function buildIndicators(series, sources, date) {
       percentile: sparse ? null : rank,
       percentileSince: rawRank == null || sparse ? null : first,
       percentileBasis: rank == null || sparse ? null : percentileBasisLabel(def),
+      percentile20y: sparse ? null : percentile20y,
+      percentile20ySince: sparse ? null : percentile20ySince,
       heatRank: sparse ? null : heatRank,
       heat,
       score: scoreIndicator(id, point, rawRank),
@@ -830,7 +858,7 @@ export function buildIndicators(series, sources, date) {
           history: chartRows(known, def).flatMap(row => Number.isFinite(row[key]) ? [[row.observedOn, row[key]]] : []),
         })),
       }),
-      ...(notes.length ? { note: notes.join('；') } : {}),
+      ...(allNotes.length ? { note: allNotes.join('；') } : {}),
     }
   })
 }

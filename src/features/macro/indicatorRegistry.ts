@@ -85,6 +85,30 @@ export interface TrendDefinition {
  * 另两种是别的页面的诊断读数；三者常在月中给出不同答案（例如日线已跌破 200 日线、月均价仍在十个月均线上方），
  * 分歧时按十个月均线执行，月中不动。
  */
+/**
+ * 市场雷达分位口径（审计 5.3 / L-114 展示层，2026-12-01）。
+ * 计分仍用各序列全史分位（与指数估值页「近 10 年」不同）；页面另列近 20 年分位只作对照。
+ * 同一读数（如标普 PE）在「指数估值」与「市场雷达」会给出不同分位——以本登记为准，不要混用。
+ */
+export const RADAR_PERCENTILE = {
+  scored: {
+    window: 'full-history' as const,
+    label: '全史',
+    role: 'scored' as const,
+    note: '计分与冷热分位用序列全部可得历史；2000 年后估值中枢上移，全史分位更容易偏热。',
+  },
+  display20y: {
+    years: 20,
+    label: '近 20 年',
+    role: 'display' as const,
+    note: '只展示、不计分；与 PE_PERCENTILE（近 10 年）也不同。',
+  },
+  vsIndexValuation: {
+    peYears: PE_PERCENTILE.years,
+    note: `指数估值 / 今天几星等页的 PE 分位按注册表近 ${PE_PERCENTILE.years} 年；雷达计分用全史，旁注近 20 年只作对照。`,
+  },
+} as const
+
 export const SPX_TREND: Record<TrendDefinition['id'], TrendDefinition> = {
   'ten-month': {
     id: 'ten-month',

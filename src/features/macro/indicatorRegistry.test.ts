@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { CN_ERP, erpVariantNote, PE_PERCENTILE, SPX_TREND } from './indicatorRegistry'
+import { CN_ERP, erpVariantNote, PE_PERCENTILE, RADAR_PERCENTILE, SPX_TREND } from './indicatorRegistry'
 
 describe('indicatorRegistry', () => {
   it('PE 分位窗口：近 10 年、满 24 个月（与指数全景生成的 indicator-registry.js 同源）', () => {
@@ -24,5 +24,18 @@ describe('indicatorRegistry', () => {
     expect(SPX_TREND['ten-month'].rule).not.toContain('最多偏防守')
     expect(SPX_TREND['twenty-week'].role).toBe('diagnostic')
     expect(SPX_TREND['two-hundred-day'].role).toBe('diagnostic')
+  })
+
+  it('雷达分位：计分全史、旁注近 20 年；与指数估值近 10 年登记差异', () => {
+    expect(RADAR_PERCENTILE.scored.window).toBe('full-history')
+    expect(RADAR_PERCENTILE.scored.role).toBe('scored')
+    expect(RADAR_PERCENTILE.display20y).toEqual({
+      years: 20,
+      label: '近 20 年',
+      role: 'display',
+      note: expect.stringContaining('不计分'),
+    })
+    expect(RADAR_PERCENTILE.vsIndexValuation.peYears).toBe(PE_PERCENTILE.years)
+    expect(RADAR_PERCENTILE.vsIndexValuation.note).toContain('近 10 年')
   })
 })

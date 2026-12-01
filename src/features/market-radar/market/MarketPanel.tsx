@@ -265,6 +265,9 @@ function MarketReady({ data, researchMode }: { data: MarketFile; researchMode?: 
           data-testid="mp-market-tier"
         >
           {tierName}
+          <span className="mp-market__tier-note" data-testid="mp-market-tier-note">
+            借用宏观攻守分档线，不用于定仓位
+          </span>
         </p>
         <p className="mp-market__score" data-testid="mp-market-score">
           综合分 {stage1.current.score == null ? '—' : visibleText(formatNum2(stage1.current.score, { signed: true }))}

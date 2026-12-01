@@ -28,9 +28,19 @@ export default function IndicatorDetail({ item }: { item: RadarIndicator }): JSX
       )}
       {item.note ? <p className="mr-ind-detail__note">{visibleText(item.note)}</p> : null}
       {item.percentile != null ? (
-        <p className="mr-ind-detail__pct-meta">
-          百分位窗口：{formatPercentileSince(item.percentileSince)}
-          {item.percentileBasis ? ` · ${item.percentileBasis}` : ''}
+        <p className="mr-ind-detail__pct-meta" data-testid={`mr-pct-meta-${item.id}`}>
+          全史分位 {Math.round(item.percentile)}
+          （窗口：{formatPercentileSince(item.percentileSince)}
+          {item.percentileBasis ? ` · ${item.percentileBasis}` : ''}）
+          {item.percentile20y != null ? (
+            <>
+              {' · '}近 20 年分位 {Math.round(item.percentile20y)}
+              {item.percentile20ySince
+                ? `（自 ${formatPercentileSince(item.percentile20ySince)}）`
+                : ''}
+            </>
+          ) : null}
+          {item.inScore ? '。计分仍用全史分位。' : '。'}
         </p>
       ) : null}
       {item.source ? (
