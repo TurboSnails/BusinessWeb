@@ -73,11 +73,16 @@ const renderWithChrome = (path = '/invest/my-plan') =>
   )
 
 describe('MyPlan', () => {
-  it('空状态：新建 / 预览；免责声明；零网络', () => {
+  it('空状态：主按钮新建计划、旧记录预览为次要；免责声明只出现一次；零网络', () => {
     renderPage()
     expect(screen.getByRole('heading', { level: 1, name: '我的计划与持仓' })).toBeTruthy()
-    expect(screen.getByText('不构成投资建议，不承诺收益')).toBeTruthy()
-    expect(screen.getByRole('button', { name: '新建空计划' })).toBeTruthy()
+    expect(screen.getByTestId('ip-disclaimer').textContent).toContain('不构成投资建议，不承诺收益')
+    expect(document.body.textContent?.match(/不构成投资建议/g)).toHaveLength(1)
+    const primary = screen.getByRole('button', { name: '新建计划，开始记录持仓' })
+    expect(primary.className).toContain('tool-btn--primary')
+    // 主按钮排在旧记录入口前面
+    const buttons = screen.getAllByRole('button').map(x => x.textContent)
+    expect(buttons.indexOf('新建计划，开始记录持仓')).toBeLessThan(buttons.indexOf('预览本机已有记录'))
     expect(screen.getByRole('button', { name: '预览本机已有记录' })).toBeTruthy()
     expect(fetchSpy).not.toHaveBeenCalled()
   })
@@ -101,7 +106,7 @@ describe('MyPlan', () => {
   it('R-4: 用户保存用编辑所见 revision；过期则冲突不覆盖', async () => {
     const user = userEvent.setup()
     renderPage()
-    await user.click(screen.getByRole('button', { name: '新建空计划' }))
+    await user.click(screen.getByRole('button', { name: '新建计划，开始记录持仓' }))
     await user.type(screen.getByLabelText(/月必要支出/), '8000')
     await user.click(screen.getByRole('button', { name: '保存资金用途' }))
     await waitFor(() => {
@@ -128,7 +133,7 @@ describe('MyPlan', () => {
   it('P1-2: 向导保存并继续连续两次 patch 不丢资金用途', async () => {
     const user = userEvent.setup()
     renderPage()
-    await user.click(screen.getByRole('button', { name: '新建空计划' }))
+    await user.click(screen.getByRole('button', { name: '新建计划，开始记录持仓' }))
     await user.type(screen.getByLabelText(/月必要支出/), '8000')
     await user.type(screen.getByLabelText(/应急月数/), '6')
     await user.click(screen.getByRole('button', { name: '保存并继续' }))
@@ -144,7 +149,7 @@ describe('MyPlan', () => {
   it('全跳过向导 → 草稿非安全；无买入指令', async () => {
     const user = userEvent.setup()
     renderPage()
-    await user.click(screen.getByRole('button', { name: '新建空计划' }))
+    await user.click(screen.getByRole('button', { name: '新建计划，开始记录持仓' }))
     // 四步均可跳过
     for (let i = 0; i < 3; i++) {
       await user.click(screen.getByRole('button', { name: '跳过这一步' }))
@@ -193,7 +198,7 @@ describe('MyPlan', () => {
   it('300px 布局类存在；备份区可进入', async () => {
     const user = userEvent.setup()
     renderPage()
-    await user.click(screen.getByRole('button', { name: '新建空计划' }))
+    await user.click(screen.getByRole('button', { name: '新建计划，开始记录持仓' }))
     expect(document.querySelector('.investment-plan')).toBeTruthy()
     expect(screen.getByRole('heading', { name: /备份/ })).toBeTruthy()
   })
@@ -249,14 +254,14 @@ describe('MyPlan', () => {
     )
     renderPage()
     expect(screen.queryByRole('button', { name: '用自测结果建立计划' })).toBeNull()
-    expect(screen.getByRole('button', { name: '新建空计划' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '新建计划，开始记录持仓' })).toBeTruthy()
   })
 
   it('新建空计划不带入时明确提示已有检查日；带入须走预览不直写', async () => {
     seedStartWithReview()
     const user = userEvent.setup()
     renderPage()
-    await user.click(screen.getByRole('button', { name: '新建空计划' }))
+    await user.click(screen.getByRole('button', { name: '新建计划，开始记录持仓' }))
     expect(screen.getByText(/自测页已有检查日 2026-06-15/)).toBeTruthy()
     expect(screen.getByRole('button', { name: /去自测预览并带入检查日/ })).toBeTruthy()
     expect(screen.getByRole('button', { name: /不带入，仅空计划/ })).toBeTruthy()
@@ -267,7 +272,7 @@ describe('MyPlan', () => {
     expect(screen.getByRole('button', { name: '开始预览' })).toBeTruthy()
 
     await user.click(screen.getByRole('button', { name: '取消' }))
-    await user.click(screen.getByRole('button', { name: '新建空计划' }))
+    await user.click(screen.getByRole('button', { name: '新建计划，开始记录持仓' }))
     await user.click(screen.getByRole('button', { name: /不带入，仅空计划/ }))
     await waitFor(() => expect(localStorage.getItem(PLAN_KEYS.document)).not.toBeNull())
     expect(JSON.parse(localStorage.getItem(PLAN_KEYS.document)!).review).toBeNull()

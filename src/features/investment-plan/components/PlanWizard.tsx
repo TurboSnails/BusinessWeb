@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { FundingEditor, type FundingEditorHandle } from './FundingEditor'
 import { AllocationEditor } from './AllocationEditor'
+import { ResearchHoldingsEditor } from './ResearchHoldingsEditor'
 import { ContributionEditor } from './ContributionEditor'
 import { ReviewFlow } from './ReviewFlow'
 import type { PlanPatchFn } from '../patchTypes'
@@ -118,7 +119,15 @@ export function PlanWizard({
       {step === 2 && (
         <FundingEditor ref={fundingRef} doc={doc} now={now} onPatch={onPatch} sections="budgets" />
       )}
-      {step === 3 && <AllocationEditor doc={doc} today={today} now={now} onPatch={onPatch} />}
+      {step === 3 && (
+        <>
+          <AllocationEditor doc={doc} today={today} now={now} onPatch={onPatch} />
+          <details className="ip-details">
+            <summary>主动（研究）持仓</summary>
+            <ResearchHoldingsEditor doc={doc} today={today} now={now} onPatch={onPatch} />
+          </details>
+        </>
+      )}
       {step === 4 && (
         <>
           <ReviewFlow doc={doc} today={today} now={now} onPatch={onPatch} />

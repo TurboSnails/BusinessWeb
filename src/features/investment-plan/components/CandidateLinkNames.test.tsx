@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createEmptyPlan, type PlanDocument, type ResearchPosition } from '../types'
-import { AllocationEditor } from './AllocationEditor'
+import { ResearchHoldingsEditor } from './ResearchHoldingsEditor'
 
 // 虚构公司库与候选（ZZ 开头的代码不对应真实公司）
 const { loadDataJson } = vi.hoisted(() => ({
@@ -45,7 +45,7 @@ const candidates = [
 ]
 const ui = (props: { loadNames?: boolean; candidates?: typeof candidates } = {}) => (
   <MemoryRouter>
-    <AllocationEditor doc={doc} today={TODAY} now={NOW} onPatch={vi.fn(async () => ({ ok: true }))} candidates={props.candidates ?? candidates} loadNames={props.loadNames} />
+    <ResearchHoldingsEditor doc={doc} today={TODAY} now={NOW} onPatch={vi.fn(async () => ({ ok: true }))} candidates={props.candidates ?? candidates} loadNames={props.loadNames} />
   </MemoryRouter>
 )
 const optionTexts = (): string[] => within(screen.getByLabelText(/关联候选/)).getAllByRole('option').map(o => o.textContent ?? '')

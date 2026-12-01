@@ -1,4 +1,4 @@
-// 「组合跟踪：对比 QQQ / SPY」：按研究持仓记录的份额从建仓日起买入持有，和同样本金买 QQQ、SPY 比。只读计划文档。
+// 「我的持仓与收益」里的收益对比（QQQ / SPY）：按研究持仓记录的份额从建仓日起买入持有，和同样本金买 QQQ、SPY 比。只读计划文档。
 import React, { useMemo, useState } from 'react'
 import { BENCHMARKS, computeTracking, trackInputs, type TrackedRow } from '../tracking'
 import type { PlanDocument } from '../types'
@@ -42,10 +42,10 @@ export function ModelTrackingView({ doc, active = true }: { doc: PlanDocument; a
   if (!inputs.positions.length) {
     return (
       <section className="ip-track" aria-labelledby="ip-track-title">
-        <h2 id="ip-track-title" className="ip-h2">组合跟踪：对比 QQQ / SPY</h2>
+        <h3 id="ip-track-title" className="ip-h3">收益：对比 QQQ / SPY</h3>
         {intro}
         <p className="ip-muted" role="status">
-          还没有记了份额的研究持仓。在「配置类别 → 批量添加研究持仓」里给每行写上比例（如 <code>| 15%</code>）并填总资金，会按收盘价算好股数；也可以在每条的原币明细里填份额。
+          还没有记了份额的研究持仓。在下方「添加 / 调整持仓」的批量粘贴里给每行写上比例（如 <code>| 15%</code>）并填总资金，会按收盘价算好股数；也可以在每条的原币明细里填份额。
         </p>
       </section>
     )
@@ -54,7 +54,7 @@ export function ModelTrackingView({ doc, active = true }: { doc: PlanDocument; a
   if (!result) {
     return (
       <section className="ip-track" aria-labelledby="ip-track-title">
-        <h2 id="ip-track-title" className="ip-h2">组合跟踪：对比 QQQ / SPY</h2>
+        <h3 id="ip-track-title" className="ip-h3">收益：对比 QQQ / SPY</h3>
         {intro}
         <p className="ip-muted" role="status">{prices.status === 'error' ? '价格清单没有载入，稍后再试。' : '正在载入收盘价…'}</p>
       </section>
@@ -74,7 +74,7 @@ export function ModelTrackingView({ doc, active = true }: { doc: PlanDocument; a
   if (result.state !== 'ok') {
     return (
       <section className="ip-track" aria-labelledby="ip-track-title">
-        <h2 id="ip-track-title" className="ip-h2">组合跟踪：对比 QQQ / SPY</h2>
+        <h3 id="ip-track-title" className="ip-h3">收益：对比 QQQ / SPY</h3>
         {intro}
         {(result.state === 'no-start' || result.state === 'no-dates') && (
           <label className="ip-field">
@@ -111,7 +111,7 @@ export function ModelTrackingView({ doc, active = true }: { doc: PlanDocument; a
 
   return (
     <section className="ip-track" aria-labelledby="ip-track-title">
-      <h2 id="ip-track-title" className="ip-h2">组合跟踪：对比 QQQ / SPY</h2>
+      <h3 id="ip-track-title" className="ip-h3">收益：对比 QQQ / SPY</h3>
       {intro}
       <div className="ip-track-controls">
         <label className="ip-field">

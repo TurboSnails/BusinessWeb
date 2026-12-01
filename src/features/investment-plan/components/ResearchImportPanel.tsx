@@ -1,5 +1,5 @@
 // 研究持仓批量添加：粘贴清单 → 预览（交易地 / 币种、名称、主题、公司库与候选池核对、重复与解析失败）→ 确认后一次写入。
-// 写入走和「添加研究持仓」同一条 onPatch（本机保存 + 云同步冲突处理不变）。
+// 写入走和「逐条添加研究持仓」同一条 onPatch（本机保存 + 云同步冲突处理不变）。
 // 行尾写了比例（15%）或美元金额（$15000）并填了总资金时，按建仓日收盘价算股数、成本与人民币市值；否则金额留空，照常逐条填写。
 import React, { useEffect, useMemo, useState } from 'react'
 import { loadDataJson } from '../../../utils/dataJson'
@@ -241,7 +241,7 @@ export function ResearchImportPanel({
       setText('')
       setStatus(
         okCount > 0
-          ? `已添加 ${added} 条研究持仓，其中 ${okCount} 条按 ${buyDate} 收盘价记了股数与成本。展开「组合跟踪：对比 QQQ / SPY」看之后的收益。`
+          ? `已添加 ${added} 条研究持仓，其中 ${okCount} 条按 ${buyDate} 收盘价记了股数与成本。之后的收益见「我的持仓与收益」里的 QQQ / SPY 对比。`
           : `已添加 ${added} 条研究持仓。金额、估值日期在下面各条里填写；主题可在每条的「主题标签」里改。`,
       )
     } finally {

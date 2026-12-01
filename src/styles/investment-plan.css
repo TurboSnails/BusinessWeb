@@ -486,3 +486,19 @@
   .investment-plan .ip-theme-table tr.is-over th,
   .investment-plan .ip-theme-table tr.is-over td { background: none; box-shadow: none; }
 }
+
+/* 首页：持仓优先，计划工具收在最下方 */
+.investment-plan .ip-disclaimer-line { margin: -8px 0 16px; }
+.investment-plan .ip-holdings { margin: 8px 0 20px; scroll-margin-top: 72px; }
+.investment-plan .ip-holdings .ip-track { margin-top: 0; }
+.investment-plan .ip-holdings .ip-track > .ip-h3:first-child { margin-top: 4px; }
+.investment-plan .ip-tools { margin-top: 28px; }
+.investment-plan .ip-tools > summary { font-size: 1.02rem; }
+.investment-plan .ip-tools .ip-home-first { margin-top: 8px; }
+.investment-plan .ip-details .ip-details { margin: 12px 0; padding: 8px 12px; }
+.investment-plan .ip-holdings + .ip-themes { margin-top: 24px; }
+/* 成本与盈亏表 6 列：窄屏在表内横滑，不把名称列挤成一字一行 */
+.investment-plan .ip-pnl-table { min-width: 34em; }
+@media (max-width: 480px) {
+  .investment-plan .ip-details .ip-details { padding: 6px 10px; }
+}

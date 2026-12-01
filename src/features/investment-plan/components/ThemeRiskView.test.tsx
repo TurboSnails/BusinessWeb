@@ -55,7 +55,7 @@ const doc = (research: ResearchPosition[]): PlanDocument => ({ ...createEmptyPla
 describe('ThemeRiskView', () => {
   it('没有研究持仓时给出指引', () => {
     render(<ThemeRiskView doc={createEmptyPlan(NOW, 'p')} />)
-    expect(screen.getByRole('status').textContent).toContain('还没有研究持仓')
+    expect(screen.getByRole('status').textContent).toContain('还没有持仓')
   })
 
   it('按主题汇总，并按价格数据给出波动分档；没有价格的显示「暂无」', async () => {

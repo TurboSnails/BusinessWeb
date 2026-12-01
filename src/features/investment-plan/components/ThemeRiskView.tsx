@@ -77,12 +77,12 @@ export function ThemeRiskView({ doc, active = true }: { doc: PlanDocument; activ
     return (
       <section className="ip-themes" aria-labelledby="ip-themes-title">
         <h2 id="ip-themes-title" className="ip-h2">
-          研究持仓：主题与波动
+          仓位分布与风险
         </h2>
         <p className="ip-muted" role="status">
           {view.researchTotalOnly
-            ? '研究持仓只记了合计金额，拆不出主题。逐条记录（或在「配置类别」里批量粘贴清单）后，这里按主题汇总。'
-            : '还没有研究持仓。在「配置类别 → 主动（研究）持仓」里逐条添加或批量粘贴清单，并给每条标上主题。'}
+            ? '持仓只记了合计金额，拆不出主题。在「我的持仓与收益」里逐条记录或批量粘贴清单后，这里按主题汇总。'
+            : '还没有持仓。在「我的持仓与收益」里批量粘贴清单或逐条添加，并给每条标上主题。'}
         </p>
       </section>
     )
@@ -92,7 +92,7 @@ export function ThemeRiskView({ doc, active = true }: { doc: PlanDocument; activ
   return (
     <section className="ip-themes" aria-labelledby="ip-themes-title">
       <h2 id="ip-themes-title" className="ip-h2">
-        研究持仓：主题与波动
+        仓位分布与风险
       </h2>
       <div className="ip-composition" data-testid="ip-composition">
         <h3 className="ip-h3">研究持仓构成</h3>

@@ -14,6 +14,7 @@ import { PlanWizard } from '../features/investment-plan/components/PlanWizard'
 import { PortfolioView } from '../features/investment-plan/components/PortfolioView'
 import { ThemeRiskView } from '../features/investment-plan/components/ThemeRiskView'
 import { ModelTrackingView } from '../features/investment-plan/components/ModelTrackingView'
+import { ResearchHoldingsEditor } from '../features/investment-plan/components/ResearchHoldingsEditor'
 import { CANDIDATES_KEY, loadLocal as loadLocalCandidates } from '../features/candidates/store'
 import { ReviewFlow } from '../features/investment-plan/components/ReviewFlow'
 import { peekStartReview } from '../features/investment-plan/migration'
@@ -30,10 +31,8 @@ const OwnerSyncLazy = lazy(async () => {
   return { default: m.OwnerSyncPanel }
 })
 
-const DISCLAIMER =
-  '不构成投资建议，不承诺收益。这里帮你记录规则与核对事项，不是对资金、能力或投资资格的审核。'
-
-/** /invest/my-plan「我的计划与持仓」：纯本机；普通访问零业务网络请求 */
+/** /invest/my-plan「我的计划与持仓」：持仓优先（收益对比、仓位分布），预算 / 检查日 / 复盘收在页面最下方。
+ * 计划只存本机；有持仓时收益对比与仓位分布会读本站价格等静态数据，没有持仓时零业务网络请求。 */
 export default function MyPlan(): JSX.Element {
   const repo = useMemo(() => getPlanRepository(), [])
   const { snapshot, create, patch, refresh } = usePlan(repo)
@@ -81,11 +80,8 @@ export default function MyPlan(): JSX.Element {
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
   }, [])
-  // 打开时才算（波动要拉价格文件）
-  const [themesOpen, setThemesOpen] = useState(false)
-  const [trackOpen, setTrackOpen] = useState(false)
-  // 「配置类别」展开后才载入公司名（关联候选下拉用）
-  const [allocOpen, setAllocOpen] = useState(false)
+  // 「添加 / 调整持仓」展开后才载入公司名（关联候选下拉用）
+  const [editOpen, setEditOpen] = useState(false)
 
   const ownerSynced = useMemo(() => {
     if (!storage) return false
@@ -162,18 +158,30 @@ export default function MyPlan(): JSX.Element {
   const status = snapshot.document ? selectPlanStatus(snapshot.document, today) : null
   const privacy = ownerSynced ? PRIVACY_OWNER_SYNCED : PRIVACY_LOCAL
   const canImportOrphanReview = !!snapshot.document && !snapshot.document.review && !!startReview
+  const homeReady = !!snapshot.document && mode === 'home' && !!status
+  const hasHoldings = !!snapshot.document && snapshot.document.research.length > 0
+  const showBackup = (snapshot.mode === 'ready' || snapshot.mode === 'corrupt' || snapshot.unsaved) && mode !== 'import-review'
+  // 正常保存的首页把备份收进「计划工具」；未保存、损坏或在向导等其他流程里时照旧放在页尾，随时能下载
+  const backupInTools = homeReady && snapshot.mode === 'ready' && !snapshot.unsaved
+  const backup = (
+    <BackupControls
+      repository={repo}
+      storage={storage}
+      now={new Date().toISOString()}
+      corrupt={snapshot.mode === 'corrupt'}
+    />
+  )
 
   return (
     <Page className="investment-plan">
       <header className="page-head ip-head">
         <h1>我的计划与持仓</h1>
-        <p>记录家庭资金用途、三笔预算、配置类别与检查日。规则代替盯盘。</p>
+        <p>看持仓、仓位分布和收益（对比 QQQ / SPY）。预算、检查日与复盘在页面最下方。</p>
       </header>
 
-      <Callout tone="warn" title="不构成投资建议，不承诺收益" className="ip-disclaimer">
-        <p>{DISCLAIMER}</p>
-        <p>{privacy}</p>
-      </Callout>
+      <p className="ip-muted ip-disclaimer-line" data-testid="ip-disclaimer">
+        不构成投资建议，不承诺收益。{privacy}
+      </p>
 
       <p className="ip-sr-only" aria-live="polite">
         {live}
@@ -206,7 +214,7 @@ export default function MyPlan(): JSX.Element {
           <h2 id="ip-empty-title" className="ip-h2">
             还没有本页计划
           </h2>
-          <p>旧投资计划页现在是作者示例、不再保存填写。你以前在那里存下的记录还在本机，可以用「预览本机已有记录」复制过来，之后在本页维护。</p>
+          <p>新建一份计划，就可以粘贴持仓清单，按主题看仓位分布，并和 QQQ / SPY 比收益。预算、检查日这些计划工具可以之后再填。</p>
           {startReview && (
             <p>
               自测页已有检查日 {startReview.anchor}（每 {startReview.intervalMonths} 个月
@@ -215,14 +223,19 @@ export default function MyPlan(): JSX.Element {
             </p>
           )}
           <div className="ip-actions">
+            <button type="button" className="tool-btn tool-btn--primary ip-btn" onClick={requestEmpty}>
+              新建计划，开始记录持仓
+            </button>
+          </div>
+          <p className="ip-muted">
+            旧投资计划页现在是作者示例、不再保存填写。你以前在那里存下的记录还在本机，可以预览后复制过来，之后在本页维护。
+          </p>
+          <div className="ip-actions">
             {startReview ? (
               <button type="button" className="tool-btn ip-btn" onClick={openStartMigrate}>
                 用自测结果建立计划
               </button>
             ) : null}
-            <button type="button" className="tool-btn ip-btn" onClick={requestEmpty}>
-              新建空计划
-            </button>
             <button type="button" className="tool-btn ip-btn" onClick={openMigrate}>
               预览本机已有记录
             </button>
@@ -236,7 +249,7 @@ export default function MyPlan(): JSX.Element {
       {snapshot.mode === 'empty' && mode === 'empty-confirm' && startReview && (
         <section className="ip-empty" aria-labelledby="ip-empty-confirm-title">
           <h2 id="ip-empty-confirm-title" className="ip-h2">
-            新建空计划
+            新建计划
           </h2>
           <p>
             自测页已有检查日 {startReview.anchor}。带入检查日须走自测预览确认（保留日历身份与收据），不能直接写入。
@@ -358,99 +371,123 @@ export default function MyPlan(): JSX.Element {
               </div>
             </Callout>
           )}
-          <section className="ip-home-first" aria-labelledby="ip-home-title">
-            <h2 id="ip-home-title" className="ip-h2">
-              本期待办
+          <section className="ip-holdings" aria-labelledby="ip-holdings-title">
+            <h2 id="ip-holdings-title" className="ip-h2">
+              我的持仓与收益
             </h2>
-            <p aria-live="polite">
-              {!snapshot.document.review
-                ? '还没设检查日'
-                : status.review.due
-                  ? `检查日 ${status.review.due} 已到`
-                  : `下次检查日 ${status.review.next}，还有 ${status.review.daysToNext} 天`}
-            </p>
-            {status.todos.length > 0 ? (
-              <ul className="ip-todos">
-                {status.todos.map(t => (
-                  <li key={t.id}>{t.label}</li>
-                ))}
-              </ul>
-            ) : status.canSayNothingToDo ? (
-              <p role="status">
-                今天没有例行检查待办。未到检查日，资金安全、重大产品公告和家庭用款变化仍要及时处理。
-              </p>
+            {hasHoldings ? (
+              <>
+                <ModelTrackingView doc={snapshot.document} />
+                <details className="ip-details" onToggle={e => setEditOpen(e.currentTarget.open)}>
+                  <summary>添加 / 调整持仓</summary>
+                  <ResearchHoldingsEditor
+                    doc={snapshot.document}
+                    today={today}
+                    now={new Date().toISOString()}
+                    onPatch={doPatch}
+                    candidates={candidates}
+                    loadNames={editOpen}
+                  />
+                </details>
+              </>
             ) : (
-              <p className="ip-muted">资料尚未齐备，不能说「今天没有例行检查待办」。</p>
-            )}
-            {(() => {
-              const share = selectEquityShare(snapshot.document)
-              return (
-                <p className={share.state === 'breached' ? 'ip-equity-share is-alert' : 'ip-equity-share ip-muted'} data-testid="ip-equity-share">
-                  {equityShareLine(share)}
+              <>
+                <p className="ip-muted">
+                  还没有持仓。把清单粘贴到下面（每行一只，可写主题和比例），填上总资金，会按收盘价算好股数；保存后这里显示组合与 QQQ / SPY 的收益对比，下面按主题画仓位分布。
                 </p>
-              )
-            })()}
-            {!snapshot.document.wizard.completed && (
-              <div className="ip-actions">
-                <button type="button" className="tool-btn ip-btn" onClick={() => setMode('wizard')}>
-                  继续向导
-                </button>
-              </div>
+                <ResearchHoldingsEditor
+                  doc={snapshot.document}
+                  today={today}
+                  now={new Date().toISOString()}
+                  onPatch={doPatch}
+                  candidates={candidates}
+                />
+              </>
             )}
           </section>
 
-          <details className="ip-details" open={!snapshot.document.wizard.completed}>
-            <summary>家庭资金与三预算</summary>
-            <FundingEditor doc={snapshot.document} now={new Date().toISOString()} onPatch={doPatch} />
-          </details>
-          <details className="ip-details" onToggle={e => setAllocOpen(e.currentTarget.open)}>
-            <summary>配置类别</summary>
-            <AllocationEditor
-              doc={snapshot.document}
-              today={today}
-              now={new Date().toISOString()}
-              onPatch={doPatch}
-              candidates={candidates}
-              loadNames={allocOpen}
-            />
-          </details>
-          <details className="ip-details">
-            <summary>组合视图：币种与市场敞口</summary>
-            <PortfolioView doc={snapshot.document} />
-          </details>
-          <details className="ip-details" onToggle={e => setThemesOpen(e.currentTarget.open)}>
-            <summary>研究持仓：主题与波动</summary>
-            {themesOpen && <ThemeRiskView doc={snapshot.document} />}
-          </details>
-          <details className="ip-details" onToggle={e => setTrackOpen(e.currentTarget.open)}>
-            <summary>组合跟踪：对比 QQQ / SPY</summary>
-            {trackOpen && <ModelTrackingView doc={snapshot.document} />}
-          </details>
-          <details className="ip-details">
-            <summary>检查日与定投备忘</summary>
-            <ReviewFlow
-              doc={snapshot.document}
-              today={today}
-              now={new Date().toISOString()}
-              onPatch={doPatch}
-            />
-            <ContributionEditor doc={snapshot.document} today={today} onPatch={doPatch} />
-          </details>
-          <details className="ip-details">
-            <summary>检查记录与年度复盘</summary>
-            <HistoryPanel doc={snapshot.document} now={new Date().toISOString()} onPatch={doPatch} />
+          {hasHoldings && <ThemeRiskView doc={snapshot.document} />}
+
+          <details className="ip-details ip-tools" open={!snapshot.document.wizard.completed}>
+            <summary>计划工具（可选）：预算、配置类别、检查日、复盘、备份</summary>
+            <section className="ip-home-first" aria-labelledby="ip-home-title">
+              <h2 id="ip-home-title" className="ip-h2">
+                本期待办
+              </h2>
+              <p aria-live="polite">
+                {!snapshot.document.review
+                  ? '还没设检查日'
+                  : status.review.due
+                    ? `检查日 ${status.review.due} 已到`
+                    : `下次检查日 ${status.review.next}，还有 ${status.review.daysToNext} 天`}
+              </p>
+              {status.todos.length > 0 ? (
+                <ul className="ip-todos">
+                  {status.todos.map(t => (
+                    <li key={t.id}>{t.label}</li>
+                  ))}
+                </ul>
+              ) : status.canSayNothingToDo ? (
+                <p role="status">
+                  今天没有例行检查待办。未到检查日，资金安全、重大产品公告和家庭用款变化仍要及时处理。
+                </p>
+              ) : (
+                <p className="ip-muted">资料尚未齐备，不能说「今天没有例行检查待办」。</p>
+              )}
+              {(() => {
+                const share = selectEquityShare(snapshot.document)
+                return (
+                  <p className={share.state === 'breached' ? 'ip-equity-share is-alert' : 'ip-equity-share ip-muted'} data-testid="ip-equity-share">
+                    {equityShareLine(share)}
+                  </p>
+                )
+              })()}
+              {!snapshot.document.wizard.completed && (
+                <div className="ip-actions">
+                  <button type="button" className="tool-btn ip-btn" onClick={() => setMode('wizard')}>
+                    继续向导
+                  </button>
+                </div>
+              )}
+            </section>
+
+            <details className="ip-details" open={!snapshot.document.wizard.completed}>
+              <summary>家庭资金与三预算</summary>
+              <FundingEditor doc={snapshot.document} now={new Date().toISOString()} onPatch={doPatch} />
+            </details>
+            <details className="ip-details">
+              <summary>配置类别（底仓）</summary>
+              <AllocationEditor doc={snapshot.document} today={today} now={new Date().toISOString()} onPatch={doPatch} />
+            </details>
+            <details className="ip-details">
+              <summary>组合视图：币种与市场敞口</summary>
+              <PortfolioView doc={snapshot.document} />
+            </details>
+            <details className="ip-details">
+              <summary>检查日与定投备忘</summary>
+              <ReviewFlow
+                doc={snapshot.document}
+                today={today}
+                now={new Date().toISOString()}
+                onPatch={doPatch}
+              />
+              <ContributionEditor doc={snapshot.document} today={today} onPatch={doPatch} />
+            </details>
+            <details className="ip-details">
+              <summary>检查记录与年度复盘</summary>
+              <HistoryPanel doc={snapshot.document} now={new Date().toISOString()} onPatch={doPatch} />
+            </details>
+            {backupInTools && (
+              <details className="ip-details">
+                <summary>备份与恢复</summary>
+                {backup}
+              </details>
+            )}
           </details>
         </>
       )}
 
-      {(snapshot.mode === 'ready' || snapshot.mode === 'corrupt' || snapshot.unsaved) && mode !== 'import-review' && (
-        <BackupControls
-          repository={repo}
-          storage={storage}
-          now={new Date().toISOString()}
-          corrupt={snapshot.mode === 'corrupt'}
-        />
-      )}
+      {showBackup && !backupInTools && backup}
 
       {showOwner && (
         <Suspense fallback={<p className="ip-muted">加载站长面板…</p>}>

@@ -1,5 +1,5 @@
 // 基金公司公布的 ETF 持仓（public/data/tech-etf-compare.json 的 holdings 部分），「虚假分散」检查用。
-// 展开「主题与波动」时才读（共享读取器：会话缓存、失败不缓存）。
+// 「仓位分布与风险」显示时才读（共享读取器：会话缓存、失败不缓存）。
 import { useEffect, useRef, useState } from 'react'
 import { loadDataJson } from '../../../utils/dataJson'
 import { parseEtfHoldings, type EtfHoldings } from '../diversification'

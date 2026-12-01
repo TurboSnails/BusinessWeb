@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createEmptyPlan, type PlanDocument, type ResearchPosition } from '../types'
 import { parsePlanDocument } from '../validation'
-import { AllocationEditor } from './AllocationEditor'
+import { ResearchHoldingsEditor } from './ResearchHoldingsEditor'
 import { ResearchImportPanel } from './ResearchImportPanel'
 
 // 虚构的公司库片段
@@ -44,13 +44,13 @@ function setup(initial: PlanDocument) {
   })
   const view = render(
     <MemoryRouter>
-      <AllocationEditor doc={doc} today={TODAY} now={NOW} onPatch={onPatch} />
+      <ResearchHoldingsEditor doc={doc} today={TODAY} now={NOW} onPatch={onPatch} />
     </MemoryRouter>,
   )
   const rerender = () =>
     view.rerender(
       <MemoryRouter>
-        <AllocationEditor doc={doc} today={TODAY} now={NOW} onPatch={onPatch} />
+        <ResearchHoldingsEditor doc={doc} today={TODAY} now={NOW} onPatch={onPatch} />
       </MemoryRouter>,
     )
   return { onPatch, get doc() { return doc }, rerender }
