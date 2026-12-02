@@ -1,4 +1,5 @@
 // 周报计划 section：无金额、失败隔离、context 不单独发信、sentLog 非 ok 省略
+import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 import { createWeeklyDigest } from './weekly-digest'
 import { createEmptyPlan } from '../src/features/investment-plan/types'
@@ -162,5 +163,51 @@ describe('weekly-digest plan section', () => {
     expect(body.summary.sections.find(s => s.id === 'plan')?.context).toBe(true)
     expect(body.summary.sections.find(s => s.id === 'plan')?.lines[0].text).toContain('未来 7 天内有检查日')
     expect(body.summary.sections.find(s => s.id === 'plan')?.lines[0].text).toContain('暂缓')
+  })
+})
+
+describe('weekly-digest 端到端：真实持仓走完整读取路径', () => {
+  it('站长持仓（含金额、份额、成本）经私有表读取 → 周报邮件与 dryRun 里都没有任何金额', async () => {
+    const { ownerPlanDocument } = await import('../src/features/investment-plan/ownerPortfolio')
+    const { loadOwnerPlanWeeklyFacts } = await import('./weekly-digest')
+    const doc = {
+      ...ownerPlanDocument(),
+      notifications: { ownerWeeklyEnabled: true },
+      review: { id: 'rev-e2e', anchor: '2026-11-18', intervalMonths: 6, completedDates: [], calendarSequence: 1, mode: 'calendar-check-band-act' as const },
+    }
+    // 金额类字符串：人民币市值、美元金额 / 成本、份额
+    const secrets = new Set<string>()
+    for (const r of doc.research) {
+      if (r.mark.value) secrets.add(r.mark.value.amount)
+      if (r.holding) for (const v of [r.holding.amount, r.holding.cost, r.holding.shares]) if (v && v.length >= 4) secrets.add(v)
+    }
+    expect(secrets.size).toBeGreaterThan(20)
+    const fetchImpl = vi.fn(async () => new Response(JSON.stringify([{ payload: doc, updated_at: '2026-11-15T08:00:00Z' }]), { status: 200 }))
+    const loadPlanFacts = (today: string) => loadOwnerPlanWeeklyFacts(ENV, today, fetchImpl as unknown as typeof fetch)
+    const facts = await loadPlanFacts('2026-11-16')
+    expect(facts.facts?.upcomingDate).toBe('2026-11-18')
+
+    const mails: { subject: string; text: string; html: string }[] = []
+    const make = () => createWeeklyDigest({
+      env: ENV, now: () => NOW, log: { info() {}, warn() {}, error() {} }, site: 'https://example.test', logTable: 't',
+      // 用仓库里真实的数据文件生成一封完整周报（信号台账、牛熊周期、宏观等）
+      fetchJson: async (url: string) => {
+        const name = url.slice(url.indexOf('/data/') + '/data/'.length)
+        try { return JSON.parse(readFileSync(`public/data/${name}`, 'utf8')) } catch { return null }
+      },
+      repository: repo, isLogMissing: () => false,
+      send: async m => { mails.push(m) }, loadPlanFacts,
+    })
+    const dry = res()
+    await make()(dry, true)
+    const sent = res()
+    await make()(sent, false)
+    expect(mails).toHaveLength(1)
+    const outputs = [JSON.stringify(dry.body), JSON.stringify(sent.body), mails[0].subject, mails[0].text, mails[0].html]
+    expect(mails[0].text).toContain('未来 7 天内有检查日')
+    for (const out of outputs) {
+      for (const s of secrets) expect(out, `泄露金额 ${s}`).not.toContain(s)
+      expect(out).not.toMatch(/AVGO|CBRS|博通|美元现金/)
+    }
   })
 })
