@@ -74,9 +74,9 @@ export default function StockLookup({ api: apiProp }: StockLookupProps = {}): JS
   const [highlightId, setHighlightId] = useState<string | null>(null)
 
   const setSymbol = useCallback((next: string): void => {
+    // 只改 s，tab 留给宿主页面：公司研究是 tab=lookup，美股数据中心是 tab=stock（改成 lookup 会被当成无效页签跳回默认页）
     setParams(prev => {
       const p = new URLSearchParams(prev)
-      p.set('tab', 'lookup')
       p.set('s', next)
       return p
     }, { replace: true })

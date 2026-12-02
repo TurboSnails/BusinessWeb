@@ -73,6 +73,13 @@
   font-size: 1rem;
 }
 
+/* 焦点环画在框内：.sl-page 横向裁切（overflow-x: clip），全站统一焦点环（index.css，offset 2px）画在框外，左右两边会被切掉。
+   保留统一的 2px 焦点环，只把偏移改到框内（需要 !important 才压得过全站规则）。 */
+.sl-search__input:focus-visible {
+  outline-offset: -2px !important;
+  border-color: var(--accent);
+}
+
 .sl-search__list {
   position: absolute;
   z-index: 20;

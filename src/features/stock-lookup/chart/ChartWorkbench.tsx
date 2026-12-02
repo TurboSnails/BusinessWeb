@@ -605,14 +605,30 @@ export default function ChartWorkbench(props: {
     }
 
     const onSize = () => scheduleVp()
-    // 价格轴拖动 / 缩放后重算（库无专用订阅，用 pointerup + 尺寸变化兜底）
-    const onPointerUp = () => scheduleVp()
+    // 纵向缩放跟随：库没有价格轴变化的订阅。筹码区开着时每帧比一次「价格 → 像素」映射
+    // （剖面最高、最低价的 y 与主图高度），变了就立刻重排，拖价格轴、双击复位、双指缩放、自动缩放都能同步。
+    // 只读坐标，不变时不触发渲染；剖面本身有缓存，重排不重算成交量。
+    let watchFrame = 0
+    let lastSig = ''
+    const watchScale = () => {
+      watchFrame = requestAnimationFrame(watchScale)
+      if (!settingsRef.current.volumeProfile || document.hidden) return
+      const profile = vpProfileRef.current
+      if (!profile || !profile.bins.length) return
+      const top = candles.priceToCoordinate(profile.bins[profile.bins.length - 1].high)
+      const bottom = candles.priceToCoordinate(profile.bins[0].low)
+      const sig = `${top}|${bottom}|${chart.paneSize(0)?.height ?? 0}`
+      if (sig === lastSig) return
+      const first = lastSig === ''
+      lastSig = sig
+      if (!first) recalcVp(chart, barsRef.current, true)
+    }
+    watchFrame = requestAnimationFrame(watchScale)
 
     chart.subscribeCrosshairMove(onMove)
     chart.subscribeClick(onClick)
     chart.timeScale().subscribeVisibleLogicalRangeChange(onRange)
     chart.timeScale().subscribeSizeChange(onSize)
-    el.addEventListener('pointerup', onPointerUp)
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => scheduleVp()) : null
     ro?.observe(el)
     recalcVp(chart, bars, settings.volumeProfile)
@@ -620,11 +636,11 @@ export default function ChartWorkbench(props: {
     return () => {
       if (vpFrame.current != null) cancelAnimationFrame(vpFrame.current)
       vpFrame.current = null
+      cancelAnimationFrame(watchFrame)
       chart.unsubscribeCrosshairMove(onMove)
       chart.unsubscribeClick(onClick)
       chart.timeScale().unsubscribeVisibleLogicalRangeChange(onRange)
       chart.timeScale().unsubscribeSizeChange(onSize)
-      el.removeEventListener('pointerup', onPointerUp)
       ro?.disconnect()
       markers.detach()
       chart.remove()

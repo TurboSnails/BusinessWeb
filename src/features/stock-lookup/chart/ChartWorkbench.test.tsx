@@ -19,6 +19,8 @@ const calls = vi.hoisted(() => ({
     panes: { stretch: number }[]
   }[],
   markers: [] as unknown[][],
+  /** 价格轴纵向缩放倍数（模拟拖价格轴；priceToCoordinate 按它变） */
+  scale: 1,
 }))
 
 vi.mock('lightweight-charts', () => {
@@ -57,7 +59,7 @@ vi.mock('lightweight-charts', () => {
             priceScale: () => ({ applyOptions: () => undefined }),
             createPriceLine: () => ({}),
             removePriceLine: () => undefined,
-            priceToCoordinate: (price: number) => 200 - price, // 测试用线性映射
+            priceToCoordinate: (price: number) => (200 - price) * calls.scale, // 测试用线性映射；scale 模拟纵向缩放
           }
         },
         addPane: () => {
@@ -116,6 +118,7 @@ function renderChart(api: { bars: (symbol: string, tf: Timeframe, before?: numbe
 beforeEach(() => {
   calls.charts = []
   calls.markers = []
+  calls.scale = 1
   localStorage.removeItem(CHART_SETTINGS_KEY)
   // 四个涨跌令牌各给一个可区分的值，便于断言 K 线 / 成交量按市场取色
   document.documentElement.style.setProperty('--up', 'rgb(196, 80, 63)')
@@ -235,6 +238,20 @@ describe('ChartWorkbench', () => {
     const saved = JSON.parse(localStorage.getItem(CHART_SETTINGS_KEY)!)
     expect(saved.volumeProfile).toBe(false)
     expect(screen.getByRole('button', { name: '价位成交量', hidden: true }).getAttribute('aria-pressed')).toBe('false')
+  })
+
+  it('价格轴纵向缩放（拖轴、双击复位、双指）后筹码区跟着重排，不用等松手或时间轴变化', async () => {
+    const bars = vi.fn(async () => makeFakeBars({ count: 60 }))
+    renderChart({ bars })
+    await waitFor(() => expect(screen.getByTestId('volume-profile')).toBeTruthy())
+    type TestApi = { pocPrice: number | null; pocY: number | null; priceToCoordinate: (p: number) => number | null }
+    const t = () => (window as unknown as { __slChartTest: TestApi }).__slChartTest
+    const poc = t().pocPrice!
+    expect(t().pocY).toBeCloseTo(200 - poc)
+    calls.scale = 1.8 // 没有任何事件，只是价格到像素的映射变了
+    await waitFor(() => expect(t().pocY).toBeCloseTo((200 - poc) * 1.8))
+    calls.scale = 1
+    await waitFor(() => expect(t().pocY).toBeCloseTo(200 - poc))
   })
 
   describe('价位成交量开关', () => {

@@ -38,6 +38,18 @@ describe('StockLookup 组装', () => {
     expect(screen.getByTestId('chart-workbench')).toBeTruthy()
   })
 
+  it('选代码只改 s，不动 tab：放在美股数据中心（tab=stock）时不会被改成 lookup 跳回默认页', async () => {
+    render(
+      <MemoryRouter initialEntries={['/invest/us-data?tab=stock']}>
+        <Routes>
+          <Route path="/invest/us-data" element={<><UrlProbe /><StockLookup api={createDemoApi()} /></>} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'MRVL' })) })
+    await waitFor(() => expect(screen.getByTestId('url').textContent).toBe('tab=stock&s=MRVL'))
+  })
+
   it('各块失败互不影响', async () => {
     const api = createDemoApi({
       news: async () => { throw { error: '新闻挂了', reason: 'upstream' as const } },
