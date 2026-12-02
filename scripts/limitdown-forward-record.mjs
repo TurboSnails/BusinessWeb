@@ -10,6 +10,7 @@
 // （只作证据，不参与计算；见 docs/research/limitdown-forward-2026-11-30/CLARIFY-1.md）。留档失败只发 warning，不改退出码。
 import { fileURLToPath } from 'node:url'
 import { readJson } from './lib/json-io.mjs'
+import { fetchDailyKline } from './lib/em-kline.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { createRawLog, limitdownArchivePlan, reportRawArchive, writeRawArchive } from './lib/raw-archive.mjs'
 import {
@@ -50,9 +51,18 @@ async function quote(path, tag) {
   throw last
 }
 
-/** 交易日历：沪深 300 日线的日期（最近约 400 个交易日，足够判断「上市满 60 个交易日」） */
+/**
+ * 交易日历：沪深 300 日线的日期（最近约 400 个交易日，足够判断「上市满 60 个交易日」）。
+ * 东财日 K（push2his）取不到时改用腾讯同一指数的日线日期（同一份交易所日历，不改任何读数；CLARIFY-2）。
+ */
 async function calendar() {
-  return parseKlineDates(await req('https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1,f2,f3&fields2=f51&klt=101&fqt=0&end=20500101&lmt=400', { tag: 'calendar' }))
+  const url = 'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000300&fields1=f1,f2,f3&fields2=f51&klt=101&fqt=0&end=20500101&lmt=400'
+  const { body, source } = await fetchDailyKline(
+    { secid: '1.000300', fields2: 'f51', lmt: 400 },
+    { get: (u) => req(u, { tag: 'calendar' }) },
+  )
+  if (source.id !== 'eastmoney') console.log(`交易日历：东财日 K 取不到，改用腾讯沪深 300 日线日期（CLARIFY-2；东财地址 ${url}）`)
+  return parseKlineDates(body)
 }
 
 /** 东财沪深京 A 股全市场快照（按代码升序分页，每页 100），总数前后一致、代码不重复才算完整 */
