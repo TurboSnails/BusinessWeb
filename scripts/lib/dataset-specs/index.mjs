@@ -4,9 +4,10 @@
 // units、indent / serialize、derive(载荷) → { asOf, source, status }，可选 rename（载荷键与外壳字段同名时改名，见 preparePayload）。
 import * as company from './company.mjs'
 import * as cycleReference from './cycle-reference.mjs'
+import * as cycleViews from './cycle-views.mjs'
 import * as forward from './forward.mjs'
 import * as macro from './macro.mjs'
 import * as research from './static.mjs'
 import * as us from './us.mjs'
 
-export const FAMILY_SPECS = [company, cycleReference, forward, macro, research, us]
+export const FAMILY_SPECS = [company, cycleReference, cycleViews, forward, macro, research, us]

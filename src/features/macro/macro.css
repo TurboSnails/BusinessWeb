@@ -286,3 +286,32 @@ rect.uvh--n { fill: var(--uvh-n); } rect.uvh--na { fill: var(--uvh-na); }
 @media (max-width: 430px) {
   .macro-finviz-grid { grid-template-columns: 1fr; }
 }
+
+/* 周期位置页：读数（日期 + 来源）、可点选阶段、待接入、库存周期逐月时间轴 */
+.macro-cycle__badges { display: inline-flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.macro-cycle__hit { cursor: pointer; }
+.macro-cycle__band.is-on { stroke: var(--text-primary); stroke-width: 2; }
+.macro-cycle__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.macro-cycle__chip { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-full); background: transparent; color: var(--text-secondary); font: inherit; font-size: 0.78rem; cursor: pointer; }
+.macro-cycle__chip.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--text-primary); }
+.macro-cycle__band-note { margin: 8px 0 0 !important; padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--bg-secondary); border-radius: var(--radius-md); font-size: 0.85rem; line-height: 1.6; }
+.macro-cycle__readings h4, .macro-cycle__pending h4 { margin: 12px 0 4px; font-size: 0.85rem; color: var(--text-secondary); }
+.macro-cycle__readings ul, .macro-cycle__pending ul { margin: 0 !important; padding: 0 !important; list-style: none; }
+.macro-cycle__readings li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 6px 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.85rem; line-height: 1.5; }
+.macro-cycle__readings li:last-child { border-bottom: 0; }
+.macro-cycle__rlabel { color: var(--text-secondary); }
+.macro-cycle__rvalue { font-variant-numeric: tabular-nums; }
+.macro-cycle__rnote { flex-basis: 100%; color: var(--text-primary); }
+.macro-cycle__rmeta { flex-basis: 100%; color: var(--text-tertiary); font-size: 0.75rem; overflow-wrap: anywhere; }
+.macro-cycle__pending li { margin: 4px 0; font-size: 0.82rem; line-height: 1.6; color: var(--text-secondary); }
+.macro-cycle__charts { margin-top: 8px; }
+.macro-cycle__chart-note { margin: 4px 0 0 !important; font-size: 0.78rem; }
+.macro-long__splice { stroke: var(--text-tertiary); stroke-width: 1; stroke-dasharray: 3 3; }
+.macro-cycle__table-wrap { overflow-x: auto; max-width: 100%; }
+.macro-cycle__table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.macro-cycle__table th, .macro-cycle__table td { padding: 4px 6px; border-bottom: 1px solid var(--border-subtle); text-align: right; white-space: nowrap; }
+.macro-cycle__table th:first-child, .macro-cycle__table td:first-child { text-align: left; }
+.macro-inv__readout { margin-left: 0; }
+.macro-inv__cursor { fill: none; stroke: var(--text-primary); stroke-width: 1.5; pointer-events: none; }
+.macro-cycle .macro-card__head { gap: 6px; }
+.macro-mini__row--static { cursor: default; }

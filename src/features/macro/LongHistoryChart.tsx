@@ -89,12 +89,31 @@ export function indexAtSvgX(svgX: number, count: number, width = LONG_W, pad = L
   return Math.max(0, Math.min(count - 1, Math.round(ratio * (count - 1))))
 }
 
+/** 按时间刻度时：viewBox x → 时间上最近的点下标 */
+export function indexAtSvgXByTime(svgX: number, times: number[], width = LONG_W, pad = LONG_PAD): number {
+  if (times.length <= 1) return 0
+  const t0 = times[0], t1 = times[times.length - 1]
+  const t = t0 + ((svgX - pad.l) / Math.max(1, width - pad.l - pad.r)) * (t1 - t0)
+  let best = 0
+  for (let i = 1; i < times.length; i++) if (Math.abs(times[i] - t) < Math.abs(times[best] - t)) best = i
+  return best
+}
+
+export type LongMark = { date: string; label: string }
+
 /** 长历史图：按日期切 5/10/20 年 / 全部；标出区间最高最低；悬停与键盘读数 */
-export default function LongHistoryChart({ points, digits = 1, unit = '', label }: {
+export default function LongHistoryChart({ points, digits = 1, unit = '', label, timeAxis = false, marks = [], percentileBase, percentileLabel = '历史分位' }: {
   points: [string, number][]
   digits?: number
   unit?: string
   label: string
+  /** true：横轴按日期等距（序列前后频率不同时用，例如早年季度、后来月度）；默认按点等距 */
+  timeAxis?: boolean
+  /** 竖虚线标注（口径拼接点等），落在当前区间内才画 */
+  marks?: LongMark[]
+  /** 计算分位用的样本（默认全部 points）；口径拼接的序列只用同一口径的部分 */
+  percentileBase?: [string, number][]
+  percentileLabel?: string
 }): JSX.Element | null {
   const span = historySpanYears(points)
   const ranges = availableRanges(span)
@@ -113,17 +132,28 @@ export default function LongHistoryChart({ points, digits = 1, unit = '', label 
 
   const values = shown.map(p => p[1])
   const lo = Math.min(...values), hi = Math.max(...values), vspan = hi - lo || 1
-  const x = (i: number) => LONG_PAD.l + (i / (shown.length - 1)) * (LONG_W - LONG_PAD.l - LONG_PAD.r)
+  const times = shown.map(p => Date.parse(p[0]))
+  const tSpan = (times[times.length - 1] - times[0]) || 1
+  const innerW = LONG_W - LONG_PAD.l - LONG_PAD.r
+  const xAt = (t: number) => LONG_PAD.l + ((t - times[0]) / tSpan) * innerW
+  const x = (i: number) => (timeAxis ? xAt(times[i]) : LONG_PAD.l + (i / (shown.length - 1)) * innerW)
   const y = (v: number) => LONG_PAD.t + (1 - (v - lo) / vspan) * (LONG_H - LONG_PAD.t - LONG_PAD.b)
   const path = shown.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join('')
   const last = shown.length - 1
   const maxI = values.indexOf(hi), minI = values.indexOf(lo)
   const cur = hover ?? last
   const fmt = (v: number) => `${v.toFixed(digits)}${unit}`
-  const pct = percentileOf(points, shown[cur][1])
+  const pct = percentileOf(percentileBase ?? points, shown[cur][1])
+  const visibleMarks = marks.filter(m => m.date > shown[0][0] && m.date <= shown[last][0])
+  const markX = (date: string) => {
+    if (timeAxis) return xAt(Date.parse(date))
+    const i = shown.findIndex(p => p[0] >= date)
+    return x(i < 0 ? last : i)
+  }
 
   const pick = (e: React.PointerEvent<SVGSVGElement>): void => {
-    setHover(indexAtSvgX(clientXToSvgX(e.currentTarget, e.clientX), shown.length))
+    const sx = clientXToSvgX(e.currentTarget, e.clientX)
+    setHover(timeAxis ? indexAtSvgXByTime(sx, times) : indexAtSvgX(sx, shown.length))
   }
 
   const onKeyDown = (e: React.KeyboardEvent<SVGSVGElement>): void => {
@@ -158,7 +188,7 @@ export default function LongHistoryChart({ points, digits = 1, unit = '', label 
           )
         })}
         <span className="macro-long__pct" aria-live="polite">
-          {shown[cur][0].slice(0, 7)} · {fmt(shown[cur][1])}{pct !== undefined && ` · 历史分位 ${pct}%`}
+          {shown[cur][0].slice(0, 7)} · {fmt(shown[cur][1])}{pct !== undefined && ` · ${percentileLabel} ${pct}%`}
         </span>
       </div>
       <svg
@@ -174,6 +204,12 @@ export default function LongHistoryChart({ points, digits = 1, unit = '', label 
       >
         <text className="macro-long__axis" x={LONG_PAD.l - 4} y={y(hi) + 3} textAnchor="end">{fmt(hi)}</text>
         <text className="macro-long__axis" x={LONG_PAD.l - 4} y={y(lo) + 3} textAnchor="end">{fmt(lo)}</text>
+        {visibleMarks.map(m => (
+          <g key={m.date}>
+            <line className="macro-long__splice" x1={markX(m.date)} x2={markX(m.date)} y1={LONG_PAD.t - 6} y2={LONG_H - LONG_PAD.b} />
+            <text className="macro-long__label" x={markX(m.date) + 3} y={LONG_PAD.t - 8} textAnchor={labelAnchor(markX(m.date)) === 'end' ? 'end' : 'start'}>{m.label}</text>
+          </g>
+        ))}
         <path className="macro-spark__line" d={path} />
         {hover !== null && <line className="macro-spark__cross" x1={x(hover)} x2={x(hover)} y1={0} y2={LONG_H} />}
         {[maxI, minI].filter((i, n, a) => a.indexOf(i) === n && i !== cur).map(i => {

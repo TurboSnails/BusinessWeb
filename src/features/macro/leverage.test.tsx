@@ -197,11 +197,12 @@ describe('港股与周期页面', () => {
     expect(screen.getAllByText(/^快照 /).length).toBe(5)
   })
 
-  it('周期页有四张卡，康波判断带范围、理由和反证；总览有摘要卡', async () => {
+  it('周期页有康波、美股、A 股、港股、库存、信用卡，静态卡带范围、理由和反证；总览有摘要卡', async () => {
     renderAt('/monitor?tab=cycles')
     expect(await screen.findByText('康波周期（约 50–60 年）')).toBeTruthy()
-    expect(screen.getAllByText(/判断理由/).length).toBe(3)
-    expect(screen.getAllByText(/反证与局限/).length).toBe(3)
+    expect(screen.getByText('港股牛熊周期（约 4–7 年）')).toBeTruthy()
+    expect(screen.getAllByText(/判断理由/).length).toBe(4)
+    expect(screen.getAllByText(/反证与局限/).length).toBe(4)
     expect(screen.getByText(/库存周期（基钦周期/)).toBeTruthy()
     cleanup()
     renderAt('/monitor')

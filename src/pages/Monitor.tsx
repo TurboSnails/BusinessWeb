@@ -178,7 +178,7 @@ export default function Monitor(): JSX.Element {
         {snap && tab === 'us' && <UsView snap={snap} />}
         {snap && tab === 'cn' && (data.cn ? <ChinaView snap={data.cn} /> : <LoadError reason="中国宏观数据这份读数现在拿不到。" onRetry={retrySnapshots} />)}
         {snap && tab === 'hk' && (data.hk ? <HkView snap={data.hk} /> : <LoadError reason="港股宏观数据这份读数现在拿不到。" onRetry={retrySnapshots} />)}
-        {snap && tab === 'cycles' && <CyclesView us={snap} cn={data.cn} />}
+        {snap && tab === 'cycles' && <CyclesView us={snap} cn={data.cn} hk={data.hk} />}
         {tab === 'method' && (
           <>
             <Segmented
