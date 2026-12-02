@@ -53,7 +53,8 @@ export function parseEtfHoldings(body: unknown): Record<string, EtfHoldings> {
     out[symbol] = {
       symbol,
       asOf: typeof h.asOf === 'string' ? h.asOf : null,
-      count: typeof h.count === 'number' && h.count >= top.length ? h.count : top.length,
+      // 用全部持仓时只数就是这份清单（舍到 6 位小数为 0 的极小权重不存，不能再说「只用了前 N 大」）
+      count: top === all ? all.length : typeof h.count === 'number' && h.count >= top.length ? h.count : top.length,
       top: top.map(x => ({ ticker: x.ticker, name: typeof x.name === 'string' ? x.name : x.ticker, weight: x.weight })),
     }
   }

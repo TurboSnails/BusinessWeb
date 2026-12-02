@@ -241,8 +241,7 @@ describe('parseEtfHoldings 全部持仓', () => {
     const { readFileSync } = await import('node:fs')
     const out = parseEtfHoldings(JSON.parse(readFileSync('public/data/tech-etf-compare.json', 'utf8')))
     for (const sym of ['QQQ', 'SPY']) {
-      // 舍到 6 位小数后为 0 的极小权重不存，最多差一两只
-      expect(out[sym].top.length).toBeGreaterThanOrEqual(out[sym].count - 2)
+      expect(out[sym].top.length).toBe(out[sym].count)
       expect(out[sym].top.reduce((a, h) => a + h.weight, 0)).toBeGreaterThan(0.99)
     }
   })
