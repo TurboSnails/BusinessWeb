@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-12-01",
-  "generatedAt": "2026-12-01T22:30:46.751Z",
+  "generatedAt": "2026-12-02T07:17:08.298Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -65457,7 +65457,7 @@
       ],
       "quality": "原研究口径（未重核）：低（交割及合并后持续盈利待验证）；毛利率 38.3%（去年同期 35.0%，+3.3pt）；品牌与渠道",
       "pricing": "现价 107.44（2026-12-01，快照）；PE 敏感性（未定期限，非今日价值）：前瞻 EPS 7.11 × 研究倍数 → 悲观/基准/乐观 88.93/133.75/153.67，相对现价 +24.5%（基准）；一致预期 EPS 与原研究基准 EPS 口径差 +20.4%；PEG：增速 68% 过高且可能来自低基数或一次性项目，不机械应用 PEG；PB：品牌与渠道价值主导，账面值约束弱；不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 7.11（供应商口径）；验证节点：实际交割、债务安排与备考持续盈利；债券交换安排不能证明股权交易完成；持续期：须区分独立经营、正常交割与交易失败；本轮不预测交割完成",
+      "expectations": "前瞻 EPS 一致预期 7.11（供应商口径）；验证节点：合并后持续盈利、债务与整合费用；持续期：交割已完成；须等合并后首份完整季报再重建盈利与估值",
       "risk": "原材料成本与自有品牌竞争；营收同比回落到 -4% 以下（验证：下一季财报，约 2026-10 月（按上年同期披露日推算，待公告））；净利率 8.4%（去年同期 12.3%，-3.9pt）；压力：悲观价 88.93 相对现价 -17.2%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
         "PE 倍数取原研究情景（12.5×/18.8×/21.6×，未重估，研究假设）",
@@ -65505,8 +65505,8 @@
       },
       "legacy": {
         "rating": "观察（并购事件，旧独立模型待重建）",
-        "headline": "拟收购 Kenvue 将改变股数、债务和盈利结构；9/28 公告预计2026Q4完成，尚有交割条件，本轮未确认完成；旧独立EPS情景不能代表合并或交割价值",
-        "discipline": "旧买入区存档；并购事件模型与合并后持续盈利尚未建立",
+        "headline": "已于 2026-11-02 完成收购 Kenvue（10-Q 原文），股数、债务和盈利结构已改变；合并后模型尚未建立，旧独立EPS情景不能代表合并后价值",
+        "discipline": "旧买入区存档；合并后持续盈利尚未建立",
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
@@ -65834,139 +65834,6 @@
         "rating": "条件关注",
         "headline": "条件关注：TTM PE 12.5×（板块中位 20.8×），基准 +27% ÷ 悲观 −15% ≈ 1.78:1；最新季营收 +2.0%、毛利率 22.7%",
         "discipline": "合理买入区 $57–63（由 (Base−P)/(P−Bear)=2 反推约 $60）；当前在区间内",
-        "dcfAuto": null,
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
-      }
-    },
-    {
-      "key": "us:KVUE",
-      "market": "us",
-      "code": "KVUE",
-      "name": "Kenvue",
-      "sector": "日常消费",
-      "currency": "USD",
-      "asOf": "2026-12-01",
-      "price": {
-        "value": 19.27,
-        "date": "2026-12-01",
-        "currency": "USD",
-        "source": "snap-us"
-      },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
-      "methods": [
-        {
-          "name": "PE",
-          "applicable": false,
-          "reason": "供应商无 EPS，PE 不适用",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
-          "inputs": {
-            "epsTrailingTwelveMonths": null,
-            "epsForward": null,
-            "researchMultiples": {
-              "low": 12.5,
-              "base": 20.7,
-              "high": 23.8
-            },
-            "researchScenarioEPS": {
-              "low": 0.74,
-              "base": 0.89,
-              "high": 0.98
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 3,
-            "yahooTrailingPE": null,
-            "yahooForwardPE": null,
-            "priceUsed": 19.27
-          },
-          "values": null,
-          "sourceIds": [
-            "research-us"
-          ]
-        },
-        {
-          "name": "PEG",
-          "applicable": false,
-          "reason": "TTM EPS 为负，PEG 无意义",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": 18,
-            "yahooForwardPE": null,
-            "currentForwardPEComputed": null
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": false,
-          "reason": "品牌与渠道价值主导，账面值约束弱；不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": null,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": []
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "缺预取财报或股数，无法复算 DCF 输入，本批次不适用",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {},
-          "values": null,
-          "sourceIds": []
-        }
-      ],
-      "quality": "原研究口径（未重核）：低（交割及合并后持续盈利待验证）；TTM 营收 $15.41bn（+1.8%）；OTC 品牌组合",
-      "pricing": "现价 19.27（2026-12-01）；PE 不计数值：供应商无 EPS，PE 不适用；PEG：TTM EPS 为负，PEG 无意义；PB：品牌与渠道价值主导，账面值约束弱；不以PB定价",
-      "expectations": "前瞻 EPS 缺失；验证节点：实际交割、债务安排与备考持续盈利；债券交换安排不能证明股权交易完成；持续期：须区分独立经营、正常交割与交易失败；本轮不预测交割完成",
-      "risk": "产品诉讼（如 Tylenol）与品牌声誉；营收同比回落到 -2% 以下（验证：下一季财报，约 2026-11 月（按上年同期披露日推算，待公告））；毛利率 58.2%（去年同期 58.9%），没有显著改善",
-      "assumptions": [
-        "价格 19.27（2026-12-01，供应商最后报价）",
-        "原研究资料日期：2026-09-29（原文：价格 2026-09-29 收盘）"
-      ],
-      "missing": [
-        "PE 敏感性未计值：供应商无 EPS，PE 不适用",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值",
-        "缺供应商 EPS/BVPS 原始数据"
-      ],
-      "sources": [
-        {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-01"
-        },
-        {
-          "id": "research-us",
-          "title": "原研究公司导出（情景倍数与评级，未重估；us 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-09-29"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        }
-      ],
-      "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察（并购事件，旧独立模型待重建）",
-        "headline": "已公告每股对价 $3.50 现金 +0.14625 股 KMB；9/28 公告预计2026Q4完成，尚有交割条件，本轮未确认完成；旧独立EPS情景不能代表合并或交割价值",
-        "discipline": "旧买入区存档；并购事件模型与合并后持续盈利尚未建立",
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
@@ -75606,8 +75473,8 @@
       ],
       "quality": "原研究口径（未重核）：公告事实已核实；持续盈利、事件失败价值及旧估值未认证；保留原业务研究方向；已确认的公告事实见本轮证据",
       "pricing": "现价 6.57（2026-12-01）；PE 不计数值：TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利；PEG：TTM EPS 为负，PEG 无意义；PB：网络与内容资产带来大量商誉与无形资产；账面值约束弱，不以PB定价",
-      "expectations": "前瞻 EPS 一致预期 0.06（供应商口径）；验证节点：核对最新交割公告、监管与融资条件；WBD 重建现金交割/延迟/失败情景，SKYD（原 PSKY）核对新股发行、杠杆与整合现金流。；持续期：旧增长期限未认证；需完成持续盈利或并购后桥接",
-      "risk": "持续盈利或并购后估值尚未认证；旧数值不可作为确定安全边际。；并购整合与传统业务下滑；2026-02-27 SKYD（原 PSKY）/WBD 签署协议：每股 WBD 现金对价 $31；若 9/30 尚未交割，每季度 $0.25/股 ticking fee 按日计算至交割。公告条款已核实，截至复核日最终交割状态 [MISSING]；现金对价不能视为保证兑现的市价。",
+      "expectations": "前瞻 EPS 一致预期 0.06（供应商口径）；验证节点：SKYD（原 PSKY）：等合并后首份季报核对新股发行、杠杆与整合现金流，再重建估值。；持续期：旧增长期限未认证；需完成持续盈利或并购后桥接",
+      "risk": "持续盈利或并购后估值尚未认证；旧数值不可作为确定安全边际。；并购整合与传统业务下滑；2026-02-27 SKYD（原 PSKY）/WBD 签署协议：每股 WBD 现金对价 $31，另有 9/30 后按日计算的延迟交割费。2026-10-06 SKYD 完成收购（WBD 当日 POS AM 原文），WBD 已于 10-16 递交 Form 15 终止登记、不再交易。",
       "assumptions": [
         "价格 6.57（2026-12-01，供应商最后报价）",
         "原研究资料日期：2026-10-05（原文：2026-10-05 公告及口径增补）"
@@ -75650,7 +75517,7 @@
       },
       "legacy": {
         "rating": "观察（待重建）",
-        "headline": "观察（并购与盈利待核）：已签署收购 WBD 协议；须核对融资、摊薄及交易完成状态",
+        "headline": "观察（并购与盈利待核）：2026-10-06 已完成收购 WBD；须核对融资、摊薄与合并后盈利",
         "discipline": "旧买入区暂停认证，待重建悲观与基准价值",
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
@@ -85252,139 +85119,6 @@
         "rating": "观察",
         "headline": "观察：TTM PE 39.1×（板块中位 26.9×），基准 -5% ÷ 悲观 −71%，不成立；最新季营收 +17.5%、毛利率 36.5%",
         "discipline": "合理买入区 $141–155（由 (Base−P)/(P−Bear)=2 反推约 $148）；当前不在区间",
-        "dcfAuto": null,
-        "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
-        "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
-      }
-    },
-    {
-      "key": "us:WBD",
-      "market": "us",
-      "code": "WBD",
-      "name": "华纳兄弟探索",
-      "sector": "通信服务",
-      "currency": "USD",
-      "asOf": "2026-12-01",
-      "price": {
-        "value": 30.95,
-        "date": "2026-12-01",
-        "currency": "USD",
-        "source": "snap-us"
-      },
-      "status": "insufficient",
-      "value": null,
-      "comparison": null,
-      "methods": [
-        {
-          "name": "PE",
-          "applicable": false,
-          "reason": "供应商无 EPS，PE 不适用",
-          "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
-          "inputs": {
-            "epsTrailingTwelveMonths": null,
-            "epsForward": null,
-            "researchMultiples": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "researchScenarioEPS": {
-              "low": null,
-              "base": null,
-              "high": null
-            },
-            "forwardYearBound": false,
-            "researchScenarioCount": 0,
-            "yahooTrailingPE": null,
-            "yahooForwardPE": null,
-            "priceUsed": 30.95
-          },
-          "values": null,
-          "sourceIds": [
-            "research-us"
-          ]
-        },
-        {
-          "name": "PEG",
-          "applicable": false,
-          "reason": "TTM EPS 为负，PEG 无意义",
-          "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
-          "inputs": {
-            "growthPercent": null,
-            "yahooForwardPE": null,
-            "currentForwardPEComputed": null
-          },
-          "values": null,
-          "sourceIds": [
-            "lynch"
-          ]
-        },
-        {
-          "name": "PB",
-          "applicable": false,
-          "reason": "网络与内容资产带来大量商誉与无形资产；账面值约束弱，不以PB定价",
-          "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
-          "inputs": {
-            "bookValuePerShare": null,
-            "yahooPriceToBook": null,
-            "currency": "USD"
-          },
-          "values": null,
-          "sourceIds": []
-        },
-        {
-          "name": "DCF",
-          "applicable": false,
-          "reason": "缺预取财报或股数，无法复算 DCF 输入，本批次不适用",
-          "formula": "FCFF 显式期现值 + 终值；股权价 = (EV − 债务 + 现金 − 少数权益) ÷ 摊薄股数",
-          "inputs": {},
-          "values": null,
-          "sourceIds": []
-        }
-      ],
-      "quality": "原研究口径（未重核）：公告事实已核实；持续盈利、事件失败价值及旧估值未认证；保留原业务研究方向；已确认的公告事实见本轮证据；内容库与 IP",
-      "pricing": "现价 30.95（2026-12-01）；PE 不计数值：供应商无 EPS，PE 不适用；PEG：TTM EPS 为负，PEG 无意义；PB：网络与内容资产带来大量商誉与无形资产；账面值约束弱，不以PB定价",
-      "expectations": "前瞻 EPS 缺失；验证节点：核对最新交割公告、监管与融资条件；WBD 重建现金交割/延迟/失败情景，SKYD（原 PSKY）核对新股发行、杠杆与整合现金流。；持续期：旧增长期限未认证；需完成持续盈利或并购后桥接",
-      "risk": "持续盈利或并购后估值尚未认证；旧数值不可作为确定安全边际。；高杠杆与线性电视下滑；2026-02-27 SKYD（原 PSKY）/WBD 签署协议：每股 WBD 现金对价 $31；若 9/30 尚未交割，每季度 $0.25/股 ticking fee 按日计算至交割。公告条款已核实，截至复核日最终交割状态 [MISSING]；现金对价不能视为保证兑现的市价。",
-      "assumptions": [
-        "价格 30.95（2026-12-01，供应商最后报价）",
-        "原研究资料日期：2026-10-05（原文：2026-10-05 公告及口径增补）"
-      ],
-      "missing": [
-        "PE 敏感性未计值：供应商无 EPS，PE 不适用",
-        "一手财报与公司公告未在本批次逐家重读（仅供应商 TTM/前瞻 EPS 与原研究）",
-        "DCF、FCF 与资本开支未纳入本批次自动计值",
-        "缺供应商 EPS/BVPS 原始数据"
-      ],
-      "sources": [
-        {
-          "id": "snap-us",
-          "title": "companyMarketSnapshot 价格锚点（腾讯延迟行情，供应商最后报价）",
-          "url": "src/data/companyMarketSnapshot.json",
-          "asOf": "2026-12-01"
-        },
-        {
-          "id": "research-us",
-          "title": "原研究公司导出（情景倍数与评级，未重估；us 口径）",
-          "url": "research/comprehensive-valuation-2026-10-22/universe-us.json",
-          "asOf": "2026-10-05"
-        },
-        {
-          "id": "lynch",
-          "title": "Lynch 增速与分类（原研究，PE 行情字段 2026-10-20 核验）",
-          "url": "data/lynch.json",
-          "asOf": "2026-10-20"
-        }
-      ],
-      "review": {
-        "mode": "programmatic",
-        "by": "scripts/build-company-valuations-us.py（Orca 批量脚本）",
-        "note": "程序化条件初稿：研究倍数未重估，财务分母取供应商口径；未逐家重读财报，不得标已复核"
-      },
-      "legacy": {
-        "rating": "观察（待重建）",
-        "headline": "观察（事件研究）：已签署每股 $31 现金收购协议及延迟交割费；最终交割状态待确认",
-        "discipline": "旧买入区暂停认证，待重建悲观与基准价值",
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"

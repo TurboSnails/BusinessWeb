@@ -16,7 +16,11 @@ describe('全公司估值交付数据', () => {
       const movedToUs = market === 'ndx'
         ? parseValuationDocument(JSON.parse(readFileSync('public/data/company-valuations/us.json', 'utf8')), 'us')
         : new Map<string, CompanyValuation>()
-      const frozen = universe.filter(r => !(movedToUs.has(r.code) && !records.has(r.code)))
+      // 冻结后因被收购退市、已移出研究池的证券（证券主数据 status: inactive，如 2026-10/11 的 WBD、KVUE）不再要求覆盖
+      const masterMarket = market === 'cn' ? 'CN' : market === 'hk' ? 'HK' : 'US'
+      const inactive = new Set((JSON.parse(readFileSync('public/data/security-master.json', 'utf8')) as { records: { market: string; code: string; status?: string }[] }).records
+        .filter(s => s.status === 'inactive' && s.market === masterMarket).map(s => s.code))
+      const frozen = universe.filter(r => !(movedToUs.has(r.code) && !records.has(r.code)) && !(inactive.has(r.code) && !records.has(r.code)))
       if (market === 'ndx') expect(universe.filter(r => !frozen.includes(r)).map(r => r.code)).toEqual(['HONA'])
       expect(records.size).toBe(document.records.length)
       expect(records.size).toBeGreaterThanOrEqual(frozen.length)

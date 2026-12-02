@@ -1,4 +1,4 @@
-{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-01","asOfByMarket":{"cn":"2026-12-01","hk":"2026-12-01","us":"2026-12-01"},"generatedAt":"2026-12-01T22:30:51.738Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1555,"items":[
+{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-01","asOfByMarket":{"cn":"2026-12-01","hk":"2026-12-01","us":"2026-12-01"},"generatedAt":"2026-12-02T07:13:37.910Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1553,"items":[
 {"c":"MSFT","n":"微软","m":"us","s":"信息技术","p":"wr","q":"weiruan"},
 {"c":"NVDA","n":"英伟达","m":"us","s":"信息技术","p":"ywd","q":"yingweida"},
 {"c":"AVGO","n":"博通","m":"us","s":"信息技术","p":"bt","q":"botong"},
@@ -369,7 +369,6 @@
 {"c":"KMB","n":"金佰利","m":"us","s":"日常消费","p":"jbl","q":"jinbaili"},
 {"c":"KMI","n":"金德摩根","m":"us","s":"能源","p":"jdmg","q":"jindemogen"},
 {"c":"KR","n":"克罗格","m":"us","s":"日常消费","p":"klg","q":"keluoge"},
-{"c":"KVUE","n":"Kenvue","m":"us","s":"日常消费"},
 {"c":"L","n":"洛斯保险","m":"us","s":"金融","p":"lsbx","q":"luosibaoxian"},
 {"c":"LDOS","n":"Leidos","m":"us","s":"工业"},
 {"c":"LH","n":"徕博科","m":"us","s":"医疗保健","p":"lbk","q":"laiboke"},
@@ -488,7 +487,6 @@
 {"c":"VTR","n":"芬塔公司","m":"us","s":"房地产","p":"ftgs","q":"fentagongsi"},
 {"c":"VZ","n":"威瑞森通讯(Verizon)","m":"us","s":"通信服务","p":"wrstxverizon","q":"weiruisentongxunverizon"},
 {"c":"WAB","n":"美国西屋制动","m":"us","s":"工业","p":"mgxwzd","q":"meiguoxiwuzhidong"},
-{"c":"WBD","n":"华纳兄弟探索","m":"us","s":"通信服务","p":"hnxdts","q":"huanaxiongditansuo"},
 {"c":"WEC","n":"WEC能源","m":"us","s":"公用事业","p":"wecny","q":"wecnengyuan"},
 {"c":"WELL","n":"Welltower","m":"us","s":"房地产"},
 {"c":"WM","n":"美国废物管理","m":"us","s":"工业","p":"mgfwgl","q":"meiguofeiwuguanli"},
