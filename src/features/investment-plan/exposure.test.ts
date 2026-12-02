@@ -153,13 +153,28 @@ describe('stress', () => {
     const rows = stressInputs(doc)
     expect(rows.map(r => [r.name, r.proxy])).toEqual([
       ['债券类', null],
-      ['股票类（按A股宽基近似）', 'A股宽基'],
-      ['英伟达（按标普500近似）', '标普500'],
+      ['股票类', 'A股宽基'],
+      ['英伟达', '标普500'],
     ])
     const s = selectStress(doc)
     expect(s).not.toBeNull()
     expect(s!.proxied).toHaveLength(2)
     expect(s!.results.every(r => r.unmatched.length === 0)).toBe(true)
+  })
+
+  it('研究持仓有自己的价格就用自己的；不再算作全程近似', () => {
+    const doc = plan([core('债券类', '500.00')], [research('英伟达', '500.00', { candidateRef: { market: 'ndx', code: 'NVDA' } })])
+    const dates: string[] = []
+    for (let t = Date.parse('2007-12-01'); t <= Date.parse('2023-01-31'); t += 86400000) dates.push(new Date(t).toISOString().slice(0, 10))
+    const own = { dates, adjClose: dates.map((_, i) => 10 + i * 0.01) }
+    const s = selectStress(doc, row => (row.label === '英伟达' ? own : null))!
+    expect(s.proxied).toEqual([])
+    for (const r of s.results) {
+      expect(r.own).toEqual(['英伟达'])
+      expect(r.proxied).toEqual([])
+    }
+    // 只有一只一路上涨的股票和债券：每个窗口股票都在涨
+    expect(s.results.every(r => r.contributors.find(c => c.name === '英伟达')!.assetReturn > 0)).toBe(true)
   })
 
   it('没有金额时不给压力测试', () => {

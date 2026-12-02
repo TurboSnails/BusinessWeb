@@ -2,7 +2,7 @@
 // 人民币市值以 mark 为准（可经原币×汇率表折算后写入）；敞口只是把同一批人民币金额换个维度分组。
 // 来源优先级：本人标注 → 研究持仓的交易地 / 公司索引行业 → 按类别名推断 → 未标注。推断与未标注都在页面上写明。
 import { matchRiskAsset, type RiskAssetId } from '../plan/riskContribution'
-import { runAllStressScenarios, type StressResult } from '../plan/stressTest'
+import { runAllStressScenarios, type OwnSeries, type StressResult } from '../plan/stressTest'
 import { classifyAllocation } from './equityShare'
 import { pnlCnyFen, selectHoldingPnl, type HoldingPnlView } from './holdingMath'
 import { yuanToFen } from './money'
@@ -317,42 +317,53 @@ export function selectExposure(doc: PlanDocument, lookup?: SectorLookup): Exposu
   }
 }
 
-// ── 历史情景压力测试（复用投资计划页的 stressTest）：按类别名对到资产；股票类认不出时按市场宽基近似 ──
+// ── 历史情景压力测试（复用投资计划页的 stressTest）：按类别名对到资产；
+// 研究持仓有自己的价格文件（portfolio-prices）就用自己的复权收盘价，窗口起点前还没上市或没有价格文件时才按市场宽基近似 ──
 
 const PROXY_NAME: Partial<Record<ExposureMarket, string>> = { cn: 'A股宽基', us: '标普500', hk: '恒生科技' }
 
-export type StressInputRow = { name: string; weight: number; proxy: string | null }
+export type StressInputRow = {
+  name: string
+  weight: number
+  /** 近似用的资产名（没有自己的价格时用）；名称本身对得上资产时为 null */
+  proxy: string | null
+  own: OwnSeries | null
+}
 
-/** 压力测试的输入行：名称能对上就用原名；股票类 / 研究持仓对不上时，用「市场宽基」近似并注明 */
-export function stressInputs(doc: PlanDocument): StressInputRow[] {
+/** 研究持仓 → 它自己的价格序列（由调用方按价格文件提供；没有就 null） */
+export type OwnSeriesOf = (row: ResearchPosition) => OwnSeries | null
+
+/** 压力测试的输入行：名称能对上就用原名；股票类 / 研究持仓对不上时带上「市场宽基」作近似 */
+export function stressInputs(doc: PlanDocument, ownOf?: OwnSeriesOf): StressInputRow[] {
   const rows: StressInputRow[] = []
-  const push = (row: Row & { mark: Mark; riskTags?: string[] }, isResearch: boolean): void => {
+  const push = (row: Row & { mark: Mark; riskTags?: string[] }, research: ResearchPosition | null): void => {
     const fen = fenOf(row.mark)
     if (fen === null || fen <= 0n) return
     const weight = Number(fen)
-    if (matchRiskAsset(row.label)) {
-      rows.push({ name: row.label, weight, proxy: null })
+    const own = research && ownOf ? ownOf(research) : null
+    if (!own && matchRiskAsset(row.label)) {
+      rows.push({ name: row.label, weight, proxy: null, own: null })
       return
     }
     const e = resolveExposure(row)
     if (e.currency === 'XAU') {
-      rows.push({ name: `${row.label}（按黄金）`, weight, proxy: '黄金' })
+      rows.push({ name: row.label, weight, proxy: '黄金', own })
       return
     }
-    const equity = isResearch || classifyAllocation(row.label, row.riskTags ?? []) === 'equity'
-    const proxy = equity && e.market ? PROXY_NAME[e.market] : undefined
-    if (proxy) rows.push({ name: `${row.label}（按${proxy}近似）`, weight, proxy })
-    else rows.push({ name: row.label, weight, proxy: null })
+    const equity = !!research || classifyAllocation(row.label, row.riskTags ?? []) === 'equity'
+    const proxy = equity && e.market ? PROXY_NAME[e.market] ?? null : null
+    rows.push({ name: row.label, weight, proxy, own })
   }
-  doc.core.forEach(r => push(r, false))
-  doc.research.forEach(r => push(r, true))
+  doc.core.forEach(r => push(r, null))
+  doc.research.forEach(r => push(r, r))
   return rows
 }
 
-export function selectStress(doc: PlanDocument): { results: StressResult[]; proxied: StressInputRow[] } | null {
-  const inputs = stressInputs(doc)
+export function selectStress(doc: PlanDocument, ownOf?: OwnSeriesOf): { results: StressResult[]; proxied: StressInputRow[] } | null {
+  const inputs = stressInputs(doc, ownOf)
   if (!inputs.length) return null
-  const results = runAllStressScenarios(inputs.map(r => ({ name: r.name, weight: r.weight })))
+  const results = runAllStressScenarios(inputs.map(r => ({ name: r.name, weight: r.weight, own: r.own, fallback: r.proxy })))
   if (results.every(r => r.portfolioReturn == null)) return null
-  return { results, proxied: inputs.filter(r => r.proxy) }
+  // 完全没有自己价格、每个窗口都靠近似的行
+  return { results, proxied: inputs.filter(r => r.proxy && !r.own) }
 }

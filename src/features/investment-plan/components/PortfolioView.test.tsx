@@ -1,8 +1,19 @@
 import React from 'react'
 import { cleanup, render, screen, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
-import { createEmptyPlan, type Allocation, type Exposure } from '../types'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createEmptyPlan, type Allocation, type Exposure, type ResearchPosition } from '../types'
 import { PortfolioView } from './PortfolioView'
+
+// 个股价格：AVGO 有 2010 年起的日线（每天跌一点），其余没有价格文件
+const days: string[] = []
+for (let t = Date.parse('2010-01-04'); t <= Date.parse('2023-01-31'); t += 86400000) days.push(new Date(t).toISOString().slice(0, 10))
+vi.mock('./usePriceData', () => ({
+  usePriceData: (symbols: readonly string[], active: boolean) => ({
+    status: active ? 'done' : 'idle',
+    book: active && symbols.includes('AVGO') ? { AVGO: { dates: days, adjClose: days.map((_, i) => 100 * 0.9997 ** i) } } : {},
+    names: {},
+  }),
+}))
 
 afterEach(() => cleanup())
 
@@ -38,5 +49,21 @@ describe('PortfolioView', () => {
     expect(screen.getByRole('table', { name: '按市场' })).toBeTruthy()
     expect(screen.getByText(/非人民币定价约/).textContent).toContain('30%')
     expect(screen.getByText(/如果历史重演/)).toBeTruthy()
+  })
+  it('研究持仓有自己的价格就用自己的；价格覆盖不到的窗口按宽基近似并注明', () => {
+    const research = {
+      id: 'r1', label: '博通', instrument: { market: 'us', code: 'AVGO' }, candidateRef: null,
+      mark: { value: { currency: 'CNY', amount: '5000.00' }, asOf: '2026-11-01', source: 'manual', verifiedAt: NOW },
+      riskTags: [], exposure: { currency: null, market: null, sector: null }, holding: null,
+    } as unknown as ResearchPosition
+    const doc = { ...createEmptyPlan(NOW, 'p'), core: [row('a', '债券类', '5000.00')], research: [research] }
+    render(<PortfolioView doc={doc} />)
+    const table = screen.getByText(/如果历史重演/).closest('.ip-stress') as HTMLElement
+    const gfc = within(table).getByText('2008 全球金融危机').closest('tr') as HTMLElement
+    expect(gfc.textContent).toContain('没有当时的价格、按宽基近似：博通→标普500')
+    const hike = within(table).getByText(/2022 美联储加息/).closest('tr') as HTMLElement
+    expect(hike.textContent).toContain('1 只用自身价格')
+    expect(hike.textContent).not.toContain('按宽基近似')
+    expect(within(table).queryByText(/全程近似/)).toBeNull()
   })
 })

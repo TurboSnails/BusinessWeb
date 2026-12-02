@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { STRESS_SCENARIOS } from "../../data/stressScenarios";
-import { runAllStressScenarios, runStressScenario } from "./stressTest";
+import { alignOwnSeries, runAllStressScenarios, runStressScenario } from "./stressTest";
 
 const scenario = (id: string) => STRESS_SCENARIOS.find((s) => s.id === id)!;
 const FIVE = [
@@ -67,5 +67,40 @@ describe("runStressScenario", () => {
 
   it("runAll 覆盖全部情景", () => {
     expect(runAllStressScenarios(FIVE)).toHaveLength(STRESS_SCENARIOS.length);
+  });
+});
+
+describe("个股用自己的价格", () => {
+  const hike = scenario("hike2022");
+  // 一只从 2021 年起每天跌 0.1% 的股票（日线，含窗口前的数据）
+  const days: string[] = [];
+  for (let t = Date.parse("2021-06-01"); t <= Date.parse("2023-01-31"); t += 86400000) days.push(new Date(t).toISOString().slice(0, 10));
+  const falling = { dates: days, adjClose: days.map((_, i) => 100 * 0.999 ** i) };
+
+  it("对齐到情景日期并以窗口起点归一", () => {
+    const s = alignOwnSeries(falling, hike.dates)!;
+    expect(s).toHaveLength(hike.dates.length);
+    expect(s[0]).toBe(1);
+    expect(s[s.length - 1]).toBeLessThan(0.75);
+  });
+
+  it("窗口起点前还没有价格（或断档超过 10 天）返回 null", () => {
+    const late = { dates: days.filter((d) => d >= "2022-03-01"), adjClose: falling.adjClose.slice(-days.filter((d) => d >= "2022-03-01").length) };
+    expect(alignOwnSeries(late, hike.dates)).toBeNull();
+    const gap = { dates: ["2021-10-01", ...days.filter((d) => d >= "2022-03-01")], adjClose: [100, ...late.adjClose] };
+    expect(alignOwnSeries(gap, hike.dates)).toBeNull();
+  });
+
+  it("有自己序列就不用近似；窗口前未上市才按 fallback 近似并记下", () => {
+    const r = runStressScenario([{ name: "某只个股", weight: 1, own: falling, fallback: "标普500" }], hike);
+    expect(r.own).toEqual(["某只个股"]);
+    expect(r.proxied).toEqual([]);
+    expect(r.contributors[0].assetId).toBeNull();
+    expect(r.portfolioReturn!).toBeCloseTo(alignOwnSeries(falling, hike.dates)!.at(-1)! - 1, 10);
+
+    const gfc = runStressScenario([{ name: "某只个股", weight: 1, own: falling, fallback: "标普500" }], scenario("gfc2008"));
+    expect(gfc.own).toEqual([]);
+    expect(gfc.proxied).toEqual([["某只个股", "标普500"]]);
+    expect(gfc.portfolioReturn!).toBeCloseTo(scenario("gfc2008").series.sp500!.at(-1)! - 1, 10);
   });
 });
