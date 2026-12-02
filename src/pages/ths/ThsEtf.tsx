@@ -167,7 +167,7 @@ export default function ThsEtf(): JSX.Element {
 
         <div className="mm-method te-callout">
           <p><strong>口径与边界。</strong>{METHOD.skipped}</p>
-          <p>相关页面：国家队季报持仓看 <Link to="/invest/national-team">国家队持仓</Link>（本页是日度份额，两者口径不同）；ETF 选品看 <Link to="/invest/etf">ETF 流派地图</Link> 与 <Link to="/industry-etf">ETF 清单</Link>。</p>
+          <p>相关页面：国家队季报持仓看 <Link to="/invest/national-team">国家队持仓</Link>（本页是日度份额，两者口径不同）；ETF 选品看 <Link to="/invest/etf">ETF 类型与风险</Link> 与 <Link to="/industry-etf">ETF 清单</Link>。</p>
         </div>
         <p className="mm-method">公开来源：{data.sources.map(s => <React.Fragment key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a>{' '}</React.Fragment>)}</p>
       </>}

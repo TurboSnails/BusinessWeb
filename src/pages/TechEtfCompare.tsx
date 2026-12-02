@@ -143,7 +143,7 @@ export default function TechEtfCompare(): JSX.Element {
     return () => controller.abort()
   }, [retry])
 
-  return <Page className="tec-page" title="科技 ETF 对比">
+  return <Page className="tec-page" title="美股科技 ETF 对比">
     <header className="tec-hero">
       <p className="tec-eyebrow">ETF 选品 · 美股科技与成长</p>
       <h2 className="tec-hero__title">科技 ETF 能长期跑赢 QQQ 吗？</h2>

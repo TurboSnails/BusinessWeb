@@ -6,7 +6,7 @@ export default function EtfGuide(): JSX.Element {
   return (
     <Page className="animate-fade-in etf-guide">
       <header className="page-head">
-        <h1>ETF 流派地图</h1>
+        <h1>ETF 类型与风险</h1>
         <p>从宽基到因子、红利、主题、债券、商品，每个流派选出主要代表，说明它跟踪什么、适合谁、风险在哪。</p>
         <p className="etf-guide__disclaimer">{ETF_DISCLAIMER}</p>
         <nav className="etf-guide__nav" aria-label="ETF 流派目录">

@@ -89,7 +89,7 @@ export default function IndustryEtf(): JSX.Element {
       <PageTitle>ETF 与债券基金清单</PageTitle>
       <p className="industry-etf-meta" role="note">
         共 {BROAD_COUNT + OTHER_ETFS.length + BOND_FUNDS.length + TOTAL_ETF_COUNT} 只：宽基 {BROAD_COUNT} · 行业 {TOTAL_ETF_COUNT}（{INDUSTRY_GROUPS.length} 组）· 策略商品货币 {OTHER_ETFS.length} · 场外债基 {BOND_FUNDS.length}。
-        流派区别见<Link to="/invest/etf">流派地图</Link>。仅供研究，不构成投资建议。
+        各类 ETF 的区别见<Link to="/invest/etf">类型与风险</Link>。仅供研究，不构成投资建议。
       </p>
 
       <EtfOverview summary={summary} status={status} onRetry={retry} onPickGroup={pickGroup} />
