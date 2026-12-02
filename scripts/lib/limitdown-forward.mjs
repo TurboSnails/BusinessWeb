@@ -84,6 +84,7 @@ export function computeDay(rows, date, calendar) {
   if (idx < AGE_MIN) throw new Error(`交易日历没有覆盖 ${date} 之前 ${AGE_MIN} 个交易日`)
   let eligible = 0, priced = 0
   const downCodes = []
+  const eligibleCodes = []
   for (const r of rows) {
     const code = String(r?.f12 ?? '')
     const close = num(r?.f2), prev = num(r?.f18), amount = num(r?.f6)
@@ -93,12 +94,54 @@ export function computeDay(rows, date, calendar) {
     if (isSt(r.f14)) continue
     if (!(listedDays(r.f26, date, calendar) > AGE_MIN)) continue
     eligible += 1
+    eligibleCodes.push(code)
     const ratio = limitRatio(code)
     const ref = roundPrice(prev)
     if (Math.abs(close / ref - 1) > ratio + 0.006) continue // 当日无涨跌幅（复牌首日等），不判
     if (close <= roundPrice(ref * (1 - ratio)) + 0.0049) downCodes.push(code)
   }
-  return { ld: eligible ? downCodes.length / eligible : null, down: downCodes.length, eligible, priced, total: rows.length, downCodes }
+  return { ld: eligible ? downCodes.length / eligible : null, down: downCodes.length, eligible, priced, total: rows.length, downCodes, eligibleCodes }
+}
+
+/** 第二读数的告警阈值：新浪覆盖样本不足 95%，或跌停家数差超过 max(3 只, 东财家数的 10%) */
+export const SECOND_MIN_COVERAGE = 0.95
+export const SECOND_MAX_DIFF = (emDown) => Math.max(3, Math.ceil(emDown * 0.1))
+
+/**
+ * 第二读数（只核对、不记账；CLARIFY-3）：在东财算出的同一批样本股里，用新浪全市场行情（trade 现价、settlement 昨收）
+ * 按同一条跌停规则再数一遍。返回两边家数、新浪覆盖了多少样本、只在一边算跌停的代码，以及是否需要告警。
+ */
+export function secondReading(day, sinaRows) {
+  const sina = new Map()
+  for (const r of sinaRows ?? []) {
+    const code = String(r?.code ?? '')
+    if (/^\d{6}$/.test(code)) sina.set(code, { close: num(r.trade), prev: num(r.settlement) })
+  }
+  const emDown = new Set(day.downCodes)
+  let covered = 0
+  const sinaDown = []
+  for (const code of day.eligibleCodes) {
+    const q = sina.get(code)
+    if (!q || !(q.close > 0) || !(q.prev > 0)) continue
+    covered += 1
+    const ratio = limitRatio(code)
+    const ref = roundPrice(q.prev)
+    if (Math.abs(q.close / ref - 1) > ratio + 0.006) continue
+    if (q.close <= roundPrice(ref * (1 - ratio)) + 0.0049) sinaDown.push(code)
+  }
+  const sinaSet = new Set(sinaDown)
+  const coverage = day.eligible ? covered / day.eligible : 0
+  const diff = sinaDown.length - day.down
+  const alert = coverage < SECOND_MIN_COVERAGE || Math.abs(diff) > SECOND_MAX_DIFF(day.down)
+  return {
+    em: { down: day.down, eligible: day.eligible },
+    sina: { down: sinaDown.length, covered },
+    coverage: round(coverage, 4),
+    diff,
+    onlyEm: day.downCodes.filter((c) => !sinaSet.has(c)),
+    onlySina: sinaDown.filter((c) => !emDown.has(c)),
+    alert,
+  }
 }
 
 /**

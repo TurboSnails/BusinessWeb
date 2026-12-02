@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
-  CASH, COST, DECISION_EVENTS, buildRecord, computeDay, derive, frozenViolations, gates, isSt, limitRatio, listedDays,
+  CASH, COST, DECISION_EVENTS, buildRecord, computeDay, derive, frozenViolations, gates, isSt, limitRatio, listedDays, secondReading,
   parseCsindex, parseDtPool, parseKlineDates, roundPrice, snapshotDate,
 } from './lib/limitdown-forward.mjs'
 
@@ -206,3 +206,37 @@ test('解析：交易日历、中证收盘、跌停池', () => {
   assert.deepEqual(parseDtPool({ rc: 0, data: { qdate: 20261201, tc: 2, pool: [{ c: '600000' }, { c: '000001' }] } }, '2026-12-01'), ['600000', '000001'])
   assert.throws(() => parseDtPool({ rc: 0, data: { qdate: 20261130, tc: 0, pool: [] } }, '2026-12-01'), /校验失败/)
 })
+
+test('secondReading：新浪按同一规则在同一批样本股里数跌停，只核对；差异超阈值或覆盖不足才告警', () => {
+  const day = { down: 3, eligible: 100, downCodes: ['600000', '300001', '920001'], eligibleCodes: [] }
+  for (let i = 0; i < 97; i++) day.eligibleCodes.push(String(601000 + i))
+  day.eligibleCodes.push('600000', '300001', '920001')
+  const flat = day.eligibleCodes.map((code) => ({ code, trade: '10.00', settlement: '10.00' }))
+  const sina = flat.map((r) => (r.code === '600000' ? { ...r, trade: '9.00' } : r.code === '300001' ? { ...r, trade: '8.00' } : r.code === '920001' ? { ...r, trade: '7.00' } : r))
+  const same = secondReading(day, sina)
+  assert.equal(same.sina.down, 3)
+  assert.equal(same.coverage, 1)
+  assert.equal(same.alert, false)
+  assert.deepEqual([same.onlyEm, same.onlySina], [[], []])
+  // 新浪多数出 5 只（主板跌 10%）：超过 max(3, 10%)，告警并列出代码
+  const more = sina.map((r, i) => (i < 5 ? { ...r, trade: '9.00' } : r))
+  const m = secondReading(day, more)
+  assert.equal(m.diff, 5)
+  assert.equal(m.alert, true)
+  assert.equal(m.onlySina.length, 5)
+  // 新浪缺 10% 样本：覆盖不足告警
+  const sparse = secondReading(day, sina.slice(10))
+  assert.equal(sparse.coverage, 0.9)
+  assert.equal(sparse.alert, true)
+  // 复牌首日等无涨跌幅（跌 50%）不判跌停
+  assert.equal(secondReading(day, sina.map((r) => (r.code === '600000' ? { ...r, trade: '5.00' } : r))).sina.down, 2)
+})
+
+test('computeDay 额外给出样本股代码，读数字段不变', () => {
+  const cal = weekdays('2026-01-05', 120)
+  const date = cal.at(-1)
+  const day = computeDay(market(date, { n: 50, down: 2 }), date, cal)
+  assert.equal(day.eligibleCodes.length, day.eligible)
+  assert.ok(day.downCodes.every((c) => day.eligibleCodes.includes(c)))
+})
+

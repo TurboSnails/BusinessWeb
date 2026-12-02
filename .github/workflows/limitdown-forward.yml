@@ -41,6 +41,7 @@ jobs:
           git add -- public/data/limitdown-forward/l087.json
           # 接口原始响应留档（只作证据，见脚本头注释）；目录在第一次留档时才出现
           if [[ -d data-raw/limitdown-forward/raw ]]; then git add -- data-raw/limitdown-forward/raw; fi
+          if [[ -f data-raw/limitdown-forward/crosscheck.jsonl ]]; then git add -- data-raw/limitdown-forward/crosscheck.jsonl; fi
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

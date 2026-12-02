@@ -14,8 +14,10 @@ import { fetchDailyKline } from './lib/em-kline.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { createRawLog, limitdownArchivePlan, reportRawArchive, writeRawArchive } from './lib/raw-archive.mjs'
 import {
-  A_SHARES, SINCE, buildRecord, frozenViolations, num, parseCsindex, parseDtPool, parseKlineDates, snapshotDate,
+  A_SHARES, SINCE, buildRecord, computeDay, frozenViolations, num, parseCsindex, parseDtPool, parseKlineDates, secondReading, snapshotDate,
 } from './lib/limitdown-forward.mjs'
+import { appendFileSync, mkdirSync } from 'node:fs'
+import { dirname } from 'node:path'
 
 const OUT = fileURLToPath(new URL('../public/data/limitdown-forward/l087.json', import.meta.url))
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
@@ -23,6 +25,9 @@ const QUOTE_HOSTS = ['https://push2delay.eastmoney.com', 'https://push2.eastmone
 const POOL_TOKEN = '7eea3edcaed734bea9cbfc24409ed989' // 东财公开页面使用的固定参数（与 scripts/market-mood.mjs 相同）
 const probe = process.argv.includes('--probe')
 const RAW_DIR = fileURLToPath(new URL('../data-raw/limitdown-forward/raw/', import.meta.url))
+// 第二读数（新浪，只核对、不记账；CLARIFY-3）逐日追加到这里
+const CROSSCHECK = fileURLToPath(new URL('../data-raw/limitdown-forward/crosscheck.jsonl', import.meta.url))
+const SINA_NODE = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center'
 // 本次运行收到的接口响应（按标签记下，记录写完后挑出当天读数用到的留档）
 const raw = createRawLog()
 
@@ -63,6 +68,21 @@ async function calendar() {
   )
   if (source.id !== 'eastmoney') console.log(`交易日历：东财日 K 取不到，改用腾讯沪深 300 日线日期（CLARIFY-2；东财地址 ${url}）`)
   return parseKlineDates(body)
+}
+
+/** 新浪沪深京 A 股全市场行情（hs_a，含北交所），每页 100 行；只给第二读数用 */
+async function sinaRows() {
+  const referer = 'https://finance.sina.com.cn/'
+  const total = Number(await req(`${SINA_NODE}.getHQNodeStockCount?node=hs_a`, { referer }))
+  if (!(total > 4000)) throw new Error(`新浪全市场只数异常（${total}）`)
+  const rows = []
+  for (let page = 1; page <= Math.ceil(total / 100); page++) {
+    if (page > 1) await sleep(150)
+    const body = await req(`${SINA_NODE}.getHQNodeData?${new URLSearchParams({ page: String(page), num: '100', sort: 'symbol', asc: '1', node: 'hs_a', symbol: '', _s_r_a: 'page' })}`, { referer })
+    if (!Array.isArray(body)) throw new Error(`新浪第 ${page} 页结构异常`)
+    rows.push(...body)
+  }
+  return rows
 }
 
 /** 东财沪深京 A 股全市场快照（按代码升序分页，每页 100），总数前后一致、代码不重复才算完整 */
@@ -171,6 +191,19 @@ async function main() {
     }
   } catch (error) {
     console.warn(`::warning::L-087 原始响应留档出错（${error.message}），前推记录照常写入`)
+  }
+  // 第二读数：新浪按同一规则在同一批样本股里再数一遍跌停，只核对、不改任何读数；出错只发 warning、不改退出码（CLARIFY-3）
+  if (snapshot && record.readings.some((r) => r[0] === snapshot.date) && !(previous?.readings ?? []).some((r) => r[0] === snapshot.date)) {
+    try {
+      const check = secondReading(computeDay(snapshot.rows, snapshot.date, cal), await sinaRows())
+      mkdirSync(dirname(CROSSCHECK), { recursive: true })
+      appendFileSync(CROSSCHECK, `${JSON.stringify({ date: snapshot.date, checkedAt: new Date().toISOString(), ...check })}\n`)
+      const msg = `L-087 第二读数（新浪）${snapshot.date}：东财 ${check.em.down} / ${check.em.eligible}，新浪 ${check.sina.down}（覆盖样本 ${(check.coverage * 100).toFixed(1)}%），差 ${check.diff}`
+      if (check.alert) console.warn(`::warning::${msg}，超过核对阈值（只东财：${check.onlyEm.join('、') || '无'}；只新浪：${check.onlySina.join('、') || '无'}）`)
+      else console.log(msg)
+    } catch (error) {
+      console.warn(`::warning::L-087 第二读数（新浪）没取到：${error.message}；记录照常`)
+    }
   }
   const l = record.latest
   const s = record.state
