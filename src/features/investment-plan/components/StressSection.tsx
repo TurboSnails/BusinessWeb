@@ -5,8 +5,8 @@ import { selectStress } from '../exposure'
 import { isCashRow } from '../tracking'
 import { priceSymbolOf } from '../volatility'
 import type { PlanDocument } from '../types'
-import { checkDrawdownLine, type StressResult } from '../../plan/stressTest'
-import { usePriceData } from './usePriceData'
+import { checkDrawdownLine, type DrawdownLineCheck, type StressResult } from '../../plan/stressTest'
+import { usePriceData, type PriceData } from './usePriceData'
 
 const signed = (n: number | null): string => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n * 100).toFixed(1)}%`)
 
@@ -21,7 +21,8 @@ const pct0 = (n: number): string => `${Math.round(n * 100)}%`
 /**
  * drawdownLine：回撤线（如 0.25）。给了就标出超线的情景，并按最深一次同比例缩小粗算非现金部分的上限。
  */
-export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument; title?: React.ReactNode; drawdownLine?: number }): JSX.Element | null {
+/** 情景压力测试与回撤线检查（StressSection 与「仓位控制建议」共用；价格读取有会话缓存，两处调用只下载一次） */
+export function useStressCheck(doc: PlanDocument, drawdownLine?: number): { stress: ReturnType<typeof selectStress>; line: DrawdownLineCheck | null; prices: PriceData } {
   const symbols = useMemo(() => doc.research.map(r => priceSymbolOf(r)).filter((s): s is string => !!s), [doc.research])
   const prices = usePriceData(symbols, symbols.length > 0)
   const stress = selectStress(doc, row => {
@@ -29,9 +30,14 @@ export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument;
     const sym = priceSymbolOf(row)
     return sym ? prices.book[sym] ?? null : null
   })
+  const line = stress && drawdownLine != null ? checkDrawdownLine(stress.results, drawdownLine) : null
+  return { stress, line, prices }
+}
+
+export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument; title?: React.ReactNode; drawdownLine?: number }): JSX.Element | null {
+  const { stress, line, prices } = useStressCheck(doc, drawdownLine)
   if (!stress) return null
   const alwaysProxied = new Set(stress.proxied.map(p => p.name))
-  const line = drawdownLine != null ? checkDrawdownLine(stress.results, drawdownLine) : null
   title ??= <h3 className="ip-h3">如果历史重演：按当前金额放回过去的危机</h3>
   return (
     <div className="ip-stress">

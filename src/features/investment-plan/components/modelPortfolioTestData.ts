@@ -53,11 +53,19 @@ export const FAKE_OWNER_ROWS = [
   fakeRow('o-btc', 'BTC 比特币', null, '0.1', '9000.00', '加密'),
   fakeRow('o-cash', '美元现金（建仓余数）', null, null, '1000.00', '现金'),
 ]
+/** 「仓位控制建议」用的档位与主题（对应上面的虚构持仓） */
+export const FAKE_OWNER_LINES = [
+  { code: 'MSFT', name: '微软', theme: '科技', tier: 1, target: 14 },
+  { code: 'GOOGL', name: '谷歌', theme: '科技', tier: 3, target: 9 },
+  { code: 'BTC', name: '比特币', theme: '加密', tier: 2, target: 12, kind: 'crypto' as const },
+]
 export const fakeOwnerModule = async () => {
   const { createEmptyPlan } = await import('../types')
   return {
     ownerPlanDocument: () => ({ ...createEmptyPlan('2026-11-25T21:00:00.000Z', 'owner-fake'), research: FAKE_OWNER_ROWS.map(r => ({ ...r })) }),
     ownerThemeCaps: () => ({ 科技: 5000, 加密: 2000 }),
     ownerTiers: () => ({}),
+    OWNER_THEME_CAP_BPS: 2000,
+    OWNER_LINES: FAKE_OWNER_LINES,
   }
 }

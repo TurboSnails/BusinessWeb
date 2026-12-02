@@ -15,6 +15,13 @@ vi.mock('../utils/fx', async importOriginal => {
   const { TEST_FX: fx } = await import('../features/investment-plan/components/modelPortfolioTestData')
   return { ...actual, loadFxTable: vi.fn(async () => ({ data: fx, meta: null, freshness: null })) }
 })
+vi.mock('../features/investment-plan/holdingResearch', () => ({
+  loadHoldingResearch: vi.fn(async () => ({
+    MSFT: { scenario: { market: 'us', price: 400, priceDate: '2026-11-27', bear: 300, base: 500 }, lynch: { t: '稳健型', g: 10, rg: 12, pe: 30 } },
+    GOOGL: { scenario: null, lynch: { t: '快速增长型', g: 20, rg: 15, pe: 25 } },
+    BTC: { scenario: null, lynch: null },
+  })),
+}))
 vi.mock('../utils/dataJson', async importOriginal => {
   const actual = await importOriginal<typeof import('../utils/dataJson')>()
   return { ...actual, loadDataJson: vi.fn(async () => ({ items: [] })) }
@@ -23,6 +30,7 @@ vi.mock('../utils/dataJson', async importOriginal => {
 const NOW = '2026-11-28T12:00:00.000Z'
 const TOOLS = '计划工具（可选）：预算、配置类别、检查日、复盘、备份'
 const STRESS = '如果历史重演：这些持仓放回过去的危机'
+const SIZING = '仓位控制建议'
 const row = (id: string, label: string, code: string | null, shares: string, usd: string, tag: string): ResearchPosition => ({
   id,
   label,
@@ -75,7 +83,7 @@ afterEach(() => {
 describe('MyPlan 首页布局（作者持仓在上）', () => {
   it('没有本机计划：照样显示作者持仓、关键数字和仓位分布；新建计划在页尾折叠栏里；没有「添加 / 调整持仓」', async () => {
     renderPage()
-    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, TOOLS])
+    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, SIZING, TOOLS])
     // 作者持仓的压力测试对照 25% 回撤线
     const line = within(screen.getByRole('region', { name: STRESS })).getByTestId('ip-stress-line')
     expect(line.textContent).toMatch(/超过 25% 回撤线.*粗算/)
@@ -99,7 +107,7 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
   it('有本机计划：顶部仍是作者持仓，本机计划的研究持仓不在顶部显示；计划工具折叠', async () => {
     seed({ research: [row('a', 'ZZZ 本机样例', 'MSFT', '10', '4000.00', '本机主题')] })
     renderPage()
-    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, TOOLS])
+    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, SIZING, TOOLS])
     await waitFor(() => expect(bodyRows()).toHaveLength(4))
     expect(holdingsTable().textContent).not.toContain('ZZZ 本机样例')
     expect(screen.getByRole('table', { name: /^按主题/ }).textContent).not.toContain('本机主题')
@@ -161,11 +169,35 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
     expect(screen.getByText(/有 1 个主题超过建议上限/)).toBeTruthy()
   })
 
-  it('向导没走完：计划工具默认展开，能看到「继续向导」', () => {
+  it('向导没走完：计划工具照样默认折叠，标题提示向导未走完，展开后能点「继续向导」', () => {
     seed({ wizard: { nextStep: 2, completed: false, skippedSteps: [] } })
     renderPage()
     const tools = document.querySelector('details.ip-tools') as HTMLDetailsElement
+    expect(tools.open).toBe(false)
+    expect(tools.querySelector('summary')!.textContent).toContain('向导未走完')
+    fireEvent.click(tools.querySelector('summary')!)
     expect(tools.open).toBe(true)
-    expect(within(tools).getByRole('button', { name: '继续向导' })).toBeTruthy()
+    fireEvent.click(within(tools).getByRole('button', { name: '继续向导' }))
+    expect(document.querySelector('section.ip-wizard')).toBeTruthy()
+  })
+
+  it('仓位控制建议在作者持仓区、压力测试之后、计划工具之前，带来源标注', async () => {
+    renderPage()
+    const region = screen.getByRole('region', { name: SIZING })
+    expect(region.closest('details')).toBeNull()
+    const stress = screen.getByRole('region', { name: STRESS })
+    const tools = document.querySelector('details.ip-tools')!
+    expect(stress.compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(region.compareDocumentPosition(tools) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(region).getByRole('heading', { name: '一、半凯利 + 仓位硬上限' })).toBeTruthy()
+    expect(within(region).getByRole('heading', { name: '二、彼得·林奇真实的仓位配置' })).toBeTruthy()
+    expect(region.textContent).toContain('你的主观判断，不是统计结果')
+    expect(region.textContent).toContain('他自己基金的分布，不是给个人的建议')
+    expect(region.textContent).toContain('Thorp 2006')
+    expect(region.textContent).toContain('BTS p.306')
+    // MSFT：b = (500 − 400) ÷ (400 − 300) = 1，胜率 50% → 全凯利 0
+    const table = within(region).getByTestId('ip-sizing-table')
+    await waitFor(() => expect(within(table).getByRole('row', { name: /MSFT/ }).textContent).toContain('1.00'))
+    expect(within(table).getByRole('row', { name: /GOOGL/ }).textContent).toContain('没有可用情景')
   })
 })

@@ -14,6 +14,7 @@ import MyPlan from './MyPlan'
 // 顶部作者持仓换成虚构组合；价格、基金持仓用测试数据，不走网络
 vi.mock('../features/investment-plan/ownerPortfolio', async () => (await import('../features/investment-plan/components/modelPortfolioTestData')).fakeOwnerModule())
 vi.mock('../features/portfolio-rebalance/data', async () => (await import('../features/investment-plan/components/modelPortfolioTestData')).priceDataMock)
+vi.mock('../features/investment-plan/holdingResearch', () => ({ loadHoldingResearch: vi.fn(async () => ({})) }))
 vi.mock('../utils/dataJson', async importOriginal => {
   const actual = await importOriginal<typeof import('../utils/dataJson')>()
   return { ...actual, loadDataJson: vi.fn(async () => ({ items: [] })) }

@@ -1,8 +1,9 @@
-// /invest/my-plan 顶部三块：作者写死的持仓（ownerPortfolio.ts）——「我的持仓与收益」「仓位分布与风险」和历史情景压力测试。
+// /invest/my-plan 顶部四块：作者写死的持仓（ownerPortfolio.ts）——「我的持仓与收益」「仓位分布与风险」、历史情景压力测试和「仓位控制建议」。
 // 对所有访客一样显示，不读本机计划；两块共用一个主题筛选：在主题表或「按主题」环形图点主题，上面的持仓表只看这个主题。
 import React, { useCallback, useMemo, useState } from 'react'
-import { ownerPlanDocument, ownerThemeCaps, ownerTiers } from '../ownerPortfolio'
+import { OWNER_LINES, OWNER_THEME_CAP_BPS, ownerPlanDocument, ownerThemeCaps, ownerTiers } from '../ownerPortfolio'
 import { ModelTrackingView } from './ModelTrackingView'
+import { PositionSizingSection, type SizingLine } from './PositionSizingSection'
 import { StressSection } from './StressSection'
 import { ThemeRiskView } from './ThemeRiskView'
 
@@ -14,6 +15,10 @@ export function OwnerPortfolioView(): JSX.Element {
   const caps = useMemo(() => ownerThemeCaps(doc.research), [doc])
   const tiers = useMemo(() => ownerTiers(), [])
   const [theme, setTheme] = useState<string | null>(null)
+  const sizingLines = useMemo<SizingLine[]>(
+    () => OWNER_LINES.map(l => ({ code: l.code, name: l.name, theme: l.theme, label: `${l.code} ${l.name}`, target: l.target, ...(l.kind ? { kind: l.kind } : {}) })),
+    [],
+  )
   // 从下面「仓位分布与风险」点主题：筛选后把焦点移到持仓表上方的筛选栏（顺带滚过去）
   const pickFromBelow = useCallback((t: string | null) => {
     setTheme(t)
@@ -46,6 +51,7 @@ export function OwnerPortfolioView(): JSX.Element {
           }
         />
       </section>
+      <PositionSizingSection doc={doc} lines={sizingLines} themeCap={OWNER_THEME_CAP_BPS / 10000} drawdownLine={OWNER_DRAWDOWN_LINE} />
     </>
   )
 }

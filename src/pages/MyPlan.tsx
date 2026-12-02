@@ -163,7 +163,7 @@ export default function MyPlan(): JSX.Element {
       <header className="page-head ip-head">
         <h1>我的计划与持仓</h1>
         <p>
-          下面是作者的持仓（2026-11-30 建仓，本金 10 万美元；调仓时更新）：收益对比 QQQ / SPY、仓位分布与风险。
+          下面是作者的持仓（2026-11-30 建仓，本金 10 万美元；调仓时更新）：收益对比 QQQ / SPY、仓位分布与风险、历史压力测试和仓位控制建议。
           你自己的预算、检查日与复盘在页面最下方。
         </p>
       </header>
@@ -367,8 +367,12 @@ export default function MyPlan(): JSX.Element {
                 </div>
               </Callout>
             )}
-            <details className="ip-details ip-tools" open={!snapshot.document.wizard.completed}>
-              <summary>{toolsSummary}</summary>
+            {/* 计划工具一律默认折叠（作者持仓与仓位建议在上）；向导没走完时在折叠栏标题上提示，展开后点「继续向导」 */}
+            <details className="ip-details ip-tools">
+              <summary>
+                {toolsSummary}
+                {!snapshot.document.wizard.completed && <span className="ip-tools-hint">（向导未走完，展开后可继续）</span>}
+              </summary>
               <p className="ip-muted">{privacy}</p>
               <section className="ip-home-first" aria-labelledby="ip-home-title">
                 <h2 id="ip-home-title" className="ip-h2">

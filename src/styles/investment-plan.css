@@ -708,3 +708,50 @@
 .investment-plan .ip-stress-table td:nth-child(4) { white-space: nowrap; }
 .investment-plan .ip-stress-table td:nth-child(5) { min-width: 16em; }
 
+
+/* 仓位控制建议（作者持仓区，压力测试之后）：9 列表在表内横滑，窄屏不撑破页面 */
+.investment-plan .ip-owner-stress + .ip-sizing { margin-top: 24px; }
+.investment-plan .ip-tools-hint { margin-left: 4px; color: var(--accent-ink); font-size: 0.88rem; }
+.investment-plan .ip-sizing-steps,
+.investment-plan .ip-sizing-why ul,
+.investment-plan .ip-sizing-lynch ul,
+.investment-plan .ip-sizing-compare { margin: 6px 0 10px; padding-left: 1.3em; line-height: 1.75; }
+.investment-plan .ip-sizing-why h4,
+.investment-plan .ip-sizing-lynch h4,
+.investment-plan .ip-sizing-h4 { margin: 14px 0 4px; font-size: 0.95rem; }
+.investment-plan .ip-sizing cite {
+  margin-left: 6px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-style: normal;
+}
+.investment-plan .ip-sizing cite::before { content: '〔'; }
+.investment-plan .ip-sizing cite::after { content: '〕'; }
+.investment-plan .ip-sizing-table { min-width: 46em; }
+.investment-plan .ip-sizing-table th[scope="row"] { min-width: 8em; }
+.investment-plan .ip-sizing-table td:nth-child(3) { min-width: 10em; }
+.investment-plan .ip-sizing-table small,
+.investment-plan .ip-sizing-class small { display: block; color: var(--text-secondary); font-size: 0.78rem; font-weight: 400; line-height: 1.5; }
+.investment-plan .ip-sizing-table tr.is-over { background: var(--accent-soft); }
+.investment-plan .ip-sizing-input {
+  width: 5.5em;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text);
+  font: inherit;
+}
+.investment-plan .ip-sizing-table td > .ip-sizing-input { display: block; margin-top: 4px; }
+.investment-plan .ip-sizing-p { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.investment-plan .ip-sizing-class { min-width: 30em; }
+.investment-plan .ip-sizing-sources { margin-top: 12px; }
+.investment-plan .ip-sizing-table td:nth-child(2),
+.investment-plan .ip-sizing-table td:nth-child(5),
+.investment-plan .ip-sizing-table td:nth-child(6),
+.investment-plan .ip-sizing-table td:nth-child(9) { white-space: nowrap; }
+.investment-plan .ip-sizing-table td:nth-child(7),
+.investment-plan .ip-sizing-table td:nth-child(8) { min-width: 6.5em; }
+.investment-plan .ip-sizing-class td:nth-child(3) { white-space: nowrap; }
+.investment-plan .ip-sizing-class th[scope="row"] { min-width: 6em; }
