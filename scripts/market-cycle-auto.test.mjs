@@ -5,7 +5,7 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import {
-  buildAutoSnapshot as buildProductionSnapshot, computeErpZ, factProblem, isFatal, mergeFacts, parseCsindexPe, parseFredCsv, parseHsiPe, parseMargin,
+  buildAutoSnapshot as buildProductionSnapshot, computeErpZ, validErpWindow, factProblem, isFatal, mergeFacts, parseCsindexPe, parseFredCsv, parseHsiPe, parseMargin,
   parseSouthboundPage, parseSouthboundRows,
   parseSseEtf, parseSzseEtfScaleDate, parseSzseEtfXlsx, parseTreasuryPage, parseYahooCnh, runXlsxParser, writeAtomic,
   ETF_WHITELIST, SZSE_ETF_WHITELIST, SOURCES, URLS,
@@ -61,6 +61,12 @@ test('computeErpZ: 5y window, sample std, fails on short history', () => {
   const sd = Math.sqrt(erps.reduce((a, b) => a + (b - mean) ** 2, 0) / (erps.length - 1))
   assert.equal(r.n, erps.length)
   assert.ok(Math.abs(r.z - (100 / last.pe - 2 - mean) / sd) < 1e-12)
+  // 窗口内每个自然周一个点（取该周最后一个同日点），最后一点即最新观测
+  assert.ok(r.weekly.length >= 255 && r.weekly.length <= 262, String(r.weekly.length))
+  assert.equal(r.weekly.at(-1)[0], last.date)
+  assert.ok(r.weekly.every((p, i) => i === 0 || Date.parse(p[0]) - Date.parse(r.weekly[i - 1][0]) >= 864e5))
+  assert.equal(validErpWindow({ windowStart: r.windowStart, end: last.date, n: r.n, mean: r.mean, sd: r.sd, points: r.weekly }), true)
+  assert.equal(validErpWindow({ windowStart: r.windowStart, end: last.date, n: r.n, mean: r.mean, sd: 0, points: r.weekly }), false)
   assert.throws(() => computeErpZ(peRows.slice(-800), yieldRows.slice(-800)), /不足5年/)
   assert.throws(() => computeErpZ(peRows, [{ date: '1999-01-01', y: 1 }]), /无同日交集/)
   // duplicated dates must not inflate the sample
@@ -338,6 +344,10 @@ test('buildAutoSnapshot: all sources, treasury paging, contract-valid output', a
   const tech = out.facts.find(f => f.metricId === 'pe_official_5y_percentile' && f.market === 'hstech')
   assert.ok(Math.abs(tech.value - 34.166667) < 1e-6)
   assert.match(tech.description, /E\/P.*9个指数整体亏损月份/)
+  // ERP 5 年窗口摘要与 erp_z 同一次计算
+  const erpZ = out.facts.find(f => f.metricId === 'erp_z')
+  assert.equal(out.erpWindow.end, erpZ.observationDate)
+  assert.ok(out.erpWindow.points.length > 200 && out.erpWindow.sd > 0)
   const techPe = out.facts.find(f => f.metricId === 'pe' && f.market === 'hstech')
   assert.deepEqual([techPe.value, techPe.observationDate, techPe.frequency], [28.23, '2026-09-30', 'monthly'])
   assert.equal(techPe.source, 'https://www.hsi.com.hk/content/dam/wpb/hsil/en_hk/monthly_roundup/content/20261002T000000.pdf')

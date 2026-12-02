@@ -28,7 +28,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-02T09:45:21.982Z",
+  "generatedAt": "2026-12-02T10:17:41.056Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -79,7 +79,7 @@
       "automation.ts"
     ],
     "version": "cycle-observation-v1.3-us-indexes",
-    "hash": "c5af2442732a6a422a919cf5bef5d3b668de28d332dc8598653b7f9e82331ce4"
+    "hash": "4e867a93b90158c1307bf60f85d78c75af14520e02a61e5d8e0dd606282b468f"
   },
   "rows": [],
   "missing": []

@@ -4,6 +4,10 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router-dom'
 import MarketCycleView from './MarketCycleView'
 const renderView = () => render(<MemoryRouter><MarketCycleView /></MemoryRouter>)
+/** 维度卡：标题按钮的可读名以维度名开头（后接投票与读数）。 */
+const card = (name: string) => within(screen.getByRole('heading', { name: new RegExp(`^${name}`) }).closest('article')!)
+const expand = (name: string) => fireEvent.click(screen.getByRole('button', { name: new RegExp(`^${name}`) }))
+const tab = (label: string) => fireEvent.click(screen.getByRole('button', { name: label }))
 
 afterEach(() => { cleanup(); localStorage.clear(); vi.unstubAllGlobals() })
 describe('牛熊周期复盘', () => {
@@ -24,13 +28,19 @@ describe('牛熊周期复盘', () => {
       renderView()
       fireEvent.click(screen.getByRole('button', { name: '港股 · 恒生指数' }))
       await screen.findByText(/市盈率13.79倍/)
-      const card = (name: string) => within(screen.getByRole('heading', { name }).closest('article')!)
       expect(card('估值与赔率').getByText('历史估值待补齐')).toBeTruthy()
       expect(card('资金与杠杆').getByText('缺少成交额基准')).toBeTruthy()
       expect(card('资金与杠杆').getByText(/400.08/)).toBeTruthy()
-      expect(card('资金与杠杆').getByText(/52周成交额基准/)).toBeTruthy()
+      // 默认收起：只露投票与一行读数
+      expect(card('资金与杠杆').queryByText(/52周成交额基准/)).toBeNull()
+      expect(screen.getByRole('button', { name: /^资金与杠杆/ }).getAttribute('aria-expanded')).toBe('false')
+      expand('资金与杠杆')
+      expect(card('资金与杠杆').getAllByText(/52周成交额基准/).length).toBeGreaterThan(0)
       expect(card('资金与杠杆').getByText('数据口径与来源').closest('details')?.open).toBe(false)
+      expect(card('资金与杠杆').getByText(/本期不计票/)).toBeTruthy()
+      expect(card('资金与杠杆').getByText(/南向近20日净买入/)).toBeTruthy()
       expect(card('指数成分宽度').getByText('待补齐')).toBeTruthy()
+      expand('指数成分宽度')
       expect(card('指数成分宽度').getByText('尚无有效观测日期')).toBeTruthy()
     } finally { vi.useRealTimers() }
   })
@@ -50,6 +60,7 @@ describe('牛熊周期复盘', () => {
     renderView()
     expect(await screen.findByText(/周报2026-10-09→2026-10-16：技术 中性→偏空 \/ 风险/)).toBeTruthy()
     expect(screen.getByText(/自动数据更新于 10\/19 22:42/)).toBeTruthy()
+    tab('数据档案与补录')
     expect(screen.getByText('A股融资占比：网络请求失败')).toBeTruthy()
     expect(within(screen.getByRole('table', { name: '五个指数六维读数' })).getAllByRole('row')).toHaveLength(6)
     fireEvent.click(screen.getByRole('button', { name: '查看港股 · 恒生科技' }))
@@ -59,8 +70,10 @@ describe('牛熊周期复盘', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
     renderView()
     await screen.findByText(/6个数据文件未能加载/)
+    tab('数据档案与补录')
     const manual = screen.getByText('手动补录或覆盖（可选）').closest('details')!
     expect(manual.open).toBe(false)
+    tab('复盘')
     fireEvent.click(screen.getByRole('button', { name: '生成复盘草稿' }))
     const note = screen.getByLabelText('本次决定与理由') as HTMLTextAreaElement
     expect(note.value).toContain('复盘草稿（待本人确认）')
@@ -85,13 +98,16 @@ describe('牛熊周期复盘', () => {
     try {
       renderView()
       expect(await screen.findByText(/自动 · 简化ERP z-score 2.10/)).toBeTruthy()
+      tab('数据档案与补录')
       fireEvent.click(screen.getByText('手动补录或覆盖（可选）'))
       fireEvent.change(screen.getByLabelText(/ERP z-score/), { target: { value: '-2' } })
       fireEvent.change(screen.getByLabelText('估值与赔率观测日期'), { target: { value: '2026-10-16' } })
       fireEvent.change(screen.getByLabelText('估值与赔率来源链接'), { target: { value: 'https://example.com/manual' } })
       expect(screen.getByText(/自动 · 简化ERP z-score 2.10/)).toBeTruthy()
       fireEvent.change(screen.getByLabelText('估值与赔率证据模式'), { target: { value: 'manual' } })
+      expand('估值与赔率')
       expect(screen.getByText(/人工覆盖 · 简化ERP z-score −?-?2.00/)).toBeTruthy()
+      tab('复盘')
       for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
       fireEvent.click(screen.getByRole('button', { name: '保存本次复盘' }))
       const saved = JSON.parse(localStorage.getItem('businessweb.market-cycle.v1')!)
@@ -105,6 +121,7 @@ describe('牛熊周期复盘', () => {
     expect(await screen.findByText(/6个数据文件未能加载/)).toBeTruthy()
     expect(screen.getByRole('heading', { name: '等待证据' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '港股 · 恒生科技' }))
+    tab('数据档案与补录')
     expect(screen.getByLabelText(/该指数PE历史分位/)).toBeTruthy()
     expect(screen.queryByLabelText(/融资买入占成交额/)).toBeNull()
     expect(screen.getByRole('button', { name: '重新读取数据' })).toBeTruthy()
@@ -161,6 +178,7 @@ describe('牛熊周期复盘', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
     const view = renderView()
     await screen.findByText(/6个数据文件未能加载/)
+    tab('数据档案与补录')
     fireEvent.click(screen.getByText('手动补录或覆盖（可选）'))
     fireEvent.change(screen.getByLabelText(/ERP z-score/), { target: { value: '2.1' } })
     fireEvent.click(screen.getByRole('button', { name: '保存补录' }))
@@ -169,6 +187,7 @@ describe('牛熊周期复盘', () => {
     expect((screen.getByLabelText(/该指数PE历史分位/) as HTMLInputElement).value).toBe('')
     fireEvent.click(screen.getByRole('button', { name: 'A股 · 沪深300' }))
     expect((screen.getByLabelText(/ERP z-score/) as HTMLInputElement).value).toBe('2.1')
+    tab('复盘')
     const save = screen.getByRole('button', { name: '保存本次复盘' }) as HTMLButtonElement
     expect(save.disabled).toBe(true)
     for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
@@ -177,6 +196,91 @@ describe('牛熊周期复盘', () => {
     expect(screen.getByText(/复盘已保存/)).toBeTruthy()
     view.unmount()
     renderView()
-    expect(await screen.findByText(/等待证据 · A股/)).toBeTruthy()
+    await screen.findByText(/6个数据文件未能加载/)
+    tab('复盘')
+    expect(screen.getByText(/等待证据 · A股/)).toBeTruthy()
+  })
+  it('维度卡展开才读长历史：显示来源、序列起点、宽度留档「自…起积累」与融资占比 6% / 10% 线', async () => {
+    const time = '2026-12-02T04:00:00Z'
+    const breadth = { schemaVersion: 1, generatedAt: time, issues: [], markets: { csi300: { universeId: 'csi300-constituents', universeDate: '2026-11-25', source: 'https://oss-ch.csindex.com.cn/x.xls', kind: 'observed', observationDate: '2026-11-26', coverage: 0.96, eligible: 288, total: 300, newListings: 0, breadth: 25.8, priorBreadth: 20.2, exclusions: {}, detail: '统一观测日 2026-11-26，对照日 2026-10-29' } } }
+    const entry = (observationDate: string, value: number, seed?: string) => ({ observationDate, priorDate: null, breadth: value, priorBreadth: null, universeId: 'csi300-constituents', universeDate: '2026-11-25', kind: 'observed', coverage: 0.96, eligible: 288, total: 300, qualified: true, recordedAt: `${observationDate}T12:00:00Z`, ...(seed ? { seed } : {}) })
+    const history = { schemaVersion: 1, startedAt: '2026-10-23', markets: { csi300: [entry('2026-10-16', 25.7, 'market-cycle-report'), entry('2026-11-20', 28.4, 'market-cycle-report'), entry('2026-11-26', 25.8)] } }
+    const cnMarket = { series: {
+      cnMarginBuyShare: { name: '融资买入额 ÷ 两市成交额', unit: '%', source: 'https://data.eastmoney.com/rzrq/total.html', scope: '东财口径', frequency: '日频', history: [['2010-04-02', 0], ['2015-06-05', 18.2], ['2020-01-03', 8.1], ['2026-12-01', 10.41]] },
+      cnAmount: { source: 'https://quote.eastmoney.com/zs000001.html', frequency: '日频', history: [['2005-01-07', 82.99], ['2026-12-02', 18182.76]] },
+    } }
+    const fetch = vi.fn(async (url: string) => {
+      if (url.endsWith('market-cycle-breadth.json')) return { ok: true, json: async () => breadth }
+      if (url.endsWith('market-cycle-breadth-history.json')) return { ok: true, json: async () => history }
+      if (url.endsWith('cn-market-data.json')) return { ok: true, json: async () => cnMarket }
+      throw new Error('offline')
+    })
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(time))
+    vi.stubGlobal('fetch', fetch)
+    try {
+      renderView()
+      await screen.findByText(/站上MA200 25.8%|站上200日均线的成分股占25.8%/)
+      expect(fetch.mock.calls.some(([url]) => String(url).endsWith('cn-market-data.json'))).toBe(false)
+      expand('指数成分宽度')
+      expect(await screen.findByRole('img', { name: /站上200日均线的成分股占比 · 自 2026-10-16 起积累（3条）/ })).toBeTruthy()
+      expect(card('指数成分宽度').getByText(/前2条取自当时的周报留档/)).toBeTruthy()
+      expect(card('指数成分宽度').getByText('转强线 40%（40%）')).toBeTruthy()
+      expand('资金与杠杆')
+      expect(await screen.findByRole('img', { name: /融资买入占两市成交额（2015-06 起，3个点）/ })).toBeTruthy()
+      expect(card('资金与杠杆').getByText('风险线 10%（10%）')).toBeTruthy()
+      expect(card('资金与杠杆').getByText(/序列自 2005-01-07 起/)).toBeTruthy()
+      expect(card('资金与杠杆').getByText(/分母与投票口径不同/)).toBeTruthy()
+      // 全部展开 / 收起
+      fireEvent.click(screen.getByRole('button', { name: '全部展开' }))
+      expect(screen.getAllByRole('button', { expanded: true }).length).toBeGreaterThanOrEqual(6)
+      fireEvent.click(screen.getByRole('button', { name: '全部收起' }))
+      expect(screen.queryByRole('img', { name: /融资买入占两市成交额/ })).toBeNull()
+    } finally { vi.useRealTimers() }
+  })
+  it('结论标「观察、未经检验」；周报历史按当时记录列出；回测单独页签并写明只覆盖一条规则、样本内', async () => {
+    const row = (id: string, name: string, signal: string, pendingReason?: string) => ({ id, name, signal, available: signal !== 'missing', detail: 'x', ...(pendingReason ? { pendingReason } : {}) })
+    const rows = (tech: string) => [row('valuation', '估值与赔率', 'neutral'), row('funding', '资金与杠杆', 'missing', '缺少成交额基准'), row('breadth', '指数成分宽度', 'neutral'), row('macro', '国内流动性', 'neutral'), row('technical', '周 / 月技术', tech), row('overseas', '海外环境', 'neutral')]
+    const shadow = (trendState: string) => ({ version: 'cycle-shadow-v2', valuationZone: '中间区域', trendState, riskGate: '防守复核', dataQuality: '可作观察', confirmations: 0, weakWeeks: 0 })
+    const record = (weekEnding: string, tech: string, state: string, trend: string) => ({ weekEnding, decisionAt: `${weekEnding}T12:00:00.000Z`, ruleVersion: 'cycle-shadow-v2', inputHash: 'a'.repeat(64), markets: { csi300: { legacyState: state, shadow: shadow(trend), rows: rows(tech) }, hsi: { legacyState: state, shadow: shadow(trend), rows: rows(tech) }, hstech: { legacyState: state, shadow: shadow(trend), rows: rows(tech) } } })
+    const report = { schemaVersion: 1, generatedAt: '2026-10-18T12:00:00.000Z', issues: [], records: [record('2026-10-16', 'risk', '趋势防守', '防守'), record('2026-10-09', 'neutral', '震荡观察', '震荡观察')] }
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url.endsWith('market-cycle-report.json')) return { ok: true, json: async () => report }
+      throw new Error('offline')
+    }))
+    renderView()
+    const region = await screen.findByRole('region', { name: 'A股 · 沪深300周报历史' })
+    expect(screen.getAllByText('观察、未经检验').length).toBeGreaterThan(0)
+    expect(screen.getByText(/观察状态，未经检验/)).toBeTruthy()
+    const lines = within(region).getAllByRole('row')
+    expect(lines).toHaveLength(3)
+    expect(within(lines[1]).getByText('趋势防守')).toBeTruthy()
+    expect(within(lines[1]).getByText('缺少成交额基准')).toBeTruthy()
+    expect(within(lines[2]).getByText(/趋势 震荡观察/)).toBeTruthy()
+    expect(screen.getByText(/共 2 期周报，自 2026-10-09 那周起/)).toBeTruthy()
+    expect(screen.queryByText(/只回测「连续两周收于20周线下/)).toBeNull()
+    tab('回测（样本内）')
+    expect(screen.getByText(/与上方观察结论分开看/).closest('p')?.textContent).toMatch(/只回测「连续两周收于20周线下 → 趋势防守」这一条规则，而且是样本内/)
+  })
+  it('美股缺数据的维度写明缺什么，不只写数据不足', async () => {
+    const time = '2026-12-01T10:00:00Z'
+    const automatic = { schemaVersion: 1, generatedAt: time, issues: [], facts: [{ metricId: 'fwd_pe', market: 'spx', value: 22.1, observationDate: '2026-11-27', availableAt: null, firstSeenAt: time, fetchedAt: time,
+      source: 'https://historyofmarket.com/api/sp500/forward-pe.json', unit: '倍', kind: 'observed', frequency: 'weekly', description: 'History of Market 自算' }] }
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-02T04:00:00Z'))
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url.endsWith('market-cycle-auto.json')) return { ok: true, json: async () => automatic }
+      throw new Error('offline')
+    }))
+    try {
+      renderView()
+      const table = await screen.findByRole('table', { name: '五个指数六维读数' })
+      const spx = within(table).getAllByRole('row').find(r => within(r).queryByRole('button', { name: '查看美股 · 标普500' }))!
+      expect(within(spx).getByText('缺近5年分位')).toBeTruthy()
+      expect(within(spx).getByText('缺成分股宽度')).toBeTruthy()
+      fireEvent.click(within(spx).getByRole('button', { name: '查看美股 · 标普500' }))
+      expand('估值与赔率')
+      expect(card('估值与赔率').getAllByText(/分位至少需要200个/).length).toBeGreaterThan(0)
+    } finally { vi.useRealTimers() }
   })
 })

@@ -82,6 +82,23 @@ const cycleBreadthSpec = {
   },
 }
 
+/**
+ * market-cycle-breadth-history.json：宽度读数的只追加留档（scripts/market-cycle-breadth-history.mjs，周期周报末尾调用）。
+ * 数据日取各指数最后一条的统一观测日；沿用宽度快照的 14 天口径。只描述、不投票，不判 partial（缺一期就是没追加）。
+ */
+const cycleBreadthHistorySpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'weekly', calendar: 'days', expectedLagDays: 14, currency: null, indent: 0,
+  units: { 'markets.*[].breadth': '%', 'markets.*[].priorBreadth': '%', 'markets.*[].coverage': 'ratio' },
+  derive: body => {
+    const lists = values(body?.markets).filter(Array.isArray)
+    return {
+      asOf: maxIsoDate(lists.map(list => list.at(-1)?.observationDate)),
+      source: [src('market-cycle-breadth', 'data/market-cycle-breadth.json', null)],
+      status: 'complete',
+    }
+  },
+}
+
 /** market-cycle-universes.json：沪深300 / 恒指 / 恒科官方成分名单；名单确认超过 7 天才重抓，允许 14 天 */
 const cycleUniversesSpec = {
   shape: 'inline', schemaVersion: 1, frequency: 'weekly', calendar: 'days', expectedLagDays: 14, currency: null, indent: 0,
@@ -286,6 +303,7 @@ export const exact = {
   'market-cycle.json': cyclePriceSpec,
   'market-cycle-auto.json': cycleAutoSpec,
   'market-cycle-breadth.json': cycleBreadthSpec,
+  'market-cycle-breadth-history.json': cycleBreadthHistorySpec,
   'market-cycle-universes.json': cycleUniversesSpec,
   'market-cycle-report.json': cycleReportSpec,
   'market-cycle-backtest.json': cycleBacktestSpec,

@@ -8,7 +8,9 @@ export interface AutomaticFact {
   firstSeenAt: string; fetchedAt: string; source: string; unit: string; kind: 'observed' | 'proxy' | 'backfilled'
   frequency: 'daily' | 'weekly' | 'monthly'; description: string
 }
-export interface AutomaticSnapshot { schemaVersion: 1; generatedAt: string; facts: AutomaticFact[]; issues: string[] }
+/** 沪深300 简化ERP的5年窗口摘要（与 erp_z 同一次计算），只供页面画走势，不参与计分。 */
+export interface ErpWindow { windowStart: string; end: string; n: number; mean: number; sd: number; points: [string, number][] }
+export interface AutomaticSnapshot { schemaVersion: 1; generatedAt: string; facts: AutomaticFact[]; issues: string[]; erpWindow?: ErpWindow }
 export interface BreadthMarket {
   universeId: string; universeDate: string; source: string; kind: 'observed' | 'proxy'; observationDate: string
   coverage: number; eligible: number; total: number; newListings?: number; breadth: number | null; priorBreadth: number | null
@@ -187,6 +189,9 @@ export function automaticRows(market: Market, snapshot: AutomaticSnapshot | null
   return out
 }
 
+/** 与 scripts/market-cycle-us-valuation.mjs 的 OWN_FROM / MIN_POINTS 一致（本文件不能 import 脚本）。 */
+export const US_FWD_PE_OWN_FROM = '2026-08-05'
+export const US_FWD_PE_MIN_POINTS = 200
 /** US indexes: valuation from the forward-PE facts; funding is computed in the engine from price + FINRA; breadth not yet collected. */
 function usAutomaticRows(market: Market, snapshot: AutomaticSnapshot | null, asOf: string): Partial<Record<ManualDimension, Evidence>> {
   const idx = market === 'spx' ? '标普500' : '纳指100'
@@ -203,12 +208,17 @@ function usAutomaticRows(market: Market, snapshot: AutomaticSnapshot | null, asO
     valuation = { id: 'valuation', name: '估值与赔率', signal: 'missing', available: false, source: pct.source, date: pct.observationDate, pendingReason: '估值数据待更新',
       detail: `${idx} Forward PE 最新一期停在${pct.observationDate}（${pe ? `${pe.value.toFixed(2)}倍，` : ''}近5年${pct.value.toFixed(1)}%分位），已超过14天，不计票。数据源恢复周度更新后自动生效。`, methodDetail: pct.description }
   } else if (pe && factUsable(pe, asOf)) {
-    valuation = { id: 'valuation', name: '估值与赔率', signal: 'missing', available: false, source: pe.source, date: pe.observationDate, pendingReason: '样本不足',
-      detail: `${idx} Forward PE（自算 FY1/FY2）${pe.value.toFixed(2)}倍；近5年同口径周度样本不足，暂不计分位、不计票。`, methodDetail: pe.description }
+    const weeks = Math.floor((Date.parse(pe.observationDate) - Date.parse(US_FWD_PE_OWN_FROM)) / (7 * 86400000)) + 1
+    valuation = { id: 'valuation', name: '估值与赔率', signal: 'missing', available: false, source: pe.source, date: pe.observationDate, pendingReason: '缺近5年分位',
+      detail: `${idx} Forward PE（自算 FY1/FY2）${pe.value.toFixed(2)}倍，当前值已有。缺的是近5年分位：自算序列从${US_FWD_PE_OWN_FROM}才开始，至今约${weeks}个周度点，分位至少需要${US_FWD_PE_MIN_POINTS}个（约4年）；已停发的终端授权序列不拼接。分位算出前本维度不计票。`, methodDetail: pe.description }
+  } else if (pe) {
+    valuation = { id: 'valuation', name: '估值与赔率', signal: 'missing', available: false, source: pe.source, date: pe.observationDate, pendingReason: 'Forward PE 已过期',
+      detail: `${idx} Forward PE 最新一期停在${pe.observationDate}，已超过14天；另缺近5年分位（自算序列自${US_FWD_PE_OWN_FROM}起，分位需≥${US_FWD_PE_MIN_POINTS}个周度点）。`, methodDetail: pe.description }
   } else {
-    valuation = { id: 'valuation', name: '估值与赔率', signal: 'missing', available: false, pendingReason: '估值数据待采集', detail: `尚无${idx} Forward PE 周度历史。` }
+    valuation = { id: 'valuation', name: '估值与赔率', signal: 'missing', available: false, pendingReason: '缺 Forward PE', detail: `缺${idx} Forward PE 当前值与周度历史（History of Market 自算序列未写入 index-history.json），也就没有近5年分位。` }
   }
-  return { valuation, breadth: { id: 'breadth', name: '指数成分宽度', signal: 'missing', available: false, pendingReason: '宽度暂未接入', detail: `${idx}成分股站上200日均线占比尚未接入，本维度不计票。` } }
+  return { valuation, breadth: { id: 'breadth', name: '指数成分宽度', signal: 'missing', available: false, pendingReason: '缺成分股宽度',
+    detail: `缺${idx}成分股站上200日均线占比：尚未采集当期成分名单（含调入调出）与逐股日线，也就无法按≥95%覆盖门禁计算本期与4周前读数。本维度不计票，不当作中性。` } }
 }
 
 /** Compact reason a market's breadth entry did not vote. Reads the snapshot's issues verbatim (no regex

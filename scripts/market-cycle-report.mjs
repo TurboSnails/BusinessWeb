@@ -6,6 +6,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { META_KEYS, isDatasetEnvelope } from './lib/dataset-envelope.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { writeBreadthHistory } from './market-cycle-breadth-history.mjs'
 
 export function parseMacroInput(body) {
   if (!body || typeof body.series !== 'object' || !body.series || Array.isArray(body.series)) throw new Error('Missing macro series')
@@ -94,6 +95,11 @@ export async function writeReport(extraIssues = []) {
   }
   const inputs = { price: await load('market-cycle.json', parsePriceInput), automatic: await load('market-cycle-auto.json', parseAutomaticSnapshot),
     breadth: await load('market-cycle-breadth.json', parseBreadthSnapshot), cn: await load('macro-cn.json', parseMacroInput), us: await load('macro-us.json', parseMacroInput) }
+  // 宽度读数只追加留档（描述用，不进周报输入、不改指纹）；失败只记一条提示，不让周报变 partial
+  try {
+    const { appended } = writeBreadthHistory({ breadthFile: fileURLToPath(new URL('market-cycle-breadth.json', root)), historyFile: fileURLToPath(new URL('market-cycle-breadth-history.json', root)) })
+    console.log(`宽度留档：本次追加${appended}条`)
+  } catch (error) { issues.push(`宽度留档：${error instanceof Error ? error.message : String(error)}`) }
   let previous = null
   try { previous = JSON.parse(await readFile(new URL('market-cycle-report.json', root), 'utf8')) } catch { /* first archive */ }
   const report = buildReport(inputs, previous, new Date().toISOString(), issues)

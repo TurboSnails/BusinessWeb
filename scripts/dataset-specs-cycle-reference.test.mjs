@@ -42,6 +42,12 @@ test('市场周期：数据日取载荷里的观测日，生产脚本自报的�
   const universes = { schemaVersion: 1, generatedAt: NOW, universes: { csi300: { date: '2026-11-25', status: 'ok', source: 'https://x', fetchedAt: NOW }, hsi: { status: 'missing' } } }
   assert.equal(envelopeFor('market-cycle-universes.json', universes).asOf, '2026-11-25')
   assert.equal(envelopeFor('market-cycle-universes.json', universes).status, 'partial')
+  // 宽度逐期留档：数据日取各指数最后一条观测日，只追加、不判 partial
+  const history = { schemaVersion: 1, generatedAt: NOW, startedAt: '2026-10-23', markets: { csi300: [{ observationDate: '2026-11-20' }, { observationDate: '2026-11-26' }], hsi: [{ observationDate: '2026-11-24' }] } }
+  const historyEnv = envelopeFor('market-cycle-breadth-history.json', history)
+  assert.equal(historyEnv.asOf, '2026-11-26')
+  assert.equal(historyEnv.status, 'complete')
+  assert.equal(historyEnv.expectedLagDays, 14)
   // 恒生官方月末 PE 归档是冻结种子
   assert.equal(specFor('market-cycle-hk-pe-history.json').frequency, 'static')
 })

@@ -217,8 +217,21 @@ export function computeErpZ(peRows, yieldRows, years = ERP_WINDOW_YEARS) {
   const mean = win.reduce((s, r) => s + r.erp, 0) / win.length
   const sd = Math.sqrt(win.reduce((s, r) => s + (r.erp - mean) ** 2, 0) / (win.length - 1))
   if (!(sd > 0)) throw new Error('ERP窗口标准差为0')
-  return { last, z: (last.erp - mean) / sd, mean, sd, n: win.length, windowStart: win[0].date }
+  // 窗口内按自然周取最后一个同日点，供页面画「5 年窗口里的 ERP」走势（只展示，不参与计分）
+  const weekly = []
+  for (const r of win) {
+    const day = new Date(`${r.date}T00:00:00Z`)
+    const sunday = new Date(day.getTime() + ((7 - day.getUTCDay()) % 7) * 864e5).toISOString().slice(0, 10)
+    if (weekly.length && weekly.at(-1).week === sunday) weekly[weekly.length - 1] = { week: sunday, date: r.date, erp: r.erp }
+    else weekly.push({ week: sunday, date: r.date, erp: r.erp })
+  }
+  return { last, z: (last.erp - mean) / sd, mean, sd, n: win.length, windowStart: win[0].date, weekly: weekly.map(w => [w.date, round(w.erp)]) }
 }
+
+/** 页面用的 ERP 窗口摘要：与 erp_z 同一次计算、同一窗口；previous 合格时在本次失败时沿用（日期不变）。 */
+export const validErpWindow = w => !!w && typeof w === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(w.windowStart) && /^\d{4}-\d{2}-\d{2}$/.test(w.end)
+  && Number.isFinite(w.mean) && Number.isFinite(w.sd) && w.sd > 0 && Number.isInteger(w.n) && Array.isArray(w.points) && w.points.length <= 400
+  && w.points.every(p => Array.isArray(p) && /^\d{4}-\d{2}-\d{2}$/.test(p[0]) && Number.isFinite(p[1]))
 
 const TREASURY_NOTE = '东财RPTA_WEB_TREASURYYIELD列EMM00166466=中国国债收益率10年（字段映射见akshare bond_zh_us_rate的rename：https://raw.githubusercontent.com/akfamily/akshare/main/akshare/bond/bond_em.py ；同表美国10年列与FRED DGS10同日吻合；东财转载原值，非中债官方直连）'
 
@@ -258,6 +271,7 @@ async function collectErp(ctx, pe, latestPe) {
   const d = erp.last.date
   const common = { market: 'csi300', observationDate: d, source: base, kind: 'observed', frequency: 'daily' }
   const window = `${erp.windowStart}~${d}，同日交集${erp.n}点，样本标准差(n-1)`
+  ctx.extra && (ctx.extra.erpWindow = { windowStart: erp.windowStart, end: d, n: erp.n, mean: round(erp.mean), sd: round(erp.sd), points: erp.weekly })
   return [
     { ...common, metricId: 'erp_z', value: round(erp.z), unit: 'z-score', description: `简化ERP=100/沪深300 PE−中国10年国债收益率(%)的5年滚动z-score，窗口${window}，均值${round(erp.mean, 3)}、标准差${round(erp.sd, 3)}；PE官方、国债为东财转载(${TREASURY_NOTE})` },
     { ...common, metricId: 'erp', value: round(erp.last.erp), unit: '%', description: `简化ERP=100/PE(${erp.last.pe})−10年国债(${erp.last.y}%)，同日取值；仅为简化定义，非完整风险溢价；国债为东财转载，非中债直连` },
@@ -618,12 +632,13 @@ export async function buildAutoSnapshot(previous, {
   }
   // 成功源宣称的 produces：若本次未写出该序列（如样本不足不算分位），丢掉旧序列，避免授权口径残留
   const claimedSeries = new Set()
+  const extra = {}
   const outcomes = await pool(sources.map(src => async () => {
     const ac = new AbortController()
     const timeoutMs = src.timeoutMs ?? sourceTimeoutMs
     const timer = setTimeout(() => ac.abort(new Error(`数据源超时(${timeoutMs}ms)`)), timeoutMs)
     const ctx = {
-      now, parseXlsx, parsePdf, signal: ac.signal, previous: kept, cnTurnoverOptions, hsiTurnoverOptions, issue: msg => issues.push(msg),
+      now, parseXlsx, parsePdf, signal: ac.signal, previous: kept, cnTurnoverOptions, hsiTurnoverOptions, issue: msg => issues.push(msg), extra,
       get: (url, opts = {}) => request(fetchImpl, url, { timeoutMs: requestTimeoutMs, ...opts, signal: ac.signal }, gate),
     }
     try {
@@ -656,7 +671,8 @@ export async function buildAutoSnapshot(previous, {
     if (claimedSeries.has(key) && /一致预期/.test(f.description ?? '')) return false
     return true
   })
-  return { schemaVersion: 1, generatedAt: now, facts: mergeFacts(keptAfter, fresh), issues }
+  const erpWindow = validErpWindow(extra.erpWindow) ? extra.erpWindow : validErpWindow(previous?.erpWindow) ? previous.erpWindow : null
+  return { schemaVersion: 1, generatedAt: now, facts: mergeFacts(keptAfter, fresh), issues, ...(erpWindow ? { erpWindow } : {}) }
 }
 
 /** CLI exit rule: fatal only when no valid fact survives (invalid or unsupported previous facts do not count). */
