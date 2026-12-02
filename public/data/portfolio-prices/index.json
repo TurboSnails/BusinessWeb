@@ -13,7 +13,7 @@
     }
   ],
   "asOf": "2026-12-02",
-  "generatedAt": "2026-12-02T17:56:08.882Z",
+  "generatedAt": "2026-12-02T21:50:31.306Z",
   "frequency": "daily",
   "expectedLagDays": 5,
   "calendar": "days",
@@ -165,10 +165,10 @@
       "name": "安达保险",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -176,10 +176,10 @@
       "name": "可口可乐",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -194,10 +194,10 @@
       "name": "宝洁",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -205,10 +205,10 @@
       "name": "强生",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -216,10 +216,10 @@
       "name": "沃尔玛",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -227,10 +227,10 @@
       "name": "好市多",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -238,10 +238,10 @@
       "name": "SPDR 黄金 ETF",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "none"
     },
     {
@@ -249,10 +249,10 @@
       "name": "美国运通",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -278,10 +278,10 @@
       "name": "Invesco 纳指 100 ETF",
       "group": "benchmark",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -289,10 +289,10 @@
       "name": "First Trust 纳指 100 精选等权 ETF",
       "group": "benchmark",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -490,10 +490,10 @@
       "name": "伯克希尔 B",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "none",
       "holders": [
         {
@@ -513,10 +513,10 @@
       "name": "雪佛龙",
       "group": "stable",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -531,10 +531,10 @@
       "name": "餐饮品牌国际",
       "group": "stable",
       "first": "2014-12-11",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -567,10 +567,10 @@
       "name": "Direxion 纳指 100 等权 ETF",
       "group": "benchmark",
       "first": "2012-03-21",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -578,10 +578,10 @@
       "name": "SPDR 标普 500 ETF",
       "group": "benchmark",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -644,10 +644,10 @@
       "name": "iShares 白银 ETF",
       "group": "highVol",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "none"
     },
     {
