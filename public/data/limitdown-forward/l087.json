@@ -4,26 +4,26 @@
     {
       "id": "eastmoney-push2-clist",
       "url": "https://push2.eastmoney.com/api/qt/clist/get",
-      "fetchedAt": "2026-11-29T23:53:21.038Z"
+      "fetchedAt": "2026-12-02T18:24:14.548Z"
     },
     {
       "id": "eastmoney-push2ex-dtpool",
       "url": "https://push2ex.eastmoney.com/getTopicDTPool",
-      "fetchedAt": "2026-11-29T23:53:21.038Z"
+      "fetchedAt": "2026-12-02T18:24:14.548Z"
     },
     {
       "id": "eastmoney-push2his-kline",
       "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
-      "fetchedAt": "2026-11-29T23:53:21.038Z"
+      "fetchedAt": "2026-12-02T18:24:14.548Z"
     },
     {
       "id": "csindex-H00300",
       "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "fetchedAt": "2026-11-29T23:53:21.038Z"
+      "fetchedAt": "2026-12-02T18:24:14.548Z"
     }
   ],
-  "asOf": "2026-11-29",
-  "generatedAt": "2026-11-29T23:53:21.038Z",
+  "asOf": "2026-12-02",
+  "generatedAt": "2026-12-02T18:24:14.548Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -61,20 +61,75 @@
     "是否触发",
     "东财跌停池旁证家数"
   ],
-  "readings": [],
-  "missing": [],
-  "closes": [],
-  "latest": null,
+  "readings": [
+    [
+      "2026-12-02",
+      0,
+      0,
+      5350,
+      0,
+      0
+    ]
+  ],
+  "missing": [
+    "2026-12-01"
+  ],
+  "closes": [
+    [
+      "2026-12-01",
+      6149.94
+    ],
+    [
+      "2026-12-02",
+      6140.64
+    ]
+  ],
+  "latest": [
+    "2026-12-02",
+    0,
+    0,
+    5350,
+    0,
+    0
+  ],
   "state": {
-    "asOf": null,
+    "asOf": "2026-12-02",
     "exposureNext": 1,
     "exposureAfter": 1,
     "lastTrigger": null,
     "halfDaysLeft": 0
   },
-  "summary": null,
-  "current": null,
+  "summary": {
+    "through": "2026-12-02",
+    "days": 1,
+    "strategyAnnual": -0.317072,
+    "holdAnnual": -0.317072,
+    "constantAnnual": -0.317072,
+    "avgExposure": 1,
+    "strategyMaxDrawdown": -0.001512,
+    "holdMaxDrawdown": -0.001512,
+    "strategyTotal": -0.001512,
+    "holdTotal": -0.001512,
+    "from": "2026-12-01",
+    "closedEvents": 0
+  },
+  "current": {
+    "bigDrop": false,
+    "E1": false,
+    "D1": false,
+    "D2": true,
+    "D3": true,
+    "events": 0,
+    "relative": 0
+  },
   "decision": null,
   "events": [],
-  "daily": []
+  "daily": [
+    [
+      "2026-12-02",
+      1,
+      -0.0015122099,
+      -0.0015122099
+    ]
+  ]
 }
