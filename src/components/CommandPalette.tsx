@@ -109,7 +109,9 @@ function buildSections(query: string, companies: CompanyIndexEntry[], site: Site
   const recent = readRecent().map(findSearchablePage).filter((p): p is SearchablePage => p !== null)
   const seen = new Set(recent.map(p => p.path))
   const rest = searchPages('').filter(p => !seen.has(p.path))
-  return [...(recent.length ? [{ title: '最近访问', items: recent }] : []), { title: '全部页面', items: rest }]
+  // 没输入时先给全站蒲公英入口：按栏目浏览全站（输入后在「更多」里带搜索词进入）
+  const browse = { title: '浏览全站', items: [{ path: '/explore', label: '打开全站蒲公英：按栏目浏览所有页面与内容', group: '' }] }
+  return [browse, ...(recent.length ? [{ title: '最近访问', items: recent.filter(p => p.path !== '/explore') }] : []), { title: '全部页面', items: rest.filter(p => p.path !== '/explore') }]
 }
 
 type TextHitsState = { status: 'idle' | 'loading' | 'ready' | 'error'; items: PaletteItem[]; q: string }

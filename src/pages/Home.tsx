@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowRight, BookMarked, Building2, Calculator, ChartLine, Grid3x3, ListChecks, Network, Search, Thermometer,
+  ArrowRight, BookMarked, Building2, Calculator, ChartLine, Flower2, Grid3x3, ListChecks, Network, Search, Thermometer,
   type LucideIcon,
 } from 'lucide-react'
 import { WORKBENCH_TOOLS, findSearchablePage, type SearchablePage } from '../data/siteMap'
@@ -35,6 +35,7 @@ const TOOL_ICONS: Record<string, LucideIcon> = {
   '/grid-trading': Grid3x3,
   '/watch': Thermometer,
   '/knowledge': Network,
+  '/explore': Flower2,
   '/first-book': BookMarked,
 }
 

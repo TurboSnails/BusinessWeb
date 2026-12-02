@@ -158,6 +158,7 @@ export default function Header(): JSX.Element {
           type="button"
           className="site-search-btn"
           aria-label={searchLabel}
+          title={`搜索全站：页面、页签、正文和公司；没输入时可打开全站蒲公英（${SHORTCUT.spoken}）`}
           onClick={() => {
             setOpen(false)
             palette.open()

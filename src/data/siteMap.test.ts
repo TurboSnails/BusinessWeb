@@ -241,9 +241,9 @@ describe('SEARCHABLE_PAGES', () => {
 })
 
 describe('WORKBENCH_TOOLS', () => {
-  it('9 个常用工具，综合策略打头，顺序固定，都在注册表里且有短说明', () => {
+  it('10 个常用工具，综合策略打头，顺序固定，都在注册表里且有短说明', () => {
     expect(WORKBENCH_TOOLS.map(t => t.path)).toEqual([
-      '/invest/strategy', '/candidates', '/research-notes', '/valuation', '/dcf', '/grid-trading', '/watch', '/knowledge', '/first-book',
+      '/invest/strategy', '/candidates', '/research-notes', '/valuation', '/dcf', '/grid-trading', '/watch', '/knowledge', '/explore', '/first-book',
     ])
     for (const t of WORKBENCH_TOOLS) {
       expect(findSearchablePage(t.path), t.path).toBeTruthy()

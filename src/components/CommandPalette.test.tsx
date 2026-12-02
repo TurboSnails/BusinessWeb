@@ -190,12 +190,15 @@ describe('CommandPalette', () => {
     expect(dialog()).toBeTruthy()
   })
 
-  it('查询为空时先列最近访问', () => {
+  it('查询为空时先给全站蒲公英入口，再列最近访问', () => {
     localStorage.setItem(RECENT_PAGES_KEY, JSON.stringify(['/monitor']))
     setup()
     fireEvent.click(screen.getByRole('button', { name: '打开' }))
     expect(screen.getByText('最近访问')).toBeTruthy()
-    expect(screen.getAllByRole('option')[0].getAttribute('data-path')).toBe('/monitor')
+    const options = screen.getAllByRole('option')
+    expect(options[0].getAttribute('data-path')).toBe('/explore')
+    expect(options[1].getAttribute('data-path')).toBe('/monitor')
+    expect(options.filter(o => o.getAttribute('data-path') === '/explore')).toHaveLength(1)
     expect(screen.getAllByRole('option').filter(o => o.getAttribute('data-path') === '/monitor')).toHaveLength(1)
   })
 

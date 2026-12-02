@@ -330,6 +330,7 @@ export const WORKBENCH_TOOLS: WorkbenchTool[] = [
   { path: '/grid-trading', label: '网格交易', desc: shortOf('/grid-trading', 'A 股 / ETF 网格回测') },
   { path: '/watch', label: '观察盘', desc: shortOf('/watch', '宏观、全球、A股一页看完') },
   { path: '/knowledge', label: '知识图谱', desc: '知识库与笔记关系' },
+  { path: '/explore', label: '全站蒲公英', desc: '搜索并浏览全站页面与内容' },
   { path: '/first-book', label: '我的书', desc: shortOf('/first-book', '《正念投资》全文与目录') },
 ]
 
