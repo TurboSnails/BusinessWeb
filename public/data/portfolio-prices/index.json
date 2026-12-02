@@ -13,23 +13,23 @@
     }
   ],
   "asOf": "2026-12-02",
-  "generatedAt": "2026-12-02T22:50:57.940Z",
+  "generatedAt": "2026-12-02T23:04:26.411Z",
   "frequency": "daily",
   "expectedLagDays": 5,
   "calendar": "days",
   "units": {},
   "currency": null,
-  "status": "partial",
+  "status": "complete",
   "items": [
     {
       "symbol": "AVGO",
       "name": "博通",
       "group": "growth",
       "first": "2009-08-06",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -37,10 +37,10 @@
       "name": "Meta",
       "group": "growth",
       "first": "2012-05-18",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -48,10 +48,10 @@
       "name": "微软",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -59,10 +59,10 @@
       "name": "英伟达",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -70,10 +70,10 @@
       "name": "亚马逊",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -81,10 +81,10 @@
       "name": "谷歌 A",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -99,10 +99,10 @@
       "name": "Rocket Lab",
       "group": "highVol",
       "first": "2021-08-25",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -110,10 +110,10 @@
       "name": "SoFi",
       "group": "highVol",
       "first": "2021-06-01",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -121,10 +121,10 @@
       "name": "Palantir",
       "group": "highVol",
       "first": "2020-09-30",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -132,10 +132,10 @@
       "name": "特斯拉",
       "group": "highVol",
       "first": "2010-06-29",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -143,10 +143,10 @@
       "name": "Coinbase",
       "group": "highVol",
       "first": "2021-04-14",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -154,10 +154,10 @@
       "name": "Robinhood",
       "group": "highVol",
       "first": "2021-07-29",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -167,8 +167,8 @@
       "first": "2007-01-03",
       "last": "2026-12-02",
       "asOf": "2026-12-02",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -178,8 +178,8 @@
       "first": "2007-01-03",
       "last": "2026-12-02",
       "asOf": "2026-12-02",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -196,8 +196,8 @@
       "first": "2007-01-03",
       "last": "2026-12-02",
       "asOf": "2026-12-02",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -207,8 +207,8 @@
       "first": "2007-01-03",
       "last": "2026-12-02",
       "asOf": "2026-12-02",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -218,8 +218,8 @@
       "first": "2007-01-03",
       "last": "2026-12-02",
       "asOf": "2026-12-02",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -229,8 +229,8 @@
       "first": "2007-01-03",
       "last": "2026-12-02",
       "asOf": "2026-12-02",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "ok"
     },
     {
@@ -240,8 +240,8 @@
       "first": "2007-01-03",
       "last": "2026-12-02",
       "asOf": "2026-12-02",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "status": "ok",
+      "crossCheck": "unavailable",
       "dividendStatus": "none"
     },
     {
@@ -267,10 +267,10 @@
       "name": "英特尔",
       "group": "highVol",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -300,10 +300,10 @@
       "name": "苹果",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -323,10 +323,10 @@
       "name": "万事达",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -341,10 +341,10 @@
       "name": "Visa",
       "group": "growth",
       "first": "2008-03-19",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -364,10 +364,10 @@
       "name": "穆迪",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -382,10 +382,10 @@
       "name": "罗珀科技",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -400,10 +400,10 @@
       "name": "CoStar",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none",
       "holders": [
         {
@@ -418,10 +418,10 @@
       "name": "沃特世",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none",
       "holders": [
         {
@@ -436,10 +436,10 @@
       "name": "史赛克",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -454,10 +454,10 @@
       "name": "美国银行",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -472,10 +472,10 @@
       "name": "KKR",
       "group": "highVol",
       "first": "2010-07-15",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -549,10 +549,10 @@
       "name": "拼多多",
       "group": "highVol",
       "first": "2018-07-26",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none",
       "holders": [
         {
@@ -589,10 +589,10 @@
       "name": "派拓网络",
       "group": "growth",
       "first": "2012-07-20",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -600,10 +600,10 @@
       "name": "甲骨文",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -611,10 +611,10 @@
       "name": "J.B. Hunt 运输",
       "group": "growth",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -622,10 +622,10 @@
       "name": "莱纳建筑",
       "group": "highVol",
       "first": "2007-01-03",
-      "last": "2026-12-01",
-      "asOf": "2026-12-01",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "last": "2026-12-02",
+      "asOf": "2026-12-02",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -646,8 +646,8 @@
       "first": "2007-01-03",
       "last": "2026-12-02",
       "asOf": "2026-12-02",
-      "status": "stale",
-      "statusNote": "交叉核对：最近两年 1 个日期缺失或收盘差异超过 0.5%",
+      "status": "ok",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
