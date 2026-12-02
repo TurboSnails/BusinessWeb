@@ -700,3 +700,11 @@
 .investment-plan .ip-stress-breach small { display: block; font-size: 0.8em; }
 .investment-plan .ip-stress-line { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--border); }
 .investment-plan .ip-stress-line.is-breached { border-left-color: var(--accent); background: var(--accent-soft); }
+/* 压力测试表：数字列不折行，「数据覆盖」说明较长，窄屏在表内横滑，不把情景和数字挤成一字一行 */
+.investment-plan .ip-stress-table { min-width: 40em; }
+.investment-plan .ip-stress-table th[scope="row"] { min-width: 7.5em; }
+.investment-plan .ip-stress-table td:nth-child(2) { min-width: 6.5em; }
+.investment-plan .ip-stress-table td:nth-child(3),
+.investment-plan .ip-stress-table td:nth-child(4) { white-space: nowrap; }
+.investment-plan .ip-stress-table td:nth-child(5) { min-width: 16em; }
+

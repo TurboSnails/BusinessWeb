@@ -41,7 +41,7 @@ export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument;
       </p>
       {prices.status === 'loading' && <p className="ip-muted" role="status">正在载入个股历史价格，载入前先按宽基近似显示…</p>}
       <div className="ip-table-wrap">
-        <table className="ip-table">
+        <table className="ip-table ip-stress-table">
           <thead>
             <tr>
               <th scope="col">情景</th>
