@@ -695,3 +695,8 @@
   .investment-plan .ip-holdings-table td[data-label='占比'] { flex-wrap: wrap; }
   .investment-plan .ip-holdings-table td[data-label='占比'] .ip-target { flex-basis: 100%; text-align: right; }
 }
+/* 压力测试对照回撤线 */
+.investment-plan .ip-stress-breach { color: var(--accent-ink); font-weight: 600; }
+.investment-plan .ip-stress-breach small { display: block; font-size: 0.8em; }
+.investment-plan .ip-stress-line { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--border); }
+.investment-plan .ip-stress-line.is-breached { border-left-color: var(--accent); background: var(--accent-soft); }

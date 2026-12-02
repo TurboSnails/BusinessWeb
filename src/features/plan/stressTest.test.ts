@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { STRESS_SCENARIOS } from "../../data/stressScenarios";
-import { alignOwnSeries, runAllStressScenarios, runStressScenario } from "./stressTest";
+import { alignOwnSeries, checkDrawdownLine, runAllStressScenarios, runStressScenario } from "./stressTest";
 
 const scenario = (id: string) => STRESS_SCENARIOS.find((s) => s.id === id)!;
 const FIVE = [
@@ -114,3 +114,27 @@ describe("个股用自己的价格", () => {
     expect(g.unmatched).toEqual([]);
   });
 });
+
+describe("对照回撤线", () => {
+  it("列出超线情景；按最深一次同比例粗算非现金部分上限，现金不算在内", () => {
+    const rows = [{ name: "标普500", weight: 80 }, { name: "美元现金", weight: 20, cash: true }];
+    const results = runAllStressScenarios(rows);
+    const c = checkDrawdownLine(results, 0.25);
+    expect(c.worst!.scenario.id).toBe("gfc2008");
+    expect(c.breached.map((r) => r.scenario.id)).toContain("gfc2008");
+    expect(c.riskyShare).toBeCloseTo(0.8, 10);
+    expect(c.riskyShareForLine!).toBeCloseTo((0.25 / c.worst!.maxDrawdown!) * 0.8, 10);
+    // 按粗算的比例重跑，最深那次的回撤落在线附近（同比例缩小会略高估回撤，结果不超线）
+    const r = c.riskyShareForLine!;
+    const rerun = runStressScenario([{ name: "标普500", weight: r }, { name: "美元现金", weight: 1 - r, cash: true }], c.worst!.scenario);
+    expect(rerun.maxDrawdown!).toBeLessThanOrEqual(0.25 + 1e-9);
+    expect(rerun.maxDrawdown!).toBeGreaterThan(0.2);
+  });
+
+  it("都在线内时不给粗算", () => {
+    const c = checkDrawdownLine(runAllStressScenarios([{ name: "纯债基金", weight: 1 }]), 0.25);
+    expect(c.breached).toEqual([]);
+    expect(c.riskyShareForLine).toBeNull();
+  });
+});
+

@@ -6,6 +6,9 @@ import { ModelTrackingView } from './ModelTrackingView'
 import { StressSection } from './StressSection'
 import { ThemeRiskView } from './ThemeRiskView'
 
+/** 站长能接受的组合最大回撤（2026-11-30 设定）；与「三地股票合计」检查线用的是同一条 25% 回撤线 */
+const OWNER_DRAWDOWN_LINE = 0.25
+
 export function OwnerPortfolioView(): JSX.Element {
   const doc = useMemo(() => ownerPlanDocument(), [])
   const caps = useMemo(() => ownerThemeCaps(doc.research), [doc])
@@ -35,6 +38,7 @@ export function OwnerPortfolioView(): JSX.Element {
       <section className="ip-owner-stress" aria-labelledby="ip-owner-stress-title">
         <StressSection
           doc={doc}
+          drawdownLine={OWNER_DRAWDOWN_LINE}
           title={
             <h2 id="ip-owner-stress-title" className="ip-h2">
               如果历史重演：这些持仓放回过去的危机

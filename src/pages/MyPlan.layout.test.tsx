@@ -76,6 +76,9 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
   it('没有本机计划：照样显示作者持仓、关键数字和仓位分布；新建计划在页尾折叠栏里；没有「添加 / 调整持仓」', async () => {
     renderPage()
     expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, TOOLS])
+    // 作者持仓的压力测试对照 25% 回撤线
+    const line = within(screen.getByRole('region', { name: STRESS })).getByTestId('ip-stress-line')
+    expect(line.textContent).toMatch(/超过 25% 回撤线.*粗算/)
     const holdings = screen.getByRole('region', { name: '我的持仓与收益' })
     const kpis = within(holdings).getByTestId('ip-kpis')
     // 起点 1000 + 4000 + 3400 + 9000 = 17400；截至 1000 + 4123.5 + 3610 + 9512.34 = 18245.84

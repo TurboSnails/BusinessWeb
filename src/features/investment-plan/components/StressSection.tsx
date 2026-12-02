@@ -5,7 +5,7 @@ import { selectStress } from '../exposure'
 import { isCashRow } from '../tracking'
 import { priceSymbolOf } from '../volatility'
 import type { PlanDocument } from '../types'
-import type { StressResult } from '../../plan/stressTest'
+import { checkDrawdownLine, type StressResult } from '../../plan/stressTest'
 import { usePriceData } from './usePriceData'
 
 const signed = (n: number | null): string => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n * 100).toFixed(1)}%`)
@@ -16,7 +16,12 @@ const stockProxied = (r: StressResult, alwaysProxied: ReadonlySet<string>): stri
   return list.length ? `；没有当时的价格、按宽基近似：${list.join('、')}` : ''
 }
 
-export function StressSection({ doc, title }: { doc: PlanDocument; title?: React.ReactNode }): JSX.Element | null {
+const pct0 = (n: number): string => `${Math.round(n * 100)}%`
+
+/**
+ * drawdownLine：回撤线（如 0.25）。给了就标出超线的情景，并按最深一次同比例缩小粗算非现金部分的上限。
+ */
+export function StressSection({ doc, title, drawdownLine }: { doc: PlanDocument; title?: React.ReactNode; drawdownLine?: number }): JSX.Element | null {
   const symbols = useMemo(() => doc.research.map(r => priceSymbolOf(r)).filter((s): s is string => !!s), [doc.research])
   const prices = usePriceData(symbols, symbols.length > 0)
   const stress = selectStress(doc, row => {
@@ -26,6 +31,7 @@ export function StressSection({ doc, title }: { doc: PlanDocument; title?: React
   })
   if (!stress) return null
   const alwaysProxied = new Set(stress.proxied.map(p => p.name))
+  const line = drawdownLine != null ? checkDrawdownLine(stress.results, drawdownLine) : null
   title ??= <h3 className="ip-h3">如果历史重演：按当前金额放回过去的危机</h3>
   return (
     <div className="ip-stress">
@@ -55,7 +61,10 @@ export function StressSection({ doc, title }: { doc: PlanDocument; title?: React
                 <td className={r.portfolioReturn == null ? undefined : r.portfolioReturn < 0 ? 'is-down' : 'is-up'}>
                   {signed(r.portfolioReturn)}
                 </td>
-                <td>{r.maxDrawdown == null ? '—' : `−${(r.maxDrawdown * 100).toFixed(1)}%`}</td>
+                <td className={line && r.maxDrawdown != null && r.maxDrawdown > line.line ? 'ip-stress-breach' : undefined}>
+                    {r.maxDrawdown == null ? '—' : `−${(r.maxDrawdown * 100).toFixed(1)}%`}
+                    {line && r.maxDrawdown != null && r.maxDrawdown > line.line && <small>超 {pct0(line.line)} 线</small>}
+                  </td>
                 <td className="ip-muted">
                   {r.portfolioReturn == null
                     ? '无数据'
@@ -66,6 +75,17 @@ export function StressSection({ doc, title }: { doc: PlanDocument; title?: React
           </tbody>
         </table>
       </div>
+      {line && (
+        <p className={line.breached.length ? 'ip-stress-line is-breached' : 'ip-stress-line'} data-testid="ip-stress-line">
+          {line.breached.length === 0
+            ? `${stress.results.length} 个情景的最大回撤都在 ${pct0(line.line)} 回撤线以内。`
+            : `${line.breached.length} / ${stress.results.length} 个情景的最大回撤超过 ${pct0(line.line)} 回撤线，最深是「${line.worst!.scenario.name}」−${(line.worst!.maxDrawdown! * 100).toFixed(1)}%。`
+              + (line.riskyShareForLine != null && line.riskyShare != null
+                ? `按这一次同比例粗算：股票和加密资产合计从约 ${pct0(line.riskyShare)} 降到约 ${pct0(line.riskyShareForLine)}（其余为现金或短债），这次的回撤才大致落在线内。`
+                : '')}
+          {line.breached.length > 0 && ' 粗算假设现金不涨不跌、各持仓按同比例缩小；只是对照历史的检查，不是买卖指令。'}
+        </p>
+      )}
       {stress.proxied.length > 0 && (
         <p className="ip-muted">
           没有自己历史价格、全程近似：{stress.proxied.map(p => `${p.name}→${p.proxy}`).join('、')}。个股波动通常大于宽基，实际回撤可能更深；港股用恒生科技近似会偏重。

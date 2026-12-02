@@ -31,6 +31,8 @@ export interface StressContributor {
   assetReturn: number;
   /** 对组合涨跌的贡献（权重 × 涨跌） */
   contribution: number;
+  /** 现金行 */
+  cash?: boolean;
 }
 
 export interface StressResult {
@@ -85,11 +87,11 @@ export function runStressScenario(
   const noData: string[] = [];
   const own: string[] = [];
   const proxied: [string, string][] = [];
-  const covered: { name: string; assetId: RiskAssetId | null; weight: number; series: readonly number[] }[] = [];
+  const covered: { name: string; assetId: RiskAssetId | null; weight: number; series: readonly number[]; cash?: boolean }[] = [];
 
   for (const r of live) {
     if (r.cash) {
-      covered.push({ name: r.name, assetId: null, weight: r.weight, series: scenario.dates.map(() => 1) });
+      covered.push({ name: r.name, assetId: null, weight: r.weight, series: scenario.dates.map(() => 1), cash: true });
       continue;
     }
     if (r.own) {
@@ -147,7 +149,7 @@ export function runStressScenario(
   const contributors = covered
     .map((c, i) => {
       const assetReturn = c.series[steps - 1] - 1;
-      return { name: c.name, assetId: c.assetId, weight: w[i], assetReturn, contribution: w[i] * assetReturn };
+      return { name: c.name, assetId: c.assetId, weight: w[i], assetReturn, contribution: w[i] * assetReturn, ...(c.cash ? { cash: true } : {}) };
     })
     .sort((a, b) => a.contribution - b.contribution);
 
@@ -157,3 +159,32 @@ export function runStressScenario(
 export function runAllStressScenarios(rows: StressInputRow[]): StressResult[] {
   return STRESS_SCENARIOS.map((s) => runStressScenario(rows, s));
 }
+
+export interface DrawdownLineCheck {
+  /** 回撤线（正数，如 0.25） */
+  line: number;
+  /** 超过回撤线的情景 */
+  breached: StressResult[];
+  /** 回撤最深的情景 */
+  worst: StressResult | null;
+  /** 最深那次里非现金部分占已覆盖权重的比例 */
+  riskyShare: number | null;
+  /**
+   * 粗算：要让最深那次守住回撤线，非现金部分约需不超过的比例（同比例缩小、其余为现金）。
+   * 已在线内或算不出时为 null。
+   */
+  riskyShareForLine: number | null;
+}
+
+/** 对照回撤线：哪些情景超线，以及按最深一次同比例缩小的粗算 */
+export function checkDrawdownLine(results: readonly StressResult[], line: number): DrawdownLineCheck {
+  const valid = results.filter((r) => r.maxDrawdown != null);
+  const breached = valid.filter((r) => (r.maxDrawdown as number) > line);
+  const worst = valid.reduce<StressResult | null>((w, r) => (!w || (r.maxDrawdown as number) > (w.maxDrawdown as number) ? r : w), null);
+  const riskyShare = worst ? worst.contributors.filter((c) => !c.cash).reduce((s, c) => s + c.weight, 0) : null;
+  const riskyShareForLine = worst && riskyShare != null && (worst.maxDrawdown as number) > line
+    ? Math.min(riskyShare, (line / (worst.maxDrawdown as number)) * riskyShare)
+    : null;
+  return { line, breached, worst, riskyShare, riskyShareForLine };
+}
+
