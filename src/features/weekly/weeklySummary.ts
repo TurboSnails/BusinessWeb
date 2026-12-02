@@ -11,7 +11,7 @@
 import { computeStage, SIGNALS } from '../macro/stages.js'
 import { codeKey, MARKET_LABEL, venueOf, type Venue } from '../candidates/markets.js'
 import { reached, type PriceObservation } from '../candidates/priceAlert.js'
-import { validAlertRule, type AlertDirection, type CandidateItem, type CandidateMarket } from '../candidates/validation.js'
+import { DECISION_ACTIONS, validAlertRule, type AlertDirection, type CandidateItem, type CandidateMarket } from '../candidates/validation.js'
 import type { PlanWeeklyFacts } from '../investment-plan/weekly.js'
 import { ledgerYearsAvailable } from '../signals/ledgerStart.js'
 
@@ -308,7 +308,7 @@ export function buildWeeklySummary({ week, candidates = [], priceHits = [], ledg
       for (const d of item.decisions ?? []) {
         const day = beijingDayOf(d.at)
         if (!inWeek(day, week.start, week.end)) continue
-        const action = { watch: '观察', hold: '暂缓', buy: '买入', adjust: '调整', sell: '卖出' }[d.action]
+        const action = DECISION_ACTIONS[d.action]
         lines.push({ kind: 'decision', date: day, source: '候选池决策记录', href: companyHref(item), text: `${label(name, item.code, item.market)}：写了决策记录「${action}」，下次检查日 ${d.nextCheck}` })
       }
     }

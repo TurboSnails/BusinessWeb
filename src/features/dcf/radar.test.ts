@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { buildRadar, radarLedgerMap, stressPeCeiling, type RadarLynch } from "./radar";
+import { buildRadar, lynchKeyOf, radarLedgerMap, stressPeCeiling, type RadarLynch } from "./radar";
 import type { AutoDcf } from "./autoDcf";
 import type { PrefillItem } from "./autofill";
+import { researchKeysOf } from "../candidates/identity";
 
 const YI = 1e8;
 const item = (c: string, extra: Partial<PrefillItem> = {}): PrefillItem => ({
@@ -114,6 +115,22 @@ describe("机会雷达·快速增长", () => {
     expect(d.credRank).toBe(0);
     expect(d.dates.growth).toMatch(/2026-09-30/);
     expect(row("FAST")?.dates.growth).toMatch(/核验日期缺失/);
+  });
+});
+
+describe("lynchKeyOf：与 researchKeysOf 同一套旧键回退", () => {
+  it("预填库 us: 能命中 lynch 里的 adr: / ndx:；键序与 researchKeysOf 一致", () => {
+    const lynch: Record<string, RadarLynch> = {
+      "adr:ARM": ly("快速增长型"),
+      "ndx:RKLB": ly("快速增长型"),
+      "us:NVDA": ly("快速增长型"),
+    };
+    expect(lynchKeyOf(item("ARM", { m: "us" }), lynch)).toBe("adr:ARM");
+    expect(lynchKeyOf(item("RKLB", { m: "us" }), lynch)).toBe("ndx:RKLB");
+    expect(lynchKeyOf(item("NVDA", { m: "us" }), lynch)).toBe("us:NVDA");
+    expect(lynchKeyOf(item("ARM", { m: "us" }), lynch)).toBe(
+      researchKeysOf({ market: "us", code: "ARM" }).find((k) => lynch[k]),
+    );
   });
 });
 

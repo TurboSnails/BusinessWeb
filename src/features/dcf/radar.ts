@@ -4,6 +4,7 @@
 // 规则固定、可复核，只做研究短名单，不是买卖建议；缺数据就排除并写明原因，不补数。
 import { autoDcfKey, type AutoDcf } from "./autoDcf.ts";
 import type { PrefillItem } from "./autofill.ts";
+import { researchKeysOf } from "../candidates/identity.ts";
 
 /** 规则版本：信号台账按版本解读雷达列（第 1 版为“DCF + 历史 + 同行”的加分信号数） */
 export const RADAR_VERSION = 2;
@@ -95,10 +96,9 @@ const fin = (v: unknown): v is number => typeof v === "number" && Number.isFinit
 const moatItem = (l: RadarLynch, name: string) => l.m?.i.find((x) => x[0] === name);
 const pctTxt = (v: number) => `${v >= 0 ? "+" : ""}${Math.round(v)}%`;
 
-/** 林奇键：预填库的美股可能在 lynch.json 里记为 us / adr / ndx */
+/** 林奇键：lynch.json 仍是研究池旧键；与候选身份同一套 researchKeysOf，不再在雷达里手写 us/adr/ndx 回退 */
 export function lynchKeyOf(item: PrefillItem, lynch: Record<string, RadarLynch>): string | null {
-  const keys = item.m === "us" ? [`us:${item.c}`, `adr:${item.c}`, `ndx:${item.c}`] : [`${item.m}:${item.c}`];
-  return keys.find((k) => lynch[k]) ?? null;
+  return researchKeysOf({ market: item.m, code: item.c }).find((k) => lynch[k]) ?? null;
 }
 
 /** 强周期：人工复核的 cyclical 布尔优先，否则看生成器的行业标记（与 lynch-classify isCyclical 同序） */

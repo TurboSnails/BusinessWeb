@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import CandidatePool from './CandidatePool'
 import { useCandidates } from '../features/candidates/useCandidates'
 import type { Company } from '../data/companies'
+import { addLocalDays, COOLING_DAYS } from '../features/candidates/cooling'
+import { localDay } from '../utils/date'
 
 const TOKEN = 't'.repeat(32)
 const company = (code: string, market: Company['market'] = 'us'): Company => ({ code, name: `公司${code}`, market, sector: 's', batch: 'b', rating: '观察', headline: `结论${code}`, metrics: [], thesis: [], risk: [], next: [], asOf: '' })
@@ -243,12 +245,18 @@ describe('决策记录', () => {
     fireEvent.change(screen.getByLabelText(/什么情况说明我错了/), { target: { value: '毛利率同比下降 5 个百分点以上' } })
     fireEvent.change(screen.getByLabelText(/下次检查日/), { target: { value: '2027-04-30' } })
     fireEvent.change(screen.getByLabelText('这次的决定'), { target: { value: 'buy' } })
+    // 冷静期默认开启：没先记「准备买入」直接记买入，要写跳过理由
+    expect(screen.getByText(/还没有记「准备买入」/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '保存' }))
+    expect(dialog.isConnected).toBe(true)
+    expect(screen.getByRole('alert').textContent).toContain('跳过冷静期要写一句理由')
+    fireEvent.change(screen.getByLabelText(/跳过冷静期的理由/), { target: { value: '已研究半年，按计划补足仓位' } })
     fireEvent.click(screen.getByRole('button', { name: '保存' }))
     expect(dialog.isConnected).toBe(false)
     expect(screen.getByText('下次检查 2027-04-30')).toBeTruthy()
     expect(screen.getByText('买入')).toBeTruthy()
     const saved = JSON.parse(localStorage.getItem('rn-candidates') ?? '[]')
-    expect(saved[0].decisions[0]).toMatchObject({ action: 'buy', why: '续约稳定，现金回款与利润匹配', nextCheck: '2027-04-30', snapshot: { rating: '观察' } })
+    expect(saved[0].decisions[0]).toMatchObject({ action: 'buy', why: '续约稳定，现金回款与利润匹配', nextCheck: '2027-04-30', snapshot: { rating: '观察' }, checklist: [], coolingSkip: '已研究半年，按计划补足仓位' })
 
     // 更新：沿用上一版内容，保存为第二个版本，旧版本保留
     fireEvent.click(screen.getByRole('button', { name: '查看与更新决策记录 A' }))
@@ -263,6 +271,83 @@ describe('决策记录', () => {
     expect(order()).toEqual(['A'])
     fireEvent.click(screen.getByRole('button', { name: '确认移除' }))
     expect(order()).toEqual([])
+  })
+
+  const fill = (): void => {
+    fireEvent.change(screen.getByLabelText(/我为什么买/), { target: { value: '续约稳定' } })
+    fireEvent.change(screen.getByLabelText(/什么情况说明我错了/), { target: { value: '毛利下滑' } })
+    fireEvent.change(screen.getByLabelText(/下次检查日/), { target: { value: '2099-04-30' } })
+  }
+  const decisionsOf = (n = 0): Record<string, unknown>[] => JSON.parse(localStorage.getItem('rn-candidates') ?? '[]')[n].decisions
+  const daysAgo = (n: number): string => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString() }
+  const seedPlan = (at: string): void => localStorage.setItem('rn-candidates', JSON.stringify([{ market: 'us', code: 'A', addedAt: '2026-10-02T00:00:00.000Z', decisions: [{ at, action: 'plan-buy', why: '续约稳定', wrong: '毛利下滑', nextCheck: '2099-01-01', checklist: ['why'] }] }]))
+
+  it('记「准备买入」时填检查单，保存后候选行显示冷静期剩余天数；冷静期内改记买入要写理由', () => {
+    render(<Harness />)
+    fireEvent.click(screen.getByText('add-A'))
+    fireEvent.click(screen.getByRole('button', { name: '写决策记录 A' }))
+    fill()
+    fireEvent.change(screen.getByLabelText('这次的决定'), { target: { value: 'plan-buy' } })
+    const readyOn = addLocalDays(localDay(), COOLING_DAYS)
+    expect(screen.getByText(`保存后开始 ${COOLING_DAYS} 天冷静期：${readyOn} 起才可以记「买入」。`)).toBeTruthy()
+    expect(screen.getByRole('link', { name: '「我的计划」仓位控制建议' }).getAttribute('href')).toBe('/invest/my-plan#ip-sizing-title')
+    fireEvent.click(screen.getByLabelText(/买入理由能用一句话写出来/))
+    fireEvent.click(screen.getByLabelText(/卖出 \/ 认错的条件已经写下来/))
+    expect(screen.getByText(/已确认 2\/5/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '保存' }))
+    expect(decisionsOf()[0]).toMatchObject({ action: 'plan-buy', checklist: ['why', 'exit'] })
+    expect(decisionsOf()[0]).not.toHaveProperty('coolingSkip')
+    expect(screen.getByText(`冷静期：还剩 ${COOLING_DAYS} 天（${readyOn} 起可执行）`)).toBeTruthy()
+
+    // 再打开：默认仍是准备买入（不会无意中结束冷静期），检查单沿用上一版
+    fireEvent.click(screen.getByRole('button', { name: '查看与更新决策记录 A' }))
+    expect((screen.getByLabelText('这次的决定') as HTMLSelectElement).value).toBe('plan-buy')
+    expect((screen.getByLabelText(/买入理由能用一句话写出来/) as HTMLInputElement).checked).toBe(true)
+    expect(screen.getByText(/已确认 2\/5；未确认/)).toBeTruthy() // 历史版本里显示检查单
+    fireEvent.change(screen.getByLabelText(/下次检查日/), { target: { value: '2099-05-31' } })
+    fireEvent.change(screen.getByLabelText('这次的决定'), { target: { value: 'buy' } })
+    expect(screen.getAllByText(`冷静期：还剩 ${COOLING_DAYS} 天（${readyOn} 起可执行）`).length).toBeGreaterThan(0)
+    fireEvent.change(screen.getByLabelText(/跳过冷静期的理由/), { target: { value: ' ' } })
+    fireEvent.click(screen.getByRole('button', { name: '保存为新版本' }))
+    expect(decisionsOf()).toHaveLength(1)
+    fireEvent.change(screen.getByLabelText(/跳过冷静期的理由/), { target: { value: '财报后已复核' } })
+    fireEvent.click(screen.getByRole('button', { name: '保存为新版本' }))
+    expect(decisionsOf()[1]).toMatchObject({ action: 'buy', coolingSkip: '财报后已复核', checklist: ['why', 'exit'] })
+    expect(screen.queryByText(/冷静期：还剩/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '查看与更新决策记录 A' }))
+    expect(screen.getByText('跳过冷静期')).toBeTruthy()
+    expect(screen.getByText('财报后已复核')).toBeTruthy()
+  })
+
+  it('冷静期满了可以直接记买入，不要求理由', () => {
+    seedPlan(daysAgo(COOLING_DAYS + 1))
+    render(<Harness />)
+    expect(screen.getByText(/^冷静期已满（\d{4}-\d{2}-\d{2} 起可执行）$/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '查看与更新决策记录 A' }))
+    fill()
+    fireEvent.change(screen.getByLabelText('这次的决定'), { target: { value: 'buy' } })
+    expect(screen.queryByLabelText(/跳过冷静期的理由/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '保存为新版本' }))
+    expect(decisionsOf()[1]).toMatchObject({ action: 'buy' })
+    expect(decisionsOf()[1]).not.toHaveProperty('coolingSkip')
+  })
+
+  it('冷静期默认开启，可在候选池关掉（只存本机），关掉后直接记买入', () => {
+    seedPlan(new Date().toISOString())
+    render(<Harness />)
+    const pref = screen.getByLabelText(`买入前冷静期 ${COOLING_DAYS} 天`) as HTMLInputElement
+    expect(pref.checked).toBe(true)
+    expect(screen.getByText(/冷静期：还剩/)).toBeTruthy()
+    fireEvent.click(pref)
+    expect(localStorage.getItem('rn-candidates-cooling')).toBe('off')
+    expect(screen.queryByText(/冷静期：还剩/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '查看与更新决策记录 A' }))
+    fireEvent.change(screen.getByLabelText(/下次检查日/), { target: { value: '2099-04-30' } })
+    fireEvent.change(screen.getByLabelText('这次的决定'), { target: { value: 'buy' } })
+    expect(screen.queryByLabelText(/跳过冷静期的理由/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: '保存为新版本' }))
+    expect(decisionsOf()[1]).toMatchObject({ action: 'buy' })
+    expect(decisionsOf()[1]).not.toHaveProperty('coolingSkip')
   })
 
   it('下次检查日已到时标出待复查', () => {
@@ -409,6 +494,14 @@ describe('手机摘要（≤640px）', () => {
     fireEvent.click(screen.getByRole('button', { name: '保存' }))
     expect(JSON.parse(localStorage.getItem('rn-candidates') as string)[0].decisions).toHaveLength(1)
     expect(screen.getByText('下次复查 2099-01-31')).toBeTruthy()
+  })
+
+  it('窄屏摘要里也显示冷静期剩余天数', () => {
+    stubNarrow(true)
+    localStorage.setItem('rn-candidates', JSON.stringify([{ market: 'us', code: 'A', addedAt: '2026-10-02T00:00:00.000Z', decisions: [{ at: new Date().toISOString(), action: 'plan-buy', why: '续约稳定', wrong: '毛利下滑', nextCheck: '2099-01-01' }] }]))
+    render(<Harness />)
+    expect(screen.getByText('准备买入')).toBeTruthy()
+    expect(screen.getByText(`冷静期：还剩 ${COOLING_DAYS} 天（${addLocalDays(localDay(), COOLING_DAYS)} 起可执行）`)).toBeTruthy()
   })
 
   it('宽屏仍是表格', () => {

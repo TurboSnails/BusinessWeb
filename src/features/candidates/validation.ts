@@ -39,8 +39,9 @@ export interface CandidateAlertRule {
 }
 
 // ── 统一决策记录（《正念投资》第37章 37.4）：只追加不覆盖，每次观察/暂缓/买入/调整/卖出都是一个新版本 ──
-export type DecisionAction = 'watch' | 'hold' | 'buy' | 'adjust' | 'sell'
-export const DECISION_ACTIONS: Record<DecisionAction, string> = { watch: '观察', hold: '暂缓', buy: '买入', adjust: '调整', sell: '卖出' }
+// 'plan-buy'（准备买入，2026-12-02）：冷静期从这条记录的本地日期算起，满 3 天后再记「买入」，提前记需写跳过理由（见 cooling.ts）
+export type DecisionAction = 'watch' | 'hold' | 'plan-buy' | 'buy' | 'adjust' | 'sell'
+export const DECISION_ACTIONS: Record<DecisionAction, string> = { watch: '观察', hold: '暂缓', 'plan-buy': '准备买入', buy: '买入', adjust: '调整', sell: '卖出' }
 export type DecisionType = 'value' | 'growth' | 'turnaround'
 export const DECISION_TYPES: Record<DecisionType, string> = { value: '价值回归', growth: '快速增长', turnaround: '困境反转' }
 /** 记录当时自动带上的依据，复盘时看「当时到底依据的是什么」 */
@@ -61,11 +62,27 @@ export type DecisionRecord = {
   exit?: string // 退出：证伪条件、估值条件、重新评估时点
   result?: string // 结果：比较基准、预计成本 / 实际成本、收益、回撤与耗时
   snapshot?: DecisionSnapshot
+  // 交易前检查单与冷静期（可选字段，2026-12-02，schemaVersion 仍为 2；旧数据没有这两个字段照常有效）
+  /** 记录时勾选确认过的交易前检查项（PRE_TRADE_CHECKS 的 id） */
+  checklist?: PreTradeCheckId[]
+  /** 冷静期未满（或没有先记「准备买入」）就记「买入」时写下的跳过理由 */
+  coolingSkip?: string
 }
+/** 交易前检查单：只是自问，不是买卖指令。id 一经写入数据就不再改名（旧记录要能通过校验） */
+export const PRE_TRADE_CHECKS = [
+  { id: 'why', text: '买入理由能用一句话写出来（经营上的，不是「在涨」）' },
+  { id: 'drop30', text: '想过买入后跌 30% 自己打算怎么做' },
+  { id: 'position', text: '买入后仓位仍在计划的上限内' },
+  { id: 'chase', text: '不是因为最近大涨才想买' },
+  { id: 'exit', text: '卖出 / 认错的条件已经写下来' },
+] as const
+export type PreTradeCheckId = typeof PRE_TRADE_CHECKS[number]['id']
+const CHECK_IDS = new Set<string>(PRE_TRADE_CHECKS.map(c => c.id))
+export const MAX_COOLING_SKIP = 200
 export const MAX_DECISIONS = 30
 export const MAX_DECISION_TEXT = 1000
 const DECISION_TEXT = ['why', 'wrong', 'funds', 'evidence', 'valuation', 'position', 'exit', 'result'] as const
-const DECISION_KEYS = new Set<string>(['at', 'action', 'nextCheck', 'type', 'cyclical', 'snapshot', ...DECISION_TEXT])
+const DECISION_KEYS = new Set<string>(['at', 'action', 'nextCheck', 'type', 'cyclical', 'snapshot', 'checklist', 'coolingSkip', ...DECISION_TEXT])
 const SNAPSHOT_KEYS = new Set(['rating', 'price', 'priceDate', 'dcfPrice', 'dcfCurrency', 'dcfMos', 'dcfDate'])
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const validDay = (v: unknown): boolean => typeof v === 'string' && DAY.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`))
@@ -91,6 +108,14 @@ export function validDecisionRecord(value: unknown): value is DecisionRecord {
     && (value.type === undefined || (typeof value.type === 'string' && Object.hasOwn(DECISION_TYPES, value.type)))
     && (value.cyclical === undefined || typeof value.cyclical === 'boolean')
     && (value.snapshot === undefined || validSnapshot(value.snapshot))
+    && (value.checklist === undefined || validChecklist(value.checklist))
+    && (value.coolingSkip === undefined || (typeof value.coolingSkip === 'string' && value.coolingSkip.trim().length > 0 && value.coolingSkip.length <= MAX_COOLING_SKIP))
+}
+
+/** 检查单：已知 id、不重复（空数组表示一项都没勾，也合法） */
+function validChecklist(value: unknown): boolean {
+  return Array.isArray(value) && value.length <= CHECK_IDS.size
+    && value.every(v => typeof v === 'string' && CHECK_IDS.has(v)) && new Set(value).size === value.length
 }
 
 /** 版本按记录时间先后排列，最多 max 条（v1 为 MAX_DECISIONS；v2 合并重复后可到 MAX_MERGED_DECISIONS） */

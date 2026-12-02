@@ -20,6 +20,7 @@ import { getPlanRepository } from '../features/investment-plan/repository'
 import { selectPlanStatus } from '../features/investment-plan/selectors'
 import { equityShareLine, selectEquityShare } from '../features/investment-plan/equityShare'
 import { usePlan } from '../features/investment-plan/usePlan'
+import ThreeMarketVotesHint from '../features/macro-posture/ThreeMarketVotesHint'
 import { PRIVACY_LOCAL, PRIVACY_OWNER_SYNCED, writeReasonLabel } from '../features/investment-plan/uiLabels'
 import '../styles/investment-plan.css'
 
@@ -406,6 +407,7 @@ export default function MyPlan(): JSX.Element {
                     </p>
                   )
                 })()}
+                <ThreeMarketVotesHint />
                 {!snapshot.document.wizard.completed && (
                   <div className="ip-actions">
                     <button type="button" className="tool-btn ip-btn" onClick={() => setMode('wizard')}>

@@ -8,6 +8,7 @@ import { DECISION_ACTIONS, MAX_NOTE } from '../features/candidates/validation'
 import type { CandidateAlertRule, CandidateItem, DecisionRecord, DecisionSnapshot } from '../features/candidates/validation'
 import { isReviewDue, latestDecision } from '../features/candidates/store'
 import { lookupByResearchKey } from '../features/candidates/identity'
+import { COOLING_DAYS, coolingStatus, coolingText, loadCoolingEnabled, saveCoolingEnabled } from '../features/candidates/cooling'
 import DecisionDialog, { localDay } from './DecisionDialog'
 import { autoDcfOf, comprehensiveValuationLink, dcfOf, MARKET_LABEL, dcfLink, gridLink, toolProgress, valuationLink, venueOf, type ToolProgress, type ToolSources } from '../features/candidates/links'
 import { anchorOptions, DIRECTION_TEXT, pickObservation, priceObservations, SKIP_TEXT, VENUE_CURRENCY, type AnchorOption, type PriceAlertEvaluation, type PriceObservation } from '../features/candidates/priceAlert'
@@ -136,25 +137,31 @@ function AlertCell({ item, state, onOpen }: { item: CandidateItem; state?: Price
   )
 }
 
+/** 处在「准备买入」时的冷静期说明；冷静期关闭或不在准备买入时为空 */
+const coolingLine = (item: CandidateItem, cooling: boolean): string => (cooling && latestDecision(item)?.action === 'plan-buy' ? coolingText(coolingStatus(item.decisions)) : '')
+
 /** 决策记录列：最新动作与下次检查日，到期标出待复查 */
-function DecisionCell({ item, today, onOpen }: { item: CandidateItem; today: string; onOpen: () => void }): JSX.Element {
+function DecisionCell({ item, today, cooling, onOpen }: { item: CandidateItem; today: string; cooling: boolean; onOpen: () => void }): JSX.Element {
   const latest = latestDecision(item)
   if (!latest) return <button type="button" className="tool-btn" onClick={onOpen} aria-label={`写决策记录 ${item.code}`}>写决策记录</button>
   const due = isReviewDue(item, today)
+  const calm = coolingLine(item, cooling)
   return (
     <div className="cand-decision">
       <span><Badge tone="accent">{DECISION_ACTIONS[latest.action]}</Badge>{due && <Badge tone="warm">待复查</Badge>}</span>
       <small className={due ? 'is-due' : undefined}>下次检查 {latest.nextCheck}</small>
+      {calm && <small className="cand-cooling">{calm}</small>}
       <button type="button" className="tool-btn" onClick={onOpen} aria-label={`查看与更新决策记录 ${item.code}`}>{due ? '复查' : '更新'} · {item.decisions?.length}</button>
     </div>
   )
 }
 
 /** 手机摘要里的「下次复查 + 原因」：没有决策记录时提示先写一条 */
-function ReviewSummary({ item, today }: { item: CandidateItem; today: string }): JSX.Element {
+function ReviewSummary({ item, today, cooling }: { item: CandidateItem; today: string; cooling: boolean }): JSX.Element {
   const latest = latestDecision(item)
   if (!latest) return <p className="cand-m-review cand-m-review--empty">还没有决策记录：写下为什么买、什么情况说明错了、下次检查日。</p>
   const due = isReviewDue(item, today)
+  const calm = coolingLine(item, cooling)
   return (
     <div className="cand-m-review">
       <p className="cand-m-review__line">
@@ -163,6 +170,7 @@ function ReviewSummary({ item, today }: { item: CandidateItem; today: string }):
         <span className={due ? 'is-due' : undefined}>下次复查 {latest.nextCheck}</span>
       </p>
       <p className="cand-m-review__why"><span>原因</span>{latest.why}</p>
+      {calm && <p className="cand-m-review__cooling cand-cooling">{calm}</p>}
     </div>
   )
 }
@@ -178,6 +186,8 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
   const [alerting, setAlerting] = useState<string | null>(null)
   const [confirmRemove, setConfirmRemove] = useState<string | null>(null)
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set())
+  const [cooling, setCooling] = useState(loadCoolingEnabled)
+  const changeCooling = (on: boolean): void => { setCooling(on); saveCoolingEnabled(on) }
   const narrow = useNarrow()
   const today = localDay()
   const recordCount = items.reduce((n, i) => n + (i.decisions?.length ?? 0), 0)
@@ -289,6 +299,9 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
       <div className="ui-cluster rn-filters">
         {syncStatus}
         <DcfFilterChips value={dcfF} onChange={setDcfF} className="ui-cluster" />
+        <label className="cand-cooling-pref" title="只在这台设备生效；关闭后记「买入」不再要求先过冷静期">
+          <input type="checkbox" checked={cooling} onChange={e => changeCooling(e.target.checked)} /> 买入前冷静期 {COOLING_DAYS} 天
+        </label>
         <span className="rn-spacer" />
         <button type="button" className="tool-btn" onClick={exportJson}>⬇ 导出 JSON</button>
         {confirmClear ? (
@@ -320,7 +333,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
                   <small>{MARKET_LABEL[groupOf(i)]} · {d.rating}</small>
                 </div>
               </div>
-              <ReviewSummary item={i} today={today} />
+              <ReviewSummary item={i} today={today} cooling={cooling} />
               <div className="cand-m-actions">
                 <button type="button" className={due || !latest ? 'tool-btn tool-btn--primary' : 'tool-btn'} onClick={() => setEditing(key)}
                   aria-label={latest ? `${due ? '写复查' : '更新决策记录'} ${i.code}` : `写决策记录 ${i.code}`}>
@@ -384,7 +397,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
                     <small>{MARKET_LABEL[groupOf(i)]} · <Link to={`/research-notes/company/${groupOf(i)}/${encodeURIComponent(i.code)}/notes`} className="rn-link">研究笔记</Link></small>
                   </td>
                   <td className="cand-decision-cell">
-                    <DecisionCell item={i} today={today} onOpen={() => setEditing(`${i.market}:${i.code}`)} />
+                    <DecisionCell item={i} today={today} cooling={cooling} onOpen={() => setEditing(`${i.market}:${i.code}`)} />
                     {onAlert && <AlertCell item={i} state={alertStates?.get(`${i.market}:${i.code}`)} onOpen={() => setAlerting(`${i.market}:${i.code}`)} />}
                   </td>
                   <td className="rn-wide"><NoteEditor key={`${i.note ?? ''}`} code={i.code} value={i.note ?? ''} onSave={text => onNote(i, text)} /></td>
@@ -406,7 +419,7 @@ export default function CandidatePool({ items, companies, companiesLoading = fal
         const company = companyOf(item)
         const ctx = onAlert ? alertContext(item, company, tools, today) : null
         return <DecisionDialog key={editing ?? ''} open onClose={() => setEditing(null)} name={`${d.name || item.code} ${item.code}`} records={item.decisions ?? []}
-          snapshot={snapshotOf(company, d.rating, toolProgress(item.market, item.code, tools))} onSave={record => onDecision(item, record)}
+          snapshot={snapshotOf(company, d.rating, toolProgress(item.market, item.code, tools))} onSave={record => onDecision(item, record)} cooling={cooling}
           alert={ctx && onAlert ? { option: ctx.anchors[0], price: ctx.price, currency: ctx.currency, today, hasRule: !!item.alert, onSet: rule => onAlert(item, rule) } : undefined} />
       })()}
       {(() => {

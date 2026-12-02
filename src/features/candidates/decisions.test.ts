@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { addDecision, isReviewDue, latestDecision, removeCandidate, toggleCandidate } from './store'
-import { MAX_DECISIONS, validCandidatesPayload, validDecisionRecord } from './validation'
+import { MAX_COOLING_SKIP, MAX_DECISIONS, validCandidatesPayload, validCandidatesPayloadV2, validDecisionRecord } from './validation'
+import { parseCandidatesPayload } from './migrate'
 import type { CandidateItem, DecisionRecord } from './validation'
 
 const record = (over: Partial<DecisionRecord> = {}): DecisionRecord => ({
@@ -29,6 +30,31 @@ describe('决策记录校验', () => {
     expect(validCandidatesPayload({ schemaVersion: 1, items: [item({ decisions: [later, record()] })] })).toBe(false)
     expect(validCandidatesPayload({ schemaVersion: 1, items: [item({ decisions: [] })] })).toBe(false)
     expect(validCandidatesPayload({ schemaVersion: 1, items: [item({ decisions: Array.from({ length: MAX_DECISIONS + 1 }, () => record()) })] })).toBe(false)
+  })
+})
+
+describe('交易前检查单与冷静期字段（可选，schemaVersion 不变）', () => {
+  it('准备买入、检查单与跳过理由可选；旧记录没有这些字段照常有效', () => {
+    expect(validDecisionRecord(record({ action: 'plan-buy', checklist: ['why', 'drop30'] }))).toBe(true)
+    expect(validDecisionRecord(record({ action: 'buy', checklist: [], coolingSkip: '财报后已复核，价格进入区间' }))).toBe(true)
+    expect(validDecisionRecord(record())).toBe(true)
+  })
+  it('拒绝未知检查项、重复项、空白或过长的跳过理由', () => {
+    expect(validDecisionRecord({ ...record(), checklist: ['nope'] })).toBe(false)
+    expect(validDecisionRecord(record({ checklist: ['why', 'why'] }))).toBe(false)
+    expect(validDecisionRecord({ ...record(), checklist: 'why' })).toBe(false)
+    expect(validDecisionRecord(record({ coolingSkip: '   ' }))).toBe(false)
+    expect(validDecisionRecord(record({ coolingSkip: 'x'.repeat(MAX_COOLING_SKIP + 1) }))).toBe(false)
+  })
+  it('v2 载荷带新字段仍有效，解析与合并重复条目都原样保留', () => {
+    const plan = record({ action: 'plan-buy', checklist: ['why'] })
+    const buy = record({ at: '2026-10-21T08:00:00.000Z', action: 'buy', checklist: ['why', 'exit'], coolingSkip: '已复核' })
+    const payload = { schemaVersion: 2, items: [item({ decisions: [plan, buy] })] }
+    expect(validCandidatesPayloadV2(payload)).toBe(true)
+    expect(parseCandidatesPayload(payload)?.items[0].decisions).toEqual([plan, buy])
+    // v1 旧客户端写入、同一证券两条（us / ndx）时，升级合并后决策记录里的新字段不丢
+    const v1 = { schemaVersion: 1, items: [item({ decisions: [plan] }), item({ market: 'ndx', decisions: [buy] })] }
+    expect(parseCandidatesPayload(v1)?.items[0].decisions).toEqual([plan, buy])
   })
 })
 

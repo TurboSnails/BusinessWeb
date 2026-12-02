@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import { loadDataJson } from '../../../utils/dataJson'
 import type { CompanyIndexEntry } from '../../../data/siteMap'
+import { researchKeysOf } from '../../candidates/identity'
 import {
   CURRENCY_LABEL,
   MARKET_LABEL,
@@ -64,9 +65,8 @@ async function loadSectorLookup(): Promise<SectorLookup> {
   const map = new Map<string, string>()
   for (const e of data.items ?? []) {
     if (!e.s) continue
-    map.set(`${e.m}:${e.c}`, e.s)
-    // 纳指 / 美股非标普分组的公司，研究持仓按交易地记成 us:代码，也要查得到
-    if ((e.m === 'ndx' || e.m === 'adr') && !map.has(`us:${e.c}`)) map.set(`us:${e.c}`, e.s)
+    // 与候选身份同一套键：研究持仓记 us:代码时，也能命中 ndx/adr 分组的行业
+    for (const k of researchKeysOf({ market: e.m, code: e.c })) if (!map.has(k)) map.set(k, e.s)
   }
   return map
 }

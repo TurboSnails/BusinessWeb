@@ -108,7 +108,7 @@ export function companySignals(input: SignalInput): SignalSummary {
   const conflicts: string[] = []
   if (positive.length && negative.length) conflicts.push(`${positive.join('、')}偏积极，而${negative.join('、')}偏谨慎：先弄清是模型假设、数据时点还是研究结论不同，再决定是否行动。`)
   const bucket = ratingBucket(input.rating)
-  if (d && (d.action === 'buy' || d.action === 'adjust') && bucket === '回避') conflicts.push(`你最近的决策是「${DECISION_ACTIONS[d.action]}」，但最新研究评级为回避：按决策记录复查证伪条件。`)
+  if (d && (d.action === 'buy' || d.action === 'plan-buy' || d.action === 'adjust') && bucket === '回避') conflicts.push(`你最近的决策是「${DECISION_ACTIONS[d.action]}」，但最新研究评级为回避：按决策记录复查证伪条件。`)
 
   const notes: string[] = []
   if (input.priceStale) notes.push(`价格锚点${input.priceDate ? ` ${input.priceDate}` : ''}已过期，情景比较仍按旧价；本人 DCF 不据此产生当前方向。`)

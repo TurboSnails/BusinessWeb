@@ -499,6 +499,93 @@
   white-space: pre-wrap;
 }
 
+/* 交易前检查单与冷静期（6.4 遗留，2026-12-02） */
+.decision-pretrade {
+  display: grid;
+  gap: 4px;
+  margin: var(--space-3) 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.decision-pretrade legend {
+  padding: 0 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.decision-pretrade__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.decision-pretrade__item input {
+  flex: none;
+  margin-top: 0.3em;
+}
+
+.decision-pretrade__sum {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.decision-cooling {
+  margin: var(--space-3) 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.decision-cooling.is-blocked {
+  border-left: 3px solid var(--accent-warm);
+  background: var(--accent-warm-soft);
+  color: var(--warm-ink);
+}
+
+.decision-cooling.is-blocked > p {
+  margin: 0 0 var(--space-2);
+}
+
+.decision-cooling.is-blocked .tool-btn {
+  margin-left: 6px;
+}
+
+.decision-cooling.is-blocked .ui-field {
+  color: var(--text-primary);
+}
+
+.cand-decision small.cand-cooling,
+.cand-m-review p.cand-cooling {
+  color: var(--warm-ink);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cand-cooling-pref {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
 @media (max-width: 640px) {
   .decision-dialog .ui-form-grid {
     grid-template-columns: minmax(0, 1fr);

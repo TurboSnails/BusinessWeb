@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { loadCompanyValuations, type CompanyValuation } from '../features/company-valuation/model'
+import { researchKeysOf } from '../features/candidates/identity'
 import { loadCompanyShard } from './companyShard'
 import { parseCompanyListPayload, type ListCompany } from './companyList'
 import { DataJsonError, loadDataJson } from '../utils/dataJson'
@@ -372,9 +373,12 @@ export interface LynchInfo {
   classificationNote?: string | null // 规则重算时的变更说明
   m: { s: number; n: number; l: string; i: [string, boolean | null, string][] } | null
 }
-/** 林奇数据键：market:code；纳指页签手工新增的公司（market 为 ndx）为美股上市，回退查 us: / adr: 键 */
-export const lynchKeysOf = (c: { market: Market; code: string }): string[] =>
-  c.market === 'ndx' ? [`ndx:${c.code}`, `us:${c.code}`, `adr:${c.code}`] : [`${c.market}:${c.code}`]
+/**
+ * 林奇数据键：lynch.json 仍按研究池旧键 market:code。
+ * 不再各自猜 us/ndx/adr：与候选身份同一套 researchKeysOf（security-id 主键规则）——
+ * 美股三个分组互通，港股补 5 位写法。
+ */
+export const lynchKeysOf = (c: { market: Market; code: string }): string[] => researchKeysOf(c)
 export const lynchFor = (lynch: Record<string, LynchInfo>, c: { market: Market; code: string }): LynchInfo | undefined => {
   for (const key of lynchKeysOf(c)) if (lynch[key]) return lynch[key]
   return undefined
