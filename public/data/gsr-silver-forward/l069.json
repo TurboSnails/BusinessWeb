@@ -4,11 +4,11 @@
     {
       "id": "yahoo-chart",
       "url": "https://query2.finance.yahoo.com/v8/finance/chart/",
-      "fetchedAt": "2026-12-01T11:31:53.954Z"
+      "fetchedAt": "2026-12-02T11:30:14.960Z"
     }
   ],
-  "asOf": "2026-11-30",
-  "generatedAt": "2026-12-01T11:31:53.954Z",
+  "asOf": "2026-12-01",
+  "generatedAt": "2026-12-02T11:30:14.960Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -25,7 +25,23 @@
   "since": "2026-12-01",
   "rule": "金银比（GC=F ÷ SI=F）在最近 2,520 个读数的最高 10% 且 VIX ≥ 30，首次成立的次个交易日收盘买入 SLV，固定持有两个月后收盘卖出、换回标普 500；对照同日买卖 SPY。买卖各扣 0.1%。",
   "active": false,
-  "latest": null,
-  "readings": [],
+  "latest": [
+    "2026-12-01",
+    19.26,
+    84.76,
+    0.6397,
+    0,
+    0
+  ],
+  "readings": [
+    [
+      "2026-12-01",
+      19.26,
+      84.76,
+      0.6397,
+      0,
+      0
+    ]
+  ],
   "trades": []
 }
