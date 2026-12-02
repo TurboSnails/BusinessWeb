@@ -17,8 +17,8 @@ const tsxIn = (dir: string): string[] =>
     .map(f => join(dir, f))
 
 describe('涨跌色语义：--up/--down 只表示 A 股红涨绿跌', () => {
-  it('脉搏页（美股习惯：绿涨红跌）与监控页不再借用 --up/--down，改用中性颜色名', () => {
-    const files = ['pages/Pulse.tsx', ...tsxIn('components/pulse'), ...tsxIn('components/monitor')]
+  it('脉搏页（美股习惯：绿涨红跌）不再借用 --up/--down，改用中性颜色名', () => {
+    const files = ['pages/Pulse.tsx', ...tsxIn('components/pulse')]
     for (const f of files) {
       const src = read(f)
       expect(src, f).not.toMatch(/var\(--up\)|var\(--down\)/)

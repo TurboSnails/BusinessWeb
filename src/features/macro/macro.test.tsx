@@ -109,12 +109,12 @@ describe('宏观温度页面', () => {
     expect(screen.getByText(/1 项没拉到，沿用快照/)).toBeTruthy()
   })
 
-  it('旧版内容收进方法页签的存档并标注停用', () => {
+  it('方法页签只有阶段与动作、指标说明，旧版存档已删除', async () => {
     renderAt('/monitor')
     fireEvent.click(screen.getByRole('tab', { name: '方法' }))
-    fireEvent.click(screen.getByRole('button', { name: '旧版存档' }))
-    expect(screen.getByRole('note').textContent).toMatch(/已停用/)
-    expect(screen.getByRole('group', { name: '旧版栏目' })).toBeTruthy()
+    const group = await screen.findByRole('group', { name: '方法子栏目' })
+    expect(Array.from(group.querySelectorAll('button')).map(b => b.textContent)).toEqual(['阶段与动作', '指标说明'])
+    expect(screen.queryByRole('button', { name: '旧版存档' })).toBeNull()
   })
 
   it('旧地址 valuation / spread 跳到指数估值页', () => {
@@ -143,7 +143,7 @@ describe('宏观温度页面', () => {
     expect(screen.getByTestId('dest').textContent).toBe('/invest/index-valuation?tab=spread&mkt=us')
   })
 
-  it('旧方法地址 stages / guide / archive 落到方法子项', async () => {
+  it('旧方法地址 stages / guide 落到方法子项，archive 与 m=archive 落到阶段与动作', async () => {
     renderAt('/monitor?tab=stages')
     expect(screen.getByRole('tab', { name: '方法' }).getAttribute('aria-selected')).toBe('true')
     expect(screen.getByRole('button', { name: '阶段与动作' }).getAttribute('aria-pressed')).toBe('true')
@@ -155,9 +155,13 @@ describe('宏观温度页面', () => {
     expect(screen.getByRole('button', { name: '指标说明' }).getAttribute('aria-pressed')).toBe('true')
     expect(await screen.findByText('为什么只看这些')).toBeTruthy()
     cleanup()
-    renderAt('/monitor?tab=archive')
-    expect(screen.getByRole('tab', { name: '方法' }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByRole('button', { name: '旧版存档' }).getAttribute('aria-pressed')).toBe('true')
-    expect(screen.getByRole('note').textContent).toMatch(/已停用/)
+    for (const url of ['/monitor?tab=archive', '/monitor?tab=method&m=archive&old=execution']) {
+      renderAt(url)
+      expect(screen.getByRole('tab', { name: '方法' }).getAttribute('aria-selected')).toBe('true')
+      expect(screen.getByRole('button', { name: '阶段与动作' }).getAttribute('aria-pressed')).toBe('true')
+      expect(screen.queryByRole('button', { name: '旧版存档' })).toBeNull()
+      expect(await screen.findByRole('region', { name: '阶段信号' })).toBeTruthy()
+      cleanup()
+    }
   })
 })

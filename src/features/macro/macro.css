@@ -71,7 +71,6 @@
 .macro-crisis tbody th { white-space: normal; vertical-align: top; line-height: 1.6; color: var(--text-primary); }
 .macro-crisis__current { background: var(--accent-soft); }
 
-.macro-archive-note { margin: 0 0 16px; padding: 10px 14px; border-left: 3px solid var(--text-secondary); border-radius: var(--radius-md); background: var(--bg-secondary); color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; }
 
 /* AI 解读 */
 .macro-ai h3 { display: inline-flex; align-items: center; gap: 6px; }
