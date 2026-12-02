@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { breakEvenWinRate, kellyFraction, oddsFromScenarios, sizePositions, weightsByClass, type SizingInput } from './positionSizing'
+import {
+  breakEvenWinRate,
+  excessOverSuggested,
+  kellyFraction,
+  lynchClassRows,
+  lynchCompare,
+  oddsFromScenarios,
+  sizePositions,
+  weightsByClass,
+  type SizingInput,
+} from './positionSizing'
 
 const row = (over: Partial<SizingInput> & Pick<SizingInput, 'code'>): SizingInput => ({
   theme: over.code,
@@ -129,5 +139,42 @@ describe('weightsByClass', () => {
     expect(out[1].weight).toBeCloseTo(0.11)
     expect(out[1].codes).toEqual(['A', 'C'])
     expect(out[2].weight).toBe(0)
+  })
+})
+
+describe('lynchCompare / lynchClassRows / excessOverSuggested', () => {
+  it('快速增长按不超过 40% 判；稳健/周期按 10–20%；困境反转与无比例不判', () => {
+    expect(lynchCompare('快速增长型', 0.41)).toBe('高于')
+    expect(lynchCompare('快速增长型', 0.35)).toBe('在范围内')
+    expect(lynchCompare('快速增长型', 0)).toBe('在范围内')
+    expect(lynchCompare('稳健型', 0.25)).toBe('高于')
+    expect(lynchCompare('稳健型', 0.15)).toBe('在范围内')
+    expect(lynchCompare('稳健型', 0.05)).toBe('低于')
+    expect(lynchCompare('周期型', 0.1)).toBe('在范围内')
+    expect(lynchCompare('困境反转型', 0.5)).toBe('—')
+    expect(lynchCompare('缓慢增长型', 0.2)).toBe('—')
+    expect(lynchCompare('未分类', 0.1)).toBe('—')
+  })
+
+  it('对照表固定列出六类 + 未分类，带用途与括注名', () => {
+    const rows = lynchClassRows([
+      { code: 'A', cls: '稳健型', weight: 0.15 },
+      { code: 'B', cls: '快速增长型', weight: 0.45 },
+      { code: 'C', cls: null, weight: 0.1 },
+    ])
+    expect(rows.map(r => r.cls)).toEqual(['快速增长型', '稳健型', '周期型', '困境反转型', '缓慢增长型', '资产型', '未分类'])
+    expect(rows[0]).toMatchObject({ label: '快速增长型（快速成长股）', mix: '通常不超过 30–40%', purpose: '获取高额收益', compare: '高于', codes: ['B'] })
+    expect(rows[1]).toMatchObject({ label: '稳健型（稳健成长股）', purpose: '降低组合波动', compare: '在范围内', codes: ['A'] })
+    expect(rows[2]).toMatchObject({ compare: '低于', codes: [], weight: 0 })
+    expect(rows[3]).toMatchObject({ compare: '—', purpose: '寻找低估及反转机会' })
+    expect(rows[5].label).toBe('资产型（隐蔽资产型）')
+    expect(rows[5].mix).toBe('—')
+    expect(rows[6]).toMatchObject({ codes: ['C'], weight: 0.1, compare: '—' })
+  })
+
+  it('超出量 = 当前占比 − 建议上限；没有当前占比排到最后', () => {
+    expect(excessOverSuggested(0.2, 0.1)).toBeCloseTo(0.1)
+    expect(excessOverSuggested(0.05, 0.1)).toBeCloseTo(-0.05)
+    expect(excessOverSuggested(null, 0.1)).toBe(Number.NEGATIVE_INFINITY)
   })
 })

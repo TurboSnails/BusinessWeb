@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "source": [
     {
       "id": "research-archive",
@@ -13,14 +13,17 @@
     }
   ],
   "asOf": "2026-12-01",
-  "generatedAt": "2026-12-01T22:30:40.261Z",
+  "generatedAt": "2026-12-02T11:25:40.796Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "hk",
   "units": {
     "data[].marketRefresh.price": "报价币种（见 marketRefresh.currency）",
     "data[].marketRefresh.priceDate": "YYYY-MM-DD（行情日）",
-    "data[].metrics": "展示文本：数值与单位写在同一字符串里（3.6 待拆成数值字段）",
+    "data[].marketRefresh.priceRef": "{key, closeDate} → companyMarketSnapshot",
+    "data[].marketRefresh.trailingPE|forwardPE": "倍（供应商）；缺失 null",
+    "data[].marketRefresh.low52|high52": "报价币种（见 marketRefresh.currency）；缺失 null",
+    "data[].metrics": "展示文本（含单位）；机读数字看 marketRefresh / scenarios[].price；手工研究散文不硬拆",
     "data[].scenarios[].price": "结构化情景价 {status: ok|missing|text, value: 每股价（区间为下限）|null, high?: 区间上限, currency: CNY|HKD|USD|null, note?: 括注或缺失原因, fmt?: 复现原写法的格式提示}；展示文本见 src/data/scenarioPrice.ts scenarioPriceText"
   },
   "currency": "HKD",
@@ -36,7 +39,7 @@
       "headline": "观察（事实已复核，估值待证）：保留基础经营改善，撤回将报告利润增长直接外推的判断；必须分列IFRS16和英国电讯调整。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；港口吞吐、屈臣氏同店与电讯整合后的持续利润持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -247,7 +250,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00001.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:23.549888+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:23.549888+00:00",
         "priceDate": "2026-12-01",
@@ -257,7 +260,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:03:13 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300222.pdf（PDF物理页1,3；披露13/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00001",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 6.803445,
+        "forwardPE": 9.834087,
+        "low52": 52.55,
+        "high52": 74.4
       }
     },
     {
@@ -270,7 +281,7 @@
       "headline": "观察（事实已复核，估值待证）：盈利改善主要来自结构和成本，不能描述为收入高速增长；处置电厂收益需单列。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；香港管制回报与澳洲零售发电盈利持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -481,7 +492,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00002.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:23.549888+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:23.549888+00:00",
         "priceDate": "2026-12-01",
@@ -491,7 +502,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:26 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0806/2026080600235.pdf（PDF物理页1,17；披露06/08/2026 12:04）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00002",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 18.637442,
+        "forwardPE": 15.904795,
+        "low52": 66.6,
+        "high52": 82.2
       }
     },
     {
@@ -504,7 +523,7 @@
       "headline": "观察（事实已复核，估值待证）：营运及归母口径分开；增长业务的三倍增幅不代表集团可持续利润增速。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；燃气接驳、工商业气量与新业务利润持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -715,7 +734,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00003.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:23.549888+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:23.549888+00:00",
         "priceDate": "2026-12-01",
@@ -725,7 +744,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:02:46 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081800365.pdf（PDF物理页1,3,4；披露18/08/2026 16:31）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00003",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 21.441175,
+        "forwardPE": 20.900229,
+        "low52": 6.4,
+        "high52": 7.76
       }
     },
     {
@@ -738,7 +765,7 @@
       "headline": "观察（事实已复核，估值待证）：纠正普通股与ADS混用风险；RoTE与剔除重大项目利润优先于统一PE。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；香港及亚洲财富收入与普通股资本回报持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -949,7 +976,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00005.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:23.550479+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:23.550479+00:00",
         "priceDate": "2026-12-01",
@@ -959,7 +986,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:15 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0804/2026080400325.pdf（PDF物理页4；披露04/08/2026 12:00）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00005",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.861203,
+        "forwardPE": 8.745436,
+        "low52": 108.6,
+        "high52": 169.7
       }
     },
     {
@@ -972,7 +1007,7 @@
       "headline": "观察（事实已复核，估值待证）：处置利润不能支持383%的持续增长；须估算出售后每年失去的投资收益与再投资回报。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；出售资产回款后的现金再配置持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -1183,7 +1218,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00006.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:23.550479+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:23.550479+00:00",
         "priceDate": "2026-12-01",
@@ -1193,7 +1228,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:03:46 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200404.pdf（PDF物理页1；披露12/08/2026 16:38）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00006",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.8690476,
+        "forwardPE": 21.63737,
+        "low52": 50.35,
+        "high52": 67.5
       }
     },
     {
@@ -1206,7 +1249,7 @@
       "headline": "观察（事实已复核，估值待证）：基础利润仍包含政府收地收益，不等于全部经常盈利；开发、租赁与投资分别估值。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；住宅交付和租赁现金流持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -1417,7 +1460,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00012.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:23.551272+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:23.551272+00:00",
         "priceDate": "2026-12-01",
@@ -1427,7 +1470,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:04 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000729.pdf（PDF物理页1；披露20/08/2026 17:45）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00012",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 21.481482,
+        "forwardPE": 15.430948,
+        "low52": 24.58,
+        "high52": 35.66
       }
     },
     {
@@ -1440,7 +1491,7 @@
       "headline": "观察（事实已复核，估值待证）：修正财年与半年混用；基础利润还要桥接个别减值及售楼时点，不用重估损益解释全部差异。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；香港售楼交付与经常性租金持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -1651,7 +1702,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00016.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:24.874502+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:24.874502+00:00",
         "priceDate": "2026-12-01",
@@ -1661,7 +1712,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的全年；2026-10-07 15:04:00 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0910/2026091000334.pdf（PDF物理页1,33；披露10/09/2026 16:32）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00016",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 14.952639,
+        "forwardPE": 12.588331,
+        "low52": 92.65,
+        "high52": 148.8
       }
     },
     {
@@ -1674,7 +1733,7 @@
       "headline": "观察（事实已复核，估值待证）：半年增长与Q2减速同时保留；博彩赢率归一化后才判断趋势，新增项目不直接等同利润。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；澳门中场客流及银河新增设施变现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -1885,7 +1944,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00027.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.597860+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.597860+00:00",
         "priceDate": "2026-12-01",
@@ -1895,7 +1954,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:05 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200173.pdf（PDF物理页4；披露12/08/2026 12:08）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00027",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 13.639343,
+        "forwardPE": 13.353769,
+        "low52": 28.68,
+        "high52": 44.22
       }
     },
     {
@@ -1908,7 +1975,7 @@
       "headline": "观察（事实已复核，估值待证）：净利翻倍主要是物业结算，经常业务只增长1.3%；铁路回报与地产结算分开。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；铁路客流与沿线物业兑现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -2119,7 +2186,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00066.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.768229+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.768229+00:00",
         "priceDate": "2026-12-01",
@@ -2129,7 +2196,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:01:22 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300228.pdf（PDF物理页1；披露13/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00066",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.710382,
+        "forwardPE": 19.610857,
+        "low52": 29.58,
+        "high52": 37.88
       }
     },
     {
@@ -2142,7 +2217,7 @@
       "headline": "观察（事实已复核，估值待证）：租金上升与净利下降并存，融资及资本化利息是核心桥接，不能用租金增速外推EPS。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；内地高端商场客流与租赁收入持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -2353,7 +2428,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00101.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.768229+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.768229+00:00",
         "priceDate": "2026-12-01",
@@ -2363,7 +2438,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:07 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0731/2026073100175.pdf（PDF物理页3,5；披露31/07/2026 12:02）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00101",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 18.5,
+        "forwardPE": 10.1240425,
+        "low52": 6.02,
+        "high52": 10.3
       }
     },
     {
@@ -2376,7 +2459,7 @@
       "headline": "观察（事实已复核，估值待证）：销量增长须结合单车价格、成本与整合支出；不以新能源渗透率直接证明盈利。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；新能源与海外销量、车型结构持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -2587,7 +2670,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00175.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.768229+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.768229+00:00",
         "priceDate": "2026-12-01",
@@ -2597,7 +2680,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:49 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0817/2026081700257.pdf（PDF物理页2；披露17/08/2026 12:00）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00175",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.49711,
+        "forwardPE": 4.982018,
+        "low52": 12.76,
+        "high52": 25.62
       }
     },
     {
@@ -2610,7 +2701,7 @@
       "headline": "观察（事实已复核，估值待证）：财年截至三月，不能标2026H1；法定增长35.2%与调整增长19.3%分列。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；医药自营及平台服务变现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -2821,7 +2912,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00241.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.768229+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.768229+00:00",
         "priceDate": "2026-12-01",
@@ -2831,7 +2922,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-03-31的全年；2026-10-07 15:03:14 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0514/2026051400755.pdf（PDF物理页1,2；披露14/05/2026 17:41）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00241",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 22.125,
+        "forwardPE": 15.282072,
+        "low52": 2.495,
+        "high52": 7.91
       }
     },
     {
@@ -2844,7 +2943,7 @@
       "headline": "观察（事实已复核，估值待证）：补齐原来缺失的集团数据，不能把集团净利或子公司净利全部归属上市普通股。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；金融子公司分红与资源制造回报持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -3055,7 +3154,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00267.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.768229+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.768229+00:00",
         "priceDate": "2026-12-01",
@@ -3065,7 +3164,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:55 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800259.pdf（PDF物理页9；披露28/08/2026 12:00）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00267",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 5.286325,
+        "forwardPE": 4.5344577,
+        "low52": 10.42,
+        "high52": 13.95
       }
     },
     {
@@ -3078,7 +3185,7 @@
       "headline": "观察（事实已复核，估值待证）：首次转盈需要持续现金验证；AI已是可量化收入变量，但不能外推189%增速。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；云订阅ARR与续费向盈利兑现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -3289,7 +3396,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00268.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.768229+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.768229+00:00",
         "priceDate": "2026-12-01",
@@ -3299,7 +3406,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:57 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0811/2026081100555.pdf（PDF物理页1,2；披露11/08/2026 16:59）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00268",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 97.6875,
+        "forwardPE": 28.166176,
+        "low52": 5.63,
+        "high52": 17.07
       }
     },
     {
@@ -3312,7 +3427,7 @@
       "headline": "观察（事实已复核，估值待证）：AI服务器叙事不能覆盖整体毛利下滑；先核验手机与服务器各自盈利。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；AI服务器和电子制造业务组合持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -3523,7 +3638,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00285.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.768229+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.768229+00:00",
         "priceDate": "2026-12-01",
@@ -3533,7 +3648,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:06 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801217.pdf（PDF物理页7；披露28/08/2026 17:49）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00285",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 17.514017,
+        "forwardPE": 9.000658,
+        "low52": 17.07,
+        "high52": 36.6
       }
     },
     {
@@ -3546,7 +3669,7 @@
       "headline": "观察（事实已复核，估值待证）：生物资产调整前后必须分列；集团净利增长不能替代包装肉营业利润改善。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；包装肉品牌定价与海外盈利持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -3757,7 +3880,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00288.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.768229+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.768229+00:00",
         "priceDate": "2026-12-01",
@@ -3767,7 +3890,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:58 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800497.pdf（PDF物理页1,4；披露28/08/2026 16:33）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00288",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.138298,
+        "forwardPE": 7.6865535,
+        "low52": 6.02,
+        "high52": 10.84
       }
     },
     {
@@ -3780,7 +3911,7 @@
       "headline": "观察（事实已复核，估值待证）：收入微增而归母下降，啤酒结构升级必须抵消白酒与费用拖累才能成立。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；高端啤酒结构与渠道效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -3991,7 +4122,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00291.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.768229+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.768229+00:00",
         "priceDate": "2026-12-01",
@@ -4001,7 +4132,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:03:57 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900245.pdf（PDF物理页2,8；披露19/08/2026 12:18）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00291",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 22.021053,
+        "forwardPE": 10.352182,
+        "low52": 17.87,
+        "high52": 28.4
       }
     },
     {
@@ -4014,7 +4153,7 @@
       "headline": "观察（事实已复核，估值待证）：利润与EPS分母有股份激励桥接；海外自有品牌和工业业务分别检查现金回报。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；海外自有品牌与工业业务利润持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -4225,7 +4364,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00300.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -4235,7 +4374,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:31 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802074.pdf（PDF物理页81,152；披露28/08/2026 19:44）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00300",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 14.3731985,
+        "forwardPE": 13.367078,
+        "low52": 77.65,
+        "high52": 104.5
       }
     },
     {
@@ -4248,7 +4395,7 @@
       "headline": "观察（事实已复核，估值待证）：收入增长而利润下降，需拆运价、成本及船舶投入，低PE不证明中周期便宜。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；箱量与有效运价持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -4459,7 +4606,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00316.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -4469,7 +4616,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:02:54 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701643.pdf（PDF物理页1,4；披露27/08/2026 20:44）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00316",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.177282,
+        "forwardPE": 13.886658,
+        "low52": 117.9,
+        "high52": 178.9
       }
     },
     {
@@ -4482,7 +4637,7 @@
       "headline": "观察（事实已复核，估值待证）：毛利提升是否来自成本周期或产品结构需量价拆分，不能将节省成本无限外推。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；饮料销量与方便面提效持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -4693,7 +4848,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00322.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -4703,7 +4858,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:08 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0811/2026081100317.pdf（PDF物理页2；披露11/08/2026 16:32）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00322",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 15.193182,
+        "forwardPE": 13.508023,
+        "low52": 9.42,
+        "high52": 14.14
       }
     },
     {
@@ -4716,7 +4879,7 @@
       "headline": "观察（事实已复核，估值待证）：保留法定和扣非差异，炼化价差与上游油价方向可能相反，采用分部及中周期估值。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；炼油化工价差与销售网络持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -4927,7 +5090,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00386.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -4937,7 +5100,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:51 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0823/2026082300005.pdf（PDF物理页5；披露23/08/2026 18:04）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00386",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 13.363635,
+        "forwardPE": 9.196202,
+        "low52": 3.98,
+        "high52": 5.7
       }
     },
     {
@@ -4950,7 +5121,7 @@
       "headline": "观察（事实已复核，估值待证）：纠正营业收入与包含投资收益总收入混用；成交与净投资收益分别建模。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；成交额、IPO和衍生品活动持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -5161,7 +5332,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00388.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -5171,7 +5342,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:57 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900464.pdf（PDF物理页2；披露19/08/2026 16:45）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00388",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 23.733162,
+        "forwardPE": 23.719194,
+        "low52": 345.2,
+        "high52": 444.8
       }
     },
     {
@@ -5184,7 +5363,7 @@
       "headline": "观察（事实已复核，估值待证）：订单规模不能替代回款和利润，合同资产与现金转换是估值约束。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；订单兑现及基建回款持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -5395,7 +5574,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00390.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -5405,7 +5584,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:03:45 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802904.pdf（PDF物理页2；披露28/08/2026 21:04）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00390",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 3.5192308,
+        "forwardPE": 2.7505462,
+        "low52": 2.62,
+        "high52": 5.28
       }
     },
     {
@@ -5418,7 +5605,7 @@
       "headline": "观察（事实已复核，估值待证）：持续经营和调整指标分别核验；业务处置后的可比口径不能沿用集团旧TTM。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；先进封装订单交付持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -5629,7 +5816,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00522.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -5639,7 +5826,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:02:36 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0729/2026072900011.pdf（PDF物理页1；披露29/07/2026 06:35）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00522",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 24.640959,
+        "forwardPE": 15.283835,
+        "low52": 73.3,
+        "high52": 244.4
       }
     },
     {
@@ -5652,7 +5847,7 @@
       "headline": "观察（事实已复核，估值待证）：现金与毛利改善值得优先核验；FCF须复核公司定义，不把美国收入直接换成港元EPS。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；专业工具份额与毛利提升持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -5863,7 +6058,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00669.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -5873,7 +6068,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:42 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0804/2026080401404.pdf（PDF物理页1；披露04/08/2026 17:34）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00669",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 25.967741,
+        "forwardPE": 19.996319,
+        "low52": 87.55,
+        "high52": 154.9
       }
     },
     {
@@ -5886,7 +6089,7 @@
       "headline": "观察（事实已复核，估值待证）：交付收入增长未带动EPS，开发利润率和项目回款优先于简单PB折价。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；销售交付和低融资成本持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -6097,7 +6300,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00688.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -6107,7 +6310,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:51 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600217.pdf（PDF物理页2；披露26/08/2026 12:04）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00688",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.097345,
+        "forwardPE": 7.9634833,
+        "low52": 10.42,
+        "high52": 16.7
       }
     },
     {
@@ -6120,7 +6331,7 @@
       "headline": "观察（事实已复核，估值待证）：Q2归属增长0.7%与半年增长10%不同；调整利润、投资收益、回购和AI资本开支必须桥接。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；游戏及营销收入、微信生态变现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -6331,7 +6542,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00700.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -6341,7 +6552,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:01 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200296.pdf（PDF物理页1,2；披露12/08/2026 16:31）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00700",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 11.937244,
+        "forwardPE": 10.488951,
+        "low52": 333,
+        "high52": 639
       }
     },
     {
@@ -6354,7 +6573,7 @@
       "headline": "观察（事实已复核，估值待证）：云网增长不能直接替代集团盈利下降，需要可比口径与资本开支回报解释。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；云网业务和移动宽带变现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -6565,7 +6784,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00728.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -6575,7 +6794,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:34 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000375.pdf（PDF物理页17,21；披露20/08/2026 16:32）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00728",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 12.208333,
+        "forwardPE": 11.208101,
+        "low52": 4.24,
+        "high52": 6.08
       }
     },
     {
@@ -6588,7 +6815,7 @@
       "headline": "观察（事实已复核，估值待证）：收入基本平稳而归属利润下降，算力收入增长不能单独作为盈利上行证据。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；高值连接与算力业务持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -6799,7 +7026,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00762.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -6809,7 +7036,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:20 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081800335.pdf（PDF物理页8；披露18/08/2026 16:31）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00762",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 9.344828,
+        "forwardPE": 7.662768,
+        "low52": 5.11,
+        "high52": 9.21
       }
     },
     {
@@ -6822,7 +7057,7 @@
       "headline": "观察（事实已复核，估值待证）：调整盈利增长与法定期内利润下降分开；服务变现和费用桥接比流水重要。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；低线城市客群与服务变现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -7033,7 +7268,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00780.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -7043,7 +7278,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:59 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400456.pdf（PDF物理页2；披露24/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00780",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.2094026,
+        "forwardPE": 5.0923424,
+        "low52": 8.035,
+        "high52": 25.42
       }
     },
     {
@@ -7056,7 +7299,7 @@
       "headline": "观察（事实已复核，估值待证）：售电收入增长不证明盈利增长；电价、燃料、折旧和减值分别验证。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；火电成本与新能源出力持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -7267,7 +7510,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00836.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -7277,7 +7520,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:32 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600195.pdf（PDF物理页1,2；披露26/08/2026 12:00）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00836",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.8671875,
+        "forwardPE": 8.103878,
+        "low52": 16.59,
+        "high52": 22.16
       }
     },
     {
@@ -7290,7 +7541,7 @@
       "headline": "观察（事实已复核，估值待证）：同期比较含调整前后数据；保留IFRS与CAS微小差异，不混合多个口径形成单一TTM。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；油气产量、销售与成本控制持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -7501,7 +7752,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00857.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -7511,7 +7762,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:00:24 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0830/2026083000017.pdf（PDF物理页3,4；披露30/08/2026 18:07）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00857",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.288794,
+        "forwardPE": 8.13688,
+        "low52": 7.86,
+        "high52": 12.22
       }
     },
     {
@@ -7524,7 +7783,7 @@
       "headline": "观察（事实已复核，估值待证）：报告币种是人民币、交易价是港元；收入下降而净利提升，不能忽视毛利下降及其他收益。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；汽车及建筑玻璃需求与成本持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -7735,7 +7994,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00868.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -7745,7 +8004,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:03:12 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0731/2026073101563.pdf（PDF物理页1,2；披露31/07/2026 19:15）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00868",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.072369,
+        "forwardPE": 7.1979313,
+        "low52": 7.41,
+        "high52": 12.35
       }
     },
     {
@@ -7758,7 +8025,7 @@
       "headline": "观察（事实已复核，估值待证）：售后现金业务不能掩盖新车亏损，先确认库存和返利后再讨论估值修复。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；售后服务现金流与品牌转型持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -7965,7 +8232,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00881.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -7975,7 +8242,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:03:57 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083100409.pdf（PDF物理页1,2；披露31/08/2026 12:01）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00881",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 1.8310397,
+        "low52": 1.56,
+        "high52": 13.03
       }
     },
     {
@@ -7988,7 +8263,7 @@
       "headline": "观察（事实已复核，估值待证）：利润增长同时包含油价和产量，2027情景须独立压力测试低油价及刚性资本投入。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；低成本产量增长持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -8199,7 +8474,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00883.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -8209,7 +8484,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:08 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600422.pdf（PDF物理页1；披露26/08/2026 16:48）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00883",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 6.5766873,
+        "forwardPE": 5.463196,
+        "low52": 19.92,
+        "high52": 30.98
       }
     },
     {
@@ -8222,7 +8505,7 @@
       "headline": "观察（事实已复核，估值待证）：剔除周期顶部PE锚，需求、售价和成本恢复前不能认证成长评级。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；需求及区域价格恢复持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -8433,7 +8716,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00914.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -8443,7 +8726,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:00:19 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601667.pdf（PDF物理页2；披露26/08/2026 21:14）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00914",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 17.80808,
+        "forwardPE": 8.604469,
+        "low52": 15.45,
+        "high52": 27.14
       }
     },
     {
@@ -8456,7 +8747,7 @@
       "headline": "观察（事实已复核，估值待证）：旧页把集团净利增速5.56%用作归母增长；归属增速实际4.62%，普通股EPS亦受资本工具分配影响。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；贷款结构与存款成本改善持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -8675,7 +8966,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00939.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -8685,7 +8976,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:45 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800783.pdf（PDF物理页8,9；披露28/08/2026 16:52）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00939",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 6.8410597,
+        "forwardPE": 6.208725,
+        "low52": 7.37,
+        "high52": 10.73
       }
     },
     {
@@ -8698,7 +8997,7 @@
       "headline": "观察（事实已复核，估值待证）：保留可比口径增长声明，但不能将其替代法定利润；股息安全需资本投入后现金覆盖。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；连接、政企业务和现金分红持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -8909,7 +9208,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00941.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -8919,7 +9218,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:56 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300218.pdf（PDF物理页3,22；披露13/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00941",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 11.62963,
+        "forwardPE": 10.817633,
+        "low52": 75.55,
+        "high52": 88.2
       }
     },
     {
@@ -8932,7 +9239,7 @@
       "headline": "观察（事实已复核，估值待证）：销售与利润下降背景下，经营物业能否覆盖再融资需独立检验，PB折价不等于偿债现金。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；回款与经营物业租金持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -9139,7 +9446,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00960.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -9149,7 +9456,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:25 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800287.pdf（PDF物理页2；披露28/08/2026 12:05）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00960",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 6.7796025,
+        "low52": 3.205,
+        "high52": 10.83
       }
     },
     {
@@ -9162,7 +9477,7 @@
       "headline": "观察（事实已复核，估值待证）：光伏玻璃近盈亏平衡，产量增长若伴随售价下降不能恢复利润；币种及分钱单位需纠正。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；销量和生产成本效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -9373,7 +9688,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00968.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -9383,7 +9698,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:07 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0731/2026073100852.pdf（PDF物理页1；披露31/07/2026 17:20）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00968",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 86,
+        "forwardPE": 11.211785,
+        "low52": 1.615,
+        "high52": 3.73
       }
     },
     {
@@ -9396,7 +9719,7 @@
       "headline": "观察（事实已复核，估值待证）：法定和非经常调整并非同一增长率，经营现金高于净利仍需扣重资本投入。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；产能利用率与产品组合持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -9607,7 +9930,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00981.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -9617,7 +9940,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:15 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701015.pdf（PDF物理页7；披露27/08/2026 18:20）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00981",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 52.2549,
+        "forwardPE": 28.084864,
+        "low52": 41.06,
+        "high52": 93
       }
     },
     {
@@ -9630,7 +9961,7 @@
       "headline": "观察（事实已复核，估值待证）：该财季截至2026-06，不能误标自然年H1；分部利润和服务器现金回款决定增长质量。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；PC结构、服务器及方案服务持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -9841,7 +10172,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00992.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -9851,7 +10182,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的财季；非自然半年；2026-10-07 15:05:16 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300141.pdf（PDF物理页1；披露13/08/2026 12:01）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00992",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 17.14679,
+        "forwardPE": 6.443937,
+        "low52": 8.52,
+        "high52": 37.88
       }
     },
     {
@@ -9864,7 +10203,7 @@
       "headline": "观察（事实已复核，估值待证）：收入小幅增长而利润下滑，AI和电商不直接支持盈利上行，先解释毛利及费用。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；广告、直播及电商效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -10075,7 +10414,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01024.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -10085,7 +10424,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:14 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900314.pdf（PDF物理页1,2；披露19/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01024",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 5.14787,
+        "forwardPE": 10.51995,
+        "low52": 19.33,
+        "high52": 85.2
       }
     },
     {
@@ -10098,7 +10445,7 @@
       "headline": "观察（事实已复核，估值待证）：剔除处置收益重建持续投资利润；净现金339亿港元的未来回报仍属待验证配置。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；受监管资产运营与资产配置持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -10309,7 +10656,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01038.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -10319,7 +10666,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:03:22 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200400.pdf（PDF物理页1,12；披露12/08/2026 16:38）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01038",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.417695,
+        "forwardPE": 21.831152,
+        "low52": 51.4,
+        "high52": 73.8
       }
     },
     {
@@ -10332,7 +10687,7 @@
       "headline": "观察（事实已复核，估值待证）：毛利率提高未带动归属增长，利息、投资及费用需桥接。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；高端纸巾卫生用品与提效持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -10543,7 +10898,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01044.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -10553,7 +10908,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 14:58:36 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900261.pdf（PDF物理页1；披露19/08/2026 12:25）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01044",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.978904,
+        "forwardPE": 8.591061,
+        "low52": 19.18,
+        "high52": 29.96
       }
     },
     {
@@ -10566,7 +10929,7 @@
       "headline": "观察（事实已复核，估值待证）：须区分重述同期与未重述同期，煤炭价格和资产范围变化不能用普通EPS增长率代替。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；煤电一体化成本与长协持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -10777,7 +11140,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01088.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -10787,7 +11150,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:14 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802610.pdf（PDF物理页8；披露28/08/2026 20:34）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01088",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 12.741214,
+        "forwardPE": 12.136364,
+        "low52": 38.2,
+        "high52": 49.62
       }
     },
     {
@@ -10800,7 +11171,7 @@
       "headline": "观察（事实已复核，估值待证）：基础利润仍需核对主营授权收入和新品销售；不机械排除全部许可费。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；新品销售与研发管线兑现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -11011,7 +11382,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01093.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -11021,7 +11392,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:19 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000302.pdf（PDF物理页1；披露20/08/2026 12:18）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01093",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 11.098685,
+        "forwardPE": 12.0817585,
+        "low52": 6.53,
+        "high52": 10.96
       }
     },
     {
@@ -11034,7 +11413,7 @@
       "headline": "观察（事实已复核，估值待证）：低利润率业务应重点检查应收及融资成本，金融资产出售损失单列。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；规模配送和资金周转持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -11245,7 +11624,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01099.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -11255,7 +11634,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:12 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082400013.pdf（PDF物理页2；披露24/08/2026 06:14）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01099",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 6.73913,
+        "forwardPE": 5.836886,
+        "low52": 14.55,
+        "high52": 22.34
       }
     },
     {
@@ -11268,7 +11655,7 @@
       "headline": "观察（事实已复核，估值待证）：重估收益放大法定利润，商业租金现金与地产交付必须分别估值。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；销售交付和商业物业租金持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -11479,7 +11866,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01109.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -11489,7 +11876,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:03:50 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083100127.pdf（PDF物理页3；披露31/08/2026 06:55）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01109",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.093151,
+        "forwardPE": 7.948082,
+        "low52": 26.7,
+        "high52": 39.88
       }
     },
     {
@@ -11502,7 +11897,7 @@
       "headline": "观察（事实已复核，估值待证）：明确桥接减值、重估及处置，37.8%的法定增长不能当经常性增速。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；物业、酒店和基础设施现金持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -11713,7 +12108,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01113.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -11723,7 +12118,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:39 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300220.pdf（PDF物理页1；披露13/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01113",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 13.293651,
+        "forwardPE": 13.153073,
+        "low52": 38.3,
+        "high52": 52.35
       }
     },
     {
@@ -11736,7 +12139,7 @@
       "headline": "观察（事实已复核，估值待证）：利润与现金方向相反须解释营运资金；已读限制股注销不等于全部股份变动闭合。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；产量增长和海外矿成本持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -11947,7 +12350,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01171.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -11957,7 +12360,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:40 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802096.pdf（PDF物理页8,9；披露28/08/2026 19:48）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01171",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.821429,
+        "forwardPE": 6.156341,
+        "low52": 9.53,
+        "high52": 17.42
       }
     },
     {
@@ -11970,7 +12381,7 @@
       "headline": "观察（事实已复核，估值待证）：92.3%增长采用剔除同期科兴股息基数，与基础净利增长8.1%并列，不能混用。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；创新药销售及产品结构持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -12181,7 +12592,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01177.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -12191,7 +12602,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:03 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900298.pdf（PDF物理页1；披露19/08/2026 16:31）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01177",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 39.43333,
+        "forwardPE": 18.21579,
+        "low52": 4.19,
+        "high52": 7.29
       }
     },
     {
@@ -12204,7 +12623,7 @@
       "headline": "观察（事实已复核，估值待证）：基建规模不证明利润与回款，合同资产和融资成本构成下行约束。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；基建订单交付和海外业务持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -12415,7 +12834,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01186.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -12425,7 +12844,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 14:50:50 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801854.pdf（PDF物理页8；披露28/08/2026 19:07）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01186",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 4.350575,
+        "forwardPE": 2.4455822,
+        "low52": 3.67,
+        "high52": 5.7
       }
     },
     {
@@ -12438,7 +12865,7 @@
       "headline": "观察（事实已复核，估值待证）：补齐旧页缺失经营数据；轻资产性质需应收和商业外拓现金验证。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；商场运营与物业管理现金持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -12649,7 +13076,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01209.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -12659,7 +13086,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:54 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0831/2026083100073.pdf（PDF物理页2；披露31/08/2026 06:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01209",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 19.14706,
+        "forwardPE": 15.952931,
+        "low52": 36.14,
+        "high52": 51.15
       }
     },
     {
@@ -12672,7 +13107,7 @@
       "headline": "观察（事实已复核，估值待证）：品牌与出口优势不能遮盖盈利下降；股本变化后EPS和所有价位须统一。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；出口、混动纯电组合与规模持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -12883,7 +13318,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01211.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -12893,7 +13328,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:48 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801633.pdf（PDF物理页6；披露28/08/2026 18:36）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01211",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 15.438145,
+        "forwardPE": 10.211557,
+        "low52": 56.65,
+        "high52": 113.4
       }
     },
     {
@@ -12906,7 +13349,7 @@
       "headline": "观察（事实已复核，估值待证）：净息差较一季度改善不代表同比改善（同期1.32%）；不良1.25%和拨备290.10%分列。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；县域存款网络与贷款增长持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -13125,7 +13568,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01288.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -13135,7 +13578,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:30 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800437.pdf（PDF物理页11,12；披露28/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01288",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.021053,
+        "forwardPE": 6.5847096,
+        "low52": 5.08,
+        "high52": 7.075
       }
     },
     {
@@ -13148,7 +13599,7 @@
       "headline": "观察（事实已复核，估值待证）：不用法定PE替代EV/NBV框架；美元EV、港元价和回购后股数桥接。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；新业务价值及代理人产能持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -13359,7 +13810,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01299.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -13369,7 +13820,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:30 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000001.pdf（PDF物理页9；披露20/08/2026 06:01）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01299",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 12.5,
+        "forwardPE": 10.856464,
+        "low52": 68,
+        "high52": 92.15
       }
     },
     {
@@ -13382,7 +13841,7 @@
       "headline": "观察（事实已复核，估值待证）：法定净利含投资环境影响，优先NBV和偿付能力，不把投资收益视作可持续承保盈利。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；新业务结构与投资收益持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -13593,7 +14052,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01336.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -13603,7 +14062,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:08 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600556.pdf（PDF物理页22；披露26/08/2026 17:12）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01336",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 3.942246,
+        "forwardPE": 3.2678053,
+        "low52": 33.38,
+        "high52": 65.8
       }
     },
     {
@@ -13616,7 +14083,7 @@
       "headline": "观察（事实已复核，估值待证）：新厂爬坡提升毛利但折旧和资本投入仍关键，不能只看收入高增长。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；特色工艺利用率与新厂爬坡持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -13827,7 +14294,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01347.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -13837,7 +14304,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:31 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600917.pdf（PDF物理页6；披露26/08/2026 18:25）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01347",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 137.14287,
+        "forwardPE": 31.113806,
+        "low52": 57.5,
+        "high52": 219.6
       }
     },
     {
@@ -13850,7 +14325,7 @@
       "headline": "观察（事实已复核，估值待证）：铝价和电力成本拆开，中周期估值优先于高利润时点的低PE。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；电解铝成本优势与一体化持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -14061,7 +14536,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01378.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -14071,7 +14546,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:35 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0821/2026082101077.pdf（PDF物理页2,3；披露21/08/2026 19:05）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01378",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 5.583871,
+        "forwardPE": 4.9126906,
+        "low52": 15.98,
+        "high52": 41.36
       }
     },
     {
@@ -14084,7 +14567,7 @@
       "headline": "观察（事实已复核，估值待证）：一次性估值收益解释大部分法定与扣非差异，338.58%的净利增速不等于核心增长125.88%。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；FPGA和安全芯片产品结构持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -14295,7 +14778,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01385.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -14305,7 +14788,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:02:34 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0817/2026081701763.pdf（PDF物理页2；披露17/08/2026 22:31）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01385",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 17.899158,
+        "forwardPE": 11.912751,
+        "low52": 17.7,
+        "high52": 57
       }
     },
     {
@@ -14318,7 +14809,7 @@
       "headline": "观察（事实已复核，估值待证）：集团净利和归属普通股利润区分，息差、信用成本和资本派息能力比统一PE重要。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；存款规模和信用风险缓冲持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -14537,7 +15028,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01398.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -14547,7 +15038,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:29 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800399.pdf（PDF物理页3；披露28/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01398",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 6.666667,
+        "forwardPE": 6.112026,
+        "low52": 5.96,
+        "high52": 8.18
       }
     },
     {
@@ -14560,7 +15059,7 @@
       "headline": "观察（事实已复核，估值待证）：利润增长与回报率下降可以同时发生，代理费及资本约束需纳入PB。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；零售存款及县域网络持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -14779,7 +15278,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01658.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -14789,7 +15288,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:02:30 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800835.pdf（PDF物理页12,14；披露28/08/2026 16:59）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01658",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 6.8703704,
+        "forwardPE": 6.3785157,
+        "low52": 4.48,
+        "high52": 5.75
       }
     },
     {
@@ -14802,7 +15309,7 @@
       "headline": "观察（事实已复核，估值待证）：周期转盈不能使用负基数普通增长率，集团期内利润不当作全部归母。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；锂价与上下游产能持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -15013,7 +15520,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01772.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -15023,7 +15530,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:29 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803928.pdf（PDF物理页2,3；披露28/08/2026 22:37）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01772",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 5.65651,
+        "forwardPE": 6.8463483,
+        "low52": 18.67,
+        "high52": 91.2
       }
     },
     {
@@ -15036,7 +15551,7 @@
       "headline": "观察（事实已复核，估值待证）：纠正五月财年；极低基数导致数千百分比增长不宜外推。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；自营产品和直播流量变现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -15247,7 +15762,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01797.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -15257,7 +15772,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-05-31的全年；2026-10-07 15:04:12 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0821/2026082101261.pdf（PDF物理页1；披露21/08/2026 19:49）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01797",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 49.035713,
+        "forwardPE": 23.348604,
+        "low52": 17.59,
+        "high52": 33
       }
     },
     {
@@ -15270,7 +15793,7 @@
       "headline": "观察（事实已复核，估值待证）：海外订单不能抵消所有国内回款风险，利润和合同现金必须共同验证。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；港口公路工程及海外订单持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -15481,7 +16004,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01800.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -15491,7 +16014,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:35 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700384.pdf（PDF物理页1；披露27/08/2026 16:43）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01800",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 3.695122,
+        "forwardPE": 2.9985592,
+        "low52": 3.01,
+        "high52": 5.26
       }
     },
     {
@@ -15504,7 +16035,7 @@
       "headline": "观察（事实已复核，估值待证）：产品收入与总收入分开；毛利率下降1个百分点，研发商业费用及许可收益仍需桥接。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；已上市药品组合与适应症持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -15715,7 +16246,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01801.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -15725,7 +16256,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:00 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500983.pdf（PDF物理页2,3；披露25/08/2026 18:00）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01801",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 117.17106,
+        "forwardPE": 35.301945,
+        "low52": 69.55,
+        "high52": 112.7
       }
     },
     {
@@ -15738,7 +16277,7 @@
       "headline": "观察（事实已复核，估值待证）：手机、汽车与投资损益分部核对，不能把汽车交付增长当集团EPS增速。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；高端手机、生态与汽车交付持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -15949,7 +16488,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01810.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -15959,7 +16498,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:40 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801014.pdf（PDF物理页1；披露18/08/2026 17:25）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01810",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 18.867647,
+        "forwardPE": 18.002172,
+        "low52": 21.3,
+        "high52": 43.64
       }
     },
     {
@@ -15972,7 +16519,7 @@
       "headline": "观察（事实已复核，估值待证）：报告和有机增速方向不同必须并列；区域组合和费用比简单高端化叙事重要。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；高端渠道和区域销量持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -16183,7 +16730,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01876.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -16193,7 +16740,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:30 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0730/2026073000051.pdf（PDF物理页2,3；披露30/07/2026 07:00）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01876",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 19.328125,
+        "forwardPE": 17.752762,
+        "low52": 5.555,
+        "high52": 8.3
       }
     },
     {
@@ -16206,7 +16761,7 @@
       "headline": "观察（事实已复核，估值待证）：成本改善与煤价周期分开；统一重述同期口径后再判断盈利。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；长协与煤化工经营持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -16417,7 +16972,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01898.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -16427,7 +16982,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:18 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0821/2026082100260.pdf（PDF物理页2；披露21/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01898",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.5538464,
+        "forwardPE": 6.2514534,
+        "low52": 9.17,
+        "high52": 15.24
       }
     },
     {
@@ -16440,7 +17003,7 @@
       "headline": "观察（事实已复核，估值待证）：收入略增但净利下滑，运价正常化和新船供给决定2027下行。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；箱量、运价与码头收益持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -16651,7 +17214,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01919.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -16661,7 +17224,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:35 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803772.pdf（PDF物理页1；披露28/08/2026 22:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01919",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.984536,
+        "forwardPE": 9.781518,
+        "low52": 12.87,
+        "high52": 18.32
       }
     },
     {
@@ -16674,7 +17245,7 @@
       "headline": "观察（事实已复核，估值待证）：高入住率不等于高自由现金，设施改造、促销和利息必须扣除。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；澳门中场与酒店运营持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -16885,7 +17456,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01928.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -16895,7 +17466,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:49 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0814/2026081401413.pdf（PDF物理页5；披露14/08/2026 18:59）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01928",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 12.294117,
+        "forwardPE": 10.916053,
+        "low52": 10.05,
+        "high52": 22
       }
     },
     {
@@ -16908,7 +17487,7 @@
       "headline": "观察（事实已复核，估值待证）：2026H1不是最新报告期；金价推高毛利还要检查销量、存货及套保影响。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；品牌升级与加盟效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -17119,7 +17698,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01929.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -17129,7 +17708,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-03-31的全年；2026-10-07 15:05:40 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0611/2026061100424.pdf（PDF物理页7；披露11/06/2026 16:35）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01929",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 9.852174,
+        "forwardPE": 10.723277,
+        "low52": 10.27,
+        "high52": 15.55
       }
     },
     {
@@ -17142,7 +17729,7 @@
       "headline": "等待证据（事实已复核，估值待证）：已以正式中期报表替换补充公告；权益法合资利润与收到股息不同，持续亏损待改善。",
       "certainty": "低（持续盈利/现金和估值尚未闭合）",
       "duration": "研究至2027年底；豪华合资利润和自主转型持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -17345,7 +17932,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01958.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -17355,7 +17942,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:03 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802050.pdf（PDF物理页2；披露28/08/2026 19:40）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01958",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": null,
+        "low52": 0.51,
+        "high52": 2.21
       }
     },
     {
@@ -17368,7 +17963,7 @@
       "headline": "观察（事实已复核，估值待证）：不用法定亏损机械回避，也不将高派息反推出全部正常EPS；地产重估独立压力测试。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；核心商场租金与融资成本持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -17575,7 +18170,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/01997.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -17585,7 +18180,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:59 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0806/2026080600255.pdf（PDF物理页5,6；披露06/08/2026 12:13）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01997",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 15.446136,
+        "low52": 20.26,
+        "high52": 34.82
       }
     },
     {
@@ -17598,7 +18201,7 @@
       "headline": "等待证据（事实已复核，估值待证）：明确纠正年度列序，车辆毛利与现金消耗恢复前不认证EPS估值。",
       "certainty": "低（持续盈利/现金和估值尚未闭合）",
       "duration": "研究至2027年底；车型切换和纯电放量持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -17805,7 +18408,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02015.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -17815,7 +18418,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:46 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600506.pdf（PDF物理页2,9；披露26/08/2026 17:04）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02015",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 33.629627,
+        "low52": 40.08,
+        "high52": 78.9
       }
     },
     {
@@ -17828,7 +18439,7 @@
       "headline": "观察（事实已复核，估值待证）：普通及摊薄利润分子不同；多品牌利润需扣总部费用和联营贡献。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；多品牌零售和海外扩张持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -18039,7 +18650,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02020.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -18049,7 +18660,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:49 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600213.pdf（PDF物理页55；披露26/08/2026 12:04）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02020",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 13.196202,
+        "forwardPE": 12.69014,
+        "low52": 66.85,
+        "high52": 88.8
       }
     },
     {
@@ -18062,7 +18681,7 @@
       "headline": "观察（事实已复核，估值待证）：表格2025在左、2026在右；每普通股与每ADS转换按原公告单位，不混用。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；单票成本和服务网络持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -18273,7 +18892,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02057.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -18283,7 +18902,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:47 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900007.pdf（PDF物理页2,5；披露19/08/2026 06:10）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02057",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.940289,
+        "forwardPE": 8.981781,
+        "low52": 149,
+        "high52": 205.6
       }
     },
     {
@@ -18296,7 +18923,7 @@
       "headline": "观察（事实已复核，估值待证）：创新药收入增长不自动提高集团回报，处置及权益法收益需单列。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；创新药和器械业务持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -18507,7 +19134,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02196.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -18517,7 +19144,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:23 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082502119.pdf（PDF物理页2；披露25/08/2026 22:22）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02196",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.226666,
+        "forwardPE": 11.115942,
+        "low52": 14.18,
+        "high52": 22.96
       }
     },
     {
@@ -18530,7 +19165,7 @@
       "headline": "等待证据（事实已复核，估值待证）：先证明自主经营毛利修复，合资权益利润不能掩盖自身营业毛亏。",
       "certainty": "低（持续盈利/现金和估值尚未闭合）",
       "duration": "研究至2027年底；自主新能源与合资转型持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -18733,7 +19368,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02238.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -18743,7 +19378,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 14:54:55 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082803018.pdf（PDF物理页2；披露28/08/2026 21:17）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02238",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": null,
+        "low52": 1.75,
+        "high52": 4.38
       }
     },
     {
@@ -18756,7 +19399,7 @@
       "headline": "观察（事实已复核，估值待证）：客户订单优势尚未转化为盈利增长，毛利和海外产能效率是关键。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；核心品牌订单和产能效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -18967,7 +19610,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02313.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -18977,7 +19620,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:01 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500356.pdf（PDF物理页2；披露25/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02313",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 12.80236,
+        "forwardPE": 10.33368,
+        "low52": 33.14,
+        "high52": 71.75
       }
     },
     {
@@ -18990,7 +19641,7 @@
       "headline": "观察（事实已复核，估值待证）：36.1%的法定净利增长高于营运8.3%，不能以法定增长外推保险主业。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；寿险NBV和银行资产质量持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -19201,7 +19852,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02318.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -19211,7 +19862,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:52 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000761.pdf（PDF物理页8,14；披露20/08/2026 17:47）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02318",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 9.461131,
+        "forwardPE": 5.1307397,
+        "low52": 47.68,
+        "high52": 74.7
       }
     },
     {
@@ -19224,7 +19883,7 @@
       "headline": "观察（事实已复核，估值待证）：收入增长须验证奶源成本和销售费用，品牌优势不足以认证可持续EPS。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；产品结构与渠道效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -19435,7 +20094,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02319.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -19445,7 +20104,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:39 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601829.pdf（PDF物理页2；披露26/08/2026 21:52）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02319",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 41.29629,
+        "forwardPE": 13.131529,
+        "low52": 14.13,
+        "high52": 23.38
       }
     },
     {
@@ -19458,7 +20125,7 @@
       "headline": "观察（事实已复核，估值待证）：毛利改善需抵消费用增长，门店扩张不能替代同店和库存质量。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；产品与渠道运营效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -19669,7 +20336,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02331.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -19679,7 +20346,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:52 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082001445.pdf（PDF物理页2；披露20/08/2026 21:12）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02331",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 9.778626,
+        "forwardPE": 10.321886,
+        "low52": 11.89,
+        "high52": 23.42
       }
     },
     {
@@ -19692,7 +20367,7 @@
       "headline": "观察（事实已复核，估值待证）：利润显著下降而经营现金104.361016亿上升，需营运资金桥接，不以现金一项宣布反转。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；高价值车型和出口持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -19903,7 +20578,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02333.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -19913,7 +20588,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:40 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500568.pdf（PDF物理页11；披露25/08/2026 16:55）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02333",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 6.936709,
+        "forwardPE": 4.115506,
+        "low52": 5.385,
+        "high52": 15.28
       }
     },
     {
@@ -19926,7 +20609,7 @@
       "headline": "观察（事实已复核，估值待证）：调整经营增长与法定净利下降并列，使用自由盈余和新业务价值检查。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；亚洲及非洲新业务价值持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -20137,7 +20820,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02378.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -20147,7 +20830,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:22 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700001.pdf（PDF物理页4；披露27/08/2026 06:01）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02378",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.861386,
+        "forwardPE": 9.171535,
+        "low52": 89.6,
+        "high52": 131.2
       }
     },
     {
@@ -20160,7 +20851,7 @@
       "headline": "观察（事实已复核，估值待证）：手机与车载量价分别核对，不能把出货增速直接当EPS增速。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；车载与高端手机镜头结构持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -20371,7 +21062,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02382.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -20381,7 +21072,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:49 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601115.pdf（PDF物理页2,3；披露26/08/2026 19:00）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02382",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 13.752537,
+        "forwardPE": 13.635078,
+        "low52": 51.5,
+        "high52": 87.6
       }
     },
     {
@@ -20394,7 +21093,7 @@
       "headline": "观察（事实已复核，估值待证）：归属增长伴随收入下降，信用拨备和一次性项目需桥接；资本总比率25.71%。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；香港存款网络和跨境业务持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -20605,7 +21304,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02388.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -20615,7 +21314,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:53 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800459.pdf（PDF物理页2；披露28/08/2026 16:31）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02388",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 11.8375635,
+        "forwardPE": 10.516656,
+        "low52": 36.36,
+        "high52": 53.85
       }
     },
     {
@@ -20628,7 +21335,7 @@
       "headline": "观察（事实已复核，估值待证）：铝与氧化铝量价方向不同，不以单一金属价格解释集团全部利润。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；铝价及成本优化持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -20839,7 +21546,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02600.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.499513+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.499513+00:00",
         "priceDate": "2026-12-01",
@@ -20849,7 +21556,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:10 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701969.pdf（PDF物理页13；披露27/08/2026 21:49）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02600",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 4.8846154,
+        "forwardPE": 4.115769,
+        "low52": 5.72,
+        "high52": 15.55
       }
     },
     {
@@ -20862,7 +21577,7 @@
       "headline": "观察（事实已复核，估值待证）：摊薄工具已使EPS明显不同，寿险与财险用各自资本和盈利框架。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；寿险NBV与财险承保持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -21073,7 +21788,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02601.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.499513+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.499513+00:00",
         "priceDate": "2026-12-01",
@@ -21083,7 +21798,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:46 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700692.pdf（PDF物理页12,55；披露27/08/2026 17:29）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02601",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 5.620408,
+        "forwardPE": 4.2449923,
+        "low52": 25,
+        "high52": 40.46
       }
     },
     {
@@ -21096,7 +21819,7 @@
       "headline": "观察（事实已复核，估值待证）：高收入增速并非同等利润弹性，外部客户、低毛利组合与租赁成本须验证。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；外部客户及供应链合同持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -21307,7 +22030,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02618.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.499513+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.499513+00:00",
         "priceDate": "2026-12-01",
@@ -21317,7 +22040,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:40 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300555.pdf（PDF物理页1,2；披露13/08/2026 17:00）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02618",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 6.8867188,
+        "forwardPE": 5.214884,
+        "low52": 8.405,
+        "high52": 16.76
       }
     },
     {
@@ -21330,7 +22061,7 @@
       "headline": "观察（事实已复核，估值待证）：这是法定投资相关盈利，不能认证承保或NBV同幅增长，估值优先EV与营运框架。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；新业务价值及投资组合持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -21541,7 +22272,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02628.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.499513+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.499513+00:00",
         "priceDate": "2026-12-01",
@@ -21551,7 +22282,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:37 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082700466.pdf（PDF物理页5；披露27/08/2026 16:55）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02628",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.026402,
+        "forwardPE": 4.485221,
+        "low52": 21.02,
+        "high52": 36.16
       }
     },
     {
@@ -21564,7 +22303,7 @@
       "headline": "观察（事实已复核，估值待证）：归属增长与核心下降冲突，不能只选更好看的口径；综合能源售量下降6.7%。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；工商业气量与综合能源持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -21775,7 +22514,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02688.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.499513+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.499513+00:00",
         "priceDate": "2026-12-01",
@@ -21785,7 +22524,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:32 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800403.pdf（PDF物理页1；披露28/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02688",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.006494,
+        "forwardPE": 7.2285824,
+        "low52": 40.38,
+        "high52": 73.8
       }
     },
     {
@@ -21798,7 +22545,7 @@
       "headline": "观察（事实已复核，估值待证）：可转债等摊薄影响已体现，中周期金属价与并购债务不能省略。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；金铜产量和矿山成本持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -22009,7 +22756,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02899.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.499513+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.499513+00:00",
         "priceDate": "2026-12-01",
@@ -22019,7 +22766,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:30 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0823/2026082300141.pdf（PDF物理页6；披露23/08/2026 18:48）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02899",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.599327,
+        "forwardPE": 6.53279,
+        "low52": 22.3,
+        "high52": 46.98
       }
     },
     {
@@ -22032,7 +22787,7 @@
       "headline": "观察（事实已复核，估值待证）：毛利下降与固定费用刚性构成压力，不以规模和PB折价证明价值。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；水泥玻纤新材料与提效持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -22239,7 +22994,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/03323.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -22249,7 +23004,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:20 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082702195.pdf（PDF物理页2；披露27/08/2026 22:29）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03323",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 3.626511,
+        "low52": 2.425,
+        "high52": 7.26
       }
     },
     {
@@ -22262,7 +23025,7 @@
       "headline": "观察（事实已复核，估值待证）：归母增长但EPS下降说明普通股口径和资本变化必须桥接，旧EPS外推不能使用。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；综合金融与资产质量持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -22481,7 +23244,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/03328.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -22491,7 +23254,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:32 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800406.pdf（PDF物理页2,3；披露28/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03328",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.1951222,
+        "forwardPE": 6.7680473,
+        "low52": 6.35,
+        "high52": 9.24
       }
     },
     {
@@ -22504,7 +23275,7 @@
       "headline": "观察（事实已复核，估值待证）：高价值产品叙事需与当期利润下降对照，海外爬坡和汇率影响分别拆分。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；高附加值玻璃及海外工厂持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -22715,7 +23486,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/03606.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -22725,7 +23496,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:50 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081800875.pdf（PDF物理页6,7；披露18/08/2026 17:05）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03606",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 14.594973,
+        "forwardPE": 10.753344,
+        "low52": 47.7,
+        "high52": 69
       }
     },
     {
@@ -22738,7 +23517,7 @@
       "headline": "观察（事实已复核，估值待证）：低基数修复不能直接外推，补贴与总部费用仍需扣除，核心和新业务分开估值。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；外卖、到店及新业务效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -22945,7 +23724,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/03690.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -22955,7 +23734,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:40 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800435.pdf（PDF物理页1,3；披露28/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03690",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 14.073336,
+        "low52": 61.05,
+        "high52": 108
       }
     },
     {
@@ -22968,7 +23755,7 @@
       "headline": "观察（事实已复核，估值待证）：投资收益与主营产品增长分开，净利35.8%不能直接当产品盈利增长。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；创新产品商业销售持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -23179,7 +23966,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/03692.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -23189,7 +23976,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:00 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600590.pdf（PDF物理页23,24,29；披露26/08/2026 17:21）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03692",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 28.195122,
+        "forwardPE": 25.570995,
+        "low52": 28.06,
+        "high52": 44.22
       }
     },
     {
@@ -23202,7 +23997,7 @@
       "headline": "观察（事实已复核，估值待证）：办公与游戏方向相反，联营投资及调整项目桥接后再作SOTP。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；办公订阅与游戏新品持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -23413,7 +24208,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/03888.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -23423,7 +24218,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:55 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081901069.pdf（PDF物理页1；披露19/08/2026 18:34）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03888",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.479339,
+        "forwardPE": 15.70144,
+        "low52": 19.8,
+        "high52": 33.68
       }
     },
     {
@@ -23436,7 +24239,7 @@
       "headline": "观察（事实已复核，估值待证）：证券行情改善属周期，交易重估与手续费分开，不把金融OCF当工业FCF。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；投行、交易和资管活动持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -23647,7 +24450,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/03908.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -23657,7 +24460,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:29 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082802338.pdf（PDF物理页12；披露28/08/2026 20:07）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03908",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 4.720238,
+        "forwardPE": 4.372708,
+        "low52": 14.22,
+        "high52": 23.1
       }
     },
     {
@@ -23670,7 +24481,7 @@
       "headline": "观察（事实已复核，估值待证）：ROE较同期13.85%下降，财富业务优势需同时通过零售信用风险验证。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；零售存款和财富管理持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -23892,7 +24703,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/03968.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -23902,7 +24713,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:52 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082801289.pdf（PDF物理页7,8；披露28/08/2026 17:59）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03968",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.9229608,
+        "forwardPE": 7.1612515,
+        "low52": 43.34,
+        "high52": 55.6
       }
     },
     {
@@ -23915,7 +24734,7 @@
       "headline": "观察（事实已复核，估值待证）：正式中期业绩替换董事会决议；归属增长但EPS持平，普通股资本工具及信用成本决定PB。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；跨境金融和低成本负债持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -24134,7 +24953,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/03988.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -24144,7 +24963,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:44 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800485.pdf（PDF物理页11,12；披露28/08/2026 16:32）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03988",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.2380953,
+        "forwardPE": 6.416128,
+        "low52": 4.3,
+        "high52": 6.42
       }
     },
     {
@@ -24157,7 +24984,7 @@
       "headline": "观察（事实已复核，估值待证）：客户资金和交易资产使金融OCF波动，不将负OCF机械判为经营崩坏，也不忽略资本风险。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；资本市场活动与机构业务持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -24368,7 +25195,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/06030.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:29.759800+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:29.759800+00:00",
         "priceDate": "2026-12-01",
@@ -24378,7 +25205,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:52 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082001001.pdf（PDF物理页12；披露20/08/2026 18:50）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:06030",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.52518,
+        "forwardPE": 6.3145185,
+        "low52": 18.34,
+        "high52": 30.8
       }
     },
     {
@@ -24391,7 +25226,7 @@
       "headline": "观察（事实已复核，估值待证）：投资回报口径差异明显，承保综合成本率与科技收入必须独立检查。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；保险定价与科技服务持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -24602,7 +25437,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/06060.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:30.645298+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:30.645298+00:00",
         "priceDate": "2026-12-01",
@@ -24612,7 +25447,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:11 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500366.pdf（PDF物理页15；披露25/08/2026 16:31）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:06060",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 6.6374044,
+        "forwardPE": 7.3356266,
+        "low52": 8.02,
+        "high52": 18
       }
     },
     {
@@ -24625,7 +25468,7 @@
       "headline": "观察（事实已复核，估值待证）：集团净利与归属增速不可混用，应收减值及经营现金比调整核心利润优先。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；存量物业收费及第三方拓展持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -24836,7 +25679,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/06098.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:30.645298+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:30.645298+00:00",
         "priceDate": "2026-12-01",
@@ -24846,7 +25689,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:54 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600231.pdf（PDF物理页1；披露26/08/2026 12:11）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:06098",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 25.631578,
+        "forwardPE": 5.115512,
+        "low52": 4.665,
+        "high52": 6.61
       }
     },
     {
@@ -24859,7 +25710,7 @@
       "headline": "观察（事实已复核，估值待证）：旧页以TTM亏损机械回避不再充分；需产品商业利润、研发与美元港元口径重建。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；肿瘤产品放量与研发规模持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -25070,7 +25921,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/06160.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:30.645298+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:30.645298+00:00",
         "priceDate": "2026-12-01",
@@ -25080,7 +25931,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:59 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082600783.pdf（PDF物理页2；披露26/08/2026 18:00）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:06160",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 55.735607,
+        "forwardPE": 31.925285,
+        "low52": 153,
+        "high52": 267
       }
     },
     {
@@ -25093,7 +25952,7 @@
       "headline": "观察（事实已复核，估值待证）：婴幼儿奶粉收入小增而EPS下降，渠道费用、库存和人口趋势不能省略。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；品牌和渠道效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -25304,7 +26163,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/06186.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:30.645298+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:30.645298+00:00",
         "priceDate": "2026-12-01",
@@ -25314,7 +26173,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:36 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0826/2026082601817.pdf（PDF物理页2；披露26/08/2026 21:50）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:06186",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 14.166667,
+        "forwardPE": 10.555956,
+        "low52": 2.4,
+        "high52": 4.34
       }
     },
     {
@@ -25327,7 +26194,7 @@
       "headline": "观察（事实已复核，估值待证）：补齐平台经营改善证据，调整利润与金融投资收益仍需现金桥接。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；自营零售及线上服务持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -25538,7 +26405,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/06618.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:30.645298+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:30.645298+00:00",
         "priceDate": "2026-12-01",
@@ -25548,7 +26415,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:31 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300236.pdf（PDF物理页1；披露13/08/2026 16:30）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:06618",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 15.168832,
+        "forwardPE": 12.09423,
+        "low52": 31.58,
+        "high52": 71.7
       }
     },
     {
@@ -25561,7 +26436,7 @@
       "headline": "观察（事实已复核，估值待证）：海外品牌优势未抵消当期盈利下降，区域组合、费用和贸易成本共同验证。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；高端品牌、海外与供应链持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -25772,7 +26647,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/06690.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:30.645298+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:30.645298+00:00",
         "priceDate": "2026-12-01",
@@ -25782,7 +26657,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:02:19 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082702357.pdf（PDF物理页1；披露27/08/2026 22:47）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:06690",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.238095,
+        "forwardPE": 8.722392,
+        "low52": 18.4,
+        "high52": 28.2
       }
     },
     {
@@ -25795,7 +26678,7 @@
       "headline": "观察（事实已复核，估值待证）：收入增长而净利基本持平，翻台、客单价和新店效率比门店总数重要。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；翻台率与单店效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -26006,7 +26889,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/06862.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:30.645298+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:30.645298+00:00",
         "priceDate": "2026-12-01",
@@ -26016,7 +26899,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:45 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082501119.pdf（PDF物理页1；披露25/08/2026 18:31）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:06862",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 11.529411,
+        "forwardPE": 10.043164,
+        "low52": 8.925,
+        "high52": 17.86
       }
     },
     {
@@ -26029,7 +26920,7 @@
       "headline": "观察（事实已复核，估值待证）：经纪规模需与周期风险、减值及杠杆结合，不用经营现金流量直接推FCF。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；经纪与财富业务规模持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -26240,7 +27131,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/06881.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:30.653548+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:30.653548+00:00",
         "priceDate": "2026-12-01",
@@ -26250,7 +27141,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:13 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800555.pdf（PDF物理页11；披露28/08/2026 16:35）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:06881",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 5.109375,
+        "forwardPE": 4.079626,
+        "low52": 5.9,
+        "high52": 11.44
       }
     },
     {
@@ -26263,7 +27162,7 @@
       "headline": "观察（事实已复核，估值待证）：最新Q2/H1替换Q1；每ADS代表2普通股，零售营业利润135亿与集团45亿分别看。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；零售供应链和服务收入持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -26474,7 +27373,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09618.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.550874+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.550874+00:00",
         "priceDate": "2026-12-01",
@@ -26484,7 +27383,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:57 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081300917.pdf（PDF物理页2；披露13/08/2026 18:00）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09618",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 16.091053,
+        "forwardPE": 6.1681924,
+        "low52": 95.25,
+        "high52": 132.5
       }
     },
     {
@@ -26497,7 +27404,7 @@
       "headline": "观察（事实已复核，估值待证）：2026列在右侧；法定与调整差额不自动视为可忽略，验证股份支付与现金。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；广告和游戏变现效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -26708,7 +27615,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09626.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -26718,7 +27625,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:21 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0827/2026082701311.pdf（PDF物理页3；披露27/08/2026 19:18）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09626",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 20.765764,
+        "forwardPE": 8.905734,
+        "low52": 81.6,
+        "high52": 285.6
       }
     },
     {
@@ -26731,7 +27646,7 @@
       "headline": "观察（事实已复核，估值待证）：高毛利不代表渠道需求确定，库存与费用是关键反证。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；包装水渠道与饮料结构持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -26942,7 +27857,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09633.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -26952,7 +27867,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:05:25 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082501292.pdf（PDF物理页2；披露25/08/2026 19:19）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09633",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 27.341175,
+        "forwardPE": 22.056326,
+        "low52": 37.9,
+        "high52": 51.85
       }
     },
     {
@@ -26965,7 +27888,7 @@
       "headline": "观察（事实已复核，估值待证）：最新Q2替换Q1；净利转正与EBITDA仅增长2.5%不同，处置及重估桥接仍关键。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；机柜交付、上架与海外需求持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -27176,7 +28099,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09698.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -27186,7 +28109,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:21 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0813/2026081301330.pdf（PDF物理页3；披露13/08/2026 20:04）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09698",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 6.8115187,
+        "forwardPE": 97.701416,
+        "low52": 12.01,
+        "high52": 46.94
       }
     },
     {
@@ -27199,7 +28130,7 @@
       "headline": "等待证据（事实已复核，估值待证）：最新Q2替换Q1；9月28日签订吉利换电充电交易协议，交割有条件，不能当已完成或全部现金注资。",
       "certainty": "低（持续盈利/现金和估值尚未闭合）",
       "duration": "研究至2027年底；三品牌交付及成本改进持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -27407,7 +28338,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09866.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -27417,7 +28348,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:06 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0901/2026090102911.pdf（PDF物理页3；披露01/09/2026 18:01）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09866",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 13.54453,
+        "low52": 19.51,
+        "high52": 54.95
       }
     },
     {
@@ -27430,7 +28369,7 @@
       "headline": "等待证据（事实已复核，估值待证）：技术服务及授权可提高集团毛利，不能误称整车毛利20.7%。",
       "certainty": "低（持续盈利/现金和估值尚未闭合）",
       "duration": "研究至2027年底；新品放量和技术合作持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -27633,7 +28572,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09868.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -27643,7 +28582,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:13 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401045.pdf（PDF物理页3,5；披露24/08/2026 18:36）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09868",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": null,
+        "low52": 32.66,
+        "high52": 84.6
       }
     },
     {
@@ -27656,7 +28603,7 @@
       "headline": "观察（事实已复核，估值待证）：AI收入增长必须与整体广告下滑及资本投入对照，管理层定义不等于独立分部净利。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；核心广告现金和云变现持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -27867,7 +28814,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09888.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -27877,7 +28824,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:24 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0818/2026081801092.pdf（PDF物理页2,5；披露18/08/2026 17:40）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09888",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 20,
+        "forwardPE": 10.080556,
+        "low52": 59.6,
+        "high52": 161.2
       }
     },
     {
@@ -27890,7 +28845,7 @@
       "headline": "观察（事实已复核，估值待证）：核读处罚原件：没收所得16.58亿加罚款35.21亿，退款1.22亿另列；一次性现金支出和长期整改风险不能一并删除。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；国内及出境出行和海外平台持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -28102,7 +29057,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09961.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -28112,7 +29067,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:22 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0916/2026091600011.pdf（PDF物理页2,4；披露16/09/2026 06:06）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09961",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.331612,
+        "forwardPE": 9.922125,
+        "low52": 294.6,
+        "high52": 613
       }
     },
     {
@@ -28125,7 +29088,7 @@
       "headline": "观察（事实已复核，估值待证）：租赁现金不能从餐厅盈利中省略，同店交易及新店效率才是增长质量。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；同店交易与门店效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -28336,7 +29299,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09987.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -28346,7 +29309,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:22 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0810/2026081000819.pdf（PDF物理页3,17；披露10/08/2026 18:41）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09987",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 18.205242,
+        "forwardPE": 15.2177,
+        "low52": 310.6,
+        "high52": 451.2
       }
     },
     {
@@ -28359,7 +29330,7 @@
       "headline": "观察（事实已复核，估值待证）：公司六月季度非自然H1；云增长与即时零售投入分开，旧利润增速不能沿用。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；核心电商效率和云外部需求持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -28570,7 +29541,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09988.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -28580,7 +29551,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的财季；非自然半年；2026-10-07 15:06:21 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000745.pdf（PDF物理页6,7；披露20/08/2026 17:46）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09988",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 13.275076,
+        "forwardPE": 9.741006,
+        "low52": 79.5,
+        "high52": 174.2
       }
     },
     {
@@ -28593,7 +29572,7 @@
       "headline": "观察（事实已复核，估值待证）：增长已低于此前爆发期，IP持续性、海外费用和库存需压力测试。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；IP商业化与海外渠道持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -28804,7 +29783,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09992.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -28814,7 +29793,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:23 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0325/2026032500285.pdf（PDF物理页1；披露25/03/2026 12:22）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09992",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 12.468468,
+        "forwardPE": 14.57488,
+        "low52": 123.8,
+        "high52": 274.2
       }
     },
     {
@@ -28827,7 +29814,7 @@
       "headline": "观察（事实已复核，估值待证）：产品生命周期和递延收入是增长持续性的验证，不用单季毛利外推EPS。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；长线产品及新品发行持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -29038,7 +30025,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/09999.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -29048,7 +30035,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:18 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0820/2026082000465.pdf（PDF物理页2,5；披露20/08/2026 16:55）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09999",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 14.599118,
+        "forwardPE": 10.374434,
+        "low52": 150.3,
+        "high52": 232.6
       }
     },
     {
@@ -29061,7 +30056,7 @@
       "headline": "观察（事实已复核，估值待证）：经营毛利改善未等比例转化净利，处置、融资及调整项目需桥接。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；在手项目向生产订单转化持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -29272,7 +30267,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02269.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -29282,7 +30277,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:06:26 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500945.pdf（PDF物理页1；披露25/08/2026 17:51）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02269",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 33.969925,
+        "forwardPE": 20.339394,
+        "low52": 28.48,
+        "high52": 58
       }
     },
     {
@@ -29295,7 +30298,7 @@
       "headline": "观察（事实已复核，估值待证）：持续业务增长与资产出售收益分别核对，订单集中及贸易风险不能省略。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；订单与产能利用效率持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -29506,7 +30509,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/02359.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -29516,7 +30519,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-06-30的半年；部分事实单列Q2；2026-10-07 15:04:17 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0803/2026080302540.pdf（PDF物理页1；披露03/08/2026 17:15）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02359",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 19.142859,
+        "forwardPE": 16.805021,
+        "low52": 96.7,
+        "high52": 219.2
       }
     },
     {
@@ -29529,7 +30540,7 @@
       "headline": "观察（事实已复核，估值待证）：纠正以法定亏损和普通PE回避REIT；使用分派贴现及NAV情景，财报超过90天但仍为本轮取得的最新全年报告。",
       "certainty": "中（已核读经营事实）；估值确定性低，未认证",
       "duration": "研究至2027年底；商场续租、出租率与可分派收入持续性待下一报告验证，不将H1/Q2增速当2027指引。",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -29744,7 +30755,7 @@
       "reviewed": true,
       "researchReport": "research/hk-2026-10-07/00823.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.777442+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.777442+00:00",
         "priceDate": "2026-12-01",
@@ -29754,7 +30765,15 @@
         "originalAsOf": "研究2026-10-07；截至2026-03-31的全年；2026-10-07 15:06:18 HKT延迟盘中价；https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0528/2026052800355.pdf（PDF物理页1,2,23；披露28/05/2026 12:05）；单模型多视角复核。",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00823",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 16.452658,
+        "low52": 34.12,
+        "high52": 42.14
       }
     },
     {
@@ -29809,7 +30828,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:24.874502+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:24.874502+00:00",
         "priceDate": "2026-12-01",
@@ -29819,7 +30838,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00020",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": null,
+        "low52": 0.955,
+        "high52": 2.8
       }
     },
     {
@@ -29874,7 +30901,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.768229+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.768229+00:00",
         "priceDate": "2026-12-01",
@@ -29884,7 +30911,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:00100",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": null,
+        "low52": 86.8,
+        "high52": 1330
       }
     },
     {
@@ -29947,7 +30982,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -29957,7 +30992,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01519",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 28.854837,
+        "forwardPE": 11.237773,
+        "low52": 7.54,
+        "high52": 12.2
       }
     },
     {
@@ -30020,7 +31063,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:25.947331+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:25.947331+00:00",
         "priceDate": "2026-12-01",
@@ -30030,7 +31073,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:01698",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 11.898205,
+        "forwardPE": 10.053608,
+        "low52": 30.36,
+        "high52": 73.6
       }
     },
     {
@@ -30093,7 +31144,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.496089+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.496089+00:00",
         "priceDate": "2026-12-01",
@@ -30103,7 +31154,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02338",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 13.397591,
+        "forwardPE": 7.9898415,
+        "low52": 18.41,
+        "high52": 45.44
       }
     },
     {
@@ -30158,7 +31217,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:26.499513+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:26.499513+00:00",
         "priceDate": "2026-12-01",
@@ -30168,7 +31227,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:02513",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": null,
+        "low52": 116.1,
+        "high52": 2980
       }
     },
     {
@@ -30231,7 +31298,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -30241,7 +31308,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03750",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 14.826498,
+        "forwardPE": 12.633961,
+        "low52": 292.2,
+        "high52": 794.5
       }
     },
     {
@@ -30304,7 +31379,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:27.400181+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:27.400181+00:00",
         "priceDate": "2026-12-01",
@@ -30314,7 +31389,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:03993",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.178344,
+        "forwardPE": 5.959977,
+        "low52": 9.855,
+        "high52": 25.24
       }
     },
     {
@@ -30377,7 +31460,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:30.645298+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:30.645298+00:00",
         "priceDate": "2026-12-01",
@@ -30387,7 +31470,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:06181",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 5.9685626,
+        "forwardPE": 6.05243,
+        "low52": 246.6,
+        "high52": 898
       }
     },
     {
@@ -30442,7 +31533,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -30452,7 +31543,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09660",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": null,
+        "low52": 2.825,
+        "high52": 9.8
       }
     },
     {
@@ -30515,7 +31614,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -30525,7 +31624,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09863",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 47.85965,
+        "forwardPE": 7.8345447,
+        "low52": 25.6,
+        "high52": 57.8
       }
     },
     {
@@ -30588,7 +31695,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -30598,7 +31705,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09901",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 16.256,
+        "forwardPE": 10.405855,
+        "low52": 34.26,
+        "high52": 51.05
       }
     },
     {
@@ -30657,7 +31772,7 @@
       "auto": true,
       "ratioNote": "旧程序化情景未重估，不能因行情更新自动认证赔率或买入资格。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:31.558722+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:31.558722+00:00",
         "priceDate": "2026-12-01",
@@ -30667,7 +31782,15 @@
         "originalAsOf": "名单纳入 2026-11-27；行情与估值待刷新",
         "programmatic": true,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "hk:09903",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 28.55541,
+        "low52": 41.3,
+        "high52": 295.83334
       }
     }
   ]

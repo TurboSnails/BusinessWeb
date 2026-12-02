@@ -30,14 +30,17 @@ const COMPANY_CALENDAR = { cn: 'cn', hk: 'hk', us: 'us', adr: 'us' }
 const COMPANY_UNITS = {
   'data[].marketRefresh.price': '报价币种（见 marketRefresh.currency）',
   'data[].marketRefresh.priceDate': 'YYYY-MM-DD（行情日）',
-  'data[].metrics': '展示文本：数值与单位写在同一字符串里（3.6 待拆成数值字段）',
+  'data[].marketRefresh.priceRef': '{key, closeDate} → companyMarketSnapshot',
+  'data[].marketRefresh.trailingPE|forwardPE': '倍（供应商）；缺失 null',
+  'data[].marketRefresh.low52|high52': '报价币种（见 marketRefresh.currency）；缺失 null',
+  'data[].metrics': '展示文本（含单位）；机读数字看 marketRefresh / scenarios[].price；手工研究散文不硬拆',
   'data[].scenarios[].price': '结构化情景价 {status: ok|missing|text, value: 每股价（区间为下限）|null, high?: 区间上限, currency: CNY|HKD|USD|null, note?: 括注或缺失原因, fmt?: 复现原写法的格式提示}；展示文本见 src/data/scenarioPrice.ts scenarioPriceText',
 }
 
 function companySpec(market) {
   return {
-    // v3：scenarios[].price 由展示文本改为结构化对象（TODO 3.6）
-    shape: 'wrapped', schemaVersion: 3, frequency: 'daily', calendar: COMPANY_CALENDAR[market], expectedLagDays: 3,
+    // v4：marketRefresh 补 priceRef + 供应商倍数/52 周数值（TODO 3.2）；v3 已把 scenarios[].price 结构化
+    shape: 'wrapped', schemaVersion: 4, frequency: 'daily', calendar: COMPANY_CALENDAR[market], expectedLagDays: 3,
     // cn / us 体积大（8 MB / 2 MB）沿用紧凑格式，hk / adr 沿用两格缩进
     indent: market === 'cn' || market === 'us' ? 0 : 2,
     currency: COMPANY_CURRENCY[market], units: COMPANY_UNITS,
@@ -310,7 +313,10 @@ const corporateActionsSpec = {
   },
   derive: body => ({
     asOf: body?.coverage?.oldestCheck ?? null,
-    source: [{ id: 'yahoo-chart-events', url: 'https://query1.finance.yahoo.com/v8/finance/chart/', fetchedAt: null }],
+    source: [
+      { id: 'yahoo-chart-events', url: 'https://query1.finance.yahoo.com/v8/finance/chart/', fetchedAt: null },
+      { id: 'eastmoney-bonus-financing', url: 'https://emweb.securities.eastmoney.com/PC_HSF10/BonusFinancing/PageAjax', fetchedAt: null },
+    ],
     status: 'complete',
   }),
 }

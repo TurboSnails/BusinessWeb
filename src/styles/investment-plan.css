@@ -709,15 +709,16 @@
 .investment-plan .ip-stress-table td:nth-child(5) { min-width: 16em; }
 
 
-/* 仓位控制建议（作者持仓区，压力测试之后）：9 列表在表内横滑，窄屏不撑破页面 */
+/* 仓位控制建议（作者持仓区，压力测试之后）：桌面表 + 手机卡片，窄屏不撑破页面 */
 .investment-plan .ip-owner-stress + .ip-sizing { margin-top: 24px; }
 .investment-plan .ip-tools-hint { margin-left: 4px; color: var(--accent-ink); font-size: 0.88rem; }
+.investment-plan .ip-sizing-kpis { margin: 10px 0 14px; }
+.investment-plan .ip-sizing-kpis .ip-kpi strong { font-size: 0.98rem; }
+.investment-plan .ip-sizing-fold { margin: 8px 0 12px; }
 .investment-plan .ip-sizing-steps,
 .investment-plan .ip-sizing-why ul,
 .investment-plan .ip-sizing-lynch ul,
 .investment-plan .ip-sizing-compare { margin: 6px 0 10px; padding-left: 1.3em; line-height: 1.75; }
-.investment-plan .ip-sizing-why h4,
-.investment-plan .ip-sizing-lynch h4,
 .investment-plan .ip-sizing-h4 { margin: 14px 0 4px; font-size: 0.95rem; }
 .investment-plan .ip-sizing cite {
   margin-left: 6px;
@@ -727,12 +728,39 @@
 }
 .investment-plan .ip-sizing cite::before { content: '〔'; }
 .investment-plan .ip-sizing cite::after { content: '〕'; }
+.investment-plan .ip-sizing-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  margin: 8px 0 12px;
+}
+.investment-plan .ip-sizing-toggle { margin: 0; }
+.investment-plan .ip-sizing-sort,
+.investment-plan .ip-sizing-batch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.investment-plan .ip-sizing-sort select {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text);
+  font: inherit;
+}
 .investment-plan .ip-sizing-table { min-width: 46em; }
 .investment-plan .ip-sizing-table th[scope="row"] { min-width: 8em; }
 .investment-plan .ip-sizing-table td:nth-child(3) { min-width: 10em; }
 .investment-plan .ip-sizing-table small,
 .investment-plan .ip-sizing-class small { display: block; color: var(--text-secondary); font-size: 0.78rem; font-weight: 400; line-height: 1.5; }
-.investment-plan .ip-sizing-table tr.is-over { background: var(--accent-soft); }
+.investment-plan .ip-sizing-table caption small { font-weight: 400; }
+.investment-plan .ip-sizing-table tr.is-over,
+.investment-plan .ip-sizing-card.is-over { background: var(--accent-soft); }
 .investment-plan .ip-sizing-input {
   width: 5.5em;
   min-height: 44px;
@@ -745,7 +773,13 @@
 }
 .investment-plan .ip-sizing-table td > .ip-sizing-input { display: block; margin-top: 4px; }
 .investment-plan .ip-sizing-p { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
-.investment-plan .ip-sizing-class { min-width: 30em; }
+.investment-plan .ip-sizing-bar { margin-top: 6px; max-width: 9em; }
+.investment-plan .ip-sizing-bar-svg { display: block; max-width: 9em; }
+.investment-plan .ip-sizing-bar-track { fill: var(--border-subtle); }
+.investment-plan .ip-sizing-bar-sug { fill: var(--text-secondary); opacity: 0.35; }
+.investment-plan .ip-sizing-bar-cur { fill: var(--accent); opacity: 0.85; }
+.investment-plan .ip-sizing-class { min-width: 36em; }
+.investment-plan .ip-sizing-class caption small { display: block; font-weight: 400; color: var(--text-secondary); margin-top: 2px; }
 .investment-plan .ip-sizing-sources { margin-top: 12px; }
 .investment-plan .ip-sizing-table td:nth-child(2),
 .investment-plan .ip-sizing-table td:nth-child(5),
@@ -753,5 +787,75 @@
 .investment-plan .ip-sizing-table td:nth-child(9) { white-space: nowrap; }
 .investment-plan .ip-sizing-table td:nth-child(7),
 .investment-plan .ip-sizing-table td:nth-child(8) { min-width: 6.5em; }
-.investment-plan .ip-sizing-class td:nth-child(3) { white-space: nowrap; }
-.investment-plan .ip-sizing-class th[scope="row"] { min-width: 6em; }
+.investment-plan .ip-sizing-class td:nth-child(5) { white-space: nowrap; }
+.investment-plan .ip-sizing-class th[scope="row"] { min-width: 8em; }
+.investment-plan .ip-sizing-cards { display: grid; list-style: none; margin: 0; padding: 0; gap: 10px; }
+.investment-plan .ip-sizing-card {
+  padding: 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+.investment-plan .ip-sizing-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.investment-plan .ip-sizing-card-main { display: grid; gap: 10px; }
+/* 手机卡片：说明小字另起一行，标签和数值之间留空，不挤在一起 */
+.investment-plan .ip-sizing-card small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.investment-plan .ip-sizing-card-main > div > .ip-muted:first-child { margin-right: 0.4em; }
+.investment-plan .ip-sizing-card .ip-holding-name { margin-left: 0.25em; }
+.investment-plan .ip-sizing-card .ip-sizing-input { margin-top: 4px; }
+.investment-plan .ip-sizing-card-more { margin-top: 10px; }
+.investment-plan .ip-sizing-card-more summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 650;
+}
+.investment-plan .ip-sizing-card-more dl {
+  display: grid;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+.investment-plan .ip-sizing-card-more dt { color: var(--text-secondary); font-size: 0.8rem; }
+.investment-plan .ip-sizing-card-more dd { margin: 2px 0 0; }
+
+@media (max-width: 640px) {
+  .investment-plan .ip-sizing-class { min-width: 0; }
+  .investment-plan .ip-sizing-class thead { display: none; }
+  .investment-plan .ip-sizing-class,
+  .investment-plan .ip-sizing-class tbody,
+  .investment-plan .ip-sizing-class tr,
+  .investment-plan .ip-sizing-class th,
+  .investment-plan .ip-sizing-class td { display: block; width: 100%; }
+  .investment-plan .ip-sizing-class tr {
+    margin: 0 0 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+  }
+  .investment-plan .ip-sizing-class th[scope="row"] { border: 0; padding: 0 0 6px; font-size: 0.95rem; }
+  .investment-plan .ip-sizing-class td {
+    border: 0;
+    padding: 2px 0;
+  }
+  .investment-plan .ip-sizing-class td::before {
+    content: attr(data-label);
+    display: inline;
+    color: var(--text-secondary);
+    margin-right: 0.4em;
+    font-size: 0.8rem;
+  }
+}

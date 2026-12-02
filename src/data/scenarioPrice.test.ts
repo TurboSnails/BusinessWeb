@@ -58,7 +58,7 @@ describe('研究档案数据：情景价全部结构化', () => {
     const counts = { ok: 0, missing: 0, text: 0 }
     for (const market of ['cn', 'hk', 'us', 'adr']) {
       const env = JSON.parse(readFileSync(resolve(`public/data/${market}.json`), 'utf8')) as { schemaVersion: number; data: { scenarios?: { price: unknown }[] }[] }
-      expect(env.schemaVersion, market).toBe(3)
+      expect(env.schemaVersion, market).toBe(4)
       for (const c of env.data) for (const s of c.scenarios ?? []) {
         expect(isScenarioPrice(s.price), JSON.stringify(s.price)).toBe(true)
         counts[(s.price as { status: keyof typeof counts }).status]++

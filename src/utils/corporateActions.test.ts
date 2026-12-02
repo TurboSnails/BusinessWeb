@@ -8,8 +8,9 @@ describe('corporate-actions.json 前端读取', () => {
     const parsed = corporateActionsSchema.safeParse(raw)
     expect(parsed.success).toBe(true)
     if (!parsed.success) return
-    expect(parsed.data.coverage.universe).toBe(1661)
-    expect(Object.keys(parsed.data.securities)).toHaveLength(1661)
+    // 覆盖范围随研究池增减（2026-12-02 KVUE、WBD 退市移出后 1659），只卡全覆盖与量级
+    expect(parsed.data.coverage.universe).toBeGreaterThan(1500)
+    expect(Object.keys(parsed.data.securities)).toHaveLength(parsed.data.coverage.universe)
     expect(corporateActionFor(parsed.data, { market: 'ndx', code: 'NVDA' })).toBe(parsed.data.securities['US.NVDA'])
     expect(corporateActionFor(parsed.data, { market: 'hk', code: '700' })).toBe(parsed.data.securities['HK.00700'])
     expect(corporateActionFor(parsed.data, { market: 'cn', code: '600519' })).toBe(parsed.data.securities['CN.SH.600519'])

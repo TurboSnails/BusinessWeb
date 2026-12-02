@@ -192,7 +192,7 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
     expect(within(region).getByRole('heading', { name: '一、半凯利 + 仓位硬上限' })).toBeTruthy()
     expect(within(region).getByRole('heading', { name: '二、彼得·林奇真实的仓位配置' })).toBeTruthy()
     expect(region.textContent).toContain('你的主观判断，不是统计结果')
-    expect(region.textContent).toContain('他自己基金的分布，不是给个人的建议')
+    expect(region.textContent).toContain('他管理基金时的配置习惯，不是给个人的配方')
     expect(region.textContent).toContain('Thorp 2006')
     expect(region.textContent).toContain('BTS p.306')
     // MSFT：b = (500 − 400) ÷ (400 − 300) = 1，胜率 50% → 全凯利 0

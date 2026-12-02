@@ -1,4 +1,4 @@
-// 「仓位控制建议」组件：赔率、胜率输入、手填赔率、林奇分类对照。持仓与研究数据全是虚构的。
+// 「仓位控制建议」组件：赔率、胜率输入、手填赔率、林奇分类对照、排序过滤与批量胜率。持仓与研究数据全是虚构的。
 import React from 'react'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
@@ -73,14 +73,64 @@ describe('PositionSizingSection', () => {
     await waitFor(() => expect((within(rowOf('MSFT')).getByRole('spinbutton', { name: /MSFT 胜率/ }) as HTMLInputElement).value).toBe('30'))
   })
 
-  it('林奇分类对照：未分类、分类存疑、持仓只数与他的建议并列，基金分布标明不是给个人的建议', async () => {
+  it('批量胜率与恢复默认 50%，不改存储键', async () => {
+    renderIt()
+    await waitFor(() => expect(rowOf('MSFT').textContent).toContain('2.00'))
+    fireEvent.change(screen.getByTestId('ip-sizing-batch-p'), { target: { value: '60' } })
+    fireEvent.click(screen.getByTestId('ip-sizing-batch-apply'))
+    expect(JSON.parse(localStorage.getItem('ip-position-sizing-v1')!).p).toEqual({ MSFT: 60, GOOGL: 60, BTC: 60 })
+    // p = 60%，b = 2 → 0.6 − 0.4/2 = 0.4
+    expect(rowOf('MSFT').textContent).toContain('40.0%')
+    fireEvent.click(screen.getByTestId('ip-sizing-reset-p'))
+    expect(JSON.parse(localStorage.getItem('ip-position-sizing-v1')!).p).toEqual({})
+    expect((within(rowOf('MSFT')).getByRole('spinbutton', { name: /MSFT 胜率/ }) as HTMLInputElement).value).toBe('50')
+  })
+
+  it('默认按超出排序；可切回持仓顺序；只看高于上限可过滤', async () => {
+    renderIt()
+    await waitFor(() => expect(rowOf('MSFT').textContent).toContain('2.00'))
+    const sort = screen.getByTestId('ip-sizing-sort') as HTMLSelectElement
+    expect(sort.value).toBe('excess')
+    const codes = () =>
+      within(screen.getByTestId('ip-sizing-table'))
+        .getAllByRole('row')
+        .slice(1)
+        .map(r => r.textContent?.match(/\b(MSFT|GOOGL|BTC)\b/)?.[0])
+    // 虚构价格下 BTC / GOOGL 往往更超限，至少三行都在
+    expect(codes().sort()).toEqual(['BTC', 'GOOGL', 'MSFT'])
+    fireEvent.change(sort, { target: { value: 'holdings' } })
+    expect(codes()).toEqual(['MSFT', 'GOOGL', 'BTC'])
+    fireEvent.click(screen.getByTestId('ip-sizing-only-over'))
+    const filtered = codes()
+    expect(filtered.length).toBeGreaterThan(0)
+    expect(filtered.every(Boolean)).toBe(true)
+    for (const code of filtered) {
+      expect(rowOf(code!).className).toContain('is-over')
+    }
+  })
+
+  it('林奇对照表合成：括注叫法、用途、对照判断；基金习惯不是个人配方；方法说明默认折叠', async () => {
     renderIt()
     const cls = screen.getByTestId('ip-sizing-class')
-    await waitFor(() => expect(cls.textContent).toContain('稳健型'))
-    expect(cls.textContent).toContain('他自己基金的分布，不是给个人的建议')
+    await waitFor(() => expect(cls.textContent).toContain('稳健型（稳健成长股）'))
+    expect(cls.textContent).toContain('他管理基金时的配置习惯，不是给个人的配方')
+    expect(cls.textContent).toContain('快速增长型（快速成长股）')
+    expect(cls.textContent).toContain('资产型（隐蔽资产型）')
+    expect(cls.textContent).toContain('获取高额收益')
+    expect(cls.textContent).toContain('降低组合波动')
     expect(within(cls).getByRole('row', { name: /未分类/ }).textContent).toContain('BTC')
+    expect(screen.getByTestId('ip-sizing-compare-稳健型').textContent).toMatch(/高于|在范围内|低于/)
+    expect(screen.getByTestId('ip-sizing-compare-困境反转型').textContent).toBe('—')
     expect(screen.getByTestId('ip-sizing-odd').textContent).toContain('GOOGL 显示为缓慢增长型')
     expect(screen.getByTestId('ip-sizing-compare').textContent).toContain('持仓 3 只（含比特币）')
     expect(screen.getByText(/他没有给个人开过百分比配方/)).toBeTruthy()
+    expect(screen.getByTestId('ip-sizing-lynch-lead').textContent).toContain('约 29.2%')
+    expect(screen.getByTestId('ip-sizing-kpis').textContent).toContain('高于建议上限')
+    // 计算步骤默认收起
+    const steps = screen.getByText('计算步骤：赔率、胜率、半凯利与三道硬上限怎么来的').closest('details')
+    expect(steps).toBeTruthy()
+    expect((steps as HTMLDetailsElement).open).toBe(false)
+    // 已删掉散落的「他自己基金的类别分布」那条
+    expect(screen.queryByText(/他自己基金的类别分布/)).toBeNull()
   })
 })

@@ -25,6 +25,12 @@ describe('本轮行情与旧研究模型分别标时',()=>{
     expect(updated.asOf).toContain('2026-09-30')
     expect(updated.asOf).toContain('2026-10-13')
     expect(old.metrics[0][1]).toContain('$100')
+    expect(updated.marketRefresh?.priceRef).toEqual({ key: 'us:TEST', closeDate: '2026-10-12' })
+    expect(updated.marketRefresh?.trailingPE).toBe(24)
+    expect(updated.marketRefresh?.forwardPE).toBe(null)
+    expect(updated.marketRefresh?.low52).toBe(70)
+    expect(updated.marketRefresh?.high52).toBe(150)
+    expect(updated.metrics.find(([k])=>k==='本轮供应商 TTM PE')?.[1]).toBe('24.00×；供应商滚动口径，需核实原文')
   })
   it('只重算旧情景相对新价的收益，明确模型未重估',()=>{
     const updated=applyCompanyMarketRefresh(company(),quote)

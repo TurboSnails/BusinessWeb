@@ -12,7 +12,8 @@ function valuationSpec(market) {
   return {
     shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 3, currency: CURRENCY[market], indent: 2,
     units: {
-      'records[].price.value': '上市地币种（见 records[].price.currency）',
+      'records[].price.value': '上市地币种（见 records[].price.currency）；本轮保留，机读优先 priceRef',
+      'records[].priceRef': '{key, closeDate} → companyMarketSnapshot；无行情时 null',
       'records[].value.low|base|high': '上市地币种（每股）',
       'records[].comparison.low|base|high': 'ratio（估值 / 现价 − 1）',
     },

@@ -107,9 +107,41 @@ export const LYNCH_CLASSES = ['快速增长型', '稳健型', '周期型', '困�
 export const UNCLASSIFIED = '未分类'
 
 /**
- * 林奇自己基金的类别分布（OUWS 第 16 章）：成长股不超过 30–40%，稳健股、周期股通常各 10–20%，其余困境反转。
- * 只作对照，不是给个人的建议。
+ * 林奇自己基金的类别分布与用途（OUWS 第 16 章）。
+ * 只作对照——他管理基金时的配置习惯，不是给个人的配方。
+ * band：有上下限的用 min/max；「不超过 30–40%」取上限 40%；困境反转与无比例的不判断。
  */
+export type LynchClassMeta = {
+  /** 他基金里的比例文案 */
+  mix: string
+  /** 投资目的；没有则 null */
+  purpose: string | null
+  /** 用户/书里的叫法，展示时括注 */
+  alias: string | null
+  /** null = 对照栏写「—」 */
+  band: { min?: number; max: number } | null
+}
+
+export const LYNCH_CLASS_META: Record<string, LynchClassMeta> = {
+  快速增长型: { mix: '通常不超过 30–40%', purpose: '获取高额收益', alias: '快速成长股', band: { max: 0.4 } },
+  稳健型: { mix: '通常 10–20%', purpose: '降低组合波动', alias: '稳健成长股', band: { min: 0.1, max: 0.2 } },
+  周期型: { mix: '通常 10–20%', purpose: '获取周期反转收益', alias: '周期股', band: { min: 0.1, max: 0.2 } },
+  困境反转型: { mix: '其余部分', purpose: '寻找低估及反转机会', alias: '困境反转股', band: null },
+  缓慢增长型: { mix: '—', purpose: null, alias: null, band: null },
+  资产型: { mix: '—', purpose: null, alias: '隐蔽资产型', band: null },
+  [UNCLASSIFIED]: { mix: '—', purpose: null, alias: null, band: null },
+}
+
+/** 对照表固定行序：六类 + 未分类 */
+export const LYNCH_COMPARE_ORDER: readonly string[] = [...LYNCH_CLASSES, UNCLASSIFIED]
+
+/** 页面展示名：本站类别名（用户叫法） */
+export function lynchClassLabel(cls: string): string {
+  const alias = LYNCH_CLASS_META[cls]?.alias
+  return alias ? `${cls}（${alias}）` : cls
+}
+
+/** 林奇自己基金的类别分布短文案（OUWS 第 16 章）；完整字段见 LYNCH_CLASS_META */
 export const LYNCH_FUND_MIX: Partial<Record<string, string>> = {
   快速增长型: '不超过 30–40%',
   稳健型: '通常 10–20%',
@@ -117,7 +149,31 @@ export const LYNCH_FUND_MIX: Partial<Record<string, string>> = {
   困境反转型: '其余部分',
 }
 
+export type LynchCompare = '高于' | '在范围内' | '低于' | '—'
+
+/** 作者当前占比相对他基金习惯的对照；困境反转与无比例类别不判断 */
+export function lynchCompare(cls: string, weight: number): LynchCompare {
+  const band = LYNCH_CLASS_META[cls]?.band
+  if (!band) return '—'
+  if (weight > band.max + TOLERANCE) return '高于'
+  if (band.min != null && weight < band.min - TOLERANCE) return '低于'
+  return '在范围内'
+}
+
+/** 当前占比相对建议上限的超出量；没有当前占比时排到最后 */
+export function excessOverSuggested(weight: number | null, suggested: number): number {
+  if (weight == null) return Number.NEGATIVE_INFINITY
+  return weight - suggested
+}
+
 export type ClassWeight = { cls: string; weight: number; codes: string[] }
+
+export type LynchClassRow = ClassWeight & {
+  label: string
+  mix: string
+  purpose: string | null
+  compare: LynchCompare
+}
 
 /** 按林奇类别汇总当前占比；没有类别的记为「未分类」。按 LYNCH_CLASSES 的顺序，未分类放最后，空类不列 */
 export function weightsByClass(items: readonly { code: string; cls: string | null; weight: number | null }[]): ClassWeight[] {
@@ -134,4 +190,20 @@ export function weightsByClass(items: readonly { code: string; cls: string | nul
     return c === UNCLASSIFIED ? 99 : i < 0 ? 50 : i
   }
   return [...map.values()].sort((a, b) => order(a.cls) - order(b.cls))
+}
+
+/** 林奇对照表：六类 + 未分类一律列出（空类占比 0、持仓空） */
+export function lynchClassRows(items: readonly { code: string; cls: string | null; weight: number | null }[]): LynchClassRow[] {
+  const by = new Map(weightsByClass(items).map(c => [c.cls, c]))
+  return LYNCH_COMPARE_ORDER.map(cls => {
+    const cur = by.get(cls) ?? { cls, weight: 0, codes: [] as string[] }
+    const meta = LYNCH_CLASS_META[cls] ?? LYNCH_CLASS_META[UNCLASSIFIED]
+    return {
+      ...cur,
+      label: lynchClassLabel(cls),
+      mix: meta.mix,
+      purpose: meta.purpose,
+      compare: lynchCompare(cls, cur.weight),
+    }
+  })
 }

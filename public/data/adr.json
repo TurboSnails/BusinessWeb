@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "source": [
     {
       "id": "research-archive",
@@ -13,14 +13,17 @@
     }
   ],
   "asOf": "2026-12-01",
-  "generatedAt": "2026-12-01T22:30:40.292Z",
+  "generatedAt": "2026-12-02T11:25:40.913Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
   "units": {
     "data[].marketRefresh.price": "报价币种（见 marketRefresh.currency）",
     "data[].marketRefresh.priceDate": "YYYY-MM-DD（行情日）",
-    "data[].metrics": "展示文本：数值与单位写在同一字符串里（3.6 待拆成数值字段）",
+    "data[].marketRefresh.priceRef": "{key, closeDate} → companyMarketSnapshot",
+    "data[].marketRefresh.trailingPE|forwardPE": "倍（供应商）；缺失 null",
+    "data[].marketRefresh.low52|high52": "报价币种（见 marketRefresh.currency）；缺失 null",
+    "data[].metrics": "展示文本（含单位）；机读数字看 marketRefresh / scenarios[].price；手工研究散文不硬拆",
     "data[].scenarios[].price": "结构化情景价 {status: ok|missing|text, value: 每股价（区间为下限）|null, high?: 区间上限, currency: CNY|HKD|USD|null, note?: 括注或缺失原因, fmt?: 复现原写法的格式提示}；展示文本见 src/data/scenarioPrice.ts scenarioPriceText"
   },
   "currency": "USD",
@@ -37,7 +40,7 @@
       "headline": "观察：事实已复核；业务增长有原件支撑，但不以营收增长推算2027 EPS；7nm以下不是HPC收入占比。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；先进制程晶圆需求、HPC结构与封装产能能否把资本开支转化为自由现金流，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -231,7 +234,7 @@
       },
       "researchReport": "research/adr-2026-10-07/TSM.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.340372+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.340372+00:00",
         "priceDate": "2026-12-01",
@@ -241,7 +244,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；2026Q2，TIFRS，期末2026-06-30；公告2026-07-16；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:TSM",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 24.51847,
+        "forwardPE": 16.156963,
+        "low52": 275.08,
+        "high52": 487.47
       }
     },
     {
@@ -255,7 +266,7 @@
       "headline": "观察：事实已复核；基本与摊薄EPS分列；纽约注册普通股不应笼统叫ADS；现金流受客户预付款波动影响。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；EUV与High-NA出货、服务升级和订单转换影响收入确认，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -449,7 +460,7 @@
       },
       "researchReport": "research/adr-2026-10-07/ASML.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.282345+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.282345+00:00",
         "priceDate": "2026-12-01",
@@ -459,7 +470,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:01 UTC；2026Q2，US GAAP；实际期末6月28日，期末2026-06-28；公告2026-07-15；[STALE] 期末距研究日101天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:ASML",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 32.22491,
+        "forwardPE": 20.829073,
+        "low52": 1010.01,
+        "high52": 1999.96
       }
     },
     {
@@ -473,7 +492,7 @@
       "headline": "观察：事实已复核；reported增长含上年340B拨备逆转及本年减值；不把调整后的恢复视为无风险加速。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；GLP-1销量、净实现价格与新增适应症决定盈利持续性，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -667,7 +686,7 @@
       },
       "researchReport": "research/adr-2026-10-07/NVO.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.616361+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.616361+00:00",
         "priceDate": "2026-12-01",
@@ -677,7 +696,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2及H1，IFRS/调整后分列，期末2026-06-30；公告2026-08-04；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:NVO",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.297979,
+        "forwardPE": 11.610159,
+        "low52": 35.12,
+        "high52": 64.16
       }
     },
     {
@@ -691,7 +718,7 @@
       "headline": "观察：事实已复核；合同积压与收入不是同一指标；收购对non-IFRS利润指引的摊薄须保留。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；云积压转为收入、迁移客户与费用率推动利润，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -885,7 +912,7 @@
       },
       "researchReport": "research/adr-2026-10-07/SAP.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.180587+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.180587+00:00",
         "priceDate": "2026-12-01",
@@ -895,7 +922,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2及H1，IFRS/non-IFRS，期末2026-06-30；公告2026-07-28；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SAP",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 25.596514,
+        "forwardPE": 21.567747,
+        "low52": 144.97,
+        "high52": 255.9
       }
     },
     {
@@ -909,7 +944,7 @@
       "headline": "观察：事实已复核；财年标签修正为FY2027Q1；制造现金与汽车金融债务必须拆开。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；混动结构、销量和地域定价推动利润，金融业务须单独估值，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -1103,7 +1138,7 @@
       },
       "researchReport": "research/adr-2026-10-07/TM.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.340372+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.340372+00:00",
         "priceDate": "2026-12-01",
@@ -1113,7 +1148,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2027Q1，2026年4–6月；IFRS，期末2026-06-30；公告2026-08-04；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:TM",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 9.742362,
+        "forwardPE": 13.53929,
+        "low52": 166.1,
+        "high52": 248.9
       }
     },
     {
@@ -1127,7 +1170,7 @@
       "headline": "观察：事实已复核；金融分拆前后EPS不可拼接；游戏、音乐及传感器需SOTP重新建模。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；游戏服务、音乐版权复购与传感器结构驱动利润，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -1321,7 +1364,7 @@
       },
       "researchReport": "research/adr-2026-10-07/SONY.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.180587+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.180587+00:00",
         "priceDate": "2026-12-01",
@@ -1331,7 +1374,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2026Q1，2026年4–6月；IFRS，期末2026-06-30；公告2026-07-31；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SONY",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 20.238806,
+        "forwardPE": 22.789915,
+        "low52": 19.32,
+        "high52": 28.83
       }
     },
     {
@@ -1345,7 +1396,7 @@
       "headline": "观察：事实已复核；core EPS不能替代reported EPS；每美股单位比例另核；浏览器已核读公司网页，直接下载403不代表业务恶化。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；新药上市、适应症扩展和地域渗透推动增长，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -1539,7 +1590,7 @@
       },
       "researchReport": "research/adr-2026-10-07/AZN.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.282345+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.282345+00:00",
         "priceDate": "2026-12-01",
@@ -1549,7 +1600,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026H1及Q2，reported/core，期末2026-06-30；公告2026-07-27；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:AZN",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 25.666195,
+        "forwardPE": 16.034752,
+        "low52": 153.41,
+        "high52": 212.71
       }
     },
     {
@@ -1563,7 +1622,7 @@
       "headline": "观察：事实已复核；销量贡献+18pp被仿制竞争−14pp与价格−3pp抵销，不能仅按收入增长判断药品份额。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；核心药物推广、适应症扩张与研发效率推动收入，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -1757,7 +1816,7 @@
       },
       "researchReport": "research/adr-2026-10-07/NVS.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.616361+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.616361+00:00",
         "priceDate": "2026-12-01",
@@ -1767,7 +1826,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2及H1，IFRS/core，期末2026-06-30；公告2026-07-21；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:NVS",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 28.398855,
+        "forwardPE": 14.940178,
+        "low52": 129.98,
+        "high52": 170.46
       }
     },
     {
@@ -1781,7 +1848,7 @@
       "headline": "观察：事实已复核；业务利润增长与IFRS净利大跌同时存在；Opella/EuroAPI及调整桥接未闭合，不机械年化business EPS。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；Dupixent渗透、新药与疫苗带来结构变化，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -1975,7 +2042,7 @@
       },
       "researchReport": "research/adr-2026-10-07/SNY.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.180587+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.180587+00:00",
         "priceDate": "2026-12-01",
@@ -1985,7 +2052,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:00 UTC；2026Q2及H1，IFRS/business，期末2026-06-30；公告2026-07-30；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SNY",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 26.965174,
+        "forwardPE": 9.996606,
+        "low52": 39.07,
+        "high52": 54.775
       }
     },
     {
@@ -1999,7 +2074,7 @@
       "headline": "观察：事实已复核；核心盈利需与重估、处置和诉讼逐项桥接，不能把reported低PE当作折价证明。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；呼吸/免疫药、HIV与疫苗的销量及产品结构，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -2193,7 +2268,7 @@
       },
       "researchReport": "research/adr-2026-10-07/GSK.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.521199+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.521199+00:00",
         "priceDate": "2026-12-01",
@@ -2203,7 +2278,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2及H1，reported/core，期末2026-06-30；公告2026-07-28；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:GSK",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 17.275263,
+        "forwardPE": 10.029108,
+        "low52": 45.83,
+        "high52": 61.7
       }
     },
     {
@@ -2217,7 +2300,7 @@
       "headline": "观察：事实已复核；经营现金不等于FCF；高商品价格与营运资本流入不能按季度四倍长期外推。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；LNG产销和综合业务现金流提供穿越周期能力，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -2411,7 +2494,7 @@
       },
       "researchReport": "research/adr-2026-10-07/SHEL.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.180587+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.180587+00:00",
         "priceDate": "2026-12-01",
@@ -2421,7 +2504,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2及H1，IFRS/adjusted，期末2026-06-30；公告2026-07-30；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SHEL",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.460069,
+        "forwardPE": 8.691178,
+        "low52": 68.625,
+        "high52": 109.37
       }
     },
     {
@@ -2435,7 +2526,7 @@
       "headline": "观察：事实已复核；H1净利不可与Q2分部现金拼接；CFFO排除营运资本，不等于会计OCF。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；上游产量、LNG和电力组合提高多元现金流，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -2629,7 +2720,7 @@
       },
       "researchReport": "research/adr-2026-10-07/TTE.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.340372+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.340372+00:00",
         "priceDate": "2026-12-01",
@@ -2639,7 +2730,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2及H1，IFRS/adjusted，期末2026-06-30；公告2026-07-23；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:TTE",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.765469,
+        "forwardPE": 7.232605,
+        "low52": 62.16,
+        "high52": 95.78
       }
     },
     {
@@ -2653,7 +2752,7 @@
       "headline": "观察：事实已复核；RC利润非IFRS归属利润，出售资产及重整不能视为永久增长。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；上游产量、成本重整和资本配置能否恢复现金，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -2847,7 +2946,7 @@
       },
       "researchReport": "research/adr-2026-10-07/BP.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.449093+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.449093+00:00",
         "priceDate": "2026-12-01",
@@ -2857,7 +2956,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；2026Q2及H1，IFRS/underlying RC，期末2026-06-30；公告2026-08-04；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:BP",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 21.663416,
+        "forwardPE": 7.580607,
+        "low52": 33.22,
+        "high52": 51.49
       }
     },
     {
@@ -3077,7 +3184,7 @@
       },
       "researchReport": "research/adr-2026-10-07/HSBC.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.729698+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.729698+00:00",
         "priceDate": "2026-12-01",
@@ -3087,7 +3194,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；2026H1，IFRS，期末2026-06-30；公告2026-08-04；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:HSBC",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.891503,
+        "forwardPE": 8.902603,
+        "low52": 70.77,
+        "high52": 107.92
       }
     },
     {
@@ -3101,7 +3216,7 @@
       "headline": "观察：事实已复核；撤回金融公司OCF/FCF筛选；季度盈利与全年目标分列，重新核普通股ROE与信用成本。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；日元利率变化、贷款需求与海外业务推动利差，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -3295,7 +3410,7 @@
       },
       "researchReport": "research/adr-2026-10-07/MUFG.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.452343+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.452343+00:00",
         "priceDate": "2026-12-01",
@@ -3305,7 +3420,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2026Q1，2026年4–6月；日本准则，期末2026-06-30；公告2026-08-03；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:MUFG",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 13.193549,
+        "forwardPE": 19.85437,
+        "low52": 15.37,
+        "high52": 24.26
       }
     },
     {
@@ -3319,7 +3442,7 @@
       "headline": "观察：事实已复核；公司全年预测不是季度实际；回购不能只提高EPS而忽略资本消耗。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；利率正常化、费用业务和资产配置影响回报，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -3513,7 +3636,7 @@
       },
       "researchReport": "research/adr-2026-10-07/SMFG.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.180587+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.180587+00:00",
         "priceDate": "2026-12-01",
@@ -3523,7 +3646,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；FY2026Q1，2026年4–6月；日本准则，期末2026-06-30；公告2026-07-31；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SMFG",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 14.315152,
+        "forwardPE": 57.60976,
+        "low52": 18.42,
+        "high52": 27.62
       }
     },
     {
@@ -3741,7 +3872,7 @@
       },
       "researchReport": "research/adr-2026-10-07/TD.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.338921+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.338921+00:00",
         "priceDate": "2026-12-01",
@@ -3751,7 +3882,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2026Q3，2026年5–7月；IFRS，期末2026-07-31；公告2026-08-27",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:TD",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 17.09644,
+        "forwardPE": 14.453194,
+        "low52": 83,
+        "high52": 128.79
       }
     },
     {
@@ -3765,7 +3904,7 @@
       "headline": "观察：事实已复核；财年最新Q3不是自然年Q2；股价美元而EPS加元，不能直接相除。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；银行、财富与资本市场的收入多元化，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -3959,7 +4098,7 @@
       },
       "researchReport": "research/adr-2026-10-07/RY.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.970758+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.970758+00:00",
         "priceDate": "2026-12-01",
@@ -3969,7 +4108,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2026Q3，2026年5–7月；IFRS，期末2026-07-31；公告2026-08-27",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:RY",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 16.202797,
+        "forwardPE": 14.549718,
+        "low52": 152.51,
+        "high52": 218.57
       }
     },
     {
@@ -3983,7 +4130,7 @@
       "headline": "观察：事实已复核；GAAP净利大幅含重估；FCF仍需扣SBC经济成本和摊薄，不能沿用旧低PE论点。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；GMV、支付渗透和商户订阅推动增长，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -4177,7 +4324,7 @@
       },
       "researchReport": "research/adr-2026-10-07/SHOP.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.180587+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.180587+00:00",
         "priceDate": "2026-12-01",
@@ -4187,7 +4334,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:00 UTC；2026Q2及H1，US GAAP，期末2026-06-30；公告2026-08-05；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SHOP",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 86.42945,
+        "forwardPE": 57.25619,
+        "low52": 94,
+        "high52": 180.88
       }
     },
     {
@@ -4201,7 +4356,7 @@
       "headline": "观察：事实已复核；报告币种EUR、交易币种USD；同比从亏损转盈受税与SBC波动影响，不能直接构造PEG。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；付费用户、ARPU、版权结构和广告变现，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -4395,7 +4550,7 @@
       },
       "researchReport": "research/adr-2026-10-07/SPOT.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.338921+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.338921+00:00",
         "priceDate": "2026-12-01",
@@ -4405,7 +4560,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；2026Q2及H1，IFRS，期末2026-06-30；公告2026-08-04；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SPOT",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 38.095676,
+        "forwardPE": 36.493694,
+        "low52": 405,
+        "high52": 635
       }
     },
     {
@@ -4419,7 +4582,7 @@
       "headline": "观察：事实已复核；净利增长与营业利润下降并存；授权合同、关联方及税项需拆分，adjusted不得替代GAAP。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；新架构版税、计算平台渗透与授权合同，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -4613,7 +4776,7 @@
       },
       "researchReport": "research/adr-2026-10-07/ARM.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.282345+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.282345+00:00",
         "priceDate": "2026-12-01",
@@ -4623,7 +4786,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:01 UTC；FY2027Q1，2026年4–6月；US GAAP，期末2026-06-30；公告2026-07-29；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:ARM",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 206.29884,
+        "forwardPE": 58.14247,
+        "low52": 100.02,
+        "high52": 452.7
       }
     },
     {
@@ -4637,7 +4808,7 @@
       "headline": "观察：事实已复核；增长含上年EV损失和FX比较效应，不把117%当作持续EPS增速。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；摩托车现金流、混动车型及销量结构，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -4823,7 +4994,7 @@
       },
       "researchReport": "research/adr-2026-10-07/HMC.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.729698+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.729698+00:00",
         "priceDate": "2026-12-01",
@@ -4833,7 +5004,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；FY2027Q1，2026年4–6月；IFRS，期末2026-06-30；公告2026-08-05；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:HMC",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": null,
+        "low52": 23.25,
+        "high52": 36.88
       }
     },
     {
@@ -4847,7 +5026,7 @@
       "headline": "观察：事实已复核；混合债融资不是经营现金；权益伙伴贡献与处置需单列，油气用中周期模型。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；油气产量和天然气组合提供经营现金，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -5041,7 +5220,7 @@
       },
       "researchReport": "research/adr-2026-10-07/E.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.169194+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.169194+00:00",
         "priceDate": "2026-12-01",
@@ -5051,7 +5230,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2及H1，IFRS/adjusted，期末2026-06-30；公告2026-08-04；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:E",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 16.032448,
+        "forwardPE": 7.907778,
+        "low52": 36.5,
+        "high52": 62.16
       }
     },
     {
@@ -5065,7 +5252,7 @@
       "headline": "观察：事实已复核；每股单位为直接普通股，但财报加元；价格/运量及费用率优先于简单收入外推。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；货运量、价格及营运效率推动现金流，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -5259,7 +5446,7 @@
       },
       "researchReport": "research/adr-2026-10-07/CNI.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.795617+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.795617+00:00",
         "priceDate": "2026-12-01",
@@ -5269,7 +5456,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2及H1，US GAAP，加元，期末2026-06-30；公告2026-07-24；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:CNI",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 22.517422,
+        "forwardPE": 20.142298,
+        "low52": 94.06,
+        "high52": 131.55
       }
     },
     {
@@ -5283,7 +5478,7 @@
       "headline": "观察：事实已复核；普通股每股便士不是每ADS美元；赔偿、资本及有形净资产必须重估。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；英国存贷款利差、费用及业务数字化，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -5477,7 +5672,7 @@
       },
       "researchReport": "research/adr-2026-10-07/LYG.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.246533+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.246533+00:00",
         "priceDate": "2026-12-01",
@@ -5487,7 +5682,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026H1，IFRS，期末2026-06-30；公告2026-07-30；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:LYG",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 9.519231,
+        "forwardPE": 8.409928,
+        "low52": 4.81,
+        "high52": 6.34
       }
     },
     {
@@ -5501,7 +5704,7 @@
       "headline": "观察：事实已复核；集团净利不等于归属普通股；电商与即时零售投入、投资损益及FCF另列。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；云AI收入、电商变现和国际规模经济能否覆盖补贴投入，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -5695,7 +5898,7 @@
       },
       "researchReport": "research/adr-2026-10-07/BABA.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.282345+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.282345+00:00",
         "priceDate": "2026-12-01",
@@ -5705,7 +5908,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:05:20 UTC；FY2027Q1，2026年6月季度；US GAAP，期末2026-06-30；公告2026-08-20；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:BABA",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 13.157504,
+        "forwardPE": 9.680937,
+        "low52": 80.96,
+        "high52": 181.1
       }
     },
     {
@@ -5719,7 +5930,7 @@
       "headline": "观察：事实已复核；平台规模增长与普通股净利下降同时存在，跨境业务缺少独立披露不能默认Temu占比。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；国内商户服务与跨境交易的量价及投入回报，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -5913,7 +6124,7 @@
       },
       "researchReport": "research/adr-2026-10-07/PDD.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.617525+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.617525+00:00",
         "priceDate": "2026-12-01",
@@ -5923,7 +6134,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:00 UTC；2026Q2，US GAAP/non-GAAP，期末2026-06-30；公告2026-08-25；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:PDD",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 9.778942,
+        "forwardPE": 7.0313563,
+        "low52": 71.94,
+        "high52": 125.36
       }
     },
     {
@@ -5937,7 +6156,7 @@
       "headline": "观察：事实已复核；零售利润、物流与新业务投入拆开；H1不能当单季；USD51.1bn不要误读脚注为151.1bn。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；零售效率、物流外部客户及投入回报，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -6131,7 +6350,7 @@
       },
       "researchReport": "research/adr-2026-10-07/JD.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.893340+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.893340+00:00",
         "priceDate": "2026-12-01",
@@ -6141,7 +6360,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:01 UTC；2026Q2及H1，US GAAP/non-GAAP，期末2026-06-30；公告2026-08-13；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:JD",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 15.423077,
+        "forwardPE": 6.155906,
+        "low52": 24.508,
+        "high52": 34.3
       }
     },
     {
@@ -6155,7 +6382,7 @@
       "headline": "观察：事实已复核；AI子业务增长不能掩盖集团收入下降；管理层新分组不可与旧core标签直接拼接。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；云算力和AI产品能否抵消传统广告压力，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -6349,7 +6576,7 @@
       },
       "researchReport": "research/adr-2026-10-07/BIDU.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.449093+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.449093+00:00",
         "priceDate": "2026-12-01",
@@ -6359,7 +6586,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:01 UTC；2026Q2，US GAAP/non-GAAP，期末2026-06-30；公告2026-08-18；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:BIDU",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 20.082823,
+        "forwardPE": 11.387952,
+        "low52": 60.12,
+        "high52": 165.3
       }
     },
     {
@@ -6373,7 +6608,7 @@
       "headline": "观察：事实已复核；本轮摘要给的是基本EPS，估值不能标作摊薄TTM；投资及游戏生命周期分别跟踪。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；老游戏流水、新产品与海外增长，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -6567,7 +6802,7 @@
       },
       "researchReport": "research/adr-2026-10-07/NTES.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.616361+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.616361+00:00",
         "priceDate": "2026-12-01",
@@ -6577,7 +6812,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:00 UTC；2026Q2，US GAAP/non-GAAP，期末2026-06-30；公告2026-08-20；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:NTES",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 14.513774,
+        "forwardPE": 10.27657,
+        "low52": 98.83,
+        "high52": 149.11
       }
     },
     {
@@ -6591,7 +6834,7 @@
       "headline": "观察：事实已复核；监管处罚及收入冲减同时影响GAAP；剔除费用不撤销现金支付和整改风险。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；出境游与国际平台增长能否抵消监管后影响，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -6785,7 +7028,7 @@
       },
       "researchReport": "research/adr-2026-10-07/TCOM.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.338921+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.338921+00:00",
         "priceDate": "2026-12-01",
@@ -6795,7 +7038,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:01 UTC；2026Q2及H1，US GAAP/non-GAAP，期末2026-06-30；公告2026-09-16；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:TCOM",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 8.3286295,
+        "forwardPE": 10.010386,
+        "low52": 37.58,
+        "high52": 78.99
       }
     },
     {
@@ -6809,7 +7060,7 @@
       "headline": "观察：事实已复核；每股增长含回购及投资收益，核心经营增速与美元EPS不可等同。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；同店销量、门店扩张、加盟和效率提高，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -7003,7 +7254,7 @@
       },
       "researchReport": "research/adr-2026-10-07/YUMC.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.902973+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.902973+00:00",
         "priceDate": "2026-12-01",
@@ -7013,7 +7264,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2，US GAAP/core，期末2026-06-30；公告2026-07-30；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:YUMC",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 17.854166,
+        "forwardPE": 15.185118,
+        "low52": 39.715,
+        "high52": 58.39
       }
     },
     {
@@ -7027,7 +7286,7 @@
       "headline": "等待证据：事实已复核；adjusted转盈不能当GAAP转盈；9月吉利换电交易有交割条件，不能当全额现金注资。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；交付、车辆毛利和品牌结构改善现金消耗，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -7217,7 +7476,7 @@
       },
       "researchReport": "research/adr-2026-10-07/NIO.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.452343+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.452343+00:00",
         "priceDate": "2026-12-01",
@@ -7227,7 +7486,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；2026Q2及H1，US GAAP/adjusted，期末2026-06-30；公告2026-09-01；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:NIO",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 27.124517,
+        "low52": 2.43,
+        "high52": 7
       }
     },
     {
@@ -7241,7 +7508,7 @@
       "headline": "等待证据：事实已复核；服务收入毛利与汽车毛利分列，不能用集团20.7%当车辆利润率。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；交付、车型结构及技术收入改善盈利，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -7427,7 +7694,7 @@
       },
       "researchReport": "research/adr-2026-10-07/XPEV.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.902973+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.902973+00:00",
         "priceDate": "2026-12-01",
@@ -7437,7 +7704,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2，US GAAP/non-GAAP，期末2026-06-30；公告2026-08-25；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:XPEV",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": null,
+        "low52": 8.02,
+        "high52": 21.985
       }
     },
     {
@@ -7451,7 +7726,7 @@
       "headline": "等待证据：事实已复核；旧盈利框架撤回；库存、新车型销量及费用恢复优先于PE。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；新车型销量、毛利和渠道恢复能否扭转亏损，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -7641,7 +7916,7 @@
       },
       "researchReport": "research/adr-2026-10-07/LI.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.894113+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.894113+00:00",
         "priceDate": "2026-12-01",
@@ -7651,7 +7926,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:01 UTC；2026Q2，US GAAP/non-GAAP，期末2026-06-30；公告2026-08-26；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:LI",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 31.311317,
+        "low52": 10.355,
+        "high52": 20.09
       }
     },
     {
@@ -7665,7 +7948,7 @@
       "headline": "观察：事实已复核；普通股/ADS和H1/单季必须一致；利润改善需拆单票价格与成本。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；包裹量、单票收入及单票成本决定利润，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -7859,7 +8142,7 @@
       },
       "researchReport": "research/adr-2026-10-07/ZTO.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:36.061579+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:36.061579+00:00",
         "priceDate": "2026-12-01",
@@ -7869,7 +8152,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2，US GAAP/adjusted，期末2026-06-30；公告2026-08-19；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:ZTO",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.851064,
+        "forwardPE": 9.096533,
+        "low52": 18.65,
+        "high52": 26.2
       }
     },
     {
@@ -7883,7 +8174,7 @@
       "headline": "观察：事实已复核；毛利提升不能替代家装/租赁收入下降与履约风险检查。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；存量房交易和家装渗透影响服务利润，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -8077,7 +8368,7 @@
       },
       "researchReport": "research/adr-2026-10-07/BEKE.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.449093+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.449093+00:00",
         "priceDate": "2026-12-01",
@@ -8087,7 +8378,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；2026Q2，US GAAP/adjusted，期末2026-06-30；公告2026-08-24；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:BEKE",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 23.3125,
+        "forwardPE": 13.923971,
+        "low52": 13.81,
+        "high52": 19.88
       }
     },
     {
@@ -8101,7 +8400,7 @@
       "headline": "观察：事实已复核；新音乐相关服务定义包含线下演出等，不直接拼旧订阅增长；non-IFRS不是GAAP盈利。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；订阅人数、ARPPU和版权变现推动现金，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -8295,7 +8594,7 @@
       },
       "researchReport": "research/adr-2026-10-07/TME.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.340372+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.340372+00:00",
         "priceDate": "2026-12-01",
@@ -8305,7 +8604,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；2026Q2，IFRS/non-IFRS，期末2026-06-30；公告2026-08-11；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:TME",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 12.373495,
+        "forwardPE": 10.246644,
+        "low52": 7.66,
+        "high52": 18.92
       }
     },
     {
@@ -8319,7 +8626,7 @@
       "headline": "观察：事实已复核；净利暴增不是主营爆发；REIT相关税RMB1.63bn及其他税项需逐项桥接。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；客户复购、客单价与履约效率，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -8513,7 +8820,7 @@
       },
       "researchReport": "research/adr-2026-10-07/VIPS.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.692400+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.692400+00:00",
         "priceDate": "2026-12-01",
@@ -8523,7 +8830,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2，US GAAP/non-GAAP，期末2026-06-30；公告2026-08-25；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:VIPS",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 4.2794614,
+        "forwardPE": 5.0445676,
+        "low52": 12.02,
+        "high52": 20.49
       }
     },
     {
@@ -8537,7 +8852,7 @@
       "headline": "观察：事实已复核；撤回机械GAAP亏损回避；转盈已披露，但SBC与现金质量仍需验证。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；广告负载、游戏流水和费用控制推动盈利，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -8731,7 +9046,7 @@
       },
       "researchReport": "research/adr-2026-10-07/BILI.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.449093+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.449093+00:00",
         "priceDate": "2026-12-01",
@@ -8741,7 +9056,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:00 UTC；2026Q2，US GAAP/adjusted，期末2026-06-30；公告2026-08-27；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:BILI",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 23.029411,
+        "forwardPE": 9.353541,
+        "low52": 10,
+        "high52": 36.4
       }
     },
     {
@@ -8755,7 +9078,7 @@
       "headline": "观察：事实已复核；营收与EPS增幅差距需拆并购、费用及股数；不能直接按开店增速推EPS。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；MINISO海外开店和TOP TOY扩张提高规模，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -8949,7 +9272,7 @@
       },
       "researchReport": "research/adr-2026-10-07/MNSO.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.246533+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.246533+00:00",
         "priceDate": "2026-12-01",
@@ -8959,7 +9282,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；2026Q2及H1，IFRS/adjusted，期末2026-06-30；公告2026-08-31；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:MNSO",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 19.28302,
+        "forwardPE": 6.9779778,
+        "low52": 8.55,
+        "high52": 20.69
       }
     },
     {
@@ -8973,7 +9304,7 @@
       "headline": "观察：事实已复核；管理加盟收入是集团业务结构维度，不与HWC/HWI简单相加；季节性不机械四倍年化。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；加盟扩张、RevPAR和直营成本带来利润，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -9167,7 +9498,7 @@
       },
       "researchReport": "research/adr-2026-10-07/HTHT.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.729698+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.729698+00:00",
         "priceDate": "2026-12-01",
@@ -9177,7 +9508,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:01 UTC；2026Q2，US GAAP/adjusted，期末2026-06-30；公告2026-08-17；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:HTHT",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 34.688744,
+        "forwardPE": 16.31745,
+        "low52": 39.86,
+        "high52": 56.64
       }
     },
     {
@@ -9191,7 +9530,7 @@
       "headline": "观察：事实已复核；客户现金/证券与公司可分派净现金分开；美股USD而财报HKD。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；客户资产、交易量和净息收入驱动利润，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -9385,7 +9724,7 @@
       },
       "researchReport": "research/adr-2026-10-07/FUTU.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.521199+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.521199+00:00",
         "priceDate": "2026-12-01",
@@ -9395,7 +9734,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:01 UTC；2026Q2，US GAAP/non-GAAP，期末2026-06-30；公告2026-08-20；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:FUTU",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 27.063768,
+        "forwardPE": 8.166441,
+        "low52": 80.5,
+        "high52": 189.38
       }
     },
     {
@@ -9409,7 +9756,7 @@
       "headline": "观察：事实已复核；净利高增长不能当主营EPS增长；3 ADS=1普通股，禁止把比例倒置。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；学习中心、课程招生和内容销售增长，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -9603,7 +9950,7 @@
       },
       "researchReport": "research/adr-2026-10-07/TAL.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.338921+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.338921+00:00",
         "priceDate": "2026-12-01",
@@ -9613,7 +9960,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2027Q1，US GAAP/non-GAAP，期末2026-05-31；公告2026-07-30；[STALE] 期末距研究日129天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:TAL",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.5648856,
+        "forwardPE": 8.01054,
+        "low52": 8.88,
+        "high52": 13.23
       }
     },
     {
@@ -9627,7 +9982,7 @@
       "headline": "观察：事实已复核；本轮最新为截至5月全年；775%净利是低基数修复，不能外推PEG。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；非学科、留学培训和教育服务增长，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -9821,7 +10176,7 @@
       },
       "researchReport": "research/adr-2026-10-07/EDU.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.169194+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.169194+00:00",
         "priceDate": "2026-12-01",
@@ -9831,7 +10186,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2026Q4及全年，US GAAP/non-GAAP，期末2026-05-31；公告2026-07-29；[STALE] 期末距研究日129天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:EDU",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 15.86875,
+        "forwardPE": 10.239472,
+        "low52": 44.25,
+        "high52": 64.97
       }
     },
     {
@@ -9845,7 +10208,7 @@
       "headline": "观察：事实已复核；EBITDA、季度OCF与TTM adjusted FCF不可混作同一盈利口径。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；GMV、变现率和单位经济改善，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -10039,7 +10402,7 @@
       },
       "researchReport": "research/adr-2026-10-07/GRAB.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.521199+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.521199+00:00",
         "priceDate": "2026-12-01",
@@ -10049,7 +10412,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:00 UTC；2026Q2，IFRS/adjusted，期末2026-06-30；公告2026-08-04；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:GRAB",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 28.499998,
+        "forwardPE": 18.15402,
+        "low52": 2.67,
+        "high52": 5.36
       }
     },
     {
@@ -10063,7 +10434,7 @@
       "headline": "观察：事实已复核；营收增速显著快于净利；Shopee补贴与Monee信用损失必须分部检验。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；Shopee盈利、Monee信贷和Garena流水增长，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -10257,7 +10628,7 @@
       },
       "researchReport": "research/adr-2026-10-07/SE.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.180587+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.180587+00:00",
         "priceDate": "2026-12-01",
@@ -10267,7 +10638,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2，US GAAP/adjusted，期末2026-06-30；公告2026-08-11；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SE",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 24.29617,
+        "forwardPE": 14.754395,
+        "low52": 62.39,
+        "high52": 148.26
       }
     },
     {
@@ -10281,7 +10660,7 @@
       "headline": "观察：事实已复核；量增与利润率下滑同时存在；信贷增长不等于净现金增加，不能按营收50%推EPS。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；电商渗透、物流效率、支付和信贷增长，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -10475,7 +10854,7 @@
       },
       "researchReport": "research/adr-2026-10-07/MELI.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.246533+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.246533+00:00",
         "priceDate": "2026-12-01",
@@ -10485,7 +10864,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:01 UTC；2026Q2，US GAAP，期末2026-06-30；公告2026-08-05；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:MELI",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 41.605152,
+        "forwardPE": 29.284384,
+        "low52": 1333.54,
+        "high52": 2342
       }
     },
     {
@@ -10499,7 +10886,7 @@
       "headline": "观察：事实已复核；NIM高受无抵押信贷结构影响；风险调整NIM、信用损失与资本约束优先。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；活跃客户、每客户收入和低成本获客改善回报，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -10693,7 +11080,7 @@
       },
       "researchReport": "research/adr-2026-10-07/NU.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.616361+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.616361+00:00",
         "priceDate": "2026-12-01",
@@ -10703,7 +11090,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2，IFRS及管理层补充口径，期末2026-06-30；公告2026-08-13；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:NU",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 16.125,
+        "forwardPE": 12.072321,
+        "low52": 11.2,
+        "high52": 18.98
       }
     },
     {
@@ -10717,7 +11112,7 @@
       "headline": "等待证据：事实已复核；处罚一次性不等于亏损完全一次性；剔除后营业仍亏，旧盈利估值撤回。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；产品电商效率、WOW复购与海外规模，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -10907,7 +11302,7 @@
       },
       "researchReport": "research/adr-2026-10-07/CPNG.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.795617+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.795617+00:00",
         "priceDate": "2026-12-01",
@@ -10917,7 +11312,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2，US GAAP，期末2026-06-30；公告2026-08-04；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:CPNG",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": null,
+        "forwardPE": 72.68428,
+        "low52": 13.35,
+        "high52": 27.66
       }
     },
     {
@@ -10931,7 +11334,7 @@
       "headline": "观察：事实已复核；附件标成CHARTER/BYLAWS只是接口标签，原件实际为结果；不能用印度单体报表替代美元合并数据。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；客户预算、大单转换及交付效率，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -11125,7 +11528,7 @@
       },
       "researchReport": "research/adr-2026-10-07/INFY.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.893340+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.893340+00:00",
         "priceDate": "2026-12-01",
@@ -11135,7 +11538,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2027Q1，IFRS美元合并口径，期末2026-06-30；公告2026-07-23；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:INFY",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 15.913581,
+        "forwardPE": 15.290086,
+        "low52": 10.12,
+        "high52": 30
       }
     },
     {
@@ -11149,7 +11560,7 @@
       "headline": "观察：事实已复核；crore=千万卢比；合并/单体和拆股/ADS变化待桥接，不能直接按普通股EPS除美股价。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；合并后存款、贷款与负债优化改善回报，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -11343,7 +11754,7 @@
       },
       "researchReport": "research/adr-2026-10-07/HDB.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.729698+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.729698+00:00",
         "priceDate": "2026-12-01",
@@ -11353,7 +11764,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2027Q1，印度准则；单体/合并分列，期末2026-06-30；公告2026-07-20；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:HDB",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 18.225807,
+        "forwardPE": 20.39932,
+        "low52": 21.36,
+        "high52": 36.73
       }
     },
     {
@@ -11367,7 +11786,7 @@
       "headline": "观察：事实已复核；全年报告不能冒充Q1；NPA、信用成本及普通股资本需要独立校验。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；贷款增长、资金成本与费用收入改善利润，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -11561,7 +11980,7 @@
       },
       "researchReport": "research/adr-2026-10-07/IBN.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.729698+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.729698+00:00",
         "priceDate": "2026-12-01",
@@ -11571,7 +11990,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2027Q1，印度准则；单体/合并分列，期末2026-06-30；公告2026-07-22；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:IBN",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 20.653408,
+        "forwardPE": 18.069653,
+        "low52": 25.08,
+        "high52": 37.16
       }
     },
     {
@@ -11585,7 +12012,7 @@
       "headline": "观察：事实已复核；修订版优先于原版；矿价与暂定价格重估、尾矿赔偿现金分开，不套成长PEG。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；铁矿品位、产量和成本带来现金，金属项目改变结构，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -11779,7 +12206,7 @@
       },
       "researchReport": "research/adr-2026-10-07/VALE.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.692400+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.692400+00:00",
         "priceDate": "2026-12-01",
@@ -11789,7 +12216,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2及H1，IFRS；8月修订版，期末2026-06-30；公告2026-08-24；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:VALE",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 59.82353,
+        "forwardPE": 5.6218905,
+        "low52": 9.26,
+        "high52": 17.94
       }
     },
     {
@@ -11803,7 +12238,7 @@
       "headline": "观察：事实已复核；国有控股分红约束与资本开支独立检验；PBR普通股ADS不得混用PBRA优先股。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；盐下油田产量和成本优势形成现金，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -11997,7 +12432,7 @@
       },
       "researchReport": "research/adr-2026-10-07/PBR.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.616361+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.616361+00:00",
         "priceDate": "2026-12-01",
@@ -12007,7 +12442,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:03 UTC；2026Q2及H1，IFRS/adjusted，期末2026-06-30；公告2026-08-07；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:PBR",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 4.0358853,
+        "forwardPE": 4.081455,
+        "low52": 11.43,
+        "high52": 26.39
       }
     },
     {
@@ -12021,7 +12464,7 @@
       "headline": "观察：事实已复核；不是8月6日基于2025年末的Reference Form；recurring ROE须对上普通股口径与资本。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；信贷结构、服务费用与数字效率支持回报，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -12215,7 +12658,7 @@
       },
       "researchReport": "research/adr-2026-10-07/ITUB.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.893340+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.893340+00:00",
         "priceDate": "2026-12-01",
@@ -12225,7 +12668,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2及H1，BRGAAP/IFRS/managerial，期末2026-06-30；公告2026-08-07；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:ITUB",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 9.308641,
+        "forwardPE": 8.714748,
+        "low52": 6.51,
+        "high52": 10.2
       }
     },
     {
@@ -12239,7 +12690,7 @@
       "headline": "观察：事实已复核；H1税收益不能当Q2经营增长；软件处置后盈利和share count需正常化。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；商户支付、存款和信贷提高单位经济，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -12433,7 +12884,7 @@
       },
       "researchReport": "research/adr-2026-10-07/STNE.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.338921+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.338921+00:00",
         "priceDate": "2026-12-01",
@@ -12443,7 +12894,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:00 UTC；2026Q2及H1，IFRS持续/终止经营，期末2026-06-30；公告2026-08-13；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:STNE",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 3.1115386,
+        "forwardPE": 3.6549454,
+        "low52": 6.99,
+        "high52": 18.19
       }
     },
     {
@@ -12457,7 +12916,7 @@
       "headline": "观察：事实已复核；支付TPV和银行入金非营收；EPS增长受回购影响需查分母。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；商户支付和银行客户提高收入及存款，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -12651,7 +13110,7 @@
       },
       "researchReport": "research/adr-2026-10-07/PAGS.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.616361+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.616361+00:00",
         "priceDate": "2026-12-01",
@@ -12661,7 +13120,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026Q2，IFRS/non-GAAP，期末2026-06-30；公告2026-08-11；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:PAGS",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 5.837838,
+        "forwardPE": 4.715532,
+        "low52": 7.18,
+        "high52": 12.32
       }
     },
     {
@@ -12675,7 +13142,7 @@
       "headline": "观察：事实已复核；ADS比为十分之一，不能倒置；财报期末股数尚未包含7月发行，必须摊薄；存储仍按周期研究。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；HBM出货和高端结构提升利润，但须看周期现金，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -12869,7 +13336,7 @@
       },
       "researchReport": "research/adr-2026-10-07/SKHY.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.180587+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.180587+00:00",
         "priceDate": "2026-12-01",
@@ -12879,7 +13346,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:00 UTC；2026Q2及H1，K-IFRS；7月上市后事项，期末2026-06-30；公告2026-08-18；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SKHY",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 7.4144993,
+        "forwardPE": 3.312773,
+        "low52": 101.91,
+        "high52": 199.87
       }
     },
     {
@@ -12893,7 +13368,7 @@
       "headline": "等待证据：事实已复核；上市主体含AI业务，不能只按火箭加Starlink估值；EBITDA不能替代巨额资本开支后的现金。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；Starlink复购、发射服务和上市后资本配置，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -13087,7 +13562,7 @@
       },
       "researchReport": "research/adr-2026-10-07/SPCX.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.180587+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.180587+00:00",
         "priceDate": "2026-12-01",
@@ -13097,7 +13572,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:00 UTC；2026Q2及H1，US GAAP/adjusted，期末2026-06-30；公告2026-08-04；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SPCX",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 572.9167,
+        "forwardPE": 47.178875,
+        "low52": 104.83,
+        "high52": 225.64
       }
     },
     {
@@ -13111,7 +13594,7 @@
       "headline": "观察：事实已复核；全年不是半年；合资权益及Jansen资本开支必须扣除，商品高盈利不线性延长。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；资源产量、成本和铜需求决定穿越周期现金，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -13305,7 +13788,7 @@
       },
       "researchReport": "research/adr-2026-10-07/BHP.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.449093+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.449093+00:00",
         "priceDate": "2026-12-01",
@@ -13315,7 +13798,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2026全年，IFRS，期末2026-06-30；公告2026-08-18；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:BHP",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 18.393036,
+        "forwardPE": 14.788,
+        "low52": 55.58,
+        "high52": 98.71
       }
     },
     {
@@ -13329,7 +13820,7 @@
       "headline": "观察：事实已复核；分红接近半年FCF需全年压力检验；更新后的FCF定义需重列可比，避免误判跳升。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；产量、品位、成本和新矿投产影响现金流，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -13523,7 +14014,7 @@
       },
       "researchReport": "research/adr-2026-10-07/RIO.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.970758+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.970758+00:00",
         "priceDate": "2026-12-01",
@@ -13533,7 +14024,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026H1，IFRS/underlying，期末2026-06-30；公告2026-07-29；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:RIO",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 10.539295,
+        "forwardPE": 9.746159,
+        "low52": 71.57,
+        "high52": 112.58
       }
     },
     {
@@ -13547,7 +14046,7 @@
       "headline": "观察：事实已复核；分拆后持续经营可比与量价先校验；毛利率下降70bp不能被提价叙事掩盖。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；真实销量、价格和产品结构推动持续经营增长，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -13741,7 +14240,7 @@
       },
       "researchReport": "research/adr-2026-10-07/UL.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.692400+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.692400+00:00",
         "priceDate": "2026-12-01",
@@ -13751,7 +14250,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026H1，IFRS/underlying持续经营，期末2026-06-30；公告2026-07-28；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:UL",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 13.103031,
+        "forwardPE": 16.767176,
+        "low52": 54.75,
+        "high52": 74.98
       }
     },
     {
@@ -13765,7 +14272,7 @@
       "headline": "观察：事实已复核；FY2026全年截至6月；库存、减值/例外与净债务优先，不能按成本修复套成长PEG。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；品牌价格、渠道去库存与销量恢复决定利润，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -13959,7 +14466,7 @@
       },
       "researchReport": "research/adr-2026-10-07/DEO.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:33.005900+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:33.005900+00:00",
         "priceDate": "2026-12-01",
@@ -13969,7 +14476,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；FY2026全年，IFRS/例外前口径，期末2026-06-30；公告2026-08-06；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:DEO",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 32.070515,
+        "forwardPE": 14.216965,
+        "low52": 72.45,
+        "high52": 102.74
       }
     },
     {
@@ -13983,7 +14498,7 @@
       "headline": "观察：事实已复核；EPS普通股便士与每ADS美元不同；reported下降和adjusted增长不能择一删去。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；定价、燃烧类现金与新品类盈亏平衡，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -14177,7 +14692,7 @@
       },
       "researchReport": "research/adr-2026-10-07/BTI.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:32.449093+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:32.449093+00:00",
         "priceDate": "2026-12-01",
@@ -14187,7 +14702,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:02 UTC；2026H1，IFRS/adjusted，期末2026-06-30；公告2026-07-30；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:BTI",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 15.31282,
+        "forwardPE": 11.444165,
+        "low52": 52.06,
+        "high52": 67.3
       }
     },
     {
@@ -14201,7 +14724,7 @@
       "headline": "观察：事实已复核；旧称持续亏损撤回；产品DCF和管线rNPV仍需区分，EPS必须按ADS单位核实。估值未认证",
       "certainty": "经营事实可追溯；2027盈利持续性与价格确定性尚待证据",
       "duration": "跟踪至2027年底；BRUKINSA等产品放量与研发杠杆能否形成现金盈利，后续两次财报先验证，不能保证持续增长",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "metrics": [
         [
           "价格锚点",
@@ -14395,7 +14918,7 @@
       },
       "researchReport": "research/adr-2026-10-07/ONC.html",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:34.616361+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:34.616361+00:00",
         "priceDate": "2026-12-01",
@@ -14405,7 +14928,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06 20:00:00 UTC；2026Q2及H1，US GAAP，期末2026-06-30；公告2026-08-05；[STALE] 期末距研究日99天，保留本次核读期次，不代表已有更晚业绩",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:ONC",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 54.615383,
+        "forwardPE": 39.14855,
+        "low52": 253.948,
+        "high52": 433.79
       }
     },
     {
@@ -14523,9 +15054,9 @@
       ],
       "asOf": "行情 2026-12-01T16:00:01-05:00；核验 2026-12-01T22:30:35.180587+00:00。原研究：研究2026-10-07；价格2026-10-06收盘（aktools第三方）；财报期2026Q2（期末2026-06-30，SEC 8-K/10-Q原件）",
       "researchReport": "research/sofi-2026-10-07/SOFI.html",
-      "ratioNote": "旧情景未重估；Bear/Base/Bull 关键估值输入未完成认证，本轮不认证赔率。",
+      "ratioNote": "旧情景未重估；Bear/Base/Bull 及估值输入未完成认证，本轮不认证赔率。",
       "marketRefresh": {
-        "adapterVersion": 6,
+        "adapterVersion": 7,
         "checkedAt": "2026-12-01T22:30:35.180587+00:00",
         "evidenceCheckedAt": "2026-12-01T22:30:35.180587+00:00",
         "priceDate": "2026-12-01",
@@ -14535,7 +15066,15 @@
         "originalAsOf": "研究2026-10-07；价格2026-10-06收盘（aktools第三方）；财报期2026Q2（期末2026-06-30，SEC 8-K/10-Q原件）",
         "programmatic": false,
         "tradability": "no-known-restriction",
-        "quoteDateKind": "provider-market-time"
+        "quoteDateKind": "provider-market-time",
+        "priceRef": {
+          "key": "adr:SOFI",
+          "closeDate": "2026-12-01"
+        },
+        "trailingPE": 25.181818,
+        "forwardPE": 15.468293,
+        "low52": 11.95,
+        "high52": 30.42
       }
     }
   ]

@@ -16,7 +16,26 @@ export interface CompanyScenario { name: string; prob?: string; assumption: stri
 
 export interface Company {
   valuation?: CompanyValuation
-  marketRefresh?: { adapterVersion?: number; checkedAt: string; evidenceCheckedAt?: string; priceDate: string; price: number; currency?: string; source: string; originalAsOf: string; programmatic?: boolean; tradability?: 'unverified' | 'no-known-restriction'; quoteDateKind?: 'provider-label' | 'provider-market-time' }
+  marketRefresh?: {
+    adapterVersion?: number
+    checkedAt: string
+    evidenceCheckedAt?: string
+    priceDate: string
+    price: number
+    currency?: string
+    source: string
+    originalAsOf: string
+    programmatic?: boolean
+    tradability?: 'unverified' | 'no-known-restriction'
+    quoteDateKind?: 'provider-label' | 'provider-market-time'
+    /** 指向 companyMarketSnapshot 的键与收盘日；本轮仍保留 metrics「价格锚点」字符串 */
+    priceRef?: { key: string; closeDate: string }
+    /** 供应商倍数；缺失为 null（非百分数） */
+    trailingPE?: number | null
+    forwardPE?: number | null
+    low52?: number | null
+    high52?: number | null
+  }
   code: string
   name: string
   market: Market

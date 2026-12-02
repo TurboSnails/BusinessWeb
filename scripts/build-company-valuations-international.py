@@ -524,6 +524,8 @@ def build_record(entry, asof, snapshot, yahoo, lynch, dcf, hk_audit_map, adr_val
             'currency': currency,
             'source': price_source if price_value is not None else None,
         },
+        # 3.2 / 3.5：机读用 priceRef 指快照；price 副本本轮保留兼容
+        'priceRef': ({'key': key, 'closeDate': price_date} if price_value is not None and price_date else None),
         'status': status,
         'value': value,
         'comparison': comparison,

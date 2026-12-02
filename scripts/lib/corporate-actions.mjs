@@ -8,18 +8,26 @@
 // 把 portfolio-prices 的日线扩到 1600 多只不划算（体积 100 MB 级，而且这些用处只要事件不要日线），所以这里只存事件。
 //
 // 范围：证券主数据（public/data/security-master.json）里全部在用的股票（研究池 1555 只 + A/H 对应的 H 股 106 只）。
-// 来源：Yahoo Finance chart 接口的 events=div,split（三地都有；A 股送转股记为拆股，如茅台 11:10）。非官方接口；
-//   分红金额是 Yahoo 按之后的拆股调整过的每股金额（与 portfolio-prices 同口径），币种是 Yahoo 的报价币种。
+// 来源：主源 Yahoo Finance chart events=div,split（三地）；A 股备用东财 F10 BonusFinancing（非 push2）。
+//   Yahoo 报错 / 无数据时用备用；两源都有时以 Yahoo 为准，不一致只记 warning。
+//   分红金额按之后拆股调整（与 portfolio-prices / Yahoo 同口径），币种见 ccy。
 // 格式（按证券主数据主键）：
 //   { ccy, s: [[除权日, 分子, 分母]]（全部拆股 / 送转，1 股变 分子/分母 股）, d: [[除息日, 每股金额]]（最近 5 年）,
-//     ttm: 近 365 天每股分红合计,
+//     ttm: 近 365 天每股分红合计, source: 'yahoo' | 'eastmoney-bonus',
 //     lastSuccessfulAt: 最近一次成功拉取日, attemptedAt: 最近一次尝试日,
 //     checkedAt: 与 lastSuccessfulAt 同义（旧字段，兼容读取）,
-//     err?: 最近一次失败原因（保留上次成功的事件；失败不改 lastSuccessfulAt） }
+//     err?: 最近一次失败原因（保留上次成功的事件；失败不改 lastSuccessfulAt）,
+//     warning?: 两源不一致说明 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 export const DIVIDEND_YEARS = 5
+export const SOURCE_YAHOO = 'yahoo'
+export const SOURCE_EASTMONEY = 'eastmoney-bonus'
 const round6 = n => Math.round(n * 1e6) / 1e6
+const dayOf = v => {
+  const s = String(v ?? '').slice(0, 10)
+  return ISO.test(s) ? s : null
+}
 
 /** Yahoo 事件时间戳 → 交易所当地日期（meta.gmtoffset 秒） */
 export function localDate(ts, gmtoffset = 0) {
@@ -46,23 +54,116 @@ export function parseYahooEvents(body) {
   return { ccy: r.meta?.currency ?? null, splits, dividends }
 }
 
+/**
+ * 东财方案文案（每 N 股）→ { base, cash, bonus, transfer }。
+ * 例：`10派0.4元`、`10送8转12派39.74元`、`10转8派25.2元`。
+ */
+export function parseBonusPlan(plan) {
+  const text = String(plan ?? '').replace(/\s+/g, '')
+  if (!text || /不分配/.test(text)) return null
+  const base = Number(text.match(/^(\d+(?:\.\d+)?)/)?.[1])
+  if (!(base > 0)) return null
+  const cash = Number(text.match(/派(\d+(?:\.\d+)?)元/)?.[1] ?? 0)
+  const bonus = Number(text.match(/送(\d+(?:\.\d+)?)/)?.[1] ?? 0)
+  const transfer = Number(text.match(/转增?(\d+(?:\.\d+)?)/)?.[1] ?? 0)
+  if (![cash, bonus, transfer].some(n => n > 0)) return null
+  return { base, cash: cash || 0, bonus: bonus || 0, transfer: transfer || 0 }
+}
+
+/**
+ * 按拆股把每股分红折到「当前股数」口径（除息日当天及之后的送转都除；与 Yahoo 对比亚迪 2025-07-29 同日 3 倍送转后的 1.32466 一致）。
+ * 个别 Yahoo 条目同日未折（如宁德时代 2023-04-26），交叉核对会 warning，仍以 Yahoo 为准。
+ */
+export function adjustDividendsForSplits(dividends, splits) {
+  return (dividends ?? []).map(([date, amount]) => {
+    let f = 1
+    for (const [sd, num, den] of splits ?? []) if (sd >= date) f *= num / den
+    return [date, round6(amount / f)]
+  })
+}
+
+/**
+ * 东财 F10 BonusFinancing/PageAjax → { ccy:'CNY', splits, dividends }。
+ * 只取「实施方案」且有除权除息日；送/转记入拆股（1 股变 (base+送+转)/base 股）。
+ */
+export function parseEastmoneyBonus(body) {
+  if (!body || !Array.isArray(body.fhyx)) throw new Error('东财分红：无数据')
+  const splits = []
+  const rawDivs = []
+  for (const row of body.fhyx) {
+    if (row?.ASSIGN_PROGRESS !== '实施方案') continue
+    const ex = dayOf(row.EX_DIVIDEND_DATE)
+    const parsed = parseBonusPlan(row.IMPL_PLAN_PROFILE)
+    if (!ex || !parsed) continue
+    const { base, cash, bonus, transfer } = parsed
+    const out = base + bonus + transfer
+    if (out > 0 && out !== base) splits.push([ex, out, base])
+    if (cash > 0) rawDivs.push([ex, round6(cash / base)])
+  }
+  splits.sort((a, b) => a[0].localeCompare(b[0]) || a[1] - b[1])
+  const dividends = adjustDividendsForSplits(
+    [...rawDivs].sort((a, b) => a[0].localeCompare(b[0])),
+    splits,
+  ).filter(([, a]) => a > 0)
+  // 同日多条现金分红合并（中期 + 特别等极少见；合并后与 Yahoo 单日一条对齐）
+  const byDate = new Map()
+  for (const [d, a] of dividends) byDate.set(d, round6((byDate.get(d) ?? 0) + a))
+  return {
+    ccy: 'CNY',
+    splits,
+    dividends: [...byDate.entries()].sort((a, b) => a[0].localeCompare(b[0])),
+  }
+}
+
+const near = (a, b, eps = 1e-4) => Math.abs(Number(a) - Number(b)) <= eps
+const splitRatio = ([, n, m]) => Number(n) / Number(m)
+
+/** 主源与备用在重叠窗口内是否一致（拆股比值、除息日与金额）；不一致返回中文说明，一致返回 null */
+export function diffCorporateActions(primary, backup, { since } = {}) {
+  if (!primary || !backup) return null
+  const keep = (rows, pred = () => true) => (rows ?? []).filter(([d]) => (!since || d >= since) && pred([d]))
+  const pS = keep(primary.splits)
+  const bS = keep(backup.splits)
+  const pD = keep(primary.dividends)
+  const bD = keep(backup.dividends)
+  const matchSplit = (a, pool) => pool.some(b => a[0] === b[0] && near(splitRatio(a), splitRatio(b), 1e-6))
+  const matchDiv = (a, pool) => pool.some(b => a[0] === b[0] && near(a[1], b[1]))
+  const onlyP = [
+    ...pS.filter(s => !matchSplit(s, bS)).map(([d, n, m]) => `拆股 ${d} ${n}/${m}`),
+    ...pD.filter(x => !matchDiv(x, bD)).map(([d, a]) => `分红 ${d} ${a}`),
+  ]
+  const onlyB = [
+    ...bS.filter(s => !matchSplit(s, pS)).map(([d, n, m]) => `拆股 ${d} ${n}/${m}`),
+    ...bD.filter(x => !matchDiv(x, pD)).map(([d, a]) => `分红 ${d} ${a}`),
+  ]
+  if (!onlyP.length && !onlyB.length) return null
+  const clip = xs => xs.slice(0, 6).join('；') + (xs.length > 6 ? `…共${xs.length}条` : '')
+  const parts = []
+  if (onlyP.length) parts.push(`仅主源：${clip(onlyP)}`)
+  if (onlyB.length) parts.push(`仅备用：${clip(onlyB)}`)
+  return parts.join('。')
+}
+
 const minusDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) - n * 864e5).toISOString().slice(0, 10)
 
 /** 一只证券的条目：拆股全留，分红留最近 5 年，ttm = 近 365 天（不含今天之后的预告除息） */
-export function buildEntry(parsed, today) {
+export function buildEntry(parsed, today, { source = SOURCE_YAHOO, warning = null } = {}) {
   const since = minusDays(today, DIVIDEND_YEARS * 365)
   const yearAgo = minusDays(today, 365)
   const d = parsed.dividends.filter(([date]) => date >= since)
   const ttm = round6(parsed.dividends.filter(([date]) => date > yearAgo && date <= today).reduce((s, [, a]) => s + a, 0))
-  return {
+  const entry = {
     ccy: parsed.ccy,
     s: parsed.splits,
     d,
     ttm,
+    source,
     lastSuccessfulAt: today,
     attemptedAt: today,
     checkedAt: today,
   }
+  if (warning) entry.warning = warning
+  return entry
 }
 
 /** 成功核对日：优先 lastSuccessfulAt，兼容旧文件只有 checkedAt */

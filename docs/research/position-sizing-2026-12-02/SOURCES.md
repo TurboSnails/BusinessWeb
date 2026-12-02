@@ -56,4 +56,4 @@
 - "the more stocks the less you know"：书中没有找到这句原话（**未核实**）。最接近的是：研究时间与持股数成正比【BTS p.117】，以及林奇转引 NAIC 的 "Hold no more stocks than you can remain informed on"【BTS p.34】。
 - "Diversification is protection against ignorance"：普遍说是 Buffett 的话，但出处和日期**未核实**。网页上应改用 BRK93 的原文。
 - "Buffett 用凯利公式"：**未核实**。Buffett 本人没有这样说过，这只是 MTZ 的推断。
-- "年化 29.2%"：数字流传很广，但本次没有对 Fidelity 原始资料做核对（**未核实**）。
+- "年化 29.2%"（2026-12-02 核对）：Wharton Magazine《Stock Superstar Who Beat The Street: Peter S. Lynch, WG’68》写 Magellan 在 Lynch 任期内 “averaging an amazing 29.2 percent return a year”。CBS MoneyWatch《Lessons From a Great Fund Manager's Record》（2010-07-16）写同一时期 “earned an average annual return of 26.4 percent”。两处都不是 Fidelity 原始业绩表；网页可写「常被引用为约 29.2%（不同来源约 26%–29%）」，不要写成单一权威数字。

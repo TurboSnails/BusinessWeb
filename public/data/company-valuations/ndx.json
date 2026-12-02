@@ -23,7 +23,8 @@
   "expectedLagDays": 3,
   "calendar": "us",
   "units": {
-    "records[].price.value": "上市地币种（见 records[].price.currency）",
+    "records[].price.value": "上市地币种（见 records[].price.currency）；本轮保留，机读优先 priceRef",
+    "records[].priceRef": "{key, closeDate} → companyMarketSnapshot；无行情时 null",
     "records[].value.low|base|high": "上市地币种（每股）",
     "records[].comparison.low|base|high": "ratio（估值 / 现价 − 1）"
   },
@@ -197,6 +198,10 @@
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+      },
+      "priceRef": {
+        "key": "ndx:ALNY",
+        "closeDate": "2026-12-01"
       }
     },
     {
@@ -364,6 +369,10 @@
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+      },
+      "priceRef": {
+        "key": "ndx:ALAB",
+        "closeDate": "2026-12-01"
       }
     },
     {
@@ -513,6 +522,10 @@
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+      },
+      "priceRef": {
+        "key": "ndx:CCEP",
+        "closeDate": "2026-12-01"
       }
     },
     {
@@ -658,6 +671,10 @@
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+      },
+      "priceRef": {
+        "key": "ndx:CRWV",
+        "closeDate": "2026-12-01"
       }
     },
     {
@@ -808,6 +825,10 @@
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+      },
+      "priceRef": {
+        "key": "ndx:FER",
+        "closeDate": "2026-12-01"
       }
     },
     {
@@ -953,6 +974,10 @@
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+      },
+      "priceRef": {
+        "key": "ndx:MSTR",
+        "closeDate": "2026-12-01"
       }
     },
     {
@@ -1098,6 +1123,10 @@
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+      },
+      "priceRef": {
+        "key": "ndx:NBIS",
+        "closeDate": "2026-12-01"
       }
     },
     {
@@ -1243,6 +1272,10 @@
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+      },
+      "priceRef": {
+        "key": "ndx:RKLB",
+        "closeDate": "2026-12-01"
       }
     },
     {
@@ -1393,6 +1426,10 @@
         "dcfAuto": null,
         "dcfAutoNote": "旧 DCF 自动值原始数组，字段口径未核，不计入本轮估值",
         "note": "旧研究评级与旧价格纪律区（旧价口径，仅作历史参考），未随本轮价格静默改写"
+      },
+      "priceRef": {
+        "key": "ndx:TRI",
+        "closeDate": "2026-12-01"
       }
     }
   ]

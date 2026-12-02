@@ -429,6 +429,8 @@ def build_record(entry, asof, snapshot, yahoo, yahoo_checked, lynch, dcf, dcf_au
         'currency': currency, 'asOf': asof,
         'price': {'value': price_value, 'date': price_date, 'currency': currency,
                   'source': price_source},
+        # 3.2 / 3.5：机读用 priceRef 指快照；price 副本本轮保留兼容
+        'priceRef': ({'key': key, 'closeDate': price_date} if has_price and price_date else None),
         'status': status, 'value': value, 'comparison': comparison,
         'methods': methods,
         'quality': quality, 'pricing': pricing, 'expectations': expectations, 'risk': risk,

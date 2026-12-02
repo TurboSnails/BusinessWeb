@@ -10,13 +10,15 @@ import type { PlanDocument } from '../types'
 import { loadHoldingResearch, type HoldingResearch } from '../holdingResearch'
 import {
   breakEvenWinRate,
-  LYNCH_FUND_MIX,
+  excessOverSuggested,
+  lynchClassRows,
   oddsFromScenarios,
   sizePositions,
   UNCLASSIFIED,
   weightsByClass,
   type Odds,
   type SizingInput,
+  type SizingRow,
 } from '../positionSizing'
 import { useStressCheck } from './StressSection'
 
@@ -89,6 +91,93 @@ function currentWeights(doc: PlanDocument, book: Record<string, { dates: readonl
 /** 利润增速为负、收入却在较快增长：林奇分类可能被利润口径带偏，标出来但不改数据 */
 const oddClass = (l: HoldingResearch['lynch']): boolean => !!l && l.g != null && l.g < 0 && l.rg != null && l.rg > 15
 
+type SortMode = 'excess' | 'holdings'
+type ViewRow = { line: SizingLine; row: SizingRow; index: number }
+
+function WeightBar({ weight, suggested, code }: { weight: number | null; suggested: number; code: string }): JSX.Element {
+  const cur = weight ?? 0
+  const scale = Math.max(cur, suggested, 0.05)
+  const curPct = Math.min(100, (cur / scale) * 100)
+  const sugPct = Math.min(100, (suggested / scale) * 100)
+  const label = `当前占比 ${pct(weight)}，建议上限 ${pct(suggested)}`
+  return (
+    <div className="ip-sizing-bar" role="img" aria-label={`${code} ${label}`}>
+      <svg className="ip-sizing-bar-svg" viewBox="0 0 100 8" width="100%" height="8" aria-hidden="true" focusable="false">
+        <rect className="ip-sizing-bar-track" x="0" y="0" width="100" height="8" rx="4" />
+        <rect className="ip-sizing-bar-sug" x="0" y="0" width={sugPct} height="8" rx="4" />
+        <rect className="ip-sizing-bar-cur" x="0" y="0" width={curPct} height="8" rx="4" />
+      </svg>
+      <span className="ip-sr-only">{label}</span>
+    </div>
+  )
+}
+
+function OddsCell({
+  line,
+  odds,
+  research,
+  bDraft,
+  onB,
+  be,
+}: {
+  line: SizingLine
+  odds: Odds
+  research: HoldingResearch | undefined
+  bDraft: string | undefined
+  onB: (raw: string) => void
+  be: number | null
+}): JSX.Element {
+  const sc = research?.scenario
+  return (
+    <>
+      {odds.ok ? (
+        <>
+          {num2(odds.b)}
+          <small>
+            现价 {price(sc?.price ?? null)}，悲观 {price(sc?.bear ?? null)}，基准 {price(sc?.base ?? null)}
+          </small>
+        </>
+      ) : (
+        <>
+          <span>没有可用情景</span>
+          <small>{odds.reason}</small>
+          <input
+            className="ip-sizing-input"
+            type="number"
+            inputMode="decimal"
+            min="0"
+            step="0.1"
+            placeholder="手填 b"
+            aria-label={`${line.code} 赔率 b（手填）`}
+            value={bDraft ?? ''}
+            onChange={e => onB(e.target.value)}
+          />
+        </>
+      )}
+      {be != null && <small>胜率要高于 {pct0(be)} 凯利才大于 0</small>}
+    </>
+  )
+}
+
+function WinRateInput({ code, p, onP }: { code: string; p: number; onP: (raw: string) => void }): JSX.Element {
+  return (
+    <span className="ip-sizing-p">
+      <input
+        className="ip-sizing-input"
+        type="number"
+        inputMode="numeric"
+        min="1"
+        max="99"
+        step="1"
+        aria-label={`${code} 胜率 p（%，主观判断）`}
+        value={Math.round(p * 100)}
+        onChange={e => onP(e.target.value)}
+      />
+      %
+    </span>
+  )
+}
+
 export function PositionSizingSection({
   doc,
   lines,
@@ -110,6 +199,10 @@ export function PositionSizingSection({
     const s = readStored()
     return Object.fromEntries(Object.entries(s.b).map(([k, v]) => [k, String(v)]))
   })
+  const [onlyOver, setOnlyOver] = useState(false)
+  const [sortMode, setSortMode] = useState<SortMode>('excess')
+  const [batchP, setBatchP] = useState('50')
+  const [narrow, setNarrow] = useState(false)
   const codes = useMemo(() => lines.map(l => l.code), [lines])
 
   useEffect(() => {
@@ -122,6 +215,15 @@ export function PositionSizingSection({
       alive = false
     }
   }, [codes, loadResearch])
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return
+    const mq = window.matchMedia('(max-width: 640px)')
+    const sync = () => setNarrow(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
 
   const update = (next: Stored): void => {
     setStored(next)
@@ -139,6 +241,19 @@ export function PositionSizingSection({
     if (raw.trim() !== '' && Number.isFinite(n) && n > 0) b[code] = n
     else delete b[code]
     update({ ...stored, b })
+  }
+  const applyBatchP = (): void => {
+    const n = Number(batchP)
+    if (!Number.isFinite(n)) return
+    const v = Math.min(99, Math.max(1, Math.round(n)))
+    const p = { ...stored.p }
+    for (const l of lines) p[l.code] = v
+    update({ ...stored, p })
+    setBatchP(String(v))
+  }
+  const resetP = (): void => {
+    update({ ...stored, p: {} })
+    setBatchP('50')
   }
 
   const weights = currentWeights(doc, prices.book)
@@ -167,10 +282,22 @@ export function PositionSizingSection({
   const sized = sizePositions(inputs, { themeCap, portfolioCap })
   const overCount = sized.rows.filter(r => r.status === 'over').length
   const priceDate = Object.values(research ?? {}).map(r => r.scenario?.priceDate).filter((d): d is string => !!d).sort().pop()
+  const riskyNow = lines.reduce((s, l) => s + (weights.byLabel.get(l.label) ?? 0), 0)
+
+  const allView: ViewRow[] = sized.rows.map((row, index) => ({ line: lines[index], row, index }))
+  const filteredView = onlyOver ? allView.filter(x => x.row.status === 'over') : allView
+  const viewRows =
+    sortMode === 'holdings'
+      ? filteredView
+      : [...filteredView].sort(
+          (a, b) => excessOverSuggested(b.row.weight, b.row.suggested) - excessOverSuggested(a.row.weight, a.row.suggested),
+        )
 
   // 林奇类别
   const classOf = (code: string): string | null => research?.[code]?.lynch?.t ?? null
-  const classWeights = weightsByClass(lines.map(l => ({ code: l.code, cls: classOf(l.code), weight: weights.byLabel.get(l.label) ?? null })))
+  const classItems = lines.map(l => ({ code: l.code, cls: classOf(l.code), weight: weights.byLabel.get(l.label) ?? null }))
+  const classWeights = weightsByClass(classItems)
+  const classRows = lynchClassRows(classItems)
   const odd = lines.filter(l => oddClass(research?.[l.code]?.lynch ?? null))
   const biggest = lines
     .map(l => ({ l, w: weights.byLabel.get(l.label) ?? 0 }))
@@ -178,6 +305,24 @@ export function PositionSizingSection({
   const fast = classWeights.find(c => c.cls === '快速增长型')
   const stalwart = classWeights.find(c => c.cls === '稳健型')
   const unclassified = classWeights.find(c => c.cls === UNCLASSIFIED)
+
+  const portfolioKpi =
+    line == null
+      ? '载入中'
+      : portfolioCap != null
+        ? `组合上限 ${pct0(portfolioCap)}，股票 + 加密当前 ${pct(riskyNow)}`
+        : `组合层不另设，股票 + 加密当前 ${pct(riskyNow)}`
+
+  const renderHoldingHead = (l: SizingLine): JSX.Element => {
+    const sc = research?.[l.code]?.scenario
+    return (
+      <>
+        {sc ? <Link to={companyPath({ c: l.code, m: sc.market })}>{l.code}</Link> : l.code}{' '}
+        <span className="ip-holding-name">{l.name}</span>
+        <small>{l.theme}</small>
+      </>
+    )
+  }
 
   return (
     <section className="ip-sizing" aria-labelledby="ip-sizing-title">
@@ -188,126 +333,232 @@ export function PositionSizingSection({
         两部分：一、用半凯利算每只的参考上限，再套上档位、主题和组合三道硬上限；二、彼得·林奇实际怎么配仓位。这里只给参考上限，不是买卖指令；仓位由作者自己决定。
       </p>
 
+      <div className="ip-kpis ip-sizing-kpis" data-testid="ip-sizing-kpis">
+        <div className="ip-kpi">
+          <span>高于建议上限</span>
+          <strong data-testid="ip-sizing-kpi-over">
+            {overCount} / 共 {sized.rows.length} 只
+          </strong>
+        </div>
+        <div className="ip-kpi">
+          <span>组合上限</span>
+          <strong data-testid="ip-sizing-kpi-cap">{portfolioKpi}</strong>
+        </div>
+        <div className="ip-kpi">
+          <span>林奇对照</span>
+          <strong data-testid="ip-sizing-kpi-lynch">
+            快速增长 {pct(fast?.weight ?? 0)}（他 ≤30–40%）、稳健 {pct(stalwart?.weight ?? 0)}（他 10–20%）
+          </strong>
+        </div>
+      </div>
+
       <h3 className="ip-h3">一、半凯利 + 仓位硬上限</h3>
-      <ul className="ip-sizing-steps">
-        <li>
-          赔率 b =（基准情景价 − 现价）÷（现价 − 悲观情景价），取自本站公司研究页
-          {priceDate ? `（现价为 ${priceDate} 行情）` : ''}。这是把三情景压成「涨到基准」「跌到悲观」两种结果的粗算。
-        </li>
-        <li>
-          胜率 p 是<strong>你的主观判断，不是统计结果</strong>，默认 50%，每只可改；只存在这台设备的浏览器里。
-        </li>
-        <li>全凯利 f* = p − (1 − p) ÷ b，算出负数记为 0（不下注）；半凯利 = f* ÷ 2。</li>
-        <li>
-          硬上限取最小：档位目标（第一档 14% …）；主题上限 {pct0(themeCap)}（同主题的持仓合计）；组合上限
-          {portfolioCap != null
-            ? ` ${pct0(portfolioCap)}——按上面压力测试最深一次粗算，股票和加密资产合计不超过这个比例，回撤才大致守住 ${pct0(drawdownLine)} 线`
-            : line
-              ? `：各历史情景都在 ${pct0(drawdownLine)} 回撤线以内，组合层不另设`
-              : '：压力测试载入中'}
-          。
-        </li>
-      </ul>
+      <details className="ip-details ip-sizing-fold">
+        <summary>计算步骤：赔率、胜率、半凯利与三道硬上限怎么来的</summary>
+        <ul className="ip-sizing-steps">
+          <li>
+            赔率 b =（基准情景价 − 现价）÷（现价 − 悲观情景价），取自本站公司研究页
+            {priceDate ? `（现价为 ${priceDate} 行情）` : ''}。这是把三情景压成「涨到基准」「跌到悲观」两种结果的粗算。
+          </li>
+          <li>
+            胜率 p 是<strong>你的主观判断，不是统计结果</strong>，默认 50%，每只可改；只存在这台设备的浏览器里。
+          </li>
+          <li>全凯利 f* = p − (1 − p) ÷ b，算出负数记为 0（不下注）；半凯利 = f* ÷ 2。</li>
+          <li>
+            硬上限取最小：档位目标（第一档 14% …）；主题上限 {pct0(themeCap)}（同主题的持仓合计）；组合上限
+            {portfolioCap != null
+              ? ` ${pct0(portfolioCap)}——按上面压力测试最深一次粗算，股票和加密资产合计不超过这个比例，回撤才大致守住 ${pct0(drawdownLine)} 线`
+              : line
+                ? `：各历史情景都在 ${pct0(drawdownLine)} 回撤线以内，组合层不另设`
+                : '：压力测试载入中'}
+            。
+          </li>
+        </ul>
+      </details>
       {sized.scale < 1 && sized.portfolioCap != null && (
         <p className="ip-stress-line is-breached" data-testid="ip-sizing-scale">
           {lines.length} 只的档位目标与主题上限合计 {pct(sized.capSum)}，超过组合上限 {pct0(sized.portfolioCap)}，所以每只的硬上限都按同一比例缩到原来的 {sized.scale.toFixed(2)} 倍；建议上限加起来不会超过 {pct0(sized.portfolioCap)}。
         </p>
       )}
-      {research === null && <p className="ip-muted" role="status">公司研究数据没有载入，赔率可以手填。</p>}
-      <div className="ip-table-wrap">
-        <table className="ip-table ip-sizing-table" data-testid="ip-sizing-table">
-          <caption className="ip-sr-only">半凯利与硬上限：每只持仓的参考上限</caption>
-          <thead>
-            <tr>
-              <th scope="col">持仓</th>
-              <th scope="col">当前占比</th>
-              <th scope="col">赔率 b</th>
-              <th scope="col">
-                胜率 p<small>你的主观判断，不是统计结果</small>
-              </th>
-              <th scope="col">全凯利</th>
-              <th scope="col">半凯利</th>
-              <th scope="col">硬上限</th>
-              <th scope="col">建议上限</th>
-              <th scope="col">状态</th>
-            </tr>
-          </thead>
-          <tbody>
-            {sized.rows.map((r, i) => {
-              const l = lines[i]
-              const o = odds[l.code]
-              const sc = research?.[l.code]?.scenario
-              const be = r.b != null ? breakEvenWinRate(r.b) : null
-              return (
-                <tr key={l.code} className={r.status === 'over' ? 'is-over' : undefined}>
-                  <th scope="row">
-                    {sc ? <Link to={companyPath({ c: l.code, m: sc.market })}>{l.code}</Link> : l.code}{' '}
-                    <span className="ip-holding-name">{l.name}</span>
-                    <small>{l.theme}</small>
-                  </th>
-                  <td>{pct(r.weight)}</td>
-                  <td>
-                    {o.ok ? (
-                      <>
-                        {num2(o.b)}
-                        <small>
-                          现价 {price(sc?.price ?? null)}，悲观 {price(sc?.bear ?? null)}，基准 {price(sc?.base ?? null)}
-                        </small>
-                      </>
-                    ) : (
-                      <>
-                        <span>没有可用情景</span>
-                        <small>{o.reason}</small>
-                        <input
-                          className="ip-sizing-input"
-                          type="number"
-                          inputMode="decimal"
-                          min="0"
-                          step="0.1"
-                          placeholder="手填 b"
-                          aria-label={`${l.code} 赔率 b（手填）`}
-                          value={bDraft[l.code] ?? ''}
-                          onChange={e => setB(l.code, e.target.value)}
-                        />
-                      </>
-                    )}
-                    {be != null && <small>胜率要高于 {pct0(be)} 凯利才大于 0</small>}
-                  </td>
-                  <td>
-                    <span className="ip-sizing-p">
-                      <input
-                        className="ip-sizing-input"
-                        type="number"
-                        inputMode="numeric"
-                        min="1"
-                        max="99"
-                        step="1"
-                        aria-label={`${l.code} 胜率 p（%，主观判断）`}
-                        value={Math.round(r.p * 100)}
-                        onChange={e => setP(l.code, e.target.value)}
-                      />
-                      %
-                    </span>
-                  </td>
-                  <td>{r.fullKelly == null ? '—' : pct(r.fullKelly)}</td>
-                  <td>{r.halfKelly == null ? '—' : pct(r.halfKelly)}</td>
-                  <td>
-                    {pct(r.hardCap)}
-                    <small>档位 {pct0(r.tierCap)}{r.themeCap < r.tierCap ? `，主题分摊 ${pct(r.themeCap)}` : ''}</small>
-                  </td>
-                  <td>
-                    <strong>{pct(r.suggested)}</strong>
-                    {r.halfKelly == null && <small>没有赔率，只按硬上限</small>}
-                  </td>
-                  <td className={r.status === 'over' ? 'ip-stress-breach' : undefined}>
-                    {r.status === 'over' ? '高于上限' : r.status === 'within' ? '在范围内' : '—'}
+      {research === null && (
+        <p className="ip-muted" role="status">
+          公司研究数据没有载入，赔率可以手填。
+        </p>
+      )}
+
+      <div className="ip-sizing-toolbar" data-testid="ip-sizing-toolbar">
+        <label className="ip-check ip-sizing-toggle">
+          <input type="checkbox" checked={onlyOver} onChange={e => setOnlyOver(e.target.checked)} data-testid="ip-sizing-only-over" />
+          只看高于上限
+        </label>
+        <label className="ip-sizing-sort">
+          排序
+          <select value={sortMode} onChange={e => setSortMode(e.target.value as SortMode)} data-testid="ip-sizing-sort" aria-label="半凯利表排序">
+            <option value="excess">按超出多少（从大到小）</option>
+            <option value="holdings">按持仓顺序</option>
+          </select>
+        </label>
+        <div className="ip-sizing-batch">
+          <label>
+            全部胜率设为
+            <input
+              className="ip-sizing-input"
+              type="number"
+              inputMode="numeric"
+              min="1"
+              max="99"
+              step="1"
+              value={batchP}
+              onChange={e => setBatchP(e.target.value)}
+              aria-label="批量胜率百分比"
+              data-testid="ip-sizing-batch-p"
+            />
+            %
+          </label>
+          <button type="button" className="ip-btn" onClick={applyBatchP} data-testid="ip-sizing-batch-apply">
+            应用
+          </button>
+          <button type="button" className="ip-btn" onClick={resetP} data-testid="ip-sizing-reset-p">
+            恢复默认 50%
+          </button>
+        </div>
+      </div>
+
+      {!narrow ? (
+        <div className="ip-table-wrap ip-sizing-desktop">
+          <table className="ip-table ip-sizing-table" data-testid="ip-sizing-table">
+            <caption className="ip-sr-only">半凯利与硬上限：每只持仓的参考上限</caption>
+            <thead>
+              <tr>
+                <th scope="col">持仓</th>
+                <th scope="col">当前占比</th>
+                <th scope="col">赔率 b</th>
+                <th scope="col">
+                  胜率 p<small>你的主观判断，不是统计结果</small>
+                </th>
+                <th scope="col" className="ip-sizing-col-detail">
+                  全凯利
+                </th>
+                <th scope="col" className="ip-sizing-col-detail">
+                  半凯利
+                </th>
+                <th scope="col" className="ip-sizing-col-detail">
+                  硬上限
+                </th>
+                <th scope="col">建议上限</th>
+                <th scope="col">状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {viewRows.length === 0 ? (
+                <tr>
+                  <td colSpan={9} className="ip-muted">
+                    没有高于建议上限的持仓。
                   </td>
                 </tr>
+              ) : (
+                viewRows.map(({ line: l, row: r }) => {
+                  const o = odds[l.code]
+                  const be = r.b != null ? breakEvenWinRate(r.b) : null
+                  return (
+                    <tr key={l.code} className={r.status === 'over' ? 'is-over' : undefined}>
+                      <th scope="row">{renderHoldingHead(l)}</th>
+                      <td>
+                        {pct(r.weight)}
+                        <WeightBar weight={r.weight} suggested={r.suggested} code={l.code} />
+                      </td>
+                      <td>
+                        <OddsCell line={l} odds={o} research={research?.[l.code]} bDraft={bDraft[l.code]} onB={raw => setB(l.code, raw)} be={be} />
+                      </td>
+                      <td>
+                        <WinRateInput code={l.code} p={r.p} onP={raw => setP(l.code, raw)} />
+                      </td>
+                      <td className="ip-sizing-col-detail">{r.fullKelly == null ? '—' : pct(r.fullKelly)}</td>
+                      <td className="ip-sizing-col-detail">{r.halfKelly == null ? '—' : pct(r.halfKelly)}</td>
+                      <td className="ip-sizing-col-detail">
+                        {pct(r.hardCap)}
+                        <small>
+                          档位 {pct0(r.tierCap)}
+                          {r.themeCap < r.tierCap ? `，主题分摊 ${pct(r.themeCap)}` : ''}
+                        </small>
+                      </td>
+                      <td>
+                        <strong>{pct(r.suggested)}</strong>
+                        {r.halfKelly == null && <small>没有赔率，只按硬上限</small>}
+                      </td>
+                      <td className={r.status === 'over' ? 'ip-stress-breach' : undefined}>
+                        {r.status === 'over' ? '高于上限' : r.status === 'within' ? '在范围内' : '—'}
+                      </td>
+                    </tr>
+                  )
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <ul className="ip-sizing-cards" data-testid="ip-sizing-cards">
+          {viewRows.length === 0 ? (
+            <li className="ip-muted">没有高于建议上限的持仓。</li>
+          ) : (
+            viewRows.map(({ line: l, row: r }) => {
+              const o = odds[l.code]
+              const be = r.b != null ? breakEvenWinRate(r.b) : null
+              return (
+                <li key={l.code} className={r.status === 'over' ? 'ip-sizing-card is-over' : 'ip-sizing-card'} data-testid={`ip-sizing-card-${l.code}`}>
+                  <div className="ip-sizing-card-head">
+                    <div>{renderHoldingHead(l)}</div>
+                    <span className={r.status === 'over' ? 'ip-stress-breach' : undefined}>
+                      {r.status === 'over' ? '高于上限' : r.status === 'within' ? '在范围内' : '—'}
+                    </span>
+                  </div>
+                  <div className="ip-sizing-card-main">
+                    <div>
+                      <span className="ip-muted">当前</span> {pct(r.weight)}
+                      <span className="ip-muted"> / 建议上限 </span>
+                      <strong>{pct(r.suggested)}</strong>
+                      {r.halfKelly == null && <small>没有赔率，只按硬上限</small>}
+                      <WeightBar weight={r.weight} suggested={r.suggested} code={l.code} />
+                    </div>
+                    <div>
+                      <span className="ip-muted">赔率 b</span>
+                      <OddsCell line={l} odds={o} research={research?.[l.code]} bDraft={bDraft[l.code]} onB={raw => setB(l.code, raw)} be={be} />
+                    </div>
+                    <div>
+                      <span className="ip-muted">胜率 p</span>
+                      <WinRateInput code={l.code} p={r.p} onP={raw => setP(l.code, raw)} />
+                    </div>
+                  </div>
+                  <details className="ip-sizing-card-more">
+                    <summary>展开明细：全凯利 / 半凯利 / 硬上限</summary>
+                    <dl>
+                      <div>
+                        <dt>全凯利</dt>
+                        <dd>{r.fullKelly == null ? '—' : pct(r.fullKelly)}</dd>
+                      </div>
+                      <div>
+                        <dt>半凯利</dt>
+                        <dd>{r.halfKelly == null ? '—' : pct(r.halfKelly)}</dd>
+                      </div>
+                      <div>
+                        <dt>硬上限</dt>
+                        <dd>
+                          {pct(r.hardCap)}
+                          <small>
+                            档位 {pct0(r.tierCap)}
+                            {r.themeCap < r.tierCap ? `，主题分摊 ${pct(r.themeCap)}` : ''}
+                          </small>
+                        </dd>
+                      </div>
+                    </dl>
+                  </details>
+                </li>
               )
-            })}
-          </tbody>
-        </table>
-      </div>
+            })
+          )}
+        </ul>
+      )}
+
       <p className="ip-muted" data-testid="ip-sizing-summary">
         按当前输入，{sized.rows.length} 只里有 {overCount} 只的当前占比高于建议上限。
         {weights.asOf ? `当前占比按 ${weights.asOf} 收盘价计` : '当前占比在价格载入前按成本计'}
@@ -315,8 +566,8 @@ export function PositionSizingSection({
         胜率 50% 时，赔率低于 1 的持仓全凯利为 0；这说明研究页的悲观情景离现价比基准情景更远，不等于必须卖出。
       </p>
 
-      <div className="ip-sizing-why">
-        <h4>为什么用半凯利，为什么还要硬上限</h4>
+      <details className="ip-details ip-sizing-fold ip-sizing-why">
+        <summary>为什么用半凯利，为什么还要硬上限</summary>
         <ul>
           <li>
             半凯利：在 Thorp 的连续模型里，增长率约为全凯利的 3/4，增长率的标准差约为一半（方差约 1/4）；资本曾经跌掉一半的概率，全凯利是 1/2，半凯利是 1/8。
@@ -335,84 +586,106 @@ export function PositionSizingSection({
             <cite>Pabrai《The Dhandho Investor》第 10 章，pp.83–84</cite>
           </li>
         </ul>
-      </div>
+      </details>
 
       <h3 className="ip-h3">二、彼得·林奇真实的仓位配置</h3>
+      <p className="ip-muted" data-testid="ip-sizing-lynch-lead">
+        他 1977–1990 年管理麦哲伦基金，年化回报常被引用为约 29.2%（不同来源约 26%–29%）。下面是他管基金时的做法，以及给个人投资者的建议——两组不是同一回事。
+      </p>
       <div className="ip-sizing-lynch">
-        <h4>他管麦哲伦基金时（1977–1990）</h4>
-        <ul>
-          <li>
-            持股只数：第一年 41 只（换手率 343%），头两年 50–60 只，1980 年中 130 只，1983 年秋 900 只，约 1989 年 1,400 只。
-            <cite>BTS pp.90、99、117–118；OUWS 第 16 章</cite>
-          </li>
-          <li>
-            持股虽多，钱很集中：一半资产在前 100 只，三分之二在前 200 只；另有 500 只观察仓合计只占 1%。
-            <cite>OUWS 第 16 章</cite>
-          </li>
-          <li>
-            单只上限：基金规定买入时单只不超过 5%（涨价导致超限可以保留，但不准再加）；对一家公司最多持有其 10% 股份。书中提到的最大单只约 3%–5%（Chrysler 5%、IBM 3%）。
-            <cite>BTS pp.116、118–119</cite>
-          </li>
-          <li>
-            小仓起步：先持有少量股份，以便收到公司资料、持续跟踪，故事变好再升为主仓。
-            <cite>BTS p.118；OUWS 第 16 章</cite>
-          </li>
-          <li>
-            现金：平时不择时，只留够应付赎回的现金。
-            <cite>OUWS 第 16 章</cite>
-          </li>
-          <li>
-            他自己基金的类别分布：成长股从不超过 30–40%，稳健股和周期股通常各 10%–20%，其余是困境反转股。
-            <cite>OUWS 第 16 章</cite>
-          </li>
-        </ul>
-        <h4>他给个人投资者的建议</h4>
-        <ul>
-          <li>
-            小组合持有 3–10 只就可以，前提是每只都有你的优势、都研究过；不要为了分散而买不了解的公司。
-            <cite>OUWS 第 16 章</cite>
-          </li>
-          <li>
-            业余投资者大约能跟踪 8–12 家公司，同一时间持有不必超过 5 家；持股太多会失去集中的优势。
-            <cite>BTS p.306</cite>
-          </li>
-          <li>
-            组合里总留一些稳健股，衰退和艰难时期有较好的保护；稳健股涨了约 40%、又没有新利好，就换成没涨的同类。
-            <cite>OUWS 第 7、16 章</cite>
-          </li>
-          <li>
-            <strong>他没有给个人开过百分比配方</strong>（“There's no pat way to quantify these risks and rewards”）。上面 30–40% 那组数字说的是他自己的基金。
-            <cite>OUWS 第 16 章</cite>
-          </li>
-        </ul>
+        <details className="ip-details ip-sizing-fold">
+          <summary>他管麦哲伦基金时（持股只数、集中度、单只上限）</summary>
+          <ul>
+            <li>
+              持股只数：第一年 41 只（换手率 343%），头两年 50–60 只，1980 年中 130 只，1983 年秋 900 只，约 1989 年 1,400 只。
+              <cite>BTS pp.90、99、117–118；OUWS 第 16 章</cite>
+            </li>
+            <li>
+              持股虽多，钱很集中：一半资产在前 100 只，三分之二在前 200 只；另有 500 只观察仓合计只占 1%。
+              <cite>OUWS 第 16 章</cite>
+            </li>
+            <li>
+              单只上限：基金规定买入时单只不超过 5%（涨价导致超限可以保留，但不准再加）；对一家公司最多持有其 10% 股份。书中提到的最大单只约 3%–5%（Chrysler 5%、IBM 3%）。
+              <cite>BTS pp.116、118–119</cite>
+            </li>
+            <li>
+              小仓起步：先持有少量股份，以便收到公司资料、持续跟踪，故事变好再升为主仓。
+              <cite>BTS p.118；OUWS 第 16 章</cite>
+            </li>
+            <li>
+              现金：平时不择时，只留够应付赎回的现金。
+              <cite>OUWS 第 16 章</cite>
+            </li>
+          </ul>
+        </details>
+        <details className="ip-details ip-sizing-fold">
+          <summary>他给个人投资者的建议（只数、稳健股、没有百分比配方）</summary>
+          <ul>
+            <li>
+              小组合持有 3–10 只就可以，前提是每只都有你的优势、都研究过；不要为了分散而买不了解的公司。
+              <cite>OUWS 第 16 章</cite>
+            </li>
+            <li>
+              业余投资者大约能跟踪 8–12 家公司，同一时间持有不必超过 5 家；持股太多会失去集中的优势。
+              <cite>BTS p.306</cite>
+            </li>
+            <li>
+              组合里总留一些稳健股，衰退和艰难时期有较好的保护；稳健股涨了约 40%、又没有新利好，就换成没涨的同类。
+              <cite>OUWS 第 7、16 章</cite>
+            </li>
+            <li>
+              <strong>他没有给个人开过百分比配方</strong>（“There's no pat way to quantify these risks and rewards”）。上面 30–40% 那组数字说的是他自己的基金。
+              <cite>OUWS 第 16 章</cite>
+            </li>
+          </ul>
+        </details>
       </div>
 
       <div className="ip-table-wrap">
         <table className="ip-table ip-sizing-class" data-testid="ip-sizing-class">
-          <caption>作者持仓按林奇六类（本站林奇分类数据）</caption>
+          <caption>
+            林奇类别对照表
+            <small>他管理基金时的配置习惯，不是给个人的配方</small>
+          </caption>
           <thead>
             <tr>
-              <th scope="col">类别</th>
-              <th scope="col">持仓</th>
-              <th scope="col">当前占比</th>
-              <th scope="col">
-                林奇基金的分布<small>他自己基金的分布，不是给个人的建议</small>
-              </th>
+              <th scope="col">类型</th>
+              <th scope="col">他基金里的比例</th>
+              <th scope="col">用途</th>
+              <th scope="col">作者持仓</th>
+              <th scope="col">作者当前占比</th>
+              <th scope="col">对照</th>
             </tr>
           </thead>
           <tbody>
-            {classWeights.map(c => (
-              <tr key={c.cls}>
-                <th scope="row">{c.cls}</th>
-                <td>{c.codes.join('、')}</td>
-                <td>{pct(c.weight)}</td>
-                <td>{LYNCH_FUND_MIX[c.cls] ?? '—'}</td>
+            {classRows.map(c => (
+              <tr key={c.cls} data-lynch-cls={c.cls}>
+                <th scope="row">{c.label}</th>
+                <td data-label="他基金里的比例">{c.mix}</td>
+                <td data-label="用途">{c.purpose ?? '—'}</td>
+                <td data-label="作者持仓">{c.codes.length ? c.codes.join('、') : '—'}</td>
+                <td data-label="作者当前占比">{pct(c.weight)}</td>
+                <td
+                  data-label="对照"
+                  data-testid={
+                    c.cls === '快速增长型' || c.cls === '稳健型' || c.cls === '周期型' || c.cls === '困境反转型'
+                      ? `ip-sizing-compare-${c.cls}`
+                      : undefined
+                  }
+                >
+                  {c.compare}
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {research === undefined && <p className="ip-muted" role="status">正在载入林奇分类…</p>}
+      <p className="ip-muted">上表是他管理基金时的配置习惯，不是给个人的配方。</p>
+      {research === undefined && (
+        <p className="ip-muted" role="status">
+          正在载入林奇分类…
+        </p>
+      )}
       {odd.length > 0 && (
         <p className="ip-muted" data-testid="ip-sizing-odd">
           分类存疑：
@@ -434,7 +707,8 @@ export function PositionSizingSection({
       <h4 className="ip-sizing-h4">对照作者的持仓</h4>
       <ul className="ip-sizing-compare" data-testid="ip-sizing-compare">
         <li>
-          持仓 {lines.length} 只{lines.some(l => l.kind === 'crypto') ? '（含比特币）' : ''}。林奇说小组合 3–10 只就可以，业余投资者同时持有不必超过 5 家；超出多少，要看每只是否都跟踪得过来。
+          持仓 {lines.length} 只{lines.some(l => l.kind === 'crypto') ? '（含比特币）' : ''}。林奇说小组合 3–10
+          只就可以，业余投资者同时持有不必超过 5 家；超出多少，要看每只是否都跟踪得过来。
         </li>
         {biggest && (
           <li>

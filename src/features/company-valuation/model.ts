@@ -5,6 +5,8 @@ export interface CompanyValuation {
   key: string; market: Market; code: string; name: string; currency: string; asOf: string
   status: 'conditional' | 'reviewed' | 'insufficient'
   price: { value: number | null; date: string | null; currency: string; source: string | null }
+  /** 指向 companyMarketSnapshot；本轮仍保留 price 副本，渲染优先刷新价再回退 price.value */
+  priceRef?: { key: string; closeDate: string } | null
   value: null | { low: number; base: number; high: number; kind: 'present' | 'future' | 'undated'; date: string | null; primaryMethod: string }
   methods: { name: string; applicable: boolean; reason: string; formula: string; inputs: Record<string, unknown>; values: number[] | null; sourceIds: string[] }[]
   quality: string; pricing: string; expectations: string; risk: string
