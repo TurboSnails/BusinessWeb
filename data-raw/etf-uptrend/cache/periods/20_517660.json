@@ -1,0 +1,100 @@
+{
+ "ths_code": "20:517660",
+ "fetched_at": "2026-12-03T02:06:22+08:00",
+ "periods": [
+  {
+   "start_day": "2026-11-27",
+   "end_day": "2026-12-02",
+   "period_rise": 8.08,
+   "period_change": 0.076,
+   "main_amount_in": 0,
+   "duration": 4,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-11-04",
+   "end_day": "2026-11-11",
+   "period_rise": 6.21,
+   "period_change": 0.063,
+   "main_amount_in": -349800,
+   "duration": 6,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-08-04",
+   "end_day": "2026-08-13",
+   "period_rise": 5.0,
+   "period_change": 0.062,
+   "main_amount_in": 3024690,
+   "duration": 8,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-06-15",
+   "end_day": "2026-07-01",
+   "period_rise": 14.07,
+   "period_change": 0.186,
+   "main_amount_in": -682500,
+   "duration": 12,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-06-23"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-05-22",
+   "end_day": "2026-06-04",
+   "period_rise": 8.47,
+   "period_change": 0.112,
+   "main_amount_in": -455240,
+   "duration": 10,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-04-07",
+   "end_day": "2026-05-14",
+   "period_rise": 25.69,
+   "period_change": 0.278,
+   "main_amount_in": -1158212,
+   "duration": 25,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-04-24"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2025-12-19",
+   "end_day": "2026-01-30",
+   "period_rise": 7.42,
+   "period_change": 0.086,
+   "main_amount_in": 404250,
+   "duration": 29,
+   "has_step_signal": true,
+   "step_signal_count": 5,
+   "step_signal_dates": [
+    "2025-12-29",
+    "2026-01-08",
+    "2026-01-09",
+    "2026-01-19",
+    "2026-01-27"
+   ],
+   "up_down_flag": null
+  }
+ ]
+}
