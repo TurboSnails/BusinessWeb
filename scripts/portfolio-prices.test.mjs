@@ -191,6 +191,33 @@ test('腾讯数据不一致时不写入并将 index 标 stale', async () => {
   }
 })
 
+test('腾讯结束日不含最新一根时多查一天：收盘当晚就能核对通过，查到 Yahoo 之后的行也不算不一致', async () => {
+  const oldCommand = process.env.PORTFOLIO_YF_CMD
+  const oldExitCode = process.exitCode
+  process.env.PORTFOLIO_YF_CMD = 'node scripts/fixtures/fake-yf.mjs'
+  const bars = [['2024-01-02', '1', '100'], ['2024-01-03', '1', '101'], ['2024-01-04', '1', '102'], ['2024-01-05', '1', '103']]
+  // exclusive：只返回早于结束日的行（腾讯收盘当晚的表现）；inclusive：连 Yahoo 还没有的 01-05 也返回
+  for (const mode of ['exclusive', 'inclusive']) {
+    const out = await mkdtemp(join(tmpdir(), `portfolio-prices-end-${mode}-`))
+    try {
+      const fetchImpl = async url => {
+        const [symbol, , , end] = new URL(url).searchParams.get('param').split(',')
+        // 前面几段年度请求只回第一根（空响应会被当成腾讯不可用）；只有结束日落在最新几天的最后一段体现两种结束日行为
+        const day = end < '2024-01-04' ? bars.slice(0, 1) : bars.filter(([d]) => (mode === 'exclusive' ? d < end : d <= end))
+        return { ok: true, status: 200, text: async () => JSON.stringify({ data: { [symbol]: { day } } }) }
+      }
+      await (await import('./portfolio-prices.mjs')).main(['--out', out], { fetchImpl, sleep: async () => {}, warn: () => {} })
+      const index = JSON.parse(await readFile(join(out, 'index.json'), 'utf8'))
+      assert.deepEqual(index.items.map(i => [i.status, i.crossCheck, i.asOf]), Array(3).fill(['ok', 'ok', '2024-01-04']), mode)
+    } finally {
+      await rm(out, { recursive: true, force: true })
+    }
+  }
+  if (oldCommand === undefined) delete process.env.PORTFOLIO_YF_CMD
+  else process.env.PORTFOLIO_YF_CMD = oldCommand
+  process.exitCode = oldExitCode
+})
+
 test('腾讯参数包含末尾逗号且不复权参数位留空', async () => {
   let param
   const fetchImpl = async url => {

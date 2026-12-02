@@ -19,6 +19,7 @@ export const knownEvents = {
 }
 const round6 = n => Number(Number(n).toPrecision(6))
 const utcToday = () => new Date().toISOString().slice(0, 10)
+const nextDay = d => new Date(Date.parse(`${d}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
 const errorText = e => String(e?.message ?? e).slice(0, 180)
 
 /** 腾讯不复权收盘价 ÷ 所有 date > d 的拆股比率之积，对齐 Yahoo Close（已按拆股调整）。 */
@@ -240,13 +241,15 @@ export async function main(args = process.argv.slice(2), options = {}) {
           tq = clean.dates.map((date, i) => [date, clean.close[i]])
           crossCheck = crossCheckRows(yf.rows, tq, clean.dates.at(-1), yf.splits)
         } else {
-          const tencent = await fetchTencentWithFallback(item.tencent, from, clean.dates.at(-1), { fetchImpl, sleep, warn, log })
+          // 腾讯 fqkline 的结束日等于最新一根日线时不返回这根（收盘后要等到次日才补上）；多查一天，再丢掉 Yahoo 最新日之后的行
+          const asOfDay = clean.dates.at(-1)
+          const tencent = await fetchTencentWithFallback(item.tencent, from, nextDay(asOfDay), { fetchImpl, sleep, warn, log })
           if (tencent.unavailable) {
             crossCheckStatus = 'unavailable'
             crossCheckDescription = '交叉核对暂不可用（腾讯无响应），仅 Yahoo'
           } else {
-            tq = tencent.rows
-            crossCheck = crossCheckRows(yf.rows, tq, clean.dates.at(-1), yf.splits)
+            tq = tencent.rows.filter(r => r[0] <= asOfDay)
+            crossCheck = crossCheckRows(yf.rows, tq, asOfDay, yf.splits)
             if (!crossCheck.ok) reason = crossCheck.reason
             else crossCheckDescription = `腾讯不复权日线，最近 2 年 ${yahooRowsInRecentWindow(yf.rows, clean.dates.at(-1))} 日一致`
           }
