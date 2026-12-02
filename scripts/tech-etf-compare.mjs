@@ -24,6 +24,10 @@ import { FUNDS, fetchHoldings } from './lib/etf-holdings.mjs'
 const OUT = fileURLToPath(new URL('../public/data/tech-etf-compare.json', import.meta.url))
 const CACHE = fileURLToPath(new URL('../data-raw/tech-etf-compare/holdings.json', import.meta.url))
 const BENCH = 'QQQ'
+/** 公开文件里存全部持仓的基金（「我的计划」虚假分散检查的两只基准） */
+export const FULL_LIST_FUNDS = new Set(['QQQ', 'SPY'])
+/** 全部持仓 → [代码, 权重]，权重 6 位小数（4 位会把末尾的小权重舍成 0） */
+export const fullList = holdings => holdings.map(h => [h.ticker, Math.round(h.weight * 1e6) / 1e6]).filter(([, w]) => w > 0)
 const MAX_PRICE_FAILURES = 2
 
 const chartUrl = symbol => `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?period1=0&period2=${Math.floor(Date.now() / 1000)}&interval=1d&events=div%2Csplit`
@@ -92,6 +96,8 @@ export function mergeHoldings(fresh, cache) {
     full[fund.symbol] = fromCache(entry)
     summary[fund.symbol] = {
       ...holdingsSummary(full[fund.symbol]),
+      // 两只基准额外存全部持仓 [代码, 权重]（约 10KB）：「我的计划」虚假分散检查按全量算重合，不再只用前 15 大
+      ...(FULL_LIST_FUNDS.has(fund.symbol) ? { all: fullList(full[fund.symbol]) } : {}),
       asOf: entry.asOf, source: entry.source, sourceUrl: entry.sourceUrl,
       stale: !ok,
       ...(!ok ? { staleReason: got?.error ?? '本次未取到' } : {}),

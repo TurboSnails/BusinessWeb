@@ -222,3 +222,29 @@ describe('benchmarkReadout', () => {
     expect(benchmarkReadout('SPY', null, null)).toBe('和 SPY 的持仓重合暂无，近一年日涨跌的相关系数暂无。')
   })
 })
+
+describe('parseEtfHoldings 全部持仓', () => {
+  it('有 all（[代码, 权重]）就用全部，名称取前 N 大里的；all 不比前 N 大多时仍用前 N 大', () => {
+    const body = {
+      holdings: {
+        QQQ: { asOf: '2026-11-27', count: 3, top: [{ ticker: 'AAPL', name: 'Apple Inc', weight: 0.5 }], all: [['AAPL', 0.5], ['MSFT', 0.3], ['TINY', 0.000004], ['BAD', -1]] },
+        XLK: { asOf: '2026-11-27', count: 2, top: [{ ticker: 'NVDA', name: 'NVIDIA', weight: 0.2 }, { ticker: 'AAPL', name: 'Apple', weight: 0.1 }], all: [['NVDA', 0.2]] },
+      },
+    }
+    const out = parseEtfHoldings(body)
+    expect(out.QQQ.top.map(h => [h.ticker, h.name])).toEqual([['AAPL', 'Apple Inc'], ['MSFT', 'MSFT'], ['TINY', 'TINY']])
+    expect(out.QQQ.count).toBe(3)
+    expect(out.XLK.top.map(h => h.ticker)).toEqual(['NVDA', 'AAPL'])
+  })
+
+  it('线上文件里 QQQ、SPY 带全部持仓，权重合计接近 100%', async () => {
+    const { readFileSync } = await import('node:fs')
+    const out = parseEtfHoldings(JSON.parse(readFileSync('public/data/tech-etf-compare.json', 'utf8')))
+    for (const sym of ['QQQ', 'SPY']) {
+      // 舍到 6 位小数后为 0 的极小权重不存，最多差一两只
+      expect(out[sym].top.length).toBeGreaterThanOrEqual(out[sym].count - 2)
+      expect(out[sym].top.reduce((a, h) => a + h.weight, 0)).toBeGreaterThan(0.99)
+    }
+  })
+})
+

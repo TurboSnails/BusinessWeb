@@ -1,6 +1,6 @@
 // 「虚假分散」检查：研究持仓和直接买 QQQ / SPY 有多不一样。纯函数，不读写存储。
 // - 持仓重合：Σ 共同股票的 min(我的权重, 基金权重)。我的权重 = 研究持仓现价市值占比（和构成环形图同一口径，现金算不重合）；
-//   基金权重 = 基金公司公布的持仓（public/data/tech-etf-compare.json，只有前 N 大，所以结果偏低）。
+//   基金权重 = 基金公司公布的持仓（public/data/tech-etf-compare.json；QQQ / SPY 存全部持仓，其他基金只有前 N 大）。
 //   持有跟踪同一指数的基金（QQQ / QQQM、SPY / VOO / IVV）按全部重合算；持有数据里有持仓的其他 ETF（XLK、SMH 等）按它的前 N 大穿透。
 // - 集中度：最大一条 / 前 3 / 前 5 的占比，等效持仓数 1 / Σw²（不含现金）。
 // - 相关性：近一年美股交易日的日收益；加密资产等自然日序列取同一天收盘（周末的涨跌并进周一）。
@@ -36,12 +36,19 @@ export function parseEtfHoldings(body: unknown): Record<string, EtfHoldings> {
   if (!holdings || typeof holdings !== 'object') return out
   for (const [symbol, raw] of Object.entries(holdings as Record<string, unknown>)) {
     if (!raw || typeof raw !== 'object') continue
-    const h = raw as { asOf?: unknown; count?: unknown; top?: unknown }
+    const h = raw as { asOf?: unknown; count?: unknown; top?: unknown; all?: unknown }
     if (!Array.isArray(h.top)) continue
-    const top = h.top.filter(
+    const listed = h.top.filter(
       (x): x is EtfHolding =>
         !!x && typeof x === 'object' && typeof x.ticker === 'string' && typeof x.weight === 'number' && Number.isFinite(x.weight) && x.weight > 0 && x.weight <= 1,
     )
+    // 有全部持仓（all: [代码, 权重][]，QQQ / SPY）就用全部；名称取前 N 大里的，其余用代码
+    const nameOf = new Map(listed.map(x => [x.ticker, typeof x.name === 'string' ? x.name : x.ticker]))
+    const all = Array.isArray(h.all)
+      ? h.all.filter((x): x is [string, number] => Array.isArray(x) && typeof x[0] === 'string' && typeof x[1] === 'number' && Number.isFinite(x[1]) && x[1] > 0 && x[1] <= 1)
+        .map(([ticker, weight]) => ({ ticker, name: nameOf.get(ticker) ?? ticker, weight }))
+      : []
+    const top = all.length > listed.length ? all : listed
     if (!top.length) continue
     out[symbol] = {
       symbol,
