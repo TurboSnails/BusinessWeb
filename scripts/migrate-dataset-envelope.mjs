@@ -18,15 +18,12 @@ const dir = join(root, 'public/data')
 const STATIC_KEYS = ['schemaVersion', 'frequency', 'calendar', 'expectedLagDays', 'currency']
 const read = name => JSON.parse(readFileSync(join(dir, name), 'utf8'))
 
-/** 需要跨文件信息的数据日：搜索索引取公司库行情日，综合策略取宏观攻守读数日 */
+/** 需要跨文件信息的数据日：搜索索引取公司库行情日。综合策略 asOf 由载荷 current.inputsAsOf 推算，不必跨文件。 */
 function overridesFor(name) {
   if (name === 'company-index.json') {
     const companyDates = Object.fromEntries(['cn', 'hk', 'us', 'adr'].map(m => { try { return [m, unwrapDataset(read(`${m}.json`)).meta?.asOf ?? null] } catch { return [m, null] } }))
     const asOfByMarket = { cn: companyDates.cn, hk: companyDates.hk, us: maxIsoDate([companyDates.us, companyDates.adr]) }
     return { asOf: maxIsoDate(Object.values(asOfByMarket)), asOfByMarket }
-  }
-  if (name === 'combined-strategy.json') {
-    try { return { asOf: read('macro-posture.json').current?.asOf ?? null } } catch { return { asOf: null } }
   }
   return {}
 }

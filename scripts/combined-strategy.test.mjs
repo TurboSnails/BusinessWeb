@@ -4,6 +4,11 @@ import {
   buildCurrent, buildHeadline, buildInputs, buildInstruction, buildOfficial, buildSteps, heatFromRadarCurrent,
   lastUsTradingDayOfMonth, nextReviewDate, oldestScored,
 } from './lib/combined-strategy/current.mjs'
+import { envelopeFor } from './lib/dataset-specs.mjs'
+import { checkEnvelopes } from './data-freshness-check.mjs'
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { join } from 'node:path'
+import { tmpdir } from 'node:os'
 import {
   buildFusionVerdict, fusionTier, passAdoptGate, passTrainGate, pickAdopted,
 } from './lib/combined-strategy/fusion.mjs'
@@ -575,6 +580,27 @@ test('数据日期（TODO 5.6）：页面日期取计分项里最旧的一项，
   })
   assert.equal(legacy.inputsAsOf, null)
   assert.deepEqual(legacy.dates[1], { label: '市场雷达（生成日）', date: '2026 年 11 月 28 日' })
+
+  // 外壳 asOf = inputsAsOf（最旧计分日），不取宏观攻守读数日；季频 + 230 天滞后，季频家庭配置不会天天误报
+  const env = envelopeFor('combined-strategy.json', {
+    generatedAt: '2026-12-01T22:46:45.203Z',
+    ruleVersion: 'fusion-v1',
+    current: { inputsAsOf: { date: '2026-06-30', labels: ['家庭股票占比'] } },
+    matrix: [], fusion: {}, timeline: [],
+  })
+  assert.equal(env.asOf, '2026-06-30')
+  assert.deepEqual([env.frequency, env.calendar, env.expectedLagDays], ['quarterly', 'days', 230])
+  const root = mkdtempSync(join(tmpdir(), 'cs-asof-'))
+  try {
+    mkdirSync(join(root, 'public/data'), { recursive: true })
+    writeFileSync(join(root, 'public/data/combined-strategy.json'), JSON.stringify(env))
+    const row = checkEnvelopes(root, new Date('2026-12-02T12:00:00Z'))
+      .find(item => item.id === 'envelope.combined-strategy')
+    assert.equal(row?.status, 'ok')
+    assert.ok(row.lag <= 230)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
 })
 
 test('回撤主口径（TODO 5.7）：读 L-014 的 E1 按日净值；第一条证据以它为准，其他口径标明为对照', () => {

@@ -18,7 +18,7 @@
   - [x] 前端与估值页还没读主数据（2026-12-02）：6.2 / 4.5 / 4.2 已接上。本轮把林奇查找（`lynchKeysOf` / 机会雷达 `lynchKeyOf`）和组合视图行业索引里各自手写的 us/ndx/adr 回退，统一改成候选身份的 `researchKeysOf`（与证券主键规则一致），回归测证明同一代码在任一美股分组都能命中原林奇条目。其余保留：读旧存档的迁移（候选 v1、DCF 旧四段键、计划 candidateRef）、按研究池旧键索引的数据文件（lynch / company-index / 估值覆盖层）、分散度检查手写类别股别名（主数据无 BRK-A、同步函数不宜整表加载）、归档第 43 行有意不动点、冻结研究与 server 契约。
 - [ ] 3.2 **统一文件外壳**：245 / 245 个已注册文件带外壳，巡检按外壳自动覆盖（2026-12-01）；剩下数值口径：
   - [x] 「比例存小数、金额标币种、缺失一律 null」（2026-12-02）：公司库 scenarios[].price 早已结构化（3.6）；本轮 marketRefresh 补 priceRef + trailingPE/forwardPE/low52/high52（倍/金额，缺失 null），metrics 展示字符串保留兼容；手工研究散文 metrics 不硬拆。units 已更新。对照见 scripts/company-numeric-display.test.mjs。
-  - [ ] combined-strategy 的 asOf 暂取宏观攻守读数日；市场雷达实际数据日（计分项里最旧的）见 5.6。
+  - [x] combined-strategy 的 asOf 如实取计分输入最旧日（2026-12-02）：外壳 asOf = `current.inputsAsOf.date`（与页面同源；宏观攻守计分项 + 市场冷热计分项里最旧者），frequency/expectedLagDays 改 quarterly/230，避免季频家庭配置拖成天天误报。
 - [x] 3.5 **去重**：宏观单一生产者、东财股池一个产物多处读已做；「价格一份为准」2026-12-01 完成——同一证券只留 `companyMarketSnapshot` 一份 `close + closeDate + provider`（公司库侧 3eb7c443c 已做）。验收：同一证券在各文件的价格日期一致，或差异显式标为 `live`。
     - [x] `dcf-prefill` 现价改读 `companyMarketSnapshot` 收盘价（`snapshotQuote` / `resolveQuote`，美股按 us/adr/ndx 找；腾讯报价只再提供名称与总股本），快照没有的证券才用自取报价并标 `pxSrc: 'live'`（DCF 页注明）；A+H 的 `ah.px` 随 A 股条目同源。已发布的预填库按新规则离线改价（404 条 A/H 由 12-01 自取价改回 11-30 快照收盘）。副作用：09:30 UTC 那次运行不再带来当日 A/H 价，现价随 22:00 公司行情刷新后的 22:30 运行更新。公司库与估值格子前端本就经 `resolveMarket` 的 `refreshMarket` 读快照渲染（文件里的副本是生成时输入），未改。`scripts/price-source-of-truth.test.mjs` 新增：预填库（含 ah）与快照同日同价、不晚于快照、非快照来源必须标 live；dcf-auto 与预填库同价同日；全部副本汇总同一证券同一天只有一个价格，并输出各文件落后快照条数（当前全部为 0）。
     - [x] 可选收尾（2026-12-02）：公司库 marketRefresh.priceRef 与估值层 records[].priceRef 已加；metrics「价格锚点」字符串与估值 `price` 副本本轮保留兼容（渲染仍走 marketRefresh / price.value，下一轮再删副本）。
@@ -58,7 +58,7 @@
   - [x] ut / 股池集中（2026-12-02 核实已完成）：`scripts/lib/eastmoney.mjs` 统一 `EM_PUSH2EX_UT`，`server/daily-analysis.mjs` 经 `scripts/lib/em-pools.mjs` 取股池、股池存档每天兼作探测。故意保留的副本两处，原因写在 eastmoney.mjs 顶部：L-087 前推记录（冻结 SPEC 规定取数方式）、`src/services/api.ts` 前端个股行情（push2 另一组 ut）。
   - [x] 第二读数只核对（2026-12-02，L-087 CLARIFY-3）：读数写入后用新浪全市场行情在同一批样本股里按同一规则再数跌停，覆盖不足 95% 或家数差超过 max(3, 10%) 时发 warning，逐日写 `data-raw/limitdown-forward/crosscheck.jsonl`，不改任何读数。同日 CLARIFY-2：东财日 K（日历）运行器与本机都连不上，日历改走腾讯备用；12-01 因此漏记（按 SPEC 不补录）。
 - [x] 部署预算（2026-12-01，细节与逐工作流表见 `docs/data-maintenance.md`「部署预算」）：核实被 Ignored Build Step 取消的部署也计入 Vercel 每天 100 次额度，原「60 分钟内只改数据就跳过」从没省过额度、只让数据晚到，已默认关闭；11 个高频数据工作流提交前过时间戳闸门 `scripts/data-commit-gate.mjs`（只改时间戳且 20 小时内不提交）；页签/情绪工作流不再被每日分析迟到 10–13 小时的兜底排程连带；今天几星、同花顺晚间兜底 4 → 2 次。按 11-27、11-30 两个工作日回放，机器人提交 67 → 43、74 → 56（剩余主要是开发中的 push 重跑）。遗留：
-  - [ ] 约 12-08 核对：按 Production 部署数看机器人每天 ≤ 50、不再有只改时间戳的 `data(...)` 提交、页签产物检查结论没变差；仍超则先收窄 `market-cycle` push 路径，再考虑控制台改「部署分支」节流（需用户决定，方案在同一节）。
+  - [ ] 约 12-08 核对：按 Production 部署数看机器人每天 ≤ 50、不再有只改时间戳的 `data(...)` 提交、页签产物检查结论没变差；另核对 2026-12-02 起的 `deploy` 分支机制（Vercel 生产跟 `deploy`，`deploy-branch.yml` 快进、数据 60 分钟节流）：Vercel 部署应只来自 `deploy`、每天远低于 100；仍超则调大 `DATA_MIN_INTERVAL_MINUTES` 或收窄 `market-cycle` push 路径。
 
 ### 牛熊周期面板（2026-10-17 起）
 

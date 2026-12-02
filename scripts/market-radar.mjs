@@ -149,9 +149,8 @@ export async function runRadar({
           to: spxDailyFile?.rows?.at(-1)?.[0],
         },
       })
-      // 统一外壳与原字段并列；数据日取宏观攻守读数日（仓位档位由它决定）。逐项数据日与「计分项里最旧的一项」
-      // 写在 current.inputs / current.inputsAsOf（TODO 5.6），页面按它们展示，不把生成日当数据日。
-      writeDatasetFile(COMBINED_OUTPUT, combined, { asOf: masters?.current?.asOf ?? null })
+      // 统一外壳 asOf = current.inputsAsOf（计分输入最旧日，与页面同源）；不另传宏观读数日。
+      writeDatasetFile(COMBINED_OUTPUT, combined)
       file.combined = combined
     } catch (error) {
       warn(`综合策略数据写入失败（雷达主文件已保存）：${error.message}`)

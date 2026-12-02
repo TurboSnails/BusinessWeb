@@ -6,6 +6,7 @@ import { basename } from 'node:path'
 import { META_KEYS, isDatasetEnvelope, marketIsoDates, maxIsoDate, maxIsoTime, wrapDataset, writeDataset } from './dataset-envelope.mjs'
 import { FAMILY_SPECS } from './dataset-specs/index.mjs'
 import { CN_TAB_EXACT, CN_TAB_PATTERNS } from './dataset-specs-cn-tabs.mjs'
+import { isoDay } from './dataset-specs/common.mjs'
 
 /** 单条记录过期占比超过它就算 partial（与巡检 THRESHOLDS.staleShare 一致） */
 export const PARTIAL_SHARE = 0.1
@@ -242,11 +243,12 @@ const dcfAutoSpec = {
 // ---------------------------------------------------------------- 综合策略
 
 const combinedStrategySpec = {
-  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'us', expectedLagDays: 5, currency: null, indent: 0,
+  // 结论依赖宏观攻守计分项 + 市场冷热计分项；asOf 取其中最旧观测日（与 current.inputsAsOf 同源，页面已按它展示）。
+  // 瓶颈常是季频家庭配置，日更外壳会天天误报，故按季频声明允许滞后（与 cycle-reference 季报同类）。
+  shape: 'inline', schemaVersion: 1, frequency: 'quarterly', calendar: 'days', expectedLagDays: 230, currency: null, indent: 0,
   units: { 'current.equityShare': 'ratio（自设股票上限的比例）', 'current.cell.*.fwd12': 'ratio', 'current.cell.*.maxDd12': 'ratio', 'timeline[].spx': '点' },
-  // asOf 由生产脚本传入宏观攻守读数的数据日（市场雷达的实际数据日见 TODO 5.6）
   derive: body => ({
-    asOf: null,
+    asOf: isoDay(body?.current?.inputsAsOf?.date),
     source: [
       { id: 'macro-posture', url: 'data/macro-posture.json', fetchedAt: null },
       { id: 'market-radar', url: 'data/market-radar.json', fetchedAt: body?.generatedAt ?? null },

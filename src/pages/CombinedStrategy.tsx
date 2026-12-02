@@ -45,7 +45,7 @@ export default function CombinedStrategy(): JSX.Element {
         <SpecEntry />
       </header>
 
-      {state.status === 'ready' && <PageDataFreshness datasets={[{ label: '宏观攻守读数', freshness: state.freshness }]} />}
+      {state.status === 'ready' && <PageDataFreshness datasets={[{ label: '计分输入最旧日', freshness: state.freshness }]} />}
       <StrategyView state={state} onRetry={retry} />
 
       <footer className="cs-footer" role="note">
