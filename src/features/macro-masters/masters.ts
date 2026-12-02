@@ -156,9 +156,8 @@ export const MASTERS: Master[] = [
       {
         name: '泡沫清单：价格与预期',
         howToRead: '观察价格相对传统指标是否偏高、是否已计入继续快速上涨的预期；估值能衡量泡沫程度，但不等于公开了他的完整泡沫公式。',
-        readings: ['cape', 'forwardPe'],
-        proxyReadings: ['epsRevision'],
-        proxyNote: 'EPS 预期修正只是盈利预期变化，不等于市场价格已经计入多少未来增长。',
+        proxyReadings: ['forwardPe', 'epsRevision'],
+        proxyNote: '本站代理：前瞻市盈率只有约十年的样本，分位只说明这十年里的位置；EPS 预期修正只是盈利预期变化，不等于市场价格已经计入多少未来增长。',
         evidence: 'quote',
       },
       {
@@ -265,7 +264,8 @@ export const MASTERS: Master[] = [
       {
         name: '资产价格与预期回报',
         howToRead: '价格越高、预期回报越低，越接近过热一侧；他没有给市盈率或 CAPE 设置固定阈值。',
-        readings: ['cape', 'forwardPe'],
+        proxyReadings: ['erpProxy', 'forwardPe'],
+        proxyNote: '股权风险溢价代理 = 100 ÷ 前瞻市盈率 − 10 年 TIPS 实际收益率，是股票相对债券的粗略预期回报差，不是他的说法；期限不匹配、盈利预测也有误差。',
         evidence: 'quote',
       },
     ],
@@ -462,8 +462,7 @@ export const MASTERS: Master[] = [
       {
         name: 'Fortune 转述：CAPE 等历史估值极值',
         howToRead: 'Fortune 在 2026 年的报道中转述，市净率和周期调整市盈率曾在 1929、1972、1999–2000、2021 年达到极值；这段不是他的逐字原话。',
-        readings: ['cape'],
-        external: '市净率及跨历史时期的同口径比较仍缺少本站读数。',
+        external: 'GMO 自己的估值方法用到 CAPE（https://www.gmo.com/americas/research-library/investors-still-seem-too-comfortable_insights/）；本站已不再展示 CAPE，市净率及跨历史时期的同口径比较也没有本站读数。',
         evidence: 'paraphrase',
       },
       {
@@ -624,8 +623,8 @@ export const MASTERS: Master[] = [
       {
         name: '估值水平与跨市场比较',
         howToRead: '在全球寻找最便宜的市场；他在 1960 年代以日本约 4 倍市盈率对比美股约 19.5 倍，寻找价值差异。',
-        proxyReadings: ['cape', 'forwardPe'],
-        proxyNote: '这两个读数只描述美股，不能完成他所说的全球同口径跨市场比较。',
+        proxyReadings: ['forwardPe'],
+        proxyNote: '前瞻市盈率只描述美股，不能完成他所说的全球同口径跨市场比较。',
         external: '跨市场还需同口径比较日本、欧洲等市场估值。',
         evidence: 'paraphrase',
       },

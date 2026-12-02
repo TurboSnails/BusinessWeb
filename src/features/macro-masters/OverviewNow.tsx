@@ -5,7 +5,10 @@ import { useOverviewJump } from './OverviewJump'
 import type { CycleView } from './types'
 
 const METHOD_NOTE =
-  '本站回测过两条仓位规则——总回报指数 10 个月均线、席勒 CAPE 分档——相对同样平均仓位的恒定组合，都没有被证实能提高风险调整后的回报。所以这里只描述风险状态，不承诺收益。'
+  '本站回测过总回报指数 10 个月均线的仓位规则，相对同样平均仓位的恒定组合，没有被证实能提高风险调整后的回报。所以这里只描述风险状态，不承诺收益；仓位只按宏观攻守 v2.2。'
+
+export const CAPE_NOTE =
+  '为什么不再用席勒 CAPE：本站回测过 CAPE 分档仓位规则，相对同样平均仓位的恒定组合，同样没有被证实能提高风险调整后的回报；CAPE 跨百年比较还受会计准则、回购替代分红和利润率结构变化影响。所以页面不再展示 CAPE，长期估值改看前瞻市盈率在可得样本里的位置和股债收益率差，只作背景。'
 
 function confidenceLabel(confidence: 'low' | 'medium'): string {
   return confidence === 'medium' ? '置信度中' : '置信度低'
@@ -66,7 +69,7 @@ export default function OverviewNow({ view }: { view: CycleView }): JSX.Element 
         <p className="mm-now__posture">大师规则映射：{posture.label}</p>
         <div className="mm-now__tags">
           <Badge tone="neutral" className="mm-chip">{confidenceLabel(posture.confidence)}</Badge>
-          <Badge tone="neutral" className="mm-chip">{phase.name}</Badge>
+          <Badge tone="neutral" className="mm-chip">美股市场状态：{phase.name}</Badge>
           {asOf ? (
             <Badge tone="muted" className="mm-chip">
               数据快照 {asOf}
@@ -117,11 +120,12 @@ export default function OverviewNow({ view }: { view: CycleView }): JSX.Element 
           <PanelCol title="攻守档怎么定">
             <p>{posture.rule}</p>
           </PanelCol>
-          <PanelCol title="阶段怎么分">
+          <PanelCol title="美股市场状态怎么分">
             <p>{phase.rule}</p>
           </PanelCol>
           <PanelCol title="回测说明了什么">
             <p>{METHOD_NOTE}</p>
+            <p>{CAPE_NOTE}</p>
           </PanelCol>
         </Panel>
       </details>

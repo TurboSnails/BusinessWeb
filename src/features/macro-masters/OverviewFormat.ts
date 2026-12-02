@@ -66,7 +66,7 @@ export type HistoryBarModel = {
 }
 
 export function historyBarModel(
-  reading: Pick<Reading, 'longPercentile' | 'longPercentileSince' | 'percentile' | 'percentileYears'>,
+  reading: Pick<Reading, 'longPercentile' | 'longPercentileSince' | 'percentile' | 'percentileYears' | 'percentileSince'>,
 ): HistoryBarModel | null {
   if (reading.longPercentile !== undefined) {
     const since = reading.longPercentileSince ?? '—'
@@ -86,7 +86,8 @@ export function historyBarModel(
   if (reading.percentile !== undefined) {
     const years = reading.percentileYears ?? 10
     const label = `第 ${formatBareNumber(reading.percentile)} 百分位`
-    const window = `近 ${formatBareNumber(years)} 年`
+    // 只有约十年可得历史的读数（前瞻市盈率、股债差）写明样本起点
+    const window = reading.percentileSince ? `${reading.percentileSince} 起样本` : `近 ${formatBareNumber(years)} 年`
     return {
       percentile: reading.percentile,
       label,

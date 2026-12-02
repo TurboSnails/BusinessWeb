@@ -11,16 +11,27 @@ import type { MacroSnapshot, SeriesData } from '../macro/indicators'
 import { loadDataJson } from '../../utils/dataJson'
 import type { Reading, ReadingKey } from './types'
 
+/** 页面需要整段历史的序列（周 / 月变化、跨资产同截止日、四象限方向）；只保留近 400 天左右 */
+export type SeriesKey = ReadingKey | 'spx' | 'corePce6m'
+export type SeriesMap = Partial<Record<SeriesKey, Point[]>>
+
 export type ReadingsResult = {
   readings: Partial<Record<ReadingKey, Reading | null>>
   asOf: string
   failedSources?: string[]
+  series?: SeriesMap
 }
 
 export type ReadingsState =
   | { state: 'loading' }
   | { state: 'error'; message: string }
-  | { state: 'ok'; readings: Partial<Record<ReadingKey, Reading | null>>; asOf: string; failedSources?: string[] }
+  | {
+    state: 'ok'
+    readings: Partial<Record<ReadingKey, Reading | null>>
+    asOf: string
+    failedSources?: string[]
+    series?: SeriesMap
+  }
 
 export const READING_LABELS: Record<ReadingKey, string> = {
   fedAssets: '美联储总资产',
@@ -40,7 +51,7 @@ export const READING_LABELS: Record<ReadingKey, string> = {
   spxVs200dma: '标普 500 相对 200 日均线',
   epsRevision: '标普 500 前瞻 EPS 预期变化',
   forwardPe: '标普 500 前瞻市盈率',
-  cape: '席勒 CAPE',
+  erpProxy: '股权风险溢价代理',
   vix: 'VIX',
   fearGreed: 'CNN 恐慌贪婪指数',
   retailBullBear: '散户看多减看空',
@@ -80,6 +91,11 @@ export const READING_LABELS: Record<ReadingKey, string> = {
   discountRate: '贴现窗口一级信贷利率',
   consumerCreditYoy: '非循环消费信贷同比',
   profitGdp: '企业税后利润 ÷ GDP',
+  indpro6m: '工业生产半年年化增速',
+  realGdp: '实际 GDP 环比年化',
+  curve10y3m: '10 年 − 3 个月国债利差（月均）',
+  dxy: '美元指数',
+  wti: 'WTI 原油',
 }
 
 const DAY = 86_400_000
@@ -90,6 +106,7 @@ const FILES = {
   macro: 'macro-us.json',
   rates: 'us-equity-bond-spread.json',
   fred: 'macro-masters-fred.json',
+  posture: 'macro-posture.json',
 } as const
 
 type Freq = 'daily' | 'weekly' | 'monthly' | 'quarterly'
@@ -123,6 +140,18 @@ type FredFile = {
   generatedAt?: string
   sourceNote?: string
   series?: Record<string, FredSeries>
+}
+
+type PostureComponent = {
+  id?: string
+  value?: number
+  observedOn?: string
+  stale?: boolean
+  source?: string
+  history?: unknown
+}
+type PostureFile = {
+  current?: { pillars?: Array<{ components?: PostureComponent[] }> }
 }
 
 type SourceLoad<T> = { ok: true; data: T } | { ok: false; label: string }
@@ -796,10 +825,155 @@ function epsRevisionNote(series: UsReading | undefined): string | undefined {
   return '未来 12 个月 EPS 预期相对基期的修正'
 }
 
-function capeEstimateNote(date: string, asOf: string, scope?: string): string | undefined {
-  if (!scope?.includes('估算')) return undefined
-  if (date.slice(0, 7) === asOf.slice(0, 7) || !/-01$/.test(date)) return '当月值为估算'
+/** 每个自然月取最后一个已发布值（FactSet 前瞻市盈率是周报，偶有缺周） */
+export function monthlyLast(history: readonly Point[]): Point[] {
+  const byMonth = new Map<string, Point>()
+  for (const point of history) byMonth.set(point[0].slice(0, 7), point)
+  return [...byMonth.values()].sort((a, b) => a[0].localeCompare(b[0]))
+}
+
+function monthSpan(first: string, last: string): number {
+  return (Number(last.slice(0, 4)) - Number(first.slice(0, 4))) * 12 + Number(last.slice(5, 7)) - Number(first.slice(5, 7)) + 1
+}
+
+/** 可得历史（不足 30 年）上的分位：每月末个已发布值，至少 36 个月；返回分位与样本说明 */
+function sampleMonthlyPercentile(history: readonly Point[], value: number): { percentile: number; percentileYears: number; months: number; since: string; spanned: number } | undefined {
+  const monthly = monthlyLast(history)
+  if (monthly.length < 36) return undefined
+  const since = monthly[0][0].slice(0, 7)
+  const spanned = monthSpan(monthly[0][0], monthly.at(-1)![0])
+  return {
+    percentile: percentileOf(monthly.map(([, v]) => v), value),
+    percentileYears: Math.round((spanned / 12) * 10) / 10,
+    months: monthly.length,
+    since,
+    spanned,
+  }
+}
+
+function sampleNote(sample: { months: number; since: string; spanned: number }): string {
+  const gap = sample.spanned - sample.months
+  return `分位按 ${sample.since} 起每月最后一个已发布值计算，共 ${sample.months} 个月${gap > 0 ? `（${gap} 个月无数据）` : ''}；样本约一轮周期，不是长历史`
+}
+
+/** 前瞻市盈率：FactSet 周报只有约 10 年，分位用可得历史的月度样本并写明样本长度 */
+function forwardPeReading(series: UsReading | undefined, asOf: string, now?: Date): Reading | null {
+  const { points, malformed } = asPointList(series?.history)
+  if (malformed || !points.length) return null
+  const clean = sanitizePoints(points, asOf)
+  const base = fromHistory('forwardPe', clean, {
+    unit: series?.unit || '倍',
+    source: series?.source || series?.name || READING_LABELS.forwardPe,
+    freq: 'weekly',
+    asOf,
+    now,
+    refreshFailed: Boolean(series?.refreshError),
+    allowPercentile: false,
+  })
+  if (!base) return null
+  const sample = sampleMonthlyPercentile(clean, base.value)
+  if (!sample) return base
+  return {
+    ...base,
+    percentile: sample.percentile,
+    percentileYears: sample.percentileYears,
+    percentileSince: sample.since,
+    note: mergeNote(sampleNote(sample), base.note),
+  }
+}
+
+const ERP_PAIR_DAYS = 7
+
+/**
+ * 股权风险溢价代理 = 100 ÷ 前瞻市盈率 − 10 年 TIPS 实际收益率（百分点）。
+ * 按市盈率发布日向前配对 TIPS，相差超过 7 天就留空，不插值。
+ */
+export function erpProxySeries(pe: readonly Point[], real: readonly Point[]): Point[] {
+  const out: Point[] = []
+  for (const [date, multiple] of pe) {
+    if (!(multiple > 0)) continue
+    const tips = pointOnOrBefore(real, date)
+    if (!tips) continue
+    const gap = (Date.parse(date) - Date.parse(tips[0])) / DAY
+    if (!(gap >= 0) || gap > ERP_PAIR_DAYS) continue
+    out.push([date, Math.round((100 / multiple - tips[1]) * 100) / 100])
+  }
+  return out
+}
+
+const ERP_NOTE = '100 ÷ 前瞻市盈率 − 10 年 TIPS 实际收益率；按市盈率发布日向前配对 TIPS（相差不超过 7 天，配不上的留空）。前瞻盈利收益率是未来 12 个月的分析师预测、TIPS 是 10 年期，期限不匹配，盈利预测本身也有误差，只能当粗略的股债相对位置'
+
+function erpProxyReading(pe: readonly Point[], real: readonly Point[], asOf: string, now?: Date): Reading | null {
+  const series = erpProxySeries(pe, real)
+  const base = fromHistory('erpProxy', series, {
+    unit: '个百分点',
+    source: 'FactSet 前瞻市盈率（美股市场读数）· https://fred.stlouisfed.org/series/DFII10',
+    freq: 'weekly',
+    asOf,
+    now,
+    allowPercentile: false,
+    note: ERP_NOTE,
+  })
+  if (!base) return null
+  const sample = sampleMonthlyPercentile(sanitizePoints(series, asOf), base.value)
+  if (!sample) return base
+  return {
+    ...base,
+    percentile: sample.percentile,
+    percentileYears: sample.percentileYears,
+    percentileSince: sample.since,
+    note: mergeNote(base.note, sampleNote(sample)),
+  }
+}
+
+/**
+ * 宏观攻守 v2.2 的分项：history 以「决策月末」为键（数据观测月更早），
+ * 按最新观测日与最后一个键的月差，把整段历史平移回观测月。
+ */
+function postureComponentHistory(component: PostureComponent): Point[] {
+  const { points } = asPointList(component.history)
+  if (!points.length || !component.observedOn || !isValidIsoDate(component.observedOn)) return []
+  const last = points.at(-1)![0]
+  const lag = monthSpan(component.observedOn, last) - 1
+  const shifted = points.map(([date, value]): Point => {
+    const d = new Date(`${date.slice(0, 7)}-01T12:00:00Z`)
+    d.setUTCMonth(d.getUTCMonth() - lag)
+    return [d.toISOString().slice(0, 10), Math.round(value * 1000) / 1000]
+  })
+  // 最新值以分项自身的 value 为准
+  if (Number.isFinite(component.value)) {
+    shifted[shifted.length - 1] = [component.observedOn, Math.round((component.value as number) * 1000) / 1000]
+  }
+  return shifted
+}
+
+function postureComponent(file: PostureFile | undefined, id: string): PostureComponent | undefined {
+  for (const pillar of file?.current?.pillars ?? []) {
+    for (const component of pillar?.components ?? []) {
+      if (component?.id === id) return component
+    }
+  }
   return undefined
+}
+
+function postureReading(
+  key: ReadingKey,
+  file: PostureFile | undefined,
+  id: string,
+  asOf: string,
+  opts: { unit: string; source: string; note: string; now?: Date },
+): Reading | null {
+  const component = postureComponent(file, id)
+  if (!component) return null
+  return fromHistory(key, postureComponentHistory(component), {
+    unit: opts.unit,
+    source: opts.source,
+    freq: 'monthly',
+    asOf,
+    now: opts.now,
+    allowPercentile: false,
+    note: opts.note,
+  })
 }
 
 function realYieldHistory(rates: RatesFile | undefined, asOf: string): Point[] {
@@ -826,8 +1000,9 @@ const SOURCE_SLICES = '美股切片'
 const SOURCE_MACRO = '美国宏观'
 const SOURCE_RATES = '美股股债息差'
 const SOURCE_FRED = 'FRED 补充序列'
+const SOURCE_POSTURE = '宏观攻守'
 const ALL_SOURCE_LABELS = [
-  SOURCE_PUBLIC, SOURCE_BREADTH, SOURCE_SLICES, SOURCE_MACRO, SOURCE_RATES, SOURCE_FRED,
+  SOURCE_PUBLIC, SOURCE_BREADTH, SOURCE_SLICES, SOURCE_MACRO, SOURCE_RATES, SOURCE_FRED, SOURCE_POSTURE,
 ] as const
 
 function fredSourceUrl(fred: string | undefined, fallback: string): string {
@@ -1015,6 +1190,17 @@ function coerceFred(result: SourceLoad<FredFile>): SourceLoad<FredFile> {
   return { ok: true, data: { ...result.data, series: cleaned } }
 }
 
+/** 宏观攻守文件只读 current.pillars[].components；容器不对整源判失败 */
+function coercePosture(result: SourceLoad<PostureFile>): SourceLoad<PostureFile> {
+  if (!result.ok) return result
+  if (!isPlainObject(result.data)) return failSource(SOURCE_POSTURE)
+  const current = result.data.current
+  if (current != null && (!isPlainObject(current) || (current.pillars != null && !Array.isArray(current.pillars)))) {
+    return failSource(SOURCE_POSTURE)
+  }
+  return result
+}
+
 const COPPER_GOLD_SOURCE =
   'https://finance.yahoo.com/quote/HG=F/ · https://finance.yahoo.com/quote/GC=F/'
 
@@ -1037,10 +1223,11 @@ function buildReadings(input: {
   macro?: MacroSnapshot
   rates?: RatesFile
   fred?: FredFile
+  posture?: PostureFile
   asOf: string
   now?: Date
-}): { readings: Partial<Record<ReadingKey, Reading | null>>; structuralFailures: string[] } {
-  const { public: pub, breadth, slices, macro, rates, fred, asOf, now } = input
+}): { readings: Partial<Record<ReadingKey, Reading | null>>; structuralFailures: string[]; series: SeriesMap } {
+  const { public: pub, breadth, slices, macro, rates, fred, posture, asOf, now } = input
   const s = pub?.series ?? {}
   const m = macro?.series
   const f = fred?.series ?? {}
@@ -1270,27 +1457,18 @@ function buildReadings(input: {
   out.epsRevision = run(SOURCE_PUBLIC, () => fromUsSeries('epsRevision', s.spxForwardEpsChange, asOf, now, {
     note: epsRevisionNote(s.spxForwardEpsChange),
   }))
-  out.forwardPe = run(SOURCE_PUBLIC, () => fromUsSeries('forwardPe', s.spxFactSetFpe, asOf, now))
-  out.cape = run(SOURCE_PUBLIC, () => {
-    const capeHist = asPointList(s.shillerCape?.history)
-    const primary = fromUsSeries('cape', s.shillerCape, asOf, now, {
-      note: capeHist.points.length
-        ? capeEstimateNote(
-          sanitizePoints(capeHist.points, asOf).at(-1)?.[0] ?? '',
-          asOf,
-          s.shillerCape?.scope,
-        )
-        : undefined,
-    })
-    const fallback = fromUsSeries('cape', s.spxCape, asOf, now)
-    return preferNewer(primary, fallback)
-  })
+  out.forwardPe = run(SOURCE_PUBLIC, () => forwardPeReading(s.spxFactSetFpe, asOf, now))
+  const peHistory = sanitizePoints(asPointList(s.spxFactSetFpe?.history).points, asOf)
+  const realHistory = realYieldHistory(rates, asOf)
+  out.erpProxy = run([SOURCE_PUBLIC, SOURCE_RATES], () => erpProxyReading(peHistory, realHistory, asOf, now))
 
   out.vix = preferNewer(
     run(SOURCE_PUBLIC, () => fromUsSeries('vix', s.vixDaily, asOf, now)),
     run(SOURCE_MACRO, () => fromMacro('vix', m?.vix, asOf, 'daily', now, { unit: '点' })),
   )
-  out.fearGreed = run(SOURCE_PUBLIC, () => fromUsSeries('fearGreed', s.fearGreed, asOf, now))
+  out.fearGreed = run(SOURCE_PUBLIC, () => fromUsSeries('fearGreed', s.fearGreed, asOf, now, {
+    note: 'CNN 用 7 个分项合成，其中已含 VIX、期权 Put/Call、垃圾债需求和股价动量；与这些读数一起看时不要重复计数',
+  }))
   out.retailBullBear = run(SOURCE_PUBLIC, () => retailBullBear(s.retailBull, s.retailBear, asOf, now))
   out.naaim = run(SOURCE_PUBLIC, () => fromUsSeries('naaim', s.naaim, asOf, now, {
     note: '公开数据约滞后三个月',
@@ -1329,7 +1507,9 @@ function buildReadings(input: {
   out.unrate = run(SOURCE_MACRO, () => fromMacro('unrate', m?.unrate, asOf, 'monthly', now))
   out.sahm = run(SOURCE_MACRO, () => fromMacro('sahm', m?.sahm, asOf, 'monthly', now))
   out.debtService = run(SOURCE_MACRO, () => fromMacro('debtService', m?.debtService, asOf, 'quarterly', now))
-  out.buffett = run(SOURCE_MACRO, () => fromMacro('buffett', m?.buffett, asOf, 'quarterly', now))
+  out.buffett = run(SOURCE_MACRO, () => fromMacro('buffett', m?.buffett, asOf, 'quarterly', now, {
+    note: '美联储资金流量表季度数据，公布约滞后一个半到两个季度；海外利润占比上升、无形资产增多会让这个比值结构性抬高，只作长期参考',
+  }))
   out.putCall = run(SOURCE_MACRO, () => fromMacro('putCall', m?.putCall, asOf, 'monthly', now))
   out.corePce = run(SOURCE_MACRO, () => fromMacro('corePce', m?.corePce, asOf, 'monthly', now))
   out.claims = run(SOURCE_MACRO, () => fromMacro('claims', m?.claims, asOf, 'weekly', now, { unit: '万人' }))
@@ -1387,6 +1567,36 @@ function buildReadings(input: {
   out.consumerCreditYoy = run(SOURCE_FRED, () => fromFredSeries('consumerCreditYoy', f.consumerCreditYoy, asOf, fredFreq(f.consumerCreditYoy, 'monthly'), now))
   out.profitGdp = run(SOURCE_FRED, () => fromFredSeries('profitGdp', f.profitGdp, asOf, fredFreq(f.profitGdp, 'quarterly'), now))
 
+  markMacroHistory(m?.gdp)
+  markMacroHistory(m?.dxy)
+  markMacroHistory(m?.wti)
+  out.realGdp = run(SOURCE_MACRO, () => fromMacro('realGdp', m?.gdp, asOf, 'quarterly', now, {
+    source: 'https://fred.stlouisfed.org/series/A191RL1Q225SBEA',
+    note: 'BEA 实际 GDP 环比年化；先出初值，之后两个月各修订一次，年度修订还会再改',
+  }))
+  out.dxy = run(SOURCE_MACRO, () => fromMacro('dxy', m?.dxy, asOf, 'daily', now, {
+    unit: '点',
+    source: 'https://finance.yahoo.com/quote/DX-Y.NYB/',
+    note: 'ICE 美元指数；本站只存月末值和最新值',
+  }))
+  out.wti = run(SOURCE_MACRO, () => fromMacro('wti', m?.wti, asOf, 'daily', now, {
+    unit: '美元/桶',
+    source: 'https://finance.yahoo.com/quote/CL=F/',
+    note: 'NYMEX WTI 期货主力合约；本站只存月末值和最新值',
+  }))
+  out.indpro6m = run(SOURCE_POSTURE, () => postureReading('indpro6m', posture, 'indpro', asOf, {
+    unit: '%',
+    source: 'https://fred.stlouisfed.org/series/INDPRO',
+    note: '工业生产指数近 6 个月变化的年化值，与宏观攻守 v2.2 用的是同一序列；美联储每月会修订前几个月',
+    now,
+  }))
+  out.curve10y3m = run(SOURCE_POSTURE, () => postureReading('curve10y3m', posture, 'curve', asOf, {
+    unit: '个百分点',
+    source: 'https://fred.stlouisfed.org/series/GS10 − https://fred.stlouisfed.org/series/TB3MS',
+    note: '10 年期国债月均收益率减 3 个月国库券月均利率（TB3MS 为贴现率口径），与宏观攻守 v2.2 用的是同一序列',
+    now,
+  }))
+
   // 展示字段统一清洗：文本字段必须是字符串，数值必须有限，日期必须合法；否则该读数作废或字段回落默认值
   for (const key of Object.keys(out) as ReadingKey[]) {
     const r = out[key]
@@ -1399,6 +1609,7 @@ function buildReadings(input: {
     if (r.note !== undefined && typeof r.note !== 'string') delete r.note
     if (r.percentile !== undefined && !Number.isFinite(r.percentile)) { delete r.percentile; delete r.percentileYears }
     if (r.percentileYears !== undefined && !Number.isFinite(r.percentileYears)) delete r.percentileYears
+    if (r.percentileSince !== undefined && (typeof r.percentileSince !== 'string' || !/^\d{4}-\d{2}$/.test(r.percentileSince))) delete r.percentileSince
     if (r.longPercentile !== undefined && !Number.isFinite(r.longPercentile)) {
       delete r.longPercentile
       delete r.longPercentileSince
@@ -1428,7 +1639,80 @@ function buildReadings(input: {
       }
     }
   }
-  return { readings: out, structuralFailures }
+  return { readings: out, structuralFailures, series: buildSeriesMap({ s, m, f, slices, rates, posture, asOf }) }
+}
+
+const SERIES_DAYS = 420
+
+function recent(points: readonly Point[], asOf: string): Point[] {
+  const clean = sanitizePoints(points, asOf)
+  const last = clean.at(-1)
+  if (!last) return []
+  const cutoff = shiftIsoDate(last[0], -SERIES_DAYS)
+  return clean.filter(([date]) => date >= cutoff)
+}
+
+function macroPoints(series: SeriesData | undefined): Point[] {
+  if (!series) return []
+  const hist = asPointList(series.history)
+  const long = asPointList(series.long)
+  if (hist.malformed || long.malformed) return []
+  const latest: Point[] = series.latest && Number.isFinite(series.latest.value) ? [[series.latest.date, series.latest.value]] : []
+  return [...long.points, ...hist.points, ...latest]
+}
+
+/** 同一读数两个来源：取最新观测更晚的那一份整段历史（与 preferNewer 同序：日频文件优先） */
+function newerSeries(a: Point[], b: Point[]): Point[] {
+  if (!a.length) return b
+  if (!b.length) return a
+  return a.at(-1)![0] >= b.at(-1)![0] ? a : b
+}
+
+function buildSeriesMap(input: {
+  s: Record<string, UsReading>
+  m: MacroSnapshot['series'] | undefined
+  f: Record<string, FredSeries>
+  slices?: SlicesFile
+  rates?: RatesFile
+  posture?: PostureFile
+  asOf: string
+}): SeriesMap {
+  const { s, m, slices, rates, posture, asOf } = input
+  const us = (key: string) => recent(asPointList(s[key]?.history).points, asOf)
+  const macro = (key: string) => recent(macroPoints((m as Record<string, SeriesData> | undefined)?.[key]), asOf)
+  const component = (id: string) => {
+    const c = postureComponent(posture, id)
+    return c ? recent(postureComponentHistory(c), asOf) : []
+  }
+  const peAll = sanitizePoints(asPointList(s.spxFactSetFpe?.history).points, asOf)
+  const out: SeriesMap = {
+    spx: recent(slicePoints(slices, 'spx').points, asOf),
+    hySpread: newerSeries(us('hyDaily'), macro('hy')),
+    tenYear: newerSeries(us('tenYearDaily'), macro('tenYear')),
+    realYield10: recent(realYieldHistory(rates, asOf), asOf),
+    forwardPe: recent(peAll, asOf),
+    erpProxy: recent(erpProxySeries(peAll, realYieldHistory(rates, asOf)), asOf),
+    epsRevision: us('spxForwardEpsChange'),
+    vix: newerSeries(us('vixDaily'), macro('vix')),
+    fearGreed: us('fearGreed'),
+    copperGold: us('copperGold'),
+    dxy: macro('dxy'),
+    wti: macro('wti'),
+    corePce: macro('corePce'),
+    unrate: macro('unrate'),
+    sahm: macro('sahm'),
+    claims: macro('claims'),
+    nfci: macro('nfci'),
+    realGdp: macro('gdp'),
+    buffett: macro('buffett'),
+    indpro6m: component('indpro'),
+    curve10y3m: component('curve'),
+    corePce6m: component('corePce'),
+  }
+  for (const key of Object.keys(out) as SeriesKey[]) {
+    if (!out[key]?.length) delete out[key]
+  }
+  return out
 }
 
 function countNonNullReadings(readings: Partial<Record<ReadingKey, Reading | null>>): number {
@@ -1437,13 +1721,14 @@ function countNonNullReadings(readings: Partial<Record<ReadingKey, Reading | nul
 
 /** 读取本站已有数据文件，计算各指标最新读数。 */
 export async function loadReadings(fetcher?: typeof fetch): Promise<ReadingsResult> {
-  const [rawPub, rawBreadth, rawSlices, rawMacro, rawRates, rawFred] = await Promise.all([
+  const [rawPub, rawBreadth, rawSlices, rawMacro, rawRates, rawFred, rawPosture] = await Promise.all([
     loadSource<PublicFile>(FILES.public, SOURCE_PUBLIC, fetcher),
     loadSource<BreadthFile>(FILES.breadth, SOURCE_BREADTH, fetcher),
     loadSource<SlicesFile>(FILES.slices, SOURCE_SLICES, fetcher),
     loadSource<MacroSnapshot>(FILES.macro, SOURCE_MACRO, fetcher),
     loadSource<RatesFile>(FILES.rates, SOURCE_RATES, fetcher),
     loadSource<FredFile>(FILES.fred, SOURCE_FRED, fetcher),
+    loadSource<PostureFile>(FILES.posture, SOURCE_POSTURE, fetcher),
   ])
 
   const pub = coercePublic(rawPub)
@@ -1452,8 +1737,9 @@ export async function loadReadings(fetcher?: typeof fetch): Promise<ReadingsResu
   const macro = coerceMacro(rawMacro)
   const rates = coerceRates(rawRates)
   const fred = coerceFred(rawFred)
+  const posture = coercePosture(rawPosture)
 
-  const failedSources = [pub, breadth, slices, macro, rates, fred]
+  const failedSources = [pub, breadth, slices, macro, rates, fred, posture]
     .flatMap(result => (result.ok ? [] : [result.label]))
 
   if (failedSources.length === ALL_SOURCE_LABELS.length) {
@@ -1469,6 +1755,7 @@ export async function loadReadings(fetcher?: typeof fetch): Promise<ReadingsResu
     macro: macro.ok ? macro.data : undefined,
     rates: rates.ok ? rates.data : undefined,
     fred: fred.ok ? fred.data : undefined,
+    posture: posture.ok ? posture.data : undefined,
     asOf: today,
   })
   for (const label of built.structuralFailures) {
@@ -1500,6 +1787,7 @@ export async function loadReadings(fetcher?: typeof fetch): Promise<ReadingsResu
   return {
     readings,
     asOf: snapshotAsOf,
+    series: built.series,
     ...(failedSources.length ? { failedSources } : {}),
   }
 }
@@ -1518,14 +1806,14 @@ export function useReadings(): ReadingsState {
 
 /** 测试与总览主题表共用的指标主题分组 */
 export const READING_THEMES: { id: string; name: string; keys: ReadingKey[] }[] = [
-  { id: 'policy', name: '利率与政策', keys: ['policyRate', 'realRate', 'realYield10', 'tenYear', 'curve10y2y', 'fedFunds', 'dotMedian', 'primeRate', 'discountRate'] },
+  { id: 'policy', name: '利率与政策', keys: ['policyRate', 'realRate', 'realYield10', 'tenYear', 'curve10y2y', 'curve10y3m', 'fedFunds', 'dotMedian', 'primeRate', 'discountRate'] },
   { id: 'liquidity', name: '流动性', keys: ['fedAssets', 'netLiquidity', 'bankReserves', 'nfci', 'tga', 'm2Yoy'] },
   { id: 'credit', name: '信用', keys: ['hySpread', 'baaAaa', 'hyYield', 'cccSpread'] },
   { id: 'trend', name: '趋势', keys: ['spxVs200dma', 'spxDrawdown'] },
   { id: 'breadth', name: '宽度与轮动', keys: ['spxAbove200', 'netNewHighs', 'advDecLine', 'mcclellan', 'equalWeightRel', 'smallCapRel', 'cyclicalDefensive', 'growthValueRel'] },
   { id: 'fundamentals', name: '盈利与就业', keys: ['epsRevision', 'unrate', 'sahm', 'debtService'] },
-  { id: 'macro', name: '增长、通胀与债务', keys: ['nominalGdpYoy', 'corePce', 'inflationExp', 'claims', 'consumerCreditYoy', 'privateCreditGdp', 'govDebtGdp', 'profitGdp'] },
-  { id: 'valuation', name: '估值', keys: ['forwardPe', 'cape', 'buffett'] },
-  { id: 'sentiment', name: '情绪与仓位', keys: ['vix', 'fearGreed', 'putCall', 'retailBullBear', 'naaim', 'marginDebtYoy', 'managerCash', 'mmfAssets', 'cftcLevSpx', 'hfGrossExposure', 'volumeRatio'] },
-  { id: 'commodities', name: '商品', keys: ['copper', 'copperGold'] },
+  { id: 'macro', name: '增长、通胀与债务', keys: ['indpro6m', 'realGdp', 'nominalGdpYoy', 'corePce', 'inflationExp', 'claims', 'consumerCreditYoy', 'privateCreditGdp', 'govDebtGdp', 'profitGdp'] },
+  { id: 'valuation', name: '估值', keys: ['forwardPe', 'erpProxy', 'buffett'] },
+  { id: 'sentiment', name: '情绪与仓位', keys: ['fearGreed', 'vix', 'putCall', 'retailBullBear', 'naaim', 'marginDebtYoy', 'managerCash', 'mmfAssets', 'cftcLevSpx', 'hfGrossExposure', 'volumeRatio'] },
+  { id: 'commodities', name: '商品与美元', keys: ['copper', 'copperGold', 'wti', 'dxy'] },
 ]

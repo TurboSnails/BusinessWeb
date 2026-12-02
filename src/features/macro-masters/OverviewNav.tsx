@@ -3,6 +3,10 @@ import { useOverflowFade } from '../../hooks/useOverflowFade'
 
 const LINKS = [
   { id: 'mm-now', label: '现在的位置' },
+  { id: 'mm-changes', label: '周 / 月变化' },
+  { id: 'mm-macro', label: '宏观背景' },
+  { id: 'mm-cross', label: '跨资产' },
+  { id: 'mm-scen', label: '情景' },
   { id: 'mm-dim', label: '分维度的证据' },
   { id: 'mm-masters', label: '九位大师' },
   { id: 'mm-compare', label: '指标对照' },

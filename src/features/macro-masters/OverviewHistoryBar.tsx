@@ -5,7 +5,7 @@ import type { Reading } from './types'
 export default function OverviewHistoryBar({
   reading,
 }: {
-  reading: Pick<Reading, 'longPercentile' | 'longPercentileSince' | 'percentile' | 'percentileYears'> | null | undefined
+  reading: Pick<Reading, 'longPercentile' | 'longPercentileSince' | 'percentile' | 'percentileYears' | 'percentileSince'> | null | undefined
 }): JSX.Element {
   if (!reading) return <span className="mm-overview__muted">—</span>
   const model = historyBarModel(reading)

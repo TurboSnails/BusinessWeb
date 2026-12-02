@@ -87,6 +87,11 @@ function TakePanel({ take }: { take: MasterTake }): JSX.Element {
                   <span className="mm-overview__item-basis">{basisLabel(item.basis)}</span>
                 </p>
                 <p>{item.text}</p>
+                {item.link && (
+                  <p>
+                    <a href={item.link.href} target="_blank" rel="noopener noreferrer">{item.link.label}</a>
+                  </p>
+                )}
               </li>
             ))}
           </ul>

@@ -30,7 +30,7 @@ describe('leanCounts / masterLeanBias / consensusSummary', () => {
       items: [
         { label: 'a', lean: 'caution', text: '', basis: 'own', keys: ['hySpread'] },
         { label: 'b', lean: 'caution', text: '', basis: 'own', keys: ['hySpread'] },
-        { label: 'c', lean: 'neutral', text: '', basis: 'site', keys: ['cape'] },
+        { label: 'c', lean: 'neutral', text: '', basis: 'site', keys: ['forwardPe'] },
         { label: 'd', lean: 'support', text: '', basis: 'site', keys: ['nfci'] },
       ],
     })
@@ -63,7 +63,7 @@ describe('leanCounts / masterLeanBias / consensusSummary', () => {
         slug: 'marks', mode: 'checklist', headline: 'c',
         items: [
           { label: '1', lean: 'support', text: '', basis: 'site', keys: ['vix'] },
-          { label: '2', lean: 'neutral', text: '', basis: 'site', keys: ['cape'] },
+          { label: '2', lean: 'neutral', text: '', basis: 'site', keys: ['forwardPe'] },
         ],
       }),
     ]

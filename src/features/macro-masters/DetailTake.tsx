@@ -33,6 +33,11 @@ function TakeItems({ master, take, readingTargets, onReadingTarget }: {
               <th scope="row" data-label="观察项"><span className="mm-take__cell-value">{item.label}</span></th>
               <td data-label="现在">
                 <span className="mm-take__cell-value">{item.text}</span>
+                {item.link && (
+                  <a href={item.link.href} className="mm-take__reading-link" target="_blank" rel="noopener noreferrer">
+                    {item.link.label}
+                  </a>
+                )}
                 {target && (
                   <a
                     href={`#${target}`}

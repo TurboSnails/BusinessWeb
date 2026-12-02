@@ -88,7 +88,7 @@ const fixtureReadings: Partial<Record<ReadingKey, Reading | null>> = {
   epsRevision: reading('epsRevision', 3.3),
   sahm: reading('sahm', 0, { unit: '个百分点' }),
   unrate: reading('unrate', 4.1),
-  cape: reading('cape', 36.44, { unit: '倍', longPercentile: 95.7, longPercentileSince: 1900 }),
+  forwardPe: reading('forwardPe', 22, { unit: '倍', percentile: 88, percentileYears: 10, percentileSince: '2016-12' }),
   fearGreed: reading('fearGreed', 9.67, { unit: '点' }),
   vix: reading('vix', 35.89, { unit: '点' }),
   putCall: reading('putCall', 1.1),

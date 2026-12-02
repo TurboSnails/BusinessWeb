@@ -20,8 +20,9 @@ const spxBelow200: Reading = {
 const narrowCredit: Reading = {
   key: 'hySpread', label: '高收益债利差', value: 300, unit: 'bp', date: '2026-11-20', source: 'FRED',
 }
-const highVix: Reading = {
-  key: 'vix', label: 'VIX', value: 35, unit: '', date: '2026-11-20', source: 'Cboe',
+// 情绪与恐慌合并为一项后以恐慌贪婪指数为主读数（2026-12-02）
+const deepFear: Reading = {
+  key: 'fearGreed', label: 'CNN 恐慌贪婪指数', value: 18, unit: '分', date: '2026-11-20', source: 'CNN',
 }
 
 function state(value: ReadingsState): void {
@@ -249,7 +250,7 @@ describe('MacroMasterDetail', () => {
   })
 
   it('马克斯页的含义列使用过冷与过热措辞', () => {
-    state({ state: 'ok', readings: { hySpread: narrowCredit, vix: highVix }, asOf: '2026-11-20' })
+    state({ state: 'ok', readings: { hySpread: narrowCredit, fearGreed: deepFear }, asOf: '2026-11-20' })
     renderAt('marks')
     const current = screen.getByRole('region', { name: '按他的方法，现在怎么看' })
     expect(within(current).getByText(/^过热一侧 1 项、过冷一侧 1 项.*他只在极端时调整攻守。$/)).toBeTruthy()

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "local-macro-us",
+      "url": "data/macro-us.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "local-us-market-data",
+      "url": "data/us-market-data.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "local-us-market-slices",
+      "url": "data/us-market-slices.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "local-us-equity-bond-spread",
+      "url": "data/us-equity-bond-spread.json",
+      "fetchedAt": null
+    },
+    {
+      "id": "local-macro-posture",
+      "url": "data/macro-posture.json",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-12-01",
+  "generatedAt": "2026-12-02T10:01:10.797Z",
+  "frequency": "daily",
+  "expectedLagDays": 7,
+  "calendar": "days",
+  "units": {
+    "rows[][1].*[0]": "YYYY-MM-DD（该读数的观测日）",
+    "rows[][1].*[1]": "各读数原单位（见 keys）"
+  },
+  "currency": null,
+  "status": "complete",
+  "sourceNote": "本站读数快照：每天记下宏观大师页关键读数当时看到的观测日与数值，只追加；rows 只记相对上一状态有变化的读数",
+  "startedOn": "2026-12-02",
+  "keys": {
+    "spx": "标普 500 收盘",
+    "hySpread": "高收益债利差（bp）",
+    "tenYear": "10 年期美债收益率（%）",
+    "realYield10": "10 年期 TIPS 实际收益率（%）",
+    "forwardPe": "标普 500 前瞻市盈率（倍）",
+    "erpProxy": "股权风险溢价代理（个百分点）",
+    "epsRevision": "标普 500 前瞻 EPS 预期变化（%）",
+    "vix": "VIX（点）",
+    "fearGreed": "CNN 恐慌贪婪指数（分）",
+    "dxy": "美元指数",
+    "copperGold": "铜金比",
+    "wti": "WTI 原油（美元/桶）",
+    "corePce": "核心 PCE 同比（%）",
+    "unrate": "失业率（%）",
+    "sahm": "萨姆规则（个百分点）",
+    "claims": "初请失业金 4 周均值（万人）",
+    "nfci": "芝加哥联储金融条件指数",
+    "realGdp": "实际 GDP 环比年化（%）",
+    "buffett": "非金融企业股票市值 ÷ GDP（%）",
+    "indpro6m": "工业生产半年年化增速（%）",
+    "curve10y3m": "10 年 − 3 个月国债利差月均（个百分点）"
+  },
+  "rows": [
+    ["2026-12-02",{"spx":["2026-12-01",7404.2],"hySpread":["2026-11-30",360],"tenYear":["2026-11-30",4.93],"realYield10":["2026-11-30",2.78],"forwardPe":["2026-11-20",17.1],"erpProxy":["2026-11-20",3.08],"epsRevision":["2026-11-20",4.4],"vix":["2026-12-01",19.26],"fearGreed":["2026-12-01",34.97],"dxy":["2026-12-01",104.72],"copperGold":["2026-12-01",0.001517],"wti":["2026-12-01",86.33],"corePce":["2026-10-01",3.26],"unrate":["2026-10-01",4.1],"sahm":["2026-10-01",0],"claims":["2026-11-21",19.6],"nfci":["2026-11-20",-0.444],"realGdp":["2026-07-01",4.3],"buffett":["2026-04-01",255.05],"indpro6m":["2026-10-01",1.19],"curve10y3m":["2026-11-01",0.85]}]
+  ]
+}

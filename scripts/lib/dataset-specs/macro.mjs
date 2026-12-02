@@ -69,6 +69,32 @@ const mastersFredSpec = {
   },
 }
 
+// ---------------------------------------------------------------- 大师页读数快照（scripts/macro-masters-snapshot.mjs）
+
+/** 每行快照占一行，追加时 diff 只多一行 */
+const mastersHistorySerialize = env => {
+  const { rows, ...rest } = env
+  const head = JSON.stringify(rest, null, 2).replace(/\n}$/, '')
+  const body = Array.isArray(rows) && rows.length ? `[\n${rows.map(row => `    ${JSON.stringify(row)}`).join(',\n')}\n  ]` : '[]'
+  return `${head},\n  "rows": ${body}\n}\n`
+}
+
+const mastersHistorySpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'days', expectedLagDays: 7, currency: null,
+  serialize: mastersHistorySerialize,
+  units: { 'rows[][1].*[0]': 'YYYY-MM-DD（该读数的观测日）', 'rows[][1].*[1]': '各读数原单位（见 keys）' },
+  derive(body) {
+    const rows = Array.isArray(body?.rows) ? body.rows : []
+    const state = Object.assign({}, ...rows.map(row => (isRecord(row?.[1]) ? row[1] : {})))
+    return {
+      // 数据日取快照里最新的观测日（不是运行日）
+      asOf: maxIsoDate(Object.values(state).map(obs => (Array.isArray(obs) ? obs[0] : null))),
+      source: ['macro-us', 'us-market-data', 'us-market-slices', 'us-equity-bond-spread', 'macro-posture'].map(name => src(`local-${name}`, `data/${name}.json`)),
+      status: 'complete',
+    }
+  },
+}
+
 // ---------------------------------------------------------------- 指数历史
 
 const indexHistorySpec = {
@@ -223,6 +249,7 @@ export const exact = {
   'macro-cn.json': macroSpec('cn'),
   'macro-hk.json': macroSpec('hk'),
   'macro-masters-fred.json': mastersFredSpec,
+  'macro-masters-history.json': mastersHistorySpec,
   'index-history.json': indexHistorySpec,
   'equity-bond-spread.json': cnSpreadSpec,
   'us-equity-bond-spread.json': usSpreadSpec,

@@ -10,7 +10,7 @@ type Status = [lean: Lean, state: string]
 
 const MISSING = '本站暂无可用读数。'
 const UNKNOWN: Status = ['unknown', '数据不足']
-const PHASE_RULE = '按两条轴划分。市场趋势：标普 500 是否在 200 日均线下方。基本面：盈利预期下修、萨姆规则达到 0.5 个百分点、高收益债利差达到 500 个基点，任一出现算转差。趋势未转弱且基本面未转差是扩张；趋势转弱而基本面未转差是修正；两者都转差是熊市；趋势未转弱而基本面仍差是修复。趋势或盈利与就业数据不足时暂不判定。本站口径。'
+const PHASE_RULE = '美股市场状态按两条轴划分。市场趋势：标普 500 是否在 200 日均线下方。基本面：盈利预期下修、萨姆规则达到 0.5 个百分点、高收益债利差达到 500 个基点，任一出现算转差。趋势未转弱且基本面未转差是扩张；趋势转弱而基本面未转差是修正；两者都转差是熊市；趋势未转弱而基本面仍差是修复。趋势或盈利与就业数据不足时暂不判定。本站口径。'
 const POSTURE_RULE = '偏防守：标普 500 在 200 日均线下方，并且宽度、信用、货币政策里至少一项偏谨慎。偏进攻：标普 500 达到或高于均线且回撤不到 5%，这三项都不偏谨慎，并且宽度或货币政策至少一项偏积极。趋势数据不足时暂不判定，其余为中性。四个短线维度里至少三项同向、并且盈利与就业也同向时，置信度为中，否则为低。本站口径，未经回测证实。'
 
 const POSTURES: Record<Posture, { label: string; meaning: string }> = {
@@ -66,9 +66,13 @@ function evidenceText(reading: Reading) {
     return `${reading.label} ${formattedValue(reading)}，最近一次调整在 ${dateLabel(date)}，由 ${formattedValue(reading, from)} ${verb}到 ${formattedValue(reading, to)}`
   }
   const text = level(reading)
-  if ((reading.key === 'cape' || reading.key === 'baaAaa') && reading.longPercentile !== undefined) {
+  if (reading.key === 'baaAaa' && reading.longPercentile !== undefined) {
     const since = reading.longPercentileSince ? `自 ${reading.longPercentileSince} 年以来` : '长历史'
     return `${text}，处于${since}第 ${number(reading.longPercentile)} 百分位`
+  }
+  if ((reading.key === 'forwardPe' || reading.key === 'erpProxy') && reading.percentile !== undefined) {
+    const window = reading.percentileSince ? ` ${reading.percentileSince} 以来` : `近 ${number(reading.percentileYears ?? 10)} 年`
+    return `${text}，处于${window}的月度样本第 ${number(reading.percentile)} 百分位`
   }
   if (reading.key === 'hySpread' && reading.prior) {
     return `${text}，一个月前 ${number(reading.prior.value, 'bp')}`
@@ -153,7 +157,8 @@ function makeDimensions(get: Usable): DimensionView[] {
   const cash = get('netLiquidity')
   const eps = get('epsRevision')
   const sahm = get('sahm')
-  const cape = get('cape')
+  const pe = get('forwardPe')
+  const erp = get('erpProxy')
   const fear = get('fearGreed')
   const vix = get('vix')
 
@@ -233,12 +238,10 @@ function makeDimensions(get: Usable): DimensionView[] {
     else fundamentals = ['neutral', '强弱未明']
   }
 
+  // 估值只作背景：样本只有约十年，本站也没有验证过任何估值分档能改善仓位，所以不给偏谨慎 / 偏积极
   let valuation: Status = UNKNOWN
-  if (cape?.longPercentile !== undefined) {
-    if (cape.longPercentile >= 80) valuation = ['caution', '历史高位']
-    else if (cape.longPercentile <= 30) valuation = ['support', '历史低位']
-    else valuation = ['neutral', '历史中段']
-  }
+  if (pe?.percentile !== undefined) valuation = ['neutral', `样本内${samplePosition(pe.percentile)}，只作背景`]
+  else if (erp?.percentile !== undefined) valuation = ['neutral', `股债差样本内${samplePosition(100 - erp.percentile)}，只作背景`]
 
   let sentiment: Status = UNKNOWN
   if (fear || vix) {
@@ -267,12 +270,18 @@ function makeDimensions(get: Usable): DimensionView[] {
       '萨姆规则达到 0.5 个百分点或盈利预期下修偏谨慎，盈利预期上修且萨姆规则低于 0.3 个百分点偏积极，其余可判断情形为中性。',
       ['epsRevision', 'sahm', 'unrate']),
     dimension('valuation', '估值', 'long', valuation,
-      '席勒市盈率达到长历史第 80 百分位偏谨慎，处于或低于第 30 百分位偏积极，介于两者之间为中性，缺少长历史分位时未知。',
-      ['cape', 'forwardPe', 'buffett'], '估值反映未来数年的回报空间，不用于判断入场时机。'),
+      '只描述位置，不给偏谨慎或偏积极。前瞻市盈率按 FactSet 可得历史（约 2016 年 12 月起）的月度样本算分位，第 67 百分位以上写偏高、第 33 百分位以下写偏低；股权风险溢价代理 = 100 ÷ 前瞻市盈率 − 10 年 TIPS 实际收益率，越低说明股票相对债券越贵。非金融企业股票市值 ÷ GDP 是季度数据、滞后较多，只作长期参考。',
+      ['forwardPe', 'erpProxy', 'buffett'], '估值反映未来数年的回报空间，不用于判断入场时机。'),
     dimension('sentiment', '情绪', 'contrarian', sentiment,
       '恐慌贪婪指数达到 75 点且 VIX 低于 15 点偏谨慎，恐慌贪婪指数不高于 25 点且 VIX 达到 30 点偏积极，其余可判断情形为中性。',
-      ['fearGreed', 'vix', 'putCall', 'retailBullBear'], sentimentNote(sentiment[0])),
+      ['fearGreed', 'vix', 'putCall', 'retailBullBear'], `${sentimentNote(sentiment[0])}恐慌贪婪指数本身已含 VIX 与期权 Put/Call 分项，这几项不是彼此独立的证据。`),
   ]
+}
+
+function samplePosition(percentile: number): string {
+  if (percentile >= 67) return '偏高'
+  if (percentile <= 33) return '偏低'
+  return '居中'
 }
 
 function buildPosture(dimensions: DimensionView[]): CycleView['posture'] {
@@ -436,10 +445,12 @@ function directionLean(change: Reading['direction'], rising: Lean, falling: Lean
   return change === 'flat' ? 'neutral' : 'unknown'
 }
 
-function highPercentile(reading: Reading, cutoff: number): Lean {
-  if (reading.longPercentile === undefined) return 'unknown'
-  return reading.longPercentile >= cutoff ? 'caution' : 'neutral'
+function samplePercentileLean(reading: Reading, cutoff: number): Lean {
+  if (reading.percentile === undefined) return 'unknown'
+  return reading.percentile >= cutoff ? 'caution' : 'neutral'
 }
+
+const GMO_SOURCE = 'https://www.gmo.com/americas/research-library/investors-still-seem-too-comfortable_insights/'
 
 function primeRate(reading: Reading): Pick<TakeItem, 'lean' | 'text'> {
   const calculation = '（优惠利率 = 联邦基金目标区间上限 + 3 个百分点，本站按政策利率的变动推算。）'
@@ -546,6 +557,35 @@ function buildMasters(readings: Readings, get: Usable): MasterTake[] {
     }
   }
 
+  function methodItem(label: string, text: string): TakeItem {
+    return { label, lean: 'unknown', basis: 'own', keys: [], text: `方法参考：${text}` }
+  }
+
+  /** 马克斯：价格相对预期回报，用股债收益率差配合信用利差描述，不设固定冷热线 */
+  function marksPrices(): TakeItem {
+    const keys: ReadingKey[] = ['erpProxy', 'hySpread']
+    const erp = get('erpProxy')
+    const hy = get('hySpread')
+    const base = { label: '资产价格（股债收益率差）', basis: 'site' as const, keys }
+    if (!erp) return { ...base, lean: 'unknown', text: missingText(readings.erpProxy) }
+    const parts = [evidenceText(erp)]
+    if (hy) parts.push(`对照${evidenceText(hy)}`)
+    return {
+      ...base,
+      lean: 'neutral',
+      text: `${parts.join('，')}。差值越小，股票相对债券越贵；他没有给固定冷热线，本站只描述位置，不据此判冷热。`,
+    }
+  }
+
+  function templetonValuation(): TakeItem {
+    const reading = get('forwardPe')
+    if (!reading) return { label: '美股估值', keys: ['forwardPe'], basis: 'site', lean: 'unknown', text: missingText(readings.forwardPe) }
+    return {
+      label: '美股估值', keys: ['forwardPe'], basis: 'site', lean: 'neutral',
+      text: `${evidenceText(reading)}。这只是美股参考，他比较的是各国市场谁最便宜，跨国同口径历史本站还没有。`,
+    }
+  }
+
   function checklist(slug: MasterTake['slug'], items: TakeItem[], missing: string): MasterTake {
     const caution = items.filter(({ lean }) => lean === 'caution').length
     const support = items.filter(({ lean }) => lean === 'support').length
@@ -625,54 +665,55 @@ function buildMasters(readings: Readings, get: Usable): MasterTake[] {
       item('收益率曲线', 'site', ['curve10y2y'], ({ value }) => value < 0 ? 'caution' : 'neutral',
         ({ value }) => value < 0 ? '曲线倒挂符合他关注的走弱方向' : value <= 0.5 ? '按本站口径曲线偏平' : '期限利差为正'),
       item('信用利差', 'own', ['hySpread'], (reading) => directionLean(direction(reading), 'caution', 'neutral'), directionText),
-      item('泡沫清单·估值', 'site', ['cape'], (reading) => highPercentile(reading, 80),
-        (_, lean) => lean === 'unknown' ? '本站暂无可用的长历史分位' : ''),
-      item('泡沫清单·杠杆', 'site', ['marginDebtYoy'], ({ value }) => value >= 20 ? 'caution' : 'neutral'),
+      item('泡沫清单·估值（本站代理）', 'site', ['forwardPe'], (reading) => samplePercentileLean(reading, 80),
+        (reading, lean) => lean === 'unknown'
+          ? '前瞻市盈率暂无样本分位'
+          : `本站代理：第 80 百分位以上记偏谨慎；样本只有约 ${number(reading.percentileYears ?? 10)} 年，他的泡沫指标公式没有公开`),
+      item('泡沫清单·杠杆（本站代理）', 'site', ['marginDebtYoy'], ({ value }) => value >= 20 ? 'caution' : 'neutral',
+        () => '本站代理：融资余额同比达到 20% 记偏谨慎'),
       item('偿债负担', 'site', ['debtService'], ({ percentile }) => (percentile ?? 0) >= 80 ? 'caution' : 'neutral',
         ({ percentile, percentileYears }) => percentile === undefined ? '' : `近 ${percentileYears ?? 10} 年第 ${number(percentile)} 百分位`),
     ], '三年债务占 GDP 的变化、增长与通胀相对预期的偏差；他的泡沫指标公式没有公开'),
     marks: checklist('marks', [
       creditTemperature(),
       temperature('资本市场松紧', ['nfci'], ({ value }) => value <= -0.4 ? 'caution' : value >= 0.4 ? 'support' : 'neutral'),
-      temperature('资产价格', ['cape'], ({ longPercentile }) => {
-        if (longPercentile === undefined) return 'unknown'
-        return longPercentile >= 80 ? 'caution' : longPercentile <= 30 ? 'support' : 'neutral'
-      }),
-      temperature('投资者情绪', ['fearGreed'], ({ value }) => value >= 75 ? 'caution' : value <= 25 ? 'support' : 'neutral'),
-      temperature('恐慌与涌向现金', ['vix', 'putCall'], ({ value }) => value >= 30 ? 'support' : 'neutral'),
+      marksPrices(),
+      item('情绪与恐慌', 'site', ['fearGreed', 'vix', 'putCall'],
+        ({ value }) => value >= 75 ? 'caution' : value <= 25 ? 'support' : 'neutral',
+        (_, lean) => `${TEMPERATURE[lean]}；恐慌贪婪指数已含 VIX 与 Put/Call，三者合并为一项，不重复计数`),
     ], '新发交易质量与契约条款、不良债数量、高收益债收益率'),
     grantham: checklist('grantham', [
-      item('估值', 'site', ['cape'], (reading) => highPercentile(reading, 90),
-        (_, lean) => `格兰瑟姆以实际价格偏离长期趋势 2 个标准差定义泡沫，本站这里仅看市盈率分位${lean === 'unknown' ? '，长历史分位暂无可用读数' : ''}`),
+      {
+        label: '估值与泡沫', lean: 'unknown', basis: 'own', keys: [],
+        text: '他以实际价格偏离长期趋势 2 个标准差定义泡沫，本站还没有算这个偏离。GMO 自己的估值模型（如 Comfort Model）用到席勒 CAPE；本站已不再展示 CAPE，也不再模仿他的估值警报，此项不判。',
+        link: { href: GMO_SOURCE, label: 'GMO 原文：Investors Still Seem Too Comfortable' },
+      },
       granthamBreadth(),
       item('投机股先跌、质量股跑赢', 'site', ['growthValueRel'], ({ value }) => value < -5 ? 'caution' : 'neutral',
         () => '成长相对价值的表现只是粗略近似'),
       item('杠杆', 'site', ['marginDebtYoy'], ({ value }) => value >= 20 ? 'caution' : 'neutral'),
     ], '实际价格偏离长期趋势的标准差（他定义泡沫的口径，本站还没有算）、GMO 七年预测'),
     soros: {
-      slug: 'soros', mode: 'reference', headline: '只列出波动、趋势回调和杠杆，供观察市场是否经受住回调检验。',
+      slug: 'soros', mode: 'reference', headline: '只作方法参考，本站不把读数映射到他的判断。',
       items: [
-        referenceItem('波动', ['vix']),
-        referenceItem('趋势回调', ['spxVs200dma', 'spxDrawdown']),
-        referenceItem('杠杆', ['marginDebtYoy']),
+        methodItem('反身性', '价格会反过来改变基本面，趋势可能自我强化，直到与现实的差距大到撑不住；他据此先建小仓位试探，看市场能否经受住回调检验。'),
       ],
-      missing: '市场能否通过检验事先不可知，无法机械判定所处阶段。',
+      missing: '市场能否通过检验事先不可知，没有可机械对照的读数，所以不列本站读数。',
     },
     templeton: {
       slug: 'templeton', mode: 'reference', headline: '只列出投资者的悲观程度和美股估值，作为观察线索。',
       items: [
         referenceItem('悲观的广度', ['fearGreed', 'retailBullBear']),
-        referenceItem('美股估值', ['cape']),
+        templetonValuation(),
       ],
-      missing: '最大悲观点只能事后确认，而且他的做法是在全球选股。',
+      missing: '最大悲观点只能事后确认，而且他的做法是在全球选股；本站没有跨国同口径的估值历史。',
     },
     kostolany: {
-      slug: 'kostolany', mode: 'reference', headline: '只列出政策利率、净流动性和情绪，供观察资金和心理的变化。',
+      slug: 'kostolany', mode: 'reference', headline: '只作方法参考，本站不把读数映射到他的判断。',
       items: [
-        referenceItem('钱', ['policyRate', 'netLiquidity']),
-        referenceItem('心理', ['fearGreed']),
+        methodItem('钱与心理', '他把行情归结为“钱 + 心理”：资金充裕且投资者信心转好时上涨，两者都差时下跌；鸡蛋模型描述的是跟风者进出的循环。'),
       ],
-      missing: '鸡蛋模型没有量化阈值，无法从这些读数机械判定阶段。',
+      missing: '鸡蛋模型没有量化阈值，用读数机械判断阶段会给人错误的精确感，所以不列本站读数。',
     },
   }
   return MASTERS.map(({ slug }) => takes[slug])
@@ -692,7 +733,6 @@ export function buildCycleView(readings: Readings): CycleView {
   ]
   const spx = get('spxVs200dma')
   if (spx && spx.value >= 0) participating.push('spxDrawdown')
-  if (get('cape')?.longPercentile !== undefined) participating.push('cape')
   const asOf = participating.reduce((latest, key) => {
     const date = get(key)?.date
     return date && date > latest ? date : latest

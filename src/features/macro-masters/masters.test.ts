@@ -143,14 +143,15 @@ describe('研究文档链接', () => {
 
 
 describe('indicatorCoverage', () => {
+  // 2026-12-02 撤掉席勒 CAPE：达利欧、马克斯的估值改为本站近似，格兰瑟姆的 Fortune 转述改为本站暂无
   it('区分同口径、近似、暂无和方法说明，方法说明不计入可量化指标', () => {
     const expected = {
       druckenmiller: { exact: 7, proxy: 2, empty: 1, method: 0, measurable: 10 },
-      dalio: { exact: 8, proxy: 1, empty: 1, method: 0, measurable: 10 },
-      marks: { exact: 5, proxy: 3, empty: 1, method: 0, measurable: 9 },
+      dalio: { exact: 7, proxy: 2, empty: 1, method: 0, measurable: 10 },
+      marks: { exact: 4, proxy: 4, empty: 1, method: 0, measurable: 9 },
       'tudor-jones': { exact: 6, proxy: 2, empty: 0, method: 0, measurable: 8 },
       zweig: { exact: 3, proxy: 4, empty: 1, method: 0, measurable: 8 },
-      grantham: { exact: 1, proxy: 4, empty: 3, method: 1, measurable: 8 },
+      grantham: { exact: 0, proxy: 4, empty: 4, method: 1, measurable: 8 },
       soros: { exact: 1, proxy: 5, empty: 1, method: 0, measurable: 7 },
       templeton: { exact: 1, proxy: 3, empty: 2, method: 0, measurable: 6 },
       kostolany: { exact: 0, proxy: 7, empty: 0, method: 2, measurable: 7 },

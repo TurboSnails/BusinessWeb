@@ -15,7 +15,8 @@ const fixtureLabels: Partial<Record<ReadingKey, string>> = {
   netLiquidity: '净流动性（近似）',
   epsRevision: '标普 500 盈利预期修正',
   sahm: '萨姆规则实时值',
-  cape: '席勒 CAPE',
+  forwardPe: '标普 500 前瞻市盈率',
+  erpProxy: '股权风险溢价代理',
   fearGreed: 'CNN 恐慌贪婪指数',
   vix: 'VIX',
   debtService: '家庭偿债比',
@@ -69,8 +70,8 @@ const currentReadings: Inputs = {
     prior: { value: 5801.365, date: '2026-10-21' },
   }),
   sahm: reading('sahm', 0, { unit: 'pp', frequency: 'monthly', date: '2026-10-01' }),
-  cape: reading('cape', 36.44, {
-    unit: '倍', frequency: 'monthly', date: '2026-11-01', longPercentile: 95.7, longPercentileSince: 1900,
+  forwardPe: reading('forwardPe', 22, {
+    unit: '倍', frequency: 'weekly', date: '2026-11-13', percentile: 90, percentileYears: 10,
   }),
   fearGreed: reading('fearGreed', 9.67, { unit: '点' }),
   vix: reading('vix', 35.89, { unit: '点' }),
@@ -104,10 +105,11 @@ describe('宏观大师当前位置', () => {
     ['fundamentals', 'caution', values({ epsRevision: -1 })],
     ['fundamentals', 'support', values({ epsRevision: 1, sahm: 0.29 })],
     ['fundamentals', 'neutral', values({ epsRevision: 1, sahm: 0.3 })],
-    ['valuation', 'caution', { cape: reading('cape', 25, { longPercentile: 80 }) }],
-    ['valuation', 'support', { cape: reading('cape', 25, { longPercentile: 30 }) }],
-    ['valuation', 'neutral', { cape: reading('cape', 25, { longPercentile: 31 }) }],
-    ['valuation', 'unknown', { cape: reading('cape', 25, { percentile: 95 }) }],
+    // 估值只作背景：有样本分位就写位置，lean 恒为中性，不再分档
+    ['valuation', 'neutral', { forwardPe: reading('forwardPe', 25, { percentile: 95 }) }],
+    ['valuation', 'neutral', { forwardPe: reading('forwardPe', 15, { percentile: 5 }) }],
+    ['valuation', 'neutral', { erpProxy: reading('erpProxy', 3, { percentile: 50 }) }],
+    ['valuation', 'unknown', { forwardPe: reading('forwardPe', 25) }],
     ['sentiment', 'caution', values({ fearGreed: 75, vix: 14.99 })],
     ['sentiment', 'support', values({ fearGreed: 25, vix: 30 })],
     ['sentiment', 'neutral', values({ fearGreed: 75, vix: 15 })],
@@ -184,7 +186,7 @@ describe('宏观大师当前位置', () => {
     }
     expect(buildCycleView(inputs).dimensions[5].summary).toContain('盈利预期下修 3.3%')
     expect(buildCycleView(inputs).dimensions[7].summary).toBe(
-      '期权 Put ÷ Call 0.988（11-20）。这是逆向线索，只在极端时才有参考价值。',
+      '期权 Put ÷ Call 0.988（11-20）。这是逆向线索，只在极端时才有参考价值。恐慌贪婪指数本身已含 VIX 与期权 Put/Call 分项，这几项不是彼此独立的证据。',
     )
     expect(master(inputs, 'druckenmiller').items[2].text).toContain('累计涨跌线 −2,302.13（11-20）')
     expect(buildCycleView(values({ fearGreed: 75, vix: 14 })).dimensions[7].summary).toContain(
@@ -260,23 +262,25 @@ describe('宏观大师当前位置', () => {
     expect(view.posture.meaning).toContain('宽度、信用读数暂缺，未参与判定')
   })
 
-  it('信用和货币政策的反证优先，并保留估值与逆向情绪的反证；非短线维度带期限标注', () => {
+  it('信用和货币政策的反证优先，并保留逆向情绪的反证；估值只作背景不进入反证；非短线维度带期限标注', () => {
     const view = buildCycleView({
       ...currentReadings,
       hySpread: withPrior('hySpread', 350, 375),
       policyRate: policy(4.15),
-      cape: reading('cape', 15, { longPercentile: 20 }),
+      forwardPe: reading('forwardPe', 15, { percentile: 5, percentileYears: 10 }),
     })
     expect(view.posture.value).toBe('defense')
-    expect(view.counters).toEqual([2, 3, 6, 7].map((index) => {
+    expect(view.dimensions[6]).toMatchObject({ lean: 'neutral', state: '样本内偏低，只作背景' })
+    expect(view.counters).toEqual([2, 3, 4, 7].map((index) => {
       const { name, state, summary, horizon } = view.dimensions[index]
       const tag = horizon === 'medium' ? '（中期）'
         : horizon === 'long' ? '（长期背景）'
           : horizon === 'contrarian' ? '（逆向线索）' : ''
       return `${name}${tag}：${state}。${summary}`
     }))
-    expect(view.counters[2]).toMatch(/^估值（长期背景）：/u)
+    expect(view.counters[2]).toMatch(/^流动性（中期）：/u)
     expect(view.counters[3]).toMatch(/^情绪（逆向线索）：/u)
+    expect(view.counters.join('')).not.toContain('估值')
   })
 
   it('给定夹具为低置信度防守与修正，保留反面证据和改判条件', () => {
@@ -331,7 +335,8 @@ describe('宏观大师当前位置', () => {
     expect(master({ policyRate: oldPolicy }, 'tudor-jones').items[2].lean).toBe('neutral')
     expect(master({ policyRate: oldPolicy }, 'druckenmiller').items[0].lean).toBe('neutral')
     expect(master({ policyRate: oldPolicy }, 'dalio').items[0].lean).toBe('neutral')
-    expect(master({ policyRate: oldPolicy }, 'kostolany').items[0].text).toContain('一年以上没有调整')
+    // 科斯托拉尼只作方法参考，不映射读数
+    expect(master({ policyRate: oldPolicy }, 'kostolany').items.every(({ keys }) => keys.length === 0)).toBe(true)
     expect(master({ policyRate: run('up', 1, 0.25, 3.65) }, 'zweig').items[0].lean).toBe('neutral')
   })
 })
@@ -377,18 +382,21 @@ describe('大师对照', () => {
     advDecLine: reading('advDecLine', -1, { direction: 'down' }),
     copper: reading('copper', 5, { direction: 'down' }),
     netLiquidity: reading('netLiquidity', 5824.5, { direction: 'down' }),
-    cape: reading('cape', 30, { longPercentile: 90 }),
+    forwardPe: reading('forwardPe', 22, { percentile: 90, percentileYears: 10 }),
+    erpProxy: reading('erpProxy', 2, { unit: '个百分点', percentile: 10, percentileYears: 10 }),
     debtService: reading('debtService', 10, { percentile: 80 }),
   }
   const masterCases: [Master['slug'], Lean[]][] = [
     ['zweig', ['caution', 'caution', 'unknown', 'caution']],
     ['druckenmiller', ['caution', 'caution', 'caution', 'caution', 'caution', 'caution']],
     ['dalio', ['caution', 'caution', 'caution', 'caution', 'caution', 'caution']],
-    ['marks', ['caution', 'caution', 'caution', 'caution', 'support']],
-    ['grantham', ['caution', 'caution', 'caution', 'caution']],
-    ['soros', ['neutral', 'neutral', 'neutral']],
+    // 马克斯的资产价格只描述位置（中性），情绪与恐慌合并为一项
+    ['marks', ['caution', 'caution', 'neutral', 'caution']],
+    // 格兰瑟姆的估值项不再镜像 CAPE 警报，固定为缺数据
+    ['grantham', ['unknown', 'caution', 'caution', 'caution']],
+    ['soros', ['unknown']],
     ['templeton', ['neutral', 'neutral']],
-    ['kostolany', ['neutral', 'neutral']],
+    ['kostolany', ['unknown']],
   ]
 
   it.each(masterCases)('%s 的各项判断随可用证据变化', (slug, leans) => {
@@ -400,10 +408,10 @@ describe('大师对照', () => {
 
   it('过期的条目显示观测月份，辅助读数不能代替用于判断的主读数', () => {
     const take = master({
-      ...values({ putCall: 1.5 }),
-      vix: reading('vix', 30, { stale: true, frequency: 'monthly', date: '2026-10-01' }),
+      ...values({ putCall: 1.5, vix: 30 }),
+      fearGreed: reading('fearGreed', 20, { stale: true, frequency: 'monthly', date: '2026-10-01' }),
     }, 'marks')
-    expect(take.items[4]).toMatchObject({ lean: 'unknown', text: '读数已过期（10 月）。' })
+    expect(take.items[3]).toMatchObject({ lean: 'unknown', text: '读数已过期（10 月）。' })
   })
 
   it.each([
@@ -446,10 +454,34 @@ describe('大师对照', () => {
     const credit = master(currentReadings, 'marks').items[0].text
     expect(credit).toContain('高收益债利差 352 个基点')
     expect(credit).toContain('自 1919 年以来第 19 百分位')
-    expect(master({}, 'marks').headline).toContain('缺数据 5 项')
+    expect(master({}, 'marks').headline).toContain('缺数据 4 项')
     expect(master({}, 'druckenmiller').headline).toMatch(/^6 项里 6 项缺数据；/u)
     expect(master(currentReadings, 'zweig').items[0].text).toContain('本轮从 2026-09-17 开始加息 1 次、累计 0.25 个百分点。推算的优惠利率起点约 6.75%')
     expect(master(currentReadings, 'tudor-jones').items[2].text).toContain('上调到 3.9%。他说衰退期间')
     expect(view.masters.flatMap(({ items }) => items).every(({ text }) => /。(?:）)?$/u.test(text))).toBe(true)
+  })
+})
+
+describe('估值替换席勒 CAPE（2026-12-02）', () => {
+  it('达利欧估值用前瞻市盈率样本分位并标本站代理；马克斯不设冷热线；格兰瑟姆附 GMO 原文；邓普顿只作美股参考', () => {
+    const inputs: Inputs = {
+      forwardPe: reading('forwardPe', 22, { unit: '倍', percentile: 85, percentileYears: 10 }),
+      erpProxy: reading('erpProxy', 1.2, { unit: '个百分点', percentile: 3, percentileYears: 10 }),
+      hySpread: reading('hySpread', 300, { unit: 'bp' }),
+    }
+    const dalio = master(inputs, 'dalio').items.find(({ label }) => label.startsWith('泡沫清单·估值'))!
+    expect(dalio.label).toContain('本站代理')
+    expect(dalio).toMatchObject({ lean: 'caution', keys: ['forwardPe'] })
+    expect(dalio.text).toContain('近 10 年的月度样本第 85 百分位')
+    const marks = master(inputs, 'marks').items[2]
+    expect(marks).toMatchObject({ lean: 'neutral', keys: ['erpProxy', 'hySpread'] })
+    expect(marks.text).toContain('不据此判冷热')
+    const grantham = master(inputs, 'grantham').items[0]
+    expect(grantham.lean).toBe('unknown')
+    expect(grantham.text).toContain('不再展示 CAPE')
+    expect(grantham.link?.href).toMatch(/^https:\/\/www\.gmo\.com\//)
+    expect(master(inputs, 'templeton').items[1].text).toContain('只是美股参考')
+    const all = buildCycleView(inputs)
+    expect(JSON.stringify(all.dimensions)).not.toMatch(/席勒|CAPE/)
   })
 })

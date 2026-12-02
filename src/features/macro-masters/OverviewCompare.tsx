@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useCallback } from 'react'
+import React, { useEffect, useMemo, useCallback, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Badge, TableWrap } from '../../components/ui'
 import { useOverflowFade } from '../../hooks/useOverflowFade'
@@ -179,6 +179,8 @@ export default function OverviewCompare({
   const whoParam = MASTERS.some(m => m.slug === rawWho) ? rawWho : 'all'
   const expand = useExpandSet()
   const jump = useOverviewJump()
+  // 指标表默认折叠；网址带筛选参数（旧链接、分享）或从别处跳来时展开
+  const [tableOpen, setTableOpen] = useState(() => params.has('theme') || params.has('who'))
   const { ref: filterRef, sync: syncFilter } = useOverflowFade<HTMLDivElement>()
 
   const judgmentKeys = useMemo(() => usedInJudgmentKeys(dimensions), [dimensions])
@@ -257,6 +259,7 @@ export default function OverviewCompare({
   useEffect(() => {
     registerCompare({
       openKey: (key: ReadingKey) => {
+        setTableOpen(true)
         openOne(key)
         scrollToId('mm-compare')
         window.requestAnimationFrame(() => {
@@ -268,7 +271,7 @@ export default function OverviewCompare({
     return () => registerCompare(null)
   }, [registerCompare, openOne, clearFilters])
 
-  useEffect(() => { syncFilter() }, [syncFilter, themeParam, whoParam])
+  useEffect(() => { syncFilter() }, [syncFilter, themeParam, whoParam, tableOpen])
 
   const themeChips = [
     { id: 'all', label: '全部' },
@@ -283,14 +286,25 @@ export default function OverviewCompare({
         <CollapseAllButton visible={expand.anyOpen} onClick={expand.collapseAll} />
       </div>
       <p className="mm-overview__section-lead">
-        扫一眼看历史位置与近一月方向；点开一行看口径、来源与谁在看。
+        {`全部 ${themeCounts.all} 项读数的历史位置与近一月方向；点开一行看口径、来源与谁在看。关键读数的变化已在上方“周 / 月变化”里。`}
       </p>
+      <button
+        type="button"
+        className="mm-expand__collapse-all mm-compare__toggle"
+        aria-expanded={tableOpen}
+        aria-controls="mm-compare-body"
+        onClick={() => setTableOpen(open => !open)}
+      >
+        {tableOpen ? '收起指标对照表' : `展开指标对照表（${themeCounts.all} 项）`}
+      </button>
       {failedSources.length > 0 && (
         <p className="mm-overview__error" role="alert">
           部分数据来源暂时不可用（{failedSources.join('、')}），相关维度按缺数据处理。
         </p>
       )}
 
+      {tableOpen && (
+      <div id="mm-compare-body">
       <div className="mm-compare__filters">
         <div
           className="mm-compare__themes"
@@ -494,6 +508,8 @@ export default function OverviewCompare({
             ))}
           </ul>
         </section>
+      )}
+      </div>
       )}
     </section>
   )

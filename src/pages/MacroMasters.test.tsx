@@ -7,11 +7,17 @@ import { HORIZON_LABELS, MODE_HINTS, MODE_LABELS, TEMPERATURE_LABELS } from '../
 import { MASTERS } from '../features/macro-masters/masters'
 import { READING_LABELS } from '../features/macro-masters/readings'
 import type { Reading, ReadingKey } from '../features/macro-masters/types'
+import { CAPE_NOTE } from '../features/macro-masters/OverviewNow'
 import MacroMasters, { MACRO_MASTERS_FOOTER, MACRO_MASTERS_LEAD } from './MacroMasters'
 
 vi.mock('../features/macro-posture/composite/SummaryCard', () => ({
   default: () => <section aria-label="本站宏观攻守结论"><h2>本站宏观攻守结论</h2></section>,
 }))
+
+vi.mock('../features/macro-masters/changes', async () => {
+  const actual = await vi.importActual<typeof import('../features/macro-masters/changes')>('../features/macro-masters/changes')
+  return { ...actual, useMastersHistory: vi.fn(() => ({ status: 'error' })) }
+})
 
 vi.mock('../features/macro-masters/readings', async () => {
   const actual = await vi.importActual<typeof import('../features/macro-masters/readings')>('../features/macro-masters/readings')
@@ -21,9 +27,11 @@ vi.mock('../features/macro-masters/readings', async () => {
   }
 })
 
-import { useReadings } from '../features/macro-masters/readings'
+import { useReadings, type SeriesMap } from '../features/macro-masters/readings'
+import { useMastersHistory } from '../features/macro-masters/changes'
 
 const mockedUse = vi.mocked(useReadings)
+const mockedHistory = vi.mocked(useMastersHistory)
 
 afterEach(() => {
   cleanup()
@@ -72,17 +80,17 @@ const fixtureReadings: Partial<Record<ReadingKey, Reading | null>> = {
   epsRevision: reading('epsRevision', 3.3),
   sahm: reading('sahm', 0, { unit: '个百分点', frequency: 'monthly', date: '2026-10-01' }),
   unrate: reading('unrate', 4.1, { frequency: 'monthly', date: '2026-10-01' }),
-  cape: reading('cape', 36.44, {
-    unit: '倍',
-    frequency: 'monthly',
-    date: '2026-11-01',
+  forwardPe: reading('forwardPe', 22, { unit: '倍', percentile: 88, percentileYears: 10, percentileSince: '2016-12' }),
+  erpProxy: reading('erpProxy', 2.1, { unit: '个百分点', percentile: 12, percentileYears: 10 }),
+  buffett: reading('buffett', 180, {
+    frequency: 'quarterly',
+    date: '2026-04-01',
     longPercentile: 95.7,
-    longPercentileSince: 1900,
-    percentile: 88,
-    percentileYears: 10,
+    longPercentileSince: 1947,
   }),
-  forwardPe: reading('forwardPe', 22),
-  buffett: reading('buffett', 180),
+  indpro6m: reading('indpro6m', 1.19, { frequency: 'monthly', date: '2026-10-01' }),
+  corePce: reading('corePce', 3.26, { frequency: 'monthly', date: '2026-10-01' }),
+  curve10y3m: reading('curve10y3m', 0.85, { unit: '个百分点', frequency: 'monthly', date: '2026-11-01' }),
   fearGreed: reading('fearGreed', 9.67, { unit: '点' }),
   vix: reading('vix', 35.89, { unit: '点' }),
   putCall: reading('putCall', 1.1),
@@ -113,13 +121,40 @@ function renderPage(path = '/invest/macro-masters') {
   )
 }
 
+function daily(from: string, to: string, start: number, end: number): [string, number][] {
+  const out: [string, number][] = []
+  const a = Date.parse(`${from}T12:00:00Z`)
+  const b = Date.parse(`${to}T12:00:00Z`)
+  const days = Math.round((b - a) / 86_400_000)
+  for (let i = 0; i <= days; i += 1) {
+    out.push([new Date(a + i * 86_400_000).toISOString().slice(0, 10), Math.round((start + ((end - start) * i) / days) * 10_000) / 10_000])
+  }
+  return out
+}
+
+const fixtureSeries: SeriesMap = {
+  spx: daily('2026-10-01', '2026-11-20', 6000, 5700),
+  hySpread: daily('2026-10-01', '2026-11-20', 320, 352),
+  tenYear: daily('2026-10-01', '2026-11-20', 4.2, 4.2),
+  dxy: daily('2026-10-01', '2026-11-20', 100, 103),
+  copperGold: daily('2026-10-01', '2026-11-20', 0.0016, 0.0015),
+  wti: daily('2026-10-01', '2026-11-20', 80, 70),
+  corePce: [['2026-07-01', 3.0], ['2026-08-01', 3.05], ['2026-09-01', 3.14], ['2026-10-01', 3.26]],
+  curve10y3m: [['2026-10-01', 1.08], ['2026-11-01', 0.85]],
+}
+
 function mockOk(extra: Partial<typeof fixtureReadings> = {}, failedSources: string[] = []) {
   mockedUse.mockReturnValue({
     state: 'ok',
     asOf: '2026-11-20',
     readings: { ...fixtureReadings, ...extra },
     failedSources,
+    series: fixtureSeries,
   })
+}
+
+function openCompare() {
+  fireEvent.click(screen.getByRole('button', { name: /展开指标对照表/ }))
 }
 
 describe('MacroMasters 总览页', () => {
@@ -166,7 +201,7 @@ describe('MacroMasters 总览页', () => {
     expect(screen.getByRole('link', { name: '查看本站综合攻守结论与回测' }).getAttribute('href')).toBe('/invest/macro-posture')
     expect(screen.getByText(`大师规则映射：${expected.posture.label}`)).toBeTruthy()
     expect(screen.queryByText('短线攻守：按大师规则映射，非本站综合结论。')).toBeNull()
-    expect(screen.getByText(expected.phase.name)).toBeTruthy()
+    expect(screen.getByText(`美股市场状态：${expected.phase.name}`)).toBeTruthy()
     expect(screen.getByText(expected.posture.meaning)).toBeTruthy()
     expect(screen.getByText(expected.phase.summary)).toBeTruthy()
     expect(screen.getByText('置信度低')).toBeTruthy()
@@ -211,10 +246,12 @@ describe('MacroMasters 总览页', () => {
     expect(within(mastersSection).getAllByText('对照明细').length).toBe(9)
     fireEvent.click(within(mastersSection).getByRole('button', { name: '全部收起' }))
 
+    expect(screen.queryByRole('region', { name: '指标对照表' })).toBeNull()
+    openCompare()
     const table = screen.getByRole('region', { name: '指标对照表' })
     expect(within(table).getByText(/第 95\.7 百分位/)).toBeTruthy()
-    expect(within(table).getByRole('img', { name: /1900 年以来第 95\.7 百分位/ })).toBeTruthy()
-    expect(within(table).getByText(/近 10 年第 88/)).toBeTruthy()
+    expect(within(table).getByRole('img', { name: /1947 年以来第 95\.7 百分位/ })).toBeTruthy()
+    expect(within(table).getByRole('img', { name: '2016-12 起样本第 88 百分位' })).toBeTruthy()
     const mcclellanRow = within(table).getByText('McClellan 振荡（比例调整）').closest('tr')!
     expect(within(mcclellanRow).getByText('历史不足')).toBeTruthy()
     expect(within(table).getByText('已过期')).toBeTruthy()
@@ -239,13 +276,15 @@ describe('MacroMasters 总览页', () => {
 
     fireEvent.change(screen.getByLabelText('谁在看'), { target: { value: 'druckenmiller' } })
     expect(within(screen.getByRole('region', { name: '指标对照表' })).getByText('COMEX 铜价')).toBeTruthy()
-    expect(within(screen.getByRole('region', { name: '指标对照表' })).queryByText('席勒 CAPE')).toBeNull()
+    expect(within(screen.getByRole('region', { name: '指标对照表' })).queryByText('股权风险溢价代理')).toBeNull()
 
     fireEvent.change(screen.getByLabelText('谁在看'), { target: { value: 'templeton' } })
-    fireEvent.click(screen.getByRole('button', { name: /商品\s*\d+/ }))
+    fireEvent.click(screen.getByRole('button', { name: /商品与美元\s*\d+/ }))
     expect(screen.getByText(/没有符合当前筛选的读数/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: '清除筛选' }))
-    expect(within(screen.getByRole('region', { name: '指标对照表' })).getByText('席勒 CAPE')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: '指标对照表' })).getByText('股权风险溢价代理')).toBeTruthy()
+    // 席勒 CAPE 只出现在「这是怎么判的」的方法说明里
+    expect(document.body.textContent!.replace(CAPE_NOTE, '')).not.toContain('CAPE')
   }, 15_000)
 
   it('网址参数 theme/who 可恢复筛选；跳转后目标行展开', () => {
@@ -253,8 +292,8 @@ describe('MacroMasters 总览页', () => {
     renderPage('/invest/macro-masters?theme=commodities&who=druckenmiller')
     const table = screen.getByRole('region', { name: '指标对照表' })
     expect(within(table).getByText('COMEX 铜价')).toBeTruthy()
-    expect(within(table).queryByText('席勒 CAPE')).toBeNull()
-    expect(screen.getByRole('button', { name: /商品\s*\d+/ }).getAttribute('aria-pressed')).toBe('true')
+    expect(within(table).queryByText('股权风险溢价代理')).toBeNull()
+    expect(screen.getByRole('button', { name: /商品与美元\s*\d+/ }).getAttribute('aria-pressed')).toBe('true')
 
     fireEvent.click(screen.getByRole('button', { name: /全部\s*\d+/ }))
     fireEvent.change(screen.getByLabelText('谁在看'), { target: { value: 'all' } })
@@ -269,7 +308,7 @@ describe('MacroMasters 总览页', () => {
     renderPage('/invest/macro-masters?theme=no-such-theme&who=nobody')
     const table = screen.getByRole('region', { name: '指标对照表' })
     expect(within(table).getByText('COMEX 铜价')).toBeTruthy()
-    expect(within(table).getByText('席勒 CAPE')).toBeTruthy()
+    expect(within(table).getByText('股权风险溢价代理')).toBeTruthy()
     expect(screen.getByRole('button', { name: /全部\s*\d+/ }).getAttribute('aria-pressed')).toBe('true')
     expect((screen.getByLabelText('谁在看') as HTMLSelectElement).value).toBe('all')
     expect(screen.queryByRole('button', { name: '清除筛选' })).toBeNull()
@@ -280,6 +319,7 @@ describe('MacroMasters 总览页', () => {
     renderPage()
     const tips = screen.getAllByText(/部分数据来源暂时不可用（美股切片）/)
     expect(tips.length).toBeGreaterThanOrEqual(2)
+    openCompare()
     expect(document.body.textContent).toMatch(/6\.74\s*万亿美元/)
   })
 
@@ -289,11 +329,67 @@ describe('MacroMasters 总览页', () => {
     fireEvent.click(screen.getByText('这是怎么判的'))
     const method = screen.getByText('这是怎么判的').closest('details')!
     expect(within(method).getByText('攻守档怎么定')).toBeTruthy()
-    expect(within(method).getByText('阶段怎么分')).toBeTruthy()
+    expect(within(method).getByText('美股市场状态怎么分')).toBeTruthy()
+    expect(within(method).getByText(/为什么不再用席勒 CAPE/)).toBeTruthy()
     expect(within(method).getByText('回测说明了什么')).toBeTruthy()
   })
 })
 
+
+describe('宏观背景、跨资产、情景与周 / 月变化（2026-12-02）', () => {
+  it('四象限、衰退概率、跨资产同截止日、情景表都用页面读数；不给仓位', () => {
+    mockOk()
+    renderPage()
+    const macro = screen.getByRole('heading', { name: '宏观背景：增长 × 通胀' }).closest('section')!
+    expect(within(macro).getByText(/仓位只按上方的宏观攻守 v2\.2/)).toBeTruthy()
+    expect(within(macro).getByText('过热', { selector: '.mm-ctx__state' })).toBeTruthy()
+    expect(within(macro).getByText(/工业生产半年年化增速 1\.19%（2026 年 10 月），增长向上/)).toBeTruthy()
+    expect(within(macro).getByText(/核心 PCE 同比 3\.26%.*\+0\.26 个百分点，通胀回升/)).toBeTruthy()
+    expect(within(macro).getByText(/2027 年 11 月处于衰退的概率约 14\.2%，上月 11\.18%/)).toBeTruthy()
+    expect(within(macro).getByRole('link', { name: '纽约联储说明' }).getAttribute('href')).toContain('newyorkfed.org')
+
+    const cross = screen.getByRole('heading', { name: '跨资产确认' }).closest('section')!
+    expect(within(cross).getByText(/同一截止日 2026-11-20，对比一个月前（2026-10-20）/)).toBeTruthy()
+    const rows = within(cross).getByRole('list', { name: '跨资产一个月变化' })
+    expect(within(rows).getAllByText('避险').length).toBeGreaterThanOrEqual(4)
+    expect(within(rows).getByText('持平')).toBeTruthy()
+
+    const scen = screen.getByRole('heading', { name: /三种情景/ }).closest('section')!
+    for (const name of ['软着陆', '再通胀', '衰退']) expect(within(scen).getByRole('heading', { name: new RegExp(`^${name}`) })).toBeTruthy()
+    expect(within(scen).getByText(/不给概率/)).toBeTruthy()
+    expect(within(scen).queryByText(/概率为|可能性 \d/)).toBeNull()
+  })
+
+  it('周 / 月变化：快照不足一周时写「自 YYYY-MM-DD 起积累」；满一周后区分新发布与修订', () => {
+    mockOk()
+    mockedHistory.mockReturnValue({ status: 'ok', file: { startedOn: '2026-11-18', rows: [['2026-11-18', { hySpread: ['2026-11-17', 350] }]] } })
+    renderPage()
+    const changes = screen.getByRole('heading', { name: '这周、这个月变了什么' }).closest('section')!
+    expect(within(changes).getByText(/自 2026-11-18 起积累，满一周后显示/)).toBeTruthy()
+    cleanup()
+
+    mockedHistory.mockReturnValue({
+      status: 'ok',
+      file: {
+        startedOn: '2026-10-15',
+        rows: [
+          ['2026-10-15', { hySpread: ['2026-10-14', 330], corePce: ['2026-09-01', 3.14], indpro6m: ['2026-10-01', 1.5] }],
+          ['2026-11-12', { indpro6m: ['2026-10-01', 1.5] }],
+        ],
+      },
+    })
+    renderPage()
+    const changes2 = () => screen.getByRole('heading', { name: '这周、这个月变了什么' }).closest('section')!
+    const table = screen.getByRole('table', { name: '关键读数的周 / 月变化' })
+    const hyRow = within(table).getByText('高收益债利差').closest('[role="row"]')!
+    expect(hyRow.textContent).toContain('周：新发布')
+    const indproRow = within(table).getByText('工业生产半年年化增速').closest('[role="row"]')!
+    expect(indproRow.textContent).toMatch(/周：修订（原 1\.5%）/)
+    const pceRow = within(table).getByText('核心 PCE 同比').closest('[role="row"]')!
+    expect(pceRow.textContent).toContain('月：新发布')
+    expect(within(changes2()).getByText(/读数快照自 2026-10-15 起积累/)).toBeTruthy()
+  })
+})
 
 describe('指标对照的大师覆盖与缺口', () => {
   it('未选大师时保持原样；选择后显示覆盖摘要、详情链接与外部来源', () => {
@@ -303,6 +399,7 @@ describe('指标对照的大师覆盖与缺口', () => {
     expect(within(compare).queryByText(/项可量化指标/)).toBeNull()
     expect(within(compare).queryByRole('region', { name: '本站暂无的指标' })).toBeNull()
 
+    openCompare()
     fireEvent.change(screen.getByLabelText('谁在看'), { target: { value: 'druckenmiller' } })
     expect(within(compare).getByText(/德鲁肯米勒关注 10 项可量化指标：同口径 7 · 本站近似 2 · 本站暂无 1/)).toBeTruthy()
     expect(within(compare).getByRole('link', { name: '查看他的全部指标 →' }).getAttribute('href'))
@@ -316,13 +413,13 @@ describe('指标对照的大师覆盖与缺口', () => {
     mockOk()
     renderPage('/invest/macro-masters?who=grantham')
     const compare = screen.getByRole('heading', { name: '指标对照' }).closest('section')!
-    expect(within(compare).getByText(/格兰瑟姆关注 8 项可量化指标：同口径 1 · 本站近似 4 · 本站暂无 3/)).toBeTruthy()
+    expect(within(compare).getByText(/格兰瑟姆关注 8 项可量化指标：同口径 0 · 本站近似 4 · 本站暂无 4/)).toBeTruthy()
     const gaps = within(compare).getByRole('region', { name: '本站暂无的指标' })
     expect(within(gaps).queryByText('GMO 7 年预测：二手方法说明')).toBeNull()
     expect(within(gaps).queryByText(/The Economist/)).toBeNull()
     expect(within(gaps).getByText('GMO 7 年预测：图表读数')).toBeTruthy()
 
-    fireEvent.click(screen.getByRole('button', { name: /商品\s*\d+/ }))
+    fireEvent.click(screen.getByRole('button', { name: /商品与美元\s*\d+/ }))
     expect(screen.getByText(/没有符合当前筛选的读数/)).toBeTruthy()
     expect(within(compare).getByText(/格兰瑟姆关注 8 项可量化指标/)).toBeTruthy()
     expect(within(compare).getByRole('region', { name: '本站暂无的指标' })).toBeTruthy()

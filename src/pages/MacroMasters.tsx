@@ -1,8 +1,12 @@
 import { MASTER_VIEWS, type MastersView } from './MacroMasters.data'
-import React from 'react'
+import React, { useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Page, PageTabs } from '../components/ui'
+import { buildChanges, useMastersHistory } from '../features/macro-masters/changes'
 import { buildCycleView } from '../features/macro-masters/cycleView'
+import { buildCrossAsset, buildRecession, buildRegime, buildScenarios } from '../features/macro-masters/macroContext'
+import OverviewChanges from '../features/macro-masters/OverviewChanges'
+import { OverviewCrossAsset, OverviewRegime, OverviewScenarios } from '../features/macro-masters/OverviewContext'
 import OverviewCompare from '../features/macro-masters/OverviewCompare'
 import OverviewDimensions from '../features/macro-masters/OverviewDimensions'
 import { OverviewJumpProvider } from '../features/macro-masters/OverviewJump'
@@ -18,7 +22,7 @@ export const MACRO_MASTERS_FOOTER =
   '整理自公开访谈、演讲与书信，原话注明出处；各人观点会变，读数只是本站数据的映射，不代表他们本人的判断，也不构成买卖建议。'
 
 export const MACRO_MASTERS_LEAD =
-  '上方是本站综合攻守结论（规则公开、1973 年以来回测）；下方的当前位置、短线攻守与九位宏观投资人的读数是按各自方法做的映射，未经回测证实，不构成买卖建议。'
+  '上方是本站综合攻守结论（规则公开、1973 年以来回测），仓位只看它；下方的当前位置、宏观背景、跨资产与九位宏观投资人的读数都是诊断描述，未经回测证实，不构成买卖建议。'
 
 
 /** 九位全览 / 六位精简版（原顶级投资人页，7.1 并入）；视图写进网址 ?view=top */
@@ -56,6 +60,18 @@ function NineMasters({ tabs }: { tabs: React.ReactNode }): JSX.Element {
     ? readings.failedSources
     : []
   const view = readings.state === 'ok' ? buildCycleView(map) : null
+  const series = useMemo(() => (readings.state === 'ok' ? readings.series ?? {} : {}), [readings])
+  const history = useMastersHistory()
+  const context = useMemo(() => {
+    if (readings.state !== 'ok') return null
+    const regime = buildRegime(readings.readings, series)
+    const recession = buildRecession(readings.readings, series)
+    const cross = buildCrossAsset(series)
+    return { regime, recession, cross, scenarios: buildScenarios(readings.readings, regime, recession, cross) }
+  }, [readings, series])
+  const changes = readings.state === 'ok' && history.status !== 'loading'
+    ? buildChanges(readings.readings, series, readings.asOf, history.status === 'ok' ? history.file : undefined)
+    : null
 
   return (
     <Page className="mm-overview">
@@ -85,6 +101,10 @@ function NineMasters({ tabs }: { tabs: React.ReactNode }): JSX.Element {
             部分数据来源暂时不可用（{failedSources.join('、')}），相关维度按缺数据处理。
           </p>
         )}
+        {changes && <OverviewChanges view={changes} />}
+        {context && <OverviewRegime regime={context.regime} recession={context.recession} />}
+        {context && <OverviewCrossAsset cross={context.cross} />}
+        {context && <OverviewScenarios scenarios={context.scenarios} />}
         {view && <OverviewDimensions dimensions={view.dimensions} />}
 
         <OverviewMasters takes={view?.masters} staticOnly={!view} />

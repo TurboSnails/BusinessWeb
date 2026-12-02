@@ -8,6 +8,7 @@ import {
   continuousDailySegment,
   directionOf,
   dotMedianReading,
+  erpProxySeries,
   loadReadings,
   policyRateMoves,
   sanitizePoints,
@@ -130,6 +131,14 @@ function fixtureFiles(overrides: Record<string, unknown> = {}): Record<string, u
       real: [['2026-08-05', 2.41], ['2026-11-18', 2.88]],
       rows: [],
     },
+    'macro-posture.json': {
+      current: {
+        pillars: [
+          { components: [{ id: 'indpro', value: 1.1897, observedOn: '2026-10-01', history: [['2026-10-31', 4.4059], ['2026-11-30', 1.1897]] }] },
+          { components: [{ id: 'curve', value: 0.85, observedOn: '2026-11-01', history: [['2026-10-31', 1.08], ['2026-11-30', 0.85]] }] },
+        ],
+      },
+    },
     'macro-masters-fred.json': {
       generatedAt: '2026-11-20',
       source: 'FRED, Federal Reserve Bank of St. Louis',
@@ -247,7 +256,8 @@ afterEach(() => {
 describe('READING_LABELS / themes', () => {
   it('覆盖全部 ReadingKey，主题分组与定案一致', () => {
     const keys = Object.keys(READING_LABELS) as ReadingKey[]
-    expect(keys.length).toBe(57)
+    expect(keys.length).toBe(62)
+    expect(keys).not.toContain('cape')
     expect(READING_LABELS.realYield10).toBe('10 年期 TIPS 实际收益率')
     expect(READING_LABELS.buffett).toBe('非金融企业股票市值 ÷ GDP')
     expect(READING_LABELS.policyRate).toBe('准备金余额利率')
@@ -259,8 +269,9 @@ describe('READING_LABELS / themes', () => {
       'policy', 'liquidity', 'credit', 'trend', 'breadth', 'fundamentals', 'macro', 'valuation', 'sentiment', 'commodities',
     ])
     expect(READING_THEMES.find(t => t.id === 'policy')?.keys).toEqual([
-      'policyRate', 'realRate', 'realYield10', 'tenYear', 'curve10y2y', 'fedFunds', 'dotMedian', 'primeRate', 'discountRate',
+      'policyRate', 'realRate', 'realYield10', 'tenYear', 'curve10y2y', 'curve10y3m', 'fedFunds', 'dotMedian', 'primeRate', 'discountRate',
     ])
+    expect(READING_THEMES.find(t => t.id === 'valuation')?.keys).toEqual(['forwardPe', 'erpProxy', 'buffett'])
     expect(READING_THEMES.find(t => t.id === 'liquidity')?.keys).toContain('tga')
     expect(READING_THEMES.find(t => t.id === 'macro')?.keys).toContain('nominalGdpYoy')
     expect(READING_THEMES.find(t => t.id === 'trend')?.keys).toEqual(['spxVs200dma', 'spxDrawdown'])
@@ -409,7 +420,11 @@ describe('loadReadings', () => {
     expect(readings.epsRevision?.note).toMatch(/未来 12 个月 EPS 预期相对/)
     expect(readings.epsRevision?.note).toMatch(/2026年9月30日|2026 年 9 月 30 日/)
     expect(readings.forwardPe?.value).toBe(18.3)
-    expect(readings.cape?.note).toMatch(/估算/)
+    // 只有两期市盈率，不足 36 个月不给样本分位；TIPS 与市盈率相隔超过 7 天，股债差留空
+    expect(readings.forwardPe?.percentile).toBeUndefined()
+    expect(readings.erpProxy).toBeNull()
+    expect(readings.indpro6m).toMatchObject({ value: 1.19, date: '2026-10-01', frequency: 'monthly', prior: { date: '2026-09-01', value: 4.406 } })
+    expect(readings.curve10y3m).toMatchObject({ value: 0.85, date: '2026-11-01', prior: { date: '2026-10-01', value: 1.08 } })
     expect(readings.vix?.direction).toBe('up')
     expect(readings.fearGreed?.direction).toBe('down')
     expect(readings.vix?.note).toMatch(/近一月方向相对/)
@@ -605,6 +620,7 @@ describe('loadReadings', () => {
       'macro-us.json': { generatedAt: '2026-11-20', sourceNote: 't', series: {} },
       'us-equity-bond-spread.json': { real: [] },
       'macro-masters-fred.json': { generatedAt: '2026-11-20', series: {} },
+      'macro-posture.json': { current: { pillars: [] } },
     })
     await expect(loadReadings(mockFetch(empty))).rejects.toThrow(/加载失败|读数计算失败/)
   })
@@ -1051,13 +1067,13 @@ describe('长历史分位 / prior / 过期边界', () => {
   it('全样本跨度 ≥30 年才给 longPercentile，并写起始年', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-11-21T20:00:00Z'))
-    const longCape: [string, number][] = [...longMonthly('cape', 1900, 10, 40), ['2026-11-01', 36.4]]
-    const shortCape = decadeMonthly('cape', 20, 36)
+    const longBaa: [string, number][] = [...longMonthly('baa', 1919, 0.5, 1.5), ['2026-11-01', 0.47]]
+    const shortBaa = decadeMonthly('baa', 0.5, 1.5)
     const ok = await loadReadings(mockFetch(fixtureFiles({
       'us-market-data.json': {
         series: {
           ...((fixtureFiles()['us-market-data.json'] as { series: Record<string, unknown> }).series),
-          shillerCape: series(longCape, { unit: '倍', frequency: '月频', scope: '最新月为当月估算' }),
+          baaAaa: series(longBaa, { unit: '个百分点', frequency: '月频' }),
         },
       },
     })))
@@ -1065,13 +1081,13 @@ describe('长历史分位 / prior / 过期边界', () => {
       'us-market-data.json': {
         series: {
           ...((fixtureFiles()['us-market-data.json'] as { series: Record<string, unknown> }).series),
-          shillerCape: series([...shortCape, ['2026-11-01', 36.4]], { unit: '倍', frequency: '月频' }),
+          baaAaa: series([...shortBaa, ['2026-11-01', 0.47]], { unit: '个百分点', frequency: '月频' }),
         },
       },
     })))
-    expect(ok.readings.cape?.longPercentile).toBeTypeOf('number')
-    expect(ok.readings.cape?.longPercentileSince).toBe(1900)
-    expect(bad.readings.cape?.longPercentile).toBeUndefined()
+    expect(ok.readings.baaAaa?.longPercentile).toBeTypeOf('number')
+    expect(ok.readings.baaAaa?.longPercentileSince).toBe(1919)
+    expect(bad.readings.baaAaa?.longPercentile).toBeUndefined()
   })
 
   it('prior 写入方向比较点；季频用上一观测（≤130 天）', async () => {
@@ -1461,5 +1477,46 @@ describe('manager 复核修补', () => {
     }, '2026-11-20')
     expect(r?.value).toBe(3.9)
     expect(r?.note).toBe('SEP 中位数：2026 年末 4.1%、2027 年末 3.9%（9 月 16 日发布）')
+  })
+})
+
+describe('前瞻市盈率样本分位与股权风险溢价代理（2026-12-02 替换席勒 CAPE）', () => {
+  function weeklyPe(): [string, number][] {
+    const out: [string, number][] = []
+    const begin = Date.parse('2016-12-23T12:00:00Z')
+    for (let t = begin, i = 0; t <= Date.parse('2026-11-20T12:00:00Z'); t += 28 * DAY, i += 1) {
+      out.push([new Date(t).toISOString().slice(0, 10), 15 + (i % 10)])
+    }
+    return out
+  }
+
+  it('分位按每月最后一个已发布值、写明样本长度；股债差按发布日向前配对 TIPS，超过 7 天留空', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-11-21T20:00:00Z'))
+    const pe = weeklyPe()
+    const real = pe.map(([d]): [string, number] => [d, 2])
+    // 人为挖掉一段 TIPS：这些月份的股债差应留空
+    const realWithGap = real.filter(([d]) => !(d >= '2020-01-01' && d < '2020-07-01'))
+    const files = fixtureFiles({
+      'us-market-data.json': {
+        series: {
+          ...((fixtureFiles()['us-market-data.json'] as { series: Record<string, unknown> }).series),
+          spxFactSetFpe: series(pe, { unit: '倍', frequency: '周频' }),
+        },
+      },
+      'us-equity-bond-spread.json': { real: realWithGap, latestReal: { date: pe.at(-1)![0], value: 2 }, rows: [] },
+    })
+    const { readings, series: map } = await loadReadings(mockFetch(files))
+    const last = pe.at(-1)!
+    expect(readings.forwardPe).toMatchObject({ value: last[1], percentileYears: expect.any(Number) })
+    expect(readings.forwardPe?.percentile).toBeTypeOf('number')
+    expect(readings.forwardPe?.note).toMatch(/^分位按 2016-12 起每月最后一个已发布值计算，共 \d+ 个月/)
+    expect(readings.erpProxy?.value).toBeCloseTo(Math.round((100 / last[1] - 2) * 100) / 100, 6)
+    expect(readings.erpProxy?.note).toContain('期限不匹配')
+    expect(readings.erpProxy?.unit).toBe('个百分点')
+    expect(map?.erpProxy?.at(-1)?.[0]).toBe(last[0])
+    const full = erpProxySeries(pe, realWithGap)
+    expect(full.some(([d]) => d >= '2020-01-08' && d < '2020-07-01')).toBe(false)
+    expect(full.length).toBeLessThan(pe.length)
   })
 })

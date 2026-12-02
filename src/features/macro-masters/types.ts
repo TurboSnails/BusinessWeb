@@ -23,8 +23,8 @@ export type ReadingKey =
   | 'spxVs200dma'        // 标普 500 指数相对其 200 日均线的位置
   // 盈利与估值
   | 'epsRevision'        // 标普 500 未来 12 个月 EPS 预期变化
-  | 'forwardPe'          // 标普 500 前瞻市盈率
-  | 'cape'               // 席勒 CAPE
+  | 'forwardPe'          // 标普 500 前瞻市盈率（分位按 FactSet 可得历史，约 2016-12 起）
+  | 'erpProxy'           // 股权风险溢价代理：100 ÷ 前瞻市盈率 − 10 年 TIPS 实际收益率
   // 情绪与仓位
   | 'vix'
   | 'fearGreed'          // CNN 恐慌贪婪指数
@@ -68,6 +68,12 @@ export type ReadingKey =
   | 'discountRate'       // 贴现窗口一级信贷利率
   | 'consumerCreditYoy'  // 非循环消费信贷同比
   | 'profitGdp'          // 企业税后利润 ÷ GDP
+  // 2026-12-02 新增：增长×通胀、衰退概率、跨资产
+  | 'indpro6m'           // 工业生产半年年化增速（取自宏观攻守 v2.2 的同一序列）
+  | 'realGdp'            // 实际 GDP 环比年化（BEA，季频）
+  | 'curve10y3m'         // 10 年 − 3 个月国债利差（月均，取自宏观攻守 v2.2）
+  | 'dxy'                // ICE 美元指数
+  | 'wti'                // WTI 原油期货主力合约
 
 /** 一个读数的统一形状 */
 export type Reading = {
@@ -81,6 +87,8 @@ export type Reading = {
   percentile?: number
   /** 分位实际覆盖的年数（如 10、6.5）；页面据此写"近 N 年分位" */
   percentileYears?: number
+  /** 分位按可得历史的月度样本计算时，样本起始月 YYYY-MM（如前瞻市盈率 2016-12）；页面写"YYYY-MM 起样本" */
+  percentileSince?: string
   /** 全部可得历史上的分位 0–100（原生频率）；历史不足 30 年时省略。估值、信用这类长周期读数用它，不用近 10 年分位 */
   longPercentile?: number
   /** 长历史分位的起始年份，如 1900 */
@@ -192,6 +200,8 @@ export type TakeItem = {
   /** 判定口径是他本人给过的规则 / 阈值，还是本站自定 */
   basis: 'own' | 'site'
   keys: ReadingKey[]
+  /** 可选的外部出处（如 GMO 原文），页面显示为链接 */
+  link?: { href: string; label: string }
 }
 
 /** 按某位大师的公开方法，对照本站读数现在看到什么 */
