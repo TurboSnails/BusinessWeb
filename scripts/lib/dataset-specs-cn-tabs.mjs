@@ -295,13 +295,18 @@ const etf = {
 
 // ETF 主升浪（子目录 public/data/etf-uptrend/）：detail 是「代码 → 区间/原因」映射，放进 data；其余 inline
 const UPTREND_SRC = [{ id: '10jqka-etf-uptrend', url: 'https://fund.10jqka.com.cn/thsjj-jj-fe-market-domain/uptrend-list/index.html#/' }]
-const etfUptrendIndex = tab({
-  asOf: p => p?.days?.at?.(-1)?.asof ?? p?.status?.last_success?.source_as_of ?? p?.days?.at?.(-1)?.d,
-  fallbackSources: UPTREND_SRC, currency: null, indent: 2,
-  units: { 'days[].n.*': '只', 'days[].asof': '来源截止日（行情日）' },
-})
+// 载荷里的采集运行状态 status（{ last_run, last_success }）与外壳 status 同名：改名为 run（页面读 run，兼容旧文件的 status）
+const etfUptrendIndex = {
+  ...tab({
+    asOf: p => p?.days?.at?.(-1)?.asof ?? p?.run?.last_success?.source_as_of ?? p?.days?.at?.(-1)?.d,
+    fallbackSources: UPTREND_SRC, currency: null, indent: 2,
+    units: { 'days[].n.*': '只', 'days[].asof': '来源截止日（行情日）' },
+  }),
+  rename: { status: 'run' },
+}
+// 每日存档：写定后不再更新，按冻结快照登记（不判过期；新鲜度看 index.json / detail.json），同今天几星每日存档
 const etfUptrendDay = tab({
-  asOf: p => p?.d, fallbackSources: UPTREND_SRC, currency: null,
+  asOf: p => p?.d, fallbackSources: UPTREND_SRC, currency: null, frequency: 'static', calendar: 'days', expectedLagDays: 36500,
   units: { 'rows[][2]': '标签位掩码（见 tag_keys）' },
 })
 const etfUptrendDetail = {

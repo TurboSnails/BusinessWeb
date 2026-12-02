@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
-  DEFAULT_FILTERS, TAG_KEYS, bit, filterRows, latestPeriod, missingCats, nextSort, reconDays, reconMembers,
+  DEFAULT_FILTERS, TAG_KEYS, asIndex, bit, filterRows, latestPeriod, missingCats, nextSort, reconDays, reconMembers,
   securityCode, sortRows, tabCount,
   type Day, type Detail, type Filters, type Reconstructed,
 } from './model'
@@ -87,5 +87,14 @@ describe('倒推历史', () => {
       { code: '20:A', name: 'A', start: '2026-11-10', end: '2026-11-16', retr: true },
     ])
     expect(reconMembers(r, '2026-11-14').map(x => x.code)).toEqual(['20:A'])
+  })
+})
+
+describe('asIndex 运行状态', () => {
+  it('新文件读 run；旧文件读 status 对象；外壳的 status 字符串不当运行状态', () => {
+    const lr = { status: 'failed', message: 'HTTP 503' }
+    expect(asIndex({ days: [], run: { last_run: lr } })!.run.last_run).toEqual(lr)
+    expect(asIndex({ days: [], status: { last_run: lr } })!.run.last_run).toEqual(lr)
+    expect(asIndex({ schemaVersion: 1, frequency: 'daily', generatedAt: '2026-12-02T00:00:00Z', status: 'complete', days: [] })!.run).toEqual({})
   })
 })

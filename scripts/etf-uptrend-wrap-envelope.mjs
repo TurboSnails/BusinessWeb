@@ -11,7 +11,8 @@ const root = resolve(process.argv[2] || fileURLToPath(new URL('../public/data/et
 const rel = name => join('etf-uptrend', name)
 const wrap = (name, payload) => {
   const file = join(root, name)
-  const written = writeDatasetFile(file, payload)
+  // 规则按 etf-uptrend/ 下的相对路径找：root 可能是测试临时目录，路径里没有 etf-uptrend 这一级
+  const written = writeDatasetFile(file, payload, {}, { key: rel(name).replace(/\\/g, '/') })
   console.log(`${written ? '已写' : '未变'} ${rel(name)}`)
 }
 

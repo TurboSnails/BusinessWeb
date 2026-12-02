@@ -26,7 +26,8 @@ export interface RunEntry {
 
 export interface UptrendIndex {
   days: DayMeta[]
-  status: { last_run?: RunEntry; last_success?: RunEntry }
+  /** 采集运行状态（外壳之前的旧文件叫 status，见 asIndex） */
+  run: { last_run?: RunEntry; last_success?: RunEntry }
   schedule: { times: string[]; tz: string }
   source_page: string
 }
@@ -144,9 +145,11 @@ function payloadOf(body: unknown): Record<string, unknown> | null {
 }
 
 export function asIndex(body: unknown): UptrendIndex | null {
-  const o = payloadOf(body) as UptrendIndex | null
+  const o = payloadOf(body) as (Omit<UptrendIndex, 'run'> & { run?: UptrendIndex['run']; status?: unknown }) | null
   if (!o || !Array.isArray(o.days)) return null
-  return o
+  // 运行状态：新文件在 run；旧文件（统一外壳之前）在 status，外壳的 status 是字符串，不能当运行状态
+  const legacy = o.status && typeof o.status === 'object' ? (o.status as UptrendIndex['run']) : undefined
+  return { ...o, run: o.run ?? legacy ?? {} }
 }
 
 export function asDay(body: unknown): Day | null {

@@ -148,8 +148,8 @@ export default function EtfUptrendLab(): JSX.Element {
   const sortAria = (key: SortKey) => (sort?.key === key ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none')
 
   const gone = prev ? prev.rows.filter(r => !day?.rows.some(x => x[0] === r[0])) : []
-  const lr = index?.status.last_run
-  const ls = index?.status.last_success
+  const lr = index?.run.last_run
+  const ls = index?.run.last_success
   const reconDayList = recon ? reconDays(recon) : []
   const reconRows = recon && reconDay
     ? reconMembers(recon, reconDay).filter(x => (!reconRetr || x.retr) && (!reconQ.trim() || x.code.includes(reconQ.trim()) || x.name.toLowerCase().includes(reconQ.trim().toLowerCase())))

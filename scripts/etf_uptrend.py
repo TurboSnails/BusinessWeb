@@ -646,6 +646,23 @@ def page_data(root: Path = DATA_ROOT) -> dict:
             "source_page": SOURCE_PAGE}
 
 
+# 统一外壳的顶层字段（scripts/lib/dataset-envelope.mjs 的 META_KEYS）；已套外壳的文件比较内容时先去掉
+_ENVELOPE_KEYS = {"schemaVersion", "source", "asOf", "generatedAt", "frequency", "expectedLagDays", "calendar", "units", "currency", "status"}
+
+
+def _payload_of(path: Path) -> Any:
+    """已导出文件的载荷：套了统一外壳的去掉外壳字段（wrapped 形状取 data），没套的原样；读不了返回 None。"""
+    try:
+        body = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not (isinstance(body, dict) and {"schemaVersion", "frequency", "generatedAt"} <= body.keys()):
+        return body
+    if "data" in body and set(body) - _ENVELOPE_KEYS == {"data"}:
+        return body["data"]
+    return {k: v for k, v in body.items() if k not in _ENVELOPE_KEYS}
+
+
 def export_site(root: Path, out_dir: Path) -> list[Path]:
     """导出给 BusinessWeb 实验页的静态数据：index.json（快照目录与运行状态）、detail.json（区间与 AI 原因）、
     days/日期.json（当天名单）。内容不变时不改写文件，免得产生无意义的提交。
@@ -655,7 +672,7 @@ def export_site(root: Path, out_dir: Path) -> list[Path]:
 
     def put(path: Path, obj: Any) -> None:
         new = json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n"
-        if path.exists() and path.read_text(encoding="utf-8") == new:
+        if path.exists() and (path.read_text(encoding="utf-8") == new or _payload_of(path) == obj):
             return
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
@@ -676,7 +693,8 @@ def export_site(root: Path, out_dir: Path) -> list[Path]:
     recon = read_json(root / RECON_FILE)
     if recon:
         put(out_dir / RECON_FILE, {**recon, "checks": recon_checks(recon, root)})
-    put(out_dir / "index.json", {"days": days, "status": data["status"], "schedule": data["schedule"],
+    # 运行状态写 run：status 是统一外壳的字段（dataset-specs-cn-tabs.mjs 的 etfUptrendIndex）
+    put(out_dir / "index.json", {"days": days, "run": data["status"], "schedule": data["schedule"],
                                  "source_page": data["source_page"], "tag_keys": list(TAG_KEYS)})
     # 统一外壳：规则在 scripts/lib/dataset-specs-cn-tabs.mjs；Python 不自行编造频率 / 单位
     wrap = PACKAGE_DIR / "etf-uptrend-wrap-envelope.mjs"

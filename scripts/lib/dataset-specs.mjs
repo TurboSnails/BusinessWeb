@@ -443,6 +443,9 @@ export function serializeDataset(file, envelope) {
 /**
  * 生产脚本的一步写入：按注册规则加外壳、按注册格式排版；除生成时间外内容没变就不动文件。返回是否写入。
  */
-export function writeDatasetFile(file, payload, overrides = {}, { force = false } = {}) {
-  return writeDataset(file, envelopeFor(file, payload, overrides), { serialize: env => serializeDataset(file, env), force })
+export function writeDatasetFile(file, payload, overrides = {}, { force = false, key = null } = {}) {
+  // key：按哪条规则加外壳（public/data 下的相对路径）。默认由 file 推出；写到 public/data 以外的子目录
+  // （如 etf-uptrend 管线测试的临时目录，路径里没有 etf-uptrend/ 这一级）时显式给出
+  const rule = key ?? file
+  return writeDataset(file, envelopeFor(rule, payload, overrides), { serialize: env => serializeDataset(rule, env), force })
 }
