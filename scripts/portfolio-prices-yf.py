@@ -1,7 +1,7 @@
 """Yahoo Finance price collector.
 
 Called as: uv run --python 3.12 --with yfinance==1.8.0 python scripts/portfolio-prices-yf.py
-Reads {"symbols":[...],"start":"2010-01-01"} from stdin and writes raw facts as JSON to stdout.
+Reads {"symbols":[...],"start":"2007-01-01"} from stdin (start comes from PRICE_HISTORY_START in portfolio-prices.mjs) and writes raw facts as JSON to stdout.
 Each ticker is isolated and throttled; this script must not be called from local acceptance runs.
 """
 import json

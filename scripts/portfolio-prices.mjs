@@ -193,6 +193,12 @@ function writePriceFile(outDir, name, payload) {
   return writeDataset(join(outDir, name), envelopeFor(key, payload), { serialize: env => serializeDataset(key, env) })
 }
 
+// 价格起点：2007 年起，让 2008 全球金融危机（压力测试窗口 2008-01-02 起）和 2007 年高点进入回测与压力测试
+export const PRICE_HISTORY_START = '2007-01-01'
+// 文件超过约 150KB 时不再存不复权收盘价 close（只有复权价 adjClose 参与计算）；
+// SPY 例外：美股数据中心看跌/看涨比例面板按 SPY 的 close 对齐（public/data/portfolio-prices/SPY.json）
+const KEEP_CLOSE = new Set(['SPY'])
+
 async function readJson(path, fallback) { try { return JSON.parse(await readFile(path, 'utf8')) } catch (e) { if (e.code === 'ENOENT') return fallback; throw e } }
 
 export async function main(args = process.argv.slice(2), options = {}) {
@@ -201,7 +207,7 @@ export async function main(args = process.argv.slice(2), options = {}) {
   const outArg = args.indexOf('--out')
   const outDir = resolve(outArg >= 0 ? args[outArg + 1] : DEFAULT_OUT)
   let universe = await readJson(UNIVERSE_FILE, [])
-  const start = '2010-01-01'
+  const start = PRICE_HISTORY_START
   const yfCommand = process.env.PORTFOLIO_YF_CMD || 'uv run --python 3.12 --with yfinance==1.8.0 python scripts/portfolio-prices-yf.py'
   let raw
   try { raw = JSON.parse(await runCommand(yfCommand, { symbols: universe.map(x => x.symbol), start })) }
@@ -259,7 +265,7 @@ export async function main(args = process.argv.slice(2), options = {}) {
     const dividendStatus = dividendState(previous, yf.dividends)
     const body = { schemaVersion: 1, symbol: item.symbol, name: item.name, type: item.type, currency: 'USD', asOf, fetchedAt: new Date().toISOString(), sourceDetail: { prices: 'Yahoo Finance（yfinance 1.8.0），复权收盘价含拆股与分红', crossCheck: crossCheckDescription ?? `腾讯不复权日线，最近 2 年 ${yahooRowsInRecentWindow(yf.rows, asOf)} 日一致` }, seriesStatus: 'ok', dividendStatus, splits: yf.splits ?? [], dividends: yf.dividends ?? [], dates: series.dates, adjClose: series.adjClose, close: series.close }
     const bytes = JSON.stringify(body).length
-    if (bytes > 150_000) delete body.close
+    if (bytes > 150_000 && !KEEP_CLOSE.has(item.symbol)) delete body.close
     writePriceFile(outDir, `${item.symbol}.json`, body)
     results.push({ ...item, first: asOf && series.dates[0], last: asOf, asOf, status: 'ok', dividendStatus, crossCheck: crossCheckStatus })
   }

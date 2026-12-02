@@ -31,7 +31,7 @@ export function StressSection({ doc, title }: { doc: PlanDocument; title?: React
     <div className="ip-stress">
       {title}
       <p className="ip-muted">
-        期初按金额买入、窗口内不再平衡；窗口事先固定，不按结果挑选。研究持仓用它自己的复权收盘价；价格覆盖不到那段时间的（当时还没上市，或价格文件从 2010 年才开始），按所在市场的宽基近似并在「数据覆盖」里注明。其他资产在窗口开始时还没有数据就不替代，只算有数据的部分。
+        期初按金额买入、窗口内不再平衡；窗口事先固定，不按结果挑选。研究持仓用它自己的复权收盘价；价格覆盖不到那段时间的（当时还没上市，或价格数据不够早；价格文件自 2007 年起），按所在市场的宽基近似并在「数据覆盖」里注明。其他资产在窗口开始时还没有数据就不替代，只算有数据的部分。
       </p>
       {prices.status === 'loading' && <p className="ip-muted" role="status">正在载入个股历史价格，载入前先按宽基近似显示…</p>}
       <div className="ip-table-wrap">

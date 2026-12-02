@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import test from 'node:test'
-import { assessSeries, buildSeries, crossCheck, dividendState, fetchTencentWithFallback, mergeIndex, tencentRows } from './portfolio-prices.mjs'
+import { PRICE_HISTORY_START, assessSeries, buildSeries, crossCheck, dividendState, fetchTencentWithFallback, mergeIndex, tencentRows } from './portfolio-prices.mjs'
 
 test('crossCheck 通过：最近 2 年日期一致且收盘差异 ≤0.5%', () => {
   const rows = [['2025-01-02', 100, 100], ['2025-01-03', 101, 101]]
@@ -223,3 +223,11 @@ test('knownEvents 登记 PDD 2022-03-16 单日 +56% 后不标记 stale', async (
   assert.equal(assess(series, events.PDD).status, 'ok')
   assert.equal(assess(series, []).status, 'stale')
 })
+
+test('价格起点早于所有压力测试窗口（个股才能按自己的价格放回 2008 等危机）', async () => {
+  const text = await readFile(new URL('../src/data/stressScenarios.ts', import.meta.url), 'utf8')
+  const starts = [...text.matchAll(/"start": "(\d{4}-\d{2}-\d{2})"/g)].map(m => m[1])
+  assert.ok(starts.length >= 5)
+  for (const start of starts) assert.ok(PRICE_HISTORY_START < start, `${PRICE_HISTORY_START} 应早于 ${start}`)
+})
+

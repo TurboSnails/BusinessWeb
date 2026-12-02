@@ -33,7 +33,7 @@ const tableCols: Col<TableRow>[] = [
   { id: 'equityChange', head: '股票日变化', num: true, hint: '股票期权比值与上一个有数据的交易日相比的变化。', sortValue: row => row.change.equity, render: row => fmtChange(row.change.equity) },
   { id: 'index', head: '指数期权', num: true, hint: '只算指数期权（如标普 500 指数期权），常被用来给整体持仓做保险。', sortValue: row => row.p.index, render: row => fmt(row.p.index) },
   { id: 'volume', head: '总成交（看跌 / 看涨）', num: true, hint: '当天全部期权的看跌、看涨成交张数；1995–2003 年的早期存档没有成交量。', sortValue: row => (row.p.vol.total ? row.p.vol.total.put + row.p.vol.total.call : null), render: row => (row.p.vol.total ? `${formatVolume(row.p.vol.total.put)} / ${formatVolume(row.p.vol.total.call)}` : '—') },
-  { id: 'spy', head: 'SPY 收盘', num: true, hint: '标普 500 ETF 当天收盘价（拆股调整，不含分红）；2010 年以前没有。', sortValue: row => row.spy, render: row => fmt(row.spy) },
+  { id: 'spy', head: 'SPY 收盘', num: true, hint: '标普 500 ETF 当天收盘价（拆股调整，不含分红）；2007 年以前没有。', sortValue: row => row.spy, render: row => fmt(row.spy) },
 ]
 
 function RatioStat({ point, prev, keyName, rank }: { point: PcPoint; prev: PcPoint | undefined; keyName: PcSeries; rank: { pct: number } | null }): JSX.Element {
@@ -180,7 +180,7 @@ export default function PutCallPanel(): JSX.Element {
         : <p className="usdc-empty-line">这个时间范围内的数据不足两天。</p>}
       <p className="usdc-pc-chart-note">
         {showMa ? '粗线是 10 日均线，细淡线是每日值。' : '单日数值跳动大，可打开「10 日均线」看趋势。'}
-        {showSpy && ' 虚线是 SPY 收盘价（右轴），只用于对照同段价格方向，与比值不共用刻度；2010 年以前没有 SPY 数据。'}
+        {showSpy && ' 虚线是 SPY 收盘价（右轴），只用于对照同段价格方向，与比值不共用刻度；2007 年以前没有 SPY 数据。'}
         {hasArchiveInRange && ' 竖虚线「换来源」处数据来源变了，统计范围不同，指数期权比值的水平差别尤其明显，跨线比较要谨慎。'}
         {missingInRange.length > 0 && ` 本区间有 ${missingInRange.length} 个交易日 Cboe 没有数据，图上直接连过、不补值。`}
       </p>
