@@ -176,6 +176,20 @@ const threeMarketSpec = ledgerSpec({
   ],
 })
 
+// L-125：每月末冻结 A 股 / 港股牛熊周期面板多维投票（冻结副本计算；面板「月末读数」按 45 天判滞后）
+const ahRadarSpec = ledgerSpec({
+  frequency: 'monthly', calendar: 'cn', expectedLagDays: 45,
+  units: {
+    'rows[].valid': '维（有效维数）', 'rows[].risk': '票', 'rows[].positive': '票', 'rows[].bottom': '票',
+    'rows[].outcomeFrom': '日期（主指标窗口起点：冻结后第一个本地交易日收盘）',
+  },
+  asOf: b => maxIsoDate(rowsOf(b?.rows).map(r => (isMonth(r?.month) ? monthEnd(r.month) : null))),
+  source: () => [
+    src('market-cycle', 'data/market-cycle.json'), src('market-cycle-auto', 'data/market-cycle-auto.json'),
+    src('market-cycle-breadth', 'data/market-cycle-breadth.json'), src('macro-cn', 'data/macro-cn.json'), src('macro-us', 'data/macro-us.json'),
+  ],
+})
+
 // ---------------------------------------------------------------- 前推月度小结
 
 const DIGEST_SOURCE = [src('strategy-monitor-records', 'src/features/strategy-lab/monitor/records.ts')]
@@ -217,6 +231,7 @@ export const exact = {
   'gsr-silver-forward/l069.json': gsrSilverSpec,
   'lv-timing-forward/l110.json': lvTimingSpec,
   'three-market-votes.json': threeMarketSpec,
+  'ah-radar-forward/l125.json': ahRadarSpec,
   'forward-digest/index.json': digestIndexSpec,
 }
 

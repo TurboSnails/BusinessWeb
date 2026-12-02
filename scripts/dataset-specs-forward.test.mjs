@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { META_KEYS, isDatasetEnvelope, metaProblems, pickMeta } from './lib/dataset-envelope.mjs'
 import { envelopeFor, specFor } from './lib/dataset-specs.mjs'
 import { notStartedAsOf } from './lib/dataset-specs/forward.mjs'
+import * as ahRadar from './lib/ah-radar-forward.mjs'
 import * as cbond from './lib/cbond-forward.mjs'
 import * as defensive from './lib/defensive-tilt-shadow.mjs'
 import * as gsr from './lib/gsr-silver-forward.mjs'
@@ -79,6 +80,15 @@ const LEDGERS = {
       })
       return record
     },
+  },
+  'ah-radar-forward/l125.json': {
+    frequency: 'monthly', calendar: 'cn', lag: 45, frozen: ['rows', 'missing'], lib: ahRadar,
+    // 与 scripts/ah-radar-forward-record.mjs 相同：沿用已提交的冻结副本指纹；面板输入不读（没有待冻结月份时脚本也不读）
+    rebuild: previous => ahRadar.buildRecord({
+      previous, today: TODAY, decidedAt: GEN, evaluationError: 'offline',
+      rule: { version: previous.frozenEngine.version, hash: previous.frozenEngine.hash, states: [ahRadar.TOP_STATE, ahRadar.BOTTOM_STATE] },
+      live: null, generatedAt: GEN,
+    }).record,
   },
   'limitdown-forward/l087.json': {
     frequency: 'daily', calendar: 'cn', lag: 3, frozen: ['readings', 'closes', 'missing'], lib: limitdown,

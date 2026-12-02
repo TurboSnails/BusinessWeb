@@ -1,0 +1,2120 @@
+{
+  "generatedBy": "docs/research/ah-radar-2026-12-02/simulate.mjs",
+  "seed": 20261202,
+  "sims": 2000,
+  "permutations": 999,
+  "alphaFirst": 0.025,
+  "mmd": 0.05,
+  "model": {
+    "daysPerMonth": 21,
+    "vol": {
+      "calm": 0.17,
+      "stress": 0.38
+    },
+    "pCalmToStress": 0.06,
+    "pStressToCalm": 0.25,
+    "driftAnnual": 0.06,
+    "innovations": "t(4)"
+  },
+  "signalModel": {
+    "pEligibleToRisk": 0.15,
+    "pRiskToEligible": 0.25,
+    "pTriggerStay": 0.6,
+    "tech": [
+      [
+        "neutral",
+        0.5
+      ],
+      [
+        "positive",
+        0.4
+      ],
+      [
+        "bottom",
+        0.1
+      ]
+    ],
+    "valid": [
+      [
+        4,
+        0.2
+      ],
+      [
+        5,
+        0.3
+      ],
+      [
+        6,
+        0.5
+      ]
+    ]
+  },
+  "calibration": {
+    "0.05": {
+      "muDaily": 0.001023852131361309,
+      "baseMeanMdd6m": 0.14645904355338482
+    },
+    "0.1": {
+      "muDaily": 0.001827056062370502,
+      "baseMeanMdd6m": 0.14996771391426594
+    },
+    "0.15": {
+      "muDaily": 0.0025509955532243105,
+      "baseMeanMdd6m": 0.1467708039355317
+    }
+  },
+  "summary": [
+    {
+      "triggerShare": 0.05,
+      "delta": 0,
+      "episodes60": {
+        "median": 1,
+        "p10": 0,
+        "p90": 3
+      },
+      "episodes96": {
+        "median": 2,
+        "p10": 0,
+        "p90": 4
+      },
+      "controls60": {
+        "median": 7
+      },
+      "controls96": {
+        "median": 11
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.0055,
+          "fail": 0.3025,
+          "insufficient": 0.692
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.0055,
+          "fail": 0.198,
+          "insufficient": 0.7965
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.0055,
+          "fail": 0.132,
+          "insufficient": 0.8625
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.006,
+          "fail": 0.301,
+          "insufficient": 0.693
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.006,
+          "fail": 0.198,
+          "insufficient": 0.796
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.006,
+          "fail": 0.129,
+          "insufficient": 0.865
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.003,
+          "fail": 0.1385,
+          "insufficient": 0.8585
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.003,
+          "fail": 0.0875,
+          "insufficient": 0.9095
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.003,
+          "fail": 0.056,
+          "insufficient": 0.941
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0035,
+          "fail": 0.138,
+          "insufficient": 0.8585
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0035,
+          "fail": 0.0855,
+          "insufficient": 0.911
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0035,
+          "fail": 0.0515,
+          "insufficient": 0.945
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.0015,
+          "fail": 0.048,
+          "insufficient": 0.9505
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.0015,
+          "fail": 0.03,
+          "insufficient": 0.9685
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.0015,
+          "fail": 0.017,
+          "insufficient": 0.9815
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.002,
+          "fail": 0.0465,
+          "insufficient": 0.9515
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.002,
+          "fail": 0.0275,
+          "insufficient": 0.9705
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.002,
+          "fail": 0.0145,
+          "insufficient": 0.9835
+        }
+      ],
+      "dGiven3": {
+        "n": 215,
+        "p10": -0.08229233970351447,
+        "median": 0.0016069994766497082
+      }
+    },
+    {
+      "triggerShare": 0.05,
+      "delta": 0.05,
+      "episodes60": {
+        "median": 1,
+        "p10": 0,
+        "p90": 3
+      },
+      "episodes96": {
+        "median": 2,
+        "p10": 0,
+        "p90": 4
+      },
+      "controls60": {
+        "median": 7
+      },
+      "controls96": {
+        "median": 11
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.029,
+          "fail": 0.157,
+          "insufficient": 0.814
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.029,
+          "fail": 0.088,
+          "insufficient": 0.883
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.029,
+          "fail": 0.056,
+          "insufficient": 0.915
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.034,
+          "fail": 0.1545,
+          "insufficient": 0.8115
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.034,
+          "fail": 0.0885,
+          "insufficient": 0.8775
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.034,
+          "fail": 0.0555,
+          "insufficient": 0.9105
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.03,
+          "fail": 0.0705,
+          "insufficient": 0.8995
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.03,
+          "fail": 0.0375,
+          "insufficient": 0.9325
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.03,
+          "fail": 0.0225,
+          "insufficient": 0.9475
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0335,
+          "fail": 0.071,
+          "insufficient": 0.8955
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0335,
+          "fail": 0.039,
+          "insufficient": 0.9275
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0335,
+          "fail": 0.023,
+          "insufficient": 0.9435
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.011,
+          "fail": 0.021,
+          "insufficient": 0.968
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.011,
+          "fail": 0.01,
+          "insufficient": 0.979
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.011,
+          "fail": 0.006,
+          "insufficient": 0.983
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0125,
+          "fail": 0.0205,
+          "insufficient": 0.967
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0125,
+          "fail": 0.0095,
+          "insufficient": 0.978
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0125,
+          "fail": 0.005,
+          "insufficient": 0.9825
+        }
+      ],
+      "dGiven3": {
+        "n": 208,
+        "p10": -0.05302637311215902,
+        "median": 0.054369586869758825
+      }
+    },
+    {
+      "triggerShare": 0.05,
+      "delta": 0.1,
+      "episodes60": {
+        "median": 1,
+        "p10": 0,
+        "p90": 3
+      },
+      "episodes96": {
+        "median": 2,
+        "p10": 0,
+        "p90": 4
+      },
+      "controls60": {
+        "median": 7
+      },
+      "controls96": {
+        "median": 11
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.073,
+          "fail": 0.064,
+          "insufficient": 0.863
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.073,
+          "fail": 0.035,
+          "insufficient": 0.892
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.073,
+          "fail": 0.021,
+          "insufficient": 0.906
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0895,
+          "fail": 0.062,
+          "insufficient": 0.8485
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0895,
+          "fail": 0.034,
+          "insufficient": 0.8765
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0895,
+          "fail": 0.02,
+          "insufficient": 0.8905
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.072,
+          "fail": 0.0205,
+          "insufficient": 0.9075
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.072,
+          "fail": 0.0055,
+          "insufficient": 0.9225
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.072,
+          "fail": 0.003,
+          "insufficient": 0.925
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0835,
+          "fail": 0.02,
+          "insufficient": 0.8965
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0835,
+          "fail": 0.0055,
+          "insufficient": 0.911
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0835,
+          "fail": 0.003,
+          "insufficient": 0.9135
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.0335,
+          "fail": 0.0065,
+          "insufficient": 0.96
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.0335,
+          "fail": 0.0035,
+          "insufficient": 0.963
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.0335,
+          "fail": 0.001,
+          "insufficient": 0.9655
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.038,
+          "fail": 0.006,
+          "insufficient": 0.956
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.038,
+          "fail": 0.003,
+          "insufficient": 0.959
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.038,
+          "fail": 0.001,
+          "insufficient": 0.961
+        }
+      ],
+      "dGiven3": {
+        "n": 197,
+        "p10": 0.02348897988430358,
+        "median": 0.10346176409371916
+      }
+    },
+    {
+      "triggerShare": 0.05,
+      "delta": 0.15,
+      "episodes60": {
+        "median": 1,
+        "p10": 0,
+        "p90": 3
+      },
+      "episodes96": {
+        "median": 2,
+        "p10": 0,
+        "p90": 4
+      },
+      "controls60": {
+        "median": 7
+      },
+      "controls96": {
+        "median": 11
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.1405,
+          "fail": 0.016,
+          "insufficient": 0.8435
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.1405,
+          "fail": 0.007,
+          "insufficient": 0.8525
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.1405,
+          "fail": 0.005,
+          "insufficient": 0.8545
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.1685,
+          "fail": 0.0155,
+          "insufficient": 0.816
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.1685,
+          "fail": 0.006,
+          "insufficient": 0.8255
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.1685,
+          "fail": 0.004,
+          "insufficient": 0.8275
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.1385,
+          "fail": 0.006,
+          "insufficient": 0.8555
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.1385,
+          "fail": 0.0045,
+          "insufficient": 0.857
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.1385,
+          "fail": 0.003,
+          "insufficient": 0.8585
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.1555,
+          "fail": 0.0065,
+          "insufficient": 0.838
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.1555,
+          "fail": 0.004,
+          "insufficient": 0.8405
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.1555,
+          "fail": 0.0025,
+          "insufficient": 0.842
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.0605,
+          "fail": 0.0025,
+          "insufficient": 0.937
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.0605,
+          "fail": 0.0015,
+          "insufficient": 0.938
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.0605,
+          "fail": 0.001,
+          "insufficient": 0.9385
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0645,
+          "fail": 0.003,
+          "insufficient": 0.9325
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0645,
+          "fail": 0.001,
+          "insufficient": 0.9345
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0645,
+          "fail": 0.0005,
+          "insufficient": 0.935
+        }
+      ],
+      "dGiven3": {
+        "n": 201,
+        "p10": 0.06200893228103536,
+        "median": 0.1499586321310333
+      }
+    },
+    {
+      "triggerShare": 0.1,
+      "delta": 0,
+      "episodes60": {
+        "median": 2,
+        "p10": 1,
+        "p90": 4
+      },
+      "episodes96": {
+        "median": 4,
+        "p10": 2,
+        "p90": 6
+      },
+      "controls60": {
+        "median": 5
+      },
+      "controls96": {
+        "median": 9
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.017,
+          "fail": 0.4615,
+          "insufficient": 0.5215
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.017,
+          "fail": 0.284,
+          "insufficient": 0.699
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.017,
+          "fail": 0.192,
+          "insufficient": 0.791
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.022,
+          "fail": 0.4435,
+          "insufficient": 0.5345
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.022,
+          "fail": 0.2735,
+          "insufficient": 0.7045
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.022,
+          "fail": 0.188,
+          "insufficient": 0.79
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.02,
+          "fail": 0.38,
+          "insufficient": 0.6
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.02,
+          "fail": 0.22,
+          "insufficient": 0.76
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.02,
+          "fail": 0.137,
+          "insufficient": 0.843
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.023,
+          "fail": 0.362,
+          "insufficient": 0.615
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.023,
+          "fail": 0.2115,
+          "insufficient": 0.7655
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.023,
+          "fail": 0.1315,
+          "insufficient": 0.8455
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.015,
+          "fail": 0.264,
+          "insufficient": 0.721
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.015,
+          "fail": 0.152,
+          "insufficient": 0.833
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.015,
+          "fail": 0.089,
+          "insufficient": 0.896
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.016,
+          "fail": 0.25,
+          "insufficient": 0.734
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.016,
+          "fail": 0.1445,
+          "insufficient": 0.8395
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.016,
+          "fail": 0.0855,
+          "insufficient": 0.8985
+        }
+      ],
+      "dGiven3": {
+        "n": 815,
+        "p10": -0.0799069700184863,
+        "median": 0.0010036043230709872
+      }
+    },
+    {
+      "triggerShare": 0.1,
+      "delta": 0.05,
+      "episodes60": {
+        "median": 2,
+        "p10": 1,
+        "p90": 4
+      },
+      "episodes96": {
+        "median": 4,
+        "p10": 2,
+        "p90": 6
+      },
+      "controls60": {
+        "median": 5
+      },
+      "controls96": {
+        "median": 8
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.061,
+          "fail": 0.2015,
+          "insufficient": 0.7375
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.061,
+          "fail": 0.1035,
+          "insufficient": 0.8355
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.061,
+          "fail": 0.0685,
+          "insufficient": 0.8705
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.08,
+          "fail": 0.191,
+          "insufficient": 0.729
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.08,
+          "fail": 0.093,
+          "insufficient": 0.827
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.08,
+          "fail": 0.06,
+          "insufficient": 0.86
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.0875,
+          "fail": 0.146,
+          "insufficient": 0.7665
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.0875,
+          "fail": 0.0705,
+          "insufficient": 0.842
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.0875,
+          "fail": 0.0465,
+          "insufficient": 0.866
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.1035,
+          "fail": 0.1365,
+          "insufficient": 0.76
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.1035,
+          "fail": 0.064,
+          "insufficient": 0.8325
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.1035,
+          "fail": 0.042,
+          "insufficient": 0.8545
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.07,
+          "fail": 0.096,
+          "insufficient": 0.834
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.07,
+          "fail": 0.0425,
+          "insufficient": 0.8875
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.07,
+          "fail": 0.028,
+          "insufficient": 0.902
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0745,
+          "fail": 0.085,
+          "insufficient": 0.8405
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0745,
+          "fail": 0.038,
+          "insufficient": 0.8875
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0745,
+          "fail": 0.0255,
+          "insufficient": 0.9
+        }
+      ],
+      "dGiven3": {
+        "n": 785,
+        "p10": -0.025835087906732605,
+        "median": 0.053543781856000526
+      }
+    },
+    {
+      "triggerShare": 0.1,
+      "delta": 0.1,
+      "episodes60": {
+        "median": 2,
+        "p10": 1,
+        "p90": 4
+      },
+      "episodes96": {
+        "median": 4,
+        "p10": 2,
+        "p90": 6
+      },
+      "controls60": {
+        "median": 5
+      },
+      "controls96": {
+        "median": 8
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.1295,
+          "fail": 0.0835,
+          "insufficient": 0.787
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.1295,
+          "fail": 0.0465,
+          "insufficient": 0.824
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.1295,
+          "fail": 0.034,
+          "insufficient": 0.8365
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.177,
+          "fail": 0.069,
+          "insufficient": 0.754
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.177,
+          "fail": 0.038,
+          "insufficient": 0.785
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.177,
+          "fail": 0.026,
+          "insufficient": 0.797
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.178,
+          "fail": 0.0565,
+          "insufficient": 0.7655
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.178,
+          "fail": 0.0285,
+          "insufficient": 0.7935
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.178,
+          "fail": 0.0205,
+          "insufficient": 0.8015
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.2185,
+          "fail": 0.0435,
+          "insufficient": 0.738
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.2185,
+          "fail": 0.0215,
+          "insufficient": 0.76
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.2185,
+          "fail": 0.0145,
+          "insufficient": 0.767
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.1785,
+          "fail": 0.0285,
+          "insufficient": 0.793
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.1785,
+          "fail": 0.0125,
+          "insufficient": 0.809
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.1785,
+          "fail": 0.007,
+          "insufficient": 0.8145
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.1935,
+          "fail": 0.022,
+          "insufficient": 0.7845
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.1935,
+          "fail": 0.0095,
+          "insufficient": 0.797
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.1935,
+          "fail": 0.0045,
+          "insufficient": 0.802
+        }
+      ],
+      "dGiven3": {
+        "n": 798,
+        "p10": 0.008261869653522241,
+        "median": 0.10284044769487882
+      }
+    },
+    {
+      "triggerShare": 0.1,
+      "delta": 0.15,
+      "episodes60": {
+        "median": 2,
+        "p10": 1,
+        "p90": 4
+      },
+      "episodes96": {
+        "median": 4,
+        "p10": 2,
+        "p90": 6
+      },
+      "controls60": {
+        "median": 5
+      },
+      "controls96": {
+        "median": 8
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.221,
+          "fail": 0.026,
+          "insufficient": 0.753
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.221,
+          "fail": 0.0155,
+          "insufficient": 0.7635
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.221,
+          "fail": 0.009,
+          "insufficient": 0.77
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.309,
+          "fail": 0.0205,
+          "insufficient": 0.6705
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.309,
+          "fail": 0.013,
+          "insufficient": 0.678
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.309,
+          "fail": 0.0085,
+          "insufficient": 0.6825
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.328,
+          "fail": 0.0115,
+          "insufficient": 0.6605
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.328,
+          "fail": 0.0075,
+          "insufficient": 0.6645
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.328,
+          "fail": 0.0035,
+          "insufficient": 0.6685
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.398,
+          "fail": 0.0085,
+          "insufficient": 0.5935
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.398,
+          "fail": 0.0065,
+          "insufficient": 0.5955
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.398,
+          "fail": 0.004,
+          "insufficient": 0.598
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.295,
+          "fail": 0.009,
+          "insufficient": 0.696
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.295,
+          "fail": 0.0045,
+          "insufficient": 0.7005
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.295,
+          "fail": 0.0015,
+          "insufficient": 0.7035
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.3155,
+          "fail": 0.008,
+          "insufficient": 0.6765
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.3155,
+          "fail": 0.004,
+          "insufficient": 0.6805
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.3155,
+          "fail": 0.002,
+          "insufficient": 0.6825
+        }
+      ],
+      "dGiven3": {
+        "n": 757,
+        "p10": 0.05503071971716813,
+        "median": 0.15122226579182785
+      }
+    },
+    {
+      "triggerShare": 0.2,
+      "delta": 0,
+      "episodes60": {
+        "median": 4,
+        "p10": 3,
+        "p90": 6
+      },
+      "episodes96": {
+        "median": 7,
+        "p10": 5,
+        "p90": 9
+      },
+      "controls60": {
+        "median": 3
+      },
+      "controls96": {
+        "median": 5
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.0125,
+          "fail": 0.417,
+          "insufficient": 0.5705
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.0125,
+          "fail": 0.24,
+          "insufficient": 0.7475
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.0125,
+          "fail": 0.151,
+          "insufficient": 0.8365
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.009,
+          "fail": 0.2375,
+          "insufficient": 0.7535
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.009,
+          "fail": 0.1325,
+          "insufficient": 0.8585
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.009,
+          "fail": 0.0715,
+          "insufficient": 0.9195
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.013,
+          "fail": 0.408,
+          "insufficient": 0.579
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.013,
+          "fail": 0.2365,
+          "insufficient": 0.7505
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.013,
+          "fail": 0.1475,
+          "insufficient": 0.8395
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0095,
+          "fail": 0.2315,
+          "insufficient": 0.759
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0095,
+          "fail": 0.13,
+          "insufficient": 0.8605
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0095,
+          "fail": 0.0695,
+          "insufficient": 0.921
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.016,
+          "fail": 0.395,
+          "insufficient": 0.589
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.016,
+          "fail": 0.223,
+          "insufficient": 0.761
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.016,
+          "fail": 0.1365,
+          "insufficient": 0.8475
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0095,
+          "fail": 0.222,
+          "insufficient": 0.7685
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0095,
+          "fail": 0.125,
+          "insufficient": 0.8655
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0095,
+          "fail": 0.065,
+          "insufficient": 0.9255
+        }
+      ],
+      "dGiven3": {
+        "n": 1039,
+        "p10": -0.07650443906209543,
+        "median": 0.0010865827909443866
+      }
+    },
+    {
+      "triggerShare": 0.2,
+      "delta": 0.05,
+      "episodes60": {
+        "median": 5,
+        "p10": 3,
+        "p90": 6
+      },
+      "episodes96": {
+        "median": 7,
+        "p10": 5,
+        "p90": 9
+      },
+      "controls60": {
+        "median": 3
+      },
+      "controls96": {
+        "median": 5
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.0815,
+          "fail": 0.1905,
+          "insufficient": 0.728
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.0815,
+          "fail": 0.0935,
+          "insufficient": 0.825
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.0815,
+          "fail": 0.064,
+          "insufficient": 0.8545
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.069,
+          "fail": 0.0955,
+          "insufficient": 0.8355
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.069,
+          "fail": 0.046,
+          "insufficient": 0.885
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.069,
+          "fail": 0.03,
+          "insufficient": 0.901
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.086,
+          "fail": 0.188,
+          "insufficient": 0.726
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.086,
+          "fail": 0.0885,
+          "insufficient": 0.8255
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.086,
+          "fail": 0.0595,
+          "insufficient": 0.8545
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0715,
+          "fail": 0.093,
+          "insufficient": 0.8355
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0715,
+          "fail": 0.0425,
+          "insufficient": 0.886
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0715,
+          "fail": 0.027,
+          "insufficient": 0.9015
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.103,
+          "fail": 0.1755,
+          "insufficient": 0.7215
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.103,
+          "fail": 0.076,
+          "insufficient": 0.821
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.103,
+          "fail": 0.0495,
+          "insufficient": 0.8475
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.0745,
+          "fail": 0.087,
+          "insufficient": 0.8385
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.0745,
+          "fail": 0.037,
+          "insufficient": 0.8885
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.0745,
+          "fail": 0.0235,
+          "insufficient": 0.902
+        }
+      ],
+      "dGiven3": {
+        "n": 1011,
+        "p10": -0.039111134294571026,
+        "median": 0.0526864528589772
+      }
+    },
+    {
+      "triggerShare": 0.2,
+      "delta": 0.1,
+      "episodes60": {
+        "median": 4,
+        "p10": 3,
+        "p90": 6
+      },
+      "episodes96": {
+        "median": 7,
+        "p10": 5,
+        "p90": 9
+      },
+      "controls60": {
+        "median": 3
+      },
+      "controls96": {
+        "median": 4
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.1765,
+          "fail": 0.0615,
+          "insufficient": 0.762
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.1765,
+          "fail": 0.026,
+          "insufficient": 0.7975
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.1765,
+          "fail": 0.0155,
+          "insufficient": 0.808
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.1655,
+          "fail": 0.028,
+          "insufficient": 0.8065
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.1655,
+          "fail": 0.0085,
+          "insufficient": 0.826
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.1655,
+          "fail": 0.006,
+          "insufficient": 0.8285
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.202,
+          "fail": 0.0565,
+          "insufficient": 0.7415
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.202,
+          "fail": 0.024,
+          "insufficient": 0.774
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.202,
+          "fail": 0.0145,
+          "insufficient": 0.7835
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.1835,
+          "fail": 0.024,
+          "insufficient": 0.7925
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.1835,
+          "fail": 0.008,
+          "insufficient": 0.8085
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.1835,
+          "fail": 0.006,
+          "insufficient": 0.8105
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.248,
+          "fail": 0.051,
+          "insufficient": 0.701
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.248,
+          "fail": 0.0215,
+          "insufficient": 0.7305
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.248,
+          "fail": 0.0125,
+          "insufficient": 0.7395
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.191,
+          "fail": 0.0175,
+          "insufficient": 0.7915
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.191,
+          "fail": 0.0065,
+          "insufficient": 0.8025
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.191,
+          "fail": 0.005,
+          "insufficient": 0.804
+        }
+      ],
+      "dGiven3": {
+        "n": 1021,
+        "p10": 0.014066764181784049,
+        "median": 0.1025687781205105
+      }
+    },
+    {
+      "triggerShare": 0.2,
+      "delta": 0.15,
+      "episodes60": {
+        "median": 4,
+        "p10": 3,
+        "p90": 6
+      },
+      "episodes96": {
+        "median": 7,
+        "p10": 5,
+        "p90": 9
+      },
+      "controls60": {
+        "median": 3
+      },
+      "controls96": {
+        "median": 4
+      },
+      "designs": [
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.327,
+          "fail": 0.0215,
+          "insufficient": 0.6515
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.327,
+          "fail": 0.01,
+          "insufficient": 0.663
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.327,
+          "fail": 0.006,
+          "insufficient": 0.667
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.276,
+          "fail": 0.006,
+          "insufficient": 0.718
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.276,
+          "fail": 0.0025,
+          "insufficient": 0.7215
+        },
+        {
+          "minEpisodes": 2,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.276,
+          "fail": 0.0015,
+          "insufficient": 0.7225
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.363,
+          "fail": 0.0195,
+          "insufficient": 0.6175
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.363,
+          "fail": 0.01,
+          "insufficient": 0.627
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.363,
+          "fail": 0.006,
+          "insufficient": 0.631
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.2985,
+          "fail": 0.006,
+          "insufficient": 0.6955
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.2985,
+          "fail": 0.0025,
+          "insufficient": 0.699
+        },
+        {
+          "minEpisodes": 3,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.2985,
+          "fail": 0.0015,
+          "insufficient": 0.7
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": 0,
+          "pass": 0.426,
+          "fail": 0.015,
+          "insufficient": 0.559
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.03,
+          "pass": 0.426,
+          "fail": 0.008,
+          "insufficient": 0.566
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 3,
+          "failBelow": -0.05,
+          "pass": 0.426,
+          "fail": 0.0045,
+          "insufficient": 0.5695
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": 0,
+          "pass": 0.3105,
+          "fail": 0.004,
+          "insufficient": 0.6855
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.03,
+          "pass": 0.3105,
+          "fail": 0.0015,
+          "insufficient": 0.688
+        },
+        {
+          "minEpisodes": 4,
+          "minControls": 5,
+          "failBelow": -0.05,
+          "pass": 0.3105,
+          "fail": 0.001,
+          "insufficient": 0.6885
+        }
+      ],
+      "dGiven3": {
+        "n": 1018,
+        "p10": 0.05611698605575379,
+        "median": 0.15293365422280863
+      }
+    }
+  ]
+}
