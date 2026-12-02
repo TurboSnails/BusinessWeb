@@ -4,6 +4,7 @@ import { LeadText, Page, Segmented } from '../components/ui'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import VerdictBar from '../features/combined-strategy/VerdictBar'
 import LegacyMarketView from '../features/macro-posture/composite/LegacyMarketView'
+import ThreeMarketVotesSection from '../features/macro-posture/ThreeMarketVotesCard'
 import UsCompositeView from '../features/macro-posture/composite/UsCompositeView'
 import { invalidateCompositeCache, useCompositePosture } from '../features/macro-posture/composite/load'
 import { useMacroPostureData } from '../features/macro-posture/data'
@@ -14,12 +15,12 @@ import '../styles/macro-posture.css'
 export const MACRO_POSTURE_LEAD =
   '参考九位宏观投资人的公开方法提炼的可回测综合指标。规则先验设定并公开回测，描述风险状态与仓位档位，不构成买卖建议。'
 
-/** A股 / 港股仍用观察版导语 */
+/** A股 / 港股：宏观指标仍是观察版；顶部另有 L-117 研究规则的仓位读数 */
 export const MACRO_POSTURE_LEAD_LEGACY =
-  '按公开宏观读数归纳当前经济周期与股票攻守位置。四个子指数是本站口径，仅作观察、未经回测，不构成买卖建议。'
+  '最上面是研究规则 L-117 的仓位读数：历史检验没被推翻，但不进综合策略。其下按公开宏观读数归纳当前经济周期与股票攻守位置，四个子指数是本站口径，仅作观察、未经回测。都不构成买卖建议。'
 
 export const MACRO_POSTURE_FOOTER =
-  '参考九位宏观投资人的公开方法，提炼成可回测的规则；九位中只有一位给过可机械执行的规则，其余为本站按其方法选取的指标。综合指标规则公开、可回测；A 股与港股仍为观察版。读数来自公开数据源。不构成买卖建议。'
+  '参考九位宏观投资人的公开方法，提炼成可回测的规则；九位中只有一位给过可机械执行的规则，其余为本站按其方法选取的指标。综合指标规则公开、可回测；A 股与港股的宏观指标仍为观察版，另附研究规则 L-117 的四票仓位读数（历史未证伪，不进综合策略）。读数来自公开数据源。不构成买卖建议。'
 
 const MARKETS: Array<{ id: Market; label: string }> = [
   { id: 'us', label: '美国' },
@@ -94,12 +95,15 @@ export default function MacroPosture(): JSX.Element {
       {market === 'us' ? (
         <UsCompositeView state={composite} onRetry={retryComposite} />
       ) : (
-        <LegacyMarketView
-          market={market}
-          view={legacyView}
-          status={legacy.status === 'ready' ? 'ready' : legacy.status}
-          onRetry={retryLegacy}
-        />
+        <>
+          <ThreeMarketVotesSection market={market} />
+          <LegacyMarketView
+            market={market}
+            view={legacyView}
+            status={legacy.status === 'ready' ? 'ready' : legacy.status}
+            onRetry={retryLegacy}
+          />
+        </>
       )}
 
       <footer className="mp-footer" role="note">

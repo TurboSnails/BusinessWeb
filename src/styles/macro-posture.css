@@ -1156,6 +1156,97 @@
 .mp-review__conditions dt { color: var(--text-primary); font-weight: 600; }
 .mp-review__conditions dd { margin: 0; }
 
+/* —— A/港股：L-117 三地分仓位读数卡（复用 .mp-review 外框） —— */
+.mp-votes { min-width: 0; overflow-wrap: anywhere; }
+
+.mp-votes__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.mp-votes__tags .ui-badge { white-space: normal; }
+
+.mp-votes__lead,
+.mp-votes__share-detail,
+.mp-votes__note {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  font-size: 0.9rem;
+}
+
+.mp-votes__note { font-size: 0.85rem; }
+.mp-votes__note:last-child { margin-bottom: 0; }
+
+.mp-votes__share {
+  margin: 12px 0 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mp-votes__share-line {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.mp-votes__share-value {
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-votes__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px 16px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.mp-votes__item {
+  min-width: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.mp-votes__item-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 4px;
+}
+
+.mp-votes__item-label { font-weight: 600; color: var(--text-primary); font-size: 0.92rem; }
+
+.mp-votes__state { flex: 0 0 auto; font-weight: 650; font-size: 0.9rem; }
+.mp-votes__state.is-good { color: var(--down-ink, var(--text-primary)); }
+.mp-votes__state.is-bad { color: var(--up-ink, var(--text-primary)); }
+.mp-votes__state.is-unknown { color: var(--text-tertiary, var(--text-secondary)); }
+
+.mp-votes__item-detail {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  font-size: 0.86rem;
+}
+
+.mp-votes__retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink, var(--accent));
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .mp-indices { margin: 0 0 32px; }
 
 .mp-indices__title {

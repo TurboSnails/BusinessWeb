@@ -39,6 +39,10 @@ vi.mock('../features/macro-posture/composite/candidates', () => ({
   useCandidates: vi.fn(),
 }))
 
+vi.mock('../features/macro-posture/threeMarketVotesLoad', () => ({
+  useThreeMarketVotes: vi.fn(),
+}))
+
 vi.mock('../features/macro-masters/readings', () => ({
   useReadings: vi.fn(() => ({ state: 'error', message: 'mock' })),
 }))
@@ -81,11 +85,16 @@ import { useMacroPostureData } from '../features/macro-posture/data'
 import { buildMacroView } from '../features/macro-posture/model'
 import { useCompositePosture } from '../features/macro-posture/composite/load'
 import { useCandidates } from '../features/macro-posture/composite/candidates'
+import { useThreeMarketVotes } from '../features/macro-posture/threeMarketVotesLoad'
+import { threeMarketVotesFixture } from '../features/macro-posture/threeMarketVotes.fixture'
+import { parseThreeMarketVotes } from '../features/macro-posture/threeMarketVotes'
+import { datasetPayload } from '../utils/datasetEnvelope'
 
 const mockedLegacy = vi.mocked(useMacroPostureData)
 const mockedBuild = vi.mocked(buildMacroView)
 const mockedComposite = vi.mocked(useCompositePosture)
 const mockedCandidates = vi.mocked(useCandidates)
+const mockedVotes = vi.mocked(useThreeMarketVotes)
 
 afterEach(() => {
   cleanup()
@@ -186,6 +195,11 @@ function renderPage(
   mockedComposite.mockReturnValue(composite)
   mockedLegacy.mockReturnValue({ ...legacy, retry: vi.fn() } as ReturnType<typeof useMacroPostureData>)
   mockedCandidates.mockReturnValue(candidates)
+  mockedVotes.mockReturnValue({
+    status: 'ready',
+    data: parseThreeMarketVotes(datasetPayload(threeMarketVotesFixture())),
+    retry: vi.fn(),
+  })
   mockedBuild.mockImplementation((m: Market) => viewFor(m, m === 'cn' ? '偏防守' : '进攻候选'))
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -284,6 +298,23 @@ describe('MacroPosture 综合指标视图', () => {
     expect(screen.getByText(/备选指标 · A股/)).toBeTruthy()
     expect(screen.queryByTestId('mp-tier-name')).toBeNull()
     expect(screen.getByText(/失效源：PBOC/)).toBeTruthy()
+  })
+
+  it('A股 顶部显示 L-117 三地分仓位读数卡，建议 75%，旧视图仍在下面', () => {
+    renderPage('/invest/macro-posture?market=cn')
+    const card = screen.getByTestId('mp-three-market-votes')
+    expect(within(card).getByTestId('mp-votes-share').textContent).toBe('75%')
+    expect(card.textContent).toContain('研究规则「历史未证伪」')
+    expect(card.textContent).toContain('不进综合策略')
+    const posture = screen.getByText('股票攻守').closest('article')!
+    expect(card.compareDocumentPosition(posture) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(MACRO_POSTURE_LEAD_LEGACY).toContain('L-117')
+    expect(MACRO_POSTURE_FOOTER).toContain('L-117')
+  })
+
+  it('美国页签不显示三地分仓位读数卡', () => {
+    renderPage()
+    expect(screen.queryByTestId('mp-three-market-votes')).toBeNull()
   })
 
   it('港股导语用观察版口径', () => {
