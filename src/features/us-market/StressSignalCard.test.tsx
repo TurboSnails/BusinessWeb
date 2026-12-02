@@ -130,6 +130,36 @@ describe('StressSignalCard', () => {
     expect(within(details).getByText('商业票据与国债利差').closest('li')!.textContent).toContain('今天上升')
   })
 
+  it('分项明细默认折叠：每项写 10 日前 → 现在、标准化变化与门槛、为什么算压力；按类别分组，说明 41 / 23 / 21 / 28', () => {
+    const data = sample()
+    data.rule = { threshold: 0.4, components: 23, delta: 0.5 }
+    data.components = [
+      { id: 'R11', name: '黄金波动', status: 'ok', hit: true, lastObs: '2026-11-27', v: 34.6552, v10: 24.719, z: 2.54, dz: 1.39 },
+      { id: 'R1', name: 'VIX', status: 'ok', hit: false, lastObs: '2026-11-27', v: 19.26, v10: 22.91, z: -0.02, dz: -0.48 },
+      { id: 'C1', name: 'Baa 与国债利差', status: 'ok', hit: false, lastObs: '2026-11-20', v: 1.56, v10: 1.5, z: -0.98, dz: 0.09 },
+      { id: 'F1', name: 'TED 利差', status: 'missing', hit: false, lastObs: '2022-01-21', v: null, v10: null, z: null, dz: null },
+    ]
+    view({ data })
+    const region = screen.getByRole('region', { name: '美银临界压力信号（复刻）' })
+    const details = within(region).getByText(/4 个分项怎么变：1 项明显上升 · 2 项没到门槛 · 1 项暂缺/).closest('details')!
+    expect(details.open).toBe(false)
+    expect(details.textContent).toContain('今天是 8 ÷ 21 = 38%')
+    const vol = within(details).getByRole('region', { name: '波动分项' })
+    const rows = Array.from(vol.querySelectorAll('li'))
+    expect(rows.map(li => li.querySelector('.us-stress__map-name')!.textContent)).toEqual(['黄金波动', 'VIX']) // 按变化从大到小
+    expect(rows[0].textContent).toMatch(/10 日前 24\.7 → 现在 34\.7 %/)
+    expect(rows[0].textContent).toMatch(/明显上升.*标准化变化 \+1\.39，超过 \+0\.5 算一票 · 现在高于常态 2\.5 个标准差/)
+    expect(rows[1].textContent).toMatch(/回落.*标准化变化 −0\.48，还差 0\.98 才算一票 · 现在接近常态/)
+    expect(rows[1].textContent).toContain('大家愿意花更多钱买保护')
+    const credit = within(details).getByRole('region', { name: '信用分项' })
+    expect(credit.textContent).toMatch(/10 日前 1\.50 → 现在 1\.56 个百分点（读数截至 2026-11-20）/)
+    expect(within(details).getByRole('region', { name: '资金市场分项' }).textContent).toMatch(/暂缺.*最后一笔读数在 2022-01-21/)
+    expect(details.textContent).toMatch(/今天上升的分项集中在：波动 1\/2；信用都没有上升。压力还停在价格波动和避险层面/)
+    const counts = within(details).getByRole('region', { name: '分项个数说明' }).textContent!
+    expect(counts).toMatch(/41：美银自己的/)
+    expect(counts).toMatch(/21：今天有读数/)
+  })
+
   it('41 项对照数据：三类 29 / 8 / 4，ids 都是载荷里的分项 id，拿不到的都写了原因', () => {
     expect(BOFA_COUNTS).toEqual({ total: 41, replicated: 19, added: 5, unavailable: 17, implied: 6 })
     expect(BOFA_ITEMS.filter(i => i.group === 'risk').length).toBe(29)

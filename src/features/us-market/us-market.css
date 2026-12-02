@@ -546,3 +546,17 @@
 .us-stress__tag[data-status="added"] { color: var(--lean-offense); border-color: currentColor; }
 .us-stress__tag[data-status="hit"] { color: var(--lean-defense); border-color: currentColor; font-weight: 650; }
 .us-stress__map-item[data-status="unavailable"] .us-stress__map-name { color: var(--text-secondary); }
+/* 分项明细（每项今天的读数、10 日标准化变化与门槛） */
+.us-stress__moves-how p { margin: 0 0 .45rem; }
+.us-stress__move { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .6rem; padding: .4rem .55rem; border-radius: var(--radius-sm, 6px); background: var(--bg-primary); font-size: .82rem; line-height: 1.45; min-width: 0; }
+.us-stress__move[data-move="hit"] { box-shadow: inset 3px 0 0 var(--lean-defense); }
+.us-stress__move[data-move="missing"] .us-stress__map-name { color: var(--text-secondary); }
+.us-stress__move-value, .us-stress__move-delta { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.us-stress__move-delta { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .55rem; }
+.us-stress__dbar { flex: 0 0 7.5rem; width: 7.5rem; height: .5rem; }
+.us-stress__dbar-track { fill: var(--border-subtle); }
+.us-stress__dbar-fill { fill: var(--text-secondary); opacity: .55; }
+.us-stress__dbar-fill[data-hit="true"] { fill: var(--lean-defense); opacity: 1; }
+.us-stress__dbar-zero { fill: var(--text-secondary); }
+.us-stress__dbar-mark { fill: var(--lean-defense); }
+.us-stress__map-group .us-stress__count-list { display: grid; gap: .3rem; margin: 0; padding-left: 1.1rem; list-style: disc; font-size: .82rem; line-height: 1.5; }

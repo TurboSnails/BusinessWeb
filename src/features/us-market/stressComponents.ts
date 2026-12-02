@@ -99,3 +99,54 @@ export const BOFA_COUNTS = {
   unavailable: BOFA_ITEMS.filter(i => i.status === 'unavailable').length,
   implied: BOFA_ITEMS.filter(i => i.implied).length,
 }
+
+// ---------------------------------------------------------------- 原版 23 项的读数说明（页面「分项明细」折叠区）
+
+export type MoveGroup = 'vol' | 'credit' | 'funding' | 'hedge' | 'flow'
+export const MOVE_GROUP_LABEL: Record<MoveGroup, { name: string; hint: string }> = {
+  vol: { name: '波动', hint: '价格摆动有多剧烈' },
+  credit: { name: '信用', hint: '借钱给企业要多少补偿' },
+  funding: { name: '资金市场', hint: '短期借钱贵不贵' },
+  hedge: { name: '避险与对冲', hint: '有没有人在抢保护、往安全货币躲' },
+  flow: { name: '资金流向', hint: '钱有没有撤到货币基金' },
+}
+
+export interface ComponentMeta {
+  group: MoveGroup
+  /** 读数单位（跟在数字后面） */
+  unit: string
+  digits: number
+  /** 读数是什么 */
+  what: string
+  /** 为什么它变大说明压力变大 */
+  why: string
+}
+
+const VOL = (what: string): ComponentMeta => ({ group: 'vol', unit: '%', digits: 1, what: `${what}过去 21 个交易日日涨跌幅的波动（年化）`, why: '价格摆动变大，说明市场分歧和恐慌在升温' })
+
+/** 键为 payload components 的 id（scripts/lib/stress-signal.mjs COMPONENTS）；所有分项都已统一成「越大压力越大」 */
+export const COMPONENT_META: Record<string, ComponentMeta> = {
+  R1: { group: 'vol', unit: '点', digits: 1, what: '标普 500 期权隐含的未来 30 天波动', why: '大家愿意花更多钱买保护，说明怕跌' },
+  R2: VOL('日经 225 '),
+  R3: VOL('恒生指数 '),
+  R4: VOL('富时 100 '),
+  R5: VOL('德国 DAX '),
+  R6: { group: 'vol', unit: '个基点', digits: 1, what: '美债 10 年收益率每日变动的波动（21 日）', why: '利率上蹿下跳，债市定价不稳，会传到所有资产' },
+  R7: VOL('美元兑日元'),
+  R8: VOL('欧元兑美元'),
+  R9: VOL('英镑兑美元'),
+  R10: VOL('WTI 原油'),
+  R11: VOL('黄金期货'),
+  R12: VOL('铜期货'),
+  R13: VOL('新兴市场股票 ETF（EEM）'),
+  C1: { group: 'credit', unit: '个百分点', digits: 2, what: 'Baa 级公司债收益率减 10 年国债', why: '利差变宽，说明投资者要更多补偿才肯借钱给企业' },
+  C2: { group: 'credit', unit: '个百分点', digits: 2, what: 'Baa 级减 Aaa 级公司债收益率', why: '差的公司比好的公司多付的利息变多，说明违约担心上升' },
+  C3: { group: 'credit', unit: '%', digits: 2, what: '高收益债基相对中期国债基离一年高点的回撤', why: '回撤加深，说明垃圾债在被抛售' },
+  F1: { group: 'funding', unit: '个百分点', digits: 2, what: '3 个月 Libor 减 3 个月国债（2022-01 停发）', why: '银行之间互相借钱要的风险溢价' },
+  F2: { group: 'funding', unit: '个百分点', digits: 2, what: '3 个月金融商业票据减 3 个月国债', why: '金融机构短期融资变贵，资金面在收紧' },
+  F3: { group: 'funding', unit: '个百分点', digits: 2, what: '联邦基金利率减 3 个月国债', why: '资金抢购短期国债避险时，国债收益率被压低、利差变宽' },
+  S1: { group: 'hedge', unit: '点', digits: 1, what: 'CBOE SKEW：标普深度虚值看跌期权相对贵的程度', why: '有人在买「大跌保险」，尾部担心上升' },
+  S2: { group: 'hedge', unit: '', digits: 3, what: 'VIX ÷ 3 个月 VIX', why: '比值上升（尤其超过 1），说明眼前的恐慌高于远期' },
+  S3: { group: 'hedge', unit: '%', digits: 2, what: '澳元兑日元 21 日跌幅（正数为下跌）', why: '资金撤出高息货币、回流日元避险' },
+  W1: { group: 'flow', unit: '%', digits: 2, what: '零售货币基金规模 4 周变化', why: '钱涌进货币基金，说明在躲风险' },
+}

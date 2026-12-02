@@ -525,6 +525,11 @@ export function buildPayload({ res, previous = null, sources = [], generatedAt }
     status: c.series === null ? 'failed' : Number.isFinite(res.z[k][last]) && Number.isFinite(res.z[k][last - LOOKBACK]) ? 'ok' : 'missing',
     lastObs: c.series?.d.at(-1) ?? null,
     hit: Boolean(res.hit[k][last]),
+    // 明细（页面折叠区）：原始读数今天与 10 个主轴交易日前、标准化读数 z 与其 10 日变化（> DELTA 算上升）
+    v: round(res.cols?.[k]?.[last], 4),
+    v10: round(res.cols?.[k]?.[last - LOOKBACK], 4),
+    z: round(res.z[k][last], 2),
+    dz: round(res.z[k][last] - res.z[k][last - LOOKBACK], 2),
   }))
   const ofr = res.ofr
     ? {

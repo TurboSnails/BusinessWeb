@@ -170,6 +170,16 @@ test('载荷：最新读数、上次触发、近一年读数与外壳（来源�
   assert.equal(payload.latest.on, false)
   assert.deepEqual(payload.lastTrigger, { date: '2026-10-15', start: '2026-10-15', share: 0.45 })
   assert.equal(payload.recent.length, 260)
+  // 分项明细：没有原始列时读数为 null，z 与 10 日变化照常给
+  assert.deepEqual(['v', 'v10', 'z', 'dz'].map(f => payload.components[0][f]), [null, null, 0, 0])
+  const last = res.axis.length - 1
+  const cols = res.components.map(() => new Float64Array(res.axis.length).fill(20))
+  cols[0][last] = 25.123456
+  const z = res.z.map(col => col.slice())
+  z[0][last] = 1.2345
+  z[0][last - 10] = 0.5
+  const withCols = buildPayload({ res: { ...res, cols, z }, generatedAt: '2026-12-01T00:00:00.000Z' })
+  assert.deepEqual(['v', 'v10', 'z', 'dz'].map(f => withCols.components[0][f]), [25.1235, 20, 1.23, 0.73])
   assert.deepEqual(payload.episodes, [['2026-10-15', res.axis[res.axis.indexOf('2026-10-15') + 9]]])
   const env = envelopeFor('public/data/stress-signal.json', payload)
   assert.deepEqual([env.asOf, env.calendar, env.frequency, env.expectedLagDays, env.status], [res.axis.at(-1), 'us', 'daily', 3, 'complete'])
@@ -295,7 +305,10 @@ function fixtureSrc({ withV2 = false } = {}) {
 /** 冻结提交 19a080528 的 v1 代码对 fixtureSrc() 的 buildPayload 输出（JSON.stringify）的 sha256：v1 逐字节不变 */
 const V1_GOLDEN_SHA256 = '357757a11f9fab0a5f65ab69944cbf67723bd2052b7a261e05f21c1ecbc27483'
 const v1Payload = src => buildPayload({ res: computeStressSignal(src), previous: null, sources: [], generatedAt: '2026-12-01T00:00:00.000Z' })
-const sha = obj => createHash('sha256').update(JSON.stringify(obj)).digest('hex')
+/** 冻结比对只看原有字段：分项明细（v、v10、z、dz，页面折叠区用）是后加的，先剥掉再算哈希 */
+const DETAIL_FIELDS = ['v', 'v10', 'z', 'dz']
+const frozenView = obj => (obj?.components ? { ...obj, components: obj.components.map(c => Object.fromEntries(Object.entries(c).filter(([k]) => !DETAIL_FIELDS.includes(k)))) } : obj)
+const sha = obj => createHash('sha256').update(JSON.stringify(frozenView(obj))).digest('hex')
 
 test('v2 不动 v1：固定输入上 v1 载荷与冻结版本逐字节相同；有没有 v2 来源都一样', () => {
   assert.equal(sha(v1Payload(fixtureSrc())), V1_GOLDEN_SHA256)

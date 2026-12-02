@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Segmented } from '../../components/ui/PageTabs'
 import StressChart, { type StressRow } from './StressChart'
+import StressComponentMoves from './StressComponentMoves'
 import { STRESS_SIGNAL } from '../macro/indicatorRegistry'
 import { BOFA_COUNTS, BOFA_ITEMS, EXTRA_PROXIES, GROUP_LABEL, REASON_LABEL, STATUS_LABEL, type BofaGroup, type BofaItem } from './stressComponents'
 import { datasetErrorText, isAbortError, loadDataset } from '../../utils/dataJson'
@@ -11,7 +12,7 @@ import '../macro/macro.css'
 /** public/data/stress-signal.json 载荷（scripts/lib/stress-signal.mjs buildPayload） */
 export interface StressSignalData {
   since: string
-  rule: { threshold: number; components: number }
+  rule: { threshold: number; components: number; delta?: number }
   latest: {
     date: string
     share: number | null
@@ -37,7 +38,17 @@ export interface StressSignalData {
   v2?: StressSignalV2 | null
 }
 
-export interface StressComponentState { id: string; name: string; status: 'ok' | 'missing' | 'failed'; hit: boolean; implied?: boolean | null; impliedLabel?: string | null }
+export interface StressComponentState {
+  id: string; name: string; status: 'ok' | 'missing' | 'failed'; hit: boolean; implied?: boolean | null; impliedLabel?: string | null
+  /** 最后一笔原始读数的日期 */
+  lastObs?: string | null
+  /** 原始读数：今天与 10 个交易日前（v1 新文件才有） */
+  v?: number | null
+  v10?: number | null
+  /** 标准化读数（相对 1988 年以来常态的标准差数）与其 10 日变化，变化 > rule.delta 算上升 */
+  z?: number | null
+  dz?: number | null
+}
 
 /** 扩充版：v1 23 项 + 欧元区与日元 5 项，波动分项有隐含波动时改用隐含波动 */
 export interface StressSignalV2 {
@@ -234,6 +245,8 @@ export function StressSignalView({ data, freshness = null, error = null }: { dat
         {latest.hitNames.length ? <ul>{latest.hitNames.map(name => <li key={name}>{name}</li>)}</ul> : '无'}
         {latest.missingNames.length > 0 && <span className="us-market__muted">（暂缺 {latest.missingNames.join('、')}，不计入）</span>}
       </div>
+
+      <StressComponentMoves data={data} />
 
       <div className="us-stress__chart-head">
         <h4>走势与历次触发</h4>
