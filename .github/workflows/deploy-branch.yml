@@ -1,0 +1,61 @@
+name: Sync deploy branch for Vercel
+
+# Vercel 生产分支改为 deploy 后：main 推送不再触发 Vercel 部署（vercel.json git.deploymentEnabled）。
+# 本工作流决定何时把 main 头快进推到 deploy。
+# 注意：用 GITHUB_TOKEN 推送不会触发其他 GitHub Actions 工作流，但 Vercel 的 GitHub App
+# 仍会收到 push webhook，因此推到 deploy 会照常创建 Vercel 部署（这正是预期）。
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 只改数据被节流跳过后的补推；GitHub 排程常迟到，没关系。
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '忽略数据间隔，立即把 main 推到 deploy'
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-branch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Fetch deploy ref (if any)
+        run: git fetch origin deploy:refs/remotes/origin/deploy 2>/dev/null || echo "origin/deploy 尚不存在"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Decide whether to push deploy
+        id: decide
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+          DATA_MIN_INTERVAL_MINUTES: ${{ vars.DATA_MIN_INTERVAL_MINUTES }}
+        run: node scripts/deploy-branch-sync.mjs
+
+      - name: Push main tip to deploy (fast-forward only)
+        if: steps.decide.outputs.should_push == 'true'
+        run: |
+          set -euo pipefail
+          sha="${{ steps.decide.outputs.main_sha }}"
+          if [ -z "$sha" ]; then
+            sha="$(git rev-parse HEAD)"
+          fi
+          echo "git push origin ${sha}:refs/heads/deploy"
+          # 用 SHA 而不是 main，避免运行期间 main 又前进造成竞态；非快进则 push 失败退出。
+          git push origin "${sha}:refs/heads/deploy"

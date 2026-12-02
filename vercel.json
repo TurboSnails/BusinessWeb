@@ -4,6 +4,12 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "ignoreCommand": "bash scripts/vercel-ignore-build.sh",
+  "git": {
+    "deploymentEnabled": {
+      "*": false,
+      "deploy": true
+    }
+  },
   "redirects": [
     {
       "source": "/invest/ai-tools",

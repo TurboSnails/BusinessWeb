@@ -140,7 +140,7 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 
 ## 部署预算（2026-12-01）
 
-**约束**：Vercel 为每次推到 `main` 的提交建一次部署，Hobby 每天上限 100 次；超了以后后续提交显示「Deployment rate limited — retry in 24 hours」，站上数据与代码都停在最后一次成功部署。2026-11-24、11-29、11-30 至 12-01 都撞过。**被 Ignored Build Step（`scripts/vercel-ignore-build.sh`）取消的部署照样计数**（[Vercel 文档](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step)：canceled builds … still count towards your deployment quotas），所以 11-25 加的「只改数据且距上次部署不到 60 分钟就跳过」规则从来没省过额度，只让 Vercel 上的数据晚到下一次部署；12-01 起默认关闭（`VERCEL_SKIP_WINDOW_SECONDS` 默认 0，需要时在 Vercel 环境变量里设秒数打开），只保留「只改未被页面引用的 docs → 跳过」（省构建时间、不影响内容）。**能省额度的只有少推 `main`。**
+**约束**：Vercel Hobby 每天上限 100 次部署；超了以后后续提交显示「Deployment rate limited — retry in 24 hours」，站上数据与代码都停在最后一次成功部署。2026-11-24、11-29、11-30 至 12-01 都撞过（当时每次推 `main` 都建一次部署）。**被 Ignored Build Step（`scripts/vercel-ignore-build.sh`）取消的部署照样计数**（[Vercel 文档](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step)：canceled builds … still count towards your deployment quotas），所以 11-25 加的「只改数据且距上次部署不到 60 分钟就跳过」规则从来没省过额度；12-01 起默认关闭（`VERCEL_SKIP_WINDOW_SECONDS` 默认 0），只保留「只改未被页面引用的 docs → 跳过」（省构建时间）。**现行节流**：生产跟 `deploy` 分支，由 GitHub Actions 决定何时从 `main` 快进推上去（见下「生产部署改跟 deploy 分支」）；`main` 本身不再触发 Vercel 部署。
 
 **实测**（GitHub Deployments API 的 Production 部署数，UTC 日）：11-27 79（机器人 38／人 41）、11-28 54（10／44）、11-29 70（13／57）、11-30 96（50／46）、12-01 截至 13:00 40（27／13，另有 20 次被限流）。人手推送约占一半（每天 41–57 次，一次推送多个提交只算一次）。机器人数据提交按「北京收盘后到次日收盘前」的 24 小时窗口统计：
 
@@ -167,9 +167,16 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 
 **预计**（用上面两个工作日窗口逐条回放：闸门按提交内容判定，链路按触发它的运行与上游事件判定，排程按当天第 2、3 次兜底判定）：周五 67 → 43（闸门 −14、链路 −8、排程 −2），周一 74 → 56（闸门 −9、链路 −6、排程 −3）；周一剩下的约 20 次来自开发中的 push 重跑（`market-cycle`、`dcf-prefill`、页签脚本）。即**普通工作日机器人 ≈ 45 次、开发密集日 ≈ 55 次、周末 ≈ 13 次**，加人手推送（批量推则约 20–30 次）后低于 100。
 
-**要盯的**：一周后（约 12-08）按 `gh api 'repos/TurboSnails/BusinessWeb/deployments?environment=Production&per_page=100'` 数每天的 Production 部署，机器人应 ≤ 50；`data(...)` 提交里不应再有只改时间戳的；页签数据的到达时间与产物检查结论不应变差。若仍超：①人手推送攒批（一次推送 = 一次部署 + 一次 push 重跑）；②收窄 `market-cycle` 的 push 路径；③在 Vercel 控制台改用「部署分支」节流（见下）。
+**要盯的**：一周后（约 12-08）按 `gh api 'repos/TurboSnails/BusinessWeb/deployments?environment=Production&per_page=100'` 数每天的 Production 部署；切换到 `deploy` 分支机制后应远低于 100（数据节流默认 ≥60 分钟一次）。`data(...)` 提交里不应再有只改时间戳的；页签数据的到达时间与产物检查结论不应变差。若仍超：①人手推送攒批；②收窄 `market-cycle` 的 push 路径；③调大 `DATA_MIN_INTERVAL_MINUTES`。
 
-**彻底的办法（需要控制台，未做）**：Vercel → Settings → Git → Production Branch 改为 `deploy`，并在 `vercel.json` 加 `"git": {"deploymentEnabled": {"main": false}}`（否则 `main` 每次推送仍建 Preview 部署、照样计数）；再加一个 GitHub Actions 工作流在推到 `main` 后决定何时 `git push origin main:deploy`（改代码立刻推；只改数据时至多每 N 分钟推一次）。这样部署次数完全由仓库控制，但两站会有最多 N 分钟差异、改动是单向门，需要用户决定后再做。
+**生产部署改跟 `deploy` 分支（已采用）**：
+- **Vercel**：Production Branch = `deploy`；`vercel.json` 设 `"git": {"deploymentEnabled": {"*": false, "deploy": true}}`，`main` 及其他分支都不建部署（含 Preview），只有推到 `deploy` 才建。
+- **谁推 `deploy`**：`.github/workflows/deploy-branch.yml`，触发为 `push`→`main`、每 30 分钟 `schedule`（数据被跳过后的补推；排程迟到无妨）、`workflow_dispatch`（输入 `force=true` 可忽略间隔立即推）。
+- **规则**（`scripts/deploy-branch-sync.mjs`）：`main` 不领先 → 不推；区间内有任何非数据文件 → 立即推；只有数据（`public/data/**`、`data-raw/**`、`src/data/companyMarketSnapshot.json`、未被 `src` 引用的 `docs/**` / `*.md`，口径同 `vercel-ignore-build.sh`）→ 距 `deploy` 头提交的 committer 时间 ≥ `DATA_MIN_INTERVAL_MINUTES`（默认 60，可用仓库 Variables 或环境变量改）才推，否则跳过并打印下次最早时间。只允许快进：`deploy` 不是 `main` 祖先则失败退出、不强推。
+- **两站差距**：GitHub Pages 仍跟 `main`；Vercel 跟 `deploy`。纯数据更新最多晚约 60 分钟（再加 GitHub 排程抖动）；代码/配置改动随 `main` 推送立刻同步。
+- **强制推**：Actions →「Sync deploy branch for Vercel」→ Run workflow →勾选 force。
+- **`deploy` 尚不存在**：工作流打印提示后退出 0；首次由维护者 `git branch deploy <main头> && git push -u origin deploy`，再在 Vercel 改 Production Branch。
+- **回退**：Vercel Production Branch 改回 `main`，并删掉 `vercel.json` 里的 `git.deploymentEnabled`；可停用或删除 `deploy-branch.yml`。`GITHUB_TOKEN` 推 `deploy` 不会触发其他 Actions，但 Vercel GitHub App 仍收 webhook（预期行为）。
 
 ## Vercel Cron 准点触发（2026-11-14 新增）
 
