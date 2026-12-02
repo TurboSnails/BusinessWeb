@@ -15,6 +15,8 @@ export interface OwnSeries {
 
 export interface StressInputRow extends RiskInputRow {
   own?: OwnSeries | null;
+  /** 现金：窗口内不涨不跌 */
+  cash?: boolean;
   /** 没有自己的序列（或窗口起点前还没上市）时用来近似的资产名 */
   fallback?: string | null;
 }
@@ -86,11 +88,20 @@ export function runStressScenario(
   const covered: { name: string; assetId: RiskAssetId | null; weight: number; series: readonly number[] }[] = [];
 
   for (const r of live) {
+    if (r.cash) {
+      covered.push({ name: r.name, assetId: null, weight: r.weight, series: scenario.dates.map(() => 1) });
+      continue;
+    }
     if (r.own) {
       const series = alignOwnSeries(r.own, scenario.dates);
       if (series) {
         covered.push({ name: r.name, assetId: null, weight: r.weight, series });
         own.push(r.name);
+        continue;
+      }
+      // 有自己的价格但覆盖不到这个窗口、又没有可近似的资产（如 2014 年前的比特币）：当时无数据
+      if (!r.fallback) {
+        noData.push(r.name);
         continue;
       }
     }

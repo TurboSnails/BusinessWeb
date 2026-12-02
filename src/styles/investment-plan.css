@@ -499,6 +499,7 @@
 .investment-plan .ip-tools .ip-home-first { margin-top: 8px; }
 .investment-plan .ip-details .ip-details { margin: 12px 0; padding: 8px 12px; }
 .investment-plan .ip-holdings + .ip-themes { margin-top: 24px; }
+.investment-plan .ip-themes + .ip-owner-stress { margin-top: 24px; }
 /* 成本与盈亏表 6 列：窄屏在表内横滑，不把名称列挤成一字一行 */
 .investment-plan .ip-pnl-table { min-width: 34em; }
 @media (max-width: 480px) {

@@ -103,4 +103,14 @@ describe("个股用自己的价格", () => {
     expect(gfc.proxied).toEqual([["某只个股", "标普500"]]);
     expect(gfc.portfolioReturn!).toBeCloseTo(scenario("gfc2008").series.sp500!.at(-1)! - 1, 10);
   });
+
+  it("现金不涨不跌；有自己价格却覆盖不到、又没有近似资产的，记为当时无数据", () => {
+    const r = runStressScenario([{ name: "标普500", weight: 1 }, { name: "美元现金", weight: 1, cash: true }], hike);
+    expect(r.coverage).toBe(1);
+    expect(r.portfolioReturn!).toBeCloseTo((hike.series.sp500!.at(-1)! - 1) / 2, 10);
+    const btc = { dates: days.filter((d) => d >= "2022-03-01"), adjClose: days.filter((d) => d >= "2022-03-01").map(() => 1) };
+    const g = runStressScenario([{ name: "标普500", weight: 1 }, { name: "比特币", weight: 1, own: btc }], hike);
+    expect(g.noData).toEqual(["比特币"]);
+    expect(g.unmatched).toEqual([]);
+  });
 });

@@ -1,0 +1,79 @@
+// 历史情景压力测试：把持仓按当前金额放回过去的危机窗口。研究持仓用自己的复权收盘价（portfolio-prices），
+// 价格覆盖不到的窗口才按市场宽基近似；现金不涨不跌。「我的计划」组合视图与作者持仓共用。只读。
+import React, { useMemo } from 'react'
+import { selectStress } from '../exposure'
+import { isCashRow } from '../tracking'
+import { priceSymbolOf } from '../volatility'
+import type { PlanDocument } from '../types'
+import type { StressResult } from '../../plan/stressTest'
+import { usePriceData } from './usePriceData'
+
+const signed = (n: number | null): string => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n * 100).toFixed(1)}%`)
+
+/** 有自己价格、但价格覆盖不到这个窗口而按宽基近似的个股（全程近似的另在表下说明） */
+const stockProxied = (r: StressResult, alwaysProxied: ReadonlySet<string>): string => {
+  const list = r.proxied.filter(([name]) => !alwaysProxied.has(name)).map(([name, proxy]) => `${name}→${proxy}`)
+  return list.length ? `；没有当时的价格、按宽基近似：${list.join('、')}` : ''
+}
+
+export function StressSection({ doc, title }: { doc: PlanDocument; title?: React.ReactNode }): JSX.Element | null {
+  const symbols = useMemo(() => doc.research.map(r => priceSymbolOf(r)).filter((s): s is string => !!s), [doc.research])
+  const prices = usePriceData(symbols, symbols.length > 0)
+  const stress = selectStress(doc, row => {
+    if (isCashRow(row)) return 'cash'
+    const sym = priceSymbolOf(row)
+    return sym ? prices.book[sym] ?? null : null
+  })
+  if (!stress) return null
+  const alwaysProxied = new Set(stress.proxied.map(p => p.name))
+  title ??= <h3 className="ip-h3">如果历史重演：按当前金额放回过去的危机</h3>
+  return (
+    <div className="ip-stress">
+      {title}
+      <p className="ip-muted">
+        期初按金额买入、窗口内不再平衡；窗口事先固定，不按结果挑选。研究持仓用它自己的复权收盘价；价格覆盖不到那段时间的（当时还没上市，或价格文件从 2010 年才开始），按所在市场的宽基近似并在「数据覆盖」里注明。其他资产在窗口开始时还没有数据就不替代，只算有数据的部分。
+      </p>
+      {prices.status === 'loading' && <p className="ip-muted" role="status">正在载入个股历史价格，载入前先按宽基近似显示…</p>}
+      <div className="ip-table-wrap">
+        <table className="ip-table">
+          <thead>
+            <tr>
+              <th scope="col">情景</th>
+              <th scope="col">窗口</th>
+              <th scope="col">组合涨跌</th>
+              <th scope="col">最大回撤</th>
+              <th scope="col">数据覆盖</th>
+            </tr>
+          </thead>
+          <tbody>
+            {stress.results.map(r => (
+              <tr key={r.scenario.id}>
+                <th scope="row">{r.scenario.name}</th>
+                <td className="ip-muted">
+                  {r.scenario.start} ~ {r.scenario.end}
+                </td>
+                <td className={r.portfolioReturn == null ? undefined : r.portfolioReturn < 0 ? 'is-down' : 'is-up'}>
+                  {signed(r.portfolioReturn)}
+                </td>
+                <td>{r.maxDrawdown == null ? '—' : `−${(r.maxDrawdown * 100).toFixed(1)}%`}</td>
+                <td className="ip-muted">
+                  {r.portfolioReturn == null
+                    ? '无数据'
+                    : `${Math.round(r.coverage * 100)}%${r.own.length ? `；${r.own.length} 只用自身价格` : ''}${stockProxied(r, alwaysProxied)}${r.unmatched.length ? `；认不出：${r.unmatched.join('、')}` : ''}${r.noData.length ? `；${r.noData.join('、')}当时无数据` : ''}`}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {stress.proxied.length > 0 && (
+        <p className="ip-muted">
+          没有自己历史价格、全程近似：{stress.proxied.map(p => `${p.name}→${p.proxy}`).join('、')}。个股波动通常大于宽基，实际回撤可能更深；港股用恒生科技近似会偏重。
+        </p>
+      )}
+      <p className="ip-muted">
+        这是已发生的历史，不是预测，也不是最坏情形。个股为复权收盘价（含分红），红利、标普500、沪深300为全收益，国债指数含利息，黄金为 ETF 收盘价，恒生科技为价格指数；均未计汇率与交易成本；回撤按周采样，会略低估日内回撤。
+      </p>
+    </div>
+  )
+}

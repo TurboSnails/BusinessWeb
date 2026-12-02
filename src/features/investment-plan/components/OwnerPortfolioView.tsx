@@ -1,8 +1,9 @@
-// /invest/my-plan 顶部两块：作者写死的持仓（ownerPortfolio.ts）——「我的持仓与收益」和「仓位分布与风险」。
+// /invest/my-plan 顶部三块：作者写死的持仓（ownerPortfolio.ts）——「我的持仓与收益」「仓位分布与风险」和历史情景压力测试。
 // 对所有访客一样显示，不读本机计划；两块共用一个主题筛选：在主题表或「按主题」环形图点主题，上面的持仓表只看这个主题。
 import React, { useCallback, useMemo, useState } from 'react'
 import { ownerPlanDocument, ownerThemeCaps, ownerTiers } from '../ownerPortfolio'
 import { ModelTrackingView } from './ModelTrackingView'
+import { StressSection } from './StressSection'
 import { ThemeRiskView } from './ThemeRiskView'
 
 export function OwnerPortfolioView(): JSX.Element {
@@ -31,6 +32,16 @@ export function OwnerPortfolioView(): JSX.Element {
         <ModelTrackingView doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} />
       </section>
       <ThemeRiskView doc={doc} fixedCaps={caps} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
+      <section className="ip-owner-stress" aria-labelledby="ip-owner-stress-title">
+        <StressSection
+          doc={doc}
+          title={
+            <h2 id="ip-owner-stress-title" className="ip-h2">
+              如果历史重演：这些持仓放回过去的危机
+            </h2>
+          }
+        />
+      </section>
     </>
   )
 }

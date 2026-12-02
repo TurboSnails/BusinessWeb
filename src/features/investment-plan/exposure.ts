@@ -328,10 +328,12 @@ export type StressInputRow = {
   /** 近似用的资产名（没有自己的价格时用）；名称本身对得上资产时为 null */
   proxy: string | null
   own: OwnSeries | null
+  /** 现金行：窗口内不涨不跌 */
+  cash?: boolean
 }
 
-/** 研究持仓 → 它自己的价格序列（由调用方按价格文件提供；没有就 null） */
-export type OwnSeriesOf = (row: ResearchPosition) => OwnSeries | null
+/** 研究持仓 → 它自己的价格序列（由调用方按价格文件提供）；现金行返回 'cash'；没有就 null */
+export type OwnSeriesOf = (row: ResearchPosition) => OwnSeries | 'cash' | null
 
 /** 压力测试的输入行：名称能对上就用原名；股票类 / 研究持仓对不上时带上「市场宽基」作近似 */
 export function stressInputs(doc: PlanDocument, ownOf?: OwnSeriesOf): StressInputRow[] {
@@ -340,7 +342,12 @@ export function stressInputs(doc: PlanDocument, ownOf?: OwnSeriesOf): StressInpu
     const fen = fenOf(row.mark)
     if (fen === null || fen <= 0n) return
     const weight = Number(fen)
-    const own = research && ownOf ? ownOf(research) : null
+    const got = research && ownOf ? ownOf(research) : null
+    if (got === 'cash') {
+      rows.push({ name: row.label, weight, proxy: null, own: null, cash: true })
+      return
+    }
+    const own = got
     if (!own && matchRiskAsset(row.label)) {
       rows.push({ name: row.label, weight, proxy: null, own: null })
       return
@@ -362,7 +369,7 @@ export function stressInputs(doc: PlanDocument, ownOf?: OwnSeriesOf): StressInpu
 export function selectStress(doc: PlanDocument, ownOf?: OwnSeriesOf): { results: StressResult[]; proxied: StressInputRow[] } | null {
   const inputs = stressInputs(doc, ownOf)
   if (!inputs.length) return null
-  const results = runAllStressScenarios(inputs.map(r => ({ name: r.name, weight: r.weight, own: r.own, fallback: r.proxy })))
+  const results = runAllStressScenarios(inputs.map(r => ({ name: r.name, weight: r.weight, own: r.own, fallback: r.proxy, cash: r.cash })))
   if (results.every(r => r.portfolioReturn == null)) return null
   // 完全没有自己价格、每个窗口都靠近似的行
   return { results, proxied: inputs.filter(r => r.proxy && !r.own) }

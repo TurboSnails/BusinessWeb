@@ -1,20 +1,17 @@
-// 组合视图：币种 / 市场 / 行业敞口、持仓盈亏、历史情景压力测试。只读。
-import React, { useEffect, useMemo, useState } from 'react'
+// 组合视图：币种 / 市场 / 行业敞口、持仓盈亏、历史情景压力测试（StressSection）。只读。
+import React, { useEffect, useState } from 'react'
 import { loadDataJson } from '../../../utils/dataJson'
 import type { CompanyIndexEntry } from '../../../data/siteMap'
 import {
   CURRENCY_LABEL,
   MARKET_LABEL,
   selectExposure,
-  selectStress,
   type Bucket,
   type SectorLookup,
 } from '../exposure'
 import { fenToYuan, bpsToPercent } from '../money'
-import { priceSymbolOf } from '../volatility'
-import { usePriceData } from './usePriceData'
+import { StressSection } from './StressSection'
 import type { ExposureCurrency, ExposureMarket, PlanDocument } from '../types'
-import type { StressResult } from '../../plan/stressTest'
 
 const pctText = (bps: number): string => `${bpsToPercent(Math.round(bps / 10) * 10)}%`
 const yuanText = (fen: bigint): string => {
@@ -26,12 +23,6 @@ const signedFen = (fen: bigint | null): string => {
   const abs = fen < 0n ? -fen : fen
   return `${fen > 0n ? '+' : fen < 0n ? '−' : ''}${yuanText(abs)}`
 }
-/** 有自己价格、但价格覆盖不到这个窗口而按宽基近似的个股（全程近似的另在表下说明） */
-const stockProxied = (r: StressResult, alwaysProxied: ReadonlySet<string>): string => {
-  const list = r.proxied.filter(([name]) => !alwaysProxied.has(name)).map(([name, proxy]) => `${name}→${proxy}`)
-  return list.length ? `；没有当时的价格、按宽基近似：${list.join('、')}` : ''
-}
-const signed = (n: number | null): string => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n * 100).toFixed(1)}%`)
 
 function BucketTable<K extends string>({
   caption,
@@ -97,16 +88,6 @@ export function PortfolioView({ doc }: { doc: PlanDocument }): JSX.Element {
     }
   }, [])
   const view = selectExposure(doc, lookup)
-  // 研究持仓自己的复权收盘价（portfolio-prices）：有就用自己的走势放回危机窗口，没有才按宽基近似
-  const symbols = useMemo(() => doc.research.map(r => priceSymbolOf(r)).filter((s): s is string => !!s), [doc.research])
-  const prices = usePriceData(symbols, view.state === 'ok' && symbols.length > 0)
-  const stress = view.state === 'ok'
-    ? selectStress(doc, row => {
-      const sym = priceSymbolOf(row)
-      return sym ? prices.book[sym] ?? null : null
-    })
-    : null
-  const alwaysProxied = new Set(stress?.proxied.map(p => p.name) ?? [])
   return (
     <section className="ip-portfolio" aria-labelledby="ip-portfolio-title">
       <h2 id="ip-portfolio-title" className="ip-h2">
@@ -195,55 +176,7 @@ export function PortfolioView({ doc }: { doc: PlanDocument }): JSX.Element {
         </>
       )}
 
-      {stress && (
-        <div className="ip-stress">
-          <h3 className="ip-h3">如果历史重演：按当前金额放回过去的危机</h3>
-          <p className="ip-muted">
-            期初按金额买入、窗口内不再平衡；窗口事先固定，不按结果挑选。研究持仓用它自己的复权收盘价；价格覆盖不到那段时间的（当时还没上市，或价格文件从 2010 年才开始），按所在市场的宽基近似并在「数据覆盖」里注明。其他资产在窗口开始时还没有数据就不替代，只算有数据的部分。
-          </p>
-          {prices.status === 'loading' && <p className="ip-muted" role="status">正在载入个股历史价格，载入前先按宽基近似显示…</p>}
-          <div className="ip-table-wrap">
-            <table className="ip-table">
-              <thead>
-                <tr>
-                  <th scope="col">情景</th>
-                  <th scope="col">窗口</th>
-                  <th scope="col">组合涨跌</th>
-                  <th scope="col">最大回撤</th>
-                  <th scope="col">数据覆盖</th>
-                </tr>
-              </thead>
-              <tbody>
-                {stress.results.map(r => (
-                  <tr key={r.scenario.id}>
-                    <th scope="row">{r.scenario.name}</th>
-                    <td className="ip-muted">
-                      {r.scenario.start} ~ {r.scenario.end}
-                    </td>
-                    <td className={r.portfolioReturn == null ? undefined : r.portfolioReturn < 0 ? 'is-down' : 'is-up'}>
-                      {signed(r.portfolioReturn)}
-                    </td>
-                    <td>{r.maxDrawdown == null ? '—' : `−${(r.maxDrawdown * 100).toFixed(1)}%`}</td>
-                    <td className="ip-muted">
-                      {r.portfolioReturn == null
-                        ? '无数据'
-                        : `${Math.round(r.coverage * 100)}%${r.own.length ? `；${r.own.length} 只用自身价格` : ''}${stockProxied(r, alwaysProxied)}${r.unmatched.length ? `；认不出：${r.unmatched.join('、')}` : ''}${r.noData.length ? `；${r.noData.join('、')}当时无数据` : ''}`}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {stress.proxied.length > 0 && (
-            <p className="ip-muted">
-              没有自己历史价格、全程近似：{stress.proxied.map(p => `${p.name}→${p.proxy}`).join('、')}。个股波动通常大于宽基，实际回撤可能更深；港股用恒生科技近似会偏重。
-            </p>
-          )}
-          <p className="ip-muted">
-            这是已发生的历史，不是预测，也不是最坏情形。个股为复权收盘价（含分红），红利、标普500、沪深300为全收益，国债指数含利息，黄金为 ETF 收盘价，恒生科技为价格指数；均未计汇率与交易成本；回撤按周采样，会略低估日内回撤。
-          </p>
-        </div>
-      )}
+      {view.state === 'ok' && <StressSection doc={doc} />}
     </section>
   )
 }

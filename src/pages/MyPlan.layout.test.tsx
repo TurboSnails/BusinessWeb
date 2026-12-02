@@ -22,6 +22,7 @@ vi.mock('../utils/dataJson', async importOriginal => {
 
 const NOW = '2026-11-28T12:00:00.000Z'
 const TOOLS = '计划工具（可选）：预算、配置类别、检查日、复盘、备份'
+const STRESS = '如果历史重演：这些持仓放回过去的危机'
 const row = (id: string, label: string, code: string | null, shares: string, usd: string, tag: string): ResearchPosition => ({
   id,
   label,
@@ -74,7 +75,7 @@ afterEach(() => {
 describe('MyPlan 首页布局（作者持仓在上）', () => {
   it('没有本机计划：照样显示作者持仓、关键数字和仓位分布；新建计划在页尾折叠栏里；没有「添加 / 调整持仓」', async () => {
     renderPage()
-    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', TOOLS])
+    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, TOOLS])
     const holdings = screen.getByRole('region', { name: '我的持仓与收益' })
     const kpis = within(holdings).getByTestId('ip-kpis')
     // 起点 1000 + 4000 + 3400 + 9000 = 17400；截至 1000 + 4123.5 + 3610 + 9512.34 = 18245.84
@@ -95,7 +96,7 @@ describe('MyPlan 首页布局（作者持仓在上）', () => {
   it('有本机计划：顶部仍是作者持仓，本机计划的研究持仓不在顶部显示；计划工具折叠', async () => {
     seed({ research: [row('a', 'ZZZ 本机样例', 'MSFT', '10', '4000.00', '本机主题')] })
     renderPage()
-    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', TOOLS])
+    expect(outline()).toEqual(['我的持仓与收益', '仓位分布与风险', STRESS, TOOLS])
     await waitFor(() => expect(bodyRows()).toHaveLength(4))
     expect(holdingsTable().textContent).not.toContain('ZZZ 本机样例')
     expect(screen.getByRole('table', { name: /^按主题/ }).textContent).not.toContain('本机主题')
