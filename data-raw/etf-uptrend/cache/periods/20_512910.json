@@ -1,0 +1,59 @@
+{
+ "ths_code": "20:512910",
+ "fetched_at": "2026-12-02T17:19:21+08:00",
+ "periods": [
+  {
+   "start_day": "2026-11-27",
+   "end_day": "2026-12-01",
+   "period_rise": 5.11,
+   "period_change": 0.057,
+   "main_amount_in": 1486368,
+   "duration": 3,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-06-12",
+   "end_day": "2026-06-22",
+   "period_rise": 7.6,
+   "period_change": 0.101,
+   "main_amount_in": -749857,
+   "duration": 6,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-04-08",
+   "end_day": "2026-05-14",
+   "period_rise": 13.04,
+   "period_change": 0.161,
+   "main_amount_in": 12655245,
+   "duration": 24,
+   "has_step_signal": true,
+   "step_signal_count": 2,
+   "step_signal_dates": [
+    "2026-04-28",
+    "2026-05-14"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2025-12-19",
+   "end_day": "2026-01-12",
+   "period_rise": 5.73,
+   "period_change": 0.072,
+   "main_amount_in": -345496,
+   "duration": 15,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2025-12-29"
+   ],
+   "up_down_flag": null
+  }
+ ]
+}

@@ -7,8 +7,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-11-27",
-  "generatedAt": "2026-11-30T21:29:51.047Z",
+  "asOf": "2026-12-01",
+  "generatedAt": "2026-12-02T09:20:49.209Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -210,8 +210,66 @@
         "unique_rep": 2
       },
       "notes": []
+    },
+    {
+      "d": "2026-12-01",
+      "asof": "2026-12-01",
+      "at": "2026-12-02T17:20:48+08:00",
+      "st": "success",
+      "n": {
+        "all": 975,
+        "trend_retracement": 0,
+        "new_pool": 892,
+        "t0": 79,
+        "industry": 552,
+        "broad_index": 306,
+        "unique_rep": 249
+      },
+      "notes": []
     }
   ],
+  "run": {
+    "last_run": {
+      "run_id": "20261202T171829",
+      "started_at": "2026-12-02T17:18:29+08:00",
+      "trigger": "scheduled",
+      "status": "success",
+      "finished_at": "2026-12-02T17:20:49+08:00",
+      "collected_on": "2026-12-02",
+      "source_as_of": "2026-12-01",
+      "counts": {
+        "all": 975,
+        "trend_retracement": 0,
+        "new_pool": 892,
+        "t0": 79,
+        "industry": 552,
+        "broad_index": 306,
+        "unique_rep": 249
+      },
+      "errors": 0,
+      "message": null
+    },
+    "last_success": {
+      "run_id": "20261202T171829",
+      "started_at": "2026-12-02T17:18:29+08:00",
+      "trigger": "scheduled",
+      "status": "success",
+      "finished_at": "2026-12-02T17:20:49+08:00",
+      "collected_on": "2026-12-02",
+      "source_as_of": "2026-12-01",
+      "counts": {
+        "all": 975,
+        "trend_retracement": 0,
+        "new_pool": 892,
+        "t0": 79,
+        "industry": 552,
+        "broad_index": 306,
+        "unique_rep": 249
+      },
+      "errors": 0,
+      "message": null
+    }
+  },
   "schedule": {
     "times": [
       "23:30",
