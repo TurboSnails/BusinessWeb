@@ -106,7 +106,7 @@ BusinessWeb/
 
 ## 部署
 
-- **Vercel（主站）**：Production Branch 为 `main`，Build Command `npm run build`，Output Directory `dist`。Functions 处理 `/api/*`。完整步骤、免费额度、可选 Supabase 同步与环境变量见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
+- **Vercel（主站）**：Production Branch 为 `deploy`（2026-12-02 起；由 `.github/workflows/deploy-branch.yml` 从 `main` 自动快进，平时只推 `main`，规则见 [AGENTS.md](AGENTS.md)），Build Command `npm run build`，Output Directory `dist`。Functions 处理 `/api/*`。完整步骤、免费额度、可选 Supabase 同步与环境变量见 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 - **GitHub Pages（静态镜像）**：[.github/workflows/pages.yml](.github/workflows/pages.yml) 在推送 `main` 时测试、构建并发布；本地可用 `npm run build:pages` 验证。仓库 Settings → Pages 的来源需选 **GitHub Actions**。Pages 不运行 Functions，API 走 Vercel。
 
 站内「最近更新」只在 `/about` 展示，维护在 [src/data/siteUpdates.ts](src/data/siteUpdates.ts)：只登记已上线、用户可感知的变化，不自动导入 Git 提交。
