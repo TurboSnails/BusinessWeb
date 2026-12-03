@@ -6,7 +6,7 @@ import {
   yahooSymbol, periodFromEvent, usTime, hkTime, usDateFromRow, confirmedOf, surpriseHistory, historyAt, revenueAt, yahooFields,
   parseHkPeriod, hkPeriodLabel, parseHkexBoardMeetings, cnPeriodsForWindow, nextCnWindow, cnAppointDate, pickForecasts, forecastNotice,
   expressNotice, cnReportResult, cnConsensus, researchSummary, carryForward, fillFromPrevious, sortItems, eastmoneyAll, zoned, addDays,
-  extraCompany,
+  extraCompany, stillReportingOn,
 } from './earnings-calendar.mjs'
 
 const fixture = name => readFileSync(new URL(`./fixtures/earnings/${name}`, import.meta.url), 'utf8')
@@ -43,6 +43,13 @@ test('large US companies outside the library: library code style, Yahoo name, ne
   assert.equal(extraCompany({ symbol: '^GSPC' }, lib), null)
   assert.equal(extraCompany({ symbol: 'XIACY', company: 'Xiaomi Corporation' }, lib), null)
   assert.equal(extraCompany({ symbol: 'NTIOF', company: 'National Bank of Canada' }, lib), null)
+})
+
+test('entry missing from the Yahoo calendar is kept only with per-ticker evidence of that report date (±3 days)', () => {
+  assert.equal(stillReportingOn({ history: [{ date: '2026-12-03T11:30:00Z', epsActual: 2.1, epsEstimate: 2.0, surprisePct: 5 }] }, '2026-12-03'), true)
+  assert.equal(stillReportingOn({ history: [], calendar: { earningsDates: ['2026-12-04'] } }, '2026-12-03'), true)
+  assert.equal(stillReportingOn({ history: [], calendar: { earningsDates: ['2027-02-26'] } }, '2026-12-03'), false)
+  assert.equal(stillReportingOn(undefined, '2026-12-03'), false)
 })
 
 test('HK time is only derived for confirmed dates (HKT): pre-open / lunch break / after close', () => {

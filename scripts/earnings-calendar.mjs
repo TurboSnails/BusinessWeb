@@ -126,6 +126,17 @@ export function historyAt(rows, day) {
   return historyRows(rows).find(r => Math.abs(dayDiff(r.date, day)) <= 3) ?? null
 }
 
+/**
+ * 上次有、这次 Yahoo 财报日历里没有的美股条目，逐只数据能否证明那天仍是财报日：
+ * 历史记录（get_earnings_dates）或 calendarEvents 的财报日在 ±3 天内。Yahoo 日历常在公布当天把刚公布的公司漏掉
+ * （2026-12-03 TD、CM 盘前公布后从日历消失），没有证据（例如改期）就不保留。
+ */
+export function stillReportingOn(t, day) {
+  if (!t || t.errors?.length && !t.history && !t.calendar) return false
+  if (historyRows(t.history).some(r => Math.abs(dayDiff(r.date, day)) <= 3)) return true
+  return (t.calendar?.earningsDates ?? []).some(d => day10(d) && Math.abs(dayDiff(day10(d), day)) <= 3)
+}
+
 /** 季度营收：报告日前 120 天内结束的最近一季，以及约一年前同季（±20 天）→ 实际营收与同比 */
 export function revenueAt(quarters, reportDay) {
   const qs = (Array.isArray(quarters) ? quarters : []).map(q => ({ end: day10(q?.periodEnd), value: num(q?.value) })).filter(q => q.end && q.value !== null)
@@ -540,7 +551,8 @@ export async function main(argv = process.argv.slice(2)) {
   if (args.yfJson) yf = JSON.parse(await readFile(resolve(args.yfJson), 'utf8'))
   else if (!args.skipYahoo) {
     try {
-      const deep = prevItems.filter(p => p.inLibrary !== false && (p.dateSource === 'yahoo' || p.market === 'hk')).filter(p => p.date >= window.start && p.date <= window.end).map(p => yahooSymbol(p.market, p.code)).filter(Boolean)
+      const keepExtra = p => p.inLibrary !== false || (p.marketCap?.value ?? 0) >= EXTRA_MIN_CAP
+      const deep = prevItems.filter(p => keepExtra(p) && (p.dateSource === 'yahoo' || p.market === 'hk')).filter(p => p.date >= window.start && p.date <= window.end).map(p => yahooSymbol(p.market, p.code)).filter(Boolean)
       yf = await runYahoo({ start: window.start, end: window.end, us: usLib.map(c => yahooSymbol(c.market, c.code)), hk: hkLib.map(c => yahooSymbol(c.market, c.code)), deep: [...new Set(deep)], extraMinCap: EXTRA_MIN_CAP, extraDeepMax: EXTRA_DEEP_MAX })
     } catch (e) { fail('yahoo', e) }
   }
@@ -566,6 +578,25 @@ export async function main(argv = process.argv.slice(2)) {
         research: c.extra ? null : research(c), asOf: yahooAsOf, ...(c.extra ? { inLibrary: false } : {}),
       }
       items.push(t && !t.errors?.length ? item : fillFromPrevious(item, prevByKey.get(k)))
+    }
+    // 上次的美股条目这次日历里没有：逐只数据证明那天仍是财报日就保留（原日期、原时段），重算预期 / 结果
+    if (yf.calendar?.ok) {
+      for (const p of prevItems) {
+        if (p.dateSource !== 'yahoo' || !['us', 'ndx', 'adr'].includes(p.market) || p.date < window.start || p.date > window.end) continue
+        const k = keyOf(p.market, p.code)
+        if (seen.has(k)) continue
+        const c = p.inLibrary === false ? ((p.marketCap?.value ?? 0) >= EXTRA_MIN_CAP ? extraCompany({ symbol: yahooSymbol('us', p.code), company: p.name }, bySymbol) : null) : library.get(k)
+        const t = yf.tickers?.[yahooSymbol(p.market, p.code)]
+        if (!c || !stillReportingOn(t, p.date)) continue
+        seen.add(k)
+        const fields = yahooFields(t, { date: p.date, today, asOf: yahooAsOf })
+        items.push(fillFromPrevious({
+          ...p, ...base(c), confirmed: confirmedOf(t?.info) ?? p.confirmed,
+          consensus: fields.consensus ?? null, lastYear: fields.lastYear ?? null, history: fields.history, result: fields.result ?? null,
+          marketCap: isNum(t?.info?.marketCap) ? { value: t.info.marketCap, currency: t.info.currency ?? 'USD' } : p.marketCap ?? null,
+          research: c.extra ? null : research(c), asOf: yahooAsOf,
+        }, p))
+      }
     }
   }
 
