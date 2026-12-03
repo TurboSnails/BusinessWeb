@@ -198,10 +198,10 @@
         "mv": 43553190.800000004
       }
     ],
-    "checkedAt": "2026-12-03T21:22:57.423567+00:00",
+    "checkedAt": "2026-12-03T22:30:21.776034+00:00",
     "holderFreshnessNote": "实名榜单源最新仍为2025-12-31。本轮已核510300、510500、510050的2026H1原件，仅披露匿名持有人结构；其他基金实名字段逐项原件仍待核。旧份额按现价折算只作历史持仓重估，不代表当前持仓市值，不能推断国家队清仓。",
     "priceAsOf": "2026-12-03",
-    "priceCheckedAt": "2026-12-03T21:22:55.739523+00:00"
+    "priceCheckedAt": "2026-12-03T22:30:20.523183+00:00"
   },
   "etfs": [
     {
@@ -659,7 +659,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -1001,7 +1001,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -1433,7 +1433,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -1886,7 +1886,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -2409,7 +2409,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -2871,7 +2871,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -3065,7 +3065,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -3407,7 +3407,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -3554,7 +3554,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -3714,7 +3714,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -3836,7 +3836,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -4291,7 +4291,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -4552,7 +4552,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -4674,7 +4674,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -4961,7 +4961,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -5342,7 +5342,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -6180,7 +6180,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -6349,7 +6349,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -6558,7 +6558,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -6706,7 +6706,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -6804,7 +6804,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -7022,7 +7022,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -7279,7 +7279,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -7418,7 +7418,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -7555,7 +7555,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -7691,7 +7691,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -7953,7 +7953,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -8170,7 +8170,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -8309,7 +8309,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -8477,7 +8477,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.019881+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.634510+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -8649,7 +8649,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -8741,7 +8741,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -8819,7 +8819,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -8898,7 +8898,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -9037,7 +9037,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -9155,7 +9155,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -9304,7 +9304,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -9478,7 +9478,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -9592,7 +9592,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -9720,7 +9720,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -9855,7 +9855,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -9983,7 +9983,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -10074,7 +10074,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -10221,7 +10221,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -10337,7 +10337,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -10383,7 +10383,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -10472,7 +10472,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -10565,7 +10565,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -10685,7 +10685,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -10811,7 +10811,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -10879,7 +10879,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -11012,7 +11012,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -11188,7 +11188,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -11341,7 +11341,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     },
     {
@@ -11473,7 +11473,7 @@
         }
       ],
       "priceDate": "2026-12-03",
-      "priceCheckedAt": "2026-12-03T21:22:55.020792+00:00",
+      "priceCheckedAt": "2026-12-03T22:30:19.635107+00:00",
       "priceSource": "research/data-refresh-2026-12-03/etf-quotes.json"
     }
   ]

@@ -18,7 +18,7 @@
     }
   ],
   "asOf": "2026-12-03",
-  "generatedAt": "2026-12-03T21:23:06.484Z",
+  "generatedAt": "2026-12-03T22:30:28.367Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -394,9 +394,9 @@
       },
       "status": "conditional",
       "value": {
-        "low": 94.23,
-        "base": 110.85,
-        "high": 121.94,
+        "low": 94.25,
+        "base": 110.88,
+        "high": 121.97,
         "kind": "undated",
         "date": null,
         "primaryMethod": "PE"
@@ -413,11 +413,11 @@
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 5.18、前瞻 5.54），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 17×/20×/22×，未重估）",
+          "reason": "盈利为正（TTM 5.25、前瞻 5.54），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 17×/20×/22×，未重估）",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
-            "epsTrailingTwelveMonths": 5.18,
-            "epsForward": 5.5426736,
+            "epsTrailingTwelveMonths": 5.25,
+            "epsForward": 5.543954,
             "researchMultiples": {
               "low": 17,
               "base": 20,
@@ -430,14 +430,14 @@
             },
             "forwardYearBound": false,
             "researchScenarioCount": 3,
-            "yahooTrailingPE": 23.359074,
-            "yahooForwardPE": 21.83062,
+            "yahooTrailingPE": 23.047619,
+            "yahooForwardPE": 21.825579,
             "priceUsed": 121
           },
           "values": [
-            94.23,
-            110.85,
-            121.94
+            94.25,
+            110.88,
+            121.97
           ],
           "sourceIds": [
             "yahoo-batch",
@@ -451,7 +451,7 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": 21.83062,
+            "yahooForwardPE": 21.825579,
             "currentForwardPEComputed": 21.83
           },
           "values": null,
@@ -483,9 +483,9 @@
         }
       ],
       "quality": "原研究口径（未重核）：高（业务）/ 中（价格）：软饮需求稳定、现金流可预期，但历史倍数分位未取到 [MISSING]，且受汇率影响；业务稳：H1 日调整销量 +2.2%，FX 中性营收 +6.1%，可比营业利润 FX 中性 +8.1%；授权与规模：可口可乐系统的区域独家装瓶与分销权，规模优势使单位成本与渠道谈判占优",
-      "pricing": "现价 121（2026-12-03，Yahoo）；PE 敏感性（未定期限，非今日价值）：前瞻 EPS 5.54 × 研究倍数 → 悲观/基准/乐观 94.23/110.85/121.94，相对现价 -8.4%（基准）；PEG：缺增速来源（Lynch 未覆盖），PEG 不适用；PB：品牌与渠道价值主导，账面值约束弱；不以PB定价",
+      "pricing": "现价 121（2026-12-03，Yahoo）；PE 敏感性（未定期限，非今日价值）：前瞻 EPS 5.54 × 研究倍数 → 悲观/基准/乐观 94.25/110.88/121.97，相对现价 -8.4%（基准）；PEG：缺增速来源（Lynch 未覆盖），PEG 不适用；PB：品牌与渠道价值主导，账面值约束弱；不以PB定价",
       "expectations": "前瞻 EPS 一致预期 5.54（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 10 月底至 11 月初）；验证销量、全年指引；持续期：现金流与回购可见度到 2027 年底；增速以中个位数为主，不是高增长",
-      "risk": "H2 日调整销量转负（验证：2026Q3 交易更新，约 10 月底至 11 月初，待公告）；全年营业利润增速指引由 ~7% 下调（验证：Q3 更新）；杠杆偏高：2026-07-03 净债务 €102.84 亿；2025 年底净债务/可比 EBITDA 为 2.7×（公司口径，年报日期）；半年 EBITDA 不能直接年化出杠杆；压力：悲观价 94.23 相对现价 -22.1%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "risk": "H2 日调整销量转负（验证：2026Q3 交易更新，约 10 月底至 11 月初，待公告）；全年营业利润增速指引由 ~7% 下调（验证：Q3 更新）；杠杆偏高：2026-07-03 净债务 €102.84 亿；2025 年底净债务/可比 EBITDA 为 2.7×（公司口径，年报日期）；半年 EBITDA 不能直接年化出杠杆；压力：悲观价 94.25 相对现价 -22.1%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
         "PE 倍数取原研究情景（17×/20×/22×，未重估，研究假设）",
         "分母为 Yahoo 前瞻 EPS（5.54，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
@@ -696,9 +696,9 @@
       },
       "status": "conditional",
       "value": {
-        "low": 64.54,
-        "base": 78.88,
-        "high": 86.05,
+        "low": 63.27,
+        "base": 77.33,
+        "high": 84.36,
         "kind": "undated",
         "date": null,
         "primaryMethod": "PE"
@@ -707,19 +707,19 @@
         "label": "敏感性价相对现价差额（估值 / 现价 − 1，未定期限）",
         "priceValue": 62.33,
         "priceDate": "2026-12-03",
-        "low": 0.04,
-        "base": 0.27,
-        "high": 0.38
+        "low": 0.02,
+        "base": 0.24,
+        "high": 0.35
       },
       "methods": [
         {
           "name": "PE",
           "applicable": true,
-          "reason": "盈利为正（TTM 1.82、前瞻 1.43），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 45×/55×/60×，未重估）",
+          "reason": "盈利为正（TTM 1.82、前瞻 1.41），可用 PE；倍数沿用原研究情景（悲观/基准/乐观 45×/55×/60×，未重估）",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
             "epsTrailingTwelveMonths": 1.82,
-            "epsForward": 1.4341356,
+            "epsForward": 1.40605,
             "researchMultiples": {
               "low": 45,
               "base": 55,
@@ -733,13 +733,13 @@
             "forwardYearBound": false,
             "researchScenarioCount": 3,
             "yahooTrailingPE": 34.247253,
-            "yahooForwardPE": 43.461723,
+            "yahooForwardPE": 44.329865,
             "priceUsed": 62.33
           },
           "values": [
-            64.54,
-            78.88,
-            86.05
+            63.27,
+            77.33,
+            84.36
           ],
           "sourceIds": [
             "yahoo-batch",
@@ -753,8 +753,8 @@
           "formula": "PE ÷ 增长率百分数（如 20% 填 20）；目标价=EPS × 目标 PEG × 增长百分数",
           "inputs": {
             "growthPercent": null,
-            "yahooForwardPE": 43.461723,
-            "currentForwardPEComputed": 43.46
+            "yahooForwardPE": 44.329865,
+            "currentForwardPEComputed": 44.33
           },
           "values": null,
           "sourceIds": []
@@ -785,12 +785,12 @@
         }
       ],
       "quality": "原研究口径（未重核）：中：现金回报稳定、407 ETR 分红确定，但净利受资产出售时点扰动大，估值需分部 NAV 验证；现金回收强：H1 北美高速公路分红 €3.57 亿，407 ETR 批准 Q3 派息 CAD 5.5 亿；特许经营权：407 ETR 与美国管理车道为多年期特许经营，定价与经营权壁垒强",
-      "pricing": "现价 62.33（2026-12-03，Yahoo）；PE 敏感性（未定期限，非今日价值）：前瞻 EPS 1.43 × 研究倍数 → 悲观/基准/乐观 64.54/78.88/86.05，相对现价 +26.6%（基准）；PEG：缺增速来源（Lynch 未覆盖），PEG 不适用；PB：适用但缺目标倍数",
-      "expectations": "前瞻 EPS 一致预期 1.43（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 11 月初）；验证建筑项目与 EBITDA 增速；持续期：美国管理车道与 407 ETR 现金流可见度到 2027 年底；净利是否扣除出售收益是主要口径问题",
-      "risk": "建筑板块出现项目减值（验证：2026Q3 交易更新，约 11 月初，待公告）；407 ETR 派息被削减（验证：公告与 407 ETR 季度披露）；净利波动大：H1 净利 €2.58 亿，对比上年 €5.40 亿（含资产轮动收益），TTM 净利难代表经常性盈利；压力：悲观价 64.54 相对现价 +3.5%，倍数压缩情景而非下限，另需检融资与股权稀释",
+      "pricing": "现价 62.33（2026-12-03，Yahoo）；PE 敏感性（未定期限，非今日价值）：前瞻 EPS 1.41 × 研究倍数 → 悲观/基准/乐观 63.27/77.33/84.36，相对现价 +24.1%（基准）；PEG：缺增速来源（Lynch 未覆盖），PEG 不适用；PB：适用但缺目标倍数",
+      "expectations": "前瞻 EPS 一致预期 1.41（供应商口径）；验证节点：2026Q3 交易更新：待公告（按往年节奏约 11 月初）；验证建筑项目与 EBITDA 增速；持续期：美国管理车道与 407 ETR 现金流可见度到 2027 年底；净利是否扣除出售收益是主要口径问题",
+      "risk": "建筑板块出现项目减值（验证：2026Q3 交易更新，约 11 月初，待公告）；407 ETR 派息被削减（验证：公告与 407 ETR 季度披露）；净利波动大：H1 净利 €2.58 亿，对比上年 €5.40 亿（含资产轮动收益），TTM 净利难代表经常性盈利；压力：悲观价 63.27 相对现价 +1.5%，倍数压缩情景而非下限，另需检融资与股权稀释",
       "assumptions": [
         "PE 倍数取原研究情景（45×/55×/60×，未重估，研究假设）",
-        "分母为 Yahoo 前瞻 EPS（1.43，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
+        "分母为 Yahoo 前瞻 EPS（1.41，一致预期口径，待与公司披露核对），非价格÷PE 倒推",
         "悲观/乐观仅改变倍数，EPS 不变（不等于原研究的 EPS 与倍数同时下修/上修情景）",
         "方法分歧：原研究 EPS 假设为欧元口径，未换算，不与前瞻 EPS 比较",
         "价格 62.33（2026-12-03，供应商最后报价）",
@@ -1052,7 +1052,7 @@
           "reason": "轻资产，无形资产与商誉占比高，账面值对价值约束弱；不以PB定价",
           "formula": "普通股 BVPS × 合理 PB（需 ROE/股权成本依据）",
           "inputs": {
-            "bookValuePerShare": 41.966,
+            "bookValuePerShare": 41.987,
             "yahooPriceToBook": null,
             "currency": "USD"
           },
@@ -1156,7 +1156,7 @@
           "reason": "TTM EPS 或前瞻 EPS 不为正（供应商口径），PE 不适用；不以前瞻 EPS 替代正常化盈利",
           "formula": "前瞻 EPS（供应商一致预期）× 研究情景 PE（悲观/基准/乐观）",
           "inputs": {
-            "epsTrailingTwelveMonths": -0.4,
+            "epsTrailingTwelveMonths": -0.37,
             "epsForward": 0.07158,
             "researchMultiples": {
               "low": null,

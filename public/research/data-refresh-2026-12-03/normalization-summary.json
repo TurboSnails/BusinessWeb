@@ -1,6 +1,6 @@
 {
   "auditDate": "2026-12-03",
-  "normalizedAt": "2026-12-03T21:22:57.434967+00:00",
+  "normalizedAt": "2026-12-03T22:30:21.783669+00:00",
   "mcpInfoSuccess": 0,
   "mcpInfoErrors": 0,
   "quoteSymbols": 1876,
@@ -8,27 +8,13 @@
   "companyRecordsRequested": 1553,
   "macroUpdatedFields": {
     "us": [
-      "claims",
       "curve",
-      "hy",
-      "vix",
-      "dd",
-      "putCall",
-      "tenYear",
-      "dxy",
       "gold",
       "silver",
       "wti"
     ],
-    "cn": [
-      "marginGdp",
-      "marginMcap"
-    ],
-    "hk": [
-      "hsiDd",
-      "hsi12m",
-      "south"
-    ]
+    "cn": [],
+    "hk": []
   },
   "futureUpdated": 626,
   "solidListingsUpdated": 68,
