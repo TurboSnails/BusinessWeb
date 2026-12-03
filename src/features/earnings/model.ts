@@ -66,6 +66,8 @@ export interface EarningsItem {
   appoint?: { first: string | null; changes: number; actual: string | null }
   /** 本次该源失败，沿用上次文件的条目 */
   carried?: boolean
+  /** false：公司库外的美股（Yahoo 日历市值 ≥ 100 亿美元），名称为 Yahoo 英文名、没有站内研究页；缺省为库内 */
+  inLibrary?: boolean
 }
 export interface CnNotice {
   market: 'cn'
@@ -145,6 +147,9 @@ export function staleDays(generatedAt: string, now: Date): number | null {
 export type VenueFilter = 'all' | Venue
 export const VENUE_NAME: Record<Venue, string> = { us: '美股', hk: '港股', cn: 'A股' }
 export const MARKET_NAME: Record<EarningsMarket, string> = { us: '标普500', ndx: '纳指100', adr: '美股非标普', hk: '港股', cn: 'A股' }
+export const isInLibrary = (i: { inLibrary?: boolean }): boolean => i.inLibrary !== false
+/** 卡片上的市场标签：库外美股不按标普500写 */
+export const marketLabel = (i: { market: EarningsMarket; inLibrary?: boolean }): string => (isInLibrary(i) ? MARKET_NAME[i.market] : '美股·库外')
 export const venueOfItem = (i: { market: EarningsMarket }): Venue => venueOf(i.market)
 /** 交易地 + 统一代码：候选池里同一家可能记在 us / ndx / adr，港股 0700 / 00700 视为同一家 */
 export const venueKey = (market: EarningsMarket, code: string): string => { const v = venueOf(market); return `${v}:${codeKey(v, code)}` }
@@ -157,10 +162,11 @@ export { isRatedUp }
 export { ratingTone, type RatingTone } from '../research/rating'
 
 // ── 筛选 ──
-export interface Filters { venue: VenueFilter; onlyCandidates: boolean; onlyRated: boolean; query: string }
-export const DEFAULT_FILTERS: Filters = { venue: 'all', onlyCandidates: false, onlyRated: false, query: '' }
-export function matches(i: { market: EarningsMarket; code: string; name: string; research: ResearchSummary | null }, f: Filters, pool: Set<string>): boolean {
+export interface Filters { venue: VenueFilter; onlyCandidates: boolean; onlyRated: boolean; onlyLibrary?: boolean; query: string }
+export const DEFAULT_FILTERS: Filters = { venue: 'all', onlyCandidates: false, onlyRated: false, onlyLibrary: false, query: '' }
+export function matches(i: { market: EarningsMarket; code: string; name: string; research: ResearchSummary | null; inLibrary?: boolean }, f: Filters, pool: Set<string>): boolean {
   if (f.venue !== 'all' && venueOf(i.market) !== f.venue) return false
+  if (f.onlyLibrary && !isInLibrary(i)) return false
   if (f.onlyCandidates && !pool.has(venueKey(i.market, i.code))) return false
   if (f.onlyRated && !isRatedUp(i.research?.rating)) return false
   const q = f.query.trim().toLowerCase()

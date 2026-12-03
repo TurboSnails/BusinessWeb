@@ -195,6 +195,8 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 | `0 8 * * 1-5` | `etf-timing-shadow.yml` | 北京 16:00–16:59 | A 股收盘后记录择时影子运行并刷新 `public/data/etf-timing.json`；次日早上的择时观察邮件读取它（GitHub 兜底 `45 8 * * 1-5`） |
 | `0 2 * * 1-5` | `fx-rates.yml` | 北京 10:00–10:59 | 人民币汇率中间价 9:15 公布之后刷新统一汇率表 `public/data/fx.json`（唯一生产者，2026-12-01 从 `company-refresh` 移出）；当天北京 15:35 起的同花顺 AH 溢价与 UTC 09:30 的 DCF 预填按行情日读它，汇率落后会把产物标 partial（GitHub 兜底 `40 1 * * 1-5`） |
 
+**去重与 `ignoreScheduledRuns`**：`cron-dispatch` 在派发前查最近的运行，有排队 / 运行中的就跳过；`skipIfSucceededWithinMinutes` 内有成功运行也跳过。`company-refresh`、`macro-snapshot`、`earnings-calendar` 另设 `ignoreScheduledRuns`：GitHub schedule 触发的运行不算。原因：迟到的兜底排程见到已有提交会 `exit 0`，也记为 success；2026-12-02 财报前瞻的兜底排程迟到约 19 小时、18:30 空跑，23:00 的准点派发被它挡掉，当天盘后财报没更新。代价是兜底排程真跑过的日子准点会再跑一次。
+
 未纳入：`dcf-prefill`（基本面按周、价格不要求当日）、`market-cycle`（每日两次增量采集，美股成分股宽度另有盘后排程）、`national-team`（每周）、`data-freshness`（按实际运行时刻推算，迟到不误报）。
 
 **Hobby 计划限制**（[官方](https://vercel.com/docs/cron-jobs/usage-and-pricing)）：每个 cron 每天最多一次（更频繁的表达式会让部署失败）；只保证在指定的**那个小时内**触发（`0 8` 可能是 08:00–08:59 任一时刻），所以上表按「整小时窗口都可接受」选档、分钟一律写 0。Pro 计划精确到分钟。每项目 100 个 cron，本项目用 12 个（9 条派发工作流 + 候选池每日提醒邮件 + 每周变化摘要 + ETF 择时观察邮件）。Vercel 不重试失败的调用，也可能偶尔重复调用；cron 只在 Production 部署上运行。
@@ -308,11 +310,11 @@ curl -s -H "Authorization: Bearer $CRON_SECRET" "https://business-web-black.verc
 
 ## 财报前瞻 earnings-calendar.json（2026-11-14 新增）
 
-**做什么**：`/earnings` 页（`src/pages/Earnings.tsx`）、公司页「下次财报」徽章、候选池「财报临近」（未来 14 天）和每周摘要「下周财报」共用的数据。只收**公司库内**的公司，窗口为**今天 −14 天到 +42 天**；只整理事实（日期、时段、是否确认、一致预期、历史超预期、已公布结果）与站内研究摘要，不做预测。
+**做什么**：`/earnings` 页（`src/pages/Earnings.tsx`）、公司页「下次财报」徽章、候选池「财报临近」（未来 14 天）和每周摘要「下周财报」共用的数据。收**公司库内**的公司，外加公司库外、Yahoo 财报日历里市值 ≥ 100 亿美元的美股（2026-12-03 起；条目带 `inLibrary: false`，名称为 Yahoo 英文名，没有站内研究，页面标「库外」并可用「只看公司库」筛掉；按市值最多 120 家做逐只采集，其余只有日历行的 EPS 预期 / 实际。起因：12-02 的 SNOW 不在任何指数里，被过滤掉）。美股没有交易所发布的官方财报日历（日期由公司自行公告；SEC 8-K Item 2.02 只在公布后出现），所以美股日期仍以 Yahoo 为准。窗口为**今天 −14 天到 +42 天**；只整理事实（日期、时段、是否确认、一致预期、历史超预期、已公布结果）与站内研究摘要，不做预测。
 
 **生成**：`node scripts/earnings-calendar.mjs`（约 12 分钟；需要 `uv`，yfinance 固定 `1.8.0`，由 `scripts/earnings-calendar-yf.py` 采集，可用 `EARNINGS_YF_CMD` 覆盖命令）。`--refresh-research` 只按当前公司库离线重建各条目的研究摘要（评级、情景带、验证事项），不重新抓取。单测：`node --test scripts/earnings-calendar.test.mjs`（fixtures 在 `scripts/fixtures/earnings/`）。
 
-**节奏**：工作流 `.github/workflows/earnings-calendar.yml`，只提交这一个文件（`data(earnings): …`）。准点触发是 Vercel Cron 每天 **23:00 UTC**（北京 07:00，美股盘后财报已公布、A 股 / 港股开盘前）经 `cron-dispatch` 调 `workflow_dispatch`；GitHub schedule **23:40 UTC** 只作兜底，20 小时内已有 `data(earnings)` 提交就跳过（`cron-dispatch` 见到 6 小时内已成功的运行也不再派发）。数据新鲜度检查 `scripts/data-freshness-check.mjs` 的 `earnings.*` 按 `sources.yahoo / hkex / cnAppoint` 的 `fetchedAt` 日期判断，超过 3 个自然日算过期。
+**节奏**：工作流 `.github/workflows/earnings-calendar.yml`，只提交这一个文件（`data(earnings): …`）。准点触发是 Vercel Cron 每天 **23:00 UTC**（北京 07:00，美股盘后财报已公布、A 股 / 港股开盘前）经 `cron-dispatch` 调 `workflow_dispatch`；GitHub schedule **23:40 UTC** 只作兜底，20 小时内已有 `data(earnings)` 提交就跳过（`cron-dispatch` 见到 6 小时内由 `workflow_dispatch` 成功跑完的运行也不再派发；兜底排程的运行不算，见「Vercel Cron 准点触发」的 `ignoreScheduledRuns`）。数据新鲜度检查 `scripts/data-freshness-check.mjs` 的 `earnings.*` 按 `sources.yahoo / hkex / cnAppoint` 的 `fetchedAt` 日期判断，超过 3 个自然日算过期。
 
 | 源（`sources` 键） | 提供什么 |
 | --- | --- |

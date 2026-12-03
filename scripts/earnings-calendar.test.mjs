@@ -6,6 +6,7 @@ import {
   yahooSymbol, periodFromEvent, usTime, hkTime, usDateFromRow, confirmedOf, surpriseHistory, historyAt, revenueAt, yahooFields,
   parseHkPeriod, hkPeriodLabel, parseHkexBoardMeetings, cnPeriodsForWindow, nextCnWindow, cnAppointDate, pickForecasts, forecastNotice,
   expressNotice, cnReportResult, cnConsensus, researchSummary, carryForward, fillFromPrevious, sortItems, eastmoneyAll, zoned, addDays,
+  extraCompany,
 } from './earnings-calendar.mjs'
 
 const fixture = name => readFileSync(new URL(`./fixtures/earnings/${name}`, import.meta.url), 'utf8')
@@ -32,6 +33,14 @@ test('Yahoo calendar row → exchange-local date, BMO/AMC only when Yahoo says s
   assert.equal(confirmedOf({ isEarningsDateEstimate: false }), true)
   assert.equal(confirmedOf({ isEarningsDateEstimate: true }), false)
   assert.equal(confirmedOf({}), null)
+})
+
+test('large US companies outside the library: library code style, Yahoo name, never shadow a library symbol', () => {
+  const lib = new Map([['CRM', { market: 'us', code: 'CRM' }]])
+  assert.deepEqual(extraCompany({ symbol: 'SNOW', company: 'Snowflake Inc.' }, lib), { market: 'us', code: 'SNOW', name: 'Snowflake Inc.', extra: true })
+  assert.deepEqual(extraCompany({ symbol: 'BF-B', company: null }, lib), { market: 'us', code: 'BF.B', name: 'BF-B', extra: true })
+  assert.equal(extraCompany({ symbol: 'CRM', company: 'Salesforce, Inc.' }, lib), null)
+  assert.equal(extraCompany({ symbol: '^GSPC' }, lib), null)
 })
 
 test('HK time is only derived for confirmed dates (HKT): pre-open / lunch break / after close', () => {

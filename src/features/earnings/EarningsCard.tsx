@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import {
-  bandPosition, companyHref, fmtAmount, fmtEps, fmtPct, fmtPrice, MARKET_NAME, ratingTone, surpriseClass, TIME_LABEL, ZONE_LABEL,
+  bandPosition, companyHref, fmtAmount, fmtEps, fmtPct, fmtPrice, isInLibrary, marketLabel, ratingTone, surpriseClass, TIME_LABEL, ZONE_LABEL,
   type EarningsItem, type ResearchSummary, type SourceStatus,
 } from './model'
 
@@ -15,6 +15,16 @@ export function RatingBadge({ rating }: { rating: string | null | undefined }): 
 export function SurpriseBadge({ item, pct }: { item: Pick<EarningsItem, 'market'>; pct: number | null | undefined }): JSX.Element {
   const text = pct == null ? '超预期幅度缺失' : pct > 0 ? `超预期 ${fmtPct(pct)}` : pct < 0 ? `低于预期 ${fmtPct(pct)}` : '符合预期'
   return <span className={surpriseClass(item.market, pct)}>{text}</span>
+}
+
+/** 公司名：库内链到研究页；库外美股没有研究页，只写名称 */
+export function CompanyName({ item, className }: { item: { market: string; code: string; name: string; inLibrary?: boolean }; className?: string }): JSX.Element {
+  return isInLibrary(item) ? <Link to={companyHref(item)} className={className}>{item.name}</Link> : <span className={className}>{item.name}</span>
+}
+
+/** 库外美股标记（替代「无站内评级」） */
+export function LibraryBadge({ item }: { item: { inLibrary?: boolean; research?: ResearchSummary | null } }): JSX.Element {
+  return isInLibrary(item) ? <RatingBadge rating={item.research?.rating} /> : <span className="ec-tag is-muted" title="公司库外的美股（市值 ≥ 100 亿美元），没有站内研究">库外</span>
 }
 
 /** 情景带：悲观—乐观区间上标出现价，写明相对基准情景的幅度与价格日期 */
@@ -89,15 +99,15 @@ export function EarningsCard({ item, inPool, sources, showDate = false }: { item
   return (
     <article className={`ec-card${inPool ? ' is-pool' : ''}`} aria-label={`${item.name} 财报`}>
       <div className="ec-card__head">
-        <Link to={companyHref(item)} className="ec-card__name">{item.name}</Link>
-        <span className="ec-card__code">{item.code} · {MARKET_NAME[item.market]}</span>
+        <CompanyName item={item} className="ec-card__name" />
+        <span className="ec-card__code">{item.code} · {marketLabel(item)}</span>
       </div>
       <div className="ec-card__tags">
         {showDate && <span className="ec-tag">{item.date.slice(5)} {TIME_LABEL[item.time]}</span>}
         {item.period && <span className="ec-tag">{item.period}</span>}
         <span className={`ec-tag ${item.confirmed === true ? 'is-confirmed' : 'is-estimate'}`}>{item.confirmed === true ? '已确认' : item.confirmed === false ? '预估日期' : '确认未知'}</span>
         {inPool && <span className="ec-tag is-pool">候选池</span>}
-        <RatingBadge rating={item.research?.rating} />
+        <LibraryBadge item={item} />
         {item.research?.lynch && <span className="ec-tag is-muted">{item.research.lynch}</span>}
       </div>
       {res ? (

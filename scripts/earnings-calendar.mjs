@@ -1,5 +1,6 @@
 // 「财报前瞻」数据：public/data/earnings-calendar.json（页面 /earnings 懒加载）。
-// 只收公司库里的公司（companyCore.resolveMarket 合并手工研究页 + public/data/{m}.json，与 UI 同一口径），
+// 收公司库里的公司（companyCore.resolveMarket 合并手工研究页 + public/data/{m}.json，与 UI 同一口径），
+// 外加公司库外、Yahoo 日历里市值 ≥ EXTRA_MIN_CAP 的美股（inLibrary: false，名称取 Yahoo 英文名，没有站内研究），
 // 窗口：今天前 14 天（已公布）到今天后 42 天（待公布）。只记事实：日期、时段、一致预期、历史超预期幅度与实际结果，
 // 每个数字带来源与日期；取不到的字段写 null，页面显示“缺失”，不推算、不补造。
 //
@@ -23,7 +24,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { writeJsonIfChanged } from './lib/json-io.mjs'
 import { datasetPayload } from './lib/dataset-envelope.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
-import { toYahooSymbol } from './lib/security-id.mjs'
+import { legacyUsCode, toYahooSymbol } from './lib/security-id.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const OUT_FILE = join(ROOT, 'public/data/earnings-calendar.json')
@@ -34,6 +35,10 @@ const MARKETS = ['us', 'ndx', 'adr', 'hk', 'cn']
 export const PAST_DAYS = 14
 export const AHEAD_DAYS = 42
 export const NOTICE_DAYS = 45
+/** 公司库外的美股：Yahoo 日历里市值 ≥ 这个数（美元）的也收进来（标 inLibrary: false，没有站内研究） */
+export const EXTRA_MIN_CAP = 10e9
+/** 库外美股里最多这么多家（按市值从大到小）做逐只采集（一致预期营收、历史超预期、季度营收）；其余只有日历行的 EPS 预期 / 实际 */
+export const EXTRA_DEEP_MAX = 120
 const REQUEST_TIMEOUT_MS = 20_000
 const YF_TIMEOUT_MS = 40 * 60_000
 const THROTTLE_MS = 350
@@ -185,6 +190,16 @@ export function usDateFromRow(row) {
   const z = row?.start ? zoned(row.start, 'America/New_York') : null
   if (!z) return null
   return { date: z.day, time: usTime(row.timing), period: periodFromEvent(row.event) }
+}
+
+/**
+ * 公司库外的美股日历行 → 条目用的公司（market 'us'，代码按公司库写法 BF-B → BF.B）。
+ * 与库内公司重名（同一 Yahoo 代码）或代码不合法时返回 null。
+ */
+export function extraCompany(row, bySymbol) {
+  const sym = String(row?.symbol ?? '')
+  if (!/^[A-Z][A-Z0-9]{0,6}(?:-[A-Z0-9]{1,3})?$/.test(sym) || bySymbol?.has(sym)) return null
+  return { market: 'us', code: legacyUsCode(sym), name: row.company || sym, extra: true }
 }
 
 /** isEarningsDateEstimate：false → 已确认；true → 预估；缺失 → 未知 */
@@ -523,8 +538,8 @@ export async function main(argv = process.argv.slice(2)) {
   if (args.yfJson) yf = JSON.parse(await readFile(resolve(args.yfJson), 'utf8'))
   else if (!args.skipYahoo) {
     try {
-      const deep = prevItems.filter(p => p.dateSource === 'yahoo' || p.market === 'hk').filter(p => p.date >= window.start && p.date <= window.end).map(p => yahooSymbol(p.market, p.code)).filter(Boolean)
-      yf = await runYahoo({ start: window.start, end: window.end, us: usLib.map(c => yahooSymbol(c.market, c.code)), hk: hkLib.map(c => yahooSymbol(c.market, c.code)), deep: [...new Set(deep)] })
+      const deep = prevItems.filter(p => p.inLibrary !== false && (p.dateSource === 'yahoo' || p.market === 'hk')).filter(p => p.date >= window.start && p.date <= window.end).map(p => yahooSymbol(p.market, p.code)).filter(Boolean)
+      yf = await runYahoo({ start: window.start, end: window.end, us: usLib.map(c => yahooSymbol(c.market, c.code)), hk: hkLib.map(c => yahooSymbol(c.market, c.code)), deep: [...new Set(deep)], extraMinCap: EXTRA_MIN_CAP, extraDeepMax: EXTRA_DEEP_MAX })
     } catch (e) { fail('yahoo', e) }
   }
   const yahooAsOf = yf?.fetchedAt ? zoned(yf.fetchedAt, 'Asia/Shanghai').day : today
@@ -532,8 +547,9 @@ export async function main(argv = process.argv.slice(2)) {
     if (yf.calendar?.ok) ok('yahoo', { fetchedAt: yf.fetchedAt ?? nowIso, version: yf.yfinance ?? null, tickers: Object.keys(yf.tickers ?? {}).length })
     else fail('yahoo', new Error(yf.calendar?.error || '财报日历不可用'))
     const seen = new Set()
-    for (const row of [...(yf.calendar?.rows ?? [])].sort((a, b) => String(a.start).localeCompare(String(b.start)))) {
-      const c = bySymbol.get(row.symbol)
+    const rows = [...(yf.calendar?.rows ?? []), ...(yf.calendar?.extraRows ?? []).map(r => ({ ...r, extra: true }))]
+    for (const row of rows.sort((a, b) => String(a.start).localeCompare(String(b.start)))) {
+      const c = row.extra ? extraCompany(row, bySymbol) : bySymbol.get(row.symbol)
       const d = usDateFromRow(row)
       if (!c || !d || d.date < window.start || d.date > window.end) continue
       const k = keyOf(c.market, c.code)
@@ -545,7 +561,7 @@ export async function main(argv = process.argv.slice(2)) {
         ...base(c), date: d.date, time: d.time, confirmed: confirmedOf(t?.info), dateSource: 'yahoo', period: d.period,
         consensus: fields.consensus ?? null, lastYear: fields.lastYear ?? null, history: fields.history, result: fields.result ?? null,
         marketCap: isNum(t?.info?.marketCap) ? { value: t.info.marketCap, currency: t.info.currency ?? 'USD' } : isNum(row.marketCap) ? { value: Math.round(row.marketCap), currency: 'USD' } : null,
-        research: research(c), asOf: yahooAsOf,
+        research: c.extra ? null : research(c), asOf: yahooAsOf, ...(c.extra ? { inLibrary: false } : {}),
       }
       items.push(t && !t.errors?.length ? item : fillFromPrevious(item, prevByKey.get(k)))
     }

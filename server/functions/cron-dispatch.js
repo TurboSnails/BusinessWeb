@@ -13,16 +13,20 @@ export const REF = 'main'
 /**
  * 允许触发的工作流（白名单）。skipIfSucceededWithinMinutes：最近这么多分钟内已有成功运行就不再派发；
  * 0 表示只在已有排队/运行中的同一工作流时跳过（每日分析一天两次核验，第二次不能因第一次成功而跳过）。
+ * ignoreScheduledRuns：判断「已有成功运行」时不算 GitHub schedule 触发的运行。用于兜底排程不早于准点触发的工作流：
+ * 迟到的兜底排程见到 20 小时内已有提交会直接 exit 0，也记为 success；2026-12-02 财报前瞻的兜底排程迟到约 19 小时、
+ * 18:30 空跑，23:00 的准点派发因此被「6 小时内已有成功运行」跳过，当天美股盘后财报（CRM 等）没有更新。
+ * 兜底排程真跑了的那种情况，准点再跑一次只是多一次同样的采集（宁可重复也不漏跑）。
  */
 export const WORKFLOWS = Object.freeze({
   'daily-analysis-snapshot.yml': { skipIfSucceededWithinMinutes: 0 },
-  'company-refresh.yml': { skipIfSucceededWithinMinutes: 360 },
+  'company-refresh.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
   'spread-snapshot.yml': { skipIfSucceededWithinMinutes: 360 },
   'etf-technical.yml': { skipIfSucceededWithinMinutes: 360 },
   // 宏观温度：工作日美股收盘后；日频指标 7 天阈值，周更会过期
-  'macro-snapshot.yml': { skipIfSucceededWithinMinutes: 360 },
+  'macro-snapshot.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
   // 财报前瞻：每天 UTC 23 点（美股盘后财报已出、亚洲开盘前）；GitHub 兜底排程 23:40
-  'earnings-calendar.yml': { skipIfSucceededWithinMinutes: 360 },
+  'earnings-calendar.yml': { skipIfSucceededWithinMinutes: 360, ignoreScheduledRuns: true },
   // ETF 择时影子运行：工作日 A 股收盘后（UTC 8 点 = 北京 16:00–16:59），次日早上的择时观察邮件读取它的产物
   'etf-timing-shadow.yml': { skipIfSucceededWithinMinutes: 360 },
   // 统一汇率表：工作日北京 10 点档（中间价 9:15 公布后），当天同花顺 AH 与 DCF 预填按行情日读它
@@ -42,7 +46,7 @@ function githubHeaders(token) {
 }
 
 /** 已在排队/运行的同一工作流，或窗口内已成功的运行 → 返回跳过原因；查询失败返回 null（宁可重复也不漏跑） */
-export async function findDuplicate({ fetchImpl, token, workflow, now, skipIfSucceededWithinMinutes }) {
+export async function findDuplicate({ fetchImpl, token, workflow, now, skipIfSucceededWithinMinutes, ignoreScheduledRuns = false }) {
   const url = `https://api.github.com/repos/${REPO}/actions/workflows/${encodeURIComponent(workflow)}/runs?branch=${REF}&per_page=10`
   const response = await fetchImpl(url, { headers: githubHeaders(token), signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS) })
   if (!response.ok) return { error: `GitHub 查询运行记录 HTTP ${response.status}` }
@@ -51,7 +55,7 @@ export async function findDuplicate({ fetchImpl, token, workflow, now, skipIfSuc
   if (active) return { reason: `已有${active.status === 'in_progress' ? '运行中' : '排队中'}的运行`, run: summarize(active) }
   if (skipIfSucceededWithinMinutes > 0) {
     const since = now.getTime() - skipIfSucceededWithinMinutes * 60_000
-    const recent = runs.find(run => run.status === 'completed' && run.conclusion === 'success' && Date.parse(run.created_at) >= since)
+    const recent = runs.find(run => run.status === 'completed' && run.conclusion === 'success' && Date.parse(run.created_at) >= since && !(ignoreScheduledRuns && run.event === 'schedule'))
     if (recent) return { reason: `${skipIfSucceededWithinMinutes} 分钟内已有成功运行`, run: summarize(recent) }
   }
   return null

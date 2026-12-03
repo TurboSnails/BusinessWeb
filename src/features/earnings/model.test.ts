@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   asEarningsCalendar, bandPosition, candidateKeys, fmtAmount, fmtEps, fmtPct, groupByDay, isMegaCap, isRatedUp, matches, mostWatched,
-  staleDays, surpriseClass, surpriseTone, venueKey, watchScore, weekDays, DEFAULT_FILTERS,
+  isInLibrary, marketLabel, staleDays, surpriseClass, surpriseTone, venueKey, watchScore, weekDays, DEFAULT_FILTERS,
 } from './model'
 import { calendar, item } from './fixtures'
 import type { CandidateItem } from '../candidates/validation'
@@ -9,6 +9,16 @@ import type { CandidateItem } from '../candidates/validation'
 const cand = (market: CandidateItem['market'], code: string): CandidateItem => ({ market, code, addedAt: '2026-11-01T00:00:00Z' })
 
 describe('财报前瞻模型', () => {
+  it('库外美股：市场标签写「美股·库外」，「只看公司库」时排除', () => {
+    const lib = item({ code: 'CRM' })
+    const extra = item({ code: 'SNOW', name: 'Snowflake Inc.', research: null, inLibrary: false })
+    expect(isInLibrary(lib)).toBe(true)
+    expect(isInLibrary(extra)).toBe(false)
+    expect(marketLabel(extra)).toBe('美股·库外')
+    expect(matches(extra, DEFAULT_FILTERS, new Set())).toBe(true)
+    expect([lib, extra].filter(i => matches(i, { ...DEFAULT_FILTERS, onlyLibrary: true }, new Set())).map(i => i.code)).toEqual(['CRM'])
+  })
+
   it('形状检查：坏文件返回 null，坏条目被过滤', () => {
     expect(asEarningsCalendar(null)).toBeNull()
     expect(asEarningsCalendar({ schemaVersion: 2, generatedAt: 'x', items: [] })).toBeNull()

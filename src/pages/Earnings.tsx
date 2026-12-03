@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Callout, LoadError, Page, PageDataFreshness, Segmented } from '../components/ui'
 import { PageTitle } from '../components/ui/PageTabs'
 import { useCandidates } from '../features/candidates/useCandidates'
-import { EarningsCard, RatingBadge, SurpriseBadge } from '../features/earnings/EarningsCard'
+import { CompanyName, EarningsCard, LibraryBadge, RatingBadge, SurpriseBadge } from '../features/earnings/EarningsCard'
 import {
   addDays, asEarningsCalendar, candidateKeys, companyHref, DEFAULT_FILTERS, fmtAmount, fmtEps, fmtPct, groupByDay, matches, mostWatched,
   MEGA_CAP, shortDay, SLOT_LABEL, staleDays, venueKey, VENUE_NAME, weekDays, weekdayLabel,
@@ -52,6 +52,7 @@ function FilterBar({ filters, setFilters, counts }: { filters: Filters; setFilte
       <div className="ui-cluster" role="group" aria-label="范围">
         <button type="button" className={filters.onlyCandidates ? 'ui-chip is-active' : 'ui-chip'} aria-pressed={filters.onlyCandidates} onClick={() => setFilters({ ...filters, onlyCandidates: !filters.onlyCandidates })}>只看候选池</button>
         <button type="button" className={filters.onlyRated ? 'ui-chip is-active' : 'ui-chip'} aria-pressed={filters.onlyRated} onClick={() => setFilters({ ...filters, onlyRated: !filters.onlyRated })}>只看条件关注以上</button>
+        <button type="button" className={filters.onlyLibrary ? 'ui-chip is-active' : 'ui-chip'} aria-pressed={!!filters.onlyLibrary} onClick={() => setFilters({ ...filters, onlyLibrary: !filters.onlyLibrary })}>只看公司库</button>
       </div>
       <label className="ec-search">
         <span className="visually-hidden">搜索公司名称或代码</span>
@@ -75,7 +76,7 @@ function OffSeason({ data, venue }: { data: EarningsCalendar; venue: VenueFilter
           <p>这一周公司库里的港股没有已通告的业绩日。</p>
           <p className="ec-muted">{data.seasons.hk?.rule}</p>
         </>
-      ) : <p>这一周公司库里没有财报，或都被筛选条件排除了。</p>}
+      ) : <p>这一周没有收录范围内的财报，或都被筛选条件排除了。</p>}
     </div>
   )
 }
@@ -94,10 +95,10 @@ function WeekView({ data, days, filters, pool, title }: { data: EarningsCalendar
           <ol className="ec-watch__list">
             {watched.map(i => (
               <li key={`${i.market}:${i.code}`}>
-                <Link to={companyHref(i)}>{i.name}</Link>
+                <CompanyName item={i} />
                 <span className="ec-muted"> {weekdayLabel(i.date)} {shortDay(i.date)}{i.time === 'bmo' ? ' 盘前' : i.time === 'amc' ? ' 盘后' : ''}</span>
                 {pool.has(venueKey(i.market, i.code)) && <span className="ec-tag is-pool">候选池</span>}
-                <RatingBadge rating={i.research?.rating} />
+                <LibraryBadge item={i} />
               </li>
             ))}
           </ol>
@@ -148,7 +149,7 @@ function ReportedRow({ item, inPool, data }: { item: EarningsItem; inPool: boole
   return (
     <article className={`ec-row${inPool ? ' is-pool' : ''}`} aria-label={`${item.name} 已公布`}>
       <div className="ec-row__name">
-        <Link to={companyHref(item)}>{item.name}</Link>
+        <CompanyName item={item} />
         <small>{item.code} · {item.date}{item.period ? ` · ${item.period}` : ''}</small>
       </div>
       <div className="ec-row__nums">
@@ -162,7 +163,7 @@ function ReportedRow({ item, inPool, data }: { item: EarningsItem; inPool: boole
           </>
         ) : <span className="ec-muted">结果缺失（来源尚未更新）</span>}
       </div>
-      <div className="ec-row__tags">{inPool && <span className="ec-tag is-pool">候选池</span>}<RatingBadge rating={item.research?.rating} /></div>
+      <div className="ec-row__tags">{inPool && <span className="ec-tag is-pool">候选池</span>}<LibraryBadge item={item} /></div>
     </article>
   )
 }
@@ -237,13 +238,13 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
   // 市场与「只看候选池」写进网址（?venue=&mine=1）便于分享；默认值不写。评级与搜索仍是页面内状态。
   const [venue, setVenue] = useUrlTab<VenueFilter>('venue', VENUE_FILTERS, DEFAULT_FILTERS.venue)
   const [mine, setMine] = useUrlTab<'0' | '1'>('mine', ['0', '1'], '0')
-  const [local, setLocal] = useState({ onlyRated: DEFAULT_FILTERS.onlyRated, query: DEFAULT_FILTERS.query })
+  const [local, setLocal] = useState({ onlyRated: DEFAULT_FILTERS.onlyRated, onlyLibrary: !!DEFAULT_FILTERS.onlyLibrary, query: DEFAULT_FILTERS.query })
   const filters = useMemo<Filters>(() => ({ ...local, venue, onlyCandidates: mine === '1' }), [local, venue, mine])
   // 每次操作只改一项；两个网址参数各自 setSearchParams，同一事件里同时改会互相覆盖。
   const setFilters = (f: Filters): void => {
     if (f.venue !== venue) setVenue(f.venue)
     else if (f.onlyCandidates !== filters.onlyCandidates) setMine(f.onlyCandidates ? '1' : '0')
-    else setLocal({ onlyRated: f.onlyRated, query: f.query })
+    else setLocal({ onlyRated: f.onlyRated, onlyLibrary: !!f.onlyLibrary, query: f.query })
   }
   const [view, setView] = useState<View>('week0')
   const clock = useMemo(() => now ?? new Date(), [now])
@@ -273,7 +274,7 @@ export default function Earnings({ now }: { now?: Date } = {}): JSX.Element {
       <PageTitle>财报前瞻</PageTitle>
       <section className="ec-intro">
         <h2>财报前瞻：日期、一致预期与站内要验证的事</h2>
-        <p>公司库里的公司未来六周的财报日（盘前 / 盘后、日期是否已确认）、一致预期、近四季超预期幅度，以及我们自己的研究：站内评级、林奇分类、三情景位置和「这次要验证什么」。只整理事实与研究假设，不预测财报结果，也不是买卖指令。</p>
+        <p>公司库里的公司，加上公司库外市值 ≥ 100 亿美元的美股（标「库外」，只有日期、一致预期与实际结果，没有站内研究），未来六周的财报日（盘前 / 盘后、日期是否已确认）、一致预期、近四季超预期幅度，以及我们自己的研究：站内评级、林奇分类、三情景位置和「这次要验证什么」。只整理事实与研究假设，不预测财报结果，也不是买卖指令。</p>
       </section>
 
       {load.state === 'loading' && <p role="status" className="ec-muted">正在加载财报日历…</p>}

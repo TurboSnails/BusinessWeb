@@ -3,9 +3,14 @@
 Called by scripts/earnings-calendar.mjs; not meant to be run on its own except for debugging:
   uv run --python 3.12 --with yfinance==1.8.0 python scripts/earnings-calendar-yf.py request.json > out.json
 
-Input (request.json): {"start": "YYYY-MM-DD", "end": "YYYY-MM-DD", "us": ["NVDA", ...], "hk": ["0700.HK", ...], "deep": ["AAPL", ...]}
+Input (request.json): {"start": "YYYY-MM-DD", "end": "YYYY-MM-DD", "us": ["NVDA", ...], "hk": ["0700.HK", ...], "deep": ["AAPL", ...],
+                        "extraMinCap": 1e10, "extraDeepMax": 120}
   us   : Yahoo symbols of US-listed library companies (S&P 500 / NDX / ADR). Only those that appear in Yahoo's
          earnings calendar inside [start, end] (plus `deep`) get the per-ticker pass.
+  extraMinCap  : calendar rows NOT in `us` whose market cap >= this are returned too (calendar.extraRows), so large US
+                 companies outside the library (e.g. SNOW) still show up. Omitted / 0 = library only.
+  extraDeepMax : at most this many of those extra symbols (largest market cap first) get the per-ticker pass;
+                 the rest keep only the calendar row (date, timing, EPS estimate / actual).
   hk   : Yahoo symbols of HK library companies. Each gets a light calendar check; those inside the window get the per-ticker pass.
   deep : extra symbols that always get the per-ticker pass (e.g. last run's entries still inside the window).
 Output (stdout, JSON): raw facts only -- no ranking, no judgement. Normalisation happens in the Node script.
@@ -70,6 +75,7 @@ def calendar_rows(start, end):
             seen.add(key)
             rows.append({
                 'symbol': str(sym),
+                'company': r.get('Company') if isinstance(r.get('Company'), str) and r.get('Company') != 'nan' else None,
                 'event': r.get('Event Name') if isinstance(r.get('Event Name'), str) and r.get('Event Name') != 'nan' else None,
                 'start': iso(r.get('Event Start Date')),
                 'timing': r.get('Timing') if isinstance(r.get('Timing'), str) and r.get('Timing') != 'nan' else None,
@@ -147,16 +153,24 @@ def main():
     req = json.load(open(sys.argv[1], encoding='utf-8'))
     start, end = req['start'], req['end']
     us, hk, extra = set(req.get('us') or []), list(req.get('hk') or []), list(req.get('deep') or [])
+    extra_min_cap, extra_deep_max = num(req.get('extraMinCap')) or 0, int(req.get('extraDeepMax') or 0)
     result = {'fetchedAt': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'yfinance': yf.__version__,
               'calendar': {'ok': False, 'error': None, 'rows': []}, 'hkLight': {}, 'tickers': {}}
     try:
         rows = calendar_rows(start, end)
-        result['calendar'] = {'ok': True, 'error': None, 'rows': [r for r in rows if r['symbol'] in us], 'scanned': len(rows)}
+        extra_rows = [r for r in rows if r['symbol'] not in us and (r['marketCap'] or 0) >= extra_min_cap] if extra_min_cap > 0 else []
+        result['calendar'] = {'ok': True, 'error': None, 'rows': [r for r in rows if r['symbol'] in us], 'extraRows': extra_rows, 'scanned': len(rows)}
     except Exception as e:
         result['calendar']['error'] = err(e)
 
+    by_cap = sorted(result['calendar'].get('extraRows') or [], key=lambda r: -(r['marketCap'] or 0))
+    extra_deep = []
+    for r in by_cap:
+        if r['symbol'] not in extra_deep and len(extra_deep) < extra_deep_max:
+            extra_deep.append(r['symbol'])
+
     deep_set = []
-    for s in [r['symbol'] for r in result['calendar']['rows']] + extra:
+    for s in [r['symbol'] for r in result['calendar']['rows']] + extra + extra_deep:
         if s not in deep_set:
             deep_set.append(s)
 
