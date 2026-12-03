@@ -76,8 +76,8 @@ function LauncherButton({ busy = false, onClick }: { busy?: boolean; onClick?: (
     <button
       type="button"
       className={`song-launcher${busy ? ' is-busy' : ''}`}
-      aria-label={busy ? `正在加载《${PLAYLIST_TITLE}》` : `播放歌曲《${PLAYLIST_TITLE}》`}
-      title={`播放《${PLAYLIST_TITLE}》`}
+      aria-label={busy ? `正在加载歌曲${PLAYLIST_TITLE}` : `播放歌曲${PLAYLIST_TITLE}`}
+      title={`播放${PLAYLIST_TITLE}`}
       aria-busy={busy || undefined}
       onClick={onClick}
       onPointerEnter={prefetchPanel}

@@ -80,7 +80,7 @@ function useMediaSession(audio: HTMLAudioElement, track: Track, index: number, g
     if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return
     const session = navigator.mediaSession
     session.metadata = new MediaMetadata({
-      title: `${track.title}（${track.subtitle}）`,
+      title: track.title,
       artwork: [{ src: new URL(track.cover, window.location.href).href, sizes: '360x360', type: 'image/jpeg' }],
     })
     const n = PLAYLIST.length
@@ -175,7 +175,7 @@ export default function SongPlayerPanel({ audio, state, onStateChange, onClose }
         ? <Play size={18} aria-hidden="true" />
         : <Pause size={18} aria-hidden="true" />
 
-  const regionLabel = `歌曲《${track.title}》${track.subtitle}`
+  const regionLabel = `歌曲《${track.title}》`
 
   if (!expanded) {
     return (
@@ -185,7 +185,7 @@ export default function SongPlayerPanel({ audio, state, onStateChange, onClose }
         </button>
         <button type="button" className="song-mini__line" aria-label="展开歌词" onClick={() => setExpanded(true)}>
           <span className="song-mini__text">
-            {current.interlude ? `${track.title}·${track.subtitle} ${current.text}` : current.text}
+            {current.interlude ? `${track.title} ${current.text}` : current.text}
           </span>
           <ChevronUp size={16} aria-hidden="true" />
         </button>
@@ -216,18 +216,18 @@ export default function SongPlayerPanel({ audio, state, onStateChange, onClose }
         </button>
       </header>
 
-      <div className="song-player__tracks" role="group" aria-label="选择版本（按顺序连播）">
+      <div className="song-player__tracks" role="group" aria-label="选择歌曲（按顺序连播）">
         {PLAYLIST.map((t, i) => (
           <button
             key={t.id}
             type="button"
             className={`song-player__track${i === state.track ? ' is-on' : ''}`}
             aria-pressed={i === state.track}
-            aria-label={`第 ${i + 1} 首：${t.subtitle}，${formatTime(t.duration)}`}
-            title={`第 ${i + 1} 首：${t.title}（${t.subtitle}）`}
+            aria-label={`第 ${i + 1} 首：${t.title}，${formatTime(t.duration)}`}
+            title={`第 ${i + 1} 首：《${t.title}》`}
             onClick={() => goTo(i)}
           >
-            {t.subtitle}
+            {t.title}
             <span className="song-player__track-time">{formatTime(t.duration)}</span>
           </button>
         ))}
@@ -262,7 +262,7 @@ export default function SongPlayerPanel({ audio, state, onStateChange, onClose }
           className={`song-player__icon${state.repeat ? ' is-on' : ''}`}
           aria-label="列表循环"
           aria-pressed={state.repeat}
-          title={state.repeat ? '列表循环：开（放完从其一再来）' : '列表循环：关（放完最后一首即停）'}
+          title={state.repeat ? '列表循环：开（放完从第一首再来）' : '列表循环：关（放完最后一首即停）'}
           onClick={() => onStateChange({ ...state, repeat: !state.repeat })}
         >
           <Repeat size={16} aria-hidden="true" />

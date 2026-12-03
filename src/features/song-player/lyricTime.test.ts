@@ -27,21 +27,21 @@ describe('formatTime', () => {
   })
 })
 
-describe('《半生风雨》三版歌词时间轴', () => {
-  it.each(PLAYLIST.map(t => [t.subtitle, t] as const))('%s：从 0 开始、严格升序、都在时长内，44 句歌词加前奏间奏尾奏', (_name, track) => {
+describe('歌单与歌词时间轴', () => {
+  it.each(PLAYLIST.map(t => [t.title, t] as const))('%s：从 0 开始、严格升序、都在时长内，前奏开头、尾奏结尾', (_name, track) => {
     const cues = LYRICS[track.id]
-    expect(cues[0].start).toBe(0)
+    expect(cues[0]).toMatchObject({ start: 0, interlude: true })
     for (let i = 1; i < cues.length; i++) expect(cues[i].start).toBeGreaterThan(cues[i - 1].start)
     expect(cues[cues.length - 1].start).toBeLessThan(track.duration)
-    expect(cues.filter(c => !c.interlude)).toHaveLength(44)
-    expect(cues.filter(c => c.interlude).map(c => c.text)).toEqual(['♪ 前奏', '♪ 间奏', '♪ 尾奏'])
+    expect(cues.at(-1)?.text).toBe('♪ 尾奏')
   })
 
-  it('顺序：其一、其二是「土丘之上」版，其三是「山还是山」版', () => {
-    expect(PLAYLIST.map(t => t.subtitle)).toEqual(['其一', '其二', '其三'])
-    const outro = (id: (typeof PLAYLIST)[number]['id']) => LYRICS[id].filter(c => !c.interlude).at(-4)?.text
-    expect(outro('ban-sheng-feng-yu-1')).toBe('土丘之上，山风悠悠')
-    expect(outro('ban-sheng-feng-yu-2')).toBe('土丘之上，山风悠悠')
-    expect(outro('ban-sheng-feng-yu-3')).toBe('山还是山，风还是风')
+  it('顺序：半生风雨（原先的第一版）→ 又是星期一；歌词句数与原文一致', () => {
+    expect(PLAYLIST.map(t => t.title)).toEqual(['半生风雨', '又是星期一'])
+    const lines = (id: (typeof PLAYLIST)[number]['id']) => LYRICS[id].filter(c => !c.interlude)
+    expect(lines('ban-sheng-feng-yu-1')).toHaveLength(44)
+    expect(lines('ban-sheng-feng-yu-1').at(-4)?.text).toBe('土丘之上，山风悠悠')
+    expect(lines('you-shi-xing-qi-yi')).toHaveLength(56)
+    expect(lines('you-shi-xing-qi-yi').at(-1)?.text).toBe('我先去吃饭。')
   })
 })
