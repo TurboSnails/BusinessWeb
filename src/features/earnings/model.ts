@@ -66,7 +66,7 @@ export interface EarningsItem {
   appoint?: { first: string | null; changes: number; actual: string | null }
   /** 本次该源失败，沿用上次文件的条目 */
   carried?: boolean
-  /** false：公司库外的美股（Yahoo 日历市值 ≥ 100 亿美元），名称为 Yahoo 英文名、没有站内研究页；缺省为库内 */
+  /** false：公司库外的美股（Yahoo 日历市值 ≥ 500 亿美元），名称为 Yahoo 英文名、没有站内研究页；缺省为库内 */
   inLibrary?: boolean
 }
 export interface CnNotice {

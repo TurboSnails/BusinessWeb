@@ -24,7 +24,7 @@ export function CompanyName({ item, className }: { item: { market: string; code:
 
 /** 库外美股标记（替代「无站内评级」） */
 export function LibraryBadge({ item }: { item: { inLibrary?: boolean; research?: ResearchSummary | null } }): JSX.Element {
-  return isInLibrary(item) ? <RatingBadge rating={item.research?.rating} /> : <span className="ec-tag is-muted" title="公司库外的美股（市值 ≥ 100 亿美元），没有站内研究">库外</span>
+  return isInLibrary(item) ? <RatingBadge rating={item.research?.rating} /> : <span className="ec-tag is-muted" title="公司库外的美股（市值 ≥ 500 亿美元），没有站内研究">库外</span>
 }
 
 /** 情景带：悲观—乐观区间上标出现价，写明相对基准情景的幅度与价格日期 */

@@ -4,7 +4,7 @@ Called by scripts/earnings-calendar.mjs; not meant to be run on its own except f
   uv run --python 3.12 --with yfinance==1.8.0 python scripts/earnings-calendar-yf.py request.json > out.json
 
 Input (request.json): {"start": "YYYY-MM-DD", "end": "YYYY-MM-DD", "us": ["NVDA", ...], "hk": ["0700.HK", ...], "deep": ["AAPL", ...],
-                        "extraMinCap": 1e10, "extraDeepMax": 120}
+                        "extraMinCap": 5e10, "extraDeepMax": 120}
   us   : Yahoo symbols of US-listed library companies (S&P 500 / NDX / ADR). Only those that appear in Yahoo's
          earnings calendar inside [start, end] (plus `deep`) get the per-ticker pass.
   extraMinCap  : calendar rows NOT in `us` whose market cap >= this are returned too (calendar.extraRows), so large US

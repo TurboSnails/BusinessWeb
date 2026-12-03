@@ -41,6 +41,8 @@ test('large US companies outside the library: library code style, Yahoo name, ne
   assert.deepEqual(extraCompany({ symbol: 'BF-B', company: null }, lib), { market: 'us', code: 'BF.B', name: 'BF-B', extra: true })
   assert.equal(extraCompany({ symbol: 'CRM', company: 'Salesforce, Inc.' }, lib), null)
   assert.equal(extraCompany({ symbol: '^GSPC' }, lib), null)
+  assert.equal(extraCompany({ symbol: 'XIACY', company: 'Xiaomi Corporation' }, lib), null)
+  assert.equal(extraCompany({ symbol: 'NTIOF', company: 'National Bank of Canada' }, lib), null)
 })
 
 test('HK time is only derived for confirmed dates (HKT): pre-open / lunch break / after close', () => {

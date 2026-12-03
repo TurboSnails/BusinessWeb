@@ -36,7 +36,7 @@ export const PAST_DAYS = 14
 export const AHEAD_DAYS = 42
 export const NOTICE_DAYS = 45
 /** 公司库外的美股：Yahoo 日历里市值 ≥ 这个数（美元）的也收进来（标 inLibrary: false，没有站内研究） */
-export const EXTRA_MIN_CAP = 10e9
+export const EXTRA_MIN_CAP = 50e9
 /** 库外美股里最多这么多家（按市值从大到小）做逐只采集（一致预期营收、历史超预期、季度营收）；其余只有日历行的 EPS 预期 / 实际 */
 export const EXTRA_DEEP_MAX = 120
 const REQUEST_TIMEOUT_MS = 20_000
@@ -194,11 +194,13 @@ export function usDateFromRow(row) {
 
 /**
  * 公司库外的美股日历行 → 条目用的公司（market 'us'，代码按公司库写法 BF-B → BF.B）。
- * 与库内公司重名（同一 Yahoo 代码）或代码不合法时返回 null。
+ * 与库内公司重名（同一 Yahoo 代码）、代码不合法，或是场外（OTC）外国股代码时返回 null：
+ * 5 个字母以 F（外国普通股）/ Y（ADR）结尾的是场外惯例写法（XIACY 小米、NTIOF 加拿大国民银行），
+ * 本公司多已在港股 / 其他市场收录，留着会重复。
  */
 export function extraCompany(row, bySymbol) {
   const sym = String(row?.symbol ?? '')
-  if (!/^[A-Z][A-Z0-9]{0,6}(?:-[A-Z0-9]{1,3})?$/.test(sym) || bySymbol?.has(sym)) return null
+  if (!/^[A-Z][A-Z0-9]{0,6}(?:-[A-Z0-9]{1,3})?$/.test(sym) || /^[A-Z]{4}[FY]$/.test(sym) || bySymbol?.has(sym)) return null
   return { market: 'us', code: legacyUsCode(sym), name: row.company || sym, extra: true }
 }
 
