@@ -1,0 +1,32 @@
+{
+ "ths_code": "20:561830",
+ "fetched_at": "2026-12-04T01:24:39+08:00",
+ "periods": [
+  {
+   "start_day": "2026-11-27",
+   "end_day": "2026-12-03",
+   "period_rise": 9.59,
+   "period_change": 0.063,
+   "main_amount_in": -306139,
+   "duration": 5,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-11-04",
+   "end_day": "2026-11-10",
+   "period_rise": 5.01,
+   "period_change": 0.037,
+   "main_amount_in": -316240,
+   "duration": 5,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-11-10"
+   ],
+   "up_down_flag": null
+  }
+ ]
+}

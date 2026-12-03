@@ -1,12 +1,12 @@
 {
  "last_run": {
-  "run_id": "20261203T020533",
-  "started_at": "2026-12-03T02:05:33+08:00",
+  "run_id": "20261204T012403",
+  "started_at": "2026-12-04T01:24:03+08:00",
   "trigger": "scheduled",
   "status": "success",
-  "finished_at": "2026-12-03T02:07:24+08:00",
-  "collected_on": "2026-12-03",
-  "source_as_of": "2026-12-02",
+  "finished_at": "2026-12-04T01:25:53+08:00",
+  "collected_on": "2026-12-04",
+  "source_as_of": "2026-12-03",
   "counts": {
    "all": 956,
    "trend_retracement": 1,
@@ -20,13 +20,13 @@
   "message": null
  },
  "last_success": {
-  "run_id": "20261203T020533",
-  "started_at": "2026-12-03T02:05:33+08:00",
+  "run_id": "20261204T012403",
+  "started_at": "2026-12-04T01:24:03+08:00",
   "trigger": "scheduled",
   "status": "success",
-  "finished_at": "2026-12-03T02:07:24+08:00",
-  "collected_on": "2026-12-03",
-  "source_as_of": "2026-12-02",
+  "finished_at": "2026-12-04T01:25:53+08:00",
+  "collected_on": "2026-12-04",
+  "source_as_of": "2026-12-03",
   "counts": {
    "all": 956,
    "trend_retracement": 1,
