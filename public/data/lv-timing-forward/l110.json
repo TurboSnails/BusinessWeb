@@ -4,7 +4,7 @@
     {
       "id": "csindex",
       "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "fetchedAt": "2026-12-02T18:23:42.514Z"
+      "fetchedAt": "2026-12-03T16:05:45.467Z"
     },
     {
       "id": "equity-bond-spread",
@@ -12,8 +12,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-02",
-  "generatedAt": "2026-12-02T18:23:42.514Z",
+  "asOf": "2026-12-03",
+  "generatedAt": "2026-12-03T16:05:45.467Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -132,6 +132,24 @@
       0.5,
       0.5,
       []
+    ],
+    [
+      "2026-12-03",
+      6116.91,
+      24915.03,
+      "2026-12-01",
+      6.22,
+      -0.13904737,
+      1,
+      0,
+      0,
+      1,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      []
     ]
   ],
   "missing": [],
@@ -139,86 +157,92 @@
     "dates": [
       "2026-11-30",
       "2026-12-01",
-      "2026-12-02"
+      "2026-12-02",
+      "2026-12-03"
     ],
     "LVF2": [
       1,
       0.99603759,
-      0.99240128
+      0.99240128,
+      0.98989741
     ],
     "LVMIX50": [
       1,
       0.99603759,
-      0.99240128
+      0.99240128,
+      0.98989741
     ],
     "HOLD300": [
       1,
       0.99121053,
-      0.98970374
+      0.98970374,
+      0.98587126
     ],
     "HOLDLV": [
       1,
       1.00086465,
-      0.99507826
+      0.99507826,
+      0.99391029
     ],
     "LV50CASH": [
       1,
       1.00046254,
-      0.99760028
+      0.99760028,
+      0.99704451
     ]
   },
   "summary": {
     "from": "2026-12-01",
-    "through": "2026-12-02",
-    "tradingDays": 2,
+    "through": "2026-12-03",
+    "tradingDays": 3,
     "months": 0,
     "strategies": {
       "LVF2": {
-        "total": -0.00759872,
+        "total": -0.01010259,
         "annual": null,
-        "maxDrawdown": -0.00759872,
+        "maxDrawdown": -0.01010259,
         "avgLv": 0.5,
         "avgHs": 0.5
       },
       "LVMIX50": {
-        "total": -0.00759872,
+        "total": -0.01010259,
         "annual": null,
-        "maxDrawdown": -0.00759872,
+        "maxDrawdown": -0.01010259,
         "avgLv": 0.5,
         "avgHs": 0.5
       },
       "HOLD300": {
-        "total": -0.01029626,
+        "total": -0.01412874,
         "annual": null,
-        "maxDrawdown": -0.01029626,
+        "maxDrawdown": -0.01412874,
         "avgLv": 0,
         "avgHs": 1
       },
       "HOLDLV": {
-        "total": -0.00492174,
+        "total": -0.00608971,
         "annual": null,
-        "maxDrawdown": -0.00578139,
+        "maxDrawdown": -0.00694835,
         "avgLv": 1,
         "avgHs": 0
       },
       "LV50CASH": {
-        "total": -0.00239972,
+        "total": -0.00295549,
         "annual": null,
-        "maxDrawdown": -0.00286093,
+        "maxDrawdown": -0.00341645,
         "avgLv": 0.5,
         "avgHs": 0
       },
       "STATIC_LVF2": {
-        "total": -0.00660532,
+        "total": -0.0091117,
         "annual": null,
-        "maxDrawdown": -0.00660532,
+        "maxDrawdown": -0.0091117,
         "avgLv": 0.5,
         "avgHs": 0.5
       },
       "STATIC_LVMIX50": {
-        "total": -0.00660532,
+        "total": -0.0091117,
         "annual": null,
-        "maxDrawdown": -0.00660532,
+        "maxDrawdown": -0.0091117,
         "avgLv": 0.5,
         "avgHs": 0.5
       }
@@ -226,7 +250,7 @@
     "hs300Drawdown20": false
   },
   "state": {
-    "asOf": "2026-12-02",
+    "asOf": "2026-12-03",
     "shadow": 1,
     "pending": null,
     "z": -0.13904737,
