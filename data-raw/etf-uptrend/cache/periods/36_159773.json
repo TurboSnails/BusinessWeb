@@ -1,0 +1,102 @@
+{
+ "ths_code": "36:159773",
+ "fetched_at": "2026-12-04T06:04:06+08:00",
+ "periods": [
+  {
+   "start_day": "2026-11-27",
+   "end_day": "2026-12-03",
+   "period_rise": 14.58,
+   "period_change": 0.128,
+   "main_amount_in": 2488845,
+   "duration": 5,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-12-03"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-08-04",
+   "end_day": "2026-08-18",
+   "period_rise": 14.47,
+   "period_change": 0.176,
+   "main_amount_in": 834237,
+   "duration": 11,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-06-15",
+   "end_day": "2026-06-25",
+   "period_rise": 12.49,
+   "period_change": 0.175,
+   "main_amount_in": 121409,
+   "duration": 8,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-06-23"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-04-30",
+   "end_day": "2026-05-29",
+   "period_rise": 13.95,
+   "period_change": 0.185,
+   "main_amount_in": -5337463,
+   "duration": 19,
+   "has_step_signal": true,
+   "step_signal_count": 3,
+   "step_signal_dates": [
+    "2026-05-15",
+    "2026-05-18",
+    "2026-05-29"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-04-08",
+   "end_day": "2026-04-23",
+   "period_rise": 15.15,
+   "period_change": 0.177,
+   "main_amount_in": 950743,
+   "duration": 12,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-04-23"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2025-12-22",
+   "end_day": "2026-01-27",
+   "period_rise": 9.66,
+   "period_change": 0.113,
+   "main_amount_in": 5910367,
+   "duration": 25,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2025-12-31"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2025-11-28",
+   "end_day": "2025-12-10",
+   "period_rise": 7.12,
+   "period_change": 0.081,
+   "main_amount_in": 3096019,
+   "duration": 9,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  }
+ ]
+}

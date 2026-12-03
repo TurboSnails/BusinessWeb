@@ -1,0 +1,100 @@
+{
+ "ths_code": "36:159858",
+ "fetched_at": "2026-12-04T06:04:19+08:00",
+ "periods": [
+  {
+   "start_day": "2026-11-27",
+   "end_day": "2026-12-03",
+   "period_rise": 5.75,
+   "period_change": 0.035,
+   "main_amount_in": -2859167,
+   "duration": 5,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-12-03"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-11-04",
+   "end_day": "2026-11-10",
+   "period_rise": 5.48,
+   "period_change": 0.035,
+   "main_amount_in": 7777933,
+   "duration": 5,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-11-10"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-09-16",
+   "end_day": "2026-09-23",
+   "period_rise": 6.02,
+   "period_change": 0.04,
+   "main_amount_in": -5402892,
+   "duration": 6,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-08-04",
+   "end_day": "2026-08-17",
+   "period_rise": 11.99,
+   "period_change": 0.08,
+   "main_amount_in": 10867826,
+   "duration": 10,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-08-14"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-06-10",
+   "end_day": "2026-07-16",
+   "period_rise": 28.27,
+   "period_change": 0.16,
+   "main_amount_in": 12946632,
+   "duration": 26,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-03-27",
+   "end_day": "2026-04-07",
+   "period_rise": 9.12,
+   "period_change": 0.056,
+   "main_amount_in": 4187987,
+   "duration": 7,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-04-07"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2025-12-19",
+   "end_day": "2026-01-14",
+   "period_rise": 6.3,
+   "period_change": 0.042,
+   "main_amount_in": 2701468,
+   "duration": 17,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-01-14"
+   ],
+   "up_down_flag": null
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "ths_code": "36:159805",
+ "fetched_at": "2026-12-04T06:04:11+08:00",
+ "periods": [
+  {
+   "start_day": "2026-11-27",
+   "end_day": "2026-12-03",
+   "period_rise": 7.09,
+   "period_change": 0.07,
+   "main_amount_in": -7662056,
+   "duration": 5,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-12-03"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-11-02",
+   "end_day": "2026-11-11",
+   "period_rise": 16.02,
+   "period_change": 0.165,
+   "main_amount_in": -19241552,
+   "duration": 8,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-10-09",
+   "end_day": "2026-10-14",
+   "period_rise": 7.78,
+   "period_change": 0.084,
+   "main_amount_in": 6094231,
+   "duration": 4,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-08-27",
+   "end_day": "2026-09-08",
+   "period_rise": 7.91,
+   "period_change": 0.089,
+   "main_amount_in": -41890596,
+   "duration": 9,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-09-03"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-07-28",
+   "end_day": "2026-08-06",
+   "period_rise": 12.5,
+   "period_change": 0.134,
+   "main_amount_in": -8380400,
+   "duration": 8,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-08-06"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-03-27",
+   "end_day": "2026-04-22",
+   "period_rise": 6.19,
+   "period_change": 0.084,
+   "main_amount_in": 22584844,
+   "duration": 18,
+   "has_step_signal": true,
+   "step_signal_count": 4,
+   "step_signal_dates": [
+    "2026-04-02",
+    "2026-04-13",
+    "2026-04-14",
+    "2026-04-22"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-02-09",
+   "end_day": "2026-02-12",
+   "period_rise": 6.5,
+   "period_change": 0.105,
+   "main_amount_in": -7484516,
+   "duration": 4,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2025-12-17",
+   "end_day": "2026-01-15",
+   "period_rise": 35.8,
+   "period_change": 0.465,
+   "main_amount_in": -437139836,
+   "duration": 20,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-01-15"
+   ],
+   "up_down_flag": null
+  }
+ ]
+}
