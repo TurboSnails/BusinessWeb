@@ -18,6 +18,11 @@
    "at": "2026-12-02T11:13:50.244Z",
    "runAsOf": "2026-12-02",
    "added": 72
+  },
+  {
+   "at": "2026-12-03T10:46:23.471Z",
+   "runAsOf": "2026-12-03",
+   "added": 4
   }
  ],
  "items": [
@@ -1754,14 +1759,105 @@
    "name": "机器人ETF华夏",
    "src": "em",
    "run": 0
+  },
+  {
+   "code": "588000",
+   "prevDate": "2026-12-01",
+   "prevClose": 1.451,
+   "open": 1.46,
+   "close": 1.477,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1.0179186768
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0179186768
+   },
+   "hold": 1.0179186768,
+   "name": "科创50ETF华夏",
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "588170",
+   "prevDate": "2026-12-01",
+   "prevClose": 0.777,
+   "open": 0.786,
+   "close": 0.801,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1.0308880309
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0308880309
+   },
+   "hold": 1.0308880309,
+   "name": "科创半导体ETF华夏",
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "588200",
+   "prevDate": "2026-12-01",
+   "prevClose": 0.936,
+   "open": 0.945,
+   "close": 0.959,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1.0245726496
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0245726496
+   },
+   "hold": 1.0245726496,
+   "name": "科创芯片ETF嘉实",
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "588800",
+   "prevDate": "2026-12-01",
+   "prevClose": 1.348,
+   "open": 1.365,
+   "close": 1.377,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1.0215133531
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0215133531
+   },
+   "hold": 1.0215133531,
+   "name": "科创100ETF华夏",
+   "src": "em",
+   "run": 1
   }
  ],
- "missing": [
-  "588000",
-  "588170",
-  "588200",
-  "588800"
- ],
+ "missing": [],
  "lCheck": {
   "compared": 72,
   "mismatched": [],
