@@ -13,7 +13,7 @@
     }
   ],
   "asOf": "2026-12-02",
-  "generatedAt": "2026-12-02T23:04:26.411Z",
+  "generatedAt": "2026-12-03T00:09:33.221Z",
   "frequency": "daily",
   "expectedLagDays": 5,
   "calendar": "days",
@@ -168,7 +168,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -179,7 +179,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -197,7 +197,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -208,7 +208,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -219,7 +219,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -230,7 +230,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -241,7 +241,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "none"
     },
     {
@@ -252,7 +252,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -493,7 +493,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "none",
       "holders": [
         {
@@ -516,7 +516,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
@@ -534,7 +534,7 @@
       "last": "2026-12-02",
       "asOf": "2026-12-02",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok",
       "holders": [
         {
