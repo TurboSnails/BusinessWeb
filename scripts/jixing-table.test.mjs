@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   applyIndustryFetchResult, buildRow, canPublish, danjuanSym, decideIndustryFetchResult, histPayload, industryDateQueried,
-  industrySlotHasData, marketCloses, mergeHistory, parseCniSnapshot, parseCsiHistory, parseCsiSnapshot,
+  industrySlotHasData, marketCloses, mergeHistory, mergeTradingDays, parseCniSnapshot, parseCsiHistory, parseCsiSnapshot,
   parseDanjuanDetail, parseDanjuanHistory, parseIndustryPb, percentile, pickIndustryMetrics, planIndustryFetch,
   slimRow, sourceDate, valuationStatus, windowStart,
 } from './jixing-table-lib.mjs'
@@ -269,4 +269,17 @@ test('蛋卷详情须同日且 pe 为正；历史按北京日合并 pe/pb', () =
     ['2026-11-16', 24.12, 2.2],
     [target, 24.03, 2.16],
   ])
+})
+
+test('mergeTradingDays：国证日行情未到当天时用日 K 补，两边收盘不一致拒绝', () => {
+  const cni = new Map([['2026-12-02', 11062.4336], ['2026-12-03', 11035.2037]])
+  const kline = new Map([['2026-12-03', 11035.204], ['2026-12-04', 10701.06]])
+  const merged = mergeTradingDays(cni, kline)
+  assert.equal(merged.ok, true)
+  assert.deepEqual([...merged.days.keys()], ['2026-12-02', '2026-12-03', '2026-12-04'])
+  assert.equal(merged.days.get('2026-12-03'), 11035.2037, '两边都有时以国证为准')
+  const bad = mergeTradingDays(cni, new Map([['2026-12-03', 11000]]))
+  assert.equal(bad.ok, false)
+  assert.match(bad.reason, /不一致/)
+  assert.equal(mergeTradingDays(new Map(), new Map()).days.size, 0)
 })

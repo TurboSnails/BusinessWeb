@@ -14,7 +14,7 @@ import {
   pickTencentShares, prevTradingDay, readXlsxRows, shareJump, shouldReplace, sseUrl, summarize, szseUrl, targetDate, tencentSharesDate, tencentUrl, tradingDaysBack, universeOk, validDate,
 } from './ths-etf-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
-import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
+import { createHostBreaker, fetchKlineFromUrl, loadSinaNode, recordedFallbacks } from './lib/cn-quotes-ths.mjs'
 
 const OUT = 'public/data/ths-tab-etf.json'
 const RAW = 'data-raw/ths-tab-etf'
@@ -46,6 +46,8 @@ async function http(url, { headers = {}, as = 'json', retries = 2, timeout = 250
   const cause = last?.cause ? `${last.cause.code ?? ''} ${last.cause.message ?? ''}`.trim() : ''
   throw new Error(`${new URL(url).host}：${last?.message ?? last}${cause ? `（${cause}）` : ''}`)
 }
+// 日 K：东财 → 腾讯 → 新浪（都是不复权收盘）；连续失败的域名熔断 2 分钟，直接换下一家
+const klineGet = createHostBreaker({ threshold: 4, cooldownMs: 120_000, log: m => log(`日 K：${m}`) })((u, opts) => http(u, { headers: opts?.headers ?? { Referer: 'https://quote.eastmoney.com/' } }))
 async function pool(items, n, fn) {
   let next = 0
   await Promise.all(Array.from({ length: n }, async () => { while (next < items.length) { const i = next++; await fn(items[i], i) } }))
@@ -71,7 +73,7 @@ function loadDays() {
 }
 
 async function fetchEmList() {
-  const meta = {}
+  let meta = {}
   try {
     for (const g of EM_GROUPS) {
       for (let pn = 1, total = Infinity; (pn - 1) * 100 < total && pn <= 30; pn += 1) {
@@ -82,7 +84,17 @@ async function fetchEmList() {
         for (const r of rows) { const code = String(r.f12 ?? ''); const name = String(r.f14 ?? '').trim(); if (/^\d{6}$/.test(code) && name) meta[code] = { name, cat: classify(name, g) } }
       }
     }
-  } catch (e) { log(`⚠ 东方财富 ETF 清单不可用（${e.message}），名称/分类改用交易所简称`) }
+  } catch (e) {
+    // 东财 push2delay 清单境外一律 502：改用新浪 ETF 列表补名称与代码范围（含新上市）。新浪没有东财的货币 / 跨境 / 商品分组，
+    // 已有存档分类的沿用存档，新代码按名称归类
+    meta = {}
+    try {
+      const old = readJson(META, {})
+      const rows = await loadSinaNode((u, { headers } = {}) => http(u, { headers }), { node: 'etf_hq_fund', min: 500 })
+      for (const r of rows) { const name = String(r.name ?? '').trim(); if (name) meta[r.code] = old[r.code]?.name ? old[r.code] : { name, cat: classify(name) } }
+      log(`⚠ 东方财富 ETF 清单不可用（${e.message}），名称改用新浪 ETF 列表 ${rows.length} 只`)
+    } catch (e2) { log(`⚠ 东方财富 ETF 清单不可用（${e.message}），新浪 ETF 列表也不可用（${e2.message}），名称/分类改用交易所简称`) }
+  }
   return meta
 }
 function mergeMeta(em, fallbackNames) {
@@ -255,7 +267,7 @@ async function main() {
     const want = need.get(code)
     try {
       const back = tradingDaysBack(asOf, 120).reverse().indexOf(want.slice().sort()[0])
-      const k = parseKline(await fetchDailyKlineFromUrl(klineUrl(code, back < 0 ? 120 : back + 3), { get: (u, opts) => http(u, { headers: opts?.headers ?? { Referer: 'https://quote.eastmoney.com/' } }) }), code)
+      const k = parseKline(await fetchKlineFromUrl(klineUrl(code, back < 0 ? 120 : back + 3), { get: klineGet }), code)
       for (const d of want) if (k[d] !== undefined) days[d].close[code] = k[d]
     } catch { kfail += 1 }
   })
@@ -285,6 +297,7 @@ async function main() {
       { label: '深交所 · 基金规模（每日份额）', url: 'https://www.szse.cn/market/fund/volume/etf/index.html' },
       { label: '腾讯行情 · ETF 收盘价（深交所不可达时也取其总份额字段）', url: 'https://qt.gtimg.cn/q=sh510300' },
       { label: '东方财富 · ETF 日 K（不复权收盘价）', url: klineUrl('510300', 5) },
+      ...(recordedFallbacks().sina ? [{ label: '新浪 · ETF 日 K（东财、腾讯都取不到时的备用，不复权收盘价）', url: 'https://money.finance.sina.com.cn/' }] : []),
       { label: '中证指数 · 公告', url: 'https://www.csindex.com.cn/#/about/newsCenter' },
     ],
   }

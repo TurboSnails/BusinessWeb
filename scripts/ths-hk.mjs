@@ -1,14 +1,16 @@
 // 同花顺 · 港股通与AH：南向资金、AH 溢价、港股通持股、港股卖空。只用公开来源，均为带日期的数据。
 // 四个数据块各自校验、各自带日期；某块失败时沿用上一份文件里的该块（页面显示它自己的日期），全部没有更新则不写文件。
-// 港股交易日历取恒生 AH 溢价指数日 K 的日期，不用 A 股日历。BACKFILL=1 时补齐 HKEX 日报表存档里缺的卖空数据。
+// 港股交易日历取恒生指数日 K 的日期（东财取不到时用腾讯港股日 K），不用 A 股日历。
+// 东财 push2 实时接口境外一律 502（2026-12）：AH 配对清单取不到时沿用上一份文件的配对（行情仍现取腾讯）；
+// 恒生 AH 溢价指数日 K 取不到时用上一份文件的指数历史接上新浪实时行情的当天收盘。BACKFILL=1 时补齐 HKEX 日报表存档里缺的卖空数据。
 // AH 溢价的港元中间价读统一汇率表 public/data/fx.json（TODO 3.7，hkdCnyFromFxTable）；只有 fx.json 整个文件缺失时才现取东财 120.HKDCNYC。
 import fs from 'node:fs'
 import {
   FX_SECID, HK_CLOSE_MIN, HSAHP_SECID, HSI_SECID, hkOnly, SOUTH_TYPES, ahFxSource, ahListUrl, buildAh, hkdCnyFromFxTable, hkdCnyFromKline, buildHoldings, buildShort, buildSouth, compactShort, southToHkd, connectStatUrl, dayQuoteUrl,
-  holdUrl, klineUrl, latestHoldDate, parseAhList, parseConnectStat, parseKline, parseQt, parseShortSelling, parseSouthHistory, qtCodesFor, qtUrl, settledKline, shortCandidates, southUrl,
+  appendIndexPoint, holdUrl, klineUrl, latestHoldDate, pairsFromRows, parseAhList, parseConnectStat, parseKline, parseQt, parseShortSelling, parseSouthHistory, qtCodesFor, qtUrl, settledKline, shortCandidates, southUrl,
 } from './ths-hk-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
-import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
+import { createHostBreaker, fetchKlineFromUrl, fetchTencentHkKline, parseSinaHkQuote, sinaHkQuoteUrl } from './lib/cn-quotes-ths.mjs'
 import { readFxTableIfPresent } from './lib/fx.mjs'
 
 const OUT = 'public/data/ths-tab-hk.json'
@@ -28,15 +30,14 @@ async function fetchRaw(url, { referer = 'https://quote.eastmoney.com/', timeout
     }
   }
 }
+const klineGet = createHostBreaker({ threshold: 2, cooldownMs: 120_000, log: m => console.error(`日 K：${m}`) })(async (u) => {
+  const res = await fetchRaw(u)
+  if (!res.ok) throw new Error(`HTTP ${res.status} ${u}`)
+  return res.json()
+})
 async function getJson(url) {
-  // 东财日 K：东财失败时按腾讯备用（港股 / 汇率 secid 腾讯补不了，照常抛东财错）
-  if (String(url).includes('/api/qt/stock/kline/get')) {
-    return fetchDailyKlineFromUrl(url, { get: async (u) => {
-      const res = await fetchRaw(u)
-      if (!res.ok) throw new Error(`HTTP ${res.status} ${u}`)
-      return res.json()
-    } })
-  }
+  // 东财日 K：东财失败时按腾讯、新浪备用（港股 / 汇率 secid 补不了，照常抛东财错）
+  if (String(url).includes('/api/qt/stock/kline/get')) return fetchKlineFromUrl(url, { get: klineGet })
   const res = await fetchRaw(url)
   if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`)
   return res.json()
@@ -64,11 +65,30 @@ async function south() {
   return buildSouth(history, parseConnectStat(text, date, english))
 }
 
-async function ah(index) {
-  const first = await getJson(ahListUrl(1))
-  const pages = Math.ceil((first?.data?.total ?? 0) / 100)
-  const rest = await seq(pages, p => getJson(ahListUrl(p)))
-  const pairs = parseAhList([first, ...rest])
+/** 恒生指数日 K：东财 → 腾讯港股日 K */
+async function hsiKline(lmt) {
+  try { return await getJson(klineUrl(HSI_SECID, lmt)) } catch (e) {
+    console.error(`恒生指数东财日 K 不可得（${e.message}），改用腾讯港股日 K`)
+    return fetchTencentHkKline({ secid: HSI_SECID, lmt }, { get: klineGet })
+  }
+}
+let ahPairsNote = null
+async function ahPairs(prev) {
+  try {
+    const first = await getJson(ahListUrl(1))
+    const pages = Math.ceil((first?.data?.total ?? 0) / 100)
+    const rest = await seq(pages, p => getJson(ahListUrl(p)))
+    return parseAhList([first, ...rest])
+  } catch (e) {
+    const pairs = pairsFromRows(prev?.ah?.rows)
+    ahPairsNote = `AH 配对清单沿用 ${prev.ah.asOf} 的 ${pairs.length} 对（东方财富 AH 列表境外不可达），行情为当天腾讯收盘价`
+    console.error(`AH 列表不可得（${e.message}）：${ahPairsNote}`)
+    return pairs
+  }
+}
+
+async function ah(index, prev) {
+  const pairs = await ahPairs(prev)
   const codes = qtCodesFor(pairs)
   const quotes = new Map()
   for (let i = 0; i < codes.length; i += 120) {
@@ -77,9 +97,10 @@ async function ah(index) {
     for (const [k, v] of parseQt(new TextDecoder('gbk').decode(await res.arrayBuffer()))) quotes.set(k, v)
   }
   const table = readFxTableIfPresent()
-  if (table) return buildAh(pairs, quotes, date => hkdCnyFromFxTable(table, date), index, now)
+  const note = (out) => (ahPairsNote ? { ...out, pairsNote: ahPairsNote } : out)
+  if (table) return note(buildAh(pairs, quotes, date => hkdCnyFromFxTable(table, date), index, now))
   console.error('public/data/fx.json 不存在：港元中间价改为现取东财 120.HKDCNYC（兜底）')
-  return buildAh(pairs, quotes, hkdCnyFromKline(parseKline(await getJson(klineUrl(FX_SECID, 10)))), index, now)
+  return note(buildAh(pairs, quotes, hkdCnyFromKline(parseKline(await getJson(klineUrl(FX_SECID, 10)))), index, now))
 }
 
 async function holdings() {
@@ -143,14 +164,24 @@ async function main() {
   const prev = readJson(OUT)
   // 港股日历取恒生指数日 K（东财的 HSAHP 在香港假期也有 K 线，例如 2026-10-19 重阳节，因此只保留恒指也有的日期）
   let calendar = [], index = []
+  let indexSource = 'eastmoney'
   try {
-    calendar = settledKline(parseKline(await getJson(klineUrl(HSI_SECID, 800))), now, HK_CLOSE_MIN).map(r => r.date)
-    index = hkOnly(settledKline(parseKline(await getJson(klineUrl(HSAHP_SECID, 760))), now, HK_CLOSE_MIN), calendar)
+    calendar = settledKline(parseKline(await hsiKline(800)), now, HK_CLOSE_MIN).map(r => r.date)
+    try {
+      index = hkOnly(settledKline(parseKline(await getJson(klineUrl(HSAHP_SECID, 760))), now, HK_CLOSE_MIN), calendar)
+    } catch (e) {
+      const res = await fetchRaw(sinaHkQuoteUrl('hkHSAHP'), { referer: 'https://finance.sina.com.cn/' })
+      if (!res.ok) throw new Error(`${e.message}；新浪行情 HTTP ${res.status}`)
+      const point = parseSinaHkQuote(new TextDecoder('gbk').decode(await res.arrayBuffer()), 'hkHSAHP')
+      index = hkOnly(appendIndexPoint(prev?.ah?.index?.history, point, calendar, now), calendar)
+      indexSource = 'sina'
+      console.error(`恒生 AH 溢价指数日 K 不可得（${e.message}），沿用上一份历史并接上新浪当天收盘 ${point.date} ${point.close}`)
+    }
   } catch (e) { console.error(`恒指 / AH 溢价指数日 K 不可得：${e.message}`) }
   const out = { version: 1, generatedAt: now.toISOString(), south: null, ah: null, holdings: null, short: null }
   const fresh = []
   const prevShortAsOf = prev?.short?.asOf
-  for (const [key, run] of [['south', south], ['ah', () => ah(index)], ['holdings', holdings], ['short', () => (prevShortAsOf === calendar.at(-1) && !backfill ? Promise.resolve(prev.short) : short(calendar))]]) {
+  for (const [key, run] of [['south', south], ['ah', () => ah(index, prev)], ['holdings', holdings], ['short', () => (prevShortAsOf === calendar.at(-1) && !backfill ? Promise.resolve(prev.short) : short(calendar))]]) {
     try {
       out[key] = await run()
       // AH 同一天汇率从「上一期中间价（stale）」补到当天也算更新（fx.json 晚于本工作流刷新时，后面的补跑会重写）
@@ -178,6 +209,8 @@ async function main() {
     { label: 'HKEX · 港股通持股披露（核对口径）', url: 'https://www3.hkexnews.hk/sdw/search/mutualmarket_c.aspx?t=hk' },
     { label: 'HKEX · 日报表（卖空成交）', url: out.short ? dayQuoteUrl(out.short.asOf) : 'https://www.hkex.com.hk/chi/stat/smstat/dayquot/qtn_c.asp' },
   ]
+  // 页面只认东财 / 港交所 / 腾讯来源地址：备用来源单列，不混进 sources
+  out.fallbackSources = indexSource === 'sina' ? [{ label: '新浪港股行情 · 恒生 AH 股溢价指数（当天收盘，东财日 K 不可得时接在上一份历史后面）', url: sinaHkQuoteUrl('hkHSAHP') }] : []
   fs.mkdirSync('public/data', { recursive: true })
   writeDatasetFile(OUT, out) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   console.log(`港股通与AH 已更新：${fresh.join('，')}`)

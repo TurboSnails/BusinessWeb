@@ -1,6 +1,7 @@
 // 国家队持仓：ETF 口径（基金十大持有人，半年报/年报披露）。
-// 清单与价格来自东方财富行情清单，持有人与报告期来自新浪财经基金持有人页。
+// 清单与价格来自新浪行情中心 ETF / LOF 列表（东方财富 push2 清单境外一律 502，退为第二选择），持有人与报告期来自新浪财经基金持有人页。
 import { classifyHolder } from './national-team.mjs'
+import { loadSinaNode } from './cn-quotes-ths.mjs'
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36'
 const sleep = ms => new Promise(r => setTimeout(r, ms))
@@ -78,6 +79,41 @@ async function fetchUniverseEastmoney(opts = {}) {
   throw new Error(errors.join('；'))
 }
 
+// ---------------------------------------------------------------------------
+// 首选：新浪行情中心 etf_hq_fund（沪深全部 ETF）+ lof_hq_fund（LOF）。trade 现价（元，未开盘为 0 时用昨收 settlement）。
+// 新浪的 mktcap / nmc 对 ETF 不可靠（510300 在 2026-12-04 给 mktcap 984 亿、nmc 2274 亿，东财 f20 为 2410 亿），不拿来当规模：scale 记 null。
+// LOF 列表失败时只用 ETF。
+// ---------------------------------------------------------------------------
+export function parseSinaUniverseRow(r) {
+  const code = String(r?.code ?? '').trim()
+  const symbol = String(r?.symbol ?? '')
+  if (!/^\d{6}$/.test(code) || !/^(sh|sz)\d{6}$/.test(symbol)) return null
+  const trade = Number(r.trade), settlement = Number(r.settlement)
+  const price = trade > 0 ? trade : settlement > 0 ? settlement : null
+  return {
+    code, name: String(r.name ?? '').trim(), market: symbol.slice(0, 2),
+    price: price === null ? null : Number(price.toFixed(4)),
+    scale: null,
+  }
+}
+
+async function fetchUniverseSina({ fetchImpl = fetch, retryDelayMs } = {}) {
+  const get = (url, { headers } = {}) => request(url, { headers, fetchImpl, retries: 3, retryDelayMs })
+  const out = new Map()
+  for (const r of await loadSinaNode(get, { node: 'etf_hq_fund', min: 500 })) {
+    const row = parseSinaUniverseRow(r)
+    if (row) out.set(row.code, row)
+  }
+  try {
+    for (const r of await loadSinaNode(get, { node: 'lof_hq_fund', min: 50, exact: false })) {
+      const row = parseSinaUniverseRow(r)
+      if (row && !out.has(row.code)) out.set(row.code, row)
+    }
+  } catch (error) { console.warn(`  ⚠ 新浪 LOF 列表不可用（${error.message}），本次只用 ETF 列表`) }
+  if (out.size < 500) throw new Error(`新浪 ETF 清单只有 ${out.size} 只`)
+  return [...out.values()]
+}
+
 // 兜底：上交所 + 深交所官方清单（无价格，价格之后只给有国家队的 ETF 用新浪 K 线补）
 const SSE_LIST = date => 'https://query.sse.com.cn/commonQuery.do?isPagination=true&pageHelp.pageSize=10000&pageHelp.pageNo=1'
   + `&pageHelp.beginPage=1&pageHelp.cacheSize=1&pageHelp.endPage=1&sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE=${date}`
@@ -128,8 +164,13 @@ async function fetchUniverseExchanges({ fetchImpl = fetch, retryDelayMs } = {}) 
   return [...out.values()]
 }
 
-/** 优先东方财富（带价格与规模）；不可用时退到交易所清单。返回 { list, source }。 */
+/** 优先新浪（带价格与规模），其次东方财富，都不可用时退到交易所清单。返回 { list, source }。 */
 export async function fetchEtfUniverse(opts = {}) {
+  try {
+    return { list: await fetchUniverseSina(opts), source: '新浪' }
+  } catch (error) {
+    console.warn(`  ⚠ 新浪 ETF 清单不可用（${error.message}），改用东方财富清单`)
+  }
   try {
     return { list: await fetchUniverseEastmoney(opts), source: '东方财富' }
   } catch (error) {

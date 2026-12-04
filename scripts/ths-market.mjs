@@ -10,6 +10,7 @@ import {
   buildOverseas, mergeOverseasHistory, overseasHistoryStats,
 } from './ths-market-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { createHostBreaker, fetchTencentOverseasKline, recordedFallbacks } from './lib/cn-quotes-ths.mjs'
 
 const OUT = 'public/data/ths-tab-market.json'
 const RAW = 'data-raw/ths-tab-market'
@@ -29,7 +30,8 @@ const emAll = (params, maxPages = 40) => emPaginate(page => get(emUrl({ ...param
 
 // ---------- 外盘联动（独立小节：失败只把本节置空，不影响其余模块） ----------
 const OVERSEAS_MAP = JSON.parse(fs.readFileSync(new URL('./ths-market-overseas-map.json', import.meta.url), 'utf8'))
-const QUOTE_HOSTS = ['https://push2.eastmoney.com', 'https://push2delay.eastmoney.com'] // push2 在部分网络返回空，收盘后两者数据相同
+// 东财板块行情（概念 / 行业板块涨跌与主力资金 f62）只有 push2 实时接口，境外一律 502（2026-12）；没有替代源，取不到时板块列留空并说明。
+const QUOTE_HOSTS = ['https://push2delay.eastmoney.com']
 async function quick(url) {
   for (let i = 0; ; i++) {
     try {
@@ -51,8 +53,12 @@ async function overseasSection(asOf, prev, now = new Date()) {
   const usSession = usSessionBefore(asOf)
   const secids = [...OVERSEAS_MAP.indices, ...OVERSEAS_MAP.stocks].map(x => x.secid)
   const klines = {}
+  // 东财港美股日 K（push2his）在运行器上成段超时：连续失败即熔断，改取腾讯港美股日 K（前复权，费城半导体、金龙指数腾讯没有）
+  const kGet = createHostBreaker({ threshold: 3, cooldownMs: 120_000, log: m => console.log(`外盘日 K：${m}`) })(quick)
   await pool(secids, 8, async (secid) => {
-    try { klines[secid] = parseOverseasKline(await quick(overseasKlineUrl(secid))) } catch (e) { console.log(`外盘 ${secid} 日 K 失败：${e.message}`) }
+    try { klines[secid] = parseOverseasKline(await kGet(overseasKlineUrl(secid))) } catch (e) {
+      try { klines[secid] = parseOverseasKline(await fetchTencentOverseasKline({ secid, lmt: 70, fqt: 1, fields2: 'f51,f53,f59' }, { get: kGet })) } catch (e2) { console.log(`外盘 ${secid} 日 K 失败：${e.message}；腾讯备用：${e2.message}`) }
+    }
   })
   const idxOk = OVERSEAS_MAP.indices.filter(i => klines[i.secid]?.rows.some(r => r.date === usSession)).length
   if (idxOk < 3) throw new Error(`美股指数未更新到 ${usSession}（${idxOk}/${OVERSEAS_MAP.indices.length}）`)
@@ -67,7 +73,7 @@ async function overseasSection(asOf, prev, now = new Date()) {
         if (!Object.keys(r.map).length) throw new Error('没有当天的板块行情')
         boards = r.map; boardsTime = r.time; boardIssues = r.mismatched
         break
-      } catch (e) { boardsNote = `A 股板块行情获取失败：${e.message}`; console.log(`板块行情 ${host} 失败：${e.message}`) }
+      } catch (e) { boardsNote = `东方财富板块行情境外暂时取不到（${e.message}），关联板块的当日涨跌暂缺`; console.log(`板块行情 ${host} 失败：${e.message}`) }
     }
     if (boards) boardsNote = null
   }
@@ -105,7 +111,8 @@ async function patchOverseasOnly(date) {
   try {
     const hist = await overseasSection(date, published.overseas?.asOf === date ? published.overseas : null)
     if (hist.histFile) fs.writeFileSync(hist.histFile, JSON.stringify(hist.history, null, 2) + '\n')
-    writeDatasetFile(OUT, { ...published, overseas: hist.section, overseasError: null }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
+    const fallbackSources = recordedFallbacks()['tencent-us'] || recordedFallbacks()['tencent-hk'] ? [{ label: '腾讯 · 美股 / 港股日 K（东财日 K 取不到时的备用，前复权）', url: 'https://gu.qq.com/' }] : []
+    writeDatasetFile(OUT, { ...published, overseas: hist.section, overseasError: null, fallbackSources }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
     console.log(`外盘联动已单独更新到 ${date}，其余模块保持 ${published.asOf}`)
   } catch (e) { console.log(`外盘联动单独更新失败：${e.message}`) }
 }
@@ -183,6 +190,8 @@ async function main() {
   const data = {
     version: 1, asOf: date, generatedAt: new Date().toISOString(), thresholds: { danger: DANGER, chance: CHANCE },
     valuation, supply, rates, style, overseas, overseasError,
+    // 页面只认中证 / 东财来源地址：备用来源单列，不混进 sources
+    fallbackSources: recordedFallbacks()['tencent-us'] || recordedFallbacks()['tencent-hk'] ? [{ label: '腾讯 · 美股 / 港股日 K（东财日 K 取不到时的备用，前复权）', url: 'https://gu.qq.com/' }] : [],
     sources: [
       { label: '中证指数官网 · 指数估值', url: csiValUrl },
       { label: '中证指数官网 · 指数行情（含滚动市盈率）', url: csiPerfUrl('000300', addDays(date, -30), date) },
@@ -197,6 +206,7 @@ async function main() {
       { label: '东方财富 · Shibor', url: emUrl({ reportName: 'RPT_IMP_INTRESTRATEN' }) },
       { label: '东方财富 · 美股 / 港股日 K（外盘联动）', url: overseasKlineUrl('105.NVDA', 5) },
       { label: '东方财富 · 板块行情（外盘联动）', url: 'https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&invt=2&fields=f3,f12,f14,f62,f124&secids=90.BK1161' },
+
     ],
   }
   fs.mkdirSync(`${RAW}/days`, { recursive: true })

@@ -13,7 +13,7 @@ import {
   cniPrevWeights, contributions, summarize, crossCheck, parseKline, closePair,
 } from './ths-industry-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
-import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
+import { createHostBreaker, fetchKlineFromUrl, recordedFallbacks, SINA_KLINE } from './lib/cn-quotes-ths.mjs'
 
 const OUT = 'public/data/ths-tab-industry.json'
 const RAW = 'data-raw/ths-tab-industry'
@@ -45,6 +45,8 @@ async function get(url, type = 'json', headers = {}) {
     }
   }
 }
+// 日 K 连续失败的域名熔断 2 分钟，直接换下一家（运行器上 push2his 超时、腾讯 501 时每次都要等满重试）
+const klineGet = createHostBreaker({ threshold: 2, cooldownMs: 120_000, log: m => console.log(`日 K：${m}`) })((u, opts) => get(u, 'json', opts?.headers ?? { referer: 'https://quote.eastmoney.com/' }))
 async function emAll(params, maxPages = 30) {
   const out = []
   for (let page = 1; page <= maxPages; page++) {
@@ -124,7 +126,8 @@ async function contributionSection(date, stocks) {
   const offMap = official?.data?.updateDate === date.replaceAll('-', '') ? official.data.contributionPointMap ?? {} : {}
   const out = []
   for (const idx of CONTRIB_INDICES) {
-    const series = parseKline(await fetchDailyKlineFromUrl(klineUrl(`${idx.code.startsWith('399') ? 0 : 1}.${idx.code}`, date), { get: (u, opts) => get(u, 'json', opts?.headers ?? { referer: 'https://quote.eastmoney.com/' }) }), date)
+    // 宽基日 K：东财 → 腾讯 → 新浪（三家都是不复权收盘点位）
+    const series = parseKline(await fetchKlineFromUrl(klineUrl(`${idx.code.startsWith('399') ? 0 : 1}.${idx.code}`, date), { get: klineGet }), date)
     const level = closePair(series, date)
     let weights, weightDate, weightNote
     if (idx.weight === 'csi') {
@@ -168,6 +171,8 @@ async function main() {
       { label: '东方财富 · 个股估值（收盘价、涨跌幅、流通市值）', url: emUrl({ reportName: 'RPT_VALUEANALYSIS_DET' }) },
       { label: '东方财富 · 宽基指数日 K', url: klineUrl('1.000300', date) },
     ],
+    // 页面只认中证 / 国证 / 东财来源地址：备用来源单列，不混进 sources
+    fallbackSources: recordedFallbacks().sina ? [{ label: '新浪 · 宽基指数日 K（东财、腾讯都取不到时的备用）', url: SINA_KLINE }] : [],
   }
   fs.mkdirSync(RAW, { recursive: true })
   fs.writeFileSync(HIST, JSON.stringify(hist) + '\n')

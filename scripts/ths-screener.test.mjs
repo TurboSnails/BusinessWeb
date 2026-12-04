@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   PRESETS, SNAP_PRESETS, boll, breadthDay, buildScreener, buildSeries, buildSnapshot, downStreak, ema, expectedDate, indicators, isCloseTs, kdj, mergeSnapHistory,
-  parseSnapPage, rsi, screenDay, sma, snapNum, snapUrl, snapshotWindow, upStreak, validateSnapshot,
+  parseSinaSnapRows, parseSnapPage, rsi, screenDay, sma, snapNum, snapUrl, snapshotWindow, upStreak, validateSnapshot,
 } from './ths-screener-lib.mjs'
 import { isTradingDay } from './market-mood-lib.mjs'
 
@@ -244,4 +244,31 @@ test('快照采集时段：只在目标日当天北京时间 15:10 之后', () =
   assert.equal(snapshotWindow(new Date('2026-11-18T07:05:00Z'), D, isTradingDay), false)
   assert.equal(snapshotWindow(new Date('2026-11-18T17:00:00Z'), D, isTradingDay), false) // 北京次日凌晨
   assert.equal(snapshotWindow(new Date('2026-11-18T07:15:00Z'), '2026-11-17', isTradingDay), false)
+})
+
+test('parseSinaSnapRows：新浪 hs_a → 快照行；没有量比，振幅按最高最低与昨收计算，行情时间日期取目标日', () => {
+  const [r, bad] = parseSinaSnapRows([
+    { symbol: 'sh600000', code: '600000', name: ' 浦发银行 ', trade: '10.410', settlement: '10.350', changepercent: 0.58, amount: 812345678, high: '10.440', low: '10.150', turnoverratio: 0.27, ticktime: '15:00:01' },
+    { code: 'x', trade: '-', ticktime: 'bad' },
+  ], '2026-12-04')
+  assert.equal(r.code, '600000')
+  assert.equal(r.name, '浦发银行')
+  assert.equal(r.close, 10.41)
+  assert.equal(r.volRatio, null)
+  assert.equal(r.amp, 2.8)
+  assert.equal(isCloseTs(r.ts, '2026-12-04'), true)
+  assert.equal(bad.code, null)
+  assert.equal(bad.ts, null)
+})
+
+test('buildSnapshot（新浪）：放量三项不发布，换手率、振幅公式改新浪口径并附说明', () => {
+  const valid = new Map([['600000', { code: '600000', name: 'A', close: 10, pct: 5, amount: 1e9, amp: 12, turnover: 15, volRatio: null }]])
+  const snap = buildSnapshot(valid, '2026-12-04', new Set(), new Map(), { days: {} }, { source: 'sina' })
+  assert.deepEqual(snap.presets.map(p => p.id), ['turnover', 'amp'])
+  assert.match(snap.presets[0].formula, /新浪/)
+  assert.equal(snap.source, 'sina')
+  assert.match(snap.note, /量比/)
+  const em = buildSnapshot(valid, '2026-12-04', new Set(), new Map(), { days: {} })
+  assert.equal(em.presets.length, SNAP_PRESETS.length)
+  assert.equal(em.source, undefined)
 })

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  buildEtfDataset, classifyTheme, fetchEtfUniverse, fetchNationalTeamHolders, parseKlineClose, parseReportDates, parseSzseRow, parseUniverseRow, pickNationalTeam,
+  buildEtfDataset, classifyTheme, fetchEtfUniverse, fetchNationalTeamHolders, parseKlineClose, parseReportDates, parseSinaUniverseRow, parseSzseRow, parseUniverseRow, pickNationalTeam,
 } from './lib/national-team-etf.mjs'
 
 test('parseUniverseRow 还原价格小数位', () => {
@@ -122,4 +122,32 @@ test('fetchEtfUniverse：东财各域名与深交所都不可达时给出可读�
   try {
     await assert.rejects(fetchEtfUniverse({ fetchImpl, retryDelayMs: 0 }), /深交所/)
   } finally { console.warn = warn }
+})
+
+test('parseSinaUniverseRow：现价（未成交用昨收）；新浪 ETF 市值不可靠，规模记 null', () => {
+  assert.deepEqual(parseSinaUniverseRow({ symbol: 'sh510010', code: '510010', name: '180治理ETF交银', trade: '1.754', settlement: '1.753', mktcap: 22367.7730948 }),
+    { code: '510010', name: '180治理ETF交银', market: 'sh', price: 1.754, scale: null })
+  assert.equal(parseSinaUniverseRow({ symbol: 'sz159001', code: '159001', name: 'x', trade: '0.000', settlement: '100.002', mktcap: 0 }).price, 100.002)
+  assert.equal(parseSinaUniverseRow({ symbol: 'sz159001', code: '159001', name: 'x', trade: '0', settlement: '0' }).price, null)
+  assert.equal(parseSinaUniverseRow({ symbol: 'bj920001', code: '920001' }), null)
+})
+
+test('fetchEtfUniverse：新浪 ETF + LOF 列表可用时不碰东方财富与交易所', async () => {
+  const etf = Array.from({ length: 520 }, (_, i) => ({ symbol: `sh${510000 + i}`, code: String(510000 + i), name: `ETF${i}`, trade: '1.000', settlement: '1.000', mktcap: 1 }))
+  const lof = Array.from({ length: 60 }, (_, i) => ({ symbol: `sz${160001 + i}`, code: String(160001 + i), name: `LOF${i}`, trade: '2.000', settlement: '2.000', mktcap: 2 }))
+  const hosts = []
+  const fetchImpl = async url => {
+    const u = new URL(url)
+    hosts.push(u.host)
+    const node = u.searchParams.get('node')
+    const list = node === 'etf_hq_fund' ? etf : lof
+    if (u.pathname.endsWith('getHQNodeStockCount')) return { ok: true, json: async () => String(list.length) }
+    const page = Number(u.searchParams.get('page'))
+    return { ok: true, json: async () => list.slice((page - 1) * 100, page * 100) }
+  }
+  const { list, source } = await fetchEtfUniverse({ fetchImpl, retryDelayMs: 0 })
+  assert.equal(source, '新浪')
+  assert.equal(list.length, 580)
+  assert.deepEqual(list.at(-1), { code: '160060', name: 'LOF59', market: 'sz', price: 2, scale: null })
+  assert.ok(hosts.every(h => h === 'vip.stock.finance.sina.com.cn'))
 })

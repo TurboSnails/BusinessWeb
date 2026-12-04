@@ -1,5 +1,5 @@
 // 同花顺「数据中心」页签数据：每个交易日盘后运行（.github/workflows/ths-tabs.yml），生成 public/data/ths-tab-datacenter.json。
-// 来源：东方财富数据中心公开报表（新股申购、限售解禁、股东增减持、中登质押统计、商誉、股票回购）+ 东方财富日 K（push2his，带日期）。
+// 来源：东方财富数据中心公开报表（新股申购、限售解禁、股东增减持、中登质押统计、商誉、股票回购）+ 东方财富日 K（push2his，带日期；失败依次换腾讯、新浪日 K）。
 // 数据日期 asOf：交易日 15:30 后为当天，否则为上一个交易日；上证指数日 K 里还没有 asOf 这根时不写文件、正常退出。
 // 公告类报表只取公告日 ≤ asOf 的记录（晚间发布、日期记为次日的公告下一次运行再计入）。任一报表失败时整份不写，保留上一份。
 // 摘要历史：data-raw/ths-tab-datacenter/history.json（每个数据日期一条，同日覆盖）。可重复运行。
@@ -10,7 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { addDays, aimCodes, buildBuyback, buildReports, groupReports, okDayFile, pickReportDay, reportDayFile, reportFetchRange, staleReportFiles, withUpside, buildCalendar, buildGoodwill, buildHolders, buildLift, buildPledge, buildSubNew, checkComplete, closeOn, GOODWILL_LINES, latestPeriod, mergeHistory, parseKline, PLEDGE_LINES, secidOf, shouldReplace, SUBNEW_DAYS, targetDay, WINDOW } from './ths-datacenter-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
-import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
+import { createHostBreaker, createHostPacer, fetchKlineFromUrl, recordedFallbacks, SINA_KLINE } from './lib/cn-quotes-ths.mjs'
 
 const OUT = 'public/data/ths-tab-datacenter.json'
 const RAW = 'data-raw/ths-tab-datacenter'
@@ -24,6 +24,7 @@ const TOP = 50
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 async function getJson(url) {
+  const tencent = String(url).includes('gtimg.cn')
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA, referer: 'https://data.eastmoney.com/' }, signal: AbortSignal.timeout(15000) })
@@ -31,10 +32,15 @@ async function getJson(url) {
       return await res.json()
     } catch (e) {
       if (attempt >= 2) throw e
-      await sleep(1500 * (attempt + 1))
+      await sleep((tencent ? 3000 : 1500) * (attempt + 1)) // 腾讯日 K 在运行器上会成段返回 HTTP 501
     }
   }
 }
+// 日 K：东财 → 腾讯 → 新浪（新浪只补不复权）。按域名限速，连续失败的域名熔断 2 分钟，免得每只股票都等满超时
+const breaker = createHostBreaker({ threshold: 4, cooldownMs: 120_000, log: (m) => console.log(`日 K：${m}`) })
+const pacer = createHostPacer({ 'web.ifzq.gtimg.cn': 250, 'ifzq.gtimg.cn': 250, 'proxy.finance.qq.com': 250, 'money.finance.sina.com.cn': 150 })
+const klineGet = breaker(pacer((u) => getJson(u)))
+const kline = (url) => fetchKlineFromUrl(url, { get: klineGet })
 
 /** 取报表：all=true 时分页取完整张并校验行数；否则只取第一页（排行 Top N）。返回 {rows, count} */
 async function report(reportName, { filter = '', sort, dir = '-1', pageSize = 500, all = true }) {
@@ -62,11 +68,11 @@ async function klines(items, fqt, lmtOf, asOf) {
   async function worker() {
     for (let it; (it = queue.shift());) {
       const q = new URLSearchParams({ secid: it.secid, fields1: 'f1,f2,f3', fields2: 'f51,f53', klt: '101', fqt: String(fqt), end, lmt: String(lmtOf(it)) })
-      try { out.set(it.code, parseKline(await fetchDailyKlineFromUrl(`${KLINE}?${q}`, { get: (u) => getJson(u) }), asOf)) } catch { out.set(it.code, null) }
+      try { out.set(it.code, parseKline(await kline(`${KLINE}?${q}`), asOf)) } catch { out.set(it.code, null) }
       await sleep(80)
     }
   }
-  await Promise.all(Array.from({ length: 6 }, worker))
+  await Promise.all(Array.from({ length: 4 }, worker))
   return out
 }
 const uniq = (xs) => [...new Map(xs.map((x) => [x.code, x])).values()]
@@ -76,7 +82,11 @@ const today = bj.toISOString().slice(0, 10)
 const asOf = process.env.AS_OF || targetDay(today, bj.getUTCHours() * 60 + bj.getUTCMinutes())
 
 // 1) 上证指数日 K 必须已有 asOf 这根
-const idx = parseKline(await fetchDailyKlineFromUrl(`${KLINE}?${new URLSearchParams({ secid: '1.000001', fields1: 'f1', fields2: 'f51,f53', klt: '101', fqt: '0', end: asOf.replaceAll('-', ''), lmt: '5' })}`, { get: (u) => getJson(u) }), asOf)
+let idx
+try { idx = parseKline(await kline(`${KLINE}?${new URLSearchParams({ secid: '1.000001', fields1: 'f1', fields2: 'f51,f53', klt: '101', fqt: '0', end: asOf.replaceAll('-', ''), lmt: '5' })}`), asOf) } catch (e) {
+  console.log(`上证指数日 K 三家都取不到（${e.message}），不写文件`)
+  process.exit(1)
+}
 if (closeOn(idx, asOf) === null) { console.log(`${asOf} 日 K 尚未生成，不写文件`); process.exit(0) }
 
 const readJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return null } }
@@ -227,6 +237,7 @@ try {
       { id: 'goodwill', label: '东方财富数据中心 · 商誉', url: 'https://data.eastmoney.com/sy/' },
       { id: 'buyback', label: '东方财富数据中心 · 股票回购', url: 'https://data.eastmoney.com/gphg/' },
       { id: 'kline', label: '东方财富日 K（push2his，前/后复权收盘价）', url: 'https://quote.eastmoney.com/' },
+      ...(recordedFallbacks().sina ? [{ id: 'sina-kline', label: '新浪日 K（东财、腾讯都取不到时的备用，只补不复权收盘）', url: SINA_KLINE }] : []),
       REPORT_SOURCE,
     ],
   }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import {
   buildRow, callList, callStatus, clauseCheck, countDays, couponsOf, dcRows, discountList, downList, downStatus, issueList, maturityList, median, mergeHistory,
-  numOf, parseClist, parseKline, parseLs, parseProgress, pickTarget, rightsList, secidOf, shouldReplace, summarize, universe, updateRestarts, ytm,
+  numOf, parseClist, parseCsiPerf, parseKline, parseLs, parseProgress, pickTarget, rightsList, secidOf, shouldReplace, summarize, universe, updateRestarts, ytm,
 } from './ths-cbond-lib.mjs'
 
 const bars = (closes, end = '2026-11-17') => {
@@ -240,4 +240,18 @@ test('发布替换：更晚的已发布文件、同日逐日估值表、同日�
   assert.equal(shouldReplace(rep, { ...rep, quality: { ...q } }), true)
   // 旧文件没有完整度记录时允许替换
   assert.equal(shouldReplace({ asOf: '2026-11-17', source: 'report' }, rep), true)
+})
+
+test('parseCsiPerf：中证官网行情 → 与日 K 同结构（指数日 K 三家都取不到时的备用）', () => {
+  const body = { code: '200', data: [
+    { tradeDate: '20261204', indexCode: '000832', open: 439.33, close: 430.53, changePct: -1.74 },
+    { tradeDate: '20261203', indexCode: '000832', open: 439.07, close: 438.14, changePct: -0.17 },
+    { tradeDate: '20261203', indexCode: '000300', open: 1, close: 2, changePct: 0 },
+    { tradeDate: 'bad', indexCode: '000832', close: 1 },
+  ] }
+  assert.deepEqual(parseCsiPerf(body, '000832'), [
+    { date: '2026-12-03', open: 439.07, close: 438.14, pct: -0.17 },
+    { date: '2026-12-04', open: 439.33, close: 430.53, pct: -1.74 },
+  ])
+  assert.deepEqual(parseCsiPerf({ code: '403' }, '000832'), [])
 })

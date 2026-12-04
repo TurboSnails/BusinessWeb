@@ -1,4 +1,4 @@
-// 国家队 ETF 持仓快照：东方财富 ETF 清单 + 新浪十大持有人 → public/data/national-team/etf.json
+// 国家队 ETF 持仓快照：新浪 ETF/LOF 清单（东方财富、交易所清单兜底）+ 新浪十大持有人 → public/data/national-team/etf.json
 // 用法：
 //   node scripts/national-team-etf-snapshot.mjs            增量：已确认有国家队的 ETF 补齐全部报告期，其余只查最近 2 期
 //   node scripts/national-team-etf-snapshot.mjs --deep     所有 ETF 都查全部报告期（慢，约 2 万次请求）

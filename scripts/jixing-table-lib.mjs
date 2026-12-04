@@ -237,6 +237,20 @@ export function marketCloses(body, target) {
   return closes
 }
 
+/**
+ * 交易日历（日期 → 深证成指收盘）：国证日行情为主，缺的日期用日 K（东财 / 腾讯 / 新浪）补。
+ * 两边都有的日期收盘相差超过 tolerance 点视为来源不一致，返回 { ok: false, reason }；否则 { ok: true, days: Map }。
+ */
+export function mergeTradingDays(cniCloses, klineCloses, { tolerance = 0.02 } = {}) {
+  const days = new Map(cniCloses ?? [])
+  for (const [d, c] of klineCloses ?? []) {
+    const cni = days.get(d)
+    if (cni !== undefined && Math.abs(cni - c) > tolerance) return { ok: false, reason: `深证成指 ${d} 国证收盘 ${cni} 与日 K ${c} 不一致` }
+    if (cni === undefined) days.set(d, c)
+  }
+  return { ok: true, days }
+}
+
 /** 运行表本身无日期，以官网日期标签和同日收盘点位共同校验。 */
 export function parseCniSnapshot(body, calendar, target, indices, closesByCode) {
   const snapshot = new Map()

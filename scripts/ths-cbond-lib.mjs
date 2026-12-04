@@ -76,6 +76,19 @@ export function parseKline(body) {
   }).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k.date) && k.close !== null).sort((a, b) => a.date.localeCompare(b.date))
 }
 
+/**
+ * 中证指数官网 index-perf（中证转债 000832 等）→ 与 parseKline 同结构 [{date, open, close, pct}]，升序。
+ * 东财与腾讯日 K 都取不到时的指数备用；新浪的 sh000832 停在 2018 年，不能用。
+ */
+export function parseCsiPerf(body, code) {
+  if (!Array.isArray(body?.data)) return []
+  return body.data
+    .filter((r) => String(r?.indexCode) === code)
+    .map((r) => ({ date: String(r.tradeDate ?? '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), open: numOf(r.open), close: numOf(r.close), pct: numOf(r.changePct) }))
+    .filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k.date) && k.close !== null)
+    .sort((a, b) => a.date.localeCompare(b.date))
+}
+
 /** 证券代码（带 .SH/.SZ/.BJ 后缀）→ 东财 secid */
 export const secidOf = (secucode) => {
   const [code, mkt] = String(secucode ?? '').split('.')

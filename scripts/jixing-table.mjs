@@ -9,10 +9,11 @@ import { addDays, CSI, csiValUrl } from './ths-market-lib.mjs'
 import { weekEnds } from './ths-industry-lib.mjs'
 import {
   applyIndustryFetchResult, buildRow, canPublish, danjuanSym, histPayload, INDICES, INDUSTRY_PB_FROM, industryPbUrl,
-  marketCloses, mergeHistory, parseCniSnapshot, parseCsiHistory, parseCsiSnapshot, parseDanjuanDetail,
+  marketCloses, mergeHistory, mergeTradingDays, parseCniSnapshot, parseCsiHistory, parseCsiSnapshot, parseDanjuanDetail,
   parseDanjuanHistory, planIndustryFetch, slimRow, sourceDate,
 } from './jixing-table-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { createHostBreaker, fetchKlineFromUrl } from './lib/cn-quotes-ths.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const OUT = join(ROOT, 'public/data/jixing-table.json')
@@ -32,7 +33,8 @@ const SOURCES = [
   { label: '中证指数官网 · 历史滚动市盈率（接口字段 peg = PE TTM，不是 PEG 比率）', url: `${CSI_HIST}?indexCode=000985` },
   { label: '中证指数官网 · 每日估值总览', url: csiValUrl },
   { label: '中证指数官网 · 行业市盈率（中证行业分类，PB 判定行）', url: industryPbUrl('2026-11-17') },
-  { label: '国证指数网 · 指数运行（交易日门禁）', url: CNI_RUNNING },
+  { label: '国证指数网 · 指数运行与日行情（交易日核对）', url: CNI_RUNNING },
+  { label: '深证成指日 K（东方财富 / 腾讯 / 新浪，国证日行情未更新时核对交易日）', url: 'https://quote.eastmoney.com/zs399001.html' },
   { label: '蛋卷估值 · 创业板/深成指等 PE·PB（近似 TTM）', url: `${DJ}/detail/SZ399006` },
 ]
 
@@ -89,6 +91,30 @@ function cfgDate(now, arg) {
   // 否则晚班永远落在「次日 15:10 前」而一直不发布（2026-11-17 后停更即因此）；已发布由 main 里 prior 检查跳过
   if (isTradingDay(today) && clock >= '15:10') return today
   return prevTradingDay(today)
+}
+
+// 深证成指日 K（东财 → 腾讯 → 新浪）：国证日行情次日凌晨后才更新，当天核对交易日用它补
+const klineGet = createHostBreaker({ threshold: 2, cooldownMs: 120_000, log: m => console.log(`日 K：${m}`) })(async (url, { headers = {} } = {}) => {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0', ...headers }, signal: AbortSignal.timeout(15_000) })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      return await res.json()
+    } catch (error) {
+      if (attempt === 1) throw error
+      await new Promise(resolve => setTimeout(resolve, 1500))
+    }
+  }
+})
+async function szCloses(start, date) {
+  const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.399001&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&beg=${compact(start)}&end=${compact(date)}`
+  const body = await fetchKlineFromUrl(url, { get: klineGet })
+  const out = new Map()
+  for (const line of body?.data?.klines ?? []) {
+    const [d, c] = String(line).split(',')
+    if (sourceDate(d) === d && d <= date && isTradingDay(d) && Number(c) > 0) out.set(d, Number(c))
+  }
+  return out
 }
 
 const historyFile = code => join(RAW, `${code}.json`)
@@ -288,16 +314,26 @@ async function main() {
   const starts = new Map(csiIndices.map(i => [i.code, readJson(historyFile(i.code), []).at(-1)?.[0] ?? CSI_SEED]))
   const shortStart = addDays(date, -7)
   const anchorStart = [...starts.values()].map(s => s === CSI_SEED ? CALENDAR_SEED : s).reduce((a, b) => a < b ? a : b, shortStart)
+  // 国证（cnindex）运行表与日行情要到次日凌晨后才有当天数据，而中证估值总览只给当天：两者等不到同一时刻（2026-12-01 起停在 11-30）。
+  // 国证四条的估值本来就取蛋卷（下面逐条核对蛋卷数据日 = 当天），国证运行表只作参考；交易日历用国证日行情，
+  // 还没更新到当天时用深证成指日 K（东财 / 腾讯 / 新浪）补齐，两边都有的日期收盘必须一致。
+  const optional = promise => promise.catch(error => { console.log(`国证接口暂不可用：${error.message}`); return null })
   const [calendar, cniOverview, ...quoteBodies] = await Promise.all([
-    get(CNI_DAY), get(CNI_RUNNING),
-    ...cniIndices.map(i => get(cniQuoteUrl(i.code, i.code === '399001' ? anchorStart : shortStart, date))),
+    optional(get(CNI_DAY)), optional(get(CNI_RUNNING)),
+    ...cniIndices.map(i => optional(get(cniQuoteUrl(i.code, i.code === '399001' ? anchorStart : shortStart, date)))),
   ])
   const closesByCode = new Map(cniIndices.map((i, k) => [i.code, marketCloses(quoteBodies[k], date)]))
   const cniGate = parseCniSnapshot(cniOverview, calendar, date, cniIndices, closesByCode)
-  const tradingDays = closesByCode.get('399001')
-  if (!tradingDays.has(date) || !canPublish(prior, date, cniIndices, cniGate)) {
-    return console.log(`A股估值表：国证估值或收盘行情未完整更新到 ${date}，保留上一份数据`)
+  let tradingDays = closesByCode.get('399001')
+  if (!tradingDays.has(date)) {
+    let kline = new Map()
+    try { kline = await szCloses(anchorStart, date) } catch (error) { console.log(`深证成指日 K 取不到：${error.message}`) }
+    const merged = mergeTradingDays(tradingDays, kline)
+    if (!merged.ok) return console.log(`A股估值表：${merged.reason}，保留上一份数据`)
+    tradingDays = merged.days
   }
+  if (!tradingDays.has(date)) return console.log(`A股估值表：深证成指还没有 ${date} 的收盘，保留上一份数据`)
+  if (!canPublish(prior, date, cniIndices, cniGate)) console.log(`A股估值表：国证运行表尚未更新到 ${date}，国证四条按蛋卷当日估值发布`)
 
   // 国证四条：门禁用 peDynamic，估值改用蛋卷（近似 TTM + 周频历史），否则地图/分位长期空白
   const histories = new Map()

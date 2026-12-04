@@ -6,6 +6,7 @@ import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import { csiPerfUrl, num, validDate } from './ths-market-lib.mjs'
 import { buildIndex, diffDaily, resolveStar, snapshotRows } from './jixing-daily-lib.mjs'
 import { toEastmoneySecid } from './lib/security-id.mjs'
+import { createHostBreaker, fetchKlineFromUrl } from './lib/cn-quotes-ths.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -23,10 +24,10 @@ const readJson = (p, d = null) => { try { return JSON.parse(fs.readFileSync(p, '
 const dayFile = (date) => join(PUBLIC, `jixing-daily-${date}.json`)
 const rawFile = (date) => join(RAW, `${date}.json`)
 
-async function get(url) {
+async function get(url, { headers = {} } = {}) {
   for (let i = 0; ; i++) {
     try {
-      const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) })
+      const res = await fetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(30000) })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       return await res.json()
     } catch (e) { if (i >= 2) throw e; await new Promise(r => setTimeout(r, 1200 * (i + 1))) }
@@ -46,14 +47,17 @@ function parseCloses(body, code) {
   return out
 }
 
-/** 国证运行表无日期校验时仅作补充；主路径用中证 perf。深市代码走东财日 K。 */
+// 日 K 连续失败的域名熔断 2 分钟，直接换下一家（运行器上 push2his 连接超时、腾讯 WAF 501 时每只指数都要等满重试）
+const klineGet = createHostBreaker({ threshold: 2, cooldownMs: 120_000, log: m => console.log(`日 K：${m}`) })(get)
+
+/** 国证运行表无日期校验时仅作补充；主路径用中证 perf。深市代码走日 K：东财 → 腾讯 → 新浪（都是不复权收盘点位）。 */
 async function emClose(code, start, end) {
   const sec = toEastmoneySecid({ market: 'cn', code, assetType: 'index' }) ?? `1.${code}`
-  const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${sec}&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58&klt=101&fqt=0&beg=${start.replaceAll('-', '')}&end=${end.replaceAll('-', '')}`
-  const body = await get(url)
+  const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${sec}&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&beg=${start.replaceAll('-', '')}&end=${end.replaceAll('-', '')}`
+  const body = await fetchKlineFromUrl(url, { get: klineGet })
   const out = new Map()
   for (const line of body?.data?.klines ?? []) {
-    const [d, , close] = String(line).split(',')
+    const [d, close] = String(line).split(',')
     const c = num(close)
     if (validDate(d) && c > 0) out.set(d, c)
   }

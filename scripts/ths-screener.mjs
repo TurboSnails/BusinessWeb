@@ -1,5 +1,6 @@
 // 同花顺 · 技术选股：读开盘啦「复盘」页维护的全市场日线快照仓（只读），收盘后机械筛选 + 市场宽度，生成 public/data/ths-tab-screener.json。
-// 价格类条件不发网络请求，只读快照仓。量能类条件（量比 / 换手 / 振幅）另抓一次东财全市场行情快照 clist（约 60 次请求，< 60 秒），
+// 价格类条件不发网络请求，只读快照仓。量能类条件（量比 / 换手 / 振幅）另抓一次东财全市场行情快照 clist（约 60 次请求，< 60 秒；
+// 境外一律 502 时改抓新浪 hs_a 全量，新浪没有量比，放量三项不发布），
 // 只在目标交易日当天北京时间 15:10 之后抓；失败只让量能区块为空（同日上一份文件里有就沿用），不影响其余部分。快照仓由 .github/workflows/kpl-tabs.yml 维护，与本脚本所在的 ths-tabs.yml 各自运行：
 // 快照仓还没有目标交易日时直接退出（不写文件，保留上一份），下一次运行（17:15 / 18:30）再补上。
 // 用法：node scripts/ths-screener.mjs                  目标日 = 北京时间交易日 15:10 之后为当天，否则为上一交易日
@@ -8,8 +9,9 @@ import fs from 'node:fs'
 import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import { parseCloses } from './kpl-review-lib.mjs'
 import {
-  SNAP_MAX_PAGES, SNAP_PZ, buildScreener, buildSnapshot, expectedDate, mergeSnapHistory, parseSnapPage, snapUrl, snapshotWindow, validateSnapshot,
+  SNAP_MAX_PAGES, SNAP_PZ, buildScreener, buildSnapshot, expectedDate, mergeSnapHistory, parseSinaSnapRows, parseSnapPage, snapUrl, snapshotWindow, validateSnapshot,
 } from './ths-screener-lib.mjs'
+import { loadSinaNode } from './lib/cn-quotes-ths.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
 const OUT = 'public/data/ths-tab-screener.json'
@@ -73,7 +75,21 @@ async function fetchSnapshot() {
     rows.push(...p.rows)
     await sleep(30)
   }
-  return { total: first.total, rows, requests: pages }
+  return { total: first.total, rows, requests: pages, source: 'eastmoney' }
+}
+/** 新浪 hs_a 全量（约 55 页）：东财 clist 不可达时的备用 */
+async function fetchSinaSnapshot() {
+  const get = async (url, { headers } = {}) => {
+    for (let a = 0; ; a++) {
+      try {
+        const res = await fetch(url, { headers: { 'user-agent': UA, ...headers }, signal: AbortSignal.timeout(10_000) })
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        return await res.json()
+      } catch (e) { if (a >= 2) throw e; await sleep(800 * (a + 1)) }
+    }
+  }
+  const raw = await loadSinaNode(get, { node: 'hs_a', min: 4000 })
+  return { total: raw.length, rows: parseSinaSnapRows(raw, date), requests: Math.ceil(raw.length / 100) + 1, source: 'sina' }
 }
 
 let snapshot = null
@@ -83,16 +99,20 @@ if (override || !snapshotWindow(new Date(), date, isTradingDay)) {
   snapshotNote = `量能快照不带日期，只在 ${date} 当天北京时间 15:10 之后采集；本次不是在该时段运行，所以没有当日量能数据。`
 } else {
   try {
-    const snap = await fetchSnapshot()
+    let snap
+    try { snap = await fetchSnapshot() } catch (e) {
+      console.log(`东财行情快照不可用（${e.message}），改用新浪行情`)
+      snap = await fetchSinaSnapshot()
+    }
     const v = validateSnapshot(snap.rows, snap.total, date, days[i].rows)
     if (!v.ok) throw new Error(v.reason)
     const high20 = new Set(r.presets.find((p) => p.id === 'high20').hits.map(([c]) => c))
     const hist = readJson(SNAP_HISTORY, { version: 1, days: {} })
-    snapshot = buildSnapshot(v.valid, date, high20, meta, hist)
+    snapshot = buildSnapshot(v.valid, date, high20, meta, hist, { source: snap.source })
     fs.mkdirSync('data-raw/ths-tab-screener', { recursive: true })
     const merged = mergeSnapHistory(hist, date, Object.fromEntries(snapshot.presets.map((p) => [p.id, p.count])))
     fs.writeFileSync(`${SNAP_HISTORY}.tmp`, JSON.stringify(merged) + '\n'); fs.renameSync(`${SNAP_HISTORY}.tmp`, SNAP_HISTORY)
-    console.log(`量能快照：${snap.requests} 次请求，总数 ${snap.total}，有效 ${v.valid.size}`)
+    console.log(`量能快照（${snap.source}）：${snap.requests} 次请求，总数 ${snap.total}，有效 ${v.valid.size}`)
   } catch (e) {
     snapshotNote = `量能快照采集失败（${e.message}），本区块暂缺，下一次运行再补。`
     console.log(snapshotNote)
@@ -114,7 +134,9 @@ const out = {
   sources: [
     { label: '东方财富日 K（前复权，快照仓回补）', url: 'https://quote.eastmoney.com/' },
     { label: '新浪财经沪深 A 股行情（快照仓每日追加）', url: 'https://vip.stock.finance.sina.com.cn/mkt/#hs_a' },
-    { label: '东方财富沪深京 A 股行情列表（量比、换手率、振幅当日快照）', url: 'https://quote.eastmoney.com/center/gridlist.html#hs_a_board' },
+    snapshot?.source === 'sina'
+      ? { label: '新浪财经沪深京 A 股行情（换手率、振幅当日快照；东方财富快照境外不可达时）', url: 'https://vip.stock.finance.sina.com.cn/mkt/#hs_a' }
+      : { label: '东方财富沪深京 A 股行情列表（量比、换手率、振幅当日快照）', url: 'https://quote.eastmoney.com/center/gridlist.html#hs_a_board' },
   ],
 }
 const text = JSON.stringify(out) + '\n'

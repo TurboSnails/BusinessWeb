@@ -163,6 +163,17 @@ export function parseAhList(bodies) {
     return { name: String(r.f193 || r.f14).trim(), hCode: r.f12, aCode: r.f191, aMarket: r.f192 === 1 ? 'sh' : 'sz' }
   })
 }
+/**
+ * 东财 AH 列表（push2delay clist）境外一律 502 时的备用：用上一份已发布文件里的 AH 行（名称、A 股代码、H 股代码）当配对清单。
+ * A 股上海代码 6 开头、其余为深圳；清单只在新的 A+H 上市时才变，行情仍是本次现取的腾讯收盘价。行数少于 100 抛错。
+ */
+export function pairsFromRows(rows) {
+  const pairs = (Array.isArray(rows) ? rows : [])
+    .filter(r => /^\d{5}$/.test(String(r?.hCode ?? '')) && /^\d{6}$/.test(String(r?.aCode ?? '')))
+    .map(r => ({ name: String(r.name ?? '').trim(), hCode: r.hCode, aCode: r.aCode, aMarket: r.aCode.startsWith('6') ? 'sh' : 'sz' }))
+  if (pairs.length < 100 || new Set(pairs.map(p => p.hCode)).size !== pairs.length) throw new Error(`上一份 AH 清单不可用（${pairs.length} 行）`)
+  return pairs
+}
 export const qtCodesFor = (pairs) => pairs.flatMap(p => [`r_hk${p.hCode}`, `${p.aMarket}${p.aCode}`])
 
 /** 腾讯行情：v_xxx="f0~f1~..."；第 3 项现价、第 30 项时间、第 32 项涨跌幅；港股第 63 项为证券类型（GP 股票 / GP-FUND 基金与杠反产品） */
@@ -191,6 +202,23 @@ export function parseKline(body) {
 /** 只保留港股交易日（恒指有 K 线的日期）；早于日历起点的部分原样保留 */
 export const hkOnly = (rows, calendar) => { const set = new Set(calendar); return rows.filter(r => r.date < calendar[0] || set.has(r.date)) }
 /** 当天的 K 线只在收盘后接纳 */
+/**
+ * 恒生 AH 溢价指数日 K 取不到时的备用：上一份文件里的指数历史 + 新浪港股实时行情的最新一根（point = { date, close }）。
+ * 只有新一根的日期在港股日历里、已过收盘门禁、且历史最后一根正好是日历上的前一交易日时才接上；同一天的直接沿用历史。
+ * 接不上（中间缺天）抛错，不拿最新一根跳着补。返回 [{date, close}]，最多 keep 根。
+ */
+export function appendIndexPoint(history, point, calendar, now, { closeMin = HK_CLOSE_MIN, keep = 760 } = {}) {
+  const rows = (Array.isArray(history) ? history : []).filter(r => validDate(r?.date) && Number.isFinite(r?.close))
+  if (!rows.length) throw new Error('上一份恒生 AH 溢价指数历史为空')
+  const last = rows.at(-1).date
+  if (!point || !validDate(point.date) || !(point.close > 0)) throw new Error('新浪恒生 AH 溢价指数行情无效')
+  if (point.date <= last) return rows.slice(-keep)
+  if (!settled(point.date, now, closeMin)) throw new Error(`新浪恒生 AH 溢价指数 ${point.date} 未过收盘门禁`)
+  const at = calendar.indexOf(point.date)
+  if (at < 1) throw new Error(`新浪恒生 AH 溢价指数日期 ${point.date} 不在港股日历里`)
+  if (calendar[at - 1] !== last) throw new Error(`恒生 AH 溢价指数历史停在 ${last}，与 ${point.date} 之间缺交易日`)
+  return [...rows, { date: point.date, close: point.close }].slice(-keep)
+}
 export const settledKline = (rows, now, closeMin) => rows.filter(r => settled(r.date, now, closeMin) && r.close !== null)
 
 const yearsBefore = (date, y) => `${Number(date.slice(0, 4)) - y}${date.slice(4)}`

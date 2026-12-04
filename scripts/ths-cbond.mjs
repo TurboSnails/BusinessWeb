@@ -1,17 +1,20 @@
 // 同花顺 · 可转债页数据：每个交易日收盘后运行（.github/workflows/ths-tabs.yml），生成 public/data/ths-tab-cbond.json。
 // 来源（全部公开）：东财转债列表 RPT_BOND_CB_LIST（发行、上市、到期、配售）、东财转债条款表 RPT_BOND_CB_CLAUSE（转股价、触发比例、
 // 剩余规模、最新评级、强赎 / 下修公告状态）、东财可转债逐日估值表 RPTA_WEB_KZZ_LS（带日期的收盘价、转股价值、纯债价值、溢价率）、
-// 东财日 K（中证转债指数 000832、各正股、新上市转债首日）。逐日估值表当天还没出时，收盘后同一天可退回 push2 转债列表快照（逐行核对交易日）。
+// 东财日 K（中证转债指数 000832、各正股、新上市转债首日；东财失败依次换腾讯、新浪日 K，指数再退中证官网行情）。
+// 逐日估值表当天还没出时跳过（原先退回的东财 push2 转债列表快照境外一律 502，2026-12 起停用）。
 // 不调用同花顺接口。历史：data-raw/ths-tab-cbond/history.json，首次运行按逐日估值表回补最近约一年。
 // 用法：node scripts/ths-cbond.mjs        （收盘前运行时生成上一交易日；DATE=YYYY-MM-DD 指定已结束的交易日，只接受带日期的数据源）
 import fs from 'node:fs'
 import { isTradingDay, prevTradingDay } from './market-mood-lib.mjs'
 import {
-  buildRow, callList, dcRows, discountList, downList, historyDay, issueList, maturityList, mergeHistory, parseClist, parseKline, parseLs,
+  buildRow, callList, dcRows, discountList, downList, historyDay, issueList, maturityList, mergeHistory, parseCsiPerf, parseKline, parseLs,
   clauseCheck, pickTarget, rightsList, secidOf, shouldReplace, summarize, universe, updateRestarts,
 } from './ths-cbond-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
-import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
+import { createHostBreaker, createHostPacer, fetchKlineFromUrl, recordedFallbacks, SINA_KLINE } from './lib/cn-quotes-ths.mjs'
+import { recordedKlineSources } from './lib/em-kline.mjs'
+import { csiPerfUrl } from './ths-market-lib.mjs'
 
 const OUT = 'public/data/ths-tab-cbond.json'
 const RAW = 'data-raw/ths-tab-cbond'
@@ -21,6 +24,8 @@ const HEAD = { referer: 'https://data.eastmoney.com/' }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 async function get(url, { headers = HEAD } = {}) {
+  // 腾讯日 K 在运行器上会成段返回 HTTP 501（2026-12-03/04），多等一会儿再试
+  const tencent = String(url).includes('gtimg.cn')
   for (let attempt = 0; ; attempt++) {
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA, ...headers }, signal: AbortSignal.timeout(20000) })
@@ -29,10 +34,14 @@ async function get(url, { headers = HEAD } = {}) {
       return JSON.parse(new TextDecoder('utf-8').decode(await res.arrayBuffer()))
     } catch (e) {
       if (attempt >= 2) throw e
-      await sleep(1500 * (attempt + 1))
+      await sleep((tencent ? 3000 : 1500) * (attempt + 1))
     }
   }
 }
+// 日 K：东财 → 腾讯 → 新浪。按域名限速（腾讯 / 新浪），连续失败的域名熔断 2 分钟，免得每只正股都等满超时
+const breaker = createHostBreaker({ threshold: 4, cooldownMs: 120_000, log: (m) => console.log(`日 K：${m}`) })
+const pacer = createHostPacer({ 'web.ifzq.gtimg.cn': 250, 'ifzq.gtimg.cn': 250, 'proxy.finance.qq.com': 250, 'money.finance.sina.com.cn': 150 })
+const klineGet = breaker(pacer((u, opts) => get(u, opts)))
 /** 有限并发 */
 async function pool(items, n, fn) {
   const out = new Array(items.length)
@@ -50,8 +59,9 @@ const dc = async (params) => {
 }
 const kline = async (secid, extra = { lmt: '45' }) => {
   const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?${new URLSearchParams({ secid, klt: '101', fqt: '0', end: '20500101', fields1: 'f1,f2,f3', fields2: 'f51,f52,f53,f59', ...extra })}`
-  return parseKline(await fetchDailyKlineFromUrl(url, { get: (u, opts) => get(u, opts) }))
+  return parseKline(await fetchKlineFromUrl(url, { get: klineGet }))
 }
+const addDays = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10)
 const LS_COLS = 'DATE,ZCODE,FCLOSE,SWAPVALUE,PUREBONDVALUE,SWAPOR,PUREBONDOR'
 const lsOf = async (date) => parseLs(await dc({ reportName: 'RPTA_WEB_KZZ_LS', columns: LS_COLS, filter: `(DATE='${date}')` }), date)
 
@@ -69,7 +79,14 @@ if (!isTradingDay(date)) { console.log(`${date} 非交易日，跳过`); process
 const prev = prevTradingDay(date)
 
 /* ---------- 指数日 K：确认 date 已是一根完整日 K ---------- */
-const index = await kline('1.000832', { lmt: '300' })
+let index
+let indexSource = 'kline'
+try { index = await kline('1.000832', { lmt: '300' }) } catch (e) {
+  // 新浪的中证转债停更，东财与腾讯都取不到时改用中证指数官网行情（与日 K 同为收盘点位与涨跌幅）
+  console.log(`中证转债指数日 K 取不到（${e.message}），改用中证指数官网行情`)
+  index = parseCsiPerf(await get(csiPerfUrl('000832', addDays(date, -460), date), { headers: { referer: 'https://www.csindex.com.cn/' } }), '000832').slice(-300)
+  indexSource = 'csindex'
+}
 const iBar = index.find((k) => k.date === date)
 if (!iBar) { console.log(`中证转债指数还没有 ${date} 的日 K（最后一根 ${index.at(-1)?.date ?? '无'}），跳过`); process.exit(0) }
 
@@ -84,23 +101,14 @@ if (uni.length < 150) throw new Error(`当日存续转债只有 ${uni.length} �
 const clauseCovered = uni.filter((r) => clauses.has(String(r.SECURITY_CODE))).length
 if (clauseCovered < uni.length * 0.98) { console.log(`条款表只覆盖 ${clauseCovered}/${uni.length} 只，跳过`); process.exit(0) }
 
-/* ---------- 当日估值：逐日估值表优先，收盘后同一天可退回快照 ---------- */
-let quotes = await lsOf(date)
-let source = 'report'
+/* ---------- 当日估值：逐日估值表（东财 push2 快照境外不可用，不再退回） ---------- */
+const quotes = await lsOf(date)
+const source = 'report'
 const covered = uni.filter((r) => quotes.get(String(r.SECURITY_CODE))?.close != null).length
 if (covered < uni.length * 0.9) {
-  if (!target.sameDay) { console.log(`${date} 逐日估值表只覆盖 ${covered}/${uni.length} 只，且已不是当天，跳过`); process.exit(0) }
-  const diff = []
-  for (let pn = 1; pn <= 10; pn++) {
-    const body = await get(`https://push2delay.eastmoney.com/api/qt/clist/get?${new URLSearchParams({ pn: String(pn), pz: '100', po: '1', np: '1', fltt: '2', invt: '2', fid: 'f12', fs: 'b:MK0354', fields: 'f2,f12,f14,f18,f227,f236,f237,f238,f297' })}`)
-    const rows = body?.data?.diff ?? []
-    diff.push(...rows)
-    if (diff.length >= (body?.data?.total ?? 0) || !rows.length) break
-  }
-  quotes = parseClist(diff, date) // 交易日不是 date 时抛错，不写文件
-  source = 'snapshot'
-  const c2 = uni.filter((r) => quotes.get(String(r.SECURITY_CODE))?.close != null).length
-  if (c2 < uni.length * 0.9) { console.log(`快照也只覆盖 ${c2}/${uni.length} 只，跳过`); process.exit(0) }
+  // 原先当天可退回东财 push2 转债列表快照（带转股价值、溢价率），境外一律 502；新浪 / 腾讯行情没有这两列，不拿来拼凑
+  console.log(`${date} 逐日估值表只覆盖 ${covered}/${uni.length} 只（通常晚间才出全），本次跳过，下一次运行再取`)
+  process.exit(0)
 }
 const prevQuotes = source === 'report' ? await lsOf(prev) : new Map()
 
@@ -115,8 +123,12 @@ for (const r of [...uni, ...issuesRaw]) {
 const uniqueSec = [...new Set(stockSec.values())]
 const barsBySec = new Map()
 let klineFail = 0
-await pool(uniqueSec, 6, async (sec) => { try { barsBySec.set(sec, await kline(sec)) } catch { klineFail++ } })
-if (klineFail > uniqueSec.length * 0.03) throw new Error(`正股日 K 失败 ${klineFail}/${uniqueSec.length}，放弃本次`)
+let klineErr = null
+await pool(uniqueSec, 3, async (sec) => { try { barsBySec.set(sec, await kline(sec)) } catch (e) { klineFail++; klineErr ??= e.message } })
+// 失败过多时不再整份放弃：取到的照常发布，没取到正股日 K 的转债正股涨跌、强赎 / 下修 / 回售计数留空，文件标 partial
+const klinePartial = klineFail > uniqueSec.length * 0.03
+if (klineFail) console.log(`正股日 K 失败 ${klineFail}/${uniqueSec.length}${klinePartial ? '，超过 3%，本次文件标 partial' : ''}：${klineErr}`)
+if (klineFail >= uniqueSec.length) throw new Error(`正股日 K 全部失败（${klineErr}），放弃本次`)
 const bars = new Map([...stockSec].map(([code, sec]) => [code, barsBySec.get(sec) ?? []]))
 const firstBars = new Map()
 await pool(issuesRaw.filter((r) => r.LISTING_DATE && r.LISTING_DATE.slice(0, 10) <= date), 4, async (r) => {
@@ -164,7 +176,7 @@ await pool(need, 4, async (d) => {
 })
 const todayRec = historyDay(date, summary, { source })
 const quotesCovered = uni.filter((r) => quotes.get(String(r.SECURITY_CODE))?.close != null).length
-const quality = { universe: uni.length, clauses: clauseCovered, quotes: quotesCovered, klineFail, klineTotal: uniqueSec.length }
+const quality = { universe: uni.length, clauses: clauseCovered, quotes: quotesCovered, klineFail, klineTotal: uniqueSec.length, indexSource }
 const published = (() => { try { return JSON.parse(fs.readFileSync(OUT, 'utf8')) } catch { return null } })()
 if (!shouldReplace(published, { asOf: date, source, quality })) {
   // 已发布的更好（同日更完整、或是更晚的日期）：公开文件不动；历史日期的重跑仍可补进走势历史，同一天则连历史也不覆盖
@@ -182,7 +194,8 @@ const payload = {
   // 当日逐日估值表（report）还是收盘行情快照（snapshot）；原名 source，与统一外壳的 source 撞名，2026-12-01 改名
   valueSource: source,
   quality,
-  note: '盘后统计，不是买卖建议。双低、到期税前收益率、强赎 / 下修 / 回售计数、百元股票含权等为本站按公开数据计算，口径见页面说明。',
+  note: '盘后统计，不是买卖建议。双低、到期税前收益率、强赎 / 下修 / 回售计数、百元股票含权等为本站按公开数据计算，口径见页面说明。'
+    + (klinePartial ? `本次有 ${klineFail} 只正股的日 K 没取到，这些转债的正股涨跌与强赎、下修、回售计数暂缺。` : ''),
   index: { close: iBar.close, pct: iBar.pct, prevClose: iPrev?.close ?? null },
   summary,
   rows,
@@ -200,10 +213,12 @@ const payload = {
     { id: 'value', label: '东方财富可转债逐日估值（转股价值、纯债价值、溢价率）', url: 'https://data.eastmoney.com/kzz/default.html' },
     { id: 'clause', label: '东方财富可转债条款（转股价、触发条件、剩余规模、强赎 / 下修公告状态）', url: 'https://data.eastmoney.com/kzz/default.html' },
     { id: 'kline', label: '东方财富日 K（中证转债指数、正股、新债首日）', url: 'https://quote.eastmoney.com/zz/1.000832.html' },
+    ...(recordedFallbacks().sina ? [{ id: 'sina-kline', label: '新浪日 K（东财、腾讯都取不到时的备用，不复权）', url: SINA_KLINE }] : []),
+    ...(indexSource === 'csindex' ? [{ id: 'csindex-perf', label: '中证指数官网 · 中证转债行情（指数日 K 备用）', url: 'https://www.csindex.com.cn/' }] : []),
   ],
 }
 fs.mkdirSync(RAW, { recursive: true })
 fs.writeFileSync(storePath, JSON.stringify({ days }))
 fs.writeFileSync(restartPath, JSON.stringify(restarts))
-writeDatasetFile(OUT, payload) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
-console.log(JSON.stringify({ date, source, count: summary.count, medianPrice: summary.medianPrice, avgPremium: summary.avgPremium, discount: payload.discount.length, call: payload.call.length, down: payload.down.length, maturity: payload.maturity.length, issues: issues.length, rights: payload.rights.length, history: days.length, backfilled: backfilled.length, klineFail }))
+writeDatasetFile(OUT, payload, klinePartial ? { status: 'partial' } : {}) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
+console.log(JSON.stringify({ date, source, count: summary.count, medianPrice: summary.medianPrice, avgPremium: summary.avgPremium, discount: payload.discount.length, call: payload.call.length, down: payload.down.length, maturity: payload.maturity.length, issues: issues.length, rights: payload.rights.length, history: days.length, backfilled: backfilled.length, klineFail, indexSource, klineSources: { ...recordedKlineSources(), ...recordedFallbacks() } }))

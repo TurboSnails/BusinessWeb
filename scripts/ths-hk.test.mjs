@@ -2,7 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  ahFxSource, ahIndexStats, buildAh, buildHoldings, hkdCnyFromFxTable, hkdCnyFromKline, buildShort, buildSouth, compactShort, hkOnly, numberOrNull, parseAhList, parseConnectStat, parseKline, parseQt,
+  ahFxSource, ahIndexStats, appendIndexPoint, buildAh, pairsFromRows, buildHoldings, hkdCnyFromFxTable, hkdCnyFromKline, buildShort, buildSouth, compactShort, hkOnly, numberOrNull, parseAhList, parseConnectStat, parseKline, parseQt,
   parseShortSelling, parseSouthHistory, settled, settledKline, shortLabel, validDate,
 } from './ths-hk-lib.mjs'
 
@@ -186,4 +186,27 @@ test('卖空分位标签：≥80 较高、≤20 较低；样本少于 20 日不�
   assert.equal(s.top[0].n, 26)
   assert.equal(s.history.at(-1).date, date)
   assert.ok(s.top.every(r => r.turnover >= 1e8))
+})
+
+test('pairsFromRows：东财 AH 列表 502 时沿用上一份文件的配对，A 股市场按代码首位', () => {
+  const rows = Array.from({ length: 120 }, (_, i) => ({ name: `公司${i}`, aCode: i % 2 ? `6${String(i).padStart(5, '0')}` : `0${String(i).padStart(5, '0')}`, hCode: String(i).padStart(5, '0'), premium: 1 }))
+  const pairs = pairsFromRows(rows)
+  assert.equal(pairs.length, 120)
+  assert.deepEqual(pairs[1], { name: '公司1', hCode: '00001', aCode: '600001', aMarket: 'sh' })
+  assert.equal(pairs[0].aMarket, 'sz')
+  assert.throws(() => pairsFromRows(rows.slice(0, 50)), /不可用/)
+  assert.throws(() => pairsFromRows(null), /不可用/)
+  assert.throws(() => pairsFromRows([...rows, rows[0]]), /不可用/, 'H 股代码重复')
+})
+
+test('appendIndexPoint：上一份历史 + 新浪当天收盘，只在正好接上前一交易日时追加', () => {
+  const calendar = ['2026-11-13', '2026-11-16', '2026-11-17']
+  const hist = [{ date: '2026-11-13', close: 140 }, { date: '2026-11-16', close: 139 }]
+  assert.deepEqual(appendIndexPoint(hist, { date, close: 138.2 }, calendar, afterClose).at(-1), { date, close: 138.2 })
+  assert.throws(() => appendIndexPoint(hist, { date, close: 138.2 }, calendar, beforeClose), /收盘门禁/)
+  assert.throws(() => appendIndexPoint(hist.slice(0, 1), { date, close: 138.2 }, calendar, afterClose), /缺交易日/)
+  assert.throws(() => appendIndexPoint(hist, { date: '2026-11-18', close: 1 }, calendar, new Date('2026-11-18T09:00:00Z')), /不在港股日历/)
+  assert.deepEqual(appendIndexPoint(hist, { date: '2026-11-16', close: 1 }, calendar, afterClose), hist, '同一天沿用历史')
+  assert.throws(() => appendIndexPoint([], { date, close: 1 }, calendar, afterClose), /为空/)
+  assert.equal(appendIndexPoint(hist, { date, close: 1 }, calendar, afterClose, { keep: 2 }).length, 2)
 })

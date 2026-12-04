@@ -386,6 +386,26 @@ export function parseSnapPage(body) {
 }
 
 /**
+ * 新浪行情中心 hs_a 全量（东财 clist 境外一律 502 时的备用）→ 与 parseSnapPage 同结构的行。
+ * 新浪字段：trade 现价、settlement 昨收、changepercent 涨跌幅 %、amount 成交额（元）、high / low、turnoverratio 换手率 %、
+ * ticktime 行情时间（只有时分秒，没有日期）。没有量比（volRatio 记 null）；振幅按（最高 − 最低）÷ 昨收 × 100 计算。
+ * 行情时间的日期部分取 date：只在 date 当天北京 15:10 后抓（snapshotWindow），再由 validateSnapshot 用快照仓当日收盘逐只核对是同一天。
+ */
+export function parseSinaSnapRows(rows, date) {
+  return (Array.isArray(rows) ? rows : []).map((r) => {
+    const close = snapNum(r?.trade), prev = snapNum(r?.settlement), high = snapNum(r?.high), low = snapNum(r?.low)
+    const tick = typeof r?.ticktime === 'string' && /^\d{2}:\d{2}:\d{2}$/.test(r.ticktime) ? r.ticktime : null
+    return {
+      code: typeof r?.code === 'string' && /^\d{6}$/.test(r.code) ? r.code : null, name: typeof r?.name === 'string' ? r.name.trim() : '',
+      close, pct: snapNum(r?.changepercent), amount: snapNum(r?.amount),
+      amp: high !== null && low !== null && prev !== null && prev > 0 && high > 0 ? round(((high - low) / prev) * 100, 2) : null,
+      turnover: snapNum(r?.turnoverratio), volRatio: null, high, low,
+      ts: tick ? Date.parse(`${date}T${tick}+08:00`) / 1000 : null,
+    }
+  })
+}
+
+/**
  * 整份快照校验（分页拼完之后）：
  * - total ≥ 4000，去重后的代码数 = 行数 = total（分页没有漏页、重页）；
  * - 有效行（行情时间为目标日 15:00 后、收盘价和成交额 > 0）≥ 80%（停牌股行情时间停在旧日期，不算有效）；
@@ -443,11 +463,17 @@ export function mergeSnapHistory(hist, date, counts) {
  * hist：快照历史（{days: {日期: {条件: 家数}}}，当日以本次计算为准）。
  * stocks: code → [名称, 行业, 收盘, 涨跌幅 %, 量比, 换手率 %, 成交额（亿元）, 振幅 %]
  */
-export function buildSnapshot(valid, date, high20, meta = new Map(), hist = { days: {} }) {
+/** 新浪快照：没有量比，放量三项不发布；换手率、振幅的公式说明换成新浪口径 */
+const SINA_FORMULA = {
+  turnover: `换手率 ≥ ${TURNOVER_HI}%。换手率 = 今日成交量 ÷ 流通股本 × 100，取新浪行情的换手率字段。`,
+  amp: `振幅 ≥ ${AMP_HI}%。振幅 =（今日最高价 − 今日最低价）÷ 昨日收盘价 × 100，用新浪行情的最高、最低价与昨收计算。`,
+}
+export function buildSnapshot(valid, date, high20, meta = new Map(), hist = { days: {} }, { source = 'eastmoney' } = {}) {
   const ctx = { high20 }
   const used = new Set()
   const histDates = [...new Set([...Object.keys(hist?.days ?? {}).filter((d) => d < date), date])].sort().slice(-HISTORY_DAYS)
-  const presets = SNAP_PRESETS.map((p) => {
+  const list = source === 'sina' ? SNAP_PRESETS.filter((p) => !p.need.includes('volRatio')).map((p) => ({ ...p, formula: SINA_FORMULA[p.id] ?? p.formula })) : SNAP_PRESETS
+  const presets = list.map((p) => {
     const hits = []
     let eligible = 0
     for (const r of valid.values()) {
@@ -469,7 +495,7 @@ export function buildSnapshot(valid, date, high20, meta = new Map(), hist = { da
     const r = valid.get(code)
     stocks[code] = [r.name, meta.get(code)?.industry ?? '', r.close, r.pct, r.volRatio, r.turnover, r.amount === null ? null : round(r.amount / 1e8, 2), r.amp]
   }
-  return { date, eligible: valid.size, presets, stocks }
+  return { date, eligible: valid.size, presets, stocks, ...(source === 'sina' ? { source, note: '东方财富行情快照境外不可达，本次用新浪行情：新浪没有量比，放量上涨、放量下跌、放量创 20 日新高三项暂不可用。' } : {}) }
 }
 
 /** 只有目标日 = 北京今天、是交易日且已过 15:10 时才抓当日快照（快照不带日期） */
