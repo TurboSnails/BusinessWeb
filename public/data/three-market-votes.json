@@ -4,17 +4,17 @@
     {
       "id": "legulegu-index-basic-pe",
       "url": "https://legulegu.com/api/stockdata/index-basic-pe",
-      "fetchedAt": "2026-12-03T21:41:31.574Z"
+      "fetchedAt": "2026-12-04T11:10:02.452Z"
     },
     {
       "id": "eniu-hsi-pe",
       "url": "https://eniu.com/chart/peindex/hkhsi/t/all",
-      "fetchedAt": "2026-12-03T21:41:31.574Z"
+      "fetchedAt": "2026-12-04T11:10:02.452Z"
     },
     {
       "id": "hkma-hibor-daily",
       "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=100&offset=0&sortby=end_of_date&sortorder=desc",
-      "fetchedAt": "2026-12-03T21:41:31.574Z"
+      "fetchedAt": "2026-12-04T11:10:02.452Z"
     },
     {
       "id": "index-history",
@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-03T21:41:31.574Z",
+  "generatedAt": "2026-12-04T11:10:02.452Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -74,19 +74,19 @@
         "share": 0.75,
         "inputs": {
           "pe": {
-            "value": 12.79,
-            "date": "2026-12-03",
+            "value": 12.71,
+            "date": "2026-12-04",
             "source": "legulegu:index-basic-pe addTtmPe（沪深300 滚动市盈率）",
-            "percentile": 0.654167
+            "percentile": 0.6375
           },
           "price": {
-            "value": 4059.93,
-            "date": "2026-12-03",
+            "value": 4005.79,
+            "date": "2026-12-04",
             "source": "index-history.json indexes.csi300.monthly"
           },
           "rate": {
             "value": 1.39,
-            "date": "2026-12-03",
+            "date": "2026-12-04",
             "source": "cn-market-data.json series.cnShibor3m（3M Shibor 月末结算值；研究用 FRED，见 CLARIFY-2）"
           },
           "ratePrev3": {
@@ -118,8 +118,8 @@
             "percentile": 0.595833
           },
           "price": {
-            "value": 22663.35,
-            "date": "2026-12-02",
+            "value": 22272.52,
+            "date": "2026-12-04",
             "source": "index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）"
           },
           "rate": {
