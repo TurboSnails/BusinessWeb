@@ -1,10 +1,10 @@
 import React, { useMemo } from 'react'
 import TimeSeriesChart from '../TimeSeriesChart'
+import { TabLink } from '../nav'
 import { FUNDING, latestOf, pointsOf, revenuePerMillionTokens, type IndustryPoint } from '../industry'
 import type { TsSeries } from '../series'
 import pricingRaw from '../industry.json'
 import { CommentaryList, Kpis, SourceDetails, times, yi } from '../parts'
-import { SAVED_SNAPSHOTS, pickLatest } from '../data'
 
 interface Price { entity: string; model: string; date: string; inputPerM: number; outputPerM: number | null; url: string; note?: string }
 const PRICING = (pricingRaw as unknown as { pricing: Price[] }).pricing
@@ -48,14 +48,16 @@ export default function InferenceTab(): JSX.Element {
   const fwLast = fwRounds[fwRounds.length - 1], btLast = btRounds[btRounds.length - 1], btFirst = btRounds[0]
   const btYear = btRounds.find(f => Date.parse(`${f.date}T00:00:00Z`) >= Date.parse(`${btLast.date}T00:00:00Z`) - 365 * 864e5)!
   const btGrowth = latestOf('Baseten', '收入同比倍数')
-  const ramp = pickLatest(SAVED_SNAPSHOTS)
   const silicon = pointsOf('GPU 租价', 'Silicon Data H100 neocloud SDH100RT')
+  const modelRows = SAME_MODELS.map(m => ({ ...m, fw: priceOf('Fireworks', m.fw), bt: priceOf('Baseten', m.bt) }))
+  const comparableModels = modelRows.filter(m => m.fw && m.bt)
+  const samePriceCount = comparableModels.filter(m => m.fw!.inputPerM === m.bt!.inputPerM && m.fw!.outputPerM === m.bt!.outputPerM).length
 
   return (
     <>
       <section className="ate-section" aria-labelledby="ate-inf">
-        <h2 id="ate-inf">推理平台：开源模型的 Token 需求涨得最快</h2>
-        <p>Fireworks 和 Baseten 不训练大模型，而是把 DeepSeek、Kimi、Qwen、GLM 等开源模型（以及客户自己微调的版本）跑在租来的 GPU 上，按 Token 或按 GPU 时长收费。它们站在“便宜 Token”这一侧：OpenAI、Anthropic 降价拿走的是企业主力用量，开源模型拿走的是对成本敏感的大批量调用。两家过去一年的收入增长比前沿实验室还快，估值也一年翻了好几倍。</p>
+        <h2 id="ate-inf">推理平台：所观察的开源推理渠道增长很快</h2>
+        <p>Fireworks 和 Baseten 不训练大模型，而是把 DeepSeek、Kimi、Qwen、GLM 等开源模型（以及客户自己微调的版本）跑在租来的 GPU 上，按 Token 或按 GPU 时长收费。它们站在“便宜 Token”这一侧：OpenAI、Anthropic 降价拿走的是企业主力用量，开源模型拿走的是对成本敏感的大批量调用。这些公司的公开披露显示，所观察渠道的收入和估值增长很快，但不能据此代表整个开源模型市场。</p>
         <Kpis label="推理平台关键数字" items={[
           { label: 'Fireworks 年化收入', value: `${yi(fwNow.value)}美元以上`, sub: `${fwNow.date} · 2025-10 为 ${fwC ? yi(fwC.value) : '—'}` },
           { label: 'Fireworks 日处理量', value: `${tokNow.value} 万亿 Token`, sub: `${tokNow.date} · ${tok0.date.slice(0, 7)} 为 ${tok0.value} 万亿` },
@@ -70,27 +72,26 @@ export default function InferenceTab(): JSX.Element {
         </TimeSeriesChart>
 
         <div className="ate-callout">
-          <h3>每百万 Token 只收几美分</h3>
-          <p>Fireworks 年化收入 ÷ 全年 Token 量（可复算）：2025 年 10 月约 <b>{rpm0 !== undefined ? usd(rpm0) : '—'}</b>，2026 年 7 月约 <b>{usd(rpm1)}</b> 每百万 Token。Ramp 企业样本里 OpenAI + Anthropic 的实付均价最新一期（{ramp.weekEnding} 当周）为 {usd(ramp.price.combined.now)}（见「价格」页签），高出约 {Math.round(ramp.price.combined.now / rpm1)} 倍：开源模型和定制小模型把单价压到了闭源模型的零头。Token 量 9 个月变成原来的 {times(tokNow.value / tok0.value)}，每 Token 收入只降了约 {rpm0 !== undefined ? Math.round((1 - rpm1 / rpm0) * 100) : '—'}%，量的增长几乎全部变成了收入。</p>
-          <p className="ate-note">粗算：年化收入里还有 GPU 时长租用、微调等非 Token 收入，日处理量是某一天的峰值口径，所以只看量级与方向。</p>
+          <h3>收入强度的数量级：每百万 Token 对应几美分</h3>
+          <p>Fireworks 的两个粗算时点：{fwC ? fwC.date.slice(0, 7) : '—'} 约 <b>{rpm0 !== undefined ? usd(rpm0) : '—'}</b>，{fwNow.date.slice(0, 7)} 约 <b>{usd(rpm1)}</b> 每百万 Token。同期披露的日处理量从 {tok0.value} 万亿增至 {tokNow.value} 万亿，约为原来的 {times(tokNow.value / tok0.value)}。</p>
+          <p className="ate-note">这里的数值是年化总收入（含非 Token 收入）÷（某一天的处理量 × 365），只是收入强度的粗略示意，不是售价；日处理量还是峰值口径，因此只看数量级，不据此比较模型售价或推算收入降幅。</p>
         </div>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-inf-price">
-        <h2 id="ate-inf-price">价格：平台之间没有打价格战，GPU 却在涨价</h2>
+        <h2 id="ate-inf-price">同模型公开标价接近，竞争转向分档、速度与定制</h2>
         <div className="ate-table-wrap">
           <table>
             <caption className="ate-caption">同一开源模型在两家的标价（美元 / 百万 Token，输入 / 输出，2026-12-05 查看官方价格页）</caption>
             <thead><tr><th>模型</th><th>Fireworks</th><th>Baseten</th></tr></thead>
-            <tbody>{SAME_MODELS.map(m => {
-              const fw = priceOf('Fireworks', m.fw), bt = priceOf('Baseten', m.bt)
+            <tbody>{modelRows.map(m => {
               const cell = (p?: Price) => p ? `${usd(p.inputPerM)} / ${p.outputPerM != null ? usd(p.outputPerM) : '—'}` : '—'
-              return <tr key={m.label}><th scope="row">{m.label}</th><td>{cell(fw)}</td><td>{cell(bt)}</td></tr>
+              return <tr key={m.label}><th scope="row">{m.label}</th><td>{cell(m.fw)}</td><td>{cell(m.bt)}</td></tr>
             })}</tbody>
           </table>
         </div>
-        <p>六个可对应的模型里五个两家同价，只有 gpt-oss-120b Baseten 略便宜。降价的方式是“分档”而不是直接砍价：Fireworks 2026 年 11 月把高速档（Ultra-fast）降价一半、新增约半价的弹性档（Flex，允许排队）。管理层的说法是需求超过供给：Fireworks 首席执行官 2026 年 4 月说“从半导体到电网整个系统都饱和了”，Baseten 首席执行官说集群利用率在 90% 中段，新签高端 GPU 要承诺 3–5 年、预付 20%–30%。</p>
-        <p>GPU 租价印证了这一点：Silicon Data 的 H100 租赁指数从 {silicon[0]?.date.slice(0, 7)} 的 {usd(silicon[0]?.value ?? 0)} 升到 {silicon[silicon.length - 1]?.date.slice(0, 7)} 的 {usd(silicon[silicon.length - 1]?.value ?? 0)} 每小时（走势见「价格」页签）。Token 售价稳住、GPU 成本上涨，推理平台的毛利率承压；两家都没公布毛利率，Sacra 估计 Fireworks 约 50%。</p>
+        <p>{comparableModels.length} 个可对应模型中，{samePriceCount} 个两家的输入、输出标价完全相同，其余模型的标价见表。竞争更多转向分档、速度与定制：Fireworks 2026 年 11 月把高速档（Ultra-fast）降价一半、新增约半价的弹性档（Flex，允许排队）。管理层的说法是需求超过供给：Fireworks 首席执行官 2026 年 4 月说“从半导体到电网整个系统都饱和了”，Baseten 首席执行官说集群利用率在 90% 中段，新签高端 GPU 要承诺 3–5 年、预付 20%–30%。</p>
+        <p>GPU 租价走势见<TabLink tab="price" section="ate-compute">价格与成本</TabLink>：Silicon Data 的 H100 租赁指数从 {silicon[0]?.date.slice(0, 7)} 的 {usd(silicon[0]?.value ?? 0)} 升到 {silicon[silicon.length - 1]?.date.slice(0, 7)} 的 {usd(silicon[silicon.length - 1]?.value ?? 0)} 每小时，成本上涨会压缩毛利，但两家都没公布毛利率，Sacra 估计 Fireworks 约 50%。</p>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-inf-val">
@@ -107,19 +108,22 @@ export default function InferenceTab(): JSX.Element {
             <li><b>同质化</b>：同一个开源模型在各家价格几乎一样，差别在速度、稳定性和定制能力；两家都说 95% 左右的 Token 来自客户定制过的模型，这是它们想建立的护城河。</li>
           </ul>
         </div>
-        <div className="ate-table-wrap">
-          <table>
-            <caption className="ate-caption">可比公司（最新公开数字）</caption>
-            <thead><tr><th>公司</th><th>规模</th><th>估值 / 事件</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Together AI</th><td>年化订单 11.5 亿美元（2026-07，订单口径）</td><td>2026-07 C 轮 8 亿美元，估值 83 亿</td></tr>
-              <tr><th scope="row">Modal</th><td>年化收入超过 10 亿美元（2026-10），其中沙箱约 3 亿</td><td>2026-10 D 轮，估值 157.5 亿</td></tr>
-              <tr><th scope="row">OpenRouter</th><td>每月处理约 100 万亿 Token（2026-05）</td><td>2026-05 B 轮，估值 13 亿</td></tr>
-              <tr><th scope="row">Cerebras</th><td>2025 年收入约 5.1 亿美元（含芯片销售）</td><td>2026-05 上市，募资约 55.5 亿</td></tr>
-              <tr><th scope="row">Groq</th><td>年收入约 1 亿美元（2025 年底，报道）</td><td>2025-12 与英伟达达成约 200 亿美元的授权与资产交易</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <details className="ate-sources">
+          <summary>可比公司最新公开数字</summary>
+          <div className="ate-table-wrap">
+            <table>
+              <caption className="ate-caption">可比公司（最新公开数字）</caption>
+              <thead><tr><th>公司</th><th>规模</th><th>估值 / 事件</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Together AI</th><td>年化订单 11.5 亿美元（2026-07，订单口径）</td><td>2026-07 C 轮 8 亿美元，估值 83 亿</td></tr>
+                <tr><th scope="row">Modal</th><td>年化收入超过 10 亿美元（2026-10），其中沙箱约 3 亿</td><td>2026-10 D 轮，估值 157.5 亿</td></tr>
+                <tr><th scope="row">OpenRouter</th><td>每月处理约 100 万亿 Token（2026-05）</td><td>2026-05 B 轮，估值 13 亿</td></tr>
+                <tr><th scope="row">Cerebras</th><td>2025 年收入约 5.1 亿美元（含芯片销售）</td><td>2026-05 上市，募资约 55.5 亿</td></tr>
+                <tr><th scope="row">Groq</th><td>年收入约 1 亿美元（2025 年底，报道）</td><td>2025-12 与英伟达达成约 200 亿美元的授权与资产交易</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
         <CommentaryList entities={['Fireworks', 'Baseten']} limit={10} />
         <SourceDetails entities={['Fireworks', 'Baseten', 'Together AI', 'Modal', 'OpenRouter', 'Cerebras', 'Groq']} />
       </section>

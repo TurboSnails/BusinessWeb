@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'ai-token-review-pass-2026-12-05',
+    date: '2026-12-05',
+    title: 'AI Token 页按两份独立评审重排：总览先回答四个问题，页签收成八个，修正企业花费方向等口径错误',
+    description: '总览改成四张答案卡（Token 使用趋势、价格、AI 云增速、前沿实验室增速），每张写依据、限制和截至日期，并能跳到详情；下面是各维度最新读数（最新 vs 对比，方向按增速本身判断）、按层分组的增速阶梯（行尾标同比 / 折年 / 下限与近期走势），以及由数据自动判定的「危险组合」三条件。修正：Ramp 最新一期用量 +8.1%、估算花费 −10.6%，原先写的「客户总支出仍在涨」改为由数据生成；「实付价」改称 Ramp 按标价估算的单价；去掉不同口径的积压订单合计和「每 1 美元收入要花几美元」；前沿实验室页签统一到三季度利润；Databricks AI 占比只用同期数。价格页签新增 Ramp 各期用量、花费、单价走势图，并把逐日单价线放到这里；推理平台与数据平台合成「中间层」页签内切换；原「利润与跟踪」拆到价格页（利润杠杆）、总览（危险组合）和页底「数据与方法」。页签间引用都改成可新开、可复制的链接，切页签会回到页签处；手机上信号表改卡片，图表不再把页面撑宽。旧链接（inference、data、margin）自动跳到新位置。',
+    href: '/invest/ai-token-economics',
+  },
+  {
     id: 'ai-token-industry-tabs-2026-12-05',
     date: '2026-12-05',
     title: 'AI Token 页改成十个页签：加入 Fireworks / Baseten、Databricks / Snowflake、AI 云与前沿实验室，OpenRouter 与「Claude 与 OpenAI」各自成页，回答「AI 云增速还在不在」',

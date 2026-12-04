@@ -1,6 +1,10 @@
 # AI Token 与产业链页的数据维护
 
-页面：`/invest/ai-token-economics`（`src/pages/AiTokenEconomics.tsx`），2026-12-05 起分十个页签（地址参数 `?tab=`）：总览 `overview`、Token 用量 `usage`、OpenRouter 开发者渠道 `openrouter`、Claude 与 OpenAI 对比 `rivals`（Ramp 逐日 / 月度数据在这里）、价格 `price`、推理平台 `inference`（Fireworks、Baseten）、数据平台 `data`（Databricks、Snowflake）、AI 云 `cloud`、前沿实验室 `labs`、利润与跟踪 `margin`。各页签组件在 `src/features/ai-token-economics/tabs/`，页签 id 在 `tabIds.ts`。数据都在 `src/features/ai-token-economics/`。
+页面：`/invest/ai-token-economics`（`src/pages/AiTokenEconomics.tsx`），2026-12-05 起分八个页签（地址参数 `?tab=`）：总览 `overview`（四问答案卡、各维度读数、增速阶梯、危险组合核对）、Token 用量 `usage`、OpenRouter 开发者渠道 `openrouter`、Claude 与 OpenAI 对比 `rivals`（Ramp 逐日用量 / 份额与月度采用率）、价格与成本 `price`（Ramp 各期走势与逐日单价、官方标价、GPU 租价、利润杠杆假设模型、Epoch 历史）、中间层 `middle`（`seg=inference` 推理平台 / `seg=data` 数据平台）、AI 云 `cloud`、前沿实验室 `labs`。页底「数据与方法」（`MethodNotes.tsx`）所有页签共用：来源、口径陷阱、Ramp 局限、结论核对。各页签组件在 `src/features/ai-token-economics/tabs/`，页签 id 与旧 id 映射在 `tabIds.ts`（`inference`、`data`、`margin` 自动跳到新位置）。
+
+- 页签间引用用 `nav.tsx` 的 `<TabLink tab section seg>`：渲染成真链接（`?tab=…#节 id`），普通点击在页内切换并滚到对应节；切页签后若面板顶部已滚出视口会回到面板顶部。
+- 文案里的方向判断（「花费下降 / 仍在增长」「已出现 / 部分出现」等）由最新数据生成，不要写死；危险组合的判定阈值在 `DangerCheck.tsx`（`spendStatus` 等，有单元测试）。
+- 2026-12-05 第二轮按两份独立评审（Kimi：内容；Claude：信息架构与交互）修改，改掉了：Ramp 最新一期花费为负却写「仍在涨」、「实付价」措辞（应为 Ramp 按标价估算）、跨口径的积压订单合计与「每 1 美元收入的资本开支」、实验室三季度利润前后矛盾、Databricks AI 占比混用不同日期等。数据都在 `src/features/ai-token-economics/`。
 
 ## 数据文件
 

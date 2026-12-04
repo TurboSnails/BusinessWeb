@@ -55,34 +55,43 @@ export function CommentaryList({ entities, limit = 8 }: { entities: string[]; li
   )
 }
 
-export interface LadderRow { label: string; multiple: number; detail: string; tone?: 'a' | 'b' | 'c' }
+export interface LadderRow {
+  label: string
+  multiple: number
+  detail: string
+  /** 所在层：需求 / 模型与中间层 / 云与算力 */
+  layer: string
+  /** 口径：同比、按时长折算成一年、披露的下限 */
+  basis: '同比' | '折年' | '下限'
+  /** 近期走势的补充（如「近两个月持平」），提醒年度倍数掩盖的变化 */
+  recent?: string
+}
 
 /**
- * 增速阶梯：横轴是「一年后是一年前的几倍」，对数刻度，1 倍 = 没增长。
- * 跨度从 +30% 到十几倍都能放下；每行右侧写同比与口径。
+ * 增速阶梯：每行一条横条，长度按「一年后是一年前的几倍」取对数，1 倍 = 没增长。
+ * 用 HTML 画，手机上字号不随缩放变小；按层分组，行尾标口径与近期走势。
  */
-export function GrowthLadder({ title, rows, unit }: { title: string; rows: LadderRow[]; unit?: string }): JSX.Element {
-  const width = 640, rowH = 34, left = 170, right = 72, top = 22
-  const height = top + rows.length * rowH + 8
-  const max = Math.max(2, ...rows.map(r => r.multiple)) * 1.15
-  const lx = (m: number) => left + Math.log(Math.max(1, m)) / Math.log(max) * (width - left - right)
-  const ticks = [1, 1.5, 2, 3, 5, 10, 20].filter(t => t <= max)
+export function GrowthLadder({ title, rows, note }: { title: string; rows: LadderRow[]; note?: React.ReactNode }): JSX.Element {
+  const max = Math.max(2, ...rows.map(r => r.multiple))
+  const width = (m: number) => Math.max(1.5, Math.log(Math.max(1, m)) / Math.log(max) * 100)
+  const layers = [...new Set(rows.map(r => r.layer))]
   return (
-    <figure className="ate-chart">
-      <figcaption>{title}{unit && <small>{unit}</small>}</figcaption>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title}：${rows.map(r => `${r.label} ${pctSigned(r.multiple - 1)}`).join('；')}`}>
-        {ticks.map(t => <g key={t}><line className="ate-chart__axis" x1={lx(t)} x2={lx(t)} y1={top - 4} y2={height - 8} /><text className="ate-chart__value" x={lx(t)} y={12} textAnchor="middle">{t === 1 ? '持平' : `${t}×`}</text></g>)}
-        {rows.map((r, i) => {
-          const y = top + i * rowH
-          const w = Math.max(2, lx(r.multiple) - lx(1))
-          return <g key={r.label} className={`ate-chart__bar ate-chart__bar--${r.tone ?? 'a'}`}>
-            <text className="ate-chart__label" x={left - 10} y={y + rowH / 2 + 4} textAnchor="end">{r.label}</text>
-            <rect x={lx(1)} y={y + 6} width={w} height={rowH - 14} rx="2" />
-            <text className="ate-chart__value" x={lx(1) + w + 8} y={y + rowH / 2 + 4}>{pctSigned(r.multiple - 1)}</text>
-          </g>
-        })}
-      </svg>
-      <ul className="ate-ladder-notes">{rows.map(r => <li key={r.label}><b>{r.label}</b>：{r.detail}</li>)}</ul>
+    <figure className="ate-ladder" aria-label={`${title}：${rows.map(r => `${r.label} ${pctSigned(r.multiple - 1)}`).join('；')}`}>
+      <figcaption>{title}<small> · 横条按倍数取对数，1 倍 = 没增长</small></figcaption>
+      {layers.map((layer, li) => (
+        <div className="ate-ladder__group" key={layer} data-layer={li}>
+          <p className="ate-ladder__layer">{layer}</p>
+          <ul>{rows.filter(r => r.layer === layer).map(r => (
+            <li key={r.label} title={r.detail}>
+              <span className="ate-ladder__label">{r.label}</span>
+              <span className="ate-ladder__track"><svg className="ate-ladder__bar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect width={width(r.multiple)} height="10" rx="1" /></svg></span>
+              <span className="ate-ladder__value">{pctSigned(r.multiple - 1)}<small>{r.basis}</small></span>
+              {r.recent && <span className="ate-ladder__recent">{r.recent}</span>}
+            </li>
+          ))}</ul>
+        </div>
+      ))}
+      {note && <figcaption className="ate-ladder__note">{note}</figcaption>}
     </figure>
   )
 }

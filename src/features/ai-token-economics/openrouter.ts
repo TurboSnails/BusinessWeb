@@ -16,9 +16,15 @@ export const authorLabel = (k: string): string => AUTHOR_LABELS[k] ?? k
 
 export type Origin = 'usClosed' | 'china' | 'openWest' | 'other'
 export const ORIGIN_LABELS: Record<Origin, string> = {
-  usClosed: '美国闭源实验室（Anthropic、OpenAI、Google、xAI）',
+  usClosed: '美国四家开发商（Anthropic、OpenAI、Google、xAI，含其开放模型）',
   china: '中国开发商（DeepSeek、腾讯、智谱、通义、小米等）',
-  openWest: '欧美开源（Llama、Mistral、英伟达、微软等）',
+  openWest: '欧美其他开发商（Llama、Mistral、英伟达、微软等）',
+  other: '其他与未进前 9',
+}
+const ORIGIN_SHORT_LABELS: Record<Origin, string> = {
+  usClosed: '美国四家',
+  china: '中国开发商',
+  openWest: '欧美其他开发商',
   other: '其他与未进前 9',
 }
 const ORIGIN: Record<string, Origin> = {
@@ -45,7 +51,7 @@ const ORIGIN_TONE: Record<Origin, number> = { usClosed: 1, china: 4, openWest: 7
 export function originShareSeries(file: OrFile = OPENROUTER): TsSeries[] {
   const rows = originShares(file)
   return (Object.keys(ORIGIN_LABELS) as Origin[]).map(o => ({
-    key: o, label: ORIGIN_LABELS[o].replace(/（.*）/, ''), tone: ORIGIN_TONE[o], source: 'OpenRouter 开发商份额按来源加总', gapDays: 8, dashed: o === 'other',
+    key: o, label: ORIGIN_SHORT_LABELS[o], tone: ORIGIN_TONE[o], source: 'OpenRouter 开发商份额按来源加总', gapDays: 8, dashed: o === 'other',
     points: rows.map(r => ({ t: r.week, v: r[o] })),
   }))
 }

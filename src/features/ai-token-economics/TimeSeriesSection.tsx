@@ -24,12 +24,15 @@ const RANGES_RAMP: RangeOption[] = [{ key: 'all', label: '全部', days: null },
 /** 用量 / 花费指数：以所选区间第一天为 100 */
 const rebaseAll = (series: TsSeries[], from: string | null): TsSeries[] => series.map(s => ({ ...s, points: rebase(s.points, from ?? undefined) }))
 
-export type TsGroup = 'ramp' | 'adoption' | 'openrouter' | 'epoch' | 'revenue'
+/** ramp = 三张 Ramp 逐日图；rampVolume / rampPrice / rampShare 可单取一张 */
+export type TsGroup = 'ramp' | 'rampVolume' | 'rampPrice' | 'rampShare' | 'adoption' | 'openrouter' | 'epoch' | 'revenue'
 const ALL_GROUPS: TsGroup[] = ['ramp', 'adoption', 'openrouter', 'epoch', 'revenue']
 
 /** groups 决定显示哪几组图（页签各取所需）；intro 为 false 时不显示开头说明与标题 */
 export default function TimeSeriesSection({ snapshots, groups = ALL_GROUPS, heading = '时间序列：需求、价格、份额怎么一起变', intro = true }: { snapshots: Snapshot[]; groups?: TsGroup[]; heading?: string; intro?: boolean }): JSX.Element {
-  const show = (g: TsGroup) => groups.includes(g)
+  const show = (g: TsGroup) => groups.includes(g) || (g.startsWith('ramp') && g !== 'ramp' && groups.includes('ramp'))
+  const headingId = `ate-ts-${groups.join('-')}`
+  const anyRamp = show('rampVolume') || show('rampPrice') || show('rampShare')
   const days = useMemo(() => rampDays(), [])
   const volume = useMemo(() => rampVolumeSpendSeries(days), [days])
   const prices = useMemo(() => rampPriceSeries(snapshots, days), [snapshots, days])
@@ -66,26 +69,26 @@ export default function TimeSeriesSection({ snapshots, groups = ALL_GROUPS, head
   const antQ = revAt('Anthropic', '季度收入'), oaiQ = revAt('OpenAI', '季度收入')
 
   return (
-    <section className="ate-section" aria-labelledby="ate-ts">
-      <h2 id="ate-ts">{heading}</h2>
+    <section className="ate-section" aria-labelledby={heading ? headingId : undefined}>
+      {heading && <h2 id={headingId}>{heading}</h2>}
       {intro && <p className="ate-ts-intro">下面把能找到的连续数据放在一起看：Ramp 企业样本的逐日用量、花费与单价（{d0} 至 {d1}），Ramp 月度企业采用率（{months[0].slice(0, 7)} 起），OpenRouter 每周处理的 Token（{orFirst.week} 起），Epoch AI 整理的「同等能力最低价格」，以及有公开出处的收入数字。图上可以悬停或点按看某一天的数值与来源，用方向键逐点移动；缺数据的时段留空，不做插值。</p>}
 
-      {show('ramp') && <div className="ate-ts-group">
-        <h3>Ramp 样本：用量涨得比花费快，差的就是单价</h3>
-        <TimeSeriesChart title="Token 用量与花费（OpenAI + Anthropic）" unit="以所选区间第一天为 100，7 日合计" series={volume} format={idx} log ranges={RANGES_RAMP} defaultRange="1y" transform={rebaseAll}>
+      {anyRamp && <div className="ate-ts-group">
+        {show('ramp') && <h3>Ramp 样本：用量涨得比花费快，差的就是单价</h3>}
+        {show('rampVolume') && <TimeSeriesChart title="Token 用量与花费（OpenAI + Anthropic）" unit="以所选区间第一天为 100，7 日合计" series={volume} format={idx} log ranges={RANGES_RAMP} defaultRange="1y" transform={rebaseAll}>
           <p>两条线从同一点出发：用量线高于花费线，说明平均单价比起点低；两线重合，说明单价没变。近一年里，2025 年 10 月到 2026 年 7 月两条线几乎重合，单价在 1 美元上下来回，用量和花费一起涨；8 月起用量明显跑到花费上方，单价{end?.price && <>降到 {d1} 的 {usd2(end.price)}</>}。{yoy && <>整年看，两家合计 Token 用量约为一年前的 {times(yoy.tokens)} 倍，花费约 {times(yoy.cost)} 倍，平均单价 {(yoy.price * 100).toFixed(0)}%：花费仍在涨，这个样本里需求增长盖过了降价，但降价集中在最近三个月。</>}</p>
           <p className="ate-note">样本是接入 Ramp Token 支出管理产品的企业，新客户接入会同时抬高两条线，绝对增幅不全是需求增长（2025 年初样本很小，每周花费只有几万美元，以那时为 100 会夸大增幅，所以默认显示近一年）；两线之间的差距不受这一点影响。花费按 API 标价折算，不一定是实际账单。数据来自 Ramp 页面在 2026-09 至 10 月间内嵌的逐日数据（<a href={RAMP_DAILY_META.archive} target="_blank" rel="noopener noreferrer">网页存档</a>），之后 Ramp 撤下了这张图，所以只到 {d1}。</p>
-        </TimeSeriesChart>
+        </TimeSeriesChart>}
 
-        <TimeSeriesChart title="每百万 Token 平均价格" unit="美元，花费 ÷ 用量，7 日合计" series={prices} format={usd2} ranges={RANGES_RAMP}>
+        {show('rampPrice') && <TimeSeriesChart title="每百万 Token 平均价格" unit="美元，花费 ÷ 用量，7 日合计" series={prices} format={usd2} ranges={RANGES_RAMP}>
           <p>{feb?.price && end?.price && <>两家综合价从 2025 年 2 月初的 {usd2(feb.price)} 降到 {d1} 的 {usd2(end.price)}</>}{latestSnap && <>，Tokenomics 表最新一期（{latestSnap.weekEnding} 当周，空心点）为 {usd2(latestSnap.price.combined.now)}</>}。除 2026 年 6 月底的两天外，OpenAI 的单价都低于 Anthropic；Anthropic 的单价 2025 年上半年在 2.4 美元上下，之后逐级下移，到 {d1} 为 {end?.anthropic ? usd2(end.anthropic) : '—'}。</p>
           <p className="ate-note">这是客户实际用量加权的平均价，含客户换用便宜型号、缓存折扣等效应，不是官方标价。逐日线与 Tokenomics 表口径一致（已核对 2026-09-13、10-11 两期到分）；空心点在 2026-10-11 之后补上表里各期的数字。</p>
-        </TimeSeriesChart>
+        </TimeSeriesChart>}
 
-        <TimeSeriesChart title="Anthropic 在两家中的份额" unit="%，7 日合计" series={shares} format={pct0} zero ranges={RANGES_RAMP}>
+        {show('rampShare') && <TimeSeriesChart title="Anthropic 在两家中的份额" unit="%，7 日合计" series={shares} format={pct0} zero ranges={RANGES_RAMP}>
           <p>{firstSpend?.anthropicSpendShare && lastSpend?.anthropicSpendShare && <>Anthropic 在 OpenAI + Anthropic 两家中的花费份额从 2025 年 1 月底的 {pct0(firstSpend.anthropicSpendShare * 100)} 升到 {d1} 的 {pct0(lastSpend.anthropicSpendShare * 100)}。</>}用量份额（虚线）始终低于花费份额，因为它每百万 Token 更贵。</p>
           <p className="ate-note">只比两家，不含 Google、xAI 等（它们在 Ramp 样本里合计只占几个百分点的支出）。</p>
-        </TimeSeriesChart>
+        </TimeSeriesChart>}
       </div>}
 
       {show('adoption') && <div className="ate-ts-group">
@@ -121,7 +124,7 @@ export default function TimeSeriesSection({ snapshots, groups = ALL_GROUPS, head
         <h3>同样的能力越来越便宜（Epoch AI）</h3>
         <TimeSeriesChart title="达到固定能力所需的最低价格" unit="美元 / 百万 Token，输入输出 3:1 加权" series={epoch} format={usdSmart} log>
           <p>{gpt4First && gpt4Last && <>在常识问答（MMLU）上达到 GPT-4 首发水平的最便宜模型，价格从 {gpt4First.date.slice(0, 7)} 的 {usdSmart(gpt4First.price)} 降到 {gpt4Last.date.slice(0, 7)} 的 {usdSmart(gpt4Last.price)}（{gpt4Last.model}），约为原来的 1/{Math.round(gpt4First.price / gpt4Last.price)}。</>}每一级台阶是一个更便宜的新模型达到门槛；不同任务降得快慢差很多。</p>
-          <p className="ate-note">Epoch AI 的数据只到 2025 年 2 月，之后的实付价格看上面 Ramp 的单价线。来源：<a href={EPOCH_META.sourceUrl} target="_blank" rel="noopener noreferrer">Epoch AI</a>（CC BY）。</p>
+          <p className="ate-note">Epoch AI 的数据只到 2025 年 2 月，之后的价格看本页开头 Ramp 的单价线。来源：<a href={EPOCH_META.sourceUrl} target="_blank" rel="noopener noreferrer">Epoch AI</a>（CC BY）。</p>
         </TimeSeriesChart>
       </div>}
 

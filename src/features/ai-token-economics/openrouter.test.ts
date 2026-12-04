@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { authorMultiple, byokShare, leaderRuns, originOf, originShares } from './openrouter'
+import { ORIGIN_LABELS, authorMultiple, byokShare, leaderRuns, originOf, originShareSeries, originShares } from './openrouter'
 import type { OPENROUTER } from './series'
 
 const file = {
@@ -22,6 +22,14 @@ describe('OpenRouter 换算', () => {
     expect(originOf('unknown-lab')).toBe('other')
     const [w1] = originShares(file)
     expect(w1).toMatchObject({ usClosed: 50, china: 20, openWest: 10, other: 20 })
+  })
+
+  it('来源名称不把含开放模型的美国四家称为闭源', () => {
+    expect(ORIGIN_LABELS.usClosed).toBe('美国四家开发商（Anthropic、OpenAI、Google、xAI，含其开放模型）')
+    expect(ORIGIN_LABELS.openWest).toBe('欧美其他开发商（Llama、Mistral、英伟达、微软等）')
+    expect(Object.fromEntries(originShareSeries(file).map(s => [s.key, s.label]))).toMatchObject({
+      usClosed: '美国四家', china: '中国开发商', openWest: '欧美其他开发商',
+    })
   })
 
   it('第一名连成段，不算「其他」', () => {

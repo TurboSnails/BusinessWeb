@@ -12,12 +12,15 @@ const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) 
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
 const renderPage = (tab?: string) => render(<MemoryRouter initialEntries={[`/invest/ai-token-economics${tab ? `?tab=${tab}` : ''}`]}><AiTokenEconomics /></MemoryRouter>)
+const tabByName = (name: string) => screen.getByRole('tab', { name })
 
 describe('AI 降价与利润页', () => {
-  it('说明 Ramp 数字来自页面解析，其余为对话所述', () => {
-    renderPage()
-    expect(screen.getByRole('note').textContent).toContain('由脚本直接解析自 Ramp AI Index')
-    expect(screen.getByRole('note').textContent).toContain('对话所述')
+  it('页首简短说明口径，完整来源在页底「数据与方法」', () => {
+    const { container } = renderPage()
+    expect(screen.getByRole('note').textContent).toContain('花费按标价估算')
+    const method = container.querySelector('.ate-method')!
+    expect(method.textContent).toContain('由脚本直接解析自 Ramp AI Index')
+    expect(method.textContent).toContain('总额')
   })
 
   it('显示数据截至日期与已保存的最新一期', () => {
@@ -63,14 +66,14 @@ describe('AI 降价与利润页', () => {
     renderPage('price')
     expect(screen.getAllByRole('img').length).toBeGreaterThanOrEqual(4)
     const usage = pct(latest.tokenUsage).replace(/[+.]/g, m => `\\${m}`)
-    expect(screen.getByRole('img', { name: new RegExp(`Ramp 样本：对应周变化.*Token 用量 ${usage}`) })).toBeTruthy()
+    expect(screen.getByRole('img', { name: new RegExp(`最新一期：四个数字.*Token 用量 ${usage}`) })).toBeTruthy()
   })
 
   it('时间序列：多张图，键盘可逐点查看读数（日期、数值、来源）', () => {
-    const { container } = renderPage('rivals')
-    expect(screen.getByRole('heading', { name: '企业付费：Ramp 样本里两家怎么分' })).toBeTruthy()
+    const { container } = renderPage('price')
+    expect(screen.getByRole('img', { name: /Ramp 各期：用量、花费与单价/ })).toBeTruthy()
     const charts = container.querySelectorAll('.ate-ts')
-    expect(charts.length).toBeGreaterThanOrEqual(6)
+    expect(charts.length).toBeGreaterThanOrEqual(4)
     const price = screen.getByRole('img', { name: /每百万 Token 平均价格/ })
     fireEvent.keyDown(price, { key: 'Home' })
     const tip = container.querySelector('.ate-ts-tip')
@@ -106,54 +109,72 @@ describe('AI 降价与利润页', () => {
   })
 
   it('敏感性滑块即时重算毛利', () => {
-    const { container } = renderPage('margin')
+    const { container } = renderPage('price')
     expect(container.querySelector('.ate-result')?.textContent).toContain('60.8')
     fireEvent.change(screen.getByLabelText(/API 平均售价变化/), { target: { value: '-50' } })
     // 收入 100×1.52×0.5=76，成本 50×1.52×0.7=53.2，毛利 22.8
     expect(container.querySelector('.ate-result')?.textContent).toContain('22.8')
   })
 
-  it('十个页签：默认总览，点页签切换内容并写入地址', () => {
+  it('八个页签：默认总览，点页签切换内容并写入地址', () => {
     renderPage()
-    const tabs = screen.getAllByRole('tab')
-    expect(tabs).toHaveLength(10)
-    expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByRole('heading', { name: '十个维度的信号' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('tab', { name: 'AI 云与资本开支' }))
+    expect(screen.getAllByRole('tab')).toHaveLength(8)
+    expect(tabByName('总览').getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('heading', { name: '四个问题的答案' })).toBeTruthy()
+    fireEvent.click(tabByName('AI 云与资本开支'))
     expect(screen.getByRole('heading', { name: 'AI 云：增速不但还在，而且在加速' })).toBeTruthy()
-    expect(screen.queryByRole('heading', { name: '十个维度的信号' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: '四个问题的答案' })).toBeNull()
   })
 
-  it('总览：信号表每行可跳到对应页签', () => {
+  it('总览：四问答案卡与各维度读数，维度名是可跳转的真链接', () => {
     const { container } = renderPage()
-    const rows = container.querySelectorAll('.ate-signal-table tbody tr')
-    expect(rows).toHaveLength(10)
+    expect(container.querySelectorAll('.ate-answer-card')).toHaveLength(4)
+    expect(container.querySelectorAll('.ate-signal-table tbody tr')).toHaveLength(10)
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/)
-    fireEvent.click(screen.getByRole('button', { name: '数据平台' }))
-    expect(screen.getByRole('tab', { name: '数据平台 · Databricks / Snowflake' }).getAttribute('aria-selected')).toBe('true')
+    const link = screen.getByRole('link', { name: '数据平台' })
+    expect(link.getAttribute('href')).toBe('?tab=middle&seg=data')
+    fireEvent.click(link)
+    expect(tabByName('中间层 · 推理平台与数据平台').getAttribute('aria-selected')).toBe('true')
     expect(screen.getByRole('heading', { name: '数据平台：AI 工作负载开始拉动企业数据消费' })).toBeTruthy()
+  })
+
+  it('总览的结论跟着 Ramp 最新一期的正负走', () => {
+    const { container } = renderPage()
+    const card = [...container.querySelectorAll('.ate-answer-card')].find(c => c.textContent?.includes('Token 价格'))!
+    expect(card.textContent).toContain(latest.tokenSpend < 0 ? '企业花费最新一期下降' : '花费仍在增长')
   })
 
   it.each([
     ['usage', 'Token 用量：每个能看到的窗口都在以每年数倍的速度涨'],
-    ['inference', '推理平台：开源模型的 Token 需求涨得最快'],
-    ['data', '数据平台：AI 工作负载开始拉动企业数据消费'],
+    ['middle', '推理平台：所观察的开源推理渠道增长很快'],
+    ['middle&seg=data', '数据平台：AI 工作负载开始拉动企业数据消费'],
     ['cloud', 'AI 云：增速不但还在，而且在加速'],
     ['labs', '前沿实验室：增速在分化，最先放慢的是 OpenAI'],
-    ['openrouter', 'OpenRouter：开发者渠道里，开源和中国模型拿走了大部分用量'],
-    ['rivals', 'Claude 与 OpenAI：企业和开发者选 Claude，消费者选 ChatGPT'],
     ['price', '另一头的价格：Token 在降价，GPU 在涨价'],
-  ])('%s 页签有标题、图表和出处', (tab, heading) => {
+    ['openrouter', 'OpenRouter：开发者渠道里，开源和中国模型拿走了大部分用量'],
+    ['rivals', 'Claude 与 OpenAI：企业样本偏向 Claude，消费端是 ChatGPT'],
+  ])('%s 页签有标题、图表和出处，没有未定义的数字', (tab, heading) => {
     const { container } = renderPage(tab)
     expect(screen.getByRole('heading', { name: heading })).toBeTruthy()
-    expect(container.querySelectorAll('.ate-ts, .ate-chart').length).toBeGreaterThan(0)
-    expect(container.querySelector('.ate-src-list a[href^="http"]')).toBeTruthy()
+    expect(container.querySelectorAll('.ate-ts, .ate-chart, .ate-ladder').length).toBeGreaterThan(0)
+    expect(container.querySelector('.ate-tabpanel a[href^="http"]')).toBeTruthy()
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/)
   })
 
-  it('利润与跟踪：逐条核对危险组合', () => {
+  it('旧页签链接换到新位置：margin → 总览的危险组合核对，inference → 中间层', () => {
     renderPage('margin')
-    expect(screen.getByText(/逐条核对/)).toBeTruthy()
-    expect(screen.getAllByText('已出现').length).toBeGreaterThanOrEqual(2)
+    expect(tabByName('总览').getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('heading', { name: '危险组合核对：三个条件现在怎样' })).toBeTruthy()
+    cleanup()
+    renderPage('inference')
+    expect(tabByName('中间层 · 推理平台与数据平台').getAttribute('aria-selected')).toBe('true')
+  })
+
+  it('危险组合由数据判定状态，并写明代理指标', () => {
+    const { container } = renderPage()
+    const rows = container.querySelectorAll('.ate-risk-table tbody tr')
+    expect(rows).toHaveLength(3)
+    expect(rows[1].textContent).toContain(latest.tokenSpend < 0 ? '已出现' : '')
+    expect(rows[0].textContent).toContain('代理指标')
   })
 })

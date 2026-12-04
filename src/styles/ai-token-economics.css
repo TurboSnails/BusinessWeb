@@ -172,3 +172,71 @@
   .ate-flow li { grid-template-columns: 1fr; gap: 2px; }
   .ate-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- 第二轮：评审后的交互与手机修正（2026-12-05） ---------- */
+.ate-tablink { font-weight: 600; }
+.ate-section--model { border-top: 1px dashed var(--border-subtle); padding-top: var(--space-5); }
+.ate-sources > summary { font-weight: 600; }
+
+/* 时序图底部读数：长出处在窄屏换行，不把页面撑宽 */
+.ate-ts-read { min-width: 0; max-width: 100%; }
+.ate-ts-read small { overflow-wrap: anywhere; }
+.ate-ts-readout { min-width: 0; }
+
+/* 固定宽度的 SVG 条形图：窄屏保持可读字号，横向滚动 */
+@media (max-width: 640px) {
+  .ate-chart svg { min-width: 520px; }
+  .ate-chart { overflow-x: auto; }
+}
+
+/* 四问答案卡 */
+.ate-answers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.ate-answer-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-5); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); min-width: 0; }
+.ate-answer-card h3 { margin: 0; font: 600 1.05rem/1.5 var(--font-serif); }
+.ate-answer-card h3 span { display: block; font: 500 .78rem/1.4 var(--font-sans); color: var(--text-secondary); margin-bottom: 2px; }
+.ate-answer-card p { margin: 0; font-size: .9rem; line-height: 1.7; }
+.ate-answer-card p b { display: inline-block; margin-right: 6px; font-size: .78rem; color: var(--text-secondary); font-weight: 600; }
+.ate-answer-card__caveat { color: var(--text-secondary); }
+.ate-answer-card__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: auto !important; padding-top: var(--space-2); border-top: 1px solid var(--border-subtle); font-size: .8rem !important; color: var(--text-secondary); }
+
+/* 增速阶梯（HTML） */
+.ate-ladder { margin: var(--space-5) 0; }
+.ate-ladder figcaption { font-weight: 600; margin-bottom: var(--space-2); }
+.ate-ladder figcaption small { color: var(--text-secondary); font-weight: 400; }
+.ate-ladder__layer { margin: var(--space-3) 0 4px; font-size: .78rem; color: var(--text-secondary); font-weight: 600; }
+.ate-ladder ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ate-ladder li { display: grid; grid-template-columns: 11em minmax(0, 1fr) 6.5em; align-items: center; gap: 4px 10px; font-size: .88rem; }
+.ate-ladder__label { overflow-wrap: anywhere; }
+.ate-ladder__track { display: block; height: 14px; background: color-mix(in srgb, var(--border-subtle) 50%, transparent); border-radius: 3px; overflow: hidden; }
+.ate-ladder__bar { display: block; width: 100%; height: 100%; }
+.ate-ladder__bar rect { fill: var(--accent); }
+.ate-ladder__group[data-layer="1"] .ate-ladder__bar rect { fill: var(--system-gray2); }
+.ate-ladder__group[data-layer="2"] .ate-ladder__bar rect { fill: var(--accent-warm); }
+.ate-ladder__value { font-variant-numeric: tabular-nums; text-align: right; }
+.ate-ladder__value small { margin-left: 4px; font-size: .72rem; color: var(--text-secondary); }
+.ate-ladder__recent { grid-column: 2 / -1; font-size: .76rem; color: var(--text-secondary); margin-top: -2px; }
+.ate-ladder__note { font-weight: 400 !important; font-size: .8rem; color: var(--text-secondary); margin-top: var(--space-3); }
+
+@media (min-width: 768px) { .ate-risk-table th[scope="row"] { min-width: 8em; } .ate-risk-table td:nth-child(2) { min-width: 9em; } }
+
+/* 页底「数据与方法」 */
+.ate-method { margin-top: 56px; padding-top: var(--space-5); border-top: 1px solid var(--border-subtle); }
+.ate-method__title { font: 600 1.1rem/1.6 var(--font-serif); margin: 0 0 var(--space-2); }
+.ate-method details { border-bottom: 1px solid var(--border-subtle); padding: 2px 0; }
+.ate-method details > summary { font-weight: 600; }
+.ate-method ul { padding-left: 18px; font-size: .9rem; }
+
+@media (max-width: 640px) {
+  .ate-answers { grid-template-columns: 1fr; }
+  .ate-ladder li { grid-template-columns: 7.5em minmax(0, 1fr) 5.5em; font-size: .82rem; }
+  /* 信号表与风险表在手机上改成卡片 */
+  .ate-signal-table, .ate-risk-table { min-width: 0 !important; }
+  .ate-signal-table thead, .ate-risk-table thead { display: none; }
+  .ate-signal-table tr, .ate-risk-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+  .ate-signal-table :is(th, td), .ate-risk-table :is(th, td) { display: block; padding: 0; border: 0; }
+  .ate-signal-table td:nth-child(2), .ate-signal-table td:nth-child(3), .ate-risk-table td:nth-child(2), .ate-risk-table td:nth-child(3) { grid-column: 1 / -1; min-width: 0 !important; }
+  .ate-signal-table td:nth-child(3), .ate-risk-table td:nth-child(2) { font-size: .8rem; color: var(--text-secondary); }
+  .ate-signal-table td:nth-child(4), .ate-risk-table td:nth-child(4) { grid-row: 1; grid-column: 2; }
+  .ate-signal-table th[scope="row"] { white-space: normal; }
+  .ate-page .page-tabs__group { display: none; }
+}

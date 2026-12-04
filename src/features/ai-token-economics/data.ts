@@ -1,12 +1,13 @@
 // 思路整理自 2026-10-25 的一段 AI 对话；2026-11-28 按最新数据刷新：
 // Ramp 数字由脚本解析自 Ramp AI Index；API 价格核对了 OpenAI、Anthropic 官方价格页；
 // Anthropic 财务来自其招股书（S-1，2026-10-26 公开递交），经雅虎财经等媒体报道交叉核对，SEC 原文未能直接下载。
-// 仍标「对话所述」的条目没有找到原始来源。推导值在下面用函数复算。
+// 仍标「待核」的条目没有找到原始来源。推导值在下面用函数复算。
 // 2026-12-01 补充时间序列（逐日 / 月度 / 周度），见 series.ts 与 docs/ai-token-economics.md。
 
 import raw from './snapshots.json'
+import { latestOf, pointsOf } from './industry'
 
-export type Verification = '已核对 Ramp' | '官方价格页' | '招股书（媒体报道）' | '公司公告' | '公开报道' | '网页存档' | '页面查看' | '对话所述' | '可复算' | '假设'
+export type Verification = '已核对 Ramp' | '官方价格页' | '招股书（媒体报道）' | '公司公告' | '公开报道' | '网页存档' | '页面查看' | '待核' | '可复算' | '假设'
 
 export interface PricePoint { now: number; prev: number; change: number }
 export interface ShareChange { now: number; prev: number }
@@ -153,16 +154,19 @@ export interface Claim {
 
 const fmtPct = (v: number, digits = 1) => `${v >= 0 ? '+' : '−'}${(Math.abs(v) * 100).toFixed(digits)}%`
 
-/** 结论核对表：Ramp 相关的数字随最新一期快照变化 */
+/** 结论核对表：Ramp 与利润相关的判断随最新数据生成 */
 export function buildClaims(s: Snapshot): Claim[] {
   const implied = impliedPriceChange(s.tokenSpend, s.tokenUsage)
+  const antOp = latestOf('Anthropic', '营业利润'), oaiOp = latestOf('OpenAI', '营业利润')
+  const adj = pointsOf('Anthropic', '调整后营业利润率')
+  const yiStr = (b: number) => `${(b * 10).toFixed(Math.abs(b * 10) >= 100 ? 0 : 1).replace('-', '−')} 亿`
   return [
-    { claim: '头部 1% 企业客户贡献约 80% 的 OpenAI / Anthropic 相关支出', verdict: '有出处，但范围是 Ramp 企业样本', basis: '媒体转述的 Ramp 首席经济学家说法，Ramp 指数页面未直接写出；页面可核对的是：AI 支出最高的 1% 企业，每名员工每月 AI 支出中位数约 1.02 万美元', status: '对话所述' },
-    { claim: 'Anthropic 约五分之一收入来自两名客户', verdict: '有依据', basis: '招股书披露，经雅虎财经报道；原对话说的「两家各约 12%、合计 24%」（2025 年）未找到原文，已替换', status: '招股书（媒体报道）' },
-    { claim: `Token 用量 ${fmtPct(s.tokenUsage)}、支出 ${fmtPct(s.tokenSpend)}`, verdict: '同一范围（Ramp 样本内全部模型）', basis: `Ramp AI Index Tokenomics 表：${s.weekEnding} 当周对比 ${s.comparedWeekEnding} 当周`, status: '已核对 Ramp' },
-    { claim: `OpenAI + Anthropic 综合单价 ${fmtPct(s.price.combined.change)}`, verdict: '范围更窄，不能与上两项直接相乘', basis: '只覆盖两家供应商；含客户转向便宜模型的组合效应（Ramp 表中 Blended price 行）', status: '已核对 Ramp' },
-    { claim: `同口径平均单价约 ${fmtPct(implied)}`, verdict: '复算得出', basis: '（1 + 支出变化）÷（1 + 用量变化）− 1', status: '可复算' },
-    { claim: '模型公司利润正在恶化', verdict: 'Ramp 数据证明不了；Anthropic 招股书显示相反', basis: 'Anthropic 2026 年二季度营业利润约 9.7 亿美元，上半年营业亏损收窄到约 6.9 亿；只有一个季度，OpenAI 未上市、没有可比数据', status: '招股书（媒体报道）' },
+    { claim: '头部 1% 企业客户贡献约 80% 的 OpenAI / Anthropic 相关支出', verdict: '媒体转述，待核；即便成立也只是 Ramp 企业样本', basis: '媒体转述的 Ramp 首席经济学家说法，Ramp 指数页面未直接写出；页面可核对的是：AI 支出最高的 1% 企业，每名员工每月 AI 支出中位数约 1.02 万美元', status: '待核' },
+    { claim: 'Anthropic 约五分之一收入来自两名客户', verdict: '有依据', basis: '招股书披露，经雅虎财经报道', status: '招股书（媒体报道）' },
+    { claim: `Token 用量 ${fmtPct(s.tokenUsage)}、估算花费 ${fmtPct(s.tokenSpend)}`, verdict: s.tokenSpend < 0 ? '用量仍在增长，但花费下降：最新一期降价盖过了用量增长' : s.tokenSpend < s.tokenUsage / 2 ? '花费仍增长，但明显慢于用量' : '花费与用量一起增长', basis: `Ramp AI Index Tokenomics 表：${s.weekEnding} 当周对比 ${s.comparedWeekEnding} 当周；花费按 API 标价估算，不一定是实际账单`, status: '已核对 Ramp' },
+    { claim: `OpenAI + Anthropic 综合单价 ${fmtPct(s.price.combined.change)}`, verdict: '范围更窄，不能与上一项直接相乘', basis: '只覆盖两家供应商；含客户转向便宜模型的组合效应（Ramp 表中 Blended price 行）', status: '已核对 Ramp' },
+    { claim: `同口径平均单价约 ${fmtPct(implied)}`, verdict: '复算得出', basis: '（1 + 花费变化）÷（1 + 用量变化）− 1', status: '可复算' },
+    { claim: '模型公司利润正在恶化', verdict: antOp && antOp.value < 0 ? '三季度出现恶化迹象，但只有一个季度、且部分是非现金费用' : '证据不足', basis: `Anthropic 二季度营业利润约 9.7 亿美元，三季度${antOp ? `营业利润 ${yiStr(antOp.value)}美元（GAAP，含约 20 亿非现金费用）` : '数据缺失'}${adj.length >= 2 ? `，调整后营业利润率 ${adj[0].value}% → ${adj[adj.length - 1].value}%` : ''}；OpenAI 未上市，三季度营业利润${oaiOp ? `约 ${yiStr(oaiOp.value)}美元（报道，含股权激励）` : '无可比数据'}`, status: '招股书（媒体报道）' },
   ]
 }
 
@@ -193,5 +197,4 @@ export const PRICE_EVENTS: PriceEvent[] = [
   { item: 'OpenAI GPT-6.2 Astra', change: '8 / 40 美元；GPT-6 Astra 为 10 / 50，低 20%；缓存输入 1.00 → 0.40 美元', status: '官方价格页' },
   { item: 'OpenAI GPT-6 Sol / Luna', change: 'Sol 2 / 10、Luna 0.10 / 0.50 美元；GPT-5.6 同档为 4 / 20、0.20 / 1.20，约低一半', status: '官方价格页' },
   { item: 'OpenAI 后台请求', change: '允许 2 小时内完成便宜 30%，允许 8 小时内完成便宜 40%', status: '官方价格页' },
-  { item: 'OpenRouter 周榜', change: '用量第一的 DeepSeek V4.1 Flash 约 107 万亿 Token / 周，是第二名（腾讯 Hy4 Flash，约 25 万亿）的四倍多，低价模型占走大部分调用量（2026-12-01 查看 openrouter.ai/rankings.md；11-28 查看时约 83 万亿，榜单未注明日期）。逐周走势见页首 OpenRouter 图', status: '页面查看' },
 ]

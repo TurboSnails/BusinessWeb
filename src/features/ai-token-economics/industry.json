@@ -1117,6 +1117,19 @@
    "note": "FY27 Q1。FY27起披露Azure美元收入:33,165百万美元 vs 22,384百万美元;汇率影响0%"
   },
   {
+   "entity": "Azure",
+   "metric": "季度收入",
+   "date": "2026-09-30",
+   "value": 33.165,
+   "unit": "十亿美元",
+   "period": "2026Q3",
+   "yoy": 0.4816,
+   "sourceType": "公司财报",
+   "outlet": "Microsoft IR 新闻稿",
+   "url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast",
+   "note": "FY27 Q1，微软首次披露 Azure 美元收入：33,165 百万美元，上年同期 22,384 百万美元"
+  },
+  {
    "entity": "Baseten",
    "metric": "收入同比倍数",
    "date": "2026-05-01",

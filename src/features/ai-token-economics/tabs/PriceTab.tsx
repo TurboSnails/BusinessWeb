@@ -1,11 +1,14 @@
 import React from 'react'
 import { RefreshCw } from 'lucide-react'
-import BarChart, { PairChart } from '../BarChart'
-import { PRICE_EVENTS, changeOf, impliedPriceChange, naiveSpendChange, vendorPrices, type Snapshot } from '../data'
+import BarChart from '../BarChart'
+import { PRICE_EVENTS, impliedPriceChange, naiveSpendChange, vendorPrices, type Snapshot } from '../data'
 import type { RefreshState } from '../useLatestSnapshot'
 import SnapshotTable from '../SnapshotTable'
 import TimeSeriesSection from '../TimeSeriesSection'
 import ComputePrice from './ComputePrice'
+import UnitEconomics from './UnitEconomics'
+import TimeSeriesChart from '../TimeSeriesChart'
+import type { TsSeries } from '../series'
 
 const pct = (v: number, digits = 1) => Number.isFinite(v) ? `${v >= 0 ? '+' : '−'}${(Math.abs(v) * 100).toFixed(digits)}%` : '—'
 const usd = (v: number) => `$${v.toFixed(2)}`
@@ -35,75 +38,89 @@ function DataBar({ snapshot, saved, state, refresh }: { snapshot: Snapshot; save
 }
 
 
-/** 价格页签：Ramp 实付单价、历次快照、官方标价变化、Epoch 同等能力最低价 */
+const OFFICIAL_PRICE_URL: Record<string, string> = {
+  Anthropic: 'https://www.anthropic.com/pricing',
+  OpenAI: 'https://openai.com/api/pricing/',
+}
+
+/** Ramp 历次快照：四周用量、估算花费、反推单价的变化（%） */
+function snapshotTrend(history: Snapshot[]): TsSeries[] {
+  const pts = (f: (s: Snapshot) => number) => history.map(s => ({ t: s.weekEnding, v: f(s) * 100, note: `对比 ${s.comparedWeekEnding} 当周` }))
+  return [
+    { key: 'usage', label: 'Token 用量', tone: 3, source: 'Ramp Tokenomics 表', points: pts(s => s.tokenUsage) },
+    { key: 'spend', label: '估算花费', tone: 1, source: 'Ramp Tokenomics 表', points: pts(s => s.tokenSpend) },
+    { key: 'price', label: '同口径单价（反推）', tone: 5, dashed: true, source: '（1 + 花费）÷（1 + 用量）− 1', points: pts(s => impliedPriceChange(s.tokenSpend, s.tokenUsage)) },
+  ]
+}
+
+/** 价格与成本页签：Ramp 估算单价与花费、官方标价、GPU 租价、利润杠杆、Epoch 历史 */
 export default function PriceTab({ snapshot, saved, history, state, refresh }: { snapshot: Snapshot; saved: Snapshot; history: Snapshot[]; state: RefreshState; refresh: () => void }): JSX.Element {
   const RAMP_WEEKLY = { tokenUsage: snapshot.tokenUsage, tokenSpend: snapshot.tokenSpend, openaiAnthropicBlendedPrice: snapshot.price.combined.change }
   const vendors = vendorPrices(snapshot)
   const trackedShare = Object.values(snapshot.spendShare).reduce((sum, v) => sum + v.now, 0)
   const implied = impliedPriceChange(RAMP_WEEKLY.tokenSpend, RAMP_WEEKLY.tokenUsage)
   const naive = naiveSpendChange(RAMP_WEEKLY.tokenUsage, RAMP_WEEKLY.openaiAnthropicBlendedPrice)
+  const trend = snapshotTrend(history)
+  const first = history[0]
   return (
     <>
     <section className="ate-section" aria-labelledby="ate-ramp">
-      <h2 id="ate-ramp">二、Token 需求增速 vs 价格下降速度</h2>
+      <h2 id="ate-ramp">企业样本：单价在跌，花费{snapshot.tokenSpend < 0 ? '最新一期转为下降' : '增长慢于用量'}</h2>
+      <p>Ramp 的 Tokenomics 表每 1–2 周换一期，比较的是当周与 4 周前的同一周。最新一期（{snapshot.weekEnding} 当周）用量 {pct(snapshot.tokenUsage)}、估算花费 {pct(snapshot.tokenSpend)}，同口径单价 {pct(implied)}。{first && first.weekEnding !== snapshot.weekEnding && <>和首期（{first.weekEnding}）的用量 {pct(first.tokenUsage)}、花费 {pct(first.tokenSpend)} 比，用量增速一路回落，花费{snapshot.tokenSpend < 0 ? '已经转负' : '也在放慢'}。</>}</p>
       <DataBar snapshot={snapshot} saved={saved} state={state} refresh={refresh} />
-      <p>Ramp 企业样本，{snapshot.weekEnding} 当周对比 {snapshot.comparedWeekEnding} 当周（对应周比较，不是累计）：</p>
+      <TimeSeriesChart title="Ramp 各期：用量、花费与单价的四周变化" unit="%，当周对比 4 周前" series={trend} format={v => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`}>
+        <p>三条线的关系：花费 ≈ 用量 × 单价。用量线在花费线上方，差距就是降价；花费线跌到 0 以下，说明降价已经盖过了用量增长。</p>
+        <p className="ate-note">花费按 API 标价估算，不一定是实际账单；样本只含用 Ramp Token 支出管理产品的美国企业，新客户接入会影响各期数字。</p>
+      </TimeSeriesChart>
+      <TimeSeriesSection snapshots={history} groups={['rampPrice']} heading="" intro={false} />
       <BarChart
-        title="Ramp 样本：对应周变化"
+        title="最新一期：四个数字"
         format={v => pct(v)}
         bars={[
           { label: 'Token 用量', value: RAMP_WEEKLY.tokenUsage, tone: 'a' },
-          { label: 'Token 总支出', value: RAMP_WEEKLY.tokenSpend, tone: 'a' },
+          { label: '估算花费', value: RAMP_WEEKLY.tokenSpend, tone: 'a' },
           { label: '平均单价（反推）', value: implied, tone: 'b' },
           { label: 'OpenAI+Anthropic 综合单价', value: RAMP_WEEKLY.openaiAnthropicBlendedPrice, tone: 'b' },
         ]}
       />
-      <div className="ate-callout">
-        <h3>三个数字为什么算不拢</h3>
-        <p>{(1 + snapshot.tokenUsage).toFixed(3)} × {(1 + snapshot.price.combined.change).toFixed(3)} − 1 = <b>{pct(naive)}</b>，而 Ramp 报告的支出增长是 <b>{pct(RAMP_WEEKLY.tokenSpend)}</b>。原因是范围不同：</p>
-        <ul>
-          <li>{pct(snapshot.tokenUsage)} 与 {pct(snapshot.tokenSpend)} 是 Ramp 跟踪的<b>全部模型供应商</b>的总量和总支出；</li>
-          <li>{pct(snapshot.price.combined.change)} 只是 <b>OpenAI 与 Anthropic</b> 两家的综合单价，不能直接相乘；</li>
-          <li>同口径平均单价应由总支出与总用量反推：{(1 + snapshot.tokenSpend).toFixed(2)} ÷ {(1 + snapshot.tokenUsage).toFixed(3)} − 1 = <b>{pct(implied)}</b>（可复算）。</li>
-        </ul>
-      </div>
-      <PairChart
-        title="每百万 Token 综合价格"
-        unit=" · 美元，按实际模型组合加权，非官方标价"
-        format={usd}
-        groups={vendors.map(v => ({ label: v.name, before: v.before, after: v.after }))}
-        legend={[`前（${snapshot.comparedWeekEnding} 当周）`, `后（${snapshot.weekEnding} 当周）`]}
-      />
+      <details className="ate-sources">
+        <summary>为什么不能把用量和综合单价直接相乘</summary>
+        <p>{(1 + snapshot.tokenUsage).toFixed(3)} × {(1 + snapshot.price.combined.change).toFixed(3)} − 1 = <b>{pct(naive)}</b>，而 Ramp 报告的花费变化是 <b>{pct(RAMP_WEEKLY.tokenSpend)}</b>。用量与花费覆盖 Ramp 跟踪的<b>全部模型供应商</b>，综合单价只覆盖 <b>OpenAI 与 Anthropic</b>。同口径单价应由花费与用量反推：{(1 + snapshot.tokenSpend).toFixed(3)} ÷ {(1 + snapshot.tokenUsage).toFixed(3)} − 1 = <b>{pct(implied)}</b>。</p>
+      </details>
       <div className="ate-table-wrap">
         <table>
-          <thead><tr><th>供应商</th><th>降价前</th><th>最新</th><th>披露降幅</th><th>由前后价复算</th><th>最新支出份额</th></tr></thead>
+          <caption className="ate-caption">每百万 Token 综合价格（美元，按客户实际型号组合加权，非官方标价）</caption>
+          <thead><tr><th>供应商</th><th>{snapshot.comparedWeekEnding} 当周</th><th>{snapshot.weekEnding} 当周</th><th>变化</th><th>花费份额</th></tr></thead>
           <tbody>{vendors.map(v => (
-            <tr key={v.name}><th scope="row">{v.name}</th><td>{usd(v.before)}</td><td>{usd(v.after)}</td><td>{pct(v.reportedChange)}</td><td>{pct(changeOf(v.before, v.after))}</td><td>{v.spendShare ? pct(v.spendShare, 1).replace('+', '') : '—'}</td></tr>
+            <tr key={v.name}><th scope="row">{v.name}</th><td>{usd(v.before)}</td><td>{usd(v.after)}</td><td>{pct(v.reportedChange)}</td><td>{v.spendShare ? pct(v.spendShare, 1).replace('+', '') : '—'}</td></tr>
           ))}</tbody>
         </table>
       </div>
-      <p className="ate-note">复算与披露降幅的差异来自价格已四舍五入到分。OpenAI 降价更快，可能包含客户改用便宜模型的效应；Ramp 跟踪的五家供应商支出份额合计 {(trackedShare * 100).toFixed(1)}%。不能由此判断谁的利润率更高：推理成本、渠道分成与产品结构都不同。</p>
+      <p className="ate-note">OpenAI 降得更快，可能包含客户改用便宜型号；Ramp 跟踪的五家供应商花费份额合计 {(trackedShare * 100).toFixed(1)}%。不能由此判断谁的利润率更高：推理成本、渠道分成与产品结构都不同。</p>
+      {history.length > 1 && <details className="ate-sources" id="ate-history">
+        <summary>历次快照（{history.length} 期，可排序、可下载）</summary>
+        <p>每周一、四自动抓取；2026-10-23 当周原先漏抓，已从网页存档补齐，表中注明了每期来自哪次存档。</p>
+        <SnapshotTable history={history} />
+      </details>}
     </section>
 
-    {history.length > 1 && <section className="ate-section" aria-labelledby="ate-history">
-      <h2 id="ate-history">历次快照</h2>
-      <p>Ramp Tokenomics 表每 1–2 周换一期。每周一、四自动抓取；2026-10-23 当周原先漏抓，已从互联网档案馆的网页存档补齐，表中注明了每期来自哪次存档。</p>
-      <SnapshotTable history={history} />
-    </section>}
-
     <section className="ate-section" aria-labelledby="ate-price">
-      <h2 id="ate-price">五、近期价格变化</h2>
+      <h2 id="ate-price">官方标价：同档新一代普遍降价</h2>
       <p>每百万 Token 输入 / 输出的官方标价（美元），同档新旧型号比较，2026-11-28 查看。标价下降不等于客户实际单价同幅下降：Ramp 的综合单价还包含客户在型号之间的迁移。</p>
       <div className="ate-table-wrap">
         <table>
           <thead><tr><th>对象</th><th>变化</th><th>来源</th></tr></thead>
-          <tbody>{PRICE_EVENTS.map(e => <tr key={e.item}><th scope="row">{e.item}</th><td>{e.change}</td><td><span className="ate-tag">{e.status}</span></td></tr>)}</tbody>
+          <tbody>{PRICE_EVENTS.map(e => {
+            const url = Object.entries(OFFICIAL_PRICE_URL).find(([k]) => e.item.startsWith(k))?.[1]
+            return <tr key={e.item}><th scope="row">{e.item}</th><td>{e.change}</td><td>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{e.status}</a> : <span className="ate-tag">{e.status}</span>}</td></tr>
+          })}</tbody>
         </table>
       </div>
     </section>
 
       <ComputePrice />
-      <TimeSeriesSection snapshots={history} groups={['epoch']} heading="长期视角：同样的能力越来越便宜" intro={false} />
+      <UnitEconomics snapshot={snapshot} />
+      <TimeSeriesSection snapshots={history} groups={['epoch']} heading="历史背景：同样的能力越来越便宜（2021–2025）" intro={false} />
     </>
   )
 }
