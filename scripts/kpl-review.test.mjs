@@ -1,3 +1,4 @@
+import { reviewUniverse } from './kpl-review-lib.mjs'
 // 复盘页计算：快照仓读写、日 K 合并、缺口修补、复权百日新高、盘面亮点标签、赚钱效应、开盘分布、盘中曲线、标签次日表现、历史种子
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -333,4 +334,13 @@ test('快照头部附加字段：写出再读回', () => {
   const text = formatCloses('2026-11-11', 'em-kline-repair', new Map([['000001', row(10)]]), { repaired: '2026-11-18', skipped: 0 })
   assert.match(text, /^# date=2026-11-11 source=em-kline-repair fields=code,open,high,low,close,prev\? repaired=2026-11-18 skipped=0\n/)
   assert.deepEqual(parseCloses(text).meta, { date: '2026-11-11', source: 'em-kline-repair', fields: 'code,open,high,low,close,prev?', repaired: '2026-11-18', skipped: '0' })
+})
+
+test('新浪代码表更新证券名称和市场，并沿用已有行业标签', () => {
+  assert.deepEqual(reviewUniverse([
+    { code: '600001', market: 1, name: '新名称' }, { code: '920001', market: 0, name: '新股' },
+  ], [{ code: '600001', market: 1, name: '旧名称', industry: '制造业' }]), [
+    { code: '600001', market: 1, name: '新名称', industry: '制造业' },
+    { code: '920001', market: 0, name: '新股', industry: '' },
+  ])
 })

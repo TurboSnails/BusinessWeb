@@ -101,6 +101,12 @@ export function sinaToRows(rows, lastClose) {
   return out
 }
 
+/** 新浪代码按交易所区分，行业使用已有标签。新证券没有可验证行业时留空。 */
+export function reviewUniverse(market, prior = []) {
+  const industries = new Map(prior.map(r => [r.code, r.industry]))
+  return market.map(({ code, market, name }) => ({ code, market, name, industry: industries.get(code) || '' }))
+}
+
 /** 某日某股的昨收：显式昨收，否则取更早一条记录的收盘价；days 为升序 [{date, rows}]，i 为该日下标 */
 export function prevCloseAt(days, i, code) {
   const r = days[i]?.rows.get(code)

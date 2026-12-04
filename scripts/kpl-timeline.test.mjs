@@ -1,7 +1,9 @@
+import { EXPECTED_MINUTES } from './kpl-auction-lib.mjs'
+import { tencentIndexDay } from './kpl-timeline-lib.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  boardTable, buildEvents, buildSlots, classifyBoards, conceptCounts, conceptHint, fromDaban, hms, indexDay, mergeHistory,
+  boardTable, buildEvents, buildSlots, classifyBoards, classifyBoardsByName, conceptCounts, conceptHint, fromDaban, hms, indexDay, mergeHistory,
   parseBkChanges, parseIndexTrends, parseStockMeta, radarOf, slotOf, ztByBoard,
 } from './kpl-timeline-lib.mjs'
 
@@ -177,4 +179,25 @@ test('读其他页签数据：日期对不上就不用', () => {
 test('历史按日期去重', () => {
   const h = mergeHistory([{ date: '2026-11-16', zt: 1 }, { date: '2026-11-17', zt: 2 }], { date: '2026-11-17', zt: 3 })
   assert.deepEqual(h, [{ date: '2026-11-16', zt: 1 }, { date: '2026-11-17', zt: 3 }])
+})
+
+test('跨来源只按唯一分类的同名板块匹配，保留东财异动代码', () => {
+  const rows = [{ code: 'BK0001', name: '银行' }, { code: 'BK0002', name: '电子' }, { code: 'BK0003', name: '昨日涨停' }]
+  assert.deepEqual(classifyBoardsByName(rows, { industry2: [{ name: '银行' }, { name: '电子' }], concept: [{ name: '电子' }, { name: '昨日涨停' }] }), [
+    { code: 'BK0001', name: '银行', kind: 'industry2' },
+  ])
+})
+
+test('腾讯指数备用保留分钟价、日期与昨收，高低和振幅缺失并跳过极值事件', () => {
+  const day = (date, price) => ({ date, data: EXPECTED_MINUTES.map(t => `${t.replace(':', '')} ${price} 100 1000`) })
+  const sh = 'sh000001'
+  const body = { code: 0, data: { [sh]: { data: [day('20261204', 110), day('20261203', 100)] } } }
+  const out = tencentIndexDay(body, sh, '2026-12-04', '2026-12-03')
+  assert.equal(out.times.length, 241)
+  assert.equal(out.pct, 10)
+  assert.equal(out.amp, null)
+  assert.deepEqual(out.high, { t: null, v: null, pct: null })
+  assert.ok(buildEvents({ indices: { sh: out } }).every(e => !/最高|最低/.test(e.title)))
+  body.data[sh].data[0].data.pop()
+  assert.throws(() => tencentIndexDay(body, sh, '2026-12-04', '2026-12-03'), /交易分钟不完整/)
 })

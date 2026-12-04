@@ -1,8 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  EXPECTED_MINUTES, auctionRatio, checkSnapshot, completeBars, dayStats, groupSummary, historyRow, isBj, isRegression, marketDay, mergeHistory, mergeSameDay, num,
-  parseMinutes, parseSnapshotRow, pickCandidates, secidOf, snapshotCovers, stockRow, topBy,
+  EXPECTED_MINUTES, auctionRatio, checkSnapshot, completeBars, dayStats, emptyMarketDay, groupSummary, historyRow, isBj, isRegression, marketDay, mergeHistory, mergeSameDay, num,
+  parseMinutes, parseSnapshotRow, pickCandidates, secidOf, sinaAuctionSnapshot, snapshotCovers, stockRow, topBy,
 } from './kpl-auction-lib.mjs'
 
 // 合成一天 241 根分钟线：09:30 竞价、09:31…15:00；opts 覆盖关键几根
@@ -203,8 +203,29 @@ test('stockRow / topBy', () => {
   const m = parseMinutes(body(dayBars('2026-11-17')))
   const row = stockRow({ code: '000001', name: '测试', industry: '', tags: ['top'], yBoards: null }, dayStats(m, '2026-11-17', null, 10))
   assert.equal(row.auctionRatio, null)
-  assert.equal(row.industry, '')
+  assert.equal(row.industry, null)
   const list = [{ v: 1 }, { v: null }, { v: 3 }, { v: 2 }]
   assert.deepEqual(topBy(list, 'v', 2).map((r) => r.v), [3, 2])
   assert.deepEqual(topBy(list, 'v', 2, 'asc').map((r) => r.v), [1, 2])
+})
+
+test('新浪成交额为元，北交所不进入快照，行业标签缺失时交给股池', () => {
+  const snapshot = sinaAuctionSnapshot([
+    { symbol: 'sh600001', code: '600001', name: '沪市样本', market: 1, amount: '200000000' },
+    { symbol: 'sz000001', code: '000001', name: '深市样本', market: 0, amount: '100000000' },
+    { symbol: 'bj920001', code: '920001', name: '北交所样本', market: 0, amount: '999000000' },
+  ], new Map([['600001', '制造业']]))
+  assert.deepEqual(snapshot.map(r => [r.code, r.amount, r.industry]), [['600001', 2e8, '制造业'], ['000001', 1e8, null]])
+  const picks = pickCandidates({ snapshot, zt: [{ c: '000001', n: '深市样本', hybk: '银行' }], topN: 2 })
+  assert.deepEqual(picks.map(r => [r.code, r.industry]), [['600001', '制造业'], ['000001', '银行']])
+})
+
+test('分时缺失保留 null 指标，降级在同一天不能覆盖已有完整数据', () => {
+  const date = '2026-12-04'
+  const market = emptyMarketDay(date)
+  assert.deepEqual(Object.values(market).slice(1), Array(9).fill(null))
+  const complete = { asOf: date, market: { auctionAmount: 1e8 }, stocks: [{ code: '000001' }], universe: { failed: 0 } }
+  const degraded = { asOf: date, market, stocks: [], universe: { failed: 10 }, unavailable: { market: '暂不可用', stocks: '暂不可用' } }
+  assert.equal(mergeSameDay(complete, degraded), null)
+  assert.deepEqual(mergeSameDay(degraded, complete), { ...complete, boards: undefined, indexes: undefined })
 })

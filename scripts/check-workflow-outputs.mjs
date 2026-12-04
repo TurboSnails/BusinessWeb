@@ -9,7 +9,8 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { WORKFLOW_OUTPUTS, checkWorkflowOutputs, parseFailedScripts, renderMarkdown } from './lib/workflow-outputs.mjs'
+import { FAIL_STATUSES, WORKFLOW_OUTPUTS, checkWorkflowOutputs, parseFailedScripts, renderMarkdown } from './lib/workflow-outputs.mjs'
+import { buildHistorySnapshot } from './kpl-funds-lib.mjs'
 
 const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url))
 
@@ -40,6 +41,23 @@ export function annotations(report) {
   return out
 }
 
+export function checkKplFundsAvailability(report, root, now, failedScripts) {
+  const file = 'public/data/kpl-funds.json'
+  const item = report.items.find(it => it.file === file && it.status === 'stale')
+  if (!item || failedScripts.has('scripts/kpl-funds.mjs')) return
+  try {
+    const path = resolve(root, 'data-raw/kpl-funds/history-only/kpl-funds.json')
+    const snapshot = JSON.parse(readFileSync(path, 'utf8'))
+    const today = new Date(now.getTime() + 8 * 3600_000).toISOString().slice(0, 10)
+    if (snapshot.status !== 'complete' || snapshot.asOf < report.expected || snapshot.asOf > today || !snapshot.unavailable?.rankings) return
+    const raw = JSON.parse(readFileSync(resolve(root, `data-raw/kpl-funds/days/${snapshot.asOf}.json`), 'utf8'))
+    if (!raw.unavailable?.rankings || JSON.stringify(buildHistorySnapshot(raw.history, snapshot.asOf, raw.capturedAt).history) !== JSON.stringify(snapshot.history)) return
+    item.status = 'warn'
+    item.detail = `资金历史已更新至 ${snapshot.asOf}；主力资金排行暂不可用，页面保留 ${item.observed} 的完整快照`
+    report.failed = report.items.some(it => FAIL_STATUSES.has(it.status))
+  } catch { /* 缺新产物或校验失败时，保留原来的陈旧判定 */ }
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2))
   if (!opts.workflow || !WORKFLOW_OUTPUTS[opts.workflow]) {
@@ -50,6 +68,7 @@ async function main() {
   if (Number.isNaN(now.getTime())) { console.error(`--now 不是有效时间：${opts.now}`); process.exit(2) }
   const failedScripts = opts.failed && existsSync(opts.failed) ? parseFailedScripts(readFileSync(opts.failed, 'utf8')) : new Map()
   const report = checkWorkflowOutputs(opts.workflow, { root: opts.root, now, failedScripts })
+  if (opts.workflow === 'kpl-tabs') checkKplFundsAvailability(report, opts.root, now, failedScripts)
   const md = renderMarkdown(report, now)
   console.log(md)
   if (process.env.GITHUB_ACTIONS) for (const line of annotations(report)) console.log(line)

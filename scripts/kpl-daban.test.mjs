@@ -1,6 +1,10 @@
 // 打板页计算：股池字段映射、时间格式、板型、曾跌停、竞价、次日表现、归档种子、历史合并与溢价基因
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
 import {
   buildAuction, buildDaban, buildTouched, computeGenes, hms, mapDt, mapNew, mapZt, mergeStore, nextDayRecord, parseSinaFull, parseTencent,
   poolRaw, sealShape, seedFromArchive, touchCandidates, ymd,
@@ -14,6 +18,26 @@ const sina = (code, { name = '股' + code, prev = 10, price, open, high, low, pc
     low: String(low ?? Math.min(p, prev)), changepercent: pct ?? ((p - prev) / prev) * 100, amount: 1e8,
   })
 }
+
+test('归档行业缺失留空，参考资料刷新不请求实时行情', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kpl-daban-'))
+  try {
+    const date = '2026-12-04'
+    fs.mkdirSync(path.join(root, 'public/data'), { recursive: true })
+    fs.mkdirSync(path.join(root, 'data-raw/kpl-daban'), { recursive: true })
+    fs.writeFileSync(path.join(root, 'public/data/kpl-daban.json'), JSON.stringify({ asOf: date, zt: [], sources: [] }))
+    fs.writeFileSync(path.join(root, 'data-raw/kpl-daban/history.json'), JSON.stringify({ days: { [date]: { zt: [['000001', 1]] } } }))
+    const denyFetch = 'globalThis.fetch = url => { console.log("unexpected fetch", url); throw new Error("network disabled") }'
+    const child = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(denyFetch)}`, path.resolve('scripts/kpl-daban.mjs')], {
+      cwd: root, env: { ...process.env, REFS_ONLY: '1' }, encoding: 'utf8',
+    })
+    assert.equal(child.status, 0, child.stderr)
+    assert.doesNotMatch(child.stdout, /unexpected fetch/)
+    const out = JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-daban-history.json')))
+    assert.deepEqual(out.stocks['000001'], ['000001', null])
+    assert.equal(out.source[0].id, 'pools')
+  } finally { fs.rmSync(root, { recursive: true, force: true }) }
+})
 
 test('时间与日期：东财时间整数补零，缺失或 0 为 null', () => {
   assert.equal(hms(92500), '09:25:00')

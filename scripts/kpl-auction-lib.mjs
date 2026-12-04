@@ -127,6 +127,13 @@ export function pickCandidates({ snapshot = [], zt = [], yzt = [], topN = 400 })
   return [...map.values()]
 }
 
+/** 新浪成交额为元；所属行业只复用已有标签，缺失由股池自己的行业字段兜底。 */
+export function sinaAuctionSnapshot(rows, industries) {
+  return rows.filter(r => /^(sh|sz)/.test(r.symbol)).map(r => ({
+    code: r.code, name: r.name, market: r.market, amount: num(r.amount), industry: industries.get(r.code) || null,
+  }))
+}
+
 /** 快照（clist）行 → { code, name, market, amount, industry } */
 export function parseSnapshotRow(r) {
   return { code: String(r.f12 ?? ''), name: String(r.f14 ?? ''), market: num(r.f13), amount: num(r.f6), industry: ['', '-'].includes(String(r.f100 ?? '').trim()) ? '' : String(r.f100) }
@@ -163,7 +170,8 @@ export function snapshotCovers(snapshot, topN) {
  */
 export function mergeSameDay(prev, next) {
   if (!prev || prev.asOf !== next.asOf) return next
-  if (num(prev.universe?.failed) !== null && prev.universe.failed < next.universe.failed) return null
+  if ((next.unavailable?.stocks && !prev.unavailable?.stocks && prev.stocks?.length) || (next.unavailable?.market && !prev.unavailable?.market && prev.market?.auctionAmount != null)) return null
+  if (!prev.unavailable?.stocks && num(prev.universe?.failed) !== null && prev.universe.failed < next.universe.failed) return null
   const industries = (p) => (Array.isArray(p?.boards) ? p.boards.filter((b) => b?.kind === 'industry').length : 0)
   return {
     ...next,
@@ -178,7 +186,7 @@ export const isRegression = (prev, date) => typeof prev?.asOf === 'string' && pr
 /** 个股输出行（金额单位：元） */
 export function stockRow(c, s) {
   return {
-    code: c.code, name: c.name, industry: c.industry || '', tags: c.tags, yBoards: c.yBoards ?? null,
+    code: c.code, name: c.name, industry: c.industry || null, tags: c.tags, yBoards: c.yBoards ?? null,
     auctionPrice: s.auctionPrice, auctionPct: s.auctionPct, auctionAmount: s.auctionAmount,
     auctionRatio: auctionRatio(s), auctionShare: s.auctionShare, closePct: s.closePct, afterAuctionPct: s.afterAuctionPct,
     dayAmount: s.dayAmount, closeAuctionPct: s.closeAuctionPct, closeAuctionAmount: s.closeAuctionAmount, closeAuctionShare: s.closeAuctionShare,
@@ -231,6 +239,15 @@ export function marketDay(sh, sz, date, prevDate) {
     auctionShare: share(auctionAmount, dayAmount), closeAuctionShare: share(closeAuctionAmount, dayAmount),
     prevAuctionAmount: prev?.auctionAmount ?? null, prevCloseAuctionAmount: prev?.closeAuctionAmount ?? null, prevDayAmount: prev?.dayAmount ?? null,
     sh: { auctionAmount: a.auctionAmount, closeAuctionAmount: a.closeAuctionAmount }, sz: { auctionAmount: b.auctionAmount, closeAuctionAmount: b.closeAuctionAmount },
+  }
+}
+
+/** 行情源未给出两市竞价时保留页面所需的日期与字段，金额不填零。 */
+export function emptyMarketDay(date) {
+  return {
+    date, prevDate: null, auctionAmount: null, closeAuctionAmount: null, dayAmount: null,
+    auctionShare: null, closeAuctionShare: null,
+    prevAuctionAmount: null, prevCloseAuctionAmount: null, prevDayAmount: null,
   }
 }
 

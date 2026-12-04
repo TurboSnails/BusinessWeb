@@ -1,11 +1,13 @@
-// 开盘啦 · 资金：只用公开行情。任一接口异常则整批放弃，保留上一份文件。
-// FORCE=1 只检查返回形状，不保存无日期排行，避免把午夜快照标成上一交易日。
+// 开盘啦 · 资金：发布按交易日核验的沪深资金历史。主力资金排行暂不可用。
+// FORCE=1 只探测历史接口，不写入文件。
 import fs from 'node:fs'
-import { buildSnapshot, collectionWindow, historyUrl, rankUrl } from './kpl-funds-lib.mjs'
+import { resolve } from 'node:path'
+import { buildHistorySnapshot, collectionWindow, historyUrl } from './kpl-funds-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
-const OUT = 'public/data/kpl-funds.json'
 const RAW = 'data-raw/kpl-funds'
+// 现有页面要求四个排行都齐备。先保留它可读的历史版本，将新口径快照存档。
+const HISTORY_ONLY = resolve(RAW, 'history-only', 'kpl-funds.json')
 const window = collectionWindow()
 const force = process.env.FORCE === '1'
 async function get(url) {
@@ -16,22 +18,17 @@ async function get(url) {
 async function main() {
   if (!window.ready && !force) { console.log(`${window.today} 非交易日或北京尚未到 15:10，跳过`); return }
   try {
-    const entries = [['history', historyUrl], ['stockIn', rankUrl('stock', 'inflow')], ['stockOut', rankUrl('stock', 'outflow')], ['industryIn', rankUrl('industry', 'inflow')], ['industryOut', rankUrl('industry', 'outflow')]]
-    const raw = Object.fromEntries(await Promise.all(entries.map(async ([key, url]) => [key, await get(url)])))
-    const data = buildSnapshot(raw, window.date, new Date().toISOString())
+    const history = await get(historyUrl)
+    const data = buildHistorySnapshot(history, window.date, new Date().toISOString())
     if (force) { console.log('FORCE 探测通过，未写入任何文件'); return }
-    const end = collectionWindow()
-    if (!end.ready || end.today !== window.today) throw new Error('采集跨交易日，放弃无日期排行')
-    // 全量校验成功后才落盘；公开文件最后用 rename 原子替换。
     fs.mkdirSync(`${RAW}/days`, { recursive: true })
-    fs.mkdirSync('public/data', { recursive: true })
-    fs.writeFileSync(`${RAW}/days/${data.asOf}.json`, JSON.stringify({ ...raw, capturedAt: data.generatedAt }, null, 2) + '\n')
+    fs.mkdirSync(`${RAW}/history-only`, { recursive: true })
+    fs.writeFileSync(`${RAW}/days/${data.asOf}.json`, JSON.stringify({ history, unavailable: data.unavailable, capturedAt: data.generatedAt }, null, 2) + '\n')
     fs.writeFileSync(`${RAW}/history.json`, JSON.stringify(data.history, null, 2) + '\n')
-    writeDatasetFile(OUT, data) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs），原子替换
-    console.log(`资金数据已更新：${data.asOf}`)
+    writeDatasetFile(HISTORY_ONLY, data)
+    console.log(`资金历史已更新：${data.asOf}；主力资金排行暂不可用，保留页面可读的上一版`)
   } catch (e) {
-    // 不用无法验证日期、单位及历史口径的新浪数据拼接出半份结果。
-    console.error(`资金采集失败，未发布数据：${e.message}`)
+    console.error(`资金采集失败，未更新历史：${e.message}`)
     process.exitCode = 1
   }
 }

@@ -300,7 +300,7 @@ export function attachTopics(ztRows, cache) {
 }
 
 /* ---------- 涨停历史检索（导出 public/data/kpl-daban-history.json） ---------- */
-// data-raw/kpl-daban/stocks.json：{ 代码: [名称, 行业 | null] }，名称取最近一次见到的，行业取东财股池的行业（hybk），没有时用东财个股所属行业（f100）补。
+// data-raw/kpl-daban/stocks.json：{ 代码: [名称, 行业 | null] }，名称取最近一次见到的，行业取东财股池的行业（hybk），没有时沿用历史行业标签，或留空。
 
 /** 把股池行（{ code, name, sector }）的名称与行业并入名录 */
 export function mergeStocks(stocks, rows) {

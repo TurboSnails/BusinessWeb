@@ -23,6 +23,28 @@ export function parseKlines(body, code, date) {
   if (rows.some(r => [r.open, r.close, r.high, r.low].some(v => v !== null && v < 0) || (r.high !== null && r.low !== null && r.high < r.low))) throw new Error(`${code} K 线价格异常`)
   return rows
 }
+/** 由存档的收盘及除权可比昨收重建相对最新价的历史。缺日即截断，缺量额不估算。 */
+export function klinesFromCloseArchive(days, code, date) {
+  const rows = []
+  let factor = 1
+  for (const [day, snapshot] of [...days].reverse()) {
+    if (day > date) continue
+    const bar = snapshot.get(code)
+    if (!bar && !rows.length) continue
+    if (!bar || ![bar.c, bar.o, bar.h, bar.l].every(x => x > 0) || bar.h < bar.l) break
+    const newer = rows.at(-1)
+    if (newer) {
+      const comparable = newer.prev ?? bar.c
+      factor *= comparable / bar.c
+      newer.pct = 100 * (newer.rawClose / comparable - 1)
+    }
+    rows.push({ date: day, open: bar.o * factor, close: bar.c * factor, high: bar.h * factor, low: bar.l * factor,
+      volume: null, amount: null, turnover: null, pct: bar.p > 0 ? 100 * (bar.c / bar.p - 1) : null,
+      rawClose: bar.c, prev: bar.p })
+  }
+  return rows.reverse().map(({ rawClose: _rawClose, prev: _prev, ...bar }) => bar)
+}
+
 const pct = (a, b) => a !== null && b > 0 ? 100 * (a - b) / b : null
 const all = (rows, key) => rows.every(r => r[key] !== null && Number.isFinite(r[key]))
 export function intervalStats(rows, windows = [5, 20, 60, 120, 250]) {

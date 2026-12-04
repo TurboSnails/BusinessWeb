@@ -13,10 +13,6 @@ export function collectionWindow(now = new Date()) {
 }
 
 export const historyUrl = 'https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get?' + new URLSearchParams({ lmt: '0', klt: '101', secid: '1.000001', secid2: '0.399001', fields1: 'f1,f2,f3,f7', fields2: 'f51,f52,f53,f54,f55,f56,f57' })
-export function rankUrl(kind, direction) {
-  return 'https://push2.eastmoney.com/api/qt/clist/get?' + new URLSearchParams({ fid: 'f62', po: direction === 'inflow' ? '1' : '0', pz: kind === 'stock' ? '30' : '15', pn: '1', np: '1', fltt: '2', invt: '2', fs: kind === 'stock' ? 'm:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048' : 'm:90+t:2', fields: 'f12,f14,f2,f3,f62,f184,f66,f72,f6,f100' })
-}
-
 /** 按请求的 fields2 顺序：日期、主力、小单、中单、大单、超大单；f57 不参与计算。 */
 export function parseHistory(body, date) {
   const lines = body?.data?.klines
@@ -57,6 +53,18 @@ export function buildSnapshot(raw, date, generatedAt) {
     version: 1, asOf: date, generatedAt, history,
     stocks: { inflow: parseRanking(raw.stockIn, 'stock', 'inflow'), outflow: parseRanking(raw.stockOut, 'stock', 'outflow') },
     industries: { inflow: parseRanking(raw.industryIn, 'industry', 'inflow'), outflow: parseRanking(raw.industryOut, 'industry', 'outflow') },
-    sources: [{ label: '东方财富 · 沪深资金历史', url: historyUrl }, { label: '东方财富 · 个股资金排行', url: rankUrl('stock', 'inflow') }, { label: '东方财富 · 行业资金排行', url: rankUrl('industry', 'inflow') }],
+    sources: [{ label: '东方财富 · 沪深资金历史', url: historyUrl }, { label: '东方财富 · 资金排行历史来源', url: 'https://data.eastmoney.com/zjlx/' }],
+  }
+}
+
+/** 保留排行容器，空排行的原因随快照发布。日期仍由资金历史的最新观测校验。 */
+export function buildHistorySnapshot(rawHistory, date, generatedAt) {
+  if (!validDate(date) || !isTradingDay(date)) throw new Error('目标日期异常')
+  return {
+    version: 1, asOf: date, generatedAt, history: parseHistory(rawHistory, date),
+    stocks: { inflow: [], outflow: [] },
+    industries: { inflow: [], outflow: [] },
+    unavailable: { rankings: '个股和行业主力资金排行暂不可用，历史曲线仍按交易日更新。' },
+    sources: [{ id: 'eastmoney-market-funds', label: '东方财富 · 沪深资金历史', url: historyUrl }],
   }
 }

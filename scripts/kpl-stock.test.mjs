@@ -1,3 +1,4 @@
+import { klinesFromCloseArchive } from './kpl-stock-lib.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { num, validDate, snapshotAllowed, parseKline, parseKlines, intervalStats, monthlyReturns, cyq, quantile, valuationBand, parseValuation, mergeUniverse, parseTop, parseLhb } from './kpl-stock-lib.mjs'
@@ -116,7 +117,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { run } from './kpl-stock.mjs'
 const now = new Date('2026-11-18T10:30:00Z')
-function sourceFixture({ failKline = false, loss = false, absentLhb = false } = {}) {
+function sourceFixture({ failKline = false, tencent = false, tencentPrimaryUnavailable = false, loss = false, absentLhb = false } = {}) {
   let active = 0, max = 0, fullKlines = 0
   const rows = Array.from({ length: 160 }, (_, i) => ({ symbol: `sz${String(i + 1).padStart(6, '0')}`, name: `样本${i}`, amount: 1e10 - i, trade: 10, changepercent: 0 }))
   const get = async raw => {
@@ -132,6 +133,12 @@ function sourceFixture({ failKline = false, loss = false, absentLhb = false } = 
         if (!url.searchParams.has('lmt')) fullKlines++
         const code = url.searchParams.get('secid').slice(2)
         return { data: { code, klines: ['2026-11-17,10,10,10,10,100,100000,0,0,0,50', '2026-11-18,10,10,10,10,100,100000,0,0,0,50'].slice(url.searchParams.has('lmt') ? -1 : 0) } }
+      }
+      if (['ifzq.gtimg.cn', 'web.ifzq.gtimg.cn'].includes(url.hostname)) {
+        assert.ok(tencent, '备用接口也不可用')
+        if (tencentPrimaryUnavailable && url.hostname === 'ifzq.gtimg.cn') throw new Error('HTTP 501')
+        const symbol = url.searchParams.get('param').split(',')[0]
+        return { code: 0, data: { [symbol]: { qfqday: [['2026-11-17', '10', '10', '10', '10', '100'], ['2026-11-18', '10', '11', '11', '10', '100']] } } }
       }
       const isLhb = url.searchParams.get('reportName') === 'RPT_DAILYBILLBOARD_DETAILSNEW'
       const code = url.searchParams.get('filter').match(/SECURITY_CODE="(\d+)"/)?.[1]
@@ -243,5 +250,60 @@ test('龙虎榜未发布时照常发布并标记 lhbPending，之后的运行补
     const later = await run({ now, root, get: sourceFixture().get })
     assert.equal(later.written, true, later.reason)
     assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock.json'), 'utf8')).lhbPending, false)
+  } finally { fs.rmSync(root, { recursive: true, force: true }) }
+})
+
+test('东财日 K 断连时用腾讯前复权日 K，成交额、换手率和筹码数据留空', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kpl-stock-'))
+  try {
+    const { get } = sourceFixture({ failKline: true, tencent: true, tencentPrimaryUnavailable: true })
+    const result = await run({ now, root, get })
+    assert.equal(result.written, true, result.reason)
+    assert.equal(result.tencentKlines, 100)
+    const shard = JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock-000.json')))
+    assert.ok(shard.source.some(s => s.id === 'tencent-kline' && new URL(s.url).host === 'web.ifzq.gtimg.cn'))
+    const detail = shard.data['000001']
+    assert.equal(detail.close, 11)
+    assert.equal(detail.pct, 10)
+    assert.equal(detail.klineSource, 'tencent')
+    assert.equal(detail.chips, null)
+  } finally { fs.rmSync(root, { recursive: true, force: true }) }
+})
+
+test('收盘存档备用根据可比昨收还原除权前后的相对价格，缺成交额和换手率留空', () => {
+  const row = (c, p) => new Map([['000001', { c, o: c, h: c, l: c, p }]])
+  const days = [
+    ['2026-12-01', row(38)],
+    ['2026-12-02', new Map()],
+    ['2026-12-03', row(40)],
+    ['2026-12-04', row(22, 20)],
+  ]
+  const bars = klinesFromCloseArchive(days, '000001', '2026-12-04')
+  assert.deepEqual(bars.map(r => [r.date, r.close, r.amount, r.turnover]), [
+    ['2026-12-03', 20, null, null],
+    ['2026-12-04', 22, null, null],
+  ])
+  assert.ok(Math.abs(bars.at(-1).pct - 10) < 1e-9)
+})
+
+test('两家日 K 均失败时，同日完整收盘存档仍能发布个股页', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'kpl-stock-'))
+  try {
+    const closes = path.join(root, 'data-raw/kpl-review/closes')
+    fs.mkdirSync(closes, { recursive: true })
+    for (const [date, c] of [['2026-11-17', 10], ['2026-11-18', 11]]) {
+      const lines = Array.from({ length: 3500 }, (_, i) => `${String(i + 1).padStart(6, '0')},${c},${c},${c},${c}`)
+      fs.writeFileSync(path.join(closes, `${date}.csv`), [`# date=${date} source=sina`, ...lines].join('\n'))
+    }
+    const { get } = sourceFixture({ failKline: true })
+    const result = await run({ now, root, get })
+    assert.equal(result.written, true, result.reason)
+    assert.equal(result.archiveKlines, 100)
+    const index = JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock.json')))
+    assert.equal(index.asOf, '2026-11-18')
+    const shard = JSON.parse(fs.readFileSync(path.join(root, 'public/data/kpl-stock-000.json')))
+    assert.ok(shard.source.some(s => s.id === 'review-closes'))
+    assert.equal(shard.data['000001'].pct, 10)
+    assert.equal(shard.data['000001'].chips, null)
   } finally { fs.rmSync(root, { recursive: true, force: true }) }
 })

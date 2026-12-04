@@ -177,6 +177,22 @@ export function assertFresh(diff, date, label) {
   if (!rows.length || fresh < rows.length * 0.8) throw new Error(`${label} 不是 ${date} 收盘后数据（${fresh}/${rows.length}）`)
 }
 
+/** 区间每日收盘相对同口径昨收连乘。缺日、停牌、新股、无当日成交均不参加。 */
+export function stockRangeFromCloses(quotes, days) {
+  if (days.length < 2 || days.some(day => !day)) return { gain: [], loss: [] }
+  const rows = []
+  for (const quote of quotes) {
+    const { code, name } = quote
+    const price = num(quote.trade), pct = num(quote.changepercent), amount = num(quote.amount)
+    const closes = days.map(day => day.get(code))
+    if (!(price > 0 && amount > 0) || closes.at(-1)?.c !== price || closes.some(r => !(r?.o > 0 && r.c > 0))) continue
+    const ratio = closes.slice(1).reduce((r, bar, i) => r * bar.c / (bar.p ?? closes[i].c), 1)
+    rows.push({ code, name, price, pct, amount, value: round((ratio - 1) * 100) })
+  }
+  rows.sort((a, b) => b.value - a.value || a.code.localeCompare(b.code))
+  return { gain: rows.slice(0, LIST_LIMIT), loss: rows.slice(-LIST_LIMIT).sort((a, b) => a.value - b.value || a.code.localeCompare(b.code)) }
+}
+
 /** 资金流日线（fflow/daykline）→ 升序 [{ date, main, close, pct }]；f52 主力净额（元），f62 收盘，f63 涨跌幅 */
 export function parseFflow(body) {
   const ks = body?.data?.klines
@@ -271,6 +287,29 @@ export function buildBoardKind(list, target, dates) {
   const { counts, leaders } = missing ? { counts: null, leaders: null } : leaderCounts(ok, dates)
   const rows = ok.map((b) => ({ code: b.code, name: b.name, ...boardStats(b.series), ...(counts ? counts.get(b.code) ?? { lead5: 0, lead10: 0, lead20: 0 } : NO_LEAD) }))
   return { rows, leaders, missing }
+}
+
+/** 新浪成分等权涨幅按完整交易日窗口连乘，主力资金和板块指数点位留空。 */
+export function sinaBoardRange(list, kind, dayData, date) {
+  const dates = tradingDaysBack(date, Math.max(...BOARD_WINDOWS))
+  const boardDates = list.map(({ code, name, pct }) => ({
+    code, name, pct,
+    series: dates.map(d => ({ date: d, pct: d === date ? pct : dayData.get(d)?.[kind]?.[code]?.[0] ?? null, main: null, close: null })),
+  }))
+  const complete = n => boardDates.every(b => b.series.slice(-n).every(r => Number.isFinite(r.pct)))
+  const counts = Object.fromEntries(BOARD_WINDOWS.filter(complete).map(n => [n, leaderCounts(boardDates, dates.slice(-n)).counts]))
+  const rows = boardDates.map(b => {
+    const statistics = boardStats(b.series)
+    for (const n of BOARD_WINDOWS) {
+      const window = b.series.slice(-n)
+      statistics[`r${n}`] = window.every(r => Number.isFinite(r.pct))
+        ? round((window.reduce((r, day) => r * (1 + day.pct / 100), 1) - 1) * 100)
+        : null
+      statistics[`lead${n}`] = counts[n] ? counts[n].get(b.code)?.[`lead${n}`] ?? 0 : null
+    }
+    return { code: b.code, name: b.name, ...statistics }
+  })
+  return { rows, missing: rows.filter(r => r.pct === null).length, ...(kind === 'region' ? {} : { leaders: complete(dates.length) ? leaderCounts(boardDates, dates).leaders : null }) }
 }
 
 /** 同一天已有的板块段缺得更少时保留旧的，不用更残缺的结果替换 */

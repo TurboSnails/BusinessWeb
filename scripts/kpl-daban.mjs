@@ -7,7 +7,6 @@
 //       REFS_ONLY=1 node scripts/kpl-daban.mjs  只给现有 kpl-daban.json 补题材要点并重新导出涨停历史，不碰行情数据
 import fs from 'node:fs'
 import { isTradingDay } from './market-mood-lib.mjs'
-import { toEastmoneySecid } from './lib/security-id.mjs'
 import { createPoolLoader } from './lib/em-pools.mjs'
 import {
   attachTopics, buildDaban, buildHistoryExport, f10Code, f10Due, mapDt, mapNew, mapYzt, mapZb, mapZt, mergeStocks, mergeStore, parseF10,
@@ -38,7 +37,6 @@ async function get(url, { kind = 'json', headers = {} } = {}) {
 
 const HISTORY_OUT = 'public/data/kpl-daban-history.json'
 const readJson = (f, fallback) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')) } catch { return fallback } }
-const secidOf = (code) => toEastmoneySecid({ market: 'cn', code })
 
 /**
  * 参考资料：给 out.zt 挂 F10 题材要点，更新名录并导出涨停历史。只读写参考文件，任何一步失败都只记日志。
@@ -73,34 +71,12 @@ async function refreshRefs(out, store, fetchDate) {
       stocks = mergeStocks(stocks, (snap.upStocks ?? []).filter((r) => !stocks[r.code]).map((r) => ({ code: r.code, name: r.name })))
     }
     stocks = mergeStocks(stocks, [...(out.zb ?? []), ...out.zt])
-    const exp = buildHistoryExport(store, stocks)
-    // 行业缺失的（只在归档里出现过的）用东财个股所属行业补
-    const need = Object.entries(exp.stocks).filter(([, v]) => !v[1]).map(([c]) => c)
-    for (let i = 0; i < need.length; i += 50) {
-      try {
-        const body = await quote(`/api/qt/ulist.np/get?${new URLSearchParams({ secids: need.slice(i, i + 50).map(secidOf).join(','), fields: 'f12,f14,f100', fltt: '2', invt: '2' })}`)
-        for (const r of body?.data?.diff ?? []) {
-          const ind = typeof r.f100 === 'string' && r.f100.trim() && r.f100.trim() !== '-' ? r.f100.trim() : null
-          if (/^\d{6}$/.test(r.f12) && ind && stocks[r.f12]) stocks[r.f12] = [stocks[r.f12][0], ind]
-        }
-      } catch (e) { console.log(`所属行业补全失败：${e.message}`) }
-      await sleep(250)
-    }
     const final = buildHistoryExport(store, stocks)
     fs.writeFileSync(`${RAW}/stocks.json`, JSON.stringify(final.stocks)) // 只留历史窗口里出现过的股票
-    writeDatasetFile(HISTORY_OUT, { ...final, generatedAt: new Date().toISOString() }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
+    writeDatasetFile(HISTORY_OUT, { ...final, sources: [{ id: 'pools', label: '东方财富股池与历史归档（行业缺失时留空）', url: 'https://quote.eastmoney.com/ztb/' }], generatedAt: new Date().toISOString() }) // 统一外壳（scripts/lib/dataset-specs-cn-tabs.mjs）
   } catch (e) { console.log(`涨停历史导出失败：${e.message}`) }
   return out
 }
-const QUOTE_HOSTS = ['https://push2.eastmoney.com', 'https://push2delay.eastmoney.com', 'https://82.push2.eastmoney.com']
-async function quote(path) {
-  let last
-  for (const host of QUOTE_HOSTS) {
-    try { return await get(`${host}${path}`, { headers: { referer: 'https://quote.eastmoney.com/' } }) } catch (e) { last = e }
-  }
-  throw last
-}
-
 if (process.env.REFS_ONLY === '1') {
   const out = readJson(OUT, null)
   if (!out?.asOf || !Array.isArray(out.zt)) { console.log('没有现成的 kpl-daban.json，跳过'); process.exit(0) }

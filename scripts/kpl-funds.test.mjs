@@ -5,7 +5,8 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { buildSnapshot, collectionWindow, numberOrNull, parseHistory, parseRanking, rankUrl, validDate } from './kpl-funds-lib.mjs'
+import { checkKplFundsAvailability } from './check-workflow-outputs.mjs'
+import { buildSnapshot, collectionWindow, numberOrNull, parseHistory, parseRanking, validDate } from './kpl-funds-lib.mjs'
 const date = '2026-11-17'
 const history = { rc: 0, data: { klines: ['2026-11-16,0,,,0,0,999', `${date},-300,100,200,-100,-200,999`] } }
 const rank = (n, sign, industry = false) => ({ rc: 0, data: { total: 5000, diff: Array.from({ length: n }, (_, i) => ({ f12: industry ? `BK${String(i).padStart(4, '0')}` : String(i + 1).padStart(6, '0'), f14: '样本', f62: sign * (n - i) * 1e8, f3: '', f184: null, f66: '-100', f72: '200', f6: '-', f100: null })) } })
@@ -43,10 +44,7 @@ test('clist 字段映射；方向、排序、重复、缺条、缺主力一律�
     assert.throws(() => parseRanking(b, 'stock', 'inflow'))
   }
   assert.equal(parseRanking(rank(15, -1, true), 'industry', 'outflow').length, 15)
-  const url = new URL(rankUrl('stock', 'outflow'))
-  assert.equal(url.searchParams.get('po'), '0')
-  assert.equal(url.searchParams.get('fid'), 'f62')
-  assert.ok(url.searchParams.get('fs').includes('m:0+t:81+s:2048'))
+
 })
 test('完整快照不可缺少任意一端排行', () => {
   assert.equal(buildSnapshot(raw(), date, '2026-11-17T08:00:00Z').history.length, 2)
@@ -61,11 +59,11 @@ function runScript({ force = false, fail = false, midnight = false } = {}) {
   fs.mkdirSync(path.join(dir, 'public/data'), { recursive: true })
   const output = path.join(dir, 'public/data/kpl-funds.json')
   fs.writeFileSync(output, '上一份数据')
-  const preload = `const NativeDate=Date;globalThis.Date=class extends NativeDate {constructor(...args){super(...(args.length?args:['${midnight ? '2026-11-17T16:01:00Z' : '2026-11-17T08:00:00Z'}']))}};const raw=${JSON.stringify(raw())};globalThis.fetch=async url=>{const u=new URL(url);const key=u.hostname==='push2his.eastmoney.com'?'history':(u.searchParams.get('fs')==='m:90+t:2'?'industry':'stock')+(u.searchParams.get('po')==='1'?'In':'Out');return {ok:true,json:async()=>${fail ? "key==='industryOut'?{}:raw[key]" : 'raw[key]'}}}`
+  const preload = `const NativeDate=Date;globalThis.Date=class extends NativeDate {constructor(...args){super(...(args.length?args:['${midnight ? '2026-11-17T16:01:00Z' : '2026-11-17T08:00:00Z'}']))}};globalThis.fetch=async url=>{if(new URL(url).hostname!=='push2his.eastmoney.com')throw new Error('额外的行情请求');return {ok:true,json:async()=>(${fail ? '{}' : JSON.stringify(history)})}}`
   const result = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(preload)}`, path.resolve('scripts/kpl-funds.mjs')], { cwd: dir, env: { ...process.env, FORCE: force ? '1' : '0' }, encoding: 'utf8' })
   return { dir, output, result }
 }
-test('发布：完整响应原子替换；一端失败或 FORCE 或午夜均不落盘', () => {
+test('历史快照落盘并保留现有页面文件；历史失败或 FORCE 或午夜均不落盘', () => {
   for (const options of [{}, { fail: true }, { force: true }, { midnight: true }]) {
     const { dir, output, result } = runScript(options)
     try {
@@ -75,7 +73,29 @@ test('发布：完整响应原子替换；一端失败或 FORCE 或午夜均不�
         assert.equal(result.status, options.fail ? 1 : 0)
       } else {
         assert.equal(result.status, 0, result.stderr)
-        assert.equal(JSON.parse(fs.readFileSync(output)).asOf, date)
+        assert.equal(fs.readFileSync(output, 'utf8'), '上一份数据')
+        const historyOnly = path.join(dir, 'data-raw/kpl-funds/history-only/kpl-funds.json')
+        const snapshot = JSON.parse(fs.readFileSync(historyOnly))
+        assert.equal(snapshot.asOf, date)
+        assert.equal(snapshot.history.length, 2)
+        assert.deepEqual(snapshot.stocks, { inflow: [], outflow: [] })
+        assert.deepEqual(snapshot.industries, { inflow: [], outflow: [] })
+        assert.match(snapshot.unavailable.rankings, /暂不可用/)
+        assert.equal(snapshot.source[0].id, 'eastmoney-market-funds')
+        const report = { expected: date, failed: true, items: [{ file: 'public/data/kpl-funds.json', status: 'stale', observed: '2026-11-16' }] }
+        const now = new Date('2026-11-17T12:00:00Z')
+        const ignored = structuredClone(report)
+        checkKplFundsAvailability(ignored, dir, now, new Map([['scripts/kpl-funds.mjs', '1']]))
+        assert.equal(ignored.failed, true)
+        const fresh = structuredClone(report)
+        checkKplFundsAvailability(fresh, dir, now, new Map())
+        assert.equal(fresh.failed, false)
+        assert.equal(fresh.items[0].status, 'warn')
+        assert.match(fresh.items[0].detail, /2026-11-17/)
+        snapshot.history.at(-1).main++
+        fs.writeFileSync(historyOnly, JSON.stringify(snapshot))
+        checkKplFundsAvailability(report, dir, now, new Map())
+        assert.equal(report.failed, true)
         assert.ok(fs.existsSync(path.join(dir, `data-raw/kpl-funds/days/${date}.json`)))
         assert.ok(fs.existsSync(path.join(dir, 'data-raw/kpl-funds/history.json')))
       }

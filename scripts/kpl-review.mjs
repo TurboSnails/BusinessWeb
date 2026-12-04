@@ -1,5 +1,5 @@
 // 开盘啦 · 复盘页数据：每个交易日收盘后运行（.github/workflows/kpl-tabs.yml），生成 public/data/kpl-review.json。
-// 来源：东财涨停 / 炸板 / 跌停 / 昨日涨停股池（按日期查询，校验 qdate）、东财日 K（前复权，回补快照仓）、东财行情列表（代码、名称、行业）、
+// 来源：东财涨停 / 炸板 / 跌停 / 昨日涨停股池（按日期查询，校验 qdate）、东财日 K（前复权，回补快照仓）、新浪代码表（所属行业沿用东财历史标签）、
 // 新浪全市场分页行情（收盘后滚动追加快照仓）。
 // 历史：data-raw/kpl-review/history.json 存每日赚钱 / 亏钱效应计数、标签名单与标签次日表现；首次运行用每日复盘归档、打板页历史与快照仓补出早期计数。
 // 快照仓：data-raw/kpl-review/closes/<日期>.csv；回补进度 data-raw/kpl-review/backfill.json（每次最多回补 BACKFILL_MAX 只股票，默认 1500）。
@@ -15,15 +15,15 @@ import { calendarCovers, isTradingDay, prevTradingDay } from './market-mood-lib.
 import { mapDt, mapYzt, mapZb, mapZt, parseSinaFull, poolRaw } from './kpl-daban-lib.mjs'
 import {
   BACKFILL_DAYS, KEEP_CLOSE_DAYS, NEW_HIGH_DAYS, TAGS, buildDay, canReplaceOut, firstSeenOf, formatCloses, historyOf, mergeKline, mergeStore, missingDays, newHighHistory, newHighsAt,
-  newRepair, nextPerf, parseCloses, parseKline, pctAt, repairEntry, repairFinalize, repairPlan, repairRecord, repairTodo, seedDays, sinaToRows, snapshotComplete, tagStats, tradingWindow,
+  newRepair, nextPerf, parseCloses, parseKline, pctAt, repairEntry, repairFinalize, repairPlan, repairRecord, repairTodo, reviewUniverse, seedDays, sinaToRows, snapshotComplete, tagStats, tradingWindow,
 } from './kpl-review-lib.mjs'
+import { loadSinaMarket } from './lib/cn-spot-quotes.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { fetchDailyKlineFromUrl } from './lib/em-kline.mjs'
 
 const OUT = 'public/data/kpl-review.json'
 const RAW = 'data-raw/kpl-review'
 const CLOSES = `${RAW}/closes`
-const SINA = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/'
 const EM_REF = { referer: 'https://quote.eastmoney.com/' }
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 const BACKFILL_MAX = Number(process.env.BACKFILL_MAX ?? 1500)
@@ -66,21 +66,6 @@ fs.mkdirSync(CLOSES, { recursive: true })
 const listDays = () => fs.readdirSync(CLOSES).filter((f) => /^\d{4}-\d{2}-\d{2}\.csv$/.test(f)).map((f) => f.slice(0, 10)).sort()
 const loadDay = (d) => ({ date: d, ...parseCloses(fs.readFileSync(`${CLOSES}/${d}.csv`, 'utf8')) })
 const loadAll = () => listDays().map(loadDay)
-
-/* ---------- 代码表（东财行情列表，代码 / 名称 / 行业；静态属性，非当日行情） ---------- */
-async function universe() {
-  const fs_ = 'm:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048'
-  const out = []
-  for (let pn = 1; pn < 100; pn++) {
-    const j = await get(`https://push2delay.eastmoney.com/api/qt/clist/get?${new URLSearchParams({ pn: String(pn), pz: '100', po: '1', np: '1', fltt: '2', invt: '2', fid: 'f12', fs: fs_, fields: 'f12,f13,f14,f100' })}`, { headers: EM_REF })
-    const diff = j?.data?.diff
-    if (!Array.isArray(diff) || !diff.length) break
-    for (const r of diff) if (/^\d{6}$/.test(r.f12)) out.push({ code: r.f12, market: r.f13, name: String(r.f14 ?? '').trim(), industry: typeof r.f100 === 'string' && r.f100 !== '-' ? r.f100 : '' })
-    if (out.length >= j.data.total) break
-  }
-  if (out.length < 4000) throw new Error(`代码表不完整：${out.length}`)
-  return out
-}
 
 /* ---------- 快照仓回补（东财日 K，前复权，带日期） ---------- */
 async function backfill(meta) {
@@ -203,9 +188,10 @@ if (!backfillOnly && !canReplaceOut(readJson(OUT, null), date)) { console.log(`$
 if (!override && !backfillOnly && minutes < 15 * 60 + 10) { console.log(`${date} 未收盘（北京 ${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}），跳过`); process.exit(0) }
 
 let meta = readJson(`${RAW}/meta.json`, null)
+let market
 try {
-  const list = await universe()
-  meta = { updatedAt: new Date().toISOString(), list: list.map(({ code, market, name, industry }) => ({ code, market, name, industry })) }
+  market = await loadSinaMarket(get)
+  meta = { updatedAt: new Date().toISOString(), list: reviewUniverse(market, meta?.list) }
   fs.writeFileSync(`${RAW}/meta.json`, JSON.stringify(meta))
 } catch (e) { console.log(`代码表获取失败，沿用上一份：${e.message}`) }
 if (!meta) { console.log('没有代码表，跳过'); process.exit(0) }
@@ -231,27 +217,8 @@ try {
 
 // 当日快照：正常运行用新浪全市场（只在当日收盘后）；指定日期时只认快照仓里已有的带日期数据
 if (!override) {
-  async function sinaMarket() {
-    const count = async () => Number(String(await get(`${SINA}Market_Center.getHQNodeStockCount?node=hs_a`, { kind: 'text', headers: { referer: 'https://finance.sina.com.cn/' } })).replace(/\D/g, ''))
-    const total = await count()
-    if (!(total > 4000 && total < 9000)) throw new Error(`新浪全市场总数异常：${total}`)
-    const pages = Math.ceil(total / 80)
-    const out = Array(pages)
-    let cursor = 0
-    await Promise.all(Array.from({ length: 4 }, async () => {
-      while (cursor < pages) {
-        const p = cursor++
-        const body = await get(`${SINA}Market_Center.getHQNodeData?${new URLSearchParams({ node: 'hs_a', sort: 'symbol', asc: '1', num: '80', page: String(p + 1) })}`, { headers: { referer: 'https://finance.sina.com.cn/' } })
-        if (!Array.isArray(body) || body.length !== Math.min(80, total - p * 80)) throw new Error(`新浪第 ${p + 1} 页不足`)
-        out[p] = body.map(parseSinaFull)
-      }
-    }))
-    const rows = out.flat()
-    if ((await count()) !== total || new Set(rows.map((r) => r.code)).size !== total) throw new Error('新浪全市场总数变化或证券重复')
-    return rows
-  }
   if (!stillLive()) { console.log(`已不在 ${date} 收盘后的当天（可能回补拖过了午夜），不采集无日期快照`); process.exit(0) }
-  const rows = await sinaMarket()
+  const rows = (market ?? await loadSinaMarket(get)).map(parseSinaFull)
   if (!stillLive()) { console.log(`新浪快照取回时已不在 ${date} 收盘后的当天，放弃（无日期快照不能记到别的日期）`); process.exit(0) }
   const older = listDays().filter((d) => d < date).slice(-15).map(loadDay)
   const lastClose = (code) => { for (let j = older.length - 1; j >= 0; j--) { const r = older[j].rows.get(code); if (r) return r.c } return null }
@@ -319,7 +286,7 @@ const closesInfo = {
 const sources = [
   { id: 'pools', label: '东方财富涨停 / 炸板 / 跌停 / 昨日涨停股池', url: 'https://quote.eastmoney.com/ztb/' },
   { id: 'kline', label: '东方财富个股日 K（前复权，回补快照仓）', url: 'https://quote.eastmoney.com/' },
-  { id: 'market', label: '新浪 A 股全市场行情（每日滚动追加快照仓）', url: 'https://finance.sina.com.cn/' },
+  { id: 'market', label: '新浪 A 股代码、名称及收盘行情，行业沿用已有标签，缺失留空', url: 'https://finance.sina.com.cn/' },
 ]
 const out = {
   version: 1, generatedAt: new Date().toISOString(), asOf: date,

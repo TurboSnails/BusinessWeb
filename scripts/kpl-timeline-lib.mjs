@@ -7,6 +7,7 @@
 //   ydl 中 8217–8222 六个类型东财页面没有公开名称（页面也不显示），这里不单列，只计入总次数。
 // - 涨停首封时间：东财涨停池 fbt（读 public/data/kpl-daban.json 的 firstSeal；缺失时直接取带日期的涨停池）。
 // - 个股盘口异动：读 public/data/kpl-abnormal.json 的 radar（东财 getAllStockChanges，无日期，只在收盘后当天采集）。
+import { completeBars, EXPECTED_MINUTES } from './kpl-auction-lib.mjs'
 import { CHANGE_TYPES } from './kpl-abnormal-lib.mjs'
 
 export const INDICES = [
@@ -81,6 +82,28 @@ export function indexDay(parsed, date, prevDate) {
   }
 }
 
+/** 腾讯五日分时有日期和分钟价。只使用已核对的分钟，分钟最高、最低价留空。 */
+export function tencentIndexDay(body, symbol, date, prevDate) {
+  const node = body?.data?.[symbol]
+  if (body?.code !== 0 || !Array.isArray(node?.data)) throw new Error('腾讯指数分时无数据')
+  const days = {}
+  for (const day of [date, prevDate]) {
+    const rows = node.data.find(r => r.date === day.replaceAll('-', ''))?.data
+    if (!Array.isArray(rows)) throw new Error(`腾讯指数缺少 ${day} 分时`)
+    const bars = rows.flatMap(line => {
+      const [time, price] = String(line).trim().split(/\s+/)
+      const t = time.length === 4 ? `${time.slice(0, 2)}:${time.slice(2)}` : ''
+      const close = num(price)
+      return EXPECTED_MINUTES.includes(t) && close > 0 ? [{ t, close, high: close, low: close }] : []
+    })
+    if (!completeBars(bars) || bars.some((b, i) => b.t !== EXPECTED_MINUTES[i])) throw new Error(`腾讯指数 ${day} 交易分钟不完整`)
+    days[day] = bars
+  }
+  const result = indexDay({ code: symbol, days }, date, prevDate)
+  const missing = { t: null, v: null, pct: null }
+  return { ...result, high: missing, low: { ...missing }, amp: null }
+}
+
 /* ---------------- 板块异动 ---------------- */
 
 const KNOWN = new Set(Object.keys(CHANGE_TYPES).map(Number))
@@ -126,6 +149,23 @@ export function classifyBoards(boards, kinds) {
     return null
   }
   return boards.map((b) => ({ ...b, kind: kindOf(b.code) })).filter((b) => b.kind)
+}
+
+export const isStatBoardName = name => /^(?:融资融券|沪股通|深股通|次新股|昨日.+|(?:QFII|社保|基金|信托|机构)重仓)$/i.test(name)
+
+/** 新浪与东财不共享板块代码。只有名称唯一对应到一个分类时才标注。 */
+export function classifyBoardsByName(boards, catalogs) {
+  const byName = new Map()
+  for (const [kind, rows] of Object.entries(catalogs)) {
+    for (const { name } of rows ?? []) {
+      if (!name || (kind === 'concept' && isStatBoardName(name))) continue
+      byName.set(name, byName.has(name) && byName.get(name) !== kind ? null : kind)
+    }
+  }
+  return boards.flatMap(row => {
+    const kind = byName.get(row.name)
+    return kind ? [{ ...row, kind }] : []
+  })
 }
 
 /* ---------------- 涨停股 → 板块 ---------------- */
@@ -217,8 +257,8 @@ export function buildEvents({ indices = null, zt = [], zb = [], groups = null, m
       ev.push({ t: '15:00:00', kind: 'index', title: '收盘', detail: line((d) => d.pct), dir: Math.sign(indices[list[0].id].pct ?? 0) })
       for (const x of list) {
         const d = indices[x.id]
-        ev.push({ t: `${d.high.t}:00`, kind: 'index', title: `${x.name}日内最高`, detail: `${d.high.v.toFixed(2)}（${sign(d.high.pct)}）`, dir: 1 })
-        ev.push({ t: `${d.low.t}:00`, kind: 'index', title: `${x.name}日内最低`, detail: `${d.low.v.toFixed(2)}（${sign(d.low.pct)}）`, dir: -1 })
+        if (Number.isFinite(d.high?.v)) ev.push({ t: `${d.high.t}:00`, kind: 'index', title: `${x.name}日内最高`, detail: `${d.high.v.toFixed(2)}（${sign(d.high.pct)}）`, dir: 1 })
+        if (Number.isFinite(d.low?.v)) ev.push({ t: `${d.low.t}:00`, kind: 'index', title: `${x.name}日内最低`, detail: `${d.low.v.toFixed(2)}（${sign(d.low.pct)}）`, dir: -1 })
       }
     }
   }

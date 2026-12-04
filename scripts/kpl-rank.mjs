@@ -1,17 +1,18 @@
 // 开盘啦「人气排行」页签数据：每个交易日盘后运行（.github/workflows/kpl-tabs.yml），生成 public/data/kpl-rank.json。
 // 四个部分各自带日期、各自更新，某部分这次取不到就保留上次的结果：
 //   1. 人气榜（东财股吧人气，快照）          只在交易日 15:10 之后、同一北京日期内取
-//   2. 个股区间排行（东财 clist 区间字段，快照）  同上，另核对每行行情时间是当天收盘后
-//   3. 板块区间排行 / 领涨次数（板块资金流日线，带日期）  任何时候都可以补，日期必须是最近一个已收盘交易日
+//   2. 个股区间排行（新浪成交额和每日收盘存档）  同上，要求区间连续
+//   3. 板块区间行情来自新浪同口径板块存档，主力资金暂不可用
 //   4. 机构多日榜（读 data-raw/kpl-lhb/days，scripts/kpl-lhb.mjs 落盘的龙虎榜明细，不重复抓取）
 // 原始数据：data-raw/kpl-rank/popularity/<日期>.json（当日人气前 100 与飙升榜快照，自存历史）。
 // 用法：node scripts/kpl-rank.mjs
 import fs from 'node:fs'
 import path from 'node:path'
-import { toEastmoneySecid } from './lib/security-id.mjs'
+import { loadSinaMarket, loadTencentQuotes } from './lib/cn-spot-quotes.mjs'
+import { parseCloses, snapshotComplete } from './kpl-review-lib.mjs'
 import {
-  INST_WINDOWS, LIST_LIMIT, NET_WINDOWS, STOCK_WINDOWS, assertFresh, buildBoardKind, buildPopularity, cutTo, inflowDays, instWindow,
-  keepBetterBoards, lastClosedDay, parseCurrentList, parseFflow, parseHisList, parseQuotes, parseSurgeList, snapshotAllowed, snapshotStillValid, stockRangeRows, stockrankData, tradingDaysBack,
+  INST_WINDOWS, NET_WINDOWS, STOCK_WINDOWS, buildPopularity, instWindow, parseCurrentList,
+  parseHisList, parseSurgeList, sinaBoardRange, snapshotAllowed, snapshotStillValid, stockRangeFromCloses, stockrankData, tradingDaysBack,
 } from './kpl-rank-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 
@@ -20,10 +21,8 @@ const RAW = 'data-raw/kpl-rank/popularity'
 const LHB_RAW = 'data-raw/kpl-lhb/days'
 const KEEP_RAW = 120
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
-const QUOTE_HOSTS = ['https://push2delay.eastmoney.com', 'https://push2.eastmoney.com']
 const RANK_API = 'https://emappdata.eastmoney.com/stockrank'
 const RANK_BODY = { appId: 'appId01', globalId: '786e4c21-70dc-435a-93bb-38', marketType: '' } // 东财人气榜网页使用的固定参数
-const A_SHARES = 'm:0+t:6,m:0+t:80,m:1+t:2,m:1+t:23,m:0+t:81+s:2048'
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 async function req(url, init = {}, tries = 3) {
@@ -31,6 +30,8 @@ async function req(url, init = {}, tries = 3) {
     try {
       const res = await fetch(url, { ...init, headers: { 'user-agent': UA, referer: 'https://quote.eastmoney.com/', ...(init.headers ?? {}) }, signal: AbortSignal.timeout(20000) })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      if (init.kind === 'text') return await res.text()
+      if (init.kind === 'gbk') return new TextDecoder('gb18030').decode(await res.arrayBuffer())
       return await res.json()
     } catch (e) {
       if (attempt >= tries - 1) throw e
@@ -38,16 +39,7 @@ async function req(url, init = {}, tries = 3) {
     }
   }
 }
-async function quote(p) {
-  let last
-  for (const host of QUOTE_HOSTS) {
-    try { return await req(`${host}${p}`, {}, 2) } catch (e) { last = e }
-  }
-  throw last
-}
 const rank = (ep, extra) => req(`${RANK_API}/${ep}`, { method: 'POST', headers: { 'content-type': 'application/json', referer: 'https://guba.eastmoney.com/rank/' }, body: JSON.stringify({ ...RANK_BODY, ...extra }) })
-const fflow = (secid, lmt) => req(`https://push2his.eastmoney.com/api/qt/stock/fflow/daykline/get?${new URLSearchParams({ secid, fields1: 'f1,f2,f3,f7', fields2: 'f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61,f62,f63,f64,f65', lmt: String(lmt) })}`, { headers: { referer: 'https://data.eastmoney.com/' } })
-
 /** 简单并发池 */
 async function pool(items, n, fn) {
   const out = new Array(items.length)
@@ -57,8 +49,6 @@ async function pool(items, n, fn) {
   }))
   return out
 }
-const secidOf = (code) => toEastmoneySecid({ market: 'cn', code })
-
 const nowBj = () => { const d = new Date(Date.now() + 8 * 3600_000); return { today: d.toISOString().slice(0, 10), minutes: d.getUTCHours() * 60 + d.getUTCMinutes() } }
 const { today, minutes } = nowBj()
 /** 不带日期的快照取完后立刻复核：仍是同一北京日期、仍在盘后时段，否则（跨过午夜等）整段作废，不能贴上 today 的日期 */
@@ -66,7 +56,6 @@ const assertSnapshotWindow = (label) => {
   const t = nowBj()
   if (!snapshotStillValid(today, t)) throw new Error(`${label} 取完时已是 ${t.today} ${t.minutes} 分，不在 ${today} 盘后快照时段`)
 }
-const closed = lastClosedDay(today, minutes)
 const snapOk = snapshotAllowed(today, minutes)
 const takenAt = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
 
@@ -87,11 +76,9 @@ if (snapOk) {
       try { hist.set(code, parseHisList(stockrankData(await rank('getHisList', { srcSecurityCode: scOf.get(code) }), '人气历史'))) } catch { /* 缺历史的个股排名变化留空 */ }
     })
     if (hist.size < codes.length * 0.8) throw new Error(`人气历史缺失过多：${hist.size}/${codes.length}`)
-    const quotes = new Map()
-    for (let i = 0; i < codes.length; i += 100) {
-      const batch = codes.slice(i, i + 100)
-      for (const [k, v] of parseQuotes(await quote(`/api/qt/ulist.np/get?${new URLSearchParams({ secids: batch.map(secidOf).join(','), fields: 'f12,f14,f2,f3,f124', fltt: '2', invt: '2' })}`), today)) quotes.set(k, v)
-    }
+    let quotes = new Map()
+    try { quotes = await loadTencentQuotes(codes, today, req) }
+    catch (e) { console.log(`腾讯人气股行情暂不可用：${e.message}`) }
     assertSnapshotWindow('人气榜')
     next.popularity = buildPopularity({ date: today, takenAt, top, surge, hist, quotes })
     rawPopularity = { date: today, takenAt, top: top.map((r) => [r.code, r.rank]), surge: surge.map((r) => [r.code, r.rank, r.rise]) }
@@ -102,87 +89,48 @@ if (snapOk) {
 /* ---------- 2. 个股区间排行 ---------- */
 if (snapOk) {
   try {
-    const sorted = async (field, po) => {
-      const body = await quote(`/api/qt/clist/get?${new URLSearchParams({ pn: '1', pz: '100', po: String(po), np: '1', fltt: '2', invt: '2', fid: field, fs: A_SHARES, fields: `f12,f14,f2,f3,f6,f26,f124,${field}` })}`)
-      const diff = body?.data?.diff
-      if (body?.rc !== 0 || !Array.isArray(diff)) throw new Error(`clist ${field} 结构异常`)
-      return diff
+    const closes = 'data-raw/kpl-review/closes'
+    const read = f => JSON.parse(fs.readFileSync(f, 'utf8'))
+    const complete = read('data-raw/kpl-review/backfill.json').complete
+    const days = new Map()
+    for (const d of tradingDaysBack(today, 1 + Math.max(...STOCK_WINDOWS.map(w => w.days)))) {
+      try {
+        const snapshot = parseCloses(fs.readFileSync(`${closes}/${d}.csv`, 'utf8'))
+        if (snapshot.meta.date === d && snapshotComplete(snapshot.meta, complete) && snapshot.rows.size >= 3500) days.set(d, snapshot.rows)
+      } catch (e) { if (e.code !== 'ENOENT') throw e }
     }
-    const windows = []
-    for (const w of STOCK_WINDOWS) {
-      const g = await sorted(w.field, 1), l = await sorted(w.field, 0)
-      assertFresh(g, today, `${w.days} 日涨幅榜`)
-      assertFresh(l, today, `${w.days} 日跌幅榜`)
-      windows.push({ days: w.days, gain: stockRangeRows(g, today, w.field, w.days).slice(0, LIST_LIMIT), loss: stockRangeRows(l, today, w.field, w.days).slice(0, LIST_LIMIT) })
-      await sleep(200)
-    }
-    const nets = []
-    for (const w of NET_WINDOWS) {
-      const i = await sorted(w.field, 1), o = await sorted(w.field, 0)
-      assertFresh(i, today, `${w.days} 日主力净流入榜`)
-      assertFresh(o, today, `${w.days} 日主力净流出榜`)
-      nets.push({ days: w.days, inflow: stockRangeRows(i, today, w.field, 0).slice(0, LIST_LIMIT), outflow: stockRangeRows(o, today, w.field, 0).slice(0, LIST_LIMIT) })
-      await sleep(200)
-    }
-    // 净流入天数：资金流日线（带日期）逐只数，只算各榜前 20
-    const need = [...new Set(nets.flatMap((n) => [...n.inflow.slice(0, 20), ...n.outflow.slice(0, 20)]).map((r) => r.code))]
-    const series = new Map()
-    await pool(need, 6, async (code) => {
-      try { const s = cutTo(parseFflow(await fflow(secidOf(code), 12)), today); if (s) series.set(code, s) } catch { /* 留空 */ }
-    })
-    for (const n of nets) {
-      for (const side of ['inflow', 'outflow']) n[side] = n[side].map((r, i) => ({ ...r, inflowDays: i < 20 ? inflowDays(series.get(r.code), n.days) : null }))
-    }
-    // 两个方向都必须有数据：任何一边为空就整段不写（保留上次）
-    for (const w of windows) if (!w.gain.length || !w.loss.length) throw new Error(`${w.days} 日涨 / 跌幅榜有一边为空`)
-    for (const n of nets) if (!n.inflow.length || !n.outflow.length) throw new Error(`${n.days} 日主力净流入 / 流出榜有一边为空`)
+    const market = await loadSinaMarket(req)
+    const benchmark = market.filter(r => Number(r.amount) > 0).sort((a, b) => Number(b.amount) - Number(a.amount)).slice(0, 100)
+    if (benchmark.filter(r => days.get(today)?.get(r.code)?.c === Number(r.trade)).length < 95) throw new Error('新浪行情与当日收盘存档未能核对')
+    const windows = STOCK_WINDOWS.map(w => ({
+      days: w.days, ...stockRangeFromCloses(market, tradingDaysBack(today, w.days + 1).map(d => days.get(d))),
+    }))
+    if (!windows.some(w => w.gain.length && w.loss.length)) throw new Error('区间排行缺连续交易日数据')
     assertSnapshotWindow('个股区间排行')
-    next.stockRange = { date: today, windows, nets }
+    next.stockRange = { date: today, windows, nets: NET_WINDOWS.map(({ days }) => ({ days, inflow: [], outflow: [] })) }
     changed.push('stockRange')
   } catch (e) { console.log(`个股区间排行跳过：${e.message}`) }
 }
 
-/* ---------- 3. 板块区间排行 / 领涨次数 ---------- */
-if (next.boards?.date !== closed || snapOk) {
-  try {
-    const clist = async (fsq) => {
-      const out = []
-      let total = null
-      for (let p = 1; p <= 20; p++) {
-        const body = await quote(`/api/qt/clist/get?${new URLSearchParams({ pn: String(p), pz: '100', po: '1', np: '1', fltt: '2', invt: '2', fid: 'f12', fs: fsq, fields: 'f12,f14' })}`)
-        if (body?.rc !== 0 || !Array.isArray(body?.data?.diff)) throw new Error(`板块列表 ${fsq} 结构异常`)
-        total ??= body.data.total
-        out.push(...body.data.diff)
-        if (out.length >= total || !body.data.diff.length) break
-        await sleep(200)
-      }
-      if (out.length !== total) throw new Error(`板块列表 ${fsq} 条数不全：${out.length}/${total}`)
-      return out.filter((r) => /^BK\d{4}$/.test(r.f12) && typeof r.f14 === 'string').map((r) => ({ code: r.f12, name: r.f14.trim() }))
+/* ---------- 3. 板块区间排行 ---------- */
+// 新浪与东财板块代码不同，旧榜保留观测日。新浪板块排行另需同口径的连续存档。
+
+/* ---------- 3. 新浪板块行情与连续交易日区间 ---------- */
+try {
+  const plates = JSON.parse(fs.readFileSync('public/data/kpl-plates.json', 'utf8'))
+  if (plates.asOf === today && plates.source?.some(s => s.id === 'sina-boards')) {
+    const days = new Map()
+    for (const d of tradingDaysBack(today, 20).slice(0, -1)) {
+      try {
+        const data = JSON.parse(fs.readFileSync(`data-raw/kpl-plates/days/${d}.json`, 'utf8'))
+        if (data.date === d && data.source === 'sina') days.set(d, data)
+      } catch (e) { if (e.code !== 'ENOENT') throw e }
     }
-    const special = new Set((await clist('m:90+e:4')).map((b) => b.code)) // 「昨日涨停」等统计类板块
-    const kinds = {
-      industry: await clist('m:90+s:4'),
-      concept: (await clist('m:90+t:3+f:!50')).filter((b) => !special.has(b.code)),
-      region: await clist('m:90+t:1'),
-    }
-    if (kinds.industry.length < 80 || kinds.concept.length < 200 || kinds.region.length < 25) throw new Error(`板块数量异常：${kinds.industry.length}/${kinds.concept.length}/${kinds.region.length}`)
-    const all = [...kinds.industry, ...kinds.concept, ...kinds.region]
-    const series = new Map()
-    await pool([...new Set(all.map((b) => b.code))], 8, async (code) => {
-      try { series.set(code, parseFflow(await fflow(`90.${code}`, 30))) } catch { /* 记为缺失 */ }
-    })
-    const dates = tradingDaysBack(closed, 20)
-    const out = { date: closed }
-    for (const [k, list] of Object.entries(kinds)) {
-      const r = buildBoardKind(list.map((b) => ({ ...b, series: series.get(b.code) ?? null })), closed, dates)
-      if (r.rows.length < list.length * 0.9) throw new Error(`${k} 板块 ${closed} 日线不全：${r.rows.length}/${list.length}`)
-      out[k] = { rows: r.rows, missing: r.missing, ...(k === 'region' ? {} : { leaders: r.leaders }) }
-    }
-    const best = keepBetterBoards(next.boards, out)
-    if (best !== out) console.log(`板块区间排行：本次缺日线的板块比已有的 ${closed} 结果多，保留已有结果`)
-    else if (JSON.stringify(out) !== JSON.stringify(next.boards)) { next.boards = out; changed.push('boards') }
-  } catch (e) { console.log(`板块区间排行跳过：${e.message}`) }
-}
+    next.boards = { date: today, source: 'sina' }
+    for (const k of ['industry', 'concept', 'region']) next.boards[k] = sinaBoardRange(plates[k] ?? [], k, days, today)
+    if (JSON.stringify(prev?.boards) !== JSON.stringify(next.boards)) changed.push('boards')
+  }
+} catch (e) { console.log(`新浪板块区间排行跳过：${e.message}`) }
 
 /* ---------- 4. 机构多日榜（读本地龙虎榜明细） ---------- */
 try {
@@ -200,12 +148,19 @@ if (!changed.length) { console.log('没有新的数据，不写文件'); process
 const dates = [next.popularity?.date, next.stockRange?.date, next.boards?.date, next.inst?.date].filter(Boolean).sort()
 const out = {
   version: 1, generatedAt: new Date().toISOString(), asOf: dates.at(-1),
-  note: '盘后统计，不是买卖建议。人气为东方财富股吧人气排名，不是开盘啦人气值。',
+  note: '盘后统计，不是买卖建议。人气来自东方财富股吧。个股区间涨幅按每日收盘相对可比昨收的变动连乘，缺交易日或停牌的证券不参加该区间排名。新浪板块涨幅由成分股等权涨幅计算，区间需要连续同口径行情。',
   ...next,
+  unavailable: {
+    nets: '个股多日主力资金排行暂不可用。',
+    boards: '板块多日排行暂不可用，已有榜单保留原观测日期。',
+  },
   sources: [
     { id: 'popularity', label: '东方财富股吧 · 人气榜 / 飙升榜 / 个股人气排名历史', url: 'https://guba.eastmoney.com/rank/' },
-    { id: 'clist', label: '东方财富行情中心 · 沪深京 A 股区间涨幅与主力净额', url: 'https://data.eastmoney.com/zjlx/detail.html' },
-    { id: 'fflow', label: '东方财富 · 个股 / 板块资金流日线', url: 'https://data.eastmoney.com/bkzj/hy.html' },
+    { id: 'tencent-spot', label: '腾讯行情 · 人气股票当日收盘价与涨跌幅', url: 'https://qt.gtimg.cn/' },
+    { id: 'sina-range', label: '新浪收盘行情与本站每日收盘存档', url: 'https://finance.sina.com.cn/' },
+    ...(next.boards?.source === 'sina'
+      ? [{ id: 'sina-boards', label: '新浪板块当日行情及同口径存档', url: 'https://finance.sina.com.cn/' }]
+      : next.boards ? [{ id: 'fflow-archive', label: '东方财富 · 板块资金流历史榜单', url: 'https://data.eastmoney.com/bkzj/hy.html' }] : []),
     { id: 'lhb', label: '东方财富数据中心 · 龙虎榜买入 / 卖出前五席位（本站已落盘的近 20 个交易日）', url: 'https://data.eastmoney.com/stock/lhb.html' },
   ],
 }

@@ -1,3 +1,4 @@
+import { sinaBoardRange, stockRangeFromCloses } from './kpl-rank-lib.mjs'
 // 开盘啦人气排行页签计算：快照时段、人气榜解析与连续上榜、区间行过滤、资金流日线、板块区间与领涨次数、机构多日汇总
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -188,4 +189,25 @@ test('机构多日：去重席位、跳过三日口径与类别披露、按交�
   assert.equal(w.buy.length, 1) // 600009 净额缺失，不进排行
   assert.equal(w.totals.stocks, 2)
   assert.equal(instWindow(days, D, 1).buy[0].net, 7e7)
+})
+
+test('区间榜用除权后的可比昨收，排除停牌和有缺口的区间', () => {
+  const quote = { code: '000001', name: '样本', trade: '11', changepercent: '10', amount: 1e8 }
+  const day = (c, p) => new Map([['000001', { o: 1, c, p }]])
+  const days = [day(20), day(10, 20), day(11, 5)]
+  assert.equal(stockRangeFromCloses([quote], days).gain[0].value, 10)
+  assert.deepEqual(stockRangeFromCloses([quote], [days[0], undefined, days[2]]), { gain: [], loss: [] })
+  assert.deepEqual(stockRangeFromCloses([{ ...quote, amount: 0 }], days), { gain: [], loss: [] })
+})
+
+test('板块近五日用连续等权日涨幅连乘，更长区间以及资金缺失留空', () => {
+  const date = '2026-12-04'
+  const boards = [{ code: 'sw2_1', name: '板块', pct: 10 }]
+  const days = new Map(['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03'].map(d => [d, { industry: { sw2_1: [0] } }]))
+  const { rows: [row] } = sinaBoardRange(boards, 'industry', days, date)
+  assert.equal(row.r5, 10)
+  assert.equal(row.r10, null)
+  assert.equal(row.net1, null)
+  assert.equal(row.close, null)
+  assert.equal(row.lead10, null)
 })
