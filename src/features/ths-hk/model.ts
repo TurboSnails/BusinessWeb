@@ -64,7 +64,7 @@ export function asThsHk(x: unknown): ThsHkData | null {
   if (!obj(x) || x.version !== 1 || typeof x.generatedAt !== 'string' || !Number.isFinite(Date.parse(x.generatedAt)) || !date(x.asOf)) return null
   const checks: Array<[unknown, (v: unknown) => boolean]> = [[x.south, south], [x.ah, ah], [x.holdings, holdings], [x.short, short]]
   if (checks.every(([v]) => v === null) || !checks.every(([v, ok]) => v === null || ok(v))) return null
-  if (!Array.isArray(x.sources) || !x.sources.length || !x.sources.every(s => obj(s) && text(s.label) && typeof s.url === 'string' && /^https:\/\/[a-z0-9.-]+\.(eastmoney\.com|hkex\.com\.hk|hkexnews\.hk|gtimg\.cn)\//.test(s.url))) return null
+  if (!Array.isArray(x.sources) || !x.sources.length || !x.sources.every(s => obj(s) && text(s.label) && typeof s.url === 'string' && /^https:\/\/[a-z0-9.-]+\.(eastmoney\.com|hkex\.com\.hk|hkexnews\.hk|gtimg\.cn|chinamoney\.com\.cn|sinajs\.cn|sina\.com\.cn)\//.test(s.url))) return null
   const data = x as unknown as ThsHkData
   // 旧文件（schemaVersion < 2）的南向历史是百万港元，换成港元原值
   if (data.south && !(typeof x.schemaVersion === 'number' && x.schemaVersion >= 2)) {

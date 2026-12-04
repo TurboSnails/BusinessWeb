@@ -120,6 +120,13 @@ describe('港股通与AH 运行时模型', () => {
     expect(ahFxLine({ date: '2026-11-14', rate: 0.8556, source: 'cfets-ccpr', table: 'fx.json', match: 'prior-session' })).toMatch(/内地休市无中间价，取上一期$/)
     expect(ahFxLine({ date: '2026-11-17', rate: 0.85656, source: 'eastmoney', table: null, match: 'exact' })).toBe('港元兑人民币 0.8566（2026-11-17，东方财富（汇率表缺失时兜底））')
   })
+  it('仓库里的真实数据文件能通过解析（汇率来源 chinamoney 曾被来源白名单拒掉，2026-12-01 起页面打不开）', async () => {
+    const { readFileSync } = await import('node:fs')
+    const { unwrapDataset } = await import('../../utils/datasetEnvelope')
+    const raw = JSON.parse(readFileSync(`${process.cwd()}/public/data/ths-tab-hk.json`, 'utf8'))
+    expect(asThsHk(unwrapDataset(raw).data)).not.toBeNull()
+  })
+
   it('累计净买入：天数不足或有缺值时不给结果', () => {
     // 夹具是旧文件（百万港元），读入后换成港元原值
     const h = asThsHk(hkFixture())!.south!.history
