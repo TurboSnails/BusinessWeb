@@ -1,14 +1,20 @@
 {
-  "auditDate": "2026-11-19",
-  "normalizedAt": "2026-11-19T22:30:08.467882+00:00",
+  "auditDate": "2026-12-04",
+  "normalizedAt": "2026-12-04T22:30:31.298288+00:00",
   "mcpInfoSuccess": 0,
   "mcpInfoErrors": 0,
-  "quoteSymbols": 1868,
-  "companyRecordsCovered": 1538,
-  "companyRecordsRequested": 1538,
+  "quoteSymbols": 1876,
+  "companyRecordsCovered": 1553,
+  "companyRecordsRequested": 1553,
   "macroUpdatedFields": {
     "us": [
+      "unrate",
+      "sahm",
       "curve",
+      "hy",
+      "vix",
+      "dd",
+      "tenYear",
       "dxy",
       "gold",
       "silver",
@@ -20,7 +26,7 @@
   "futureUpdated": 625,
   "solidListingsUpdated": 68,
   "solidReviewFinancialAbstractsUpdated": 0,
-  "lynchPeUpdated": 1538,
+  "lynchPeUpdated": 1553,
   "unresolvedMcpSymbols": [],
   "rejected": [
     {
