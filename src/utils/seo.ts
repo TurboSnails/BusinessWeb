@@ -111,7 +111,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/grid-trading': { title: '网格交易计算器', description: 'ETF 与个股网格交易的参数求解、回测与模拟。' },
   '/money-freedom': { title: '财富自由计算器', description: '用 480X + K×n + M + H 估算一生所需的钱，推算自由年龄，并对照 4% 法则。' },
   '/valuation': { title: '公司估值工作台', noindex: true },
-  '/invest/ai-token-economics': { title: 'AI 降价与利润｜Token 用量、价格与毛利', description: 'Ramp 企业样本的 Token 用量、支出与价格变化，OpenAI 与 Anthropic 的收入集中度及单位毛利敏感性。数据整理自 AI 对话，未独立核实。', noindex: true },
+  '/invest/ai-token-economics': { title: 'AI Token 与产业链｜用量、价格、AI 云与实验室增速', description: 'Token 用量与价格、Fireworks 与 Baseten、Databricks 与 Snowflake、AI 云增速与资本开支、OpenAI 与 Anthropic 收入，按维度综合分析，公司数字附出处。', noindex: true },
   '/invest/comprehensive-valuation': { title: '综合估值｜四维方法与三情景测算', description: '从资产质量、交叉估值、预期差到风险预算，手工测算三情景收益与赔率，导出公司研究卡。', noindex: true },
   '/dcf': { title: 'DCF 估值', noindex: true },
   '/index-panorama': { title: '指数全景｜宽基与行业估值分位', description: 'A 股、港股、美股宽基与行业主题指数的点位与估值分位，详情附已核实相关 ETF。静态收盘数据包。' },

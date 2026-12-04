@@ -1,6 +1,6 @@
-# AI 降价与利润页的数据维护
+# AI Token 与产业链页的数据维护
 
-页面：`/invest/ai-token-economics`（`src/pages/AiTokenEconomics.tsx`）。数据都在 `src/features/ai-token-economics/`。
+页面：`/invest/ai-token-economics`（`src/pages/AiTokenEconomics.tsx`），2026-12-05 起分八个页签（地址参数 `?tab=`）：总览 `overview`、Token 用量 `usage`、价格 `price`、推理平台 `inference`（Fireworks、Baseten）、数据平台 `data`（Databricks、Snowflake）、AI 云 `cloud`、前沿实验室 `labs`、利润与跟踪 `margin`。各页签组件在 `src/features/ai-token-economics/tabs/`，页签 id 在 `tabIds.ts`。数据都在 `src/features/ai-token-economics/`。
 
 ## 数据文件
 
@@ -12,6 +12,7 @@
 | `openrouter-weekly.json` | 每周处理的 Token 总量（含 / 不含 BYOK）与各开发商 Token（每周前 9 名 + 其他） | OpenRouter 排行榜接口 `model-rankings-chart`、`author-market-share`（滚动最近一年）；更早的来自[排行榜页面](https://openrouter.ai/rankings)的网页存档（2025-03、06、09、12，2026-03 五版） | 周度，2024-03-11 起 | 自动（追加，同周覆盖，旧周保留） |
 | `price-trends.json` | 在某基准上达到某门槛的最便宜模型及其价格（输入输出 3:1 加权） | [Epoch AI](https://epoch.ai/data-insights/llm-inference-price-trends)，CC BY | 不定期，2021-11 至 2025-02 | 自动重取 CSV（Epoch 不更新就不变） |
 | `revenue.json` | OpenAI、Anthropic 的年化收入与季度收入，每条带出处链接与来源类型 | 公司公告、招股书（经媒体报道）、主要媒体援引知情人士 | 不定期，2023 起 | **手工**：找到新的有出处数字时追加 |
+| `industry.json` | 产业链公开数据：AI 云（AWS、Azure、Google Cloud、Oracle、CoreWeave、Nebius、阿里云）季度收入与同比、积压订单 / RPO、四大云与 Oracle、CoreWeave 季度资本开支及 2026 年指引；Snowflake 逐季产品收入、留存率、毛利率、RPO 与指引，Databricks 年化收入、AI 产品年化、估值；Fireworks、Baseten 等推理平台的年化收入、日处理量、融资与标价；GPU 租价指数；Google、豆包、OpenAI 的 Token 处理量与用户数；实验室利润、算力承诺与其他模型公司收入；管理层与媒体评论。每条带出处链接与来源类型 | 公司财报、电话会实录（部分为 Motley Fool 等第三方转写）、融资公告、招股书（经媒体报道）、主要媒体；Baseten 美元收入与 GPU 租价为第三方估算（图上虚线） | 季度 / 不定期，2024Q1 起 | **手工**：按下文「产业链数据」更新 |
 
 `data.ts` 里的手工数据（Anthropic 招股书财务、官方价格变化、结论核对表）不随自动任务更新。
 
@@ -43,6 +44,14 @@
 - **Epoch AI**：数据只到 2025-02；每个点是当时达到门槛的最便宜模型（按发布日期），两点之间价格不变。
 - **收入**：年化收入（run-rate）≠ 会计年度收入；Anthropic 按总额、OpenAI 按净额确认经云平台的销售，直接比较会高估 Anthropic。OpenAI 2026 年 9 月底有「接近 700 亿」（按 Anthropic 口径换算）与「约 500 亿」（自身口径）两种说法，只画后者。预测、目标、聚合网站估算不收。
 - 2026-11-28 手工刷新：Anthropic 财务改用招股书数字（经雅虎财经等报道交叉核对，SEC 原文需带联系邮箱的 User-Agent 才能下载，未下载）；价格变化核对了 OpenAI、Anthropic 官方价格页；无法找到原文的对话内容已删除或仍标「对话所述」。
+
+## 产业链数据（industry.json）
+
+- 结构：`points`（实体 × 指标 × 日期 × 数值，`kind: "guidance"` 为指引，不进实际值走势）、`funding`（融资轮）、`pricing`（推理平台标价）、`commentary`（定性表述）。查询与换算在 `industry.ts`（同比、年化增速、Token 量折算为「万亿 / 月」、资本开支加总），测试 `industry.test.ts` 会检查每条都有 http 出处、日期合法、关键序列覆盖到最新季度。
+- 季度数据按**日历季度**记，`date` 为季末日；微软（财年截至 6 月）、Oracle（5 月）、Snowflake（1 月）、阿里巴巴（3 月）在 `period` / `note` 写原财年季度。Oracle 按季末月份对应，最新一季是截至 8 月的季度。
+- 页面上的增速、倍数、合计（积压订单合计、四大云资本开支同比、每百万 Token 收入等）都从数据算出；新增一季时追加 `points`，页面文字里的数字会跟着变。少数说明性文字写了具体年份与数（如「Oracle RPO 2025 年 8 月从 1,380 亿跳到 4,550 亿」），属于历史事实，不随更新变化。
+- 更新节奏：每季财报季（1 月底、4 月底、7 月底、10 月底；Oracle 在 3、6、9、12 月中；Snowflake 在 2、5、8、11 月底）后补一季；未上市公司在有新融资或公告时补。
+- 已知缺口：Oracle FY27Q2（截至 2026-11）待 12 月中发布；微软 2026Q3 资本开支有转写冲突（45.2 vs 5.2，取 45.2）；OpenAI 年化收入 9 月底有 500 亿（公司对投资者口径）与 680 亿（早先报道）两种说法，只画 500 亿；Baseten 没有公布美元收入。
 
 ## 考察过但没用的数据
 

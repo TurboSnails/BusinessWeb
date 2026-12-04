@@ -1,7 +1,7 @@
 {
  "meta": {
   "title": "OpenAI 与 Anthropic 的收入数字（年化收入与季度收入）",
-  "retrievedAt": "2026-12-01",
+  "retrievedAt": "2026-12-05",
   "frequency": "irregular",
   "units": {
    "valueB": "十亿美元"
@@ -347,6 +347,16 @@
    "outlet": "彭博社（Bloomberg Tax 转载）",
    "url": "https://news.bloombergtax.com/private-equity/openai-third-quarter-revenue-soars-nearly-50-to-10-billion",
    "note": "首次单季 100 亿"
+  },
+  {
+   "company": "OpenAI",
+   "date": "2026-11-30",
+   "metric": "年化收入",
+   "valueB": 50.0,
+   "sourceType": "公开报道",
+   "outlet": "CNBC 援引《华尔街日报》",
+   "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+   "note": "11 月底约 500 亿美元，与两个月前持平，比内部目标低近 20%；OpenAI 对这一趋势有异议"
   }
  ]
 }

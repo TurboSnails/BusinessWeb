@@ -126,3 +126,49 @@
 .ate-snap-table td, .ate-snap-table th[scope="row"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ate-src-list { padding-left: 18px; font-size: .85rem; }
 .ate-src-list li { margin-bottom: 4px; word-break: break-word; }
+
+/* ---------- 多页签（2026-12-05） ---------- */
+.ate-tabpanel { min-width: 0; }
+.ate-tabpanel > .ate-section:first-child { margin-top: var(--space-6); }
+.ate-caption { caption-side: top; text-align: left; font-weight: 600; padding-bottom: var(--space-2); color: var(--text-primary); }
+.ate-cell-note { display: block; color: var(--text-secondary); font-size: .8rem; }
+
+.ate-kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3) var(--space-4); margin: var(--space-5) 0; }
+.ate-kpis > div { border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); min-width: 0; }
+.ate-kpis dt { color: var(--text-secondary); font-size: .83rem; }
+.ate-kpis dd { margin: 4px 0 0; font: 600 1.35rem/1.3 var(--font-serif); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ate-kpis dd.ate-kpis__sub { font: 400 .78rem/1.5 var(--font-sans); color: var(--text-secondary); }
+
+.ate-sources { margin: var(--space-4) 0; }
+.ate-sources summary, .ate-page details > summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; color: var(--accent-ink); }
+.ate-commentary { padding-left: 18px; font-size: .9rem; }
+.ate-commentary li { margin-bottom: 6px; }
+.ate-commentary time { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.ate-ladder-notes { margin: var(--space-2) 0 0; padding-left: 18px; color: var(--text-secondary); font-size: .8rem; columns: 2 280px; column-gap: var(--space-6); }
+.ate-ladder-notes li { break-inside: avoid; line-height: 1.6; }
+
+.ate-linkbtn { padding: 0; border: 0; background: none; color: var(--accent-ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; min-height: 32px; }
+.ate-dir { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .8rem; white-space: nowrap; background: var(--accent-soft); color: var(--accent-ink); }
+.ate-dir--warn, .ate-tag--warn { background: color-mix(in srgb, var(--system-orange) 16%, transparent); color: var(--text-primary); }
+.ate-dir--flat { background: color-mix(in srgb, var(--system-gray) 18%, transparent); color: var(--text-primary); }
+.ate-signal-table td:nth-child(2) { min-width: 220px; }
+.ate-signal-table th[scope="row"] { white-space: nowrap; }
+.ate-signal-table td:nth-child(3) { white-space: nowrap; }
+
+.ate-answer ol { padding-left: 20px; margin: 0 0 var(--space-3); }
+.ate-answer li { margin-bottom: var(--space-3); }
+
+.ate-flow { list-style: none; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-2); counter-reset: flow; }
+.ate-flow li { position: relative; display: grid; grid-template-columns: 7em 1fr; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-card); }
+.ate-flow li + li::before { content: '↓'; position: absolute; top: calc(-1 * var(--space-2) - 9px); left: 3em; color: var(--text-secondary); font-size: .8rem; }
+.ate-flow span { color: var(--text-secondary); font-size: .9rem; }
+
+.ate-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.ate-two .ate-box { margin: 0; }
+.ate-two ul { padding-left: 18px; margin: 0; }
+
+@media (max-width: 640px) {
+  .ate-two { grid-template-columns: 1fr; }
+  .ate-flow li { grid-template-columns: 1fr; gap: 2px; }
+  .ate-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

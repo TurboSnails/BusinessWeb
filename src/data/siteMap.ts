@@ -99,7 +99,7 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/future-trends', label: '主题研究', short: '按主题看产业链与公司', desc: 'AI、智驾、机器人、固态电池、创新药、航空航天、新能源等主题的产业链、核心公司与逐家研究' },
       { path: '/invest/us-data', label: '美股数据中心', short: '个股、异动、期权与资金一处看', desc: '美股公开数据一处看：个股分析（多周期 K 线、新闻、评级、内部人交易、做空）、涨跌幅与成交量异动、板块追踪、新股上市、期权与资金、公司事件、资讯与存储芯片价格；不构成买卖建议' },
       { path: '/invest/national-team', label: '国家队持仓', short: '汇金证金社保持仓变化', desc: '汇金、证金、社保等持有哪些 A 股：按机构、行业、个股看持仓与季度变化' },
-      { path: '/invest/ai-token-economics', label: 'AI 降价与利润', short: 'Token 用量、降价与毛利', minor: true, desc: 'Ramp 企业样本的 Token 用量、支出与价格变化，OpenAI / Anthropic 收入集中度、单位毛利敏感性与跟踪清单；数据整理自 AI 对话，待独立核实' },
+      { path: '/invest/ai-token-economics', label: 'AI Token 与产业链', short: '用量、价格与 AI 云增速', minor: true, desc: '八个页签：Token 用量与价格、推理平台（Fireworks、Baseten）、数据平台（Databricks、Snowflake）、AI 云与资本开支、前沿实验室收入与利润，以及危险组合核对；公司数字附出处' },
     ],
   },
   {
