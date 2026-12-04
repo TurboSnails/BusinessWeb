@@ -240,7 +240,15 @@ async function accountsInd(asOf) {
   const years = { ...cache }
   for (let y = SSE_FROM_YEAR; y <= year; y++) {
     if (y < year - 1 && Array.isArray(years[y]) && years[y].length === 12) continue // 已完整的旧年份不再请求
-    const rows = parseSseAccounts(await get(sseUrl(y === year ? '' : `${y}12`), 'json', SSE_UA))
+    let rows
+    try {
+      rows = parseSseAccounts(await get(sseUrl(y === year ? '' : `${y}12`), 'json', SSE_UA))
+    } catch (e) {
+      // 上交所查询接口偶发 fetch failed / 403；这是月度数据，该年份已有缓存就沿用，下次运行再更新（没有缓存才算失败）
+      if (!Array.isArray(years[y]) || !years[y].length) throw e
+      console.log(`上交所新增投资者 ${y} 年取不到，沿用缓存（${years[y].at(-1)?.month ?? '—'}）：${e.message}`)
+      continue
+    }
     if (rows.length && rows.every(r => r.month.startsWith(String(y)))) years[y] = rows
   }
   const s = Object.keys(years).sort().flatMap(y => years[y]).filter(r => r.month <= asOf.slice(0, 7)).map(r => ({ date: `${r.month}-01`, v: r.v }))
