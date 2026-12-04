@@ -744,6 +744,39 @@
   },
   {
    "entity": "Anthropic",
+   "metric": "年消费超 10 万美元客户",
+   "date": "2025-09-30",
+   "value": 950.0,
+   "unit": "家",
+   "sourceType": "招股书",
+   "outlet": "",
+   "url": "https://www.saastr.com/the-top-10-metrics-in-anthropics-s-1-for-b2b-execs-33-billion-in-nine-months-900-nrr-and-12x-more-100k-customers-in-a-year/",
+   "note": "修订版招股书经 SaaStr 转述；口径为过去 12 个月消费超 10 万美元的客户（一年前）"
+  },
+  {
+   "entity": "Anthropic",
+   "metric": "年消费超 10 万美元客户",
+   "date": "2026-09-30",
+   "value": 11900.0,
+   "unit": "家",
+   "sourceType": "招股书",
+   "outlet": "",
+   "url": "https://www.saastr.com/the-top-10-metrics-in-anthropics-s-1-for-b2b-execs-33-billion-in-nine-months-900-nrr-and-12x-more-100k-customers-in-a-year/",
+   "note": "修订版招股书经 SaaStr 转述；口径为过去 12 个月消费超 10 万美元的客户"
+  },
+  {
+   "entity": "Anthropic",
+   "metric": "按量付费收入占比",
+   "date": "2026-09-30",
+   "value": 79.0,
+   "unit": "%",
+   "sourceType": "招股书",
+   "outlet": "SaaStr 转述",
+   "url": "https://www.saastr.com/the-top-10-metrics-in-anthropics-s-1-for-b2b-execs-33-billion-in-nine-months-900-nrr-and-12x-more-100k-customers-in-a-year/",
+   "note": "2026 年前九个月：按量付费约 263 亿美元、订阅约 69 亿美元"
+  },
+  {
+   "entity": "Anthropic",
    "metric": "算力与基础设施成本",
    "date": "2026-09-30",
    "value": 9.86,
@@ -1180,6 +1213,27 @@
    "outlet": "",
    "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
    "note": "OpenAI 原话经 CNBC 转引;另有二手报道称 9 月底 DevDay 已披露 1.2B,日期未核。"
+  },
+  {
+   "entity": "ChatGPT",
+   "metric": "广告年化收入",
+   "date": "2026-12-03",
+   "value": 3.0,
+   "unit": "十亿美元",
+   "sourceType": "公开报道",
+   "outlet": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+  },
+  {
+   "entity": "Claude Code",
+   "metric": "年化收入",
+   "date": "2026-02-12",
+   "value": 2.5,
+   "unit": "十亿美元",
+   "sourceType": "公开报道",
+   "outlet": "getpanto（转述 Anthropic G 轮公告）",
+   "url": "https://www.getpanto.ai/blog/claude-ai-statistics",
+   "note": "「超过 25 亿美元」，最近一次官方口径；之后没有官方新数，第三方 80–150 亿美元的估算不收"
   },
   {
    "entity": "Codex",

@@ -67,10 +67,10 @@ describe('AI 降价与利润页', () => {
   })
 
   it('时间序列：多张图，键盘可逐点查看读数（日期、数值、来源）', () => {
-    const { container } = renderPage('usage')
-    expect(screen.getByRole('heading', { name: '企业与开发者样本：Ramp 与 OpenRouter 的连续数据' })).toBeTruthy()
+    const { container } = renderPage('rivals')
+    expect(screen.getByRole('heading', { name: '企业付费：Ramp 样本里两家怎么分' })).toBeTruthy()
     const charts = container.querySelectorAll('.ate-ts')
-    expect(charts.length).toBeGreaterThanOrEqual(8)
+    expect(charts.length).toBeGreaterThanOrEqual(6)
     const price = screen.getByRole('img', { name: /每百万 Token 平均价格/ })
     fireEvent.keyDown(price, { key: 'Home' })
     const tip = container.querySelector('.ate-ts-tip')
@@ -81,7 +81,7 @@ describe('AI 降价与利润页', () => {
   })
 
   it('时间序列：可关掉某条线，也可切换区间', () => {
-    const { container } = renderPage('usage')
+    const { container } = renderPage('rivals')
     const fig = [...container.querySelectorAll('.ate-ts')].find(f => f.textContent?.includes('为 AI 付费的企业占比'))!
     const toggle = [...fig.querySelectorAll('button')].find(b => b.textContent === 'OpenAI')!
     expect(toggle.getAttribute('aria-pressed')).toBe('true')
@@ -113,21 +113,21 @@ describe('AI 降价与利润页', () => {
     expect(container.querySelector('.ate-result')?.textContent).toContain('22.8')
   })
 
-  it('八个页签：默认总览，点页签切换内容并写入地址', () => {
+  it('十个页签：默认总览，点页签切换内容并写入地址', () => {
     renderPage()
     const tabs = screen.getAllByRole('tab')
-    expect(tabs).toHaveLength(8)
+    expect(tabs).toHaveLength(10)
     expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByRole('heading', { name: '八个维度的信号' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '十个维度的信号' })).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: 'AI 云与资本开支' }))
     expect(screen.getByRole('heading', { name: 'AI 云：增速不但还在，而且在加速' })).toBeTruthy()
-    expect(screen.queryByRole('heading', { name: '八个维度的信号' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: '十个维度的信号' })).toBeNull()
   })
 
   it('总览：信号表每行可跳到对应页签', () => {
     const { container } = renderPage()
     const rows = container.querySelectorAll('.ate-signal-table tbody tr')
-    expect(rows).toHaveLength(8)
+    expect(rows).toHaveLength(10)
     expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/)
     fireEvent.click(screen.getByRole('button', { name: '数据平台' }))
     expect(screen.getByRole('tab', { name: '数据平台 · Databricks / Snowflake' }).getAttribute('aria-selected')).toBe('true')
@@ -140,6 +140,8 @@ describe('AI 降价与利润页', () => {
     ['data', '数据平台：AI 工作负载开始拉动企业数据消费'],
     ['cloud', 'AI 云：增速不但还在，而且在加速'],
     ['labs', '前沿实验室：增速在分化，最先放慢的是 OpenAI'],
+    ['openrouter', 'OpenRouter：开发者渠道里，开源和中国模型拿走了大部分用量'],
+    ['rivals', 'Claude 与 OpenAI：企业和开发者选 Claude，消费者选 ChatGPT'],
     ['price', '另一头的价格：Token 在降价，GPU 在涨价'],
   ])('%s 页签有标题、图表和出处', (tab, heading) => {
     const { container } = renderPage(tab)

@@ -2,6 +2,7 @@ import React from 'react'
 import { impliedPriceChange, type Snapshot } from '../data'
 import { OPENROUTER, REVENUE } from '../series'
 import { FUNDING, annualizedGrowth, capexGuideSum, capexSum, latestOf, pointsOf, yearMultiple, yoyOf } from '../industry'
+import { originShares } from '../openrouter'
 import { GrowthLadder, pctSigned, times, yi, type LadderRow } from '../parts'
 import type { AteTab } from '../tabIds'
 
@@ -18,6 +19,7 @@ export default function OverviewTab({ snapshot, onNavigate }: { snapshot: Snapsh
   const gm12 = yearMultiple('Google', '每月处理 token（全部产品）')!, gNow = gm12.to, gYear = gm12.from
   const orLast = OPENROUTER.totals[OPENROUTER.totals.length - 1]
   const orYear = OPENROUTER.totals.find(r => r.week >= new Date(Date.parse(`${orLast.week}T00:00:00Z`) - 364 * 864e5).toISOString().slice(0, 10))!
+  const orOrigin = originShares().pop()!
   const implied = impliedPriceChange(snapshot.tokenSpend, snapshot.tokenUsage)
   const sd = pointsOf('GPU 租价', 'Silicon Data H100 neocloud SDH100RT')
   const aws = latestOf('AWS', '季度收入')!, gcp = latestOf('Google Cloud', '季度收入')!, oci = latestOf('Oracle OCI', '季度收入')!
@@ -35,6 +37,8 @@ export default function OverviewTab({ snapshot, onNavigate }: { snapshot: Snapsh
 
   const signals: Signal[] = [
     { dim: 'Token 用量', tab: 'usage', dir: '强劲', reading: `Google 全部产品每月 ${(gNow.value / 1000).toFixed(1)} 千万亿 Token，一年 ${times(gNow.value / gYear.value)}；OpenRouter 一年 ${times(orLast.tokens / orYear.tokens)}`, verdict: '各窗口都在以每年数倍的速度涨，没有放缓迹象' },
+    { dim: 'OpenRouter', tab: 'openrouter', dir: '强劲', reading: `每周 ${(orLast.tokens / 1e12).toFixed(0)} 万亿 Token；中国开发商合计 ${orOrigin.china.toFixed(0)}%，美国闭源四家 ${orOrigin.usClosed.toFixed(0)}%`, verdict: '开发者渠道转向低价开源模型，闭源份额降到个位数但绝对量仍涨' },
+    { dim: 'Claude vs OpenAI', tab: 'rivals', dir: '分化', reading: `Ramp 企业支出份额 ${(snapshot.spendShare.anthropic.now * 100).toFixed(0)}% : ${(snapshot.spendShare.openai.now * 100).toFixed(0)}%；实付单价 4 周 ${pctSigned(snapshot.price.anthropic.change)} : ${pctSigned(snapshot.price.openai.change)}`, verdict: '企业与开发者偏向 Claude，OpenAI 降价更猛、收入停滞' },
     { dim: 'Token 价格', tab: 'price', dir: '下降', reading: `Ramp 同口径单价 ${pctSigned(implied, 1)}（${snapshot.weekEnding} 当周对比 4 周前）；Anthropic 降价使三季度收入少约 6 亿美元`, verdict: '实付单价快速下降，降价集中在 2026 年下半年' },
     { dim: '算力价格', tab: 'price', dir: '上涨', reading: `H100 新兴云租价 ${sd[0]?.date.slice(0, 7)} $${sd[0]?.value.toFixed(2)} → ${sd[sd.length - 1]?.date.slice(0, 7)} $${sd[sd.length - 1]?.value.toFixed(2)}`, verdict: 'GPU 供不应求，成本端没有跟着降' },
     { dim: '推理平台', tab: 'inference', dir: '加速', reading: `Fireworks 年化收入 ${yi(fw0.value)} → ${yi(fwNow.value)}美元（${fw0.date.slice(0, 7)} → ${fwNow.date.slice(0, 7)}）；Baseten 估值 ${btYear.date.slice(0, 7)} ${yi(btYear.postMoneyB!)} → ${btLast.date.slice(0, 7)} ${yi(btLast.postMoneyB!)}美元`, verdict: '开源模型 Token 增长最快，平台间暂无价格战' },
@@ -81,7 +85,7 @@ export default function OverviewTab({ snapshot, onNavigate }: { snapshot: Snapsh
       </section>
 
       <section className="ate-section" aria-labelledby="ate-signals">
-        <h2 id="ate-signals">八个维度的信号</h2>
+        <h2 id="ate-signals">十个维度的信号</h2>
         <div className="ate-table-wrap">
           <table className="ate-signal-table">
             <thead><tr><th>维度</th><th>最新读数</th><th>方向</th><th>判断</th></tr></thead>

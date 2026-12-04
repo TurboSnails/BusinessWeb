@@ -1,6 +1,6 @@
 # AI Token 与产业链页的数据维护
 
-页面：`/invest/ai-token-economics`（`src/pages/AiTokenEconomics.tsx`），2026-12-05 起分八个页签（地址参数 `?tab=`）：总览 `overview`、Token 用量 `usage`、价格 `price`、推理平台 `inference`（Fireworks、Baseten）、数据平台 `data`（Databricks、Snowflake）、AI 云 `cloud`、前沿实验室 `labs`、利润与跟踪 `margin`。各页签组件在 `src/features/ai-token-economics/tabs/`，页签 id 在 `tabIds.ts`。数据都在 `src/features/ai-token-economics/`。
+页面：`/invest/ai-token-economics`（`src/pages/AiTokenEconomics.tsx`），2026-12-05 起分十个页签（地址参数 `?tab=`）：总览 `overview`、Token 用量 `usage`、OpenRouter 开发者渠道 `openrouter`、Claude 与 OpenAI 对比 `rivals`（Ramp 逐日 / 月度数据在这里）、价格 `price`、推理平台 `inference`（Fireworks、Baseten）、数据平台 `data`（Databricks、Snowflake）、AI 云 `cloud`、前沿实验室 `labs`、利润与跟踪 `margin`。各页签组件在 `src/features/ai-token-economics/tabs/`，页签 id 在 `tabIds.ts`。数据都在 `src/features/ai-token-economics/`。
 
 ## 数据文件
 
@@ -47,7 +47,7 @@
 
 ## 产业链数据（industry.json）
 
-- 结构：`points`（实体 × 指标 × 日期 × 数值，`kind: "guidance"` 为指引，不进实际值走势）、`funding`（融资轮）、`pricing`（推理平台标价）、`commentary`（定性表述）。查询与换算在 `industry.ts`（同比、年化增速、Token 量折算为「万亿 / 月」、资本开支加总），测试 `industry.test.ts` 会检查每条都有 http 出处、日期合法、关键序列覆盖到最新季度。
+- 结构：`points`（实体 × 指标 × 日期 × 数值，`kind: "guidance"` 为指引，不进实际值走势）、`funding`（融资轮）、`pricing`（推理平台标价）、`commentary`（定性表述）。OpenRouter 的来源分组、各家绝对量、第一名轮换在 `openrouter.ts`（测试 `openrouter.test.ts`）；查询与换算在 `industry.ts`（同比、年化增速、Token 量折算为「万亿 / 月」、资本开支加总），测试 `industry.test.ts` 会检查每条都有 http 出处、日期合法、关键序列覆盖到最新季度。
 - 季度数据按**日历季度**记，`date` 为季末日；微软（财年截至 6 月）、Oracle（5 月）、Snowflake（1 月）、阿里巴巴（3 月）在 `period` / `note` 写原财年季度。Oracle 按季末月份对应，最新一季是截至 8 月的季度。
 - 页面上的增速、倍数、合计（积压订单合计、四大云资本开支同比、每百万 Token 收入等）都从数据算出；新增一季时追加 `points`，页面文字里的数字会跟着变。少数说明性文字写了具体年份与数（如「Oracle RPO 2025 年 8 月从 1,380 亿跳到 4,550 亿」），属于历史事实，不随更新变化。
 - 更新节奏：每季财报季（1 月底、4 月底、7 月底、10 月底；Oracle 在 3、6、9、12 月中；Snowflake 在 2、5、8、11 月底）后补一季；未上市公司在有新融资或公告时补。

@@ -138,7 +138,7 @@ export function aiShareOfSpendSeries(file = monthly): TsSeries[] {
 
 interface OrTotal { week: string; tokens: number; organic?: number; vintage: string }
 interface OrAuthors { week: string; vintage: string; tokens: Record<string, number> }
-interface OrFile { meta: { retrievedAt: string; sourceUrl: string }; totals: OrTotal[]; authors: OrAuthors[] }
+interface OrFile { meta: { retrievedAt: string; sourceUrl: string; api: string[]; archives: string[] }; totals: OrTotal[]; authors: OrAuthors[] }
 const openRouter = openRouterRaw as unknown as OrFile
 export const OPENROUTER_META = openRouter.meta
 export const OPENROUTER = openRouter

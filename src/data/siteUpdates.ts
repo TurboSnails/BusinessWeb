@@ -12,8 +12,8 @@ export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
     id: 'ai-token-industry-tabs-2026-12-05',
     date: '2026-12-05',
-    title: 'AI Token 页改成八个页签：加入 Fireworks / Baseten、Databricks / Snowflake、AI 云与前沿实验室，回答「AI 云增速还在不在」',
-    description: '原「AI 降价与利润」页扩成「AI Token 与产业链」，分总览、Token 用量、价格、推理平台、数据平台、AI 云、前沿实验室、利润与跟踪八个页签。总览先给五条结论和八个维度的信号表（点维度名跳到对应页签），再用一张对数刻度的「增速阶梯」把 Token 量、实验室、推理平台、数据平台、新兴云、三大云、资本开支的最新同比放在一起。AI 云页签有 AWS、Azure、Google Cloud、Oracle OCI、阿里云 2024 年起的逐季增速，CoreWeave、Nebius 收入，五家积压订单、四大云资本开支与 2026 年指引的上调过程，以及 AWS、Google Cloud 营业利润率。数据平台页签看 Snowflake 产品收入增速、留存率与被 AI 摊薄的毛利率，Databricks 年化收入与估值。推理平台页签看 Fireworks 年化收入与日处理量（推算每百万 Token 只收约 7 美分）、Baseten 估值、两家同模型标价和 GPU 租价。Token 用量页签把 Google、豆包、OpenAI、Fireworks、OpenRouter 的处理量统一折算成每月画在一张图上。前沿实验室页签补上 OpenAI 年化收入 9–11 月停在约 500 亿美元、Anthropic 环比增速回落、两家利润与算力承诺；利润页签用最新数据逐条核对「危险组合」。公司数字都附出处链接。',
+    title: 'AI Token 页改成十个页签：加入 Fireworks / Baseten、Databricks / Snowflake、AI 云与前沿实验室，OpenRouter 与「Claude 与 OpenAI」各自成页，回答「AI 云增速还在不在」',
+    description: '原「AI 降价与利润」页扩成「AI Token 与产业链」，分总览、Token 用量、OpenRouter、Claude 与 OpenAI、价格、推理平台、数据平台、AI 云、前沿实验室、利润与跟踪十个页签。OpenRouter 页签看每周 Token、按来源分组的份额（美国闭源四家从七成多降到一成多、中国开发商升到六成多）、各家绝对量（份额下降但用量仍涨）和每周第一名的轮换；「Claude 与 OpenAI」页签把 Ramp 企业样本的逐日用量、单价、份额与月度采用率，和两家的收入结构、编程产品（Claude Code、Codex）、消费端数字放在一起对比。总览先给五条结论和十个维度的信号表（点维度名跳到对应页签），再用一张对数刻度的「增速阶梯」把 Token 量、实验室、推理平台、数据平台、新兴云、三大云、资本开支的最新同比放在一起。AI 云页签有 AWS、Azure、Google Cloud、Oracle OCI、阿里云 2024 年起的逐季增速，CoreWeave、Nebius 收入，五家积压订单、四大云资本开支与 2026 年指引的上调过程，以及 AWS、Google Cloud 营业利润率。数据平台页签看 Snowflake 产品收入增速、留存率与被 AI 摊薄的毛利率，Databricks 年化收入与估值。推理平台页签看 Fireworks 年化收入与日处理量（推算每百万 Token 只收约 7 美分）、Baseten 估值、两家同模型标价和 GPU 租价。Token 用量页签把 Google、豆包、OpenAI、Fireworks、OpenRouter 的处理量统一折算成每月画在一张图上。前沿实验室页签补上 OpenAI 年化收入 9–11 月停在约 500 亿美元、Anthropic 环比增速回落、两家利润与算力承诺；利润页签用最新数据逐条核对「危险组合」。公司数字都附出处链接。',
     href: '/invest/ai-token-economics',
   },
   {

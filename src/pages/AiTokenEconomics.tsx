@@ -4,6 +4,8 @@ import { useUrlTab } from '../hooks/useUrlTab'
 import { useLatestSnapshot } from '../features/ai-token-economics/useLatestSnapshot'
 import OverviewTab from '../features/ai-token-economics/tabs/OverviewTab'
 import UsageTab from '../features/ai-token-economics/tabs/UsageTab'
+import OpenRouterTab from '../features/ai-token-economics/tabs/OpenRouterTab'
+import RivalsTab from '../features/ai-token-economics/tabs/RivalsTab'
 import PriceTab from '../features/ai-token-economics/tabs/PriceTab'
 import InferenceTab from '../features/ai-token-economics/tabs/InferenceTab'
 import DataPlatformTab from '../features/ai-token-economics/tabs/DataPlatformTab'
@@ -17,6 +19,8 @@ import '../styles/ai-token-economics.css'
 const TAB_ITEMS: TabItem<AteTab>[] = [
   { id: 'overview', label: '总览' },
   { id: 'usage', label: 'Token 用量', group: '需求' },
+  { id: 'openrouter', label: 'OpenRouter 开发者渠道', shortLabel: 'OpenRouter', group: '需求' },
+  { id: 'rivals', label: 'Claude 与 OpenAI 对比', shortLabel: 'Claude vs OpenAI', group: '需求' },
   { id: 'price', label: '价格', group: '需求' },
   { id: 'inference', label: '推理平台 · Fireworks / Baseten', shortLabel: '推理平台', group: '产业链' },
   { id: 'data', label: '数据平台 · Databricks / Snowflake', shortLabel: '数据平台', group: '产业链' },
@@ -42,7 +46,9 @@ export default function AiTokenEconomics(): JSX.Element {
 
       <div className="ate-tabpanel" role="tabpanel" aria-label={TAB_ITEMS.find(t => t.id === tab)?.label}>
         {tab === 'overview' && <OverviewTab snapshot={snapshot} onNavigate={setTab} />}
-        {tab === 'usage' && <UsageTab history={history} />}
+        {tab === 'usage' && <UsageTab onNavigate={setTab} />}
+        {tab === 'openrouter' && <OpenRouterTab />}
+        {tab === 'rivals' && <RivalsTab snapshot={snapshot} history={history} />}
         {tab === 'price' && <PriceTab snapshot={snapshot} saved={saved} history={history} state={state} refresh={() => { void refresh() }} />}
         {tab === 'inference' && <InferenceTab />}
         {tab === 'data' && <DataPlatformTab />}

@@ -1,9 +1,8 @@
 import React, { useMemo } from 'react'
 import TimeSeriesChart from '../TimeSeriesChart'
-import TimeSeriesSection from '../TimeSeriesSection'
 import { OPENROUTER } from '../series'
 import { INDUSTRY_POINTS, latestOf, pointsOf, toTrillionPerMonth, tokenVolumeSeries, yearMultiple } from '../industry'
-import type { Snapshot } from '../data'
+import type { AteTab } from '../tabIds'
 import { Kpis, SourceDetails, times } from '../parts'
 
 /** 万亿 / 月 → 读数 */
@@ -22,7 +21,7 @@ const USER_ROWS: Array<{ entity: string; metric: string; label: string }> = [
   { entity: 'Microsoft', metric: 'Foundry 客户', label: 'Microsoft Foundry 客户' },
 ]
 
-export default function UsageTab({ history }: { history: Snapshot[] }): JSX.Element {
+export default function UsageTab({ onNavigate }: { onNavigate: (tab: AteTab) => void }): JSX.Element {
   const volume = useMemo(() => tokenVolumeSeries(OPENROUTER.totals), [])
   const g = pointsOf('Google', '每月处理 token（全部产品）')
   const gm12 = yearMultiple('Google', '每月处理 token（全部产品）')!, gNow = gm12.to, gYear = gm12.from, g0 = g[0]
@@ -72,7 +71,13 @@ export default function UsageTab({ history }: { history: Snapshot[] }): JSX.Elem
         <p className="ate-note">微软 2026 年 10 月起不再更新 Copilot 席位总数，也不再公布季度 Token 总量（最后一次是 2025 财年 Foundry 处理 500 万亿 Token），改为公布 Foundry 客户数（超过 12 万家）与“Foundry 收入同比三倍以上”。Codex 周活、ChatGPT 付费订阅为二手报道。</p>
       </section>
 
-      <TimeSeriesSection snapshots={history} groups={['ramp', 'adoption', 'openrouter']} heading="企业与开发者样本：Ramp 与 OpenRouter 的连续数据" />
+      <div className="ate-callout">
+        <h3>两个连续样本另外成页</h3>
+        <ul>
+          <li><button type="button" className="ate-linkbtn" onClick={() => onNavigate('openrouter')}>OpenRouter 开发者渠道</button>：每周 Token、各开发商份额、中国与美国模型怎么分，2024 年起逐周。</li>
+          <li><button type="button" className="ate-linkbtn" onClick={() => onNavigate('rivals')}>Claude 与 OpenAI 对比</button>：Ramp 企业样本的逐日用量、花费、单价与份额，月度企业采用率，以及两家的产品与收入结构。</li>
+        </ul>
+      </div>
       <SourceDetails entities={['Google', '豆包', 'OpenAI', 'Microsoft', 'ChatGPT', 'Gemini', 'Meta AI', '千问', 'Grok', 'Codex']} />
     </>
   )
