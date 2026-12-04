@@ -46,6 +46,8 @@ export interface LimitdownForwardFile {
   since?: string
   readings: LimitdownReading[]
   missing: string[]
+  /** 东财快照取不到、当天改用新浪快照的日子（CLARIFY-4）；只出现过东财时没有这个字段 */
+  readingSources?: Record<string, string>
   state: { asOf: string | null; exposureNext: number; exposureAfter: number; lastTrigger: string | null; halfDaysLeft: number }
   summary: (Stats & { from: string; closedEvents: number }) | null
   current: Gates | null
@@ -91,7 +93,7 @@ export default function LimitdownForwardRecord(): JSX.Element {
   if (state.kind === 'error') {
     return <LoadError testId="lab-limitdown-forward-error" reason="L-087 前推记录暂时取不到，请稍后重试。" detail={state.message} onRetry={retry} />
   }
-  const { readings, missing, events, summary, current, decision, state: pos } = state.data
+  const { readings, missing, events, summary, current, decision, state: pos, readingSources } = state.data
   const latest = readings.at(-1)
   const closed = events.filter(e => e.status === 'closed')
 
@@ -99,7 +101,7 @@ export default function LimitdownForwardRecord(): JSX.Element {
     <div data-testid="lab-limitdown-forward">
       <p className="ss-p" data-testid="lab-limitdown-forward-latest">
         {latest
-          ? <>最新读数 {latest[0]}：跌停占比 <strong>{fmtPct(latest[1], 2)}</strong>（样本 {latest[3]} 只中 {latest[2]} 只跌停{latest[5] != null ? `，东财跌停池旁证 ${latest[5]} 只` : ''}），{latest[4] ? <strong>触发</strong> : '未触发'}（门槛 5%）。</>
+          ? <>最新读数 {latest[0]}：跌停占比 <strong>{fmtPct(latest[1], 2)}</strong>（样本 {latest[3]} 只中 {latest[2]} 只跌停{latest[5] != null ? `，东财跌停池旁证 ${latest[5]} 只` : ''}），{latest[4] ? <strong>触发</strong> : '未触发'}（门槛 5%）{readingSources?.[latest[0]] === 'sina' ? '。当日东财快照在境外取不到，改用新浪全市场行情，规则不变' : ''}。</>
           : `${FORWARD_START} 起每个 A 股交易日收盘后记录一行，目前还没有读数。`}
       </p>
       <p className="ss-p" data-testid="lab-limitdown-forward-position">

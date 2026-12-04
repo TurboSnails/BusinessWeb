@@ -112,6 +112,8 @@ const limitdownSpec = ledgerSpec({
     src('eastmoney-push2ex-dtpool', 'https://push2ex.eastmoney.com/getTopicDTPool', fetched(b)),
     src('eastmoney-push2his-kline', 'https://push2his.eastmoney.com/api/qt/stock/kline/get', fetched(b)),
     src('csindex-H00300', 'https://www.csindex.com.cn/csindex-home/perf/index-perf', fetched(b)),
+    // CLARIFY-4：东财快照取不到的日子改用新浪全市场行情
+    ...(b?.readingSources && Object.keys(b.readingSources).length ? [src('sina-hq-node', 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData', fetched(b))] : []),
   ],
 })
 

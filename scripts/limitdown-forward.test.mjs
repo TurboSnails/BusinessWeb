@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import {
-  CASH, COST, DECISION_EVENTS, buildRecord, computeDay, derive, frozenViolations, gates, isSt, limitRatio, listedDays, secondReading,
-  parseCsindex, parseDtPool, parseKlineDates, roundPrice, snapshotDate,
+  CASH, COST, DECISION_EVENTS, buildRecord, computeDay, derive, fetchSinaAll, frozenViolations, gates, isSt, limitRatio, listedDays,
+  listingFromArchive, mapSinaRows, parseCsindex, parseDtPool, parseKlineDates, poolCheck, roundPrice, secondReading, sinaSnapshot,
+  sinaWindow, snapshotDate, takeSnapshot, verifySinaDate,
 } from './lib/limitdown-forward.mjs'
+import { readRawArchive } from './lib/raw-archive.mjs'
 
 function weekdays(from, count) {
   const out = []
@@ -240,3 +243,202 @@ test('computeDay 额外给出样本股代码，读数字段不变', () => {
   assert.ok(day.downCodes.every((c) => day.eligibleCodes.includes(c)))
 })
 
+
+// ---------------------------------------------------------------- CLARIFY-4：东财取不到时改用新浪全市场快照
+
+/** n 只新浪行（昨收 10 元），down 只收在跌停价 9.00；代码 600000 起 */
+function sinaMarket({ n = 3200, down = 0, tick = '15:00:03', extra = [] } = {}) {
+  const rows = []
+  for (let i = 0; i < n; i++) {
+    const code = String(600000 + i)
+    if (extra.some((e) => e.code === code)) continue // 让位给 extra 里的同代码行（大盘股 600519）
+    rows.push({ symbol: `sh${code}`, code, name: `股${i}`, trade: i < down ? '9.000' : '10.100', settlement: '10.000', amount: 1e7, ticktime: tick })
+  }
+  return [...rows, ...extra]
+}
+const listingOf = (rows, f26 = 20100104) => new Map(rows.map((r) => [r.code, f26]))
+/** 假新浪接口：按 URL 返回总数或分页 */
+function fakeSina(rows, { count = rows.length, countAfter = count, dropPage = null, dupPage = null } = {}) {
+  let countCalls = 0
+  const calls = []
+  const get = async (kind, url) => {
+    calls.push(kind)
+    if (kind === 'count') {
+      countCalls += 1
+      if (count === 'unavailable') return { __ERROR: 3, __ERRORMSG: 'Service not found' }
+      return String(countCalls === 1 ? count : countAfter)
+    }
+    const page = Number(new URL(url).searchParams.get('page'))
+    if (page === dropPage) return []
+    const start = (dupPage === page ? page - 2 : page - 1) * 100
+    return rows.slice(start, start + 100)
+  }
+  return { get, calls }
+}
+const SINA_DATE = '2026-12-04' // 周五
+const SINA_NOW = new Date('2026-12-04T13:00:00Z') // 北京 21:00
+const dailyOk = (rows, date = SINA_DATE) => async (symbol) => {
+  if (symbol === 'sh000300') return { day: date, close: 4000 }
+  const r = rows.find((x) => x.symbol === symbol)
+  if (!r) throw new Error('无')
+  return { day: date, close: Number(r.trade) }
+}
+const anchorRows = [
+  { symbol: 'sh600519', code: '600519', name: '贵州茅台', trade: '1513.000', settlement: '1485.000', amount: 1e9, ticktime: '15:00:02' },
+  { symbol: 'sz000001', code: '000001', name: '平安银行', trade: '12.110', settlement: '12.160', amount: 1e9, ticktime: '15:00:02' },
+  { symbol: 'sz300750', code: '300750', name: '宁德时代', trade: '300.000', settlement: '301.000', amount: 1e9, ticktime: '15:00:02' },
+]
+
+test('fetchSinaAll：页数取完、代码不重复、总数前后一致才算完整', async () => {
+  const rows = sinaMarket({ n: 4250 })
+  const ok = fakeSina(rows)
+  assert.equal((await fetchSinaAll({ get: ok.get })).length, 4250)
+  assert.deepEqual([ok.calls[0], ok.calls.at(-1), ok.calls.filter((k) => k === 'page').length], ['count', 'count', 43])
+  await assert.rejects(fetchSinaAll({ get: fakeSina(rows, { count: 4300 }).get }), /为空|不完整/)
+  await assert.rejects(fetchSinaAll({ get: fakeSina(rows, { dropPage: 20 }).get }), /为空/)
+  await assert.rejects(fetchSinaAll({ get: fakeSina(rows, { dupPage: 20 }).get }), /重复/)
+  await assert.rejects(fetchSinaAll({ get: fakeSina(rows, { countAfter: 4251 }).get }), /变化/)
+  await assert.rejects(fetchSinaAll({ get: fakeSina(sinaMarket({ n: 3000 })).get }), /只数异常/)
+  // 总数接口不可用：翻页到空页为止
+  assert.equal((await fetchSinaAll({ get: fakeSina(rows, { count: 'unavailable' }).get })).length, 4250)
+  await assert.rejects(fetchSinaAll({ get: fakeSina(sinaMarket({ n: 3000 }), { count: 'unavailable' }).get }), /只有 3000 行/)
+})
+
+test('mapSinaRows：字段映射；不在 12-02 留档里的代码按之后上市排除出样本', () => {
+  const cal = weekdays('2026-08-03', 90)
+  const date = cal.at(-1)
+  const rows = sinaMarket({ n: 100, down: 2, extra: [{ symbol: 'bj920999', code: '920999', name: '新股', trade: '7.00', settlement: '10.00', amount: 1e6, ticktime: '15:30:01' }] })
+  const listing = listingOf(rows.slice(0, 100))
+  listing.set('600005', '-') // 东财 f26 缺失：按老股处理（与东财口径相同）
+  const mapped = mapSinaRows(rows, date, listing)
+  assert.deepEqual(mapped[0], { f12: '600000', f14: '股0', f2: 9, f18: 10, f6: 1e7, f26: 20100104, f124: Date.parse(`${date}T15:00:03+08:00`) / 1000 })
+  assert.equal(mapped[5].f26, '-')
+  assert.deepEqual([mapped.at(-1).f26, mapped.at(-1).listingInferred], [Number(date.replaceAll('-', '')), true])
+  const day = computeDay(mapped, date, cal)
+  assert.equal(day.eligible, 100) // 920999 跌 30% 但不在留档里：不进样本
+  assert.deepEqual(day.downCodes, ['600000', '600001'])
+  assert.equal(mapSinaRows([{ code: '600000', trade: '10', settlement: '10', amount: 1, ticktime: '' }], date, listing)[0].f124, null)
+})
+
+test('sinaWindow：t 日 15:30 之后、下一交易日 09:15 之前才记', () => {
+  const w = (iso, next = '2026-12-07') => sinaWindow({ date: SINA_DATE, now: new Date(iso), nextTradingDay: next }).ok
+  assert.equal(w('2026-12-04T07:29:00Z'), false) // 北京 15:29
+  assert.equal(w('2026-12-04T07:30:00Z'), true)
+  assert.equal(w('2026-12-05T10:00:00Z'), true) // 周六
+  assert.equal(w('2026-12-07T01:14:00Z'), true) // 周一 09:14
+  assert.equal(w('2026-12-07T01:15:00Z'), false) // 周一 09:15
+  assert.match(sinaWindow({ date: SINA_DATE, now: new Date('2026-12-07T02:00:00Z'), nextTradingDay: '2026-12-07' }).reason, /窗口已关/)
+})
+
+test('verifySinaDate：沪深 300 日线是当天、大盘股收盘与快照一致（至少 2 只）', () => {
+  const sinaRows = [...anchorRows]
+  const anchors = anchorRows.map((r) => ({ symbol: r.symbol, day: SINA_DATE, close: Number(r.trade) }))
+  assert.equal(verifySinaDate({ date: SINA_DATE, index: { day: SINA_DATE }, anchors, sinaRows }).ok, true)
+  assert.equal(verifySinaDate({ date: SINA_DATE, index: { day: '2026-12-03' }, anchors, sinaRows }).ok, false)
+  assert.equal(verifySinaDate({ date: SINA_DATE, index: null, anchors, sinaRows }).ok, false)
+  // 快照没更新（现价还是前一天）：大盘股收盘对不上
+  const stale = anchors.map((a, i) => (i ? { ...a, close: a.close + 1 } : a))
+  assert.deepEqual(verifySinaDate({ date: SINA_DATE, index: { day: SINA_DATE }, anchors: stale, sinaRows }).ok, false)
+  assert.equal(verifySinaDate({ date: SINA_DATE, index: { day: SINA_DATE }, anchors: [anchors[0], null, anchors[2]], sinaRows }).ok, true)
+})
+
+test('takeSnapshot：东财失败 → 新浪成功，得到读数并标 sina', async () => {
+  const sinaRows = sinaMarket({ n: 4300, down: 200, extra: anchorRows })
+  let emCalls = 0
+  const taken = await takeSnapshot({
+    closedDay: SINA_DATE,
+    fetchEm: async () => { emCalls += 1; throw new Error('HTTP 502') },
+    fallback: () => sinaSnapshot({
+      date: SINA_DATE, now: SINA_NOW, nextTradingDay: '2026-12-07', listing: listingOf(sinaRows),
+      fetchRows: () => fetchSinaAll({ get: fakeSina(sinaRows).get }), daily: dailyOk(sinaRows),
+    }),
+  })
+  assert.equal(emCalls, 1)
+  assert.equal(taken.source, 'sina')
+  assert.equal(taken.snapshot.source, 'sina')
+  assert.deepEqual(taken.detail.anchorsMatched, ['sh600519', 'sz000001', 'sz300750'])
+  const previous = { readings: [['2026-12-02', 0, 0, 5350, 0, 0]], missing: ['2026-12-01'], closes: [] }
+  const { record, newlyMissing } = buildRecord({ previous, calendar: CAL, snapshot: taken.snapshot, dtPool: ['600000'], closes: new Map(), closedDay: SINA_DATE, generatedAt: 'x' })
+  assert.deepEqual(newlyMissing, ['2026-12-03'])
+  assert.deepEqual(record.readings.at(-1), [SINA_DATE, round6(200 / 4302), 200, 4302, 0, 1])
+  assert.deepEqual(record.readingSources, { [SINA_DATE]: 'sina' })
+  assert.match(record.readingSourcesNote, /新浪/)
+  assert.deepEqual(frozenViolations(previous, record), [])
+})
+const round6 = (x) => Math.round(x * 1e6) / 1e6
+
+test('takeSnapshot：东财取到时不调新浪，产物与以前逐字节相同（不出现 readingSources）', async () => {
+  const day = '2026-12-01'
+  let fallbackCalls = 0
+  const taken = await takeSnapshot({ closedDay: day, fetchEm: async () => market(day, { down: 200 }), fallback: async () => { fallbackCalls += 1 } })
+  assert.equal(fallbackCalls, 0)
+  assert.deepEqual(Object.keys(taken.snapshot), ['date', 'rows'])
+  const args = { previous: null, calendar: CAL, dtPool: null, closes: new Map([[day, 100]]), closedDay: day, generatedAt: 'g' }
+  const now = buildRecord({ ...args, snapshot: taken.snapshot }).record
+  const before = buildRecord({ ...args, snapshot: { date: day, rows: market(day, { down: 200 }) } }).record
+  assert.equal(JSON.stringify(now), JSON.stringify(before))
+  assert.ok(!('readingSources' in now) && !('readingSourcesNote' in now))
+  // 东财取到但不是当天收盘：照旧不记，也不改用新浪
+  const stale = await takeSnapshot({ closedDay: '2026-12-02', fetchEm: async () => market(day), fallback: async () => { fallbackCalls += 1 } })
+  assert.equal(stale.snapshot, null)
+  assert.match(stale.note, /不是 2026-12-02/)
+  assert.equal(fallbackCalls, 0)
+  // 以前用新浪记过的来源会一直带着
+  const withSina = { ...now, readingSources: { '2026-11-30': 'sina' } }
+  assert.deepEqual(buildRecord({ ...args, previous: withSina, snapshot: null }).record.readingSources, { '2026-11-30': 'sina' })
+})
+
+test('takeSnapshot：新浪分页不完整 → 抛错不记；窗口外 → 不抓、不记', async () => {
+  const sinaRows = sinaMarket({ n: 4300, extra: anchorRows })
+  const base = { date: SINA_DATE, now: SINA_NOW, nextTradingDay: '2026-12-07', listing: listingOf(sinaRows), daily: dailyOk(sinaRows) }
+  await assert.rejects(takeSnapshot({
+    closedDay: SINA_DATE, fetchEm: async () => { throw new Error('HTTP 502') },
+    fallback: () => sinaSnapshot({ ...base, fetchRows: () => fetchSinaAll({ get: fakeSina(sinaRows, { dropPage: 7 }).get }) }),
+  }), /东财全市场快照取不到（HTTP 502）；新浪全市场快照也不可用（新浪第 7 页为空/)
+  let fetched = 0
+  const late = await takeSnapshot({
+    closedDay: SINA_DATE, fetchEm: async () => { throw new Error('HTTP 502') },
+    fallback: () => sinaSnapshot({ ...base, now: new Date('2026-12-07T01:20:00Z'), fetchRows: async () => { fetched += 1; return sinaRows } }),
+  })
+  assert.equal(late.snapshot, null)
+  assert.equal(fetched, 0)
+  assert.match(late.note, /窗口已关/)
+  // 日期核对不过（沪深 300 日线还停在前一天）：不记
+  const notYet = await sinaSnapshot({ ...base, fetchRows: async () => sinaRows, daily: dailyOk(sinaRows, '2026-12-03') })
+  assert.equal(notYet.snapshot, null)
+  assert.match(notYet.reason, /沪深 300 日线最后一天是 2026-12-03/)
+  // 行情时间不在收盘后（盘中数据）：不记
+  const intraday = sinaMarket({ tick: '14:30:00', extra: anchorRows })
+  assert.equal((await sinaSnapshot({ ...base, fetchRows: async () => intraday, daily: dailyOk(intraday) })).snapshot, null)
+})
+
+test('listingFromArchive：只认 2026-12-02 完整的东财快照留档', () => {
+  const page = (diff, total) => ({ url: 'https://push2delay.eastmoney.com/api/qt/clist/get?pn=1', body: { data: { total, diff } } })
+  const ar = { date: '2026-12-02', responses: [page([{ f12: '600000', f26: 19991110 }], 2), page([{ f12: '000001', f26: 19910403 }], 2), { url: 'https://push2ex.eastmoney.com/x', body: {} }] }
+  assert.deepEqual([...listingFromArchive(ar)], [['600000', 19991110], ['000001', 19910403]])
+  assert.throws(() => listingFromArchive({ ...ar, date: '2026-12-03' }), /不是 2026-12-02/)
+  assert.throws(() => listingFromArchive({ ...ar, responses: ar.responses.slice(1) }), /不完整/)
+  // 仓库里的冻结留档本身完整
+  const real = listingFromArchive(readRawArchive(fileURLToPath(new URL('../data-raw/limitdown-forward/raw/2026-12-02.json.gz', import.meta.url))))
+  assert.ok(real.size > 5000)
+})
+
+test('poolCheck：主读数来自新浪时对照东财跌停池旁证（与样本取交集）', () => {
+  const day = { down: 3, eligible: 100, downCodes: ['600000', '600001', '600002'], eligibleCodes: Array.from({ length: 100 }, (_, i) => String(600000 + i)) }
+  const same = poolCheck(day, ['600000', '600001', '600002', '688999'])
+  assert.deepEqual([same.dtpool.down, same.diff, same.alert], [3, 0, false])
+  const off = poolCheck(day, ['600000', ...Array.from({ length: 6 }, (_, i) => String(600050 + i))])
+  assert.deepEqual([off.dtpool.down, off.diff, off.alert, off.onlySina, off.onlyPool.length], [7, 4, true, ['600001', '600002'], 6])
+})
+
+test('frozenViolations：读数来源同样只追加', () => {
+  const prev = { readings: [['2026-12-02', 0, 0, 5350, 0, 0], ['2026-12-04', 0, 0, 5300, 0, 0]], missing: [], closes: [], readingSources: { '2026-12-04': 'sina' } }
+  const ok = { ...prev, readings: [...prev.readings, ['2026-12-07', 0, 0, 5300, 0, 0]], readingSources: { '2026-12-04': 'sina', '2026-12-07': 'sina' } }
+  assert.deepEqual(frozenViolations(prev, ok), [])
+  assert.deepEqual(frozenViolations(prev, { ...prev, readingSources: { '2026-12-04': 'eastmoney' } }), ['读数来源 2026-12-04'])
+  assert.deepEqual(frozenViolations(prev, { ...prev, readingSources: undefined }), ['读数来源 2026-12-04'])
+  assert.deepEqual(frozenViolations(prev, { ...prev, readingSources: { ...prev.readingSources, '2026-12-02': 'sina' } }), ['读数来源 2026-12-02'])
+  const tampered = structuredClone(prev)
+  tampered.readings[1][2] = 999
+  assert.deepEqual(frozenViolations(prev, tampered), ['读数 2026-12-04'])
+})

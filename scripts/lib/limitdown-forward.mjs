@@ -144,16 +144,199 @@ export function secondReading(day, sinaRows) {
   }
 }
 
+// ---------------------------------------------------------------- CLARIFY-4：东财快照取不到时改用新浪全市场快照
+// 只在东财 clist 快照（两个 host、按现有重试）都取不到时才用；东财能取到时什么都不变。
+// 新浪行映射成东财字段后交给同一个 computeDay，样本、规则、门槛、触发、记账全部不变。
+
+export const SINA_NODE = 'https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center'
+export const SINA_PAGE = 100
+export const SINA_MAX_PAGES = 200
+/** 上市日来源：2026-12-02 东财全市场快照原始留档（冻结证据文件，只读） */
+export const LISTING_ARCHIVE_DATE = '2026-12-02'
+/** 用来确认新浪快照确实是当天收盘的三只大盘股（日线最后一天是快照日、收盘与快照现价一致；至少 2 只对上） */
+export const SINA_ANCHORS = ['sh600519', 'sz000001', 'sz300750']
+export const SINA_ANCHORS_MIN = 2
+
+export const sinaCountUrl = (node = 'hs_a') => `${SINA_NODE}.getHQNodeStockCount?node=${node}`
+export const sinaPageUrl = (page, node = 'hs_a') => `${SINA_NODE}.getHQNodeData?${new URLSearchParams({ page: String(page), num: String(SINA_PAGE), sort: 'symbol', asc: '1', node, symbol: '', _s_r_a: 'page' })}`
+
+/**
+ * 新浪沪深京 A 股全市场行情（hs_a，含北交所 bj92xxxx），按代码升序每页 100 行。
+ * 先取总数（getHQNodeStockCount），页数取完、代码不重复、取完后再读一次总数仍一致才算完整；
+ * 总数接口不可用时翻页到空页为止（仍要求代码不重复）。不完整就抛错（本次不记）。
+ * get(kind, url) 由调用方给出（kind 为 'count' 或 'page'，用于留档标签）。
+ */
+export async function fetchSinaAll({ get, sleep = async () => {} }) {
+  const readCount = async () => {
+    try {
+      const n = Number(await get('count', sinaCountUrl()))
+      return Number.isInteger(n) && n > 0 ? n : null
+    } catch {
+      return null
+    }
+  }
+  const total = await readCount()
+  if (total !== null && total <= 4000) throw new Error(`新浪全市场只数异常（${total}）`)
+  const rows = []
+  const pages = total !== null ? Math.ceil(total / SINA_PAGE) : SINA_MAX_PAGES
+  for (let page = 1; page <= pages; page++) {
+    if (page > 1) await sleep(150)
+    const body = await get('page', sinaPageUrl(page))
+    if (!Array.isArray(body)) throw new Error(`新浪第 ${page} 页结构异常`)
+    if (total === null && body.length === 0) break
+    if (total !== null && body.length === 0) throw new Error(`新浪第 ${page} 页为空（总数 ${total}）`)
+    if (body.length > SINA_PAGE) throw new Error(`新浪第 ${page} 页超过 ${SINA_PAGE} 行`)
+    rows.push(...body)
+    if (total === null && page === SINA_MAX_PAGES) throw new Error(`新浪翻到第 ${SINA_MAX_PAGES} 页仍未结束`)
+  }
+  const codes = rows.map((r) => String(r?.code ?? ''))
+  if (codes.some((c) => !/^\d{6}$/.test(c))) throw new Error('新浪快照有代码异常的行')
+  if (new Set(codes).size !== rows.length) throw new Error('新浪快照代码重复')
+  if (total !== null) {
+    if (rows.length !== total) throw new Error(`新浪快照不完整（${rows.length}/${total}）`)
+    const after = await readCount()
+    if (after !== null && after !== total) throw new Error(`新浪全市场只数在分页过程中变化（${total} → ${after}）`)
+  } else if (rows.length <= 4000) {
+    throw new Error(`新浪快照只有 ${rows.length} 行`)
+  }
+  return rows
+}
+
+/** 2026-12-02 东财原始留档 → Map(代码 → f26 上市日)；留档不完整（总数不一致、代码重复）时抛错 */
+export function listingFromArchive(archive) {
+  if (archive?.date !== LISTING_ARCHIVE_DATE || !Array.isArray(archive?.responses)) throw new Error(`上市日留档不是 ${LISTING_ARCHIVE_DATE} 的东财快照`)
+  const pages = archive.responses.filter((r) => String(r?.url ?? '').includes('/api/qt/clist/get'))
+  const totals = new Set(pages.map((r) => r?.body?.data?.total))
+  const rows = pages.flatMap((r) => r?.body?.data?.diff ?? [])
+  const [total] = totals
+  if (totals.size !== 1 || rows.length !== total || new Set(rows.map((r) => String(r.f12))).size !== total) throw new Error('上市日留档的全市场快照不完整')
+  return new Map(rows.map((r) => [String(r.f12), r.f26]))
+}
+
+const compactDay = (date) => Number(date.replaceAll('-', ''))
+
+/**
+ * 新浪行 → 东财字段：f12 ← code，f14 ← name，f2 ← trade，f18 ← settlement（除权日为除权参考价），f6 ← amount，
+ * f26 ← 2026-12-02 东财留档的上市日；f124 ← 快照日 + ticktime（北京时间，新浪只给时分秒）。
+ * 不在留档里的代码视为 2026-12-02 之后上市：f26 记成快照日本身（上市第 1 天，不满 60 个交易日，排除出样本），
+ * 并标 listingInferred。
+ */
+export function mapSinaRows(sinaRows, date, listing) {
+  return (sinaRows ?? []).map((r) => {
+    const code = String(r?.code ?? '')
+    const known = listing.has(code)
+    const tick = String(r?.ticktime ?? '')
+    const f124 = /^\d{2}:\d{2}:\d{2}$/.test(tick) ? Date.parse(`${date}T${tick}+08:00`) / 1000 : null
+    return {
+      f12: code, f14: r?.name ?? null, f2: num(r?.trade), f18: num(r?.settlement), f6: num(r?.amount),
+      f26: known ? listing.get(code) : compactDay(date), f124, ...(known ? {} : { listingInferred: true }),
+    }
+  })
+}
+
+/**
+ * 新浪快照的日期窗口：date（运行时刻之前最近一个已收盘交易日）15:30 北京时间之后、下一交易日 09:15 之前才记。
+ * nextTradingDay 为 date 之后的第一个交易日。
+ */
+export function sinaWindow({ date, now, nextTradingDay }) {
+  const t = now.getTime()
+  const open = Date.parse(`${date}T15:30:00+08:00`)
+  const close = Date.parse(`${nextTradingDay}T09:15:00+08:00`)
+  if (t < open) return { ok: false, reason: `还没到 ${date} 15:30（北京时间）` }
+  if (t >= close) return { ok: false, reason: `已过下一交易日 ${nextTradingDay} 09:15（北京时间），${date} 的收盘快照窗口已关` }
+  return { ok: true }
+}
+
+/**
+ * 确认新浪快照是 date 的收盘：沪深 300 日线（新浪或腾讯）最后一天是 date；
+ * 三只大盘股的日线最后一天是 date、收盘与快照现价相同（至少 2 只对上）。
+ * index：{ day } 或 null；anchors：[{ symbol, day, close }]（取不到的为 null）；sinaRows：新浪原始行。
+ */
+export function verifySinaDate({ date, index, anchors, sinaRows }) {
+  const reasons = []
+  if (index?.day !== date) reasons.push(`沪深 300 日线最后一天是 ${index?.day ?? '取不到'}，不是 ${date}`)
+  const trade = new Map((sinaRows ?? []).map((r) => [String(r?.symbol ?? ''), num(r?.trade)]))
+  const matched = (anchors ?? []).filter((a) => a && a.day === date && trade.get(a.symbol) > 0 && Math.abs(num(a.close) - trade.get(a.symbol)) < 0.005)
+  if (matched.length < SINA_ANCHORS_MIN) reasons.push(`大盘股日线与快照现价只对上 ${matched.length} 只（至少 ${SINA_ANCHORS_MIN} 只）`)
+  return { ok: reasons.length === 0, reasons, anchorsMatched: matched.map((a) => a.symbol) }
+}
+
+/**
+ * 新浪全市场快照（CLARIFY-4）。返回 { snapshot: { date, rows, source: 'sina' }, unknownListing, anchorsMatched } 或 { snapshot: null, reason }。
+ * 新浪分页不完整时抛错（本次不记）。I/O 由调用方注入：
+ * fetchRows() → 新浪原始行；daily(symbol) → { day, close }；listing：上市日 Map；nextTradingDay：date 的下一交易日。
+ */
+export async function sinaSnapshot({ date, now, nextTradingDay, listing, fetchRows, daily }) {
+  const window = sinaWindow({ date, now, nextTradingDay })
+  if (!window.ok) return { snapshot: null, reason: window.reason }
+  const sinaRows = await fetchRows()
+  const settle = async (symbol) => { try { return { symbol, ...(await daily(symbol)) } } catch { return null } }
+  const [index, ...anchors] = await Promise.all([settle('sh000300'), ...SINA_ANCHORS.map(settle)])
+  const check = verifySinaDate({ date, index, anchors, sinaRows })
+  if (!check.ok) return { snapshot: null, reason: check.reasons.join('；') }
+  const rows = mapSinaRows(sinaRows, date, listing)
+  const seen = snapshotDate(rows)
+  if (seen !== date) return { snapshot: null, reason: `新浪快照行情时间九成以上不在 ${date} 15:00 以后` }
+  return { snapshot: { date, rows, source: 'sina' }, unknownListing: rows.filter((r) => r.listingInferred).length, anchorsMatched: check.anchorsMatched }
+}
+
+/**
+ * 当天的收盘快照：先东财（行为与以前完全相同）；东财抛错时才调 fallback（新浪）。
+ * fetchEm() → 东财行；fallback(emError) → sinaSnapshot 的返回值。
+ * 返回 { snapshot, source, note, emError }；两边都抛错时抛出合并的错误。
+ */
+export async function takeSnapshot({ closedDay, fetchEm, fallback }) {
+  let rows
+  try {
+    rows = await fetchEm()
+  } catch (emError) {
+    let r
+    try {
+      r = await fallback(emError)
+    } catch (sinaError) {
+      throw new Error(`东财全市场快照取不到（${emError.message}）；新浪全市场快照也不可用（${sinaError.message}）`)
+    }
+    return { snapshot: r.snapshot, source: 'sina', note: r.snapshot ? null : `新浪全市场快照本次不记：${r.reason}`, emError, detail: r }
+  }
+  const date = snapshotDate(rows)
+  if (date === closedDay) return { snapshot: { date, rows }, source: 'eastmoney', note: null }
+  return { snapshot: null, source: 'eastmoney', note: `全市场快照日期 ${date ?? '无'}，不是 ${closedDay} 的收盘快照，本次不记读数` }
+}
+
+/**
+ * 主读数来自新浪时的第二读数（CLARIFY-4）：不拿新浪核对新浪，改用东财跌停池旁证（与样本股取交集）对照自算跌停家数。
+ * 告警阈值同 CLARIFY-3：差超过 max(3 只, 自算家数的 10%)。pool 为跌停池代码数组。
+ */
+export function poolCheck(day, pool) {
+  const eligible = new Set(day.eligibleCodes)
+  const inSample = [...new Set(pool)].filter((c) => eligible.has(c))
+  const poolSet = new Set(inSample)
+  const own = new Set(day.downCodes)
+  const diff = inSample.length - day.down
+  return {
+    sina: { down: day.down, eligible: day.eligible },
+    dtpool: { down: inSample.length },
+    diff,
+    onlySina: day.downCodes.filter((c) => !poolSet.has(c)),
+    onlyPool: inSample.filter((c) => !own.has(c)),
+    alert: Math.abs(diff) > SECOND_MAX_DIFF(day.down),
+  }
+}
+
+export const READING_SOURCES_NOTE = '未列出的日期，读数来自东财全市场快照；sina = 当天东财快照取不到，改用新浪全市场快照（规则、样本口径不变，见 CLARIFY-4）'
+
 /**
  * 生成新的记录（只追加）。
  * previous：已有文件（可为 null）；calendar：东财交易日历（升序，含最近的交易日）；
- * snapshot：{ date, rows } 或 null（这次没有可用的收盘快照）；dtPool：东财跌停池代码数组或 null（只作旁证）；
+ * snapshot：{ date, rows, source? } 或 null（这次没有可用的收盘快照；source 缺省 = 东财，'sina' = CLARIFY-4 的新浪快照）；
+ * dtPool：东财跌停池代码数组或 null（只作旁证）；
  * closes：Map(date → H00300 收盘)；closedDay：最近一个已收盘的交易日（只收 ≤ 它的指数收盘）。
  */
 export function buildRecord({ previous, calendar, snapshot, dtPool = null, closes, closedDay, generatedAt, since = SINCE }) {
   const readings = (previous?.readings ?? []).map((r) => [...r])
   const missing = [...(previous?.missing ?? [])]
   const closeRows = (previous?.closes ?? []).map((r) => [...r])
+  const readingSources = { ...(previous?.readingSources ?? {}) }
   const known = new Set([...readings.map((r) => r[0]), ...missing])
   const last = [...known].sort().at(-1) ?? null
   const newlyMissing = []
@@ -176,6 +359,7 @@ export function buildRecord({ previous, calendar, snapshot, dtPool = null, close
       dt = dtPool.filter((c) => eligibleCodes.has(c)).length
     }
     readings.push([snapshot.date, round(day.ld, 6), day.down, day.eligible, day.ld >= THRESHOLD ? 1 : 0, dt])
+    if (snapshot.source && snapshot.source !== 'eastmoney') readingSources[snapshot.date] = snapshot.source
   }
 
   const haveClose = new Set(closeRows.map((r) => r[0]))
@@ -198,6 +382,8 @@ export function buildRecord({ previous, calendar, snapshot, dtPool = null, close
     readings,
     missing,
     closes: closeRows,
+    // 读数来源（CLARIFY-4）：只在有日期改用新浪时才出现；东财取到的日子不列，产物与以前逐字节相同
+    ...(Object.keys(readingSources).length ? { readingSources: Object.fromEntries(Object.entries(readingSources).sort()), readingSourcesNote: READING_SOURCES_NOTE } : {}),
   }
   return { record: { ...record, ...derive(record) }, newlyMissing }
 }
@@ -359,6 +545,12 @@ export function frozenViolations(previous, next) {
   check('读数', previous.readings, next.readings, (r) => r[0])
   check('指数收盘', previous.closes, next.closes, (r) => r[0])
   check('漏记日', previous.missing, next.missing, (d) => d)
+  // 读数来源（CLARIFY-4）同样只追加：已记的来源不得改动或删除，已记读数（未列来源 = 东财）不得事后补上来源
+  check('读数来源', Object.entries(previous.readingSources ?? {}), Object.entries(next.readingSources ?? {}), (r) => r[0])
+  const before = previous.readingSources ?? {}
+  for (const r of previous.readings ?? []) {
+    if (!(r[0] in before) && r[0] in (next.readingSources ?? {})) errors.push(`读数来源 ${r[0]}`)
+  }
   return errors
 }
 
