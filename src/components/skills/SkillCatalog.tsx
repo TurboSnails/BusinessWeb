@@ -7,6 +7,7 @@ import MattWorkflowSkillCard from './MattWorkflowSkillCard'
 import DeepenTaskSkillCard from './DeepenTaskSkillCard'
 import KfDeeperSkillCard from './KfDeeperSkillCard'
 import FullstackWorkflowSkillCard from './FullstackWorkflowSkillCard'
+import SubagentRoutingSkillCard from './SubagentRoutingSkillCard'
 
 export default function SkillCatalog(): JSX.Element {
   return (
@@ -35,6 +36,7 @@ export default function SkillCatalog(): JSX.Element {
           <FullstackWorkflowSkillCard />
           <DevTeamSkillCard />
           <MattWorkflowSkillCard />
+          <SubagentRoutingSkillCard />
         </div>
       </section>
 

@@ -27,6 +27,7 @@ describe('AiLabDirection', () => {
       expect(screen.getByRole('link', { name: `下载${skill.name}完整 ZIP` }).getAttribute('href')).toContain(`${skill.id}.zip`)
     }
     expect(screen.getAllByRole('link', { name: /下载 Orca 开发团队/ })).toHaveLength(1)
+    expect(screen.getByRole('link', { name: '下载子 Agent 模型路由完整 ZIP' }).getAttribute('href')).toContain('subagent-routing.zip')
     expect(screen.getByRole('link', { name: '下载原始 .skill' }).getAttribute('href')).toContain('chatGPT_video_prompt_builder.skill')
     for (const link of within(screen.getByRole('navigation', { name: 'Skills 分类目录' })).getAllByRole('link')) {
       expect(container.querySelector(link.getAttribute('href')!)).toBeTruthy()

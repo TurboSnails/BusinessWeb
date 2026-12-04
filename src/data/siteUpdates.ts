@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'subagent-routing-skill-2026-12-05',
+    date: '2026-12-05',
+    title: 'AI Skills 工具库新增「子 Agent 模型路由」：Claude Code 与 Codex 派子 Agent 时按任务选模型和推理强度',
+    description: '在「开发协作」分组。规则只看两件事：结果能不能低成本核对、判断错了代价多大。检索、批量修改用轻量档，边界清楚的实现和审查用标准档，难复现、高代价的问题才用最强档；档位不绑定具体型号，按工具当前可选的模型映射，Codex 另有看截图用的视觉档。卡片写了安装步骤和全局指令里要加的一行指针，可下载 ZIP。',
+    href: '/ai/ai-skills#development-skills',
+  },
+  {
     id: 'stress-signal-component-moves-2026-12-02',
     date: '2026-12-02',
     title: '美银临界压力信号卡片新增「23 个分项怎么变」折叠栏：每项的读数、10 日变化和为什么算压力',

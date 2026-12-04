@@ -56,7 +56,7 @@ node /path/to/dev-team/scripts/dev-team.mjs init --project /path/to/other-projec
 
 ## 子 Agent 模型路由 subagent-routing
 
-[subagent-routing](../.agents/skills/subagent-routing/SKILL.md) 是个人全局的子 Agent 选档规则（Claude Code 的 Agent 工具与 Codex 的 `spawn_agent` 共用一套档位，平台参数在 `references/`）。2026-12-04 起是唯一来源，`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 只留一行指针。换电脑时按 [README](../.agents/skills/subagent-routing/README.md) 用 sync-skills `--only subagent-routing --apply` 安装并补上指针。
+[subagent-routing](../.agents/skills/subagent-routing/SKILL.md) 是个人全局的子 Agent 选档规则（Claude Code 的 Agent 工具与 Codex 的 `spawn_agent` 共用一套档位，平台参数在 `references/`）。2026-12-04 起是唯一来源，`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 只留一行指针。换电脑时按 [README](../.agents/skills/subagent-routing/README.md) 用 sync-skills `--only subagent-routing --apply` 安装并补上指针。网站「AI Skills 工具库 › 开发协作」提供说明与 [ZIP 下载](../public/ai-skills/subagent-routing.zip)；执行 `python3 scripts/package-subagent-routing.py` 可重新打包。
 
 ## AI 实验室：无货源电商实施方案
 
