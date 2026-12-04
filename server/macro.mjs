@@ -130,6 +130,17 @@ function packLong(rows, meta) {
   return { ...pack(rows, meta), long: monthly(rows) }
 }
 
+/**
+ * 保留上一版长序列里早于新数据起点的部分。美国保证金 ÷ GDP 的 1947–1996 年 Z.1 代理段由
+ * scripts/macro-snapshot.mjs 拼接；行情刷新任务也调用本文件重建该序列（只有 FINRA，从 1997 年起），
+ * 不保留的话两个任务会来回覆盖，代理段时有时无。
+ */
+export function keepEarlierLong(rows, previousLong = []) {
+  const start = rows[0]?.[0]
+  if (!start) return rows
+  return [...previousLong.filter(([d]) => d < start), ...rows]
+}
+
 const CBOE_PUT_CALL_ARCHIVE = 'https://cdn.cboe.com/resources/options/volume_and_call_put_ratios/totalpc.csv'
 const CBOE_DAILY = 'https://www.cboe.com/markets/us/options/market-statistics/daily/'
 
@@ -378,7 +389,9 @@ export async function buildSnapshots(previous = null) {
     dd: async () => pack(drawdown(await series('SP500')), { fred: 'SP500', unit: '%', note: '距 FRED 可得窗口（约十年）内最高收盘的回撤' }),
     marginGdp: async () => {
       const [debit, gdp] = await Promise.all([finra(), series('GDP')])
-      return packLong(ratioToGdp(debit.map(r => [r.date, r.debit / 1000]), gdp), { source: 'FINRA 保证金统计 ÷ FRED GDP', unit: '%', note: '客户保证金账户借方余额 ÷ 名义 GDP（最近一期 GDP 尚未公布的月份沿用上一季）' })
+      const rows = ratioToGdp(debit.map(r => [r.date, r.debit / 1000]), gdp)
+      const packed = packLong(rows, { source: 'FINRA 保证金统计 ÷ FRED GDP', unit: '%', note: '客户保证金账户借方余额 ÷ 名义 GDP（最近一期 GDP 尚未公布的月份沿用上一季）' })
+      return { ...packed, long: keepEarlierLong(packed.long, previous?.us?.series?.marginGdp?.long) }
     },
     cashDebt: async () => {
       const rows = (await finra()).map(r => [r.date, round(((r.cash + r.margin) / r.debit) * 100, 1)])

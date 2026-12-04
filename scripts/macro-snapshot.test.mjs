@@ -134,3 +134,12 @@ test('融资余额 ÷ GDP：1997 年以前用 Z.1 券商应收客户款项按 19
   assert.deepEqual(spliceEarlyMarginGdp(finra, receivables, gdp), [['1996-12-31', 0.78], ...finra])
   assert.throws(() => spliceEarlyMarginGdp(finra.slice(4), receivables, gdp), /重叠季末不足/)
 })
+
+test('行情刷新重建美国保证金序列时保留 FINRA 之前的 Z.1 代理段', async () => {
+  const { keepEarlierLong } = await import('../server/macro.mjs')
+  const finra = [['1997-01-01', 1.24], ['1997-02-01', 1.24]]
+  const prev = [['1947-12-31', 0.25], ['1996-12-31', 0.78], ['1997-01-01', 1.2]]
+  assert.deepEqual(keepEarlierLong(finra, prev), [['1947-12-31', 0.25], ['1996-12-31', 0.78], ...finra])
+  assert.deepEqual(keepEarlierLong(finra, undefined), finra)
+  assert.deepEqual(keepEarlierLong([], prev), [])
+})
