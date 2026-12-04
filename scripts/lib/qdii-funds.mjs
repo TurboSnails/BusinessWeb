@@ -1,4 +1,4 @@
-// QDII / 跨境基金日更（TODO 3.7，L-112 要用）的纯函数：名单、腾讯行情解析、天天基金净值解析、历史合并、载荷组装。
+// QDII / 跨境基金日更（TODO 3.7，L-112 要用）的纯函数：名单、腾讯行情解析、新浪日线 / 净值解析与核对、天天基金净值解析、历史合并、载荷组装。
 // 生产脚本 scripts/qdii-funds.mjs；数据文件 public/data/qdii-funds.json。
 //
 // 口径：
@@ -9,6 +9,7 @@
 // 比例一律存小数（0.0995 = 9.95%）。
 // 来源风险：腾讯行情、天天基金净值都是非官方接口（无密钥、无服务协议，字段位置可能变）；官方口径是基金公司公告的净值与
 // 交易所发布的 IOPV。天天基金与东财同属一家，见 docs/research/THIRD-PARTY-SOURCE-RISK-2026-12-01.md。
+// 降风险：场内收盘价腾讯为主、新浪日线备用（备用当天没有 IOPV）；单位净值天天基金为主、新浪基金净值只核对、不改读数。
 
 /**
  * 站内引用到的 QDII / 跨境基金（refs 写引用位置，scripts/qdii-funds.test.mjs 核对引用确实存在）。
@@ -107,6 +108,52 @@ export function parseTencentKline(body, symbol) {
   const daily = rows.filter(r => ISO.test(r?.[0] ?? '') && num(r[2]) > 0).map(r => [r[0], num(r[2])])
   const qt = entry.qt?.[symbol] ?? body?.data?.[symbol]?.qt?.[symbol]
   return { daily, quote: qt ? parseTencentQuote(qt) : null }
+}
+
+/** 新浪日线 CN_MarketData.getKLineData → [[date, close]]，日期升序（未复权，与腾讯 day 同口径） */
+export function parseSinaKline(body) {
+  if (!Array.isArray(body)) throw new Error('新浪日线返回格式不对')
+  return body
+    .filter(r => ISO.test(r?.day ?? '') && num(r.close) > 0)
+    .map(r => [r.day, num(r.close)])
+    .sort((a, b) => a[0].localeCompare(b[0]))
+}
+
+/**
+ * 备用日线没有「收盘后」标记：北京时间当天 15:00 前，把日期等于当天的那根（盘中未收盘）剔掉。
+ * now 是 Date；北京 = UTC+8，无夏令时。
+ */
+export function dropUnsettledBar(daily, now = new Date(), { closeHHMM = 1500 } = {}) {
+  const bj = new Date(now.getTime() + 8 * 3600_000)
+  const today = bj.toISOString().slice(0, 10)
+  const hhmm = bj.getUTCHours() * 100 + bj.getUTCMinutes()
+  if (hhmm >= closeHHMM || daily.at(-1)?.[0] !== today) return daily
+  return daily.slice(0, -1)
+}
+
+/** 新浪基金净值 CaihuiFundInfoService.getNav → [{ date, nav }]，日期升序（jjjz = 单位净值） */
+export function parseSinaNav(body) {
+  const code = body?.result?.status?.code
+  if (code !== 0 && code !== '0') throw new Error(`新浪基金净值接口返回错误（status.code=${code ?? '缺失'}）`)
+  const list = body?.result?.data?.data
+  if (!Array.isArray(list)) throw new Error('新浪基金净值接口返回格式不对')
+  return list
+    .map(x => ({ date: String(x?.fbrq ?? '').slice(0, 10), nav: num(x?.jjjz) }))
+    .filter(x => ISO.test(x.date) && x.nav > 0)
+    .sort((a, b) => a.date.localeCompare(b.date))
+}
+
+/**
+ * 两家净值按同一估值日核对：取最近最多 limit 个共同日期，相对差 > tol 记为不一致。
+ * tol 默认 0.05%：净值四位小数的舍入差（如 2.348 对 2.3480）远小于它。只核对，不改任何读数。
+ */
+export function crossCheckNavs(primary, secondary, { tol = 0.0005, limit = 5 } = {}) {
+  const sec = new Map((secondary ?? []).filter(n => n?.nav > 0).map(n => [n.date, n.nav]))
+  const common = (primary ?? []).filter(n => n?.nav > 0 && sec.has(n.date)).sort((a, b) => a.date.localeCompare(b.date)).slice(-limit)
+  const mismatches = common
+    .filter(n => Math.abs(sec.get(n.date) / n.nav - 1) > tol)
+    .map(n => ({ date: n.date, primary: n.nav, secondary: sec.get(n.date) }))
+  return { checked: common.length, mismatches, noOverlap: common.length === 0 }
 }
 
 /** 天天基金 lsjz → [{ date, nav, accNav, purchase, redeem, dividend }]，日期升序 */

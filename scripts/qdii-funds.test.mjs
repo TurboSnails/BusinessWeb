@@ -1,10 +1,10 @@
-// QDII / 跨境基金日更：名单引用核对、腾讯字段位置、净值解析、同日溢价、历史合并与生产脚本端到端（假 fetch）。
+// QDII / 跨境基金日更：名单引用核对、腾讯字段位置、净值解析、新浪第二读数（日线备用、净值核对）、同日溢价、历史合并与生产脚本端到端（假 fetch）。
 import assert from 'node:assert/strict'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { QDII_UNIVERSE, buildFundEntry, mergeFundHistory, parseEastmoneyNav, parseTencentKline, parseTencentQuote, settleSessionQuote } from './lib/qdii-funds.mjs'
+import { QDII_UNIVERSE, buildFundEntry, crossCheckNavs, dropUnsettledBar, mergeFundHistory, parseEastmoneyNav, parseSinaKline, parseSinaNav, parseTencentKline, parseTencentQuote, settleSessionQuote } from './lib/qdii-funds.mjs'
 import { run } from './qdii-funds.mjs'
 
 const ROOT = new URL('..', import.meta.url).pathname
@@ -86,13 +86,82 @@ test('同日溢价 = 收盘 ÷ 同一估值日净值 − 1；净值未公布的�
   assert.equal(otc.name, '博时标普500ETF联接A')
 })
 
-function fakeFetch({ failCode = null } = {}) {
+test('新浪日线解析：升序、过滤非 ISO 日期与非正数；格式不对抛错', () => {
+  const rows = [
+    { day: '2026-12-03', open: '2.568', high: '2.590', low: '2.568', close: '2.589', volume: '91728200' },
+    { day: '2026-12-02', close: '2.570' },
+    { day: '2026/12/01', close: '2.5' },
+    { day: '2026-11-30', close: '0' },
+    { day: '2026-11-27', close: '' },
+  ]
+  assert.deepEqual(parseSinaKline(rows), [['2026-12-02', 2.57], ['2026-12-03', 2.589]])
+  assert.deepEqual(parseSinaKline([]), [])
+  // 新浪查不到的代码返回 null
+  assert.throws(() => parseSinaKline(null), /新浪日线返回格式不对/)
+  assert.throws(() => parseSinaKline({ result: [] }), /格式不对/)
+})
+
+test('备用日线：北京时间 15:00 前剔除当天未收盘的那根，收盘后保留', () => {
+  const daily = [['2026-12-03', 2.589], ['2026-12-04', 2.6]]
+  assert.deepEqual(dropUnsettledBar(daily, new Date('2026-12-04T03:00:00Z')), [['2026-12-03', 2.589]]) // 北京 11:00
+  assert.deepEqual(dropUnsettledBar(daily, new Date('2026-12-04T07:05:00Z')), daily) // 北京 15:05
+  assert.deepEqual(dropUnsettledBar(daily, new Date('2026-12-04T22:00:00Z')), daily) // 北京次日 06:00
+  assert.deepEqual(dropUnsettledBar([], new Date('2026-12-04T03:00:00Z')), [])
+})
+
+test('新浪基金净值解析：fbrq 取前 10 位、升序；status 非 0 或格式不对抛错', () => {
+  const body = { result: { status: { code: 0 }, data: { data: [
+    { fbrq: '2026-12-03 00:00:00', jjjz: '2.348', ljjz: '4.696' },
+    { fbrq: '2026-12-02 00:00:00', jjjz: '2.3477', ljjz: '4.6954' },
+    { fbrq: '2026-12-01 00:00:00', jjjz: '', ljjz: '' },
+    { fbrq: '', jjjz: '2.3' },
+  ] } } }
+  assert.deepEqual(parseSinaNav(body), [{ date: '2026-12-02', nav: 2.3477 }, { date: '2026-12-03', nav: 2.348 }])
+  assert.deepEqual(parseSinaNav({ result: { status: { code: 0 }, data: { data: [], total_num: '0' } } }), [])
+  assert.throws(() => parseSinaNav({ result: { status: { code: 1, msg: 'err' } } }), /status\.code=1/)
+  assert.throws(() => parseSinaNav({ result: { status: { code: 0 }, data: {} } }), /格式不对/)
+  assert.throws(() => parseSinaNav(null), /status\.code=缺失/)
+})
+
+test('净值核对：舍入差算一致、超 0.05% 记不一致、没有共同日期 noOverlap；最多核对最近 5 个共同日', () => {
+  const east = [['2026-11-26', 2.2787], ['2026-11-27', 2.3144], ['2026-11-30', 2.3168], ['2026-12-01', 2.3483], ['2026-12-02', 2.3477], ['2026-12-03', 2.348]].map(([date, nav]) => ({ date, nav }))
+  const same = east.map(n => ({ date: n.date, nav: Number(n.nav.toFixed(3)) })) // 新浪有时少一位小数
+  const ok = crossCheckNavs(east, same)
+  assert.deepEqual(ok, { checked: 5, mismatches: [], noOverlap: false })
+  const bad = crossCheckNavs(east, same.map(n => (n.date === '2026-12-02' ? { ...n, nav: 2.3577 } : n)))
+  assert.equal(bad.checked, 5)
+  assert.deepEqual(bad.mismatches, [{ date: '2026-12-02', primary: 2.3477, secondary: 2.3577 }])
+  // 最早一天（不在最近 5 个共同日里）不一致不报
+  assert.deepEqual(crossCheckNavs(east, same.map(n => (n.date === '2026-11-26' ? { ...n, nav: 9 } : n))).mismatches, [])
+  assert.deepEqual(crossCheckNavs(east, [{ date: '2026-10-01', nav: 2.1 }]), { checked: 0, mismatches: [], noOverlap: true })
+  assert.deepEqual(crossCheckNavs(east, []), { checked: 0, mismatches: [], noOverlap: true })
+  // 容差可调
+  assert.equal(crossCheckNavs([{ date: '2026-12-03', nav: 2 }], [{ date: '2026-12-03', nav: 2.002 }], { tol: 0.0005 }).mismatches.length, 1)
+  assert.equal(crossCheckNavs([{ date: '2026-12-03', nav: 2 }], [{ date: '2026-12-03', nav: 2.0009 }], { tol: 0.0005 }).mismatches.length, 0)
+})
+
+const notFound = { ok: false, status: 404, text: async () => '' }
+
+/** 新浪 URL：sinaKline / sinaNav 是 code → body 的映射，没写的返回 404 */
+function sinaRoute(u, { sinaKline = {}, sinaNav = {} } = {}) {
+  const ok = body => ({ ok: true, status: 200, text: async () => JSON.stringify(body) })
+  const k = /getKLineData\?symbol=(?:sh|sz)(\d{6})/.exec(u)
+  if (k) return k[1] in sinaKline ? ok(sinaKline[k[1]]) : notFound
+  const n = /getNav\?symbol=(\d{6})/.exec(u)
+  if (n) return n[1] in sinaNav ? ok(sinaNav[n[1]]) : notFound
+  return null
+}
+
+function fakeFetch({ failCode = null, tencentFail = [], sinaKline = {}, sinaNav = {}, calls = null } = {}) {
   return async url => {
     const u = String(url)
+    calls?.push(u)
     const ok = body => ({ ok: true, status: 200, text: async () => JSON.stringify(body) })
+    const sina = sinaRoute(u, { sinaKline, sinaNav })
+    if (sina) return sina
     const m = /param=(sh|sz)(\d{6})/.exec(u)
     if (m) {
-      if (m[2] === failCode || m[2] === '160213') return { ok: false, status: 500, text: async () => '' }
+      if (m[2] === failCode || m[2] === '160213' || tencentFail.includes(m[2])) return { ok: false, status: 500, text: async () => '' }
       const sym = m[1] + m[2]
       return ok({ data: { [sym]: { day: [['2026-11-27', '1', '2.543', '1', '1', '1'], ['2026-11-30', '1', '2.558', '1', '1', '1']], qt: { [sym]: qtFields({ time: '20261130160100' }) } } } })
     }
@@ -128,6 +197,8 @@ function fakeFetchLagOne({ lagCode }) {
   return async url => {
     const u = String(url)
     const ok = body => ({ ok: true, status: 200, text: async () => JSON.stringify(body) })
+    const sina = sinaRoute(u)
+    if (sina) return sina
     const m = /param=(sh|sz)(\d{6})/.exec(u)
     if (m) {
       const sym = m[1] + m[2]
@@ -162,5 +233,92 @@ test('落后应到交易日的单只标 stale，整份 status=partial', async ()
     assert.equal(env.asOf, '2026-11-30')
     assert.equal(env.funds.find(f => f.code === '159941').stale, true)
     assert.equal(env.funds.find(f => f.code === '513500').stale, undefined)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+const sinaNavBody = rows => ({ result: { status: { code: 0 }, data: { data: rows.map(([d, v]) => ({ fbrq: `${d} 00:00:00`, jjjz: String(v), ljjz: '4.6' })) } } })
+
+test('腾讯行情失败→新浪日线顶上：closeSource=sina、收盘取新浪、没有 IOPV、不算失败；腾讯成功的条目不带 closeSource', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'qdii-sina-'))
+  const universe = QDII_UNIVERSE.filter(f => ['513500', '159941'].includes(f.code))
+  try {
+    const out = join(dir, 'qdii-funds.json')
+    const logs = []
+    const r = await run({
+      fetchImpl: fakeFetch({ tencentFail: ['159941'], sinaKline: { 159941: [{ day: '2026-11-27', close: '1.600' }, { day: '2026-11-30', close: '1.604' }] } }),
+      out, log: m => logs.push(m), sleep: async () => {}, universe,
+    })
+    assert.equal(r.status, 'complete')
+    assert.deepEqual(r.failures, [])
+    const env = JSON.parse(readFileSync(out, 'utf8'))
+    const f = env.funds.find(x => x.code === '159941')
+    assert.equal(f.closeSource, 'sina')
+    assert.equal(f.latest.close, 1.604)
+    assert.equal(f.latest.date, '2026-11-30')
+    assert.equal(f.latest.iopv, null)
+    assert.equal(f.latest.premiumIopv, null)
+    assert.equal(f.latest.quoteSource, 'daily')
+    assert.equal(f.latest.premium, Math.round((1.6 / 2.3144 - 1) * 1e6) / 1e6)
+    assert.equal(f.stale, undefined)
+    assert.equal('closeSource' in env.funds.find(x => x.code === '513500'), false)
+    assert.ok(env.source.some(s => s.id === 'sina-kline' && s.fetchedAt))
+    assert.ok(logs.some(l => /159941 腾讯行情：HTTP 500，收盘价改用新浪日线/.test(l)))
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('腾讯与新浪日线都失败的 ETF 仍算失败、保留旧条目；没用到备用时 source 里没有 sina-kline', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'qdii-sina-fail-'))
+  const universe = QDII_UNIVERSE.filter(f => ['513500', '159941'].includes(f.code))
+  try {
+    const out = join(dir, 'qdii-funds.json')
+    await run({ fetchImpl: fakeFetch(), out, log: () => {}, sleep: async () => {}, universe })
+    const first = JSON.parse(readFileSync(out, 'utf8'))
+    assert.equal(first.source.some(s => s.id === 'sina-kline'), false)
+    assert.ok(first.source.some(s => s.id === 'sina-fund-nav'))
+
+    const calls = []
+    const r = await run({ fetchImpl: fakeFetch({ failCode: '159941', calls }), out, log: () => {}, sleep: async () => {}, universe })
+    assert.equal(r.status, 'partial')
+    assert.ok(calls.some(u => /getKLineData\?symbol=sz159941/.test(u)), '腾讯失败后要试新浪日线')
+    const env = JSON.parse(readFileSync(out, 'utf8'))
+    assert.match(env.failures[0], /^159941：腾讯行情：HTTP 500；新浪日线：HTTP 404$/)
+    const kept = env.funds.find(f => f.code === '159941')
+    assert.deepEqual(kept, first.funds.find(f => f.code === '159941'))
+    assert.equal(kept.closeSource, undefined)
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('净值核对：不一致写进 navCheck 并打警告，净值仍用天天基金、status 不因此变 partial；新浪取不到只进 unavailable', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'qdii-navcheck-'))
+  const universe = QDII_UNIVERSE.filter(f => ['513500', '159941', '050025'].includes(f.code))
+  try {
+    const out = join(dir, 'qdii-funds.json')
+    const logs = []
+    const r = await run({
+      fetchImpl: fakeFetch({ sinaNav: { 513500: sinaNavBody([['2026-11-27', '2.3144']]), 159941: sinaNavBody([['2026-11-27', '2.4144']]) } }),
+      out, log: m => logs.push(m), sleep: async () => {}, universe,
+    })
+    assert.equal(r.status, 'complete')
+    const env = JSON.parse(readFileSync(out, 'utf8'))
+    assert.equal(env.status, 'complete')
+    assert.deepEqual(env.navCheck, {
+      checkedFunds: 2,
+      mismatches: [{ code: '159941', date: '2026-11-27', eastmoney: 2.3144, sina: 2.4144 }],
+      unavailable: ['050025'],
+    })
+    assert.equal(env.funds.find(f => f.code === '159941').latest.nav, 2.3144)
+    assert.ok(env.definitions.navCheck)
+    assert.ok(logs.some(l => /^::warning title=QDII 净值核对::1 只基金/.test(l)))
+    assert.ok(logs.some(l => /050025 新浪净值取不到/.test(l)))
+
+    // 全部一致：mismatches 为空数组、不打警告；没有共同估值日也只进 unavailable
+    const logs2 = []
+    await run({
+      fetchImpl: fakeFetch({ sinaNav: { 513500: sinaNavBody([['2026-11-27', '2.3144']]), 159941: sinaNavBody([['2026-11-27', '2.314']]), '050025': sinaNavBody([['2026-10-01', '5']]) } }),
+      out, log: m => logs2.push(m), sleep: async () => {}, universe,
+    })
+    const env2 = JSON.parse(readFileSync(out, 'utf8'))
+    assert.deepEqual(env2.navCheck, { checkedFunds: 2, mismatches: [], unavailable: ['050025'] })
+    assert.equal(logs2.some(l => l.startsWith('::warning')), false)
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
