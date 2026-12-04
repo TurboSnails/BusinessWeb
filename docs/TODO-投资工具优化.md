@@ -12,7 +12,7 @@
 ### 第三步：数据底座
 
 - [ ] 3.1 **证券主数据**（`public/data/security-master.json` + `scripts/lib/security-id.mjs`）：2026-12-01 主体完成，四条验收均已满足；剩下：
-  - [ ] 有意未动的调用点（ths-cbond / kpl-rank 后缀判断、kpl-abnormal `exOf`、market-mood `boardOf`、`collect-market-refresh.mjs`、finra / us-daily 点号键、`server/stockLookup.mjs`、grid-trading `symbolOf`、冻结研究等，各有原因），等对应任务一起改；逐项原因见归档。
+  - [ ] 有意未动的调用点（ths-cbond / kpl-rank 后缀判断、kpl-abnormal `exOf`、market-mood `boardOf`、`collect-market-refresh.mjs`、finra / us-daily 点号键、`server/stockLookup.mjs`、grid-trading `symbolOf`、冻结研究等，各有原因），等对应任务一起改；逐项原因见归档。2026-12-04 逐项复核：每处都是有意保留（本来就对 / 改了会变数据产物键 / 冻结研究 / 接口契约），不单独排期，只在动到对应模块时顺手改。
   - [x] 存托凭证比例、美股交易所、英文长名（2026-12-01）：20 只逐条读 SEC 20-F 原件补齐，来源 URL、申报日、原文摘录与核对日在 `src/data/details/adrUnitSources.json`（`review-adr-2026-10-07.py` 据此生成研究页「证券单位」，主数据 `depositary.source` 写原件地址）。1 ADS = 1 股：NVO（B 股）、SONY、NVS、MUFG、ARM、ZTO（A 类）、RIO（Rio Tinto plc）、UL、BTI；= 2 股：GSK、SHEL、PBR（普通股 ADS）；= 3 股：HDB；= 4 股：LYG、DEO；= 5 股：TSM；= 6 股：BP；= 10 股：TM。AZN（2026-02-02 起）与 TTE（2025-12-08 起）已终止 ADR、普通股直接在 NYSE 上市（form=direct）。年报后的 8-A12B / 25-NSE / F-4 都是债券，无比例变更。SOFI 注明美国本土普通股（10-Q 封面）。研究页、adr.json、adrValuation.ts 已无 `ADS底层比例 [MISSING]`（dated 快照 data-refresh-10-13/10-20、future-trends、comprehensive-valuation 保持原样）。交易所与英文长名：`scripts/fetch-sec-tickers.mjs` 抓 SEC `company_tickers_exchange.json`（通用 UA，可用 SEC_USER_AGENT 覆盖）→ `data-raw/sec-tickers/company-tickers-exchange.json`（只留主数据里的 580 只美股）；主数据交易所 SEC 优先、yfinance 兜底，新增 `legalName`（EDGAR 登记名）并进 aliases；`build-us-exchanges.mjs` 同样 SEC 优先（加 `secOverrides`）。CBOE=Cboe BZX（东财无 secid）、OKTA=NASDAQ、TWLO=NYSE、VYLR=NYSE；顺带发现 GM、HLT 已于 2026-11 由 NYSE 转 Nasdaq（SEC 8-A12B / Form 25），旧 yfinance 记录过时。检查：`build-security-master` 日志点名交易所未知 / 不一致、比例缺失；`security-master.test.mjs` 卡研究池美股交易所未知、存托凭证比例缺失、研究页与来源表不一致。
     - [x] KVUE、WBD 已移出研究池（2026-12-02）：按 SEC 原件核实均因被收购退市——WBD 2026-10-06 由 Skydance 完成收购（POS AM），10-16 递交 Form 15；KVUE 2026-11-02 由 Kimberly-Clark 完成收购（KMB 2026Q3 10-Q），11-12 递交 Form 15。腾讯此后返回的是失效报价（时间恒为 09:30、价格跳变）。us.json、林奇、行情快照、估值覆盖层已删两条，研究页删 KVUE 细节；KMB、SKYD 改为「交割已完成、待合并后季报重建」。主数据自动标 `status: inactive`（信号台账仍引用，保留）；估值测试对冻结清单里 inactive 且已不在研究池的证券不再要求覆盖。BK / QRVO 同为 inactive 但本不在研究池，未动。
   - [x] 前端与估值页还没读主数据（2026-12-02）：6.2 / 4.5 / 4.2 已接上。本轮把林奇查找（`lynchKeysOf` / 机会雷达 `lynchKeyOf`）和组合视图行业索引里各自手写的 us/ndx/adr 回退，统一改成候选身份的 `researchKeysOf`（与证券主键规则一致），回归测证明同一代码在任一美股分组都能命中原林奇条目。其余保留：读旧存档的迁移（候选 v1、DCF 旧四段键、计划 candidateRef）、按研究池旧键索引的数据文件（lynch / company-index / 估值覆盖层）、分散度检查手写类别股别名（主数据无 BRK-A、同步函数不宜整表加载）、归档第 43 行有意不动点、冻结研究与 server 契约。
@@ -22,9 +22,10 @@
 - [x] 3.5 **去重**：宏观单一生产者、东财股池一个产物多处读已做；「价格一份为准」2026-12-01 完成——同一证券只留 `companyMarketSnapshot` 一份 `close + closeDate + provider`（公司库侧 3eb7c443c 已做）。验收：同一证券在各文件的价格日期一致，或差异显式标为 `live`。
     - [x] `dcf-prefill` 现价改读 `companyMarketSnapshot` 收盘价（`snapshotQuote` / `resolveQuote`，美股按 us/adr/ndx 找；腾讯报价只再提供名称与总股本），快照没有的证券才用自取报价并标 `pxSrc: 'live'`（DCF 页注明）；A+H 的 `ah.px` 随 A 股条目同源。已发布的预填库按新规则离线改价（404 条 A/H 由 12-01 自取价改回 11-30 快照收盘）。副作用：09:30 UTC 那次运行不再带来当日 A/H 价，现价随 22:00 公司行情刷新后的 22:30 运行更新。公司库与估值格子前端本就经 `resolveMarket` 的 `refreshMarket` 读快照渲染（文件里的副本是生成时输入），未改。`scripts/price-source-of-truth.test.mjs` 新增：预填库（含 ah）与快照同日同价、不晚于快照、非快照来源必须标 live；dcf-auto 与预填库同价同日；全部副本汇总同一证券同一天只有一个价格，并输出各文件落后快照条数（当前全部为 0）。
     - [x] 可选收尾（2026-12-02）：公司库 marketRefresh.priceRef 与估值层 records[].priceRef 已加；metrics「价格锚点」字符串与估值 `price` 副本本轮保留兼容（渲染仍走 marketRefresh / price.value，下一轮再删副本）。
+    - [x] 删副本评估后不做（2026-12-04）：metrics「价格锚点」不只是价格副本——`companyMarketRefresh.ts` 从它读原研究价（「上轮」对照）与可交易性备注（暂停交易 / 终止上市等），6 个生成脚本与约 4,000 条记录都写它；渲染已按快照替换，副本不会显示旧价。删掉要先把这两类信息挪到结构化字段，收益只是文件变小，风险是研究页丢备注。以后若出现副本与快照不一致被读出的实际问题再做。
 - [x] 3.7 **覆盖缺口**（`fx.json`、`qdii-funds.json`、`corporate-actions.json` 已日更）；遗留：
   - [x] 公司行动来源风险（2026-12-02）：主源仍 Yahoo chart events；A 股 Yahoo 无数据 / 报错时改东财 F10 `BonusFinancing/PageAjax`（非 push2；送转记拆股、派息按当日及之后送转折到每股）。两源都有时 Yahoo 优先，近 5 年窗口不一致只写 `warning`。产物条目标 `source`（`yahoo` / `eastmoney-bonus`）。统计：刷新前仅 `CN.SH.601059`（信达证券）Yahoo「No data found」且无事件；已用东财补上（如 2026-07-28 每 10 股派 0.4 → 每股 0.04）。港股 / 美股 Yahoo 覆盖完整，未加第二源。新浪分红页（GBK HTML）可达，作备选未接入。
-  - [ ] QDII 来源风险（2026-12-02 只评估、未改代码）：场内收盘与 IOPV 仍走腾讯；单位净值仍走天天基金 `lsjz`（东财系）。更稳替代：① 净值——基金公司公告 / 巨潮信息披露为官方，但无统一机器可读日更接口，逐家爬维护成本高；上交所 ETF 基金档案页有净值展示、亦非稳定 API。② IOPV——交易所行情才是官方（上交所已迁中证指数等外部源上传），面向公众无免费拉取口，行情商（腾讯 / 新浪）都是转发。③ 收盘价——深交所拒海外 IP（见 5.9）；新浪全市场行情可作腾讯备用（与 L-087 第二读数同源思路）。结论：没有能在 GitHub Runner 上完整替换的免费官方组合；若要降风险，优先给净值加「与基金公司 / 巨潮抽查」告警、给收盘价加新浪备用，IOPV 继续依赖行情商。
+  - [x] QDII 来源风险（2026-12-02 评估；2026-12-04 按评估结论做了两项）：腾讯日线取不到或为空时收盘价改用新浪日线（条目标 `closeSource: 'sina'`，当天无 IOPV）；每只基金再取新浪基金净值核对天天基金（最近 5 个共同估值日、相差 > 0.05% 记不一致），写进 `navCheck` 并打 GitHub 警告，不改净值、不改 status。首次真跑 21 只全部核对一致、无需备用。IOPV 仍只靠腾讯。原评估：：场内收盘与 IOPV 仍走腾讯；单位净值仍走天天基金 `lsjz`（东财系）。更稳替代：① 净值——基金公司公告 / 巨潮信息披露为官方，但无统一机器可读日更接口，逐家爬维护成本高；上交所 ETF 基金档案页有净值展示、亦非稳定 API。② IOPV——交易所行情才是官方（上交所已迁中证指数等外部源上传），面向公众无免费拉取口，行情商（腾讯 / 新浪）都是转发。③ 收盘价——深交所拒海外 IP（见 5.9）；新浪全市场行情可作腾讯备用（与 L-087 第二读数同源思路）。结论：没有能在 GitHub Runner 上完整替换的免费官方组合；若要降风险，优先给净值加「与基金公司 / 巨潮抽查」告警、给收盘价加新浪备用，IOPV 继续依赖行情商。
 
 ### 第五步：仓位信号
 
@@ -98,7 +99,7 @@
 
 ### 2027
 
-- [ ] 2027-01：写 L-044 预注册（R9 美国：4 因子等权组合、低特质波动、高盈利收益率〔标「部分泄露」〕、净回购），解封 us_kf 2027Q1 批次；高经营盈利、低投资、动量只进前推记录。
+- [ ] 2027-01：定稿 L-044 预注册（草稿已写，2026-12-04：`docs/research/factorlab-us-2027Q1/DRAFT-L044-us.md`，文件名故意不含 PREREG；定稿前逐条处理文末「待定稿时决定」D1–D12；KF 候选不能走 RUNBOOK 的 `factorlab.cli unseal`，要仿 L-042 写 unseal 脚本）（R9 美国：4 因子等权组合、低特质波动、高盈利收益率〔标「部分泄露」〕、净回购），解封 us_kf 2027Q1 批次；高经营盈利、低投资、动量只进前推记录。
 - [ ] 2027-02-22 起 · 5.3 **热度分位基准漂移**：仓位检验按 LEDGER 规则跳过（L-114，冷却至 2027-02-22）；展示层已做。
 - [ ] 2027-02-22 起 · 5.4 **重复计票**（相关系数 > 0.7 先合成一项）：合并家庭占比两项即 L-008 F4（不通过），冷却至 2027-02-22，到期前不做仓位检验。
 - [ ] 2027-02-23 起：多资产检验的 90 天停止期结束；如果没有新数据或新理由，不重开。
