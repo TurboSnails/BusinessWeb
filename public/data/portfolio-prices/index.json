@@ -13,7 +13,7 @@
     }
   ],
   "asOf": "2026-12-03",
-  "generatedAt": "2026-12-03T21:59:38.643Z",
+  "generatedAt": "2026-12-04T11:26:39.597Z",
   "frequency": "daily",
   "expectedLagDays": 5,
   "calendar": "days",
@@ -625,7 +625,7 @@
       "last": "2026-12-03",
       "asOf": "2026-12-03",
       "status": "ok",
-      "crossCheck": "unavailable",
+      "crossCheck": "ok",
       "dividendStatus": "ok"
     },
     {
@@ -633,8 +633,8 @@
       "name": "比特币（美元计价）",
       "group": "highVol",
       "first": "2014-09-17",
-      "last": "2026-12-02",
-      "asOf": "2026-12-02",
+      "last": "2026-12-03",
+      "asOf": "2026-12-03",
       "status": "ok",
       "crossCheck": "unavailable",
       "dividendStatus": "none"
