@@ -54,6 +54,10 @@ node /path/to/dev-team/scripts/dev-team.mjs init --project /path/to/other-projec
 
 [sync-skills](../.agents/skills/sync-skills/README.md) 不是 Skill，而是命令行工具：把 `.agents/skills/` 同步到全局中心库 `~/.agents/skills`，再用软链接分发给 Claude、Codex、Cursor、Kimi、OpenCode、Antigravity 等 agent，不必每个项目各装一份。默认只预览：`node .agents/skills/sync-skills/scripts/sync-skills.mjs`，加 `--apply` 执行，覆盖前自动备份。
 
+## 子 Agent 模型路由 subagent-routing
+
+[subagent-routing](../.agents/skills/subagent-routing/SKILL.md) 是个人全局的子 Agent 选档规则（Claude Code 的 Agent 工具与 Codex 的 `spawn_agent` 共用一套档位，平台参数在 `references/`）。2026-12-04 起是唯一来源，`~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md` 只留一行指针。换电脑时按 [README](../.agents/skills/subagent-routing/README.md) 用 sync-skills `--only subagent-routing --apply` 安装并补上指针。
+
 ## AI 实验室：无货源电商实施方案
 
 AI 实验室的 `/ai/dropshipping` 提供一件代发模式说明、30 天试验步骤、交互利润测算和订单记账模板。正文维护在 [src/content/dropshipping-strategy.md](../src/content/dropshipping-strategy.md)，预算与首页摘要维护在 `src/data/aiLab.ts`；平台规则引用官方资料并标注核对日期。页面保持“未开始”，实际经营后再更新实验日志。
