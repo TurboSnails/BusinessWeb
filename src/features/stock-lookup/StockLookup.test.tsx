@@ -10,7 +10,7 @@ vi.mock('./chart/ChartWorkbench', () => ({
   default: () => <div data-testid="chart-workbench">图表占位</div>,
 }))
 
-afterEach(() => { cleanup() })
+afterEach(() => { cleanup(); vi.useRealTimers() })
 
 function UrlProbe(): JSX.Element {
   const [params] = useSearchParams()
@@ -124,6 +124,9 @@ describe('StockLookup 组装', () => {
   })
 
   it('美股代码：财报预期、内部人交易、空头持仓、期权概况渲染', async () => {
+    // 示例数据的下次财报日写死为 2026-12-03；只冻结日期（不动定时器），让它始终是「即将公布」
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-01T15:00:00Z'))
     mount('/research-notes?tab=lookup&s=MRVL')
     for (const name of ['财报预期', '内部人交易', '做空数据（空头持仓）', '期权概况']) {
       await screen.findByRole('heading', { name }, { timeout: 3000 })

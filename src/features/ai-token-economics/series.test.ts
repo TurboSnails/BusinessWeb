@@ -51,10 +51,12 @@ describe('Ramp 月度序列', () => {
       expect((y1 - y0) * 12 + (m1 - m0)).toBe(1)
     }
     expect(m.length).toBeGreaterThanOrEqual(40)
+    // Ramp 每月修订旧月份（数据工作流整段替换），这里只卡量级：2026-12-01 版 56.8 / 44.8 / 10199.2，12-04 版 56.755 / 44.733 / 10130.35
     const oct = monthlyAt('2026-10-01')!
-    expect(oct.adoption).toBeCloseTo(56.8, 1)
-    expect(oct.vendors.Anthropic).toBeCloseTo(44.8, 1)
-    expect(oct.top1).toBeCloseTo(10199.2, 1)
+    const near = (v: number | null, ref: number, tol: number) => expect(Math.abs((v ?? Number.NaN) / ref - 1)).toBeLessThan(tol)
+    near(oct.adoption, 56.8, 0.03)
+    near(oct.vendors.Anthropic, 44.8, 0.03)
+    near(oct.top1, 10199.2, 0.1)
   })
   it('Anthropic 采用率 2026-05 起超过 OpenAI', () => {
     expect(anthropicPassesOpenAI()).toBe('2026-05-01')

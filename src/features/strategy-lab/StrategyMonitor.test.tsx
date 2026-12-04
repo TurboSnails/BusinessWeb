@@ -25,7 +25,7 @@ function isAfterNow(line: string): boolean {
 function stubFetch(override?: Override): void {
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
     const path = String(input).replace(/^\/+/, '')
-    const forced = override?.(path)
+    const forced = override?.(path) ?? frozenMacroPosture(path) ?? frozenVolTarget(path)
     if (forced) return forced
     const file = resolve(PUBLIC, path)
     if (!existsSync(file)) return new Response('<!doctype html><html></html>', { status: 200, headers: { 'content-type': 'text/html' } })
@@ -35,6 +35,26 @@ function stubFetch(override?: Override): void {
     if (path.endsWith('.jsonl')) text = text.split('\n').filter(line => !line.trim() || !isAfterNow(line)).join('\n')
     return new Response(text, { status: 200, headers: { 'content-type': type } })
   }))
+}
+
+/**
+ * 宏观攻守每天更新「当月预估」：真实文件的读数日期会晚于固定的「今天」（2026-11-28），被判成「日期晚于应到交易日」。
+ * 这里把当月预估日期冻结成 NOW 前一个交易日，并去掉 NOW 所在月之后的月度行，其余字段沿用真实文件（各用例都适用）。
+ */
+function frozenMacroPosture(path: string): Response | null {
+  if (path !== 'data/macro-posture.json') return null
+  const body = JSON.parse(readFileSync(resolve(PUBLIC, path), 'utf8')) as { current?: Record<string, unknown>; backtest?: { live?: { rows?: { d?: string }[] } } }
+  const month = NOW.toISOString().slice(0, 7)
+  const live = body.backtest?.live
+  const backtest = live ? { ...body.backtest, live: { ...live, rows: (live.rows ?? []).filter(r => !r.d || r.d <= month) } } : body.backtest
+  return new Response(JSON.stringify({ ...body, current: { ...body.current, asOf: '2026-11-27' }, backtest }), { status: 200, headers: { 'content-type': 'application/json' } })
+}
+
+/** VT3 影子读数同理：当月读数日期冻结成 NOW 前一个交易日 */
+function frozenVolTarget(path: string): Response | null {
+  if (path !== 'data/vol-target-shadow.json') return null
+  const body = JSON.parse(readFileSync(resolve(PUBLIC, path), 'utf8')) as { current?: Record<string, unknown> }
+  return new Response(JSON.stringify({ ...body, current: { ...body.current, date: '2026-11-27' } }), { status: 200, headers: { 'content-type': 'application/json' } })
 }
 
 /**

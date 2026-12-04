@@ -252,7 +252,9 @@ async function daily() {
   for (const [date, result] of results) console.log(`  ${date} ${result.status === 'ok' ? `总量 ${result.row[1]} 股票 ${result.row[2]} 指数 ${result.row[3]}` : '当天没有数据'}`)
   for (const e of errors) console.warn(`  ${e.date} 取数失败：${e.error}`)
   const next = applyUpdate(payload, results, errors, today)
-  const wrote = writeDatasetFile(OUTPUT, next)
+  // 读回来的是整份旧外壳（含旧 generatedAt），envelopeFor 会原样沿用它；显式给本次生成时间，
+  // 否则生成时间永远停在回填那天、asOf 却往前走（2026-12-04 因此挡住 Pages 测试）。内容没变时仍不写文件
+  const wrote = writeDatasetFile(OUTPUT, next, { generatedAt: new Date().toISOString() })
   console.log(`${wrote ? '已更新' : '内容没变'}：最后一行 ${next.rows.at(-1)[0]}，缺失登记 ${next.missing.length} 天`)
   // 全部失败才算任务失败（个别日子没取到下次会重试）
   if (errors.length && !results.size) process.exitCode = 1
