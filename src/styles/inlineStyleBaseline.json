@@ -39,13 +39,17 @@
     "inline": 1,
     "color": 3
   },
+  "features/investment-plan/components/Plan2026RiskView.tsx": {
+    "inline": 1,
+    "color": 0
+  },
+  "features/investment-plan/components/Plan2026StressView.tsx": {
+    "inline": 2,
+    "color": 0
+  },
   "features/knowledge/GardenScene.tsx": {
     "inline": 0,
     "color": 8
-  },
-  "features/macro/CycleViews.tsx": {
-    "inline": 4,
-    "color": 0
   },
   "features/macro/FpeChart.tsx": {
     "inline": 2,
@@ -83,10 +87,6 @@
     "inline": 1,
     "color": 0
   },
-  "pages/InvestmentPlan2026.tsx": {
-    "inline": 3,
-    "color": 0
-  },
   "pages/InvestmentStrategy.tsx": {
     "inline": 71,
     "color": 2
@@ -100,7 +100,47 @@
     "color": 1
   },
   "pages/TradingPhilosophy.tsx": {
-    "inline": 465,
-    "color": 73
+    "inline": 1,
+    "color": 3
+  },
+  "pages/trading-philosophy/ChapterAction.tsx": {
+    "inline": 22,
+    "color": 5
+  },
+  "pages/trading-philosophy/ChapterClosing.tsx": {
+    "inline": 5,
+    "color": 0
+  },
+  "pages/trading-philosophy/ChapterDao.tsx": {
+    "inline": 27,
+    "color": 7
+  },
+  "pages/trading-philosophy/ChapterExecution.tsx": {
+    "inline": 125,
+    "color": 11
+  },
+  "pages/trading-philosophy/ChapterOptimization.tsx": {
+    "inline": 22,
+    "color": 3
+  },
+  "pages/trading-philosophy/ChapterPath.tsx": {
+    "inline": 28,
+    "color": 4
+  },
+  "pages/trading-philosophy/ChapterRisk.tsx": {
+    "inline": 22,
+    "color": 5
+  },
+  "pages/trading-philosophy/ChapterShu.tsx": {
+    "inline": 154,
+    "color": 30
+  },
+  "pages/trading-philosophy/ChapterTime.tsx": {
+    "inline": 19,
+    "color": 2
+  },
+  "pages/trading-philosophy/ChapterUnderstanding.tsx": {
+    "inline": 40,
+    "color": 3
   }
 }
