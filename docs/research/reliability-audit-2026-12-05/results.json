@@ -1,0 +1,1233 @@
+{
+  "study": "L-128",
+  "spec": "docs/research/reliability-audit-2026-12-05/SPEC.md",
+  "frozenCommit": "127a6947b4eb14ef2b2a0296aac7f0ae9287e122",
+  "nature": "审计 / 描述；不改 verdict",
+  "scope": [
+    {
+      "id": "L-007",
+      "verdict": "adopted",
+      "market": "us"
+    },
+    {
+      "id": "SPEC-RETURN13",
+      "verdict": "conditional",
+      "market": "us"
+    },
+    {
+      "id": "SPEC-CAP80",
+      "verdict": "adopted",
+      "market": "us"
+    },
+    {
+      "id": "L-027",
+      "verdict": "conditional",
+      "market": "us"
+    },
+    {
+      "id": "L-020",
+      "verdict": "conditional",
+      "market": "global"
+    },
+    {
+      "id": "L-029",
+      "verdict": "conditional",
+      "market": "us"
+    },
+    {
+      "id": "L-026",
+      "verdict": "works",
+      "market": "us"
+    },
+    {
+      "id": "L-012",
+      "verdict": "conditional",
+      "market": "us"
+    },
+    {
+      "id": "L-037",
+      "verdict": "works",
+      "market": "us"
+    },
+    {
+      "id": "L-042",
+      "verdict": "works",
+      "market": "global"
+    },
+    {
+      "id": "L-003",
+      "verdict": "conditional",
+      "market": "cn"
+    },
+    {
+      "id": "L-004",
+      "verdict": "conditional",
+      "market": "cn"
+    },
+    {
+      "id": "L-047",
+      "verdict": "conditional",
+      "market": "cn"
+    },
+    {
+      "id": "L-117",
+      "verdict": "works",
+      "market": "global"
+    },
+    {
+      "id": "L-078",
+      "verdict": "works",
+      "market": "us"
+    },
+    {
+      "id": "L-092",
+      "verdict": "works",
+      "market": "cn"
+    },
+    {
+      "id": "L-093",
+      "verdict": "conditional",
+      "market": "cn"
+    },
+    {
+      "id": "L-096",
+      "verdict": "works",
+      "market": "cn"
+    },
+    {
+      "id": "L-104",
+      "verdict": "works",
+      "market": "global"
+    },
+    {
+      "id": "L-098",
+      "verdict": "works",
+      "market": "hk"
+    },
+    {
+      "id": "L-055",
+      "verdict": "works",
+      "market": "us"
+    },
+    {
+      "id": "L-043",
+      "verdict": "pending",
+      "market": "cn"
+    },
+    {
+      "id": "L-044",
+      "verdict": "pending",
+      "market": "us"
+    },
+    {
+      "id": "L-045",
+      "verdict": "pending",
+      "market": "hk"
+    },
+    {
+      "id": "L-110",
+      "verdict": "pending",
+      "market": "cn"
+    },
+    {
+      "id": "L-069",
+      "verdict": "pending",
+      "market": "us"
+    }
+  ],
+  "method": {
+    "DSR": "Φ(z − E[max N])；独立标准正态近似",
+    "N_A": {
+      "us": 100,
+      "cn": 50,
+      "global": 40,
+      "hk": 15
+    },
+    "N_B": "results.json 逐月超额相关矩阵 + Nyholt",
+    "crisis": "L-104 R4",
+    "ENB": "Meucci 特征值熵"
+  },
+  "multipleTesting": [
+    {
+      "id": "L-007",
+      "verdictAtAudit": "adopted",
+      "market": "us",
+      "z": 1.9003403069712559,
+      "source": "L-010：v2.2 对恒定 70% 的 HAC z",
+      "placeboTests": 211,
+      "pOneSided": 0.028694237514630985,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.2642613986062295,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.004739336492890996
+    },
+    {
+      "id": "SPEC-RETURN13",
+      "verdictAtAudit": "conditional",
+      "market": "us",
+      "z": 0.3251071038855749,
+      "source": "RETURN-OBJECTIVE：M13 对持有，全样本 t",
+      "placeboTests": null,
+      "pOneSided": 0.3725500063178102,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.0137096614723015,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": null
+    },
+    {
+      "id": "SPEC-CAP80",
+      "verdictAtAudit": "adopted",
+      "market": "us",
+      "z": null,
+      "source": "固定上限的机械缩放，无检验统计量",
+      "placeboTests": null,
+      "pOneSided": null,
+      "N_A": 100,
+      "expectedMax_A": null,
+      "DSR_A": null,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": null,
+      "Holm_A_5pct": null,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-027",
+      "verdictAtAudit": "conditional",
+      "market": "us",
+      "z": 2.6600674686174592,
+      "source": "L-027 C1：8/8 段少跌的单侧符号检验",
+      "placeboTests": 10000,
+      "pOneSided": 0.003906250000000002,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.5515049731336285,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.0001
+    },
+    {
+      "id": "L-020",
+      "verdictAtAudit": "conditional",
+      "market": "global",
+      "z": 0.6622476824884141,
+      "source": "L-020：海外 6/9 成立的单侧符号检验",
+      "placeboTests": null,
+      "pOneSided": 0.25390625,
+      "N_A": 40,
+      "expectedMax_A": 2.1894802275371754,
+      "DSR_A": 0.06335159811916492,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-029",
+      "verdictAtAudit": "conditional",
+      "market": "us",
+      "z": 0.4830519673020484,
+      "source": "L-029 PPUT：17 段中 10 胜的单侧符号检验",
+      "placeboTests": null,
+      "pOneSided": 0.3145294189453125,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.02030201102653266,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-026",
+      "verdictAtAudit": "works",
+      "market": "us",
+      "z": 2.549104283706182,
+      "source": "L-026 P2：12 个月分块自助原始 p=0.0054",
+      "placeboTests": 10000,
+      "pOneSided": 0.005400000000000003,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.5073805658529933,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.0001
+    },
+    {
+      "id": "L-012",
+      "verdictAtAudit": "conditional",
+      "market": "us",
+      "z": 4.6,
+      "source": "L-012：1927 年以来超额年化 6.0%，t=4.6",
+      "placeboTests": null,
+      "pOneSided": 2.1124547025028537e-06,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.9807455811036005,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": true,
+      "Holm_A_5pct": true,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-037",
+      "verdictAtAudit": "works",
+      "market": "us",
+      "z": 3.130224949132696,
+      "source": "L-037 S1 对等权：循环平移原始 p=0.000873",
+      "placeboTests": 1144,
+      "pOneSided": 0.0008733624454148477,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.7256209277100292,
+      "N_B": 1.0,
+      "expectedMax_B": 0.0,
+      "DSR_B": 0.9991266375545852,
+      "HLZ": true,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.0008741258741258741
+    },
+    {
+      "id": "L-042",
+      "verdictAtAudit": "works",
+      "market": "global",
+      "z": 2.012199653395876,
+      "source": "L-042 R2：除美国发达市场时机检验原始 p=0.02210",
+      "placeboTests": 361,
+      "pOneSided": 0.02209944751381219,
+      "N_A": 40,
+      "expectedMax_A": 2.1894802275371754,
+      "DSR_A": 0.4296440043502235,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.002770083102493075
+    },
+    {
+      "id": "L-003",
+      "verdictAtAudit": "conditional",
+      "market": "cn",
+      "z": null,
+      "source": "79 只 ETF 没有可对应的单一全样本统计量",
+      "placeboTests": null,
+      "pOneSided": null,
+      "N_A": 50,
+      "expectedMax_A": null,
+      "DSR_A": null,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": null,
+      "Holm_A_5pct": null,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-004",
+      "verdictAtAudit": "conditional",
+      "market": "cn",
+      "z": 3.1473730169353815,
+      "source": "同规则 L-056：2005–2010 时机检验 p=0.000824（不是 2011–2026 的独立 p）",
+      "placeboTests": 1213,
+      "pOneSided": 0.0008237232289950565,
+      "N_A": 50,
+      "expectedMax_A": 2.2763030934203483,
+      "DSR_A": 0.808142012459836,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": true,
+      "Holm_A_5pct": true,
+      "placeboMinP": 0.0008244023083264633
+    },
+    {
+      "id": "L-047",
+      "verdictAtAudit": "conditional",
+      "market": "cn",
+      "z": 1.4709510776212786,
+      "source": "L-047 C1：循环平移原始 p=0.07065（不是 Holm p）",
+      "placeboTests": 183,
+      "pOneSided": 0.07065217391304346,
+      "N_A": 50,
+      "expectedMax_A": 2.2763030934203483,
+      "DSR_A": 0.21030828664051815,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.00546448087431694
+    },
+    {
+      "id": "L-117",
+      "verdictAtAudit": "works",
+      "market": "global",
+      "z": 1.9084116818884704,
+      "source": "L-117 C1：同步循环平移原始 p=0.02817",
+      "placeboTests": 212,
+      "pOneSided": 0.028169014084507053,
+      "N_A": 40,
+      "expectedMax_A": 2.1894802275371754,
+      "DSR_A": 0.38932891300146266,
+      "N_B": 1.0,
+      "expectedMax_B": 0.0,
+      "DSR_B": 0.971830985915493,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.0047169811320754715
+    },
+    {
+      "id": "L-078",
+      "verdictAtAudit": "works",
+      "market": "us",
+      "z": 2.8489799156823237,
+      "source": "L-078 R2：信号平移原始 p=0.002193；静态管理期货部分未被平移",
+      "placeboTests": 455,
+      "pOneSided": 0.00219298245614035,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.6249005172007074,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.002197802197802198
+    },
+    {
+      "id": "L-092",
+      "verdictAtAudit": "works",
+      "market": "cn",
+      "z": 3.536789540524039,
+      "source": "L-092 C1：持仓循环平移原始 p=0.000203",
+      "placeboTests": 4937,
+      "pOneSided": 0.0002025111381125962,
+      "N_A": 50,
+      "expectedMax_A": 2.2763030934203483,
+      "DSR_A": 0.8962530330214118,
+      "N_B": 1.9873428904570183,
+      "expectedMax_B": 0.513843258974594,
+      "DSR_B": 0.998748366625233,
+      "HLZ": true,
+      "Holm_A_5pct": true,
+      "placeboMinP": 0.00020255215718047398
+    },
+    {
+      "id": "L-093",
+      "verdictAtAudit": "conditional",
+      "market": "cn",
+      "z": 2.878477014766146,
+      "source": "L-093 C1：同池随机 20 只原始 p=0.001998",
+      "placeboTests": 1000,
+      "pOneSided": 0.001998001998001994,
+      "N_A": 50,
+      "expectedMax_A": 2.2763030934203483,
+      "DSR_A": 0.7264708135231714,
+      "N_B": 1.9873428904570183,
+      "expectedMax_B": 0.513843258974594,
+      "DSR_B": 0.9909760455472416,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.001
+    },
+    {
+      "id": "L-096",
+      "verdictAtAudit": "works",
+      "market": "cn",
+      "z": 1.4611518441589635,
+      "source": "L-096 C1：沪深 300 冬夏月均差 t=1.461",
+      "placeboTests": 924,
+      "pOneSided": 0.07198688757934997,
+      "N_A": 50,
+      "expectedMax_A": 2.2763030934203483,
+      "DSR_A": 0.20749286959172503,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.0010822510822510823
+    },
+    {
+      "id": "L-104",
+      "verdictAtAudit": "works",
+      "market": "global",
+      "z": 2.21,
+      "source": "L-104：20 市场等权冬夏月均差 t=2.21",
+      "placeboTests": 924,
+      "pOneSided": 0.013552581146419981,
+      "N_A": 40,
+      "expectedMax_A": 2.1894802275371754,
+      "DSR_A": 0.508185630373904,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.0010822510822510823
+    },
+    {
+      "id": "L-098",
+      "verdictAtAudit": "works",
+      "market": "hk",
+      "z": 2.6275927300017177,
+      "source": "L-098 C1：平稳块自助原始 p=0.004300",
+      "placeboTests": 10000,
+      "pOneSided": 0.0042995700429957,
+      "N_A": 15,
+      "expectedMax_A": 1.7706835835948422,
+      "DSR_A": 0.8042524512274611,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": 0.0001
+    },
+    {
+      "id": "L-055",
+      "verdictAtAudit": "works",
+      "market": "us",
+      "z": 4.522281989571874,
+      "source": "L-055 C1 对 M13：Newey–West t=4.522",
+      "placeboTests": null,
+      "pOneSided": 3.0588241670388538e-06,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.9767968606523666,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": true,
+      "Holm_A_5pct": true,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-043",
+      "verdictAtAudit": "pending",
+      "market": "cn",
+      "z": 3.19,
+      "source": "因子实验室验证区：cn_multi4 等权月超额 t=3.19；锁箱未判",
+      "placeboTests": null,
+      "pOneSided": 0.0007113639686453635,
+      "N_A": 50,
+      "expectedMax_A": 2.2763030934203483,
+      "DSR_A": 0.8195619350340927,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": true,
+      "Holm_A_5pct": true,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-044",
+      "verdictAtAudit": "pending",
+      "market": "us",
+      "z": 5.2,
+      "source": "因子实验室 R9：四因子等权全样本 α 的 t=5.2；锁箱未判",
+      "placeboTests": null,
+      "pOneSided": 9.96442631693347e-08,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.996200622445266,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": true,
+      "Holm_A_5pct": true,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-045",
+      "verdictAtAudit": "pending",
+      "market": "hk",
+      "z": 2.9,
+      "source": "因子实验室验证区：hk_vqs52 等权月超额 t=2.90；锁箱未判",
+      "placeboTests": null,
+      "pOneSided": 0.0018658133003840382,
+      "N_A": 15,
+      "expectedMax_A": 1.7706835835948422,
+      "DSR_A": 0.8706178109454988,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": true,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-110",
+      "verdictAtAudit": "pending",
+      "market": "cn",
+      "z": null,
+      "source": "前推项；历史由多轮挑选得出，没有预注册检验统计量",
+      "placeboTests": null,
+      "pOneSided": null,
+      "N_A": 50,
+      "expectedMax_A": null,
+      "DSR_A": null,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": null,
+      "Holm_A_5pct": null,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-069",
+      "verdictAtAudit": "pending",
+      "market": "us",
+      "z": 0.2866059441855708,
+      "source": "L-069：历史 12 笔中 7 胜的单侧符号检验；事后选定",
+      "placeboTests": null,
+      "pOneSided": 0.38720703125,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.012416298823733674,
+      "N_B": null,
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": null
+    }
+  ],
+  "methodB": {
+    "groups": {
+      "us": {
+        "included": [
+          "L-037"
+        ],
+        "N": 1.0,
+        "window": [
+          "1927-07",
+          "2026-09"
+        ],
+        "months": 1191,
+        "correlation": [
+          [
+            1.0
+          ]
+        ]
+      },
+      "cn": {
+        "included": [
+          "L-092",
+          "L-093"
+        ],
+        "N": 1.9873428904570183,
+        "window": [
+          "2018-01",
+          "2026-11"
+        ],
+        "months": 107,
+        "correlation": [
+          [
+            1.0,
+            -0.11250382012617051
+          ],
+          [
+            -0.11250382012617051,
+            0.9999999999999999
+          ]
+        ]
+      },
+      "global": {
+        "included": [
+          "L-117"
+        ],
+        "N": 1.0,
+        "window": [
+          "2007-04",
+          "2026-10"
+        ],
+        "months": 235,
+        "correlation": [
+          [
+            1.0
+          ]
+        ]
+      },
+      "hk": {
+        "included": [],
+        "N": null
+      }
+    }
+  },
+  "independentBets": {
+    "included": [
+      "L-037",
+      "L-092",
+      "L-117"
+    ],
+    "excluded": [
+      "L-007",
+      "SPEC-CAP80",
+      "L-026",
+      "L-042",
+      "L-078",
+      "L-096",
+      "L-104",
+      "L-098",
+      "L-055"
+    ],
+    "commonWindow": [
+      "2007-04",
+      "2026-09"
+    ],
+    "months": 234,
+    "benchmark": {
+      "L-037": "11 板块等权",
+      "L-092": "沪深 300 全收益",
+      "L-117": "三地固定 43/36/21"
+    },
+    "correlation": [
+      [
+        1.0,
+        0.07266513171601424,
+        0.058437210063965336
+      ],
+      [
+        0.07266513171601424,
+        0.9999999999999998,
+        0.5144621587286371
+      ],
+      [
+        0.058437210063965336,
+        0.5144621587286371,
+        1.0
+      ]
+    ],
+    "eigenvalues": [
+      0.4853379309310241,
+      0.9840021892815107,
+      1.5306598797874644
+    ],
+    "enb": 2.728231980466201,
+    "crisis": [
+      {
+        "period": "2008",
+        "from": "2007-11",
+        "to": "2009-02",
+        "months": 16,
+        "coverage": [
+          "L-037",
+          "L-092",
+          "L-117"
+        ],
+        "L-037": {
+          "cumulativeReturn": -0.38073296034373616,
+          "mdd": -0.3954205874277078
+        },
+        "L-092": {
+          "cumulativeReturn": -0.14564169441792219,
+          "mdd": -0.3520102901911871
+        },
+        "L-117": {
+          "cumulativeReturn": -0.45254007260474194,
+          "mdd": -0.45254007260474194
+        },
+        "combined": {
+          "cumulativeReturn": -0.3328120144585329,
+          "mdd": -0.33467175752420286
+        }
+      },
+      {
+        "period": "2020",
+        "from": "2020-02",
+        "to": "2020-03",
+        "months": 2,
+        "coverage": [
+          "L-037",
+          "L-092",
+          "L-117"
+        ],
+        "L-037": {
+          "cumulativeReturn": -0.2203347983132431,
+          "mdd": -0.2203347983132431
+        },
+        "L-092": {
+          "cumulativeReturn": -0.06909119269522535,
+          "mdd": -0.08899887276313945
+        },
+        "L-117": {
+          "cumulativeReturn": -0.11857731219760559,
+          "mdd": -0.11857731219760559
+        },
+        "combined": {
+          "cumulativeReturn": -0.13701384904220437,
+          "mdd": -0.13701384904220437
+        }
+      },
+      {
+        "period": "2022",
+        "from": "2022-01",
+        "to": "2022-09",
+        "months": 9,
+        "coverage": [
+          "L-037",
+          "L-092",
+          "L-117"
+        ],
+        "L-037": {
+          "cumulativeReturn": -0.09097772514573632,
+          "mdd": -0.184923298557214
+        },
+        "L-092": {
+          "cumulativeReturn": 0.22586483386389156,
+          "mdd": -0.04005049071087219
+        },
+        "L-117": {
+          "cumulativeReturn": -0.12337747665349297,
+          "mdd": -0.12337747665349297
+        },
+        "combined": {
+          "cumulativeReturn": 0.0017817363198882052,
+          "mdd": -0.054010686860589074
+        }
+      }
+    ],
+    "l061Reference": {
+      "window": "1991-11 至 2026-05",
+      "modules": 7,
+      "enb": 6.27,
+      "note": "旧口径含 v2.2、板块、防守、风格、管理期货、国债、黄金；不是本次 12 项的全覆盖结果。"
+    }
+  },
+  "crisisExclusion": {
+    "L-007": {
+      "status": "未计算",
+      "note": "宏观显著性 results.json 只有汇总，未保存逐月策略与基准序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "SPEC-RETURN13": {
+      "status": "未计算",
+      "note": "RETURN-OBJECTIVE results.json 只有分段汇总。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "SPEC-CAP80": {
+      "status": "未计算",
+      "note": "cap-table 只有不同上限的汇总，未保存逐月序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-027": {
+      "status": "未计算",
+      "note": "原研究给出 Lm29，但不是本表要求的年化差与回撤差；不用比率冒充。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-020": {
+      "status": "未计算",
+      "note": "海外确认 results.json 只有逐指数汇总。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-029": {
+      "status": "未计算",
+      "note": "原有留一法是 17 次急跌事件损失比，不是基准 ≥20% 月度危机段。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-026": {
+      "status": "未计算",
+      "note": "防守倾斜 results.json 只有事件与汇总，无逐月序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-012": {
+      "status": "未计算",
+      "note": "原研究只有 t 与分段汇总，无可重算的逐月序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-037": {
+      "status": "已计算",
+      "removed": {
+        "peak": "1929-08",
+        "trough": "1932-05",
+        "benchmarkDrawdown": -0.8282202958343523,
+        "returnMonths": [
+          "1929-09",
+          "1932-05"
+        ]
+      },
+      "annualDiffPp": 1.8477617982065153,
+      "mddDiffPp": -1.493438697545546,
+      "candidateAnnualAfter": 0.15055434592074546,
+      "benchmarkAnnualAfter": 0.1320767279386803,
+      "candidateMddAfter": -0.5015100342750463,
+      "benchmarkMddAfter": -0.4865756472995908,
+      "method": "从 results.json 逐月总收益按 L-104 R4 重算"
+    },
+    "L-042": {
+      "status": "未计算",
+      "note": "风格轮动 results.json 只有汇总；不在本审计另读锁箱输入。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-003": {
+      "status": "未计算",
+      "note": "79 只 ETF 的结果没有统一逐月策略序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-004": {
+      "status": "未计算",
+      "note": "15 指数结果只有逐指数汇总；不把 15 个不同基准混成一条序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-047": {
+      "status": "未计算",
+      "note": "原研究按日危机段，results.json 无逐月策略与基准序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-117": {
+      "status": "已计算",
+      "removed": {
+        "peak": "2007-10",
+        "trough": "2009-02",
+        "benchmarkDrawdown": -0.5819787505442344,
+        "returnMonths": [
+          "2007-11",
+          "2009-02"
+        ]
+      },
+      "annualDiffPp": -1.45798391468559,
+      "mddDiffPp": 2.910770562000542,
+      "candidateAnnualAfter": 0.10927859907250981,
+      "benchmarkAnnualAfter": 0.12385843821936571,
+      "candidateMddAfter": -0.18808619128401494,
+      "benchmarkMddAfter": -0.21719389690402036,
+      "method": "从 results.json 逐月总收益按 L-104 R4 重算"
+    },
+    "L-078": {
+      "status": "未计算",
+      "note": "AQR 条款下 results.json 不保存月度序列；原 G6 删最好回补段，不是本表口径。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-092": {
+      "status": "已计算",
+      "removed": {
+        "peak": "2007-10",
+        "trough": "2008-10",
+        "benchmarkDrawdown": -0.7047251587452636,
+        "returnMonths": [
+          "2007-11",
+          "2008-10"
+        ]
+      },
+      "annualDiffPp": 12.026704588241689,
+      "mddDiffPp": 13.605595724197473,
+      "candidateAnnualAfter": 0.28485319602826764,
+      "benchmarkAnnualAfter": 0.16458615014585076,
+      "candidateMddAfter": -0.2645960141954674,
+      "benchmarkMddAfter": -0.40065197143744213,
+      "method": "从 results.json 逐月总收益按 L-104 R4 重算"
+    },
+    "L-093": {
+      "status": "未计算",
+      "note": "navMonthly 的中证转债月末回撤只有约 17.47%，未达到 20%；原研究 −21.85% 是日度口径，不能混用。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-096": {
+      "status": "未计算",
+      "note": "原研究直接给出删去 2007-10-16 至 2008-11-04 后回撤差；年化差未列出。",
+      "removed": {
+        "peak": "2007-10-16",
+        "trough": "2008-11-04"
+      },
+      "annualDiffPp": null,
+      "mddDiffPp": 12.760424015967676,
+      "method": "直接引用 L-096 R4"
+    },
+    "L-104": {
+      "status": "未计算",
+      "note": "原研究直接给出删去 2007-10 至 2009-02 后回撤差；年化差未列出，输入未入库。",
+      "removed": {
+        "peak": "2007-10",
+        "trough": "2009-02"
+      },
+      "annualDiffPp": null,
+      "mddDiffPp": 6.295789098422311,
+      "method": "直接引用 L-104 R4"
+    },
+    "L-098": {
+      "status": "未计算",
+      "note": "原 R4 删除最好年份，不是本表危机段；results.json 无逐月序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-055": {
+      "status": "未计算",
+      "note": "原危机留一法只给损失比范围，未给删段后的年化差与回撤差。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-043": {
+      "status": "未计算",
+      "note": "锁箱待判，范围内 results.json 无可用逐月组合与基准序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-044": {
+      "status": "未计算",
+      "note": "尚未预注册与解封，范围内 results.json 无可用逐月组合与基准序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-045": {
+      "status": "未计算",
+      "note": "锁箱待判，范围内 results.json 无可用逐月组合与基准序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-110": {
+      "status": "未计算",
+      "note": "前推项；历史为事后挑选，results.json 无逐月序列。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    },
+    "L-069": {
+      "status": "未计算",
+      "note": "只有 12 个事件窗口，没有连续月度基准危机段。",
+      "removed": null,
+      "annualDiffPp": null,
+      "mddDiffPp": null
+    }
+  },
+  "dailyDrawdown": [
+    {
+      "id": "L-007",
+      "name": "v2.2",
+      "dailyMdd": -0.3297512229104327,
+      "within25": false,
+      "source": "L-020 cap-table.json，1973–2026，按日净值。"
+    },
+    {
+      "id": "SPEC-CAP80",
+      "name": "美股上限 80%",
+      "dailyMdd": -0.2701519579388967,
+      "within25": false,
+      "source": "L-020 cap-table.json，同一日度输入与成交口径。"
+    },
+    {
+      "id": "L-078",
+      "name": "R2",
+      "dailyMdd": null,
+      "within25": null,
+      "source": "未计算：R2 含 AQR 管理期货月收益，仓库无该腿日度序列；月末 MDD −20.55% 不作替代。"
+    }
+  ],
+  "annotations": {
+    "L-007": {
+      "rating": "低",
+      "keyNumber": "DSR(A) 0.264；日度最大回撤 -32.98%，仍深于 25%。"
+    },
+    "SPEC-RETURN13": {
+      "rating": "低",
+      "keyNumber": "全样本对持有 t 0.33，DSR(A) 0.014。"
+    },
+    "SPEC-CAP80": {
+      "rating": "高",
+      "keyNumber": "日度最大回撤 -27.02%，比 v2.2 浅 5.96 个百分点，但仍深于 25%。"
+    },
+    "L-027": {
+      "rating": "低",
+      "keyNumber": "8/8 少跌对应 DSR(A) 0.552；原安慰剂 Holm p 0.153。"
+    },
+    "L-020": {
+      "rating": "低",
+      "keyNumber": "海外 6/9 的符号检验 DSR(A) 0.063。"
+    },
+    "L-029": {
+      "rating": "低",
+      "keyNumber": "10/17 的符号检验 DSR(A) 0.020；逐事件留一损失比 0.747–0.811。"
+    },
+    "L-026": {
+      "rating": "低",
+      "keyNumber": "DSR(A) 0.507；2015 年起夏普 0.71 对 0.77。"
+    },
+    "L-012": {
+      "rating": "中",
+      "keyNumber": "DSR(A) 0.981；2000 年后 t 1.6。"
+    },
+    "L-037": {
+      "rating": "低",
+      "keyNumber": "DSR(A) 0.726；近期体检已失效。"
+    },
+    "L-042": {
+      "rating": "中",
+      "keyNumber": "DSR(A) 0.430；锁箱 35 个月 R2 达确认门槛。"
+    },
+    "L-003": {
+      "rating": "中",
+      "keyNumber": "无单一可折减统计量；L-095 复权更正后四条结论不变。"
+    },
+    "L-004": {
+      "rating": "中",
+      "keyNumber": "同规则 L-056 p 0.000824 对应 DSR(A) 0.808；2015 年起 15/15 回撤更浅。"
+    },
+    "L-047": {
+      "rating": "低",
+      "keyNumber": "DSR(A) 0.210；原时机 p 0.0707、Holm 0.141。"
+    },
+    "L-117": {
+      "rating": "低",
+      "keyNumber": "DSR(A) 0.389；去掉 2008 段后回撤只浅 2.91 个百分点。"
+    },
+    "L-078": {
+      "rating": "中",
+      "keyNumber": "DSR(A) 0.625；日度 R2 未计算，月末回撤 −20.55%。"
+    },
+    "L-092": {
+      "rating": "低",
+      "keyNumber": "DSR(A) 0.896；但原池在 5,985 种中第 1，换池不成立。"
+    },
+    "L-093": {
+      "rating": "低",
+      "keyNumber": "DSR(A) 0.726；前半段回撤深 8.42 个百分点，R1 未过。"
+    },
+    "L-096": {
+      "rating": "低",
+      "keyNumber": "DSR(A) 0.207；去掉 2008 段后回撤仍浅 12.76 个百分点。"
+    },
+    "L-104": {
+      "rating": "中",
+      "keyNumber": "DSR(A) 0.508；C2 为 19/20，去掉最好危机后 C1 回撤仍浅 6.30 个百分点。"
+    },
+    "L-098": {
+      "rating": "中",
+      "keyNumber": "DSR(A) 0.804；3110 前半段每年只多 0.09 个百分点。"
+    },
+    "L-055": {
+      "rating": "中",
+      "keyNumber": "DSR(A) 0.977；2010 年后增量 0.34 个百分点 / 年。"
+    },
+    "L-043": {
+      "rating": "中",
+      "keyNumber": "DSR(A) 0.820；锁箱未判，成分事后挑选。"
+    },
+    "L-044": {
+      "rating": "中",
+      "keyNumber": "DSR(A) 0.996；锁箱未判。"
+    },
+    "L-045": {
+      "rating": "低",
+      "keyNumber": "DSR(A) 0.871；缺退市股且锁箱未判。"
+    },
+    "L-110": {
+      "rating": "低",
+      "keyNumber": "无统计量；2014–2020 上半年年化低 2.8 个百分点，历史来自多轮挑选。"
+    },
+    "L-069": {
+      "rating": "低",
+      "keyNumber": "12 笔 7 胜对应 DSR(A) 0.012；去掉最好一笔仍多 1.09 个百分点，但属事后选定。"
+    }
+  },
+  "notComputed": {
+    "methodB": [
+      "L-007",
+      "SPEC-RETURN13",
+      "SPEC-CAP80",
+      "L-027",
+      "L-020",
+      "L-029",
+      "L-026",
+      "L-012",
+      "L-042",
+      "L-003",
+      "L-004",
+      "L-047",
+      "L-078",
+      "L-096",
+      "L-104",
+      "L-098",
+      "L-055",
+      "L-043",
+      "L-044",
+      "L-045",
+      "L-110",
+      "L-069"
+    ],
+    "dailyDrawdown": [
+      "L-078"
+    ],
+    "crisisExclusion": [
+      "L-007",
+      "SPEC-RETURN13",
+      "SPEC-CAP80",
+      "L-027",
+      "L-020",
+      "L-029",
+      "L-026",
+      "L-012",
+      "L-042",
+      "L-003",
+      "L-004",
+      "L-047",
+      "L-078",
+      "L-093",
+      "L-096",
+      "L-104",
+      "L-098",
+      "L-055",
+      "L-043",
+      "L-044",
+      "L-045",
+      "L-110",
+      "L-069"
+    ]
+  }
+}

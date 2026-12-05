@@ -1679,6 +1679,42 @@ next: '综合策略不改。已移到「通过检验」页，2026-12 起建前�
   },
 ]
 
+const RELIABILITY_REVIEW: Record<string, { rating: '高' | '中' | '低'; keyNumber: string }> = {
+  'L-007': { rating: '低', keyNumber: 'DSR(A) 0.264；日度最大回撤 −32.98%，仍深于 25%。' },
+  'SPEC-RETURN13': { rating: '低', keyNumber: '全样本对持有 t 0.33，DSR(A) 0.014。' },
+  'SPEC-CAP80': { rating: '高', keyNumber: '日度最大回撤 −27.02%，比 v2.2 浅 5.96 个百分点，但仍深于 25%。' },
+  'L-027': { rating: '低', keyNumber: '8/8 少跌对应 DSR(A) 0.552；原安慰剂 Holm p 0.153。' },
+  'L-020': { rating: '低', keyNumber: '海外 6/9 的符号检验 DSR(A) 0.063。' },
+  'L-029': { rating: '低', keyNumber: '10/17 的符号检验 DSR(A) 0.020；逐事件留一损失比 0.747–0.811。' },
+  'L-026': { rating: '低', keyNumber: 'DSR(A) 0.507；2015 年起夏普 0.71 对 0.77。' },
+  'L-012': { rating: '中', keyNumber: 'DSR(A) 0.981；2000 年后 t 1.6。' },
+  'L-037': { rating: '低', keyNumber: 'DSR(A) 0.726；近期体检已失效。' },
+  'L-042': { rating: '中', keyNumber: 'DSR(A) 0.430；锁箱 35 个月 R2 达确认门槛。' },
+  'L-003': { rating: '中', keyNumber: '无单一可折减统计量；L-095 复权更正后四条结论不变。' },
+  'L-004': { rating: '中', keyNumber: '同规则 L-056 p 0.000824 对应 DSR(A) 0.808；2015 年起 15/15 回撤更浅。' },
+  'L-047': { rating: '低', keyNumber: 'DSR(A) 0.210；原时机 p 0.0707、Holm 0.141。' },
+  'L-117': { rating: '低', keyNumber: 'DSR(A) 0.389；去掉 2008 段后回撤只浅 2.91 个百分点。' },
+  'L-078': { rating: '中', keyNumber: 'DSR(A) 0.625；日度 R2 未计算，月末回撤 −20.55%。' },
+  'L-092': { rating: '低', keyNumber: 'DSR(A) 0.896；但原池在 5,985 种中第 1，换池不成立。' },
+  'L-093': { rating: '低', keyNumber: 'DSR(A) 0.726；前半段回撤深 8.42 个百分点，R1 未过。' },
+  'L-096': { rating: '低', keyNumber: 'DSR(A) 0.207；去掉 2008 段后回撤仍浅 12.76 个百分点。' },
+  'L-104': { rating: '中', keyNumber: 'DSR(A) 0.508；C2 为 19/20，去掉最好危机后 C1 回撤仍浅 6.30 个百分点。' },
+  'L-098': { rating: '中', keyNumber: 'DSR(A) 0.804；3110 前半段每年只多 0.09 个百分点。' },
+  'L-055': { rating: '中', keyNumber: 'DSR(A) 0.977；2010 年后增量 0.34 个百分点 / 年。' },
+  'L-043': { rating: '中', keyNumber: 'DSR(A) 0.820；锁箱未判，成分事后挑选。' },
+  'L-044': { rating: '中', keyNumber: 'DSR(A) 0.996；锁箱未判。' },
+  'L-045': { rating: '低', keyNumber: 'DSR(A) 0.871；缺退市股且锁箱未判。' },
+  'L-110': { rating: '低', keyNumber: '无统计量；2014–2020 上半年年化低 2.8 个百分点，历史来自多轮挑选。' },
+  'L-069': { rating: '低', keyNumber: '12 笔 7 胜对应 DSR(A) 0.012；去掉最好一笔仍多 1.09 个百分点，但属事后选定。' },
+}
+
+for (const entry of STRATEGY_SUMMARY) {
+  const review = RELIABILITY_REVIEW[entry.id]
+  if (!review) continue
+  entry.verdictText = `${entry.verdictText} · 可靠度复核（L-128）：${review.rating}`
+  entry.why = `${entry.why}${review.keyNumber}`
+}
+
 /** 跨研究的经验：什么样的思路常常有效、常常失败 */
 export const LESSONS: Lesson[] = [
   {
@@ -1716,6 +1752,10 @@ export const LESSONS: Lesson[] = [
   {
     text: '选股因子常见「排得准、赚不到」：截面排序很显著，但剔除微盘、按市值只做多后超额不够；A 股能留下的是业绩超预期、换手稳定这类信号，追突破、追动量在 A 股反而亏。',
     evidence: ['FL-R2', 'FL-R3', 'FL-R7', 'FL-R12', 'FL-R5', 'FL-R4', 'FL-R13', 'FL-R11', 'L-048'],
+  },
+  {
+    text: '历史通过不等于折扣后仍强：L-128 复核里，美国四因子与管理期货的 DSR(A) 分别为 0.996 / 0.977，但前者锁箱未判、后者近期增量缩小；可得的三条超额序列 ENB 为 2.73 / 3，v2.2 与 80% 上限的日度回撤 −32.98% / −27.02% 都超过 25%。这些只是可靠度注记，不改原结论。',
+    evidence: ['L-044', 'L-055', 'L-061', 'L-020'],
   },
 ]
 

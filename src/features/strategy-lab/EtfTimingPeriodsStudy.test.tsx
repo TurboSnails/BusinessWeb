@@ -183,7 +183,7 @@ describe('研究中 · L-063 朋友 ETF 择时分时段回测汇总', () => {
     expect(by('L-003')?.verdict).toBe('conditional')
     expect(by('L-003')?.link).toEqual({ path: '/invest/strategy-lab', hash: 'lab-etf-timing-periods' })
     expect(by('L-004')?.verdict).toBe('conditional')
-    expect(by('L-004')?.verdictText).toBe('部分通过 · 影子运行')
+    expect(by('L-004')?.verdictText).toBe('部分通过 · 影子运行 · 可靠度复核（L-128）：中')
     expect(by('L-004')?.link).toEqual({ path: '/invest/strategy-lab', hash: 'lab-v01' })
     expect(by('L-056')?.verdict).toBe('unreliable')
     expect(by('L-056')?.verdictText).toBe('不通过')
