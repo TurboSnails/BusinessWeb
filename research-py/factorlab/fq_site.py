@@ -30,6 +30,12 @@ ROUNDS = "docs/research/factorlab/rounds"
 PREREG = "docs/research/factorlab-confirm-2026Q4"
 OFFICIAL = f"{PREREG}/forward.json"
 FIRST_MONTH = pd.Period("2026-11", freq="M")
+NEUTRAL_EP = "cn_ep_ttm_neutral"
+NEUTRAL_EP_SINCE = "2026-12-31"
+NEUTRAL_FAMILY = "R6-cn-value-indneutral"
+BSE_CODE_SWITCH = pd.Timestamp("2025-10-09")
+# The securities feed retains these BSE codes as listed after their transfers to SSE/SZSE.
+BSE_TRANSFER_ENDS = {"832317": "2022-04-26", "833874": "2022-07-18", "833994": "2022-07-25"}
 EVIDENCE_END = "2023-09-30"
 SPEC = UniverseSpec().resolved("cn")
 TOP_Q = 0.2
@@ -71,6 +77,7 @@ PRESETS = {
     "cn_fscore_cheap": ("便宜 + 基本面改善", "R15", "R15-cn-M", ("cn_bp", "f8"), "便宜改善"),
     "cn_dy_ttm": ("高股息", "R12", "R12-cn", ("cn_dy_ttm",), "高股息"),
     "cn_ep_ttm": ("盈利收益率（低 PE）", "R2", "R2-cn-value", ("cn_ep_ttm",), "低 PE"),
+    NEUTRAL_EP: ("行业中性低 PE", "R6", NEUTRAL_FAMILY, ("cn_ep_ttm",), "中性低 PE"),
 }
 COMPONENT_LABELS = {
     "turnover_vol_20d": "换手波动", "rev_1m": "1 个月反转", "vol_60d": "60 日波动",
@@ -102,10 +109,12 @@ VERDICTS = {
                         f"{ROUNDS}/R15-2026-11-28.md", "tmu_cap", False),
     "cn_dy_ttm": ("gate1_failed", "市值加权和等权在探索期均未达到筛选标准。",
                   f"{ROUNDS}/R12-2026-11-28.md", "tmu_cap", False),
+    NEUTRAL_EP: ("not_incremental", "同行业、同规模里比便宜：前两关通过"
+                 "（市值加权超额 t {explore:.2f}，换另一批股票 {validate:.2f}），但扣掉量价因子后增量不显著。",
+                 f"{ROUNDS}/R6-2026-11-27.md", "tmu_cap", False),
 }
 NEUTRAL_VERDICT = ("reference", "同时控制行业与规模后的对照。",
                    f"{ROUNDS}/R6-2026-11-27.md", "tmu_cap", False)
-NEUTRAL_FAMILY = "R6-cn-value-indneutral"
 
 UNIVERSE_FIELDS = {"close_adj", "mcap_float", "volume", "amount", "is_suspended"}
 FORWARD_FIELDS = UNIVERSE_FIELDS | {"open", "high", "low", "close", "limit_up", "limit_down"}
@@ -119,7 +128,7 @@ SELECTION_RULES = [
     "组合分在剔除最小 30% 流通市值后的股票池内再去极值并标准化。",
     "前 20% 按有限且可用于市值加权的分数计名额，四舍五入，至少 1 只。",
     "并列按股票代码的固定哈希排序。排名与前 20% 名单使用同一顺序。",
-    "行业内百分位只作展示，选股排序不做行业中性化。",
+    "行业内百分位只作展示。行业中性低 PE 在主口径股票池内控制行业和流通市值后再排序。",
 ]
 
 
@@ -151,7 +160,11 @@ def factor_meta(key):
                 doc=spec.doc, financialsApplicable=key not in FIN_DISPLAY_EXCLUDED)
 
 
-def preset_meta(key):
+def registered_factor(key):
+    return "cn_ep_ttm" if key == NEUTRAL_EP else key
+
+
+def preset_meta(key, neutral_ep_note):
     label, round_name, _, components, short = PRESETS[key]
     out = dict(key=key, label=label, short=short, round=round_name, **verdict_fields(VERDICTS[key]))
     out["components"] = [
@@ -160,6 +173,11 @@ def preset_meta(key):
     ]
     if key == "cn_fscore_cheap":
         out["selectionNote"] = "账面市值比前 40% 在全市场排名，探索区在其 70% 证券子集内排名。"
+    if key == NEUTRAL_EP:
+        out["verdictNote"] = neutral_ep_note
+        out["components"][0]["label"] += "（行业与市值中性化）"
+        out["since"] = NEUTRAL_EP_SINCE
+        out["selectionNote"] = "没有点时行业的股票（主要是早年和退市股）在回测里不会入选；快照同理。"
     return out
 
 
@@ -185,7 +203,23 @@ def price_panel(fields, start, end):
     return {name: prices.pivot(index="date", columns="code", values=name).sort_index() for name in fields}
 
 
-def screen_date(bar_counts, securities, now):
+def screen_securities(securities):
+    ends = pd.to_datetime(securities["code"].map(BSE_TRANSFER_ENDS))
+    if "exchange" in securities and "name" in securities:
+        bse = securities["exchange"].eq("BSE").fillna(False)
+        code = securities["code"].astype("string")
+        # BSE switched incumbent listings to 920 on 2025-10-09. Pair unique names
+        # among the successor codes that were listed by the switch.
+        new = securities.loc[bse & code.str.startswith("920") & securities["list_date"].le(BSE_CODE_SWITCH)]
+        new_names = new.dropna(subset=["name"]).drop_duplicates("name", keep=False)["name"]
+        migrated = bse & ~code.str.startswith("920") & securities["name"].isin(new_names)
+        ends = ends.mask(migrated & ends.isna(), BSE_CODE_SWITCH)
+    return securities.assign(delist_date=securities["delist_date"].fillna(ends))
+
+
+def screen_date(bar_counts, securities, now, cutoff=None):
+    if cutoff is not None:
+        bar_counts = bar_counts.loc[:cutoff]
     days = bar_counts.index
     complete = month_end_dates(days)
     eligible = complete[complete.to_period("M") >= FIRST_MONTH]
@@ -197,9 +231,11 @@ def screen_date(bar_counts, securities, now):
         raise ValueError("没有可用的首期行情")
     expected = pd.Timestamp(now).tz_convert("Asia/Shanghai").tz_localize(None).to_period("M") - 1
     notes = []
-    if asof not in complete or asof.to_period("M") < expected:
+    if cutoff is not None:
+        notes.append(f"本次以 {iso(cutoff)} 为截面截止日。")
+    elif asof not in complete or asof.to_period("M") < expected:
         notes.append("行情尚未覆盖应更新的月末。")
-    sec = securities.drop_duplicates("code")
+    sec = screen_securities(securities).drop_duplicates("code")
     pos = days.get_loc(asof)
     skipped = []
     for i in range(pos, max(pos - 6, 0), -1):
@@ -209,7 +245,7 @@ def screen_date(bar_counts, securities, now):
         if bars * 100 >= previous * 98 and bars * 100 >= listed * 95:
             if skipped:
                 notes.append(f"{'、'.join(skipped)} 行情未完整更新。")
-            if notes:
+            if day != cutoff and notes:
                 notes.append(f"使用最近通过行情完整性检查的截面（{iso(day)}）。")
             return day, "".join(notes) or None
         skipped.append(iso(day))
@@ -217,12 +253,13 @@ def screen_date(bar_counts, securities, now):
 
 
 def load_screen_panel(days, asof, securities):
-    keys = FACTORS.keys() | PRESETS.keys()
+    keys = FACTORS.keys() | {registered_factor(key) for key in PRESETS}
     needs = set().union(*(get(key).needs for key in keys))
     lookback = max(max(get(key).lookback for key in keys), SPEC.min_list_days + 1)
     start = days[days <= asof][-lookback:][0]
     fields = (needs - set(fin.PROVIDES)) | set(fin.NEEDS) | UNIVERSE_FIELDS | {"is_st"}
     panel = price_panel(fields, start, asof)
+    securities = screen_securities(securities)
     active = securities.loc[securities["list_date"].le(asof)
                             & (securities["delist_date"].isna() | securities["delist_date"].gt(asof)), "code"]
     codes = panel["close_adj"].columns.union(pd.Index(active))
@@ -255,8 +292,9 @@ def universe_rows(panel, asof, securities):
     return before, after, adv
 
 
-def preset_selection(raw, main, cap, direction):
-    signal = standard_pipeline(raw, main).iloc[0] * direction
+def preset_selection(raw, main, cap, direction, *, log_size=None, industry=None):
+    signal = standard_pipeline(raw, main, mad_n=5, log_size=log_size, industry=industry,
+                               method="zscore").iloc[0] * direction
     values = signal.where(np.isfinite(cap) & (cap > 0)).to_numpy(float)
     keys = backtest.tie_keys(raw.columns)
     ordered = backtest.order_desc(values, keys)
@@ -266,9 +304,10 @@ def preset_selection(raw, main, cap, direction):
             rank, backtest.select_top(values, keys, top_q=TOP_Q))
 
 
-def make_screen(panel, securities, periods, asof, now, hashes, note=None):
+def make_screen(panel, securities, periods, asof, now, hashes, note=None, *, neutral_ep_note):
     close = panel["close_adj"]
     codes = close.columns
+    securities = screen_securities(securities)
     sec = securities.drop_duplicates("code").set_index("code").reindex(codes)
     listed = ((sec["list_date"].le(asof) | (sec["list_date"].isna() & close.notna().any()))
               & (sec["delist_date"].isna() | sec["delist_date"].gt(asof)))
@@ -287,8 +326,8 @@ def make_screen(panel, securities, periods, asof, now, hashes, note=None):
     starts = _listing_start(panel, codes, securities)
     start_pos = close.index.searchsorted(starts)
     new = (len(close.index) - 1 - start_pos < SPEC.min_list_days) & ~starts.lt(close.index[0])
-    quotes = panel["close"].loc[:asof].tail(2)
-    inferred_suspension = listed & quotes.loc[asof].isna() & quotes.shift(1).loc[asof].notna()
+    quotes = panel["close"].loc[:asof]
+    inferred_suspension = listed & quotes.loc[asof].isna() & quotes.notna().any()
     suspended = (panel["volume"].loc[asof].le(0) | bool_values(panel["is_suspended"].loc[[asof]])[0]
                  | inferred_suspension)
     flags = np.zeros(len(codes), dtype=int)
@@ -312,7 +351,8 @@ def make_screen(panel, securities, periods, asof, now, hashes, note=None):
         "f8": numbers(_fscore8(panel).loc[asof][listed]),
         **{key: {} for key in ("display", "pct", "pctScope", "scores", "rank", "top")},
     }
-    raw = {key: get(key)(panel, [asof]).reindex(columns=codes) for key in FACTORS.keys() | PRESETS.keys()}
+    keys = FACTORS.keys() | {registered_factor(key) for key in PRESETS}
+    raw = {key: get(key)(panel, [asof]).reindex(columns=codes) for key in keys}
     for key, (_, _, _, unit, _) in FACTORS.items():
         values = raw[key].iloc[0]
         if key in FIN_DISPLAY_EXCLUDED:
@@ -323,7 +363,17 @@ def make_screen(panel, securities, periods, asof, now, hashes, note=None):
         rows["pct"][key] = numbers(pct[listed])
         rows["pctScope"][key] = scope[listed].tolist()
     for key in PRESETS:
-        pct, rank, top = preset_selection(raw[key], after, cap, get(key).direction)
+        factor = registered_factor(key)
+        preprocess = {}
+        if key == NEUTRAL_EP:
+            # As in the repaired evaluation engine, use point-in-time industry as supplied.
+            # The display column's forward-filled industry must not enter the regression.
+            industry_asof = panel["industry"].loc[[asof]]
+            if not industry_asof.notna().to_numpy().any():
+                raise ValueError("行业中性低 PE 需要点时行业数据")
+            float_cap = panel["mcap_float"].loc[[asof]]
+            preprocess = dict(log_size=np.log(float_cap.where(float_cap > 0)), industry=industry_asof)
+        pct, rank, top = preset_selection(raw[factor], after, cap, get(factor).direction, **preprocess)
         rows["scores"][key] = numbers(pct.to_numpy()[listed])
         rows["rank"][key] = [int(r) if np.isfinite(r) else None for r in rank[listed]]
         rows["top"][key] = top[listed].astype(int).tolist()
@@ -338,18 +388,20 @@ def make_screen(panel, securities, periods, asof, now, hashes, note=None):
                universe=dict(listed=int(listed.sum()), inUniverse=int(before_row.sum()),
                              afterSizeCut=int(after_row.sum()), rules=UNIVERSE_RULES),
                selectionRules=SELECTION_RULES, factors=[factor_meta(k) for k in FACTORS],
-               presets=[preset_meta(k) for k in PRESETS], industries=industry, rows=rows)
+               presets=[preset_meta(k, neutral_ep_note) for k in PRESETS], industries=industry, rows=rows)
     if note:
         out["asofNote"] = note
     return out
 
 
-def export_screen(bar_counts, now, ledger):
+def export_screen(bar_counts, now, ledger, cutoff=None):
     securities = store.read_securities("cn")
-    asof, note = screen_date(bar_counts, securities, now)
+    asof, note = screen_date(bar_counts, securities, now, cutoff)
     panel, periods = load_screen_panel(bar_counts.index, asof, securities)
     hashes = {"prices": store._sha256(price_path()), "fin": store._sha256(fin.fin_path())}
-    screen = make_screen(panel, securities, periods, asof, now, hashes, note)
+    explore, validate = evidence_records(ledger.trials("cn"), get("cn_ep_ttm"), neutral=True)
+    screen = make_screen(panel, securities, periods, asof, now, hashes, note,
+                         neutral_ep_note=neutral_ep_verdict_note(explore, validate))
     payload_hash = hashlib.sha256(json.dumps({k: v for k, v in screen.items() if k != "generatedAt"},
                                              ensure_ascii=False, allow_nan=False).encode()).hexdigest()
     ledger.append("cn", dict(event="data_access", purpose="基本面量化单日截面与因子回看",
@@ -393,6 +445,22 @@ def latest_record(records, key, mode, source_hash, neutral=False):
                key=lambda r: (pd.Timestamp(r["ts"]), r["trial_id"]), default=None)
 
 
+def evidence_records(records, spec, neutral):
+    source_hash = guard.stable_hash(inspect.getsource(spec.func))
+    explore = latest_record(records, spec.name, "explore", source_hash, neutral)
+    if explore is None:
+        raise ValueError(f"找不到 {spec.name} 与现行源码一致的月度探索记录（中性化：{neutral}）")
+    validate = latest_record(records, spec.name, "validate", source_hash, neutral)
+    return explore, validate
+
+
+def neutral_ep_verdict_note(explore, validate):
+    if validate is None:
+        raise ValueError("找不到行业中性低 PE 的截面验证记录")
+    return VERDICTS[NEUTRAL_EP][1].format(explore=explore["stats"]["tmu_cap_t_nw"],
+                                        validate=validate["stats"]["tmu_cap_t_nw"])
+
+
 def evidence_stats(rec):
     st = rec["stats"]
     sample = rec["sample"]
@@ -418,23 +486,22 @@ def export_evidence(now, ledger):
     records = ledger.trials("cn")
     items = []
     groups = [("factor", FACTORS), ("preset", PRESETS),
-              ("neutral_ref", {key: FACTORS[key] for key in ("cn_ep_ttm", "cn_bp")})]
+              ("neutral_ref", {"cn_bp": FACTORS["cn_bp"]})]
     for kind, definitions in groups:
         for key, definition in definitions.items():
-            spec = get(key)
-            source_hash = guard.stable_hash(inspect.getsource(spec.func))
-            neutral = kind == "neutral_ref"
-            explore = latest_record(records, key, "explore", source_hash, neutral)
-            if explore is None:
-                raise ValueError(f"找不到 {key} ({kind}) 与现行源码一致的月度探索记录")
+            factor = registered_factor(key)
+            spec = get(factor)
+            neutral = kind == "neutral_ref" or key == NEUTRAL_EP
+            explore, validate = evidence_records(records, spec, neutral)
             item = dict(key=key, kind=kind, label=definition[0], direction=spec.direction,
-                        **verdict_fields(NEUTRAL_VERDICT if neutral else VERDICTS[key]),
+                        **verdict_fields(NEUTRAL_VERDICT if kind == "neutral_ref" else VERDICTS[key]),
                         explore=evidence_stats(explore), series=evidence_series(ledger, explore))
             if kind != "preset":
                 item["group"] = definition[2]
-            if neutral:
+            if kind == "neutral_ref":
                 item["label"] += "（行业与规模中性对照）"
-            validate = latest_record(records, key, "validate", explore["source_hash"], neutral)
+            if key == NEUTRAL_EP:
+                item["verdictNote"] = neutral_ep_verdict_note(explore, validate)
             if validate is not None:
                 item["validate"] = evidence_stats(validate)
             items.append(item)
@@ -460,8 +527,11 @@ def target_weights(codes, base):
 
 def snapshot_holdings(screen, cap):
     rows = screen["rows"]
+    month = pd.Period(screen["asof"], freq="M")
     holdings = {}
     for key in PRESETS:
+        if key == NEUTRAL_EP and month < pd.Period(NEUTRAL_EP_SINCE, freq="M"):
+            continue
         selected = sorted((rank, code) for rank, code, top in zip(rows["rank"][key], rows["code"], rows["top"][key])
                           if top)
         holdings[key] = target_weights([code for _, code in selected], cap)
@@ -503,7 +573,7 @@ def simulate_portfolios(panel, securities, entries):
     dl = securities.drop_duplicates("code").set_index("code")["delist_date"].reindex(codes)
     adv = AdvCache(panel["amount"], SPEC.amount_window)
     costs, slippage = backtest.cost_model("cn"), backtest.slippage_model("cn")
-    portfolios = [*PRESETS, "universe"]
+    portfolios = list(dict.fromkeys(key for target in entries.values() for key in target))
     weights = np.zeros((len(portfolios) * 2, len(codes)))
     pending = np.zeros_like(weights, dtype=bool)
     net = []
@@ -540,6 +610,8 @@ def simulate_portfolios(panel, securities, entries):
         previous = weights.copy()
         if target is not None:
             for i, key in enumerate(portfolios):
+                if key not in target:
+                    continue
                 holding = target[key]
                 cap = pd.Series(holding["wCap"], index=holding["code"], dtype=float).reindex(codes, fill_value=0)
                 selected = cap.to_numpy() > 0
@@ -573,10 +645,11 @@ def fill_realized(days, snapshots, securities):
     start = pd.Timestamp(snapshots[0]["asof"])
     first = days[days <= start][-(SPEC.min_list_days + 1):][0]
     panel = price_panel(FORWARD_FIELDS, first, max(ends))
+    pool_securities = screen_securities(securities)
     entries = {}
     for date, snapshot in calendar_entries(panel["close_adj"].index, snapshots, lockbox_end).items():
         asof = pd.Timestamp(snapshot["asof"])
-        _, mask, _ = universe_rows(panel, asof, securities)
+        _, mask, _ = universe_rows(panel, asof, pool_securities)
         cap = panel["mcap_float"].loc[asof].where(mask.iloc[0])
         positive = cap.notna() & np.isfinite(cap) & (cap > 0)
         entries[date] = {**snapshot["holdings"], "universe": target_weights(cap.index[positive], cap)}
@@ -593,7 +666,8 @@ def fill_realized(days, snapshots, securities):
         gain = block.prod() - 1
         snapshot["realized"] = dict(
             periodEnd=iso(end), netOfCost=True,
-            byPreset={key: dict(topCap=number(gain[key, "Cap"]), topEw=number(gain[key, "Ew"])) for key in PRESETS},
+            byPreset={key: dict(topCap=number(gain[key, "Cap"]), topEw=number(gain[key, "Ew"]))
+                      for key in snapshot["holdings"]},
             univCap=number(gain["universe", "Cap"]), univEw=number(gain["universe", "Ew"]),
         )
 
@@ -627,7 +701,10 @@ def export_forward(screen, days, now, previous):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=("screen", "evidence", "forward", "all"))
+    parser.add_argument("--asof", type=pd.Timestamp, help="截面使用不晚于该日期的行情")
     args = parser.parse_args(argv)
+    if args.asof is not None and args.command not in ("screen", "all"):
+        parser.error("--asof 只适用于 screen 和 all")
     envelope = _envelope()
     now = envelope.now_iso()
     ledger = guard.TrialLedger()
@@ -638,7 +715,7 @@ def main(argv=None):
         price_version = price_path().stat().st_mtime_ns
         bar_counts = price_bar_counts()
     if args.command in ("screen", "all"):
-        screen = export_screen(bar_counts, now, ledger)
+        screen = export_screen(bar_counts, now, ledger, args.asof)
         outputs.append((screen_file, screen))
     if args.command in ("evidence", "all"):
         outputs.append((OUT / "evidence-cn.json", export_evidence(now, ledger)))

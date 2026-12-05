@@ -3,6 +3,7 @@ import { useEvidence } from '../data'
 import type { EvidenceItem, EvidenceStats, FactorGroup } from '../types'
 import { annualExcess, cumulativeReturns, evidenceConclusion, relativeExcessDrawdown, rollingMean } from './calculations'
 import { AnnualExcessChart, EvidenceLineChart, pointsToValues } from './Charts'
+import { VerdictLegend } from '../VerdictLegend'
 import { formatNumber, formatPercent, readableNote, VERDICT_LABELS } from './format'
 import './EvidenceTab.css'
 
@@ -117,6 +118,7 @@ export function EvidenceTab(): JSX.Element {
         <p><strong>以下是探索区（{load.data.zone.explore}）的历史记录，不是确认结果；2023-11 以后的数据锁在锁箱里，尚未打开。</strong></p>
         <p>验证区：{load.data.zone.validate.replace(/。$/, '')}；锁箱：{load.data.zone.lockbox.replace(/。$/, '')}。</p>
         <ul>{load.data.method.map(line => <li key={line}>{line}</li>)}</ul>
+        <VerdictLegend />
       </section>
 
       <section aria-labelledby="fq-ev-table-title">

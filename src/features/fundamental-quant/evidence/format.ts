@@ -1,14 +1,7 @@
-import type { Verdict } from '../types'
+import { VERDICT_LABEL } from '../verdict'
 
-export const VERDICT_LABELS: Record<Verdict, string> = {
-  gate1_failed: '第 1 关未过',
-  gate2_failed: '第 2 关未过',
-  not_incremental: '无增量证据',
-  lockbox_pending: '锁箱待确认',
-  lockbox_passed: '锁箱已通过',
-  lockbox_failed: '锁箱未通过',
-  reference: '对照记录',
-}
+/** @deprecated 用 VERDICT_LABEL；保留别名以免旧测试引用断裂 */
+export const VERDICT_LABELS = VERDICT_LABEL
 
 export function formatNumber(value: number | null, digits = 2): string {
   return value === null || !Number.isFinite(value) ? '—' : value.toFixed(digits)

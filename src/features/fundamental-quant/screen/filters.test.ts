@@ -24,16 +24,33 @@ describe('screen filters', () => {
   })
 
   it('parse / write 往返', () => {
-    const params = new URLSearchParams('preset=cn_vqs&list=all&out=1&sq=茅台&exFin=1&f8=5')
+    const params = new URLSearchParams('preset=cn_vqs&list=all&out=1&sq=茅台&exFin=1&f8=5&researched=1')
     const filters = parseScreenFilters(params, SCREEN_MINI.presets.map(p => p.key))
     expect(filters.preset).toBe('cn_vqs')
     expect(filters.showOut).toBe(true)
     expect(filters.excludeFin).toBe(true)
     expect(filters.f8Min).toBe(5)
+    expect(filters.researchedOnly).toBe(true)
     const written = writeScreenFilters(new URLSearchParams('tab=screen&from=x'), filters)
     expect(written.get('preset')).toBe('cn_vqs')
     expect(written.get('list')).toBe('all')
     expect(written.get('out')).toBe('1')
+    expect(written.get('researched')).toBe('1')
     expect(written.get('from')).toBe('x')
+  })
+
+  it('?tier=0 自动打开含最小 30%', () => {
+    const filters = parseScreenFilters(new URLSearchParams('tier=0'), SCREEN_MINI.presets.map(p => p.key))
+    expect(filters.sizeTier).toBe('0')
+    expect(filters.showMin30).toBe(true)
+  })
+
+  it('只看有研究的按代码集合过滤', () => {
+    const out = applyScreenFilters(rows, {
+      ...DEFAULT_FILTERS,
+      list: 'all',
+      researchedOnly: true,
+    }, { researchedCodes: new Set(['600519']) })
+    expect(out.map(r => r.code)).toEqual(['600519'])
   })
 })

@@ -14,6 +14,7 @@ export type FactorKey =
 export type PresetKey =
   | 'cn_multi4' | 'cn_vqs' | 'cn_pead2' | 'cn_quality' | 'cn_value_rev_lowvol'
   | 'cn_fscore_cheap' | 'cn_dy_ttm' | 'cn_ep_ttm'
+  | 'cn_ep_ttm_neutral'   // 注册因子 cn_ep_ttm + 行业与市值中性化预处理（R6 N1 口径；不是新因子）
 
 export type FactorGroup = '价值' | '股东回报' | '盈利' | '质量' | '投资' | '成长' | '盈余惊喜'
 
@@ -51,6 +52,7 @@ export interface PresetMeta {
   verdictSource: string          // 仓库内相对路径
   verdictMetric: 'tmu_cap' | 'tmu_ew'   // 该规则判定所看的口径（cn_multi4 看等权）
   posthoc: boolean               // 成分是否看过数据后挑选
+  since?: string                 // 加入前推跟踪的首期 asof（之前的快照没有它）
   selectionNote?: string         // 与回测选股口径的已知差别，例：BP 前 40% 在全市场排名（探索区在 70% 证券内）
 }
 
@@ -159,11 +161,11 @@ export interface EvidenceFile {
 export interface ForwardSnapshot {
   asof: string
   frozenAt: string
-  holdings: Record<PresetKey, { code: string[]; wCap: number[] }>  // 前 20%，流通市值权重（和为 1）
+  holdings: Partial<Record<PresetKey, { code: string[]; wCap: number[] }>>   // 预设加入前的快照没有该键  // 前 20%，流通市值权重（和为 1）
   realized?: {
     periodEnd: string
     netOfCost: boolean           // 收益是否已扣成本
-    byPreset: Record<PresetKey, { topCap: number; topEw: number }>
+    byPreset: Partial<Record<PresetKey, { topCap: number; topEw: number }>>
     univCap: number
     univEw: number
   }

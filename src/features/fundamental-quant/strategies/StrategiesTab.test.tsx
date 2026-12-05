@@ -39,7 +39,9 @@ describe('策略回测页签', () => {
     expect(reality.textContent).toContain('股票池本身也有约 20.00% 的回撤')
     expect(reality.textContent).toContain('回撤要靠仓位管理控制')
     expect(screen.getByRole('link', { name: '策略说明书里的仓位规则' }).getAttribute('href')).toBe('/invest/strategy/spec')
-    expect(document.querySelector('.fq-st-method')?.textContent.match(/70%/g)).toHaveLength(1)
+    expect(document.querySelector('.fq-st-method')?.textContent).toMatch(/70%/)
+    expect(screen.getByText('判定徽标是什么意思')).toBeTruthy()
+    expect(screen.getAllByText('对照').length).toBeGreaterThan(0)
   })
 
   it('卡片从截面数据取成分，路由链接不刷新页面', () => {

@@ -45,6 +45,7 @@ describe('前推跟踪页签', () => {
     expect(screen.getAllByText('质量（简化）').length).toBeGreaterThan(0)
     expect(document.querySelector('.fq-fw')?.textContent).not.toContain('QMJ')
     expect(screen.getAllByText(/非预注册，仅观察/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText('自 2026-12 起跟踪').length).toBeGreaterThan(0)
   })
 
   it('两期快照展示调入调出、换手以及各月收益和累计', () => {

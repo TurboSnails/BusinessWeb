@@ -8,7 +8,7 @@ const FACTOR_KEYS: FactorKey[] = [
 
 const PRESET_KEYS: PresetKey[] = [
   'cn_multi4', 'cn_vqs', 'cn_pead2', 'cn_quality', 'cn_value_rev_lowvol',
-  'cn_fscore_cheap', 'cn_dy_ttm', 'cn_ep_ttm',
+  'cn_fscore_cheap', 'cn_dy_ttm', 'cn_ep_ttm', 'cn_ep_ttm_neutral',
 ]
 
 function col<T>(values: T[]): Record<FactorKey, T[]> {
@@ -139,6 +139,15 @@ export const SCREEN_MINI: ScreenFile = {
       verdictSource: 'docs/research/factorlab/rounds/R2.md',
       verdictMetric: 'tmu_cap', posthoc: false,
     },
+    {
+      key: 'cn_ep_ttm_neutral', label: '盈利收益率（行业市值中性）', short: 'EP中性',
+      components: [{ factor: 'cn_ep_ttm', sign: 1, label: '盈利收益率（行业与市值中性）' }],
+      round: 'R6', verdict: 'reference',
+      verdictNote: '行业与市值中性对照',
+      verdictSource: 'docs/research/factorlab/rounds/R6.md',
+      verdictMetric: 'tmu_cap', posthoc: false,
+      since: '2026-12-31',
+    },
   ],
   industries: ['银行', '电子', '食品饮料', '非银金融'],
   rows: {
@@ -202,6 +211,7 @@ export const SCREEN_MINI: ScreenFile = {
       cn_multi4: [0, 0, 1, 1, 0, 0],
       cn_vqs: [0, 0, 1, 1, 0, 0],
       cn_pead2: [0, 0, 1, 0, 0, 0],
+      cn_ep_ttm_neutral: [0, 0, 1, 0, 0, 0],
     },
   },
 }

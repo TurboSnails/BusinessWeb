@@ -11,6 +11,7 @@ from factorlab.preprocess import standard_pipeline
 
 
 NOW = "2026-12-05T13:00:00Z"
+NEUTRAL_EP_NOTE = "行业中性低 PE 的判定说明"
 
 
 @pytest.fixture
@@ -19,7 +20,7 @@ def screen_inputs():
     asof = days[-1]
     codes = pd.Index([f"{i:06d}" for i in range(20)])
     months = month_end_dates(days)
-    keys = fq_site.FACTORS.keys() | fq_site.PRESETS.keys()
+    keys = fq_site.FACTORS.keys() | {fq_site.registered_factor(key) for key in fq_site.PRESETS}
     needs = set().union(*(fq_site.get(k).needs for k in keys))
     daily = needs - set(fq_site.fin.PROVIDES)
     daily |= fq_site.UNIVERSE_FIELDS | {"is_st", "industry"}
@@ -74,7 +75,8 @@ def test_screen_schema_financial_loss_and_missing(screen_inputs, monkeypatch):
     monkeypatch.setattr(backtest, "_backtest", forbidden)
     monkeypatch.setattr(backtest, "_backtest_vs_universe", forbidden)
     panel, securities, periods, asof = screen_inputs
-    screen = fq_site.make_screen(panel, securities, periods, asof, NOW, dict(prices="prices", fin="fin"))
+    screen = fq_site.make_screen(panel, securities, periods, asof, NOW, dict(prices="prices", fin="fin"),
+                                 neutral_ep_note=NEUTRAL_EP_NOTE)
     rows = screen["rows"]
     assert screen["schema"] == "fq-screen-cn/1"
     assert screen["universe"]["afterSizeCut"] == 14
@@ -110,7 +112,8 @@ def test_quality_keeps_registered_financial_inputs(screen_inputs):
     bank = panel["close_adj"].columns[-1]
     panel["fin_gpa"][bank] = np.nan  # The fundamentals provider already applies this restriction.
     panel["fin_accruals"][bank] = -1
-    screen = fq_site.make_screen(panel, securities, periods, asof, NOW, dict(prices="prices", fin="fin"))
+    screen = fq_site.make_screen(panel, securities, periods, asof, NOW, dict(prices="prices", fin="fin"),
+                                 neutral_ep_note=NEUTRAL_EP_NOTE)
     _, pool, _ = fq_site.universe_rows(panel, asof, securities)
     spec = fq_site.get("cn_quality")
     pct, rank, top = fq_site.preset_selection(spec(panel, [asof]), pool, panel["mcap_float"].loc[asof], spec.direction)
@@ -118,6 +121,32 @@ def test_quality_keeps_registered_financial_inputs(screen_inputs):
     assert rows["scores"]["cn_quality"] == fq_site.numbers(pct)
     assert rows["rank"]["cn_quality"] == [int(r) if np.isfinite(r) else None for r in rank]
     assert rows["top"]["cn_quality"] == top.astype(int).tolist()
+
+
+def test_neutral_ep_matches_repaired_engine_and_uses_same_day_industry(screen_inputs):
+    panel, securities, periods, asof = screen_inputs
+    codes = panel["close"].columns
+    panel["fin_ni_ttm"].loc[asof] = np.sin(np.arange(len(codes)))
+    panel["industry"].loc[asof, codes[10:15]] = "银行"
+    panel["industry"].loc[asof, codes[-2]] = None  # Older industry still exists for display.
+    screen = fq_site.make_screen(panel, securities, periods, asof, NOW, {}, neutral_ep_note=NEUTRAL_EP_NOTE)
+    _, pool, _ = fq_site.universe_rows(panel, asof, securities)
+    raw = fq_site.get("cn_ep_ttm")(panel, [asof])
+    cap = panel["mcap_float"].loc[[asof]]
+    values = standard_pipeline(raw, pool, 5, np.log(cap), panel["industry"].loc[[asof]], "zscore").iloc[0]
+    keys = backtest.tie_keys(codes)
+    ranks = {i: rank for rank, i in enumerate(backtest.order_desc(values.to_numpy(), keys), start=1)}
+    rows = screen["rows"]
+    key = fq_site.NEUTRAL_EP
+    assert rows["scores"][key] == fq_site.numbers(values.rank(pct=True) * 100)
+    assert rows["rank"][key] == [ranks.get(i) for i in range(len(codes))]
+    assert rows["top"][key] == backtest.select_top(values.to_numpy(), keys, top_q=0.2).astype(int).tolist()
+    assert rows["top"][key].count(1) == 3
+    assert rows["ind"][-2] != -1
+    assert rows["rank"][key][-2] is None
+    panel["industry"].loc[asof] = None
+    with pytest.raises(ValueError, match="需要点时行业"):
+        fq_site.make_screen(panel, securities, periods, asof, NOW, {}, neutral_ep_note=NEUTRAL_EP_NOTE)
 
 
 @pytest.mark.parametrize(("counts", "expected"), [
@@ -146,20 +175,55 @@ def test_screen_date_rolls_back_at_most_five_sessions():
         fq_site.screen_date(counts, securities, NOW)
 
 
-def test_only_listed_names_with_a_previous_bar_get_inferred_suspension(screen_inputs):
+def test_screen_date_respects_cutoff_when_newer_bars_exist():
+    days = pd.DatetimeIndex(["2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01"])
+    counts = pd.Series(100, index=days)
+    securities = pd.DataFrame({"code": range(100), "list_date": days[0], "delist_date": pd.NaT})
+    day, note = fq_site.screen_date(counts, securities, NOW, cutoff=days[1])
+    assert day == days[1]
+    assert note == "本次以 2026-11-26 为截面截止日。"
+
+
+def test_only_listed_names_with_a_bar_in_lookback_get_inferred_suspension(screen_inputs):
     panel, securities, periods, asof = screen_inputs
     last_two = panel["close"].index[-2:]
     codes = panel["close"].columns
     for field in ("close", "close_adj", "volume"):
         panel[field].loc[asof, codes[[-1, -2, -3]]] = np.nan
         panel[field].loc[last_two[0], codes[-2]] = np.nan
+        panel[field].loc[:, codes[-4]] = np.nan
     securities.loc[securities["code"] == codes[-3], "delist_date"] = asof
-    screen = fq_site.make_screen(panel, securities, periods, asof, NOW, dict(prices="prices", fin="fin"))
+    screen = fq_site.make_screen(panel, securities, periods, asof, NOW, dict(prices="prices", fin="fin"),
+                                 neutral_ep_note=NEUTRAL_EP_NOTE)
     flags = dict(zip(screen["rows"]["code"], screen["rows"]["flags"]))
     assert flags[codes[-1]] & fq_site.FLAG["SUSPENDED"]
     assert flags[codes[-1]] & fq_site.FLAG["OUT_OF_UNIVERSE"]
-    assert not flags[codes[-2]] & fq_site.FLAG["SUSPENDED"]
+    assert flags[codes[-2]] & fq_site.FLAG["SUSPENDED"]
+    assert not flags[codes[-4]] & fq_site.FLAG["SUSPENDED"]
     assert codes[-3] not in flags
+
+
+def test_bse_migrated_codes_are_removed_from_rows_and_listed_count(screen_inputs):
+    panel, securities, periods, asof = screen_inputs
+    old = ["832317", "833874", "833994", "832171"]
+    extra = pd.DataFrame({
+        "code": [*old, "920171", "831000"],
+        "name": ["观典防务", "泰祥股份", "翰博高新", "志晟信息", "志晟信息", "仍在市"],
+        "exchange": "BSE",
+        "list_date": pd.Timestamp("2021-11-15"),
+        "delist_date": pd.NaT,
+    })
+    securities = pd.concat([securities, extra], ignore_index=True)
+    codes = panel["close"].columns.append(pd.Index(extra["code"]))
+    panel = {name: values.reindex(columns=codes) for name, values in panel.items()}
+    screen = fq_site.make_screen(panel, securities, periods.reindex(codes), asof, NOW, {}, neutral_ep_note=NEUTRAL_EP_NOTE)
+    assert screen["universe"]["listed"] == 22
+    assert set(old).isdisjoint(screen["rows"]["code"])
+    assert {"920171", "831000"}.issubset(screen["rows"]["code"])
+    corrected = fq_site.screen_securities(securities).set_index("code")
+    assert corrected.at["832171", "delist_date"] == pd.Timestamp("2025-10-09")
+    assert pd.isna(corrected.at["831000", "delist_date"])
+    assert securities["delist_date"].isna().all()
 
 
 def trial(trial_id="record", **changes):
@@ -192,6 +256,12 @@ def test_record_selection_and_evidence_fields():
     assert stats["bt"]["cap"]["topMaxdd"] is None
     assert set(stats) == ({"trialId", "mode", "sourceHash", "paramsHash", "configHash", "dataSnapshot",
                            "firstPeriod", "lastPeriodEnd", "nPeriods", "bt"} | fq_site.STAT_FIELDS.keys())
+
+
+def test_neutral_ep_note_uses_ledger_t_statistics():
+    explore = trial(stats={"tmu_cap_t_nw": 2.3030817657379345})
+    validate = trial(stats={"tmu_cap_t_nw": 2.1455930730447066})
+    assert "市值加权超额 t 2.30，换另一批股票 2.15" in fq_site.neutral_ep_verdict_note(explore, validate)
 
 
 def test_series_preserves_month_and_returns_when_rank_ic_is_missing():
@@ -270,6 +340,7 @@ def test_forward_output_schema_and_no_unfinished_realized(monkeypatch):
     assert set(result) == {"schema", "generatedAt", "note", "official", "snapshots"}
     assert set(result["snapshots"][0]) == {"asof", "frozenAt", "holdings"}
     assert result["snapshots"][0]["holdings"]["cn_multi4"] == {"code": ["600000"], "wCap": [1.0]}
+    assert fq_site.NEUTRAL_EP not in result["snapshots"][0]["holdings"]
     json.dumps(result, allow_nan=False)
 
 
@@ -289,12 +360,18 @@ def test_forward_fills_complete_month_and_carries_positions(monkeypatch):
         field: panel[field].loc[start:end] for field in fields
     })
     snapshots = [
-        {"asof": date.date().isoformat(), "holdings": {k: dict(code=[codes[1]], wCap=[1]) for k in fq_site.PRESETS}}
+        {"asof": date.date().isoformat(), "holdings": fq_site.snapshot_holdings({
+            "asof": date.date().isoformat(),
+            "rows": {"code": [codes[1]], "rank": {k: [1] for k in fq_site.PRESETS},
+                     "top": {k: [1] for k in fq_site.PRESETS}},
+        }, panel["mcap_float"].loc[date])}
         for date in (nov, dec, jan)
     ]
     fq_site.fill_realized(days, snapshots, securities)
     assert snapshots[0]["realized"]["periodEnd"] == "2026-12-31"
     assert snapshots[0]["realized"]["byPreset"]["cn_ep_ttm"] == {"topCap": -0.00076, "topEw": -0.00076}
+    assert fq_site.NEUTRAL_EP not in snapshots[0]["realized"]["byPreset"]
     assert snapshots[1]["realized"]["periodEnd"] == "2027-01-29"
     assert snapshots[1]["realized"]["byPreset"]["cn_ep_ttm"] == {"topCap": 0, "topEw": 0}
+    assert snapshots[1]["realized"]["byPreset"][fq_site.NEUTRAL_EP] == {"topCap": -0.00076, "topEw": -0.00076}
     assert "realized" not in snapshots[2]

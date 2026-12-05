@@ -74,15 +74,16 @@ export function realizedPerformance(snapshots: ForwardSnapshot[]): RealizedMonth
     if (!realized) continue
     universeCap *= 1 + realized.univCap
     universeEqual *= 1 + realized.univEw
-    const presets = (Object.keys(realized.byPreset) as PresetKey[]).map(preset => {
+    const presets = (Object.keys(realized.byPreset) as PresetKey[]).flatMap(preset => {
       const value = realized.byPreset[preset]
+      if (!value) return []
       const previous = cumulative.get(preset) ?? { cap: 1, equal: 1 }
       const next = { cap: previous.cap * (1 + value.topCap), equal: previous.equal * (1 + value.topEw) }
       cumulative.set(preset, next)
-      return {
+      return [{
         preset, monthCap: value.topCap, monthEqual: value.topEw,
         cumulativeCap: next.cap - 1, cumulativeEqual: next.equal - 1,
-      }
+      }]
     })
     months.push({
       periodEnd: realized.periodEnd, netOfCost: realized.netOfCost, presets,
@@ -95,4 +96,15 @@ export function realizedPerformance(snapshots: ForwardSnapshot[]): RealizedMonth
 export function stockNames(screen: ScreenFile | null): Map<string, string> {
   if (!screen) return new Map()
   return new Map(screen.rows.code.map((code, index) => [code, screen.rows.name[index] ?? code]))
+}
+
+/** 前推 since（asof）→ 「自 YYYY-MM 起跟踪」 */
+export function formatSinceTracking(since: string): string {
+  const ym = since.length >= 7 ? since.slice(0, 7) : since
+  return `自 ${ym} 起跟踪`
+}
+
+/** 快照 asof 早于该预设加入前推的首期 */
+export function isBeforePresetSince(asof: string, since: string | undefined): boolean {
+  return Boolean(since && asof.slice(0, 7) < since.slice(0, 7))   // 与导出脚本一致：按年-月比较
 }

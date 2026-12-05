@@ -7,6 +7,7 @@ import { asStockDetail, asStockIndex, METHOD, type Band, type StockDetail, type 
 import { money, num, pct, tone } from '../../features/kpl-daban/StockTable'
 import { isMissingDataError, loadDataJson } from '../../utils/dataJson'
 import { datasetPayload } from '../../utils/datasetEnvelope'
+import { FqProfileCard } from '../../features/fundamental-quant/profile/FqProfileCard'
 import '../../styles/market-mood.css'
 import '../../styles/kpl-stock.css'
 
@@ -130,6 +131,7 @@ function StockBody({ data }: { data: StockIndex }): JSX.Element {
       <LoadError reason="个股详情这份读数现在拿不到。" detail={load.message} onRetry={() => setDetailAttempt(n => n + 1)} />
     )}
     {row && load?.code === row.code && load.state === 'ok' && <Detail d={load.data} />}
+    {code && !(row && (load?.code !== row.code || load.state === 'loading')) && <FqProfileCard code={code} />}
     {!code && <EmptyState title="选择一只股票查看详情">从快捷名单选择，或输入代码、名称搜索。</EmptyState>}
   </>
 }

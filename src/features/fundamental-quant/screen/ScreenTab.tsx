@@ -1,9 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Search } from 'lucide-react'
+import CandidateButton from '../../../components/CandidateButton'
 import { EmptyState, TableWrap } from '../../../components/ui'
+import { hasCandidate } from '../../candidates/store'
+import { useCandidates } from '../../candidates/useCandidates'
 import { useScreen } from '../data'
+import { VerdictLegend } from '../VerdictLegend'
 import type { FactorGroup, FactorKey, FactorMeta, PresetKey, PresetMeta, ScreenFile } from '../types'
+import { VERDICT_LABEL } from '../verdict'
+import { researchNotesPath, useCnResearchCodes } from './companyResearch'
 import { buildExposure } from './exposure'
 import {
   applyScreenFilters, PAGE_CHUNK, parseScreenFilters, toggleSort,
@@ -11,7 +17,7 @@ import {
 } from './filters'
 import {
   flagLabels, formatMcapYi, formatPeDisplay, formatPctRank, formatRaw, formatScore,
-  presetComponentsText, presetShort, SIZE_TIER_LABEL, VERDICT_LABEL, VERDICT_LEGEND,
+  presetComponentsText, presetShort, SIZE_TIER_LABEL,
 } from './format'
 import { expandRows, type ScreenRow } from './rows'
 
@@ -86,7 +92,28 @@ function SortTh({
   )
 }
 
-function StockPortrait({ row, factors }: { row: ScreenRow; factors: FactorMeta[] }): JSX.Element {
+function ResearchBadge({ code }: { code: string }): JSX.Element {
+  return (
+    <Link
+      className="fq-research-badge"
+      to={researchNotesPath(code)}
+      onClick={e => e.stopPropagation()}
+      title="打开站内研究页"
+    >
+      有研究
+    </Link>
+  )
+}
+
+function StockPortrait({
+  row, factors, hasResearch, isCandidate, onToggleCandidate,
+}: {
+  row: ScreenRow
+  factors: FactorMeta[]
+  hasResearch: boolean
+  isCandidate: boolean
+  onToggleCandidate: () => void
+}): JSX.Element {
   const labels = flagLabels(row.flags)
   const byGroup = GROUP_ORDER
     .map(group => ({ group, items: factors.filter(f => f.group === group) }))
@@ -96,6 +123,7 @@ function StockPortrait({ row, factors }: { row: ScreenRow; factors: FactorMeta[]
       <div className="fq-portrait__meta">
         <p>
           <strong>{row.name}</strong>
+          {hasResearch ? <>{' '}<ResearchBadge code={row.code} /></> : null}
           <span className="fq-mono"> {row.code}</span>
           <span> · {row.industry}</span>
           {row.sizeTier != null ? <span> · 市值档 {SIZE_TIER_LABEL[row.sizeTier]}</span> : null}
@@ -105,8 +133,21 @@ function StockPortrait({ row, factors }: { row: ScreenRow; factors: FactorMeta[]
           {row.f8 != null ? ` · F8 总分 ${row.f8}` : ' · F8 —'}
           {labels.length ? ` · ${labels.join('、')}` : ''}
         </p>
-        <p>
+        <p className="fq-portrait__actions">
           <Link to={`/market-mood/stock?code=${encodeURIComponent(row.code)}`}>开盘啦 · 个股页</Link>
+          {hasResearch ? (
+            <>
+              {' · '}
+              <Link to={researchNotesPath(row.code)}>站内研究页</Link>
+            </>
+          ) : null}
+          <span
+            className="fq-portrait__cand"
+            onClick={e => e.stopPropagation()}
+            onKeyDown={e => e.stopPropagation()}
+          >
+            <CandidateButton on={isCandidate} onClick={onToggleCandidate} />
+          </span>
         </p>
       </div>
       <div className="fq-portrait__groups">
@@ -186,7 +227,7 @@ function ExposurePanel({
         </div>
       </div>
 
-      <h3>八套规则两两重叠（前 20% 只数）</h3>
+      <h3>{summary.overlap.keys.length} 套规则两两重叠（前 20% 只数）</h3>
       <div className="fq-table-scroll">
         <table className="fq-overlap">
           <thead>
@@ -247,14 +288,7 @@ function PresetPicker({
     <section className="fq-presets" aria-labelledby="fq-presets-title">
       <h2 id="fq-presets-title">排序规则</h2>
       <p className="fq-intro">每套规则事先写定，切换后按该规则分数从高到低排列。判定来自探索区记录，不是已验证收益。</p>
-      <details className="fq-verdict-legend">
-        <summary>判定徽标是什么意思</summary>
-        <ul>
-          {VERDICT_LEGEND.map(item => (
-            <li key={item.label}><strong>{item.label}</strong>：{item.meaning}</li>
-          ))}
-        </ul>
-      </details>
+      <VerdictLegend />
       <div className="fq-preset-grid" role="list">
         {presets.map(preset => {
           const active = preset.key === value
@@ -290,8 +324,13 @@ function PresetPicker({
 export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
   const presetKeys = useMemo(() => data.presets.map(p => p.key), [data.presets])
   const [filters, setFilters] = useScreenFilters(presetKeys)
+  const { codes: researchCodes } = useCnResearchCodes()
+  const candidates = useCandidates(true)
   const allRows = useMemo(() => expandRows(data), [data])
-  const filtered = useMemo(() => applyScreenFilters(allRows, filters), [allRows, filters])
+  const filtered = useMemo(
+    () => applyScreenFilters(allRows, filters, { researchedCodes: researchCodes }),
+    [allRows, filters, researchCodes],
+  )
   const [limit, setLimit] = useState(PAGE_CHUNK)
   const [expanded, setExpanded] = useState<string | null>(null)
   const visible = filtered.slice(0, limit)
@@ -335,9 +374,10 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
             <fieldset className="fq-categories">
               <legend>股票池</legend>
               <div>
-                <button type="button" aria-pressed={!filters.showOut && !filters.showMin30} onClick={() => setFilters({ showOut: false, showMin30: false })}>主口径</button>
+                <button type="button" aria-pressed={!filters.showOut && !filters.showMin30} onClick={() => setFilters({ showOut: false, showMin30: false, sizeTier: filters.sizeTier === '0' ? '' : filters.sizeTier })}>主口径</button>
                 <button type="button" aria-pressed={filters.showMin30} onClick={() => setFilters({ showMin30: !filters.showMin30 })}>含最小 30%</button>
                 <button type="button" aria-pressed={filters.showOut} onClick={() => setFilters({ showOut: !filters.showOut })}>含池外</button>
+                <button type="button" aria-pressed={filters.researchedOnly} onClick={() => setFilters({ researchedOnly: !filters.researchedOnly })}>只看有研究的</button>
               </div>
             </fieldset>
           </div>
@@ -430,6 +470,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
                     const open = expanded === row.code
                     const score = row.scores[filters.preset]
                     const rank = row.ranks[filters.preset]
+                    const hasResearch = researchCodes.has(row.code)
                     return (
                       <React.Fragment key={row.code}>
                         <tr
@@ -447,6 +488,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
                           <td className="fq-mono">{row.code}</td>
                           <td>
                             {row.name}
+                            {hasResearch ? <>{' '}<ResearchBadge code={row.code} /></> : null}
                             {flagLabels(row.flags).length > 0 && (
                               <small className="fq-row-flags"> {flagLabels(row.flags).join('·')}</small>
                             )}
@@ -465,7 +507,13 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
                         {open && (
                           <tr className="fq-row-detail">
                             <td colSpan={5 + factorMeta.length + 1}>
-                              <StockPortrait row={row} factors={data.factors} />
+                              <StockPortrait
+                                row={row}
+                                factors={data.factors}
+                                hasResearch={hasResearch}
+                                isCandidate={hasCandidate(candidates.items, 'cn', row.code)}
+                                onToggleCandidate={() => candidates.toggle('cn', row.code)}
+                              />
                             </td>
                           </tr>
                         )}

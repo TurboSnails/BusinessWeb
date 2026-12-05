@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useForward, useScreen } from '../data'
-import type { ForwardSnapshot, PresetKey } from '../types'
-import { holdingChanges, realizedPerformance, stockNames } from './calculations'
+import type { ForwardSnapshot, PresetKey, PresetMeta } from '../types'
+import { formatSinceTracking, holdingChanges, isBeforePresetSince, realizedPerformance, stockNames } from './calculations'
 import './ForwardTab.css'
 
 function percent(value: number): string {
@@ -10,7 +10,7 @@ function percent(value: number): string {
 
 function FirstHoldingDetails({ label, holding, names, observed }: {
   label: string
-  holding: ForwardSnapshot['holdings'][PresetKey]
+  holding: { code: string[]; wCap: number[] }
   names: Map<string, string>
   observed: boolean
 }): JSX.Element {
@@ -26,21 +26,35 @@ function FirstHoldingDetails({ label, holding, names, observed }: {
   )
 }
 
+function holdingCell(
+  snapshot: ForwardSnapshot,
+  preset: PresetKey,
+  meta: PresetMeta | undefined,
+): string {
+  if (isBeforePresetSince(snapshot.asof, meta?.since)) {
+    return formatSinceTracking(meta!.since!)
+  }
+  return `${snapshot.holdings[preset]?.code.length ?? 0} 只`
+}
+
 export function ForwardTab(): JSX.Element {
   const load = useForward()
   const screenLoad = useScreen()
   const snapshots = useMemo(() => load.state === 'ok' ? [...load.data.snapshots].sort((a, b) => a.asof.localeCompare(b.asof)) : [], [load])
   const names = useMemo(() => stockNames(screenLoad.state === 'ok' ? screenLoad.data : null), [screenLoad])
-  const presetLabels = useMemo(() => new Map(screenLoad.state === 'ok'
-    ? screenLoad.data.presets.map(preset => [preset.key, preset.label])
-    : []), [screenLoad])
+  const presetMetas = useMemo(() => screenLoad.state === 'ok' ? screenLoad.data.presets : [], [screenLoad])
+  const presetLabels = useMemo(() => new Map(presetMetas.map(preset => [preset.key, preset.label])), [presetMetas])
+  const metaByKey = useMemo(() => new Map(presetMetas.map(preset => [preset.key, preset])), [presetMetas])
 
   if (load.state === 'loading') return <p className="fq-fw-state" role="status">正在读取前推跟踪…</p>
   if (load.state === 'error') return <p className="fq-fw-state fq-fw-error" role="alert">前推跟踪暂时无法读取，请稍后重试。</p>
   if (load.data.official.length === 0 && snapshots.length === 0) return <p className="fq-fw-state">暂无前推跟踪记录。</p>
 
   const officialPresets = new Set(load.data.official.map(item => item.preset))
-  const presetKeys = [...new Set(snapshots.flatMap(snapshot => Object.keys(snapshot.holdings) as PresetKey[]))]
+  // 优先用选股快照里的预设列表（第 9 套出现时自动显示）；否则回退到持仓键并集
+  const presetKeys: PresetKey[] = presetMetas.length > 0
+    ? presetMetas.map(preset => preset.key)
+    : [...new Set(snapshots.flatMap(snapshot => Object.keys(snapshot.holdings) as PresetKey[]))]
   const changes = holdingChanges(snapshots)
   const realizedMonths = realizedPerformance(snapshots)
   const first = snapshots[0]
@@ -68,7 +82,7 @@ export function ForwardTab(): JSX.Element {
         {snapshots.length === 0 ? <p>尚无页面快照。</p> : <div className="fq-fw-table-wrap">
           <table className="fq-fw-table">
             <thead><tr><th>快照日期</th>{presetKeys.map(preset => <th key={preset}>{labelOf(preset)}{!officialPresets.has(preset) && <span className="fq-fw-observed">非预注册，仅观察</span>}</th>)}</tr></thead>
-            <tbody>{snapshots.map(snapshot => <tr key={snapshot.asof}><th scope="row">{snapshot.asof}</th>{presetKeys.map(preset => <td key={preset}>{snapshot.holdings[preset]?.code.length ?? 0} 只</td>)}</tr>)}</tbody>
+            <tbody>{snapshots.map(snapshot => <tr key={snapshot.asof}><th scope="row">{snapshot.asof}</th>{presetKeys.map(preset => <td key={preset}>{holdingCell(snapshot, preset, metaByKey.get(preset))}</td>)}</tr>)}</tbody>
           </table>
         </div>}
       </section>
@@ -105,6 +119,10 @@ export function ForwardTab(): JSX.Element {
         <h3 id="fq-fw-first-title">首期前 20% 持股</h3>
         <p>展开可查看 {first.asof} 冻结的代码、名称与流通市值权重。名称取自同期选股快照，缺失时不影响代码核对。</p>
         <div className="fq-fw-holdings">{presetKeys.map(preset => {
+          const meta = metaByKey.get(preset)
+          if (isBeforePresetSince(first.asof, meta?.since)) {
+            return <p key={preset} className="fq-fw-since">{labelOf(preset)} · {formatSinceTracking(meta!.since!)}</p>
+          }
           const holding = first.holdings[preset]
           if (!holding) return null
           return <FirstHoldingDetails key={preset} label={labelOf(preset)} holding={holding} names={names} observed={!officialPresets.has(preset)} />

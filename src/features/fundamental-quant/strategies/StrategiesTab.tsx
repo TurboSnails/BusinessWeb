@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useEvidence, useScreen } from '../data'
 import type { EvidenceItem, EvidenceStats, PresetMeta } from '../types'
 import { annualReturns, cumulativeReturns, drawdownSeries, periodStats, splitAt2017 } from './calculations'
+import { VerdictLegend } from '../VerdictLegend'
 import { formatNumber, formatPercent, readableNote, VERDICT_LABELS } from './format'
 import { StrategyChart } from './StrategyChart'
 import './StrategiesTab.css'
@@ -125,6 +126,7 @@ export function StrategiesTab(): JSX.Element {
         <p>以下是探索区（{load.data.zone.explore}）的历史回测，不是确认结果。</p>
         <ul>{load.data.method.map(line => <li key={line}>{line}</li>)}</ul>
         <p className="fq-st-method-warning">探索区结果有挑选偏差，成分事后挑选的规则尤其如此。扣成本也不代表实际可成交收益。</p>
+        <VerdictLegend />
       </section>
 
       <section aria-labelledby="fq-st-cards-title">

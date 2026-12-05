@@ -1,6 +1,6 @@
 import React from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import FundamentalQuant from './FundamentalQuant'
 import { FACTORS, RESEARCH_STATUS } from '../features/fundamental-quant/content'
@@ -8,6 +8,9 @@ import { SCREEN_MINI } from '../features/fundamental-quant/screen/__fixtures__/s
 import { useScreen } from '../features/fundamental-quant/data'
 import { resolveSeo } from '../utils/seo'
 import { findInvestEntry, searchPages } from '../data/siteMap'
+import { loadDataJson } from '../utils/dataJson'
+
+const toggleCandidate = vi.fn()
 
 vi.mock('../features/fundamental-quant/data', () => ({
   useScreen: vi.fn(),
@@ -15,7 +18,17 @@ vi.mock('../features/fundamental-quant/data', () => ({
   useForward: vi.fn(() => ({ state: 'loading' })),
 }))
 
+vi.mock('../features/candidates/useCandidates', () => ({
+  useCandidates: () => ({ items: [], toggle: toggleCandidate, message: '' }),
+}))
+
+vi.mock('../utils/dataJson', async () => {
+  const actual = await vi.importActual<typeof import('../utils/dataJson')>('../utils/dataJson')
+  return { ...actual, loadDataJson: vi.fn() }
+})
+
 const mockedScreen = vi.mocked(useScreen)
+const mockedDataJson = vi.mocked(loadDataJson)
 
 afterEach(cleanup)
 
@@ -39,6 +52,13 @@ function factorSection(): HTMLElement {
 
 beforeEach(() => {
   mockedScreen.mockReturnValue({ state: 'ok', data: SCREEN_MINI })
+  toggleCandidate.mockClear()
+  mockedDataJson.mockResolvedValue({
+    items: [
+      { c: '600519', n: '贵州茅台', m: 'cn' },
+      { c: '300750', n: '宁德时代', m: 'cn' },
+    ],
+  })
 })
 
 describe('基本面量化工作台外壳', () => {
@@ -148,9 +168,9 @@ describe('选股器', () => {
     expect(screen.getByRole('button', { name: '含最小 30%' }).getAttribute('aria-pressed')).toBe('true')
   })
 
-  it('重叠矩阵用短名，预设分一位小数', () => {
+  it('重叠矩阵用短名，预设分一位小数；规则数随数据动态', () => {
     renderPage()
-    const overlap = screen.getByText('八套规则两两重叠（前 20% 只数）').closest('section')!
+    const overlap = screen.getByText('9 套规则两两重叠（前 20% 只数）').closest('section')!
     expect(overlap.textContent).toContain('惊喜换手价值')
     expect(overlap.textContent).toContain('价值质量惊喜')
     expect(overlap.textContent).not.toMatch(/价值 \+价值 \+/)
@@ -168,6 +188,46 @@ describe('选股器', () => {
     fireEvent.click(screen.getByText('中芯国际'))
     expect(openDetail().textContent).toMatch(/扣非PE[\s\S]*亏损/)
     expect(openDetail().textContent).toMatch(/PE[\s\S]*42/)
+  })
+
+  it('数据里的第 9 套预设自动出现在排序规则', () => {
+    renderPage()
+    expect(screen.getByText('盈利收益率（行业市值中性）')).toBeTruthy()
+    expect(screen.getByText('判定徽标是什么意思')).toBeTruthy()
+  })
+
+  it('URL ?tier=0 未开含最小 30% 时自动视为打开', () => {
+    renderPage('?list=all&tier=0')
+    expect(screen.getByRole('button', { name: '含最小 30%' }).getAttribute('aria-pressed')).toBe('true')
+    const table = within(screen.getByRole('region', { name: '选股结果表' })).getByRole('table')
+    expect(table.textContent).toContain('中芯国际')
+  })
+
+  it('有研究小标与只看有研究的开关写入 URL', async () => {
+    renderPage('?list=all')
+    await waitFor(() => {
+      expect(screen.getAllByText('有研究').length).toBeGreaterThan(0)
+    })
+    const badge = screen.getAllByText('有研究')[0].closest('a')
+    expect(badge?.getAttribute('href')).toMatch(/\/research-notes\/cn\/600519|\/research-notes\/cn\/300750/)
+    fireEvent.click(screen.getByRole('button', { name: '只看有研究的' }))
+    expect(screen.getByTestId('location').textContent).toContain('researched=1')
+    await waitFor(() => {
+      const table = within(screen.getByRole('region', { name: '选股结果表' })).getByRole('table')
+      expect(table.textContent).toContain('贵州茅台')
+      expect(table.textContent).not.toContain('浦发银行')
+    })
+  })
+
+  it('展开画像可加入候选', async () => {
+    renderPage('?list=all')
+    const table = within(screen.getByRole('region', { name: '选股结果表' })).getByRole('table')
+    fireEvent.click(within(table).getByText('贵州茅台'))
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: '＋ 加入候选' })).toBeTruthy()
+    })
+    fireEvent.click(screen.getByRole('button', { name: '＋ 加入候选' }))
+    expect(toggleCandidate).toHaveBeenCalledWith('cn', '600519')
   })
 })
 

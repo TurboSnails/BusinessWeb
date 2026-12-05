@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { holdingChanges, holdingTurnover, realizedPerformance, stockNames } from './calculations'
+import {
+  formatSinceTracking, holdingChanges, holdingTurnover, isBeforePresetSince,
+  realizedPerformance, stockNames,
+} from './calculations'
 import { forwardTwoFixture, screenFixture } from './__fixtures__/forward'
 
 describe('前推跟踪计算', () => {
@@ -30,5 +33,12 @@ describe('前推跟踪计算', () => {
   it('按代码映射中文名称', () => {
     expect(stockNames(screenFixture).get('000003')).toBe('新增公司')
     expect(stockNames(null).size).toBe(0)
+  })
+
+  it('since 晚于快照时给出自某月起跟踪文案', () => {
+    expect(formatSinceTracking('2026-12-31')).toBe('自 2026-12 起跟踪')
+    expect(isBeforePresetSince('2026-11-26', '2026-12-31')).toBe(true)
+    expect(isBeforePresetSince('2026-12-31', '2026-12-31')).toBe(false)
+    expect(isBeforePresetSince('2026-12-30', '2026-12-31')).toBe(false)   // 月末退回一天仍属同一期
   })
 })

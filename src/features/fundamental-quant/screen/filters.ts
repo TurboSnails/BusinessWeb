@@ -23,6 +23,8 @@ export interface ScreenFilters {
   f8Min: number | null
   /** 名称 / 代码搜索（screen 用 sq，避免与 handbook 的 q 冲突） */
   sq: string
+  /** 只看站内有研究页的股票 */
+  researchedOnly: boolean
   excludeSt: boolean
   excludeFin: boolean
   excludeLoss: boolean
@@ -39,6 +41,7 @@ export const DEFAULT_FILTERS: ScreenFilters = {
   sizeTier: '',
   f8Min: null,
   sq: '',
+  researchedOnly: false,
   excludeSt: false,
   excludeFin: false,
   excludeLoss: false,
@@ -48,7 +51,7 @@ export const DEFAULT_FILTERS: ScreenFilters = {
 
 const PRESET_SET = new Set<string>([
   'cn_multi4', 'cn_vqs', 'cn_pead2', 'cn_quality', 'cn_value_rev_lowvol',
-  'cn_fscore_cheap', 'cn_dy_ttm', 'cn_ep_ttm',
+  'cn_fscore_cheap', 'cn_dy_ttm', 'cn_ep_ttm', 'cn_ep_ttm_neutral',
 ])
 
 const SORT_SET = new Set<string>([
@@ -70,15 +73,18 @@ export function parseScreenFilters(params: URLSearchParams, availablePresets: Pr
   const sortRaw = params.get('sort')
   const sort = (SORT_SET.has(sortRaw ?? '') ? sortRaw : 'score') as SortKey
   const dir = params.get('dir') === 'asc' ? 'asc' : 'desc'
+  // ?tier=0 深链若未开「含最小 30%」，自动视为打开，避免静默空结果
+  const showMin30 = params.get('min30') === '1' || sizeTier === '0'
   return {
     preset: availablePresets.includes(preset) ? preset : (availablePresets[0] ?? DEFAULT_PRESET),
     list,
     showOut: params.get('out') === '1',
-    showMin30: params.get('min30') === '1',
+    showMin30,
     industry: params.get('ind') ?? '',
     sizeTier,
     f8Min,
     sq: params.get('sq') ?? '',
+    researchedOnly: params.get('researched') === '1',
     excludeSt: params.get('exST') === '1',
     excludeFin: params.get('exFin') === '1',
     excludeLoss: params.get('exLoss') === '1',
@@ -106,6 +112,7 @@ export function writeScreenFilters(
   setOrDel('tier', filters.sizeTier, !filters.sizeTier)
   setOrDel('f8', filters.f8Min == null ? '' : String(filters.f8Min), filters.f8Min == null)
   setOrDel('sq', filters.sq.trim(), !filters.sq.trim())
+  setOrDel('researched', '1', !filters.researchedOnly)
   setOrDel('exST', '1', !filters.excludeSt)
   setOrDel('exFin', '1', !filters.excludeFin)
   setOrDel('exLoss', '1', !filters.excludeLoss)
@@ -134,8 +141,13 @@ function sortValue(row: ScreenRow, key: SortKey, preset: PresetKey): number | st
   }
 }
 
-export function applyScreenFilters(rows: ScreenRow[], filters: ScreenFilters): ScreenRow[] {
+export function applyScreenFilters(
+  rows: ScreenRow[],
+  filters: ScreenFilters,
+  options?: { researchedCodes?: Set<string> },
+): ScreenRow[] {
   const q = filters.sq.trim().toLowerCase()
+  const researched = options?.researchedCodes
   let out = rows.filter(row => {
     if (!filters.showOut && hasFlag(row.flags, FLAG.OUT_OF_UNIVERSE)) return false
     if (!filters.showMin30 && hasFlag(row.flags, FLAG.SIZE_CUT)) return false
@@ -143,6 +155,7 @@ export function applyScreenFilters(rows: ScreenRow[], filters: ScreenFilters): S
     if (filters.industry && row.industry !== filters.industry) return false
     if (filters.sizeTier !== '' && String(row.sizeTier) !== filters.sizeTier) return false
     if (filters.f8Min != null && (row.f8 == null || row.f8 < filters.f8Min)) return false
+    if (filters.researchedOnly && researched && !researched.has(row.code)) return false
     if (filters.excludeSt && hasFlag(row.flags, FLAG.ST)) return false
     if (filters.excludeFin && hasFlag(row.flags, FLAG.FINANCIAL)) return false
     if (filters.excludeLoss && hasFlag(row.flags, FLAG.LOSS)) return false
