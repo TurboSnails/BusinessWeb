@@ -1,5 +1,7 @@
 #!/bin/bash
 # 深交所数据本机定时刷新（macOS launchd 调用；安装/卸载见 docs/data-maintenance.md「深交所数据本机刷新」）。
+# 跑 scripts/market-cycle-local-szse.mjs：融资占比、52 周成交额基准、融资买入额、深市 ETF 份额四个依赖深交所的源；
+# 另跑 scripts/us-analyst-ratings.mjs（Yahoo 对云端机房 IP 返回空评级历史，2026-12-06 起在本机补跑），单独提交、失败不影响深交所数据。
 # 在独立的仓库副本里运行（默认 ~/.businessweb-szse/repo），不碰日常开发目录；
 # 每次先对齐 origin/main，只提交牛熊周期的两个数据文件，推送失败时 rebase 重试。
 set -euo pipefail
@@ -20,12 +22,27 @@ cd "$REPO"
 git fetch -q origin main
 git checkout -q -B main origin/main
 
-"$NODE" scripts/market-cycle-local-szse.mjs
+# 深交所失败不中断：后面的美股评级照常跑（采集脚本只在全部完成后原子写入，失败时文件不变）
+"$NODE" scripts/market-cycle-local-szse.mjs || echo "深交所本机刷新失败" >&2
 
 git add public/data/market-cycle-auto.json public/data/market-cycle-report.json
-if git diff --cached --quiet; then echo "无新数据，不提交"; exit 0; fi
-git -c user.name='szse-local-bot' -c user.email='szse-local-bot@users.noreply.github.com' \
-  commit -q -m "data(cycle): 深交所成交额与融资占比本机刷新 $(TZ=Asia/Shanghai date +%F)"
+if git diff --cached --quiet; then echo "深交所：无新数据"; else
+  git -c user.name='szse-local-bot' -c user.email='szse-local-bot@users.noreply.github.com' \
+    commit -q -m "data(cycle): 深交所成交额与融资占比本机刷新 $(TZ=Asia/Shanghai date +%F)"
+fi
+
+# 美股分析师评级（Yahoo 云端取不到）：失败只记日志
+if "$NODE" scripts/us-analyst-ratings.mjs; then
+  git add public/data/us-analyst-ratings.json
+  if ! git diff --cached --quiet; then
+    git -c user.name='szse-local-bot' -c user.email='szse-local-bot@users.noreply.github.com' \
+      commit -q -m "data(us-data-center): 分析师评级变动本机刷新 $(TZ=America/New_York date +%F)"
+  fi
+else
+  echo "美股评级本机刷新失败（不影响深交所数据）" >&2
+fi
+
+if [ "$(git rev-list --count origin/main..HEAD)" = 0 ]; then echo "无新数据，不推送"; exit 0; fi
 for attempt in 1 2 3; do
   if git push -q origin main; then echo "已推送"; exit 0; fi
   git fetch -q origin main

@@ -38,9 +38,13 @@ jobs:
         id: insider
         continue-on-error: true
         run: node scripts/us-insider-trades.mjs
+      # Yahoo 对 GitHub 运行器返回空评级历史（2026-11-19 起）：空历史只警告不判失败，本机 szse-local-refresh.sh 每日补跑；
+      # 过期由 data-freshness 巡检（usdc.ratings，3 个交易日）兜底。其他失败（失败占比过高等）照常判失败。
       - name: Update analyst rating changes (Yahoo)
         id: ratings
         continue-on-error: true
+        env:
+          ANALYST_RATINGS_EMPTY_OK: '1'
         run: node scripts/us-analyst-ratings.mjs
       - name: Update trending tickers (Yahoo / ApeWisdom)
         id: trending

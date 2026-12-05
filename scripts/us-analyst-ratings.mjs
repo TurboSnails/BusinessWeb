@@ -125,7 +125,12 @@ async function main() {
   console.log(`覆盖 ${library.length} 只，失败 ${failed} 只，窗口内 ${rows.length} 条（自 ${since}）`)
   if (failures.length) console.error(failures.join('\n'))
   if (tooManyFailures(failed, library.length)) { console.error('失败占比过高，保留原文件'); process.exit(1) }
-  if (suspiciousEmpty(rows.length, library.length)) { console.error('窗口内一条评级都没有，疑似源站返回空历史，保留原文件'); process.exit(1) }
+  if (suspiciousEmpty(rows.length, library.length)) {
+    // Yahoo 对云端机房 IP 返回空评级历史（2026-11-19 起 GitHub 运行器每次如此；本机家用网络正常，由 szse-local-refresh.sh 每日补跑）。
+    // 云端设 ANALYST_RATINGS_EMPTY_OK=1：只打警告、不判失败，避免工作流天天标红；数据是否过期由 data-freshness 巡检兜底。
+    if (process.env.ANALYST_RATINGS_EMPTY_OK === '1') { console.log('::warning::窗口内一条评级都没有（Yahoo 对云端 IP 返回空历史），保留原文件，等本机刷新'); return }
+    console.error('窗口内一条评级都没有，疑似源站返回空历史，保留原文件'); process.exit(1)
+  }
   const snapshot = buildSnapshot({ rows, library: libraryMap, universe: library.length, failed, fetchedAt: now.toISOString() })
   if (daysBetween(snapshot.asOf ?? since, nyDate(now)) > 7) console.error(`警告：最新评级日期 ${snapshot.asOf} 偏旧`)
   // 加统一外壳（规则见 scripts/lib/dataset-specs/us.mjs）；除时间戳外没变不写

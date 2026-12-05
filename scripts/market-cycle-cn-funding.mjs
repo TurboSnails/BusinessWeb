@@ -60,6 +60,11 @@ export function parseSzseMarginBuy(body, date) {
   const matches = body.filter(t => t?.metadata?.catalogid === '1837_xxpl' && t.metadata.tabkey === 'tab1')
   if (matches.length !== 1) throw new Error('深交所融资融券交易总量缺失或重复')
   const table = matches[0]
+  // 尚未公布：深交所对未发布日期返回 subname 为空、零行的空表（两融 T+1 发布，周五数据下周一才有）。
+  // 单独标记，调用方可以退到两所都已公布的最近一日；其余形状仍按无效处理。
+  if (!table.error && table.metadata.subname === '' && Array.isArray(table.data) && table.data.length === 0) {
+    throw Object.assign(new Error(`深交所 ${date} 融资数据尚未公布`), { unpublished: true })
+  }
   if (table.error || table.metadata.subname !== date || !Array.isArray(table.data) || table.data.length !== 1) throw new Error('深交所融资日期或行数无效')
   if (normalize(table.metadata.cols?.jrrzmr) !== '融资买入额(亿元)' && normalize(table.metadata.cols?.jrrzmr) !== '融资买入额（亿元）') {
     throw new Error('深交所融资买入额单位不是亿元')
@@ -148,9 +153,14 @@ async function szseMarginBuy(ctx, date, cacheDir) {
 
 const SCOPE_NOTE = '不含北交所；非融资标的内部口径，分母含非融资标的的A股与全部上市基金，也非沪深300成分股专属'
 
+/** 上交所最新日深交所尚未公布时，最多往前退几个上交所交易日找两所同日数据 */
+export const MARGIN_UNPUBLISHED_LOOKBACK = 3
+
 /**
  * Latest same-day SSE+SZSE official financing buy (亿元). Used by financing_buy fact.
  * Marks a gap (throws / empty via caller) when either exchange is unreachable — never falls back to Eastmoney.
+ * 上交所常比深交所早一天公布（如周五数据：上交所周五晚、深交所下周一）：深交所明确「尚未公布」时退到两所都有的最近一日；
+ * 网络失败等其他错误照常抛出，不逐日重试。
  */
 export async function collectExchangeMarginBuy(ctx, { cacheDir } = {}) {
   const text = await ctx.get(CN_SSE_MARGIN_URL, { as: 'text', headers: { Referer: 'https://www.sse.com.cn/' } })
@@ -158,8 +168,17 @@ export async function collectExchangeMarginBuy(ctx, { cacheDir } = {}) {
   const ageOf = d => (Date.parse(ctx.now.slice(0, 10)) - Date.parse(d)) / 864e5
   const fresh = sseRows.filter(r => ageOf(r.date) >= 0 && ageOf(r.date) <= 14)
   if (!fresh.length) throw new Error('上交所融资观测为未来或已超14天')
-  const newest = fresh.at(-1)
-  const sz = await szseMarginBuy(ctx, newest.date, cacheDir)
+  let newest, sz
+  for (const row of fresh.slice(-MARGIN_UNPUBLISHED_LOOKBACK).reverse()) {
+    try {
+      sz = await szseMarginBuy(ctx, row.date, cacheDir)
+      newest = row
+      break
+    } catch (error) {
+      if (!error?.unpublished) throw error
+    }
+  }
+  if (!newest) throw new Error(`深交所最近 ${MARGIN_UNPUBLISHED_LOOKBACK} 个上交所交易日的融资数据都尚未公布`)
   const yi = (newest.valueYuan + sz.valueYuan) / 1e8
   return {
     date: newest.date,

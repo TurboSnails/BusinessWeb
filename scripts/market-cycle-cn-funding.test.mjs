@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import {
   parseSseFundingTurnover, parseSzseFundingTurnover, computeCnFinancingRatio, collectCnFunding,
-  parseSseMarginBuys, parseSzseMarginBuy, CN_SSE_MARGIN_URL,
+  parseSseMarginBuys, parseSzseMarginBuy, CN_SSE_MARGIN_URL, collectExchangeMarginBuy,
 } from './market-cycle-cn-funding.mjs'
 
 const date = '2026-10-16'
@@ -159,4 +159,41 @@ test('with a cache dir the official raw responses are shared with the 53-week co
   const out = await collectCnFunding(second.ctx, { cacheDir: dir })
   assert.equal(out.filter(f => f.metricId === 'financing_buy_ratio_pct').length, 3)
   assert.equal(second.calls.filter(u => !u.includes('queryMargin.do')).length, 0)
+})
+
+// 2026-12-06 实测：深交所对尚未公布的 12-04（周五）返回 subname 为空、零行的空表，上交所 12-04 已公布。
+const szseMarginDay = (d, yi) => [{ metadata: { catalogid: '1837_xxpl', tabkey: 'tab1', subname: d, cols: { jrrzmr: '融资买入额<br>(亿元)' } }, error: null, data: [{ jrrzmr: String(yi) }] }]
+const szseUnpublished = () => [{ metadata: { catalogid: '1837_xxpl', tabkey: 'tab1', subname: '', cols: { jrrzmr: '融资买入额<br>(亿元)' } }, error: null, data: [] }]
+const sseMarginText = days => `json(${JSON.stringify({ pageHelp: { data: days.map(([d, yuan]) => ({ opDate: d.replaceAll('-', ''), rzmre: yuan })) } })})`
+const marginCtx = (szseByDate, calls = []) => ({
+  now: '2026-12-06T02:00:00.000Z',
+  get: async (url) => {
+    calls.push(url)
+    if (url === CN_SSE_MARGIN_URL) return sseMarginText([['2026-12-02', 50e9], ['2026-12-03', 52e9], ['2026-12-04', 54e9]])
+    const d = /txtDate=([\d-]+)/.exec(url)?.[1]
+    const r = szseByDate[d]
+    if (r instanceof Error) throw r
+    return r ?? szseUnpublished()
+  },
+})
+
+test('深交所融资数据尚未公布空表：单独标记 unpublished，其余无效形状仍按无效', () => {
+  assert.throws(() => parseSzseMarginBuy(szseUnpublished(), '2026-12-04'), e => e.unpublished === true && /尚未公布/.test(e.message))
+  const wrongDay = szseMarginDay('2026-12-03', 856.66)
+  assert.throws(() => parseSzseMarginBuy(wrongDay, '2026-12-04'), e => !e.unpublished && /日期或行数无效/.test(e.message))
+})
+
+test('上交所最新日深交所尚未公布：退到两所都已公布的最近一日，金额取同一天', async () => {
+  const m = await collectExchangeMarginBuy(marginCtx({ '2026-12-03': szseMarginDay('2026-12-03', 856.66) }))
+  assert.equal(m.date, '2026-12-03')
+  assert.equal(m.sseYi, 520)
+  assert.equal(m.szseYi, 856.66)
+  assert.ok(Math.abs(m.yi - 1376.66) < 1e-9)
+})
+
+test('深交所网络失败照常抛出，不逐日重试；最近几日都未公布时报缺口', async () => {
+  const calls = []
+  await assert.rejects(collectExchangeMarginBuy(marginCtx({ '2026-12-04': new Error('fetch failed(ETIMEDOUT)') }, calls)), /ETIMEDOUT/)
+  assert.equal(calls.filter(u => u.includes('szse')).length, 1)
+  await assert.rejects(collectExchangeMarginBuy(marginCtx({})), /都尚未公布/)
 })
