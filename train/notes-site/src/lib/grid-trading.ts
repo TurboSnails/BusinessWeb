@@ -1487,10 +1487,12 @@ export function renderEquityChart(svg: SVGSVGElement, series: EquityPoint[], nex
     ? `<line x1="${left}" x2="${width - right}" y1="${priceY(ma10Est.price).toFixed(1)}" y2="${priceY(ma10Est.price).toFixed(1)}" stroke="${MA10_COLOR}" stroke-width="1" stroke-dasharray="2 3" opacity=".9"/>` : '';
   // 成交量：柱子与K线同色（红涨绿跌），纵轴从 0 到区间最大量；单位手，≥1 万显示“万手”，≥1 亿显示“亿手”。
   const volumeText = (volume: number) => volume >= 1e8 ? `${(volume / 1e8).toFixed(2)}亿手` : volume >= 1e4 ? `${(volume / 1e4).toFixed(1)}万手` : `${Math.round(volume)}手`;
+  // 【本站改动】窄屏左边距只有 56，「8629.8万手」这类刻度会被截断：纵轴刻度改用短写（取整到万 / 两位小数亿，省去「手」，单位见副图标题），标题里仍是完整数值。
+  const volumeAxisText = (volume: number) => !compact ? volumeText(volume) : volume >= 1e8 ? `${(volume / 1e8).toFixed(2)}亿` : volume >= 1e4 ? `${Math.round(volume / 1e4)}万` : `${Math.round(volume)}`;
   const maxVolume = showVolume ? Math.max(1, ...bars.map(bar => bar.volume ?? 0)) : 1;
   const volumeY = (value: number) => volumeTop + volumeHeight - value / maxVolume * volumeHeight;
   const volumeSvg = showVolume ? title(volumeTop, `成交量（手）· 区间最大 ${volumeText(maxVolume)}`, '#475569', 'volume') + frame(volumeTop, volumeHeight)
-    + `<line x1="${left}" x2="${width - right}" y1="${volumeTop}" y2="${volumeTop}" stroke="#f1f5f9"/><text x="${left - 8}" y="${volumeTop + 4}" text-anchor="end" fill="#94a3b8" font-size="10">${volumeText(maxVolume)}</text>`
+    + `<line x1="${left}" x2="${width - right}" y1="${volumeTop}" y2="${volumeTop}" stroke="#f1f5f9"/><text x="${left - 8}" y="${volumeTop + 4}" text-anchor="end" fill="#94a3b8" font-size="10">${volumeAxisText(maxVolume)}</text>`
     + bars.map((bar, index) => {
       if (!Number.isFinite(bar.volume)) return '';
       const top = volumeY(bar.volume!), barWidth = Math.max(1, Math.min(14, slot * .62));
