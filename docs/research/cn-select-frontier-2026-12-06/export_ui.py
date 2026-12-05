@@ -115,6 +115,24 @@ out = {
     "frontier": frontier,
     "replication": {"maxAbsDiff": rep["maxAbsDiff"], "rows": len(rep["rows"])},
 }
+# 2026-12-06 manager：C1 超出 2026-12 A 股规则 7 名额，只按探索（LEDGER L-137 行）
+out["verdict"]["C1"] = "超预算探索（门槛读数不通过）"
+# CLARIFY-3：转股价修正后重算（rerun_cp.py / replicate_cp.py）
+_rr = HERE / "rerun-cp.json"
+if _rr.exists():
+    rr = json.loads(_rr.read_text())
+    rp = json.loads((HERE / "replication-cp.json").read_text())
+    def _row(k, src):
+        x = src[k]
+        return {"cagr": r2(x["cagr"]), "mdd": r2(x["mdd"]), "sharpe": r2(x["sharpe"]), "from2020": r2(x["from2020"]), "from2023": r2(x["from2023"])}
+    out["rerunCp"] = {
+        "c1Old": _row("C1", res["cb"]["stats"]), "c1New": _row("C1", rr["stats"]), "dl": _row("DL", rr["stats"]), "h": _row("H", rr["stats"]),
+        "avgPoolOld": r2(res["cb"]["stats"]["C1"]["avgPool"]), "avgPoolNew": r2(rr["stats"]["C1"]["avgPool"]),
+        "failedNew": rr["C1"]["failed"], "verdictNew": rr["C1"]["verdict"], "failedOld": res["C1"]["failed"],
+        "gatesNew": gate_rows(rr["C1"]["gates"], "2 个百分点", "2020 年起"),
+        "x4": {"cagr": r2(rr["x4Check"]["cagr"]), "mdd": r2(rr["x4Check"]["mdd"])},
+        "replicationMaxAbsDiff": rp["maxAbsDiff"], "replicationRows": len(rp["rows"]),
+    }
 dst = ROOT / "src/features/strategy-lab/data/cn-select-frontier.json"
 dst.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
 print("wrote", dst)

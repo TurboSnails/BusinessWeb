@@ -1,0 +1,60 @@
+{
+ "rows": [
+  {
+   "name": "C1.cagr",
+   "replicate": 14.125282204539037,
+   "main": 14.125282,
+   "absDiff": 2.0453903637474014e-07
+  },
+  {
+   "name": "C1.mdd",
+   "replicate": -30.009335686893323,
+   "main": -30.009336,
+   "absDiff": 3.131066783623737e-07
+  },
+  {
+   "name": "C1.sharpe",
+   "replicate": 0.7290725151126474,
+   "main": 0.729073,
+   "absDiff": 4.848873526031028e-07
+  },
+  {
+   "name": "H.cagr",
+   "replicate": 4.78258010504633,
+   "main": 4.78258,
+   "absDiff": 1.0504632985686158e-07
+  },
+  {
+   "name": "C1.from2020",
+   "replicate": 14.60770814219372,
+   "main": 14.607708,
+   "absDiff": 1.421937199097556e-07
+  },
+  {
+   "name": "C1.firstHalf",
+   "replicate": 19.79488835357046,
+   "main": 19.794888,
+   "absDiff": 3.5357046002104653e-07
+  },
+  {
+   "name": "C1.secondHalf",
+   "replicate": 8.629154691193275,
+   "main": 8.629155,
+   "absDiff": 3.088067259682248e-07
+  },
+  {
+   "name": "C1.R2.cagrDiff",
+   "replicate": 9.711275084437077,
+   "main": 9.711275,
+   "absDiff": 8.443707599781192e-08
+  },
+  {
+   "name": "C1.R5.cagrDiff",
+   "replicate": 7.794422401976409,
+   "main": 7.794422,
+   "absDiff": 4.0197640860384354e-07
+  }
+ ],
+ "maxAbsDiff": 4.848873526031028e-07,
+ "agree": true
+}

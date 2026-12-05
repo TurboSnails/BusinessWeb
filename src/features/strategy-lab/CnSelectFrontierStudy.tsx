@@ -103,6 +103,43 @@ export default function CnSelectFrontierStudy(): JSX.Element {
         2022–2024 年又跌了一轮。也就是说，换成模型价并没有修好双低卡住的那一段，反而更差。每月重新排一次，单边年换手约 {data.cb.c1.turnover.toFixed(0)}%。
       </p>
 
+      <h4 className="ss-h3" id="lab-cn-select-frontier-rerun-title">C1 转股价修正后重算（2026-12-06，CLARIFY-3）</h4>
+      <p className="ss-p">
+        建 L-139 前推时发现：判断「转股价哪天变了」用的东财转股价字段一直只填了三到六成、2025 年 11 月起几乎全空，没有这个值的券被当成「波动率算不出」排除在外。
+        改用正股收盘价还原转股价后，资格池平均从 {data.rerunCp.avgPoolOld.toFixed(0)} 只变成 {data.rerunCp.avgPoolNew.toFixed(0)} 只。规则、门槛、安慰剂种子一律不改，只按原规则重算（数据修正，不占检验名额）。
+      </p>
+      <TableWrap label="C1 修正前后">
+        <table className="cs-table" data-testid="lab-cn-select-frontier-rerun">
+          <thead>
+            <tr>
+              <th scope="col">写法</th>
+              <th scope="col" className="num">年化</th>
+              <th scope="col" className="num">最大回撤</th>
+              <th scope="col" className="num">夏普</th>
+              <th scope="col" className="num">2020 年起年化</th>
+              <th scope="col" className="num">2023 年起年化</th>
+            </tr>
+          </thead>
+          <tbody>
+            {([['C1 修正后', data.rerunCp.c1New], ['C1 原数字', data.rerunCp.c1Old], ['L-093 双低（参照）', data.rerunCp.dl], ['持有中证转债', data.rerunCp.h]] as const).map(([label, r]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td className="num">{pct(r.cagr)}</td>
+                <td className="num">{pct(r.mdd)}</td>
+                <td className="num">{r.sharpe.toFixed(2)}</td>
+                <td className="num">{pct(r.from2020)}</td>
+                <td className="num">{pct(r.from2023)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableWrap>
+      <p className="ss-p" data-testid="lab-cn-select-frontier-rerun-why">
+        修正后多赚得更多（年化 {pct(data.rerunCp.c1New.cagr)}，原来 {pct(data.rerunCp.c1Old.cagr)}），但回撤也更深（{pct(data.rerunCp.c1New.mdd)}），比指数深 {num(data.rerunCp.c1New.mdd - data.rerunCp.h.mdd)} 个百分点，
+        仍然卡在同一组门槛：{data.rerunCp.failedNew.join('、')} 没过，门槛读数仍是「{data.rerunCp.verdictNew}」（本份超出当月 A 股名额，只按探索）。和双低比，年化高、回撤深、夏普差不多，仍不如双低稳。
+        核对：同一改法下探索格 X4 为 {pct(data.rerunCp.x4.cagr)} / {pct(data.rerunCp.x4.mdd)}，与 L-139 用 JS 独立算出的数字一致；第二实现 {data.rerunCp.replicationRows} 个关键数字最大差 {data.rerunCp.replicationMaxAbsDiff.toExponential(1)}。
+      </p>
+
       <h4 className="ss-h3">C2 商品期货：贴水做多、升水做空（{data.fut.window.start} 至 {data.fut.window.end}）</h4>
       <TableWrap label="商品主要数字">
         <table className="cs-table" data-testid="lab-cn-select-frontier-fut">

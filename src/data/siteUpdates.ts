@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-cn-select-frontier-rerun-2026-12-06',
+    date: '2026-12-06',
+    title: '转债「按模型价挑」修正转股价数据后重算：多赚更多，但回撤更深，仍不通过',
+    description: '东财转股价字段有缺口（一直只填三到六成、2025 年 11 月起几乎全空），原回测把没有这个值的转债排除在外。改用正股收盘价还原转股价、规则一字不改重算：2018–2026 年化 14.13%（原 11.48%）、最大回撤 −30.01%（原 −28.99%），比中证转债深 8.16 个百分点，卡住的门槛和原来完全相同，仍不如双低稳（L-137 CLARIFY-3）。',
+    href: '/invest/strategy-lab?tab=cn#lab-cn-select-frontier-rerun-title',
+  },
+  {
     id: 'lab-cbond-bsdl-forward-2026-12-06',
     date: '2026-12-06',
     title: '可转债「模型价 + 双低」2026-12-31 起自动前推记录',

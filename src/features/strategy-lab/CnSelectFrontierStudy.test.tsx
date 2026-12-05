@@ -56,6 +56,16 @@ describe('研究中 · L-137 A 股选股 / 转债 / 另类防守资产前沿复�
     await waitFor(() => expect(screen.getByTestId('lab-cbond-bsdl-forward-latest').textContent).toContain('2026-12-31 起'))
     vi.unstubAllGlobals()
   })
+  it('C1 转股价修正后重算：数字来自 rerun-cp.json，门槛读数仍不通过', () => {
+    render(<CnSelectFrontierStudy />)
+    const rows = within(screen.getByTestId('lab-cn-select-frontier-rerun')).getAllByRole('row').slice(1)
+    expect(rows).toHaveLength(4)
+    expect(rows[0].textContent).toContain(pct(data.rerunCp.c1New.cagr))
+    expect(data.rerunCp.verdictNew).toBe('不通过')
+    expect(data.rerunCp.failedNew).toContain('O2')
+    expect(data.rerunCp.replicationMaxAbsDiff).toBeLessThan(1e-4)
+    expect(screen.getByTestId('lab-cn-select-frontier-rerun-why').textContent).toContain(pct(data.rerunCp.x4.cagr))
+  })
 })
 
 function card(): string {
