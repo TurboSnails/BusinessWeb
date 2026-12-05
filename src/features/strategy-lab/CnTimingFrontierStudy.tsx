@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/cn-timing-frontier.json'
+import ErpRsrsForwardRecord from './ErpRsrsForwardRecord'
 
 /** L-135 A 股指数择时前沿复查（RSRS、52 周高点锚定 + 本族 8 项研究的探索格）。
  * 数字来自 docs/research/cn-timing-frontier-2026-12-06/results.json（export_ui.py 导出，第二实现一致） */
@@ -179,6 +180,15 @@ export default function CnTimingFrontierStudy(): JSX.Element {
         <li>本季度 A 股确认候选按 2 个做 Holm；若同季还有其他 A 股候选，C2 的安慰剂 p {gate('C2', 'R3').text.replace('p = ', '')} 需要重算，但 C2 已因其他三项不过而不通过。</li>
         <li>最新读数（{data.latest.date}）：RSRS 值 {data.latest.rsrs.toFixed(2)}，C1 {data.latest.c1 > 0 ? '持有' : '空仓'}、C2 {data.latest.c2 > 0 ? '持有' : '空仓'}——只是展示，不作为操作建议。</li>
       </ul>
+
+      <h4 className="ss-h3" id="lab-erp-rsrs-forward-title">E9 前推记录（L-140，2026-12-07 起）</h4>
+      <p className="ss-p">
+        按你的要求，把 E9「股债性价比便宜时满仓，否则听 RSRS」原样放到以后的新数据上逐日记录：每个交易日收盘后用中证指数官网的沪深 300 最高价、最低价算 RSRS，
+        每月末用 L-057 前推记录同一天取到的乐咕市盈率和 10 年国债算股债性价比，当天写下目标仓位，下一交易日收盘才算成交；对照持有沪深 300 全收益，另报同平均仓位和单独 RSRS。
+        判定写在记录开始之前（防守型）：满 3 年时持有遇到过 20% 以上的回撤，且回撤浅 10 个百分点、年化不比持有少 1 个百分点以上、胜过同平均仓位，才算「前推确认」。
+        事先要说清楚：同样的规则回放历史，2018 年以后起算的 71 个 3 年窗口只有 2 个确认、50 个不成立——最可能的结局是「前推不成立」。不改任何仓位规则。
+      </p>
+      <ErpRsrsForwardRecord />
     </article>
   )
 }

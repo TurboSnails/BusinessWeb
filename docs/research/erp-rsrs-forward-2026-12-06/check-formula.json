@@ -1,0 +1,100 @@
+{
+ "study": "L-140",
+ "note": "JS 前推库对 Python 参照（L-135 run.py 的 E9）逐日核对；第 3 段为「预热快照 + 逐日追加」记账路径在历史上的整段回放",
+ "history": {
+  "days": 5324,
+  "from": "2005-01-04",
+  "to": "2026-12-04",
+  "rsrsScoreMaxAbsDiff": 5.5624682637756e-10,
+  "rsrsScoreNullMismatch": 0,
+  "rsrsStateDiffDays": 0,
+  "cheapDiffDays": 0,
+  "signalDiffDays": 0,
+  "erpZMaxAbsDiff": 4.952904752997256e-11,
+  "erpCheapMonthDiff": 0,
+  "navMaxRelDiff": {
+   "E9": 9.326317496061165e-12,
+   "RSRS": 9.326317496061165e-12
+  },
+  "mainWindow": {
+   "E9": {
+    "cagr": 7.618083363931194,
+    "mdd": -43.88922751771671
+   },
+   "RSRS": {
+    "cagr": 8.455221130304436,
+    "mdd": -43.88922751771671
+   },
+   "pythonE9": {
+    "cagr": 7.618083363931194,
+    "mdd": -43.889227517716776
+   },
+   "l135ResultsE9": {
+    "cagr": 7.618083363931194,
+    "mdd": -43.889227517716776,
+    "avgW": 0.6023048488801913,
+    "vsK": 5.765565222716962,
+    "since2020": 0.5562448289025079,
+    "since2023": 2.9404968485298166
+   }
+  }
+ },
+ "appendPath": {
+  "warmupEnd": "2024-06-28",
+  "base": "2024-07-01",
+  "through": "2026-12-04",
+  "rows": 591,
+  "erpMonths": 29,
+  "source": "中证官网 000300 开高低（前推数据源）；ERP 用 L-135 月末值冒充 L-057 行",
+  "rsrsScoreMaxAbsDiffVsSinaReference": 0.00045872099999999874,
+  "rsrsStateDiffDays": 0,
+  "cheapDiffDays": 0,
+  "signalDiffDays": 0,
+  "signalDiffDates": [],
+  "navMaxRelDiffVsReferenceSignals": 4.876894221794714e-9,
+  "navNote": "记录里的净值保留 8 位小数，相对差 < 2e-8 即一致",
+  "summary": {
+   "from": "2024-07-01",
+   "through": "2026-12-04",
+   "tradingDays": 590,
+   "months": 29,
+   "strategies": {
+    "E9": {
+     "total": 0.35839338,
+     "annual": 0.13459081,
+     "maxDrawdown": -0.11139639
+    },
+    "RSRS": {
+     "total": 0.29979536,
+     "annual": 0.11415217,
+     "maxDrawdown": -0.12042946
+    },
+    "HOLD": {
+     "total": 0.23325746,
+     "annual": 0.09027624,
+     "maxDrawdown": -0.21891757
+    },
+    "K": {
+     "total": 0.144681,
+     "annual": 0.05728591,
+     "maxDrawdown": -0.11310698
+    }
+   },
+   "avgPosition": 0.50677966,
+   "avgRsrsPosition": 0.46779661,
+   "trades": 14,
+   "cheapDays": 56,
+   "lateRows": 0,
+   "erpMissingMonths": 0
+  },
+  "current": {
+   "bigDrop": true,
+   "D1": true,
+   "D2": true,
+   "D3": true,
+   "fails": false,
+   "verdict": "前推确认"
+  }
+ },
+ "pass": true
+}

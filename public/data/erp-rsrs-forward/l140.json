@@ -1,0 +1,81 @@
+{
+  "study": "L-140",
+  "spec": "docs/research/erp-rsrs-forward-2026-12-06/SPEC.md",
+  "source": "L-135 E9",
+  "since": "2026-12-07",
+  "basePoint": "2026-12-07",
+  "warmupEnd": "2026-12-04",
+  "generatedAt": "2026-12-05T21:18:10.373Z",
+  "rule": "沪深 300（000300）每日用最近 18 天最高价对最低价回归，斜率的 600 日标准分乘 R² 为 RSRS 值，> 0.7 持有、< −0.7 空仓、其余维持（光大 RSRS）；每月末股债性价比（100 / 乐咕滚动市盈率 − 10 年国债）处于近 60 个月 +1 倍标准差以上时，整个下月一律满仓，否则听 RSRS。收盘出信号、次一交易日收盘调仓，持有沪深 300 全收益，单边 0.1%，空仓部分按一年期定存计息。",
+  "params": {
+    "n": 18,
+    "m": 600,
+    "threshold": 0.7,
+    "erpWindow": 60,
+    "erpCheapZ": 1,
+    "cost": 0.001,
+    "cashRates": [
+      [
+        "2015-10-24",
+        1.5
+      ]
+    ],
+    "firstDecision": "2029-12-07",
+    "finalDecision": "2031-12-08",
+    "bigDrop": -0.2,
+    "d1Gap": 0.1,
+    "d2Tol": 0.01,
+    "lateShare": 0.1,
+    "warmup": "scripts/research/erp-rsrs-forward/warmup.json",
+    "erpSource": "public/data/erp-forward/l057.jsonl"
+  },
+  "warmupState": {
+    "date": "2026-12-04",
+    "rsrsScore": -0.4871301296,
+    "rsrs": 0,
+    "cheapMonth": "2026-11",
+    "cheap": 0,
+    "erpZ": -0.1312343892,
+    "signal": 0
+  },
+  "columns": [
+    "date",
+    "high",
+    "low",
+    "close",
+    "h00300",
+    "beta",
+    "r2",
+    "score",
+    "rsrs",
+    "erpMonth",
+    "erpZ",
+    "cheap",
+    "signal",
+    "flags"
+  ],
+  "days": [],
+  "erp": [],
+  "nav": {
+    "dates": [],
+    "E9": [],
+    "RSRS": [],
+    "HOLD": [],
+    "K": []
+  },
+  "summary": null,
+  "current": null,
+  "decision": null,
+  "state": {
+    "asOf": "2026-12-04",
+    "fromWarmup": true,
+    "score": -0.4871301296,
+    "rsrs": 0,
+    "erpMonth": "2026-11",
+    "erpZ": -0.1312343892,
+    "cheap": 0,
+    "signal": 0,
+    "positionNext": 0,
+    "positionAfter": null
+  }
+}
