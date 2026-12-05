@@ -1682,7 +1682,7 @@ next: '综合策略不改。已移到「通过检验」页，2026-12 起建前�
 const RELIABILITY_REVIEW: Record<string, { rating: '高' | '中' | '低'; keyNumber: string }> = {
   'L-007': { rating: '低', keyNumber: 'DSR(A) 0.264；日度最大回撤 −32.98%，仍深于 25%。' },
   'SPEC-RETURN13': { rating: '低', keyNumber: '全样本对持有 t 0.33，DSR(A) 0.014。' },
-  'SPEC-CAP80': { rating: '高', keyNumber: '日度最大回撤 −27.02%，比 v2.2 浅 5.96 个百分点，但仍深于 25%。' },
+  'SPEC-CAP80': { rating: '高', keyNumber: '按日最大回撤由 −32.98% 降至 −27.02%；降回撤是缩小仓位的机械结果、各段历史都成立，但不声称超额（年化少约 1 个百分点），且 −27.02% 仍超过可承受的 25%。' },
   'L-027': { rating: '低', keyNumber: '8/8 少跌对应 DSR(A) 0.552；原安慰剂 Holm p 0.153。' },
   'L-020': { rating: '低', keyNumber: '海外 6/9 的符号检验 DSR(A) 0.063。' },
   'L-029': { rating: '低', keyNumber: '10/17 的符号检验 DSR(A) 0.020；逐事件留一损失比 0.747–0.811。' },
@@ -1694,7 +1694,7 @@ const RELIABILITY_REVIEW: Record<string, { rating: '高' | '中' | '低'; keyNum
   'L-004': { rating: '中', keyNumber: '同规则 L-056 p 0.000824 对应 DSR(A) 0.808；2015 年起 15/15 回撤更浅。' },
   'L-047': { rating: '低', keyNumber: 'DSR(A) 0.210；原时机 p 0.0707、Holm 0.141。' },
   'L-117': { rating: '低', keyNumber: 'DSR(A) 0.389；去掉 2008 段后回撤只浅 2.91 个百分点。' },
-  'L-078': { rating: '中', keyNumber: 'DSR(A) 0.625；日度 R2 未计算，月末回撤 −20.55%。' },
+  'L-078': { rating: '低', keyNumber: '信号时机检验 DSR(A) 0.62（只检验回补时机，不含管理期货部分）；回补增量 NW t 1.93 → DSR(A) 0.27；R2 对持有标普的月度超额 NW t 0.27 → DSR(A) 0.01，跑赢大盘统计上不成立。好处集中在 2000–02、2008 两段；月末回撤 −20.55%，日度未计算。' },
   'L-092': { rating: '低', keyNumber: 'DSR(A) 0.896；但原池在 5,985 种中第 1，换池不成立。' },
   'L-093': { rating: '低', keyNumber: 'DSR(A) 0.726；前半段回撤深 8.42 个百分点，R1 未过。' },
   'L-096': { rating: '低', keyNumber: 'DSR(A) 0.207；去掉 2008 段后回撤仍浅 12.76 个百分点。' },
@@ -1712,7 +1712,7 @@ for (const entry of STRATEGY_SUMMARY) {
   const review = RELIABILITY_REVIEW[entry.id]
   if (!review) continue
   entry.verdictText = `${entry.verdictText} · 可靠度复核（L-128）：${review.rating}`
-  entry.why = `${entry.why}${review.keyNumber}`
+  entry.why = `${entry.why}可靠度复核（L-128）：${review.keyNumber}`
 }
 
 /** 跨研究的经验：什么样的思路常常有效、常常失败 */

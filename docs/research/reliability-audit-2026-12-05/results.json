@@ -143,7 +143,7 @@
       "global": 40,
       "hk": 15
     },
-    "N_B": "results.json 逐月超额相关矩阵 + Nyholt",
+    "N_B": "少于 5 条序列时报「样本不足，不报」；诊断相关仍保留",
     "crisis": "L-104 R4",
     "ENB": "Meucci 特征值熵"
   },
@@ -160,6 +160,7 @@
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.2642613986062295,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -178,6 +179,7 @@
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.0137096614723015,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -196,6 +198,7 @@
       "expectedMax_A": null,
       "DSR_A": null,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": null,
@@ -214,6 +217,7 @@
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.5515049731336285,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -232,6 +236,7 @@
       "expectedMax_A": 2.1894802275371754,
       "DSR_A": 0.06335159811916492,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -250,6 +255,7 @@
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.02030201102653266,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -268,6 +274,7 @@
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.5073805658529933,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -286,6 +293,7 @@
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.9807455811036005,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": true,
@@ -303,9 +311,10 @@
       "N_A": 100,
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.7256209277100292,
-      "N_B": 1.0,
-      "expectedMax_B": 0.0,
-      "DSR_B": 0.9991266375545852,
+      "N_B": null,
+      "methodBStatus": "样本不足，不报",
+      "expectedMax_B": null,
+      "DSR_B": null,
       "HLZ": true,
       "Holm_A_5pct": false,
       "placeboMinP": 0.0008741258741258741
@@ -322,6 +331,7 @@
       "expectedMax_A": 2.1894802275371754,
       "DSR_A": 0.4296440043502235,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -340,6 +350,7 @@
       "expectedMax_A": null,
       "DSR_A": null,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": null,
@@ -358,6 +369,7 @@
       "expectedMax_A": 2.2763030934203483,
       "DSR_A": 0.808142012459836,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": true,
@@ -376,6 +388,7 @@
       "expectedMax_A": 2.2763030934203483,
       "DSR_A": 0.21030828664051815,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -393,9 +406,10 @@
       "N_A": 40,
       "expectedMax_A": 2.1894802275371754,
       "DSR_A": 0.38932891300146266,
-      "N_B": 1.0,
-      "expectedMax_B": 0.0,
-      "DSR_B": 0.971830985915493,
+      "N_B": null,
+      "methodBStatus": "样本不足，不报",
+      "expectedMax_B": null,
+      "DSR_B": null,
       "HLZ": false,
       "Holm_A_5pct": false,
       "placeboMinP": 0.0047169811320754715
@@ -412,6 +426,7 @@
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.6249005172007074,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -429,9 +444,10 @@
       "N_A": 50,
       "expectedMax_A": 2.2763030934203483,
       "DSR_A": 0.8962530330214118,
-      "N_B": 1.9873428904570183,
-      "expectedMax_B": 0.513843258974594,
-      "DSR_B": 0.998748366625233,
+      "N_B": null,
+      "methodBStatus": "样本不足，不报",
+      "expectedMax_B": null,
+      "DSR_B": null,
       "HLZ": true,
       "Holm_A_5pct": true,
       "placeboMinP": 0.00020255215718047398
@@ -447,9 +463,10 @@
       "N_A": 50,
       "expectedMax_A": 2.2763030934203483,
       "DSR_A": 0.7264708135231714,
-      "N_B": 1.9873428904570183,
-      "expectedMax_B": 0.513843258974594,
-      "DSR_B": 0.9909760455472416,
+      "N_B": null,
+      "methodBStatus": "样本不足，不报",
+      "expectedMax_B": null,
+      "DSR_B": null,
       "HLZ": false,
       "Holm_A_5pct": false,
       "placeboMinP": 0.001
@@ -466,6 +483,7 @@
       "expectedMax_A": 2.2763030934203483,
       "DSR_A": 0.20749286959172503,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -484,6 +502,7 @@
       "expectedMax_A": 2.1894802275371754,
       "DSR_A": 0.508185630373904,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -502,6 +521,7 @@
       "expectedMax_A": 1.7706835835948422,
       "DSR_A": 0.8042524512274611,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -520,6 +540,7 @@
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.9767968606523666,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": true,
@@ -538,6 +559,7 @@
       "expectedMax_A": 2.2763030934203483,
       "DSR_A": 0.8195619350340927,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": true,
@@ -556,6 +578,7 @@
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.996200622445266,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": true,
@@ -574,6 +597,7 @@
       "expectedMax_A": 1.7706835835948422,
       "DSR_A": 0.8706178109454988,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -592,6 +616,7 @@
       "expectedMax_A": null,
       "DSR_A": null,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": null,
@@ -610,6 +635,45 @@
       "expectedMax_A": 2.5306028932016846,
       "DSR_A": 0.012416298823733674,
       "N_B": null,
+      "methodBStatus": "样本不足，不报",
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-078-INCR",
+      "verdictAtAudit": "works",
+      "market": "us",
+      "z": 1.93,
+      "source": "L-128 从冻结原始输入正式重算：R2−E1 月差，Newey–West(12) t，按两位小数折减",
+      "placeboTests": null,
+      "pOneSided": 0.026803418877054952,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.27405225524630705,
+      "N_B": null,
+      "methodBStatus": "样本不足，不报",
+      "expectedMax_B": null,
+      "DSR_B": null,
+      "HLZ": false,
+      "Holm_A_5pct": false,
+      "placeboMinP": null
+    },
+    {
+      "id": "L-078-HOLD",
+      "verdictAtAudit": "works",
+      "market": "us",
+      "z": 0.27,
+      "source": "L-128 从冻结原始输入正式重算：R2−持有标普月差，Newey–West(12) t，按两位小数折减",
+      "placeboTests": null,
+      "pOneSided": 0.3935801268019605,
+      "N_A": 100,
+      "expectedMax_A": 2.5306028932016846,
+      "DSR_A": 0.011891929218752255,
+      "N_B": null,
+      "methodBStatus": "样本不足，不报",
       "expectedMax_B": null,
       "DSR_B": null,
       "HLZ": false,
@@ -623,7 +687,10 @@
         "included": [
           "L-037"
         ],
-        "N": 1.0,
+        "N": null,
+        "diagnosticNyholtN": 1.0,
+        "degenerate": true,
+        "status": "样本不足，不报（只有 1 条序列）",
         "window": [
           "1927-07",
           "2026-09"
@@ -640,7 +707,10 @@
           "L-092",
           "L-093"
         ],
-        "N": 1.9873428904570183,
+        "N": null,
+        "diagnosticNyholtN": 1.9873428904570183,
+        "degenerate": true,
+        "status": "样本不足，不报（只有 2 条序列）",
         "window": [
           "2018-01",
           "2026-11"
@@ -661,7 +731,10 @@
         "included": [
           "L-117"
         ],
-        "N": 1.0,
+        "N": null,
+        "diagnosticNyholtN": 1.0,
+        "degenerate": true,
+        "status": "样本不足，不报（只有 1 条序列）",
         "window": [
           "2007-04",
           "2026-10"
@@ -675,7 +748,9 @@
       },
       "hk": {
         "included": [],
-        "N": null
+        "N": null,
+        "degenerate": true,
+        "status": "样本不足，不报"
       }
     }
   },
@@ -1053,14 +1128,14 @@
       "name": "v2.2",
       "dailyMdd": -0.3297512229104327,
       "within25": false,
-      "source": "L-020 cap-table.json，1973–2026，按日净值。"
+      "source": "直接引用 L-020 cap-table.json（未重算），1973–2026，按日净值。"
     },
     {
       "id": "SPEC-CAP80",
       "name": "美股上限 80%",
       "dailyMdd": -0.2701519579388967,
       "within25": false,
-      "source": "L-020 cap-table.json，同一日度输入与成交口径。"
+      "source": "直接引用 L-020 cap-table.json（未重算），同一日度输入与成交口径。"
     },
     {
       "id": "L-078",
@@ -1081,7 +1156,7 @@
     },
     "SPEC-CAP80": {
       "rating": "高",
-      "keyNumber": "日度最大回撤 -27.02%，比 v2.2 浅 5.96 个百分点，但仍深于 25%。"
+      "keyNumber": "按日最大回撤由 -32.98% 降至 -27.02%；降回撤是缩小仓位的机械结果、各段历史都成立，但不声称超额（年化少约 1 个百分点），且 -27.02% 仍超过可承受的 25%。"
     },
     "L-027": {
       "rating": "低",
@@ -1128,8 +1203,8 @@
       "keyNumber": "DSR(A) 0.389；去掉 2008 段后回撤只浅 2.91 个百分点。"
     },
     "L-078": {
-      "rating": "中",
-      "keyNumber": "DSR(A) 0.625；日度 R2 未计算，月末回撤 −20.55%。"
+      "rating": "低",
+      "keyNumber": "信号时机检验 DSR(A) 0.62（只检验回补时机，不含管理期货部分）；回补增量 NW t 1.93 → DSR(A) 0.27；R2 对持有标普的月度超额 NW t 0.27 → DSR(A) 0.01，跑赢大盘统计上不成立。好处集中在 2000–02、2008 两段；月末回撤 −20.55%，日度未计算。"
     },
     "L-092": {
       "rating": "低",
@@ -1186,11 +1261,15 @@
       "L-029",
       "L-026",
       "L-012",
+      "L-037",
       "L-042",
       "L-003",
       "L-004",
       "L-047",
+      "L-117",
       "L-078",
+      "L-092",
+      "L-093",
       "L-096",
       "L-104",
       "L-098",
@@ -1199,7 +1278,9 @@
       "L-044",
       "L-045",
       "L-110",
-      "L-069"
+      "L-069",
+      "L-078-INCR",
+      "L-078-HOLD"
     ],
     "dailyDrawdown": [
       "L-078"

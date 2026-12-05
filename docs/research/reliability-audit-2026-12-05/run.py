@@ -7,6 +7,8 @@ import math
 from pathlib import Path
 
 import numpy as np
+import openpyxl
+import pandas as pd
 from scipy.stats import binom, norm
 
 HERE = Path(__file__).resolve().parent
@@ -30,6 +32,8 @@ NAMES = {
     "L-047": "A 股跌停潮半仓",
     "L-117": "三地分仓位 C1",
     "L-078": "谷底回补 + 管理期货 R2",
+    "L-078-INCR": "L-078 R2 对 E1（回补增量）",
+    "L-078-HOLD": "L-078 R2 对持有标普",
     "L-092": "ETF 动量轮动 C1",
     "L-093": "可转债双低 C1",
     "L-096": "A 股五月卖出 C1",
@@ -57,6 +61,7 @@ SCOPE = [
     ("L-044", "pending", "us"), ("L-045", "pending", "hk"),
     ("L-110", "pending", "cn"), ("L-069", "pending", "us"),
 ]
+TEST_ROWS = [*SCOPE, ("L-078-INCR", "works", "us"), ("L-078-HOLD", "works", "us")]
 
 
 def load(directory: str, name: str = "results.json"):
@@ -77,6 +82,88 @@ def stat(z: float | None, source: str, placebo_tests: int | None = None):
     return {"z": z, "source": source, "placeboTests": placebo_tests}
 
 
+def l078_nw_statistics():
+    ff = load("trend-1871-2026-11-26", "inputs/ff-factors.json")
+    ffd = pd.DataFrame(ff["rows"], columns=["m", "mktrf", "rf"]).set_index("m")
+    mkt = (ffd["mktrf"] + ffd["rf"]) / 100
+    rf = ffd["rf"] / 100
+    share_map = {"offense": 1.0, "lean-offense": 0.85, "neutral": 0.70, "lean-defense": 0.50, "defense": 0.30}
+    realtime = load("robustness-2026-11-25", "inputs.json")["realtime"]
+    tier_share = pd.Series({r["d"]: share_map[r["pageFinal"]] for r in realtime})
+
+    workbook = openpyxl.load_workbook(ROOT / "data-raw/managed-futures/raw/aqr-Time-Series-Momentum-Factors-Monthly.xlsx", read_only=True, data_only=True)
+    rows, started = [], False
+    for row in workbook.worksheets[0].iter_rows(values_only=True):
+        if not started:
+            started = bool(row) and len(row) > 1 and row[1] == "TSMOM"
+            continue
+        if row and hasattr(row[0], "strftime") and isinstance(row[1], (int, float)):
+            rows.append((row[0].strftime("%Y-%m"), float(row[1])))
+    workbook.close()
+    tsmom = pd.Series(dict(rows)).sort_index().loc["1985-01":"2026-05"]
+    vol60 = tsmom.rolling(60, min_periods=1).std(ddof=1).shift(1) * np.sqrt(12)
+    scaled = np.minimum(3.0, 0.10 / vol60)
+    mf = (rf.reindex(tsmom.index) + scaled * tsmom - 0.015 / 12).loc["1987-01":"2026-05"]
+
+    daily = load("gsr-vix-bottom-2026-11-29", "inputs.json")["daily"]["spx"]
+    px = pd.DataFrame(daily, columns=["d", "c"])
+    px["m"] = px["d"].str[:7]
+    log_return = np.log(px["c"]).diff()
+    px["s20"] = log_return.rolling(20).std(ddof=1) * np.sqrt(252) * 100
+    px["dd"] = px["c"] / px["c"].rolling(252, min_periods=1).max() - 1
+    month = px.groupby("m").agg(rv=("s20", "mean"), ddmin=("dd", "min"), close=("c", "last"),
+                                s20last=("s20", "last"), s20max=("s20", "max"))
+    rv = month["rv"].dropna()
+    prv = {}
+    values = rv.to_numpy()
+    for k, m in enumerate(rv.index):
+        window = values[max(0, k - 119):k + 1]
+        if len(window) >= 60:
+            prv[m] = float((window <= values[k]).mean())
+    month["prv"] = pd.Series(prv)
+    month["panic"] = (month["prv"].fillna(0) >= 0.90).astype(float).rolling(6, min_periods=1).max() > 0
+    month["deep"] = (month["ddmin"].fillna(0) <= -0.15).astype(float).rolling(6, min_periods=1).max() > 0
+    month["fade"] = month["s20last"] <= 0.60 * month["s20max"].rolling(6, min_periods=1).max()
+    month["trend"] = month["close"] >= month["close"].rolling(10).mean()
+    signal = month["panic"] & month["deep"] & month["fade"] & month["trend"]
+    signal_months = [m for m in month.index[signal] if "1972-01" <= m <= "2026-10"]
+
+    def shift(m, k):
+        p = pd.Period(m, "M") + k
+        return f"{p.year:04d}-{p.month:02d}"
+
+    months = [f"{p.year:04d}-{p.month:02d}" for p in pd.period_range("1987-01", "2026-05", freq="M")]
+    refill_months = {shift(s, k) for s in signal_months for k in range(1, 7)}
+    refill = pd.Series({t: t in refill_months and bool(month.loc[shift(t, -1), "trend"]) for t in months})
+    w = pd.Series({t: tier_share[shift(t, -1)] for t in months})
+    e = w.where(~refill, 1.0)
+    asset_returns = pd.DataFrame({"MKT": mkt.reindex(months), "MF": mf.reindex(months), "CASH": rf.reindex(months)})
+
+    def portfolio(weights):
+        weights, returns = weights.to_numpy(), asset_returns.to_numpy()
+        gross = (weights * returns).sum(1)
+        drift = weights * (1 + returns) / (1 + gross)[:, None]
+        turnover = np.concatenate([[0.0], np.abs(weights[1:] - drift[:-1]).sum(1)])
+        return pd.Series(gross - 0.0005 * turnover, index=months)
+
+    b = np.minimum(0.15, 1 - w)
+    s = np.minimum(0.15, 1 - e)
+    r2 = portfolio(pd.DataFrame({"MKT": e, "MF": s, "CASH": 1 - e - s}))
+    e1 = portfolio(pd.DataFrame({"MKT": w, "MF": b, "CASH": 1 - w - b}))
+    hold = mkt.reindex(months)
+
+    def nw_t(difference):
+        x = np.asarray(difference)
+        centered = x - x.mean()
+        n = len(x)
+        long_var = (centered * centered).mean()
+        for lag in range(1, 13):
+            long_var += 2 * (1 - lag / 13) * (centered[lag:] * centered[:-lag]).mean()
+        return float(x.mean() / math.sqrt(long_var / n))
+
+    return {"increment": nw_t(r2 - e1), "hold": nw_t(r2 - hold)}
+
+
 def statistics():
     macro = load("macro-significance-2026-11-25")
     objective = load("return-objective-2026-11-28")
@@ -94,6 +181,7 @@ def statistics():
     calendar = load("calendar-cn-2026-11-30")
     hk = load("hk-dividend-2026-11-30")
     mf = load("managed-futures-2026-11-28")
+    l078_nw = l078_nw_statistics()
     cbond_r3 = next(r for r in cbond["gates"]["C1"]["rows"] if r["id"] == "R3")
     return {
         "L-007": stat(macro["comparisons"]["static70"]["hac"]["z"], "L-010：v2.2 对恒定 70% 的 HAC z", macro["placebo"]["runs"]),
@@ -111,6 +199,8 @@ def statistics():
         "L-047": stat(float(norm.isf(liquidity["candidates"]["C1"]["p"])), "L-047 C1：循环平移原始 p=0.07065（不是 Holm p）", liquidity["candidates"]["C1"]["placebo_K"]),
         "L-117": stat(float(norm.isf(three["candidates"]["C1"]["R3"]["p"])), "L-117 C1：同步循环平移原始 p=0.02817", three["candidates"]["C1"]["R3"]["K"]),
         "L-078": stat(float(norm.isf(refill["gates"]["R2"]["placebo"]["p"])), "L-078 R2：信号平移原始 p=0.002193；静态管理期货部分未被平移", refill["gates"]["R2"]["placebo"]["shifts"]),
+        "L-078-INCR": stat(round(l078_nw["increment"], 2), "L-128 从冻结原始输入正式重算：R2−E1 月差，Newey–West(12) t，按两位小数折减"),
+        "L-078-HOLD": stat(round(l078_nw["hold"], 2), "L-128 从冻结原始输入正式重算：R2−持有标普月差，Newey–West(12) t，按两位小数折减"),
         "L-092": stat(float(norm.isf(rotation["C1"]["gates"]["R3"]["p"])), "L-092 C1：持仓循环平移原始 p=0.000203", rotation["C1"]["gates"]["R3"]["K"]),
         "L-093": stat(float(norm.isf(cbond_r3["p"])), "L-093 C1：同池随机 20 只原始 p=0.001998", 1000),
         "L-096": stat(calendar["seasonality"]["H00300"]["main"]["t"], "L-096 C1：沪深 300 冬夏月均差 t=1.461", 924),
@@ -338,7 +428,7 @@ def render(result):
         "## 方法与假设",
         "",
         "- DSR 近似 = `Φ(z − E[max N])`，`E[max N] = (1−γ)Φ⁻¹(1−1/N) + γΦ⁻¹(1−1/(Ne))`，N=1 时为 0。t 直接作 z；p 与符号检验换成单侧 z。Harvey–Liu–Zhu 列严格按 z>3；Holm 5% 列用方法 A 的第一步 `N·p≤0.05` 作统一描述，不替代原研究各自 Holm 判定。",
-        "- 方法 A：美股 100、A 股 50、跨市场 40、港股 15。方法 B：仅取各研究 `results.json` 实际保存的逐月超额；Nyholt 有效试验数 `1+(M−1)(1−Var(λ)/M)`，截到 `[1,M]`。没有序列的条目不把市场 N 借给它，记「未纳入」。",
+        "- 方法 A：美股 100、A 股 50、跨市场 40、港股 15。方法 B：仅取各研究 `results.json` 实际保存的逐月超额；Nyholt 有效试验数 `1+(M−1)(1−Var(λ)/M)`，截到 `[1,M]`。任一市场参与估计的序列少于 5 条时，N(B) 与 DSR(B) 一律写「样本不足，不报」；少量且只含通过项的相关性不能代表该市场全部试验。",
         "- ENB = 相关矩阵特征值归一化后的熵指数。危机合并例只含三条有完整逐月总收益的 adopted / works 项，逐月等权；不是可交易组合回测。危机剔除复刻 L-104 R4：基准净值自峰值回撤 ≥20%，以 log 财富差最大者为防守贡献最大段，删段后重算 CAGR 差与 MDD 差；正数表示候选更好 / 回撤更浅。",
         "- `results.json` 中 L-092、L-093 的月净值经过原研究四舍五入，重算结果为近似值；L-037、L-117 为所存收益序列。没有序列或原检验口径不同的项保留「未计算」。",
         "",
@@ -348,14 +438,14 @@ def render(result):
         "|---|---|---:|---:|---:|---:|---:|---|---|---:|",
     ]
     for row in result["multipleTesting"]:
-        lines.append(f"| {row['id']} {NAMES[row['id']]} | {row['source']} | {fmt(row['z'], 2) if row['z'] is not None else '—'} | {row['N_A']} | {fmt(row['DSR_A']) if row['DSR_A'] is not None else '未计算'} | {fmt(row['N_B'])} | {fmt(row['DSR_B']) if row['DSR_B'] is not None else '未计算'} | {'是' if row['HLZ'] is True else '否' if row['HLZ'] is False else '—'} | {'是' if row['Holm_A_5pct'] is True else '否' if row['Holm_A_5pct'] is False else '—'} | {fmt(row['placeboMinP'], 6) if row['placeboMinP'] is not None else '—'} |")
+        lines.append(f"| {row['id']} {NAMES[row['id']]} | {row['source']} | {fmt(row['z'], 2) if row['z'] is not None else '—'} | {row['N_A']} | {fmt(row['DSR_A']) if row['DSR_A'] is not None else '未计算'} | {row['methodBStatus']} | {row['methodBStatus']} | {'是' if row['HLZ'] is True else '否' if row['HLZ'] is False else '—'} | {'是' if row['Holm_A_5pct'] is True else '否' if row['Holm_A_5pct'] is False else '—'} | {fmt(row['placeboMinP'], 6) if row['placeboMinP'] is not None else '—'} |")
     lines += [
         "",
-        "方法 B 实际覆盖：美股仅 L-037（N=1）；A 股 L-092、L-093；跨市场仅 L-117（N=1）；港股无可用序列。L-004 的 z 来自同规则 L-056 的另一时段，只作同规则证据，不冒充 L-004 主窗口的独立 p。L-078 的 p 只平移回补信号，没有平移静态管理期货部分。",
+        "方法 B 实际覆盖：美股仅 L-037 一条；A 股 L-092、L-093 两条；跨市场仅 L-117 一条；港股无可用序列。全部少于 5 条，因此所有 N(B) / DSR(B) 均为「样本不足，不报」。L-004 的 z 来自同规则 L-056 的另一时段，只作同规则证据，不冒充 L-004 主窗口的独立 p。L-078 另列两条正式重算的 NW 增量：R2−E1 只衡量回补，R2−持有标普对应「跑赢大盘」目标。",
         "",
-        "### 方法 B 相关矩阵",
+        "### 方法 B 相关矩阵（仅诊断）",
         "",
-        f"A 股共同窗口 {result['methodB']['groups']['cn']['window'][0]} 至 {result['methodB']['groups']['cn']['window'][1]}，L-092 与 L-093 超额相关 {result['methodB']['groups']['cn']['correlation'][0][1]:+.3f}，有效试验数 {result['methodB']['groups']['cn']['N']:.3f}。",
+        f"A 股共同窗口 {result['methodB']['groups']['cn']['window'][0]} 至 {result['methodB']['groups']['cn']['window'][1]}，L-092 与 L-093 超额相关 {result['methodB']['groups']['cn']['correlation'][0][1]:+.3f}；只有 2 条且均经筛选，不能据此估计市场试验数。",
         "",
         "## 表 2：真正独立的赌注",
         "",
@@ -415,7 +505,7 @@ def render(result):
         "",
         "## 未纳入与偏离",
         "",
-        "无参数、门槛、区域或结论调整。方法 B、ENB 与危机剔除的未纳入项已逐行列出；L-078 R2 日度回撤因缺少管理期货日度序列记「未计算」。没有新建数据源，没有读取 factorlab 锁箱，没有改 SPEC。",
+        "无参数、门槛、区域或结论调整。方法 B 各市场均少于 5 条序列，按复核决定不报 N(B) / DSR(B)，这是对 SPEC 方法 B 的披露性偏离；ENB 与危机剔除的未纳入项已逐行列出。表 4 直接引用 L-020 cap-table，未重算日度序列；L-078 R2 日度回撤因缺少管理期货日度序列记「未计算」。没有新建数据源，没有读取 factorlab 锁箱，没有改 SPEC。",
         "",
         "复现：`research-py/.venv/bin/python -I docs/research/reliability-audit-2026-12-05/run.py`。",
         "",
@@ -430,15 +520,18 @@ def main():
     method_b_members = {"us": ["L-037"], "cn": ["L-092", "L-093"], "global": ["L-117"], "hk": []}
     for market, keys in method_b_members.items():
         if not keys:
-            groups[market] = {"included": [], "N": None}
+            groups[market] = {"included": [], "N": None, "degenerate": True, "status": "样本不足，不报"}
             continue
         months, candidates, benchmarks = aligned(series, keys)
         excess = {k: candidates[k] - benchmarks[k] for k in keys}
         corr = correlation_matrix(excess, keys)
-        groups[market] = {"included": keys, "N": nyholt_n(corr), "window": [months[0], months[-1]],
-                          "months": len(months), "correlation": corr.tolist()}
+        enough = len(keys) >= 5
+        groups[market] = {"included": keys, "N": nyholt_n(corr) if enough else None,
+                          "diagnosticNyholtN": nyholt_n(corr), "degenerate": not enough,
+                          "status": None if enough else f"样本不足，不报（只有 {len(keys)} 条序列）",
+                          "window": [months[0], months[-1]], "months": len(months), "correlation": corr.tolist()}
     rows = []
-    for item, verdict, market in SCOPE:
+    for item, verdict, market in TEST_ROWS:
         s = stats[item]
         z = s["z"]
         n_a = N_A[market]
@@ -449,7 +542,7 @@ def main():
             "pOneSided": p, "N_A": n_a,
             "expectedMax_A": expected_max(n_a) if z is not None else None,
             "DSR_A": float(norm.cdf(z - expected_max(n_a))) if z is not None else None,
-            "N_B": n_b,
+            "N_B": n_b, "methodBStatus": "样本不足，不报",
             "expectedMax_B": expected_max(n_b) if z is not None and n_b is not None else None,
             "DSR_B": float(norm.cdf(z - expected_max(n_b))) if z is not None and n_b is not None else None,
             "HLZ": z > 3 if z is not None else None,
@@ -459,16 +552,16 @@ def main():
     cap = load("vol-target-confirm-2026-11-25", "cap-table.json")["1973–2026"]
     daily = [
         {"id": "L-007", "name": "v2.2", "dailyMdd": cap["1"]["dailyMaxDd"], "within25": cap["1"]["dailyMaxDd"] >= -0.25,
-         "source": "L-020 cap-table.json，1973–2026，按日净值。"},
+         "source": "直接引用 L-020 cap-table.json（未重算），1973–2026，按日净值。"},
         {"id": "SPEC-CAP80", "name": "美股上限 80%", "dailyMdd": cap["0.8"]["dailyMaxDd"], "within25": cap["0.8"]["dailyMaxDd"] >= -0.25,
-         "source": "L-020 cap-table.json，同一日度输入与成交口径。"},
+         "source": "直接引用 L-020 cap-table.json（未重算），同一日度输入与成交口径。"},
         {"id": "L-078", "name": "R2", "dailyMdd": None, "within25": None,
          "source": "未计算：R2 含 AQR 管理期货月收益，仓库无该腿日度序列；月末 MDD −20.55% 不作替代。"},
     ]
     annotations = {
         "L-007": {"rating": "低", "keyNumber": f"DSR(A) {rows[0]['DSR_A']:.3f}；日度最大回撤 {cap['1']['dailyMaxDd'] * 100:.2f}%，仍深于 25%。"},
         "SPEC-RETURN13": {"rating": "低", "keyNumber": f"全样本对持有 t {stats['SPEC-RETURN13']['z']:.2f}，DSR(A) {next(r for r in rows if r['id'] == 'SPEC-RETURN13')['DSR_A']:.3f}。"},
-        "SPEC-CAP80": {"rating": "高", "keyNumber": f"日度最大回撤 {cap['0.8']['dailyMaxDd'] * 100:.2f}%，比 v2.2 浅 {(cap['0.8']['dailyMaxDd'] - cap['1']['dailyMaxDd']) * 100:.2f} 个百分点，但仍深于 25%。"},
+        "SPEC-CAP80": {"rating": "高", "keyNumber": f"按日最大回撤由 {cap['1']['dailyMaxDd'] * 100:.2f}% 降至 {cap['0.8']['dailyMaxDd'] * 100:.2f}%；降回撤是缩小仓位的机械结果、各段历史都成立，但不声称超额（年化少约 1 个百分点），且 {cap['0.8']['dailyMaxDd'] * 100:.2f}% 仍超过可承受的 25%。"},
         "L-027": {"rating": "低", "keyNumber": f"8/8 少跌对应 DSR(A) {next(r for r in rows if r['id'] == 'L-027')['DSR_A']:.3f}；原安慰剂 Holm p 0.153。"},
         "L-020": {"rating": "低", "keyNumber": f"海外 6/9 的符号检验 DSR(A) {next(r for r in rows if r['id'] == 'L-020')['DSR_A']:.3f}。"},
         "L-029": {"rating": "低", "keyNumber": f"10/17 的符号检验 DSR(A) {next(r for r in rows if r['id'] == 'L-029')['DSR_A']:.3f}；逐事件留一损失比 0.747–0.811。"},
@@ -480,7 +573,7 @@ def main():
         "L-004": {"rating": "中", "keyNumber": f"同规则 L-056 p 0.000824 对应 DSR(A) {next(r for r in rows if r['id'] == 'L-004')['DSR_A']:.3f}；2015 年起 15/15 回撤更浅。"},
         "L-047": {"rating": "低", "keyNumber": f"DSR(A) {next(r for r in rows if r['id'] == 'L-047')['DSR_A']:.3f}；原时机 p 0.0707、Holm 0.141。"},
         "L-117": {"rating": "低", "keyNumber": f"DSR(A) {next(r for r in rows if r['id'] == 'L-117')['DSR_A']:.3f}；去掉 2008 段后回撤只浅 2.91 个百分点。"},
-        "L-078": {"rating": "中", "keyNumber": f"DSR(A) {next(r for r in rows if r['id'] == 'L-078')['DSR_A']:.3f}；日度 R2 未计算，月末回撤 −20.55%。"},
+        "L-078": {"rating": "低", "keyNumber": f"信号时机检验 DSR(A) {next(r for r in rows if r['id'] == 'L-078')['DSR_A']:.2f}（只检验回补时机，不含管理期货部分）；回补增量 NW t {stats['L-078-INCR']['z']:.2f} → DSR(A) {next(r for r in rows if r['id'] == 'L-078-INCR')['DSR_A']:.2f}；R2 对持有标普的月度超额 NW t {stats['L-078-HOLD']['z']:.2f} → DSR(A) {next(r for r in rows if r['id'] == 'L-078-HOLD')['DSR_A']:.2f}，跑赢大盘统计上不成立。好处集中在 2000–02、2008 两段；月末回撤 −20.55%，日度未计算。"},
         "L-092": {"rating": "低", "keyNumber": f"DSR(A) {next(r for r in rows if r['id'] == 'L-092')['DSR_A']:.3f}；但原池在 5,985 种中第 1，换池不成立。"},
         "L-093": {"rating": "低", "keyNumber": f"DSR(A) {next(r for r in rows if r['id'] == 'L-093')['DSR_A']:.3f}；前半段回撤深 8.42 个百分点，R1 未过。"},
         "L-096": {"rating": "低", "keyNumber": f"DSR(A) {next(r for r in rows if r['id'] == 'L-096')['DSR_A']:.3f}；去掉 2008 段后回撤仍浅 12.76 个百分点。"},
@@ -498,7 +591,7 @@ def main():
         "frozenCommit": "127a6947b4eb14ef2b2a0296aac7f0ae9287e122", "nature": "审计 / 描述；不改 verdict",
         "scope": [{"id": item, "verdict": verdict, "market": market} for item, verdict, market in SCOPE],
         "method": {"DSR": "Φ(z − E[max N])；独立标准正态近似", "N_A": N_A,
-                   "N_B": "results.json 逐月超额相关矩阵 + Nyholt", "crisis": "L-104 R4", "ENB": "Meucci 特征值熵"},
+                   "N_B": "少于 5 条序列时报「样本不足，不报」；诊断相关仍保留", "crisis": "L-104 R4", "ENB": "Meucci 特征值熵"},
         "multipleTesting": rows, "methodB": {"groups": groups},
         "independentBets": build_independent_bets(series),
         "crisisExclusion": build_crisis_exclusion(series), "dailyDrawdown": daily,
@@ -509,7 +602,7 @@ def main():
     result["notComputed"]["crisisExclusion"] = [item for item, _, _ in SCOPE if result["crisisExclusion"][item]["annualDiffPp"] is None or result["crisisExclusion"][item]["mddDiffPp"] is None]
     (HERE / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     (HERE / "RESULTS.md").write_text(render(result))
-    print(json.dumps({"scope": len(rows), "methodB": {k: v["N"] for k, v in groups.items()},
+    print(json.dumps({"scope": len(SCOPE), "testingRows": len(rows), "methodB": {k: v["status"] for k, v in groups.items()},
                       "ENB": result["independentBets"]["enb"],
                       "dailyMdd": {r["id"]: r["dailyMdd"] for r in daily}}, ensure_ascii=False, indent=2))
 
