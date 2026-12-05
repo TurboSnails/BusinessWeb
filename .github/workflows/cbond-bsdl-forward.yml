@@ -1,0 +1,56 @@
+name: Record L-139 convertible-bond BS + double-low forward
+
+# L-139 前推记录（docs/research/cbond-bs-dl-forward-2026-12-06/SPEC.md）：每月最后一个交易日收盘后，用东财数据中心当日与过去 120 个交易日的转债数据、
+# 个股估值表的正股收盘（还原转股价、算波动率）与 Shibor 3M 算 BS 理论价，按「模型偏离 + 双低」两个排名平均写下最低的 20 只
+# （须在下一个交易日北京 15:00 成交前写入，过时限记漏记、不补录）；之后逐个交易日记持有转债与中证转债收盘，推出净值与判定，
+# 写入 public/data/cbond-bsdl-forward/l139.json（另报同期 L-093 双低前推）。
+# 北京 16:15 / 18:45 / 22:15（UTC 08:15 / 10:45 / 14:15，周一至周五）收盘后各跑一次（比 L-093 晚 5 分钟，同一并发组排队）；
+# 次日北京 08:35（UTC 00:35，周一至周五）、13:35（UTC 05:35，周一至周五，成交日收盘前写名单的最后一次机会）再跑。
+# 已写入的内容只追加；被改写时脚本退出码 2，新记下漏记月份时退出码 1 → 工作流失败 → data-freshness 巡检告警。
+on:
+  schedule:
+    - cron: '15 8 * * 1-5'
+    - cron: '45 10 * * 1-5'
+    - cron: '15 14 * * 1-5'
+    - cron: '35 0 * * 1-5'
+    - cron: '35 5 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-publish
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Record BS + double-low ranking and daily ledger
+        id: rec
+        continue-on-error: true
+        run: node scripts/cbond-bsdl-forward-record.mjs
+      - name: Commit if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/cbond-bsdl-forward/l139.json
+          # 证据留档（只作证据，见脚本头注释）；目录在第一次留档时才出现
+          if [[ -d data-raw/cbond-bsdl-forward/raw ]]; then git add -- data-raw/cbond-bsdl-forward/raw; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(cbond): L-139 前推记录 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh
+      - name: Fail if the recorder failed
+        if: steps.rec.outcome == 'failure'
+        run: |
+          echo '::error::L-139 前推记录脚本失败（抓取失败、漏记月份或冻结内容被改写），见上一步日志'
+          exit 1
