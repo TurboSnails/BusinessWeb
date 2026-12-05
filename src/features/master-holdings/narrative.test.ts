@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildNarrative, changeGroup, shortIssuer } from './narrative'
+import { buildNarrative, changeGroup, headline, quarterCounts, shortIssuer } from './narrative'
 import type { HoldingRow, MasterEntry } from './types'
 
 function row(ticker: string, value: number, extra: Partial<HoldingRow> = {}): HoldingRow {
@@ -126,5 +126,48 @@ describe('changeGroup / shortIssuer', () => {
     expect(shortIssuer('MASTERCARD INCORPORATED')).toBe('MASTERCARD')
     expect(shortIssuer('Electronic Arts Inc - US')).toBe('Electronic Arts')
     expect(shortIssuer('Inc')).toBe('Inc')
+  })
+})
+
+describe('headline', () => {
+  const m = (holdings: HoldingRow[], extra: Partial<MasterEntry> = {}): MasterEntry => master(holdings, extra)
+  const exits = (n: number): MasterEntry['exits'] => Array.from({ length: n }, (_, i) => ({ key: `E${i}`, issuer: `E${i}`, ticker: `E${i}`, prevWeight: 0.01 }))
+
+  it('重仓写「x% 押在」，换手大时只写新进与清仓家数', () => {
+    expect(headline(m(base, { exits: exits(43) }))).toBe('51.6% 押在 NTRA；新进 4 家、清仓 43 家')
+  })
+
+  it('换手少时补加减仓；没有新进清仓时直说', () => {
+    expect(headline(m([row('A', 60), row('B', 30, { action: 'new', sharesChangePct: null }), row('C', 10, { action: 'add', sharesChangePct: 20 })])))
+      .toBe('60.0% 押在 A；新进 1 家，加仓 1 家')
+    expect(headline(m([row('A', 60), row('B', 30, { action: 'trim', sharesChangePct: -20 }), row('C', 10)])))
+      .toBe('60.0% 押在 A；没有新进也没有清仓，减仓 1 家')
+    expect(headline(m([row('A', 60), row('B', 40)]))).toBe('60.0% 押在 A；这一季股数几乎没动')
+  })
+
+  it('分散组合写只数，中等集中写前 5 大', () => {
+    const many = Array.from({ length: 60 }, (_, i) => row(`T${i}`, i === 0 ? 20 : 10))
+    expect(headline(m(many))).toBe('60 只撒得很开，最大的 T0 占 3.3%；这一季股数几乎没动')
+    const mid = Array.from({ length: 20 }, (_, i) => row(`M${i}`, 20 - i))
+    expect(headline(m(mid))).toBe('前 5 大占 42.9%，最大是 M0（9.5%）；这一季股数几乎没动')
+  })
+
+  it('保密省略时不写清仓数；没有上季可比、没有股票时', () => {
+    expect(headline(m(base, { exits: exits(5), confidentialOmitted: true }))).toBe('51.6% 押在 NTRA；新进 4 家')
+    expect(headline(m([row('A', 1, { compared: false })]))).toBe('100.0% 押在 A；没有上季可比')
+    expect(headline(m([row('Q', 0, { shares: 0 })]))).toBeNull()
+  })
+
+  it('quarterCounts 只算有上季可比的股票行', () => {
+    expect(quarterCounts(m(base, { exits: exits(2) }))).toEqual({ compared: 11, added: 4, adds: 3, trims: 2, holds: 2, exits: 2 })
+  })
+})
+
+describe('headline 边界', () => {
+  it('50 只以上但前 5 大不低于 30% 时不算撒得很开；千位加逗号', () => {
+    const conc = Array.from({ length: 50 }, (_, i) => row(`C${i}`, i < 5 ? 100 : 10))
+    expect(headline(master(conc))).toMatch(/^前 5 大占 52\.6%，最大是 C0（10\.5%）/)
+    const huge = Array.from({ length: 1200 }, (_, i) => row(`H${i}`, 1))
+    expect(headline(master(huge))).toMatch(/^1,200 只撒得很开/)
   })
 })

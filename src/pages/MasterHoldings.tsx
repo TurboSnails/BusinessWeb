@@ -207,10 +207,15 @@ function Loaded({ data, meta }: { data: MasterHoldingsPayload; meta: DatasetMeta
   if (selected) {
     return <MasterView data={data} master={selected} today={today} onSelect={setMaster} onBack={() => setMaster(null)} />
   }
-  return <Overview data={data} meta={meta} today={today} onSelect={setMaster} />
+  const hrefFor = (slug: string): string => {
+    const next = new URLSearchParams(params)
+    next.set('master', slug)
+    return `?${next.toString()}`
+  }
+  return <Overview data={data} meta={meta} today={today} hrefFor={hrefFor} />
 }
 
-function Overview({ data, meta, today, onSelect }: { data: MasterHoldingsPayload; meta: DatasetMeta; today: string; onSelect(slug: string): void }): JSX.Element {
+function Overview({ data, meta, today, hrefFor }: { data: MasterHoldingsPayload; meta: DatasetMeta; today: string; hrefFor(slug: string): string }): JSX.Element {
   const companies = useUsCompanies()
   const candidates = useCandidates(true)
 
@@ -246,8 +251,6 @@ function Overview({ data, meta, today, onSelect }: { data: MasterHoldingsPayload
         checkedAt={data.checkedAt}
         note={dataDateText ? `公司库数据日期 ${dataDateText}` : undefined}
       />
-      <Deceased data={data} />
-
       <nav className="mh-nav" aria-label="页内目录">
         <a href="#mh-picks">① 优中选优</a>
         <a href="#mh-cross">② 跨大师汇总</a>
@@ -274,8 +277,8 @@ function Overview({ data, meta, today, onSelect }: { data: MasterHoldingsPayload
 
       <section className="mh-section" aria-labelledby="mh-masters">
         <h2 id="mh-masters">③ 每人持仓</h2>
-        <p className="mh-lead">各人申报日不同，每张卡片写的是各自那一期的日期。点开一位查看这位自己的仓位分布：行业、资产类型、集中度、完整持仓与本季变化。</p>
-        <MasterCards masters={data.masters} checkedAt={data.checkedAt} today={today} onSelect={onSelect} />
+        <p className="mh-lead">各人申报日不同，每张卡片写的是各自那一期的日期。点开一位，看这位这一季在做什么、仓位地图与全部持仓。条形颜色表示本季动作：★新进、▲加仓、▼减仓、=持平，灰色为其余合并。</p>
+        <MasterCards masters={data.masters} checkedAt={data.checkedAt} today={today} hrefFor={hrefFor} footer={<Deceased data={data} />} />
       </section>
     </>
   )

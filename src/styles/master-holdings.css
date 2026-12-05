@@ -314,75 +314,6 @@
   font-size: 1.1rem;
 }
 
-/* 每人持仓：卡片 */
-.mh-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.mh-card {
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md, 12px);
-  background: var(--bg-card);
-}
-
-.mh-card.is-active {
-  border-color: var(--accent);
-  box-shadow: inset 0 0 0 1px var(--accent);
-}
-
-.mh-card--stale {
-  border-color: var(--system-red);
-}
-
-.mh-card__btn {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.mh-card__title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.mh-card__filer,
-.mh-card__top {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  overflow-wrap: anywhere;
-}
-
-.mh-card .mh-dates {
-  flex-direction: column;
-  gap: 2px;
-  font-size: 0.8rem;
-}
-
-.mh-card__edgar {
-  display: inline-block;
-  margin-top: 4px;
-  color: var(--system-red);
-  font-size: 0.84rem;
-}
-
 .mh-detail {
   min-width: 0;
   margin-top: var(--space-5, 24px);
@@ -431,10 +362,6 @@
   .mh-dates--group {
     flex-direction: column;
     gap: 2px;
-  }
-
-  .mh-cards {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .mh-detail {
@@ -497,11 +424,6 @@
   min-width: 0;
 }
 
-.mh-card__open {
-  margin-top: 2px;
-  color: var(--accent-text);
-  font-size: 0.84rem;
-}
 
 /* 仓位分布 */
 .mh-alloc {
@@ -678,6 +600,7 @@
 .mh-act--side { --mh-fill: var(--bg-secondary); }
 .mh-act--other { --mh-fill: var(--mh-act-other); }
 .mh-act--exit { --mh-fill: var(--mh-act-exit); }
+.mh-act--rest { --mh-fill: var(--mh-act-other); }
 
 /* 头像 */
 .mh-avatar {
@@ -1622,12 +1545,6 @@
 }
 
 /* 卡片悬停轻微抬升 */
-.mh-card,
-.mh-block {
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-
-.mh-card:hover,
 .mh-hcard:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
@@ -1650,8 +1567,7 @@
     animation: none;
   }
 
-  .mh-card,
-  .mh-block,
+  .mh-mini,
   .mh-hcard,
   .mh-person,
   .mh-tchip,
@@ -1659,7 +1575,8 @@
     transition: none;
   }
 
-  .mh-card:hover,
+  .mh-mini:hover,
+  .mh-mini:focus-visible,
   .mh-hcard:hover,
   .mh-person:hover,
   .mh-tchip--link:hover,
@@ -1732,5 +1649,315 @@
 
   .mh-block {
     padding: 12px;
+  }
+}
+
+/* ───────── 总览页大师卡片（与人物卡同一风格） ───────── */
+
+.mh-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5, 28px);
+  margin-top: 14px;
+}
+
+.mh-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-bottom: 10px;
+}
+
+.mh-group__head h3 {
+  margin: 0;
+  font: 600 1.2rem / 1.4 var(--font-serif, Georgia, serif);
+}
+
+.mh-group__head h3 small {
+  color: var(--text-tertiary);
+  font: 400 0.82rem var(--font-sans);
+}
+
+.mh-group__head p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+}
+
+.mh-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mh-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mh-mini {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-lg, 14px);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.mh-mini--macro {
+  border-top-color: var(--accent-warm);
+}
+
+.mh-card--stale .mh-mini {
+  border-color: var(--system-red);
+  border-top-color: var(--system-red);
+}
+
+.mh-mini:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+}
+
+.mh-mini:focus-visible {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: 3px;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.mh-mini__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mh-mini .mh-avatar {
+  width: 46px;
+  height: 46px;
+  font-size: 1.25rem;
+}
+
+.mh-mini__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  min-width: 0;
+}
+
+.mh-mini__name {
+  flex-basis: 100%;
+  font: 600 1.12rem / 1.35 var(--font-serif, Georgia, serif);
+}
+
+.mh-mini__filer {
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.mh-mini__style {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font: 400 0.88rem / 1.6 var(--font-serif, Georgia, serif);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.mh-mini__headline {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-mini--macro .mh-mini__headline {
+  background: var(--accent-warm-soft);
+  color: var(--warm-ink);
+}
+
+.mh-mini__map {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mh-mini__bar {
+  display: block;
+  width: 100%;
+  height: 12px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mh-mini__seg {
+  fill: var(--mh-fill);
+  stroke: var(--bg-card);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.mh-mini__codes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-mini__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.mh-mini__code small {
+  color: var(--text-tertiary);
+  font-size: 0.76rem;
+}
+
+.mh-mini__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--mh-fill);
+  font-size: 0.6rem;
+  line-height: 1;
+}
+
+.mh-mini__empty {
+  color: var(--text-tertiary);
+  font-size: 0.86rem;
+}
+
+.mh-mini__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 0;
+  border-block: 1px dashed var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-mini__stats > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mh-mini__stats small {
+  color: var(--text-tertiary);
+  font-size: 0.74rem;
+}
+
+.mh-mini__stats strong {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.mh-mini__moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mh-mini__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.mh-mini__warn {
+  color: var(--up-ink);
+}
+
+.mh-mini__note {
+  color: var(--text-secondary);
+}
+
+.mh-mini__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: auto;
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-mini__go {
+  flex: none;
+  align-self: flex-start;
+  margin-left: auto;
+  color: var(--accent-text);
+  font-size: 1.6rem;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.mh-mini:hover .mh-mini__go,
+.mh-mini:focus-visible .mh-mini__go {
+  transform: translateX(3px);
+}
+
+.mh-card__edgar {
+  align-self: flex-start;
+  color: var(--system-red);
+  font-size: 0.84rem;
+}
+
+.mh-group .mh-deceased {
+  margin-top: 12px;
+}
+
+@media (max-width: 1023px) {
+  .mh-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mh-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-mini {
+    transition: none;
+  }
+
+  .mh-mini:hover,
+  .mh-mini:focus-visible {
+    transform: none;
   }
 }

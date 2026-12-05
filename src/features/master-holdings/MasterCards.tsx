@@ -1,5 +1,6 @@
 import React from 'react'
 import { actionLabel, freshnessOf, type MasterFreshness } from './freshness'
+import MasterCardMini from './MasterCardMini'
 import { hasComparison, NO_COMPARISON } from './picks'
 import type { HoldingRow, MasterEntry } from './types'
 import { fmtShares, fmtUsd, fmtWeight } from './format'
@@ -175,38 +176,54 @@ export function MasterHeader({ master, freshness }: { master: MasterEntry; fresh
   )
 }
 
-/** ③ 每人持仓：每张卡片点开进入这位大师的独立视图 */
-export default function MasterCards({ masters, checkedAt, today, onSelect }: {
+/** ③ 每人持仓：价值组、宏观组两个分区；每张卡片整卡是链接，进入这位大师的独立视图 */
+export default function MasterCards({ masters, checkedAt, today, hrefFor, footer }: {
   masters: MasterEntry[]
   checkedAt: string
   today: string
-  onSelect(slug: string): void
+  hrefFor(slug: string): string
+  /** 放在宏观组分区下方的说明（已去世三位） */
+  footer?: React.ReactNode
 }): JSX.Element {
+  const groups: { group: MasterEntry['group']; title: string; lead: string }[] = [
+    { group: 'value', title: '价值组', lead: '选股型投资人，持仓进入上面的「优中选优」排序。' },
+    { group: 'macro', title: '宏观组', lead: '宏观与交易型投资人，只看风向，不进选股排序。' },
+  ]
   return (
-    <ul className="mh-cards" aria-label="选择一位大师">
-      {masters.map(master => {
-        const freshness = freshnessOf(master, checkedAt, today)
-        const top = stockRows(master).slice(0, 3)
+    <div className="mh-groups">
+      {groups.map(({ group, title, lead }) => {
+        const list = masters.filter(m => m.group === group)
+        if (!list.length && !(group === 'macro' && footer)) return null
         return (
-          <li key={master.slug} className={`mh-card${freshness.level === 'stale' || master.checkStatus === 'failed' ? ' mh-card--stale' : ''}`}>
-            <button type="button" className="mh-card__btn" onClick={() => onSelect(master.slug)}>
-              <span className="mh-card__title">
-                <strong>{master.name}</strong>
-                <FreshnessBadge level={freshness.level} />
-              </span>
-              <span className="mh-card__filer">{master.filer} · {master.group === 'value' ? '价值组' : '宏观组'}</span>
-              <span className="mh-card__top">{top.length ? top.map(row => `${row.ticker ?? row.issuer} ${fmtWeight(row.weight)}`).join(' · ') : '暂无持仓'}</span>
-              <span className="mh-card__open">查看仓位分布 →</span>
-            </button>
-            <MasterDates master={master} freshness={freshness} />
-            <Warnings master={master} />
-            {masterNotes(master).map(text => <p key={text} className="mh-note" role="note">{text}</p>)}
-            {freshness.level === 'stale' && (
-              <a className="mh-card__edgar" href={edgarFilingsUrl(master.cik)} target="_blank" rel="noopener noreferrer">已过期：去 EDGAR 查新申报</a>
-            )}
-          </li>
+          <section key={group} className="mh-group" aria-labelledby={`mh-group-${group}`}>
+            <div className="mh-group__head">
+              <h3 id={`mh-group-${group}`}>{title} <small>{list.length} 位</small></h3>
+              <p>{lead}</p>
+            </div>
+            <ul className="mh-cards" aria-label={`${title}大师`}>
+              {list.map(master => {
+                const freshness = freshnessOf(master, checkedAt, today)
+                const stale = freshness.level === 'stale'
+                return (
+                  <li key={master.slug} className={`mh-card${stale || master.checkStatus === 'failed' ? ' mh-card--stale' : ''}`}>
+                    <MasterCardMini
+                      master={master}
+                      freshness={freshness}
+                      href={hrefFor(master.slug)}
+                      notes={masterNotes(master)}
+                      warnings={masterWarnings(master)}
+                    />
+                    {stale && (
+                      <a className="mh-card__edgar" href={edgarFilingsUrl(master.cik)} target="_blank" rel="noopener noreferrer">已过期：去 EDGAR 查新申报</a>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+            {group === 'macro' && footer}
+          </section>
         )
       })}
-    </ul>
+    </div>
   )
 }

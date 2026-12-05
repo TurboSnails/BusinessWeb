@@ -219,3 +219,55 @@ export function buildNarrative(master: MasterEntry, groupOf: GroupOf = defaultGr
   }
   return sentences.slice(0, 5)
 }
+
+export type QuarterCounts = {
+  /** 有上季可比的股票只数；0 表示整期都没有上季对比 */
+  compared: number
+  added: number
+  adds: number
+  trims: number
+  holds: number
+  exits: number
+}
+
+/** 卡片上的动作计数：新进 / 加仓 / 减仓 / 持平只算有上季可比的股票行，清仓取 exits */
+export function quarterCounts(master: MasterEntry): QuarterCounts {
+  const compared = master.holdings.filter(r => r.shares > 0 && hasComparison(r))
+  return {
+    compared: compared.length,
+    added: compared.filter(r => r.action === 'new').length,
+    adds: compared.filter(r => r.action === 'add').length,
+    trims: compared.filter(r => r.action === 'trim').length,
+    holds: compared.filter(r => r.action === 'hold').length,
+    exits: master.exits.length,
+  }
+}
+
+/**
+ * 总览卡片上最关键的一句，如「31.5% 押在 NTRA；新进 17 家、清仓 43 家」。
+ * 前半句看集中：最大一笔 ≥15% 写「x% 押在 X」；持仓 50 只以上且前 5 大不到 30% 写「N 只撒得很开，最大的 X 占 x%」；其余写「前 5 大占 x%，最大是 X（x%）」。
+ * 后半句看动作：新进、清仓家数（保密省略时不写清仓数）；两者合计不到 3 家时补加减仓家数；都没有时写「股数几乎没动」。
+ */
+export function headline(master: MasterEntry): string | null {
+  const stocks = master.holdings.filter(r => r.shares > 0).sort((a, b) => b.value - a.value)
+  if (!stocks.length) return null
+  const total = stocks.reduce((s, r) => s + r.value, 0)
+  const share = (rows: HoldingRow[]): number => total > 0 ? rows.reduce((s, r) => s + r.value, 0) / total : 0
+  const top = stocks[0]
+  const topShare = share([top])
+
+  let head: string
+  if (topShare >= 0.15 || stocks.length <= 5) head = `${fmtWeight(topShare)} 押在 ${label(top)}`
+  else if (stocks.length >= 50 && share(stocks.slice(0, 5)) < 0.3) head = `${stocks.length.toLocaleString('en-US')} 只撒得很开，最大的 ${label(top)} 占 ${fmtWeight(topShare)}`
+  else head = `前 5 大占 ${fmtWeight(share(stocks.slice(0, 5)))}，最大是 ${label(top)}（${fmtWeight(topShare)}）`
+
+  const c = quarterCounts(master)
+  if (!c.compared) return `${head}；没有上季可比`
+  const showExits = !master.confidentialOmitted
+  const moves = [c.added ? `新进 ${c.added} 家` : null, showExits && c.exits ? `清仓 ${c.exits} 家` : null].filter(Boolean).join('、')
+  const tweaks = [c.adds ? `加仓 ${c.adds} 家` : null, c.trims ? `减仓 ${c.trims} 家` : null].filter(Boolean).join('、')
+  const turnover = c.added + (showExits ? c.exits : 0)
+  if (!moves && !tweaks) return `${head}；这一季股数几乎没动`
+  if (!moves) return `${head}；没有新进${showExits ? '也没有清仓' : ''}，${tweaks}`
+  return turnover < 3 && tweaks ? `${head}；${moves}，${tweaks}` : `${head}；${moves}`
+}

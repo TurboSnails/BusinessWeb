@@ -241,7 +241,10 @@ describe('MasterHoldings', () => {
     mockedHoldings.mockReturnValue({ state: 'ok', data, meta })
     renderPage()
     expect(await screen.findByText('核验失败，显示上次数据：段永平')).toBeTruthy()
-    const card = screen.getByRole('button', { name: /段永平/ }).closest('li')!
+    const card = screen.getByRole('link', { name: /段永平/ }).closest('li')!
+    // 保密省略：不显示清仓数
+    expect(within(card).queryByText(/清仓 \d/)).toBeNull()
+    expect(within(card).getByText('新进 0')).toBeTruthy()
     expect(within(card).getByText('核验失败，显示上次数据')).toBeTruthy()
     expect(within(card).getByText('公开表有保密省略，未列出的不代表清仓')).toBeTruthy()
     cleanup()
@@ -389,7 +392,43 @@ describe('MasterHoldings', () => {
 
     await user.click(screen.getByRole('button', { name: '← 返回大师持仓总览' }))
     expect(await screen.findByRole('region', { name: '优中选优：价值组持仓排序' })).toBeTruthy()
-    await user.click(screen.getByRole('button', { name: /段永平/ }))
+    await user.click(screen.getByRole('link', { name: /段永平/ }))
     expect(await screen.findByRole('article', { name: /段永平/ })).toBeTruthy()
   })
+
+  it('总览卡片：分组、整卡链接、一句话解说、迷你仓位条、关键数与动作计数', async () => {
+    const data = payload()
+    data.masters[2] = {
+      ...data.masters[2],
+      holdings: [
+        row('NTRA', 0.6, { value: 6e8, compared: true }),
+        row('STX', 0.3, { value: 3e8, action: 'add', sharesChangePct: 180, compared: true }),
+        row('NEM', 0.1, { value: 1e8, action: 'new', sharesChangePct: null, compared: true }),
+      ],
+      exits: [{ key: 'G', issuer: 'Alphabet', ticker: 'GOOGL', prevWeight: 0.03 }],
+    }
+    mockedHoldings.mockReturnValue({ state: 'ok', data, meta })
+    renderPage()
+    const value = await screen.findByRole('region', { name: /^价值组 \d+ 位$/ })
+    const macro = screen.getByRole('region', { name: /^宏观组 \d+ 位$/ })
+    expect(within(value).getAllByRole('link').filter(a => a.classList.contains('mh-mini'))).toHaveLength(2)
+    const card = within(macro).getByRole('link', { name: /斯坦利·德鲁肯米勒/ })
+    expect(card.getAttribute('href')).toBe('/invest/macro-masters?view=holdings&master=druckenmiller')
+    expect(card.getAttribute('aria-label')).toContain('60.0% 押在 NTRA；新进 1 家、清仓 1 家，加仓 1 家')
+    expect(within(card).getByText('德')).toBeTruthy()
+    expect(within(card).getByText(/^盯住央行和流动性/)).toBeTruthy()
+    expect(within(card).getByText('60.0% 押在 NTRA；新进 1 家、清仓 1 家，加仓 1 家')).toBeTruthy()
+    expect(within(card).getByText('NTRA', { exact: false, selector: '.mh-mini__code' }).textContent).toBe('=NTRA 60.0%')
+    expect(within(card).getByText('本季股票市值')).toBeTruthy()
+    expect(within(card).getByText('10.0 亿美元')).toBeTruthy()
+    for (const text of ['新进 1', '加仓 1', '减仓 0', '清仓 1']) expect(within(card).getByText(text)).toBeTruthy()
+    expect(within(card).getByText('金额单位已按千美元换算')).toBeTruthy()
+    expect(within(card).getByText(/持仓真实日 2026-09-30 · 距今 66 天/)).toBeTruthy()
+    // 已去世三位的说明在宏观组分区下方
+    expect(within(macro).getByText(/邓普顿.*已去世，没有 13F/)).toBeTruthy()
+    // 整卡可键盘聚焦
+    card.focus()
+    expect(document.activeElement).toBe(card)
+  })
 })
+
