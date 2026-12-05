@@ -1,4 +1,5 @@
 import index from './futureTrendsResearch.index.json'
+import { findResearchByCode, findResearchForCompany } from './futureTrendsMatch'
 
 export interface ResearchSource { title: string; url: string; status: string }
 export interface ResearchScenario {
@@ -29,12 +30,9 @@ export const RESEARCH_INDEX = index as ResearchSummary[]
 export const RESEARCH_BY_KEY = new Map(RESEARCH_INDEX.map(x => [x.key, x]))
 export const RESEARCH_BY_ID = new Map(RESEARCH_INDEX.map(x => [x.id, x]))
 export const researchPath = (key: string): string => `/future-trends/company/${encodeURIComponent(RESEARCH_BY_KEY.get(key)?.id ?? key)}`
-export const researchForCode = (code: string): ResearchSummary | undefined => {
-  const primary = code.split(/\s*[/（]\s*/)[0].trim()
-  return RESEARCH_INDEX.find(x => x.code.split(/\s*[/（]\s*/)[0].trim() === primary)
-}
+export const researchForCode = (code: string): ResearchSummary | undefined => findResearchByCode(RESEARCH_INDEX, code)
 export const researchForCompany = (name: string, code: string): ResearchSummary | undefined =>
-  RESEARCH_INDEX.find(x => x.name === name) ?? researchForCode(code)
+  findResearchForCompany(RESEARCH_INDEX, name, code)
 export const researchMoney = (n: number | null | undefined, currency = ''): string =>
   n == null ? '[MISSING]' : `${currency} ${n.toLocaleString('zh-CN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`.trim()
 export const researchPercent = (n: number | null | undefined): string => n == null ? '[MISSING]' : `${(n * 100).toFixed(2)}%`

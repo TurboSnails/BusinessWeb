@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { researchForCompany, researchPath } from '../data/futureTrendsResearch'
+import { lookupResearchForCompany as researchForCompany, lookupResearchPath as researchPath } from '../data/futureTrendsLookup'
 
 export default function FutureCompanyLink({ name, code }: { name: string; code: string }): JSX.Element {
   const location = useLocation()

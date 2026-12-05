@@ -45,8 +45,9 @@ export function useThemeResearchRating(company: { name: string; market: string; 
     setRating(undefined)
     if (!name || !market || !code) return
     let alive = true
-    import('../../data/futureTrendsResearch').then(
-      m => { if (alive) setRating(m.researchForCompany(name, themeResearchCode(market, code))?.rating) },
+    // 只要评级：读精简查找索引（约 60KB），不下载完整主题研究索引
+    import('../../data/futureTrendsLookup').then(
+      m => { if (alive) setRating(m.lookupResearchForCompany(name, themeResearchCode(market, code))?.rating) },
       () => { /* 主题研究读不到不影响公司页 */ },
     )
     return () => { alive = false }
