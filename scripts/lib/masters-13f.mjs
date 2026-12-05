@@ -1,0 +1,82 @@
+const XML_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }
+
+export function readXmlField(xml, localName) {
+  const tag = `(?:[\\w.-]+:)?${localName}`
+  const match = xml.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}\\s*>`, 'i'))
+  return match?.[1].trim().replace(/&(#x[\da-f]+|#\d+|amp|lt|gt|quot|apos);/gi, (_, entity) => {
+    if (entity.startsWith('#x')) return String.fromCodePoint(Number.parseInt(entity.slice(2), 16))
+    if (entity.startsWith('#')) return String.fromCodePoint(Number(entity.slice(1)))
+    return XML_ENTITIES[entity]
+  }) ?? null
+}
+
+function numberField(xml, tag) {
+  const value = readXmlField(xml, tag)
+  if (!value || !/^\d+(?:\.\d+)?$/.test(value) || !Number.isFinite(Number(value))) {
+    throw new Error(`13F 信息表的 ${tag} 字段无效`)
+  }
+  return Number(value)
+}
+
+export function parseInfoTable(xml) {
+  const content = xml.replace(/<!--[\s\S]*?-->/g, '')
+  if (!/<(?:[\w.-]+:)?informationTable\b/i.test(content)) throw new Error('13F 信息表格式无效')
+  return Array.from(content.matchAll(/<(?:[\w.-]+:)?infoTable(?:\s[^>]*)?>([\s\S]*?)<\/(?:[\w.-]+:)?infoTable\s*>/gi), ([, row]) => {
+    const cusip = readXmlField(row, 'cusip')?.toUpperCase()
+    const issuer = readXmlField(row, 'nameOfIssuer')
+    const titleOfClass = readXmlField(row, 'titleOfClass')
+    const putCall = readXmlField(row, 'putCall')
+    if (!cusip || !issuer || !titleOfClass || (putCall && putCall !== 'Put' && putCall !== 'Call')) {
+      throw new Error('13F 信息表的证券标识无效')
+    }
+    return { cusip, issuer, titleOfClass, value: numberField(row, 'value'), shares: numberField(row, 'sshPrnamt'), putCall: putCall || null }
+  })
+}
+
+export function aggregate(rows, period) {
+  const groups = new Map()
+  const multiplier = period <= '2022-12-31' ? 1000 : 1
+  for (const { cusip, issuer, value, shares, putCall } of rows) {
+    const key = cusip.slice(0, 6)
+    if (!groups.has(key)) {
+      groups.set(key, { position: { key, cusip, issuer, value: 0, shares: 0, weight: 0, options: [] }, classValues: new Map() })
+    }
+    const { position, classValues } = groups.get(key)
+    const dollars = value * multiplier
+    if (putCall) {
+      position.options.push({ putCall, value: dollars })
+      continue
+    }
+    position.value += dollars
+    position.shares += shares
+    const classValue = (classValues.get(cusip) ?? 0) + dollars
+    if (classValue > (classValues.get(position.cusip) ?? -1)) {
+      position.cusip = cusip
+      position.issuer = issuer
+    }
+    classValues.set(cusip, classValue)
+  }
+  const positions = Array.from(groups.values(), group => group.position)
+  const total = positions.reduce((sum, position) => sum + position.value, 0)
+  for (const position of positions) position.weight = total ? position.value / total : 0
+  return positions
+}
+
+export function diffPositions(prev, cur) {
+  const previous = new Map(prev?.filter(position => position.shares > 0).map(position => [position.key, position]))
+  const current = new Set(cur.filter(position => position.shares > 0).map(position => position.key))
+  const actions = Object.fromEntries(cur.map(({ key, shares }) => {
+    if (!prev || shares === 0) return [key, { kind: 'hold', sharesChangePct: null }]
+    const before = previous.get(key)
+    if (!before) return [key, { kind: 'new', sharesChangePct: null }]
+    const sharesChangePct = (shares - before.shares) / before.shares
+    const kind = sharesChangePct >= 0.1 ? 'add' : sharesChangePct <= -0.1 ? 'trim' : 'hold'
+    return [key, { kind, sharesChangePct }]
+  }))
+  return { actions, exits: Array.from(previous.values()).filter(position => !current.has(position.key)) }
+}
+
+export function quartersHeld(history, key) {
+  const firstAbsent = history.findIndex(positions => !positions.some(position => position.key === key && position.shares > 0))
+  return firstAbsent === -1 ? history.length : firstAbsent
+}

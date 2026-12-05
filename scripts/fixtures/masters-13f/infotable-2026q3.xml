@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<n:informationTable xmlns:n="http://www.sec.gov/edgar/document/thirteenf/informationtable">
+  <n:infoTable>
+    <n:nameOfIssuer>Alphabet &amp; Co</n:nameOfIssuer>
+    <n:titleOfClass>CL A</n:titleOfClass>
+    <n:cusip>02079K305</n:cusip>
+    <n:value>70</n:value>
+    <n:shrsOrPrnAmt><n:sshPrnamt>10</n:sshPrnamt><n:sshPrnamtType>SH</n:sshPrnamtType></n:shrsOrPrnAmt>
+  </n:infoTable>
+  <n:infoTable>
+    <n:nameOfIssuer>Alphabet &amp; Co</n:nameOfIssuer>
+    <n:titleOfClass>CL C</n:titleOfClass>
+    <n:cusip>02079K107</n:cusip>
+    <n:value>30</n:value>
+    <n:shrsOrPrnAmt><n:sshPrnamt>5</n:sshPrnamt><n:sshPrnamtType>SH</n:sshPrnamtType></n:shrsOrPrnAmt>
+  </n:infoTable>
+  <n:infoTable>
+    <n:nameOfIssuer>B</n:nameOfIssuer>
+    <n:titleOfClass>COM</n:titleOfClass>
+    <n:cusip>BBBBBB001</n:cusip>
+    <n:value>50</n:value>
+    <n:shrsOrPrnAmt><n:sshPrnamt>112</n:sshPrnamt><n:sshPrnamtType>SH</n:sshPrnamtType></n:shrsOrPrnAmt>
+  </n:infoTable>
+  <n:infoTable>
+    <n:nameOfIssuer>C</n:nameOfIssuer>
+    <n:titleOfClass>COM</n:titleOfClass>
+    <n:cusip>CCCCCC001</n:cusip>
+    <n:value>30</n:value>
+    <n:shrsOrPrnAmt><n:sshPrnamt>99</n:sshPrnamt><n:sshPrnamtType>SH</n:sshPrnamtType></n:shrsOrPrnAmt>
+  </n:infoTable>
+  <n:infoTable>
+    <n:nameOfIssuer>Z</n:nameOfIssuer>
+    <n:titleOfClass>COM</n:titleOfClass>
+    <n:cusip>ZZZZZZ001</n:cusip>
+    <n:value>500</n:value>
+    <n:shrsOrPrnAmt><n:sshPrnamt>50</n:sshPrnamt><n:sshPrnamtType>SH</n:sshPrnamtType></n:shrsOrPrnAmt>
+    <n:putCall>Put</n:putCall>
+  </n:infoTable>
+</n:informationTable>
