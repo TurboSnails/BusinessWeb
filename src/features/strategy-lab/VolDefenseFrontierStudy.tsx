@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/vol-defense-frontier.json'
+import TurbulenceMfForwardRecord from './TurbulenceMfForwardRecord'
 
 /** L-132 波动 / 防守资产族前沿复查：低波股票部分（C1）与金融湍流减半（C2）。
  * 数字来自 docs/research/vol-defense-frontier-2026-12-06/results.json（export_ui.py 导出，第二实现一致）。 */
@@ -174,10 +175,12 @@ export default function VolDefenseFrontierStudy(): JSX.Element {
       <h4 className="ss-h3">保留</h4>
       <ul className="ss-list">
         <li>美国 1973–2026 数据已被反复使用，本月美股确认预算又已用完：两个候选只按探索记录，最高也只能是「历史未证伪」。</li>
-        <li>湍流用的是整理好的行业数据，真实执行要用板块 ETF（1999 年起），还没复核。</li>
+        <li>湍流用的是整理好的行业数据，真实执行要用板块 ETF（1999 年起）。X4 的前推记录（L-138，见下）改用 9 只 SPDR 板块 ETF：2018-12 至 2026-09 两种湍流信号 94 个月里 81 个月同向；管理期货改用 DBMF / KMLM，与模拟序列月收益相关 0.68。</li>
         <li>低波股票部分 2007 年后明显落后（{pct(data.pubC1.post.C.cagr)} 对现行 {pct(data.pubC1.post.B.cagr)}），与「低波主要是防守行业敞口」的批评一致。</li>
         <li>两套独立实现 {data.replication.n} 个数字一致（最大差 {data.replication.maxDiff.toExponential(1)}）。综合策略与说明书不改。</li>
       </ul>
+
+      <TurbulenceMfForwardRecord />
     </article>
   )
 }

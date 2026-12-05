@@ -1,0 +1,135 @@
+{
+ "turbulenceKF": {
+  "nD": 1083,
+  "maxAbsDiffD": 4.884981308350689e-14,
+  "monthMismatch": [],
+  "nFlags": 964,
+  "flagMismatch": [],
+  "flagsOn": 274
+ },
+ "turbulenceETF": {
+  "nD": 215,
+  "maxAbsDiffD": 2.1316282072803006e-14,
+  "monthMismatch": [],
+  "nFlags": 96,
+  "flagMismatch": [],
+  "flagsOn": 41
+ },
+ "portfolio": {
+  "window": [
+   "1987-01",
+   "2026-05"
+  ],
+  "months": 473,
+  "X4": {
+   "maxAbsDiff": 1.3877787807814457e-17,
+   "cagrPy": 0.1121460910482075,
+   "cagrJs": 0.1121460910482075,
+   "mddPy": -0.14855934363128054,
+   "mddJs": -0.14855934363128054
+  },
+  "B": {
+   "maxAbsDiff": 6.938893903907228e-18,
+   "cagrPy": 0.10263383137912263,
+   "cagrJs": 0.10263383137912263,
+   "mddPy": -0.20055808773661699,
+   "mddJs": -0.20055808773661699
+  },
+  "C2": {
+   "maxAbsDiff": 3.469446951953614e-18,
+   "cagrPy": 0.105023315997542,
+   "cagrJs": 0.105023315997542,
+   "mddPy": -0.14855934363128054,
+   "mddJs": -0.14855934363128054
+  },
+  "vsL132": {
+   "X4cagr": 0.0,
+   "X4mdd": 0.0,
+   "Bcagr": 0.0,
+   "C2cagr": 0.0
+  }
+ },
+ "rolling": {
+  "36": {
+   "starts": 438,
+   "tallyJs": {
+    "confirmed": 195,
+    "uncertain": 182,
+    "rejected": 61
+   },
+   "mismatch": []
+  },
+  "60": {
+   "starts": 414,
+   "tallyJs": {
+    "confirmed": 224,
+    "uncertain": 158,
+    "rejected": 32
+   },
+   "mismatch": []
+  }
+ },
+ "live": {
+  "window": [
+   "2021-01",
+   "2026-10"
+  ],
+  "monthsJs": 70,
+  "monthMismatch": [],
+  "flagMismatch": [],
+  "maxAbsDiffD": 4.884689963624567e-07,
+  "maxAbsDiffNet": {
+   "X4": 7.845965472458305e-07,
+   "B": 7.920161581367879e-07,
+   "C2": 7.813227703590969e-07,
+   "H": 4.972632862620605e-07
+  },
+  "summaryJs": {
+   "X4": {
+    "cum": 0.979997,
+    "cagr": 0.124234,
+    "mdd": -0.061595,
+    "sharpe": 1.1771
+   },
+   "B": {
+    "cum": 0.910671,
+    "cagr": 0.117386,
+    "mdd": -0.134252,
+    "sharpe": 0.8731
+   },
+   "C2": {
+    "cum": 0.730505,
+    "cagr": 0.098575,
+    "mdd": -0.067775,
+    "sharpe": 0.883
+   },
+   "H": {
+    "cum": 1.182246,
+    "cagr": 0.143136,
+    "mdd": -0.239272,
+    "sharpe": 0.7661
+   },
+   "Bs": {
+    "cum": 0.759146,
+    "cagr": 0.101671,
+    "mdd": -0.109893,
+    "sharpe": 0.8729
+   }
+  },
+  "judgementJs": {
+   "verdict": "confirmed",
+   "first": {
+    "through": "2023-12",
+    "D1": true,
+    "D2": true,
+    "D3": true,
+    "verdict": "confirmed",
+    "dCagr": 0.013442,
+    "dMdd": 0.079329,
+    "cagrBs": 0.068973
+   },
+   "final": null
+  }
+ },
+ "ok": true
+}
