@@ -1,5 +1,5 @@
 import React from 'react'
-import { SAVED_SNAPSHOTS, impliedPriceChange, type Snapshot } from '../data'
+import { impliedPriceChange, type Snapshot } from '../data'
 import { OPENROUTER, REVENUE } from '../series'
 import { annualizedGrowth, capexGuideSum, capexSum, latestOf, pointNear, pointsOf, yearMultiple, yoyOf } from '../industry'
 import { originShares } from '../openrouter'
@@ -30,12 +30,12 @@ function yearAgo(list: Array<{ date: string; valueB: number }>, date: string): {
 }
 
 /** 总览：四个问题的答案卡、各维度最新读数、产业链增速阶梯、危险组合核对 */
-export default function OverviewTab({ snapshot }: { snapshot: Snapshot }): JSX.Element {
+export default function OverviewTab({ snapshot, history }: { snapshot: Snapshot; history: Snapshot[] }): JSX.Element {
   const g12 = yearMultiple('Google', '每月处理 token（全部产品）')!
   const orLast = OPENROUTER.totals[OPENROUTER.totals.length - 1]
   const orYear = OPENROUTER.totals.find(r => r.week >= new Date(Date.parse(`${orLast.week}T00:00:00Z`) - 364 * 864e5).toISOString().slice(0, 10))!
   const orOrigin = originShares().pop()!
-  const snaps = SAVED_SNAPSHOTS, s0 = snaps[0], sPrev = snaps[snaps.length - 2]
+  const s0 = history[0], sPrev = history[history.length - 2] ?? history[0]
   const implied = impliedPriceChange(snapshot.tokenSpend, snapshot.tokenUsage)
   const sd = pointsOf('GPU 租价', 'Silicon Data H100 neocloud SDH100RT'), sd0 = sd[0], sd1 = sd[sd.length - 1]
   const aws = latestOf('AWS', '季度收入')!, gcp = latestOf('Google Cloud', '季度收入')!, oci = latestOf('Oracle OCI', '季度收入')!
@@ -150,7 +150,7 @@ export default function OverviewTab({ snapshot }: { snapshot: Snapshot }): JSX.E
 
       <section className="ate-section" aria-labelledby="ate-chain">
         <h2 id="ate-chain">沿着产业链看增速</h2>
-        <p>把每一层最新的增速放在一起：Token 量和新兴公司一年几倍到十几倍，越往下游的大型云增速越低、但基数大得多。年度倍数会掩盖近期变化，所以实验室等行尾另写了近期走势；口径不同（同比、按时长折算、披露下限）的行只能看量级，不能排名。</p>
+        <p>把每一层最新的增速放在一起：Token 量和新兴公司一年几倍到十几倍，越往产业链上游的大型云增速越低、但基数大得多。年度倍数会掩盖近期变化，所以实验室等行尾另写了近期走势；口径不同（同比、按时长折算、披露下限）的行只能看量级，不能排名。</p>
         <GrowthLadder title="各层最新增速" rows={ladder} note={<>同比 = 与一年前同期比；折年 = 两次披露之间的增长按时长折算成一年；下限 = 公司只说“超过”这个数。悬停一行看区间。</>} />
       </section>
 

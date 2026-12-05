@@ -11,6 +11,7 @@ const pct = (v: number) => `${v >= 0 ? '+' : '−'}${(Math.abs(v) * 100).toFixed
 const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10)
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+const renderAt = (path: string) => render(<MemoryRouter initialEntries={[path]}><AiTokenEconomics /></MemoryRouter>)
 const renderPage = (tab?: string) => render(<MemoryRouter initialEntries={[`/invest/ai-token-economics${tab ? `?tab=${tab}` : ''}`]}><AiTokenEconomics /></MemoryRouter>)
 const tabByName = (name: string) => screen.getByRole('tab', { name })
 
@@ -134,7 +135,7 @@ describe('AI 降价与利润页', () => {
     const link = screen.getByRole('link', { name: '数据平台' })
     expect(link.getAttribute('href')).toBe('?tab=middle&seg=data')
     fireEvent.click(link)
-    expect(tabByName('中间层 · 推理平台与数据平台').getAttribute('aria-selected')).toBe('true')
+    expect(tabByName('推理与数据平台').getAttribute('aria-selected')).toBe('true')
     expect(screen.getByRole('heading', { name: '数据平台：AI 工作负载开始拉动企业数据消费' })).toBeTruthy()
   })
 
@@ -151,7 +152,7 @@ describe('AI 降价与利润页', () => {
     ['cloud', 'AI 云：增速不但还在，而且在加速'],
     ['labs', '前沿实验室：增速在分化，最先放慢的是 OpenAI'],
     ['price', '另一头的价格：Token 在降价，GPU 在涨价'],
-    ['openrouter', 'OpenRouter：开发者渠道里，开源和中国模型拿走了大部分用量'],
+    ['openrouter', 'OpenRouter：开发者渠道里，中国开发商拿走了大部分用量'],
     ['rivals', 'Claude 与 OpenAI：企业样本偏向 Claude，消费端是 ChatGPT'],
   ])('%s 页签有标题、图表和出处，没有未定义的数字', (tab, heading) => {
     const { container } = renderPage(tab)
@@ -167,7 +168,7 @@ describe('AI 降价与利润页', () => {
     expect(screen.getByRole('heading', { name: '危险组合核对：三个条件现在怎样' })).toBeTruthy()
     cleanup()
     renderPage('inference')
-    expect(tabByName('中间层 · 推理平台与数据平台').getAttribute('aria-selected')).toBe('true')
+    expect(tabByName('推理与数据平台').getAttribute('aria-selected')).toBe('true')
   })
 
   it('危险组合由数据判定状态，并写明代理指标', () => {
@@ -176,5 +177,20 @@ describe('AI 降价与利润页', () => {
     expect(rows).toHaveLength(3)
     expect(rows[1].textContent).toContain(latest.tokenSpend < 0 ? '已出现' : '')
     expect(rows[0].textContent).toContain('代理指标')
+  })
+
+  it('深链接落在折叠块里时自动展开', async () => {
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => { cb(0); return 0 })
+    vi.stubGlobal('scrollTo', () => {})
+    renderAt('/invest/ai-token-economics?tab=price#ate-history')
+    const details = document.getElementById('ate-history') as HTMLDetailsElement
+    await waitFor(() => expect(details.open).toBe(true))
+  })
+
+  it('非法锚点不报错，仍显示页签', () => {
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => { cb(0); return 0 })
+    vi.stubGlobal('scrollTo', () => {})
+    renderAt('/invest/ai-token-economics?tab=cloud#%E0%A4%A')
+    expect(screen.getByRole('heading', { name: 'AI 云：增速不但还在，而且在加速' })).toBeTruthy()
   })
 })

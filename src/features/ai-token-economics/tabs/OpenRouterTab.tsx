@@ -37,7 +37,7 @@ export default function OpenRouterTab(): JSX.Element {
   return (
     <>
       <section className="ate-section" aria-labelledby="ate-or">
-        <h2 id="ate-or">OpenRouter：开发者渠道里，开源和中国模型拿走了大部分用量</h2>
+        <h2 id="ate-or">OpenRouter：开发者渠道里，中国开发商拿走了大部分用量</h2>
         <p>OpenRouter 是开发者用一个接口调用几百个模型的中转平台，按 Token 计费、公开每周排行。它看到的是对价格最敏感、换模型最快的那部分需求：独立开发者、智能体框架、编程工具的长尾用户。这里的格局和企业付费（Ramp 样本里 OpenAI + Anthropic 占九成以上支出，见<TabLink tab="rivals">Claude 与 OpenAI</TabLink>）几乎相反，所以单独成页。</p>
         <Kpis label="OpenRouter 关键数字" items={[
           { label: '每周 Token', value: trillion(last.tokens), sub: `${last.week} 当周` },

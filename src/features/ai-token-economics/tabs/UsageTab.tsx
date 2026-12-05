@@ -3,8 +3,8 @@ import TimeSeriesChart from '../TimeSeriesChart'
 import { OPENROUTER } from '../series'
 import { INDUSTRY_POINTS, annualizedGrowth, latestOf, pointsOf, toTrillionPerMonth, tokenVolumeSeries, yearMultiple } from '../industry'
 import { TabLink } from '../nav'
-import { SAVED_SNAPSHOTS } from '../data'
-import { Kpis, SourceDetails, times } from '../parts'
+import type { Snapshot } from '../data'
+import { Kpis, SourceDetails, pctSigned, times } from '../parts'
 
 /** 万亿 / 月 → 读数 */
 const tpm = (v: number) => v >= 1000 ? `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)} 千万亿` : v >= 10 ? `${v.toFixed(0)} 万亿` : `${v.toFixed(1)} 万亿`
@@ -22,7 +22,8 @@ const USER_ROWS: Array<{ entity: string; metric: string; label: string }> = [
   { entity: 'Microsoft', metric: 'Foundry 客户', label: 'Microsoft Foundry 客户' },
 ]
 
-export default function UsageTab(): JSX.Element {
+export default function UsageTab({ history }: { history: Snapshot[] }): JSX.Element {
+  const r0 = history[0], r1 = history[history.length - 1]
   const volume = useMemo(() => tokenVolumeSeries(OPENROUTER.totals), [])
   const g = pointsOf('Google', '每月处理 token（全部产品）')
   const gm12 = yearMultiple('Google', '每月处理 token（全部产品）')!, gNow = gm12.to, gYear = gm12.from, g0 = g[0]
@@ -48,7 +49,7 @@ export default function UsageTab(): JSX.Element {
     <>
       <section className="ate-section" aria-labelledby="ate-usage">
         <h2 id="ate-usage">Token 用量：每个能看到的窗口都在以每年数倍的速度涨</h2>
-        <p>没有一个数能代表全市场的 Token 用量，只能从几个窗口拼：Google 自己的全部产品、Google 云上的 API、字节的豆包、OpenAI 的 API、独立推理平台 Fireworks、开发者中转平台 OpenRouter，以及 Ramp 上美国企业的付费记录。它们口径不同、不能相加。<b>大平台一年 5–7 倍、开源模型渠道一年几十倍，但企业样本在减速</b>：Ramp 四周用量增速从 {SAVED_SNAPSHOTS[0].tokenUsage > 0 ? `+${(SAVED_SNAPSHOTS[0].tokenUsage * 100).toFixed(0)}%` : '—'}（{SAVED_SNAPSHOTS[0].weekEnding}）降到 +{(SAVED_SNAPSHOTS[SAVED_SNAPSHOTS.length - 1].tokenUsage * 100).toFixed(1)}%（{SAVED_SNAPSHOTS[SAVED_SNAPSHOTS.length - 1].weekEnding}）。每个窗口最后一次披露的日期不同，不能把早先的高增长当作现在仍在加速。</p>
+        <p>没有一个数能代表全市场的 Token 用量，只能从几个窗口拼：Google 自己的全部产品、Google 云上的 API、字节的豆包、OpenAI 的 API、独立推理平台 Fireworks、开发者中转平台 OpenRouter，以及 Ramp 上美国企业的付费记录。它们口径不同、不能相加。<b>大平台一年 5–7 倍、开源模型渠道一年几十倍{r1.tokenUsage < r0.tokenUsage ? '，但企业样本在减速' : ''}</b>：Ramp 四周用量增速从 {pctSigned(r0.tokenUsage)}（{r0.weekEnding}）变为 {pctSigned(r1.tokenUsage, 1)}（{r1.weekEnding}）。每个窗口最后一次披露的日期不同，不能把早先的高增长当作现在仍在加速。</p>
         <Kpis label="Token 用量关键数字" items={[
           { label: 'Google 全部产品', value: `${tpm(gNow.value)} / 月`, sub: `${gNow.date.slice(0, 7)} · 一年前 ${tpm(gYear.value)}（${times(gNow.value / gYear.value)}）` },
           { label: 'Google API', value: `${apiNow.value} 十亿 / 分钟`, sub: `${apiNow.date.slice(0, 7)} · 上季 ${apiPrev.value}（环比 +${Math.round((apiNow.value / apiPrev.value - 1) * 100)}%）` },
@@ -76,6 +77,8 @@ export default function UsageTab(): JSX.Element {
 
       <section className="ate-section" aria-labelledby="ate-users">
         <h2 id="ate-users">用户：基数已经很大，Token 增长不能只用用户数解释</h2>
+        <details className="ate-sources">
+          <summary>各产品的用户、席位与客户数（周活、月活、席位、客户分开看）</summary>
         <div className="ate-table-wrap">
           <table>
             <thead><tr><th>指标</th><th>最新</th><th>更早</th><th>出处</th></tr></thead>
@@ -88,6 +91,7 @@ export default function UsageTab(): JSX.Element {
             })}</tbody>
           </table>
         </div>
+        </details>
         <p>ChatGPT 周活约 {(gpt.value / 100).toFixed(0)} 亿、Gemini 月活约 {(gem.value / 100).toFixed(0)} 亿，Meta AI 2025 年就超过 10 亿月活。用户数仍在增长，但远慢于 Token 量；人均用量、推理模型和智能体各贡献多少，目前没有同口径数据可以拆。还要注意变现方式不同：消费端大多免费或包月，Google 搜索摘要与豆包含内部调用，OpenRouter 有用户自带密钥的流量，这些 Token 都不直接变成模型公司的按量收入。</p>
         <p className="ate-note">微软 2026 年 10 月起不再更新 Copilot 席位总数，也不再公布季度 Token 总量（最后一次是 2025 财年 Foundry 处理 500 万亿 Token），改为公布 Foundry 客户数（超过 12 万家）与“Foundry 收入同比三倍以上”。Codex 周活、ChatGPT 付费订阅为二手报道。</p>
       </section>

@@ -37,7 +37,6 @@ export default function RivalsTab({ snapshot, history }: { snapshot: Snapshot; h
           { label: 'Ramp 企业支出份额', value: `${pct0(s.spendShare.anthropic.now * 100)} : ${pct0(s.spendShare.openai.now * 100)}`, sub: `Anthropic : OpenAI，${s.weekEnding} 当周` },
           { label: 'Ramp 企业采用率', value: mEnd ? `${pct1(mEnd.vendors.Anthropic ?? 0)} : ${pct1(mEnd.vendors.OpenAI ?? 0)}` : '—', sub: `Anthropic : OpenAI，${monthLabel(months[months.length - 1])}` },
           { label: 'Ramp 估算单价', value: `${usd(s.price.anthropic.now)} : ${usd(s.price.openai.now)}`, sub: `每百万 Token；4 周变化 ${pctSigned(s.price.anthropic.change)} : ${pctSigned(s.price.openai.change)}` },
-          { label: '年化收入', value: `${yi(ant.valueB)} : ${yi(oai.valueB)}`, sub: `美元；${ant.date.slice(0, 7)} : ${oai.date.slice(0, 7)}，口径不同（见下）` },
           { label: 'OpenRouter 份额', value: `${pct0((orLast.tokens.anthropic ?? 0) / orTotal * 100)} : ${pct0((orLast.tokens.openai ?? 0) / orTotal * 100)}`, sub: `${orLast.week} 当周，开发者渠道` },
         ]} />
 

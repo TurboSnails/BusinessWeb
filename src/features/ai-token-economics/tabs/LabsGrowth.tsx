@@ -56,20 +56,20 @@ export default function LabsGrowth(): JSX.Element {
         ...(oaiOp ? [{ label: 'OpenAI 营业利润', value: `${yi(oaiOp.value)}美元`, sub: '2026 年三季度，含股权激励（报道）' }] : []),
       ]} />
 
-      <div className="ate-table-wrap">
-        <table>
-          <caption className="ate-caption">相邻两次年化收入披露之间折算的月均增速（披露点之间的复合平均，不是逐月观察值；可复算：(后 ÷ 前)^(30 ÷ 天数) − 1）</caption>
-          <thead><tr><th>区间</th><th>Anthropic</th><th>区间</th><th>OpenAI</th></tr></thead>
-          <tbody>{Array.from({ length: Math.max(ant.length, oai.length) }, (_, i) => (
-            <tr key={i}>
-              <th scope="row">{ant[i] ? `${ant[i].from.slice(2, 7)} → ${ant[i].to.slice(2, 7)}` : ''}</th>
-              <td>{ant[i] ? `${yi(ant[i].v0)} → ${yi(ant[i].v1)}，月均 ${pctSigned(ant[i].monthly)}` : ''}</td>
-              <th scope="row">{oai[i] ? `${oai[i].from.slice(2, 7)} → ${oai[i].to.slice(2, 7)}` : ''}</th>
-              <td>{oai[i] ? `${yi(oai[i].v0)} → ${yi(oai[i].v1)}，月均 ${pctSigned(oai[i].monthly)}` : ''}</td>
-            </tr>
-          ))}</tbody>
-        </table>
+      <div className="ate-steps">
+        {([['Anthropic', ant], ['OpenAI', oai]] as const).map(([name, steps]) => (
+          <div className="ate-table-wrap" key={name}>
+            <table>
+              <caption className="ate-caption">{name}：相邻两次年化收入披露之间折算的月均增速</caption>
+              <thead><tr><th>区间</th><th>年化收入</th><th>月均</th></tr></thead>
+              <tbody>{steps.map(st => (
+                <tr key={st.from}><th scope="row">{st.from} → {st.to}</th><td>{yi(st.v0)} → {yi(st.v1)}</td><td>{pctSigned(st.monthly)}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+        ))}
       </div>
+      <p className="ate-note">月均增速是两个披露点之间的复合平均（(后 ÷ 前)^(30 ÷ 天数) − 1），不是逐月观察值；两家披露日期不同，同一行不代表同一时期。</p>
       <p>按披露点折算，Anthropic 2026 年 1–5 月之间的月均增速在 35%–60%，5 月以后的几段降到 4%–14%；OpenAI 各段大约 8%–13%，10 月以后为零。两家的放缓都与降价同时发生：Anthropic 招股书写明降价使三季度收入少了约 {antCut ? yi(-antCut.value) : '6 亿'}美元；OpenAI 的混合单价按 Ramp 数据从 3 月高点下跌超过六成（《华尔街日报》引 Ramp，读图约数）。</p>
 
       <div className="ate-callout">

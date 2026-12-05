@@ -6,8 +6,8 @@ import InferenceTab from './InferenceTab'
 import DataPlatformTab from './DataPlatformTab'
 
 const SEG_ITEMS: TabItem<MiddleSeg>[] = [
-  { id: 'inference', label: '推理平台 · Fireworks / Baseten' },
-  { id: 'data', label: '数据平台 · Databricks / Snowflake' },
+  { id: 'inference', label: '推理平台' },
+  { id: 'data', label: '数据平台' },
 ]
 
 /** 中间层：推理平台与数据平台。两者都在模型与云之间，收入在加速、毛利被过手成本摊薄 */
@@ -17,7 +17,7 @@ export default function MiddleTab(): JSX.Element {
     <>
       <section className="ate-section" aria-labelledby="ate-middle">
         <h2 id="ate-middle">中间层：夹在模型与云之间的平台</h2>
-        <p>推理平台把开源模型跑在租来的 GPU 上按 Token 收费，数据平台在企业数据旁边替客户调用模型。两类公司收入都在加速，共同的问题是毛利：Token 和 GPU 成本很大一部分要转付给上游。</p>
+        <p>推理平台（Fireworks、Baseten）把开源模型跑在租来的 GPU 上按 Token 收费；数据平台（Databricks、Snowflake）在企业数据旁边替客户调用模型。两类公司收入都在加速；毛利方面，Snowflake 已披露 AI 工作负载拉低毛利率，推理平台没有公布可比的毛利率。</p>
         <Segmented label="中间层分类" value={seg} onChange={setSeg} items={SEG_ITEMS} />
       </section>
       {seg === 'inference' ? <InferenceTab /> : <DataPlatformTab />}

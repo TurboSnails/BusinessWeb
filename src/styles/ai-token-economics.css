@@ -240,3 +240,8 @@
   .ate-signal-table th[scope="row"] { white-space: normal; }
   .ate-page .page-tabs__group { display: none; }
 }
+
+.ate-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-5); }
+.ate-steps table { min-width: 0; }
+@media (max-width: 640px) { .ate-steps { grid-template-columns: 1fr; } }
+.ate-page [id] { scroll-margin-top: 112px; }

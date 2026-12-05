@@ -76,7 +76,7 @@ export default function TimeSeriesSection({ snapshots, groups = ALL_GROUPS, head
       {anyRamp && <div className="ate-ts-group">
         {show('ramp') && <h3>Ramp 样本：用量涨得比花费快，差的就是单价</h3>}
         {show('rampVolume') && <TimeSeriesChart title="Token 用量与花费（OpenAI + Anthropic）" unit="以所选区间第一天为 100，7 日合计" series={volume} format={idx} log ranges={RANGES_RAMP} defaultRange="1y" transform={rebaseAll}>
-          <p>两条线从同一点出发：用量线高于花费线，说明平均单价比起点低；两线重合，说明单价没变。近一年里，2025 年 10 月到 2026 年 7 月两条线几乎重合，单价在 1 美元上下来回，用量和花费一起涨；8 月起用量明显跑到花费上方，单价{end?.price && <>降到 {d1} 的 {usd2(end.price)}</>}。{yoy && <>整年看，两家合计 Token 用量约为一年前的 {times(yoy.tokens)} 倍，花费约 {times(yoy.cost)} 倍，平均单价 {(yoy.price * 100).toFixed(0)}%：花费仍在涨，这个样本里需求增长盖过了降价，但降价集中在最近三个月。</>}</p>
+          <p>两条线从同一点出发：用量线高于花费线，说明平均单价比起点低；两线重合，说明单价没变。近一年里，2025 年 10 月到 2026 年 7 月两条线几乎重合，单价在 1 美元上下来回，用量和花费一起涨；8 月起用量明显跑到花费上方，单价{end?.price && <>降到 {d1} 的 {usd2(end.price)}</>}。{yoy && <>截至 {d1} 的一整年，两家合计 Token 用量约为一年前的 {times(yoy.tokens)} 倍，花费约 {times(yoy.cost)} 倍，平均单价 {(yoy.price * 100).toFixed(0)}%：花费仍在涨，这个样本里需求增长盖过了降价，但降价集中在最近三个月。</>}</p>
           <p className="ate-note">样本是接入 Ramp Token 支出管理产品的企业，新客户接入会同时抬高两条线，绝对增幅不全是需求增长（2025 年初样本很小，每周花费只有几万美元，以那时为 100 会夸大增幅，所以默认显示近一年）；两线之间的差距不受这一点影响。花费按 API 标价折算，不一定是实际账单。数据来自 Ramp 页面在 2026-09 至 10 月间内嵌的逐日数据（<a href={RAMP_DAILY_META.archive} target="_blank" rel="noopener noreferrer">网页存档</a>），之后 Ramp 撤下了这张图，所以只到 {d1}。</p>
         </TimeSeriesChart>}
 
@@ -131,7 +131,7 @@ export default function TimeSeriesSection({ snapshots, groups = ALL_GROUPS, head
       {show('revenue') && rev.length > 0 && <div className="ate-ts-group">
         <h3>收入：用量增长有没有变成收入</h3>
         <TimeSeriesChart title="OpenAI 与 Anthropic 的年化收入" unit="美元" series={revenue} format={billion} log>
-          <p>{ant && ant25 && oai && oai24 && <>Anthropic 的年化收入从 2025 年初约 {billion(ant25.valueB)}美元升到 {ant.date.slice(0, 7)} 的约 {billion(ant.valueB)}美元；OpenAI 从 2024 年底约 {billion(oai24.valueB)}美元升到 {oai.date.slice(0, 7)} 的约 {billion(oai.valueB)}美元（按其净额口径）。</>}两条线都在涨，Anthropic 更陡，2026 年 7 月后变缓。单价在降、收入仍在涨，与上面 Ramp 样本里「花费仍在涨」一致。</p>
+          <p>{ant && ant25 && oai && oai24 && <>Anthropic 的年化收入从 2025 年初约 {billion(ant25.valueB)}美元升到 {ant.date.slice(0, 7)} 的约 {billion(ant.valueB)}美元；OpenAI 从 2024 年底约 {billion(oai24.valueB)}美元升到 {oai.date.slice(0, 7)} 的约 {billion(oai.valueB)}美元（按其净额口径）。</>}Anthropic 一路上升、2026 年 7 月后变缓；OpenAI 2026 年 10 月后的两次披露持平（报道，OpenAI 有异议）。两家口径不同（总额 / 净额）、披露日期也不同，只看各自走势，不比绝对规模。</p>
           <p className="ate-note">年化收入（run-rate）是把近一个月或 28 天的收入外推到一年，不是会计年度收入（Anthropic 2025 年底年化约 90 亿美元，招股书里 2025 全年收入 45.9 亿）。Anthropic 按总额、OpenAI 按净额确认经云平台的销售，直接比较会高估 Anthropic；有媒体按 Anthropic 口径把 OpenAI 9 月底的年化收入换算为近 700 亿，未画入。点之间的连线只为看走向，两点之间没有数据；相隔超过 8 个月的点不连线。</p>
         </TimeSeriesChart>
         <TimeSeriesChart title="季度收入（会计口径）" unit="美元" series={quarterly} format={billion} log>

@@ -34,5 +34,7 @@ export function useLatestSnapshot(): { snapshot: Snapshot; saved: Snapshot; hist
     }
   }, [saved.weekEnding])
 
-  return { snapshot: pickLatest(SAVED_SNAPSHOTS, live), saved, history: SAVED_SNAPSHOTS, state, refresh }
+  // 刷新取到更新一期时，并入历史（只在本次浏览中），各页签的「最新一期」与走势图保持一致
+  const history = live && live.weekEnding > saved.weekEnding ? [...SAVED_SNAPSHOTS, live] : SAVED_SNAPSHOTS
+  return { snapshot: pickLatest(SAVED_SNAPSHOTS, live), saved, history, state, refresh }
 }

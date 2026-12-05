@@ -82,7 +82,7 @@ export default function CloudTab(): JSX.Element {
           { label: '阿里云', value: pctSigned(yoyOf(ali)), sub: `${ali.period} · ${yi(ali.value)}元` },
         ]} />
 
-        <TimeSeriesChart title="大型云的收入同比增速" unit="%，按日历季度" series={growth} format={pct0} zero>
+        <TimeSeriesChart title="云分部收入同比增速" unit="%，按日历季度" series={growth} format={pct0} zero>
           <p>五条线在 2025 年中以后一起往上拐：AWS 从 17% 左右回到接近 40%，Azure 从 30% 出头升到 {pct0(az.value)}{azGuide && <>，下一季指引 {pct0(azGuide.value)}（恒定汇率）</>}；Google Cloud 从 30% 左右一路升到 100% 以上；阿里云从个位数升到 {pctSigned(yoyOf(ali))}。基数越来越大、增速反而越来越高，这在云计算历史上少见，主要来自 AI 训练与推理租用。</p>
           <p className="ate-note">Azure 是“Azure 及其他云服务”的同比增速（公司披露）；其余为分部收入同比，Google Cloud、阿里云部分季度按新闻稿上年同期数计算。阿里云 2026 年 6 月季度起并入平头哥，改称“AI 云与算力服务”，上年基数按重述后的数。Oracle 财年截至 5 月，按季末月份对应日历季度。</p>
         </TimeSeriesChart>

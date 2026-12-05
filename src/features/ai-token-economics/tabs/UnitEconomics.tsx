@@ -47,7 +47,7 @@ export default function UnitEconomics({ snapshot }: { snapshot: Snapshot }): JSX
   const keep = volumeMultipleToKeepGross(before, after)
   return (
     <section className="ate-section ate-section--model" aria-labelledby="ate-unit">
-      <h2 id="ate-unit">利润杠杆：降价之后，用量要涨多少才不亏（假设模型）</h2>
+      <h2 id="ate-unit">利润杠杆：降价之后，用量要涨多少才能维持收入和毛利（假设模型）</h2>
       <p>这一节是示意模型，不是任何公司的数据。模型降价要看<b>售价降得比成本快还是慢</b>。假设每百万 Token 售价 10→5、成本 5→3：</p>
       <PairChart
         title="单位毛利润（假设案例）"
@@ -60,7 +60,7 @@ export default function UnitEconomics({ snapshot }: { snapshot: Snapshot }): JSX
         ]}
         legend={['降价前', '降价后']}
       />
-      <p>售价 {pct(changeOf(before.price, after.price), 0)}，成本 {pct(changeOf(before.cost, after.cost), 0)}，单位毛利润 {pct(changeOf(grossPerUnit(before), grossPerUnit(after)), 0)}。要维持毛利总额，销量要达到原来的 <b>{keep} 倍</b>（即增长 {Math.round((keep - 1) * 100)}%）。</p>
+      <p>售价 {pct(changeOf(before.price, after.price), 0)}，成本 {pct(changeOf(before.cost, after.cost), 0)}，单位毛利润 {pct(changeOf(grossPerUnit(before), grossPerUnit(after)), 0)}。要维持<b>收入</b>不降，用量要达到原来的 {(before.price / after.price).toFixed(1)} 倍；要维持<b>毛利总额</b>不降，用量要达到原来的 <b>{keep} 倍</b>（即增长 {Math.round((keep - 1) * 100)}%）。毛利门槛更高，因为单位毛利降得比售价更多。若降价后单位毛利变成零或负数，用量再涨也补不回原来的毛利。</p>
       <Sensitivity />
       <div className="ate-callout">
         <h3>收入不降的条件</h3>

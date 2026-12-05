@@ -21,13 +21,24 @@ const TAB_ITEMS: TabItem<AteTab>[] = [
   { id: 'openrouter', label: 'OpenRouter 开发者渠道', shortLabel: 'OpenRouter', group: '需求' },
   { id: 'rivals', label: 'Claude 与 OpenAI 对比', shortLabel: 'Claude vs OpenAI', group: '需求' },
   { id: 'price', label: '价格与成本', group: '需求' },
-  { id: 'middle', label: '中间层 · 推理平台与数据平台', shortLabel: '中间层', group: '产业链' },
+  { id: 'middle', label: '推理与数据平台', shortLabel: '推理与数据平台', group: '产业链' },
   { id: 'cloud', label: 'AI 云与资本开支', shortLabel: 'AI 云', group: '产业链' },
   { id: 'labs', label: '前沿实验室', group: '产业链' },
 ]
 
 /** 吸顶的站点头与页签栏高度，滚动定位时留出 */
 const STICKY_OFFSET = 112
+
+/** 地址里的锚点：解码失败或找不到元素时返回 null */
+function hashTarget(hash: string): HTMLElement | null {
+  if (!hash || hash.length < 2) return null
+  try { return document.getElementById(decodeURIComponent(hash.slice(1))) } catch { return null }
+}
+
+/** 目标在折叠块里时先展开它的所有祖先 details */
+function openAncestors(el: HTMLElement): void {
+  for (let n: HTMLElement | null = el; n; n = n.parentElement) if (n instanceof HTMLDetailsElement) n.open = true
+}
 
 function scrollToEl(el: Element | null, smooth = true): void {
   if (!el) return
@@ -51,17 +62,24 @@ export default function AiTokenEconomics(): JSX.Element {
     const next = new URLSearchParams(location.search)
     if (legacy.tab === 'overview') next.delete('tab'); else next.set('tab', legacy.tab)
     if (legacy.seg) next.set('seg', legacy.seg)
-    pendingScroll.current = legacy.section ? 'hash' : null
+    pendingScroll.current = legacy.section || location.hash ? 'hash' : pendingScroll.current
     routerNavigate({ search: next.toString() ? `?${next}` : '', hash: legacy.section ? `#${legacy.section}` : location.hash }, { replace: true })
   }, [legacy, location.search, location.hash, routerNavigate])
 
   const navigate: AteNavigate = useCallback((next, target = {}) => {
+    const currentSeg = new URLSearchParams(location.search).get('seg') ?? undefined
+    // 重复点当前页签不写历史；只是回到页签顶部
+    if (next === tab && !target.section && (!target.seg || target.seg === currentSeg)) {
+      const panel = panelRef.current
+      if (panel && panel.getBoundingClientRect().top < STICKY_OFFSET) scrollToEl(panel, false)
+      return
+    }
     const sp = new URLSearchParams(location.search)
     if (next === 'overview') sp.delete('tab'); else sp.set('tab', next)
     if (target.seg) sp.set('seg', target.seg); else if (next !== 'middle') sp.delete('seg')
     pendingScroll.current = target.section ? 'hash' : 'panel'
     routerNavigate({ search: sp.toString() ? `?${sp}` : '', hash: target.section ? `#${target.section}` : '' })
-  }, [location.search, routerNavigate])
+  }, [location.search, routerNavigate, tab])
 
   // 切页签或跳到某节之后：有锚点就滚到锚点；否则若面板顶部已滚出视口，回到面板顶部
   useLayoutEffect(() => {
@@ -69,8 +87,10 @@ export default function AiTokenEconomics(): JSX.Element {
     if (!mode) return
     pendingScroll.current = null
     if (mode === 'hash' && location.hash) {
-      const id = decodeURIComponent(location.hash.slice(1))
-      requestAnimationFrame(() => scrollToEl(document.getElementById(id)))
+      requestAnimationFrame(() => {
+        const el = hashTarget(location.hash)
+        if (el) { openAncestors(el); scrollToEl(el) } else scrollToEl(panelRef.current, false)
+      })
       return
     }
     const panel = panelRef.current
@@ -89,8 +109,8 @@ export default function AiTokenEconomics(): JSX.Element {
 
       <AteNavProvider value={navigate}>
         <div ref={panelRef} className="ate-tabpanel" role="tabpanel" id="ate-tabpanel" aria-label={TAB_ITEMS.find(t => t.id === tab)?.label}>
-          {tab === 'overview' && <OverviewTab snapshot={snapshot} />}
-          {tab === 'usage' && <UsageTab />}
+          {tab === 'overview' && <OverviewTab snapshot={snapshot} history={history} />}
+          {tab === 'usage' && <UsageTab history={history} />}
           {tab === 'openrouter' && <OpenRouterTab />}
           {tab === 'rivals' && <RivalsTab snapshot={snapshot} history={history} />}
           {tab === 'price' && <PriceTab snapshot={snapshot} saved={saved} history={history} state={state} refresh={() => { void refresh() }} />}
