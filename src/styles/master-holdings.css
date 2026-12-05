@@ -213,6 +213,22 @@
   min-width: 0;
 }
 
+.mh-company__link {
+  color: var(--accent, inherit);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.mh-company__link:hover,
+.mh-company__link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.mh-company__kind {
+  color: var(--text-tertiary, var(--text-secondary));
+}
+
 .mh-company small,
 .mh-sub {
   display: block;

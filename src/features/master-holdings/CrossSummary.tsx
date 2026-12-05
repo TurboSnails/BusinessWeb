@@ -3,6 +3,8 @@ import { Segmented, TableWrap } from '../../components/ui'
 import { GroupDates, fmtUsd, fmtWeight, rowAction } from './MasterCards'
 import { issuerBuckets, normalizeTicker, representativeTicker } from './picks'
 import type { HoldingRow, MasterEntry } from './types'
+import HoldingName from './HoldingName'
+import { useCompanyRefIndex } from './links'
 
 type Group = MasterEntry['group']
 
@@ -149,6 +151,7 @@ function otherText(o: OtherOptions): string {
 }
 
 function MacroSignals({ masters }: { masters: MasterEntry[] }): JSX.Element {
+  const refs = useCompanyRefIndex()
   const { rows, exits, others, principals } = useMemo(() => macroSignals(masters), [masters])
   return (
     <div className="mh-signals">
@@ -173,7 +176,7 @@ function MacroSignals({ masters }: { masters: MasterEntry[] }): JSX.Element {
                 <tr key={`${master.slug}:${row.key}`}>
                   <td>{CATEGORY_LABEL[category]}</td>
                   <td>{master.name}</td>
-                  <th scope="row"><span className="mh-company"><strong>{row.ticker ?? row.issuer}</strong><small>{row.ticker ? row.issuer : '代码待核'}</small></span></th>
+                  <th scope="row"><HoldingName ticker={row.ticker} tickers={row.tickers} issuer={row.issuer} refs={refs} /></th>
                   <td className="mh-num">{row.shares > 0 ? fmtWeight(row.weight) : '—'}</td>
                   <td>{row.shares > 0 ? rowAction(master, row) : '—'}</td>
                   <td>{optionChange(row, 'Put')}</td>
@@ -209,6 +212,7 @@ function holderText(h: Shared['holders'][number], label: string | null): string 
 
 /** ② 跨大师汇总：同一家公司（按发行人合并类别股）被几位持有、合计占比、连续持有；宏观组另看风向 */
 export default function CrossSummary({ masters, checkedAt, today }: { masters: MasterEntry[]; checkedAt: string; today: string }): JSX.Element {
+  const refs = useCompanyRefIndex()
   const [group, setGroup] = useState<Group>('value')
   const [showAll, setShowAll] = useState(false)
   const inGroup = useMemo(() => masters.filter(m => m.group === group && m.status !== 'no-filing'), [masters, group])
@@ -239,7 +243,7 @@ export default function CrossSummary({ masters, checkedAt, today }: { masters: M
             <tbody>
               {visible.map(item => (
                 <tr key={item.key}>
-                  <th scope="row"><span className="mh-company"><strong>{item.label ?? item.issuer}</strong><small>{item.label ? item.issuer : '代码待核'}</small></span></th>
+                  <th scope="row"><HoldingName ticker={item.label} tickers={item.holders.map(h => h.ticker)} issuer={item.issuer} refs={refs} /></th>
                   <td className="mh-num">{item.holders.length} 位</td>
                   <td className="mh-num">{fmtWeight(item.sumWeight)}</td>
                   <td className="mh-num">{Math.max(...item.holders.map(h => h.quartersHeld))} 季</td>

@@ -1,11 +1,18 @@
 import React from 'react'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it } from 'vitest'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import MasterAllocation, { ETF_SECTOR, UNCLASSIFIED, assetTypeOf, buildAllocation, buildSectorIndex } from './MasterAllocation'
 import type { HoldingRow, MasterEntry } from './types'
 
+vi.mock('../../utils/dataJson', () => ({
+  loadDataJson: vi.fn(async () => ({ items: [{ c: 'AAPL', m: 'us' }, { c: 'NTRA', m: 'us' }] })),
+}))
+
 afterEach(cleanup)
+
+const renderR = (ui: React.ReactElement) => render(<MemoryRouter>{ui}</MemoryRouter>)
 
 function row(ticker: string | null, value: number, extra: Partial<HoldingRow> = {}): HoldingRow {
   return {
@@ -82,7 +89,7 @@ describe('buildAllocation', () => {
       ['信息技术', 0.5], ['医疗保健', 0.3], [UNCLASSIFIED, 0.2],
     ])
     expect(allocation.sectorCoverage).toBeCloseTo(0.8)
-    render(<MasterAllocation master={m} sectors={null} />)
+    renderR(<MasterAllocation master={m} sectors={null} />)
     expect(screen.getByText(/已分类 80\.0%（按市值）/)).toBeTruthy()
     expect(screen.getByText(/行业优先取站内公司库，其余按 SEC 登记的 SIC 代码归类/)).toBeTruthy()
   })
@@ -132,7 +139,7 @@ describe('MasterAllocation', () => {
   it('两位大师各自渲染，互不串数据；超过 50 行默认只显示前 50，可按市值排序', async () => {
     const user = userEvent.setup()
     const many = Array.from({ length: 55 }, (_, i) => row(`M${i}`, 1000 - i))
-    render(<>
+    renderR(<>
       <MasterAllocation master={master('alpha', [row('AAPL', 100)])} sectors={sectors} />
       <MasterAllocation master={master('beta', many)} sectors={sectors} />
     </>)
@@ -153,7 +160,15 @@ describe('MasterAllocation', () => {
   })
 
   it('保密省略时本季变化加提示', () => {
-    render(<MasterAllocation master={master('c', [row('AAPL', 1)], { confidentialOmitted: true })} sectors={sectors} />)
+    renderR(<MasterAllocation master={master('c', [row('AAPL', 1)], { confidentialOmitted: true })} sectors={sectors} />)
     expect(screen.getByText('公开表有保密省略，未列出的不代表清仓')).toBeTruthy()
+  })
+
+  it('持仓代码可点击：公司库里有的进研究页，没有的进个股分析，代码待核不给链接', async () => {
+    renderR(<MasterAllocation master={master('d', [row('NTRA', 300), row('STX', 200), row(null, 100)])} sectors={sectors} />)
+    const table = screen.getByRole('region', { name: 'd完整持仓' })
+    expect((await within(table).findByRole('link', { name: 'NTRA' })).getAttribute('href')).toBe('/research-notes/us/NTRA')
+    expect(within(table).getByRole('link', { name: 'STX' }).getAttribute('href')).toBe('/invest/us-data?tab=stock&s=STX')
+    expect(within(table).queryByRole('link', { name: 'UNKNOWN CO' })).toBeNull()
   })
 })

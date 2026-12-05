@@ -5,6 +5,8 @@ import { categoryOf } from './CrossSummary'
 import { CONFIDENTIAL_HINT, fmtShares, fmtUsd, fmtWeight, listText, rowAction, sideText } from './MasterCards'
 import { hasComparison, normalizeTicker } from './picks'
 import type { HoldingRow, MasterEntry } from './types'
+import HoldingName from './HoldingName'
+import { useCompanyRefIndex } from './links'
 
 /** 代码 → 行业（公司库 company-index.json 的 s 字段，us / ndx / adr 三个市场） */
 export type SectorIndex = Map<string, string>
@@ -170,6 +172,7 @@ function actionRank(row: HoldingRow): number {
 const PAGE_ROWS = 50
 
 function HoldingsTable({ master }: { master: MasterEntry }): JSX.Element {
+  const refs = useCompanyRefIndex()
   const [sort, setSort] = useState<SortKey>('weight')
   const [showAll, setShowAll] = useState(false)
   const rows = useMemo(() => {
@@ -204,12 +207,7 @@ function HoldingsTable({ master }: { master: MasterEntry }): JSX.Element {
           <tbody>
             {visible.map(row => (
               <tr key={row.key}>
-                <th scope="row">
-                  <span className="mh-company">
-                    <strong>{row.ticker ?? row.issuer}</strong>
-                    {row.ticker ? <small>{row.issuer}</small> : <small className="mh-pending">代码待核</small>}
-                  </span>
-                </th>
+                <th scope="row"><HoldingName ticker={row.ticker} tickers={row.tickers} issuer={row.issuer} refs={refs} /></th>
                 <td className="mh-num">{row.shares > 0 ? fmtWeight(row.weight) : '—'}</td>
                 <td className="mh-num">{row.shares > 0 ? fmtUsd(row.value) : '—'}</td>
                 <td className="mh-num">{row.shares > 0 ? fmtShares(row.shares) : '—'}</td>

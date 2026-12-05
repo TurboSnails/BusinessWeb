@@ -5,6 +5,7 @@ import { Segmented, TableWrap } from '../../components/ui'
 import type { CandidateMarket } from '../candidates/validation'
 import { fmtWeight } from './MasterCards'
 import type { Pick, PickHolder } from './picks'
+import { holdingLink } from './links'
 
 type TierFilter = 'all' | 'buy' | 'wait' | 'unresearched'
 
@@ -51,11 +52,14 @@ function holderText(h: PickHolder, ticker: string | null): string {
 
 function CompanyCell({ pick }: { pick: Pick }): JSX.Element {
   const title = pick.ticker ?? pick.issuer
+  const lookup = pick.company ? null : holdingLink({ ticker: pick.ticker }, null)
   return (
     <span className="mh-company">
       {pick.company
-        ? <Link to={`/research-notes/${pick.company.market}/${encodeURIComponent(pick.company.code)}`}><strong>{title}</strong></Link>
-        : <strong>{title}</strong>}
+        ? <Link to={`/research-notes/${pick.company.market}/${encodeURIComponent(pick.company.code)}`} title="打开站内研究页" className="mh-company__link"><strong>{title}</strong></Link>
+        : lookup
+          ? <Link to={lookup.href} title={lookup.title} className="mh-company__link"><strong>{title}</strong></Link>
+          : <strong>{title}</strong>}
       <small>{pick.company?.name ?? (pick.ticker ? pick.issuer : '代码待核')}</small>
     </span>
   )
