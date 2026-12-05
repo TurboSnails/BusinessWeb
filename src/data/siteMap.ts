@@ -99,7 +99,7 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/future-trends', label: '主题研究', short: '按主题看产业链与公司', desc: 'AI、智驾、机器人、固态电池、创新药、航空航天、新能源等主题的产业链、核心公司与逐家研究' },
       { path: '/invest/us-data', label: '美股数据中心', short: '个股、异动、期权与资金一处看', desc: '美股公开数据一处看：个股分析（多周期 K 线、新闻、评级、内部人交易、做空）、涨跌幅与成交量异动、板块追踪、新股上市、期权与资金、公司事件、资讯与存储芯片价格；不构成买卖建议' },
       { path: '/invest/national-team', label: '国家队持仓', short: '汇金证金社保持仓变化', desc: '汇金、证金、社保等持有哪些 A 股：按机构、行业、个股看持仓与季度变化' },
-      { path: '/invest/ai-token-economics', label: 'AI Token 与产业链', short: '用量、价格与 AI 云增速', minor: true, desc: '先回答四个问题（Token 用量、价格、AI 云增速、前沿实验室增速），再分页签看 OpenRouter、Claude 与 OpenAI、推理与数据平台、AI 云与资本开支；公司数字附出处' },
+      { path: '/invest/ai-token-economics', label: 'AI Token 与产业链', short: '用量、价格与 AI 云增速', minor: true, desc: '先回答四个问题（Token 用量、价格、AI 云增速、前沿实验室增速），再分页签看 OpenRouter、Claude 与 OpenAI、推理与数据平台、AI 云与资本开支，最后按芯片、云、模型、应用分层给出投资建议与公司研究评级；公司数字附出处' },
     ],
   },
   {

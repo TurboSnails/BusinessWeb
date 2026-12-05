@@ -10,6 +10,7 @@ import PriceTab from '../features/ai-token-economics/tabs/PriceTab'
 import MiddleTab from '../features/ai-token-economics/tabs/MiddleTab'
 import CloudTab from '../features/ai-token-economics/tabs/CloudTab'
 import LabsTab from '../features/ai-token-economics/tabs/LabsTab'
+import InvestTab from '../features/ai-token-economics/tabs/InvestTab'
 import MethodNotes from '../features/ai-token-economics/MethodNotes'
 import { AteNavProvider, type AteNavigate } from '../features/ai-token-economics/nav'
 import { ATE_TABS, LEGACY_TABS, type AteTab } from '../features/ai-token-economics/tabIds'
@@ -24,6 +25,7 @@ const TAB_ITEMS: TabItem<AteTab>[] = [
   { id: 'middle', label: '推理与数据平台', shortLabel: '推理与数据平台', group: '产业链' },
   { id: 'cloud', label: 'AI 云与资本开支', shortLabel: 'AI 云', group: '产业链' },
   { id: 'labs', label: '前沿实验室', group: '产业链' },
+  { id: 'invest', label: '投资建议', group: '结论' },
 ]
 
 /** 吸顶的站点头与页签栏高度，滚动定位时留出 */
@@ -117,6 +119,7 @@ export default function AiTokenEconomics(): JSX.Element {
           {tab === 'middle' && <MiddleTab />}
           {tab === 'cloud' && <CloudTab />}
           {tab === 'labs' && <LabsTab history={history} />}
+          {tab === 'invest' && <InvestTab snapshot={snapshot} />}
         </div>
         <MethodNotes snapshot={snapshot} />
       </AteNavProvider>

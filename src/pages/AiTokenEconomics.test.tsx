@@ -4,6 +4,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import AiTokenEconomics from './AiTokenEconomics'
 import { SAVED_SNAPSHOTS, impliedPriceChange, naiveSpendChange, pickLatest } from '../features/ai-token-economics/data'
+import InvestTab from '../features/ai-token-economics/tabs/InvestTab'
+import { INVEST_AS_OF } from '../features/ai-token-economics/investView'
 
 // 页面显示最新一期；预期值从同一份快照算，每周新增数据不用改测试
 const latest = pickLatest(SAVED_SNAPSHOTS)
@@ -67,7 +69,7 @@ describe('AI 降价与利润页', () => {
     renderPage('price')
     expect(screen.getAllByRole('img').length).toBeGreaterThanOrEqual(4)
     const usage = pct(latest.tokenUsage).replace(/[+.]/g, m => `\\${m}`)
-    expect(screen.getByRole('img', { name: new RegExp(`最新一期：四个数字.*Token 用量 ${usage}`) })).toBeTruthy()
+    expect(screen.getByRole('list', { name: new RegExp(`最新一期：四个数字.*Token 用量 ${usage}`) })).toBeTruthy()
   })
 
   it('时间序列：多张图，键盘可逐点查看读数（日期、数值、来源）', () => {
@@ -117,14 +119,72 @@ describe('AI 降价与利润页', () => {
     expect(container.querySelector('.ate-result')?.textContent).toContain('22.8')
   })
 
-  it('八个页签：默认总览，点页签切换内容并写入地址', () => {
+  it('敏感性预设：代入 Ramp 最新四周，并显示收入、毛利的盈亏平衡用量', () => {
+    const { container } = renderPage('price')
+    const need = () => container.querySelector('.ate-sens__need')?.textContent ?? ''
+    // 默认：售价 −25%、成本 −30% → 收入要 +33%、毛利要 +25%；当前用量 +52% 都已越过
+    expect(need()).toMatch(/收入不降：用量至少 \+33%当前已越过/)
+    expect(need()).toMatch(/毛利不降：用量至少 \+25%当前已越过/)
+    const ramp = screen.getByRole('button', { name: 'Ramp 最新四周' })
+    fireEvent.click(ramp)
+    expect(ramp.getAttribute('aria-pressed')).toBe('true')
+    const implied = impliedPriceChange(latest.tokenSpend, latest.tokenUsage)
+    expect((screen.getByLabelText(/Token 使用量增长/) as HTMLInputElement).value).toBe(String(Math.round(latest.tokenUsage * 100)))
+    expect((screen.getByLabelText(/API 平均售价变化/) as HTMLInputElement).value).toBe(String(Math.round(implied * 100)))
+    expect(container.querySelector('.ate-sens__hint')?.textContent).toContain(latest.weekEnding)
+    // 拖动任一滑块后变成自定义
+    fireEvent.change(screen.getByLabelText(/单位推理成本变化/), { target: { value: '-10' } })
+    expect(ramp.getAttribute('aria-pressed')).toBe('false')
+    expect(container.querySelector('.ate-sens__hint')?.textContent).toBe('自定义')
+  })
+
+  it('价格与成本页签：页内跳转到各节', () => {
+    renderPage('price')
+    const nav = screen.getByRole('navigation', { name: /价格与成本：本页各节/ })
+    const links = [...nav.querySelectorAll('a')].map(a => a.getAttribute('href'))
+    expect(links).toEqual(['?tab=price#ate-ramp', '?tab=price#ate-price', '?tab=price#ate-compute', '?tab=price#ate-unit', '?tab=price#ate-ts-epoch'])
+    for (const id of ['ate-ramp', 'ate-price', 'ate-compute', 'ate-unit', 'ate-ts-epoch']) expect(document.getElementById(id)).toBeTruthy()
+  })
+
+  it('九个页签：默认总览，点页签切换内容并写入地址', () => {
     renderPage()
-    expect(screen.getAllByRole('tab')).toHaveLength(8)
+    expect(screen.getAllByRole('tab')).toHaveLength(9)
     expect(tabByName('总览').getAttribute('aria-selected')).toBe('true')
     expect(screen.getByRole('heading', { name: '四个问题的答案' })).toBeTruthy()
     fireEvent.click(tabByName('AI 云与资本开支'))
     expect(screen.getByRole('heading', { name: 'AI 云：增速不但还在，而且在加速' })).toBeTruthy()
     expect(screen.queryByRole('heading', { name: '四个问题的答案' })).toBeNull()
+  })
+
+  it('投资建议页签：分层卡、公司表筛选、英伟达说明与作者持仓对照', () => {
+    const { container } = renderPage('invest')
+    expect(tabByName('投资建议').getAttribute('aria-selected')).toBe('true')
+    expect(container.querySelectorAll('.ate-inv__layer')).toHaveLength(9)
+    expect(container.textContent).not.toMatch(/NaN|undefined|Infinity/)
+    const rows = () => container.querySelectorAll('.ate-inv-table tbody tr').length
+    const total = rows()
+    expect(total).toBeGreaterThanOrEqual(35)
+    fireEvent.click(screen.getByRole('button', { name: '只看作者持有' }))
+    expect(rows()).toBe(6)
+    expect(container.querySelector('.ate-inv-table')?.textContent).toContain('作者持有 14%')
+    fireEvent.click(screen.getByRole('button', { name: '只看作者持有' }))
+    fireEvent.click(screen.getByRole('button', { name: '芯片设计 / IP' }))
+    expect([...container.querySelectorAll('.ate-inv-table tbody th')].map(th => th.querySelector('.ate-inv__code')?.textContent)).toEqual(['NVDA', 'AMD', 'AVGO', 'MRVL', 'ARM', 'QCOM', 'CBRS'])
+    fireEvent.click(screen.getByRole('button', { name: /^回避/ }))
+    expect(screen.getByText('没有符合条件的公司，换一个筛选。')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'SEC 原件' }).getAttribute('href')).toContain('sec.gov')
+    expect(screen.getByRole('heading', { name: /三方分歧与裁决/ })).toBeTruthy()
+    expect(container.querySelector('#ate-inv-owner')?.parentElement?.textContent).toMatch(/博通、Cerebras同属「AI趋势·芯片」主题，合计 28%，超过作者自己定的单一主题上限 20%；再算上其他半导体，博通、Cerebras、英特尔合计 33%/)
+  })
+
+  it('投资建议：Ramp 出了比观点日更新的一期时，提示观点未复核并显示新读数', () => {
+    const at = { ...latest, weekEnding: INVEST_AS_OF.rampWeek }
+    const { container, unmount } = render(<MemoryRouter><InvestTab snapshot={at} /></MemoryRouter>)
+    expect(container.querySelector('.ate-inv__stale')).toBeNull()
+    unmount()
+    const newer = { ...latest, weekEnding: addDays(INVEST_AS_OF.rampWeek, 7) }
+    const { container: c2 } = render(<MemoryRouter><InvestTab snapshot={newer} /></MemoryRouter>)
+    expect(c2.querySelector('.ate-inv__stale')?.textContent).toContain(`Ramp 最新一期是 ${newer.weekEnding} 当周`)
   })
 
   it('总览：四问答案卡与各维度读数，维度名是可跳转的真链接', () => {

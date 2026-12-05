@@ -127,7 +127,7 @@ export default function OverviewTab({ snapshot, history }: { snapshot: Snapshot;
             </article>
           ))}
         </div>
-        <p className="ate-note">产业链含义：需求端与云端都很强，最先承压的是要用降价换份额的模型公司；它们的收入能否重新加速，决定云厂商的积压订单能否如期变成收入。中间层（推理平台、数据平台）收入在加速，但 Snowflake 的毛利率已被 AI 工作负载摊薄。</p>
+        <p className="ate-note">产业链含义：需求端与云端都很强，最先承压的是要用降价换份额的模型公司；它们的收入能否重新加速，决定云厂商的积压订单能否如期变成收入。中间层（推理平台、数据平台）收入在加速，但 Snowflake 的毛利率已被 AI 工作负载摊薄。据此对芯片、云、模型、应用各层与公司的研究评级见 <TabLink tab="invest">投资建议</TabLink>。</p>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-signals">

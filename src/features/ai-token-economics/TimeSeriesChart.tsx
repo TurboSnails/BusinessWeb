@@ -28,9 +28,20 @@ function logTicks(lo: number, hi: number): number[] {
   return ticks
 }
 
-/** 横轴刻度：跨度长按年、中等按季度、短按月 */
-function timeTicks(t0: number, t1: number, narrow: boolean): Array<{ t: number; label: string }> {
+/** 横轴刻度：跨度长按年、中等按季度、短按月；不到四个月且点很少时直接标各点的日期（月-日） */
+function timeTicks(t0: number, t1: number, narrow: boolean, stops: string[] = [], x?: (t: number) => number): Array<{ t: number; label: string }> {
   const years = (t1 - t0) / (365 * DAY)
+  if (x && years < 0.34 && stops.length >= 2 && stops.length <= 12) {
+    const minGap = narrow ? 44 : 56
+    const out: Array<{ t: number; label: string }> = []
+    let lastX = -Infinity
+    for (const s of stops) {
+      const t = ms(s), px = x(t)
+      if (px - lastX < minGap) continue
+      out.push({ t, label: s.slice(5, 10) }); lastX = px
+    }
+    return out
+  }
   const stepMonths = years > (narrow ? 2.2 : 3.5) ? 12 : years > (narrow ? 0.9 : 1.6) ? 6 : years > 0.7 ? 3 : 1
   const d = new Date(t0)
   let y = d.getUTCFullYear(), m = d.getUTCMonth() + 1
@@ -147,7 +158,7 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
       if (s.step && pen) out += `L${x(t1).toFixed(1)},${prevY.toFixed(1)}`
       return out
     }
-    return { x, y, ticks, t0, t1, padL, plotW, paths: view.map(s => ({ s, d: s.dotsOnly ? '' : path(s) })), xTicks: timeTicks(t0, t1, narrow) }
+    return { x, y, ticks, t0, t1, padL, plotW, paths: view.map(s => ({ s, d: s.dotsOnly ? '' : path(s) })), xTicks: timeTicks(t0, t1, narrow, stops, x) }
   }, [view, stops, log, zero, W, H, format]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const last = stops.length - 1
@@ -165,6 +176,13 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
     let best: TsPoint | null = null, gap = Infinity
     for (const p of s.points) { const g = Math.abs(ms(p.t) - target); if (g < gap) { gap = g; best = p } }
     return best && gap <= tol ? best : null
+  }
+
+  /** 某条线在当前区间里最后一个有值的点（不悬停时的「最新」读数用它，各线日期可以不同）；
+   *  区间内全是空值时退回最后一个点，保留它的说明（如「当周不在前 9 名」） */
+  const lastOf = (s: TsSeries): TsPoint | null => {
+    for (let i = s.points.length - 1; i >= 0; i--) if (s.points[i].v !== null) return s.points[i]
+    return s.points[s.points.length - 1] ?? null
   }
 
   useLayoutEffect(() => {
@@ -208,10 +226,10 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
     </div>
   )
 
-  const readout = (t: string) => <>
+  const readout = (t: string, latest = false) => <>
     <time dateTime={t}>{t}</time>
     {view.map(s => {
-      const p = valueAt(s, t)
+      const p = latest ? lastOf(s) : valueAt(s, t)
       return <span key={s.key} className="ate-ts-read" data-tone={s.tone} data-dashed={s.dashed ? 'true' : undefined}>
         {s.label} <strong>{p && p.v !== null ? format(p.v) : '—'}</strong>{p && p.t !== t && <small>（{p.t}）</small>}{p?.note && <small>{p.note}</small>}
       </span>
@@ -220,7 +238,7 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
   const sources = [...new Set(view.map(s => s.source))].join('；')
   const first = stops[0], latest = stops[last]
   const aria = `${title}${unit ? `（${unit}）` : ''}：${first ?? ''} 至 ${latest ?? ''}，${log ? '对数坐标，' : ''}`
-    + view.map(s => { const p = latest ? valueAt(s, latest) : null; return `${s.label}最新 ${p && p.v !== null ? format(p.v) : '—'}` }).join('，')
+    + view.map(s => { const p = lastOf(s); return `${s.label}最新 ${p && p.v !== null ? format(p.v) : '—'}` }).join('，')
     + '。可用左右方向键逐点查看。'
 
   return (
@@ -228,7 +246,7 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
       <figcaption>{title}{unit && <small> · {unit}{log ? '，对数坐标' : ''}</small>}</figcaption>
       {(toggles || rangeBar) && <div className="ate-ts-controls">{toggles}{rangeBar}</div>}
       <div className="ate-ts-plot" ref={wrapRef}>
-        {!geo || !curT ? <p className="ate-note">请至少选择一条线。</p> : <>
+        {!geo || !curT ? <p className="ate-note">{view.length ? '所选的线在这个区间里没有数据，换一个区间或多选几条线。' : '请至少选择一条线。'}</p> : <>
           <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={aria} tabIndex={0}
             onPointerDown={e => { if (e.pointerType === 'mouse' && e.button !== 0) return; setActive(pick(e.clientX, e.currentTarget)) }}
             onPointerMove={e => setActive(pick(e.clientX, e.currentTarget))}
@@ -257,7 +275,7 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
           {active !== null && <div className="ate-ts-tip" ref={tipRef} aria-hidden="true">{readout(curT)}<span className="ate-ts-tip__src">来源：{sources}</span></div>}
         </>}
       </div>
-      {curT && <p className="ate-ts-readout" aria-live="polite">{active === null && <span className="ate-ts-readout__hint">最新：</span>}{readout(curT)}</p>}
+      {curT && <p className="ate-ts-readout" aria-live="polite">{active === null && <span className="ate-ts-readout__hint">最新：</span>}{readout(curT, active === null)}</p>}
       {children && <div className="ate-ts-note">{children}</div>}
     </figure>
   )

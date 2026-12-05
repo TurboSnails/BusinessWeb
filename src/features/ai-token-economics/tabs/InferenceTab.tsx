@@ -66,7 +66,7 @@ export default function InferenceTab(): JSX.Element {
           { label: 'Baseten 估值', value: `${yi(btLast.postMoneyB!)}美元`, sub: `${btLast.date} ${btLast.round} · ${btYear.date.slice(0, 7)} 为 ${yi(btYear.postMoneyB!)}` },
         ]} />
 
-        <TimeSeriesChart title="年化收入" unit="美元，对数坐标；虚线与空点为第三方估算" series={arr} format={bn} log>
+        <TimeSeriesChart title="年化收入" unit="美元；虚线与空点为第三方估算" series={arr} format={bn} log>
           <p>Fireworks 年化收入在 2025 年 3 月前后约 1 亿美元（投资方 Bessemer 的说法），2025 年 10 月超过 {fwC && yi(fwC.value)}，2026 年 5 月超过 8 亿，7 月超过 {yi(fwNow.value)}美元，16 个月约 10 倍。Baseten 没有公布美元收入，只说 2026 年 6 月时收入同比 20 倍、推理量同比 40 倍，12 月又说年化收入比 6 月高 3 倍、净美元留存率超过 400%（老客户一年后花的钱是原来的 4 倍多）。图中 Baseten 的两点是 Sacra 的估算，只作量级参考。</p>
           <p className="ate-note">“超过 X”按 X 画，是下限。Modal 的年化收入中约 3 亿美元来自代码沙箱，不全是推理；Together AI 的 11.5 亿美元是年化订单（bookings），不是收入，图上用的是 Sacra 估算。</p>
         </TimeSeriesChart>
@@ -96,7 +96,7 @@ export default function InferenceTab(): JSX.Element {
 
       <section className="ate-section" aria-labelledby="ate-inf-val">
         <h2 id="ate-inf-val">融资与估值</h2>
-        <TimeSeriesChart title="投后估值" unit="美元，对数坐标" series={valuation} format={bn} log>
+        <TimeSeriesChart title="投后估值" unit="美元" series={valuation} format={bn} log>
           <p>Baseten 从 {btFirst.date.slice(0, 7)} 到 {btLast.date.slice(0, 7)} 融了 {btRounds.length} 轮，估值从 {yi(btFirst.postMoneyB!)}美元涨到 {yi(btLast.postMoneyB!)}美元，其中最近一年从 {yi(btYear.postMoneyB!)} 涨了 {Math.round(btLast.postMoneyB! / btYear.postMoneyB!)} 倍；Fireworks 从 2025 年 10 月的 40 亿涨到 2026 年 7 月的 {yi(fwLast.postMoneyB!)}。按年化收入算，Fireworks 估值约为收入的 {Math.round(fwLast.postMoneyB! / fwNow.value)} 倍。</p>
           <p className="ate-note">Baseten 2026 年 6 月与 12 月两轮都有两档定价（110 / 130 亿、260 / 300 亿美元），这里取公司公告的较高一档。</p>
         </TimeSeriesChart>

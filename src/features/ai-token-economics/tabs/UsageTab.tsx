@@ -60,7 +60,7 @@ export default function UsageTab({ history }: { history: Snapshot[] }): JSX.Elem
           { label: 'Gemini 月活', value: `${(gem.value / 100).toFixed(0)} 亿`, sub: gem.date },
         ]} />
 
-        <TimeSeriesChart title="各方披露的 Token 处理量" unit="统一折算为每月（万亿 Token），对数坐标" series={volume} format={tpm} log>
+        <TimeSeriesChart title="各方披露的 Token 处理量" unit="统一折算为每月（万亿 Token）" series={volume} format={tpm} log>
           <p>Google 全部产品每月处理的 Token 从 {g0.date.slice(0, 7)} 的 {tpm(g0.value)} 增到 {gYear.date.slice(0, 7)} 的 {tpm(gYear.value)}，再到 {gNow.date.slice(0, 7)} 的 {tpm(gNow.value)}，两年涨了三百多倍（中间 {g[2]?.date.slice(0, 7)} 电话会披露过 {g[2] && tpm(g[2].value)}）；它在 2026 年 5 月之后没再公布月量，但 Google 云 API 的每分钟处理量从 {api0.date.slice(0, 7)} 的 {api0.value} 十亿升到 {apiNow.date.slice(0, 7)} 的 {apiNow.value} 十亿，一个季度涨了 {Math.round((apiNow.value / apiPrev.value - 1) * 100)}%，没有放缓。豆包日均 Token 从 {db0.date.slice(0, 7)} 的 {db0.value} 万亿涨到 {dbNow.date.slice(0, 7)} 的 {dbNow.value} 万亿（9 个月 {times(dbNow.value / db0.value)}），按月折算已超过 Google 全部产品 2026 年 5 月的量。Fireworks 一家推理平台 2026 年 7 月的量（折合 {tpm(toTrillionPerMonth(fwNow.value, fwNow.unit) ?? 0)} / 月）与 OpenRouter 最近一周的折算月量（{tpm(orLast.tokens / 1e12 * 30 / 7)}）相当；OpenRouter 一年涨了{orYear ? ` ${times(orLast.tokens / orYear.tokens)}` : '几十倍'}，是所有窗口里最快的，主要是低价开源模型与智能体调用。</p>
           <p className="ate-note">折算：每天 × 30、每分钟 × 43,200；OpenRouter 用每周总量 × 30 ÷ 7。Google“全部产品”含搜索 AI 摘要、Gemini 应用、Workspace 与 API，API 只是其中一部分；豆包含字节内部产品调用；Fireworks 是某一天的处理量（公司口径）；OpenAI 只有 2026 年 3 月一次“每分钟 150 亿 Token”的 API 数字。各家 Token 的定义（是否含输入、缓存、推理中间步骤）也不一样，只能比方向，不能比份额。</p>
         </TimeSeriesChart>

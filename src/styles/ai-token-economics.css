@@ -69,8 +69,11 @@
 
 /* ---------- 时间序列图（TimeSeriesChart） ---------- */
 .ate-ts {
-  --ts-1: var(--system-orange); --ts-2: var(--system-green); --ts-3: var(--system-indigo); --ts-4: var(--system-blue);
-  --ts-5: var(--system-gray); --ts-6: var(--system-purple); --ts-7: var(--system-teal); --ts-8: var(--system-pink);
+  /* 折线配色：站点的 --system-blue / --system-indigo 都是 --accent，orange / pink 都是 --accent-warm，不能直接拿来区分序列。
+     这组色在奶油底上经 OKLab 色差校验（dataviz validate_palette，--pairs all）：1/2/3/4/6/8 任意两两
+     正常视觉 ΔE ≥ 16、色盲模拟 ΔE ≥ 7.5；7（青）与 4（蓝）正常视觉 ΔE 11，同图时靠图例与读数区分。 */
+  --ts-1: #c93b3b; --ts-2: #199e70; --ts-3: #9085e9; --ts-4: #256abf;
+  --ts-5: var(--system-gray); --ts-6: #c98500; --ts-7: #127c8a; --ts-8: #e87ba4;
   margin: var(--space-5) 0 var(--space-6); min-width: 0;
 }
 .ate-ts [data-tone="1"] { --tone: var(--ts-1); } .ate-ts [data-tone="2"] { --tone: var(--ts-2); }
@@ -93,8 +96,8 @@
 .ate-ts-plot svg:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .ate-ts-grid { stroke: var(--border-subtle); stroke-width: 1; }
 .ate-ts-tick { fill: var(--text-secondary); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
-.ate-ts-line { fill: none; stroke: var(--tone); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
-.ate-ts-line[data-dashed="true"] { stroke-dasharray: 5 4; stroke-width: 1.4; }
+.ate-ts-line { fill: none; stroke: var(--tone); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ate-ts-line[data-dashed="true"] { stroke-dasharray: 5 4; stroke-width: 1.8; }
 .ate-ts-dot { fill: var(--tone); stroke: var(--bg-card); stroke-width: 1.2; }
 .ate-ts-dot[data-hollow="true"] { fill: var(--bg-card); stroke: var(--tone); stroke-width: 2; }
 .ate-ts-dot--active { stroke: var(--bg-card); stroke-width: 1.5; }
@@ -245,3 +248,102 @@
 .ate-steps table { min-width: 0; }
 @media (max-width: 640px) { .ate-steps { grid-template-columns: 1fr; } }
 .ate-page [id] { scroll-margin-top: 112px; }
+
+/* ---------- 价格与成本页签：交互优化（2026-12-05） ---------- */
+/* 页内跳转 */
+.ate-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 var(--space-4); font-size: .85rem; }
+.ate-jump > span { color: var(--text-secondary); }
+.ate-jump .ate-tablink { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border: 1px solid var(--border-subtle); border-radius: 999px; background: var(--bg-card); color: var(--text-primary); font-weight: 500; text-decoration: none; }
+.ate-jump .ate-tablink:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* HTML 横向条形图：标签 | 条 | 数值 */
+.ate-hbar { margin: var(--space-5) 0; }
+.ate-hbar figcaption { font-weight: 600; margin-bottom: var(--space-3); }
+.ate-hbar figcaption small { color: var(--text-secondary); font-weight: 400; }
+.ate-hbar ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ate-hbar__row { display: grid; grid-template-columns: minmax(7em, 13em) minmax(0, 1fr) 4.5em; align-items: center; gap: 10px; font-size: .88rem; }
+.ate-hbar__label { overflow-wrap: anywhere; line-height: 1.4; }
+.ate-hbar__track { display: block; width: 100%; height: 22px; }
+.ate-hbar__track rect { fill: var(--accent); }
+.ate-chart__bar--b .ate-hbar__track rect { fill: var(--system-gray2); }
+.ate-chart__bar--c .ate-hbar__track rect { fill: var(--accent-warm); }
+.ate-hbar__track line { stroke: var(--text-secondary); stroke-width: 1; }
+.ate-hbar__value { font-variant-numeric: tabular-nums; text-align: right; color: var(--text-primary); font-weight: 600; }
+
+/* 敏感性模型：预设与盈亏平衡门槛 */
+.ate-sens__presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-3); }
+.ate-sens__hint { min-height: 1.5em; margin: 6px 0 0; font-size: .8rem; color: var(--text-secondary); }
+.ate-sens__need { border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); font-size: .9rem; }
+.ate-sens__need p { margin: 0 0 4px; color: var(--text-secondary); }
+.ate-sens__need ul { margin: 0; padding-left: 18px; }
+.ate-sens__need li { margin: 2px 0; }
+.ate-sens__verdict { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 999px; font-size: .78rem; background: var(--bg-secondary); color: var(--text-secondary); }
+.ate-sens__verdict[data-ok="true"]::before { content: '✓ '; }
+.ate-sens__verdict[data-ok="false"]::before { content: '✗ '; }
+
+.ate-pricelist td:last-child { white-space: nowrap; }
+.ate-vendor-table abbr { text-decoration: none; cursor: help; }
+.ate-vendor-table td { font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  .ate-hbar__row { grid-template-columns: minmax(0, 1fr) 4.5em; gap: 2px 10px; }
+  .ate-hbar__label { grid-column: 1 / -1; font-size: .82rem; color: var(--text-secondary); }
+  /* 供应商单价表：五列收紧到一屏 */
+  .ate-page .ate-vendor-table { min-width: 0; font-size: .85rem; }
+  .ate-vendor-table :is(th, td) { padding: 8px 6px; }
+  /* 官方标价表：改成卡片 */
+  .ate-page .ate-pricelist { min-width: 0; }
+  .ate-pricelist thead { display: none; }
+  .ate-pricelist tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+  .ate-pricelist :is(th, td) { display: block; padding: 0; border: 0; }
+  .ate-pricelist td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; font-size: .88rem; }
+  .ate-pricelist td:last-child { grid-row: 1; grid-column: 2; font-size: .8rem; }
+}
+@media (max-width: 640px) {
+  /* 敏感性结果三个数短，手机上仍一行三列 */
+  .ate-result { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+  .ate-result dd { font-size: 1.25rem; }
+}
+
+/* ---------- 投资建议页签（2026-12-05） ---------- */
+.ate-dir--wait { background: transparent; border: 1px dashed var(--text-secondary); color: var(--text-primary); }
+.ate-inv__stale { padding: var(--space-3) var(--space-4); border-left: 3px solid var(--system-orange); background: color-mix(in srgb, var(--system-orange) 8%, transparent); border-radius: var(--radius-sm); font-size: .9rem; }
+.ate-inv__how { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); margin: var(--space-4) 0; }
+.ate-inv__how h3 { margin-top: 0; }
+.ate-inv__how ol { margin: 0; padding-left: 20px; display: grid; gap: var(--space-2); }
+.ate-inv__chain { padding-left: 18px; display: grid; gap: var(--space-2); }
+.ate-inv__src { color: var(--text-secondary); font-size: .82rem; white-space: nowrap; }
+.ate-inv__layers { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-4); }
+.ate-inv__layer { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-5); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--bg-card); min-width: 0; }
+.ate-inv__layer h3 { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0; font: 600 1.02rem/1.5 var(--font-serif); }
+.ate-inv__layer ul { margin: 0; padding-left: 18px; font-size: .9rem; display: grid; gap: 4px; }
+.ate-inv__layer p { margin: 0; font-size: .88rem; line-height: 1.65; }
+.ate-inv__layer p b { display: block; font-size: .76rem; color: var(--text-secondary); font-weight: 600; }
+.ate-inv__layer .ate-inv__votes { margin-top: auto; padding-top: var(--space-2); border-top: 1px solid var(--border-subtle); }
+.ate-inv__votes, .ate-inv__note, .ate-inv__ruling { display: block; color: var(--text-secondary); font-size: .78rem; line-height: 1.5; }
+.ate-inv__filters { display: grid; gap: 8px; margin: var(--space-3) 0; }
+.ate-inv__filters > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.ate-inv__count { margin: 0; color: var(--text-secondary); font-size: .82rem; }
+.ate-inv__code { font-variant-numeric: tabular-nums; font-weight: 700; }
+.ate-inv-table th[scope="row"] { min-width: 9em; }
+.ate-inv-table th[scope="row"] .ate-tag { display: inline-block; margin-top: 4px; }
+.ate-inv-table td:nth-child(2) { min-width: 6.5em; }
+.ate-inv-table td:nth-child(3) { min-width: 16em; }
+.ate-inv-table .ate-inv__ruling { margin-top: 4px; }
+.ate-inv__lyr { display: block; color: var(--text-secondary); font-size: .76rem; font-weight: 400; }
+
+@media (max-width: 640px) {
+  .ate-inv__layers { grid-template-columns: 1fr; }
+  .ate-inv__layer, .ate-inv__how { padding: var(--space-4); }
+  /* 公司表在手机上改成卡片 */
+  .ate-page .ate-inv-table { min-width: 0; }
+  .ate-inv-table thead { display: none; }
+  .ate-inv-table tr { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+  .ate-inv-table :is(th, td) { display: block; padding: 0; border: 0; min-width: 0 !important; }
+  .ate-inv-table td:nth-child(2) { grid-row: 1; grid-column: 2; text-align: right; }
+  .ate-inv-table td:nth-child(3), .ate-inv-table td:nth-child(4), .ate-inv-table td:nth-child(5) { grid-column: 1 / -1; font-size: .88rem; }
+  .ate-inv-table td:nth-child(4)::before { content: '估值：'; color: var(--text-secondary); }
+  .ate-inv-table td:nth-child(5)::before { content: '改判：'; color: var(--text-secondary); }
+  .ate-page .ate-inv-split, .ate-page .ate-inv-cal { min-width: 0; font-size: .85rem; }
+  .ate-inv-split :is(th, td), .ate-inv-cal :is(th, td) { padding: 8px 6px; }
+}

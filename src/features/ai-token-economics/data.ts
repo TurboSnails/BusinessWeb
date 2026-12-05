@@ -110,6 +110,19 @@ export function sensitivity(i: SensitivityInput): SensitivityResult {
   return { revenue, cost, gross, revenueChange: revenue / i.revenue - 1, grossChange: base === 0 ? NaN : gross / base - 1 }
 }
 
+/**
+ * 盈亏平衡所需的用量增速（给定售价与单位成本变化）：
+ * 收入不降需要（1 + g）（1 + p）≥ 1；毛利不降需要（1 + g）[R（1 + p）− C（1 + c）] ≥ R − C。
+ * 降价后单位毛利不为正时毛利门槛为 Infinity（用量再涨也补不回）；基础毛利为 0 时为 NaN。
+ */
+export function breakEvenGrowth(i: SensitivityInput): { revenue: number; gross: number } {
+  const revenue = i.priceChange <= -1 ? Infinity : 1 / (1 + i.priceChange) - 1
+  const base = i.revenue - i.cost
+  const unitAfter = i.revenue * (1 + i.priceChange) - i.cost * (1 + i.unitCostChange)
+  const gross = base === 0 ? NaN : unitAfter <= 0 ? Infinity : base / unitAfter - 1
+  return { revenue, gross }
+}
+
 export const SENSITIVITY_DEFAULT: SensitivityInput = {
   revenue: 100, cost: 50, tokenGrowth: 0.52, priceChange: -0.25, unitCostChange: -0.3,
 }

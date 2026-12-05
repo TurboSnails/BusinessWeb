@@ -9,9 +9,22 @@ import ComputePrice from './ComputePrice'
 import UnitEconomics from './UnitEconomics'
 import TimeSeriesChart from '../TimeSeriesChart'
 import type { TsSeries } from '../series'
+import { TabLink } from '../nav'
 
 const pct = (v: number, digits = 1) => Number.isFinite(v) ? `${v >= 0 ? '+' : '−'}${(Math.abs(v) * 100).toFixed(digits)}%` : '—'
 const usd = (v: number) => `$${v.toFixed(2)}`
+/** 百分点读数：0 不带正负号 */
+const pp = (v: number) => Math.abs(v) < 0.05 ? '0%' : `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`
+const md = (d: string) => d.slice(5, 10)
+
+/** 本页签各节（页内跳转） */
+const JUMPS: Array<{ id: string; label: string }> = [
+  { id: 'ate-ramp', label: '企业实付单价' },
+  { id: 'ate-price', label: '官方标价' },
+  { id: 'ate-compute', label: 'GPU 租价' },
+  { id: 'ate-unit', label: '利润杠杆' },
+  { id: 'ate-ts-epoch', label: '历史：能力越来越便宜' },
+]
 
 const REFRESH_TEXT: Record<RefreshState, string> = {
   idle: '',
@@ -64,23 +77,28 @@ export default function PriceTab({ snapshot, saved, history, state, refresh }: {
   const first = history[0]
   return (
     <>
+    <nav className="ate-jump" aria-label="价格与成本：本页各节">
+      <span>本页：</span>
+      {JUMPS.map(j => <TabLink key={j.id} tab="price" section={j.id}>{j.label}</TabLink>)}
+    </nav>
     <section className="ate-section" aria-labelledby="ate-ramp">
       <h2 id="ate-ramp">企业样本：单价在跌，花费{snapshot.tokenSpend < 0 ? '最新一期转为下降' : '增长慢于用量'}</h2>
       <p>Ramp 的 Tokenomics 表每 1–2 周换一期，比较的是当周与 4 周前的同一周。最新一期（{snapshot.weekEnding} 当周）用量 {pct(snapshot.tokenUsage)}、估算花费 {pct(snapshot.tokenSpend)}，同口径单价 {pct(implied)}。{first && first.weekEnding !== snapshot.weekEnding && <>和首期（{first.weekEnding}）的用量 {pct(first.tokenUsage)}、花费 {pct(first.tokenSpend)} 比，用量增速一路回落，花费{snapshot.tokenSpend < 0 ? '已经转负' : '也在放慢'}。</>}</p>
       <DataBar snapshot={snapshot} saved={saved} state={state} refresh={refresh} />
-      <TimeSeriesChart title="Ramp 各期：用量、花费与单价的四周变化" unit="%，当周对比 4 周前" series={trend} format={v => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`}>
+      <TimeSeriesChart title="Ramp 各期：用量、花费与单价的四周变化" unit="%，当周对比 4 周前" series={trend} format={pp}>
         <p>三条线的关系：花费 ≈ 用量 × 单价。用量线在花费线上方，差距就是降价；花费线跌到 0 以下，说明降价已经盖过了用量增长。</p>
         <p className="ate-note">花费按 API 标价估算，不一定是实际账单；样本只含用 Ramp Token 支出管理产品的美国企业，新客户接入会影响各期数字。</p>
       </TimeSeriesChart>
       <TimeSeriesSection snapshots={history} groups={['rampPrice']} heading="" intro={false} />
       <BarChart
         title="最新一期：四个数字"
+        unit={` · ${snapshot.weekEnding} 当周对比 ${snapshot.comparedWeekEnding} 当周`}
         format={v => pct(v)}
         bars={[
           { label: 'Token 用量', value: RAMP_WEEKLY.tokenUsage, tone: 'a' },
           { label: '估算花费', value: RAMP_WEEKLY.tokenSpend, tone: 'a' },
-          { label: '平均单价（反推）', value: implied, tone: 'b' },
-          { label: 'OpenAI+Anthropic 综合单价', value: RAMP_WEEKLY.openaiAnthropicBlendedPrice, tone: 'b' },
+          { label: '同口径单价（反推）', value: implied, tone: 'b' },
+          { label: '两家综合单价（OpenAI + Anthropic）', value: RAMP_WEEKLY.openaiAnthropicBlendedPrice, tone: 'b' },
         ]}
       />
       <details className="ate-sources">
@@ -88,9 +106,9 @@ export default function PriceTab({ snapshot, saved, history, state, refresh }: {
         <p>{(1 + snapshot.tokenUsage).toFixed(3)} × {(1 + snapshot.price.combined.change).toFixed(3)} − 1 = <b>{pct(naive)}</b>，而 Ramp 报告的花费变化是 <b>{pct(RAMP_WEEKLY.tokenSpend)}</b>。用量与花费覆盖 Ramp 跟踪的<b>全部模型供应商</b>，综合单价只覆盖 <b>OpenAI 与 Anthropic</b>。同口径单价应由花费与用量反推：{(1 + snapshot.tokenSpend).toFixed(3)} ÷ {(1 + snapshot.tokenUsage).toFixed(3)} − 1 = <b>{pct(implied)}</b>。</p>
       </details>
       <div className="ate-table-wrap">
-        <table>
-          <caption className="ate-caption">每百万 Token 综合价格（美元，按客户实际型号组合加权，非官方标价）</caption>
-          <thead><tr><th>供应商</th><th>{snapshot.comparedWeekEnding} 当周</th><th>{snapshot.weekEnding} 当周</th><th>变化</th><th>花费份额</th></tr></thead>
+        <table className="ate-vendor-table">
+          <caption className="ate-caption">每百万 Token 综合价格（美元，按客户实际型号组合加权，非官方标价；{snapshot.comparedWeekEnding} 当周 → {snapshot.weekEnding} 当周）</caption>
+          <thead><tr><th>供应商</th><th><abbr title={`${snapshot.comparedWeekEnding} 当周`}>{md(snapshot.comparedWeekEnding)}</abbr></th><th><abbr title={`${snapshot.weekEnding} 当周`}>{md(snapshot.weekEnding)}</abbr></th><th>变化</th><th>花费份额</th></tr></thead>
           <tbody>{vendors.map(v => (
             <tr key={v.name}><th scope="row">{v.name}</th><td>{usd(v.before)}</td><td>{usd(v.after)}</td><td>{pct(v.reportedChange)}</td><td>{v.spendShare ? pct(v.spendShare, 1).replace('+', '') : '—'}</td></tr>
           ))}</tbody>
@@ -108,7 +126,7 @@ export default function PriceTab({ snapshot, saved, history, state, refresh }: {
       <h2 id="ate-price">官方标价：同档新一代普遍降价</h2>
       <p>每百万 Token 输入 / 输出的官方标价（美元），同档新旧型号比较，2026-11-28 查看。标价下降不等于客户实际单价同幅下降：Ramp 的综合单价还包含客户在型号之间的迁移。</p>
       <div className="ate-table-wrap">
-        <table>
+        <table className="ate-pricelist">
           <thead><tr><th>对象</th><th>变化</th><th>来源</th></tr></thead>
           <tbody>{PRICE_EVENTS.map(e => {
             const url = Object.entries(OFFICIAL_PRICE_URL).find(([k]) => e.item.startsWith(k))?.[1]

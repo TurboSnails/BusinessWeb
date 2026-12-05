@@ -2,30 +2,31 @@ import React from 'react'
 
 export interface Bar { label: string; value: number; tone?: 'a' | 'b' | 'c' }
 
-/** 横向条形图：以 0 为轴，正负向两侧延伸；仅用 CSS 类上色 */
+/**
+ * 横向条形图：以 0 为轴，正负向两侧延伸。标签、条、数值各占一列（HTML 网格），窄屏不缩字、不重叠；
+ * 条本身是拉伸的 SVG（不用内联样式），仅用 CSS 类上色。
+ */
 export default function BarChart({ title, bars, format, unit }: { title: string; bars: Bar[]; format: (v: number) => string; unit?: string }): JSX.Element {
-  const width = 640, rowH = 40, left = 150, right = 70, top = 8
-  const height = top + bars.length * rowH + 8
   const lo = Math.min(0, ...bars.map(b => b.value)), hi = Math.max(0, ...bars.map(b => b.value))
   const span = hi - lo || 1
-  const plot = width - left - right
-  const x = (v: number) => left + (v - lo) / span * plot
+  const x = (v: number) => (v - lo) / span * 100
   const zero = x(0)
   return (
-    <figure className="ate-chart">
+    <figure className="ate-hbar">
       <figcaption>{title}{unit && <small>{unit}</small>}</figcaption>
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title}：${bars.map(b => `${b.label} ${format(b.value)}`).join('；')}`}>
-        <line className="ate-chart__axis" x1={zero} x2={zero} y1={top} y2={height - 8} />
-        {bars.map((b, i) => {
-          const y = top + i * rowH
-          const x1 = Math.min(zero, x(b.value)), w = Math.max(1, Math.abs(x(b.value) - zero))
-          return <g key={b.label} className={`ate-chart__bar ate-chart__bar--${b.tone ?? 'a'}`}>
-            <text className="ate-chart__label" x={left - 10} y={y + rowH / 2 + 4} textAnchor="end">{b.label}</text>
-            <rect x={x1} y={y + 6} width={w} height={rowH - 14} rx="2" />
-            <text className="ate-chart__value" x={b.value >= 0 ? x1 + w + 8 : x1 - 8} y={y + rowH / 2 + 4} textAnchor={b.value >= 0 ? 'start' : 'end'}>{format(b.value)}</text>
-          </g>
+      <ul aria-label={`${title}：${bars.map(b => `${b.label} ${format(b.value)}`).join('；')}`}>
+        {bars.map(b => {
+          const x1 = Math.min(zero, x(b.value)), w = Math.max(0.6, Math.abs(x(b.value) - zero))
+          return <li key={b.label} className={`ate-hbar__row ate-chart__bar--${b.tone ?? 'a'}`}>
+            <span className="ate-hbar__label">{b.label}</span>
+            <svg className="ate-hbar__track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+              <rect x={x1} y={1} width={w} height={8} rx={0.6} />
+              <line className="ate-chart__axis" x1={zero} x2={zero} y1={0} y2={10} vectorEffect="non-scaling-stroke" />
+            </svg>
+            <span className="ate-hbar__value" data-sign={b.value < 0 ? 'neg' : 'pos'}>{format(b.value)}</span>
+          </li>
         })}
-      </svg>
+      </ul>
     </figure>
   )
 }

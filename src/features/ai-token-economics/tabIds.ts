@@ -1,5 +1,5 @@
 /** 页签 id（页面与各页签组件共用，避免组件反向引用页面文件） */
-export const ATE_TABS = ['overview', 'usage', 'openrouter', 'rivals', 'price', 'middle', 'cloud', 'labs'] as const
+export const ATE_TABS = ['overview', 'usage', 'openrouter', 'rivals', 'price', 'middle', 'cloud', 'labs', 'invest'] as const
 export type AteTab = typeof ATE_TABS[number]
 
 /** 中间层页签里的子视图 */

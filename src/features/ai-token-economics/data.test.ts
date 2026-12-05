@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   ANTHROPIC_FINANCIALS, SAVED_SNAPSHOTS, SENSITIVITY_DEFAULT, UNIT_EXAMPLE, pickLatest, vendorPrices,
-  changeOf, grossPerUnit, impliedPriceChange, revenueGrowthH1, naiveSpendChange, revenueAfter, sensitivity, volumeMultipleToKeepGross,
+  breakEvenGrowth, changeOf, grossPerUnit, impliedPriceChange, revenueGrowthH1, naiveSpendChange, revenueAfter, sensitivity, volumeMultipleToKeepGross,
 } from './data'
 
 const latest = pickLatest(SAVED_SNAPSHOTS)
@@ -59,6 +59,20 @@ describe('敏感性模型', () => {
   })
   it('基础毛利为 0 时变化率未定义', () => {
     expect(sensitivity({ ...SENSITIVITY_DEFAULT, cost: 100 }).grossChange).toBeNaN()
+  })
+  it('盈亏平衡用量：默认情形收入要 +33.3%、毛利要 +25%', () => {
+    const b = breakEvenGrowth(SENSITIVITY_DEFAULT)
+    expect(b.revenue).toBeCloseTo(1 / 3, 4)
+    expect(b.gross).toBeCloseTo(0.25, 4)
+  })
+  it('售价减半、成本降四成：毛利要用量涨 150%（与单位案例的 2.5 倍一致）', () => {
+    const b = breakEvenGrowth({ ...SENSITIVITY_DEFAULT, priceChange: -0.5, unitCostChange: -0.4 })
+    expect(b.revenue).toBeCloseTo(1, 6)
+    expect(b.gross).toBeCloseTo(1.5, 6)
+  })
+  it('降价后单位毛利不为正：用量再涨也补不回（Infinity）；基础毛利为 0 时未定义', () => {
+    expect(breakEvenGrowth({ ...SENSITIVITY_DEFAULT, priceChange: -0.6, unitCostChange: 0 }).gross).toBe(Infinity)
+    expect(breakEvenGrowth({ ...SENSITIVITY_DEFAULT, cost: 100 }).gross).toBeNaN()
   })
 })
 

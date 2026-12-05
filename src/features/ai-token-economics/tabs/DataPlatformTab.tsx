@@ -67,7 +67,7 @@ export default function DataPlatformTab(): JSX.Element {
           <p className="ate-note">Databricks 未上市，年化收入与增速来自融资公告和管理层访谈，是“超过 X”的下限；各次披露不是连续序列，点与点之间相隔几个月。Snowflake 财年截至 1 月，按季末日画在日历时间上。</p>
         </TimeSeriesChart>
 
-        <TimeSeriesChart title="规模：Databricks 与 Snowflake 已接近" unit="美元，对数坐标" series={scale} format={bn} log>
+        <TimeSeriesChart title="规模：Databricks 与 Snowflake 已接近" unit="美元" series={scale} format={bn} log>
           <p>Databricks 年化收入从 {dbxFirst.date.slice(0, 7)} 的 {yi(dbxFirst.value)}美元增到 {dbx.date.slice(0, 7)} 的 {yi(dbx.value)}美元；Snowflake 最新一季产品收入乘 4 约 {yi(snowAnnual)}美元。按这两个最新点比较，{scaleLeader} 较高 {pct1(scaleGap)}，但两者时点不同，只能说明规模接近，不能据此判断同期谁更大。Databricks 的 AI 产品年化 {yi(dbxAi.value)}美元（{dbxAi.date.slice(0, 7)}）{dbxAiShare !== undefined && dbxAiTotal && <>，按同日总年化收入 {yi(dbxAiTotal.value)}美元计算，占比约 {pct0(dbxAiShare)}</>}；之后公司没再公布 AI 产品合计，只单独公布数据仓库（年化 15 亿美元）与 Lakebase（年化 1 亿美元）等子项。</p>
           <p className="ate-note">Snowflake 乘 4 只是为了在同一刻度上比较规模，不是公司口径的年化收入；Databricks 估值 {dbxVal.map(v => `${v.date.slice(0, 7)} ${yi(v.postMoneyB ?? 0)}`).join(' → ')} 美元。</p>
         </TimeSeriesChart>

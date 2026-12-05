@@ -87,7 +87,7 @@ export default function CloudTab(): JSX.Element {
           <p className="ate-note">Azure 是“Azure 及其他云服务”的同比增速（公司披露）；其余为分部收入同比，Google Cloud、阿里云部分季度按新闻稿上年同期数计算。阿里云 2026 年 6 月季度起并入平头哥，改称“AI 云与算力服务”，上年基数按重述后的数。Oracle 财年截至 5 月，按季末月份对应日历季度。</p>
         </TimeSeriesChart>
 
-        <TimeSeriesChart title="新兴 AI 云（neocloud）与 Oracle OCI 的季度收入" unit="美元，对数坐标" series={neo} format={bn} log>
+        <TimeSeriesChart title="新兴 AI 云（neocloud）与 Oracle OCI 的季度收入" unit="美元" series={neo} format={bn} log>
           <p>CoreWeave 季度收入从 2025 年一季度约 10 亿美元增到 {cw.period} 的 {yi(cw.value)}美元，同比 {pctSigned(yoyOf(cw))}；Nebius 从约 0.5 亿增到 {yi(nb.value)}美元。它们几乎只做 GPU 租用，增速是 AI 算力需求最直接的读数，但客户高度集中（主要是 OpenAI、微软、Meta 等），一两张合同就能改变走势。</p>
         </TimeSeriesChart>
       </section>

@@ -14,7 +14,7 @@ export default function OpenRouterTab(): JSX.Element {
   const shareS = useMemo(() => openRouterShareSeries(), [])
   const originS = useMemo(() => originShareSeries(), [])
   const absS = useMemo(() => authorTokenSeries([
-    { key: 'anthropic', tone: 1 }, { key: 'openai', tone: 2 }, { key: 'google', tone: 7 },
+    { key: 'anthropic', tone: 1 }, { key: 'openai', tone: 2 }, { key: 'google', tone: 3 },
     { key: 'deepseek', tone: 4 }, { key: 'tencent', tone: 8, hidden: true }, { key: 'x-ai', tone: 5, hidden: true },
   ]), [])
   const runs = useMemo(() => leaderRuns(), [])
@@ -57,7 +57,7 @@ export default function OpenRouterTab(): JSX.Element {
           </ul>
         </div>
 
-        <TimeSeriesChart title="每周处理的 Token" unit="Token / 周，对数坐标" series={totalS} format={trillion} log markers={openRouterMarkers()} ranges={RANGES_LONG}>
+        <TimeSeriesChart title="每周处理的 Token" unit="Token / 周" series={totalS} format={trillion} log markers={openRouterMarkers()} ranges={RANGES_LONG}>
           <p>{year && <>最新一周 {trillion(last.tokens)}，是一年前的 {times(last.tokens / year.tokens)}；</>}2026 年 3 月和 7–9 月是两段陡升，正好是小米、腾讯、DeepSeek 的新模型先后冲上第一名的时候（见下方轮换表）。对数坐标上没有变平的迹象。{byok && <>{byok.week} 当周约 {pct1(byok.share * 100)} 的量来自用户自带密钥（BYOK，用户付钱给模型公司，OpenRouter 只做转发）。</>}</p>
           <p className="ate-note">「换口径」线之前来自 2025 年上半年的旧版页面存档，比后来的版本低 2%–15%；「计入 BYOK」之后总量含自带密钥流量，虚线为不含的量。来源：<a href={OPENROUTER_META.sourceUrl} target="_blank" rel="noopener noreferrer">OpenRouter 排行榜</a>及网页存档。</p>
         </TimeSeriesChart>
@@ -91,7 +91,7 @@ export default function OpenRouterTab(): JSX.Element {
 
       <section className="ate-section" aria-labelledby="ate-or-abs">
         <h2 id="ate-or-abs">份额下降不等于用量下降</h2>
-        <TimeSeriesChart title="主要开发商每周 Token 量" unit="Token / 周，对数坐标" series={absS} format={trillion} log ranges={RANGES_LONG}>
+        <TimeSeriesChart title="主要开发商每周 Token 量" unit="Token / 周" series={absS} format={trillion} log ranges={RANGES_LONG}>
           <p>Anthropic 和 OpenAI 的份额被挤到个位数，但绝对量仍在涨：{year && <>和一年前（{year.week}）比，Anthropic 每周 Token {antX ? `为当时的 ${times(antX)}` : '不可比（当时不在前 9）'}，OpenAI {oaiX ? `为 ${times(oaiX)}` : '不可比'}；</>}最新一周两家分别约 {trillion(lastAuthors.tokens.anthropic ?? 0)}、{trillion(lastAuthors.tokens.openai ?? 0)}。增量的大头被更便宜的模型拿走，这两家实验室在这个渠道里是“相对变小、绝对变大”。</p>
           <p className="ate-note">缺口表示那一周不在前 9 名。</p>
         </TimeSeriesChart>

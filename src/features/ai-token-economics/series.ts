@@ -167,7 +167,7 @@ export function openRouterMarkers(file = openRouter): TsMarker[] {
 export const OR_AUTHORS: Array<{ key: string; label: string; tone: number; hidden?: boolean }> = [
   { key: 'anthropic', label: 'Anthropic', tone: 1 },
   { key: 'openai', label: 'OpenAI', tone: 2 },
-  { key: 'google', label: 'Google', tone: 7 },
+  { key: 'google', label: 'Google', tone: 3 },
   { key: 'deepseek', label: 'DeepSeek', tone: 4 },
   { key: 'x-ai', label: 'xAI', tone: 5, hidden: true },
   { key: 'qwen', label: '通义千问', tone: 6, hidden: true },
