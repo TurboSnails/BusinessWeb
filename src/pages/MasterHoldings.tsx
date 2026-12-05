@@ -10,6 +10,8 @@ import CrossSummary from '../features/master-holdings/CrossSummary'
 import { freshnessOf } from '../features/master-holdings/freshness'
 import { useMasterHoldings } from '../features/master-holdings/load'
 import MasterAllocation, { useSectorIndex } from '../features/master-holdings/MasterAllocation'
+import MasterHero from '../features/master-holdings/MasterHero'
+import MasterSwitcher from '../features/master-holdings/MasterSwitcher'
 import MasterCards, { CHECK_FAILED_HINT, FRESHNESS_LABEL, GroupDates, MasterHeader, fmtShares, todayLocal } from '../features/master-holdings/MasterCards'
 import PicksTable from '../features/master-holdings/PicksTable'
 import { buildPicks } from '../features/master-holdings/picks'
@@ -142,7 +144,7 @@ function Deceased({ data }: { data: MasterHoldingsPayload }): JSX.Element | null
   )
 }
 
-/** 一位大师的独立视图（?view=holdings&master=<slug>）：可切换到其他大师，可返回总览 */
+/** 一位大师的独立视图（?view=holdings&master=<slug>）：人物卡、这一季在做什么、仓位地图与持仓；可切换到其他大师，可返回总览 */
 function MasterView({ data, master, today, onSelect, onBack }: {
   data: MasterHoldingsPayload
   master: MasterEntry
@@ -154,29 +156,30 @@ function MasterView({ data, master, today, onSelect, onBack }: {
   const freshness = freshnessOf(master, data.checkedAt, today)
   return (
     <>
-      <nav className="mh-viewbar" aria-label="大师切换">
-        <button type="button" className="mh-back" onClick={onBack}>← 返回大师持仓总览</button>
-        <label className="mh-switch">
-          切换大师
-          <select value={master.slug} onChange={event => onSelect(event.target.value)}>
-            {data.masters.map(m => <option key={m.slug} value={m.slug}>{m.name}（{m.group === 'value' ? '价值组' : '宏观组'}）</option>)}
-          </select>
-        </label>
-      </nav>
+      <MasterSwitcher masters={data.masters} current={master.slug} onSelect={onSelect} onBack={onBack} />
       <article
         id={`mh-master-${master.slug}`}
         className={`mh-view${freshness.level === 'stale' ? ' mh-detail--stale' : ''}`}
         aria-labelledby={`mh-master-title-${master.slug}`}
       >
-        <header className="page-head mh-head">
-          <h1 id={`mh-master-title-${master.slug}`}>{master.name} · 13F 持仓与仓位分布</h1>
-          <p className="mh-head__sub">{master.filer} · {master.group === 'value' ? '价值组，进入选股排序' : '宏观组，只看风向，不进选股排序'}</p>
-          <Callout tone="warn" className="mh-head__note">{MASTER_HOLDINGS_NOTE}</Callout>
-        </header>
-        <MasterHeader master={master} freshness={freshness} />
+        <MasterHero master={master} sectors={sectors} titleId={`mh-master-title-${master.slug}`} />
+        <div className="mh-view__meta">
+          <MasterHeader master={master} freshness={freshness} />
+        </div>
+        <Callout tone="info" icon={<InfoIcon />} className="mh-head__note mh-note13f">{MASTER_HOLDINGS_NOTE}</Callout>
         <MasterAllocation master={master} sectors={sectors} />
       </article>
     </>
+  )
+}
+
+function InfoIcon(): JSX.Element {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" className="mh-info-icon" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.5" />
+      <path d="M8 7.2v4" />
+      <circle cx="8" cy="4.9" r="0.6" className="mh-info-icon__dot" />
+    </svg>
   )
 }
 

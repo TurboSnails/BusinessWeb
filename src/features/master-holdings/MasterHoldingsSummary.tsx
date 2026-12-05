@@ -4,6 +4,7 @@ import { freshnessOf } from './freshness'
 import { useMasterHoldings } from './load'
 import MasterAllocation, { useSectorIndex } from './MasterAllocation'
 import { MasterHeader, todayLocal } from './MasterCards'
+import MasterHero from './MasterHero'
 import type { MasterEntry } from './types'
 import '../../styles/master-holdings.css'
 
@@ -14,6 +15,7 @@ function Allocation({ master, checkedAt }: { master: MasterEntry; checkedAt: str
     <section className={`mm-detail__section mh-summary${freshness.level === 'stale' ? ' mh-detail--stale' : ''}`} aria-labelledby="mh-summary-title">
       <h2 id="mh-summary-title">持仓与仓位分布</h2>
       <p className="mm-detail__intro">{master.filer} 申报的 13F 季度快照：持仓只代表报告期末那一天，之后可能已经买卖；只含美股多头与上市期权。不是当前仓位，不构成买卖建议。</p>
+      <MasterHero master={master} sectors={sectors} compact />
       <MasterHeader master={master} freshness={freshness} />
       <p className="mh-links">
         <Link to={`/invest/macro-masters?view=holdings&master=${master.slug}`}>在大师持仓页打开，并与其他大师对比</Link>

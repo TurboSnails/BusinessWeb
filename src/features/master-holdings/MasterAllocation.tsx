@@ -1,12 +1,15 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import { TableWrap } from '../../components/ui'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { loadDataJson } from '../../utils/dataJson'
 import { categoryOf } from './CrossSummary'
-import { CONFIDENTIAL_HINT, fmtShares, fmtUsd, fmtWeight, listText, rowAction, sideText } from './MasterCards'
+import { fmtUsd, fmtWeight } from './format'
+import HoldingsTable, { type GroupFilter } from './HoldingsTable'
+import { CONFIDENTIAL_HINT } from './MasterCards'
+import { changeGroup, UNGROUPED, type GroupOf } from './narrative'
 import { hasComparison, normalizeTicker } from './picks'
+import PositionMap from './PositionMap'
 import type { HoldingRow, MasterEntry } from './types'
-import HoldingName from './HoldingName'
-import { useCompanyRefIndex } from './links'
+import { holdingLink, useCompanyRefIndex, type CompanyRefIndex } from './links'
 
 /** 代码 → 行业（公司库 company-index.json 的 s 字段，us / ndx / adr 三个市场） */
 export type SectorIndex = Map<string, string>
@@ -79,7 +82,7 @@ export type Allocation = {
 export const UNCLASSIFIED = '未分类'
 export const ETF_SECTOR = 'ETF 与基金（不分行业）'
 
-function sectorFor(row: HoldingRow, index: SectorIndex | null | undefined): string | null {
+export function sectorFor(row: HoldingRow, index: SectorIndex | null | undefined): string | null {
   const codes = [row.ticker, ...(row.tickers ?? [])].filter((c): c is string => !!c).map(normalizeTicker)
   for (const code of codes) {
     const sector = index?.get(code)
@@ -138,129 +141,218 @@ export function buildAllocation(master: MasterEntry, index: SectorIndex | null |
   }
 }
 
-/** 横向条形图：SVG 属性定长度（不用内联样式），窄屏随容器缩放 */
-export function BarList({ bars, label }: { bars: Bar[]; label: string }): JSX.Element {
+/** 一行股票在行业分布与资产类型分布里落在哪一条（与 buildAllocation 同一口径） */
+export function rowGroup(row: HoldingRow, kind: GroupFilter['kind'], index: SectorIndex | null | undefined): string {
+  const asset = assetTypeOf(row)
+  if (kind === 'asset') return ASSET_LABEL[asset]
+  return asset === 'stock' ? sectorFor(row, index) ?? UNCLASSIFIED : ETF_SECTOR
+}
+
+/** 本季变化归组：ETF 按资产类型，个股按行业，金矿、生物科技单列 */
+export function narrativeGroupOf(index: SectorIndex | null | undefined): GroupOf {
+  return row => {
+    const asset = assetTypeOf(row)
+    if (asset !== 'stock') return ASSET_LABEL[asset]
+    const sector = sectorFor(row, index)
+    return changeGroup(row, sector ?? UNGROUPED)
+  }
+}
+
+/** 横向条形图：SVG 属性定长度（不用内联样式），窄屏随容器缩放；给了 onPick 时每条可点，用来筛选下方持仓 */
+export function BarList({ bars, label, selected, onPick }: {
+  bars: Bar[]
+  label: string
+  selected?: string | null
+  onPick?: (label: string) => void
+}): JSX.Element {
   if (!bars.length) return <p className="mh-empty">没有可显示的数据。</p>
   const max = Math.max(...bars.map(b => b.weight), 0.0001)
   return (
-    <ul className="mh-bars" aria-label={label}>
-      {bars.map(bar => (
-        <li key={bar.label} className={`mh-bars__row${bar.label === UNCLASSIFIED ? ' is-muted' : ''}`}>
-          <span className="mh-bars__label">{bar.label}</span>
-          <svg className="mh-bars__svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
-            <rect className="mh-bars__track" x={0} y={0} width={100} height={10} rx={2} />
-            <rect className="mh-bars__fill" x={0} y={0} width={Math.max(0.8, (bar.weight / max) * 100)} height={10} rx={2} />
-          </svg>
-          <span className="mh-bars__value">{fmtWeight(bar.weight)}</span>
-        </li>
-      ))}
+    <ul className={`mh-bars${onPick ? ' mh-bars--pick' : ''}`} aria-label={label}>
+      {bars.map(bar => {
+        const inner = (
+          <>
+            <span className="mh-bars__label">{bar.label}</span>
+            <svg className="mh-bars__svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+              <rect className="mh-bars__track" x={0} y={0} width={100} height={10} rx={2} />
+              <rect className="mh-bars__fill" x={0} y={0} width={Math.max(0.8, (bar.weight / max) * 100)} height={10} rx={2} />
+            </svg>
+            <span className="mh-bars__value">{fmtWeight(bar.weight)}</span>
+          </>
+        )
+        const active = selected === bar.label
+        return (
+          <li key={bar.label} className={`mh-bars__row${bar.label === UNCLASSIFIED ? ' is-muted' : ''}${active ? ' is-active' : ''}`}>
+            {onPick
+              ? (
+                <button
+                  type="button"
+                  className="mh-bars__btn"
+                  aria-pressed={active}
+                  aria-label={`${bar.label} ${fmtWeight(bar.weight)}，${active ? '取消筛选' : '只看这一类持仓'}`}
+                  onClick={() => onPick(bar.label)}
+                >{inner}</button>
+              )
+              : inner}
+          </li>
+        )
+      })}
     </ul>
   )
 }
 
-type SortKey = 'weight' | 'value' | 'action'
-
-const SORT_LABEL: Record<SortKey, string> = { weight: '占比', value: '市值', action: '本季动作' }
-
-/** 季度动作排序：新进、加仓、减仓、持平、无上季对比，只有期权或可转债的排最后 */
-function actionRank(row: HoldingRow): number {
-  if (!(row.shares > 0)) return 6
-  if (!hasComparison(row)) return 5
-  return { new: 0, add: 1, trim: 2, hold: 3 }[row.action]
-}
-
-const PAGE_ROWS = 50
-
-function HoldingsTable({ master }: { master: MasterEntry }): JSX.Element {
-  const refs = useCompanyRefIndex()
-  const [sort, setSort] = useState<SortKey>('weight')
-  const [showAll, setShowAll] = useState(false)
-  const rows = useMemo(() => {
-    const copy = [...master.holdings]
-    if (sort === 'action') copy.sort((a, b) => actionRank(a) - actionRank(b) || b.value - a.value)
-    else copy.sort((a, b) => (sort === 'weight' ? b.weight - a.weight : b.value - a.value) || b.value - a.value)
-    return copy
-  }, [master, sort])
-  const visible = showAll ? rows : rows.slice(0, PAGE_ROWS)
-  const sortHeader = (key: SortKey, className?: string): JSX.Element => (
-    <th scope="col" className={className} aria-sort={sort === key ? (key === 'action' ? 'other' : 'descending') : undefined}>
-      <button type="button" className={`mh-sort${sort === key ? ' is-active' : ''}`} onClick={() => setSort(key)}>
-        {SORT_LABEL[key]}{sort === key ? ' ↓' : ''}
-      </button>
-    </th>
-  )
-  return (
-    <>
-      <TableWrap label={`${master.name}完整持仓`} className="mh-table-wrap">
-        <table className="ui-table mh-table">
-          <thead>
-            <tr>
-              <th scope="col">公司</th>
-              {sortHeader('weight', 'mh-num')}
-              {sortHeader('value', 'mh-num')}
-              <th scope="col" className="mh-num">股数</th>
-              {sortHeader('action')}
-              <th scope="col" className="mh-num">连续持有</th>
-              <th scope="col">期权（名义值）与可转债等</th>
-            </tr>
-          </thead>
-          <tbody>
-            {visible.map(row => (
-              <tr key={row.key}>
-                <th scope="row"><HoldingName ticker={row.ticker} tickers={row.tickers} issuer={row.issuer} refs={refs} /></th>
-                <td className="mh-num">{row.shares > 0 ? fmtWeight(row.weight) : '—'}</td>
-                <td className="mh-num">{row.shares > 0 ? fmtUsd(row.value) : '—'}</td>
-                <td className="mh-num">{row.shares > 0 ? fmtShares(row.shares) : '—'}</td>
-                <td>{rowAction(master, row)}</td>
-                <td className="mh-num">{row.quartersHeld > 0 ? `${row.quartersHeld} 季` : '—'}</td>
-                <td>{sideText(row)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableWrap>
-      {rows.length > PAGE_ROWS && (
-        <button type="button" className="mh-more" onClick={() => setShowAll(v => !v)}>
-          {showAll ? `收起，只看前 ${PAGE_ROWS} 行` : `显示全部 ${rows.length} 行`}
-        </button>
-      )}
-    </>
-  )
-}
-
-function BlockTitle({ title, period, extra }: { title: string; period: string | null; extra?: string }): JSX.Element {
+function BlockTitle({ title, period, extra }: { title: string; period?: string | null; extra?: string }): JSX.Element {
+  const meta = [period !== undefined ? `持仓真实日 ${period ?? '—'}` : null, extra].filter(Boolean).join(' · ')
   return (
     <div className="mh-block__head">
-      <h4>{title}</h4>
-      <span className="mh-block__meta">持仓真实日 {period ?? '—'}{extra ? ` · ${extra}` : ''}</span>
+      <h3>{title}</h3>
+      {meta && <span className="mh-block__meta">{meta}</span>}
     </div>
   )
 }
 
-/** 一位大师自己的仓位分布：行业、资产类型、集中度、完整持仓与本季变化 */
+const CHIP_LIMIT = 12
+
+function TickerChip({ ticker, tickers, issuer, note, refs }: {
+  ticker: string | null
+  tickers?: string[]
+  issuer: string
+  note: string
+  refs: CompanyRefIndex | null | undefined
+}): JSX.Element {
+  const link = holdingLink({ ticker, tickers: tickers ?? [] }, refs)
+  const text = <><strong>{ticker ?? issuer}</strong><small>{note}</small></>
+  return link
+    ? <Link to={link.href} className="mh-tchip mh-tchip--link" title={`${issuer} · ${link.title}`}>{text}</Link>
+    : <span className="mh-tchip" title={issuer}>{text}</span>
+}
+
+/** 这一季动了哪些：新进按行业或主题归组，清仓注明上期占比；超过 12 个折叠 */
+function Changes({ master, groupOf, refs }: { master: MasterEntry; groupOf: GroupOf; refs: CompanyRefIndex | null | undefined }): JSX.Element {
+  const [openNew, setOpenNew] = useState(false)
+  const [openExit, setOpenExit] = useState(false)
+  const added = useMemo(() => master.holdings.filter(row => row.shares > 0 && hasComparison(row) && row.action === 'new'), [master])
+  const groups = useMemo(() => {
+    const map = new Map<string, HoldingRow[]>()
+    for (const row of [...added].sort((a, b) => b.value - a.value)) {
+      const g = groupOf(row)
+      map.set(g, [...map.get(g) ?? [], row])
+    }
+    return [...map.entries()].sort((a, b) =>
+      (a[0] === UNGROUPED ? 1 : 0) - (b[0] === UNGROUPED ? 1 : 0)
+      || b[1].length - a[1].length
+      || b[1].reduce((s, r) => s + r.value, 0) - a[1].reduce((s, r) => s + r.value, 0))
+  }, [added, groupOf])
+  const exits = [...master.exits].sort((a, b) => b.prevWeight - a.prevWeight)
+
+  let budget = openNew ? Infinity : CHIP_LIMIT
+  const shownGroups = groups.map(([g, rows]) => {
+    const take = Math.max(0, Math.min(rows.length, budget))
+    budget -= take
+    return { g, rows, shown: rows.slice(0, take) }
+  }).filter(x => x.shown.length)
+  const shownExits = openExit ? exits : exits.slice(0, CHIP_LIMIT)
+
+  return (
+    <div className="mh-changes">
+      <div className="mh-changes__col">
+        <h4 className="mh-changes__title"><span className="mh-tag mh-act--new"><span aria-hidden="true" className="mh-tag__glyph">★</span>本季新进</span> {added.length} 家</h4>
+        {!added.length && <p className="mh-empty">这一季没有新买入。</p>}
+        {shownGroups.map(({ g, rows, shown }) => (
+          <div key={g} className="mh-changes__group">
+            <span className="mh-changes__group-label">{g} · {rows.length} 家</span>
+            <span className="mh-tchips">
+              {shown.map(row => <TickerChip key={row.key} ticker={row.ticker} tickers={row.tickers} issuer={row.issuer} note={fmtWeight(row.weight)} refs={refs} />)}
+            </span>
+          </div>
+        ))}
+        {added.length > CHIP_LIMIT && (
+          <button type="button" className="mh-more" aria-expanded={openNew} onClick={() => setOpenNew(v => !v)}>
+            {openNew ? '收起' : `再看 ${added.length - CHIP_LIMIT} 家`}
+          </button>
+        )}
+      </div>
+      <div className="mh-changes__col">
+        <h4 className="mh-changes__title"><span className="mh-tag mh-act--exit"><span aria-hidden="true" className="mh-tag__glyph">✕</span>本季清仓</span> {exits.length} 家</h4>
+        {!exits.length && <p className="mh-empty">上季的持仓一家都没清掉。</p>}
+        {exits.length > 0 && (
+          <span className="mh-tchips">
+            {shownExits.map(exit => <TickerChip key={exit.key} ticker={exit.ticker} issuer={exit.issuer} note={`上期 ${fmtWeight(exit.prevWeight)}`} refs={refs} />)}
+          </span>
+        )}
+        {exits.length > CHIP_LIMIT && (
+          <button type="button" className="mh-more" aria-expanded={openExit} onClick={() => setOpenExit(v => !v)}>
+            {openExit ? '收起' : `再看 ${exits.length - CHIP_LIMIT} 家`}
+          </button>
+        )}
+        {master.confidentialOmitted && <p className="mh-warn" role="note">{CONFIDENTIAL_HINT}</p>}
+      </div>
+    </div>
+  )
+}
+
+/** 一位大师自己的仓位：仓位地图、行业与资产类型（可点选筛选）、本季新进与清仓、全部持仓 */
 export default function MasterAllocation({ master, sectors }: { master: MasterEntry; sectors: SectorIndex | null | undefined }): JSX.Element {
   const allocation = useMemo(() => buildAllocation(master, sectors), [master, sectors])
+  const refs = useCompanyRefIndex()
+  const [filter, setFilter] = useState<GroupFilter | null>(null)
+  const [showAll, setShowAll] = useState(false)
+  const tableRef = useRef<HTMLElement | null>(null)
   const { side } = allocation
-  const added = master.holdings.filter(row => row.shares > 0 && row.action === 'new')
   const ratio = (value: number): string => allocation.stockTotal > 0 ? `，相当于股票合计的 ${fmtWeight(value / allocation.stockTotal)}` : ''
+  const groupOf = useMemo(() => narrativeGroupOf(sectors), [sectors])
+  const filterGroup = useCallback((row: HoldingRow, kind: GroupFilter['kind']) => rowGroup(row, kind, sectors), [sectors])
+
+  // 换一位大师时清掉筛选与展开
+  useEffect(() => { setFilter(null); setShowAll(false) }, [master.slug])
 
   if (master.status === 'no-filing' || !master.holdings.length) return <p className="mh-empty">暂无可显示的持仓。</p>
 
+  const pick = (kind: GroupFilter['kind']) => (label: string): void => {
+    setFilter(cur => (cur && cur.kind === kind && cur.label === label ? null : { kind, label }))
+  }
+  const scrollToTable = (): void => {
+    const el = tableRef.current
+    if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  const filterHint = (kind: GroupFilter['kind']): JSX.Element | null => filter && filter.kind === kind
+    ? (
+      <p className="mh-filter-hint" role="status">
+        已筛选下方持仓：{filter.label}
+        <button type="button" className="mh-linkbtn" onClick={scrollToTable}>去看 ↓</button>
+        <button type="button" className="mh-linkbtn" onClick={() => setFilter(null)}>取消</button>
+      </p>
+    )
+    : null
+
   return (
     <div className="mh-alloc">
+      <section className="mh-block mh-block--map" aria-label={`${master.name}仓位地图`}>
+        <BlockTitle title="他最重的几笔" period={master.period} />
+        <p className="mh-block__lead">方块越大，占股票仓位越多；颜色和符号表示这一季的动作。</p>
+        <dl className="mh-stats" aria-label={`${master.name}集中度`}>
+          <div><dt>持仓只数</dt><dd>{allocation.count}</dd></div>
+          <div><dt>前 5 大</dt><dd>{fmtWeight(allocation.top5)}</dd></div>
+          <div><dt>前 10 大</dt><dd>{fmtWeight(allocation.top10)}</dd></div>
+          <div><dt>股票合计</dt><dd>{fmtUsd(allocation.stockTotal)}</dd></div>
+        </dl>
+        <PositionMap master={master} refs={refs} onOther={() => { setShowAll(true); scrollToTable() }} />
+      </section>
+
       <div className="mh-alloc__grid">
         <section className="mh-block" aria-label={`${master.name}按行业分布`}>
           <BlockTitle
-            title="按行业"
-            period={master.period}
+            title="钱放在哪些行业"
             extra={`已分类 ${fmtWeight(allocation.sectorCoverage)}（按市值）${sectors === undefined ? ' · 公司库读取中' : sectors === null ? ' · 公司库暂不可用' : ''}`}
           />
-          <BarList bars={allocation.sectors} label={`${master.name}行业分布`} />
-          <p className="mh-lead">行业优先取站内公司库，其余按 SEC 登记的 SIC 代码归类。ETF 与基金单列，暂无行业数据的持仓归「未分类」。</p>
+          <BarList bars={allocation.sectors} label={`${master.name}行业分布`} selected={filter?.kind === 'sector' ? filter.label : null} onPick={pick('sector')} />
+          {filterHint('sector')}
+          <p className="mh-lead">点一条只看这个行业的持仓，再点取消。行业优先取站内公司库，其余按 SEC 登记的 SIC 代码归类。ETF 与基金单列，暂无行业数据的持仓归「未分类」。</p>
         </section>
         <section className="mh-block" aria-label={`${master.name}按资产类型分布`}>
-          <BlockTitle title="按资产类型" period={master.period} />
-          <BarList bars={allocation.assets} label={`${master.name}资产类型分布`} />
+          <BlockTitle title="买的是个股还是 ETF" />
+          <BarList bars={allocation.assets} label={`${master.name}资产类型分布`} selected={filter?.kind === 'asset' ? filter.label : null} onPick={pick('asset')} />
+          {filterHint('asset')}
           <ul className="mh-side" aria-label="不计入股票 100% 的部分">
             <li>看涨期权（名义值）{side.calls ? `${fmtUsd(side.calls)}${ratio(side.calls)}` : '无'}</li>
             <li>看跌期权（名义值）{side.puts ? `${fmtUsd(side.puts)}${ratio(side.puts)}` : '无'}</li>
@@ -270,28 +362,21 @@ export default function MasterAllocation({ master, sectors }: { master: MasterEn
         </section>
       </div>
 
-      <section className="mh-block" aria-label={`${master.name}集中度`}>
-        <BlockTitle title="集中度" period={master.period} />
-        <dl className="mh-stats">
-          <div><dt>持仓只数</dt><dd>{allocation.count}</dd></div>
-          <div><dt>前 5 大</dt><dd>{fmtWeight(allocation.top5)}</dd></div>
-          <div><dt>前 10 大</dt><dd>{fmtWeight(allocation.top10)}</dd></div>
-          <div><dt>股票合计</dt><dd>{fmtUsd(allocation.stockTotal)}</dd></div>
-        </dl>
-      </section>
-
       <section className="mh-block" aria-label={`${master.name}本季变化`}>
-        <BlockTitle title="本季新进与清仓" period={master.period} />
-        <div className="mh-changes">
-          <p><strong>本季新进</strong> {listText(added.map(row => `${row.ticker ?? row.issuer} ${fmtWeight(row.weight)}`))}</p>
-          <p><strong>本季清仓</strong> {listText(master.exits.map(exit => `${exit.ticker ?? exit.issuer}（上期 ${fmtWeight(exit.prevWeight)}）`))}</p>
-          {master.confidentialOmitted && <p className="mh-warn" role="note">{CONFIDENTIAL_HINT}</p>}
-        </div>
+        <BlockTitle title="这一季动了哪些" period={master.period} />
+        <Changes master={master} groupOf={groupOf} refs={refs} />
       </section>
 
-      <section className="mh-block" aria-label={`${master.name}完整持仓表`}>
-        <BlockTitle title="完整持仓" period={master.period} extra={`${master.holdings.length} 家发行人`} />
-        <HoldingsTable master={master} />
+      <section className="mh-block mh-block--table" aria-label={`${master.name}完整持仓表`} ref={tableRef}>
+        <BlockTitle title="全部持仓" period={master.period} extra={`${master.holdings.length} 家发行人`} />
+        <HoldingsTable
+          master={master}
+          groupFilter={filter}
+          groupOf={filterGroup}
+          onClearGroup={() => setFilter(null)}
+          showAll={showAll}
+          onShowAll={setShowAll}
+        />
       </section>
     </div>
   )

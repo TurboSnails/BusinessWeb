@@ -2,6 +2,9 @@ import React from 'react'
 import { actionLabel, freshnessOf, type MasterFreshness } from './freshness'
 import { hasComparison, NO_COMPARISON } from './picks'
 import type { HoldingRow, MasterEntry } from './types'
+import { fmtShares, fmtUsd, fmtWeight } from './format'
+
+export { fmtShares, fmtUsd, fmtWeight }
 
 export const CONFIDENTIAL_HINT = '公开表有保密省略，未列出的不代表清仓'
 export const CHECK_FAILED_HINT = '核验失败，显示上次数据'
@@ -16,25 +19,6 @@ export const FRESHNESS_LABEL: Record<MasterFreshness['level'], string> = {
 export function todayLocal(now: Date = new Date()): string {
   const pad = (n: number): string => String(n).padStart(2, '0')
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
-}
-
-export function fmtWeight(ratio: number): string {
-  const pct = ratio * 100
-  if (pct > 0 && pct < 0.1) return '<0.1%'
-  return `${pct.toFixed(1)}%`
-}
-
-export function fmtUsd(value: number): string {
-  const abs = Math.abs(value)
-  if (abs >= 1e8) return `${(value / 1e8).toFixed(abs >= 1e10 ? 0 : 1)} 亿美元`
-  if (abs >= 1e4) return `${Math.round(value / 1e4).toLocaleString('en-US')} 万美元`
-  return `${Math.round(value).toLocaleString('en-US')} 美元`
-}
-
-export function fmtShares(shares: number): string {
-  if (shares >= 1e8) return `${(shares / 1e8).toFixed(2)} 亿股`
-  if (shares >= 1e4) return `${(shares / 1e4).toFixed(1)} 万股`
-  return `${Math.round(shares).toLocaleString('en-US')} 股`
 }
 
 const QUARTER_BEFORE: Record<string, (year: number) => string> = {

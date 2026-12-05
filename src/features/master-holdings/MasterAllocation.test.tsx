@@ -136,7 +136,7 @@ describe('buildAllocation', () => {
 })
 
 describe('MasterAllocation', () => {
-  it('两位大师各自渲染，互不串数据；超过 50 行默认只显示前 50，可按市值排序', async () => {
+  it('两位大师各自渲染，互不串数据；超过 20 行默认只显示前 20，可按市值排序', async () => {
     const user = userEvent.setup()
     const many = Array.from({ length: 55 }, (_, i) => row(`M${i}`, 1000 - i))
     renderR(<>
@@ -152,7 +152,7 @@ describe('MasterAllocation', () => {
     expect(screen.getAllByText(/已分类 0\.0%（按市值）/)).toHaveLength(1)
 
     const table = screen.getByRole('region', { name: 'beta完整持仓' })
-    expect(within(table).getAllByRole('row')).toHaveLength(51)
+    expect(within(table).getAllByRole('row')).toHaveLength(21)
     await user.click(screen.getByRole('button', { name: '显示全部 55 行' }))
     expect(within(table).getAllByRole('row')).toHaveLength(56)
     await user.click(within(table).getByRole('button', { name: '市值' }))
@@ -170,5 +170,120 @@ describe('MasterAllocation', () => {
     expect((await within(table).findByRole('link', { name: 'NTRA' })).getAttribute('href')).toBe('/research-notes/us/NTRA')
     expect(within(table).getByRole('link', { name: 'STX' }).getAttribute('href')).toBe('/invest/us-data?tab=stock&s=STX')
     expect(within(table).queryByRole('link', { name: 'UNKNOWN CO' })).toBeNull()
+  })
+})
+
+describe('单人视图改版', () => {
+  const mixed = (): MasterEntry => master('mix', [
+    row('AAPL', 400, { action: 'add', sharesChangePct: 42.7, options: [{ putCall: 'Call', value: 90_390_000 }] }),
+    row('XOM', 200, { action: 'trim', sharesChangePct: -23.3 }),
+    row('NEM', 50, { action: 'new', sharesChangePct: null, issuer: 'Newmont Corp', sector: '材料' }),
+    row('B', 40, { action: 'new', sharesChangePct: null, issuer: 'Barrick Mng Corp', sector: '材料' }),
+    row('AEM', 30, { action: 'new', sharesChangePct: null, issuer: 'Agnico Eagle Mines Ltd', sector: '材料' }),
+    row('GOOGL', 100),
+    row('NEW1', 20, { compared: false, sharesChangePct: null }),
+  ], {
+    exits: Array.from({ length: 14 }, (_, i) => ({ key: `E${i}`, issuer: `Exit ${i}`, ticker: `EX${String.fromCharCode(65 + i)}`, prevWeight: (14 - i) / 1000 })),
+  })
+
+  it('动作标签带季度与幅度；期权改为公司名后的小标签', () => {
+    renderR(<MasterAllocation master={mixed()} sectors={sectors} />)
+    const table = screen.getByRole('region', { name: 'mix完整持仓' })
+    expect(within(table).getByRole('columnheader', { name: /本季动作（2026Q2→Q3）/ })).toBeTruthy()
+    expect(within(table).getByText('加仓 +42.7%')).toBeTruthy()
+    expect(within(table).getByText('减仓 −23.3%')).toBeTruthy()
+    expect(within(table).getAllByText('新进')).toHaveLength(3)
+    expect(within(table).getByText('持平')).toBeTruthy()
+    expect(within(table).getByText('无上季对比')).toBeTruthy()
+    expect(within(table).getByText('含看涨 9,039 万美元')).toBeTruthy()
+  })
+
+  it('动作筛选标签带数量，搜索代码或公司名，筛选有提示并可一键清除', async () => {
+    const user = userEvent.setup()
+    renderR(<MasterAllocation master={mixed()} sectors={sectors} />)
+    const chips = screen.getByRole('group', { name: '按本季动作筛选' })
+    expect(within(chips).getByRole('button', { name: '新进，3 家' })).toBeTruthy()
+    await user.click(within(chips).getByRole('button', { name: '新进，3 家' }))
+    const table = screen.getByRole('region', { name: 'mix完整持仓' })
+    expect(within(table).getAllByRole('row').slice(1).map(r => r.querySelector('strong')?.textContent)).toEqual(['NEM', 'B', 'AEM'])
+    expect(within(chips).getByRole('button', { name: '新进，3 家' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByText('筛选：动作「新进」')).toBeTruthy()
+
+    await user.type(screen.getByRole('searchbox', { name: '搜索代码或公司名' }), 'barrick')
+    expect(within(table).getAllByRole('row')).toHaveLength(2)
+    expect(screen.getByText('筛选：动作「新进」、搜索“barrick”')).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: '清除筛选' }))
+    expect(within(table).getAllByRole('row')).toHaveLength(8)
+  })
+
+  it('点行业条筛选持仓，再点取消；资产类型条同理', async () => {
+    const user = userEvent.setup()
+    renderR(<MasterAllocation master={mixed()} sectors={sectors} />)
+    const list = screen.getByRole('list', { name: 'mix行业分布' })
+    const energy = within(list).getByRole('button', { name: /^能源 .*只看这一类持仓/ })
+    await user.click(energy)
+    expect(energy.getAttribute('aria-pressed')).toBe('true')
+    const table = screen.getByRole('region', { name: 'mix完整持仓' })
+    expect(within(table).getAllByRole('row')).toHaveLength(2)
+    expect(within(table).getByText('XOM')).toBeTruthy()
+    expect(screen.getByText('筛选：行业「能源」')).toBeTruthy()
+    expect(screen.getByText(/已筛选下方持仓：能源/)).toBeTruthy()
+    await user.click(within(list).getByRole('button', { name: /^能源 .*取消筛选/ }))
+    expect(within(table).getAllByRole('row')).toHaveLength(8)
+
+    const assets = screen.getByRole('list', { name: 'mix资产类型分布' })
+    await user.click(within(assets).getByRole('button', { name: /^个股/ }))
+    expect(screen.getByText('筛选：资产类型「个股」')).toBeTruthy()
+  })
+
+  it('仓位地图：块带公司名、市值、动作；可点击的进个股页；超过 25 家合并为其他', () => {
+    const many = master('big', Array.from({ length: 30 }, (_, i) => row(`T${String.fromCharCode(65 + i)}`, 100 - i)))
+    renderR(<MasterAllocation master={many} sectors={sectors} />)
+    const map = screen.getByRole('group', { name: /big仓位地图/ })
+    const tiles = within(map).getAllByRole('link')
+    expect(tiles).toHaveLength(25)
+    expect(tiles[0].getAttribute('aria-label')).toBe('TA · TA INC，占 3.9%，100 美元，本季持平，打开个股分析')
+    expect(tiles[0].getAttribute('href')).toBe('/invest/us-data?tab=stock&s=TA')
+    expect(within(map).getByRole('button', { name: /^其他 5 家，合计占/ })).toBeTruthy()
+    expect(screen.getByRole('list', { name: '颜色与符号代表的本季动作' }).textContent).toContain('持平')
+  })
+
+  it('地图块键盘聚焦时在旁边显示公司名与动作', async () => {
+    const user = userEvent.setup()
+    renderR(<MasterAllocation master={mixed()} sectors={sectors} />)
+    const map = screen.getByRole('group', { name: /mix仓位地图/ })
+    within(map).getAllByRole('link')[0].focus()
+    await user.tab({ shift: true })
+    await user.tab()
+    expect(screen.getByText('AAPL · AAPL INC')).toBeTruthy()
+    expect(screen.getByText(/占 47\.6%，400 美元，本季加仓 \+42\.7%/, { selector: '.mh-map__info span' })).toBeTruthy()
+  })
+
+  it('本季新进按行业或主题归组，清仓注明上期占比，超过 12 个折叠', async () => {
+    const user = userEvent.setup()
+    renderR(<MasterAllocation master={mixed()} sectors={sectors} />)
+    const changes = screen.getByRole('region', { name: 'mix本季变化' })
+    expect(within(changes).getByText('金矿 · 3 家')).toBeTruthy()
+    expect(within(changes).getByText('EXA').closest('.mh-tchip')!.textContent).toBe('EXA上期 1.4%')
+    expect(within(changes).queryByText('EXN')).toBeNull()
+    await user.click(within(changes).getByRole('button', { name: '再看 2 家' }))
+    expect(within(changes).getByText('EXN')).toBeTruthy()
+  })
+
+  it('手机宽度改为卡片列表，不再出现表格', () => {
+    const original = window.matchMedia
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes('max-width: 640px'), media: query, onchange: null,
+      addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, dispatchEvent: () => false,
+    })) as unknown as typeof window.matchMedia
+    try {
+      renderR(<MasterAllocation master={mixed()} sectors={sectors} />)
+      const cards = screen.getByRole('list', { name: 'mix完整持仓' })
+      expect(within(cards).getAllByRole('listitem')).toHaveLength(7)
+      expect(within(cards).getByText('加仓 +42.7%')).toBeTruthy()
+      expect(screen.queryByRole('table')).toBeNull()
+    } finally {
+      window.matchMedia = original
+    }
   })
 })

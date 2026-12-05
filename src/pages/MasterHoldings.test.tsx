@@ -322,8 +322,13 @@ describe('MasterHoldings', () => {
     cleanup()
     renderPage('/invest/macro-masters?view=holdings&master=druckenmiller')
     const detail = await screen.findByRole('article', { name: /斯坦利·德鲁肯米勒/ })
-    expect(within(detail).getByText('仅可转债等本金类')).toBeTruthy()
-    expect(within(detail).queryByText('仅期权', { selector: 'td' })).toBeTruthy()
+    const table = within(detail).getByRole('region', { name: '斯坦利·德鲁肯米勒完整持仓' })
+    expect(within(table).getByText('仅可转债等')).toBeTruthy()
+    expect(within(table).getByText('仅期权')).toBeTruthy()
+    // 期权与可转债改为公司名后的小标签，不再单独占一列
+    expect(within(table).getByText('含看跌 2.0 亿美元')).toBeTruthy()
+    expect(within(table).getByText('含可转债等 3,000 万美元（本金 2,500 万美元）')).toBeTruthy()
+    expect(within(table).queryByRole('columnheader', { name: /期权/ })).toBeNull()
   })
 
   it('跨大师汇总按发行人合并类别股，持有人显示自己的类别', async () => {
@@ -355,7 +360,28 @@ describe('MasterHoldings', () => {
     expect(within(sectorsList).queryByText('信息技术')).toBeNull()
     expect(screen.queryByRole('region', { name: '优中选优：价值组持仓排序' })).toBeNull()
 
-    await user.selectOptions(screen.getByRole('combobox', { name: /切换大师/ }), 'buffett')
+    // 人物卡：头像字、机构、组别、一句话风格、本季股票市值与自动生成的「这一季他在做什么」
+    const hero = within(view).getByRole('region', { name: '斯坦利·德鲁肯米勒人物卡' })
+    expect(within(hero).getByText('德')).toBeTruthy()
+    expect(within(hero).getByText(/盯住央行和流动性/)).toBeTruthy()
+    expect(within(hero).getByText('宏观组，只看风向，不进选股排序')).toBeTruthy()
+    expect(within(hero).getByText('本季股票市值')).toBeTruthy()
+    expect(within(hero).getByRole('heading', { name: '这一季他在做什么' })).toBeTruthy()
+    expect(within(hero).getByText(/^最重的一笔是 NTRA/)).toBeTruthy()
+    // 13F 说明原文保留，改为中性提示
+    const note = within(view).getByText(MASTER_HOLDINGS_NOTE).closest('[role="note"]')!
+    expect(note.className).toContain('ui-callout--info')
+
+    // 切换：两行头像标签，当前高亮；上一位 / 下一位
+    const switcher = screen.getByRole('navigation', { name: '大师切换' })
+    expect(within(switcher).getByRole('button', { name: '斯坦利·德鲁肯米勒（宏观组）' }).getAttribute('aria-current')).toBe('true')
+    expect(within(switcher).getByRole('list', { name: '价值组大师' })).toBeTruthy()
+    await user.click(within(switcher).getByRole('button', { name: '上一位：段永平' }))
+    expect(await screen.findByRole('article', { name: /段永平/ })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: '下一位：斯坦利·德鲁肯米勒' }))
+    expect(await screen.findByRole('article', { name: /斯坦利·德鲁肯米勒/ })).toBeTruthy()
+
+    await user.click(within(screen.getByRole('navigation', { name: '大师切换' })).getByRole('button', { name: '沃伦·巴菲特（价值组）' }))
     const buffett = await screen.findByRole('article', { name: /沃伦·巴菲特/ })
     const buffettSectors = within(buffett).getByRole('list', { name: '沃伦·巴菲特行业分布' })
     expect(within(buffettSectors).getByText('信息技术')).toBeTruthy()
