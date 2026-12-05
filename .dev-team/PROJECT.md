@@ -105,3 +105,12 @@ manager 开工后按实际目标补充业务入口、API 契约位置、验收�
 - **页面**：结论区（冷热、口径提示、五维雷达图、驱动项）、总览色块、可筛选排序的指标表（状态写进网址 `dim` / `view` / `scored` / `sort` / `ind`）、带规则线的历史图、回测区（时段切换、稳健性、净值与回撤、分组表现、披露收起）。手机整页 14,461 → 9,009 像素。
 - **未决**：高收益债利差（FRED `BAMLH0A0HYM2`）页面写明禁止转载，站内自 2023-11 起在公开仓库逐日累积，是否下架等用户定；深色主题未验收；截至记录时未提交、未推送（用户要求先在本地看）。
 - **教训**：执行器写给读者的指标说明会带内部文件名（「来自 us-market-data.json 的 vixDaily」），任务卡要写明说明文字面向读者；解析 CSV 用正则切行出过列错位（OFR 信用分项读成总指数），验收要拿原文件的一行对一遍；FRED 以季初日期标注季度，换成季末要用现成的 `quarterly()`。
+
+## 2026-12-05 大师持仓选股页 + 策略复查
+- 大师持仓：Run `run_f95038ee7f8e`（master-holdings）。Codex 抓取脚本 + 3 轮修复（金额按申报日定单位并核实 23 份千美元异常申报、外国公司 CINS 映射、PRN 单列、13F-NT 转报归属、SIC 行业补缺、截止日 +2/+7 放行），Kimi 数据层，Claude 页面与每位大师仓位分布，Codex 独立审查（8 项重要，全部修复）。入口 `/invest/macro-masters?view=holdings[&master=<slug>]`，数据 `public/data/master-holdings.json`，工作流 `masters-holdings.yml`。
+- 策略复查：Run `run_e4269f05d3a5`（strategy-recheck）。三方圆桌（文献、过拟合审计、Codex）→ L-127 预注册（数据基准日晚于 2000-12 按字面取消）→ 两位方法裁判同意 → L-129（不通过）；L-128 可靠度复核（26 条注记，不改结论）；Claude 独立复现审查。
+- Cursor 仍被路由器 DNS 挡（`host agentn.global.api5.cursor.sh` NXDOMAIN，1.1.1.1 可解析），本轮未用。
+
+## 2026-12-05 基本面量化 v2（A 股量化工作台）
+- Run `run_f8843631ca03`（fq-v2）。manager 先写规格与契约（`docs/fundamental-quant-v2.md`、`src/features/fundamental-quant/types.ts`），独立量化评审后定稿；Codex 数据导出 `research-py/factorlab/fq_site.py`，Cursor 选股器与页面外壳，Kimi 证据 / 回测 / 前推页签与个股画像卡，Claude 三轮审查。发布 18390b082、9cbae6032、42b5d430c。
+- **教训**：截面日行情可能只下载了一部分（11-27 缺 1222 只深市主板），导出前要查当日 K 线条数（已加完整性护栏）；Pages CI 跑 `npm run lint`，推送前必须跑；新 CSS 断点只能用 `src/styles/breakpoints.ts` 的标准档，新文件禁止 `style={{}}`；Kimi 收到 manager 邮件后可能不报就停，发 `send --type dispatch` 列出剩余步骤即可续上；worker 已结束时邮件不会送达，补充要求要在它报完前发，或由 manager 自己改。
