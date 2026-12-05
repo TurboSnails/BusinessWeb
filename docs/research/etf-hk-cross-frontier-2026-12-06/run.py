@@ -1,4 +1,4 @@
-"""L-136 主实现：按 SPEC.md（预注册 0f4853377）计算 C1 中国版 GTAA（防守型）与探索格 X1–X9c。
+"""L-136 主实现：按 SPEC.md（预注册 4635b9e49）计算 C1 中国版 GTAA（防守型）与探索格 X1–X9c。
 用法：research-py/.venv/bin/python -I run.py → results.json"""
 import gzip, hashlib, json, math, os
 import numpy as np
@@ -195,7 +195,7 @@ def seg_table(series_map, cash, starts=("2015-01", "2020-01", "2023-01", "2007-0
 
 
 def main():
-    res = {"spec": "0f4853377", "kappa": KAPPA, "fees": FEE}
+    res = {"spec": "4635b9e49", "kappa": KAPPA, "fees": FEE}
     M = rng(*MAIN)
     R = RET.reindex(M); c = CASH.reindex(M)
     assert R.notna().all().all() and c.notna().all()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L-132 主实现：按冻结 SPEC（提交 5ae16f93c）计算 C1 低波股票部分、C2 湍流减半、门槛、报告项与探索格 → results.json。
+"""L-132 主实现：按冻结 SPEC（提交 6c346f1eb）计算 C1 低波股票部分、C2 湍流减半、门槛、报告项与探索格 → results.json。
 
 用法：research-py/.venv/bin/python -I run.py
 """
@@ -149,7 +149,7 @@ def pair(cfun, bfun, ms):
     return {"c": st(c, ms), "b": st(b, ms)}
 
 
-res = {"spec_commit": "5ae16f93c", "window": [MS[0], MS[-1], len(MS)], "halves": [[H1[0], H1[-1]], [H2[0], H2[-1]]],
+res = {"spec_commit": "6c346f1eb", "window": [MS[0], MS[-1], len(MS)], "halves": [[H1[0], H1[-1]], [H2[0], H2[-1]]],
        "reconcile_maxDiff": D.extra["reconcile"]["maxDiff"]}
 
 # ---------------------------------------------------------------- 主窗口

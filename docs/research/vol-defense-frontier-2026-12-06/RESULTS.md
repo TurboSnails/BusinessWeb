@@ -1,6 +1,6 @@
 # L-132 结果：低波股票部分（C1）与金融湍流减半（C2）
 
-按冻结预注册 `SPEC.md`（提交 **5ae16f93c**，没算过任何组合收益）计算。主实现 `run.py` → `results.json`；第二实现 `replicate.py`（pandas / numpy，不 import 主实现、common 或 modules，直接读原始输入）→ `replication.json`：58 个数字最大差 3.3e-16，R4 删掉的危机段相同，两个安慰剂 p 逐位相同。没有偏离 SPEC 的地方，所以没有 CLARIFY 文件。
+按冻结预注册 `SPEC.md`（提交 **6c346f1eb**，没算过任何组合收益）计算。主实现 `run.py` → `results.json`；第二实现 `replicate.py`（pandas / numpy，不 import 主实现、common 或 modules，直接读原始输入）→ `replication.json`：58 个数字最大差 3.3e-16，R4 删掉的危机段相同，两个安慰剂 p 逐位相同。没有偏离 SPEC 的地方，所以没有 CLARIFY 文件。
 
 ## 先回答：有没有比现行更好的写法？属于进攻还是防守？
 

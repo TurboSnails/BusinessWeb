@@ -1,4 +1,4 @@
-"""L-134 主实现：按 SPEC.md（预注册 feec7b633）计算 C1 残差板块动量、C2 波动管理板块动量与探索网格 X1–X12。
+"""L-134 主实现：按 SPEC.md（预注册 e9454d6d6）计算 C1 残差板块动量、C2 波动管理板块动量与探索网格 X1–X12。
 
 用法：/Users/hassan/AndroidStudioProjects/WebWS/BusinessWeb/research-py/.venv/bin/python -I run.py
 Ken French 月度 / 日度与 F-F 因子截到 2023-10（us_kf 锁箱 2023-11-01 起），读入时断言。
@@ -473,7 +473,7 @@ def main() -> None:
 
     nav = lambda s: [[m, round(float(v), 6)] for m, v in zip(s.index, np.cumprod(1 + s.to_numpy()))]
     out = {
-        "study": "L-134 轮动族前沿复查", "prereg": "feec7b633", "inputs": D["inputs"],
+        "study": "L-134 轮动族前沿复查", "prereg": "e9454d6d6", "inputs": D["inputs"],
         "windows": {"main": MAIN, "etf": ETFW, "halves": [[MAIN[0], "1976-08"], [HALF2, MAIN[1]]]},
         "reproL037": {"S1_1927_2023": repro, "L073_reported_cagr": 0.12836939396739044},
         "main": tab_main, "halves": tab_half, "etf": tab_etf,

@@ -1,6 +1,6 @@
 # L-136 结果：人民币五类资产各自趋势过滤（中国版 GTAA）+ 本族九项前沿探索
 
-按 `SPEC.md`（预注册 **0f4853377**，算任何收益之前单独提交）执行；计算后的记录见 `CLARIFY-1.md`（探索格 X9 的移植错误在入库前修正，C1 不受影响）。主实现 `run.py` → `results.json`；第二实现 `replicate.py`（纯标准库，不 import 主实现）独立重算 38 个数字（含 R3 的 p），**全部一致，最大差 2.2e-14**，见 `replication.json`。
+按 `SPEC.md`（预注册 **4635b9e49**，算任何收益之前单独提交）执行；计算后的记录见 `CLARIFY-1.md`（探索格 X9 的移植错误在入库前修正，C1 不受影响）。主实现 `run.py` → `results.json`；第二实现 `replicate.py`（纯标准库，不 import 主实现）独立重算 38 个数字（含 R3 的 p），**全部一致，最大差 2.2e-14**，见 `replication.json`。
 
 ## 一句话
 

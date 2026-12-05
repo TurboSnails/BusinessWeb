@@ -93,7 +93,7 @@ def main():
     latest = [x for x in e12 if x["m"] != "GSY 最新"][-1]
     gsy_latest = [x for x in e12 if x["m"] == "GSY 最新"][0]
     out = {
-        "study": "L-130", "date": "2026-12-06", "prereg": "8ec304a6",
+        "study": "L-130", "date": "2026-12-06", "prereg": "d3b077b1",
         "window": {"start": r["window"][0], "end": r["window"][1]},
         "B": s(r["B"]), "H": s(r["H"]), "bAvgShare": round(r["B"]["avgShare"] * 100, 1),
         "segmentsHB": {k: {"B": s(r["segmentsHB"][k]["B"]), "H": s(r["segmentsHB"][k]["H"])} for k in ("s2015", "s2020", "s2023")},

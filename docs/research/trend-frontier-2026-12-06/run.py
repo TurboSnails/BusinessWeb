@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """L-131 主实现：GHM 动态快慢趋势（加密确认 C1 / C2 + 探索 X1–X11）。
 
-按 SPEC.md（预注册冻结提交 a0ab52aba）执行。标准库实现，只读冻结输入。
+按 SPEC.md（预注册冻结提交 3db291ba2）执行。标准库实现，只读冻结输入。
 用法：python3 docs/research/trend-frontier-2026-12-06/run.py  → results.json
 """
 import csv
@@ -33,7 +33,7 @@ SHA = {
 for k, p in SRC.items():
     assert hashlib.sha256(p.read_bytes()).hexdigest() == SHA[k], f"{k} 哈希不符"
 
-PREREG = "a0ab52aba"
+PREREG = "3db291ba2"
 END = "2026-11-26"
 COST, COST_HI = 0.001, 0.002
 COUNTRIES = ["Australia", "Belgium", "Canada", "Denmark", "France", "Germany", "Italy", "Japan",

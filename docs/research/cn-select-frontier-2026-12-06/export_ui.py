@@ -79,7 +79,7 @@ for k, lab in EXPLORE_LABEL.items():
 
 x5 = res["cb"]["X5"]
 out = {
-    "study": "L-137", "date": "2026-12-06", "prereg": "cd11e085b",
+    "study": "L-137", "date": "2026-12-06", "prereg": "531bbbbe4",
     "verdict": {"C1": res["C1"]["verdict"], "C2": res["C2"]["verdict"]},
     "failed": {"C1": res["C1"]["failed"], "C2": res["C2"]["failed"]},
     "cb": {

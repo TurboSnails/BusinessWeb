@@ -1,6 +1,6 @@
 """L-135 主实现：A 股指数择时前沿复查（RSRS C1、52 周高点锚定 C2、探索 E1–E13）。
 用法（仓库根目录）：research-py/.venv/bin/python -I docs/research/cn-timing-frontier-2026-12-06/run.py → results.json
-口径见 SPEC.md（a62eebbf9 冻结）。"""
+口径见 SPEC.md（84dd14442 冻结）。"""
 import hashlib
 import json
 import pathlib
@@ -474,7 +474,7 @@ def main():
     for d in hnav.index[::5].append(hnav.index[-1:]):
         nav_rows.append([str(d.date()), round(float(hnav[d]), 4), round(float(c1nav[d]), 4), round(float(c2nav[d]), 4)])
     out = {
-        "study": "L-135", "prereg": "a62eebbf9", "window": WIN,
+        "study": "L-135", "prereg": "84dd14442", "window": WIN,
         "inputs": {p.name: sha(p) for p in sorted(INP.glob("*.json"))},
         "dataNotes": {"H00300MissingFilled": miss_h, "firstDate": str(df.index[0].date()), "lastDate": str(last.date()),
                       "c1FirstValid": str(c1score.first_valid_index().date())},
