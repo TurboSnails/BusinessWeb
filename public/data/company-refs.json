@@ -1,4 +1,4 @@
-{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null},{"id":"company-valuations","url":"data/company-valuations/","fetchedAt":null}],"asOf":"2026-12-04","asOfByMarket":{"cn":"2026-12-04","hk":"2026-12-04","us":"2026-12-04"},"generatedAt":"2026-12-04T22:30:43.970Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{"items.*.q.price":"报价币种（见 items.*.q.currency）","items.*.q.priceDate":"YYYY-MM-DD（行情日）"},"currency":null,"status":"complete","version":1,"items":{
+{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null},{"id":"company-valuations","url":"data/company-valuations/","fetchedAt":null}],"asOf":"2026-12-04","asOfByMarket":{"cn":"2026-12-04","hk":"2026-12-04","us":"2026-12-04"},"generatedAt":"2026-12-05T09:48:37.947Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{"items.*.q.price":"报价币种（见 items.*.q.currency）","items.*.q.priceDate":"YYYY-MM-DD（行情日）"},"currency":null,"status":"complete","version":1,"items":{
 "us:MSFT":{"n":"微软","r":"条件关注（好公司，当前价赔率不足）","q":{"price":450,"priceDate":"2026-12-04","currency":"USD","source":"research/data-refresh-2026-12-04/tencent-quotes.json","tradability":"no-known-restriction"},"v":true},
 "us:NVDA":{"n":"英伟达","r":"条件关注（战术仓位，非核心底仓）","q":{"price":138.81,"priceDate":"2026-12-04","currency":"USD","source":"research/data-refresh-2026-12-04/tencent-quotes.json","tradability":"no-known-restriction"},"v":false},
 "us:AVGO":{"n":"博通","r":"条件关注（基本面最强之一，价格要求高）","q":{"price":317.18,"priceDate":"2026-12-04","currency":"USD","source":"research/data-refresh-2026-12-04/tencent-quotes.json","tradability":"no-known-restriction"},"v":true},
@@ -99,6 +99,15 @@
 "us:CAH":{"n":"卡地纳健康","r":"观察","q":{"price":270.11,"priceDate":"2026-12-04","currency":"USD","source":"research/data-refresh-2026-12-04/tencent-quotes.json","tradability":"no-known-restriction"},"v":true},
 "us:COR":{"n":"森科拉","r":"观察","q":{"price":358.81,"priceDate":"2026-12-04","currency":"USD","source":"research/data-refresh-2026-12-04/tencent-quotes.json","tradability":"no-known-restriction"},"v":true},
 "us:HSIC":{"n":"汉瑞祥","r":"观察","q":{"price":84.75,"priceDate":"2026-12-04","currency":"USD","source":"research/data-refresh-2026-12-04/tencent-quotes.json","tradability":"no-known-restriction"},"v":true},
+"us:NTRA":{"n":"Natera","r":"高质量不追价"},
+"us:TEM":{"n":"Tempus AI","r":"观察"},
+"us:GH":{"n":"Guardant Health","r":"不追价"},
+"us:CAI":{"n":"Caris Life Sciences","r":"条件关注"},
+"us:BLLN":{"n":"BillionToOne","r":"观察"},
+"us:VCYT":{"n":"Veracyte","r":"观察"},
+"us:ADPT":{"n":"Adaptive Biotechnologies","r":"不追价"},
+"us:GRAL":{"n":"GRAIL","r":"事件观察（不估值）"},
+"us:IOVA":{"n":"Iovance","r":"高风险观察"},
 "us:JPM":{"n":"摩根大通","r":"中性观察","q":{"price":317.85,"priceDate":"2026-12-04","currency":"USD","source":"research/data-refresh-2026-12-04/tencent-quotes.json","tradability":"no-known-restriction"},"v":true},
 "us:BAC":{"n":"美国银行","r":"中性观察","q":{"price":46.8,"priceDate":"2026-12-04","currency":"USD","source":"research/data-refresh-2026-12-04/tencent-quotes.json","tradability":"no-known-restriction"},"v":true},
 "us:WFC":{"n":"富国银行","r":"中性观察","q":{"price":80.59,"priceDate":"2026-12-04","currency":"USD","source":"research/data-refresh-2026-12-04/tencent-quotes.json","tradability":"no-known-restriction"},"v":true},

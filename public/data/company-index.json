@@ -1,4 +1,4 @@
-{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-04","asOfByMarket":{"cn":"2026-12-04","hk":"2026-12-04","us":"2026-12-04"},"generatedAt":"2026-12-04T22:30:43.960Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1553,"items":[
+{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-04","asOfByMarket":{"cn":"2026-12-04","hk":"2026-12-04","us":"2026-12-04"},"generatedAt":"2026-12-05T09:32:30.507Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1562,"items":[
 {"c":"MSFT","n":"微软","m":"us","s":"信息技术","p":"wr","q":"weiruan"},
 {"c":"NVDA","n":"英伟达","m":"us","s":"信息技术","p":"ywd","q":"yingweida"},
 {"c":"AVGO","n":"博通","m":"us","s":"信息技术","p":"bt","q":"botong"},
@@ -99,6 +99,15 @@
 {"c":"CAH","n":"卡地纳健康","m":"us","s":"医疗保健","p":"kdnjk","q":"kadinajiankang"},
 {"c":"COR","n":"森科拉","m":"us","s":"医疗保健","p":"skl","q":"senkela"},
 {"c":"HSIC","n":"汉瑞祥","m":"us","s":"医疗保健","p":"hrx","q":"hanruixiang"},
+{"c":"NTRA","n":"Natera","m":"us","s":"医疗保健"},
+{"c":"TEM","n":"Tempus AI","m":"us","s":"医疗保健"},
+{"c":"GH","n":"Guardant Health","m":"us","s":"医疗保健"},
+{"c":"CAI","n":"Caris Life Sciences","m":"us","s":"医疗保健"},
+{"c":"BLLN","n":"BillionToOne","m":"us","s":"医疗保健"},
+{"c":"VCYT","n":"Veracyte","m":"us","s":"医疗保健"},
+{"c":"ADPT","n":"Adaptive Biotechnologies","m":"us","s":"医疗保健"},
+{"c":"GRAL","n":"GRAIL","m":"us","s":"医疗保健"},
+{"c":"IOVA","n":"Iovance","m":"us","s":"医疗保健"},
 {"c":"JPM","n":"摩根大通","m":"us","s":"金融","p":"mgdt","q":"mogendatong"},
 {"c":"BAC","n":"美国银行","m":"us","s":"金融","p":"mgyh","q":"meiguoyinhang"},
 {"c":"WFC","n":"富国银行","m":"us","s":"金融","p":"fgyh","q":"fuguoyinhang"},

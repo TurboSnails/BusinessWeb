@@ -1,0 +1,4601 @@
+{
+ "source": "Yahoo Finance via yfinance 1.8.0（uvx --python 3.12），抓取于 2026-12-05（迪拜时间下午），价格为 2026-12-04 美股收盘；季度财务为供应商汇总，以公司 10-Q/8-K 原件为准",
+ "retrievedAt": "2026-12-05",
+ "tickers": {
+  "NTRA": {
+   "info": {
+    "shortName": "Natera, Inc.",
+    "longName": "Natera, Inc.",
+    "currentPrice": 306.53,
+    "regularMarketPrice": 306.53,
+    "regularMarketTime": 1796418000,
+    "marketCap": 44448239616,
+    "enterpriseValue": 43589885952,
+    "sharesOutstanding": 145004521,
+    "fiftyTwoWeekLow": 181.0,
+    "fiftyTwoWeekHigh": 437.408,
+    "totalRevenue": 2908875008,
+    "revenueGrowth": 0.341,
+    "grossMargins": 0.65142995,
+    "operatingMargins": -0.085360005,
+    "ebitdaMargins": -0.06044,
+    "profitMargins": -0.05662,
+    "trailingPE": null,
+    "forwardPE": -644.8783,
+    "priceToSalesTrailing12Months": 15.280216,
+    "enterpriseToRevenue": 14.985,
+    "totalCash": 1097195008,
+    "totalDebt": 238844000,
+    "freeCashflow": 84539376,
+    "operatingCashflow": 212783008,
+    "netIncomeToCommon": -164714000,
+    "trailingEps": -1.13,
+    "forwardEps": -0.47533,
+    "recommendationKey": "strong_buy",
+    "targetMeanPrice": 408.72726,
+    "numberOfAnalystOpinions": 22,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 6135,
+    "beta": 1.585,
+    "heldPercentInstitutions": 0.97779,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 793981000.0,
+     "Gross Profit": 513474000.0,
+     "Operating Income": -68322000.0,
+     "Net Income": -59912000.0,
+     "Research And Development": 242433000.0,
+     "EBITDA": -36744000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 752750000.0,
+     "Gross Profit": 485189000.0,
+     "Operating Income": -75792000.0,
+     "Net Income": -66969000.0,
+     "Research And Development": 228071000.0,
+     "EBITDA": -45152000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 696644000.0,
+     "Gross Profit": 450833000.0,
+     "Operating Income": -93516000.0,
+     "Net Income": -85091000.0,
+     "Research And Development": 210702000.0,
+     "EBITDA": -63690000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 665498000.0,
+     "Gross Profit": 445427000.0,
+     "Operating Income": -22785000.0,
+     "Net Income": 47258000.0,
+     "Research And Development": 175193000.0,
+     "EBITDA": 1761000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 592183000.0,
+     "Gross Profit": 384382000.0,
+     "Operating Income": -97576000.0,
+     "Net Income": -87544000.0,
+     "Research And Development": 173412000.0,
+     "EBITDA": -76000000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 2306113000.0,
+     "Gross Profit": 1493180000.0,
+     "Operating Income": -309911000.0,
+     "Net Income": -208160000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 1696911000.0,
+     "Gross Profit": 1023158000.0,
+     "Operating Income": -222294000.0,
+     "Net Income": -190426000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 1082571000.0,
+     "Gross Profit": 492740000.0,
+     "Operating Income": -446245000.0,
+     "Net Income": -434801000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 820222000.0,
+     "Gross Profit": 363966000.0,
+     "Operating Income": -541040000.0,
+     "Net Income": -547799000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 43931000.0,
+     "Free Cash Flow": 5252000.0,
+     "Capital Expenditure": -38679000.0,
+     "Stock Based Compensation": 106105000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 54793000.0,
+     "Free Cash Flow": -8636000.0,
+     "Capital Expenditure": -63429000.0,
+     "Stock Based Compensation": 103097000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 40171000.0,
+     "Free Cash Flow": 18034000.0,
+     "Capital Expenditure": -22137000.0,
+     "Stock Based Compensation": 95107000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 73888000.0,
+     "Free Cash Flow": 17317000.0,
+     "Capital Expenditure": -56571000.0,
+     "Stock Based Compensation": 92582000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 59387000.0,
+     "Free Cash Flow": 24482000.0,
+     "Capital Expenditure": -34905000.0,
+     "Stock Based Compensation": 90637000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 782590440,
+     "low": 753100000,
+     "high": 796000000,
+     "numberOfAnalysts": 20,
+     "yearAgoRevenue": 665498000,
+     "growth": 0.1759,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 850676000,
+     "low": 818700000,
+     "high": 883800000,
+     "numberOfAnalysts": 17,
+     "yearAgoRevenue": 696644000,
+     "growth": 0.2211,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 3021055670,
+     "low": 2905600000,
+     "high": 3040000000,
+     "numberOfAnalysts": 21,
+     "yearAgoRevenue": 2306113000,
+     "growth": 0.31,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 3682500350,
+     "low": 3536600000,
+     "high": 3856700000,
+     "numberOfAnalysts": 21,
+     "yearAgoRevenue": 3021055670,
+     "growth": 0.2189,
+     "currency": "USD"
+    }
+   }
+  },
+  "TEM": {
+   "info": {
+    "shortName": "Tempus AI, Inc.",
+    "longName": "Tempus AI, Inc.",
+    "currentPrice": 63.09,
+    "regularMarketPrice": 63.09,
+    "regularMarketTime": 1796418001,
+    "marketCap": 12615540736,
+    "enterpriseValue": 12302277632,
+    "sharesOutstanding": 194917240,
+    "fiftyTwoWeekLow": 40.77,
+    "fiftyTwoWeekHigh": 89.09,
+    "totalRevenue": 1509350016,
+    "revenueGrowth": 0.231,
+    "grossMargins": 0.64462,
+    "operatingMargins": -0.18472,
+    "ebitdaMargins": -0.13255,
+    "profitMargins": -0.12541,
+    "trailingPE": null,
+    "forwardPE": -1513.3126,
+    "priceToSalesTrailing12Months": 8.35826,
+    "enterpriseToRevenue": 8.151,
+    "totalCash": 637353024,
+    "totalDebt": 1431911040,
+    "freeCashflow": 41290500,
+    "operatingCashflow": -108374000,
+    "netIncomeToCommon": -189294000,
+    "trailingEps": -1.06,
+    "forwardEps": -0.04169,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 89.55556,
+    "numberOfAnalystOpinions": 18,
+    "industry": "Health Information Services",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 3800,
+    "beta": 3.698,
+    "heldPercentInstitutions": 0.52516,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 411537000.0,
+     "Gross Profit": 266701000.0,
+     "Operating Income": -56864000.0,
+     "Net Income": -14851000.0,
+     "Research And Development": 91708000.0,
+     "EBITDA": 20484000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 382486000.0,
+     "Gross Profit": 246498000.0,
+     "Operating Income": -75913000.0,
+     "Net Income": 5642000.0,
+     "Research And Development": 96566000.0,
+     "EBITDA": 45084000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 348116000.0,
+     "Gross Profit": 222041000.0,
+     "Operating Income": -84711000.0,
+     "Net Income": -125919000.0,
+     "Research And Development": 94158000.0,
+     "EBITDA": -82379000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 367211000.0,
+     "Gross Profit": 237713000.0,
+     "Operating Income": -61413000.0,
+     "Net Income": -54166000.0,
+     "Research And Development": 90618000.0,
+     "EBITDA": -14815000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 334206000.0,
+     "Gross Profit": 209942000.0,
+     "Operating Income": -60996000.0,
+     "Net Income": -79982000.0,
+     "Research And Development": 83047000.0,
+     "EBITDA": -38794000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 1271789000.0,
+     "Gross Profit": 797897000.0,
+     "Operating Income": -252872000.0,
+     "Net Income": -245028000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 693398000.0,
+     "Gross Profit": 381113000.0,
+     "Operating Income": -691082000.0,
+     "Net Income": -705809000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 531822000.0,
+     "Gross Profit": 286175000.0,
+     "Operating Income": -196083000.0,
+     "Net Income": -214118000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 320668000.0,
+     "Gross Profit": 130186000.0,
+     "Operating Income": -265442000.0,
+     "Net Income": -289811000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 9216000.0,
+     "Free Cash Flow": -5542000.0,
+     "Capital Expenditure": -14758000.0,
+     "Stock Based Compensation": 48074000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": -7525000.0,
+     "Free Cash Flow": -18617000.0,
+     "Capital Expenditure": -11092000.0,
+     "Stock Based Compensation": 54121000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -73277000.0,
+     "Free Cash Flow": -83344000.0,
+     "Capital Expenditure": -10067000.0,
+     "Stock Based Compensation": 52706000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": -36788000.0,
+     "Free Cash Flow": -43124000.0,
+     "Capital Expenditure": -6336000.0,
+     "Stock Based Compensation": 45339000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": -119842000.0,
+     "Free Cash Flow": -127888000.0,
+     "Capital Expenditure": -8046000.0,
+     "Stock Based Compensation": 33979000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 458899300,
+     "low": 448200000,
+     "high": 462024000,
+     "numberOfAnalysts": 19,
+     "yearAgoRevenue": 367211000,
+     "growth": 0.2497,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 437396920,
+     "low": 420000000,
+     "high": 455900000,
+     "numberOfAnalysts": 17,
+     "yearAgoRevenue": 348116000,
+     "growth": 0.2565,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 1601083300,
+     "low": 1590300000,
+     "high": 1604163000,
+     "numberOfAnalysts": 20,
+     "yearAgoRevenue": 1271789000,
+     "growth": 0.2589,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 1987592600,
+     "low": 1937557090,
+     "high": 2072800000,
+     "numberOfAnalysts": 19,
+     "yearAgoRevenue": 1601083300,
+     "growth": 0.24139999,
+     "currency": "USD"
+    }
+   }
+  },
+  "GH": {
+   "info": {
+    "shortName": "Guardant Health, Inc.",
+    "longName": "Guardant Health, Inc.",
+    "currentPrice": 164.36,
+    "regularMarketPrice": 164.36,
+    "regularMarketTime": 1796418001,
+    "marketCap": 22235600896,
+    "enterpriseValue": 22900189184,
+    "sharesOutstanding": 135285975,
+    "fiftyTwoWeekLow": 74.55,
+    "fiftyTwoWeekHigh": 191.05,
+    "totalRevenue": 1278883968,
+    "revenueGrowth": 0.361,
+    "grossMargins": 0.65190005,
+    "operatingMargins": -0.39403,
+    "ebitdaMargins": -0.36336,
+    "profitMargins": -0.37929,
+    "trailingPE": null,
+    "forwardPE": -516.36816,
+    "priceToSalesTrailing12Months": 17.386723,
+    "enterpriseToRevenue": 17.906,
+    "totalCash": 1026848000,
+    "totalDebt": 1691433984,
+    "freeCashflow": -60536124,
+    "operatingCashflow": -173480992,
+    "netIncomeToCommon": -485072992,
+    "trailingEps": -3.68,
+    "forwardEps": -0.3183,
+    "recommendationKey": "strong_buy",
+    "targetMeanPrice": 200.76,
+    "numberOfAnalystOpinions": 25,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 2490,
+    "beta": 1.679,
+    "heldPercentInstitutions": 1.00456,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 360975000.0,
+     "Gross Profit": 236153000.0,
+     "Operating Income": -132765000.0,
+     "Net Income": -124362000.0,
+     "Research And Development": 100838000.0,
+     "EBITDA": -112496000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 334978000.0,
+     "Gross Profit": 219029000.0,
+     "Operating Income": -129118000.0,
+     "Net Income": -120142000.0,
+     "Research And Development": 96533000.0,
+     "EBITDA": -109050000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 301665000.0,
+     "Gross Profit": 196746000.0,
+     "Operating Income": -121350000.0,
+     "Net Income": -112075000.0,
+     "Research And Development": 91038000.0,
+     "EBITDA": -100914000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 281266000.0,
+     "Gross Profit": 181774000.0,
+     "Operating Income": -120805000.0,
+     "Net Income": -128494000.0,
+     "Research And Development": 98264000.0,
+     "EBITDA": -118991000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 265196000.0,
+     "Gross Profit": 171609000.0,
+     "Operating Income": -98989000.0,
+     "Net Income": -92725000.0,
+     "Research And Development": 89957000.0,
+     "EBITDA": -82238000.0
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 982021000.0,
+     "Gross Profit": 633014000.0,
+     "Operating Income": -437248000.0,
+     "Net Income": -416277000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 739016000.0,
+     "Gross Profit": 449217000.0,
+     "Operating Income": -443594000.0,
+     "Net Income": -436373000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 563948000.0,
+     "Gross Profit": 336896000.0,
+     "Operating Income": -564725000.0,
+     "Net Income": -479449000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 449538000.0,
+     "Gross Profit": 293213000.0,
+     "Operating Income": -544378000.0,
+     "Net Income": -654588000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": -23707000.0,
+     "Free Cash Flow": -37187000.0,
+     "Capital Expenditure": -13480000.0,
+     "Stock Based Compensation": 62435000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": -57778000.0,
+     "Free Cash Flow": -69537000.0,
+     "Capital Expenditure": -11759000.0,
+     "Stock Based Compensation": 57725000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -65623000.0,
+     "Free Cash Flow": -71203000.0,
+     "Capital Expenditure": -5580000.0,
+     "Stock Based Compensation": 47608000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": -26373000.0,
+     "Free Cash Flow": -54221000.0,
+     "Capital Expenditure": -27848000.0,
+     "Stock Based Compensation": 43190000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": -35413000.0,
+     "Free Cash Flow": -45763000.0,
+     "Capital Expenditure": -10350000.0,
+     "Stock Based Compensation": 42808000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 370497530,
+     "low": 362400000,
+     "high": 380400000,
+     "numberOfAnalysts": 21,
+     "yearAgoRevenue": 281266000,
+     "growth": 0.3172,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 393301290,
+     "low": 380000000,
+     "high": 410871900,
+     "numberOfAnalysts": 17,
+     "yearAgoRevenue": 301665000,
+     "growth": 0.3038,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 1367568220,
+     "low": 1358024850,
+     "high": 1373000000,
+     "numberOfAnalysts": 24,
+     "yearAgoRevenue": 982021000,
+     "growth": 0.39259997,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 1822885000,
+     "low": 1747704000,
+     "high": 1983000000,
+     "numberOfAnalysts": 25,
+     "yearAgoRevenue": 1367568220,
+     "growth": 0.33290002,
+     "currency": "USD"
+    }
+   }
+  },
+  "CAI": {
+   "info": {
+    "shortName": "Caris Life Sciences, Inc.",
+    "longName": "Caris Life Sciences, Inc.",
+    "currentPrice": 17.71,
+    "regularMarketPrice": 17.71,
+    "regularMarketTime": 1796418000,
+    "marketCap": 5078953472,
+    "enterpriseValue": 4774593536,
+    "sharesOutstanding": 286784504,
+    "fiftyTwoWeekLow": 14.19,
+    "fiftyTwoWeekHigh": 36.5,
+    "totalRevenue": 1048129024,
+    "revenueGrowth": 0.27,
+    "grossMargins": 0.69268,
+    "operatingMargins": 0.13351,
+    "ebitdaMargins": 0.15498,
+    "profitMargins": 0.09165,
+    "trailingPE": 10.668674,
+    "forwardPE": 65.345726,
+    "priceToSalesTrailing12Months": 4.845733,
+    "enterpriseToRevenue": 4.555,
+    "totalCash": 767379968,
+    "totalDebt": 463020000,
+    "freeCashflow": -25855876,
+    "operatingCashflow": 83887000,
+    "netIncomeToCommon": 96060000,
+    "trailingEps": 1.66,
+    "forwardEps": 0.27102,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 34.23077,
+    "numberOfAnalystOpinions": 13,
+    "industry": "Biotechnology",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 1846,
+    "beta": null,
+    "heldPercentInstitutions": 0.58326,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 275358000.0,
+     "Gross Profit": 182285000.0,
+     "Operating Income": 19316000.0,
+     "Net Income": 15250000.0,
+     "Research And Development": 33838000.0,
+     "EBITDA": 32729000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 263712000.0,
+     "Gross Profit": 179596000.0,
+     "Operating Income": 26926000.0,
+     "Net Income": -637000.0,
+     "Research And Development": 32358000.0,
+     "EBITDA": 15152000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 216174000.0,
+     "Gross Profit": 141348000.0,
+     "Operating Income": 5282000.0,
+     "Net Income": -510000.0,
+     "Research And Development": 31315000.0,
+     "EBITDA": 17230000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 292886000.0,
+     "Gross Profit": 220914000.0,
+     "Operating Income": 88411000.0,
+     "Net Income": 81957000.0,
+     "Research And Development": 31845000.0,
+     "EBITDA": 97604000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 216833000.0,
+     "Gross Profit": 147506000.0,
+     "Operating Income": 32642000.0,
+     "Net Income": 24325000.0,
+     "Research And Development": 21624000.0,
+     "EBITDA": 42702000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    },
+    "2025-03-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 812033000.0,
+     "Gross Profit": 539168000.0,
+     "Operating Income": 45113000.0,
+     "Net Income": -68088000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 412260000.0,
+     "Gross Profit": 178782000.0,
+     "Operating Income": -257122000.0,
+     "Net Income": -281890000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 306128000.0,
+     "Gross Profit": 89310000.0,
+     "Operating Income": -319551000.0,
+     "Net Income": -341415000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 258485000.0,
+     "Gross Profit": 80022000.0,
+     "Operating Income": -315756000.0,
+     "Net Income": -320827000.0
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": -22246000.0,
+     "Free Cash Flow": -39716000.0,
+     "Capital Expenditure": -17470000.0,
+     "Stock Based Compensation": 18498000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 28477000.0,
+     "Free Cash Flow": 6402000.0,
+     "Capital Expenditure": -22075000.0,
+     "Stock Based Compensation": 22219000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 32876000.0,
+     "Free Cash Flow": 22534000.0,
+     "Capital Expenditure": -10342000.0,
+     "Stock Based Compensation": 15872000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 44780000.0,
+     "Free Cash Flow": 39690000.0,
+     "Capital Expenditure": -5090000.0,
+     "Stock Based Compensation": 13367000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 62425000.0,
+     "Free Cash Flow": 55330000.0,
+     "Capital Expenditure": -7095000.0,
+     "Stock Based Compensation": 13655000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 289247620,
+     "low": 286000000,
+     "high": 294195000,
+     "numberOfAnalysts": 13,
+     "yearAgoRevenue": 292886000,
+     "growth": -0.0124,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 273881910,
+     "low": 259400000,
+     "high": 283300000,
+     "numberOfAnalysts": 11,
+     "yearAgoRevenue": 216174000,
+     "growth": 0.26700002,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 1045655860,
+     "low": 1041000000,
+     "high": 1063732280,
+     "numberOfAnalysts": 14,
+     "yearAgoRevenue": 812033000,
+     "growth": 0.2877,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 1253118680,
+     "low": 1192489000,
+     "high": 1308000000,
+     "numberOfAnalysts": 14,
+     "yearAgoRevenue": 1045655860,
+     "growth": 0.1984,
+     "currency": "USD"
+    }
+   }
+  },
+  "BLLN": {
+   "info": {
+    "shortName": "BillionToOne, Inc.",
+    "longName": "BillionToOne, Inc.",
+    "currentPrice": 104.52,
+    "regularMarketPrice": 104.52,
+    "regularMarketTime": 1796418001,
+    "marketCap": 4993426944,
+    "enterpriseValue": 4572363264,
+    "sharesOutstanding": 43272198,
+    "fiftyTwoWeekLow": 61.96,
+    "fiftyTwoWeekHigh": 150.44,
+    "totalRevenue": 436870016,
+    "revenueGrowth": 0.472,
+    "grossMargins": 0.71406,
+    "operatingMargins": 0.102299996,
+    "ebitdaMargins": 0.11882,
+    "profitMargins": 0.105170004,
+    "trailingPE": 112.38709,
+    "forwardPE": 64.122696,
+    "priceToSalesTrailing12Months": 11.430006,
+    "enterpriseToRevenue": 10.466,
+    "totalCash": 561512000,
+    "totalDebt": 140448000,
+    "freeCashflow": 11879625,
+    "operatingCashflow": 47905000,
+    "netIncomeToCommon": 45946000,
+    "trailingEps": 0.93,
+    "forwardEps": 1.63,
+    "recommendationKey": "strong_buy",
+    "targetMeanPrice": 129.7143,
+    "numberOfAnalystOpinions": 7,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 713,
+    "beta": null,
+    "heldPercentInstitutions": 0.52079,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 122981000.0,
+     "Gross Profit": 87145000.0,
+     "Operating Income": 11023000.0,
+     "Net Income": 17391000.0,
+     "Research And Development": 20216000.0,
+     "EBITDA": 20984000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 109448000.0,
+     "Gross Profit": 77107000.0,
+     "Operating Income": 5503000.0,
+     "Net Income": 8054000.0,
+     "Research And Development": 17315000.0,
+     "EBITDA": 10922000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 108388000.0,
+     "Gross Profit": 79096000.0,
+     "Operating Income": 17834000.0,
+     "Net Income": 17970000.0,
+     "Research And Development": 14692000.0,
+     "EBITDA": 21509000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 96053000.0,
+     "Gross Profit": 68604000.0,
+     "Operating Income": 10332000.0,
+     "Net Income": 5977000.0,
+     "Research And Development": 14250000.0,
+     "EBITDA": 9260000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 83523000.0,
+     "Gross Profit": 58416000.0,
+     "Operating Income": 9633000.0,
+     "Net Income": 5711000.0,
+     "Research And Development": 12953000.0,
+     "EBITDA": 8554000.0
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 305112000.0,
+     "Gross Profit": 208458000.0,
+     "Operating Income": 16023000.0,
+     "Net Income": 7454000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    },
+    "2023-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 12547000.0,
+     "Free Cash Flow": 8601000.0,
+     "Capital Expenditure": -3946000.0,
+     "Stock Based Compensation": 9704000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 9136000.0,
+     "Free Cash Flow": 5087000.0,
+     "Capital Expenditure": -4049000.0,
+     "Stock Based Compensation": 8216000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 15430000.0,
+     "Free Cash Flow": 10959000.0,
+     "Capital Expenditure": -4471000.0,
+     "Stock Based Compensation": 6510000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 10792000.0,
+     "Free Cash Flow": 9214000.0,
+     "Capital Expenditure": -1578000.0,
+     "Stock Based Compensation": 6334000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 9996000.0,
+     "Free Cash Flow": 7873000.0,
+     "Capital Expenditure": -2123000.0,
+     "Stock Based Compensation": 4475000.0
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 122798570,
+     "low": 120500000,
+     "high": 125190000,
+     "numberOfAnalysts": 7,
+     "yearAgoRevenue": 96053000,
+     "growth": 0.2784,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 131211670,
+     "low": 128000000,
+     "high": 134200000,
+     "numberOfAnalysts": 6,
+     "yearAgoRevenue": 108388000,
+     "growth": 0.21059999,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 462722610,
+     "low": 457400000,
+     "high": 466000000,
+     "numberOfAnalysts": 6,
+     "yearAgoRevenue": 305112000,
+     "growth": 0.5166,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 578705650,
+     "low": 553000000,
+     "high": 592545230,
+     "numberOfAnalysts": 8,
+     "yearAgoRevenue": 462722610,
+     "growth": 0.2507,
+     "currency": "USD"
+    }
+   }
+  },
+  "VCYT": {
+   "info": {
+    "shortName": "Veracyte, Inc.",
+    "longName": "Veracyte, Inc.",
+    "currentPrice": 30.16,
+    "regularMarketPrice": 30.16,
+    "regularMarketTime": 1796418000,
+    "marketCap": 2433775616,
+    "enterpriseValue": 2103979648,
+    "sharesOutstanding": 80695480,
+    "fiftyTwoWeekLow": 21.91,
+    "fiftyTwoWeekHigh": 60.91,
+    "totalRevenue": 581782016,
+    "revenueGrowth": 0.151,
+    "grossMargins": 0.74158996,
+    "operatingMargins": 0.15022,
+    "ebitdaMargins": 0.18726,
+    "profitMargins": 0.21804,
+    "trailingPE": 19.842106,
+    "forwardPE": 19.817074,
+    "priceToSalesTrailing12Months": 4.183312,
+    "enterpriseToRevenue": 3.616,
+    "totalCash": 370532000,
+    "totalDebt": 40736000,
+    "freeCashflow": 110915752,
+    "operatingCashflow": 173882000,
+    "netIncomeToCommon": 126849000,
+    "trailingEps": 1.52,
+    "forwardEps": 1.52192,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 39.3,
+    "numberOfAnalystOpinions": 10,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 755,
+    "beta": 2.093,
+    "heldPercentInstitutions": 1.19039,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 151754000.0,
+     "Gross Profit": 107104000.0,
+     "Operating Income": 16569000.0,
+     "Net Income": 31503000.0,
+     "Research And Development": 32159000.0,
+     "EBITDA": 27101000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 150321000.0,
+     "Gross Profit": 108549000.0,
+     "Operating Income": 22980000.0,
+     "Net Income": 25490000.0,
+     "Research And Development": 29442000.0,
+     "EBITDA": 31361000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 139071000.0,
+     "Gross Profit": 101159000.0,
+     "Operating Income": 22646000.0,
+     "Net Income": 28707000.0,
+     "Research And Development": 27098000.0,
+     "EBITDA": 35404000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 140636000.0,
+     "Gross Profit": 101973000.0,
+     "Operating Income": 39908000.0,
+     "Net Income": 41149000.0,
+     "Research And Development": 20849000.0,
+     "EBITDA": 45932000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 131872000.0,
+     "Gross Profit": 91282000.0,
+     "Operating Income": 22946000.0,
+     "Net Income": 19137000.0,
+     "Research And Development": 15981000.0,
+     "EBITDA": 24156000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    },
+    "2025-03-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 517145000.0,
+     "Gross Profit": 362532000.0,
+     "Operating Income": 78282000.0,
+     "Net Income": 66353000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 445764000.0,
+     "Gross Profit": 298145000.0,
+     "Operating Income": 19510000.0,
+     "Net Income": 24138000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 361051000.0,
+     "Gross Profit": 229684000.0,
+     "Operating Income": -17446000.0,
+     "Net Income": -74404000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 296536000.0,
+     "Gross Profit": 175681000.0,
+     "Operating Income": -35340000.0,
+     "Net Income": -36560000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 40258000.0,
+     "Free Cash Flow": 37924000.0,
+     "Capital Expenditure": -2334000.0,
+     "Stock Based Compensation": 13959000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 45826000.0,
+     "Free Cash Flow": 42967000.0,
+     "Capital Expenditure": -2859000.0,
+     "Stock Based Compensation": 14086000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 35215000.0,
+     "Free Cash Flow": 32253000.0,
+     "Capital Expenditure": -2962000.0,
+     "Stock Based Compensation": 12761000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 52583000.0,
+     "Free Cash Flow": 48803000.0,
+     "Capital Expenditure": -3780000.0,
+     "Stock Based Compensation": 10901000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 44757000.0,
+     "Free Cash Flow": 41965000.0,
+     "Capital Expenditure": -2792000.0,
+     "Stock Based Compensation": 10757000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 149500200,
+     "low": 148300000,
+     "high": 150800000,
+     "numberOfAnalysts": 12,
+     "yearAgoRevenue": 140636000,
+     "growth": 0.063,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 146689500,
+     "low": 144573500,
+     "high": 148200000,
+     "numberOfAnalysts": 9,
+     "yearAgoRevenue": 139071000,
+     "growth": 0.0548,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 590645040,
+     "low": 589500000,
+     "high": 591900000,
+     "numberOfAnalysts": 12,
+     "yearAgoRevenue": 517145000,
+     "growth": 0.1421,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 625581600,
+     "low": 614000000,
+     "high": 631846800,
+     "numberOfAnalysts": 12,
+     "yearAgoRevenue": 590645040,
+     "growth": 0.0591,
+     "currency": "USD"
+    }
+   }
+  },
+  "ADPT": {
+   "info": {
+    "shortName": "Adaptive Biotechnologies Corpor",
+    "longName": "Adaptive Biotechnologies Corporation",
+    "currentPrice": 31.01,
+    "regularMarketPrice": 31.01,
+    "regularMarketTime": 1796418001,
+    "marketCap": 5019795968,
+    "enterpriseValue": 5137491456,
+    "sharesOutstanding": 161876694,
+    "fiftyTwoWeekLow": 12.0,
+    "fiftyTwoWeekHigh": 32.21,
+    "totalRevenue": 298009984,
+    "revenueGrowth": -0.107,
+    "grossMargins": 0.46241,
+    "operatingMargins": -0.16176,
+    "ebitdaMargins": -0.11031,
+    "profitMargins": -0.23665,
+    "trailingPE": null,
+    "forwardPE": -664.4525,
+    "priceToSalesTrailing12Months": 16.844389,
+    "enterpriseToRevenue": 17.239,
+    "totalCash": 298953984,
+    "totalDebt": 408971008,
+    "freeCashflow": 14434250,
+    "operatingCashflow": -4277000,
+    "netIncomeToCommon": -70524000,
+    "trailingEps": -0.45,
+    "forwardEps": -0.04667,
+    "recommendationKey": "none",
+    "targetMeanPrice": 33.85714,
+    "numberOfAnalystOpinions": 7,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 624,
+    "beta": 2.075,
+    "heldPercentInstitutions": 1.06788,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 83902000.0,
+     "Gross Profit": 63969000.0,
+     "Operating Income": -457000.0,
+     "Net Income": 2876000.0,
+     "Research And Development": 18638000.0,
+     "EBITDA": 6915000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 71553000.0,
+     "Gross Profit": 51388000.0,
+     "Operating Income": -15770000.0,
+     "Net Income": -39788000.0,
+     "Research And Development": 19153000.0,
+     "EBITDA": -33552000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 70874000.0,
+     "Gross Profit": 52166000.0,
+     "Operating Income": -19206000.0,
+     "Net Income": -20033000.0,
+     "Research And Development": 23623000.0,
+     "EBITDA": -13289000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 71681000.0,
+     "Gross Profit": 53457000.0,
+     "Operating Income": -12773000.0,
+     "Net Income": -13579000.0,
+     "Research And Development": 21763000.0,
+     "EBITDA": -6430000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 93973000.0,
+     "Gross Profit": 75816000.0,
+     "Operating Income": 10290000.0,
+     "Net Income": 9546000.0,
+     "Research And Development": 23669000.0,
+     "EBITDA": 16921000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 276976000.0,
+     "Gross Profit": 205617000.0,
+     "Operating Income": -57123000.0,
+     "Net Income": -59499000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 178957000.0,
+     "Gross Profit": 106877000.0,
+     "Operating Income": -155344000.0,
+     "Net Income": -159492000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 170276000.0,
+     "Gross Profit": 94723000.0,
+     "Operating Income": -201606000.0,
+     "Net Income": -225250000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 185308000.0,
+     "Gross Profit": 127399000.0,
+     "Operating Income": -200186000.0,
+     "Net Income": -200191000.0
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 9605000.0,
+     "Free Cash Flow": 7676000.0,
+     "Capital Expenditure": -1929000.0,
+     "Stock Based Compensation": 10386000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": -6400000.0,
+     "Free Cash Flow": -7584000.0,
+     "Capital Expenditure": -1184000.0,
+     "Stock Based Compensation": 11119000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -9537000.0,
+     "Free Cash Flow": -10333000.0,
+     "Capital Expenditure": -796000.0,
+     "Stock Based Compensation": 11928000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 2055000.0,
+     "Free Cash Flow": 1419000.0,
+     "Capital Expenditure": -636000.0,
+     "Stock Based Compensation": 12720000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": -7127000.0,
+     "Free Cash Flow": -7536000.0,
+     "Capital Expenditure": -409000.0,
+     "Stock Based Compensation": 13257000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 80552000,
+     "low": 77987000,
+     "high": 83000000,
+     "numberOfAnalysts": 8,
+     "yearAgoRevenue": 71681000,
+     "growth": 0.1238,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 80557380,
+     "low": 77714000,
+     "high": 82800000,
+     "numberOfAnalysts": 8,
+     "yearAgoRevenue": 70874000,
+     "growth": 0.1366,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 306956950,
+     "low": 304316000,
+     "high": 309681590,
+     "numberOfAnalysts": 8,
+     "yearAgoRevenue": 276976000,
+     "growth": 0.1082,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 374331870,
+     "low": 360000000,
+     "high": 388812000,
+     "numberOfAnalysts": 8,
+     "yearAgoRevenue": 306956950,
+     "growth": 0.2195,
+     "currency": "USD"
+    }
+   }
+  },
+  "GRAL": {
+   "info": {
+    "shortName": "GRAIL, Inc.",
+    "longName": "GRAIL, Inc.",
+    "currentPrice": 108.08,
+    "regularMarketPrice": 108.08,
+    "regularMarketTime": 1796418001,
+    "marketCap": 4859511808,
+    "enterpriseValue": 4156683520,
+    "sharesOutstanding": 44962171,
+    "fiftyTwoWeekLow": 41.5,
+    "fiftyTwoWeekHigh": 166.475,
+    "totalRevenue": 166604000,
+    "revenueGrowth": 0.037,
+    "grossMargins": 0.46679002,
+    "operatingMargins": -3.32038,
+    "ebitdaMargins": -2.39084,
+    "profitMargins": -2.43798,
+    "trailingPE": null,
+    "forwardPE": -13.27301,
+    "priceToSalesTrailing12Months": 29.168037,
+    "enterpriseToRevenue": 24.949,
+    "totalCash": 788675968,
+    "totalDebt": 85848000,
+    "freeCashflow": -112636128,
+    "operatingCashflow": -306244000,
+    "netIncomeToCommon": -406177984,
+    "trailingEps": -9.22,
+    "forwardEps": -8.14284,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 139.44444,
+    "numberOfAnalystOpinions": 9,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 910,
+    "beta": 3.156,
+    "heldPercentInstitutions": 0.85713995,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 37535000.0,
+     "Gross Profit": -18111000.0,
+     "Operating Income": -144619000.0,
+     "Net Income": -103568000.0,
+     "Research And Development": 44073000.0,
+     "EBITDA": -106144000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 44687000.0,
+     "Gross Profit": -12566000.0,
+     "Operating Income": -148360000.0,
+     "Net Income": -110247000.0,
+     "Research And Development": 47429000.0,
+     "EBITDA": -109672000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 40785000.0,
+     "Gross Profit": -14307000.0,
+     "Operating Income": -135765000.0,
+     "Net Income": -93187000.0,
+     "Research And Development": 48021000.0,
+     "EBITDA": -96971000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 43597000.0,
+     "Gross Profit": -11136000.0,
+     "Operating Income": -124411000.0,
+     "Net Income": -99176000.0,
+     "Research And Development": 46896000.0,
+     "EBITDA": -85503000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 36194000.0,
+     "Gross Profit": -13733000.0,
+     "Operating Income": -125291000.0,
+     "Net Income": -88977000.0,
+     "Research And Development": 48647000.0,
+     "EBITDA": -86309000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 147172000.0,
+     "Gross Profit": -62573000.0,
+     "Operating Income": -534163000.0,
+     "Net Income": -408351000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 125595000.0,
+     "Gross Profit": -78022000.0,
+     "Operating Income": -768222000.0,
+     "Net Income": -2027005000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 93105000.0,
+     "Gross Profit": -95611000.0,
+     "Operating Income": -796916000.0,
+     "Net Income": -1465685000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 55550000.0,
+     "Gross Profit": -116447000.0,
+     "Operating Income": -742459000.0,
+     "Net Income": -5399098000.0
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": -74740000.0,
+     "Free Cash Flow": -79471000.0,
+     "Capital Expenditure": -4731000.0,
+     "Stock Based Compensation": 14109000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": -80730000.0,
+     "Free Cash Flow": -81162000.0,
+     "Capital Expenditure": -432000.0,
+     "Stock Based Compensation": 19557000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -86989000.0,
+     "Free Cash Flow": -87492000.0,
+     "Capital Expenditure": -503000.0,
+     "Stock Based Compensation": 16793000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": -63785000.0,
+     "Free Cash Flow": -63879000.0,
+     "Capital Expenditure": -94000.0,
+     "Stock Based Compensation": 13765000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": -63245000.0,
+     "Free Cash Flow": -63629000.0,
+     "Capital Expenditure": -384000.0,
+     "Stock Based Compensation": 14139000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 45269360,
+     "low": 43581000,
+     "high": 47000000,
+     "numberOfAnalysts": 9,
+     "yearAgoRevenue": 43597000,
+     "growth": 0.038399998,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 45784880,
+     "low": 44100000,
+     "high": 47200000,
+     "numberOfAnalysts": 8,
+     "yearAgoRevenue": 40785000,
+     "growth": 0.122600004,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 168273250,
+     "low": 166588000,
+     "high": 170000000,
+     "numberOfAnalysts": 9,
+     "yearAgoRevenue": 147172000,
+     "growth": 0.1434,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 211327700,
+     "low": 197800000,
+     "high": 250200000,
+     "numberOfAnalysts": 10,
+     "yearAgoRevenue": 168273250,
+     "growth": 0.2559,
+     "currency": "USD"
+    }
+   }
+  },
+  "IOVA": {
+   "info": {
+    "shortName": "Iovance Biotherapeutics, Inc.",
+    "longName": "Iovance Biotherapeutics, Inc.",
+    "currentPrice": 7.16,
+    "regularMarketPrice": 7.16,
+    "regularMarketTime": 1796418001,
+    "marketCap": 3312610816,
+    "enterpriseValue": 2981502976,
+    "sharesOutstanding": 462655151,
+    "fiftyTwoWeekLow": 2.08,
+    "fiftyTwoWeekHigh": 15.37,
+    "totalRevenue": 378983008,
+    "revenueGrowth": 0.801,
+    "grossMargins": 0.53235,
+    "operatingMargins": -0.60788,
+    "ebitdaMargins": -0.50902003,
+    "profitMargins": -0.58191,
+    "trailingPE": null,
+    "forwardPE": -56.104057,
+    "priceToSalesTrailing12Months": 8.740789,
+    "enterpriseToRevenue": 7.867,
+    "totalCash": 376320000,
+    "totalDebt": 45210000,
+    "freeCashflow": -139863008,
+    "operatingCashflow": -189950000,
+    "netIncomeToCommon": -220535008,
+    "trailingEps": -0.49,
+    "forwardEps": -0.12762,
+    "recommendationKey": "none",
+    "targetMeanPrice": 14.1,
+    "numberOfAnalystOpinions": 10,
+    "industry": "Biotechnology",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 975,
+    "beta": 0.889,
+    "heldPercentInstitutions": 0.6739,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 121469000.0,
+     "Gross Profit": 73441000.0,
+     "Operating Income": -23968000.0,
+     "Net Income": -22271000.0,
+     "Research And Development": 49337000.0,
+     "EBITDA": -13553000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 99313000.0,
+     "Gross Profit": 55718000.0,
+     "Operating Income": -51905000.0,
+     "Net Income": -47315000.0,
+     "Research And Development": 58851000.0,
+     "EBITDA": -41503000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 71430000.0,
+     "Gross Profit": 28932000.0,
+     "Operating Income": -81043000.0,
+     "Net Income": -79045000.0,
+     "Research And Development": 62487000.0,
+     "EBITDA": -70628000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 86771000.0,
+     "Gross Profit": 43660000.0,
+     "Operating Income": -73460000.0,
+     "Net Income": -71904000.0,
+     "Research And Development": 71203000.0,
+     "EBITDA": -60816000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 67455000.0,
+     "Gross Profit": 28978000.0,
+     "Operating Income": -89758000.0,
+     "Net Income": -91253000.0,
+     "Research And Development": 75174000.0,
+     "EBITDA": -78240000.0
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 263502000.0,
+     "Gross Profit": 90318000.0,
+     "Operating Income": -398213000.0,
+     "Net Income": -390978000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 164070000.0,
+     "Gross Profit": 70822000.0,
+     "Operating Income": -395278000.0,
+     "Net Income": -372177000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 1189000.0,
+     "Gross Profit": 156000.0,
+     "Operating Income": -460559000.0,
+     "Net Income": -444037000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 0.0,
+     "Gross Profit": 0.0,
+     "Operating Income": -398878000.0,
+     "Net Income": -395893000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": -4470000.0,
+     "Free Cash Flow": -9306000.0,
+     "Capital Expenditure": -4836000.0,
+     "Stock Based Compensation": 11833000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": -60841000.0,
+     "Free Cash Flow": -66282000.0,
+     "Capital Expenditure": -5441000.0,
+     "Stock Based Compensation": 11733000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -72074000.0,
+     "Free Cash Flow": -78682000.0,
+     "Capital Expenditure": -6608000.0,
+     "Stock Based Compensation": 11269000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": -52565000.0,
+     "Free Cash Flow": -61885000.0,
+     "Capital Expenditure": -9320000.0,
+     "Stock Based Compensation": 11817000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": -78702000.0,
+     "Free Cash Flow": -89546000.0,
+     "Capital Expenditure": -10844000.0,
+     "Stock Based Compensation": 11900000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 128145830,
+     "low": 124200000,
+     "high": 134862000,
+     "numberOfAnalysts": 9,
+     "yearAgoRevenue": 86771000,
+     "growth": 0.4768,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 133896830,
+     "low": 124931000,
+     "high": 145214000,
+     "numberOfAnalysts": 6,
+     "yearAgoRevenue": 71430000,
+     "growth": 0.8745,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 418647440,
+     "low": 414860970,
+     "high": 422722000,
+     "numberOfAnalysts": 9,
+     "yearAgoRevenue": 263502000,
+     "growth": 0.5888,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 594399660,
+     "low": 564400000,
+     "high": 622186000,
+     "numberOfAnalysts": 9,
+     "yearAgoRevenue": 418647440,
+     "growth": 0.41979998,
+     "currency": "USD"
+    }
+   }
+  },
+  "PSNL": {
+   "info": {
+    "shortName": "Personalis, Inc.",
+    "longName": "Personalis, Inc.",
+    "currentPrice": 15.27,
+    "regularMarketPrice": 15.27,
+    "regularMarketTime": 1796072401,
+    "marketCap": 1655326336,
+    "enterpriseValue": 1501924224,
+    "sharesOutstanding": 108403814,
+    "fiftyTwoWeekLow": 4.955,
+    "fiftyTwoWeekHigh": 18.89,
+    "totalRevenue": 80770000,
+    "revenueGrowth": 0.766,
+    "grossMargins": 0.16707,
+    "operatingMargins": -1.56662,
+    "ebitdaMargins": -1.44621,
+    "profitMargins": -1.47738,
+    "trailingPE": null,
+    "forwardPE": -14.315581,
+    "priceToSalesTrailing12Months": 20.494322,
+    "enterpriseToRevenue": 18.595,
+    "totalCash": 190602000,
+    "totalDebt": 37200000,
+    "freeCashflow": -59346624,
+    "operatingCashflow": -97566000,
+    "netIncomeToCommon": -119328000,
+    "trailingEps": -1.16,
+    "forwardEps": -1.06667,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 15.16667,
+    "numberOfAnalystOpinions": 3,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 259,
+    "beta": 2.36,
+    "heldPercentInstitutions": 0.68671,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 25596000.0,
+     "Gross Profit": 6570000.0,
+     "Operating Income": -35518000.0,
+     "Net Income": -33801000.0,
+     "Research And Development": 16074000.0,
+     "EBITDA": -31283000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 22357000.0,
+     "Gross Profit": 4743000.0,
+     "Operating Income": -33591000.0,
+     "Net Income": -31683000.0,
+     "Research And Development": 16336000.0,
+     "EBITDA": -29227000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 15472000.0,
+     "Gross Profit": 281000.0,
+     "Operating Income": -32161000.0,
+     "Net Income": -30032000.0,
+     "Research And Development": 14539000.0,
+     "EBITDA": -27598000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 17345000.0,
+     "Gross Profit": 1900000.0,
+     "Operating Income": -25266000.0,
+     "Net Income": -23812000.0,
+     "Research And Development": 13072000.0,
+     "EBITDA": -21276000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 14495000.0,
+     "Gross Profit": 1914000.0,
+     "Operating Income": -23291000.0,
+     "Net Income": -21652000.0,
+     "Research And Development": 12171000.0,
+     "EBITDA": -19119000.0
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 69648000.0,
+     "Gross Profit": 15777000.0,
+     "Operating Income": -88057000.0,
+     "Net Income": -81270000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 84614000.0,
+     "Gross Profit": 26825000.0,
+     "Operating Income": -68267000.0,
+     "Net Income": -81284000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 73481000.0,
+     "Gross Profit": 18208000.0,
+     "Operating Income": -96294000.0,
+     "Net Income": -108296000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 65047000.0,
+     "Gross Profit": 13350000.0,
+     "Operating Income": -115531000.0,
+     "Net Income": -113315000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": -27072000.0,
+     "Free Cash Flow": -30145000.0,
+     "Capital Expenditure": -3073000.0,
+     "Stock Based Compensation": 3911000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": -25770000.0,
+     "Free Cash Flow": -29552000.0,
+     "Capital Expenditure": -3782000.0,
+     "Stock Based Compensation": 3981000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -22478000.0,
+     "Free Cash Flow": -25670000.0,
+     "Capital Expenditure": -3192000.0,
+     "Stock Based Compensation": 2553000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": -22246000.0,
+     "Free Cash Flow": -22323000.0,
+     "Capital Expenditure": -77000.0,
+     "Stock Based Compensation": 2298000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": -21804000.0,
+     "Free Cash Flow": -23430000.0,
+     "Capital Expenditure": -1626000.0,
+     "Stock Based Compensation": 2082000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 25200000,
+     "low": 23700000,
+     "high": 26700000,
+     "numberOfAnalysts": 2,
+     "yearAgoRevenue": 17345000,
+     "growth": 0.45290002,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 19600000,
+     "low": 19600000,
+     "high": 19600000,
+     "numberOfAnalysts": 1,
+     "yearAgoRevenue": 15472000,
+     "growth": 0.26680002,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 88650000,
+     "low": 87100000,
+     "high": 90200000,
+     "numberOfAnalysts": 2,
+     "yearAgoRevenue": 69648000,
+     "growth": 0.2728,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 106066670,
+     "low": 103600000,
+     "high": 108000000,
+     "numberOfAnalysts": 3,
+     "yearAgoRevenue": 88650000,
+     "growth": 0.1965,
+     "currency": "USD"
+    }
+   }
+  },
+  "ILMN": {
+   "info": {
+    "shortName": "Illumina, Inc.",
+    "longName": "Illumina, Inc.",
+    "currentPrice": 210.75,
+    "regularMarketPrice": 210.75,
+    "regularMarketTime": 1796418000,
+    "marketCap": 31865399296,
+    "enterpriseValue": 32841400320,
+    "sharesOutstanding": 151200000,
+    "fiftyTwoWeekLow": 112.65,
+    "fiftyTwoWeekHigh": 309.35,
+    "totalRevenue": 4538999808,
+    "revenueGrowth": 0.042,
+    "grossMargins": 0.6768,
+    "operatingMargins": 0.19057,
+    "ebitdaMargins": 0.2516,
+    "profitMargins": 0.19718,
+    "trailingPE": 36.273666,
+    "forwardPE": 34.08716,
+    "priceToSalesTrailing12Months": 7.020357,
+    "enterpriseToRevenue": 7.235,
+    "totalCash": 1336999936,
+    "totalDebt": 2312999936,
+    "freeCashflow": 859000000,
+    "operatingCashflow": 1230000000,
+    "netIncomeToCommon": 895000000,
+    "trailingEps": 5.81,
+    "forwardEps": 6.18268,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 257.45,
+    "numberOfAnalystOpinions": 20,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 8600,
+    "beta": 1.465,
+    "heldPercentInstitutions": 1.1241001,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790467200
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 1129000000.0,
+     "Gross Profit": 830000000.0,
+     "Operating Income": 305000000.0,
+     "Net Income": 220000000.0,
+     "Research And Development": 244000000.0,
+     "EBITDA": 360000000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    },
+    "2026-03-31": {
+     "Total Revenue": 1091000000.0,
+     "Gross Profit": 721000000.0,
+     "Operating Income": 209000000.0,
+     "Net Income": 134000000.0,
+     "Research And Development": 240000000.0,
+     "EBITDA": 250000000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 1159000000.0,
+     "Gross Profit": 759000000.0,
+     "Operating Income": 211000000.0,
+     "Net Income": 334000000.0,
+     "Research And Development": 239000000.0,
+     "EBITDA": 469000000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 1084000000.0,
+     "Gross Profit": 733000000.0,
+     "Operating Income": 227000000.0,
+     "Net Income": 150000000.0,
+     "Research And Development": 229000000.0,
+     "EBITDA": 312000000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": 1059000000.0,
+     "Gross Profit": 695000000.0,
+     "Operating Income": 214000000.0,
+     "Net Income": 235000000.0,
+     "Research And Development": 247000000.0,
+     "EBITDA": 399000000.0
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 4343000000.0,
+     "Gross Profit": 2870000000.0,
+     "Operating Income": 817000000.0,
+     "Net Income": 850000000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 4372000000.0,
+     "Gross Profit": 2861000000.0,
+     "Operating Income": 600000000.0,
+     "Net Income": -1223000000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 4504000000.0,
+     "Gross Profit": 2744000000.0,
+     "Operating Income": -222000000.0,
+     "Net Income": -1161000000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 4584000000.0,
+     "Gross Profit": 2972000000.0,
+     "Operating Income": 354000000.0,
+     "Net Income": -4404000000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 419000000.0,
+     "Free Cash Flow": 379000000.0,
+     "Capital Expenditure": -40000000.0,
+     "Stock Based Compensation": 74000000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 289000000.0,
+     "Free Cash Flow": 251000000.0,
+     "Capital Expenditure": -38000000.0,
+     "Stock Based Compensation": 60000000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 321000000.0,
+     "Free Cash Flow": 266000000.0,
+     "Capital Expenditure": -55000000.0,
+     "Stock Based Compensation": 63000000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 284000000.0,
+     "Free Cash Flow": 253000000.0,
+     "Capital Expenditure": -31000000.0,
+     "Stock Based Compensation": 70000000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": 234000000.0,
+     "Free Cash Flow": 197000000.0,
+     "Capital Expenditure": -37000000.0,
+     "Stock Based Compensation": 69000000.0
+    },
+    "2025-03-31": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 1227637610,
+     "low": 1220499380,
+     "high": 1234000000,
+     "numberOfAnalysts": 17,
+     "yearAgoRevenue": 1159000000,
+     "growth": 0.0592,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 1162626220,
+     "low": 1136300000,
+     "high": 1188000000,
+     "numberOfAnalysts": 9,
+     "yearAgoRevenue": 1091000000,
+     "growth": 0.0657,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 4630172860,
+     "low": 4599499380,
+     "high": 4653000000,
+     "numberOfAnalysts": 19,
+     "yearAgoRevenue": 4343000000,
+     "growth": 0.0661,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 4958897350,
+     "low": 4916000000,
+     "high": 5044690950,
+     "numberOfAnalysts": 16,
+     "yearAgoRevenue": 4630172860,
+     "growth": 0.071,
+     "currency": "USD"
+    }
+   }
+  },
+  "MRNA": {
+   "info": {
+    "shortName": "Moderna, Inc.",
+    "longName": "Moderna, Inc.",
+    "currentPrice": 253.34,
+    "regularMarketPrice": 253.34,
+    "regularMarketTime": 1796418000,
+    "marketCap": 102506676224,
+    "enterpriseValue": 101564678144,
+    "sharesOutstanding": 404620975,
+    "fiftyTwoWeekLow": 25.38,
+    "fiftyTwoWeekHigh": 280.8,
+    "totalRevenue": 2524999936,
+    "revenueGrowth": 0.292,
+    "grossMargins": -0.4202,
+    "operatingMargins": -0.80792,
+    "ebitdaMargins": -0.70614,
+    "profitMargins": -1.10455,
+    "trailingPE": null,
+    "forwardPE": -62.521748,
+    "priceToSalesTrailing12Months": 40.596706,
+    "enterpriseToRevenue": 40.224,
+    "totalCash": 5170999808,
+    "totalDebt": 4228999936,
+    "freeCashflow": -584499968,
+    "operatingCashflow": -1784999936,
+    "netIncomeToCommon": -2788999936,
+    "trailingEps": -7.25,
+    "forwardEps": -4.05203,
+    "recommendationKey": "hold",
+    "targetMeanPrice": 166.36842,
+    "numberOfAnalystOpinions": 19,
+    "industry": "Biotechnology",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 4700,
+    "beta": 1.123,
+    "heldPercentInstitutions": 0.78290004,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 1312000000.0,
+     "Gross Profit": 994000000.0,
+     "Operating Income": 130000000.0,
+     "Net Income": 162000000.0,
+     "Research And Development": 583000000.0,
+     "EBITDA": 257000000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 143000000.0,
+     "Gross Profit": 50000000.0,
+     "Operating Income": -815000000.0,
+     "Net Income": -782000000.0,
+     "Research And Development": 651000000.0,
+     "EBITDA": -687000000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 389000000.0,
+     "Gross Profit": -566000000.0,
+     "Operating Income": -1388000000.0,
+     "Net Income": -1343000000.0,
+     "Research And Development": 649000000.0,
+     "EBITDA": -1258000000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 676000000.0,
+     "Gross Profit": 224000000.0,
+     "Operating Income": -857000000.0,
+     "Net Income": -826000000.0,
+     "Research And Development": 775000000.0,
+     "EBITDA": -724000000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 1002000000.0,
+     "Gross Profit": 795000000.0,
+     "Operating Income": -260000000.0,
+     "Net Income": -200000000.0,
+     "Research And Development": 801000000.0,
+     "EBITDA": -135000000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    },
+    "2025-03-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 1922000000.0,
+     "Gross Profit": 1054000000.0,
+     "Operating Income": -3074000000.0,
+     "Net Income": -2822000000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 3199000000.0,
+     "Gross Profit": 1735000000.0,
+     "Operating Income": -3945000000.0,
+     "Net Income": -3561000000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 6754000000.0,
+     "Gross Profit": 2061000000.0,
+     "Operating Income": -4239000000.0,
+     "Net Income": -4714000000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 18875000000.0,
+     "Gross Profit": 13459000000.0,
+     "Operating Income": 9420000000.0,
+     "Net Income": 8362000000.0
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": -1559000000.0,
+     "Free Cash Flow": -1680000000.0,
+     "Capital Expenditure": -121000000.0,
+     "Stock Based Compensation": 127000000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": -526000000.0,
+     "Free Cash Flow": -563000000.0,
+     "Capital Expenditure": -37000000.0,
+     "Stock Based Compensation": 120000000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -630000000.0,
+     "Free Cash Flow": -692000000.0,
+     "Capital Expenditure": -62000000.0,
+     "Stock Based Compensation": 104000000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 930000000.0,
+     "Free Cash Flow": 891000000.0,
+     "Capital Expenditure": -39000000.0,
+     "Stock Based Compensation": 113000000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": -847000000.0,
+     "Free Cash Flow": -880000000.0,
+     "Capital Expenditure": -33000000.0,
+     "Stock Based Compensation": 125000000.0
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 597684730,
+     "low": 280700000,
+     "high": 1325393460,
+     "numberOfAnalysts": 12,
+     "yearAgoRevenue": 678000000,
+     "growth": -0.1185,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 281411400,
+     "low": 77000000,
+     "high": 462000000,
+     "numberOfAnalysts": 5,
+     "yearAgoRevenue": 389000000,
+     "growth": -0.2766,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 2412661570,
+     "low": 2127700000,
+     "high": 3172393460,
+     "numberOfAnalysts": 19,
+     "yearAgoRevenue": 1944000000,
+     "growth": 0.24110001,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 2695619520,
+     "low": 2097000000,
+     "high": 3530000000,
+     "numberOfAnalysts": 21,
+     "yearAgoRevenue": 2412661570,
+     "growth": 0.1173,
+     "currency": "USD"
+    }
+   }
+  },
+  "BNTX": {
+   "info": {
+    "shortName": "BioNTech SE",
+    "longName": "BioNTech SE",
+    "currentPrice": 97.9,
+    "regularMarketPrice": 97.9,
+    "regularMarketTime": 1796418001,
+    "marketCap": 24272168960,
+    "enterpriseValue": 10934868992,
+    "sharesOutstanding": 247928180,
+    "fiftyTwoWeekLow": 79.52,
+    "fiftyTwoWeekHigh": 124.0,
+    "totalRevenue": 2420300032,
+    "revenueGrowth": -0.151,
+    "grossMargins": 0.76734,
+    "operatingMargins": -0.55448,
+    "ebitdaMargins": -0.41991,
+    "profitMargins": -0.60868,
+    "trailingPE": null,
+    "forwardPE": -18.439518,
+    "priceToSalesTrailing12Months": 10.028579,
+    "enterpriseToRevenue": 4.518,
+    "totalCash": 13697099776,
+    "totalDebt": 359800000,
+    "freeCashflow": -1591712512,
+    "operatingCashflow": -230800000,
+    "netIncomeToCommon": -1473200000,
+    "trailingEps": -6.83,
+    "forwardEps": -5.3092494,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 112.25065,
+    "numberOfAnalystOpinions": 20,
+    "industry": "Biotechnology",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 7807,
+    "beta": 1.294,
+    "heldPercentInstitutions": 0.21082,
+    "financialCurrency": "EUR",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 1289200000.0,
+     "Gross Profit": 1185900000.0,
+     "Operating Income": 138100000.0,
+     "Net Income": 184500000.0,
+     "Research And Development": 748100000.0,
+     "EBITDA": 557800000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 105600000.0,
+     "Gross Profit": 8600000.0,
+     "Operating Income": -938700000.0,
+     "Net Income": -820800000.0,
+     "Research And Development": 551000000.0,
+     "EBITDA": -589100000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 118100000.0,
+     "Gross Profit": 46700000.0,
+     "Operating Income": -677500000.0,
+     "Net Income": -531900000.0,
+     "Research And Development": 557000000.0,
+     "EBITDA": -435600000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 907400000.0,
+     "Gross Profit": 574100000.0,
+     "Operating Income": -280500000.0,
+     "Net Income": -305000000.0,
+     "Research And Development": 505400000.0,
+     "EBITDA": -511600000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 1518900000.0,
+     "Gross Profit": 1370600000.0,
+     "Operating Income": 653900000.0,
+     "Net Income": -28700000.0,
+     "Research And Development": 564800000.0,
+     "EBITDA": 778100000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    },
+    "2025-03-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 2869900000.0,
+     "Gross Profit": 2228100000.0,
+     "Operating Income": -640700000.0,
+     "Net Income": -1136100000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 2751100000.0,
+     "Gross Profit": 2209800000.0,
+     "Operating Income": -709400000.0,
+     "Net Income": -665300000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 3819000000.0,
+     "Gross Profit": 3219200000.0,
+     "Operating Income": 875600000.0,
+     "Net Income": 930300000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 17310600000.0,
+     "Gross Profit": 14315600000.0,
+     "Operating Income": 12303800000.0,
+     "Net Income": 9434400000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": -129800000.0,
+     "Free Cash Flow": -178300000.0,
+     "Capital Expenditure": -48500000.0,
+     "Stock Based Compensation": 20000000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 10500000.0,
+     "Free Cash Flow": -44900000.0,
+     "Capital Expenditure": -55400000.0,
+     "Stock Based Compensation": 20900000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -421000000.0,
+     "Free Cash Flow": -499900000.0,
+     "Capital Expenditure": -78900000.0,
+     "Stock Based Compensation": 22800000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 309500000.0,
+     "Free Cash Flow": 247400000.0,
+     "Capital Expenditure": -62100000.0,
+     "Stock Based Compensation": 24100000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 780700000.0,
+     "Free Cash Flow": 742100000.0,
+     "Capital Expenditure": -38600000.0,
+     "Stock Based Compensation": 27900000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 363737060,
+     "low": 278500000,
+     "high": 574300000,
+     "numberOfAnalysts": 10,
+     "yearAgoRevenue": 907400000,
+     "growth": -0.5991,
+     "currency": "EUR"
+    },
+    "+1q": {
+     "avg": 153600000,
+     "low": 153600000,
+     "high": 153600000,
+     "numberOfAnalysts": 1,
+     "yearAgoRevenue": 118100000,
+     "growth": 0.3006,
+     "currency": "EUR"
+    },
+    "0y": {
+     "avg": 1854119310,
+     "low": 1791400000,
+     "high": 2087200000,
+     "numberOfAnalysts": 16,
+     "yearAgoRevenue": 2869900000,
+     "growth": -0.3539,
+     "currency": "EUR"
+    },
+    "+1y": {
+     "avg": 1846717330,
+     "low": 1301100000,
+     "high": 2152800000,
+     "numberOfAnalysts": 17,
+     "yearAgoRevenue": 1854119310,
+     "growth": -0.004,
+     "currency": "EUR"
+    }
+   }
+  },
+  "MRK": {
+   "info": {
+    "shortName": "Merck & Company, Inc.",
+    "longName": "Merck & Co., Inc.",
+    "currentPrice": 144.56,
+    "regularMarketPrice": 144.56,
+    "regularMarketTime": 1796418122,
+    "marketCap": 356375920640,
+    "enterpriseValue": 400681926656,
+    "sharesOutstanding": 2465245688,
+    "fiftyTwoWeekLow": 96.06,
+    "fiftyTwoWeekHigh": 156.92,
+    "totalRevenue": 67377999872,
+    "revenueGrowth": 0.047,
+    "grossMargins": 0.75198,
+    "operatingMargins": 0.35161,
+    "ebitdaMargins": 0.43771,
+    "profitMargins": 0.03641,
+    "trailingPE": 144.56,
+    "forwardPE": 16.141241,
+    "priceToSalesTrailing12Months": 5.289203,
+    "enterpriseToRevenue": 5.947,
+    "totalCash": 9649999872,
+    "totalDebt": 53902999552,
+    "freeCashflow": 14024250368,
+    "operatingCashflow": 18702999552,
+    "netIncomeToCommon": 2452999936,
+    "trailingEps": 1.0,
+    "forwardEps": 8.95594,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 161.56346,
+    "numberOfAnalystOpinions": 26,
+    "industry": "Drug Manufacturers - General",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 73000,
+    "beta": 0.14,
+    "heldPercentInstitutions": 0.82391,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 18085000000.0,
+     "Gross Profit": 13193000000.0,
+     "Operating Income": 5770000000.0,
+     "Net Income": 5065000000.0,
+     "Research And Development": 4537000000.0,
+     "EBITDA": 7888000000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 16607000000.0,
+     "Gross Profit": 12212000000.0,
+     "Operating Income": -433000000.0,
+     "Net Income": -1335000000.0,
+     "Research And Development": 9741000000.0,
+     "EBITDA": 1425000000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 16286000000.0,
+     "Gross Profit": 12091000000.0,
+     "Operating Income": -3201000000.0,
+     "Net Income": -4240000000.0,
+     "Research And Development": 12592000000.0,
+     "EBITDA": -1543000000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 16400000000.0,
+     "Gross Profit": 10849000000.0,
+     "Operating Income": 4065000000.0,
+     "Net Income": 2963000000.0,
+     "Research And Development": 3886000000.0,
+     "EBITDA": 6297000000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 17276000000.0,
+     "Gross Profit": 13421000000.0,
+     "Operating Income": 6554000000.0,
+     "Net Income": 5785000000.0,
+     "Research And Development": 4234000000.0,
+     "EBITDA": 8226000000.0
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 65011000000.0,
+     "Gross Profit": 48629000000.0,
+     "Operating Income": 22107000000.0,
+     "Net Income": 18254000000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 64168000000.0,
+     "Gross Profit": 48975000000.0,
+     "Operating Income": 20221000000.0,
+     "Net Income": 17117000000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 60115000000.0,
+     "Gross Profit": 43989000000.0,
+     "Operating Income": 2954000000.0,
+     "Net Income": 365000000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 59283000000.0,
+     "Gross Profit": 41872000000.0,
+     "Operating Income": 18282000000.0,
+     "Net Income": 14519000000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 6558000000.0,
+     "Free Cash Flow": 5518000000.0,
+     "Capital Expenditure": -1040000000.0,
+     "Stock Based Compensation": 369000000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 5370000000.0,
+     "Free Cash Flow": 4477000000.0,
+     "Capital Expenditure": -893000000.0,
+     "Stock Based Compensation": 298000000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 3918000000.0,
+     "Free Cash Flow": 2927000000.0,
+     "Capital Expenditure": -991000000.0,
+     "Stock Based Compensation": 185000000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 2857000000.0,
+     "Free Cash Flow": 1824000000.0,
+     "Capital Expenditure": -1033000000.0,
+     "Stock Based Compensation": 205000000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 7822000000.0,
+     "Free Cash Flow": 6835000000.0,
+     "Capital Expenditure": -987000000.0,
+     "Stock Based Compensation": 204000000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 16283245050,
+     "low": 15917698780,
+     "high": 16760000000,
+     "numberOfAnalysts": 17,
+     "yearAgoRevenue": 16400000000,
+     "growth": -0.0070999996,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 16446697420,
+     "low": 16144690000,
+     "high": 16824591970,
+     "numberOfAnalysts": 7,
+     "yearAgoRevenue": 16286000000,
+     "growth": 0.0099,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 67236897520,
+     "low": 66838000000,
+     "high": 67742000000,
+     "numberOfAnalysts": 25,
+     "yearAgoRevenue": 65011000000,
+     "growth": 0.0342,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 69422694430,
+     "low": 67600000000,
+     "high": 72027198140,
+     "numberOfAnalysts": 24,
+     "yearAgoRevenue": 67236897520,
+     "growth": 0.0325,
+     "currency": "USD"
+    }
+   }
+  },
+  "NEO": {
+   "info": {
+    "shortName": "NeoGenomics, Inc.",
+    "longName": "NeoGenomics, Inc.",
+    "currentPrice": 17.73,
+    "regularMarketPrice": 17.73,
+    "regularMarketTime": 1796418000,
+    "marketCap": 2294075136,
+    "enterpriseValue": 2603935232,
+    "sharesOutstanding": 129389465,
+    "fiftyTwoWeekLow": 7.07,
+    "fiftyTwoWeekHigh": 20.15,
+    "totalRevenue": 787752000,
+    "revenueGrowth": 0.114,
+    "grossMargins": 0.4477,
+    "operatingMargins": -0.05475,
+    "ebitdaMargins": 0.028900001,
+    "profitMargins": -0.040999997,
+    "trailingPE": null,
+    "forwardPE": 57.701694,
+    "priceToSalesTrailing12Months": 2.9121795,
+    "enterpriseToRevenue": 3.306,
+    "totalCash": 139280992,
+    "totalDebt": 449140992,
+    "freeCashflow": 4801875,
+    "operatingCashflow": 4280000,
+    "netIncomeToCommon": -32295000,
+    "trailingEps": -0.24,
+    "forwardEps": 0.30727,
+    "recommendationKey": "strong_buy",
+    "targetMeanPrice": 24.0,
+    "numberOfAnalystOpinions": 11,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 2500,
+    "beta": 1.834,
+    "heldPercentInstitutions": 1.12321,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 209254000.0,
+     "Gross Profit": 96588000.0,
+     "Operating Income": -7941000.0,
+     "Net Income": -7546000.0,
+     "Research And Development": 9855000.0,
+     "EBITDA": 9435000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 201656000.0,
+     "Gross Profit": 91878000.0,
+     "Operating Income": -9771000.0,
+     "Net Income": 2238000.0,
+     "Research And Development": 10761000.0,
+     "EBITDA": 18817000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 186672000.0,
+     "Gross Profit": 80864000.0,
+     "Operating Income": -18241000.0,
+     "Net Income": -17106000.0,
+     "Research And Development": 9534000.0,
+     "EBITDA": -567000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 190170000.0,
+     "Gross Profit": 83343000.0,
+     "Operating Income": -12788000.0,
+     "Net Income": -9881000.0,
+     "Research And Development": 9179000.0,
+     "EBITDA": 4588000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 187797000.0,
+     "Gross Profit": 80446000.0,
+     "Operating Income": -19928000.0,
+     "Net Income": -27129000.0,
+     "Research And Development": 8694000.0,
+     "EBITDA": -9349000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    },
+    "2025-03-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 727332000.0,
+     "Gross Profit": 314293000.0,
+     "Operating Income": -88128000.0,
+     "Net Income": -108025000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 660566000.0,
+     "Gross Profit": 290100000.0,
+     "Operating Income": -85448000.0,
+     "Net Income": -78726000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 591643000.0,
+     "Gross Profit": 244604000.0,
+     "Operating Income": -96648000.0,
+     "Net Income": -87968000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 509728000.0,
+     "Gross Profit": 187896000.0,
+     "Operating Income": -153107000.0,
+     "Net Income": -144250000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": -8885000.0,
+     "Free Cash Flow": -20658000.0,
+     "Capital Expenditure": -11773000.0,
+     "Stock Based Compensation": 8837000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 19959000.0,
+     "Free Cash Flow": 11740000.0,
+     "Capital Expenditure": -8219000.0,
+     "Stock Based Compensation": 8216000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -8137000.0,
+     "Free Cash Flow": -13137000.0,
+     "Capital Expenditure": -5000000.0,
+     "Stock Based Compensation": 9636000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 1343000.0,
+     "Free Cash Flow": -6528000.0,
+     "Capital Expenditure": -7871000.0,
+     "Stock Based Compensation": 8042000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 8884000.0,
+     "Free Cash Flow": 570000.0,
+     "Capital Expenditure": -8314000.0,
+     "Stock Based Compensation": 10306000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 210576480,
+     "low": 209700000,
+     "high": 211200000,
+     "numberOfAnalysts": 11,
+     "yearAgoRevenue": 190170000,
+     "growth": 0.1073,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 206595670,
+     "low": 203139000,
+     "high": 209030000,
+     "numberOfAnalysts": 9,
+     "yearAgoRevenue": 186672000,
+     "growth": 0.1067,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 808207270,
+     "low": 807300000,
+     "high": 808800000,
+     "numberOfAnalysts": 12,
+     "yearAgoRevenue": 727332000,
+     "growth": 0.1112,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 888323920,
+     "low": 881635000,
+     "high": 892900000,
+     "numberOfAnalysts": 12,
+     "yearAgoRevenue": 808207270,
+     "growth": 0.0991,
+     "currency": "USD"
+    }
+   }
+  },
+  "QGEN": {
+   "info": {
+    "shortName": "Qiagen N.V.",
+    "longName": "Qiagen N.V.",
+    "currentPrice": 49.2,
+    "regularMarketPrice": 49.2,
+    "regularMarketTime": 1796418002,
+    "marketCap": 10159629312,
+    "enterpriseValue": 10975130624,
+    "sharesOutstanding": 206496521,
+    "fiftyTwoWeekLow": 32.53,
+    "fiftyTwoWeekHigh": 57.82,
+    "totalRevenue": 2115649024,
+    "revenueGrowth": 0.029,
+    "grossMargins": 0.66952,
+    "operatingMargins": 0.26705998,
+    "ebitdaMargins": 0.35509,
+    "profitMargins": 0.18195,
+    "trailingPE": 26.594595,
+    "forwardPE": 18.427242,
+    "priceToSalesTrailing12Months": 4.8021336,
+    "enterpriseToRevenue": 5.188,
+    "totalCash": 832856000,
+    "totalDebt": 1648333952,
+    "freeCashflow": 372880256,
+    "operatingCashflow": 635075968,
+    "netIncomeToCommon": 384932000,
+    "trailingEps": 1.85,
+    "forwardEps": 2.66996,
+    "recommendationKey": "hold",
+    "targetMeanPrice": 49.77455,
+    "numberOfAnalystOpinions": 11,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 5400,
+    "beta": 0.555,
+    "heldPercentInstitutions": 0.76838994,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 547869000.0,
+     "Gross Profit": 354000000.0,
+     "Operating Income": 151643000.0,
+     "Net Income": 105659000.0,
+     "Research And Development": 53945000.0,
+     "EBITDA": 195884000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 535040000.0,
+     "Gross Profit": 340386000.0,
+     "Operating Income": 140850000.0,
+     "Net Income": 103401000.0,
+     "Research And Development": 50429000.0,
+     "EBITDA": 192682000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 492320000.0,
+     "Gross Profit": 309603000.0,
+     "Operating Income": 116626000.0,
+     "Net Income": 68043000.0,
+     "Research And Development": 48261000.0,
+     "EBITDA": 148091000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 540420000.0,
+     "Gross Profit": 325269000.0,
+     "Operating Income": 121880000.0,
+     "Net Income": 107829000.0,
+     "Research And Development": 47235000.0,
+     "EBITDA": 168702000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 532583000.0,
+     "Gross Profit": 331259000.0,
+     "Operating Income": 137293000.0,
+     "Net Income": 130043000.0,
+     "Research And Development": 48748000.0,
+     "EBITDA": 193910000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    },
+    "2025-03-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 2089999000.0,
+     "Gross Profit": 1299495000.0,
+     "Operating Income": 520310000.0,
+     "Net Income": 424880000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 1978214000.0,
+     "Gross Profit": 967350000.0,
+     "Operating Income": 199899000.0,
+     "Net Income": 83591000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 1965311000.0,
+     "Gross Profit": 1233688000.0,
+     "Operating Income": 445247000.0,
+     "Net Income": 341303000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 2141518000.0,
+     "Gross Profit": 1384563000.0,
+     "Operating Income": 576228000.0,
+     "Net Income": 423211000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 145625000.0,
+     "Free Cash Flow": 105590000.0,
+     "Capital Expenditure": -40035000.0,
+     "Stock Based Compensation": 10016000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 200690000.0,
+     "Free Cash Flow": 157324000.0,
+     "Capital Expenditure": -43366000.0,
+     "Stock Based Compensation": 6967000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 100629000.0,
+     "Free Cash Flow": 52148000.0,
+     "Capital Expenditure": -48481000.0,
+     "Stock Based Compensation": 9651000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 188132000.0,
+     "Free Cash Flow": 116553000.0,
+     "Capital Expenditure": -71579000.0,
+     "Stock Based Compensation": 16595000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 165019000.0,
+     "Free Cash Flow": 114572000.0,
+     "Capital Expenditure": -50447000.0,
+     "Stock Based Compensation": 10709000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 569448930,
+     "low": 566348400,
+     "high": 571800000,
+     "numberOfAnalysts": 5,
+     "yearAgoRevenue": 540420000,
+     "growth": 0.0537,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 511148820,
+     "low": 505305000,
+     "high": 520000000,
+     "numberOfAnalysts": 4,
+     "yearAgoRevenue": 492320000,
+     "growth": 0.0382,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 2136670890,
+     "low": 2121000000,
+     "high": 2148000000,
+     "numberOfAnalysts": 14,
+     "yearAgoRevenue": 2089999000,
+     "growth": 0.0223,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 2245076620,
+     "low": 2207500000,
+     "high": 2282000000,
+     "numberOfAnalysts": 15,
+     "yearAgoRevenue": 2136670890,
+     "growth": 0.0507,
+     "currency": "USD"
+    }
+   }
+  },
+  "DGX": {
+   "info": {
+    "shortName": "Quest Diagnostics Incorporated",
+    "longName": "Quest Diagnostics Incorporated",
+    "currentPrice": 270.37,
+    "regularMarketPrice": 270.37,
+    "regularMarketTime": 1796418002,
+    "marketCap": 29745856512,
+    "enterpriseValue": 35744858112,
+    "sharesOutstanding": 110019073,
+    "fiftyTwoWeekLow": 171.18,
+    "fiftyTwoWeekHigh": 271.38,
+    "totalRevenue": 11841000448,
+    "revenueGrowth": 0.1,
+    "grossMargins": 0.33181,
+    "operatingMargins": 0.14923,
+    "ebitdaMargins": 0.19863,
+    "profitMargins": 0.09535,
+    "trailingPE": 27.420893,
+    "forwardPE": 22.567768,
+    "priceToSalesTrailing12Months": 2.5121067,
+    "enterpriseToRevenue": 3.019,
+    "totalCash": 797000000,
+    "totalDebt": 6397000192,
+    "freeCashflow": 872499968,
+    "operatingCashflow": 1951000064,
+    "netIncomeToCommon": 1124999936,
+    "trailingEps": 9.86,
+    "forwardEps": 11.98036,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 257.53333,
+    "numberOfAnalystOpinions": 15,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 60000,
+    "beta": 0.526,
+    "heldPercentInstitutions": 0.99466,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 3097000000.0,
+     "Gross Profit": 1042000000.0,
+     "Operating Income": 479000000.0,
+     "Net Income": 312000000.0,
+     "EBITDA": 630000000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 3043000000.0,
+     "Gross Profit": 1027000000.0,
+     "Operating Income": 459000000.0,
+     "Net Income": 320000000.0,
+     "EBITDA": 626000000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 2895000000.0,
+     "Gross Profit": 942000000.0,
+     "Operating Income": 404000000.0,
+     "Net Income": 252000000.0,
+     "EBITDA": 546000000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 2806000000.0,
+     "Gross Profit": 910000000.0,
+     "Operating Income": 386000000.0,
+     "Net Income": 245000000.0,
+     "EBITDA": 542000000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 2816000000.0,
+     "Gross Profit": 949000000.0,
+     "Operating Income": 386000000.0,
+     "Net Income": 245000000.0,
+     "EBITDA": 539000000.0
+    },
+    "2025-03-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 11035000000.0,
+     "Gross Profit": 3665000000.0,
+     "Operating Income": 1556000000.0,
+     "Net Income": 992000000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 9872000000.0,
+     "Gross Profit": 3244000000.0,
+     "Operating Income": 1346000000.0,
+     "Net Income": 871000000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 9252000000.0,
+     "Gross Profit": 3053000000.0,
+     "Operating Income": 1262000000.0,
+     "Net Income": 854000000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 9883000000.0,
+     "Gross Profit": 3433000000.0,
+     "Operating Income": 1428000000.0,
+     "Net Income": 946000000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 611000000.0,
+     "Free Cash Flow": 445000000.0,
+     "Capital Expenditure": -166000000.0,
+     "Stock Based Compensation": 20000000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 597000000.0,
+     "Free Cash Flow": 459000000.0,
+     "Capital Expenditure": -138000000.0,
+     "Stock Based Compensation": 23000000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 278000000.0,
+     "Free Cash Flow": 164000000.0,
+     "Capital Expenditure": -114000000.0,
+     "Stock Based Compensation": 20000000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 465000000.0,
+     "Free Cash Flow": 307000000.0,
+     "Capital Expenditure": -158000000.0,
+     "Stock Based Compensation": 25000000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 563000000.0,
+     "Free Cash Flow": 419000000.0,
+     "Capital Expenditure": -144000000.0,
+     "Stock Based Compensation": 20000000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 3047544910,
+     "low": 3028000000,
+     "high": 3066000000,
+     "numberOfAnalysts": 12,
+     "yearAgoRevenue": 2806000000,
+     "growth": 0.0861,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 3027842860,
+     "low": 3002500000,
+     "high": 3077000000,
+     "numberOfAnalysts": 7,
+     "yearAgoRevenue": 2895000000,
+     "growth": 0.045900002,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 12084030660,
+     "low": 12063000000,
+     "high": 12101000000,
+     "numberOfAnalysts": 15,
+     "yearAgoRevenue": 11035000000,
+     "growth": 0.0951,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 12621712570,
+     "low": 12492898000,
+     "high": 12857000000,
+     "numberOfAnalysts": 15,
+     "yearAgoRevenue": 12084030660,
+     "growth": 0.044499997,
+     "currency": "USD"
+    }
+   }
+  },
+  "LH": {
+   "info": {
+    "shortName": "Labcorp Holdings Inc.",
+    "longName": "Labcorp Holdings Inc.",
+    "currentPrice": 381.83,
+    "regularMarketPrice": 381.83,
+    "regularMarketTime": 1796418002,
+    "marketCap": 31004594176,
+    "enterpriseValue": 37606694912,
+    "sharesOutstanding": 81200000,
+    "fiftyTwoWeekLow": 245.0,
+    "fiftyTwoWeekHigh": 385.51,
+    "totalRevenue": 14594499584,
+    "revenueGrowth": 0.069,
+    "grossMargins": 0.28964,
+    "operatingMargins": 0.11175,
+    "ebitdaMargins": 0.16066,
+    "profitMargins": 0.06879,
+    "trailingPE": 30.4247,
+    "forwardPE": 19.482544,
+    "priceToSalesTrailing12Months": 2.1244028,
+    "enterpriseToRevenue": 2.577,
+    "totalCash": 261800000,
+    "totalDebt": 6847799808,
+    "freeCashflow": 1057137472,
+    "operatingCashflow": 1815000064,
+    "netIncomeToCommon": 1004000000,
+    "trailingEps": 12.55,
+    "forwardEps": 19.59857,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 391.0,
+    "numberOfAnalystOpinions": 16,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 71000,
+    "beta": 0.816,
+    "heldPercentInstitutions": 1.00515,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 3810000000.0,
+     "Gross Profit": 1108100000.0,
+     "Operating Income": 418000000.0,
+     "Net Income": 262800000.0,
+     "EBITDA": 570100000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 3731100000.0,
+     "Gross Profit": 1112000000.0,
+     "Operating Income": 456700000.0,
+     "Net Income": 298700000.0,
+     "EBITDA": 626500000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 3537600000.0,
+     "Gross Profit": 1013800000.0,
+     "Operating Income": 387200000.0,
+     "Net Income": 277800000.0,
+     "EBITDA": 548100000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 3515800000.0,
+     "Gross Profit": 993200000.0,
+     "Operating Income": 382000000.0,
+     "Net Income": 164700000.0,
+     "EBITDA": 418600000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 3563500000.0,
+     "Gross Profit": 1025100000.0,
+     "Operating Income": 402500000.0,
+     "Net Income": 261100000.0,
+     "EBITDA": 564000000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "EBITDA": null
+    },
+    "2025-03-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 13951700000.0,
+     "Gross Profit": 4012500000.0,
+     "Operating Income": 1516200000.0,
+     "Net Income": 876500000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 13008900000.0,
+     "Gross Profit": 3624400000.0,
+     "Operating Income": 1138000000.0,
+     "Net Income": 746000000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 12161600000.0,
+     "Gross Profit": 3364900000.0,
+     "Operating Income": 1123700000.0,
+     "Net Income": 418000000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 11863900000.0,
+     "Gross Profit": 3708900000.0,
+     "Operating Income": 1752200000.0,
+     "Net Income": 1279100000.0
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 563800000.0,
+     "Free Cash Flow": 412200000.0,
+     "Capital Expenditure": -151600000.0,
+     "Stock Based Compensation": 30800000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 445500000.0,
+     "Free Cash Flow": 313900000.0,
+     "Capital Expenditure": -131600000.0,
+     "Stock Based Compensation": 34900000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 191500000.0,
+     "Free Cash Flow": 70500000.0,
+     "Capital Expenditure": -121000000.0,
+     "Stock Based Compensation": 31700000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 614200000.0,
+     "Free Cash Flow": 490300000.0,
+     "Capital Expenditure": -123900000.0,
+     "Stock Based Compensation": 29700000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 387200000.0,
+     "Free Cash Flow": 280500000.0,
+     "Capital Expenditure": -106700000.0,
+     "Stock Based Compensation": 29200000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 3757988650,
+     "low": 3720500000,
+     "high": 3786584560,
+     "numberOfAnalysts": 11,
+     "yearAgoRevenue": 3515800000,
+     "growth": 0.0689,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 3730221000,
+     "low": 3688300000,
+     "high": 3764000000,
+     "numberOfAnalysts": 7,
+     "yearAgoRevenue": 3537600000,
+     "growth": 0.0544,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 14827065530,
+     "low": 14727820000,
+     "high": 14866787210,
+     "numberOfAnalysts": 16,
+     "yearAgoRevenue": 13951700000,
+     "growth": 0.0627,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 15622618850,
+     "low": 15316930000,
+     "high": 15937400000,
+     "numberOfAnalysts": 16,
+     "yearAgoRevenue": 14827065530,
+     "growth": 0.0537,
+     "currency": "USD"
+    }
+   }
+  },
+  "RXRX": {
+   "info": {
+    "shortName": "Recursion Pharmaceuticals, Inc.",
+    "longName": "Recursion Pharmaceuticals, Inc.",
+    "currentPrice": 3.21,
+    "regularMarketPrice": 3.21,
+    "regularMarketTime": 1796418001,
+    "marketCap": 2001010944,
+    "enterpriseValue": 1525857792,
+    "sharesOutstanding": 622759259,
+    "fiftyTwoWeekLow": 2.4,
+    "fiftyTwoWeekHigh": 5.24,
+    "totalRevenue": 68232000,
+    "revenueGrowth": 2.585,
+    "grossMargins": 0.0,
+    "operatingMargins": -7.34169,
+    "ebitdaMargins": 0.0,
+    "profitMargins": 0.0,
+    "trailingPE": null,
+    "forwardPE": -4.0417523,
+    "priceToSalesTrailing12Months": 29.326576,
+    "enterpriseToRevenue": 22.363,
+    "totalCash": 549852992,
+    "totalDebt": 74700000,
+    "freeCashflow": -203124496,
+    "operatingCashflow": -310527008,
+    "netIncomeToCommon": -475667008,
+    "trailingEps": -0.87,
+    "forwardEps": -0.79421,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 6.8,
+    "numberOfAnalystOpinions": 7,
+    "industry": "Biotechnology",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 600,
+    "beta": 1.218,
+    "heldPercentInstitutions": 0.68324,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 18055000.0,
+     "Gross Profit": 8010000.0,
+     "Operating Income": -123176000.0,
+     "Net Income": -119036000.0,
+     "Research And Development": 99122000.0,
+     "EBITDA": -102210000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 7303000.0,
+     "Gross Profit": -4188000.0,
+     "Operating Income": -134968000.0,
+     "Net Income": -131005000.0,
+     "Research And Development": 89614000.0,
+     "EBITDA": -112530000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 6301000.0,
+     "Gross Profit": -6189000.0,
+     "Operating Income": -128505000.0,
+     "Net Income": -117504000.0,
+     "Research And Development": 87896000.0,
+     "EBITDA": -102085000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 35351000.0,
+     "Gross Profit": 21076000.0,
+     "Operating Income": -108334000.0,
+     "Net Income": -108122000.0,
+     "Research And Development": 95940000.0,
+     "EBITDA": -88634000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 4983000.0,
+     "Gross Profit": -9704000.0,
+     "Operating Income": -172202000.0,
+     "Net Income": -162253000.0,
+     "Research And Development": 121062000.0,
+     "EBITDA": -140374000.0
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 74256000.0,
+     "Gross Profit": 3303000.0,
+     "Operating Income": -648132000.0,
+     "Net Income": -644759000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 58488000.0,
+     "Gross Profit": 13250000.0,
+     "Operating Income": -479004000.0,
+     "Net Income": -463661000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 43876000.0,
+     "Gross Profit": 1289000.0,
+     "Operating Income": -350060000.0,
+     "Net Income": -328066000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 39681000.0,
+     "Gross Profit": -8594000.0,
+     "Operating Income": -245727000.0,
+     "Net Income": -239476000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": -77406000.0,
+     "Free Cash Flow": -77813000.0,
+     "Capital Expenditure": -407000.0,
+     "Stock Based Compensation": 23028000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": -105947000.0,
+     "Free Cash Flow": -107906000.0,
+     "Capital Expenditure": -1959000.0,
+     "Stock Based Compensation": 19498000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -81101000.0,
+     "Free Cash Flow": -81439000.0,
+     "Capital Expenditure": -338000.0,
+     "Stock Based Compensation": 22215000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": -46073000.0,
+     "Free Cash Flow": -47317000.0,
+     "Capital Expenditure": -1244000.0,
+     "Stock Based Compensation": 23763000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": -117360000.0,
+     "Free Cash Flow": -117603000.0,
+     "Capital Expenditure": -243000.0,
+     "Stock Based Compensation": 25243000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 7584250,
+     "low": 2500000,
+     "high": 12306000,
+     "numberOfAnalysts": 8,
+     "yearAgoRevenue": 35537000,
+     "growth": -0.78660005,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 6424880,
+     "low": 2500000,
+     "high": 9049250,
+     "numberOfAnalysts": 6,
+     "yearAgoRevenue": 6472000,
+     "growth": -0.0073,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 40509940,
+     "low": 36200000,
+     "high": 45000000,
+     "numberOfAnalysts": 9,
+     "yearAgoRevenue": 74681000,
+     "growth": -0.4576,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 44429140,
+     "low": 10000000,
+     "high": 88082790,
+     "numberOfAnalysts": 9,
+     "yearAgoRevenue": 40509940,
+     "growth": 0.0967,
+     "currency": "USD"
+    }
+   }
+  },
+  "SDGR": {
+   "info": {
+    "shortName": "Schrodinger, Inc.",
+    "longName": "Schrödinger, Inc.",
+    "currentPrice": 25.47,
+    "regularMarketPrice": 25.47,
+    "regularMarketTime": 1796418000,
+    "marketCap": 1912231296,
+    "enterpriseValue": 1650500352,
+    "sharesOutstanding": 65913601,
+    "fiftyTwoWeekLow": 10.945,
+    "fiftyTwoWeekHigh": 34.0,
+    "totalRevenue": 269201984,
+    "revenueGrowth": 0.187,
+    "grossMargins": 0.58516,
+    "operatingMargins": -0.49638,
+    "ebitdaMargins": -0.47460997,
+    "profitMargins": -0.2201,
+    "trailingPE": null,
+    "forwardPE": -21.049585,
+    "priceToSalesTrailing12Months": 7.103333,
+    "enterpriseToRevenue": 6.131,
+    "totalCash": 366358016,
+    "totalDebt": 104627000,
+    "freeCashflow": -32955876,
+    "operatingCashflow": -112575000,
+    "netIncomeToCommon": -59251000,
+    "trailingEps": -0.84,
+    "forwardEps": -1.21,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 33.57143,
+    "numberOfAnalystOpinions": 7,
+    "industry": "Health Information Services",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 850,
+    "beta": 1.649,
+    "heldPercentInstitutions": 0.94671,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790726400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 64491000.0,
+     "Gross Profit": 38253000.0,
+     "Operating Income": -26129000.0,
+     "Net Income": -37711000.0,
+     "Research And Development": 34090000.0,
+     "EBITDA": -24668000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 58889000.0,
+     "Gross Profit": 32432000.0,
+     "Operating Income": -41547000.0,
+     "Net Income": 5975000.0,
+     "Research And Development": 40998000.0,
+     "EBITDA": -40059000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 58587000.0,
+     "Gross Profit": 29547000.0,
+     "Operating Income": -48794000.0,
+     "Net Income": -60026000.0,
+     "Research And Development": 43824000.0,
+     "EBITDA": -47318000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 87235000.0,
+     "Gross Profit": 57293000.0,
+     "Operating Income": -17157000.0,
+     "Net Income": 32511000.0,
+     "Research And Development": 41399000.0,
+     "EBITDA": -15720000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 54324000.0,
+     "Gross Profit": 28039000.0,
+     "Operating Income": -45947000.0,
+     "Net Income": -32795000.0,
+     "Research And Development": 42757000.0,
+     "EBITDA": -44482000.0
+    },
+    "2025-06-30": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    },
+    "2025-03-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null,
+     "Research And Development": null,
+     "EBITDA": null
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 255869000.0,
+     "Gross Profit": 142614000.0,
+     "Operating Income": -166896000.0,
+     "Net Income": -103265000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 207539000.0,
+     "Gross Profit": 132083000.0,
+     "Operating Income": -209296000.0,
+     "Net Income": -187123000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 216666000.0,
+     "Gross Profit": 140692000.0,
+     "Operating Income": -177448000.0,
+     "Net Income": 40720000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 180955000.0,
+     "Gross Profit": 101022000.0,
+     "Operating Income": -146817000.0,
+     "Net Income": -149186000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": -47578000.0,
+     "Free Cash Flow": -48867000.0,
+     "Capital Expenditure": -1289000.0,
+     "Stock Based Compensation": 7930000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": -34070000.0,
+     "Free Cash Flow": -34432000.0,
+     "Capital Expenditure": -362000.0,
+     "Stock Based Compensation": 8794000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": -14834000.0,
+     "Free Cash Flow": -17341000.0,
+     "Capital Expenditure": -2507000.0,
+     "Stock Based Compensation": 9073000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": -16093000.0,
+     "Free Cash Flow": -16134000.0,
+     "Capital Expenditure": -41000.0,
+     "Stock Based Compensation": 9950000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": -61873000.0,
+     "Free Cash Flow": -62364000.0,
+     "Capital Expenditure": -491000.0,
+     "Stock Based Compensation": 10846000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 70662910,
+     "low": 52800000,
+     "high": 87156000,
+     "numberOfAnalysts": 6,
+     "yearAgoRevenue": 87235000,
+     "growth": -0.19,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 52855000,
+     "low": 52100000,
+     "high": 53600000,
+     "numberOfAnalysts": 3,
+     "yearAgoRevenue": 58587000,
+     "growth": -0.097799994,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 254149580,
+     "low": 234800000,
+     "high": 269123000,
+     "numberOfAnalysts": 7,
+     "yearAgoRevenue": 255869000,
+     "growth": -0.0067000003,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 245274670,
+     "low": 228500000,
+     "high": 254660420,
+     "numberOfAnalysts": 7,
+     "yearAgoRevenue": 254149580,
+     "growth": -0.0349,
+     "currency": "USD"
+    }
+   }
+  },
+  "DHR": {
+   "info": {
+    "shortName": "Danaher Corporation",
+    "longName": "Danaher Corporation",
+    "currentPrice": 232.6,
+    "regularMarketPrice": 232.6,
+    "regularMarketTime": 1796418181,
+    "marketCap": 163641278464,
+    "enterpriseValue": 185753272320,
+    "sharesOutstanding": 703530815,
+    "fiftyTwoWeekLow": 160.93,
+    "fiftyTwoWeekHigh": 242.8,
+    "totalRevenue": 25607999488,
+    "revenueGrowth": 0.083,
+    "grossMargins": 0.59360003,
+    "operatingMargins": 0.2197,
+    "ebitdaMargins": 0.3224,
+    "profitMargins": 0.16913,
+    "trailingPE": 38.509933,
+    "forwardPE": 24.963886,
+    "priceToSalesTrailing12Months": 6.3902407,
+    "enterpriseToRevenue": 7.254,
+    "totalCash": 5681999872,
+    "totalDebt": 27782000640,
+    "freeCashflow": 4746250240,
+    "operatingCashflow": 6858999808,
+    "netIncomeToCommon": 4288999936,
+    "trailingEps": 6.04,
+    "forwardEps": 9.31746,
+    "recommendationKey": "strong_buy",
+    "targetMeanPrice": 259.85715,
+    "numberOfAnalystOpinions": 21,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 58000,
+    "beta": 0.796,
+    "heldPercentInstitutions": 0.85513,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790294400
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 6554000000.0,
+     "Gross Profit": 3837000000.0,
+     "Operating Income": 1245000000.0,
+     "Net Income": 1235000000.0,
+     "Research And Development": 433000000.0,
+     "EBITDA": 1988000000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 6265000000.0,
+     "Gross Profit": 3611000000.0,
+     "Operating Income": 1127000000.0,
+     "Net Income": 870000000.0,
+     "Research And Development": 412000000.0,
+     "EBITDA": 1844000000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 5951000000.0,
+     "Gross Profit": 3591000000.0,
+     "Operating Income": 1344000000.0,
+     "Net Income": 1029000000.0,
+     "Research And Development": 387000000.0,
+     "EBITDA": 1925000000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 6838000000.0,
+     "Gross Profit": 3966000000.0,
+     "Operating Income": 1502000000.0,
+     "Net Income": 1197000000.0,
+     "Research And Development": 438000000.0,
+     "EBITDA": 2051000000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 6053000000.0,
+     "Gross Profit": 3523000000.0,
+     "Operating Income": 1154000000.0,
+     "Net Income": 908000000.0,
+     "Research And Development": 378000000.0,
+     "EBITDA": 1765000000.0
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 24568000000.0,
+     "Gross Profit": 14523000000.0,
+     "Operating Income": 4690000000.0,
+     "Net Income": 3614000000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 23875000000.0,
+     "Gross Profit": 14206000000.0,
+     "Operating Income": 4863000000.0,
+     "Net Income": 3899000000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 23890000000.0,
+     "Gross Profit": 14034000000.0,
+     "Operating Income": 5202000000.0,
+     "Net Income": 4764000000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 26643000000.0,
+     "Gross Profit": 16188000000.0,
+     "Operating Income": 7536000000.0,
+     "Net Income": 7209000000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 1886000000.0,
+     "Free Cash Flow": 1631000000.0,
+     "Capital Expenditure": -255000000.0,
+     "Stock Based Compensation": 115000000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 1534000000.0,
+     "Free Cash Flow": 1265000000.0,
+     "Capital Expenditure": -269000000.0,
+     "Stock Based Compensation": 93000000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 1322000000.0,
+     "Free Cash Flow": 1085000000.0,
+     "Capital Expenditure": -237000000.0,
+     "Stock Based Compensation": 58000000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 2117000000.0,
+     "Free Cash Flow": 1746000000.0,
+     "Capital Expenditure": -371000000.0,
+     "Stock Based Compensation": 63000000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 1662000000.0,
+     "Free Cash Flow": 1370000000.0,
+     "Capital Expenditure": -292000000.0,
+     "Stock Based Compensation": 83000000.0
+    },
+    "2025-06-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 7493700400,
+     "low": 7420000000,
+     "high": 7538000000,
+     "numberOfAnalysts": 19,
+     "yearAgoRevenue": 6838000000,
+     "growth": 0.0959,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 6631154120,
+     "low": 6504536000,
+     "high": 6729000000,
+     "numberOfAnalysts": 10,
+     "yearAgoRevenue": 5951000000,
+     "growth": 0.114300005,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 26262591410,
+     "low": 26190000000,
+     "high": 26308000000,
+     "numberOfAnalysts": 22,
+     "yearAgoRevenue": 24568000000,
+     "growth": 0.069,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 28269711020,
+     "low": 27650100000,
+     "high": 28885000000,
+     "numberOfAnalysts": 22,
+     "yearAgoRevenue": 26262591410,
+     "growth": 0.0764,
+     "currency": "USD"
+    }
+   }
+  },
+  "TMO": {
+   "info": {
+    "shortName": "Thermo Fisher Scientific Inc",
+    "longName": "Thermo Fisher Scientific Inc.",
+    "currentPrice": 705.92,
+    "regularMarketPrice": 705.92,
+    "regularMarketTime": 1796418002,
+    "marketCap": 261554552832,
+    "enterpriseValue": 296997552128,
+    "sharesOutstanding": 370515868,
+    "fiftyTwoWeekLow": 435.27,
+    "fiftyTwoWeekHigh": 727.56,
+    "totalRevenue": 47351001088,
+    "revenueGrowth": 0.091,
+    "grossMargins": 0.41259998,
+    "operatingMargins": 0.19062,
+    "ebitdaMargins": 0.25621,
+    "profitMargins": 0.14935,
+    "trailingPE": 36.633106,
+    "forwardPE": 25.399055,
+    "priceToSalesTrailing12Months": 5.5237384,
+    "enterpriseToRevenue": 6.272,
+    "totalCash": 6061000192,
+    "totalDebt": 41370001408,
+    "freeCashflow": 6441625088,
+    "operatingCashflow": 9324000256,
+    "netIncomeToCommon": 7072000000,
+    "trailingEps": 19.27,
+    "forwardEps": 27.79316,
+    "recommendationKey": "strong_buy",
+    "targetMeanPrice": 756.2761,
+    "numberOfAnalystOpinions": 26,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 125000,
+    "beta": 0.841,
+    "heldPercentInstitutions": 0.96088,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1790380800
+   },
+   "q": {
+    "2026-09-30": {
+     "Total Revenue": 12137000000.0,
+     "Gross Profit": 5131000000.0,
+     "Operating Income": 2462000000.0,
+     "Net Income": 1721000000.0,
+     "Research And Development": 348000000.0,
+     "EBITDA": 3330000000.0
+    },
+    "2026-06-30": {
+     "Total Revenue": 11994000000.0,
+     "Gross Profit": 4882000000.0,
+     "Operating Income": 2185000000.0,
+     "Net Income": 1736000000.0,
+     "Research And Development": 364000000.0,
+     "EBITDA": 3142000000.0
+    },
+    "2026-03-31": {
+     "Total Revenue": 11005000000.0,
+     "Gross Profit": 4430000000.0,
+     "Operating Income": 1913000000.0,
+     "Net Income": 1651000000.0,
+     "Research And Development": 336000000.0,
+     "EBITDA": 2824000000.0
+    },
+    "2025-12-31": {
+     "Total Revenue": 12215000000.0,
+     "Gross Profit": 5011000000.0,
+     "Operating Income": 2303000000.0,
+     "Net Income": 1964000000.0,
+     "Research And Development": 356000000.0,
+     "EBITDA": 3246000000.0
+    },
+    "2025-09-30": {
+     "Total Revenue": 11122000000.0,
+     "Gross Profit": 4583000000.0,
+     "Operating Income": 2075000000.0,
+     "Net Income": 1616000000.0,
+     "Research And Development": 346000000.0,
+     "EBITDA": 2834000000.0
+    }
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 44557000000.0,
+     "Gross Profit": 18239000000.0,
+     "Operating Income": 8110000000.0,
+     "Net Income": 6704000000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 42879000000.0,
+     "Gross Profit": 17702000000.0,
+     "Operating Income": 7717000000.0,
+     "Net Income": 6335000000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 42857000000.0,
+     "Gross Profit": 17100000000.0,
+     "Operating Income": 7318000000.0,
+     "Net Income": 5995000000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 44915000000.0,
+     "Gross Profit": 18971000000.0,
+     "Operating Income": 8507000000.0,
+     "Net Income": 6950000000.0
+    }
+   },
+   "qcf": {
+    "2026-09-30": {
+     "Operating Cash Flow": 2550000000.0,
+     "Free Cash Flow": 2113000000.0,
+     "Capital Expenditure": -437000000.0,
+     "Stock Based Compensation": 96000000.0
+    },
+    "2026-06-30": {
+     "Operating Cash Flow": 2125000000.0,
+     "Free Cash Flow": 1675000000.0,
+     "Capital Expenditure": -450000000.0,
+     "Stock Based Compensation": 82000000.0
+    },
+    "2026-03-31": {
+     "Operating Cash Flow": 1192000000.0,
+     "Free Cash Flow": 816000000.0,
+     "Capital Expenditure": -376000000.0,
+     "Stock Based Compensation": 83000000.0
+    },
+    "2025-12-31": {
+     "Operating Cash Flow": 3457000000.0,
+     "Free Cash Flow": 2992000000.0,
+     "Capital Expenditure": -465000000.0,
+     "Stock Based Compensation": 84000000.0
+    },
+    "2025-09-30": {
+     "Operating Cash Flow": 2239000000.0,
+     "Free Cash Flow": 1835000000.0,
+     "Capital Expenditure": -404000000.0,
+     "Stock Based Compensation": 70000000.0
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 12845614090,
+     "low": 12715000000,
+     "high": 12987200000,
+     "numberOfAnalysts": 20,
+     "yearAgoRevenue": 12215000000,
+     "growth": 0.051599998,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 11742493420,
+     "low": 11598406000,
+     "high": 11978000000,
+     "numberOfAnalysts": 11,
+     "yearAgoRevenue": 11005000000,
+     "growth": 0.067,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 48002888270,
+     "low": 47851000000,
+     "high": 48224000000,
+     "numberOfAnalysts": 26,
+     "yearAgoRevenue": 44556000000,
+     "growth": 0.0774,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 50521805510,
+     "low": 50036000000,
+     "high": 51476116780,
+     "numberOfAnalysts": 26,
+     "yearAgoRevenue": 48002888270,
+     "growth": 0.0525,
+     "currency": "USD"
+    }
+   }
+  },
+  "A": {
+   "info": {
+    "shortName": "Agilent Technologies, Inc.",
+    "longName": "Agilent Technologies, Inc.",
+    "currentPrice": 184.37,
+    "regularMarketPrice": 184.37,
+    "regularMarketTime": 1796418051,
+    "marketCap": 51964575744,
+    "enterpriseValue": 53767577600,
+    "sharesOutstanding": 281849415,
+    "fiftyTwoWeekLow": 108.35,
+    "fiftyTwoWeekHigh": 188.99,
+    "totalRevenue": 7551000064,
+    "revenueGrowth": 0.096,
+    "grossMargins": 0.54562,
+    "operatingMargins": 0.2258,
+    "ebitdaMargins": 0.26195,
+    "profitMargins": 0.19295,
+    "trailingPE": 35.8,
+    "forwardPE": 24.429121,
+    "priceToSalesTrailing12Months": 6.8818135,
+    "enterpriseToRevenue": 7.121,
+    "totalCash": 1847000064,
+    "totalDebt": 3649999872,
+    "freeCashflow": 1019875008,
+    "operatingCashflow": 1651000064,
+    "netIncomeToCommon": 1456999936,
+    "trailingEps": 5.15,
+    "forwardEps": 7.54714,
+    "recommendationKey": "buy",
+    "targetMeanPrice": 199.437,
+    "numberOfAnalystOpinions": 20,
+    "industry": "Diagnostics & Research",
+    "sector": "Healthcare",
+    "fullTimeEmployees": 18000,
+    "beta": 1.211,
+    "heldPercentInstitutions": 0.96185,
+    "financialCurrency": "USD",
+    "mostRecentQuarter": 1793404800
+   },
+   "q": {
+    "2026-07-31": {
+     "Total Revenue": 1878000000.0,
+     "Gross Profit": 1042000000.0,
+     "Operating Income": 444000000.0,
+     "Net Income": 362000000.0,
+     "Research And Development": 123000000.0,
+     "EBITDA": 539000000.0
+    },
+    "2026-04-30": {
+     "Total Revenue": 1835000000.0,
+     "Gross Profit": 990000000.0,
+     "Operating Income": 399000000.0,
+     "Net Income": 339000000.0,
+     "Research And Development": 126000000.0,
+     "EBITDA": 500000000.0
+    },
+    "2026-01-31": {
+     "Total Revenue": 1798000000.0,
+     "Gross Profit": 946000000.0,
+     "Operating Income": 353000000.0,
+     "Net Income": 305000000.0,
+     "Research And Development": 117000000.0,
+     "EBITDA": 456000000.0
+    },
+    "2025-10-31": {
+     "Total Revenue": 1861000000.0,
+     "Gross Profit": 990000000.0,
+     "Operating Income": 443000000.0,
+     "Net Income": 434000000.0,
+     "Research And Development": 119000000.0,
+     "EBITDA": 540000000.0
+    },
+    "2025-07-31": {
+     "Total Revenue": 1738000000.0,
+     "Gross Profit": 888000000.0,
+     "Operating Income": 360000000.0,
+     "Net Income": 336000000.0,
+     "Research And Development": 111000000.0,
+     "EBITDA": 466000000.0
+    }
+   },
+   "a": {
+    "2025-10-31": {
+     "Total Revenue": 6948000000.0,
+     "Gross Profit": 3643000000.0,
+     "Operating Income": 1479000000.0,
+     "Net Income": 1303000000.0
+    },
+    "2024-10-31": {
+     "Total Revenue": 6510000000.0,
+     "Gross Profit": 3535000000.0,
+     "Operating Income": 1488000000.0,
+     "Net Income": 1289000000.0
+    },
+    "2023-10-31": {
+     "Total Revenue": 6833000000.0,
+     "Gross Profit": 3465000000.0,
+     "Operating Income": 1350000000.0,
+     "Net Income": 1240000000.0
+    },
+    "2022-10-31": {
+     "Total Revenue": 6848000000.0,
+     "Gross Profit": 3722000000.0,
+     "Operating Income": 1618000000.0,
+     "Net Income": 1254000000.0
+    }
+   },
+   "qcf": {
+    "2026-07-31": {
+     "Operating Cash Flow": 519000000.0,
+     "Free Cash Flow": 439000000.0,
+     "Capital Expenditure": -80000000.0,
+     "Stock Based Compensation": 32000000.0
+    },
+    "2026-04-30": {
+     "Operating Cash Flow": 277000000.0,
+     "Free Cash Flow": 201000000.0,
+     "Capital Expenditure": -76000000.0,
+     "Stock Based Compensation": 32000000.0
+    },
+    "2026-01-31": {
+     "Operating Cash Flow": 268000000.0,
+     "Free Cash Flow": 175000000.0,
+     "Capital Expenditure": -93000000.0,
+     "Stock Based Compensation": 41000000.0
+    },
+    "2025-10-31": {
+     "Operating Cash Flow": 545000000.0,
+     "Free Cash Flow": 452000000.0,
+     "Capital Expenditure": -93000000.0,
+     "Stock Based Compensation": 26000000.0
+    },
+    "2025-07-31": {
+     "Operating Cash Flow": 362000000.0,
+     "Free Cash Flow": 259000000.0,
+     "Capital Expenditure": -103000000.0,
+     "Stock Based Compensation": 32000000.0
+    },
+    "2025-04-30": {
+     "Operating Cash Flow": null,
+     "Free Cash Flow": null,
+     "Capital Expenditure": null,
+     "Stock Based Compensation": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 1973722160,
+     "low": 1960000000,
+     "high": 1987000000,
+     "numberOfAnalysts": 15,
+     "yearAgoRevenue": 1798000000,
+     "growth": 0.09770001,
+     "currency": "USD"
+    },
+    "+1q": {
+     "avg": 1964096810,
+     "low": 1949990000,
+     "high": 1978456000,
+     "numberOfAnalysts": 15,
+     "yearAgoRevenue": 1835000000,
+     "growth": 0.0704,
+     "currency": "USD"
+    },
+    "0y": {
+     "avg": 8081556070,
+     "low": 7965390000,
+     "high": 8140961000,
+     "numberOfAnalysts": 21,
+     "yearAgoRevenue": 7551000000,
+     "growth": 0.070300005,
+     "currency": "USD"
+    },
+    "+1y": {
+     "avg": 8627234360,
+     "low": 8483139999,
+     "high": 8874950000,
+     "numberOfAnalysts": 20,
+     "yearAgoRevenue": 8081556070,
+     "growth": 0.0675,
+     "currency": "USD"
+    }
+   }
+  },
+  "RHHBY": {
+   "info": {
+    "shortName": "Roche Holding Ltd",
+    "longName": "Roche Holding AG",
+    "currentPrice": 59.75,
+    "regularMarketPrice": 59.75,
+    "regularMarketTime": 1796418000,
+    "marketCap": 380854108160,
+    "enterpriseValue": 408451121152,
+    "sharesOutstanding": 5520599304,
+    "fiftyTwoWeekLow": 47.05,
+    "fiftyTwoWeekHigh": 61.75,
+    "totalRevenue": 62959001600,
+    "revenueGrowth": -0.012,
+    "grossMargins": 0.74167,
+    "operatingMargins": 0.33117,
+    "ebitdaMargins": 0.38063,
+    "profitMargins": 0.19601999,
+    "trailingPE": 24.79253,
+    "forwardPE": 18.002356,
+    "priceToSalesTrailing12Months": 6.04924,
+    "enterpriseToRevenue": 6.488,
+    "totalCash": 9733999616,
+    "totalDebt": 33308000256,
+    "freeCashflow": 10317875200,
+    "operatingCashflow": 19387000832,
+    "netIncomeToCommon": 12341000192,
+    "trailingEps": 2.41,
+    "forwardEps": 3.31901,
+    "recommendationKey": "hold",
+    "targetMeanPrice": 61.15714,
+    "numberOfAnalystOpinions": 7,
+    "industry": "Drug Manufacturers - General",
+    "sector": "Healthcare",
+    "fullTimeEmployees": null,
+    "beta": 0.314,
+    "heldPercentInstitutions": 0.00385,
+    "financialCurrency": "CHF",
+    "mostRecentQuarter": 1782777600
+   },
+   "a": {
+    "2025-12-31": {
+     "Total Revenue": 63356000000.0,
+     "Gross Profit": 46711000000.0,
+     "Operating Income": 18476000000.0,
+     "Net Income": 12880000000.0
+    },
+    "2024-12-31": {
+     "Total Revenue": 62395000000.0,
+     "Gross Profit": 46112000000.0,
+     "Operating Income": 13417000000.0,
+     "Net Income": 8277000000.0
+    },
+    "2023-12-31": {
+     "Total Revenue": 60441000000.0,
+     "Gross Profit": 44084000000.0,
+     "Operating Income": 15395000000.0,
+     "Net Income": 11498000000.0
+    },
+    "2022-12-31": {
+     "Total Revenue": 65814000000.0,
+     "Gross Profit": 46077000000.0,
+     "Operating Income": 17476000000.0,
+     "Net Income": 12421000000.0
+    },
+    "2021-12-31": {
+     "Total Revenue": null,
+     "Gross Profit": null,
+     "Operating Income": null,
+     "Net Income": null
+    }
+   },
+   "revEst": {
+    "0q": {
+     "avg": 15726971430,
+     "low": 15544000000,
+     "high": 15821000000,
+     "numberOfAnalysts": 7,
+     "yearAgoRevenue": 14918000000,
+     "growth": 0.0542,
+     "currency": "CHF"
+    },
+    "+1q": {
+     "avg": 16828500000,
+     "low": 16602000000,
+     "high": 17055000000,
+     "numberOfAnalysts": 2,
+     "yearAgoRevenue": 15654000000,
+     "growth": 0.075,
+     "currency": "CHF"
+    },
+    "0y": {
+     "avg": 63507248850,
+     "low": 62315961000,
+     "high": 65400000000,
+     "numberOfAnalysts": 13,
+     "yearAgoRevenue": 61516000000,
+     "growth": 0.0324,
+     "currency": "CHF"
+    },
+    "+1y": {
+     "avg": 66348045470,
+     "low": 64005200000,
+     "high": 69805269720,
+     "numberOfAnalysts": 17,
+     "yearAgoRevenue": 63507248850,
+     "growth": 0.044699997,
+     "currency": "CHF"
+    }
+   }
+  }
+ }
+}
