@@ -1,5 +1,5 @@
 import { MASTER_VIEWS, type MastersView } from './MacroMasters.data'
-import React, { useMemo } from 'react'
+import React, { Suspense, lazy, useMemo } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Page, PageTabs } from '../components/ui'
 import { buildChanges, useMastersHistory } from '../features/macro-masters/changes'
@@ -16,6 +16,8 @@ import OverviewNow from '../features/macro-masters/OverviewNow'
 import SummaryCard from '../features/macro-posture/composite/SummaryCard'
 import { useReadings } from '../features/macro-masters/readings'
 import TopMasters from './TopMasters'
+
+const MasterHoldings = lazy(() => import('./MasterHoldings'))
 import '../styles/macro-masters.css'
 
 export const MACRO_MASTERS_FOOTER =
@@ -25,7 +27,7 @@ export const MACRO_MASTERS_LEAD =
   '上方是本站综合攻守结论（规则公开、1973 年以来回测），仓位只看它；下方的当前位置、宏观背景、跨资产与九位宏观投资人的读数都是诊断描述，未经回测证实，不构成买卖建议。'
 
 
-/** 九位全览 / 六位精简版（原顶级投资人页，7.1 并入）；视图写进网址 ?view=top */
+/** 九位全览 / 六位精简版（原顶级投资人页，7.1 并入）/ 大师持仓；视图写进网址 ?view=top、?view=holdings */
 function MastersViewTabs({ value, onChange }: { value: MastersView; onChange(v: MastersView): void }): JSX.Element {
   return (
     <PageTabs<MastersView>
@@ -39,15 +41,24 @@ function MastersViewTabs({ value, onChange }: { value: MastersView; onChange(v: 
 
 export default function MacroMasters(): JSX.Element {
   const [params, setParams] = useSearchParams()
-  const view: MastersView = params.get('view') === 'top' ? 'top' : 'all'
+  const raw = params.get('view')
+  const view: MastersView = raw === 'top' || raw === 'holdings' ? raw : 'all'
   const setView = (v: MastersView): void => {
     const next = new URLSearchParams(params)
-    if (v === 'top') next.set('view', 'top')
-    else next.delete('view')
+    if (v === 'all') next.delete('view')
+    else next.set('view', v)
+    if (v !== 'holdings') next.delete('master')
     setParams(next)
   }
   const tabs = <MastersViewTabs value={view} onChange={setView} />
   if (view === 'top') return <TopMasters tabs={tabs} />
+  if (view === 'holdings') {
+    return (
+      <Suspense fallback={<Page className="mh-page">{tabs}<p role="status">大师持仓加载中……</p></Page>}>
+        <MasterHoldings tabs={tabs} />
+      </Suspense>
+    )
+  }
   return <NineMasters tabs={tabs} />
 }
 

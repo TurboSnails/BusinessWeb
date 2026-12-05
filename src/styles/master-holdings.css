@@ -1,0 +1,432 @@
+/* 大师持仓（宏观大师页「大师持仓」页签与详情页 13F 摘要）：mh- 前缀 */
+
+.mh-page {
+  min-width: 0;
+}
+
+.mh-head h1 {
+  margin: 0 0 var(--space-2, 10px);
+  font: 600 clamp(1.6rem, 3vw, 2.2rem) / 1.35 var(--font-serif, Georgia, serif);
+}
+
+.mh-head__sub,
+.mh-head__next {
+  margin: 0 0 6px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-head__note {
+  margin-top: var(--space-3, 14px);
+}
+
+.mh-head__example {
+  margin: 10px 0 0;
+  max-width: 48rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.mh-overview,
+.mh-deceased {
+  margin: 10px 0;
+  max-width: 60rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.mh-overview strong {
+  margin-right: 6px;
+  color: var(--text-primary);
+}
+
+.mh-overview--stale {
+  color: var(--system-red);
+}
+
+.mh-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0 4px;
+  font-size: 0.95rem;
+}
+
+.mh-section {
+  min-width: 0;
+  margin-top: var(--space-6, 36px);
+}
+
+.mh-section > h2 {
+  margin: 0 0 var(--space-3, 14px);
+  font: 600 clamp(1.3rem, 2.4vw, 1.7rem) / 1.4 var(--font-serif, Georgia, serif);
+}
+
+.mh-lead,
+.mh-rules {
+  margin: 8px 0;
+  max-width: 60rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.mh-rules strong {
+  margin-right: 6px;
+  color: var(--text-primary);
+}
+
+/* 日期条：持仓真实日 / 申报日 / 距今 / 下一期 */
+.mh-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 8px 0;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-dates > div {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mh-dates dt {
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.mh-dates dd {
+  margin: 0;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.mh-dates--group {
+  padding: 8px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--bg-card);
+}
+
+/* 新鲜度 */
+.mh-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: var(--radius-full, 9999px);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mh-badge--latest {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.mh-badge--awaiting {
+  background: var(--accent-warm-soft);
+  color: var(--warm-ink);
+}
+
+.mh-badge--stale {
+  background: var(--system-red-light);
+  color: var(--system-red);
+}
+
+.mh-fresh {
+  margin: 6px 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.mh-fresh--stale {
+  color: var(--system-red);
+}
+
+.mh-note {
+  margin: 6px 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--accent-warm);
+  background: var(--accent-warm-soft);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.mh-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 6px 0;
+  font-size: 0.88rem;
+}
+
+/* 表格 */
+.mh-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.mh-toolbar .seg {
+  margin-bottom: 8px;
+}
+
+.mh-counts {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.mh-table-wrap {
+  margin: 8px 0;
+}
+
+.mh-table {
+  min-width: 640px;
+}
+
+.mh-table--picks {
+  min-width: 960px;
+}
+
+.mh-table th[scope='row'] {
+  font-weight: 400;
+}
+
+.mh-num,
+.mh-table .mh-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.mh-company {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mh-company small,
+.mh-sub {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.mh-holders {
+  white-space: nowrap;
+}
+
+.mh-pending {
+  color: var(--warm-ink);
+  font-size: 0.82rem;
+}
+
+.mh-tier {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm, 8px);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.mh-tier--buy {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.mh-tier--wait {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}
+
+.mh-tier--unresearched {
+  background: var(--accent-warm-soft);
+  color: var(--warm-ink);
+}
+
+.mh-tier--avoid {
+  background: var(--system-red-light);
+  color: var(--system-red);
+}
+
+.mh-more {
+  margin: 4px 0 8px;
+  padding: 4px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-full, 9999px);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.mh-empty {
+  margin: 8px 0;
+  color: var(--text-secondary);
+}
+
+.mh-changes p,
+.mh-changes-line {
+  margin: 6px 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.mh-changes strong,
+.mh-changes-line strong {
+  margin-right: 6px;
+}
+
+.mh-signals {
+  margin-top: var(--space-5, 28px);
+}
+
+.mh-signals h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+/* 每人持仓：卡片 */
+.mh-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mh-card {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 12px);
+  background: var(--bg-card);
+}
+
+.mh-card.is-active {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.mh-card--stale {
+  border-color: var(--system-red);
+}
+
+.mh-card__btn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mh-card__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mh-card__filer,
+.mh-card__top {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.mh-card .mh-dates {
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8rem;
+}
+
+.mh-card__edgar {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--system-red);
+  font-size: 0.84rem;
+}
+
+.mh-detail {
+  min-width: 0;
+  margin-top: var(--space-5, 24px);
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md, 12px);
+  background: var(--bg-card);
+  scroll-margin-top: 80px;
+}
+
+.mh-detail--stale {
+  border-color: var(--system-red);
+}
+
+.mh-detail__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.mh-detail__head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.mh-detail__group,
+.mh-detail__total {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.mh-summary .mh-dates {
+  margin-top: 0;
+}
+
+.mh-footer {
+  margin-top: var(--space-6, 36px);
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .mh-dates--group {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .mh-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mh-detail {
+    padding: 12px;
+  }
+}
+
+/* 详情页摘要只有四列，窄屏不必横向滚动 */
+.mh-summary .mh-table {
+  min-width: 0;
+}

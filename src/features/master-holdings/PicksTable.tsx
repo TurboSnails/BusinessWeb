@@ -1,0 +1,131 @@
+import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
+import CandidateButton from '../../components/CandidateButton'
+import { Segmented, TableWrap } from '../../components/ui'
+import type { CandidateMarket } from '../candidates/validation'
+import { fmtWeight } from './MasterCards'
+import type { Pick } from './picks'
+
+type TierFilter = 'all' | 'buy' | 'wait' | 'unresearched'
+
+const FILTERS: { id: TierFilter; label: string }[] = [
+  { id: 'all', label: '全部' },
+  { id: 'buy', label: '可研究买入' },
+  { id: 'wait', label: '等价格' },
+  { id: 'unresearched', label: '未研究' },
+]
+
+const TIER_LABEL: Record<Pick['tier'], string> = {
+  buy: '可研究买入',
+  wait: '等价格',
+  unresearched: '未研究',
+  avoid: '回避类评级',
+}
+
+export const PICK_RULES =
+  '分档：可研究买入（现价 ≤ 2:1 门槛，或现价介于悲观价与基准价之间且赔率 ≥ 2）＞ 等价格（公司库已研究、未达门槛或缺情景价）＞ 未研究 ＞ 回避类评级。'
+  + '同档内依次比较：合计占比（各持有人组合占比相加）高者在前，其次持有人数多者，其次连续持有季度长者，最后本季有加仓者。'
+  + '2:1 门槛 =（基准价 + 2 × 悲观价）÷ 3；赔率 =（基准价 − 现价）÷（现价 − 悲观价），只在现价介于悲观价与基准价之间时计算。'
+  + '只用价值组六位的股票持仓，期权不计；宏观组不进排序；排序不看名气。'
+
+const PREVIEW_ROWS = 40
+const money = (v: number | null): string => (v == null ? '—' : `$${v.toFixed(2)}`)
+const ratioText = (v: number | null): string => (v == null ? '—' : v < 0.1 ? '<0.1' : v.toFixed(1))
+
+/** 本季动作只列有变化的持有人；都没动写「均持平」 */
+function actionText(pick: Pick): string {
+  const moved = pick.holders.filter(h => h.action !== '持平' && !h.action.endsWith(' 持平'))
+  if (!moved.length) return pick.holders.length > 1 ? '均持平' : '持平'
+  const rest = pick.holders.length - moved.length
+  return moved.map(h => `${h.name}：${h.action}`).join('；') + (rest ? `；其余 ${rest} 位持平` : '')
+}
+
+function CompanyCell({ pick }: { pick: Pick }): JSX.Element {
+  const title = pick.ticker ?? pick.issuer
+  return (
+    <span className="mh-company">
+      {pick.company
+        ? <Link to={`/research-notes/${pick.company.market}/${encodeURIComponent(pick.company.code)}`}><strong>{title}</strong></Link>
+        : <strong>{title}</strong>}
+      <small>{pick.company?.name ?? (pick.ticker ? pick.issuer : '代码待核')}</small>
+    </span>
+  )
+}
+
+function ActionCell({ pick, isCandidate, onToggle }: {
+  pick: Pick
+  isCandidate(market: CandidateMarket, code: string): boolean
+  onToggle(market: CandidateMarket, code: string): void
+}): JSX.Element {
+  const target = pick.candidate
+  if (!target) return <span className="mh-pending">{pick.ticker ? '非美股，暂不支持' : '代码待核'}</span>
+  return <CandidateButton on={isCandidate(target.market, target.code)} onClick={() => onToggle(target.market, target.code)} />
+}
+
+/** ① 优中选优：价值组持仓按分档与持仓强度排序，可一键加入候选池 */
+export default function PicksTable({ picks, isCandidate, onToggle }: {
+  picks: Pick[]
+  isCandidate(market: CandidateMarket, code: string): boolean
+  onToggle(market: CandidateMarket, code: string): void
+}): JSX.Element {
+  const [filter, setFilter] = useState<TierFilter>('all')
+  const [showAll, setShowAll] = useState(false)
+  const counts = picks.reduce<Record<Pick['tier'], number>>((acc, p) => ({ ...acc, [p.tier]: acc[p.tier] + 1 }), { buy: 0, wait: 0, unresearched: 0, avoid: 0 })
+  const filtered = filter === 'all' ? picks : picks.filter(p => p.tier === filter)
+  const visible = showAll ? filtered : filtered.slice(0, PREVIEW_ROWS)
+
+  return (
+    <>
+      <div className="mh-toolbar">
+        <Segmented<TierFilter> label="按分档筛选" items={FILTERS} value={filter} onChange={id => { setFilter(id); setShowAll(false) }} />
+        <p className="mh-counts">可研究买入 {counts.buy} · 等价格 {counts.wait} · 未研究 {counts.unresearched} · 回避类 {counts.avoid}</p>
+      </div>
+      {filtered.length ? (
+        <TableWrap label="优中选优：价值组持仓排序" className="mh-table-wrap">
+          <table className="ui-table mh-table mh-table--picks">
+            <thead>
+              <tr>
+                <th scope="col">公司</th>
+                <th scope="col">持有人</th>
+                <th scope="col" className="mh-num">合计占比</th>
+                <th scope="col" className="mh-num">连续持有</th>
+                <th scope="col">本季动作</th>
+                <th scope="col">站内评级</th>
+                <th scope="col" className="mh-num">现价 / 2:1 门槛</th>
+                <th scope="col" className="mh-num">赔率</th>
+                <th scope="col">候选池</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map((pick, index) => (
+                <tr key={pick.ticker ?? `issuer:${pick.issuer}:${index}`} className={`mh-row--${pick.tier}`}>
+                  <th scope="row"><CompanyCell pick={pick} /></th>
+                  <td>
+                    <span className="mh-holders">{pick.holders.length} 位</span>
+                    <small className="mh-sub">{pick.holders.map(h => `${h.name} ${fmtWeight(h.weight)}`).join('、')}</small>
+                  </td>
+                  <td className="mh-num">{fmtWeight(pick.sumWeight)}</td>
+                  <td className="mh-num">{pick.maxQuartersHeld} 季</td>
+                  <td><small className="mh-sub">{actionText(pick)}</small></td>
+                  <td>
+                    <span className={`mh-tier mh-tier--${pick.tier}`}>{TIER_LABEL[pick.tier]}</span>
+                    {pick.company && <small className="mh-sub">{pick.company.rating}</small>}
+                  </td>
+                  <td className="mh-num">{pick.price == null && pick.threshold == null ? '—' : `${money(pick.price)} / ${money(pick.threshold)}`}</td>
+                  <td className="mh-num">{ratioText(pick.ratio)}</td>
+                  <td><ActionCell pick={pick} isCandidate={isCandidate} onToggle={onToggle} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableWrap>
+      ) : <p className="mh-empty">这一档目前没有公司。</p>}
+      {filtered.length > PREVIEW_ROWS && (
+        <button type="button" className="mh-more" onClick={() => setShowAll(v => !v)}>
+          {showAll ? `收起，只看前 ${PREVIEW_ROWS} 家` : `显示全部 ${filtered.length} 家`}
+        </button>
+      )}
+      <p className="mh-rules"><strong>排序规则</strong> {PICK_RULES}</p>
+    </>
+  )
+}
