@@ -1,11 +1,45 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "csindex",
+      "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+      "fetchedAt": "2026-12-05T21:18:10.373Z"
+    },
+    {
+      "id": "erp-forward-l057",
+      "url": "data/erp-forward/l057.jsonl",
+      "fetchedAt": null
+    },
+    {
+      "id": "erp-rsrs-warmup",
+      "url": "scripts/research/erp-rsrs-forward/warmup.json",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-12-05",
+  "generatedAt": "2026-12-05T21:18:10.373Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "cn",
+  "units": {
+    "days[][1]": "点（000300 最高）",
+    "days[][2]": "点（000300 最低）",
+    "days[][3]": "点（000300 收盘）",
+    "days[][4]": "点（H00300）",
+    "days[][7]": "RSRS 标准分",
+    "days[][10]": "倍标准差（股债性价比 z）",
+    "erp[].erp": "百分点（股债性价比）",
+    "nav.*": "净值（基点 = 1）"
+  },
+  "currency": null,
+  "status": "complete",
   "study": "L-140",
   "spec": "docs/research/erp-rsrs-forward-2026-12-06/SPEC.md",
-  "source": "L-135 E9",
+  "sourceStudy": "L-135 E9",
   "since": "2026-12-07",
   "basePoint": "2026-12-07",
   "warmupEnd": "2026-12-04",
-  "generatedAt": "2026-12-05T21:18:10.373Z",
   "rule": "沪深 300（000300）每日用最近 18 天最高价对最低价回归，斜率的 600 日标准分乘 R² 为 RSRS 值，> 0.7 持有、< −0.7 空仓、其余维持（光大 RSRS）；每月末股债性价比（100 / 乐咕滚动市盈率 − 10 年国债）处于近 60 个月 +1 倍标准差以上时，整个下月一律满仓，否则听 RSRS。收盘出信号、次一交易日收盘调仓，持有沪深 300 全收益，单边 0.1%，空仓部分按一年期定存计息。",
   "params": {
     "n": 18,

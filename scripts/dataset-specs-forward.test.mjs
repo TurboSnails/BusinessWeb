@@ -11,6 +11,8 @@ import { envelopeFor, specFor } from './lib/dataset-specs.mjs'
 import { notStartedAsOf } from './lib/dataset-specs/forward.mjs'
 import * as ahRadar from './lib/ah-radar-forward.mjs'
 import * as cbond from './lib/cbond-forward.mjs'
+import * as erpRsrs from './lib/erp-rsrs-forward.mjs'
+import * as turbMf from './lib/turbulence-mf-forward.mjs'
 import * as defensive from './lib/defensive-tilt-shadow.mjs'
 import * as gsr from './lib/gsr-silver-forward.mjs'
 import * as late from './lib/late-cycle-shadow.mjs'
@@ -68,6 +70,24 @@ const LEDGERS = {
   'refill-shadow/l086.json': {
     frequency: 'monthly', calendar: 'days', lag: 45, frozen: ['readings', 'months'], lib: refill,
     rebuild: previous => refill.buildRecord({ previous, closes: { gspc: new Map(), spy: new Map(), dbmf: new Map(), kmlm: new Map(), bil: new Map() }, liveRows: [], generatedAt: GEN }),
+  },
+  'turbulence-mf-forward/l138.json': {
+    frequency: 'monthly', calendar: 'days', lag: 45, frozen: ['readings', 'months'], lib: turbMf,
+    rebuild: previous => turbMf.buildRecord({
+      previous,
+      closes: { spy: new Map(), dbmf: new Map(), kmlm: new Map(), bil: new Map(), ...Object.fromEntries(turbMf.SECTORS.map(s => [s, new Map()])) },
+      liveRows: [], generatedAt: GEN,
+    }),
+  },
+  'erp-rsrs-forward/l140.json': {
+    frequency: 'daily', calendar: 'cn', lag: 3, frozen: ['columns', 'days', 'erp'], lib: erpRsrs,
+    // 与 buildRecord 末尾相同的组装（行情要联网取官网，这里只重算推导部分）
+    rebuild: previous => {
+      const warmup = read('scripts/research/erp-rsrs-forward/warmup.json')
+      const days = structuredClone(previous.days)
+      const erp = structuredClone(previous.erp)
+      return { ...erpRsrs.emptyRecord(warmup, GEN), days, erp, ...erpRsrs.derive({ days, warmupState: warmup.state }) }
+    },
   },
   'three-market-votes.json': {
     frequency: 'monthly', calendar: 'cn', lag: 45, frozen: ['rows', 'missing', 'returns'], lib: threeMarket,

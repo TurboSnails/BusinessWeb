@@ -12,7 +12,7 @@ import {
 } from './freshness'
 import { arr, lastMonthOf, num, obj, shadowChecks, str, type Check } from './shadowChecks'
 
-export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown' | 'cbond' | 'lvTiming' | 'threeMarket'
+export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown' | 'cbond' | 'lvTiming' | 'threeMarket' | 'turbMf' | 'erpRsrs'
 
 /** 前端读取的现有数据文件（相对站点根目录）；jsonl 为逐行追加的前推留档 */
 export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }> = {
@@ -30,6 +30,8 @@ export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }
   limitdown: { path: 'data/limitdown-forward/l087.json', kind: 'json' },
   cbond: { path: 'data/cbond-forward/l093.json', kind: 'json' },
   lvTiming: { path: 'data/lv-timing-forward/l110.json', kind: 'json' },
+  turbMf: { path: 'data/turbulence-mf-forward/l138.json', kind: 'json' },
+  erpRsrs: { path: 'data/erp-rsrs-forward/l140.json', kind: 'json' },
   threeMarket: { path: 'data/three-market-votes.json', kind: 'json' },
 }
 
@@ -993,6 +995,130 @@ const lvTiming: MonitorRecord = {
   },
 }
 
+const TURB_MF_FIRST = 36
+const TURB_MF_FINAL = 60
+const TURB_MF_VERDICT: Record<string, string> = {
+  accumulating: '积累中', uncertain: '不确定（继续到 60 个月）', confirmed: '前推确认', rejected: '前推不成立', partial: '前推部分成立',
+}
+const turbMf: MonitorRecord = {
+  id: 'turb-mf-l138',
+  name: '现行 + 湍流减半放管理期货前推',
+  ledger: 'L-138（规则即 L-132 探索格 X4）',
+  verdict: { kind: 'pending', text: 'L-132 探索格 X4（看过 C2 结果后提出，只是线索）：1987-01 至 2026-05 年化 11.21%、回撤 −14.86%，同窗口现行 10.26% / −20.06%；回撤改善一半来自 1987 年 9 月一次亮灯。2027-01 起用板块 ETF 湍流与 DBMF / KMLM 前推。不改综合策略。' },
+  market: '美股',
+  start: '2027-01 起，每月一行（2026-12 月末为起点读数，不计收益）',
+  cadence: '每月初读上月末 9 只 SPDR 板块 ETF 的湍流读数与实际公布的 v2.2 档位，结算上月 X4、现行、减半放现金与持有 SPY 的月收益；只追加',
+  sources: ['turbMf'],
+  reviews: [
+    { date: '2027-12', label: '满 12 个月：只描述，不判定' },
+    { date: '2028-12', label: '满 24 个月：只描述，不判定' },
+    { date: '2030-01', label: '满 36 个月（2027-01 至 2029-12）第一次判定' },
+    { date: '2032-01', label: '第一次「不确定」时满 60 个月（至 2031-12）最后一次判定' },
+  ],
+  rules: [
+    { text: '防守型：最大回撤比现行浅 ≥ 3 个百分点、年化不低于现行 − 0.5 个百分点、年化胜过同平均比例恒定缩小的现行，三条全过 → 前推确认。', source: 'L-138 SPEC 第 5.3、5.4 节' },
+    { text: '回撤比现行深，或年化比现行低超过 1 个百分点 → 前推不成立；其余第一次判为不确定，60 个月仍不满足确认或不成立 → 前推部分成立。', source: 'L-138 SPEC 第 5.4 节' },
+    { text: '前推期内不改信号、门槛、窗口、资产与成本；已写入的读数与月度收益只追加。', source: 'L-138 SPEC 第 1、4 节' },
+  ],
+  expected: { text: '历史滚动回放（L-132 原口径）满 36 个月：确认 44.5%、不确定 41.6%、不成立 13.9%（1999 年起 38% / 41% / 21%）；两次判定合起来确认约 57%。不确定几乎都卡在回撤一条：没遇到较深回撤时防守优势显不出来。', source: 'L-138 SPEC 第 6 节' },
+  evaluate(loaded, now) {
+    const fail = failed(loaded, ['turbMf'])
+    if (fail) return fail
+    const d = obj(loaded.turbMf?.data)
+    const readings = arr(d?.readings).map(obj).filter((r): r is Obj => !!r)
+    const months = arr(d?.months).map(obj).filter((r): r is Obj => !!r)
+    const summary = obj(d?.summary)
+    const judgement = obj(summary?.judgement)
+    const last = readings.at(-1)
+    const next = obj(last?.next)
+    const x4 = obj(next?.X4)
+    const checks: Check[] = [
+      { label: '月末读数', ...readingStatus({ observed: str(last?.lastDay) ?? null, threshold: FRESHNESS.monthly, now, notBefore: '2027-01-10' }) },
+    ]
+    const stats = obj(summary?.stats)
+    const cum = (id: string): number | null => num(obj(stats?.[id])?.cum)
+    const n = months.length
+    return combine(checks, {
+      accumulated: n
+        ? `${n} 个前推收益月（湍流 ${num(summary?.turbulentMonths) ?? 0} 个）；累计 X4 ${signedPct(cum('X4'))}、现行 ${signedPct(cum('B'))}、减半放现金 ${signedPct(cum('C2'))}、SPY ${signedPct(cum('H'))}`
+        : '尚无前推收益月',
+      latest: last
+        ? `${str(last.m)} 月末：湍流读数 ${num(last.d)?.toFixed(2) ?? '—'}（门槛 ${num(last.threshold)?.toFixed(2) ?? '—'}）${last.turbulent ? '湍流' : '不湍流'}，档位 ${TIER_LABEL[str(last.tier) ?? ''] ?? '—'}；${str(next?.t) ?? '—'} SPY ${pct(num(x4?.eq))}、管理期货 ${pct(num(x4?.mf))}、现金 ${pct(num(x4?.cash))}`
+        : '尚无起点读数（2026-12 月末读数在 2027-01 初写入，2027-01 起每月一行）',
+      gauges: [{
+        label: '满 36 个月第一次判定（不确定则 60 个月）',
+        value: `${n} 个月（${TURB_MF_VERDICT[str(judgement?.verdict) ?? 'accumulating'] ?? '—'}）`,
+        target: `${TURB_MF_FIRST} 个月（2029-12；终判 ${TURB_MF_FINAL} 个月 2031-12）`,
+        distance: n >= TURB_MF_FIRST ? '已满足，可以判定' : `还差 ${TURB_MF_FIRST - n} 个月`,
+        progress: Math.min(1, n / TURB_MF_FIRST),
+      }],
+    })
+  },
+}
+
+const ERP_RSRS_START = '2026-12-07'
+const ERP_RSRS_DECISION_MONTHS = 36
+const erpRsrs: MonitorRecord = {
+  id: 'erp-rsrs-l140',
+  name: '沪深 300 股债性价比 + RSRS 前推',
+  ledger: 'L-140（规则即 L-135 探索格 E9）',
+  verdict: { kind: 'pending', text: 'L-135 探索 E9：2008 年起年化 7.62%、最大回撤 −43.89%，持有沪深 300 全收益 0.52% / −71.33%，同平均仓位 1.85%；2020 年起比持有多 0.56、2023 年起多 2.94 个百分点。这是看过 RSRS 结果后拼的组合、ERP 族在冷却期，历史不是证据；2026-12-07 起前推确认。不改仓位规则。' },
+  market: 'A 股',
+  start: '2026-12-07 起，每个 A 股交易日一行（2026-12-07 收盘为基点）',
+  cadence: '收盘后取中证官网 000300 最高 / 最低 / 收盘与 H00300 算 RSRS；月末读 L-057 前推记录当月行的乐咕 PE 与 10 年国债算股债性价比 z；目标仓位 = max(便宜, RSRS)，次日收盘成交；只追加',
+  sources: ['erpRsrs'],
+  reviews: [
+    { date: '2029-12-07', label: '满 36 个月第一次判定（第一条不早于 2029-12-07 的记录）' },
+    { date: '2031-12-08', label: '「暂未证伪」或「不确定」时，满 60 个月最后一次判定' },
+  ],
+  rules: [
+    { text: '持有遇到过 ≥ 20% 回撤，且最大回撤比持有浅 ≥ 10 个百分点、年化不比持有少 1 个百分点以上、年化胜过同平均仓位 → 前推确认；年化落后持有或同平均仓位 1 个百分点以上、或回撤比持有深 → 前推不成立；没遇到大跌的「暂未证伪」，其余「不确定」，满 60 个月再判一次。', source: 'L-140 SPEC 第 5 节' },
+    { text: '第 t 日的行须在 t+1 日北京 15:00 前写入，迟写标 late（信号照规则算），超过 1/10 只描述不判定；月末股债性价比用 L-057 按时写下的值，取不到当月只听 RSRS、不补录；已写入内容只追加。', source: 'L-140 SPEC 第 4 节' },
+  ],
+  expected: { text: '已见数据回放（191 个 36 个月窗口）：2008–2017 年起点 120 个里确认 79、不成立 12；2018 年以后起点 71 个里确认 2、不成立 50、不确定 17——近年回撤只浅约 3 个百分点，最可能的结局是「前推不成立」。', source: 'L-140 SPEC 第 6 节' },
+  evaluate(loaded, now) {
+    const fail = failed(loaded, ['erpRsrs'])
+    if (fail) return fail
+    const d = obj(loaded.erpRsrs?.data)
+    const days = arr(d?.days).filter(Array.isArray) as unknown[][]
+    const summary = obj(d?.summary)
+    const state = obj(d?.state)
+    const last = days.at(-1)
+    const lastDate = typeof last?.[0] === 'string' ? last[0] : null
+    const checks: Check[] = [
+      { label: '逐日记账', ...readingStatus({ observed: lastDate, threshold: FRESHNESS.dailyQuote, now, market: 'cn', notBefore: '2026-12-09' }) },
+    ]
+    const strategies = obj(summary?.strategies)
+    const e9 = obj(strategies?.E9), rs = obj(strategies?.RSRS), h = obj(strategies?.HOLD)
+    const months = num(summary?.months) ?? 0
+    const late = arr(d?.days).filter(r => Array.isArray(r) && Array.isArray(r[13]) && (r[13] as unknown[]).includes('late')).length
+    const stateText = state
+      ? `RSRS ${num(state.score)?.toFixed(2) ?? '—'}（${num(state.rsrs) ? '持有' : '空仓'}），${str(state.erpMonth) ?? '—'} 股债性价比 z ${num(state.erpZ)?.toFixed(2) ?? '—'}（${num(state.cheap) ? '便宜' : '不便宜'}），目标仓位 ${num(state.signal) ? '满仓' : '空仓'}`
+      : ''
+    return combine(checks, {
+      accumulated: days.length ? `${days.length} 个交易日记账${late ? `，迟写 ${late} 天` : ''}` : '尚无记录',
+      latest: summary
+        ? `${str(summary.from)} 至 ${str(summary.through)}：本规则 ${signedPct(num(e9?.total), 2)}、单独 RSRS ${signedPct(num(rs?.total), 2)}、沪深 300 ${signedPct(num(h?.total), 2)}；回撤 ${pct(num(e9?.maxDrawdown), 1)} 对 ${pct(num(h?.maxDrawdown), 1)}。${stateText}`
+        : `尚无记录（${ERP_RSRS_START} 起每个交易日一行）${stateText ? `；冻结起点：${stateText}` : ''}`,
+      gauges: [
+        {
+          label: '判定条件一：满 36 个月',
+          value: monthsCount(months),
+          target: `≥ ${ERP_RSRS_DECISION_MONTHS} 个月`,
+          distance: months >= ERP_RSRS_DECISION_MONTHS ? '已满足，按 SPEC 判定' : `还差约 ${ERP_RSRS_DECISION_MONTHS - months} 个月`,
+          progress: Math.min(1, months / ERP_RSRS_DECISION_MONTHS),
+        },
+        {
+          label: '判定条件二：区间内沪深 300 回撤 ≥ 20%',
+          value: summary ? (obj(d?.current)?.bigDrop ? '已出现' : `最深 ${pct(num(h?.maxDrawdown), 1)}`) : '—',
+          target: '≥ 20%',
+          distance: obj(d?.current)?.bigDrop ? '已满足' : '未出现时只能判「暂未证伪」',
+        },
+      ],
+    })
+  },
+}
+
 const THREE_MARKET_START = '2026-12'
 const THREE_MARKET_MONTHS = 36
 const THREE_MARKET_FINAL_MONTHS = 60
@@ -1055,7 +1181,7 @@ const threeMarket: MonitorRecord = {
 }
 
 export const MONITOR_RECORDS: MonitorRecord[] = [
-  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, limitdown, cbond, lvTiming, threeMarket, factorCn, factorHk, factorUs,
+  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, turbMf, limitdown, cbond, lvTiming, erpRsrs, threeMarket, factorCn, factorHk, factorUs,
 ]
 
 /** 下一个复核日：今天及以后最早的一个（年月按当月计） */

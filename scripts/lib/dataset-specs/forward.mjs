@@ -30,9 +30,10 @@ export function notStartedAsOf(body) {
 const YAHOO = 'https://query2.finance.yahoo.com/v8/finance/chart/'
 const fetched = body => (typeof body?.generatedAt === 'string' ? body.generatedAt : null)
 
-function ledgerSpec({ frequency, calendar, expectedLagDays, currency = null, units = {}, asOf, source }) {
+function ledgerSpec({ frequency, calendar, expectedLagDays, currency = null, units = {}, asOf, source, rename }) {
   return {
     shape: 'inline', schemaVersion: 1, frequency, calendar, expectedLagDays, currency, units, indent: 2,
+    ...(rename ? { rename } : {}),
     derive: body => ({ asOf: asOf(body) ?? notStartedAsOf(body), source: source(body), status: 'complete' }),
   }
 }
@@ -97,6 +98,30 @@ const refillSpec = ledgerSpec({
   units: { 'readings[].close': '点（标普 500 收盘）', 'readings[].sma10': '点（十个月均线）', 'months[]': '收益均为小数（ratio）' },
   asOf: b => maxIsoDate(rowsOf(b?.readings).map(r => r?.lastDay)),
   source: b => [src('yahoo-chart', YAHOO, fetched(b)), src('macro-posture', 'data/macro-posture.json')],
+})
+
+// L-138：每月初记上月末湍流读数（面板「月末读数」按 45 天判滞后）
+const turbMfSpec = ledgerSpec({
+  ...monthly,
+  units: { 'readings[].d': '马氏距离平方 / 9（金融湍流读数）', 'readings[].threshold': '同上（截至当月全部读数的 80% 分位）', 'months[]': '收益均为小数（ratio）' },
+  asOf: b => maxIsoDate(rowsOf(b?.readings).map(r => r?.lastDay)),
+  source: b => [src('yahoo-chart', YAHOO, fetched(b)), src('macro-posture', 'data/macro-posture.json')],
+})
+
+// L-140：每个 A 股交易日一行（2026-12-07 基点行起；面板「逐日记账」按 3 个交易日判滞后）
+const erpRsrsSpec = ledgerSpec({
+  frequency: 'daily', calendar: 'cn', expectedLagDays: 3,
+  rename: { source: 'sourceStudy' },
+  units: {
+    'days[][1]': '点（000300 最高）', 'days[][2]': '点（000300 最低）', 'days[][3]': '点（000300 收盘）', 'days[][4]': '点（H00300）',
+    'days[][7]': 'RSRS 标准分', 'days[][10]': '倍标准差（股债性价比 z）', 'erp[].erp': '百分点（股债性价比）', 'nav.*': '净值（基点 = 1）',
+  },
+  asOf: b => maxIsoDate(rowsOf(b?.days).map(r => (Array.isArray(r) ? r[0] : null))),
+  source: b => [
+    src('csindex', 'https://www.csindex.com.cn/csindex-home/perf/index-perf', fetched(b)),
+    src('erp-forward-l057', 'data/erp-forward/l057.jsonl'),
+    src('erp-rsrs-warmup', 'scripts/research/erp-rsrs-forward/warmup.json'),
+  ],
 })
 
 // L-087：每个 A 股交易日一行跌停读数（面板「逐日读数」按 3 个交易日判滞后）
@@ -228,6 +253,8 @@ export const exact = {
   'style-rotation-shadow.json': styleRotationSpec,
   'late-cycle-shadow.json': lateCycleSpec,
   'refill-shadow/l086.json': refillSpec,
+  'turbulence-mf-forward/l138.json': turbMfSpec,
+  'erp-rsrs-forward/l140.json': erpRsrsSpec,
   'limitdown-forward/l087.json': limitdownSpec,
   'cbond-forward/l093.json': cbondSpec,
   'gsr-silver-forward/l069.json': gsrSilverSpec,
