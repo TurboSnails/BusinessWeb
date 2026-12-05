@@ -7,6 +7,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import IndustryLandscape from './IndustryLandscape'
+import { MID_TERM_THEMES, oncologyChapter } from '../data/midTermThemes'
 
 const fetcher = vi.fn(async (url: string) => {
   const file = String(url).includes('semiconductor') ? 'semiconductor.json' : 'solid-state.json'
@@ -120,6 +121,33 @@ describe('产业格局', () => {
     fireEvent.change(screen.getByRole('textbox', { name: '搜索节点' }), { target: { value: '中际旭创' } })
     const links = await screen.findAllByRole('link', { name: '中际旭创的公司分析' })
     expect(links[0].getAttribute('href')).toContain('/future-trends/company/')
+  })
+
+  it('?ch= 从外部入口直达精准肿瘤的某一章', async () => {
+    fetcher.mockImplementation(async (url: string) => {
+      const file = String(url).includes('precision-oncology')
+        ? 'precision-oncology.json'
+        : String(url).includes('semiconductor')
+          ? 'semiconductor.json'
+          : 'solid-state.json'
+      return { json: async () => JSON.parse(readFileSync(resolve('public/industry', file), 'utf8')) } as Response
+    })
+    for (const chapter of ['MRD 复发监测', '数据与 AI']) {
+      cleanup()
+      renderPage(<IndustryLandscape />, oncologyChapter(chapter))
+      const directory = await screen.findByRole('navigation', { name: '精准肿瘤章节目录' })
+      expect(await screen.findByRole('heading', { name: chapter, level: 3 })).toBeTruthy()
+      expect(within(directory).getByRole('button', { current: true }).textContent).toContain(chapter)
+    }
+  })
+
+  it('中线题材里指向精准肿瘤的章节都存在', () => {
+    const tree = JSON.parse(readFileSync(resolve('public/industry', 'precision-oncology.json'), 'utf8'))
+    const chapters: string[] = tree.c.map((c: any) => c.t)
+    const links = MID_TERM_THEMES.flatMap((t) => [...t.directions, ...t.entries]).map((l) => l.to)
+    const wanted = links.filter((to) => to.includes('tab=onco&ch=')).map((to) => decodeURIComponent(to.split('ch=')[1]))
+    expect(wanted.length).toBeGreaterThan(5)
+    for (const ch of wanted) expect(chapters, ch).toContain(ch)
   })
 
   it('有「主题研究卡」页签，切过去不请求产业数据', async () => {

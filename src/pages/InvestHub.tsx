@@ -2,8 +2,8 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SmartLink from '../components/SmartLink'
 import {
-  Activity, ArrowRight, BookOpen, Building2, Calculator, Calendar, CalendarCheck, ChartLine, ChevronDown, Compass, Factory, Gauge, Grid3x3,
-  Landmark, ListChecks, MessagesSquare, PieChart, Rocket, RotateCw, Sparkles, TrainFront, TrendingUp, type LucideIcon,
+  Activity, ArrowRight, BookOpen, Building2, Calculator, Calendar, CalendarCheck, ChartLine, ChevronDown, Compass, Cpu, Factory, Gauge, Grid3x3,
+  Landmark, ListChecks, MessagesSquare, Microscope, PieChart, Rocket, RotateCw, Sparkles, TrainFront, TrendingUp, type LucideIcon,
 } from 'lucide-react'
 import { INVEST_GROUPS, entryLabel, tabFamily, tabLabel, topLevelLinks, type HubGroup, type HubLink } from '../data/siteMap'
 import { loadLocal } from '../features/candidates/store'
@@ -34,6 +34,8 @@ const ICONS: Record<string, LucideIcon> = {
   '/invest/blogger-views': MessagesSquare,
   '/invest/fundamental-quant': BookOpen,
   '/invest/factor-lab': Sparkles,
+  '/invest/mid-term/ai': Cpu,
+  '/invest/mid-term/oncology': Microscope,
 }
 
 const group = (id: string): HubGroup => INVEST_GROUPS.find(g => g.id === id)!
@@ -170,6 +172,9 @@ export default function InvestHub(): JSX.Element {
           <ArrowRight size={20} className="inv-book__arrow" aria-hidden="true" />
         </Link>
       </section>
+
+      {/* 中线题材：6–15 个月的主题跟踪页，不属于五件事，不编号 */}
+      <CardGroup g={group('midterm')} />
 
       <PoolGroup g={group('portfolio')} title="我的计划与持仓" desc="预算、配置类别、研究持仓与检查日，只存在本机（可云同步）；组合视图看币种与市场敞口" />
 

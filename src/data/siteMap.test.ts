@@ -53,6 +53,7 @@ describe('INVEST_GROUPS', () => {
       '/index-panorama/', '/invest/blogger-views',
       '/lab/etf-flow', '/lab/etf-uptrend', '/lab/etf-watch-pool', '/lab/portfolio-rebalance', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-signal-plans', '/lab/etf-timing',
       '/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/us-data',
+      '/invest/mid-term/ai', '/invest/mid-term/oncology',
     ].sort())
     expect(new Set(all).size).toBe(all.length)
   })
@@ -66,8 +67,14 @@ describe('INVEST_GROUPS', () => {
     }
   })
 
+  it('中线题材紧跟在书后面、不编号，只放 AI 主题与定制抗癌', () => {
+    const g = INVEST_GROUPS.find(x => x.id === 'midterm')!
+    expect(g.step).toBeUndefined()
+    expect(g.links.map(l => l.label)).toEqual(['AI 主题', '定制抗癌'])
+  })
+
   it('五件主任务按顺序编号 1–5，书在最前面，之后是不编号的研究与检验、实验观察、三方平台、相关，已舍弃垫底', () => {
-    expect(INVEST_GROUPS.map(g => g.id)).toEqual(['rules', 'portfolio', 'today', 'research', 'candidates', 'tools', 'verify', 'lab-observe', 'third-party', 'related', 'archived'])
+    expect(INVEST_GROUPS.map(g => g.id)).toEqual(['rules', 'midterm', 'portfolio', 'today', 'research', 'candidates', 'tools', 'verify', 'lab-observe', 'third-party', 'related', 'archived'])
     const numbered = INVEST_GROUPS.filter(g => g.step)
     expect(numbered.map(g => [g.step, g.title])).toEqual([['1', '我的组合'], ['2', '今天做什么'], ['3', '研究一家公司'], ['4', '候选与决策'], ['5', '估值与工具']])
     expect(paths('rules')).toEqual(['/first-book'])

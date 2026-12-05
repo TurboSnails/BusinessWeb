@@ -24,7 +24,7 @@ import {
   SunMedium,
   X,
 } from 'lucide-react'
-import { Link, useInRouterContext } from 'react-router-dom'
+import { Link, useInRouterContext, useSearchParams } from 'react-router-dom'
 import { PageTabs, PageTitle } from '../components/ui/PageTabs'
 import { companyNameOf, useCompanyLinks } from '../data/industryCompanyLinks'
 import { useUrlTab } from '../hooks/useUrlTab'
@@ -61,6 +61,7 @@ const sourceIcons = {
 }
 type TabId = SourceId | 'cards'
 const TAB_IDS: readonly TabId[] = [...(Object.keys(SOURCES) as SourceId[]), 'cards']
+const isSource = (id: TabId): id is SourceId => id in SOURCES
 const BENEFIT_TITLE = '受益公司'
 const title = (node: TreeNode) => node.t.split('\n')[0]
 function countNodes(node: TreeNode): number {
@@ -221,10 +222,10 @@ export default function IndustryLandscape(): JSX.Element {
     revision: 0,
   })
   const linkOf = useCompanyLinks()
-  const tree = tab === 'cards' ? undefined : trees[tab]
+  const tree = isSource(tab) ? trees[tab] : undefined
   const query = q.trim().toLowerCase()
   useEffect(() => {
-    if (tab === 'cards' || tab in trees) return
+    if (!isSource(tab) || tab in trees) return
     let alive = true
     fetch(`${BASE}${SOURCES[tab].file}`)
       .then((response) => {
@@ -245,8 +246,8 @@ export default function IndustryLandscape(): JSX.Element {
   const hits = useMemo(() => (tree && query ? countMatches(tree, query) : 0), [tree, query])
   const resetExpansion = () =>
     setExpansion((current) => ({ mode: 'default', revision: current.revision + 1 }))
-  const source = tab === 'cards' ? undefined : SOURCES[tab]
-  const Icon = tab === 'cards' ? BatteryCharging : sourceIcons[tab]
+  const source = isSource(tab) ? SOURCES[tab] : undefined
+  const Icon = isSource(tab) ? sourceIcons[tab] : BatteryCharging
   const chapters = useMemo(() => tree?.c || [], [tree])
   // 把各章末尾的「受益公司」汇总成目录里的最后一项，按章节分组
   const directory = useMemo(() => {
@@ -256,7 +257,28 @@ export default function IndustryLandscape(): JSX.Element {
     })
     return groups.length ? [...chapters, { t: BENEFIT_TITLE, n: '各章节的受益公司汇总，按技术壁垒与技术前景分类。', c: groups }] : chapters
   }, [chapters])
-  const selected = tab === 'cards' ? 0 : sections[tab]
+  // ?ch=章节标题：从外部入口（如中线题材）直达某一章；定位后从地址里去掉，之后按目录正常切换
+  const [params, setParams] = useSearchParams()
+  const wantedChapter = params.get('ch')
+  useEffect(() => {
+    if (!wantedChapter || !isSource(tab) || !tree) return
+    const index = directory.findIndex((chapter) => title(chapter) === wantedChapter)
+    if (index >= 0) {
+      setSections((current) => ({ ...current, [tab]: index }))
+      setQ('')
+      setExpansion((current) => ({ mode: 'default', revision: current.revision + 1 }))
+      requestAnimationFrame(() => readerRef.current?.scrollIntoView?.({ block: 'start' }))
+    }
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('ch')
+        return next
+      },
+      { replace: true },
+    )
+  }, [wantedChapter, tab, tree, directory, setParams])
+  const selected = isSource(tab) ? sections[tab] : 0
   const activeChapter = directory[selected]
   return (
     <CompanyLink.Provider value={linkOf}>
@@ -278,7 +300,7 @@ export default function IndustryLandscape(): JSX.Element {
           CARDS_TAB,
         ]}
       />
-      {tab === 'cards' ? (
+      {!isSource(tab) ? (
         <ThemeCards />
       ) : (
         <div className={`industry-workspace industry-workspace--${tab}`}>

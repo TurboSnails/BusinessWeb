@@ -58,6 +58,15 @@ export const INVEST_GROUPS: HubGroup[] = [
     ],
   },
   {
+    id: 'midterm',
+    title: '中线题材',
+    hint: '持有窗口约 6–15 个月、未来几个季度有可验证催化剂的主题。每页列核心逻辑、细分方向入口、催化剂时间表、跟踪指标、相关公司评级与失效条件；是跟踪清单，不是买入清单。',
+    links: [
+      { path: '/invest/mid-term/ai', label: 'AI 主题', short: '芯片到应用的分层观点', desc: 'AI 中线题材：资本开支流向、9 层产业链偏多 / 中性 / 偏空、持有与回避的公司、事件日历与改判条件，直达 AI Token 页各页签和产业格局的 AI 算力、AI 应用' },
+      { path: '/invest/mid-term/oncology', label: '定制抗癌', short: 'MRD、肿瘤AI、个体化疫苗', desc: '定制抗癌（精准肿瘤）中线题材：MRD 复发监测、肿瘤数据与 AI、个体化疫苗、早筛与中国市场的入口，催化剂时间表、跟踪指标、美股 10 家评级与 2:1 研究门槛、失效条件' },
+    ],
+  },
+  {
     id: 'portfolio',
     step: '1',
     title: '我的组合',
