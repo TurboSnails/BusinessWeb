@@ -1,0 +1,33 @@
+.fq-fw { min-width: 0; color: #293630; }
+.fq-fw * { box-sizing: border-box; }
+.fq-fw section { min-width: 0; margin-bottom: 2rem; }
+.fq-fw h3 { margin: 0 0 .6rem; color: #234b40; font-size: 1.2rem; }
+.fq-fw h4 { margin: 0; color: #234b40; }
+.fq-fw p { line-height: 1.7; }
+.fq-fw-official { padding: 1rem 1.15rem; border: 1px solid #b8d2c6; border-radius: 10px; background: #f3f9f6; }
+.fq-fw-official-card { padding: .8rem 0; border-top: 1px solid #d7e5dd; }
+.fq-fw-official-card ul { margin: .6rem 0; padding-left: 1.2rem; }
+.fq-fw-source, .fq-fw-muted { color: #66756d; font-size: .88rem; }
+.fq-fw-note { padding: .9rem 1.1rem; border-left: 4px solid #879f94; background: #f5f7f6; }
+.fq-fw-observed { display: inline-block; margin-left: .35rem; padding: .1rem .35rem; border: 1px solid #d2c5aa; border-radius: 4px; color: #745d32; font-size: .72rem; font-weight: 400; white-space: nowrap; }
+.fq-fw-table-wrap { width: 100%; margin-top: .8rem; overflow-x: auto; border: 1px solid #dfe6e2; border-radius: 9px; }
+.fq-fw-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.fq-fw-table th, .fq-fw-table td { padding: .6rem .55rem; border-bottom: 1px solid #e8ecea; text-align: right; white-space: nowrap; }
+.fq-fw-table th:first-child, .fq-fw-table th:nth-child(2) { text-align: left; }
+.fq-fw-table thead { background: #f2f5f3; }
+.fq-fw-month { margin: 1rem 0; }
+.fq-fw-month h4 { margin-bottom: .4rem; }
+.fq-fw-empty-month { padding: 1rem; border: 1px dashed #bdcbc3; border-radius: 8px; }
+.fq-fw-details { margin: .65rem 0; border: 1px solid #dfe6e2; border-radius: 8px; background: #fff; }
+.fq-fw-details summary { padding: .7rem .85rem; cursor: pointer; color: #285f50; font-weight: 600; }
+.fq-fw-change-body { padding: 0 .85rem .85rem; }
+.fq-fw-change-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.fq-fw-change-columns h5 { margin: .4rem 0; }
+.fq-fw-code-list { max-height: 240px; overflow: auto; margin: .3rem 0; padding-left: 1.25rem; font-size: .85rem; overflow-wrap: anywhere; }
+.fq-fw-holdings { display: grid; gap: .5rem; }
+.fq-fw-state { padding: 2rem 1rem; color: #68776f; text-align: center; }
+.fq-fw-error { color: #923e35; }
+@media (max-width: 479px) {
+  .fq-fw-change-columns { grid-template-columns: minmax(0, 1fr); }
+  .fq-fw-observed { display: block; width: fit-content; margin: .2rem 0 0; }
+}

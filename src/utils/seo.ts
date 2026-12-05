@@ -48,7 +48,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/invest/my-plan': { title: '我的计划与持仓｜持仓、仓位分布与收益对比', description: '作者的持仓（2026-12-02 收盘重新起算，本金约 10.5 万美元，调仓时更新）：收益对比 QQQ / SPY、每只持仓的盈亏与贡献、按主题的仓位分布与风险；你自己的预算、配置类别、检查日与复盘为可选工具，只存本机。不构成投资建议、不承诺收益。', noindex: true },
   '/invest/etf': { title: 'ETF 投资指南', description: 'ETF 的选择、定投与网格交易思路。' },
   '/invest/tech-etf-compare': { title: '美股科技 ETF 对比｜XLK、VGT、SMH 等能长期跑赢 QQQ 吗', description: '16 只美股科技与成长 ETF 对比纳指 100（QQQ）：各期年化收益与超额、最大回撤（含 2000、2008、2020、2022 年）、波动、夏普、滚动 5 年跑赢比例、起点不同结论怎么变，官方持仓前十大与和 QQQ 的重合度；收盘后自动更新，不构成买卖建议。' },
-  '/invest/fundamental-quant': { title: '基本面量化｜书籍方法、因子与策略验证', description: '从《投资策略实战分析》出发，整理基本面量化方法、因子口径、策略研究卡及 A 股验证路径，与林奇式公司研究衔接。' },
+  '/invest/fundamental-quant': { title: '基本面量化｜A 股全市场选股器、因子证据与策略回测', description: '用事先写定的基本面规则给全 A 股打分：价值、质量、成长、盈余惊喜等 13 个因子的行业内位置，8 套规则的历史证据、扣成本回测、回撤与月度前推跟踪。' },
   '/invest/bond-fund-report': { title: '债基研究报告｜1—3 年持有', description: '2026 年 10 月债券基金研究报告存档，整理中短债、纯债与二级债基的历史数据和风险。原文数据未逐条复核。', noindex: true },
   '/invest/national-team': { title: '国家队持仓｜汇金、证金、社保的 A 股持仓', description: '按报告期追踪中央汇金、证金公司、社保基金等持有的 A 股：机构、行业、个股持仓与季度变化。' },
   // 对他人公开视频的整理，含未核实的说法，不交给搜索引擎

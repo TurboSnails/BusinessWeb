@@ -139,6 +139,22 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 
 2026-10-23 观察：`company-refresh.yml` 的行情步骤自 2026-10-20 起没有产出可提交的新值（远端四市场报价停滞于 10-19／10-20），而每日分析、DCF 预填、周期复盘仍持续提交。工作流的发布步骤排在 `npx vitest run src/data` 之后，验证失败即不提交；本轮修复的 4 处价格强耦合断言原先会在价格漂移后让该步骤失败。根因需 `gh` 登录后查运行日志；若确认为采集步骤失败，可先给工作流补 `SSL_CERT_FILE=$(uvx --python 3.12 --from yfinance-mcp-server==1.0.4 python -c "import certifi;print(certifi.where())")` 再重跑。
 
+## 基本面量化月度刷新
+
+在下个月第一个交易日收盘后，用有完整 A 股因子数据包的本机运行。先看行情计划，再补到目标交易日，确认更新报告的覆盖区间和跳过明细。
+
+```bash
+cd research-py
+uv run python -m factorlab.sources.cn_update --dry-run
+uv run python -m factorlab.sources.cn_update --until YYYY-MM-DD --resume
+uv run python -m factorlab.fq_site all
+uv run pytest -q tests/test_fq_site.py
+```
+
+- 行情更新可能耗时数小时。中断后沿用同一截止日期和 `--resume` 可以复用请求缓存。保留已冻结的财报和股本数据，避免全量重抓。
+- 导出后检查 `public/data/fundamental-quant/` 三个 JSON 的日期、更新提示和前推记录。行情未覆盖月末时，页面会标出回退日期。前推名单首次写入即冻结，发现旧名单或旧收益发生变化时脚本会报错。
+- 确认登记簿只追加本次截面读取事件。月度提交包含三个站点数据文件及相应的审计记录。正式预注册前推由既有流程独立维护，站点只转录已记账读数。
+
 ## 部署预算（2026-12-01）
 
 **约束**：Vercel Hobby 每天上限 100 次部署；超了以后后续提交显示「Deployment rate limited — retry in 24 hours」，站上数据与代码都停在最后一次成功部署。2026-11-24、11-29、11-30 至 12-01 都撞过（当时每次推 `main` 都建一次部署）。**被 Ignored Build Step（`scripts/vercel-ignore-build.sh`）取消的部署照样计数**（[Vercel 文档](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step)：canceled builds … still count towards your deployment quotas），所以 11-25 加的「只改数据且距上次部署不到 60 分钟就跳过」规则从来没省过额度；12-01 起默认关闭（`VERCEL_SKIP_WINDOW_SECONDS` 默认 0），只保留「只改未被页面引用的 docs → 跳过」（省构建时间）。**现行节流**：生产跟 `deploy` 分支，由 GitHub Actions 决定何时从 `main` 快进推上去（见下「生产部署改跟 deploy 分支」）；`main` 本身不再触发 Vercel 部署。
