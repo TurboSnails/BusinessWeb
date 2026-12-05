@@ -1,5 +1,4 @@
-import React, { useState } from 'react'
-import { TableWrap } from '../../components/ui'
+import React from 'react'
 import { actionLabel, freshnessOf, type MasterFreshness } from './freshness'
 import { hasComparison, NO_COMPARISON } from './picks'
 import type { HoldingRow, MasterEntry } from './types'
@@ -156,60 +155,6 @@ export function GroupDates({ masters, today, checkedAt }: { masters: MasterEntry
   )
 }
 
-function companyLabel(row: { ticker: string | null; issuer: string }): JSX.Element {
-  return (
-    <span className="mh-company">
-      <strong>{row.ticker ?? row.issuer}</strong>
-      {row.ticker ? <small>{row.issuer}</small> : <small className="mh-pending">代码待核</small>}
-    </span>
-  )
-}
-
-const PREVIEW_ROWS = 20
-
-function HoldingsTable({ master }: { master: MasterEntry }): JSX.Element {
-  const [showAll, setShowAll] = useState(false)
-  const rows = master.holdings
-  const visible = showAll ? rows : rows.slice(0, PREVIEW_ROWS)
-  return (
-    <>
-      <TableWrap label={`${master.name}最新一期 13F 持仓`} className="mh-table-wrap">
-        <table className="ui-table mh-table">
-          <thead>
-            <tr>
-              <th scope="col">公司</th>
-              <th scope="col" className="mh-num">占比</th>
-              <th scope="col" className="mh-num">市值</th>
-              <th scope="col" className="mh-num">股数</th>
-              <th scope="col">本季动作</th>
-              <th scope="col" className="mh-num">连续持有</th>
-              <th scope="col">期权（名义值）与可转债等</th>
-            </tr>
-          </thead>
-          <tbody>
-            {visible.map(row => (
-              <tr key={row.key}>
-                <th scope="row">{companyLabel(row)}</th>
-                <td className="mh-num">{row.shares > 0 ? fmtWeight(row.weight) : '—'}</td>
-                <td className="mh-num">{row.shares > 0 ? fmtUsd(row.value) : '—'}</td>
-                <td className="mh-num">{row.shares > 0 ? fmtShares(row.shares) : '—'}</td>
-                <td>{rowAction(master, row)}</td>
-                <td className="mh-num">{row.quartersHeld > 0 ? `${row.quartersHeld} 季` : '—'}</td>
-                <td>{sideText(row)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </TableWrap>
-      {rows.length > PREVIEW_ROWS && (
-        <button type="button" className="mh-more" onClick={() => setShowAll(v => !v)}>
-          {showAll ? `收起，只看前 ${PREVIEW_ROWS} 行` : `显示全部 ${rows.length} 行`}
-        </button>
-      )}
-    </>
-  )
-}
-
 const LIST_LIMIT = 15
 
 /** 长名单只列前 15 个，其余写总数 */
@@ -217,18 +162,6 @@ export function listText(items: string[]): string {
   if (!items.length) return '无'
   const head = items.slice(0, LIST_LIMIT).join('、')
   return items.length > LIST_LIMIT ? `${head} 等 ${items.length} 家` : head
-}
-
-function ChangeLists({ master }: { master: MasterEntry }): JSX.Element | null {
-  const added = stockRows(master).filter(row => row.action === 'new')
-  if (!added.length && !master.exits.length) return null
-  return (
-    <div className="mh-changes">
-      <p><strong>本季新进</strong> {listText(added.map(row => `${row.ticker ?? row.issuer} ${fmtWeight(row.weight)}`))}</p>
-      <p><strong>本季清仓</strong> {listText(master.exits.map(exit => `${exit.ticker ?? exit.issuer}（上期 ${fmtWeight(exit.prevWeight)}）`))}</p>
-      {master.confidentialOmitted && master.exits.length > 0 && <p className="mh-warn" role="note">{CONFIDENTIAL_HINT}</p>}
-    </div>
-  )
 }
 
 function MasterStatus({ master, level }: { master: MasterEntry; level: MasterFreshness['level'] }): JSX.Element {
@@ -248,71 +181,48 @@ function MasterStatus({ master, level }: { master: MasterEntry; level: MasterFre
   )
 }
 
-function MasterDetail({ master, freshness }: { master: MasterEntry; freshness: MasterFreshness }): JSX.Element {
+/** 单人视图与详情页共用的抬头：四个日期、新鲜度、核验与保密提示、补充说明、EDGAR 链接 */
+export function MasterHeader({ master, freshness }: { master: MasterEntry; freshness: MasterFreshness }): JSX.Element {
   return (
-    <article
-      id={`mh-master-${master.slug}`}
-      className={`mh-detail${freshness.level === 'stale' ? ' mh-detail--stale' : ''}`}
-      aria-labelledby={`mh-master-title-${master.slug}`}
-    >
-      <header className="mh-detail__head">
-        <h3 id={`mh-master-title-${master.slug}`}>{master.name} · {master.filer}</h3>
-        <span className="mh-detail__group">{master.group === 'value' ? '价值组 · 进入选股' : '宏观组 · 只看风向，不进选股'}</span>
-      </header>
+    <>
       <MasterDates master={master} freshness={freshness} />
       <MasterStatus master={master} level={freshness.level} />
-      {master.status === 'no-filing' || !master.holdings.length ? (
-        <p className="mh-empty">暂无可显示的持仓。</p>
-      ) : (
-        <>
-          <p className="mh-detail__total">
-            股票合计 {master.totalValue != null ? fmtUsd(master.totalValue) : '—'}，共 {master.holdings.length} 家发行人；占比按股票市值计算，期权按标的名义值、可转债等本金类证券按市值单列，都不计入占比。
-          </p>
-          <ChangeLists master={master} />
-          <HoldingsTable master={master} />
-        </>
-      )}
-    </article>
+    </>
   )
 }
 
-/** ③ 每人持仓：卡片列表选一位，下方展开他的完整持仓 */
-export default function MasterCards({ masters, checkedAt, today, selected, onSelect }: {
+/** ③ 每人持仓：每张卡片点开进入这位大师的独立视图 */
+export default function MasterCards({ masters, checkedAt, today, onSelect }: {
   masters: MasterEntry[]
   checkedAt: string
   today: string
-  selected: string | null
   onSelect(slug: string): void
 }): JSX.Element {
-  const current = masters.find(m => m.slug === selected) ?? masters[0]
   return (
-    <div className="mh-cards-wrap">
-      <ul className="mh-cards" aria-label="选择一位大师">
-        {masters.map(master => {
-          const freshness = freshnessOf(master, checkedAt, today)
-          const top = stockRows(master).slice(0, 3)
-          const active = master.slug === current?.slug
-          return (
-            <li key={master.slug} className={`mh-card${freshness.level === 'stale' || master.checkStatus === 'failed' ? ' mh-card--stale' : ''}${active ? ' is-active' : ''}`}>
-              <button type="button" className="mh-card__btn" aria-pressed={active} onClick={() => onSelect(master.slug)}>
-                <span className="mh-card__title">
-                  <strong>{master.name}</strong>
-                  <FreshnessBadge level={freshness.level} />
-                </span>
-                <span className="mh-card__filer">{master.filer} · {master.group === 'value' ? '价值组' : '宏观组'}</span>
-                <span className="mh-card__top">{top.length ? top.map(row => `${row.ticker ?? row.issuer} ${fmtWeight(row.weight)}`).join(' · ') : '暂无持仓'}</span>
-              </button>
-              <MasterDates master={master} freshness={freshness} />
-              <Warnings master={master} />
-              {masterNotes(master).map(text => <p key={text} className="mh-note" role="note">{text}</p>)}
-              {freshness.level === 'stale' && (
-                <a className="mh-card__edgar" href={edgarFilingsUrl(master.cik)} target="_blank" rel="noopener noreferrer">已过期：去 EDGAR 查新申报</a>
-              )}
-            </li>
-          )
-        })}
-      </ul>
-      {current && <MasterDetail master={current} freshness={freshnessOf(current, checkedAt, today)} />}
-    </div>
+    <ul className="mh-cards" aria-label="选择一位大师">
+      {masters.map(master => {
+        const freshness = freshnessOf(master, checkedAt, today)
+        const top = stockRows(master).slice(0, 3)
+        return (
+          <li key={master.slug} className={`mh-card${freshness.level === 'stale' || master.checkStatus === 'failed' ? ' mh-card--stale' : ''}`}>
+            <button type="button" className="mh-card__btn" onClick={() => onSelect(master.slug)}>
+              <span className="mh-card__title">
+                <strong>{master.name}</strong>
+                <FreshnessBadge level={freshness.level} />
+              </span>
+              <span className="mh-card__filer">{master.filer} · {master.group === 'value' ? '价值组' : '宏观组'}</span>
+              <span className="mh-card__top">{top.length ? top.map(row => `${row.ticker ?? row.issuer} ${fmtWeight(row.weight)}`).join(' · ') : '暂无持仓'}</span>
+              <span className="mh-card__open">查看仓位分布 →</span>
+            </button>
+            <MasterDates master={master} freshness={freshness} />
+            <Warnings master={master} />
+            {masterNotes(master).map(text => <p key={text} className="mh-note" role="note">{text}</p>)}
+            {freshness.level === 'stale' && (
+              <a className="mh-card__edgar" href={edgarFilingsUrl(master.cik)} target="_blank" rel="noopener noreferrer">已过期：去 EDGAR 查新申报</a>
+            )}
+          </li>
+        )
+      })}
+    </ul>
   )
 }

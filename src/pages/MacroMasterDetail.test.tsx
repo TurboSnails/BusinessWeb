@@ -334,7 +334,7 @@ describe('方法说明指标', () => {
     expect(within(group).queryByRole('button', { name: /^方法说明/ })).toBeNull()
   })
 
-  describe('最新 13F 持仓摘要', () => {
+  describe('持仓与仓位分布', () => {
     const druckenmiller: MasterEntry = {
       slug: 'druckenmiller', name: '斯坦利·德鲁肯米勒', group: 'macro', filer: 'Duquesne Family Office', cik: '1536411',
       status: 'ok', period: '2026-09-30', filedAt: '2026-11-16', accession: 'a',
@@ -364,20 +364,22 @@ describe('方法说明指标', () => {
 
     afterEach(() => vi.mocked(useMasterHoldings).mockReturnValue({ state: 'loading' }))
 
-    it('德鲁肯米勒详情页显示前 10 大、日期、新鲜度与持仓页链接', () => {
+    it('德鲁肯米勒详情页显示持仓与仓位分布、日期、新鲜度与持仓页链接', () => {
       state({ state: 'ok', readings: {}, asOf: '' })
       holdings()
       renderAt('druckenmiller')
-      const section = screen.getByRole('region', { name: '最新 13F 持仓' })
-      expect(within(section).getByText('2026-09-30')).toBeTruthy()
+      const section = screen.getByRole('region', { name: '持仓与仓位分布' })
+      expect(within(section).getAllByText(/2026-09-30/).length).toBeGreaterThan(1)
       expect(within(section).getByText('2026-11-16')).toBeTruthy()
       expect(within(section).getByText('最新')).toBeTruthy()
-      const table = within(section).getByRole('region', { name: '斯坦利·德鲁肯米勒前 10 大 13F 持仓' })
-      expect(within(table).getAllByRole('row').slice(1)).toHaveLength(10)
+      expect(within(section).getByRole('list', { name: '斯坦利·德鲁肯米勒行业分布' })).toBeTruthy()
+      expect(within(section).getByRole('list', { name: '斯坦利·德鲁肯米勒资产类型分布' })).toBeTruthy()
+      const table = within(section).getByRole('region', { name: '斯坦利·德鲁肯米勒完整持仓' })
+      expect(within(table).getAllByRole('row').slice(1)).toHaveLength(12)
       expect(within(table).getByText('2026Q2→Q3 加仓（+25.0%）')).toBeTruthy()
       expect(within(section).getByText(/T1 /)).toBeTruthy()
       expect(within(section).getByText(/GONE（上期 3\.0%）/)).toBeTruthy()
-      expect(within(section).getByRole('link', { name: '查看全部持仓与跨大师汇总' }).getAttribute('href'))
+      expect(within(section).getByRole('link', { name: '在大师持仓页打开，并与其他大师对比' }).getAttribute('href'))
         .toBe('/invest/macro-masters?view=holdings&master=druckenmiller')
     })
 
@@ -393,7 +395,7 @@ describe('方法说明指标', () => {
         },
       })
       renderAt('druckenmiller')
-      const section = screen.getByRole('region', { name: '最新 13F 持仓' })
+      const section = screen.getByRole('region', { name: '持仓与仓位分布' })
       expect(within(section).getByText('核验失败，显示上次数据')).toBeTruthy()
       expect(within(section).getAllByText('公开表有保密省略，未列出的不代表清仓')).toHaveLength(2)
     })
@@ -408,7 +410,7 @@ describe('方法说明指标', () => {
     it('数据未读到时不显示摘要', () => {
       state({ state: 'ok', readings: {}, asOf: '' })
       renderAt('druckenmiller')
-      expect(screen.queryByRole('region', { name: '最新 13F 持仓' })).toBeNull()
+      expect(screen.queryByRole('region', { name: '持仓与仓位分布' })).toBeNull()
     })
   })
 })

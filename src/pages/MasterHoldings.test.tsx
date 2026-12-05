@@ -19,17 +19,18 @@ vi.mock('../data/companies', async () => {
 })
 vi.mock('../utils/dataJson', async () => {
   const actual = await vi.importActual<typeof import('../utils/dataJson')>('../utils/dataJson')
-  return { ...actual, loadDataset: vi.fn() }
+  return { ...actual, loadDataset: vi.fn(), loadDataJson: vi.fn() }
 })
 
 import { loadCompaniesResult } from '../data/companies'
-import { loadDataset } from '../utils/dataJson'
+import { loadDataJson, loadDataset } from '../utils/dataJson'
 import { useMasterHoldings } from '../features/master-holdings/load'
 import MasterHoldings, { MASTER_HOLDINGS_NOTE } from './MasterHoldings'
 
 const mockedHoldings = vi.mocked(useMasterHoldings)
 const mockedCompanies = vi.mocked(loadCompaniesResult)
 const mockedDataset = vi.mocked(loadDataset)
+const mockedDataJson = vi.mocked(loadDataJson)
 
 function row(ticker: string | null, weight: number, extra: Partial<HoldingRow> = {}): HoldingRow {
   return {
@@ -124,6 +125,7 @@ beforeEach(() => {
   mockedHoldings.mockReturnValue({ state: 'ok', data: payload(), meta })
   mockedCompanies.mockImplementation(market => Promise.resolve({ list: market === 'us' ? [aapl()] : [], partial: false }))
   mockedDataset.mockResolvedValue({ data: { symbols: ['AAPL', 'KO'] }, meta: null } as never)
+  mockedDataJson.mockResolvedValue({ items: [{ c: 'AAPL', m: 'us', s: '信息技术' }, { c: 'NTRA', m: 'us', s: '医疗保健' }] } as never)
 })
 
 afterEach(() => {
@@ -175,11 +177,13 @@ describe('MasterHoldings', () => {
 
   it('卡片显示补充说明，宏观组风向列出指数期权', async () => {
     const user = userEvent.setup()
-    renderPage('/invest/macro-masters?view=holdings&master=druckenmiller')
+    const view = renderPage('/invest/macro-masters?view=holdings&master=druckenmiller')
     const detail = await screen.findByRole('article', { name: /斯坦利·德鲁肯米勒/ })
     expect(within(detail).getByText('金额单位已按千美元换算')).toBeTruthy()
-    expect(within(detail).getByText('2026-11-16')).toBeTruthy()
-    await user.click(screen.getByRole('button', { name: '宏观组' }))
+    expect(within(detail).getAllByText('2026-11-16').length).toBeGreaterThan(0)
+    view.unmount()
+    renderPage()
+    await user.click(await screen.findByRole('button', { name: '宏观组' }))
     const signals = screen.getByRole('region', { name: '宏观组风向读数' })
     expect(within(signals).getByText('指数类')).toBeTruthy()
     expect(within(signals).getByText('2.0 亿美元（无上季数据）')).toBeTruthy()
@@ -192,7 +196,9 @@ describe('MasterHoldings', () => {
     expect(detail.className).toContain('mh-detail--stale')
     expect(within(detail).getByText('已过期')).toBeTruthy()
     expect(within(detail).getByRole('link', { name: '去 EDGAR 查新申报' }).getAttribute('href')).toContain('sec.gov/cgi-bin/browse-edgar')
-    expect(screen.getAllByRole('link', { name: '已过期：去 EDGAR 查新申报' }).length).toBe(3)
+    cleanup()
+    renderPage()
+    expect((await screen.findAllByRole('link', { name: '已过期：去 EDGAR 查新申报' })).length).toBe(3)
   })
 
   it('截止日已过但已检查的大师显示等待新一期，不报错', async () => {
@@ -202,8 +208,10 @@ describe('MasterHoldings', () => {
     mockedHoldings.mockReturnValue({ state: 'ok', data: payload({ masters: [...payload().masters, late] }), meta })
     renderPage('/invest/macro-masters?view=holdings&master=ackman')
     const detail = await screen.findByRole('article', { name: /比尔·阿克曼/ })
-    expect(within(detail).getByText('等待新一期')).toBeTruthy()
-    expect(screen.getByText(/较早一期：比尔·阿克曼 2026-03-31（等待新一期）/)).toBeTruthy()
+    expect(within(detail).getAllByText('等待新一期').length).toBeGreaterThan(0)
+    cleanup()
+    renderPage()
+    expect(await screen.findByText(/较早一期：比尔·阿克曼 2026-03-31（等待新一期）/)).toBeTruthy()
   })
 
   it('读取失败时给出白话原因', () => {
@@ -231,12 +239,14 @@ describe('MasterHoldings', () => {
     const data = payload()
     data.masters[1] = { ...data.masters[1], checkStatus: 'failed', confidentialOmitted: true }
     mockedHoldings.mockReturnValue({ state: 'ok', data, meta })
-    renderPage('/invest/macro-masters?view=holdings&master=duan-yongping')
+    renderPage()
     expect(await screen.findByText('核验失败，显示上次数据：段永平')).toBeTruthy()
     const card = screen.getByRole('button', { name: /段永平/ }).closest('li')!
     expect(within(card).getByText('核验失败，显示上次数据')).toBeTruthy()
     expect(within(card).getByText('公开表有保密省略，未列出的不代表清仓')).toBeTruthy()
-    const detail = screen.getByRole('article', { name: /段永平/ })
+    cleanup()
+    renderPage('/invest/macro-masters?view=holdings&master=duan-yongping')
+    const detail = await screen.findByRole('article', { name: /段永平/ })
     const exits = within(detail).getByText(/本季清仓/).closest('div')!
     expect(within(exits).getByText('公开表有保密省略，未列出的不代表清仓')).toBeTruthy()
   })
@@ -303,13 +313,15 @@ describe('MasterHoldings', () => {
     }
     mockedHoldings.mockReturnValue({ state: 'ok', data, meta })
     const user = userEvent.setup()
-    renderPage('/invest/macro-masters?view=holdings&master=druckenmiller')
+    renderPage()
     await user.click(await screen.findByRole('button', { name: '宏观组' }))
     const signals = screen.getByRole('region', { name: '宏观组风向读数' })
     expect(within(signals).getByText('指数类')).toBeTruthy()
     expect(within(signals).getByText('2.0 亿美元（上季 1.5 亿美元，+5,000 万美元）')).toBeTruthy()
     expect(screen.getByText(/斯坦利·德鲁肯米勒：1 笔，市值 3,000 万美元（本金 2,500 万美元）/)).toBeTruthy()
-    const detail = screen.getByRole('article', { name: /斯坦利·德鲁肯米勒/ })
+    cleanup()
+    renderPage('/invest/macro-masters?view=holdings&master=druckenmiller')
+    const detail = await screen.findByRole('article', { name: /斯坦利·德鲁肯米勒/ })
     expect(within(detail).getByText('仅可转债等本金类')).toBeTruthy()
     expect(within(detail).queryByText('仅期权', { selector: 'td' })).toBeTruthy()
   })
@@ -330,5 +342,28 @@ describe('MasterHoldings', () => {
     const alphabetRow = within(cross).getByText('ALPHABET INC').closest('tr')!
     expect(within(alphabetRow).getByText('4 位')).toBeTruthy()
     expect(within(alphabetRow).getByText(/段永平 GOOG 2\.3%/)).toBeTruthy()
+  })
+
+  it('网址带 master 时直接打开这位大师的独立视图，可切换与返回总览', async () => {
+    const user = userEvent.setup()
+    renderPage('/invest/macro-masters?view=holdings&master=druckenmiller')
+    const view = await screen.findByRole('article', { name: /斯坦利·德鲁肯米勒/ })
+    expect(within(view).getByRole('heading', { level: 1, name: '斯坦利·德鲁肯米勒 · 13F 持仓与仓位分布' })).toBeTruthy()
+    expect(await within(view).findByText(/已分类 \d/)).toBeTruthy()
+    const sectorsList = within(view).getByRole('list', { name: '斯坦利·德鲁肯米勒行业分布' })
+    expect(within(sectorsList).getByText('医疗保健')).toBeTruthy()
+    expect(within(sectorsList).queryByText('信息技术')).toBeNull()
+    expect(screen.queryByRole('region', { name: '优中选优：价值组持仓排序' })).toBeNull()
+
+    await user.selectOptions(screen.getByRole('combobox', { name: /切换大师/ }), 'buffett')
+    const buffett = await screen.findByRole('article', { name: /沃伦·巴菲特/ })
+    const buffettSectors = within(buffett).getByRole('list', { name: '沃伦·巴菲特行业分布' })
+    expect(within(buffettSectors).getByText('信息技术')).toBeTruthy()
+    expect(within(buffettSectors).queryByText('医疗保健')).toBeNull()
+
+    await user.click(screen.getByRole('button', { name: '← 返回大师持仓总览' }))
+    expect(await screen.findByRole('region', { name: '优中选优：价值组持仓排序' })).toBeTruthy()
+    await user.click(screen.getByRole('button', { name: /段永平/ }))
+    expect(await screen.findByRole('article', { name: /段永平/ })).toBeTruthy()
   })
 })

@@ -9,10 +9,11 @@ import { useCandidates } from '../features/candidates/useCandidates'
 import CrossSummary from '../features/master-holdings/CrossSummary'
 import { freshnessOf } from '../features/master-holdings/freshness'
 import { useMasterHoldings } from '../features/master-holdings/load'
-import MasterCards, { CHECK_FAILED_HINT, FRESHNESS_LABEL, GroupDates, fmtShares, todayLocal } from '../features/master-holdings/MasterCards'
+import MasterAllocation, { useSectorIndex } from '../features/master-holdings/MasterAllocation'
+import MasterCards, { CHECK_FAILED_HINT, FRESHNESS_LABEL, GroupDates, MasterHeader, fmtShares, todayLocal } from '../features/master-holdings/MasterCards'
 import PicksTable from '../features/master-holdings/PicksTable'
 import { buildPicks } from '../features/master-holdings/picks'
-import type { MasterHoldingsPayload } from '../features/master-holdings/types'
+import type { MasterEntry, MasterHoldingsPayload } from '../features/master-holdings/types'
 import { loadDataset } from '../utils/dataJson'
 import type { DatasetMeta } from '../utils/datasetEnvelope'
 import '../styles/master-holdings.css'
@@ -141,13 +142,74 @@ function Deceased({ data }: { data: MasterHoldingsPayload }): JSX.Element | null
   )
 }
 
+/** 一位大师的独立视图（?view=holdings&master=<slug>）：可切换到其他大师，可返回总览 */
+function MasterView({ data, master, today, onSelect, onBack }: {
+  data: MasterHoldingsPayload
+  master: MasterEntry
+  today: string
+  onSelect(slug: string): void
+  onBack(): void
+}): JSX.Element {
+  const sectors = useSectorIndex()
+  const freshness = freshnessOf(master, data.checkedAt, today)
+  return (
+    <>
+      <nav className="mh-viewbar" aria-label="大师切换">
+        <button type="button" className="mh-back" onClick={onBack}>← 返回大师持仓总览</button>
+        <label className="mh-switch">
+          切换大师
+          <select value={master.slug} onChange={event => onSelect(event.target.value)}>
+            {data.masters.map(m => <option key={m.slug} value={m.slug}>{m.name}（{m.group === 'value' ? '价值组' : '宏观组'}）</option>)}
+          </select>
+        </label>
+      </nav>
+      <article
+        id={`mh-master-${master.slug}`}
+        className={`mh-view${freshness.level === 'stale' ? ' mh-detail--stale' : ''}`}
+        aria-labelledby={`mh-master-title-${master.slug}`}
+      >
+        <header className="page-head mh-head">
+          <h1 id={`mh-master-title-${master.slug}`}>{master.name} · 13F 持仓与仓位分布</h1>
+          <p className="mh-head__sub">{master.filer} · {master.group === 'value' ? '价值组，进入选股排序' : '宏观组，只看风向，不进选股排序'}</p>
+          <Callout tone="warn" className="mh-head__note">{MASTER_HOLDINGS_NOTE}</Callout>
+        </header>
+        <MasterHeader master={master} freshness={freshness} />
+        <MasterAllocation master={master} sectors={sectors} />
+      </article>
+    </>
+  )
+}
+
 function Loaded({ data, meta }: { data: MasterHoldingsPayload; meta: DatasetMeta }): JSX.Element {
   const today = todayLocal()
   const [params, setParams] = useSearchParams()
-  const selected = params.get('master')
+  const selected = data.masters.find(m => m.slug === params.get('master')) ?? null
+
+  // 切换大师或从总览点开时回到页顶；直接打开深链接时不动
+  const lastSlug = useRef(selected?.slug ?? null)
+  useEffect(() => {
+    const slug = selected?.slug ?? null
+    if (slug === lastSlug.current) return
+    lastSlug.current = slug
+    if (slug && typeof window.scrollTo === 'function' && !/jsdom/i.test(navigator.userAgent)) window.scrollTo({ top: 0 })
+  }, [selected])
+
+  const setMaster = (slug: string | null): void => {
+    const next = new URLSearchParams(params)
+    if (slug) next.set('master', slug)
+    else next.delete('master')
+    setParams(next)
+  }
+
+  if (selected) {
+    return <MasterView data={data} master={selected} today={today} onSelect={setMaster} onBack={() => setMaster(null)} />
+  }
+  return <Overview data={data} meta={meta} today={today} onSelect={setMaster} />
+}
+
+function Overview({ data, meta, today, onSelect }: { data: MasterHoldingsPayload; meta: DatasetMeta; today: string; onSelect(slug: string): void }): JSX.Element {
   const companies = useUsCompanies()
   const candidates = useCandidates(true)
-  const scrolled = useRef(false)
 
   const valueMasters = useMemo(() => data.masters.filter(m => m.group === 'value' && m.status !== 'no-filing'), [data])
   const companyList = companies.state === 'ok' ? companies.list : null
@@ -158,18 +220,6 @@ function Loaded({ data, meta }: { data: MasterHoldingsPayload; meta: DatasetMeta
     [data, companyList, sp500Set],
   )
   const marketsReady = companies.state === 'ok' && !companies.partial && sp500Set != null
-
-  useEffect(() => {
-    if (!selected || scrolled.current) return
-    scrolled.current = true
-    document.getElementById(`mh-master-${selected}`)?.scrollIntoView?.({ block: 'start' })
-  }, [selected])
-
-  const selectMaster = (slug: string): void => {
-    const next = new URLSearchParams(params)
-    next.set('master', slug)
-    setParams(next, { replace: true })
-  }
 
   const dataDateText = companies.state === 'ok' && companies.dataDates.length ? companies.dataDates.join('、') : null
   const priceNote = companies.state === 'ok'
@@ -221,8 +271,8 @@ function Loaded({ data, meta }: { data: MasterHoldingsPayload; meta: DatasetMeta
 
       <section className="mh-section" aria-labelledby="mh-masters">
         <h2 id="mh-masters">③ 每人持仓</h2>
-        <p className="mh-lead">各人申报日不同，每张卡片写的是各自那一期的日期。点一位查看完整持仓、本季新进与清仓。</p>
-        <MasterCards masters={data.masters} checkedAt={data.checkedAt} today={today} selected={selected} onSelect={selectMaster} />
+        <p className="mh-lead">各人申报日不同，每张卡片写的是各自那一期的日期。点开一位查看这位自己的仓位分布：行业、资产类型、集中度、完整持仓与本季变化。</p>
+        <MasterCards masters={data.masters} checkedAt={data.checkedAt} today={today} onSelect={onSelect} />
       </section>
     </>
   )
