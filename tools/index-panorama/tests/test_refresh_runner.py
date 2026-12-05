@@ -367,6 +367,20 @@ class TestBundleGate(unittest.TestCase):
         self.assertFalse(rr.bundle_gate(good, bad, fd, raw)["ok"])
 
 
+class TestBundleSchema(unittest.TestCase):
+    def test_legacy_bundle_without_np(self):
+        old = mini_bundle()
+        del old["indices"][0]["np"]
+        new = mini_bundle()
+        gate = rr.bundle_gate(old, new, fd, None)
+        self.assertTrue(gate["ok"], gate["problems"])
+
+        lost = copy.deepcopy(new)
+        lost["indices"][0]["pe"] = [None] * len(lost["indices"][0]["d"])
+        gate = rr.bundle_gate(old, lost, fd, None)
+        self.assertTrue(any(".pe: 整列消失" in p for p in gate["problems"]), gate["problems"])
+
+
 class TestCommitPaths(unittest.TestCase):
     def test_whitelist(self):
         paths = rr.commit_paths(HERE)

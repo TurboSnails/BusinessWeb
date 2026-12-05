@@ -1,11 +1,11 @@
 {
- "generatedAt": "2026-12-05T14:56:21Z",
+ "generatedAt": "2026-12-05T20:46:14Z",
  "asOf": "2026-12-04",
  "mode": "offline",
  "before": {
   "baseline": "reports/round2-baseline.json",
   "baselineAsOf": "2026-11-13",
-  "previousBundleGeneratedAt": "2026-12-05T13:09:31Z"
+  "previousBundleGeneratedAt": "2026-12-05T14:56:21Z"
  },
  "providers": {
   "domestic": {
@@ -862,13 +862,13 @@
       "frequency": "single",
       "unit": "亿元",
       "reason": "",
-      "count": 10,
+      "count": 11,
       "first": "2026-11-13",
       "last": "2026-12-03"
      },
      "filled": true,
      "lost": false,
-     "delta": 10
+     "delta": 11
     },
     "amt": {
      "before": {
@@ -902,9 +902,9 @@
       "last": null
      },
      "previousBundle": {
-      "count": 0,
-      "first": null,
-      "last": null
+      "count": 1690,
+      "first": "2019-12-16",
+      "last": "2026-12-04"
      },
      "after": {
       "status": "ok",
@@ -1207,13 +1207,13 @@
       "frequency": "single",
       "unit": "亿元",
       "reason": "",
-      "count": 10,
+      "count": 11,
       "first": "2026-11-13",
       "last": "2026-12-03"
      },
      "filled": true,
      "lost": false,
-     "delta": 10
+     "delta": 11
     },
     "amt": {
      "before": {
@@ -1247,9 +1247,9 @@
       "last": null
      },
      "previousBundle": {
-      "count": 0,
-      "first": null,
-      "last": null
+      "count": 1690,
+      "first": "2019-12-16",
+      "last": "2026-12-04"
      },
      "after": {
       "status": "ok",
@@ -4237,13 +4237,13 @@
       "frequency": "single",
       "unit": "倍",
       "reason": "",
-      "count": 10,
+      "count": 11,
       "first": "2026-11-13",
       "last": "2026-12-03"
      },
      "filled": true,
      "lost": false,
-     "delta": 10
+     "delta": 11
     },
     "pb": {
      "before": {
@@ -4262,13 +4262,13 @@
       "frequency": "single",
       "unit": "倍",
       "reason": "",
-      "count": 10,
+      "count": 11,
       "first": "2026-11-13",
       "last": "2026-12-03"
      },
      "filled": true,
      "lost": false,
-     "delta": 10
+     "delta": 11
     },
     "dy": {
      "before": {
@@ -4312,13 +4312,13 @@
       "frequency": "single",
       "unit": "亿元",
       "reason": "",
-      "count": 10,
+      "count": 11,
       "first": "2026-11-13",
       "last": "2026-12-03"
      },
      "filled": true,
      "lost": false,
-     "delta": 10
+     "delta": 11
     },
     "amt": {
      "before": {
@@ -14928,7 +14928,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -15273,7 +15273,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -16308,7 +16308,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -16653,7 +16653,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -16998,7 +16998,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -17343,7 +17343,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -17688,7 +17688,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -18378,7 +18378,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -19068,7 +19068,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -19413,7 +19413,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -20103,7 +20103,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -21138,7 +21138,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -22173,7 +22173,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",
@@ -22518,7 +22518,7 @@
      },
      "after": {
       "status": "ok",
-      "provider": "domestic",
+      "provider": "csi",
       "frequency": "daily",
       "unit": "倍",
       "reason": "",

@@ -354,8 +354,8 @@ def bundle_gate(old: dict | None, new: dict | None, fd, eps_raw: dict | None) ->
         if not o:
             continue
         for f in FIELDS:
-            om = {d: v for d, v in zip(o["d"], o[f]) if v is not None}
-            nm = {d: v for d, v in zip(n["d"], n[f]) if v is not None}
+            om = {d: v for d, v in zip(o["d"], o.get(f, ())) if v is not None}
+            nm = {d: v for d, v in zip(n["d"], n.get(f, ())) if v is not None}
             rolling = (is_rolling_tail_source((o.get("sources") or {}).get(f))
                        and is_rolling_tail_source((n.get("sources") or {}).get(f)))
             diff = _series_diff(om, nm, rolling_tail=rolling)
@@ -388,7 +388,7 @@ def bundle_gate(old: dict | None, new: dict | None, fd, eps_raw: dict | None) ->
     if eps_raw is not None:
         floors = {m["code"]: max(m["floor"], SINCE) for m in fd.INDICES}
         for code, n in N.items():
-            got = {d: v for d, v in zip(n["d"], n["eps"]) if v is not None}
+            got = {d: v for d, v in zip(n["d"], n.get("eps", ())) if v is not None}
             node = (eps_raw.get("series") or {}).get(code)
             exp = {}
             if node:

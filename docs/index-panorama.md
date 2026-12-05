@@ -4,6 +4,12 @@
 
 入口：投资 › 工具与参考 ›「指数全景」，地址 `/index-panorama/`（须整页打开，不要走 SPA `navigate`）。源码与刷新管线来自朋友仓库同构目录，本站独立维护发布副本。
 
+## 上游同步
+
+同步基准见 `tools/index-panorama/.friend-commit`，下次从该文件记录的提交开始三方合并。
+
+本次合并中，399976.SZ、399989.SZ、399997.SZ 的 PE 从 domestic 切换至新入库的中证序列。两边均为中证 peg，同日逐值一致，分别为 2,809、2,809、2,788 个观测。
+
 ## 目录
 
 | 路径 | 内容 | 是否公开 |
@@ -44,7 +50,18 @@ npm run index-panorama:publish                         # 校验并发布到 publ
 npm run index-panorama:check
 ```
 
-runner 在隔离目录里跑完整流程（腾讯/中证行情 → domestic → supplemental → 原站 EPS → 生成数据包 → 门禁 → 复算审计），通过后才备份并原子替换源目录数据。退出码：0 全部成功；10 部分成功（有来源沿用旧缓存，或跳过了 EPS），已通过门禁；20 失败，数据未改；3 另一次刷新正在进行。报告写在 `tools/index-panorama/reports/refresh/last-refresh.{md,json}`。
+runner 在隔离目录中执行以下步骤。
+
+1. **S1 行情与中证。** `fetch_data.py` 更新腾讯与申万行情、国证成交额与成交量及自算换手率，再更新已有中证缓存的指数。
+2. **S2 Domestic。** 重建国内外指数估值缓存，校验失败时沿用上一版。
+3. **S3 Supplemental。** 更新中证和国证快照、恒生及欧美补充数据，校验失败时沿用上一版。
+4. **S4 原站 EPS。** 用 Playwright 采集并校验重采样后的序列。
+5. **S4b 成分股财报。** 用中证成分权重和东方财富财报计算整体法 ROE 与 TTM 归母净利润，保留达到覆盖要求的报告期。
+6. **S5 生成最终包。** `fetch_data.py --enrich-only` 合并行情缓存与 domestic、supplemental、original_eps、constituent_fin。
+7. **S6 门禁与复算。** 检查结构、名册、字段观测、日期、选源及原站 EPS 与原始数据的一致性，并运行复算审计。
+8. **S7 替换源数据。** 备份后逐文件原子替换，最后替换数据包，失败时回滚。
+
+退出码 0 表示全部成功，10 表示通过门禁但部分来源沿用旧缓存或跳过 EPS，20 表示刷新失败，3 表示另一次刷新正在进行。报告写入 `tools/index-panorama/reports/refresh/last-refresh.{md,json}`。
 
 不要直接跑在线全量 `fetch_data.py`（会把 50 多列 PE/股息率的选源从 domestic 切到中证），也不要用 `fetch_data.py --collect-providers`（不会保存 domestic.json）。细节见 `tools/index-panorama/reports/remote-refresh-readiness.md`。
 
@@ -57,7 +74,7 @@ runner 在隔离目录里跑完整流程（腾讯/中证行情 → domestic → 
 - 运行环境固定 `ubuntu-24.04` + Python 3.12：`ubuntu-latest` 已指向 26.04，而 `playwright==1.55.0` 的 `install --with-deps` 不支持该系统（首次手动运行 43836609715 在安装依赖步骤失败）。以后要换系统，先确认 Playwright 版本支持再一起改。
 - 同组 `concurrency` 不并行；`permissions: contents: write`；超时 45 分钟。
 - 大且可重新下载的 raw（`domestic_raw` 非 `accum_*`、`supplemental_raw/shiller`）不入库，用 `actions/cache` 保留；缓存未命中时在线重下（本机冷缓存实测约 6.5 分钟）。
-- runner 退出 0 或 10 才发布；发布脚本再次校验并拒绝“指数减少、字段末日回退、整列消失”。失败时丢弃全部改动，线上保留上一版。
+- runner 退出 0 或 10 才发布；发布脚本再次校验并拒绝“指数减少、字段末日回退、整列消失、区间内丢失旧观测”。失败时丢弃全部改动，线上保留上一版。
 - 数据包的实际观测和上一版相同（休市、来源没更新）时不提交，不产生部署。
 - 提交只包含 runner 的白名单（`--print-commit-paths`）和 `public/index-panorama`。
 - 退出 10 记为警告（成功），20/3 或发布失败记为失败；报告写进运行 Summary 并上传为 artifact。

@@ -163,6 +163,58 @@ test('publish/check/restore：白名单复制、删除多余文件、拒绝退�
   assert.equal(restore({ source: fresh, target }).restored, false)
 })
 
+test('compareBundles：蛋卷临时尾点可替换，周一网格与不同来源的旧点受保护', () => {
+  const url = 'https://danjuanfunds.com/djapi/index_eva/pe_history/399006'
+  const before = { code: 'A', d: ['2026-11-09', '2026-11-13'], pe: [1, 1], sources: { pe: { url } } }
+  const after = { ...before, d: ['2026-11-09', '2026-11-16'] }
+  const compare = () => compareBundles({ indices: [before] }, { indices: [after] })
+  assert.deepEqual(compare(), [])
+  after.sources = { pe: { url: 'https://example.com/pe' } }
+  assert.match(compare()[0], /区间内丢失.*2026-11-13/)
+  after.sources = before.sources
+  before.d[1] = '2026-11-16'
+  after.d[1] = '2026-11-17'
+  assert.match(compare()[0], /区间内丢失.*2026-11-16/)
+})
+
+test('compareBundles：EPS 重采样允许日期平移，同时限制样本损失', () => {
+  const before = { code: 'A', d: ['2026-11-01', '2026-11-06', '2026-11-11', '2026-11-16'], eps: [1, 1, 1, 1] }
+  const after = { ...before, d: ['2026-11-02', '2026-11-07', '2026-11-12', '2026-11-17'] }
+  const compare = () => compareBundles({ indices: [before] }, { indices: [after] })
+  assert.deepEqual(compare(), [])
+  after.eps = [null, null, null, 1]
+  assert.match(compare()[0], /重采样后样本数减少/)
+})
+
+test('publish：压缩旧包的 PE 中间点变空或删掉日期，末日相同仍拒绝', () => {
+  const root = mkdtempSync(join(tmpdir(), 'pano-gap-'))
+  const source = join(root, 'src')
+  const target = join(root, 'pub')
+  const d = ['2026-11-11', '2026-11-12', '2026-11-13']
+  const good = { asOf: d.at(-1), generatedAt: 'x', indices: Array.from({ length: 36 }, (_, i) => series(`I${i}`, d)) }
+  fakeSource(source, good)
+  publish({ source, target })
+  const file = join(target, 'data-bundle.js')
+  const packed = readFileSync(file, 'utf8')
+  assert.match(packed, /^window\.PANO_DATA=PanoPack\.unpack\(/)
+  const changed = structuredClone(good)
+  changed.indices[0].pe[1] = null
+  writeFileSync(join(source, 'data-bundle.js'), bundleText(changed))
+  assert.throws(() => publish({ source, target }), /I0\.pe.*区间内丢失.*2026-11-12/)
+  changed.indices[0] = series('I0', [d[0], d[2]])
+  writeFileSync(join(source, 'data-bundle.js'), bundleText(changed))
+  assert.throws(() => publish({ source, target }), /I0\.pe.*区间内丢失.*2026-11-12/)
+  assert.equal(readFileSync(file, 'utf8'), packed)
+
+  const legacy = structuredClone(good)
+  legacy.indices.forEach(s => delete s.np)
+  writeFileSync(file, bundleText(legacy))
+  assert.throws(() => publish({ source, target }), /I0\.pe.*区间内丢失.*2026-11-12/)
+  const fresh = join(root, 'fresh')
+  mkdirSync(fresh)
+  assert.equal(restore({ source: fresh, target }).restored, true)
+})
+
 test('publish 发布无损压缩的数据包；validateBundle、restore、check 都按还原后的数据处理', () => {
   const root = mkdtempSync(join(tmpdir(), 'pano-pack-'))
   const source = join(root, 'src')

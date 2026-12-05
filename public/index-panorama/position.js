@@ -240,7 +240,8 @@
           itemStyle: { color: '#996016', borderColor: '#fff', borderWidth: 1.5 }, z: 6 });
         var graph = {
           animation: false, grid: { left: 70, right: 29, top: 16, bottom: 63 },
-          xAxis: percentAxis(names[q.xKey] + '分位'), yAxis: percentAxis(names[q.yKey] + '分位'),
+          xAxis: percentAxis(names[q.xKey] + '分位'),
+          yAxis: Object.assign(percentAxis(names[q.yKey] + '分位'), { nameGap: 53 }),
           tooltip: { trigger: 'item', confine: true, formatter: function (p) {
             var value = p.value;
             var hit = segsAt(value[2]);

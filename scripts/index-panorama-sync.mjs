@@ -58,7 +58,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/
 export const MIN_INDICES = 36
 
 /** 解析 data-bundle.js（window.PANO_DATA=...;）并做结构校验；返回 { data, errors }。 */
-export function validateBundle(text, { minIndices = MIN_INDICES } = {}) {
+export function validateBundle(text, { minIndices = MIN_INDICES, allowLegacyNp = false } = {}) {
   const errors = []
   const prefix = 'window.PANO_DATA='
   const packedAt = text.indexOf(PanoPack.PREFIX)
@@ -92,6 +92,7 @@ export function validateBundle(text, { minIndices = MIN_INDICES } = {}) {
     if (d[d.length - 1] > data.asOf) errors.push(`${code} 末日 ${d[d.length - 1]} 晚于 asOf ${data.asOf}`)
     for (const f of FIELDS) {
       const v = s[f]
+      if (f === 'np' && allowLegacyNp && v === undefined) continue
       if (!Array.isArray(v)) { errors.push(`${code}.${f} 缺失`); continue }
       if (v.length !== d.length) { errors.push(`${code}.${f} 长度 ${v.length} ≠ 日期 ${d.length}`); continue }
       if (v.some(x => x !== null && !(typeof x === 'number' && Number.isFinite(x)))) errors.push(`${code}.${f} 含非有限数`)
@@ -170,31 +171,54 @@ export function directEtfCounts(catalog) {
   return out
 }
 
-/** 每只指数每个字段最后一个非 null 观测的日期，用于和上一版比较“末日不回退”。 */
-export function lastDates(data) {
-  const out = {}
-  for (const s of data.indices) {
-    out[s.code] = {}
-    for (const f of FIELDS) {
-      const v = s[f] || []
-      let i = v.length - 1
-      while (i >= 0 && v[i] === null) i--
-      out[s.code][f] = i >= 0 ? s.d[i] : null
-    }
-  }
-  return out
+function observedDates(s, field) {
+  const values = s[field]
+  return values ? s.d.filter((_, i) => values[i] != null) : []
 }
 
-/** 新数据包相对上一版：指数减少、字段末日回退、字段整列消失都算退化。 */
+// 与 refresh_runner.py 的 _series_diff、judge_diff 和 judge_resampled 同步。
+const dayDiff = (first, last) => (Date.parse(last) - Date.parse(first)) / 86400000
+const rollingHistory = (s, field) => {
+  const url = s.sources?.[field]?.url ?? ''
+  return url.includes('danjuanfunds.com/djapi/index_eva/') && url.includes('_history/')
+}
+
+/** 检查整列、末日和区间内观测，保留 runner 允许的滚动窗口与重采样规则。 */
 export function compareBundles(prev, next) {
   const problems = []
-  const a = lastDates(prev)
-  const b = lastDates(next)
-  for (const code of Object.keys(a)) {
-    if (!b[code]) { problems.push(`${code} 在新数据包中消失`); continue }
+  const byCode = new Map(next.indices.map(s => [s.code, s]))
+  for (const old of prev.indices) {
+    const current = byCode.get(old.code)
+    if (!current) { problems.push(`${old.code} 在新数据包中消失`); continue }
     for (const f of FIELDS) {
-      if (a[code][f] && !b[code][f]) problems.push(`${code}.${f} 原有数据（末日 ${a[code][f]}）全部消失`)
-      else if (a[code][f] && b[code][f] < a[code][f]) problems.push(`${code}.${f} 末日回退 ${a[code][f]} → ${b[code][f]}`)
+      const before = observedDates(old, f)
+      if (!before.length) continue
+      const after = observedDates(current, f)
+      const field = `${old.code}.${f}`
+      const oldLast = before.at(-1), newLast = after.at(-1)
+      if (!newLast) { problems.push(`${field} 原有数据（末日 ${oldLast}）全部消失`); continue }
+      if (newLast < oldLast) problems.push(`${field} 末日回退 ${oldLast} → ${newLast}`)
+
+      const newFirst = after[0]
+      if (f === 'eps') {
+        if (after.length < before.length - 2) problems.push(`${field} 重采样后样本数减少 ${before.length} → ${after.length}`)
+        if (dayDiff(before[0], newFirst) > 14) problems.push(`${field} 重采样后最早日由 ${before[0]} 推迟到 ${newFirst}`)
+        continue
+      }
+      const dates = new Set(after)
+      const rolling = rollingHistory(old, f) && rollingHistory(current, f)
+      const keptFirst = rolling ? before.find(d => dates.has(d)) : undefined
+      const tailAdvance = dayDiff(oldLast, newLast)
+      const replaceTail = rolling && new Date(oldLast).getUTCDay() !== 1 && tailAdvance > 0 && tailAdvance <= 14
+      const missing = []
+      let headTrim = 0
+      for (const d of before) {
+        if (dates.has(d)) continue
+        if (d < newFirst || (keptFirst && d < keptFirst && dayDiff(newFirst, d) <= 14)) headTrim++
+        else if (d <= newLast && !(d === oldLast && replaceTail)) missing.push(d)
+      }
+      if (missing.length) problems.push(`${field} 区间内丢失 ${missing.length} 个旧观测（如 ${missing.slice(0, 3).join('、')}）`)
+      if (headTrim && after.length < before.length * 0.9) problems.push(`${field} 最早端被裁 ${headTrim} 个且新样本 ${after.length} < 原 ${before.length} 的 90%`)
     }
   }
   return problems
@@ -206,8 +230,8 @@ export function sameObservations(prev, next) {
   return pick(prev) === pick(next)
 }
 
-function readBundle(path) {
-  const { data, errors } = validateBundle(readFileSync(path, 'utf8'))
+function readBundle(path, options) {
+  const { data, errors } = validateBundle(readFileSync(path, 'utf8'), options)
   if (errors.length) throw new Error(`数据包无效（${relative(ROOT, path)}）：\n  ${errors.slice(0, 20).join('\n  ')}`)
   return data
 }
@@ -229,7 +253,7 @@ export function publish({ source = SOURCE_DIR, target = PUBLIC_DIR, allowRegress
   const prevPath = join(target, BUNDLE)
   let unchanged = false
   if (existsSync(prevPath)) {
-    const { data: prev, errors } = validateBundle(readFileSync(prevPath, 'utf8'))
+    const { data: prev, errors } = validateBundle(readFileSync(prevPath, 'utf8'), { allowLegacyNp: true })
     if (!errors.length) unchanged = sameObservations(prev, next)
     if (!errors.length && !allowRegression) {
       const problems = compareBundles(prev, next)
@@ -266,7 +290,7 @@ export function restore({ source = SOURCE_DIR, target = PUBLIC_DIR } = {}) {
   const from = join(target, BUNDLE)
   if (!existsSync(from)) throw new Error(`发布目录也没有 ${BUNDLE}，无法取回上一版`)
   const text = readFileSync(from, 'utf8')
-  const data = readBundle(from)
+  const data = readBundle(from, { allowLegacyNp: true })
   // 发布目录是压缩格式时还原成原格式写回，源目录与 Python 管线只读原格式
   if (text.includes(PanoPack.PREFIX)) writeFileSync(to, `window.PANO_DATA=${JSON.stringify(data)};\n`)
   else copyFileSync(from, to)
