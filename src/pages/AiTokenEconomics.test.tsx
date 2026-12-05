@@ -187,6 +187,28 @@ describe('AI 降价与利润页', () => {
     expect(c2.querySelector('.ate-inv__stale')?.textContent).toContain(`Ramp 最新一期是 ${newer.weekEnding} 当周`)
   })
 
+  it('投资建议：公司名链接到个股详情页；按站内最新报价重算，状态变了标「需复核」', async () => {
+    const refs = { items: { 'us:MSFT': { r: '条件关注（旧页）', q: { price: 470, priceDate: '2026-12-08' } }, 'us:NVDA': { r: '条件关注', q: { price: 130, priceDate: '2026-12-08' } } } }
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('company-refs.json')
+      ? new Response(JSON.stringify(refs), { status: 200, headers: { 'content-type': 'application/json' } })
+      : new Response('{}', { status: 404 })))
+    const { container } = render(<MemoryRouter><InvestTab snapshot={latest} /></MemoryRouter>)
+    expect(screen.getByRole('link', { name: 'NVDA 英伟达 个股详情' }).getAttribute('href')).toBe('/research-notes/us/NVDA')
+    expect(screen.getByRole('link', { name: 'TSM 台积电 个股详情' }).getAttribute('href')).toBe('/research-notes/adr/TSM')
+    expect(screen.queryByRole('link', { name: /CBRS/ })).toBeNull()
+    const msftRow = () => [...container.querySelectorAll('.ate-inv-table tbody tr')].find(r => r.textContent?.includes('MSFT'))!
+    // 加载前用观点日价格：恰好 2:1
+    expect(msftRow().textContent).toContain('R 2.00:1')
+    await waitFor(() => expect(msftRow().textContent).toContain('2026-12-08'))
+    expect(msftRow().textContent).toContain('R 1.29:1')
+    expect(msftRow().textContent).toContain('自 2026-12-04 +4.4%')
+    expect(msftRow().textContent).toContain('研究库：条件关注（旧页）')
+    expect(msftRow().textContent).toContain('与观点日的状态不同，需复核')
+    const live = container.querySelector('.ate-inv__live')!.textContent!
+    expect(live).toMatch(/状态与观点日不同、需复核：微软/)
+    expect(live).not.toMatch(/赔率达到 2:1：[^。]*微软/)
+  })
+
   it('总览：四问答案卡与各维度读数，维度名是可跳转的真链接', () => {
     const { container } = renderPage()
     expect(container.querySelectorAll('.ate-answer-card')).toHaveLength(4)

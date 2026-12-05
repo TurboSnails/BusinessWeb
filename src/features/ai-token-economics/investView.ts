@@ -43,7 +43,16 @@ export interface CompanyView {
   /** 补充说明评级，如「接近买入门槛」 */
   note?: string
   reason: string
-  /** 估值状态：沿用站内旧模型套到现价的盈亏比，或说明为何不能算 */
+  /** 站内个股页所在市场（/research-notes/:market/:code）；公司库没有收录时不填 */
+  market?: 'us' | 'adr' | 'ndx'
+  /** 观点日价格（INVEST_AS_OF.priceDate）；页面优先用站内每日报价 */
+  price?: number
+  /** 站内研究库旧模型的基准价、悲观价：页面按最新价实时算盈亏比 */
+  base?: number
+  bear?: number
+  /** 旧模型的比值不能直接用（质量或合规待核）：页面照常显示，但不列入「赔率达到 2:1」 */
+  ratioUnreliable?: boolean
+  /** 估值模型的来历与质量（锚点日期、是否认证）；具体赔率由页面按最新价计算 */
   valuation: string
   falsify: string
   /** 三方评级（Cursor、Codex、Kimi 顺序）；与裁决不同时页面显示 */
@@ -141,52 +150,82 @@ export const LAYERS: LayerView[] = [
 
 export const COMPANIES: CompanyView[] = [
   // 芯片设计 / IP
-  { code: 'NVDA', name: '英伟达', layer: 'chip', rating: '等待证据', reason: '资本开支 +84% 支撑需求；但 10-Q 推迟、自认内控重大缺陷，财报可信度成了主导变量', valuation: '138.81 美元，跌破旧悲观价 160：旧模型失效，需重估', falsify: '补交 10-Q 出现历史报表重述，或出口合规复查影响出货与回款，转回避', votes: ['等待证据', '等待证据', '等待证据'] },
-  { code: 'AMD', name: 'AMD', layer: 'chip', rating: '观察', reason: '受益同一资本开支周期，第二供应商机会在扩大；TTM PE 96 倍', valuation: '旧模型 R 0.18:1', falsify: '数据中心收入指引下调', votes: ['观察', '观察', '观察'] },
-  { code: 'AVGO', name: '博通', layer: 'chip', rating: '持有', reason: '定制 ASIC 与网络直接受益云建设，旧页最新季营收 +85.5%；但赔率不到买入门槛', valuation: '旧模型 R 0.93:1', falsify: 'AI 半导体收入指引下调或定制芯片大客户砍单', votes: ['持有', '持有', '观察'], ruling: '经营证据是这层最强之一，已有敞口可持有；R 不到 1，不加仓。' },
-  { code: 'MRVL', name: 'Marvell', layer: 'chip', rating: '观察', reason: '定制 ASIC 与光电互连受益，旧数据营收 +36%；TTM PE 95 倍，距 52 周高点 −54%', valuation: '无站内模型', falsify: '定制芯片量产延期或营收增速掉到 25% 以下', votes: ['观察', '观察', '观察'] },
-  { code: 'ARM', name: 'Arm', layer: 'chip', rating: '观察', reason: 'IP 授权受益算力扩张，但 TTM PE 185 倍，现价高于估值初稿的基准价', valuation: '上行不足（初稿基准 153 美元）', falsify: 'GAAP 营业利润继续同比下滑', votes: ['观察', '等待证据', '观察'], ruling: '现价已高于初稿基准价，结论是上行不足，不是缺证据。' },
-  { code: 'QCOM', name: '高通', layer: 'chip', rating: '观察', reason: '手机主业收缩（旧季营收 −4%），AI 传导弱于纯算力链', valuation: '旧模型 R 0.16:1', falsify: '手机收入止跌且端侧 AI 授权带来可辨识增长（上调条件）', votes: ['观察', '观察', '观察'] },
-  { code: 'CBRS', name: 'Cerebras', layer: 'chip', rating: '等待证据', reason: '晶圆级推理芯片有差异化，收入 +74%；但营业利润率 −265%、客户集中，12-04 单日 −17.7%', valuation: '无站内模型（2026-05 上市）', falsify: '下一份财报亏损与客户集中都不改善', votes: ['观察', '等待证据', '回避'], ruling: '没有估值模型、尚无自我造血证据，按方法标等待证据；它是作者持仓里证据最弱、尾部风险最高的一只。' },
+  { code: 'NVDA', name: '英伟达', layer: 'chip', market: 'us', price: 138.81, base: 294, bear: 160, rating: '等待证据', reason: '资本开支 +84% 支撑需求；但 10-Q 推迟、自认内控重大缺陷，财报可信度成了主导变量', valuation: '旧模型锚点 9-29，未按下跌重估', falsify: '补交 10-Q 出现历史报表重述，或出口合规复查影响出货与回款，转回避', votes: ['等待证据', '等待证据', '等待证据'] },
+  { code: 'AMD', name: 'AMD', layer: 'chip', market: 'us', price: 451.14, base: 500, bear: 180, rating: '观察', reason: '受益同一资本开支周期，第二供应商机会在扩大；TTM PE 96 倍', valuation: '旧模型锚点 9-29', falsify: '数据中心收入指引下调', votes: ['观察', '观察', '观察'] },
+  { code: 'AVGO', name: '博通', layer: 'chip', market: 'us', price: 317.18, base: 400, bear: 228, rating: '持有', reason: '定制 ASIC 与网络直接受益云建设，旧页最新季营收 +85.5%；但赔率不到买入门槛', valuation: '旧模型锚点 9-29', falsify: 'AI 半导体收入指引下调或定制芯片大客户砍单', votes: ['持有', '持有', '观察'], ruling: '经营证据是这层最强之一，已有敞口可持有；R 不到 1，不加仓。' },
+  { code: 'MRVL', name: 'Marvell', layer: 'chip', market: 'us', price: 151.91, rating: '观察', reason: '定制 ASIC 与光电互连受益，旧数据营收 +36%；TTM PE 95 倍，距 52 周高点 −54%', valuation: '无站内模型', falsify: '定制芯片量产延期或营收增速掉到 25% 以下', votes: ['观察', '观察', '观察'] },
+  { code: 'ARM', name: 'Arm', layer: 'chip', market: 'adr', price: 161.39, base: 153.14, rating: '观察', reason: 'IP 授权受益算力扩张，但 TTM PE 185 倍，现价高于估值初稿的基准价', valuation: '估值初稿（12-04，未认证），只有基准价', falsify: 'GAAP 营业利润继续同比下滑', votes: ['观察', '等待证据', '观察'], ruling: '现价已高于初稿基准价，结论是上行不足，不是缺证据。' },
+  { code: 'QCOM', name: '高通', layer: 'chip', market: 'us', price: 161.97, base: 172, bear: 98, rating: '观察', reason: '手机主业收缩（旧季营收 −4%），AI 传导弱于纯算力链', valuation: '旧模型锚点 9-29', falsify: '手机收入止跌且端侧 AI 授权带来可辨识增长（上调条件）', votes: ['观察', '观察', '观察'] },
+  { code: 'CBRS', name: 'Cerebras', layer: 'chip', price: 105.36, rating: '等待证据', reason: '晶圆级推理芯片有差异化，收入 +74%；但营业利润率 −265%、客户集中，12-04 单日 −17.7%', valuation: '无站内模型（2026-05 上市）', falsify: '下一份财报亏损与客户集中都不改善', votes: ['观察', '等待证据', '回避'], ruling: '没有估值模型、尚无自我造血证据，按方法标等待证据；它是作者持仓里证据最弱、尾部风险最高的一只。' },
   // 代工 / 设备 / EDA
-  { code: 'TSM', name: '台积电', layer: 'fab', rating: '观察', note: '优先重估', reason: '先进制程与封装是资本开支的必经环节；距 52 周高点 −26%', valuation: 'R 2.16:1（估值初稿，未认证）', falsify: '先进制程或封装扩产计划下调', votes: ['持有', '等待证据', '观察'], ruling: 'R 超过 2 但来自未认证的初稿，周期股还缺中周期盈利；列为优先重估，不直接升级。' },
-  { code: 'ASML', name: 'ASML', layer: 'fab', rating: '观察', note: '优先重估', reason: '先进算力扩产受益；有设备交付延迟拖慢大客户的报道（标题未核实）', valuation: 'R 2.19:1（估值初稿，只有一种方法）', falsify: 'EUV 订单或出货指引下调', votes: ['持有', '等待证据', '观察'], ruling: '同台积电：初稿只有一种估值方法，重估确认前不升级。' },
-  { code: 'LRCX', name: '泛林', layer: 'fab', rating: '观察', note: '优先重估', reason: '旧页营收 +30%、净利 +32%，存储扩产利好刻蚀；距 52 周高点 −55%', valuation: '旧模型 R 2.65:1（锚点 9-29）', falsify: '存储设备订单转为同比下降，或下季营收增速低于 20%', votes: ['观察', '等待证据', '买入'], ruling: 'R 最高的一家，但模型是 9-29 的周期高位盈利，股价此后跌了约四成；按中周期盈利重估后若仍 ≥2:1 再给买入。' },
-  { code: 'KLAC', name: '科磊', layer: 'fab', rating: '观察', reason: '检测受益制程复杂化，营收 +15.2% 已回升', valuation: '旧模型 R 0.97:1', falsify: '过程控制营收转为同比下降', votes: ['观察', '观察', '观察'] },
-  { code: 'CDNS', name: '楷登电子', layer: 'fab', rating: '观察', reason: 'EDA 双寡头，营收 +24.2%、毛利率 85%，质量高', valuation: '旧模型 R 0.07:1，上行很窄', falsify: '营收增速跌破 15%', votes: ['观察', '观察', '观察'] },
-  { code: 'SNPS', name: '新思科技', layer: 'fab', rating: '等待证据', reason: '旧季 GAAP 利润含约 4 亿美元收购及处置相关净收益，并购后主营恢复待验证', valuation: '旧模型 R 0.01:1', falsify: '并购后同口径经营利润继续恶化', votes: ['观察', '等待证据', '等待证据'] },
-  { code: 'INTC', name: '英特尔', layer: 'fab', rating: '回避', reason: 'Foundry 旧季营业亏损约 20.89 亿美元，代工反转未证实', valuation: '现价只比旧悲观价高 0.9%，比值失真，需重估', falsify: '外部代工收入增长且 Foundry 营业转正（上调条件）', votes: ['回避', '回避', '回避'] },
+  { code: 'TSM', name: '台积电', layer: 'fab', market: 'adr', price: 358.41, base: 514.48, bear: 286.13, rating: '观察', note: '优先重估', reason: '先进制程与封装是资本开支的必经环节；距 52 周高点 −26%', valuation: '估值初稿（12-04，未认证）', falsify: '先进制程或封装扩产计划下调', votes: ['持有', '等待证据', '观察'], ruling: 'R 超过 2 但来自未认证的初稿，周期股还缺中周期盈利；列为优先重估，不直接升级。' },
+  { code: 'ASML', name: 'ASML', layer: 'fab', market: 'adr', price: 1323.35, base: 1883.39, bear: 1067.14, rating: '观察', note: '优先重估', reason: '先进算力扩产受益；有设备交付延迟拖慢大客户的报道（标题未核实）', valuation: '估值初稿（12-04，未认证，只有一种方法）', falsify: 'EUV 订单或出货指引下调', votes: ['持有', '等待证据', '观察'], ruling: '同台积电：初稿只有一种估值方法，重估确认前不升级。' },
+  { code: 'LRCX', name: '泛林', layer: 'fab', market: 'us', price: 196.5, base: 304, bear: 156, rating: '观察', note: '优先重估', reason: '旧页营收 +30%、净利 +32%，存储扩产利好刻蚀；距 52 周高点 −55%', valuation: '旧模型锚点 9-29，用的是周期高位盈利', falsify: '存储设备订单转为同比下降，或下季营收增速低于 20%', votes: ['观察', '等待证据', '买入'], ruling: 'R 最高的一家，但模型是 9-29 的周期高位盈利，股价此后跌了约四成；按中周期盈利重估后若仍 ≥2:1 再给买入。' },
+  { code: 'KLAC', name: '科磊', layer: 'fab', market: 'us', price: 145.65, base: 184, bear: 106, rating: '观察', reason: '检测受益制程复杂化，营收 +15.2% 已回升', valuation: '旧模型锚点 9-29', falsify: '过程控制营收转为同比下降', votes: ['观察', '观察', '观察'] },
+  { code: 'CDNS', name: '楷登电子', layer: 'fab', market: 'us', price: 292.62, base: 300, bear: 182, rating: '观察', reason: 'EDA 双寡头，营收 +24.2%、毛利率 85%，质量高', valuation: '旧模型锚点 9-29', falsify: '营收增速跌破 15%', votes: ['观察', '观察', '观察'] },
+  { code: 'SNPS', name: '新思科技', layer: 'fab', market: 'us', price: 406.45, base: 408, bear: 216, rating: '等待证据', reason: '旧季 GAAP 利润含约 4 亿美元收购及处置相关净收益，并购后主营恢复待验证', valuation: '旧模型锚点 9-29，利润含一次性收益', falsify: '并购后同口径经营利润继续恶化', votes: ['观察', '等待证据', '等待证据'] },
+  { code: 'INTC', name: '英特尔', layer: 'fab', market: 'us', price: 58.51, base: 99, bear: 58, rating: '回避', reason: 'Foundry 旧季营业亏损约 20.89 亿美元，代工反转未证实', valuation: '旧模型锚点 9-29', falsify: '外部代工收入增长且 Foundry 营业转正（上调条件）', votes: ['回避', '回避', '回避'] },
   // 存储
-  { code: 'MU', name: '美光', layer: 'memory', rating: '观察', reason: '内存涨价与云资本开支共振；远期 PE 3.6 倍是周期高盈利信号，不是安全边际', valuation: '上行不足（现价高于旧基准 720 美元）', falsify: '下一季下调收入或毛利率指引', votes: ['观察', '观察', '观察'] },
+  { code: 'MU', name: '美光', layer: 'memory', market: 'us', price: 727.08, base: 720, bear: 240, rating: '观察', reason: '内存涨价与云资本开支共振；远期 PE 3.6 倍是周期高盈利信号，不是安全边际', valuation: '旧模型锚点 9-29，周期高位', falsify: '下一季下调收入或毛利率指引', votes: ['观察', '观察', '观察'] },
   // 网络 / 服务器
-  { code: 'ANET', name: 'Arista', layer: 'network', rating: '观察', reason: '营收 +37.7%、净利率 40%，质量高；距 52 周高点只有 −10%', valuation: '旧模型 R 0.36:1', falsify: '连续两季营收增速低于 25%', votes: ['观察', '观察', '持有'], ruling: '质量好但 R 只有 0.36，价格几乎没跌，观察。' },
-  { code: 'DELL', name: '戴尔', layer: 'network', rating: '观察', reason: '旧季营收 +57.7%、净利 +255%；净资产为负，回款与现金转化要看', valuation: '旧模型 R 0.71:1', falsify: 'AI 服务器增收而经营现金流同比转差', votes: ['观察', '观察', '观察'] },
-  { code: 'SMCI', name: '超微电脑', layer: 'network', rating: '观察', reason: '毛利率回到 17.5%，但全年经营现金大额流出', valuation: '旧模型 R 5.51:1（质量与合规待核，比值不可直接用）', falsify: '回款恶化或毛利率再掉回个位数', votes: ['观察', '等待证据', '观察'] },
+  { code: 'ANET', name: 'Arista', layer: 'network', market: 'us', price: 196.05, base: 224, bear: 119, rating: '观察', reason: '营收 +37.7%、净利率 40%，质量高；距 52 周高点只有 −10%', valuation: '旧模型锚点 9-29', falsify: '连续两季营收增速低于 25%', votes: ['观察', '观察', '持有'], ruling: '质量好但 R 只有 0.36，价格几乎没跌，观察。' },
+  { code: 'DELL', name: '戴尔', layer: 'network', market: 'us', price: 355.17, base: 460, bear: 208, rating: '观察', reason: '旧季营收 +57.7%、净利 +255%；净资产为负，回款与现金转化要看', valuation: '旧模型锚点 9-29', falsify: 'AI 服务器增收而经营现金流同比转差', votes: ['观察', '观察', '观察'] },
+  { code: 'SMCI', name: '超微电脑', layer: 'network', market: 'us', price: 24.53, base: 49.5, bear: 20, ratioUnreliable: true, rating: '观察', reason: '毛利率回到 17.5%，但全年经营现金大额流出', valuation: '旧模型锚点 9-29；质量与合规待核，比值不能直接用', falsify: '回款恶化或毛利率再掉回个位数', votes: ['观察', '等待证据', '观察'] },
   // 新兴算力云
-  { code: 'CRWV', name: 'CoreWeave', layer: 'neocloud', rating: '回避', reason: '收入 +168%、积压 1325 亿美元，但旧季净利息 6.4 亿美元高于调整后营业利润 1.28 亿；有「债券按垃圾债交易」的报道（标题）', valuation: '47.94 美元；旧模型（10-06）为回避', falsify: '调整后营业利润持续覆盖净利息（上调条件）', votes: ['回避', '回避', '回避'] },
-  { code: 'NBIS', name: 'Nebius', layer: 'neocloud', rating: '观察', reason: '收入 +571%、ARR 64 亿美元，但 2027 年资本开支 400–450 亿美元，资金来源待核', valuation: '101.65 美元；旧模型（10-06）上行不足', falsify: '投产或收入指引再次下调', votes: ['观察', '等待证据', '观察'] },
+  { code: 'CRWV', name: 'CoreWeave', layer: 'neocloud', market: 'ndx', price: 47.94, base: 96.67, bear: 19.35, rating: '回避', reason: '收入 +168%、积压 1325 亿美元，但旧季净利息 6.4 亿美元高于调整后营业利润 1.28 亿；有「债券按垃圾债交易」的报道（标题）', valuation: '旧模型锚点 10-06（情景价按当时的 +5.4% / −78.9% 换算）', falsify: '调整后营业利润持续覆盖净利息（上调条件）', votes: ['回避', '回避', '回避'] },
+  { code: 'NBIS', name: 'Nebius', layer: 'neocloud', market: 'ndx', price: 101.65, base: 196.9, bear: 36.73, rating: '观察', reason: '收入 +571%、ARR 64 亿美元，但 2027 年资本开支 400–450 亿美元，资金来源待核', valuation: '旧模型锚点 10-06（情景价按当时的 −21.2% / −85.3% 换算）', falsify: '投产或收入指引再次下调', votes: ['观察', '等待证据', '观察'] },
   // 大型云与模型持有方
-  { code: 'MSFT', name: '微软', layer: 'cloud', rating: '持有', note: '接近买入门槛', reason: 'Azure +48%、商业 RPO 6770 亿美元、Foundry 收入翻三倍，且称 Token 定价高于预期', valuation: '旧模型 R 2.00:1（锚点 9-29）', falsify: '1 月底季报 Azure 增速低于 40% 或 RPO 环比下降', votes: ['持有', '持有', '买入'], ruling: '旧模型下恰好 2:1，业务自 9 月起更强，但 OpenAI 收入持平让积压订单的回款风险上升；1 月底季报 Azure ≥40% 且 RPO 不降，再升买入。' },
-  { code: 'GOOGL', name: 'Alphabet', layer: 'cloud', rating: '持有', reason: 'Google Cloud +103%、营业利润率约 36%，API 每分钟 Token 环比 +45%，自有 TPU：模块里证据最强的平台', valuation: '无站内模型；TTM PE 14.9 低于远期 18.7，含投资收益，需拆', falsify: '云增速跌到 60% 以下或利润率明显回落', votes: ['持有', '观察', '持有'], ruling: '模块的需求证据（Token 量、API、云增速）都指向它，持有；没有模型，不给买入。' },
-  { code: 'AMZN', name: '亚马逊', layer: 'cloud', rating: '观察', reason: 'AWS +39%、利润率约 39%、积压 5780 亿美元；但年度资本开支约 2200 亿美元，回报要求最高', valuation: '旧模型 R 0.02:1，现价几乎没有上行', falsify: 'AWS 利润率跌破约 35% 的常态下沿且资本开支不减', votes: ['持有', '观察', '持有'], ruling: '业务在加速，但旧模型在现价几乎没有上行空间，资本开支相对收入最激进，观察。' },
-  { code: 'META', name: 'Meta', layer: 'cloud', rating: '观察', reason: '三季度资本开支 349 亿美元、全年指引约 1400 亿，靠广告效率变现，AI 收入是间接的', valuation: '无站内模型', falsify: '广告增速回落且自由现金流同比下滑', votes: ['观察', '持有', '观察'] },
-  { code: 'ORCL', name: '甲骨文', layer: 'cloud', rating: '等待证据', reason: 'OCI +121%、RPO 6640 亿美元，但毛利率降了 7.3 个百分点，OpenAI 收入持平的报道已拖累股价', valuation: '旧模型 R 1.91:1；现金流与债务未核', falsify: '12 月中旬季报 RPO 环比下降或自由现金流继续恶化', votes: ['等待证据', '等待证据', '等待证据'] },
+  { code: 'MSFT', name: '微软', layer: 'cloud', market: 'us', price: 450, base: 580, bear: 385, rating: '持有', note: '接近买入门槛', reason: 'Azure +48%、商业 RPO 6770 亿美元、Foundry 收入翻三倍，且称 Token 定价高于预期', valuation: '旧模型锚点 9-29', falsify: '1 月底季报 Azure 增速低于 40% 或 RPO 环比下降', votes: ['持有', '持有', '买入'], ruling: '旧模型下恰好 2:1，业务自 9 月起更强，但 OpenAI 收入持平让积压订单的回款风险上升；1 月底季报 Azure ≥40% 且 RPO 不降，再升买入。' },
+  { code: 'GOOGL', name: 'Alphabet', layer: 'cloud', market: 'us', price: 285.39, rating: '持有', reason: 'Google Cloud +103%、营业利润率约 36%，API 每分钟 Token 环比 +45%，自有 TPU：模块里证据最强的平台', valuation: '无站内模型；TTM PE 14.9 低于远期 18.7，含投资收益，需拆', falsify: '云增速跌到 60% 以下或利润率明显回落', votes: ['持有', '观察', '持有'], ruling: '模块的需求证据（Token 量、API、云增速）都指向它，持有；没有模型，不给买入。' },
+  { code: 'AMZN', name: '亚马逊', layer: 'cloud', market: 'us', price: 254.52, base: 256.5, bear: 165, rating: '观察', reason: 'AWS +39%、利润率约 39%、积压 5780 亿美元；但年度资本开支约 2200 亿美元，回报要求最高', valuation: '旧模型锚点 9-23（情景价按当时的 +2.9% / −33.8% 换算）', falsify: 'AWS 利润率跌破约 35% 的常态下沿且资本开支不减', votes: ['持有', '观察', '持有'], ruling: '业务在加速，但旧模型在现价几乎没有上行空间，资本开支相对收入最激进，观察。' },
+  { code: 'META', name: 'Meta', layer: 'cloud', market: 'us', price: 625.7, rating: '观察', reason: '三季度资本开支 349 亿美元、全年指引约 1400 亿，靠广告效率变现，AI 收入是间接的', valuation: '无站内模型', falsify: '广告增速回落且自由现金流同比下滑', votes: ['观察', '持有', '观察'] },
+  { code: 'ORCL', name: '甲骨文', layer: 'cloud', market: 'us', price: 97.52, base: 150, bear: 70, rating: '等待证据', reason: 'OCI +121%、RPO 6640 亿美元，但毛利率降了 7.3 个百分点，OpenAI 收入持平的报道已拖累股价', valuation: '旧模型锚点 9-29；现金流与债务未核', falsify: '12 月中旬季报 RPO 环比下降或自由现金流继续恶化', votes: ['等待证据', '等待证据', '等待证据'] },
   // 模型公司
-  { code: 'ANT', name: 'Anthropic', layer: 'model', rating: '等待证据', reason: '年化 810 亿美元仍在增长，但环比放慢、算力成本占收入 58%、三季度 GAAP 营业利润 −5.7 亿美元', valuation: '12-04 收盘约 126 美元（发行价 83）；无站内模型', falsify: '上市后首份季报环比增速再大幅放缓，或调整后营业利润率低于 15%', votes: ['观察', '等待证据', '等待证据'] },
+  { code: 'ANT', name: 'Anthropic', layer: 'model', price: 126, rating: '等待证据', reason: '年化 810 亿美元仍在增长，但环比放慢、算力成本占收入 58%、三季度 GAAP 营业利润 −5.7 亿美元', valuation: '无站内模型（11-19 上市，发行价 83 美元）', falsify: '上市后首份季报环比增速再大幅放缓，或调整后营业利润率低于 15%', votes: ['观察', '等待证据', '等待证据'] },
   { code: 'OpenAI', name: 'OpenAI（未上市）', layer: 'model', rating: '等待证据', reason: '年化约 500 亿美元两个月持平（报道，有异议），三季度营业利润约 −135 亿美元；间接敞口在微软、甲骨文、CoreWeave', valuation: '未上市', falsify: '12 月年化收入仍约 500 亿且现金消耗继续上修', votes: ['回避', '等待证据', '等待证据'] },
   // 数据 / 中间层
   { code: 'SNOW', name: 'Snowflake', layer: 'data', rating: '观察', reason: '产品收入 +45%、净收入留存 129%；产品毛利率被 AI 摊薄到 72.6%', valuation: '无站内模型，底稿缺现价', falsify: '产品毛利率低于 72.6% 或留存低于 125%', votes: ['观察', '等待证据', '观察'] },
   { code: 'MDB', name: 'MongoDB', layer: 'data', rating: '等待证据', reason: '数据层受益有行业证据，但模块没有它自己的 AI 传导数据', valuation: '无站内模型，底稿缺现价', falsify: '财报不能证明 AI 工作负载带动消费', votes: ['观察', '等待证据', '等待证据'] },
-  { code: 'DDOG', name: 'Datadog', layer: 'data', rating: '观察', reason: '营收 +35.6%、自由现金流真实；AI 可观测性的利润贡献待验证', valuation: '旧模型 R 1.04:1', falsify: '营收增速低于 25% 或自由现金流率下滑', votes: ['观察', '观察', '观察'] },
+  { code: 'DDOG', name: 'Datadog', layer: 'data', market: 'us', price: 186.54, base: 261, bear: 115, rating: '观察', reason: '营收 +35.6%、自由现金流真实；AI 可观测性的利润贡献待验证', valuation: '旧模型锚点 9-29', falsify: '营收增速低于 25% 或自由现金流率下滑', votes: ['观察', '观察', '观察'] },
   // AI 应用
-  { code: 'PLTR', name: 'Palantir', layer: 'app', rating: '观察', reason: '旧数据营收 +93%、毛利率 85%，AIP 是少数能独立兑现的应用；TTM PE 119 倍、远期 70 倍', valuation: '无站内模型；站内旧触发条件是 PE 回到 80 倍以下', falsify: '美国商业收入增速明显回落且营业利润率下降', votes: ['观察', '观察', '观察'] },
-  { code: 'NOW', name: 'ServiceNow', layer: 'app', rating: '观察', reason: '营收 +24%，但毛利率四个季度从 77.3% 降到 70.7%、净利 −22.6%', valuation: '旧模型 R 1.04:1', falsify: '毛利率继续下降且付费 AI 没有带动续约扩张', votes: ['观察', '观察', '观察'] },
-  { code: 'CRM', name: 'Salesforce', layer: 'app', rating: '观察', reason: 'PE 16.5 倍不高，但负债占资产从 37% 升到 65%，最新季利润含一次性', valuation: '旧模型 R 0.58:1', falsify: '正常化利润下降且杠杆继续升高', votes: ['观察', '观察', '观察'] },
-  { code: 'ADBE', name: 'Adobe', layer: 'app', rating: '观察', reason: 'TTM PE 12 倍最便宜，但营收 +12.9%、净利只有 +3.1%，便宜有原因', valuation: '旧模型 R 1.25:1', falsify: '净利增速持续低于收入且净利率再降', votes: ['观察', '观察', '观察'] },
-  { code: 'APP', name: 'AppLovin', layer: 'app', rating: '观察', reason: '广告优化受益 AI 工具链，模块没有它的 AI 财务传导数据', valuation: '无站内模型', falsify: '广告收入与利润率同时走弱', votes: ['观察', '观察', '等待证据'] },
-  { code: 'PANW', name: '派拓网络', layer: 'app', rating: '观察', reason: '营收 +34%，但 GAAP 由盈转亏；现价距 52 周高点只有 −2%', valuation: '上行不足（现价高于旧基准 391 美元）', falsify: 'GAAP 亏损延续且估值不降', votes: ['观察', '观察', '回避'], ruling: '上行不足、不加仓；但没有经营恶化的证据，不到回避。' },
-  { code: 'CRWD', name: 'CrowdStrike', layer: 'app', rating: '观察', reason: '营收 +25.8%，GAAP 利润极薄，市销率约 50 倍', valuation: '上行不足（现价高于旧基准 226 美元）', falsify: '增速降到 20% 以下或再度亏损', votes: ['观察', '观察', '回避'], ruling: '同派拓网络：估值贵但经营没有恶化，观察。' },
+  { code: 'PLTR', name: 'Palantir', layer: 'app', market: 'us', price: 177.92, rating: '观察', reason: '旧数据营收 +93%、毛利率 85%，AIP 是少数能独立兑现的应用；TTM PE 119 倍、远期 70 倍', valuation: '无站内模型；站内旧触发条件是 PE 回到 80 倍以下', falsify: '美国商业收入增速明显回落且营业利润率下降', votes: ['观察', '观察', '观察'] },
+  { code: 'NOW', name: 'ServiceNow', layer: 'app', market: 'us', price: 84.46, base: 114, bear: 56, rating: '观察', reason: '营收 +24%，但毛利率四个季度从 77.3% 降到 70.7%、净利 −22.6%', valuation: '旧模型锚点 9-29', falsify: '毛利率继续下降且付费 AI 没有带动续约扩张', votes: ['观察', '观察', '观察'] },
+  { code: 'CRM', name: 'Salesforce', layer: 'app', market: 'us', price: 180.23, base: 216, bear: 119, rating: '观察', reason: 'PE 16.5 倍不高，但负债占资产从 37% 升到 65%，最新季利润含一次性', valuation: '旧模型锚点 9-29', falsify: '正常化利润下降且杠杆继续升高', votes: ['观察', '观察', '观察'] },
+  { code: 'ADBE', name: 'Adobe', layer: 'app', market: 'us', price: 218.6, base: 273, bear: 175, rating: '观察', reason: 'TTM PE 12 倍最便宜，但营收 +12.9%、净利只有 +3.1%，便宜有原因', valuation: '旧模型锚点 9-29', falsify: '净利增速持续低于收入且净利率再降', votes: ['观察', '观察', '观察'] },
+  { code: 'APP', name: 'AppLovin', layer: 'app', market: 'us', price: 387.49, rating: '观察', reason: '广告优化受益 AI 工具链，模块没有它的 AI 财务传导数据', valuation: '无站内模型', falsify: '广告收入与利润率同时走弱', votes: ['观察', '观察', '等待证据'] },
+  { code: 'PANW', name: '派拓网络', layer: 'app', market: 'us', price: 466.61, base: 391, bear: 205, rating: '观察', reason: '营收 +34%，但 GAAP 由盈转亏；现价距 52 周高点只有 −2%', valuation: '旧模型锚点 9-29', falsify: 'GAAP 亏损延续且估值不降', votes: ['观察', '观察', '回避'], ruling: '上行不足、不加仓；但没有经营恶化的证据，不到回避。' },
+  { code: 'CRWD', name: 'CrowdStrike', layer: 'app', market: 'us', price: 267.31, base: 226, bear: 105, rating: '观察', reason: '营收 +25.8%，GAAP 利润极薄，市销率约 50 倍', valuation: '旧模型锚点 9-29', falsify: '增速降到 20% 以下或再度亏损', votes: ['观察', '观察', '回避'], ruling: '同派拓网络：估值贵但经营没有恶化，观察。' },
 ]
+
+export type ValKind = 'none' | 'below' | 'near' | 'above' | 'r'
+export interface Valuation { kind: ValKind; r?: number }
+
+/**
+ * 按某个价格看旧模型：R =（基准 − 现价）÷（现价 − 悲观），只在悲观 < 现价 < 基准时有效；
+ * 跌破悲观价 = 旧下行情景失效；现价离悲观价不到 2% 时比值失真；只有基准价时只判断是否上行不足。
+ */
+export function valuationAt(c: Pick<CompanyView, 'base' | 'bear'>, price: number | undefined): Valuation {
+  if (c.base === undefined || price === undefined || !(price > 0)) return { kind: 'none' }
+  if (price >= c.base) return { kind: 'above' }
+  if (c.bear === undefined) return { kind: 'none' }
+  if (price <= c.bear) return { kind: 'below' }
+  if ((price - c.bear) / price < 0.02) return { kind: 'near' }
+  return { kind: 'r', r: (c.base - price) / (price - c.bear) }
+}
+
+/** 估值状态的一句话 */
+export function valuationText(c: Pick<CompanyView, 'base' | 'bear'>, v: Valuation): string {
+  switch (v.kind) {
+    case 'below': return `跌破旧悲观价 ${c.bear}：旧模型失效，需重估`
+    case 'near': return `贴近旧悲观价 ${c.bear}：比值失真，需重估`
+    case 'above': return `上行不足（旧基准 ${c.base}）`
+    case 'r': return `R ${v.r!.toFixed(2)}:1`
+    default: return c.base === undefined ? '无站内模型' : '只有基准价，算不出比值'
+  }
+}
+
+/** 站内个股页地址；公司库没有收录返回 undefined */
+export const detailHref = (c: Pick<CompanyView, 'market' | 'code'>): string | undefined => c.market ? `/research-notes/${c.market}/${c.code}` : undefined
 
 /** 作者实盘持有的代码（读 ownerPortfolio，不在这里另写一份） */
 export const OWNER_CODES: ReadonlySet<string> = new Set(OWNER_LINES.map(l => l.code))

@@ -92,7 +92,8 @@ describe('INVEST_GROUPS', () => {
   })
 
   it('研究一家公司从公司库查起，不放带具体买卖建议的观察池', () => {
-    expect(paths('research')).toEqual(['/research-notes', '/industry-landscape', '/future-trends', '/invest/us-data', '/invest/national-team', '/invest/ai-token-economics'])
+    expect(paths('research')).toEqual(['/research-notes', '/industry-landscape', '/future-trends', '/invest/ai-token-economics', '/invest/us-data', '/invest/national-team'])
+    expect(groupOf('research').links.filter(l => l.minor)).toHaveLength(0)
     expect(groupOf('research').links.find(l => l.path === '/future-trends')!.label).toBe('主题研究')
   })
 

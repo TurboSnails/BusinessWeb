@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { COMPANIES, INVEST_AS_OF, LAYERS, OWNER_CODES, RATINGS, disputed, ownerTarget } from './investView'
+import { readFileSync } from 'node:fs'
+import { COMPANIES, INVEST_AS_OF, LAYERS, OWNER_CODES, RATINGS, detailHref, disputed, ownerTarget, valuationAt, valuationText } from './investView'
+import { parseCompanyQuotes } from './companyQuotes'
 import { OWNER_LINES } from '../investment-plan/ownerPortfolio'
 import { ATE_TABS } from './tabIds'
 
@@ -56,5 +58,48 @@ describe('投资建议数据', () => {
   it('观点日与价格日', () => {
     expect(INVEST_AS_OF.date >= INVEST_AS_OF.priceDate).toBe(true)
     expect(INVEST_AS_OF.rampWeek <= INVEST_AS_OF.date).toBe(true)
+  })
+
+  it('个股链接只给公司库里真的有的公司（public/data/company-index.json），市场一致', () => {
+    const index = JSON.parse(readFileSync('public/data/company-index.json', 'utf8')) as { items: Array<{ c: string; m: string }> }
+    const have = new Set(index.items.map(x => `${x.m}:${x.c}`))
+    for (const c of COMPANIES.filter(c => c.market)) expect(have.has(`${c.market}:${c.code}`), c.code).toBe(true)
+    expect(detailHref(COMPANIES.find(c => c.code === 'NVDA')!)).toBe('/research-notes/us/NVDA')
+    expect(detailHref(COMPANIES.find(c => c.code === 'TSM')!)).toBe('/research-notes/adr/TSM')
+    expect(detailHref(COMPANIES.find(c => c.code === 'CBRS')!)).toBeUndefined()
+    expect(COMPANIES.filter(c => !c.market).map(c => c.code)).toEqual(['CBRS', 'ANT', 'OpenAI', 'SNOW', 'MDB'])
+  })
+
+  it('情景价：基准高于悲观；观点日的估值状态与裁决文字一致（NVDA 跌破悲观价、MSFT 恰好 2:1）', () => {
+    for (const c of COMPANIES) if (c.base !== undefined && c.bear !== undefined) expect(c.base, c.code).toBeGreaterThan(c.bear)
+    const at = (code: string) => { const c = COMPANIES.find(x => x.code === code)!; return valuationAt(c, c.price) }
+    expect(at('NVDA').kind).toBe('below')
+    expect(at('MSFT').r).toBeCloseTo(2, 6)
+    expect(at('INTC').kind).toBe('near')
+    expect(at('MU').kind).toBe('above')
+    expect(at('PANW').kind).toBe('above')
+    expect(at('ARM').kind).toBe('above')
+    expect(at('GOOGL').kind).toBe('none')
+    expect(at('LRCX').r).toBeGreaterThan(2)
+    expect(COMPANIES.filter(c => c.ratioUnreliable).map(c => c.code)).toEqual(['SMCI'])
+  })
+
+  it('valuationAt 的边界：只有基准价、没有价格、贴近悲观价', () => {
+    expect(valuationAt({ base: 100 }, 90)).toEqual({ kind: 'none' })
+    expect(valuationAt({ base: 100 }, 120)).toEqual({ kind: 'above' })
+    expect(valuationAt({ base: 100, bear: 50 }, undefined)).toEqual({ kind: 'none' })
+    expect(valuationAt({ base: 100, bear: 50 }, 50.5)).toEqual({ kind: 'near' })
+    expect(valuationAt({ base: 100, bear: 50 }, 60).r).toBeCloseTo(4, 6)
+    expect(valuationText({ base: 100, bear: 50 }, { kind: 'below' })).toBe('跌破旧悲观价 50：旧模型失效，需重估')
+    expect(valuationText({}, { kind: 'none' })).toBe('无站内模型')
+  })
+
+  it('company-refs 解析：取评级与正数价格，坏格式返回 null', () => {
+    const q = parseCompanyQuotes({ items: { 'us:NVDA': { r: '观察', q: { price: 120.5, priceDate: '2026-12-08' } }, 'us:X': { q: { price: 0 } }, 'us:Y': { r: ' ' } } })!
+    expect(q.get('us:NVDA')).toEqual({ rating: '观察', price: 120.5, priceDate: '2026-12-08' })
+    expect(q.has('us:X')).toBe(false)
+    expect(q.has('us:Y')).toBe(false)
+    expect(parseCompanyQuotes({ items: [] })).toBeNull()
+    expect(parseCompanyQuotes(null)).toBeNull()
   })
 })

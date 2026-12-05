@@ -328,7 +328,7 @@
 .ate-inv-table th[scope="row"] { min-width: 9em; }
 .ate-inv-table th[scope="row"] .ate-tag { display: inline-block; margin-top: 4px; }
 .ate-inv-table td:nth-child(2) { min-width: 6.5em; }
-.ate-inv-table td:nth-child(3) { min-width: 16em; }
+.ate-inv-table td:nth-child(4) { min-width: 16em; }
 .ate-inv-table .ate-inv__ruling { margin-top: 4px; }
 .ate-inv__lyr { display: block; color: var(--text-secondary); font-size: .76rem; font-weight: 400; }
 
@@ -342,8 +342,23 @@
   .ate-inv-table :is(th, td) { display: block; padding: 0; border: 0; min-width: 0 !important; }
   .ate-inv-table td:nth-child(2) { grid-row: 1; grid-column: 2; text-align: right; }
   .ate-inv-table td:nth-child(3), .ate-inv-table td:nth-child(4), .ate-inv-table td:nth-child(5) { grid-column: 1 / -1; font-size: .88rem; }
-  .ate-inv-table td:nth-child(4)::before { content: '估值：'; color: var(--text-secondary); }
+  .ate-inv-table td:nth-child(3) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
   .ate-inv-table td:nth-child(5)::before { content: '改判：'; color: var(--text-secondary); }
   .ate-page .ate-inv-split, .ate-page .ate-inv-cal { min-width: 0; font-size: .85rem; }
   .ate-inv-split :is(th, td), .ate-inv-cal :is(th, td) { padding: 8px 6px; }
 }
+
+/* 投资建议：站内行情联动 */
+.ate-inv__company { color: var(--accent-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
+.ate-inv__company:hover { text-decoration-color: var(--accent); }
+.ate-inv__lib, .ate-inv__move, .ate-inv__model { display: block; color: var(--text-secondary); font-size: .76rem; line-height: 1.5; font-weight: 400; }
+.ate-inv__px { display: block; font-variant-numeric: tabular-nums; font-weight: 600; }
+.ate-inv__px small { font-weight: 400; color: var(--text-secondary); font-size: .76rem; }
+.ate-inv__val { display: block; margin-top: 2px; font-size: .86rem; }
+.ate-inv__val[data-kind="below"], .ate-inv__val[data-kind="near"] { color: var(--text-primary); font-weight: 600; }
+.ate-inv__flag { display: inline-block; margin-top: 2px; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--system-orange) 16%, transparent); font-size: .74rem; }
+.ate-inv-table td:nth-child(3) { min-width: 9.5em; }
+.ate-inv__live { margin: var(--space-3) 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-card); font-size: .9rem; }
+.ate-inv__live h3 { margin: 0 0 4px; font: 600 .95rem/1.5 var(--font-sans); }
+.ate-inv__live h3 small { font-weight: 400; color: var(--text-secondary); }
+.ate-inv__live ul { margin: 0; padding-left: 18px; display: grid; gap: 2px; }

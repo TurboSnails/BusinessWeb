@@ -7,9 +7,10 @@ import { TabLink } from '../nav'
 import { pctSigned } from '../parts'
 import { capexStatus, spendStatus, stallStatus, type CheckStatus } from './DangerCheck'
 import {
-  CALENDAR, COMPANIES, INVEST_AS_OF, LAYERS, OWNER_CODES, RATINGS, REVIEWERS, disputed, ownerTarget,
-  type CompanyView, type Evidence, type LayerId, type Rating, type Stance,
+  CALENDAR, COMPANIES, INVEST_AS_OF, LAYERS, OWNER_CODES, RATINGS, REVIEWERS, detailHref, disputed, ownerTarget, valuationAt, valuationText,
+  type CompanyView, type Evidence, type LayerId, type Rating, type Stance, type Valuation,
 } from '../investView'
+import { useCompanyQuotes, type CompanyQuote, type CompanyQuotes } from '../companyQuotes'
 import { OWNER_LINES, OWNER_THEME_CAP_BPS } from '../../investment-plan/ownerPortfolio'
 
 const STANCE_TONE: Record<Stance, string> = { 偏多: 'up', 中性: 'flat', 偏空: 'warn' }
@@ -32,7 +33,42 @@ function dangerCount(snapshot: Snapshot): { hit: number; part: number } {
   return { hit: statuses.filter(s => s === '已出现').length, part: statuses.filter(s => s === '部分出现').length }
 }
 
-function CompanyTable(): JSX.Element {
+/** 一家公司按最新报价的读数：价格、日期、相对观点日的涨跌、估值状态，以及状态是否和观点日不同 */
+interface Live { quote?: CompanyQuote; price?: number; date?: string; move?: number; v: Valuation; changed: boolean }
+const crossed = (a: Valuation, b: Valuation) => a.kind !== b.kind || (a.kind === 'r' && b.kind === 'r' && (a.r! >= 2) !== (b.r! >= 2))
+function liveOf(c: CompanyView, quotes: CompanyQuotes | null): Live {
+  const quote = c.market ? quotes?.get(`${c.market}:${c.code}`) : undefined
+  const price = quote?.price ?? c.price
+  const date = quote?.price !== undefined ? quote.priceDate : c.price !== undefined ? INVEST_AS_OF.priceDate : undefined
+  const move = quote?.price !== undefined && c.price !== undefined && quote.priceDate !== INVEST_AS_OF.priceDate ? quote.price / c.price - 1 : undefined
+  const v = valuationAt(c, price)
+  return { quote, price, date, move, v, changed: crossed(v, valuationAt(c, c.price)) }
+}
+
+/** 按最新报价重算：赔率到 2:1 的、跌破或贴近旧悲观价的、状态和观点日不同的 */
+function LiveSummary({ quotes }: { quotes: CompanyQuotes | null }): JSX.Element {
+  const rows = COMPANIES.map(c => ({ c, l: liveOf(c, quotes) }))
+  const names = (list: typeof rows) => list.map(({ c }) => c.name).join('、') || '无'
+  const r2All = rows.filter(({ l }) => l.v.kind === 'r' && l.v.r! >= 2)
+  const r2 = r2All.filter(({ c }) => !c.ratioUnreliable)
+  const r2Skip = r2All.filter(({ c }) => c.ratioUnreliable)
+  const broken = rows.filter(({ l }) => l.v.kind === 'below' || l.v.kind === 'near')
+  const changed = rows.filter(({ l }) => l.changed)
+  const dates = [...new Set(rows.map(({ l }) => l.date).filter(Boolean))].sort()
+  const latest = dates[dates.length - 1]
+  return (
+    <div className="ate-inv__live" aria-live="polite">
+      <h3>按最新价重算{latest && <small>（行情 {latest}{quotes ? '，站内每日报价' : '，观点日价格'}）</small>}</h3>
+      <ul>
+        <li><b>旧模型赔率达到 2:1：</b>{names(r2)}。都还要按 12-04 之后的价格与中周期盈利重估，重估通过才升级。{r2Skip.length > 0 && <>（{names(r2Skip)}的比值也过了 2:1，但旧模型质量待核，不列入。）</>}</li>
+        <li><b>跌破或贴近旧悲观价（旧模型失效）：</b>{names(broken)}。</li>
+        <li><b>状态与观点日不同、需复核：</b>{changed.length ? names(changed) : '暂无'}。</li>
+      </ul>
+    </div>
+  )
+}
+
+function CompanyTable({ quotes }: { quotes: CompanyQuotes | null }): JSX.Element {
   const [layer, setLayer] = useState<LayerId | 'all'>('all')
   const [rating, setRating] = useState<Rating | 'all'>('all')
   const [mine, setMine] = useState(false)
@@ -59,8 +95,8 @@ function CompanyTable(): JSX.Element {
       <p className="ate-inv__count" role="status">显示 {rows.length} / {COMPANIES.length} 家</p>
       <div className="ate-table-wrap">
         <table className="ate-inv-table">
-          <thead><tr><th>公司</th><th>评级</th><th>理由</th><th>估值状态（{INVEST_AS_OF.priceDate} 价）</th><th>什么会改判</th></tr></thead>
-          <tbody>{rows.map(c => <Row key={c.code} c={c} />)}</tbody>
+          <thead><tr><th>公司</th><th>评级</th><th>最新价 · 旧模型赔率</th><th>理由</th><th>什么会改判</th></tr></thead>
+          <tbody>{rows.map(c => <Row key={c.code} c={c} live={liveOf(c, quotes)} />)}</tbody>
         </table>
       </div>
       {rows.length === 0 && <p className="ate-note">没有符合条件的公司，换一个筛选。</p>}
@@ -68,14 +104,17 @@ function CompanyTable(): JSX.Element {
   )
 }
 
-function Row({ c }: { c: CompanyView }): JSX.Element {
+function Row({ c, live }: { c: CompanyView; live: Live }): JSX.Element {
   const target = ownerTarget(c.code)
   const split = c.votes.some(v => v !== c.rating)
+  const href = detailHref(c)
+  const label = <><span className="ate-inv__code">{c.code}</span> {c.name}</>
   return (
     <tr>
       <th scope="row">
-        <span className="ate-inv__code">{c.code}</span> {c.name}
-        <small className="ate-inv__lyr">{layerName(c.layer)}</small>
+        {href ? <Link to={href} className="ate-inv__company" aria-label={`${c.code} ${c.name} 个股详情`}>{label}</Link> : label}
+        <small className="ate-inv__lyr">{layerName(c.layer)}{!href && c.code !== 'OpenAI' && ' · 站内暂无个股页'}</small>
+        {live.quote?.rating && <small className="ate-inv__lib" title="站内公司研究库的评级（多数为 9 月底的旧页）">研究库：{live.quote.rating}</small>}
         {target !== undefined && <span className="ate-tag">作者持有 {target}%</span>}
       </th>
       <td>
@@ -83,8 +122,14 @@ function Row({ c }: { c: CompanyView }): JSX.Element {
         {c.note && <small className="ate-inv__note">{c.note}</small>}
         {split && <small className="ate-inv__votes" title="三方各自的评级">{REVIEWERS.map((r, i) => `${r} ${c.votes[i]}`).join(' · ')}</small>}
       </td>
+      <td>
+        {live.price !== undefined ? <span className="ate-inv__px">{live.price}<small> 美元 · {live.date}</small></span> : <span className="ate-inv__px">—</span>}
+        {live.move !== undefined && <small className="ate-inv__move">自 {INVEST_AS_OF.priceDate} {pctSigned(live.move, 1)}</small>}
+        <span className="ate-inv__val" data-kind={live.v.kind}>{valuationText(c, live.v)}</span>
+        {live.changed && <small className="ate-inv__flag">与观点日的状态不同，需复核</small>}
+        <small className="ate-inv__model">{c.valuation}</small>
+      </td>
       <td>{c.reason}{c.ruling && <small className="ate-inv__ruling">裁决：{c.ruling}</small>}</td>
-      <td>{c.valuation}</td>
       <td>{c.falsify}</td>
     </tr>
   )
@@ -92,6 +137,7 @@ function Row({ c }: { c: CompanyView }): JSX.Element {
 
 /** 投资建议页签：由模块数据推出产业链判断，再落到分层与公司评级；三方独立研究、Claude 裁决 */
 export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Element {
+  const quotes = useCompanyQuotes()
   const danger = dangerCount(snapshot)
   const stale = snapshot.weekEnding > INVEST_AS_OF.rampWeek
   const implied = impliedPriceChange(snapshot.tokenSpend, snapshot.tokenUsage)
@@ -147,8 +193,9 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
 
       <section className="ate-section" aria-labelledby="ate-inv-companies">
         <h2 id="ate-inv-companies">公司评级</h2>
-        <p>“估值状态”沿用站内研究库的旧模型：多数是 9 月 29 日的情景价，没有按 10–11 月的大跌重估，表里的盈亏比 R =（基准价 − 现价）÷（现价 − 悲观价）只是把旧情景套到现价。现价跌破旧悲观价时旧模型作废，要重估，不能当作“赔率变高”。所以这次没有一家给“买入”：赔率够的几家都在等重估或等季报确认。</p>
-        <CompanyTable />
+        <p>公司名可以点开站内个股详情页。“最新价”读站内每日报价（与公司页同一口径），每次打开页面按最新价重算旧模型的盈亏比 R =（基准价 − 现价）÷（现价 − 悲观价）。旧模型多数是 9 月 29 日的情景价，没有按 10–11 月的大跌重估：现价跌破旧悲观价时旧模型作废，要重估，不能当作“赔率变高”。所以这次没有一家给“买入”，赔率够的几家都在等重估或等季报确认。“研究库”是站内公司页上的旧评级，与本页不同时以本页为准。</p>
+        <LiveSummary quotes={quotes} />
+        <CompanyTable quotes={quotes} />
       </section>
 
       <section className="ate-section" aria-labelledby="ate-inv-nvda">
