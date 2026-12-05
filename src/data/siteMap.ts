@@ -81,7 +81,6 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/monitor', label: '宏观温度', short: '中美港宏观读数与牛熊周期', tabOf: '/invest/strategy', desc: '中美港经济温度、牛熊周期六维证据、周月趋势与复盘记录；综合策略的页签' },
       { path: '/pulse', label: '全球行情', short: '指数热力图与 A 股走势', tabOf: '/invest/strategy', desc: '全球指数热力图、A 股指数 K 线与成交；综合策略的页签，按《从这里开始》的建议先别开' },
       { path: '/invest/macro-masters', label: '宏观大师', short: '偏攻还是偏守，九位怎么看', tabOf: '/invest/strategy', desc: '先给本站按公开数据归纳的当前位置：短线偏攻还是偏守、处在什么阶段、什么情况会改判；再对照德鲁肯米勒、达利欧、马克斯、都铎·琼斯、茨威格、格兰瑟姆、索罗斯、邓普顿、科斯托拉尼各自的方法、指标与可靠性；「六位精简版」（原顶级投资人页）按可核对的长期业绩选出六位。大师读数是本站映射，未经回测证实；综合攻守结论见宏观攻守页，不构成买卖建议' },
-      { path: '/invest/macro-masters?view=holdings', label: '大师持仓', tab: '大师持仓', short: '13F 持仓、仓位分布与优中选优', tabOf: '/invest/macro-masters', desc: '12 位投资人（价值组 6 位、宏观组 6 位）的 13F 季度持仓：每人各自的仓位分布（行业、资产类型、集中度）、完整持仓与季度变化，跨大师汇总，以及价值组持仓与公司库对接筛出的可研究买入名单；每处标明持仓真实日（报告期末）、申报日与下一期截止日。持仓只代表报告期末那一天，不是当前仓位，不构成买卖建议' },
       { path: '/train/', label: 'Train 策略', short: 'ETF 观察池、复盘与网格', desc: '同步自朋友项目的 ETF 复盘：分组观察池、日 / 周 / 月均线与 MACD 筛选、择时持仓、债基档案与分析报告、每日笔记，并连着网格列表与盈亏；数据源可在我们的与朋友的后端之间切换' },
       { path: '/invest/train-backtests', label: 'Train 长历史回测', tab: '长历史回测', short: 'ETF、指数与网格的多年对照', tabOf: '/train/', desc: '三套 Train 波段方案与持有对照，提供长历史指数、上市以来 ETF 和独立网格模拟' },
       { path: '/daily-analysis', label: 'A股每日复盘', short: '涨跌停、连板与资金', minor: true, desc: '自动获取 A 股行情、涨跌停与连板复盘' },
@@ -286,6 +285,7 @@ const withPinyin = (page: SearchablePage): SearchablePage => {
 const EXTRA_PAGES: SearchablePage[] = [
   { path: '/explore', label: '全站蒲公英', group: '栏目', desc: '全站地图与搜索：站内每个页面、页签、书的章节、ETF 笔记、主题研究与公司都是一颗种子，按栏目聚团，亮线是真实的站内链接；可搜索、聚焦关联、直接打开' },
   { path: '/invest/macro-masters?view=top', label: '顶级投资人', group: '投资 · 今天做什么', desc: '并入宏观大师的「六位精简版」页签（原 /invest/top-masters）：从九位宏观投资人中按可核对的长期业绩选出德鲁肯米勒、索罗斯、邓普顿、都铎·琼斯、达利欧、马克斯六位，各自的业绩与来源、怎么看周期、按其方法现在怎么看；读数为本站映射，不构成买卖建议' },
+  { path: '/invest/macro-masters?view=holdings', label: '大师持仓', group: '投资 · 今天做什么', desc: '宏观大师页的「大师持仓」页签：12 位投资人（价值组 6 位、宏观组 6 位）的 13F 季度持仓，点开每一位看各自的仓位分布（行业、资产类型、集中度）、完整持仓与季度变化；跨大师汇总；价值组持仓与公司库对接筛出可研究买入名单。每处标持仓真实日（报告期末）、申报日与下一期截止日；持仓只代表报告期末那一天，不是当前仓位，不构成买卖建议' },
   { path: '/invest/start', label: '从这里开始', group: '投资 · 规则', desc: '新手入门：5 分钟自测该不该投、走哪条路线（先打底 / 省心 / 结合 / 研究），了解定投与检查日；答案只存在本机' },
   { path: '/life/human-3', label: 'Human 3.0 人生规划', group: '自由之路', desc: '心智、身体、精神、事业四象限访谈与90天行动计划' },
   { path: '/daily-analysis/legacy', label: '每日分析 · 历史旧版', group: '投资 · 历史旧版', desc: '原有手工复盘、导入导出与云同步', archived: true },
