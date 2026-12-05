@@ -430,3 +430,29 @@
 .mh-summary .mh-table {
   min-width: 0;
 }
+
+/* 核验失败、保密省略等必须一眼看到的提示 */
+.mh-warn {
+  margin: 6px 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--system-red);
+  background: var(--system-red-light);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.mh-cand-off {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mh-cand-off .rn-cand:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mh-table--signals {
+  min-width: 860px;
+}

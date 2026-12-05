@@ -134,8 +134,8 @@ describe('buildPicks', () => {
 
   it('类别股的横线点号写法合并，并沿用公司库候选身份', () => {
     const masters = [
-      master('buffett', [holding('BRK-B')]),
-      master('duan-yongping', [holding('BRK.B')]),
+      master('buffett', [holding('BRK-B', { key: '084670' })]),
+      master('duan-yongping', [holding('BRK.B', { key: '084670' })]),
     ]
     const [pick] = buildPicks(masters, [company('BRK.B')], lists)
     expect(pick).toMatchObject({ ticker: 'BRK.B', candidate: { market: 'us', code: 'BRK.B' } })
@@ -149,5 +149,59 @@ describe('buildPicks', () => {
     const picks = buildPicks(masters, companies, lists)
     expect(picks.find(pick => pick.ticker === 'AAPL')?.tier).toBe('avoid')
     expect(picks.at(-1)?.ticker).toBe('AAPL')
+  })
+
+  it('跳过股数为 0 的纯期权与只有 PRN 的记录', () => {
+    const optionOnly = holding('SPY', { shares: 0, weight: 0, options: [{ putCall: 'Put', value: 5e6 }] })
+    const prnOnly = holding('CVNA', { shares: 0, weight: 0, other: [{ kind: 'PRN', cusip: '146869AB8', value: 2e6, principal: 2e6 }] })
+    expect(buildPicks([master('buffett', [optionOnly, prnOnly])], [], lists)).toEqual([])
+  })
+
+  it('同一标的一位只有期权、另一位持有股票时只算持股的一位', () => {
+    const masters = [
+      master('buffett', [holding('AAPL', { shares: 0, weight: 0, options: [{ putCall: 'Call', value: 1e6 }] })]),
+      master('duan-yongping', [holding('AAPL', { weight: 0.4 })]),
+    ]
+    const [pick] = buildPicks(masters, [], lists)
+    expect(pick.holders.map(h => h.slug)).toEqual(['duan-yongping'])
+    expect(pick.sumWeight).toBeCloseTo(0.4)
+  })
+
+  it('Alphabet 按发行人合并为 4 位，代表代码取公司库命中的类别，持有人保留各自类别', () => {
+    const alphabet = (ticker: string, weight: number): HoldingRow =>
+      holding(ticker, { key: '02079K', issuer: 'ALPHABET INC', weight, tickers: ['GOOGL', 'GOOG'] })
+    const masters = [
+      master('buffett', [alphabet('GOOGL', 0.12)]),
+      master('duan-yongping', [alphabet('GOOG', 0.023)]),
+      master('li-lu', [alphabet('GOOGL', 0.45)]),
+      master('terry-smith', [alphabet('GOOGL', 0.026)]),
+    ]
+    const [pick] = buildPicks(masters, [company('GOOG')], lists)
+    expect(pick.holders).toHaveLength(4)
+    expect(pick.sumWeight).toBeCloseTo(0.619)
+    expect(pick.ticker).toBe('GOOG')
+    expect(pick.company?.code).toBe('GOOG')
+    expect(pick.holders.find(h => h.slug === 'duan-yongping')?.ticker).toBe('GOOG')
+    expect(pick.holders.find(h => h.slug === 'buffett')?.ticker).toBe('GOOGL')
+    const [unlisted] = buildPicks(masters, [], lists)
+    expect(unlisted.ticker).toBe('GOOGL')
+  })
+
+  it('没有上季可比的持有人写「无上季对比」，与有对比的持平分开', () => {
+    const masters = [
+      master('buffett', [holding('KO', { compared: true })]),
+      master('duan-yongping', [holding('KO', { compared: false, sharesChangePct: null })]),
+      master('li-lu', [holding('KO', { sharesChangePct: null })]),
+    ]
+    const [pick] = buildPicks(masters, [], lists)
+    const action = (slug: string) => pick.holders.find(h => h.slug === slug)
+    expect(action('buffett')).toMatchObject({ action: '持平', compared: true })
+    expect(action('duan-yongping')).toMatchObject({ action: '无上季对比', compared: false })
+    expect(action('li-lu')).toMatchObject({ action: '无上季对比', compared: false })
+  })
+
+  it('现价带上公司库行情日', () => {
+    const [pick] = buildPicks([buffett], [companyAAPL({ price: 150, bear: 120, base: 240 })], lists)
+    expect(pick.priceDate).toBe('2026-12-04')
   })
 })

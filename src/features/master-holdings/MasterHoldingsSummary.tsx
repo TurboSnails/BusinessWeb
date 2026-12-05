@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { TableWrap } from '../../components/ui'
 import { freshnessOf } from './freshness'
 import { useMasterHoldings } from './load'
-import { FreshnessBadge, MasterDates, edgarFilingsUrl, fmtWeight, freshnessDetail, listText, masterNotes, rowAction, stockRows, todayLocal } from './MasterCards'
+import { CONFIDENTIAL_HINT, FreshnessBadge, MasterDates, Warnings, edgarFilingsUrl, fmtWeight, freshnessDetail, listText, masterNotes, rowAction, stockRows, todayLocal } from './MasterCards'
 import '../../styles/master-holdings.css'
 
 const TOP_N = 10
@@ -37,6 +37,7 @@ export default function MasterHoldingsSummary({ slug }: { slug: string }): JSX.E
       <p className="mm-detail__intro">{master.filer} 申报的 13F 季度快照：持仓只代表报告期末那一天，之后可能已经买卖；只含美股多头与上市期权。不是当前仓位，不构成买卖建议。</p>
       <MasterDates master={master} freshness={freshness} />
       <p className={`mh-fresh mh-fresh--${freshness.level}`}><FreshnessBadge level={freshness.level} /> {freshnessDetail(master, freshness.level)}</p>
+      <Warnings master={master} />
       {notes.map(text => <p key={text} className="mh-note" role="note">{text}</p>)}
       {rows.length > 0 ? (
         <TableWrap label={`${master.name}前 ${TOP_N} 大 13F 持仓`} className="mh-table-wrap">
@@ -70,6 +71,7 @@ export default function MasterHoldingsSummary({ slug }: { slug: string }): JSX.E
       <div className="mh-changes">
         <p><strong>本季新进</strong> {listText(added.map(row => `${row.ticker ?? row.issuer} ${fmtWeight(row.weight)}`))}</p>
         <p><strong>本季清仓</strong> {listText(master.exits.map(e => `${e.ticker ?? e.issuer}（上期 ${fmtWeight(e.prevWeight)}）`))}</p>
+        {master.confidentialOmitted && master.exits.length > 0 && <p className="mh-warn" role="note">{CONFIDENTIAL_HINT}</p>}
       </div>
       <p className="mh-links">
         <Link to={`/invest/macro-masters?view=holdings&master=${master.slug}`}>查看全部持仓与跨大师汇总</Link>

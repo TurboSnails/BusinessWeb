@@ -12,7 +12,9 @@ function addDays(date: string, days: number): string {
   return new Date(utcTime(date) + days * DAY_MS).toISOString().slice(0, 10)
 }
 
-export function freshnessOf(m: MasterEntry, checkedAt: string, today: string): MasterFreshness {
+/** checkedAt 为整份数据的核验时间；该机构自带核验时间（失败时保留上次成功值）时以机构为准 */
+export function freshnessOf(m: MasterEntry, payloadCheckedAt: string, today: string): MasterFreshness {
+  const checkedAt = m.checkedAt ?? payloadCheckedAt
   const daysSincePeriod = m.period ? Math.round((utcTime(today) - utcTime(m.period)) / DAY_MS) : null
   if (!m.nextDeadline) return { level: 'awaiting', daysSincePeriod }
   if (today <= m.nextDeadline) return { level: 'latest', daysSincePeriod }

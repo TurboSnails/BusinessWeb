@@ -15,15 +15,21 @@ vi.mock('../features/candidates/useCandidates', () => ({
 }))
 vi.mock('../data/companies', async () => {
   const actual = await vi.importActual<typeof import('../data/companies')>('../data/companies')
-  return { ...actual, loadCompanies: vi.fn(), companyDatasetMeta: vi.fn(() => null) }
+  return { ...actual, loadCompaniesResult: vi.fn(), companyDatasetMeta: vi.fn(() => null) }
+})
+vi.mock('../utils/dataJson', async () => {
+  const actual = await vi.importActual<typeof import('../utils/dataJson')>('../utils/dataJson')
+  return { ...actual, loadDataset: vi.fn() }
 })
 
-import { loadCompanies } from '../data/companies'
+import { loadCompaniesResult } from '../data/companies'
+import { loadDataset } from '../utils/dataJson'
 import { useMasterHoldings } from '../features/master-holdings/load'
 import MasterHoldings, { MASTER_HOLDINGS_NOTE } from './MasterHoldings'
 
 const mockedHoldings = vi.mocked(useMasterHoldings)
-const mockedCompanies = vi.mocked(loadCompanies)
+const mockedCompanies = vi.mocked(loadCompaniesResult)
+const mockedDataset = vi.mocked(loadDataset)
 
 function row(ticker: string | null, weight: number, extra: Partial<HoldingRow> = {}): HoldingRow {
   return {
@@ -116,7 +122,8 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
   vi.setSystemTime(new Date('2026-12-05T12:00:00'))
   mockedHoldings.mockReturnValue({ state: 'ok', data: payload(), meta })
-  mockedCompanies.mockImplementation(market => Promise.resolve(market === 'us' ? [aapl()] : []))
+  mockedCompanies.mockImplementation(market => Promise.resolve({ list: market === 'us' ? [aapl()] : [], partial: false }))
+  mockedDataset.mockResolvedValue({ data: { symbols: ['AAPL', 'KO'] }, meta: null } as never)
 })
 
 afterEach(() => {
@@ -175,7 +182,7 @@ describe('MasterHoldings', () => {
     await user.click(screen.getByRole('button', { name: '宏观组' }))
     const signals = screen.getByRole('region', { name: '宏观组风向读数' })
     expect(within(signals).getByText('指数类')).toBeTruthy()
-    expect(within(signals).getByText('2.0 亿美元')).toBeTruthy()
+    expect(within(signals).getByText('2.0 亿美元（无上季数据）')).toBeTruthy()
   })
 
   it('过期卡片标红并给出 EDGAR 链接', async () => {
@@ -196,12 +203,132 @@ describe('MasterHoldings', () => {
     renderPage('/invest/macro-masters?view=holdings&master=ackman')
     const detail = await screen.findByRole('article', { name: /比尔·阿克曼/ })
     expect(within(detail).getByText('等待新一期')).toBeTruthy()
-    expect(screen.getByText(/最早一位停在 2026-03-31/)).toBeTruthy()
+    expect(screen.getByText(/较早一期：比尔·阿克曼 2026-03-31（等待新一期）/)).toBeTruthy()
   })
 
   it('读取失败时给出白话原因', () => {
     mockedHoldings.mockReturnValue({ state: 'error', message: 'HTTP 404' })
     renderPage()
     expect(screen.getByText('数据暂时取不到')).toBeTruthy()
+  })
+
+  it('同一报告期时页首一句话写清日期、距今与核验日，不再堆名单', async () => {
+    renderPage()
+    expect(await screen.findByText('持仓真实日 2026-09-30（距今 66 天） · 3 位均为最新一期')).toBeTruthy()
+    expect(screen.getByText('申报日 2026-11-16 · 核验 2026-12-05')).toBeTruthy()
+    expect(screen.queryByText(/部分数据未更新/)).toBeNull()
+    expect(screen.queryByText(/核验失败/)).toBeNull()
+  })
+
+  it('外壳为部分完成时只给一句简明核验异常', async () => {
+    mockedHoldings.mockReturnValue({ state: 'ok', data: payload(), meta: { ...meta, status: 'partial' } as DatasetMeta })
+    renderPage()
+    expect(await screen.findAllByText('部分机构本次核验失败，显示上次数据')).toHaveLength(1)
+    expect(screen.queryByText(/部分数据未更新/)).toBeNull()
+  })
+
+  it('核验失败与保密省略在页首和卡片上标出，清仓列表加提示', async () => {
+    const data = payload()
+    data.masters[1] = { ...data.masters[1], checkStatus: 'failed', confidentialOmitted: true }
+    mockedHoldings.mockReturnValue({ state: 'ok', data, meta })
+    renderPage('/invest/macro-masters?view=holdings&master=duan-yongping')
+    expect(await screen.findByText('核验失败，显示上次数据：段永平')).toBeTruthy()
+    const card = screen.getByRole('button', { name: /段永平/ }).closest('li')!
+    expect(within(card).getByText('核验失败，显示上次数据')).toBeTruthy()
+    expect(within(card).getByText('公开表有保密省略，未列出的不代表清仓')).toBeTruthy()
+    const detail = screen.getByRole('article', { name: /段永平/ })
+    const exits = within(detail).getByText(/本季清仓/).closest('div')!
+    expect(within(exits).getByText('公开表有保密省略，未列出的不代表清仓')).toBeTruthy()
+  })
+
+  it('读取失败时只显示白话与重试，不出现文件路径和字段名', () => {
+    mockedHoldings.mockReturnValue({ state: 'error', message: 'data/master-holdings.json 结构异常：masters.0.holdings.3.weight Expected number' })
+    renderPage()
+    const alert = screen.getByRole('alert')
+    expect(within(alert).getByRole('button', { name: '重试' })).toBeTruthy()
+    expect(alert.textContent).not.toMatch(/master-holdings\.json|masters\.0|weight/)
+    expect(document.body.textContent).not.toMatch(/master-holdings\.json|masters\.0/)
+  })
+
+  it('未研究公司按标普名单归属候选市场；不在名单里的按 adr', async () => {
+    const data = payload()
+    data.masters[0] = { ...data.masters[0], holdings: [...data.masters[0].holdings, row('ZZZ', 0.01)] }
+    mockedHoldings.mockReturnValue({ state: 'ok', data, meta })
+    const user = userEvent.setup()
+    renderPage()
+    await screen.findByText('高质量观察')
+    await user.click(screen.getByRole('button', { name: '未研究' }))
+    const table = screen.getByRole('region', { name: '优中选优：价值组持仓排序' })
+    const addIn = (code: string): HTMLElement => within(within(table).getByText(code).closest('tr')!).getByRole('button', { name: /加入候选/ })
+    await user.click(addIn('KO'))
+    expect(toggle).toHaveBeenCalledWith('us', 'KO')
+    await user.click(addIn('ZZZ'))
+    expect(toggle).toHaveBeenCalledWith('adr', 'ZZZ')
+  })
+
+  it('公司库只读到一部分时，未研究公司的加入按钮禁用并提示', async () => {
+    mockedCompanies.mockImplementation(market => Promise.resolve({ list: market === 'us' ? [aapl()] : [], partial: market === 'adr', error: 'HTTP 500' }))
+    const user = userEvent.setup()
+    renderPage()
+    await screen.findByText('高质量观察')
+    await user.click(screen.getByRole('button', { name: '未研究' }))
+    const table = screen.getByRole('region', { name: '优中选优：价值组持仓排序' })
+    const koRow = within(table).getByText('KO').closest('tr')!
+    const button = within(koRow).getByRole('button', { name: /加入候选/ }) as HTMLButtonElement
+    expect(button.disabled).toBe(true)
+    expect(within(koRow).getByText('公司库未完整加载')).toBeTruthy()
+    expect(screen.queryByText(/HTTP 500/)).toBeNull()
+  })
+
+  it('价格列标出每行行情日，无上季对比的持有人不写持平', async () => {
+    const data = payload()
+    data.masters[0] = { ...data.masters[0], holdings: [row('AAPL', 0.25, { compared: false, sharesChangePct: null }), row('KO', 0.1)] }
+    data.masters[1] = { ...data.masters[1], holdings: [row('AAPL', 0.41, { compared: true })] }
+    mockedHoldings.mockReturnValue({ state: 'ok', data, meta })
+    renderPage()
+    await screen.findByText('高质量观察')
+    const aaplRow = within(screen.getByRole('region', { name: '优中选优：价值组持仓排序' })).getByRole('link', { name: 'AAPL' }).closest('tr')!
+    expect(within(aaplRow).getByText('行情日 2026-12-04')).toBeTruthy()
+    expect(within(aaplRow).getByText('沃伦·巴菲特：无上季对比；其余 1 位持平')).toBeTruthy()
+  })
+
+  it('宏观风向按代码归类、期权写季度增减，可转债等本金类单列', async () => {
+    const data = payload()
+    data.masters[2] = {
+      ...data.masters[2],
+      holdings: [
+        row('SPY', 0, { issuer: 'STATE STREET CORP', shares: 0, options: [{ putCall: 'Put', value: 2e8 }], prevOptions: [{ putCall: 'Put', value: 1.5e8 }] }),
+        row('CVNA', 0, { shares: 0, other: [{ kind: 'PRN', cusip: '146869AB8', value: 3e7, principal: 2.5e7 }] }),
+      ],
+    }
+    mockedHoldings.mockReturnValue({ state: 'ok', data, meta })
+    const user = userEvent.setup()
+    renderPage('/invest/macro-masters?view=holdings&master=druckenmiller')
+    await user.click(await screen.findByRole('button', { name: '宏观组' }))
+    const signals = screen.getByRole('region', { name: '宏观组风向读数' })
+    expect(within(signals).getByText('指数类')).toBeTruthy()
+    expect(within(signals).getByText('2.0 亿美元（上季 1.5 亿美元，+5,000 万美元）')).toBeTruthy()
+    expect(screen.getByText(/斯坦利·德鲁肯米勒：1 笔，市值 3,000 万美元（本金 2,500 万美元）/)).toBeTruthy()
+    const detail = screen.getByRole('article', { name: /斯坦利·德鲁肯米勒/ })
+    expect(within(detail).getByText('仅可转债等本金类')).toBeTruthy()
+    expect(within(detail).queryByText('仅期权', { selector: 'td' })).toBeTruthy()
+  })
+
+  it('跨大师汇总按发行人合并类别股，持有人显示自己的类别', async () => {
+    const alphabet = (ticker: string, weight: number): HoldingRow =>
+      row(ticker, weight, { key: '02079K', issuer: 'ALPHABET INC', tickers: ['GOOGL', 'GOOG'] })
+    const data = payload()
+    data.masters = [
+      master('buffett', '沃伦·巴菲特', 'value', [alphabet('GOOGL', 0.12)]),
+      master('duan-yongping', '段永平', 'value', [alphabet('GOOG', 0.023)]),
+      master('li-lu', '李录', 'value', [alphabet('GOOGL', 0.45)]),
+      master('terry-smith', '特里·史密斯', 'value', [alphabet('GOOGL', 0.026)]),
+    ]
+    mockedHoldings.mockReturnValue({ state: 'ok', data, meta })
+    renderPage()
+    const cross = await screen.findByRole('region', { name: '价值组被多位持有的公司' })
+    const alphabetRow = within(cross).getByText('ALPHABET INC').closest('tr')!
+    expect(within(alphabetRow).getByText('4 位')).toBeTruthy()
+    expect(within(alphabetRow).getByText(/段永平 GOOG 2\.3%/)).toBeTruthy()
   })
 })

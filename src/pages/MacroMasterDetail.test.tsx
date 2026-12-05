@@ -381,6 +381,23 @@ describe('方法说明指标', () => {
         .toBe('/invest/macro-masters?view=holdings&master=druckenmiller')
     })
 
+    it('核验失败与保密省略在摘要里标出，清仓列表加提示', () => {
+      state({ state: 'ok', readings: {}, asOf: '' })
+      vi.mocked(useMasterHoldings).mockReturnValue({
+        state: 'ok',
+        meta,
+        data: {
+          checkedAt: '2026-12-05T10:12:11.140Z',
+          masters: [{ ...druckenmiller, checkStatus: 'failed', confidentialOmitted: true }],
+          deceased: [],
+        },
+      })
+      renderAt('druckenmiller')
+      const section = screen.getByRole('region', { name: '最新 13F 持仓' })
+      expect(within(section).getByText('核验失败，显示上次数据')).toBeTruthy()
+      expect(within(section).getAllByText('公开表有保密省略，未列出的不代表清仓')).toHaveLength(2)
+    })
+
     it('邓普顿详情页说明已去世、没有 13F', () => {
       state({ state: 'ok', readings: {}, asOf: '' })
       holdings()

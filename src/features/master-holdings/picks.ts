@@ -5,15 +5,29 @@ import { parseRating } from '../research/rating'
 import { actionLabel } from './freshness'
 import type { HoldingAction, HoldingRow, MasterEntry } from './types'
 
+export type PickHolder = {
+  slug: string
+  name: string
+  /** 这位持有人实际持有的类别代码（如段永平持 GOOG，代表代码为 GOOGL） */
+  ticker: string | null
+  weight: number
+  action: string
+  /** 有上季可比；false 时 action 为「无上季对比」 */
+  compared: boolean
+  quartersHeld: number
+}
+
 export type Pick = {
   ticker: string | null
   issuer: string
-  holders: { slug: string; name: string; weight: number; action: string; quartersHeld: number }[]
+  holders: PickHolder[]
   sumWeight: number
   maxQuartersHeld: number
   addedThisQuarter: boolean
   company: { market: CandidateMarket; code: string; name: string; rating: string } | null
   price: number | null
+  /** 现价对应的行情日（公司库 marketRefresh.priceDate） */
+  priceDate: string | null
   bear: number | null
   base: number | null
   ratio: number | null
@@ -23,14 +37,20 @@ export type Pick = {
 }
 
 type SourceRow = { master: MasterEntry; row: HoldingRow }
-type Bucket = { ticker: string | null; issuer: string; rows: SourceRow[] }
 
 const COMPANY_MARKETS = ['us', 'ndx', 'adr'] as const
 const TIER_ORDER: Record<Pick['tier'], number> = { buy: 0, wait: 1, unresearched: 2, avoid: 3 }
 const ACTION_TEXT: Record<HoldingAction, string> = { new: '新进', add: '加仓', trim: '减仓', hold: '持平' }
+export const NO_COMPARISON = '无上季对比'
 
-const normalizeTicker = (ticker: string): string => ticker.trim().toUpperCase().replace(/-/g, '.')
+export const normalizeTicker = (ticker: string): string => ticker.trim().toUpperCase().replace(/[-/]/g, '.')
 const finite = (value: number | null | undefined): number | null => value != null && Number.isFinite(value) ? value : null
+
+/** 这一行有没有上季可比：数据给了 compared 就用；旧数据以「持平且变化值为空」表示没有比较 */
+export function hasComparison(row: HoldingRow): boolean {
+  if (row.compared != null) return row.compared
+  return !(row.action === 'hold' && row.sharesChangePct == null)
+}
 
 function previousPeriod(period: string): string | null {
   const match = /^(\d{4})-(03|06|09|12)-(?:30|31)$/.exec(period)
@@ -45,15 +65,16 @@ function previousPeriod(period: string): string | null {
   return previous[match[2]]
 }
 
-function sourceAction(master: MasterEntry, rows: HoldingRow[]): string {
+function sourceAction(master: MasterEntry, rows: HoldingRow[]): { action: string; compared: boolean } {
   const kind: HoldingAction = rows.some(row => row.action === 'add')
     ? 'add'
     : rows.some(row => row.action === 'new')
       ? 'new'
       : rows.some(row => row.action === 'trim') ? 'trim' : 'hold'
-  if (!master.period) return ACTION_TEXT[kind]
+  if (kind === 'hold' && !rows.some(hasComparison)) return { action: NO_COMPARISON, compared: false }
+  if (!master.period) return { action: ACTION_TEXT[kind], compared: true }
   const previous = previousPeriod(master.period)
-  return previous ? actionLabel(previous, master.period, kind) : ACTION_TEXT[kind]
+  return { action: previous ? actionLabel(previous, master.period, kind) : ACTION_TEXT[kind], compared: true }
 }
 
 function findCompany(companies: Company[], ticker: string): Company | undefined {
@@ -73,28 +94,48 @@ function companyCandidate(company: Company): { market: CandidateMarket; code: st
   return { market: company.market as Extract<Market, CandidateMarket>, code: company.code }
 }
 
+/**
+ * 同一发行人（CUSIP 前 6 位）的代表代码：各类别代码按合计权重从高到低排，
+ * 第一个在公司库命中的胜出；都没命中则取合计权重最大的那个。
+ */
+export function representativeTicker(rows: HoldingRow[], inLibrary: (ticker: string) => boolean = () => false): string | null {
+  const weights = new Map<string, number>()
+  for (const row of rows) {
+    const own = row.ticker ? normalizeTicker(row.ticker) : null
+    if (own) weights.set(own, (weights.get(own) ?? 0) + row.weight)
+    for (const other of row.tickers ?? []) {
+      const code = normalizeTicker(other)
+      if (!weights.has(code)) weights.set(code, 0)
+    }
+  }
+  const ordered = [...weights.entries()].sort((a, b) => b[1] - a[1]).map(([code]) => code)
+  return ordered.find(inLibrary) ?? ordered[0] ?? null
+}
+
+/** 按发行人分桶的股票行（股数为 0 的纯期权、只有 PRN 的记录不算） */
+export function issuerBuckets(masters: MasterEntry[]): Map<string, SourceRow[]> {
+  const buckets = new Map<string, SourceRow[]>()
+  for (const master of masters) {
+    for (const row of master.holdings) {
+      if (!(row.shares > 0)) continue
+      const bucket = buckets.get(row.key) ?? []
+      bucket.push({ master, row })
+      buckets.set(row.key, bucket)
+    }
+  }
+  return buckets
+}
+
 export function buildPicks(
   masters: MasterEntry[],
   companies: Company[],
   lists: { us: Set<string>; ndx: Set<string> },
 ): Pick[] {
-  const buckets = new Map<string, Bucket>()
-
-  for (const master of masters) {
-    if (master.group !== 'value' || master.status === 'no-filing') continue
-    for (const row of master.holdings) {
-      const ticker = row.ticker ? normalizeTicker(row.ticker) : null
-      const bucketKey = ticker ? `ticker:${ticker}` : `key:${row.key}`
-      const bucket = buckets.get(bucketKey) ?? { ticker, issuer: row.issuer, rows: [] }
-      bucket.rows.push({ master, row })
-      buckets.set(bucketKey, bucket)
-    }
-  }
-
-  const picks = [...buckets.values()].map((bucket): Pick => {
-    const { ticker, rows } = bucket
+  const value = masters.filter(master => master.group === 'value' && master.status !== 'no-filing')
+  const picks = [...issuerBuckets(value).values()].map((rows): Pick => {
     const hasUsListing = rows.some(({ row }) => row.exchCode === 'US')
     const nonUsOnly = !hasUsListing && rows.some(({ row }) => row.exchCode != null && row.exchCode !== 'US')
+    const ticker = representativeTicker(rows.map(({ row }) => row), code => !nonUsOnly && !!findCompany(companies, code))
     const company = ticker && !nonUsOnly ? findCompany(companies, ticker) : undefined
     const companyInfo = company
       ? { market: company.market as CandidateMarket, code: company.code, name: company.name, rating: company.rating }
@@ -128,23 +169,28 @@ export function buildPicks(
       current.rows.push(source.row)
       byMaster.set(source.master.slug, current)
     }
-    const holders = [...byMaster.values()].map(({ master, rows: masterRows }) => ({
-      slug: master.slug,
-      name: master.name,
-      weight: masterRows.reduce((sum, row) => sum + row.weight, 0),
-      action: sourceAction(master, masterRows),
-      quartersHeld: Math.max(...masterRows.map(row => row.quartersHeld)),
-    }))
+    const holders = [...byMaster.values()].map(({ master, rows: masterRows }): PickHolder => {
+      const top = [...masterRows].sort((a, b) => b.weight - a.weight)[0]
+      return {
+        slug: master.slug,
+        name: master.name,
+        ticker: top.ticker ? normalizeTicker(top.ticker) : null,
+        weight: masterRows.reduce((sum, row) => sum + row.weight, 0),
+        ...sourceAction(master, masterRows),
+        quartersHeld: Math.max(...masterRows.map(row => row.quartersHeld)),
+      }
+    })
 
     return {
       ticker,
-      issuer: bucket.issuer,
+      issuer: rows[0].row.issuer,
       holders,
       sumWeight: rows.reduce((sum, { row }) => sum + row.weight, 0),
       maxQuartersHeld: Math.max(...rows.map(({ row }) => row.quartersHeld)),
       addedThisQuarter: rows.some(({ row }) => row.action === 'add'),
       company: companyInfo,
       price,
+      priceDate: price != null ? company?.marketRefresh?.priceDate ?? null : null,
       bear,
       base,
       ratio,

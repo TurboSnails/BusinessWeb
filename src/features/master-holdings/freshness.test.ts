@@ -52,4 +52,10 @@ describe('季度与动作标签', () => {
     expect(actionLabel('2026-06-30', '2026-09-30', 'new')).toBe('新进')
     expect(actionLabel('2026-06-30', '2026-09-30', 'hold')).toBe('持平')
   })
+
+  it('机构自带的核验时间优先：单家核验失败、其他机构成功时不被整份数据的核验时间掩盖', () => {
+    const failed = { ...base, checkedAt: '2026-12-05T10:00:00Z', checkStatus: 'failed' as const }
+    expect(freshnessOf(failed, '2027-02-20T06:00:00Z', '2027-02-20').level).toBe('stale')
+    expect(freshnessOf({ ...base, checkedAt: '2027-02-18T06:00:00Z' }, '2027-02-18T06:00:00Z', '2027-02-20').level).toBe('awaiting')
+  })
 })

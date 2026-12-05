@@ -1,17 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Callout, LoadError, Page, PageDataFreshness, loadErrorDetail, plainLoadReason } from '../components/ui'
-import { companyDatasetMeta, loadCompanies, type Company } from '../data/companies'
+import { z } from 'zod'
+import { Callout, LoadError, Page, PageDataFreshness, plainLoadReason } from '../components/ui'
+import { companyDatasetMeta, loadCompaniesResult, type Company } from '../data/companies'
+import { NDX_CODES } from '../data/ndx100'
 import { hasCandidate } from '../features/candidates/store'
 import { useCandidates } from '../features/candidates/useCandidates'
 import CrossSummary from '../features/master-holdings/CrossSummary'
 import { freshnessOf } from '../features/master-holdings/freshness'
 import { useMasterHoldings } from '../features/master-holdings/load'
-import MasterCards, { FRESHNESS_LABEL, GroupDates, fmtShares, todayLocal } from '../features/master-holdings/MasterCards'
+import MasterCards, { CHECK_FAILED_HINT, FRESHNESS_LABEL, GroupDates, fmtShares, todayLocal } from '../features/master-holdings/MasterCards'
 import PicksTable from '../features/master-holdings/PicksTable'
 import { buildPicks } from '../features/master-holdings/picks'
-import type { MasterEntry, MasterHoldingsPayload } from '../features/master-holdings/types'
-import { datasetFreshness, type DatasetMeta } from '../utils/datasetEnvelope'
+import type { MasterHoldingsPayload } from '../features/master-holdings/types'
+import { loadDataset } from '../utils/dataJson'
+import type { DatasetMeta } from '../utils/datasetEnvelope'
 import '../styles/master-holdings.css'
 
 export const MASTER_HOLDINGS_NOTE =
@@ -19,40 +22,61 @@ export const MASTER_HOLDINGS_NOTE =
 
 type CompaniesState =
   | { state: 'loading' }
-  | { state: 'error'; message: string }
-  | { state: 'ok'; list: Company[]; priceDates: string[] }
+  | { state: 'error' }
+  | { state: 'ok'; list: Company[]; dataDates: string[]; partial: boolean }
 
 const PICK_MARKETS = ['us', 'ndx', 'adr'] as const
+
+/** 读者只看白话；底层原因（文件路径、字段名）只进开发日志 */
+function logDev(label: string, error: unknown): void {
+  if (import.meta.env.DEV) console.warn(`[大师持仓] ${label}`, error)
+}
 
 function useUsCompanies(): CompaniesState {
   const [state, setState] = useState<CompaniesState>({ state: 'loading' })
   useEffect(() => {
     let alive = true
-    Promise.all(PICK_MARKETS.map(market => loadCompanies(market))).then(
-      lists => {
+    Promise.all(PICK_MARKETS.map(market => loadCompaniesResult(market))).then(
+      results => {
         if (!alive) return
-        const priceDates = [...new Set(PICK_MARKETS.map(m => companyDatasetMeta(m)?.asOf).filter((d): d is string => !!d))].sort()
-        setState({ state: 'ok', list: lists.flat(), priceDates })
+        const dataDates = [...new Set(PICK_MARKETS.map(m => companyDatasetMeta(m)?.asOf).filter((d): d is string => !!d))].sort()
+        results.filter(r => r.partial).forEach(r => logDev('公司库部分失败', r.error))
+        setState({ state: 'ok', list: results.flatMap(r => r.list), dataDates, partial: results.some(r => r.partial) })
       },
-      (error: unknown) => { if (alive) setState({ state: 'error', message: error instanceof Error ? error.message : String(error) }) },
+      (error: unknown) => {
+        logDev('公司库读取失败', error)
+        if (alive) setState({ state: 'error' })
+      },
     )
     return () => { alive = false }
   }, [])
   return state
 }
 
-/** 只给选股排序看股票行：纯期权发行人（股数为 0）不进排序 */
-function withStockRowsOnly(masters: MasterEntry[]): MasterEntry[] {
-  return masters.map(m => ({ ...m, holdings: m.holdings.filter(row => row.shares > 0) }))
+const sp500Schema = z.object({ symbols: z.array(z.string()) })
+
+/** 候选市场归属用独立的指数名单：标普 500 成分快照、纳指 100 名单；null 表示标普名单没读到 */
+function useSp500(): Set<string> | null | 'loading' {
+  const [state, setState] = useState<Set<string> | null | 'loading'>('loading')
+  useEffect(() => {
+    let alive = true
+    loadDataset('sp500-members.json', sp500Schema).then(
+      ({ data }) => { if (alive) setState(new Set(data.symbols)) },
+      (error: unknown) => {
+        logDev('标普名单读取失败', error)
+        if (alive) setState(null)
+      },
+    )
+    return () => { alive = false }
+  }, [])
+  return state
 }
+
+const NDX_SET = new Set(NDX_CODES)
 
 function latestOf(values: Array<string | null>): string | undefined {
   const sorted = values.filter((v): v is string => !!v).sort()
   return sorted[sorted.length - 1]
-}
-
-function earliestOf(values: Array<string | null>): string | undefined {
-  return values.filter((v): v is string => !!v).sort()[0]
 }
 
 function ExampleLine({ data }: { data: MasterHoldingsPayload }): JSX.Element | null {
@@ -67,15 +91,42 @@ function ExampleLine({ data }: { data: MasterHoldingsPayload }): JSX.Element | n
   )
 }
 
-function FreshnessOverview({ data, today }: { data: MasterHoldingsPayload; today: string }): JSX.Element {
-  const levels = data.masters.map(m => ({ m, level: freshnessOf(m, data.checkedAt, today).level }))
-  const count = (level: keyof typeof FRESHNESS_LABEL): number => levels.filter(x => x.level === level).length
-  const behind = levels.filter(x => x.level !== 'latest')
+/** 页首日期：同一报告期时一句话说清；混合季度只写最新一期与落后的人，各一次 */
+function HeadDates({ data, meta, today }: { data: MasterHoldingsPayload; meta: DatasetMeta; today: string }): JSX.Element {
+  const filed = data.masters.filter(m => m.status !== 'no-filing' && m.period)
+  const missing = data.masters.filter(m => m.status === 'no-filing' || !m.period)
+  const rows = filed.map(m => ({ m, f: freshnessOf(m, data.checkedAt, today) }))
+  const periods = [...new Set(filed.map(m => m.period as string))].sort()
+  const latest = periods[periods.length - 1]
+  const atLatest = rows.filter(r => r.m.period === latest)
+  const days = atLatest[0]?.f.daysSincePeriod
+  const behind = rows.filter(r => r.m.period !== latest)
+  const notLatestLevel = atLatest.filter(r => r.f.level !== 'latest')
+  const filedDates = [...new Set(filed.map(m => m.filedAt).filter((d): d is string => !!d))].sort()
+  const failed = data.masters.filter(m => m.checkStatus === 'failed' || m.status === 'error')
+  const partialOnly = !failed.length && meta.status === 'partial'
+  const nextPeriod = latestOf(filed.map(m => m.nextPeriod))
+  const nextDeadline = latestOf(filed.map(m => m.nextDeadline))
+
+  let summary: string
+  if (!latest) summary = '暂无可用的 13F 持仓'
+  else if (!behind.length && !notLatestLevel.length) summary = `持仓真实日 ${latest}（距今 ${days} 天） · ${atLatest.length} 位均为最新一期`
+  else if (!behind.length) summary = `持仓真实日 ${latest}（距今 ${days} 天） · ${atLatest.length - notLatestLevel.length} 位最新，${notLatestLevel.length} 位${FRESHNESS_LABEL[notLatestLevel[0].f.level]}（${notLatestLevel.map(r => r.m.name).join('、')}）`
+  else {
+    summary = `持仓真实日 ${latest}（距今 ${days} 天，${atLatest.length} 位） · 较早一期：`
+      + behind.map(r => `${r.m.name} ${r.m.period}（${FRESHNESS_LABEL[r.f.level]}）`).join('、')
+  }
+
   return (
-    <p className={`mh-overview${count('stale') ? ' mh-overview--stale' : ''}`}>
-      <strong>新鲜度</strong> {FRESHNESS_LABEL.latest} {count('latest')} 位 · {FRESHNESS_LABEL.awaiting} {count('awaiting')} 位 · {FRESHNESS_LABEL.stale} {count('stale')} 位
-      {behind.length > 0 && `（${behind.map(x => `${x.m.name}停在 ${x.m.period ?? '无申报'}，${FRESHNESS_LABEL[x.level]}`).join('；')}）`}
-    </p>
+    <>
+      <p className="mh-head__sub">{summary}{missing.length ? `；${missing.map(m => m.name).join('、')}暂无 13F 申报` : ''}</p>
+      <p className="mh-head__sub">
+        申报日 {filedDates.length > 1 ? `${filedDates[0]} 至 ${filedDates[filedDates.length - 1]}` : filedDates[0] ?? '—'} · 核验 {data.checkedAt.slice(0, 10)}
+      </p>
+      <p className="mh-head__next">下一期：报告期末 {nextPeriod ?? '—'}，申报截止 {nextDeadline ?? '—'}（遇周末或联邦假日顺延）</p>
+      {failed.length > 0 && <p className="mh-warn" role="note">{CHECK_FAILED_HINT}：{failed.map(m => m.name).join('、')}</p>}
+      {partialOnly && <p className="mh-warn" role="note">部分机构本次{CHECK_FAILED_HINT}</p>}
+    </>
   )
 }
 
@@ -100,14 +151,13 @@ function Loaded({ data, meta }: { data: MasterHoldingsPayload; meta: DatasetMeta
 
   const valueMasters = useMemo(() => data.masters.filter(m => m.group === 'value' && m.status !== 'no-filing'), [data])
   const companyList = companies.state === 'ok' ? companies.list : null
-  const picks = useMemo(() => {
-    const list = companyList ?? []
-    const lists = {
-      us: new Set(list.filter(c => c.market === 'us').map(c => c.code)),
-      ndx: new Set(list.filter(c => c.market === 'ndx').map(c => c.code)),
-    }
-    return buildPicks(withStockRowsOnly(data.masters), list, lists)
-  }, [data, companyList])
+  const sp500 = useSp500()
+  const sp500Set = sp500 instanceof Set ? sp500 : null
+  const picks = useMemo(
+    () => buildPicks(data.masters, companyList ?? [], { us: sp500Set ?? new Set(), ndx: NDX_SET }),
+    [data, companyList, sp500Set],
+  )
+  const marketsReady = companies.state === 'ok' && !companies.partial && sp500Set != null
 
   useEffect(() => {
     if (!selected || scrolled.current) return
@@ -121,37 +171,28 @@ function Loaded({ data, meta }: { data: MasterHoldingsPayload; meta: DatasetMeta
     setParams(next, { replace: true })
   }
 
-  const filed = data.masters.filter(m => m.status !== 'no-filing')
-  const latestPeriod = latestOf(filed.map(m => m.period))
-  const earliestPeriod = earliestOf(filed.map(m => m.period))
-  const latestFiled = latestOf(filed.map(m => m.filedAt))
-  const earliestNames = filed.filter(m => m.period === earliestPeriod).map(m => m.name).join('、')
-  const nextPeriod = latestOf(filed.map(m => m.nextPeriod))
-  const nextDeadline = latestOf(filed.map(m => m.nextDeadline))
+  const dataDateText = companies.state === 'ok' && companies.dataDates.length ? companies.dataDates.join('、') : null
   const priceNote = companies.state === 'ok'
-    ? `站内评级与门槛价随公司库实时对接（行情日 ${companies.priceDates.join('、') || '未标注'}），和持仓真实日不是同一天。`
+    ? `站内评级与门槛价随公司库实时对接（公司库数据日期 ${dataDateText ?? '未标注'}；每行现价下方标出各自的行情日），和持仓真实日不是同一天。`
+      + (companies.partial ? '公司库这次没有完整读到，部分已研究的公司可能暂时显示为未研究，未研究公司暂不能加入候选；刷新页面可重试。' : '')
+      + (sp500 === null ? '标普 500 名单没读到，未研究公司暂不能加入候选；刷新页面可重试。' : '')
     : companies.state === 'error'
-      ? `公司库暂时读不到（${companies.message}），站内评级与门槛价先不显示，全部按未研究排。`
+      ? '公司库暂时读不到，站内评级与门槛价先不显示，全部按未研究排；刷新页面可重试。'
       : '公司库加载中，站内评级与门槛价稍后补上。'
 
   return (
     <>
       <header className="page-head mh-head">
         <h1>大师持仓 · 13F 季度快照</h1>
-        <p className="mh-head__sub">
-          持仓真实日 {latestPeriod ?? '—'}{earliestPeriod && earliestPeriod !== latestPeriod ? `（最早一位停在 ${earliestPeriod}）` : ''}，最晚申报 {latestFiled ?? '—'}
-        </p>
-        <p className="mh-head__next">下一期：报告期末 {nextPeriod ?? '—'}，申报截止 {nextDeadline ?? '—'}（遇周末或联邦假日顺延）</p>
+        <HeadDates data={data} meta={meta} today={today} />
         <Callout tone="warn" className="mh-head__note">{MASTER_HOLDINGS_NOTE}</Callout>
         <ExampleLine data={data} />
       </header>
 
       <PageDataFreshness
         checkedAt={data.checkedAt}
-        datasets={[{ label: earliestNames ? `最早一位（${earliestNames}）的持仓真实日` : '持仓真实日', freshness: datasetFreshness(meta) }]}
-        note={companies.state === 'ok' && companies.priceDates.length ? `公司库行情日 ${companies.priceDates.join('、')}` : undefined}
+        note={dataDateText ? `公司库数据日期 ${dataDateText}` : undefined}
       />
-      <FreshnessOverview data={data} today={today} />
       <Deceased data={data} />
 
       <nav className="mh-nav" aria-label="页内目录">
@@ -168,6 +209,7 @@ function Loaded({ data, meta }: { data: MasterHoldingsPayload; meta: DatasetMeta
           picks={picks}
           isCandidate={(market, code) => hasCandidate(candidates.items, market, code)}
           onToggle={candidates.toggle}
+          marketsReady={marketsReady}
         />
         {candidates.message && <p className="mh-lead" role="status">{candidates.message}</p>}
       </section>
@@ -196,7 +238,7 @@ export default function MasterHoldings({ tabs }: { tabs: React.ReactNode }): JSX
       {holdings.state === 'error' && (
         <LoadError
           reason={plainLoadReason(holdings.message)}
-          detail={loadErrorDetail(holdings.message)}
+          detail={/HTTP\s*\d{3}/i.exec(holdings.message)?.[0] ?? null}
           onRetry={() => window.location.reload()}
         />
       )}
