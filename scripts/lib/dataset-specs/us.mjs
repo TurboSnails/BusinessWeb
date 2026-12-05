@@ -337,6 +337,23 @@ const techEtfCompareSpec = {
 }
 
 export const exact = {
+  'master-holdings.json': {
+    shape: 'inline', schemaVersion: 1, frequency: 'quarterly', calendar: 'days', expectedLagDays: 140, currency: 'USD', indent: 0,
+    units: { 'masters[].totalValue': 'USD', 'masters[].holdings[].value': 'USD', 'masters[].holdings[].weight': 'ratio', 'masters[].holdings[].shares': '股' },
+    derive(body) {
+      const masters = Array.isArray(body?.masters) ? body.masters : []
+      const periods = masters.filter(master => master?.status === 'ok').map(master => isoDay(master.period)).filter(Boolean)
+      return {
+        asOf: periods.sort()[0] ?? null,
+        source: [
+          noteSource('sec-edgar', 'https://www.sec.gov/edgar/search/', body?.checkedAt),
+          src('openfigi', 'https://www.openfigi.com/api/documentation', null),
+        ],
+        ...stampedAt(body?.checkedAt),
+        status: masters.some(master => master?.status === 'error') ? 'partial' : 'complete',
+      }
+    },
+  },
   'tech-etf-compare.json': techEtfCompareSpec,
   'cboe-putcall-daily.json': cboePutCallDailySpec,
   'us-analyst-ratings.json': analystRatingsSpec,

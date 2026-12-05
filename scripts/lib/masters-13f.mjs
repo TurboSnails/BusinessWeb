@@ -69,9 +69,9 @@ export function diffPositions(prev, cur) {
     if (!prev || shares === 0) return [key, { kind: 'hold', sharesChangePct: null }]
     const before = previous.get(key)
     if (!before) return [key, { kind: 'new', sharesChangePct: null }]
-    const sharesChangePct = (shares - before.shares) / before.shares
-    const kind = sharesChangePct >= 0.1 ? 'add' : sharesChangePct <= -0.1 ? 'trim' : 'hold'
-    return [key, { kind, sharesChangePct }]
+    const change = (shares - before.shares) / before.shares
+    const kind = change >= 0.1 ? 'add' : change <= -0.1 ? 'trim' : 'hold'
+    return [key, { kind, sharesChangePct: change * 100 }]
   }))
   return { actions, exits: Array.from(previous.values()).filter(position => !current.has(position.key)) }
 }

@@ -41,7 +41,7 @@ test('diffPositions 分出新进、加仓、减仓、持平与清仓', () => {
   ]
   const { actions, exits } = diffPositions([...previous, { ...c, key: 'TRIMME', shares: 100 }], q3)
   assert.equal(actions.AAAAAA.kind, 'new')
-  assert.equal(actions.BBBBBB.kind, 'add')
+  assert.deepEqual(actions.BBBBBB, { kind: 'add', sharesChangePct: 12 })
   assert.equal(actions.CCCCCC.kind, 'hold')
   assert.equal(actions.TRIMME.kind, 'trim')
   assert.deepEqual(exits.map(e => e.key), ['DDDDDD'])
