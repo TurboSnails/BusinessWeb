@@ -28,7 +28,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-05T03:44:02.224Z",
+  "generatedAt": "2026-12-05T15:20:43.296Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "days",
@@ -51,8 +51,8 @@
       "highsLatest": null,
       "highsMax12": null,
       "defRel3m": null,
-      "spx6m": -0.0125,
-      "spx2m": -0.023
+      "spx6m": -0.027,
+      "spx2m": -0.0373
     },
     "cracks": {
       "C1": null,
@@ -76,10 +76,10 @@
       "B": false
     },
     "trendCap": {
-      "below": false,
+      "below": true,
       "triggerPrice": 7383.66,
-      "monthAvg": 7403.81,
-      "c2Tier": "lean-offense"
+      "monthAvg": 7377.13,
+      "c2Tier": "lean-defense"
     },
     "panicValueTrend": {
       "panic": {
@@ -94,10 +94,10 @@
         "source": "market-radar.shillerCape"
       },
       "trend": {
-        "below": false,
-        "monthAvg": 7403.81,
-        "ma10": 7385.68,
-        "close": 7405.98
+        "below": true,
+        "monthAvg": 7377.13,
+        "ma10": 7383.01,
+        "close": 7297.07
       },
       "macroTier": "lean-offense",
       "missing": [
