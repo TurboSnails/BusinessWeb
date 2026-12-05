@@ -1,0 +1,530 @@
+{
+ "study": "L-131",
+ "date": "2026-12-06",
+ "prereg": "a0ab52aba",
+ "replicationMaxDiff": 1.3322676295501878e-15,
+ "replicationCompared": 63,
+ "candidates": [
+  {
+   "id": "C1",
+   "asset": "BTC",
+   "label": "C1 BTC · GHM 动态快慢趋势",
+   "start": "2012-09-01",
+   "end": "2026-11-26",
+   "verdict": "不通过",
+   "cand": {
+    "cagr": 90.07,
+    "mdd": -80.57,
+    "sharpe": 1.281
+   },
+   "hold": {
+    "cagr": 84.48,
+    "mdd": -84.86,
+    "sharpe": 1.195
+   },
+   "const": {
+    "cagr": 73.68,
+    "mdd": -77.61,
+    "sharpe": 1.206
+   },
+   "avgPos": 0.817,
+   "tradesPerYear": 2.9,
+   "gates": [
+    {
+     "id": "D1",
+     "label": "D1 最大回撤比持有浅 ≥ 10 个百分点",
+     "pass": false,
+     "text": "浅 +4.28"
+    },
+    {
+     "id": "D2",
+     "label": "D2 年化不低于持有 − 1 个百分点",
+     "pass": true,
+     "text": "差 +5.59"
+    },
+    {
+     "id": "D3",
+     "label": "D3 年化胜过同平均仓位恒定持有",
+     "pass": true,
+     "text": "差 +16.39"
+    },
+    {
+     "id": "R1",
+     "label": "R1 前后两半都少跌、年化不差 2 个百分点以上",
+     "pass": false,
+     "text": "前半 +4.28 / +3.79；后半 −1.05 / +6.07"
+    },
+    {
+     "id": "R2",
+     "label": "R2 信号晚一个月仍满足 D1、D2",
+     "pass": false,
+     "text": "回撤 +1.43、年化 −10.17"
+    },
+    {
+     "id": "R3",
+     "label": "R3 仓位循环平移安慰剂（Holm ≤ 0.10）",
+     "pass": false,
+     "text": "p 0.246，Holm 0.491"
+    },
+    {
+     "id": "R4",
+     "label": "R4 去掉少亏最多的一段仍更浅",
+     "pass": true,
+     "text": "去掉 2025-10-06→2026-06-30 后 +4.28"
+    },
+    {
+     "id": "R5",
+     "label": "R5 成本翻倍仍满足 D1、D2",
+     "pass": false,
+     "text": "回撤 +4.28、年化 +5.27"
+    },
+    {
+     "id": "R6",
+     "label": "R6 2015 年起仍少跌、年化不差 2 个百分点以上",
+     "pass": true,
+     "text": "回撤 +2.85、年化 +3.56"
+    }
+   ],
+   "mddDiff": 4.28,
+   "constDiff": 16.39,
+   "failed": [
+    "D1",
+    "R1",
+    "R2",
+    "R3",
+    "R5"
+   ],
+   "recent": {
+    "2015": {
+     "cand": {
+      "cagr": 58.84,
+      "mdd": -80.57,
+      "sharpe": 1.06
+     },
+     "hold": {
+      "cagr": 55.28,
+      "mdd": -83.43,
+      "sharpe": 0.995
+     }
+    },
+    "2020": {
+     "cand": {
+      "cagr": 42.69,
+      "mdd": -77.71,
+      "sharpe": 0.918
+     },
+     "hold": {
+      "cagr": 36.19,
+      "mdd": -76.66,
+      "sharpe": 0.82
+     }
+    },
+    "2023": {
+     "cand": {
+      "cagr": 48.78,
+      "mdd": -32.18,
+      "sharpe": 1.157
+     },
+     "hold": {
+      "cagr": 39.42,
+      "mdd": -53.08,
+      "sharpe": 0.946
+     }
+    }
+   }
+  },
+  {
+   "id": "C2",
+   "asset": "ETH",
+   "label": "C2 ETH · GHM 动态快慢趋势",
+   "start": "2016-09-01",
+   "end": "2026-11-26",
+   "verdict": "不通过",
+   "cand": {
+    "cagr": 62.15,
+    "mdd": -85.53,
+    "sharpe": 1.012
+   },
+   "hold": {
+    "cagr": 61.97,
+    "mdd": -94.0,
+    "sharpe": 0.983
+   },
+   "const": {
+    "cagr": 57.33,
+    "mdd": -85.28,
+    "sharpe": 1.007
+   },
+   "avgPos": 0.736,
+   "tradesPerYear": 7.9,
+   "gates": [
+    {
+     "id": "D1",
+     "label": "D1 最大回撤比持有浅 ≥ 10 个百分点",
+     "pass": false,
+     "text": "浅 +8.47"
+    },
+    {
+     "id": "D2",
+     "label": "D2 年化不低于持有 − 1 个百分点",
+     "pass": true,
+     "text": "差 +0.18"
+    },
+    {
+     "id": "D3",
+     "label": "D3 年化胜过同平均仓位恒定持有",
+     "pass": true,
+     "text": "差 +4.82"
+    },
+    {
+     "id": "R1",
+     "label": "R1 前后两半都少跌、年化不差 2 个百分点以上",
+     "pass": true,
+     "text": "前半 +8.47 / +4.47；后半 +6.47 / −1.12"
+    },
+    {
+     "id": "R2",
+     "label": "R2 信号晚一个月仍满足 D1、D2",
+     "pass": false,
+     "text": "回撤 +2.63、年化 −25.25"
+    },
+    {
+     "id": "R3",
+     "label": "R3 仓位循环平移安慰剂（Holm ≤ 0.10）",
+     "pass": false,
+     "text": "p 0.309，Holm 0.491"
+    },
+    {
+     "id": "R4",
+     "label": "R4 去掉少亏最多的一段仍更浅",
+     "pass": true,
+     "text": "去掉 2021-11-08→2022-06-18 后 +8.47"
+    },
+    {
+     "id": "R5",
+     "label": "R5 成本翻倍仍满足 D1、D2",
+     "pass": false,
+     "text": "回撤 +8.36、年化 −0.27"
+    },
+    {
+     "id": "R6",
+     "label": "R6 2015 年起仍少跌、年化不差 2 个百分点以上",
+     "pass": true,
+     "text": "回撤 +8.47、年化 +0.18"
+    }
+   ],
+   "mddDiff": 8.47,
+   "constDiff": 4.82,
+   "failed": [
+    "D1",
+    "R2",
+    "R3",
+    "R5"
+   ],
+   "recent": {
+    "2015": {
+     "cand": {
+      "cagr": 62.15,
+      "mdd": -85.53,
+      "sharpe": 1.012
+     },
+     "hold": {
+      "cagr": 61.97,
+      "mdd": -94.0,
+      "sharpe": 0.983
+     }
+    },
+    "2020": {
+     "cand": {
+      "cagr": 34.26,
+      "mdd": -72.9,
+      "sharpe": 0.78
+     },
+     "hold": {
+      "cagr": 45.17,
+      "mdd": -79.36,
+      "sharpe": 0.872
+     }
+    },
+    "2023": {
+     "cand": {
+      "cagr": 1.43,
+      "mdd": -66.47,
+      "sharpe": 0.273
+     },
+     "hold": {
+      "cagr": 9.2,
+      "mdd": -67.62,
+      "sharpe": 0.451
+     }
+    }
+   }
+  }
+ ],
+ "ethBinance": {
+  "cand": {
+   "cagr": 13.8,
+   "mdd": -76.56,
+   "sharpe": 0.533
+  },
+  "hold": {
+   "cagr": 23.57,
+   "mdd": -79.3,
+   "sharpe": 0.674
+  },
+  "from": "2018-09"
+ },
+ "cryptoExplore": [
+  {
+   "id": "H",
+   "label": "持有",
+   "btc": {
+    "cagr": 84.48,
+    "mdd": -84.86,
+    "sharpe": 1.195
+   },
+   "eth": {
+    "cagr": 61.97,
+    "mdd": -94.0,
+    "sharpe": 0.983
+   }
+  },
+  {
+   "id": "X1",
+   "label": "200 日均线（L-039 规则，收盘执行）",
+   "btc": {
+    "cagr": 90.16,
+    "mdd": -71.09,
+    "sharpe": 1.341
+   },
+   "eth": {
+    "cagr": 82.99,
+    "mdd": -82.49,
+    "sharpe": 1.192
+   }
+  },
+  {
+   "id": "X2",
+   "label": "GHM 跨国统一参数（不估计）",
+   "btc": {
+    "cagr": 90.28,
+    "mdd": -80.57,
+    "sharpe": 1.265
+   },
+   "eth": {
+    "cagr": 53.43,
+    "mdd": -93.95,
+    "sharpe": 0.927
+   }
+  },
+  {
+   "id": "X3",
+   "label": "多周期合成（5 条均线站上的比例当仓位）",
+   "btc": {
+    "cagr": 101.6,
+    "mdd": -67.06,
+    "sharpe": 1.528
+   },
+   "eth": {
+    "cagr": 80.17,
+    "mdd": -67.84,
+    "sharpe": 1.227
+   }
+  }
+ ],
+ "otherExplore": [
+  {
+   "id": "X4",
+   "study": "发散再研究（美股）",
+   "label": "GHM 动态快慢，标普单指数 1973–2026",
+   "cand": {
+    "cagr": 9.94,
+    "mdd": -31.32,
+    "sharpe": 0.541
+   },
+   "base": {
+    "cagr": 11.09,
+    "mdd": -48.95,
+    "sharpe": 0.553
+   },
+   "baseLabel": "持有标普",
+   "note": "回撤浅 17.6，但不如同平均仓位恒定持有，也不如十个月均线（10.42% / -24.97%）"
+  },
+  {
+   "id": "X5",
+   "study": "发散再研究（美股）",
+   "label": "现行 v2.2 × GHM 仓位",
+   "cand": {
+    "cagr": 9.26,
+    "mdd": -19.99,
+    "sharpe": 0.637
+   },
+   "base": {
+    "cagr": 10.06,
+    "mdd": -19.99,
+    "sharpe": 0.701
+   },
+   "baseLabel": "现行 v2.2",
+   "note": "年化少、回撤不变，叠加无益"
+  },
+  {
+   "id": "X6",
+   "study": "1872–1934 年确认检验",
+   "label": "GHM 动态快慢，1873–1934 年",
+   "cand": {
+    "cagr": 7.02,
+    "mdd": -47.4,
+    "sharpe": 0.258
+   },
+   "base": {
+    "cagr": 6.45,
+    "mdd": -81.5,
+    "sharpe": 0.172
+   },
+   "baseLabel": "持有",
+   "note": "十个月均线更好（7.86% / -47.22%）"
+  },
+  {
+   "id": "X9",
+   "study": "档位缓冲带",
+   "label": "两份资金分批换档（一半按上月档位）",
+   "cand": {
+    "cagr": 9.95,
+    "mdd": -20.96,
+    "sharpe": 0.688
+   },
+   "base": {
+    "cagr": 10.06,
+    "mdd": -19.99,
+    "sharpe": 0.701
+   },
+   "baseLabel": "现行 v2.2",
+   "note": "和缓冲带同样降档慢半拍，只是轻一些"
+  },
+  {
+   "id": "X10",
+   "study": "按日执行",
+   "label": "标普日度 200 日均线（次日收盘执行）",
+   "cand": {
+    "cagr": 10.15,
+    "mdd": -22.5,
+    "sharpe": 0.908
+   },
+   "base": {
+    "cagr": 10.75,
+    "mdd": -33.8,
+    "sharpe": 0.85
+   },
+   "baseLabel": "月度十个月均线",
+   "note": "回撤更浅、年化略低；开源的低延迟趋势线 LLT 只有 4.34% / -49.35%"
+  }
+ ],
+ "countries": {
+  "dyn": {
+   "shallower": 14,
+   "medMddDiff": 25.4,
+   "medCagrDiff": -0.2,
+   "higherCagr": 6
+  },
+  "common": {
+   "shallower": 14,
+   "medMddDiff": 22.1,
+   "medCagrDiff": 0.51,
+   "higherCagr": 10
+  },
+  "ma10": {
+   "shallower": 14,
+   "medMddDiff": 25.55,
+   "medCagrDiff": 0.04,
+   "higherCagr": 7
+  }
+ },
+ "tranche": {
+  "cagrMin": 9.04,
+  "cagrMax": 11.13,
+  "mddMin": -36.19,
+  "mddMax": -31.51,
+  "t4": {
+   "cagr": 10.18,
+   "mdd": -32.95,
+   "sharpe": 0.87
+  },
+  "hold": {
+   "cagr": 11.52,
+   "mdd": -55.25,
+   "sharpe": 0.714
+  }
+ },
+ "states": {
+  "1872-1972": {
+   "Bu": 7.4,
+   "Be": 2.5,
+   "Re": 4.2,
+   "Co": 5.9
+  },
+  "1973-2026": {
+   "Bu": 8.1,
+   "Co": 9.1,
+   "Be": 6.7,
+   "Re": -2.8
+  }
+ },
+ "frontier": [
+  {
+   "id": "lab-divergent-trend",
+   "title": "趋势 / 防下跌族发散再研究",
+   "source": "Goulding-Harvey-Mazzoleni 2023 JFE「动量转折点」",
+   "idea": "12 个月慢信号 × 1 个月快信号分四种状态，只在两者打架时按历史决定信谁",
+   "tested": "探索 X4、X5：美股上不如十个月均线"
+  },
+  {
+   "id": "lab-trend-14",
+   "title": "十个月均线：14 国",
+   "source": "同上，论文表 9 的 11 国样本外",
+   "idea": "跨国统一参数（修正后不动、反弹后八成）",
+   "tested": "探索：14 国都少跌；统一参数版年化中位略高于持有，10/14 国更高"
+  },
+  {
+   "id": "lab-trend",
+   "title": "1872–1934 年确认检验",
+   "source": "Hurst-Ooi-Pedersen 2017 百年趋势、Zakamulin 155 年均线",
+   "idea": "好处集中在大熊市；百年证据是多资产组合，不是单指数",
+   "tested": "探索 X6：少跌 34 个百分点，但十个月均线更好"
+  },
+  {
+   "id": "lab-weekly-decision",
+   "title": "每周定档",
+   "source": "Hoffstein-Sibears-Faber「调仓时点运气」",
+   "idea": "问题不在按周还是按月，而在哪一天调；分批能消掉这部分运气",
+   "tested": "探索 X8：同一规则只因调仓日不同年化差 2 个百分点"
+  },
+  {
+   "id": "lab-late-cycle",
+   "title": "牛市后段月中刹车",
+   "source": "GHM「修正」状态的条件收益",
+   "idea": "12 个月仍涨、上月跌之后，平均收益并不差，只是尾部更差",
+   "tested": "描述 X11：1973 年后修正之后年化超额 9.1%，刹车没有平均收益可赚"
+  },
+  {
+   "id": "lab-daily-execution",
+   "title": "按日执行",
+   "source": "Zakamulin 均线系列；开源 QuantsPlaybook 低延迟趋势线（广发 2017）",
+   "idea": "更快的信号多是噪声；低延迟滤波试图减少滞后",
+   "tested": "探索 X10：日度 200 日均线回撤更浅，LLT 很差"
+  },
+  {
+   "id": "lab-tier-buffer",
+   "title": "档位缓冲带",
+   "source": "Hoffstein 等：分批代替缓冲带",
+   "idea": "一半按本月档位、一半按上月",
+   "tested": "探索 X9：仍是降档慢半拍，不如现行"
+  },
+  {
+   "id": "lab-crypto-l039",
+   "title": "BTC 单币择时",
+   "source": "Liu-Tsyvinski 2021 RFS；Zarattini-Pagani-Barbon 2025 多周期唐奇安合成",
+   "idea": "加密动量在日、周频；多个回看期合成",
+   "tested": "确认 C1 / C2 不通过；探索 X3 多周期合成最好看"
+  }
+ ]
+}
