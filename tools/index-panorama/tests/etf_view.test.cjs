@@ -64,6 +64,13 @@ test('分组：直接只认 tracks 且基准代码一致；缺来源/非 https/�
   assert.equal(g.direct[0].exchange, '上交所');
 });
 
+test('ETF 网格详情使用可跨部署前缀的相对路径', () => {
+  const [first] = E.groupsFor('AAA.SH').direct;
+  const html = E.sectionHtml({ code: 'AAA.SH', name: '有直接' });
+  const expected = '../train/lab/grid-trading/detail/?code=' + encodeURIComponent(first.code) + '&amp;name=' + encodeURIComponent(first.name);
+  assert.ok(html.includes('href="' + expected + '"'));
+});
+
 test('标 tracks 但跟踪其他指数 → 降为相关主题，直接数为 0，并说实话', () => {
   assert.equal(E.directCount('BBB.SH'), 0);
   const html = E.sectionHtml({ code: 'BBB.SH', name: '只有相关' });
@@ -75,7 +82,10 @@ test('标 tracks 但跟踪其他指数 → 降为相关主题，直接数为 0�
 test('无条目 / 空产品 / 目录未加载 都给出实话空态', () => {
   assert.match(E.sectionHtml({ code: 'CCC.SH', name: '空' }), /暂无已核实的直接跟踪/);
   assert.match(E.sectionHtml({ code: 'CCC.SH', name: '空' }), /尚无产品/);
-  assert.match(E.sectionHtml({ code: 'ZZZ.SH', name: '未收录' }), /暂无已核实的直接跟踪/);
+  // 目录没有条目＝还没核实过，不能说“没有找到”产品
+  const none = E.sectionHtml({ code: 'ZZZ.SH', name: '未收录' });
+  assert.match(none, /ETF 目录尚未收录本指数/);
+  assert.doesNotMatch(none, /没有找到|暂无已核实的直接跟踪/);
   const W2 = loadEnv(undefined);
   assert.match(W2.PanoEtf.sectionHtml({ code: 'AAA.SH', name: 'x' }), /ETF 目录未加载/);
   assert.equal(W2.PanoEtf.directCount('AAA.SH'), 0);
@@ -108,12 +118,24 @@ test('详情页：ETF 区块在主图与其他侧面之后、来源与覆盖之�
   for (const f of ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume']) s[f] = [null, null];
   s.price = [1000, 1001];
   const c = makeEl('div');
-  W.PanoDetail.render(c, s, {});
+  W.PanoDetail.render(c, s, { metric: 'price' });
   const html = c.children[0].innerHTML;
   W.PanoDetail.dispose();
-  const iMain = html.indexOf('pd-main'), iEtf = html.indexOf('id="pd-etf"'), iCov = html.indexOf('pd-cov');
+  const iMain = html.indexOf('pd-main'), iEtf = html.indexOf('id="pd-etf"'), iCov = html.indexOf('class="pd-card pd-cov"');
   assert.ok(iMain >= 0 && iEtf > iMain && iCov > iEtf, '顺序：主图 → ETF → 来源与覆盖');
-  assert.ok(html.indexOf('这只指数的其他侧面') < iEtf);
+  assert.ok(html.indexOf('其他指标') < iEtf);
+  // 默认打开的位置全景同样在面板之后列出 ETF
+  const c2 = makeEl('div');
+  const origCreate = W.document.createElement;
+  W.document.createElement = (tag) => Object.assign(makeEl(tag), { querySelector: (sel) => (sel === '.pd-position' ? makeEl('div') : null) });
+  let h2;
+  try {
+    W.PanoDetail.render(c2, s, {});
+    h2 = c2.children[0].innerHTML;
+    W.PanoDetail.dispose();
+  } finally { W.document.createElement = origCreate; }
+  const iPos = h2.indexOf('pd-position'), iEtf2 = h2.indexOf('id="pd-etf"');
+  assert.ok(iPos >= 0 && iEtf2 > iPos, '位置全景：面板 → ETF');
 });
 
 test('首页榜单：只给有直接 ETF 的指数显示数量入口，related 不计入', () => {

@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>指数全景 · BusinessWeb</title>
+  <title>指数全景 · 本地指数工具</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="detail.css">
+  <link rel="stylesheet" href="position.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -20,12 +21,11 @@
       <span class="brand-mark" aria-hidden="true">Σ</span>
       <span class="brand-text">
         <strong>指数全景</strong>
-        <small>收盘数据 · 静态数据包</small>
+        <small>本地离线 · 收盘数据</small>
       </span>
     </a>
     <div class="topbar-meta" id="dataMeta" aria-live="polite"></div>
     <div class="topbar-actions">
-      <a class="btn btn-ghost" href="/" id="siteHomeLink" title="返回 BusinessWeb 投资首页">返回主站</a>
       <button type="button" class="btn btn-ghost" id="importBtn">导入 CSV</button>
       <button type="button" class="btn btn-ghost" id="exportBtn" disabled
               title="进入某只指数详情后可导出">导出当前指数 CSV</button>
@@ -91,9 +91,12 @@
   </dialog>
 
   <script src="assets/echarts.min.js"></script>
+  <script src="bundle-pack.js"></script>
   <script src="data-bundle.js"></script>
   <script src="etf-catalog.js"></script>
   <script src="analytics.js"></script>
+  <script src="position-math.js"></script>
+  <script src="position.js"></script>
   <script src="chart-edge.js"></script>
   <script src="etf-view.js"></script>
   <script src="indicator-registry.js"></script>

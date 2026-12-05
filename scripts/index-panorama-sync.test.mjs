@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PUBLIC_FILES, PUBLIC_DIR, REGISTRY, check, checkRegistry, compareBundles, registryScript, directEtfCounts, publish, sameIndex, restore, sameObservations, validateBundle, validateEtfCatalog } from './index-panorama-sync.mjs'
 
-const FIELDS = ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume']
+const FIELDS = ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume', 'np']
 
 function series(code, d, fill = 1) {
   const s = { code, d }
@@ -151,7 +151,7 @@ test('publish/check/restore：白名单复制、删除多余文件、拒绝退�
   worse.indices[0].pe = [1, null]
   writeFileSync(join(source, 'data-bundle.js'), bundleText(worse))
   assert.throws(() => publish({ source, target }), /退化/)
-  assert.match(readFileSync(join(target, 'data-bundle.js'), 'utf8'), /"pe":\[1,1\]/, '退化时保留旧数据包')
+  assert.deepEqual(validateBundle(readFileSync(join(target, 'data-bundle.js'), 'utf8')).data.indices[0].pe, [1, 1], '退化时保留旧数据包')
 
   writeFileSync(join(source, 'app.js'), '/* changed */')
   assert.ok(check({ source, target }).some(p => p.includes('app.js 与源目录不一致')))
@@ -163,6 +163,48 @@ test('publish/check/restore：白名单复制、删除多余文件、拒绝退�
   assert.equal(restore({ source: fresh, target }).restored, false)
 })
 
+test('publish 发布无损压缩的数据包；validateBundle、restore、check 都按还原后的数据处理', () => {
+  const root = mkdtempSync(join(tmpdir(), 'pano-pack-'))
+  const source = join(root, 'src')
+  const target = join(root, 'pub')
+  const d = ['2026-11-10', '2026-11-11', '2026-11-13', '2026-11-16']
+  const first = series('I0', d)
+  first.pe = [null, 12.5, null, 13]
+  first.bps = d.map(() => null)
+  first.warnings = ['w']
+  const good = { asOf: '2026-11-16', generatedAt: 'x', indices: [first, ...Array.from({ length: 35 }, (_, i) => series(`I${i + 1}`, d))] }
+  fakeSource(source, good)
+  publish({ source, target })
+  const txt = readFileSync(join(target, 'data-bundle.js'), 'utf8')
+  assert.match(txt, /^window\.PANO_DATA=PanoPack\.unpack\(/, '发布目录里是压缩格式')
+  const v = validateBundle(txt)
+  assert.deepEqual(v.errors, [])
+  assert.deepEqual(v.data, good, '还原后与源数据逐值一致')
+  assert.deepEqual(check({ source, target }), [])
+
+  const fresh = join(root, 'fresh')
+  mkdirSync(fresh)
+  restore({ source: fresh, target })
+  const back = readFileSync(join(fresh, 'data-bundle.js'), 'utf8')
+  assert.match(back, /^window\.PANO_DATA=\{/, '取回源目录的是原格式，供 Python 管线读取')
+  assert.deepEqual(JSON.parse(back.slice('window.PANO_DATA='.length).trim().replace(/;$/, '')), good)
+
+  const changed = structuredClone(good)
+  changed.indices[0].price[0] = 2
+  writeFileSync(join(source, 'data-bundle.js'), bundleText(changed))
+  assert.ok(check({ source, target }).some(p => p.includes('data-bundle.js 与源目录不一致')))
+})
+test('源数据包含 Python 写出的 -0.0 时照常发布；按 JSON 语义比较（-0 与 0 相同）', () => {
+  const root = mkdtempSync(join(tmpdir(), 'pano-negzero-'))
+  const source = join(root, 'src')
+  const target = join(root, 'pub')
+  const d = ['2026-11-12', '2026-11-13']
+  const good = { asOf: '2026-11-13', generatedAt: 'x', indices: Array.from({ length: 36 }, (_, i) => series(`I${i}`, d)) }
+  fakeSource(source, good)
+  writeFileSync(join(source, 'data-bundle.js'), bundleText(good).replace('"chg":[1,1]', '"chg":[-0.0,1]'))
+  publish({ source, target })
+  assert.deepEqual(check({ source, target }), [])
+})
 test('仓库内的发布目录与源目录一致，数据包有效', () => {
   assert.ok(existsSync(join(PUBLIC_DIR, 'index.html')), 'public/index-panorama/index.html 存在')
   // 源目录的数据包不入库，本机可能留有旧副本；仓库测试只比较入库文件

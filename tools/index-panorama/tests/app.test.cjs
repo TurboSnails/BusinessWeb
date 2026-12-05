@@ -59,7 +59,7 @@ test('必填列/必填值/未知分类/列数过多/引号未闭合', () => {
   assert.match(A.validateImport(H + '\n,甲,,2026-01-05,1,,,,,,,,,,,\n', []).errors[0], /code 为空/);
   assert.match(A.validateImport(H + '\nX,,,2026-01-05,1,,,,,,,,,,,\n', []).errors[0], /name 为空/);
   assert.match(A.validateImport(H + '\nX,甲,外星,2026-01-05,1,,,,,,,,,,,\n', []).errors[0], /category/);
-  assert.match(A.validateImport(H + '\nX,甲,,2026-01-05,1,,,,,,,,,,,,9\n', []).errors[0], /列数/);
+  assert.match(A.validateImport(H + '\nX,甲,,2026-01-05,1,,,,,,,,,,,,,9\n', []).errors[0], /列数/);
   assert.match(A.validateImport(H + '\n"X,甲,,2026-01-05,1\n', []).errors[0], /引号/);
   assert.equal(A.validateImport('', []).ok, false);
   assert.equal(A.validateImport(H + '\n', []).ok, false);
@@ -285,4 +285,17 @@ test('CSV 导入：数据包里已有的新分类可用，未知分类仍拒绝'
   const ex = [Object.assign({}, base[0], { code: 'N1.SH', category: '新增主题' })];
   assert.equal(A.validateImport(H + '\nX1,甲,新增主题,2026-01-05,1,,,,,,,,,,,\n', ex).ok, true);
   assert.equal(A.validateImport(H + '\nX1,甲,不存在分类,2026-01-05,1,,,,,,,,,,,\n', ex).ok, false);
+});
+
+test('CSV 合并保留原指数的 market；纯导入新指数不按代码后缀推断 market', () => {
+  const base2 = [{ code: '399006.SZ', name: '创业板指', category: '全局坐标', market: 'A', sources: {}, warnings: [], d: ['2026-11-12'],
+    price: [2400], chg: [null], pe: [null], pb: [null], dy: [null], mcap: [null], amt: [4000], turn: [null], eps: [null], roe: [null], bps: [null], volume: [null] }];
+  const v = A.validateImport('code,name,date,amt\n399006.SZ,创业板指,2026-11-13,4353.34\n000999.SH,新导入,2026-11-13,12\n', base2);
+  assert.equal(v.ok, true);
+  const r = A.applyImport(base2, v, 'm.csv');
+  const cy = r.list.find((s) => s.code === '399006.SZ'), nu = r.list.find((s) => s.code === '000999.SH');
+  assert.equal(cy.market, 'A');
+  assert.deepEqual(cy.amt, [4000, 4353.34]);
+  assert.equal(nu.market, undefined, '.SH 后缀不推断为 A 股');
+  assert.equal(base2[0].market, 'A');
 });

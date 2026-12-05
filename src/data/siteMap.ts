@@ -133,7 +133,7 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/valuation', label: '估值工作台', short: '自动取财报，六法三情景', tabOf: '/dcf', desc: '连接本机估值服务，自动采集财报，六方法三情景估值与报告导出；公司估值的模式页签' },
       { path: '/invest/comprehensive-valuation', label: '综合估值', short: '四维方法、情景测算与研究卡', tabOf: '/dcf', desc: '资产质量、交叉估值、预期差与风险预算；三情景收益及赔率测算，导出研究卡；公司估值的模式页签' },
       { path: '/invest/index-valuation', label: '指数估值', short: '主要宽基分位与股债息差', family: { label: '指数估值', short: '宽基分位，行业主题看全景' }, desc: '只看美股、A 股、港股的主要宽基指数：离高点多远、价格与市盈率的历史分位、估值热力图，以及沪深300与标普500的股债息差；要看行业与主题指数用「指数全景」页签' },
-      { path: '/index-panorama/', label: '指数全景', short: '宽基加行业主题，附 ETF', tabOf: '/invest/index-valuation', desc: '覆盖最全：A 股、港股、美股宽基与行业主题指数的点位与估值分位，详情附已核实相关 ETF；可加十字参考线；静态数据包，工作日可刷新' },
+      { path: '/index-panorama/', label: '指数全景', short: '宽基加行业主题，附 ETF', tabOf: '/invest/index-valuation', desc: '覆盖 103 只 A 股、港股、美股宽基与行业主题指数，含点位、估值分位与位置全景，详情可查看多时间段位置象限和已核实的相关 ETF' },
       { path: '/invest/etf', label: 'ETF 类型与风险', tab: '类型与风险', short: '各类 ETF 与主要风险', family: { label: 'ETF 选品', short: '类型、清单、美股科技、债基' }, desc: '宽基、因子、主题、债券、商品等流派的主要 ETF 与风险；ETF 选品的第一个页签' },
       { path: '/industry-etf', label: 'A 股 ETF 清单', tab: 'A 股 ETF 清单', short: 'A 股宽基行业与债基', tabOf: '/invest/etf', desc: '宽基首选与 7 个行业组共 59 只 ETF，附趋势备注与独立分析笔记' },
       { path: '/invest/tech-etf-compare', label: '美股科技 ETF 对比', tab: '美股科技 ETF', short: 'XLK 等对比 QQQ', tabOf: '/invest/etf', desc: 'XLK、VGT、SMH、SOXX、IGV、MGK 等 16 只美股科技与成长 ETF 对比纳指 100（QQQ）：1 年到 20 年及成立以来的年化收益、超额、最大回撤（含 2000、2008、2020、2022 年）、波动、夏普、滚动 5 年跑赢比例、起点不同结论怎么变，以及官方持仓前十大、集中度和与 QQQ 的重合度；每个美股交易日收盘后更新；不构成买卖建议' },

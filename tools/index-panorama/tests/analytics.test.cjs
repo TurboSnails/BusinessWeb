@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const M = require(path.join(__dirname, '..', 'analytics.js'));
 
-const FIELDS = ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume'];
+const FIELDS = ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume', 'np'];
 
 function mk(code, d, cols) {
   const s = { code, name: code + '名', category: '核心宽基', sources: {}, warnings: [], d: d.slice() };
@@ -61,6 +61,16 @@ test('sliceSeries: 显式锚点早于末日，仅取 [锚点-3年, 锚点]', () 
 });
 
 // ---------- stats ----------
+test('价格/PE：历史图的派生值与日期一起剪裁', () => {
+  const dates = ['2022-12-31', '2023-01-01', '2024-01-01', '2024-01-02'];
+  const series = mk('A', dates, { price: [40, 50, 60, 70] });
+  series.profitExp = [4, 5, null, 7];
+  const clipped = M.sliceSeries(series, '1', '2024-01-01');
+  assert.deepEqual(clipped.d, dates.slice(1, 3));
+  assert.deepEqual(clipped.profitExp, [5, null]);
+  assert.equal(M.stats(series, 'profitExp', '1', '2024-01-01').latestDate, '2023-01-01');
+});
+
 test('stats: 已知分位/分位带/均值/高低日期，跳过 null 与 NaN', () => {
   const d = ['2026-01-05', '2026-01-06', '2026-01-07', '2026-01-08', '2026-01-09', '2026-01-12', '2026-01-13'];
   const pe = [10, null, 30, 20, NaN, 40, 20];

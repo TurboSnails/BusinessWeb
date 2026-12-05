@@ -165,6 +165,18 @@ class TestDanjuanRollingTail(unittest.TestCase):
         old = {"2026-11-09": 1.0, "2026-11-13": 2.0}
         self.assertTrue(rr.judge_diff(rr._series_diff(old, {"2026-11-09": 1.0, "2026-12-01": 3.0}, rolling_tail=True)))
 
+    def test_rolling_head_window(self):
+        """2026-11-17 实测：蛋卷 10 年窗口首点每天前移，第二点也浮动，2016-11-21 落在新首点之后却消失。"""
+        old = {"2016-11-16": 1.0, "2016-11-21": 1.1, "2016-11-28": 1.2, "2016-12-05": 1.3, "2026-11-16": 2.0}
+        new = {"2016-11-17": 1.0, "2016-11-28": 1.2, "2016-12-05": 1.3, "2026-11-16": 2.0, "2026-11-17": 2.1}
+        self.assertTrue(rr.judge_diff(rr._series_diff(old, new)))  # 非蛋卷来源仍拒收
+        d = rr._series_diff(old, new, rolling_tail=True)
+        self.assertEqual(rr.judge_diff(d), [])
+        self.assertEqual(d["headTrim"], ["2016-11-16", "2016-11-21"])
+        # 距新首点超过 14 天的旧点消失 → 仍是区间内丢失
+        far = dict(new); far.pop("2016-12-05")
+        self.assertTrue(any("区间内丢失" in w for w in rr.judge_diff(rr._series_diff(old, far, rolling_tail=True))))
+
     @staticmethod
     def _advance(fld_):
         """把一列蛋卷历史按上游规则前移一个交易日，与生产包当前末日无关：
@@ -327,6 +339,21 @@ class TestBundleGate(unittest.TestCase):
         gone["indices"] = []
         self.assertFalse(rr.bundle_gate(old, gone, fd, None)["ok"])
 
+    def test_switch_to_previous_ok_candidate_allowed(self):
+        """中证行业指数 PE 同时有 domestic 与 csi 两份；上一版 csi 已是合格候选时允许切换（逐日比较须通过）。"""
+        old = mini_bundle()
+        old["indices"][0]["availability"]["pe"]["candidates"].append(
+            {"provider": "csi", "status": "ok", "count": 2, "selected": False})
+        g = rr.bundle_gate(old, mini_bundle(pe_provider="csi", pe=(13.0, 13.1)), fd, None)
+        self.assertTrue(g["ok"], g["problems"])
+        self.assertEqual(g["switched"], ["000300.SH.pe: domestic → csi"])
+        # 切换后丢了旧观测 → 拒收
+        g = rr.bundle_gate(old, mini_bundle(pe_provider="csi", pe=(None, 13.1)), fd, None)
+        self.assertFalse(g["ok"])
+        # 上一版没有该候选 → 仍拒收
+        g = rr.bundle_gate(mini_bundle(), mini_bundle(pe_provider="csi"), fd, None)
+        self.assertTrue(any("来源切换" in p for p in g["problems"]))
+
     def test_revision_recorded_not_rejected(self):
         g = rr.bundle_gate(mini_bundle(), mini_bundle(pe=(12.9, 13.1)), fd, None)
         self.assertTrue(g["ok"], g["problems"])
@@ -470,23 +497,32 @@ class TestEndToEnd(unittest.TestCase):
         r = self.runner(mode="online")
         os.makedirs(r.work, exist_ok=True)
         r.prepare()
-        # 腾讯无日K、以中证 store 初始化的指数：中证2000 + 2026-11-16 新增的 19 只（按 INDICES 顺序）
-        expect = [m["code"] for m in fd.INDICES if m.get("csi") and not m.get("tsym")]
-        self.assertIn("932000.CSI", expect)
-        self.assertEqual(len(expect), 20)
-        self.assertEqual(r.csi_codes_in_prod(), expect)
+        expected = []
+        for meta in r.load_fd().INDICES:
+            tag = meta["code"].replace(".", "_")
+            if meta.get("csi") and any(os.path.isfile(r.prod(f"data/store/{kind}_{tag}.csv")) for kind in ("csi", "indicator")):
+                expected.append(meta["code"])
+        self.assertIn("932000.CSI", expected)
+        # 腾讯无日K、以中证 store 初始化的指数（中证2000 + 2026-11-16 新增 19 只）都在刷新名单里
+        csi_only = [m["code"] for m in r.load_fd().INDICES if m.get("csi") and not m.get("tsym")]
+        self.assertEqual(len(csi_only), 20)
+        self.assertTrue(set(csi_only) <= set(expected))
+        self.assertEqual(r.csi_codes_in_prod(), expected)
+        unseeded = "data/store/indicator_999999_SH.csv"
+        self.assertFalse(os.path.exists(r.prod(unseeded)))
         calls = []
 
         def fake(args, name, timeout=None):
             calls.append(args)
             if "--only" in args:  # 模拟 fetch_data 顺带新建 indicator store
-                with open(r.stg("data/store/indicator_932000_CSI.csv"), "w", encoding="utf-8") as f:
+                with open(r.stg(unseeded), "w", encoding="utf-8") as f:
                     f.write("date,pe1,pe2,dy1,dy2\n")
             return 0, ""
         with mock.patch.object(r, "run_cmd", side_effect=fake):
             self.assertTrue(r.s1_market())
         self.assertIn("--no-csi", calls[0])
-        self.assertEqual(calls[1][calls[1].index("--only") + 1], ",".join(expect))
+        self.assertEqual(calls[1][calls[1].index("--only") + 1].split(","), expected)
+        self.assertFalse(os.path.exists(r.stg(unseeded)))
         self.assertFalse(os.path.exists(r.stg("data/store/indicator_932000_CSI.csv")))
         self.assertIn("丢弃", r.steps[-1]["detail"])
         shutil.rmtree(r.work, ignore_errors=True)

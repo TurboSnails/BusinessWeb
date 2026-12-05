@@ -100,7 +100,7 @@
   }
 
   function rowHtml(p, direct) {
-    var detailUrl = '/note/lab/grid-trading/detail/?code=' + encodeURIComponent(p.code) + '&name=' + encodeURIComponent(p.name);
+    var detailUrl = '../train/lab/grid-trading/detail/?code=' + encodeURIComponent(p.code) + '&name=' + encodeURIComponent(p.name);
     var bench = '<b class="pe-bench">' + esc(p.benchmarkName) + '</b> <span class="pe-code">' + esc(p.benchmarkCode) + '</span>';
     var note = p.demoted ? '来源标为跟踪，但实际跟踪 ' + p.benchmarkName + '（' + p.benchmarkCode + '），不是本指数' : p.relationNote;
     return '<li class="pe-item">' +
@@ -131,6 +131,9 @@
     var body;
     if (!g.available) {
       body = '<p class="pe-empty">ETF 目录未加载，暂无可展示的已核实产品。</p>';
+    } else if (!g.entry) {
+      // 目录里没有条目＝还没核实过这只指数，不能说成“没有找到”
+      body = '<p class="pe-empty">ETF 目录尚未收录本指数，暂无已核实的产品信息。</p>';
     } else {
       var directBlock = '<div class="pe-group"><h4>直接跟踪本指数 <span class="pe-count">' + g.direct.length + ' 只</span></h4>' +
         (g.direct.length ? listHtml(g.direct, true) :

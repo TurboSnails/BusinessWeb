@@ -367,5 +367,227 @@ class TestTencentAmountAndFallback(unittest.TestCase):
             self.assertEqual(len(stored), 2)
 
 
+def kline(date, close="1", vol="150385451", turn="0.61", amt="44210000"):
+    """newfqkline 指数行：[日期,开,收,高,低,量(手),{},换手%,额(万),0,0]"""
+    return [date, "1", close, "1", "1", vol, {}, turn, amt, "0.00", "0.00"]
+
+
+class TestCnindexLiquidity(unittest.TestCase):
+    def test_uses_named_columns_and_preserves_official_only_coverage(self):
+        payload = json.dumps({"data": {"indexCode": "399006", "item": ["amount", "timestamp", "volume"],
+                                      "data": [[2247.93, "2026-12-04", 3635.78], [0.0, "2026-12-03", None]]}}).encode()
+        rows = fd.parse_cni_liquidity(payload, "399006")
+        self.assertEqual(rows, [{"date": "2026-12-04", "amt": 2247.93, "volume": 3_635_780_000}])
+        with self.assertRaises(fd.FetchError):
+            fd.parse_cni_liquidity(payload, "399001")
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(fd, "STORE", tmp):
+            meta = next(x for x in fd.INDICES if x["code"] == "399006.SZ")
+            fd.write_store(fd.store_path("liquidity", meta["code"]), rows, fd.CNI_LIQUIDITY_COLS)
+            prices = [{"date": d, "close": 100.0, "amt": 5000.0, "volume": 1, "src": "tencent"}
+                      for d in ("2026-12-03", "2026-12-04")]
+            corrected, warnings = fd.with_cni_liquidity(meta, prices, "2026-12-04", mock.Mock(), True)
+            self.assertEqual(warnings, [])
+            s = fd.build_series(meta, corrected, [], [], "2005-01-01", [])
+            self.assertEqual(s["amt"], [None, 2247.93])
+            self.assertEqual(s["volume"], [None, 3_635_780_000])
+            self.assertEqual(s["sources"]["amt"]["provider"], "cnindex")
+
+    def test_self_computed_turn_replaces_composite_turn(self):
+        # 腾讯 sz399006 的换手是创业板综口径：必须整列换成自算的本指数换手（store 没有的日子为空，不回落到腾讯）
+        from providers import cni_turn
+        meta = next(x for x in fd.INDICES if x["code"] == "399006.SZ")
+        self.assertTrue(meta.get("cni_turn"))
+        self.assertFalse(meta.get("turn_block"))
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(fd, "STORE", tmp):
+            fd.write_store(fd.store_path("liquidity", meta["code"]),
+                           [{"date": d, "amt": 2247.93, "volume": 3_635_780_000} for d in ("2026-12-03", "2026-12-04")],
+                           fd.CNI_LIQUIDITY_COLS)
+            cni_turn.write_turn(cni_turn.turn_path(tmp, meta["code"]), [
+                {"date": "2026-12-04", "turn": 2.98, "liq_share": 122_005_113_735, "member_vol": 3_635_780_000, "vol_check": 0.0}])
+            prices = [{"date": d, "close": 100.0, "amt": 5000.0, "volume": 1, "turn": 3.87, "src": "tencent"}
+                      for d in ("2026-12-03", "2026-12-04")]
+            corrected, warnings = fd.with_cni_liquidity(meta, prices, "2026-12-04", mock.Mock(), True)
+            self.assertEqual([r["turn"] for r in corrected], [3.87, 3.87])  # 量额替换不碰换手
+            corrected, warnings = fd.with_cni_turn(meta, corrected, "2026-12-04", mock.Mock(), True)
+            self.assertEqual(warnings, [])
+            self.assertEqual([r["turn"] for r in corrected], [None, 2.98])
+            s = fd.build_series(meta, corrected, [], [], "2005-01-01", [], providers=[], until="2026-12-05")
+            self.assertEqual(s["turn"], [None, 2.98])
+            self.assertEqual(s["availability"]["turn"]["provider"], "cni_turn")
+            self.assertIn("成份股流通股本", s["sources"]["turn"]["method"])
+            self.assertNotIn("未采用", s["sources"]["turn"]["method"])
+
+
+class TestTencentTurnover(unittest.TestCase):
+    def test_parse_turn_a_share_only(self):
+        a = fd.parse_tencent(tencent_payload("sh000300", [kline("2026-12-04", "4005.79", "203372759.00", "0.61")]), "sh000300", "A")[0]
+        self.assertEqual(a["turn"], 0.61)
+        hk = fd.parse_tencent(tencent_payload("hkHSI", [kline("2026-12-04", "25000", "1000", "0.61")]), "hkHSI", "HK")[0]
+        self.assertIsNone(hk["turn"])
+
+    def test_parse_turn_placeholders_are_null(self):
+        rows = fd.parse_tencent(tencent_payload("sh000688", [
+            kline("2020-07-22", "1497.23", "3012607.84", "0.00"),     # 发布前回填期 0.00
+            kline("2026-11-04", "2400", "223218325.00", "0.00"),       # 深市整日 0.00
+            kline("1993-06-11", "2392.51", "100.000", "1.20"),         # 成交量占位 → 换手也不取
+            kline("2026-11-05", "2400", "223218325.00", "100.5"),      # 越界
+            kline("2026-11-06", "2400", "223218325.00", ""),           # 空串
+        ]), "sh000688", "A")
+        self.assertEqual([r["turn"] for r in rows], [None, None, None, None, None])
+
+    def test_parse_turn_requires_newfqkline_layout(self):
+        # 旧 fqkline 若第 7 列不是对象占位，不按位置猜换手，避免列错位
+        rows = fd.parse_tencent(tencent_payload("sh000001", [
+            ["2026-11-13", "1", "3634.35", "1", "1", "1000", "0.9", "123"],
+            ["2026-11-14", "1", "3634.35", "1", "1", "1000"]]), "sh000001", "A")
+        self.assertEqual([r["turn"] for r in rows], [None, None])
+
+    def test_turn_floor_ten_calendar_years(self):
+        self.assertEqual(fd.turn_floor("2026-12-05"), "2016-12-05")
+        self.assertEqual(fd.turn_floor("2024-02-29"), "2014-02-28")
+
+    def _old_store(self, path):
+        """旧 schema（无 turn 列）的价格 store：缓存期 + 已有腾讯行。"""
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write("date,close,volume,amt,src\n"
+                    "2016-12-06,3199.651,100,1500.5,cache\n"
+                    "2020-03-02,2970.931,200,3000.0,tencent\n"
+                    "2026-11-13,3634.35,47229365700,7706.14,tencent\n")
+
+    def test_one_time_turn_backfill_keeps_other_fields(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(fd, "STORE", tmp):
+            meta = dict(code="000001.SH", tsym="sh000001", market="A", floor="1990-12-19", cache=None)
+            path = fd.store_path("price", meta["code"])
+            self._old_store(path)
+            urls = []
+
+            def get(url, **kw):
+                urls.append(url)
+                return tencent_payload("sh000001", [
+                    kline("2016-12-02", "3243.84", "1000", "0.70"),          # 早于 10 年下限：不取换手
+                    kline("2016-12-06", "9999", "1000", "0.81"),             # 缓存行：只并入换手
+                    kline("2018-01-02", "3348.33", "2000", "0.66"),          # store 无此日：不新增无点位行
+                    kline("2020-03-02", "8888", "999", "1.33", "1"),      # 旧腾讯行：只并入换手
+                    kline("2026-11-13", "3634.35", "472293657", "0.97"),
+                    kline("2026-12-04", "3618.69", "538890760", "1.11", "93416026.82")])
+
+            rows, warns = fd.update_prices(meta, "2026-12-05", get, offline=False)
+            self.assertEqual(warns, [])
+            self.assertIn("sh000001,day,2016-12-05,", urls[0])  # 一次性回补自 10 年下限
+            by = {r["date"]: r for r in rows}
+            self.assertNotIn("2016-12-02", by)
+            self.assertNotIn("2018-01-02", by)
+            self.assertEqual((by["2016-12-06"]["close"], by["2016-12-06"]["src"], by["2016-12-06"]["turn"]), (3199.651, "cache", 0.81))
+            self.assertEqual((by["2020-03-02"]["close"], by["2020-03-02"]["amt"], by["2020-03-02"]["volume"]), (2970.931, 3000.0, 200))
+            self.assertEqual(by["2020-03-02"]["turn"], 1.33)
+            self.assertEqual((by["2026-12-04"]["close"], by["2026-12-04"]["turn"], by["2026-12-04"]["amt"]), (3618.69, 1.11, 9341.6))
+            self.assertTrue(fd.store_has_col(path, "turn"))
+            stored = fd.load_store(path, fd.PRICE_COLS, fd.PRICE_NUM)
+            self.assertEqual({r["date"]: r["turn"] for r in stored}["2016-12-06"], 0.81)
+
+            # 第二次：表头已有 turn，只回补最近 30 天，不再全量重抓
+            urls.clear()
+            fd.update_prices(meta, "2026-12-06", get, offline=False)
+            self.assertIn("sh000001,day,2026-11-04,", urls[0])
+
+    def test_backfill_failure_keeps_old_store_for_retry(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(fd, "STORE", tmp):
+            meta = dict(code="000001.SH", tsym="sh000001", market="A", floor="1990-12-19", cache=None)
+            path = fd.store_path("price", meta["code"])
+            self._old_store(path)
+            before = _read(path)
+
+            def fail(url, **kw):
+                raise fd.FetchError("timeout")
+
+            rows, warns = fd.update_prices(meta, "2026-12-05", fail, offline=False)
+            self.assertTrue(any("保留已有数据" in w for w in warns))
+            self.assertEqual(_read(path), before)
+            self.assertFalse(fd.store_has_col(path, "turn"))
+
+    def test_non_a_share_never_backfills_turn(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(fd, "STORE", tmp):
+            meta = dict(code="HSI.HK", tsym="hkHSI", market="HK", floor="1964-07-31", cache=None)
+            path = fd.store_path("price", meta["code"])
+            self._old_store(path)
+            urls = []
+
+            def get(url, **kw):
+                urls.append(url)
+                return tencent_payload("hkHSI", [kline("2026-12-04", "25000", "1", "0.5")])
+
+            fd.update_prices(meta, "2026-12-05", get, offline=False)
+            self.assertIn("hkHSI,day,2026-10-14,", urls[0])
+
+    def test_first_full_fetch_strips_turn_older_than_floor(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(fd, "STORE", tmp):
+            meta = dict(code="000010.SH", tsym="sh000010", market="A", floor="2002-06-28", cache=None)
+
+            def get(url, **kw):
+                return tencent_payload("sh000010", [kline("2010-01-04", "7000", "1000", "0.40"),
+                                                    kline("2026-12-04", "9104.47", "131180363", "0.47")])
+
+            rows, _ = fd.update_prices(meta, "2026-12-05", get, offline=False, backfill_since="2005-01-01")
+            self.assertEqual([r["turn"] for r in rows], [None, 0.47])
+
+    def _series(self, meta, rows):
+        return fd.build_series(meta, rows, [], [], "2005-01-01", [], providers=[], until="2026-12-05")
+
+    def test_build_turn_column_from_tencent(self):
+        meta = dict(code="000300.SH", name="沪深300", category="核心宽基", description="", tsym="sh000300",
+                    csi=None, cache=None, floor="2004-12-31", market="A")
+        rows = [{"date": "2026-12-03", "close": 4059.93, "volume": 1, "amt": 3750.98, "turn": 0.44, "src": "tencent"},
+                {"date": "2026-12-04", "close": 4005.79, "volume": 1, "amt": 5302.02, "turn": 0.61, "src": "tencent"}]
+        s = self._series(meta, rows)
+        self.assertEqual(s["turn"], [0.44, 0.61])
+        self.assertEqual((s["availability"]["turn"]["provider"], s["availability"]["turn"]["frequency"]), ("tencent", "daily"))
+        self.assertEqual(s["sources"]["turn"]["unit"], "%")
+        self.assertIn("流通股本", s["sources"]["turn"]["method"])
+
+    def test_build_turn_block_and_turn_from(self):
+        base = dict(name="x", category="核心宽基", description="", csi=None, cache=None, floor="2004-12-31", market="A")
+        rows = [{"date": "2022-03-31", "close": 1.0, "volume": 1, "amt": 1.0, "turn": 3.5, "src": "tencent"},
+                {"date": "2022-04-01", "close": 1.0, "volume": 1, "amt": 1.0, "turn": 1.2, "src": "tencent"}]
+        blocked = self._series(dict(base, code="399001.SZ", tsym="sz399001", turn_block="与深证综指混用"), rows)
+        self.assertEqual(blocked["turn"], [None, None])
+        self.assertEqual(blocked["availability"]["turn"]["status"], "unavailable")
+        self.assertIn("与深证综指混用", blocked["availability"]["turn"]["reason"])
+        self.assertIn("未采用", blocked["sources"]["turn"]["method"])
+        late = self._series(dict(base, code="000688.SH", tsym="sh000688", turn_from="2022-04-01", turn_note="此前不采用"), rows)
+        self.assertEqual(late["turn"], [None, 1.2])
+        self.assertIn("此前不采用", late["sources"]["turn"]["method"])
+
+    def test_build_no_turn_for_overseas(self):
+        meta = dict(code="HSI.HK", name="恒生指数", category="跨境对照", description="", tsym="hkHSI",
+                    csi=None, cache=None, floor="1964-07-31", market="HK")
+        s = self._series(meta, [{"date": "2026-12-04", "close": 25000.0, "volume": None, "amt": None, "turn": 0.5, "src": "tencent"}])
+        self.assertEqual(s["turn"], [None])
+        self.assertNotIn("turn", s["sources"])
+
+    def test_new_broad_indices_in_roster(self):
+        by = {m["code"]: m for m in fd.INDICES}
+        for code, tsym in [("000010.SH", "sh000010"), ("000009.SH", "sh000009"), ("399004.SZ", "sz399004"),
+                           ("399005.SZ", "sz399005"), ("399106.SZ", "sz399106"), ("399330.SZ", "sz399330"),
+                           ("000002.SH", "sh000002"), ("000003.SH", "sh000003"), ("399101.SZ", "sz399101"),
+                           ("399997.SZ", "sz399997"), ("399989.SZ", "sz399989"), ("399976.SZ", "sz399976")]:
+            self.assertEqual(by[code]["tsym"], tsym)
+            self.assertEqual(by[code]["market"], "A")
+        self.assertEqual(by["399004.SZ"]["name"], "深证100R")  # 全收益指数，不冒充 399330 深证100
+        self.assertEqual(len({m["code"] for m in fd.INDICES}), len(fd.INDICES))
+        self.assertTrue(by["000003.SH"].get("amt_block"))
+        # 深证成指/创业板指的换手改为自算（腾讯是综指口径，见 providers/cni_turn.py），不再整列留空
+        self.assertTrue(by["399001.SZ"].get("cni_turn") and by["399006.SZ"].get("cni_turn"))
+        self.assertFalse(by["399001.SZ"].get("turn_block") or by["399006.SZ"].get("turn_block"))
+
+    def test_amt_block_leaves_amount_empty(self):
+        meta = dict(code="000003.SH", name="上证B指", category="宽基谱系", description="", tsym="sh000003", csi=None,
+                    cache=None, floor="1992-02-21", market="A", amt_block="币种未明")
+        s = self._series(meta, [{"date": "2026-12-04", "close": 259.65, "volume": 31902900, "amt": 1.86, "turn": 0.22, "src": "tencent"}])
+        self.assertEqual((s["amt"], s["turn"], s["volume"]), ([None], [0.22], [31902900]))
+        self.assertIn("币种未明", s["availability"]["amt"]["reason"])
+        self.assertIn("未采用", s["sources"]["amt"]["method"])
+
+
 if __name__ == "__main__":
     unittest.main()

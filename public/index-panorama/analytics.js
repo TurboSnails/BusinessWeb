@@ -15,7 +15,8 @@
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this), function () {
   'use strict';
 
-  var FIELDS = ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume'];
+  var FIELDS = ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume', 'np'];
+  var SLICE_FIELDS = FIELDS.concat('profitExp');
   var RANGES = { '1': 1, '3': 3, '5': 5, '10': 10, 'all': null };
   var DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -96,18 +97,18 @@
   /**
    * sliceSeries(series, range, anchor)
    * 区间为 [anchor 回退 N 个日历年, anchor]，两端含。
-   * anchor 缺省为数据末日；anchor 之后的数据不纳入。返回新对象，12 个字段与 d 对齐。
+   * anchor 缺省为数据末日；anchor 之后的数据不纳入。返回新对象，序列字段与 d 对齐。
    */
   function sliceSeries(series, range, anchor) {
     var out = {};
     var k;
     if (!series || typeof series !== 'object') {
       out.d = [];
-      for (k = 0; k < FIELDS.length; k++) out[FIELDS[k]] = [];
+      for (k = 0; k < SLICE_FIELDS.length; k++) out[SLICE_FIELDS[k]] = [];
       return out;
     }
     for (k in series) {
-      if (Object.prototype.hasOwnProperty.call(series, k) && k !== 'd' && FIELDS.indexOf(k) < 0) {
+      if (Object.prototype.hasOwnProperty.call(series, k) && k !== 'd' && SLICE_FIELDS.indexOf(k) < 0) {
         out[k] = series[k];
       }
     }
@@ -123,8 +124,8 @@
       idx.push(i);
     }
     out.d = idx.map(function (j) { return dates[j]; });
-    for (k = 0; k < FIELDS.length; k++) {
-      var f = FIELDS[k];
+    for (k = 0; k < SLICE_FIELDS.length; k++) {
+      var f = SLICE_FIELDS[k];
       var arr = Array.isArray(series[f]) ? series[f] : [];
       out[f] = idx.map(function (j) {
         var v = arr[j];
@@ -364,8 +365,276 @@
     };
   }
 
+  // ---------- 量能见底观察（自定义可回测规则，非视频原文） ----------
+  var VB_AMT_UNIT = 1e-6; // 亿元；放量比较的量化单位（100 元）
+  var VB_DEFAULTS = { lookback: 250, lowPct: 10, stableDays: 3, reboundWindow: 10, avgDays: 20, horizons: [5, 20, 60] };
+
+  function vbOpt(v, def, min) {
+    return (isNum(v) && Math.floor(v) === v && v >= min) ? v : def;
+  }
+
+  // 以触发日收盘为起点的路径 [c0, c1..ch]：区间涨跌与高水位最大回撤（%，回撤 ≤ 0）
+  function vbForward(close, e, h) {
+    if (e + h > close.length - 1) return null;
+    var base = close[e], peak = base, mdd = 0;
+    for (var j = e + 1; j <= e + h; j++) {
+      if (close[j] > peak) peak = close[j];
+      var dd = (close[j] / peak - 1) * 100;
+      if (dd < mdd) mdd = dd;
+    }
+    var ret = (close[e + h] / base - 1) * 100;
+    return { ret: ret === 0 ? 0 : ret, mdd: mdd === 0 ? 0 : mdd, endDate: null };
+  }
+
+  function vbSummary(close, dates, idxList, horizons) {
+    var out = {};
+    horizons.forEach(function (h) {
+      var rets = [], mdds = [], pending = 0;
+      idxList.forEach(function (e) {
+        var f = vbForward(close, e, h);
+        if (!f) { pending++; return; }
+        rets.push(f.ret); mdds.push(f.mdd);
+      });
+      var n = rets.length;
+      var sorted = rets.slice().sort(function (a, b) { return a - b; });
+      var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+      out[h] = {
+        n: n, pending: pending,
+        meanRet: n ? sum(rets) / n : null,
+        medianRet: n ? quantileSorted(sorted, 0.5) : null,
+        winRate: n ? rets.filter(function (r) { return r > 0; }).length / n * 100 : null,
+        meanMdd: n ? sum(mdds) / n : null,
+        worstMdd: n ? Math.min.apply(null, mdds) : null
+      };
+    });
+    return out;
+  }
+
+  /**
+   * volumeBottom(series, options)
+   * 量能见底观察：缩量观察 → 价格企稳 → 放量反弹，逐个交易日顺序处理，每一步只用当日及以前的数据。
+   *
+   * 交易日：sliceSeries(series,'all',anchor) 中收盘 > 0 的行，按日期顺序编号 0..n-1；收盘缺失的行
+   *   （休市或缺数，无法区分）不计入交易日。成交额 amt 有限且 > 0 才算有效，否则该交易日成交额缺失。
+   * 缩量（第 t 日）：H = 第 t-L..t-1 个交易日（此前 L 个，不含当日）的成交额。要求 t ≥ L 且 H 与当日都有效，
+   *   否则当日“不可判定”（历史不足 / 缺数），不算缩量。分位 p = #{h∈H : h < amt_t} / L × 100；
+   *   缩量 ⟺ #{h < amt_t} < K，K = ceil(L × q)（默认 L=250、q=10% → K=25，即严格更低的日子至多 24 个，p < 10%）。
+   *   并列值不算“更低”。threshold = H 升序第 K 个值，缩量 ⟺ amt_t ≤ threshold，二者等价。
+   * 链（同一时刻最多一条）：空闲时出现缩量日 s → 新链起点（“缩量触发”）。
+   *   企稳阶段：s+1..s+S（默认 S=3）每日收盘都 ≥ 收盘_s；某日收盘 < 收盘_s → 当日“企稳失败”，链结束；
+   *     第 S 日仍满足 → 当日（s+S）记“价格企稳”，企稳只在确认当日记录，不倒填到缩量日。
+   *   反弹阶段：窗口 = 企稳日 f 之后第 1..W 个交易日（f+1..f+W，含两端，不含 f，默认 W=10）。
+   *     首个满足 收盘_r > 收盘_{r-1} 且 amt_r > 此前 A 日（r-A..r-1，默认 A=20，须全部有效）成交额均值 的 r
+   *     （比较时成交额先按 1e-6 亿元量化为整数，判定 amt_r×A > 窗口和，严格大于，等于均值不触发）
+   *     记“放量反弹”，链结束；成交额或均值窗口缺数的日子不能触发但照常占用窗口天数；到 f+W 仍未触发 → “窗口失效”。
+   *   链活跃期间新出现的缩量日只记为缩量日（不开新链）；链在某日结束后，同一日若是缩量日即可开新链。
+   *   数据末端链未走完 → status 为 stab-pending / rebound-pending（进行中），不当作失败也不当作成功。
+   * 前瞻：事件 e 的 h 日后涨跌 = 收盘_{e+h}/收盘_e − 1；最大回撤 = 路径 收盘_e..收盘_{e+h} 的高水位回撤最小值；
+   *   e+h 超出数据末端 → 该样本不计入（pending 计数），不用部分窗口。
+   */
+  function volumeBottom(series, options) {
+    var o = options || {};
+    var L = vbOpt(o.lookback, VB_DEFAULTS.lookback, 1);
+    var q = (isNum(o.lowPct) && o.lowPct > 0 && o.lowPct < 100) ? o.lowPct : VB_DEFAULTS.lowPct;
+    var S = vbOpt(o.stableDays, VB_DEFAULTS.stableDays, 1);
+    var W = vbOpt(o.reboundWindow, VB_DEFAULTS.reboundWindow, 1);
+    var A = vbOpt(o.avgDays, VB_DEFAULTS.avgDays, 1);
+    var horizons = Array.isArray(o.horizons) && o.horizons.length
+      ? o.horizons.filter(function (h) { return isNum(h) && h >= 1 && Math.floor(h) === h; })
+      : VB_DEFAULTS.horizons.slice();
+    var K = Math.ceil(L * q / 100 - 1e-9);
+    var params = { lookback: L, lowPct: q, rankLimit: K, stableDays: S, reboundWindow: W, avgDays: A, horizons: horizons.slice() };
+    var res = {
+      status: 'ok', params: params, anchor: null, tradingDays: 0, skippedRows: 0,
+      evaluable: 0, historyShort: 0, missing: 0,
+      days: [], shrink: [], chains: [], stable: [], rebound: [], current: null, summary: null
+    };
+    var sl = sliceSeries(series, 'all', o.anchor);
+    res.anchor = sl.rangeEnd;
+    var dates = [], close = [], amt = [];
+    for (var i = 0; i < sl.d.length; i++) {
+      if (i > 0 && !(sl.d[i] > sl.d[i - 1])) { res.status = 'invalid'; res.reason = '日期未严格升序：' + sl.d[i - 1] + ' → ' + sl.d[i]; return res; }
+      if (!validValue('price', sl.price[i])) { res.skippedRows++; continue; }
+      dates.push(sl.d[i]);
+      close.push(sl.price[i]);
+      amt.push(isNum(sl.amt[i]) && sl.amt[i] > 0 ? sl.amt[i] : null);
+    }
+    var n = dates.length;
+    res.tradingDays = n;
+    if (!n) { res.status = 'empty'; return res; }
+    // 前缀：缺失计数，供 O(1) 判断窗口完整
+    var badPre = [0];
+    for (i = 0; i < n; i++) badPre.push(badPre[i] + (amt[i] === null ? 1 : 0));
+    function windowOk(from, to) { return from >= 0 && badPre[to + 1] - badPre[from] === 0; } // [from,to] 全部有效
+    // 放量比较的稳定口径：成交额按 VB_AMT_UNIT（1e-6 亿元 = 100 元）量化为整数，比较 amt×A > Σ(此前 A 日)。
+    // 整数加乘在 2^53 内精确，避免浮点求和/除法把“刚好等于均值”误判为高于均值；
+    // 日线成交额来源精度为万元（1e-4 亿元），量化不丢失有效位。
+    var amtQ = amt.map(function (v) { return v === null ? null : Math.round(v / VB_AMT_UNIT); });
+    function sumQBefore(t) {
+      if (!(t - A >= 0 && windowOk(t - A, t - 1))) return null;
+      var sq = 0;
+      for (var j = t - A; j < t; j++) sq += amtQ[j];
+      return sq;
+    }
+
+    var chain = null, evalIdx = [], shrinkIdx = [], triggerIdx = [], stableIdx = [], reboundIdx = [];
+    for (var t = 0; t < n; t++) {
+      var day = { date: dates[t], close: close[t], amt: amt[t], state: null, pct: null, threshold: null, shrink: false };
+      if (t < L) day.state = 'history';
+      else if (amt[t] === null || !windowOk(t - L, t - 1)) day.state = 'missing';
+      else {
+        var below = 0, hist = [];
+        for (var j = t - L; j < t; j++) { if (amt[j] < amt[t]) below++; hist.push(amt[j]); }
+        hist.sort(function (a, b) { return a - b; });
+        day.state = 'ok';
+        day.pct = below / L * 100;
+        day.threshold = hist[K - 1];
+        day.shrink = below < K;
+      }
+      if (day.state === 'history') res.historyShort++;
+      else if (day.state === 'missing') res.missing++;
+      else { res.evaluable++; evalIdx.push(t); }
+
+      // 1) 推进已有链（只用 t 及以前）
+      if (chain) {
+        if (chain.status === 'stab-pending') {
+          if (close[t] < chain.shrinkClose) {
+            chain.status = 'stab-failed'; chain.endDate = dates[t]; chain.endIdx = t; chain = null;
+          } else {
+            chain.stableCount++;
+            if (chain.stableCount === S) {
+              chain.status = 'rebound-pending'; chain.stableDate = dates[t]; chain.stableIdx = t;
+              chain.windowEndIdx = t + W; chain.windowEndDate = t + W < n ? dates[t + W] : null;
+              res.stable.push({ date: dates[t], idx: t, close: close[t], chainId: chain.id, shrinkDate: chain.shrinkDate });
+              stableIdx.push(t);
+            }
+          }
+        } else if (chain.status === 'rebound-pending') {
+          var sq = sumQBefore(t);
+          var av = sq === null ? null : sq * VB_AMT_UNIT / A; // 仅用于展示
+          var up = close[t] > close[t - 1];
+          if (amt[t] === null || sq === null) chain.missingDays++;
+          if (up && amt[t] !== null && sq !== null && amtQ[t] * A > sq) {
+            chain.status = 'rebound'; chain.endDate = dates[t]; chain.endIdx = t;
+            res.rebound.push({
+              date: dates[t], idx: t, close: close[t], prevClose: close[t - 1], amt: amt[t], avgAmt: av,
+              chainId: chain.id, shrinkDate: chain.shrinkDate, stableDate: chain.stableDate, dayInWindow: t - chain.stableIdx
+            });
+            reboundIdx.push(t);
+            chain = null;
+          } else if (t === chain.windowEndIdx) {
+            chain.status = 'expired'; chain.endDate = dates[t]; chain.endIdx = t; chain = null;
+          }
+        }
+      }
+      // 2) 记录缩量日；空闲时开新链
+      if (day.shrink) {
+        var trig = !chain;
+        res.shrink.push({ date: dates[t], idx: t, close: close[t], amt: amt[t], pct: day.pct, threshold: day.threshold, trigger: trig });
+        shrinkIdx.push(t);
+        if (trig) {
+          chain = {
+            id: res.chains.length + 1, shrinkDate: dates[t], shrinkIdx: t, shrinkClose: close[t], shrinkAmt: amt[t],
+            status: 'stab-pending', stableCount: 0, stableDate: null, stableIdx: null,
+            windowEndIdx: null, windowEndDate: null, endDate: null, endIdx: null, missingDays: 0
+          };
+          res.chains.push(chain);
+          triggerIdx.push(t);
+        }
+      }
+      res.days.push(day);
+    }
+    // 每个事件自己的前瞻结果
+    function attach(list) {
+      list.forEach(function (ev) {
+        ev.forward = {};
+        horizons.forEach(function (h) {
+          var f = vbForward(close, ev.idx, h);
+          if (f) f.endDate = dates[ev.idx + h];
+          ev.forward[h] = f;
+        });
+      });
+    }
+    attach(res.shrink); attach(res.stable); attach(res.rebound);
+    res.current = {
+      day: res.days[n - 1],
+      chain: chain ? {
+        id: chain.id, status: chain.status, shrinkDate: chain.shrinkDate, shrinkClose: chain.shrinkClose,
+        stableCount: chain.stableCount, stableDate: chain.stableDate,
+        windowEndDate: chain.windowEndDate,
+        windowLeft: chain.status === 'rebound-pending' ? chain.windowEndIdx - (n - 1) : null
+      } : null
+    };
+    res.summary = {
+      baseline: vbSummary(close, dates, evalIdx, horizons),
+      shrinkAll: vbSummary(close, dates, shrinkIdx, horizons),
+      shrinkTrigger: vbSummary(close, dates, triggerIdx, horizons),
+      stable: vbSummary(close, dates, stableIdx, horizons),
+      rebound: vbSummary(close, dates, reboundIdx, horizons)
+    };
+    res.firstEvaluable = evalIdx.length ? dates[evalIdx[0]] : null;
+    res.counts = { baseline: evalIdx.length, shrinkAll: shrinkIdx.length, shrinkTrigger: triggerIdx.length, stable: stableIdx.length, rebound: reboundIdx.length };
+    return res;
+  }
+
+  // ---------- 成交额加权趋势（21 日，近似；按原视频推导，原软件权重与纵轴倍率未公开） ----------
+  var AWT_K = 11; // 衰减 10/11，等效 EMA(21)：alpha = 2/(21+1) = 1/11
+
+  /**
+   * amtWeightedTrend(series, options)
+   * 交易日：sliceSeries(series,'all',anchor) 中收盘 > 0 的行（与 volumeBottom 相同；收盘缺失行不算交易日，计 skippedRows）。
+   * 有效成交额：有限数且 > 0（null/空/NaN/Infinity/≤0/非数字均为缺失）。
+   * 递归：C[t] = amt[t] + (10/11) × C[t-1]；连续段首值（序列首日或缺失后首个有效日）C = 11 × amt[t]。
+   * 等效日均 E[t] = C[t] / 11，即 alpha = 1/11 的 EMA(21)，首值 = 当日成交额。
+   * 成交额缺失的交易日 C = E = null（断点，不插值、不当 0），之后重新有效时按首值规则重启。
+   * 只用当日及以前的数据；区间切换只裁剪显示，必须传全历史（本函数内部按 anchor 截到锚点）。
+   * 返回 {status, dates, amt, c, ema, segStart(该日所在连续段首日, 缺失日为 null), segments:[{start,end,count}], gaps:[日期], ...}
+   */
+  function amtWeightedTrend(series, options) {
+    var o = options || {};
+    var res = {
+      status: 'ok', k: AWT_K, decay: (AWT_K - 1) / AWT_K, span: 2 * AWT_K - 1,
+      anchor: null, skippedRows: 0, dates: [], amt: [], c: [], ema: [], segStart: [], segments: [], gaps: [], latest: null
+    };
+    var sl = sliceSeries(series, 'all', o.anchor);
+    res.anchor = sl.rangeEnd;
+    var prev = null, seg = null;
+    for (var i = 0; i < sl.d.length; i++) {
+      if (i > 0 && !(sl.d[i] > sl.d[i - 1])) { res.status = 'invalid'; res.reason = '日期未严格升序：' + sl.d[i - 1] + ' → ' + sl.d[i]; return res; }
+      if (!validValue('price', sl.price[i])) { res.skippedRows++; continue; }
+      var a = sl.amt[i], d = sl.d[i];
+      var ok = isNum(a) && a > 0;
+      res.dates.push(d);
+      res.amt.push(ok ? a : null);
+      if (!ok) {
+        res.c.push(null); res.ema.push(null); res.segStart.push(null); res.gaps.push(d);
+        prev = null; seg = null;
+        continue;
+      }
+      // 先乘 10 再除 11：与“(10/11)×C”数学等价，舍入更少
+      var c = prev === null ? AWT_K * a : a + (AWT_K - 1) * prev / AWT_K;
+      if (seg === null) { seg = { start: d, end: d, count: 0 }; res.segments.push(seg); }
+      seg.end = d; seg.count++;
+      res.c.push(c); res.ema.push(c / AWT_K); res.segStart.push(seg.start);
+      prev = c;
+    }
+    if (!res.dates.length) { res.status = 'empty'; return res; }
+    for (var j = res.dates.length - 1; j >= 0; j--) {
+      if (res.c[j] !== null) {
+        res.latest = { date: res.dates[j], c: res.c[j], ema: res.ema[j], amt: res.amt[j], segStart: res.segStart[j],
+          segCount: res.segments[res.segments.length - 1].count, isLastRow: j === res.dates.length - 1 };
+        break;
+      }
+    }
+    if (!res.latest) res.status = 'nodata';
+    return res;
+  }
+
   return {
     FIELDS: FIELDS.slice(),
+    amtWeightedTrend: amtWeightedTrend,
+    volumeBottom: volumeBottom,
+    VOLUME_BOTTOM_DEFAULTS: JSON.parse(JSON.stringify(VB_DEFAULTS)),
     METRICS: ['price', 'pe', 'pb', 'dy', 'mcap', 'amt'],
     sliceSeries: sliceSeries,
     stats: stats,

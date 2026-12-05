@@ -13,20 +13,22 @@
     if (o) Object.keys(o).forEach(function (k) { d[k] = o[k]; });
     return d;
   }
-  var FIELDS = ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume'];
+  var FIELDS = ['price', 'chg', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'roe', 'bps', 'volume', 'np'];
   var CSV_COLUMNS = ['code', 'name', 'category', 'date'].concat(FIELDS);
   var CATEGORIES = ['全局坐标', '核心宽基', '宽基谱系', '行业与主题', '行业指数', '跨境对照'];
+  var INDUSTRY_GROUPS = ['消费', '医药', '科技', '金融地产', '制造与装备', '周期与资源'];
   var IMPORT_CATEGORY = '导入（本次会话）';
   var RANGES = ['1', '3', '5', '10', 'all'];
   // 默认窗口取站内指标注册表（indicator-registry.js）；未加载时按 10 年
   var REG_PE = root.PANO_REGISTRY && root.PANO_REGISTRY.pePercentile;
   var DEFAULT_RANGE = REG_PE && RANGES.indexOf(String(REG_PE.years)) >= 0 ? String(REG_PE.years) : '10';
-  var METRICS = ['price', 'pe', 'pb', 'dy', 'mcap', 'amt'];
+  var METRICS = ['position', 'price', 'pe', 'pb', 'dy', 'mcap', 'amt', 'turn', 'eps', 'profitExp'];
   var MISSING_TOKENS = dict({ '-': 1, '--': 1, 'null': 1, 'nan': 1, 'n/a': 1, 'na': 1 });
   var REPLACE_FIELDS = ['pe', 'pb']; // 跨源估值口径：导入时整列替换，不与原来源拼接
   var NONNEG = { price: 1, mcap: 1, amt: 1, turn: 1, volume: 1, dy: 1 };
   var UNITS = { price: '点', chg: '%', pe: '倍', pb: '倍', dy: '%', mcap: '亿元', amt: '亿元', turn: '%', eps: '来源原定义', roe: '%', bps: '来源原定义', volume: '股' };
   var FAV_KEY = 'pano.favorites.v1';
+  var DEFAULT_FAVORITES = ['000001.SH', '000922.CSI', 'HSI.HK'];
   var MAX_ERRORS = 30;
   var MAX_FILE_BYTES = 30 * 1024 * 1024;
 
@@ -233,6 +235,9 @@
       code: base ? base.code : group.code,
       name: base ? base.name : group.name,
       category: base ? base.category : (group.category || IMPORT_CATEGORY),
+      industryGroup: base ? base.industryGroup : undefined,
+      // 市场（A/HK/US）只继承自原数据；纯导入的新指数不设，不按代码后缀推断
+      market: base ? base.market : undefined,
       description: base ? base.description : '用户导入（本次会话）',
       componentNum: base ? base.componentNum : null,
       componentDate: base ? base.componentDate : null,
@@ -385,7 +390,7 @@
     indices: dataOk ? dataset.indices.filter(function (s) { return s && typeof s.code === 'string' && Array.isArray(s.d); }) : [],
     baseAsOf: dataOk ? dataset.asOf || null : null, // 原数据包截至日（仅展示，不随导入改变）
     anchor: null, baseAnchor: null,                   // 统计锚点：初始化与成功导入后重算
-    range: DEFAULT_RANGE, metric: 'pe', homeRange: DEFAULT_RANGE,
+    range: DEFAULT_RANGE, homeRange: DEFAULT_RANGE,
     favorites: [], favPersist: true, route: null, view: null, current: null,
     query: '', collapsed: dict(), importedCodes: dict(), navOpen: false, etfFocus: null, scrollEtf: false
   };
@@ -401,7 +406,7 @@
   function loadFavorites() {
     try {
       var raw = root.localStorage && root.localStorage.getItem(FAV_KEY);
-      var arr = raw ? JSON.parse(raw) : [];
+      var arr = raw ? JSON.parse(raw) : DEFAULT_FAVORITES.filter(findSeries);
       state.favorites = Array.isArray(arr) ? arr.filter(function (c) { return typeof c === 'string'; }) : [];
     } catch (e) { state.favorites = []; state.favPersist = false; }
   }
@@ -490,7 +495,7 @@
   function matches(s, q) {
     if (!q) return true;
     return (s.name || '').toLowerCase().indexOf(q) >= 0 || (s.code || '').toLowerCase().indexOf(q) >= 0 ||
-      (s.category || '').toLowerCase().indexOf(q) >= 0 ||
+      (s.category || '').toLowerCase().indexOf(q) >= 0 || (s.industryGroup || '').toLowerCase().indexOf(q) >= 0 ||
       (root.PanoEtf && q.length >= 2 ? root.PanoEtf.searchText(s.code).indexOf(q) >= 0 : false);
   }
   // 分类说明：只描述“点进去能回答什么问题”，不含任何数值
@@ -500,7 +505,7 @@
     '核心宽基': '大中小盘代表，看市场主体的位置与估值。',
     '宽基谱系': '更宽或更细的规模切片，补齐大小盘全貌。',
     '行业与主题': '红利、消费、科技、医药、周期等主题，看风格偏好。',
-    '行业指数': '中证全指一级行业及细分行业，看板块轮动。',
+    '行业指数': '中证全指一级及细分行业、申万一级行业，看板块轮动。',
     '跨境对照': '港股、美股，看外部水位与同日涨跌。'
   });
   function itemHTML(s, currentCode) {
@@ -530,7 +535,8 @@
       '<button type="button" class="star-btn" data-fav="' + esc(s.code) + '" aria-pressed="' + on + '" aria-label="' + (on ? '取消收藏 ' : '收藏 ') + esc(s.name) + '">' + (on ? '★' : '☆') + '</button></li>';
   }
   function groupHTML(key, title, items, currentCode, forceOpen, emptyText) {
-    var collapsed = !forceOpen && !!state.collapsed[key];
+    var industry = key.indexOf('industry:') === 0;
+    var collapsed = !forceOpen && (state.collapsed[key] === undefined ? industry && key !== 'industry:消费' : state.collapsed[key]);
     var id = 'grp-' + encodeURIComponent(key).replace(/%/g, '_');
     var mean = CAT_MEAN[key] || '';
     var kind = key === '全局坐标' ? ' side-group-global' : key === '__fav' ? ' side-group-fav' : '';
@@ -547,12 +553,24 @@
     var list = state.indices.filter(function (s) { return matches(s, q); });
     var html = '';
     var favs = state.favorites.map(findSeries).filter(function (s) { return s && matches(s, q); });
-    if (favs.length) html += groupHTML('__fav', '★ 我的收藏', favs, cur, !!q, '点击指数旁的 ☆ 收藏，常看的放在一起。');
+    if (favs.length) html += groupHTML('__fav', '★ 我的指数', favs, cur, !!q);
     var cats = CATEGORIES.slice();
     list.forEach(function (s) { var c = s.category || '未分类'; if (cats.indexOf(c) < 0) cats.push(c); });
     cats.forEach(function (c) {
       var items = list.filter(function (s) { return (s.category || '未分类') === c; });
       if (!items.length) return;
+      if (c === '行业指数') {
+        var groups = INDUSTRY_GROUPS.map(function (name) {
+          var members = items.filter(function (s) { return s.industryGroup === name; });
+          return members.length ? groupHTML('industry:' + name, name, members, cur,
+            !!q || members.some(function (s) { return s.code === cur; })) : '';
+        }).join('');
+        if (groups) {
+          html += '<div class="side-industry"><h2>行业指数 · 申万一级</h2>' + groups + '</div>';
+          items = items.filter(function (s) { return INDUSTRY_GROUPS.indexOf(s.industryGroup) < 0; });
+        }
+        if (!items.length) return;
+      }
       html += groupHTML(c, c, items, cur, !!q);
     });
     if (q && !list.length) html += '<p class="side-empty" role="status">没有匹配“' + esc(state.query) + '”的指数。</p>';
@@ -580,10 +598,11 @@
     var v = $('view');
     state.view = 'home';
     setExport(null);
-    document.title = '指数全景 · BusinessWeb';
+    document.title = '指数全景 · 本地指数工具';
     if (!root.PanoHome) { v.innerHTML = '<div class="empty"><strong>首页模块未加载</strong>home.js 不可用。</div>'; return; }
     root.PanoHome.render(v, state.indices, {
-      range: state.homeRange, anchor: state.anchor || undefined, anchorNote: anchorNote(), favorites: state.favorites.slice(),
+      range: state.homeRange, dataDate: state.baseAsOf, anchor: state.anchor || undefined,
+      anchorNote: anchorNote(), favorites: state.favorites.slice(),
       onSelect: function (code) { navigate(indexHash(code)); },
       onSelectEtf: function (code) { state.etfFocus = code; navigate(indexHash(code)); },
       onToggleFavorite: toggleFavorite,
@@ -634,7 +653,6 @@
       return;
     }
     if (route.range) state.range = route.range;
-    if (route.metric) state.metric = route.metric;
     state.view = 'detail'; state.current = s;
     setExport(s);
     document.title = s.name + ' ' + s.code + ' · 指数全景';
@@ -644,13 +662,12 @@
     if (!root.PanoDetail || typeof root.PanoDetail.render !== 'function') { host.innerHTML = fallbackDetailHTML(s); return; }
     try {
       root.PanoDetail.render(host, s, {
-        range: state.range, metric: state.metric, anchor: state.anchor || undefined,
+        range: state.range, metric: route.metric || 'position', anchor: state.anchor || undefined,
         onOpenNotes: openNotes,
         onChange: function (o) {
           if (!o) return;
           if (RANGES.indexOf(o.range) >= 0) state.range = o.range;
-          if (METRICS.indexOf(o.metric) >= 0) state.metric = o.metric;
-          var h = indexHash(s.code, state.range, state.metric);
+          var h = indexHash(s.code, state.range, o.metric);
           state.route = parseRoute(h);
           try { history.replaceState(history.state, '', h); } catch (e) { /* file:// 等环境不支持时保留现状 */ }
         }

@@ -311,6 +311,29 @@ class TestCacheAndModes(unittest.TestCase):
     def bundle(self):
         return fd.read_bundle(self.paths["BUNDLE"])
 
+    def test_offline_cni_turn_replaces_composite_turn(self):
+        # 创业板指：腾讯价格 store 里的换手是创业板综口径（3.87）。离线运行同样必须整列换成自算换手，
+        # store 没有的日子留空，绝不回落到腾讯的综指换手
+        from providers import cni_turn
+        meta = dict(code="399006.SZ", name="创业板指", category="全局坐标", description="", tsym="sz399006",
+                    csi=None, cache=None, floor="2010-05-31", market="A", cni_liquidity="399006", cni_turn=True)
+        store = self.paths["STORE"]
+        fd.write_store(fd.store_path("price", "399006.SZ"), [
+            {"date": d, "close": 3000.0, "volume": 1, "amt": 1.0, "turn": 3.87, "src": "tencent"}
+            for d in ("2026-10-30", "2026-11-13")], fd.PRICE_COLS)
+        fd.write_store(fd.store_path("liquidity", "399006.SZ"), [
+            {"date": d, "amt": 2247.93, "volume": 3_635_780_000} for d in ("2026-10-30", "2026-11-13")],
+            fd.CNI_LIQUIDITY_COLS)
+        cni_turn.write_turn(cni_turn.turn_path(store, "399006.SZ"), [
+            {"date": "2026-11-13", "turn": 2.98, "liq_share": 122_005_113_735, "member_vol": 3_635_780_000, "vol_check": 0.0}])
+        with mock.patch.object(fd, "INDICES", fd.INDICES + [meta]):
+            self.assertEqual(self.run_main(["--offline"]), 0)
+        cyb = {s["code"]: s for s in self.bundle()["indices"]}["399006.SZ"]
+        self.assertEqual(cyb["d"], ["2026-10-30", "2026-11-13"])
+        self.assertEqual(cyb["turn"], [None, 2.98])
+        self.assertEqual(cyb["availability"]["turn"]["provider"], "cni_turn")
+        self.assertEqual(cyb["volume"], [3_635_780_000, 3_635_780_000])
+
     def test_missing_corrupt_cache_is_empty_state(self):
         known = {"000001.SH"}
         self.assertEqual(fd.load_provider_cache("domestic", known)["status"], "missing")

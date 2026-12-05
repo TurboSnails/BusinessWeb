@@ -1,6 +1,6 @@
 # 指数全景（/index-panorama/）
 
-A 股、港股、美股的宽基与行业主题指数（数量以 `data-bundle.js` 为准，页面侧栏与榜单动态统计）的点位、PE/PB/股息率等历史分位与走势，有首页（`#/panorama`）和详情（`#/index/<代码>`，如 `#/index/000300.SH`），图表带十字参考线（鼠标移到绘图区左右轴边距时吸附当前可见区间的首/末真实观测），15 只指数有原站 EPS。详情页在「其他侧面」之后有「相关 ETF」区块：把直接跟踪本指数的产品和只是主题相关（跟踪其他指数）的产品分开列出，给出基金代码、名称、交易所、实际跟踪指数、官方来源链接（新窗口打开）与核验日期，可复制代码；没有核实到直接产品就明说没有。首页榜单只给有直接 ETF 的指数显示「ETF n」入口，n 由目录动态计算，主题相关产品不计入。页面是独立的静态应用（原生 JS + 本地 ECharts），打开时不联网取数，数据全部在 `data-bundle.js` 里。
+103 只 A 股、港股、美股的宽基与行业主题指数（含申万一级行业）的点位、PE/PB/股息率等历史分位与走势，有首页（`#/panorama`）和详情（`#/index/<代码>`，如 `#/index/000300.SH`），图表带十字参考线（鼠标移到绘图区左右轴边距时吸附当前可见区间的首/末真实观测），15 只指数有原站 EPS。详情默认打开「位置全景」页签，展示滚动分位与位置象限。象限将同日观测按 3 年滚动分位配对，可切换总时段并高亮多个日期段。估值主图可叠加同日收盘点位。详情页在图表后有「相关 ETF」区块：把直接跟踪本指数的产品和只是主题相关（跟踪其他指数）的产品分开列出，给出基金代码、名称、交易所、实际跟踪指数、官方来源链接（新窗口打开）与核验日期，可复制代码，也可打开本站网格详情；没有核实到直接产品就明说没有。首页榜单只给有直接 ETF 的指数显示「ETF n」入口，n 由目录动态计算，主题相关产品不计入。页面是独立的静态应用（原生 JS + 本地 ECharts），打开时不联网取数，数据全部在 `data-bundle.js` 里，由 `bundle-pack.js` 在页面加载时无损还原。
 
 入口：投资 › 工具与参考 ›「指数全景」，地址 `/index-panorama/`（须整页打开，不要走 SPA `navigate`）。源码与刷新管线来自朋友仓库同构目录，本站独立维护发布副本。
 
@@ -9,12 +9,12 @@ A 股、港股、美股的宽基与行业主题指数（数量以 `data-bundle.j
 | 路径 | 内容 | 是否公开 |
 |---|---|---|
 | `tools/index-panorama/` | 源目录：前端源码、数据管线（`fetch_data.py`、`providers/`、`refresh_runner.py`）、测试、刷新需要的缓存（`data/store`、`data/providers`）、数据口径报告（`reports/`） | 否 |
-| `public/index-panorama/` | 发布目录：只有页面运行需要的 13 个文件（`index.html`、css/js（含图表端点吸附 `chart-edge.js`、ETF 区块 `etf-view.js`）、`assets/echarts.min.js` 与许可、`etf-catalog.js`、`data-bundle.js`），白名单见 `PUBLIC_FILES` | 是，随站点构建 |
+| `public/index-panorama/` | 发布目录：只有页面运行需要的 18 个文件（`index.html`、css/js（含图表端点吸附 `chart-edge.js`、ETF 区块 `etf-view.js`、位置全景、指标注册表与 `bundle-pack.js`）、`assets/echarts.min.js` 与许可、`etf-catalog.js`、`data-bundle.js`），白名单见 `PUBLIC_FILES` | 是，随站点构建 |
 | `tools/index-panorama/etf-catalog.js` | 已核实的相关 ETF 目录（`window.PANO_ETFS`，schemaVersion 1），由 ETF 目录维护者生成；研究底稿与原始抓取不公开 | 发布副本公开 |
 | `scripts/index-panorama-sync.mjs` | 源目录 → 发布目录：白名单复制、数据包校验、拒绝退化；`check` 核对两边一致 | — |
 | `.github/workflows/index-panorama.yml` | 工作日定时刷新 | — |
 
-`data-bundle.js` 只在 `public/index-panorama/` 提交一份；源目录里的副本被忽略，刷新前用 `npm run index-panorama:restore` 取回。前端代码改在源目录，再 `npm run index-panorama:publish`；`npm run test:scripts` 里的检查会发现两边不一致。
+`data-bundle.js` 只在 `public/index-panorama/` 提交一份；源目录里的副本被忽略，刷新前用 `npm run index-panorama:restore` 解包为 Python 管线读取的原格式。发布时校验压缩往返是否逐值一致，`check` 比较解包后的数据。前端代码改在源目录，再 `npm run index-panorama:publish`；`npm run test:scripts` 里的检查会发现两边不一致。
 
 ## ETF 目录
 
@@ -48,7 +48,7 @@ runner 在隔离目录里跑完整流程（腾讯/中证行情 → domestic → 
 
 不要直接跑在线全量 `fetch_data.py`（会把 50 多列 PE/股息率的选源从 domestic 切到中证），也不要用 `fetch_data.py --collect-providers`（不会保存 domestic.json）。细节见 `tools/index-panorama/reports/remote-refresh-readiness.md`。
 
-测试：`npm run index-panorama:test`（需先装好上面的依赖，`xlrd` 缺失时有一个测试报错）与 `node --test scripts/index-panorama-sync.test.mjs`。
+测试使用 `(cd tools/index-panorama && ../../.venv/bin/python -m unittest discover -s tests -p "test_*.py")`、`node --test tools/index-panorama/tests/*.test.cjs` 与 `node --test scripts/index-panorama-sync.test.mjs`。
 
 ## 定时任务
 
@@ -71,4 +71,5 @@ runner 在隔离目录里跑完整流程（腾讯/中证行情 → domestic → 
 - PE 主要来自中证官网日频；本地 PE 已核实，不为了对齐原站数字而修改。
 - 原站 EPS（李神奇数据网）的计算口径未核实，按周采样（每 5 个交易日取 1 点），与 PE 只并列展示，不互相换算；原站每天的采样网格会平移，runner 用同源整份历史替换并加门禁。
 - 原站 EPS 依赖 Playwright 匿名打开原站页面读取。GitHub 美国 IP 能否访问、原站会不会改版，都需要真实运行确认；抓取失败时沿用旧 raw，结果记为部分成功。
+- 成分股财报覆盖达标时按整体法自算 ROE 和净利润，目前覆盖 931719。深证成指及创业板指的换手率可用国证成分数据自算，覆盖与选源见详情。
 - 完整口径见 `tools/index-panorama/README.md` 与 `reports/` 下的口径报告。

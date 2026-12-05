@@ -13,6 +13,8 @@
   * dy：中证官方 indicator.xls 的“股息率2（计算用股本）D/P2”，仅近期若干交易日；逐次运行累积。
     indicator 的 PE1/PE2 只存入 data/store，不写入 pe 字段，避免与 peg 长历史跨口径拼接。
   * chg：由同一 price 序列相邻两个观测收盘计算（%）。
+  * turn：腾讯 newfqkline 第 8 列换手率（%，= 成交量 ÷ 流通股本 × 100），仅 A 股、仅最近 TURN_YEARS 年；
+    腾讯代码与指数成份口径不符（sz399001/sz399006 混用深证综指/创业板综量额）或经核对不一致的时段不采用。
   * ROUND2 provider：data/providers/domestic.json（A股 PE/PB/股息率）与 supplemental.json（港美估值、
     市值/换手/盈利/成分股数等）。集成层只读取、校验（ISO升序去重、d/v等长、有限数、单位、来源、频率），
     每个字段整列只选一个来源（不逐日跨源拼接）；amt/volume 已有行情源时保留原列。provider 报告日不按
@@ -42,6 +44,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from typing import Callable, Iterable
 
+from providers import cni_turn, industry_sw
+from providers.supplemental import CNI_DAILY_URL, CNI_PAGE
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 STORE = os.path.join(HERE, "data", "store")
 BUNDLE = os.path.join(HERE, "data-bundle.js")
@@ -62,7 +67,12 @@ CSI_PERF_URL = ("https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCo
 CSI_IND_URL = ("https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/"
                "indicator/{code}indicator.xls")
 
-FIELDS = ["price", "chg", "pe", "pb", "dy", "mcap", "amt", "turn", "eps", "roe", "bps", "volume"]
+FIELDS = ["price", "chg", "pe", "pb", "dy", "mcap", "amt", "turn", "eps", "roe", "bps", "volume", "np"]
+
+# 换手率只取最近 TURN_YEARS 年（与原站“位置全景”10 年日频窗口一致）；旧 store 无 turn 列时一次性回补这一段
+TURN_YEARS = 10
+TURN_SOURCE_METHOD = ("newfqkline 第 8 列换手率（%）= 成交量 ÷ 流通股本 × 100；2026-12-05 核对与腾讯实时行情"
+                      " qt.gtimg.cn 第 38 位“换手率”同值，并可由第 72 位流通股本复算；腾讯未公开文档口径")
 
 # ---------------------------------------------------------------------------
 # 指数清单
@@ -72,9 +82,15 @@ FIELDS = ["price", "chg", "pe", "pb", "dy", "mcap", "amt", "turn", "eps", "roe",
 INDICES = [
     # 全局坐标
     dict(code="000001.SH", name="上证指数", category="全局坐标", description="上交所全部上市股票综合", tsym="sh000001", csi="000001", cache="index_sh000001_ohlc.csv", floor="1990-12-19", market="A"),
-    dict(code="399001.SZ", name="深证成指", category="全局坐标", description="深交所代表性成份股", tsym="sz399001", csi=None, cache=None, floor="1991-04-03", market="A"),
-    dict(code="399006.SZ", name="创业板指", category="全局坐标", description="创业板代表性成长股", tsym="sz399006", csi=None, cache="index_sz399006_ohlc.csv", floor="2010-05-31", market="A"),
-    dict(code="000688.SH", name="科创50", category="全局坐标", description="科创板市值大、流动性好的50只", tsym="sh000688", csi="000688", cache="index_sh000688_ohlc.csv", floor="2019-12-31", market="A"),
+    # cni_turn：腾讯 sz399001/sz399006 的换手是综指口径，改用自算本指数换手（providers/cni_turn.py）
+    dict(code="399001.SZ", name="深证成指", category="全局坐标", description="深交所代表性成份股", tsym="sz399001", csi=None, cache=None, floor="1991-04-03", market="A", cni_liquidity="399001",
+         cni_turn=True),
+    dict(code="399006.SZ", name="创业板指", category="全局坐标", description="创业板代表性成长股", tsym="sz399006", csi=None, cache="index_sz399006_ohlc.csv", floor="2010-05-31", market="A", cni_liquidity="399006",
+         cni_turn=True),
+    dict(code="000688.SH", name="科创50", category="全局坐标", description="科创板市值大、流动性好的50只", tsym="sh000688", csi="000688", cache="index_sh000688_ohlc.csv", floor="2019-12-31", market="A",
+         turn_from="2022-04-01",
+         turn_note=("2022-04-01 起采用；2020-07-23~2022-03 由成交量÷换手反推的流通股本逐日跳动（逐月 50%~90% 交易日偏离 21 日中位数 >3%），"
+                    "与成交量不一致、无法核实，不采用；2020-07-22 及以前为发布前回填期，换手为 0.00")),
     # 核心宽基
     dict(code="000016.SH", name="上证50", category="核心宽基", description="上证超大盘龙头", tsym="sh000016", csi="000016", cache="index_sh000016_ohlc.csv", floor="2003-12-31", market="A"),
     dict(code="000300.SH", name="沪深300", category="核心宽基", description="大盘核心资产", tsym="sh000300", csi="000300", cache="index_sh000300_ohlc.csv", floor="2004-12-31", market="A"),
@@ -86,6 +102,22 @@ INDICES = [
     dict(code="000985.SH", name="中证全指", category="宽基谱系", description="全市场宽基", tsym="sh000985", csi="000985", cache="csindex_000985.csv", floor="2004-12-31", market="A"),
     dict(code="399303.SZ", name="国证2000", category="宽基谱系", description="小微盘（国证）", tsym="sz399303", csi=None, cache=None, floor="2009-12-31", market="A"),
     dict(code="932000.CSI", name="中证2000", category="宽基谱系", description="小微盘（中证）", tsym=None, csi="932000", cache=None, floor="2013-12-31", market="A"),
+    # 2026-12-05 补：原站组合视角候选池的宽基。腾讯代码已用 qt.gtimg.cn 名称与官网收盘/成交额逐日核对；
+    # floor：上证180/380 取中证官网 index-basic-info 的 basicDate，深市三只取国证官网日行情首条基点（1000/1000/100）。
+    dict(code="000010.SH", name="上证180", category="宽基谱系", description="上证大盘蓝筹180", tsym="sh000010", csi="000010", cache=None, floor="2002-06-28", market="A"),
+    dict(code="000009.SH", name="上证380", category="宽基谱系", description="上证中盘380", tsym="sh000009", csi="000009", cache=None, floor="2003-12-31", market="A"),
+    dict(code="399004.SZ", name="深证100R", category="宽基谱系", description="深证100全收益指数（含分红再投资，非价格指数399330）", tsym="sz399004", csi=None, cache=None, floor="2002-12-31", market="A"),
+    dict(code="399005.SZ", name="中小100", category="宽基谱系", description="深市中小企业100", tsym="sz399005", csi=None, cache=None, floor="2005-06-07", market="A"),
+    dict(code="399106.SZ", name="深证综指", category="宽基谱系", description="深交所全部上市股票综合", tsym="sz399106", csi=None, cache=None, floor="1991-04-03", market="A"),
+    # 2026-12-05 再补（协调者按原站登录后名册）：同样逐只核对腾讯名称/收盘/成交额与中证或国证官网 2026-12-04 值；
+    # floor：中证编制的取 index-basic-info basicDate，国证的取国证日行情首条基点。
+    dict(code="399330.SZ", name="深证100", category="宽基谱系", description="深证100价格指数（399004 为其全收益版）", tsym="sz399330", csi=None, cache=None, floor="2002-12-31", market="A"),
+    dict(code="000002.SH", name="上证A指", category="宽基谱系", description="上交所全部A股", tsym="sh000002", csi="000002", cache=None, floor="1990-12-19", market="A"),
+    dict(code="000003.SH", name="上证B指", category="宽基谱系", description="上交所全部B股（美元计价）", tsym="sh000003", csi="000003", cache=None, floor="1992-02-21", market="A",
+         amt_block="B股以美元交易，腾讯与中证给出的成交额未标明币种，无法确认为人民币亿元，不采用",
+         turn_block=("腾讯 sh000003 换手与成交量反推的流通股本在 2022~2026 年多次单日偏离 21 日中位数 6%~52%"
+                     "（如 2025-06-30 +52%），无法核实，不采用")),
+    dict(code="399101.SZ", name="中小综指", category="宽基谱系", description="深市中小企业板块综合（原中小板综指）", tsym="sz399101", csi=None, cache=None, floor="2005-06-07", market="A"),
     # 行业与主题
     dict(code="000922.CSI", name="中证红利", category="行业与主题", description="高股息", tsym="sh000922", csi="000922", cache=None, floor="2004-12-31", market="A"),
     dict(code="000932.SH", name="中证消费", category="行业与主题", description="主要消费", tsym="sh000932", csi="000932", cache=None, floor="2004-12-31", market="A"),
@@ -143,6 +175,7 @@ INDICES = [
     dict(code="IXIC.US", name="纳斯达克综指", category="跨境对照", description="美股科技成长", tsym="us.IXIC", csi=None, cache="x_ixic.csv", floor="1971-02-05", market="US"),
     dict(code="DJI.US", name="道琼斯工业", category="跨境对照", description="美股蓝筹30", tsym="us.DJI", csi=None, cache="x_dji.csv", floor="1896-05-26", market="US"),
 ]
+INDICES.extend(industry_sw.index_metas())
 
 # ---------------------------------------------------------------------------
 # 工具
@@ -336,7 +369,14 @@ def parse_tencent(payload: bytes | str, sym: str, market: str) -> list[dict]:
         # newfqkline 第 9 列为成交额（万元）→ /1e4 得亿元；仅 A 股采用，港美口径不明
         amt = to_float(k[8]) if len(k) > 8 and market == "A" else None
         amt_yi = round(amt / 1e4, 2) if amt is not None and amt > 0 else None
-        rows.append({"date": d, "close": close, "volume": vol_sh, "amt": amt_yi, "src": "tencent"})
+        # newfqkline 第 8 列为换手率（%，见 TURN_SOURCE_METHOD）；第 7 列须是 newfqkline 的对象占位，防列错位。
+        # 仅 A 股；成交量是占位值时不取；≤0（如科创50发布前回填期、2026-11-04 深市整日 0.00）或 ≥100 视为缺失
+        turn = None
+        if market == "A" and vol_sh is not None and len(k) > 7 and isinstance(k[6], dict):
+            turn = to_float(k[7])
+            if turn is not None and not 0 < turn < 100:
+                turn = None
+        rows.append({"date": d, "close": close, "volume": vol_sh, "amt": amt_yi, "turn": turn, "src": "tencent"})
     return merge_rows([], rows)
 
 
@@ -545,14 +585,15 @@ def load_cache_prices(fname: str | None, market: str) -> list[dict]:
 # ---------------------------------------------------------------------------
 
 # original_eps：原站李神奇数据网 eps（只提供 eps 一个字段，页面只读抓取后离线解析，见 providers/original_eps.py）
-PROVIDER_NAMES = ("domestic", "supplemental", "original_eps")
+# constituent_fin：成分股财报自算整体法 ROE 与归母净利润合计（只给无公开指数级 ROE 的指数，见 providers/constituent_fin.py）
+PROVIDER_NAMES = ("domestic", "supplemental", "original_eps", "constituent_fin")
 # provider 可提供的字段；price/chg 只来自行情源
-PROVIDER_FIELDS = ("pe", "pb", "dy", "mcap", "amt", "turn", "eps", "roe", "bps", "volume")
+PROVIDER_FIELDS = ("pe", "pb", "dy", "mcap", "amt", "turn", "eps", "roe", "bps", "volume", "np")
 # 合法单位（CONTRACT 固定口径）；eps/bps 保留来源原定义，只要求注明且不能是“点”
 FIELD_UNITS = {
     "pe": ("倍",), "pb": ("倍",),
     "dy": ("%", "百分数", "百分比"), "turn": ("%", "百分数", "百分比"), "roe": ("%", "百分数", "百分比"),
-    "mcap": ("亿元",), "amt": ("亿元",), "volume": ("股",),
+    "mcap": ("亿元",), "amt": ("亿元",), "volume": ("股",), "np": ("亿元",),
 }
 # 价格类字段：已有行情源可用时整列保留，provider 只在该列完全为空时补
 KEEP_BASE_FIELDS = ("amt", "volume")
@@ -827,7 +868,10 @@ def build_series(meta: dict, price_rows: list[dict], csi_rows: list[dict], ind_r
     # ---- 现有来源（行情 store / 中证 store）----
     srcs = sorted({r.get("src") for r in pmap.values()})
     cache_end = max((x for x, r in pmap.items() if r.get("src") == "cache"), default=None)
-    if meta.get("tsym"):
+    sw_sources = industry_sw.sources_for(meta) if meta.get("sw") else {}
+    if sw_sources:
+        price_src = sw_sources["price"]
+    elif meta.get("tsym"):
         price_src = {"label": "腾讯证券", "url": tencent_page(meta["tsym"]), "unit": "点", "method": "日K收盘点位（指数不复权）"}
         if "cache" in srcs:
             price_src["label"] = "本地历史缓存 + 腾讯证券"
@@ -839,7 +883,7 @@ def build_series(meta: dict, price_rows: list[dict], csi_rows: list[dict], ind_r
         price_src = {"label": "无", "url": "", "unit": "点", "method": "无可用价格来源"}
     sources = {"price": price_src}
     # 成交额单一来源：有腾讯成交额则全序列用腾讯（日度完整、含最新日），否则用中证 tradingValue；不逐日混拼
-    amt_from = "tencent" if any(r.get("amt") is not None for r in pmap.values()) else "csi"
+    amt_from = industry_sw.SRC if sw_sources else ("tencent" if any(r.get("amt") is not None for r in pmap.values()) else "csi")
     base_src = {}
     if meta.get("csi"):
         base_src["pe"] = {"label": "中证指数", "url": csi_page(meta["csi"]), "unit": "倍", "method": "官网 index-perf 的 peg（滚动市盈率）"}
@@ -848,8 +892,20 @@ def build_series(meta: dict, price_rows: list[dict], csi_rows: list[dict], ind_r
         base_src["amt"] = {"label": "腾讯证券", "url": tencent_page(meta["tsym"]), "unit": "亿元", "method": "newfqkline 成交额(万元)÷1e4；缓存期日期亦取腾讯成交额"}
     elif meta.get("csi"):
         base_src["amt"] = {"label": "中证指数", "url": csi_page(meta["csi"]), "unit": "亿元", "method": "官网 index-perf 的 tradingValue"}
+    base_reason: dict[str, str] = {}
+    turn_map: dict[str, float] = {}
     if meta["market"] == "A" and meta.get("tsym"):
         base_src["volume"] = {"label": "腾讯证券", "url": tencent_page(meta["tsym"]), "unit": "股", "method": "腾讯成交量(手)×100；缓存期为缓存原值(股)"}
+        turn_from = max(floor, meta.get("turn_from") or floor)
+        tm = TURN_SOURCE_METHOD + (f"；{meta['turn_note']}" if meta.get("turn_note") else "")
+        base_src["turn"] = {"label": "腾讯证券", "url": tencent_page(meta["tsym"]), "unit": "%", "method": tm}
+        if meta.get("turn_block"):
+            base_reason["turn"] = meta["turn_block"]
+            base_src["turn"]["method"] = "未采用：" + meta["turn_block"]
+        else:
+            turn_map = {x: r["turn"] for x, r in pmap.items() if r.get("turn") is not None and x >= turn_from}
+            if not turn_map:
+                base_reason["turn"] = "腾讯无有效换手观测（store 尚未回补或均为占位值）"
     base_maps = {
         "pe": ("csi", {x: r["pe"] for x, r in cmap.items() if r.get("pe") is not None}),
         "dy": ("csi_indicator", {x: r["dy2"] for x, r in imap.items() if r.get("dy2") is not None}),
@@ -857,6 +913,33 @@ def build_series(meta: dict, price_rows: list[dict], csi_rows: list[dict], ind_r
                            if r.get("amt") is not None}),
         "volume": ("tencent", {x: int(r["volume"]) for x, r in pmap.items() if r.get("volume") is not None}),
     }
+    if "turn" in base_src:
+        base_maps["turn"] = ("tencent", turn_map)
+    if sw_sources:
+        base_src = {key: value for key, value in sw_sources.items() if key != "price"}
+        base_src["mcap"] = dict(base_src["mcap"], unit="亿元", marketCapBasis="tradable")
+        base_maps = {
+            key: (industry_sw.SRC, {date: row[key] for date, row in pmap.items() if row.get(key) is not None})
+            for key in base_src
+        }
+    if meta.get("cni_liquidity"):
+        code6 = meta["cni_liquidity"]
+        url = CNI_PAGE.format(code=code6)
+        base_src["amt"] = {"label": "国证指数", "url": url, "unit": "亿元", "method": "官网本指数日行情 amount（亿元）"}
+        base_src["volume"] = {"label": "国证指数", "url": url, "unit": "股", "method": "官网本指数日行情 volume（百万股）×1e6"}
+        for field in ("amt", "volume"):
+            base_maps[field] = ("cnindex", {date: row[field] for date, row in pmap.items() if row.get(field) is not None})
+    if meta.get("cni_turn"):
+        base_src["turn"] = {"label": "自算（国证成交量 + 成份股流通股本）", "url": CNI_PAGE.format(code=meta["cni_liquidity"]),
+                            "unit": "%", "method": cni_turn.METHOD}
+        base_maps["turn"] = ("cni_turn", {x: r["turn"] for x, r in pmap.items() if r.get("turn") is not None})
+        if not base_maps["turn"][1]:
+            base_reason["turn"] = "自算换手率 store 尚无观测"
+    if meta.get("amt_block"):  # 成交额口径（如币种）无法确认：整列留空，不换算、不改用别源
+        base_maps["amt"] = (amt_from, {})
+        base_reason["amt"] = meta["amt_block"]
+        if "amt" in base_src:
+            base_src["amt"]["method"] = "未采用：" + meta["amt_block"]
 
     # ---- 逐字段候选与整列选源 ----
     selected: dict[str, dict | None] = {}
@@ -866,7 +949,8 @@ def build_series(meta: dict, price_rows: list[dict], csi_rows: list[dict], ind_r
         if f in base_maps:
             name, dv = base_maps[f]
             src = base_src.get(f, {})
-            reason = "" if dv else ("中证来源不可达或未覆盖" if (src and name.startswith("csi")) else "现有行情/中证来源无此字段")
+            reason = "" if dv else (base_reason.get(f) or ("中证来源不可达或未覆盖" if (src and name.startswith("csi"))
+                                                            else "现有行情/中证来源无此字段"))
             if src or dv:
                 cands.append(_cand(name, 0, True, dv, src, "daily", reason))
         for order, p in enumerate(providers or [], start=1):
@@ -994,6 +1078,8 @@ def build_series(meta: dict, price_rows: list[dict], csi_rows: list[dict], ind_r
     }
 
     out = {k: meta[k] for k in ("code", "name", "category", "description")}
+    if sw_sources:
+        out["industryGroup"] = meta["group"]
     out.update({"componentNum": pick["value"] if pick else None, "componentDate": pick["date"] if pick else None,
                 "market": meta["market"], "sources": sources, "warnings": warnings, "coverage": cov,
                 "availability": availability, "d": d})
@@ -1127,21 +1213,145 @@ def store_path(kind: str, code: str) -> str:
     return os.path.join(STORE, f"{kind}_{code.replace('.', '_')}.csv")
 
 
-PRICE_COLS, CSI_COLS, IND_COLS = ["close", "volume", "amt", "src"], ["close", "amt", "pe", "cons"], ["pe1", "pe2", "dy1", "dy2"]
+PRICE_COLS, CSI_COLS, IND_COLS = ["close", "volume", "amt", "turn", "src"], ["close", "amt", "pe", "cons"], ["pe1", "pe2", "dy1", "dy2"]
+PRICE_NUM = {"close", "volume", "amt", "turn"}
+SW_PRICE_COLS = PRICE_COLS + ["pe", "pb", "dy", "mcap"]
+SW_PRICE_NUM = set(SW_PRICE_COLS) - {"src"}
+CNI_LIQUIDITY_COLS = ["amt", "volume"]
+
+
+def parse_cni_liquidity(payload: bytes, code: str) -> list[dict]:
+    """国证指数公开日行情。按响应列名读出本指数的成交额和成交量。"""
+    try:
+        data = json.loads(payload)["data"]
+        if str(data["indexCode"]) != code:
+            raise FetchError(f"国证响应的指数代码与 {code} 不符")
+        keys = data["item"]
+        date_col, amount_col, volume_col = (keys.index(key) for key in ("timestamp", "amount", "volume"))
+        raw = data["data"]
+        if not isinstance(raw, list):
+            raise FetchError(f"国证 {code} 的日行情数据格式异常")
+    except (KeyError, TypeError, ValueError, AttributeError) as e:
+        raise FetchError(f"国证 {code} 的日行情字段异常：{e}") from e
+
+    rows = []
+    for row in raw:
+        if not isinstance(row, list) or len(row) <= max(date_col, amount_col, volume_col):
+            continue
+        date = norm_date(row[date_col])
+        amount = to_float(row[amount_col])
+        volume = to_float(row[volume_col])
+        if date and ((amount is not None and amount > 0) or (volume is not None and volume > 0)):
+            rows.append({"date": date, "amt": amount if amount and amount > 0 else None,
+                         "volume": round(volume * 1_000_000) if volume and volume > 0 else None})
+    return merge_rows([], rows)
+
+
+def with_cni_liquidity(meta: dict, prices: list[dict], today: str, get: Callable,
+                       offline: bool) -> tuple[list[dict], list[str]]:
+    path = store_path("liquidity", meta["code"])
+    stored = load_store(path, CNI_LIQUIDITY_COLS, set(CNI_LIQUIDITY_COLS))
+    warnings = []
+    if not offline:
+        start = meta["floor"]
+        if stored:
+            start = (dt.date.fromisoformat(stored[-1]["date"]) - dt.timedelta(days=30)).isoformat()
+        try:
+            code = meta["cni_liquidity"]
+            raw = get(CNI_DAILY_URL.format(code=code, start=start, end=today), timeout=30)
+            rows = [r for r in parse_cni_liquidity(raw, code) if start <= r["date"] <= today]
+            if rows:
+                stored = merge_rows(stored, rows)
+                write_store(path, stored, CNI_LIQUIDITY_COLS)
+            else:
+                warnings.append("国证量额日行情返回空，保留已有数据")
+        except FetchError as e:
+            warnings.append(f"国证量额更新失败，保留已有数据：{e}")
+    by_date = {row["date"]: row for row in stored}
+    corrected = []
+    for row in prices:
+        market = by_date.get(row["date"], {})
+        corrected.append(dict(row, amt=market.get("amt"), volume=market.get("volume")))
+    return corrected, warnings
+
+
+def with_cni_turn(meta: dict, prices: list[dict], today: str, get: Callable,
+                  offline: bool) -> tuple[list[dict], list[str]]:
+    """深证成指/创业板指：整列换成自算本指数换手（providers/cni_turn.py），store 没有的日子留空。
+
+    腾讯 sz399001/sz399006 的换手是深证综指/创业板综口径，任何模式（含离线）都不得漏进数据包。
+    联网时先用国证本指数成交量（liquidity store）重算最近几个交易日；失败只记警告、保留已有数据。
+    """
+    warnings = []
+    if not offline:
+        stored = load_store(store_path("liquidity", meta["code"]), CNI_LIQUIDITY_COLS, set(CNI_LIQUIDITY_COLS))
+        volume = {row["date"]: row["volume"] for row in stored if row.get("volume")}
+        try:
+            warnings.extend(cni_turn.update(meta["code"], today, get, volume, store_dir=STORE))
+        except (cni_turn.FetchError, OSError) as e:
+            warnings.append(f"自算换手率更新失败，保留已有数据：{e}")
+    turn_by = {r["date"]: r["turn"] for r in cni_turn.load_turn(cni_turn.turn_path(STORE, meta["code"]))}
+    return [dict(row, turn=turn_by.get(row["date"])) for row in prices], warnings
+
+
+def update_sw_prices(meta: dict, today: str, get: Callable, offline: bool,
+                     backfill_since: str) -> tuple[list[dict], list[str]]:
+    path = store_path("price", meta["code"])
+    stored = load_store(path, SW_PRICE_COLS, SW_PRICE_NUM)
+    if offline:
+        return stored, []
+    since = max(meta["floor"], backfill_since)
+    if any(row.get("pe") is not None for row in stored):
+        recent = dt.date.fromisoformat(stored[-1]["date"]) - dt.timedelta(days=30)
+        since = max(since, recent.isoformat())
+    try:
+        result = industry_sw.fetch_series(meta, today, get, since=since)
+    except (FetchError, industry_sw.FetchError) as e:
+        return stored, [f"申万更新失败，保留已有数据：{e}"]
+    if not result["prices"]:
+        return stored, result["notes"] + ["申万返回空数据，保留已有数据"]
+    merged = merge_rows(stored, merge_rows(result["prices"], result["valuation"]))
+    write_store(path, merged, SW_PRICE_COLS)
+    return merged, result["notes"]
+
+
+def turn_floor(today: str, years: int = TURN_YEARS) -> str:
+    """换手率最早保留日：today 往前 years 个日历年（2 月 29 日退到 28 日）。"""
+    t = dt.date.fromisoformat(today)
+    try:
+        return t.replace(year=t.year - years).isoformat()
+    except ValueError:
+        return t.replace(year=t.year - years, day=28).isoformat()
+
+
+def store_has_col(path: str, col: str) -> bool:
+    """按 CSV 表头判断旧 store 是否已有某列（旧 schema 兼容：无 turn 列的价格 store 视为未补过换手）。"""
+    if not os.path.exists(path):
+        return False
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return col in next(csv.reader(f), [])
 
 
 def update_prices(meta: dict, today: str, get: Callable, offline: bool, backfill_since: str = "2005-01-01") -> tuple[list[dict], list[str]]:
+    if meta.get("sw"):
+        return update_sw_prices(meta, today, get, offline, backfill_since)
     path = store_path("price", meta["code"])
-    stored = load_store(path, PRICE_COLS, {"close", "volume", "amt"})
+    stored = load_store(path, PRICE_COLS, PRICE_NUM)
     warns: list[str] = []
     if not stored:
         stored = load_cache_prices(meta.get("cache"), meta["market"])
     if not meta.get("tsym") or offline:
         return stored, warns
     has_tencent = any(r.get("src") == "tencent" for r in stored)
+    tfloor = turn_floor(today)
+    # 旧 store（表头无 turn）只在 A 股补一次最近 TURN_YEARS 年换手；写回后表头带 turn，此后不再重抓，
+    # 即使腾讯对某指数不给换手也不会每次全量重拉。抓取失败不写 store，下次再试。
+    need_turn = meta["market"] == "A" and has_tencent and not store_has_col(path, "turn")
+    recent = None
     if has_tencent:
         # 已有腾讯历史：只回补最近 30 天（重叠用于去重与一致性校验）
-        since = (dt.date.fromisoformat(stored[-1]["date"]) - dt.timedelta(days=30)).isoformat()
+        recent = (dt.date.fromisoformat(stored[-1]["date"]) - dt.timedelta(days=30)).isoformat()
+        since = min(recent, max(meta["floor"], tfloor)) if need_turn else recent
     else:
         # 首次：从 max(基日, backfill_since) 翻页回补，为缓存期补上腾讯成交额
         since = max(meta["floor"], backfill_since)
@@ -1153,11 +1363,20 @@ def update_prices(meta: dict, today: str, get: Callable, offline: bool, backfill
     if not fresh:
         warns.append("腾讯返回空数据，保留已有数据")
         return stored, warns
-    # 合并顺序：旧腾讯行 < 新腾讯行 < 缓存行。缓存期点位/成交量保留缓存原值（精度更高、不改历史），
-    # 缓存无成交额字段，merge_rows 不以空覆盖，故腾讯成交额得以保留。
+    for r in fresh:  # 换手只留最近 TURN_YEARS 年（首次全量抓取时也一样）
+        if r["date"] < tfloor:
+            r["turn"] = None
+    turn_only: list[dict] = []
+    if need_turn and recent:
+        # 回补段（早于常规 30 天窗口）只并入 turn，不改动已存点位/成交量/成交额，也不新增无点位的行
+        have = {r["date"] for r in stored if r.get("close") is not None}
+        turn_only = [{"date": r["date"], "turn": r.get("turn")} for r in fresh if r["date"] < recent and r["date"] in have]
+        fresh = [r for r in fresh if r["date"] >= recent]
+    # 合并顺序：旧腾讯行 < 换手回补 < 新腾讯行 < 缓存行。缓存期点位/成交量保留缓存原值（精度更高、不改历史），
+    # 缓存无成交额/换手字段，merge_rows 不以空覆盖，故腾讯成交额与换手得以保留。
     cache_rows = [r for r in stored if r.get("src") == "cache"]
     tencent_old = [r for r in stored if r.get("src") != "cache"]
-    merged = merge_rows(merge_rows(tencent_old, fresh), cache_rows)
+    merged = merge_rows(merge_rows(merge_rows(tencent_old, turn_only), fresh), cache_rows)
     write_store(path, merged, PRICE_COLS)
     return merged, warns
 
@@ -1241,7 +1460,17 @@ def main(argv=None, get: Callable = http_get) -> int:
         ap.error("--offline 严格不联网，不能与 --collect-providers 同用")
     no_net = args.offline or (args.enrich_only and not args.collect_providers)
     mode = "offline" if args.offline else ("enrich-only" if args.enrich_only else "full")
-    get = HostBreaker(offline_get if (args.offline or args.enrich_only) else get)
+    upstream_get = get
+
+    def request(url: str, **kwargs) -> bytes:
+        if upstream_get is http_get and url.startswith(industry_sw.API):
+            try:
+                return industry_sw.http_get(url, **kwargs)
+            except industry_sw.FetchError as e:
+                raise FetchError(str(e)) from e
+        return upstream_get(url, **kwargs)
+
+    get = HostBreaker(offline_get if (args.offline or args.enrich_only) else request)
     today = dt.date.today().isoformat()
     only = {c.strip() for c in args.only.split(",") if c.strip()}
     gen = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -1250,10 +1479,25 @@ def main(argv=None, get: Callable = http_get) -> int:
     def is_off(m):
         return args.offline or args.enrich_only or (only and m["code"] not in only)
 
-    # 1) 价格（腾讯 + 缓存），并发
+    def daily_result(meta):
+        offline = is_off(meta)
+        prices, warns = update_prices(meta, today, get, offline, args.since)
+        if meta.get("cni_liquidity"):
+            prices, cni_warns = with_cni_liquidity(meta, prices, today, get, offline)
+            warns.extend(cni_warns)
+        return prices, warns
+
+    # 1) 日线及申万官方分析字段（腾讯、申万 + 缓存），并发
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
-        price_res = dict(zip([m["code"] for m in INDICES],
-                             ex.map(lambda m: update_prices(m, today, get, is_off(m), args.since), INDICES)))
+        price_res = dict(zip([m["code"] for m in INDICES], ex.map(daily_result, INDICES)))
+    # 1b) 深证成指/创业板指自算换手：成份股日K 约 600 次请求，与日线同一主机（proxy.finance.qq.com），
+    #     放在全部日线取完之后，并用独立的熔断计数，失败不连累其他指数；离线时也要整列替换
+    turn_get = HostBreaker(offline_get if (args.offline or args.enrich_only) else request)
+    for m in INDICES:
+        if m.get("cni_turn"):
+            rows, w = price_res[m["code"]]
+            rows, turn_warns = with_cni_turn(m, rows, today, turn_get, is_off(m))
+            price_res[m["code"]] = (rows, w + turn_warns)
     # 2) A 股交易日历：上证指数可靠日线（缓存+腾讯）
     cal_rows = price_res["000001.SH"][0]
     calendar = {r["date"] for r in cal_rows}
@@ -1334,8 +1578,8 @@ def main(argv=None, get: Callable = http_get) -> int:
     global_warn.insert(0, f"点位最新 {as_of}（腾讯证券）；估值最新 "
                           + ("，".join(f"{f.upper()} {val_last[f]}" for f in ("pe", "pb", "dy") if f in val_last) or "无")
                           + "；各字段日期独立，不视为同日")
-    empty_fields = [f for f in ("pe", "pb", "dy", "mcap", "turn", "eps", "roe", "bps", "amt", "volume") if filled[f] == 0]
-    partial = [f"{f} {filled[f]}/{len(series)}" for f in ("pe", "pb", "dy", "mcap", "turn", "eps", "roe", "bps", "amt", "volume")
+    empty_fields = [f for f in ("pe", "pb", "dy", "mcap", "turn", "eps", "roe", "bps", "amt", "volume", "np") if filled[f] == 0]
+    partial = [f"{f} {filled[f]}/{len(series)}" for f in ("pe", "pb", "dy", "mcap", "turn", "eps", "roe", "bps", "amt", "volume", "np")
                if 0 < filled[f] < len(series)]
     if empty_fields:
         global_warn.append(f"{'/'.join(empty_fields)} 尚无任何指数有可靠数据，为 null，可用 CSV 导入补充")

@@ -90,6 +90,14 @@
 .pano-detail .pd-plot-legend { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 11px; color: var(--pd-mut); margin: 6px 0 8px; }
 .pano-detail .pd-plot-legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
 .pano-detail .pd-plot-legend i.pd-band-key { height: 9px; background: rgba(168,116,26,0.18); border: 1px dashed var(--pd-gold); }
+.pano-detail .pd-ov-toggle {
+  display: inline-flex; align-items: center; font: inherit; line-height: 1.4; color: var(--pd-mut); cursor: pointer;
+  background: var(--pd-card); border: 1px solid var(--pd-border); border-radius: 999px; padding: 0 8px; margin: -1px 0;
+}
+.pano-detail .pd-ov-toggle:hover { border-color: var(--pd-primary); color: var(--pd-text); }
+.pano-detail .pd-ov-toggle:focus-visible { outline: 2px solid var(--pd-primary); outline-offset: 1px; }
+.pano-detail .pd-ov-toggle:not(.is-on) { color: var(--pd-muted); border-style: dashed; }
+.pano-detail .pd-ov-toggle:not(.is-on) i { opacity: 0.35; }
 .pano-detail .pd-bc-foot {
   display: flex; gap: 6px 22px; flex-wrap: wrap; border-top: 1px dashed var(--pd-border); padding-top: 11px;
   font-size: 11.5px; color: var(--pd-mut); font-variant-numeric: tabular-nums;
@@ -280,3 +288,34 @@
   .pano-detail .pd-idxbar .pd-ib-l { flex-wrap: wrap; }
   .pano-detail .pd-idxbar .pd-ib-meta { white-space: normal; }
 }
+
+/* ---------- 量能见底观察（中证全指 成交热度） ---------- */
+.pano-detail .pd-grid-stack { grid-template-columns: minmax(0, 1fr); }
+.pano-detail .pd-chart-vb { height: 320px; }
+.pano-detail .pd-plot-legend i.pd-vb-key { width: 8px; height: 8px; border-radius: 50%; }
+.pano-detail .pd-vb { margin-top: 12px; border-top: 1px dashed var(--pd-border); padding-top: 12px; }
+.pano-detail .pd-vb-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 8px; }
+.pano-detail .pd-vb-head h4 { font-size: 13px; font-weight: 700; }
+.pano-detail .pd-vb-head .pd-muted { font-size: 11px; }
+.pano-detail .pd-vb-now { list-style: none; margin: 0 0 8px; padding: 8px 10px; background: var(--card2, #fbfcfe); border: 1px solid var(--line2, #f0f3f7); border-radius: 10px; font-size: 12px; line-height: 1.7; color: var(--pd-text); }
+.pano-detail .pd-vb-sub { font-size: 12px; font-weight: 600; margin-top: 10px; }
+.pano-detail .pd-vb-table { min-width: 720px; }
+.pano-detail .pd-vb-table td, .pano-detail .pd-vb-table tbody th { white-space: normal; vertical-align: top; line-height: 1.6; }
+.pano-detail .pd-vb-table small { display: block; font-size: 10.5px; color: var(--pd-muted); font-weight: 400; }
+.pano-detail .pd-vb-table .pd-vb-base { background: var(--card2, #fbfcfe); }
+.pano-detail .pd-vb-scroll { max-height: 360px; overflow-y: auto; }
+.pano-detail .pd-vb-def ol { margin: 6px 0 0; padding-left: 18px; line-height: 1.75; }
+.pano-detail .pd-vb-def li { margin-bottom: 4px; }
+@media (max-width: 560px) {
+  .pano-detail .pd-vb .pd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- 成交额加权趋势（中证全指 成交热度副图） ---------- */
+.pano-detail .pd-awt { margin-top: 12px; border-top: 1px dashed var(--pd-border); padding-top: 12px; }
+.pano-detail .pd-awt-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 8px; }
+.pano-detail .pd-awt-head h4 { font-size: 13px; font-weight: 700; }
+.pano-detail .pd-awt-head .pd-muted { font-size: 11px; }
+.pano-detail .pd-chart-awt { height: 200px; }
+.pano-detail .pd-awt-note { margin-top: 0; }
+.pano-detail .pd-awt-warn { color: var(--pd-warn); }
+.pano-detail .pd-awt-def ol { margin: 6px 0 0; padding-left: 18px; line-height: 1.75; }

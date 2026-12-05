@@ -54,13 +54,14 @@ BY = {m["code"]: m for m in fd.INDICES}
 
 class TestIndexList(unittest.TestCase):
     def test_metadata(self):
-        self.assertEqual(len(fd.INDICES), 63)
-        self.assertEqual(len(BY), 63, "代码不得重复")
+        # 63 只（2026-11-16 网站版）+ 2026-12-05 本地合入 40 只（9 只宽基 + 31 只申万一级行业）
+        self.assertEqual(len(fd.INDICES), 103)
+        self.assertEqual(len(BY), 103, "代码不得重复")
         csi = [m["csi"] for m in fd.INDICES if m.get("csi")]
         self.assertEqual(len(csi), len(set(csi)), "同一中证指数不得重复收录")
         for m in fd.INDICES:
             self.assertIn(m["category"], CATS)
-            self.assertTrue(m.get("tsym") or m.get("csi"), m["code"])
+            self.assertTrue(m.get("tsym") or m.get("csi") or m.get("sw"), m["code"])
         for code, (csi_code, floor, cat, tsym) in NEW.items():
             m = BY[code]
             self.assertEqual((m["csi"], m["floor"], m["category"], m["tsym"], m["market"], m["cache"]),

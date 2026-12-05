@@ -18,14 +18,26 @@
   var DEFAULT_RANGE = REG_PE && RANGE_LABEL[String(REG_PE.years)] ? String(REG_PE.years) : '10';
   // 四条大盘主线：按代码精确匹配，代码不在数据里则显示缺失卡
   var MAIN_LINES = [
-    { code: '000001.SH', name: '上证指数', hint: '全市场方向' },
-    { code: '399001.SZ', name: '深证成指', hint: '深市权重' },
-    { code: '399006.SZ', name: '创业板指', hint: '成长风向' },
-    { code: '000688.SH', name: '科创50', hint: '硬科技' }
+    { code: '000001.SH', name: '上证指数' },
+    { code: '399001.SZ', name: '深证成指' },
+    { code: '399006.SZ', name: '创业板指' },
+    { code: '000688.SH', name: '科创50' }
   ];
-  var PALETTE = ['#1d5c9e', '#a8741a', '#0f6e56', '#c0392b', '#6b5ca5', '#1f8fb5', '#c8692f', '#5b6b7f'];
-  var MAX_OVERLAY = 8;
+  // 叠加线颜色按加入顺序分配；10 色对应同屏上限
+  var PALETTE = ['#1d5c9e', '#a8741a', '#0f6e56', '#c0392b', '#6b5ca5', '#1f8fb5', '#c8692f', '#5b6b7f', '#8a3d6b', '#4f7a28'];
+  var MAX_OVERLAY = 10;
+  // 叠加默认组合：上证 / 沪深300 / 中证500（数据包里没有的代码自动跳过）
+  var OVERLAY_DEFAULT = ['000001.SH', '000300.SH', '000905.SH'];
+  // 叠加候选分组（本地代码）；只列出数据包里真有收盘价的指数，其余指数归入“其他”分组
+  var COMPARE_GROUPS = [
+    { k: '大盘核心', codes: ['000016.SH', '000300.SH', '000010.SH', '000001.SH', '000903.SH', '000906.SH'] },
+    { k: '中小盘', codes: ['000905.SH', '000852.SH', '000009.SH', '399001.SZ', '399004.SZ', '399005.SZ', '399106.SZ'] },
+    { k: '成长板块', codes: ['399006.SZ', '000688.SH'] },
+    { k: '风格与跨境', codes: ['000922.CSI', 'HSI.HK', 'HSTECH.HK', 'IXIC.US'] }
+  ];
   var SORTS = [['default', '默认'], ['chg', '按涨跌'], ['pct', '按PE分位'], ['dy', '按股息率']];
+  // 市值口径：只认来源声明的 sources.mcap.marketCapBasis（与详情页同一判定），未声明不默认“总市值”
+  var MCAP_BASIS = { free_float: '自由流通市值', freefloat: '自由流通市值', 'free-float': '自由流通市值', tradable: '流通市值', total: '总市值' };
 
   // ---------------- 工具 ----------------
   // 以外部值（代码/分类）为键的字典一律无原型，避免 constructor/toString 等键命中继承属性
@@ -123,6 +135,24 @@
     return null;
   }
   function chartsAvailable() { return !!(root.echarts && typeof root.echarts.init === 'function'); }
+  // 数据包里真有收盘价观测才算“可用”（叠加候选只列这类指数）
+  function hasPrice(s) { return !!s && lastValid(s, 'price').index >= 0; }
+  function mcapLabel(s) {
+    var src = s && s.sources && s.sources.mcap, b = null;
+    if (src && typeof src === 'object') {
+      b = src.marketCapBasis;
+      if (b == null && src.metadata && typeof src.metadata === 'object') b = src.metadata.marketCapBasis;
+    }
+    b = String(b == null ? '' : b).trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(MCAP_BASIS, b) ? MCAP_BASIS[b] : '市值（口径未注明）';
+  }
+  // 标题徽标日期：调用方显式给的 dataDate → 数据包 asOf → 统计锚点
+  function dataDate() {
+    var d = st.opts.dataDate || (root.PANO_DATA && root.PANO_DATA.asOf) || st.opts.anchor || '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? String(d) : '';
+  }
+  // 北京时间今天（收盘数据按北京时间判断是否当日）
+  function bjToday() { return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10); }
   function oneYearAgo(iso) {
     var y = +iso.slice(0, 4) - 1, md = iso.slice(5);
     if (md === '02-29') md = '02-28';
@@ -132,7 +162,7 @@
   // ---------------- 模块状态 ----------------
   var st = {
     container: null, indices: [], opts: {}, charts: {}, sort: 'default', dir: 1,
-    cat: 'all', overlay: null, onClick: null, onChange: null, onResize: null, resizeTimer: 0
+    cat: 'all', overlay: null, ovNotice: '', onClick: null, onChange: null, onResize: null, resizeTimer: 0
   };
 
   function rangeOf() { return st.opts.range || DEFAULT_RANGE; }
@@ -147,8 +177,11 @@
       return '<button type="button" data-action="range" data-key="' + x[0] + '" aria-pressed="' + (x[0] === r) + '">' + x[1] + '</button>';
     }).join('');
     var note = st.opts.anchorNote || (st.opts.anchor ? '统计截至 ' + st.opts.anchor : '');
-    return '<div class="page-hd"><div><div class="title-row"><h1 id="homeTitle" tabindex="-1">指数全景</h1>' +
-      '<span class="tag plain">收盘数据 · 静态数据包</span></div>' +
+    var dd = dataDate(), stale = dd && dd < bjToday();
+    var badge = dd ? '<span class="date-badge" title="数据包日期 ' + esc(dd) + (stale ? '，早于今天（北京时间），不是当日收盘' : '') +
+      '；各字段的实际日期标在数值旁">' + '<span class="db-k">数据日</span><b>' + esc(dd) + '</b>' + (stale ? '<span class="db-s">非当日</span>' : '') + '</span>' : '';
+    return '<div class="page-hd"><div><div class="title-row"><h1 id="homeTitle" tabindex="-1">指数全景</h1>' + badge +
+      '<span class="tag plain">收盘数据 · 本地离线</span></div>' +
       '<span class="upd">' + (note ? esc(note) + ' · ' : '') + '各指数最新日期可能不同，均标注在数值旁' +
       (st.opts.notesCount ? ' · <button type="button" class="link-btn" data-action="notes">数据说明 ' + st.opts.notesCount + ' 条 ↓</button>' : '') + '</span></div>' +
       '<div class="range-pick">分位统计区间 <span class="seg seg-gold" role="group" aria-label="统计区间">' + seg + '</span></div></div>';
@@ -170,6 +203,27 @@
     return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
       '<path d="' + path + '" fill="none" stroke="' + color + '" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>';
   }
+  // 主线卡三行：PE / 市值（按来源口径命名）/ PE 近1年分位；每行标自己的实际观测日期，不借用收盘日
+  function metricCell(key, label, value, note, title) {
+    return '<span class="lc-m lc-m-' + key + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' +
+      '<span class="lc-mk">' + esc(label) + '</span><span class="lc-mvd"><span class="lc-mv">' + value + '</span>' +
+      '<span class="lc-md">' + esc(note) + '</span></span></span>';
+  }
+  function lineMetricsHTML(s) {
+    var pe = lastValid(s, 'pe');
+    var peCell = metricCell('pe', '市盈率', isNum(pe.value) ? fmtNum(pe.value, 2) + '<small>倍</small>' : '—',
+      pe.date || '无观测');
+    var mc = lastValid(s, 'mcap'), ml = mcapLabel(s);
+    var mcCell = metricCell('mcap', ml, isNum(mc.value) ? esc(fmtYi(mc.value)) : '—', mc.date || '无观测',
+      ml + '，人民币，按来源口径；' + (mc.date ? '观测日 ' + mc.date : '数据源未提供'));
+    var y1 = safeStats(s, 'pe', '1', st.opts.anchor), pv = pctView(s, 'pe', y1);
+    var pctVal = pv.kind === 'ok' ? fmtPct(pv.pct, 1, false) : pv.kind === 'sparse' ? '样本不足' : '—';
+    var pctNote = pv.kind === 'none' ? '无观测' : 'n=' + pv.n + freqTag(pv.freq);
+    var pctCell = metricCell('pct', 'PE 近1年分位', esc(pctVal), pctNote,
+      (y1 && y1.latestDate ? '截至 PE 观测日 ' + y1.latestDate + '；' : '') +
+      '近1年内实际非空 PE 观测中不高于最新值的占比，n 为样本数；不足 ' + MIN_HIST + ' 个观测或单期不给分位');
+    return '<span class="lc-metrics">' + peCell + mcCell + pctCell + '</span>';
+  }
   function mainLinesHTML() {
     var cards = MAIN_LINES.map(function (m) {
       var s = findByCode(st.indices, m.code);
@@ -188,10 +242,10 @@
         'PE 暂无数据';
       return '<button type="button" class="line-card" data-action="open" data-code="' + esc(s.code) + '" aria-label="查看' + esc(s.name) + '详情">' +
         '<span class="lc-top"><span class="lc-name">' + esc(s.name || m.name) + '</span><span class="lc-code">' + esc(s.code) + '</span></span>' +
-        '<span class="lc-hint">' + esc(m.hint) + '</span>' +
         '<span class="lc-q"><span class="lc-price">' + fmtNum(q.price, 2) + '</span><span class="lc-chg ' + cls(q.chg) + '">' + fmtPct(q.chg) + '</span></span>' +
         '<span class="lc-row"><span>' + (q.date ? esc(q.date) + ' 收盘' : '无收盘数据') + '</span>' +
         '<span class="' + cls(y1 && y1.changePct) + '">近1年 ' + fmtPct(y1 && y1.count > 1 ? y1.changePct : null) + '</span></span>' +
+        lineMetricsHTML(s) +
         '<span class="lc-pe" style="display:block">' + esc(peTxt) + '</span>' + sparkSVG(s) +
         '<span class="lc-go">查看详情 ›</span></button>';
     }).join('');
@@ -378,14 +432,53 @@
       st.overlay = st.overlay.filter(function (c) { return findByCode(st.indices, c); });
       return;
     }
-    var sel = MAIN_LINES.map(function (m) { return m.code; }).filter(function (c) { return findByCode(st.indices, c); });
-    if (!sel.length) sel = st.indices.slice(0, 4).map(function (s) { return s.code; });
+    var pick = function (codes) { return codes.filter(function (c) { return hasPrice(findByCode(st.indices, c)); }); };
+    var sel = pick(OVERLAY_DEFAULT);
+    if (!sel.length) sel = pick(MAIN_LINES.map(function (m) { return m.code; }));
+    if (!sel.length) sel = st.indices.slice(0, 3).map(function (s) { return s.code; });
     st.overlay = sel;
+  }
+  // 叠加候选分组：前四组按 COMPARE_GROUPS（只留有收盘价的），其余指数按本地分类归入“其他 · 分类”
+  function overlayGroups() {
+    var used = dict(), out = [];
+    COMPARE_GROUPS.forEach(function (g, gi) {
+      var list = [];
+      g.codes.forEach(function (c) {
+        var s = findByCode(st.indices, c);
+        if (hasPrice(s) && !used[c]) { used[c] = true; list.push(s); }
+      });
+      out.push({ k: g.k, key: 'g:' + gi, list: list, preset: true });
+    });
+    var extra = dict(), order = [];
+    st.indices.forEach(function (s) {
+      if (used[s.code]) return;
+      var c = s.category || '未分类';
+      if (!extra[c]) { extra[c] = []; order.push(c); }
+      extra[c].push(s);
+    });
+    order.sort(function (a, b) {
+      var ia = CATEGORIES.indexOf(a), ib = CATEGORIES.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    order.forEach(function (c) { out.push({ k: '其他 · ' + c, key: null, list: extra[c], preset: false }); });
+    return out;
+  }
+  function nameOf(code) { var s = findByCode(st.indices, code); return s ? s.name || code : code; }
+  // 加入一只：满额时先移出最早加入的一只，并记下提示
+  function overlayAdd(code) {
+    if (!code || st.overlay.indexOf(code) >= 0 || !findByCode(st.indices, code)) return false;
+    st.ovNotice = '';
+    if (st.overlay.length >= MAX_OVERLAY) {
+      var drop = st.overlay.shift();
+      st.ovNotice = '同时最多 ' + MAX_OVERLAY + ' 只：已移出最早加入的「' + nameOf(drop) + '」，换成「' + nameOf(code) + '」。';
+    }
+    st.overlay.push(code);
+    return true;
   }
   function overlayHTML() {
     initOverlay();
     var head0 = '<div class="card-hd"><h2 id="hOverlay">多指数叠加对比</h2>';
-    var sub = '<p class="cs">统一起点 = 100（所选指数共同有收盘价的首日）· ' + esc(RANGE_LABEL[rangeOf()]) + ' · 最多 ' + MAX_OVERLAY + ' 只，点标签上的 × 移除</p>';
+    var sub = '<p class="cs">统一起点 = 100（所选指数共同有收盘价的首日）· ' + esc(RANGE_LABEL[rangeOf()]) + ' · 最多 ' + MAX_OVERLAY + ' 只，满额后再加入会替换最早加入的一只；点标签上的 × 移除</p>';
     if (!st.indices.length) return '<section class="card" aria-labelledby="hOverlay">' + head0 + '</div>' + sub + emptyBox('暂无数据', '') + '</section>';
     var chips = st.overlay.map(function (c, i) {
       var s = findByCode(st.indices, c);
@@ -393,22 +486,26 @@
         '<button type="button" class="star-btn" style="color:var(--hint)" data-action="ov-remove" data-code="' + esc(c) + '" aria-label="从叠加中移除 ' + esc(s ? s.name : c) + '">×</button></span>';
     }).join('');
     var full = st.overlay.length >= MAX_OVERLAY;
-    var groups = dict(), order = [];
-    st.indices.forEach(function (s) {
-      if (st.overlay.indexOf(s.code) >= 0) return;
-      var c = s.category || '未分类'; if (!groups[c]) { groups[c] = []; order.push(c); } groups[c].push(s);
-    });
-    var opts = '<option value="">' + (full ? '已达 ' + MAX_OVERLAY + ' 只上限' : '+ 添加指数…') + '</option>' + order.map(function (c) {
-      return '<optgroup label="' + esc(c) + '">' + groups[c].map(function (s) { return '<option value="' + esc(s.code) + '">' + esc(s.name + ' ' + s.code) + '</option>'; }).join('') + '</optgroup>';
+    var groups = overlayGroups();
+    var opts = '<option value="">' + (full ? '+ 添加（已满 ' + MAX_OVERLAY + ' 只，将替换最早加入的）' : '+ 添加指数…') + '</option>' + groups.map(function (g) {
+      var rest = g.list.filter(function (s) { return st.overlay.indexOf(s.code) < 0; });
+      if (!rest.length) return '';
+      return '<optgroup label="' + esc(g.k) + '">' + rest.map(function (s) { return '<option value="' + esc(s.code) + '">' + esc(s.name + ' ' + s.code) + '</option>'; }).join('') + '</optgroup>';
     }).join('');
-    var tools = '<div class="tools picker-tools"><label><span class="visually-hidden">添加指数到叠加对比</span><select name="overlayAdd" data-action="ov-add"' + (full ? ' disabled' : '') + '>' + opts + '</select></label>' +
+    var grpBtns = groups.filter(function (g) { return g.preset && g.list.length; }).map(function (g) {
+      return '<button type="button" data-action="ov-preset" data-key="' + esc(g.key) + '" title="' + esc(g.list.map(function (s) { return s.name; }).join('、')) + '">' + esc(g.k) + ' ' + g.list.length + '</button>';
+    }).join('');
+    var tools = '<div class="tools picker-tools"><label><span class="visually-hidden">添加指数到叠加对比</span><select name="overlayAdd" data-action="ov-add">' + opts + '</select></label>' +
       '<span class="seg" role="group" aria-label="快捷组合">' +
+      '<button type="button" data-action="ov-preset" data-key="default">默认三只</button>' +
       '<button type="button" data-action="ov-preset" data-key="main">四大盘</button>' +
       '<button type="button" data-action="ov-preset" data-key="core">核心宽基</button>' +
       '<button type="button" data-action="ov-preset" data-key="fav">我的收藏</button>' +
       '<button type="button" data-action="ov-preset" data-key="clear">清空</button></span></div>';
+    var grpRow = grpBtns ? '<div class="ov-groups"><span class="ov-groups-k">按组整组替换</span><span class="seg" role="group" aria-label="按分组整组替换">' + grpBtns + '</span></div>' : '';
+    var notice = st.ovNotice ? '<p class="ov-notice">' + esc(st.ovNotice) + '</p>' : '';
     return '<h2 class="sec-t">组合视角 <span>谁跑赢、谁和谁同涨同跌</span></h2>' +
-      '<section class="card" aria-labelledby="hOverlay">' + head0 + tools + '</div>' + sub +
+      '<section class="card" aria-labelledby="hOverlay">' + head0 + tools + '</div>' + sub + grpRow + notice +
       '<div id="ovBody"></div>' +
       '<div class="picker" aria-label="已选指数">' + (chips || '<span class="muted small">尚未选择指数。</span>') + '</div></section>' +
       '<section class="card" style="margin-top:12px" aria-labelledby="hCorr"><div class="card-hd"><h2 id="hCorr">相关性矩阵</h2></div>' +
@@ -493,9 +590,15 @@
       '<h2 class="sec-t">横向比较 <span>同一天，谁强谁弱、谁贵谁便宜</span></h2>' +
       '<div id="rankSlot">' + rankHTML() + '</div>' +
       '<div class="cgrid g2 g2-cross" style="margin-top:12px"><div id="heatSlot">' + heatHTML() + '</div>' + crossHTML() + '</div>' +
-      '<div id="ovSlot">' + overlayHTML() + '</div></div>';
+      '<div id="ovSlot">' + overlayHTML() + '</div>' +
+      '<p id="ovLive" class="visually-hidden" role="status" aria-live="polite"></p></div>';
     drawOverlay();
     restoreFocus(focusKey);
+  }
+  // 替换提示写进常驻的 live 区域（叠加区整块重绘不会打断朗读）
+  function announceOverlay() {
+    var live = st.container && st.container.querySelector('#ovLive');
+    if (live) live.textContent = st.ovNotice || '';
   }
   function renderRank(keepFocus) {
     var slot = st.container && st.container.querySelector('#rankSlot');
@@ -569,25 +672,33 @@
       renderAll(true);
     } else if (act === 'ov-remove' && code) {
       st.overlay = st.overlay.filter(function (c) { return c !== code; });
+      st.ovNotice = '';
       renderOverlay(false);
+      announceOverlay();
       var sel = st.container.querySelector('select[data-action="ov-add"]'); if (sel) sel.focus();
     } else if (act === 'ov-preset' && key) {
       var pick = [];
-      if (key === 'main') pick = MAIN_LINES.map(function (m) { return m.code; });
+      if (key === 'default') pick = OVERLAY_DEFAULT.slice();
+      else if (key === 'main') pick = MAIN_LINES.map(function (m) { return m.code; });
       else if (key === 'core') pick = st.indices.filter(function (s) { return s.category === '核心宽基'; }).map(function (s) { return s.code; });
       else if (key === 'fav') pick = (st.opts.favorites || []).slice();
-      pick = pick.filter(function (c) { return findByCode(st.indices, c); }).slice(0, MAX_OVERLAY);
-      st.overlay = pick;
+      else if (key.indexOf('g:') === 0) {
+        var g = COMPARE_GROUPS[+key.slice(2)];
+        pick = g ? g.codes.filter(function (c) { return hasPrice(findByCode(st.indices, c)); }) : [];
+      }
+      pick = pick.filter(function (c) { return findByCode(st.indices, c); });
+      st.ovNotice = pick.length > MAX_OVERLAY ? '同时最多 ' + MAX_OVERLAY + ' 只：只取了前 ' + MAX_OVERLAY + ' 只（共 ' + pick.length + ' 只）。' : '';
+      st.overlay = pick.slice(0, MAX_OVERLAY);
       renderOverlay(true);
+      announceOverlay();
     }
   }
   function handleChange(ev) {
     var t = ev.target;
     if (!t || t.getAttribute('data-action') !== 'ov-add') return;
-    var code = t.value;
-    if (!code || st.overlay.indexOf(code) >= 0 || st.overlay.length >= MAX_OVERLAY) return;
-    st.overlay.push(code);
+    if (!overlayAdd(t.value)) return;
     renderOverlay(false);
+    announceOverlay();
     var sel = st.container.querySelector('select[data-action="ov-add"]');
     if (sel && !sel.disabled) sel.focus();
   }
@@ -601,6 +712,7 @@
     for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) st.opts[k] = o[k];
     st.opts.favorites = Array.isArray(o.favorites) ? o.favorites.slice() : [];
     if (!RANGE_LABEL[st.opts.range]) st.opts.range = DEFAULT_RANGE;
+    st.ovNotice = '';   // 替换提示只在当次操作后显示，重新进入首页时不残留
     st.onClick = handleClick; st.onChange = handleChange;
     container.addEventListener('click', st.onClick);
     container.addEventListener('change', st.onChange);

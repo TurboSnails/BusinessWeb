@@ -4,7 +4,7 @@
 
 ## 预览
 
-- **双击打开**：直接双击 `index.html`（file:// 方式）即可，数据来自同目录的 `data-bundle.js`（约 13 MB，首次加载需 1–2 秒）。
+- **双击打开**：直接双击 `index.html`（file:// 方式）即可，数据来自同目录的 `data-bundle.js`（原格式约 39 MB，首次加载需几秒）。BusinessWeb 发布到站点的那份是无损压缩格式（约 19 MB，由 `bundle-pack.js` 在页面里还原），见 `docs/index-panorama.md`。
 - **本地 HTTP**（开发/验收推荐）：
   ```sh
   cd output/指数全景
@@ -28,10 +28,27 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # 仅首次
 node --test tests/*.cjs                                          # 前端/数学测试
 ```
 
+## 位置全景
+
+打开任一指数，默认进入「位置全景」。统一分位逐项显示最新观测日期、来源及 3 年和 5 年滚动分位。分位走势可切换窗口和指标。四组位置象限使用同日的 3 年滚动分位，可选总时段，悬停或触碰查看该日的两项原始值。总时段可选「自定义」起止日期；可添加最多 6 个时间段，每段一种颜色与点形，段内日期的点在四张图里同时高亮。时间段与总时段选择保存在本浏览器，换指数、刷新都保留，所有指数共用；时间段只在总时段内显示。测试见 `tests/position_view.test.cjs`。
+
+- 滚动计算使用截至数据日最近 10 年内的实际观测。窗口内至少有 20 个观测，且首末相隔至少 45 天。样本不足显示空值。
+- 「价格/PE」使用同日收盘点位除以非零 PE，单位是指数点。每股盈利继续使用数据源单独提供的 EPS。
+- 除「收盘点位」外，各指标页签的主图默认在右轴叠加收盘点位，只画该指标首末观测之间的日期，不参与分位计算。点图例里的「收盘点位（右轴）」可开关，选择在切换页签和指数时保持，浏览器允许时记在本地。悬停时，当日没有观测的线显示截至当日最近一次的值并注明其日期。测试见 `tests/price_overlay.test.cjs`。
+- 腾讯证券日线的换手率按可核实口径接入。深证成指和创业板指的成交额和成交量使用国证指数官方日线；换手率为自算（国证本指数成交量 ÷ 成份股流通股本合计，2019-12-16 起，逐日用成交量恒等式校验，口径与核对见 `reports/cni-turn.md`）。已有原站 EPS 缓存用于补充少数指数的每股盈利。
+- 申万一级行业按消费、医药、科技、金融地产、制造与装备、周期与资源六组展示。收盘点位、成交额、换手率、PE、PB、股息率和流通市值来自申万宏源研究公开日线及分析日报，字段保留各自的实际覆盖。
+- 首页的组合对比默认选择上证指数、沪深300和中证500，可按分组添加至 10 只。第 11 只替换最早加入的一只。
+
 **原站 EPS（original_eps，2026-11-16 新增）**：`eps` 唯一来源为李神奇数据网（lishenqi.vip 指数全景，**计算口径未核实**），单位 元/每股，
 原站 `all` 区间每 5 个交易日取 1 点（周频，非完整日频）。在正常打开的原站页面执行 `providers/original_eps_capture.js`（只读 `PANO_IX.series`）
 得到脱敏 raw `data/providers/original_eps_raw/capture.json`，再 `.venv/bin/python providers/original_eps.py`（不联网）生成
 `data/providers/original_eps.json`。只提供 eps，不替换本地 PE/PB/价格/ROE/股息率；详见 `reports/original-eps-integration.md`。
+
+**成分股自算（constituent_fin，2026-11-21 新增）**：只覆盖 `providers/constituent_fin.py` 中 `TARGETS` 列出的、已核对没有任何公开指数级 ROE 的指数（目前 931719 中证电池）。
+成分与权重取中证官网 `closeweight.xls`，归母净利润取东方财富业绩报表，归母净资产取东方财富 F10 资产负债表；按整体法输出
+`roe`（Σ TTM 归母净利润 / Σ 平均归母净资产，%）和新字段 `np`（成分股 TTM 归母净利润合计，亿元），季频，日期为报告期末对齐交易日。
+**按当前成分股回看历史，存在幸存者偏差**；数据齐全成分股的当前权重合计 < 90% 的报告期不出数。raw 在 `data/providers/constituent_fin_raw/`
+（入库；在线运行时净利润整份重取、净资产只补缺失期）。详情页没有 EPS 时，“估值与盈利”卡改为展示净利润合计、同比与 ROE。
 
 **无人值守刷新（远端/本机通用，不需要 Claude/Orca/MCP）**：`python refresh_runner.py --mode online [--bundle-out <前端 bundle 路径>]`。
 它在 `data/refresh-work/<UTC>/app` 隔离 staging 里依次刷新行情/中证、domestic、supplemental，用 Playwright Chromium
@@ -49,6 +66,25 @@ provider 缓存由各自 owner 生成（`providers/domestic.py`、`providers/sup
 每次成功生成还会写：
 - `data/manifest.json`：模式（full/enrich-only/offline）、是否允许联网、各 provider 状态/拒收字段及原因、逐指数 availability；
 - `reports/round2-coverage.json`：逐指数、逐字段**前后覆盖对比**。before 取 manager 基线 `reports/round2-baseline.json`（并附上一版 bundle 的覆盖），after 是本次 availability（来源、频率、样本数、首末日期、未补原因），`summary` 汇总每个字段补齐/丢失的指数。
+
+## 量能见底观察（中证全指 000985.SH，2026-11-25 新增）
+
+中证全指详情页的“成交热度”卡片里有一个“量能见底观察”子区，按“缩量观察 → 价格企稳 → 放量反弹”三步走。数据只用 bundle 里已有的日线收盘和 amt（亿元），由 `analytics.js` 的 `PanoMath.volumeBottom` 在前端按全部历史逐日计算。刷新数据后信号会自动更新，不新增外部依赖。
+
+图上会标出所有信号日期，并给出 5/20/60 个交易日后的涨跌和最大回撤（按触发日收盘计）及样本数，与“只看缩量”和基准对照。前瞻不足的样本不计入。这是自定义可回测规则，视频原文未核实。精确定义、真实数据结果和限制见 `reports/volume-bottom.md`，测试见 `tests/volume_bottom.test.cjs`。
+
+## 成交额加权趋势（所有 A 股指数，2026-11-25 新增并扩展）
+
+所有 `market === 'A'` 的 A 股指数（当前 30 只，含创业板指、科创50、沪深300、中证全指）的详情页“成交热度”卡片里，都有一张独立折线副图“成交额加权趋势（21 日，近似）”，位于成交额主图之后。港股和美股不显示。
+
+- **算式**：C[t] = amt[t] + 10/11 × C[t−1]，每个连续段首值 C = 11 × amt；等效日均 C/11 等于成交额 EMA(21)。
+- **数据**：每只指数只用自己的 amt（人民币亿元），页面会写明“使用本指数（名称）自己的成交额”。
+- **区间与缺数**：按全部历史递归计算，切换区间不会重置；成交额缺失时图上断开，恢复后按首值重启。
+- **口径**：“近似”只指对原软件的复现，原软件的权重和纵轴倍率未公开。
+- **市场判定**：以 bundle 里的 `market` 字段为准（由 `fetch_data.py` 写入，CSV 合并时继承），不按代码后缀推断。
+- **量能见底观察**：仍只在中证全指显示。
+
+实现在 `PanoMath.amtWeightedTrend`，详见 `reports/amt-weighted-trend.md`，测试见 `tests/amt_trend.test.cjs`。
 
 ## Provider 合并规则
 
@@ -77,7 +113,8 @@ provider 缓存由各自 owner 生成（`providers/domestic.py`、`providers/sup
 | pe | 中证官网 `index-perf` 的 `peg`（官网滚动市盈率） | 倍 | 只用这一个口径。`indicator.xls` 的 PE1/PE2 只存进 `data/store/indicator_*.csv`，**不**和 peg 长历史拼接 |
 | dy | 中证 `indicator.xls` 的“股息率2（计算用股本）D/P2” | % | 官方文件只有近期若干交易日，每次运行累积；样本很少，分位没有长期意义 |
 | componentNum | 中证 `consNumber` 最新值 | 只 | componentDate 是该值的实际日期 |
-| pb / mcap / turn / eps / roe / bps（及港美 pe/dy/amt/volume） | ROUND2 provider（domestic / supplemental 缓存） | 见上 | 按“Provider 合并规则”整列接入；provider 未就绪时为 null。腾讯 K 线里有一列像换手率，但来源没有说明口径，未采用 |
+| turn | 腾讯证券、申万宏源研究或自算 | % | 腾讯只对口径核实的 A 股指数启用日线换手率。申万一级行业使用官方分析日报。深证成指、创业板指的腾讯换手是综指口径，改为自算（`providers/cni_turn.py`，见 `reports/cni-turn.md`） |
+| pb / mcap / eps / roe / bps（及港美 pe/dy/amt/volume） | 国内及跨境 provider 缓存，或申万官方日报 | 见上 | 按“Provider 合并规则”整列接入。EPS 的原站缓存见上文 |
 
 **日期独立**：中证数据通常比腾讯晚约 2 个交易日。每只指数的 `coverage.<字段>.last` 是该字段的实际最新日期，前端应显示字段自己的日期，不能当作同一天。
 
@@ -104,6 +141,10 @@ code,name,category,date,price,chg,pe,pb,dy,mcap,amt,turn,eps,roe,bps,volume
 - **pe / pb 整列替换**：只要 CSV 为某个代码提供了任一非空 pe（或 pb），该指数的这一列就整列换成 CSV 的观测，原来源（如中证 peg）该列其余日期全部清空，来源改标“用户导入CSV，未经核验”。这是为了避免跨口径估值拼接。CSV 没给 pe/pb 时原列不受影响。
 - 其他字段（price/chg/dy/mcap/amt/turn/eps/roe/bps/volume）按日期合并：导入的非空值覆盖同日值，空单元格保留原值，新日期追加。
 
+## 2026-12-05 合入本地版：共 103 只
+
+网站版 63 只（含 27 只行业/主题与 ETF 目录、成分股净利润等）合入本地版新增的 40 只：9 只宽基（000010/000009/399004/399005/399106/399330/000002/000003/399101）与 31 只申万一级行业（`providers/industry_sw.py`）；同时带入位置全景、国证成交额/成交量（399001/399006）、腾讯换手率、量能见底与成交额加权趋势、详情主图叠加收盘点位（右轴）。这 40 只的相关 ETF 还没有核实，详情页显示「ETF 目录尚未收录本指数」，不说“没有找到”。
+
 ## 2026-11-16 扩展：新增 27 只行业/主题指数（共 63 只）
 
 清单在 `fetch_data.INDICES`（代码/全称/基日均核对中证官网 `index-basic-info`），详见 `reports/new-index-expansion.md`。
@@ -114,7 +155,7 @@ code,name,category,date,price,chg,pe,pb,dy,mcap,amt,turn,eps,roe,bps,volume
 - **初始化不刷新旧指数**：`providers/domestic.py --missing-only`（已有 raw 的接口不联网）、`providers/supplemental.py --only <codes>`
   （只为所列指数下载，不写 `_last_online.json`）；旧 36 只的 provider 条目原样保留。中证收盘 ≤0 的无效行整行丢弃。
 
-## 当前覆盖（2026-11-15 第三轮：domestic 107 项 + supplemental 41 项）
+## 历史覆盖记录（2026-11-15 第三轮：domestic 107 项 + supplemental 41 项）
 
 > 本节是 2026-11-15 扩容前的历史快照（当时 36 只）。现在的指数数量与字段覆盖以 `data-bundle.js` 和 `reports/refresh/last-refresh.md` 为准；页面侧栏、榜单按数据包动态统计。相关 ETF 目录见 `etf-catalog.js` 与 `docs/index-panorama.md`「ETF 目录」。
 

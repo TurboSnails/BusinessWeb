@@ -303,6 +303,27 @@ h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 700; }
 .line-card svg { width: 100%; height: 30px; margin-top: 6px; display: block; }
 .line-card .lc-go { display: block; margin-top: auto; padding-top: 4px; font-size: 11px; color: var(--brand2); font-weight: 600; }
 .line-card.missing { cursor: default; background: var(--card2); border-style: dashed; }
+/* 主线卡三行指标：浅底面板，行间虚线；标签在左，数值+观测日期在右，窄时整组换行 */
+.line-card .lc-metrics {
+  display: flex; flex-direction: column; margin-top: 8px; padding: 1px 8px;
+  background: var(--card2); border: 1px solid var(--line2); border-radius: 8px;
+}
+.line-card .lc-m { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 6px; padding: 4px 0; min-width: 0; }
+.line-card .lc-m + .lc-m { border-top: 1px dashed var(--line); }
+.line-card .lc-mk { font-size: 10.5px; color: var(--mut); white-space: nowrap; }
+.line-card .lc-mvd { margin-left: auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 5px; }
+.line-card .lc-mv { font-size: 12.5px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.line-card .lc-mv small { font-size: 10px; font-weight: 500; color: var(--hint); margin-left: 1px; }
+.line-card .lc-md { font-size: 10px; color: var(--hint); font-variant-numeric: tabular-nums; }
+
+/* 首页标题旁的数据日期徽标：分段描边（标签 | 日期 | 时效） */
+.date-badge {
+  display: inline-flex; align-items: stretch; border: 1px solid var(--goldline); border-radius: 6px; overflow: hidden;
+  font-size: 11px; line-height: 1.7; white-space: nowrap; background: #fff;
+}
+.date-badge .db-k { padding: 0 6px; color: var(--goldtx); background: var(--goldbg); border-right: 1px solid var(--goldline); }
+.date-badge b { padding: 0 7px; color: var(--goldtx); font-weight: 700; font-variant-numeric: tabular-nums; }
+.date-badge .db-s { padding: 0 6px; color: var(--mut); border-left: 1px dashed var(--goldline); }
 
 /* ---------- 表格 ---------- */
 .table-wrap { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -374,6 +395,13 @@ table.grid.compact th, table.grid.compact td { padding: 7px 6px; }
 }
 .chart { width: 100%; height: 300px; }
 .chart-meta { font-size: 11px; color: var(--hint); margin: 6px 0 0; }
+/* 叠加：按组整组替换 + 满额替换提示 */
+.ov-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 2px 0 8px; }
+.ov-groups-k { font-size: 11px; color: var(--hint); }
+.ov-notice {
+  margin: 0 0 8px; padding: 6px 10px; font-size: 11.5px; color: var(--goldtx);
+  background: var(--goldbg); border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0;
+}
 
 /* ---------- 相关性矩阵 ---------- */
 table.corr { border-collapse: separate; border-spacing: 3px; font-size: 10.5px; width: 100%; }

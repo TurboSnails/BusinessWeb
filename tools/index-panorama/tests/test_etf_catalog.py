@@ -22,7 +22,12 @@ class CatalogFiles(unittest.TestCase):
         # 键必须与数据包代码原样一致：原 36 只来自 fetch_data.INDICES
         import fetch_data
         local = {m["code"] for m in fetch_data.INDICES}
-        self.assertTrue(local <= set(self.cat["indices"]), local - set(self.cat["indices"]))
+        self.assertTrue(set(self.cat["indices"]) <= local, set(self.cat["indices"]) - local)
+        # 2026-12-05 合入的 40 只尚未核实 ETF：页面显示“目录尚未收录”，不说“没有找到”
+        pending = {m["code"] for m in fetch_data.INDICES if m.get("sw")} | {
+            "000010.SH", "000009.SH", "399004.SZ", "399005.SZ", "399106.SZ", "399330.SZ", "000002.SH", "000003.SH", "399101.SZ"}
+        self.assertEqual(len(pending), 40)
+        self.assertEqual(local - set(self.cat["indices"]), pending)
         self.assertEqual(set(self.cat["indices"]), set(E.TARGETS))
 
     def test_000994_has_no_direct_product(self):
