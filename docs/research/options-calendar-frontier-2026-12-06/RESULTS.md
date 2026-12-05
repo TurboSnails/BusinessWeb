@@ -1,6 +1,6 @@
 # L-133 结果：期权、情绪、日历效应与恐慌事件族前沿复查
 
-按冻结预注册 `SPEC.md`（提交 **1cf75afcf**，计算任何收益之前）计算。偏离只有 CLARIFY-1（探索 X3 的 CBOE 拼接改用 L-091 冻结函数，只影响探索）。主实现 `run.py` → `results.json`；第二实现 `replicate.py`（只用 numpy / 标准库，不 import `run.py` 或 `modules.py`，自己读 MSCI 缓存、TB3MS、FOMC 日期、Ken French 日度、v2.2 档位，自己写引擎）→ `replication.json`：确认候选全部判定数字、两个 R3 p 值、探索 X5 / X6 / X8 共 32 项，最大差 2.1e-14。
+按冻结预注册 `SPEC.md`（提交 **1dd3b4b83**，计算任何收益之前）计算。偏离只有 CLARIFY-1（探索 X3 的 CBOE 拼接改用 L-091 冻结函数，只影响探索）。主实现 `run.py` → `results.json`；第二实现 `replicate.py`（只用 numpy / 标准库，不 import `run.py` 或 `modules.py`，自己读 MSCI 缓存、TB3MS、FOMC 日期、Ken French 日度、v2.2 档位，自己写引擎）→ `replication.json`：确认候选全部判定数字、两个 R3 p 值、探索 X5 / X6 / X8 共 32 项，最大差 2.1e-14。
 
 ## 先回答：有没有比对照更好的写法？属于进攻还是防守？
 

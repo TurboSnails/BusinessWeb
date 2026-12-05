@@ -46,6 +46,7 @@ import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
+import OptionsCalendarFrontierStudy from '../features/strategy-lab/OptionsCalendarFrontierStudy'
 import CnSelectFrontierStudy from '../features/strategy-lab/CnSelectFrontierStudy'
 import EtfHkCrossFrontierStudy from '../features/strategy-lab/EtfHkCrossFrontierStudy'
 import CnTimingFrontierStudy from '../features/strategy-lab/CnTimingFrontierStudy'
@@ -183,6 +184,7 @@ const studyComponents = {
   'lab-vol-confirm': VolConfirmStudy,
   'lab-calendar-us': CalendarUsStudy,
   'lab-sell-in-may-intl': SellInMayIntlStudy,
+  'lab-options-calendar-frontier': OptionsCalendarFrontierStudy,
   'lab-strategy-optimize': StrategyOptimizeStudy,
   'lab-factor-sleeve-us': FactorSleeveUsStudy,
   'lab-defensive-sleeve': DefensiveSleeveStudy,
