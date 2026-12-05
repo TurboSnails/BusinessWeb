@@ -48,7 +48,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add public/data/master-holdings.json data-raw/masters-13f/cusip-map.json
+          git add public/data/master-holdings.json data-raw/masters-13f/cusip-map.json data-raw/masters-13f/sic-map.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
