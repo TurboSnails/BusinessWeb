@@ -1,0 +1,44 @@
+name: Record L-138 turbulence + managed futures forward
+
+# L-138 前推记录（docs/research/turbulence-mf-forward-2026-12-06/SPEC.md）：L-132 探索格 X4
+# 「现行 v2.2（不借钱）+ 金融湍流时股票减半、减下来的仓位放管理期货」。
+# 每月初读上月末 9 只 SPDR 板块 ETF 的湍流读数与 macro-posture.json 里上月末的正式档位，结算上月 X4、现行、
+# C2（减半放现金）与持有 SPY 的月收益，写入 public/data/turbulence-mf-forward/l138.json。
+# 月末数据或正式档位未齐时脚本什么都不写、正常退出，下一次再试。
+# 每月 1–15 日 UTC 23:45（北京时间次日 07:45；宏观快照 22:30 定档之后、纽约收盘之后）跑一次，
+# 2–16 日 UTC 14:00（北京时间 22:00）重试；只追加，已写入的读数或月度收益被改写时脚本退出码 2 → 工作流失败。
+on:
+  schedule:
+    - cron: '45 23 1-15 * *'
+    - cron: '0 14 2-16 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-publish
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Record turbulence reading, posture and monthly returns
+        run: node scripts/turbulence-mf-forward-record.mjs
+      - name: Commit if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/turbulence-mf-forward/l138.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(turbulence-mf-forward): L-138 前推记录 $(date -u +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh

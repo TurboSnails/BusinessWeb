@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "yahoo-chart",
+      "url": "https://query2.finance.yahoo.com/v8/finance/chart/",
+      "fetchedAt": "2026-12-06T05:30:00.000Z"
+    },
+    {
+      "id": "macro-posture",
+      "url": "data/macro-posture.json",
+      "fetchedAt": null
+    }
+  ],
+  "asOf": "2026-12-06",
+  "generatedAt": "2026-12-06T05:30:00.000Z",
+  "frequency": "monthly",
+  "expectedLagDays": 45,
+  "calendar": "days",
+  "units": {
+    "readings[].d": "马氏距离平方 / 9（金融湍流读数）",
+    "readings[].threshold": "同上（截至当月全部读数的 80% 分位）",
+    "months[]": "收益均为小数（ratio）"
+  },
+  "currency": null,
+  "status": "complete",
+  "ledger": "L-138",
+  "since": "2027-01",
+  "startReading": "2026-12",
+  "rule": "收益月 t 用 t−1 月末实际公布的 v2.2 档位定股票比例 w（不借钱）；t−1 月末 9 只 SPDR 板块 ETF 的月收益相对过去 120 个月的马氏距离进入截至当月全部读数的最高 20%（金融湍流）时，股票减半为 w/2，减下来的 w/2 放管理期货（DBMF / KMLM 各半），现金 1 − w 放 BIL；不湍流时 SPY w、BIL 1 − w。对照：现行 B（SPY w、BIL 1 − w）；另报 C2（湍流时减下来的放现金）与持有 SPY。套间成本 0.05% × 换手，持有 SPY 不扣。",
+  "sources": "板块 ETF（XLB XLE XLF XLI XLK XLP XLU XLV XLY）、SPY、DBMF、KMLM、BIL：Yahoo 复权收盘（每月最后一个交易日）；档位：public/data/macro-posture.json 前推记录的月末正式定档。",
+  "latest": null,
+  "readings": [],
+  "months": [],
+  "summary": {
+    "months": 0,
+    "c": 1,
+    "turbulentMonths": 0,
+    "stats": {
+      "X4": {
+        "cum": 0,
+        "cagr": null,
+        "mdd": 0,
+        "sharpe": null
+      },
+      "B": {
+        "cum": 0,
+        "cagr": null,
+        "mdd": 0,
+        "sharpe": null
+      },
+      "C2": {
+        "cum": 0,
+        "cagr": null,
+        "mdd": 0,
+        "sharpe": null
+      },
+      "H": {
+        "cum": 0,
+        "cagr": null,
+        "mdd": 0,
+        "sharpe": null
+      },
+      "Bs": {
+        "cum": 0,
+        "cagr": null,
+        "mdd": 0,
+        "sharpe": null
+      }
+    },
+    "progress": {
+      "months": 0,
+      "first": 36,
+      "final": 60
+    },
+    "judgement": {
+      "verdict": "accumulating",
+      "first": null,
+      "final": null
+    }
+  }
+}
