@@ -1,0 +1,304 @@
+{
+  "study": "L-127",
+  "spec_commit": "127a6947b4eb14ef2b2a0296aac7f0ae9287e122",
+  "status": "cancelled",
+  "returns_calculated": false,
+  "cancellation_reason": "仅 1 个候选区域通过数据质量门槛，少于 SPEC 要求的 4 个；不得计算任何收益。",
+  "series_quality": {
+    "candidate_regions.europe.min_vol": {
+      "code": "700361",
+      "sha256": "e90c37ad966a586f480ce918bba486efb7cc337d9ce6b5c3d95e27e6f2f0b099",
+      "n": 299,
+      "first": "2001-12",
+      "last": "2026-10",
+      "missing_months": 12,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": [
+        "missing_months_gt_3"
+      ]
+    },
+    "candidate_regions.europe.parent": {
+      "code": "990500",
+      "sha256": "1e1655541a23447bc4ae1bab15a07e7045af3adde5e7cd8a3ba491dbb611bfce",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "candidate_regions.europe.quality": {
+      "code": "702790",
+      "sha256": "8d72dfaf95e36c9ef516878ff04910c9b1340c1b23e86d0a40e3146071228497",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "candidate_regions.japan.min_vol": {
+      "code": "704139",
+      "sha256": "d720ed0d15af47b2c7c0862cc8a4a3207f8c257f040c1160fafd8cc163ebd0be",
+      "n": 305,
+      "first": "2001-06",
+      "last": "2026-10",
+      "missing_months": 6,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": [
+        "missing_months_gt_3"
+      ]
+    },
+    "candidate_regions.japan.parent": {
+      "code": "939200",
+      "sha256": "ad5c08dff93c4e18fbdc7fb617a9760b0598b8e0ba115a61f3e10aaed67ebdd9",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "candidate_regions.japan.quality": {
+      "code": "145817",
+      "sha256": "4054499af7643bf644e529c9d8e4008c28d926553d5f3240da890c817cab915c",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "candidate_regions.pacific_ex_japan.min_vol": {
+      "code": "712863",
+      "sha256": "c21679406877e5406f50fd854a2bdd62ee6b0391a001213a492afa1e0df11ca7",
+      "n": 305,
+      "first": "2001-06",
+      "last": "2026-10",
+      "missing_months": 6,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": [
+        "missing_months_gt_3"
+      ]
+    },
+    "candidate_regions.pacific_ex_japan.parent": {
+      "code": "991400",
+      "sha256": "c92ed4245265406c0e02494d8f215cb3eb3bd234507c5f05f7e5cf18cacc5b5a",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "candidate_regions.pacific_ex_japan.quality": {
+      "code": "712423",
+      "sha256": "6a3480300c58803462083de8d701e1dbc7c752c446b109760bd5de71a23c046b",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "candidate_regions.canada.min_vol": {
+      "code": "702326",
+      "sha256": "ef2c56c86447f207275b70e9e57fac8d73baeb6f3c0f8cd263441779ba485921",
+      "n": 305,
+      "first": "2001-06",
+      "last": "2026-10",
+      "missing_months": 6,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": [
+        "missing_months_gt_3"
+      ]
+    },
+    "candidate_regions.canada.parent": {
+      "code": "912400",
+      "sha256": "38f90994779b99dae59320901f56c2e47ae58052b0dd7e4a7e17f8e31b0c0427",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "candidate_regions.canada.quality": {
+      "code": "145816",
+      "sha256": "937fb6694c56afecd0b44b9ff43a0e750f684345e033c72464a056506708f407",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "candidate_regions.emerging_markets.min_vol": {
+      "code": "700333",
+      "sha256": "6daeacfe2a4767fa863d0c89f44d67dd4c5284245676d95dc734a2fc16fe2324",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "candidate_regions.emerging_markets.parent": {
+      "code": "891800",
+      "sha256": "f43f7049ac5ad6511ef80c855d0d0c97864c0ebddb989c52883b15ffde125197",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "candidate_regions.emerging_markets.quality": {
+      "code": "702788",
+      "sha256": "5276f1630a8f792645e141c74931d1932a2a230b9e91cbec718fa7696278f923",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "report_items.eafe.min_vol": {
+      "code": "700332",
+      "sha256": "f1cb00ac5a444a15fcb3ec73e60cec6036796b0fe55552c5a50d3a341278c886",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "report_items.eafe.parent": {
+      "code": "990300",
+      "sha256": "51d7408aea2e9f1a7f15f10c32ab8826264f03be0072903a593313f1e2dab871",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    },
+    "report_items.world_ex_usa.min_vol": {
+      "code": "701713",
+      "sha256": "9e12d74f7cc710ec1f5acf995e011a859d9763edc4c89a79d6218641ae420dc3",
+      "n": 305,
+      "first": "2001-06",
+      "last": "2026-10",
+      "missing_months": 6,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": [
+        "missing_months_gt_3"
+      ]
+    },
+    "report_items.world_ex_usa.parent": {
+      "code": "991000",
+      "sha256": "7e1ffbb262b5b492fc21d7be5a7da60f4c21d5b1e34d2d249222cd4b4fab2fa8",
+      "n": 311,
+      "first": "2000-12",
+      "last": "2026-10",
+      "missing_months": 0,
+      "nonpositive": 0,
+      "max_identical_run_months": 1,
+      "failures": []
+    }
+  },
+  "fred": {
+    "sha256": "276cea746442ecdea400333337901c0c566676a3b8e1626db2f6700ab2932f91",
+    "n": 1115,
+    "first": "1934-01",
+    "last": "2026-11",
+    "missing_required_months": []
+  },
+  "quality_gate": {
+    "minimum_regions": 4,
+    "eligible_regions": [
+      "emerging_markets"
+    ],
+    "eligible_count": 1,
+    "excluded_regions": [
+      {
+        "key": "europe",
+        "name": "欧洲",
+        "series_failures": {
+          "min_vol": [
+            "missing_months_gt_3"
+          ]
+        }
+      },
+      {
+        "key": "japan",
+        "name": "日本",
+        "series_failures": {
+          "min_vol": [
+            "missing_months_gt_3"
+          ]
+        }
+      },
+      {
+        "key": "pacific_ex_japan",
+        "name": "太平洋（除日本）",
+        "series_failures": {
+          "min_vol": [
+            "missing_months_gt_3"
+          ]
+        }
+      },
+      {
+        "key": "canada",
+        "name": "加拿大",
+        "series_failures": {
+          "min_vol": [
+            "missing_months_gt_3"
+          ]
+        }
+      }
+    ],
+    "cancelled": true
+  },
+  "performance": null,
+  "conclusions": {
+    "C1": "not_tested_research_cancelled",
+    "C2": "not_tested_research_cancelled"
+  },
+  "explorations": {
+    "E1": "not_calculated_research_cancelled",
+    "E2": "not_calculated_research_cancelled",
+    "E3": "not_calculated_research_cancelled"
+  },
+  "clarifications": [
+    "CLARIFY-1.md"
+  ],
+  "replication": {
+    "scalar_values_compared": 189,
+    "numeric_values_compared": 79,
+    "max_absolute_error": 0.0,
+    "mismatches": [],
+    "implementation": "独立 NumPy 原始点位与质量门槛复算；未导入 run.py",
+    "tolerance": 1e-09,
+    "passed": true,
+    "returns_calculated": false
+  }
+}
