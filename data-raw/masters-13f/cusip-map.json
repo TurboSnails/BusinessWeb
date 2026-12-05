@@ -94,6 +94,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "116794207": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "117043109": {
     "ticker": "BC",
     "exchCode": "US",
@@ -346,6 +351,11 @@
   },
   "152006102": {
     "ticker": "CGAU",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "153527106": {
+    "ticker": "CENT",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -1179,6 +1189,11 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "316092840": {
+    "ticker": "FDVV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "316773100": {
     "ticker": "FITB",
     "exchCode": "US",
@@ -1684,6 +1699,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "422806208": {
+    "ticker": "HEI.A",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "423452101": {
     "ticker": "HP",
     "exchCode": "US",
@@ -2019,8 +2039,43 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "464286822": {
+    "ticker": "EWW",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287150": {
+    "ticker": "ITOT",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287168": {
+    "ticker": "DVY",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "464287200": {
     "ticker": "IVV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287234": {
+    "ticker": "EEM",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287242": {
+    "ticker": "LQD",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287309": {
+    "ticker": "IVW",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287390": {
+    "ticker": "ILF",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -2029,8 +2084,43 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "464287440": {
+    "ticker": "IEF",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287499": {
+    "ticker": "IWR",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287515": {
+    "ticker": "IGV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "464287523": {
     "ticker": "SOXX",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287549": {
+    "ticker": "IGM",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287556": {
+    "ticker": "IBB",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287598": {
+    "ticker": "IWD",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287614": {
+    "ticker": "IWF",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -2039,8 +2129,73 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "464287663": {
+    "ticker": "IUSV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287671": {
+    "ticker": "IUSG",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287689": {
+    "ticker": "IWV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287713": {
+    "ticker": "IYZ",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287739": {
+    "ticker": "IYR",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287762": {
+    "ticker": "IYH",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287788": {
+    "ticker": "IYF",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287796": {
+    "ticker": "IYE",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464287804": {
+    "ticker": "IJR",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464288257": {
+    "ticker": "ACWI",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464288273": {
+    "ticker": "SCZ",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464288372": {
+    "ticker": "IGF",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "464288414": {
     "ticker": "MUB",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464288513": {
+    "ticker": "HYG",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -2056,6 +2211,21 @@
   },
   "464288661": {
     "ticker": "IEI",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464288752": {
+    "ticker": "ITB",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464288760": {
+    "ticker": "ITA",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "464288810": {
+    "ticker": "IHI",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -2354,6 +2524,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "526057302": {
+    "ticker": "LEN.B",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "526107107": {
     "ticker": "LII",
     "exchCode": "US",
@@ -2368,6 +2543,11 @@
     "ticker": null,
     "exchCode": null,
     "securityType": null
+  },
+  "530909100": {
+    "ticker": "LLYVA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "530909308": {
     "ticker": "LLYVK",
@@ -2391,6 +2571,11 @@
   },
   "532257805": {
     "ticker": "LPTH",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "532275104": {
+    "ticker": "LWLG",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -2734,6 +2919,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "601137102": {
+    "ticker": "MRP",
+    "exchCode": "US",
+    "securityType": "REIT"
+  },
   "602496101": {
     "ticker": "MDXG",
     "exchCode": "US",
@@ -3059,6 +3249,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "668771116": {
+    "ticker": "GENVR",
+    "exchCode": "US",
+    "securityType": "Right"
+  },
   "670002401": {
     "ticker": "NVAX",
     "exchCode": "US",
@@ -3174,6 +3369,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "682680103": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "683344105": {
     "ticker": "ONTO",
     "exchCode": "US",
@@ -3185,6 +3385,11 @@
     "securityType": "Common Stock"
   },
   "683712129": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
+  "683712137": {
     "ticker": null,
     "exchCode": null,
     "securityType": null
@@ -3366,6 +3571,11 @@
   },
   "714046109": {
     "ticker": "RVTY",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "714266103": {
+    "ticker": "PPTA",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -3834,8 +4044,33 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "808524102": {
+    "ticker": "SCHB",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "808524300": {
+    "ticker": "SCHG",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "808524409": {
     "ticker": "SCHV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "808524763": {
+    "ticker": "FNDA",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "808524847": {
+    "ticker": "SCHH",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "808524854": {
+    "ticker": "SCHR",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -3941,6 +4176,11 @@
   },
   "825704109": {
     "ticker": "SIBN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "826599102": {
+    "ticker": "SGML",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -4079,6 +4319,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "852066208": {
+    "ticker": "SII",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "852234103": {
     "ticker": "XYZ",
     "exchCode": "US",
@@ -4156,6 +4401,11 @@
   },
   "863667101": {
     "ticker": "SYK",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "864159108": {
+    "ticker": "RGR",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -4504,6 +4754,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "904311206": {
+    "ticker": "UA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "904677200": {
     "ticker": "UFI",
     "exchCode": "US",
@@ -4659,6 +4914,16 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "921910709": {
+    "ticker": "EDV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "921910816": {
+    "ticker": "MGK",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "921910840": {
     "ticker": "MGV",
     "exchCode": "US",
@@ -4679,6 +4944,11 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "922042874": {
+    "ticker": "VGK",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "922280102": {
     "ticker": "VRNS",
     "exchCode": "US",
@@ -4696,6 +4966,31 @@
   },
   "922908363": {
     "ticker": "VOO",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "922908512": {
+    "ticker": "VOE",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "922908611": {
+    "ticker": "VBR",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "922908629": {
+    "ticker": "VO",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "922908744": {
+    "ticker": "VTV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "922908751": {
+    "ticker": "VB",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -4893,6 +5188,11 @@
     "ticker": "WHR",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "963320205": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
   },
   "969457100": {
     "ticker": "WMB",
@@ -5599,6 +5899,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "02079K602": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "02081G201": {
     "ticker": "ATEC",
     "exchCode": "US",
@@ -5679,6 +5984,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "023586506": {
+    "ticker": "UHAL.B",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "023608102": {
     "ticker": "AEE",
     "exchCode": "US",
@@ -5714,8 +6024,23 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "025072604": {
+    "ticker": "AVEM",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "025072703": {
+    "ticker": "AVDE",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "025072802": {
     "ticker": "AVDV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "025072885": {
+    "ticker": "AVUS",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -5783,6 +6108,11 @@
     "ticker": "CRMTQ",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "03064D108": {
+    "ticker": "COLD",
+    "exchCode": "US",
+    "securityType": "REIT"
   },
   "03071H100": {
     "ticker": "AMSF",
@@ -6589,6 +6919,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "075896159": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "077454106": {
     "ticker": "BDC",
     "exchCode": "US",
@@ -6779,6 +7114,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "09261X102": {
+    "ticker": "BXSL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "09263B207": {
     "ticker": "BKSY",
     "exchCode": "US",
@@ -6786,6 +7126,11 @@
   },
   "09290C103": {
     "ticker": "DYNF",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "09290C780": {
+    "ticker": "BAI",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -7699,6 +8044,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "25380B102": {
+    "ticker": "DGXX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "25400Q105": {
     "ticker": "DJT",
     "exchCode": "US",
@@ -7733,6 +8083,11 @@
     "ticker": "DFAE",
     "exchCode": "US",
     "securityType": "ETP"
+  },
+  "25434V500": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
   },
   "25459W862": {
     "ticker": "SPXL",
@@ -8419,6 +8774,16 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "33733E302": {
+    "ticker": "FDN",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "33733E807": {
+    "ticker": "FCG",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "33734H106": {
     "ticker": "FVD",
     "exchCode": "US",
@@ -8526,6 +8891,11 @@
   },
   "35137L105": {
     "ticker": "FOXA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "35137L204": {
+    "ticker": "FOX",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -8640,6 +9010,11 @@
     "securityType": "Common Stock"
   },
   "36467WAE9": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
+  "36467WAG4": {
     "ticker": null,
     "exchCode": null,
     "securityType": null
@@ -8916,6 +9291,11 @@
   },
   "42704L104": {
     "ticker": "HRI",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "42727J102": {
+    "ticker": "HRTG",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -9244,6 +9624,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "46137V233": {
+    "ticker": "XLG",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "46137V241": {
     "ticker": "SPHQ",
     "exchCode": "US",
@@ -9264,6 +9649,21 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "46138E354": {
+    "ticker": "SPLV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "46138E362": {
+    "ticker": "SPHD",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "46138E628": {
+    "ticker": "KBWB",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "46138G508": {
     "ticker": "BKLN",
     "exchCode": "US",
@@ -9271,6 +9671,11 @@
   },
   "46138G615": {
     "ticker": "SOXQ",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "46140H106": {
+    "ticker": "DBA",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -9319,6 +9724,11 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "46429B309": {
+    "ticker": "EIDO",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "46429B598": {
     "ticker": "INDA",
     "exchCode": "US",
@@ -9329,6 +9739,11 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "46429B689": {
+    "ticker": "EFAV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "46429B697": {
     "ticker": "USMV",
     "exchCode": "US",
@@ -9336,6 +9751,16 @@
   },
   "46432F339": {
     "ticker": "QUAL",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "46432F388": {
+    "ticker": "VLUE",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "46432F396": {
+    "ticker": "MTUM",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -9418,6 +9843,16 @@
     "ticker": "JPM",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "46641Q134": {
+    "ticker": "JIRE",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "46641Q332": {
+    "ticker": "JEPI",
+    "exchCode": "US",
+    "securityType": "ETP"
   },
   "46641Q761": {
     "ticker": "JQUA",
@@ -10376,6 +10811,11 @@
   },
   "64361Q101": {
     "ticker": "VNOM",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "64428N109": {
+    "ticker": "NUAI",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -11449,6 +11889,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "76029N106": {
+    "ticker": "REPL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "76118Y104": {
     "ticker": "REZI",
     "exchCode": "US",
@@ -11634,13 +12079,38 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "78464A409": {
+    "ticker": "SPYG",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "78464A474": {
     "ticker": "SPSB",
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "78464A664": {
+    "ticker": "SPTL",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "78464A672": {
     "ticker": "SPTI",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "78464A698": {
+    "ticker": "KRE",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "78464A763": {
+    "ticker": "SDY",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "78464A789": {
+    "ticker": "KIE",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -11808,6 +12278,51 @@
     "ticker": "PRKS",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "81369Y100": {
+    "ticker": "XLB",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "81369Y209": {
+    "ticker": "XLV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "81369Y308": {
+    "ticker": "XLP",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "81369Y407": {
+    "ticker": "XLY",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "81369Y506": {
+    "ticker": "XLE",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "81369Y605": {
+    "ticker": "XLF",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "81369Y803": {
+    "ticker": "XLK",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "81369Y852": {
+    "ticker": "XLC",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "81369Y860": {
+    "ticker": "XLRE",
+    "exchCode": "US",
+    "securityType": "ETP"
   },
   "81369Y886": {
     "ticker": "XLU",
@@ -12474,6 +12989,11 @@
     "exchCode": null,
     "securityType": null
   },
+  "88166A102": {
+    "ticker": "CORN",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "88224Q107": {
     "ticker": "TXCP",
     "exchCode": "US",
@@ -12639,13 +13159,48 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "90138A103": {
+    "ticker": "VNET",
+    "exchCode": "US",
+    "securityType": "ADR"
+  },
   "90138F102": {
     "ticker": "TWLO",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "90139K100": {
+    "ticker": "QLTY",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "90139K308": {
+    "ticker": "QLTI",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "90139K407": {
+    "ticker": "GMOI",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "90139K506": {
+    "ticker": "INVG",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "90139K605": {
+    "ticker": "GMOV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "90139K860": {
     "ticker": "DRES",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "90139K886": {
+    "ticker": "GMOC",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -12844,8 +13399,28 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "92189F106": {
+    "ticker": "GDX",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "92189F643": {
+    "ticker": "MOAT",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "92189F676": {
     "ticker": "SMH",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "92189F692": {
+    "ticker": "PPH",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "92189F791": {
+    "ticker": "GDXJ",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -12854,8 +13429,38 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "92204A207": {
+    "ticker": "VDC",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "92204A405": {
+    "ticker": "VFH",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "92204A504": {
+    "ticker": "VHT",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "92204A702": {
+    "ticker": "VGT",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "92204A876": {
+    "ticker": "VPU",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "92204A884": {
     "ticker": "VOX",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "92206C102": {
+    "ticker": "VGSH",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -12866,6 +13471,16 @@
   },
   "92206C714": {
     "ticker": "VONV",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "92206C813": {
+    "ticker": "VCLT",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
+  "92206C847": {
+    "ticker": "VGLT",
     "exchCode": "US",
     "securityType": "ETP"
   },
@@ -12893,6 +13508,11 @@
     "ticker": "VEL",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "92276F100": {
+    "ticker": "VTR",
+    "exchCode": "US",
+    "securityType": "REIT"
   },
   "92333F101": {
     "ticker": "VG",
@@ -12974,6 +13594,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "92557A101": {
+    "ticker": "DSP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "92645B103": {
     "ticker": "VCTR",
     "exchCode": "US",
@@ -13029,6 +13654,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "92840H400": {
+    "ticker": "VTGN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "92840M102": {
     "ticker": "VST",
     "exchCode": "US",
@@ -13058,6 +13688,11 @@
     "ticker": "VOD",
     "exchCode": "US",
     "securityType": "ADR"
+  },
+  "92859G608": {
+    "ticker": "VZLA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "92892B103": {
     "ticker": "VOYG",
@@ -13408,6 +14043,11 @@
     "ticker": "APMC",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "G0344N131": {
+    "ticker": "APMCR",
+    "exchCode": "US",
+    "securityType": "Right"
   },
   "G03456103": {
     "ticker": "AMAC",
@@ -13889,6 +14529,11 @@
     "exchCode": "US",
     "securityType": "Unit"
   },
+  "G65163100": {
+    "ticker": "JOBY",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "G65431127": {
     "ticker": "NE",
     "exchCode": "US",
@@ -13924,6 +14569,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "G66903124": {
+    "ticker": "OCAC-R",
+    "exchCode": "US",
+    "securityType": "Right"
+  },
   "G6700G107": {
     "ticker": "NVT",
     "exchCode": "US",
@@ -13949,10 +14599,20 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "G6956D113": {
+    "ticker": "PECER",
+    "exchCode": "US",
+    "securityType": "Right"
+  },
   "G69822107": {
     "ticker": "PLCI",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "G69822115": {
+    "ticker": "PLCIR",
+    "exchCode": "US",
+    "securityType": "Right"
   },
   "G72800108": {
     "ticker": "PRTA",
@@ -13993,6 +14653,11 @@
     "ticker": "KRSP",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "G7553X114": {
+    "ticker": "KRSP/WS",
+    "exchCode": "US",
+    "securityType": "Warrant"
   },
   "G76279101": {
     "ticker": "ROIV",
@@ -14109,6 +14774,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "G9001E102": {
+    "ticker": "LILA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "G9001E128": {
     "ticker": "LILAK",
     "exchCode": "US",
@@ -14121,6 +14791,11 @@
   },
   "G9108L173": {
     "ticker": "TEN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "G9376R209": {
+    "ticker": "VIVO",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -14158,6 +14833,11 @@
     "ticker": "WENC",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "G9600E115": {
+    "ticker": "WENC-R",
+    "exchCode": "US",
+    "securityType": "Right"
   },
   "G9600F104": {
     "ticker": "VGNT",
@@ -14311,6 +14991,16 @@
   },
   "M0740A108": {
     "ticker": "DRTS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "M1R95N100": {
+    "ticker": "ARBE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "M2029K104": {
+    "ticker": "BIRK",
     "exchCode": "US",
     "securityType": "Common Stock"
   },

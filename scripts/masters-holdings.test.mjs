@@ -11,7 +11,7 @@ const proposed = { ...current, form: '13F-HR/A', accessionNumber: '0001536411-26
 const prior = { ...current, accessionNumber: '0001536411-26-000003', reportDate: '2026-06-30', filingDate: '2026-08-14' }
 const columns = rows => Object.fromEntries(Object.keys(current).map(key => [key, rows.map(row => row[key])]))
 
-function fakeNet({ failCik, previous, cusipMap = {}, amendmentType, previousFiling = prior, newest = current } = {}) {
+function fakeNet({ failCik, previous, cusipMap = {}, amendmentType, previousFiling = prior, newest = current, confidential = {} } = {}) {
   const figiRequested = []
   const fetched = []
   return {
@@ -32,7 +32,10 @@ function fakeNet({ failCik, previous, cusipMap = {}, amendmentType, previousFili
     async fetchText(url) {
       fetched.push(url)
       if (url.includes('/xslForm13F_X02/')) return '<html>EDGAR rendered view</html>'
-      if (url.endsWith('primary_doc.xml')) return `<n:amendmentType>${amendmentType}</n:amendmentType>`
+      if (url.endsWith('primary_doc.xml')) {
+        const omitted = confidential[url.includes('26000003') ? 'prior' : 'current'] ?? false
+        return `<n:amendmentType>${amendmentType}</n:amendmentType><n:summaryPage><n:isConfidentialOmitted>${omitted}</n:isConfidentialOmitted></n:summaryPage>`
+      }
       return read(url.includes('26000001') ? 'infotable-2026q3.xml' : 'infotable-2026q2.xml')
     },
     async postJson(url, jobs) {
@@ -67,10 +70,18 @@ test('buildPayload 产出两期对比、日期与映射', async () => {
 
 test('单人抓取失败时保留旧数据并标 error', async () => {
   const { payload: oldFile } = await buildPayload(fakeNet())
-  const { payload } = await buildPayload(fakeNet({ failCik: '1536411', previous: oldFile }))
+  const failing = fakeNet({ failCik: '1536411', previous: oldFile })
+  failing.now = new Date('2026-12-06T00:00:00Z')
+  const { payload } = await buildPayload(failing)
   const d = druck(payload)
   assert.equal(d.status, 'error')
   assert.equal(d.period, druck(oldFile).period)
+  assert.equal(d.checkStatus, 'failed')
+  assert.equal(d.checkedAt, '2026-12-05T00:00:00.000Z')
+  const waiting = payload.masters.find(master => master.slug === 'dalio')
+  assert.equal(waiting.status, 'no-filing')
+  assert.equal(waiting.checkStatus, 'ok')
+  assert.equal(waiting.checkedAt, '2026-12-06T00:00:00.000Z')
   assert.deepEqual(d.holdings, druck(oldFile).holdings)
 })
 
@@ -92,6 +103,8 @@ test('跳季时停止连续计数且不推断加仓或清仓', async () => {
   const d = druck(payload)
   assert.equal(d.holdings[0].quartersHeld, 1)
   assert.equal(d.holdings[0].action, 'hold')
+  assert.equal(d.holdings[0].compared, false)
+  assert.equal(d.holdings[0].prevOptions, undefined)
   assert.deepEqual(d.exits, [])
 })
 
@@ -207,4 +220,56 @@ test('信息表附件超时可从同一申报的完整原件还原', async () =>
   assert.equal(druck(payload).status, 'ok')
   assert.equal(druck(payload).totalValue, 180)
   assert.equal(druck(payload).holdings[0].quartersHeld, 2)
+})
+
+
+test('公开表有保密省略时不比较仓位，也不把缺席当清仓', async () => {
+  for (const quarter of ['current', 'prior']) {
+    const { payload } = await buildPayload(fakeNet({ confidential: { [quarter]: true } }))
+    const d = druck(payload)
+    assert.equal(d.confidentialOmitted, quarter === 'current')
+    assert.ok(d.holdings.every(row => row.compared === false && row.action === 'hold' && row.prevOptions === undefined))
+    assert.deepEqual(d.exits, [])
+  }
+})
+
+test('携带同发行人的类别代码和已消失的上季期权行', async () => {
+  const net = fakeNet({ cusipMap: {
+    '02079K305': { ticker: 'GOOGL', exchCode: 'US', securityType: 'Common Stock' },
+    '02079K107': { ticker: 'GOOG', exchCode: 'US', securityType: 'Common Stock' },
+  } })
+  const { fetchText } = net
+  net.fetchText = async url => {
+    if (!url.includes('26000003') || !url.endsWith('table.xml')) return fetchText(url)
+    const put = read('infotable-2026q3.xml').match(/<n:infoTable>(?:(?!<n:infoTable>)[\s\S])*?<n:putCall>Put<\/n:putCall>[\s\S]*?<\/n:infoTable>/)[0]
+      .replace('ZZZZZZ001', 'YYYYYY001')
+    return (await fetchText(url)).replace('</n:informationTable>', put + '</n:informationTable>')
+  }
+  const { payload } = await buildPayload(net)
+  const d = druck(payload)
+  assert.equal(d.holdings[0].ticker, 'GOOGL')
+  assert.deepEqual(d.holdings[0].tickers, ['GOOGL', 'GOOG'])
+  assert.equal(d.holdings[0].compared, true)
+  assert.deepEqual(d.holdings[0].prevOptions, [])
+  const expired = d.holdings.find(row => row.key === 'YYYYYY')
+  assert.deepEqual(expired?.prevOptions, [{ putCall: 'Put', value: 500 }])
+  assert.deepEqual(expired.options, [])
+  assert.equal(expired.shares, 0)
+})
+
+test('保留未经核实的低价组合金额并写入核验提示', async () => {
+  const net = fakeNet()
+  const { fetchText } = net
+  const warnings = []
+  net.warn = warning => warnings.push(warning)
+  net.fetchText = async url => {
+    const xml = await fetchText(url)
+    return url.includes('26000001') && url.endsWith('table.xml')
+      ? xml.replace(/<n:value>\d+<\/n:value>/g, '<n:value>1</n:value>')
+      : xml
+  }
+  const { payload } = await buildPayload(net)
+  assert.equal(druck(payload).totalValue, 4)
+  assert.equal(druck(payload).valueUnitNote, '金额单位疑似千美元，待核')
+  assert.ok(warnings.includes('0001536411-26-000001：金额单位疑似千美元，待核'))
 })

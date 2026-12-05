@@ -122,7 +122,7 @@ PEP最新Q3、官方事件日历、8项ETF费用／规则及纳指QQQ持仓代�
 | 手动补指数 Forward PE | `npm run index:fpe -- <key> <value> <YYYY-MM>`；批量用 `index:fpe-import` | 先取得有日期有口径的源；空序列不都属于过期，部分指数本来没有免费序列 |
 | 导入指数 PE 历史 | `npm run index:ref-import -- <key> <csv> "<来源>" [trailing]` | 区分滚动 PE 与 Forward PE，不混成同一历史序列 |
 | 每日分析 | `npm run daily-analysis:update` | 北京时间 15:15 后且实际行情日为当天才落盘；历史补档见 [说明](daily-analysis.md) |
-| 大师 13F 季度持仓 | `node scripts/masters-holdings.mjs` | `public/data/master-holdings.json`，每季 UTC 06:00 在 2/5/8/11 月的 16 日和 21 日各检查一次，工作流 `masters-holdings.yml` |
+| 大师 13F 季度持仓 | `node scripts/masters-holdings.mjs` | `public/data/master-holdings.json`，2/5/8/11 月每日 UTC 06:00 检查日历，只在 SEC 顺延后截止日的第 2、7 天抓取，手动触发可随时抓取，工作流 `masters-holdings.yml` |
 | 国家队个股与 ETF | `npm run national-team:update` | 个股可 `--rebuild` 离线重建；ETF `--deep` 扩大历史扫描，不能保证源会返回更新报告 |
 | 未来趋势旧排序输入 | `FT_WORK=/private/tmp/businessweb-ft-YYYYMMDD npm run future-trends:picks` | 用新的空工作目录，避免海外 `us.json` 被永久复用；这不是当前研究索引的完整更新入口 |
 | 未来趋势当前研究 | `scripts/fetch-future-trends-review.py` → 公司取证／模型复核 → `scripts/generate-future-trends-review.py` | 目前目录、研究日期及部分输入写死 10-09；先建立新日期目录并调整采集／生成配置。不能直接重跑后宣称全量已更新 |

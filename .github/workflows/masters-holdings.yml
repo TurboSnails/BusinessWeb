@@ -1,9 +1,9 @@
 name: Update master holdings
 
-# 13F 季度申报窗口，第二次补取延迟公开的申报。
+# 申报月每日检查，按顺延后的截止日放行两次抓取。
 on:
   schedule:
-    - cron: '0 6 16,21 2,5,8,11 *'
+    - cron: '0 6 * 2,5,8,11 *'
   workflow_dispatch:
 
 permissions:
@@ -27,11 +27,24 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      - name: Check SEC reporting calendar
+        id: calendar
+        shell: bash
+        run: |
+          set -euo pipefail
+          should_run=true
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            should_run=$(node scripts/masters-holdings.mjs --schedule-check)
+          fi
+          echo "run=${should_run}" >> "$GITHUB_OUTPUT"
       - name: Test 13F holdings builder
+        if: steps.calendar.outputs.run == 'true'
         run: node --test scripts/lib/masters-13f.test.mjs scripts/lib/thirteenf-calendar.test.mjs scripts/masters-holdings.test.mjs
       - name: Refresh SEC 13F holdings
+        if: steps.calendar.outputs.run == 'true'
         run: node scripts/masters-holdings.mjs
       - name: Publish 13F holdings changes
+        if: steps.calendar.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -44,6 +57,7 @@ jobs:
           bash scripts/git-push-retry.sh
       # GITHUB_TOKEN 的数据推送不会触发 Pages 的 push 工作流。
       - name: Deploy GitHub Pages
+        if: steps.calendar.outputs.run == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run pages.yml --ref main

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { filingDeadline, nextPeriodEnd, usFederalHolidays } from './thirteenf-calendar.mjs'
+import { filingDeadline, isScheduledRefreshDate, nextPeriodEnd, usFederalHolidays } from './thirteenf-calendar.mjs'
 
 test('截止日顺延', () => {
   assert.equal(filingDeadline('2026-09-30'), '2026-11-16')
@@ -19,4 +19,14 @@ test('联邦固定日期假日包含跨年的补休日', () => {
   assert.ok(usFederalHolidays(2027).has('2027-07-05'))
   assert.ok(usFederalHolidays(2027).has('2027-06-18'))
   assert.ok(usFederalHolidays(2026).has('2026-11-26'))
+})
+
+
+test('允许 2027 年 2 月和 5 月顺延后的截止日加 2 天或 7 天', () => {
+  for (const day of ['2027-02-18', '2027-02-23', '2027-05-19', '2027-05-24']) {
+    assert.equal(isScheduledRefreshDate(new Date(day + 'T06:00:00Z')), true, day)
+  }
+  for (const day of ['2027-02-16', '2027-02-17', '2027-02-21', '2027-02-24', '2027-05-16', '2027-05-18', '2027-05-21', '2027-05-25', '2027-06-19']) {
+    assert.equal(isScheduledRefreshDate(new Date(day + 'T06:00:00Z')), false, day)
+  }
 })

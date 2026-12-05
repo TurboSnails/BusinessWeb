@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import { DECEASED, MASTERS_13F, NOTICE_REPORTERS } from './lib/masters-13f-config.mjs'
-import { aggregate, diffPositions, parseInfoTable, quartersHeld, readXmlField, valueMultiplier } from './lib/masters-13f.mjs'
-import { filingDeadline, nextPeriodEnd } from './lib/thirteenf-calendar.mjs'
+import { aggregate, diffPositions, filingValuation, parseInfoTable, quartersHeld, readConfidentialOmitted, readXmlField } from './lib/masters-13f.mjs'
+import { filingDeadline, isScheduledRefreshDate, nextPeriodEnd } from './lib/thirteenf-calendar.mjs'
 
 const SUBMISSIONS = 'https://data.sec.gov/submissions/'
 const ARCHIVES = 'https://www.sec.gov/Archives/edgar/data/'
@@ -47,7 +47,7 @@ async function selectFiling(filings, cik, fetchText) {
     if (filing.form === '13F-NT') continue
     if (filing.form === '13F-HR') return filing
     const primary = await fetchText(filingBase(cik, filing.accession) + filing.primaryDocument)
-    if (readXmlField(primary, 'amendmentType') === 'RESTATEMENT') return filing
+    if (readXmlField(primary, 'amendmentType') === 'RESTATEMENT') return { ...filing, primary }
   }
   return null
 }
@@ -111,7 +111,7 @@ async function listFilings(cik, today, fetchJson) {
   return periods
 }
 
-async function followNotice(notice, master, period, loadReporter, fetchJson, fetchText) {
+async function followNotice(notice, master, period, loadReporter, fetchJson, fetchText, warn) {
   const config = NOTICE_REPORTERS[master.slug]
   if (!config || !notice) return null
   const primary = await fetchText(filingBase(master.cik, notice.accession) + notice.primaryDocument)
@@ -121,18 +121,20 @@ async function followNotice(notice, master, period, loadReporter, fetchJson, fet
   const reporters = config.reporters.filter(reporter => reporterNumbers.has(reporter.fileNumber))
   const filings = []
   const rows = []
-  let usedThousands = false
+  const valueNotes = new Set()
+  const confidentialFlags = []
   for (const reporter of reporters) {
     const reportPeriods = await loadReporter(reporter.cik)
     const filing = await selectFiling(reportPeriods.get(period) ?? [], reporter.cik, fetchText)
     if (!filing) throw new Error(`EDGAR 未找到 ${reporter.name} 的 ${period} 持仓申报`)
     const base = filingBase(reporter.cik, filing.accession)
-    const cover = await fetchText(base + filing.primaryDocument)
+    const cover = filing.primary ?? await fetchText(base + filing.primaryDocument)
     const sequence = includedManagerSequence(cover, config.fileNumber)
     if (!sequence) throw new Error(`EDGAR 在 ${reporter.name} 未核实 ${master.name} 的申报范围`)
     const filingRows = await loadFilingRows(reporter.cik, filing, fetchJson, fetchText)
-    const multiplier = valueMultiplier(filingRows, period)
-    usedThousands ||= multiplier === 1000
+    const { multiplier, note } = reportedValuation(filingRows, filing, warn)
+    if (note) valueNotes.add(note)
+    confidentialFlags.push(readConfidentialOmitted(cover))
     for (const row of filingRows) {
       if (row.managers?.includes(sequence)) rows.push({ ...row, value: row.value * multiplier })
     }
@@ -140,10 +142,18 @@ async function followNotice(notice, master, period, loadReporter, fetchJson, fet
   }
   if (!filings.length) return null
   const filing = filings.toSorted((a, b) => b.filedAt.localeCompare(a.filedAt) || b.accession.localeCompare(a.accession))[0]
-  return { filing, positions: aggregate(rows, period, 1), usedThousands, note: config.note }
+  const confidentialOmitted = confidentialFlags.includes(true) ? true : confidentialFlags.every(flag => flag === false) ? false : undefined
+  const valueUnitNote = [...valueNotes].sort().join('。')
+  return { filing, positions: aggregate(rows), confidentialOmitted, valueUnitNote, note: config.note }
 }
 
-async function loadMaster(master, today, fetchJson, fetchText) {
+function reportedValuation(rows, filing, warn) {
+  const result = filingValuation(rows, filing)
+  if (result.multiplier === 1 && result.note) warn(`${filing.accession}：${result.note}`)
+  return result
+}
+
+async function loadMaster(master, today, fetchJson, fetchText, warn) {
   const periods = await listFilings(master.cik, today, fetchJson)
   const reporterFilings = new Map()
   const loadReporter = cik => {
@@ -159,11 +169,12 @@ async function loadMaster(master, today, fetchJson, fetchText) {
     let result
     if (filing) {
       const rows = await loadFilingRows(master.cik, filing, fetchJson, fetchText)
-      const multiplier = valueMultiplier(rows, period)
-      result = { filing: { ...filing, cik: master.cik }, positions: aggregate(rows, period, multiplier), usedThousands: multiplier === 1000 }
+      const { multiplier, note: valueUnitNote } = reportedValuation(rows, filing, warn)
+      const cover = history.length < 2 ? filing.primary ?? await fetchText(filingBase(master.cik, filing.accession) + filing.primaryDocument) : ''
+      result = { filing: { ...filing, cik: master.cik }, positions: aggregate(rows, multiplier), confidentialOmitted: readConfidentialOmitted(cover), valueUnitNote }
     } else {
       const notice = forms.filter(form => form.form === '13F-NT').toSorted((a, b) => b.filedAt.localeCompare(a.filedAt))[0]
-      result = await followNotice(notice, master, period, loadReporter, fetchJson, fetchText)
+      result = await followNotice(notice, master, period, loadReporter, fetchJson, fetchText, warn)
     }
     if (!result) continue
     if (!current) current = { ...result.filing, period }
@@ -173,15 +184,23 @@ async function loadMaster(master, today, fetchJson, fetchText) {
 
   const { period, filedAt, accession } = current
   const nextPeriod = nextPeriodEnd(period)
-  const { positions, usedThousands, note } = history[0]
+  const { positions, confidentialOmitted, valueUnitNote, note } = history[0]
   const prior = history[1]
-  const { actions, exits } = diffPositions(prior?.period === previousPeriodEnd(period) ? prior.positions : null, positions)
+  const compared = prior?.period === previousPeriodEnd(period) && !confidentialOmitted && !prior.confidentialOmitted
+  const priorPositions = compared ? prior.positions : null
+  const priorByKey = new Map(priorPositions?.map(position => [position.key, position]))
+  const currentKeys = new Set(positions.map(position => position.key))
+  const closedOptionRows = (priorPositions ?? []).filter(position => position.options.length && !currentKeys.has(position.key))
+    .map(({ key, cusip, issuer }) => ({ key, cusip, issuer, value: 0, weight: 0, shares: 0, options: [] }))
+  const visibleRows = [...positions, ...closedOptionRows]
+  const { actions, exits } = diffPositions(priorPositions, visibleRows)
   const byPeriod = new Map(history.map(item => [item.period, item.positions]))
   const quarterPositions = Array.from({ length: HISTORY_QUARTERS }, (_, index) => byPeriod.get(previousPeriodEnd(period, index)) ?? [])
-  const holdings = positions
+  const holdings = visibleRows
     .toSorted((a, b) => b.value - a.value || a.key.localeCompare(b.key))
-    .map(({ key, cusip, issuer, value, weight, shares, options, other }) => ({
-      key, cusip, issuer, value, weight, shares, options, ...(other && { other }),
+    .map(({ key, cusip, issuer, value, weight, shares, options, other, classCusips }) => ({
+      key, cusip, issuer, value, weight, shares, options, classCusips, ...(other && { other }),
+      compared, ...(compared && { prevOptions: priorByKey.get(key)?.options ?? [] }),
       action: actions[key].kind, sharesChangePct: actions[key].sharesChangePct,
       quartersHeld: quartersHeld(quarterPositions, key),
     }))
@@ -190,7 +209,8 @@ async function loadMaster(master, today, fetchJson, fetchText) {
     edgarUrl: `${filingBase(current.cik, accession)}${accession}-index.html`,
     ...(note && { note }),
     nextPeriod, nextDeadline: filingDeadline(nextPeriod),
-    ...(usedThousands && { valueUnitNote: '申报以千美元填报，已换算' }),
+    ...(valueUnitNote && { valueUnitNote }),
+    ...(confidentialOmitted !== undefined && { confidentialOmitted }),
     totalValue: holdings.reduce((sum, row) => sum + row.value, 0),
     holdings, exits,
   }
@@ -245,20 +265,23 @@ export async function buildPayload({ fetchJson, fetchText, postJson, now, cusipM
   const cache = Object.fromEntries(Object.entries(cusipMap).map(([cusip, mapping]) => [cusip, normalizeMapping(mapping)]))
   const masters = await Promise.all(MASTERS_13F.map(async master => {
     try {
-      return await loadMaster(master, today, fetchJson, fetchText) ?? blankEntry(master)
+      const entry = await loadMaster(master, today, fetchJson, fetchText, warn) ?? blankEntry(master)
+      return { ...entry, checkedAt, checkStatus: 'ok' }
     } catch (error) {
       const old = previous?.masters.find(entry => entry.slug === master.slug)
       warn(`${master.name}：${error.message}`)
-      return { ...blankEntry(master), ...old, ...master, status: 'error', error: '未能读取本次 SEC 申报' }
+      return { ...blankEntry(master), ...old, ...master, status: 'error', checkStatus: 'failed', error: '未能读取本次 SEC 申报' }
     }
   }))
   const needsMapping = masters.filter(entry => entry.status === 'ok').flatMap(entry => [...entry.holdings, ...entry.exits])
 
-  await mapCusips(needsMapping, cache, postJson, warn)
+  await mapCusips(needsMapping.flatMap(row => [row, ...(row.classCusips ?? []).map(cusip => ({ cusip }))]), cache, postJson, warn)
   for (const master of masters.filter(entry => entry.status === 'ok')) {
-    master.holdings = master.holdings.map(row => {
+    master.holdings = master.holdings.map(({ classCusips = [], ...row }) => {
       const { ticker, exchCode } = cache[row.cusip] ?? UNMAPPED
-      return { ...row, ticker, exchCode }
+      const orderedCusips = classCusips.length ? [row.cusip, ...classCusips.filter(cusip => cusip !== row.cusip)] : []
+      const tickers = [...new Set(orderedCusips.map(cusip => cache[cusip]?.ticker).filter(Boolean))]
+      return { ...row, ticker, exchCode, tickers }
     })
     master.exits = master.exits.map(({ key, cusip, issuer, weight }) => ({
       key, issuer, ticker: cache[cusip]?.ticker ?? null, prevWeight: weight,
@@ -305,6 +328,11 @@ async function request(url, init, waitForTurn) {
 }
 
 export async function main(args = process.argv.slice(2)) {
+  const now = new Date()
+  if (args.includes('--schedule-check')) {
+    console.log(isScheduledRefreshDate(now))
+    return
+  }
   const dataset = fileURLToPath(new URL('../public/data/master-holdings.json', import.meta.url))
   const mapFile = fileURLToPath(new URL('../data-raw/masters-13f/cusip-map.json', import.meta.url))
   const previous = readJson(dataset, null)
@@ -313,7 +341,7 @@ export async function main(args = process.argv.slice(2)) {
   const waitForFigi = throttle(2450)
   const sec = url => request(url, { headers: { 'User-Agent': USER_AGENT } }, waitForSec)
   const { payload, cusipMap: updatedMap } = await buildPayload({
-    now: new Date(), cusipMap, previous, warn: console.warn,
+    now, cusipMap, previous, warn: console.warn,
     fetchJson: async url => (await sec(url)).json(),
     fetchText: async url => (await sec(url)).text(),
     postJson: async (url, jobs) => (await request(url, {
@@ -322,14 +350,6 @@ export async function main(args = process.argv.slice(2)) {
       body: JSON.stringify(jobs),
     }, waitForFigi)).json(),
   })
-
-  // Persist the first check after a deadline even if the filer has not reported.
-  // This distinguishes a checked but missing filing from a refresh that never ran.
-  const crossedDeadline = payload.masters.some(({ status, nextDeadline }) =>
-    status === 'ok' && nextDeadline && previous?.checkedAt?.slice(0, 10) <= nextDeadline && nextDeadline < payload.checkedAt.slice(0, 10))
-  if (previous && !crossedDeadline && isDeepStrictEqual(previous.masters, payload.masters) && isDeepStrictEqual(previous.deceased, payload.deceased)) {
-    payload.checkedAt = previous.checkedAt
-  }
 
   console.table(payload.masters.map(({ slug, status, period, filedAt, holdings }) => ({ slug, status, period, filedAt, holdings: holdings.length })))
   if (args.includes('--dry-run')) return

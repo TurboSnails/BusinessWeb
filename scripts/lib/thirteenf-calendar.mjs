@@ -48,3 +48,11 @@ export function filingDeadline(period) {
   }
   return iso(date)
 }
+
+export function isScheduledRefreshDate(date) {
+  const month = date.getUTCMonth()
+  if (![1, 4, 7, 10].includes(month)) return false
+  const period = iso(utc(date.getUTCFullYear(), month - 1, 0))
+  const deadline = Date.parse(filingDeadline(period))
+  return [2, 7].some(days => iso(new Date(deadline + days * DAY)) === iso(date))
+}

@@ -1,3 +1,5 @@
+import { THOUSAND_DOLLAR_ACCESSIONS } from './masters-13f-config.mjs'
+
 const XML_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }
 
 export function readXmlField(xml, localName) {
@@ -39,17 +41,30 @@ export function parseInfoTable(xml) {
   })
 }
 
-export function valueMultiplier(rows, period) {
-  if (period <= '2022-12-31') return 1000
+export function filingValuation(rows, { filedAt, accession }) {
+  if (filedAt < '2023-01-03' || THOUSAND_DOLLAR_ACCESSIONS.has(accession)) {
+    return { multiplier: 1000, note: '申报以千美元填报，已换算' }
+  }
   const prices = rows.filter(row => row.amountType === 'SH' && !row.putCall && row.shares > 0)
     .map(row => row.value / row.shares).sort((a, b) => a - b)
-  if (!prices.length) return 1
-  const middle = Math.floor(prices.length / 2)
-  const median = prices.length % 2 ? prices[middle] : (prices[middle - 1] + prices[middle]) / 2
-  return median < 1 ? 1000 : 1
+  if (prices.length) {
+    const middle = Math.floor(prices.length / 2)
+    const median = prices.length % 2 ? prices[middle] : (prices[middle - 1] + prices[middle]) / 2
+    if (median < 1) return { multiplier: 1, note: '金额单位疑似千美元，待核' }
+  }
+  return { multiplier: 1 }
 }
 
-export function aggregate(rows, period, multiplier = valueMultiplier(rows, period)) {
+export function readConfidentialOmitted(primary) {
+  const summary = readXmlField(primary, 'summaryPage')
+  if (!summary) return undefined
+  const text = readXmlField(summary, 'isConfidentialOmitted') ?? readXmlField(summary, 'confidentialOmitted')
+  if (/^(true|1|yes)$/i.test(text)) return true
+  if (/^(false|0|no)$/i.test(text)) return false
+  return undefined
+}
+
+export function aggregate(rows, multiplier = 1) {
   const groups = new Map()
   for (const { cusip, issuer, value, shares, putCall, amountType } of rows) {
     const key = cusip.slice(0, 6)
@@ -76,7 +91,10 @@ export function aggregate(rows, period, multiplier = valueMultiplier(rows, perio
     }
     classValues.set(cusip, classValue)
   }
-  const positions = Array.from(groups.values(), group => group.position)
+  const positions = Array.from(groups.values(), ({ position, classValues }) => {
+    if (classValues.size) position.classCusips = [...classValues.keys()]
+    return position
+  })
   const total = positions.reduce((sum, position) => sum + position.value, 0)
   for (const position of positions) position.weight = total ? position.value / total : 0
   return positions

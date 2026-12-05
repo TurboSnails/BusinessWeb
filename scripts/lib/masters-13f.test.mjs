@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { aggregate, diffPositions, parseInfoTable, quartersHeld } from './masters-13f.mjs'
+import { aggregate, diffPositions, filingValuation, parseInfoTable, quartersHeld } from './masters-13f.mjs'
 
 const read = name => readFileSync(new URL(`../fixtures/masters-13f/${name}`, import.meta.url), 'utf8')
-const positions = (quarter, period) => aggregate(parseInfoTable(read(`infotable-${quarter}.xml`)), period)
+const positions = quarter => aggregate(parseInfoTable(read(`infotable-${quarter}.xml`)))
 
 test('parseInfoTable 读出 CUSIP、金额、股数与期权标记', () => {
   const rows = parseInfoTable(read('infotable-2026q3.xml'))
@@ -16,7 +16,7 @@ test('parseInfoTable 读出 CUSIP、金额、股数与期权标记', () => {
 })
 
 test('aggregate 合并同发行人两类股、期权不计占比', () => {
-  const pos = positions('2026q3', '2026-09-30')
+  const pos = positions('2026q3')
   assert.equal(pos.filter(p => p.key === '02079K').length, 1)
   assert.equal(pos.find(p => p.key === '02079K').shares, 15)
   assert.ok(Math.abs(pos.reduce((sum, p) => sum + p.weight, 0) - 1) < 1e-9)
@@ -25,15 +25,18 @@ test('aggregate 合并同发行人两类股、期权不计占比', () => {
   })
 })
 
-test('2022Q4 及以前的金额按千美元换算', () => {
-  assert.equal(positions('2021q3-thousands', '2021-09-30')[0].value, 1234 * 1000)
-  assert.equal(positions('2021q3-thousands', '2022-12-31')[0].value, 1234 * 1000)
-  assert.equal(positions('2021q3-thousands', '2023-03-31')[0].value, 1234)
+test('金额单位依据申报日期及版本，伯克希尔 2022Q4 原件已按美元填报', () => {
+  const rows = parseInfoTable(read('berkshire-2022q4-aapl.xml'))
+  const { multiplier } = filingValuation(rows, { filedAt: '2023-02-14', accession: '0000950123-23-002585' })
+  assert.equal(aggregate(rows, multiplier)[0].value, 116_305_043_218)
+  const oldRows = parseInfoTable(read('infotable-2021q3-thousands.xml'))
+  assert.equal(filingValuation(oldRows, { filedAt: '2023-01-02' }).multiplier, 1000)
+  assert.equal(filingValuation(oldRows, { filedAt: '2023-01-03' }).multiplier, 1)
 })
 
 test('diffPositions 分出新进、加仓、减仓、持平与清仓', () => {
-  const previous = positions('2026q2', '2026-06-30')
-  const current = positions('2026q3', '2026-09-30')
+  const previous = positions('2026q2')
+  const current = positions('2026q3')
   const [a, b, c] = current
   const q3 = [
     a, b, { ...c, shares: 99.2 }, { ...a, key: 'AAAAAA' },
@@ -49,19 +52,23 @@ test('diffPositions 分出新进、加仓、减仓、持平与清仓', () => {
 })
 
 test('quartersHeld 遇到缺席即停止', () => {
-  const [a, , , option] = positions('2026q3', '2026-09-30')
+  const [a, , , option] = positions('2026q3')
   assert.equal(quartersHeld([[a], [a], [], [a]], a.key), 2)
   assert.equal(quartersHeld([[option]], option.key), 0)
 })
 
 
-test('申报单位只用有股数的 SH 非期权行推断，并换算整个申报', () => {
+test('低价组合只警告，核实的 Duquesne 例外才换算整个申报', () => {
   const rows = [
     { cusip: 'STOCK1001', issuer: 'Stock', value: 60, shares: 1000, amountType: 'SH', putCall: null },
     { cusip: 'STOCK1001', issuer: 'Stock', value: 1000, shares: 1, amountType: 'SH', putCall: 'Put' },
     { cusip: 'BONDS1001', issuer: 'Bonds', value: 55, shares: 1, amountType: 'PRN', putCall: null },
   ]
-  const [stock, bond] = aggregate(rows, '2026-09-30')
+  const unverified = filingValuation(rows, { filedAt: '2026-11-16' })
+  assert.deepEqual(unverified, { multiplier: 1, note: '金额单位疑似千美元，待核' })
+  assert.equal(aggregate(rows, unverified.multiplier)[0].value, 60)
+  const verified = filingValuation(rows, { filedAt: '2026-11-16', accession: '0001536411-26-000011' })
+  const [stock, bond] = aggregate(rows, verified.multiplier)
   assert.equal(stock.value, 60_000)
   assert.equal(stock.options[0].value, 1_000_000)
   assert.deepEqual(bond.other, [{ kind: 'PRN', cusip: 'BONDS1001', value: 55_000, principal: 1 }])
@@ -75,5 +82,5 @@ test('隐含股价中位数恰为一美元时保留申报金额', () => {
     { cusip: 'STOCK1001', issuer: 'Stock', value: 1, shares: 2, amountType: 'SH', putCall: null },
     { cusip: 'STOCK2001', issuer: 'Other', value: 3, shares: 2, amountType: 'SH', putCall: null },
   ]
-  assert.deepEqual(aggregate(rows, '2026-09-30').map(row => row.value), [1, 3])
+  assert.deepEqual(filingValuation(rows, { filedAt: '2026-11-16' }), { multiplier: 1 })
 })
