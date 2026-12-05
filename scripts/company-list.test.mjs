@@ -13,7 +13,7 @@ test('为每个市场写出有效载荷，不带详情字段，且远小于全�
     assert.equal(stats.files, LIST_MARKETS.length)
     for (const market of LIST_MARKETS) {
       const payload = JSON.parse(fs.readFileSync(path.join(tmp, listRelativePath(market)), 'utf8'))
-      assert.equal(payload.schemaVersion, 2)
+      assert.equal(payload.schemaVersion, 3)
       assert.equal(payload.market, market)
       assert.ok(payload.companies.length > 0)
       for (const c of payload.companies) {

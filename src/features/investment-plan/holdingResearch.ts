@@ -1,8 +1,10 @@
 // 「仓位控制建议」要用的公司研究数据：研究页三情景里的悲观 / 基准情景价、现价（marketRefresh），以及林奇分类。
 // 作者持仓都是美股：情景从美股公司库（标普500 等，market=us）和纳指100 手工页（ndx）里找；
 // 林奇分类经 lynchFor → researchKeysOf 查（RKLB 在 ndx:，SOFI 在 adr:），与公司详情页同一规则。
-// 走公司库的共享读取器（会话缓存、失败不缓存）；读失败时该项为空，页面显示「没有可用情景」。
-import { loadCompanies, loadLynch, lynchFor, type Company, type Market } from '../../data/companies'
+// 读公司库精简列表 data/list/{market}.json（情景名称与价格、行情锚点都在里面，约为全量的几分之一；列表不可用时自动回退全量），
+// 会话缓存、失败不缓存；读失败时该项为空，页面显示「没有可用情景」。
+import { loadCompanyListResult, loadLynch, lynchFor, type Market } from '../../data/companies'
+import type { ListCompany as Company } from '../../data/companyList'
 
 export type HoldingScenario = {
   market: Market
@@ -47,8 +49,8 @@ const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFi
 
 export async function loadHoldingResearch(codes: readonly string[]): Promise<Record<string, HoldingResearch>> {
   const [us, ndx, lynch] = await Promise.all([
-    loadCompanies('us').catch(() => [] as Company[]),
-    loadCompanies('ndx').catch(() => [] as Company[]),
+    loadCompanyListResult('us').then(r => r.list, () => [] as Company[]),
+    loadCompanyListResult('ndx').then(r => r.list, () => [] as Company[]),
     loadLynch(),
   ])
   const out: Record<string, HoldingResearch> = {}

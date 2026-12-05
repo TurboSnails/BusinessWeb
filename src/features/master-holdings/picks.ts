@@ -1,4 +1,5 @@
-import type { Company, Market } from '../../data/companies'
+import type { Market } from '../../data/companies'
+import type { ListCompany as Company } from '../../data/companyList'
 import { scenarioPoint } from '../../data/scenarioPrice'
 import type { CandidateMarket } from '../candidates/validation'
 import { parseRating } from '../research/rating'

@@ -4,32 +4,41 @@
 // 本文件只放类型、投影与载荷校验，不引用 companyCore，避免把重数据带进列表页的包。
 import type { Company, Market } from './companies'
 import type { CompanyValuation, ValuationCore } from '../features/company-valuation/model'
+import type { DatasetMeta } from '../utils/datasetEnvelope'
 import { isScenarioPrice, type ScenarioPrice } from './scenarioPrice'
 
-/** 列表行情锚点：估值格子（price/priceDate/currency/tradability）与「行情日期」（checkedAt/priceDate） */
-export type ListMarketRefresh = Pick<NonNullable<Company['marketRefresh']>, 'checkedAt' | 'priceDate' | 'price' | 'currency' | 'tradability'>
+/** 列表行情锚点：估值格子（price/priceDate/currency/tradability）、「行情日期」（checkedAt/priceDate）、候选池价位提醒（source） */
+export type ListMarketRefresh = Pick<NonNullable<Company['marketRefresh']>, 'checkedAt' | 'priceDate' | 'price' | 'currency' | 'tradability' | 'source'>
 
 /**
  * 公司库列表读到的全部字段：
  * - 展示 / 搜索 / 链接：code、name、market、headline、rating
  * - 筛选与计数：sector、theme、region（分组）、rating（评级归档）、batch（覆盖说明里的成分补入计数）
- * - 成熟度（researchStage）：auto、reviewed、researchReport、scenarios（只需 price）
+ * - 成熟度（researchStage）：auto、reviewed、researchReport、scenarios（price）
  * - 估值格子与估值筛选：valuation（ValuationCore）、marketRefresh
+ * - 候选池（/candidates：价位提醒、本周变化、评级冲突）与大师持仓（优中选优门槛价）：
+ *   scenarios[].name、marketRefresh.source、valuation.asOf
  * - 综合筛选视图的导出：asOf
  * 完整 Company 结构上兼容它，所以全量回退路径的结果可以直接当列表用。
  */
 export type ListCompany = Pick<Company, 'code' | 'name' | 'market' | 'sector' | 'batch' | 'theme' | 'region' | 'rating' | 'headline' | 'asOf' | 'auto' | 'reviewed' | 'researchReport'> & {
-  scenarios?: { price: ScenarioPrice }[]
+  scenarios?: { name: string; price: ScenarioPrice }[]
   marketRefresh?: ListMarketRefresh
   valuation?: ValuationCore
 }
 
-/** v2：情景价由展示文本改为结构化对象（3.6） */
-export const LIST_SCHEMA_VERSION = 2
+/**
+ * v2：情景价由展示文本改为结构化对象（3.6）。
+ * v3：加 scenarios[].name、marketRefresh.source、valuation.asOf 与 datasetMeta，候选池与大师持仓改读列表载荷；
+ *     旧版载荷校验不过，回退全量路径。
+ */
+export const LIST_SCHEMA_VERSION = 3
 
 export interface CompanyListPayload {
   schemaVersion: typeof LIST_SCHEMA_VERSION
   market: Market
+  /** 补全 JSON（public/data/{market}.json）的统一外壳：页面据此显示公司库行情的数据日期与是否过期；纳指等没有补全 JSON 时为 null */
+  datasetMeta: DatasetMeta | null
   companies: ListCompany[]
 }
 
@@ -41,6 +50,7 @@ const PE_INPUTS = ['epsForward', 'epsTrailingTwelveMonths'] as const
 export function toListValuation(v: CompanyValuation | ValuationCore): ValuationCore {
   return {
     currency: v.currency,
+    asOf: v.asOf,
     status: v.status,
     price: v.price,
     value: v.value,
@@ -57,10 +67,10 @@ export function toListValuation(v: CompanyValuation | ValuationCore): ValuationC
 export function toListCompany(c: Company | ListCompany): ListCompany {
   const out: Record<string, unknown> = {}
   for (const k of LIST_KEYS) if (c[k] !== undefined) out[k] = c[k]
-  if (c.scenarios?.length) out.scenarios = c.scenarios.map(s => ({ price: s.price }))
+  if (c.scenarios?.length) out.scenarios = c.scenarios.map(s => ({ name: s.name, price: s.price }))
   if (c.marketRefresh) {
-    const { checkedAt, priceDate, price, currency, tradability } = c.marketRefresh
-    const refresh: Record<string, unknown> = { checkedAt, priceDate, price }
+    const { checkedAt, priceDate, price, currency, tradability, source } = c.marketRefresh
+    const refresh: Record<string, unknown> = { checkedAt, priceDate, price, source }
     if (currency !== undefined) refresh.currency = currency
     if (tradability !== undefined) refresh.tradability = tradability
     out.marketRefresh = refresh
@@ -80,7 +90,12 @@ export function parseCompanyListPayload(raw: unknown, market: Market): ListCompa
   for (const c of raw.companies) {
     if (!isRecord(c) || typeof c.code !== 'string' || typeof c.name !== 'string' || typeof c.market !== 'string'
       || typeof c.sector !== 'string' || typeof c.rating !== 'string' || typeof c.headline !== 'string' || typeof c.batch !== 'string') return null
-    if (c.scenarios !== undefined && (!Array.isArray(c.scenarios) || !c.scenarios.every(s => isRecord(s) && isScenarioPrice(s.price)))) return null
+    if (c.scenarios !== undefined && (!Array.isArray(c.scenarios) || !c.scenarios.every(s => isRecord(s) && typeof s.name === 'string' && isScenarioPrice(s.price)))) return null
   }
   return raw.companies as ListCompany[]
+}
+
+/** 载荷里补全 JSON（{market}.json）的统一外壳；旧载荷或没有外壳时为 null */
+export function listPayloadDatasetMeta(raw: unknown): DatasetMeta | null {
+  return isRecord(raw) && isRecord(raw.datasetMeta) ? raw.datasetMeta as unknown as DatasetMeta : null
 }

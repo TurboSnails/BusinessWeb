@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { CalendarClock } from 'lucide-react'
-import type { Company } from '../data/companies'
+import type { ListCompany as Company } from '../data/companyList'
 import type { PriceObservation } from '../features/candidates/priceAlert'
 import type { CandidateItem } from '../features/candidates/validation'
 import { comparisonGaps } from '../features/weekly/comparisonGaps'

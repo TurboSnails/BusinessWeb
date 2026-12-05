@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { loadCompanyValuations, type CompanyValuation } from '../features/company-valuation/model'
 import { researchKeysOf } from '../features/candidates/identity'
 import { loadCompanyShard } from './companyShard'
-import { parseCompanyListPayload, type ListCompany } from './companyList'
+import { listPayloadDatasetMeta, parseCompanyListPayload, type ListCompany } from './companyList'
 import { DataJsonError, loadDataJson } from '../utils/dataJson'
 import { unwrapDataset, type DatasetMeta } from '../utils/datasetEnvelope'
 import { normalizeScenarioList, type ScenarioPrice } from './scenarioPrice'
@@ -231,6 +231,9 @@ const fetchCompanyList = async (market: Market): Promise<ListCompany[]> => {
   const list = parseCompanyListPayload(data, market)
   if (!list) { invalidFiles.add(name); throw new CompanyDataError('返回内容不是公司库列表载荷') }
   invalidFiles.delete(name)
+  // 列表载荷带着补全 JSON 的外壳：只读列表的页面（候选池、大师持仓）也能显示公司库行情的数据日期
+  const meta = listPayloadDatasetMeta(data)
+  if (meta) generatedMeta[market] = meta
   return list
 }
 

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Bell } from 'lucide-react'
-import type { Company } from '../data/companies'
+import type { ListCompany as Company } from '../data/companyList'
 import { valuationReliability } from '../features/company-valuation/model'
 import type { SyncState } from '../features/candidates/useCandidates'
 import { DECISION_ACTIONS, MAX_NOTE } from '../features/candidates/validation'

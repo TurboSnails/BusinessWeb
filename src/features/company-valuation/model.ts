@@ -18,7 +18,7 @@ export interface CompanyValuation {
  * 列表格子、筛选与可信度判定只读这些字段；公司库列表的精简载荷（data/list/{market}.json）只带这一部分。
  * 完整 CompanyValuation 结构上兼容它，详情页仍用完整记录。
  */
-export type ValuationCore = Pick<CompanyValuation, 'currency' | 'status' | 'price' | 'value' | 'missing'> & {
+export type ValuationCore = Pick<CompanyValuation, 'currency' | 'asOf' | 'status' | 'price' | 'value' | 'missing'> & {
   methods: Pick<CompanyValuation['methods'][number], 'name' | 'inputs'>[]
 }
 /** 估值比较用到的行情锚点字段（Company['marketRefresh'] 的子集） */

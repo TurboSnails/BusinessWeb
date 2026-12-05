@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { BellRing } from 'lucide-react'
-import type { Company } from '../data/companies'
+import type { ListCompany as Company } from '../data/companyList'
 import { ALERT_LABEL, type CandidateAlert } from '../features/candidates/alerts'
 import { MARKET_LABEL } from '../features/candidates/links'
 import { lookupByResearchKey } from '../features/candidates/identity'

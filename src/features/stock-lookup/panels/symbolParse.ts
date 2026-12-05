@@ -1,5 +1,6 @@
-import { loadCompanies, type Market } from '../../../data/companies'
+import type { Market } from '../../../data/companies'
 import { companyPath } from '../../../data/siteMap'
+import { loadDataJson } from '../../../utils/dataJson'
 import type { LookupMarket } from '../types'
 
 export interface ParsedSymbol {
@@ -30,20 +31,29 @@ export function parseLookupSymbol(raw: string): ParsedSymbol | null {
 
 const US_MARKETS: Market[] = ['us', 'adr', 'ndx']
 
-/** 本站公司库是否有研究页；只读 companies.ts 的 loadCompanies */
+type IndexItem = { c: string; m: Market }
+
+/** ⌘K 搜索索引里某个市场的公司（scripts/build-company-index.mjs 按公司库同一合并口径生成，约 140KB） */
+async function indexedCompanies(market: Market): Promise<{ code: string; market: Market }[]> {
+  const data = await loadDataJson<{ items?: unknown }>('company-index.json')
+  const items = Array.isArray(data?.items) ? data.items as IndexItem[] : []
+  return items.filter(x => x && x.m === market && typeof x.c === 'string').map(x => ({ code: x.c, market: x.m }))
+}
+
+/** 本站公司库是否有研究页；读搜索索引，不为判断「有没有」整套加载公司库 */
 export async function findResearchPath(lookupSymbol: string): Promise<string | null> {
   const parsed = parseLookupSymbol(lookupSymbol)
   if (!parsed) return null
   try {
     if (parsed.market === 'us') {
       for (const m of US_MARKETS) {
-        const list = await loadCompanies(m)
+        const list = await indexedCompanies(m)
         const hit = list.find(c => c.code.toUpperCase() === parsed.code)
         if (hit) return companyPath({ c: hit.code, m: hit.market })
       }
       return null
     }
-    const list = await loadCompanies(parsed.market)
+    const list = await indexedCompanies(parsed.market)
     const hit = list.find(c => {
       if (parsed.market === 'hk') {
         const a = c.code.replace(/^0+/, '')

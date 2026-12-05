@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { z } from 'zod'
 import { Callout, LoadError, Page, PageDataFreshness, plainLoadReason } from '../components/ui'
-import { companyDatasetMeta, loadCompaniesResult, type Company } from '../data/companies'
+import { companyDatasetMeta, loadCompanyListResult } from '../data/companies'
+import type { ListCompany as Company } from '../data/companyList'
 import { NDX_CODES } from '../data/ndx100'
 import { hasCandidate } from '../features/candidates/store'
 import { useCandidates } from '../features/candidates/useCandidates'
@@ -39,7 +40,8 @@ function useUsCompanies(): CompaniesState {
   const [state, setState] = useState<CompaniesState>({ state: 'loading' })
   useEffect(() => {
     let alive = true
-    Promise.all(PICK_MARKETS.map(market => loadCompaniesResult(market))).then(
+    // 公司库精简列表（data/list/{market}.json）：优中选优只读评级、情景价与行情锚点；列表不可用时自动回退全量
+    Promise.all(PICK_MARKETS.map(market => loadCompanyListResult(market))).then(
       results => {
         if (!alive) return
         const dataDates = [...new Set(PICK_MARKETS.map(m => companyDatasetMeta(m)?.asOf).filter((d): d is string => !!d))].sort()

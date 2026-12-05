@@ -15,20 +15,20 @@ vi.mock('../features/candidates/useCandidates', () => ({
 }))
 vi.mock('../data/companies', async () => {
   const actual = await vi.importActual<typeof import('../data/companies')>('../data/companies')
-  return { ...actual, loadCompaniesResult: vi.fn(), companyDatasetMeta: vi.fn(() => null) }
+  return { ...actual, loadCompanyListResult: vi.fn(), companyDatasetMeta: vi.fn(() => null) }
 })
 vi.mock('../utils/dataJson', async () => {
   const actual = await vi.importActual<typeof import('../utils/dataJson')>('../utils/dataJson')
   return { ...actual, loadDataset: vi.fn(), loadDataJson: vi.fn() }
 })
 
-import { loadCompaniesResult } from '../data/companies'
+import { loadCompanyListResult } from '../data/companies'
 import { loadDataJson, loadDataset } from '../utils/dataJson'
 import { useMasterHoldings } from '../features/master-holdings/load'
 import MasterHoldings, { MASTER_HOLDINGS_NOTE } from './MasterHoldings'
 
 const mockedHoldings = vi.mocked(useMasterHoldings)
-const mockedCompanies = vi.mocked(loadCompaniesResult)
+const mockedCompanies = vi.mocked(loadCompanyListResult)
 const mockedDataset = vi.mocked(loadDataset)
 const mockedDataJson = vi.mocked(loadDataJson)
 

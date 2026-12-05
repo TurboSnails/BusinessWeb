@@ -4,8 +4,12 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import { buildCompanyListPayload, LIST_MARKETS } from './companyListBuild'
-import { parseCompanyListPayload, toListCompany, type CompanyListPayload } from './companyList'
-import { loadCompaniesResult, type Company, type Market } from './companies'
+import { listPayloadDatasetMeta, parseCompanyListPayload, toListCompany, type CompanyListPayload } from './companyList'
+import { companyDatasetMeta, loadCompaniesResult, type Company, type Market } from './companies'
+import { scenarioOf } from '../features/investment-plan/holdingResearch'
+import { buildPicks } from '../features/master-holdings/picks'
+import type { MasterHoldingsPayload } from '../features/master-holdings/types'
+import { datasetPayload } from '../utils/datasetEnvelope'
 import { researchStage } from '../features/signals/maturity'
 import { ratingBucket } from '../features/signals/ratingBucket'
 import { matchValuationFilter, valuationReliability, VALUATION_FILTERS } from '../features/company-valuation/model'
@@ -82,5 +86,46 @@ describe('公司库精简列表载荷', () => {
     expect(parseCompanyListPayload({ ...ok, companies: [{ ...ok.companies[0], scenarios: [{ price: '9.3 元' }] }] }, 'us')).toBeNull()
     expect(parseCompanyListPayload({ ...ok, companies: [{ code: 'X' }] }, 'us')).toBeNull()
     expect(parseCompanyListPayload('<!doctype html>', 'us')).toBeNull()
+  })
+})
+
+describe('候选池 / 大师持仓 / 持仓研究改读列表载荷后结果不变', () => {
+  it.each(LIST_MARKETS.map(m => [m]))('%s：情景名称、行情来源、估值日期与持仓情景逐家一致', (m) => {
+    const slim = parseCompanyListPayload(payloads[m], m)!
+    full[m]!.forEach((c, i) => {
+      const s = slim[i]
+      expect(s.scenarios?.map(x => x.name)).toEqual(c.scenarios?.length ? c.scenarios.map(x => x.name) : undefined)
+      expect(s.marketRefresh?.source).toBe(c.marketRefresh?.source)
+      expect(s.valuation?.asOf).toBe(c.valuation?.asOf)
+      expect(scenarioOf(s)).toEqual(scenarioOf(c))
+    })
+  })
+
+  it('大师持仓「优中选优」：真实 13F 数据下两条路径的结果完全一致', () => {
+    const raw = JSON.parse(readFileSync(resolve('public/data/master-holdings.json'), 'utf8'))
+    const masters = (datasetPayload(raw) as MasterHoldingsPayload).masters ?? (raw as MasterHoldingsPayload).masters
+    expect(masters.length).toBeGreaterThan(3)
+    const markets = ['us', 'ndx', 'adr'] as const
+    const lists = { us: new Set(full.us!.map(c => c.code)), ndx: new Set(full.ndx!.map(c => c.code)) }
+    const slimAll = markets.flatMap(m => parseCompanyListPayload(payloads[m], m)!)
+    const fullAll = markets.flatMap(m => full[m]!)
+    const a = buildPicks(masters, slimAll, lists)
+    expect(a.length).toBeGreaterThan(5)
+    expect(JSON.stringify(a)).toBe(JSON.stringify(buildPicks(masters, fullAll, lists)))
+  })
+
+  it('载荷带补全 JSON 外壳（行情数据日期）：与全量路径读到的外壳一致；纳指没有补全 JSON 为 null', () => {
+    for (const m of ['us', 'cn', 'hk', 'adr'] as const) {
+      expect(listPayloadDatasetMeta(payloads[m])).toEqual(companyDatasetMeta(m))
+      expect(listPayloadDatasetMeta(payloads[m])?.asOf).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+    expect(payloads.ndx!.datasetMeta).toBeNull()
+  })
+
+  it('v2 载荷与缺情景名称的情景都不当作列表（回退全量路径）', () => {
+    const ok = payloads.us!
+    expect(parseCompanyListPayload({ ...ok, schemaVersion: 2 }, 'us')).toBeNull()
+    const withScenario = ok.companies.find(c => c.scenarios?.length)!
+    expect(parseCompanyListPayload({ ...ok, companies: [{ ...withScenario, scenarios: withScenario.scenarios!.map(x => ({ price: x.price })) }] }, 'us')).toBeNull()
   })
 })

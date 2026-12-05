@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
-import { useCompanies, type Company, type Market } from '../../data/companies'
+import { useCompanyList, type Market } from '../../data/companies'
+import type { ListCompany as Company } from '../../data/companyList'
 
 export type MarketCompaniesSlice = {
   list: Company[]
@@ -15,7 +16,7 @@ export default function MarketCompaniesLoader({
   market: Market
   onUpdate: (market: Market, slice: MarketCompaniesSlice | undefined) => void
 }): null {
-  const { list, loading, failed } = useCompanies(market)
+  const { list, loading, failed } = useCompanyList(market)
   useEffect(() => {
     onUpdate(market, { list, loading, failed })
   }, [market, list, loading, failed, onUpdate])
