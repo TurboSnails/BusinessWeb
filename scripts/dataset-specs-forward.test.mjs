@@ -11,6 +11,7 @@ import { envelopeFor, specFor } from './lib/dataset-specs.mjs'
 import { notStartedAsOf } from './lib/dataset-specs/forward.mjs'
 import * as ahRadar from './lib/ah-radar-forward.mjs'
 import * as cbond from './lib/cbond-forward.mjs'
+import * as bsdl from './lib/cbond-bsdl-forward.mjs'
 import * as erpRsrs from './lib/erp-rsrs-forward.mjs'
 import * as turbMf from './lib/turbulence-mf-forward.mjs'
 import * as defensive from './lib/defensive-tilt-shadow.mjs'
@@ -124,6 +125,16 @@ const LEDGERS = {
       return { ...base, ...cbond.derive(base) }
     },
   },
+  'cbond-bsdl-forward/l139.json': {
+    frequency: 'daily', calendar: 'cn', lag: 3, frozen: ['rankings', 'missedRankings', 'bonds', 'prices', 'index', 'ended', 'recoveries'], lib: bsdl,
+    // 与 scripts/cbond-bsdl-forward-record.mjs 末尾相同：元数据按脚本重写，记录部分沿用，推导部分重算（同期双低读数沿用）
+    rebuild: previous => {
+      const base = bsdl.emptyRecord(GEN)
+      for (const k of ['rankings', 'missedRankings', 'bonds', 'prices', 'index', 'ended', 'recoveries']) base[k] = structuredClone(previous[k])
+      return { ...base, ...bsdl.derive(base), versusL093: structuredClone(previous.versusL093 ?? null) }
+    },
+  },
+
   'gsr-silver-forward/l069.json': {
     frequency: 'daily', calendar: 'us', lag: 3, frozen: ['readings', 'trades'], lib: gsr,
     rebuild: previous => gsr.buildRecord({ previous, prices: { spy: new Map(), slv: new Map(), gold: new Map(), silver: new Map(), vix: new Map() }, generatedAt: GEN }),

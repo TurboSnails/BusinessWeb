@@ -184,6 +184,7 @@ uv run pytest -q tests/test_fq_site.py
 
 - `turbulence-mf-forward`（`data(turbulence-mf-forward)`，L-138）：每月 1–15 日 UTC 23:45、2–16 日 UTC 14:00；只在上月收完且上月末正式定档后写一次（通常每月 1 次提交），其余运行没有变化不提交。
 - `erp-rsrs-forward`（`data(erp-rsrs-forward)`）：工作日北京 19:50、23:30 与次日 07:30 各一次，只在有新收盘行时提交（每个交易日约 1 次）；月末那天等 L-057 写入当月 ERP。
+- L-139 转债「模型价 + 双低」前推（`cbond-bsdl-forward.yml`，比 L-093 晚 5 分钟、同并发组）：月末排序要取 121 天的数据中心逐日转债、个股估值表正股收盘与 Shibor 3M，单次约 3–5 分钟；个股估值表当天没更新到 90% 正股就不排序、等下一次（成交日 13:35 是最后一次），证据留档在 `data-raw/cbond-bsdl-forward/raw/`。
 
 **浪费从哪来**：①只改了时间戳的提交 25 / 198（11-27 至 12-01，`cn-market` 7、`jixing` 7、`market-mood`/`ths-mood` 6）；②GitHub 排程实际迟到 10–13 小时（如 `daily-analysis` 07:35 的兜底在 20:28 UTC 才跑），迟到的每日分析兜底完成后又把 5 个页签工作流连带跑一遍，各提交一次（隔夜行情、时间戳）；③今天几星、同花顺各 4 次晚间兜底全挤到次日上午，几乎每次都提交；④开发日改脚本触发的 push 重跑（11-30 约 20 次）。
 

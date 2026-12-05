@@ -157,6 +157,23 @@ const cbondSpec = ledgerSpec({
   ],
 })
 
+// L-139：月末名单 + 逐日持有转债收盘（同 L-093；排序另用个股估值表正股收盘与 Shibor 3M）
+const cbondBsdlSpec = ledgerSpec({
+  frequency: 'daily', calendar: 'cn', expectedLagDays: 3, currency: 'CNY',
+  units: {
+    'rankings[].picks[][2]': 'CNY（转债收盘）', 'rankings[].picks[][3]': '%（转股溢价率）', 'rankings[].picks[][4]': '双低值（收盘 + 溢价率 %）',
+    'rankings[].picks[][5]': 'CNY（BS 理论价，每 100 元面值）', 'rankings[].picks[][6]': '%（收盘 ÷ 理论价 − 1）', 'rankings[].picks[][7]': '名次（两排名平均）',
+    'rankings[].picks[][8]': 'ratio（年化波动率）', 'rankings[].shibor[1]': 'ratio（Shibor 3M）',
+    'prices[][1].*': 'CNY（转债收盘）', 'index[][1]': '点（中证转债 000832）', 'params.cost': 'ratio', 'params.cashAnnual': 'ratio',
+  },
+  asOf: b => maxIsoDate([...rowsOf(b?.prices).map(r => (Array.isArray(r) ? r[0] : null)), ...rowsOf(b?.rankings).map(r => r?.rankDate)]),
+  source: b => [
+    src('eastmoney-datacenter', 'https://datacenter-web.eastmoney.com/api/data', fetched(b)),
+    src('eastmoney-push2his-kline', 'https://push2his.eastmoney.com/api/qt/stock/kline/get', fetched(b)),
+    src('csindex-000832', 'https://www.csindex.com.cn/csindex-home/perf/index-perf', fetched(b)),
+  ],
+})
+
 // L-069：每个美股交易日一行（面板「逐日读数」按 3 个交易日判滞后）
 const gsrSilverSpec = ledgerSpec({
   ...usDaily,
@@ -257,6 +274,7 @@ export const exact = {
   'erp-rsrs-forward/l140.json': erpRsrsSpec,
   'limitdown-forward/l087.json': limitdownSpec,
   'cbond-forward/l093.json': cbondSpec,
+  'cbond-bsdl-forward/l139.json': cbondBsdlSpec,
   'gsr-silver-forward/l069.json': gsrSilverSpec,
   'lv-timing-forward/l110.json': lvTimingSpec,
   'three-market-votes.json': threeMarketSpec,

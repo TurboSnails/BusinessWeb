@@ -1,8 +1,46 @@
 {
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "eastmoney-datacenter",
+      "url": "https://datacenter-web.eastmoney.com/api/data",
+      "fetchedAt": "2026-12-06T00:00:00.000Z"
+    },
+    {
+      "id": "eastmoney-push2his-kline",
+      "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
+      "fetchedAt": "2026-12-06T00:00:00.000Z"
+    },
+    {
+      "id": "csindex-000832",
+      "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
+      "fetchedAt": "2026-12-06T00:00:00.000Z"
+    }
+  ],
+  "asOf": "2026-12-06",
+  "generatedAt": "2026-12-06T00:00:00.000Z",
+  "frequency": "daily",
+  "expectedLagDays": 3,
+  "calendar": "cn",
+  "units": {
+    "rankings[].picks[][2]": "CNY（转债收盘）",
+    "rankings[].picks[][3]": "%（转股溢价率）",
+    "rankings[].picks[][4]": "双低值（收盘 + 溢价率 %）",
+    "rankings[].picks[][5]": "CNY（BS 理论价，每 100 元面值）",
+    "rankings[].picks[][6]": "%（收盘 ÷ 理论价 − 1）",
+    "rankings[].picks[][7]": "名次（两排名平均）",
+    "rankings[].picks[][8]": "ratio（年化波动率）",
+    "rankings[].shibor[1]": "ratio（Shibor 3M）",
+    "prices[][1].*": "CNY（转债收盘）",
+    "index[][1]": "点（中证转债 000832）",
+    "params.cost": "ratio",
+    "params.cashAnnual": "ratio"
+  },
+  "currency": "CNY",
+  "status": "complete",
   "ledger": "L-139",
   "record": "前推",
   "since": "2026-12-31",
-  "generatedAt": "2026-12-06T00:00:00.000Z",
   "spec": "docs/research/cbond-bs-dl-forward-2026-12-06/SPEC.md",
   "rule": "每月最后一个交易日收盘后，在可入选、转股价值低于强赎触发线的可转债里，按「BS 模型偏离」（收盘 ÷ 理论价 − 1）与「双低」（收盘 + 转股溢价率）两个排名取平均，取最低的 20 只，下一个交易日收盘等权买入、持有到下次调仓；单边成本 0.15%；对照中证转债指数。",
   "params": {
