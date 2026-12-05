@@ -6,7 +6,7 @@ import { useScreen } from '../data'
 import type { FactorGroup, FactorKey, FactorMeta, PresetKey, PresetMeta, ScreenFile } from '../types'
 import { buildExposure } from './exposure'
 import {
-  applyScreenFilters, DEFAULT_FILTERS, PAGE_CHUNK, parseScreenFilters, toggleSort,
+  applyScreenFilters, PAGE_CHUNK, parseScreenFilters, toggleSort,
   writeScreenFilters, type ScreenFilters, type SortKey,
 } from './filters'
 import {
