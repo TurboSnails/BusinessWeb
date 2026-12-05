@@ -43,7 +43,7 @@ type OwnerLine = {
  */
 export const OWNER_LINES: readonly OwnerLine[] = [
   { code: 'AVGO', name: '博通', theme: 'AI趋势·芯片', tier: 1, target: 14, shares: '43', price: '340.36', costUsd: '14635.48' },
-  { code: 'CBRS', name: 'Cerebras', theme: 'AI趋势·算力', tier: 1, target: 14, shares: '141', price: '122.29', costUsd: '17242.89' },
+  { code: 'CBRS', name: 'Cerebras', theme: 'AI趋势·芯片', tier: 1, target: 14, shares: '141', price: '122.29', costUsd: '17242.89' },
   { code: 'BTC', name: '比特币', theme: '加密', tier: 2, target: 12, shares: '0.2016', price: '59621.6', costUsd: '12019.71', kind: 'crypto' },
   { code: 'RKLB', name: 'Rocket Lab', theme: '航天', tier: 3, target: 9, shares: '166', price: '58.56', costUsd: '9720.96' },
   { code: 'JBHT', name: 'JB亨特', theme: '降油价', tier: 3, target: 9, shares: '39', price: '237.50', costUsd: '9262.50' },

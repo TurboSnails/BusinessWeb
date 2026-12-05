@@ -44,8 +44,8 @@ describe('ownerPortfolio', () => {
     const caps = ownerThemeCaps()
     expect(caps['降息周期']).toBe(2000)
     expect(caps['现金']).toBeUndefined()
-    expect(Object.keys(caps)).toHaveLength(10)
-    expect(rows.find(r => r.id === 'owner-cbrs')!.riskTags).toEqual(['AI趋势·算力'])
+    expect(Object.keys(caps)).toHaveLength(9)
+    expect(rows.find(r => r.id === 'owner-cbrs')!.riskTags).toEqual(['AI趋势·芯片'])
   })
 
   it('档位：五档目标加 LEN 3%，目标合计 ≤ 100%，12-02 重新起算后实际占比随股价偏离目标，但不超过 3 个百分点', () => {
