@@ -189,7 +189,7 @@ uv run pytest -q tests/test_fq_site.py
 **生产部署改跟 `deploy` 分支（已采用）**：
 - **Vercel**：Production Branch = `deploy`；`vercel.json` 设 `"git": {"deploymentEnabled": {"*": false, "deploy": true}}`，`main` 及其他分支都不建部署（含 Preview），只有推到 `deploy` 才建。
 - **谁推 `deploy`**：`.github/workflows/deploy-branch.yml`，触发为 `push`→`main`、每 30 分钟 `schedule`（数据被跳过后的补推；排程迟到无妨）、`workflow_dispatch`（输入 `force=true` 可忽略间隔立即推）。
-- **规则**（`scripts/deploy-branch-sync.mjs`）：`main` 不领先 → 不推；区间内有任何非数据文件 → 立即推；只有数据（`public/data/**`、`data-raw/**`、`src/data/companyMarketSnapshot.json`、未被 `src` 引用的 `docs/**` / `*.md`，口径同 `vercel-ignore-build.sh`）→ 距 `deploy` 头提交的 committer 时间 ≥ `DATA_MIN_INTERVAL_MINUTES`（默认 60，可用仓库 Variables 或环境变量改）才推，否则跳过并打印下次最早时间。只允许快进：`deploy` 不是 `main` 祖先则失败退出、不强推。
+- **规则**（`scripts/deploy-branch-sync.mjs`）：`main` 不领先 → 不推；区间内有任何非数据文件 → 立即推；只有数据（`public/data/**`、`public/research/**`、`data-raw/**`、`src/data/companyMarketSnapshot.json`、未被 `src` 引用的 `docs/**` / `*.md`；除 `public/research/**` 外口径同 `vercel-ignore-build.sh`，那边研究页文件照常构建，只影响构建时间、不影响额度）→ 距 `deploy` 头提交的 committer 时间 ≥ `DATA_MIN_INTERVAL_MINUTES`（默认 60，可用仓库 Variables 或环境变量改）才推，否则跳过并打印下次最早时间。只允许快进：`deploy` 不是 `main` 祖先则失败退出、不强推。
 - **两站差距**：GitHub Pages 仍跟 `main`；Vercel 跟 `deploy`。纯数据更新最多晚约 60 分钟（再加 GitHub 排程抖动）；代码/配置改动随 `main` 推送立刻同步。
 - **强制推**：Actions →「Sync deploy branch for Vercel」→ Run workflow →勾选 force。
 - **`deploy` 尚不存在**：工作流打印提示后退出 0；首次由维护者 `git branch deploy <main头> && git push -u origin deploy`，再在 Vercel 改 Production Branch。

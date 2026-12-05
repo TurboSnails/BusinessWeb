@@ -36,7 +36,8 @@ export function listBundledDocs(root = ROOT) {
  */
 export function isDataPath(path, { bundledDocs = [] } = {}) {
   const p = path.replace(/^\.\//, '')
-  if (p.startsWith('public/data/') || p.startsWith('data-raw/')) return true
+  // public/research/：研究页静态 JSON / Markdown，前端运行时 fetch，不进 JS 包（与 public/data 同类）
+  if (p.startsWith('public/data/') || p.startsWith('public/research/') || p.startsWith('data-raw/')) return true
   if (p === 'src/data/companyMarketSnapshot.json') return true
   const bundled = new Set(bundledDocs)
   if (p.startsWith('docs/')) return !bundled.has(p)

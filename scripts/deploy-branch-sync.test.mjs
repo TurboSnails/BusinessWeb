@@ -9,6 +9,8 @@ const t0 = Date.parse('2026-12-02T10:00:00Z')
 test('isDataPath：public/data、data-raw、companyMarketSnapshot、未打包 docs / md 为数据；代码与打包 docs 否', () => {
   assert.equal(isDataPath('public/data/a.json'), true)
   assert.equal(isDataPath('data-raw/x.csv'), true)
+  assert.equal(isDataPath('public/research/hk-valuation-2026-10-20/audit.json'), true)
+  assert.equal(isDataPath('public/index.html'), false)
   assert.equal(isDataPath('src/data/companyMarketSnapshot.json'), true)
   assert.equal(isDataPath('docs/research/x.md'), true)
   assert.equal(isDataPath('README.md'), true)
