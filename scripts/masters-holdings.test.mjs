@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { buildPayload } from './masters-holdings.mjs'
+import { sectorFromSic } from './lib/masters-13f-sic.mjs'
 
 const fixtures = new URL('./fixtures/masters-13f/', import.meta.url)
 const read = name => readFileSync(new URL(name, fixtures), 'utf8')
@@ -272,4 +273,59 @@ test('保留未经核实的低价组合金额并写入核验提示', async () =>
   assert.equal(druck(payload).totalValue, 4)
   assert.equal(druck(payload).valueUnitNote, '金额单位疑似千美元，待核')
   assert.ok(warnings.includes('0001536411-26-000001：金额单位疑似千美元，待核'))
+})
+
+test('按 SEC 发行人行业缓存补齐股票行业，同 CIK 只请求一次且 ETF 不分类', async () => {
+  const net = fakeNet({ cusipMap: {
+    '02079K305': { ticker: 'GOOGL', exchCode: 'US', securityType: 'Common Stock' },
+    '02079K107': { ticker: 'GOOG', exchCode: 'US', securityType: 'Common Stock' },
+    BBBBBB001: { ticker: 'SPY', exchCode: 'US', securityType: 'ETP' },
+    CCCCCC001: { ticker: 'NTRA', exchCode: 'US', securityType: 'Common Stock' },
+  } })
+  const { fetchJson } = net
+  let issuerRequests = 0
+  let directoryRequests = 0
+  const benchmark = {
+    GOOGL: { cik: '1652044', sic: '7370', sicDescription: 'Services-Computer Programming, Data Processing, Etc.' },
+  }
+  net.sicMap = benchmark
+  net.fetchJson = async url => {
+    if (url.endsWith('/files/company_tickers.json')) {
+      directoryRequests += 1
+      return {
+        0: { ticker: 'GOOG', cik_str: 1652044 },
+        1: { ticker: 'GOOGL', cik_str: 1652044 },
+        2: { ticker: 'SPY', cik_str: 1111111 },
+        3: { ticker: 'NTRA', cik_str: 1604821 },
+      }
+    }
+    if (url.endsWith('CIK0001604821.json')) {
+      issuerRequests += 1
+      return { sic: '8071', sicDescription: 'Services-Medical Laboratories' }
+    }
+    assert.ok(!/CIK000(1652044|1111111)\.json$/.test(url), url)
+    return fetchJson(url)
+  }
+  const { payload, sicMap } = await buildPayload(net)
+  const holdings = druck(payload).holdings
+  assert.equal(holdings.find(row => row.ticker === 'NTRA').sector, '医疗保健')
+  assert.equal(holdings.find(row => row.ticker === 'GOOGL').sector, '信息技术')
+  assert.equal(holdings.find(row => row.ticker === 'SPY').sector, undefined)
+  assert.equal(issuerRequests, 1)
+  assert.equal(sicMap.GOOG.cik, '1652044')
+  assert.equal(sicMap.NTRA.sic, '8071')
+  assert.equal(sicMap.SPY, undefined)
+  await buildPayload({ ...net, sicMap })
+  assert.equal(issuerRequests, 1)
+  assert.equal(directoryRequests, 1)
+})
+
+test('SEC SIC 映射区分行业、基金与未知代码', () => {
+  const examples = {
+    3674: '信息技术', 8071: '医疗保健', 6021: '金融', 3711: '可选消费',
+    2086: '日常消费', 3713: '可选消费', 3721: '工业', 1311: '能源',
+    3312: '材料', 4911: '公用事业', 6798: '房地产', 4813: '通信服务',
+    6221: null, 6722: null, 6726: null, 9999: null, '0000': null,
+  }
+  for (const [code, industry] of Object.entries(examples)) assert.equal(sectorFromSic(code), industry, code)
 })

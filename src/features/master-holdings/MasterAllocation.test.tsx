@@ -71,6 +71,22 @@ describe('buildAllocation', () => {
     expect(allocation.sectorCoverage).toBeCloseTo(0.8)
   })
 
+  it('公司库行业优先，SEC SIC 行业补缺并按持仓市值算覆盖率', () => {
+    const m = master('fallback', [
+      row('AAPL', 50, { sector: '工业' }),
+      row('NTRA', 30, { sector: '医疗保健' }),
+      row('ZZZZ', 20),
+    ])
+    const allocation = buildAllocation(m, sectors)
+    expect(allocation.sectors.map(({ label, weight }) => [label, weight])).toEqual([
+      ['信息技术', 0.5], ['医疗保健', 0.3], [UNCLASSIFIED, 0.2],
+    ])
+    expect(allocation.sectorCoverage).toBeCloseTo(0.8)
+    render(<MasterAllocation master={m} sectors={null} />)
+    expect(screen.getByText(/已分类 80\.0%（按市值）/)).toBeTruthy()
+    expect(screen.getByText(/行业优先取站内公司库，其余按 SEC 登记的 SIC 代码归类/)).toBeTruthy()
+  })
+
   it('期权与可转债等不计入股票 100%，单列名义值与本金', () => {
     const m = master('b', [
       row('XOM', 60, { options: [{ putCall: 'Call', value: 500 }] }),

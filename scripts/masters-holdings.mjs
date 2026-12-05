@@ -7,6 +7,8 @@ import { DECEASED, MASTERS_13F, NOTICE_REPORTERS } from './lib/masters-13f-confi
 import { aggregate, diffPositions, filingValuation, parseInfoTable, quartersHeld, readConfidentialOmitted, readXmlField } from './lib/masters-13f.mjs'
 import { filingDeadline, isScheduledRefreshDate, nextPeriodEnd } from './lib/thirteenf-calendar.mjs'
 
+import { enrichHoldingSectors } from './lib/masters-13f-sic.mjs'
+
 const SUBMISSIONS = 'https://data.sec.gov/submissions/'
 const ARCHIVES = 'https://www.sec.gov/Archives/edgar/data/'
 const OPENFIGI = 'https://api.openfigi.com/v3/mapping'
@@ -259,7 +261,7 @@ async function mapCusips(rows, cache, postJson, warn) {
   }
 }
 
-export async function buildPayload({ fetchJson, fetchText, postJson, now, cusipMap = {}, previous, warn = () => {} }) {
+export async function buildPayload({ fetchJson, fetchText, postJson, now, cusipMap = {}, sicMap = {}, previous, warn = () => {} }) {
   const checkedAt = new Date(now).toISOString()
   const today = checkedAt.slice(0, 10)
   const cache = Object.fromEntries(Object.entries(cusipMap).map(([cusip, mapping]) => [cusip, normalizeMapping(mapping)]))
@@ -287,7 +289,8 @@ export async function buildPayload({ fetchJson, fetchText, postJson, now, cusipM
       key, issuer, ticker: cache[cusip]?.ticker ?? null, prevWeight: weight,
     }))
   }
-  return { payload: { checkedAt, masters, deceased: DECEASED }, cusipMap: cache }
+  const sectors = await enrichHoldingSectors(masters, cache, sicMap, fetchJson, warn)
+  return { payload: { checkedAt, masters, deceased: DECEASED }, cusipMap: cache, sicMap: sectors }
 }
 
 function readJson(file, fallback) {
@@ -327,6 +330,14 @@ async function request(url, init, waitForTurn) {
   }
 }
 
+function writeCache(file, previous, next) {
+  if (isDeepStrictEqual(previous, next) && readJson(file, null) !== null) return
+  const temporary = `${file}.${process.pid}.tmp`
+  const sorted = Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b)))
+  writeFileSync(temporary, JSON.stringify(sorted, null, 2) + '\n')
+  renameSync(temporary, file)
+}
+
 export async function main(args = process.argv.slice(2)) {
   const now = new Date()
   if (args.includes('--schedule-check')) {
@@ -335,13 +346,15 @@ export async function main(args = process.argv.slice(2)) {
   }
   const dataset = fileURLToPath(new URL('../public/data/master-holdings.json', import.meta.url))
   const mapFile = fileURLToPath(new URL('../data-raw/masters-13f/cusip-map.json', import.meta.url))
+  const sicFile = fileURLToPath(new URL('../data-raw/masters-13f/sic-map.json', import.meta.url))
+  const sicMap = readJson(sicFile, {})
   const previous = readJson(dataset, null)
   const cusipMap = readJson(mapFile, {})
   const waitForSec = throttle(155)
   const waitForFigi = throttle(2450)
   const sec = url => request(url, { headers: { 'User-Agent': USER_AGENT } }, waitForSec)
-  const { payload, cusipMap: updatedMap } = await buildPayload({
-    now, cusipMap, previous, warn: console.warn,
+  const { payload, cusipMap: updatedMap, sicMap: updatedSicMap } = await buildPayload({
+    now, cusipMap, sicMap, previous, warn: console.warn,
     fetchJson: async url => (await sec(url)).json(),
     fetchText: async url => (await sec(url)).text(),
     postJson: async (url, jobs) => (await request(url, {
@@ -353,12 +366,8 @@ export async function main(args = process.argv.slice(2)) {
 
   console.table(payload.masters.map(({ slug, status, period, filedAt, holdings }) => ({ slug, status, period, filedAt, holdings: holdings.length })))
   if (args.includes('--dry-run')) return
-  if (!isDeepStrictEqual(cusipMap, updatedMap) || readJson(mapFile, null) === null) {
-    const temporary = `${mapFile}.${process.pid}.tmp`
-    const sorted = Object.fromEntries(Object.entries(updatedMap).sort(([a], [b]) => a.localeCompare(b)))
-    writeFileSync(temporary, JSON.stringify(sorted, null, 2) + '\n')
-    renameSync(temporary, mapFile)
-  }
+  writeCache(mapFile, cusipMap, updatedMap)
+  writeCache(sicFile, sicMap, updatedSicMap)
   const changed = writeDatasetFile(dataset, payload)
   console.log(changed ? '已更新 13F 季度持仓' : '13F 季度持仓无变化')
 }

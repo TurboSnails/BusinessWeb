@@ -22,7 +22,7 @@ export function buildSectorIndex(items: IndexItem[]): SectorIndex {
   return index
 }
 
-/** undefined = 读取中，null = 读取失败（行业全部按未分类显示） */
+/** undefined = 读取中，null = 读取失败（仍可使用持仓自带行业） */
 export function useSectorIndex(): SectorIndex | null | undefined {
   const [index, setIndex] = useState<SectorIndex | null | undefined>(undefined)
   useEffect(() => {
@@ -78,13 +78,12 @@ export const UNCLASSIFIED = '未分类'
 export const ETF_SECTOR = 'ETF 与基金（不分行业）'
 
 function sectorFor(row: HoldingRow, index: SectorIndex | null | undefined): string | null {
-  if (!index) return null
   const codes = [row.ticker, ...(row.tickers ?? [])].filter((c): c is string => !!c).map(normalizeTicker)
   for (const code of codes) {
-    const sector = index.get(code)
+    const sector = index?.get(code)
     if (sector) return sector
   }
-  return null
+  return row.sector ?? null
 }
 
 function toBars(values: Map<string, number>, total: number): Bar[] {
@@ -256,10 +255,10 @@ export default function MasterAllocation({ master, sectors }: { master: MasterEn
           <BlockTitle
             title="按行业"
             period={master.period}
-            extra={sectors === undefined ? '行业读取中' : sectors === null ? '行业暂时读不到' : `已分类 ${fmtWeight(allocation.sectorCoverage)}（按市值）`}
+            extra={`已分类 ${fmtWeight(allocation.sectorCoverage)}（按市值）${sectors === undefined ? ' · 公司库读取中' : sectors === null ? ' · 公司库暂不可用' : ''}`}
           />
           <BarList bars={allocation.sectors} label={`${master.name}行业分布`} />
-          <p className="mh-lead">行业取自本站公司库；ETF 不分行业，单列；公司库里没有的归「未分类」。</p>
+          <p className="mh-lead">行业优先取站内公司库，其余按 SEC 登记的 SIC 代码归类。ETF 与基金单列，暂无行业数据的持仓归「未分类」。</p>
         </section>
         <section className="mh-block" aria-label={`${master.name}按资产类型分布`}>
           <BlockTitle title="按资产类型" period={master.period} />

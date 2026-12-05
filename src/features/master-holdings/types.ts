@@ -12,6 +12,7 @@ export const holdingRowSchema = z.object({
   cusip: z.string(),
   issuer: z.string(),
   ticker: z.string().nullable(),
+  sector: z.string().optional(),
   exchCode: z.string().nullable(),
   value: z.number(),
   weight: z.number(),
