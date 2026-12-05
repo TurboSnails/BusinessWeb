@@ -43,6 +43,19 @@ describe('companyShards 生成与源 JSON 一致', () => {
     expect(shard.lynch).toEqual(srcLynch)
   })
 
+  it('resolved：给了就原样放进分片，company 仍是补全 JSON 原行；没给为 null', () => {
+    const resolved = { code: '600519', name: '贵州茅台', market: 'cn', merged: true }
+    const shard = buildCompanyShard(index, 'cn', '600519', resolved)
+    expect(shard.resolved).toBe(resolved)
+    expect(shard.company).toEqual(index.companies.get('cn:600519'))
+    expect(buildCompanyShard(index, 'cn', '600519').resolved).toBeNull()
+  })
+
+  it('codesForMarket 并入只有合并结果才有的代码（手工研究页）', () => {
+    expect(codesForMarket(index, 'us').includes('ZZZTEST')).toBe(false)
+    expect(codesForMarket(index, 'us', ['ZZZTEST']).includes('ZZZTEST')).toBe(true)
+  })
+
   it('codesForMarket 覆盖公司 / 估值 / 林奇并集', () => {
     const codes = new Set(codesForMarket(index, 'cn'))
     expect(codes.has('600519')).toBe(true)

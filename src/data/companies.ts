@@ -355,7 +355,10 @@ function useMarketCompanies(market: Market, enabled: boolean, focusCode?: string
           loadFocusFallback(focusCode)
           return
         }
-        coreOf(market, [focusCode]).then(core => {
+        // 构建期已合并好的分片：直接用，不下载 companyCore 与分册（见 vite-plugins/companyShards.mjs）
+        const ready = shard.resolved
+        const merged = ready ? Promise.resolve({ merge: () => [ready] }) : coreOf(market, [focusCode])
+        merged.then(core => {
           if (!alive) return
           const list = core.merge(shard.company ? [shard.company] : [])
           commit({ list, partial: false })

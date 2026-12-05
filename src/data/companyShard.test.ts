@@ -20,4 +20,12 @@ describe('parseCompanyShardPayload', () => {
     expect(parseCompanyShardPayload({ ...base, market: 'us' }, 'cn', '600519')).toBeNull()
     expect(parseCompanyShardPayload({ ...base, code: '000001' }, 'cn', '600519')).toBeNull()
   })
+
+  it('resolved（构建期合并好的公司）：可缺省、可为 null；有值时必须是同一代码的对象', () => {
+    const resolved = { code: '600519', name: '贵州茅台', market: 'cn' }
+    expect(parseCompanyShardPayload({ ...base, resolved }, 'cn', '600519')).toEqual({ ...base, resolved })
+    expect(parseCompanyShardPayload({ ...base, resolved: null }, 'cn', '600519')).toEqual({ ...base, resolved: null })
+    expect(parseCompanyShardPayload({ ...base, resolved: { ...resolved, code: '000001' } }, 'cn', '600519')).toBeNull()
+    expect(parseCompanyShardPayload({ ...base, resolved: 'x' }, 'cn', '600519')).toBeNull()
+  })
 })

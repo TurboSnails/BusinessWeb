@@ -5,9 +5,9 @@
  * 源 public/data 不改动、不提交生成文件。
  */
 import fs from 'node:fs'
-import os from 'node:os'
 import path from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { fileURLToPath } from 'node:url'
+import { loadTsModule } from './loadTsModule.mjs'
 
 export const LIST_MARKETS = Object.freeze(['us', 'cn', 'hk', 'adr', 'ndx'])
 
@@ -38,23 +38,8 @@ const readerFor = (dataDir) => async (relativePath) => {
   }
 }
 
-/** esbuild 打包 companyListBuild.ts 到临时目录后执行，返回 { buildCompanyListPayload, LIST_MARKETS } */
-async function loadBuilder() {
-  const { build } = await import('esbuild')
-  const res = await build({
-    entryPoints: [BUILD_ENTRY],
-    bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent',
-    define: { 'import.meta.env': '{"BASE_URL":"/"}' },
-  })
-  const dir = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'company-list-'))
-  const file = path.join(dir, 'bundle.mjs')
-  try {
-    await fs.promises.writeFile(file, res.outputFiles[0].text)
-    return await import(pathToFileURL(file).href)
-  } finally {
-    await fs.promises.rm(dir, { recursive: true, force: true })
-  }
-}
+/** esbuild 打包 companyListBuild.ts 后执行，返回 { buildCompanyListPayload, LIST_MARKETS } */
+const loadBuilder = () => loadTsModule(BUILD_ENTRY, 'company-list-')
 
 /** 生成全部市场的列表载荷文本（键为市场） */
 export async function buildAllCompanyLists(dataDir = defaultPublicDataDir) {

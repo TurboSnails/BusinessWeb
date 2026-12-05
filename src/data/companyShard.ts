@@ -8,10 +8,14 @@ export interface CompanyShardPayload {
   company: Company | null
   valuationDoc: { schemaVersion: number; asOf: string; records: unknown[] } | null
   lynch: LynchInfo | null
+  /** 构建期按 companyCore 合并好的最终公司（不含 valuation）；详情页有它就直接用，不再加载 companyCore。旧分片没有此字段 */
+  resolved?: Company | null
 }
 
 export interface CompanyShardResult {
   company: Company | null
+  /** 构建期合并好的最终公司（不含 valuation）；没有时由调用方用 companyCore 合并 company */
+  resolved: Company | null
   valuation: CompanyValuation | undefined
   lynch: LynchInfo | null
   lynchKey: string
@@ -32,6 +36,7 @@ export function parseCompanyShardPayload(raw: unknown, market: Market, code: str
     if (!isRecord(raw.valuationDoc) || !Array.isArray(raw.valuationDoc.records)) return null
   }
   if (raw.lynch !== null && !isRecord(raw.lynch)) return null
+  if (raw.resolved != null && (!isRecord(raw.resolved) || raw.resolved.code !== code)) return null
   return raw as unknown as CompanyShardPayload
 }
 
@@ -70,6 +75,7 @@ async function fetchCompanyShard(market: Market, code: string): Promise<CompanyS
     : payload.company
   return {
     company,
+    resolved: payload.resolved ?? null,
     valuation: valuationFromDoc(payload.valuationDoc, market, code),
     lynch: payload.lynch,
     lynchKey: `${market}:${code}`,
