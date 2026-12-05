@@ -1,0 +1,550 @@
+{
+ "study": "L-136",
+ "date": "2026-12-06",
+ "prereg": "0f4853377",
+ "window": [
+  "2005-10",
+  "2026-10"
+ ],
+ "gradeByGates": "历史未证伪",
+ "finalLabel": "超预算 · 只按探索",
+ "main": {
+  "C1": {
+   "cagr": 8.07,
+   "mdd": -9.49,
+   "sharpe": 0.68,
+   "exposure": 72.9
+  },
+  "B": {
+   "cagr": 7.85,
+   "mdd": -39.95,
+   "sharpe": 0.45,
+   "exposure": 100.0
+  },
+  "K": {
+   "cagr": 6.74,
+   "mdd": -29.84,
+   "sharpe": 0.45,
+   "exposure": 72.9
+  },
+  "H": {
+   "cagr": 9.04,
+   "mdd": -70.54,
+   "sharpe": 0.33,
+   "exposure": 100.0
+  }
+ },
+ "gates": [
+  {
+   "id": "D1",
+   "label": "D1 回撤比等权持有浅 ≥ 10 个百分点",
+   "text": "浅 30.47 个百分点",
+   "pass": true
+  },
+  {
+   "id": "D2",
+   "label": "D2 年化 ≥ 等权持有 − 1 个百分点",
+   "text": "差 +0.22 个百分点",
+   "pass": true
+  },
+  {
+   "id": "D3",
+   "label": "D3 年化胜过同平均仓位恒定持有",
+   "text": "8.07% 对 6.74%",
+   "pass": true
+  },
+  {
+   "id": "R1",
+   "label": "R1 前后两半都更浅、年化差 ≥ −2",
+   "text": "2005–2016 浅 31.28、年化 +1.81；2016–2026 浅 3.80、年化 -1.35",
+   "pass": true
+  },
+  {
+   "id": "R2",
+   "label": "R2 信号晚一个月",
+   "text": "浅 28.20、年化 +0.69",
+   "pass": true
+  },
+  {
+   "id": "R3",
+   "label": "R3 时点安慰剂（循环平移）p ≤ 0.10",
+   "text": "p 0.004（230 次平移，平移中位回撤 -28.6%）",
+   "pass": true
+  },
+  {
+   "id": "R4",
+   "label": "R4 去掉防守最好的一段",
+   "text": "去掉 2007-10 → 2008-10 后仍浅 3.80",
+   "pass": true
+  },
+  {
+   "id": "R5",
+   "label": "R5 成本翻倍",
+   "text": "浅 30.32、年化 +0.03",
+   "pass": true
+  },
+  {
+   "id": "R6",
+   "label": "R6 2015 年起仍更浅、年化差 ≥ −2",
+   "text": "浅 3.80、年化 -1.04",
+   "pass": true
+  }
+ ],
+ "recent": [
+  {
+   "label": "2015 年起",
+   "C1": {
+    "cagr": 6.41,
+    "mdd": -9.49
+   },
+   "B": {
+    "cagr": 7.45,
+    "mdd": -13.29
+   },
+   "K": {
+    "cagr": 6.34,
+    "mdd": -9.47
+   },
+   "H": {
+    "cagr": 3.13,
+    "mdd": -39.88
+   }
+  },
+  {
+   "label": "2020 年起",
+   "C1": {
+    "cagr": 5.78,
+    "mdd": -9.49
+   },
+   "B": {
+    "cagr": 6.98,
+    "mdd": -13.29
+   },
+   "K": {
+    "cagr": 5.85,
+    "mdd": -8.81
+   },
+   "H": {
+    "cagr": 1.84,
+    "mdd": -36.26
+   }
+  },
+  {
+   "label": "2023 年起",
+   "C1": {
+    "cagr": 8.8,
+    "mdd": -9.49
+   },
+   "B": {
+    "cagr": 11.03,
+    "mdd": -10.25
+   },
+   "K": {
+    "cagr": 8.66,
+    "mdd": -7.18
+   },
+   "H": {
+    "cagr": 3.33,
+    "mdd": -20.86
+   }
+  },
+  {
+   "label": "论文发表后（2007-04 起）",
+   "C1": {
+    "cagr": 6.77,
+    "mdd": -9.49
+   },
+   "B": {
+    "cagr": 6.44,
+    "mdd": -39.95
+   },
+   "K": {
+    "cagr": 5.75,
+    "mdd": -29.84
+   },
+   "H": {
+    "cagr": 3.7,
+    "mdd": -70.54
+   }
+  }
+ ],
+ "yearly2008": {
+  "C1": -1.08,
+  "B": -34.22,
+  "H": -65.68
+ },
+ "inMarket": {
+  "A": 56.1,
+  "HK": 62.5,
+  "US": 79.8,
+  "AU": 69.2,
+  "BD": 96.8
+ },
+ "explore": [
+  {
+   "key": "X1",
+   "label": "X1 风险平价权重 + 趋势过滤",
+   "study": "rotation-generalize",
+   "window": "2006-01 至 2026-10",
+   "cand": {
+    "cagr": 5.41,
+    "mdd": -2.16,
+    "sharpe": 0.96
+   },
+   "ref": {
+    "cagr": 5.4,
+    "mdd": -6.94,
+    "sharpe": 0.73
+   },
+   "recent": {
+    "cand": 4.97,
+    "ref": 5.36,
+    "candMdd": -2.16,
+    "refMdd": -2.06
+   },
+   "refLabel": "风险平价不过滤"
+  },
+  {
+   "key": "X2",
+   "label": "X2 改用 12 个月动量过滤",
+   "study": "rotation-generalize",
+   "window": "2006-01 至 2026-10",
+   "cand": {
+    "cagr": 7.41,
+    "mdd": -15.92,
+    "sharpe": 0.57
+   },
+   "ref": {
+    "cagr": 7.86,
+    "mdd": -39.95,
+    "sharpe": 0.45
+   },
+   "recent": {
+    "cand": 5.78,
+    "ref": 7.45,
+    "candMdd": -10.1,
+    "refMdd": -13.29
+   },
+   "refLabel": "五类等权持有"
+  },
+  {
+   "key": "X3",
+   "label": "X3 离场的那份放国债",
+   "study": "etf-timing-lowvol",
+   "window": "2005-10 至 2026-10",
+   "cand": {
+    "cagr": 8.11,
+    "mdd": -9.33,
+    "sharpe": 0.68
+   },
+   "ref": {
+    "cagr": 7.85,
+    "mdd": -39.95,
+    "sharpe": 0.45
+   },
+   "recent": {
+    "cand": 6.59,
+    "ref": 7.45,
+    "candMdd": -9.33,
+    "refMdd": -13.29
+   },
+   "refLabel": "五类等权持有"
+  },
+  {
+   "key": "X4",
+   "label": "X4 离场只减一半",
+   "study": "hk-timing",
+   "window": "2005-10 至 2026-10",
+   "cand": {
+    "cagr": 8.05,
+    "mdd": -24.38,
+    "sharpe": 0.58
+   },
+   "ref": {
+    "cagr": 7.85,
+    "mdd": -39.95,
+    "sharpe": 0.45
+   },
+   "recent": {
+    "cand": 6.98,
+    "ref": 7.45,
+    "candMdd": -10.83,
+    "refMdd": -13.29
+   },
+   "refLabel": "五类等权持有"
+  },
+  {
+   "key": "X5",
+   "label": "X5 A 股一格换成创业板",
+   "study": "trend-offense-cn",
+   "window": "2011-04 至 2026-10",
+   "cand": {
+    "cagr": 7.47,
+    "mdd": -14.8,
+    "sharpe": 0.57
+   },
+   "ref": {
+    "cagr": 7.55,
+    "mdd": -14.97,
+    "sharpe": 0.41
+   },
+   "recent": {
+    "cand": 7.87,
+    "ref": 8.28,
+    "candMdd": -14.8,
+    "refMdd": -14.97
+   },
+   "refLabel": "同五类不过滤"
+  },
+  {
+   "key": "X6",
+   "label": "X6 L-092 原池四只各自过滤（国债兜底）",
+   "study": "rotation-generalize",
+   "window": "2011-04 至 2026-10",
+   "cand": {
+    "cagr": 9.08,
+    "mdd": -23.77,
+    "sharpe": 0.56
+   },
+   "ref": {
+    "cagr": 9.64,
+    "mdd": -21.48,
+    "sharpe": 0.46
+   },
+   "recent": {
+    "cand": 9.2,
+    "ref": 10.35,
+    "candMdd": -23.77,
+    "refMdd": -21.48
+   },
+   "refLabel": "原池四只等权"
+  },
+  {
+   "key": "X7",
+   "label": "X7 美股在均线上才持恒指（港元）",
+   "study": "hk-timing",
+   "window": "1988-11 至 2026-10",
+   "cand": {
+    "cagr": 9.22,
+    "mdd": -55.62,
+    "sharpe": 0.39
+   },
+   "ref": {
+    "cagr": 9.32,
+    "mdd": -57.48,
+    "sharpe": 0.36
+   },
+   "recent": {
+    "cand": 1.06,
+    "ref": 3.28,
+    "candMdd": -46.31,
+    "refMdd": -47.46
+   },
+   "refLabel": "持有恒指含息"
+  },
+  {
+   "key": "X7",
+   "label": "X7b 同上，美股破位时留一半",
+   "study": "hk-timing",
+   "window": "1988-11 至 2026-10",
+   "cand": {
+    "cagr": 9.52,
+    "mdd": -53.86,
+    "sharpe": 0.39
+   },
+   "ref": {
+    "cagr": 8.93,
+    "mdd": -52.96,
+    "sharpe": 0.36
+   },
+   "recent": {
+    "cand": 2.34,
+    "ref": 3.31,
+    "candMdd": -43.51,
+    "refMdd": -43.03
+   },
+   "refLabel": "同平均仓位恒定持有"
+  },
+  {
+   "key": "X8",
+   "label": "X8 A 股、美股各半，每腿各自过滤",
+   "study": "cn-us-allocation",
+   "window": "2005-10 至 2026-10",
+   "cand": {
+    "cagr": 10.92,
+    "mdd": -17.71,
+    "sharpe": 0.65
+   },
+   "ref": {
+    "cagr": 9.9,
+    "mdd": -57.91,
+    "sharpe": 0.45
+   },
+   "recent": {
+    "cand": 5.95,
+    "ref": 8.58,
+    "candMdd": -17.71,
+    "refMdd": -22.54
+   },
+   "refLabel": "一直各半"
+  },
+  {
+   "key": "X8b",
+   "label": "X8b A 股、美股按波动倒数分配",
+   "study": "cn-us-allocation",
+   "window": "2006-01 至 2026-10",
+   "cand": {
+    "cagr": 8.56,
+    "mdd": -54.07,
+    "sharpe": 0.41
+   },
+   "ref": {
+    "cagr": 10.0,
+    "mdd": -57.91,
+    "sharpe": 0.45
+   },
+   "recent": {
+    "cand": 9.44,
+    "ref": 8.58,
+    "candMdd": -17.47,
+    "refMdd": -22.54
+   },
+   "refLabel": "一直各半"
+  },
+  {
+   "key": "X9a",
+   "label": "X9a 朋友规则 × 沪深 300 全收益",
+   "study": "etf-timing-confirm",
+   "window": "2006-01 至 2026-10",
+   "cand": {
+    "cagr": 7.93,
+    "mdd": -26.45,
+    "sharpe": 0.57
+   },
+   "ref": {
+    "cagr": 3.46,
+    "mdd": -27.89,
+    "sharpe": 0.47
+   },
+   "recent": {
+    "cand": 2.57,
+    "ref": 1.39,
+    "candMdd": -21.6,
+    "refMdd": -12.81
+   },
+   "refLabel": "同平均仓位恒定持有"
+  },
+  {
+   "key": "X9b",
+   "label": "X9b 朋友规则，空仓时持国债",
+   "study": "etf-timing-lowvol",
+   "window": "2006-01 至 2026-10",
+   "cand": {
+    "cagr": 9.79,
+    "mdd": -23.89,
+    "sharpe": 0.69
+   },
+   "ref": {
+    "cagr": 9.4,
+    "mdd": -70.47,
+    "sharpe": 0.47
+   },
+   "recent": {
+    "cand": 4.34,
+    "ref": 3.34,
+    "candMdd": -18.16,
+    "refMdd": -39.78
+   },
+   "refLabel": "持有沪深 300 全收益"
+  }
+ ],
+ "friendRecent": [
+  {
+   "label": "2015 年起",
+   "rule": 2.57,
+   "ruleMdd": -21.6,
+   "K": 1.39,
+   "KMdd": -12.81
+  },
+  {
+   "label": "2020 年起",
+   "rule": 5.74,
+   "ruleMdd": -10.57,
+   "K": 0.93,
+   "KMdd": -11.44
+  },
+  {
+   "label": "2023 年起",
+   "rule": 3.33,
+   "ruleMdd": -10.57,
+   "K": 1.34,
+   "KMdd": -6.41
+  }
+ ],
+ "friendDsr": {
+  "psr": 0.719,
+  "dsr10": 0.16,
+  "dsr30": 0.068,
+  "avgPosition": 29.3
+ },
+ "frontier": [
+  {
+   "id": "lab-etf-timing-confirm",
+   "title": "朋友 ETF 规则 2005–2010 确认",
+   "line": "没有 2021 年后支持「比值过滤 + MACD 金叉」的顶刊；规则冷却到 2027-02-26，只做了把试验次数折进夏普的描述（X9a）。",
+   "tested": true
+  },
+  {
+   "id": "lab-etf-timing-lowvol",
+   "title": "空仓时改持红利低波",
+   "line": "GTAA / 双动量把场外资金放国债而不是另一类股票；空仓持国债（X9b）保住了防守。",
+   "tested": true
+  },
+  {
+   "id": "lab-etf-timing-periods",
+   "title": "朋友规则分时段",
+   "line": "按 2015 / 2020 / 2023 年起对同平均仓位恒定持有分段（X9c 描述）。",
+   "tested": true
+  },
+  {
+   "id": "lab-trend-offense-cn",
+   "title": "朋友规则换到创业板",
+   "line": "趋势文献主张分散地做：把创业板放进五类组合的一格（X5），不再押单一标的。",
+   "tested": true
+  },
+  {
+   "id": "lab-rotation-generalize",
+   "title": "ETF 动量轮动换池",
+   "line": "文献主流是「每类各自绝对趋势过滤 + 等权」而不是每天挑第一（Faber 2007、Clare 等 2016）——本研究的确认候选。",
+   "tested": true
+  },
+  {
+   "id": "lab-hk-timing",
+   "title": "港股趋势择时",
+   "line": "美股领先其他市场（Rapach-Strauss-Zhou 2013 JF）：用标普趋势管恒指（X7）；快慢趋势混合属冷却期变体，没算。",
+   "tested": true
+  },
+  {
+   "id": "lab-hk-short-south",
+   "title": "港股卖空急升降仓",
+   "line": "卖空兴趣预测大盘（Rapach-Ringgenberg-Zhou 2016 JFE）的去趋势写法是同一数据上的变体，冷却到 2027-02-26；南向资金论文预测的是个股短期截面。本轮不测。",
+   "tested": false
+  },
+  {
+   "id": "lab-ah-rotation",
+   "title": "A / H 同股不同价",
+   "line": "2026 年 arXiv 研究发现沪港通后溢价平均扩大 18.4%、不收敛，另一篇结论相反；文献分歧且 L-100 冷却，本轮不测。",
+   "tested": false
+  },
+  {
+   "id": "lab-cn-us-allocation",
+   "title": "A 股和美股倾斜",
+   "line": "估值 + 动量合成已测过（L-102 X8、L-117）；改测 L-102 没用过的「每腿各自趋势过滤」（X8）与波动倒数（X8b）。",
+   "tested": true
+  }
+ ],
+ "replication": {
+  "items": 38,
+  "maxDiff": 2.220446049250313e-14
+ }
+}
