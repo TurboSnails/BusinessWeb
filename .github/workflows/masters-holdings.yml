@@ -1,0 +1,49 @@
+name: Update master holdings
+
+# 13F 季度申报窗口，第二次补取延迟公开的申报。
+on:
+  schedule:
+    - cron: '0 6 16,21 2,5,8,11 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: masters-holdings
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Test 13F holdings builder
+        run: node --test scripts/lib/masters-13f.test.mjs scripts/lib/thirteenf-calendar.test.mjs scripts/masters-holdings.test.mjs
+      - name: Refresh SEC 13F holdings
+        run: node scripts/masters-holdings.mjs
+      - name: Publish 13F holdings changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add public/data/master-holdings.json data-raw/masters-13f/cusip-map.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          period=$(node -p "require('./public/data/master-holdings.json').asOf ?? '无报告期'")
+          git commit -m "data(master-holdings): 13F 季度持仓 ${period}"
+          bash scripts/git-push-retry.sh
+      # GITHUB_TOKEN 的数据推送不会触发 Pages 的 push 工作流。
+      - name: Deploy GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
