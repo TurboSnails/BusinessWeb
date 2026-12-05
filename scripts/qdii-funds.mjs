@@ -9,6 +9,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { readDataset } from './lib/dataset-envelope.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchJson } from './lib/http.mjs'
 import { QDII_UNIVERSE, buildFundEntry, crossCheckNavs, dropUnsettledBar, parseEastmoneyNav, parseSinaKline, parseSinaNav, parseTencentKline } from './lib/qdii-funds.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -18,21 +19,22 @@ const LSJZ = 'https://api.fund.eastmoney.com/f10/lsjz'
 const SINA_KLINE = 'https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData'
 const SINA_NAV = 'https://stock.finance.sina.com.cn/fundInfo/api/openapi.php/CaihuiFundInfoService.getNav'
 
-async function getJson(fetchImpl, url, headers = {}, { tries = 3, sleep = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
-  let last
-  for (let i = 0; i < tries; i++) {
-    try {
-      const res = await fetchImpl(url, { headers: { 'User-Agent': 'Mozilla/5.0', ...headers }, signal: AbortSignal.timeout(20_000) })
-      const text = await res.text()
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      return JSON.parse(text)
-    } catch (e) {
-      last = e
-      if (i < tries - 1) await sleep(1000 * (i + 1))
-    }
-  }
-  throw last
-}
+// 原实现：最多 tries 次（默认 3），不论错误类型都重试，第 i 次失败后等 1000*(i+1) ms（最后一次不等）；
+// 单次超时 20s；UA 'Mozilla/5.0'（可被 headers 覆盖）；先 text() 再 !ok 判断、JSON.parse。
+// 错误信息保持原样：HTTP 错误为 `HTTP <status>`（不带 URL），解析/网络错误还原为底层异常（unwrapHttpError）。
+// 对应 lib/http.mjs：retries = tries - 1、retryOn 恒真、retryDelayMs(n) = 1000*(n+1)、sleepImpl 注入原 sleep
+const unwrapHttpError = (e) => { throw e.kind === 'http' ? new Error(`HTTP ${e.status}`) : (e.cause ?? e) }
+const getJson = (fetchImpl, url, headers = {}, { tries = 3, sleep = ms => new Promise(r => setTimeout(r, ms)) } = {}) =>
+  fetchJson(url, {
+    fetchImpl,
+    headers,
+    userAgent: 'Mozilla/5.0',
+    timeoutMs: 20_000,
+    retries: tries - 1,
+    retryOn: () => true,
+    retryDelayMs: (n) => 1000 * (n + 1),
+    sleepImpl: sleep,
+  }).catch(unwrapHttpError)
 
 /** 净值：首次（或历史不足）取 4 页 = 80 个估值日，之后只取第 1 页（20 个）与已有历史合并 */
 async function fetchNavs(fetchImpl, code, pages, sleep) {

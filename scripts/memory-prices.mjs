@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import { readJson, writeJsonIfChanged } from './lib/json-io.mjs'
 import { envelopeFor } from './lib/dataset-specs.mjs'
+import { fetchText as httpFetchText } from './lib/http.mjs'
 
 export const SOURCE_URL = 'https://www.dramexchange.com/'
 const OUTPUT = fileURLToPath(new URL('../public/data/memory-prices.json', import.meta.url))
@@ -165,17 +166,10 @@ export function validateLive(sections, now = new Date()) {
   return sections
 }
 
-async function fetchText(url, timeoutMs = 30_000) {
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), timeoutMs)
-  try {
-    const response = await fetch(url, { signal: controller.signal, headers: { 'User-Agent': USER_AGENT, Accept: 'text/html,application/json' } })
-    if (!response.ok) throw new Error(`HTTP ${response.status} ${url}`)
-    return await response.text()
-  } finally {
-    clearTimeout(timer)
-  }
-}
+// 原实现：单次请求、无重试、超时 timeoutMs、头 UA + Accept、!ok 抛 `HTTP <status> <url>`；
+// 对应 lib/http.mjs：retries: 0 + userAgent + headers.Accept，错误信息同为 `HTTP <status> <url>`
+const fetchText = (url, timeoutMs = 30_000) =>
+  httpFetchText(url, { timeoutMs, retries: 0, userAgent: USER_AGENT, headers: { Accept: 'text/html,application/json' } })
 
 /** Internet Archive 里首页每天一份 200 快照的时间戳（升序） */
 export function parseCdx(rows) {

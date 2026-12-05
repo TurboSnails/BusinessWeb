@@ -155,6 +155,13 @@ uv run pytest -q tests/test_fq_site.py
 - 导出后检查 `public/data/fundamental-quant/` 三个 JSON 的日期、更新提示和前推记录。行情未覆盖月末时，页面会标出回退日期。前推名单首次写入即冻结，发现旧名单或旧收益发生变化时脚本会报错。
 - 确认登记簿只追加本次截面读取事件。月度提交包含三个站点数据文件及相应的审计记录。正式预注册前推由既有流程独立维护，站点只转录已记账读数。
 
+## 抓数脚本 HTTP 约定
+
+- 新脚本一律用 `scripts/lib/http.mjs` 的 `fetchJson` / `fetchText` / `fetchWithRetry` / `sleep`，不再自写 fetch、重试、UA、sleep。用法与选项见该文件头注释。
+- 默认：单次超时 30s、失败后重试 2 次（指数退避 + 抖动），只对网络错误、超时、408 / 429 / 5xx 重试；其余 4xx 与 JSON 解析失败直接抛，错误信息带 URL 与状态码。GBK 页面传 `encoding: 'gbk'`。
+- 旧脚本动到时再迁移；迁移必须用参数（`retries`、`retryOn`、`retryDelayMs`、`timeoutMs`、`userAgent`、`headers`）还原原有行为，不顺手改请求头、超时与重试次数。已迁移：`memory-prices`、`kpl-lhb`、`qdii-funds`。
+- 单测放 `scripts/lib/http.test.mjs`（已加入 `npm run test:scripts`），注入 `fetchImpl` / `sleepImpl`，不访问网络。
+
 ## 部署预算（2026-12-01）
 
 **约束**：Vercel Hobby 每天上限 100 次部署；超了以后后续提交显示「Deployment rate limited — retry in 24 hours」，站上数据与代码都停在最后一次成功部署。2026-11-24、11-29、11-30 至 12-01 都撞过（当时每次推 `main` 都建一次部署）。**被 Ignored Build Step（`scripts/vercel-ignore-build.sh`）取消的部署照样计数**（[Vercel 文档](https://vercel.com/docs/project-configuration/project-settings#ignored-build-step)：canceled builds … still count towards your deployment quotas），所以 11-25 加的「只改数据且距上次部署不到 60 分钟就跳过」规则从来没省过额度；12-01 起默认关闭（`VERCEL_SKIP_WINDOW_SECONDS` 默认 0），只保留「只改未被页面引用的 docs → 跳过」（省构建时间）。**现行节流**：生产跟 `deploy` 分支，由 GitHub Actions 决定何时从 `main` 快进推上去（见下「生产部署改跟 deploy 分支」）；`main` 本身不再触发 Vercel 部署。

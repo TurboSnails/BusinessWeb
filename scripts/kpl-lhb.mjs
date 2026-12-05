@@ -7,6 +7,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { assembleDay, buildLatest, buildWindow, candidateDays, checkComplete, dayStats, mergeHistory, parseList, parseSeats, pickDay } from './kpl-lhb-lib.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
+import { fetchJson } from './lib/http.mjs'
 
 const OUT = 'public/data/kpl-lhb.json'
 const RAW = 'data-raw/kpl-lhb/days'
@@ -17,18 +18,17 @@ const API = 'https://datacenter-web.eastmoney.com/api/data/v1/get'
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36'
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-async function getJson(url) {
-  for (let attempt = 0; ; attempt++) {
-    try {
-      const res = await fetch(url, { headers: { 'user-agent': UA, referer: 'https://data.eastmoney.com/stock/lhb.html' }, signal: AbortSignal.timeout(15000) })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      return await res.json()
-    } catch (e) {
-      if (attempt >= 2) throw e
-      await sleep(2000 * (attempt + 1))
-    }
-  }
-}
+// 原实现：最多 3 次（失败后重试 2 次），不论错误类型都重试，等待 2s、4s；单次超时 15s；
+// 头 user-agent + referer；!ok 抛 HTTP <status>。对应 lib/http.mjs：retries: 2、retryOn 恒真、
+// retryDelayMs(n) = 2000 * (n + 1)（n 从 0 起）、timeoutMs: 15000
+const getJson = (url) => fetchJson(url, {
+  userAgent: UA,
+  headers: { referer: 'https://data.eastmoney.com/stock/lhb.html' },
+  timeoutMs: 15000,
+  retries: 2,
+  retryOn: () => true,
+  retryDelayMs: (n) => 2000 * (n + 1),
+}).catch((e) => { throw e.kind === 'http' ? new Error(`HTTP ${e.status}`) : (e.cause ?? e) }) // 错误信息保持原样（不带 URL）
 
 /** 分页取完整张报表；「返回数据为空」（code 9201）返回空数组 */
 async function report(reportName, date, sortColumns) {
