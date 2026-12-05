@@ -1,0 +1,721 @@
+{
+ "study": "L-135",
+ "date": "2026-12-06",
+ "prereg": "a62eebbf9",
+ "window": {
+  "start": "2008-01-02",
+  "end": "2026-12-04"
+ },
+ "verdict": {
+  "C1": "部分成立（历史）",
+  "C2": "部分成立（历史）"
+ },
+ "failed": {
+  "C1": [
+   "R3"
+  ],
+  "C2": [
+   "R1",
+   "R4",
+   "R6"
+  ]
+ },
+ "main": [
+  {
+   "key": "H",
+   "label": "一直持有沪深 300 全收益",
+   "kind": "对照",
+   "cagr": 0.52,
+   "mdd": -71.33,
+   "sharpe": 0.05,
+   "avgPos": null
+  },
+  {
+   "key": "C1",
+   "label": "C1 RSRS（光大 2019 跟踪口径）",
+   "kind": "防守型",
+   "cagr": 8.46,
+   "mdd": -43.89,
+   "sharpe": 0.46,
+   "avgPos": 0.468
+  },
+  {
+   "key": "K1",
+   "label": "同平均仓位恒定持有（47%）",
+   "kind": "对照",
+   "cagr": 2.1,
+   "mdd": -41.86,
+   "sharpe": 0.05,
+   "avgPos": 0.468
+  },
+  {
+   "key": "C2",
+   "label": "C2 52 周高点锚定（Li & Yu 2012）",
+   "kind": "防守型",
+   "cagr": 2.47,
+   "mdd": -47.66,
+   "sharpe": 0.12,
+   "avgPos": 0.911
+  },
+  {
+   "key": "K2",
+   "label": "同平均仓位恒定持有（91%）",
+   "kind": "对照",
+   "cagr": 0.9,
+   "mdd": -67.59,
+   "sharpe": 0.05,
+   "avgPos": 0.911
+  }
+ ],
+ "gates": {
+  "C1": [
+   {
+    "id": "D1",
+    "label": "D1 回撤比持有浅 ≥ 10 个百分点",
+    "pass": true,
+    "text": "+27.44 个百分点"
+   },
+   {
+    "id": "D2",
+    "label": "D2 年化不低于持有 − 1",
+    "pass": true,
+    "text": "+7.94 个百分点"
+   },
+   {
+    "id": "D3",
+    "label": "D3 年化胜过同平均仓位",
+    "pass": true,
+    "text": "+6.36 个百分点（仓位 47%）"
+   },
+   {
+    "id": "R1",
+    "label": "R1 前后两半都成立",
+    "pass": true,
+    "text": "回撤差 +27.44 / +0.11，年化差 +16.64 / −0.58"
+   },
+   {
+    "id": "R2",
+    "label": "R2 信号再晚一期",
+    "pass": true,
+    "text": "回撤差 +25.30，年化差 +4.59"
+   },
+   {
+    "id": "R3",
+    "label": "R3 时机安慰剂（Holm，2 个候选）",
+    "pass": false,
+    "text": "p = 0.220"
+   },
+   {
+    "id": "R4",
+    "label": "R4 去掉防守最好的一段危机",
+    "pass": true,
+    "text": "去掉 2015-06 起一段后回撤差 +27.44"
+   },
+   {
+    "id": "R5",
+    "label": "R5 成本翻倍",
+    "pass": true,
+    "text": "回撤差 +27.21，年化差 +7.23"
+   },
+   {
+    "id": "R6",
+    "label": "R6 2015 年起",
+    "pass": true,
+    "text": "回撤差 +4.61，年化差 +2.98"
+   }
+  ],
+  "C2": [
+   {
+    "id": "D1",
+    "label": "D1 回撤比持有浅 ≥ 10 个百分点",
+    "pass": true,
+    "text": "+23.67 个百分点"
+   },
+   {
+    "id": "D2",
+    "label": "D2 年化不低于持有 − 1",
+    "pass": true,
+    "text": "+1.96 个百分点"
+   },
+   {
+    "id": "D3",
+    "label": "D3 年化胜过同平均仓位",
+    "pass": true,
+    "text": "+1.58 个百分点（仓位 91%）"
+   },
+   {
+    "id": "R1",
+    "label": "R1 前后两半都成立",
+    "pass": false,
+    "text": "回撤差 +23.74 / −3.96，年化差 +5.57 / −1.74"
+   },
+   {
+    "id": "R2",
+    "label": "R2 信号再晚一期",
+    "pass": true,
+    "text": "回撤差 +28.47，年化差 +4.28"
+   },
+   {
+    "id": "R3",
+    "label": "R3 时机安慰剂（Holm，2 个候选）",
+    "pass": true,
+    "text": "p = 0.045"
+   },
+   {
+    "id": "R4",
+    "label": "R4 去掉防守最好的一段危机",
+    "pass": false,
+    "text": "去掉 2008-01 起一段后回撤差 −1.60"
+   },
+   {
+    "id": "R5",
+    "label": "R5 成本翻倍",
+    "pass": true,
+    "text": "回撤差 +23.41，年化差 +1.90"
+   },
+   {
+    "id": "R6",
+    "label": "R6 2015 年起",
+    "pass": false,
+    "text": "回撤差 −1.60，年化差 −2.52"
+   }
+  ]
+ },
+ "segments": [
+  {
+   "label": "2015 年起",
+   "H": [
+    3.37,
+    -46.06
+   ],
+   "C1": [
+    6.34,
+    -41.45
+   ],
+   "C2": [
+    0.85,
+    -47.66
+   ]
+  },
+  {
+   "label": "2020 年起",
+   "H": [
+    2.1,
+    -41.56
+   ],
+   "C1": [
+    0.29,
+    -41.45
+   ],
+   "C2": [
+    1.07,
+    -45.52
+   ]
+  },
+  {
+   "label": "2023 年起",
+   "H": [
+    3.61,
+    -22.41
+   ],
+   "C1": [
+    1.79,
+    -22.69
+   ],
+   "C2": [
+    3.61,
+    -22.41
+   ]
+  },
+  {
+   "label": "光大发表后（2017-05 起）",
+   "H": [
+    4.07,
+    -41.56
+   ],
+   "C1": [
+    3.5,
+    -41.45
+   ],
+   "C2": null
+  }
+ ],
+ "everbright": {
+  "paperCagr": 10.9,
+  "paperMdd": -13.7,
+  "cagr": 10.07,
+  "mdd": -14.48,
+  "hCagr": 4.94,
+  "hMdd": -32.46
+ },
+ "yearly": [
+  {
+   "year": 2008,
+   "H": -65.6,
+   "C1": -30.4,
+   "C2": -33.5
+  },
+  {
+   "year": 2009,
+   "H": 98.6,
+   "C1": 58.4,
+   "C2": 98.6
+  },
+  {
+   "year": 2010,
+   "H": -11.6,
+   "C1": 14.1,
+   "C2": -11.6
+  },
+  {
+   "year": 2011,
+   "H": -24.0,
+   "C1": -5.0,
+   "C2": -24.0
+  },
+  {
+   "year": 2012,
+   "H": 9.8,
+   "C1": 16.3,
+   "C2": 9.8
+  },
+  {
+   "year": 2013,
+   "H": -5.3,
+   "C1": 7.5,
+   "C2": -5.3
+  },
+  {
+   "year": 2014,
+   "H": 55.8,
+   "C1": 49.5,
+   "C2": 55.8
+  },
+  {
+   "year": 2015,
+   "H": 7.2,
+   "C1": 40.5,
+   "C2": -3.1
+  },
+  {
+   "year": 2016,
+   "H": -9.3,
+   "C1": 7.0,
+   "C2": -12.2
+  },
+  {
+   "year": 2017,
+   "H": 24.3,
+   "C1": 13.7,
+   "C2": 24.3
+  },
+  {
+   "year": 2018,
+   "H": -23.6,
+   "C1": -1.5,
+   "C2": -23.6
+  },
+  {
+   "year": 2019,
+   "H": 39.2,
+   "C1": 21.1,
+   "C2": 27.2
+  },
+  {
+   "year": 2020,
+   "H": 29.9,
+   "C1": 14.5,
+   "C2": 29.9
+  },
+  {
+   "year": 2021,
+   "H": -3.5,
+   "C1": -3.5,
+   "C2": -3.5
+  },
+  {
+   "year": 2022,
+   "H": -19.8,
+   "C1": -13.9,
+   "C2": -25.3
+  },
+  {
+   "year": 2023,
+   "H": -9.1,
+   "C1": -16.9,
+   "C2": -9.1
+  },
+  {
+   "year": 2024,
+   "H": 18.2,
+   "C1": 18.0,
+   "C2": 18.2
+  },
+  {
+   "year": 2025,
+   "H": 21.0,
+   "C1": 14.9,
+   "C2": 21.0
+  },
+  {
+   "year": 2026,
+   "H": -11.6,
+   "C1": -4.9,
+   "C2": -11.6
+  }
+ ],
+ "explore": [
+  {
+   "id": "E1",
+   "label": "光大 2017 价格优化右偏标准分",
+   "study": "lab-range-compression",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": 9.34,
+   "mdd": -32.31,
+   "sharpe": 0.58,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": 7.15,
+   "avgPos": 0.39,
+   "trades": 74,
+   "since2020": -1.18
+  },
+  {
+   "id": "E2a",
+   "label": "ICU 均线 20 日",
+   "study": "lab-range-compression",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": -5.03,
+   "mdd": -64.53,
+   "sharpe": -0.38,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": -7.08,
+   "avgPos": 0.49,
+   "trades": 924,
+   "since2020": -5.22
+  },
+  {
+   "id": "E2b",
+   "label": "简单 20 日均线",
+   "study": "lab-range-compression",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": 2.81,
+   "mdd": -37.12,
+   "sharpe": 0.12,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": 0.77,
+   "avgPos": 0.51,
+   "trades": 508,
+   "since2020": -5.6
+  },
+  {
+   "id": "E3",
+   "label": "成交额加权回归 RSRS",
+   "study": "lab-etf-volume",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": 7.37,
+   "mdd": -49.61,
+   "sharpe": 0.4,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": 5.28,
+   "avgPos": 0.47,
+   "trades": 118,
+   "since2020": -0.71
+  },
+  {
+   "id": "E4",
+   "label": "OBV 月频 6 信号平均（Neely 等 2014）",
+   "study": "lab-etf-volume",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": 1.25,
+   "mdd": -44.87,
+   "sharpe": 0.04,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": -0.7,
+   "avgPos": 0.56,
+   "trades": 81,
+   "since2020": -3.54
+  },
+  {
+   "id": "E5",
+   "label": "RSRS × 跌停潮半仓",
+   "study": "lab-liquidity-defense",
+   "start": "2008-01-02",
+   "end": "2023-10-31",
+   "cagr": 7.78,
+   "mdd": -39.91,
+   "sharpe": 0.45,
+   "hCagr": -0.62,
+   "hMdd": -71.33,
+   "vsK": 6.04,
+   "avgPos": 0.44,
+   "trades": 128,
+   "since2020": -4.66
+  },
+  {
+   "id": "E5",
+   "label": "参照 跌停潮单项",
+   "study": "lab-liquidity-defense",
+   "start": "2008-01-02",
+   "end": "2023-10-31",
+   "cagr": 1.65,
+   "mdd": -57.83,
+   "sharpe": 0.07,
+   "hCagr": -0.62,
+   "hMdd": -71.33,
+   "vsK": 1.63,
+   "avgPos": 0.89,
+   "trades": 56,
+   "since2020": -0.77
+  },
+  {
+   "id": "E5",
+   "label": "参照 RSRS 同窗",
+   "study": "lab-liquidity-defense",
+   "start": "2008-01-02",
+   "end": "2023-10-31",
+   "cagr": 8.41,
+   "mdd": -43.89,
+   "sharpe": 0.44,
+   "hCagr": -0.62,
+   "hMdd": -71.33,
+   "vsK": 6.77,
+   "avgPos": 0.48,
+   "trades": 111,
+   "since2020": -4.66
+  },
+  {
+   "id": "E6",
+   "label": "钝化 RSRS（光大 2019）",
+   "study": "lab-divergent-cn-timing",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": 8.81,
+   "mdd": -45.3,
+   "sharpe": 0.45,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": 6.82,
+   "avgPos": 0.54,
+   "trades": 112,
+   "since2020": -2.59
+  },
+  {
+   "id": "E7",
+   "label": "高阶矩（本站参数）",
+   "study": "lab-divergent-cn-timing",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": 2.74,
+   "mdd": -62.39,
+   "sharpe": 0.12,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": 0.74,
+   "avgPos": 0.52,
+   "trades": 275,
+   "since2020": -3.72
+  },
+  {
+   "id": "E8",
+   "label": "10 年国债 60 日上行则半仓",
+   "study": "lab-money-credit-cn",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": -0.39,
+   "mdd": -65.56,
+   "sharpe": -0.02,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": -1.74,
+   "avgPos": 0.78,
+   "trades": 210,
+   "since2020": -2.6
+  },
+  {
+   "id": "E9",
+   "label": "ERP 便宜时满仓、否则 RSRS",
+   "study": "lab-erp-timing-cn",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": 7.62,
+   "mdd": -43.89,
+   "sharpe": 0.39,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": 5.77,
+   "avgPos": 0.6,
+   "trades": 94,
+   "since2020": 0.56
+  },
+  {
+   "id": "E10",
+   "label": "半底仓 + 半仓 RSRS",
+   "study": "lab-dividend-spread-variants",
+   "start": "2008-01-02",
+   "end": "2026-11-27",
+   "cagr": 4.88,
+   "mdd": -59.16,
+   "sharpe": 0.24,
+   "hCagr": 0.59,
+   "hMdd": -71.33,
+   "vsK": 3.32,
+   "avgPos": 0.73,
+   "trades": 124,
+   "since2020": -0.8
+  },
+  {
+   "id": "E10",
+   "label": "参照 半底仓 + 半仓朋友择时",
+   "study": "lab-dividend-spread-variants",
+   "start": "2008-01-02",
+   "end": "2026-11-27",
+   "cagr": 2.82,
+   "mdd": -52.46,
+   "sharpe": 0.12,
+   "hCagr": 0.59,
+   "hMdd": -71.33,
+   "vsK": 1.0,
+   "avgPos": 0.64,
+   "trades": 206,
+   "since2020": 1.5
+  },
+  {
+   "id": "E11",
+   "label": "股息差高位持 RSRS",
+   "study": "lab-dividend-spread-cycle",
+   "start": "2008-01-02",
+   "end": "2026-11-27",
+   "cagr": 2.6,
+   "mdd": -67.59,
+   "sharpe": 0.14,
+   "hCagr": 0.59,
+   "hMdd": -71.33,
+   "vsK": 1.82,
+   "avgPos": 0.95,
+   "trades": 24,
+   "since2020": 0.34
+  },
+  {
+   "id": "E11",
+   "label": "参照 高位持朋友择时（L-064 写法）",
+   "study": "lab-dividend-spread-cycle",
+   "start": "2008-01-02",
+   "end": "2026-11-27",
+   "cagr": 1.29,
+   "mdd": -64.92,
+   "sharpe": 0.08,
+   "hCagr": 0.59,
+   "hMdd": -71.33,
+   "vsK": 0.38,
+   "avgPos": 0.92,
+   "trades": 36,
+   "since2020": -1.11
+  },
+  {
+   "id": "E12a",
+   "label": "只用 52 周高点",
+   "study": "lab-erp-timing-cn",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": 0.84,
+   "mdd": -47.66,
+   "sharpe": 0.04,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": -0.13,
+   "avgPos": 0.89,
+   "trades": 11,
+   "since2020": -1.03
+  },
+  {
+   "id": "E12b",
+   "label": "只用历史高点",
+   "study": "lab-erp-timing-cn",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": 0.47,
+   "mdd": -71.33,
+   "sharpe": 0.05,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": -0.05,
+   "avgPos": 1.0,
+   "trades": 1,
+   "since2020": 0.0
+  },
+  {
+   "id": "E13",
+   "label": "RSRS 基础标准分（不乘 R²）",
+   "study": "lab-range-compression",
+   "start": "2008-01-02",
+   "end": "2026-12-04",
+   "cagr": 6.89,
+   "mdd": -49.37,
+   "sharpe": 0.37,
+   "hCagr": 0.52,
+   "hMdd": -71.33,
+   "vsK": 4.8,
+   "avgPos": 0.47,
+   "trades": 151,
+   "since2020": -3.36
+  }
+ ],
+ "frontier": [
+  {
+   "study": "lab-range-compression",
+   "title": "缩量横盘突破",
+   "text": "学术原型是 BLL 1992 的区间突破；实务界改用「支撑和阻力谁更强」来量，即光大 RSRS，信号不会过稀。本轮把 RSRS 原样作确认候选 C1。"
+  },
+  {
+   "study": "lab-liquidity-defense",
+   "title": "流动性踩踏防守",
+   "text": "2023-11 以后的留出期还锁着；改阈值属冷却期。只试了「跌停潮管急跌 + RSRS 管慢熊」的叠加（E5，到 2023-10）。"
+  },
+  {
+   "study": "lab-divergent-cn-timing",
+   "title": "择时按专长分工",
+   "text": "中国股市的趋势周期更短（Sun & Glabadanidis 2022），12 个月动量失灵不奇怪；波动率管理的样本外多数不胜原组合（Cederburg 等 2020）。试了钝化 RSRS 与高阶矩（E6、E7）。"
+  },
+  {
+   "study": "lab-money-credit-cn",
+   "title": "货币与信用",
+   "text": "货币量指标都测过、在冷却期；能换的只有利率方向。10 年国债上行就半仓（E8）比持有还差。"
+  },
+  {
+   "study": "lab-erp-timing-cn",
+   "title": "股债性价比",
+   "text": "Li & Yu 2012（JFE）：离 52 周高点近未来涨得多、离历史高点近涨得少，G7 都成立，A 股大盘没人做过——作确认候选 C2。另试 ERP 便宜时否决 RSRS 卖出（E9）。"
+  },
+  {
+   "study": "lab-dividend-spread-variants",
+   "title": "股息差 + 影子择时",
+   "text": "问题在影子择时本身。把「半底仓 + 半仓朋友择时」的影子换成 RSRS（E10）。L-110 前推不动。"
+  },
+  {
+   "study": "lab-dividend-spread-cycle",
+   "title": "股息差大周期",
+   "text": "原写法卡在 2008 年防不住；高位时改用 RSRS（E11）。"
+  },
+  {
+   "study": "lab-etf-volume",
+   "title": "ETF 择时加成交量",
+   "text": "Neely 等 2014 的 OBV 成交量信号、光大 2019 的成交额加权 RSRS（E3、E4）；Han & Li 2017 发现中国情绪月频是顺势的，「过热不开仓」方向可能就错了。"
+  }
+ ],
+ "latest": {
+  "date": "2026-12-04",
+  "rsrs": -0.49,
+  "c1": 0.0,
+  "c2": 1.0
+ }
+}
