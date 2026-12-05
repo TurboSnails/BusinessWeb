@@ -39,6 +39,11 @@ export const SOURCES = {
     file: 'industry/innovative-drug.json',
     description: '研发流程、治疗领域、CXO与对外授权，看懂创新药的价值链与风险结构。',
   },
+  onco: {
+    label: '精准肿瘤',
+    file: 'industry/precision-oncology.json',
+    description: '早筛、选药、MRD 复发监测、数据与 AI、个体化疫苗与细胞疗法，沿着患者路径看个体化抗癌的价值链。',
+  },
   lowalt: {
     label: '低空经济',
     file: 'industry/low-altitude.json',

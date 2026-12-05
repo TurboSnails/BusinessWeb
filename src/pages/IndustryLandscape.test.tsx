@@ -59,6 +59,7 @@ describe('产业格局', () => {
       新能源车与智驾: ['ev-adas.json', '产业全景'],
       光伏与储能: ['pv-storage.json', '产业全景'],
       创新药: ['innovative-drug.json', '产业全景'],
+      精准肿瘤: ['precision-oncology.json', '产业全景'],
       低空经济: ['low-altitude.json', '产业全景'],
       商业航天: ['commercial-space.json', '产业全景'],
       军工: ['military.json', '产业特点'],
@@ -85,7 +86,7 @@ describe('产业格局', () => {
   })
 
   it('每个产业的主要章节末尾有「受益公司」，含技术壁垒与技术前景两类', () => {
-    for (const file of ['ai-compute', 'robots', 'ev-adas', 'military', 'semiconductor', 'solid-state', 'banks']) {
+    for (const file of ['ai-compute', 'robots', 'ev-adas', 'military', 'semiconductor', 'solid-state', 'banks', 'precision-oncology']) {
       const tree = JSON.parse(readFileSync(resolve('public/industry', `${file}.json`), 'utf8'))
       const benefit = tree.c.map((c: any) => c.c?.[c.c.length - 1]).filter((n: any) => n?.t === '受益公司')
       expect(benefit.length, file).toBeGreaterThan(0)

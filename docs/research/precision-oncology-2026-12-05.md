@@ -2,6 +2,7 @@
 
 - 价格：2026-12-04 美股收盘（Yahoo / yfinance 1.8.0，2026-12-05 抓取）。原始数据：`public/research/precision-oncology-2026-12-05/yfinance-2026-12-05.json`
 - 财务：截至 2026-09-30 单季；指引与事件来自公司 8-K / 10-Q 和行业媒体，未逐份核读原件的标「待核」
+- 主题页：产业格局「精准肿瘤」页签（`/industry-landscape?tab=onco`，数据 `public/industry/precision-oncology.json`），含中国市场章节
 - 公司库：本轮新增 9 家美股研究页（`src/data/companyCore.ts` 的 `oncologyCompanies` + `src/data/details/health.ts`），站内路径 `/research-notes/us/<代码>`
 - 起因：用户与 Codex 的讨论（德鲁肯米勒重仓 NTRA → 个性化抗癌产业链）。本文核对了其中的数字，并纠正几处事实；同日经五方圆桌复核（第 7 节），第 4、5 节为复核后的版本
 - 性质：研究笔记，情景价是研究假设，不是目标价，不构成投资建议
