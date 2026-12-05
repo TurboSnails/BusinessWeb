@@ -1,0 +1,52 @@
+name: Record L-140 ERP + RSRS forward
+
+# L-140 前推记录（docs/research/erp-rsrs-forward-2026-12-06/SPEC.md）：每个 A 股交易日收盘后，用中证指数官网 000300 最高 / 最低 / 收盘
+# 与 H00300 收盘算光大 RSRS；月末读 L-057 前推记录（public/data/erp-forward/l057.jsonl）当月行的乐咕滚动 PE 与 10 年国债算股债性价比 z；
+# 记下目标仓位 G = max(ERP 便宜, RSRS 状态)，重算净值，写入 public/data/erp-rsrs-forward/l140.json。
+# 时间（北京）：19:50、23:30（周一至周五，UTC 11:50 / 15:30），次日 07:30（周日至周四，UTC 23:30）——各排在 L-057 工作流
+# 北京 19:00 / 23:00 / 06:30 之后，月末那天等 L-057 写入；第 t 日的行须在 t+1 日北京 15:00 前写入（07:30 那次是最后一次按时机会）。
+# 休市日脚本发现没有新收盘就不写。已写入的行只追加；被改写时脚本退出码 2（不写），官网重取值与已记值不符退出码 2（照常追加），
+# 过了时限仍没写入、晚于时限写入、写了 erpMissing 时退出码 1 → 工作流失败 → data-freshness 巡检告警。
+on:
+  schedule:
+    - cron: '50 11 * * 1-5'
+    - cron: '30 15 * * 1-5'
+    - cron: '30 23 * * 0-4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-publish
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Record ERP + RSRS ledger
+        id: rec
+        continue-on-error: true
+        run: node scripts/erp-rsrs-forward-record.mjs
+      - name: Commit if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/erp-rsrs-forward/l140.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(erp-rsrs-forward): L-140 前推记录 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh
+      - name: Fail if the recorder failed
+        if: steps.rec.outcome == 'failure'
+        run: |
+          echo '::error::L-140 记录脚本失败（抓取失败、过了时限仍没写入、ERP 取不到、冻结内容被改写或官网值与已记值不符），见上一步日志'
+          exit 1
