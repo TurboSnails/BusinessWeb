@@ -4,17 +4,17 @@
     {
       "id": "legulegu-index-basic-pe",
       "url": "https://legulegu.com/api/stockdata/index-basic-pe",
-      "fetchedAt": "2026-12-04T22:46:49.670Z"
+      "fetchedAt": "2026-12-05T03:44:02.271Z"
     },
     {
       "id": "eniu-hsi-pe",
       "url": "https://eniu.com/chart/peindex/hkhsi/t/all",
-      "fetchedAt": "2026-12-04T22:46:49.670Z"
+      "fetchedAt": "2026-12-05T03:44:02.271Z"
     },
     {
       "id": "hkma-hibor-daily",
       "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=100&offset=0&sortby=end_of_date&sortorder=desc",
-      "fetchedAt": "2026-12-04T22:46:49.670Z"
+      "fetchedAt": "2026-12-05T03:44:02.271Z"
     },
     {
       "id": "index-history",
@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-04T22:46:49.670Z",
+  "generatedAt": "2026-12-05T03:44:02.271Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -118,8 +118,8 @@
             "percentile": 0.5875
           },
           "price": {
-            "value": 22536.62,
-            "date": "2026-12-03",
+            "value": 22272.52,
+            "date": "2026-12-04",
             "source": "index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）"
           },
           "rate": {
