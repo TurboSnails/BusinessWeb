@@ -1,0 +1,8 @@
+{
+  "raw/USMV_yahoo_chart.json": "b41c9b54ec9c7c7b2192fbaece045deb59df878c4bbd7eb197838b5a8f099069",
+  "raw/SPLV_yahoo_chart.json": "d2bb0b72834d07bdd94859bde989924c0a077c57c64c74ae139e76a7e1226ab8",
+  "raw/SPY_yahoo_chart.json": "65f3e29da1061e2b22eef1cec7551e19ab7ef8a42982f39615539084491e31ac",
+  "ixic_month_end.json": "a9f5ac0919c5f014676eaa29b0be1deb4195b7212d7ddcd853fac47ab988a9c0",
+  "downloaded": "2026-12-06",
+  "source": "https://query1.finance.yahoo.com/v8/finance/chart/{s}?period1=0&period2=1800000000&interval=1d&events=div"
+}
