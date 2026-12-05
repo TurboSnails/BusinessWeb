@@ -1,0 +1,12 @@
+{
+ "cm_eth_raw.json": {
+  "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=eth&metrics=PriceUSD&frequency=1d&start_time=2015-08-01&end_time=2026-12-05&page_size=10000&paging_from=start",
+  "sha256": "0f5ebc2a6c6ddd684d2b3682f7dc2c24d8021480c8bc2bbea378a66f826431f3"
+ },
+ "binance_ethusdt_1d_raw.json": {
+  "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1d (分页)",
+  "sha256": "00c9511d6b795b08872f9bc50a675d71bb05f7fa7e4168702596979cda67ea48",
+  "rows": 3398
+ },
+ "fetchedAt": "2026-12-05T19:19:46+00:00"
+}
