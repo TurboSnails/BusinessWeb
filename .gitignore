@@ -23,6 +23,8 @@ __pycache__/
 .cache/market-cycle-hsi-turnover/
 .cache/us-market-breadth/
 .cache/dcf-prefill/
+# tsc 增量信息（npm run typecheck）
+.cache/tsc/
 
 # 再平衡研究的原始下载数据只留在本机；提交时只记录来源、下载时间与校验值（见各目录 SOURCES.md）
 data-raw/stock5-rebalance/*.json

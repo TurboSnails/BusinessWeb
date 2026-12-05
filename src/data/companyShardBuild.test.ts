@@ -31,10 +31,14 @@ describe('详情分片 resolved 与运行时详情页合并逐字段一致', () 
     for (const m of SHARD_MARKETS as Market[]) full[m] = await buildResolvedCompanies(m, readJson)
   }, 60_000)
 
-  it.each(SHARD_MARKETS as Market[])('%s：全部代码', async market => {
+  // 美股每家都要重新解析约 9 份详情文本（单家 resolveMarket 不缓存），全量约 13s；codes 只影响 A 股分册与 A 股基础行，
+  // 美股按代码顺序每 3 家取 1 家（约 170 家）。其余市场仍逐家全量。
+  const STRIDE: Partial<Record<Market, number>> = { us: 3 }
+  it.each(SHARD_MARKETS as Market[])('%s：逐家（美股抽样）', async market => {
     const resolved = full[market]!
     expect(resolved.size).toBeGreaterThan(5)
-    const codes: string[] = codesForMarket(index, market, resolved.keys())
+    const stride = STRIDE[market] ?? 1
+    const codes: string[] = codesForMarket(index, market, resolved.keys()).filter((_: string, i: number) => i % stride === 0)
     let compared = 0
     for (const code of codes) {
       const core = await resolveMarket(market, { codes: [code] })

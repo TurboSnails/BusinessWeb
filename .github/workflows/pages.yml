@@ -47,6 +47,13 @@ jobs:
             package-lock.json
             obsidian-plugin/package-lock.json
       - run: npm ci
+      # tsc 增量信息（npm run typecheck 写 .cache/tsc/）：按文件内容哈希判断改动，跨运行复用安全；
+      # 命中时类型检查从约 40s 降到十几秒（check 是 Pages 发布的关键路径）
+      - uses: actions/cache@v6
+        with:
+          path: .cache/tsc
+          key: tsc-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
+          restore-keys: tsc-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
       - run: npm run typecheck
       - run: npm run lint
       - run: npm run test:scripts
