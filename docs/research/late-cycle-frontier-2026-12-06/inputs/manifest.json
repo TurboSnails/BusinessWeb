@@ -1,0 +1,36 @@
+{
+ "downloadedAt": "2026-12-06",
+ "source": "FRED fredgraph.csv（当前修订版）",
+ "files": {
+  "TBSDODNS": {
+   "sha256": "16dde6ff8cc04bb4c7842ed7520aac02701ab8e9f741d97a00d1abea904188d7",
+   "rows": 323,
+   "first": "1945-10-01",
+   "last": "2026-04-01"
+  },
+  "CMDEBT": {
+   "sha256": "8ebafa61f07ff9ac434209ac50b2f72c9489c1785efa4593f1cb7f0ccecee3cb",
+   "rows": 323,
+   "first": "1945-10-01",
+   "last": "2026-04-01"
+  },
+  "GDP": {
+   "sha256": "4d486572ad2e9611d2739aa0d9cd0a2f146bcf78b74a8f7fc2eef6fdd2400be7",
+   "rows": 319,
+   "first": "1947-01-01",
+   "last": "2026-07-01"
+  },
+  "QUSR628BIS": {
+   "sha256": "10f27372357dba66f06d829931525a6626d1efd8c80a9a1204c3afbb81bca0de",
+   "rows": 226,
+   "first": "1970-01-01",
+   "last": "2026-04-01"
+  },
+  "CPIAUCNS": {
+   "sha256": "0e1fc35d62c4b76698418b4e6a8f259ca23407a52bf3f5971597afe0388cadfc",
+   "rows": 1366,
+   "first": "1913-01-01",
+   "last": "2026-10-01"
+  }
+ }
+}
