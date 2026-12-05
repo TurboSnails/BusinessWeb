@@ -1,0 +1,52 @@
+import React from 'react'
+import { render, screen, within } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import data from './data/cn-select-frontier.json'
+import CnSelectFrontierStudy from './CnSelectFrontierStudy'
+
+const pct = (v: number): string => `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}%`
+
+describe('研究中 · L-137 A 股选股 / 转债 / 另类防守资产前沿复查', () => {
+  it('结论来自回测结果：C1 不通过（回撤深）、C2 部分成立（只差成本翻倍），不改规则', () => {
+    render(<CnSelectFrontierStudy />)
+    const card = screen.getByTestId('lab-cn-select-frontier')
+    expect(card.id).toBe('lab-cn-select-frontier')
+    expect(data.verdict.C1).toBe('不通过')
+    expect(data.verdict.C2).toBe('部分成立（历史）')
+    expect(data.failed.C2).toEqual(['R5'])
+    expect(data.failed.C1).toContain('O2')
+    expect(card.textContent).toContain(data.prereg)
+    expect(card.textContent).toContain('不改任何规则')
+    const answer = screen.getByTestId('lab-cn-select-frontier-answer').textContent ?? ''
+    for (const r of [...data.cb.rows, ...data.fut.rows.filter(x => x.key === 'C2' || x.key === 'B')]) {
+      expect(answer).toContain(pct(r.cagr))
+      expect(answer).toContain(pct(r.mdd))
+    }
+    expect(answer).toContain(data.fut.r5CagrDiff.toFixed(3))
+    expect(data.fut.r5CagrDiff).toBeLessThan(1)
+  })
+
+  it('逐项前沿检索覆盖本族 8 项研究，3 项回测', () => {
+    render(<CnSelectFrontierStudy />)
+    const rows = within(screen.getByTestId('lab-cn-select-frontier-frontier')).getAllByRole('row').slice(1)
+    expect(rows).toHaveLength(8)
+    expect(data.frontier.filter(f => f.tested).map(f => f.id)).toEqual(['lab-cbond-double-low', 'lab-cn-cta', 'lab-cn-gold-leg'])
+  })
+
+  it('主表、门槛与探索网格行数正确；门槛文字与通过与否一致', () => {
+    render(<CnSelectFrontierStudy />)
+    expect(within(screen.getByTestId('lab-cn-select-frontier-cb')).getAllByRole('row').slice(1)).toHaveLength(3)
+    expect(within(screen.getByTestId('lab-cn-select-frontier-fut')).getAllByRole('row').slice(1)).toHaveLength(4)
+    const gates = within(screen.getByTestId('lab-cn-select-frontier-gates')).getAllByRole('row').slice(1)
+    expect(gates).toHaveLength(9)
+    expect(data.fut.gates.filter(g => !g.pass).map(g => g.id)).toEqual(['R5'])
+    expect(gates[7].textContent).toContain('R5 成本翻倍仍过 O1、O2：不过')
+    expect(within(screen.getByTestId('lab-cn-select-frontier-explore')).getAllByRole('row').slice(1)).toHaveLength(data.explore.length)
+    expect(data.explore.length).toBe(11)
+    expect(card()).toContain('不能据此采用')
+  })
+})
+
+function card(): string {
+  return screen.getByTestId('lab-cn-select-frontier').textContent ?? ''
+}
