@@ -193,7 +193,7 @@ export default function LateCycleFrontierStudy(): JSX.Element {
       <h4 className="ss-h3">保留</h4>
       <ul className="ss-list">
         <li>信贷与 GDP 用的是修订后的数据，阈值来自含美国在内的 42 国面板；行业泡沫的「加速」阈值来自包含 2000 年的论文样本，C2 在 2000 年的好处属于样本内。</li>
-        <li>美股 1973–2026 年数据已被反复使用，即使通过也只能算「历史未证伪」；本月美股检验名额已用完，本份按用户要求超额，安慰剂按 0.10/18 从严判。</li>
+        <li>美股 1973–2026 年数据已被反复使用，即使通过也只能算「历史未证伪」；本月美股确认名额已用完，本份按登记簿规则 7 只作超预算探索、不判等级（门槛读数照列，安慰剂按 0.10/18 从严）。</li>
         <li>第二实现独立重算 {data.replication.n} 个数字，最大差 {data.replication.maxDiff.toExponential(1)}。没有读锁箱，没有加杠杆。</li>
       </ul>
     </article>

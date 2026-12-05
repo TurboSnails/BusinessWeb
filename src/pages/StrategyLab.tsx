@@ -46,6 +46,13 @@ import VolTargetStudy from '../features/strategy-lab/VolTargetStudy'
 import WeeklyDecisionStudy from '../features/strategy-lab/WeeklyDecisionStudy'
 import GsrSilverForwardStudy from '../features/strategy-lab/GsrSilverForwardStudy'
 import StrategyOptimizeStudy from '../features/strategy-lab/StrategyOptimizeStudy'
+import CnSelectFrontierStudy from '../features/strategy-lab/CnSelectFrontierStudy'
+import EtfHkCrossFrontierStudy from '../features/strategy-lab/EtfHkCrossFrontierStudy'
+import CnTimingFrontierStudy from '../features/strategy-lab/CnTimingFrontierStudy'
+import RotationFrontierStudy from '../features/strategy-lab/RotationFrontierStudy'
+import VolDefenseFrontierStudy from '../features/strategy-lab/VolDefenseFrontierStudy'
+import TrendFrontierStudy from '../features/strategy-lab/TrendFrontierStudy'
+import LateCycleFrontierStudy from '../features/strategy-lab/LateCycleFrontierStudy'
 import StaleScoringStudy from '../features/strategy-lab/StaleScoringStudy'
 import BofaCssStudy from '../features/strategy-lab/BofaCssStudy'
 import TierBufferStudy from '../features/strategy-lab/TierBufferStudy'
@@ -155,11 +162,13 @@ const studyComponents = {
   'lab-nasdaq-semis': NasdaqSemisHeatStudy,
   'lab-liquidity': LiquidityStudy,
   'lab-predictor-zoo-us': PredictorZooUsStudy,
+  'lab-late-cycle-frontier': LateCycleFrontierStudy,
   'lab-late-warning': LateWarningStudy,
   'lab-divergent-late-cycle': DivergentLateCycleStudy,
   'lab-radar-vix': RadarVixStudy,
   'lab-stale-scoring': StaleScoringStudy,
   'lab-druckenmiller': DruckenmillerNote,
+  'lab-trend-frontier': TrendFrontierStudy,
   'lab-divergent-trend': DivergentTrendStudy,
   'lab-trend-14': Trend14Study,
   'lab-option-hedge': OptionHedgeStudy,
@@ -178,6 +187,7 @@ const studyComponents = {
   'lab-factor-sleeve-us': FactorSleeveUsStudy,
   'lab-defensive-sleeve': DefensiveSleeveStudy,
   'lab-canary-taa': CanaryTaaStudy,
+  'lab-vol-defense-frontier': VolDefenseFrontierStudy,
   'lab-option-sentiment-us': OptionSentimentUsStudy,
   'lab-sentiment-us': SentimentUsStudy,
   'lab-option-income-us': OptionIncomeUsStudy,
@@ -187,6 +197,7 @@ const studyComponents = {
   'lab-sector-rotation': SectorRotationStudy,
   'lab-sector-early-climb': SectorEarlyClimbStudy,
   'lab-divergent-rotation': DivergentRotationStudy,
+  'lab-rotation-frontier': RotationFrontierStudy,
   'lab-tier-switch': TierSwitchStudy,
   'lab-divergent-vol': DivergentVolStudy,
   'lab-gsr-silver-forward': GsrSilverForwardStudy,
@@ -199,6 +210,7 @@ const studyComponents = {
   'lab-liquidity-defense': LiquidityDefenseStudy,
   'lab-divergent-cn-timing': DivergentCnTimingStudy,
   'lab-money-credit-cn': MoneyCreditCnStudy,
+  'lab-cn-timing-frontier': CnTimingFrontierStudy,
   'lab-hk-timing': HkTimingStudy,
   'lab-ah-rotation': AhRotationStudy,
   'lab-cn-us-allocation': CnUsAllocationStudy,
@@ -208,6 +220,7 @@ const studyComponents = {
   'lab-etf-timing-lowvol': EtfTimingLowvolStudy,
   'lab-trend-offense-cn': TrendOffenseCnStudy,
   'lab-rotation-generalize': RotationGeneralizeStudy,
+  'lab-etf-hk-cross-frontier': EtfHkCrossFrontierStudy,
   'lab-etf-timing-periods': EtfTimingPeriodsStudy,
   'lab-dividend-spread-variants': DividendSpreadVariantsStudy,
   'lab-dividend-spread-cycle': DividendSpreadCycleStudy,
@@ -218,6 +231,7 @@ const studyComponents = {
   'lab-cbond-double-low': CbondDoubleLowStudy,
   'lab-cn-cta': CnCtaStudy,
   'lab-cn-gold-leg': CnGoldLegStudy,
+  'lab-cn-select-frontier': CnSelectFrontierStudy,
   'lab-etf-volume': EtfVolumeStudy,
   'lab-dead-cat-bounce-us': DeadCatBounceUsStudy,
 } satisfies Record<(typeof labStudies)[number]['id'], LabStudy['Component']>

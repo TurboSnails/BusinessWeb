@@ -11,7 +11,7 @@ describe('研究中 · L-137 A 股选股 / 转债 / 另类防守资产前沿复�
     render(<CnSelectFrontierStudy />)
     const card = screen.getByTestId('lab-cn-select-frontier')
     expect(card.id).toBe('lab-cn-select-frontier')
-    expect(data.verdict.C1).toBe('不通过')
+    expect(data.verdict.C1).toBe('超预算探索（门槛读数不通过）')
     expect(data.verdict.C2).toBe('部分成立（历史）')
     expect(data.failed.C2).toEqual(['R5'])
     expect(data.failed.C1).toContain('O2')

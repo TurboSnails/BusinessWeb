@@ -11,8 +11,8 @@ describe('研究中 · L-130 牛市后期前沿复查', () => {
     render(<LateCycleFrontierStudy />)
     const card = screen.getByTestId('lab-late-cycle-frontier')
     expect(card.id).toBe('lab-late-cycle-frontier')
-    expect(data.C1.verdict).toBe('不通过')
-    expect(data.C2.verdict).toBe('不通过')
+    expect(data.C1.verdict).toBe('超预算探索（门槛读数不通过）')
+    expect(data.C2.verdict).toBe('超预算探索（门槛读数不通过）')
     expect(card.textContent).toContain(data.prereg)
     expect(card.textContent).toContain('不改综合策略')
     const answer = screen.getByTestId('lab-late-cycle-frontier-answer').textContent ?? ''

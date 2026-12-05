@@ -119,6 +119,6 @@ describe('研究中 · 全部汇总', () => {
     fireEvent.click(screen.getByRole('button', { name: /^全部/ }))
     fireEvent.change(screen.getByTestId('sm-search'), { target: { value: 'L-037' } })
     expect(document.getElementById('sm-L-037')).not.toBeNull()
-    expect(document.querySelectorAll('.sm-entry').length).toBeLessThan(5)
+    expect(document.querySelectorAll('.sm-entry').length).toBeLessThan(10)
   })
 })

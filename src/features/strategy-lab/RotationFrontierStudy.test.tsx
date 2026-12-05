@@ -11,8 +11,8 @@ describe('研究中 · L-134 轮动族前沿复查', () => {
     render(<RotationFrontierStudy />)
     const card = screen.getByTestId('lab-rotation-frontier')
     expect(card.id).toBe('lab-rotation-frontier')
-    expect(data.verdict.C1).toBe('部分成立（历史）')
-    expect(data.verdict.C2).toBe('不通过')
+    expect(data.verdict.C1).toBe('超预算探索（门槛读数部分成立）')
+    expect(data.verdict.C2).toBe('超预算探索（门槛读数不通过）')
     expect(card.textContent).toContain(data.prereg)
     expect(card.textContent).toContain('不改板块轮动')
 
