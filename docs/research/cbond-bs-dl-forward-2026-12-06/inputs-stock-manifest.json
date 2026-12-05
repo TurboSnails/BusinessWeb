@@ -1,0 +1,25 @@
+{
+ "source": {
+  "2018-01-02 起": "https://datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_VALUEANALYSIS_DET（CLOSE_PRICE，不复权）",
+  "2017-06-01 至 2017-12-29": "akshare.stock_zh_a_hist_sina（新浪财经日线，不复权；只取 2018-01-31 前上市转债的正股）"
+ },
+ "fetched_at": "2026-12-05T22:13:51+00:00",
+ "range": [
+  "2017-06-01",
+  "2026-11-27"
+ ],
+ "stocks": 961,
+ "withData": 955,
+ "missing": [
+  "002002",
+  "002013",
+  "002503",
+  "300297",
+  "300630",
+  "600297"
+ ],
+ "early": 123,
+ "earlyMissing": [],
+ "rows": 1864832,
+ "sha256": "34110be79580b34fcd8c881905f8abf8b822ec3d158e6d29362a9cd2a96e1eff"
+}

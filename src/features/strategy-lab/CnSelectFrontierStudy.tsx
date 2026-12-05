@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/cn-select-frontier.json'
+import CbondBsdlForwardRecord from './CbondBsdlForwardRecord'
 
 /** L-137 前沿复查：转债模型定价偏离（C1）与商品期货截面 carry（C2）。数字来自 docs/research/cn-select-frontier-2026-12-06/results.json（export_ui.py 导出，第二实现一致） */
 
@@ -209,6 +210,17 @@ export default function CnSelectFrontierStudy(): JSX.Element {
         <li>两个都是在已用过的股票、国债、转债数据上做的历史检验；即使全过，也只是「历史上没被否定」，不是样本外确认。转债双低的前推记录（2026-11-30 起）不受影响。</li>
       </ul>
       <p className="ss-p">第二实现（独立重写模型价、条款解析与商品多空）{data.replication.rows} 个关键数字最大差 {data.replication.maxAbsDiff.toExponential(1)}。</p>
+
+      <h4 className="ss-h3" id="lab-cbond-bsdl-forward-title">X4「模型价 + 双低」前推记录（L-139，2026-12-31 起）</h4>
+      <p className="ss-p" data-testid="lab-cn-select-frontier-forward">
+        按你的决定，把 X4 放到以后的新数据上记录：每月最后一个交易日收盘后，用东方财富数据中心的转债价格、溢价率与发行条款，加上正股收盘和 Shibor 算出 BS 模型价，
+        把「比模型价便宜多少」和「双低」两个排名取平均，挑最低的 20 只，名单必须在下一个交易日收盘成交前写下，过了时限记漏记、不事后补；之后每天记账，对照中证转债，另报同期的双低前推。
+        有一处必须换的口径：上面 X4 判断「转股价哪天变了」用的是数据中心的转股价字段，它 2025 年 11 月起几乎全空，原实现因此把没有这个字段的券排除在外；前推改用正股收盘还原转股价。
+        换了以后用同样的规则回放 2018–2026，名单约三分之一不同，年化 20.11%、最大回撤 −26.40%（X4 原样 15.90% / −22.97%）——所以要比的是这个口径，不是 15.90%。
+        判定照上面的进攻型门槛：年化至少多 2 个百分点、回撤不深 3 个百分点以上、夏普不低于指数，满 3 年判一次（约 2030-01），没定论的满 5 年再判。
+        回放从每个月末起算满 3 年，71 次里 35 次三条都过、36 次卡在回撤比指数深，没有一次跑输指数；考虑到这是事后挑出的组合，最可能的结局是「多赚了、但回撤不达标」。不改任何仓位规则。
+      </p>
+      <CbondBsdlForwardRecord />
     </article>
   )
 }

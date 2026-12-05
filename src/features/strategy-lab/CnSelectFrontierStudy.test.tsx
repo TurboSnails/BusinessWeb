@@ -1,6 +1,6 @@
 import React from 'react'
-import { render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { render, screen, waitFor, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import data from './data/cn-select-frontier.json'
 import CnSelectFrontierStudy from './CnSelectFrontierStudy'
 
@@ -44,6 +44,17 @@ describe('研究中 · L-137 A 股选股 / 转债 / 另类防守资产前沿复�
     expect(within(screen.getByTestId('lab-cn-select-frontier-explore')).getAllByRole('row').slice(1)).toHaveLength(data.explore.length)
     expect(data.explore.length).toBe(11)
     expect(card()).toContain('不能据此采用')
+  })
+
+  it('卡片末尾挂 L-139 X4 前推记录：写明口径替换与预期，记录从 2026-12-31 开始', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ rankings: [], missedRankings: [], latestRanking: null, holdings: [], periods: [], summary: null, current: null, decision: null, versusL093: null }), { status: 200, headers: { 'content-type': 'application/json' } })))
+    render(<CnSelectFrontierStudy />)
+    const text = screen.getByTestId('lab-cn-select-frontier-forward').textContent ?? ''
+    expect(text).toContain('20.11%')
+    expect(text).toContain('15.90%')
+    expect(text).toContain('不改任何仓位规则')
+    await waitFor(() => expect(screen.getByTestId('lab-cbond-bsdl-forward-latest').textContent).toContain('2026-12-31 起'))
+    vi.unstubAllGlobals()
   })
 })
 
