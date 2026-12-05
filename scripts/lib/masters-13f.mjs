@@ -29,14 +29,29 @@ export function parseInfoTable(xml) {
     if (!cusip || !issuer || !titleOfClass || (putCall && putCall !== 'Put' && putCall !== 'Call')) {
       throw new Error('13F 信息表的证券标识无效')
     }
-    return { cusip, issuer, titleOfClass, value: numberField(row, 'value'), shares: numberField(row, 'sshPrnamt'), putCall: putCall || null }
+    const amountType = readXmlField(row, 'sshPrnamtType')
+    const managers = readXmlField(row, 'otherManager')
+    return {
+      cusip, issuer, titleOfClass, value: numberField(row, 'value'), shares: numberField(row, 'sshPrnamt'),
+      amountType, putCall: putCall || null,
+      ...(managers && { managers: managers.split(/[,\s]+/) }),
+    }
   })
 }
 
-export function aggregate(rows, period) {
+export function valueMultiplier(rows, period) {
+  if (period <= '2022-12-31') return 1000
+  const prices = rows.filter(row => row.amountType === 'SH' && !row.putCall && row.shares > 0)
+    .map(row => row.value / row.shares).sort((a, b) => a - b)
+  if (!prices.length) return 1
+  const middle = Math.floor(prices.length / 2)
+  const median = prices.length % 2 ? prices[middle] : (prices[middle - 1] + prices[middle]) / 2
+  return median < 1 ? 1000 : 1
+}
+
+export function aggregate(rows, period, multiplier = valueMultiplier(rows, period)) {
   const groups = new Map()
-  const multiplier = period <= '2022-12-31' ? 1000 : 1
-  for (const { cusip, issuer, value, shares, putCall } of rows) {
+  for (const { cusip, issuer, value, shares, putCall, amountType } of rows) {
     const key = cusip.slice(0, 6)
     if (!groups.has(key)) {
       groups.set(key, { position: { key, cusip, issuer, value: 0, shares: 0, weight: 0, options: [] }, classValues: new Map() })
@@ -45,6 +60,11 @@ export function aggregate(rows, period) {
     const dollars = value * multiplier
     if (putCall) {
       position.options.push({ putCall, value: dollars })
+      continue
+    }
+    if (amountType === 'PRN') {
+      position.other ??= []
+      position.other.push({ kind: 'PRN', cusip, value: dollars, principal: shares })
       continue
     }
     position.value += dollars

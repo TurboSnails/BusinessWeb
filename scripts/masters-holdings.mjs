@@ -3,8 +3,8 @@ import { isDeepStrictEqual } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
-import { DECEASED, MASTERS_13F } from './lib/masters-13f-config.mjs'
-import { aggregate, diffPositions, parseInfoTable, quartersHeld, readXmlField } from './lib/masters-13f.mjs'
+import { DECEASED, MASTERS_13F, NOTICE_REPORTERS } from './lib/masters-13f-config.mjs'
+import { aggregate, diffPositions, parseInfoTable, quartersHeld, readXmlField, valueMultiplier } from './lib/masters-13f.mjs'
 import { filingDeadline, nextPeriodEnd } from './lib/thirteenf-calendar.mjs'
 
 const SUBMISSIONS = 'https://data.sec.gov/submissions/'
@@ -22,7 +22,7 @@ function previousPeriodEnd(period, quarters = 1) {
 function addFilings(periods, page, today) {
   if (!Array.isArray(page?.form)) throw new Error('EDGAR 申报名单无效')
   for (const [index, form] of page.form.entries()) {
-    if (form !== '13F-HR' && form !== '13F-HR/A') continue
+    if (!['13F-HR', '13F-HR/A', '13F-NT'].includes(form)) continue
     const period = page.reportDate[index]
     const filedAt = page.filingDate[index]
     const accession = page.accessionNumber[index]
@@ -33,7 +33,9 @@ function addFilings(periods, page, today) {
     }
     if (filedAt > today) continue
     if (!periods.has(period)) periods.set(period, [])
-    periods.get(period).push({ form, filedAt, accession, primaryDocument: page.primaryDocument?.[index] || 'primary_doc.xml' })
+    // EDGAR submissions publish the XSL-rendered path; amendments and notices need raw XML.
+    const primaryDocument = page.primaryDocument?.[index]?.replace(/^xsl[^/]+\//i, '') || 'primary_doc.xml'
+    periods.get(period).push({ form, filedAt, accession, primaryDocument })
   }
 }
 
@@ -42,6 +44,7 @@ const filingBase = (cik, accession) => `${ARCHIVES}${cik}/${accession.replaceAll
 async function selectFiling(filings, cik, fetchText) {
   const latestFirst = filings.toSorted((a, b) => b.filedAt.localeCompare(a.filedAt) || b.accession.localeCompare(a.accession))
   for (const filing of latestFirst) {
+    if (filing.form === '13F-NT') continue
     if (filing.form === '13F-HR') return filing
     const primary = await fetchText(filingBase(cik, filing.accession) + filing.primaryDocument)
     if (readXmlField(primary, 'amendmentType') === 'RESTATEMENT') return filing
@@ -62,14 +65,33 @@ async function informationFiles(base, filing, fetchJson, fetchText) {
   return [...new Set(names)].filter(name => /\.xml$/i.test(name) && name !== filing.primaryDocument && !/^primary_doc\.xml$/i.test(name))
 }
 
-async function loadPositions(cik, filing, period, fetchJson, fetchText) {
+const isInformationTable = content => /<(?:[\w.-]+:)?informationTable(?:\s|>)/i.test(content)
+
+async function loadFilingRows(cik, filing, fetchJson, fetchText) {
   const base = filingBase(cik, filing.accession)
-  const files = await informationFiles(base, filing, fetchJson, fetchText)
-  for (const name of files) {
-    const xml = await fetchText(base + name)
-    if (/<(?:[\w.-]+:)?informationTable(?:\s|>)/i.test(xml)) return aggregate(parseInfoTable(xml), period)
+  let attachmentError
+  try {
+    for (const name of await informationFiles(base, filing, fetchJson, fetchText)) {
+      const xml = await fetchText(base + name)
+      if (isInformationTable(xml)) return parseInfoTable(xml)
+    }
+  } catch (error) {
+    attachmentError = error
   }
-  throw new Error(`EDGAR 未找到 ${period} 的 13F 信息表`)
+
+  // EDGAR publishes the same information table inside the complete submission.
+  const submission = await fetchText(`${base}${filing.accession}.txt`)
+  for (const [, document] of submission.matchAll(/<DOCUMENT>([\s\S]*?)<\/DOCUMENT>/gi)) {
+    if (isInformationTable(document)) return parseInfoTable(document)
+  }
+  throw attachmentError ?? new Error(`EDGAR 未找到 ${filing.accession} 的 13F 信息表`)
+}
+
+function includedManagerSequence(primary, fileNumber) {
+  for (const [, manager] of primary.matchAll(/<(?:[\w.-]+:)?otherManager2(?:\s[^>]*)?>([\s\S]*?)<\/(?:[\w.-]+:)?otherManager2\s*>/gi)) {
+    if (readXmlField(manager, 'form13FFileNumber') === fileNumber) return readXmlField(manager, 'sequenceNumber')
+  }
+  return null
 }
 
 const blankEntry = master => ({
@@ -77,66 +99,125 @@ const blankEntry = master => ({
   nextPeriod: null, nextDeadline: null, totalValue: null, holdings: [], exits: [],
 })
 
-async function loadMaster(master, today, fetchJson, fetchText) {
+async function listFilings(cik, today, fetchJson) {
   const periods = new Map()
-  const { filings } = await fetchJson(`${SUBMISSIONS}CIK${master.cik.padStart(10, '0')}.json`)
+  const { filings } = await fetchJson(`${SUBMISSIONS}CIK${cik.padStart(10, '0')}.json`)
   addFilings(periods, filings.recent, today)
   for (const { name, filingTo } of filings.files ?? []) {
     const newest = [...periods.keys()].sort().at(-1)
     if (newest && filingTo < previousPeriodEnd(newest, HISTORY_QUARTERS - 1)) continue
     addFilings(periods, await fetchJson(SUBMISSIONS + name), today)
   }
+  return periods
+}
+
+async function followNotice(notice, master, period, loadReporter, fetchJson, fetchText) {
+  const config = NOTICE_REPORTERS[master.slug]
+  if (!config || !notice) return null
+  const primary = await fetchText(filingBase(master.cik, notice.accession) + notice.primaryDocument)
+  const reporterNumbers = new Set(Array.from(primary.matchAll(/<(?:[\w.-]+:)?otherManager(?:\s[^>]*)?>([\s\S]*?)<\/(?:[\w.-]+:)?otherManager\s*>/gi),
+    ([, manager]) => readXmlField(manager, 'form13FFileNumber')).filter(Boolean))
+  if (!reporterNumbers.size) throw new Error(`EDGAR 未在 ${period} 的 13F-NT 中识别出转报机构`)
+  const reporters = config.reporters.filter(reporter => reporterNumbers.has(reporter.fileNumber))
+  const filings = []
+  const rows = []
+  let usedThousands = false
+  for (const reporter of reporters) {
+    const reportPeriods = await loadReporter(reporter.cik)
+    const filing = await selectFiling(reportPeriods.get(period) ?? [], reporter.cik, fetchText)
+    if (!filing) throw new Error(`EDGAR 未找到 ${reporter.name} 的 ${period} 持仓申报`)
+    const base = filingBase(reporter.cik, filing.accession)
+    const cover = await fetchText(base + filing.primaryDocument)
+    const sequence = includedManagerSequence(cover, config.fileNumber)
+    if (!sequence) throw new Error(`EDGAR 在 ${reporter.name} 未核实 ${master.name} 的申报范围`)
+    const filingRows = await loadFilingRows(reporter.cik, filing, fetchJson, fetchText)
+    const multiplier = valueMultiplier(filingRows, period)
+    usedThousands ||= multiplier === 1000
+    for (const row of filingRows) {
+      if (row.managers?.includes(sequence)) rows.push({ ...row, value: row.value * multiplier })
+    }
+    filings.push({ ...filing, cik: reporter.cik })
+  }
+  if (!filings.length) return null
+  const filing = filings.toSorted((a, b) => b.filedAt.localeCompare(a.filedAt) || b.accession.localeCompare(a.accession))[0]
+  return { filing, positions: aggregate(rows, period, 1), usedThousands, note: config.note }
+}
+
+async function loadMaster(master, today, fetchJson, fetchText) {
+  const periods = await listFilings(master.cik, today, fetchJson)
+  const reporterFilings = new Map()
+  const loadReporter = cik => {
+    if (!reporterFilings.has(cik)) reporterFilings.set(cik, listFilings(cik, today, fetchJson))
+    return reporterFilings.get(cik)
+  }
   const history = []
   let current
   for (const period of [...periods.keys()].sort().reverse()) {
     if (current && period < previousPeriodEnd(current.period, HISTORY_QUARTERS - 1)) break
-    const filing = await selectFiling(periods.get(period), master.cik, fetchText)
-    if (!filing) continue
-    const positions = await loadPositions(master.cik, filing, period, fetchJson, fetchText)
-    if (!current) current = { ...filing, period }
-    history.push({ period, positions })
+    const forms = periods.get(period)
+    const filing = await selectFiling(forms, master.cik, fetchText)
+    let result
+    if (filing) {
+      const rows = await loadFilingRows(master.cik, filing, fetchJson, fetchText)
+      const multiplier = valueMultiplier(rows, period)
+      result = { filing: { ...filing, cik: master.cik }, positions: aggregate(rows, period, multiplier), usedThousands: multiplier === 1000 }
+    } else {
+      const notice = forms.filter(form => form.form === '13F-NT').toSorted((a, b) => b.filedAt.localeCompare(a.filedAt))[0]
+      result = await followNotice(notice, master, period, loadReporter, fetchJson, fetchText)
+    }
+    if (!result) continue
+    if (!current) current = { ...result.filing, period }
+    history.push({ period, ...result })
   }
   if (!current) return null
 
   const { period, filedAt, accession } = current
   const nextPeriod = nextPeriodEnd(period)
-  const { positions } = history[0]
+  const { positions, usedThousands, note } = history[0]
   const prior = history[1]
   const { actions, exits } = diffPositions(prior?.period === previousPeriodEnd(period) ? prior.positions : null, positions)
   const byPeriod = new Map(history.map(item => [item.period, item.positions]))
   const quarterPositions = Array.from({ length: HISTORY_QUARTERS }, (_, index) => byPeriod.get(previousPeriodEnd(period, index)) ?? [])
   const holdings = positions
     .toSorted((a, b) => b.value - a.value || a.key.localeCompare(b.key))
-    .map(({ key, cusip, issuer, value, weight, shares, options }) => ({
-      key, cusip, issuer, value, weight, shares, options,
+    .map(({ key, cusip, issuer, value, weight, shares, options, other }) => ({
+      key, cusip, issuer, value, weight, shares, options, ...(other && { other }),
       action: actions[key].kind, sharesChangePct: actions[key].sharesChangePct,
       quartersHeld: quartersHeld(quarterPositions, key),
     }))
   return {
     ...master, status: 'ok', period, filedAt, accession,
-    edgarUrl: `${filingBase(master.cik, accession)}${accession}-index.html`,
+    edgarUrl: `${filingBase(current.cik, accession)}${accession}-index.html`,
+    ...(note && { note }),
     nextPeriod, nextDeadline: filingDeadline(nextPeriod),
+    ...(usedThousands && { valueUnitNote: '申报以千美元填报，已换算' }),
     totalValue: holdings.reduce((sum, row) => sum + row.value, 0),
     holdings, exits,
   }
 }
 
-async function mapCusips(rows, cache, postJson, warn) {
-  const missing = [...new Set(rows.map(row => row.cusip))].filter(cusip => !Object.hasOwn(cache, cusip))
-  for (let i = 0; i < missing.length; i += 10) {
-    const ids = missing.slice(i, i + 10)
+function normalizeMapping({ ticker, exchCode, securityType }) {
+  if (!ticker) return { ...UNMAPPED }
+  if (/\/WS(?:[ ./-]|$)/i.test(ticker)) return { ticker, exchCode, securityType: 'Warrant' }
+  return { ticker: ticker.replaceAll('/', '.'), exchCode, securityType: securityType ?? null }
+}
+
+async function mapBatches(jobs, cache, postJson, warn) {
+  for (let i = 0; i < jobs.length; i += 10) {
+    const batch = jobs.slice(i, i + 10)
     try {
-      const result = await postJson(OPENFIGI, ids.map(idValue => ({ idType: 'ID_CUSIP', idValue, exchCode: 'US' })))
-      if (!Array.isArray(result) || result.length !== ids.length) throw new Error('响应行数不匹配')
-      for (const [index, cusip] of ids.entries()) {
+      const result = await postJson(OPENFIGI, batch)
+      if (!Array.isArray(result) || result.length !== batch.length) throw new Error('响应行数不匹配')
+      for (const [index, { idValue }] of batch.entries()) {
         const response = result[index]
-        const security = response?.data?.find(row => row.ticker && row.exchCode === 'US')
+        const candidates = response?.data?.filter(row => row.ticker && row.exchCode === 'US') ?? []
+        const security = candidates.find(row => row.securityType === 'Common Stock' || row.securityType2 === 'Common Stock') ?? candidates[0]
         if (security) {
-          cache[cusip] = { ticker: security.ticker, exchCode: security.exchCode, securityType: security.securityType ?? null }
+          cache[idValue] = normalizeMapping(security)
         } else if (Array.isArray(response?.data) || response?.warning?.startsWith('No identifier found')) {
-          cache[cusip] = { ...UNMAPPED }
+          cache[idValue] = { ...UNMAPPED }
         } else {
-          warn(`OpenFIGI 未完成 ${cusip} 的映射，将在下次重试`)
+          warn(`OpenFIGI 未完成 ${idValue} 的映射，将在下次重试`)
         }
       }
     } catch (error) {
@@ -145,10 +226,23 @@ async function mapCusips(rows, cache, postJson, warn) {
   }
 }
 
+async function mapCusips(rows, cache, postJson, warn) {
+  const ids = [...new Set(rows.map(row => row.cusip))]
+  const missing = ids.filter(cusip => !Object.hasOwn(cache, cusip))
+  await mapBatches(missing.map(idValue => ({ idType: 'ID_CUSIP', idValue, exchCode: 'US' })), cache, postJson, warn)
+  const unresolved = [...new Set([...Object.keys(cache), ...ids])].filter(cusip => !cache[cusip]?.ticker)
+  await mapBatches(unresolved.map(idValue => ({ idType: /^[A-Z]/.test(idValue) ? 'ID_CINS' : 'ID_CUSIP', idValue })), cache, postJson, warn)
+  // OpenFIGI has no US result for this legacy identifier after the issuer's exchange.
+  // SEC N-PORT identifies the reported class as BN (accession 0001193125-26-074847).
+  if (unresolved.includes('11271J107') && !cache['11271J107']?.ticker) {
+    cache['11271J107'] = { ticker: 'BN', exchCode: 'US', securityType: 'Common Stock' }
+  }
+}
+
 export async function buildPayload({ fetchJson, fetchText, postJson, now, cusipMap = {}, previous, warn = () => {} }) {
   const checkedAt = new Date(now).toISOString()
   const today = checkedAt.slice(0, 10)
-  const cache = { ...cusipMap }
+  const cache = Object.fromEntries(Object.entries(cusipMap).map(([cusip, mapping]) => [cusip, normalizeMapping(mapping)]))
   const masters = await Promise.all(MASTERS_13F.map(async master => {
     try {
       return await loadMaster(master, today, fetchJson, fetchText) ?? blankEntry(master)

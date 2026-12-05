@@ -9,7 +9,7 @@ const positions = (quarter, period) => aggregate(parseInfoTable(read(`infotable-
 test('parseInfoTable 读出 CUSIP、金额、股数与期权标记', () => {
   const rows = parseInfoTable(read('infotable-2026q3.xml'))
   assert.equal(rows.length, 5)
-  assert.deepEqual(rows[0], { cusip: '02079K305', issuer: 'Alphabet & Co', titleOfClass: 'CL A', value: 70, shares: 10, putCall: null })
+  assert.deepEqual(rows[0], { cusip: '02079K305', issuer: 'Alphabet & Co', titleOfClass: 'CL A', value: 70, shares: 10, amountType: 'SH', putCall: null })
   assert.equal(rows.find(row => row.putCall === 'Put')?.cusip.length, 9)
   assert.throws(() => parseInfoTable('<html/>'), /13F/)
   assert.throws(() => parseInfoTable(read('infotable-2026q3.xml').replace('<n:value>70</n:value>', '')), /value/)
@@ -52,4 +52,28 @@ test('quartersHeld 遇到缺席即停止', () => {
   const [a, , , option] = positions('2026q3', '2026-09-30')
   assert.equal(quartersHeld([[a], [a], [], [a]], a.key), 2)
   assert.equal(quartersHeld([[option]], option.key), 0)
+})
+
+
+test('申报单位只用有股数的 SH 非期权行推断，并换算整个申报', () => {
+  const rows = [
+    { cusip: 'STOCK1001', issuer: 'Stock', value: 60, shares: 1000, amountType: 'SH', putCall: null },
+    { cusip: 'STOCK1001', issuer: 'Stock', value: 1000, shares: 1, amountType: 'SH', putCall: 'Put' },
+    { cusip: 'BONDS1001', issuer: 'Bonds', value: 55, shares: 1, amountType: 'PRN', putCall: null },
+  ]
+  const [stock, bond] = aggregate(rows, '2026-09-30')
+  assert.equal(stock.value, 60_000)
+  assert.equal(stock.options[0].value, 1_000_000)
+  assert.deepEqual(bond.other, [{ kind: 'PRN', cusip: 'BONDS1001', value: 55_000, principal: 1 }])
+  assert.equal(stock.weight, 1)
+  assert.equal(bond.weight, 0)
+  assert.equal(bond.shares, 0)
+})
+
+test('隐含股价中位数恰为一美元时保留申报金额', () => {
+  const rows = [
+    { cusip: 'STOCK1001', issuer: 'Stock', value: 1, shares: 2, amountType: 'SH', putCall: null },
+    { cusip: 'STOCK2001', issuer: 'Other', value: 3, shares: 2, amountType: 'SH', putCall: null },
+  ]
+  assert.deepEqual(aggregate(rows, '2026-09-30').map(row => row.value), [1, 3])
 })

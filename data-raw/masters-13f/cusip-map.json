@@ -85,7 +85,7 @@
     "securityType": "Common Stock"
   },
   "115637209": {
-    "ticker": "BF/B",
+    "ticker": "BF.B",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -1979,6 +1979,16 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "462210105": {
+    "ticker": "IOND",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "462222100": {
+    "ticker": "IONS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "462260100": {
     "ticker": "IOVA",
     "exchCode": "US",
@@ -2429,6 +2439,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "538034109": {
+    "ticker": "LYV",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "539439109": {
     "ticker": "LYG",
     "exchCode": "US",
@@ -2770,7 +2785,7 @@
     "securityType": "Common Stock"
   },
   "615394202": {
-    "ticker": "MOG/A",
+    "ticker": "MOG.A",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -3518,6 +3533,11 @@
     "ticker": "PVAL",
     "exchCode": "US",
     "securityType": "ETP"
+  },
+  "747292100": {
+    "ticker": "QVCG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "747316107": {
     "ticker": "KWR",
@@ -5059,6 +5079,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "00182CAC7": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "00183L201": {
     "ticker": "ANGI",
     "exchCode": "US",
@@ -5374,6 +5399,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "00971T101": {
+    "ticker": "AKAM",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "00971TAL5": {
     "ticker": null,
     "exchCode": null,
@@ -5459,10 +5489,20 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "01626W200": {
+    "ticker": "ALIT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
   "01644J108": {
     "ticker": "ALKT",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "01644JAB4": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
   },
   "01741R102": {
     "ticker": "ATI",
@@ -6580,7 +6620,7 @@
     "securityType": "Common Stock"
   },
   "084670702": {
-    "ticker": "BRK/B",
+    "ticker": "BRK.B",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -6880,9 +6920,9 @@
     "securityType": "Common Stock"
   },
   "11271J107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "11276H106": {
     "ticker": null,
@@ -7291,6 +7331,11 @@
   },
   "19247G107": {
     "ticker": "COHR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
+  },
+  "19260Q107": {
+    "ticker": "COIN",
     "exchCode": "US",
     "securityType": "Common Stock"
   },
@@ -8129,7 +8174,17 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "29786AAL0": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "29786AAN6": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
+  "29786AAQ9": {
     "ticker": null,
     "exchCode": null,
     "securityType": null
@@ -9264,6 +9319,11 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "46429B598": {
+    "ticker": "INDA",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "46429B671": {
     "ticker": "MCHI",
     "exchCode": "US",
@@ -9450,6 +9510,11 @@
     "securityType": "Common Stock"
   },
   "48123VAE2": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
+  "48123VAH5": {
     "ticker": null,
     "exchCode": null,
     "securityType": null
@@ -9909,6 +9974,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "565788AH9": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "56585A102": {
     "ticker": "MPC",
     "exchCode": "US",
@@ -10160,6 +10230,11 @@
     "securityType": "Common Stock"
   },
   "62886HBD2": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
+  "62886HBX8": {
     "ticker": null,
     "exchCode": null,
     "securityType": null
@@ -10459,6 +10534,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "67080NAA9": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "67098H104": {
     "ticker": "OI",
     "exchCode": "US",
@@ -10754,6 +10834,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "698884AE3": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "69888T207": {
     "ticker": "PARR",
     "exchCode": "US",
@@ -10864,13 +10949,18 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "71531T105": {
+    "ticker": "PSUS",
+    "exchCode": "US",
+    "securityType": "Closed-End Fund"
+  },
   "71535D106": {
     "ticker": null,
     "exchCode": null,
     "securityType": null
   },
   "71654V101": {
-    "ticker": "PBR/A",
+    "ticker": "PBR.A",
     "exchCode": "US",
     "securityType": "ADR"
   },
@@ -11559,6 +11649,11 @@
     "exchCode": "US",
     "securityType": "ETP"
   },
+  "78464A888": {
+    "ticker": "XHB",
+    "exchCode": "US",
+    "securityType": "ETP"
+  },
   "78467J100": {
     "ticker": "SSNC",
     "exchCode": "US",
@@ -11769,6 +11864,11 @@
     "exchCode": null,
     "securityType": null
   },
+  "81761L201": {
+    "ticker": "SVC",
+    "exchCode": "US",
+    "securityType": "REIT"
+  },
   "81762P102": {
     "ticker": "NOW",
     "exchCode": "US",
@@ -11914,7 +12014,17 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "83304AAB2": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "83304AAF3": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
+  "83304AAH9": {
     "ticker": null,
     "exchCode": null,
     "securityType": null
@@ -11987,7 +12097,7 @@
   "84445C118": {
     "ticker": "SLND/WS",
     "exchCode": "US",
-    "securityType": "Equity WRT"
+    "securityType": "Warrant"
   },
   "84472E102": {
     "ticker": "SSB",
@@ -12393,6 +12503,11 @@
     "ticker": "REAL",
     "exchCode": "US",
     "securityType": "Common Stock"
+  },
+  "88339PAD3": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
   },
   "88422P109": {
     "ticker": "TCBX",
@@ -12839,6 +12954,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "92538JAB2": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "92552R406": {
     "ticker": "PRSU",
     "exchCode": "US",
@@ -13074,6 +13194,11 @@
     "exchCode": "US",
     "securityType": "Common Stock"
   },
+  "98139AAB1": {
+    "ticker": null,
+    "exchCode": null,
+    "securityType": null
+  },
   "98139AAD7": {
     "ticker": null,
     "exchCode": null,
@@ -13230,84 +13355,84 @@
     "securityType": "Common Stock"
   },
   "D18190898": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "DB",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "F21107101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CSTM",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "F92124100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TTE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0084W101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ADNT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G00894108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ARX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G01767105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ALKS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0176J109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ALLE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0250X149": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AMCR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G02602103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "DOX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0260P102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0344N107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "APMC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G03456103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AMAC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0378L100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AU",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G037AX101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AMBA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0403H108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AON",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0450A105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ACGL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G04537109": {
     "ticker": null,
@@ -13315,84 +13440,84 @@
     "securityType": null
   },
   "G0453R121": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ARCIU",
+    "exchCode": "US",
+    "securityType": "Unit"
   },
   "G0457F107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ARCO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0585R106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AGO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0593M107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AZN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0692U109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AXS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0750C108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AXTA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0750N104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AXIN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0772R208": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NTB",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G0896C103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TBBB",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G1110E107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BHVN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G11448100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BTDR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G1144A105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BTBT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G1151C101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ACN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G1195W121": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BRRKU",
+    "exchCode": "US",
+    "securityType": "Unit"
   },
   "G1466R173": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BORR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G1535G109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BRTM",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G16252101": {
     "ticker": null,
@@ -13400,184 +13525,184 @@
     "securityType": null
   },
   "G16258108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BEP",
+    "exchCode": "US",
+    "securityType": "Ltd Part"
   },
   "G16910120": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BLSH",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G1757E113": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CMCL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G17977110": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BUR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G1828S109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CEPV",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G1890L107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CPRI",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G2004J103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CCL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G2131M102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CXII",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G2132G104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "XIII",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G2143T103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CMPR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G22845104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "OCTV",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G23773107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CWCO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G2519Y108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BAP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G25457105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CRDO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G2545C104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CBIO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G25508105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CRH",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G25839104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CCEP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G2662B103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CRML",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G29018101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "DLO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G29183103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ETN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G29201103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ECX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G2R11M108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "DPC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G31249108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ESTA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G3198U102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ESNT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G32089107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ETOR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G3223R108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "EG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G3265R107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "APTV",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G3303U112": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AAC.U",
+    "exchCode": "US",
+    "securityType": "Unit"
   },
   "G3323L100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "FN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G35947202": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "FLNG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G3643J108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "FLUT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G36738105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "DMC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G3730V105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "FTAI",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G3855L106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GHRS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G38644103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GCT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G39104107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GTES",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G39108108": {
     "ticker": null,
@@ -13585,54 +13710,54 @@
     "securityType": null
   },
   "G3922B107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "G",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G3934V109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GENI",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G39387108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GFS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G4000K175": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GRRR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G4124C109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GRAB",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G4253H101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "JHX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G42706104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "HG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G43866121": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "HYAC.U",
+    "exchCode": "US",
+    "securityType": "Unit"
   },
   "G4388N106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "HELE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G4412G101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "HLF",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G4474Y214": {
     "ticker": null,
@@ -13640,24 +13765,24 @@
     "securityType": null
   },
   "G4690M101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "IBEX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G4701H109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "IHS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G4705A100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ICLR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G4740B105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ICHR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G48833118": {
     "ticker": null,
@@ -13665,64 +13790,64 @@
     "securityType": null
   },
   "G491BT108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "IVZ",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G50871105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "JAZZ",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G51502105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "JCI",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G52441105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "KMTS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G5279N105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "KLAR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G5331N101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "KYIV",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G54950103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "LIN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G5568L109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "LZM",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G5784H106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "MANU",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G58A7W104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "MTAK",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G5960L103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "MDT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G59665102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "MGTX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G5S37H101": {
     "ticker": null,
@@ -13730,119 +13855,119 @@
     "securityType": null
   },
   "G5T40M104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "MRX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G61188101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "LBTYA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6301L125": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "MLAAU",
+    "exchCode": "US",
+    "securityType": "Unit"
   },
   "G6331P104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AOSL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6359F137": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NBR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6375R107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NESR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6486G123": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NHIVU",
+    "exchCode": "US",
+    "securityType": "Unit"
   },
   "G65431127": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6564A105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NOMD",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G65773106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NAT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G66721104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NCLH",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6674U108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NVCR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6683N103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NU",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G66903108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "OCAC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6700G107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NVT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G68707101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "PAGS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6891L105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "PANL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6951A106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "PTAC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G6956D105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "PECE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G69822107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "PLCI",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G72800108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "PRTA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G73167101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "QLEP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G7318R121": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "LEGO.U",
+    "exchCode": "US",
+    "securityType": "Unit"
   },
   "G73944103": {
     "ticker": null,
@@ -13850,119 +13975,119 @@
     "securityType": null
   },
   "G7496G103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "RNR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G7500M104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "RNW",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G75398100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "RZLV",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G7553X106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "KRSP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G76279101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ROIV",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G7709Q104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "RPRX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G7840J118": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SCAGW",
+    "exchCode": "US",
+    "securityType": "Equity WRT"
   },
   "G79483106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "LAES",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G7997R103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "STX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G7997W102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SDRL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G7S00T104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "PNR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G8060N102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ST",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G8068L108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G81276100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SIG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G8267P108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SW",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G8303R126": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TMTSU",
+    "exchCode": "US",
+    "securityType": "Unit"
   },
   "G8473T100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "STE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G85158106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "STNE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G8588X103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SGHC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G87052109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TEL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G87110105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "FTI",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G8726T105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TK",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G8726X106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TNK",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G8807B106": {
     "ticker": null,
@@ -13970,44 +14095,44 @@
     "securityType": null
   },
   "G88765105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TLAC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G89479102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TRMD",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G8994E103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9001E128": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "LILAK",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9087Q102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TROX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9108L173": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TEN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G93A5A101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "VIK",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9456A100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GLNG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9460G101": {
     "ticker": null,
@@ -14015,449 +14140,449 @@
     "securityType": null
   },
   "G9470A102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "VTEX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9471C206": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "EVTL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9572D103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BULL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9600E107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "WENC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9600F104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "VGNT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9618E107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "WTM",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G96629103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "WTW",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G9723Y105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "WSE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G97822103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "PRGO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "G98239109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "XP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H01301128": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ALC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H11356104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H1467J104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CB",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H17182108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CRSP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H2906T109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GRMN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H2927K103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AMRZ",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H42097107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "UBS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H50430232": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "LOGI",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H5870P102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "OCS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H5919C104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ONON",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H8088L103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SRAD",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H82027105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SOPH",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "H8817H100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "RIG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "K08588103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ASND",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "L00849106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AGRO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "L01800108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ALVO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "L01800116": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ALVOW",
+    "exchCode": "US",
+    "securityType": "Equity WRT"
   },
   "L02235106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AMBP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "L1995B107": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CAAP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "L44385109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GLOB",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "L6388F110": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TIGO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "L67359106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NEXA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "L72967109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "OEC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "L8681T102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SPOT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M0740A108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "DRTS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M20791105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CAMT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M22465104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CHKP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M3760D101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ESLT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M4056D110": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ENLT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M46528101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "FRO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M4R82T106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "FVRR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M5216V106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GLBE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M53213100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ICL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M5425M103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "INMD",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M6191J100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "FROG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M7516K103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NVMI",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M7518J104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ODD",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M7S64H106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "MNDY",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M7S64L123": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "PGY",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M85548101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SSYS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M8744T106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TBLA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M8769Q102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TEVA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M87915274": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "TSEM",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M9607U115": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "VLN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M98068105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "WIX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "M9T951109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ZIM",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N00985106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "AER",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N07059210": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ASML",
+    "exchCode": "US",
+    "securityType": "NY Reg Shrs"
   },
   "N14506104": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ESTC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N20944109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CNH",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N3167Y103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "RACE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N3168P101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "FER",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N44445109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "IMTX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N4732M103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "JBS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N52A8C105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "INIO",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N53745100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "LYB",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N62509109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NAMS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N6596X109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NXPI",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N68722102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SHMD",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N69605108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "PHVS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N72482156": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "QGEN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N82405106": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "STLA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N85083108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NKLR",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N90064101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "QURE",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "N97284108": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "NBIS",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "P31076105": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "CPA",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Q4982L109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "IREN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "T19377109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BSP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "V5633W109": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "MMYT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "V7780T103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "RCL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y0207T100": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "ASC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y10230103": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "BWLP",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y1968P121": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "DAC",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y2065G121": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "DHT",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y2106R110": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "LPG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y2573F102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "FLEX",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y27183600": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "GSL",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y2990R101": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "HAFN",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y41053102": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "INSW",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y62132108": {
     "ticker": null,
@@ -14465,14 +14590,14 @@
     "securityType": null
   },
   "Y7542C130": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "STNG",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y8162K204": {
-    "ticker": null,
-    "exchCode": null,
-    "securityType": null
+    "ticker": "SBLK",
+    "exchCode": "US",
+    "securityType": "Common Stock"
   },
   "Y95308105": {
     "ticker": null,

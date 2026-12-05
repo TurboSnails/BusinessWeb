@@ -19,3 +19,21 @@ export const DECEASED = [
   { slug: 'zweig', name: '马丁·茨威格', reason: '已去世，没有 13F' },
   { slug: 'kostolany', name: '安德烈·科斯托拉尼', reason: '已去世，没有 13F' },
 ]
+
+// The reporting-manager numbers are verified against EDGAR Form 13F notices.
+// Hartree's 2026Q3 filing identifies a different Oaktree entity (CIK 1790787).
+export const NOTICE_REPORTERS = {
+  ackman: {
+    fileNumber: '028-11694',
+    reporters: [{ cik: '2026053', fileNumber: '028-25746', name: 'Pershing Square Inc.' }],
+    note: '潘兴广场资本自 2026 年第二季度起提交 13F-NT，由 Pershing Square Inc. 披露。此处只计入明确归于潘兴广场资本的持仓。',
+  },
+  marks: {
+    fileNumber: '028-05050',
+    reporters: [
+      { cik: '1001085', fileNumber: '028-14349', name: 'Brookfield' },
+      { cik: '1692234', fileNumber: '028-17598', name: 'Russell Investments' },
+    ],
+    note: 'Oaktree 第三季度提交 13F-NT。此处合并 Brookfield 与 Russell Investments 明确归于 Oaktree Capital Management 的持仓。Hartree 的公开申报列的是另一家 Oaktree 机构。',
+  },
+}

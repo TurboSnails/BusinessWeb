@@ -6,7 +6,7 @@ import { buildPayload } from './masters-holdings.mjs'
 const fixtures = new URL('./fixtures/masters-13f/', import.meta.url)
 const read = name => readFileSync(new URL(name, fixtures), 'utf8')
 const druck = payload => payload.masters.find(master => master.slug === 'druckenmiller')
-const current = { form: '13F-HR', accessionNumber: '0001536411-26-000001', reportDate: '2026-09-30', filingDate: '2026-11-16', primaryDocument: 'primary_doc.xml' }
+const current = { form: '13F-HR', accessionNumber: '0001536411-26-000001', reportDate: '2026-09-30', filingDate: '2026-11-16', primaryDocument: 'xslForm13F_X02/primary_doc.xml' }
 const proposed = { ...current, form: '13F-HR/A', accessionNumber: '0001536411-26-000002', filingDate: '2026-11-20' }
 const prior = { ...current, accessionNumber: '0001536411-26-000003', reportDate: '2026-06-30', filingDate: '2026-08-14' }
 const columns = rows => Object.fromEntries(Object.keys(current).map(key => [key, rows.map(row => row[key])]))
@@ -31,12 +31,13 @@ function fakeNet({ failCik, previous, cusipMap = {}, amendmentType, previousFili
     },
     async fetchText(url) {
       fetched.push(url)
+      if (url.includes('/xslForm13F_X02/')) return '<html>EDGAR rendered view</html>'
       if (url.endsWith('primary_doc.xml')) return `<n:amendmentType>${amendmentType}</n:amendmentType>`
       return read(url.includes('26000001') ? 'infotable-2026q3.xml' : 'infotable-2026q2.xml')
     },
     async postJson(url, jobs) {
       assert.equal(url, 'https://api.openfigi.com/v3/mapping')
-      assert.ok(jobs.length <= 10 && jobs.every(job => job.idType === 'ID_CUSIP' && job.exchCode === 'US'))
+      assert.ok(jobs.length <= 10)
       figiRequested.push(...jobs.map(job => job.idValue))
       return jobs.map(job => job.idValue === '02079K305'
         ? { data: [{ ticker: 'GOOGL', exchCode: 'US', securityType: 'Common Stock' }] }
@@ -120,4 +121,90 @@ test('EDGAR 目录 JSON 不可用时从同一申报档案页读取 XML', async (
   assert.equal(druck(payload).status, 'ok')
   assert.equal(druck(payload).holdings[0].ticker, 'GOOGL')
   assert.equal(net.fetched.filter(url => url.endsWith('table.xml')).length, 2)
+})
+
+
+test('缓存空值按 CINS 去掉交易所限制重查，优先美股普通股', async () => {
+  const net = fakeNet({ cusipMap: { H1467J104: { ticker: null, exchCode: null, securityType: null } } })
+  const { fetchText, postJson } = net
+  net.fetchText = async url => (await fetchText(url)).replaceAll('02079K305', 'H1467J104').replaceAll('02079K107', 'H1467J104')
+  net.postJson = async (url, jobs) => {
+    const fallback = jobs.find(job => job.idValue === 'H1467J104')
+    if (!fallback) return postJson(url, jobs)
+    assert.deepEqual(fallback, { idType: 'ID_CINS', idValue: 'H1467J104' })
+    return jobs.map(job => job === fallback ? {
+      data: [
+        { ticker: 'CB', exchCode: 'LN', securityType: 'Common Stock' },
+        { ticker: 'CB PREF', exchCode: 'US', securityType: 'Preferred Stock' },
+        { ticker: 'CB', exchCode: 'US', securityType: 'Common Stock' },
+      ],
+    } : { warning: 'No identifier found.' })
+  }
+  const { payload } = await buildPayload(net)
+  assert.equal(druck(payload).holdings[0].ticker, 'CB')
+})
+
+test('缓存和产物统一股份类别斜杠并保留认股权证', async () => {
+  const { payload, cusipMap } = await buildPayload(fakeNet({ cusipMap: {
+    '02079K305': { ticker: 'BRK/B', exchCode: 'US', securityType: 'Common Stock' },
+    ZZZZZZ001: { ticker: 'SAMPLE/WS', exchCode: 'US', securityType: null },
+  } }))
+  assert.equal(druck(payload).holdings[0].ticker, 'BRK.B')
+  assert.equal(cusipMap['02079K305'].ticker, 'BRK.B')
+  assert.equal(cusipMap.ZZZZZZ001.ticker, 'SAMPLE/WS')
+  assert.equal(cusipMap.ZZZZZZ001.securityType, 'Warrant')
+})
+
+test('跟随 Oaktree 通知并仅合并其他申报中列在原机构名下的行', async () => {
+  const net = fakeNet()
+  const { fetchJson, fetchText } = net
+  const notice = { ...current, form: '13F-NT', accessionNumber: '0000949509-26-000007' }
+  const brookfield = { ...current, accessionNumber: '0001001085-26-000008' }
+  const russell = { ...current, accessionNumber: '0001692234-26-000009' }
+  const submissions = new Map([
+    ['0000949509', [notice]],
+    ['0001001085', [brookfield]],
+    ['0001692234', [russell]],
+  ])
+  net.fetchJson = url => {
+    const rows = submissions.get(url.match(/CIK(\d{10})\.json$/)?.[1])
+    return rows ? { filings: { recent: columns(rows), files: [] } } : fetchJson(url)
+  }
+  const targetManager = '<otherManager2><sequenceNumber>7</sequenceNumber><otherManager><form13FFileNumber>028-05050</form13FFileNumber></otherManager></otherManager2>'
+  net.fetchText = url => {
+    if (url.includes('/xslForm13F_X02/')) return '<html>EDGAR rendered notice</html>'
+    if (url.includes('000094950926000007')) {
+      return '<otherManagersInfo><otherManager><form13FFileNumber>028-14349</form13FFileNumber></otherManager><otherManager><form13FFileNumber>028-17598</form13FFileNumber></otherManager></otherManagersInfo>'
+    }
+    if (url.includes('100108526000008') || url.includes('169223426000009')) {
+      if (url.endsWith('primary_doc.xml')) return targetManager
+      return read('infotable-2026q3.xml').replace('</n:infoTable>', '<n:otherManager>4,7</n:otherManager></n:infoTable>')
+    }
+    return fetchText(url)
+  }
+
+  const { payload } = await buildPayload(net)
+  const marks = payload.masters.find(master => master.slug === 'marks')
+  assert.equal(marks.period, '2026-09-30')
+  assert.equal(marks.holdings.length, 1)
+  assert.equal(marks.holdings[0].shares, 20)
+  assert.equal(marks.totalValue, 140)
+  assert.match(marks.note, /Brookfield.*Russell/)
+})
+
+test('信息表附件超时可从同一申报的完整原件还原', async () => {
+  const net = fakeNet()
+  const { fetchText } = net
+  net.fetchText = async url => {
+    if (url.endsWith('table.xml')) throw new Error('HTTP 504')
+    if (url.endsWith('.txt')) {
+      const table = await fetchText(url.replace(/[^/]+$/, 'table.xml'))
+      return `<DOCUMENT><TYPE>13F-HR<XML><edgarSubmission/></XML></DOCUMENT><DOCUMENT><TYPE>INFORMATION TABLE<XML>${table}</XML></DOCUMENT>`
+    }
+    return fetchText(url)
+  }
+  const { payload } = await buildPayload(net)
+  assert.equal(druck(payload).status, 'ok')
+  assert.equal(druck(payload).totalValue, 180)
+  assert.equal(druck(payload).holdings[0].quartersHeld, 2)
 })
