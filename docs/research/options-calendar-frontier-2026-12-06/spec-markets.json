@@ -1,0 +1,22 @@
+{
+ "note": "L-133 确认名单（SPEC 第 1 节机械规则；取数与质量检查后、计算任何收益前写定）。识别依据：etf = 美国上市国家 ETF 月收益相关 ≥ 0.85；page = msci.com 官网索引页（WebSearch 结果 URL 含代码与国家名）；convention = MSCI 国家代码惯例「9 + ISO 3166 数字码 + 00」（已由 917000 哥伦比亚官网页、935600 印度 ETF 0.98、961600 波兰 ETF 0.99、960400 秘鲁 ETF 0.90 及 L-104 的 17 个代码验证）",
+ "markets": [
+  {"code": "935600", "name": "India", "zh": "印度", "id_by": "etf INDA 0.978"},
+  {"code": "961600", "name": "Poland", "zh": "波兰", "id_by": "etf EPOL 0.989"},
+  {"code": "920000", "name": "Czech Republic", "zh": "捷克", "id_by": "page msci.com/indexes/index/920000/msci-czech-republic-index"},
+  {"code": "934800", "name": "Hungary", "zh": "匈牙利", "id_by": "convention 9+348+00"},
+  {"code": "917000", "name": "Colombia", "zh": "哥伦比亚", "id_by": "page msci.com/indexes/index/917000/msci-colombia-index"},
+  {"code": "960400", "name": "Peru", "zh": "秘鲁", "id_by": "etf EPU 0.902"},
+  {"code": "958600", "name": "Pakistan", "zh": "巴基斯坦", "id_by": "convention 9+586+00"},
+  {"code": "914400", "name": "Sri Lanka", "zh": "斯里兰卡", "id_by": "convention 9+144+00"},
+  {"code": "105765", "name": "Morocco", "zh": "摩洛哥", "id_by": "page msci.com/indexes/index/105765/msci-morocco-index"},
+  {"code": "105766", "name": "Egypt", "zh": "埃及", "id_by": "page msci.com/indexes/index/105766"}
+ ],
+ "excluded": {
+  "Kuwait 133713 / Qatar 133715 / UAE 133717": "数据 2005-06 才开始，不覆盖 2000-12（规则 3）",
+  "Saudi Arabia 705405": "数据 2014-09 才开始（规则 3）",
+  "Israel 937600": "接口无数据，代码未找到（规则 4）",
+  "105770–105779、106330–106336、133710–133720 中未命名的代码": "与任何国家 ETF 相关都低于 0.90 或像多国汇总，无法确认是单一国家指数（规则 4）",
+  "Nigeria / Kenya / Vietnam / 其他前沿": "按代码惯例接口返回空，未找到代码（规则 4）"
+ }
+}

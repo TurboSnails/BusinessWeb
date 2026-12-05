@@ -1,0 +1,1269 @@
+{
+ "source": "MSCI app2 getLevelDataForGraph GRTR USD END_OF_MONTH（2000-12 起）；Yahoo chart 国家 ETF（只用于识别代码）",
+ "fetched_utc": "2026-12-05T20:03:15Z",
+ "codes": [
+  {
+   "code": "935600",
+   "note": "India",
+   "file": "935600_GRTR_USD.json",
+   "sha256": "e5e94f064bb8ba20802b3863dbc8956822246148d416e0a3c425b0e933884239",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.9776,
+     "INDA",
+     "India",
+     177
+    ],
+    [
+     0.6505,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.6048,
+     "EZA",
+     "South Africa",
+     285
+    ]
+   ]
+  },
+  {
+   "code": "937600",
+   "note": "Israel?",
+   "file": "937600_GRTR_USD.json",
+   "sha256": "5a0a83d7b7391aada09e5f736543bb880b35687a7fab8843610786946acf84cf",
+   "n": 0
+  },
+  {
+   "code": "961600",
+   "note": "Poland",
+   "file": "961600_GRTR_USD.json",
+   "sha256": "96f46d50659fdefa63ca162cc328f4bdbb846581f963552a8e7e0dc215a4ce85",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.9889,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.6777,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.6771,
+     "EZA",
+     "South Africa",
+     285
+    ]
+   ]
+  },
+  {
+   "code": "920000",
+   "note": "Czech Republic",
+   "file": "920000_GRTR_USD.json",
+   "sha256": "03b0b9a63379f1e3ab35d464ff04ca524c7a81a7b13bc57b68ccf726350c67cc",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.7236,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.6775,
+     "EZA",
+     "South Africa",
+     285
+    ],
+    [
+     0.6337,
+     "EWW",
+     "Mexico",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "934800",
+   "note": "Hungary",
+   "file": "934800_GRTR_USD.json",
+   "sha256": "43d7386d5a5f59999108d4a3cf3dc7d714cff22986b5b4259ad33718d0abbe08",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 1,
+   "etf_top3": [
+    [
+     0.7316,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.6314,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.6242,
+     "GREK",
+     "Greece",
+     179
+    ]
+   ]
+  },
+  {
+   "code": "917000",
+   "note": "Colombia",
+   "file": "917000_GRTR_USD.json",
+   "sha256": "bda822838210a020c4ae7394fb52a90708d64cc7ed8e456d87238f1af1b11357",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 1,
+   "etf_top3": [
+    [
+     0.6355,
+     "ECH",
+     "Chile",
+     228
+    ],
+    [
+     0.5993,
+     "EWW",
+     "Mexico",
+     311
+    ],
+    [
+     0.5984,
+     "EPU",
+     "Peru",
+     209
+    ]
+   ]
+  },
+  {
+   "code": "960400",
+   "note": "Peru",
+   "file": "960400_GRTR_USD.json",
+   "sha256": "18a88e6344886f15f379556e63787c77412265d1f218cfe1550fd79b9af8d33c",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.902,
+     "EPU",
+     "Peru",
+     209
+    ],
+    [
+     0.6844,
+     "EZA",
+     "South Africa",
+     285
+    ],
+    [
+     0.6307,
+     "EWZ",
+     "Brazil",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "958600",
+   "note": "Pakistan",
+   "file": "958600_GRTR_USD.json",
+   "sha256": "52931836b09b70115b80849f082fcae92faa9d1d5e614c14957378d117c861f7",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 1,
+   "etf_top3": [
+    [
+     0.3935,
+     "UAE",
+     "UAE",
+     150
+    ],
+    [
+     0.3788,
+     "VNM",
+     "Vietnam",
+     207
+    ],
+    [
+     0.329,
+     "EIS",
+     "Israel",
+     224
+    ]
+   ]
+  },
+  {
+   "code": "914400",
+   "note": "Sri Lanka",
+   "file": "914400_GRTR_USD.json",
+   "sha256": "76e44fd338135f65403becef11c010ad8552f036deeeaad7f2ceacd3ddaeb142",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 4,
+   "etf_top3": [
+    [
+     0.3399,
+     "THD",
+     "Thailand",
+     223
+    ],
+    [
+     0.3383,
+     "EIS",
+     "Israel",
+     224
+    ],
+    [
+     0.3132,
+     "EWS",
+     "Singapore",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "105765",
+   "note": "Morocco",
+   "file": "105765_GRTR_USD.json",
+   "sha256": "518abc6d327d5c93a02d6350a76fde988e26aa4e53339136adf1096856989415",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.5032,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.4519,
+     "INDA",
+     "India",
+     177
+    ],
+    [
+     0.4221,
+     "EZA",
+     "South Africa",
+     285
+    ]
+   ]
+  },
+  {
+   "code": "105766",
+   "note": "Egypt",
+   "file": "105766_GRTR_USD.json",
+   "sha256": "d8835189496781095978ad49295cb62ee57f877969753e682a5c17544eebbc95",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 1,
+   "etf_top3": [
+    [
+     0.4262,
+     "TUR",
+     "Turkey",
+     224
+    ],
+    [
+     0.399,
+     "EWY",
+     "Korea",
+     311
+    ],
+    [
+     0.393,
+     "EWS",
+     "Singapore",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "105770",
+   "note": "?",
+   "file": "105770_GRTR_USD.json",
+   "sha256": "8aa704fcea3acf48d8e9a5cbbaed52d2203207dd7afd8314e4661964e3a5ede7",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.8954,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.8428,
+     "THD",
+     "Thailand",
+     223
+    ],
+    [
+     0.8017,
+     "EWM",
+     "Malaysia",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "105771",
+   "note": "?",
+   "file": "105771_GRTR_USD.json",
+   "sha256": "3cb8e9b1f33e38d7f75fb21c79570e465f1378a1144fed69d5f60e466fd872c5",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.7394,
+     "EIS",
+     "Israel",
+     224
+    ],
+    [
+     0.7217,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.7132,
+     "EZA",
+     "South Africa",
+     285
+    ]
+   ]
+  },
+  {
+   "code": "105772",
+   "note": "?",
+   "file": "105772_GRTR_USD.json",
+   "sha256": "10d6f389b6c471e3febbbcdfccc726300a02f841a90dd95e6055e9d40122644c",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.7491,
+     "EZA",
+     "South Africa",
+     285
+    ],
+    [
+     0.7417,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.7109,
+     "EWW",
+     "Mexico",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "105773",
+   "note": "?",
+   "file": "105773_GRTR_USD.json",
+   "sha256": "12b3539ec5452da19b171d311c47d8dcccf880100c8f929135029a6a5a914fef",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.6083,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.5877,
+     "EZA",
+     "South Africa",
+     285
+    ],
+    [
+     0.5837,
+     "EIS",
+     "Israel",
+     224
+    ]
+   ]
+  },
+  {
+   "code": "105774",
+   "note": "?",
+   "file": "105774_GRTR_USD.json",
+   "sha256": "617e1dd0d88cee5b91273a69add7cfacc8ff181baa868043533d350a2ff8cb26",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.7374,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.6854,
+     "GREK",
+     "Greece",
+     179
+    ],
+    [
+     0.6733,
+     "EWS",
+     "Singapore",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "105775",
+   "note": "?",
+   "file": "105775_GRTR_USD.json",
+   "sha256": "90fbf272a8e8a8bd5768d39834059fb4f497d5fa5e476fa4dea9a8b03cfab53d",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.6125,
+     "THD",
+     "Thailand",
+     223
+    ],
+    [
+     0.578,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.5712,
+     "EZA",
+     "South Africa",
+     285
+    ]
+   ]
+  },
+  {
+   "code": "105776",
+   "note": "?",
+   "file": "105776_GRTR_USD.json",
+   "sha256": "be8f33a6939b3ba479be966b7028fec606b860c5f8637dff4418bf22497b6f3f",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.7249,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.6892,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.6543,
+     "GREK",
+     "Greece",
+     179
+    ]
+   ]
+  },
+  {
+   "code": "105777",
+   "note": "?",
+   "file": "105777_GRTR_USD.json",
+   "sha256": "3825cb85001075f57c056275f401d581eda61a609b60a3d60a449eacfc315dba",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 1,
+   "etf_top3": [
+    [
+     0.7385,
+     "EIS",
+     "Israel",
+     224
+    ],
+    [
+     0.7196,
+     "EZA",
+     "South Africa",
+     285
+    ],
+    [
+     0.6751,
+     "EWS",
+     "Singapore",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "105778",
+   "note": "?",
+   "file": "105778_GRTR_USD.json",
+   "sha256": "1be45752ddca316e5fc32d4e24d34de504626881cc7442a887dccf95087ad31c",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.7407,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.7135,
+     "EZA",
+     "South Africa",
+     285
+    ],
+    [
+     0.7087,
+     "EWW",
+     "Mexico",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "105779",
+   "note": "?",
+   "file": "105779_GRTR_USD.json",
+   "sha256": "a70044cb0cc11637d96981c2a06ecde4f58a0aca6b59091e3be5529a51fed5ea",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.5008,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.4989,
+     "EIS",
+     "Israel",
+     224
+    ],
+    [
+     0.4891,
+     "EPOL",
+     "Poland",
+     198
+    ]
+   ]
+  },
+  {
+   "code": "133713",
+   "note": "Kuwait",
+   "file": "133713_GRTR_USD.json",
+   "sha256": "60ac986ca61db96006206ec86d222cee3ce32c12cc15ed3ee1bbf5ba37c8625f",
+   "n": 258,
+   "first": "2005-06",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.8851,
+     "KWT",
+     "Kuwait",
+     74
+    ],
+    [
+     0.5829,
+     "UAE",
+     "UAE",
+     150
+    ],
+    [
+     0.4632,
+     "EWW",
+     "Mexico",
+     257
+    ]
+   ]
+  },
+  {
+   "code": "133715",
+   "note": "Qatar",
+   "file": "133715_GRTR_USD.json",
+   "sha256": "d919f6d9f30712c2bf7777fcfc2011e0167e639132a783b5cc8bca8e65bdc203",
+   "n": 258,
+   "first": "2005-06",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.9396,
+     "QAT",
+     "Qatar",
+     150
+    ],
+    [
+     0.6467,
+     "UAE",
+     "UAE",
+     150
+    ],
+    [
+     0.4867,
+     "KWT",
+     "Kuwait",
+     74
+    ]
+   ]
+  },
+  {
+   "code": "133717",
+   "note": "UAE",
+   "file": "133717_GRTR_USD.json",
+   "sha256": "742f4ee335599f3f0dc743c524a196a797cd2a39082347e75b5d92d1a7bb400e",
+   "n": 258,
+   "first": "2005-06",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.9643,
+     "UAE",
+     "UAE",
+     150
+    ],
+    [
+     0.6467,
+     "QAT",
+     "Qatar",
+     150
+    ],
+    [
+     0.5178,
+     "KWT",
+     "Kuwait",
+     74
+    ]
+   ]
+  },
+  {
+   "code": "705405",
+   "note": "Saudi Arabia",
+   "file": "705405_GRTR_USD.json",
+   "sha256": "14d421481d99a93ac8f33f453ad28c2623946ecd6f3e2e1fc957c87979dbb80a",
+   "n": 147,
+   "first": "2014-09",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.966,
+     "KSA",
+     "Saudi Arabia",
+     134
+    ],
+    [
+     0.5004,
+     "UAE",
+     "UAE",
+     146
+    ],
+    [
+     0.423,
+     "EWZ",
+     "Brazil",
+     146
+    ]
+   ]
+  },
+  {
+   "code": "133710",
+   "note": "?",
+   "file": "133710_GRTR_USD.json",
+   "sha256": "ad1bdab94f84646df9c748e6f2a370159db61bec50932379c9693c9e3e0c2b11",
+   "n": 258,
+   "first": "2005-06",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.8901,
+     "UAE",
+     "UAE",
+     150
+    ],
+    [
+     0.7932,
+     "QAT",
+     "Qatar",
+     150
+    ],
+    [
+     0.6835,
+     "KWT",
+     "Kuwait",
+     74
+    ]
+   ]
+  },
+  {
+   "code": "133711",
+   "note": "?",
+   "file": "133711_GRTR_USD.json",
+   "sha256": "4061893b27b6860659fa0e00da918fabe262115775cbd5736a5a084928dd42fb",
+   "n": 258,
+   "first": "2005-06",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.5246,
+     "EWS",
+     "Singapore",
+     257
+    ],
+    [
+     0.5209,
+     "EZA",
+     "South Africa",
+     257
+    ],
+    [
+     0.5004,
+     "EPOL",
+     "Poland",
+     198
+    ]
+   ]
+  },
+  {
+   "code": "133712",
+   "note": "?",
+   "file": "133712_GRTR_USD.json",
+   "sha256": "f8da82fbaf3180319c3d50ba16c1a07292cc4fb8e352f4ac1d74a96618146662",
+   "n": 258,
+   "first": "2005-06",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.4221,
+     "UAE",
+     "UAE",
+     150
+    ],
+    [
+     0.3835,
+     "KWT",
+     "Kuwait",
+     74
+    ],
+    [
+     0.3539,
+     "EWT",
+     "Taiwan",
+     257
+    ]
+   ]
+  },
+  {
+   "code": "133714",
+   "note": "?",
+   "file": "133714_GRTR_USD.json",
+   "sha256": "0514f081ab9e3814bb74c96bbb747b806f201e5c7d2428d980342a9ac50c9039",
+   "n": 258,
+   "first": "2005-06",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.3898,
+     "THD",
+     "Thailand",
+     223
+    ],
+    [
+     0.3889,
+     "EIS",
+     "Israel",
+     224
+    ],
+    [
+     0.3727,
+     "EWS",
+     "Singapore",
+     257
+    ]
+   ]
+  },
+  {
+   "code": "133716",
+   "note": "?",
+   "file": "133716_GRTR_USD.json",
+   "sha256": "be1ea12e1f4d22b86f1fa159a4f197f2c185ddd62659f2216524f9eb58a99efa",
+   "n": 0
+  },
+  {
+   "code": "133718",
+   "note": "?",
+   "file": "133718_GRTR_USD.json",
+   "sha256": "ed81db27a5aa7d2ea3d46d474be1e2ec798797ee08106509fc5e0a83eff8eb76",
+   "n": 258,
+   "first": "2005-06",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.4646,
+     "UAE",
+     "UAE",
+     150
+    ],
+    [
+     0.3742,
+     "KWT",
+     "Kuwait",
+     74
+    ],
+    [
+     0.3655,
+     "EWT",
+     "Taiwan",
+     257
+    ]
+   ]
+  },
+  {
+   "code": "133719",
+   "note": "?",
+   "file": "133719_GRTR_USD.json",
+   "sha256": "f545e82bdb2f0ed2d0acd4fde160c80b0ffe473aa337c76b03437948b818b463",
+   "n": 258,
+   "first": "2005-06",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.8945,
+     "KWT",
+     "Kuwait",
+     74
+    ],
+    [
+     0.5836,
+     "UAE",
+     "UAE",
+     150
+    ],
+    [
+     0.4559,
+     "EWW",
+     "Mexico",
+     257
+    ]
+   ]
+  },
+  {
+   "code": "133720",
+   "note": "?",
+   "file": "133720_GRTR_USD.json",
+   "sha256": "5f72a218f7a5955a0ff118dffd8c16e4d3f1147f715cf4315398dc04f44fb11e",
+   "n": 258,
+   "first": "2005-06",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.3944,
+     "THD",
+     "Thailand",
+     223
+    ],
+    [
+     0.391,
+     "EIS",
+     "Israel",
+     224
+    ],
+    [
+     0.3752,
+     "EWS",
+     "Singapore",
+     257
+    ]
+   ]
+  },
+  {
+   "code": "106330",
+   "note": "?",
+   "file": "106330_GRTR_USD.json",
+   "sha256": "c97bb50fefff01c0b65def894ea2ff6f90e39664829995a1e62db7ec32a44fef",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.8036,
+     "EIS",
+     "Israel",
+     224
+    ],
+    [
+     0.7577,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.723,
+     "EWW",
+     "Mexico",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "106331",
+   "note": "?",
+   "file": "106331_GRTR_USD.json",
+   "sha256": "8d42ce66fc337e8690bd7b3a382bf6f7f144d47e6b7b6535c10e0b387b9dbc80",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.7648,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.758,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.7161,
+     "EWW",
+     "Mexico",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "106332",
+   "note": "?",
+   "file": "106332_GRTR_USD.json",
+   "sha256": "c5f1836002eac9eeab0ee30b6f45dd909a3231d93325a685ae29158f9b44d7ef",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.8027,
+     "EIS",
+     "Israel",
+     224
+    ],
+    [
+     0.7427,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.7165,
+     "EWY",
+     "Korea",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "106333",
+   "note": "?",
+   "file": "106333_GRTR_USD.json",
+   "sha256": "4532e58a8772b1ad167034e9dc7b0880d1b70dbe8375a042c501cad258494692",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.7989,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.7571,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.7364,
+     "EWW",
+     "Mexico",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "106334",
+   "note": "?",
+   "file": "106334_GRTR_USD.json",
+   "sha256": "a9f6114653ab2fe083fb83858d45d85a6302f08478b80c2987b018ed0976b799",
+   "n": 0
+  },
+  {
+   "code": "106335",
+   "note": "?",
+   "file": "106335_GRTR_USD.json",
+   "sha256": "8e4a9aa4f49fd696019e0dd016cb5c52ba4cfc0003e5151916c80a7f23a254cc",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.7945,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.7391,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.7344,
+     "EWW",
+     "Mexico",
+     311
+    ]
+   ]
+  },
+  {
+   "code": "106336",
+   "note": "?",
+   "file": "106336_GRTR_USD.json",
+   "sha256": "39e9c06bae63cfb5fe3e5440237f4810f852b6242a0a66a78a8165546d1e8c8d",
+   "n": 312,
+   "first": "2000-12",
+   "last": "2026-11",
+   "missing_months": 0,
+   "nonpositive": 0,
+   "repeated_levels": 0,
+   "abs_ret_gt_40pct": 0,
+   "etf_top3": [
+    [
+     0.7599,
+     "EPOL",
+     "Poland",
+     198
+    ],
+    [
+     0.7325,
+     "EWS",
+     "Singapore",
+     311
+    ],
+    [
+     0.7239,
+     "EIS",
+     "Israel",
+     224
+    ]
+   ]
+  },
+  {
+   "code": "106337",
+   "note": "?",
+   "file": "106337_GRTR_USD.json",
+   "sha256": "79ac913daaa823c9434682c6b580d5cf876becb8f7b9b4c9918c3e5d820abce3",
+   "n": 0
+  },
+  {
+   "code": "106338",
+   "note": "?",
+   "file": "106338_GRTR_USD.json",
+   "sha256": "ddfa67d823e03529c0057017dbce781ab59c6603c977c39b81e206fd61a51ea6",
+   "n": 0
+  },
+  {
+   "code": "106339",
+   "note": "?",
+   "file": "106339_GRTR_USD.json",
+   "sha256": "dbf463d373ba7e402ed3e7f2b241d3087bf4485cabf4f8a911ef24e9d14c5b6f",
+   "n": 0
+  }
+ ]
+}
