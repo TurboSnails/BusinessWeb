@@ -6,8 +6,12 @@ import MacroMasterDetail from './MacroMasterDetail'
 import { masterBySlug } from '../features/macro-masters/masters'
 import { useReadings, type ReadingsState } from '../features/macro-masters/readings'
 import type { Reading } from '../features/macro-masters/types'
+import { useMasterHoldings } from '../features/master-holdings/load'
+import type { MasterEntry } from '../features/master-holdings/types'
+import type { DatasetMeta } from '../utils/datasetEnvelope'
 
 vi.mock('../features/macro-masters/readings', () => ({ useReadings: vi.fn() }))
+vi.mock('../features/master-holdings/load', () => ({ useMasterHoldings: vi.fn(() => ({ state: 'loading' })) }))
 
 const mockedUseReadings = vi.mocked(useReadings)
 const tenYear: Reading = {
@@ -328,5 +332,66 @@ describe('方法说明指标', () => {
     renderAt('dalio')
     const group = screen.getByRole('group', { name: '按读数类型筛选' })
     expect(within(group).queryByRole('button', { name: /^方法说明/ })).toBeNull()
+  })
+
+  describe('最新 13F 持仓摘要', () => {
+    const druckenmiller: MasterEntry = {
+      slug: 'druckenmiller', name: '斯坦利·德鲁肯米勒', group: 'macro', filer: 'Duquesne Family Office', cik: '1536411',
+      status: 'ok', period: '2026-09-30', filedAt: '2026-11-16', accession: 'a',
+      edgarUrl: 'https://www.sec.gov/Archives/edgar/data/1536411/index.html',
+      nextPeriod: '2026-12-31', nextDeadline: '2027-02-16', totalValue: 4e9,
+      holdings: Array.from({ length: 12 }, (_, i) => ({
+        key: `K${i}`, cusip: `C${i}`, issuer: `Issuer ${i}`, ticker: i === 0 ? 'NTRA' : `T${i}`, exchCode: 'US',
+        value: 1e8 - i, weight: (12 - i) / 78, shares: 1000, options: [],
+        action: i === 1 ? 'new' as const : i === 2 ? 'add' as const : 'hold' as const,
+        sharesChangePct: i === 2 ? 25 : i === 1 ? null : 0, quartersHeld: i === 1 ? 1 : 6,
+      })),
+      exits: [{ key: 'X', issuer: 'Gone Corp', ticker: 'GONE', prevWeight: 0.03 }],
+    }
+    const meta = { schemaVersion: 1, asOf: '2026-09-30', generatedAt: '2026-12-05T10:12:11Z' } as DatasetMeta
+
+    function holdings(): void {
+      vi.mocked(useMasterHoldings).mockReturnValue({
+        state: 'ok',
+        meta,
+        data: {
+          checkedAt: '2026-12-05T10:12:11.140Z',
+          masters: [druckenmiller],
+          deceased: [{ slug: 'templeton', name: '约翰·邓普顿爵士', reason: '已去世，没有 13F' }],
+        },
+      })
+    }
+
+    afterEach(() => vi.mocked(useMasterHoldings).mockReturnValue({ state: 'loading' }))
+
+    it('德鲁肯米勒详情页显示前 10 大、日期、新鲜度与持仓页链接', () => {
+      state({ state: 'ok', readings: {}, asOf: '' })
+      holdings()
+      renderAt('druckenmiller')
+      const section = screen.getByRole('region', { name: '最新 13F 持仓' })
+      expect(within(section).getByText('2026-09-30')).toBeTruthy()
+      expect(within(section).getByText('2026-11-16')).toBeTruthy()
+      expect(within(section).getByText('最新')).toBeTruthy()
+      const table = within(section).getByRole('region', { name: '斯坦利·德鲁肯米勒前 10 大 13F 持仓' })
+      expect(within(table).getAllByRole('row').slice(1)).toHaveLength(10)
+      expect(within(table).getByText('2026Q2→Q3 加仓（+25.0%）')).toBeTruthy()
+      expect(within(section).getByText(/T1 /)).toBeTruthy()
+      expect(within(section).getByText(/GONE（上期 3\.0%）/)).toBeTruthy()
+      expect(within(section).getByRole('link', { name: '查看全部持仓与跨大师汇总' }).getAttribute('href'))
+        .toBe('/invest/macro-masters?view=holdings&master=druckenmiller')
+    })
+
+    it('邓普顿详情页说明已去世、没有 13F', () => {
+      state({ state: 'ok', readings: {}, asOf: '' })
+      holdings()
+      renderAt('templeton')
+      expect(screen.getByText(/已去世，没有 13F/)).toBeTruthy()
+    })
+
+    it('数据未读到时不显示摘要', () => {
+      state({ state: 'ok', readings: {}, asOf: '' })
+      renderAt('druckenmiller')
+      expect(screen.queryByRole('region', { name: '最新 13F 持仓' })).toBeNull()
+    })
   })
 })

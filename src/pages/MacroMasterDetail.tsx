@@ -6,6 +6,7 @@ import { MASTER_ARTICLES, renderMasterArticleMarkdown } from '../features/macro-
 import { DetailTake, DetailTrack } from '../features/macro-masters/DetailTake'
 import { indicatorCoverage, masterBySlug } from '../features/macro-masters/masters'
 import ReadingCell from '../features/macro-masters/ReadingCell'
+import MasterHoldingsSummary from '../features/master-holdings/MasterHoldingsSummary'
 import { useReadings, type ReadingsState } from '../features/macro-masters/readings'
 import type { Master, MasterIndicator, ReadingKey } from '../features/macro-masters/types'
 import '../styles/macro-masters.css'
@@ -252,6 +253,8 @@ function KnownMacroMasterDetail({ master }: { master: Master }): JSX.Element {
           {master.ideas.map((idea, index) => <li key={idea}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><p>{idea}</p></li>)}
         </ol>
       </section>
+
+      <MasterHoldingsSummary slug={master.slug} />
 
       <section className="mm-detail__section" aria-labelledby="mm-master-readings">
         <div className="mm-detail__section-heading">
