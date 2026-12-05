@@ -1,0 +1,167 @@
+{
+ "hsi": {
+  "from": "docs/research/hk-timing-2026-11-30/inputs.json.gz",
+  "key": "yahoo_hsi_daily",
+  "source_sha256": "9c130936d409bfb50147ed6d10e0f3a9e8ba44fc5f6b3c7d74d289539d4393e5",
+  "rows": 9850,
+  "first": "1986-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "5283154e9a9ceab6a3d9112f1b28c15c5b7053d9285749a561045786df30256f"
+ },
+ "p2800_fqt0": {
+  "from": "docs/research/hk-timing-2026-11-30/inputs.json.gz",
+  "key": "em_2800_fqt0",
+  "source_sha256": "9c130936d409bfb50147ed6d10e0f3a9e8ba44fc5f6b3c7d74d289539d4393e5",
+  "rows": 6642,
+  "first": "1999-11-12",
+  "last": "2026-11-27",
+  "sha256_rows": "687cfc243f71668617b965789267980e422dfccacf0c5fa40b29d5150972ac7d"
+ },
+ "p2800_fqt2": {
+  "from": "docs/research/hk-timing-2026-11-30/inputs.json.gz",
+  "key": "em_2800_fqt2",
+  "source_sha256": "9c130936d409bfb50147ed6d10e0f3a9e8ba44fc5f6b3c7d74d289539d4393e5",
+  "rows": 6642,
+  "first": "1999-11-12",
+  "last": "2026-11-27",
+  "sha256_rows": "4ebf303f6f293d6e7dd2975e746346baf49b8e8f3a98c642c034b65e25412c6a"
+ },
+ "hibor_me": {
+  "from": "docs/research/hk-timing-2026-11-30/inputs.json.gz",
+  "key": "hkma_hibor_month_end",
+  "source_sha256": "9c130936d409bfb50147ed6d10e0f3a9e8ba44fc5f6b3c7d74d289539d4393e5",
+  "rows": 364,
+  "first": "1996-07",
+  "last": "2026-10",
+  "sha256_rows": "411ac7cb78fe5b6d2febb5f3be026c221fb36dbee851253111276687ce20e6d1"
+ },
+ "tb3ms": {
+  "from": "docs/research/hk-timing-2026-11-30/inputs.json.gz",
+  "key": "fred_tb3ms",
+  "source_sha256": "9c130936d409bfb50147ed6d10e0f3a9e8ba44fc5f6b3c7d74d289539d4393e5",
+  "rows": 1114,
+  "first": "1934-01-01",
+  "last": "2026-10-01",
+  "sha256_rows": "b6fbfb0bb463cb2aa6f086165200d9b3d07ce4a94593b8e2fad2f34dc2df31e1"
+ },
+ "h00300": {
+  "from": "docs/research/cn-us-allocation-2026-11-30/inputs.json.gz",
+  "key": "csi_h00300",
+  "source_sha256": "1f4cc678d04c4512d7a8678fe3567ade5f1b20c1d8fce0bc3189fe4eb9e773a7",
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "69164d10baeeae9ea80d41b323ba4cdf51426e46deb2c2487613bfb7eee7a510"
+ },
+ "sp500tr": {
+  "from": "docs/research/cn-us-allocation-2026-11-30/inputs.json.gz",
+  "key": "yh_sp500tr",
+  "source_sha256": "1f4cc678d04c4512d7a8678fe3567ade5f1b20c1d8fce0bc3189fe4eb9e773a7",
+  "rows": 9800,
+  "first": "1988-01-04",
+  "last": "2026-11-27",
+  "sha256_rows": "aa2d5a57c333e9d39608fd21ebf5064d7976dd67d3a7f22f6d2f270bb24515f5"
+ },
+ "dexchus": {
+  "from": "docs/research/cn-us-allocation-2026-11-30/inputs.json.gz",
+  "key": "fred_dexchus",
+  "source_sha256": "1f4cc678d04c4512d7a8678fe3567ade5f1b20c1d8fce0bc3189fe4eb9e773a7",
+  "rows": 11454,
+  "first": "1981-01-02",
+  "last": "2026-11-20",
+  "sha256_rows": "0dcc88722b56f8b7eea57cf0933a766b4d424bb8f239bd6d5dfc281083b3389a"
+ },
+ "cn3m": {
+  "from": "docs/research/cn-us-allocation-2026-11-30/inputs.json.gz",
+  "key": "fred_ir3tib01cnm156n",
+  "source_sha256": "1f4cc678d04c4512d7a8678fe3567ade5f1b20c1d8fce0bc3189fe4eb9e773a7",
+  "rows": 351,
+  "first": "1997-06-01",
+  "last": "2026-09-01",
+  "sha256_rows": "7eeb50d96da6724d2c5956b8d4eac36c1a1f370f70d28beb33dee82132a76f6e"
+ },
+ "bond000012": {
+  "from": "docs/research/rotation-generalize-2026-11-30/inputs.json.gz",
+  "key": "em_000012",
+  "source_sha256": "78256acdf2c4d99904b4d15b48547bafc848ab833adc003e5c7a905e7f715c89",
+  "rows": 5772,
+  "first": "2003-02-24",
+  "last": "2026-11-27",
+  "sha256_rows": "615c637dfbc59f0d44a09e0cf62891fbee58a6dbe5aa82cbf6db0c8d650d6645"
+ },
+ "au9999": {
+  "from": "docs/research/rotation-generalize-2026-11-30/inputs.json.gz",
+  "key": "em_au9999",
+  "source_sha256": "78256acdf2c4d99904b4d15b48547bafc848ab833adc003e5c7a905e7f715c89",
+  "rows": 5573,
+  "first": "2004-01-02",
+  "last": "2026-11-30",
+  "sha256_rows": "15964c0b6f3c4785fa48feeecbc232f84a52878f8510151d1d9b163d7c601035"
+ },
+ "ndx": {
+  "from": "docs/research/rotation-generalize-2026-11-30/inputs.json.gz",
+  "key": "yahoo_ndx",
+  "source_sha256": "78256acdf2c4d99904b4d15b48547bafc848ab833adc003e5c7a905e7f715c89",
+  "rows": 10370,
+  "first": "1985-10-01",
+  "last": "2026-11-27",
+  "sha256_rows": "99a8a03668e30270f7b506d9581e8be45891ca3fdb1c96e65c10f3bfcd3b8351"
+ },
+ "qqq_close": {
+  "from": "docs/research/rotation-generalize-2026-11-30/inputs.json.gz",
+  "key": "yahoo_qqq_close",
+  "source_sha256": "78256acdf2c4d99904b4d15b48547bafc848ab833adc003e5c7a905e7f715c89",
+  "rows": 6974,
+  "first": "1999-03-10",
+  "last": "2026-11-27",
+  "sha256_rows": "125925e980fa591a04f32ba80bbfd6ad8fa5ccf010894bb7327dec7ffe331176"
+ },
+ "qqq_div": {
+  "from": "docs/research/rotation-generalize-2026-11-30/inputs.json.gz",
+  "key": "yahoo_qqq_div",
+  "source_sha256": "78256acdf2c4d99904b4d15b48547bafc848ab833adc003e5c7a905e7f715c89",
+  "rows": 90,
+  "first": "2003-12-24",
+  "last": "2026-09-21",
+  "sha256_rows": "f6a420354fa31f31bfde18447349cdb30a51ba4f6a395fa28716467224f90971"
+ },
+ "cyb399606": {
+  "from": "docs/research/rotation-generalize-2026-11-30/inputs.json.gz",
+  "key": "em_399606",
+  "source_sha256": "78256acdf2c4d99904b4d15b48547bafc848ab833adc003e5c7a905e7f715c89",
+  "rows": 4005,
+  "first": "2010-06-01",
+  "last": "2026-11-27",
+  "sha256_rows": "5d83f2aa2bf3f19a3d3b888bd6fa8ea8ed936ed05482c8a5477784401fa2b242"
+ },
+ "i000300": {
+  "from": "docs/research/trend-offense-cn-2026-11-30/inputs.json.gz",
+  "key": "csi_000300",
+  "source_sha256": null,
+  "rows": 5562,
+  "first": "2004-01-02",
+  "last": "2026-11-27",
+  "sha256_rows": "67b21663f7e1600c0be5c1017260b43615cdf167492d1ec76c95e625a5f951c1"
+ },
+ "i000922": {
+  "from": "docs/research/trend-offense-cn-2026-11-30/inputs.json.gz",
+  "key": "csi_000922",
+  "source_sha256": null,
+  "rows": 5321,
+  "first": "2004-12-31",
+  "last": "2026-11-27",
+  "sha256_rows": "49162e5c98edd80ed18e6089a8cf100ff19d4d43fe72d0ac429dc3dd75694380"
+ },
+ "dexhkus": {
+  "from": "docs/research/ah-rotation-2026-11-30/inputs.json.gz",
+  "key": "fred_dexhkus",
+  "source_sha256": "bc1b09408f7659e86a4ac7f5484724eddd10c7a6c5c468f8912735814d54976b",
+  "rows": 11514,
+  "first": "1981-01-02",
+  "last": "2026-11-20",
+  "sha256_rows": "8e4f4850a3507601049105f52149e8c5e6119d284ca23269eddf02746ee56e5b"
+ },
+ "_file": {
+  "inputs.json.gz_sha256_uncompressed": "98e83a5c3e60799b10a0fbcdc148760e98661f7af3b7852b3ff087133170e1fb"
+ }
+}
