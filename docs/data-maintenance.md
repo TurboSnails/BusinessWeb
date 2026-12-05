@@ -482,7 +482,7 @@ PY
 
 深交所（szse.cn）拒绝境外机房 IP，GitHub Actions 取不到两市融资占比（cn-funding）、A 股 52 周成交额基准（cn-turnover）、沪深融资买入额（margin）与深市 ETF 份额（szse-etf）的深市部分；本机家用网络可以。margin / szse-etf 于 2026-12-06 加入本机刷新（巡检发现云端分别停在 11-26 / 11-30）；同日修正 margin：上交所比深交所早一天公布时（如周五数据），退到两所都已公布的最近一日，不再整项失败。另：腾讯日 K 在本机偶发 WAF 501，交易日历已加雅虎日线兜底（仍做沪深双日历交叉核验）。
 
-- 采集：`node scripts/market-cycle-local-szse.mjs`（只跑上述四个源，合并进 `market-cycle-auto.json` 并重算周报）
+- 采集：`node scripts/market-cycle-local-szse.mjs`（只跑上述四个源，合并进 `market-cycle-auto.json` 并重算周报）；同一任务另跑 `node scripts/ths-etf.mjs`（同花顺 ETF 资金的深交所份额）与 `node scripts/us-analyst-ratings.mjs`（Yahoo 对云端 IP 返回空评级历史），三类数据各自提交，任一失败不影响其他。
 - 定时：`scripts/szse-local-refresh.sh` 复制为 `~/.businessweb-szse/run.sh`，由 launchd `~/Library/LaunchAgents/com.businessweb.szse-refresh.plist` 在工作日本地 14:30（UTC+4，即北京 18:30）运行；独立仓库副本 `~/.businessweb-szse/repo`，只提交牛熊周期两个数据文件；日志 `~/Library/Logs/businessweb-szse.log`。电脑睡眠错过时唤醒后补跑；北京时间周末自动跳过（`SZSE_FORCE=1` 可强制）。
 - 手动触发：`launchctl kickstart gui/$(id -u)/com.businessweb.szse-refresh`
 - 卸载：`launchctl bootout gui/$(id -u)/com.businessweb.szse-refresh && rm ~/Library/LaunchAgents/com.businessweb.szse-refresh.plist && rm -rf ~/.businessweb-szse`

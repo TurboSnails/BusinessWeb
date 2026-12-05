@@ -33,7 +33,7 @@
 - [ ] 5.9 **停更数据源**：恒指 PE、三份 ETF 名单、美股前瞻股债利差已处理；剩下：
   - [x] 三份 ETF 名单不同步到朋友 11-18 版（2026-12-02 用户同意按建议）：L-122（2026-12-01）显示名单的超额主要来自选品且有前视偏差；Y1 规则已按 L-123 在 76 只上并行记录。
   - [ ] 美股前瞻股债利差自算序列尚短（约 16 周）：周期 `fwd_pe_5y_percentile` 与几星全球百分位暂不足门槛；TIPS 实利率在 FRED 不可达时可能落后 PE 行。
-  - [ ] 深交所 ETF 份额：GitHub 运行器连不上 `www.szse.cn`（脚本已降级为目标日只发沪市）。办法：在境内机器的 `scripts/szse-local-refresh.sh` 里加跑 `node scripts/ths-etf.mjs` 并 `git add public/data/ths-tab-etf.json data-raw/ths-tab-etf`，需在那台机器上配置。
+  - [x] 深交所 ETF 份额（2026-12-06）：`scripts/szse-local-refresh.sh` 已加跑 `node scripts/ths-etf.mjs` 并单独提交 `public/data/ths-tab-etf.json`、`data-raw/ths-tab-etf`；家里机器的 launchd 任务每次先对齐 origin/main，无需在那台机器上另配。本机实测深交所份额恢复为官方值（11-27～12-03 的推断日期改为真实值）。同一脚本还补跑融资买入额、深市 ETF 份额（周期页）与美股分析师评级，见 docs/data-maintenance.md「深交所数据本机刷新」。
 - 5.3、5.4 在冷却期内，见下方「等时间或数据到期」。
 
 ### 第六步：研究流程与组合
