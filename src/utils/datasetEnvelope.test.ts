@@ -1,10 +1,28 @@
 // @ts-ignore 测试环境在 Node 中运行
 import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { datasetFreshness, datasetMetaSchema, datasetPayload, DatasetShapeError, looksLikeEnvelope, unwrapDataset, type DatasetMeta } from './datasetEnvelope'
+import { z } from 'zod'
+import { DATASET_CALENDARS, DATASET_FREQUENCIES, DATASET_MARKETS, DATASET_STATUSES, datasetFreshness, datasetPayload, DatasetShapeError, isCalendarDate, looksLikeEnvelope, parseDatasetMeta, unwrapDataset, type DatasetMeta } from './datasetEnvelope'
 // 生产脚本侧的同名工具：两边识别规则与校验口径必须一致
 import { isDatasetEnvelope, marketIsoDates, metaProblems, pickMeta, unwrapDataset as unwrapMjs, wrapDataset } from '../../scripts/lib/dataset-envelope.mjs'
 import { specFor } from '../../scripts/lib/dataset-specs.mjs'
+
+// 参照：外壳校验原先的 zod schema（前端改为手写 parseDatasetMeta，避免 zod 进入口包；两者必须逐例一致）
+const zodDate = z.string().refine(isCalendarDate)
+const zodMetaSchema = z.object({
+  schemaVersion: z.number().int().positive(),
+  source: z.array(z.object({ id: z.string().min(1), url: z.string().nullable(), fetchedAt: z.string().nullable() })).min(1),
+  asOf: zodDate.nullable(),
+  asOfByMarket: z.partialRecord(z.enum(DATASET_MARKETS), zodDate.nullable()).optional(),
+  generatedAt: z.string().refine(s => !Number.isNaN(Date.parse(s)) && /T.*(Z|[+-]\d{2}:\d{2})$/.test(s)),
+  frequency: z.enum(DATASET_FREQUENCIES),
+  expectedLagDays: z.number().int().nonnegative(),
+  calendar: z.enum(DATASET_CALENDARS),
+  units: z.record(z.string(), z.string()),
+  currency: z.string().regex(/^[A-Z]{3}$/).nullable(),
+  status: z.enum(DATASET_STATUSES),
+})
+const datasetMetaSchema = { safeParse: parseDatasetMeta }
 
 const meta = (over: Partial<DatasetMeta> = {}): DatasetMeta => ({
   schemaVersion: 2, source: [{ id: 'tencent-quotes', url: 'research/x.json', fetchedAt: '2026-11-27T22:00:00Z' }],
@@ -71,6 +89,58 @@ describe('unwrapDataset', () => {
       { m: 'hk', date: null }, { m: 'other', date: '2026-12-01' },
     ]
     expect(marketIsoDates(rows, (row: { m: string }) => row.m, (row: { date: string | null }) => row.date)).toEqual({ cn: '2026-11-27', hk: null, us: '2026-11-27' })
+  })
+})
+
+describe('parseDatasetMeta 与原 zod schema 逐例一致', () => {
+  const check = (value: unknown, label: string) => {
+    const ours = parseDatasetMeta(value)
+    const ref = zodMetaSchema.safeParse(value)
+    expect(ours.success, label).toBe(ref.success)
+    // 输出：同样剔除未知键、同样键序
+    if (ours.success && ref.success) expect(JSON.stringify(ours.data), label).toBe(JSON.stringify(ref.data))
+  }
+
+  it('public/data 下全部带外壳的真实文件', () => {
+    let n = 0
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = `${dir}/${entry.name}`
+        if (entry.isDirectory()) walk(path)
+        else if (entry.name.endsWith('.json')) {
+          let json: unknown
+          try { json = JSON.parse(readFileSync(path, 'utf8')) } catch { continue }
+          if (!looksLikeEnvelope(json)) continue
+          check(json, path)
+          n += 1
+        }
+      }
+    }
+    walk('public/data')
+    expect(n).toBeGreaterThan(100)
+  })
+
+  it('逐字段变体：缺失、null、错类型、边界值、未知键', () => {
+    const base = { ...meta(), asOfByMarket: { cn: '2026-11-27', us: null } } as Record<string, unknown>
+    const odd: unknown[] = [undefined, null, '', 'x', 0, -1, 1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, true, [], {}, [1], { a: 1 }]
+    for (const key of Object.keys(base)) {
+      const { [key]: _drop, ...rest } = base
+      check(rest, `缺 ${key}`)
+      for (const value of odd) check({ ...base, [key]: value }, `${key}=${String(value)}`)
+    }
+    const extra: [string, unknown][] = [
+      ['source', [{ id: 'a', url: null, fetchedAt: null, extra: 1 }]], ['source', [{ id: '', url: null, fetchedAt: null }]],
+      ['source', [{ id: 'a', url: null }]], ['source', [{ id: 'a', url: 1, fetchedAt: null }]], ['source', ['a']],
+      ['asOf', '2026-02-30'], ['asOf', '2028-02-29'], ['asOf', '2026-11-27T00:00:00Z'],
+      ['asOfByMarket', { moon: '2026-11-30' }], ['asOfByMarket', { cn: '2026-02-30' }], ['asOfByMarket', { hk: null }], ['asOfByMarket', {}],
+      ['generatedAt', '2026-11-27 22:00'], ['generatedAt', '2026-11-27T22:00:00+08:00'], ['generatedAt', '2026-11-27T22:00:00'],
+      ['frequency', 'hourly'], ['calendar', 'jp'], ['status', 'done'], ['currency', 'usd'], ['currency', 'USDT'],
+      ['units', { a: 'USD', b: 2 }], ['units', { 'data[].price': 'USD' }], ['expectedLagDays', 0], ['schemaVersion', 0],
+    ]
+    for (const [key, value] of extra) check({ ...base, [key]: value }, `${key}=${JSON.stringify(value)}`)
+    check({ ...base, unknownTopLevel: 1, data: [1, 2] }, '未知键与 data 被剔除')
+    check([base], '数组')
+    check(null, 'null')
   })
 })
 

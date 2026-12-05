@@ -19,7 +19,6 @@
 //
 // 过渡期读取方一律经 unwrapDataset：有外壳返回 { meta, data }，旧文件（没有外壳）meta 为 null、data 为原样。
 // 生产脚本用 scripts/lib/dataset-envelope.mjs 写外壳，两边的识别规则由测试对齐。
-import { z } from 'zod'
 import { addDays, daysBetween, latestReadySession, tradingDaysBetween } from '../../scripts/lib/trading-calendar.mjs'
 
 export const DATASET_FREQUENCIES = ['intraday', 'daily', 'weekly', 'monthly', 'quarterly', 'irregular', 'static'] as const
@@ -40,41 +39,91 @@ export function isCalendarDate(value: unknown): value is string {
   return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === value
 }
 
-const calendarDateSchema = z.string().refine(isCalendarDate, '应为真实存在的 YYYY-MM-DD 日期')
+// 外壳校验手写、不用 zod：本模块经 utils/dataJson 进入所有页面的入口包，zod（约 94 KB）会随之进首屏。
+// 语义与原 zod schema 逐条一致（缺字段即不合规、未知键剔除、输出键序同 schema），测试用 zod 参照逐例对照。
+export type DatasetSource = { id: string; url: string | null; fetchedAt: string | null }
+export type DatasetMeta = {
+  schemaVersion: number
+  source: DatasetSource[]
+  asOf: string | null
+  asOfByMarket?: Partial<Record<DatasetMarket, string | null>>
+  generatedAt: string
+  frequency: DatasetFrequency
+  expectedLagDays: number
+  calendar: DatasetCalendar
+  units: Record<string, string>
+  currency: string | null
+  status: DatasetStatus
+}
 
-export const datasetSourceSchema = z.object({
-  id: z.string().min(1),
-  url: z.string().nullable(),
-  fetchedAt: z.string().nullable(),
-})
+export type DatasetMetaIssue = { path: (string | number)[]; message: string }
+export type DatasetMetaResult = { success: true; data: DatasetMeta } | { success: false; issue: DatasetMetaIssue }
 
-export const datasetMetaSchema = z.object({
-  schemaVersion: z.number().int().positive(),
-  source: z.array(datasetSourceSchema).min(1),
-  asOf: calendarDateSchema.nullable(),
-  asOfByMarket: z.partialRecord(z.enum(DATASET_MARKETS), calendarDateSchema.nullable()).optional(),
-  generatedAt: z.string().refine(s => !Number.isNaN(Date.parse(s)) && /T.*(Z|[+-]\d{2}:\d{2})$/.test(s), '应为带时区的 ISO 时间'),
-  frequency: z.enum(DATASET_FREQUENCIES),
-  expectedLagDays: z.number().int().nonnegative(),
-  calendar: z.enum(DATASET_CALENDARS),
-  units: z.record(z.string(), z.string()),
-  currency: z.string().regex(/^[A-Z]{3}$/).nullable(),
-  status: z.enum(DATASET_STATUSES),
-})
+const isPlainRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+const isInt = (value: unknown): value is number => typeof value === 'number' && Number.isInteger(value)
+const isStringOrNull = (value: unknown): value is string | null => value === null || typeof value === 'string'
+const oneOf = <T extends string>(list: readonly T[], value: unknown): value is T => typeof value === 'string' && (list as readonly string[]).includes(value)
+const isZonedIso = (value: unknown): value is string =>
+  typeof value === 'string' && !Number.isNaN(Date.parse(value)) && /T.*(Z|[+-]\d{2}:\d{2})$/.test(value)
 
-export type DatasetSource = z.infer<typeof datasetSourceSchema>
-export type DatasetMeta = z.infer<typeof datasetMetaSchema>
+const DATE_MESSAGE = '应为真实存在的 YYYY-MM-DD 日期'
+
+/** 校验外壳字段并返回只含外壳键的副本（键序固定，asOfByMarket 只在原文有时出现）；不合规时给出第一处问题 */
+export function parseDatasetMeta(value: unknown): DatasetMetaResult {
+  const fail = (path: (string | number)[], message: string): DatasetMetaResult => ({ success: false, issue: { path, message } })
+  if (!isPlainRecord(value)) return fail([], '应为对象')
+  const v = value
+  if (!isInt(v.schemaVersion) || v.schemaVersion <= 0) return fail(['schemaVersion'], '应为正整数')
+  if (!Array.isArray(v.source)) return fail(['source'], '应为数组')
+  if (v.source.length < 1) return fail(['source'], '至少一项')
+  const source: DatasetSource[] = []
+  for (const [i, item] of v.source.entries()) {
+    if (!isPlainRecord(item)) return fail(['source', i], '应为对象')
+    if (typeof item.id !== 'string' || item.id.length < 1) return fail(['source', i, 'id'], '应为非空字符串')
+    if (!isStringOrNull(item.url)) return fail(['source', i, 'url'], '应为字符串或 null')
+    if (!isStringOrNull(item.fetchedAt)) return fail(['source', i, 'fetchedAt'], '应为字符串或 null')
+    source.push({ id: item.id, url: item.url, fetchedAt: item.fetchedAt })
+  }
+  if (!(v.asOf === null || isCalendarDate(v.asOf))) return fail(['asOf'], typeof v.asOf === 'string' ? DATE_MESSAGE : '应为字符串或 null')
+  let asOfByMarket: DatasetMeta['asOfByMarket']
+  if (v.asOfByMarket !== undefined) {
+    if (!isPlainRecord(v.asOfByMarket)) return fail(['asOfByMarket'], '应为对象')
+    asOfByMarket = {}
+    for (const [market, date] of Object.entries(v.asOfByMarket)) {
+      if (!oneOf(DATASET_MARKETS, market)) return fail(['asOfByMarket', market], `键应为 ${DATASET_MARKETS.join(' / ')}`)
+      if (!(date === null || isCalendarDate(date))) return fail(['asOfByMarket', market], typeof date === 'string' ? DATE_MESSAGE : '应为字符串或 null')
+      asOfByMarket[market] = date
+    }
+  }
+  if (!isZonedIso(v.generatedAt)) return fail(['generatedAt'], '应为带时区的 ISO 时间')
+  if (!oneOf(DATASET_FREQUENCIES, v.frequency)) return fail(['frequency'], `应为 ${DATASET_FREQUENCIES.join(' / ')}`)
+  if (!isInt(v.expectedLagDays) || v.expectedLagDays < 0) return fail(['expectedLagDays'], '应为非负整数')
+  if (!oneOf(DATASET_CALENDARS, v.calendar)) return fail(['calendar'], `应为 ${DATASET_CALENDARS.join(' / ')}`)
+  if (!isPlainRecord(v.units)) return fail(['units'], '应为 { 字段: 单位 }')
+  const units: Record<string, string> = {}
+  for (const [key, unit] of Object.entries(v.units)) {
+    if (typeof unit !== 'string') return fail(['units', key], '应为字符串')
+    units[key] = unit
+  }
+  if (!(v.currency === null || (typeof v.currency === 'string' && /^[A-Z]{3}$/.test(v.currency)))) return fail(['currency'], '应为三位币种代码或 null')
+  if (!oneOf(DATASET_STATUSES, v.status)) return fail(['status'], `应为 ${DATASET_STATUSES.join(' / ')}`)
+  const data: DatasetMeta = {
+    schemaVersion: v.schemaVersion, source, asOf: v.asOf,
+    ...(asOfByMarket !== undefined ? { asOfByMarket } : {}),
+    generatedAt: v.generatedAt, frequency: v.frequency, expectedLagDays: v.expectedLagDays, calendar: v.calendar,
+    units, currency: v.currency, status: v.status,
+  }
+  return { success: true, data }
+}
 
 /** 外壳的识别键：同时具备这几项才算带外壳（只有 schemaVersion / generatedAt 的旧文件不算）。 */
 export const ENVELOPE_MARKER_KEYS = ['source', 'generatedAt', 'frequency', 'expectedLagDays', 'status'] as const
-export const META_KEYS = Object.keys(datasetMetaSchema.shape) as (keyof DatasetMeta)[]
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value)
+export const META_KEYS: (keyof DatasetMeta)[] = ['schemaVersion', 'source', 'asOf', 'asOfByMarket', 'generatedAt', 'frequency', 'expectedLagDays', 'calendar', 'units', 'currency', 'status']
 
 /** 是否「看起来」带外壳（不校验内容）；看起来带外壳但校验不过的文件按结构错误处理。 */
 export function looksLikeEnvelope(value: unknown): value is Record<string, unknown> {
-  return isRecord(value) && ENVELOPE_MARKER_KEYS.every(key => key in value)
+  return isPlainRecord(value) && ENVELOPE_MARKER_KEYS.every(key => key in value)
 }
 
 export class DatasetShapeError extends Error {
@@ -92,10 +141,10 @@ export type Unwrapped<T = unknown> = { meta: DatasetMeta | null; data: T }
  */
 export function unwrapDataset(json: unknown): Unwrapped {
   if (!looksLikeEnvelope(json)) return { meta: null, data: json }
-  const meta = datasetMetaSchema.safeParse(json)
+  const meta = parseDatasetMeta(json)
   if (!meta.success) {
-    const issue = meta.error.issues[0]
-    throw new DatasetShapeError(`外壳字段不合规：${issue?.path.join('.') || '(顶层)'} ${issue?.message ?? ''}`.trim())
+    const { issue } = meta
+    throw new DatasetShapeError(`外壳字段不合规：${issue.path.join('.') || '(顶层)'} ${issue.message}`.trim())
   }
   return { meta: meta.data, data: 'data' in json ? json.data : json }
 }
