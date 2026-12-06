@@ -29,5 +29,30 @@
     "lockbox_path": "factorlab/lockbox.json",
     "ledger_root": "factor-ledger",
     "test_override": false
+  },
+  {
+    "market": "hk",
+    "batch_id": "2026Q4-hk",
+    "preregs": [
+      "6dc801f9a8da2b2cf35027acdd671db58af8193a"
+    ],
+    "candidates": [
+      {
+        "factor": "hk_vqs52",
+        "source_hash": "7663e476652b",
+        "params_hash": "7a42a11f2fa5",
+        "config_hash": "14a984b84f02"
+      }
+    ],
+    "unsealed_at": "2026-12-06T05:08:47+00:00",
+    "quarter": "2026Q4",
+    "interval": [
+      "2023-11-01",
+      "2026-11-30"
+    ],
+    "note": "L-045 港股 2026Q4 批次；2026-12-06 manager 执行，datapack status 全部 OK、fin_pit 未重建、因子哈希与冻结值一致",
+    "lockbox_path": "factorlab/lockbox.json",
+    "ledger_root": "factor-ledger",
+    "test_override": false
   }
 ]
