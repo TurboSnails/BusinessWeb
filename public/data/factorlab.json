@@ -7,8 +7,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-11-26",
-  "generatedAt": "2026-11-28T04:38:24+00:00",
+  "asOf": "2026-11-27",
+  "generatedAt": "2026-12-06T07:10:13+00:00",
   "frequency": "irregular",
   "expectedLagDays": 45,
   "calendar": "days",
@@ -20,43 +20,43 @@
       "market": "cn",
       "label": "A 股",
       "desc": "日线（腾讯 + 新浪乘法复权因子），含退市股；巨潮点时 ST、行业、总股本",
-      "rows": 16214954,
+      "rows": 16221435,
       "securities": 5897,
       "coverage": [
         "2005-01-04",
-        "2026-11-26"
+        "2026-11-27"
       ],
       "grade": "A",
       "gradeText": "无幸存者偏差",
-      "downloadedAt": "2026-11-26"
+      "downloadedAt": "2026-11-27"
     },
     {
       "market": "hk",
       "label": "港股",
       "desc": "日线（腾讯 + 新浪复权），只含当前上市股",
-      "rows": 7110835,
+      "rows": 7113017,
       "securities": 2745,
       "coverage": [
         "2005-01-03",
-        "2026-11-26"
+        "2026-11-27"
       ],
       "grade": "B",
       "gradeText": "有幸存者偏差（只含当前上市）",
-      "downloadedAt": "2026-11-26"
+      "downloadedAt": "2026-11-27"
     },
     {
       "market": "us",
       "label": "美股个股",
       "desc": "日线（Yahoo，已还原拆股），只含当前上市股",
-      "rows": 20137031,
-      "securities": 5262,
+      "rows": 20136945,
+      "securities": 5260,
       "coverage": [
         "1995-01-03",
-        "2026-11-25"
+        "2026-11-27"
       ],
       "grade": "B",
       "gradeText": "有幸存者偏差（只含当前上市）",
-      "downloadedAt": "2026-11-26"
+      "downloadedAt": "2026-11-27"
     },
     {
       "market": "us_kf",
@@ -70,7 +70,7 @@
       ],
       "grade": "C",
       "gradeText": "组合级，视同无偏",
-      "downloadedAt": "2026-11-26"
+      "downloadedAt": "2026-11-27"
     },
     {
       "market": "us_sec",
@@ -112,12 +112,12 @@
   ],
   "ledger": {
     "cn": {
-      "records": 103,
-      "trials": 102,
-      "distinct": 74,
+      "records": 114,
+      "trials": 106,
+      "distinct": 76,
       "byMode": {
-        "explore": 90,
-        "validate": 12
+        "explore": 92,
+        "validate": 14
       },
       "factors": [
         "amihud_20d",
@@ -154,6 +154,8 @@
         "donchian_60",
         "high_52w",
         "idio_vol_60d",
+        "l054_e1_insider_cluster_buy",
+        "l054_e2_buyback_completed",
         "low_price",
         "ltrev_60_13",
         "max_ret_21d",
@@ -172,15 +174,16 @@
         "uptrend_pullback",
         "vol_60d"
       ],
-      "last": "2026-11-28T04:09:09+00:00"
+      "last": "2026-12-05T14:31:57+00:00"
     },
     "hk": {
-      "records": 32,
-      "trials": 32,
+      "records": 34,
+      "trials": 33,
       "distinct": 26,
       "byMode": {
         "explore": 30,
-        "validate": 2
+        "validate": 2,
+        "confirm": 1
       },
       "factors": [
         "amihud_20d",
@@ -210,7 +213,7 @@
         "turnover_vol_20d",
         "vol_60d"
       ],
-      "last": "2026-11-27T21:31:51+00:00"
+      "last": "2026-12-06T05:09:17+00:00"
     },
     "us": {
       "records": 20,
@@ -265,8 +268,8 @@
       "hk": {
         "start": "2023-11-01",
         "end": "2026-11-30",
-        "used": 0,
-        "batches": 0
+        "used": 1,
+        "batches": 1
       },
       "us": {
         "start": "2023-11-01",
@@ -470,14 +473,14 @@
     }
   ],
   "multipleTesting": {
-    "generatedAt": "2026-11-28T04:38:53+00:00",
-    "totalTrials": 154,
-    "totalExploreDistinct": 120,
+    "generatedAt": "2026-12-06T07:10:39+00:00",
+    "totalTrials": 159,
+    "totalExploreDistinct": 122,
     "markets": [
       {
         "market": "cn",
         "label": "A 股",
-        "trials": 74,
+        "trials": 76,
         "effectiveTrials": 46,
         "pbo": 0.41592851592851593,
         "tGe2Actual": 17,

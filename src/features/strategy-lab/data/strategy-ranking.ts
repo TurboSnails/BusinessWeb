@@ -131,9 +131,9 @@ export const RANKING: RankEntry[] = [
     source: 'LEDGER L-042；L-094',
   },
   {
-    id: 'factors', tier: 'C', name: 'A 股 / 港股组合因子（业绩超预期等）', ledger: 'L-038 / L-043 / L-045（L-044 美股预留）', status: '锁箱 2026-12 打开',
+    id: 'factors', tier: 'C', name: 'A 股 / 港股组合因子（业绩超预期等）', ledger: 'L-038 / L-043 / L-045（L-044 美股预留）', status: '港股已确认通过（等级 B）；A 股锁箱 2026-12 待判',
     backtest: '中', logic: '强', robust: '—', exec: '弱',
-    numbers: 'L-043 验证区月超额 +0.55%（t 3.19），L-045 +0.54%（t 2.90，数据等级 B）；预注册估计即使效应为真通过概率 11–17% / 25–33% / 42%。',
+    numbers: 'L-043 验证区月超额 +0.55%（t 3.19）；L-045 锁箱确认等权月超额 +0.641%（门槛 0.268%，单边 p 0.020，数据等级 B），市值加权不显著；预注册估计即使效应为真通过概率 11–17% / 25–33% / 42%。',
     verdict: '业绩超预期后股价持续反应（PEAD）文献扎实；但要等权买几百只股票，A 股财报快照哈希不符时须停（RUNBOOK），12 月能否按时判存疑。',
     source: 'LEDGER L-038 / L-043 / L-045；factorlab-confirm-2026Q4 PREREG',
   },

@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'factorlab-hk-confirm-2026-12-06',
+    date: '2026-12-06',
+    title: '港股四合一因子锁箱确认通过（等级 B，只进研究中）',
+    description: '「便宜 + ROE 高 + 半年报超预期 + 接近 52 周高点」四项等权打分，在此前没人看过的 2023-11 至 2026-11 港股数据上确认一次：每月买前 20%（等权）比全市场平均多 0.641%（门槛 0.268%），单边 p 0.020，按预注册判通过。但好处集中在小盘，按市值买不显著；港股数据缺已退市股票，所以只放「研究中」、不进综合策略，2026-12 起每月前推记账（L-045）。',
+    href: '/invest/factor-lab#fl-cands-title',
+  },
+  {
     id: 'lab-cn-select-frontier-dce-2026-12-06',
     date: '2026-12-06',
     title: '商品贴水腿补上大商所品种（探索）：门槛读数刚好全过，但不能据此采用',

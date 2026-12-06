@@ -66,7 +66,7 @@ const FACTOR_PLAIN: Record<string, string> = {
 /** 各市场候选下一步什么时候确认 */
 const NEXT_STEP: Record<string, string> = {
   cn: '2026 年 12 月锁箱解封后一次性确认',
-  hk: '2026 年 12 月锁箱解封后一次性确认',
+  hk: '2026-12-06 锁箱确认通过（等权月超额 +0.64%，单边 p 0.020）；港股缺退市股，只进「研究中」，每月前推记账',
   us_kf: '2027 年 1 月写预注册，一季度解封确认',
 }
 const MODE_LABEL: Record<string, string> = { explore: '探索', validate: '截面验证', confirm: '锁箱确认', forward: '前推' }
