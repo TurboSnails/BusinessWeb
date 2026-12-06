@@ -1,0 +1,43 @@
+name: Record L-141 sector rotation + managed futures forward
+
+# L-141 前推记录（docs/research/l077k2-forward-2026-12-06/SPEC.md）：L-077 K2
+# 「现行 v2.2 股票比例不变，股票部分换成 9 只 SPDR 板块 ETF 的 12−1 动量前 3，现金部分放 min(15%, 1 − w) 的管理期货」。
+# 每月初读上月末的板块入选与 macro-posture.json 里上月末的正式档位，结算上月 K2、持有 SPY、现行与 K1 的月收益，
+# 写入 public/data/l077k2-forward/l141.json。月末数据或正式档位未齐时脚本什么都不写、正常退出，下一次再试。
+# 每月 1–15 日 UTC 23:50（北京时间次日 07:50；宏观快照定档与 L-138 之后、纽约收盘之后）跑一次，
+# 2–16 日 UTC 14:05（北京时间 22:05）重试；只追加，已写入的读数或月度收益被改写时脚本退出码 2 → 工作流失败。
+on:
+  schedule:
+    - cron: '50 23 1-15 * *'
+    - cron: '5 14 2-16 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-publish
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Record sector picks, posture and monthly returns
+        run: node scripts/l077k2-forward-record.mjs
+      - name: Commit if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- public/data/l077k2-forward/l141.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(l077k2-forward): L-141 前推记录 $(date -u +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh
