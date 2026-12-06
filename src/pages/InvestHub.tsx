@@ -2,8 +2,8 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SmartLink from '../components/SmartLink'
 import {
-  Activity, ArrowRight, BookOpen, Building2, Calculator, Calendar, CalendarCheck, ChartLine, ChevronDown, Compass, Cpu, Factory, Gauge, Grid3x3,
-  Landmark, ListChecks, MessagesSquare, Microscope, PieChart, Rocket, RotateCw, Sparkles, TrainFront, TrendingUp, type LucideIcon,
+  Activity, ArrowRight, BookOpen, Bot, Building2, Calculator, Calendar, CalendarCheck, Car, ChartLine, ChevronDown, CircuitBoard, Compass, Cpu, Factory, Gauge, Grid3x3,
+  Landmark, ListChecks, MessagesSquare, Microscope, PieChart, Pill, Rocket, RotateCw, Sparkles, TrainFront, TrendingUp, type LucideIcon,
 } from 'lucide-react'
 import { INVEST_GROUPS, entryLabel, tabFamily, tabLabel, topLevelLinks, type HubGroup, type HubLink } from '../data/siteMap'
 import { loadLocal } from '../features/candidates/store'
@@ -36,6 +36,10 @@ const ICONS: Record<string, LucideIcon> = {
   '/invest/factor-lab': Sparkles,
   '/invest/mid-term/ai': Cpu,
   '/invest/mid-term/oncology': Microscope,
+  '/invest/mid-term/adas': Car,
+  '/invest/mid-term/robotics': Bot,
+  '/invest/mid-term/cn-semis': CircuitBoard,
+  '/invest/mid-term/biotech-global': Pill,
 }
 
 const group = (id: string): HubGroup => INVEST_GROUPS.find(g => g.id === id)!

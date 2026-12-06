@@ -123,6 +123,10 @@
   color: var(--text-secondary);
   font-size: 12px;
 }
+/* 公司名不换行；代码较长（A/H 双代码、概念股组）时允许折行，避免第一列撑得过宽 */
+.mt-table td:first-child .mt-code {
+  white-space: normal;
+}
 .mt-stance {
   display: inline-block;
   padding: 0 8px;

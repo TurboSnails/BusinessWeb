@@ -64,6 +64,10 @@ export const INVEST_GROUPS: HubGroup[] = [
     links: [
       { path: '/invest/mid-term/ai', label: 'AI 主题', short: '芯片到应用的分层观点', desc: 'AI 中线题材：资本开支流向、9 层产业链偏多 / 中性 / 偏空、持有与回避的公司、事件日历与改判条件，直达 AI Token 页各页签和产业格局的 AI 算力、AI 应用' },
       { path: '/invest/mid-term/oncology', label: '定制抗癌', short: 'MRD、肿瘤AI、个体化疫苗', desc: '定制抗癌（精准肿瘤）中线题材：MRD 复发监测、肿瘤数据与 AI、个体化疫苗、早筛与中国市场的入口，催化剂时间表、跟踪指标、美股 10 家评级与 2:1 研究门槛、失效条件' },
+      { path: '/invest/mid-term/adas', label: '智能驾驶', short: '城市NOA、Robotaxi', desc: '智能驾驶中线题材：城市 NOA 下沉、Robotaxi 商业化、激光雷达与智驾芯片，催化剂时间表、跟踪指标、15 家公司评级与 2:1 研究门槛、失效条件，直达产业格局的智能驾驶章节' },
+      { path: '/invest/mid-term/robotics', label: '智能机器人', short: '人形量产与零部件', desc: '智能机器人中线题材：人形整机、核心零部件、工业与物流机器人，A/H 估值割裂，催化剂时间表、跟踪指标、公司评级与 2:1 研究门槛、失效条件' },
+      { path: '/invest/mid-term/cn-semis', label: '中国半导体突破', short: '存储、代工与国产算力', desc: '中国半导体中线题材：存储、先进逻辑代工、国产 AI 芯片、设备材料与出口管制节点，催化剂时间表、跟踪指标、19 只公司与 ETF 的评级和 2:1 研究门槛、失效条件' },
+      { path: '/invest/mid-term/biotech-global', label: '创新药出海', short: '授权出海与美国政策', desc: '创新药出海中线题材：对外授权与自主出海、全球 III 期读出、BIOSECURE 与 COINS 等美国政策节点，催化剂时间表、跟踪指标、公司评级与 2:1 研究门槛、失效条件' },
     ],
   },
   {
