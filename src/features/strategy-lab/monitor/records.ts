@@ -12,7 +12,7 @@ import {
 } from './freshness'
 import { arr, lastMonthOf, num, obj, shadowChecks, str, type Check } from './shadowChecks'
 
-export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown' | 'cbond' | 'lvTiming' | 'threeMarket' | 'turbMf' | 'erpRsrs' | 'cbondBsdl'
+export type SourceKey = 'macro' | 'vt3' | 'defensive' | 'sector' | 'style' | 'late' | 'etf' | 'crypto' | 'erp' | 'gsrSilver' | 'refill' | 'limitdown' | 'cbond' | 'lvTiming' | 'threeMarket' | 'turbMf' | 'erpRsrs' | 'cbondBsdl' | 'l077k2'
 
 /** 前端读取的现有数据文件（相对站点根目录）；jsonl 为逐行追加的前推留档 */
 export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }> = {
@@ -31,6 +31,7 @@ export const SOURCES: Record<SourceKey, { path: string; kind: 'json' | 'jsonl' }
   cbond: { path: 'data/cbond-forward/l093.json', kind: 'json' },
   lvTiming: { path: 'data/lv-timing-forward/l110.json', kind: 'json' },
   turbMf: { path: 'data/turbulence-mf-forward/l138.json', kind: 'json' },
+  l077k2: { path: 'data/l077k2-forward/l141.json', kind: 'json' },
   erpRsrs: { path: 'data/erp-rsrs-forward/l140.json', kind: 'json' },
   cbondBsdl: { path: 'data/cbond-bsdl-forward/l139.json', kind: 'json' },
   threeMarket: { path: 'data/three-market-votes.json', kind: 'json' },
@@ -1112,6 +1113,68 @@ const turbMf: MonitorRecord = {
   },
 }
 
+const L077K2_FIRST = 36
+const L077K2_FINAL = 60
+const L077K2_VERDICT: Record<string, string> = {
+  accumulating: '积累中', uncertain: '不确定（继续到 60 个月）', confirmed: '前推确认', rejected: '前推不成立', partial: '前推部分成立',
+}
+const l077k2: MonitorRecord = {
+  id: 'l077k2-l141',
+  name: '股票换板块轮动 + 现金放管理期货前推',
+  ledger: 'L-141（规则即 L-077 第二个候选）',
+  verdict: { kind: 'pending', text: 'L-077 第二个候选原判「不通过」（回撤比现行深 2.20 个百分点，超过当时 1 个百分点的容差），原判定不改：1987-01 至 2026-05 年化 13.30%、回撤 −22.26%，持有 11.41% / −50.31%。按用户 2026-12-06 的新目标（年化多出 > 回撤多出）补建前推：2027-01 起用 9 只板块 ETF 与 DBMF / KMLM，主要对照持有 SPY。不改综合策略。' },
+  market: '美股',
+  start: '2027-01 起，每月一行（2026-12 月末为起点读数，不计收益）',
+  cadence: '每月初读上月末 9 只 SPDR 板块 ETF 的 12−1 月动量前 3 与实际公布的 v2.2 档位，结算上月这个组合、持有 SPY、现行与不放管理期货写法的月收益；只追加',
+  sources: ['l077k2'],
+  reviews: [
+    { date: '2027-12', label: '满 12 个月：只描述，不判定' },
+    { date: '2028-12', label: '满 24 个月：只描述，不判定' },
+    { date: '2030-01', label: '满 36 个月（2027-01 至 2029-12）第一次判定' },
+    { date: '2032-01', label: '第一次「不确定」时满 60 个月（至 2031-12）最后一次判定' },
+  ],
+  rules: [
+    { text: '对持有 SPY：年化多出的百分点 − 最大回撤多出的百分点 > 0（回撤按正数量级，比 SPY 浅记负），且年化不比 SPY 少超过 1 个百分点；对现行：年化多出 − 回撤多出 > 0。三条全过 → 前推确认。', source: 'L-141 SPEC 第 5.1、5.2、5.4 节' },
+    { text: '年化比 SPY 少 2 个百分点以上，或对 SPY / 对现行的「年化多出 − 回撤多出」< −1 个百分点 → 前推不成立；其余第一次判为不确定，60 个月仍不满足确认或不成立 → 前推部分成立。', source: 'L-141 SPEC 第 5.4 节' },
+    { text: '确认只允许另写新的预注册，不自动改综合策略；L-077 原判定不翻改。前推期内不改入选规则、门槛、窗口、资产与成本；已写入的读数与月度收益只追加。', source: 'L-141 SPEC 第 0、5.5、4 节' },
+  ],
+  expected: { text: '前推口径历史滚动回放满 36 个月：确认 49.8%、不确定 4.5%、不成立 45.6%；2010 年以后起点确认 24%、不成立 70%。结果几乎取决于 3 年里有没有大熊市：有则多半确认，一路上涨多半因年化落后 SPY 2 个百分点以上而不成立。', source: 'L-141 SPEC 第 6 节' },
+  evaluate(loaded, now) {
+    const fail = failed(loaded, ['l077k2'])
+    if (fail) return fail
+    const d = obj(loaded.l077k2?.data)
+    const readings = arr(d?.readings).map(obj).filter((r): r is Obj => !!r)
+    const months = arr(d?.months).map(obj).filter((r): r is Obj => !!r)
+    const summary = obj(d?.summary)
+    const judgement = obj(summary?.judgement)
+    const last = readings.at(-1)
+    const next = obj(last?.next)
+    const k2 = obj(next?.K2)
+    const picks = arr(last?.picks).map(p => str(p)).filter((p): p is string => !!p)
+    const checks: Check[] = [
+      { label: '月末读数', ...readingStatus({ observed: str(last?.lastDay) ?? null, threshold: FRESHNESS.monthly, now, notBefore: '2027-01-10' }) },
+    ]
+    const stats = obj(summary?.stats)
+    const cum = (id: string): number | null => num(obj(stats?.[id])?.cum)
+    const n = months.length
+    return combine(checks, {
+      accumulated: n
+        ? `${n} 个前推收益月；累计本组合 ${signedPct(cum('K2'))}、SPY ${signedPct(cum('H'))}、现行 ${signedPct(cum('B'))}、不放管理期货 ${signedPct(cum('K1'))}`
+        : '尚无前推收益月',
+      latest: last
+        ? `${str(last.m)} 月末：入选 ${picks.join('、') || '—'}，档位 ${TIER_LABEL[str(last.tier) ?? ''] ?? '—'}；${str(next?.t) ?? '—'} 板块 ${pct(num(k2?.sec))}、管理期货 ${pct(num(k2?.mf))}、现金 ${pct(num(k2?.cash))}`
+        : '尚无起点读数（2026-12 月末读数在 2027-01 初写入，2027-01 起每月一行）',
+      gauges: [{
+        label: '满 36 个月第一次判定（不确定则 60 个月）',
+        value: `${n} 个月（${L077K2_VERDICT[str(judgement?.verdict) ?? 'accumulating'] ?? '—'}）`,
+        target: `${L077K2_FIRST} 个月（2029-12；终判 ${L077K2_FINAL} 个月 2031-12）`,
+        distance: n >= L077K2_FIRST ? '已满足，可以判定' : `还差 ${L077K2_FIRST - n} 个月`,
+        progress: Math.min(1, n / L077K2_FIRST),
+      }],
+    })
+  },
+}
+
 const ERP_RSRS_START = '2026-12-07'
 const ERP_RSRS_DECISION_MONTHS = 36
 const erpRsrs: MonitorRecord = {
@@ -1237,7 +1300,7 @@ const threeMarket: MonitorRecord = {
 }
 
 export const MONITOR_RECORDS: MonitorRecord[] = [
-  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, turbMf, limitdown, cbond, cbondBsdl, lvTiming, erpRsrs, threeMarket, factorCn, factorHk, factorUs,
+  macro, vt3, defensive, sector, style, late, etf, crypto, erp, gsrSilver, refill, turbMf, l077k2, limitdown, cbond, cbondBsdl, lvTiming, erpRsrs, threeMarket, factorCn, factorHk, factorUs,
 ]
 
 /** 下一个复核日：今天及以后最早的一个（年月按当月计） */

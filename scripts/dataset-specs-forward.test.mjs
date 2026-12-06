@@ -14,6 +14,7 @@ import * as cbond from './lib/cbond-forward.mjs'
 import * as bsdl from './lib/cbond-bsdl-forward.mjs'
 import * as erpRsrs from './lib/erp-rsrs-forward.mjs'
 import * as turbMf from './lib/turbulence-mf-forward.mjs'
+import * as l077k2 from './lib/l077k2-forward.mjs'
 import * as defensive from './lib/defensive-tilt-shadow.mjs'
 import * as gsr from './lib/gsr-silver-forward.mjs'
 import * as late from './lib/late-cycle-shadow.mjs'
@@ -77,6 +78,14 @@ const LEDGERS = {
     rebuild: previous => turbMf.buildRecord({
       previous,
       closes: { spy: new Map(), dbmf: new Map(), kmlm: new Map(), bil: new Map(), ...Object.fromEntries(turbMf.SECTORS.map(s => [s, new Map()])) },
+      liveRows: [], generatedAt: GEN,
+    }),
+  },
+  'l077k2-forward/l141.json': {
+    frequency: 'monthly', calendar: 'days', lag: 45, frozen: ['readings', 'months'], lib: l077k2,
+    rebuild: previous => l077k2.buildRecord({
+      previous,
+      closes: { spy: new Map(), dbmf: new Map(), kmlm: new Map(), bil: new Map(), ...Object.fromEntries(l077k2.SECTORS.map(s => [s, new Map()])) },
       liveRows: [], generatedAt: GEN,
     }),
   },

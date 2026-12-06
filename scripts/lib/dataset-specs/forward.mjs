@@ -108,6 +108,14 @@ const turbMfSpec = ledgerSpec({
   source: b => [src('yahoo-chart', YAHOO, fetched(b)), src('macro-posture', 'data/macro-posture.json')],
 })
 
+// L-141：每月初记上月末板块入选（面板「月末读数」按 45 天判滞后）
+const l077k2Spec = ledgerSpec({
+  ...monthly,
+  units: { 'readings[].mom.*': 'ratio（12−1 月动量，小数）', 'months[]': '收益均为小数（ratio）' },
+  asOf: b => maxIsoDate(rowsOf(b?.readings).map(r => r?.lastDay)),
+  source: b => [src('yahoo-chart', YAHOO, fetched(b)), src('macro-posture', 'data/macro-posture.json')],
+})
+
 // L-140：每个 A 股交易日一行（2026-12-07 基点行起；面板「逐日记账」按 3 个交易日判滞后）
 const erpRsrsSpec = ledgerSpec({
   frequency: 'daily', calendar: 'cn', expectedLagDays: 3,
@@ -271,6 +279,7 @@ export const exact = {
   'late-cycle-shadow.json': lateCycleSpec,
   'refill-shadow/l086.json': refillSpec,
   'turbulence-mf-forward/l138.json': turbMfSpec,
+  'l077k2-forward/l141.json': l077k2Spec,
   'erp-rsrs-forward/l140.json': erpRsrsSpec,
   'limitdown-forward/l087.json': limitdownSpec,
   'cbond-forward/l093.json': cbondSpec,
