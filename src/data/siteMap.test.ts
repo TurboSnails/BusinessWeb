@@ -53,7 +53,7 @@ describe('INVEST_GROUPS', () => {
       '/index-panorama/', '/invest/blogger-views',
       '/lab/etf-flow', '/lab/etf-uptrend', '/lab/etf-watch-pool', '/lab/portfolio-rebalance', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-signal-plans', '/lab/etf-timing',
       '/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/us-data',
-      '/invest/mid-term/ai', '/invest/mid-term/oncology',
+      '/invest/mid-term/ai', '/invest/mid-term/oncology', '/invest/mid-term/adas', '/invest/mid-term/robotics', '/invest/mid-term/cn-semis', '/invest/mid-term/biotech-global',
     ].sort())
     expect(new Set(all).size).toBe(all.length)
   })
@@ -67,10 +67,16 @@ describe('INVEST_GROUPS', () => {
     }
   })
 
-  it('中线题材紧跟在书后面、不编号，只放 AI 主题与定制抗癌', () => {
+  it('中线题材紧跟在书后面、不编号，六个题材按顺序排列，每张卡都有 14 字以内的短说明', () => {
     const g = INVEST_GROUPS.find(x => x.id === 'midterm')!
     expect(g.step).toBeUndefined()
-    expect(g.links.map(l => l.label)).toEqual(['AI 主题', '定制抗癌'])
+    expect(g.links.map(l => l.label)).toEqual(['AI 主题', '定制抗癌', '智能驾驶', '智能机器人', '中国半导体突破', '创新药出海'])
+    for (const l of g.links) {
+      expect(l.path, l.label).toMatch(/^\/invest\/mid-term\/[a-z-]+$/)
+      expect(l.short, l.path).toBeTruthy()
+      expect(l.short!.length, `${l.path}: ${l.short}`).toBeLessThanOrEqual(14)
+      expect(l.desc.length, l.path).toBeGreaterThan(20)
+    }
   })
 
   it('五件主任务按顺序编号 1–5，书在最前面，之后是不编号的研究与检验、实验观察、三方平台、相关，已舍弃垫底', () => {

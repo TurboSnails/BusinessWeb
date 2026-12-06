@@ -207,6 +207,10 @@ export default function App(): JSX.Element {
           <Route path="/invest/fundamental-quant" element={<FundamentalQuant />} />
           <Route path="/invest/mid-term/ai" element={<MidTermTheme id="ai" />} />
           <Route path="/invest/mid-term/oncology" element={<MidTermTheme id="oncology" />} />
+          <Route path="/invest/mid-term/adas" element={<MidTermTheme id="adas" />} />
+          <Route path="/invest/mid-term/robotics" element={<MidTermTheme id="robotics" />} />
+          <Route path="/invest/mid-term/cn-semis" element={<MidTermTheme id="cn-semis" />} />
+          <Route path="/invest/mid-term/biotech-global" element={<MidTermTheme id="biotech-global" />} />
           <Route path="/dcf" element={<Dcf />} />
           <Route path="/" element={<Home />} />
           <Route path="/invest" element={<InvestHub />} />

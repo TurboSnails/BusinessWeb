@@ -1,13 +1,16 @@
 import React from 'react'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { MemoryRouter } from 'react-router-dom'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import MidTermTheme from './MidTermTheme'
-import { MID_TERM_THEMES } from '../data/midTermThemes'
+import InvestHub from './InvestHub'
+import { MID_TERM_THEMES, midTermTheme, type MidTermTheme as Theme } from '../data/midTermThemes'
 import { COMPANIES, LAYERS, CALENDAR } from '../features/ai-token-economics/investView'
 
 afterEach(() => cleanup())
-const renderTheme = (id: 'ai' | 'oncology') =>
+const renderTheme = (id: Theme['id']) =>
   render(
     <MemoryRouter>
       <MidTermTheme id={id} />
@@ -38,12 +41,85 @@ describe('中线题材', () => {
     expect(screen.getByRole('link', { name: 'Natera的公司分析' }).getAttribute('href')).toBe('/research-notes/us/NTRA')
   })
 
-  it('两页都有核心逻辑、催化剂、指标、失效条件，且不含荐股措辞', () => {
+  it('每页都有核心逻辑、催化剂、指标、失效条件，且不含荐股措辞', () => {
     for (const t of MID_TERM_THEMES) {
       expect(t.catalysts.length, t.id).toBeGreaterThan(2)
       expect(t.indicators.length, t.id).toBeGreaterThan(2)
       expect(t.invalidation.length, t.id).toBeGreaterThan(1)
       expect(JSON.stringify(t)).not.toMatch(/先买|优先配置|公司推荐|首选|强烈推荐/)
     }
+  })
+
+  const NEW_THEMES: Array<{ id: Theme['id']; title: string; path: string; tab: string; file: string }> = [
+    { id: 'adas', title: '智能驾驶', path: '/invest/mid-term/adas', tab: 'ev', file: 'ev-adas.json' },
+    { id: 'robotics', title: '智能机器人', path: '/invest/mid-term/robotics', tab: 'robot', file: 'robots.json' },
+    { id: 'cn-semis', title: '中国半导体突破', path: '/invest/mid-term/cn-semis', tab: 'semi', file: 'semiconductor.json' },
+    { id: 'biotech-global', title: '创新药出海', path: '/invest/mid-term/biotech-global', tab: 'drug', file: 'innovative-drug.json' },
+  ]
+
+  it.each(NEW_THEMES)('$title：标题、核心逻辑、催化剂与相关公司表都渲染出来', ({ id, title, path }) => {
+    const theme = midTermTheme(id)
+    expect(theme.path).toBe(path)
+    expect(theme.asOf).toContain('2026-12-04 收盘')
+    renderTheme(id)
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeTruthy()
+    expect(screen.getByText(theme.thesis)).toBeTruthy()
+    const catalysts = screen.getByRole('region', { name: `${title}催化剂时间表` })
+    expect(theme.catalysts.length).toBeGreaterThanOrEqual(3)
+    expect(within(catalysts).getAllByRole('row')).toHaveLength(theme.catalysts.length + 1)
+    const companies = screen.getByRole('region', { name: `${title}相关公司` })
+    expect(within(companies).getAllByRole('row')).toHaveLength(theme.companies.length + 1)
+    for (const c of theme.companies) expect(within(companies).getByText(c.name)).toBeTruthy()
+    // 估值现状写明现价没有达到 2:1，并给出站内卫星仓位规则
+    expect(theme.valuation).toMatch(/2:1/)
+    expect(theme.valuation).toMatch(/卫星合计 ≤5%、单只 ≤1\.5%|站内卫星上限 5%/)
+    expect(theme.valuation).toMatch(/2008/)
+  })
+
+  it('四个新题材的细分方向直达产业格局的章节；尚待补充的只有两章', () => {
+    const PENDING = ['研究方法与估值', '验证日历与证伪']
+    for (const { id, tab, file } of NEW_THEMES) {
+      const tree = JSON.parse(readFileSync(resolve('public/industry', file), 'utf8'))
+      const chapters: string[] = tree.c.map((c: { t: string }) => c.t.split('\n')[0])
+      const theme = midTermTheme(id)
+      const wanted = [...theme.directions, ...theme.entries]
+        .map((l) => l.to)
+        .filter((to) => to.includes('&ch='))
+        .map((to) => {
+          expect(to.startsWith(`/industry-landscape?tab=${tab}&ch=`), to).toBe(true)
+          return decodeURIComponent(to.split('ch=')[1])
+        })
+      expect(wanted.length, id).toBeGreaterThanOrEqual(4)
+      for (const ch of wanted) if (!PENDING.includes(ch)) expect(chapters, `${id}: ${ch}`).toContain(ch)
+      const links = [...theme.directions, ...theme.entries].map((l) => l.to)
+      expect(new Set(links).size, id).toBe(links.length)
+    }
+    expect(midTermTheme('biotech-global').entries.map((l) => l.to)).toContain('/invest/mid-term/oncology')
+    expect(midTermTheme('adas').directions.map((l) => l.to)).toContain('/future-trends?tab=adas')
+    expect(midTermTheme('robotics').directions.map((l) => l.to)).toContain('/future-trends?tab=robot')
+  })
+
+  it('公司研究页链接都指向 /research-notes/市场/代码', () => {
+    for (const t of MID_TERM_THEMES.filter((x) => x.id !== 'ai')) {
+      for (const c of t.companies) if (c.to) expect(c.to, `${t.id} ${c.name}`).toMatch(/^\/research-notes\/(us|cn|hk|adr)\/[A-Z0-9]+$/)
+    }
+  })
+
+  it('投资首页「中线题材」按顺序显示六张卡', () => {
+    render(
+      <MemoryRouter>
+        <InvestHub />
+      </MemoryRouter>,
+    )
+    const group = screen.getByRole('region', { name: '中线题材' })
+    const hrefs = within(group).getAllByRole('link').map((a) => a.getAttribute('href'))
+    expect(hrefs).toEqual([
+      '/invest/mid-term/ai',
+      '/invest/mid-term/oncology',
+      '/invest/mid-term/adas',
+      '/invest/mid-term/robotics',
+      '/invest/mid-term/cn-semis',
+      '/invest/mid-term/biotech-global',
+    ])
   })
 })
