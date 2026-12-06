@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { clientXToSvgX } from '../macro-posture/composite/timeline/chartMath'
 import { percentileOf } from './indicators'
+import { useElementWidth } from '../../hooks/useElementWidth'
 
 export const LONG_W = 640
 export const LONG_H = 150
 /** 顶部 ≥20、底部 ≥22；左侧留给最小/最大刻度 */
-export const LONG_PAD = { l: 40, r: 12, t: 20, b: 22 }
+export const LONG_PAD = { l: 52, r: 12, t: 20, b: 22 }
 
 export type RangeId = '5y' | '10y' | '20y' | 'all'
 
@@ -101,8 +102,20 @@ export function indexAtSvgXByTime(svgX: number, times: number[], width = LONG_W,
 
 export type LongMark = { date: string; label: string }
 
+/** 横轴年份刻度：按可用宽度挑 1/2/5/10/20 年的间隔，每个刻度至少约 56px */
+export function yearTicks(firstDate: string, lastDate: string, innerWidth: number): number[] {
+  const y0 = Number(firstDate.slice(0, 4)), y1 = Number(lastDate.slice(0, 4))
+  if (!Number.isFinite(y0) || !Number.isFinite(y1) || y1 <= y0) return []
+  const span = y1 - y0
+  const maxTicks = Math.max(2, Math.floor(innerWidth / 56))
+  const step = [1, 2, 5, 10, 20, 50].find(s => span / s <= maxTicks) ?? 50
+  const out: number[] = []
+  for (let y = Math.ceil((y0 + 1) / step) * step; y <= y1; y += step) out.push(y)
+  return out
+}
+
 /** 长历史图：按日期切 5/10/20 年 / 全部；标出区间最高最低；悬停与键盘读数 */
-export default function LongHistoryChart({ points, digits = 1, unit = '', label, timeAxis = false, marks = [], percentileBase, percentileLabel = '历史分位' }: {
+export default function LongHistoryChart({ points, digits = 1, unit = '', label, timeAxis = false, marks = [], percentileBase, percentileLabel = '历史分位', defaultRange }: {
   points: [string, number][]
   digits?: number
   unit?: string
@@ -114,14 +127,21 @@ export default function LongHistoryChart({ points, digits = 1, unit = '', label,
   /** 计算分位用的样本（默认全部 points）；口径拼接的序列只用同一口径的部分 */
   percentileBase?: [string, number][]
   percentileLabel?: string
+  /** 默认区间（该区间可用时）；不给则 10 年以上默认 10 年 */
+  defaultRange?: RangeId
 }): JSX.Element | null {
   const span = historySpanYears(points)
   const ranges = availableRanges(span)
-  const [range, setRange] = useState<RangeId>(() => defaultRangeId(span))
+  const initialRange = (): RangeId => (defaultRange && availableRanges(span).some(r => r.id === defaultRange) ? defaultRange : defaultRangeId(span))
+  const [range, setRange] = useState<RangeId>(initialRange)
   const [hover, setHover] = useState<number | null>(null)
+  // 按容器真实宽度画：文字保持真实像素，不随容器缩放；量不到时（测试环境）用 LONG_W
+  const [boxRef, measured] = useElementWidth<HTMLElement>(LONG_W)
+  const W = Math.max(240, measured)
 
   useEffect(() => {
-    if (!availableRanges(span).some(r => r.id === range)) setRange(defaultRangeId(span))
+    if (!availableRanges(span).some(r => r.id === range)) setRange(initialRange())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [span, range])
 
   if (points.length < 24) return null
@@ -134,7 +154,7 @@ export default function LongHistoryChart({ points, digits = 1, unit = '', label,
   const lo = Math.min(...values), hi = Math.max(...values), vspan = hi - lo || 1
   const times = shown.map(p => Date.parse(p[0]))
   const tSpan = (times[times.length - 1] - times[0]) || 1
-  const innerW = LONG_W - LONG_PAD.l - LONG_PAD.r
+  const innerW = W - LONG_PAD.l - LONG_PAD.r
   const xAt = (t: number) => LONG_PAD.l + ((t - times[0]) / tSpan) * innerW
   const x = (i: number) => (timeAxis ? xAt(times[i]) : LONG_PAD.l + (i / (shown.length - 1)) * innerW)
   const y = (v: number) => LONG_PAD.t + (1 - (v - lo) / vspan) * (LONG_H - LONG_PAD.t - LONG_PAD.b)
@@ -153,7 +173,7 @@ export default function LongHistoryChart({ points, digits = 1, unit = '', label,
 
   const pick = (e: React.PointerEvent<SVGSVGElement>): void => {
     const sx = clientXToSvgX(e.currentTarget, e.clientX)
-    setHover(timeAxis ? indexAtSvgXByTime(sx, times) : indexAtSvgX(sx, shown.length))
+    setHover(timeAxis ? indexAtSvgXByTime(sx, times, W) : indexAtSvgX(sx, shown.length, W))
   }
 
   const onKeyDown = (e: React.KeyboardEvent<SVGSVGElement>): void => {
@@ -170,9 +190,18 @@ export default function LongHistoryChart({ points, digits = 1, unit = '', label,
   }
 
   const markIs = (i: number, kind: 'max' | 'min') => (kind === 'max' ? i === maxI : i === minI)
+  const tickX = (year: number): number => {
+    const date = `${year}-01-01`
+    if (timeAxis) return xAt(Date.parse(date))
+    const i = shown.findIndex(p => p[0] >= date)
+    return i < 0 ? -1 : x(i)
+  }
+  const ticks = yearTicks(shown[0][0], shown[last][0], innerW)
+    .map(year => ({ year, at: tickX(year) }))
+    .filter(t => t.at >= LONG_PAD.l + 12 && t.at <= W - LONG_PAD.r - 12)
 
   return (
-    <figure className="macro-long">
+    <figure className="macro-long" ref={boxRef}>
       <div className="macro-long__bar" role="group" aria-label={`${label}时间范围`}>
         {ranges.map(r => {
           const ok = rangeEnabled(points, r.years)
@@ -192,7 +221,7 @@ export default function LongHistoryChart({ points, digits = 1, unit = '', label,
         </span>
       </div>
       <svg
-        viewBox={`0 0 ${LONG_W} ${LONG_H}`}
+        viewBox={`0 0 ${W} ${LONG_H}`}
         role="img"
         tabIndex={0}
         aria-label={`${label}${shown[0][0].slice(0, 4)}年至今走势，区间最高 ${fmt(hi)}（${shown[maxI][0].slice(0, 7)}），最低 ${fmt(lo)}（${shown[minI][0].slice(0, 7)}）`}
@@ -207,7 +236,7 @@ export default function LongHistoryChart({ points, digits = 1, unit = '', label,
         {visibleMarks.map(m => (
           <g key={m.date}>
             <line className="macro-long__splice" x1={markX(m.date)} x2={markX(m.date)} y1={LONG_PAD.t - 6} y2={LONG_H - LONG_PAD.b} />
-            <text className="macro-long__label" x={markX(m.date) + 3} y={LONG_PAD.t - 8} textAnchor={labelAnchor(markX(m.date)) === 'end' ? 'end' : 'start'}>{m.label}</text>
+            <text className="macro-long__label" x={markX(m.date) + 3} y={LONG_PAD.t - 8} textAnchor={labelAnchor(markX(m.date), W) === 'end' ? 'end' : 'start'}>{m.label}</text>
           </g>
         ))}
         <path className="macro-spark__line" d={path} />
@@ -219,14 +248,20 @@ export default function LongHistoryChart({ points, digits = 1, unit = '', label,
           return (
             <g key={`${kind}-${i}`}>
               <circle className="macro-long__mark" cx={x(i)} cy={cy} r={3} />
-              <text className="macro-long__label" x={x(i)} y={ly} textAnchor={labelAnchor(x(i))}>
-                {shown[i][0].slice(0, 7)} {fmt(values[i])}
+              <text className="macro-long__label" x={x(i)} y={ly} textAnchor={labelAnchor(x(i), W)}>
+                {shown[i][0].slice(0, 7)}
               </text>
             </g>
           )
         })}
         <circle className="macro-spark__dot" cx={x(cur)} cy={y(shown[cur][1])} r={4} />
       </svg>
+      {ticks.length > 0 && (
+        // 横轴年份单独一条：百分比坐标、不设 viewBox，文字保持真实像素
+        <svg className="macro-long__xaxis" width="100%" height="16" aria-hidden="true">
+          {ticks.map(t => <text key={t.year} x={`${((t.at / W) * 100).toFixed(2)}%`} y="12" textAnchor="middle">{t.year}</text>)}
+        </svg>
+      )}
     </figure>
   )
 }

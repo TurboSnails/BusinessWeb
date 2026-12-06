@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resetDataJsonCache } from '../../utils/dataJson'
 import { CycleSummary, CyclesView, InventoryCard, bandIndexAt, hsiDrawdown, usMarginStats, yearSpan } from './CycleViews'
 import { CN_MID, HK_MID } from './cycles'
-import { indexAtSvgXByTime } from './LongHistoryChart'
+import { LONG_PAD, LONG_W, indexAtSvgXByTime } from './LongHistoryChart'
 import { parseCnMarket, parseHkPe, parseSouth, parseVotes } from './cycleData'
 import type { MacroSnapshot } from './indicators'
 import type { CnKey } from './china'
@@ -19,7 +19,7 @@ const read = (f: string) => JSON.parse(readFileSync(resolve(`public/data/${f}`),
 const us = read('macro-us.json') as MacroSnapshot
 const cn = read('macro-cn.json') as MacroSnapshot<CnKey>
 const hk = read('macro-hk.json') as MacroSnapshot<HkKey>
-const FILES = ['cn-market-data.json', 'market-cycle-hk-pe-history.json', 'three-market-votes.json', 'cycle-hk-south.json', 'index-history.json']
+const FILES = ['cn-market-data.json', 'market-cycle-hk-pe-history.json', 'three-market-votes.json', 'cycle-hk-south.json', 'index-history.json', 'market-cycle.json']
 
 beforeEach(() => {
   resetDataJsonCache()
@@ -65,7 +65,7 @@ describe('周期位置页', () => {
     const svg = await screen.findByRole('img', { name: /库存周期逐月阶段 2008-01 至/ })
     fireEvent.keyDown(svg, { key: 'Home' })
     expect(screen.getByText(/^2008-01 · PMI 53\.0/)).toBeTruthy()
-    expect(screen.getByRole('table')).toBeTruthy()
+    expect(within(screen.getByRole('article', { name: '库存周期' })).getByRole('table')).toBeTruthy()
   })
 
   it('每张周期卡标「不是买卖信号」，读数带数据日期与来源；康波说明没有站内读数', async () => {
@@ -85,10 +85,40 @@ describe('周期位置页', () => {
   it('点选阶段按钮显示该阶段说明', async () => {
     render(<MemoryRouter><CyclesView us={us} cn={cn} hk={hk} /></MemoryRouter>)
     const card = screen.getByRole('article', { name: HK_MID.title })
-    const btn = within(card).getByRole('button', { name: /2007\.10–2008\.11 熊/ })
+    const btn = within(card).getByRole('button', { name: /2007\/10–2008\/11 熊/ })
     fireEvent.click(btn)
     expect(btn.getAttribute('aria-pressed')).toBe('true')
     expect(within(card).getByText(/金融危机，恒指月末收盘回撤超过 55%/, { selector: 'p' })).toBeTruthy()
+  })
+
+  it('阶段色块可用方向键与上一段 / 下一段切换；今天以后的阶段标「推演」，可回到今天所在阶段', async () => {
+    render(<MemoryRouter><CyclesView us={us} cn={cn} hk={hk} /></MemoryRouter>)
+    const card = screen.getByRole('article', { name: CN_MID.title })
+    const strip = within(card).getByRole('group', { name: /各阶段/ })
+    const pressed = () => within(strip).getAllByRole('button', { pressed: true })
+    expect(pressed()).toHaveLength(1)
+    const now = pressed()[0]
+    expect(now.getAttribute('tabindex')).toBe('0')
+    fireEvent.keyDown(now, { key: 'Home' })
+    expect(pressed()[0].getAttribute('aria-label')).toMatch(/^2005\/5–2007\/10 牛/)
+    fireEvent.click(within(card).getByRole('button', { name: '下一段' }))
+    expect(pressed()[0].getAttribute('aria-label')).toMatch(/2007\/10–2008\/11 熊/)
+    fireEvent.click(within(card).getByRole('button', { name: '回到今天所在的阶段' }))
+    expect(pressed()[0]).toBe(now)
+    // 康波 2040–2050 只是推演
+    const k = screen.getByRole('article', { name: /康波周期/ })
+    expect(within(k).getByRole('button', { name: '2040–2050 繁荣（推演）' })).toBeTruthy()
+  })
+
+  it('页首「现在在哪」按 20% 规则给出价格阶段，卡内读数写明转段价位与事后确认', async () => {
+    render(<MemoryRouter><CyclesView us={us} cn={cn} hk={hk} /></MemoryRouter>)
+    const where = screen.getByRole('region', { name: '现在在哪' })
+    await within(where).findByText(/^沪深 300：(上行|下行)段/)
+    expect(within(where).getByRole('link', { name: '牛熊周期' }).getAttribute('href')).toBe('/monitor?tab=market-cycle')
+    const li = screen.getByText('沪深 300 价格阶段', { selector: '.macro-cycle__rlabel' }).closest('li')!
+    expect(li.textContent).toMatch(/规则记为转入(下行|上行)段/)
+    expect(li.textContent).toMatch(/才被规则认出/)
+    expect(li.textContent).toMatch(/数据日期 \d{4}-\d{2}-\d{2}/)
   })
 
   it('美国杠杆图标出 Z.1 代理与 FINRA 的拼接点，分位只按 1997 年以来计算', async () => {
@@ -109,11 +139,11 @@ describe('纯函数', () => {
     expect(bandIndexAt(CN_MID.bands, 1990)).toBe(0)
   })
 
-  it('阶段起止：整数年写年份，带小数写年.月', () => {
+  it('阶段起止：整数年写年份，带小数写年/月（不会读成小数年份）', () => {
     expect(yearSpan({ from: 1991, to: 2000 })).toBe('1991–2000')
-    expect(yearSpan({ from: 2007.8, to: 2008.9 })).toBe('2007.10–2008.11')
+    expect(yearSpan({ from: 2007.8, to: 2008.9 })).toBe('2007/10–2008/11')
     expect(yearSpan({ from: 2024.0, to: 2026.0 })).toBe('2024–2026')
-    expect(yearSpan({ from: 2024.7, to: 2028 })).toBe('2024.9–2028.1')
+    expect(yearSpan({ from: 2024.7, to: 2028 })).toBe('2024/9–2028/1')
   })
 
   it('恒指距近 24 个月月末高点的回撤', () => {
@@ -124,7 +154,7 @@ describe('纯函数', () => {
 
   it('时间刻度下按日期找最近点', () => {
     const t = [0, 10, 100].map(d => Date.UTC(2000, 0, 1) + d * 86_400_000)
-    expect(indexAtSvgXByTime(40 + (588 * 12) / 100, t)).toBe(1)
+    expect(indexAtSvgXByTime(LONG_PAD.l + ((LONG_W - LONG_PAD.l - LONG_PAD.r) * 12) / 100, t)).toBe(1)
     expect(indexAtSvgXByTime(9999, t)).toBe(2)
   })
 

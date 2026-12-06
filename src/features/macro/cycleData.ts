@@ -4,12 +4,15 @@
 // - three-market-votes.json：L-117 三地四票的当月输入（沪深 300 / 恒指 PE 近 10 年分位、Shibor 3M、HIBOR 1M）
 // - cycle-hk-south.json：南向资金月度汇总（2014-11 起，scripts/cycle-hk-south.mjs）
 // - index-history.json：恒生指数月线（算本轮高点以来的回撤）
+// - market-cycle.json：沪深 300 / 恒指 / 标普 500 周线（与牛熊周期面板同一份；按 20% 规则划价格阶段）
 // 每份文件各自读、各自容错：任何一份拿不到，只是对应读数显示「暂缺」，不影响其他卡片。
 import { useEffect, useState } from 'react'
 import { loadDataJson } from '../../utils/dataJson'
 import { datasetPayload } from '../../utils/datasetEnvelope'
 import { parseThreeMarketVotes, type MarketReading } from '../macro-posture/threeMarketVotes'
 import type { MonthPoint } from './inventoryCycle'
+import { completedBars } from '../market-cycle/engine'
+import type { Close } from './priceRegime'
 
 export interface DatedSeries { points: MonthPoint[]; source: string; asOf: string | null }
 export interface SouthMonth { month: string; lastDate: string; days: number; turnover: number; avgDaily: number | null; net: number | null }
@@ -24,9 +27,14 @@ export interface CycleExtras {
   south: { months: SouthMonth[]; asOf: string | null } | null
   /** 恒生指数月线（月初日期，月末收盘） */
   hsi: DatedSeries | null
+  /** 完整周收盘（不含未走完的当周），用于 20% 规则的价格阶段 */
+  weekly: WeeklyCloses | null
 }
 
-export const EMPTY_EXTRAS: CycleExtras = { cnPmi: null, cnPpi: null, cnM1M2: null, hkPe: null, votes: null, south: null, hsi: null }
+export type WeeklyMarket = 'csi300' | 'hsi' | 'spx'
+export interface WeeklyCloses { markets: Partial<Record<WeeklyMarket, Close[]>>; source: string }
+
+export const EMPTY_EXTRAS: CycleExtras = { cnPmi: null, cnPpi: null, cnM1M2: null, hkPe: null, votes: null, south: null, hsi: null, weekly: null }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const isDay = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)
@@ -80,6 +88,21 @@ export function parseHsi(json: unknown): DatedSeries | null {
   return hsi ? dated(cleanPoints(hsi.monthly), '恒生指数月线（index-history.json）') : null
 }
 
+/** market-cycle.json 的周线：按牛熊周期面板同样的规则只留完整周（asOf 为北京时间今天） */
+export function parseWeekly(json: unknown, asOf: string): WeeklyCloses | null {
+  const body = datasetPayload<Record<string, unknown>>(json)
+  const markets = isRecord(body) && isRecord(body.markets) ? body.markets : {}
+  const out: WeeklyCloses['markets'] = {}
+  for (const id of ['csi300', 'hsi', 'spx'] as const) {
+    const m = markets[id]
+    const raw = isRecord(m) && Array.isArray(m.week) ? m.week : []
+    const bars = raw.filter(isRecord).flatMap(b => (typeof b.date === 'string' && typeof b.close === 'number' ? [{ date: b.date, close: b.close, volume: typeof b.volume === 'number' ? b.volume : 0 }] : []))
+    const done = completedBars(bars, 'week', asOf).map(b => ({ date: b.date, close: b.close }))
+    if (done.length >= 52) out[id] = done
+  }
+  return Object.keys(out).length ? { markets: out, source: '腾讯 / 雅虎周线（market-cycle.json，与牛熊周期面板同一份）' } : null
+}
+
 export function parseVotes(json: unknown): CycleExtras['votes'] {
   const v = parseThreeMarketVotes(datasetPayload(json))
   const snap = v.current ?? v.rows.at(-1)
@@ -101,6 +124,8 @@ export function useCycleExtras(): CycleExtras {
     void settle('three-market-votes.json', parseVotes).then(votes => merge({ votes }))
     void settle('cycle-hk-south.json', parseSouth).then(south => merge({ south }))
     void settle('index-history.json', parseHsi).then(hsi => merge({ hsi }))
+    const asOf = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' })
+    void settle('market-cycle.json', json => parseWeekly(json, asOf)).then(weekly => merge({ weekly }))
     return () => { alive = false }
   }, [])
   return data

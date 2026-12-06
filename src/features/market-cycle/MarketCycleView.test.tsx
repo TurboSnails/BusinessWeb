@@ -26,7 +26,8 @@ describe('牛熊周期复盘', () => {
     }))
     try {
       renderView()
-      fireEvent.click(screen.getByRole('button', { name: '港股 · 恒生指数' }))
+      // 指数只在一览里切换，一览在首次读取完成后出现
+      fireEvent.click(await screen.findByRole('button', { name: '港股 · 恒生指数' }))
       await screen.findByText(/市盈率13.79倍/)
       expect(card('估值与赔率').getByText('历史估值待补齐')).toBeTruthy()
       expect(card('资金与杠杆').getByText('缺少成交额基准')).toBeTruthy()
@@ -63,7 +64,7 @@ describe('牛熊周期复盘', () => {
     tab('数据档案与补录')
     expect(screen.getByText('A股融资占比：网络请求失败')).toBeTruthy()
     expect(within(screen.getByRole('table', { name: '五个指数六维读数' })).getAllByRole('row')).toHaveLength(6)
-    fireEvent.click(screen.getByRole('button', { name: '查看港股 · 恒生科技' }))
+    fireEvent.click(screen.getByRole('button', { name: '港股 · 恒生科技' }))
     expect(screen.getByLabelText(/该指数PE历史分位/)).toBeTruthy()
   })
   it('人工补录默认收起，草稿汇总缺失但不代替本人确认，也不覆盖已有理由', async () => {
@@ -262,6 +263,55 @@ describe('牛熊周期复盘', () => {
     tab('回测（样本内）')
     expect(screen.getByText(/与上方观察结论分开看/).closest('p')?.textContent).toMatch(/只回测「连续两周收于20周线下 → 趋势防守」这一条规则，而且是样本内/)
   })
+  it('趋势防守时结论卡写明只由20周线闸门决定、距离与连续期数，票数降为背景，检验状态给出含成本的样本内数字', async () => {
+    const day = (iso: string, plusDays: number) => new Date(Date.parse(iso) + plusDays * 864e5).toISOString().slice(0, 10)
+    // 60 根完整周K：先缓涨，最后三周跌到 20 周线下方；72 根月K满足预热
+    const week = Array.from({ length: 60 }, (_, i) => ({ date: day('2026-12-04', (i - 59) * 7), close: i < 57 ? 100 + i : [120, 115, 110][i - 57], volume: 100 }))
+    const month = Array.from({ length: 72 }, (_, i) => ({ date: `${2020 + Math.floor((i + 11) / 12)}-${String((i + 11) % 12 + 1).padStart(2, '0')}-28`, close: 100 + i, volume: 100 }))
+    const snapshot = { schemaVersion: 1, generatedAt: '2026-12-05T12:00:00Z', warnings: [], markets: { csi300: { week, month, source: 'https://gu.qq.com/', fetchedAt: '2026-12-05T12:00:00Z' } } }
+    const row = (id: string, name: string, signal: string) => ({ id, name, signal, available: true, detail: 'x' })
+    const rows = [row('valuation', '估值与赔率', 'neutral'), row('funding', '资金与杠杆', 'neutral'), row('breadth', '指数成分宽度', 'neutral'), row('macro', '国内流动性', 'neutral'), row('technical', '周 / 月技术', 'risk'), row('overseas', '海外环境', 'neutral')]
+    const shadow = { version: 'cycle-shadow-v2', valuationZone: '中间区域', trendState: '防守', riskGate: '防守复核', dataQuality: '可作观察', confirmations: 0, weakWeeks: 0 }
+    const m = (state: string) => ({ legacyState: state, shadow, rows })
+    const record = (weekEnding: string, state: string) => ({ weekEnding, decisionAt: `${weekEnding}T12:00:00.000Z`, ruleVersion: 'cycle-shadow-v2', inputHash: 'a'.repeat(64), markets: { csi300: m(state), hsi: m(state), hstech: m(state) } })
+    const report = { schemaVersion: 1, generatedAt: '2026-12-05T12:00:00.000Z', issues: [], records: [record('2026-12-05', '趋势防守'), record('2026-11-28', '趋势防守'), record('2026-11-21', '趋势防守'), record('2026-11-14', '震荡观察')] }
+    const perf = (cagr: number, maxDrawdown: number) => ({ totalReturn: 0, cagr, maxDrawdown, volatility: 0.2 })
+    const backtest = { schemaVersion: 1, version: 'cycle-backtest-v1', ruleVersion: 'cycle-observation-v1.3', asOf: '2026-12-04', method: {}, limitations: [], horizons: [],
+      markets: { csi300: { label: 'A股 · 沪深300', start: '2012-05-04', end: '2026-12-04', weeks: 760, years: 14.6, buyHold: perf(0.027, -0.456), defense: { ...perf(0.026, -0.396), switches: 63 },
+        variants: { lag1_cost10bp: { ...perf(0.0216, -0.4107), lag: 1, cost: 0.001 } }, timeInDefense: 0.4, defenseNow: true, episodeCount: 32, whipsaws: 19, closedEpisodes: 31, shortEpisodes: 10, medianEpisodeWeeks: 5,
+        forward: {}, curve: [['2012-05-04', 1, 1, 1], ['2026-12-04', 1.47, 1.37, 0]] } } }
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-06T04:00:00Z'))
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url.endsWith('market-cycle.json')) return { ok: true, json: async () => snapshot }
+      if (url.endsWith('market-cycle-report.json')) return { ok: true, json: async () => report }
+      if (url.endsWith('market-cycle-backtest.json')) return { ok: true, json: async () => backtest }
+      throw new Error('offline')
+    }))
+    try {
+      renderView()
+      expect(await screen.findByRole('heading', { name: '趋势防守' })).toBeTruthy()
+      const basis = screen.getByRole('heading', { name: '判定依据' }).parentElement!
+      expect(basis.textContent).toMatch(/只由 20 周线闸门决定/)
+      expect(basis.textContent).toMatch(/2026-12-04 周收盘 110\.00，低于 20 周线（[\d,.]+）\d+\.\d%/)
+      expect(basis.textContent).toMatch(/已连续 3 期周报为趋势防守/)
+      expect(basis.textContent).toMatch(/任一完整周收盘回到 20 周线或以上/)
+      expect(basis.textContent).toMatch(/其余五维本期不参与判定，下面的票数只作背景/)
+      expect(within(basis).getByRole('link', { name: '周期位置' }).getAttribute('href')).toBe('/monitor?tab=cycles')
+      expect(screen.getByText(/背景票数/).textContent).toBe('背景票数：有效 1/6 · 偏多 0 · 偏空 / 风险 1 · 偏低估 0')
+      // 防守期间不写只统计向上确认的「趋势连续确认 0/2 周」
+      expect(screen.queryByText(/趋势连续确认/)).toBeNull()
+      const tested = screen.getByRole('group', { name: '检验状态' })
+      expect(await within(tested).findByText(/含 10bp 成本、滞后一周成交：防守年化 2\.2%、最大回撤 −41\.1%，一直持有 2\.7%、−45\.6%；触发 32 次，已结束的 31 次里 19 次买回价不低于卖出价/)).toBeTruthy()
+      // 一览是唯一的指数切换；选中行标 aria-current
+      const table = screen.getByRole('table', { name: '五个指数六维读数' })
+      expect(within(table).getAllByRole('row').find(r => r.getAttribute('aria-current'))?.textContent).toMatch(/^沪深300/)
+      expect(within(table).getAllByText('偏空').length).toBeGreaterThan(0)
+      expect(screen.getAllByText(/为观察版/)).toHaveLength(1)
+      fireEvent.click(within(tested).getByRole('button', { name: '看回测' }))
+      expect(screen.getByText(/与上方观察结论分开看/)).toBeTruthy()
+    } finally { vi.useRealTimers() }
+  })
   it('美股缺数据的维度写明缺什么，不只写数据不足', async () => {
     const time = '2026-12-01T10:00:00Z'
     const automatic = { schemaVersion: 1, generatedAt: time, issues: [], facts: [{ metricId: 'fwd_pe', market: 'spx', value: 22.1, observationDate: '2026-11-27', availableAt: null, firstSeenAt: time, fetchedAt: time,
@@ -275,10 +325,10 @@ describe('牛熊周期复盘', () => {
     try {
       renderView()
       const table = await screen.findByRole('table', { name: '五个指数六维读数' })
-      const spx = within(table).getAllByRole('row').find(r => within(r).queryByRole('button', { name: '查看美股 · 标普500' }))!
+      const spx = within(table).getAllByRole('row').find(r => within(r).queryByRole('button', { name: '美股 · 标普500' }))!
       expect(within(spx).getByText('缺近5年分位')).toBeTruthy()
       expect(within(spx).getByText('缺成分股宽度')).toBeTruthy()
-      fireEvent.click(within(spx).getByRole('button', { name: '查看美股 · 标普500' }))
+      fireEvent.click(within(spx).getByRole('button', { name: '美股 · 标普500' }))
       expand('估值与赔率')
       expect(card('估值与赔率').getAllByText(/分位至少需要200个/).length).toBeGreaterThan(0)
     } finally { vi.useRealTimers() }

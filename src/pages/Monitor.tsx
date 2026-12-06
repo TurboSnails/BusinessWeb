@@ -133,7 +133,7 @@ export default function Monitor(): JSX.Element {
         value={tab}
         onChange={id => go({ tab: id === 'overview' ? null : id, m: null })}
       />
-      {needsData && snap && <PageDataFreshness checkedAt={[data.us, data.cn, data.hk].map(section => section?.checkedAt ?? section?.fetchedAt).filter(Boolean).sort().at(-1)} dataLabel="指标观测日期" dataDates={[...Object.values(snap.series).map(series => series.latest.date), ...Object.values(data?.cn?.series ?? {}).map(series => series.latest.date), ...Object.values(data?.hk?.series ?? {}).map(series => series.latest.date)]} note="各指标观测日期不同；页面显示本次核验日与可用数据日期。" />}
+      {needsData && tab !== 'cycles' && snap && <PageDataFreshness checkedAt={[data.us, data.cn, data.hk].map(section => section?.checkedAt ?? section?.fetchedAt).filter(Boolean).sort().at(-1)} dataLabel="指标观测日期" dataDates={[...Object.values(snap.series).map(series => series.latest.date), ...Object.values(data?.cn?.series ?? {}).map(series => series.latest.date), ...Object.values(data?.hk?.series ?? {}).map(series => series.latest.date)]} note="各指标观测日期不同；页面显示本次核验日与可用数据日期。" />}
       <div>
         {tab === 'cn-market' && <Suspense fallback={<p role="status">正在加载中国市场…</p>}><CnMarketView /></Suspense>}
         {tab === 'us-market' && <Suspense fallback={<p role="status">正在加载美股市场…</p>}><UsMarketView /></Suspense>}
@@ -141,7 +141,8 @@ export default function Monitor(): JSX.Element {
         {needsData && !snap && (error
           ? <LoadError reason="宏观温度这份读数现在拿不到。" detail={error} onRetry={retrySnapshots} />
           : <p role="status" className="macro-muted">正在加载宏观数据…</p>)}
-        {snap && needsData && (
+        {/* 周期位置页的阶段划分是人工常量，刷新不会改变判断；读数各自带日期与来源，所以不显示快照日期与刷新条 */}
+        {snap && needsData && tab !== 'cycles' && (
           <div className="page-toolbar">
             <span className="page-toolbar__note" role="status">{notice || (snap.fetchedAt ? `实时数据 · 拉取于 ${timeText(snap.fetchedAt)}` : `当前为 ${snap.generatedAt.slice(0, 10)} 的快照，可刷新获取最新读数`)}</span>
             <button type="button" className="tool-btn tool-btn--primary" onClick={() => void refresh()} disabled={refreshing}>

@@ -103,10 +103,12 @@
 .macro-long__tab:disabled { opacity: 0.4; cursor: not-allowed; }
 .macro-long__pct { margin-left: auto; color: var(--text-secondary); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 .macro-long__mark { fill: var(--text-secondary); stroke: var(--bg-card); stroke-width: 1.5; }
-.macro-long__label { fill: var(--text-secondary); font-size: 10px; font-variant-numeric: tabular-nums; }
-.macro-long__axis { fill: var(--text-tertiary); font-size: 9px; font-variant-numeric: tabular-nums; }
+.macro-long__label { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.macro-long__axis { fill: var(--text-tertiary); font-size: 11px; font-variant-numeric: tabular-nums; }
 .macro-long svg:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
 .macro-long svg:focus:not(:focus-visible) { outline: none; }
+.macro-long svg.macro-long__xaxis { height: 16px; margin-top: 2px; cursor: default; overflow: visible; }
+.macro-long__xaxis text { fill: var(--text-tertiary); font-size: 11px; font-variant-numeric: tabular-nums; }
 .macro-fresh { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: var(--radius-full); font-size: 0.72rem; white-space: nowrap; }
 .macro-fresh--live { background: color-mix(in srgb, var(--system-green) 14%, transparent); color: var(--down-ink); }
 .macro-fresh--old { background: color-mix(in srgb, var(--system-yellow) 22%, transparent); color: var(--warm-ink); }
@@ -116,21 +118,17 @@
 .macro-combo--red { background: color-mix(in srgb, var(--system-red) 14%, transparent); color: var(--up-ink); }
 
 /* 周期页 */
-.macro-cycle__svg { display: block; width: 100%; height: auto; margin-top: 8px; }
 .macro-cycle__band--up { fill: color-mix(in srgb, var(--system-green) 38%, transparent); background: color-mix(in srgb, var(--system-green) 38%, transparent); }
 .macro-cycle__band--peak { fill: color-mix(in srgb, var(--system-yellow) 45%, transparent); background: color-mix(in srgb, var(--system-yellow) 45%, transparent); }
 .macro-cycle__band--down { fill: color-mix(in srgb, var(--system-red) 34%, transparent); background: color-mix(in srgb, var(--system-red) 34%, transparent); }
 .macro-cycle__band--flat { fill: var(--bg-secondary); background: var(--bg-secondary); }
 .macro-cycle__band--turn { fill: var(--accent-soft); background: var(--accent-soft); }
-.macro-cycle__range { fill: none; stroke: var(--text-primary); stroke-width: 1.5; stroke-dasharray: 5 3; }
-.macro-cycle__today { stroke: var(--accent); stroke-width: 2; }
-.macro-cycle__today-label { fill: var(--accent); font-size: 10px; }
-.macro-cycle__text { fill: var(--text-primary); font-size: 11px; pointer-events: none; }
-.macro-cycle__tick { fill: var(--text-secondary); font-size: 10px; font-variant-numeric: tabular-nums; }
+.macro-cycle__tick { fill: var(--text-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
 .macro-cycle__legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 0 !important; padding: 0 !important; list-style: none; color: var(--text-secondary); font-size: 0.78rem; }
 .macro-cycle__legend li { display: inline-flex; align-items: center; gap: 5px; }
 .macro-cycle__swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border-subtle); }
-.macro-cycle__swatch--range { background: transparent; border: 1.5px dashed var(--text-primary); }
+.macro-cycle__swatch--range { background: transparent; border: 0; border-bottom: 2px solid var(--text-primary); border-left: 2px solid var(--text-primary); border-right: 2px solid var(--text-primary); border-radius: 0; height: 6px; }
+.macro-cycle__swatch--future { background: repeating-linear-gradient(135deg, var(--text-tertiary) 0 1.5px, transparent 1.5px 5px); }
 .macro-cycle__verdict { margin: 10px 0 !important; font-size: 0.95rem; }
 .macro-cycle__live { margin: 0 0 8px !important; padding: 6px 10px; border-radius: var(--radius-md); background: var(--bg-secondary); font-size: 0.85rem; }
 .macro-cycle__bands summary { cursor: pointer; color: var(--text-secondary); font-size: 0.85rem; }
@@ -288,11 +286,6 @@ rect.uvh--n { fill: var(--uvh-n); } rect.uvh--na { fill: var(--uvh-na); }
 
 /* 周期位置页：读数（日期 + 来源）、可点选阶段、待接入、库存周期逐月时间轴 */
 .macro-cycle__badges { display: inline-flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
-.macro-cycle__hit { cursor: pointer; }
-.macro-cycle__band.is-on { stroke: var(--text-primary); stroke-width: 2; }
-.macro-cycle__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
-.macro-cycle__chip { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 10px; border: 1px solid var(--border-subtle); border-radius: var(--radius-full); background: transparent; color: var(--text-secondary); font: inherit; font-size: 0.78rem; cursor: pointer; }
-.macro-cycle__chip.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--text-primary); }
 .macro-cycle__band-note { margin: 8px 0 0 !important; padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--bg-secondary); border-radius: var(--radius-md); font-size: 0.85rem; line-height: 1.6; }
 .macro-cycle__readings h4, .macro-cycle__pending h4 { margin: 12px 0 4px; font-size: 0.85rem; color: var(--text-secondary); }
 .macro-cycle__readings ul, .macro-cycle__pending ul { margin: 0 !important; padding: 0 !important; list-style: none; }
@@ -314,3 +307,44 @@ rect.uvh--n { fill: var(--uvh-n); } rect.uvh--na { fill: var(--uvh-na); }
 .macro-inv__cursor { fill: none; stroke: var(--text-primary); stroke-width: 1.5; pointer-events: none; }
 .macro-cycle .macro-card__head { gap: 6px; }
 .macro-mini__row--static { cursor: default; }
+
+/* 周期位置：时间轴（百分比坐标的 SVG，不设 viewBox，文字保持真实像素） */
+.macro-tl { margin-top: 10px; }
+.macro-tl__svg { display: block; width: 100%; overflow: visible; }
+.macro-tl__svg text { font-size: 12px; font-variant-numeric: tabular-nums; }
+.macro-tl__today-label { fill: var(--accent); font-weight: 600; }
+.macro-tl__tick { fill: var(--text-tertiary); }
+.macro-tl__range-label { fill: var(--text-secondary); }
+.macro-tl__track { fill: var(--bg-secondary); }
+.macro-tl__band { cursor: pointer; outline: none; }
+.macro-tl__band rect { stroke: var(--bg-card); stroke-width: 1; }
+.macro-tl__band:hover rect { filter: brightness(0.95); }
+.macro-tl__band.is-on rect { stroke: var(--text-primary); stroke-width: 2; }
+.macro-tl__band:focus-visible rect { stroke: var(--accent); stroke-width: 3; }
+.macro-tl__band-label { fill: var(--text-primary); pointer-events: none; }
+.macro-tl__hatch-bg { fill: color-mix(in srgb, var(--bg-card) 30%, transparent); }
+.macro-tl__hatch-line { stroke: color-mix(in srgb, var(--bg-card) 75%, transparent); stroke-width: 3; }
+.macro-tl__future { pointer-events: none; }
+.macro-tl__now { stroke: var(--accent); stroke-width: 2; pointer-events: none; }
+.macro-tl__bracket line { stroke: var(--text-primary); stroke-width: 2; }
+.macro-tl__detail { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; align-items: start; margin-top: 8px; }
+.macro-tl__note .macro-cycle__band-note { margin: 0 !important; }
+.macro-tl__step { min-width: 36px; min-height: 36px; padding: 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-full); background: transparent; color: var(--text-primary); font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.macro-tl__step:disabled { opacity: 0.35; cursor: default; }
+.macro-tl__back { margin-top: 4px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: 0.8rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.macro-inv .macro-long__bar { flex-wrap: nowrap; }
+.macro-inv__readout { flex: 1; min-width: 0; text-align: center; }
+
+/* 现在在哪 */
+.macro-where__table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.macro-where__table th, .macro-where__table td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; line-height: 1.5; }
+.macro-where__table thead th { color: var(--text-secondary); font-size: 0.75rem; font-weight: 500; }
+.macro-where__table tbody th { white-space: nowrap; font-weight: 600; }
+.macro-where__table a { color: var(--text-primary); text-underline-offset: 3px; }
+.macro-cycle { scroll-margin-top: 120px; }
+@media (max-width: 640px) {
+  .macro-where__table thead { display: none; }
+  .macro-where__table tr { display: grid; grid-template-columns: 1fr; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); }
+  .macro-where__table th, .macro-where__table td { padding: 1px 0; border: 0; }
+  .macro-where__table td:nth-child(3) { color: var(--text-secondary); }
+}

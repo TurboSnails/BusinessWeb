@@ -4,6 +4,8 @@ import type { AutomaticReport } from './storage'
 
 const SHORT: Record<string, string> = { valuation: '估值', funding: '资金', breadth: '宽度', macro: '流动性', technical: '技术', overseas: '海外' }
 const ORDER = ['valuation', 'funding', 'breadth', 'macro', 'technical', 'overseas']
+/** 手机上的短标签：「偏空 / 风险」在窄单元格里会折成三行；完整说法仍在桌面列与 title 里。 */
+const SHORT_SIGNAL: Partial<Record<Signal, string>> = { positive: '偏多', risk: '偏空', bottom: '偏低估', neutral: '中性' }
 const beijing = (iso: string) => new Date(iso).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
 
 /**
@@ -29,7 +31,7 @@ export default function ReportTimeline({ report, market }: { report: AutomaticRe
               const row = m.rows.find(x => x.id === id)
               const signal: Signal = row?.available ? row.signal : 'missing'
               const text = signal === 'missing' ? row?.pendingReason ?? SIGNAL_LABEL.missing : SIGNAL_LABEL[signal]
-              return <td key={id}><span className={`cycle-dot cycle-dot--${signal}`} title={`${row?.name ?? SHORT[id]}：${text}${row?.date ? `（观测 ${row.date}）` : ''}`}><span className="cycle-dot__mark" aria-hidden="true" />{text}</span></td>
+              return <td key={id}><span className={`cycle-dot cycle-dot--${signal}`} title={`${row?.name ?? SHORT[id]}：${text}${row?.date ? `（观测 ${row.date}）` : ''}`}><span className="cycle-dot__mark" aria-hidden="true" />{SHORT_SIGNAL[signal] && SHORT_SIGNAL[signal] !== text ? <><span className="cycle-sig-full">{text}</span><span className="cycle-sig-short">{SHORT_SIGNAL[signal]}</span></> : text}</span></td>
             })}
             <td className="cycle-timeline__shadow">赔率 {m.shadow.valuationZone} · 趋势 {m.shadow.trendState} · {m.shadow.riskGate} · {m.shadow.dataQuality} · 确认 {m.shadow.confirmations}/2</td>
           </tr>

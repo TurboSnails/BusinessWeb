@@ -4,7 +4,7 @@ import { Segmented } from '../../components/ui/PageTabs'
 import { DIMENSION_RULES, evaluate, MANUAL_NAMES, MARKETS, manualFields, RULE_VERSION, safeUrl, SIGNAL_LABEL, STATE_RULES, type CycleSnapshot, type Evidence, type Gauge, type MacroContext, type ManualDimension, type Market, type Observation, type TechnicalPoint } from './engine'
 import { EMPTY_BUDGET, loadState, macroSchema, parseBackup, persistState, snapshotSchema, automaticSchema, breadthSchema, reportSchema, type AutomaticReport, type Budget, type LocalState, type ReviewLog } from './storage'
 import { automaticRows, factLabel, factUsable, humanizeDetail, shadowState, type AutomaticSnapshot, type BreadthSnapshot } from './automation'
-import CycleBacktest from './CycleBacktest'
+import CycleBacktest, { validBacktest, type BacktestData } from './CycleBacktest'
 import HistorySpark from './HistorySpark'
 import ReportTimeline from './ReportTimeline'
 import { dimensionProvenance, SOURCE_STATUS_LABEL, type BreadthHistory, type CnMarketData, type ExtraData, type HkPeHistory, type Provenance } from './provenance'
@@ -18,13 +18,15 @@ const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 
 const MORE_TABS = [{ id: 'history', label: '周报历史' }, { id: 'review', label: '复盘' }, { id: 'archive', label: '数据档案与补录' }, { id: 'backtest', label: '回测（样本内）' }, { id: 'rules', label: '规则与边界' }] as const
 type MoreTab = typeof MORE_TABS[number]['id']
 /** 一览矩阵的短标签（手机上六列很窄）；完整说法在单元格 title 与维度卡里。 */
-const OVERVIEW_LABEL: Record<string, string> = { bottom: '偏低估', positive: '偏多', risk: '风险', neutral: '中性' }
+const OVERVIEW_LABEL: Record<string, string> = { bottom: '偏低估', positive: '偏多', risk: '偏空', neutral: '中性' }
 const CHECKS = ['已核对数据日期、来源与缺失项', '已复核多空冲突及策略失效条件', '已检查策略资金范围与回撤预算', '已写明本次动作或继续观察的理由']
 const DIMENSIONS: ManualDimension[] = ['valuation', 'funding', 'breadth']
 const DIMENSION_SHORT: Record<string, string> = { valuation: '估值', funding: '资金', breadth: '宽度', macro: '流动性', technical: '技术', overseas: '海外' }
 const SOURCE_NAMES: Record<string, string> = { 'csi300-erp': '沪深300估值', 'hsi-pe': '恒指PE', 'hstech-pe': '恒科PE', 'hsi-official-pe': '恒指官方PE分位', 'hstech-official-pe': '恒科官方PE分位', 'hsi-pe-history': '恒指第三方PE（已停更）', margin: '两市融资', 'cn-funding': 'A股融资占比', 'cn-turnover': 'A股成交额基准', 'fred-hkd': '港元汇率', 'yahoo-cnh': '离岸人民币', 'sse-etf': '沪市ETF份额', 'szse-etf': '深市ETF份额', 'hk-south': '南向资金', 'hk-liquidity': '恒科成交额', 'hstech-liquidity': '恒科成交额', 'hsi-turnover': '恒指成交额', 'us-fwd-pe': '美股Forward PE' }
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' })
 const f = (v: number | null | undefined, digits = 2) => v == null ? '—' : v.toFixed(digits)
+const thousands = (v: number) => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const pct1 = (v: number | null | undefined) => v == null ? '—' : `${(v * 100).toFixed(1).replace('-', '−')}%`
 const beijing = (iso: string) => new Date(iso).toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false })
 const humanIssue = (issue: string) => humanizeDetail(issue.replace(/^([a-z0-9-]+):\s*/, (_, id: string) => SOURCE_NAMES[id] ? `${SOURCE_NAMES[id]}：` : `${id}：`).replaceAll('fetch failed', '网络请求失败').replaceAll('The operation was aborted due to timeout', '请求超时'))
 const splitDetail = (text: string) => { const i = text.indexOf('。'); return i < 0 ? [text, ''] : [text.slice(0, i), text.slice(i + 1).trim()] }
@@ -82,14 +84,15 @@ function TrendChart({ points, period }: { points: TechnicalPoint[]; period: stri
   const y = (v: number) => 194 - (v - min) / span * 176
   const path = (key: 'close' | 'mid' | 'upper' | 'lower') => data.map((p, i) => p[key] == null ? '' : `${i === 0 || data[i - 1][key] == null ? 'M' : 'L'}${x(i).toFixed(1)},${y(p[key]!).toFixed(1)}`).join(' ')
   return <figure className="cycle-chart">
-    <svg role="img" aria-label={`最近${data.length}个完整${period}收盘与布林带`} viewBox="0 0 800 216">
+    <svg role="img" aria-label={`最近${data.length}个完整${period}收盘与布林带`} viewBox="0 0 800 216" preserveAspectRatio="none">
       <path d={path('upper')} className="cycle-chart__band" /><path d={path('lower')} className="cycle-chart__band" />
       <path d={path('mid')} className="cycle-chart__mid" /><path d={path('close')} className="cycle-chart__price" />
       <line x1={x(at)} x2={x(at)} y1="12" y2="200" className="cycle-chart__cursor" />
-      <circle cx={x(at)} cy={y(p.close)} r="4" className="cycle-chart__dot" />
+      {/* 零长度圆头线段代替 circle：手机上 SVG 被纵向拉伸时点仍是圆的 */}
+      <path d={`M${x(at).toFixed(1)},${y(p.close).toFixed(1)}h0`} className="cycle-chart__dot" />
     </svg>
     <label className="cycle-chart__slider">查看历史{period}读数<input type="range" min="0" max={data.length - 1} value={at} onChange={e => setSelection(Number(e.target.value))} /></label>
-    <figcaption><strong>{p.date}</strong><span>收盘 {f(p.close)}</span><span>20期线 {f(p.mid)}</span><span>RSI {f(p.rsi, 1)}</span><span>MACD柱 {f(p.histogram)}</span><span>带宽 {f(p.bandwidth, 1)}%</span></figcaption>
+    <figcaption><strong>{p.date}</strong><span>收盘 {f(p.close)}</span><span>20期线 {f(p.mid)}</span><span>{period}RSI {f(p.rsi, 1)}</span><span>MACD柱 {f(p.histogram)}</span><span>带宽 {f(p.bandwidth, 1)}%</span></figcaption>
     <p className="macro-muted">实线为收盘，虚线为20期均线，浅线为上下轨。历史滑块仅查看指标，不回填历史六维判断。</p>
   </figure>
 }
@@ -132,6 +135,17 @@ function EvidenceCard({ row, market, open, onToggle, provenance, technical }: { 
   </article>
 }
 
+/** 结论卡「检验状态」只需一行样本内数字；与回测页签共用 loadDataJson 的请求与缓存。读不到时只显示文字。 */
+function useBacktestSummary(): BacktestData | null {
+  const [data, setData] = useState<BacktestData | null>(null)
+  useEffect(() => {
+    let alive = true
+    loadDataJson<unknown>('market-cycle-backtest.json').catch(() => null).then((body: unknown) => { if (alive) setData(validBacktest(body) ? body : null) })
+    return () => { alive = false }
+  }, [])
+  return data
+}
+
 export default function MarketCycleView(): JSX.Element {
   const [params, setParams] = useSearchParams()
   const market: Market = MARKETS.some(m => m.id === params.get('market')) ? params.get('market') as Market : 'csi300'
@@ -150,7 +164,8 @@ export default function MarketCycleView(): JSX.Element {
   const [openCards, setOpenCards] = useState<Record<string, boolean>>({})
   const [extra, setExtra] = useState<ExtraData | null>(null), [extraWanted, setExtraWanted] = useState(false)
   const [more, setMore] = useState<MoreTab>('history')
-  const anchorRef = useRef<HTMLDivElement>(null), anchorTop = useRef<number | null>(null), marketsRef = useRef<HTMLDivElement>(null)
+  const anchorRef = useRef<HTMLDivElement>(null), pendingScroll = useRef(false), moreRef = useRef<HTMLElement>(null)
+  const backtest = useBacktestSummary()
   const asOf = today()
   const assess = (m: Market) => {
     const own = local.observations[m] ?? {}
@@ -213,23 +228,29 @@ export default function MarketCycleView(): JSX.Element {
     })
     return () => { active = false }
   }, [extraWanted])
-  // 切换指数时让结论卡停在原来的屏幕位置；若它在视口之外，滚到能看见结论
+  // 在一览里换指数后：结论卡已完整可见就不动；否则把它滚到吸顶导航下方（scroll-margin-top 由 CSS 给出）。焦点留在按下的按钮上。
   useLayoutEffect(() => {
-    // 手机上指数切换是一行可横滑的按钮：把当前指数滑到可见处
-    const seg = marketsRef.current?.querySelector<HTMLElement>('.seg'), active = seg?.querySelector<HTMLElement>('.is-active')
-    if (seg && active && seg.scrollWidth > seg.clientWidth) seg.scrollLeft += active.getBoundingClientRect().left - seg.getBoundingClientRect().left - 16
-    const before = anchorTop.current
-    anchorTop.current = null
+    if (!pendingScroll.current) return
+    pendingScroll.current = false
     const el = anchorRef.current
-    if (before === null || !el || typeof window.scrollBy !== 'function') return
-    const now = el.getBoundingClientRect().top
-    const target = before < 0 || before > window.innerHeight - 80 ? 72 : before
-    if (Math.abs(now - target) > 1) window.scrollBy({ top: now - target })
+    if (!el || typeof el.scrollIntoView !== 'function') return
+    const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+    const r = el.getBoundingClientRect(), room = window.innerHeight - margin
+    const fullyVisible = r.top >= margin && r.bottom <= window.innerHeight
+    // 比视口还高的卡片：顶部已在可视区上部就不再挪
+    const headVisible = r.height > room && r.top >= margin && r.top <= margin + room * 0.25
+    if (fullyVisible || headVisible) return
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
   }, [market])
 
   const selectMarket = (id: Market) => {
-    if (id !== market) anchorTop.current = anchorRef.current?.getBoundingClientRect().top ?? null
+    if (id !== market) pendingScroll.current = true
     setParams(p => { const next = new URLSearchParams(p); next.set('market', id); return next }, { replace: true })
+  }
+  const openBacktest = () => {
+    setMore('backtest')
+    requestAnimationFrame(() => moreRef.current?.scrollIntoView?.({ block: 'start' }))
   }
   const toggleCard = (id: string) => { setExtraWanted(true); setOpenCards(old => ({ ...old, [id]: !old[id] })) }
   const allOpen = result.rows.every(row => openCards[row.id])
@@ -282,9 +303,16 @@ export default function MarketCycleView(): JSX.Element {
   const provenanceOf = (row: Evidence): Provenance | null => openCards[row.id] ? dimensionProvenance({ market, row, asOf, automatic, breadth, snapshot, cn, us, extra }) : null
   const marketLogs = local.logs.filter(log => log.market === market)
   const missingCells = (row: Evidence) => row.available ? OVERVIEW_LABEL[signalOf(row)] : row.pendingReason ?? SIGNAL_LABEL.missing
+  const inDefense = result.summary.state === '趋势防守'
+  const gateWeek = result.weekly.at(-1)
+  // 周报按新到旧排列：从最新一期往回数，连续几期该指数记录为趋势防守
+  const defenseWeeks = report ? report.records.findIndex(r => r.markets[market]?.legacyState !== '趋势防守') : -1
+  const defenseRun = !report ? null : defenseWeeks < 0 ? report.records.length : defenseWeeks
+  const bt = backtest?.markets[market], bt10 = bt?.variants.lag1_cost10bp
+  const { valid, positive, risk, bottom } = result.summary
+  const count = (n: number) => <strong>{valid ? n : '—'}</strong>
   return <section className="cycle-board" aria-label="A股港股美股牛熊周期">
-    <header className="cycle-intro"><div><h2>用完整周与月，观察牛熊周期</h2><p>估值看赔率，资金看燃料，趋势决定何时复核。每周15分钟，少做一次情绪决策。</p></div><span className="cycle-version">观察、未经检验 · 非交易指令</span></header>
-    <div className="cycle-toolbar cycle-toolbar--markets" ref={marketsRef}><Segmented label="周期市场" items={[...MARKETS]} value={market} onChange={selectMarket} /><button type="button" className="tool-btn" disabled={loading} onClick={() => { setReload(n => n + 1); setChecks(CHECKS.map(() => false)) }}>{loading ? initialLoad ? '读取中…' : '重新读取中…' : '重新读取数据'}</button></div>
+    <header className="cycle-intro"><div><h2>用完整周与月，观察牛熊周期</h2><p>估值看赔率，资金看燃料，趋势决定何时复核。每周15分钟，少做一次情绪决策。</p></div><div className="cycle-intro__actions"><span className="cycle-version">观察、未经检验 · 非交易指令</span><button type="button" className="tool-btn" disabled={loading} onClick={() => { setReload(n => n + 1); setChecks(CHECKS.map(() => false)) }}>{loading ? initialLoad ? '读取中…' : '重新读取中…' : '重新读取数据'}</button></div></header>
     {loading && <p role="status" className="cycle-notice">{initialLoad ? '正在读取五个指数的周期数据…' : '正在重新读取周期数据，完成后更新读数。'}</p>}
     {!loading && errors.length > 0 && <p role="alert" className="cycle-notice">{errors.length === SOURCE_FILES.length ? '全部' : '部分'}数据读取失败，{errors.length}个数据文件未能加载：{errors.join('、')}。{retained.length > 0 && `沿用上次读取的数据及日期：${retained.join('、')}。`}{errors.length < SOURCE_FILES.length && '本次成功读取的数据仍可查看。'}</p>}
     {!initialLoad && <>
@@ -294,33 +322,43 @@ export default function MarketCycleView(): JSX.Element {
       <div className="cycle-toolbar"><h3 id="cycle-overview-title">五个指数一览</h3><span className="macro-muted">{automatic ? `自动数据更新于 ${beijing(automatic.generatedAt)}（北京时间）` : '自动采集快照未读取'}</span></div>
       <div className="cycle-overview" role="table" aria-label="五个指数六维读数">
         <div role="row" className="cycle-overview__head"><span role="columnheader">市场</span><span role="columnheader">观察状态</span>{result.rows.map(row => <span key={row.id} role="columnheader">{DIMENSION_SHORT[row.id]}</span>)}</div>
-        {MARKETS.map(m => { const r = all[m.id].result; return <div role="row" key={m.id} className={m.id === market ? 'is-current' : undefined}>
-          <span role="cell"><button type="button" className="cycle-overview__market" aria-label={`查看${m.label}`} aria-current={m.id === market || undefined} onClick={() => selectMarket(m.id)}>{m.label.split(' · ')[1]}</button></span>
+        {MARKETS.map(m => { const r = all[m.id].result; return <div role="row" key={m.id} className={m.id === market ? 'is-current' : undefined} aria-current={m.id === market || undefined}>
+          <span role="cell"><button type="button" className="cycle-overview__market" aria-label={m.label} aria-current={m.id === market || undefined} onClick={() => selectMarket(m.id)}>{m.label.split(' · ')[1]}</button></span>
           <span role="cell" className="cycle-overview__state">{r.summary.state}</span>
           {r.rows.map(row => <span role="cell" key={row.id} className={`cycle-dot cycle-dot--${signalOf(row)}`} title={`${row.name}：${evidenceLabel(row)}`}><span className="cycle-dot__mark" aria-hidden="true" />{missingCells(row)}</span>)}
         </div> })}
       </div>
-      <p className="macro-muted">美股两行（标普500、纳指100）为观察版；美股仓位以 <Link to="/invest/strategy">综合策略</Link> 为准，这里的状态只用来复核。灰圈为本期不计票的维度，文字写明缺什么。</p>
+      <p className="macro-muted">点指数名切换下方结论与证据。美股两行（标普500、纳指100）为观察版；美股仓位以 <Link to="/invest/strategy">综合策略</Link> 为准，这里的状态只用来复核。灰圈为本期不计票的维度，文字写明缺什么。</p>
     </section>
 
     <div className="cycle-summary" ref={anchorRef}>
-      <div>
-        <p className="cycle-summary__tag"><span className="cycle-badge">观察、未经检验</span><span className="macro-muted">{marketLabel} · {latestEvidence ? `证据最新至 ${latestEvidence}` : '尚无有效证据日期'}</span></p>
-        <h3>{result.summary.state}</h3>
-        {(market === 'spx' || market === 'ndx') && (
-          <p className="macro-muted">观察版。美股仓位以 <Link to="/invest/strategy">综合策略</Link> 为准，这里的状态只用来复核。</p>
-        )}
-        <p className="cycle-summary__lead">{STATE_RULES.find(r => r.state === result.summary.state)?.lead}</p>
-        <p className="macro-muted">{result.summary.note}</p>
-        {overLimit && <p className="cycle-alert">当前策略仓位已超过你自定的上限，请复核。</p>}
+      <p className="cycle-summary__tag"><span className="cycle-badge">观察、未经检验</span><span className="macro-muted">{marketLabel} · {latestEvidence ? `证据最新至 ${latestEvidence}` : '尚无有效证据日期'}</span></p>
+      <h3>{result.summary.state}</h3>
+      <p className="cycle-summary__lead">{STATE_RULES.find(r => r.state === result.summary.state)?.lead}</p>
+      <div className="cycle-basis">
+        <h4 className="cycle-basis__title">判定依据</h4>
+        {inDefense ? <ul className="cycle-basis__list">
+          <li>只由 20 周线闸门决定：{STATE_RULES[0].rule.replace('，不看其他维度。', '。')}</li>
+          {gateWeek?.mid != null && <li>{gateWeek.date} 周收盘 <strong>{thousands(gateWeek.close)}</strong>，{gateWeek.close < gateWeek.mid ? '低于' : '高于'} 20 周线（{thousands(gateWeek.mid)}）<strong>{Math.abs((gateWeek.close / gateWeek.mid - 1) * 100).toFixed(1)}%</strong>。</li>}
+          {defenseRun ? <li>最近已连续 <strong>{defenseRun}</strong> 期周报为趋势防守。</li> : null}
+          <li>解除条件：任一完整周收盘回到 20 周线或以上，就不再是「连续两周在线下」，防守随即解除（周五收盘后于周六确认）。</li>
+          <li>其余五维本期不参与判定，下面的票数只作背景。</li>
+        </ul> : <p>按顺序匹配到「{result.summary.state}」：{STATE_RULES.find(r => r.state === result.summary.state)?.rule}</p>}
+        <p className="cycle-basis__xref">「<Link to="/monitor?tab=cycles">周期位置</Link>」看几年尺度的位置，{inDefense ? '这里只看最近几周的趋势闸门' : '这里看最近几周到几个月的六维证据'}，两者可以同时成立。</p>
       </div>
-      <dl><div><dt>偏多</dt><dd>{result.summary.valid ? result.summary.positive : '—'}</dd></div><div><dt>偏空 / 风险</dt><dd>{result.summary.valid ? result.summary.risk : '—'}</dd></div><div><dt>偏低估</dt><dd>{result.summary.valid ? result.summary.bottom : '—'}</dd></div><div><dt>数据不足</dt><dd>{6 - result.summary.valid}</dd></div></dl>
+      <p className="cycle-counts">{inDefense ? '背景票数' : '六维票数'}：<span>有效 <strong>{valid}</strong>/6</span> · <span>偏多 {count(positive)}</span> · <span>偏空 / 风险 {count(risk)}</span> · <span>偏低估 {count(bottom)}</span></p>
+      <p className="macro-muted cycle-summary__note">{result.summary.note}</p>
+      {overLimit && <p className="cycle-alert">当前策略仓位已超过你自定的上限，请复核。</p>}
       <ul className="cycle-chips" aria-label="分层读数">{[['赔率', shadow.valuationZone], ['趋势', shadow.trendState], ['风险约束', riskGate], ['数据质量', shadow.dataQuality]].map(([k, v]) => <li key={k}><span>{k}</span>{v}</li>)}</ul>
       <div className="cycle-changes">
-        {thisWeek && thisMarket ? <p><strong>较上期：</strong>{lastWeek && lastMarket ? weekChanges.length ? `周报${lastWeek.weekEnding}→${thisWeek.weekEnding}：${weekChanges.join('；')}` : comparedRows ? `周报${lastWeek.weekEnding}→${thisWeek.weekEnding}，${comparedRows}个可比较维度无变化` : `两期周报缺少可比较的维度` : `周报${thisWeek.weekEnding}缺少上期指数记录，暂无周度对比`}{sinceReport.length ? `。周报后新数据：${sinceReport.join('；')}` : ''}。趋势连续确认 {thisMarket.shadow.confirmations}/2 周。</p>
+        {thisWeek && thisMarket ? <p><strong>较上期：</strong>{lastWeek && lastMarket ? weekChanges.length ? `周报${lastWeek.weekEnding}→${thisWeek.weekEnding}：${weekChanges.join('；')}` : comparedRows ? `周报${lastWeek.weekEnding}→${thisWeek.weekEnding}，${comparedRows}个可比较维度无变化` : `两期周报缺少可比较的维度` : `周报${thisWeek.weekEnding}缺少上期指数记录，暂无周度对比`}{sinceReport.length ? `。周报后新数据：${sinceReport.join('；')}` : ''}。{inDefense ? '' : `趋势连续确认 ${thisMarket.shadow.confirmations}/2 周。`}</p>
           : <p className="macro-muted">{report ? '周报缺少该指数记录，暂无周度对比。' : '自动周报未读取，暂无周度对比。'}</p>}
       </div>
-      <p className="cycle-summary__caveat">这是按预设规则汇总的<strong>观察状态，未经检验</strong>：六维投票与组合状态都没有做过回测，也没有样本外验证，不是牛熊概率或买卖信号。只有「趋势防守」这一条规则另做过样本内回测，见下方「回测（样本内）」。</p>
+      <div className="cycle-tested" role="group" aria-labelledby="cycle-tested-title">
+        <h4 id="cycle-tested-title" className="cycle-basis__title">检验状态</h4>
+        <p><strong>已检验（仅样本内）：</strong>「连续两周收于20周线下 → 趋势防守，收回即解除」。{bt && bt10 && `${bt.label} ${bt.start.slice(0, 7)}～${bt.end.slice(0, 7)}，含 10bp 成本、滞后一周成交：防守年化 ${pct1(bt10.cagr)}、最大回撤 ${pct1(bt10.maxDrawdown)}，一直持有 ${pct1(bt.buyHold.cagr)}、${pct1(bt.buyHold.maxDrawdown)}；触发 ${bt.episodeCount} 次，已结束的 ${bt.closedEpisodes} 次里 ${bt.whipsaws} 次买回价不低于卖出价（没省下钱，未计成本）。`}<button type="button" className="cycle-linkbtn" onClick={openBacktest}>看回测</button></p>
+        <p><strong>未检验：</strong>六维投票与其余状态（观察状态，未经检验）——没有回测，也没有样本外验证；不是牛熊概率或买卖信号。</p>
+      </div>
       <details className="cycle-rules"><summary>这个结论怎么来的？（共6个维度，按顺序匹配第一条）</summary><ol>{STATE_RULES.map(r => <li key={r.state} className={r.state === result.summary.state ? 'is-current' : undefined}><strong>{r.state}</strong>：{r.rule}</li>)}</ol><p className="macro-muted">每个维度先各自判成 偏多 / 偏空 / 偏低估 / 中性 / 数据不足，再按上表汇总；缺失或过期的维度不计票，也不当作中性。分层读数（cycle-shadow-v2）把赔率与趋势分开看：低估可以与趋势防守并存；正向趋势需连续两份完整周确认，风险即时生效；少于4个有效维度或缺估值 / 宽度时暂停提高风险。页面刷新不增加确认次数。</p></details>
     </div>
 
@@ -331,7 +369,7 @@ export default function MarketCycleView(): JSX.Element {
         technical={row.id === 'technical' ? <div className="cycle-section--inline"><div className="cycle-toolbar"><h5>趋势与持仓防线</h5><Segmented label="图表周期" items={[{ id: 'week', label: '周线' }, { id: 'month', label: '月线' }]} value={period} onChange={setPeriod} /></div><TrendChart key={`${market}-${period}`} points={period === 'week' ? result.weekly : result.monthly} period={period === 'week' ? '周' : '月'} />{snapshot?.markets[market] && <p className="macro-muted">行情快照抓取于 {beijing(snapshot.markets[market]!.fetchedAt)}；图表只用已完成的周 / 月K线，周五收盘后于周六确认。</p>}</div> : undefined} />)}</div>
     </section>
 
-    <section className="cycle-section cycle-more" aria-label="周报历史、复盘、数据档案与回测">
+    <section className="cycle-section cycle-more" aria-label="周报历史、复盘、数据档案与回测" ref={moreRef}>
       <Segmented label="更多内容" items={[...MORE_TABS]} value={more} onChange={setMore} />
       <p role="status" aria-live="polite" className="cycle-status">{status}</p>
 

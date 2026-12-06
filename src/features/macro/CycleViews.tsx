@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react'
+import React, { useId, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { clientXToSvgX } from '../macro-posture/composite/timeline/chartMath'
 import { CN_MID, HK_MID, KONDRATIEFF, US_SECULAR, inventoryPhase, type Band, type BandKind, type CycleView, type InventoryPhase } from './cycles'
@@ -8,22 +8,22 @@ import type { HkKey } from './hk'
 import { SIGNALS } from './stages'
 import LongHistoryChart from './LongHistoryChart'
 import { EMPTY_EXTRAS, useCycleExtras, type CycleExtras } from './cycleData'
+import { priceRegime, type Close } from './priceRegime'
+import { useElementWidth } from '../../hooks/useElementWidth'
 import { inventoryReading, pairSameMonth, phaseRuns, phaseStats, shortRuns, type InventoryMonth } from './inventoryCycle'
 import './macro.css'
 
-const W = 640
-const H = 74
-const PAD = 8
 const KIND_LABEL: Record<BandKind, string> = { up: '上行', peak: '繁荣', flat: '横盘/过渡', down: '下行', turn: '新一轮' }
 const NOT_SIGNAL = '不是买卖信号'
 
-/** 阶段起止：整数年写年份；带小数的按「年.月」写（2007.8 → 2007.10），避免把 2008 年 11 月结束的阶段写成到 2009 年 */
-const yearMonth = (t: number) => `${Math.floor(t)}.${Math.floor((t - Math.floor(t)) * 12 + 1e-9) + 1}`
+/** 阶段起止：整数年写年份；带小数的按「年/月」写（2007.8 → 2007/10），避免把 2008 年 11 月结束的阶段写成到 2009 年，也不会读成小数年份 */
+const yearMonth = (t: number) => `${Math.floor(t)}/${Math.floor((t - Math.floor(t)) * 12 + 1e-9) + 1}`
 export const yearSpan = (b: Pick<Band, 'from' | 'to'>): string =>
   (Number.isInteger(b.from) && Number.isInteger(b.to) ? `${b.from}–${b.to}` : `${yearMonth(b.from)}–${yearMonth(b.to)}`)
 const fmtNum = (v: number, d = 1) => v.toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d })
 const signed = (v: number, d = 1) => `${v > 0 ? '+' : ''}${fmtNum(v, d)}`
 const ym = (date: string) => date.slice(0, 7)
+const todayLabel = (t: number) => `${Math.floor(t)}-${String(Math.floor((t - Math.floor(t)) * 12 + 1e-9) + 1).padStart(2, '0')}`
 
 // ───────────────────────── 读数（每项都带数据日期与来源）
 
@@ -59,6 +59,30 @@ function Pending({ items }: { items: { label: string; why: string }[] }): JSX.El
   )
 }
 
+// ───────────────────────── 价格阶段：按 20% 规则从周收盘算（描述，不预测）
+
+const REGIME_SOURCE_NOTE = 'Lunde & Timmermann (2004) 的 20% 规则，完整周收盘'
+
+/** 价格阶段读数：本段从哪个转折点开始、涨跌了多少、离规则上的转段价位还有多远 */
+export function regimeReading(label: string, closes: Close[] | undefined, source: string, digits = 0): ReadingItem {
+  const r = closes ? priceRegime(closes) : null
+  if (!r) return missing(label, source, closes ? '这段历史里还没有出现过 20% 的涨跌，规则无法划分' : '周线数据现在拿不到')
+  const up = r.regime === 'up'
+  const gap = Math.abs((r.flipLevel / r.last.close - 1) * 100)
+  return {
+    label, source: `${source}；${REGIME_SOURCE_NOTE}`, date: r.last.date,
+    value: up ? '上行段' : '下行段',
+    note: (
+      <>
+        自 {r.start.date} 的{up ? '低点' : '高点'} {fmtNum(r.start.close, digits)} 起{up ? '上涨' : '下跌'} {fmtNum(Math.abs(r.sinceStart))}%，已 {r.weeks} 周；这个{up ? '低点' : '高点'}要到 {r.start.confirmedAt} 那周{up ? '涨满' : '跌满'} 20% 才被规则认出。
+        本段{up ? '最高' : '最低'}收盘 {fmtNum(r.extreme.close, digits)}（{r.extreme.date}），现在{up ? '比它低' : '比它高'} {fmtNum(Math.abs(r.fromExtreme))}%；
+        周收盘{up ? '跌破' : '高于'} {fmtNum(r.flipLevel, digits)}（距现价 {fmtNum(gap)}%）时，规则记为转入{up ? '下行' : '上行'}段。
+        规则只描述已经发生的涨跌，转折总是事后确认，没有做过交易检验。
+      </>
+    ),
+  }
+}
+
 // ───────────────────────── 静态周期卡：阶段时间轴可点选
 
 /** 今天落在哪一段；都不在则取最近开始的一段 */
@@ -69,44 +93,110 @@ export function bandIndexAt(bands: Band[], t: number): number {
   return before.length ? before[before.length - 1][1] : 0
 }
 
+/** 年份刻度：按可用宽度挑 1/2/5/10/20 年的间隔，每个刻度至少约 52px */
+function axisYears(start: number, end: number, width: number): number[] {
+  const span = end - start
+  const maxTicks = Math.max(2, Math.floor(width / 52))
+  const step = [1, 2, 5, 10, 20].find(s => span / s <= maxTicks) ?? 20
+  const out: number[] = []
+  for (let y = Math.ceil(start / step) * step; y <= end; y += step) out.push(y)
+  return out
+}
+
+/** 贴边的文字向内对齐，避免被裁掉：halfPx 为文字半宽，width 为时间轴像素宽 */
+const anchorAt = (pct: number, halfPx: number, width: number): 'start' | 'middle' | 'end' => {
+  const edge = (halfPx / Math.max(1, width)) * 100
+  return pct < edge ? 'start' : pct > 100 - edge ? 'end' : 'middle'
+}
+const P = (v: number) => `${v.toFixed(3)}%`
+// 纵向布局（像素）：今天标签 → 色带 → 年份 → 大致范围括号
+const TL = { label: 12, top: 20, h: 40, axis: 76, bracket: 86, rangeText: 104, height: 110 }
+
 function Timeline({ cycle, today, selected, onSelect }: { cycle: CycleView; today: number; selected: number; onSelect: (i: number) => void }): JSX.Element {
-  const x = (t: number) => PAD + ((t - cycle.start) / (cycle.end - cycle.start)) * (W - PAD * 2)
-  const ticks = Array.from({ length: Math.floor((cycle.end - cycle.start) / 10) + 1 }, (_, i) => Math.ceil(cycle.start / 10) * 10 + i * 10).filter(t => t >= cycle.start && t <= cycle.end)
+  // 百分比坐标、不设 viewBox：色带随宽度伸缩，文字保持真实像素；宽度只用来决定哪些文字放得下
+  const [boxRef, width] = useElementWidth<HTMLDivElement>(640)
+  const svgRef = useRef<SVGSVGElement>(null)
+  const hatch = `tl-hatch-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const span = cycle.end - cycle.start
+  const pct = (t: number) => (Math.min(cycle.end, Math.max(cycle.start, t)) - cycle.start) / span * 100
+  const todayPct = pct(today)
+  const from = pct(cycle.now.from), to = pct(cycle.now.to), mid = (from + to) / 2
+  const last = cycle.bands.length - 1
+  const focusBand = (i: number) => svgRef.current?.querySelectorAll<SVGGElement>('[role="button"]')[i]?.focus()
+  const onKeyDown = (e: React.KeyboardEvent<SVGGElement>, i: number) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(i); return }
+    const next = e.key === 'ArrowLeft' ? Math.max(0, i - 1) : e.key === 'ArrowRight' ? Math.min(last, i + 1) : e.key === 'Home' ? 0 : e.key === 'End' ? last : null
+    if (next === null) return
+    e.preventDefault()
+    onSelect(next)
+    focusBand(next)
+  }
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="macro-cycle__svg" role="img"
-      aria-label={`${cycle.title}时间轴：${cycle.bands.map(b => `${yearSpan(b)} 年${b.label}`).join('，')}；当前大致范围 ${cycle.now.from}–${cycle.now.to} 年，${cycle.now.verdict}`}>
-      {cycle.bands.map((b: Band, i) => (
-        <g key={b.label + b.from} className="macro-cycle__hit" onClick={() => onSelect(i)}>
-          <rect className={`macro-cycle__band macro-cycle__band--${b.kind}${i === selected ? ' is-on' : ''}`} x={x(b.from)} y={18} width={Math.max(1, x(b.to) - x(b.from) - 1)} height={28}><title>{`${b.label}（${yearSpan(b)}）：${b.note}`}</title></rect>
-          {x(b.to) - x(b.from) > 46 && <text className="macro-cycle__text" x={(x(b.from) + x(b.to)) / 2} y={36} textAnchor="middle">{b.label}</text>}
+    <div className="macro-tl" ref={boxRef}>
+      <svg ref={svgRef} className="macro-tl__svg" width="100%" height={TL.height} role="group" aria-label={`${cycle.title}各阶段：点选或用左右方向键查看说明；今天以后的部分是推演`}>
+        <defs>
+          <pattern id={hatch} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect className="macro-tl__hatch-bg" width="7" height="7" />
+            <line className="macro-tl__hatch-line" x1="0" y1="0" x2="0" y2="7" />
+          </pattern>
+        </defs>
+        <text className="macro-tl__today-label" x={P(todayPct)} y={TL.label} textAnchor={anchorAt(todayPct, 42, width)} aria-hidden="true">今天 {todayLabel(today)}</text>
+        <rect className="macro-tl__track" x="0" y={TL.top} width="100%" height={TL.h} rx="6" />
+        {cycle.bands.map((b, i) => {
+          const future = b.from >= today
+          const x0 = pct(b.from), w = pct(b.to) - x0
+          // 今天以后才开始的阶段不在色带上写名字：推演只在下方说明里出现，并标「推演」
+          const showLabel = !future && (w / 100) * width >= b.label.length * 13 + 14
+          const name = `${yearSpan(b)} ${b.label}${future ? '（推演）' : ''}`
+          return (
+            <g key={b.label + b.from} role="button" className={`macro-tl__band${i === selected ? ' is-on' : ''}`}
+              tabIndex={i === selected ? 0 : -1} aria-pressed={i === selected} aria-label={name}
+              onClick={() => onSelect(i)} onKeyDown={e => onKeyDown(e, i)}>
+              <title>{name}</title>
+              <rect className={`macro-cycle__band macro-cycle__band--${b.kind}`} x={P(x0)} y={TL.top} width={P(Math.max(0.2, w))} height={TL.h} />
+              {showLabel && <text className="macro-tl__band-label" x={P(x0 + w / 2)} y={TL.top + TL.h / 2 + 4} textAnchor="middle">{b.label}</text>}
+            </g>
+          )
+        })}
+        {todayPct < 100 && <rect className="macro-tl__future" x={P(todayPct)} y={TL.top} width={P(100 - todayPct)} height={TL.h} fill={`url(#${hatch})`} aria-hidden="true" />}
+        <line className="macro-tl__now" x1={P(todayPct)} x2={P(todayPct)} y1={TL.top - 4} y2={TL.top + TL.h + 4} aria-hidden="true" />
+        <g aria-hidden="true">
+          {axisYears(cycle.start, cycle.end, width).map(y => <text key={y} className="macro-tl__tick" x={P(pct(y))} y={TL.axis} textAnchor={anchorAt(pct(y), 16, width)}>{y}</text>)}
         </g>
-      ))}
-      <rect className="macro-cycle__range" x={x(cycle.now.from)} y={13} width={x(cycle.now.to) - x(cycle.now.from)} height={38} rx={3} />
-      <line className="macro-cycle__today" x1={x(today)} x2={x(today)} y1={6} y2={56} />
-      <text className="macro-cycle__today-label" x={x(today)} y={H - 18} textAnchor="middle">现在</text>
-      {ticks.map(t => <text key={t} className="macro-cycle__tick" x={x(t)} y={H - 4} textAnchor="middle">{t}</text>)}
-    </svg>
+        <g className="macro-tl__bracket" aria-hidden="true">
+          <line x1={P(from)} x2={P(to)} y1={TL.bracket + 6} y2={TL.bracket + 6} />
+          <line x1={P(from)} x2={P(from)} y1={TL.bracket} y2={TL.bracket + 6} />
+          <line x1={P(to)} x2={P(to)} y1={TL.bracket} y2={TL.bracket + 6} />
+          <text className="macro-tl__range-label" x={P(mid)} y={TL.rangeText} textAnchor={anchorAt(mid, 64, width)}>大致范围 {yearSpan(cycle.now)}</text>
+        </g>
+      </svg>
+    </div>
   )
 }
 
 function PhasePicker({ cycle, today }: { cycle: CycleView; today: number }): JSX.Element {
-  const [selected, setSelected] = useState(() => bandIndexAt(cycle.bands, today))
+  const current = bandIndexAt(cycle.bands, today)
+  const [selected, setSelected] = useState(current)
   const b = cycle.bands[selected]
+  const future = b.from >= today
+  const last = cycle.bands.length - 1
   return (
     <>
       <Timeline cycle={cycle} today={today} selected={selected} onSelect={setSelected} />
-      <div className="macro-cycle__chips" role="group" aria-label={`${cycle.title}：点选阶段看说明`}>
-        {cycle.bands.map((band, i) => (
-          <button key={band.label + band.from} type="button" aria-pressed={i === selected}
-            className={`macro-cycle__chip${i === selected ? ' is-on' : ''}`} onClick={() => setSelected(i)}>
-            <i className={`macro-cycle__swatch macro-cycle__band--${band.kind}`} />{yearSpan(band)} {band.label}
-          </button>
-        ))}
+      <div className="macro-tl__detail">
+        <button type="button" className="macro-tl__step" aria-label="上一段" disabled={selected === 0} onClick={() => setSelected(selected - 1)}>‹</button>
+        <div className="macro-tl__note">
+          <p className="macro-cycle__band-note" aria-live="polite">
+            <b>{yearSpan(b)} {b.label}</b>（{KIND_LABEL[b.kind]}{future ? '，推演' : selected === current ? '，今天所在' : ''}）：{b.note}
+          </p>
+          {selected !== current && <button type="button" className="macro-tl__back" onClick={() => setSelected(current)}>回到今天所在的阶段</button>}
+        </div>
+        <button type="button" className="macro-tl__step" aria-label="下一段" disabled={selected === last} onClick={() => setSelected(selected + 1)}>›</button>
       </div>
-      <p className="macro-cycle__band-note" aria-live="polite"><b>{yearSpan(b)} {b.label}</b>（{KIND_LABEL[b.kind]}）：{b.note}</p>
       <ul className="macro-cycle__legend">
         {(Object.keys(KIND_LABEL) as BandKind[]).filter(k => cycle.bands.some(x => x.kind === k)).map(k => <li key={k}><i className={`macro-cycle__swatch macro-cycle__band--${k}`} />{KIND_LABEL[k]}</li>)}
-        <li><i className="macro-cycle__swatch macro-cycle__swatch--range" />当前大致范围</li>
+        <li><i className="macro-cycle__swatch macro-cycle__swatch--future" />今天以后：推演，没有数据</li>
+        <li><i className="macro-cycle__swatch macro-cycle__swatch--range" />本站判断的大致范围</li>
       </ul>
     </>
   )
@@ -130,22 +220,24 @@ function ChartTabs({ charts }: { charts: { id: string; label: string; node: Reac
   )
 }
 
-function CycleCard({ cycle, today, readings, charts, after }: {
+function CycleCard({ cycle, today, basis, readings, charts, after }: {
   cycle: CycleView
   today: number
+  /** 卡头徽章：依据类型（有站内读数 / 仅文献框架） */
+  basis: string
   readings?: React.ReactNode
   charts?: { id: string; label: string; node: React.ReactNode }[]
   after?: React.ReactNode
 }): JSX.Element {
   return (
-    <article className="macro-card macro-cycle" aria-label={cycle.title}>
+    <article className="macro-card macro-cycle" aria-label={cycle.title} id={`cycle-${cycle.id}`}>
       <div className="macro-card__head">
         <h3>{cycle.title}</h3>
-        <span className="macro-cycle__badges"><span className="macro-badge macro-badge--gray">置信度：{cycle.now.confidence}</span><span className="macro-badge macro-badge--gray">{NOT_SIGNAL}</span></span>
+        <span className="macro-cycle__badges"><span className="macro-badge macro-badge--gray">{basis} · 置信度{cycle.now.confidence}</span><span className="macro-badge macro-badge--gray">{NOT_SIGNAL}</span></span>
       </div>
+      <p className="macro-cycle__verdict"><b>现在（大致 {yearSpan(cycle.now)}）：</b>{cycle.now.verdict}</p>
       <p className="macro-muted">{cycle.length}</p>
       <PhasePicker cycle={cycle} today={today} />
-      <p className="macro-cycle__verdict"><b>{yearSpan(cycle.now)}（大致范围）：</b>{cycle.now.verdict}</p>
       {readings}
       {charts && <ChartTabs charts={charts} />}
       <div className="macro-two">
@@ -186,9 +278,10 @@ function quarterly(us: MacroSnapshot, key: 'buffett' | 'equityShare', label: str
   }
 }
 
-function usReadings(us: MacroSnapshot): ReadingItem[] {
+function usReadings(us: MacroSnapshot, x: CycleExtras): ReadingItem[] {
   const m = usMarginStats(us)
   return [
+    regimeReading('标普 500 价格阶段', x.weekly?.markets.spx, x.weekly?.source ?? 'market-cycle.json'),
     m ? {
       label: '保证金债务 ÷ GDP', source: 'FINRA 保证金统计 ÷ FRED 名义 GDP', date: ym(m.latest[0]),
       value: `${fmtNum(m.latest[1], 2)}%`,
@@ -216,7 +309,7 @@ function usCharts(us: MacroSnapshot) {
 
 function cnReadings(cn: MacroSnapshot<CnKey> | null, x: CycleExtras): ReadingItem[] {
   const d = cn?.series.marginGdp
-  const out: ReadingItem[] = []
+  const out: ReadingItem[] = [regimeReading('沪深 300 价格阶段', x.weekly?.markets.csi300, x.weekly?.source ?? 'market-cycle.json')]
   if (d?.long?.length) {
     const p = percentileOf(d.long, d.latest.value), high = maxPoint(d.long)!
     out.push({
@@ -238,7 +331,7 @@ function cnReadings(cn: MacroSnapshot<CnKey> | null, x: CycleExtras): ReadingIte
 
 function cnCharts(cn: MacroSnapshot<CnKey> | null) {
   const long = cn?.series.marginGdp?.long
-  return [{ id: 'cn-margin', label: '融资余额 ÷ GDP', node: long?.length ? <LongHistoryChart points={long} digits={2} unit="%" label="A 股融资余额占 GDP" percentileLabel="2010 年以来分位" /> : null }]
+  return [{ id: 'cn-margin', label: '融资余额 ÷ GDP', node: long?.length ? <LongHistoryChart points={long} digits={2} unit="%" label="A 股融资余额占 GDP" percentileLabel="2010 年以来分位" defaultRange="all" /> : null }]
 }
 
 /** 恒指距近 24 个月月末最高点的回撤（最后一根可能是未走完的当月，用的是月内最新收盘） */
@@ -250,7 +343,7 @@ export function hsiDrawdown(points: Pt[]): { last: Pt; high: Pt; dd: number } | 
 }
 
 function hkReadings(hk: MacroSnapshot<HkKey> | null, x: CycleExtras): ReadingItem[] {
-  const out: ReadingItem[] = []
+  const out: ReadingItem[] = [regimeReading('恒指价格阶段', x.weekly?.markets.hsi, x.weekly?.source ?? 'market-cycle.json')]
   const dd = x.hsi ? hsiDrawdown(x.hsi.points) : null
   out.push(dd ? {
     label: '恒指距近两年月末高点', source: '恒生指数月线（index-history.json）', date: `${ym(dd.last[0])}（当月未走完时为月内最新）`,
@@ -309,11 +402,13 @@ function hkCharts(x: CycleExtras) {
 
 const PHASE_KIND: Record<InventoryPhase, BandKind> = { 主动补库: 'up', 被动补库: 'peak', 主动去库: 'down', 被动去库: 'turn' }
 const PHASE_ORDER: InventoryPhase[] = ['被动去库', '主动补库', '被动补库', '主动去库']
-const IW = 640, IH = 64, IPAD = { l: 6, r: 6 }
+const IH = 64, IPAD = { l: 6, r: 6 }
 
 function InventoryTimeline({ months }: { months: InventoryMonth[] }): JSX.Element | null {
   const runs = useMemo(() => phaseRuns(months), [months])
   const [hover, setHover] = useState<number | null>(null)
+  // 按容器真实宽度画，刻度文字保持真实像素
+  const [boxRef, IW] = useElementWidth<HTMLElement>(640)
   if (months.length < 2) return null
   // 横轴按日历月等距（缺月留空）
   const first = months[0].month, last = months[months.length - 1].month
@@ -324,7 +419,9 @@ function InventoryTimeline({ months }: { months: InventoryMonth[] }): JSX.Elemen
   const cur = hover ?? months.length - 1
   const mo = months[cur]
   const run = runs.find(r => r.from <= mo.month && mo.month <= r.to)!
-  const years = Array.from(new Set(months.map(m => m.month.slice(0, 4)))).filter(y => Number(y) % 2 === 0)
+  const allYears = Array.from(new Set(months.map(m => m.month.slice(0, 4))))
+  const yearStep = [1, 2, 5, 10].find(st => allYears.length / st <= Math.max(2, Math.floor(IW / 52))) ?? 10
+  const years = allYears.filter(y => Number(y) % yearStep === 0 && x(`${y}-01`) <= IW - 16)
   const pick = (e: React.PointerEvent<SVGSVGElement>) => {
     const sx = clientXToSvgX(e.currentTarget, e.clientX)
     const k = Math.max(0, Math.min(total - 1, Math.floor((sx - IPAD.l) / cw)))
@@ -340,11 +437,13 @@ function InventoryTimeline({ months }: { months: InventoryMonth[] }): JSX.Elemen
     e.preventDefault(); setHover(keys[e.key])
   }
   return (
-    <figure className="macro-long macro-inv">
+    <figure className="macro-long macro-inv" ref={boxRef}>
       <div className="macro-long__bar">
+        <button type="button" className="macro-tl__step" aria-label="上个月" disabled={cur === 0} onClick={() => setHover(Math.max(0, cur - 1))}>‹</button>
         <span className="macro-long__pct macro-inv__readout" aria-live="polite">
           {mo.month} · PMI {fmtNum(mo.pmi)} · PPI {signed(mo.ppi)}% · <b>{mo.phase}</b>（这一段 {run.from}{run.to !== run.from ? `–${run.to}` : ''}，{run.months} 个月）
         </span>
+        <button type="button" className="macro-tl__step" aria-label="下个月" disabled={cur === months.length - 1} onClick={() => setHover(cur + 1 >= months.length - 1 ? null : cur + 1)}>›</button>
       </div>
       <svg viewBox={`0 0 ${IW} ${IH}`} role="img" tabIndex={0}
         aria-label={`库存周期逐月阶段 ${first} 至 ${last}，共 ${runs.length} 段；当前 ${months[months.length - 1].phase}`}
@@ -361,7 +460,7 @@ function InventoryTimeline({ months }: { months: InventoryMonth[] }): JSX.Elemen
       </svg>
       <ul className="macro-cycle__legend">
         {PHASE_ORDER.map(p => <li key={p}><i className={`macro-cycle__swatch macro-cycle__band--${PHASE_KIND[p]}`} />{p}</li>)}
-        <li>悬停或点按看某个月；键盘 ← → 移动</li>
+        <li>悬停、点按或用 ‹ › 看某个月；键盘 ← → 移动</li>
       </ul>
     </figure>
   )
@@ -385,8 +484,10 @@ export function InventoryCard({ cn, extras = EMPTY_EXTRAS }: { cn: MacroSnapshot
   const months = pairSameMonth(input.pmi, input.ppi)
   const text = inventoryPhase(r.latest.pmi, r.latest.ppi).text
   const stats = phaseStats(months)
+  const recent = months.slice(-6)
+  const flips = recent.filter((m, i) => i > 0 && m.phase !== recent[i - 1].phase).length
   return (
-    <article className="macro-card macro-cycle" aria-label="库存周期">
+    <article className="macro-card macro-cycle" aria-label="库存周期" id="cycle-inventory">
       <div className="macro-card__head">
         <h3>库存周期（基钦周期，约 3–4 年）</h3>
         <span className="macro-cycle__badges"><span className="macro-badge macro-badge--blue">按规则计算，非预测</span><span className="macro-badge macro-badge--gray">{NOT_SIGNAL}</span></span>
@@ -394,6 +495,8 @@ export function InventoryCard({ cn, extras = EMPTY_EXTRAS }: { cn: MacroSnapshot
       <p className="macro-cycle__verdict">
         <b>{r.latest.month}：{r.latest.phase}</b>，{r.stoppedByGap ? `往前数到缺月为止已有 ${r.months} 个月（自 ${r.since}）` : `已持续 ${r.months} 个月（自 ${r.since}）`}。{text}
       </p>
+      {flips >= 2 && <p className="macro-cycle__live">近 6 个月（{recent[0].month} 至 {recent.at(-1)!.month}）阶段换了 {flips} 次，PMI 在 {fmtNum(Math.min(...recent.map(m => m.pmi)))}–{fmtNum(Math.max(...recent.map(m => m.pmi)))} 之间贴着 50 来回。单月切换不要当成拐点，至少看两三个月。</p>}
+      <p className="macro-muted">这里没有库存数据：用制造业 PMI（需求）和 PPI 同比（价格）两个代理组合成四个阶段，是常见的近似读法，不是库存本身。</p>
       <Readings items={[
         { label: '制造业 PMI（需求代理）', value: fmtNum(r.latest.pmi), date: r.latest.month, source: input.source, note: r.latest.pmi >= 50 ? '≥ 50，按扩张计' : '< 50，按收缩计' },
         { label: 'PPI 同比（价格代理）', value: `${signed(r.latest.ppi)}%`, date: r.latest.month, source: input.source, note: r.latest.ppi >= 0 ? '≥ 0，价格上行' : '< 0，价格下行' },
@@ -462,6 +565,62 @@ function CreditCard({ us, extras }: { us: MacroSnapshot; extras: CycleExtras }):
 
 // ───────────────────────── 页面
 
+/** 总览表里的一句话价格阶段 */
+function regimeShort(closes: Close[] | undefined): string {
+  const r = closes ? priceRegime(closes) : null
+  if (!r) return '暂缺'
+  return r.regime === 'up'
+    ? `上行段（自 ${ym(r.start.date)} 低点），距本段高点 ${signed(r.fromExtreme)}%`
+    : `下行段（自 ${ym(r.start.date)} 高点），距本段低点 ${signed(r.fromExtreme)}%`
+}
+
+function jump(id: string) {
+  return (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const el = document.getElementById(id)
+    if (!el) return
+    e.preventDefault()
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
+
+/** 页首：几条周期现在各在哪，一张表看完 */
+function WhereNow({ cn, extras }: { cn: MacroSnapshot<CnKey> | null; extras: CycleExtras }): JSX.Element {
+  const input = inventoryInputs(cn, extras)
+  const inv = input ? inventoryReading(input.pmi, input.ppi) : null
+  const w = extras.weekly?.markets
+  const rows: { id: string; name: string; judge: string; price: string; basis: string }[] = [
+    { id: `cycle-${US_SECULAR.id}`, name: '美股长周期', judge: US_SECULAR.now.verdict.split('：')[0], price: `标普 500：${regimeShort(w?.spx)}`, basis: '人工判断 + 站内读数' },
+    { id: `cycle-${CN_MID.id}`, name: 'A 股牛熊', judge: CN_MID.now.verdict.split('，')[0], price: `沪深 300：${regimeShort(w?.csi300)}`, basis: '人工判断 + 站内读数' },
+    { id: `cycle-${HK_MID.id}`, name: '港股牛熊', judge: HK_MID.now.verdict.split('，')[0], price: `恒指：${regimeShort(w?.hsi)}`, basis: '人工判断 + 站内读数' },
+    { id: 'cycle-inventory', name: '库存周期', judge: inv ? `${inv.latest.phase}（${inv.latest.month}）` : '暂缺', price: '—', basis: '按规则计算（PMI × PPI）' },
+    { id: `cycle-${KONDRATIEFF.id}`, name: '康波', judge: KONDRATIEFF.now.verdict, price: '—', basis: '仅文献框架，无站内读数' },
+  ]
+  return (
+    <section className="macro-card macro-where" aria-labelledby="cycle-where-title">
+      <div className="macro-card__head"><h3 id="cycle-where-title">现在在哪</h3></div>
+      <div className="macro-cycle__table-wrap">
+        <table className="macro-where__table">
+          <thead><tr><th scope="col">周期</th><th scope="col">本站判断（大致）</th><th scope="col">价格规则（周收盘，涨跌 20% 转段）</th><th scope="col">依据</th></tr></thead>
+          <tbody>
+            {rows.map(r => (
+              <tr key={r.id}>
+                <th scope="row"><a href={`#${r.id}`} onClick={jump(r.id)}>{r.name}</a></th>
+                <td>{r.judge}</td>
+                <td>{r.price}</td>
+                <td className="macro-muted">{r.basis}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="macro-muted">
+        三种尺度可以同时成立：「本站判断」是几年尺度的人工划分；「价格规则」只描述已经发生的涨跌（Lunde &amp; Timmermann 2004 的 20% 规则，转折要事后确认）；
+        最近几周的趋势看 <Link to="/monitor?tab=market-cycle">牛熊周期</Link> 的 20 周线。三者不一致时，本页不改变任何仓位规则。
+      </p>
+    </section>
+  )
+}
+
 export function CyclesView({ us, cn, hk = null }: { us: MacroSnapshot; cn: MacroSnapshot<CnKey> | null; hk?: MacroSnapshot<HkKey> | null }): JSX.Element {
   const today = todayYear()
   const extras = useCycleExtras()
@@ -469,17 +628,18 @@ export function CyclesView({ us, cn, hk = null }: { us: MacroSnapshot; cn: Macro
     <div className="macro-stack">
       <section className="macro-card macro-card--note" role="note">
         <h3>怎么读这一页</h3>
-        <p>周期没有精确日期，也没有可靠的预测能力。下面画的是<b>大致范围</b>，每项都写了理由和反证。用法只有一个：帮你判断<b>长期回报预期和风险预算</b>，不是买卖信号，也不要拿它判断下个月的涨跌。</p>
-        <p className="macro-muted">点时间轴上的色块或下方的阶段按钮，可以看每段的说明；走势图悬停或点按读数。每个读数都标了数据日期和来源；阶段划分与阈值是本站口径、未经检验。图上不叠加之后的涨跌。</p>
+        <p>周期没有精确日期，也没有可靠的预测能力。时间轴上的阶段是本站参考公开研究的人工划分，只画<b>大致范围</b>；今天以后的部分是推演，用斜线标出。用法只有一个：帮你判断<b>长期回报预期和风险预算</b>，不是买卖信号，也不要拿它判断下个月的涨跌。</p>
+        <p className="macro-muted">点色块、用 ‹ › 或左右方向键看各阶段的说明。每个读数都标了数据日期和来源；阶段划分与阈值是本站口径，未经检验。</p>
       </section>
-      <CycleCard cycle={KONDRATIEFF} today={today}
-        readings={<p className="macro-cycle__live">本站没有康波的读数：康波只有 4–5 个完整样本，也没有能按月更新、可以拿来对照的数据。这一卡只是文献框架加本站判断，不要把它当成有数据支撑的结论。</p>} />
-      <CycleCard cycle={US_SECULAR} today={today} readings={<Readings items={usReadings(us)} />} charts={usCharts(us)} />
-      <CycleCard cycle={CN_MID} today={today} readings={<Readings items={cnReadings(cn, extras)} />} charts={cnCharts(cn)} />
-      <CycleCard cycle={HK_MID} today={today} readings={<Readings items={hkReadings(hk, extras)} />} charts={hkCharts(extras)}
+      <WhereNow cn={cn} extras={extras} />
+      <CycleCard cycle={US_SECULAR} today={today} basis="有站内读数" readings={<Readings items={usReadings(us, extras)} />} charts={usCharts(us)} />
+      <CycleCard cycle={CN_MID} today={today} basis="有站内读数" readings={<Readings items={cnReadings(cn, extras)} />} charts={cnCharts(cn)} />
+      <CycleCard cycle={HK_MID} today={today} basis="有站内读数" readings={<Readings items={hkReadings(hk, extras)} />} charts={hkCharts(extras)}
         after={<Pending items={[{ label: '南向成交占港股总成交比例（长历史）', why: '分子分母的币种、是否含 ETF、深港通开通前后口径都还没核实。' }]} />} />
       <InventoryCard cn={cn} extras={extras} />
       <CreditCard us={us} extras={extras} />
+      <CycleCard cycle={KONDRATIEFF} today={today} basis="仅文献框架"
+        readings={<p className="macro-cycle__live">本站没有康波的读数：康波只有 4–5 个完整样本，也没有能按月更新、可以拿来对照的数据。这一卡只是文献框架加本站判断，不要把它当成有数据支撑的结论。</p>} />
     </div>
   )
 }
