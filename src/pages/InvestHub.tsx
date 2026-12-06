@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import SmartLink from '../components/SmartLink'
 import {
   Activity, ArrowRight, BookOpen, Bot, Building2, Calculator, Calendar, CalendarCheck, Car, ChartLine, ChevronDown, CircuitBoard, Compass, Cpu, Factory, Gauge, Grid3x3,
-  Landmark, ListChecks, MessagesSquare, Microscope, PieChart, Pill, Rocket, RotateCw, Sparkles, TrainFront, TrendingUp, type LucideIcon,
+  Landmark, ListChecks, MessagesSquare, Microscope, PieChart, Pill, Rocket, RotateCw, Sparkles, Umbrella, TrainFront, TrendingUp, type LucideIcon,
 } from 'lucide-react'
 import { INVEST_GROUPS, entryLabel, tabFamily, tabLabel, topLevelLinks, type HubGroup, type HubLink } from '../data/siteMap'
 import { loadLocal } from '../features/candidates/store'
@@ -34,6 +34,7 @@ const ICONS: Record<string, LucideIcon> = {
   '/invest/blogger-views': MessagesSquare,
   '/invest/fundamental-quant': BookOpen,
   '/invest/factor-lab': Sparkles,
+  '/invest/bear-market-options': Umbrella,
   '/invest/mid-term/ai': Cpu,
   '/invest/mid-term/oncology': Microscope,
   '/invest/mid-term/adas': Car,

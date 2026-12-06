@@ -52,7 +52,7 @@ describe('INVEST_GROUPS', () => {
       '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/market-mood', '/ths-mood', '/jixing',
       '/index-panorama/', '/invest/blogger-views',
       '/lab/etf-flow', '/lab/etf-uptrend', '/lab/etf-watch-pool', '/lab/portfolio-rebalance', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-signal-plans', '/lab/etf-timing',
-      '/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/us-data',
+      '/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/us-data', '/invest/bear-market-options',
       '/invest/mid-term/ai', '/invest/mid-term/oncology', '/invest/mid-term/adas', '/invest/mid-term/robotics', '/invest/mid-term/cn-semis', '/invest/mid-term/biotech-global',
     ].sort())
     expect(new Set(all).size).toBe(all.length)
@@ -84,7 +84,7 @@ describe('INVEST_GROUPS', () => {
     const numbered = INVEST_GROUPS.filter(g => g.step)
     expect(numbered.map(g => [g.step, g.title])).toEqual([['1', '我的组合'], ['2', '今天做什么'], ['3', '研究一家公司'], ['4', '候选与决策'], ['5', '估值与工具']])
     expect(paths('rules')).toEqual(['/first-book'])
-    expect(paths('verify')).toEqual(['/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/factor-lab', '/invest/fundamental-quant'])
+    expect(paths('verify')).toEqual(['/invest/strategy/spec', '/invest/strategy-lab', '/invest/verified', '/invest/factor-lab', '/invest/fundamental-quant', '/invest/bear-market-options'])
   })
 
   it('我的组合：我的计划是主入口，作者示例与财富自由计算器是次要入口', () => {

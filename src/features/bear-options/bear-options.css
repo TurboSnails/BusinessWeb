@@ -1,0 +1,58 @@
+/* 熊市期权策略对比（2026-12-07）：只用全站颜色变量，深色模式随 index.css 切换 */
+.bo-page { --bo-line: var(--border-subtle); --bo-card: var(--bg-card); }
+
+.bo-head { margin: 8px 0 28px; max-width: 52em; }
+.bo-kicker { margin: 0 0 6px; font-size: 0.8rem; color: var(--text-tertiary); }
+.bo-title { margin: 0 0 10px; font-family: var(--font-serif); font-size: 1.55rem; line-height: 1.35; color: var(--text-primary); }
+.bo-lead { margin: 0 0 12px; font-size: 0.92rem; line-height: 1.7; color: var(--text-secondary); }
+.bo-bottom { margin: 0; padding: 12px 16px 12px 32px; border-left: 4px solid var(--accent-ink); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+.bo-bottom li { margin: 4px 0; font-size: 0.95rem; line-height: 1.7; color: var(--text-primary); }
+
+.bo-section { margin: 0 0 36px; }
+.bo-h2 { margin: 0 0 14px; font-size: 1.2rem; color: var(--text-primary); padding-left: 10px; border-left: 4px solid var(--bo-line); }
+.bo-h3 { margin: 0 0 6px; font-size: 1rem; color: var(--text-primary); }
+.bo-note { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.6; color: var(--text-tertiary); }
+
+.bo-plans, .bo-phases { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.bo-sizes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.bo-card { padding: 14px 16px; border: 1px solid var(--bo-line); border-radius: 10px; background: var(--bo-card); }
+.bo-card[data-plan='dca'] { border-top: 3px solid var(--system-teal); }
+.bo-card[data-plan='csp'] { border-top: 3px solid var(--system-yellow); }
+.bo-card[data-plan='leaps'] { border-top: 3px solid var(--system-purple); }
+.bo-card[data-plan='pmcc'] { border-top: 3px solid var(--accent); }
+.bo-card__no { margin: 0; font-size: 0.75rem; color: var(--text-tertiary); }
+.bo-card__name { margin: 2px 0 8px; font-size: 1rem; color: var(--text-primary); }
+.bo-card__list { margin: 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.65; color: var(--text-primary); }
+.bo-card__exp { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--bo-line); font-size: 0.82rem; color: var(--accent-ink); }
+.bo-card__exp span { color: var(--text-tertiary); }
+
+.bo-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.bo-table th, .bo-table td { padding: 10px 12px; border-bottom: 1px solid var(--bo-line); text-align: left; vertical-align: top; }
+.bo-table thead th { font-weight: 600; color: var(--text-primary); background: var(--bo-card); }
+.bo-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bo-th-sub { display: block; font-size: 0.74rem; font-weight: 400; color: var(--text-tertiary); white-space: normal; }
+.bo-table tbody th { font-weight: 500; color: var(--text-primary); white-space: nowrap; }
+.bo-row--ref th, .bo-row--ref td { color: var(--text-tertiary); font-style: italic; }
+.bo-best { color: var(--accent-ink); font-weight: 700; background: var(--accent-soft); }
+.bo-rank { display: block; font-size: 0.72rem; font-weight: 400; color: var(--text-tertiary); }
+
+.bo-scenarios { margin-top: 16px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.bo-scn { padding: 12px 14px; border: 1px solid var(--bo-line); border-radius: 10px; background: var(--bo-card); }
+.bo-scn p { margin: 4px 0 0; font-size: 0.88rem; line-height: 1.65; color: var(--text-primary); }
+.bo-scn__path { color: var(--text-secondary) !important; }
+
+.bo-details { margin-top: 14px; padding: 10px 14px; border: 1px solid var(--bo-line); border-radius: 10px; background: var(--bo-card); }
+.bo-details summary { cursor: pointer; font-weight: 600; color: var(--text-primary); min-height: 32px; display: flex; align-items: center; }
+.bo-dl { margin: 8px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; font-size: 0.88rem; line-height: 1.6; }
+.bo-dl dt { color: var(--text-tertiary); }
+.bo-dl dd { margin: 0; color: var(--text-primary); }
+@media (max-width: 560px) { .bo-dl { grid-template-columns: 1fr; } .bo-dl dd { margin-bottom: 6px; } }
+
+.bo-rule { margin: 0 0 16px; }
+.bo-list { margin: 0; padding-left: 20px; font-size: 0.92rem; line-height: 1.75; color: var(--text-primary); max-width: 52em; }
+
+.bo-review { margin: 14px 0 0; padding-left: 22px; max-width: 52em; }
+.bo-review li { margin: 0 0 14px; }
+.bo-review p { margin: 0; font-size: 0.92rem; line-height: 1.75; color: var(--text-primary); }
+
+.bo-foot { margin: 8px 0 24px; font-size: 0.8rem; color: var(--text-tertiary); }
