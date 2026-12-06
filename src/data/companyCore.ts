@@ -11,6 +11,7 @@ import { applySectorTaxonomy } from './sectorTaxonomy'
 import { ndxBase } from './ndx100'
 import marketSnapshot from './companyMarketSnapshot.json'
 import { applyCompanyMarketRefresh, type MarketRefreshQuote } from './companyMarketRefresh'
+import { applyNoteRating } from './noteOverrides'
 
 const split = (s: string): string[] => (s ? s.split('；').map(x => x.trim()).filter(Boolean) : [])
 
@@ -571,10 +572,10 @@ export const resolveMarket = async (market: Market, opts?: { codes?: readonly st
   const [details, applyCnSectorResearch] = await Promise.all([loadCompanyDetails(market), cnSectorOf(market, codes)])
   const withDetails = (list: Company[]): Company[] => list.map(c => (details[c.market + ':' + c.code] ? { ...c, ...details[c.market + ':' + c.code] } : c))
   const base =
-    market === 'us' ? withDetails(usBase).map(applySp500Reassessment).map(applySectorFactReview).map(applySectorTaxonomy).map(refreshMarket)
-    : market === 'cn' ? withDetails(selectedCnBase).map(applyCnReassessment).map(applyCnSectorResearch).map(applySectorTaxonomy).map(refreshMarket)
+    market === 'us' ? withDetails(usBase).map(applySp500Reassessment).map(applySectorFactReview).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating)
+    : market === 'cn' ? withDetails(selectedCnBase).map(applyCnReassessment).map(applyCnSectorResearch).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating)
     // 纳指100 新增（不在标普500 / 美股非标普池内）的公司，全部为手工研究页
-    : market === 'ndx' ? withDetails(ndxBase).map(applySectorTaxonomy).map(refreshMarket)
+    : market === 'ndx' ? withDetails(ndxBase).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating)
     : []
   const merge = (generated: Company[]): Company[] => {
     const map = new Map(base.map(c => [c.code, c]))
@@ -584,7 +585,7 @@ export const resolveMarket = async (market: Market, opts?: { codes?: readonly st
       const d = details[g.market + ':' + g.code] // 手工研究页（details/*.ts）覆盖程序化页
       map.set(g.code, d && d.scenarios && d.scenarios.length ? { ...g, ...d, auto: false } : { ...g, auto: g.auto === false ? false : true }) // auto:false = 已按公司复核重写的页（如 cn-itucd-2026-10-07）
     }
-    return Array.from(map.values()).map(applySp500Reassessment).map(applySectorFactReview).map(applyCnReassessment).map(applyCnSectorResearch).map(applySectorTaxonomy).map(refreshMarket)
+    return Array.from(map.values()).map(applySp500Reassessment).map(applySectorFactReview).map(applyCnReassessment).map(applyCnSectorResearch).map(applySectorTaxonomy).map(refreshMarket).map(applyNoteRating)
   }
   return { base, merge }
 }

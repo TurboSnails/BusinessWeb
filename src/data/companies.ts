@@ -43,7 +43,8 @@ export interface Company {
   batch: string // 研究批次
   theme?: string // cn 主题/来源标签（新能源汽车、AI 算力、高盛增持等），与中证一级 sector 分开
   region?: string // adr 地域/题材分组（海外龙头、中概、新兴市场平台、新上市/热门、美股本土成长）
-  rating: string // 条件化评级
+  rating: string // 条件化评级（专题笔记覆盖的公司为笔记评级，见 noteOverrides.applyNoteRating）
+  libraryRating?: string // 被专题笔记评级覆盖前的公司库评级（仅两者不同时存在，公司页小字披露）
   headline: string // 一句话结论
   metrics: [string, string][] // 关键指标
   thesis: string[] // 核心逻辑

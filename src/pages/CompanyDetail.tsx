@@ -260,7 +260,7 @@ export default function CompanyDetail(): JSX.Element {
     scenRows,
     researchAsOf: scenarioAsOf,
     note,
-    companyRating: company.rating,
+    companyRating: company.libraryRating ?? company.rating,
   })
   const modelConflict = scenarioModelConflict({
     bundle: headerBundle,
@@ -305,7 +305,7 @@ export default function CompanyDetail(): JSX.Element {
         theme={company.theme}
         rating={rating}
         note={note}
-        companyRating={company.rating}
+        companyRating={company.libraryRating ?? company.rating}
         ratingTone={tone}
         price={price}
         currency={quoteCurrency || company.marketRefresh?.currency}

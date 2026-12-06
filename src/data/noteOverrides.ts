@@ -41,6 +41,17 @@ export function noteOverrideFor(market: string, code: string): NoteOverride | un
   return doc.items[`${market}:${code}`]
 }
 
+/**
+ * 公司库合并的最后一步（companyCore.resolveMarket）：专题笔记有评级的公司把 rating 换成笔记评级，原评级留在 libraryRating。
+ * 列表、筛选、公司页、company-refs.json（服务端提醒）与 data/list 载荷都经这里，同一口径。
+ * 笔记评级只指 H 股 / ADS 的 A 股（rating 为 null）不改。幂等。
+ */
+export function applyNoteRating<T extends { market: string; code: string; rating: string; libraryRating?: string }>(company: T): T {
+  const o = noteOverrideFor(company.market, company.code)
+  if (!o?.rating || company.rating === o.rating) return company
+  return { ...company, rating: o.rating, libraryRating: company.libraryRating ?? company.rating }
+}
+
 export function noteOverrideKeys(): string[] {
   return Object.keys(doc.items)
 }
