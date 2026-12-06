@@ -1,0 +1,2484 @@
+{
+ "asOf": "2026-12-06",
+ "ledger": "L-142",
+ "guardrailPp": 1,
+ "counts": {
+  "rows": 157,
+  "scorable": 103,
+  "pass": 59,
+  "guard": 31,
+  "fail": 13,
+  "unscorable": 54,
+  "passMoreAndShallower": 35,
+  "passSlightlyLessButShallower": 21,
+  "passDeeperButMore": 3
+ },
+ "candidates": [
+  {
+   "study": "L-100",
+   "key": "C1",
+   "label": "C1 A/H 篮子级轮动（HSAHP 分位信号）",
+   "market": "multi",
+   "window": [
+    "2008-01",
+    "2026-10"
+   ],
+   "cagr": 4.14,
+   "mdd": -61.09,
+   "hold": {
+    "label": "H 篮子（恒生 AH 股 H 指数）",
+    "cagr": 3.08,
+    "mdd": -60.59
+   },
+   "dR": 1.06,
+   "dD": 0.5,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -61.09,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-100",
+   "key": "C2",
+   "label": "C2 公司级 AH 精明指数（HSCAHSI）",
+   "market": "multi",
+   "window": [
+    "2013-08",
+    "2026-10"
+   ],
+   "cagr": 10.37,
+   "mdd": -37.78,
+   "hold": {
+    "label": "A 篮子（AH 股 A 指数）",
+    "cagr": 9.75,
+    "mdd": -35.45
+   },
+   "dR": 0.62,
+   "dD": 2.33,
+   "status": "fail",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-096",
+   "key": "C1",
+   "label": "C1 五月卖出：5–10 月只拿一半",
+   "market": "cn",
+   "window": [
+    "2005-01-04",
+    "2026-11-27"
+   ],
+   "cagr": 9.76,
+   "mdd": -55.24,
+   "hold": {
+    "label": "一直持有沪深 300 全收益",
+    "cagr": 8.62,
+    "mdd": -72.04
+   },
+   "dR": 1.14,
+   "dD": -16.8,
+   "status": "pass",
+   "verdict": "历史未证伪",
+   "worstDd2008": -55.24,
+   "worstDd2008Basis": "crisis"
+  },
+  {
+   "study": "L-096",
+   "key": "C2",
+   "label": "C2 五月卖出加强：5–10 月满仓债/货币",
+   "market": "cn",
+   "window": [
+    "2005-01-04",
+    "2026-11-27"
+   ],
+   "cagr": 11.06,
+   "mdd": -71.85,
+   "hold": {
+    "label": "一直持有沪深 300 全收益",
+    "cagr": 8.62,
+    "mdd": -72.04
+   },
+   "dR": 2.44,
+   "dD": -0.19,
+   "status": "pass",
+   "verdict": "部分成立（历史）",
+   "worstDd2008": -71.85,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-079",
+   "key": "C1",
+   "label": "C1 Sell-in-May 防守型",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-09"
+   ],
+   "cagr": 9.64,
+   "mdd": -19.17,
+   "hold": {
+    "label": "持有标普 500（总回报）",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -1.57,
+   "dD": -31.14,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -19.17,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-079",
+   "key": "C2",
+   "label": "C2 Sell-in-May 进攻型",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-09"
+   ],
+   "cagr": 10.74,
+   "mdd": -24.23,
+   "hold": {
+    "label": "持有标普 500（总回报）",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -0.47,
+   "dD": -26.08,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -24.23,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-089",
+   "key": "C1",
+   "label": "C1 Canary TAA 防守型",
+   "market": "us",
+   "window": [
+    "1995-06",
+    "2026-09"
+   ],
+   "cagr": 9.28,
+   "mdd": -11.29,
+   "hold": {
+    "label": "持有标普 500（总回报）",
+    "cagr": 10.94,
+    "mdd": -50.31
+   },
+   "dR": -1.66,
+   "dD": -39.02,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -7.48,
+   "worstDd2008Basis": "crisis"
+  },
+  {
+   "study": "L-089",
+   "key": "C2",
+   "label": "C2 Canary TAA 进攻型",
+   "market": "us",
+   "window": [
+    "1995-06",
+    "2026-09"
+   ],
+   "cagr": 11.51,
+   "mdd": -30.33,
+   "hold": {
+    "label": "持有标普 500（总回报）",
+    "cagr": 10.94,
+    "mdd": -50.31
+   },
+   "dR": 0.57,
+   "dD": -19.98,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -23.62,
+   "worstDd2008Basis": "crisis"
+  },
+  {
+   "study": "L-093",
+   "key": "C1",
+   "label": "C1 双低转债策略（低价 + 低溢价）",
+   "market": "cn",
+   "window": [
+    "2018-01-02",
+    "2026-11-27"
+   ],
+   "cagr": 12.4,
+   "mdd": -22.53,
+   "hold": {
+    "label": "持有中证转债指数",
+    "cagr": 4.78,
+    "mdd": -21.85
+   },
+   "dR": 7.62,
+   "dD": 0.68,
+   "status": "pass",
+   "verdict": "部分成立（历史）"
+  },
+  {
+   "study": "L-093",
+   "key": "C2",
+   "label": "C2 双低转债策略（大池子宽松版）",
+   "market": "cn",
+   "window": [
+    "2018-01-02",
+    "2026-11-27"
+   ],
+   "cagr": 10.66,
+   "mdd": -21.6,
+   "hold": {
+    "label": "持有中证转债指数",
+    "cagr": 4.78,
+    "mdd": -21.85
+   },
+   "dR": 5.88,
+   "dD": -0.25,
+   "status": "pass",
+   "verdict": "部分成立（历史）"
+  },
+  {
+   "study": "L-101",
+   "key": "C1",
+   "label": "C1：70% 沪深 300 + 30% 商品趋势多空",
+   "market": "cn",
+   "window": [
+    "2005-07",
+    "2026-11-27"
+   ],
+   "cagr": 8.42,
+   "mdd": -55.39,
+   "hold": {
+    "label": "一直持有沪深 300 全收益",
+    "cagr": 9.49,
+    "mdd": -72.04
+   },
+   "dR": -1.07,
+   "dD": -16.65,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -55.39,
+   "worstDd2008Basis": "crisis"
+  },
+  {
+   "study": "L-101",
+   "key": "C2",
+   "label": "C2：70% 沪深 300 + 30% 商品趋势只做多",
+   "market": "cn",
+   "window": [
+    "2005-07",
+    "2026-11-27"
+   ],
+   "cagr": 9.12,
+   "mdd": -58.46,
+   "hold": {
+    "label": "一直持有沪深 300 全收益",
+    "cagr": 9.49,
+    "mdd": -72.04
+   },
+   "dR": -0.37,
+   "dD": -13.58,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -58.46,
+   "worstDd2008Basis": "crisis"
+  },
+  {
+   "study": "L-103",
+   "key": "C1",
+   "label": "C1：股 60 / 国债 25 / 黄金 15",
+   "market": "cn",
+   "window": [
+    "2005-01",
+    "2026-11-27"
+   ],
+   "cagr": 8.5,
+   "mdd": -52.19,
+   "hold": {
+    "label": "一直持有沪深 300（含分红）",
+    "cagr": 8.62,
+    "mdd": -72.04
+   },
+   "dR": -0.12,
+   "dD": -19.85,
+   "status": "pass",
+   "verdict": "部分成立（历史）",
+   "worstDd2008": -51.57,
+   "worstDd2008Basis": "crisis"
+  },
+  {
+   "study": "L-103",
+   "key": "C2",
+   "label": "C2：股债金现金各 25%（永久组合）",
+   "market": "cn",
+   "window": [
+    "2005-01",
+    "2026-11-27"
+   ],
+   "cagr": 6.94,
+   "mdd": -27.65,
+   "hold": {
+    "label": "一直持有沪深 300（含分红）",
+    "cagr": 8.62,
+    "mdd": -72.04
+   },
+   "dR": -1.68,
+   "dD": -44.39,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -24.96,
+   "worstDd2008Basis": "crisis"
+  },
+  {
+   "study": "L-137",
+   "key": "C1",
+   "label": "C1 模型偏离最低 20 只（cbond）",
+   "market": "cn",
+   "window": [
+    "2018-01-02",
+    "2026-11-27"
+   ],
+   "cagr": 11.48,
+   "mdd": -28.99,
+   "hold": {
+    "label": "持有中证转债",
+    "cagr": 4.78,
+    "mdd": -21.85
+   },
+   "dR": 6.7,
+   "dD": 7.14,
+   "status": "fail",
+   "verdict": "超预算探索（门槛读数不通过）"
+  },
+  {
+   "study": "L-137",
+   "key": "C2",
+   "label": "C2 70% 沪深 300 + 30% 商品 carry 多空（期货）",
+   "market": "cn",
+   "window": [
+    "2010-08-31",
+    "2026-11-27"
+   ],
+   "cagr": 5.86,
+   "mdd": -27.44,
+   "hold": {
+    "label": "持有沪深 300",
+    "cagr": 4.34,
+    "mdd": -39.78
+   },
+   "dR": 1.52,
+   "dD": -12.34,
+   "status": "pass",
+   "verdict": "部分成立（历史）"
+  },
+  {
+   "study": "L-135",
+   "key": "C1",
+   "label": "C1 RSRS（光大 2019 跟踪口径）",
+   "market": "cn",
+   "window": [
+    "2008-01-02",
+    "2026-12-04"
+   ],
+   "cagr": 8.46,
+   "mdd": -43.89,
+   "hold": {
+    "label": "一直持有沪深 300 全收益",
+    "cagr": 0.52,
+    "mdd": -71.33
+   },
+   "dR": 7.94,
+   "dD": -27.44,
+   "status": "pass",
+   "verdict": "部分成立（历史）",
+   "worstDd2008": -43.89,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-135",
+   "key": "C2",
+   "label": "C2 52 周高点锚定（Li & Yu 2012）",
+   "market": "cn",
+   "window": [
+    "2008-01-02",
+    "2026-12-04"
+   ],
+   "cagr": 2.47,
+   "mdd": -47.66,
+   "hold": {
+    "label": "一直持有沪深 300 全收益",
+    "cagr": 0.52,
+    "mdd": -71.33
+   },
+   "dR": 1.95,
+   "dD": -23.67,
+   "status": "pass",
+   "verdict": "部分成立（历史）",
+   "worstDd2008": -47.66,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-102",
+   "key": "C1",
+   "label": "C1 CN/US 动态配置防守型",
+   "market": "multi",
+   "window": [
+    "2007-04",
+    "2026-10"
+   ],
+   "cagr": 7.17,
+   "mdd": -56.37,
+   "hold": {
+    "label": "50% A 股 + 50% 美股（B）",
+    "cagr": 7.2,
+    "mdd": -57.91
+   },
+   "dR": -0.03,
+   "dD": -1.54,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -56.37,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-102",
+   "key": "C2",
+   "label": "C2 CN/US 动态配置进攻型",
+   "market": "multi",
+   "window": [
+    "2007-04",
+    "2026-10"
+   ],
+   "cagr": 8.12,
+   "mdd": -63.63,
+   "hold": {
+    "label": "50% A 股 + 50% 美股（B）",
+    "cagr": 7.2,
+    "mdd": -57.91
+   },
+   "dR": 0.92,
+   "dD": 5.72,
+   "status": "fail",
+   "verdict": "不通过",
+   "worstDd2008": -63.63,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-106",
+   "key": "C1",
+   "label": "C1 跨市场组合防守型",
+   "market": "multi",
+   "window": [
+    "2014-12",
+    "2026-10"
+   ],
+   "cagr": 9.92,
+   "mdd": -19.59,
+   "hold": {
+    "label": "三指数等权（B）",
+    "cagr": 7.68,
+    "mdd": -23.59
+   },
+   "dR": 2.24,
+   "dD": -4.0,
+   "status": "pass",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-106",
+   "key": "C2",
+   "label": "C2 跨市场组合进攻型",
+   "market": "multi",
+   "window": [
+    "2014-12",
+    "2026-10"
+   ],
+   "cagr": 9.58,
+   "mdd": -15.06,
+   "hold": {
+    "label": "三指数等权（B）",
+    "cagr": 7.68,
+    "mdd": -23.59
+   },
+   "dR": 1.9,
+   "dD": -8.53,
+   "status": "pass",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-039",
+   "key": "K1",
+   "label": "K1 BTC 单币择时（200日均线信号）",
+   "market": "crypto",
+   "window": [
+    "2012-03-05",
+    "2018-01-01"
+   ],
+   "cagr": 286.71,
+   "mdd": -72.62,
+   "hold": {
+    "label": "持有 BTC（M）",
+    "cagr": 264.22,
+    "mdd": -81.56
+   },
+   "dR": 22.49,
+   "dD": -8.94,
+   "status": "pass",
+   "verdict": "旧史不通过"
+  },
+  {
+   "study": "L-085",
+   "key": "C1",
+   "label": "C1 股债相关度择期（非股部分选债）",
+   "market": "us",
+   "window": [
+    "1987-01",
+    "2026-05"
+   ],
+   "cagr": 10.81,
+   "mdd": -19.22,
+   "hold": {
+    "label": "持有标普 500（总回报）",
+    "cagr": 11.41,
+    "mdd": -50.31
+   },
+   "dR": -0.6,
+   "dD": -31.09,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -19.22,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-085",
+   "key": "C2",
+   "label": "C2 通胀择期（CPI ≤3% → 债，否则期货+金）",
+   "market": "us",
+   "window": [
+    "1987-01",
+    "2026-05"
+   ],
+   "cagr": 11.01,
+   "mdd": -19.22,
+   "hold": {
+    "label": "持有标普 500（总回报）",
+    "cagr": 11.41,
+    "mdd": -50.31
+   },
+   "dR": -0.4,
+   "dD": -31.09,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -19.22,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-026",
+   "key": "P2",
+   "label": "P2 低波十行业 30% 防守倾斜",
+   "market": "us",
+   "window": [
+    "",
+    ""
+   ],
+   "cagr": 11.67,
+   "mdd": -46.54,
+   "hold": {
+    "label": "市场组合（Ken French）",
+    "cagr": 11.45,
+    "mdd": -49.63
+   },
+   "dR": 0.23,
+   "dD": -3.09,
+   "status": "pass",
+   "verdict": "已采纳（pick=P2）",
+   "worstDd2008": -46.54,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-076",
+   "key": "C1",
+   "label": "C1 全市场董监高净买入广度",
+   "market": "cn",
+   "window": [
+    "2009-06-02",
+    "2023-10-31"
+   ],
+   "cagr": 2.83,
+   "mdd": -36.13,
+   "hold": {
+    "label": "一直持有沪深 300（全收益）",
+    "cagr": 3.43,
+    "mdd": -46.13
+   },
+   "dR": -0.6,
+   "dD": -9.99,
+   "status": "pass",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-076",
+   "key": "C2",
+   "label": "C2 高管聚集买入浪潮",
+   "market": "cn",
+   "window": [
+    "2009-06-02",
+    "2023-10-31"
+   ],
+   "cagr": 2.51,
+   "mdd": -41.24,
+   "hold": {
+    "label": "一直持有沪深 300（全收益）",
+    "cagr": 3.43,
+    "mdd": -46.13
+   },
+   "dR": -0.92,
+   "dD": -4.89,
+   "status": "pass",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-075",
+   "key": "C1",
+   "label": "C1 分工合成（任一报警即半仓）",
+   "market": "cn",
+   "window": [
+    "2006-02-06",
+    "2023-10-31"
+   ],
+   "cagr": 7.26,
+   "mdd": -54.05,
+   "hold": {
+    "label": "一直持有沪深 300（b100）",
+    "cagr": 9.74,
+    "mdd": -72.04
+   },
+   "dR": -2.48,
+   "dD": -17.99,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -54.05,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-075",
+   "key": "C2",
+   "label": "C2 投票计数（每响一个减 25%）",
+   "market": "cn",
+   "window": [
+    "2006-02-06",
+    "2023-10-31"
+   ],
+   "cagr": 8.28,
+   "mdd": -57.22,
+   "hold": {
+    "label": "一直持有沪深 300（b100）",
+    "cagr": 9.74,
+    "mdd": -72.04
+   },
+   "dR": -1.46,
+   "dD": -14.82,
+   "status": "guard",
+   "verdict": "部分成立",
+   "worstDd2008": -57.22,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-072",
+   "key": "C1",
+   "label": "C1 全清满仓",
+   "market": "us",
+   "window": [
+    "1973-03",
+    "2026-10"
+   ],
+   "cagr": 10.55,
+   "mdd": -25.33,
+   "hold": {
+    "label": "持有标普 500（S&P 500）",
+    "cagr": 11.09,
+    "mdd": -48.95
+   },
+   "dR": -0.54,
+   "dD": -23.62,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -25.33,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-072",
+   "key": "C2",
+   "label": "C2 全清满仓 + 双确认减仓",
+   "market": "us",
+   "window": [
+    "1973-03",
+    "2026-10"
+   ],
+   "cagr": 10.25,
+   "mdd": -25.33,
+   "hold": {
+    "label": "持有标普 500（S&P 500）",
+    "cagr": 11.09,
+    "mdd": -48.95
+   },
+   "dR": -0.84,
+   "dD": -23.62,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -25.33,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-073",
+   "key": "C1",
+   "label": "C1 行业轮动改进型",
+   "market": "us",
+   "window": [
+    "1927-07",
+    "2023-10"
+   ],
+   "cagr": 12.77,
+   "mdd": -84.52,
+   "hold": {
+    "label": "市场组合（MKT）",
+    "cagr": 9.83,
+    "mdd": -83.67
+   },
+   "dR": 2.94,
+   "dD": 0.85,
+   "status": "pass",
+   "verdict": "证伪：不通过",
+   "worstDd2008": -84.52,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-073",
+   "key": "C2",
+   "label": "C2 行业轮动保守型",
+   "market": "us",
+   "window": [
+    "1927-07",
+    "2023-10"
+   ],
+   "cagr": 10.13,
+   "mdd": -73.92,
+   "hold": {
+    "label": "市场组合（MKT）",
+    "cagr": 9.83,
+    "mdd": -83.67
+   },
+   "dR": 0.3,
+   "dD": -9.75,
+   "status": "pass",
+   "verdict": "证伪：不通过",
+   "worstDd2008": -73.92,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-105",
+   "key": "C1",
+   "label": "C1 回撤触发减仓（固定阈值）",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-09"
+   ],
+   "cagr": 8.15,
+   "mdd": -20.56,
+   "hold": {
+    "label": "持有标普 500（总回报）",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -3.06,
+   "dD": -29.75,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -20.56,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-105",
+   "key": "C2",
+   "label": "C2 回撤触发减仓（动态阈值）",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-09"
+   ],
+   "cagr": 8.95,
+   "mdd": -18.06,
+   "hold": {
+    "label": "持有标普 500（总回报）",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -2.26,
+   "dD": -32.25,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -18.06,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-136",
+   "key": "C1",
+   "label": "人民币五类资产趋势过滤（GTAA Faber 2007）",
+   "market": "multi",
+   "window": [
+    "2005-10",
+    "2026-10"
+   ],
+   "cagr": 8.07,
+   "mdd": -9.49,
+   "hold": {
+    "label": "等权持有五类资产(B)",
+    "cagr": 7.85,
+    "mdd": -39.95
+   },
+   "dR": 0.22,
+   "dD": -30.46,
+   "status": "pass",
+   "verdict": "历史未证伪（超预算·只按探索）",
+   "worstDd2008": -9.49,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-092",
+   "key": "C1",
+   "label": "A股ETF动量轮动（五类资产，每月择最强）",
+   "market": "cn",
+   "window": [
+    "2006-02-06",
+    "2026-11-27"
+   ],
+   "cagr": 25.7,
+   "mdd": -38.34,
+   "hold": {
+    "label": "沪深300持有(H)",
+    "cagr": 9.03,
+    "mdd": -72.04
+   },
+   "dR": 16.67,
+   "dD": -33.7,
+   "status": "pass",
+   "verdict": "历史未证伪",
+   "worstDd2008": -38.34,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-092",
+   "key": "C2",
+   "label": "A股ETF动量轮动（持前两强各半）",
+   "market": "cn",
+   "window": [
+    "2006-02-06",
+    "2026-11-27"
+   ],
+   "cagr": 15.49,
+   "mdd": -51.3,
+   "hold": {
+    "label": "沪深300持有(H)",
+    "cagr": 9.03,
+    "mdd": -72.04
+   },
+   "dR": 6.46,
+   "dD": -20.74,
+   "status": "pass",
+   "verdict": "部分成立（历史）",
+   "worstDd2008": -51.3,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-081",
+   "key": "C1",
+   "label": "美股因子袖套（动量+价值+低波，月度再平衡）",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2023-10"
+   ],
+   "cagr": 10.16,
+   "mdd": -20.45,
+   "hold": {
+    "label": "标普500持有(H)",
+    "cagr": 10.49,
+    "mdd": -50.31
+   },
+   "dR": -0.33,
+   "dD": -29.86,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -20.45,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-081",
+   "key": "C2",
+   "label": "美股因子袖套（动量+价值+低波+质量，季度再平衡）",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2023-10"
+   ],
+   "cagr": 10.1,
+   "mdd": -20.42,
+   "hold": {
+    "label": "标普500持有(H)",
+    "cagr": 10.49,
+    "mdd": -50.31
+   },
+   "dR": -0.39,
+   "dD": -29.89,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -20.42,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-098",
+   "key": "C1",
+   "label": "港股通高股息全收益H20914（持有，扣0.60%/年）",
+   "market": "hk",
+   "window": [
+    "2014-12",
+    "2026-10"
+   ],
+   "cagr": 11.23,
+   "mdd": -39.62,
+   "hold": {
+    "label": "恒指含息(H)",
+    "cagr": 3.12,
+    "mdd": -47.46
+   },
+   "dR": 8.11,
+   "dD": -7.84,
+   "status": "pass",
+   "verdict": "历史未证伪"
+  },
+  {
+   "study": "L-098",
+   "key": "C2",
+   "label": "恒生高股息率ETF 3110实盘",
+   "market": "hk",
+   "window": [
+    "2014-05",
+    "2026-10"
+   ],
+   "cagr": 8.5,
+   "mdd": -33.05,
+   "hold": {
+    "label": "盈富2800(H2)",
+    "cagr": 3.94,
+    "mdd": -47.12
+   },
+   "dR": 4.56,
+   "dD": -14.07,
+   "status": "pass",
+   "verdict": "历史未证伪"
+  },
+  {
+   "study": "L-058",
+   "key": "C1",
+   "label": "SFC每周淡仓急升→盈富降50%持续8周（D4VW口径）",
+   "market": "hk",
+   "window": [
+    "2014-10-07",
+    "2023-10-31"
+   ],
+   "cagr": 0.23,
+   "mdd": -35.98,
+   "hold": {
+    "label": "同平均仓位恒定Bavg",
+    "cagr": 0.44,
+    "mdd": -42.36
+   },
+   "dR": -0.21,
+   "dD": -6.38,
+   "status": "pass",
+   "verdict": "不通过（预注册等级不稳定→归不通过）"
+  },
+  {
+   "study": "L-083",
+   "key": "C1",
+   "label": "港股趋势择时（恒指10月均线，主口径）",
+   "market": "hk",
+   "window": [
+    "1988-01",
+    "2026-10"
+   ],
+   "cagr": 7.46,
+   "mdd": -39.15,
+   "hold": {
+    "label": "恒指含息持有(H)",
+    "cagr": 9.56,
+    "mdd": -57.48
+   },
+   "dR": -2.1,
+   "dD": -18.33,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -39.15,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-083",
+   "key": "C2",
+   "label": "港股趋势择时（恒指10月均线，含AH溢价辅助）",
+   "market": "hk",
+   "window": [
+    "1988-01",
+    "2026-10"
+   ],
+   "cagr": 6.62,
+   "mdd": -39.06,
+   "hold": {
+    "label": "恒指含息持有(H)",
+    "cagr": 9.56,
+    "mdd": -57.48
+   },
+   "dR": -2.94,
+   "dD": -18.42,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -39.06,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-054",
+   "key": "E1",
+   "label": "高管集体买入事件组合(S20等权)",
+   "market": "cn",
+   "window": [
+    "2010-01",
+    "2023-09"
+   ],
+   "cagr": 7.79,
+   "mdd": -59.99,
+   "hold": {
+    "label": "市场等权(M)",
+    "cagr": 3.16,
+    "mdd": -51.49
+   },
+   "dR": 4.63,
+   "dD": 8.5,
+   "status": "fail",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-054",
+   "key": "E2",
+   "label": "回购完成事件组合(S20等权)",
+   "market": "cn",
+   "window": [
+    "2019-01",
+    "2023-09"
+   ],
+   "cagr": 10.69,
+   "mdd": -27.95,
+   "hold": {
+    "label": "市场等权(M2)",
+    "cagr": 8.61,
+    "mdd": -25.14
+   },
+   "dR": 2.08,
+   "dD": 2.81,
+   "status": "fail",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-130",
+   "key": "C1",
+   "label": "美股晚周期防守（制造业PMI衰退信号降档）",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-09"
+   ],
+   "cagr": 9.7,
+   "mdd": -19.73,
+   "hold": {
+    "label": "标普500持有(H)",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -1.51,
+   "dD": -30.58,
+   "status": "guard",
+   "verdict": "超预算探索（门槛读数不通过）",
+   "worstDd2008": -19.73,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-130",
+   "key": "C2",
+   "label": "美股晚周期防守（制造业PMI+信用利差双信号）",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-09"
+   ],
+   "cagr": 10.32,
+   "mdd": -19.84,
+   "hold": {
+    "label": "标普500持有(H)",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -0.89,
+   "dD": -30.47,
+   "status": "pass",
+   "verdict": "超预算探索（门槛读数不通过）",
+   "worstDd2008": -19.84,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-016",
+   "key": "K1",
+   "label": "晚周期防守变体K1",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-10"
+   ],
+   "cagr": 10.0,
+   "mdd": -29.99,
+   "hold": {
+    "label": "标普500买入持有",
+    "cagr": 11.12,
+    "mdd": -55.25
+   },
+   "dR": -1.12,
+   "dD": -25.26,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -29.99,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-016",
+   "key": "K2",
+   "label": "晚周期防守变体K2",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-10"
+   ],
+   "cagr": 9.91,
+   "mdd": -29.99,
+   "hold": {
+    "label": "标普500买入持有",
+    "cagr": 11.12,
+    "mdd": -55.25
+   },
+   "dR": -1.21,
+   "dD": -25.26,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -29.99,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-016",
+   "key": "K3",
+   "label": "晚周期防守变体K3",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-10"
+   ],
+   "cagr": 10.29,
+   "mdd": -26.79,
+   "hold": {
+    "label": "标普500买入持有",
+    "cagr": 11.12,
+    "mdd": -55.25
+   },
+   "dR": -0.83,
+   "dD": -28.46,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -26.79,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-016",
+   "key": "K4",
+   "label": "晚周期防守变体K4",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-10"
+   ],
+   "cagr": 10.23,
+   "mdd": -29.99,
+   "hold": {
+    "label": "标普500买入持有",
+    "cagr": 11.12,
+    "mdd": -55.25
+   },
+   "dR": -0.89,
+   "dD": -25.26,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -29.99,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-023/L-024/L-025",
+   "key": "W1",
+   "label": "美股晚周期预警W1",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-10"
+   ],
+   "cagr": 10.14,
+   "mdd": -32.98,
+   "hold": {
+    "label": "标普500买入持有",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -1.07,
+   "dD": -17.33,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -32.98,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-023/L-024/L-025",
+   "key": "W2",
+   "label": "美股晚周期预警W2",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-10"
+   ],
+   "cagr": 10.09,
+   "mdd": -32.98,
+   "hold": {
+    "label": "标普500买入持有",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -1.12,
+   "dD": -17.33,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -32.98,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-023/L-024/L-025",
+   "key": "VA",
+   "label": "美股晚周期预警VA",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-10"
+   ],
+   "cagr": 10.22,
+   "mdd": -32.98,
+   "hold": {
+    "label": "标普500买入持有",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -0.99,
+   "dD": -17.33,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -32.98,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-023/L-024/L-025",
+   "key": "VB",
+   "label": "美股晚周期预警VB",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-10"
+   ],
+   "cagr": 10.15,
+   "mdd": -32.98,
+   "hold": {
+    "label": "标普500买入持有",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -1.06,
+   "dD": -17.33,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -32.98,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-053",
+   "key": "C1",
+   "label": "A股红利低波替代（H20269 100%）",
+   "market": "cn",
+   "window": [
+    "2014-01-02",
+    "2023-10-31"
+   ],
+   "cagr": 12.46,
+   "mdd": -42.62,
+   "hold": {
+    "label": "沪深300全收益(B)",
+    "cagr": 6.67,
+    "mdd": -46.16
+   },
+   "dR": 5.79,
+   "dD": -3.54,
+   "status": "pass",
+   "verdict": "不稳定（归不通过）"
+  },
+  {
+   "study": "L-053",
+   "key": "C2",
+   "label": "A股红利低波倾斜30%（70%沪深300+30%H20269）",
+   "market": "cn",
+   "window": [
+    "2014-01-02",
+    "2023-10-31"
+   ],
+   "cagr": 8.53,
+   "mdd": -44.98,
+   "hold": {
+    "label": "沪深300全收益(B)",
+    "cagr": 6.67,
+    "mdd": -46.16
+   },
+   "dR": 1.86,
+   "dD": -1.18,
+   "status": "pass",
+   "verdict": "不稳定（归不通过）"
+  },
+  {
+   "study": "L-055",
+   "key": "C1",
+   "label": "美股管理期货叠加（v2.2×1.3杠杆+时序动量）",
+   "market": "us",
+   "window": [
+    "1987-01",
+    "2026-10"
+   ],
+   "cagr": 13.37,
+   "mdd": -26.6,
+   "hold": {
+    "label": "标普500持有(H)",
+    "cagr": 11.41,
+    "mdd": -50.31
+   },
+   "dR": 1.96,
+   "dD": -23.71,
+   "status": "pass",
+   "verdict": "通过（历史）",
+   "worstDd2008": -26.6,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-082",
+   "key": "C1",
+   "label": "A股货币信用择时C1（M1同比）",
+   "market": "cn",
+   "window": [
+    "2005-02",
+    "2023-10"
+   ],
+   "cagr": 8.02,
+   "mdd": -59.92,
+   "hold": {
+    "label": "沪深300持有(H)",
+    "cagr": 9.19,
+    "mdd": -72.04
+   },
+   "dR": -1.17,
+   "dD": -12.12,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -59.92,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-082",
+   "key": "C2",
+   "label": "A股货币信用择时C2（M1+信贷双信号）",
+   "market": "cn",
+   "window": [
+    "2005-02",
+    "2023-10"
+   ],
+   "cagr": 9.12,
+   "mdd": -72.04,
+   "hold": {
+    "label": "沪深300持有(H)",
+    "cagr": 9.19,
+    "mdd": -72.04
+   },
+   "dR": -0.07,
+   "dD": 0.0,
+   "status": "fail",
+   "verdict": "不通过",
+   "worstDd2008": -72.04,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-029",
+   "key": "PPUT",
+   "label": "美股保护性看跌期权对冲（PPUT指数）",
+   "market": "us",
+   "window": [
+    "1986-07",
+    "2026-10"
+   ],
+   "cagr": 7.11,
+   "mdd": -34.49,
+   "hold": {
+    "label": "标普500持有(H，折算)",
+    "cagr": 9.75,
+    "mdd": -46.34
+   },
+   "dR": -2.64,
+   "dD": -11.85,
+   "status": "guard",
+   "verdict": "部分成立",
+   "worstDd2008": -34.49,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-091",
+   "key": "C1",
+   "label": "美股期权增收C1（卖出备兑看涨）",
+   "market": "us",
+   "window": [
+    "1986-07",
+    "2026-09"
+   ],
+   "cagr": 7.97,
+   "mdd": -19.99,
+   "hold": {
+    "label": "标普500持有(H)",
+    "cagr": 11.06,
+    "mdd": -50.31
+   },
+   "dR": -3.09,
+   "dD": -30.32,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -19.99,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-091",
+   "key": "C2",
+   "label": "美股期权增收C2（卖出现金担保看跌）",
+   "market": "us",
+   "window": [
+    "1986-07",
+    "2026-09"
+   ],
+   "cagr": 9.22,
+   "mdd": -32.87,
+   "hold": {
+    "label": "标普500持有(H)",
+    "cagr": 11.06,
+    "mdd": -50.31
+   },
+   "dR": -1.84,
+   "dD": -17.44,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -32.87,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-080",
+   "key": "C1",
+   "label": "美股期权情绪择时C1（P/C比率信号）",
+   "market": "us",
+   "window": [
+    "1990-02",
+    "2026-09"
+   ],
+   "cagr": 12.2,
+   "mdd": -22.9,
+   "hold": {
+    "label": "标普500持有(H)",
+    "cagr": 11.25,
+    "mdd": -50.31
+   },
+   "dR": 0.95,
+   "dD": -27.41,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -22.9,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-080",
+   "key": "C2",
+   "label": "美股期权情绪择时C2（P/C+波动率综合信号）",
+   "market": "us",
+   "window": [
+    "1990-02",
+    "2026-09"
+   ],
+   "cagr": 11.38,
+   "mdd": -24.35,
+   "hold": {
+    "label": "标普500持有(H)",
+    "cagr": 11.25,
+    "mdd": -50.31
+   },
+   "dR": 0.13,
+   "dD": -25.96,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -24.35,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-133",
+   "key": "C2",
+   "label": "全球期权日历效应C2（10国，全部市场）",
+   "market": "global",
+   "window": [
+    "2001-01",
+    "2026-10"
+   ],
+   "cagr": 11.74,
+   "mdd": -40.48,
+   "hold": {
+    "label": "10国等权持有(H)",
+    "cagr": 13.6,
+    "mdd": -57.96
+   },
+   "dR": -1.86,
+   "dD": -17.48,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -40.48,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-090",
+   "key": "C1",
+   "label": "C1 组合预测档位微调",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-01"
+   ],
+   "cagr": 9.5,
+   "mdd": -18.79,
+   "hold": {
+    "label": "S&P 500 持有",
+    "cagr": 11.15,
+    "mdd": -50.31
+   },
+   "dR": -1.65,
+   "dD": -31.53,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -18.79,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-090",
+   "key": "C2",
+   "label": "C2 组合预测档位微调",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-01"
+   ],
+   "cagr": 10.79,
+   "mdd": -23.67,
+   "hold": {
+    "label": "S&P 500 持有",
+    "cagr": 11.15,
+    "mdd": -50.31
+   },
+   "dR": -0.37,
+   "dD": -26.64,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -23.67,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-099",
+   "key": "C1",
+   "label": "C1 美元同构池：SPY / QQQ / EFA / GLD，IEF 兜底",
+   "market": "multi",
+   "window": [
+    "2006-02-01",
+    "2026-11-27"
+   ],
+   "cagr": 7.7,
+   "mdd": -29.96,
+   "hold": {
+    "label": "持有（H，对应池子平均）",
+    "cagr": 10.72,
+    "mdd": -55.19
+   },
+   "dR": -3.02,
+   "dD": -25.23,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -29.96,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-099",
+   "key": "C2",
+   "label": "C2 A 股机械选池：上证 50 / 恒生 / 黄金，国债兜底",
+   "market": "multi",
+   "window": [
+    "2006-02-06",
+    "2026-11-27"
+   ],
+   "cagr": 9.71,
+   "mdd": -39.56,
+   "hold": {
+    "label": "持有（H，对应池子平均）",
+    "cagr": 9.03,
+    "mdd": -72.04
+   },
+   "dR": 0.68,
+   "dD": -32.48,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -39.56,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-034",
+   "key": "C1",
+   "label": "C1 跨国动量",
+   "market": "global",
+   "window": [
+    "1978-01",
+    "2025-12"
+   ],
+   "cagr": 12.5,
+   "mdd": -53.88,
+   "hold": {
+    "label": "14 国等权持有 (bench)",
+    "cagr": 12.12,
+    "mdd": -54.2
+   },
+   "dR": 0.38,
+   "dD": -0.31,
+   "status": "pass",
+   "verdict": "?",
+   "worstDd2008": -53.88,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-034",
+   "key": "C2",
+   "label": "C2 跨国动量",
+   "market": "global",
+   "window": [
+    "1978-01",
+    "2025-12"
+   ],
+   "cagr": 12.45,
+   "mdd": -58.41,
+   "hold": {
+    "label": "14 国等权持有 (bench)",
+    "cagr": 11.7,
+    "mdd": -57.48
+   },
+   "dR": 0.75,
+   "dD": 0.93,
+   "status": "fail",
+   "verdict": "?",
+   "worstDd2008": -58.41,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-037",
+   "key": "S1",
+   "label": "S1 板块轮动",
+   "market": "us",
+   "window": [
+    "1927-07",
+    "2026-10"
+   ],
+   "cagr": 12.96,
+   "mdd": -76.5,
+   "hold": {
+    "label": "市场大盘 (mkt)",
+    "cagr": 10.23,
+    "mdd": -83.67
+   },
+   "dR": 2.73,
+   "dD": -7.17,
+   "status": "pass",
+   "verdict": "通过",
+   "worstDd2008": -76.5,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-037",
+   "key": "S2",
+   "label": "S2 板块轮动",
+   "market": "us",
+   "window": [
+    "1927-07",
+    "2026-10"
+   ],
+   "cagr": 13.44,
+   "mdd": -75.68,
+   "hold": {
+    "label": "市场大盘 (mkt)",
+    "cagr": 10.23,
+    "mdd": -83.67
+   },
+   "dR": 3.21,
+   "dD": -7.98,
+   "status": "pass",
+   "verdict": "通过",
+   "worstDd2008": -75.68,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-104",
+   "key": "C1",
+   "label": "C1 五月卖出半仓（20 市场等权）",
+   "market": "global",
+   "window": [
+    "2001-01",
+    "2026-10"
+   ],
+   "cagr": 9.74,
+   "mdd": -43.76,
+   "hold": {
+    "label": "一直持有 20 市场等权 (H)",
+    "cagr": 9.17,
+    "mdd": -60.48
+   },
+   "dR": 0.57,
+   "dD": -16.72,
+   "status": "pass",
+   "verdict": "部分成立（历史）",
+   "worstDd2008": -43.76,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-097",
+   "key": "C1",
+   "label": "C1 情绪档位微调",
+   "market": "us",
+   "window": [
+    "1975-08",
+    "2026-02"
+   ],
+   "cagr": 10.52,
+   "mdd": -20.06,
+   "hold": {
+    "label": "S&P 500 持有 (H)",
+    "cagr": 12.14,
+    "mdd": -50.31
+   },
+   "dR": -1.62,
+   "dD": -30.26,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -20.06,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-097",
+   "key": "C2",
+   "label": "C2 情绪档位微调",
+   "market": "us",
+   "window": [
+    "1975-08",
+    "2026-02"
+   ],
+   "cagr": 10.57,
+   "mdd": -20.06,
+   "hold": {
+    "label": "S&P 500 持有 (H)",
+    "cagr": 12.14,
+    "mdd": -50.31
+   },
+   "dR": -1.57,
+   "dD": -30.26,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -20.06,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-078",
+   "key": "R2",
+   "label": "R2 综合策略优化第二轮",
+   "market": "us",
+   "window": [
+    "1987-01",
+    "2026-05"
+   ],
+   "cagr": 12.4,
+   "mdd": -20.55,
+   "hold": {
+    "label": "S&P 500 持有 (H)",
+    "cagr": 11.41,
+    "mdd": -50.31
+   },
+   "dR": 0.99,
+   "dD": -29.76,
+   "status": "pass",
+   "verdict": "历史未证伪",
+   "worstDd2008": -20.55,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-078",
+   "key": "R1",
+   "label": "R1 综合策略优化第二轮",
+   "market": "us",
+   "window": [
+    "1987-01",
+    "2026-05"
+   ],
+   "cagr": 11.25,
+   "mdd": -20.99,
+   "hold": {
+    "label": "S&P 500 持有 (H)",
+    "cagr": 11.41,
+    "mdd": -50.31
+   },
+   "dR": -0.16,
+   "dD": -29.32,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -20.99,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-077",
+   "key": "K1",
+   "label": "K1 综合策略第一轮优化",
+   "market": "us",
+   "window": [
+    "1987-01",
+    "2026-05"
+   ],
+   "cagr": 12.1,
+   "mdd": -21.77,
+   "hold": {
+    "label": "S&P 500 持有 (H)",
+    "cagr": 11.41,
+    "mdd": -50.31
+   },
+   "dR": 0.69,
+   "dD": -28.54,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -21.77,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-077",
+   "key": "K2",
+   "label": "K2 综合策略第一轮优化",
+   "market": "us",
+   "window": [
+    "1987-01",
+    "2026-05"
+   ],
+   "cagr": 13.3,
+   "mdd": -22.26,
+   "hold": {
+    "label": "S&P 500 持有 (H)",
+    "cagr": 11.41,
+    "mdd": -50.31
+   },
+   "dR": 1.89,
+   "dD": -28.05,
+   "status": "pass",
+   "verdict": "不通过",
+   "worstDd2008": -22.26,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-052",
+   "key": "C1a",
+   "label": "C1a 主题 PE 低估倾斜",
+   "market": "cn",
+   "window": [
+    "2015-01-01",
+    "2023-10-31"
+   ],
+   "cagr": 1.03,
+   "mdd": -51.97,
+   "hold": {
+    "label": "B0 满仓对照",
+    "cagr": 3.12,
+    "mdd": -47.05
+   },
+   "dR": -2.09,
+   "dD": 4.92,
+   "status": "fail",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-052",
+   "key": "C1b",
+   "label": "C1b 主题 PE 低估倾斜",
+   "market": "cn",
+   "window": [
+    "2015-01-01",
+    "2023-10-31"
+   ],
+   "cagr": -2.76,
+   "mdd": -60.27,
+   "hold": {
+    "label": "B0 满仓对照",
+    "cagr": 3.12,
+    "mdd": -47.05
+   },
+   "dR": -5.88,
+   "dD": 13.22,
+   "status": "fail",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-117",
+   "key": "C1",
+   "label": "C1 三地分仓位",
+   "market": "multi",
+   "window": [
+    "2007-04",
+    "2026-10"
+   ],
+   "cagr": 6.81,
+   "mdd": -45.25,
+   "hold": {
+    "label": "被动三地组合 (B)",
+    "cagr": 6.64,
+    "mdd": -58.2
+   },
+   "dR": 0.17,
+   "dD": -12.95,
+   "status": "pass",
+   "verdict": "历史未证伪",
+   "worstDd2008": -45.25,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-117",
+   "key": "C2",
+   "label": "C2 三地分仓位",
+   "market": "multi",
+   "window": [
+    "2007-04",
+    "2026-10"
+   ],
+   "cagr": 6.32,
+   "mdd": -57.98,
+   "hold": {
+    "label": "被动三地组合 (B)",
+    "cagr": 6.64,
+    "mdd": -58.2
+   },
+   "dR": -0.32,
+   "dD": -0.22,
+   "status": "fail",
+   "verdict": "不通过",
+   "worstDd2008": -57.98,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-115",
+   "key": "C1",
+   "label": "C1 宏观档位缓冲带",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-09"
+   ],
+   "cagr": 9.89,
+   "mdd": -24.57,
+   "hold": {
+    "label": "S&P 500 持有 (H)",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -1.32,
+   "dD": -25.74,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -24.57,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-115",
+   "key": "K1",
+   "label": "K1 宏观档位缓冲带",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-09"
+   ],
+   "cagr": 10.0,
+   "mdd": -20.1,
+   "hold": {
+    "label": "S&P 500 持有 (H)",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -1.21,
+   "dD": -30.21,
+   "status": "guard",
+   "verdict": "不通过",
+   "worstDd2008": -20.1,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-131",
+   "key": "C1",
+   "label": "C1 BTC · GHM 动态快慢趋势",
+   "market": "crypto",
+   "window": [
+    "2012-09-01",
+    "2026-11-26"
+   ],
+   "cagr": 90.07,
+   "mdd": -80.57,
+   "hold": {
+    "label": "BTC 持有 (hold)",
+    "cagr": 84.48,
+    "mdd": -84.86
+   },
+   "dR": 5.59,
+   "dD": -4.29,
+   "status": "pass",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-131",
+   "key": "C2",
+   "label": "C2 ETH · GHM 动态快慢趋势",
+   "market": "crypto",
+   "window": [
+    "2016-09-01",
+    "2026-11-26"
+   ],
+   "cagr": 62.15,
+   "mdd": -85.53,
+   "hold": {
+    "label": "ETH 持有 (hold)",
+    "cagr": 61.97,
+    "mdd": -94.0
+   },
+   "dR": 0.18,
+   "dD": -8.47,
+   "status": "pass",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-036",
+   "key": "T1",
+   "label": "T1 趋势+动量多资产轮动",
+   "market": "multi",
+   "window": [
+    "1991-11",
+    "2023-10"
+   ],
+   "cagr": 12.31,
+   "mdd": -23.33,
+   "hold": {
+    "label": "多资产等权 (bench)",
+    "cagr": 9.66,
+    "mdd": -26.11
+   },
+   "dR": 2.65,
+   "dD": -2.78,
+   "status": "pass",
+   "verdict": "不稳定",
+   "worstDd2008": -23.33,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-036",
+   "key": "T2",
+   "label": "T2 趋势+动量多资产轮动",
+   "market": "multi",
+   "window": [
+    "1991-11",
+    "2023-10"
+   ],
+   "cagr": 9.34,
+   "mdd": -12.72,
+   "hold": {
+    "label": "多资产等权 (bench)",
+    "cagr": 9.66,
+    "mdd": -26.11
+   },
+   "dR": -0.32,
+   "dD": -13.39,
+   "status": "pass",
+   "verdict": "不稳定",
+   "worstDd2008": -12.72,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-088",
+   "key": "C1",
+   "label": "C1 进攻型趋势A股",
+   "market": "cn",
+   "window": [
+    "2011-01",
+    "2026-11"
+   ],
+   "cagr": 6.21,
+   "mdd": -45.69,
+   "hold": {
+    "label": "创业板持有 (holdCyb)",
+    "cagr": 5.66,
+    "mdd": -69.23
+   },
+   "dR": 0.55,
+   "dD": -23.54,
+   "status": "pass",
+   "verdict": "部分成立（历史）"
+  },
+  {
+   "study": "L-088",
+   "key": "C2",
+   "label": "C2 进攻型趋势A股",
+   "market": "cn",
+   "window": [
+    "2011-01",
+    "2026-11"
+   ],
+   "cagr": 1.94,
+   "mdd": -27.27,
+   "hold": {
+    "label": "沪深 300 持有 (H)",
+    "cagr": 3.95,
+    "mdd": -46.06
+   },
+   "dR": -2.01,
+   "dD": -18.79,
+   "status": "guard",
+   "verdict": "不通过"
+  },
+  {
+   "study": "L-132",
+   "key": "C1",
+   "label": "C1 波动/防守资产族前沿",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-09"
+   ],
+   "cagr": 9.16,
+   "mdd": -20.0,
+   "hold": {
+    "label": "S&P 500 持有 (H)",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -2.05,
+   "dD": -30.31,
+   "status": "guard",
+   "verdict": "探索（超预算，不判等级）",
+   "worstDd2008": -20.0,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-132",
+   "key": "C2",
+   "label": "C2 波动/防守资产族前沿",
+   "market": "us",
+   "window": [
+    "1973-02",
+    "2026-09"
+   ],
+   "cagr": 10.12,
+   "mdd": -14.86,
+   "hold": {
+    "label": "S&P 500 持有 (H)",
+    "cagr": 11.21,
+    "mdd": -50.31
+   },
+   "dR": -1.09,
+   "dD": -35.45,
+   "status": "guard",
+   "verdict": "探索（超预算，不判等级）",
+   "worstDd2008": -14.86,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "L-007",
+   "key": "v22",
+   "label": "宏观攻守 v2.2（现行）",
+   "market": "us",
+   "window": [
+    "1973",
+    "2026"
+   ],
+   "cagr": 10.3,
+   "mdd": -33.0,
+   "hold": {
+    "label": "标普500",
+    "cagr": 11.1,
+    "mdd": -55.3
+   },
+   "dR": -0.8,
+   "dD": -22.3,
+   "status": "pass",
+   "verdict": "现行规则",
+   "worstDd2008": -33.0,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "SPEC-CAP80",
+   "key": "cap80",
+   "label": "v2.2 + 80% 上限",
+   "market": "us",
+   "window": [
+    "1973",
+    "2026"
+   ],
+   "cagr": 9.2,
+   "mdd": -27.0,
+   "hold": {
+    "label": "标普500",
+    "cagr": 11.1,
+    "mdd": -55.3
+   },
+   "dR": -1.9,
+   "dD": -28.3,
+   "status": "guard",
+   "verdict": "已写进说明书",
+   "worstDd2008": -27.0,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "现组合",
+   "key": "real",
+   "label": "现组合（真实价格，事后挑股）",
+   "market": "us",
+   "window": [
+    "2021-09",
+    "2026-12"
+   ],
+   "cagr": 28.3,
+   "mdd": -43.6,
+   "hold": {
+    "label": "SPY",
+    "cagr": 11.0,
+    "mdd": -24.5
+   },
+   "dR": 17.3,
+   "dD": 19.1,
+   "status": "fail",
+   "verdict": "—",
+   "worstDd2008": -60.0,
+   "worstDd2008Basis": "replay"
+  },
+  {
+   "study": "现组合",
+   "key": "beta",
+   "label": "现组合（纯 β，无选股能力）",
+   "market": "us",
+   "window": [
+    "2001-08",
+    "2026-12"
+   ],
+   "cagr": 11.8,
+   "mdd": -66.4,
+   "hold": {
+    "label": "SPY",
+    "cagr": 9.2,
+    "mdd": -55.2
+   },
+   "dR": 2.6,
+   "dD": 11.2,
+   "status": "fail",
+   "verdict": "—",
+   "worstDd2008": -66.4,
+   "worstDd2008Basis": "window"
+  },
+  {
+   "study": "QQQ",
+   "key": "qqq",
+   "label": "纳指 100 一直持有",
+   "market": "us",
+   "window": [
+    "2000-01",
+    "2026-12"
+   ],
+   "cagr": 8.1,
+   "mdd": -83.0,
+   "hold": {
+    "label": "SPY",
+    "cagr": 8.0,
+    "mdd": -55.2
+   },
+   "dR": 0.1,
+   "dD": 27.8,
+   "status": "fail",
+   "verdict": "—",
+   "worstDd2008": -83.0,
+   "worstDd2008Basis": "window"
+  }
+ ],
+ "owner": {
+  "pricesAsOf": "2026-12-04",
+  "riskyShare": 0.986,
+  "cashWeight": 0.014,
+  "weights": {
+   "CBRS": 0.1512,
+   "AVGO": 0.1388,
+   "RKLB": 0.0945,
+   "JBHT": 0.0941,
+   "BTC-USD": 0.0895,
+   "CB": 0.0614,
+   "AXP": 0.0598,
+   "META": 0.0573,
+   "PANW": 0.057,
+   "PLTR": 0.0543,
+   "INTC": 0.05,
+   "SOFI": 0.0489,
+   "LEN": 0.0292
+  },
+  "real": {
+   "window": [
+    "2021-09",
+    "2026-12-04"
+   ],
+   "portfolio": {
+    "cagr": 28.3,
+    "mdd": -43.6
+   },
+   "spy": {
+    "cagr": 11.0,
+    "mdd": -24.5
+   },
+   "qqq": {
+    "cagr": 11.5,
+    "mdd": -35.1
+   },
+   "dR": 17.3,
+   "dD": 19.1,
+   "status": "fail"
+  },
+  "pureBeta": {
+   "window": [
+    "2001-08",
+    "2026-12-04"
+   ],
+   "portfolio": {
+    "cagr": 11.8,
+    "mdd": -66.4
+   },
+   "spy": {
+    "cagr": 9.2,
+    "mdd": -55.2
+   },
+   "qqq": {
+    "cagr": 12.1,
+    "mdd": -54.3
+   },
+   "dR": 2.6,
+   "dD": 11.2,
+   "status": "fail"
+  },
+  "crises": [
+   {
+    "id": "gfc2008",
+    "label": "2008 金融危机",
+    "start": "2007-10-01",
+    "end": "2009-06-30",
+    "mdd": -59.8,
+    "spy": -55.2,
+    "qqq": -53.4
+   },
+   {
+    "id": "dotcom",
+    "label": "2000-02 科网泡沫",
+    "start": "2000-03-01",
+    "end": "2002-12-31",
+    "mdd": -54.9,
+    "spy": -47.5,
+    "qqq": -83.0
+   },
+   {
+    "id": "covid2020",
+    "label": "2020 疫情",
+    "start": "2020-02-01",
+    "end": "2020-06-30",
+    "mdd": -43.8,
+    "spy": -33.7,
+    "qqq": -28.6
+   },
+   {
+    "id": "hike2022",
+    "label": "2022 加息熊市",
+    "start": "2021-11-01",
+    "end": "2022-12-30",
+    "mdd": -43.4,
+    "spy": -24.5,
+    "qqq": -35.1
+   }
+  ],
+  "simultaneousWorst": -69.1,
+  "sizing": [
+   {
+    "share": 1.0,
+    "dd2008": -60.6,
+    "dd2000": -55.7
+   },
+   {
+    "share": 0.9,
+    "dd2008": -54.6,
+    "dd2000": -50.1
+   },
+   {
+    "share": 0.8,
+    "dd2008": -48.5,
+    "dd2000": -44.5
+   },
+   {
+    "share": 0.7,
+    "dd2008": -42.5,
+    "dd2000": -39.0
+   },
+   {
+    "share": 0.6,
+    "dd2008": -36.4,
+    "dd2000": -33.4
+   },
+   {
+    "share": 0.5,
+    "dd2008": -30.3,
+    "dd2000": -27.8
+   },
+   {
+    "share": 0.4,
+    "dd2008": -24.3,
+    "dd2000": -22.3
+   },
+   {
+    "share": 0.3,
+    "dd2008": -18.2,
+    "dd2000": -16.7
+   }
+  ]
+ }
+}

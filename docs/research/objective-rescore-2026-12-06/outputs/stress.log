@@ -1,0 +1,32 @@
+beta AVGO     vs SMH: 0.95 (4319 days)
+beta CBRS     vs SMH: 1.43 (101 days)
+beta BTC-USD  vs QQQ: 0.72 (3032 days)
+beta RKLB     vs IWM: 1.77 (1473 days)
+beta META     vs QQQ: 1.17 (3617 days)
+beta PANW     vs IGV: 0.99 (3574 days)
+beta PLTR     vs IGV: 1.50 (1512 days)
+beta SOFI     vs XLF: 1.53 (1447 days)
+2008 金融危机                组合(买入持有) MDD  -59.8%  谷底 2009-03-09  | SPY  -55.2%  QQQ  -53.4%
+   来源: {'AVGO': ['proxy'], 'CBRS': ['proxy'], 'BTC-USD': ['proxy'], 'RKLB': ['proxy'], 'META': ['proxy'], 'PANW': ['proxy'], 'PLTR': ['proxy'], 'SOFI': ['proxy']}
+2000-02 科网泡沫             组合(买入持有) MDD  -54.9%  谷底 2001-09-21  | SPY  -47.5%  QQQ  -83.0%
+   来源: {'AVGO': ['proxy', 'qqq'], 'CBRS': ['proxy', 'qqq'], 'BTC-USD': ['proxy'], 'RKLB': ['proxy', 'qqq'], 'META': ['proxy'], 'PANW': ['proxy', 'qqq'], 'PLTR': ['proxy', 'qqq'], 'SOFI': ['proxy']}
+2020 疫情                  组合(买入持有) MDD  -43.8%  谷底 2020-03-18  | SPY  -33.7%  QQQ  -28.6%
+2022 加息熊市                组合(买入持有) MDD  -43.4%  谷底 2022-10-14  | SPY  -24.5%  QQQ  -35.1%
+2008 (β 上限 1.5)          组合(买入持有) MDD  -59.1%  谷底 2009-03-09  | SPY  -55.2%  QQQ  -53.4%
+2000-02 (β 上限 1.5)       组合(买入持有) MDD  -54.2%  谷底 2001-09-21  | SPY  -47.5%  QQQ  -83.0%
+
+每只自己历史上最深回撤（真实数据）:
+  CBRS     w  15.1%  最深  -73.7%
+  AVGO     w  13.9%  最深  -48.3%
+  RKLB     w   9.5%  最深  -83.0%
+  JBHT     w   9.4%  最深  -53.1%
+  BTC-USD  w   8.9%  最深  -83.4%
+  CB       w   6.1%  最深  -52.4%
+  AXP      w   6.0%  最深  -83.9%
+  META     w   5.7%  最深  -76.7%
+  PANW     w   5.7%  最深  -48.0%
+  PLTR     w   5.4%  最深  -84.6%
+  INTC     w   5.0%  最深  -82.2%
+  SOFI     w   4.9%  最深  -83.3%
+  LEN      w   2.9%  最深  -94.3%
+全部同时跌到各自最深: -69.1%

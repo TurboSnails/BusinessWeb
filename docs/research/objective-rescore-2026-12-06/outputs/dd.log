@@ -1,0 +1,57 @@
+total value 98245.28 cash w 0.014
+  CBRS      15.1%
+  AVGO      13.9%
+  RKLB       9.5%
+  JBHT       9.4%
+  BTC-USD    8.9%
+  CB         6.1%
+  AXP        6.0%
+  META       5.7%
+  PANW       5.7%
+  PLTR       5.4%
+  INTC       5.0%
+  SOFI       4.9%
+  LEN        2.9%
+BTC weight 8.9
+
+== 全窗口(RKLB/SOFI 合并后, CBRS 用 SMH 代) 2021-09-01..2026-12-04
+  组合   CAGR   28.3%  MDD  -43.6%  total   270.0%
+  SPY  CAGR   11.0%  MDD  -24.5%  total    72.9%
+  QQQ  CAGR   11.5%  MDD  -35.1%  total    77.4%
+
+== 2022 熊市 2021-11-01..2022-12-30
+  组合   CAGR  -32.4%  MDD  -43.5%  total   -36.5%
+  SPY  CAGR  -13.3%  MDD  -24.5%  total   -15.2%
+  QQQ  CAGR  -27.1%  MDD  -35.1%  total   -30.7%
+
+== 2025 关税急跌 2025-02-01..2025-05-30
+  组合   CAGR    9.1%  MDD  -28.0%  total     2.8%
+  SPY  CAGR   -3.4%  MDD  -18.8%  total    -1.1%
+  QQQ  CAGR    1.1%  MDD  -22.8%  total     0.3%
+
+== 2024-2026 2024-01-02..2026-12-04
+  组合   CAGR   42.1%  MDD  -29.5%  total   179.0%
+  SPY  CAGR   17.2%  MDD  -18.8%  total    59.1%
+  QQQ  CAGR   18.7%  MDD  -22.8%  total    64.9%
+
+不含 CBRS 全窗口 CAGR 31.3% MDD -43.9%
+beta SPY 1.48 QQQ 1.14  ann vol 30.2%
+SPY vol same window 17.3%
+2000-02 SPY MDD -47.5% QQQ MDD -83.0%
+2008 SPY MDD -55.2% QQQ MDD -53.4%
+2020 SPY MDD -33.7% QQQ MDD -28.6%
+
+个股 2021-11..2022-12 最大回撤:
+  AVGO      -35.2%
+  BTC-USD   -76.6%
+  RKLB      -78.1%
+  JBHT      -28.8%
+  CB        -19.1%
+  AXP       -31.5%
+  META      -74.4%
+  PANW      -34.5%
+  PLTR      -77.6%
+  INTC      -54.1%
+  SOFI      -81.5%
+  LEN       -44.4%
+CBRS since IPO MDD -73.7%
