@@ -86,6 +86,22 @@ describe('产业格局', () => {
     }
   })
 
+  it('2026-12-06 刷新的四个产业页都有「研究方法与估值」「验证日历与证伪」两章，并标出资料更新日期', () => {
+    for (const file of ['ev-adas.json', 'robots.json', 'semiconductor.json', 'innovative-drug.json']) {
+      const tree = JSON.parse(readFileSync(resolve('public/industry', file), 'utf8')) as { c: Array<{ t: string; c?: Array<{ t: string }> }> }
+      const chapters = tree.c.map((c) => c.t)
+      expect(chapters, file).toContain('研究方法与估值')
+      expect(chapters, file).toContain('验证日历与证伪')
+      expect(tree.c[0].c?.[0]?.t, file).toBe('资料更新：2026-12-06')
+      const method = JSON.stringify(tree.c.find((c) => c.t === '研究方法与估值'))
+      expect(method, file).toContain('2026-12-04')
+      expect(method, file).toContain('2:1')
+    }
+    const semi = readFileSync(resolve('public/industry', 'semiconductor.json'), 'utf8')
+    expect(semi).toContain('688825')
+    expect(semi).not.toContain('长鑫存储（未上市）')
+  })
+
   it('每个产业的主要章节末尾有「受益公司」，含技术壁垒与技术前景两类', () => {
     for (const file of ['ai-compute', 'robots', 'ev-adas', 'military', 'semiconductor', 'solid-state', 'banks', 'precision-oncology']) {
       const tree = JSON.parse(readFileSync(resolve('public/industry', `${file}.json`), 'utf8'))
