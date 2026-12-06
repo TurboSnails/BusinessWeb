@@ -7,6 +7,50 @@ const moved = (r: RankEntry): string | null => (r.prevTier == null ? null : r.pr
 
 const TIERS: Tier[] = ['base', 'A', 'B', 'C', 'D']
 
+const SCORES = [['回测', 'backtest'], ['逻辑', 'logic'], ['稳健', 'robust'], ['可执行', 'exec']] as const
+const scoreLevel = (v: string): string => (v.startsWith('强') || v === '中强' ? 'hi' : v === '中' ? 'mid' : v === '—' ? 'na' : 'lo')
+
+function RankCard({ r }: { r: RankEntry }): JSX.Element {
+  const isBase = r.tier === 'base'
+  const note = moved(r)
+  return (
+    <li id={`lab-rank-${r.id}`} className={`lab-rank-row lab-card${isBase ? ' is-base' : ''}`} data-testid={`lab-ranking-row-${r.id}`}>
+      <div className="lab-card__head">
+        <div className="lab-card__name">
+          <strong>{r.name}</strong>
+          <span className="lab-th-sub">{r.ledger}{r.bet ? ` · ${BET_INFO[r.bet].label}` : ''}</span>
+        </div>
+        <span className="lab-card__status">{r.status}</span>
+      </div>
+      <div className="lab-card__meta">
+        <span className="lab-card__place" data-testid={`lab-ranking-place-${r.id}`}>
+          <b>{placeText(r)}</b>
+          <span>{r.use}</span>
+        </span>
+        <span className="lab-scores" aria-label="四个维度打分">
+          {SCORES.map(([label, key]) => (
+            <span key={key} className="lab-score" data-level={scoreLevel(r[key])}>{label}<b>{r[key]}</b></span>
+          ))}
+        </span>
+      </div>
+      <dl className="lab-card__body">
+        <div className="lab-card__cell is-obj" data-testid={`lab-ranking-obj-${r.id}`}>
+          <dt>{isBase ? '新目标怎么和它比' : '按新目标'}</dt>
+          <dd>{r.objective}{note ? <span className="lab-card__moved">{note}</span> : null}</dd>
+        </div>
+        <div className="lab-card__cell is-num">
+          <dt>关键数字</dt>
+          <dd>{r.numbers}<span className="lab-th-sub">出处：{r.source}</span></dd>
+        </div>
+        <div className="lab-card__cell is-verdict">
+          <dt>一句话</dt>
+          <dd>{r.verdict}</dd>
+        </div>
+      </dl>
+    </li>
+  )
+}
+
 export default function StrategyRanking(): JSX.Element {
   return (
     <section id="lab-ranking" className="ss-section lab-ranking" aria-labelledby="lab-ranking-title" data-testid="lab-ranking">
@@ -33,37 +77,16 @@ export default function StrategyRanking(): JSX.Element {
       {TIERS.map(tier => {
         const rows = RANKING.filter(r => r.tier === tier)
         return (
-          <div key={tier} data-testid={`lab-ranking-tier-${tier}`}>
-            <h3 className="ss-h3">{TIER_INFO[tier].label}</h3>
-            <p className="ss-p">{TIER_INFO[tier].text}</p>
-            <TableWrap label={`${TIER_INFO[tier].label}的策略`} className="lab-wrap">
-              <table className="cs-table lab-table">
-                <thead>
-                  <tr>
-                    <th scope="col" className="lab-sticky">策略</th>
-                    <th scope="col">市场 · 用在</th>
-                    <th scope="col">状态</th>
-                    <th scope="col">回测</th><th scope="col">逻辑</th><th scope="col">稳健</th><th scope="col">可执行</th>
-                    <th scope="col">按新目标</th>
-                    <th scope="col">关键数字</th>
-                    <th scope="col">一句话</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map(r => (
-                    <tr key={r.id} id={`lab-rank-${r.id}`} className="lab-rank-row" data-testid={`lab-ranking-row-${r.id}`}>
-                      <th scope="row" className="lab-sticky">{r.name}<span className="lab-th-sub">{r.ledger}{r.bet ? ` · ${BET_INFO[r.bet].label}` : ''}</span></th>
-                      <td data-testid={`lab-ranking-place-${r.id}`}>{placeText(r)}<span className="lab-th-sub">{r.use}</span></td>
-                      <td>{r.status}</td>
-                      <td>{r.backtest}</td><td>{r.logic}</td><td>{r.robust}</td><td>{r.exec}</td>
-                      <td data-testid={`lab-ranking-obj-${r.id}`}>{r.objective}{moved(r) ? <span className="lab-th-sub">{moved(r)}</span> : null}</td>
-                      <td>{r.numbers}<span className="lab-th-sub">出处：{r.source}</span></td>
-                      <td>{r.verdict}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </TableWrap>
+          <div key={tier} className="lab-tier" data-tier={tier} data-testid={`lab-ranking-tier-${tier}`}>
+            <h3 className="ss-h3 lab-tier__title">
+              <span className="lab-tier__badge">{TIER_SHORT[tier]}</span>
+              {tier === 'base' ? '一直持有：所有策略的对照' : TIER_INFO[tier].label.replace(/^[A-D] · /, '')}
+              {tier !== 'base' ? <span className="lab-tier__count">{rows.length} 项</span> : null}
+            </h3>
+            <p className="ss-p lab-tier__text">{TIER_INFO[tier].text}</p>
+            <ol className="lab-rank-list" aria-label={`${TIER_INFO[tier].label}的策略`}>
+              {rows.map(r => <RankCard key={r.id} r={r} />)}
+            </ol>
           </div>
         )
       })}

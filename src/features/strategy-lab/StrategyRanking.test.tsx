@@ -12,7 +12,7 @@ describe('策略实验室 · 综合排名', () => {
     render(<StrategyRanking />)
     for (const tier of ['base', 'A', 'B', 'C', 'D'] as const) {
       const block = screen.getByTestId(`lab-ranking-tier-${tier}`)
-      expect(within(block).getAllByRole('row')).toHaveLength(RANKING.filter(r => r.tier === tier).length + 1)
+      expect(within(block).getAllByRole('listitem')).toHaveLength(RANKING.filter(r => r.tier === tier).length)
     }
   })
 

@@ -221,3 +221,78 @@
 
   #lab-crypto-l039 .lab-rule { font-size: 0.7rem; }
 }
+
+/* ── 综合排名 · 分档卡片（2026-12-07 改版，原为 10 列宽表）── */
+.lab-tier { margin-top: 28px; }
+.lab-tier__title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lab-tier__badge {
+  display: inline-grid; place-items: center; min-width: 1.9em; height: 1.9em; padding: 0 6px;
+  border-radius: 8px; font-size: 0.85rem; font-weight: 700;
+  color: var(--accent-ink); background: var(--accent-soft);
+}
+.lab-tier[data-tier='base'] .lab-tier__badge { color: var(--bg-card); background: var(--accent-ink); }
+.lab-tier[data-tier='C'] .lab-tier__badge,
+.lab-tier[data-tier='D'] .lab-tier__badge { color: var(--text-secondary); background: var(--bg-secondary); }
+.lab-tier__count { font-size: 0.8rem; font-weight: 400; color: var(--text-tertiary); }
+.lab-tier__text { margin-top: 0; color: var(--text-secondary); }
+
+.lab-rank-list { list-style: none; margin: 10px 0 18px; padding: 0; display: grid; gap: 12px; }
+.lab-card {
+  padding: 14px 16px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-card);
+}
+.lab-card:target { box-shadow: 0 0 0 2px var(--accent); }
+.lab-card.is-base {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+  border-left: 4px solid var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg-card));
+}
+
+.lab-card__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 6px 12px; }
+.lab-card__name { min-width: 0; flex: 1 1 18rem; }
+.lab-card__name strong { font-size: 1rem; line-height: 1.45; color: var(--text-primary); }
+.lab-card__status {
+  flex: 0 1 auto; max-width: 100%;
+  padding: 2px 10px; border-radius: 999px;
+  font-size: 0.75rem; line-height: 1.5; color: var(--text-secondary);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+.lab-card__meta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  margin-top: 8px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-subtle);
+}
+.lab-card__place { font-size: 0.82rem; color: var(--text-secondary); }
+.lab-card__place b { font-weight: 600; color: var(--text-primary); margin-right: 6px; }
+.lab-scores { display: flex; flex-wrap: wrap; gap: 6px; }
+.lab-score {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  padding: 1px 8px; border-radius: 6px;
+  font-size: 0.74rem; color: var(--text-tertiary); background: var(--bg-secondary);
+}
+.lab-score b { font-weight: 600; color: var(--text-secondary); }
+.lab-score[data-level='hi'] { background: var(--accent-soft); }
+.lab-score[data-level='hi'] b { color: var(--accent-ink); }
+.lab-score[data-level='lo'] { background: var(--accent-warm-soft, var(--bg-secondary)); }
+.lab-score[data-level='lo'] b { color: var(--warm-ink, var(--text-secondary)); }
+
+.lab-card__body { display: grid; gap: 12px 24px; margin: 10px 0 0; }
+@media (min-width: 720px) {
+  .lab-card__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'obj num' 'verdict num';
+    align-items: start;
+  }
+  .lab-card__cell.is-obj { grid-area: obj; }
+  .lab-card__cell.is-num { grid-area: num; padding-left: 20px; border-left: 1px solid var(--border-subtle); }
+  .lab-card__cell.is-verdict { grid-area: verdict; }
+}
+.lab-card__cell dt { margin-bottom: 3px; font-size: 0.74rem; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.02em; }
+.lab-card__cell dd { margin: 0; font-size: 0.86rem; line-height: 1.65; color: var(--text-primary); }
+.lab-card__cell .lab-th-sub { margin-top: 4px; line-height: 1.5; }
+.lab-card__moved {
+  display: inline-block; margin-top: 6px; padding: 0 8px; border-radius: 999px;
+  font-size: 0.72rem; line-height: 1.6; color: var(--accent-ink); background: var(--accent-soft);
+}
