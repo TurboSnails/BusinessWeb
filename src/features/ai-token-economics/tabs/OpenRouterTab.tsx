@@ -4,6 +4,7 @@ import { OPENROUTER, OPENROUTER_META, openRouterMarkers, openRouterShareSeries, 
 import { authorLabel, authorMultiple, authorTokenSeries, byokShare, leaderRuns, originShareSeries, originShares } from '../openrouter'
 import { Kpis, times } from '../parts'
 import { TabLink } from '../nav'
+import { TableWrap } from '../../../components/ui'
 
 const trillion = (v: number) => (v >= 1e12 ? `${(v / 1e12).toFixed(v >= 1e14 ? 0 : v >= 1e13 ? 1 : 2)} 万亿` : `${(v / 1e8).toFixed(0)} 亿`)
 const pct1 = (v: number) => `${v.toFixed(1)}%`
@@ -77,7 +78,7 @@ export default function OpenRouterTab(): JSX.Element {
 
         <details className="ate-sources">
           <summary>每周第一名的轮换（{recent.length} 段）</summary>
-          <div className="ate-table-wrap">
+          <TableWrap label="每周第一名轮换" className="ate-table-wrap">
             <table>
               <caption className="ate-caption">每周第一名的轮换（2025 年起，只列连续领先两周以上的，另有 {blips} 次只领先一周；不含「其他」）</caption>
               <thead><tr><th>开发商</th><th>领先区间</th><th>周数</th><th>最高份额</th></tr></thead>
@@ -85,7 +86,7 @@ export default function OpenRouterTab(): JSX.Element {
                 <tr key={`${r.key}${r.from}`}><th scope="row">{authorLabel(r.key)}</th><td>{r.from} 至 {r.to}</td><td>{r.weeks}</td><td>{pct1(r.peakShare)}</td></tr>
               ))}</tbody>
             </table>
-          </div>
+          </TableWrap>
         </details>
       </section>
 

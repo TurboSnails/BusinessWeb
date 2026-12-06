@@ -228,7 +228,7 @@ function ExposurePanel({
       </div>
 
       <h3>{summary.overlap.keys.length} 套规则两两重叠（前 20% 只数）</h3>
-      <div className="fq-table-scroll">
+      <TableWrap label="规则两两重叠" className="fq-table-scroll">
         <table className="fq-overlap">
           <thead>
             <tr>
@@ -249,7 +249,7 @@ function ExposurePanel({
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
 
       <h3>前 30 名精简名单</h3>
       <TableWrap label="当前规则前 30 名">
@@ -449,8 +449,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
         <EmptyState title="没有符合条件的股票">试试放宽行业、市值档或名单范围，或清空搜索。</EmptyState>
       ) : (
         <>
-          <div className="fq-table-scroll">
-            <TableWrap label="选股结果表">
+          <TableWrap label="选股结果表" className="fq-table-scroll">
               <table className="fq-table">
                 <thead>
                   <tr>
@@ -522,8 +521,7 @@ export function ScreenTab({ data }: { data: ScreenFile }): JSX.Element {
                   })}
                 </tbody>
               </table>
-            </TableWrap>
-          </div>
+          </TableWrap>
           {filtered.length > limit && (
             <button type="button" className="fq-button" onClick={() => setLimit(n => n + PAGE_CHUNK)}>
               显示更多（还有 {filtered.length - limit} 只）

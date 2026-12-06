@@ -1,4 +1,5 @@
 import React from 'react'
+import { TableWrap } from '../../components/ui'
 
 /** 三、实战执行方案 */
 export function ChapterExecution(): JSX.Element {
@@ -121,7 +122,7 @@ export function ChapterExecution(): JSX.Element {
         }}>
           <strong>💡 优化建议：</strong>加入更多维度（涨跌家数比、昨日涨停表现、炸板率、封板成功率），形成<strong>情绪指数</strong>，提高周期判断的稳定性。
         </div>
-        <div style={{ overflowX: 'auto' }}>
+        <TableWrap label="情绪周期指标" className="tp-table">
           <table style={{
             width: '100%',
             borderCollapse: 'collapse',
@@ -173,7 +174,7 @@ export function ChapterExecution(): JSX.Element {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <p style={{ margin: '12px 0 0', fontSize: '0.85rem', color: 'var(--warm-ink)' }}>
           <strong>记住：</strong>冰点/回暖/分歧期是进攻窗口，退潮期再好的标的也别碰！
         </p>
@@ -266,7 +267,7 @@ export function ChapterExecution(): JSX.Element {
         <p style={{ margin: '0 0 16px', fontWeight: '600', color: 'var(--down-ink)' }}>
           将三问转化为可量化的具体指标：
         </p>
-        <div style={{ overflowX: 'auto' }}>
+        <TableWrap label="三问量化指标" className="tp-table">
           <table style={{
             width: '100%',
             borderCollapse: 'collapse',
@@ -294,7 +295,7 @@ export function ChapterExecution(): JSX.Element {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <div style={{
           marginTop: '16px',
           padding: '12px',
@@ -327,7 +328,7 @@ export function ChapterExecution(): JSX.Element {
         <p style={{ margin: '0 0 12px', fontWeight: '600', color: 'var(--warm-ink)', fontSize: '0.95rem' }}>
           当前强调"顶背离预警""放量不涨卖出"，建议更明确区分：
         </p>
-        <div style={{ overflowX: 'auto' }}>
+        <TableWrap label="背离信号识别" className="tp-table">
           <table style={{
             width: '100%',
             borderCollapse: 'collapse',
@@ -374,7 +375,7 @@ export function ChapterExecution(): JSX.Element {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
       </div>
     </div>
 
@@ -382,7 +383,7 @@ export function ChapterExecution(): JSX.Element {
       <h3 style={{ fontSize: '1.2rem', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '16px' }}>
         💰 仓位管理铁律
       </h3>
-      <div style={{ overflowX: 'auto' }}>
+      <TableWrap label="仓位管理铁律" className="tp-table">
         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
           <thead>
             <tr style={{ background: 'var(--bg-secondary)', borderBottom: '2px solid var(--border-subtle)' }}>
@@ -414,7 +415,7 @@ export function ChapterExecution(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <div style={{
         background: 'var(--system-green-light)',
         padding: '16px',

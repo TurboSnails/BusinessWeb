@@ -67,7 +67,7 @@ export default function MultiplesAnalysis({ research, setResearch, inputs, curre
     </div>
     {basisChanged && <label className="cv-method-toggle cv-warning"><input type="checkbox" checked={reviewedBasis === currentBasis} onChange={e => setReviewedBasis(e.target.checked ? currentBasis : '')} />已按当前币种和兑现期限重新核对 / 重建每股假设（系统不自动换汇或外推盈利）</label>}
     <label className="cv-evidence">财务口径与日期<textarea rows={3} value={research.financialBasis} onChange={e => setResearch({ ...research, financialBasis: e.target.value })} placeholder="财报期、预测期、正常化调整、摊薄股数、来源与日期；未来EPS及净资产如何推导" /></label>
-    <div className="cv-table-wrap" role="region" aria-label="三情景财务与倍数假设，可横向滚动" tabIndex={0}>
+    <div className="cv-table-wrap ui-table-wrap" role="region" aria-label="三情景财务与倍数假设，可横向滚动" tabIndex={0}>
       <table className="cv-multiples-input"><thead><tr><th scope="col">情景</th>{fields.map(([key, label]) => <th scope="col" key={key}>{label}</th>)}</tr></thead><tbody>{research.rows.map((row, i) => <tr key={i}><th scope="row">{names[i]}</th>{fields.map(([key, label]) => <td key={key}><input type="number" step="any" aria-label={`${names[i]}${label}`} value={row[key]} onChange={e => update(i, key, e.target.value)} /></td>)}</tr>)}</tbody></table>
     </div>
     <p className="cv-note">增长率填百分数，例如 20 表示 20%。PE 价格 = EPS × PE；PEG 价格 = EPS × PEG × 增速百分数；PB 价格 = 每股净资产 × PB。亏损、非正净资产或非正增长会按方法显示不适用。</p>

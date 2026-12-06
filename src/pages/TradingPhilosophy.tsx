@@ -13,6 +13,7 @@ import { ChapterPath } from './trading-philosophy/ChapterPath'
 import { ChapterUnderstanding } from './trading-philosophy/ChapterUnderstanding'
 import { ChapterAction } from './trading-philosophy/ChapterAction'
 import { ChapterClosing } from './trading-philosophy/ChapterClosing'
+import '../styles/trading-philosophy.css'
 
 /** 章节目录：页内锚点跳转，不是互斥页签——用 nav，不用 role=tablist */
 function ChapterToc({

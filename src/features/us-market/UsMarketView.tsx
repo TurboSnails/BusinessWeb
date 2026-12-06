@@ -69,7 +69,7 @@ function MarketMatrix({ slices, active, benchmark, s, choose }: {
   slices: MarketSlice[]; active?: MarketSlice; benchmark: Point[]; s: Snapshots; choose(slice: MarketSlice): void
 }) {
   if (!slices.length) return null
-  return <section className="us-market__matrix" aria-label="同类市场比较" tabIndex={0}>
+  return <section className="us-market__matrix ui-table-wrap" aria-label="同类市场比较" tabIndex={0}>
     <table>
       <caption>同类市场比较</caption>
       <thead><tr><th scope="col">市场</th><th scope="col">5 日</th><th scope="col">20 日</th><th scope="col">20 日相对标普</th><th scope="col">高于 200 日线</th><th scope="col">前瞻 P/E</th><th scope="col">成交量比</th><th scope="col">行情日期</th></tr></thead>

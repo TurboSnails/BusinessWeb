@@ -18,7 +18,7 @@
 .radar-table { width: 100%; min-width: 1040px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
 .radar-table th, .radar-table td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: middle; }
 .radar-table th { font-weight: 400; font-size: 0.78rem; color: var(--text-secondary); background: var(--bg-secondary); white-space: nowrap; }
-.radar-table td:first-child, .radar-table th:first-child { width: 48px; max-width: 48px; }
+.radar-table td:first-child, .radar-table th:first-child { width: auto; min-width: 90px; white-space: nowrap; }
 .radar-col-index { width: 48px; }
 .radar-col-company { width: 200px; }
 .radar-col-metric { width: 76px; }

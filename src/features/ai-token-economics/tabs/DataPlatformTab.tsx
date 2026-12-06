@@ -2,6 +2,7 @@ import React, { useMemo } from 'react'
 import TimeSeriesChart from '../TimeSeriesChart'
 import { FUNDING, INDUSTRY_POINTS, industrySeries, latestOf, pointsOf, yoyOf } from '../industry'
 import { CommentaryList, Kpis, SourceDetails, pctSigned, yi } from '../parts'
+import { TableWrap } from '../../../components/ui'
 
 const pct0 = (v: number) => `${v.toFixed(0)}%`
 const pct1 = (v: number) => `${v.toFixed(1)}%`
@@ -81,13 +82,13 @@ export default function DataPlatformTab(): JSX.Element {
         </TimeSeriesChart>
         <details className="ate-sources">
           <summary>Snowflake 2027 财年产品收入指引上调记录（{guides.length} 个时点）</summary>
-          <div className="ate-table-wrap">
+          <TableWrap label="数据平台收入指引" className="ate-table-wrap">
             <table>
               <caption className="ate-caption">Snowflake 2027 财年产品收入指引一路上调（十亿美元）</caption>
               <thead><tr><th>给出时点</th><th>全年指引</th></tr></thead>
               <tbody>{guides.map(g => <tr key={g.date}><th scope="row">{g.date}（{g.note?.split('；')[0]}）</th><td>{yi(g.value)}美元</td></tr>)}</tbody>
             </table>
-          </div>
+          </TableWrap>
           {g0 && gLast && <p>年初指引 {yi(g0.value)}美元，三次上调到 {yi(gLast.value)}美元，累计多出约 {yi(gLast.value - g0.value)}；剩余履约义务 {yi(rpo.value)}美元，同比 {pctSigned(rpo.yoy)}（一季度为 +38%，增速放缓的原因公司没有解释）。</p>}
         </details>
       </section>
@@ -97,7 +98,7 @@ export default function DataPlatformTab(): JSX.Element {
         <p>Snowflake 的 AI 功能使用账户继续增加，Databricks 也披露了 Lakebase 与数据仓库等产品的年化收入；这些指标的定义并不完全一致，明细保留原始口径。</p>
         <details className="ate-sources">
           <summary>AI 收入与采用、模型合作及大客户明细</summary>
-          <div className="ate-table-wrap">
+          <TableWrap label="AI 采用补充指标" className="ate-table-wrap">
             <table>
               <thead><tr><th>指标</th><th>Snowflake</th><th>Databricks</th></tr></thead>
               <tbody>
@@ -107,7 +108,7 @@ export default function DataPlatformTab(): JSX.Element {
                 <tr><th scope="row">模型合作</th><td>Anthropic 2 亿美元（2025-12）、OpenAI 2 亿美元（2026-02），均为多年期</td><td>OpenAI 保底至少 1 亿美元、Anthropic 五年期约 1 亿美元（媒体报道），Google Gemini 未披露金额</td></tr>
               </tbody>
             </table>
-          </div>
+          </TableWrap>
           <p className="ate-note">Snowflake 的 AI 账户数在不同季度换过叫法（Snowflake Intelligence 改名 CoWork 等），不是同一口径的连续序列。Databricks 的毛利率与自由现金流金额从未公布。</p>
         </details>
         <CommentaryList entities={['Snowflake', 'Databricks']} limit={9} />

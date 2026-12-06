@@ -3,6 +3,7 @@ import { REVENUE } from '../series'
 import { latestOf, pointsOf, qoq } from '../industry'
 import { Kpis, SourceDetails, pctSigned, yi } from '../parts'
 import { TabLink } from '../nav'
+import { TableWrap } from '../../../components/ui'
 
 const DAY = 864e5
 const ms = (t: string) => Date.parse(`${t}T00:00:00Z`)
@@ -58,7 +59,7 @@ export default function LabsGrowth(): JSX.Element {
 
       <div className="ate-steps">
         {([['Anthropic', ant], ['OpenAI', oai]] as const).map(([name, steps]) => (
-          <div className="ate-table-wrap" key={name}>
+          <TableWrap label="实验室收入增速" className="ate-table-wrap" key={name}>
             <table>
               <caption className="ate-caption">{name}：相邻两次年化收入披露之间折算的月均增速</caption>
               <thead><tr><th>区间</th><th>年化收入</th><th>月均</th></tr></thead>
@@ -66,7 +67,7 @@ export default function LabsGrowth(): JSX.Element {
                 <tr key={st.from}><th scope="row">{st.from} → {st.to}</th><td>{yi(st.v0)} → {yi(st.v1)}</td><td>{pctSigned(st.monthly)}</td></tr>
               ))}</tbody>
             </table>
-          </div>
+          </TableWrap>
         ))}
       </div>
       <p className="ate-note">月均增速是两个披露点之间的复合平均（(后 ÷ 前)^(30 ÷ 天数) − 1），不是逐月观察值；两家披露日期不同，同一行不代表同一时期。</p>
@@ -82,7 +83,7 @@ export default function LabsGrowth(): JSX.Element {
         </ul>
       </div>
 
-      <div className="ate-table-wrap">
+      <TableWrap label="其他模型公司" className="ate-table-wrap">
         <table>
           <caption className="ate-caption">其他模型公司（有公开出处的最新数字）</caption>
           <thead><tr><th>公司</th><th>数字</th><th>出处</th></tr></thead>
@@ -92,7 +93,7 @@ export default function LabsGrowth(): JSX.Element {
             return <tr key={r.label}><th scope="row">{r.label}</th><td>{list.map(p => `${p.date.slice(0, 7)}：${yi(p.value)}${p.unit === '十亿元' ? '元' : '美元'}`).join('；')}{list[list.length - 1].note && <small className="ate-cell-note">{list[list.length - 1].note!.slice(0, 80)}</small>}</td><td>{list.map(p => <a key={p.date} href={p.url} target="_blank" rel="noopener noreferrer">{p.outlet.slice(0, 18) || '原文'}</a>)}</td></tr>
           })}</tbody>
         </table>
-      </div>
+      </TableWrap>
       <p className="ate-note">xAI 没有单独的收入，SpaceX 的“超级智能”分部含 Grok、Cursor 与算力出租（报道称 Anthropic 是大客户），不能当作模型收入。DeepSeek 两个报道冲突（4–5 亿与约 10 亿美元）都列出。披露了毛利率的两家中国公司都很低：智谱上半年 26.4%、MiniMax 17.9%。Google 不单独披露 Gemini 收入，它的模型收入体现在 <TabLink tab="cloud">Google Cloud</TabLink>。</p>
       <SourceDetails entities={['Anthropic', 'OpenAI', 'xAI', 'Moonshot', 'DeepSeek', 'Mistral', 'MiniMax', '智谱', '阿里巴巴']} title="实验室数字的出处" />
     </section>

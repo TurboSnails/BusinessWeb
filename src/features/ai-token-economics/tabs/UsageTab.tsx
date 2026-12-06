@@ -5,6 +5,7 @@ import { INDUSTRY_POINTS, annualizedGrowth, latestOf, pointsOf, toTrillionPerMon
 import { TabLink } from '../nav'
 import type { Snapshot } from '../data'
 import { Kpis, SourceDetails, pctSigned, times } from '../parts'
+import { TableWrap } from '../../../components/ui'
 
 /** 万亿 / 月 → 读数 */
 const tpm = (v: number) => v >= 1000 ? `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)} 千万亿` : v >= 10 ? `${v.toFixed(0)} 万亿` : `${v.toFixed(1)} 万亿`
@@ -64,7 +65,7 @@ export default function UsageTab({ history }: { history: Snapshot[] }): JSX.Elem
           <p>Google 全部产品每月处理的 Token 从 {g0.date.slice(0, 7)} 的 {tpm(g0.value)} 增到 {gYear.date.slice(0, 7)} 的 {tpm(gYear.value)}，再到 {gNow.date.slice(0, 7)} 的 {tpm(gNow.value)}，两年涨了三百多倍（中间 {g[2]?.date.slice(0, 7)} 电话会披露过 {g[2] && tpm(g[2].value)}）；它在 2026 年 5 月之后没再公布月量，但 Google 云 API 的每分钟处理量从 {api0.date.slice(0, 7)} 的 {api0.value} 十亿升到 {apiNow.date.slice(0, 7)} 的 {apiNow.value} 十亿，一个季度涨了 {Math.round((apiNow.value / apiPrev.value - 1) * 100)}%，没有放缓。豆包日均 Token 从 {db0.date.slice(0, 7)} 的 {db0.value} 万亿涨到 {dbNow.date.slice(0, 7)} 的 {dbNow.value} 万亿（9 个月 {times(dbNow.value / db0.value)}），按月折算已超过 Google 全部产品 2026 年 5 月的量。Fireworks 一家推理平台 2026 年 7 月的量（折合 {tpm(toTrillionPerMonth(fwNow.value, fwNow.unit) ?? 0)} / 月）与 OpenRouter 最近一周的折算月量（{tpm(orLast.tokens / 1e12 * 30 / 7)}）相当；OpenRouter 一年涨了{orYear ? ` ${times(orLast.tokens / orYear.tokens)}` : '几十倍'}，是所有窗口里最快的，主要是低价开源模型与智能体调用。</p>
           <p className="ate-note">折算：每天 × 30、每分钟 × 43,200；OpenRouter 用每周总量 × 30 ÷ 7。Google“全部产品”含搜索 AI 摘要、Gemini 应用、Workspace 与 API，API 只是其中一部分；豆包含字节内部产品调用；Fireworks 是某一天的处理量（公司口径）；OpenAI 只有 2026 年 3 月一次“每分钟 150 亿 Token”的 API 数字。各家 Token 的定义（是否含输入、缓存、推理中间步骤）也不一样，只能比方向，不能比份额。</p>
         </TimeSeriesChart>
-        <div className="ate-table-wrap">
+        <TableWrap label="Token 用量窗口" className="ate-table-wrap">
           <table>
             <caption className="ate-caption">各窗口的增长（区间终点即最后一次披露；按时长折算成一年，只能看量级）</caption>
             <thead><tr><th>窗口</th><th>区间</th><th>倍数</th><th>折算年增速</th></tr></thead>
@@ -72,14 +73,14 @@ export default function UsageTab({ history }: { history: Snapshot[] }): JSX.Elem
               <tr key={w.label}><th scope="row">{w.label}</th><td>{w.from} → {w.to}</td><td>{times(w.multiple)}</td><td>{w.annual !== undefined ? `+${Math.round(w.annual * 100)}%` : '—'}</td></tr>
             ))}</tbody>
           </table>
-        </div>
+        </TableWrap>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-users">
         <h2 id="ate-users">用户：基数已经很大，Token 增长不能只用用户数解释</h2>
         <details className="ate-sources">
           <summary>各产品的用户、席位与客户数（周活、月活、席位、客户分开看）</summary>
-        <div className="ate-table-wrap">
+        <TableWrap label="付费用户数据" className="ate-table-wrap">
           <table>
             <thead><tr><th>指标</th><th>最新</th><th>更早</th><th>出处</th></tr></thead>
             <tbody>{USER_ROWS.map(r => {
@@ -90,7 +91,7 @@ export default function UsageTab({ history }: { history: Snapshot[] }): JSX.Elem
               return <tr key={r.label}><th scope="row">{r.label}</th><td>{fmt(now.value, now.unit)}（{now.date.slice(0, 7)}）</td><td>{first ? `${fmt(first.value, first.unit)}（${first.date.slice(0, 7)}）` : '—'}</td><td><a href={now.url} target="_blank" rel="noopener noreferrer">{now.outlet.slice(0, 24) || '原文'}</a></td></tr>
             })}</tbody>
           </table>
-        </div>
+        </TableWrap>
         </details>
         <p>ChatGPT 周活约 {(gpt.value / 100).toFixed(0)} 亿、Gemini 月活约 {(gem.value / 100).toFixed(0)} 亿，Meta AI 2025 年就超过 10 亿月活。用户数仍在增长，但远慢于 Token 量；人均用量、推理模型和智能体各贡献多少，目前没有同口径数据可以拆。还要注意变现方式不同：消费端大多免费或包月，Google 搜索摘要与豆包含内部调用，OpenRouter 有用户自带密钥的流量，这些 Token 都不直接变成模型公司的按量收入。</p>
         <p className="ate-note">微软 2026 年 10 月起不再更新 Copilot 席位总数，也不再公布季度 Token 总量（最后一次是 2025 财年 Foundry 处理 500 万亿 Token），改为公布 Foundry 客户数（超过 12 万家）与“Foundry 收入同比三倍以上”。Codex 周活、ChatGPT 付费订阅为二手报道。</p>

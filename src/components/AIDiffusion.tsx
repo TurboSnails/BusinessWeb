@@ -1,6 +1,6 @@
+import { TableWrap } from './ui'
 import React from 'react'
 import {
-  tableWrapperStyle,
   tableStyle,
   thStyle,
   tdStyle,
@@ -76,7 +76,7 @@ export default function AIDiffusion(): JSX.Element {
       <h4 style={{ fontSize: '1.2rem', marginTop: '24px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
         核心推荐（5只）
       </h4>
-      <div style={tableWrapperStyle}>
+      <TableWrap label="AI基础设施：液冷与电力">
         <table style={tableStyle}>
           <thead>
             <tr>
@@ -105,7 +105,7 @@ export default function AIDiffusion(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <p style={{ marginTop: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
         <strong>补充标的</strong>：科华数据(002335)、飞荣达(300602)
       </p>
@@ -121,7 +121,7 @@ export default function AIDiffusion(): JSX.Element {
       <p style={{ marginBottom: '16px', color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
         <strong>投资逻辑</strong>：2026年为AI眼镜元年，Meta/雷鸟/字节产品落地带动产业链重估
       </p>
-      <div style={tableWrapperStyle}>
+      <TableWrap label="AI终端：AI眼镜">
         <table style={tableStyle}>
           <thead>
             <tr>
@@ -150,7 +150,7 @@ export default function AIDiffusion(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
 
       <h4 style={{ fontSize: '1.2rem', marginTop: '32px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
         （2）AI手机赛道（4只）
@@ -158,7 +158,7 @@ export default function AIDiffusion(): JSX.Element {
       <p style={{ marginBottom: '16px', color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
         <strong>投资逻辑</strong>：AI手机需要更强散热/电池/存储，供应链价值量提升
       </p>
-      <div style={tableWrapperStyle}>
+      <TableWrap label="AI终端：AI手机">
         <table style={tableStyle}>
           <thead>
             <tr>
@@ -186,7 +186,7 @@ export default function AIDiffusion(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <p style={{ marginTop: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
         <strong>港股补充</strong>：小米集团(1810.HK)、联想集团(0992.HK)
       </p>
@@ -201,7 +201,7 @@ export default function AIDiffusion(): JSX.Element {
       <h4 style={{ fontSize: '1.2rem', marginTop: '24px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
         核心推荐（5只）
       </h4>
-      <div style={tableWrapperStyle}>
+      <TableWrap label="AI垂直应用：医疗与金融">
         <table style={tableStyle}>
           <thead>
             <tr>
@@ -230,7 +230,7 @@ export default function AIDiffusion(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <p style={{ marginTop: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
         <strong>补充标的</strong>：迈瑞医疗(300760)、润达医疗(603108)
       </p>
@@ -246,7 +246,7 @@ export default function AIDiffusion(): JSX.Element {
       <p style={{ marginBottom: '16px', color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
         <strong>投资逻辑</strong>：国产替代进入深水区，先进制程设备+封测环节加速突破
       </p>
-      <div style={tableWrapperStyle}>
+      <TableWrap label="硬科技：半导体国产替代">
         <table style={tableStyle}>
           <thead>
             <tr>
@@ -275,7 +275,7 @@ export default function AIDiffusion(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
 
       <h4 style={{ fontSize: '1.2rem', marginTop: '32px', marginBottom: '12px', color: 'var(--text-secondary)' }}>
         （2）智能驾驶（4只）
@@ -283,7 +283,7 @@ export default function AIDiffusion(): JSX.Element {
       <p style={{ marginBottom: '16px', color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
         <strong>投资逻辑</strong>：L3/L4级自动驾驶迎来政策+技术双突破
       </p>
-      <div style={tableWrapperStyle}>
+      <TableWrap label="硬科技：智能驾驶">
         <table style={tableStyle}>
           <thead>
             <tr>
@@ -311,7 +311,7 @@ export default function AIDiffusion(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <p style={{ marginTop: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
         <strong>港股补充</strong>：小鹏汽车(9868.HK)、蔚来(9866.HK)
       </p>
@@ -365,7 +365,7 @@ export default function AIDiffusion(): JSX.Element {
       <h3 style={{ fontSize: '1.4rem', marginTop: '48px', marginBottom: '16px', color: 'var(--text-primary)' }}>
         ⚠️ 风险提示
       </h3>
-      <div style={tableWrapperStyle}>
+      <TableWrap label="风险提示">
         <table style={tableStyle}>
           <thead>
             <tr>
@@ -386,7 +386,7 @@ export default function AIDiffusion(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
 
       {/* 后续跟踪 */}
       <h3 style={{ fontSize: '1.4rem', marginTop: '48px', marginBottom: '16px', color: 'var(--text-primary)' }}>

@@ -2,6 +2,7 @@
 // 数字来自按新目标复算（研究登记簿 L-142）的数据文件，是 2026-12-04 收盘价下的快照；只报告，不给买卖建议。
 import React from 'react'
 import { OBJECTIVE, OBJ_STATUS_LABEL, type ObjectiveData } from '../../strategy-lab/data/objective-rescore'
+import { TableWrap } from '../../../components/ui'
 
 type Owner = ObjectiveData['owner']
 type Verdict = Owner['real']
@@ -52,7 +53,7 @@ export function OwnerObjectiveCard({ owner = OBJECTIVE.owner }: { owner?: Owner 
           ? `两种算法都不过线：回撤加深的比年化多出的还多。真实价格回测年化多 ${signed1(owner.real.dR)}、回撤深 ${signed1(owner.real.dD)} 个百分点；去掉选股成分只看 β，年化多 ${signed1(owner.pureBeta.dR)}、回撤深 ${signed1(owner.pureBeta.dD)}。`
           : `真实价格回测：${OBJ_STATUS_LABEL[owner.real.status]}；只看 β：${OBJ_STATUS_LABEL[owner.pureBeta.status]}。`}
       </p>
-      <div className="ip-table-wrap">
+      <TableWrap label="目标验证对比" className="ip-table-wrap">
         <table className="ip-table" data-testid="ip-objective-table">
           <thead>
             <tr>
@@ -70,11 +71,11 @@ export function OwnerObjectiveCard({ owner = OBJECTIVE.owner }: { owner?: Owner 
             <VerdictRow name="只看 β（没有选股能力）" note="每只换成相近指数 × 自己的 β，能回放到 2001 年、含 2008" v={owner.pureBeta} />
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <p className="ip-muted">同一窗口 QQQ：真实价格段 {pct1(owner.real.qqq.cagr)} / {dd1(owner.real.qqq.mdd)}。</p>
 
       <h3 className="ip-h3">放回过去的危机（期初买入、不再平衡）</h3>
-      <div className="ip-table-wrap">
+      <TableWrap label="危机回放结果" className="ip-table-wrap">
         <table className="ip-table" data-testid="ip-objective-crises">
           <thead>
             <tr>
@@ -104,7 +105,7 @@ export function OwnerObjectiveCard({ owner = OBJECTIVE.owner }: { owner?: Owner 
             </tr>
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <p className="ip-muted">
         当时还没上市的（Cerebras、比特币、Rocket Lab、Palantir、SoFi 等）用相近指数 × 自己的 β 代替，比特币用纳指 100 代替只是权宜，实际可能更深。
       </p>
@@ -113,7 +114,7 @@ export function OwnerObjectiveCard({ owner = OBJECTIVE.owner }: { owner?: Owner 
       <p className="ip-muted">
         现在股票 + 加密约占 {share0(owner.riskyShare)}，其余是现金。把上面的危机回放按比例缩放（现金不涨不跌、各持仓同比例），只是读数，不是建议；买什么、配多少由作者自己决定。
       </p>
-      <div className="ip-table-wrap">
+      <TableWrap label="仓位与回撤读数" className="ip-table-wrap">
         <table className="ip-table" data-testid="ip-objective-sizing">
           <thead>
             <tr>
@@ -132,7 +133,7 @@ export function OwnerObjectiveCard({ owner = OBJECTIVE.owner }: { owner?: Owner 
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       {gfc ? <p className="ip-muted">对照：2008 年一直持有 SPY 最深 {dd1(gfc.spy)}。历史回放不是预测，也不是最坏情形。</p> : null}
     </section>
   )

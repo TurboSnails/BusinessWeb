@@ -1,5 +1,6 @@
 import React from 'react'
 import { BarChart2, Lightbulb, Zap } from 'lucide-react'
+import { TableWrap } from '../../components/ui'
 
 /** 六、复盘与迭代机制 */
 export function ChapterPath(): JSX.Element {
@@ -36,7 +37,7 @@ export function ChapterPath(): JSX.Element {
         <p style={{ margin: '0 0 16px', fontWeight: '600', color: 'var(--accent-ink)', fontSize: '0.95rem' }}>
           体系强调执行，但未明确如何从错误中学习，建议建立复盘机制：
         </p>
-        <div style={{ overflowX: 'auto' }}>
+        <TableWrap label="复盘机制建议" className="tp-table">
           <table style={{
             width: '100%',
             borderCollapse: 'collapse',
@@ -78,7 +79,7 @@ export function ChapterPath(): JSX.Element {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <div style={{
           marginTop: '16px',
           padding: '12px',

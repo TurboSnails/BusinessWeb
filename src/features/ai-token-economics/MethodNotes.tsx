@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { RAMP_LIMITS, buildClaims, type Snapshot } from './data'
 import { INDUSTRY_META } from './industry'
+import { TableWrap } from '../../components/ui'
 
 /** 页底常驻（所有页签共用）：数据与方法、口径、结论核对。默认折叠 */
 export default function MethodNotes({ snapshot }: { snapshot: Snapshot }): JSX.Element {
@@ -36,12 +37,12 @@ export default function MethodNotes({ snapshot }: { snapshot: Snapshot }): JSX.E
       </details>
       <details>
         <summary>哪些说法站得住（{claims.length} 条）</summary>
-        <div className="ate-table-wrap">
+        <TableWrap label="说法核实汇总" className="ate-table-wrap">
           <table>
             <thead><tr><th>说法</th><th>判断</th><th>依据</th><th>状态</th></tr></thead>
             <tbody>{claims.map(c => <tr key={c.claim}><th scope="row">{c.claim}</th><td>{c.verdict}</td><td>{c.basis}</td><td><span className="ate-tag">{c.status}</span></td></tr>)}</tbody>
           </table>
-        </div>
+        </TableWrap>
       </details>
       <p className="ate-links">相关：<Link to="/industry-landscape">产业格局</Link> · <Link to="/future-trends">主题研究</Link> · <Link to="/research-notes">公司研究</Link></p>
     </section>

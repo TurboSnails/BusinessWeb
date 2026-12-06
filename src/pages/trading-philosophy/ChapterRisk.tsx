@@ -1,5 +1,6 @@
 import React from 'react'
 import { ArrowDown, AlertTriangle, XCircle, ShieldAlert } from 'lucide-react'
+import { TableWrap } from '../../components/ui'
 
 /** 五、风险控制 */
 export function ChapterRisk(): JSX.Element {
@@ -101,7 +102,7 @@ export function ChapterRisk(): JSX.Element {
       <h3 style={{ fontSize: '1.2rem', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
         <ShieldAlert size={18} /> 保命三原则（铁律）
       </h3>
-      <div style={{ overflowX: 'auto' }}>
+      <TableWrap label="保命三原则" className="tp-table">
         <table style={{
           width: '100%',
           borderCollapse: 'collapse',
@@ -132,7 +133,7 @@ export function ChapterRisk(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
     </div>
   </section>
   )

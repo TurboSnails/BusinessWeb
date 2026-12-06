@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Callout, LoadError, Page, PageToolbar } from '../components/ui'
+import { Callout, TableWrap, LoadError, Page, PageToolbar } from '../components/ui'
 import {
   asDay, asDetailMap, asIndex, asReconstructed, bit, filterRows, latestPeriod, loadFilters, loadSort, loadWatch,
   missingCats, nextSort, reconDays, reconMembers, saveFilters, saveSort, saveWatch, securityCode, sortRows, tabCount, TABS,
@@ -247,7 +247,7 @@ export default function EtfUptrendLab(): JSX.Element {
             <span className="up-count">{rows.length} / {day.rows.length} 只</span>
           </div>
 
-          <div className="up-table">
+          <TableWrap label="ETF 上升趋势列表" className="up-table">
             <table>
               <thead>
                 <tr>
@@ -337,7 +337,7 @@ export default function EtfUptrendLab(): JSX.Element {
                 })}
               </tbody>
             </table>
-          </div>
+          </TableWrap>
           <p className="up-gone">
             {prev
               ? (gone.length
@@ -399,7 +399,7 @@ export default function EtfUptrendLab(): JSX.Element {
                     </table>
                   </div>
                 )}
-                <div className="up-table">
+                <TableWrap label="ETF 回踩修复列表" className="up-table">
                   <table>
                     <thead>
                       <tr>
@@ -425,7 +425,7 @@ export default function EtfUptrendLab(): JSX.Element {
                     </tbody>
                   </table>
                   {reconRows.length > 500 && <p className="up-muted">仅显示前 500 只，请加筛选。</p>}
-                </div>
+                </TableWrap>
               </>
             )}
           </div>

@@ -5,7 +5,7 @@ import './cap-compare.css'
 /** 上限 100 / 80 / 70 / 60 对照持有标普；高亮建议值（100%） */
 export default function CapComparisonTable({ highlight = 100 }: { highlight?: number }): JSX.Element {
   return (
-    <div className="cap-compare__wrap" role="region" aria-label="不同上限对照持有标普" tabIndex={0}>
+    <div className="cap-compare__wrap ui-table-wrap" role="region" aria-label="不同上限对照持有标普" tabIndex={0}>
       <table className="cap-compare" data-testid="cap-compare">
         <caption>1973–2026，次月第 3 个交易日成交、按日净值</caption>
         <thead>

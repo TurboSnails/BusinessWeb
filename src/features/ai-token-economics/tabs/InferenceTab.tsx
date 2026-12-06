@@ -5,6 +5,7 @@ import { FUNDING, latestOf, pointsOf, revenuePerMillionTokens, type IndustryPoin
 import type { TsSeries } from '../series'
 import pricingRaw from '../industry.json'
 import { CommentaryList, Kpis, SourceDetails, times, yi } from '../parts'
+import { TableWrap } from '../../../components/ui'
 
 interface Price { entity: string; model: string; date: string; inputPerM: number; outputPerM: number | null; url: string; note?: string }
 const PRICING = (pricingRaw as unknown as { pricing: Price[] }).pricing
@@ -80,7 +81,7 @@ export default function InferenceTab(): JSX.Element {
 
       <section className="ate-section" aria-labelledby="ate-inf-price">
         <h2 id="ate-inf-price">同模型公开标价接近，竞争转向分档、速度与定制</h2>
-        <div className="ate-table-wrap">
+        <TableWrap label="推理平台标价对比" className="ate-table-wrap">
           <table>
             <caption className="ate-caption">同一开源模型在两家的标价（美元 / 百万 Token，输入 / 输出，2026-12-05 查看官方价格页）</caption>
             <thead><tr><th>模型</th><th>Fireworks</th><th>Baseten</th></tr></thead>
@@ -89,7 +90,7 @@ export default function InferenceTab(): JSX.Element {
               return <tr key={m.label}><th scope="row">{m.label}</th><td>{cell(m.fw)}</td><td>{cell(m.bt)}</td></tr>
             })}</tbody>
           </table>
-        </div>
+        </TableWrap>
         <p>{comparableModels.length} 个可对应模型中，{samePriceCount} 个两家的输入、输出标价完全相同，其余模型的标价见表。竞争更多转向分档、速度与定制：Fireworks 2026 年 11 月把高速档（Ultra-fast）降价一半、新增约半价的弹性档（Flex，允许排队）。管理层的说法是需求超过供给：Fireworks 首席执行官 2026 年 4 月说“从半导体到电网整个系统都饱和了”，Baseten 首席执行官说集群利用率在 90% 中段，新签高端 GPU 要承诺 3–5 年、预付 20%–30%。</p>
         <p>GPU 租价走势见<TabLink tab="price" section="ate-compute">价格与成本</TabLink>：Silicon Data 的 H100 租赁指数从 {silicon[0]?.date.slice(0, 7)} 的 {usd(silicon[0]?.value ?? 0)} 升到 {silicon[silicon.length - 1]?.date.slice(0, 7)} 的 {usd(silicon[silicon.length - 1]?.value ?? 0)} 每小时，成本上涨会压缩毛利，但两家都没公布毛利率，Sacra 估计 Fireworks 约 50%。</p>
       </section>
@@ -110,7 +111,7 @@ export default function InferenceTab(): JSX.Element {
         </div>
         <details className="ate-sources">
           <summary>可比公司最新公开数字</summary>
-          <div className="ate-table-wrap">
+          <TableWrap label="可比公司估值" className="ate-table-wrap">
             <table>
               <caption className="ate-caption">可比公司（最新公开数字）</caption>
               <thead><tr><th>公司</th><th>规模</th><th>估值 / 事件</th></tr></thead>
@@ -122,7 +123,7 @@ export default function InferenceTab(): JSX.Element {
                 <tr><th scope="row">Groq</th><td>年收入约 1 亿美元（2025 年底，报道）</td><td>2025-12 与英伟达达成约 200 亿美元的授权与资产交易</td></tr>
               </tbody>
             </table>
-          </div>
+          </TableWrap>
         </details>
         <CommentaryList entities={['Fireworks', 'Baseten']} limit={10} />
         <SourceDetails entities={['Fireworks', 'Baseten', 'Together AI', 'Modal', 'OpenRouter', 'Cerebras', 'Groq']} />

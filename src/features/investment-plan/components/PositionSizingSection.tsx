@@ -21,6 +21,7 @@ import {
   type SizingRow,
 } from '../positionSizing'
 import { useStressCheck } from './StressSection'
+import { TableWrap } from '../../../components/ui'
 
 export type SizingLine = { code: string; name: string; theme: string; label: string; target: number; kind?: 'crypto' }
 
@@ -430,7 +431,7 @@ export function PositionSizingSection({
       </div>
 
       {!narrow ? (
-        <div className="ip-table-wrap ip-sizing-desktop">
+        <TableWrap label="半凯利仓位上限" className="ip-table-wrap ip-sizing-desktop">
           <table className="ip-table ip-sizing-table" data-testid="ip-sizing-table">
             <caption className="ip-sr-only">半凯利与硬上限：每只持仓的参考上限</caption>
             <thead>
@@ -500,7 +501,7 @@ export function PositionSizingSection({
               )}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
       ) : (
         <ul className="ip-sizing-cards" data-testid="ip-sizing-cards">
           {viewRows.length === 0 ? (
@@ -646,7 +647,7 @@ export function PositionSizingSection({
         </details>
       </div>
 
-      <div className="ip-table-wrap">
+      <TableWrap label="林奇类别对照" className="ip-table-wrap">
         <table className="ip-table ip-sizing-class" data-testid="ip-sizing-class">
           <caption>
             林奇类别对照表
@@ -684,7 +685,7 @@ export function PositionSizingSection({
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <p className="ip-muted">上表是他管理基金时的配置习惯，不是给个人的配方。</p>
       {research === undefined && (
         <p className="ip-muted" role="status">

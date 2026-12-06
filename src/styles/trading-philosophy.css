@@ -1,0 +1,3 @@
+/* 交易哲学页的表格：第一列是「节奏确定性」「OBV 背离」这类短名称，手机上不按字折行；放不下时表格在 TableWrap 里横滑 */
+.tp-table td:first-child,
+.tp-table th:first-child { white-space: nowrap; }

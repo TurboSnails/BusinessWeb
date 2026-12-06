@@ -1,5 +1,6 @@
 import React from 'react'
 import { BarChart2, AlertTriangle, XCircle, Star } from 'lucide-react'
+import { TableWrap } from '../../components/ui'
 
 /** 二、投资之"术" */
 export function ChapterShu({ expandedTables, setExpandedTables }: {
@@ -67,7 +68,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
         <strong>核心要点：</strong>通过价格、成交量、OBV三个维度识别资金流向，在"没人要"时买入，"人人抢"时卖出。
       </p>
       {expandedTables.has('obv-table') && (
-        <div style={{ overflowX: 'auto', marginTop: '12px' }}>
+        <TableWrap label="OBV 量价分析" className="tp-table">
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
             <thead>
               <tr style={{ background: 'var(--bg-secondary)', borderBottom: '2px solid var(--border-subtle)' }}>
@@ -106,7 +107,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
       )}
       <div style={{
         background: 'var(--accent-warm-soft)',
@@ -158,7 +159,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
         <p style={{ margin: '0 0 12px', fontWeight: '600', color: 'var(--accent-ink)', fontSize: '0.95rem' }}>
           三重验证体系：
         </p>
-        <div style={{ overflowX: 'auto' }}>
+        <TableWrap label="三重验证体系" className="tp-table">
           <table style={{
             width: '100%',
             borderCollapse: 'collapse',
@@ -189,7 +190,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <div style={{
           marginTop: '12px',
           padding: '10px',
@@ -255,13 +256,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
         </div>
       </div>
       {expandedTables.has('strategy-table') && (
-        <div style={{
-          overflowX: 'auto',
-          marginTop: '20px',
-          borderRadius: '12px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-          border: '1px solid var(--border-subtle)'
-        }}>
+        <TableWrap label="策略体系总表" className="tp-table">
           <table style={{
             width: '100%',
             borderCollapse: 'separate',
@@ -426,7 +421,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
       )}
     </div>
 
@@ -671,7 +666,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
               <p style={{ margin: '0 0 12px', color: 'var(--text-secondary)' }}>
                 遇到"炸板"，你要立刻看当天的量价表现：
               </p>
-              <div style={{ overflowX: 'auto' }}>
+              <TableWrap label="量价组合信号" className="tp-table">
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
                   <thead>
                     <tr style={{ background: 'var(--bg-secondary)', borderBottom: '2px solid var(--border-subtle)' }}>
@@ -723,7 +718,7 @@ export function ChapterShu({ expandedTables, setExpandedTables }: {
                     ))}
                   </tbody>
                 </table>
-              </div>
+              </TableWrap>
             </div>
 
             <div>

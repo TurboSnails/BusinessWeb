@@ -141,6 +141,11 @@
 .fq-table { width: 100%; border-collapse: collapse; font-size: .84rem; min-width: 1100px; }
 .fq-table th, .fq-table td { padding: 10px 8px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
 .fq-table--compact { min-width: 480px; }
+/* Prevent rank and industry columns from wrapping */
+.fq-table--compact td:nth-child(1), .fq-table--compact th:nth-child(1) { white-space: nowrap; min-width: 36px; }
+.fq-table--compact td:nth-child(4), .fq-table--compact th:nth-child(4) { white-space: nowrap; }
+.fq-table:not(.fq-table--compact) td:nth-child(3), .fq-table:not(.fq-table--compact) th:nth-child(3) { white-space: nowrap; }
+.fq-score { white-space: nowrap; }
 .fq-num { font-variant-numeric: tabular-nums; text-align: right; }
 .fq-sort { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
 .fq-sort.is-active { color: var(--accent-ink); }

@@ -13,6 +13,7 @@ import { DIVERSIFY_BENCHMARKS } from '../diversification'
 import { CompositionDonuts } from './CompositionDonuts'
 import { DiversificationCheck } from './DiversificationCheck'
 import { useFxTable, usePriceData } from './usePriceData'
+import { TableWrap } from '../../../components/ui'
 
 const pctText = (bps: number | null): string => (bps === null ? '—' : `${bpsToPercent(Math.round(bps / 10) * 10)}%`)
 const yuanText = (fen: bigint): string => {
@@ -178,7 +179,7 @@ export function ThemeRiskView({
           {overLines.map(t => `${themeName(t.tag)} ${shareText(t.bpsOfInvest)}（上限 ${t.capBps !== null ? bpsToPercent(t.capBps) : '—'}%）`).join('、')}。
         </p>
       )}
-      <div className="ip-table-wrap">
+      <TableWrap label="按主题敞口" className="ip-table-wrap">
         <table className="ip-table ip-theme-table ip-stack-table ip-compact-cards">
           <caption>
             按主题
@@ -257,7 +258,7 @@ export function ThemeRiskView({
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       {capError && (
         <p className="ip-error" role="alert">
           {capError}
@@ -336,7 +337,7 @@ export function ThemeRiskView({
         />
       )}
 
-      <div className="ip-table-wrap">
+      <TableWrap label="历史波动明细" className="ip-table-wrap">
         <table className="ip-table ip-vol-table ip-stack-table">
           <caption>
             每条持仓的历史波动
@@ -372,7 +373,7 @@ export function ThemeRiskView({
             })}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <details className="ip-note">
         <summary>说明</summary>
         <p>

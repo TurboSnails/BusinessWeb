@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { TableWrap } from './ui'
 import { GROUP_LABEL, REVIEW_RULES, reviewLedger, validLedger, type Ledger, type Review } from '../features/signals/ledger'
 import { ledgerYearsAvailable } from '../features/signals/ledgerStart'
 import { loadDataJson } from '../utils/dataJson'
@@ -24,7 +25,7 @@ function ReviewTable({ review }: { review: Review }): JSX.Element {
     <section className="radar-tier" aria-label={`${review.from} 至 ${review.to}`}>
       <h3>{review.from} → {review.to}<span className="radar-count">{review.days} 天 · 雷达规则第 {review.radarRule} 版</span></h3>
       {review.venues.map(v => (
-        <div key={v.venue} className="radar-table-wrap">
+        <TableWrap key={v.venue} label={`${VENUE[v.venue] ?? v.venue} 信号评审`} className="radar-table-wrap">
           <table className="radar-table">
             <caption>{VENUE[v.venue]} · {v.n} 只，等权平均 {pct(v.mean)}</caption>
             <thead><tr><th scope="col">信号组</th><th scope="col">样本</th><th scope="col">平均收益</th><th scope="col">相对同市场</th><th scope="col">跑赢中位数比例</th></tr></thead>
@@ -40,7 +41,7 @@ function ReviewTable({ review }: { review: Review }): JSX.Element {
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
       ))}
     </section>
   )

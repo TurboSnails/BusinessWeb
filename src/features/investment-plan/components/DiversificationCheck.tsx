@@ -15,6 +15,7 @@ import {
 } from '../diversification'
 import type { PriceSeries } from '../modelPortfolio'
 import { useEtfHoldings } from './useEtfHoldings'
+import { TableWrap } from '../../../components/ui'
 
 const pct0 = (x: number): string => `${Math.round(x * 100)}%`
 const pct1 = (x: number): string => `${(x * 100).toFixed(1)}%`
@@ -144,7 +145,7 @@ export function DiversificationCheck({
             </div>
           </div>
           {detailRows.length > 0 && (
-            <div className="ip-table-wrap">
+            <TableWrap label="重合股票明细" className="ip-table-wrap">
               <table className="ip-table ip-diversify__table ip-stack-table">
                 <caption>重合来自哪些股票</caption>
                 <thead>
@@ -175,7 +176,7 @@ export function DiversificationCheck({
                   ))}
                 </tbody>
               </table>
-            </div>
+            </TableWrap>
           )}
           <details className="ip-note">
             <summary>说明</summary>

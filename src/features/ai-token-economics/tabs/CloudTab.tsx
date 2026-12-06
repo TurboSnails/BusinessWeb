@@ -3,6 +3,7 @@ import TimeSeriesChart from '../TimeSeriesChart'
 import { CAPEX_COMPANIES as CAPEX, INDUSTRY_POINTS, capexSum, industrySeries, latestOf, pointNear, pointsOf, yoyOf, type IndustryPoint } from '../industry'
 import { CommentaryList, Kpis, SourceDetails, pctSigned, yi } from '../parts'
 import { TabLink } from '../nav'
+import { TableWrap } from '../../../components/ui'
 
 const pct0 = (v: number) => `${v.toFixed(0)}%`
 const bn = (v: number) => `${yi(v)}`
@@ -108,7 +109,7 @@ export default function CloudTab(): JSX.Element {
           <p>Amazon 一个季度从 2025 年三季度的 351 亿美元跳到 773 亿；Alphabet 从 240 亿升到 514 亿；Meta 从 194 亿升到 349 亿。微软 2026 年三季度 452 亿，低于自己 500 亿以上的指引，原因是第三方数据中心交付延迟——花不出去的钱也说明产能紧张。</p>
           <p className="ate-note">Amazon、Alphabet 用现金流量表“购置物业及设备”总额；微软、Meta 含融资租赁。Meta 不卖云，它的资本开支主要服务自家推荐系统与模型训练，放在这里是因为它和云厂商抢同一批 GPU 与电力。</p>
         </TimeSeriesChart>
-        <div className="ate-table-wrap">
+        <TableWrap label="资本开支指引上调" className="ate-table-wrap">
           <table>
             <caption className="ate-caption">2026 年全年资本开支指引怎么一路上调（十亿美元）</caption>
             <thead><tr><th>公司</th><th>年初首次</th><th>最新</th><th>最新一次给出</th></tr></thead>
@@ -116,7 +117,7 @@ export default function CloudTab(): JSX.Element {
               <tr key={g.e}><th scope="row">{g.e}</th><td>{g.first ? yi(g.first.value) : '—'}</td><td>{g.last ? yi(g.last.value) : '—'}</td><td>{g.last?.date ?? '—'}</td></tr>
             ))}</tbody>
           </table>
-        </div>
+        </TableWrap>
         <p>四家最新指引合计约 {yi(guideSum)}美元（区间取中值）。微软下调是会计重分类（融资租赁转为经营租赁），不是少建；Amazon 上调主要因为内存涨价。2027 年四家都只说“继续大幅增加”，都没给数字。</p>
         <div className="ate-callout">
           <h3>怎么读这组数字</h3>

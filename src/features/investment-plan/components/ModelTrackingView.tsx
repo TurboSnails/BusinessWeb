@@ -5,6 +5,7 @@ import { BENCHMARKS, buildHoldingRows, computeTracking, trackInputs, type Holdin
 import type { PlanDocument } from '../types'
 import { TrackingChart, type ChartLine } from './TrackingChart'
 import { usePriceData } from './usePriceData'
+import { TableWrap } from '../../../components/ui'
 
 const pct = (v: number | null | undefined, digits = 1): string =>
   v === null || v === undefined || !Number.isFinite(v) ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(digits)}%`
@@ -419,7 +420,7 @@ export function ModelTrackingView({
         {filterName ? `只看「${filterName}」：${visible.length} 条` : ''}
       </p>
 
-      <div className="ip-table-wrap">
+      <TableWrap label="持仓明细" className="ip-table-wrap">
         <table className="ip-table ip-track-table ip-holdings-table ip-stack-table ip-compact-cards" data-testid="ip-holdings-table">
           <caption>
             持仓明细{filterName ? `：${filterName}` : ''}
@@ -506,7 +507,7 @@ export function ModelTrackingView({
             </tfoot>
           )}
         </table>
-      </div>
+      </TableWrap>
       {filterName && (
         <p className="ip-actions ip-filter-reset">
           <button

@@ -13,6 +13,7 @@ import AiInterpretation from './AiInterpretation'
 import { QUALITY_LABEL, checkHkQuality, checkQuality, type QualityReport, type QualityResult } from './quality'
 import { qualityItemName } from './qualityNames'
 import './macro.css'
+import { TableWrap } from '../../components/ui'
 
 const TONE_LABEL: Record<Tone, string> = { green: '正常', yellow: '警惕', red: '危险', blue: '信息', gray: '背景' }
 const TONE_ICON: Record<Tone, React.ElementType> = { green: CheckCircle2, yellow: AlertTriangle, red: OctagonAlert, blue: Minus, gray: Minus }
@@ -303,7 +304,7 @@ export function StagesView({ snap }: { snap: MacroSnapshot }): JSX.Element {
         <p className="macro-muted">这套阶段管主动额度和备用金，不改配置目标权重。</p>
         <p className="macro-muted">每项绿灯 0 分、黄灯 1 分、红灯 2 分。合计 ≥2 分为预警，≥5 分为防御，≥8 分为危机。</p>
         {!stage && <p>信号待补全，已取得 {entered}/{SIGNALS.length} 项。</p>}
-        <div className="macro-table-wrap">
+        <TableWrap label="阶段信号列表" className="macro-table-wrap">
           <table className="macro-table">
             <thead><tr><th>信号</th><th>当前</th><th>黄灯</th><th>红灯</th><th>状态</th><th>来源</th></tr></thead>
             <tbody>
@@ -321,7 +322,7 @@ export function StagesView({ snap }: { snap: MacroSnapshot }): JSX.Element {
               })}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <p className="macro-muted">读数每月自动更新；也可以在 <Link to="/investment-plan-2026">投资计划 · 风险仪表盘</Link> 里手动填最新值自查。</p>
       </section>
       <div className="macro-grid macro-grid--stages">
@@ -341,7 +342,7 @@ export function StagesView({ snap }: { snap: MacroSnapshot }): JSX.Element {
 
 function GuideTable<K extends string>({ indicators, snap, sourceOf }: { indicators: Indicator<K>[]; snap: MacroSnapshot<K>; sourceOf(d: SeriesData): string }): JSX.Element {
   return (
-    <div className="macro-table-wrap">
+    <TableWrap label="指标说明" className="macro-table-wrap">
       <table className="macro-table">
         <thead><tr><th>指标</th><th>频率</th><th>阈值</th><th>为什么看</th><th>局限</th><th>来源</th></tr></thead>
         <tbody>
@@ -356,7 +357,7 @@ function GuideTable<K extends string>({ indicators, snap, sourceOf }: { indicato
           })}
         </tbody>
       </table>
-    </div>
+    </TableWrap>
   )
 }
 

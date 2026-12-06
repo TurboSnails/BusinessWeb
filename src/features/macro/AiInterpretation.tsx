@@ -22,6 +22,7 @@ import { backendLabel, loginHintForError } from '../../components/valuation/back
 import NoCliHint, { noCliDetected } from '../../components/valuation/NoCliHint'
 import { bridgeOutdated, INSTALL_COMMAND, type BridgeState } from '../../services/localBridge'
 import { elapsedText } from '../valuation/session'
+import { TableWrap } from '../../components/ui'
 
 // 当前标签页内保留：进行中的任务、最近一次解读
 const JOB_KEY = 'macro-ai-job'
@@ -240,8 +241,8 @@ export default function AiInterpretation({ us, cn, onRefresh }: Snapshots & { on
           </ul>
           {result.interpretation.analogs.length > 0 && <>
             <h4>历史对照</h4>
-            <div className="macro-table-wrap"><table className="macro-table"><thead><tr><th>时期</th><th>相似</th><th>不同</th></tr></thead>
-              <tbody>{result.interpretation.analogs.map(a => <tr key={a.period}><td>{a.period}</td><td>{a.similar}</td><td>{a.different}</td></tr>)}</tbody></table></div>
+            <TableWrap label="历史时期对比" className="macro-table-wrap"><table className="macro-table"><thead><tr><th>时期</th><th>相似</th><th>不同</th></tr></thead>
+              <tbody>{result.interpretation.analogs.map(a => <tr key={a.period}><td>{a.period}</td><td>{a.similar}</td><td>{a.different}</td></tr>)}</tbody></table></TableWrap>
           </>}
           <h4>下个月盯什么</h4>
           <ul className="macro-ai__list">{result.interpretation.watch.map(w => <li key={w.item}><b>{w.item}</b>：{w.trigger}</li>)}</ul>

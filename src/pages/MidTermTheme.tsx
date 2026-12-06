@@ -24,7 +24,7 @@ function LinkGrid({ items, label }: { items: ThemeLink[]; label: string }): JSX.
 
 function Table({ label, head, rows }: { label: string; head: string[]; rows: ReactNode[][] }): JSX.Element {
   return (
-    <div className="mt-table" role="region" aria-label={label} tabIndex={0}>
+    <div className="mt-table ui-table-wrap" role="region" aria-label={label} tabIndex={0}>
       <table>
         <thead>
           <tr>

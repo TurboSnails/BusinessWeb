@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import { Download } from 'lucide-react'
 import { impliedPriceChange, type Snapshot } from './data'
+import { TableWrap } from '../../components/ui'
 
 const pct = (v: number) => (Number.isFinite(v) ? `${v >= 0 ? '+' : '−'}${(Math.abs(v) * 100).toFixed(1)}%` : '—')
 const share = (v?: number) => (v === undefined ? '—' : `${(v * 100).toFixed(1)}%`)
@@ -51,7 +52,7 @@ export default function SnapshotTable({ history }: { history: Snapshot[] }): JSX
         <p className="ate-note">共 {history.length} 期，每期是当周对比 4 周前那一周。点表头排序。</p>
         <button type="button" className="ate-reset" onClick={download}><Download size={15} aria-hidden="true" />下载 CSV</button>
       </div>
-      <div className="ate-table-wrap">
+      <TableWrap label="快照历史对比" className="ate-table-wrap">
         <table className="ate-snap-table">
           <thead><tr>{SNAPSHOT_COLUMNS.map(c => (
             <th key={c.key} scope="col" aria-sort={sort.key === c.key ? (sort.dir === 1 ? 'ascending' : 'descending') : 'none'}>
@@ -68,7 +69,7 @@ export default function SnapshotTable({ history }: { history: Snapshot[] }): JSX
             </tr>
           ))}</tbody>
         </table>
-      </div>
+      </TableWrap>
     </>
   )
 }

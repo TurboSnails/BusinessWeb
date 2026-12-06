@@ -59,7 +59,7 @@ function ScenarioCalculator({ inputs, setInputs, currency, setCurrency }: {
         <label>统一计价币种<select value={currency} onChange={e => setCurrency(e.target.value)}><option value="CNY">人民币 CNY</option><option value="HKD">港元 HKD</option><option value="USD">美元 USD</option>{!['CNY', 'HKD', 'USD'].includes(currency) && <option value={currency}>{currency}</option>}</select></label>
       </div>
       <p className="cv-note" id="cv-calculation-basis">下表填同一兑现时点的未来价格；分红为期间累计每股现金，不再投资。币种仅标注，不做换汇；未扣税费。概率可全部留空。</p>
-      <div className="cv-table-wrap" role="region" aria-label="三情景输入与收益，可横向滚动" tabIndex={0}>
+      <div className="cv-table-wrap ui-table-wrap" role="region" aria-label="三情景输入与收益，可横向滚动" tabIndex={0}>
         <table className="cv-scenario-table" aria-describedby="cv-calculation-basis">
           <thead><tr><th scope="col">情景</th><th scope="col">未来每股价格</th><th scope="col">累计每股分红</th><th scope="col">概率 %（选填）</th><th scope="col">持有期 / 年化收益</th></tr></thead>
           <tbody>{inputs.scenarios.map((row, i) => (
@@ -156,7 +156,7 @@ export default function ComprehensiveValuation(): JSX.Element {
       <section id="pricing" className="cv-section" aria-labelledby="cv-pricing-title">
         <h2 id="cv-pricing-title">什么价格：先还原财务，再交叉验证</h2>
         <p>选择适用的主锚与辅锚，解释共同假设和分歧。今日内在价值是折现到今天的现金流价值；未来情景价是某个兑现时点的假设交易价格，两者分列。</p>
-        <div className="cv-table-wrap" role="region" aria-label="估值方法与使用边界，可横向滚动" tabIndex={0}><table className="cv-method-table"><thead><tr><th scope="col">工具</th><th scope="col">怎样用</th><th scope="col">必须核对</th></tr></thead><tbody>{METHODS.map(([name, use, limit]) => <tr key={name}><th scope="row">{name}</th><td>{use}</td><td>{limit}</td></tr>)}</tbody></table></div>
+        <div className="cv-table-wrap ui-table-wrap" role="region" aria-label="估值方法与使用边界，可横向滚动" tabIndex={0}><table className="cv-method-table"><thead><tr><th scope="col">工具</th><th scope="col">怎样用</th><th scope="col">必须核对</th></tr></thead><tbody>{METHODS.map(([name, use, limit]) => <tr key={name}><th scope="row">{name}</th><td>{use}</td><td>{limit}</td></tr>)}</tbody></table></div>
         <p className="cv-note">现金流折现与财报自动采集可进入 <Link to="/dcf">DCF 计算器</Link> / <Link to="/valuation">估值工作台</Link>。下方测算用于比较你已建立的未来情景，不自动生成财报或目标价。</p>
       </section>
       <MultiplesAnalysis research={multiples} setResearch={value => setDraft(d => ({ ...d, multiples: value }))} inputs={inputs} currency={currency}

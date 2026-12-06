@@ -35,6 +35,7 @@ import {
 import type { Day, Holding, HoldingFx, Instant, PlanDocument, ResearchPosition, Venue } from '../types'
 import { useFxTable, usePriceData } from './usePriceData'
 import { writeReasonLabel } from '../uiLabels'
+import { TableWrap } from '../../../components/ui'
 
 const VENUE_LABEL: Record<Venue, string> = { cn: 'A股', hk: '港股', us: '美股' }
 const KIND_LABEL = { crypto: '加密资产', gold: '黄金', silver: '白银' } as const
@@ -311,7 +312,7 @@ export function ResearchImportPanel({
           )}
           {book === undefined && <p className="ip-muted">正在载入公司库，用来核对代码和名称…</p>}
           {book === null && <p className="ip-muted">公司库没有载入，代码和名称无法核对；仍可添加，请自己检查。</p>}
-          <div className="ip-table-wrap">
+          <TableWrap label="批量添加预览" className="ip-table-wrap">
             <table className="ip-table ip-import-table ip-stack-table">
               <caption>预览（还没保存）</caption>
               <thead>
@@ -375,7 +376,7 @@ export function ResearchImportPanel({
                 ))}
               </tbody>
             </table>
-          </div>
+          </TableWrap>
           {counts && (
             <p className="ip-muted" role="status">
               共 {parsed.lines.length} 行：将添加 {addCount} 条

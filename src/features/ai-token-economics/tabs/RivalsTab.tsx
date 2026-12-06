@@ -5,6 +5,7 @@ import { TabLink } from '../nav'
 import { latestOf, pointsOf } from '../industry'
 import type { Snapshot } from '../data'
 import { Kpis, SourceDetails, pctSigned, yi } from '../parts'
+import { TableWrap } from '../../../components/ui'
 
 const pct0 = (v: number) => `${v.toFixed(0)}%`
 const pct1 = (v: number) => `${v.toFixed(1)}%`
@@ -40,7 +41,7 @@ export default function RivalsTab({ snapshot, history }: { snapshot: Snapshot; h
           { label: 'OpenRouter 份额', value: `${pct0((orLast.tokens.anthropic ?? 0) / orTotal * 100)} : ${pct0((orLast.tokens.openai ?? 0) / orTotal * 100)}`, sub: `${orLast.week} 当周，开发者渠道` },
         ]} />
 
-        <div className="ate-table-wrap">
+        <TableWrap label="Claude 与 OpenAI 对比" className="ate-table-wrap">
           <table>
             <thead><tr><th>维度</th><th>Anthropic（Claude）</th><th>OpenAI（ChatGPT / Codex）</th></tr></thead>
             <tbody>
@@ -53,7 +54,7 @@ export default function RivalsTab({ snapshot, history }: { snapshot: Snapshot; h
               <tr><th scope="row">企业采用（Ramp）</th><td>{pass ? `${monthLabel(pass)}起采用率超过 OpenAI` : ''}；支出份额 {pct0(s.spendShare.anthropic.now * 100)}</td><td>采用率 2025 年中以后停在四成上下；支出份额 {pct0(s.spendShare.openai.now * 100)}</td></tr>
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <p className="ate-note">收入口径不同：Anthropic 按总额确认经 AWS、Google 云市场的销售，OpenAI 只确认分到的净额，直接比较会高估 Anthropic。Google（Gemini 应用月活约 {gem ? (gem.value / 100).toFixed(0) : '—'} 亿）是第三个对手，但不单独披露模型收入，Ramp 支出份额不到 2%。</p>
       </section>
 

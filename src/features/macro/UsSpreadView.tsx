@@ -5,6 +5,7 @@ import { niceTicks, signed } from './spread'
 import { US_HORIZONS, bucketOf, channelCheck, correlation, forwardPairs, horizonLabel, percentileRank, periodAverages, quantile, realSpreads, reversionScenarios, spreadBuckets, type UsSpreadSnapshot } from './usSpread'
 import { useElementWidth } from '../../hooks/useElementWidth'
 import './macro.css'
+import { TableWrap } from '../../components/ui'
 
 const W0 = 720
 const PAD = { l: 38, r: 44, t: 12, b: 20 }
@@ -243,7 +244,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
           <span className="macro-muted">横盘消化时假设盈利年增</span>
           {GROWTHS.map(g => <button key={g} type="button" className={`macro-long__tab${growth === g ? ' is-on' : ''}`} aria-pressed={growth === g} onClick={() => setGrowth(g)}>{Math.round(g * 100)}%</button>)}
         </div>
-        <div className="macro-table-wrap">
+        <TableWrap label="回归中位数情景" className="macro-table-wrap">
           <table className="macro-table macro-val">
             <thead><tr><th>回到哪个中位数</th><th className="macro-val__n">中位数</th><th className="macro-val__n">对应 PE</th><th className="macro-val__n">① 利率不变，指数需要</th><th className="macro-val__n">② 价格不变，利率需降到</th><th className="macro-val__n">③ 价格横盘，需要</th></tr></thead>
             <tbody>
@@ -259,7 +260,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <ul>
           <li><b>这是"距离"，不是"预测"：</b>均值回归不是必然。1990 年代息差长期低于全样本中位数，标普照样大涨；现实中也常常是三条路混着走，比如跌一些、利率降一些、盈利再涨一些。</li>
           <li><b>中位数取哪段很关键：</b>全样本中位数被 2009–21 年零利率期抬高了，所以名义和扣除通胀两种口径都另给了"零利率之前"的中位数；扣除通胀的口径还给了 2022 年以来本轮高利率期自己的中位数。同一个指标，锚点不同，算出来的距离可以从个位数到三成多。</li>
@@ -270,7 +271,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
       <section className="macro-card" aria-label="实际口径">
         <h3>扣除通胀后的息差（实际口径）：盈利收益率 − 10 年期 TIPS 实际利率</h3>
         <p className="macro-muted">盈利收益率（PE 的倒数）对应的是会随通胀增长的企业盈利，更接近实际回报；名义国债利率里含了通胀补偿。拿两者直接相减，通胀高、利率高的年份息差会被压低。换成 TIPS 实际利率，就把"利率高只是因为通胀高"这部分扣掉了。TIPS 是美国的通胀保值国债，本金随通胀调整，它的收益率就是扣掉通胀后的真实利率。</p>
-        <div className="macro-table-wrap">
+        <TableWrap label="实际口径息差" className="macro-table-wrap">
           <table className="macro-table macro-val">
             <thead><tr><th>时期</th><th className="macro-val__n">名义息差</th><th className="macro-val__n">实际口径</th><th className="macro-val__n">10 年期美债</th><th className="macro-val__n">Forward PE</th></tr></thead>
             <tbody>
@@ -278,7 +279,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
               <tr className="macro-spread__now"><td><b>现在（{now[0]}）</b></td><td className="macro-val__n"><b>{now[1].toFixed(2)}</b></td><td className="macro-val__n"><b>{num(realNow)}</b></td><td className="macro-val__n"><b>{now[4].toFixed(2)}%</b></td><td className="macro-val__n"><b>{now[3].toFixed(1)}</b></td></tr>
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <ul>
           <li><b>名义口径看，现在低是"利率回到正常"的结果：</b>2009–21 年零利率把息差撑到 4 以上，那段才是例外；1990 年代息差长期为负，美股照样大涨。</li>
           <li><b>实际口径看，补偿确实很薄：</b>现在 {num(realNow)}，处在 {rows[realFirst]?.[0].slice(0, 4)} 年以来 {realPct === undefined ? '—' : realPct.toFixed(0)}% 分位。TIPS 实际利率 {num(tipsNow, 2, '%')}，是 2008 年以来的高位，债券是真的变得有吸引力了，不只是通胀推高了名义利率。</li>
@@ -290,7 +291,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
       <section className="macro-card" aria-label="分组收益">
         <h3>按息差高低分五组，之后标普500 的表现</h3>
         <p className="macro-muted">把 1990 年以来每一周按当周息差从低到高平均分成五组，统计每组之后的年化涨跌（价格指数，不含分红）。粗体是现在所在的组。</p>
-        <div className="macro-table-wrap">
+        <TableWrap label="息差分组收益统计" className="macro-table-wrap">
           <table className="macro-table macro-val">
             <thead><tr><th>息差分组</th><th className="macro-val__n">区间（百分点）</th>{US_HORIZONS.map(h => <th key={h} className="macro-val__n">{horizonLabel(h)}后年化</th>)}<th className="macro-val__n">3 年后上涨占比</th></tr></thead>
             <tbody>
@@ -308,7 +309,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
               })}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
       </section>
 
       <section className="macro-card" aria-label="散点">
@@ -328,7 +329,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
       <section className="macro-card" aria-label="通道对照">
         <h3>对照：把 A 股的通道规则原样套到美股</h3>
         <p className="macro-muted">同样用约 750 个交易日（{data.window} 周）均值 ±{data.k} 倍标准差，相隔不到 4 周的触轨算一次。上轨触发 {check.ups.length} 次，下轨触发 {check.downs.length} 次。表中是之后的平均涨跌（未年化）。</p>
-        <div className="macro-table-wrap">
+        <TableWrap label="通道规则对照" className="macro-table-wrap">
           <table className="macro-table macro-val">
             <thead><tr><th>之后</th><th className="macro-val__n">触及上轨（"便宜"）</th><th className="macro-val__n">跌破下轨（"贵"）</th><th className="macro-val__n">平时任意一周</th></tr></thead>
             <tbody>
@@ -342,7 +343,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
               ))}
             </tbody>
           </table>
-        </div>
+        </TableWrap>
         <p className="macro-muted">
           触及上轨的日期：{check.ups.map(i => rows[i][0]).join('、') || '无'}。<br />
           跌破下轨的日期：{check.downs.map(i => rows[i][0]).join('、') || '无'}。<br />

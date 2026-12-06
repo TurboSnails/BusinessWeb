@@ -1,6 +1,7 @@
 import React from 'react'
 import type { Indicator, SeriesData } from './indicators'
 import { ARCHIVED_US_CRISES, type ArchivedCrisis } from './crisisHistory'
+import { TableWrap } from '../../components/ui'
 
 type CrisisEvent = { event: string; phase: string; month: string; archive?: ArchivedCrisis['archive'] }
 // 1997 年起取页面同一份月度历史，早期事件单独取已核对的档案口径。
@@ -42,7 +43,7 @@ export default function CrisisReference({ ind, d }: { ind: Indicator<string>; d:
     <section className="macro-crisis" aria-label={`${ind.name}典型危机参考`}>
       <h4>典型股市危机 · 历史参考</h4>
       <p className="macro-muted">对照高位附近与下跌阶段。以下均为月末读数，不是危机当天值，也不是期间最高或最低值。{us && '1997 年以前补用美联储档案：NYSE 旧口径仅作近似参照，1929 年另列经纪商借款金额。'}</p>
-      <div className="macro-table-wrap">
+      <TableWrap label="危机参考读数" className="macro-table-wrap">
         <table className="macro-table" aria-label={`${ind.name}危机参考读数`}>
           <thead><tr><th>事件与阶段</th><th>参考月份</th><th>{ind.name}</th>{us && <th>数据口径与出处</th>}</tr></thead>
           <tbody>
@@ -69,7 +70,7 @@ export default function CrisisReference({ ind, d }: { ind: Indicator<string>; d:
             })}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <p className="macro-muted">口径：{d.note ?? (ind.key === 'cashDebt' ? '现金账户和保证金账户的自由贷方余额之和 ÷ 保证金债务。' : ind.name)}{ind.key === 'cashDebt' && ' 比例回升也可能来自债务下降，不能直接理解为新增现金流入。'}{ind.key === 'marginGdp' && ' GDP 为现有历史修订值，非当时实时公布版本。'}</p>
       {us ? <>
         <p className="macro-muted">来源：<a href="https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics" target="_blank" rel="noreferrer">FINRA 保证金统计</a>{ind.key === 'marginGdp' && <> · <a href="https://fred.stlouisfed.org/series/GDP" target="_blank" rel="noreferrer">FRED 名义 GDP</a></>}。2010 年 2 月起 FINRA 统一覆盖会员券商；1973–1974、1987 年为 NYSE 会员券商旧版统计，覆盖范围与证券类别不同，不能视为完全可比。早期档案比例单独计算，不纳入长历史曲线与历史分位。{ind.key === 'marginGdp' && '档案分母使用 2026-10-07 读取的对应季度 GDP 修订值（季调折年），不是当时已公布的实时值。'}</p>

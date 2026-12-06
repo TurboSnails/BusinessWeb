@@ -7,6 +7,7 @@ import { GrowthLadder, pctSigned, times, yi, type LadderRow } from '../parts'
 import { TabLink } from '../nav'
 import type { AteTab } from '../tabIds'
 import DangerCheck from './DangerCheck'
+import { TableWrap } from '../../../components/ui'
 
 type Dir = '上升' | '高增长' | '减速' | '持平' | '分化' | '下降' | '上涨'
 const DIR_CLASS: Record<Dir, 'up' | 'warn' | 'flat'> = { 上升: 'up', 高增长: 'up', 减速: 'warn', 持平: 'warn', 分化: 'warn', 下降: 'flat', 上涨: 'warn' }
@@ -132,7 +133,7 @@ export default function OverviewTab({ snapshot, history }: { snapshot: Snapshot;
 
       <section className="ate-section" aria-labelledby="ate-signals">
         <h2 id="ate-signals">各维度的最新读数</h2>
-        <div className="ate-table-wrap">
+        <TableWrap label="各维度最新读数" className="ate-table-wrap">
           <table className="ate-signal-table">
             <thead><tr><th>维度</th><th>最新</th><th>对比</th><th>方向</th></tr></thead>
             <tbody>{signals.map(s => (
@@ -144,7 +145,7 @@ export default function OverviewTab({ snapshot, history }: { snapshot: Snapshot;
               </tr>
             ))}</tbody>
           </table>
-        </div>
+        </TableWrap>
         <p className="ate-note">点维度名进入对应页签。“方向”比较的是增速本身：上升 = 增速比之前高，减速 = 仍在增长但增速回落，分化 = 同一层的公司走势相反。</p>
       </section>
 

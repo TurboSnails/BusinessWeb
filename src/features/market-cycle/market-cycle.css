@@ -173,8 +173,10 @@
 .cycle-issues { font-size: .85rem; padding-left: 1.2em; display: grid; gap: 4px; overflow-wrap: anywhere; }
 .cycle-section h4 { margin: 16px 0 8px; font-size: .95rem; }
 .cycle-table-wrap { overflow-x: auto; }
-.cycle-facts { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.cycle-facts { width: 100%; min-width: 480px; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
 .cycle-facts th, .cycle-facts td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+.cycle-facts td:nth-child(3), .cycle-facts th:nth-child(3),
+.cycle-facts td:nth-child(4), .cycle-facts th:nth-child(4) { white-space: nowrap; }
 .cycle-facts th { color: var(--text-secondary); font-weight: 400; font-size: .75rem; }
 @media (max-width: 720px) {
   .cycle-overview > div { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 6px; }
@@ -316,6 +318,8 @@
   .cycle-intro p { display: none; }
   .cycle-timeline__table .cycle-sig-full { display: none; }
   .cycle-timeline__table .cycle-sig-short { display: inline; }
+  /* 缺数据时写的是原因（如「缺少成交额基准」）：给够宽度最多折两行，表格本身横滑 */
+  .cycle-timeline__table .cycle-dot { min-width: 4.8em; }
 }
 
 /* 周报历史：桌面写全称，手机用短标签（偏多 / 偏空 / 偏低估 / 中性），避免单元格折成三行 */

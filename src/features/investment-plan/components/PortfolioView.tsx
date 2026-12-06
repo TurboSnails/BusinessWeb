@@ -13,6 +13,7 @@ import {
 import { fenToYuan, bpsToPercent } from '../money'
 import { StressSection } from './StressSection'
 import type { ExposureCurrency, ExposureMarket, PlanDocument } from '../types'
+import { TableWrap } from '../../../components/ui'
 
 const pctText = (bps: number): string => `${bpsToPercent(Math.round(bps / 10) * 10)}%`
 const yuanText = (fen: bigint): string => {
@@ -113,7 +114,7 @@ export function PortfolioView({ doc }: { doc: PlanDocument }): JSX.Element {
           <BucketTable<ExposureMarket> caption="按市场" buckets={view.byMarket} labelOf={k => MARKET_LABEL[k]} />
           <BucketTable<string> caption="按行业" buckets={view.bySector} labelOf={k => k} />
           {view.holdings.some(h => h.holding) && (
-            <div className="ip-table-wrap">
+            <TableWrap label="持仓成本与盈亏" className="ip-table-wrap">
               <table className="ip-table ip-pnl-table">
                 <caption>持仓成本与盈亏（有原币明细的行）</caption>
                 <thead>
@@ -154,7 +155,7 @@ export function PortfolioView({ doc }: { doc: PlanDocument }): JSX.Element {
                     ))}
                 </tbody>
               </table>
-            </div>
+            </TableWrap>
           )}
           <p className="ip-muted">
             「按当前汇率折算」= 原币盈亏 × 当前折算汇率，不含汇兑损益，不要当成人民币盈亏（成本日汇率不同时两者会差一截）。

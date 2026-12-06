@@ -10,6 +10,7 @@ import UnitEconomics from './UnitEconomics'
 import TimeSeriesChart from '../TimeSeriesChart'
 import type { TsSeries } from '../series'
 import { TabLink } from '../nav'
+import { TableWrap } from '../../../components/ui'
 
 const pct = (v: number, digits = 1) => Number.isFinite(v) ? `${v >= 0 ? '+' : '−'}${(Math.abs(v) * 100).toFixed(digits)}%` : '—'
 const usd = (v: number) => `$${v.toFixed(2)}`
@@ -105,7 +106,7 @@ export default function PriceTab({ snapshot, saved, history, state, refresh }: {
         <summary>为什么不能把用量和综合单价直接相乘</summary>
         <p>{(1 + snapshot.tokenUsage).toFixed(3)} × {(1 + snapshot.price.combined.change).toFixed(3)} − 1 = <b>{pct(naive)}</b>，而 Ramp 报告的花费变化是 <b>{pct(RAMP_WEEKLY.tokenSpend)}</b>。用量与花费覆盖 Ramp 跟踪的<b>全部模型供应商</b>，综合单价只覆盖 <b>OpenAI 与 Anthropic</b>。同口径单价应由花费与用量反推：{(1 + snapshot.tokenSpend).toFixed(3)} ÷ {(1 + snapshot.tokenUsage).toFixed(3)} − 1 = <b>{pct(implied)}</b>。</p>
       </details>
-      <div className="ate-table-wrap">
+      <TableWrap label="加权单价走势" className="ate-table-wrap">
         <table className="ate-vendor-table">
           <caption className="ate-caption">每百万 Token 综合价格（美元，按客户实际型号组合加权，非官方标价；{snapshot.comparedWeekEnding} 当周 → {snapshot.weekEnding} 当周）</caption>
           <thead><tr><th>供应商</th><th><abbr title={`${snapshot.comparedWeekEnding} 当周`}>{md(snapshot.comparedWeekEnding)}</abbr></th><th><abbr title={`${snapshot.weekEnding} 当周`}>{md(snapshot.weekEnding)}</abbr></th><th>变化</th><th>花费份额</th></tr></thead>
@@ -113,7 +114,7 @@ export default function PriceTab({ snapshot, saved, history, state, refresh }: {
             <tr key={v.name}><th scope="row">{v.name}</th><td>{usd(v.before)}</td><td>{usd(v.after)}</td><td>{pct(v.reportedChange)}</td><td>{v.spendShare ? pct(v.spendShare, 1).replace('+', '') : '—'}</td></tr>
           ))}</tbody>
         </table>
-      </div>
+      </TableWrap>
       <p className="ate-note">OpenAI 降得更快，可能包含客户改用便宜型号；Ramp 跟踪的五家供应商花费份额合计 {(trackedShare * 100).toFixed(1)}%。不能由此判断谁的利润率更高：推理成本、渠道分成与产品结构都不同。</p>
       {history.length > 1 && <details className="ate-sources" id="ate-history">
         <summary>历次快照（{history.length} 期，可排序、可下载）</summary>
@@ -125,7 +126,7 @@ export default function PriceTab({ snapshot, saved, history, state, refresh }: {
     <section className="ate-section" aria-labelledby="ate-price">
       <h2 id="ate-price">官方标价：同档新一代普遍降价</h2>
       <p>每百万 Token 输入 / 输出的官方标价（美元），同档新旧型号比较，2026-11-28 查看。标价下降不等于客户实际单价同幅下降：Ramp 的综合单价还包含客户在型号之间的迁移。</p>
-      <div className="ate-table-wrap">
+      <TableWrap label="官方标价列表" className="ate-table-wrap">
         <table className="ate-pricelist">
           <thead><tr><th>对象</th><th>变化</th><th>来源</th></tr></thead>
           <tbody>{PRICE_EVENTS.map(e => {
@@ -133,7 +134,7 @@ export default function PriceTab({ snapshot, saved, history, state, refresh }: {
             return <tr key={e.item}><th scope="row">{e.item}</th><td>{e.change}</td><td>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{e.status}</a> : <span className="ate-tag">{e.status}</span>}</td></tr>
           })}</tbody>
         </table>
-      </div>
+      </TableWrap>
     </section>
 
       <ComputePrice />

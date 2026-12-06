@@ -5,6 +5,7 @@ import { HORIZONS, average, niceTicks, signed, baselineReturn, buildChannel, for
 import { CN_ERP } from './indicatorRegistry'
 import { useElementWidth } from '../../hooks/useElementWidth'
 import './macro.css'
+import { TableWrap } from '../../components/ui'
 
 const W0 = 720
 const PAD = { l: 34, r: 40, t: 12, b: 20 }
@@ -26,7 +27,7 @@ function EventTable({ title, hint, events, data, base }: { title: string; hint: 
     <section className="macro-card" aria-label={title}>
       <h3>{title}</h3>
       <p className="macro-muted">{hint}</p>
-      <div className="macro-table-wrap">
+      <TableWrap label={`${title}明细`} className="macro-table-wrap">
         <table className="macro-table macro-val">
           <thead><tr><th>触轨首日</th>{HORIZONS.map(h => <th key={h} className="macro-val__n">{h} 日后</th>)}</tr></thead>
           <tbody>
@@ -35,7 +36,7 @@ function EventTable({ title, hint, events, data, base }: { title: string; hint: 
             <tr><td className="macro-muted">平时任意一天</td>{base.map((v, c) => <td key={c} className="macro-val__n macro-muted">{signed(v)}</td>)}</tr>
           </tbody>
         </table>
-      </div>
+      </TableWrap>
     </section>
   )
 }

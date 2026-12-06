@@ -6,6 +6,7 @@ import TimeSeriesSection from '../TimeSeriesSection'
 import { TabLink } from '../nav'
 import { yi } from '../parts'
 import LabsGrowth from './LabsGrowth'
+import { TableWrap } from '../../../components/ui'
 
 /** 前沿实验室页签：增速分化、收入走势、收入集中度、Anthropic 利润 */
 export default function LabsTab({ history }: { history: Snapshot[] }): JSX.Element {
@@ -26,13 +27,13 @@ export default function LabsTab({ history }: { history: Snapshot[] }): JSX.Eleme
       <section className="ate-section" aria-labelledby="ate-profit">
         <h2 id="ate-profit">Anthropic 的利润：二季度转正，三季度又亏</h2>
         <p>Ramp 的数据只到客户付了多少钱，回答不了利润。能核对利润的只有 Anthropic 的招股书：2026 年 10 月 26 日公开递交，{ANTHROPIC_IPO.listedOn.slice(5, 7)} 月 {Number(ANTHROPIC_IPO.listedOn.slice(8))} 日在{ANTHROPIC_IPO.exchange}上市（代码 {ANTHROPIC_IPO.ticker}，发行价 {ANTHROPIC_IPO.pricedAt} 美元）。OpenAI 未上市，只有媒体报道的数字。</p>
-        <div className="ate-table-wrap">
+        <TableWrap label="Anthropic 财务摘要" className="ate-table-wrap">
           <table>
             <caption className="ate-caption">Anthropic 财务（美元，招股书经媒体报道）</caption>
             <thead><tr><th>项目</th><th>2025 全年</th><th>2026 上半年</th><th>2026 三季度</th></tr></thead>
             <tbody>{rows.map(r => <tr key={r.label}><th scope="row">{r.label}</th><td>{cell(r.y25)}</td><td>{cell(r.h1)}</td><td>{cell(r.q3)}</td></tr>)}</tbody>
           </table>
-        </div>
+        </TableWrap>
         <ul>
           <li>2025 年花在算力上的钱比收入还多，营业亏损 {yi(fin.operatingLoss2025)} 美元。</li>
           <li>2026 年上半年收入约为去年同期的 {revenueGrowthH1().toFixed(1)} 倍；一季度营业亏损约 17 亿，<b>二季度营业利润 {yi(fin.operatingIncomeQ2_2026)} 美元</b>。</li>

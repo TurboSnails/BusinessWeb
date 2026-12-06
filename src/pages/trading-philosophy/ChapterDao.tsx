@@ -1,5 +1,6 @@
 import React from 'react'
 import { Target, Thermometer, Coins } from 'lucide-react'
+import { TableWrap } from '../../components/ui'
 
 /** 一、投资之"道" */
 export function ChapterDao(): JSX.Element {
@@ -24,7 +25,7 @@ export function ChapterDao(): JSX.Element {
       <h3 style={{ fontSize: '1.2rem', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '16px' }}>
         1. 三大确定性原则
       </h3>
-      <div style={{ overflowX: 'auto', marginBottom: '16px' }}>
+      <TableWrap label="三大确定性原则" className="tp-table">
         <table style={{
           width: '100%',
           borderCollapse: 'separate',
@@ -102,7 +103,7 @@ export function ChapterDao(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
       <div style={{ paddingLeft: '16px', borderLeft: '4px solid var(--accent)' }}>
         <p style={{ margin: '8px 0', color: 'var(--text-secondary)', lineHeight: '1.8' }}>
           <strong>核心理念:</strong>
@@ -119,7 +120,7 @@ export function ChapterDao(): JSX.Element {
       <h3 style={{ fontSize: '1.2rem', fontWeight: '600', color: 'var(--text-primary)', marginBottom: '16px' }}>
         2. 交易的本质转变
       </h3>
-      <div style={{ overflowX: 'auto', marginBottom: '16px' }}>
+      <TableWrap label="交易的本质转变" className="tp-table">
         <table style={{
           width: '100%',
           borderCollapse: 'collapse',
@@ -215,7 +216,7 @@ export function ChapterDao(): JSX.Element {
             ))}
           </tbody>
         </table>
-      </div>
+      </TableWrap>
     </div>
   </section>
   )

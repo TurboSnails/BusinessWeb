@@ -12,6 +12,7 @@ import {
 } from '../investView'
 import { useCompanyQuotes, type CompanyQuote, type CompanyQuotes } from '../companyQuotes'
 import { OWNER_LINES, OWNER_THEME_CAP_BPS } from '../../investment-plan/ownerPortfolio'
+import { TableWrap } from '../../../components/ui'
 
 const STANCE_TONE: Record<Stance, string> = { 偏多: 'up', 中性: 'flat', 偏空: 'warn' }
 const RATING_TONE: Record<Rating, string> = { 买入: 'up', 持有: 'up', 观察: 'flat', 等待证据: 'wait', 回避: 'warn' }
@@ -93,12 +94,12 @@ function CompanyTable({ quotes }: { quotes: CompanyQuotes | null }): JSX.Element
         </div>
       </div>
       <p className="ate-inv__count" role="status">显示 {rows.length} / {COMPANIES.length} 家</p>
-      <div className="ate-table-wrap">
+      <TableWrap label="公司评级列表" className="ate-table-wrap">
         <table className="ate-inv-table">
           <thead><tr><th>公司</th><th>评级</th><th>最新价 · 旧模型赔率</th><th>理由</th><th>什么会改判</th></tr></thead>
           <tbody>{rows.map(c => <Row key={c.code} c={c} live={liveOf(c, quotes)} />)}</tbody>
         </table>
-      </div>
+      </TableWrap>
       {rows.length === 0 && <p className="ate-note">没有符合条件的公司，换一个筛选。</p>}
     </>
   )
@@ -206,25 +207,25 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
 
       <section className="ate-section" aria-labelledby="ate-inv-split">
         <h2 id="ate-inv-split">三方分歧与裁决（{splits.length} 家）</h2>
-        <div className="ate-table-wrap">
+        <TableWrap label="三方分歧裁决" className="ate-table-wrap">
           <table className="ate-inv-split">
             <thead><tr><th>公司</th>{REVIEWERS.map(r => <th key={r}>{r}</th>)}<th>裁决</th></tr></thead>
             <tbody>{splits.map(c => (
               <tr key={c.code}><th scope="row">{c.code}</th>{c.votes.map((v, i) => <td key={REVIEWERS[i]}>{v}</td>)}<td><b>{c.rating}</b>{c.ruling ? `：${c.ruling}` : ''}</td></tr>
             ))}</tbody>
           </table>
-        </div>
+        </TableWrap>
         <p className="ate-note">层级观点只有两处分歧：大型云（Cursor 偏多，另两方中性：资本开支快于收入、积压订单集中在亏损的模型公司）与 AI 应用（Cursor 中性偏空），均按多数一方的理由裁为中性。</p>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-inv-cal">
         <h2 id="ate-inv-cal">验证日历</h2>
-        <div className="ate-table-wrap">
+        <TableWrap label="验证日历" className="ate-table-wrap">
           <table className="ate-inv-cal">
             <thead><tr><th>时间</th><th>看什么</th><th>会改变什么</th></tr></thead>
             <tbody>{CALENDAR.map(c => <tr key={c.what}><th scope="row">{c.when}</th><td>{c.what}</td><td>{c.changes}</td></tr>)}</tbody>
           </table>
-        </div>
+        </TableWrap>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-inv-owner">

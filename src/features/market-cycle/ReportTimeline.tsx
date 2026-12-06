@@ -19,7 +19,7 @@ export default function ReportTimeline({ report, market }: { report: AutomaticRe
   const first = records.at(-1)?.weekEnding
   return <div className="cycle-timeline">
     <p className="macro-muted">{label}：共 {records.length} 期周报{first ? `，自 ${first} 那周起` : ''}（最多保留52期，同一周重复运行只保留最后一次）。每行是<strong>当时记录</strong>的结论与投票，不按现行规则重算；缺失周说明那周没有生成周报。</p>
-    {records.length === 0 ? <p>周报里还没有这个指数的记录。</p> : <div className="cycle-table-wrap" role="region" aria-label={`${label}周报历史`} tabIndex={0}>
+    {records.length === 0 ? <p>周报里还没有这个指数的记录。</p> : <div className="cycle-table-wrap ui-table-wrap" role="region" aria-label={`${label}周报历史`} tabIndex={0}>
       <table className="cycle-facts cycle-timeline__table">
         <thead><tr><th scope="col">周末</th><th scope="col">当时结论</th>{ORDER.map(id => <th key={id} scope="col">{SHORT[id]}</th>)}<th scope="col">分层读数（当时）</th></tr></thead>
         <tbody>{records.map(r => {
