@@ -8,6 +8,10 @@ import macro from '../../../public/data/macro-posture.json'
 import significance from '../../../docs/research/macro-significance-2026-11-25/results.json'
 import monthEnd from '../../../docs/research/month-end-close-2026-11-25/results.json'
 import robustness from '../../../docs/research/robustness-2026-11-25/results.json'
+// 上限对照（第二章）：各上限来自降波动确认检验的上限表与分块自助法区间；三地股票合计来自 L-113
+import capTable from '../../../docs/research/vol-target-confirm-2026-11-25/cap-table.json'
+import capIntervals from '../../../docs/research/vol-target-confirm-2026-11-25/cap-intervals.json'
+import sizing from '../../../docs/research/portfolio-sizing-2026-11-30/results.json'
 // 按收益目标的配置：页面数据由 scripts/export-return-objective.mjs 从研究结果导出
 import returnObjective from '../../data/return-objective.json'
 import returnObjectiveResults from '../../../docs/research/return-objective-2026-11-28/results.json'
@@ -224,6 +228,53 @@ describe('现行版本的回测数字与数据一致', () => {
   })
 })
 
+
+describe('上限对照（第二章）与研究结果一致', () => {
+  const spec = currentSpec()
+  const scope = spec.sections.find(s => s.id === 'scope')
+  const caption = '上限对照（1973–2026，次月第 3 个交易日收盘成交、按日净值；对照一直持有标普）'
+  const hold = { cagr: monthEnd.table.E1.buyhold.cagr, maxDd: monthEnd.e1DailyDrawdown.buyhold.maxDd }
+  const caps = ['1', '0.8', '0.7', '0.6'] as const
+
+  it('四个上限与持有标普：年化、按日回撤、较差 5% 情形、与持有标普之差、护栏，按显示精度一位小数', () => {
+    const rows = tableRows(scope, caption)
+    expect(rows).toHaveLength(caps.length + 1)
+    caps.forEach((key, i) => {
+      const row = rows[i]
+      const r = capTable['1973–2026'][key]
+      expect(num(row[0])).toBe(Number(key) * 100)
+      expectNear(`${row[0]} 年化`, num(row[1]), r.cagr * 100, 0.05)
+      expectNear(`${row[0]} 回撤`, num(row[2]), r.dailyMaxDd * 100, 0.05)
+      expectNear(`${row[0]} 较差 5%`, num(row[3]), capIntervals.caps[key].dailyMaxDd.p5 * 100, 0.05)
+      const dCagr = (r.cagr - hold.cagr) * 100
+      const dDd = (Math.abs(r.dailyMaxDd) - Math.abs(hold.maxDd)) * 100
+      expectNear(`${row[0]} 年化差`, num(row[4]), dCagr, 0.05)
+      expectNear(`${row[0]} 回撤差`, num(row[5]), dDd, 0.05)
+      // 目标第一条：年化多出的大于回撤加深的；第二条（护栏）：年化最多少 1 个百分点
+      expect(dCagr > dDd).toBe(true)
+      expect(row[6]).toBe(dCagr >= -1 ? '守住' : '没守住')
+    })
+    const last = rows[caps.length]
+    expectNear('持有标普 年化', num(last[1]), hold.cagr * 100, 0.05)
+    expectNear('持有标普 回撤', num(last[2]), hold.maxDd * 100, 0.05)
+    // 建议值是唯一守住护栏的那一行，且最深回撤发生在 2020 年
+    expect(rows.filter(row => row[6] === '守住').map(row => row[0])).toEqual(['100%（建议）'])
+    expect(monthEnd.e1DailyDrawdown.strategy.trough.slice(0, 4)).toBe('2020')
+    expectNear('100% 回撤与主口径相同', capTable['1973–2026']['1'].dailyMaxDd, monthEnd.e1DailyDrawdown.strategy.maxDd, 1e-9)
+  })
+
+  it('三地股票合计一段引用的 L-113 数字与结果一致；第十章的损失预期按 100% 写', () => {
+    const text = JSON.stringify(scope)
+    for (const share of ['0.35', '0.5', '0.75', '1.0'] as const) {
+      const mdd = (sizing.grid.bond as Record<string, { full: { mdd: number } }>)[share].full.mdd
+      expect(text).toContain(`${Math.round(Number(share) * 100)}% 时${share === '0.35' ? '最大回撤 ' : ' '}−${Math.abs(mdd * 100).toFixed(1)}%`)
+    }
+    expect(text).not.toContain('检查线：')
+    const matrix = JSON.stringify(spec.sections.find(s => s.id === 'matrix'))
+    expect(matrix).toContain(`按日跌了 ${Math.abs(capTable['1973–2026']['1'].dailyMaxDd * 100).toFixed(1)}%`)
+    expect(matrix).toContain(`约 −${Math.abs(capIntervals.caps['1'].dailyMaxDd.p5 * 100).toFixed(1)}%`)
+  })
+})
 
 describe('按收益目标的配置（第十七章）与导出数据、研究结果一致', () => {
   const spec = currentSpec()

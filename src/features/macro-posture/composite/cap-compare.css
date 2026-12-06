@@ -1,0 +1,9 @@
+/* 美股上限对照表（综合策略换算卡、宏观攻守结论卡共用） */
+.cap-compare__wrap { max-width: 100%; overflow-x: auto; margin: 6px 0; }
+.cap-compare { border-collapse: collapse; font-size: 0.8rem; line-height: 1.45; min-width: 100%; }
+.cap-compare caption { caption-side: bottom; text-align: left; padding-top: 4px; color: var(--text-secondary); font-size: 0.75rem; }
+.cap-compare th, .cap-compare td { padding: 3px 8px; border-bottom: 1px solid var(--border-subtle); text-align: left; white-space: nowrap; }
+.cap-compare thead th { color: var(--text-secondary); font-weight: 600; }
+.cap-compare .num { text-align: right; font-variant-numeric: tabular-nums; }
+.cap-compare tr.is-highlight th,
+.cap-compare tr.is-highlight td { background: color-mix(in srgb, var(--accent, #0a84ff) 10%, transparent); font-weight: 600; }

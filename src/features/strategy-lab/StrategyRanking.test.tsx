@@ -1,7 +1,8 @@
 import React from 'react'
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { RANKING, WEIGHTS } from './data/strategy-ranking'
+import { PLAN, RANKING, WEIGHTS } from './data/strategy-ranking'
+import sizing from '../../../docs/research/portfolio-sizing-2026-11-30/results.json'
 import StrategyRanking from './StrategyRanking'
 
 describe('策略实验室 · 综合排名', () => {
@@ -29,6 +30,32 @@ describe('策略实验室 · 综合排名', () => {
     expect(screen.getByTestId('lab-ranking-bets').textContent).toContain('只保留一层')
     expect(within(screen.getByTestId('lab-ranking-plan')).getAllByRole('row').length).toBeGreaterThan(3)
     expect(screen.getByTestId('lab-ranking').textContent).toContain('不构成个人投资建议')
-    expect(screen.getByTestId('lab-ranking-profile').textContent).toContain('25%')
+    expect(screen.getByTestId('lab-ranking-profile').textContent).toContain('年化最多少 1 个百分点')
+    expect(screen.getByTestId('lab-ranking-plan-source').textContent).toContain('L-113')
+  })
+
+  it('示例组合的股票占比按年化护栏选：L-113 里年化最多比满仓少 1 个百分点的最低一档', () => {
+    const grid = Object.entries(sizing.grid.bond).map(([k, v]) => ({ share: Number(k), annual: v.full.annual, mdd: v.full.mdd }))
+    const full = grid.find(g => g.share === 1)!
+    // 第一条：年化多出的（百分点）大于回撤加深的（百分点，变浅为负）；第二条：年化最多少 1 个百分点
+    const ok = grid.filter(g => {
+      const dCagr = (g.annual - full.annual) * 100
+      const dDd = (Math.abs(g.mdd) - Math.abs(full.mdd)) * 100
+      return dCagr >= -1 && dCagr > dDd
+    })
+    const lowest = ok.reduce((a, b) => (b.share < a.share ? b : a))
+    expect(lowest.share).toBe(0.75)
+    // 75% 只比护栏高 0.004 个百分点，示例取高一档 80% 留余量，它也必须过线
+    const pick = grid.find(g => g.share === 0.8)!
+    expect(ok.some(g => g.share === 0.8)).toBe(true)
+    const text = [...PLAN.principles, PLAN.source, ...PLAN.risks].join('\n')
+    for (const g of [lowest, pick]) {
+      expect(text).toContain(`${(g.annual * 100).toFixed(2)}%`)
+      expect(text).toContain(`−${Math.abs(g.mdd * 100).toFixed(1)}%`)
+    }
+    expect(text).toContain(`${(full.annual * 100).toFixed(2)}%`)
+    expect(text).toContain(`−${Math.abs(full.mdd * 100).toFixed(1)}%`)
+    // 股票各行合计约 80%，港股仍用高股息替代
+    expect(PLAN.rows.find(r => r.part === '港股')?.how).toContain('L-098')
   })
 })

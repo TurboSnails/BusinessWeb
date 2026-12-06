@@ -94,7 +94,7 @@ export function StrategiesTab(): JSX.Element {
     <div className="fq-st" data-testid="strategies-tab">
       <section className="fq-st-reality" aria-labelledby="fq-st-reality-title">
         <h3 id="fq-st-reality-title">先做回撤现实检查</h3>
-        <p><strong>所有预设前 20% 的历史最大回撤约为 {formatPercent(Math.min(...drawdowns))} 至 {formatPercent(Math.max(...drawdowns))}。</strong>本站默认的承受上限是 <strong>25% 最大回撤</strong>，这些记录明显越界。</p>
+        <p><strong>所有预设前 20% 的历史最大回撤约为 {formatPercent(Math.min(...drawdowns))} 至 {formatPercent(Math.max(...drawdowns))}。</strong>本站 2026-12-06 起不设回撤上限，但要求先看清<strong>最坏会跌多少</strong>：单独满仓持有任何一个预设，都要准备好承受这样的下跌。</p>
         <p>预设的全期绝对回撤来自扣成本日频回测；超额回撤、所有分段数字及股票池基准行均由未扣成本月度分组序列计算，采用市值加权口径。绝对回撤看组合自身亏损，超额回撤看相对股票池净值从历史高点跌落的幅度。</p>
         <div className="fq-st-table-wrap">
           <table className="fq-st-table">

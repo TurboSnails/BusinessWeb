@@ -32,7 +32,8 @@ describe('策略回测页签', () => {
     mockedUseEvidence.mockReturnValue({ state: 'ok', data: strategiesFixture })
     renderTab()
     const reality = document.querySelectorAll('.fq-st > section')[0]
-    expect(reality.textContent).toContain('25% 最大回撤')
+    expect(reality.textContent).toContain('不设回撤上限')
+    expect(reality.textContent).toContain('最坏会跌多少')
     expect(reality.textContent).toContain('预设：扣成本日频')
     expect(reality.textContent).toContain('基准：月度未扣成本')
     expect(reality.textContent).toContain('股票池基准（市值加权）')

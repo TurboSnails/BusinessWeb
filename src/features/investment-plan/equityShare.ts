@@ -1,11 +1,41 @@
-// 全组合股票占比检查线（说明书 v1.3.2 第二章，L-113）。
-// 三地股票合计占投资资产的比例：要在 2008 那种三地同时暴跌里守住 −25%，约不超过 35%。
+// 三地股票合计占比读数（说明书 v1.3.4 第二、十五章，L-113）。
+// 2026-12-06 起不再设 35% 检查线（那条线来自已经取消的 25% 回撤上限），改为报告：
+// 当前占比，以及按含 2008 的历史估算、这个占比在 2008 级别三地同时暴跌里的最大回撤。
+// 估算来自 L-113（2005-01 至 2026-11，股票按美股 43 / A 股 36 / 港股 21，其余放上证国债，月末调回，按日回撤），
+// 股票占比 30%–100% 每 5% 一档，档间线性插值；低于 30% 没有测过，只说「比 30% 时浅」。
 // 投资资产 = 配置类别 + 研究持仓；应急备用金不算（它不该承担市场回撤）。未知不是 0：缺金额就不下结论。
+import sizing from '../../../docs/research/portfolio-sizing-2026-11-30/results.json'
 import { yuanToFen } from './money'
 import type { Day, Mark, PlanDocument } from './types'
 
-/** 检查线：35%（L-113：35% 时最大回撤 −22.6%，40% 时 −26.3%） */
-export const EQUITY_LINE_BPS = 3500
+/** L-113 国债防守版：股票占比（基点）→ 2005 年起按日最大回撤（负数），按占比升序 */
+export const CRISIS_DRAWDOWN_GRID: readonly { shareBps: number; mdd: number }[] = Object.entries(sizing.grid.bond)
+  .map(([share, row]) => ({ shareBps: Math.round(Number(share) * 10000), mdd: row.full.mdd }))
+  .sort((a, b) => a.shareBps - b.shareBps)
+
+export type CrisisEstimate =
+  /** 落在测过的范围里：正好一档（exact）或两档之间插值 */
+  | { kind: 'exact' | 'interpolated'; mdd: number; lowerBps: number; upperBps: number }
+  /** 低于最低一档：只知道比最低一档浅 */
+  | { kind: 'below'; mdd: number; lowerBps: number; upperBps: number }
+
+/** 按 L-113 估算某个股票占比在 2008 级别危机里的最大回撤 */
+export function estimateCrisisDrawdown(shareBps: number): CrisisEstimate {
+  const grid = CRISIS_DRAWDOWN_GRID
+  const first = grid[0]
+  if (shareBps < first.shareBps) return { kind: 'below', mdd: first.mdd, lowerBps: first.shareBps, upperBps: first.shareBps }
+  for (let i = 0; i < grid.length; i++) {
+    const p = grid[i]
+    if (shareBps === p.shareBps) return { kind: 'exact', mdd: p.mdd, lowerBps: p.shareBps, upperBps: p.shareBps }
+    const q = grid[i + 1]
+    if (q && shareBps < q.shareBps) {
+      const t = (shareBps - p.shareBps) / (q.shareBps - p.shareBps)
+      return { kind: 'interpolated', mdd: p.mdd + t * (q.mdd - p.mdd), lowerBps: p.shareBps, upperBps: q.shareBps }
+    }
+  }
+  const last = grid[grid.length - 1]
+  return { kind: 'exact', mdd: last.mdd, lowerBps: last.shareBps, upperBps: last.shareBps }
+}
 
 export type AllocationKind = 'equity' | 'defensive' | 'other'
 
@@ -23,8 +53,10 @@ export function classifyAllocation(label: string, riskTags: string[] = []): Allo
 export type EquityShareView =
   | { state: 'unknown'; reason: string }
   | {
-      state: 'within' | 'breached'
+      state: 'known'
       shareBps: number
+      /** 这个占比在 2008 级别危机里的最大回撤估算 */
+      crisis: CrisisEstimate
       /** 判断不了类别、按非股票计的配置类别名 */
       unclassified: string[]
       /** 用到的金额里最早的日期；没有日期为 null */
@@ -65,8 +97,9 @@ export function selectEquityShare(doc: PlanDocument): EquityShareView {
   const shareBps = Number((equity * 10000n) / total)
   const days = marks.map(m => m.asOf).filter((d): d is Day => !!d).sort()
   return {
-    state: shareBps > EQUITY_LINE_BPS ? 'breached' : 'within',
+    state: 'known',
     shareBps,
+    crisis: estimateCrisisDrawdown(shareBps),
     unclassified,
     asOf: days[0] ?? null,
     undated: days.length < marks.length || marks.some(m => m.source === 'legacy'),
@@ -74,18 +107,21 @@ export function selectEquityShare(doc: PlanDocument): EquityShareView {
 }
 
 const pctText = (bps: number): string => `${Math.round(bps / 100)}%`
+const ddText = (mdd: number): string => `−${Math.abs(mdd * 100).toFixed(0)}%`
 
-/** 一句话读数，页面与观察盘共用 */
+/** 估算回撤的一句话：「约 −26%」或「比 −19% 浅」 */
+export function crisisDrawdownText(crisis: CrisisEstimate): string {
+  return crisis.kind === 'below' ? `比 ${ddText(crisis.mdd)} 浅（最低只测到股票 ${pctText(crisis.lowerBps)}）` : `约 ${ddText(crisis.mdd)}`
+}
+
+/** 一句话读数，页面与观察盘共用。只报告，不判对错 */
 export function equityShareLine(view: EquityShareView): string {
-  if (view.state === 'unknown') return `三地股票合计占比暂时算不出：${view.reason}。检查线是投资资产的 ${pctText(EQUITY_LINE_BPS)}。`
+  if (view.state === 'unknown') return `三地股票合计占比暂时算不出：${view.reason}。`
   const head = `三地股票合计约占投资资产的 ${pctText(view.shareBps)}`
-  const verdict =
-    view.state === 'breached'
-      ? `，超过 ${pctText(EQUITY_LINE_BPS)} 检查线：按含 2008 的历史，40% 时最大回撤约 −26%、50% 时约 −33%，会越过 25% 的回撤线。`
-      : `，在 ${pctText(EQUITY_LINE_BPS)} 检查线以内（含 2008 的历史里 35% 时最大回撤约 −23%）。`
+  const crisis = `；按含 2008 的 2005 年以来历史估算，这个比例遇到 2008 级别的三地同时暴跌，最大回撤${crisisDrawdownText(view.crisis)}（估算，不是保证）。`
   const notes = [
     view.unclassified.length ? `「${view.unclassified.join('、')}」认不出是不是股票，按非股票算` : '',
     view.undated ? '部分金额没有核对日期' : view.asOf ? `金额最早核对于 ${view.asOf}` : '',
   ].filter(Boolean)
-  return head + verdict + (notes.length ? `${notes.join('；')}。` : '')
+  return head + crisis + (notes.length ? `${notes.join('；')}。` : '')
 }

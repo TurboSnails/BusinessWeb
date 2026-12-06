@@ -9,7 +9,7 @@ import { beijingToday, monthText, officialFreshness } from '../combined-strategy
 import { localToday } from '../invest-start/checks'
 import { usePlan } from '../investment-plan/usePlan'
 import type { PlanRepository } from '../investment-plan/repository'
-import { EQUITY_LINE_BPS, equityShareLine, selectEquityShare, type EquityShareView } from '../investment-plan/equityShare'
+import { crisisDrawdownText, equityShareLine, selectEquityShare, type EquityShareView } from '../investment-plan/equityShare'
 import {
   DROP,
   RATIOS,
@@ -118,9 +118,8 @@ function CashCard({ cash }: { cash: CashReading }): JSX.Element {
 }
 
 function EquityShareCard({ view }: { view: EquityShareView | null }): JSX.Element {
-  const line = Math.round(EQUITY_LINE_BPS / 100)
   return (
-    <div className={`rb-card${view?.state === 'breached' ? ' is-alert' : ''}`} data-testid="rb-equity-share">
+    <div className="rb-card" data-testid="rb-equity-share">
       <h3>三地股票合计</h3>
       {view == null || view.state === 'unknown' ? (
         <>
@@ -129,11 +128,11 @@ function EquityShareCard({ view }: { view: EquityShareView | null }): JSX.Elemen
         </>
       ) : (
         <>
-          <p className="rb-big"><span>约占投资资产</span><strong>{Math.round(view.shareBps / 100)}%</strong><span>检查线 {line}%</span></p>
+          <p className="rb-big"><span>约占投资资产</span><strong>{Math.round(view.shareBps / 100)}%</strong><span>2008 级别危机回撤{crisisDrawdownText(view.crisis)}</span></p>
           <p className="rb-formula">{equityShareLine(view)}</p>
         </>
       )}
-      <p className="rb-note">综合策略的上限只管美股那部分钱；A 股、港股没有仓位规则，整体回撤看这里。检查线来自 L-113（含 2008），不是保证。</p>
+      <p className="rb-note">只报告，不设红线。综合策略只管美股那部分钱；A 股、港股没有仓位规则，整体回撤看这里。回撤按 L-113（2005 年以来，含 2008，股票按美股 43 / A 股 36 / 港股 21，其余放国债）每 5% 一档插值估算，历史只有一次这样的事件，不是保证。</p>
     </div>
   )
 }

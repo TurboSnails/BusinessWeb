@@ -81,8 +81,8 @@ export default function GrowthPanel({ data }: { data: TechEtfData }): JSX.Elemen
       <h3 className="tec-chart__title">回撤：离区间内前高跌了多少</h3>
       <SeriesChart dates={chart.dates} lines={ddLines} scale="linear" format={v => pct(v, 1)} tickFormat={v => pct(v, 0)} ticks={ddTicks} domain={[-0.25, 0]}
         label={`回撤：${chart.start} 至 ${chart.dates.at(-1)}，区间内最深 ${endRows.map(r => `${r.symbol} ${pct(r.worst, 0)}`).join('、')}。`}
-        active={active} onActive={onActive} height={{ wide: 220, narrow: 190 }} zeroLine refLine={{ value: -0.25, label: '−25% 回撤上限' }} />
-      <p className="tec-note">回撤图按周收盘算，会比逐日最大回撤浅一点（表里的最大回撤按逐日收盘）。虚线是 −25%：本站作者给自己定的最大可承受回撤，可换成你自己的上限来看。</p>
+        active={active} onActive={onActive} height={{ wide: 220, narrow: 190 }} zeroLine refLine={{ value: -0.25, label: '−25% 参考线' }} />
+      <p className="tec-note">回撤图按周收盘算，会比逐日最大回撤浅一点（表里的最大回撤按逐日收盘）。虚线是 −25%：一条常用的回撤参考线（本站作者 2026-12-06 起不再设回撤上限，改为说清最坏会跌多少），可换成你自己能承受的幅度来看。</p>
     </>}
   </div>
 }

@@ -54,4 +54,17 @@ describe('useEquityCapInput', () => {
     expect(result.current.draft).toBe(String(RECOMMENDED_EQUITY_CAP))
     expect(localStorage.getItem('mp-equity-cap')).toBe(String(RECOMMENDED_EQUITY_CAP))
   })
+
+  it('建议值改为 100（不设上限）后，自己设过上限的人仍按自己的值', () => {
+    expect(RECOMMENDED_EQUITY_CAP).toBe(100)
+    localStorage.setItem('mp-equity-cap', '70')
+    const { result } = renderHook(() => useEquityCapInput())
+    expect(result.current.cap).toBe(70)
+    expect(result.current.isRecommended).toBe(false)
+    expect(localStorage.getItem('mp-equity-cap')).toBe('70')
+    localStorage.clear()
+    const fresh = renderHook(() => useEquityCapInput())
+    expect(fresh.result.current.cap).toBe(100)
+    expect(fresh.result.current.isRecommended).toBe(true)
+  })
 })

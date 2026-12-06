@@ -47,7 +47,7 @@ export default function CaliberTable({ data }: { data: CombinedStrategyFile }): 
       </TableWrap>
       <p className="cs-muted" data-testid="cs-caliber-note">
         信号 {caliber.signals}，档位规则不变，只把成交放在能看到定档之后（次月第 3 个美股交易日收盘），回撤按每天的净值算；
-        股票上限 100%，按建议上限 70% 约为 −24%。
+        股票上限 100%，也就是 2026-12-06 起的建议值（不设上限）；自设上限 70% 约为 −24%。
         {others.length ? <> 同一策略的其他口径都会把回撤算浅，只作对照：{others.join('；')}。</> : null}
         {' '}出处：{caliber.source}。
       </p>

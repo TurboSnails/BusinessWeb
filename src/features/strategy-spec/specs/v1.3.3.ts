@@ -27,7 +27,7 @@ const pct = (x: number): string => `${x < 0 ? '−' : ''}${Math.abs(x * 100).toF
 export const SPEC_V1_3_3: StrategySpec = {
   version: '1.3.3',
   date: '2026-12-01',
-  status: 'current',
+  status: 'archived',
   title: '综合策略说明书',
   summary: '美股仓位只按宏观攻守的五档定；市场雷达的冷热只决定这个阶段具体怎么做，不改变仓位。',
   components: [

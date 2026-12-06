@@ -3,10 +3,16 @@ import { useCallback, useId, useState, type KeyboardEvent } from 'react'
 const EQUITY_CAP_KEY = 'mp-equity-cap'
 
 /**
- * 建议上限：2026-11-30 起按用户最大回撤 25% 取 70%（1973–2026 按日回撤 −23.9%；80% 为 −27.0%，越线）。
- * 依据见说明书 v1.3.2 第二章与 docs/research/vol-target-confirm-2026-11-25/cap-table.json。用户自己设过的值优先。
+ * 建议上限：2026-12-06 起不设上限（100%），按宏观攻守档位满额执行。
+ * 目标改为「相对持有标普，年化多出的百分点大于回撤加深的百分点，且年化最多少 1 个百分点」，不设回撤上限：
+ * 1973–2026 按日，100% 年化 10.3% / 回撤 −33.0%，持有标普 11.1% / −55.3%，只少 0.8 个百分点；
+ * 80% 少 1.9、70% 少 2.4，都越过护栏。依据见 capComparison.ts 与说明书 v1.3.4 第二章。
+ * 用户自己设过的值（存在本地存储里）优先，不受影响。
  */
-export const RECOMMENDED_EQUITY_CAP = 70
+export const RECOMMENDED_EQUITY_CAP = 100
+
+/** 建议值的读法，页面统一用这句 */
+export const RECOMMENDED_CAP_TEXT = '不设上限，按宏观攻守档位满额执行'
 
 const RANGE_HINT = '上限在 0–100 之间'
 

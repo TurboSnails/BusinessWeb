@@ -399,14 +399,9 @@ export default function MyPlan(): JSX.Element {
                 ) : (
                   <p className="ip-muted">资料尚未齐备，不能说「今天没有例行检查待办」。</p>
                 )}
-                {(() => {
-                  const share = selectEquityShare(snapshot.document)
-                  return (
-                    <p className={share.state === 'breached' ? 'ip-equity-share is-alert' : 'ip-equity-share ip-muted'} data-testid="ip-equity-share">
-                      {equityShareLine(share)}
-                    </p>
-                  )
-                })()}
+                <p className="ip-equity-share ip-muted" data-testid="ip-equity-share">
+                  {equityShareLine(selectEquityShare(snapshot.document))}
+                </p>
                 <ThreeMarketVotesHint />
                 {!snapshot.document.wizard.completed && (
                   <div className="ip-actions">
