@@ -8,7 +8,8 @@ import { useThemeResearchRating } from '../features/research/companyRatings'
 import ResearchNotice from '../components/research/ResearchNotice'
 import CompanyDetailHeader from '../components/research/CompanyDetailHeader'
 import KeyMetricsTable from '../components/research/KeyMetricsTable'
-import { pickScenarioTriple, researchSourceLabel, resolveHeaderScenarioBundle, scenarioModelConflict } from '../components/research/scenarioPrices'
+import { noteSourceLabel, pickScenarioTriple, researchSourceLabel, resolveHeaderScenarioBundle, scenarioModelConflict } from '../components/research/scenarioPrices'
+import { noteMethodLabel, noteOverrideFor } from '../data/noteOverrides'
 import { collectTocItems, CompanyDetailToc, type TocItem } from '../components/research/CompanyDetailToc'
 import { toneOf } from '../data/notionNotes'
 import { CN_REPORT } from '../data/cnReassessment'
@@ -156,7 +157,11 @@ export default function CompanyDetail(): JSX.Element {
     )
   }
 
-  const tone = toneOf(company.rating)
+  // 专题笔记覆盖（scripts/build-note-overrides.py → src/data/noteOverrides.json）：有评级时页面评级、情景卡与信号表都按笔记
+  const note = noteOverrideFor(company.market, company.code)
+  const rating = note?.rating ?? company.rating
+  const ratingNote = note?.rating ? noteMethodLabel(note) : undefined
+  const tone = toneOf(rating)
   const earningsNext = nextCompanyEvent(earningsCal, company.market, company.code)
 
   // ── 按“最终返回标准”整理：三情景表、买入纪律、完整度 ──
@@ -198,7 +203,7 @@ export default function CompanyDetail(): JSX.Element {
   const bullPrice = (bullScenario && scenarioPriceText(bullScenario.price)) || (scenRows ? `${scenRows[2][1]}` : undefined)
   const std = '（按研究标准默认条款）'
   if (!discipline[2][1]) discipline[2][1] = `${bullPrice ? `接近乐观情景价 ${bullPrice}，` : ''}或盈利预期不再改善、赔率变差时分批处理${std}`
-  if (!discipline[4][1] && /观察|回避|暂不|等待|不追|谨慎/.test(company.rating)) discipline[4][1] = `赔率未达约 2:1，按研究标准只放候选池跟踪，不建仓${std}`
+  if (!discipline[4][1] && /观察|回避|暂不|等待|不追|谨慎/.test(rating)) discipline[4][1] = `赔率未达约 2:1，按研究标准只放候选池跟踪，不建仓${std}`
   const disciplineFilled = discipline.filter(d => d[1]).length
   const completeness: [string, boolean][] = [
     ['公司简介', !!company.profile],
@@ -222,7 +227,8 @@ export default function CompanyDetail(): JSX.Element {
   const lynchStatus = lynchLoading ? 'loading' : lynchFailed ? 'failed' : 'ready'
   const dcfSummary = dcfOf(company.market, company.code, tools)
   const signals = companySignals({
-    rating: company.rating,
+    rating,
+    ratingNote,
     price,
     priceDate: priceAge?.date,
     priceStale: priceAge?.stale,
@@ -253,6 +259,8 @@ export default function CompanyDetail(): JSX.Element {
     scenarios: company.scenarios,
     scenRows,
     researchAsOf: scenarioAsOf,
+    note,
+    companyRating: company.libraryRating ?? company.rating,
   })
   const modelConflict = scenarioModelConflict({
     bundle: headerBundle,
@@ -295,7 +303,9 @@ export default function CompanyDetail(): JSX.Element {
         batch={company.batch}
         region={company.region}
         theme={company.theme}
-        rating={company.rating}
+        rating={rating}
+        note={note}
+        companyRating={company.libraryRating ?? company.rating}
         ratingTone={tone}
         price={price}
         currency={quoteCurrency || company.marketRefresh?.currency}
@@ -336,7 +346,7 @@ export default function CompanyDetail(): JSX.Element {
         <CompanyDetailToc items={tocItems} root={mainRef.current} />
         <div className="cd-main" ref={mainRef}>
           <div id="cd-signals" data-cd-title="决策信号汇总">
-            <SignalSummary summary={signals} sources={{ rating: `评级依据：${researchLabel}`, scenario: researchLabel }} extraConflicts={[modelConflict, reconcileConflict, ratingConflict(company.rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
+            <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}`, scenario: researchLabel }} extraConflicts={[modelConflict, reconcileConflict, ratingConflict(rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
           </div>
           <CompanyChartSection
             market={company.market}
@@ -354,7 +364,7 @@ export default function CompanyDetail(): JSX.Element {
           />
           <ResearchNotice />
           <ReconcileCard rec={valuationReconcile} />
-          <CompanyValuationDetail company={company} />
+          <CompanyValuationDetail company={company} note={note} />
           <div id="cd-quick-dcf" data-cd-title="快速 DCF（简版）">
             <QuickDcf market={company.market} code={company.code} name={company.name} price={dcfPrice} priceDate={priceAge?.date} />
           </div>

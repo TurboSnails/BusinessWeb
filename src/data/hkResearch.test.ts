@@ -89,9 +89,11 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
         expect(model.base).toBeLessThan(model.bull)
       }
     }
-    for (const code of ['01958', '02015', '02238', '09866', '09868']) {
+    for (const code of ['01958', '02015', '02238', '09866']) {
       expect(companies.find(c => c.code === code)?.rating).toBe('回避')
     }
+    // 小鹏 H：港股估值层规则结果为回避，2026-12-06 智能驾驶笔记（9868.HK / XPEV）评为观察，公司库按笔记，原评级留在 libraryRating
+    expect(companies.find(c => c.code === '09868')).toMatchObject({ rating: '观察', libraryRating: '回避' })
     for (const code of ['00881', '00960', '01997', '03323', '03690', '09888', '00823']) {
       expect(companies.find(c => c.code === code)?.rating).toBe('观察')
     }

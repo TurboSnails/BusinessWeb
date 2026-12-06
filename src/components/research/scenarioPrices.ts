@@ -2,6 +2,7 @@
 
 import type { Company } from '../../data/companies'
 import { scenarioPriceText, type ScenarioPrice } from '../../data/scenarioPrice'
+import type { NoteOverride } from '../../data/noteOverrides'
 import {
   compareValuation,
   STATUS_LABEL,
@@ -168,7 +169,7 @@ function pointEntry(label: string, value: number, currency?: string): ScenarioEn
   return { label, display, parsed: { kind: 'point', value, display } }
 }
 
-export type HeaderScenarioSource = 'valuation' | 'valuation-unreliable' | 'research' | 'none'
+export type HeaderScenarioSource = 'note' | 'valuation' | 'valuation-unreliable' | 'research' | 'none'
 
 /** 头部折溢价与刻度条的同一套数（禁止混用综合估值与原研究）。 */
 export type HeaderScenarioBundle = {
@@ -186,6 +187,8 @@ export type HeaderScenarioBundle = {
   unreliableReasons?: ValuationReliabilityReason[]
   /** 比较来源短标签（模型 · 日期），每处「现价 vs 基准/悲观」紧邻展示；缺日期写「日期缺失」 */
   sourceLabel: string
+  /** 专题笔记覆盖时的小字：本页不套用的原因、公司库原评级、被覆盖的原结果（披露，不参与计算） */
+  noteLines?: string[]
 }
 
 export const DATE_MISSING = '日期缺失'
@@ -217,11 +220,7 @@ function valuationTitle(record: CompanyValuation): string {
   return `情景价位 · 综合估值（${bits.join('，')}）`
 }
 
-/**
- * 有可用综合估值（含 low/base/high）→ 整套用估值；
- * 否则整套退回原研究情景。折溢价与刻度共用 baseValue。
- */
-export function resolveHeaderScenarioBundle(input: {
+type HeaderScenarioInput = {
   valuation?: CompanyValuation
   marketRefresh?: Company['marketRefresh']
   price?: number
@@ -229,7 +228,83 @@ export function resolveHeaderScenarioBundle(input: {
   scenarios?: { name: string; price: ScenarioPrice }[] | null
   scenRows?: [string, string, string, string][] | null
   researchAsOf?: string
-}): HeaderScenarioBundle {
+  /** 专题笔记覆盖（src/data/noteOverrides.json）；有评级时整卡改用笔记 */
+  note?: NoteOverride
+  /** 公司库评级原文：与笔记评级不同时在卡内披露 */
+  companyRating?: string
+}
+
+/** 「专题笔记 · 2026-12-06」 */
+export function noteSourceLabel(note: Pick<NoteOverride, 'noteDate'>): string {
+  return `专题笔记 · ${note.noteDate}`
+}
+
+const tripleValues = (t: ScenarioTriple): (number | undefined)[] => [pointOf(t.bear), pointOf(t.base), pointOf(t.bull)]
+
+/** 被笔记覆盖的原结果，一行披露（与港股 / ADR 覆盖层「规则结果为…」同一原则） */
+function overriddenDisclosure(original: HeaderScenarioBundle, note: NoteOverride): string | undefined {
+  if (original.source === 'none' || original.source === 'note') return undefined
+  const vals = tripleValues(original.triple)
+  if (note.scenarios && vals.every((v, i) => v !== undefined && Math.abs(v - note.scenarios![i]) < 0.005)) return undefined
+  const names = original.source === 'research' ? '悲观 / 基准 / 乐观' : '低 / 基准 / 高'
+  const shown = [original.triple.bear, original.triple.base, original.triple.bull].map(e => e?.display ?? '未取得').join(' / ')
+  const label = original.source === 'valuation-unreliable'
+    ? `综合估值（待核：${(original.unreliableReasons ?? []).map(r => r.short).join('、') || '估值输入待核'}）`
+    : original.title.replace(/^情景价位 · /, '')
+  return `原${label}：${names} ${shown}，已由专题笔记覆盖，不用于本卡`
+}
+
+/**
+ * 专题笔记覆盖优先；否则有可用综合估值（含 low/base/high）→ 整套用估值；
+ * 再否则整套退回原研究情景。折溢价与刻度共用 baseValue。
+ */
+export function resolveHeaderScenarioBundle(input: HeaderScenarioInput): HeaderScenarioBundle {
+  const original = resolveModelBundle(input)
+  const { note } = input
+  if (!note) return original
+  const label = `专题笔记 ${note.noteDate}`
+  if (!note.rating) {
+    // 笔记评级只指另一地上市（多为 A 股溢价大、只看 H 股 / ADS）：本页维持原卡，写明笔记口径
+    return { ...original, noteLines: [`${label}：${note.scope ?? '笔记评级不适用于本页'}`] }
+  }
+  const lines: string[] = []
+  if (note.scope) lines.push(note.scope)
+  if (input.companyRating?.trim() && input.companyRating.trim() !== note.rating) {
+    lines.push(`公司库评级「${input.companyRating.trim()}」，本页按专题笔记评级`)
+  }
+  const disclosure = overriddenDisclosure(original, note)
+  if (disclosure) lines.push(disclosure)
+  const ccy = note.currency || input.currency
+  const px = input.price ?? original.price
+  const sourceLabel = noteSourceLabel(note)
+  if (!note.scenarios) {
+    return {
+      source: 'note',
+      title: `情景价位 · ${label}（评级 ${note.rating}，不给情景价）`,
+      triple: {},
+      price: px,
+      baseValue: undefined,
+      premiumLabel: formatPremiumVsBase(undefined),
+      currency: ccy,
+      sourceLabel,
+      noteLines: lines,
+    }
+  }
+  const [bear, base, bull] = note.scenarios
+  return {
+    source: 'note',
+    title: `情景价位 · ${label}（评级 ${note.rating}${note.bar ? `，2:1 研究门槛 ${note.bar}` : ''}）`,
+    triple: { bear: pointEntry('悲观', bear, ccy), base: pointEntry('基准', base, ccy), bull: pointEntry('乐观', bull, ccy) },
+    price: px,
+    baseValue: base,
+    premiumLabel: formatPremiumVsBase(premiumToBase(px, base)),
+    currency: ccy,
+    sourceLabel,
+    noteLines: lines,
+  }
+}
+
+function resolveModelBundle(input: HeaderScenarioInput): HeaderScenarioBundle {
   const { valuation, marketRefresh, price, currency, scenarios, scenRows, researchAsOf } = input
   const v = valuation?.value
   const usableValuation = !!(
@@ -315,9 +390,9 @@ export function scenarioModelConflict(input: {
   researchLabel: string
 }): string | undefined {
   const { bundle, research, researchPrice, researchLabel } = input
-  if (bundle.source !== 'valuation') return undefined
+  if (bundle.source !== 'valuation' && bundle.source !== 'note') return undefined
   const parts: string[] = []
-  const pairs: [keyof ScenarioTriple, string, string][] = [['base', '基准', '基准'], ['bear', '低档', '悲观']]
+  const pairs: [keyof ScenarioTriple, string, string][] = [['base', '基准', '基准'], ['bear', bundle.source === 'note' ? '悲观' : '低档', '悲观']]
   for (const [key, vName, rName] of pairs) {
     const v = sideOf(pointOf(bundle.triple[key]), bundle.price)
     const r = sideOf(pointOf(research[key]), researchPrice)

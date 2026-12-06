@@ -4,6 +4,7 @@
 import type { Company, Market } from './companies'
 import { parseDetails, mergeDetails } from './detailParser'
 import { scenarioAmount } from './scenarioPrice'
+import { applyFinancialLines } from './financialOverrides'
 
 const manual: Record<string, Partial<Company>> = {
   'us:PEP': {
@@ -449,7 +450,8 @@ const manual: Record<string, Partial<Company>> = {
 }
 
 type Details = Record<string, Partial<Company>>
-const text = (source: string): Details => parseDetails(source)
+// 冻结生成器产出的文本源先套财务覆盖层（financialOverrides.ts），再解析：重跑生成器不会丢掉新财报数字
+const text = (source: string): Details => parseDetails(applyFinancialLines(source))
 
 // 各市场的详情来源与合并顺序（后者覆盖前者同名字段）。本轮逐家原件复核优先于历史手写与批量文本，
 // 避免旧情景和价位重新覆盖；手写 manual 位于批量文本之后、港股/ADR 原件复核之前，与拆分前的全局合并顺序一致。

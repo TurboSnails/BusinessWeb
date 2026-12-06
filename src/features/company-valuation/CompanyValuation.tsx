@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { researchHref } from '../research/archive.ts'
 import type { Company } from '../../data/companies'
+import type { NoteOverride } from '../../data/noteOverrides'
 import { Card, TableWrap } from '../../components/ui'
 import { scrubMissing } from '../../utils/scrubMissing'
 import { compareValuation, STATUS_LABEL, VALUATION_FILTERS, valuationReliability, type ValuationCore, type ValuationFilter, type ValuationQuote } from './model'
@@ -80,7 +81,7 @@ function sourceHref(url: string) {
   if (url.startsWith('research/') || url.startsWith('data/') || url.startsWith('public/')) return researchHref(url, import.meta.env.BASE_URL)
   return null
 }
-export function CompanyValuationDetail({ company }: { company: Company }) {
+export function CompanyValuationDetail({ company, note }: { company: Company; note?: NoteOverride }) {
   const r = company.valuation
   const quote = company.marketRefresh?.tradability === 'unverified' ? undefined : company.marketRefresh
   const c = r ? compareValuation(r, quote) : null
@@ -89,6 +90,11 @@ export function CompanyValuationDetail({ company }: { company: Company }) {
     <Card title={`综合估值 · ${r ? STATUS_LABEL[r.status] : '等待数据'}`}>
       {!r ? <p>尚未加载该公司的综合估值记录；不以旧 DCF 或旧情景价格冒充本轮估值。</p> : <>
         <p className="rn-text">估值日期 {r.asOf} · {r.currency} · {r.review.mode === 'programmatic' ? '批量条件分析，未经逐项独立核验' : r.review.note}。研究评级仍沿用原研究；下列估值与价格关系不自动改变评级。</p>
+        {note?.rating && (
+          <p className="rn-warn-text" role="note" data-note-override="">
+            本页评级{note.scenarios ? '与顶部情景价' : ''}按专题笔记 {note.noteDate}（评级 {note.rating}{note.bar ? `，2:1 研究门槛 ${note.bar}` : ''}）；下列综合估值是程序化结果，只作披露，不用于顶部情景卡。
+          </p>
+        )}
         {reliability && !reliability.ok && (
           <div className="company-valuation-reliability-warn" role="status">
             <strong>该估值区间不宜作为偏低 / 偏高依据</strong>

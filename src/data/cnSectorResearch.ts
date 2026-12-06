@@ -1,5 +1,6 @@
 import type { Company } from './companies'
 import { CN_SECTOR_BOOKLET_BY_CODE, type CnSectorBookletId } from './details/cnSectorBookletIndex'
+import { applyFinancialStrings } from './financialOverrides'
 
 type ResearchMap = Record<string, Partial<Company>>
 type Apply = (company: Company) => Company
@@ -46,8 +47,10 @@ const bookletsFor = (codes?: readonly string[]): CnSectorBookletId[] => {
 const applyFrom = (byId: Partial<Record<CnSectorBookletId, ResearchMap>>): Apply => company => {
   if (company.market !== 'cn') return company
   for (const id of PRIORITY) {
-    const research = byId[id]?.[company.code]
-    if (research) {
+    const frozen = byId[id]?.[company.code]
+    if (frozen) {
+      // 分册是冻结生成器的输出：新财报数字在财务覆盖层里，读取时套用
+      const research = applyFinancialStrings(`cn:${company.code}`, frozen)
       return { ...company, ...research, researchReport: `research/${DIRECTORY[id]}/${company.code}.md` }
     }
   }

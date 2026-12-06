@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom'
 import type { Company, Market } from '../../data/companies'
 import type { ScenarioPrice } from '../../data/scenarioPrice'
 import type { CompanyValuation } from '../../features/company-valuation/model'
+import type { NoteOverride } from '../../data/noteOverrides'
 import CandidateButton from '../CandidateButton'
 import {
+  noteSourceLabel,
   pickScenarioTriple,
   priceLabelAlign,
   researchSourceLabel,
@@ -39,6 +41,10 @@ export type CompanyDetailHeaderProps = {
   scenRows?: [string, string, string, string][] | null
   valuation?: CompanyValuation
   marketRefresh?: Company['marketRefresh']
+  /** 专题笔记覆盖：有评级时情景卡改用笔记，rating 应已是笔记评级 */
+  note?: NoteOverride
+  /** 公司库评级原文（与笔记评级不同时卡内披露） */
+  companyRating?: string
   isCandidate: boolean
   onToggleCandidate: () => void
   candidateLink?: React.ReactNode
@@ -248,7 +254,7 @@ function MetaLine({ meta }: { meta?: CompanyDetailMetaDates }): JSX.Element | nu
 export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JSX.Element {
   const {
     market, name, code, sector, batch, region, theme, rating,
-    price, currency, scenarios, scenRows, valuation, marketRefresh,
+    price, currency, scenarios, scenRows, valuation, marketRefresh, note, companyRating,
     isCandidate, onToggleCandidate, candidateLink,
     valuationHref, dcfHref, notesHref, earningsBadge, ratingTone,
     back, metaDates,
@@ -263,14 +269,23 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
     scenarios,
     scenRows,
     researchAsOf: metaDates?.researchAsOf || metaDates?.scenarioAsOf,
+    note,
+    companyRating,
   })
   const researchLabel = researchSourceLabel(metaDates?.researchAsOf || metaDates?.scenarioAsOf)
+  const ratingLabel = note?.rating ? noteSourceLabel(note) : researchLabel
   const researchTriple = pickScenarioTriple(scenarios, scenRows, currency)
   const researchDrawable = [researchTriple.bear, researchTriple.base, researchTriple.bull].some(e => e && e.parsed.kind !== 'none')
-  // 头部用综合估值、页面下方用原研究情景时，提示两套数并存（不合并、不改数值）
-  const otherModelNote = bundle.source.startsWith('valuation') && researchDrawable
+  const sameAsResearch = (['bear', 'base', 'bull'] as const).every(k => {
+    const a = bundle.triple[k]?.parsed
+    const b = researchTriple[k]?.parsed
+    return a?.kind === 'point' && b?.kind === 'point' && Math.abs(a.value - b.value) < 0.005
+  })
+  // 头部用综合估值 / 专题笔记、页面下方用原研究情景时，提示两套数并存（不合并、不改数值）
+  const otherModelNote = (bundle.source.startsWith('valuation') || (bundle.source === 'note' && !sameAsResearch)) && researchDrawable
     ? `下方决策信号汇总、K 线图例与研究价位刻度用${researchLabel}，数值与本卡不同，两套各自保留。`
     : undefined
+  const noteEmpty = bundle.source === 'note' && !bundle.triple.base
 
   return (
     <header className="cd-hero">
@@ -289,7 +304,7 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
           </strong>
         </div>
         <span className="rn-rating cd-rating" data-tone={ratingTone || 'gray'}>{rating}</span>
-        <span className="cd-price-row__label cd-rating-src">评级依据：{researchLabel}</span>
+        <span className="cd-price-row__label cd-rating-src">评级依据：{ratingLabel}</span>
         {bundle.source !== 'valuation-unreliable' && (
           <span
             className="cd-premium"
@@ -328,6 +343,14 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
             <a className="rn-link" href="#company-valuation">查看推导</a>
           </p>
         </div>
+      ) : noteEmpty ? (
+        <div className="cd-scenarios" data-source="note" role="status">
+          <p className="cd-scenarios__title">
+            {bundle.title}
+            <span className="cd-scenarios__disc"> · 模型假设，不是目标价</span>
+          </p>
+          <p className="cd-scenarios__empty">{note?.scope ?? '专题笔记不估值，不给情景价与买入价'}</p>
+        </div>
       ) : (
         <ScenarioBar
           title={bundle.title}
@@ -339,6 +362,10 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
           sourceLabel={bundle.sourceLabel}
         />
       )}
+
+      {bundle.noteLines?.filter(line => !(noteEmpty && line === note?.scope)).map(line => (
+        <p key={line} className="cd-meta-line cd-scenarios__note" data-note-source={bundle.source === 'note' ? 'note' : 'model'}>{line}</p>
+      ))}
 
       {otherModelNote && <p className="cd-meta-line cd-scenarios__other" data-research-source={researchLabel}>{otherModelNote}</p>}
 

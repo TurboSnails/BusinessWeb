@@ -4,6 +4,7 @@ import type { DcfSummary } from '../dcf/filter'
 import type { ScenarioPrice } from '../../data/scenarioPrice'
 import { DECISION_ACTIONS, type DecisionAction } from '../candidates/validation'
 import { ratingBucket, type RatingBucket } from './ratingBucket'
+import { parseRating } from '../research/rating'
 export { ratingBucket, type RatingBucket }
 
 /** 偏积极 / 中性 / 偏谨慎；null 表示数据不足，不参与分歧判断 */
@@ -17,6 +18,8 @@ export interface Signal {
 }
 export interface SignalInput {
   rating: string
+  /** 评级来自专题笔记时的来源标签（如「专题笔记 2026-12-06」）：结论显示笔记原话 */
+  ratingNote?: string
   /** 已核验可交易的最新价；未知时情景与 DCF 只给数据，不判断方向 */
   price?: number
   priceDate?: string
@@ -42,9 +45,18 @@ function scenarioPrice(p: ScenarioPrice | undefined, price: number | undefined):
   return price && (v < price * 0.1 || v > price * 10) ? null : v
 }
 
-function ratingSignal(rating: string): Signal {
+const CAUTION_WORD: [RegExp, string][] = [[/不追/, '不追价'], [/高风险/, '高风险'], [/高位/, '高位'], [/透支/, '透支']]
+
+function ratingSignal(rating: string, ratingNote?: string): Signal {
   const bucket = ratingBucket(rating)
-  return { id: 'rating', label: '研究评级', verdict: bucket, detail: rating, direction: bucket === '优先关注' ? 1 : bucket === '回避' ? -1 : bucket === '未估值' ? null : 0 }
+  const direction = bucket === '优先关注' ? 1 : bucket === '回避' ? -1 : bucket === '未估值' ? null : 0
+  const parsed = parseRating(rating)
+  // 专题笔记评级用笔记原话作结论（「高质量不追价」不再显示成「观察」），档位与谨慎修饰写进依据；方向仍按档位
+  if (ratingNote && parsed.label && parsed.label !== bucket) {
+    const caution = parsed.caution ? `，谨慎：${CAUTION_WORD.find(([re]) => re.test(parsed.label))?.[1] ?? '谨慎'}` : ''
+    return { id: 'rating', label: '研究评级', verdict: parsed.label, detail: `${ratingNote}；归入${bucket}档${caution}`, direction }
+  }
+  return { id: 'rating', label: '研究评级', verdict: bucket, detail: ratingNote ? `${rating}（${ratingNote}）` : rating, direction }
 }
 
 function scenarioSignal(input: SignalInput): Signal {
@@ -99,7 +111,7 @@ function lynchSignal(lynch: SignalInput['lynch'], status: SignalInput['lynchStat
 const NAMES: Record<Signal['id'], string> = { rating: '研究评级', scenario: '三情景', dcf: 'DCF', lynch: '林奇分类', decision: '我的决策' }
 
 export function companySignals(input: SignalInput): SignalSummary {
-  const signals = [ratingSignal(input.rating), scenarioSignal(input), dcfSignal(input.dcf), lynchSignal(input.lynch, input.lynchStatus)]
+  const signals = [ratingSignal(input.rating, input.ratingNote), scenarioSignal(input), dcfSignal(input.dcf), lynchSignal(input.lynch, input.lynchStatus)]
   const d = input.decision
   if (d) signals.push({ id: 'decision', label: '我的决策', verdict: DECISION_ACTIONS[d.action], detail: `${d.count} 个版本；下次检查 ${d.nextCheck}`, direction: null })
 
