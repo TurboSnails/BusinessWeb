@@ -76,6 +76,14 @@ describe('专题研究笔记覆盖层（scripts/future-trends-picks/notes.py）'
     expect(find(SECTOR_PICKS.material, '688019').pick.tier).toBe(find(SECTOR_PICKS.semi, '688019').pick.tier)
   })
 
+  it('新材料组补全研究判断后覆盖扩容名单', () => {
+    expect(SECTOR_PICKS.material.picks.length).toBeGreaterThanOrEqual(100)
+    expect(SECTOR_PICKS.material.summary.find(s => s.label === '适合买')?.text).toContain('121')
+    expect(find(SECTOR_PICKS.material, '603993').pick.moat).toBe('高')
+    expect(find(SECTOR_PICKS.material, '000970').pick.tier).toBe('回避追高')
+    expect(find(SECTOR_PICKS.material, '600884').pick.tier).toBe('条件关注')
+  })
+
   it('AI 排序的中芯、寒武纪、海光按半导体研究笔记', () => {
     const rows: Expect[] = [
       ['688981 / 0981.HK', '条件关注', 'HK$41.3'],

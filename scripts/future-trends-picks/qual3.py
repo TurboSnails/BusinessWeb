@@ -1,4 +1,5 @@
 from qual2 import Q, add  # noqa: F401（Q 由 gen.py 经本模块导入）
+import qual_mat  # noqa: F401（新材料补全，写入同一 Q）
 
 # AI / 智能驾驶公司的壁垒依据与增长空间：写进 TREND_METRICS，供手工维护的行（联发科）补字段；两组生成的排序用 qual_aiadas.py
 EXTRA = {
