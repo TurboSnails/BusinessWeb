@@ -6,7 +6,9 @@ import recheck from '../features/strategy-lab/data/daily-recheck.json'
 import sector from '../features/strategy-lab/data/sector-rotation.json'
 import style from '../features/strategy-lab/data/style-rotation.json'
 import StrategyLab, { LAB_STUDIES } from './StrategyLab'
-import VerifiedStrategies, { VERIFIED, VERIFIED_LEAD } from './VerifiedStrategies'
+import { findCandidate } from '../features/strategy-lab/data/objective-rescore'
+import { RANKING } from '../features/strategy-lab/data/strategy-ranking'
+import VerifiedStrategies, { DEFAULT_TAB, VERIFIED, VERIFIED_LEAD } from './VerifiedStrategies'
 
 vi.mock('../features/combined-strategy/load', () => ({
   useCombinedStrategy: vi.fn(() => ({ status: 'ready', data: { current: { instruction: '股票仓位保持在你上限的 85%，本月不用调。' } } })),
@@ -39,16 +41,16 @@ const STYLE_BODY = {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('通过检验页', () => {
-  it('页头说明、导航当前页；默认板块轮动页签，先写为什么没加入综合策略', () => {
+  it('页头说明、导航当前页；板块轮动页签先写为什么没加入综合策略', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
-    renderAt('/invest/verified')
+    renderAt('/invest/verified?tab=sector')
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('通过检验')
     expect(screen.getByTestId('verified-lead').textContent).toBe(VERIFIED_LEAD)
     const trio = screen.getByRole('navigation', { name: '策略相关页面' })
     expect(within(trio).getByRole('link', { name: '已通过 · 通过检验' }).getAttribute('aria-current')).toBe('page')
     expect(screen.getAllByRole('tab').map(t => t.textContent)).toEqual(VERIFIED.map(v => v.label))
     const why = screen.getByTestId('verified-why')
-    expect(within(why).getAllByRole('listitem')).toHaveLength(VERIFIED[0].reasons.length)
+    expect(within(why).getAllByRole('listitem')).toHaveLength(VERIFIED.find(v => v.id === 'sector')!.reasons.length)
     expect(screen.getByTestId('lab-sector-table').textContent).toContain(sector.main.S1.verdict)
   })
 
@@ -83,20 +85,20 @@ describe('通过检验页', () => {
 
   it('板块轮动影子读数：加载失败有提示；成功时显示当月入选', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
-    renderAt('/invest/verified')
+    renderAt('/invest/verified?tab=sector')
     expect(await screen.findByText('影子读数暂时加载不了')).toBeTruthy()
   })
 
   it('板块轮动影子读数：显示当月入选', async () => {
     const body = { since: '2026-12', until: '2027-11', rows: [], current: null, upcoming: { month: '2026-12', picks: { S1: ['XLE', 'XLK', 'XLB'], S2: null } } }
     vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(body) })))
-    renderAt('/invest/verified')
+    renderAt('/invest/verified?tab=sector')
     expect(await screen.findByText(/2026-12 入选——S1：能源（XLE）、科技（XLK）、原材料（XLB）；S2：待上月底数据。/)).toBeTruthy()
   })
 
   it('按日复核：板块轮动页签列出 7 条门槛的月末与日线夏普差和大跌表，结论来自 L-040 结果', () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
-    renderAt('/invest/verified')
+    renderAt('/invest/verified?tab=sector')
     const sec = screen.getByTestId('verified-recheck')
     expect(sec.textContent).toContain(`S1 ${recheck.sector.S1.verdict}`)
     expect(within(screen.getByTestId('verified-recheck-sector')).getAllByRole('row')).toHaveLength(8)
@@ -192,5 +194,67 @@ describe('通过检验页', () => {
     expect(within(screen.getByTestId('lab-managed-futures-table')).getAllByRole('row').length).toBeGreaterThanOrEqual(5)
     expect(screen.getByTestId('verified-advice').textContent).toContain('不建')
     expect(screen.queryByTestId('verified-recheck-sector')).toBeNull()
+  })
+
+  it('按新目标：页签按综合排名档位排，港股高股息（A）在前、D 档在后；默认打开排在最前的一项', () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    expect(VERIFIED.map(v => `${v.id}:${v.obj.tier}:${v.obj.status}`)).toEqual([
+      'hk-dividend:A:pass',
+      'calendar-cn:B:pass',
+      'three-market:C:pass',
+      'refill:C:pass',
+      'style:C:none',
+      'etf-rotation:D:pass',
+      'sector:D:pass',
+      'tilt:D:pass',
+      'mf:D:pass',
+    ])
+    // 档位与理由来自综合排名，不在本页另判
+    for (const v of VERIFIED) expect(v.obj.tier).toBe(RANKING.find(r => r.id === v.rank)!.tier)
+    expect(DEFAULT_TAB).toBe('hk-dividend')
+    renderAt('/invest/verified')
+    expect(screen.getByTestId('verified-panel-hk-dividend')).toBeTruthy()
+    expect(screen.getAllByRole('tab').map(t => t.textContent)).toEqual(VERIFIED.map(v => v.label))
+  })
+
+  it('按新目标：页首说明新目标、原结论不变，并分成三组', () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    renderAt('/invest/verified')
+    const lead = screen.getByTestId('verified-objective')
+    expect(lead.textContent).toContain('年化多出的百分点要大于最大回撤加深的百分点')
+    expect(lead.textContent).toContain('年化最多少 1 个百分点')
+    expect(lead.textContent).toContain('2008')
+    expect(screen.getByTestId('verified-objective-discipline').textContent).toContain('这个结论不改')
+    const groups = within(screen.getByTestId('verified-objective-groups')).getAllByRole('listitem')
+    expect(groups.map(g => g.textContent?.split('：')[0])).toEqual(['按新目标仍值得看（2 项）', '只观察，等前推（3 项）', '按新目标不建议照做（4 项）'])
+    fireEvent.click(within(groups[2]).getByRole('button', { name: 'A 股 ETF 动量轮动' }))
+    expect(screen.getByTestId('verified-panel-etf-rotation')).toBeTruthy()
+  })
+
+  it('按新目标：一览表每行有状态与档位；每个页签开头有读数卡，数字读复算数据', () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    renderAt('/invest/verified')
+    const hk = findCandidate('L-098', 'C2')
+    expect(screen.getByTestId('verified-glance-obj-hk-dividend').textContent).toContain('过线')
+    expect(screen.getByTestId('verified-glance-obj-style').textContent).toContain('无法打分')
+    const card = screen.getByTestId('verified-objcard')
+    expect(card.textContent).toContain('A 档')
+    expect(screen.getByTestId('verified-objcard-nums').textContent).toContain(`Δ年化 +${hk.dR.toFixed(2)}、Δ回撤 −${Math.abs(hk.dD).toFixed(2)}`)
+    expect(screen.getByTestId('verified-objcard-nums').textContent).toContain('窗口不含 2008')
+    expect(screen.getByTestId('verified-objcard-reason').textContent).toBe(RANKING.find(r => r.id === 'l098')!.objective)
+    // 原来的内容保留：为什么没加入综合策略、影子记录
+    expect(screen.getByTestId('verified-why')).toBeTruthy()
+    expect(screen.getByTestId('verified-advice').textContent).toContain('影子记录')
+  })
+
+  it('按新目标：D 档项写明不建议照做的理由，含 2008 的最深回撤；无法打分的项说明原因', () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
+    renderAt('/invest/verified?tab=mf')
+    expect(screen.getByTestId('verified-objcard').textContent).toContain('按新目标不建议照做')
+    expect(screen.getByTestId('verified-objcard-reason').textContent).toContain('需要借钱')
+    expect(screen.getByTestId('verified-objcard-nums').textContent).toContain(`含 2008 的整段最深 −${Math.abs(findCandidate('L-055', 'C1').worstDd2008!).toFixed(1)}%`)
+    fireEvent.click(screen.getByRole('tab', { name: '风格轮动' }))
+    expect(screen.getByTestId('verified-objcard').textContent).toContain('无法打分')
+    expect(screen.getByTestId('verified-objcard-nums').textContent).toContain('没法按新目标打分')
   })
 })
