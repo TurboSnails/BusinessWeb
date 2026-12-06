@@ -108,7 +108,7 @@ export function VerifiedObjectiveLead({ items, onPick }: {
       </p>
       <p className="vf-muted" data-testid="verified-objective-discipline">
         <strong>和原来的检验是什么关系：</strong>下面每一项都通过了当初事先写定的门槛，这个结论不改。按新目标的读数是拿已经看过的数据复算的描述（{OBJECTIVE.counts.scorable} 个能比的写法里 {OBJECTIVE.counts.pass} 个过线），档位沿用
-        <Link to="/invest/strategy-lab?tab=rank">综合排名</Link>；新过线的写法要另写预注册、用没见过的数据检验后才算数。页签按档位排，A 档在前、D 档在后。
+        <Link to="/invest/strategy-lab?tab=all#lab-ranking">综合排名</Link>；新过线的写法要另写预注册、用没见过的数据检验后才算数。页签按档位排，A 档在前、D 档在后。
       </p>
     </section>
   )

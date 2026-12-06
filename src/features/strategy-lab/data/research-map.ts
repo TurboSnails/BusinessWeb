@@ -251,7 +251,7 @@ export const RESEARCH_MAP: MapRow[] = [
   },
   {
     no: 14, name: '策略生命周期监控', hint: '上线后怎么判断失效',
-    us: [{ s: 'pass', text: '「监控」页签：影子 / 前推记录、复核日与事先写定的门槛' }],
+    us: [{ s: 'pass', text: '「前推日历」页签：影子 / 前推记录、复核日与事先写定的门槛' }],
     cn: [{ s: 'partial', text: 'ETF 择时影子运行（2027-05 / 11 复核）' }],
     hk: [{ s: 'partial', text: '港股因子前推记账（2026-12 起）' }],
   },
@@ -259,7 +259,7 @@ export const RESEARCH_MAP: MapRow[] = [
 
 export interface QueueItem { id: string; title: string; state: string; stateKind: MapStatus; detail: string; next: string }
 
-/** 登记了编号、但还没出结论的研究（不含已在「监控」页签里的锁箱候选） */
+/** 登记了编号、但还没出结论的研究（不含已在「前推日历」页签里的锁箱候选） */
 export const RESEARCH_QUEUE: QueueItem[] = [
   {
     id: 'L-054', title: 'A 股高管集体买入与回购完成', state: '已完成：不通过', stateKind: 'fail',

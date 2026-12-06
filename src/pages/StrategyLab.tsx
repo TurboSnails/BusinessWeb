@@ -23,10 +23,12 @@ import LiquidityDefenseStudy from '../features/strategy-lab/LiquidityDefenseStud
 import RangeCompressionStudy from '../features/strategy-lab/RangeCompressionStudy'
 import ResearchMap from '../features/strategy-lab/ResearchMap'
 import StrategySummary from '../features/strategy-lab/StrategySummary'
-import ObjectiveOverview from '../features/strategy-lab/ObjectiveOverview'
+import LibraryOverview from '../features/strategy-lab/LibraryOverview'
+import LabDiscipline from '../features/strategy-lab/LabDiscipline'
+import ForwardCalendar from '../features/strategy-lab/ForwardCalendar'
 import StrategyRanking from '../features/strategy-lab/StrategyRanking'
 import SpxQqqTiltStudy from '../features/strategy-lab/SpxQqqTiltStudy'
-import StrategyMonitor, { MONITOR_RECORD_COUNT } from '../features/strategy-lab/StrategyMonitor'
+import { MONITOR_RECORD_COUNT } from '../features/strategy-lab/StrategyMonitor'
 import DeadCatBounceStudy from '../features/strategy-lab/DeadCatBounceStudy'
 import DeadCatBounceUsStudy from '../features/strategy-lab/DeadCatBounceUsStudy'
 import ThemePeCnStudy from '../features/strategy-lab/ThemePeCnStudy'
@@ -91,16 +93,19 @@ import DivergentTrendStudy from '../features/strategy-lab/DivergentTrendStudy'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import { labCardObjectives } from '../features/strategy-lab/data/lab-card-objective'
 import { OBJ_STATUS_LABEL, pp } from '../features/strategy-lab/data/objective-rescore'
-import { LAB_STUDIES as labStudies, TAB_LABEL, TAB_ORDER, type LabStudy as LabStudyData, type LabTab, type Status, type StudyTab } from './StrategyLab.data'
+import {
+  LAB_STUDIES as labStudies, STUDY_TAB_LABEL, TAB_LABEL, TAB_ORDER, TOPIC_LABEL, TOPIC_ORDER, labSearch, resolveLabTab, routeOfStudyTab,
+  type LabRoute, type LabStudy as LabStudyData, type LabTab, type Status, type StudyTab, type TopicTab,
+} from './StrategyLab.data'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
 import '../styles/strategy-lab.css'
 import '../styles/strategy-lab-tabs.css'
 
-export type { LabTab } from './StrategyLab.data'
+export type { LabTab, TopicTab } from './StrategyLab.data'
 
 export const STRATEGY_LAB_LEAD =
-  '每一项研究的完整记录都在这里：分类页签里是结论不确定、没通过或部分成立的研究；通过检验的策略单独放在「通过检验」页；「全部汇总」把所有研究（含已采用、已通过）按能不能用列在一起，「研究地图」看哪些方向做过、哪些还空着。这一页不影响仓位，仓位以综合策略和策略说明书为准。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
+  '做过的每一项研究都在这里。先看「总览」：按 2026-12-06 的标准，哪些可以用、哪些在验证、哪些不用了。想看细节，去「全部研究」或「按主题」。这一页不动你的仓位，仓位以综合策略为准。'
 
 /** 已移到「通过检验」页的研究：旧锚点跳过去。板块轮动已同时放回「研究中 · 轮动」，不再从这里跳走。 */
 const MOVED: Record<string, string> = {
@@ -243,7 +248,6 @@ const studyComponents = {
 
 export const LAB_STUDIES: LabStudy[] = labStudies.map(study => ({ ...study, Component: studyComponents[study.id] }))
 
-const isTab = (v: string | null): v is LabTab => v != null && (TAB_ORDER as string[]).includes(v)
 /** 已合并进其他卡片的旧锚点 → 现在所在的卡片（锚点仍落在卡片内对应的那一行） */
 const MERGED: Record<string, string> = {
   'lab-gsr-vix': 'lab-gsr-silver-forward',
@@ -270,7 +274,28 @@ function ObjChip({ id }: { id: string }): JSX.Element | null {
   )
 }
 
-const studyTab = (id: string): LabTab | null => (id === 'lab-v01' ? 'overview' : LAB_STUDIES.find(s => s.id === (MERGED[id] ?? id))?.tab ?? null)
+/** 锚点所在的研究：研究本身，或已合并进去的旧锚点 */
+const studyOfAnchor = (hash: string): LabStudy | null => LAB_STUDIES.find(s => s.id === (MERGED[hash] ?? hash)) ?? null
+/** 研究里的子锚点（id 以研究 id 开头，如 #lab-cn-select-frontier-dce-title）所在的研究；取最长的匹配 */
+const ownerOfSubAnchor = (hash: string): LabStudy | null =>
+  LAB_STUDIES.filter(s => hash.startsWith(`${s.id}-`)).sort((a, b) => b.id.length - a.id.length)[0] ?? null
+const isHistory = (hash: string): boolean => hash === 'lab-v01' || hash.startsWith('lab-v01-')
+const KNOWN_PARAMS: string[] = ['overview', 'all', 'summary', 'rank', 'forward', 'monitor', 'method', 'audit', 'map', 'topic', ...TOPIC_ORDER]
+
+/**
+ * 地址 → 页签。顺序：锚点指向的研究（或历史版本）> ?tab=（新旧值都认）> 研究里的子锚点 > 总览。
+ * 旧值 summary / rank / monitor / audit 与 late / trend / vol / rotate / cn 都落到新页签（见 resolveLabTab）。
+ */
+export function routeOf(paramTab: string | null, hash: string): LabRoute {
+  if (hash && isHistory(hash)) return { tab: 'method', topic: null }
+  const study = hash ? studyOfAnchor(hash) : null
+  if (study) return routeOfStudyTab(study.tab)
+  if (paramTab && KNOWN_PARAMS.includes(paramTab)) return resolveLabTab(paramTab)
+  const owner = hash ? ownerOfSubAnchor(hash) : null
+  if (owner) return routeOfStudyTab(owner.tab)
+  return { tab: 'overview', topic: null }
+}
+
 const groupLabel = (s: LabStudy): string => LAB_GROUPS[s.tab].find(g => g.id === s.group)?.label ?? ''
 
 /** 有效的排前面：通过 → 部分成立 → 审计 / 核查 → 不通过 */
@@ -278,13 +303,15 @@ const STATUS_RANK: Record<Status, number> = { pass: 0, partial: 1, note: 2, fail
 export const isFailed = (s: LabStudy): boolean => s.status === 'fail'
 const byStatus = (a: LabStudy, b: LabStudy): number => STATUS_RANK[a.status] - STATUS_RANK[b.status]
 
-/** 页签内按子分组排好的研究；空分组不出现。组内有效的在前；有有效研究的分组排在全是不通过的分组前面 */
+/** 分类内按子分组排好的研究；空分组不出现。组内有效的在前；有有效研究的分组排在全是不通过的分组前面 */
 export function groupedStudies(tab: StudyTab): Array<LabGroup & { studies: LabStudy[] }> {
   const groups = LAB_GROUPS[tab]
     .map(g => ({ ...g, studies: LAB_STUDIES.filter(s => s.tab === tab && s.group === g.id).sort(byStatus) }))
     .filter(g => g.studies.length > 0)
   return [...groups.filter(g => g.studies.some(s => !isFailed(s))), ...groups.filter(g => g.studies.every(isFailed))]
 }
+
+const countOf = (tab: StudyTab): number => LAB_STUDIES.filter(s => s.tab === tab).length
 
 function FailedStudies({ id, count, children }: {
   id: string; count: number; children: React.ReactNode
@@ -308,7 +335,7 @@ function StudyCard({ study, onOpen }: { study: LabStudy; onOpen(): void }): JSX.
           <span className="lab-pill" data-status={study.status}>{study.statusText}</span>
           <ObjChip id={study.id} />
           <span className="lab-rcard__date">{study.date}</span>
-          <span className="lab-rcard__tab">{TAB_LABEL[study.tab]} · {groupLabel(study)}</span>
+          <span className="lab-rcard__tab">{STUDY_TAB_LABEL[study.tab]} · {groupLabel(study)}</span>
         </span>
         <span className="lab-rcard__title">{study.title}</span>
         <span className="lab-rcard__summary">{study.summary}</span>
@@ -318,6 +345,59 @@ function StudyCard({ study, onOpen }: { study: LabStudy; onOpen(): void }): JSX.
   )
 }
 
+/** 一个分类（方法与可信度，或某个主题）里的全部研究：页内跳转 + 子分组；研究卡片原样 */
+function StudyGroups({ tab, onJump }: { tab: StudyTab; onJump(id: string): void }): JSX.Element {
+  const groups = groupedStudies(tab)
+  const inTabCount = groups.reduce((n, g) => n + g.studies.length, 0)
+  return (
+    <>
+      {inTabCount > 1 ? (
+        <nav className="lab-jump" aria-label="本页研究">
+          {groups.map(g => (
+            <div key={g.id} className="lab-jump__group">
+              <span className="lab-jump__label">{g.label}</span>
+              {g.studies.map(s => (
+                <button key={s.id} type="button" className="lab-jump__btn" onClick={() => onJump(s.id)}>
+                  <span className="lab-pill" data-status={s.status}>{s.statusText}</span>{' '}
+                  {s.title}
+                  {CARD_OBJECTIVE.has(s.id) ? <>{' '}<ObjChip id={s.id} /></> : null}
+                </button>
+              ))}
+            </div>
+          ))}
+        </nav>
+      ) : null}
+      {groups.map(g => {
+        const headId = `lab-group-${tab}-${g.id}`
+        const failed = g.studies.filter(isFailed)
+        return (
+          <section key={g.id} className="lab-group" aria-labelledby={headId} data-testid={headId}>
+            <header className="lab-group__head">
+              <h2 id={headId} className="lab-group__title">
+                {g.label}
+                <span className="lab-group__count">{g.studies.length} 项</span>
+              </h2>
+              {g.note ? <p className="lab-group__note">{g.note}</p> : null}
+            </header>
+            {g.studies.filter(s => !isFailed(s)).map(({ id, Component }) => <Component key={id} />)}
+            {failed.length > 0 ? (
+              <FailedStudies id={`lab-fails-${tab}-${g.id}`} count={failed.length}>
+                {failed.map(({ id, Component }) => <Component key={id} />)}
+              </FailedStudies>
+            ) : null}
+          </section>
+        )
+      })}
+    </>
+  )
+}
+
+const ALL_SECTIONS: { id: string; label: string }[] = [
+  { id: 'lab-summary', label: '每项策略的读数' },
+  { id: 'lab-ranking', label: '分档与排名' },
+  { id: 'lab-cards-section', label: `每项研究的卡片（${LAB_STUDIES.length}）` },
+]
+
 export default function StrategyLab(): JSX.Element {
   const [params] = useSearchParams()
   const location = useLocation()
@@ -325,17 +405,18 @@ export default function StrategyLab(): JSX.Element {
   const navType = useNavigationType()
   const panelRef = useRef<HTMLDivElement | null>(null)
   const hashId = decodeURIComponent(location.hash.slice(1))
-  // 指向具体研究的锚点（旧链接 #lab-xxx）优先，其次 ?tab=，默认总览
   const paramTab = params.get('tab')
-  const tab: LabTab = studyTab(hashId) ?? (isTab(paramTab) ? paramTab : 'overview')
+  const route = routeOf(paramTab, hashId)
+  const { tab, topic } = route
 
-  // 切页签、点卡片、页内跳转都新增历史条目，返回键回到上一个页签；只有旧链接跳转（下方 MOVED）用 replace
-  const go = (next: LabTab, id?: string): void => {
-    const search = next === 'overview' ? '' : `?tab=${next}`
+  // 切页签、点卡片、页内跳转都新增历史条目，返回键回到上一个页签；只有旧链接改写（下方 Navigate）用 replace
+  const go = (next: Pick<LabRoute, 'tab' | 'topic'>, id?: string): void => {
+    const search = labSearch(next)
     const hash = id ? `#${id}` : ''
     const same = search === location.search && hash === location.hash
     navigate({ search, hash }, { replace: same })
   }
+  const openStudy = (s: LabStudy): void => go(routeOfStudyTab(s.tab), s.id)
 
   useEffect(() => {
     // 返回 / 前进时由 ScrollManager 恢复该条目原来的位置，这里不滚
@@ -350,19 +431,31 @@ export default function StrategyLab(): JSX.Element {
     return () => cancelAnimationFrame(frame)
     // navType 随同一次导航变化，不单独触发
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, hashId])
+  }, [tab, topic, hashId])
 
   // 旧 ?tab=sector 链到轮动页的板块动量分组
   if (paramTab === 'sector' && !hashId) {
     return <Navigate to="/invest/strategy-lab?tab=rotate#lab-sector-rotation" replace />
   }
   const moved = MOVED[hashId] || null
-  const groups = tab === 'overview' || tab === 'monitor' || tab === 'map' || tab === 'summary' || tab === 'rank' ? [] : groupedStudies(tab)
-  const inTabCount = groups.reduce((n, g) => n + g.studies.length, 0)
-  const latest = [...LAB_STUDIES].sort((a, b) => b.date.localeCompare(a.date))
-  const latestKept = latest.filter(s => !isFailed(s))
-  const latestFailed = latest.filter(isFailed)
   if (moved) return <Navigate to={moved} replace />
+  // 旧页签值（summary / rank / monitor / audit / topic / overview）或与锚点不一致的 ?tab=，改写成现在的地址；锚点保留
+  const canonical = labSearch(route)
+  if (paramTab != null && `?tab=${paramTab}` !== canonical) {
+    const hash = location.hash || (route.anchor ? `#${route.anchor}` : '')
+    return <Navigate to={{ search: canonical, hash }} replace />
+  }
+
+  const cards = [...LAB_STUDIES].sort((a, b) => b.date.localeCompare(a.date))
+  const cardsKept = cards.filter(s => !isFailed(s))
+  const cardsFailed = cards.filter(isFailed)
+  const topicNow: TopicTab = topic ?? TOPIC_ORDER[0]
+  const topicCount = TOPIC_ORDER.reduce((n, t) => n + countOf(t), 0)
+  const tabLabel = (id: LabTab): string =>
+    id === 'forward' ? `${TAB_LABEL[id]} · ${MONITOR_RECORD_COUNT}`
+      : id === 'method' ? `${TAB_LABEL[id]} · ${countOf('audit')}`
+        : id === 'topic' ? `${TAB_LABEL[id]} · ${topicCount}`
+          : TAB_LABEL[id]
 
   return (
     <Page className="cs-page ss-page lab-page">
@@ -373,103 +466,95 @@ export default function StrategyLab(): JSX.Element {
       </header>
 
       <PageTabs<LabTab>
-        label="研究分类"
+        label="研究库"
         value={tab}
-        onChange={next => go(next)}
-        items={TAB_ORDER.map(id => {
-          const n = id === 'monitor' ? MONITOR_RECORD_COUNT : LAB_STUDIES.filter(s => s.tab === id).length
-          return { id, label: id === 'overview' || id === 'map' || id === 'summary' || id === 'rank' ? TAB_LABEL[id] : `${TAB_LABEL[id]} · ${n}` }
-        })}
+        onChange={next => go({ tab: next, topic: next === 'topic' ? topicNow : null })}
+        items={TAB_ORDER.map(id => ({ id, label: tabLabel(id) }))}
       />
 
-      <div className="ss-body lab-panel" ref={panelRef} role="tabpanel" aria-label={TAB_LABEL[tab]} data-testid={`lab-panel-${tab}`}>
-        {tab === 'monitor' ? <StrategyMonitor /> : tab === 'map' ? <ResearchMap /> : tab === 'summary' ? <StrategySummary /> : tab === 'rank' ? <StrategyRanking /> : tab === 'overview' ? (
+      <div
+        className="ss-body lab-panel"
+        ref={panelRef}
+        role="tabpanel"
+        aria-label={tab === 'topic' ? `${TAB_LABEL[tab]} · ${TOPIC_LABEL[topicNow]}` : TAB_LABEL[tab]}
+        data-testid={`lab-panel-${tab}`}
+        data-topic={tab === 'topic' ? topicNow : undefined}
+      >
+        {tab === 'overview' ? (
+          <LibraryOverview
+            onOpen={id => go({ tab: 'all', topic: null }, `lab-rank-${id}`)}
+            onAll={() => go({ tab: 'all', topic: null })}
+            onForward={() => go({ tab: 'forward', topic: null })}
+          />
+        ) : tab === 'all' ? (
           <>
-            <ObjectiveOverview />
-            <section className="lab-overview" aria-labelledby="lab-start-title" data-testid="lab-start">
-              <h2 id="lab-start-title" className="lab-overview__title">先看这两页</h2>
-              <p className="lab-overview__hint">研究有上百项，拿来投资时最有用的是这两页：哪些策略靠得住，以及正在前推的记录走到哪了。</p>
-              <ol className="lab-rcards">
-                <li className="lab-rcard">
-                  <button type="button" className="lab-rcard__btn" onClick={() => go('rank')} data-testid="lab-start-rank">
-                    <span className="lab-rcard__title">综合排名</span>
-                    <span className="lab-rcard__summary">全部策略先按新目标是否过线、再按证据与能否照做排成基准 / A / B / C / D 五档，每行附按新目标的一句话、关键数字与出处，并给出股票 80% 的示例组合。</span>
-                    <span className="lab-rcard__go" aria-hidden="true">查看 →</span>
-                  </button>
-                </li>
-                <li className="lab-rcard">
-                  <button type="button" className="lab-rcard__btn" onClick={() => go('monitor')} data-testid="lab-start-monitor">
-                    <span className="lab-rcard__title">监控</span>
-                    <span className="lab-rcard__summary">{MONITOR_RECORD_COUNT} 条影子 / 前推记录是否按时更新、离判定还差什么、哪天复核。历史只能证伪，是否成立看这里的新数据。</span>
-                    <span className="lab-rcard__go" aria-hidden="true">查看 →</span>
-                  </button>
-                </li>
-              </ol>
-            </section>
-            <section className="lab-overview" aria-labelledby="lab-all-title">
-              <h2 id="lab-all-title" className="lab-overview__title">全部研究</h2>
-              <p className="lab-overview__hint">通过、部分成立、审计与核查的在上，不通过的在下，各自按日期从新到旧。点卡片看完整研究。</p>
+            <nav className="lab-jump lab-sections" aria-label="全部研究的分区">
+              <div className="lab-jump__group">
+                <span className="lab-jump__label">这一页有三块</span>
+                {ALL_SECTIONS.map(x => (
+                  <button key={x.id} type="button" className="lab-jump__btn" onClick={() => go({ tab: 'all', topic: null }, x.id)}>{x.label}</button>
+                ))}
+              </div>
+            </nav>
+            <StrategySummary />
+            <StrategyRanking />
+            <section id="lab-cards-section" className="lab-overview" aria-labelledby="lab-all-title">
+              <h2 id="lab-all-title" className="lab-overview__title">每项研究的卡片</h2>
+              <p className="lab-overview__hint">有结论或在审计的在上，不通过的在下，各自从新到旧。点卡片看完整研究。</p>
               <div data-testid="lab-cards">
                 <ol className="lab-rcards">
-                  {latestKept.map(s => <StudyCard key={s.id} study={s} onOpen={() => go(s.tab, s.id)} />)}
+                  {cardsKept.map(s => <StudyCard key={s.id} study={s} onOpen={() => openStudy(s)} />)}
                 </ol>
-                {latestFailed.length > 0 ? (
-                  <FailedStudies id="lab-fails-overview" count={latestFailed.length}>
+                {cardsFailed.length > 0 ? (
+                  <FailedStudies id="lab-fails-overview" count={cardsFailed.length}>
                     <ol className="lab-rcards">
-                      {latestFailed.map(s => <StudyCard key={s.id} study={s} onOpen={() => go(s.tab, s.id)} />)}
+                      {cardsFailed.map(s => <StudyCard key={s.id} study={s} onOpen={() => openStudy(s)} />)}
                     </ol>
                   </FailedStudies>
                 ) : null}
               </div>
             </section>
-            <EffectiveStrategies />
+          </>
+        ) : tab === 'forward' ? (
+          <ForwardCalendar />
+        ) : tab === 'map' ? (
+          <ResearchMap />
+        ) : tab === 'method' ? (
+          <>
+            <LabDiscipline />
+            <StudyGroups tab="audit" onJump={id => go(route, id)} />
+            <section className="lab-group lab-history" aria-labelledby="lab-history-title" data-testid="lab-history">
+              <header className="lab-group__head">
+                <h2 id="lab-history-title" className="lab-group__title">历史版本</h2>
+                <p className="lab-group__note">早期写过的低频方案，留着对照。不要照它执行。</p>
+              </header>
+              <EffectiveStrategies />
+            </section>
           </>
         ) : (
           <>
-            {inTabCount > 1 ? (
-              <nav className="lab-jump" aria-label="本页研究">
-                {groups.map(g => (
-                  <div key={g.id} className="lab-jump__group">
-                    <span className="lab-jump__label">{g.label}</span>
-                    {g.studies.map(s => (
-                      <button key={s.id} type="button" className="lab-jump__btn" onClick={() => go(tab, s.id)}>
-                        <span className="lab-pill" data-status={s.status}>{s.statusText}</span>{' '}
-                        {s.title}
-                        {CARD_OBJECTIVE.has(s.id) ? <>{' '}<ObjChip id={s.id} /></> : null}
-                      </button>
-                    ))}
-                  </div>
-                ))}
-              </nav>
-            ) : null}
-            {groups.map(g => {
-              const headId = `lab-group-${tab}-${g.id}`
-              const failed = g.studies.filter(isFailed)
-              return (
-                <section key={g.id} className="lab-group" aria-labelledby={headId} data-testid={headId}>
-                  <header className="lab-group__head">
-                    <h2 id={headId} className="lab-group__title">
-                      {g.label}
-                      <span className="lab-group__count">{g.studies.length} 项</span>
-                    </h2>
-                    {g.note ? <p className="lab-group__note">{g.note}</p> : null}
-                  </header>
-                  {g.studies.filter(s => !isFailed(s)).map(({ id, Component }) => <Component key={id} />)}
-                  {failed.length > 0 ? (
-                    <FailedStudies id={`lab-fails-${tab}-${g.id}`} count={failed.length}>
-                      {failed.map(({ id, Component }) => <Component key={id} />)}
-                    </FailedStudies>
-                  ) : null}
-                </section>
-              )
-            })}
+            <nav className="lab-topics" aria-label="主题" data-testid="lab-topics">
+              {TOPIC_ORDER.map(t => (
+                <button
+                  key={t}
+                  type="button"
+                  className="lab-topics__btn"
+                  aria-current={t === topicNow ? 'true' : undefined}
+                  onClick={() => go({ tab: 'topic', topic: t })}
+                  data-testid={`lab-topic-${t}`}
+                >
+                  {TOPIC_LABEL[t]} · {countOf(t)}
+                </button>
+              ))}
+            </nav>
+            <StudyGroups tab={topicNow} onJump={id => go({ tab: 'topic', topic: topicNow }, id)} />
           </>
         )}
       </div>
 
       <footer className="cs-footer" role="note">
         <p>
-          每项研究先写预注册、再计算；通过门槛的移到「通过检验」页，多数只进入影子跟踪（证据不够强的不建），写入正式规则要另行检验并由你决定。
+          每项研究都先写预注册，再计算。通过门槛的放在「通过检验」页，多数只做影子跟踪；要写进正式规则，得另做检验，由你决定。
           {' '}<Link to="/invest/strategy/spec">策略说明书</Link>{' · '}<Link to="/invest/factor-lab">因子实验室</Link>
         </p>
         <p>历史统计，不构成买卖建议。</p>

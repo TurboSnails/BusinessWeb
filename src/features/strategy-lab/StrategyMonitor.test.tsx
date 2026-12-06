@@ -3,8 +3,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import StrategyMonitor, { MONITOR_DISCIPLINE } from './StrategyMonitor'
-import { MONITOR_RECORDS, VERDICT_ORDER } from './monitor/records'
+import StrategyMonitor, { MONITOR_DISCIPLINE, orderRecords } from './StrategyMonitor'
+import { MONITOR_RECORDS, VERDICT_ORDER, nextReview } from './monitor/records'
 
 const PUBLIC = resolve(__dirname, '../../../public')
 // 周六 2026-11-28 12:00 UTC（与仓库里现有数据同日）
@@ -183,5 +183,19 @@ describe('策略监控页签', () => {
     expect(screen.getByTestId('mon-acc-crypto-l039').textContent).toBe('3 天留档，缺 1 天')
     expect(screen.getByTestId('mon-latest-crypto-l039').textContent).toContain('趋势关')
     expect(within(screen.getByTestId('mon-gauges-crypto-l039')).getByText(/还差 4 次/)).toBeTruthy()
+  })
+})
+
+describe('前推日历的排序', () => {
+  it('order="due"：按下一个复核日排，最近的在前，没写复核日的在最后；一条不少', () => {
+    const list = orderRecords('due', NOW)
+    expect(list).toHaveLength(MONITOR_RECORDS.length)
+    const key = (d?: string): string => (d ? (d.length === 7 ? `${d}-31` : d) : '9999-99-99')
+    const keys = list.map(r => key(nextReview(r.reviews, NOW)?.date))
+    expect(keys).toEqual([...keys].sort())
+    expect(keys[0] < keys[keys.length - 1]).toBe(true)
+    // 默认仍按检验结论
+    const verdictIdx = orderRecords('verdict', NOW).map(r => VERDICT_ORDER.indexOf(r.verdict.kind))
+    expect(verdictIdx).toEqual([...verdictIdx].sort((a, b) => a - b))
   })
 })

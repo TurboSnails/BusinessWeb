@@ -85,7 +85,7 @@ export default function ResearchMap(): JSX.Element {
       <section className="lab-overview" aria-labelledby="rm-queue-title">
         <h2 id="rm-queue-title" className="lab-overview__title">排队中、暂停与撤回的研究</h2>
         <p className="lab-overview__hint">
-          登记了编号但还没出结论的研究，以及刚出结论、暂留在这里备查的（L-054）。等锁箱确认的候选（L-038、L-043、L-045）在「监控」页签；因子候选见<Link to="/invest/factor-lab">因子实验室</Link>。
+          登记了编号但还没出结论的研究，以及刚出结论、暂留在这里备查的（L-054）。等锁箱确认的候选（L-038、L-043、L-045）在「前推日历」页签；因子候选见<Link to="/invest/factor-lab">因子实验室</Link>。
         </p>
         <ul className="lab-rcards" data-testid="rm-queue">
           {RESEARCH_QUEUE.map(q => (

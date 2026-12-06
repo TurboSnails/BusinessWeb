@@ -9,7 +9,7 @@ const TIERS: Tier[] = ['base', 'A', 'B', 'C', 'D']
 
 export default function StrategyRanking(): JSX.Element {
   return (
-    <section className="ss-section" aria-labelledby="lab-ranking-title" data-testid="lab-ranking">
+    <section id="lab-ranking" className="ss-section lab-ranking" aria-labelledby="lab-ranking-title" data-testid="lab-ranking">
       <p className="lab-status">{RANKING_AS_OF} · 综合排名（按新目标重新分档）· 不改任何研究的原判定</p>
       <h2 id="lab-ranking-title">全部策略综合排名：先看新目标，再看证据与能不能照做</h2>
       <div className="ss-cover lab-answer">
@@ -50,7 +50,7 @@ export default function StrategyRanking(): JSX.Element {
                 </thead>
                 <tbody>
                   {rows.map(r => (
-                    <tr key={r.id} data-testid={`lab-ranking-row-${r.id}`}>
+                    <tr key={r.id} id={`lab-rank-${r.id}`} className="lab-rank-row" data-testid={`lab-ranking-row-${r.id}`}>
                       <th scope="row" className="lab-sticky">{r.name}<span className="lab-th-sub">{r.ledger}{r.bet ? ` · ${BET_INFO[r.bet].label}` : ''}</span></th>
                       <td>{r.status}</td>
                       <td>{r.backtest}</td><td>{r.logic}</td><td>{r.robust}</td><td>{r.exec}</td>

@@ -156,3 +156,51 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 }
 .lab-obj[data-obj='pass'] { color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent-ink, var(--accent)); }
 .lab-obj[data-obj='fail'] { color: var(--warm-ink); box-shadow: inset 0 0 0 1px var(--warm-ink, currentColor); }
+
+/* ── 研究库（2026-12-06）：总览三篮、按主题二级切换、纪律 ── */
+.lab-page .lab-rank-row,
+.lab-page #lab-ranking,
+.lab-page #lab-summary,
+.lab-page #lab-cards-section { scroll-margin-top: 120px; }
+
+.lab-intro__p { margin: 0 0 8px; font-size: 0.95rem; line-height: 1.75; color: var(--text-primary); max-width: 46em; }
+.lab-intro__small { font-size: 0.82rem; color: var(--text-secondary); }
+.lab-inline-sub { display: inline; margin: 0 0 0 6px; }
+
+.lab-basket { padding-top: 4px; }
+.lab-basket__title {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px;
+  margin: 0 0 4px; padding-left: 10px; font-size: 1.15rem;
+  border-left: 4px solid var(--cs-line);
+}
+.lab-basket[data-basket='use'] .lab-basket__title { border-left-color: var(--accent-ink, var(--accent)); }
+.lab-basket[data-basket='verify'] .lab-basket__title { border-left-color: var(--cs-tier-lean-defense, var(--cs-line)); }
+.lab-basket[data-basket='drop'] .lab-basket__title { border-left-color: var(--warm-ink, var(--cs-line)); }
+.lab-basket__count { font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); }
+.lab-basket__tiers { font-size: 0.75rem; font-weight: 400; color: var(--text-tertiary); }
+.lab-bcard__plain { font-size: 0.9rem; line-height: 1.65; color: var(--text-primary); }
+.lab-bcard__nums { font-size: 0.74rem; line-height: 1.5; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+.lab-recount { max-width: 52em; }
+.lab-textbtn {
+  padding: 0; border: 0; background: none; font: inherit;
+  color: var(--accent-ink, var(--text-primary)); cursor: pointer; text-decoration: underline; text-underline-offset: 2px;
+}
+.lab-textbtn:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
+
+.lab-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.lab-topics__btn {
+  min-height: 36px; padding: 4px 14px;
+  border: 1px solid var(--cs-line); border-radius: 999px;
+  background: transparent; color: var(--text-primary);
+  font: inherit; font-size: 0.88rem; cursor: pointer;
+}
+.lab-topics__btn:hover { border-color: color-mix(in srgb, var(--text-primary) 30%, var(--cs-line)); }
+.lab-topics__btn[aria-current='true'] {
+  background: var(--accent-soft); color: var(--accent-ink); font-weight: 600;
+  border-color: color-mix(in srgb, var(--accent-ink) 35%, var(--cs-line));
+}
+.lab-topics__btn:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; }
+
+.lab-discipline__list { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; max-width: 46em; }
+.lab-discipline__list li { font-size: 0.92rem; line-height: 1.7; }
+.lab-history { margin-top: 48px; }
