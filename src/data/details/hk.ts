@@ -1,6 +1,6 @@
 // 2026-11-27：研究池按恒生官方当期名单补入的 13 家手工研究页（03750、02513、00100、00020、09660、01698、09863、09903、01519、02338、03993、06181、09901），港交所原件逐条核读；情景价均为 [MISSING]（09660 于 2026-12-06 按智能驾驶研究笔记补了 EV/S 情景）。
 // 2026-10-07：127家公司原件事实复核；数值草案未认证。旧页保存在 public/research/hk-2026-10-07/previous.json。
-// 可复现：python3 scripts/review-hk-2026-10-07.py
+// 生成器 scripts/review-hk-2026-10-07.py 已冻结，不要重跑（会删掉上面补入的 13 家并改写 public/data/hk.json，见脚本开头）；新财务走 src/data/financialOverrides.ts。
 export const hkDetails = `
 @hk:00001
 rt: 观察
