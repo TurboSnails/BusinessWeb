@@ -112,7 +112,7 @@ export default function ReturnObjectivePanel({
         <>
           <h3 className="cs-subhead">A 股：现有规则按 2026-11-28 那版目标对照（不加杠杆）</h3>
           <p className="cs-muted" data-testid="cs-return-cn-lead">
-            只摘录已经做过的研究在已看过窗口上的数字，按当时「年化高于沪深 300 且回撤更浅」字面对照，不重算、不改原结论。字面满足的红利低波，少亏几乎全部来自 2021–2023 年一段，按原门槛已判不通过；所以按那版目标 A 股没有可以采用的方案。按 2026-12-06 的目标，A 股各项的读数和档位见<Link to="/invest/strategy-lab?tab=rank">综合排名</Link>（例如五月卖出半仓过线、证据弱，在 B 档）。
+            只摘录已经做过的研究在已看过窗口上的数字，按当时「年化高于沪深 300 且回撤更浅」字面对照，不重算、不改原结论。字面满足的红利低波，少亏几乎全部来自 2021–2023 年一段，按原门槛已判不通过；所以按那版目标 A 股没有可以采用的方案。按 2026-12-06 的目标，A 股各项的读数和档位见<Link to="/invest/strategy-lab?tab=all#lab-ranking">综合排名</Link>（例如五月卖出半仓过线、证据弱，在 B 档）。
           </p>
           <TableWrap label="A 股现有规则按新目标对照" className="cs-fusion__scroll" stickyFirst>
             <table className="cs-table cs-return__table" data-testid="cs-return-cn">

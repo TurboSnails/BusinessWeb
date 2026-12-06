@@ -25,7 +25,7 @@ export function RescoreRecord(): JSX.Element {
         {FORWARD_JUDGE.map(f => <li key={f.id}><strong>{f.id}</strong> {f.what}：{f.when}。</li>)}
       </ul>
       <p>
-        每项研究的读数见<Link to="/invest/strategy-lab?tab=summary">研究中 · 全部汇总</Link>，分档与理由见<Link to="/invest/strategy-lab?tab=rank">综合排名</Link>。
+        每项研究的读数见<Link to="/invest/strategy-lab?tab=all">研究库 · 全部研究</Link>，分档与理由见<Link to="/invest/strategy-lab?tab=all#lab-ranking">综合排名</Link>。
       </p>
     </div>
   )

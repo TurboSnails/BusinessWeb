@@ -72,7 +72,7 @@ describe('ResearchPanel', () => {
     expect(forward[0]).toContain('2029-12')
     expect(forward[3]).toContain('2029-12')
     const hrefs = within(rec).getAllByRole('link').map(a => a.getAttribute('href'))
-    expect(hrefs).toEqual(['/invest/strategy-lab?tab=summary', '/invest/strategy-lab?tab=rank'])
+    expect(hrefs).toEqual(['/invest/strategy-lab?tab=all', '/invest/strategy-lab?tab=all#lab-ranking'])
     // 复算在融合办法之前
     const heads = screen.getAllByRole('heading', { level: 3 }).map(h => h.textContent)
     expect(heads[0]).toBe(`${OBJECTIVE.asOf}：按新目标复算已有研究`)

@@ -27,7 +27,7 @@ export default function ObjectivePanel(): JSX.Element {
       </p>
       <p className="cs-muted cs-small" data-testid="cs-objective-source">
         按这个标准复算过已有研究（{OBJECTIVE.ledger}，{OBJECTIVE.asOf}）。各项读数见
-        <Link to="/invest/strategy-lab?tab=summary">研究中</Link>，当初通过事先检验的见<Link to="/invest/verified">通过检验</Link>。
+        <Link to="/invest/strategy-lab?tab=all">研究中</Link>，当初通过事先检验的见<Link to="/invest/verified">通过检验</Link>。
       </p>
     </section>
   )
