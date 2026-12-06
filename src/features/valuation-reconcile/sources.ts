@@ -25,6 +25,10 @@ export interface CompanySourceInputs {
   /** 原研究三情景（公司页情景表） */
   scenarios?: { name: string; price: ScenarioPrice }[]
   scenariosAsOf?: string | null
+  /** scenarios 的来源：专题笔记覆盖时为 note-scenarios（公司页 resolvePageScenarios），缺省为原研究三情景 */
+  scenariosKind?: 'research-scenarios' | 'note-scenarios'
+  /** 情景行的补充说明（如 2:1 研究门槛） */
+  scenariosDetail?: string
   autoDcf?: AutoDcfLike
   dcfRecord?: DcfRecordLike
   workbench?: WorkbenchLike
@@ -56,7 +60,7 @@ export function companyValuationSources(input: CompanySourceInputs): ValuationSo
   const baseValue = base ? scenarioPoint(base.price) : null
   if (base && isPos(baseValue) && base.price.currency) {
     const bear = pick(NAME.bear), bull = pick(NAME.bull)
-    out.push({ kind: 'research-scenarios', base: baseValue, low: bear ? scenarioPoint(bear.price) : null, high: bull ? scenarioPoint(bull.price) : null, currency: base.price.currency, asOf: day(input.scenariosAsOf) })
+    out.push({ kind: input.scenariosKind ?? 'research-scenarios', base: baseValue, low: bear ? scenarioPoint(bear.price) : null, high: bull ? scenarioPoint(bull.price) : null, currency: base.price.currency, asOf: day(input.scenariosAsOf), ...(input.scenariosDetail ? { detail: input.scenariosDetail } : {}) })
   }
   const a = input.autoDcf
   if (a && a.status === 'ok' && isPos(a.fair)) out.push({ kind: 'dcf-auto', base: a.fair, currency: a.currency, asOf: day(a.priceDate), credibility: a.credibility })

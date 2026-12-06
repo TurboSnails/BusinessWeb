@@ -407,3 +407,61 @@ export function scenarioModelConflict(input: {
   if (!parts.length) return undefined
   return `两套情景相对现价方向不同——${parts.join('。')}。两套模型日期与方法不同，数值不合并；先核对假设与数据时点，再决定是否行动。`
 }
+
+/** 公司页下方（决策信号汇总「三情景」、K 线图例与研究价位刻度、估值对账、三情景估值表）共用的一套情景价 */
+export type PageScenarioSet = {
+  /** note = 专题笔记情景（与头部情景卡同一套）；research = 原研究情景 */
+  source: 'note' | 'research'
+  /** 原研究情景表的三档与笔记相同（估值层已写入笔记情景）：三情景估值表照原表显示 */
+  researchMatches?: boolean
+  scenarios?: { name: string; price: ScenarioPrice }[]
+  /** 来源短标签：信号表、K 线图例、研究价位刻度共用 */
+  label: string
+  /** 情景日期 YYYY-MM-DD（估值对账按日期降权） */
+  asOf?: string
+  /** 2:1 研究门槛读者写法，如「≤HK$41.3」 */
+  bar?: string
+  /** 被专题笔记覆盖的原研究情景，一行披露（不参与计算）；原研究没有情景或与笔记相同时缺 */
+  originalLine?: string
+}
+
+const SCENARIO_NAMES = ['悲观', '基准', '乐观'] as const
+
+/**
+ * 专题笔记有评级且给了情景价（与 resolveHeaderScenarioBundle 走笔记三档的条件相同）时，页面下方也用笔记三档，
+ * 原研究情景只留一行披露；笔记评级只指另一地上市（rating 为 null）或笔记不估值时，仍用原研究情景。
+ */
+export function resolvePageScenarios(input: {
+  note?: NoteOverride
+  research?: { name: string; price: ScenarioPrice }[]
+  researchAsOf?: string
+  currency?: string
+}): PageScenarioSet {
+  const { note, research, researchAsOf, currency } = input
+  const researchDate = dateOnlyOf(researchAsOf)
+  if (!note?.rating || !note.scenarios) {
+    return { source: 'research', scenarios: research, label: researchSourceLabel(researchAsOf), asOf: researchDate }
+  }
+  const values = note.scenarios
+  const ccy = (note.currency || currency || null) as ScenarioPrice['currency']
+  const t = pickScenarioTriple(research, null, currency)
+  const orig = [t.bear, t.base, t.bull]
+  // 港股 / ADR 估值层已把笔记情景写进研究情景表（带假设与倍数）：数值相同即同一套，沿用原表条目（保留口径备注）
+  const researchMatches = orig.every((e, i) => e?.parsed.kind === 'point' && Math.abs(e.parsed.value - values[i]) < 0.005)
+  const scenarios = researchMatches && research?.every(s => s.price.currency)
+    ? research
+    : SCENARIO_NAMES.map((name, i): { name: string; price: ScenarioPrice } => ({ name, price: { status: 'ok', value: values[i], currency: ccy } }))
+  // 原研究情景已撤回（[MISSING]）或读不出数时没有第二套数，不必披露
+  const originalLine = orig.some(e => e && e.parsed.kind !== 'none') && !researchMatches
+    ? `原研究情景 ${researchDate ?? DATE_MISSING}：悲观 / 基准 / 乐观 ${orig.map(e => e?.display ?? '未取得').join(' / ')}，已由专题笔记覆盖，本页不再使用`
+    : undefined
+  return {
+    source: 'note',
+    researchMatches,
+    scenarios,
+    label: `${noteSourceLabel(note)}${note.bar ? ` · 2:1 研究门槛 ${note.bar}` : ''}`,
+    asOf: dateOnlyOf(note.noteDate),
+    bar: note.bar ?? undefined,
+    originalLine,
+  }
+}

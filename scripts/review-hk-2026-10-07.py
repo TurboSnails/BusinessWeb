@@ -1,12 +1,36 @@
-"""Render 127 company-specific evidence reviews; missing valuation stays missing.
+"""已冻结（2026-12-06 退役）：不要重跑，只作 2026-10-07 港股复核的存档。
 
+Render 127 company-specific evidence reviews; missing valuation stays missing.
 Inputs: manually reviewed notes/focus, dated Yahoo snapshots and HKEX originals.
 No revenue-to-EPS extrapolation and no uniform PE ranking.
+
+为什么不能重跑（2026-12-06 在临时副本里实跑核对）：
+- 写 public/data/hk.json 时按 127 家补丁逐行合并，现在的 hk.json 有 140 家（2026-11-27 补入恒生当期名单 13 家），
+  第一个不在名单里的 00020 即 KeyError。就算跳过新公司，补丁也会把 127 家的 scenarios、metrics、ratioNote、asOf
+  写回 2026-10-07 的样子，冲掉之后的行情刷新与估值层写入。
+- src/data/details/hk.ts 会被整体重写：127 家部分与提交版逐字相同，但 2026-11-27 手工补入的 13 家（约 1040 行）
+  与文件头说明会被删掉。
+- 原始输入 .local/hk-2026-10-07/evidence.json、.local/hk-yf*.json、.local/hk-fx.json 不在仓库；退回 input.json
+  缓存时按行文去重会丢掉证据行，input.json 与 audit.csv 也会变。
+改数据的地方：前三季度等新财务走 src/data/financialOverrides.ts（文本源整行替换），专题笔记评级与情景走
+scripts/build-note-overrides.py 的三个来源；新公司直接在 hk.ts 末尾手写。scripts/frozen-generators.test.mjs 守着这条规则。
+确需复看生成逻辑：把仓库复制到临时目录，在副本里设 RUN_FROZEN_GENERATOR=1 运行，绝不在工作区里跑。
 """
-import json, csv, math, re, html
-from pathlib import Path
-from datetime import datetime, timezone, timedelta
-import sys; sys.path.insert(0, str(Path(__file__).resolve().parent))
+import os
+import sys
+
+if os.environ.get('RUN_FROZEN_GENERATOR') != '1':
+    sys.exit(
+        'review-hk-2026-10-07.py 已冻结，不要重跑：它会改写 public/data/hk.json（127 家的情景、指标回到 2026-10-07，'
+        '新补的 13 家触发 KeyError 00020）并删掉 src/data/details/hk.ts 末尾手工补入的 13 家。\n'
+        '新财务改 src/data/financialOverrides.ts，笔记评级/情景改 scripts/build-note-overrides.py 的来源。'
+        '原因与复看办法见本脚本开头的说明。'
+    )
+
+import json, csv, math, re, html  # noqa: E402
+from pathlib import Path  # noqa: E402
+from datetime import datetime, timezone, timedelta  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dataset_envelope import read_dataset, rewrap, payload as dataset_payload, write_json  # noqa: E402  public/data 统一外壳
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'public/research/hk-2026-10-07';LOCAL=ROOT/'.local/hk-2026-10-07'
 DATE='2026-10-07';HKT=timezone(timedelta(hours=8))

@@ -35,7 +35,7 @@ export default function ReconcileCard({ rec, id = 'cd-reconcile' }: { rec: Recon
           ))}</tbody>
         </table>
       </TableWrap>
-      <p className="rn-footnote">各方法等权，按模型可信度（高 1 / 中 0.7 / 低 0.3）与估值日期（缺失 ×0.7、超过一年 ×0.5）调整；同类方法只取一个（研究估值优先于原研究情景，本人 DCF 优先于自动 DCF）。离散度 ≤ 1.3 倍算一致，1.3–2 倍降一档，超过 2 倍或方向相反不合成单一估值。现价{rec.price != null ? ` ${rec.currency ?? ''} ${fmt(rec.price)}` : '缺失，只看离散度'}。</p>
+      <p className="rn-footnote">各方法等权，按模型可信度（高 1 / 中 0.7 / 低 0.3）与估值日期（缺失 ×0.7、超过一年 ×0.5）调整；同类方法只取一个（{rec.sources.some(s => s.kind === 'note-scenarios') ? '专题笔记情景优先于研究估值，' : ''}研究估值优先于原研究情景，本人 DCF 优先于自动 DCF）。离散度 ≤ 1.3 倍算一致，1.3–2 倍降一档，超过 2 倍或方向相反不合成单一估值。现价{rec.price != null ? ` ${rec.currency ?? ''} ${fmt(rec.price)}` : '缺失，只看离散度'}。</p>
     </Card>
   )
 }

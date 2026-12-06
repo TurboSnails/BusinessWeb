@@ -1,13 +1,33 @@
-"""Render the dated, company-specific research. Inputs are the locally retained filings.
+"""已冻结（2026-12-06 退役）：不要重跑，只作 2026-10-07 A 股自动驾驶 / 新材料复核的存档。
 
+Render the dated, company-specific research. Inputs are the locally retained filings.
 No network requests and no automatic revenue-to-EPS extrapolation. The TSV contains
 explicit analyst hypotheses; numeric valuations remain provisional pending cash/share checks.
+
+为什么不能重跑（2026-12-06 在临时副本里实跑核对）：脚本能跑完，但 src/data/details/cnSectorResearch.ts 有 120 行
+被改写——情景价已在 TODO 3.6 迁成结构化对象（{"status": "ok", "value": 20.05, "currency": "CNY", ...}），
+脚本仍写回「20.05 元（估值初稿）」字符串；public/research/cn-sectors-2026-10-07/summary.csv 也会变。
+原始输入 .local/cn-sector-research-2026-10-07/ 不在仓库。
+改数据的地方：前三季度等新财务走 src/data/financialOverrides.ts（strings 段，合并前整串替换），专题笔记评级与情景走
+scripts/build-note-overrides.py 的三个来源。scripts/frozen-generators.test.mjs 守着这条规则。
+确需复看生成逻辑：把仓库复制到临时目录，在副本里设 RUN_FROZEN_GENERATOR=1 运行，绝不在工作区里跑。
 """
-import csv
-import json
-import math
-import re
-from pathlib import Path
+import os
+import sys
+
+if os.environ.get('RUN_FROZEN_GENERATOR') != '1':
+    sys.exit(
+        'review-cn-sectors-2026-10-07.py 已冻结，不要重跑：它会把 src/data/details/cnSectorResearch.ts 的结构化情景价'
+        '改回 2026-10-07 的字符串写法（约 120 行），并改写 public/research/cn-sectors-2026-10-07/。\n'
+        '新财务改 src/data/financialOverrides.ts，笔记评级/情景改 scripts/build-note-overrides.py 的来源。'
+        '原因与复看办法见本脚本开头的说明。'
+    )
+
+import csv  # noqa: E402
+import json  # noqa: E402
+import math  # noqa: E402
+import re  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 INPUT = ROOT / '.local/cn-sector-research-2026-10-07'

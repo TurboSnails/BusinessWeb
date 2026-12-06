@@ -8,7 +8,7 @@ import { useThemeResearchRating } from '../features/research/companyRatings'
 import ResearchNotice from '../components/research/ResearchNotice'
 import CompanyDetailHeader from '../components/research/CompanyDetailHeader'
 import KeyMetricsTable from '../components/research/KeyMetricsTable'
-import { noteSourceLabel, pickScenarioTriple, researchSourceLabel, resolveHeaderScenarioBundle, scenarioModelConflict } from '../components/research/scenarioPrices'
+import { noteSourceLabel, pickScenarioTriple, researchSourceLabel, resolveHeaderScenarioBundle, resolvePageScenarios, scenarioModelConflict } from '../components/research/scenarioPrices'
 import { noteMethodLabel, noteOverrideFor } from '../data/noteOverrides'
 import { collectTocItems, CompanyDetailToc, type TocItem } from '../components/research/CompanyDetailToc'
 import { toneOf } from '../data/notionNotes'
@@ -188,6 +188,15 @@ export default function CompanyDetail(): JSX.Element {
   const scenRowScenarios: { name: string; price: ScenarioPrice }[] | undefined = scenRows
     ? scenRows.map(([name], i) => ({ name, price: { status: 'ok', value: scenNums[i], currency: null, fmt: { sym: 'none', group: true } } }))
     : undefined
+  // 原研究情景的日期：行情刷新会把 asOf 改写成「行情 …；原研究：…」，原研究日期取 originalAsOf；
+  // 两者都没有日期时保持缺失，不用行情日期冒充
+  const dateOf = (v?: string): string | undefined => v?.match(/\d{4}-\d{2}-\d{2}/)?.[0]
+  const scenarioAsOf = dateOf(company.marketRefresh?.originalAsOf)
+    || (company.asOf?.startsWith('行情 ') ? undefined : dateOf(company.asOf))
+  const researchLabel = researchSourceLabel(scenarioAsOf)
+  const researchScenarios = company.scenarios ?? scenRowScenarios
+  // 页面下方唯一一套情景：专题笔记给了情景价时用笔记三档（与头部情景卡同一套），原研究情景只留一行披露
+  const pageScen = resolvePageScenarios({ note, research: researchScenarios, researchAsOf: scenarioAsOf, currency: quoteCurrency || company.marketRefresh?.currency })
   const pool = [...company.next, ...company.thesis, ...company.risk, ...activeMetrics.map(([l, v]) => `${l}：${v}`)]
   const pick = (re: RegExp): string | undefined => pool.find(t => re.test(t))
   const dz = company.discipline
@@ -199,7 +208,7 @@ export default function CompanyDetail(): JSX.Element {
     ['仓位原则', dz?.position || pick(/仓位|建议仓位|不超过|上限/)],
   ]
   // 缺项时按研究标准补默认条款，并明确标注（不冒充公司专属结论）
-  const bullScenario = company.scenarios?.find(x => x.name === '乐观' || x.name === '牛市')
+  const bullScenario = pageScen.source === 'note' ? pageScen.scenarios?.[2] : company.scenarios?.find(x => x.name === '乐观' || x.name === '牛市')
   const bullPrice = (bullScenario && scenarioPriceText(bullScenario.price)) || (scenRows ? `${scenRows[2][1]}` : undefined)
   const std = '（按研究标准默认条款）'
   if (!discipline[2][1]) discipline[2][1] = `${bullPrice ? `接近乐观情景价 ${bullPrice}，` : ''}或盈利预期不再改善、赔率变差时分批处理${std}`
@@ -232,7 +241,7 @@ export default function CompanyDetail(): JSX.Element {
     price,
     priceDate: priceAge?.date,
     priceStale: priceAge?.stale,
-    scenarios: company.scenarios ?? scenRowScenarios,
+    scenarios: pageScen.scenarios,
     dcf: dcfSummary,
     lynch: lynchInfo && { type: lynchInfo.t, attention: lynchInfo.r, moat: lynchInfo.m ? `护城河财务证据 ${lynchInfo.m.s}/${lynchInfo.m.n} 项通过` : undefined },
     lynchStatus,
@@ -243,14 +252,7 @@ export default function CompanyDetail(): JSX.Element {
     <span className="rn-pending">待补充{label}（可在 Notion 原页查看）</span>
   )
 
-  // 原研究情景的日期：行情刷新会把 asOf 改写成「行情 …；原研究：…」，原研究日期取 originalAsOf；
-  // 两者都没有日期时保持缺失，不用行情日期冒充
-  const dateOf = (v?: string): string | undefined => v?.match(/\d{4}-\d{2}-\d{2}/)?.[0]
-  const scenarioAsOf = dateOf(company.marketRefresh?.originalAsOf)
-    || (company.asOf?.startsWith('行情 ') ? undefined : dateOf(company.asOf))
-  const researchLabel = researchSourceLabel(scenarioAsOf)
-  const researchScenarios = company.scenarios ?? scenRowScenarios
-  // 头部可能用综合估值，信号表 / K 线 / 研究价位刻度用原研究情景：两套方向相反时进「信号分歧」
+  // 头部可能用综合估值，信号表 / K 线 / 研究价位刻度用原研究情景：两套方向相反时进「信号分歧」（专题笔记覆盖时两处同一套，不会触发）
   const headerBundle = resolveHeaderScenarioBundle({
     valuation: company.valuation,
     marketRefresh: company.marketRefresh,
@@ -264,9 +266,11 @@ export default function CompanyDetail(): JSX.Element {
   })
   const modelConflict = scenarioModelConflict({
     bundle: headerBundle,
-    research: pickScenarioTriple(company.scenarios, scenRows, quoteCurrency || company.marketRefresh?.currency),
+    research: pageScen.source === 'note'
+      ? pickScenarioTriple(pageScen.scenarios, null, quoteCurrency || company.marketRefresh?.currency)
+      : pickScenarioTriple(company.scenarios, scenRows, quoteCurrency || company.marketRefresh?.currency),
     researchPrice: price,
-    researchLabel,
+    researchLabel: pageScen.label,
   })
   // 估值对账（TODO 4.1）：研究三情景 / 自动 DCF / 本人 DCF / 工作台 / 综合草稿，方向相反时进「信号分歧」
   const today = localDay()
@@ -280,8 +284,10 @@ export default function CompanyDetail(): JSX.Element {
       company: { name: company.name, code: company.code },
       valuation: company.valuation,
       valuationUnreliable: reliability && !reliability.ok ? reliability.reasons.map(r => r.short).join('、') : null,
-      scenarios: researchScenarios,
-      scenariosAsOf: scenarioAsOf,
+      scenarios: pageScen.scenarios,
+      scenariosAsOf: pageScen.asOf,
+      scenariosKind: pageScen.source === 'note' ? 'note-scenarios' : 'research-scenarios',
+      scenariosDetail: pageScen.bar ? `2:1 研究门槛 ${pageScen.bar}` : undefined,
       autoDcf,
       dcfRecord: progress.dcf ? { price: progress.dcf.price, currency: progress.dcf.currency, savedAt: progress.dcf.savedAt } : undefined,
       workbench: progress.valuation,
@@ -346,7 +352,7 @@ export default function CompanyDetail(): JSX.Element {
         <CompanyDetailToc items={tocItems} root={mainRef.current} />
         <div className="cd-main" ref={mainRef}>
           <div id="cd-signals" data-cd-title="决策信号汇总">
-            <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}`, scenario: researchLabel }} extraConflicts={[modelConflict, reconcileConflict, ratingConflict(rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
+            <SignalSummary summary={signals} sources={{ rating: `评级依据：${note?.rating ? noteSourceLabel(note) : researchLabel}`, scenario: pageScen.label }} disclosures={pageScen.originalLine ? [pageScen.originalLine] : undefined} extraConflicts={[modelConflict, reconcileConflict, ratingConflict(rating, themeRating)?.message].filter((x): x is string => !!x)} stage={researchStage(company)} own={ownStage(!!lastDecision, !!(progress.dcf || progress.valuation))} />
           </div>
           <CompanyChartSection
             market={company.market}
@@ -357,8 +363,8 @@ export default function CompanyDetail(): JSX.Element {
             levels={{
               market: company.market,
               anchor: { price, date: priceAge?.date, days: priceAge?.days, stale: priceAge?.stale, currency: company.marketRefresh?.currency },
-              scenarios: researchScenarios,
-              scenarioSource: researchLabel,
+              scenarios: pageScen.scenarios,
+              scenarioSource: pageScen.label,
               dcf: dcfSummary,
             }}
           />
@@ -481,7 +487,18 @@ export default function CompanyDetail(): JSX.Element {
           </Card>
 
           <Card title="三情景估值" id="company-scenarios">
-            {company.scenarios ? (
+            {pageScen.source === 'note' && !pageScen.researchMatches ? (
+              <>
+                <DataTable label="三情景估值" heads={['情景', '情景价', '相对价格锚点', '来源']}
+                  rows={(pageScen.scenarios ?? []).map(r => [
+                    <span className="rn-nowrap">{r.name}</span>,
+                    <strong className="rn-strong rn-nowrap">{scenarioPriceText(r.price)}</strong>,
+                    <span className="rn-nowrap">{price && r.price.value ? `${r.price.value >= price ? '+' : ''}${((r.price.value / price - 1) * 100).toFixed(1)}%` : '—'}</span>,
+                    <span className="rn-small-metrics">{pageScen.label}</span>,
+                  ])} />
+                {pageScen.originalLine && <p className="rn-footnote cd-scenarios-original">{pageScen.originalLine}。</p>}
+              </>
+            ) : company.scenarios ? (
               <DataTable label="三情景估值" heads={['情景（概率）', '盈利与倍数假设', '隐含价', '相对现价', '触发 / 证伪']}
                 rows={company.scenarios.map(r => [
                   <span className="rn-nowrap">{r.name}{r.prob ? `（${r.prob}）` : ''}</span>,
@@ -495,6 +512,7 @@ export default function CompanyDetail(): JSX.Element {
             ) : (
               scenText ? <p className="rn-text">{displayMissing(scenText)}</p> : pending('三情景估值表')
             )}
+            {pageScen.source === 'note' && pageScen.researchMatches && <p className="rn-footnote cd-scenarios-source">三档情景价即{pageScen.label}，与页首情景卡、信号表、K 线价位和估值对账同一套。</p>}
             <p className="rn-footnote">情景价 = 正常化 EPS × 合理倍数，为研究假设，不是目标价；概率与期望收益如有，也不是历史回测胜率。</p>
           </Card>
 

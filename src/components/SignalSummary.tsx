@@ -19,13 +19,15 @@ const NO_CONFLICT_NOTE = /没有发现分歧|没有明显方向/
  * 公司页顶部：各信号的结论、依据与方向，方向相反时列出分歧。
  * sources：每行比较所用的数据来源（如「原研究情景 · 2026-09-30」），写在信号名下；
  * extraConflicts：页面层发现的其他分歧（如综合估值与原研究情景方向相反），复用同一「信号分歧」提示。
+ * disclosures：被覆盖、不参与判断的原数据（如专题笔记覆盖的原研究情景），各一行小字。
  */
-export default function SignalSummary({ summary, stage, own, sources, extraConflicts }: {
+export default function SignalSummary({ summary, stage, own, sources, extraConflicts, disclosures }: {
   summary: Summary
   stage: ResearchStage
   own: OwnStage
   sources?: Partial<Record<Signal['id'], string>>
   extraConflicts?: string[]
+  disclosures?: string[]
 }): JSX.Element {
   const extra = (extraConflicts ?? []).filter(Boolean)
   const conflicts = [...summary.conflicts, ...extra]
@@ -57,6 +59,7 @@ export default function SignalSummary({ summary, stage, own, sources, extraConfl
       </TableWrap>
       {conflicts.map(c => <Callout key={c} tone="warn" title="信号分歧" className="sig-callout">{c}</Callout>)}
       {notes.map(n => <p key={n} className="rn-footnote">{n}</p>)}
+      {(disclosures ?? []).filter(Boolean).map(d => <p key={d} className="rn-footnote sig-disclosure">{d}</p>)}
       <p className="rn-footnote">方向按固定规则判断：基准情景涨幅 ≥15%、DCF 安全边际 ≥20% 记为偏积极；基准情景低于现价 5% 以上、DCF 安全边际低于 −10% 记为偏谨慎；林奇分类看同类内关注度；数据缺失或可信度低的不参与。汇总只帮助发现分歧，不是买卖建议。</p>
     </Card>
   )
