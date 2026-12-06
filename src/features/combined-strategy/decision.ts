@@ -43,7 +43,7 @@ export interface ChangeItem {
 /** 从监控记录里挑出的到期项；日期读记录，「决定什么」是人话转述 */
 const PICKS: { recordId: string; ledger: string; name: string; decides: string }[] = [
   { recordId: 'factorlab-cn', ledger: 'L-038 / L-043', name: 'A 股选股因子锁箱', decides: '行情补齐后打开锁箱，看这几个因子在没见过的数据上还灵不灵。过了也只是可以考虑，不自动进组合。' },
-  { recordId: 'refill-l086', ledger: 'L-086', name: '谷底回补 + 管理期货补位', decides: '判管理期货那一半是不是真有用。管理期货国内买不到，判过也要先想怎么买。' },
+  { recordId: 'refill-l086', ledger: 'L-086', name: '谷底回补 + 管理期货补位', decides: '判管理期货那一半是不是真有用。' },
   { recordId: 'crypto-l039', ledger: 'L-039', name: '比特币 200 日均线', decides: '三年揭盲。原研究已判不通过，最好也只算部分成立。' },
   { recordId: 'cbond-l093', ledger: 'L-093', name: '可转债双低轮动', decides: '看它还能不能比转债指数多赚、又不多跌。过了才考虑放进卫星。' },
   { recordId: 'l077k2-l141', ledger: 'L-141', name: '板块轮动 + 管理期货', decides: '按新目标和一直持有标普比。这三年有熊市它多半胜出，一路牛市多半输。' },

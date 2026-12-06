@@ -179,6 +179,9 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 .lab-basket__count { font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); }
 .lab-basket__tiers { font-size: 0.75rem; font-weight: 400; color: var(--text-tertiary); }
 .lab-bcard__plain { font-size: 0.9rem; line-height: 1.65; color: var(--text-primary); }
+.lab-bcard__place { font-size: 0.8rem; line-height: 1.5; color: var(--accent-ink, var(--text-secondary)); font-weight: 600; }
+.lab-bcard__use { font-weight: 400; color: var(--text-secondary); }
+.lab-slot-filter { margin: 4px 0 16px; }
 .lab-bcard__nums { font-size: 0.74rem; line-height: 1.5; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
 .lab-recount { max-width: 52em; }
 .lab-textbtn {

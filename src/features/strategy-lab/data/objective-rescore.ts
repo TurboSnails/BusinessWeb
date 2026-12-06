@@ -109,7 +109,7 @@ export function worst2008Text(c: ObjCandidate): string {
 /** 值得看的过线项（数字从数据文件读） */
 export const NOTABLE_PASSES: { study: string; key: string; note: string }[] = [
   { study: 'L-077', key: 'K2', note: '板块轮动 + 管理期货；原研究判不通过，现按新目标另建前推 L-141（2027-01 起，2029-12 第一次判）。' },
-  { study: 'L-078', key: 'R2', note: '谷底回补 + 管理期货；前推 L-086 进行中，管理期货国内买不到。' },
+  { study: 'L-078', key: 'R2', note: '谷底回补 + 管理期货；前推 L-086 进行中；对一直持有的超额 DSR 只有 0.01。' },
   { study: 'L-098', key: 'C2', note: '港股高股息 ETF 实盘代替盈富；窗口不含 2008，2008 年高股息指数跌 −49.7%，境内 ETF 每年比指数少约 3 个百分点。' },
   { study: 'L-093', key: 'C1', note: '可转债双低；回撤比转债指数深 0.7 个百分点，但年化多 7.6；只有 2018 年起的数据，前推进行中。' },
   { study: 'L-039', key: 'K1', note: 'BTC 200 日均线；只在旧史段，2026-12 起前推三年（2029-12 揭盲），回撤仍有七成以上。' },

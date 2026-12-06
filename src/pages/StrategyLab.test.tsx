@@ -142,6 +142,33 @@ describe('研究中页签', () => {
     for (const plain of Object.values(BASKET_PLAIN)) expect(plain).not.toMatch(/^L-\d/)
   })
 
+  it('总览：每张卡标出市场与用在组合哪一部分；按部分筛选只留这一部分的研究', () => {
+    renderPage()
+    expect(screen.getByTestId('lab-bcard-place-l098').textContent).toContain('港股 · 用在港股部分')
+    expect(screen.getByTestId('lab-bcard-place-v22').textContent).toContain('美股 · 用在美股部分')
+    expect(screen.getByTestId('lab-bcard-place-l093').textContent).toContain('A 股 · 用在卫星')
+    expect(screen.getByTestId('lab-bcard-place-l117').textContent).toContain('A 股 + 港股 · 用在 A 股部分、港股部分')
+    for (const e of BASKET_ENTRIES) {
+      expect(e.rank.market.length, e.rank.id).toBeGreaterThan(0)
+      expect(e.rank.slot.length, e.rank.id).toBeGreaterThan(0)
+      expect(e.rank.use, e.rank.id).not.toBe('')
+    }
+    fireEvent.click(screen.getByTestId('lab-slot-us'))
+    const shown = BASKET_ENTRIES.filter(e => screen.queryByTestId(`lab-bcard-${e.rank.id}`)).map(e => e.rank.id).sort()
+    expect(shown).toEqual(BASKET_ENTRIES.filter(e => e.rank.slot.includes('us')).map(e => e.rank.id).sort())
+    expect(shown).toContain('v22')
+    expect(shown).not.toContain('l098')
+    // 美股部分在「可以用」里只有 v22；港股部分在「不用了」里没有研究
+    fireEvent.click(screen.getByTestId('lab-slot-hk'))
+    expect(screen.getByTestId('lab-basket-drop-empty')).toBeTruthy()
+  })
+
+  it('综合排名：每一行有「市场 · 用在」一格', () => {
+    renderPage()
+    fireEvent.click(screen.getByRole('tab', { name: '全部研究' }))
+    for (const r of RANKING) expect(screen.getByTestId(`lab-ranking-place-${r.id}`).textContent, r.id).toContain(r.use)
+  })
+
   it('总览：篮子下面一行复算统计，链接到全部研究；点卡片落到排名表里那一行', () => {
     renderPage()
     const n = OBJECTIVE.counts
