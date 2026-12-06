@@ -905,7 +905,8 @@
 .cs-return__limits li { margin: 0 0 6px; }
 .cs-return__table tbody th[scope='row'] { min-width: 8.5rem; }
 
-/* 数据日期：逐项（TODO 5.6） */
+/* 数据日期：收在底部细节，逐项列出 */
+.cs-input-dates { margin: 0 0 28px; min-width: 0; }
 .cs-inputs > summary { cursor: pointer; }
 .cs-inputs__more { margin-left: 8px; text-decoration: underline; text-underline-offset: 2px; }
 .cs-inputs__note { margin: 6px 0; }

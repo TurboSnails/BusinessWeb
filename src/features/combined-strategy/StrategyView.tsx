@@ -4,6 +4,7 @@ import AnchorNav, { DETAIL_SECTIONS } from './AnchorNav'
 import ChangePanel from './ChangePanel'
 import DiagnosticsPanel from './DiagnosticsPanel'
 import EvidencePanel from './EvidencePanel'
+import InputDates from './InputDates'
 import MatrixPanel from './MatrixPanel'
 import NowPanel from './NowPanel'
 import ObjectivePanel from './ObjectivePanel'
@@ -69,6 +70,10 @@ export default function StrategyView({ state, onRetry }: {
             <MatrixPanel data={data} />
             <ReturnObjectivePanel data={data} />
             <ResearchPanel data={data} />
+            <section className="cs-input-dates" id="cs-input-dates" aria-labelledby="cs-input-dates-title">
+              <h2 id="cs-input-dates-title">数据日期</h2>
+              <InputDates current={data.current} />
+            </section>
           </div>
         </details>
       </section>

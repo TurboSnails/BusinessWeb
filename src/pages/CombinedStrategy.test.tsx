@@ -134,6 +134,24 @@ describe('CombinedStrategy 页面', () => {
     expect(top).toEqual(['cs-now', 'cs-objective', 'cs-evidence', 'cs-change', 'cs-view', 'cs-details'])
   })
 
+  it('计分输入最旧日只留在底部细节，并保留逐项日期', () => {
+    const data = combinedStrategyFixture()
+    data.current.inputs = [
+      { group: '宏观攻守', label: '标普收盘', observedOn: '2026-11-27', dateText: '11 月 27 日', frequency: 'daily', scored: true, status: null },
+      { group: '市场冷热', label: '家庭股票占比', observedOn: '2026-06-30', dateText: '2026 年 6 月 30 日', frequency: 'quarterly', frequencyText: '季频', scored: true, status: 'fresh' },
+    ]
+    data.current.inputsAsOf = { date: '2026-06-30', labels: ['家庭股票占比'] }
+    renderPage({ status: 'ready', data })
+
+    expect(document.body.textContent).not.toContain('计分输入最旧日')
+    const details = screen.getByTestId('cs-details')
+    const dates = screen.getByTestId('cs-dates')
+    expect(details.contains(dates)).toBe(true)
+    expect(document.getElementById('cs-now')?.contains(dates)).toBe(false)
+    expect(screen.getByTestId('cs-inputs-asof').textContent).toContain('2026 年 6 月 30 日')
+    expect(dates.textContent).toContain('家庭股票占比：2026 年 6 月 30 日（季频）')
+  })
+
   it('现在怎么做：读实时档位与股票比例，港股、卫星、自己的持仓各一行', () => {
     const data = combinedStrategyFixture()
     renderPage({ status: 'ready', data })
@@ -160,8 +178,8 @@ describe('CombinedStrategy 页面', () => {
     renderPage(withCaliber())
     const details = screen.getByTestId('cs-details') as HTMLDetailsElement
     expect(details.open).toBe(false)
-    expect(screen.getByTestId('cs-details-summary').textContent).toContain('主结论与诊断 · 现在的位置 · 为什么 · 仓位规则 · 九种状态 · × 1.3 对照 · 研究记录')
-    for (const id of ['cs-diagnostics', 'cs-position', 'cs-why', 'cs-rules', 'cs-matrix', 'cs-return', 'cs-research']) {
+    expect(screen.getByTestId('cs-details-summary').textContent).toContain('主结论与诊断 · 现在的位置 · 为什么 · 仓位规则 · 九种状态 · × 1.3 对照 · 研究记录 · 数据日期')
+    for (const id of ['cs-diagnostics', 'cs-position', 'cs-why', 'cs-rules', 'cs-matrix', 'cs-return', 'cs-research', 'cs-input-dates']) {
       const el = document.getElementById(id)
       expect(el, id).toBeTruthy()
       expect(details.contains(el)).toBe(true)
@@ -182,7 +200,7 @@ describe('CombinedStrategy 页面', () => {
     expect(document.getElementById('mp-market')).toBeTruthy()
   })
 
-  it.each(['cs-rules', 'cs-research', 'cs-matrix', 'cs-return'])('带 #%s 进页：自动展开细节并滚过去', id => {
+  it.each(['cs-rules', 'cs-research', 'cs-matrix', 'cs-return', 'cs-input-dates'])('带 #%s 进页：自动展开细节并滚过去', id => {
     const spy = vi.fn()
     const original = Element.prototype.scrollIntoView
     Element.prototype.scrollIntoView = spy

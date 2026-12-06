@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { LeadText, Page, PageDataFreshness } from '../components/ui'
+import { LeadText, Page } from '../components/ui'
 import StrategyView from '../features/combined-strategy/StrategyView'
 import TrioNav from '../features/combined-strategy/TrioNav'
 import { useCombinedStrategy } from '../features/combined-strategy/load'
@@ -45,7 +45,6 @@ export default function CombinedStrategy(): JSX.Element {
         <SpecEntry />
       </header>
 
-      {state.status === 'ready' && <PageDataFreshness datasets={[{ label: '计分输入最旧日', freshness: state.freshness }]} />}
       <StrategyView state={state} onRetry={retry} />
 
       <footer className="cs-footer" role="note">

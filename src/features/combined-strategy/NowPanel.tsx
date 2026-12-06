@@ -4,7 +4,6 @@ import { useEquityCapInput } from '../macro-posture/composite/useEquityCapInput'
 import { OBJECTIVE, findCandidate, worst2008Text } from '../strategy-lab/data/objective-rescore'
 import CapCalculator from './CapCalculator'
 import { SATELLITE_MAX_PCT } from './decision'
-import InputDates from './InputDates'
 import { formatSharePct, resolveExecutable, tierLabel, visibleText } from './labels'
 import type { CombinedStrategyFile } from './types'
 import type { TacticalWatch } from './watch'
@@ -86,7 +85,7 @@ export default function NowPanel({
       ) : null}
 
       <details className="cs-now__more" data-testid="cs-now-more">
-        <summary>这个月具体怎么调：换算、三件事、数据日期</summary>
+        <summary>这个月具体怎么调：换算、三件事</summary>
         <div className="cs-hero__grid">
           <div className="cs-hero__main">
             <p className="cs-now__instruction" data-testid="cs-instruction">
@@ -134,8 +133,6 @@ export default function NowPanel({
             </p>
           </details>
         ) : null}
-
-        <InputDates current={current} />
       </details>
     </section>
   )

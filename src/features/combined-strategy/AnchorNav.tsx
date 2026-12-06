@@ -20,6 +20,7 @@ export const DETAIL_SECTIONS = [
   { id: 'cs-matrix', label: '九种状态' },
   { id: 'cs-return', label: '× 1.3 对照' },
   { id: 'cs-research', label: '研究记录' },
+  { id: 'cs-input-dates', label: '数据日期' },
 ] as const
 
 export default function AnchorNav(): JSX.Element {
