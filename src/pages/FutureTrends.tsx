@@ -62,7 +62,7 @@ interface PicksSectionProps {
 /** 专题研究笔记覆盖过的公司：评级与 2:1 门槛按笔记显示（其余公司维持 2026-10-09 撤回程序化评级的做法） */
 export const fromNote = (p: AiPick): boolean => NOTE_OVERRIDE_CODES.includes(p.code) || /(研究|专题)笔记/.test(p.note)
 
-function PicksSection({ id, title, picks, levels }: PicksSectionProps): JSX.Element {
+function PicksSection({ id, title, picks, levels, rules, footer }: PicksSectionProps): JSX.Element {
   const levelOf = new Map(levels.map(l => [l.code, l]))
   return <section className="ui-card ftx-card" aria-labelledby={id}>
     <h2 id={id} className="ftx-card__title">{title}</h2>
@@ -81,6 +81,8 @@ function PicksSection({ id, title, picks, levels }: PicksSectionProps): JSX.Elem
         <td>{r?.moat}</td><td>{r?.concern}</td>
       </tr> })}</tbody>
     </table></TableWrap>
+    {rules.length > 0 && <div className="ftx-split ftx-note"><Bullets title="仓位与风险规则" items={rules} /></div>}
+    <p className="ftx-muted ftx-small">{footer}</p>
   </section>
 }
 

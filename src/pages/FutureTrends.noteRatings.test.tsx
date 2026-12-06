@@ -53,3 +53,15 @@ describe('研究笔记覆盖的公司在排名表里显示笔记评级', () => {
     expect(table.textContent).toContain('GOOGL')
   })
 })
+
+describe('排名表显示仓位与风险规则、页脚（不恢复程序化「适合买」结论）', () => {
+  it('创新药组显示规则与页脚，不显示 summary 的「适合买」标签', () => {
+    render(<MemoryRouter initialEntries={['/future-trends?tab=biotech']}><FutureTrends /></MemoryRouter>)
+    const section = screen.getByRole('heading', { name: /创新药中国公司研究/ }).closest('section')!
+    const s = SECTOR_PICKS.biotech
+    expect(section.textContent).toContain('仓位与风险规则')
+    expect(section.textContent).toContain(s.rules[0])
+    expect(section.textContent).toContain(s.footer.slice(0, 20))
+    for (const item of s.summary) expect(section.textContent).not.toContain(item.text)
+  })
+})
