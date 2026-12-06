@@ -76,8 +76,7 @@ describe('中线题材', () => {
     expect(theme.valuation).toMatch(/2008/)
   })
 
-  it('四个新题材的细分方向直达产业格局的章节；尚待补充的只有两章', () => {
-    const PENDING = ['研究方法与估值', '验证日历与证伪']
+  it('四个新题材的细分方向直达产业格局里真实存在的章节（含研究方法与估值、验证日历与证伪）', () => {
     for (const { id, tab, file } of NEW_THEMES) {
       const tree = JSON.parse(readFileSync(resolve('public/industry', file), 'utf8'))
       const chapters: string[] = tree.c.map((c: { t: string }) => c.t.split('\n')[0])
@@ -90,7 +89,8 @@ describe('中线题材', () => {
           return decodeURIComponent(to.split('ch=')[1])
         })
       expect(wanted.length, id).toBeGreaterThanOrEqual(4)
-      for (const ch of wanted) if (!PENDING.includes(ch)) expect(chapters, `${id}: ${ch}`).toContain(ch)
+      for (const ch of wanted) expect(chapters, `${id}: ${ch}`).toContain(ch)
+      expect(wanted, id).toEqual(expect.arrayContaining(['研究方法与估值', '验证日历与证伪']))
       const links = [...theme.directions, ...theme.entries].map((l) => l.to)
       expect(new Set(links).size, id).toBe(links.length)
     }
