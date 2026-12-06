@@ -9,7 +9,7 @@ describe('tacticalWatch', () => {
     expect(w!.text).toContain('11 月剩下 6 个交易日')
     expect(w!.text).toContain('低于 5,050 点')
     expect(w!.text).toContain('比 11 月 20 日收盘 5,780 点低 12.6%')
-    expect(w!.text).toContain('月底降一档到中性（上限的 70%）')
+    expect(w!.text).toContain('月底降一档到中性（股票 70%）')
     expect(w!.close).toBe(false)
   })
 

@@ -102,7 +102,7 @@ describe('NowPanel', () => {
 
   it('换算卡：大号显示上限 × 档位，改上限即时更新；标题跟着变；月底提醒可选', () => {
     localStorage.removeItem('mp-equity-cap')
-    wrap(<NowPanel data={combinedStrategyFixture()} watch={{ text: '11 月剩下 3 个交易日，标普均价如果低于 6,861 点，月底降一档到中性（上限的 70%）。', gap: -0.047, close: false }} />)
+    wrap(<NowPanel data={combinedStrategyFixture()} watch={{ text: '11 月剩下 3 个交易日，标普均价如果低于 6,861 点，月底降一档到中性（股票 70%）。', gap: -0.047, close: false }} />)
     expect(screen.getByTestId('mp-equity-cap-implied').textContent).toContain('85')
     expect(screen.getByTestId('cs-instruction').textContent).toContain('约 85%')
     // 「为什么」里有 100 / 80 / 70 / 60 对照表，只有 100% 守住护栏
