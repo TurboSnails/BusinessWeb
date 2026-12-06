@@ -1,41 +1,74 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it } from 'vitest'
 import BearMarketOptions from './BearMarketOptions'
-import { PLANS, SCENARIOS, S1_DETAIL } from '../features/bear-options/data'
+import { PHASE_ANSWER, PLANS, S1_DETAIL, SIZE_ANSWER, TERMS } from '../features/bear-options/data'
 
 const renderPage = () => render(<MemoryRouter><BearMarketOptions /></MemoryRouter>)
+afterEach(() => { cleanup(); try { window.localStorage.clear() } catch { /* 无存储时忽略 */ } })
 
 describe('熊市期权策略对比', () => {
-  it('四套方案、三个剧本、三条铁律都在页上', () => {
+  it('四套方案、三条铁律都在页上', () => {
     renderPage()
     for (const p of PLANS) expect(screen.getByTestId(`bo-plan-${p.id}`).textContent).toContain(p.name)
-    for (const s of SCENARIOS) expect(screen.getByTestId(`bo-scn-${s.id}`).textContent).toContain(s.winner)
     for (const r of ['r1', 'r2', 'r3']) expect(screen.getByTestId(`bo-rule-${r}`)).toBeTruthy()
   })
 
-  it('成绩单照原图数字，各剧本第 1 名标对（剧本三按回撤越浅越好）', () => {
+  it('帮我选：选阶段和账户后给出原作者做法与本站提醒，可重新选', () => {
     renderPage()
-    expect(screen.getByTestId('bo-cell-s1-leaps').textContent).toContain('+10.73%')
+    expect(screen.getByTestId('bo-answer').textContent).toContain('选一个试试')
+    fireEvent.click(screen.getByTestId('bo-phase-panic'))
+    expect(screen.getByTestId('bo-phase-panic').getAttribute('aria-pressed')).toBe('true')
+    const t = screen.getByTestId('bo-answer').textContent ?? ''
+    expect(t).toContain('原作者会这么做')
+    expect(t).toContain('14%')
+    fireEvent.click(screen.getByTestId('bo-size-mid'))
+    expect(screen.getByTestId('bo-answer').textContent).toContain('原图只讲了')
+    fireEvent.click(screen.getByRole('button', { name: '重新选' }))
+    expect(screen.getByTestId('bo-answer').textContent).toContain('选一个试试')
+    for (const k of Object.keys(PHASE_ANSWER)) expect(PHASE_ANSWER[k as 'crash'].watch.length).toBeGreaterThan(10)
+    expect(Object.keys(SIZE_ANSWER)).toEqual(['small', 'mid', 'large'])
+  })
+
+  it('行情切换：默认 V 型快反 LEAPS 赢；切到死猫跳是低行权价卖 Put 回撤最浅', () => {
+    renderPage()
+    expect(screen.getByTestId('bo-bar-leaps').textContent).toContain('这次赢了')
+    expect(screen.getByTestId('bo-bar-leaps').textContent).toContain('+10.73%')
+    fireEvent.click(screen.getByTestId('bo-seg-s2'))
+    expect(screen.getByTestId('bo-bar-pmcc').textContent).toContain('这次赢了')
+    fireEvent.click(screen.getByTestId('bo-seg-s3'))
+    expect(screen.getByTestId('bo-bar-csp').textContent).toContain('这次赢了')
+    expect(screen.getByTestId('bo-bar-csp').textContent).toContain('−5.64%')
+    expect(screen.queryByTestId('bo-bar-pmcc')).toBeNull()
+  })
+
+  it('成绩单表格照原图数字，各剧本第 1 名标对', () => {
+    renderPage()
     expect(screen.getByTestId('bo-cell-s1-leaps').textContent).toContain('第 1')
     expect(screen.getByTestId('bo-cell-s2-pmcc').textContent).toContain('第 1')
-    expect(screen.getByTestId('bo-cell-s2-leaps').textContent).toContain('+1.37%')
-    expect(screen.getByTestId('bo-cell-s3-csp').textContent).toContain('−5.64%')
     expect(screen.getByTestId('bo-cell-s3-csp').textContent).toContain('第 1')
     expect(screen.getByTestId('bo-cell-s3-pmcc').textContent).toBe('—')
     expect(screen.getByTestId('bo-cell-s1-stock').textContent).toBe('+13.68%')
   })
 
-  it('剧本一算账自洽：现金 + 两张 Call + 利息 = 账户净值', () => {
+  it('术语点开有白话，再点收起', () => {
+    renderPage()
+    const btn = screen.getAllByRole('button', { name: 'Delta' })[0]!
+    fireEvent.click(btn)
+    expect(btn.getAttribute('aria-expanded')).toBe('true')
+    expect(document.body.textContent).toContain(TERMS.Delta)
+    fireEvent.click(btn)
+    expect(btn.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('剧本一算账自洽；仓位条与本站提醒都在', () => {
     expect(69701 + 40827 + 201).toBe(110729)
     expect(Math.round(((40827 - 30299) / 30299) * 10000) / 100).toBe(34.75)
     expect(100000 + 949 + 288).toBe(101237)
     expect(S1_DETAIL.leaps[2][1]).toContain('$110,729')
-  })
-
-  it('本站核对写明名次主要由股票暴露决定，且模型推演不进综合策略', () => {
     renderPage()
+    expect(screen.getByTestId('bo-exposure').textContent).toContain('约 92%')
     const t = screen.getByTestId('bo-review').textContent ?? ''
     expect(t).toContain('实际拿了多少股票')
     expect(t).toContain('不进综合策略')
