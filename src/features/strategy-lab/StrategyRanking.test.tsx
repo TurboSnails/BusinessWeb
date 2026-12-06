@@ -43,14 +43,19 @@ describe('策略实验室 · 综合排名', () => {
       const dDd = (Math.abs(g.mdd) - Math.abs(full.mdd)) * 100
       return dCagr >= -1 && dCagr > dDd
     })
-    const pick = ok.reduce((a, b) => (b.share < a.share ? b : a))
-    expect(pick.share).toBe(0.75)
+    const lowest = ok.reduce((a, b) => (b.share < a.share ? b : a))
+    expect(lowest.share).toBe(0.75)
+    // 75% 只比护栏高 0.004 个百分点，示例取高一档 80% 留余量，它也必须过线
+    const pick = grid.find(g => g.share === 0.8)!
+    expect(ok.some(g => g.share === 0.8)).toBe(true)
     const text = [...PLAN.principles, PLAN.source, ...PLAN.risks].join('\n')
-    expect(text).toContain(`${(pick.annual * 100).toFixed(2)}%`)
-    expect(text).toContain(`−${Math.abs(pick.mdd * 100).toFixed(1)}%`)
+    for (const g of [lowest, pick]) {
+      expect(text).toContain(`${(g.annual * 100).toFixed(2)}%`)
+      expect(text).toContain(`−${Math.abs(g.mdd * 100).toFixed(1)}%`)
+    }
     expect(text).toContain(`${(full.annual * 100).toFixed(2)}%`)
     expect(text).toContain(`−${Math.abs(full.mdd * 100).toFixed(1)}%`)
-    // 股票各行合计 75%，港股仍用高股息替代
+    // 股票各行合计约 80%，港股仍用高股息替代
     expect(PLAN.rows.find(r => r.part === '港股')?.how).toContain('L-098')
   })
 })
