@@ -60,7 +60,7 @@ describe('HK 2026-10-20 valuation overlay', () => {
       else if (ratio >= 2) expectedRating = '条件关注' // one valuation method caps priority
       else if (ratio >= 1) expectedRating = '条件关注'
       else expectedRating = '观察'
-      // 专题笔记给出的评级可以覆盖价格规则，但必须写明规则结果（目前只有中芯 H）
+      // 专题笔记给出的评级可以覆盖价格规则，但必须写明规则结果（目前是中芯 H、百济 H）
       const noted = cap.match(/^专题笔记评级（[\d-]+）：(\S+?)，.*价格规则结果为(\S+?)（/)
       if (noted) {
         expect(noted[2], key).toBe(expectedRating)
@@ -188,16 +188,14 @@ describe('HK 2026-10-20 valuation overlay', () => {
       expect(text, code).not.toMatch(/×情景系数.*USD/)
     }
 
-    // 百济 H：每 ADS EPS ÷ 13 才是每股 H 股 EPS，情景价在几十港元量级，不再高估 13 倍
-    const beigene = rows['06160']
-    expect(beigene.calculation.adsToShares).toBe(13)
-    expect(beigene.forwardEps).toBeCloseTo(beigene.calculation.vendorForwardEpsPerAds / 13, 8)
+    // 百济 H：用专题笔记每 ADS 情景价 $209 / $384 / $570 按 1 ADS = 13 股 H 股折港元，不再把每 ADS EPS 直接套在 H 股上（旧版高估约 13 倍）
     const [bear, base, bull] = prices('hk:06160')
-    expect(bear).toBeGreaterThan(30)
-    expect(bear).toBeLessThan(50)
+    expect(bear).toBeCloseTo((209 / 13) * 7.78, 0)
+    expect(base).toBeCloseTo((384 / 13) * 7.78, 0)
+    expect(bull).toBeCloseTo((570 / 13) * 7.78, 0)
     expect(base).toBeLessThan(current('hk:06160'))
-    expect(bull).toBeLessThan(150)
-    expect(actual['hk:06160']!.scenarios![0].assumption).toContain('USDHKD=X')
+    expect(actual['hk:06160']!.scenarios!.map(s => s.assumption).join('\n')).toContain('13')
+    expect(rows['06160'].rating).toBe('高质量不追价')
 
     // 汇率说明与实际所用币种对一致：美元财报公司不再写 CNYHKD
     for (const row of valuation.companies) {

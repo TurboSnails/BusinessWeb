@@ -7082,52 +7082,43 @@
       "currency": "HKD",
       "financialCurrency": "USD",
       "ttmEps": 3.36,
-      "forwardEps": 0.5275894615384615,
+      "forwardEps": 6.858663,
       "operatingCashflow": 1484056064,
-      "method": "前瞻 EPS × 行业 PE（单一倍数法；倍数为研究假设 12/16/20×）",
+      "method": "专题笔记每 ADS 情景价 $209 / $384 / $570（2027E EPS $9.5 / $12.8 / $15 × 22 / 30 / 38 倍）÷ 13（1 ADS = 13 股 H 股）× 美元兑港元 7.78（专题笔记 2026-12-06）",
       "calculation": {
-        "forwardEps": 0.5275894615384615,
-        "financialCurrency": "USD",
-        "currency": "HKD",
-        "fx": 7.8474,
-        "multiples": [
-          12,
-          16,
-          20
-        ],
-        "scenarioFactors": [
-          0.8,
-          1.0,
-          1.15
-        ],
-        "vendorForwardEpsPerAds": 6.858663,
-        "adsToShares": 13,
         "noteOverride": "docs/research/china-biotech-global-2026-12-06.md",
-        "noteDate": "2026-12-06"
+        "noteDate": "2026-12-06",
+        "vendorForwardEps": 6.858663,
+        "financialCurrency": "USD",
+        "scenarioPrices": [
+          125.1,
+          229.8,
+          341.1
+        ]
       },
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=6.85866 USD/ADS ÷ 13（1 ADS = 13 股 H 股）= 每股 0.52759 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
-          "multiple": "12× PE；药品及生物科技行业假设，单一倍数方法",
-          "price": 39.75
+          "assumption": "供应商 forwardEps=6.85866 USD 是每 ADS 口径；1 ADS = 13 股 H 股（旧版把每 ADS EPS 直接套在 H 股上，情景价高估约 13 倍）；改用专题笔记的 ADS 情景价按 13:1 折算；情景价取自 docs/research/china-biotech-global-2026-12-06.md（2026-12-06）",
+          "multiple": "2027E EPS $9.5 × 22 倍",
+          "price": 125.1
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=6.85866 USD/ADS ÷ 13（1 ADS = 13 股 H 股）= 每股 0.52759 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
-          "multiple": "16× PE；药品及生物科技行业假设，单一倍数方法",
-          "price": 66.24
+          "assumption": "供应商 forwardEps=6.85866 USD 是每 ADS 口径；1 ADS = 13 股 H 股（旧版把每 ADS EPS 直接套在 H 股上，情景价高估约 13 倍）；改用专题笔记的 ADS 情景价按 13:1 折算；情景价取自 docs/research/china-biotech-global-2026-12-06.md（2026-12-06）",
+          "multiple": "2027E EPS $12.8 × 30 倍",
+          "price": 229.8
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=6.85866 USD/ADS ÷ 13（1 ADS = 13 股 H 股）= 每股 0.52759 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
-          "multiple": "20× PE；药品及生物科技行业假设，单一倍数方法",
-          "price": 95.22
+          "assumption": "供应商 forwardEps=6.85866 USD 是每 ADS 口径；1 ADS = 13 股 H 股（旧版把每 ADS EPS 直接套在 H 股上，情景价高估约 13 倍）；改用专题笔记的 ADS 情景价按 13:1 折算；情景价取自 docs/research/china-biotech-global-2026-12-06.md（2026-12-06）",
+          "multiple": "2027E EPS $15 × 38 倍",
+          "price": 341.1
         }
       ],
-      "ratio": -0.8828135368281353,
-      "rating": "观察",
-      "capReason": "ratio<1",
+      "ratio": -0.25586353944562895,
+      "rating": "高质量不追价",
+      "capReason": "专题笔记评级（2026-12-06）：高质量不追价，现价高于 Base，等到 ≤HK$161 才考虑；价格规则结果为观察（ratio<1）",
       "missing": null,
       "oldRating": "观察"
     },
@@ -8369,8 +8360,9 @@
     }
   ],
   "ratingDistribution": {
-    "观察": 106,
+    "观察": 105,
     "条件关注": 16,
-    "回避": 5
+    "回避": 5,
+    "高质量不追价": 1
   }
 }

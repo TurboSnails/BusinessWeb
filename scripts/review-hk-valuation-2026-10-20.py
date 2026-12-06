@@ -111,9 +111,13 @@ NOTE_OVERRIDES = {
     },
     '06160': {
         'note': 'docs/research/china-biotech-global-2026-12-06.md',
-        'perShareDivisor': 13,
-        'epsFix': '供应商 forwardEps=6.85866 USD 是每 ADS 口径；1 ADS = 13 股 H 股，按每股 0.52759 USD 计算（旧版把每 ADS EPS 直接套在 H 股上，情景价高估约 13 倍）',
-        'zone': '专题笔记评级高质量不追价：2:1 研究门槛 ONC ≤US$267（约 HK$161 / H 股）',
+        'method': '专题笔记每 ADS 情景价 $209 / $384 / $570（2027E EPS $9.5 / $12.8 / $15 × 22 / 30 / 38 倍）÷ 13（1 ADS = 13 股 H 股）× 美元兑港元 7.78（专题笔记 2026-12-06）',
+        'scenarios': (125.1, 229.8, 341.1),
+        'multiples': ('2027E EPS $9.5 × 22 倍', '2027E EPS $12.8 × 30 倍', '2027E EPS $15 × 38 倍'),
+        'epsFix': '供应商 forwardEps=6.85866 USD 是每 ADS 口径；1 ADS = 13 股 H 股（旧版把每 ADS EPS 直接套在 H 股上，情景价高估约 13 倍）；改用专题笔记的 ADS 情景价按 13:1 折算',
+        'zone': '专题笔记 2:1 研究门槛 ONC ≤US$267（约 HK$161 / H 股）',
+        'rating': '高质量不追价',
+        'ratingReason': '专题笔记评级（2026-12-06）：高质量不追价，现价高于 Base，等到 ≤HK$161 才考虑',
     },
     '01093': {
         'note': 'docs/research/china-biotech-global-2026-12-06.md',
