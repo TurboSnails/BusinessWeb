@@ -26,4 +26,30 @@ describe('研究笔记覆盖的公司在排名表里显示笔记评级', () => {
       expect(fromNote(p), code).toBe(true)
     }
   })
+
+  it('机器人概念股在排名表里显示笔记评级「回避」', () => {
+    const minz = SECTOR_PICKS.robot.picks.find(p => p.code === '603728')!
+    expect(fromNote(minz)).toBe(true)
+    render(<MemoryRouter initialEntries={['/future-trends?tab=robot']}><FutureTrends /></MemoryRouter>)
+    const table = screen.getByRole('heading', { name: /机器人与具身智能中国公司研究/ }).closest('section')!
+    const row = [...table.querySelectorAll('tbody tr')].find(tr => tr.textContent?.includes('603728'))
+    expect(row?.textContent).toContain('回避')
+    expect(row?.textContent).toContain('专题笔记 2026-12-06')
+    expect(row?.textContent).toContain('不设买入价')
+  })
+
+  it('智能驾驶排名里笔记覆盖的伯特利显示笔记门槛', () => {
+    render(<MemoryRouter initialEntries={['/future-trends?tab=adas']}><FutureTrends /></MemoryRouter>)
+    const table = screen.getByRole('heading', { name: /智能驾驶中国公司综合排序/ }).closest('section')!
+    const row = [...table.querySelectorAll('tbody tr')].find(tr => tr.textContent?.includes('603596'))
+    expect(row?.textContent).toContain('条件关注')
+    expect(row?.textContent).toContain('≤16.8 元')
+  })
+
+  it('AI 应用页签显示海外 AI 应用组', () => {
+    render(<MemoryRouter initialEntries={['/future-trends?tab=aiapp']}><FutureTrends /></MemoryRouter>)
+    const table = screen.getByRole('heading', { name: /AI 应用海外公司研究/ }).closest('section')!
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(12)
+    expect(table.textContent).toContain('GOOGL')
+  })
 })
