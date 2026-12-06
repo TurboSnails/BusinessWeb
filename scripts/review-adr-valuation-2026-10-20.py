@@ -171,6 +171,21 @@ ADR_NOTE_OVERRIDES = {
         'method': '专题笔记 2026-12-06 的 P/S 法（0.35/0.6/1.0×，参照国内整车 P/S 区间）；亏损公司不用 PE',
         'why': '专题笔记（2026-12-06）按 P/S 重建情景，规则从情景重算为观察，研究门槛 ≤US$7.0',
     },
+    # 2026-12-06 生物医药出海笔记（docs/research/china-biotech-global-2026-12-06.md 第 4 节）：旧 PE 情景的供应商 EPS
+    # 冻结于 2026-10-20、未含 Q3，改用笔记每 ADS 情景价。笔记评级「高质量不追价」不在规则阶梯内，用 rating/ratingReason
+    # 覆盖，规则结果写进结论与口径行（与 review-hk-valuation-2026-10-20.py NOTE_OVERRIDES['06160'] 同一口径）。
+    'ONC': {
+        'note': 'docs/research/china-biotech-global-2026-12-06.md',
+        'scenarios': (209.0, 384.0, 570.0),
+        'assumption': '2027E 营收约 83 亿美元（+20%）、GAAP 营业利润率约 20%、税后净利约 15 亿美元、ADS 约 118 百万（专题笔记假设）；Q3 总营收 18.90 亿美元、GAAP 净利 3.847 亿美元（约 $3.28/ADS）、FY2026 营收指引 69–70 亿美元（SEC 8-K 附件 99.1，2026-11-05）',
+        'multiples': ('2027E EPS $9.5 × 22 倍', '2027E EPS $12.8 × 30 倍（PEG 约 1.5）', '2027E EPS $15 × 38 倍'),
+        'method': '专题笔记 2026-12-06 的 2027E EPS × PE 法（$9.5 / $12.8 / $15 × 22 / 30 / 38 倍）；替换冻结于 2026-10-20、未含 Q3 的供应商 EPS 情景',
+        'methodLabel': 'PE 法（专题笔记 2027E EPS）',
+        'zone': '专题笔记 2:1 研究门槛 ONC ≤US$267（约 HK$161 / H 股、¥154 / A 股；A 股较 H 股溢价约 34%，不买 A 股）',
+        'why': '专题笔记（2026-12-06）用 2027E EPS × PE 重建情景，现价高于 Base，2:1 研究门槛 ≤US$267（约 HK$161 / H 股）',
+        'rating': '高质量不追价',
+        'ratingReason': '专题笔记评级（2026-12-06）：高质量不追价，现价高于 Base，等到 ≤US$267 才考虑',
+    },
 }
 
 records, blocks = [], []
@@ -307,11 +322,16 @@ for code in codes:
         threshold = (base + 2 * bear) / 3
         model['threshold'] = threshold
         zone = f'条件研究门槛 P ≤ {usd(threshold)}，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。'
+        if ov and ov.get('zone'):
+            zone = ov['zone'] + '；' + zone
 
     loss_rule = loss and not ov  # 笔记已重建情景的亏损公司按情景评级
     rating, capped = rate_ladder(valued and not loss_rule, flags, ratio, cls)
     if loss_rule and old != '等待证据':
         rating = '观察'  # 供应商 EPS 为负但 10-07 原件复核为观察：不机械判回避，待核读
+    rule_rating = rating
+    if ov and ov.get('rating') and ov['rating'] != rating:
+        rating = ov['rating']  # 笔记评级覆盖规则结果；规则结果写进结论与口径行
     cap_reasons = []
     if loss_rule and old != '等待证据':
         cap_reasons.append('loss-vendor-conflict')
@@ -332,9 +352,11 @@ for code in codes:
     why_rt = {'loss': 'TTM 亏损按规则回避（10-07 原件复核亦为等待证据）', 'loss-vendor-conflict': '供应商 EPS 为负但 10-07 原件复核为观察，口径冲突待核读，保留观察', 'missing-value': '未建立可核验价值，ratio 缺失'}.get(cap_reasons[0] if cap_reasons else '', '')
     if ov:
         why_rt = ov['why']
+        if rating != rule_rating:
+            why_rt = f"{ov['ratingReason']}；价格规则结果为{rule_rating}（{ov['why']}）"
     if not why_rt:
         why_rt = CAP_TEXT[capped] if capped else ('数据不稳定标记' if flags else (f'赔率 {ratio:.2f}:1' if ratio is not None else ratio_txt))
-    method_txt = 'P/S 法' if ov else (('普通股 ROE-PB 法' if model and model['method'] == 'roe-pb' else '股息率法') if method == 'div' else 'PE 法')
+    method_txt = ov.get('methodLabel', 'P/S 法') if ov else (('普通股 ROE-PB 法' if model and model['method'] == 'roe-pb' else '股息率法') if method == 'div' else 'PE 法')
     headline = f'{rating}（估值初稿，未认证）：{judgment}；估值：{cname}类{method_txt}，{base_txt}；{why_rt}。仅为研究假设，不构成买卖建议。'
 
     x = [f'{input_note(s["date"], fallback)}估值初稿（未认证）；{eps_src}。', price_src + '。', fx_note(fc) + f'；证券单位：{models[code]["instrument"]}。']
@@ -345,6 +367,8 @@ for code in codes:
         x.append('数据不稳定标记（评级封顶观察）：' + '；'.join(flags) + '。')
     if capped:
         x.append('评级封顶说明：' + CAP_TEXT[capped] + '。')
+    if rating != rule_rating:
+        x.append(f'评级覆盖说明：{ov["ratingReason"]}；价格规则结果为{rule_rating}（规则阶梯只产出回避 / 观察 / 条件关注，笔记评级见 {ov["note"]}）。')
     x.append(f'2026-10-07 事实复核评级「{old}」→ 本轮「{rating}」；事实层见 public/research/adr-2026-10-07/{code}.md，本覆盖层只改评级、结论、情景、赔率与纪律。')
     x.append(DISCLAIMER)
     invalid = (f'失效条件：{fo["risk"]}；或下一份财报使供应商前瞻 EPS / 股息下修超过悲观假设，需重算全部情景。' if model else
@@ -360,7 +384,7 @@ for code in codes:
     blocks.append('\n'.join(lines))
     records.append(dict(code=code, name=patches[code]['name'], cls=cls, cyclical=cls in CYCLICAL, method=('roe-pb' if model and model['method'] == 'roe-pb' else method), price=P, priceDate=s['date'],
                         financialCurrency=fc, epsTTM=eps_t, epsForward=eps_f, dividendRate=q.get('dividendRate'), dividendYield=q.get('dividendYield'),
-                        loss=loss, flags=flags, model=model, ratio=ratio, rating=rating, oldRating=old, capped=capped, capReasons=cap_reasons,
+                        loss=loss, flags=flags, model=model, ratio=ratio, rating=rating, ruleRating=rule_rating, oldRating=old, capped=capped, capReasons=cap_reasons,
                         missing=missing_reason))
 
 TS.write_text('// 由 scripts/review-adr-valuation-2026-10-20.py 生成，勿手改。ADR 66 家估值初稿（未认证）覆盖层：只含 rt/h/s/ratio/x/z/i；SOFI 保留 sofi.ts。\n'
