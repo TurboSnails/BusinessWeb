@@ -7,6 +7,8 @@ import type { CnKey } from './china'
 import type { HkKey } from './hk'
 import { SIGNALS } from './stages'
 import LongHistoryChart from './LongHistoryChart'
+import CapeScatter from './CapeScatter'
+import { bucketOf, bucketStat, capePercentile } from './capeStats'
 import { EMPTY_EXTRAS, useCycleExtras, type CycleExtras } from './cycleData'
 import { priceRegime, type Close } from './priceRegime'
 import { useElementWidth } from '../../hooks/useElementWidth'
@@ -20,6 +22,9 @@ const NOT_SIGNAL = '不是买卖信号'
 const yearMonth = (t: number) => `${Math.floor(t)}/${Math.floor((t - Math.floor(t)) * 12 + 1e-9) + 1}`
 export const yearSpan = (b: Pick<Band, 'from' | 'to'>): string =>
   (Number.isInteger(b.from) && Number.isInteger(b.to) ? `${b.from}–${b.to}` : `${yearMonth(b.from)}–${yearMonth(b.to)}`)
+/** 阶段的可见起止：还没结束的阶段只写起点（结束时间是推断，不写成精确月份） */
+export const bandSpan = (b: Pick<Band, 'from' | 'to'>, today: number): string =>
+  (b.to > today ? `${Number.isInteger(b.from) ? b.from : yearMonth(b.from)} 起` : yearSpan(b))
 const fmtNum = (v: number, d = 1) => v.toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d })
 const signed = (v: number, d = 1) => `${v > 0 ? '+' : ''}${fmtNum(v, d)}`
 const ym = (date: string) => date.slice(0, 7)
@@ -144,10 +149,10 @@ function Timeline({ cycle, today, selected, onSelect }: { cycle: CycleView; toda
         <rect className="macro-tl__track" x="0" y={TL.top} width="100%" height={TL.h} rx="6" />
         {cycle.bands.map((b, i) => {
           const future = b.from >= today
-          const x0 = pct(b.from), w = pct(b.to) - x0
-          // 今天以后才开始的阶段不在色带上写名字：推演只在下方说明里出现，并标「推演」
+          // 还没结束的阶段画到今天为止：今天以后留空并加斜线，结束时间是推断
+          const x0 = pct(b.from), w = (future ? pct(b.to) : pct(Math.min(b.to, today))) - x0
           const showLabel = !future && (w / 100) * width >= b.label.length * 13 + 14
-          const name = `${yearSpan(b)} ${b.label}${future ? '（推演）' : ''}`
+          const name = `${bandSpan(b, today)} ${b.label}${future ? '（推演）' : b.to > today ? '（尚未结束）' : ''}`
           return (
             <g key={b.label + b.from} role="button" className={`macro-tl__band${i === selected ? ' is-on' : ''}`}
               tabIndex={i === selected ? 0 : -1} aria-pressed={i === selected} aria-label={name}
@@ -187,7 +192,7 @@ function PhasePicker({ cycle, today }: { cycle: CycleView; today: number }): JSX
         <button type="button" className="macro-tl__step" aria-label="上一段" disabled={selected === 0} onClick={() => setSelected(selected - 1)}>‹</button>
         <div className="macro-tl__note">
           <p className="macro-cycle__band-note" aria-live="polite">
-            <b>{yearSpan(b)} {b.label}</b>（{KIND_LABEL[b.kind]}{future ? '，推演' : selected === current ? '，今天所在' : ''}）：{b.note}
+            <b>{bandSpan(b, today)} {b.label}</b>（{KIND_LABEL[b.kind]}{future ? '，推演' : selected === current ? '，今天所在，尚未结束' : ''}）：{b.note}
           </p>
           {selected !== current && <button type="button" className="macro-tl__back" onClick={() => setSelected(current)}>回到今天所在的阶段</button>}
         </div>
@@ -195,7 +200,7 @@ function PhasePicker({ cycle, today }: { cycle: CycleView; today: number }): JSX
       </div>
       <ul className="macro-cycle__legend">
         {(Object.keys(KIND_LABEL) as BandKind[]).filter(k => cycle.bands.some(x => x.kind === k)).map(k => <li key={k}><i className={`macro-cycle__swatch macro-cycle__band--${k}`} />{KIND_LABEL[k]}</li>)}
-        <li><i className="macro-cycle__swatch macro-cycle__swatch--future" />今天以后：推演，没有数据</li>
+        <li><i className="macro-cycle__swatch macro-cycle__swatch--future" />今天以后：没有数据，不画阶段</li>
         <li><i className="macro-cycle__swatch macro-cycle__swatch--range" />本站判断的大致范围</li>
       </ul>
     </>
@@ -278,10 +283,37 @@ function quarterly(us: MacroSnapshot, key: 'buffett' | 'equityShare', label: str
   }
 }
 
+const pctText = (v: number | null) => (v === null ? '—' : `${signed(v * 100)}%`)
+const yearsText = (e: { from: string; to: string }) => (e.from.slice(0, 4) === e.to.slice(0, 4) ? `${e.from.slice(0, 4)} 年` : `${e.from.slice(0, 4)}–${e.to.slice(0, 4)} 年`)
+
+/** CAPE 读数：分位 + 同一估值档此后 10 年实际回报的分布，并写明这些月份只来自几段时期 */
+export function capeReading(cape: CycleExtras['cape']): ReadingItem {
+  if (!cape) return missing('周期调整市盈率（CAPE）', 'Robert Shiller ie_data', 'CAPE 历史文件现在拿不到')
+  const cur = cape.points[cape.points.length - 1]
+  const [lo, hi] = bucketOf(cur[1])
+  const same = bucketStat(cape.points, lo, hi)
+  const cheap = bucketStat(cape.points, 10, 15)
+  const band = hi === Infinity ? `不低于 ${lo}` : `在 ${lo}–${hi}`
+  return {
+    label: '周期调整市盈率（CAPE）', value: `${fmtNum(cur[1])} 倍`,
+    date: `${cur[0]}（席勒的盈利数据晚几个月公布）`,
+    source: `${cape.source}；本站按 Campbell & Shiller (1998) 的方法计算`,
+    note: (
+      <>
+        {cape.points[0][0].slice(0, 4)} 年以来 {Math.round(capePercentile(cape.points))}% 分位。
+        历史上 CAPE {band} 的 {same.n} 个月（只分属 {same.episodes.map(yearsText).join('、')} 这 {same.episodes.length} 段时期），此后 10 年扣除通胀的年化总回报中位 {pctText(same.median)}，最低 {pctText(same.min)}，最高 {pctText(same.max)}；
+        对照 CAPE 在 10–15 的月份，中位 {pctText(cheap.median)}。
+        相邻月份的窗口几乎重叠、独立经历很少，只能说明估值高时长期回报预期偏低，不能说明何时下跌——高估值可能持续多年。最新月份的读数见 <Link to="/invest/market-radar">市场雷达</Link>（Multpl）。
+      </>
+    ),
+  }
+}
+
 function usReadings(us: MacroSnapshot, x: CycleExtras): ReadingItem[] {
   const m = usMarginStats(us)
   return [
     regimeReading('标普 500 价格阶段', x.weekly?.markets.spx, x.weekly?.source ?? 'market-cycle.json'),
+    capeReading(x.cape),
     m ? {
       label: '保证金债务 ÷ GDP', source: 'FINRA 保证金统计 ÷ FRED 名义 GDP', date: ym(m.latest[0]),
       value: `${fmtNum(m.latest[1], 2)}%`,
@@ -292,10 +324,17 @@ function usReadings(us: MacroSnapshot, x: CycleExtras): ReadingItem[] {
   ]
 }
 
-function usCharts(us: MacroSnapshot) {
+function usCharts(us: MacroSnapshot, x: CycleExtras) {
   const m = usMarginStats(us)
   const long = us.series.marginGdp?.long
+  const capeLine = x.cape?.points.map(p => [`${p[0]}-01`, p[1]] as Pt) ?? []
   return [{
+    id: 'us-cape-fwd', label: 'CAPE 与此后 10 年回报',
+    node: x.cape ? <CapeScatter points={x.cape.points} /> : null,
+  }, {
+    id: 'us-cape', label: 'CAPE 走势',
+    node: capeLine.length >= 24 ? <LongHistoryChart points={capeLine} digits={1} unit="倍" label="标普 500 周期调整市盈率" percentileLabel={`${capeLine[0][0].slice(0, 4)} 年以来分位`} defaultRange="all" /> : null,
+  }, {
     id: 'us-margin', label: '保证金债务 ÷ GDP',
     node: m && long ? (
       <>
@@ -632,7 +671,7 @@ export function CyclesView({ us, cn, hk = null }: { us: MacroSnapshot; cn: Macro
         <p className="macro-muted">点色块、用 ‹ › 或左右方向键看各阶段的说明。每个读数都标了数据日期和来源；阶段划分与阈值是本站口径，未经检验。</p>
       </section>
       <WhereNow cn={cn} extras={extras} />
-      <CycleCard cycle={US_SECULAR} today={today} basis="有站内读数" readings={<Readings items={usReadings(us, extras)} />} charts={usCharts(us)} />
+      <CycleCard cycle={US_SECULAR} today={today} basis="有站内读数" readings={<Readings items={usReadings(us, extras)} />} charts={usCharts(us, extras)} />
       <CycleCard cycle={CN_MID} today={today} basis="有站内读数" readings={<Readings items={cnReadings(cn, extras)} />} charts={cnCharts(cn)} />
       <CycleCard cycle={HK_MID} today={today} basis="有站内读数" readings={<Readings items={hkReadings(hk, extras)} />} charts={hkCharts(extras)}
         after={<Pending items={[{ label: '南向成交占港股总成交比例（长历史）', why: '分子分母的币种、是否含 ETF、深港通开通前后口径都还没核实。' }]} />} />

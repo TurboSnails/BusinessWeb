@@ -19,7 +19,7 @@ const read = (f: string) => JSON.parse(readFileSync(resolve(`public/data/${f}`),
 const us = read('macro-us.json') as MacroSnapshot
 const cn = read('macro-cn.json') as MacroSnapshot<CnKey>
 const hk = read('macro-hk.json') as MacroSnapshot<HkKey>
-const FILES = ['cn-market-data.json', 'market-cycle-hk-pe-history.json', 'three-market-votes.json', 'cycle-hk-south.json', 'index-history.json', 'market-cycle.json']
+const FILES = ['cn-market-data.json', 'market-cycle-hk-pe-history.json', 'three-market-votes.json', 'cycle-hk-south.json', 'index-history.json', 'market-cycle.json', 'us-cape-history.json']
 
 beforeEach(() => {
   resetDataJsonCache()
@@ -105,9 +105,11 @@ describe('周期位置页', () => {
     expect(pressed()[0].getAttribute('aria-label')).toMatch(/2007\/10–2008\/11 熊/)
     fireEvent.click(within(card).getByRole('button', { name: '回到今天所在的阶段' }))
     expect(pressed()[0]).toBe(now)
-    // 康波 2040–2050 只是推演
+    // 还没结束的阶段只写起点，不把推断的结束月份写成事实；康波 2030 年以后不画阶段
+    expect(now.getAttribute('aria-label')).toBe('2024/9 起 新一轮上行（尚未结束）')
     const k = screen.getByRole('article', { name: /康波周期/ })
-    expect(within(k).getByRole('button', { name: '2040–2050 繁荣（推演）' })).toBeTruthy()
+    const kStrip = within(k).getByRole('group', { name: /各阶段/ })
+    expect(within(kStrip).getAllByRole('button').map(b => b.getAttribute('aria-label'))).not.toContainEqual(expect.stringMatching(/^20[34]\d/))
   })
 
   it('页首「现在在哪」按 20% 规则给出价格阶段，卡内读数写明转段价位与事后确认', async () => {
@@ -121,9 +123,22 @@ describe('周期位置页', () => {
     expect(li.textContent).toMatch(/数据日期 \d{4}-\d{2}-\d{2}/)
   })
 
+  it('美股卡给出 CAPE 分位与同档估值此后 10 年回报，并写明这些月份只来自几段时期；默认显示散点图', async () => {
+    render(<MemoryRouter><CyclesView us={us} cn={cn} hk={hk} /></MemoryRouter>)
+    const card = screen.getByRole('article', { name: /美股长周期/ })
+    const label = await within(card).findByText('周期调整市盈率（CAPE）', { selector: '.macro-cycle__rlabel' })
+    const li = label.closest('li')!
+    expect(li.textContent).toMatch(/\d+% 分位/)
+    expect(li.textContent).toMatch(/只分属 .+ 这 \d 段时期/)
+    expect(li.textContent).toMatch(/不能说明何时下跌/)
+    expect(li.textContent).toMatch(/数据日期 \d{4}-\d{2}/)
+    expect(within(card).getByRole('img', { name: /CAPE 与此后 10 年实际年化总回报散点图/ })).toBeTruthy()
+  })
+
   it('美国杠杆图标出 Z.1 代理与 FINRA 的拼接点，分位只按 1997 年以来计算', async () => {
     render(<MemoryRouter><CyclesView us={us} cn={cn} hk={hk} /></MemoryRouter>)
     const card = screen.getByRole('article', { name: /美股长周期/ })
+    fireEvent.click(await within(card).findByRole('button', { name: '保证金债务 ÷ GDP' }))
     fireEvent.click(within(card).getByRole('button', { name: /全部/ }))
     expect(within(card).getByText('← Z.1 代理 | FINRA →')).toBeTruthy()
     expect(within(card).getAllByText(/1997 年以来分位/).length).toBeGreaterThan(0)

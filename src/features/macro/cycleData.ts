@@ -5,6 +5,7 @@
 // - cycle-hk-south.json：南向资金月度汇总（2014-11 起，scripts/cycle-hk-south.mjs）
 // - index-history.json：恒生指数月线（算本轮高点以来的回撤）
 // - market-cycle.json：沪深 300 / 恒指 / 标普 500 周线（与牛熊周期面板同一份；按 20% 规则划价格阶段）
+// - us-cape-history.json：标普 500 CAPE 与此后 10 年实际总回报（scripts/us-cape-history.mjs 由席勒快照生成）
 // 每份文件各自读、各自容错：任何一份拿不到，只是对应读数显示「暂缺」，不影响其他卡片。
 import { useEffect, useState } from 'react'
 import { loadDataJson } from '../../utils/dataJson'
@@ -29,12 +30,16 @@ export interface CycleExtras {
   hsi: DatedSeries | null
   /** 完整周收盘（不含未走完的当周），用于 20% 规则的价格阶段 */
   weekly: WeeklyCloses | null
+  /** 标普 500 CAPE：[YYYY-MM, CAPE, 此后 10 年实际年化总回报 | null] */
+  cape: CapeHistory | null
 }
+
+export interface CapeHistory { points: [string, number, number | null][]; asOf: string; forwardThrough: string | null; source: string }
 
 export type WeeklyMarket = 'csi300' | 'hsi' | 'spx'
 export interface WeeklyCloses { markets: Partial<Record<WeeklyMarket, Close[]>>; source: string }
 
-export const EMPTY_EXTRAS: CycleExtras = { cnPmi: null, cnPpi: null, cnM1M2: null, hkPe: null, votes: null, south: null, hsi: null, weekly: null }
+export const EMPTY_EXTRAS: CycleExtras = { cnPmi: null, cnPpi: null, cnM1M2: null, hkPe: null, votes: null, south: null, hsi: null, weekly: null, cape: null }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 const isDay = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)
@@ -103,6 +108,15 @@ export function parseWeekly(json: unknown, asOf: string): WeeklyCloses | null {
   return Object.keys(out).length ? { markets: out, source: '腾讯 / 雅虎周线（market-cycle.json，与牛熊周期面板同一份）' } : null
 }
 
+export function parseCape(json: unknown): CapeHistory | null {
+  const body = datasetPayload<Record<string, unknown>>(json)
+  if (!isRecord(body) || !Array.isArray(body.points)) return null
+  const points = body.points.filter((p): p is [string, number, number | null] =>
+    Array.isArray(p) && typeof p[0] === 'string' && /^\d{4}-\d{2}$/.test(p[0]) && typeof p[1] === 'number' && p[1] > 0 && (p[2] === null || typeof p[2] === 'number'))
+  if (points.length < 240) return null
+  return { points, asOf: points.at(-1)![0], forwardThrough: typeof body.forwardThrough === 'string' ? body.forwardThrough : null, source: typeof body.source === 'string' ? body.source : 'Robert Shiller' }
+}
+
 export function parseVotes(json: unknown): CycleExtras['votes'] {
   const v = parseThreeMarketVotes(datasetPayload(json))
   const snap = v.current ?? v.rows.at(-1)
@@ -126,6 +140,7 @@ export function useCycleExtras(): CycleExtras {
     void settle('index-history.json', parseHsi).then(hsi => merge({ hsi }))
     const asOf = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' })
     void settle('market-cycle.json', json => parseWeekly(json, asOf)).then(weekly => merge({ weekly }))
+    void settle('us-cape-history.json', parseCape).then(cape => merge({ cape }))
     return () => { alive = false }
   }, [])
   return data

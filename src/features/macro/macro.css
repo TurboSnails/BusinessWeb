@@ -348,3 +348,13 @@ rect.uvh--n { fill: var(--uvh-n); } rect.uvh--na { fill: var(--uvh-na); }
   .macro-where__table th, .macro-where__table td { padding: 1px 0; border: 0; }
   .macro-where__table td:nth-child(3) { color: var(--text-secondary); }
 }
+
+/* CAPE 与此后 10 年回报散点图（viewBox 按实际宽度，文字为真实像素） */
+.macro-cape__svg { cursor: default !important; }
+.macro-cape__grid { stroke: var(--border-subtle); stroke-width: 1; stroke-dasharray: 2 4; }
+.macro-cape__zero { stroke: var(--text-tertiary); stroke-width: 1; }
+.macro-cape__tick { fill: var(--text-tertiary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.macro-cape__dot { fill: var(--text-tertiary); opacity: 0.35; }
+.macro-cape__dot.is-near { fill: var(--system-red); opacity: 0.85; }
+.macro-cape__now { stroke: var(--accent); stroke-width: 2; }
+.macro-cape__now-label { fill: var(--accent); font-size: 12px; font-weight: 600; }
