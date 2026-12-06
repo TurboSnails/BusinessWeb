@@ -10,7 +10,7 @@ import type { AiLevel, AiPick } from '../data/futureTrendsAiPicks'
 import { FUTURE_TRENDS_ASOF, TRENDS, trendCoverage, TrendCompany } from '../data/futureTrends'
 import FutureTrendsCore from './FutureTrendsCore'
 import FutureTrendsSolidState from './FutureTrendsSolidState'
-import { ADAS_EXTRA_LEVELS, ADAS_EXTRA_MEDIAN, ADAS_EXTRA_PICKS, AI_EXTRA_LEVELS, AI_EXTRA_MEDIAN, AI_EXTRA_PICKS, NOTE_OVERRIDES_ASOF, SECTOR_PICKS, SECTOR_PICKS_ASOF, SECTOR_PICKS_PERIOD, US_PICKS, US_PICKS_ASOF } from '../data/futureTrendsSectorPicks'
+import { ADAS_EXTRA_LEVELS, ADAS_EXTRA_MEDIAN, ADAS_EXTRA_PICKS, AI_EXTRA_LEVELS, AI_EXTRA_MEDIAN, AI_EXTRA_PICKS, NOTE_OVERRIDE_CODES, NOTE_OVERRIDES_ASOF, SECTOR_PICKS, SECTOR_PICKS_ASOF, SECTOR_PICKS_PERIOD, US_PICKS, US_PICKS_ASOF } from '../data/futureTrendsSectorPicks'
 import { Page, TableWrap } from '../components/ui'
 import { CORE_ID, SOLID_ID, TREND_TABS } from './FutureTrends.data'
 
@@ -59,17 +59,25 @@ interface PicksSectionProps {
   footer: string
 }
 
-function PicksSection({ id, title, picks }: PicksSectionProps): JSX.Element {
+/** 专题研究笔记覆盖过的公司：评级与 2:1 门槛按笔记显示（其余公司维持 2026-10-09 撤回程序化评级的做法） */
+export const fromNote = (p: AiPick): boolean => NOTE_OVERRIDE_CODES.includes(p.code) || /(研究|专题)笔记/.test(p.note)
+
+function PicksSection({ id, title, picks, levels }: PicksSectionProps): JSX.Element {
+  const levelOf = new Map(levels.map(l => [l.code, l]))
   return <section className="ui-card ftx-card" aria-labelledby={id}>
     <h2 id={id} className="ftx-card__title">{title}</h2>
-    <p className="ftx-text">2026-10-09 复核：下表链接至每家公司二级研究页。旧程序化买点、固定胜率与买入评级已撤回；情景草稿未经第二种独立估值认证。行情时点、事实、假设与缺项逐页标明。</p>
+    <p className="ftx-text">2026-10-09 复核：下表链接至每家公司二级研究页。旧程序化买点、固定胜率与买入评级已撤回；情景草稿未经第二种独立估值认证。行情时点、事实、假设与缺项逐页标明。标「专题笔记」的公司按 {NOTE_OVERRIDES_ASOF} 研究笔记显示评级与 2:1 研究门槛，赔率按现价重算。</p>
     <TableWrap label={title} stickyFirst><table className="ui-table ftx-table">
       <thead><tr>{['公司 / 代码', '行情 / 时间', '综合结论', '条件盈亏比 / 保本所需胜率', '护城河', '隐忧'].map(t => <th key={t} scope="col">{t}</th>)}</tr></thead>
       <tbody>{picks.map(p => { const r = researchForCompany(p.name, p.code); return <tr key={p.code}>
         <td><FutureCompanyLink name={p.name} code={p.code} /><div className="ftx-code">{p.code}</div></td>
         <td>{r?.priceText ?? '[MISSING]'}<small className="ftx-block">{r?.priceDate}</small></td>
-        <td>{r?.rating ?? '等待证据'}<small className="ftx-block">{r?.valuationStatus}</small></td>
-        <td>{r?.ratio == null ? '待建模／不适用' : `${r.ratio.toFixed(4)}:1（假设）`}<div>保本所需 {researchPercent(r?.breakEven)}</div><div>实际胜率：未校准</div></td>
+        {fromNote(p)
+          ? <td>{p.tier}<small className="ftx-block">专题笔记 {NOTE_OVERRIDES_ASOF}{levelOf.get(p.code)?.buy ? `：${levelOf.get(p.code)!.buy}` : ''}</small></td>
+          : <td>{r?.rating ?? '等待证据'}<small className="ftx-block">{r?.valuationStatus}</small></td>}
+        {fromNote(p)
+          ? <td>{/:1$/.test(p.ratio) ? `${p.ratio}（按现价）` : p.ratio}<div>{p.upDown}</div></td>
+          : <td>{r?.ratio == null ? '待建模／不适用' : `${r.ratio.toFixed(4)}:1（假设）`}<div>保本所需 {researchPercent(r?.breakEven)}</div><div>实际胜率：未校准</div></td>}
         <td>{r?.moat}</td><td>{r?.concern}</td>
       </tr> })}</tbody>
     </table></TableWrap>
