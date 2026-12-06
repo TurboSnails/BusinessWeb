@@ -64,6 +64,12 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     for (const code of ['CPNG', 'NIO', 'LI', 'SPCX']) expect(find(code).rating).toBe('回避')
     // XPEV：2026-12-06 智能驾驶研究笔记按 P/S 重建情景（5.5 / 9.9 / 18.0），按同一阶梯从情景重算为观察
     expect(find('XPEV').rating).toBe('观察')
+    // ONC：2026-12-06 生物医药出海笔记每 ADS 情景价 $209 / $384 / $570，评级高质量不追价；规则结果（观察）仍写在结论里
+    const onc = find('ONC')
+    expect(onc.rating).toBe('高质量不追价')
+    expect(onc.scenarios?.map(s => scenarioPriceText(s.price))).toEqual(['US$209.00（估值初稿）', 'US$384.00（估值初稿）', 'US$570.00（估值初稿）'])
+    expect(onc.headline).toMatch(/^高质量不追价（估值初稿，未认证）：.*专题笔记评级（2026-12-06）：高质量不追价，.*价格规则结果为观察（/)
+    expect(onc.discipline?.zone).toContain('≤US$267')
     for (const code of ['BIDU', 'HMC']) expect(find(code).rating).toBe('观察')
     expect(find('SPCX').segments?.map(s => s.name)).toEqual(['Space', 'Connectivity', 'AI'])
     // 估值初稿覆盖层的结论格式为「评级（估值初稿，未认证）：{10-07 公司专属判断}；估值：…」，事实复核结论仍随 judgment 保留

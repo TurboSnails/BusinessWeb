@@ -79,6 +79,13 @@ describe('ADR 2026-10-20 valuation overlay', () => {
         if (ratio === null || ratio < 1 || ratio > 8) expected = '观察'
         else expected = cyclical.has(code) ? '观察' : '条件关注' // ratio ≥2 也只有一套倍数方法，封顶条件关注
       }
+      // 专题笔记给出的评级可以覆盖价格规则，但结论与口径行都必须写明规则结果（目前只有 ONC）
+      const noted = item.headline!.match(/专题笔记评级（[\d-]+）：(\S+?)，.*价格规则结果为(\S+?)（/)
+      if (noted) {
+        expect(noted[2], key).toBe(expected)
+        expect(pitfalls, key).toContain(`价格规则结果为${expected}`)
+        expected = noted[1]
+      }
       expect(item.rating, `${key}: ${item.ratioNote}`).toBe(expected)
     }
     const rated = Object.values(actual).map(c => c.rating)

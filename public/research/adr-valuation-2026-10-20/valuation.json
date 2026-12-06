@@ -247,7 +247,8 @@
  "distribution": {
   "回避": 4,
   "条件关注": 11,
-  "观察": 51
+  "观察": 50,
+  "高质量不追价": 1
  },
  "oldDistribution": {
   "等待证据": 5,
@@ -305,6 +306,7 @@
    },
    "ratio": 2.159270620841714,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": "cyclical",
    "capReasons": [
@@ -352,6 +354,7 @@
    },
    "ratio": 2.1858829541118134,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": "single-method",
    "capReasons": [
@@ -399,6 +402,7 @@
    },
    "ratio": 0.6694077065738853,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -444,6 +448,7 @@
    },
    "ratio": 1.0599382367282493,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -489,6 +494,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -534,6 +540,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -579,6 +586,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -624,6 +632,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -669,6 +678,7 @@
    },
    "ratio": 28.551172361206575,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": "ratio>8",
    "capReasons": [
@@ -716,6 +726,7 @@
    },
    "ratio": 3.410043789456693,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": "single-method",
    "capReasons": [
@@ -763,6 +774,7 @@
    },
    "ratio": 0.16023109759405138,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -810,6 +822,7 @@
    },
    "ratio": 0.8035681845596665,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -857,6 +870,7 @@
    },
    "ratio": 1.3036336252043792,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": "cyclical",
    "capReasons": [
@@ -895,6 +909,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -918,6 +933,7 @@
    "model": null,
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -943,6 +959,7 @@
    "model": null,
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -981,6 +998,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -1004,6 +1022,7 @@
    "model": null,
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -1051,6 +1070,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -1096,6 +1116,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -1143,6 +1164,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -1168,6 +1190,7 @@
    "model": null,
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -1215,6 +1238,7 @@
    },
    "ratio": 0.8332678865938896,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -1262,6 +1286,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -1305,6 +1330,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -1350,6 +1376,7 @@
    },
    "ratio": 2.7013182863399003,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": "single-method",
    "capReasons": [
@@ -1399,6 +1426,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -1448,6 +1476,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -1473,6 +1502,7 @@
    "model": null,
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -1520,6 +1550,7 @@
    },
    "ratio": 1.3448897877214467,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -1565,6 +1596,7 @@
    },
    "ratio": 0.8503630081248903,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -1610,6 +1642,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -1633,6 +1666,7 @@
    "model": null,
    "ratio": null,
    "rating": "回避",
+   "ruleRating": "回避",
    "oldRating": "等待证据",
    "capped": null,
    "capReasons": [
@@ -1667,6 +1701,7 @@
    },
    "ratio": 0.7120622568093384,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "等待证据",
    "capped": null,
    "capReasons": [],
@@ -1690,6 +1725,7 @@
    "model": null,
    "ratio": null,
    "rating": "回避",
+   "ruleRating": "回避",
    "oldRating": "等待证据",
    "capped": null,
    "capReasons": [
@@ -1737,6 +1773,7 @@
    },
    "ratio": 1.8149877316702288,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -1782,6 +1819,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -1829,6 +1867,7 @@
    },
    "ratio": 1.1289553572672677,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -1876,6 +1915,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -1923,6 +1963,7 @@
    },
    "ratio": 3.451213572911508,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": "single-method",
    "capReasons": [
@@ -1972,6 +2013,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2019,6 +2061,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -2042,6 +2085,7 @@
    "model": null,
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2089,6 +2133,7 @@
    },
    "ratio": 14.19500104909783,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": "ratio>8",
    "capReasons": [
@@ -2138,6 +2183,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2185,6 +2231,7 @@
    },
    "ratio": 1.9821305841924413,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -2232,6 +2279,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2279,6 +2327,7 @@
    },
    "ratio": 0.6452543060099658,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -2302,6 +2351,7 @@
    "model": null,
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2327,6 +2377,7 @@
    "model": null,
    "ratio": null,
    "rating": "回避",
+   "ruleRating": "回避",
    "oldRating": "等待证据",
    "capped": null,
    "capReasons": [
@@ -2374,6 +2425,7 @@
    },
    "ratio": 2.4117885284588647,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": "single-method",
    "capReasons": [
@@ -2399,6 +2451,7 @@
    "model": null,
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2424,6 +2477,7 @@
    "model": null,
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2474,6 +2528,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2525,6 +2580,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2551,6 +2607,7 @@
    "model": null,
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2600,6 +2657,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2647,6 +2705,7 @@
    },
    "ratio": 14.103340236147549,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": "ratio>8",
    "capReasons": [
@@ -2696,6 +2755,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2722,6 +2782,7 @@
    "model": null,
    "ratio": null,
    "rating": "回避",
+   "ruleRating": "回避",
    "oldRating": "等待证据",
    "capped": null,
    "capReasons": [
@@ -2769,6 +2830,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2816,6 +2878,7 @@
    },
    "ratio": 0.13904494161930295,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [
@@ -2863,6 +2926,7 @@
    },
    "ratio": 0.18255141114905368,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -2908,6 +2972,7 @@
    },
    "ratio": 4.770078740157468,
    "rating": "条件关注",
+   "ruleRating": "条件关注",
    "oldRating": "观察",
    "capped": "single-method",
    "capReasons": [
@@ -2955,6 +3020,7 @@
    },
    "ratio": null,
    "rating": "观察",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
@@ -2976,30 +3042,18 @@
    "loss": false,
    "flags": [],
    "model": {
-    "method": "pe",
-    "epsT": 5.61,
-    "epsF": 10.25473,
-    "g": 82.79376114081995,
-    "bearOff": 35,
-    "eps": [
-     8.291229999999999,
-     10.25473,
-     11.376729999999998
-    ],
-    "mult": [
-     25,
-     35,
-     45
-    ],
+    "method": "note-ps",
+    "source": "docs/research/china-biotech-global-2026-12-06.md",
     "price": [
-     207.28074999999995,
-     358.91555,
-     511.95284999999996
+     209.0,
+     384.0,
+     570.0
     ],
-    "threshold": 257.8256833333333
+    "threshold": 267.3333333333333
    },
    "ratio": null,
-   "rating": "观察",
+   "rating": "高质量不追价",
+   "ruleRating": "观察",
    "oldRating": "观察",
    "capped": null,
    "capReasons": [],
