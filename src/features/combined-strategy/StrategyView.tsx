@@ -4,6 +4,7 @@ import AnchorNav from './AnchorNav'
 import DiagnosticsPanel from './DiagnosticsPanel'
 import MatrixPanel from './MatrixPanel'
 import NowPanel from './NowPanel'
+import ObjectivePanel from './ObjectivePanel'
 import PositionPanel from './PositionPanel'
 import ResearchPanel from './ResearchPanel'
 import ReturnObjectivePanel from './ReturnObjectivePanel'
@@ -40,6 +41,7 @@ export default function StrategyView({ state, onRetry }: {
     <div className="cs-body">
       <AnchorNav />
       <NowPanel data={data} watch={watch} />
+      <ObjectivePanel data={data} />
       <DiagnosticsPanel data={data} composite={composite.status === 'ready' ? composite.data : null} />
       <PositionPanel data={data} />
       <WhyPanel data={data} />
