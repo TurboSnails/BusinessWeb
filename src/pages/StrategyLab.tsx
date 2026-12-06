@@ -23,6 +23,7 @@ import LiquidityDefenseStudy from '../features/strategy-lab/LiquidityDefenseStud
 import RangeCompressionStudy from '../features/strategy-lab/RangeCompressionStudy'
 import ResearchMap from '../features/strategy-lab/ResearchMap'
 import StrategySummary from '../features/strategy-lab/StrategySummary'
+import ObjectiveOverview from '../features/strategy-lab/ObjectiveOverview'
 import StrategyRanking from '../features/strategy-lab/StrategyRanking'
 import SpxQqqTiltStudy from '../features/strategy-lab/SpxQqqTiltStudy'
 import StrategyMonitor, { MONITOR_RECORD_COUNT } from '../features/strategy-lab/StrategyMonitor'
@@ -361,6 +362,7 @@ export default function StrategyLab(): JSX.Element {
       <div className="ss-body lab-panel" ref={panelRef} role="tabpanel" aria-label={TAB_LABEL[tab]} data-testid={`lab-panel-${tab}`}>
         {tab === 'monitor' ? <StrategyMonitor /> : tab === 'map' ? <ResearchMap /> : tab === 'summary' ? <StrategySummary /> : tab === 'rank' ? <StrategyRanking /> : tab === 'overview' ? (
           <>
+            <ObjectiveOverview />
             <section className="lab-overview" aria-labelledby="lab-start-title" data-testid="lab-start">
               <h2 id="lab-start-title" className="lab-overview__title">先看这两页</h2>
               <p className="lab-overview__hint">研究有上百项，拿来投资时最有用的是这两页：哪些策略靠得住，以及正在前推的记录走到哪了。</p>
@@ -368,7 +370,7 @@ export default function StrategyLab(): JSX.Element {
                 <li className="lab-rcard">
                   <button type="button" className="lab-rcard__btn" onClick={() => go('rank')} data-testid="lab-start-rank">
                     <span className="lab-rcard__title">综合排名</span>
-                    <span className="lab-rcard__summary">全部策略按稳健、逻辑、回测、可执行排成基准 / A / B / C / D 五档，每行附关键数字与出处，并给出只留一层降仓的示例组合。</span>
+                    <span className="lab-rcard__summary">全部策略先按新目标是否过线、再按证据与能否照做排成基准 / A / B / C / D 五档，每行附按新目标的一句话、关键数字与出处，并给出股票 80% 的示例组合。</span>
                     <span className="lab-rcard__go" aria-hidden="true">查看 →</span>
                   </button>
                 </li>

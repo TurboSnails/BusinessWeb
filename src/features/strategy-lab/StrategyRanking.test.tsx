@@ -1,7 +1,8 @@
 import React from 'react'
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { PLAN, RANKING, WEIGHTS } from './data/strategy-ranking'
+import { PLAN, RANKING, RANKING_AS_OF, REVIEW_NOTES, TIER_RULE, WEIGHTS } from './data/strategy-ranking'
+import { findCandidate, pp } from './data/objective-rescore'
 import sizing from '../../../docs/research/portfolio-sizing-2026-11-30/results.json'
 import StrategyRanking from './StrategyRanking'
 
@@ -57,5 +58,33 @@ describe('策略实验室 · 综合排名', () => {
     expect(text).toContain(`−${Math.abs(full.mdd * 100).toFixed(1)}%`)
     // 股票各行合计约 80%，港股仍用高股息替代
     expect(PLAN.rows.find(r => r.part === '港股')?.how).toContain('L-098')
+  })
+
+  it('按新目标分档：每行都有一句话理由；引用复算的行写出 Δ年化 / Δ回撤；分档守规则', () => {
+    expect(RANKING_AS_OF).toBe('2026-12-06')
+    for (const r of RANKING) {
+      expect(r.objective.length, r.id).toBeGreaterThan(15)
+      if (!r.objRef) continue
+      const c = findCandidate(r.objRef.study, r.objRef.key)
+      expect(r.objective, r.id).toContain(pp(c.dR))
+      expect(r.objective, r.id).toContain(pp(c.dD))
+      // 不过线（含被护栏挡）的只能在 D；A、B 档必须过线
+      if (c.status !== 'pass') expect(r.tier, r.id).toBe('D')
+      if (r.tier === 'A' || r.tier === 'B') expect(c.status, r.id).toBe('pass')
+    }
+    const tier = (id: string) => RANKING.find(r => r.id === id)!.tier
+    expect(RANKING.filter(r => r.tier === 'A').map(r => r.id)).toEqual(['l098'])
+    expect([tier('cap80'), tier('sellmay'), tier('v22'), tier('l141'), tier('l039'), tier('l092')]).toEqual(['D', 'B', 'B', 'C', 'C', 'D'])
+    expect(RANKING.filter(r => r.prevTier).map(r => `${r.id}:${r.prevTier}→${r.tier}`)).toEqual(['cap80:A→D', 'sellmay:C→B', 'l141:new→C', 'l039:new→C'])
+    expect(REVIEW_NOTES.some(n => n.includes('L-142'))).toBe(true)
+  })
+
+  it('页面写出分档规则、按新目标一列与调档说明', () => {
+    render(<StrategyRanking />)
+    expect(screen.getByTestId('lab-ranking-rule').textContent).toBe(TIER_RULE)
+    expect(TIER_RULE).toContain('年化最多少 1 个百分点')
+    expect(screen.getByTestId('lab-ranking-obj-cap80').textContent).toContain('由 A 档调到 D 档')
+    expect(screen.getByTestId('lab-ranking-obj-l141').textContent).toContain('2026-12-06 新加')
+    expect(screen.getByTestId('lab-ranking-answer').textContent).toContain('A 档只剩港股用高股息代替恒指')
   })
 })

@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import StrategySummary, { TIER_LABEL, TIER_OF, TIER_ORDER, VERDICT_ORDER } from './StrategySummary'
 import { IDEAS, LESSONS, STRATEGY_SUMMARY, VERDICT_LABEL } from './data/strategy-summary'
 import { LAB_STUDIES } from '../../pages/StrategyLab'
+import { NOT_SERIOUS, NOTABLE_PASSES, OBJECTIVE, entryObjective, findCandidate, pp } from './data/objective-rescore'
 
 const renderIt = () => render(<MemoryRouter><StrategySummary /></MemoryRouter>)
 const renderDetail = () => {
@@ -120,5 +121,64 @@ describe('研究中 · 全部汇总', () => {
     fireEvent.change(screen.getByTestId('sm-search'), { target: { value: 'L-037' } })
     expect(document.getElementById('sm-L-037')).not.toBeNull()
     expect(document.querySelectorAll('.sm-entry').length).toBeLessThan(10)
+  })
+
+  it('按新目标：页首汇总块的计数、值得看与不要当真的数字都读自复算数据', () => {
+    renderIt()
+    const n = OBJECTIVE.counts
+    const counts = screen.getByTestId('sm-objective-counts').textContent ?? ''
+    for (const k of [n.scorable, n.pass, n.guard, n.fail, n.unscorable, n.passMoreAndShallower, n.passSlightlyLessButShallower, n.passDeeperButMore]) expect(counts).toContain(String(k))
+    const notable = screen.getByTestId('sm-objective-notable')
+    expect(notable.children).toHaveLength(NOTABLE_PASSES.length)
+    for (const x of NOTABLE_PASSES) {
+      const c = findCandidate(x.study, x.key)
+      expect(c.status, x.study).toBe('pass')
+      expect(notable.textContent).toContain(`${x.study} ${x.key}：Δ年化 ${pp(c.dR)}、Δ回撤 ${pp(c.dD)}`)
+    }
+    expect(notable.textContent).toContain('L-141')
+    const skip = screen.getByTestId('sm-objective-skip').textContent ?? ''
+    for (const x of NOT_SERIOUS) expect(skip).toContain(`${x.study} ${x.key}`)
+    expect(screen.getByTestId('sm-objective-v22').textContent).toContain(pp(findCandidate('L-007', 'v22').dR))
+    expect(screen.getByTestId('sm-objective').textContent).toContain('不改')
+  })
+
+  it('按新目标：有候选的条目都带标记，多写法的显示最好的一个和总数；原结论分组不变', () => {
+    renderDetail()
+    const withObj = STRATEGY_SUMMARY.filter(e => entryObjective(e.id))
+    expect(document.querySelectorAll('[data-testid="sm-obj"]')).toHaveLength(withObj.length)
+    const l078 = document.getElementById('sm-L-078')!
+    const mark = l078.querySelector('[data-testid="sm-obj"]')!
+    expect(mark.getAttribute('data-obj')).toBe('pass')
+    expect(mark.textContent).toContain('最好的 R2')
+    expect(mark.textContent).toContain(pp(findCandidate('L-078', 'R2').dD))
+    expect(mark.textContent).toContain('共 2 个写法，2 个过线')
+    expect(document.getElementById('sm-SPEC-CAP80')!.querySelector('[data-testid="sm-obj"]')!.textContent).toContain('被护栏挡')
+    expect(l078.closest('[data-testid^="sm-group-"]')!.getAttribute('data-testid')).toBe(`sm-group-${STRATEGY_SUMMARY.find(e => e.id === 'L-078')!.verdict}`)
+  })
+
+  it('按新目标筛选：计数与数据一致，点「过线」只剩最好写法过线的条目；「没法打分」是其余的', () => {
+    renderIt()
+    const status = (id: string) => entryObjective(id)?.best.status ?? 'none'
+    for (const s of ['pass', 'guard', 'fail', 'none'] as const) {
+      const n = STRATEGY_SUMMARY.filter(e => status(e.id) === s).length
+      expect(screen.getByTestId(`sm-obj-${s}`).textContent).toContain(String(n))
+    }
+    fireEvent.click(screen.getByTestId('sm-obj-pass'))
+    const n = STRATEGY_SUMMARY.filter(e => status(e.id) === 'pass').length
+    expect(screen.getByTestId('sm-count').textContent).toBe(`${n} 项`)
+    expect(document.querySelectorAll('.sm-entry')).toHaveLength(n)
+    expect(document.getElementById('sm-L-092')).not.toBeNull()
+    expect(document.getElementById('sm-FL-R1')).toBeNull()
+    fireEvent.click(screen.getByTestId('sm-obj-all'))
+    expect(screen.queryByTestId('sm-count')).toBeNull()
+  })
+
+  it('L-128 注记里写「深于 25%」的两条补了「25% 上限已取消」，评级不变', () => {
+    for (const id of ['L-007', 'SPEC-CAP80']) {
+      const e = STRATEGY_SUMMARY.find(x => x.id === id)!
+      expect(e.why).toContain('25% 回撤上限已于 2026-12-06 取消')
+    }
+    expect(STRATEGY_SUMMARY.find(x => x.id === 'L-007')!.verdictText).toContain('可靠度复核（L-128）：低')
+    expect(STRATEGY_SUMMARY.find(x => x.id === 'SPEC-CAP80')!.verdictText).toContain('可靠度复核（L-128）：高')
   })
 })

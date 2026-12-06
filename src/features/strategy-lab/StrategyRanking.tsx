@@ -1,21 +1,26 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
-import { BET_INFO, PLAN, RANKING, RANKING_AS_OF, REVIEW_NOTES, TIER_INFO, WEIGHTS, type Tier } from './data/strategy-ranking'
+import { BET_INFO, PLAN, RANKING, RANKING_AS_OF, REVIEW_NOTES, TIER_INFO, TIER_RULE, WEIGHTS, type RankEntry, type Tier } from './data/strategy-ranking'
+
+const TIER_SHORT: Record<Tier, string> = { base: '基准', A: 'A', B: 'B', C: 'C', D: 'D' }
+const moved = (r: RankEntry): string | null => (r.prevTier == null ? null : r.prevTier === 'new' ? '2026-12-06 新加' : `2026-12-06 由 ${TIER_SHORT[r.prevTier]} 档调到 ${TIER_SHORT[r.tier]} 档`)
 
 const TIERS: Tier[] = ['base', 'A', 'B', 'C', 'D']
 
 export default function StrategyRanking(): JSX.Element {
   return (
     <section className="ss-section" aria-labelledby="lab-ranking-title" data-testid="lab-ranking">
-      <p className="lab-status">{RANKING_AS_OF} · 综合排名 · 不改任何研究的原判定</p>
-      <h2 id="lab-ranking-title">全部策略综合排名：回测 × 逻辑 × 稳健 × 可执行</h2>
+      <p className="lab-status">{RANKING_AS_OF} · 综合排名（按新目标重新分档）· 不改任何研究的原判定</p>
+      <h2 id="lab-ranking-title">全部策略综合排名：先看新目标，再看证据与能不能照做</h2>
       <div className="ss-cover lab-answer">
         <p className="ss-cover__summary" data-testid="lab-ranking-answer">
-          把现行规则、已通过、待判定和不通过的策略放在一起排：<strong>真正可靠的东西都很朴素</strong>——一直持有指数、控制仓位、港股用高股息代替恒指；回测年化越高的往往越不可靠。最接近「几条策略拼起来」的 L-106 组合已判不通过，所以建议大部分资金被动持有、只留一层降仓，策略只用小仓位，前推确认前不投钱。
+          按新目标（和一直满仓持有比，年化多出的大于回撤加深的，年化最多少 1 个百分点）重新分档后：<strong>A 档只剩港股用高股息代替恒指</strong>；现行 v2.2 压在护栏上，留在 B；美股上限 80% 被年化护栏挡住，降到 D（说明书已改为不设上限）；五月卖出半仓过线但证据弱，升到 B；板块轮动 + 管理期货（L-141）和比特币均线（L-039）字面过线，但都在前推，放 C。回测年化越高的往往越不可靠，大部分资金仍应被动持有、只留一层降仓，前推确认前不投钱。
         </p>
       </div>
 
-      <h3 className="ss-h3">怎么排</h3>
+      <h3 className="ss-h3">怎么分档</h3>
+      <p className="ss-p" data-testid="lab-ranking-rule">{TIER_RULE}</p>
+      <p className="ss-p">四个维度仍按下表打分，用来在同一档里比证据强弱：</p>
       <TableWrap label="四个维度与权重" className="lab-wrap">
         <table className="cs-table lab-table" data-testid="lab-ranking-weights">
           <thead><tr><th scope="col" className="lab-sticky">维度</th><th scope="col" className="num">权重</th><th scope="col">看什么</th></tr></thead>
@@ -38,6 +43,7 @@ export default function StrategyRanking(): JSX.Element {
                     <th scope="col" className="lab-sticky">策略</th>
                     <th scope="col">状态</th>
                     <th scope="col">回测</th><th scope="col">逻辑</th><th scope="col">稳健</th><th scope="col">可执行</th>
+                    <th scope="col">按新目标</th>
                     <th scope="col">关键数字</th>
                     <th scope="col">一句话</th>
                   </tr>
@@ -48,6 +54,7 @@ export default function StrategyRanking(): JSX.Element {
                       <th scope="row" className="lab-sticky">{r.name}<span className="lab-th-sub">{r.ledger}{r.bet ? ` · ${BET_INFO[r.bet].label}` : ''}</span></th>
                       <td>{r.status}</td>
                       <td>{r.backtest}</td><td>{r.logic}</td><td>{r.robust}</td><td>{r.exec}</td>
+                      <td data-testid={`lab-ranking-obj-${r.id}`}>{r.objective}{moved(r) ? <span className="lab-th-sub">{moved(r)}</span> : null}</td>
                       <td>{r.numbers}<span className="lab-th-sub">出处：{r.source}</span></td>
                       <td>{r.verdict}</td>
                     </tr>

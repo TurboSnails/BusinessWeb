@@ -1,0 +1,158 @@
+rows 157 scorable vs hold 103 pass 59 guard 31 fail 13
+scorable vs incumbent 69 pass 31
+
+== 过线（对持有基准）
+L-092      C1     cn     dR +16.67 dD -33.70 mdd  -38.34 08:Y | A股ETF动量轮动（五类资产，每月择最强） | 历史未证伪
+L-135      C1     cn     dR  +7.94 dD -27.44 mdd  -43.89 08:Y | C1 RSRS（光大 2019 跟踪口径） | 部分成立（历史）
+L-099      C2     multi  dR  +0.68 dD -32.48 mdd  -39.56 08:Y | C2 A 股机械选池：上证 50 / 恒生 / 黄金，国债兜底 | 不通过
+L-039      K1     crypto dR +22.49 dD  -8.94 mdd  -72.62 08:N | K1 BTC 单币择时（200日均线信号） | 旧史不通过
+L-078      R2     us     dR  +0.99 dD -29.76 mdd  -20.55 08:Y | R2 综合策略优化第二轮 | 历史未证伪
+L-085      C2     us     dR  -0.40 dD -31.09 mdd  -19.22 08:Y | C2 通胀择期（CPI ≤3% → 债，否则期货+金） | 不通过
+L-136      C1     multi  dR  +0.22 dD -30.46 mdd   -9.49 08:Y | 人民币五类资产趋势过滤（GTAA Faber 2007） | 历史未证伪（超预算·只按探索）
+L-085      C1     us     dR  -0.60 dD -31.09 mdd  -19.22 08:Y | C1 股债相关度择期（非股部分选债） | 不通过
+L-077      K2     us     dR  +1.89 dD -28.05 mdd  -22.26 08:Y | K2 综合策略第一轮优化 | 不通过
+L-130      C2     us     dR  -0.89 dD -30.47 mdd  -19.84 08:Y | 美股晚周期防守（制造业PMI+信用利差双信号） | 超预算探索（门槛读数不通过）
+L-081      C1     us     dR  -0.33 dD -29.86 mdd  -20.45 08:Y | 美股因子袖套（动量+价值+低波，月度再平衡） | 不通过
+L-081      C2     us     dR  -0.39 dD -29.89 mdd  -20.42 08:Y | 美股因子袖套（动量+价值+低波+质量，季度再平衡） | 不通过
+L-077      K1     us     dR  +0.69 dD -28.54 mdd  -21.77 08:Y | K1 综合策略第一轮优化 | 不通过
+L-078      R1     us     dR  -0.16 dD -29.32 mdd  -20.99 08:Y | R1 综合策略优化第二轮 | 不通过
+L-080      C1     us     dR  +0.95 dD -27.41 mdd   -22.9 08:Y | 美股期权情绪择时C1（P/C比率信号） | 不通过
+L-016      K3     us     dR  -0.83 dD -28.46 mdd  -26.79 08:Y | 晚周期防守变体K3 | 不通过
+L-092      C2     cn     dR  +6.46 dD -20.74 mdd   -51.3 08:Y | A股ETF动量轮动（持前两强各半） | 部分成立（历史）
+L-090      C2     us     dR  -0.37 dD -26.64 mdd -23.6679 08:Y | C2 组合预测档位微调 | 不通过
+L-080      C2     us     dR  +0.13 dD -25.96 mdd  -24.35 08:Y | 美股期权情绪择时C2（P/C+波动率综合信号） | 不通过
+L-055      C1     us     dR  +1.96 dD -23.71 mdd  -26.60 08:Y | 美股管理期货叠加（v2.2×1.3杠杆+时序动量） | 通过（历史）
+L-135      C2     cn     dR  +1.95 dD -23.67 mdd  -47.66 08:Y | C2 52 周高点锚定（Li & Yu 2012） | 部分成立（历史）
+L-079      C2     us     dR  -0.47 dD -26.08 mdd  -24.23 08:Y | C2 Sell-in-May 进攻型 | 不通过
+L-016      K4     us     dR  -0.89 dD -25.26 mdd  -29.99 08:Y | 晚周期防守变体K4 | 不通过
+L-088      C1     cn     dR  +0.55 dD -23.54 mdd  -45.69 08:N | C1 进攻型趋势A股 | 部分成立（历史）
+L-072      C1     us     dR  -0.54 dD -23.62 mdd -25.3282 08:Y | C1 全清满仓 | 不通过
+L-072      C2     us     dR  -0.84 dD -23.62 mdd -25.3282 08:Y | C2 全清满仓 + 双确认减仓 | 不通过
+L-007      v22    us     dR  -0.80 dD -22.30 mdd   -33.0 08:Y | 宏观攻守 v2.2（现行） | 现行规则
+L-089      C2     us     dR  +0.57 dD -19.98 mdd  -30.33 08:Y | C2 Canary TAA 进攻型 | {'verdict': '不通过', '
+L-103      C1     cn     dR  -0.12 dD -19.85 mdd  -52.19 08:Y | C1：股 60 / 国债 25 / 黄金 15 | 部分成立（历史）
+L-098      C2     hk     dR  +4.56 dD -14.07 mdd  -33.05 08:N | 恒生高股息率ETF 3110实盘 | 历史未证伪
+L-096      C1     cn     dR  +1.14 dD -16.80 mdd  -55.24 08:Y | C1 五月卖出：5–10 月只拿一半 | 历史未证伪
+L-104      C1     global dR  +0.57 dD -16.72 mdd  -43.76 08:Y | C1 五月卖出半仓（20 市场等权） | 部分成立（历史）
+L-023/L-024/L-025 VA     us     dR  -0.99 dD -17.33 mdd  -32.98 08:Y | 美股晚周期预警VA | 不通过
+L-098      C1     hk     dR  +8.11 dD  -7.84 mdd  -39.62 08:N | 港股通高股息全收益H20914（持有，扣0.60%/年） | 历史未证伪
+L-137      C2     cn     dR  +1.52 dD -12.34 mdd  -27.44 08:N | C2 70% 沪深 300 + 30% 商品 carry 多空（期货） | 部分成立（历史）
+L-101      C2     cn     dR  -0.37 dD -13.58 mdd  -58.46 08:Y | C2：70% 沪深 300 + 30% 商品趋势只做多 | 不通过
+L-117      C1     multi  dR  +0.17 dD -12.95 mdd  -45.25 08:Y | C1 三地分仓位 | 历史未证伪
+L-036      T2     multi  dR  -0.32 dD -13.39 mdd -12.7198 08:Y | T2 趋势+动量多资产轮动 | 不稳定
+L-037      S2     us     dR  +3.21 dD  -7.98 mdd -75.6848 08:Y | S2 板块轮动 | 通过
+L-106      C2     multi  dR  +1.90 dD  -8.53 mdd  -15.06 08:N | C2 跨市场组合进攻型 | 不通过
+L-073      C2     us     dR  +0.30 dD  -9.75 mdd  -73.92 08:Y | C2 行业轮动保守型 | 证伪：不通过
+L-037      S1     us     dR  +2.73 dD  -7.17 mdd -76.4958 08:Y | S1 板块轮动 | 通过
+L-131      C1     crypto dR  +5.59 dD  -4.29 mdd  -80.57 08:N | C1 BTC · GHM 动态快慢趋势 | 不通过
+L-076      C1     cn     dR  -0.60 dD  -9.99 mdd -36.1345 08:N | C1 全市场董监高净买入广度 | 不通过
+L-053      C1     cn     dR  +5.79 dD  -3.54 mdd  -42.62 08:N | A股红利低波替代（H20269 100%） | 不稳定（归不通过）
+L-131      C2     crypto dR  +0.18 dD  -8.47 mdd  -85.53 08:N | C2 ETH · GHM 动态快慢趋势 | 不通过
+L-093      C1     cn     dR  +7.62 dD  +0.68 mdd  -22.53 08:N | C1 双低转债策略（低价 + 低溢价） | 部分成立（历史）
+L-106      C1     multi  dR  +2.24 dD  -4.00 mdd  -19.59 08:N | C1 跨市场组合防守型 | 不通过
+L-058      C1     hk     dR  -0.21 dD  -6.38 mdd  -35.98 08:N | SFC每周淡仓急升→盈富降50%持续8周（D4VW口径） | 不通过（预注册等级不稳定→归不通过）
+L-093      C2     cn     dR  +5.88 dD  -0.25 mdd   -21.6 08:N | C2 双低转债策略（大池子宽松版） | 部分成立（历史）
+L-036      T1     multi  dR  +2.65 dD  -2.78 mdd -23.3269 08:Y | T1 趋势+动量多资产轮动 | 不稳定
+L-076      C2     cn     dR  -0.92 dD  -4.89 mdd -41.2395 08:N | C2 高管聚集买入浪潮 | 不通过
+L-026      P2     us     dR  +0.23 dD  -3.09 mdd -46.5448 08:Y | P2 低波十行业 30% 防守倾斜 | 已采纳（pick=P2）
+L-053      C2     cn     dR  +1.86 dD  -1.18 mdd  -44.98 08:N | A股红利低波倾斜30%（70%沪深300+30%H20269） | 不稳定（归不通过）
+L-096      C2     cn     dR  +2.44 dD  -0.19 mdd  -71.85 08:Y | C2 五月卖出加强：5–10 月满仓债/货币 | 部分成立（历史）
+L-073      C1     us     dR  +2.94 dD  +0.85 mdd  -84.52 08:Y | C1 行业轮动改进型 | 证伪：不通过
+L-102      C1     multi  dR  -0.03 dD  -1.54 mdd  -56.37 08:Y | C1 CN/US 动态配置防守型 | 不通过
+L-034      C1     global dR  +0.38 dD  -0.31 mdd -53.8842 08:Y | C1 跨国动量 | ?
+L-100      C1     multi  dR  +1.06 dD  +0.50 mdd  -61.09 08:Y | C1 A/H 篮子级轮动（HSAHP 分位信号） | 不通过
+
+== 不过线但被护栏挡（主判据过、年化少>1）
+L-079      C1     dR  -1.57 dD -31.14 | C1 Sell-in-May 防守型
+L-089      C1     dR  -1.66 dD -39.02 | C1 Canary TAA 防守型
+L-101      C1     dR  -1.07 dD -16.65 | C1：70% 沪深 300 + 30% 商品趋势多空
+L-103      C2     dR  -1.68 dD -44.39 | C2：股债金现金各 25%（永久组合）
+L-075      C1     dR  -2.48 dD -17.99 | C1 分工合成（任一报警即半仓）
+L-075      C2     dR  -1.46 dD -14.82 | C2 投票计数（每响一个减 25%）
+L-105      C1     dR  -3.06 dD -29.75 | C1 回撤触发减仓（固定阈值）
+L-105      C2     dR  -2.26 dD -32.25 | C2 回撤触发减仓（动态阈值）
+L-083      C1     dR  -2.10 dD -18.33 | 港股趋势择时（恒指10月均线，主口径）
+L-083      C2     dR  -2.94 dD -18.42 | 港股趋势择时（恒指10月均线，含AH溢价辅助）
+L-130      C1     dR  -1.51 dD -30.58 | 美股晚周期防守（制造业PMI衰退信号降档）
+L-016      K1     dR  -1.12 dD -25.26 | 晚周期防守变体K1
+L-016      K2     dR  -1.21 dD -25.26 | 晚周期防守变体K2
+L-023/L-024/L-025 W1     dR  -1.07 dD -17.33 | 美股晚周期预警W1
+L-023/L-024/L-025 W2     dR  -1.12 dD -17.33 | 美股晚周期预警W2
+L-023/L-024/L-025 VB     dR  -1.06 dD -17.33 | 美股晚周期预警VB
+L-082      C1     dR  -1.17 dD -12.12 | A股货币信用择时C1（M1同比）
+L-029      PPUT   dR  -2.64 dD -11.85 | 美股保护性看跌期权对冲（PPUT指数）
+L-091      C1     dR  -3.09 dD -30.32 | 美股期权增收C1（卖出备兑看涨）
+L-091      C2     dR  -1.84 dD -17.44 | 美股期权增收C2（卖出现金担保看跌）
+L-133      C2     dR  -1.86 dD -17.48 | 全球期权日历效应C2（10国，全部市场）
+L-090      C1     dR  -1.65 dD -31.53 | C1 组合预测档位微调
+L-099      C1     dR  -3.02 dD -25.23 | C1 美元同构池：SPY / QQQ / EFA / GLD，IEF 兜底
+L-097      C1     dR  -1.62 dD -30.26 | C1 情绪档位微调
+L-097      C2     dR  -1.57 dD -30.26 | C2 情绪档位微调
+L-115      C1     dR  -1.32 dD -25.74 | C1 宏观档位缓冲带
+L-115      K1     dR  -1.21 dD -30.21 | K1 宏观档位缓冲带
+L-088      C2     dR  -2.01 dD -18.79 | C2 进攻型趋势A股
+L-132      C1     dR  -2.05 dD -30.31 | C1 波动/防守资产族前沿
+L-132      C2     dR  -1.09 dD -35.45 | C2 波动/防守资产族前沿
+SPEC-CAP80 cap80  dR  -1.90 dD -28.30 | v2.2 + 80% 上限
+
+== 对现行/被替代规则过线、对持有不过线
+L-079      C1     inc dR  -0.35 dD  -0.89 | hold dR -1.57 dD -31.14 | C1 Sell-in-May 防守型
+L-089      C1     inc dR  -0.98 dD  -7.88 | hold dR -1.66 dD -39.02 | C1 Canary TAA 防守型
+L-101      C1     inc dR  -0.14 dD  -1.16 | hold dR -1.07 dD -16.65 | C1：70% 沪深 300 + 30% 商品趋势多空
+L-130      C1     inc dR  -0.29 dD  -0.33 | hold dR -1.51 dD -30.58 | 美股晚周期防守（制造业PMI衰退信号降档）
+L-016      K1     inc dR  -0.32 dD  -2.99 | hold dR -1.12 dD -25.26 | 晚周期防守变体K1
+L-016      K2     inc dR  -0.41 dD  -2.99 | hold dR -1.21 dD -25.26 | 晚周期防守变体K2
+L-133      C2     inc dR  +0.82 dD  -6.32 | hold dR -1.86 dD -17.48 | 全球期权日历效应C2（10国，全部市场）
+L-090      C1     inc dR  -0.43 dD  -1.27 | hold dR -1.65 dD -31.53 | C1 组合预测档位微调
+L-134      C2     inc dR  -1.00 dD -19.70 | hold dR None dD None | C2 波动管理板块动量（防守型，平均仓位 89.3%）
+L-097      C1     inc dR  +0.02 dD  +0.00 | hold dR -1.62 dD -30.26 | C1 情绪档位微调
+L-097      C2     inc dR  +0.07 dD  +0.00 | hold dR -1.57 dD -30.26 | C2 情绪档位微调
+L-132      C2     inc dR  +0.13 dD  -5.20 | hold dR -1.09 dD -35.45 | C2 波动/防守资产族前沿
+
+== 无法打分
+L-119      bofa-css.json                  Signal replication/event study (BofA Cash Stress Signal); no NAV backtest with c
+           daily-execution.json           Execution comparison study (D1/D2/D3); verdicts are Sharpe differentials vs base
+           daily-recheck.json             Verification/recheck study for existing sectors S1/S2; confirms verdicts maintai
+           dead-cat-bounce-us.json        Dead-cat-bounce US study; both C1/C2 eligible=False; explore='不支持', validate='不支
+           dead-cat-bounce.json           Dead-cat-bounce CN study; C1/C2 both eligible=False; explore='不支持'; no cagr/mdd 
+L-030      defensive-trend.json           Only Sharpe-difference (dS) metrics stored, no standalone cagr or mdd; 14 countr
+           divergent-trend.json           Main is empty list; no confirmatory candidates with cagr/mdd stored; trend-follo
+L-074      divergent-vol.json             Main is empty; results stored as pairwise vs-v2.2 returns in bull-market episode
+L-064      dividend-spread-cycle.json     Exploration study only (status=探索，不判定); has strategies.cycle with annual/mdd but
+L-109      dividend-spread-variants.json  Variant exploration study (forward=L-110); TIMING strategy full: annual=3.51%, m
+           druckenmiller.json             Opinion/event study manually transcribed from research note; no backtest with ca
+           erp-timing-cn.json             ERP timing for CN market; C has sigma/mdd/sharpe but no cagr field; verdict=不稳定;
+L-095      etf-adjust-audit.json          审计/数据质量研究：比较不同ETF分组在五年内的规则与持有收益（规则中位8.73%，持有0.27%）。无标准回测候选，无CAGR/MDD。
+L-004（跨指数确认） etf-timing-confirm.json        A股ETF择时规则跨15个中证全收益指数的确认检验。公布段汇总：规则年化26.1%、持有4.7%、M 3.4%；规则MDD -15.6%、持有-57.7%。无单
+L-062      etf-timing-lowvol.json         探索性低波动叠加研究，未设判定门槛。两个窗口下R0/RLV/hold/lowvol/S的中位数比较，无确认候选。
+L-063      etf-timing-periods.json        描述性分期分析：4个时间段×15指数×84只ETF的规则与持有对比。无标准候选，无CAGR/MDD。
+L-018      etf-volume.json                成交量辅助信号研究：V1量能确认买入（更差）、V2放量破位提前卖（无差别）、V3成交过热不开仓（无差别）对比基础ETF择时规则。无标准confirmatory候
+L-108      execution-audit-cn.json        执行成本审计，0个候选。S0/S1/S2成本情景下现行4条规则（A1 ETF择时、A2可转债双低、A3涨跌停、A4五月卖出）的收益影响，各规则方向不变，折扣≤0
+L-068      gsr-half-silver.json           事件研究：12个市场压力窗口中SPY+SLV 50/50 vs 100% SPY vs 100% SLV。历史结果：50/50平均+1.54%对SPY +0.4
+L-066      gsr-vix-event.json             事件研究：GSR+VIX信号触发的12个窗口中白银vs标普500表现对比。无标准回测CAGR/MDD。
+L-130（前沿复查组件） heat-liquidity.json            热度信号(N1/S1/N2/S2)和流动性信号(Q1/Q2)的预测力检验。全部结论：热度='没有预测力'，流动性='不采用'。无候选，无CAGR/MDD。
+L-047      liquidity-defense.json         文件无CAGR字段，只有sharpe=0.5495和maxdd=-58.93%。2008危机(2008-01-14至2008-11-04)C1 mdd约-58.
+L-047      liquidity-defense.json         文件无CAGR字段，sharpe=0.5412。值为原始十进制×100后的百分比。
+（无显式ID；generatedFrom: multi-asset-2026-11-25） multi-asset.json               pass=False。训练cagr=13.11% mdd=-24.39%，验证cagr=9.37% mdd=-32.70%。有train/valid分段和压力测
+（无显式ID；generatedFrom: multi-asset-2026-11-25） multi-asset.json               pass=False。有train/valid分段，验证段数据未完整记录。
+L-084      offense-defense-rerank.json    描述性排名/重分类研究：0个候选，0个试验。只对现有研究重新排序整理，无新回测。
+L-133      options-calendar-frontier.json 仅计数结果：K=4/N=10市场通过，无汇总CAGR/MDD。门槛为多数市场通过。
+L-028      overfit-audit.json             统计过拟合审计，0个候选。T1–T4测试，只对现有规则做统计检验，无新回测。
+（无研究ID）    portfolio-diagnosis.json       描述性组合诊断，0个候选。ENB和相关性数据，无回测。
+L-048      range-compression.json         event study / signal-too-sparse; medianTrades=0, no return metric; corr stats on
+L-048      range-compression.json         event study / signal-too-sparse; medianTrades=0, no return metric; corr stats on
+L-094      recent-health.json             audit / health-check study; 12 existing rules assessed by recency; no new confir
+L-065      sector-early-climb.json        all items (E1, E2) are exploratory; note field explicitly says 探索，不判定; no confir
+L-104      sell-in-may-intl.json          C2 assessed per-country; no single portfolio cagr/mdd in file main; all 20 marke
+L-049      spx-qqq-tilt.json              no cagr stored; maxDd converted from fraction; Sharpe-based gates (dSharpe); win
+L-049      spx-qqq-tilt.json              no cagr stored; maxDd converted from fraction; Sharpe-based gates (dSharpe); win
+L-042      style-rotation.json            factor momentum study; Sharpe-improvement statistics only, no portfolio cagr/mdd
+L-042      style-rotation.json            factor momentum study; Sharpe-improvement statistics only, no portfolio cagr/mdd
+L-041      tier-switch.json               Sharpe-based study; no cagr stored; mdd fraction converted; window approximate f
+L-041      tier-switch.json               Sharpe-based study; no cagr stored; mdd fraction converted; window approximate f
+L-031      trend-14.json                  event study format (L-statistic, wins); no portfolio cagr/mdd; 14 countries, 117
+L-031      trend-14.json                  event study format (L-statistic, wins); no portfolio cagr/mdd; 14 countries, 117
+L-027      trend.json                     event study (L-statistic over 1872-1934 bear markets); no portfolio cagr/mdd sto
+L-027      trend.json                     event study (L-statistic over 1872-1934 bear markets); no portfolio cagr/mdd sto
+L-020      vol-confirm.json               cross-market confirmation study; U1 (US 1959-72) passes vol/dd/sharpe=F,F,F; ove
+L-050      weekly-decision.json           descriptive study; compares weekly vs monthly rebalancing; no confirmatory candi

@@ -1,0 +1,68 @@
+{
+ "proxies": {
+  "AVGO": "SMH",
+  "CBRS": "SMH",
+  "BTC-USD": "QQQ",
+  "RKLB": "IWM",
+  "META": "QQQ",
+  "PANW": "IGV",
+  "PLTR": "IGV",
+  "SOFI": "XLF",
+  "JBHT": "SPY",
+  "CB": "XLF",
+  "AXP": "XLF",
+  "INTC": "SMH",
+  "LEN": "IWM"
+ },
+ "betas": {
+  "AVGO": 0.946,
+  "CBRS": 1.43,
+  "BTC-USD": 0.716,
+  "RKLB": 1.768,
+  "META": 1.167,
+  "PANW": 0.991,
+  "PLTR": 1.501,
+  "SOFI": 1.53,
+  "JBHT": 0.983,
+  "CB": 0.667,
+  "AXP": 0.998,
+  "INTC": 0.898,
+  "LEN": 1.162
+ },
+ "windows": [
+  {
+   "label": "2001-08 至 2026-12（含科网后段、2008、2020、2022）",
+   "start": "2001-08-01",
+   "end": "2026-12-04",
+   "portfolio": {
+    "cagr": 11.81,
+    "mdd": -66.4
+   },
+   "spy": {
+    "cagr": 9.24,
+    "mdd": -55.19
+   },
+   "qqq": {
+    "cagr": 12.09,
+    "mdd": -54.32
+   }
+  },
+  {
+   "label": "2007-10 至 2026-12（从 2008 前高点起）",
+   "start": "2007-10-01",
+   "end": "2026-12-04",
+   "portfolio": {
+    "cagr": 14.74,
+    "mdd": -66.08
+   },
+   "spy": {
+    "cagr": 10.41,
+    "mdd": -55.19
+   },
+   "qqq": {
+    "cagr": 15.04,
+    "mdd": -53.4
+   }
+  }
+ ]
+}

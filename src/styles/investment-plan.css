@@ -852,3 +852,8 @@
     font-size: 0.8rem;
   }
 }
+
+/* 作者持仓 · 按新目标评估（2026-12-06） */
+.investment-plan .ip-themes + .ip-owner-objective,
+.investment-plan .ip-owner-objective + .ip-owner-stress { margin-top: 24px; }
+.investment-plan .ip-owner-objective th small { display: block; font-weight: 400; color: var(--text-secondary); }

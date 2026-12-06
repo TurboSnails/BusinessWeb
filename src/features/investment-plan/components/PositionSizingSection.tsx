@@ -189,7 +189,8 @@ export function PositionSizingSection({
   lines: readonly SizingLine[]
   /** 主题上限（占组合，0~1） */
   themeCap: number
-  drawdownLine: number
+  /** 回撤线（如 0.25）：给了就按压力测试最深一次粗算组合层上限；不给（作者持仓 2026-12-06 起）组合层不另设 */
+  drawdownLine?: number
   loadResearch?: (codes: readonly string[]) => Promise<Record<string, HoldingResearch>>
 }): JSX.Element {
   const { line, prices } = useStressCheck(doc, drawdownLine)
@@ -307,7 +308,9 @@ export function PositionSizingSection({
   const unclassified = classWeights.find(c => c.cls === UNCLASSIFIED)
 
   const portfolioKpi =
-    line == null
+    drawdownLine == null
+      ? `不另设，股票 + 加密当前 ${pct(riskyNow)}`
+      : line == null
       ? '载入中'
       : portfolioCap != null
         ? `组合上限 ${pct0(portfolioCap)}，股票 + 加密当前 ${pct(riskyNow)}`
@@ -366,7 +369,9 @@ export function PositionSizingSection({
           <li>全凯利 f* = p − (1 − p) ÷ b，算出负数记为 0（不下注）；半凯利 = f* ÷ 2。</li>
           <li>
             硬上限取最小：档位目标（第一档 14% …）；主题上限 {pct0(themeCap)}（同主题的持仓合计）；组合上限
-            {portfolioCap != null
+            {drawdownLine == null
+              ? '不另设——不设回撤上限，股票和加密合计对应的 2008 级别回撤见上面的读数表'
+              : portfolioCap != null
               ? ` ${pct0(portfolioCap)}——按上面压力测试最深一次粗算，股票和加密资产合计不超过这个比例，回撤才大致守住 ${pct0(drawdownLine)} 线`
               : line
                 ? `：各历史情景都在 ${pct0(drawdownLine)} 回撤线以内，组合层不另设`
