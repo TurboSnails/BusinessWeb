@@ -9,7 +9,7 @@ import '../styles/combined-strategy.css'
 import '../styles/market-radar.css'
 
 export const COMBINED_STRATEGY_LEAD =
-  '先给结论，再讲依据。仓位只按宏观攻守的档位定；市场雷达的冷热只决定这个阶段具体怎么做。'
+  '先说现在怎么做，再说凭什么、证据有多硬、什么时候会变，最后是我的看法。仓位只按宏观攻守的档位定；其余细节收在最下面。'
 
 export const COMBINED_STRATEGY_FOOTER =
   '规则先验设定并公开回测；验证期只作报告、不参与挑选。读数来自公开数据源。描述风险状态与仓位档位，不构成买卖建议。'

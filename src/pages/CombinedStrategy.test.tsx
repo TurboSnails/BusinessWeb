@@ -7,6 +7,8 @@ import type { CompositeState } from '../features/macro-posture/composite/types'
 import type { MarketState } from '../features/market-radar/market/market'
 import type { RadarSummaryState } from '../features/market-radar/load'
 import { combinedStrategyFixture, combinedStrategyNoCellFixture } from '../features/combined-strategy/fixture'
+import type { CombinedStrategyFile } from '../features/combined-strategy/types'
+import realStrategy from '../../public/data/combined-strategy.json'
 import { compositeFixture } from '../features/macro-posture/composite/fixture'
 import { marketReferenceFixture } from '../features/market-radar/market/market.fixture'
 import { radarFixture } from '../features/market-radar/fixture'
@@ -43,6 +45,12 @@ import { useCompositePosture } from '../features/macro-posture/composite/load'
 import { useMarket } from '../features/market-radar/market/market'
 import { useMarketRadarSummary } from '../features/market-radar/load'
 
+/** 带回撤口径表（#cs-caliber）的读数 */
+const withCaliber = (): CombinedStrategyState => ({
+  status: 'ready',
+  data: { ...combinedStrategyFixture(), caliber: (realStrategy as unknown as CombinedStrategyFile).caliber },
+})
+
 const mockedStrategy = vi.mocked(useCombinedStrategy)
 const mockedComposite = vi.mocked(useCompositePosture)
 const mockedMarket = vi.mocked(useMarket)
@@ -58,13 +66,14 @@ function renderPage(
   composite: CompositeState = { status: 'ready', data: compositeFixture() },
   market: MarketState = { status: 'ready', data: marketReferenceFixture() },
   radar: RadarSummaryState = { status: 'ready', data: radarFixture() },
+  entry = '/invest/strategy',
 ) {
   mockedStrategy.mockReturnValue({ ...strategy, retry: vi.fn() } as ReturnType<typeof useCombinedStrategy>)
   mockedComposite.mockReturnValue(composite)
   mockedMarket.mockReturnValue(market)
   mockedRadar.mockReturnValue({ ...(radar), retry: vi.fn() })
   return render(
-    <MemoryRouter initialEntries={['/invest/strategy']}>
+    <MemoryRouter initialEntries={[entry]}>
       <CombinedStrategy />
     </MemoryRouter>,
   )
@@ -108,35 +117,100 @@ describe('CombinedStrategy 页面', () => {
     expect(retry).toHaveBeenCalledTimes(1)
   })
 
-  it('吸顶锚点与各部分都渲染；研究记录默认折叠', () => {
+  it('锚点导航只有五块 + 细节；五块从上到下按顺序', () => {
     renderPage()
     const nav = screen.getByRole('navigation', { name: '页内导航' })
-    expect(within(nav).getByRole('link', { name: '现在怎么做' }).getAttribute('href')).toBe('#cs-now')
-    expect(within(nav).getByRole('link', { name: '主结论与诊断' }).getAttribute('href')).toBe('#cs-diagnostics')
-    expect(within(nav).getByRole('link', { name: '现在的位置' }).getAttribute('href')).toBe('#cs-position')
-    expect(within(nav).getByRole('link', { name: '为什么' }).getAttribute('href')).toBe('#cs-why')
-    expect(within(nav).getByRole('link', { name: '什么时候动' }).getAttribute('href')).toBe('#cs-triggers')
-    expect(within(nav).getByRole('link', { name: '仓位规则' }).getAttribute('href')).toBe('#cs-rules')
-    expect(within(nav).getByRole('link', { name: '九种状态' }).getAttribute('href')).toBe('#cs-matrix')
-    expect(within(nav).getByRole('link', { name: '研究记录' }).getAttribute('href')).toBe('#cs-research')
+    const links = within(nav).getAllByRole('link')
+    expect(links.map(a => [a.textContent, a.getAttribute('href')])).toEqual([
+      ['现在怎么做', '#cs-now'],
+      ['标准', '#cs-objective'],
+      ['证据有多硬', '#cs-evidence'],
+      ['什么时候会变', '#cs-change'],
+      ['我的看法', '#cs-view'],
+      ['细节', '#cs-details'],
+    ])
+    const body = document.querySelector('.cs-body') as HTMLElement
+    const top = [...body.children].filter(el => el.tagName === 'SECTION').map(el => el.id)
+    expect(top).toEqual(['cs-now', 'cs-objective', 'cs-evidence', 'cs-change', 'cs-view', 'cs-details'])
+  })
 
-    expect(document.getElementById('cs-now')).toBeTruthy()
-    expect(document.getElementById('cs-diagnostics')).toBeTruthy()
-    expect(document.getElementById('cs-position')).toBeTruthy()
-    expect(document.getElementById('cs-why')).toBeTruthy()
-    expect(document.getElementById('cs-triggers')).toBeTruthy()
-    expect(document.getElementById('cs-rules')).toBeTruthy()
-    expect(document.getElementById('cs-matrix')).toBeTruthy()
-    expect(document.getElementById('cs-research')).toBeTruthy()
+  it('现在怎么做：读实时档位与股票比例，港股、卫星、自己的持仓各一行', () => {
+    const data = combinedStrategyFixture()
+    renderPage({ status: 'ready', data })
+    const plan = screen.getByTestId('cs-now-plan')
+    expect(plan.querySelectorAll('li')).toHaveLength(4)
+    expect(screen.getByTestId('cs-now-plan-us').textContent).toContain('偏进攻，股票占 85%')
+    expect(screen.getByTestId('cs-now-plan-us').textContent).toContain('不另设上限')
+    cleanup()
+    // 换一个档位，文字跟着数据走，不是写死的 85%
+    const neutral = combinedStrategyFixture()
+    neutral.current.macroTier = 'neutral'
+    neutral.current.equityShare = 0.6
+    renderPage({ status: 'ready', data: neutral })
+    expect(screen.getByTestId('cs-now-plan-us').textContent).toContain('中性，股票占 60%')
+    expect(screen.getByTestId('cs-now-plan-hk').textContent).toContain('高股息指数 ETF 代替恒指')
+    expect(screen.getByTestId('cs-now-plan-hk').textContent).toContain('2014 年以来年化多 4.6 个百分点、最大回撤浅 14.1；窗口不含 2008')
+    expect(screen.getByTestId('cs-now-plan-satellite').textContent).toContain('合计不超过 5%')
+    const owner = screen.getByTestId('cs-now-plan-owner')
+    expect(owner.textContent).toContain('按这个标准不过线，2008 那样的危机里可能跌 60%')
+    expect(within(owner).getByRole('link').getAttribute('href')).toBe('/invest/my-plan#ip-owner-objective-title')
+  })
 
-    const details = screen.getByTestId('cs-research-details') as HTMLDetailsElement
+  it('旧分区都收进默认折叠的「细节」，旧锚点 id 仍在；我的看法有作者署名日期', () => {
+    renderPage(withCaliber())
+    const details = screen.getByTestId('cs-details') as HTMLDetailsElement
     expect(details.open).toBe(false)
+    expect(screen.getByTestId('cs-details-summary').textContent).toContain('主结论与诊断 · 现在的位置 · 为什么 · 仓位规则 · 九种状态 · × 1.3 对照 · 研究记录')
+    for (const id of ['cs-diagnostics', 'cs-position', 'cs-why', 'cs-rules', 'cs-matrix', 'cs-return', 'cs-research']) {
+      const el = document.getElementById(id)
+      expect(el, id).toBeTruthy()
+      expect(details.contains(el)).toBe(true)
+    }
+    // 不在细节里、但旧链接用到的锚点
+    expect(document.getElementById('cs-triggers')).toBeTruthy()
+    expect(document.getElementById('cs-caliber')).toBeTruthy()
+    expect(document.querySelectorAll('#cs-caliber')).toHaveLength(1)
+    expect(screen.getByTestId('cs-view').textContent).toContain('2026-12-06')
+    expect(screen.getByTestId('cs-view').textContent).toContain('仓位比挑什么更重要')
+
+    const research = screen.getByTestId('cs-research-details') as HTMLDetailsElement
+    expect(research.open).toBe(false)
     expect(screen.getByTestId('cs-research-summary').textContent).toContain('不影响操作')
     expect(screen.queryByTestId('cs-fusion-table')).toBeNull()
-
     fireEvent.click(screen.getByTestId('cs-research-summary'))
     expect(screen.getByTestId('cs-fusion-table')).toBeTruthy()
     expect(document.getElementById('mp-market')).toBeTruthy()
+  })
+
+  it.each(['cs-rules', 'cs-research', 'cs-matrix', 'cs-return'])('带 #%s 进页：自动展开细节并滚过去', id => {
+    const spy = vi.fn()
+    const original = Element.prototype.scrollIntoView
+    Element.prototype.scrollIntoView = spy
+    const raf = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(cb => { cb(0); return 0 })
+    try {
+      renderPage(undefined, undefined, undefined, undefined, `/invest/strategy#${id}`)
+      expect((screen.getByTestId('cs-details') as HTMLDetailsElement).open).toBe(true)
+      expect(spy).toHaveBeenCalled()
+      expect(spy.mock.contexts.some(ctx => (ctx as HTMLElement).id === id)).toBe(true)
+    } finally {
+      raf.mockRestore()
+      Element.prototype.scrollIntoView = original
+    }
+  })
+
+  it('带 #cs-caliber 进页：展开证据里的口径折叠；细节保持收起', () => {
+    renderPage(withCaliber(), undefined, undefined, undefined, '/invest/strategy#cs-caliber')
+    expect((screen.getByTestId('cs-evidence-caliber') as HTMLDetailsElement).open).toBe(true)
+    expect((screen.getByTestId('cs-details') as HTMLDetailsElement).open).toBe(false)
+  })
+
+  it('页内锚点变化（hashchange）指向细节里的一节时也会展开', () => {
+    renderPage()
+    expect((screen.getByTestId('cs-details') as HTMLDetailsElement).open).toBe(false)
+    window.location.hash = '#cs-matrix'
+    fireEvent(window, new HashChangeEvent('hashchange'))
+    expect((screen.getByTestId('cs-details') as HTMLDetailsElement).open).toBe(true)
+    window.location.hash = ''
   })
 
   it('无 cell 时仍渲染其余部分', () => {
