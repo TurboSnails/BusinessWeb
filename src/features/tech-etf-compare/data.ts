@@ -246,7 +246,7 @@ export interface Summary {
   beat10: FundRow[]
   lag10: FundRow[]
   sinceQqq: { fund: FundRow; stat: SinceStart }[]
-  /** 历史最大回撤没超过 25% 的基金（用户可承受的回撤上限） */
+  /** 历史最大回撤没超过 25% 的基金（25% 是页面上的回撤参考线） */
   within25: FundRow[]
   worstDD: FundRow | null
 }

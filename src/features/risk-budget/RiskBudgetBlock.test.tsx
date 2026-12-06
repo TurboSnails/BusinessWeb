@@ -240,7 +240,7 @@ describe('风险预算读数 · 取数', () => {
 })
 
 describe('风险预算读数 · 三地股票合计', () => {
-  it('超过 35% 检查线时标红并给出读数；没有计划时给链接', () => {
+  it('只报告占比与 2008 级别危机的估算回撤，不标红；没有计划时给链接', () => {
     const doc = createEmptyPlan('2026-11-30T00:00:00.000Z', 'p')
     const m = (amount: string) => ({ value: { currency: 'CNY' as const, amount }, asOf: '2026-11-28', source: 'manual' as const, verifiedAt: '2026-11-28T00:00:00.000Z' })
     doc.core = [
@@ -250,9 +250,11 @@ describe('风险预算读数 · 三地股票合计', () => {
     const base = { loss: null, lossMeta: null, cash: { kind: 'empty' as const, reason: '无' }, ratios: [], macro: [] }
     const { unmount } = render(<MemoryRouter><RiskBudgetView {...base} equityShare={selectEquityShare(doc)} /></MemoryRouter>)
     const card = screen.getByTestId('rb-equity-share')
-    expect(card.className).toContain('is-alert')
+    expect(card.className).not.toContain('is-alert')
     expect(card.textContent).toContain('50%')
-    expect(card.textContent).toContain('超过 35% 检查线')
+    // L-113：股票 50% 时 −33.3%
+    expect(card.textContent).toContain('2008 级别危机回撤约 −33%')
+    expect(card.textContent).not.toContain('检查线')
     unmount()
     render(<MemoryRouter><RiskBudgetView {...base} equityShare={null} /></MemoryRouter>)
     expect(within(screen.getByTestId('rb-equity-share')).getByRole('link', { name: /去记录各类持仓金额/ })).toBeTruthy()

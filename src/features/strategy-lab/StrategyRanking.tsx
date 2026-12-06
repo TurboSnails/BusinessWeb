@@ -77,6 +77,7 @@ export default function StrategyRanking(): JSX.Element {
           </tbody>
         </table>
       </TableWrap>
+      <p className="ss-p lab-th-sub" data-testid="lab-ranking-plan-source">数字出处：{PLAN.source}</p>
       <p className="ss-p"><strong>风险提示</strong></p>
       <ul className="ss-list" data-testid="lab-ranking-risks">
         {PLAN.risks.map(r => <li key={r}>{r}</li>)}

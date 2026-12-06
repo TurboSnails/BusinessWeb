@@ -94,7 +94,7 @@ export default function NowPanel({
         <details className="cs-discipline" data-testid="cs-discipline">
           <summary>
             <strong className="cs-discipline__label">偏热时的纪律</strong>
-            标普跌 20% 时，按建议上限 70%，美股资金大约跌 12%（上限 100% 约 17%）。规则不会提前躲开。
+            标普跌 20% 时，按建议的不设上限（100%），美股资金大约跌 17%（自设上限 70% 约 12%）。规则不会提前躲开。
           </summary>
           <ul className="cs-discipline__list">
             <li>不融资，不用杠杆 ETF。</li>

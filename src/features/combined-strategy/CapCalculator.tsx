@@ -1,9 +1,12 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import {
+  RECOMMENDED_CAP_TEXT,
   RECOMMENDED_EQUITY_CAP,
   useEquityCapInput,
 } from '../macro-posture/composite/useEquityCapInput'
+import { capWhyText } from '../macro-posture/composite/capComparison'
+import CapComparisonTable from '../macro-posture/composite/CapComparisonTable'
 import { formatSharePct, type ExecutablePosition } from './labels'
 
 export type EquityCapInput = ReturnType<typeof useEquityCapInput>
@@ -94,14 +97,15 @@ export default function CapCalculator({
       <details className="cs-cap__why">
         <summary data-testid="mp-equity-cap-recommend">
           {isRecommended
-            ? `上限为什么建议 ${RECOMMENDED_EQUITY_CAP}%`
-            : `上限建议 ${RECOMMENDED_EQUITY_CAP}%，为什么`}
+            ? `上限为什么建议 ${RECOMMENDED_EQUITY_CAP}%（不设上限）`
+            : `上限建议 ${RECOMMENDED_EQUITY_CAP}%（不设上限），为什么`}
         </summary>
         <p>
-          按最大回撤不超过 25% 定。上限取 {RECOMMENDED_EQUITY_CAP}% 时，1973 年以来最大回撤约 −24%（次月第 3 个交易日成交、按日净值；100% 为 −33%，80% 为 −27%），
-          年化少约 1.6 个百分点，夏普不变；这个回撤已经算上了规则在大熊市及时降仓。这里只管美股那部分钱：三地股票合计最好不超过总资产的 35%。
+          建议{RECOMMENDED_CAP_TEXT}。{capWhyText()}
+          这里的回撤已经算上了规则在大熊市及时降仓，规则失效时会更深。自己设过上限的，按你自己的值换算。这里只管美股那部分钱，三地股票合计的读数见「我的计划」。
           {' '}<Link to="/invest/strategy/spec">依据</Link>
         </p>
+        <CapComparisonTable />
       </details>
     </div>
   )

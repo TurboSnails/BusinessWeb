@@ -332,20 +332,22 @@ describe('MacroPosture 综合指标视图', () => {
     expect(within(strip).getByText('偏进攻').closest('li')?.getAttribute('aria-current')).toBe('true')
   })
 
-  it('自设上限换算：默认建议值 70 → 现在约 60%，改写后进 localStorage', () => {
+  it('自设上限换算：默认建议值 100（不设上限）→ 现在约 85%，改写后进 localStorage', () => {
     const store: Record<string, string> = {}
     const getSpy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(key => store[key] ?? null)
     const setSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation((key, value) => {
       store[key] = String(value)
     })
     renderPage()
-    expect(screen.getByTestId('mp-equity-cap-implied').textContent).toBe('现在约 60%')
-    expect(screen.getByTestId('mp-equity-cap-recommend').textContent).toContain('这是建议值')
-    const input = screen.getByLabelText('你的股票仓位上限') as HTMLInputElement
-    fireEvent.change(input, { target: { value: '100' } })
     expect(screen.getByTestId('mp-equity-cap-implied').textContent).toBe('现在约 85%')
-    expect(screen.getByTestId('mp-equity-cap-recommend').textContent).toContain('建议 70%')
-    expect(store['mp-equity-cap']).toBe('100')
+    expect(screen.getByTestId('mp-equity-cap-recommend').textContent).toContain('这是建议值：不设上限，按宏观攻守档位满额执行')
+    expect(screen.getByTestId('mp-equity-cap-recommend').textContent).toContain('−33.0%（按日，2020 年 2–3 月）')
+    expect(within(screen.getByTestId('mp-equity-cap')).getByTestId('cap-compare')).toBeTruthy()
+    const input = screen.getByLabelText('你的股票仓位上限') as HTMLInputElement
+    fireEvent.change(input, { target: { value: '70' } })
+    expect(screen.getByTestId('mp-equity-cap-implied').textContent).toBe('现在约 60%')
+    expect(screen.getByTestId('mp-equity-cap-recommend').textContent).toContain('建议 100%')
+    expect(store['mp-equity-cap']).toBe('70')
     getSpy.mockRestore()
     setSpy.mockRestore()
   })
@@ -389,17 +391,19 @@ describe('MacroPosture 综合指标视图', () => {
     expect(input.value).toBe('0')
     expect(store['mp-equity-cap']).toBe('0')
     expect(screen.getByTestId('mp-equity-cap-feedback').textContent).toContain('已改为 0')
+    expect(screen.getByRole('button', { name: '改回 100%' })).toBeTruthy()
     fireEvent.change(input, { target: { value: '500' } })
     expect(store['mp-equity-cap']).toBe('0')
     fireEvent.blur(input)
     expect(input.value).toBe('100')
     expect(store['mp-equity-cap']).toBe('100')
-    expect(screen.getByRole('button', { name: '改回 70%' })).toBeTruthy()
+    // 校正到 100 正好是建议值，不再显示「改回」
+    expect(screen.queryByRole('button', { name: '改回 100%' })).toBeNull()
     getSpy.mockRestore()
     setSpy.mockRestore()
   })
 
-  it('localStorage 读失败时上限回退建议值 70 且不抛错', () => {
+  it('localStorage 读失败时上限回退建议值 100 且不抛错', () => {
     const getSpy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('denied')
     })
@@ -407,7 +411,7 @@ describe('MacroPosture 综合指标视图', () => {
       throw new Error('denied')
     })
     expect(() => renderPage()).not.toThrow()
-    expect(screen.getByTestId('mp-equity-cap-implied').textContent).toBe('现在约 60%')
+    expect(screen.getByTestId('mp-equity-cap-implied').textContent).toBe('现在约 85%')
     fireEvent.change(screen.getByLabelText('你的股票仓位上限'), { target: { value: '50' } })
     expect(screen.getByTestId('mp-equity-cap-implied').textContent).toBe('现在约 43%')
     getSpy.mockRestore()

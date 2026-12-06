@@ -1,4 +1,4 @@
-// 「我的计划」三地股票检查线旁的一行：L-117 A 股 / 港股按票数的研究读数（INTEGRATION.md §8.4）。
+// 「我的计划」三地股票合计读数旁的一行：L-117 A 股 / 港股按票数的研究读数（INTEGRATION.md §8.4）。
 // 只是旁注：研究规则（历史未证伪），不是综合策略，不改说明书和美股 v2.2 档位。
 import { Link } from 'react-router-dom'
 import { buildMarketVotesView, type MarketVotesView, type ThreeMarketVotes } from './threeMarketVotes'
