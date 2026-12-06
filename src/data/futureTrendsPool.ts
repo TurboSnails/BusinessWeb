@@ -7,7 +7,7 @@ import { RESEARCH_BY_KEY, researchPercent } from './futureTrendsResearch'
 import { AI_LEVELS, AI_PICKS } from './futureTrendsAiPicks'
 import type { AiLevel, AiPick } from './futureTrendsAiPicks'
 import { TRENDS } from './futureTrends'
-import { ADAS_EXTRA_LEVELS, ADAS_EXTRA_PICKS, AI_EXTRA_LEVELS, AI_EXTRA_PICKS, SECTOR_PICKS, TREND_METRICS, US_PICKS } from './futureTrendsSectorPicks'
+import { SECTOR_PICKS, TREND_METRICS, US_PICKS } from './futureTrendsSectorPicks'
 
 export type PoolStatus = '可现在投资' | '接近买点' | '股价偏高' | '估值待认证' | '基本面待验证'
 export const POOL_STATUS_ORDER: PoolStatus[] = ['可现在投资', '接近买点', '股价偏高', '估值待认证', '基本面待验证']
@@ -76,8 +76,8 @@ function certaintyScore(pick: AiPick, level?: AiLevel): number {
 function build(): PoolItem[] {
   const trendName = Object.fromEntries(TRENDS.map(t => [t.id, t.name.replace(/（.*?）/, '')]))
   const sources: { trend: string; market: PoolItem['market']; picks: AiPick[]; levels: AiLevel[] }[] = [
-    { trend: 'ai', market: '中国', picks: [...AI_PICKS, ...AI_EXTRA_PICKS], levels: [...AI_LEVELS, ...AI_EXTRA_LEVELS] },
-    { trend: 'adas', market: '中国', picks: [...ADAS_PICKS, ...ADAS_EXTRA_PICKS], levels: [...ADAS_LEVELS, ...ADAS_EXTRA_LEVELS] },
+    { trend: 'ai', market: '中国', picks: AI_PICKS, levels: AI_LEVELS },
+    { trend: 'adas', market: '中国', picks: ADAS_PICKS, levels: ADAS_LEVELS },
     ...Object.entries(SECTOR_PICKS).map(([trend, s]) => ({ trend, market: '中国' as const, picks: s.picks, levels: s.levels })),
     ...Object.entries(US_PICKS).map(([trend, s]) => ({ trend, market: '海外' as const, picks: s.picks, levels: s.levels })),
   ]

@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ADAS_LEVELS, ADAS_PICKS, ADAS_PICKS_ASOF } from './futureTrendsAdasPicks'
-import { AI_LEVELS, AI_PICKS, AI_PICKS_ASOF } from './futureTrendsAiPicks'
+import { ADAS_LEVELS, ADAS_PICKS, ADAS_PICKS_ASOF, ADAS_SUMMARY } from './futureTrendsAdasPicks'
+import { AI_LEVELS, AI_PICKS, AI_PICKS_ASOF, AI_PICKS_SUMMARY } from './futureTrendsAiPicks'
 import type { AiLevel, AiPick } from './futureTrendsAiPicks'
 import {
-  ADAS_EXTRA_PICKS, AI_EXTRA_PICKS, NOTE_OVERRIDE_CODES, NOTE_OVERRIDES_ASOF, SECTOR_PICKS, SECTOR_PICKS_ASOF, US_PICKS, US_PICKS_ASOF,
+  NOTE_OVERRIDE_CODES, NOTE_OVERRIDES_ASOF, SECTOR_PICKS, SECTOR_PICKS_ASOF, US_PICKS, US_PICKS_ASOF,
 } from './futureTrendsSectorPicks'
 import type { SectorPicks } from './futureTrendsSectorPicks'
 
@@ -119,7 +119,7 @@ describe('行情日常量与数据一致', () => {
     const groups: [string, AiPick[]][] = [
       ...Object.entries(SECTOR_PICKS).map(([k, v]) => [`cn:${k}`, v.picks] as [string, AiPick[]]),
       ...Object.entries(US_PICKS).map(([k, v]) => [`us:${k}`, v.picks] as [string, AiPick[]]),
-      ['ai', [...AI_PICKS, ...AI_EXTRA_PICKS]], ['adas', [...ADAS_PICKS, ...ADAS_EXTRA_PICKS]],
+      ['ai', AI_PICKS], ['adas', ADAS_PICKS],
     ]
     const md = SECTOR_PICKS_ASOF.slice(5)
     let tagged = 0
@@ -134,9 +134,112 @@ describe('行情日常量与数据一致', () => {
     expect(tagged).toBeGreaterThan(200)
   })
 
-  it('智能驾驶旧情景公司的距买点按新价重算', () => {
-    // 亚太股份 12-04 收盘 8.14 元，旧 2:1 价 8.0 元
+  it('智能驾驶库内三情景公司的距买点按新价重算', () => {
+    // 亚太股份 12-04 收盘 8.14 元，库内 2:1 价 8.0 元
     expect(ADAS_PICKS.find(p => p.code === '002284')?.price).toBe('8.14')
     expect(ADAS_LEVELS.find(l => l.code === '002284')?.gap).toBe('现价附近')
+  })
+})
+
+/** 智能驾驶里沿用公司研究库三情景的五家：情景本身仍是库内 09-30 研究口径（库未重估），说明里要写清楚并附程序化对照 */
+const LIBRARY_CODES = ['002594 / 1211.HK', '300496', '600699', '603197', '002284']
+const isNote = (p: AiPick): boolean => NOTE_OVERRIDE_CODES.includes(p.code)
+const STALE = /09-30|旧情景|(?<!\d)H1 营收|单季营收|分位/
+
+describe('AI、智能驾驶排序按前三季度财报与同一程序化模型重建', () => {
+  it('程序化建模的公司不残留 09-30 旧情景、H1 增速与区间分位', () => {
+    const groups: [string, AiPick[], AiLevel[]][] = [['ai', AI_PICKS, AI_LEVELS], ['adas', ADAS_PICKS, ADAS_LEVELS]]
+    for (const [id, picks, levels] of groups) {
+      const modelled = picks.filter(p => !isNote(p) && !LIBRARY_CODES.includes(p.code) && p.price !== '未取')
+      expect(modelled.length, id).toBeGreaterThan(14)
+      for (const p of modelled) {
+        const level = levels.find(l => l.code === p.code)
+        for (const text of [p.note, p.risk, p.upDown, p.ratio, level?.buy ?? '', level?.trigger ?? '']) {
+          expect(text, `${id} ${p.name}`).not.toMatch(STALE)
+        }
+        // 说明里是本次财报句：A 股为 2026 前三季度，港股、中概为最近一期
+        expect(p.note, `${id} ${p.name}`).toMatch(/2026 前三季度|2026H1|2026Q3|截至 2026-09/)
+        expect(p.growthRate, `${id} ${p.name}`).toBeDefined()
+      }
+    }
+  })
+
+  it('工业富联、浪潮信息、胜宏科技按新情景重估，不再是旧情景失效或旧情景 7:1', () => {
+    const get = (code: string): AiPick => {
+      const p = AI_PICKS.find(x => x.code === code)
+      if (!p) throw new Error(code)
+      return p
+    }
+    for (const code of ['601138', '000977', '300476']) {
+      expect(get(code).ratio, code).toMatch(/^\d+\.\d{2}:1$/)
+      expect(get(code).upDown, code).not.toContain('旧')
+    }
+    expect(get('601138').tier).toBe('条件关注') // 赔率 ≥ 2:1
+    expect(Number(get('300476').ratio.split(':')[0])).toBeLessThan(2)
+    expect(AI_LEVELS.find(l => l.code === '601138')?.buy).toMatch(/^≤\d/)
+  })
+
+  it('库内三情景的五家写明来源与程序化对照', () => {
+    for (const code of LIBRARY_CODES) {
+      const p = ADAS_PICKS.find(x => x.code === code)
+      expect(p?.note, code).toContain('库内三情景')
+      expect(p?.note, code).toContain('程序化模型对照')
+    }
+  })
+
+  it('智能驾驶研究笔记的公司（含新增的 Momenta）按笔记评级与门槛', () => {
+    const rows: Expect[] = [
+      ['603596', '条件关注', '≤16.8 元'],
+      ['HSAI', '条件关注', '≤US$12.3'],
+      ['2498.HK', '回避', '≤HK$7'],
+      ['9868.HK / XPEV', '观察', '≤US$7'],
+      ['6880.HK', '观察', '≤HK$168'],
+      ['688326', '回避', '≤38 元'],
+      ['PONY', '高风险观察', '≤US$2.8'],
+    ]
+    for (const [code, tier, zone] of rows) {
+      const p = ADAS_PICKS.find(x => x.code === code)
+      expect(p?.tier, code).toBe(tier)
+      expect(p?.note, code).toContain('智能驾驶研究笔记')
+      expect(ADAS_LEVELS.find(l => l.code === code)?.buy, code).toContain(zone)
+      expect(NOTE_OVERRIDE_CODES, code).toContain(code)
+    }
+    expect(ADAS_PICKS.find(p => p.code === '9888.HK / BIDU')?.ratio).toBe('不估值')
+    // 速腾的智能驾驶笔记评级只套在智能驾驶组，机器人组仍是程序化结果
+    expect(find(SECTOR_PICKS.robot, '2498.HK').pick.tier).not.toBe('回避')
+  })
+
+  it('汇总不再引用 09-30 快照或旧情景', () => {
+    for (const text of [...Object.values(AI_PICKS_SUMMARY), ...Object.values(ADAS_SUMMARY)]) {
+      expect(text).not.toMatch(/旧情景失效|旧情景赔率|09-30 快照|旧情景的公司里/)
+    }
+    expect(AI_PICKS_SUMMARY.buy).toContain('工业富联')
+  })
+})
+
+describe('机器人概念股按 2026-12-06 智能机器人研究笔记评为回避', () => {
+  it('笔记点名的 8 家都是回避、不估值、不设买入价', () => {
+    const codes = ['603728', '003021', '603009', '603667', '300580', '002747', '688585', '002896']
+    for (const code of codes) {
+      const { pick, level } = find(SECTOR_PICKS.robot, code)
+      expect(pick.tier, code).toBe('回避')
+      expect(pick.ratio, code).toBe('不估值')
+      expect(pick.note, code).toContain('智能机器人研究笔记')
+      expect(level.buy, code).toContain('不设买入价')
+      expect(NOTE_OVERRIDE_CODES, code).toContain(code)
+    }
+  })
+})
+
+describe('海外 AI 应用组', () => {
+  it('生成文件里有 aiapp 组：12 家、四段汇总与页脚', () => {
+    const g = US_PICKS.aiapp
+    expect(g).toBeDefined()
+    expect(g.title).toBe('AI 应用')
+    expect(g.picks).toHaveLength(12)
+    expect(g.summary.map(s => s.label)).toEqual(['适合买', '有壁垒', '增长空间', '回避'])
+    expect(g.footer).toContain(US_PICKS_ASOF)
+    expect(find(g, 'GOOGL').pick.ratio).toBe('2.33:1')
+    expect(g.summary[0].text).toContain('2.33')
   })
 })
