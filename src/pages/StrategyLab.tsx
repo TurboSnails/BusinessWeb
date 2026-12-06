@@ -89,6 +89,8 @@ import DivergentRotationStudy from '../features/strategy-lab/DivergentRotationSt
 import DivergentLateCycleStudy from '../features/strategy-lab/DivergentLateCycleStudy'
 import DivergentTrendStudy from '../features/strategy-lab/DivergentTrendStudy'
 import TrioNav from '../features/combined-strategy/TrioNav'
+import { labCardObjectives } from '../features/strategy-lab/data/lab-card-objective'
+import { OBJ_STATUS_LABEL, pp } from '../features/strategy-lab/data/objective-rescore'
 import { LAB_STUDIES as labStudies, TAB_LABEL, TAB_ORDER, type LabStudy as LabStudyData, type LabTab, type Status, type StudyTab } from './StrategyLab.data'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
@@ -248,6 +250,26 @@ const MERGED: Record<string, string> = {
   'lab-gsr-vix-event': 'lab-gsr-silver-forward',
   'lab-gsr-half-silver': 'lab-gsr-silver-forward',
 }
+/** 按新目标（2026-12-06 复算）：有可打分候选的卡片 → 最好的候选与候选数 */
+export const CARD_OBJECTIVE = labCardObjectives(MERGED)
+
+/** 卡片上的「按新目标」小标：只给有可打分候选的研究；原来的状态标签不变 */
+function ObjChip({ id }: { id: string }): JSX.Element | null {
+  const o = CARD_OBJECTIVE.get(id)
+  if (!o) return null
+  const c = o.best
+  return (
+    <span
+      className="lab-obj"
+      data-obj={c.status}
+      data-testid={`lab-obj-${id}`}
+      title={`按新目标复算（只是描述，不改原结论）：${o.total > 1 ? `最好的 ${c.key}，` : ''}对${c.hold.label} Δ年化 ${pp(c.dR)}、Δ回撤 ${pp(c.dD)} 个百分点`}
+    >
+      按新目标 {OBJ_STATUS_LABEL[c.status]}{o.total > 1 ? ` · ${o.total} 个候选` : ''}
+    </span>
+  )
+}
+
 const studyTab = (id: string): LabTab | null => (id === 'lab-v01' ? 'overview' : LAB_STUDIES.find(s => s.id === (MERGED[id] ?? id))?.tab ?? null)
 const groupLabel = (s: LabStudy): string => LAB_GROUPS[s.tab].find(g => g.id === s.group)?.label ?? ''
 
@@ -284,6 +306,7 @@ function StudyCard({ study, onOpen }: { study: LabStudy; onOpen(): void }): JSX.
       <button type="button" className="lab-rcard__btn" onClick={onOpen} data-testid={`lab-card-${study.id}`}>
         <span className="lab-rcard__meta">
           <span className="lab-pill" data-status={study.status}>{study.statusText}</span>
+          <ObjChip id={study.id} />
           <span className="lab-rcard__date">{study.date}</span>
           <span className="lab-rcard__tab">{TAB_LABEL[study.tab]} · {groupLabel(study)}</span>
         </span>
@@ -412,6 +435,7 @@ export default function StrategyLab(): JSX.Element {
                       <button key={s.id} type="button" className="lab-jump__btn" onClick={() => go(tab, s.id)}>
                         <span className="lab-pill" data-status={s.status}>{s.statusText}</span>{' '}
                         {s.title}
+                        {CARD_OBJECTIVE.has(s.id) ? <>{' '}<ObjChip id={s.id} /></> : null}
                       </button>
                     ))}
                   </div>
