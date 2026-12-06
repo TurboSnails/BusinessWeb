@@ -709,5 +709,132 @@
   },
   "replicationMaxAbsDiff": 4.848873526031028e-07,
   "replicationRows": 9
+ },
+ "exploreDce": {
+  "full": {
+   "C2": {
+    "cagr": 5.94,
+    "mdd": -27.44,
+    "sharpe": 0.25,
+    "from2015": 5.4,
+    "from2023": 3.09
+   },
+   "B": {
+    "cagr": 4.65,
+    "mdd": -28.05,
+    "sharpe": 0.17,
+    "from2015": 4.25,
+    "from2023": 3.04
+   }
+  },
+  "orig": {
+   "C2": {
+    "cagr": 5.86,
+    "mdd": -27.44,
+    "sharpe": 0.25,
+    "from2015": 5.3,
+    "from2023": 3.65
+   },
+   "B": {
+    "cagr": 4.65,
+    "mdd": -28.05,
+    "sharpe": 0.17,
+    "from2015": 4.25,
+    "from2023": 3.04
+   }
+  },
+  "r5New": 1.071,
+  "r5Old": 0.998,
+  "failedNew": [],
+  "reading": "历史通过",
+  "gatesNew": [
+   {
+    "id": "O1",
+    "label": "年化比对照多 1 个百分点",
+    "pass": true,
+    "text": "差 +1.29"
+   },
+   {
+    "id": "O2",
+    "label": "最大回撤不比对照深超过 3 个百分点",
+    "pass": true,
+    "text": "差 +0.61"
+   },
+   {
+    "id": "O3",
+    "label": "夏普不低于对照",
+    "pass": true,
+    "text": "差 +0.08"
+   },
+   {
+    "id": "R1",
+    "label": "前后两半各自都多赚、回撤差在 6 以内",
+    "pass": true,
+    "text": "前半 年化差 +2.09、回撤差 +0.61；后半 年化差 +0.50、回撤差 -1.77"
+   },
+   {
+    "id": "R2",
+    "label": "信号晚一个月仍过 O1、O2",
+    "pass": true,
+    "text": "年化差 +1.238、回撤差 +0.39"
+   },
+   {
+    "id": "R3",
+    "label": "随机安慰剂（Holm 校正后 p ≤ 0.10）",
+    "pass": true,
+    "text": "p 0.002"
+   },
+   {
+    "id": "R4",
+    "label": "去掉最好的一年仍多赚",
+    "pass": true,
+    "text": "去掉 2017 年后年化差 +1.04"
+   },
+   {
+    "id": "R5",
+    "label": "成本翻倍仍过 O1、O2",
+    "pass": true,
+    "text": "年化差 +1.071、回撤差 +0.47"
+   },
+   {
+    "id": "R6",
+    "label": "近期段（2015 年起）仍多赚、回撤差在 6 以内",
+    "pass": true,
+    "text": "年化差 +1.150、回撤差 +0.61"
+   }
+  ],
+  "win": {
+   "start": "2019-07",
+   "withDce": {
+    "C2": {
+     "cagr": 4.15,
+     "mdd": -25.32
+    },
+    "B": {
+     "cagr": 3.73,
+     "mdd": -23.55
+    }
+   },
+   "orig": {
+    "C2": {
+     "cagr": 3.99,
+     "mdd": -27.29
+    },
+    "B": {
+     "cagr": 3.73,
+     "mdd": -23.55
+    }
+   }
+  },
+  "nMedian": {
+   "orig": 36.0,
+   "withDce": 55.0
+  },
+  "legFrom2023": {
+   "withDce": 3.73,
+   "orig": 5.63
+  },
+  "replicationMaxAbsDiff": 2.5928289559828954e-07,
+  "replicationRows": 6
  }
 }

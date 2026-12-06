@@ -66,6 +66,17 @@ describe('研究中 · L-137 A 股选股 / 转债 / 另类防守资产前沿复�
     expect(data.rerunCp.replicationMaxAbsDiff).toBeLessThan(1e-4)
     expect(screen.getByTestId('lab-cn-select-frontier-rerun-why').textContent).toContain(pct(data.rerunCp.x4.cagr))
   })
+  it('C2 补大商所（探索）：门槛读数来自 explore-dce.json，页面写明不能采用', () => {
+    render(<CnSelectFrontierStudy />)
+    expect(within(screen.getByTestId('lab-cn-select-frontier-dce')).getAllByRole('row').slice(1)).toHaveLength(3)
+    expect(data.exploreDce.r5New).toBeGreaterThan(1)
+    expect(data.exploreDce.r5Old).toBeLessThan(1)
+    expect(data.verdict.C2).toBe('部分成立（历史）')
+    const why = screen.getByTestId('lab-cn-select-frontier-dce-why').textContent ?? ''
+    expect(why).toContain('探索，不能采用')
+    expect(why).toContain(data.exploreDce.r5New.toFixed(3))
+    expect(data.exploreDce.replicationMaxAbsDiff).toBeLessThan(1e-4)
+  })
 })
 
 function card(): string {

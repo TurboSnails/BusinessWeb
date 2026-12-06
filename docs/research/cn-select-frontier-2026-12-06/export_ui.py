@@ -1,6 +1,8 @@
 """L-137 页面数据导出：results.json + replication.json → src/features/strategy-lab/data/cn-select-frontier.json。
 第二实现不一致时拒绝导出。"""
 import json
+
+import numpy as np
 import pathlib
 import sys
 
@@ -132,6 +134,24 @@ if _rr.exists():
         "gatesNew": gate_rows(rr["C1"]["gates"], "2 个百分点", "2020 年起"),
         "x4": {"cagr": r2(rr["x4Check"]["cagr"]), "mdd": r2(rr["x4Check"]["mdd"])},
         "replicationMaxAbsDiff": rp["maxAbsDiff"], "replicationRows": len(rp["rows"]),
+    }
+# CLARIFY-4：C2 补大商所（新浪，2019-07 起，结算价用收盘价）探索
+_ed = HERE / "explore-dce.json"
+if _ed.exists():
+    ed = json.loads(_ed.read_text())
+    rd = json.loads((HERE / "replication-dce.json").read_text())
+    def _s(x):
+        return {"cagr": r2(x["cagr"]), "mdd": r2(x["mdd"]), "sharpe": r2(x["sharpe"]), "from2015": r2(x["from2015"]), "from2023": r2(x["from2023"])}
+    w = ed["window2019"]
+    out["exploreDce"] = {
+        "full": {k: _s(ed["full"]["stats"][k]) for k in ("C2", "B")}, "orig": {k: _s(ed["original"]["stats"][k]) for k in ("C2", "B")},
+        "r5New": r3(ed["full"]["gates"]["R5"]["cagrDiff"]), "r5Old": r3(res["C2"]["gates"]["R5"]["cagrDiff"]),
+        "failedNew": ed["full"]["failed"], "reading": ed["full"]["reading"], "gatesNew": gate_rows(ed["full"]["gates"], "1 个百分点", "2015 年起"),
+        "win": {"start": w["start"], "withDce": {k: {"cagr": r2(w["withDce"][k]["cagr"]), "mdd": r2(w["withDce"][k]["mdd"])} for k in ("C2", "B")},
+                "orig": {k: {"cagr": r2(w["original"][k]["cagr"]), "mdd": r2(w["original"][k]["mdd"])} for k in ("C2", "B")}},
+        "nMedian": {"orig": float(np.median(ed["nVarieties"]["original"])), "withDce": float(np.median(ed["nVarieties"]["withDce"]))},
+        "legFrom2023": {"withDce": r2(ed["legStats"]["withDce"]["from2023"]), "orig": r2(ed["legStats"]["original"]["from2023"])},
+        "replicationMaxAbsDiff": rd["maxAbsDiff"], "replicationRows": len(rd["rows"]),
     }
 dst = ROOT / "src/features/strategy-lab/data/cn-select-frontier.json"
 dst.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")

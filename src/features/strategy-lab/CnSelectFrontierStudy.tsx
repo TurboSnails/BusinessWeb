@@ -179,6 +179,45 @@ export default function CnSelectFrontierStudy(): JSX.Element {
         沪深 300 最差的 12 个月里它平均 {pct(data.fut.worst.leg)}、国债 {pct(data.fut.worst.bond)}。注意：这段时间沪深 300 全收益只有 {pct(H3.cagr)} / 年，C2、股债、股票加现金三种组合的回撤都在 {pct(C2.mdd)} 到 {pct(fu('K').mdd)} 之间，C2 的好处主要是多赚，不是少跌。
       </p>
 
+      <h4 className="ss-h3" id="lab-cn-select-frontier-dce-title">C2 补大商所品种（2026-12-06 探索，CLARIFY-4）</h4>
+      <p className="ss-p">
+        大商所官网拒绝程序访问，只能用新浪的逐合约日线补：新浪只有约 2018 年中以后上市的合约，也没有结算价，所以只从 {data.exploreDce.win.start} 起加入铁矿石、豆粕、焦炭、塑料等大商所品种，贴水用收盘价算。
+        每月可选品种中位数从 {data.exploreDce.nMedian.orig.toFixed(0)} 个变成 {data.exploreDce.nMedian.withDce.toFixed(0)} 个。规则、门槛、种子都不改。
+      </p>
+      <TableWrap label="C2 补大商所前后">
+        <table className="cs-table" data-testid="lab-cn-select-frontier-dce">
+          <thead>
+            <tr>
+              <th scope="col">写法</th>
+              <th scope="col" className="num">年化</th>
+              <th scope="col" className="num">最大回撤</th>
+              <th scope="col" className="num">夏普</th>
+              <th scope="col" className="num">2015 年起年化</th>
+              <th scope="col" className="num">2023 年起年化</th>
+            </tr>
+          </thead>
+          <tbody>
+            {([['C2 补大商所', data.exploreDce.full.C2], ['C2 原数字', data.exploreDce.orig.C2], ['70/30 股债（对照）', data.exploreDce.full.B]] as const).map(([label, r]) => (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                <td className="num">{pct(r.cagr)}</td>
+                <td className="num">{pct(r.mdd)}</td>
+                <td className="num">{r.sharpe.toFixed(2)}</td>
+                <td className="num">{pct(r.from2015)}</td>
+                <td className="num">{pct(r.from2023)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </TableWrap>
+      <p className="ss-p" data-testid="lab-cn-select-frontier-dce-why">
+        补上以后，原来唯一没过的「成本翻倍」从多赚 {data.exploreDce.r5Old.toFixed(3)} 个百分点变成 {data.exploreDce.r5New.toFixed(3)}（门槛 1），九条门槛读数全过。
+        但这只是<strong>探索，不能采用</strong>：跨过门槛只多了零点零几个百分点，数据只覆盖 {data.exploreDce.win.start} 以后、贴水口径和其他交易所不同，而且是看过「只差一点」之后才补的数据。
+        {data.exploreDce.win.start} 起同窗口，补大商所 {pct(data.exploreDce.win.withDce.C2.cagr)} / {pct(data.exploreDce.win.withDce.C2.mdd)}，原 C2 {pct(data.exploreDce.win.orig.C2.cagr)} / {pct(data.exploreDce.win.orig.C2.mdd)}，70/30 股债 {pct(data.exploreDce.win.withDce.B.cagr)} / {pct(data.exploreDce.win.withDce.B.mdd)}；
+        2023 年起期货腿年化反而从 {pct(data.exploreDce.legFrom2023.orig)} 降到 {pct(data.exploreDce.legFrom2023.withDce)}，近两年优势几乎没了。C2 的等级不变（部分成立（历史））。正式重测要等大商所官网 2010 年起含结算价的年度历史行情。
+        第二实现 {data.exploreDce.replicationRows} 个关键数字最大差 {data.exploreDce.replicationMaxAbsDiff.toExponential(1)}。
+      </p>
+
       <h4 className="ss-h3">逐条门槛</h4>
       <TableWrap label="逐条门槛">
         <table className="cs-table" data-testid="lab-cn-select-frontier-gates">

@@ -1,0 +1,9 @@
+{
+ "source": "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20x=/InnerFuturesNewService.getDailyKLine?symbol=<合约>",
+ "fetched_at": "2026-12-06T03:07:12+00:00",
+ "contracts": 1842,
+ "dates": 218,
+ "firstDate": "2017-11-29",
+ "note": "新浪只保留约 2018 年中以后上市的合约；无结算价，settle = 收盘价",
+ "sha256": "631f847a706c883c44700552443f39031ed842e6484546d9e6d358ea3bda1633"
+}

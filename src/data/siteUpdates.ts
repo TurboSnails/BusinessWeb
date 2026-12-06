@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'lab-cn-select-frontier-dce-2026-12-06',
+    date: '2026-12-06',
+    title: '商品贴水腿补上大商所品种（探索）：门槛读数刚好全过，但不能据此采用',
+    description: '大商所官网拒绝程序访问，改用新浪逐合约日线从 2019-07 起补上铁矿石、豆粕、焦炭等品种（无结算价，贴水用收盘价）。补上后原来唯一没过的「成本翻倍」从多赚 0.998 变成 1.071 个百分点（门槛 1），九条门槛读数全过；但只多了零点零几、数据只有 2019 年以后且口径不同、又是看过「只差一点」后才补的，只算探索，等级不变。2023 年起期货腿优势几乎消失。正式重测要等大商所官网年度历史行情（L-137 CLARIFY-4）。',
+    href: '/invest/strategy-lab?tab=cn#lab-cn-select-frontier-dce-title',
+  },
+  {
     id: 'lab-cn-select-frontier-rerun-2026-12-06',
     date: '2026-12-06',
     title: '转债「按模型价挑」修正转股价数据后重算：多赚更多，但回撤更深，仍不通过',
