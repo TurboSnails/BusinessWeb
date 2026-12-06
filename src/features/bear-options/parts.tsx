@@ -136,9 +136,9 @@ export function ScenarioSwitch(): JSX.Element {
       <p className="bo-switch__path">{s.path}。看的是<strong>{s.metric}</strong>{s.id === 's3' ? '，越短越好' : ''}。</p>
       <ul className="bo-bars" aria-label={`${s.name} 各方案结果`}>
         {rows.map(r => (
-          <li key={r.k} className={`bo-bar${r.k === best.k ? ' bo-bar--best' : ''}${r.k === 'stock' ? ' bo-bar--ref' : ''}`} data-testid={`bo-bar-${r.k}`}>
-            <span className="bo-bar__name">{PLAN_NAME[r.k]}{r.k === best.k && <span className="bo-bar__tag">这次赢了</span>}</span>
-            <Bar pct={Math.max(3, (Math.abs(r.v) / max) * 100)} className={`bo-bar__fill${r.v < 0 ? ' bo-bar__fill--neg' : ''}`} />
+          <li key={r.k} data-plan={r.k} className={`bo-bar${r.k === best.k ? ' bo-bar--best' : ''}${r.k === 'stock' ? ' bo-bar--ref' : ''}`} data-testid={`bo-bar-${r.k}`}>
+            <span className="bo-bar__name"><span className="bo-bar__label"><span className="bo-dot" aria-hidden="true" />{PLAN_NAME[r.k]}</span>{r.k === best.k && <span className="bo-bar__tag">这次赢了</span>}</span>
+            <Bar pct={Math.max(3, (Math.abs(r.v) / max) * 100)} className="bo-bar__fill" />
             <span className="bo-bar__val">{signed(r.v)}</span>
           </li>
         ))}
@@ -154,9 +154,9 @@ export function ExposureBars(): JSX.Element {
   return (
     <ul className="bo-bars bo-bars--exp" aria-label="开仓时实际拿了多少股票" data-testid="bo-exposure">
       {EXPOSURE.map(e => (
-        <li key={e.id} className={`bo-bar${e.id === 'stock' ? ' bo-bar--ref' : ''}`}>
-          <span className="bo-bar__name">{PLAN_NAME[e.id]}</span>
-          <Bar pct={e.pct} className="bo-bar__fill bo-bar__fill--exp" />
+        <li key={e.id} data-plan={e.id} className={`bo-bar${e.id === 'stock' ? ' bo-bar--ref' : ''}`}>
+          <span className="bo-bar__name"><span className="bo-bar__label"><span className="bo-dot" aria-hidden="true" />{PLAN_NAME[e.id]}</span></span>
+          <Bar pct={e.pct} className="bo-bar__fill" />
           <span className="bo-bar__val">约 {e.pct}%<span className="bo-bar__sub">{e.note}</span></span>
         </li>
       ))}

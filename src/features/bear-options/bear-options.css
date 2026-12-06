@@ -1,5 +1,9 @@
 /* 熊市期权策略对比（2026-12-07）：只用全站颜色变量，深色模式随 index.css 切换 */
-.bo-page { --bo-line: var(--border-subtle); --bo-card: var(--bg-card); }
+.bo-page {
+  --bo-line: var(--border-subtle); --bo-card: var(--bg-card);
+  /* 四套方案各一个固定颜色（已用 dataviz 校验：色弱与正常视力分辨都过；青绿对卡片 2.75:1，靠名字与数字文字补足） */
+  --bo-dca: #2A6CB8; --bo-csp: #C4861A; --bo-leaps: #A8456F; --bo-pmcc: #2BAE86; --bo-stock: #A39E91;
+}
 
 .bo-head { margin: 8px 0 28px; max-width: 52em; }
 .bo-kicker { margin: 0 0 6px; font-size: 0.8rem; color: var(--text-tertiary); }
@@ -18,14 +22,17 @@
 .bo-plans, .bo-phases { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 .bo-sizes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .bo-card { padding: 14px 16px; border: 1px solid var(--bo-line); border-radius: 10px; background: var(--bo-card); }
-.bo-card[data-plan='dca'] { border-top: 3px solid var(--system-teal); }
-.bo-card[data-plan='csp'] { border-top: 3px solid var(--system-yellow); }
-.bo-card[data-plan='leaps'] { border-top: 3px solid var(--system-purple); }
-.bo-card[data-plan='pmcc'] { border-top: 3px solid var(--accent); }
+.bo-card[data-plan] { border-top: 4px solid var(--bo-c); }
+[data-plan='dca'] { --bo-c: var(--bo-dca); }
+[data-plan='csp'] { --bo-c: var(--bo-csp); }
+[data-plan='leaps'] { --bo-c: var(--bo-leaps); }
+[data-plan='pmcc'] { --bo-c: var(--bo-pmcc); }
+[data-plan='stock'] { --bo-c: var(--bo-stock); }
+.bo-dot { display: inline-block; flex: none; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--bo-c, var(--bo-stock)); vertical-align: 0.05em; }
 .bo-card__no { margin: 0; font-size: 0.75rem; color: var(--text-tertiary); }
 .bo-card__name { margin: 2px 0 8px; font-size: 1rem; color: var(--text-primary); }
 .bo-card__list { margin: 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.65; color: var(--text-primary); }
-.bo-card__exp { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--bo-line); font-size: 0.82rem; color: var(--accent-ink); }
+.bo-card__exp { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--bo-c, var(--bo-stock)) 9%, transparent); font-size: 0.82rem; color: var(--text-primary); }
 .bo-card__exp span { color: var(--text-tertiary); }
 
 .bo-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
@@ -35,7 +42,7 @@
 .bo-th-sub { display: block; font-size: 0.74rem; font-weight: 400; color: var(--text-tertiary); white-space: normal; }
 .bo-table tbody th { font-weight: 500; color: var(--text-primary); white-space: nowrap; }
 .bo-row--ref th, .bo-row--ref td { color: var(--text-tertiary); font-style: italic; }
-.bo-best { color: var(--accent-ink); font-weight: 700; background: var(--accent-soft); }
+.bo-best { color: var(--text-primary); font-weight: 700; background: color-mix(in srgb, var(--bo-c, var(--accent)) 12%, transparent); box-shadow: inset 3px 0 0 var(--bo-c, var(--accent)); }
 .bo-rank { display: block; font-size: 0.72rem; font-weight: 400; color: var(--text-tertiary); }
 
 .bo-scenarios { margin-top: 16px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -99,7 +106,7 @@
 .bo-answer__empty { color: var(--text-tertiary) !important; margin: 0 !important; }
 .bo-answer__who { margin: 0 0 2px !important; font-size: 0.78rem !important; font-weight: 600; color: var(--accent-ink) !important; letter-spacing: 0.02em; }
 .bo-answer__who--watch { margin-top: 10px !important; color: var(--warm-ink) !important; }
-.bo-answer__watch { padding-left: 10px; border-left: 3px solid var(--accent-warm); }
+.bo-answer__watch { padding: 8px 12px; border-left: 3px solid var(--accent-warm); background: var(--accent-warm-soft); border-radius: 0 8px 8px 0; }
 .bo-answer__size { margin-top: 12px !important; padding-top: 10px; border-top: 1px dashed var(--bo-line); }
 .bo-textbtn { padding: 0; border: 0; background: none; font: inherit; font-size: 0.85rem; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; min-height: 32px; }
 
@@ -109,25 +116,26 @@
   min-height: 40px; padding: 6px 14px; border: 1px solid var(--bo-line); border-radius: 999px;
   background: transparent; color: var(--text-primary); font: inherit; font-size: 0.88rem; cursor: pointer;
 }
-.bo-seg__btn[aria-pressed='true'] { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--bg-card); font-weight: 600; }
+.bo-seg__btn[aria-pressed='true'] { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-card); font-weight: 600; }
 .bo-seg__btn:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 .bo-switch__path { margin: 0 0 12px; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; }
-.bo-switch__why { margin: 12px 0 0; font-size: 0.93rem; line-height: 1.75; color: var(--text-primary); }
+.bo-switch__why { margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--bg-primary); font-size: 0.93rem; line-height: 1.75; color: var(--text-primary); }
 
 .bo-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.bo-bar { display: grid; grid-template-columns: minmax(120px, 11em) 1fr 6.5em; gap: 10px; align-items: center; font-size: 0.88rem; }
+.bo-bar { display: grid; grid-template-columns: minmax(140px, 14em) 1fr 6.5em; gap: 10px; align-items: center; font-size: 0.88rem; }
 .bo-bar__name { color: var(--text-primary); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.bo-bar__tag { padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 0.72rem; font-weight: 600; }
+.bo-bar__tag { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--bo-c); background: color-mix(in srgb, var(--bo-c) 12%, transparent); color: var(--text-primary); font-size: 0.72rem; font-weight: 600; }
+.bo-bar--best .bo-bar__name { font-weight: 600; }
 .bo-bar__track { display: block; width: 100%; height: 12px; border-radius: 999px; background: var(--system-gray6); overflow: hidden; }
-.bo-bar__fill { fill: var(--system-gray2); }
-.bo-bar--best .bo-bar__fill { fill: var(--accent); }
-.bo-bar__fill--neg { fill: var(--accent-warm); opacity: 0.55; }
-.bo-bar--best .bo-bar__fill--neg { opacity: 1; }
-.bo-bar__fill--exp { fill: var(--system-teal); }
+.bo-bar__fill { fill: var(--bo-c, var(--bo-stock)); opacity: 0.5; transition: opacity 0.2s; }
+.bo-bar--best .bo-bar__fill { opacity: 1; }
+.bo-bar--ref .bo-bar__fill { opacity: 0.45; }
+.bo-bars--exp .bo-bar__fill { opacity: 0.9; }
 .bo-bar--ref .bo-bar__name, .bo-bar--ref .bo-bar__val { color: var(--text-tertiary); font-style: italic; }
 .bo-bar__val { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-primary); }
 .bo-bar__sub { display: block; font-size: 0.72rem; color: var(--text-tertiary); font-style: normal; }
-.bo-bars--exp .bo-bar { grid-template-columns: minmax(120px, 11em) 1fr 11em; }
+.bo-bars--exp .bo-bar { grid-template-columns: minmax(140px, 14em) 1fr 11em; }
+.bo-bar__label { white-space: nowrap; }
 @media (max-width: 640px) {
   .bo-bar, .bo-bars--exp .bo-bar { grid-template-columns: 1fr auto; grid-template-areas: 'name val' 'track track'; row-gap: 4px; }
   .bo-bar__name { grid-area: name; }

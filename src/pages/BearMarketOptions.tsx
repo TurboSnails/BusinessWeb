@@ -44,7 +44,7 @@ export default function BearMarketOptions(): JSX.Element {
           {PLANS.map((p, i) => (
             <li key={p.id} className="bo-card" data-plan={p.id} data-testid={`bo-plan-${p.id}`}>
               <p className="bo-card__no">方案{'一二三四'[i]}</p>
-              <h3 className="bo-card__name">{p.name}</h3>
+              <h3 className="bo-card__name"><span className="bo-dot" aria-hidden="true" />{p.name}</h3>
               <ul className="bo-card__list">{p.how.map(h => <li key={h}><Rich text={h} /></li>)}</ul>
               <p className="bo-card__exp"><span>开仓时约等于持有：</span>{p.exposure}</p>
             </li>
@@ -68,8 +68,8 @@ export default function BearMarketOptions(): JSX.Element {
               </thead>
               <tbody>
                 {ROW_ORDER.map(id => (
-                  <tr key={id} className={id === 'stock' ? 'bo-row--ref' : undefined}>
-                    <th scope="row">{PLAN_NAME[id]}</th>
+                  <tr key={id} data-plan={id} className={id === 'stock' ? 'bo-row--ref' : undefined}>
+                    <th scope="row"><span className="bo-dot" aria-hidden="true" />{PLAN_NAME[id]}</th>
                     {SCENARIOS.map(s => {
                       const r = rankOf(s, id)
                       return (
