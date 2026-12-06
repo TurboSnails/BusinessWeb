@@ -1,5 +1,5 @@
 """海外公司综合排序：同一程序化倍数模型，数据为 yfinance（最近季同比、TTM PE）。在工作目录读 cos_us.json、us.json，写 gen_us.json。"""
-import json, os, re, statistics
+import collections, datetime, json, os, re, statistics
 from qual_us import QU
 
 W = os.getcwd()
@@ -13,6 +13,15 @@ def pct(x):
     return '—' if x is None else f'{x * 100:+.0f}%'
 def money(cur, v):
     return f"{CUR.get(cur, cur + ' ')}{v:,.2f}" if v < 1000 else f"{CUR.get(cur, cur + ' ')}{v:,.0f}"
+
+def qdate(u):
+    t = (u or {}).get('regularMarketTime')
+    return datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime('%Y-%m-%d') if t else None
+# 行情日：多数报价所在日期；没有报价时间的公司在价格后注明“行情日未知”
+PRICE_DATE = collections.Counter(d for d in map(qdate, U.values()) if d).most_common(1)[0][0]
+def date_tag(u):
+    d = qdate(u)
+    return '（行情日未知）' if not d else f'（{d[5:]}）' if d[:4] == PRICE_DATE[:4] else f'（{d}）'
 
 def build(tid):
     seen = set(); rows = []
@@ -39,7 +48,7 @@ def build(tid):
             peg_s = '不适用（亏损或利润负增长）'
         gm, om, roe = u['grossMargins'], u['operatingMargins'], u['returnOnEquity']
         note = f"最近季营收 {pct(rg)}、盈利 {pct(eg)}" + (f"，毛利率 {gm * 100:.0f}%" if gm else '') + (f"、营业利润率 {om * 100:.0f}%" if om is not None else '') + (f"、ROE {roe * 100:.0f}%" if roe is not None and abs(roe) < 5 else '') + (f"；52 周 {u['fiftyTwoWeekLow']:g}–{u['fiftyTwoWeekHigh']:g}" if u['fiftyTwoWeekLow'] else '') + '。'
-        pick = dict(name=c['name'], code=c['code'], tier='观察', price=money(cur, P) + '（10-07）' if P else '未取', upDown='—', ratio='未建模', winRate='—', expected='—',
+        pick = dict(name=c['name'], code=c['code'], tier='观察', price=money(cur, P) + date_tag(u) if P else '未取', upDown='—', ratio='未建模', winRate='—', expected='—',
                     moat=q['moat'], growth=q['growth'], note=note, risk=q['risk'] or '—', barrier=q['barrier'], space=q['space'] or c['role'],
                     pe=pe_s, peg=peg_s, growthRate=f'营收 {pct(rg)} / 盈利 {pct(eg)}（最近季同比）')
         lvl = dict(code=c['code'], risk=q['rl'])
@@ -85,6 +94,8 @@ def build(tid):
 
 out = {tid: build(tid) for tid in cos}
 json.dump(out, open(f'{W}/gen_us.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(dict(priceDate=PRICE_DATE, missing=[k for k, u in U.items() if not u or (u.get('currentPrice') or u.get('regularMarketPrice')) is None]),
+          open(f'{W}/gen_us_meta.json', 'w'), ensure_ascii=False)
 for tid, v in out.items():
     print(tid, 'median PE', v['median'], {t: sum(1 for p in v['picks'] if p['tier'] == t) for t in order} if False else '')
     for p in v['picks']:

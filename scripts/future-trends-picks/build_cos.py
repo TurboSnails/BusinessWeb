@@ -24,5 +24,7 @@ for l in out.values():
             elif part.endswith('.BJ'): syms.add('bj' + part[:6])
             elif part.endswith('.HK'): syms.add('hk' + part[:-3].zfill(5))
             elif re.fullmatch(r'[A-Z]+', part): syms.add('us' + part)
+from notes import EXTRA_SYMS  # 专题笔记覆盖层要用、catalog 里没有的行情（H 股、新上市公司）
+syms |= set(EXTRA_SYMS)
 open('syms.txt', 'w').write('\n'.join(sorted(syms)))
 print(len(syms), 'symbols')
