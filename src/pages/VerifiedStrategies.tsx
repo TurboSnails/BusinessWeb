@@ -16,7 +16,7 @@ import ThreeMarketSizingStudy from '../features/strategy-lab/ThreeMarketSizingSt
 import RefillShadowRecord from '../features/strategy-lab/RefillShadowRecord'
 import { VERIFIED_OVERVIEW } from '../features/strategy-lab/verified-overview'
 import { VERIFIED as verifiedItems, type VerifiedItem, type VerifiedTab } from './VerifiedStrategies.data'
-import { VerifiedObjectiveCard, VerifiedObjectiveLead, VfObjPill, VfTierPill, byTier, shortDelta, verifiedObjective } from './VerifiedStrategies.objective'
+import { VerifiedObjectiveCard, VerifiedObjectiveLead, VfObjPill, VfTierPill, byTier, shortDelta, verifiedObjective, type VfGroup } from './VerifiedStrategies.objective'
 import '../styles/combined-strategy.css'
 import '../styles/strategy-spec.css'
 import '../styles/strategy-lab.css'
@@ -24,9 +24,6 @@ import '../styles/strategy-lab-tabs.css'
 import '../styles/verified.css'
 
 export type { VerifiedTab } from './VerifiedStrategies.data'
-
-export const VERIFIED_LEAD =
-  '预注册检验通过的策略放在这里。通过检验不等于写进仓位规则：下面每一项都没有加入综合策略。每个页签先给按新目标的读数与档位，再依次是：这是什么、优点与缺点（缺点就是没加入的理由）、当时的建议、回测总览，最后是可展开的完整研究。文中「L-0xx」是本站研究登记簿的编号，同一编号在说明书、研究中、通过检验三页指同一次检验。'
 
 const details: Record<VerifiedTab, () => JSX.Element> = {
   'sector': SectorRotationStudy,
@@ -44,6 +41,12 @@ const details: Record<VerifiedTab, () => JSX.Element> = {
 export const VERIFIED = byTier(verifiedItems).map(item => ({ ...item, Component: details[item.id], obj: verifiedObjective(item) }))
 /** 不带 ?tab= 时打开的页签：排在最前的那一项 */
 export const DEFAULT_TAB: VerifiedTab = VERIFIED[0].id
+
+const groupCount = (g: VfGroup): number => VERIFIED.filter(x => x.obj.group === g).length
+/** 页头导语：先讲按现在的标准这几项怎么看（数字按档位数出来），再讲每个页签怎么读 */
+export const VERIFIED_LEAD =
+  `这 ${VERIFIED.length} 项当初按各自的门槛通过了检验。按现在的标准，${groupCount('keep')} 项仍值得看、${groupCount('watch')} 项只观察、${groupCount('skip')} 项不建议照做。` +
+  '通过检验不等于写进仓位：它们都没有加入综合策略。每个页签先给按新标准的读数，再讲这是什么、优缺点、当时的建议和回测，完整研究放在最后。'
 
 const isTab = (v: string | null): v is VerifiedTab => VERIFIED.some(x => x.id === v)
 
@@ -102,7 +105,10 @@ export default function VerifiedStrategies(): JSX.Element {
     <Page className="cs-page ss-page lab-page vf-page">
       <header className="page-head cs-head">
         <h1>通过检验</h1>
-        <LeadText className="cs-head__lead" data-testid="verified-lead">{VERIFIED_LEAD}</LeadText>
+        <LeadText className="cs-head__lead" data-testid="verified-lead">
+          {VERIFIED_LEAD}{' '}
+          <Link to="/invest/strategy-lab" data-testid="verified-lead-library">三篮怎么分，看研究库总览</Link>
+        </LeadText>
         <TrioNav />
       </header>
 

@@ -183,7 +183,7 @@ export default function GsrSilverForwardStudy(): JSX.Element {
       <ForwardRecord />
       <p className="ss-p">
         判定写在前推开始之前：结算满 {TARGET} 笔时，白银相对标普的平均和中位超额都为正、跑赢过半，记为「前推确认」，届时再决定是否写进综合策略；
-        否则记为「前推不成立」。按过去约每 1.8 年一笔估算，大约要 8–10 年。监控页签同步显示这条记录。
+        否则记为「前推不成立」。按过去约每 1.8 年一笔估算，大约要 8–10 年。前推日历页签同步显示这条记录。
       </p>
 
       <h4 className="ss-h3">历史 12 笔（固定两个月）</h4>

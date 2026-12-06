@@ -101,7 +101,7 @@ export default function DividendSpreadVariantsStudy(): JSX.Element {
         <li><strong>C1 LV-F2：</strong>红利低波底仓按股债息差 z（750 日）定：z ≥ +1 为 70%，z ≤ −1 为 30%，其余 50%，晚一天生效；剩下部分跟沪深 300 影子择时，影子空仓时放现金。<strong>C2 LV-MIX50：</strong>底仓恒 50%。</li>
         <li><strong>判定（满 36 个月，约 2029-12-03）：</strong>年化高于持有沪深 300、最大回撤浅 ≥ 10 个百分点、年化不低于同平均暴露的静态组合，且期间沪深 300 出现过 ≥ 20% 回撤 → 前推确认；年化低 1 个百分点以上、回撤更深或低于静态 1 个百分点以上 → 不成立；没遇到大跌或其余情况满 60 个月（约 2031-12）再判一次。</li>
         <li><strong>事先预期：</strong>在已见的 {String(replay.windows)} 个历史 36 个月窗口里，C1 确认 {c1['确认']} / 不成立 {c1['不成立']} / 不确定 {c1['不确定']}，C2 确认 {c2['确认']} / 不成立 {c2['不成立']} / 不确定 {c2['不确定']}——结果几乎完全取决于那三年红利是否强于大盘，约一半机会。</li>
-        <li>每日读数、净值和判定进度见 <Link to="/invest/strategy-lab?tab=monitor">监控页签</Link>。只记录，不输出买卖指令。</li>
+        <li>每日读数、净值和判定进度见 <Link to="/invest/strategy-lab?tab=forward">前推日历</Link>。只记录，不输出买卖指令。</li>
       </ol>
     </article>
   )

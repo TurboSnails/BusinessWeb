@@ -147,15 +147,27 @@ function RecordCard({ record, evaluation, now }: { record: MonitorRecord; evalua
 
 const ORDER: MonitorStatus[] = ['broken', 'lagging', 'ok', 'pending', 'none']
 
-export default function StrategyMonitor({ now: fixedNow }: { now?: Date } = {}): JSX.Element {
+/** 复核日排序用的键：只写到月的按月末算；没有下一个复核日的排最后 */
+const dueKey = (r: MonitorRecord, now: Date): string => {
+  const d = nextReview(r.reviews, now)?.date
+  return d ? (d.length === 7 ? `${d}-31` : d) : '9999-99-99'
+}
+
+/** order：verdict 按检验结论（默认），due 按下一个复核日（前推日历） */
+export function orderRecords(order: 'verdict' | 'due', now: Date): MonitorRecord[] {
+  if (order === 'due') return [...MONITOR_RECORDS].sort((a, b) => dueKey(a, now).localeCompare(dueKey(b, now)))
+  // 按检验结论排序（现行规则 → 通过检验 → 待判定 → 未通过仅记录），同一结论内保持登记顺序
+  return [...MONITOR_RECORDS].sort((a, b) => VERDICT_ORDER.indexOf(a.verdict.kind) - VERDICT_ORDER.indexOf(b.verdict.kind))
+}
+
+export default function StrategyMonitor({ now: fixedNow, order = 'verdict' }: { now?: Date; order?: 'verdict' | 'due' } = {}): JSX.Element {
   const [state, retry] = useMonitorData()
   const { now, evaluations } = useMemo(() => {
     const at = fixedNow ?? new Date()
-    // 按检验结论排序（现行规则 → 通过检验 → 待判定 → 未通过仅记录），同一结论内保持登记顺序
-    const ranked = [...MONITOR_RECORDS].sort((a, b) => VERDICT_ORDER.indexOf(a.verdict.kind) - VERDICT_ORDER.indexOf(b.verdict.kind))
+    const ranked = orderRecords(order, at)
     const list = state.status === 'ready' ? ranked.map(r => ({ record: r, evaluation: r.evaluate(state.loaded, at) })) : []
     return { now: at, evaluations: list }
-  }, [state, fixedNow])
+  }, [state, fixedNow, order])
   const failedSources = state.status === 'ready' ? NEEDED.filter(k => state.loaded[k]?.error) : []
   const verdictCounts = VERDICT_ORDER.map(k => [k, MONITOR_RECORDS.filter(r => r.verdict.kind === k).length] as const).filter(([, n]) => n > 0)
   const counts = ORDER.map(s => [s, evaluations.filter(e => e.evaluation.status === s).length] as const).filter(([, n]) => n > 0)

@@ -299,7 +299,7 @@ export default function StrategySummary(): JSX.Element {
   const byVerdictOrder = (a: StrategyEntry, b: StrategyEntry): number => VERDICT_ORDER.indexOf(a.verdict) - VERDICT_ORDER.indexOf(b.verdict)
 
   return (
-    <div className="sm" data-testid="strategy-summary">
+    <div id="lab-summary" className="sm" data-testid="strategy-summary">
       <section className="lab-overview" aria-labelledby="sm-title">
         <h2 id="sm-title" className="lab-overview__title">我们研究过的全部策略</h2>
         <p className="lab-overview__hint">

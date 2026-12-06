@@ -1,7 +1,12 @@
-export type LabTab = 'overview' | 'summary' | 'rank' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn' | 'map' | 'monitor'
+/** 2026-12-06 起的六个页签 */
+export type LabTab = 'overview' | 'all' | 'forward' | 'map' | 'method' | 'topic'
 export type Status = 'pass' | 'partial' | 'fail' | 'note'
 
-export type StudyTab = Exclude<LabTab, 'overview' | 'monitor' | 'map' | 'summary' | 'rank'>
+/** 每项研究所属的分类：audit 在「方法与可信度」，其余五个是「按主题」里的主题。URL 里仍用这些值（?tab=late 等） */
+export type StudyTab = 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn'
+export type TopicTab = Exclude<StudyTab, 'audit'>
+/** 2026-12-06 以前的页签值；旧链接仍可用，见 resolveLabTab */
+export type LegacyTab = 'overview' | 'summary' | 'rank' | 'audit' | 'late' | 'trend' | 'vol' | 'rotate' | 'cn' | 'map' | 'monitor'
 
 export interface LabStudy {
   id: string
@@ -101,5 +106,43 @@ export const LAB_STUDIES = [
   { id: 'lab-dead-cat-bounce-us', tab: 'vol', group: 'stock', title: '美股暴跌后反弹（死猫跳）回避', date: '2026-11-30', status: 'fail', statusText: '不通过', summary: '美股上无效：反弹股之后 60 日只小幅跑输且不显著（验证段 −0.37%，t −0.33），按事件平均反而多赚 3.1%，回避扣成本每笔少赚 3.4%；剔除后等权池波动 21.57% → 20.51%，市值加权几乎无差别。数据不含退市股，偏向「反弹」，两个写法都不支持。' },
 ] as const satisfies readonly LabStudy[]
 
-export const TAB_LABEL: Record<LabTab, string> = { overview: '总览', summary: '全部汇总', rank: '综合排名', audit: '规则可信度', late: '牛市后期', trend: '防下跌', vol: '仓位与分散', rotate: '轮动', cn: 'A 股 / 港股', map: '研究地图', monitor: '监控' }
-export const TAB_ORDER: LabTab[] = ['overview', 'summary', 'rank', 'audit', 'late', 'trend', 'vol', 'rotate', 'cn', 'map', 'monitor']
+export const TAB_LABEL: Record<LabTab, string> = { overview: '总览', all: '全部研究', forward: '前推日历', map: '研究地图', method: '方法与可信度', topic: '按主题' }
+export const TAB_ORDER: LabTab[] = ['overview', 'all', 'forward', 'map', 'method', 'topic']
+
+export const TOPIC_LABEL: Record<TopicTab, string> = { late: '牛市后期', trend: '防下跌', vol: '仓位与分散', rotate: '轮动', cn: 'A 股 / 港股' }
+export const TOPIC_ORDER: TopicTab[] = ['late', 'trend', 'vol', 'rotate', 'cn']
+/** 研究卡片上标的位置 */
+export const STUDY_TAB_LABEL: Record<StudyTab, string> = { audit: '方法与可信度', ...TOPIC_LABEL }
+
+export const isTopic = (v: string | null | undefined): v is TopicTab => v != null && (TOPIC_ORDER as string[]).includes(v)
+
+export interface LabRoute {
+  tab: LabTab
+  /** 「按主题」里选中的主题；其他页签为 null */
+  topic: TopicTab | null
+  /** 旧页签对应到新页签里的某个分区时，要滚到的锚点 */
+  anchor?: string
+}
+
+/** 把 ?tab= 的值（新旧都认）解析成现在的页签；认不出的回到总览 */
+export function resolveLabTab(param: string | null): LabRoute {
+  switch (param) {
+    case 'all': case 'summary': return { tab: 'all', topic: null }
+    case 'rank': return { tab: 'all', topic: null, anchor: 'lab-ranking' }
+    case 'forward': case 'monitor': return { tab: 'forward', topic: null }
+    case 'method': case 'audit': return { tab: 'method', topic: null }
+    case 'map': return { tab: 'map', topic: null }
+    case 'topic': return { tab: 'topic', topic: TOPIC_ORDER[0] }
+    default: return isTopic(param) ? { tab: 'topic', topic: param } : { tab: 'overview', topic: null }
+  }
+}
+
+/** 一项研究的分类落在哪个页签 */
+export const routeOfStudyTab = (t: StudyTab): LabRoute => (t === 'audit' ? { tab: 'method', topic: null } : { tab: 'topic', topic: t })
+
+/** 页签在地址栏里的写法：总览不带参数，主题直接写主题（?tab=late），其余写新页签名 */
+export function labSearch(r: Pick<LabRoute, 'tab' | 'topic'>): string {
+  if (r.tab === 'overview') return ''
+  if (r.tab === 'topic') return `?tab=${r.topic ?? TOPIC_ORDER[0]}`
+  return `?tab=${r.tab}`
+}

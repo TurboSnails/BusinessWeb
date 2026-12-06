@@ -21,7 +21,10 @@ import rangeComp from '../features/strategy-lab/data/range-compression.json'
 import { pct } from '../features/strategy-lab/LateCycleStudy'
 import { FORWARD_JUDGE } from '../features/strategy-lab/ObjectiveOverview'
 import { OBJECTIVE, findCandidate, pp } from '../features/strategy-lab/data/objective-rescore'
-import StrategyLab, { CARD_OBJECTIVE, LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed } from './StrategyLab'
+import StrategyLab, { CARD_OBJECTIVE, LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed, routeOf } from './StrategyLab'
+import { resolveLabTab } from './StrategyLab.data'
+import { RANKING } from '../features/strategy-lab/data/strategy-ranking'
+import { BASKET_ENTRIES, BASKET_PLAIN, basketEntries } from '../features/strategy-lab/data/library-baskets'
 import { MONITOR_RECORDS } from '../features/strategy-lab/monitor/records'
 
 vi.mock('../features/combined-strategy/load', () => ({
@@ -36,6 +39,8 @@ function renderPage(path = '/invest/strategy-lab'): void {
   )
 }
 const at = (tab: string): string => `/invest/strategy-lab?tab=${tab}`
+/** 「按主题」里的二级切换按钮 */
+const topic = (name: RegExp): HTMLElement => within(screen.getByRole('navigation', { name: '主题' })).getByRole('button', { name })
 
 describe('研究中页签', () => {
   it('页头说明不影响仓位，导航里「研究中」为当前页', () => {
@@ -78,80 +83,217 @@ describe('研究中页签', () => {
     expect(within(table).getAllByRole('row')).toHaveLength(5)
   })
 
-  it('页签：六个分类带研究数；默认总览列出全部研究卡片和有效策略初版', () => {
+  it('页签收拢为六个：总览 · 全部研究 · 前推日历 · 研究地图 · 方法与可信度 · 按主题；默认总览', () => {
     renderPage()
     const tabs = screen.getAllByRole('tab').map(t => t.textContent)
     const count = (tab: string): number => LAB_STUDIES.filter(x => x.tab === tab).length
-    expect(tabs).toEqual(['总览', '全部汇总', '综合排名', `规则可信度 · ${count('audit')}`, `牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `仓位与分散 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 / 港股 · ${count('cn')}`, '研究地图', `监控 · ${MONITOR_RECORDS.length}`])
+    expect(tabs).toEqual(['总览', '全部研究', `前推日历 · ${MONITOR_RECORDS.length}`, '研究地图', `方法与可信度 · ${count('audit')}`, `按主题 · ${LAB_STUDIES.length - count('audit')}`])
     expect(screen.getByRole('tab', { name: '总览' }).getAttribute('aria-selected')).toBe('true')
-    expect(within(screen.getByTestId('lab-cards')).getAllByRole('button')).toHaveLength(LAB_STUDIES.length)
-    expect(screen.getByTestId('lab-v01')).toBeTruthy()
+    expect(screen.getByTestId('lab-intro')).toBeTruthy()
+    expect(screen.queryByTestId('lab-cards')).toBeNull()
     expect(screen.queryByTestId('lab-late-cycle')).toBeNull()
   })
 
-  it('点总览卡片切到对应页签并显示那项研究', () => {
-    renderPage()
+  it('全部研究：汇总、分档与排名、每项研究的卡片三块；点卡片切到对应主题并显示那项研究', () => {
+    renderPage(at('all'))
+    expect(screen.getByRole('tab', { name: '全部研究' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByTestId('strategy-summary')).toBeTruthy()
+    expect(screen.getByTestId('lab-ranking')).toBeTruthy()
+    expect(within(screen.getByTestId('lab-cards')).getAllByRole('button')).toHaveLength(LAB_STUDIES.length)
+    // 汇总在排名前，排名在卡片前
+    expect(screen.getByTestId('strategy-summary').compareDocumentPosition(screen.getByTestId('lab-ranking')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByTestId('lab-ranking').compareDocumentPosition(screen.getByTestId('lab-cards')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     fireEvent.click(screen.getByTestId('lab-card-lab-vol-confirm'))
-    expect(screen.getByRole('tab', { name: /^仓位与分散/ }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByRole('tab', { name: /^按主题/ }).getAttribute('aria-selected')).toBe('true')
+    expect(topic(/^仓位与分散/).getAttribute('aria-current')).toBe('true')
     expect(screen.getByTestId('lab-vol-confirm')).toBeTruthy()
     expect(screen.queryByTestId('lab-cards')).toBeNull()
   })
 
-  it('总览顶部有综合排名与监控两个入口', () => {
+  it('总览：开头一段人话，三个篮子按综合排名档位分（A/B 可以用、C 在验证、D 不用了），卡片小字读复算数据', () => {
     renderPage()
-    const start = screen.getByTestId('lab-start')
-    expect(within(start).getByTestId('lab-start-rank').textContent).toContain('综合排名')
-    expect(within(start).getByTestId('lab-start-monitor').textContent).toContain(`${MONITOR_RECORDS.length} 条`)
-    fireEvent.click(screen.getByTestId('lab-start-rank'))
-    expect(screen.getByRole('tab', { name: '综合排名' }).getAttribute('aria-selected')).toBe('true')
+    const intro = screen.getByTestId('lab-intro').textContent ?? ''
+    for (const kw of ['每一项研究', '可以用', '在验证', '不用了', '年化最多少 1 个百分点', '2008']) expect(intro, kw).toContain(kw)
+    const ids = (b: string): string[] => within(screen.getByTestId(`lab-basket-${b}`)).getAllByRole('button').map(x => x.dataset.testid!.replace('lab-bcard-', ''))
+    const tierIds = (tiers: string[]): string[] => RANKING.filter(r => tiers.includes(r.tier)).map(r => r.id)
+    expect(ids('use')).toEqual(tierIds(['A', 'B']))
+    expect(ids('verify')).toEqual(tierIds(['C']))
+    expect(ids('drop')).toEqual(tierIds(['D']))
+    // 基准不进篮子；每一项都在且只在一个篮子里
+    expect([...ids('use'), ...ids('verify'), ...ids('drop')].sort()).toEqual(RANKING.filter(r => r.tier !== 'base').map(r => r.id).sort())
+    // 今天的内容：港股高股息在「可以用」，板块轮动 + 管理期货在「在验证」，美股上限 80% 在「不用了」
+    expect(ids('use')).toContain('l098')
+    expect(ids('verify')).toContain('l141')
+    expect(ids('drop')).toContain('cap80')
+    for (const b of ['use', 'verify', 'drop']) {
+      expect(within(screen.getByTestId(`lab-basket-${b}`)).getByRole('heading', { level: 2 }).textContent).toContain(`${basketEntries(b as 'use').length} 项`)
+    }
+    const hk = findCandidate('L-098', 'C2')
+    const nums = screen.getByTestId('lab-bcard-nums-l098').textContent ?? ''
+    expect(nums).toContain(`Δ年化 ${pp(hk.dR)}`)
+    expect(nums).toContain(`Δ回撤 ${pp(hk.dD)}`)
+    expect(nums).toContain('窗口不含 2008')
+    expect(nums).toContain('L-098')
+    const v22 = findCandidate('L-007', 'v22')
+    expect(screen.getByTestId('lab-bcard-nums-v22').textContent).toContain(`含 2008 的整段最深 −${Math.abs(v22.worstDd2008!).toFixed(1)}%`)
+    expect(screen.getByTestId('lab-bcard-nums-l042').textContent).toContain('没法按新标准打分')
+    // 一句人话：每张卡都有，不写数字以外的编号开头
+    for (const e of BASKET_ENTRIES) expect(screen.getByTestId(`lab-bcard-${e.rank.id}`).textContent).toContain(e.plain)
+    for (const plain of Object.values(BASKET_PLAIN)) expect(plain).not.toMatch(/^L-\d/)
   })
 
-  it('总览开头按新目标写：现在怎么做、什么过线、各前推何时判', () => {
+  it('总览：篮子下面一行复算统计，链接到全部研究；点卡片落到排名表里那一行', () => {
     renderPage()
-    const lead = screen.getByTestId('lab-objective-lead')
-    const now = within(lead).getByTestId('lab-objective-now').textContent ?? ''
-    for (const kw of ['v2.2', '100%', '高股息', '5%']) expect(now, kw).toContain(kw)
-    expect(within(lead).getByTestId('lab-objective-rule').textContent).toContain('年化最多少 1 个百分点')
-    const meets = within(lead).getByTestId('lab-objective-meets').textContent ?? ''
     const n = OBJECTIVE.counts
-    expect(meets).toContain(`${n.scorable} 个能比的候选里 ${n.pass} 个过线、${n.guard} 个被年化护栏挡住、${n.fail} 个不过线`)
-    expect(meets).toContain(pp(findCandidate('L-098', 'C2').dR))
-    const fwd = within(lead).getByTestId('lab-objective-forward')
-    expect(fwd.children).toHaveLength(FORWARD_JUDGE.length)
-    for (const id of ['L-141', 'L-086', 'L-093', 'L-039', 'L-138']) expect(fwd.textContent).toContain(id)
-    expect(fwd.textContent).toContain('2029-12')
-    // 在「先看这两页」之前
-    expect(lead.compareDocumentPosition(screen.getByTestId('lab-start')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const line = screen.getByTestId('lab-recount').textContent ?? ''
+    expect(line).toContain(`${n.scorable} 个能比的候选里，${n.pass} 个过线、${n.guard} 个被年化护栏挡住、${n.fail} 个不过线`)
+    expect(line).toContain(OBJECTIVE.ledger)
+    fireEvent.click(within(screen.getByTestId('lab-recount')).getByRole('button', { name: /全部研究/ }))
+    expect(screen.getByRole('tab', { name: '全部研究' }).getAttribute('aria-selected')).toBe('true')
+    cleanup()
+    renderPage()
+    fireEvent.click(screen.getByTestId('lab-bcard-l098'))
+    expect(screen.getByRole('tab', { name: '全部研究' }).getAttribute('aria-selected')).toBe('true')
+    expect(document.getElementById('lab-rank-l098')).not.toBeNull()
   })
 
-  it('旧链接 #lab-xxx 直接打开对应页签；?tab= 可分享', () => {
-    renderPage('/invest/strategy-lab#lab-late-cycle')
-    expect(screen.getByRole('tab', { name: /^防下跌/ }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByTestId('lab-late-cycle')).toBeTruthy()
+  it('前推日历：开头说明只有前推算数，判定按时间排；记录按下一个复核日排', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })))
+    renderPage(at('forward'))
+    const lead = screen.getByTestId('lab-forward-lead')
+    expect(lead.textContent).toContain('唯一真正没见过的数据')
+    const judge = within(lead).getByTestId('lab-forward-judge')
+    expect(judge.children).toHaveLength(FORWARD_JUDGE.length)
+    for (const id of ['L-141', 'L-086', 'L-093', 'L-039', 'L-138']) expect(judge.textContent).toContain(id)
+    // L-086（2029-11）最早
+    expect(judge.children[0].textContent).toContain('L-086')
+    expect(screen.getByTestId('strategy-monitor')).toBeTruthy()
+    expect(await screen.findByTestId('mon-load-error')).toBeTruthy()
+    vi.unstubAllGlobals()
   })
 
-  it('德鲁肯米勒核查里的链接跳到「防下跌」页签的趋势防下跌研究', () => {
+  it('方法与可信度：先讲「我们的纪律」五条，再是原规则可信度的研究，最后是历史版本', () => {
+    renderPage(at('method'))
+    expect(screen.getByRole('tab', { name: /^方法与可信度/ }).getAttribute('aria-selected')).toBe('true')
+    const d = screen.getByTestId('lab-discipline')
+    for (const id of ['prereg', 'lockbox', 'forward', 'no-flip', 'budget']) expect(within(d).getByTestId(`lab-discipline-${id}`)).toBeTruthy()
+    for (const kw of ['预注册', '锁箱', '前推', '不翻改', '预算']) expect(d.textContent, kw).toContain(kw)
+    for (const s of LAB_STUDIES.filter(x => x.tab === 'audit')) expect(document.getElementById(s.id), s.id).not.toBeNull()
+    expect(d.compareDocumentPosition(screen.getByTestId('lab-overfit-audit')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(screen.getByTestId('lab-history')).getByTestId('lab-v01')).toBeTruthy()
+  })
+
+  it('按主题：五个主题二级切换，带研究数；每个主题的研究卡片都在', () => {
+    renderPage(at('topic'))
+    const nav = screen.getByRole('navigation', { name: '主题' })
+    const count = (tab: string): number => LAB_STUDIES.filter(x => x.tab === tab).length
+    expect(within(nav).getAllByRole('button').map(b => b.textContent)).toEqual(
+      [`牛市后期 · ${count('late')}`, `防下跌 · ${count('trend')}`, `仓位与分散 · ${count('vol')}`, `轮动 · ${count('rotate')}`, `A 股 / 港股 · ${count('cn')}`])
+    expect(topic(/^牛市后期/).getAttribute('aria-current')).toBe('true')
+    for (const t of ['late', 'trend', 'vol', 'rotate', 'cn'] as const) {
+      fireEvent.click(screen.getByTestId(`lab-topic-${t}`))
+      expect(screen.getByTestId('lab-panel-topic').dataset.topic).toBe(t)
+      for (const s of LAB_STUDIES.filter(x => x.tab === t)) expect(document.getElementById(s.id), s.id).not.toBeNull()
+    }
+    // 方法与可信度 + 五个主题合起来正好是全部研究，一项不少
+    expect(LAB_STUDIES.every(s => ['audit', 'late', 'trend', 'vol', 'rotate', 'cn'].includes(s.tab))).toBe(true)
+  }, 30_000)
+
+  it('旧链接：每个旧 ?tab= 值都落到新页签（主题选中对应那个），地址改写成现在的写法', () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })))
+    const cases: Array<[string, string, string | null, string]> = [
+      ['overview', 'overview', null, ''],
+      ['summary', 'all', null, '?tab=all'],
+      ['rank', 'all', null, '?tab=all#lab-ranking'],
+      ['audit', 'method', null, '?tab=method'],
+      ['late', 'topic', 'late', '?tab=late'],
+      ['trend', 'topic', 'trend', '?tab=trend'],
+      ['vol', 'topic', 'vol', '?tab=vol'],
+      ['rotate', 'topic', 'rotate', '?tab=rotate'],
+      ['cn', 'topic', 'cn', '?tab=cn'],
+      ['map', 'map', null, '?tab=map'],
+      ['monitor', 'forward', null, '?tab=forward'],
+    ]
+    // 覆盖 2026-12-06 以前的全部页签值
+    expect(cases.map(c => c[0]).sort()).toEqual(['audit', 'cn', 'late', 'map', 'monitor', 'overview', 'rank', 'rotate', 'summary', 'trend', 'vol'])
+    for (const [old, tab, topicId, url] of cases) {
+      const route = resolveLabTab(old)
+      expect(route.tab, old).toBe(tab)
+      expect(route.topic, old).toBe(topicId)
+      let loc = ''
+      function Probe(): null {
+        const l = useLocation()
+        loc = l.search + l.hash
+        return null
+      }
+      render(
+        <MemoryRouter initialEntries={[at(old)]}>
+          <Probe />
+          <StrategyLab />
+        </MemoryRouter>,
+      )
+      expect(screen.getByTestId(`lab-panel-${tab}`), old).toBeTruthy()
+      if (topicId) expect(screen.getByTestId('lab-panel-topic').dataset.topic, old).toBe(topicId)
+      expect(loc, old).toBe(url)
+      cleanup()
+    }
+    vi.unstubAllGlobals()
+  }, 30_000)
+
+  it('旧链接：#lab-xxx 锚点自动选中所在页签与主题，并能找到那项研究（抽样各分类）', () => {
+    const sample = ['lab-overfit-audit', 'lab-recent-health', 'lab-late-cycle', 'lab-heat-more', 'lab-trend', 'lab-crypto-l039', 'lab-vol-confirm', 'lab-bofa-css',
+      'lab-sector-rotation', 'lab-country-momentum', 'lab-etf-volume', 'lab-cbond-double-low', 'lab-dead-cat-bounce-us', 'lab-v01']
+    for (const id of sample) {
+      const s = LAB_STUDIES.find(x => x.id === id)
+      renderPage(`/invest/strategy-lab#${id}`)
+      const want = id === 'lab-v01' || s?.tab === 'audit' ? 'method' : 'topic'
+      expect(screen.getByTestId(`lab-panel-${want}`), id).toBeTruthy()
+      if (want === 'topic') expect(screen.getByTestId('lab-panel-topic').dataset.topic, id).toBe(s!.tab)
+      expect(document.getElementById(id), id).not.toBeNull()
+      cleanup()
+    }
+    // 锚点和旧 ?tab= 不一致时以锚点为准；研究里的子锚点没带 ?tab= 也能找到所在主题
+    renderPage('/invest/strategy-lab?tab=late#lab-trend')
+    expect(screen.getByTestId('lab-panel-topic').dataset.topic).toBe('trend')
+    cleanup()
+    renderPage('/invest/strategy-lab?tab=audit#lab-execution-audit-cn')
+    expect(screen.getByTestId('lab-execution-audit-cn')).toBeTruthy()
+    cleanup()
+    expect(routeOf(null, 'lab-cn-select-frontier-dce-title')).toEqual({ tab: 'topic', topic: 'cn' })
+    expect(routeOf('rank', '')).toEqual({ tab: 'all', topic: null, anchor: 'lab-ranking' })
+    expect(routeOf('nonsense', '')).toEqual({ tab: 'overview', topic: null })
+  }, 30_000)
+
+  it('旧链接：全部 82 项研究的锚点都落到含有它的页签', () => {
+    for (const s of LAB_STUDIES) {
+      const r = routeOf(null, s.id)
+      if (s.tab === 'audit') expect(r.tab, s.id).toBe('method')
+      else expect(r, s.id).toEqual({ tab: 'topic', topic: s.tab })
+    }
+  })
+
+  it('德鲁肯米勒核查里的链接跳到「防下跌」主题的趋势防下跌研究', () => {
     renderPage(at('late'))
     fireEvent.click(within(screen.getByTestId('lab-druckenmiller')).getByRole('link', { name: '趋势防下跌研究' }))
-    expect(screen.getByRole('tab', { name: /^防下跌/ }).getAttribute('aria-selected')).toBe('true')
+    expect(topic(/^防下跌/).getAttribute('aria-current')).toBe('true')
     expect(screen.getByTestId('lab-trend')).toBeTruthy()
   })
 
   const jumpButtons = (tab: keyof typeof LAB_GROUPS): number =>
     LAB_STUDIES.filter(s => s.tab === tab).length
 
-  it('同一页签多项研究时有页内跳转；切页签只显示该类研究', () => {
+  it('同一主题多项研究时有页内跳转；切主题只显示该类研究', () => {
     renderPage(at('vol'))
     const jump = screen.getByRole('navigation', { name: '本页研究' })
     expect(within(jump).getAllByRole('button')).toHaveLength(jumpButtons('vol'))
     expect(screen.queryByTestId('lab-daily-execution')).toBeNull()
-    fireEvent.click(screen.getByRole('tab', { name: /^A 股 \/ 港股/ }))
+    fireEvent.click(topic(/^A 股 \/ 港股/))
     expect(screen.getByTestId('lab-etf-volume')).toBeTruthy()
     expect(within(screen.getByRole('navigation', { name: '本页研究' })).getAllByRole('button')).toHaveLength(jumpButtons('cn'))
     expect(screen.queryByTestId('lab-vol-confirm')).toBeNull()
   })
 
-  it('切页签、点卡片都新增历史条目：返回键回到上一个页签', () => {
+  it('切页签、切主题、点卡片都新增历史条目：返回键回到上一个页签', () => {
     let nav: NavigateFunction = () => undefined
     let loc = ''
     function Probe(): null {
@@ -161,12 +303,14 @@ describe('研究中页签', () => {
       return null
     }
     render(
-      <MemoryRouter initialEntries={['/elsewhere', at('audit')]} initialIndex={1}>
+      <MemoryRouter initialEntries={['/elsewhere', at('method')]} initialIndex={1}>
         <Probe />
         <StrategyLab />
       </MemoryRouter>,
     )
-    fireEvent.click(screen.getByRole('tab', { name: /^防下跌/ }))
+    fireEvent.click(screen.getByRole('tab', { name: /^按主题/ }))
+    expect(loc).toBe('?tab=late')
+    fireEvent.click(topic(/^防下跌/))
     expect(loc).toBe('?tab=trend')
     const failedStudy = LAB_STUDIES.find(s => s.id === 'lab-trend-14')!
     const jump = screen.getByRole('navigation', { name: '本页研究' })
@@ -175,14 +319,16 @@ describe('研究中页签', () => {
     act(() => nav(-1))
     expect(loc).toBe('?tab=trend')
     act(() => nav(-1))
-    expect(loc).toBe('?tab=audit')
-    expect(screen.getByRole('tab', { name: /^规则可信度/ }).getAttribute('aria-selected')).toBe('true')
+    expect(loc).toBe('?tab=late')
+    act(() => nav(-1))
+    expect(loc).toBe('?tab=method')
+    expect(screen.getByRole('tab', { name: /^方法与可信度/ }).getAttribute('aria-selected')).toBe('true')
 
-    fireEvent.click(screen.getByRole('tab', { name: '总览' }))
+    fireEvent.click(screen.getByRole('tab', { name: '全部研究' }))
     fireEvent.click(screen.getByTestId('lab-card-lab-vol-confirm'))
     expect(loc).toBe('?tab=vol#lab-vol-confirm')
     act(() => nav(-1))
-    expect(loc).toBe('')
+    expect(loc).toBe('?tab=all')
     expect(screen.getByTestId('lab-cards')).toBeTruthy()
   })
 
@@ -227,13 +373,13 @@ describe('研究中页签', () => {
 
   it('旧链接指向不通过的研究时打开对应页签', () => {
     renderPage('/invest/strategy-lab#lab-late-cycle')
-    const panel = screen.getByRole('tabpanel', { name: '防下跌' })
+    const panel = screen.getByRole('tabpanel', { name: '按主题 · 防下跌' })
     expect(panel.querySelector('#lab-late-cycle')).not.toBeNull()
   })
 
-  it('总览：有效的研究卡片在上，不通过的直接显示在下方', () => {
-    renderPage(at('overview'))
-    const failed = screen.getByRole('region', { name: /^不通过.*项$/ })
+  it('全部研究的卡片：有效的在上，不通过的直接显示在下方', () => {
+    renderPage(at('all'))
+    const failed = within(screen.getByTestId('lab-cards')).getByRole('region', { name: /^不通过.*项$/ })
     expect(within(failed).getAllByRole('button')).toHaveLength(LAB_STUDIES.filter(isFailed).length)
     const first = within(screen.getByTestId('lab-cards')).getAllByRole('button')[0]
     expect(LAB_STUDIES.find(s => `lab-card-${s.id}` === first.dataset.testid)?.status).not.toBe('fail')
@@ -262,12 +408,13 @@ describe('研究中页签', () => {
     for (const g of LAB_GROUPS.trend) expect(jump.textContent).toContain(g.label)
   })
 
-  it('只有一项研究的页签也显示子分组标题；总览卡片标出页签与子分组', () => {
+  it('主题里每个子分组都有标题；研究卡片标出主题与子分组', () => {
     renderPage(at('cn'))
     expect(screen.getByTestId('lab-group-cn-timing').textContent).toContain('择时与仓位')
     expect(screen.getByTestId('lab-group-cn-select').textContent).toContain('选股、行业与防守资产')
     cleanup()
-    renderPage()
+    renderPage(at('all'))
+    expect(screen.getByTestId('lab-card-lab-overfit-audit').textContent).toContain('方法与可信度 · 现行规则审计')
     expect(screen.getByTestId('lab-card-lab-crypto-l039').textContent).toContain('防下跌 · 其他资产')
   })
 
@@ -366,9 +513,9 @@ describe('研究中页签', () => {
     expect(s?.summary).toContain('预注册等级为「不稳定」')
   })
 
-  it('有效策略初版：美股读数来自综合策略，A 股读数加载失败时有提示', async () => {
+  it('有效策略初版（方法与可信度 · 历史版本）：美股读数来自综合策略，A 股读数加载失败时有提示', async () => {
     vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))))
-    renderPage()
+    renderPage(at('method'))
     expect(screen.getByTestId('lab-v01-us-now').textContent).toBe('股票仓位保持在你上限的 85%，本月不用调。')
     expect(await screen.findByText('读数暂时加载不了')).toBeTruthy()
     expect(within(screen.getByTestId('lab-v01')).getByRole('link', { name: 'ETF 择时观察（逐只信号）' }).getAttribute('href')).toBe('/lab/etf-timing')
@@ -482,11 +629,11 @@ describe('研究中页签', () => {
     expect(screen.getByTestId('lab-heat-more-p49').textContent).toContain(rotHeat.p49.verdict)
   })
 
-  it('监控页签（?tab=monitor）：显示监控面板与纪律说明，不显示研究分组', async () => {
+  it('旧的监控页签（?tab=monitor）落到前推日历：显示监控面板与纪律说明，不显示研究分组', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 404 })))
     renderPage(at('monitor'))
-    expect(screen.getByRole('tab', { name: /^监控/ }).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByTestId('lab-panel-monitor')).toBeTruthy()
+    expect(screen.getByRole('tab', { name: /^前推日历/ }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.getByTestId('lab-panel-forward')).toBeTruthy()
     expect(screen.getByTestId('mon-discipline').textContent).toContain('不据此临时改规则')
     expect(await screen.findByTestId('mon-load-error')).toBeTruthy()
     expect(screen.queryByRole('navigation', { name: '本页研究' })).toBeNull()
@@ -520,7 +667,7 @@ describe('研究中页签', () => {
     // 只报夏普的研究没有小标
     expect(CARD_OBJECTIVE.has('lab-dead-cat-bounce-us')).toBe(false)
     for (const id of CARD_OBJECTIVE.keys()) expect(LAB_STUDIES.some(s => s.id === id)).toBe(true)
-    renderPage()
+    renderPage(at('all'))
     const cards = screen.getByTestId('lab-cards')
     const k2 = screen.getByTestId('lab-card-lab-strategy-optimize')
     expect(within(k2).getByTestId('lab-obj-lab-strategy-optimize').textContent).toBe('按新目标 过线 · 2 个候选')
