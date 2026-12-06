@@ -1,4 +1,4 @@
-import json, re, statistics, sys
+import collections, json, re, statistics, sys
 
 from qual3 import Q, EXTRA
 EXTRA['688326'] = ('汽车电子与 ECU 软硬件', '智驾域控与线控底盘')
@@ -27,13 +27,23 @@ def metric(code):
     else:
         peg_s = '不适用（亏损或利润负增长）'
     period = m.get('period') or ''
-    period = '2026H1' if '中报' in period or 'H1' in period or '第二季' in period else period
     growth = f'营收 {pct(ry)} / 归母 {pct(ny)}（{period}）' if ry is not None else '[MISSING]'
     return dict(pe=pe_s, peg=peg_s, growthRate=growth)
 
+# 行情日：多数报价所在的日期即本次快照日；报价日不同（停牌等）的公司在价格后单独标日期
+PRICE_DATE = collections.Counter(m.get('qdate') for m in M.values() if m.get('qdate')).most_common(1)[0][0]
+PERIOD = collections.Counter(m.get('period') for m in M.values() if m.get('period')).most_common(1)[0][0]
+
+def date_tag(m):
+    d = m.get('qdate') or PRICE_DATE
+    return f'（{d[5:]}）' if d[:4] == PRICE_DATE[:4] else f'（{d}）'
+
 def price_str(code):
     m = M[code]; sym = m['sym']
-    s = f"{m['price']:.2f}" if sym[:2] in ('sh', 'sz', 'bj') else f"{unit(sym)}{m['price']:g}（10-07）"
+    if sym[:2] in ('sh', 'sz', 'bj'):
+        s = f"{m['price']:.2f}" + ('' if m.get('qdate') in (None, PRICE_DATE) else date_tag(m))
+    else:
+        s = f"{unit(sym)}{m['price']:g}{date_tag(m)}"
     for o, p in m['otherQuotes'].items():
         if p: s += f' / {unit(o) or "A "}{float(p):g}'
     return s
@@ -57,8 +67,8 @@ def build(tid, med=None):
         if not nm and m.get('revYoy') is None: nm = '财报未取到'
         mt = metric(code)
         gm = m.get('gm'); rev = (m.get('rev') or 0) / 1e8; np_ = (m.get('np') or 0) / 1e8
-        note = f"H1 营收 {rev:.1f} 亿（{pct(m.get('revYoy'))}），归母 {np_:.2f} 亿（{pct(m.get('npYoy'))}）" + (f"，毛利率 {gm:.1f}%" if gm is not None else '') + (f"；52 周 {m['lo']:g}–{m['hi']:g}" if m.get('hi') else '') + '。'
-        if code == '873593.BJ': note = '北交所，本次未取到 2026H1 财报。'
+        note = f"{m.get('period') or '最近一期'} 营收 {rev:.1f} 亿（{pct(m.get('revYoy'))}），归母 {np_:.2f} 亿（{pct(m.get('npYoy'))}）" + (f"，毛利率 {gm:.1f}%" if gm is not None else '') + (f"；52 周 {m['lo']:g}–{m['hi']:g}" if m.get('hi') else '') + '。'
+        if m.get('revYoy') is None: note = '本次未取到最近一期财报。'
         pick = dict(name=c['name'], code=code, tier='观察', price=price_str(code), upDown='—', ratio='未建模', winRate='—', expected='—',
                     moat=q['moat'], growth=q['growth'], note=note, risk=q['risk'], barrier=q['barrier'], space=q['space'] or f"{c['role']}", **(mt or {}))
         g = (m.get('revYoy') or 0) / 100 * 0.7; g = max(-0.05, min(0.20, g))
@@ -143,7 +153,7 @@ ai_pes = [M[c['code']]['pe'] for c in cos['ai'] if c['code'] in M and M[c['code'
 cos['_aix'] = [c for c in cos['ai'] if c['code'] in ('300308', '300502', '688111', '600588')]
 p4, l4, aimed = build('_aix', statistics.median(ai_pes))
 out_ai = dict(picks=p4, levels=l4, median=round(aimed, 1))
-json.dump(dict(sectors=out, metrics=metrics, aiExtra=out_ai, adasExtra=out_adas), open(f'{SP}/gen.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(dict(priceDate=PRICE_DATE, period=PERIOD, sectors=out, metrics=metrics, aiExtra=out_ai, adasExtra=out_adas), open(f'{SP}/gen.json', 'w'), ensure_ascii=False, indent=1)
 for tid, v in list(out.items()) + [('ai+', out_ai), ('adas+', out_adas)]:
     print(tid, 'median PE', v['median'], {t: sum(1 for p in v['picks'] if p['tier'] == t) for t in ('条件关注', '等回调', '观察', '回避追高', '证据不足')})
     for p, l in zip(v['picks'], v['levels']):

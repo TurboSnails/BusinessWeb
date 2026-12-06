@@ -19,7 +19,7 @@ def ticker(code):
 
 KEYS = ['currentPrice', 'regularMarketPrice', 'currency', 'trailingPE', 'forwardPE', 'pegRatio', 'trailingPegRatio', 'revenueGrowth', 'earningsGrowth',
         'grossMargins', 'operatingMargins', 'profitMargins', 'returnOnEquity', 'fiftyTwoWeekLow', 'fiftyTwoWeekHigh', 'marketCap', 'trailingEps', 'forwardEps',
-        'targetMeanPrice', 'recommendationKey', 'numberOfAnalystOpinions', 'debtToEquity', 'freeCashflow', 'totalRevenue', 'netIncomeToCommon', 'mostRecentQuarter', 'shortName']
+        'targetMeanPrice', 'recommendationKey', 'numberOfAnalystOpinions', 'debtToEquity', 'freeCashflow', 'totalRevenue', 'netIncomeToCommon', 'mostRecentQuarter', 'shortName', 'regularMarketTime']
 out = {}
 try: out = json.load(open('us.json'))
 except Exception: pass
