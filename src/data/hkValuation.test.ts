@@ -4,6 +4,7 @@ import previous from '../../public/research/hk-2026-10-07/previous.json'
 import { hkValuationDetails } from './details/hkValuation'
 import { parseDetails } from './detailParser'
 import { scenarioPriceText } from './scenarioPrice'
+import { SECTOR_PICKS } from './futureTrendsSectorPicks'
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'))
 const valuation = read('public/research/hk-valuation-2026-10-20/audit.json')
@@ -59,6 +60,12 @@ describe('HK 2026-10-20 valuation overlay', () => {
       else if (ratio >= 2) expectedRating = '条件关注' // one valuation method caps priority
       else if (ratio >= 1) expectedRating = '条件关注'
       else expectedRating = '观察'
+      // 专题笔记给出的评级可以覆盖价格规则，但必须写明规则结果（目前是中芯 H、百济 H）
+      const noted = cap.match(/^专题笔记评级（[\d-]+）：(\S+?)，.*价格规则结果为(\S+?)（/)
+      if (noted) {
+        expect(noted[2], key).toBe(expectedRating)
+        expectedRating = noted[1]
+      }
       expect(item?.rating, `${key}: ${item?.ratioNote}; ${cap}`).toBe(expectedRating)
     }
   })
@@ -143,6 +150,11 @@ describe('HK 2026-10-20 valuation overlay', () => {
       let rating = '观察'
       if (review.rating === '等待证据' || (loss && !disputed)) rating = '回避'
       else if (ratio !== null && ratio >= 1 && ratio <= 8 && !disputed && !cyclical && (finance || !(q?.operatingCashflow < 0))) rating = '条件关注'
+      const noted = String(row.capReason).match(/^专题笔记评级（[\d-]+）：(\S+?)，.*价格规则结果为(\S+?)（/)
+      if (noted) {
+        expect(noted[2], code).toBe(rating)
+        rating = noted[1]
+      }
       expect(item.rating, code).toBe(rating)
       expect(row.rating, code).toBe(rating)
       if (finance) expect(row.capReason, code).not.toContain('operatingCashflow为负')
@@ -152,4 +164,55 @@ describe('HK 2026-10-20 valuation overlay', () => {
       .toEqual(['01958', '02015', '02238', '09866', '09868'])
   })
 
+  it('2026-12-06 修正：中芯 H、华虹 H 不再用错币种 EPS，百济 H 按每股口径，石药扣除一次性首付款', () => {
+    const actual = parseDetails(hkValuationDetails)
+    const prices = (key: string) => actual[key]!.scenarios!.map(s => priceOf(scenarioPriceText(s.price))!)
+    const current = (key: string) => priceOf(actual[key]!.ratioNote)!
+    const rows = Object.fromEntries(valuation.companies.map((r: { code: string }) => [r.code, r]))
+
+    // 中芯 H：PB 法，悲观价低于现价，评级按专题笔记为条件关注，门槛 HK$41.3
+    expect(prices('hk:00981')).toEqual([30.3, 63.2, 101.1])
+    expect(prices('hk:00981')[0]).toBeLessThan(current('hk:00981'))
+    expect(actual['hk:00981']!.rating).toBe('条件关注')
+    expect(actual['hk:00981']!.discipline?.zone).toContain('HK$41.3')
+    // (Base + 2 × Bear) ÷ 3 = 研究门槛
+    expect(Number(((63.2 + 2 * 30.3) / 3).toFixed(1))).toBe(41.3)
+
+    // 华虹 H：PB 法，现价高于基准，观察
+    expect(prices('hk:01347')).toEqual([30, 60, 105])
+    expect(prices('hk:01347')[0]).toBeLessThan(current('hk:01347'))
+    expect(actual['hk:01347']!.rating).toBe('观察')
+    for (const code of ['00981', '01347']) {
+      const text = actual[`hk:${code}`]!.scenarios!.map(s => s.assumption).join('\n')
+      expect(text, code).toContain('人民币')
+      expect(text, code).not.toMatch(/×情景系数.*USD/)
+    }
+
+    // 百济 H：用专题笔记每 ADS 情景价 $209 / $384 / $570 按 1 ADS = 13 股 H 股折港元，不再把每 ADS EPS 直接套在 H 股上（旧版高估约 13 倍）
+    const [bear, base, bull] = prices('hk:06160')
+    expect(bear).toBeCloseTo((209 / 13) * 7.78, 0)
+    expect(base).toBeCloseTo((384 / 13) * 7.78, 0)
+    expect(bull).toBeCloseTo((570 / 13) * 7.78, 0)
+    expect(base).toBeLessThan(current('hk:06160'))
+    expect(actual['hk:06160']!.scenarios!.map(s => s.assumption).join('\n')).toContain('13')
+    expect(rows['06160'].rating).toBe('高质量不追价')
+
+    // 汇率说明与实际所用币种对一致：美元财报公司不再写 CNYHKD
+    for (const row of valuation.companies) {
+      if (row.calculation.multiples && row.financialCurrency === 'USD') {
+        for (const s of row.scenarios) expect(s.assumption, row.code).not.toContain('CNYHKD')
+      }
+    }
+
+    // 石药：两处评级统一为观察，情景价不含阿斯利康一次性首付款
+    expect(actual['hk:01093']!.rating).toBe('观察')
+    expect(prices('hk:01093')).toEqual([5.7, 9.2, 12.8])
+    expect(actual['hk:01093']!.discipline?.zone).toContain('HK$6.9')
+    const cspc = SECTOR_PICKS.biotech.picks.find(p => p.code === '1093.HK')
+    expect(cspc?.tier).toBe(actual['hk:01093']!.rating)
+    // 中芯 H 在赛道排序里的评级与覆盖层一致（评级只指 H 股）
+    const smic = SECTOR_PICKS.semi.picks.find(p => p.code === '688981 / 0981.HK')
+    expect(smic?.tier).toBe(actual['hk:00981']!.rating)
+    expect(SECTOR_PICKS.semi.rules.join('')).not.toContain('约为 A 股的一半')
+  })
 })

@@ -1177,19 +1177,19 @@
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=0.97463 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=0.97463 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "10× PE；食物饮品行业假设，单一倍数方法",
           "price": 61.19
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=0.97463 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=0.97463 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "13× PE；食物饮品行业假设，单一倍数方法",
           "price": 99.43
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=0.97463 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=0.97463 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "16× PE；食物饮品行业假设，单一倍数方法",
           "price": 140.73
         }
@@ -1363,19 +1363,19 @@
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=8.28427 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=8.28427 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "8× PE；工用运输行业假设，单一倍数方法",
           "price": 416.06
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=8.28427 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=8.28427 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "11× PE；工用运输行业假设，单一倍数方法",
           "price": 715.11
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=8.28427 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=8.28427 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "14× PE；工用运输行业假设，单一倍数方法",
           "price": 1046.66
         }
@@ -1744,19 +1744,19 @@
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=7.24679 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=7.24679 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "10× PE；家庭电器及用品行业假设，单一倍数方法",
           "price": 454.95
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=7.24679 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=7.24679 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "13× PE；家庭电器及用品行业假设，单一倍数方法",
           "price": 739.29
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=7.24679 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=7.24679 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "16× PE；家庭电器及用品行业假设，单一倍数方法",
           "price": 1046.38
         }
@@ -2727,47 +2727,42 @@
       "ttmEps": 1.02,
       "forwardEps": 1.7938054,
       "operatingCashflow": 5492147200,
-      "method": "前瞻 EPS × 行业 PE（单一倍数法；倍数为研究假设 12/16/20×）",
+      "method": "PB 法（2027E 每股净资产约 21.5 元 × PB 1.2/2.5/4.0，按港币兑人民币 0.8503 折港元；专题笔记 2026-12-06）",
       "calculation": {
-        "forwardEps": 1.7938054,
+        "noteOverride": "docs/research/china-semiconductor-2026-12-06.md",
+        "noteDate": "2026-12-06",
+        "vendorForwardEps": 1.7938054,
         "financialCurrency": "USD",
-        "currency": "HKD",
-        "fx": 7.8474,
-        "multiples": [
-          12,
-          16,
-          20
-        ],
-        "scenarioFactors": [
-          0.8,
-          1.0,
-          1.15
+        "scenarioPrices": [
+          30.3,
+          63.2,
+          101.1
         ]
       },
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=1.79381 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "12× PE；半导体行业假设，单一倍数方法",
-          "price": 135.14
+          "assumption": "旧输入 forwardEps=1.79381 USD 币种与每股基数都不对：一致预期 2026E EPS 为人民币 1.035 元（约 HK$1.21，2026E PE 约 41.8×），代工厂 ROE 低、PE 波动大，改用 PB 法；情景价取自 docs/research/china-semiconductor-2026-12-06.md（2026-12-06）",
+          "multiple": "PB 1.2×；2022–24 年 H 股 PB 低位",
+          "price": 30.3
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=1.79381 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "16× PE；半导体行业假设，单一倍数方法",
-          "price": 225.23
+          "assumption": "旧输入 forwardEps=1.79381 USD 币种与每股基数都不对：一致预期 2026E EPS 为人民币 1.035 元（约 HK$1.21，2026E PE 约 41.8×），代工厂 ROE 低、PE 波动大，改用 PB 法；情景价取自 docs/research/china-semiconductor-2026-12-06.md（2026-12-06）",
+          "multiple": "PB 2.5×；含战略稀缺溢价",
+          "price": 63.2
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=1.79381 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "20× PE；半导体行业假设，单一倍数方法",
-          "price": 323.76
+          "assumption": "旧输入 forwardEps=1.79381 USD 币种与每股基数都不对：一致预期 2026E EPS 为人民币 1.035 元（约 HK$1.21，2026E PE 约 41.8×），代工厂 ROE 低、PE 波动大，改用 PB 法；情景价取自 docs/research/china-semiconductor-2026-12-06.md（2026-12-06）",
+          "multiple": "PB 4.0×",
+          "price": 101.1
         }
       ],
-      "ratio": null,
-      "rating": "观察",
-      "capReason": "悲观价不低于现价，盈亏比异常；保留情景但评级观察",
-      "missing": "悲观价不低于现价，盈亏比异常；保留情景但评级观察",
+      "ratio": 0.6009732360097324,
+      "rating": "条件关注",
+      "capReason": "专题笔记评级（2026-12-06）：条件关注，到 ≤HK$41.3 且 Q4 毛利率 ≥26% 才分批；现价未到门槛；价格规则结果为观察（ratio<1）",
+      "missing": null,
       "oldRating": "观察"
     },
     {
@@ -2809,19 +2804,19 @@
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=3.01745 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=3.01745 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "12× PE；资讯科技器材行业假设，单一倍数方法",
           "price": 227.32
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=3.01745 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=3.01745 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "16× PE；资讯科技器材行业假设，单一倍数方法",
           "price": 378.87
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=3.01745 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=3.01745 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "20× PE；资讯科技器材行业假设，单一倍数方法",
           "price": 544.62
         }
@@ -3099,46 +3094,41 @@
       "ttmEps": 0.73,
       "forwardEps": 0.6667,
       "operatingCashflow": 13533776896,
-      "method": "前瞻 EPS × 行业 PE（单一倍数法；倍数为研究假设 12/16/20×）",
+      "method": "核心净利 × PE + 净现金与 BD 管线（专题笔记 2026-12-06；核心净利 33/40/48 亿元 × 11/15/18 倍，加 0/100/200 亿元；净现金未核实）",
       "calculation": {
-        "forwardEps": 0.6667,
+        "noteOverride": "docs/research/china-biotech-global-2026-12-06.md",
+        "noteDate": "2026-12-06",
+        "vendorForwardEps": 0.6667,
         "financialCurrency": "CNY",
-        "currency": "HKD",
-        "fx": 1.1698,
-        "multiples": [
-          12,
-          16,
-          20
-        ],
-        "scenarioFactors": [
-          0.8,
-          1.0,
-          1.15
+        "scenarioPrices": [
+          5.7,
+          9.2,
+          12.8
         ]
       },
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=0.6667 CNY（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "12× PE；药品及生物科技行业假设，单一倍数方法",
-          "price": 7.49
+          "assumption": "供应商 forwardEps=0.6667 CNY 含阿斯利康一次性首付款（约 57 亿元，转引），不能当持续利润乘 PE；改用扣除授权后的核心利润；情景价取自 docs/research/china-biotech-global-2026-12-06.md（2026-12-06）",
+          "multiple": "核心净利 33 亿元 × 11 倍",
+          "price": 5.7
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=0.6667 CNY（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "16× PE；药品及生物科技行业假设，单一倍数方法",
-          "price": 12.48
+          "assumption": "供应商 forwardEps=0.6667 CNY 含阿斯利康一次性首付款（约 57 亿元，转引），不能当持续利润乘 PE；改用扣除授权后的核心利润；情景价取自 docs/research/china-biotech-global-2026-12-06.md（2026-12-06）",
+          "multiple": "核心净利 40 亿元 × 15 倍 + 100 亿元",
+          "price": 9.2
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=0.6667 CNY（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "20× PE；药品及生物科技行业假设，单一倍数方法",
-          "price": 17.94
+          "assumption": "供应商 forwardEps=0.6667 CNY 含阿斯利康一次性首付款（约 57 亿元，转引），不能当持续利润乘 PE；改用扣除授权后的核心利润；情景价取自 docs/research/china-biotech-global-2026-12-06.md（2026-12-06）",
+          "multiple": "核心净利 48 亿元 × 18 倍 + 200 亿元",
+          "price": 12.8
         }
       ],
-      "ratio": 4.015075376884426,
-      "rating": "条件关注",
-      "capReason": "单一方法，优先关注封顶条件关注",
+      "ratio": 0.25673249551166966,
+      "rating": "观察",
+      "capReason": "ratio<1",
       "missing": null,
       "oldRating": "观察"
     },
@@ -3920,47 +3910,42 @@
       "ttmEps": 0.46,
       "forwardEps": 1.4298943,
       "operatingCashflow": 898657024,
-      "method": "前瞻 EPS × 行业 PE（单一倍数法；倍数为研究假设 12/16/20×）",
+      "method": "PB 法（2027E 每股净资产约 25.5 元 × PB 1.0/2.0/3.5，按港币兑人民币 0.8503 折港元；专题笔记 2026-12-06）",
       "calculation": {
-        "forwardEps": 1.4298943,
+        "noteOverride": "docs/research/china-semiconductor-2026-12-06.md",
+        "noteDate": "2026-12-06",
+        "vendorForwardEps": 1.4298943,
         "financialCurrency": "USD",
-        "currency": "HKD",
-        "fx": 7.8474,
-        "multiples": [
-          12,
-          16,
-          20
-        ],
-        "scenarioFactors": [
-          0.8,
-          1.0,
-          1.15
+        "scenarioPrices": [
+          30.0,
+          60.0,
+          105.0
         ]
       },
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=1.42989 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "12× PE；半导体行业假设，单一倍数方法",
-          "price": 107.72
+          "assumption": "旧输入 forwardEps=1.42989 USD 币种与每股基数都不对：一致预期 2026E EPS 为人民币 0.762 元（约 HK$0.90，2026E PE 约 84.8×），改用 PB 法；情景价取自 docs/research/china-semiconductor-2026-12-06.md（2026-12-06）",
+          "multiple": "PB 1.0×",
+          "price": 30.0
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=1.42989 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "16× PE；半导体行业假设，单一倍数方法",
-          "price": 179.54
+          "assumption": "旧输入 forwardEps=1.42989 USD 币种与每股基数都不对：一致预期 2026E EPS 为人民币 0.762 元（约 HK$0.90，2026E PE 约 84.8×），改用 PB 法；情景价取自 docs/research/china-semiconductor-2026-12-06.md（2026-12-06）",
+          "multiple": "PB 2.0×",
+          "price": 60.0
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=1.42989 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "20× PE；半导体行业假设，单一倍数方法",
-          "price": 258.08
+          "assumption": "旧输入 forwardEps=1.42989 USD 币种与每股基数都不对：一致预期 2026E EPS 为人民币 0.762 元（约 HK$0.90，2026E PE 约 84.8×），改用 PB 法；情景价取自 docs/research/china-semiconductor-2026-12-06.md（2026-12-06）",
+          "multiple": "PB 3.5×",
+          "price": 105.0
         }
       ],
-      "ratio": null,
+      "ratio": -0.34782608695652173,
       "rating": "观察",
-      "capReason": "悲观价不低于现价，盈亏比异常；保留情景但评级观察",
-      "missing": "悲观价不低于现价，盈亏比异常；保留情景但评级观察",
+      "capReason": "ratio<1",
+      "missing": null,
       "oldRating": "观察"
     },
     {
@@ -4718,19 +4703,19 @@
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=0.373922 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=0.373922 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "10× PE；食物饮品行业假设，单一倍数方法",
           "price": 23.47
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=0.373922 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=0.373922 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "13× PE；食物饮品行业假设，单一倍数方法",
           "price": 38.15
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=0.373922 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=0.373922 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "16× PE；食物饮品行业假设，单一倍数方法",
           "price": 53.99
         }
@@ -4904,19 +4889,19 @@
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=1.11769 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=1.11769 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "10× PE；旅游及消闲设施行业假设，单一倍数方法",
           "price": 70.17
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=1.11769 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=1.11769 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "13× PE；旅游及消闲设施行业假设，单一倍数方法",
           "price": 114.02
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=1.11769 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=1.11769 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "16× PE；旅游及消闲设施行业假设，单一倍数方法",
           "price": 161.38
         }
@@ -7099,47 +7084,42 @@
       "ttmEps": 3.36,
       "forwardEps": 6.858663,
       "operatingCashflow": 1484056064,
-      "method": "前瞻 EPS × 行业 PE（单一倍数法；倍数为研究假设 12/16/20×）",
+      "method": "专题笔记每 ADS 情景价 $209 / $384 / $570（2027E EPS $9.5 / $12.8 / $15 × 22 / 30 / 38 倍）÷ 13（1 ADS = 13 股 H 股）× 美元兑港元 7.78（专题笔记 2026-12-06）",
       "calculation": {
-        "forwardEps": 6.858663,
+        "noteOverride": "docs/research/china-biotech-global-2026-12-06.md",
+        "noteDate": "2026-12-06",
+        "vendorForwardEps": 6.858663,
         "financialCurrency": "USD",
-        "currency": "HKD",
-        "fx": 7.8474,
-        "multiples": [
-          12,
-          16,
-          20
-        ],
-        "scenarioFactors": [
-          0.8,
-          1.0,
-          1.15
+        "scenarioPrices": [
+          125.1,
+          229.8,
+          341.1
         ]
       },
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=6.85866 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "12× PE；药品及生物科技行业假设，单一倍数方法",
-          "price": 516.7
+          "assumption": "供应商 forwardEps=6.85866 USD 是每 ADS 口径；1 ADS = 13 股 H 股（旧版把每 ADS EPS 直接套在 H 股上，情景价高估约 13 倍）；改用专题笔记的 ADS 情景价按 13:1 折算；情景价取自 docs/research/china-biotech-global-2026-12-06.md（2026-12-06）",
+          "multiple": "2027E EPS $9.5 × 22 倍",
+          "price": 125.1
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=6.85866 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "16× PE；药品及生物科技行业假设，单一倍数方法",
-          "price": 861.16
+          "assumption": "供应商 forwardEps=6.85866 USD 是每 ADS 口径；1 ADS = 13 股 H 股（旧版把每 ADS EPS 直接套在 H 股上，情景价高估约 13 倍）；改用专题笔记的 ADS 情景价按 13:1 折算；情景价取自 docs/research/china-biotech-global-2026-12-06.md（2026-12-06）",
+          "multiple": "2027E EPS $12.8 × 30 倍",
+          "price": 229.8
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=6.85866 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
-          "multiple": "20× PE；药品及生物科技行业假设，单一倍数方法",
-          "price": 1237.92
+          "assumption": "供应商 forwardEps=6.85866 USD 是每 ADS 口径；1 ADS = 13 股 H 股（旧版把每 ADS EPS 直接套在 H 股上，情景价高估约 13 倍）；改用专题笔记的 ADS 情景价按 13:1 折算；情景价取自 docs/research/china-biotech-global-2026-12-06.md（2026-12-06）",
+          "multiple": "2027E EPS $15 × 38 倍",
+          "price": 341.1
         }
       ],
-      "ratio": null,
-      "rating": "观察",
-      "capReason": "悲观价不低于现价，盈亏比异常；保留情景但评级观察",
-      "missing": "悲观价不低于现价，盈亏比异常；保留情景但评级观察",
+      "ratio": -0.25586353944562895,
+      "rating": "高质量不追价",
+      "capReason": "专题笔记评级（2026-12-06）：高质量不追价，现价高于 Base，等到 ≤HK$161 才考虑；价格规则结果为观察（ratio<1）",
+      "missing": null,
       "oldRating": "观察"
     },
     {
@@ -7894,19 +7874,19 @@
       "scenarios": [
         {
           "name": "悲观",
-          "assumption": "input.json quotes.forwardEps=25.9979 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=25.9979 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 0.8；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "10× PE；旅游及消闲设施行业假设，单一倍数方法",
           "price": 1632.13
         },
         {
           "name": "基准",
-          "assumption": "input.json quotes.forwardEps=25.9979 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=25.9979 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "13× PE；旅游及消闲设施行业假设，单一倍数方法",
           "price": 2652.21
         },
         {
           "name": "乐观",
-          "assumption": "input.json quotes.forwardEps=25.9979 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 1.1698（CNYHKD=X，快照2026-10-07）",
+          "assumption": "input.json quotes.forwardEps=25.9979 USD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 1.15；换算至 HKD 汇率 7.8474（USDHKD=X，快照2026-10-07）",
           "multiple": "16× PE；旅游及消闲设施行业假设，单一倍数方法",
           "price": 3753.89
         }
@@ -8380,8 +8360,9 @@
     }
   ],
   "ratingDistribution": {
-    "观察": 106,
+    "观察": 105,
     "条件关注": 16,
-    "回避": 5
+    "回避": 5,
+    "高质量不追价": 1
   }
 }

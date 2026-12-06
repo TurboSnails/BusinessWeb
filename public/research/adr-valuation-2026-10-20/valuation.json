@@ -245,9 +245,9 @@
   "maxYield": 8.0
  },
  "distribution": {
-  "回避": 5,
+  "回避": 4,
   "条件关注": 11,
-  "观察": 50
+  "观察": 51
  },
  "oldDistribution": {
   "等待证据": 5,
@@ -258,7 +258,7 @@
   "cyclical": 2,
   "cyclical(no-effect)": 9,
   "data-flag": 2,
-  "loss": 5,
+  "loss": 4,
   "loss-vendor-conflict": 2,
   "missing-value": 8,
   "ratio>8": 3,
@@ -1655,15 +1655,22 @@
    "dividendYield": 0,
    "loss": true,
    "flags": [],
-   "model": null,
-   "ratio": null,
-   "rating": "回避",
+   "model": {
+    "method": "note-ps",
+    "source": "docs/research/autonomous-driving-2026-12-06.md",
+    "price": [
+     5.5,
+     9.9,
+     18.0
+    ],
+    "threshold": 6.966666666666666
+   },
+   "ratio": 0.7120622568093384,
+   "rating": "观察",
    "oldRating": "等待证据",
    "capped": null,
-   "capReasons": [
-    "loss"
-   ],
-   "missing": "TTM EPS 为负（供应商 epsTrailingTwelveMonths -0.47），不套 PE 情景、不给赔率"
+   "capReasons": [],
+   "missing": null
   },
   {
    "code": "LI",

@@ -32,7 +32,7 @@ NTES,网易,cninternet,pe,104.29,77.68,140.08,207.50,1.34,观察,条件关注,
 TCOM,携程,cninternet,pe,39.76,23.63,53.48,86.79,0.85,观察,观察,
 YUMC,百胜中国,cnconsumer,pe,52.74,29.67,50.65,74.50,,观察,观察,
 NIO,蔚来,auto,pe,2.40,[MISSING],[MISSING],[MISSING],,等待证据,回避,loss
-XPEV,小鹏汽车,auto,pe,8.07,[MISSING],[MISSING],[MISSING],,等待证据,回避,loss
+XPEV,小鹏汽车,auto,pe,8.07,5.50,9.90,18.00,0.71,等待证据,观察,
 LI,理想汽车,auto,pe,11.44,[MISSING],[MISSING],[MISSING],,等待证据,回避,loss
 ZTO,中通快递,cnlogistics,pe,19.92,16.07,26.91,39.13,1.81,观察,条件关注,
 BEKE,贝壳,propsvc,pe,18.46,10.58,17.71,24.89,,观察,观察,cyclical(no-effect)

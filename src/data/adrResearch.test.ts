@@ -61,7 +61,9 @@ describe('非标普全部分类的原件复核与运行时覆盖', () => {
     expect(metric('SHOP', '原件财务核读')).toContain('1,063m')
     expect(metric('VIPS', '原件财务核读')).toContain('5.79bn')
     // 10-07 复核的「等待证据」在 2026-10-20 估值初稿中统一记为回避；其余公司不因供应商 EPS 为负而机械回避
-    for (const code of ['CPNG', 'NIO', 'XPEV', 'LI', 'SPCX']) expect(find(code).rating).toBe('回避')
+    for (const code of ['CPNG', 'NIO', 'LI', 'SPCX']) expect(find(code).rating).toBe('回避')
+    // XPEV：2026-12-06 智能驾驶研究笔记按 P/S 重建情景（5.5 / 9.9 / 18.0），按同一阶梯从情景重算为观察
+    expect(find('XPEV').rating).toBe('观察')
     for (const code of ['BIDU', 'HMC']) expect(find(code).rating).toBe('观察')
     expect(find('SPCX').segments?.map(s => s.name)).toEqual(['Space', 'Connectivity', 'AI'])
     // 估值初稿覆盖层的结论格式为「评级（估值初稿，未认证）：{10-07 公司专属判断}；估值：…」，事实复核结论仍随 judgment 保留

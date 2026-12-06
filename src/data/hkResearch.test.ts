@@ -42,7 +42,9 @@ describe('港股本轮研究不会被历史手工页和筛选数据覆盖', () =
       const c = companies.find(x => x.code === code)!
       expect(c.auto, code).toBeFalsy()
       expect(c.scenarios, code).toHaveLength(3)
-      expect(c.scenarios!.every(s => scenarioPriceText(s.price).includes('[MISSING]')), code).toBe(true)
+      // 09660 地平线：2026-12-06 智能驾驶研究笔记补了 EV/S 情景（HK$1.74 / 3.10 / 5.34，未认证），其余仍不编造情景价
+      if (code === '09660') expect(c.scenarios!.map(s => scenarioPriceText(s.price))).toEqual(['HK$1.74（研究假设，未认证）', 'HK$3.10（研究假设，未认证）', 'HK$5.34（研究假设，未认证）'])
+      else expect(c.scenarios!.every(s => scenarioPriceText(s.price).includes('[MISSING]')), code).toBe(true)
       expect(c.rating, code).not.toMatch(/^未估值/)
     }
     for (const c of screened) {
