@@ -84,6 +84,46 @@ SECTOR_BANDS = {
     '黄金及贵金属': (8,11,14),
     '房地产投资信托': (8,11,14),
 }
+# 2026-12-06 专题笔记对冻结输入的修正（docs/research/china-semiconductor-2026-12-06.md、
+# china-biotech-global-2026-12-06.md 第 7 节及 .verify.md「必须改的」）。每日重跑时仍按这里的口径生成。
+# - perShareDivisor：供应商 forwardEps 是每 ADS 口径，H 股要除以 ADS 换股比。
+# - scenarios：供应商 EPS 不可用（币种/每股基数错，或含一次性授权收入）时，改用笔记的三情景价（HKD）。
+# - rating：笔记给出、与价格规则结果不同的评级；保留规则结果写进封顶说明。
+NOTE_DATE = '2026-12-06'
+NOTE_OVERRIDES = {
+    '00981': {
+        'note': 'docs/research/china-semiconductor-2026-12-06.md',
+        'method': 'PB 法（2027E 每股净资产约 21.5 元 × PB 1.2/2.5/4.0，按港币兑人民币 0.8503 折港元；专题笔记 2026-12-06）',
+        'scenarios': (30.3, 63.2, 101.1),
+        'multiples': ('PB 1.2×；2022–24 年 H 股 PB 低位', 'PB 2.5×；含战略稀缺溢价', 'PB 4.0×'),
+        'epsFix': '旧输入 forwardEps=1.79381 USD 币种与每股基数都不对：一致预期 2026E EPS 为人民币 1.035 元（约 HK$1.21，2026E PE 约 41.8×），代工厂 ROE 低、PE 波动大，改用 PB 法',
+        'zone': '专题笔记 2:1 研究门槛 ≤HK$41.3（=(Base+2×Bear)÷3），且 2027-02 公布的 Q4 毛利率 ≥26%',
+        'rating': '条件关注',
+        'ratingReason': '专题笔记评级（2026-12-06）：条件关注，到 ≤HK$41.3 且 Q4 毛利率 ≥26% 才分批；现价未到门槛',
+    },
+    '01347': {
+        'note': 'docs/research/china-semiconductor-2026-12-06.md',
+        'method': 'PB 法（2027E 每股净资产约 25.5 元 × PB 1.0/2.0/3.5，按港币兑人民币 0.8503 折港元；专题笔记 2026-12-06）',
+        'scenarios': (30.0, 60.0, 105.0),
+        'multiples': ('PB 1.0×', 'PB 2.0×', 'PB 3.5×'),
+        'epsFix': '旧输入 forwardEps=1.42989 USD 币种与每股基数都不对：一致预期 2026E EPS 为人民币 0.762 元（约 HK$0.90，2026E PE 约 84.8×），改用 PB 法',
+        'zone': '专题笔记 2:1 研究门槛 ≤HK$40（=(Base+2×Bear)÷3）',
+    },
+    '06160': {
+        'note': 'docs/research/china-biotech-global-2026-12-06.md',
+        'perShareDivisor': 13,
+        'epsFix': '供应商 forwardEps=6.85866 USD 是每 ADS 口径；1 ADS = 13 股 H 股，按每股 0.52759 USD 计算（旧版把每 ADS EPS 直接套在 H 股上，情景价高估约 13 倍）',
+        'zone': '专题笔记评级高质量不追价：2:1 研究门槛 ONC ≤US$267（约 HK$161 / H 股）',
+    },
+    '01093': {
+        'note': 'docs/research/china-biotech-global-2026-12-06.md',
+        'method': '核心净利 × PE + 净现金与 BD 管线（专题笔记 2026-12-06；核心净利 33/40/48 亿元 × 11/15/18 倍，加 0/100/200 亿元；净现金未核实）',
+        'scenarios': (5.7, 9.2, 12.8),
+        'multiples': ('核心净利 33 亿元 × 11 倍', '核心净利 40 亿元 × 15 倍 + 100 亿元', '核心净利 48 亿元 × 18 倍 + 200 亿元'),
+        'epsFix': '供应商 forwardEps=0.6667 CNY 含阿斯利康一次性首付款（约 57 亿元，转引），不能当持续利润乘 PE；改用扣除授权后的核心利润',
+        'zone': '专题笔记 2:1 研究门槛 ≤HK$6.9，且年报披露的净现金 ≥150 亿元',
+    },
+}
 DIV_MIN, DIV_MAX = 3.0, 8.0
 DIV_YIELDS, DIV_FACTORS = (7.0,5.0,4.0), (.8,1.0,1.05)
 
@@ -134,6 +174,10 @@ for c in companies:
     cur=q.get('currency','HKD'); fcur=q.get('financialCurrency',cur)
     fx_mult=fx if cur=='HKD' and fcur=='CNY' else (data['fx']['USDHKD=X']['regularMarketPrice'] if cur=='HKD' and fcur=='USD' else 1.0)
     ttm=q.get('trailingEps'); forward=q.get('forwardEps')
+    override=NOTE_OVERRIDES.get(code,{})
+    vendor_forward=forward
+    if forward is not None and override.get('perShareDivisor'):
+        forward=float(forward)/override['perShareDivisor']
     sector=c.get('sector',''); is_fin=any(x in sector for x in FINANCE); is_reit=any(x.lower() in sector.lower() for x in REIT) or code=='00823'
     cyc=any(x in sector for x in CYCLICAL)
     ocf=q.get('operatingCashflow')
@@ -147,15 +191,26 @@ for c in companies:
             d=defs[i] if i<len(defs) else {}
             asum=(f"模型字段 {['bear','base','bull'][i]}；情景参数 {json.dumps(d,ensure_ascii=False,sort_keys=True)}" if d else f"采用 models.json {['bear','base','bull'][i]} 字段")
             scenarios.append((name,asum,method,val))
+    elif override.get('scenarios'):
+        method=override['method']
+        calc={'noteOverride':override['note'],'noteDate':NOTE_DATE,'vendorForwardEps':vendor_forward,'financialCurrency':fcur,'scenarioPrices':list(override['scenarios'])}
+        for name,val,mult in zip(('悲观','基准','乐观'),override['scenarios'],override['multiples']):
+            scenarios.append((name,f"{override['epsFix']}；情景价取自 {override['note']}（{NOTE_DATE}）",mult,val))
     elif not is_fin and not is_reit and forward is not None and float(forward)>0 and ttm is not None and float(ttm)>0:
         # Analyst-set broad sector PE bands; always a single-multiple method, so priority ratings cap at conditional.
         band=SECTOR_BANDS[sector]
         eps=float(forward)*fx_mult
         method=f'前瞻 EPS × 行业 PE（单一倍数法；倍数为研究假设 {band[0]}/{band[1]}/{band[2]}×）'
+        # 汇率说明按实际所用的币种对写（旧版对美元财报公司也写成 CNYHKD 1.1698，与计算所用 USDHKD 不符）
+        fx_label=f"换算至 HKD 汇率 {fx_mult:g}（{fcur}HKD=X，快照2026-10-07）"
+        eps_label=(f"input.json quotes.forwardEps={vendor_forward:g} {fcur}/ADS ÷ {override['perShareDivisor']}（1 ADS = {override['perShareDivisor']} 股 H 股）= 每股 {forward:.5f} {fcur}"
+                   if override.get('perShareDivisor') else f'input.json quotes.forwardEps={forward:g} {fcur}')
         for name,growth,mult in zip(('悲观','基准','乐观'),(.8,1.0,1.15),band):
             e=eps*growth; val=e*mult
-            scenarios.append((name,f'input.json quotes.forwardEps={forward:g} {fcur}（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 {growth:g}；换算至 HKD 汇率 {fx:g}（CNYHKD=X，快照2026-10-07）' if fx_mult!=1 else f'input.json quotes.forwardEps={forward:g} HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 {growth:g}',f'{mult}× PE；{sector}行业假设，单一倍数方法',val))
+            scenarios.append((name,f'{eps_label}（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 {growth:g}；{fx_label}' if fx_mult!=1 else f'input.json quotes.forwardEps={forward:g} HKD（2026-10-07 Yahoo 供应商共识，非公司指引）×情景系数 {growth:g}',f'{mult}× PE；{sector}行业假设，单一倍数方法',val))
         calc={'forwardEps':forward,'financialCurrency':fcur,'currency':cur,'fx':fx_mult,'multiples':band,'scenarioFactors':[.8,1.0,1.15]}
+        if override.get('perShareDivisor'):
+            calc.update({'vendorForwardEpsPerAds':vendor_forward,'adsToShares':override['perShareDivisor'],'noteOverride':override['note'],'noteDate':NOTE_DATE})
     elif is_fin:
         calc,missing=dividend_inputs(code,price)
         method='股息率法（单一方法；目标股息率7/5/4%，未校准历史分位）'
@@ -191,11 +246,15 @@ for c in companies:
     elif ratio>=2: rating='条件关注'; cap='单一方法，优先关注封顶条件关注'
     elif ratio>=1: rating='条件关注'; cap='ratio在1至2'
     else: rating='观察'; cap='ratio<1'
+    if override.get('rating') and override['rating']!=rating:
+        cap=f"{override['ratingReason']}；价格规则结果为{rating}（{cap}）"
+        rating=override['rating']
     row={'code':code,'name':c['name'],'sector':sector,'sectorBand':SECTOR_BANDS[sector],'cyclical':cyc,'financial':is_fin,'price':price,'priceDate':pdate,'priceSource':psource,'currency':cur,'financialCurrency':fcur,'ttmEps':ttm,'forwardEps':forward,'operatingCashflow':ocf,'method':method or None,'calculation':calc,'scenarios':[{'name':n,'assumption':a,'multiple':m,'price':v} for n,a,m,v in scenarios], 'ratio':ratio,'rating':rating,'capReason':cap,'missing':missing,'oldRating':old.get('@hk:'+code,{}).get('rt',c.get('rating','[MISSING]'))}
     rows.append(row)
     # Human-readable audit per company.
     lines=[f"# {code} {c['name']}：估值初稿（未认证）",'', '研究假设，仅供研究，不构成买卖建议。',f"- 现价：HK${money(price)}（{pdate}，{psource}；{price_obj.get('session','') if price_obj else '旧供应商报价'}）",f"- 输入追溯：public/research/hk-2026-10-07/input.json quotes[{q.get('symbol','')}], models.json[{code}]；公司事实复核截至2026-10-07。",f"- 盈利字段：trailingEps={ttm if ttm is not None else '[MISSING]'}；forwardEps={forward if forward is not None else '[MISSING]'}（2026-10-07 Yahoo供应商共识，非公司指引）；交易/财报币种={cur}/{fcur}" ]
     lines.append('- '+note)
+    if override: lines.append(f"- {NOTE_DATE} 修正（{override['note']}）：{override['epsFix']}。研究门槛：{override.get('zone','[MISSING]')}")
     if fx_mult!=1: lines.append(f'- 币种折算：1 {fcur} = {fx_mult:g} HKD，input.json fx 快照（2026-10-07）。')
     if is_fin:
         lines.append('- 金融股经营现金流口径不具可比性，不以供应商 operatingCashflow 为负封顶；仍受单一方法、ratio及复核规则约束。')
@@ -216,9 +275,12 @@ for c in companies:
     price_ref=f'{price:.6f}'.rstrip('0').rstrip('.')
     ratio_line=f'估值初稿（未认证）；现价 HK${price_ref}；'+(f'({money(scenarios[1][3])}−{price_ref})÷({price_ref}−{money(scenarios[0][3])})={ratio:.2f}:1' if ratio is not None else '[MISSING]（未建立有效盈亏比；悲观价不低于现价或价值缺失）')
     valuation_summary=(f"基准 {fmt_pct((scenarios[1][3]/price-1)*100)}，ratio {ratio:.2f}" if scenarios and ratio is not None else f"[MISSING]（{missing or '未建立有效盈亏比'}）")
+    if override.get('rating') and rating==override['rating'] and cap.startswith(override['ratingReason']): valuation_summary+=f"；{override['ratingReason']}"
     fact_mark='事实已复核；' if code in ('02269','02359') else ''
     retained={'09961':'历史核读：罚款35.21亿','09866':'历史核读：交割后预期持股30%'}.get(code)
-    rendered.append(f"@hk:{code}\nrt: {rating}\nh: {rating}（{fact_mark}估值初稿（未认证））：{review['judgment']}；估值：{valuation_summary}。仅为研究假设，不构成买卖建议。\n"+scenario_text+f"ratio: {ratio_line}；{cap}\nx: {note}估值初稿（未认证）；旧事实复核源 public/research/hk-2026-10-07；价格 {pdate}；估值方法 {method or '[MISSING]'}。\nz: [MISSING]（条件研究门槛未建立；估值不认证）\ni: {cap}；{retained+'；' if retained else ''}概率未赋值。\n")
+    fix_note=f"{NOTE_DATE} 修正：{override['epsFix']}。" if override else ''
+    zone=f"[MISSING]（站内条件研究门槛未认证）；{override['zone']}" if override.get('zone') else '[MISSING]（条件研究门槛未建立；估值不认证）'
+    rendered.append(f"@hk:{code}\nrt: {rating}\nh: {rating}（{fact_mark}估值初稿（未认证））：{review['judgment']}；估值：{valuation_summary}。仅为研究假设，不构成买卖建议。\n"+scenario_text+f"ratio: {ratio_line}；{cap}\nx: {note}{fix_note}估值初稿（未认证）；旧事实复核源 public/research/hk-2026-10-07；价格 {pdate}；估值方法 {method or '[MISSING]'}。\nz: {zone}\ni: {cap}；{retained+'；' if retained else ''}概率未赋值。\n")
     if retained:
         rendered[-1]=rendered[-1].replace('x: ',f'x: {retained}；',1)
 

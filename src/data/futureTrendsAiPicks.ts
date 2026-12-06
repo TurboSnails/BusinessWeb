@@ -7,7 +7,9 @@
 export const AI_PICKS_ASOF = '2026-10-08'
 export const AI_PICKS_PRICE_DATE = '2026-09-30'
 
+/** 前五档是程序化赛道排序的评级；后五档沿用专题研究笔记的评级用词（2026-12-06 起按笔记更新的公司使用） */
 export type PickTier = '条件关注' | '等回调' | '观察' | '回避追高' | '证据不足'
+  | '高质量不追价' | '不追价' | '高风险观察' | '回避' | '事件观察'
 
 export interface AiPick {
   name: string

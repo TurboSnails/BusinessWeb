@@ -160,6 +160,19 @@ CAP_TEXT = {
     'cyclical': '周期行业：需用中周期盈利估值，TTM / 前瞻低 PE 不自动代表便宜；未取得中周期盈利，评级封顶观察',
 }
 
+# 2026-12-06 专题笔记修正（docs/research/autonomous-driving-2026-12-06.md 第 4、7 节）：供应商 TTM EPS 为负、
+# 规则会判回避的公司，笔记已按营收倍数给出三情景时改用笔记情景，评级按同一阶梯从情景重算（不再按亏损机械回避）。
+ADR_NOTE_OVERRIDES = {
+    'XPEV': {
+        'note': 'docs/research/autonomous-driving-2026-12-06.md',
+        'scenarios': (5.5, 9.9, 18.0),
+        'assumption': '2027E 营收 1,000–1,150 亿元（专题笔记假设）；Q3 营收 242.8 亿元（+19%）、车辆毛利率 13.1%、现金 454 亿元，Q4 指引交付 16.9–17.4 万辆，10-26 获广州 L4 示范运营资格；仍亏损，PE 不适用',
+        'multiples': ('0.35× P/S（国内整车 P/S 区间下沿）', '0.6× P/S', '1.0× P/S'),
+        'method': '专题笔记 2026-12-06 的 P/S 法（0.35/0.6/1.0×，参照国内整车 P/S 区间）；亏损公司不用 PE',
+        'why': '专题笔记（2026-12-06）按 P/S 重建情景，规则从情景重算为观察，研究门槛 ≤US$7.0',
+    },
+}
+
 records, blocks = [], []
 for code in codes:
     q = yq[code]
@@ -188,7 +201,17 @@ for code in codes:
     trig = [f'压力：{fo["risk"]}', f'验证：{fo["watch"]}', f'兑现：{fo["driver"]}']
     missing_reason = None
 
-    if loss:
+    ov = ADR_NOTE_OVERRIDES.get(code)
+    if ov:
+        valued = True
+        cname = CLS[cls][0]
+        values = list(ov['scenarios'])
+        for i in range(3):
+            scen.append(dict(name=names[i], prob='[MISSING]（未赋概率）', assumption=ov['assumption'] + f'；情景价取自 {ov["note"]}',
+                             multiple=ov['multiples'][i], price=f'{usd(values[i])}（估值初稿）', change=chg(values[i], P), trigger=trig[i]))
+        model = dict(method='note-ps', source=ov['note'], price=values)
+        mult_note = ov['method']
+    elif loss:
         valued = False
         cname = DIV[0] if method == 'div' else CLS[cls][0]
         missing_reason = f'TTM EPS 为负（供应商 epsTrailingTwelveMonths {eps_t}），不套 PE 情景、不给赔率' + ('' if old == '等待证据' else '；与 2026-10-07 原件复核「观察」口径冲突，待核读，不机械判回避')
@@ -285,13 +308,14 @@ for code in codes:
         model['threshold'] = threshold
         zone = f'条件研究门槛 P ≤ {usd(threshold)}，按 (Base+2×Bear)/3 反推；是研究假设，不是已认证买入区，悲观价不保证最大损失。'
 
-    rating, capped = rate_ladder(valued and not loss, flags, ratio, cls)
-    if loss and old != '等待证据':
+    loss_rule = loss and not ov  # 笔记已重建情景的亏损公司按情景评级
+    rating, capped = rate_ladder(valued and not loss_rule, flags, ratio, cls)
+    if loss_rule and old != '等待证据':
         rating = '观察'  # 供应商 EPS 为负但 10-07 原件复核为观察：不机械判回避，待核读
     cap_reasons = []
-    if loss and old != '等待证据':
+    if loss_rule and old != '等待证据':
         cap_reasons.append('loss-vendor-conflict')
-    elif loss:
+    elif loss_rule:
         cap_reasons.append('loss')
     elif model is None:
         cap_reasons.append('missing-value')
@@ -306,9 +330,11 @@ for code in codes:
     ratio_line = f'现价 {usd(P)}；{ratio_txt}；未四舍五入计算；盈利 / 股息与倍数均为研究假设，不认证可交易赔率。'
     base_txt = f'基准 {scen[1]["price"].replace("（估值初稿）", "")}（{scen[1]["change"]}）' if model else '情景价 [MISSING]'
     why_rt = {'loss': 'TTM 亏损按规则回避（10-07 原件复核亦为等待证据）', 'loss-vendor-conflict': '供应商 EPS 为负但 10-07 原件复核为观察，口径冲突待核读，保留观察', 'missing-value': '未建立可核验价值，ratio 缺失'}.get(cap_reasons[0] if cap_reasons else '', '')
+    if ov:
+        why_rt = ov['why']
     if not why_rt:
         why_rt = CAP_TEXT[capped] if capped else ('数据不稳定标记' if flags else (f'赔率 {ratio:.2f}:1' if ratio is not None else ratio_txt))
-    method_txt = ('普通股 ROE-PB 法' if model and model['method'] == 'roe-pb' else '股息率法') if method == 'div' else 'PE 法'
+    method_txt = 'P/S 法' if ov else (('普通股 ROE-PB 法' if model and model['method'] == 'roe-pb' else '股息率法') if method == 'div' else 'PE 法')
     headline = f'{rating}（估值初稿，未认证）：{judgment}；估值：{cname}类{method_txt}，{base_txt}；{why_rt}。仅为研究假设，不构成买卖建议。'
 
     x = [f'{input_note(s["date"], fallback)}估值初稿（未认证）；{eps_src}。', price_src + '。', fx_note(fc) + f'；证券单位：{models[code]["instrument"]}。']
