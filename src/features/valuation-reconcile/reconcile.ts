@@ -3,11 +3,12 @@
 // 规则固定、可复核：不编数、不补默认值；离散度大或方向相反（一个在现价上、一个在现价下）时降级，不合成单一估值。
 // 纯函数、不引任何模块：公司页、候选池与服务端每日提醒邮件共用。
 
-export type ValuationSourceKind = 'research-valuation' | 'research-scenarios' | 'dcf-record' | 'dcf-auto' | 'valuation-workbench' | 'comprehensive-draft'
-/** 方法族：同族只取一个代表计权（研究估值优先于原研究情景，本人 DCF 优先于自动 DCF），其余列出但不计权 */
+export type ValuationSourceKind = 'note-scenarios' | 'research-valuation' | 'research-scenarios' | 'dcf-record' | 'dcf-auto' | 'valuation-workbench' | 'comprehensive-draft'
+/** 方法族：同族只取一个代表计权（专题笔记情景优先于研究估值，研究估值优先于原研究情景，本人 DCF 优先于自动 DCF），其余列出但不计权 */
 export type ValuationFamily = 'research' | 'dcf' | 'workbench' | 'comprehensive'
 
 export const SOURCE_LABEL: Record<ValuationSourceKind, string> = {
+  'note-scenarios': '专题笔记三情景',
   'research-valuation': '研究估值',
   'research-scenarios': '原研究三情景',
   'dcf-record': '本人 DCF',
@@ -16,14 +17,14 @@ export const SOURCE_LABEL: Record<ValuationSourceKind, string> = {
   'comprehensive-draft': '综合估值草稿',
 }
 export const FAMILY_OF: Record<ValuationSourceKind, ValuationFamily> = {
-  'research-valuation': 'research', 'research-scenarios': 'research',
+  'note-scenarios': 'research', 'research-valuation': 'research', 'research-scenarios': 'research',
   'dcf-record': 'dcf', 'dcf-auto': 'dcf',
   'valuation-workbench': 'workbench', 'comprehensive-draft': 'comprehensive',
 }
 export const FAMILY_LABEL: Record<ValuationFamily, string> = { research: '研究', dcf: 'DCF', workbench: '估值工作台', comprehensive: '综合估值草稿' }
 /** 同族内的优先顺序（数字小的优先） */
 const FAMILY_RANK: Record<ValuationSourceKind, number> = {
-  'research-valuation': 0, 'research-scenarios': 1, 'dcf-record': 0, 'dcf-auto': 1, 'valuation-workbench': 0, 'comprehensive-draft': 0,
+  'note-scenarios': -1, 'research-valuation': 0, 'research-scenarios': 1, 'dcf-record': 0, 'dcf-auto': 1, 'valuation-workbench': 0, 'comprehensive-draft': 0,
 }
 
 export interface ValuationSourceInput {

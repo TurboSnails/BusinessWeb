@@ -281,8 +281,11 @@ export default function CompanyDetailHeader(props: CompanyDetailHeaderProps): JS
     const b = researchTriple[k]?.parsed
     return a?.kind === 'point' && b?.kind === 'point' && Math.abs(a.value - b.value) < 0.005
   })
-  // 头部用综合估值 / 专题笔记、页面下方用原研究情景时，提示两套数并存（不合并、不改数值）
-  const otherModelNote = (bundle.source.startsWith('valuation') || (bundle.source === 'note' && !sameAsResearch)) && researchDrawable
+  // 头部用综合估值、页面下方用原研究情景时，提示两套数并存（不合并、不改数值）。
+  // 专题笔记给了情景价时页面下方也改用笔记三档（resolvePageScenarios，同一条件），只剩一套，不再提示；
+  // 笔记不估值（卡内无三档）而下方仍有原研究情景时照旧提示。
+  const noteDrivesPage = bundle.source === 'note' && !!bundle.triple.base
+  const otherModelNote = (bundle.source.startsWith('valuation') || (bundle.source === 'note' && !noteDrivesPage && !sameAsResearch)) && researchDrawable
     ? `下方决策信号汇总、K 线图例与研究价位刻度用${researchLabel}，数值与本卡不同，两套各自保留。`
     : undefined
   const noteEmpty = bundle.source === 'note' && !bundle.triple.base
