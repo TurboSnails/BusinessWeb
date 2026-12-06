@@ -3,9 +3,10 @@ import { ToneBadge } from './MacroViews'
 import type { Tone } from './stages'
 import { HORIZONS, average, niceTicks, signed, baselineReturn, buildChannel, forwardReturn, sigmaOf, touchEvents, zoneOf, type SpreadSeries, type SpreadSnapshot, type Zone } from './spread'
 import { CN_ERP } from './indicatorRegistry'
+import { useElementWidth } from '../../hooks/useElementWidth'
 import './macro.css'
 
-const W = 720
+const W0 = 720
 const PAD = { l: 34, r: 40, t: 12, b: 20 }
 const H1 = 260
 const H2 = 150
@@ -55,6 +56,8 @@ export function SpreadView({ data }: { data: SpreadSnapshot }): JSX.Element {
 function SpreadPanel({ data, name, label, note }: { data: SpreadSnapshot; name: string; label: string; note: string }): JSX.Element {
   const [range, setRange] = useState<RangeId>('5y')
   const [hover, setHover] = useState<number | null>(null)
+  const [figRef, measuredW] = useElementWidth<HTMLElement>(W0)
+  const W = Math.max(300, measuredW)
   const { rows } = data
   const bands = useMemo(() => buildChannel(rows, data.window, data.k), [rows, data.window, data.k])
   const ups = useMemo(() => touchEvents(rows, bands, 'upper'), [rows, bands])
@@ -138,7 +141,7 @@ function SpreadPanel({ data, name, label, note }: { data: SpreadSnapshot; name: 
       </section>
 
       <section className="macro-card" aria-label="走势">
-        <figure className="macro-long macro-spread__figure">
+        <figure className="macro-long macro-spread__figure" ref={figRef}>
           <div className="macro-long__bar" role="group" aria-label="股债息差时间范围">
             {RANGES.map(r => <button key={r.id} type="button" className={`macro-long__tab${range === r.id ? ' is-on' : ''}`} aria-pressed={range === r.id} onClick={() => { setRange(r.id); setHover(null) }}>{r.label}</button>)}
             <span className="macro-long__pct">{rows[cur][0]} · 息差 {rows[cur][1].toFixed(2)}{cb && ` · 偏离 ${sigmaOf(rows[cur][1], cb, data.k) >= 0 ? '+' : ''}${sigmaOf(rows[cur][1], cb, data.k).toFixed(2)} 倍`} · {name} {rows[cur][2].toFixed(0)}</span>

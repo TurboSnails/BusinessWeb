@@ -116,14 +116,20 @@ function useNarrow(): boolean {
   return narrow
 }
 
-function TileLabel({ t, field, byName }: { t: Tile; field: PeField; byName: boolean }): JSX.Element | null {
+/**
+ * minFs：viewBox 单位下的最小字号，按「画出来至少约 9px」换算（宽版 viewBox ≈ 实际像素；窄版 400 宽画在约 320px 上，要 11.5）。
+ * 方块太小、字会小于这个值时不写字（原先硬钳到 8，手机上只有约 6px，读不出来）；点方块仍可看明细。
+ */
+function TileLabel({ t, field, byName, minFs }: { t: Tile; field: PeField; byName: boolean; minFs: number }): JSX.Element | null {
   const { r, m } = t
   if (r.w < 26 || r.h < 14) return null
   // 中文名去掉 -W / -SW 等后缀，太长截到 6 个字
   const text = byName ? m.name.replace(/-S?W$/, '').slice(0, 6) : m.code
-  const fs = Math.max(8, Math.min(24, r.w / (text.length * (byName ? 1.05 : 0.72) + 0.6), r.h / 2.6))
+  const fs = Math.min(24, r.w / (text.length * (byName ? 1.05 : 0.72) + 0.6), r.h / 2.6)
+  if (fs < minFs) return null
   if (byName && fs * text.length > r.w + 2) return null
-  const two = r.h > fs * 2.6 && r.w > 34
+  // 第二行（PE）字号是 0.72 倍，同样要够大才写
+  const two = r.h > fs * 2.6 && r.w > 34 && fs * 0.72 >= minFs
   const cx = r.x + r.w / 2
   const cy = r.y + r.h / 2
   return (
@@ -209,7 +215,7 @@ export default function UsValuationHeatmap({ data }: { data: Pick<IndexSnapshot,
             onMouseEnter={() => setSel(t.m.code)} onFocus={() => setSel(t.m.code)} onClick={() => setSel(t.m.code)}>
             <title>{tileText(t)}</title>
             <rect className={`uvh__rect uvh--${peStep(t.m[v.field])}`} x={t.r.x} y={t.r.y} width={t.r.w} height={t.r.h} />
-            <TileLabel t={t} field={v.field} byName={v.byName} />
+            <TileLabel t={t} field={v.field} byName={v.byName} minFs={narrow ? 11.5 : 9} />
           </g>
         ))}
         {sectors.map(s => (

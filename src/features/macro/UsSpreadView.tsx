@@ -3,9 +3,10 @@ import { ToneBadge } from './MacroViews'
 import type { Tone } from './stages'
 import { niceTicks, signed } from './spread'
 import { US_HORIZONS, bucketOf, channelCheck, correlation, forwardPairs, horizonLabel, percentileRank, periodAverages, quantile, realSpreads, reversionScenarios, spreadBuckets, type UsSpreadSnapshot } from './usSpread'
+import { useElementWidth } from '../../hooks/useElementWidth'
 import './macro.css'
 
-const W = 720
+const W0 = 720
 const PAD = { l: 38, r: 44, t: 12, b: 20 }
 const H1 = 260
 const H2 = 150
@@ -39,6 +40,8 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
   const [showReal, setShowReal] = useState(true)
   const [growth, setGrowth] = useState<(typeof GROWTHS)[number]>(0.07)
   const [hover, setHover] = useState<number | null>(null)
+  const [figRef, measuredW] = useElementWidth<HTMLElement>(W0)
+  const W = Math.max(300, measuredW)
   const { rows } = data
   const values = useMemo(() => rows.map(r => r[1]), [rows])
   const sorted = useMemo(() => [...values].sort((a, b) => a - b), [values])
@@ -189,7 +192,7 @@ export function UsSpreadView({ data }: { data: UsSpreadSnapshot }): JSX.Element 
       </section>
 
       <section className="macro-card" aria-label="走势">
-        <figure className="macro-long macro-spread__figure">
+        <figure className="macro-long macro-spread__figure" ref={figRef}>
           <div className="macro-long__bar" role="group" aria-label="美股股债息差时间范围">
             {RANGES.map(r => <button key={r.id} type="button" className={`macro-long__tab${range === r.id ? ' is-on' : ''}`} aria-pressed={range === r.id} onClick={() => { setRange(r.id); setHover(null) }}>{r.label}</button>)}
             <button type="button" className={`macro-long__tab${showReal ? ' is-on' : ''}`} aria-pressed={showReal} onClick={() => setShowReal(v => !v)}>显示扣除通胀后的息差</button>

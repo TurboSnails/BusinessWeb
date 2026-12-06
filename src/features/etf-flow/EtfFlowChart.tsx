@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { clampWindow, extent, pointerToIndex } from './chart-geometry'
 import { fmtYi, type FlowPoint } from './model'
+import { useElementWidth } from '../../hooks/useElementWidth'
 import './etf-flow.css'
 
-const W = 760, H = 300, padL = 54, padR = 58, padT = 14, padB = 24
-const plotW = W - padL - padR, plotH = H - padT - padB
+const DEFAULT_W = 760, H = 300, padL = 54, padR = 58, padT = 14, padB = 24
+const plotH = H - padT - padB
 const OVH = 50, oPadT = 8, oPadB = 14, oPlotH = OVH - oPadT - oPadB
-const fmt1 = (v: number): string => (v >= 0 ? '+' : '') + v.toFixed(2)
+/** 纵轴刻度（亿元）：按量级取小数位，避免「+916.39」这类长标签在窄屏被左边距裁掉 */
+const fmt1 = (v: number, scale = Math.abs(v)): string => (v >= 0 ? '+' : '') + v.toFixed(scale >= 100 ? 0 : scale >= 10 ? 1 : 2)
 
 const rangeEndingAtLatest = (length: number, count: number): [number, number] =>
   [Math.max(0, length - count), Math.max(0, length - 1)]
@@ -18,6 +20,9 @@ export function EtfFlowChart({ series, scope }: { series: FlowPoint[]; scope: 'a
   const key = scope === 'all' ? 'flow_all' : 'flow_broad'
   const label = scope === 'all' ? '全A' : '宽基'
   const n = series.length
+  const [boxRef, measured] = useElementWidth<HTMLDivElement>(DEFAULT_W)
+  const W = Math.max(300, measured)
+  const plotW = W - padL - padR
   const [win, setWin] = useState(() => rangeEndingAtLatest(n, 60))
   const [hover, setHover] = useState<number | null>(null)
   const [hoverY, setHoverY] = useState<number | null>(null)
@@ -102,7 +107,7 @@ export function EtfFlowChart({ series, scope }: { series: FlowPoint[]; scope: 'a
   }
 
   return (
-    <div className="etf-flow__wrap">
+    <div className="etf-flow__wrap" ref={boxRef}>
       {n > 60 && <div className="seg etf-flow__ranges" role="group" aria-label="图表记录范围">
         {[60, ...(n > 250 ? [250] : []), n].map(count => {
           const range = rangeEndingAtLatest(n, count)
@@ -127,7 +132,7 @@ export function EtfFlowChart({ series, scope }: { series: FlowPoint[]; scope: 'a
             const y = zeroY - f * (plotH / 2)
             return <g key={f}>
               <line x1={padL} y1={y} x2={padL + plotW} y2={y} className="etf-flow__grid" strokeDasharray="3 4" />
-              <text x={padL - 6} y={y + 3} textAnchor="end" className="etf-flow__ax">{fmt1(f * maxAbs)}</text>
+              <text x={padL - 6} y={y + 3} textAnchor="end" className="etf-flow__ax">{fmt1(f * maxAbs, maxAbs)}</text>
             </g>
           })}
           {view.map((p, i) => {

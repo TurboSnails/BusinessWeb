@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
+import { useElementWidth } from '../../hooks/useElementWidth'
 
-const W = 640
 const H = 190
 const PAD = { l: 38, r: 12, t: 16, b: 24 }
 const t = (d: string): number => new Date(d).getTime()
@@ -17,6 +17,8 @@ export default function FpeChart({ own, refPoints: ref, est, refSource, label }:
 }): JSX.Element | null {
   const [hover, setHover] = useState<string | null>(null)
   const [cursor, setCursor] = useState<number | null>(null)
+  const [boxRef, measured] = useElementWidth<HTMLElement>(640)
+  const W = Math.max(300, measured)
   const base = est && est.length >= 2 ? est : ref && ref.length >= 2 ? ref : own
   const all = [...own, ...(ref ?? []), ...(est ?? [])]
   if (!all.length) return null
@@ -52,7 +54,7 @@ export default function FpeChart({ own, refPoints: ref, est, refSource, label }:
   const flip = pickX > W * 0.6
 
   return (
-    <figure className="macro-long" style={{ maxWidth: 760 }}>
+    <figure className="macro-long" ref={boxRef} style={{ maxWidth: 760 }}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" onPointerMove={onMove} onPointerLeave={() => setCursor(null)} style={{ touchAction: 'pan-y' }} aria-label={`${label}：最新 ${cur[1].toFixed(1)}x，参考序列区间 ${Math.min(...base.map(p => p[1])).toFixed(1)}–${Math.max(...base.map(p => p[1])).toFixed(1)}x，中位 ${median.toFixed(1)}x`}>
         {ticks.map(v => <g key={v}><line className="macro-spark__threshold" x1={PAD.l} x2={W - PAD.r} y1={y(v)} y2={y(v)} /><text className="macro-long__label" x={PAD.l - 6} y={y(v) + 4} textAnchor="end">{v.toFixed(0)}x</text></g>)}
         <line className="macro-spark__threshold" x1={PAD.l} x2={W - PAD.r} y1={y(median)} y2={y(median)} strokeDasharray="4 3" />

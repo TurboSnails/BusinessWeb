@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import type { Point } from './model'
 import './relative-performance.css'
+import { responsiveHeight, useElementWidth } from '../../hooks/useElementWidth'
 
 /** Structural slice shape shared by the US and China market pages. */
 export interface RelativeSlice {
@@ -191,7 +192,7 @@ export function rebase(series: readonly Point[][], sessions: number): Window & {
   return { ...w, values: closes.map(s => w.calendar.map(date => s.has(date) ? s.get(date)! / s.get(w.calendar[0])! * 100 : undefined)) }
 }
 
-const W = 320, H = 132, TOP = 8, BOTTOM = 18, LEFT = 4, RIGHT = 30
+const H0 = 132, TOP = 8, BOTTOM = 18, LEFT = 4, RIGHT = 30
 
 function Overlay({ slices, defaults }: { slices: readonly RelativeSlice[]; defaults: { benchmark: string; compare: string[] } }) {
   // User choices are kept as-is; what is shown is derived each render, so slices that arrive after
@@ -199,6 +200,9 @@ function Overlay({ slices, defaults }: { slices: readonly RelativeSlice[]; defau
   const [picked, setPicked] = useState<{ benchmark?: string; compare?: string[] }>({})
   const [sessions, setSessions] = useState<number>(20)
   const [hover, setHover] = useState<number | null>(null)
+  const [chartRef, measuredW] = useElementWidth<HTMLElement>(320)
+  const W = Math.max(260, measuredW)
+  const H = responsiveHeight(W, H0)
   const usable = slices.filter(s => dailySince([...clean(s.history).keys()]))
   const has = (id: string) => usable.some(s => s.id.toLowerCase() === id)
   const benchmark = [picked.benchmark, defaults.benchmark, usable[0]?.id.toLowerCase()].find((id): id is string => !!id && has(id)) ?? ''
@@ -251,7 +255,7 @@ function Overlay({ slices, defaults }: { slices: readonly RelativeSlice[]; defau
     }
     const fmt = (v: number | undefined) => v === undefined ? '无数据' : num(v)
     body = <>
-      <figure className="rel-perf__chart">
+      <figure className="rel-perf__chart" ref={chartRef}>
         <svg viewBox={`0 0 ${W} ${H}`} tabIndex={0} role="img" onPointerMove={move} onPointerLeave={() => setHover(null)} onKeyDown={key} onBlur={() => setHover(null)}
           aria-label={`${calendar[0]} 起均设为 100 的价格走势，至 ${calendar[last]}：${chosen.map((s, k) => `${s.name} ${fmt(values[k][last])}`).join('，')}。左右方向键可逐日查看。`}>
           {ticks.map(t => <g key={t}>

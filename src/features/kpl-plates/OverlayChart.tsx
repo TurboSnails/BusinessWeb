@@ -1,8 +1,9 @@
 import React, { useId, useState } from 'react'
+import { useElementWidth } from '../../hooks/useElementWidth'
 
 // 板块叠加：最多 3 条分时涨跌幅折线放在同一坐标轴（单轴，单位 %）。颜色用 kp-ov__line--0/1/2（站点变量，避开红绿以免与涨跌混淆），
 // 另用实线 / 虚线 / 点线区分，色弱也能分辨。
-const W = 720
+const DEFAULT_W = 720
 const H = 240
 const PAD = { l: 52, r: 12, t: 12, b: 26 }
 const TICKS = ['09:30', '10:30', '11:30', '14:00', '15:00']
@@ -13,6 +14,8 @@ const fmt = (v: number): string => `${v > 0 ? '+' : ''}${v.toFixed(2).replace('-
 export default function OverlayChart({ times, series, label }: { times: string[]; series: Series[]; label: string }): JSX.Element {
   const uid = useId()
   const [hover, setHover] = useState<number | null>(null)
+  const [boxRef, measured] = useElementWidth<HTMLElement>(DEFAULT_W)
+  const W = Math.max(300, measured)
   const vals = series.flatMap(s => s.values).filter((v): v is number => v !== null)
   if (!series.length || !vals.length) return <p className="mm-empty">请选择板块</p>
   let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals)
@@ -34,7 +37,7 @@ export default function OverlayChart({ times, series, label }: { times: string[]
     setHover(Math.max(0, Math.min(n - 1, Math.round(((rel - PAD.l) / (W - PAD.l - PAD.r)) * (n - 1)))))
   }
   return (
-    <figure className="mm-chart kp-ov">
+    <figure className="mm-chart kp-ov" ref={boxRef}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
         <title id={`${uid}-t`}>{label}</title>
         {grid.map(t => (

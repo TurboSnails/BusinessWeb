@@ -9,6 +9,7 @@ import {
   type CopperMetric,
 } from './copper'
 import type { Point, Reading } from './model'
+import { responsiveHeight, useElementWidth } from '../../hooks/useElementWidth'
 
 type Props = {
   series?: Record<string, Reading | undefined>
@@ -17,8 +18,7 @@ type Props = {
 
 type ChartMode = 'ratio' | 'copper'
 
-const W = 320
-const H = 110
+const H0 = 110
 const TOP = 8
 const BOTTOM = 18
 const LEFT = 36
@@ -124,6 +124,9 @@ function DualChart({ dates, ratio, yieldPts }: {
   yieldPts: number[]
 }): JSX.Element | null {
   const [hover, setHover] = useState<number | null>(null)
+  const [boxRef, measured] = useElementWidth<HTMLElement>(320)
+  const W = Math.max(260, measured)
+  const H = responsiveHeight(W, H0)
   if (dates.length < 3) return null
   const t0 = Date.parse(dates[0]!)
   const span = Math.max(Date.parse(dates.at(-1)!) - t0, 1)
@@ -156,7 +159,7 @@ function DualChart({ dates, ratio, yieldPts }: {
   }
   return (
     <>
-      <figure className="us-copper__chart us-chart">
+      <figure className="us-copper__chart us-chart" ref={boxRef}>
         <svg viewBox={`0 0 ${W} ${H}`} role="img"
           aria-label={`近 5 年铜金比与 10 年期国债收益率：${dates[0]} 至 ${dates.at(-1)}`}
           onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
@@ -183,6 +186,9 @@ function DualChart({ dates, ratio, yieldPts }: {
 
 function CopperLine({ points }: { points: Point[] }): JSX.Element | null {
   const [hover, setHover] = useState<number | null>(null)
+  const [boxRef, measured] = useElementWidth<HTMLElement>(320)
+  const W = Math.max(260, measured)
+  const H = responsiveHeight(W, H0)
   if (points.length < 3) return null
   const dates = points.map(([d]) => d)
   const vals = points.map(([, v]) => v)
@@ -212,7 +218,7 @@ function CopperLine({ points }: { points: Point[] }): JSX.Element | null {
   }
   return (
     <>
-      <figure className="us-copper__chart us-chart">
+      <figure className="us-copper__chart us-chart" ref={boxRef}>
         <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`近 5 年铜价：${dates[0]} 至 ${dates.at(-1)}`}
           onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
           <path className="us-chart__line us-copper__ratio-line" d={path} />

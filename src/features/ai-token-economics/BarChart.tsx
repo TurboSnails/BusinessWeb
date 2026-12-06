@@ -1,4 +1,5 @@
 import React from 'react'
+import { useElementWidth } from '../../hooks/useElementWidth'
 
 export interface Bar { label: string; value: number; tone?: 'a' | 'b' | 'c' }
 
@@ -31,16 +32,19 @@ export default function BarChart({ title, bars, format, unit }: { title: string;
   )
 }
 
+const PAIR_FALLBACK_W = 640
+
 /** 前后对比的分组竖条图 */
 export function PairChart({ title, groups, unit, format, legend = ['前', '后'] }: { title: string; groups: Array<{ label: string; before: number; after: number }>; unit?: string; format: (v: number) => string; legend?: [string, string] }): JSX.Element {
-  const width = 640, height = 260, left = 20, bottom = 44, top = 24
+  const [boxRef, measured] = useElementWidth<HTMLElement>(PAIR_FALLBACK_W)
+  const width = Math.max(300, measured), height = 260, left = 20, bottom = 44, top = 24
   const max = Math.max(...groups.flatMap(g => [g.before, g.after])) * 1.15
   const plotH = height - top - bottom
   const slot = (width - left * 2) / groups.length
   const barW = Math.min(54, slot / 3)
   const y = (v: number) => top + (1 - v / max) * plotH
   return (
-    <figure className="ate-chart">
+    <figure className="ate-chart" ref={boxRef}>
       <figcaption>{title}{unit && <small>{unit}</small>}</figcaption>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${title}：${groups.map(g => `${g.label} ${format(g.before)} → ${format(g.after)}`).join('；')}`}>
         <line className="ate-chart__axis" x1={left} x2={width - left} y1={y(0)} y2={y(0)} />

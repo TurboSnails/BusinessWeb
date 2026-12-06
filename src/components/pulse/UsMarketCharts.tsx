@@ -6,34 +6,35 @@ import { aggregateMarketVolume, aggregateVolume, fetchUsIndex, isOngoing, loadMa
 import type { UsIndexResult, UsIndexSymbol, UsPeriod, UsVolumeMetric, VolumePoint } from './usHistory'
 import '../../styles/china-market.css'
 import '../../styles/us-market.css'
+import { useElementWidth } from '../../hooks/useElementWidth'
 
 const TITLE = '美股指数 K 线与成交'
 const number = (n: number) => n.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const periodLabel = (date: string, period: UsPeriod) => period === 'day' ? date : `${periodKey(date, period)}${period === 'week' ? ' 当周' : ''}`
 const localTime = (iso: string) => new Date(iso).toLocaleString('zh-CN', { hour12: false })
 
-const W = 720, H = 265, LEFT = 68, RIGHT = 12, TOP = 12, BOTTOM = 30
+const H = 265, LEFT = 68, RIGHT = 12, TOP = 12, BOTTOM = 30
 
 /** 共用画布：网格线、首中末日期、十字线、拖动条；与 A 股 K 线保持同一套样式。 */
-function usePlot(length: number) {
+function usePlot(length: number, w: number) {
   const [index, setIndex] = useState(length - 1)
   const selected = Math.min(index, length - 1)
-  const step = (W - LEFT - RIGHT) / length
+  const step = (w - LEFT - RIGHT) / length
   const x = (i: number) => LEFT + (i + .5) * step
   const onPointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
-    if (rect.width) setIndex(Math.max(0, Math.min(length - 1, Math.floor(((e.clientX - rect.left) / rect.width * W - LEFT) / step))))
+    if (rect.width) setIndex(Math.max(0, Math.min(length - 1, Math.floor(((e.clientX - rect.left) / rect.width * w - LEFT) / step))))
   }
   return { selected, setIndex, step, x, onPointerMove, body: Math.max(.8, Math.min(12, step * .65)) }
 }
 
-function Axes({ min, max, digits, dates, x, selected }: { min: number; max: number; digits: number; dates: string[]; x: (i: number) => number; selected: number }) {
+function Axes({ min, max, digits, dates, x, selected, w }: { min: number; max: number; digits: number; dates: string[]; x: (i: number) => number; selected: number; w: number }) {
   const y = (v: number) => TOP + (max - v) / (max - min) * (H - TOP - BOTTOM)
   const last = dates.length - 1
   return <>
     {[0, 1, 2, 3, 4].map(i => {
       const value = min + (max - min) * i / 4
-      return <g key={i}><line className="china-chart__gridline" x1={LEFT} x2={W - RIGHT} y1={y(value)} y2={y(value)} /><text x={LEFT - 8} y={y(value) + 4} textAnchor="end">{value.toLocaleString('zh-CN', { maximumFractionDigits: digits })}</text></g>
+      return <g key={i}><line className="china-chart__gridline" x1={LEFT} x2={w - RIGHT} y1={y(value)} y2={y(value)} /><text x={LEFT - 8} y={y(value) + 4} textAnchor="end">{value.toLocaleString('zh-CN', { maximumFractionDigits: digits })}</text></g>
     })}
     <line className="china-chart__crosshair" x1={x(selected)} x2={x(selected)} y1={TOP} y2={H - BOTTOM} />
     {[0, Math.floor(last / 2), last].filter((v, i, a) => a.indexOf(v) === i).map(i => <text key={i} x={x(i)} y={H - 8} textAnchor={i === 0 ? 'start' : i === last ? 'end' : 'middle'}>{dates[i]}</text>)}
@@ -46,7 +47,9 @@ function Scrub({ value, max, date, label, onChange }: { value: number; max: numb
 }
 
 function CandlePlot({ rows, title, period, previousClose }: { rows: HistoryCandle[]; title: string; period: UsPeriod; previousClose?: number }) {
-  const { selected, setIndex, x, onPointerMove, body } = usePlot(rows.length)
+  const [readoutRef, measuredW] = useElementWidth<HTMLElement>(720)
+  const W = Math.max(360, measuredW)
+  const { selected, setIndex, x, onPointerMove, body } = usePlot(rows.length, W)
   const row = rows[selected]
   const changeAt = (i: number) => {
     const previous = i > 0 ? rows[i - 1].close : previousClose
@@ -60,12 +63,12 @@ function CandlePlot({ rows, title, period, previousClose }: { rows: HistoryCandl
   const min = low - padding, max = high + padding
   const y = (v: number) => TOP + (max - v) / (max - min) * (H - TOP - BOTTOM)
   return <>
-    <div className="china-chart__readout" aria-live="polite" aria-atomic="true">
+    <div className="china-chart__readout" ref={readoutRef} aria-live="polite" aria-atomic="true">
       <span>{periodLabel(row.date, period)}<small> 截至 {row.date}{isOngoing(row.date, period) ? ' · 进行中' : ''}</small></span>
       <span className="china-chart__ohlc">开 {number(row.open)}　高 {number(row.high)}　低 {number(row.low)}　收 <b className={tone}>{number(row.close)}</b>　<span title="本期收盘价相对上一期收盘价的变化；缺少上一期数据时显示 —" className={tone}>涨跌幅 {changeText(change)}</span></span>
     </div>
     <svg className="china-chart__plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}K线图，单位点；红涨绿跌`} onPointerMove={onPointerMove}>
-      <Axes min={min} max={max} digits={0} dates={rows.map(r => r.date)} x={x} selected={selected} />
+      <Axes min={min} max={max} digits={0} dates={rows.map(r => r.date)} x={x} selected={selected} w={W} />
       {rows.map((r, i) => <g key={r.date} className={r.close >= r.open ? 'china-chart__up' : 'china-chart__down'}>
         <title>{r.date} 开 {r.open} 高 {r.high} 低 {r.low} 收 {r.close} 涨跌幅 {changeText(changeAt(i))}</title>
         <line x1={x(i)} x2={x(i)} y1={y(r.high)} y2={y(r.low)} stroke="currentColor" />
@@ -77,18 +80,20 @@ function CandlePlot({ rows, title, period, previousClose }: { rows: HistoryCandl
 }
 
 function VolumePlot({ rows, title, period }: { rows: VolumePoint[]; title: string; period: UsPeriod }) {
-  const { selected, setIndex, x, onPointerMove, body } = usePlot(rows.length)
+  const [readoutRef, measuredW] = useElementWidth<HTMLElement>(720)
+  const W = Math.max(360, measuredW)
+  const { selected, setIndex, x, onPointerMove, body } = usePlot(rows.length, W)
   const row = rows[selected]
   const high = Math.max(...rows.map(r => r.volume))
   const max = high + Math.max(high * .08, .01)
   const y = (v: number) => TOP + (max - v) / max * (H - TOP - BOTTOM)
   return <>
-    <div className="china-chart__readout" aria-live="polite" aria-atomic="true">
+    <div className="china-chart__readout" ref={readoutRef} aria-live="polite" aria-atomic="true">
       <span>{periodLabel(row.date, period)}<small> 截至 {row.date}{isOngoing(row.date, period) ? ' · 进行中' : ''}</small></span>
       <strong>{number(row.volume)} 亿股</strong>
     </div>
     <svg className="china-chart__plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}柱状图，单位亿股`} onPointerMove={onPointerMove}>
-      <Axes min={0} max={max} digits={high >= 100 ? 0 : 1} dates={rows.map(r => r.date)} x={x} selected={selected} />
+      <Axes min={0} max={max} digits={high >= 100 ? 0 : 1} dates={rows.map(r => r.date)} x={x} selected={selected} w={W} />
       {rows.map((r, i) => <g key={r.date} className="china-chart__volume">
         <title>{r.date} {number(r.volume)} 亿股</title>
         <rect x={x(i) - body / 2} y={y(r.volume)} width={body} height={Math.max(.6, y(0) - y(r.volume))} fill="currentColor" />

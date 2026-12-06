@@ -37,7 +37,7 @@
 .fq-st-chart { min-width: 0; margin: 0; padding: .8rem; border: 1px solid #e2ded8; border-radius: 9px; overflow: hidden; }
 .fq-st-chart figcaption { font-weight: 650; }
 .fq-st-chart > svg { display: block; width: 100%; height: auto; min-height: 160px; }
-.fq-st-chart svg text { fill: #72776f; font-size: 10px; }
+.fq-st-chart svg text { fill: #72776f; font-size: 11px; }
 .fq-st-legend { display: flex; flex-wrap: wrap; gap: .5rem .8rem; margin: .5rem 0; color: #606860; font-size: .78rem; }
 .fq-st-legend span { display: inline-flex; align-items: center; gap: .3rem; }
 .fq-st-swatch { flex: 0 0 14px; }

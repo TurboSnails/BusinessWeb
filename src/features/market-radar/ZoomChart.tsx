@@ -10,8 +10,9 @@ import {
   type VisibleRange,
 } from '../macro-posture/composite/timeline/chartMath'
 import type { RadarOverlay } from './types'
+import { useElementWidth } from '../../hooks/useElementWidth'
 
-const W = 720
+const DEFAULT_W = 720
 const H = 320
 const LEFT = 56
 const TOP = 14
@@ -123,6 +124,8 @@ export default function ZoomChartDialog({
 }): JSX.Element | null {
   const total = history.length
   const right = overlays.length ? RIGHT_AXIS : RIGHT_PLAIN
+  const [boxRef, measured] = useElementWidth<HTMLDivElement>(DEFAULT_W)
+  const W = Math.max(300, measured)
   const plotW = W - LEFT - right
   const [hidden, setHidden] = useState<Set<string>>(() => new Set())
   // 默认每条叠加线按自己的可见区间缩放（对数），避免价位悬殊时高价序列被压平；可切回同一对数轴
@@ -326,6 +329,7 @@ export default function ZoomChartDialog({
           {history[range.start][0]} → {history[range.end][0]}
         </span>
       </div>
+      <div ref={boxRef}>
       <svg
         ref={svgRef}
         className="mr-zoom__svg"
@@ -398,6 +402,7 @@ export default function ZoomChartDialog({
           </g>
         )}
       </svg>
+      </div>
       <p className="mr-zoom__hint">滚轮缩放 · 按住拖动或点 ◀ ▶ 左右移动 · 移动鼠标或轻触查看指针读数 · 方向键移动指针，Shift + 方向键平移，0 复原</p>
     </Dialog>,
     document.body,

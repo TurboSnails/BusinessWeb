@@ -22,3 +22,11 @@ export function useElementWidth<T extends Element = HTMLElement>(fallback: numbe
   }, [node])
   return [ref, width]
 }
+
+/**
+ * 按实际宽度设 viewBox 后，固定高度在很宽的容器里会把曲线压扁：高度随宽度适度增长。
+ * 窄屏保持 base，宽屏按 ratio 增长，最多到 max（默认 base 的 2 倍）。
+ */
+export function responsiveHeight(width: number, base: number, ratio = 0.24, max = base * 2): number {
+  return Math.round(Math.min(max, Math.max(base, width * ratio)))
+}

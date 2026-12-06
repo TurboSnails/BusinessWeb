@@ -1,6 +1,7 @@
 import FeeNote from '../features/grid-trading/FeeNote'
 import CandleChart from '../features/grid-trading/CandleChart'
 import React, { useMemo, useRef, useState } from 'react'
+import { useElementWidth } from '../hooks/useElementWidth'
 import { PageTitle } from '../components/ui/PageTabs'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowRight, BarChart3, Save, Wand2 } from 'lucide-react'
@@ -75,22 +76,30 @@ function validate(form: FormState): string | null {
   return null
 }
 
+const EP_DEFAULT_W = 920
+const EP_PAD = 24
+
 function EquityPreview({ result }: { result: GridResult }): JSX.Element {
+  const [boxRef, measured] = useElementWidth<HTMLDivElement>(EP_DEFAULT_W)
+  const W = Math.max(300, measured)
+  const plotW = W - EP_PAD * 2
   const series = result.series
   if (!series.length) return <div className="grid-chart-empty">暂无资金曲线数据</div>
   const values = series.map(point => point.pnl)
   const min = Math.min(...values, 0), max = Math.max(...values, 0)
   const span = max - min || 1
-  const points = values.map((value, index) => {
-    const x = series.length === 1 ? 460 : 24 + (index / (series.length - 1)) * 872
+  const pts = values.map((value, index) => {
+    const x = series.length === 1 ? W / 2 : EP_PAD + (index / (series.length - 1)) * plotW
     const y = 18 + ((max - value) / span) * 190
     return `${x},${y}`
   }).join(' ')
-  return <svg className="grid-equity-preview" viewBox="0 0 920 230" role="img" aria-label="回测盈亏曲线">
-    <line x1="24" x2="896" y1={18 + (max / span) * 190} y2={18 + (max / span) * 190} className="grid-chart-zero" />
-    <polyline points={points} className="grid-chart-pnl" />
-    <text x="24" y="224">{series[0].date}</text><text x="896" y="224" textAnchor="end">{series[series.length - 1].date}</text>
-  </svg>
+  return <div ref={boxRef}>
+    <svg className="grid-equity-preview" viewBox={`0 0 ${W} 230`} role="img" aria-label="回测盈亏曲线">
+      <line x1={EP_PAD} x2={W - EP_PAD} y1={18 + (max / span) * 190} y2={18 + (max / span) * 190} className="grid-chart-zero" />
+      <polyline points={pts} className="grid-chart-pnl" />
+      <text x={EP_PAD} y="224">{series[0].date}</text><text x={W - EP_PAD} y="224" textAnchor="end">{series[series.length - 1].date}</text>
+    </svg>
+  </div>
 }
 
 export default function GridCalculator(): JSX.Element {

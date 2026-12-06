@@ -3,6 +3,7 @@ import { Card } from '../ui'
 import { aggregateCandles, combineAmount, combineVolume, fetchHistory, periodKey, periods } from './chinaHistory'
 import type { HistoryCandle, HistorySymbol, Period } from './chinaHistory'
 import '../../styles/china-market.css'
+import { useElementWidth } from '../../hooks/useElementWidth'
 
 const number = (n: number) => n.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const chinaDate = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' })
@@ -21,7 +22,8 @@ function HistoryPlot({ rows, metric, title, period, previousClose }: { rows: His
   const changeText = (change: number | null) => change === null ? '—' : `${change > 0 ? '+' : change < 0 ? '-' : ''}${number(Math.abs(change))}%`
   const change = changeAt(selected)
   const id = useId()
-  const width = 720, height = 265, left = 68, right = 12, top = 12, bottom = 30
+  const [plotRef, measuredW] = useElementWidth<HTMLElement>(720)
+  const width = Math.max(360, measuredW), height = 265, left = 68, right = 12, top = 12, bottom = 30
   const plotWidth = width - left - right, plotHeight = height - top - bottom
   const low = bars ? 0 : Math.min(...rows.map(r => r.low))
   const high = bars ? Math.max(...rows.map(valueOf)) : Math.max(...rows.map(r => r.high))
@@ -35,7 +37,7 @@ function HistoryPlot({ rows, metric, title, period, previousClose }: { rows: His
   const time = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Shanghai', hour12: false })
   const ongoing = current && (period !== 'day' || time < '15:30:00')
   return <>
-    <div className="china-chart__readout" aria-live="polite" aria-atomic="true">
+    <div className="china-chart__readout" ref={plotRef} aria-live="polite" aria-atomic="true">
       <span>{period === 'day' ? row.date : `${periodKey(row.date, period)}${period === 'week' ? ' 当周' : ''}`}<small> 截至 {row.date}{ongoing ? ' · 进行中' : ''}</small></span>
       {bars ? <strong>{number(valueOf(row))} {unit}</strong> : <span className="china-chart__ohlc">开 {number(row.open)}　高 {number(row.high)}　低 {number(row.low)}　收 <b className={change === null || change === 0 ? undefined : change > 0 ? 'china-chart__up' : 'china-chart__down'}>{number(row.close)}</b>　<span title="本期收盘价相对上一期收盘价的变化；缺少上一期数据时显示 —" className={change === null || change === 0 ? undefined : change > 0 ? 'china-chart__up' : 'china-chart__down'}>涨跌幅 {changeText(change)}</span></span>}
     </div>

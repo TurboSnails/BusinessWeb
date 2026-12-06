@@ -152,7 +152,7 @@
 .usdc-pc-plot svg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .usdc-chart-grid { stroke: var(--border-subtle); stroke-width: 1; }
 .usdc-chart-tick, .usdc-chart-date, .usdc-chart-axis-title { fill: var(--text-secondary); font-family: var(--font-sans); }
-.usdc-chart-tick, .usdc-chart-date { font-variant-numeric: tabular-nums; }
+.usdc-chart-tick, .usdc-chart-date { font-variant-numeric: tabular-nums; font-size: 11px; }
 .usdc-pc-line { fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 .usdc-pc-line--total { stroke: var(--pc-total); }
 .usdc-pc-line--equity { stroke: var(--pc-equity); }

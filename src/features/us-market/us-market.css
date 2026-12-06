@@ -208,7 +208,7 @@
 .us-chart__dot { fill: var(--accent); stroke: var(--bg-card); stroke-width: 1.5; }
 .us-chart__extreme { fill: var(--text-secondary); }
 /* SVG viewBox 单位：8.5/8 实际渲染约 13px，勿为 audit tiny 改成 12 */
-.us-chart__note, .us-chart__axis { fill: var(--text-secondary); font-size: 8.5px; }
+.us-chart__note, .us-chart__axis { fill: var(--text-secondary); font-size: 11px; }
 .us-chart__caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .6rem; font-size: .75rem; color: var(--text-secondary); }
 .us-chart__caption strong { color: var(--text-primary); }
 
@@ -248,7 +248,7 @@
 .us-plain__excluded ul { margin-top: .35rem; }
 .us-plain__excluded li > span:last-child { text-align: end; }
 .us-chart__grid { stroke: var(--border-subtle); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.us-chart__tick { fill: var(--text-secondary); font-size: 8px; opacity: .85; }
+.us-chart__tick { fill: var(--text-secondary); font-size: 11px; opacity: .85; }
 
 /* Advance / decline breadth panel */
 .us-advdec {

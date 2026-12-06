@@ -1,5 +1,6 @@
 import React, { useId, useState } from 'react'
 import { shortPeriod } from './format'
+import { useElementWidth } from '../../hooks/useElementWidth'
 
 export interface LineSeries {
   key: string
@@ -8,7 +9,7 @@ export interface LineSeries {
   color: string
 }
 
-const W = 720
+const DEFAULT_W = 720
 const H = 280
 const PAD = { l: 54, r: 14, t: 14, b: 28 }
 
@@ -22,6 +23,8 @@ export default function LineChart({ periods, series, format, label }: {
   const [hidden, setHidden] = useState<Set<string>>(new Set())
   const [hover, setHover] = useState<number | null>(null)
   const uid = useId()
+  const [boxRef, measured] = useElementWidth<HTMLElement>(DEFAULT_W)
+  const W = Math.max(300, measured)
   const shown = series.filter(s => !hidden.has(s.key))
   const all = shown.flatMap(s => s.values).filter((v): v is number => v !== null)
   const lo = all.length ? Math.min(0, ...all) : 0
@@ -57,7 +60,7 @@ export default function LineChart({ periods, series, format, label }: {
   })
 
   return (
-    <figure className="nt-chart">
+    <figure className="nt-chart" ref={boxRef}>
       <ul className="nt-legend" aria-label="图例，点击显示或隐藏">
         {series.map(s => (
           <li key={s.key}>

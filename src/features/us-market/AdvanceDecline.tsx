@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Segmented } from '../../components/ui/PageTabs'
+import { responsiveHeight, useElementWidth } from '../../hooks/useElementWidth'
 import {
   ADV_DEC_FOOTNOTE,
   ADV_DEC_HISTORY_PENDING,
@@ -17,8 +18,7 @@ const UNIVERSES: { id: AdvDecUniverse; label: string }[] = [
   { id: 'ndx', label: '纳指 100' },
 ]
 
-const W = 320
-const H_LINE = 96
+const H_LINE0 = 96
 const H_BAR = 52
 const TOP = 8
 const BOTTOM = 16
@@ -87,6 +87,9 @@ function AdvDecChart({ metrics, indexPoints, indexLabel }: {
   indexLabel: string
 }): JSX.Element {
   const [hover, setHover] = useState<number | null>(null)
+  const [chartsRef, measuredW] = useElementWidth<HTMLElement>(320)
+  const W = Math.max(260, measuredW)
+  const H_LINE = responsiveHeight(W, H_LINE0)
   const cum = metrics.cumulative
   const bars = metrics.dailyNet
   if (cum.length < 2) {
@@ -135,7 +138,7 @@ function AdvDecChart({ metrics, indexPoints, indexLabel }: {
   }
 
   return (
-    <div className="us-advdec__charts">
+    <div className="us-advdec__charts" ref={chartsRef}>
       <figure className="us-advdec__chart us-chart">
         <svg viewBox={`0 0 ${W} ${H_LINE}`} role="img"
           aria-label={hasIndex

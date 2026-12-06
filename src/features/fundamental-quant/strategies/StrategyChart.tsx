@@ -1,4 +1,5 @@
 import type { WealthPoint } from './calculations'
+import { useElementWidth } from '../../../hooks/useElementWidth'
 
 export interface StrategyLine {
   label: string
@@ -6,11 +7,14 @@ export interface StrategyLine {
   points: WealthPoint[]
 }
 
+const FALLBACK_W = 720
+
 export function StrategyChart({ title, lines, percent = false }: {
   title: string
   lines: StrategyLine[]
   percent?: boolean
 }): JSX.Element {
+  const [boxRef, measured] = useElementWidth<HTMLElement>(FALLBACK_W)
   const dates = lines[0]?.points.map(point => point.date) ?? []
   const values = lines.flatMap(line => line.points.map(point => point.value)).filter(Number.isFinite)
   if (dates.length === 0 || values.length === 0) return <p className="fq-st-chart-empty">暂无可比较的序列。</p>
@@ -20,7 +24,7 @@ export function StrategyChart({ title, lines, percent = false }: {
   const padding = (max - min) * 0.08
   min -= padding
   max += padding
-  const width = 720
+  const width = Math.max(300, measured)
   const height = 270
   const left = 62
   const right = 18
@@ -30,7 +34,7 @@ export function StrategyChart({ title, lines, percent = false }: {
   const y = (value: number): number => top + (max - value) / (max - min) * (height - top - bottom)
   const format = (value: number): string => percent ? `${(value * 100).toFixed(1)}%` : value.toFixed(2)
   return (
-    <figure className="fq-st-chart">
+    <figure className="fq-st-chart" ref={boxRef}>
       <figcaption>{title}</figcaption>
       <div className="fq-st-legend">{lines.map(line => <span key={line.label}><svg className="fq-st-swatch" width="14" height="4" aria-hidden="true"><line x1="0" x2="14" y1="2" y2="2" className={line.className} strokeWidth="3" /></svg>{line.label}</span>)}</div>
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={title} preserveAspectRatio="xMidYMid meet">

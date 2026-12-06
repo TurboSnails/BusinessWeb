@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react'
+import { useElementWidth } from '../../hooks/useElementWidth'
 import { ExternalLink } from 'lucide-react'
 import { Callout, EmptyState, LoadError } from '../../components/ui'
 import { Loading, RefreshButton } from './DataChrome'
@@ -29,23 +30,25 @@ function Sparkline({ history }: { history: [string, number][] }): JSX.Element | 
 }
 
 function TrendChart({ item }: { item: MemoryItem }): JSX.Element {
+  const [chartRef, measuredW] = useElementWidth<HTMLElement>(W)
+  const svgW = Math.max(300, measuredW)
   const points = item.history
   const values = points.map(point => point[1])
   const min = Math.min(...values), max = Math.max(...values)
   const pad = Math.max((max - min) * 0.1, max * 0.01)
   const lo = Math.max(0, min - pad), hi = max + pad
   const total = Math.max(daysBetween(points[0][0], points.at(-1)![0]), 1)
-  const x = (date: string) => LEFT + (daysBetween(points[0][0], date) / total) * (W - LEFT - RIGHT)
+  const x = (date: string) => LEFT + (daysBetween(points[0][0], date) / total) * (svgW - LEFT - RIGHT)
   const y = (value: number) => TOP + (1 - (value - lo) / (hi - lo)) * (H - TOP - BOTTOM)
   const d = points.map((point, index) => `${index ? 'L' : 'M'}${x(point[0]).toFixed(1)},${y(point[1]).toFixed(1)}`).join('')
   const ticks = [lo, (lo + hi) / 2, hi]
   const dateIndexes = [...new Set([0, Math.floor((points.length - 1) / 2), points.length - 1])]
   const changeAll = (values.at(-1)! / values[0] - 1) * 100
-  return <figure className="usdc-pc-chart usdcf-trend">
+  return <figure className="usdc-pc-chart usdcf-trend" ref={chartRef}>
     <figcaption className="usdcf-trend__head"><strong>{item.name}</strong><span>{points[0][0]} 至 {points.at(-1)![0]}，{points.length} 个观测点，区间 {formatChange(changeAll)}</span></figcaption>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${item.name} 现货均价走势：${points[0][0]} 为 ${money(values[0])} 美元，${points.at(-1)![0]} 为 ${money(values.at(-1)!)} 美元，区间 ${formatChange(changeAll)}。`}>
+    <svg viewBox={`0 0 ${svgW} ${H}`} role="img" aria-label={`${item.name} 现货均价走势：${points[0][0]} 为 ${money(values[0])} 美元，${points.at(-1)![0]} 为 ${money(values.at(-1)!)} 美元，区间 ${formatChange(changeAll)}。`}>
       {ticks.map(tick => <g key={tick}>
-        <line className="usdc-chart-grid" x1={LEFT} x2={W - RIGHT} y1={y(tick)} y2={y(tick)} />
+        <line className="usdc-chart-grid" x1={LEFT} x2={svgW - RIGHT} y1={y(tick)} y2={y(tick)} />
         <text className="usdc-chart-tick" x={LEFT - 8} y={y(tick) + 4} textAnchor="end">{money(tick)}</text>
       </g>)}
       <path className="usdcf-trend__line" d={d} />

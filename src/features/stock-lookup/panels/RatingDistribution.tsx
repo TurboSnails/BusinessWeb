@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { useElementWidth } from '../../../hooks/useElementWidth'
 import { Card } from '../../../components/ui'
 import type { AnalystData, StockLookupApi } from '../types'
 import { BlockEmpty, BlockError, BlockLoading, BlockUnsupported } from './BlockState'
@@ -92,6 +93,10 @@ function RatingBody({ data }: { data: AnalystData }): JSX.Element {
   const maxStack = Math.max(...trend.map(m => RATING_KEYS.reduce((s, k) => s + (m[k] ?? 0), 0)), 1)
   const target = data.target
   const price = target?.current
+  const [barsRef, barsW] = useElementWidth<HTMLDivElement>(420)
+  const barSlot = trend.length > 0 ? Math.min(56, Math.max(28, Math.floor(barsW / trend.length))) : 56
+  const barW = Math.min(28, Math.floor(barSlot * 0.5))
+  const svgBarsW = Math.max(280, trend.length * barSlot)
 
   return (
     <div className="sl-rating__body">
@@ -116,11 +121,11 @@ function RatingBody({ data }: { data: AnalystData }): JSX.Element {
             ))}
           </ul>
         </div>
-        <div className="sl-rating__bars">
+        <div className="sl-rating__bars" ref={barsRef}>
           <h3 className="sl-subhead">评级随月份</h3>
-          <svg viewBox={`0 0 ${Math.max(280, trend.length * 56)} 168`} className="sl-rating__bars-svg" role="img" aria-label="评级堆叠柱">
+          <svg viewBox={`0 0 ${svgBarsW} 168`} className="sl-rating__bars-svg" role="img" aria-label="评级堆叠柱">
             {trend.map((m, i) => {
-              const x = 36 + i * 56
+              const x = 36 + i * barSlot
               let y = 140
               const stack: { key: RatingKey; h: number; y: number }[] = []
               for (const key of [...RATING_KEYS].reverse()) {
@@ -131,9 +136,9 @@ function RatingBody({ data }: { data: AnalystData }): JSX.Element {
               return (
                 <g key={m.period}>
                   {stack.map(s => (
-                    <rect key={s.key} x={x} y={s.y} width={28} height={s.h} className={`sl-rating__seg sl-rating__seg--${s.key}`} />
+                    <rect key={s.key} x={x} y={s.y} width={barW} height={s.h} className={`sl-rating__seg sl-rating__seg--${s.key}`} />
                   ))}
-                  <text className="sl-rating__ax" x={x + 14} y={158} textAnchor="middle">
+                  <text className="sl-rating__ax" x={x + barW / 2} y={158} textAnchor="middle">
                     {periodLabel(m.period)}
                   </text>
                 </g>

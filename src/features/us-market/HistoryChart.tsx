@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { nearestIndex, weeklyCloses, withinPriceRange, type PriceRange } from './chartSeries'
 import type { Point } from './model'
+import { responsiveHeight, useElementWidth } from '../../hooks/useElementWidth'
 
-const W = 320
-const H = 120
+const H0 = 120
 const TOP = 6
 const BOTTOM = 18
 const LEFT = 4
@@ -19,6 +19,9 @@ export default function HistoryChart({ points, label, format, priceRange }: {
 }): JSX.Element | null {
   // Hover remembers a calendar time, not an index, so prop changes can never leave it stale.
   const [hoverAt, setHoverAt] = useState<number | null>(null)
+  const [boxRef, measured] = useElementWidth<HTMLElement>(320)
+  const W = Math.max(260, measured)
+  const H = responsiveHeight(W, H0)
   const sorted = [...points].sort(([a], [b]) => a.localeCompare(b))
   const ranged = priceRange ? withinPriceRange(sorted, priceRange) : sorted
   // Price charts show daily closes for 1y and the last available weekly close for longer ranges.
@@ -58,7 +61,7 @@ export default function HistoryChart({ points, label, format, priceRange }: {
   }
 
   return (
-    <figure className="us-chart">
+    <figure className="us-chart" ref={boxRef}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}：${pts[0][0]} ${format(values[0])}，${pts[last][0]} ${format(values[last])}，区间均值 ${format(round(mean))}`}
         onPointerMove={onMove} onPointerLeave={() => setHoverAt(null)}>
         {ticks.map((tick, i) => <g key={i}>

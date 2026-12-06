@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { useElementWidth } from '../../hooks/useElementWidth'
 import { useSearchParams } from 'react-router-dom'
 import { Callout, Card, EmptyState, LoadError, Page, PageDataFreshness, PageTitle, Segmented, TableWrap } from '../../components/ui'
 import KplTabs, { KPL_DISCLAIMER } from '../../features/market-mood/KplTabs'
@@ -22,7 +23,15 @@ async function json(name: string, signal: AbortSignal): Promise<unknown> {
   }
 }
 
+const CHIPS_DEFAULT_W = 600
+const CHIPS_PAD_L = 78   // left margin for price labels
+const CHIPS_PAD_R = 102  // right white-space (600 - 498 = 102)
+const CHIPS_LINE_R = 10  // close line right inset (600 - 590 = 10)
+
 function Chips({ detail: d }: { detail: StockDetail }): JSX.Element {
+  const [boxRef, measured] = useElementWidth<HTMLElement>(CHIPS_DEFAULT_W)
+  const W = Math.max(300, measured)
+  const barW = W - CHIPS_PAD_L - CHIPS_PAD_R
   const c = d.chips
   if (!c) return <EmptyState title="筹码模型暂不可用">换手、价格或成交字段不全时不估算。</EmptyState>
   const max = Math.max(...c.buckets.map(b => b.weight), 0.001)
@@ -35,16 +44,16 @@ function Chips({ detail: d }: { detail: StockDetail }): JSX.Element {
       <div><dt>平均成本（前复权）</dt><dd>{num(c.average, 2)} 元</dd></div>
       {ranges.map(([label, r]) => <div key={label}><dt>{label} 筹码区间 · 集中度</dt><dd>{num(r.low, 2)}–{num(r.high, 2)} 元<small>{pct(r.concentration === null ? null : r.concentration * 100, 2, false)}</small></dd></div>)}
     </dl>
-    <figure className="ks-chips">
-      <svg viewBox="0 0 600 350" role="img" aria-label="筹码分布模型估计">
+    <figure className="ks-chips" ref={boxRef}>
+      <svg viewBox={`0 0 ${W} 350`} role="img" aria-label="筹码分布模型估计">
         <title>筹码分布模型估计</title>
-        {c.buckets.map((b, i) => <rect key={i} className={b.price < d.close ? 'ks-chips__profit' : 'ks-chips__loss'} x={78} y={y(b.price) - 2} width={b.weight / max * 420} height={4}><title>{num(b.price, 2)} 元：{pct(b.weight * 100, 2, false)}</title></rect>)}
+        {c.buckets.map((b, i) => <rect key={i} className={b.price < d.close ? 'ks-chips__profit' : 'ks-chips__loss'} x={CHIPS_PAD_L} y={y(b.price) - 2} width={b.weight / max * barW} height={4}><title>{num(b.price, 2)} 元：{pct(b.weight * 100, 2, false)}</title></rect>)}
         {[lo, (lo + hi) / 2, hi].map((p, i) => <text key={i} className="ks-chips__text" x={68} y={y(p) + 4} textAnchor="end">{num(p, 2)}</text>)}
-        <line className="ks-chips__close" x1={76} x2={590} y1={y(d.close)} y2={y(d.close)} />
-        <text className="ks-chips__text" x={588} y={y(d.close) - 6} textAnchor="end">收盘 {num(d.close, 2)}</text>
-        <text className="ks-chips__text" x={78} y={326}>0%</text>
-        <text className="ks-chips__text" x={498} y={326} textAnchor="end">{pct(max * 100, 2, false)}</text>
-        <text className="ks-chips__text" x={78} y={346}>红：获利　绿：套牢 / 平价　横轴：筹码权重</text>
+        <line className="ks-chips__close" x1={76} x2={W - CHIPS_LINE_R} y1={y(d.close)} y2={y(d.close)} />
+        <text className="ks-chips__text" x={W - CHIPS_LINE_R - 2} y={y(d.close) - 6} textAnchor="end">收盘 {num(d.close, 2)}</text>
+        <text className="ks-chips__text" x={CHIPS_PAD_L} y={326}>0%</text>
+        <text className="ks-chips__text" x={CHIPS_PAD_L + barW} y={326} textAnchor="end">{pct(max * 100, 2, false)}</text>
+        <text className="ks-chips__text" x={CHIPS_PAD_L} y={346}>红：获利　绿：套牢 / 平价　横轴：筹码权重</text>
       </svg>
       <figcaption className="mm-method">{c.from} 至 {c.to}，{c.days} 条日 K；首日初始化剩余权重 {pct(c.seedWeight * 100, 2, false)}，均价限定 {c.clampedDays} 天。</figcaption>
     </figure>

@@ -91,7 +91,7 @@
 .kp-heat { --heat-u3: color-mix(in srgb, var(--up) 62%, var(--bg-card)); --heat-u2: color-mix(in srgb, var(--up) 40%, var(--bg-card)); --heat-u1: color-mix(in srgb, var(--up) 18%, var(--bg-card));
   --heat-d3: color-mix(in srgb, var(--down) 62%, var(--bg-card)); --heat-d2: color-mix(in srgb, var(--down) 40%, var(--bg-card)); --heat-d1: color-mix(in srgb, var(--down) 18%, var(--bg-card));
   --heat-n: var(--bg-secondary); --heat-na: var(--bg-card); }
-.kp-heat__svg { display: block; width: 100%; height: auto; }
+.kp-heat__svg { display: block; width: min(100%, 960px); height: auto; }
 .kp-heat__rect { stroke: var(--bg-card); stroke-width: 2; }
 .kp-heat__cell { cursor: pointer; outline: none; }
 .kp-heat__cell.is-on .kp-heat__rect, .kp-heat__cell:focus-visible .kp-heat__rect { stroke: var(--text-primary); stroke-width: 2.5; }

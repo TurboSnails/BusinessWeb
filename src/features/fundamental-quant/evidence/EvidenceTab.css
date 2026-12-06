@@ -40,7 +40,7 @@
 .fq-ev-chart { min-width: 0; margin: 0; padding: .85rem; border: 1px solid #dfe6e2; border-radius: 10px; overflow: hidden; }
 .fq-ev-chart figcaption { font-weight: 650; }
 .fq-ev-chart > svg { display: block; width: 100%; height: auto; min-height: 160px; overflow: visible; }
-.fq-ev-chart svg text { fill: #6d7a73; font-size: 10px; }
+.fq-ev-chart svg text { fill: #6d7a73; font-size: 11px; }
 .fq-ev-grid { stroke: #e8edea; stroke-width: 1; }
 .fq-ev-zero { stroke: #9daba3; stroke-width: 1; stroke-dasharray: 4 3; }
 .fq-ev-legend { display: flex; flex-wrap: wrap; gap: .8rem; margin: .5rem 0; font-size: .8rem; color: #5d6b64; }

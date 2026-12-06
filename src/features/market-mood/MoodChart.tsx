@@ -1,8 +1,9 @@
 import React, { useId, useState } from 'react'
+import { useElementWidth } from '../../hooks/useElementWidth'
 
 export type Point = { date: string; value: number | null; muted?: boolean }
 
-const W = 720
+const DEFAULT_W = 720
 const H = 220
 const PAD = { l: 62, r: 12, t: 12, b: 26 }
 
@@ -28,6 +29,8 @@ export default function MoodChart({ points, label, format, tipFormat, refs = [],
 }): JSX.Element {
   const [hover, setHover] = useState<number | null>(null)
   const uid = useId()
+  const [boxRef, measured] = useElementWidth<HTMLElement>(DEFAULT_W)
+  const W = Math.max(300, measured)
   const vals = points.map(p => p.value).filter((v): v is number => v !== null)
   if (!vals.length) return <p className="mm-empty">暂无历史数据</p>
   const all = [...vals, ...refs.map(r => r.value), ...(zeroBase || kind === 'bar' ? [0] : [])]
@@ -41,7 +44,8 @@ export default function MoodChart({ points, label, format, tipFormat, refs = [],
   const x = (i: number): number => (kind === 'bar' ? PAD.l + step * (i + 0.5) : PAD.l + (n > 1 ? (i / (n - 1)) * (W - PAD.l - PAD.r) : (W - PAD.l - PAD.r) / 2))
   const y = (v: number): number => PAD.t + (1 - (v - lo) / (hi - lo)) * (H - PAD.t - PAD.b)
   const ticks = [0, 1 / 3, 2 / 3, 1].map(t => lo + (hi - lo) * t)
-  const every = Math.max(1, Math.ceil(n / 7))
+  // 横轴日期：按实际宽度决定间隔（每个约 48px，最多 7 个），离最后一个太近的不画，避免重叠
+  const every = Math.max(1, Math.ceil(n / Math.max(2, Math.min(7, Math.floor((W - PAD.l - PAD.r) / 48)))))
 
   const segments = (muted: boolean): string => {
     let d = '', pen = false
@@ -65,7 +69,7 @@ export default function MoodChart({ points, label, format, tipFormat, refs = [],
   const barW = Math.max(2, Math.min(18, step - 2))
 
   return (
-    <figure className="mm-chart">
+    <figure className="mm-chart" ref={boxRef}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${uid}-t`} onPointerMove={onMove} onPointerLeave={() => setHover(null)}>
         <title id={`${uid}-t`}>{label}</title>
         {ticks.map(t => (
@@ -80,7 +84,7 @@ export default function MoodChart({ points, label, format, tipFormat, refs = [],
             <text className="mm-chart__ref-label" x={W - PAD.r - 4} y={y(r.value) - 4} textAnchor="end">{r.label}</text>
           </g>
         ))}
-        {points.map((p, i) => (i % every === 0 || i === n - 1) && (
+        {points.map((p, i) => ((i % every === 0 && n - 1 - i >= every * 0.6) || i === n - 1) && (
           <text key={p.date} className="mm-chart__tick" x={x(i)} y={H - 8} textAnchor={i === n - 1 ? 'end' : i === 0 ? 'start' : 'middle'}>{tick(p.date)}</text>
         ))}
         {kind === 'bar'

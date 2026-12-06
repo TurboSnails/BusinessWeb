@@ -1,4 +1,5 @@
 import type { DatedValue, YearlyExcess } from './calculations'
+import { useElementWidth } from '../../../hooks/useElementWidth'
 
 export interface LineSeries {
   label: string
@@ -35,6 +36,8 @@ function linePath(values: (number | null)[], x: (index: number) => number, y: (v
 }
 
 export function EvidenceLineChart({ title, dates, series, format }: LineChartProps): JSX.Element {
+  const [boxRef, measured] = useElementWidth<HTMLElement>(WIDTH)
+  const W = Math.max(300, measured)
   const values = series.flatMap(item => item.values).filter((value): value is number => value !== null && Number.isFinite(value))
   if (dates.length === 0 || values.length === 0) {
     return <div className="fq-ev-chart-empty">暂无足够序列数据。</div>
@@ -48,23 +51,23 @@ export function EvidenceLineChart({ title, dates, series, format }: LineChartPro
   const padding = (max - min) * 0.08
   min -= padding
   max += padding
-  const x = (index: number): number => LEFT + (index / Math.max(1, dates.length - 1)) * (WIDTH - LEFT - RIGHT)
+  const x = (index: number): number => LEFT + (index / Math.max(1, dates.length - 1)) * (W - LEFT - RIGHT)
   const y = (value: number): number => TOP + ((max - value) / (max - min)) * (HEIGHT - TOP - BOTTOM)
   const zeroY = min <= 0 && max >= 0 ? y(0) : null
   return (
-    <figure className="fq-ev-chart">
+    <figure className="fq-ev-chart" ref={boxRef}>
       <figcaption>{title}</figcaption>
       <div className="fq-ev-legend">
         {series.map(item => <span key={item.label}><svg className="fq-ev-swatch" width="14" height="4" aria-hidden="true"><line x1="0" x2="14" y1="2" y2="2" className={item.className} strokeWidth="3" /></svg>{item.label}</span>)}
       </div>
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={title} preserveAspectRatio="xMidYMid meet">
-        <line x1={LEFT} x2={WIDTH - RIGHT} y1={TOP} y2={TOP} className="fq-ev-grid" />
-        <line x1={LEFT} x2={WIDTH - RIGHT} y1={HEIGHT - BOTTOM} y2={HEIGHT - BOTTOM} className="fq-ev-grid" />
-        {zeroY !== null && <line x1={LEFT} x2={WIDTH - RIGHT} y1={zeroY} y2={zeroY} className="fq-ev-zero" />}
+      <svg viewBox={`0 0 ${W} ${HEIGHT}`} role="img" aria-label={title} preserveAspectRatio="xMidYMid meet">
+        <line x1={LEFT} x2={W - RIGHT} y1={TOP} y2={TOP} className="fq-ev-grid" />
+        <line x1={LEFT} x2={W - RIGHT} y1={HEIGHT - BOTTOM} y2={HEIGHT - BOTTOM} className="fq-ev-grid" />
+        {zeroY !== null && <line x1={LEFT} x2={W - RIGHT} y1={zeroY} y2={zeroY} className="fq-ev-zero" />}
         <text x={LEFT - 7} y={TOP + 4} textAnchor="end">{format(max)}</text>
         <text x={LEFT - 7} y={HEIGHT - BOTTOM + 4} textAnchor="end">{format(min)}</text>
         <text x={LEFT} y={HEIGHT - 12}>{dates[0]}</text>
-        <text x={WIDTH - RIGHT} y={HEIGHT - 12} textAnchor="end">{dates[dates.length - 1]}</text>
+        <text x={W - RIGHT} y={HEIGHT - 12} textAnchor="end">{dates[dates.length - 1]}</text>
         {series.map(item => (
           <path key={item.label} d={linePath(item.values, x, y)} className={item.className} fill="none" strokeWidth="2.2" vectorEffect="non-scaling-stroke" />
         ))}
@@ -74,17 +77,19 @@ export function EvidenceLineChart({ title, dates, series, format }: LineChartPro
 }
 
 export function AnnualExcessChart({ data, weighting }: { data: YearlyExcess[]; weighting: string }): JSX.Element {
+  const [boxRef, measured] = useElementWidth<HTMLElement>(WIDTH)
+  const W = Math.max(300, measured)
   if (data.length === 0) return <div className="fq-ev-chart-empty">暂无按年数据。</div>
   const max = Math.max(0, ...data.map(item => item.excess))
   const min = Math.min(0, ...data.map(item => item.excess))
   const span = Math.max(0.01, max - min)
   const y = (value: number): number => TOP + ((max - value) / span) * (HEIGHT - TOP - BOTTOM)
-  const slot = (WIDTH - LEFT - RIGHT) / data.length
+  const slot = (W - LEFT - RIGHT) / data.length
   return (
-    <figure className="fq-ev-chart">
+    <figure className="fq-ev-chart" ref={boxRef}>
       <figcaption>按年超额收益（{weighting}，全年复利差）</figcaption>
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label="按年超额收益柱状图" preserveAspectRatio="xMidYMid meet">
-        <line x1={LEFT} x2={WIDTH - RIGHT} y1={y(0)} y2={y(0)} className="fq-ev-zero" />
+      <svg viewBox={`0 0 ${W} ${HEIGHT}`} role="img" aria-label="按年超额收益柱状图" preserveAspectRatio="xMidYMid meet">
+        <line x1={LEFT} x2={W - RIGHT} y1={y(0)} y2={y(0)} className="fq-ev-zero" />
         <text x={LEFT - 7} y={y(max) + 4} textAnchor="end">{(max * 100).toFixed(1)}%</text>
         <text x={LEFT - 7} y={y(min) + 4} textAnchor="end">{(min * 100).toFixed(1)}%</text>
         {data.map((item, index) => {

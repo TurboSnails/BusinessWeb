@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import React, { useEffect, useState } from 'react'
 import { MARKETS, type Market } from './engine'
 import { loadDataJson } from '../../utils/dataJson'
+import { useElementWidth } from '../../hooks/useElementWidth'
 
 // 「规则回测」：读 scripts/cycle-backtest.mjs 每周生成的 public/data/market-cycle-backtest.json，只展示、不重算。
 interface Perf { totalReturn: number | null; cagr: number | null; maxDrawdown: number | null; volatility: number | null; switches?: number }
@@ -25,10 +26,12 @@ export const validBacktest = (v: unknown): v is BacktestData => {
 }
 
 function EquityChart({ m }: { m: BacktestMarket }): JSX.Element {
+  const [figRef, measuredW] = useElementWidth<HTMLElement>(800)
+  const W = Math.max(300, measuredW)
   const c = m.curve
   const values = c.flatMap(p => [p[1], p[2]]).filter(v => v > 0)
   const lo = Math.log(Math.min(...values)), hi = Math.log(Math.max(...values)), span = hi - lo || 1
-  const x = (i: number) => 48 + i / Math.max(1, c.length - 1) * 740
+  const x = (i: number) => 48 + i / Math.max(1, c.length - 1) * (W - 60)
   const y = (v: number) => 198 - (Math.log(v) - lo) / span * 180
   const line = (k: 1 | 2) => c.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`).join(' ')
   // 连续空仓周合并成一段阴影
@@ -37,11 +40,11 @@ function EquityChart({ m }: { m: BacktestMarket }): JSX.Element {
   const ticks = [...new Set(c.map(p => p[0].slice(0, 4)))].filter((_, i, a) => a.length <= 8 || i % 2 === 0)
   const gridValues = [Math.min(...values), 1, Math.max(...values)].filter((v, i, a) => a.indexOf(v) === i).sort((a, b) => a - b)
   return (
-    <figure className="cycle-bt-chart">
-      <svg viewBox="0 0 800 228" role="img" aria-label={`${m.label} ${m.start} 至 ${m.end}：买入持有终值 ${c.at(-1)?.[1].toFixed(2)}，防守变体终值 ${c.at(-1)?.[2].toFixed(2)}（起点为 1，对数刻度）`}>
-        {shades.map(([a, b]) => { const from = x(Math.max(0, a - 1)); return <rect key={a} x={from} y="14" width={Math.max(1, x(b) - from)} height="186" className="cycle-bt-chart__shade" /> })}
-        {gridValues.map(v => <g key={v}><line x1="48" x2="788" y1={y(v)} y2={y(v)} className="cycle-bt-chart__grid" /><text x="42" y={y(v) + 4} textAnchor="end" className="cycle-bt-chart__tick">{v.toFixed(2)}</text></g>)}
-        {ticks.map(t => { const i = c.findIndex(p => p[0].startsWith(t)); return <text key={t} x={x(i)} y="220" textAnchor="middle" className="cycle-bt-chart__tick">{t}</text> })}
+    <figure className="cycle-bt-chart" ref={figRef}>
+      <svg viewBox={`0 0 ${W} 228`} role="img" aria-label={`${m.label} ${m.start} 至 ${m.end}：买入持有终值 ${c.at(-1)?.[1].toFixed(2)}，防守变体终值 ${c.at(-1)?.[2].toFixed(2)}（起点为 1，对数刻度）`}>
+        {shades.map(([a, b]) => { const from = x(Math.max(0, a - 1)); return <rect key={a} x={from} y={14} width={Math.max(1, x(b) - from)} height={186} className="cycle-bt-chart__shade" /> })}
+        {gridValues.map(v => <g key={v}><line x1={48} x2={W - 12} y1={y(v)} y2={y(v)} className="cycle-bt-chart__grid" /><text x={42} y={y(v) + 4} textAnchor="end" className="cycle-bt-chart__tick">{v.toFixed(2)}</text></g>)}
+        {ticks.map(t => { const i = c.findIndex(p => p[0].startsWith(t)); return <text key={t} x={x(i)} y={220} textAnchor="middle" className="cycle-bt-chart__tick">{t}</text> })}
         <path d={line(1)} className="cycle-bt-chart__bh" />
         <path d={line(2)} className="cycle-bt-chart__def" />
       </svg>
