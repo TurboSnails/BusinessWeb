@@ -5,14 +5,21 @@ import { formatSharePct, tierLabel, visibleText } from './labels'
 const CHANGE_NOTE =
   '档位变了怎么办：以月末最后一个交易日的档位为准，下个月内把仓位调到新档位对应的比例。雷达的冷热变化不触发调仓，只改变「这个月要做的事」里的做法。'
 
-export default function TriggersPanel(): JSX.Element {
+/** embedded：放在「什么时候会变」里，标题降为 h3，id 仍是 cs-triggers（旧链接可达） */
+export default function TriggersPanel({ embedded = false }: { embedded?: boolean }): JSX.Element {
   const composite = useCompositePosture()
   const distance = composite.status === 'ready' ? composite.data.current.distance : null
   const file = composite.status === 'ready' ? composite.data : null
 
   return (
-    <section className="cs-triggers" id="cs-triggers" aria-labelledby="cs-triggers-title">
-      <h2 id="cs-triggers-title">什么情况下要动</h2>
+    <section
+      className={`cs-triggers${embedded ? ' cs-triggers--embedded' : ''}`}
+      id="cs-triggers"
+      aria-labelledby="cs-triggers-title"
+    >
+      {embedded
+        ? <h3 id="cs-triggers-title" className="cs-subhead">每月月末：档位可能变</h3>
+        : <h2 id="cs-triggers-title">什么情况下要动</h2>}
 
       {!distance || !file ? (
         <p className="cs-muted" data-testid="cs-triggers-missing">暂缺</p>

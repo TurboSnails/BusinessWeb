@@ -924,3 +924,103 @@
 .cs-research__rescore { max-width: 48rem; font-size: 0.92rem; line-height: 1.7; }
 .cs-research__rescore ul { margin: 0 0 10px; padding-left: 1.2em; }
 .cs-research__rescore a { color: var(--accent-ink, var(--text-primary)); text-underline-offset: 3px; }
+
+/* ===== 决定页五块 + 细节（2026-12-06 重排） ===== */
+.cs-small { font-size: 0.8rem; color: var(--text-tertiary, var(--text-secondary)); }
+.cs-body > section[id] { margin-bottom: 32px; }
+
+/* 现在怎么做：三到四行 */
+.cs-now__plan { margin: 4px 0 14px; padding-left: 1.3em; max-width: 52rem; font-size: 1rem; line-height: 1.75; color: var(--text-primary); }
+.cs-now__plan li { margin: 0 0 6px; }
+.cs-now__plan a { color: var(--accent-ink, var(--text-primary)); text-underline-offset: 3px; }
+.cs-hero > .cs-watch { margin: 0 0 12px; max-width: 52rem; }
+.cs-now__more { margin: 8px 0 0; }
+.cs-now__more > summary { cursor: pointer; min-height: 32px; font-size: 0.9rem; color: var(--text-secondary); }
+.cs-now__more[open] > summary { margin-bottom: 10px; }
+.cs-now__more .cs-hero__grid { grid-template-areas: 'main cap'; grid-template-rows: auto; }
+@media (max-width: 640px) {
+  .cs-now__more .cs-hero__grid { grid-template-areas: 'main' 'cap'; }
+  .cs-now__plan { font-size: 0.95rem; }
+}
+
+/* 标准 */
+.cs-objective__rule { margin: 0 0 12px; padding-left: 1.3em; max-width: 48rem; line-height: 1.75; }
+.cs-objective__guard {
+  margin: 0 0 10px;
+  max-width: 48rem;
+  padding: 0.55rem 0.75rem 0.55rem 0.85rem;
+  border-left: 3px solid var(--cs-tier-lean-defense);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+.cs-objective__guard strong { margin-right: 4px; }
+
+/* 证据有多硬 */
+.cs-evidence { min-width: 0; }
+.cs-evidence .cs-lead { max-width: 48rem; line-height: 1.7; }
+.cs-evidence__facts { margin: 0 0 10px; padding-left: 1.2em; max-width: 48rem; font-size: 0.92rem; line-height: 1.7; }
+.cs-evidence__facts li { margin: 0 0 6px; }
+.cs-evidence__more { margin: 14px 0 0; min-width: 0; }
+.cs-evidence__more > summary { cursor: pointer; min-height: 32px; font-size: 0.9rem; color: var(--text-secondary); }
+
+/* 什么时候会变 */
+.cs-change { min-width: 0; }
+.cs-change .cs-lead a, .cs-change .cs-muted a { color: var(--accent-ink, var(--text-primary)); text-underline-offset: 3px; }
+.cs-triggers--embedded { margin: 0 0 8px; }
+.cs-timeline { margin: 0 0 12px; padding: 0; list-style: none; max-width: 52rem; border-left: 2px solid var(--border-subtle, #e5e5e0); }
+.cs-timeline__item { position: relative; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 4px 12px; padding: 6px 0 10px 14px; }
+.cs-timeline__item::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 12px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent, var(--accent-ink, #3b6d11));
+}
+.cs-timeline__date { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.cs-timeline__body { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.6; font-size: 0.93rem; }
+.cs-timeline__decides { color: var(--text-secondary); }
+@media (max-width: 640px) {
+  .cs-timeline__item { grid-template-columns: minmax(0, 1fr); }
+}
+.cs-change__rules { margin: 0 0 8px; padding-left: 1.2em; max-width: 48rem; font-size: 0.93rem; line-height: 1.7; }
+.cs-change__rules li { margin: 0 0 6px; }
+
+/* 我的看法 */
+.cs-view {
+  min-width: 0;
+  max-width: 52rem;
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, #e5e5e0);
+  background: var(--bg-elevated, var(--bg-surface, transparent));
+}
+.cs-view h2 { margin-top: 0; }
+.cs-view__date { margin-left: 4px; font-size: 0.85rem; font-weight: 400; color: var(--text-tertiary, var(--text-secondary)); }
+.cs-view__list { margin: 0; padding-left: 1.3em; line-height: 1.85; font-size: 0.98rem; }
+.cs-view__list li { margin: 0 0 10px; }
+@media (max-width: 640px) { .cs-view { padding: 12px 14px; } }
+
+/* 细节：默认折叠 */
+.cs-details { min-width: 0; }
+.cs-details__box { border: 1px solid var(--border-subtle, #e5e5e0); border-radius: 8px; min-width: 0; }
+.cs-details__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-height: 44px;
+  padding: 12px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.cs-details__summary::-webkit-details-marker { display: none; }
+.cs-details__title { font-size: 1.1rem; font-weight: 600; color: var(--text-primary); }
+.cs-details__list { flex: 1 1 16rem; min-width: 0; font-size: 0.88rem; color: var(--text-secondary); }
+.cs-details__hint { font-size: 0.85rem; color: var(--text-tertiary, var(--text-secondary)); }
+.cs-details__hint::before { content: '展开'; }
+.cs-details__box[open] > summary .cs-details__hint::before { content: '收起'; }
+.cs-details__body { padding: 12px 14px 4px; border-top: 1px solid var(--border-subtle, #e5e5e0); min-width: 0; }
+.cs-details__body > section[id] { scroll-margin-top: 128px; }

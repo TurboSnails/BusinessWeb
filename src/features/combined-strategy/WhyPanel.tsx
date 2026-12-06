@@ -3,7 +3,8 @@ import CaliberTable from './CaliberTable'
 import { visibleText } from './labels'
 import type { CombinedStrategyFile } from './types'
 
-export default function WhyPanel({ data }: { data: CombinedStrategyFile }): JSX.Element {
+/** showCaliber：决定页把回撤口径表放进「证据有多硬」，这里不再重复 */
+export default function WhyPanel({ data, showCaliber = true }: { data: CombinedStrategyFile; showCaliber?: boolean }): JSX.Element {
   return (
     <section className="cs-why" id="cs-why" aria-labelledby="cs-why-title">
       <h2 id="cs-why-title">为什么这么做</h2>
@@ -19,7 +20,7 @@ export default function WhyPanel({ data }: { data: CombinedStrategyFile }): JSX.
           </li>
         ))}
       </ol>
-      <CaliberTable data={data} />
+      {showCaliber ? <CaliberTable data={data} /> : null}
     </section>
   )
 }
