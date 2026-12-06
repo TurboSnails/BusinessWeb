@@ -1,0 +1,191 @@
+{
+ "select": {
+  "signalMonths": 324,
+  "pickMismatch": [],
+  "maxAbsDiffMom": 0.0,
+  "minGap34": 0.0001085066
+ },
+ "sleeve": {
+  "months": 323,
+  "maxAbsDiffNet": 1.3877787807814457e-17,
+  "maxAbsDiffGross": 1.3877787807814457e-17,
+  "maxAbsDiffTurnover": 2.220446049250313e-16
+ },
+ "portfolio": {
+  "replay": {
+   "window": [
+    "2000-01",
+    "2026-10",
+    322
+   ],
+   "K2": {
+    "maxAbsDiff": 1.3877787807814457e-17,
+    "cagrJs": 0.09547596256647517,
+    "mddJs": -0.1990970083011121
+   },
+   "K1": {
+    "maxAbsDiff": 1.3877787807814457e-17,
+    "cagrJs": 0.08600004287290042,
+    "mddJs": -0.1918959498102909
+   },
+   "B": {
+    "maxAbsDiff": 0.0,
+    "cagrJs": 0.08071938425830982,
+    "mddJs": -0.1852805994161274
+   },
+   "H": {
+    "maxAbsDiff": 0.0,
+    "cagrJs": 0.08172712739346677,
+    "mddJs": -0.5078484301848287
+   }
+  },
+  "l077": {
+   "window": [
+    "1987-01",
+    "2026-05",
+    473
+   ],
+   "K2": {
+    "maxAbsDiff": 1.3877787807814457e-17,
+    "cagrJs": 0.13304945189893624,
+    "mddJs": -0.2226042666167931
+   },
+   "K1": {
+    "maxAbsDiff": 0.0,
+    "cagrJs": 0.12095785924588864,
+    "mddJs": -0.217682977779876
+   },
+   "B": {
+    "maxAbsDiff": 0.0,
+    "cagrJs": 0.10263383137912263,
+    "mddJs": -0.20055808773661699
+   },
+   "H": {
+    "maxAbsDiff": 0.0,
+    "cagrJs": 0.11408880825109424,
+    "mddJs": -0.5031170717166413
+   },
+   "vsL077results": {
+    "K2": {
+     "cagr": 0.0,
+     "mdd": 0.0
+    },
+    "K1": {
+     "cagr": 0.0,
+     "mdd": 0.0
+    },
+    "B": {
+     "cagr": 0.0,
+     "mdd": 0.0
+    },
+    "H": {
+     "cagr": 0.0,
+     "mdd": 0.0
+    }
+   }
+  }
+ },
+ "rolling": {
+  "replay_36": {
+   "starts": 287,
+   "tally": {
+    "confirmed": 143,
+    "uncertain": 13,
+    "rejected": 131
+   },
+   "mismatch": []
+  },
+  "replay_60": {
+   "starts": 263,
+   "tally": {
+    "confirmed": 90,
+    "uncertain": 14,
+    "rejected": 159
+   },
+   "mismatch": []
+  },
+  "l077_36": {
+   "starts": 438,
+   "tally": {
+    "confirmed": 260,
+    "uncertain": 15,
+    "rejected": 163
+   },
+   "mismatch": []
+  },
+  "l077_60": {
+   "starts": 414,
+   "tally": {
+    "confirmed": 237,
+    "uncertain": 43,
+    "rejected": 134
+   },
+   "mismatch": []
+  }
+ },
+ "live": {
+  "window": [
+   "2021-01",
+   "2026-10"
+  ],
+  "monthsJs": 70,
+  "monthMismatch": [],
+  "readingsJs": [
+   "2020-12",
+   "2026-10",
+   71
+  ],
+  "pickMismatch": [],
+  "maxAbsDiffSec": 7.792237466941465e-07,
+  "maxAbsDiffNet": {
+   "K2": 8.862485817492244e-07,
+   "K1": 8.247754861249318e-07,
+   "B": 7.920161581367879e-07,
+   "H": 4.972632862620605e-07
+  },
+  "summaryJs": {
+   "K2": {
+    "cum": 1.260744,
+    "cagr": 0.150082,
+    "mdd": -0.076488,
+    "sharpe": 1.1386
+   },
+   "K1": {
+    "cum": 1.148635,
+    "cagr": 0.140098,
+    "mdd": -0.071184,
+    "sharpe": 1.0421
+   },
+   "B": {
+    "cum": 0.910671,
+    "cagr": 0.117386,
+    "mdd": -0.134252,
+    "sharpe": 0.8731
+   },
+   "H": {
+    "cum": 1.182246,
+    "cagr": 0.143136,
+    "mdd": -0.239272,
+    "sharpe": 0.7661
+   }
+  },
+  "judgementJs": {
+   "verdict": "confirmed",
+   "first": {
+    "through": "2023-12",
+    "P1": true,
+    "P2": true,
+    "S1": true,
+    "verdict": "confirmed",
+    "gainH": 0.189126,
+    "gainB": 0.099429,
+    "dCagrH": 0.015712,
+    "dMddH": -0.173414,
+    "dCagrB": 0.031035,
+    "dMddB": -0.068394
+   },
+   "final": null
+  }
+ },
+ "ok": true
+}

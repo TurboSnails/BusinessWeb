@@ -183,6 +183,7 @@ uv run pytest -q tests/test_fq_site.py
 | **合计** | | **67** | **74** | 周末 11-28 窗口 13 |
 
 - `turbulence-mf-forward`（`data(turbulence-mf-forward)`，L-138）：每月 1–15 日 UTC 23:45、2–16 日 UTC 14:00；只在上月收完且上月末正式定档后写一次（通常每月 1 次提交），其余运行没有变化不提交。
+- `l077k2-forward`（`data(l077k2-forward)`，L-141）：每月 1–15 日 UTC 23:50、2–16 日 UTC 14:05（排在 L-138 之后、同并发组）；只在上月收完且上月末正式定档后写一次（通常每月 1 次提交），其余运行没有变化不提交。
 - `erp-rsrs-forward`（`data(erp-rsrs-forward)`）：工作日北京 19:50、23:30 与次日 07:30 各一次，只在有新收盘行时提交（每个交易日约 1 次）；月末那天等 L-057 写入当月 ERP。
 - L-139 转债「模型价 + 双低」前推（`cbond-bsdl-forward.yml`，比 L-093 晚 5 分钟、同并发组）：月末排序要取 121 天的数据中心逐日转债、个股估值表正股收盘与 Shibor 3M，单次约 3–5 分钟；个股估值表当天没更新到 90% 正股就不排序、等下一次（成交日 13:35 是最后一次），证据留档在 `data-raw/cbond-bsdl-forward/raw/`。
 

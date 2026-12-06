@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/strategy-optimize.json'
+import SectorMfForwardRecord from './SectorMfForwardRecord'
 
 /** L-077 综合策略组合层优化。数字来自 docs/research/strategy-optimize-2026-11-30/results.json（export_ui.py 导出，第二实现一致） */
 
@@ -184,7 +185,8 @@ export default function StrategyOptimizeStudy(): JSX.Element {
 
       <h4 className="ss-h3">结论与局限</h4>
       <ul className="ss-list">
-        <li><strong>综合策略不改</strong>，也不建新的前推记录（只有「历史未证伪」的候选才进前推）。板块轮动、管理期货各自的影子记录照常。</li>
+        <li><strong>综合策略不改</strong>，当时也没有建前推记录（只有「历史未证伪」的候选才进前推）。板块轮动、管理期货各自的影子记录照常。原判定「不通过」不变。</li>
+        <li><strong>2026-12-06 补建 K2 的前推记录（L-141，见下）</strong>：按你新定的目标（和一直拿着 SPY 比，年化多赚的百分点要大于最大回撤多跌的百分点，年化最多少 1 个百分点）重新看，K2 1987–2026 年对持有标普年化多 1.90、回撤浅 28.05 个百分点。前推改用能买到的 9 只板块 ETF 和 DBMF / KMLM：同样规则放回 2000–2026 年，年化 9.55%、回撤 −19.91%，持有 SPY 8.17% / −50.78%；但 2010 年以后 10.63% 对 14.02%，少 3.4 个百分点。</li>
         <li><strong>样本都已看过</strong>：美国 1973–2026 和这些模块都反复用过，本研究本来最高也只能判「历史未证伪」。</li>
         <li><strong>口径</strong>：月末收益，看不到月内回撤（按日算 1987、2020 年会更深）；持有标普用 Ken French 大盘代理；板块轮动用不可直接买的行业组合，管理期货是 AQR 因子模拟收益（扣 1.5%/年）。</li>
       </ul>
@@ -192,6 +194,8 @@ export default function StrategyOptimizeStudy(): JSX.Element {
         预注册、诊断、逐条门槛和探索明细见 docs/research/strategy-optimize-2026-11-30/（IDEAS、SPEC、RESULTS）。第二实现与主实现逐项一致（最大差 {data.replicationMaxDiff.toExponential(1)}）。
         数据：AQR Capital Management, LLC.；Kenneth R. French Data Library；FRED；World Bank。
       </p>
+
+      <SectorMfForwardRecord />
     </article>
   )
 }
