@@ -1,0 +1,1127 @@
+{
+ "schemaVersion": 1,
+ "noteDate": "2026-12-06",
+ "generatedBy": "scripts/build-note-overrides.py",
+ "sources": [
+  "scripts/review-hk-valuation-2026-10-20.py",
+  "scripts/review-adr-valuation-2026-10-20.py",
+  "scripts/future-trends-picks/notes.py"
+ ],
+ "items": {
+  "adr:BIDU": {
+   "market": "adr",
+   "code": "BIDU",
+   "rating": "观察",
+   "scenarios": null,
+   "currency": "USD",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记不估值，不给情景价与买入价",
+   "method": null,
+   "reason": "萝卜快跑覆盖 30 个城市，迪拜无人驾驶商业运营；Q2 单量降到约 100 万单（Q1 约 320 万，未核），起因是 2026-04 起国内新牌照冻结，8 月起恢复。母公司 Q3 营收 308 亿元（−1%）。专题笔记不估值：萝卜快跑占比小，母公司估值由搜索和 AI 云决定。",
+   "note": "docs/research/autonomous-driving-2026-12-06.md",
+   "noteTitle": "智能驾驶研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['9888.HK / BIDU@adas']"
+   ]
+  },
+  "adr:ONC": {
+   "market": "adr",
+   "code": "ONC",
+   "rating": "高质量不追价",
+   "scenarios": [
+    209.0,
+    384.0,
+    570.0
+   ],
+   "currency": "USD",
+   "bar": "≤US$267",
+   "barValue": 267.0,
+   "barText": "专题笔记 2:1 研究门槛 ONC ≤US$267（约 HK$161 / H 股、¥154 / A 股；A 股较 H 股溢价约 34%，不买 A 股）",
+   "scope": null,
+   "method": "专题笔记 2026-12-06 的 2027E EPS × PE 法（$9.5 / $12.8 / $15 × 22 / 30 / 38 倍）；替换冻结于 2026-10-20、未含 Q3 的供应商 EPS 情景",
+   "reason": "专题笔记评级（2026-12-06）：高质量不追价，现价高于 Base，等到 ≤US$267 才考虑",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['ONC / 6160.HK / 688235']",
+    "scripts/review-adr-valuation-2026-10-20.py ADR_NOTE_OVERRIDES['ONC']"
+   ]
+  },
+  "adr:XPEV": {
+   "market": "adr",
+   "code": "XPEV",
+   "rating": "观察",
+   "scenarios": [
+    5.5,
+    9.9,
+    18.0
+   ],
+   "currency": "USD",
+   "bar": "≤US$7",
+   "barValue": 7.0,
+   "barText": null,
+   "scope": null,
+   "method": "专题笔记 2026-12-06 的 P/S 法（0.35/0.6/1.0×，参照国内整车 P/S 区间）；亏损公司不用 PE",
+   "reason": "Q3 营收 242.8 亿元（+19%）、车辆毛利率 13.1%、现金 454 亿元；Q4 指引交付 16.9–17.4 万辆；10-26 获广州 L4 示范运营资格。专题笔记按 2027E 营收 × P/S 0.35/0.6/1.0× 得 US$5.5 / 9.9 / 18.0，门槛 ≤US$7.0。",
+   "note": "docs/research/autonomous-driving-2026-12-06.md",
+   "noteTitle": "智能驾驶研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['9868.HK / XPEV']",
+    "scripts/review-adr-valuation-2026-10-20.py ADR_NOTE_OVERRIDES['XPEV']"
+   ]
+  },
+  "cn:002050": {
+   "market": "cn",
+   "code": "002050",
+   "rating": "不追价",
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "笔记情景价与 2:1 门槛只对 H 股 2050.HK 成立，本页不套用",
+   "method": null,
+   "reason": "特斯拉和三花都没有公开确认 Optimus 执行器供货，2026H1 机电执行器收入为零（转引，待核半年报）。专题笔记：A 股不追价；H 股按 2027E 净利 × 13/18/24× 得 HK$15.6 / 22.7 / 35.0，条件关注，门槛 ≤HK$18.0。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['002050']"
+   ]
+  },
+  "cn:002371": {
+   "market": "cn",
+   "code": "002371",
+   "rating": "高质量不追价",
+   "scenarios": [
+    273,
+    554,
+    802
+   ],
+   "currency": "CNY",
+   "bar": "≤367 元",
+   "barValue": 367,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度营收 314.7 亿（+15.3%）、归母 53.9 亿（+5.1%），Q3 营收仅 +1.3%；专题笔记 2027E EPS 14.57 元 × 25/38/50× 得 273 / 554 / 802 元，门槛 ≤367 元，且合同负债同比不转负。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['002371']"
+   ]
+  },
+  "cn:002472": {
+   "market": "cn",
+   "code": "002472",
+   "rating": "观察",
+   "scenarios": [
+    25.4,
+    40.9,
+    56.5
+   ],
+   "currency": "CNY",
+   "bar": "≤30.6 元",
+   "barValue": 30.6,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "PE(TTM) 约 27×，现价约等于专题笔记基准（情景 25.4 / 40.9 / 56.5 元，2027E 净利 13.5/14.5/16 亿 × 16/24/30×），环动科技分拆上市已终止（转引），门槛 ≤30.6 元。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['002472']"
+   ]
+  },
+  "cn:002747": {
+   "market": "cn",
+   "code": "002747",
+   "rating": "回避",
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记不估值，不给情景价与买入价",
+   "method": null,
+   "reason": "专题笔记把人形机器人概念股统一评为回避、不逐个估值：公司自己的公告已经说明人形收入可以忽略，股价却按人形期权定价。埃斯顿 A 股 PE 129×；H 股 2715.HK 已于 2026-03-09 上市，12-04 A 股 ¥27.70、H 股 HK$12.62，H 股约为 A 股的 39%。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['002747']"
+   ]
+  },
+  "cn:002896": {
+   "market": "cn",
+   "code": "002896",
+   "rating": "回避",
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记不估值，不给情景价与买入价",
+   "method": null,
+   "reason": "专题笔记把人形机器人概念股统一评为回避、不逐个估值：公司自己的公告已经说明人形收入可以忽略，股价却按人形期权定价。中大力德 PE 182×。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['002896']"
+   ]
+  },
+  "cn:002920": {
+   "market": "cn",
+   "code": "002920",
+   "rating": "观察",
+   "scenarios": [
+    54.6,
+    89.8,
+    141
+   ],
+   "currency": "CNY",
+   "bar": "≤66 元",
+   "barValue": 66,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "Q3 营收 95.19 亿（+23.75%）、归母 5.91 亿（+4.5%），券商 2026E 归母下调到 25.1 亿元；专题笔记按 2027E EPS 4.99 元（券商预测，悲观另下调）× 13/18/24× 得 54.6 / 89.8 / 141 元，门槛 ≤66 元。",
+   "note": "docs/research/autonomous-driving-2026-12-06.md",
+   "noteTitle": "智能驾驶研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['002920']"
+   ]
+  },
+  "cn:003021": {
+   "market": "cn",
+   "code": "003021",
+   "rating": "回避",
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记不估值，不给情景价与买入价",
+   "method": null,
+   "reason": "专题笔记把人形机器人概念股统一评为回避、不逐个估值：公司自己的公告已经说明人形收入可以忽略，股价却按人形期权定价。兆威机电 PE 122×，机器人收入约 1.4%；H 股 2692.HK 已于 2026-03-09 上市，12-04 A 股 ¥88.93、H 股 HK$28.50，H 股约为 A 股的 27%。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['003021']"
+   ]
+  },
+  "cn:300124": {
+   "market": "cn",
+   "code": "300124",
+   "rating": "高质量不追价",
+   "scenarios": [
+    41.1,
+    56.6,
+    75.2
+   ],
+   "currency": "CNY",
+   "bar": "≤46.3 元",
+   "barValue": 46.3,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "经营现金流 −77%；专题笔记按 2027E 净利 62/64/68 亿 × 18/24/30× 得 41.1 / 56.6 / 75.2 元，门槛 ≤46.3 元。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['300124']"
+   ]
+  },
+  "cn:300580": {
+   "market": "cn",
+   "code": "300580",
+   "rating": "回避",
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记不估值，不给情景价与买入价",
+   "method": null,
+   "reason": "专题笔记把人形机器人概念股统一评为回避、不逐个估值：公司自己的公告已经说明人形收入可以忽略，股价却按人形期权定价。贝斯特公告丝杠样品收入 22.3 万元、占营收 0.03%（转引）。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['300580']"
+   ]
+  },
+  "cn:301269": {
+   "market": "cn",
+   "code": "301269",
+   "rating": "不追价",
+   "scenarios": [
+    35,
+    70,
+    121
+   ],
+   "currency": "CNY",
+   "bar": "≤47 元",
+   "barValue": 47,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度营收 9.6 亿（+19.3%）、归母 0.27 亿；专题笔记市销率 12/22/35× 得 35 / 70 / 121 元，门槛 ≤47 元。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['301269']"
+   ]
+  },
+  "cn:600276": {
+   "market": "cn",
+   "code": "600276",
+   "rating": null,
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记评级「观察」与情景价只指 H 股 1276.HK，本页 A 股不套用",
+   "method": null,
+   "reason": "前三季度营收 244.1 亿元（+5.3%）、归母 69.2 亿元，Q3 营收 +20.6%；前三季度收到合作款 43.4 亿元（以 BMS 首付 6 亿美元为主），授权收入约占营收 11.4%。评级只看 H 股：专题笔记 2027E 净利 85 / 100 / 115 亿元 × 22 / 30 / 38 倍，H 股折合 HK$33 / 53 / 77.5，门槛 ≤HK$39.6；A 股相对 H 股溢价约 25%，A 股不成立。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['600276 / 1276.HK']"
+   ]
+  },
+  "cn:600584": {
+   "market": "cn",
+   "code": "600584",
+   "rating": "不追价",
+   "scenarios": [
+    26,
+    49,
+    72
+   ],
+   "currency": "CNY",
+   "bar": "≤34 元",
+   "barValue": 34,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度营收 309.5 亿（+8%）、归母 16.2 亿（+69.6%）；专题笔记 2027E EPS 1.63 元得 26 / 49 / 72 元，门槛 ≤34 元。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['600584']"
+   ]
+  },
+  "cn:601100": {
+   "market": "cn",
+   "code": "601100",
+   "rating": "不追价",
+   "scenarios": [
+    52.5,
+    81.1,
+    110.4
+   ],
+   "currency": "CNY",
+   "bar": "≤62.1 元",
+   "barValue": 62.1,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "2026-09 起向美国头部人形客户交付丝杠（转引），机器人收入不到 1%；专题笔记情景 52.5 / 81.1 / 110.4 元，门槛 ≤62.1 元。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['601100']"
+   ]
+  },
+  "cn:601689": {
+   "market": "cn",
+   "code": "601689",
+   "rating": "不追价",
+   "scenarios": [
+    28.8,
+    43.5,
+    66.2
+   ],
+   "currency": "CNY",
+   "bar": "≤33.7 元",
+   "barValue": 33.7,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度归母 −15%；专题笔记按 2027E 净利 25/27/30 亿 × 20/28/35× 得 28.8 / 43.5 / 66.2 元（乐观另加 100 亿元机器人期权），门槛 ≤33.7 元。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['601689']"
+   ]
+  },
+  "cn:603596": {
+   "market": "cn",
+   "code": "603596",
+   "rating": "条件关注",
+   "scenarios": [
+    13.2,
+    23.9,
+    35.2
+   ],
+   "currency": "CNY",
+   "bar": "≤16.8 元",
+   "barValue": 16.8,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "2026-11-10 每 10 股转增 4.2 股，旧价 28.14 元复权后约 19.8 元，不能与转增前价格直接比；专题笔记按 2027E EPS 1.41 元（券商预测）× 11/17/22× 得 13.2 / 23.9 / 35.2 元（复权后口径），门槛 ≤16.8 元。",
+   "note": "docs/research/autonomous-driving-2026-12-06.md",
+   "noteTitle": "智能驾驶研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['603596']"
+   ]
+  },
+  "cn:603667": {
+   "market": "cn",
+   "code": "603667",
+   "rating": "回避",
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记不估值，不给情景价与买入价",
+   "method": null,
+   "reason": "专题笔记把人形机器人概念股统一评为回避、不逐个估值：公司自己的公告已经说明人形收入可以忽略，股价却按人形期权定价。五洲新春表面 PE 20×，但扣非利润下滑。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['603667']"
+   ]
+  },
+  "cn:603728": {
+   "market": "cn",
+   "code": "603728",
+   "rating": "回避",
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记不估值，不给情景价与买入价",
+   "method": null,
+   "reason": "专题笔记把人形机器人概念股统一评为回避、不逐个估值：公司自己的公告已经说明人形收入可以忽略，股价却按人形期权定价。鸣志电器 PE 192×，公告称机器人业务约占营收 9%、不构成重大影响（转引）。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['603728']"
+   ]
+  },
+  "cn:688012": {
+   "market": "cn",
+   "code": "688012",
+   "rating": "不追价",
+   "scenarios": [
+    100,
+    193,
+    313
+   ],
+   "currency": "CNY",
+   "bar": "≤131 元",
+   "barValue": 131,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度归母 41.3 亿中约 19.4 亿为股权投资收益，扣非 16.2 亿；专题笔记用市销率 6/10/15× 得 100 / 193 / 313 元，门槛 ≤131 元。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688012']"
+   ]
+  },
+  "cn:688017": {
+   "market": "cn",
+   "code": "688017",
+   "rating": "回避",
+   "scenarios": [
+    76,
+    164,
+    306
+   ],
+   "currency": "CNY",
+   "bar": "≤105 元",
+   "barValue": 105,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "12-04 PE(TTM) 约 334×，毛利率降到 32.7%；专题笔记情景 76 / 164 / 306 元，门槛 ≤105 元。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688017']"
+   ]
+  },
+  "cn:688019": {
+   "market": "cn",
+   "code": "688019",
+   "rating": "高质量不追价",
+   "scenarios": [
+    112,
+    234,
+    358
+   ],
+   "currency": "CNY",
+   "bar": "≤153 元",
+   "barValue": 153,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度营收 24.5 亿（+35.4%）、归母 13.7 亿（Q3 疑含非经常收益，待核）；专题笔记主业 EPS 口径 112 / 234 / 358 元，门槛 ≤153 元，且 2026 年报扣非归母 ≥8 亿元。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688019']"
+   ]
+  },
+  "cn:688041": {
+   "market": "cn",
+   "code": "688041",
+   "rating": "不追价",
+   "scenarios": [
+    71,
+    162,
+    259
+   ],
+   "currency": "CNY",
+   "bar": "≤101 元",
+   "barValue": 101,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度经营现金流 −24.4 亿元；吸收合并中科曙光已于 2025-12-09 终止。专题笔记 2027E EPS 2.95 元 × 24 / 55 / 88 倍得 71 / 162 / 259 元，门槛 ≤101 元。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688041']"
+   ]
+  },
+  "cn:688072": {
+   "market": "cn",
+   "code": "688072",
+   "rating": "不追价",
+   "scenarios": [
+    122,
+    255,
+    428
+   ],
+   "currency": "CNY",
+   "bar": "≤167 元",
+   "barValue": 167,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "H1 归母 +1324% 主要来自公允价值收益，前三季度归母 24.3 亿中约 16 亿为公允价值收益；专题笔记按主业 2027E EPS 约 5.1 元得 122 / 255 / 428 元，现价高于乐观价，门槛 ≤167 元。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688072']"
+   ]
+  },
+  "cn:688120": {
+   "market": "cn",
+   "code": "688120",
+   "rating": "不追价",
+   "scenarios": [
+    96,
+    180,
+    264
+   ],
+   "currency": "CNY",
+   "bar": "≤124 元",
+   "barValue": 124,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度归母 10.0 亿（+26.6%）；专题笔记 2027E EPS 4.00 元得 96 / 180 / 264 元，门槛 ≤124 元。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688120']"
+   ]
+  },
+  "cn:688126": {
+   "market": "cn",
+   "code": "688126",
+   "rating": "不追价",
+   "scenarios": [
+    9.1,
+    15.5,
+    25.2
+   ],
+   "currency": "CNY",
+   "bar": "≤11.3 元",
+   "barValue": 11.3,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度营收 36.4 亿（+37.7%）、归母 −7.28 亿；专题笔记 PB 1.5/2.5/4.0× 得 9.1 / 15.5 / 25.2 元，门槛 ≤11.3 元。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688126']"
+   ]
+  },
+  "cn:688235": {
+   "market": "cn",
+   "code": "688235",
+   "rating": null,
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记评级「高质量不追价」与情景价只指 ONC，本页 A 股不套用",
+   "method": null,
+   "reason": "Q3 总营收 18.90 亿美元、GAAP 净利 3.85 亿美元（SEC 8-K 已核），泽布替尼美国单季约 10 亿美元；全年营收指引 69–70 亿美元。专题笔记按 2027E 每 ADS EPS $9.5 / $12.8 / $15 × 22 / 30 / 38 倍得每 ADS US$209 / 384 / 570，现价高于基准，门槛 ≤US$267（约 HK$161 / A 股 ¥154）；A 股相对 H 股溢价约 34%，不买 A 股。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['ONC / 6160.HK / 688235']"
+   ]
+  },
+  "cn:688256": {
+   "market": "cn",
+   "code": "688256",
+   "rating": "高风险观察",
+   "scenarios": [
+    360,
+    773,
+    1289
+   ],
+   "currency": "CNY",
+   "bar": "≤498 元",
+   "barValue": 498,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "存货 116.7 亿元、合同负债只有 1.4 亿元。专题笔记 Bear 12 元 EPS × 30、Base 2027E EPS 21.5 元打 8 折 × 45、Bull 21.5 × 60，得 360 / 773 / 1,289 元，门槛 ≤498 元。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688256']"
+   ]
+  },
+  "cn:688326": {
+   "market": "cn",
+   "code": "688326",
+   "rating": "回避",
+   "scenarios": [
+    34,
+    46.5,
+    60
+   ],
+   "currency": "CNY",
+   "bar": "≤38 元",
+   "barValue": 38,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度经营现金流 −11.55 亿、应收 19.17 亿；Q3 单季接近盈亏平衡（由 H1 推算约 −0.11 亿）。专题笔记按 PB 1.1 / 1.5×（每股净资产约 31 元）与扭亏后 EPS 1.5 元 × 40× 得 34 / 46.5 / 60 元，门槛 ≤38 元。",
+   "note": "docs/research/autonomous-driving-2026-12-06.md",
+   "noteTitle": "智能驾驶研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688326']"
+   ]
+  },
+  "cn:688347": {
+   "market": "cn",
+   "code": "688347",
+   "rating": null,
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记评级「观察」与情景价只指 H 股 1347.HK，本页 A 股不套用",
+   "method": null,
+   "reason": "评级只指 H 股（1347.HK）；A 股 PE 约 273×、相对 H 股溢价约 222%，A 股回避。Q3 收入 9.871 亿美元（含首季并表的华力微）、毛利率 24.6%、利用率 102.9%。专题笔记 H 股 PB 1.0/2.0/3.5× 得 HK$30 / 60 / 105，门槛 ≤HK$40。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688347 / 1347.HK']"
+   ]
+  },
+  "cn:688506": {
+   "market": "cn",
+   "code": "688506",
+   "rating": "事件观察",
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记不估值，不给情景价与买入价",
+   "method": null,
+   "reason": "6 月国内获批鼻咽癌，iza-bren 获 FDA 突破性疗法；美国 BLA 未提交，III 期以中国为主。专题笔记不估值：A 股约 1,094 亿元市值押单一资产。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688506']"
+   ]
+  },
+  "cn:688836": {
+   "market": "cn",
+   "code": "688836",
+   "rating": "回避",
+   "scenarios": [
+    111,
+    198,
+    356
+   ],
+   "currency": "CNY",
+   "bar": "≤140 元",
+   "barValue": 140,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "2026-08-19 科创板上市；12-04 PE(TTM) 约 512×，现价约为专题笔记乐观价（356 元）的 2 倍；情景 111 / 198 / 356 元，门槛 ≤140 元。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688836']"
+   ]
+  },
+  "cn:688981": {
+   "market": "cn",
+   "code": "688981",
+   "rating": null,
+   "scenarios": null,
+   "currency": "CNY",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记评级「条件关注」与情景价只指 H 股 0981.HK，本页 A 股不套用",
+   "method": null,
+   "reason": "评级只指 H 股（0981.HK）；A 股相对 H 股溢价约 199%，A 股回避。Q3 收入 31.9 亿美元、毛利率 29.9%、利用率 97.3%；N+3 已用于麒麟 9030，密度明显低于台积电、三星 5nm。专题笔记 H 股 PB 1.2/2.5/4.0× 得 HK$30.3 / 63.2 / 101.1，门槛 ≤HK$41.3 且 Q4 毛利率 ≥26%。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688981 / 0981.HK']"
+   ]
+  },
+  "hk:00013": {
+   "market": "hk",
+   "code": "00013",
+   "rating": "观察",
+   "scenarios": null,
+   "currency": "HKD",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "笔记情景价与 2:1 门槛只对 HCM 成立，本页不套用",
+   "method": null,
+   "reason": "H1 净利 1,590 万美元；归母 −96% 是相对 2025 年 H1 出售上海和黄药业的一次性收益而言，不是主业崩塌。现金约 13.7 亿美元（转引）托底，EV/S 约 2.2×。专题笔记 EV/S 1.2 / 2.5 / 4 倍加净现金得每 ADS US$11.0 / 15.5 / 20.3，门槛 ≤US$12.5（约 HK$19.6）。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['HCM / 0013.HK']"
+   ]
+  },
+  "hk:00981": {
+   "market": "hk",
+   "code": "00981",
+   "rating": "条件关注",
+   "scenarios": [
+    30.3,
+    63.2,
+    101.1
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$41.3",
+   "barValue": 41.3,
+   "barText": "专题笔记 2:1 研究门槛 ≤HK$41.3（=(Base+2×Bear)÷3），且 2027-02 公布的 Q4 毛利率 ≥26%",
+   "scope": null,
+   "method": "PB 法（2027E 每股净资产约 21.5 元 × PB 1.2/2.5/4.0，按港币兑人民币 0.8503 折港元；专题笔记 2026-12-06）",
+   "reason": "专题笔记评级（2026-12-06）：条件关注，到 ≤HK$41.3 且 Q4 毛利率 ≥26% 才分批；现价未到门槛",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688981 / 0981.HK']",
+    "scripts/review-hk-valuation-2026-10-20.py NOTE_OVERRIDES['00981']"
+   ]
+  },
+  "hk:01093": {
+   "market": "hk",
+   "code": "01093",
+   "rating": "观察",
+   "scenarios": [
+    5.7,
+    9.2,
+    12.8
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$6.9",
+   "barValue": 6.9,
+   "barText": "专题笔记 2:1 研究门槛 ≤HK$6.9，且年报披露的净现金 ≥150 亿元",
+   "scope": null,
+   "method": "核心净利 × PE + 净现金与 BD 管线（专题笔记 2026-12-06；核心净利 33/40/48 亿元 × 11/15/18 倍，加 0/100/200 亿元；净现金未核实）",
+   "reason": "H1 利润 60.9 亿元含阿斯利康首付款约 57 亿元（转引）。专题笔记按核心净利 33 / 40 / 48 亿元 × 11 / 15 / 18 倍，加净现金和 BD 管线 0 / 100 / 200 亿元，得 HK$5.7 / 9.2 / 12.8，门槛 ≤HK$6.9；净现金约 200 亿元未核实。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['1093.HK']",
+    "scripts/review-hk-valuation-2026-10-20.py NOTE_OVERRIDES['01093']"
+   ]
+  },
+  "hk:01276": {
+   "market": "hk",
+   "code": "01276",
+   "rating": "观察",
+   "scenarios": [
+    33,
+    53,
+    77.5
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$39.6",
+   "barValue": 39.6,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "前三季度营收 244.1 亿元（+5.3%）、归母 69.2 亿元，Q3 营收 +20.6%；前三季度收到合作款 43.4 亿元（以 BMS 首付 6 亿美元为主），授权收入约占营收 11.4%。评级只看 H 股：专题笔记 2027E 净利 85 / 100 / 115 亿元 × 22 / 30 / 38 倍，H 股折合 HK$33 / 53 / 77.5，门槛 ≤HK$39.6；A 股相对 H 股溢价约 25%，A 股不成立。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['600276 / 1276.HK']"
+   ]
+  },
+  "hk:01347": {
+   "market": "hk",
+   "code": "01347",
+   "rating": "观察",
+   "scenarios": [
+    30.0,
+    60.0,
+    105.0
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$40",
+   "barValue": 40.0,
+   "barText": "专题笔记 2:1 研究门槛 ≤HK$40（=(Base+2×Bear)÷3）",
+   "scope": null,
+   "method": "PB 法（2027E 每股净资产约 25.5 元 × PB 1.0/2.0/3.5，按港币兑人民币 0.8503 折港元；专题笔记 2026-12-06）",
+   "reason": "评级只指 H 股（1347.HK）；A 股 PE 约 273×、相对 H 股溢价约 222%，A 股回避。Q3 收入 9.871 亿美元（含首季并表的华力微）、毛利率 24.6%、利用率 102.9%。专题笔记 H 股 PB 1.0/2.0/3.5× 得 HK$30 / 60 / 105，门槛 ≤HK$40。",
+   "note": "docs/research/china-semiconductor-2026-12-06.md",
+   "noteTitle": "中国半导体研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['688347 / 1347.HK']",
+    "scripts/review-hk-valuation-2026-10-20.py NOTE_OVERRIDES['01347']"
+   ]
+  },
+  "hk:01801": {
+   "market": "hk",
+   "code": "01801",
+   "rating": "观察",
+   "scenarios": [
+    54,
+    92,
+    139
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$66.7",
+   "barValue": 66.7,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "H1 总收入 86.2 亿元（+45%）、IFRS 净利 12.5 亿元，授权约占 5%；玛仕度肽已进 2026 年医保目录（2027-01-01 执行）。专题笔记按 2027E 营收 230 亿元 × PS 3.5 / 6 / 9 倍得 HK$54 / 92 / 139，门槛 ≤HK$66.7。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['1801.HK']"
+   ]
+  },
+  "hk:02269": {
+   "market": "hk",
+   "code": "02269",
+   "rating": "事件观察",
+   "scenarios": [
+    17.2,
+    40.8,
+    60
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$25.1",
+   "barValue": 25.1,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "BIOSECURE 已于 2025-12-18 成为法律，OMB 首批「受关注生物技术公司」名单须在 2026-12-18 前公布。专题笔记 2027E 净利 50 / 65 / 75 亿元 × 12 / 22 / 28 倍得 HK$17.2 / 40.8 / 60（悲观假设被列入名单），门槛 ≤HK$25.1；名单公布前不动。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['2269.HK']"
+   ]
+  },
+  "hk:02432": {
+   "market": "hk",
+   "code": "02432",
+   "rating": "高风险观察",
+   "scenarios": [
+    6.4,
+    13.3,
+    25.5
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$8.7",
+   "barValue": 8.7,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "专题笔记情景 HK$6.4 / 13.3 / 25.5，2:1 研究门槛 ≤HK$8.7。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['2432.HK']"
+   ]
+  },
+  "hk:02498": {
+   "market": "hk",
+   "code": "02498",
+   "rating": "回避",
+   "scenarios": [
+    5.3,
+    10.3,
+    21.8
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$7",
+   "barValue": 7.0,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "Q3 毛利率降到 3.7%（含 1.19 亿元更换拨备），Q3 净亏 1.68 亿元，前三季度经营现金流 −9.46 亿元，现金只剩 15.99 亿元。专题笔记按 2027E 营收 30 亿元 × EV/S 0.6/1.2/2.5× 加净现金（扣 18 个月消耗）得 HK$5.3 / 10.3 / 21.8，门槛 ≤HK$7.0。",
+   "note": "docs/research/autonomous-driving-2026-12-06.md",
+   "noteTitle": "智能驾驶研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['2498.HK@adas']"
+   ]
+  },
+  "hk:03692": {
+   "market": "hk",
+   "code": "03692",
+   "rating": "观察",
+   "scenarios": [
+    21.3,
+    35.3,
+    51
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$26",
+   "barValue": 26.0,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "H1 盈利 42.6 亿元（营收 +11.7%）；10-19 与罗氏签 ADC 合作（首付 4 亿美元，未核实），Q4 利润会有一次性跳升。专题笔记 2027E 净利 55 / 65 / 75 亿元 × 20 / 28 / 35 倍得 HK$21.3 / 35.3 / 51，门槛 ≤HK$26.0。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['3692.HK']"
+   ]
+  },
+  "hk:06160": {
+   "market": "hk",
+   "code": "06160",
+   "rating": "高质量不追价",
+   "scenarios": [
+    125.1,
+    229.8,
+    341.1
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$161",
+   "barValue": 161.0,
+   "barText": "专题笔记 2:1 研究门槛 ONC ≤US$267（约 HK$161 / H 股）",
+   "scope": null,
+   "method": "专题笔记每 ADS 情景价 $209 / $384 / $570（2027E EPS $9.5 / $12.8 / $15 × 22 / 30 / 38 倍）÷ 13（1 ADS = 13 股 H 股）× 美元兑港元 7.78（专题笔记 2026-12-06）",
+   "reason": "专题笔记评级（2026-12-06）：高质量不追价，现价高于 Base，等到 ≤HK$161 才考虑",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['ONC / 6160.HK / 688235']",
+    "scripts/review-hk-valuation-2026-10-20.py NOTE_OVERRIDES['06160']"
+   ]
+  },
+  "hk:06990": {
+   "market": "hk",
+   "code": "06990",
+   "rating": "不追价",
+   "scenarios": [
+    220,
+    330,
+    550
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$257",
+   "barValue": 257,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "H1 收入 9.78 亿元（产品 6.57 亿元）、盈利 3.88 亿元（含授权）；默沙东 sac-TMT 子宫内膜癌获 FDA 优先审评，PDUFA 2027-06-15。专题笔记按 2028E 营收 45 / 67 / 110 亿元 × 约 10 倍 PS 粗估 HK$220 / 330 / 550（未含分成费 rNPV），门槛 ≤HK$257。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['6990.HK']"
+   ]
+  },
+  "hk:09660": {
+   "market": "hk",
+   "code": "09660",
+   "rating": "观察",
+   "scenarios": [
+    1.74,
+    3.1,
+    5.34
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$2.2",
+   "barValue": 2.2,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "港交所中报原件：H1 经调整净亏 16.71 亿元（+25.4%），经营亏损 16.72 亿元，现金 148.66 亿元；表内 IFRS 归母与经调整净亏方向相反，看经营以经调整口径为准。专题笔记按 EV/S 3/6/10× 得 HK$1.74 / 3.10 / 5.34（2027E 营收为笔记假设），门槛 ≤HK$2.2。",
+   "note": "docs/research/autonomous-driving-2026-12-06.md",
+   "noteTitle": "智能驾驶研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['9660.HK']"
+   ]
+  },
+  "hk:09868": {
+   "market": "hk",
+   "code": "09868",
+   "rating": "观察",
+   "scenarios": null,
+   "currency": "HKD",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "笔记情景价与 2:1 门槛只对 XPEV 成立，本页不套用",
+   "method": null,
+   "reason": "Q3 营收 242.8 亿元（+19%）、车辆毛利率 13.1%、现金 454 亿元；Q4 指引交付 16.9–17.4 万辆；10-26 获广州 L4 示范运营资格。专题笔记按 2027E 营收 × P/S 0.35/0.6/1.0× 得 US$5.5 / 9.9 / 18.0，门槛 ≤US$7.0。",
+   "note": "docs/research/autonomous-driving-2026-12-06.md",
+   "noteTitle": "智能驾驶研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['9868.HK / XPEV']"
+   ]
+  },
+  "hk:09880": {
+   "market": "hk",
+   "code": "09880",
+   "rating": "高风险观察",
+   "scenarios": [
+    27.6,
+    63.3,
+    128.9
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$39.5",
+   "barValue": 39.5,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "专题笔记按 2027E 营收 × 市销率 3/5/8× 给出 HK$27.6 / 63.3 / 128.9，未计净现金与后续配股。",
+   "note": "docs/research/intelligent-robots-2026-12-06.md",
+   "noteTitle": "智能机器人研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['9880.HK']"
+   ]
+  },
+  "hk:09888": {
+   "market": "hk",
+   "code": "09888",
+   "rating": "观察",
+   "scenarios": null,
+   "currency": "HKD",
+   "bar": null,
+   "barValue": null,
+   "barText": null,
+   "scope": "专题笔记不估值，不给情景价与买入价",
+   "method": null,
+   "reason": "萝卜快跑覆盖 30 个城市，迪拜无人驾驶商业运营；Q2 单量降到约 100 万单（Q1 约 320 万，未核），起因是 2026-04 起国内新牌照冻结，8 月起恢复。母公司 Q3 营收 308 亿元（−1%）。专题笔记不估值：萝卜快跑占比小，母公司估值由搜索和 AI 云决定。",
+   "note": "docs/research/autonomous-driving-2026-12-06.md",
+   "noteTitle": "智能驾驶研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['9888.HK / BIDU@adas']"
+   ]
+  },
+  "hk:09926": {
+   "market": "hk",
+   "code": "09926",
+   "rating": "事件观察",
+   "scenarios": [
+    50,
+    95,
+    150
+   ],
+   "currency": "HKD",
+   "bar": "≤HK$65",
+   "barValue": 65,
+   "barText": null,
+   "scope": null,
+   "method": null,
+   "reason": "依沃西单抗 EGFR 突变肺癌上市申请被 FDA 拒绝（Summit 2026-11-15 披露，理由是总生存期无统计学显著改善）；11-30 全球 III 期 HARMONi-3 鳞癌队列 PFS HR 0.70。专题笔记粗估（非 rNPV）HK$50 / 95 / 150：悲观为拒信后低点附近，乐观为 52 周高点；门槛 ≤HK$65。",
+   "note": "docs/research/china-biotech-global-2026-12-06.md",
+   "noteTitle": "创新药研究笔记",
+   "noteDate": "2026-12-06",
+   "sources": [
+    "scripts/future-trends-picks/notes.py NOTE_OVERRIDES['9926.HK']"
+   ]
+  }
+ }
+}
