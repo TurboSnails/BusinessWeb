@@ -1,0 +1,140 @@
+// 通过检验页 · 按新目标（2026-12-06）：每项的复算读数与综合排名档位。
+// 读数来自「按新目标复算」（L-142）与综合排名，不手抄数字；只是描述，各项原来的检验结论不变。
+import React from 'react'
+import { Link } from 'react-router-dom'
+import {
+  OBJECTIVE,
+  OBJ_STATUS_LABEL,
+  entryObjective,
+  pp,
+  worst2008Text,
+  type EntryObjective,
+  type ObjStatus,
+} from '../features/strategy-lab/data/objective-rescore'
+import { RANKING, TIER_INFO, type RankEntry, type Tier } from '../features/strategy-lab/data/strategy-ranking'
+import type { VerifiedItem } from './VerifiedStrategies.data'
+
+export type VfObjStatus = ObjStatus | 'none'
+export const VF_OBJ_LABEL: Record<VfObjStatus, string> = { ...OBJ_STATUS_LABEL, none: '无法打分' }
+
+export type VfGroup = 'keep' | 'watch' | 'skip'
+export const VF_GROUP_LABEL: Record<VfGroup, string> = {
+  keep: '按新目标仍值得看',
+  watch: '只观察，等前推',
+  skip: '按新目标不建议照做',
+}
+const GROUP_OF: Record<Tier, VfGroup> = { base: 'keep', A: 'keep', B: 'keep', C: 'watch', D: 'skip' }
+const TIER_ORDER: Tier[] = ['base', 'A', 'B', 'C', 'D']
+
+export interface VfObjective {
+  rank: RankEntry
+  tier: Tier
+  group: VfGroup
+  obj: EntryObjective | null
+  status: VfObjStatus
+  reason: string
+}
+
+export function verifiedObjective(item: Pick<VerifiedItem, 'ledger' | 'rank' | 'objNote'>): VfObjective {
+  const rank = RANKING.find(r => r.id === item.rank)
+  if (!rank) throw new Error(`通过检验：综合排名里找不到 ${item.rank}`)
+  const obj = entryObjective(item.ledger)
+  return {
+    rank,
+    tier: rank.tier,
+    group: GROUP_OF[rank.tier],
+    obj,
+    status: obj ? obj.best.status : 'none',
+    reason: item.objNote ?? rank.objective,
+  }
+}
+
+/** 按综合排名排序：档位 A → D，同档按排名表里的先后；同一行合并的几项保持原顺序 */
+export function byTier<T extends Pick<VerifiedItem, 'ledger' | 'rank' | 'objNote'>>(items: readonly T[]): T[] {
+  const key = (x: T): [number, number] => {
+    const o = verifiedObjective(x)
+    return [TIER_ORDER.indexOf(o.tier), RANKING.indexOf(o.rank)]
+  }
+  return [...items].sort((a, b) => {
+    const [ta, ra] = key(a)
+    const [tb, rb] = key(b)
+    return ta - tb || ra - rb
+  })
+}
+
+const PILL: Record<VfObjStatus, string> = { pass: 'pass', guard: 'partial', fail: 'fail', none: 'none' }
+const TIER_SHORT: Record<Tier, string> = { base: '基准', A: 'A 档', B: 'B 档', C: 'C 档', D: 'D 档' }
+
+export function VfObjPill({ status }: { status: VfObjStatus }): JSX.Element {
+  return <span className="vf-obj-pill" data-s={PILL[status]}>{VF_OBJ_LABEL[status]}</span>
+}
+
+export function VfTierPill({ tier }: { tier: Tier }): JSX.Element {
+  return <span className="vf-tier" data-tier={tier} title={TIER_INFO[tier].label}>{TIER_SHORT[tier]}</span>
+}
+
+/** 一览表里的短读数：Δ年化 / Δ回撤 */
+export function shortDelta(o: VfObjective): string {
+  if (!o.obj) return '原研究只报夏普或超额'
+  const c = o.obj.best
+  return `Δ年化 ${pp(c.dR)} / Δ回撤 ${pp(c.dD)}`
+}
+
+/** 页面开头：新目标是什么、这页的项目和它是什么关系、三组各有哪些 */
+export function VerifiedObjectiveLead({ items, onPick }: {
+  items: readonly (VerifiedItem & { obj: VfObjective })[]
+  onPick(id: VerifiedItem['id']): void
+}): JSX.Element {
+  const groups = (['keep', 'watch', 'skip'] as VfGroup[]).map(g => ({ g, list: items.filter(x => x.obj.group === g) }))
+  return (
+    <section className="vf-objective" aria-labelledby="vf-objective-title" data-testid="verified-objective">
+      <h2 id="vf-objective-title" className="vf-objective__title">按新目标怎么看这 {items.length} 项（{OBJECTIVE.asOf}）</h2>
+      <ul className="vf-objective__groups" data-testid="verified-objective-groups">
+        {groups.map(({ g, list }) => (
+          <li key={g} data-group={g}>
+            <strong>{VF_GROUP_LABEL[g]}（{list.length} 项）：</strong>
+            {list.length ? list.map((x, i) => (
+              <React.Fragment key={x.id}>
+                {i > 0 ? '、' : ''}
+                <button type="button" className="vf-link" onClick={() => onPick(x.id)}>{x.label}</button>
+                <span className="vf-muted-inline">（{TIER_SHORT[x.obj.tier]}）</span>
+              </React.Fragment>
+            )) : '无'}
+          </li>
+        ))}
+      </ul>
+      <p className="vf-muted" data-testid="verified-objective-rule">
+        <strong>新目标：</strong>和一直满仓持有的基准比（美股是标普 500，A 股、港股是本地指数，单项研究用它替代的那个指数），年化多出的百分点要大于最大回撤加深的百分点，而且年化最多少 1 个百分点；不设回撤上限，但每项都要说清 2008 级别的危机里最深跌多少。
+      </p>
+      <p className="vf-muted" data-testid="verified-objective-discipline">
+        <strong>和原来的检验是什么关系：</strong>下面每一项都通过了当初事先写定的门槛，这个结论不改。按新目标的读数是拿已经看过的数据复算的描述（{OBJECTIVE.counts.scorable} 个能比的写法里 {OBJECTIVE.counts.pass} 个过线），档位沿用
+        <Link to="/invest/strategy-lab?tab=rank">综合排名</Link>；新过线的写法要另写预注册、用没见过的数据检验后才算数。页签按档位排，A 档在前、D 档在后。
+      </p>
+    </section>
+  )
+}
+
+/** 每个页签开头：这一项按新目标的状态、档位、2008 级别危机最深回撤与一句话理由 */
+export function VerifiedObjectiveCard({ o }: { o: VfObjective }): JSX.Element {
+  const c = o.obj?.best
+  return (
+    <section className="vf-objcard" data-group={o.group} aria-label="按新目标" data-testid="verified-objcard">
+      <p className="vf-objcard__head">
+        <strong className="vf-objcard__label">按新目标</strong>
+        <VfObjPill status={o.status} />
+        <VfTierPill tier={o.tier} />
+        <span className="vf-objcard__group">{VF_GROUP_LABEL[o.group]}</span>
+      </p>
+      {c ? (
+        <p className="vf-objcard__nums" data-testid="verified-objcard-nums">
+          {o.obj && o.obj.total > 1 ? `最好的写法 ${c.key}：` : ''}对{c.hold.label} Δ年化 {pp(c.dR)}、Δ回撤 {pp(c.dD)} 个百分点（{c.window[0] || '全期'}{c.window[1] ? ` 至 ${c.window[1]}` : ''}）；{worst2008Text(c)}
+          {o.obj && o.obj.total > 1 ? `；共 ${o.obj.total} 个写法，${o.obj.passCount} 个过线` : ''}。
+        </p>
+      ) : (
+        <p className="vf-objcard__nums" data-testid="verified-objcard-nums">原研究只报夏普或月超额，没有年化与回撤对持有的读数，没法按新目标打分。</p>
+      )}
+      <p className="vf-objcard__reason" data-testid="verified-objcard-reason">{o.reason}</p>
+      <p className="vf-muted">档位说明：{TIER_INFO[o.tier].text} 当初的检验结论不变。</p>
+    </section>
+  )
+}

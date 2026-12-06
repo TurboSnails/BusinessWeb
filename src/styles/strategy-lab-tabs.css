@@ -146,3 +146,13 @@ summary.lab-fails__summary:focus-visible { outline: 2px solid var(--accent-ink, 
 .lab-fails__title, .lab-fails[open] > .lab-fails__summary { border-bottom: 1px solid var(--cs-line); }
 .lab-fails__body { padding: 4px 14px 14px; }
 .lab-overview .lab-fails .lab-rcards { margin-top: 12px; }
+
+/* 按新目标（2026-12-06 复算）小标：只在有可打分候选的卡片上出现，和原状态标签并排 */
+.lab-obj {
+  display: inline-block; padding: 0 7px; border-radius: 999px;
+  font-size: 0.7rem; font-weight: 500; line-height: 1.6; white-space: nowrap;
+  color: var(--text-secondary); background: transparent;
+  box-shadow: inset 0 0 0 1px var(--cs-line, currentColor);
+}
+.lab-obj[data-obj='pass'] { color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent-ink, var(--accent)); }
+.lab-obj[data-obj='fail'] { color: var(--warm-ink); box-shadow: inset 0 0 0 1px var(--warm-ink, currentColor); }

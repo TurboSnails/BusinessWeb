@@ -1,12 +1,35 @@
 import React, { useCallback, useState } from 'react'
+import { Link } from 'react-router-dom'
 import MarketPanel from '../market-radar/market/MarketPanel'
 import { useMarket } from '../market-radar/market/market'
+import { FORWARD_JUDGE } from '../strategy-lab/ObjectiveOverview'
+import { OBJECTIVE } from '../strategy-lab/data/objective-rescore'
 import FusionPanel from './FusionPanel'
 import TimelinePanel from './TimelinePanel'
 import type { CombinedStrategyFile } from './types'
 
 const SUMMARY =
-  '研究记录：试过哪些融合办法、为什么没采用（不影响操作，可以不看）'
+  '研究记录：按新目标复算了哪些研究、试过哪些融合办法、为什么没采用（不影响操作，可以不看）'
+
+/** 2026-12-06 按新目标复算已有研究（L-142）：数字读复算数据，前推清单与研究中总览共用 */
+export function RescoreRecord(): JSX.Element {
+  const n = OBJECTIVE.counts
+  return (
+    <div className="cs-research__rescore" data-testid="cs-research-rescore">
+      <p>
+        {OBJECTIVE.asOf} 目标改定后，把已有研究的候选按新目标重新算了一遍（研究登记 {OBJECTIVE.ledger}）：{n.scorable} 个能和一直持有比的候选里，{n.pass} 个过线、{n.guard} 个被年化护栏挡住、{n.fail} 个不过线，另有 {n.unscorable} 个原研究只报夏普或超额、没法打分。
+        这只是拿看过的数据做描述：各研究原来的结论一条不改，新过线的写法要另写预注册、用没见过的数据检验才算数。现行规则过线但压在护栏上，所以仓位规则不变，只是美股上限的建议改为不设上限。
+      </p>
+      <p>正在前推、到时候按事先写定的条件判定：</p>
+      <ul data-testid="cs-research-rescore-forward">
+        {FORWARD_JUDGE.map(f => <li key={f.id}><strong>{f.id}</strong> {f.what}：{f.when}。</li>)}
+      </ul>
+      <p>
+        每项研究的读数见<Link to="/invest/strategy-lab?tab=summary">研究中 · 全部汇总</Link>，分档与理由见<Link to="/invest/strategy-lab?tab=rank">综合排名</Link>。
+      </p>
+    </div>
+  )
+}
 
 function weightList(weights: { w: number }[]): string {
   return weights.map(row => `${Math.round(row.w * 100)}%`).join('、')
@@ -67,6 +90,9 @@ export default function ResearchPanel({ data }: { data: CombinedStrategyFile }):
 
         {open ? (
           <div className="cs-research__body">
+            <h3 className="cs-subhead">{OBJECTIVE.asOf}：按新目标复算已有研究</h3>
+            <RescoreRecord />
+
             <h3 className="cs-subhead">试过的六种融合办法</h3>
             <FusionPanel data={data} embedded />
 

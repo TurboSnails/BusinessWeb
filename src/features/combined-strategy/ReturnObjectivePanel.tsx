@@ -35,7 +35,7 @@ export default function ReturnObjectivePanel({
         <strong>{NO_LEVERAGE_DECISION}</strong>
       </p>
       <p className="cs-muted" data-testid="cs-return-what">
-        这一节保留的是另一套配置作对照：宏观攻守 v2.2 每一档的仓位都乘以 1.3，最多 130%，超过 100% 的部分借钱买。按「年化高于一直持有标普、同时最大回撤更浅」的目标，历史上只有它字面满足，但优势很薄、主要来自 2000 年以后，而且要融资；现行仓位仍按 v2.2，不加杠杆。
+        这一节保留的是另一套配置作对照：宏观攻守 v2.2 每一档的仓位都乘以 1.3，最多 130%，超过 100% 的部分借钱买。按 2026-11-28 那版目标（年化高于一直持有标普、同时最大回撤更浅），历史上只有它字面满足，但优势很薄、主要来自 2000 年以后，而且要融资。按 2026-12-06 改定的目标（年化最多少 1 个百分点、少跌的比少赚的多），现行 v2.2 本身就过线，用不着借钱；所以现行仓位仍按 v2.2，不加杠杆。
       </p>
 
       <TableWrap label="两套配置的五档仓位" className="cs-rules__scroll cs-return__map-wrap">
@@ -110,9 +110,9 @@ export default function ReturnObjectivePanel({
       </ul>
       {source.cn && source.cn.rows.length ? (
         <>
-          <h3 className="cs-subhead">A 股：现有规则按新目标对照（不加杠杆）</h3>
+          <h3 className="cs-subhead">A 股：现有规则按 2026-11-28 那版目标对照（不加杠杆）</h3>
           <p className="cs-muted" data-testid="cs-return-cn-lead">
-            只摘录已经做过的研究在已看过窗口上的数字，按「年化高于沪深 300 且回撤更浅」字面对照，不重算、不改原结论。字面满足的红利低波，少亏几乎全部来自 2021–2023 年一段，按原门槛已判不通过；所以 A 股目前没有可以采用的方案。
+            只摘录已经做过的研究在已看过窗口上的数字，按当时「年化高于沪深 300 且回撤更浅」字面对照，不重算、不改原结论。字面满足的红利低波，少亏几乎全部来自 2021–2023 年一段，按原门槛已判不通过；所以按那版目标 A 股没有可以采用的方案。按 2026-12-06 的目标，A 股各项的读数和档位见<Link to="/invest/strategy-lab?tab=rank">综合排名</Link>（例如五月卖出半仓过线、证据弱，在 B 档）。
           </p>
           <TableWrap label="A 股现有规则按新目标对照" className="cs-fusion__scroll" stickyFirst>
             <table className="cs-table cs-return__table" data-testid="cs-return-cn">
@@ -124,7 +124,7 @@ export default function ReturnObjectivePanel({
                   <th scope="col">最大回撤</th>
                   <th scope="col">沪深 300 年化</th>
                   <th scope="col">沪深 300 回撤</th>
-                  <th scope="col">字面满足新目标</th>
+                  <th scope="col">字面满足那版目标</th>
                   <th scope="col">原结论</th>
                 </tr>
               </thead>

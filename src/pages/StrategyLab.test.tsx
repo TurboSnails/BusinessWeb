@@ -21,7 +21,7 @@ import rangeComp from '../features/strategy-lab/data/range-compression.json'
 import { pct } from '../features/strategy-lab/LateCycleStudy'
 import { FORWARD_JUDGE } from '../features/strategy-lab/ObjectiveOverview'
 import { OBJECTIVE, findCandidate, pp } from '../features/strategy-lab/data/objective-rescore'
-import StrategyLab, { LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed } from './StrategyLab'
+import StrategyLab, { CARD_OBJECTIVE, LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed } from './StrategyLab'
 import { MONITOR_RECORDS } from '../features/strategy-lab/monitor/records'
 
 vi.mock('../features/combined-strategy/load', () => ({
@@ -510,5 +510,35 @@ describe('研究中页签', () => {
     expect(answer).toContain('美股上无效')
     expect(answer).toContain('没有一只退市股')
     expect(within(screen.getByTestId('lab-dead-cat-bounce-us-table')).getAllByRole('row')).toHaveLength(5)
+  })
+
+  it('按新目标小标：只给有可打分候选的卡片，读数来自复算（最好的候选 + 候选数），原状态标签保留', () => {
+    // 映射：卡片 → 汇总里链到它的研究编号 → 复算候选
+    expect(CARD_OBJECTIVE.get('lab-strategy-optimize')?.best).toBe(findCandidate('L-077', 'K2'))
+    expect(CARD_OBJECTIVE.get('lab-strategy-optimize')?.total).toBe(2)
+    expect(CARD_OBJECTIVE.get('lab-crypto-l039')?.best).toBe(findCandidate('L-039', 'K1'))
+    // 只报夏普的研究没有小标
+    expect(CARD_OBJECTIVE.has('lab-dead-cat-bounce-us')).toBe(false)
+    for (const id of CARD_OBJECTIVE.keys()) expect(LAB_STUDIES.some(s => s.id === id)).toBe(true)
+    renderPage()
+    const cards = screen.getByTestId('lab-cards')
+    const k2 = screen.getByTestId('lab-card-lab-strategy-optimize')
+    expect(within(k2).getByTestId('lab-obj-lab-strategy-optimize').textContent).toBe('按新目标 过线 · 2 个候选')
+    expect(k2.querySelector('.lab-pill')?.textContent).toBe(LAB_STUDIES.find(s => s.id === 'lab-strategy-optimize')!.statusText)
+    expect(within(screen.getByTestId('lab-card-lab-crypto-l039')).getByTestId('lab-obj-lab-crypto-l039').textContent).toBe('按新目标 过线')
+    expect(within(screen.getByTestId('lab-card-lab-dead-cat-bounce-us')).queryByText(/按新目标/)).toBeNull()
+    expect(cards.textContent).not.toContain('无法打分')
+    expect(cards.querySelectorAll('.lab-obj')).toHaveLength(LAB_STUDIES.filter(s => CARD_OBJECTIVE.has(s.id)).length)
+    // 被护栏挡住的写法如实标出
+    const guarded = [...CARD_OBJECTIVE.entries()].find(([, o]) => o.best.status === 'guard')!
+    expect(screen.getByTestId(`lab-obj-${guarded[0]}`).textContent).toContain('被护栏挡')
+  })
+
+  it('按新目标小标：专题页签的页内跳转里也显示', () => {
+    renderPage(at('vol'))
+    const jump = screen.getByRole('navigation', { name: '本页研究' })
+    const withObj = LAB_STUDIES.filter(s => s.tab === 'vol' && CARD_OBJECTIVE.has(s.id))
+    expect(withObj.length).toBeGreaterThan(0)
+    expect(jump.querySelectorAll('.lab-obj')).toHaveLength(withObj.length)
   })
 })
