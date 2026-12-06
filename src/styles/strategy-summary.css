@@ -111,3 +111,22 @@ details.sm-group { margin-top: 28px; }
   .sm-explain__tiers > div { grid-template-columns: 1fr; gap: 2px; }
   .sm-entry__date { margin-left: 0; }
 }
+
+/* 按新目标复算（L-142）：页首汇总块、条目标记、筛选 */
+.sm-objective {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--cs-line);
+  border-radius: 10px;
+  background: var(--cs-card-bg);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+.sm-objective p { margin: 0 0 8px; }
+.sm-objective__title { margin: 0 0 8px; font-size: 1rem; }
+.sm-objective__sub { font-weight: 600; }
+.sm-objective__note { color: var(--text-secondary); }
+.sm-objective .sm-notes { margin: 0 0 10px; }
+.sm-obj { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 6px 0 0; font-size: 0.8rem; line-height: 1.55; color: var(--text-secondary); }
+.sm-obj__label { font-weight: 600; color: var(--text-primary); white-space: nowrap; }
+.sm-chips__label { align-self: center; font-size: 0.8rem; color: var(--text-secondary); margin-right: 2px; }

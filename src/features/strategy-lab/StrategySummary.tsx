@@ -11,6 +11,20 @@ import {
   type StrategyEntry,
   type Verdict,
 } from './data/strategy-summary'
+import {
+  NOT_SERIOUS,
+  NOTABLE_PASSES,
+  OBJ_STATUS_HINT,
+  OBJ_STATUS_LABEL,
+  OBJ_STATUS_ORDER,
+  OBJECTIVE,
+  entryObjective,
+  findCandidate,
+  pp,
+  worst2008Text,
+  type EntryObjective,
+  type ObjStatus,
+} from './data/objective-rescore'
 import '../../styles/strategy-summary.css'
 
 /** 汇总里出现的最大研究登记号（L-xxx），页首说明用，避免写死过时的区间 */
@@ -77,6 +91,27 @@ function writeStore(key: string, value: string): void {
 
 const ENTRY_BY_ID = new Map(STRATEGY_SUMMARY.map(e => [e.id, e]))
 
+/** 按新目标复算（L-142）：每条汇总对应的候选里最好的一个；没有可打分候选的为 null */
+const OBJ_BY_ID = new Map<string, EntryObjective | null>(STRATEGY_SUMMARY.map(e => [e.id, entryObjective(e.id)]))
+const OBJ_ATTR: Record<ObjStatus, string> = { pass: 'pass', guard: 'partial', fail: 'fail' }
+type ObjFilter = ObjStatus | 'none' | 'all'
+const objOf = (e: StrategyEntry): ObjStatus | 'none' => OBJ_BY_ID.get(e.id)?.best.status ?? 'none'
+
+function ObjectiveMark({ o }: { o: EntryObjective }): JSX.Element {
+  const c = o.best
+  const several = o.total > 1
+  return (
+    <p className="sm-obj" data-obj={c.status} data-testid="sm-obj">
+      <span className="sm-obj__label">按新目标</span>
+      <span className="sm-pill" data-s={OBJ_ATTR[c.status]}>{OBJ_STATUS_LABEL[c.status]}</span>
+      <span>
+        {several ? `最好的 ${c.key}：` : ''}对{c.hold.label} Δ年化 {pp(c.dR)}、Δ回撤 {pp(c.dD)} 个百分点（{c.window[0]} 至 {c.window[1]}）；{worst2008Text(c)}
+        {several ? `；共 ${o.total} 个写法，${o.passCount} 个过线` : ''}。
+      </span>
+    </p>
+  )
+}
+
 function hrefOf(e: StrategyEntry): string | null {
   if (!e.link) return null
   return `${e.link.path}${e.link.search ?? ''}${e.link.hash ? `#${e.link.hash}` : ''}`
@@ -102,6 +137,7 @@ function EntryRow({ e, simple = false }: { e: StrategyEntry; simple?: boolean })
         <span className="sm-tag">{e.family}</span>
         <span className="sm-entry__date">{e.date}</span>
       </div>
+      {OBJ_BY_ID.get(e.id) ? <ObjectiveMark o={OBJ_BY_ID.get(e.id)!} /> : null}
       <h4 className="sm-entry__title">
         {href ? <Link to={href}>{e.title}</Link> : e.title}
       </h4>
@@ -132,6 +168,40 @@ function Refs({ ids }: { ids: string[] }): JSX.Element {
         return <a key={id} href={`#sm-${id}`} title={e?.title} onClick={ev => { ev.preventDefault(); revealEntry(id) }}>{id}</a>
       })}
     </span>
+  )
+}
+
+const candLine = (study: string, key: string): string => {
+  const c = findCandidate(study, key)
+  return `${study} ${key}：Δ年化 ${pp(c.dR)}、Δ回撤 ${pp(c.dD)}，${worst2008Text(c)}`
+}
+
+function ObjectiveBlock(): JSX.Element {
+  const n = OBJECTIVE.counts
+  const v22 = findCandidate('L-007', 'v22')
+  return (
+    <section className="sm-objective" aria-labelledby="sm-objective-title" data-testid="sm-objective">
+      <h3 id="sm-objective-title" className="sm-objective__title">按新目标看：哪些过线（{OBJECTIVE.asOf} 复算，不改原结论）</h3>
+      <p>
+        新目标：和一直满仓持有基准比（美股是标普 500，A 股、港股是本地指数，单项研究用它替代的指数），<strong>年化多出的百分点要大于最大回撤加深的百分点</strong>（回撤变浅记负数），并且年化最多比基准少 {OBJECTIVE.guardrailPp} 个百分点；不设回撤上限，但每项都要说清 2008 级别危机里最深跌多少。
+      </p>
+      <p data-testid="sm-objective-counts">
+        各研究里能和一直持有比的候选共 {n.scorable} 个：<strong>{n.pass} 个过线</strong>（{n.passMoreAndShallower} 个年化更高且回撤更浅，{n.passSlightlyLessButShallower} 个年化少不到 1 个百分点但回撤浅得多，{n.passDeeperButMore} 个回撤略深但年化多得更多）；
+        {n.guard} 个被护栏挡（回撤浅，但年化少了 1 个百分点以上）；{n.fail} 个不过线。另有 {n.unscorable} 个没法这样比（事件研究、审计、只报夏普的）。
+      </p>
+      <p className="sm-objective__sub">值得看的过线项（数字对持有基准）：</p>
+      <ul className="sm-notes" data-testid="sm-objective-notable">
+        {NOTABLE_PASSES.map(x => <li key={x.study}><span><strong>{candLine(x.study, x.key)}。</strong>{x.note}</span><Refs ids={[x.study]} /></li>)}
+      </ul>
+      <p className="sm-objective__sub">字面过线、但不要当真：</p>
+      <ul className="sm-notes" data-testid="sm-objective-skip">
+        {NOT_SERIOUS.map(x => <li key={x.study}><span><strong>{candLine(x.study, x.key)}。</strong>{x.note}</span><Refs ids={[x.study]} /></li>)}
+      </ul>
+      <p className="sm-objective__note" data-testid="sm-objective-v22">
+        现行宏观攻守 v2.2 正好压在护栏上：按日净值对标普 Δ年化 {pp(v22.dR)}、Δ回撤 {pp(v22.dD)}（按月口径的研究里约少 1.2，越过护栏）。
+        这一节只是拿已经看过的数据对新目标做描述：原来的结论一条不改；新过线的写法要用，必须另写预注册、用前推或锁箱里没见过的数据检验。
+      </p>
+    </section>
   )
 }
 
@@ -197,6 +267,7 @@ export default function StrategySummary(): JSX.Element {
   const [tier, setTier] = useState<Tier | 'all'>('all')
   const [verdict, setVerdict] = useState<Verdict | 'all'>('all')
   const [market, setMarket] = useState<Market | 'all'>('all')
+  const [obj, setObj] = useState<ObjFilter>('all')
   const [query, setQuery] = useState('')
 
   const counts = useMemo(() => {
@@ -210,6 +281,11 @@ export default function StrategySummary(): JSX.Element {
     return c
   }, [])
   const markets = useMemo(() => [...new Set(STRATEGY_SUMMARY.map(e => e.market))], [])
+  const objCounts = useMemo(() => {
+    const c: Record<ObjStatus | 'none', number> = { pass: 0, guard: 0, fail: 0, none: 0 }
+    for (const e of STRATEGY_SUMMARY) c[objOf(e)] += 1
+    return c
+  }, [])
 
   const simple = view === 'simple'
   const setView = (v: View): void => {
@@ -218,8 +294,8 @@ export default function StrategySummary(): JSX.Element {
   }
   const filtered = STRATEGY_SUMMARY.filter(e =>
     (simple ? tier === 'all' || TIER_OF[e.verdict] === tier : verdict === 'all' || e.verdict === verdict)
-    && (market === 'all' || e.market === market) && matches(e, query.trim()))
-  const filtering = (simple ? tier !== 'all' : verdict !== 'all') || market !== 'all' || query.trim() !== ''
+    && (market === 'all' || e.market === market) && (obj === 'all' || objOf(e) === obj) && matches(e, query.trim()))
+  const filtering = (simple ? tier !== 'all' : verdict !== 'all') || market !== 'all' || obj !== 'all' || query.trim() !== ''
   const byVerdictOrder = (a: StrategyEntry, b: StrategyEntry): number => VERDICT_ORDER.indexOf(a.verdict) - VERDICT_ORDER.indexOf(b.verdict)
 
   return (
@@ -228,8 +304,10 @@ export default function StrategySummary(): JSX.Element {
         <h2 id="sm-title" className="lab-overview__title">我们研究过的全部策略</h2>
         <p className="lab-overview__hint">
           共 {STRATEGY_SUMMARY.length} 项（研究登记簿 L-001～L-{String(LEDGER_MAX).padStart(3, '0')}、因子实验室 15 轮与写进说明书的规则），按能不能用分组：每项写明什么时候可行、理由和下一步。
-          只是索引，结论以各自的研究页为准；按新目标（年化高于大盘且回撤更浅）读出的差别只在理由里注明，不改原结论。更新到 {SUMMARY_AS_OF}。
+          只是索引，结论以各自的研究页为准；按新目标复算的结果标在各条目上（多个写法的只显示最好的一个），不改原结论。更新到 {SUMMARY_AS_OF}。
         </p>
+
+        <ObjectiveBlock />
 
         <Explainer />
 
@@ -268,6 +346,18 @@ export default function StrategySummary(): JSX.Element {
               ))}
             </div>
           )}
+          <div className="lab-chips" role="group" aria-label="按新目标" data-testid="sm-obj-filter">
+            <span className="sm-chips__label">按新目标</span>
+            <button type="button" className="lab-chip" aria-pressed={obj === 'all'} onClick={() => setObj('all')} data-testid="sm-obj-all">不限</button>
+            {OBJ_STATUS_ORDER.map(s => (
+              <button key={s} type="button" className="lab-chip" aria-pressed={obj === s} onClick={() => setObj(s)} title={OBJ_STATUS_HINT[s]} data-testid={`sm-obj-${s}`}>
+                {OBJ_STATUS_LABEL[s]} <span className="lab-chip__count">{objCounts[s]}</span>
+              </button>
+            ))}
+            <button type="button" className="lab-chip sm-chip--aside" aria-pressed={obj === 'none'} onClick={() => setObj('none')} data-testid="sm-obj-none">
+              没法打分 <span className="lab-chip__count">{objCounts.none}</span>
+            </button>
+          </div>
           <div className="sm-filters__row">
             <label className="sm-select">
               <span>市场</span>

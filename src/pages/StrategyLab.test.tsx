@@ -19,6 +19,8 @@ import ts from '../features/strategy-lab/data/tier-switch.json'
 import liq from '../features/strategy-lab/data/liquidity-defense.json'
 import rangeComp from '../features/strategy-lab/data/range-compression.json'
 import { pct } from '../features/strategy-lab/LateCycleStudy'
+import { FORWARD_JUDGE } from '../features/strategy-lab/ObjectiveOverview'
+import { OBJECTIVE, findCandidate, pp } from '../features/strategy-lab/data/objective-rescore'
 import StrategyLab, { LAB_GROUPS, LAB_STUDIES, STRATEGY_LAB_LEAD, groupedStudies, isFailed } from './StrategyLab'
 import { MONITOR_RECORDS } from '../features/strategy-lab/monitor/records'
 
@@ -102,6 +104,24 @@ describe('研究中页签', () => {
     expect(within(start).getByTestId('lab-start-monitor').textContent).toContain(`${MONITOR_RECORDS.length} 条`)
     fireEvent.click(screen.getByTestId('lab-start-rank'))
     expect(screen.getByRole('tab', { name: '综合排名' }).getAttribute('aria-selected')).toBe('true')
+  })
+
+  it('总览开头按新目标写：现在怎么做、什么过线、各前推何时判', () => {
+    renderPage()
+    const lead = screen.getByTestId('lab-objective-lead')
+    const now = within(lead).getByTestId('lab-objective-now').textContent ?? ''
+    for (const kw of ['v2.2', '100%', '高股息', '5%']) expect(now, kw).toContain(kw)
+    expect(within(lead).getByTestId('lab-objective-rule').textContent).toContain('年化最多少 1 个百分点')
+    const meets = within(lead).getByTestId('lab-objective-meets').textContent ?? ''
+    const n = OBJECTIVE.counts
+    expect(meets).toContain(`${n.scorable} 个能比的候选里 ${n.pass} 个过线、${n.guard} 个被年化护栏挡住、${n.fail} 个不过线`)
+    expect(meets).toContain(pp(findCandidate('L-098', 'C2').dR))
+    const fwd = within(lead).getByTestId('lab-objective-forward')
+    expect(fwd.children).toHaveLength(FORWARD_JUDGE.length)
+    for (const id of ['L-141', 'L-086', 'L-093', 'L-039', 'L-138']) expect(fwd.textContent).toContain(id)
+    expect(fwd.textContent).toContain('2029-12')
+    // 在「先看这两页」之前
+    expect(lead.compareDocumentPosition(screen.getByTestId('lab-start')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
 
   it('旧链接 #lab-xxx 直接打开对应页签；?tab= 可分享', () => {
