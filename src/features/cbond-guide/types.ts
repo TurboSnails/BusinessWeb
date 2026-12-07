@@ -21,6 +21,7 @@ export const forwardSchema = z.object({
   periods: z.array(z.object({ rankDate: date, execDate: date })),
   prices: z.array(z.tuple([date, z.record(code, price)])).optional(),
   summary: z.object({
+    from: date.optional(), days: z.number().optional(), months: z.number().optional(),
     through: date, strategy: z.object({ total: z.number() }), hold: z.object({ total: z.number() }),
   }).nullable(),
 })

@@ -1,6 +1,7 @@
 import { Page } from '../components/ui'
 import { calendarEvents, downloadCalendar } from '../features/cbond-guide/ics'
-import { alertCoverage, guideState, modelHoldings, rankingBonds, urgentAlerts } from '../features/cbond-guide/model'
+import { alertCoverage, beijingDate, guideState, modelHoldings, rankingBonds, urgentAlerts } from '../features/cbond-guide/model'
+import { Closing, Faq, Intro, Principle, Rules, YearlyChart } from '../features/cbond-guide/explain'
 import { BeginnerNotes, dateLabel, ResearchNotes, RiskAlert, timeLabel, TodayAction } from '../features/cbond-guide/parts'
 import { PositionPlanner, usePlannerSettings } from '../features/cbond-guide/planner'
 import { resultText, useGuideData } from '../features/cbond-guide/useGuideData'
@@ -20,12 +21,13 @@ export default function CbondGuide(): JSX.Element {
   const inWindow = state.key === 'list-ready' || state.key === 'rebalance-today'
   const latestRankDate = data?.rankings.reduce((latest, ranking) => ranking.rankDate > latest ? ranking.rankDate : latest, '')
   const mayJoin = !!holdings.rankDate && holdings.bonds.length > 0 && !!latestRankDate && latestRankDate <= holdings.rankDate
+  const latestRanking = data?.rankings.reduce<typeof data.rankings[number] | null>((latest, r) => !latest || r.rankDate > latest.rankDate ? r : latest, null) ?? null
   const [settings, setSettings] = usePlannerSettings()
 
   return (
     <Page className="cg-page" title="可转债双低 · 操作指南">
       {urgent.length > 0 && <section aria-labelledby="cg-urgent" className="cg-alerts">
-        <h2 id="cg-urgent">紧急提醒</h2>
+        <h2 id="cg-urgent">先看这里：有转债发了公告</h2>
         {urgent.map(([code, alert]) => <RiskAlert key={code} code={code} alert={alert} now={now} />)}
       </section>}
       <section className="cg-today" aria-labelledby="cg-today">
@@ -34,13 +36,13 @@ export default function CbondGuide(): JSX.Element {
           <button type="button" onClick={refresh}>刷新</button>
         </div>
         <div aria-live="polite">
-          {forward.kind === 'ready' ? <TodayAction state={state} />
-            : <p className="cg-decision">前推记录{resultText(forward)}，请等名单核实后再操作。</p>}
+          {forward.kind === 'ready' ? <TodayAction state={state} hasNotice={urgent.length > 0} />
+            : <p className="cg-decision">名单{resultText(forward)}，先别操作，等名单核实后再看。</p>}
           <p className="cg-meta">
             北京时间。上次检查 {timeLabel(checked)}。
-            {state.pending && `名单已生成（${timeLabel(new Date(state.pending.recordedAt))} 写入）。`}
-            {data?.asOf && `前推记录截至 ${dateLabel(data.asOf)}。`}
-            {risks && `赎回风险检查于 ${timeLabel(new Date(risks.checkedAt))}。`}
+            {state.pending && `新名单 ${timeLabel(new Date(state.pending.recordedAt))} 生成。`}
+            {data?.asOf && `名单数据截至 ${dateLabel(data.asOf)}。`}
+            {risks && `强赎公告上次查于 ${timeLabel(new Date(risks.checkedAt))}。`}
           </p>
         </div>
       </section>
@@ -49,6 +51,7 @@ export default function CbondGuide(): JSX.Element {
           ? coverage.globallyBlocked ? '强赎公告的检查不是最新的，可能漏掉刚发的公告。' : '部分转债的强赎公告还没核实。'
           : `赎回核查${resultText(alerts)}。`}买入数量已停用{coverage.globallyBlocked ? '' : '（待核实的转债）'}，先去券商核对。
       </p>}
+      <Intro state={state} ready={forward.kind === 'ready'} today={beijingDate(now)} />
       <PositionPlanner settings={settings} onSettings={setSettings} holdings={holdings.bonds} pending={pending}
         holdingRank={holdings.rankDate} inWindow={inWindow} holding={state.key === 'holding'} mayJoin={mayJoin}
         nextExecution={state.schedule?.execDate ?? null} alerts={risks} {...coverage} />
@@ -61,7 +64,11 @@ export default function CbondGuide(): JSX.Element {
         <p>网页只在打开时提醒，强赎请同时开券商 App 的转债提醒。</p>
       </section>
       <BeginnerNotes key={settings.mode} initial={settings.mode === 'first'} />
-      <ResearchNotes summary={data?.summary ?? null} backtest={backtest.kind === 'ready' ? backtest.data : null} />
+      <Principle example={latestRanking} />
+      <Rules />
+      <Faq />
+      <ResearchNotes summary={data?.summary ?? null} backtest={backtest.kind === 'ready' ? backtest.data : null} chart={<YearlyChart />} />
+      <Closing />
     </Page>
   )
 }

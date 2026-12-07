@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { TableWrap } from '../../components/ui'
 import { FEES } from './allocation'
@@ -15,20 +15,20 @@ export function timeLabel(instant: Date) {
   return `${dateLabel(beijingDate(instant))} ${beijing.slice(11, 16)}`
 }
 
-export function TodayAction({ state }: { state: ReturnType<typeof guideState> }) {
+export function TodayAction({ state, hasNotice = false }: { state: ReturnType<typeof guideState>; hasNotice?: boolean }) {
   const { key, schedule, days } = state
   if (!schedule) return <p className="cg-decision">交易日历待确认。先保留现有仓位，等交易日确认后再核对下期安排。</p>
   const r = dateLabel(schedule.rankDate)
   const e = dateLabel(schedule.execDate)
   const messages = {
-    'before-close': `今天（${r}）收盘后出新名单，${e} 15:00 前调仓。`,
-    'waiting-list': `等新名单。名单尚未生成，收盘后及次日早上、中午会重试；${e} 15:00 截止。`,
-    'list-ready': `名单已生成，${e} 15:00 前调仓。`,
-    'rebalance-today': `今天 15:00 前调仓（${e}）。`,
+    'before-close': `今天（${r}）是月末最后一个交易日，收盘后出新名单；${e} 15:00 前换仓。`,
+    'waiting-list': `新名单还没出来，先等。只有在 ${e} 15:00 前出了名单才换；到点还没有，这个月就不换，继续拿上期的。`,
+    'list-ready': `新名单出来了。${e} 15:00 前把仓位换好就行，不着急，先看看下面的清单。`,
+    'rebalance-today': `今天是换仓日（${e}），15:00 前做完。先卖后买，照下面的清单一只一只来。`,
     'window-passed': `本期调仓窗口已过（${e}）。如果你还没调仓，之后再做已偏离规则，回测未覆盖。`,
     'missed': `${r} 的记录漏记，按规则继续持有上期，本期不调仓。`,
     'late': `${e} 15:00 已过，记录待确认。本期先不调仓，请稍后再看。`,
-    'holding': `本月不用操作。下次 ${r} 收盘后出名单，${e} 15:00 前成交，还有 ${days} 个交易日。`,
+    'holding': `这个月不用换仓。下次 ${r} 收盘后出名单，${e} 15:00 前换仓，还有 ${days} 个交易日。${hasNotice ? '不过有转债发了公告，先看上面的提醒。' : ''}`,
     'unconfirmed': '交易日历待确认。',
   }
   return <p className="cg-decision" data-state={key}>{messages[key]}</p>
@@ -50,7 +50,7 @@ export function RiskAlert({ code, alert, now }: { code: string; alert: BondAlert
   return (
     <article className="cg-danger" data-kind={alert.kind} role={maturity ? 'note' : 'alert'}>
       <h3>如你持有 {alert.name}（{code}）：{urgentName(alert)}</h3>
-      {maturity && !stopped && <p>不用急：到期兑付价和现价通常很接近，可以拿到期，也可以在最后交易日前卖出。</p>}
+      {maturity && !stopped && <p>不用急：若到期兑付价和现价接近，可以拿到期，也可以在最后交易日收盘前卖出。按这只券的报价和公告判断。</p>}
       <p>{!trade || !covered(trade) ? '最后交易日待确认，请查公告。'
         : stopped ? `已停止交易（最后交易日 ${dateLabel(trade)}）。`
           : `最后交易日 ${dateLabel(trade)}，15:00 前可卖出。`}
@@ -138,16 +138,18 @@ export function BeginnerNotes({ initial }: { initial: boolean }) {
 const RESEARCH = '/invest/strategy-lab#lab-cbond-double-low'
 const FORWARD = '/invest/strategy-lab#lab-cbond-double-low-forward'
 
-export function ResearchNotes({ summary, backtest }: { summary: Forward['summary']; backtest: Backtest | null }) {
+export function ResearchNotes({ summary, backtest, chart }: { summary: Forward['summary']; backtest: Backtest | null; chart?: ReactNode }) {
   return (
-    <details className="cg-details">
-      <summary>这套方法靠谱吗</summary>
-      <p>2018 年 1 月至 2026 年 11 月，双低年化 12.40%，最大回撤 −22.53%；中证转债分别为 4.78% 和 −21.85%。后半段年化超额约为前半段的一半，信用违约仍可能造成亏损。</p>
-      <p>历史结论「部分成立」。前推观察预计于 2029 年 12 月第一次判定。</p>
-      {summary && <p>前推累计至 {dateLabel(summary.through)}，双低 {pct(summary.strategy.total)}，中证转债 {pct(summary.hold.total)}。</p>}
-      {backtest && <BacktestResults data={backtest} />}
-      <p><Link to={RESEARCH}>查看双低研究</Link> · <Link to={FORWARD}>查看前推记录</Link></p>
-    </details>
+    <section className="cg-panel" id="cg-record" aria-labelledby="cg-record-title">
+      <p className="cg-eyebrow">这套方法靠谱吗</p>
+      <h2 id="cg-record-title">过去 9 年的成绩</h2>
+      <p>2018 年 1 月到 2026 年 11 月，这段回测的总收益折合每年 <strong>12.40%</strong>，各年有涨有跌；从高点到低点最多跌了 <strong>22.53%</strong>（2022 年 2 月到 2024 年 6 月）。同期中证转债指数折合每年 4.78%，最多跌 21.85%。全期最深跌幅和指数接近，部分是因为指数 2026 年自己也跌得深；只看到 2025 年底，指数最深只跌了 16.99%。</p>
+      {chart}
+      <p>研究的结论是「部分成立」：多数年份赚得比指数多，但 2020 年秋到 2021 年初那段双低一度跌了约 21%，指数跌得很少；单看回测前半段，两边各自的最大跌幅差了约 8.4 个百分点，超过了事先定的 6 个。所以从 2026 年 11 月底开始，用新行情记一本模拟账（不是真下单），预计 2029 年 12 月第一次检验，结果不确定就再记两年；漏记太多时只公布记录、不下结论。</p>
+      {summary && <p>模拟账{summary.from ? `从 ${dateLabel(summary.from)}收盘算起` : ''}记到 {dateLabel(summary.through)}{summary.days ? `，已走过 ${summary.days} 个交易日` : ''}：双低 {pct(summary.strategy.total)}，中证转债 {pct(summary.hold.total)}。{(summary.months ?? 0) < 12 ? '时间还太短，说明不了什么。' : ''}</p>}
+      {backtest && <details className="cg-details"><summary>小资金照着做，能拿到多少</summary><BacktestResults data={backtest} /></details>}
+      <p><Link to={RESEARCH}>查看完整研究</Link> · <Link to={FORWARD}>看每月名单和模拟账</Link></p>
+    </section>
   )
 }
 
@@ -159,10 +161,9 @@ function BacktestResults({ data }: { data: Backtest }) {
   const examples = data.scenarios.filter(s => s.method === 'A' && s.fee === 'w1min1')
   return (
     <div className="cg-backtest">
-      <h3>小资金整手回测</h3>
-      <p>{dateLabel(data.period.from)} 至 {dateLabel(data.period.to)}。分数仓基准年化 {percent(data.baseline.annual)}，最大回撤 {percent(data.baseline.maxDrawdown)}；中证转债 {percent(data.index.annual)}、{percent(data.index.maxDrawdown)}。</p>
+      <p>{dateLabel(data.period.from)} 至 {dateLabel(data.period.to)}。下面的「分数仓」是假设能按金额精确买、不受一手 10 张限制的理想情况：年化 {percent(data.baseline.annual)}，最大回撤 {percent(data.baseline.maxDrawdown)}；中证转债 {percent(data.index.annual)}、{percent(data.index.maxDrawdown)}。</p>
       {examples.length > 0 && <ul>{examples.map(s => (
-        <li key={s.capital}>{money(s.capital * 100)} 每期拉回等权，按万 1 最低 1 元计算，年化 {percent(s.annual)}，平均现金占比 {percent(s.avgCashShare)}，相对分数仓基准 {difference(s.gapVsBaseline)}。</li>
+        <li key={s.capital}>{money(s.capital * 100)} 每期拉回等权，按万 1 最低 1 元计算，年化 {percent(s.annual)}，平均现金占比 {percent(s.avgCashShare)}，比理想情况 {difference(s.gapVsBaseline)}。</li>
       ))}</ul>}
       <p>{SMALL_BUDGET_NOTE}</p>
       <p>10 万元及以上的年化超过原来的 12.40%，主要来自更低的佣金假设。整手本身会留下现金。</p>
