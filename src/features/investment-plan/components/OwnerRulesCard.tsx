@@ -1,6 +1,6 @@
-// 作者选用的三条规则（2026-12-07 作者：「就弄这 3 个」）：宏观攻守 v2.2 定美股股票比例、可转债双低放卫星、港股用高股息 ETF。
-// 底部加仓不另设：v2.2 升档就是把股票加回去；借钱加到 1.3 倍的三次检验（L-049 K2、L-060 C1、L-074）都没通过。
-// v2.2 档位读 macro-posture.json，转债位置读 cbond-guide/market.json；股票占比按 ownerPortfolio.ts 的建仓目标算。
+// 作者选用的三条规则（2026-12-07 作者改定）：宏观攻守 v2.2 定美股股票比例、可转债双低放卫星、谷底回补 + 管理期货补位（L-078 R2）。
+// 底部加仓只用③里不借钱的谷底回补（补满到 100%）；借钱加到 1.3 倍的三次检验（L-049 K2、L-060 C1、L-074）都没通过。
+// v2.2 档位读 macro-posture.json，转债位置读 cbond-guide/market.json，③读 L-086 前推记录 refill-shadow/l086.json；股票占比按 ownerPortfolio.ts 的建仓目标算。
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { tierDef, useCompositePosture } from '../../macro-posture/composite/load'
@@ -21,7 +21,7 @@ export function ownerTargetShares(lines = OWNER_LINES): { stocks: number; crypto
 export function postureAdvice(stocksPct: number, suggestedPct: number): string {
   const gap = stocksPct - suggestedPct
   if (Math.abs(gap) <= 5) return `你的股票约 ${stocksPct}%，和建议基本一致，不用动。`
-  if (gap > 0) return `你的股票约 ${stocksPct}%，比建议多 ${gap} 个百分点；按规则该把股票降到约 ${suggestedPct}%，多出来的放现金。`
+  if (gap > 0) return `你的股票约 ${stocksPct}%，比建议多 ${gap} 个百分点；按规则该把股票降到约 ${suggestedPct}%，多出来的放管理期货和现金（见③）。`
   return `你的股票约 ${stocksPct}%，比建议少 ${-gap} 个百分点；按规则可以加回到约 ${suggestedPct}%。`
 }
 
@@ -39,11 +39,41 @@ function useCbondPremium(fetcher?: typeof fetch): CbondMarket['latest'] | null {
   return latest
 }
 
+type RefillWeights = { eq: number; mf: number; cash: number }
+type RefillReading = { m: string; P: 0 | 1; D: 0 | 1; F: 0 | 1; T: 0 | 1; S: 0 | 1; next?: { t: string; refill: 0 | 1; windowOpen?: 0 | 1; R2: RefillWeights } }
+type RefillFile = { readings?: RefillReading[] }
+
+function useRefillReading(fetcher?: typeof fetch): RefillReading | null {
+  const [reading, setReading] = useState<RefillReading | null>(null)
+  useEffect(() => {
+    let alive = true
+    loadDataJson<RefillFile>('refill-shadow/l086.json', { fetcher, timeoutMs: 15_000 })
+      .then(body => { const last = body?.readings?.at(-1); if (alive && last?.next) setReading(last) })
+      .catch(() => { /* 读不到就不显示本月配置 */ })
+    return () => { alive = false }
+  }, [fetcher])
+  return reading
+}
+
+const pct0 = (n: number) => `${Math.round(n * 100)}%`
+
+/** ③本月该怎么配：股票 / 管理期货 / 现金，加回补信号四个条件亮了几个 */
+export function refillSentence(r: RefillReading): string {
+  const w = r.next!.R2
+  const lit = r.P + r.D + r.F + r.T
+  const parts = [`股票 ${pct0(w.eq)}`, w.mf > 0 ? `管理期货 ${pct0(w.mf)}（DBMF、KMLM 各一半）` : null, w.cash > 0 ? `现金 ${pct0(w.cash)}` : null].filter(Boolean)
+  const signal = r.next!.refill
+    ? '谷底回补正在生效：股票补满到 100%。'
+    : `谷底回补没触发（四个条件亮了 ${lit} 个：恐慌、深跌 15% 以上、波动回落四成、站回十个月均线，要全亮）。`
+  return `${r.next!.t.slice(0, 4)} 年 ${Number(r.next!.t.slice(5, 7))} 月按这条：${parts.join('、')}。${signal}`
+}
+
 const fmt1 = (n: number) => n.toLocaleString('zh-CN', { maximumFractionDigits: 1 })
 
 export function OwnerRulesCard({ fetcher }: { fetcher?: typeof fetch }): JSX.Element {
   const posture = useCompositePosture(fetcher)
   const premium = useCbondPremium(fetcher)
+  const refill = useRefillReading(fetcher)
   const { stocks, crypto } = ownerTargetShares()
   const ready = posture.status === 'ready' ? posture.data : null
   const tier = ready ? tierDef(ready, ready.current.final.tier) : undefined
@@ -53,7 +83,7 @@ export function OwnerRulesCard({ fetcher }: { fetcher?: typeof fetch }): JSX.Ele
   return (
     <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title" data-testid="ip-owner-rules">
       <h2 id="ip-owner-rules-title" className="ip-h2">我用的三条规则</h2>
-      <p className="ip-muted">从「研究中」里挑出证据最扎实、和这组钱有关的三条（2026-12-07 定）。其余研究等前推出结果再说。</p>
+      <p className="ip-muted">从「研究中」里挑出的三条（2026-12-07 定）。①和③是一套：①定股票放多少，③管不放股票的那部分和大跌后的谷底。</p>
       <ol className="ip-rules">
         <li>
           <h3 className="ip-h3">① 美股：用<Link to="/invest/macro-posture">宏观攻守 v2.2</Link>定股票放多少</h3>
@@ -61,10 +91,10 @@ export function OwnerRulesCard({ fetcher }: { fetcher?: typeof fetch }): JSX.Ele
             {posture.status === 'loading' && '正在读现在的档位…'}
             {posture.status === 'error' && '现在的档位暂时读不到，去宏观攻守页看。'}
             {tier && suggested !== null && <>
-              现在是 <strong>{tier.label}</strong>（{ready?.current.asOf}），建议股票放 <strong>{suggested}%</strong>，其余放现金。{postureAdvice(stocks, suggested)}
+              现在是 <strong>{tier.label}</strong>（{ready?.current.asOf}），建议股票放 <strong>{suggested}%</strong>，其余按③放管理期货和现金。{postureAdvice(stocks, suggested)}
             </>}
           </p>
-          <p className="ip-muted">只管股票和现金的比例，不管选哪只。比特币（{crypto}%）不在这条规则里，算额外的风险。这条规则的好处在大熊市：2008 那种跌法里最深 −33%，一直满仓 −55%；代价是每年少赚约 0.8 个百分点。</p>
+          <p className="ip-muted">只管股票放多少，不管选哪只。比特币（{crypto}%）不在这条规则里，算额外的风险。这条规则的好处在大熊市：2008 那种跌法里最深 −33%，一直满仓 −55%；代价是每年少赚约 0.8 个百分点。</p>
         </li>
         <li>
           <h3 className="ip-h3">② 卫星：<Link to="/invest/cbond-double-low-guide">可转债双低</Link>，每月最便宜的 20 只</h3>
@@ -76,12 +106,14 @@ export function OwnerRulesCard({ fetcher }: { fetcher?: typeof fetch }): JSX.Ele
           )}
         </li>
         <li>
-          <h3 className="ip-h3">③ 港股：配港股时买高股息 ETF，不买恒指</h3>
-          <p>现在没有港股仓位。要配时，买跟踪中证港股通高股息的 ETF（境内 513530，或香港的 3110），代替盈富 / 恒生 ETF。近十多年（3110 对盈富实盘）每年多约 4.6 个百分点、回撤浅 14 个百分点；境内 ETF 扣掉股息税和费用，每年比指数少 3–4 个百分点，仍比恒生 ETF 好。它不是防守资产，2008 年也跌了一半。</p>
+          <h3 className="ip-h3">③ 美股：<Link to="/invest/strategy-lab?tab=forward">谷底回补 + 管理期货补位</Link></h3>
+          <p>①定下股票比例后，不放股票的部分最多拿 15% 买管理期货（趋势跟踪基金，危机里常常赚钱），其余放现金；大跌后出现谷底信号的 6 个月内，股票补满到 100%（不借钱）。</p>
+          <p data-testid="ip-rule-refill">{refill ? refillSentence(refill) : '本月配置暂时读不到，去研究中的前推日历看。'}</p>
+          <p className="ip-muted">要知道的代价：这条还在验证。1987 年以来年化 12.4%、回撤 −20.6%，比①单独用（10.3%）多赚、回撤差不多；但 2010 年以后跑输一直持有标普（12.8% 对 14.4%），「站在均线上才续持」这个条件是看过 2002 年假底后加的，去掉它回撤会到 −33%。管理期货那一半 2029 年 11 月判，谷底回补要等攒够三次大跌。</p>
         </li>
       </ol>
       <p className="ip-stress-line" data-testid="ip-rule-bottom">
-        <strong>底部加仓不另设。</strong>v2.2 从防守升回进攻，就是在底部把股票加回去。想在底部借钱加到 1.3 倍，站里测过三种信号都没通过：假底时（2002 年、2008 年 10 月）回撤反而更深。
+        <strong>底部加仓只用③的谷底回补：</strong>补满到 100% 为止，不借钱。借钱加到 1.3 倍站里测过三种信号都没通过，假底时（2002 年、2008 年 10 月）回撤反而更深，不做。
       </p>
     </section>
   )

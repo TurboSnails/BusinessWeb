@@ -2,7 +2,7 @@ import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { OwnerRulesCard, ownerTargetShares, postureAdvice } from './OwnerRulesCard'
+import { OwnerRulesCard, ownerTargetShares, postureAdvice, refillSentence } from './OwnerRulesCard'
 
 afterEach(() => cleanup())
 
@@ -13,6 +13,8 @@ const POSTURE = {
   current: { asOf: '2026-12-04', final: { tier: 'lean-offense', equityShare: 0.85 } },
 }
 const MARKET = { latest: { date: '2026-12-07', medPremium: 65.19, pctPremium: 99.31 } }
+const READING = { m: '2026-11', P: 0, D: 0, F: 0, T: 0, S: 0, next: { t: '2026-12', refill: 0, R2: { eq: 0.85, mf: 0.15, cash: 0 } } } as const
+const REFILL = { readings: [{ ...READING, m: '2026-10' }, READING] }
 
 describe('我用的三条规则', () => {
   it('建仓目标：股票 87%、比特币 12%', () => {
@@ -21,12 +23,17 @@ describe('我用的三条规则', () => {
 
   it('股票比例和 v2.2 建议差 5 个百分点以内算一致，超出就说该降到多少', () => {
     expect(postureAdvice(87, 85)).toContain('基本一致')
-    expect(postureAdvice(87, 70)).toContain('比建议多 17 个百分点；按规则该把股票降到约 70%')
+    expect(postureAdvice(87, 70)).toContain('比建议多 17 个百分点；按规则该把股票降到约 70%，多出来的放管理期货和现金')
     expect(postureAdvice(60, 100)).toContain('可以加回到约 100%')
   })
 
-  it('读当前档位与转债溢价率，三条规则和「底部加仓不另设」都写清', async () => {
-    const fetcher = vi.fn(async (url: string) => (String(url).includes('macro-posture') ? json(POSTURE) : json(MARKET))) as unknown as typeof fetch
+  it('③本月配置：股票 / 管理期货 / 现金，回补没触发时说亮了几个条件；触发时说补满', () => {
+    expect(refillSentence(READING)).toBe('2026 年 12 月按这条：股票 85%、管理期货 15%（DBMF、KMLM 各一半）。谷底回补没触发（四个条件亮了 0 个：恐慌、深跌 15% 以上、波动回落四成、站回十个月均线，要全亮）。')
+    expect(refillSentence({ ...READING, P: 1, D: 1, next: { t: '2027-03', refill: 1, R2: { eq: 1, mf: 0, cash: 0 } } })).toBe('2027 年 3 月按这条：股票 100%。谷底回补正在生效：股票补满到 100%。')
+  })
+
+  it('读当前档位、转债溢价率和③本月配置，底部加仓只用谷底回补', async () => {
+    const fetcher = vi.fn(async (url: string) => (String(url).includes('macro-posture') ? json(POSTURE) : String(url).includes('refill-shadow') ? json(REFILL) : json(MARKET))) as unknown as typeof fetch
     render(<MemoryRouter><OwnerRulesCard fetcher={fetcher} /></MemoryRouter>)
     const card = screen.getByRole('region', { name: '我用的三条规则' })
     expect(await within(card).findByText(/偏进攻/)).toBeTruthy()
@@ -34,7 +41,9 @@ describe('我用的三条规则', () => {
     expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('基本一致，不用动')
     expect((await within(card).findByTestId('ip-rule-cbond')).textContent).toContain('65.2%')
     expect(within(card).getByRole('link', { name: '可转债双低' }).getAttribute('href')).toBe('/invest/cbond-double-low-guide')
-    expect(within(card).getByText(/513530/)).toBeTruthy()
-    expect(within(card).getByTestId('ip-rule-bottom').textContent).toContain('底部加仓不另设')
+    expect((await within(card).findByText(/管理期货 15%/)).getAttribute('data-testid')).toBe('ip-rule-refill')
+    expect(within(card).getByRole('link', { name: '谷底回补 + 管理期货补位' }).getAttribute('href')).toBe('/invest/strategy-lab?tab=forward')
+    expect(within(card).queryByText(/513530/)).toBeNull()
+    expect(within(card).getByTestId('ip-rule-bottom').textContent).toContain('底部加仓只用③的谷底回补')
   })
 })
