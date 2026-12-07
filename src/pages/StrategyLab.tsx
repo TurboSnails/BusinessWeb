@@ -40,6 +40,7 @@ import DividendSpreadCycleStudy from '../features/strategy-lab/DividendSpreadCyc
 import DividendSpreadVariantsStudy from '../features/strategy-lab/DividendSpreadVariantsStudy'
 import LowvolCoreCnStudy from '../features/strategy-lab/LowvolCoreCnStudy'
 import InsiderBuybackCnStudy from '../features/strategy-lab/InsiderBuybackCnStudy'
+import ZhuliOrderflowStudy from '../features/strategy-lab/ZhuliOrderflowStudy'
 import HkShortSouthStudy from '../features/strategy-lab/HkShortSouthStudy'
 import SectorRotationStudy from '../features/strategy-lab/SectorRotationStudy'
 import SectorEarlyClimbStudy from '../features/strategy-lab/SectorEarlyClimbStudy'
@@ -237,6 +238,7 @@ const studyComponents = {
   'lab-erp-timing-cn': ErpTimingCnStudy,
   'lab-lowvol-core-cn': LowvolCoreCnStudy,
   'lab-insider-buyback-cn': InsiderBuybackCnStudy,
+  'lab-zhuli-orderflow': ZhuliOrderflowStudy,
   'lab-divergent-cn-select': DivergentCnSelectStudy,
   'lab-cbond-double-low': CbondDoubleLowStudy,
   'lab-cn-cta': CnCtaStudy,
