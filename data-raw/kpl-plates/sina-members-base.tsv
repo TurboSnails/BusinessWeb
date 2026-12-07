@@ -1,0 +1,5582 @@
+#date	2026-12-04
+000001	平安银行	gn_rzrq,gn_wzbj,gn_byjj,gn_sbzc,gn_bxzc,gn_qszc,gn_szbd,gn_jjzc
+000002	万 科Ａ	gn_hHg,gn_rzrq,gn_qhgn,gn_bxzc,gn_QFIIzc,gn_szbd,gn_jjzc,gn_gqjl
+000006	深振业Ａ	gn_qhgn,gn_szbd
+000007	全新好	gn_xqzy,gn_skgn,gn_yjyj,gn_szbd
+000008	神州高铁	gn_yjys,gn_szbd
+000009	中国宝安	gn_gykc,gn_sbjx,gn_jmrh,gn_rzrq,gn_ldc,gn_smx,gn_tdlz,gn_tsl,gn_qhgn,gn_QFIIzc,gn_fcss,gn_szbd,gn_gqjl,gn_xhjj
+000010	*ST美丽	gn_jrcg,gn_szbd,gn_gqgn,gn_wgg
+000011	深物业A	gn_hBg,gn_qhgn,gn_yjys,gn_szbd
+000012	南 玻Ａ	gn_gfgn,gn_hBg,gn_rzrq,gn_cmp,gn_pggn,gn_jzjn,gn_qhgn,gn_szbd,gn_ckts,gn_xny
+000014	沙河股份	gn_qhgn,gn_szbd
+000017	深中华A	gn_djy,gn_hBg,gn_szbd,gn_wgg
+000019	深粮控股	gn_hBg,gn_szbd
+000020	深华发Ａ	gn_hBg,gn_qhgn,gn_yjyj,gn_szbd
+000021	深科技	gn_hwgn,gn_zndw,gn_rzrq,gn_jrcg,gn_fcss,gn_szbd,gn_cgjr
+000025	特 力Ａ	gn_hBg,gn_qhgn,gn_szbd
+000026	飞亚达	gn_gfjg,gn_jght,gn_hBg,gn_scp,gn_szbd
+000027	深圳能源	gn_fd,gn_tzh,gn_tjy,gn_gfgn,gn_rzrq,gn_fn,gn_gfcl,gn_fngn,gn_jnhb,gn_ztss,gn_jrcg,gn_szbd,gn_cgjr,gn_xhjj
+000028	国药一致	gn_fzy,gn_hBg,gn_ka,gn_szbd,gn_jjzc
+000029	深深房Ａ	gn_hBg,gn_yjyj,gn_szbd
+000030	富奥股份	gn_hdgn,gn_hdgn,gn_hBg,gn_tsl,gn_qcdz,gn_szbd,gn_cgjr
+000031	大悦城	gn_qhgn,gn_yjys,gn_ztss,gn_jrcg,gn_szbd,gn_cgjr,gn_gqgn
+000032	深桑达Ａ	gn_tzh,gn_dzzf,gn_zzgn,gn_qhgn,gn_lszm,gn_szbd
+000034	神州数码	gn_hwgn,gn_szbd
+000035	中国天楹	gn_ljfl,gn_zzgn,gn_szbd
+000036	华联控股	gn_qhgn,gn_yjyj,gn_szbd,gn_cgjr
+000037	深南电A	gn_stbk,gn_hBg,gn_szbd
+000039	中集集团	gn_fd,gn_hHg,gn_rzrq,gn_hgzb,gn_hsdh,gn_qhgn,gn_jrcg,gn_bxzc,gn_fcss,gn_cgjr,gn_gqjl
+000042	中洲控股	gn_qhgn,gn_szbd
+000045	深纺织Ａ	gn_hBg,gn_szbd
+000048	京基智农	gn_jr,gn_tdlz,gn_zr,gn_yjys,gn_szbd
+000049	德赛电池	gn_wxej,gn_ldc,gn_pggn,gn_tsl,gn_xtzc,gn_szbd,gn_xny
+000050	深天马Ａ	gn_xmgn,gn_gfjg,gn_jght,gn_cmp,gn_pggn,gn_yjys,gn_szbd
+000055	方大集团	gn_gfgn,gn_hBg,gn_jzjn,gn_tdlz,gn_lszm,gn_yjys,gn_szbd,gn_xny
+000056	*ST皇庭	gn_hBg,gn_szbd
+000058	深 赛 格	gn_gfgn,gn_hBg,gn_wxdh,gn_jrgg,gn_zzgn,gn_szbd
+000059	华锦股份	gn_gfjg,gn_jmrh,gn_jght,gn_rzrq,gn_zmgn,gn_yqgg,gn_zxsy
+000060	中金岭南	gn_xqzy,gn_rzrq,gn_jrcg,gn_szbd,gn_cgjr,gn_gqgn
+000061	农 产 品	gn_rzrq,gn_jrgg,gn_spaq,gn_yjyj,gn_szbd
+000062	深圳华强	gn_hwhs,gn_hljr,gn_yjys,gn_fcss,gn_szbd
+000063	中兴通讯	gn_5Ggn,gn_hHg,gn_rzrq,gn_kdts,gn_zncd,gn_jrcg,gn_bxzc,gn_xtzc,gn_fcss,gn_szbd,gn_jjzc,gn_gqjl
+000065	北方国际	gn_fd,gn_gfgn,gn_gfjg,gn_jght,gn_zzgn,gn_szbd
+000066	中国长城	gn_ndc,gn_gfgn,gn_jmrh,gn_szbd
+000068	华控赛格	gn_zmgn,gn_szbd
+000069	华侨城Ａ	gn_rzrq,gn_qhgn,gn_yjys,gn_ztss,gn_sbzc,gn_szbd,gn_jjzc
+000070	特发信息	gn_gfjg,gn_jght,gn_kdts,gn_yjys,gn_szbd
+000078	ST海王	gn_cxy,gn_swym,gn_ka,gn_cjxj,gn_szbd,gn_jxlg
+000088	盐 田 港	gn_hssl,gn_szbd
+000089	深圳机场	gn_qhgn,gn_ztss,gn_szbd
+000090	天健集团	gn_qhgn,gn_szbd
+000096	广聚能源	gn_yqgg,gn_szbd
+000099	中信海直	gn_fd,gn_hnzm,gn_jght,gn_hgzb,gn_ssgn,gn_szbd
+000100	TCL科技	gn_rzrq,gn_skgn,gn_yjys,gn_jnhb,gn_cgjr,gn_gqjl,gn_xhjj
+000151	中成股份	gn_hsdh,gn_yjys,gn_xny
+000153	丰原药业	gn_wjqy,gn_ka,gn_cgjr
+000155	川能动力	gn_lk,gn_fd,gn_cytq,gn_jrcg,gn_cgjr
+000156	华数传媒	gn_yjys
+000157	中联重科	gn_hHg,gn_rzrq,gn_czt,gn_ztss,gn_jjzc,gn_gqjl
+000158	常山北明	gn_jrcg,gn_cgjr
+000159	国际实业	gn_skgn,gn_yqgg,gn_hljr,gn_jrcg,gn_cgjr
+000166	申万宏源	
+000301	东方盛虹	gn_yjys,gn_fcss,gn_cgjr
+000333	美的集团	gn_xmgn,gn_ztss
+000338	潍柴动力	gn_hHg,gn_rzrq,gn_sbzc
+000400	许继电气	gn_gykc,gn_hdgn,gn_hdgn,gn_zndw,gn_cdz,gn_tsl,gn_yjys,gn_zczr
+000401	金隅冀东	gn_xaxq,gn_rzrq,gn_zzgn,gn_jjj,gn_QFIIzc
+000402	金 融 街	gn_tzh,gn_tjy,gn_rzrq,gn_sbzc,gn_bxzc
+000403	派林生物	gn_stbk,gn_yjys
+000404	长虹华意	gn_drn,gn_yjys,gn_jnhb
+000407	胜利股份	gn_cgl,gn_gfcl,gn_yqgg,gn_jrcg,gn_xhjj
+000408	藏格矿业	gn_lk,gn_stbk,gn_skgn,gn_zzgn
+000409	云鼎科技	gn_zzgn,gn_szbd
+000410	沈阳机床	gn_cxgg,gn_znjq,gn_zjqrgn,gn_yjyj,gn_zxsy
+000411	英特集团	gn_yjys
+000415	渤海租赁	gn_jrgg,gn_hssl,gn_xny
+000417	合百集团	gn_wjqy,gn_nmgh,gn_qszc,gn_cgjr
+000419	通程控股	gn_czt,gn_jrgg,gn_jrcg,gn_cgjr
+000420	吉林化纤	gn_cxgg,gn_tmj,gn_txw
+000421	南京公用	gn_jrgg,gn_yjyj
+000422	湖北宜化	gn_rzrq,gn_yjyj,gn_xtzc
+000423	东阿阿胶	gn_rzrq,gn_jjzc
+000425	徐工机械	gn_gfjg,gn_jght,gn_rzrq,gn_kqzl,gn_gfcl,gn_wscl
+000426	兴业银锡	gn_xtzc,gn_cgjr
+000428	华天酒店	gn_czt,gn_yjys,gn_fcss
+000429	粤高速Ａ	gn_hBg,gn_zzgn,gn_yjyj,gn_cgjr
+000430	张家界	gn_czt,gn_yjyj,gn_jrcg,gn_gqgn,gn_wgg
+000488	ST晨鸣	gn_tzh,gn_hHg,gn_hBg,gn_yjys,gn_QFIIzc
+000498	山东路桥	
+000501	武商集团	gn_whgh,gn_nmgh
+000503	国新健康	gn_hnzm,gn_dsgn,gn_fcss
+000504	南华生物	gn_myzl,gn_stbk,gn_whzx,gn_zzgn,gn_xtzc
+000505	京粮控股	gn_hnzm,gn_stbk,gn_hBg,gn_ssgn,gn_zzgn,gn_jrcg
+000506	招金黄金	gn_hhsj,gn_skgn,gn_yjys
+000507	珠海港	gn_fd,gn_zndw,gn_wlw,gn_fn,gn_hssl,gn_sgqgg,gn_fngn,gn_yjyj,gn_ckts
+000509	华塑控股	gn_cytq,gn_wgg
+000510	新金路	gn_cytq,gn_zmgn,gn_smx,gn_zSTg,gn_jrcg,gn_cgjr
+000513	丽珠集团	gn_cxy,gn_hHg,gn_jygn,gn_jrcg,gn_cjxj,gn_jxlg
+000514	渝 开 发	gn_cytq,gn_cgjr
+000516	国际医学	gn_myzl,gn_myyy,gn_sgn,gn_cgjr
+000517	荣安地产	gn_yjys
+000518	四环生物	gn_cxy,gn_swym,gn_ka
+000519	中兵红箭	gn_gfjg,gn_jmrh,gn_cytq,gn_jght,gn_zzgn,gn_zSTg
+000520	凤凰航运	gn_zSTg,gn_ztss
+000521	长虹美菱	gn_hBg,gn_wjqy,gn_znjj,gn_qszc,gn_xny
+000523	红棉股份	gn_tdlz,gn_gqjl
+000524	岭南控股	
+000525	红太阳	gn_cxy,gn_cgl,gn_yhfz
+000526	学大教育	gn_hxxa
+000528	柳 工	gn_rzrq,gn_qszc
+000529	广弘控股	gn_jr,gn_zr
+000530	冰山冷热	gn_tzh,gn_hBg,gn_spaq,gn_drn,gn_jrcg,gn_zxsy,gn_cgjr
+000531	穗恒运Ａ	gn_cgjr
+000532	华金资本	gn_smx,gn_gfcl,gn_wscl,gn_yjys,gn_xhjj
+000533	顺钠股份	gn_yjys,gn_jrcg,gn_cgjr,gn_xny
+000534	万泽股份	gn_dfj,gn_skgn,gn_gqjl
+000536	华映科技	gn_hxxa,gn_cmp,gn_bxzc,gn_xtzc
+000537	绿发电力	gn_fd,gn_hnzm,gn_tdlz,gn_jjj
+000538	云南白药	gn_rzrq,gn_yjys,gn_jrcg,gn_bxzc,gn_QFIIzc,gn_jjzc
+000539	粤电力Ａ	gn_fd,gn_hBg,gn_rzrq,gn_fn,gn_fngn,gn_yjys,gn_xny
+000541	佛山照明	gn_hBg,gn_lszm,gn_wzbj,gn_jrcg
+000543	皖能电力	gn_wjqy,gn_yjys,gn_jrcg,gn_cgjr
+000544	中原环保	gn_zzgn,gn_wscl,gn_yjyj,gn_jnhb,gn_cgjr
+000545	金浦钛业	gn_cxgg,gn_tmj,gn_yjys
+000546	金圆股份	gn_lk,gn_cxgg,gn_tmj,gn_gfcl
+000547	航天发展	gn_gfjg,gn_jmrh,gn_hxxa,gn_jght,gn_skgn,gn_jrcg
+000548	湖南投资	gn_czt,gn_yjyj
+000550	江铃汽车	gn_hwqc,gn_hBg,gn_rzrq,gn_sbzc
+000551	创元科技	gn_sbjx,gn_zndw,gn_kqzl,gn_jnhb,gn_jrcg,gn_fcss,gn_yhfz,gn_cgjr
+000552	甘肃能化	gn_yjys,gn_sgn
+000553	安道麦A	gn_hBg,gn_zzgn,gn_cgl,gn_yjys,gn_jrcg,gn_cgjr,gn_ckts
+000554	泰山石油	gn_krb,gn_yqgg
+000555	神州信息	
+000557	西部创业	gn_zmgn,gn_sgn
+000558	天府文旅	gn_tygn,gn_zxsy
+000559	万向钱潮	gn_rzrq,gn_ldc,gn_tsl,gn_jrcg
+000560	我爱我家	gn_hwhm,gn_yjyj,gn_cgjr,gn_gqjl
+000561	烽火电子	gn_gfjg,gn_jmrh,gn_jght,gn_sgn,gn_byjj,gn_gqjl
+000563	陕国投Ａ	gn_sgn,gn_jrcg
+000564	供销大集	gn_sbjx,gn_zzgn,gn_nmgh,gn_sgn,gn_byjj,gn_jrcg,gn_cgjr,gn_zczr
+000565	渝三峡Ａ	gn_cytq,gn_zzgn,gn_smx,gn_jrcg
+000566	海南海药	gn_cxy,gn_fzy,gn_hnzm,gn_ssgn,gn_ka,gn_sbzc,gn_gqjl
+000567	海德股份	gn_fdc,gn_hnzm,gn_ssgn
+000568	泸州老窖	gn_bjgn,gn_cytq,gn_rzrq,gn_jrcg,gn_jjzc,gn_gqjl
+000570	苏常柴Ａ	gn_hBg,gn_jrcg,gn_yhfz,gn_cgjr
+000571	新大洲A	gn_dfj,gn_hnzm,gn_ldc
+000572	海马汽车	gn_hnzm,gn_yjys,gn_qszc,gn_gqjl
+000573	粤宏远Ａ	gn_yjys,gn_jrcg,gn_gqgn
+000576	甘化科工	gn_zzgn,gn_yjyj
+000581	威孚高科	gn_hBg,gn_rzrq,gn_kqzl,gn_jrcg,gn_jjzc
+000582	北部湾港	gn_hssl
+000586	汇源通信	gn_zjtx,gn_cytq,gn_kqzl
+000589	贵州轮胎	gn_yjys,gn_cgjr,gn_ckts
+000590	古汉医药	gn_czt,gn_zmgn,gn_yjyj,gn_gxbj
+000591	太阳能	gn_tzh,gn_gfgn
+000592	平潭发展	gn_hxxa,gn_jrgg,gn_smgn,gn_cgjr
+000593	德龙汇能	gn_cytq
+000595	新能股份	gn_fd,gn_gfjg,gn_jght,gn_sgn
+000596	古井贡酒	gn_bjgn,gn_hBg,gn_rzrq
+000597	东北制药	gn_swym,gn_wss,gn_zSTg,gn_zxsy,gn_jxlg,gn_ckts
+000598	兴蓉环境	gn_cytq,gn_hsdh,gn_wscl,gn_jnhb,gn_bxzc,gn_qszc
+000599	青岛双星	gn_dyzm,gn_tygn,gn_zmq,gn_rhmy,gn_ckts
+000600	建投能源	gn_tzh,gn_xaxq,gn_yjys,gn_cgjr,gn_zczr
+000601	韶能股份	gn_cdz
+000603	盛达资源	gn_zzgn,gn_cgjr
+000605	渤海股份	gn_wscl
+000607	华媒控股	gn_cytq,gn_yjys
+000608	阳光股份	gn_wzbj,gn_xtzc,gn_zczr
+000609	*ST中迪	gn_sbjx,gn_cgjr
+000610	*ST西旅	gn_sgn
+000612	焦作万方	gn_yjys,gn_jrcg,gn_cgjr,gn_gqjl
+000615	*ST美谷	gn_xaxq,gn_zzgn,gn_jrcg,gn_cgjr
+000617	中油资本	gn_tzh,gn_stbk,gn_zzgn,gn_zSTg
+000619	海螺新材	gn_wjqy,gn_jzjn,gn_jnhb
+000620	盈新发展	gn_tdlz,gn_myyx,gn_yjys,gn_cgjr
+000623	吉林敖东	gn_cxy,gn_rzrq,gn_jrcg,gn_qszc,gn_cgjr
+000625	长安汽车	gn_hwqc,gn_gfjg,gn_cytq,gn_jght,gn_hBg,gn_rzrq,gn_sqrl,gn_yjys,gn_jrcg,gn_jjzc
+000626	远大控股	gn_jrgg,gn_yjys,gn_jrcg,gn_yhfz,gn_cgjr
+000628	高新发展	gn_cytq,gn_jrcg,gn_cgjr,gn_gqgn
+000629	钒钛股份	gn_fdc,gn_cytq,gn_stbk,gn_xqzy,gn_rzrq,gn_yjyj,gn_ztss,gn_xtzc,gn_qszc
+000630	铜陵有色	gn_xqzy,gn_rzrq,gn_wjqy,gn_jjzc,gn_xhjj
+000631	顺发恒能	gn_fd,gn_cxgg,gn_tmj,gn_yjyj
+000632	ST三木	gn_hxxa,gn_cgjr
+000633	合金投资	gn_stbk
+000635	英 力 特	gn_sgn
+000636	风华高科	gn_ldc,gn_cmp
+000637	茂化实华	gn_yqgg,gn_yjys,gn_xtzc
+000639	ST西王	gn_hhsj,gn_yjys,gn_byjj
+000650	仁和药业	gn_gqjl
+000651	格力电器	gn_rzrq,gn_sgqgg,gn_myyx,gn_QFIIzc,gn_jjzc
+000652	泰达股份	gn_tzh,gn_kqzl,gn_tygn,gn_gfcl,gn_jrcg,gn_fcss,gn_cgjr,gn_xhjj
+000655	金岭矿业	gn_fdc,gn_hhsj
+000656	金科股份	gn_fd,gn_gfgn,gn_cytq,gn_yyq,gn_fn,gn_myyx
+000657	中钨高新	gn_hnzm
+000659	珠海中富	gn_zmgn,gn_wzbj
+000661	长春高新	gn_cxy,gn_cxgg,gn_fzy,gn_swym,gn_tmj,gn_jygn,gn_yjys,gn_sbzc,gn_qszc,gn_fcss
+000663	永安林业	gn_tzh,gn_hxxa,gn_xqzy,gn_zzgn,gn_zSTg,gn_jrcg,gn_cgjr
+000665	湖北广电	gn_whgh,gn_whzx,gn_affw
+000668	荣丰控股	gn_cgjr
+000669	ST金鸿	gn_cxgg,gn_qny,gn_tmj
+000670	盈方微	gn_stbk
+000672	上峰材料	gn_yjys
+000676	智度股份	gn_hwhm,gn_affw,gn_fcss
+000677	ST海龙	gn_hhsj,gn_zmgn
+000678	襄阳轴承	gn_jrcg
+000679	大连友谊	gn_dyzm,gn_zmq
+000680	山推股份	gn_ljfl
+000681	视觉中国	gn_yjys
+000682	东方电子	gn_sbjx,gn_zndw,gn_hhsj,gn_wlw,gn_cdz,gn_jnhb,gn_fcss,gn_cgjr
+000683	博源化工	gn_xny
+000685	中山公用	gn_wscl,gn_jnhb,gn_jrcg,gn_cgjr
+000686	东北证券	gn_rzrq,gn_byjj,gn_xtzc,gn_gqgn
+000688	国城矿业	gn_cytq
+000690	宝新能源	gn_fd,gn_myyx,gn_yjys,gn_cgjr,gn_xny
+000691	亚太实业	gn_hnzm,gn_stbk,gn_ssgn,gn_xny
+000692	惠天热电	
+000695	滨海能源	gn_mtjzm
+000697	炼石航空	gn_dfj,gn_xqzy,gn_sgn
+000698	沈阳化工	gn_cxgg,gn_zczr
+000700	模塑科技	gn_myyy,gn_yjys
+000701	厦门信达	gn_hxxa,gn_wlw,gn_dzzf,gn_spaq,gn_lszm,gn_yjys,gn_fcss
+000702	正虹科技	gn_czt,gn_yjys,gn_jrcg
+000703	恒逸石化	gn_yqgg,gn_yjyj,gn_xtzc,gn_cgjr,gn_ckts
+000705	浙江震元	gn_sgqgg,gn_jrcg,gn_cgjr
+000707	双环科技	
+000708	中信特钢	
+000709	河钢股份	gn_fdc,gn_qny,gn_xaxq,gn_rzrq,gn_yjyj
+000710	贝瑞基因	gn_cytq,gn_skgn,gn_zzgn,gn_jygn
+000711	京蓝科技	gn_skgn,gn_zzgn
+000712	锦龙股份	gn_jrcg,gn_cgjr
+000713	国投丰乐	gn_xczx,gn_wjqy,gn_stny,gn_swyz,gn_jrcg,gn_cgjr
+000715	中兴商业	gn_tdlz,gn_nmgh
+000716	黑芝麻	gn_yjys
+000717	中南股份	gn_stbk,gn_zSTg
+000718	苏宁环球	gn_cxgg,gn_rzrq,gn_skgn,gn_tmj,gn_yjys,gn_yhfz
+000719	中原传媒	gn_yjys,gn_ztss
+000720	新能泰山	gn_tygn,gn_fn,gn_fngn,gn_jrcg,gn_xny
+000721	西安饮食	gn_bjgn,gn_sgn
+000722	湖南发展	gn_czt,gn_yyq,gn_cgjr
+000723	美锦能源	gn_qny,gn_ztss
+000725	京东方Ａ	gn_hBg,gn_rzrq
+000726	鲁 泰Ａ	gn_hhsj,gn_hBg,gn_ckts
+000727	冠捷科技	gn_cmp
+000728	国元证券	gn_rzrq,gn_wjqy,gn_xtzc,gn_gqgn
+000729	燕京啤酒	gn_rzrq,gn_bxzc,gn_xtzc
+000731	四川美丰	
+000733	振华科技	gn_gfjg,gn_jght,gn_ldc,gn_yjys,gn_jrcg,gn_cgjr
+000735	罗 牛 山	gn_jr,gn_hnzm,gn_xczx,gn_jrgg,gn_ssgn,gn_tdlz,gn_smgn,gn_zr,gn_cgjr
+000736	中交发展	gn_cytq,gn_tdlz
+000737	北方铜业	gn_xqzy,gn_cgjr
+000738	航发控制	gn_dfj,gn_gfjg,gn_jght,gn_czt
+000739	普洛药业	gn_cxy,gn_hwfz,gn_hhsj,gn_swym,gn_dyzm,gn_ka,gn_zmq,gn_rhmy,gn_jxlg
+000750	国海证券	gn_wgg
+000751	锌业股份	gn_jrcg
+000752	*ST西发	gn_yjys
+000753	漳州发展	gn_hxxa,gn_wscl,gn_cgjr
+000755	山西高速	gn_jaz,gn_jrcg,gn_cgjr
+000756	新华制药	gn_cxy,gn_hhsj,gn_hHg,gn_swym,gn_yjyj,gn_jrcg,gn_cgjr
+000757	浩物股份	gn_yjys
+000758	中色股份	gn_xqzy,gn_rzrq,gn_yjyj,gn_ztss,gn_bxzc
+000759	中百集团	gn_whgh,gn_nmgh,gn_QFIIzc,gn_cgjr
+000761	本钢板材	gn_cxgg,gn_hBg,gn_ztss
+000762	西藏矿业	gn_lk,gn_xqzy,gn_rzrq,gn_ldc
+000766	通化金马	gn_cxy,gn_cxgg,gn_swym,gn_tmj,gn_ka,gn_cgjr
+000767	晋控电力	gn_fd,gn_tzh,gn_tjy,gn_gfgn,gn_fn,gn_fngn,gn_xny
+000768	中航西飞	gn_dfj,gn_gfjg,gn_jmrh,gn_jght,gn_rzrq,gn_sgn,gn_ztss,gn_jrcg,gn_qszc
+000776	广发证券	gn_hHg,gn_rzrq,gn_xtzc,gn_jjzc,gn_wgg
+000777	中核科技	gn_gfjg,gn_jght,gn_hdhn,gn_yyq,gn_ztss,gn_yhfz,gn_xny
+000778	新兴铸管	gn_rzrq,gn_sljs,gn_wscl
+000779	甘咨询	gn_sgn
+000782	恒申新材	gn_yjyj,gn_cgjr
+000783	长江证券	gn_rzrq,gn_xtzc,gn_qszc,gn_gqgn
+000785	居然智家	gn_whgh,gn_cgjr
+000786	北新建材	gn_xaxq,gn_jzjn,gn_xny
+000788	北大医药	gn_cytq,gn_swym,gn_ka,gn_wss,gn_gxbj,gn_jrcg
+000789	万年青	gn_yjys,gn_ztss,gn_QFIIzc,gn_cgjr
+000790	华神科技	gn_cxy,gn_cytq,gn_swym,gn_ka,gn_yjys
+000791	甘肃能源	gn_fd,gn_sgn,gn_jrcg,gn_gqgn
+000792	盐湖股份	gn_lk,gn_xqzy,gn_rzrq,gn_bxzc
+000793	ST华闻	gn_hnzm,gn_rzrq,gn_whzx,gn_yjys,gn_xtzc
+000795	英洛华	gn_zjtx,gn_zzgn
+000796	凯撒旅业	gn_zzgn,gn_sgn,gn_cgjr
+000797	中国武夷	gn_hxxa,gn_tdlz,gn_jjj
+000798	中水渔业	gn_scp1,gn_zzgn,gn_sygg,gn_ztss,gn_cgjr
+000799	酒鬼酒	gn_bjgn,gn_czt,gn_zmgn,gn_yjyj,gn_sbzc,gn_xtzc,gn_jjzc
+000800	一汽解放	gn_cxgg,gn_rzrq,gn_tmj,gn_tsl,gn_ztss,gn_sbzc
+000801	四川九洲	gn_hwhs,gn_dfj,gn_zjtx,gn_gfjg,gn_jmrh,gn_cytq,gn_wlw,gn_jght
+000802	北京文化	
+000803	山高环能	gn_gfgn,gn_cytq,gn_zzgn
+000807	云铝股份	
+000809	和展能源	gn_yjys
+000810	创维数字	gn_bdgn,gn_cytq,gn_qszc
+000811	冰轮环境	gn_tzh,gn_hhsj,gn_drn,gn_dyzm,gn_jnhb
+000812	陕西金叶	gn_zzgn,gn_sgn,gn_cgjr
+000813	德展健康	gn_cxy,gn_skgn,gn_zzgn,gn_jnhb,gn_cgjr
+000815	美利云	gn_gfgn,gn_zmgn,gn_sgn
+000816	智慧农业	gn_lk,gn_xczx,gn_skgn,gn_yhfz
+000818	航锦科技	gn_gfjg,gn_jaz,gn_zxsy,gn_cgjr,gn_gqjl
+000819	岳阳兴长	gn_czt,gn_swym,gn_ka
+000820	ST节能	gn_yjyj,gn_zxsy
+000821	ST京机	gn_gtk,gn_TOPCon,gn_HITdc,gn_gfgn,gn_jrcg,gn_cgjr
+000822	山东海化	gn_hhsj,gn_hsdh,gn_jygn,gn_yqgg
+000823	超声电子	gn_cmp,gn_pggn,gn_qcdz,gn_yjyj,gn_qszc,gn_cgjr
+000825	太钢不锈	gn_hdhn,gn_pggn,gn_ztss
+000826	*ST启环	gn_tzh,gn_ljfl,gn_rzrq,gn_gfcl,gn_wscl,gn_jnhb,gn_jrcg,gn_jjzc,gn_gqjl,gn_xhjj
+000828	东莞控股	gn_jrgg,gn_cgjr
+000829	天音控股	gn_hwqc,gn_bjgn,gn_whzx,gn_pggn,gn_zzgn,gn_bcgn,gn_wlyx,gn_xtzc
+000830	鲁西化工	gn_qszc
+000831	中国稀土	gn_stbk,gn_xqzy,gn_yjyj
+000833	粤桂股份	
+000837	秦川机床	gn_znjq,gn_zjqrgn,gn_sgn,gn_ztss
+000838	*ST发展	
+000839	国安股份	gn_rzrq,gn_ldc,gn_tygn,gn_tsl,gn_fcss,gn_cgjr
+000848	承德露露	gn_jjj,gn_sbzc
+000850	华茂股份	gn_wjqy,gn_skgn,gn_jrcg,gn_qszc,gn_cgjr
+000852	石化机械	gn_krb,gn_whgh,gn_hgzb,gn_yyq
+000856	冀东装备	gn_xaxq,gn_stbk,gn_jjj
+000858	五 粮 液	gn_bjgn,gn_cytq,gn_rzrq,gn_scp,gn_sbzc,gn_bxzc,gn_jjzc
+000859	国风新材	gn_wjqy,gn_swrl
+000860	顺鑫农业	gn_bjgn,gn_stny,gn_zr,gn_swyz,gn_bxzc,gn_cgjr
+000862	银星能源	gn_fd,gn_gfgn,gn_fn,gn_fngn,gn_sgn,gn_xny
+000863	三湘印象	gn_zzgn
+000868	安凯客车	gn_hwqc,gn_wjqy
+000869	张 裕Ａ	gn_hhsj,gn_hBg,gn_rzrq,gn_wzbj
+000875	电投绿能	gn_fd,gn_gfgn,gn_cxgg,gn_yyq,gn_tmj,gn_fn,gn_fngn
+000876	新 希 望	gn_jr,gn_cytq,gn_rzrq,gn_jrcg,gn_sbzc,gn_cgjr
+000877	ST天山	gn_rzrq
+000878	云南铜业	gn_xqzy,gn_rzrq,gn_ztss,gn_jrcg,gn_qszc,gn_cgjr,gn_gqgn
+000880	潍柴重机	gn_hhsj
+000881	中广核技	gn_hwfz,gn_dfj,gn_hdhn,gn_zzgn,gn_dyzm,gn_zmq,gn_zxsy,gn_cgjr
+000882	华联股份	gn_bxzc,gn_xtzc,gn_qszc
+000883	湖北能源	gn_fd,gn_gfgn,gn_whgh,gn_hdhn,gn_yyq,gn_fn,gn_fngn,gn_yjys,gn_byjj,gn_cgjr
+000885	城发环境	gn_tzh,gn_yjyj
+000886	海南高速	gn_hnzm,gn_ssgn
+000887	中鼎股份	gn_wjqy,gn_cdz,gn_tsl,gn_qcdz,gn_bxzc
+000888	峨眉山Ａ	gn_bjgn,gn_cytq,gn_sbzc
+000889	中嘉博创	gn_xmgn
+000890	法尔胜	gn_kdts,gn_cdgn,gn_cgjr
+000892	ST欢瑞	gn_cytq,gn_zzgn,gn_yjyj
+000893	亚钾国际	gn_zSTg,gn_yjys,gn_gqjl
+000895	双汇发展	gn_rzrq,gn_yjys,gn_wzbj,gn_sbzc,gn_QFIIzc,gn_jjzc
+000897	津滨发展	gn_xaxq,gn_jjj,gn_mtjzm,gn_zSTg,gn_jrcg,gn_cgjr,gn_gqgn
+000898	鞍钢股份	gn_cxgg,gn_hHg,gn_hgzb,gn_zSTg
+000899	赣能股份	gn_hdhn,gn_yjys,gn_xny
+000900	现代投资	gn_ljfl,gn_czt,gn_jrgg,gn_gfcl,gn_myyx,gn_jnhb,gn_jrcg,gn_cgjr,gn_gqgn
+000901	航天科技	gn_dfj,gn_gfjg,gn_jmrh,gn_wlw,gn_jght,gn_qcdz
+000902	新洋丰	gn_xczx,gn_stny,gn_cgjr
+000903	ST云动	gn_yjys,gn_jnhb
+000905	厦门港务	gn_hxxa,gn_hssl
+000906	浙商中拓	gn_czt,gn_xhjj
+000908	石药景峰	gn_cxy,gn_fzy,gn_czt,gn_skgn
+000909	*ST数源	gn_hdgn,gn_hdgn,gn_affw
+000910	大亚圣象	
+000911	*ST广糖	gn_hssl
+000912	泸天化	gn_cytq,gn_jaz,gn_yjyj,gn_ztss
+000913	钱江摩托	gn_stbk,gn_ldc,gn_znjq,gn_zjqrgn
+000915	华特达因	gn_kqzl,gn_wscl,gn_gxbj,gn_jnhb,gn_fcss
+000917	电广传媒	gn_hwgn,gn_wlw,gn_rzrq,gn_czt,gn_whzx,gn_jrcg,gn_fcss,gn_zczr
+000919	金陵药业	gn_ka,gn_myyy,gn_sbzc,gn_cgjr
+000920	沃顿科技	gn_hsdh,gn_wscl,gn_jrcg,gn_xtzc,gn_cgjr
+000921	海信家电	gn_hHg,gn_yjys,gn_gqjl
+000922	佳电股份	gn_fd,gn_hdhn
+000923	河钢资源	gn_xaxq,gn_jjj
+000925	众合科技	gn_kqzl,gn_wscl,gn_yjyj,gn_gqjl
+000926	福星股份	gn_gfgn
+000927	中国铁物	gn_rzrq,gn_zmgn,gn_yjyj,gn_sbzc,gn_cgjr
+000928	中钢国际	gn_tzh,gn_tjy,gn_cxgg,gn_tmj,gn_txw,gn_smx,gn_jrcg
+000929	兰州黄河	gn_zzgn,gn_sgn,gn_cgjr
+000930	中粮科技	gn_swrl,gn_ztss,gn_jrcg,gn_cgjr,gn_gqgn,gn_xny
+000931	中 关 村	gn_cxy,gn_hwfz,gn_fcss
+000932	华菱钢铁	gn_czt,gn_zzgn,gn_wzbj,gn_QFIIzc
+000933	神火股份	gn_stbk,gn_xqzy,gn_rzrq,gn_yjyj,gn_cgjr
+000935	四川双马	gn_cytq,gn_wzbj,gn_cgjr
+000936	华西股份	gn_yjyj,gn_jrcg,gn_cgjr
+000937	冀中能源	gn_xqzy,gn_rzrq
+000938	紫光股份	gn_3Ddy,gn_znjq,gn_zjqrgn,gn_gxbj,gn_fcss
+000948	南天信息	gn_tzh,gn_dzzf,gn_cgjr
+000949	新乡化纤	gn_jaz
+000950	重药控股	gn_cytq,gn_stbk,gn_zzgn,gn_yjyj
+000951	中国重汽	gn_yjys,gn_ztss
+000952	广济药业	gn_swym,gn_wss
+000953	中哲精化	gn_jrcg
+000955	欣龙控股	gn_cxy,gn_gfjg,gn_hnzm,gn_jmrh
+000957	中通客车	gn_yjys,gn_xtzc
+000958	电投产融	gn_fd,gn_gfgn,gn_xaxq,gn_fn
+000959	首钢股份	gn_gfgn,gn_xaxq,gn_zzgn
+000960	锡业股份	gn_xqzy,gn_rzrq,gn_zzgn,gn_bxzc,gn_xtzc
+000962	东方钽业	gn_gfgn,gn_stbk,gn_xqzy,gn_ldc,gn_cdgn,gn_yjyj,gn_sgn
+000963	华东医药	gn_cxy,gn_fzy,gn_sbzc,gn_bxzc,gn_cgjr,gn_jjzc
+000965	天保基建	gn_dfj,gn_jjj,gn_mtjzm
+000966	长源电力	gn_fd,gn_tzh,gn_tjy,gn_whgh,gn_fn
+000967	盈峰环境	gn_ljfl,gn_hdhn,gn_zzgn
+000968	蓝焰控股	gn_stbk,gn_rzrq,gn_yyq
+000969	安泰科技	gn_qny,gn_rzrq,gn_ldc,gn_hdhn,gn_3Ddy,gn_tsl,gn_sgqgg,gn_yjyj,gn_bxzc,gn_xny
+000970	中科三环	gn_fd,gn_rzrq,gn_tsl,gn_fn,gn_fngn,gn_yjyj
+000972	*ST中基	
+000973	佛塑科技	gn_gfgn,gn_ldc,gn_jaz,gn_tsl
+000975	山金国际	gn_hjgn,gn_yjys,gn_xny
+000977	浪潮信息	gn_gfjg,gn_jght,gn_gcrj
+000978	桂林旅游	
+000980	众泰汽车	gn_wjqy,gn_yjys
+000981	山子高科	gn_zzgn,gn_bcgn
+000983	山西焦煤	gn_rzrq,gn_bxzc
+000985	大庆华科	
+000987	越秀资本	gn_tjy,gn_scp,gn_zzgn,gn_nmgh
+000988	华工科技	gn_gykc,gn_gtk,gn_hwgn,gn_wlw,gn_whgh,gn_3Ddy,gn_tsl,gn_qcdz,gn_yjyj,gn_gxbj,gn_jrcg,gn_fcss
+000989	九芝堂	gn_czt,gn_zzgn,gn_yjys,gn_cgjr
+000990	诚志股份	gn_tzh,gn_myyy,gn_gxbj,gn_jrcg,gn_fcss
+000993	闽东电力	gn_fd,gn_tzh,gn_tjy,gn_hxxa,gn_xqzy,gn_hdhn,gn_fn,gn_fngn,gn_xtzc,gn_cgjr
+000995	皇台酒业	gn_bjgn,gn_stbk,gn_sgn
+000997	新 大 陆	gn_hwhm,gn_hxxa,gn_wlw,gn_dzzf,gn_spaq,gn_cgjr
+000998	隆平高科	gn_xczx,gn_czt,gn_stny,gn_swyz,gn_QFIIzc,gn_cgjr
+000999	华润三九	gn_cxy,gn_ka,gn_myyy,gn_sbzc,gn_bxzc,gn_xtzc,gn_jjzc
+001201	东瑞股份	
+001202	炬申股份	
+001203	大中矿业	
+001205	盛航股份	
+001206	依依股份	
+001207	联科科技	
+001208	华菱线缆	gn_zjtx
+001209	洪兴股份	
+001210	金房能源	
+001211	双枪科技	
+001212	中旗新材	
+001213	中铁特货	
+001215	千味央厨	
+001216	华瓷股份	
+001217	华尔泰	
+001218	丽臣实业	
+001219	青岛食品	
+001220	世盟股份	
+001221	悍高集团	
+001222	源飞宠物	
+001223	欧克科技	
+001225	和泰机电	
+001226	拓山重工	gn_zjtx
+001227	兰州银行	
+001228	永泰运	
+001229	魅视科技	
+001230	劲旅环境	gn_zjtx
+001231	农心科技	
+001232	嘉立创	
+001233	海安集团	
+001234	泰慕士	
+001236	弘业期货	
+001237	惠康科技	
+001238	浙江正特	
+001239	永达股份	
+001246	力勤资源	
+001248	华润新能	
+001255	博菲电气	gn_fd,gn_zjtx
+001256	炜冈科技	
+001257	盛龙股份	
+001258	立新能源	gn_fd
+001259	利仁科技	
+001260	坤泰股份	
+001266	宏英智能	gn_zjtx
+001267	汇绿生态	
+001268	联合精密	
+001269	欧晶科技	
+001270	铖昌科技	gn_zjtx
+001277	速达股份	
+001278	一彬科技	
+001279	强邦新材	
+001280	中国铀业	
+001282	三联锻造	
+001283	豪鹏科技	
+001285	瑞立科密	
+001286	陕西能源	
+001287	中电港	
+001288	运机集团	
+001289	龙源电力	gn_fd,gn_tzh
+001296	长江材料	
+001298	好上好	
+001299	美能能源	
+001300	三柏硕	
+001301	尚太科技	
+001306	夏厦精密	
+001308	康冠科技	gn_zjtx
+001309	德明利	gn_zjtx
+001311	多利科技	
+001312	福恩股份	
+001313	粤海饲料	
+001314	亿道信息	
+001316	润贝航科	gn_dfj
+001317	三羊马	
+001318	阳光乳业	
+001319	铭科精技	gn_hwqc
+001322	箭牌家居	
+001323	慕思股份	
+001324	长青科技	
+001325	元创股份	
+001326	联域股份	
+001328	登康口腔	
+001330	博纳影业	
+001331	胜通能源	
+001332	锡装股份	
+001333	光华股份	
+001335	信凯科技	
+001336	楚环科技	gn_zjtx
+001337	四川黄金	
+001338	永顺泰	
+001339	智微智能	gn_zjtx
+001356	富岭股份	
+001358	兴欣新材	
+001359	平安电工	
+001360	南矿集团	
+001365	天海电子	
+001366	播恩集团	
+001367	海森药业	
+001368	通达创智	
+001369	双欣材料	
+001373	翔腾新材	
+001376	百通能源	
+001378	德冠新材	
+001379	腾达科技	
+001380	华纬科技	
+001381	皇冠新材	
+001382	新亚电缆	
+001386	马可波罗	
+001387	雪祺电气	
+001388	信通电子	
+001389	广合科技	
+001390	古麒绒材	
+001391	国货航	
+001393	维通利	
+001395	亚联机械	
+001396	誉帆科技	
+001399	惠科股份	
+001400	江顺科技	
+001696	宗申动力	gn_zjtx,gn_jmrh,gn_cytq,gn_cgjr
+001872	招商港口	
+001896	豫能控股	gn_fd,gn_tzh,gn_zzgn
+001914	招商积余	gn_szbd
+001965	招商公路	
+001979	招商蛇口	
+002001	新 和 成	gn_rzrq,gn_wss,gn_jjzc
+002003	伟星股份	gn_qszc,gn_gqjl
+002004	华邦健康	gn_cxy,gn_sbjx,gn_cytq,gn_ka,gn_myyy,gn_gqjl
+002005	德豪润达	gn_lszm,gn_yjyj,gn_xtzc
+002006	精工科技	gn_gfgn,gn_txw,gn_zzgn,gn_xny
+002007	华兰生物	gn_cxy,gn_rzrq,gn_swym,gn_jygn,gn_bxzc,gn_cjxj,gn_gqjl,gn_jxlg
+002008	大族激光	gn_gtk,gn_TOPCon,gn_gfgn,gn_rzrq,gn_3Ddy,gn_pggn,gn_fcss,gn_gqjl
+002009	天奇股份	gn_fd,gn_ljfl,gn_fn,gn_znjq,gn_zjqrgn,gn_fngn,gn_yjys,gn_xny,gn_xhjj
+002010	传化智联	gn_zzgn,gn_fcss
+002011	盾安环境	gn_hdhn,gn_drn,gn_gqjl
+002012	凯恩股份	gn_ldc,gn_cgjr
+002014	永新股份	gn_jaz,gn_ytgn,gn_gqjl
+002015	协鑫能科	gn_gykc,gn_hdgn,gn_hdgn,gn_fd,gn_tzh,gn_tjy,gn_zzgn,gn_gfcl,gn_jnhb,gn_xhjj
+002016	世荣兆业	gn_tdlz,gn_yjys
+002017	东信和平	gn_wlw,gn_dzzf,gn_dsgn
+002019	亿帆医药	gn_cxy,gn_gfgn,gn_txw,gn_wss,gn_yjyj
+002020	京新药业	gn_fzy,gn_yjys
+002021	中捷资源	gn_skgn,gn_yyq,gn_yjys,gn_jrcg,gn_cgjr
+002022	科华生物	gn_swym,gn_jygn,gn_jycx,gn_bxzc,gn_qszc
+002023	海特高新	gn_dfj,gn_gfjg,gn_jmrh,gn_cytq,gn_jght,gn_yjys,gn_cgjr
+002024	ST易购	gn_rzrq,gn_pggn,gn_myyx,gn_hljr,gn_nmgh,gn_yjyj,gn_sbzc,gn_QFIIzc,gn_yhfz,gn_jjzc
+002025	航天电器	gn_gfjg,gn_jght,gn_wxdh
+002026	山东威达	gn_hdgn,gn_hdgn
+002027	分众传媒	gn_tygn,gn_wlyx,gn_zSTg
+002028	思源电气	gn_zndw,gn_wlw,gn_cdz,gn_tsl,gn_yjys,gn_shbd,gn_gqjl
+002029	七 匹 狼	gn_hxxa,gn_jjzc,gn_gqjl
+002030	达安基因	gn_swym,gn_spaq,gn_jygn,gn_jycx,gn_gxbj,gn_gqjl
+002031	巨轮智能	gn_znjq,gn_zjqrgn,gn_myyx,gn_yjys,gn_gqjl
+002032	苏 泊 尔	gn_wzbj,gn_gqjl
+002033	丽江股份	
+002034	旺能环境	gn_wscl,gn_yjys,gn_gqjl,gn_xhjj
+002035	华帝股份	gn_yjys,gn_xny
+002036	联创电子	gn_hwqc,gn_gfjg,gn_jght,gn_zzgn
+002037	保利联合	
+002038	双鹭药业	gn_cxy,gn_myzl,gn_rzrq,gn_swym,gn_ka,gn_myyy,gn_sbzc,gn_fcss,gn_jjzc
+002039	黔源电力	gn_zSTg
+002040	南 京 港	gn_hssl
+002041	登海种业	gn_xczx,gn_hhsj,gn_rzrq,gn_stny,gn_swyz,gn_yjys
+002042	华孚时尚	gn_yjys,gn_cgjr,gn_gqjl
+002043	兔 宝 宝	
+002044	美年健康	gn_wxdh,gn_zzgn,gn_yhfz
+002045	国光电器	gn_wxej,gn_ldc,gn_cmp,gn_tsl
+002046	国机精工	gn_dfj,gn_gfjg,gn_jmrh,gn_jght,gn_zzgn,gn_ztss
+002047	宝鹰股份	gn_zSTg,gn_wzbj
+002048	宁波华翔	gn_txw,gn_tsl,gn_qcdz,gn_yjys
+002049	紫光国微	gn_dfj,gn_gfjg,gn_jght,gn_dzzf,gn_yjys,gn_qszc
+002050	三花智控	gn_hwqc,gn_gfgn
+002051	中工国际	gn_rzrq,gn_sljs,gn_wscl,gn_sgqgg,gn_sbzc,gn_QFIIzc,gn_jjzc
+002052	同洲电子	gn_wxdh,gn_tygn,gn_yjys
+002053	云南能投	gn_fd,gn_zzgn
+002054	德美化工	gn_yjys,gn_fcss,gn_gqjl
+002055	ST得润	gn_gykc,gn_cmp,gn_qcdz,gn_zncd,gn_gqjl
+002056	横店东磁	gn_gtdc,gn_gfgn,gn_rzrq,gn_ldc,gn_cmp,gn_tsl,gn_yjys
+002057	中钢天源	gn_ldc,gn_wjqy,gn_yjys
+002058	紫竹高科	gn_zndw,gn_hdhn,gn_yjyj
+002059	云南旅游	gn_yjys
+002060	广东建工	gn_fd,gn_gfgn,gn_sljs,gn_fn,gn_fngn,gn_qszc,gn_xny
+002061	浙江交科	gn_stbk,gn_jaz,gn_yjyj
+002062	宏润建设	gn_gfgn,gn_cdz
+002063	远光软件	gn_tzh,gn_jmrh,gn_cgjr,gn_jjzc,gn_gqjl
+002064	华峰化学	gn_jaz,gn_myyx,gn_yjys
+002065	东华软件	gn_gfjg,gn_hnzm,gn_jmrh,gn_jght,gn_gcrj,gn_jjzc,gn_gqjl
+002066	瑞泰科技	gn_tzh
+002067	景兴纸业	gn_tdlz,gn_yjyj
+002068	黑猫股份	gn_yjyj
+002069	獐子岛	gn_scp1,gn_xczx,gn_stbk,gn_rzrq,gn_sygg,gn_swyz,gn_yjyj,gn_gqjl
+002072	凯瑞德	gn_hhsj,gn_bcgn
+002073	软控股份	gn_wlw,gn_rzrq,gn_dyzm,gn_znjq,gn_zjqrgn,gn_zmq,gn_rhmy,gn_bxzc
+002074	国轩高科	gn_lk,gn_gtdc,gn_zndw,gn_ldc,gn_zzgn,gn_cdz,gn_yhfz,gn_xny
+002075	沙钢股份	gn_myyx,gn_yjyj,gn_cgjr
+002076	星光股份	gn_kqzl,gn_cdz,gn_lszm,gn_yjys,gn_jnhb
+002077	大港股份	gn_gfgn,gn_gfjg,gn_jmrh,gn_jght,gn_ldc,gn_zzgn,gn_yhfz,gn_xny
+002078	太阳纸业	gn_gqjl
+002079	苏州固锝	gn_TOPCon,gn_HITdc,gn_gfgn,gn_wxej,gn_wlw,gn_pggn,gn_yjyj,gn_gqjl
+002080	中材科技	gn_fd,gn_qny,gn_ldc,gn_fn,gn_fngn,gn_xny
+002081	金 螳 螂	gn_rzrq,gn_tygn,gn_sbzc,gn_yhfz,gn_jjzc,gn_gqjl
+002082	ST万邦	gn_cxy,gn_jzjn
+002083	孚日股份	gn_djy,gn_hhsj,gn_yjys,gn_xny
+002084	海鸥住工	gn_drn,gn_znjj,gn_gqjl
+002085	万丰奥威	gn_ldc
+002086	东方海洋	gn_scp1,gn_hhsj,gn_sygg,gn_swyz,gn_xtzc
+002088	鲁阳节能	gn_jzjn,gn_jnhb
+002090	金智科技	gn_hdgn,gn_hdgn,gn_ljfl,gn_zndw,gn_affw,gn_cgjr,gn_gqjl
+002091	江苏国泰	gn_djy,gn_gtdc,gn_ldc,gn_zzgn,gn_tsl,gn_jrcg,gn_fcss,gn_cgjr,gn_gqjl
+002092	中泰化学	gn_tzh,gn_tjy,gn_rzrq,gn_smx,gn_yjyj,gn_jnhb,gn_sbzc
+002093	国脉科技	gn_5Ggn,gn_hxxa,gn_wlw,gn_cgjr
+002094	青岛金王	gn_dyzm,gn_zmq,gn_rhmy,gn_jrcg,gn_cgjr
+002095	生 意 宝	gn_dzzf,gn_dsgn,gn_hljr
+002096	易普力	gn_czt
+002097	山河智能	gn_gfjg,gn_jmrh,gn_jght,gn_czt,gn_znjq,gn_yjys
+002098	浔兴股份	gn_hxxa,gn_tygn,gn_yjys,gn_cgjr,gn_gqjl
+002099	海翔药业	gn_cxy,gn_yjyj,gn_gqjl
+002100	天康生物	gn_jr,gn_swym,gn_zr
+002101	广东鸿图	gn_hwqc,gn_zzgn,gn_tsl,gn_fcss
+002102	ST能特	gn_hxxa,gn_hjgn,gn_zzgn
+002103	广博股份	
+002104	恒宝股份	gn_5Ggn,gn_wlw,gn_dzzf
+002105	信隆健康	gn_tygn
+002106	莱宝高科	gn_xmgn,gn_rzrq,gn_cmp,gn_pggn,gn_yjyj,gn_sbzc
+002107	沃华医药	gn_hhsj
+002108	沧州明珠	gn_xaxq,gn_ldc,gn_jjj,gn_cgjr
+002109	ST兴化	gn_stbk,gn_zzgn,gn_yjyj,gn_sgn,gn_cgjr
+002110	三钢闽光	gn_hxxa,gn_zzgn
+002111	威海广泰	gn_gfjg,gn_jmrh,gn_jght,gn_jnhb,gn_jrcg,gn_qszc,gn_cgjr
+002112	三变科技	gn_zjtx,gn_zndw,gn_zSTg,gn_cgjr
+002114	罗平锌电	
+002115	三维通信	gn_5Ggn,gn_yjyj
+002116	中国海诚	gn_ljfl,gn_gqjl
+002117	东港股份	gn_dzzf,gn_bcgn,gn_gqjl
+002119	康强电子	gn_zjtx,gn_cmp,gn_dzzf
+002120	韵达股份	gn_jrgg,gn_zzgn,gn_yjyj,gn_cgjr
+002121	科陆电子	gn_gfgn,gn_zndw,gn_wlw,gn_ldc,gn_affw,gn_cdz,gn_tsl,gn_znjj,gn_gqjl
+002122	汇洲智能	gn_fn,gn_znjq,gn_fngn,gn_yjyj
+002123	梦网科技	gn_hwhm,gn_hmgn,gn_zndw,gn_zzgn,gn_cdz,gn_yjyj,gn_fcss
+002124	天邦食品	gn_zr,gn_swrl,gn_gqjl,gn_xhjj
+002125	湘潭电化	gn_czt,gn_skgn,gn_wscl
+002126	银轮股份	gn_hwqc,gn_jrgg,gn_kqzl,gn_yjys,gn_gqjl
+002127	南极电商	gn_zzgn
+002128	电投能源	gn_fd,gn_gfgn,gn_yjyj,gn_sbzc
+002129	TCL中环	gn_HITdc,gn_gfgn,gn_yjys,gn_sbzc,gn_xny
+002130	沃尔核材	gn_gykc,gn_fd,gn_dfj,gn_ndc,gn_hdhn,gn_fn,gn_cdgn,gn_jnhb,gn_gqjl
+002131	利欧股份	gn_sljs,gn_jrgg,gn_zzgn
+002132	恒星科技	gn_gfgn
+002133	广宇集团	gn_jrgg
+002134	天津普林	gn_dfj,gn_zjtx
+002135	东南网架	
+002136	安 纳 达	gn_wjqy
+002137	实益达	gn_lszm
+002138	顺络电子	gn_xmgn,gn_dzzf,gn_qhgn,gn_gqjl
+002139	拓邦股份	gn_gykc,gn_hwhm,gn_gfgn,gn_wlw,gn_ldc,gn_affw,gn_smx,gn_znjj,gn_gqjl
+002140	东华科技	gn_krb,gn_wjqy,gn_wscl,gn_jnhb,gn_qszc
+002141	贤丰控股	
+002142	宁波银行	gn_rzrq,gn_QFIIzc
+002144	宏达高科	
+002145	钛能化学	gn_fdc,gn_kqzl,gn_sgn
+002146	荣盛发展	gn_xaxq,gn_rzrq,gn_jjj,gn_sbzc,gn_gqjl
+002148	北纬科技	gn_xmgn,gn_5Ggn,gn_wlyx
+002149	西部材料	gn_hdhn,gn_cdgn,gn_zSTg,gn_sgn
+002150	正泰电源	gn_fd
+002151	北斗星通	gn_gfjg,gn_jmrh,gn_wlw,gn_jght,gn_wxdh,gn_hgzb,gn_zzgn
+002152	广电运通	gn_dzzf,gn_sbzc
+002153	石基信息	gn_gcrj,gn_gqjl
+002154	报 喜 鸟	gn_gqjl
+002155	湖南黄金	gn_hjgn,gn_rzrq,gn_czt,gn_yjyj,gn_sbzc
+002156	通富微电	gn_hwhs,gn_wxej,gn_cmp,gn_dzzf,gn_tsl,gn_yjys,gn_yhfz
+002157	正邦科技	gn_tzh,gn_zzgn,gn_stny,gn_zr,gn_swyz,gn_yjyj
+002158	汉钟精机	gn_zjtx,gn_drn,gn_zjqrgn
+002159	三特索道	gn_hnzm,gn_whgh,gn_zzgn,gn_cgjr
+002160	常铝股份	
+002161	远 望 谷	gn_wlw,gn_spaq,gn_gqjl
+002162	悦心健康	gn_skgn,gn_zSTg,gn_dsn
+002163	海南发展	gn_gfgn,gn_jzjn,gn_jnhb
+002164	宁波东力	gn_fd,gn_zzgn,gn_fn,gn_yjyj,gn_xny
+002165	红 宝 丽	gn_gfgn,gn_ldc,gn_jzjn,gn_jaz,gn_gqjl
+002166	莱茵生物	gn_zjtx,gn_swym,gn_cjxj,gn_cgjr
+002167	东方锆业	gn_gfjg,gn_jght,gn_hdhn,gn_yjyj,gn_xtzc,gn_QFIIzc,gn_gqjl
+002168	ST惠程	gn_gykc,gn_hsdh,gn_txw,gn_tygn,gn_wscl,gn_qhgn
+002169	智光电气	gn_fdc,gn_tzh,gn_zndw,gn_wlw,gn_zzgn,gn_jzjn,gn_yjyj,gn_yjys,gn_gqjl
+002170	芭田股份	gn_xczx,gn_tdlz,gn_stny,gn_gqjl
+002171	楚江新材	gn_dfj,gn_jmrh,gn_ldc,gn_wjqy,gn_3Ddy,gn_myyx,gn_ztss,gn_zczr
+002172	澳洋健康	gn_jygn,gn_zSTg,gn_gqjl
+002173	创新医疗	gn_stbk,gn_scp,gn_sygg,gn_gqjl
+002174	游族网络	gn_zzgn,gn_wlyx,gn_gqjl
+002175	*ST东智	
+002176	江特电机	gn_lk,gn_ldc,gn_skgn,gn_gqjl
+002177	御银股份	gn_dzzf,gn_myyx,gn_cgjr,gn_gqjl
+002178	延华智能	gn_tzh,gn_jrgg,gn_zzgn,gn_jzjn,gn_yjys
+002179	中航光电	gn_dfj,gn_sbjx,gn_hwgn,gn_gfjg,gn_jmrh,gn_jght
+002180	奔图科技	gn_zndw,gn_zzgn
+002181	粤 传 媒	gn_whzx,gn_tygn,gn_bcgn,gn_wlyx
+002182	宝武镁业	gn_hwqc,gn_pggn,gn_yjys
+002183	怡 亚 通	gn_bjgn,gn_wlw,gn_jrgg,gn_myyx,gn_shzm,gn_qhgn,gn_gqjl
+002184	海得控制	gn_fd,gn_zndw
+002185	华天科技	gn_hwhs,gn_cmp,gn_tdlz,gn_sgn
+002186	全 聚 德	
+002187	广百股份	
+002188	中天服务	
+002189	中光学	gn_gfgn,gn_yjyj
+002190	成飞集成	gn_dfj,gn_zjtx,gn_gfjg,gn_jght,gn_ldc,gn_cdz
+002191	劲嘉股份	gn_jygn
+002192	融捷股份	gn_lk,gn_xqzy,gn_ldc,gn_skgn
+002193	ST如意	gn_yjyj
+002194	武汉凡谷	gn_hwgn,gn_5Ggn,gn_jmrh,gn_whgh,gn_kdts,gn_yjyj
+002195	岩山科技	gn_gcrj,gn_yjyj,gn_gqjl
+002196	方正电机	gn_zzgn,gn_yjyj
+002197	证通电子	gn_hwhm,gn_dzzf,gn_bcgn,gn_lszm,gn_yjyj
+002198	ST嘉应	gn_yjys
+002199	东晶电子	gn_stbk
+002200	交投生态	gn_jnhb
+002201	九鼎新材	gn_fd,gn_fn,gn_fngn,gn_yhfz,gn_cgjr
+002202	金风科技	gn_fd,gn_hHg,gn_rzrq,gn_pggn,gn_fn,gn_fngn,gn_yjys,gn_sbzc,gn_xny
+002203	海亮股份	gn_fdc,gn_skgn,gn_hsdh,gn_kqzl,gn_tsl,gn_yjys,gn_cgjr
+002204	大连重工	gn_fd,gn_yjyj,gn_cgjr
+002205	国统股份	gn_fd,gn_sljs,gn_yjys
+002206	海 利 得	gn_ldc,gn_skgn
+002207	*ST准油	gn_krb,gn_yqgg,gn_yjys
+002208	合肥城建	gn_wjqy,gn_yjyj
+002209	达 意 隆	gn_znjq,gn_yjyj
+002210	飞马国际	gn_wlw,gn_yqgg
+002211	ST宏达	gn_zSTg
+002212	天融信	gn_hwhm,gn_hdhn,gn_cdz
+002213	大为股份	gn_hwgn,gn_gqjl
+002214	大立科技	gn_gfjg,gn_jght,gn_affw
+002215	诺 普 信	gn_xczx,gn_stny,gn_gqjl
+002216	三全食品	
+002217	ST合力泰	gn_hhsj,gn_cmp
+002218	拓日新能	gn_gtk,gn_HITdc,gn_gfgn,gn_yjyj,gn_gqjl,gn_xny
+002219	新里程	gn_ka,gn_myyy,gn_yjys,gn_sgn,gn_xtzc,gn_gqjl
+002221	东华能源	gn_qny,gn_krb,gn_yyq,gn_gqjl
+002222	福晶科技	gn_hxxa,gn_3Ddy
+002223	鱼跃医疗	gn_sbzc
+002224	三 力 士	gn_gfjg,gn_jmrh,gn_jght,gn_yjys
+002225	濮耐股份	gn_tzh,gn_skgn,gn_gqjl
+002226	江南化工	gn_fd,gn_zjtx,gn_wjqy,gn_gqjl
+002227	*ST特迅	gn_gykc,gn_hdgn,gn_hdgn,gn_hdhn,gn_cdz,gn_yjys,gn_gqjl
+002228	合兴包装	gn_hxxa,gn_yjys
+002229	鸿博股份	gn_hxxa,gn_bcgn,gn_wlyx,gn_lszm,gn_cgjr
+002230	科大讯飞	gn_rzrq,gn_wjqy,gn_affw,gn_zncd,gn_yjys,gn_jjzc,gn_gqjl
+002232	启明信息	gn_hwqc,gn_cxgg,gn_wxdh,gn_tmj,gn_qcdz,gn_yjyj
+002233	塔牌集团	gn_yjys,gn_jnhb
+002234	民和股份	gn_jr
+002235	安妮股份	gn_hxxa,gn_zzgn,gn_bcgn
+002236	大华股份	gn_rzrq,gn_affw,gn_yjys,gn_jjzc,gn_gqjl
+002237	恒邦股份	gn_hjgn,gn_cgjr
+002238	天威视讯	gn_whzx,gn_zzgn
+002239	奥特佳	gn_hwqc,gn_skgn,gn_yjys,gn_yhfz
+002240	盛新锂能	gn_lk,gn_ldc
+002241	歌尔股份	gn_wxej,gn_hwgn,gn_rzrq,gn_pggn,gn_zncd,gn_lszm,gn_yjys,gn_sbzc,gn_bxzc,gn_jjzc,gn_gqjl
+002242	九阳股份	gn_hhsj
+002243	力合科创	
+002244	滨江集团	gn_gtdc,gn_yjys,gn_xtzc
+002245	蔚蓝锂芯	gn_jrgg,gn_lszm
+002246	北化股份	gn_hwfz,gn_gfjg,gn_jmrh,gn_jght,gn_zzgn,gn_jaz
+002247	聚力文化	gn_zzgn
+002248	华东数控	gn_gfgn,gn_hdhn,gn_zzgn,gn_zjqrgn
+002249	大洋电机	gn_qny,gn_zzgn,gn_jnhb
+002250	联化科技	gn_cxy,gn_jrgg,gn_jjzc,gn_gqjl
+002251	步步高	gn_czt,gn_nmgh
+002252	上海莱士	gn_cjxj
+002253	川大智胜	gn_gfjg,gn_jmrh,gn_jght,gn_affw
+002254	泰和新材	gn_gfjg,gn_jmrh,gn_hhsj,gn_jght,gn_txw,gn_jaz,gn_yjys
+002255	海陆重工	gn_gfgn,gn_hdhn,gn_gfcl,gn_wscl,gn_jnhb,gn_xtzc,gn_yhfz,gn_gqjl
+002256	兆新股份	gn_gfgn,gn_hwgn,gn_yjys,gn_jnhb
+002258	利尔化学	gn_yjys
+002259	升达林业	gn_cytq,gn_zzgn,gn_zSTg,gn_yjys
+002261	拓维信息	gn_hwhm,gn_hmgn,gn_hwgn,gn_5Ggn,gn_czt,gn_whzx,gn_zzgn,gn_bcgn,gn_wlyx
+002262	恩华药业	gn_cxy,gn_fzy
+002263	大东南	gn_ldc,gn_stny,gn_xtzc
+002264	新 华 都	gn_hxxa,gn_zzgn,gn_bcgn,gn_smgn,gn_yjyj,gn_gqjl
+002265	建设工业	gn_gfjg,gn_jght,gn_zzgn,gn_zSTg
+002266	浙富控股	gn_hdhn,gn_gqjl
+002267	陕天然气	gn_sgn,gn_sbzc,gn_xtzc
+002268	电科网安	gn_gfjg,gn_jmrh,gn_jght,gn_dzzf,gn_xxaq,gn_hljr,gn_ztss
+002269	美邦服饰	gn_rzrq,gn_jrcg,gn_gqjl
+002270	华明装备	gn_zjtx,gn_gfgn,gn_hhsj,gn_zzgn,gn_znjq,gn_zjqrgn
+002271	东方雨虹	gn_myyx,gn_yjys,gn_gqjl
+002272	川润股份	gn_fd,gn_tzh,gn_yjyj
+002273	水晶光电	gn_gfgn,gn_cmp,gn_pggn,gn_zncd,gn_sbzc,gn_gqjl
+002274	华昌化工	gn_qny,gn_sqrl,gn_yhfz
+002275	桂林三金	gn_ka
+002276	万马股份	gn_gykc,gn_hdgn,gn_hdgn,gn_gfjg,gn_jght,gn_hdhn,gn_cdz,gn_yjys,gn_cgjr
+002277	友阿股份	gn_czt,gn_jrgg,gn_scp,gn_bcgn,gn_myyx,gn_nmgh,gn_jrcg,gn_QFIIzc,gn_cgjr,gn_gqjl
+002278	神开股份	gn_krb,gn_hgzb,gn_yyq
+002279	久其软件	gn_zzgn,gn_gcrj,gn_gqjl
+002281	光迅科技	gn_hwgn,gn_5Ggn,gn_whgh,gn_kdts,gn_gqjl
+002282	博深股份	gn_jjj
+002283	天润工业	
+002284	亚太股份	gn_hwqc,gn_hmgn,gn_qcdz,gn_yjys
+002285	世联行	gn_jrgg,gn_yjys
+002286	保龄宝	gn_myyx
+002287	奇正藏药	gn_cgjr
+002289	宇顺电子	gn_stbk,gn_cmp,gn_pggn
+002290	禾盛新材	gn_gqjl
+002291	遥望科技	
+002292	奥飞娱乐	gn_whzx,gn_ytgn,gn_wlyx
+002293	罗莱生活	gn_gqjl
+002294	信立泰	gn_cxy,gn_fzy,gn_qhgn,gn_yjys,gn_bxzc
+002295	精艺股份	
+002296	辉煌科技	gn_dfj,gn_zjtx,gn_jmrh,gn_yjys
+002297	博云新材	gn_dfj,gn_gfjg,gn_jght,gn_czt,gn_txw,gn_zzgn,gn_smx,gn_gxbj
+002298	中电鑫龙	gn_tzh,gn_wjqy,gn_zzgn,gn_affw,gn_cdz,gn_myyx,gn_gqjl
+002299	圣农发展	gn_jr,gn_spaq,gn_sbzc,gn_qszc
+002300	太阳电缆	gn_gfjg,gn_jmrh,gn_jght,gn_cdgn
+002301	齐心集团	gn_yjyj,gn_QFIIzc,gn_gqjl
+002302	西部建设	
+002303	美盈森	gn_xmgn,gn_gfjg,gn_jmrh,gn_wlw,gn_jght,gn_yjys
+002304	洋河股份	gn_bjgn,gn_rzrq,gn_jjzc
+002305	*ST南置	gn_whgh,gn_yjys,gn_xtzc,gn_gqjl
+002306	ST云网	gn_TOPCon,gn_zmgn,gn_jnhb,gn_gqjl
+002307	北新路桥	
+002309	中利集团	gn_gtk,gn_fd,gn_tzh,gn_HITdc,gn_gfgn,gn_hwgn,gn_gfjg,gn_jmrh,gn_jght,gn_3Ddy,gn_jrcg,gn_cgjr
+002310	东方新能	gn_hwfz,gn_wscl,gn_jjzc,gn_gqjl
+002311	海大集团	gn_zr,gn_sbzc,gn_xtzc,gn_gqjl
+002312	川发龙蟒	gn_zzgn,gn_affw,gn_yjyj,gn_qszc,gn_gqjl
+002313	日海智能	gn_5Ggn,gn_kdts,gn_yjys,gn_gqjl
+002314	南山控股	gn_hgzb
+002315	焦点科技	gn_dzzf,gn_dsgn,gn_cgjr
+002316	亚联发展	gn_5Ggn
+002317	众生药业	gn_cxy,gn_zzgn
+002318	久立特材	gn_hdhn,gn_hgzb,gn_hsdh
+002319	乐通股份	gn_smx
+002320	海峡股份	gn_hnzm,gn_ssgn,gn_zzgn
+002321	华英农业	gn_jr,gn_jrcg,gn_cgjr
+002322	理工能科	gn_zndw,gn_yjys,gn_gqjl
+002323	*ST雅博	gn_zzgn,gn_cgjr
+002324	普利特	gn_hwfz,gn_zjtx,gn_jmrh,gn_gqjl
+002326	永太科技	gn_djy,gn_skgn,gn_cgjr
+002327	富安娜	gn_gqjl
+002328	新朋股份	gn_gfjg,gn_jmrh,gn_skgn,gn_yjyj
+002329	皇氏集团	gn_gtk,gn_TOPCon,gn_zzgn
+002330	得利斯	gn_zr
+002331	皖通科技	gn_gfjg,gn_wjqy,gn_yjys
+002332	仙琚制药	gn_cxy,gn_wss
+002333	罗普斯金	gn_pggn,gn_gqjl
+002334	英威腾	gn_hdgn,gn_hdgn,gn_zjqrgn,gn_gqjl
+002335	科华数据	gn_gfgn,gn_cdz,gn_gqjl
+002337	赛象科技	gn_dfj,gn_zjtx,gn_yjys,gn_gqjl
+002338	奥普光电	gn_zjtx,gn_cxgg,gn_gfjg,gn_jght
+002339	积成电子	gn_gykc,gn_hdgn,gn_hdgn,gn_fd,gn_tzh,gn_gfjg,gn_jmrh,gn_zndw,gn_wlw,gn_jght,gn_3Ddy
+002340	格林美	gn_ndc,gn_gtdc,gn_gfgn,gn_ljfl,gn_xqzy,gn_ldc,gn_smx,gn_tsl,gn_gfcl,gn_xhjj
+002342	巨力索具	gn_bjgn,gn_gfjg,gn_jmrh,gn_xaxq,gn_jght,gn_hgzb,gn_jjj,gn_QFIIzc
+002343	慈文传媒	gn_zzgn
+002344	海宁皮城	gn_jrgg,gn_nmgh,gn_yjys,gn_sbzc
+002345	潮宏基	gn_hjgn,gn_scp,gn_gqjl
+002346	柘中股份	gn_lk
+002347	泰尔股份	gn_wjqy
+002348	高乐股份	gn_3Ddy,gn_ytgn,gn_wlyx,gn_yjys
+002349	精华制药	gn_sbjx,gn_zzgn
+002350	北京科锐	gn_gykc,gn_TOPCon,gn_HITdc,gn_gfjg,gn_jght,gn_gqjl
+002351	漫步者	gn_wxej
+002352	顺丰控股	gn_wjqy,gn_zzgn
+002353	杰瑞股份	gn_krb,gn_hhsj,gn_hgzb,gn_yyq,gn_yqgg,gn_yjys
+002354	天娱数科	gn_wlyx
+002355	兴民智通	gn_hwqc,gn_hhsj,gn_yjys
+002356	鹏飞绿能	gn_zndw
+002357	富临运业	gn_cytq,gn_zzgn,gn_cdz,gn_cgjr
+002358	森源电气	gn_gykc,gn_fd,gn_gfgn,gn_cdz
+002360	ST同德	gn_myyx
+002361	神剑股份	gn_gfjg,gn_jmrh,gn_jght,gn_wjqy,gn_3Ddy,gn_myyx
+002362	汉王科技	gn_cmp,gn_zncd,gn_zSTg
+002363	隆基机械	gn_hwqc,gn_hhsj,gn_cdz,gn_yjys
+002364	中恒电气	gn_gykc,gn_hdgn,gn_hdgn,gn_5Ggn,gn_hdhn,gn_cdz,gn_gqjl
+002365	永安药业	gn_yjyj
+002366	融发核电	gn_hwfz,gn_gfjg,gn_cytq,gn_hdhn,gn_tdlz,gn_jnhb
+002367	康力电梯	gn_xtzc,gn_gqjl
+002368	太极股份	gn_gfjg,gn_jmrh,gn_jght,gn_zzgn,gn_qcdz,gn_gcrj,gn_jnhb,gn_ztss,gn_qszc
+002369	卓翼科技	gn_wxej,gn_hwgn,gn_xmgn,gn_5Ggn
+002370	亚太药业	gn_cxy,gn_CXOgn,gn_CROgn
+002371	北方华创	gn_hwhs,gn_gfgn,gn_byjj
+002372	伟星新材	gn_jzjn,gn_gqjl
+002373	千方科技	gn_gqjl
+002374	中锐股份	gn_hhsj
+002375	亚厦股份	gn_ljfl,gn_3Ddy,gn_yjys,gn_jjzc,gn_gqjl
+002376	新北洋	gn_hdgn,gn_hdgn,gn_hhsj,gn_dyzm
+002377	国创高新	gn_whgh
+002378	章源钨业	gn_xqzy,gn_yjyj
+002379	宏桥控股	gn_hhsj,gn_stbk,gn_jnhb
+002380	科远智慧	gn_tzh,gn_zjtx,gn_znjq,gn_zjqrgn,gn_jnhb
+002381	双箭股份	gn_yjys
+002382	蓝帆医疗	gn_hhsj
+002383	合众思壮	gn_wxdh,gn_zzgn,gn_gqjl
+002384	东山精密	gn_gfgn,gn_hwgn,gn_xmgn,gn_tsl,gn_lszm
+002385	大北农	gn_sbjx,gn_xczx,gn_stny,gn_zr,gn_swyz,gn_jjzc,gn_gqjl
+002386	天原股份	gn_cytq,gn_cgjr
+002387	维信诺	gn_yjyj,gn_gqjl
+002388	新亚制程	gn_cmp
+002389	航天彩虹	gn_gfgn,gn_jmrh,gn_ldc,gn_smx,gn_yjyj,gn_gqjl
+002390	信邦制药	gn_zzgn,gn_cgjr
+002391	长青股份	gn_xczx,gn_cgl,gn_qszc,gn_gqjl
+002392	北京利尔	gn_tzh,gn_skgn,gn_jrcg
+002393	力生制药	gn_hwfz,gn_zjtx,gn_swym
+002394	联发股份	
+002395	双象股份	gn_tygn
+002396	星网锐捷	gn_hxxa,gn_dzzf,gn_kdts
+002397	梦洁股份	gn_czt,gn_cgjr,gn_gqjl
+002398	垒知集团	gn_hxxa,gn_myyx,gn_yjys
+002399	海普瑞	gn_cxy,gn_myzl,gn_gqjl
+002400	省广集团	gn_yjys,gn_QFIIzc
+002401	中远海科	gn_tzh
+002402	和而泰	gn_gfjg,gn_wlw,gn_znjj,gn_lszm
+002403	爱仕达	gn_hdgn,gn_hdgn,gn_tdlz
+002404	嘉欣丝绸	gn_jrgg,gn_smx
+002405	四维图新	gn_hwqc,gn_gfjg,gn_jght,gn_wxdh,gn_zzgn,gn_tsl,gn_qcdz,gn_yjyj
+002406	远东传动	gn_gfjg,gn_jmrh,gn_jght
+002407	多氟多	gn_djy,gn_ldc,gn_yjyj,gn_jnhb,gn_gqjl
+002408	齐翔腾达	gn_hhsj,gn_jaz,gn_jnhb
+002409	雅克科技	gn_jaz
+002410	广联达	gn_yjys
+002412	汉森制药	gn_czt
+002413	雷科防务	gn_bdgn,gn_gfjg,gn_jmrh,gn_jght,gn_drn
+002414	高德红外	gn_gfjg,gn_jmrh,gn_jght,gn_whgh
+002415	海康威视	gn_rzrq,gn_affw,gn_ztss,gn_sbzc,gn_jjzc,gn_gqjl
+002416	爱施德	gn_pggn,gn_bcgn,gn_wlyx,gn_qhgn,gn_gqjl
+002418	康盛股份	gn_skgn,gn_jrgg,gn_yjyj,gn_cgjr
+002419	天虹股份	gn_bcgn,gn_nmgh
+002420	毅昌科技	gn_hwqc
+002421	达实智能	gn_tzh,gn_zzgn,gn_jzjn,gn_yjys,gn_jnhb,gn_gqjl
+002422	科伦药业	gn_cxy,gn_fzy,gn_cytq,gn_rzrq,gn_ka,gn_bxzc,gn_jjzc
+002423	中粮资本	gn_gfjg,gn_jght,gn_stbk,gn_hgzb
+002424	ST百灵	gn_cxy,gn_myyy
+002425	凯撒文化	gn_zzgn
+002426	胜利精密	gn_ldc,gn_cmp,gn_gqjl
+002427	尤夫股份	gn_jmrh,gn_ldc,gn_yjyj
+002428	云南锗业	gn_gfgn,gn_gfjg,gn_jght,gn_xqzy,gn_yjys
+002429	兆驰股份	gn_lszm,gn_gqjl
+002430	杭氧股份	gn_qszc,gn_QFIIzc
+002431	ST棕榈	gn_xaxq,gn_tygn,gn_gqjl
+002432	九安医疗	gn_xmgn,gn_pggn,gn_zncd
+002434	万里扬	gn_gfjg,gn_jght
+002436	兴森科技	gn_hwhs,gn_gfjg,gn_jght,gn_zjqrgn,gn_gqjl
+002437	誉衡药业	gn_cxy,gn_jygn,gn_ka,gn_cgjr
+002438	江苏神通	gn_jmrh,gn_hdhn
+002439	启明星辰	gn_gfjg,gn_jmrh,gn_jght,gn_xxaq
+002440	闰土股份	gn_yjys
+002441	众业达	gn_tsl
+002442	龙星科技	gn_gfgn,gn_smx,gn_jjj,gn_gfcl,gn_yjyj
+002443	金洲管道	gn_smx,gn_yqgg
+002444	巨星科技	gn_yyq,gn_affw,gn_yjys,gn_cgjr
+002445	中南文化	gn_hgzb,gn_QFIIzc
+002446	盛路通信	gn_gfjg,gn_5Ggn,gn_jmrh,gn_jght,gn_zzgn,gn_qcdz
+002448	中原内配	gn_QFIIzc
+002449	国星光电	gn_skgn,gn_lszm
+002451	摩恩电气	gn_fd,gn_gfjg,gn_jght,gn_fn,gn_yjys
+002452	长高电气	gn_czt,gn_zzgn,gn_affw,gn_yjys,gn_gqjl
+002453	华软科技	gn_hmgn
+002454	松芝股份	gn_hwqc
+002455	百川股份	gn_ndc,gn_ldc
+002456	欧菲光	gn_xmgn,gn_cmp,gn_pggn,gn_qcdz,gn_yjys
+002457	青龙管业	gn_xaxq,gn_sljs,gn_myyx,gn_sgn
+002458	益生股份	gn_jr,gn_hhsj,gn_zr
+002459	晶澳科技	gn_HITdc,gn_gfgn,gn_skgn
+002460	赣锋锂业	gn_lk,gn_gtdc,gn_wxej,gn_ldc,gn_tsl,gn_gqjl
+002461	珠江啤酒	
+002462	嘉事堂	
+002463	沪电股份	gn_qcdz
+002465	海格通信	gn_gfjg,gn_jmrh,gn_jght,gn_wxdh,gn_xtzc,gn_qszc
+002466	天齐锂业	gn_lk,gn_gtdc,gn_cytq,gn_ldc,gn_tsl,gn_yjyj
+002467	二六三	gn_yjys,gn_byjj
+002468	申通快递	gn_drn,gn_zzgn,gn_znjj,gn_yjyj,gn_byjj
+002469	三维化学	gn_hhsj,gn_yjys,gn_jnhb,gn_byjj
+002470	金正大	gn_sbjx,gn_hhsj,gn_skgn,gn_stny,gn_byjj
+002471	中超控股	gn_smx,gn_cdgn,gn_yjys,gn_byjj
+002472	双环传动	gn_byjj
+002474	榕基软件	gn_hwfz,gn_hxxa,gn_wlw,gn_affw,gn_gcrj,gn_xxaq,gn_byjj
+002475	立讯精密	gn_wxej,gn_hwgn,gn_pggn,gn_byjj
+002476	新叶股份	gn_hhsj,gn_yyq,gn_byjj
+002478	常宝股份	gn_hdhn,gn_byjj,gn_QFIIzc
+002479	富春环保	gn_gfcl,gn_jnhb,gn_byjj,gn_gqjl,gn_xhjj
+002480	新筑股份	gn_ndc,gn_cytq,gn_byjj
+002481	双塔食品	gn_hhsj,gn_skgn,gn_yjyj,gn_byjj
+002482	广田集团	gn_tygn,gn_yjys,gn_byjj,gn_gqjl
+002483	润邦股份	gn_fd,gn_ljfl,gn_hgzb,gn_wscl,gn_yjys,gn_byjj
+002484	江海股份	gn_tsl,gn_byjj
+002485	ST雪发	gn_hhsj
+002486	嘉麟杰	gn_wlyx
+002487	大金重工	gn_fd,gn_fn,gn_fngn,gn_yjys
+002488	金固股份	gn_gfgn
+002489	浙江永强	
+002490	山东墨龙	gn_hhsj,gn_hHg,gn_hgzb,gn_yyq
+002491	通鼎互联	gn_5Ggn,gn_ldc,gn_kdts,gn_gqjl
+002492	恒基达鑫	gn_zzgn
+002493	荣盛石化	gn_yqgg,gn_yjyj,gn_cgjr
+002494	华斯股份	gn_scp
+002495	佳隆股份	gn_gqjl
+002496	辉丰股份	gn_yjys,gn_cgjr,gn_gqjl
+002497	雅化集团	gn_lk,gn_gfjg,gn_jmrh,gn_cytq,gn_ldc
+002498	汉缆股份	gn_fd,gn_hhsj,gn_dyzm,gn_cdgn,gn_zmq,gn_rhmy
+002500	山西证券	gn_rzrq
+002501	*ST利源	gn_cxgg,gn_gfjg,gn_jght,gn_tmj,gn_pggn,gn_tsl,gn_yjys,gn_qszc
+002506	协鑫集成	gn_gtk,gn_TOPCon,gn_fdc,gn_HITdc,gn_gfgn,gn_xczx
+002507	涪陵榨菜	gn_cytq
+002508	老板电器	
+002510	天汽模	gn_dfj,gn_tsl,gn_mtjzm
+002511	中顺洁柔	gn_ytgn,gn_QFIIzc
+002512	ST达华	gn_hwhm,gn_hmgn,gn_wlw,gn_dzzf,gn_spaq,gn_zncd
+002513	蓝丰生化	gn_stbk
+002514	*ST宝馨	gn_gykc,gn_gtk,gn_hdgn,gn_hdgn,gn_TOPCon,gn_tzh,gn_yjyj
+002515	金字火腿	gn_cxy
+002516	旷达科技	gn_gfgn
+002517	恺英网络	gn_hxxa,gn_yjyj
+002518	科士达	gn_gfgn,gn_cdz,gn_gqjl
+002519	银河电子	gn_gykc,gn_hdgn,gn_hdgn,gn_gfjg,gn_jmrh,gn_jght,gn_cdz,gn_gqjl
+002520	日发精机	gn_gfjg,gn_jmrh,gn_jght,gn_smgn,gn_znjq,gn_zjqrgn,gn_yjyj
+002521	齐峰新材	gn_hhsj,gn_gqjl
+002522	浙江众成	gn_zjtx,gn_jrgg
+002523	天桥起重	gn_fd,gn_czt,gn_yjys
+002524	光正眼科	
+002526	山东矿机	gn_hhsj,gn_3Ddy,gn_yjyj,gn_cgjr
+002527	新时达	gn_zzgn,gn_znjq,gn_zjqrgn,gn_gqjl
+002528	*ST英飞	gn_jmrh,gn_affw,gn_gqjl
+002529	海源复材	gn_hxxa,gn_3Ddy,gn_yjyj,gn_jnhb
+002530	金财互联	gn_dfj,gn_zzgn
+002531	天顺风能	gn_fd,gn_fn,gn_fngn
+002532	天山铝业	gn_sljs
+002533	金杯电工	gn_fd,gn_czt,gn_cdz
+002534	西子洁能	gn_gtk,gn_fdc,gn_tzh,gn_hdhn
+002535	林州重机	gn_dfj,gn_yyq,gn_affw,gn_gqjl
+002536	飞龙股份	
+002537	海联金汇	gn_hwqc,gn_hhsj,gn_dzzf,gn_zzgn,gn_dyzm,gn_zmq,gn_rhmy,gn_gqjl
+002538	ST司特	gn_wjqy
+002539	云图控股	gn_lk,gn_cytq,gn_stny
+002540	亚太科技	gn_dfj,gn_3Ddy,gn_hsdh,gn_tsl
+002541	鸿路钢构	gn_wjqy,gn_gqjl
+002542	*ST中岩	gn_gfjg,gn_xaxq,gn_jght
+002543	万和电气	
+002544	普天科技	gn_gfjg,gn_5Ggn,gn_jght,gn_zzgn
+002545	东方铁塔	gn_fd,gn_gfgn,gn_hhsj,gn_skgn,gn_3Ddy,gn_zzgn,gn_dyzm,gn_zmq,gn_rhmy,gn_cgjr
+002546	新联电子	
+002547	*ST春兴	gn_hwgn,gn_gfjg,gn_jght,gn_tsl,gn_yjys
+002548	金新农	gn_zzgn,gn_zr,gn_yjyj,gn_gqjl
+002549	凯美特气	gn_tzh,gn_zjtx,gn_tjy,gn_czt,gn_kqzl,gn_yjys,gn_xtzc
+002550	千红制药	gn_cxy,gn_myyy
+002551	尚荣医疗	
+002552	宝鼎科技	gn_fd,gn_jmrh,gn_jrgg,gn_yjyj
+002553	南方精工	gn_dfj,gn_zjtx
+002554	惠博普	gn_tzh,gn_krb,gn_yyq,gn_yjys
+002555	三七互娱	gn_wjqy,gn_wlyx,gn_yjyj
+002556	辉隆股份	gn_xczx,gn_wjqy,gn_tdlz
+002557	洽洽食品	gn_wjqy
+002558	巨人网络	gn_hwhm,gn_hmgn,gn_cytq,gn_zzgn,gn_yjyj
+002559	亚威股份	gn_znjq,gn_zjqrgn
+002560	通达股份	gn_dfj,gn_zjtx,gn_gfjg,gn_jmrh,gn_jght,gn_jrgg
+002561	徐家汇	gn_nmgh
+002562	兄弟科技	gn_wss,gn_yjyj
+002563	森马服饰	
+002564	天沃科技	gn_fd,gn_tzh,gn_gfgn,gn_gfjg,gn_jmrh,gn_jght,gn_hdhn
+002565	顺灏股份	gn_yjys
+002566	益盛药业	gn_cxgg,gn_tmj
+002567	唐人神	gn_jr,gn_czt,gn_zr,gn_myyx,gn_cgjr,gn_gqjl
+002568	百润股份	gn_yjyj
+002569	*ST步森	
+002570	贝因美	gn_ytgn,gn_yjys,gn_sbzc
+002571	德力股份	gn_wjqy,gn_ytgn,gn_yjys
+002572	索菲亚	gn_qszc,gn_gqjl
+002573	清新环境	gn_tzh,gn_kqzl,gn_wscl,gn_yjys,gn_jnhb,gn_xtzc
+002574	明牌珠宝	gn_hjgn,gn_scp
+002575	群兴玩具	gn_jrgg,gn_ytgn
+002576	通达动力	gn_fd,gn_zjtx,gn_jght,gn_3Ddy,gn_fn,gn_yjyj
+002577	雷柏科技	gn_wxej,gn_znjq,gn_wlyx
+002578	闽发铝业	gn_hxxa
+002579	中京电子	gn_hwgn,gn_zncd
+002580	圣阳股份	gn_ndc,gn_gfgn,gn_hhsj,gn_ldc,gn_gqjl
+002581	*ST未名	gn_cxy,gn_hhsj
+002582	好想你	gn_cgjr
+002583	海能达	gn_gfjg,gn_jght,gn_affw,gn_yjys,gn_gqjl
+002584	西陇科学	gn_jygn
+002585	双星新材	
+002586	围海股份	gn_sljs
+002587	奥拓电子	gn_zjtx,gn_tygn,gn_gqjl
+002588	史丹利	gn_xczx,gn_hhsj,gn_stny
+002589	瑞康医药	gn_hhsj
+002590	万安科技	gn_gfjg,gn_jght
+002591	恒大高新	gn_ljfl,gn_jnhb,gn_gqjl
+002592	ST八菱	gn_zjtx
+002593	日上集团	gn_hxxa
+002594	比亚迪	gn_lk,gn_hHg,gn_ldc,gn_pggn,gn_tsl,gn_yjys
+002595	豪迈科技	gn_fd,gn_hhsj,gn_tsl,gn_zjqrgn,gn_yjys,gn_xtzc,gn_QFIIzc
+002596	海南瑞泽	gn_ljfl,gn_hnzm,gn_ssgn,gn_gqjl
+002597	金禾实业	gn_wjqy
+002598	ST章鼓	gn_ndc,gn_gtdc,gn_hhsj
+002599	盛通股份	gn_hwhm
+002600	领益智造	gn_xmgn,gn_jrgg,gn_yjyj
+002601	龙佰集团	gn_fdc,gn_yjyj,gn_gqjl
+002602	世纪华通	gn_zzgn,gn_wlyx
+002603	以岭药业	gn_cxy,gn_jygn,gn_gqjl
+002605	姚记科技	gn_myzl,gn_zzgn,gn_bcgn,gn_wlyx
+002606	大连电瓷	
+002607	中公教育	gn_wjqy,gn_cgjr
+002608	江苏国信	gn_gtdc,gn_stbk,gn_hgzb,gn_zzgn,gn_yjys
+002609	捷顺科技	gn_dzzf,gn_affw,gn_gqjl
+002611	东方精工	gn_gfjg,gn_jmrh,gn_jnhb,gn_gqjl
+002612	朗姿股份	gn_myyx,gn_QFIIzc
+002613	北玻股份	gn_tzh,gn_HITdc,gn_gfgn,gn_jnhb
+002614	奥佳华	gn_hxxa,gn_yjys
+002615	哈尔斯	gn_jrgg,gn_tygn,gn_yjys
+002616	长青集团	gn_xaxq,gn_gfcl,gn_jnhb,gn_xhjj
+002617	露笑科技	gn_gfgn,gn_ldc,gn_zzgn,gn_yjys,gn_byjj
+002620	*ST瑞和	gn_gfgn
+002622	皓宸医疗	gn_cxgg,gn_tmj,gn_myyx
+002623	亚玛顿	gn_gfgn,gn_yjyj
+002624	完美世界	gn_jrgg,gn_zzgn
+002625	光启技术	gn_gfjg
+002626	金达威	gn_hxxa,gn_wss
+002627	三峡旅游	
+002628	成都路桥	gn_cytq,gn_yjys
+002629	仁智股份	gn_cytq,gn_zzgn,gn_yqgg
+002630	*ST华西	gn_tzh,gn_cytq,gn_smx,gn_szql,gn_jnhb,gn_xhjj
+002631	德尔未来	gn_hwfz,gn_ldc,gn_zzgn,gn_smx
+002632	道明光学	gn_ldc,gn_cdz,gn_yjyj
+002633	申科股份	gn_zmgn
+002634	*ST棒杰	gn_jrgg
+002635	安洁科技	gn_wxej,gn_hwgn,gn_xmgn,gn_pggn,gn_tsl,gn_qcdz
+002636	金安国纪	
+002637	赞宇科技	gn_spaq
+002638	勤上股份	gn_lszm
+002639	雪人集团	gn_tzh,gn_qny,gn_hxxa
+002640	跨境通	gn_myyx
+002641	公元股份	gn_gfgn
+002642	荣联科技	gn_tzh,gn_wlw,gn_jygn,gn_jycx
+002643	万润股份	gn_gtk,gn_hhsj
+002644	佛慈制药	gn_szql,gn_sgn
+002645	华宏科技	gn_ljfl,gn_zzgn,gn_gfcl,gn_jnhb,gn_xhjj
+002646	天佑德酒	gn_bjgn
+002647	仁东控股	
+002648	卫星化学	
+002649	博彦科技	gn_yjys,gn_szql,gn_byjj
+002650	ST加加	gn_czt
+002651	利君股份	gn_dfj,gn_gfjg,gn_jmrh,gn_cytq,gn_jght
+002652	扬子新材	gn_jzjn,gn_tygn
+002653	海思科	gn_cxy,gn_jrgg
+002654	万润科技	gn_zzgn,gn_lszm,gn_gqjl
+002655	共达电声	gn_wxej,gn_xmgn,gn_hhsj,gn_pggn,gn_zzgn,gn_zncd
+002656	摩登大道	
+002657	中科金财	gn_gcrj
+002658	雪迪龙	gn_tzh,gn_tjy,gn_kqzl,gn_byjj
+002659	凯文教育	gn_yjyj
+002660	茂硕电源	gn_gfgn,gn_cdz,gn_lszm,gn_gqjl
+002661	克明食品	gn_czt,gn_myyx,gn_szql,gn_cgjr
+002662	峰璟股份	
+002663	普邦股份	gn_gfcl,gn_yjys,gn_byjj,gn_gqjl
+002664	信质集团	gn_tsl,gn_qcdz,gn_szql,gn_QFIIzc
+002666	德联集团	
+002667	*ST威领	gn_lk
+002668	TCL智家	
+002669	康达新材	gn_fd,gn_gfgn,gn_gfjg,gn_jght,gn_fn
+002670	国盛证券	
+002671	龙泉股份	gn_fd,gn_hhsj,gn_szql
+002672	东江环保	gn_tzh,gn_ljfl,gn_hHg,gn_gfcl,gn_wscl,gn_jnhb,gn_xhjj
+002673	西部证券	gn_sgn
+002674	兴业科技	gn_hwqc,gn_hxxa,gn_cgjr,gn_gqjl
+002675	东诚药业	gn_cxy,gn_zjtx,gn_hhsj,gn_zzgn
+002676	顺威股份	
+002677	浙江美大	
+002678	珠江钢琴	
+002679	福建金森	gn_tzh,gn_tjy,gn_hxxa,gn_yjyj
+002681	奋达科技	gn_wxej,gn_xmgn,gn_zncd,gn_szql
+002682	龙洲股份	gn_hxxa,gn_zzgn
+002683	广东宏大	gn_jmrh,gn_yjys
+002685	华东重机	
+002686	亿利达	gn_gykc,gn_zjtx,gn_zzgn
+002687	乔治白	
+002688	金河生物	gn_wscl
+002689	ST远智	gn_fd,gn_fn
+002690	美亚光电	gn_3Ddy,gn_ka
+002691	*ST冀凯	gn_xaxq,gn_jjj
+002692	远程股份	
+002693	双成药业	gn_fzy,gn_hnzm
+002694	*ST顾地	
+002695	煌上煌	gn_szql,gn_byjj,gn_gqjl
+002696	百洋股份	gn_scp1,gn_sygg,gn_yjyj,gn_byjj
+002697	红旗连锁	gn_cytq,gn_bcgn,gn_nmgh,gn_byjj
+002698	博实股份	gn_3Ddy,gn_znjq,gn_zjqrgn,gn_byjj
+002700	万憬能源	gn_yjys,gn_szql,gn_byjj
+002701	奥瑞金	gn_jmrh,gn_tygn,gn_yjys
+002702	海欣食品	gn_hxxa
+002703	浙江世宝	gn_hHg
+002705	新宝股份	
+002706	良信股份	gn_hwgn,gn_cdz
+002707	众信旅游	gn_zzgn
+002708	光洋股份	
+002709	天赐材料	gn_djy,gn_gtdc,gn_ldc
+002712	思美传媒	
+002713	东易日盛	
+002714	牧原股份	gn_zr
+002715	登云股份	
+002716	湖南白银	gn_hjgn
+002717	*ST岭南	
+002718	友邦吊顶	
+002719	ST麦趣	
+002721	金一文化	gn_hjgn,gn_scp
+002722	物产金轮	gn_zzgn
+002723	小崧股份	gn_ldc
+002724	海洋王	gn_gfjg,gn_jght
+002725	跃岭股份	
+002726	ST龙大	gn_zr
+002727	一心堂	
+002728	特一药业	gn_zzgn
+002729	好利科技	
+002730	电光科技	gn_3Ddy
+002732	燕塘乳业	
+002733	雄韬股份	gn_gtdc,gn_qny,gn_ldc
+002734	利民股份	
+002735	王子新材	
+002736	国信证券	
+002737	葵花药业	
+002738	中矿资源	gn_djy,gn_lk
+002739	儒意电影	
+002741	光华科技	
+002742	冀衡医药	
+002743	ST富煌	
+002745	木林森	
+002746	仙坛股份	gn_jr
+002747	埃斯顿	gn_zjtx,gn_gfjg
+002748	世龙实业	
+002749	国光股份	
+002752	昇兴股份	
+002753	永东股份	
+002755	奥赛康	gn_cxy
+002756	永兴材料	gn_lk
+002757	南兴股份	gn_zjtx
+002758	浙农股份	
+002759	ST天际	gn_djy,gn_ldc,gn_zzgn
+002760	凤形股份	
+002761	浙江建投	
+002762	金发拉比	
+002763	汇洁股份	
+002765	蓝黛科技	gn_hwqc,gn_gfjg
+002766	索菱股份	
+002767	先锋电子	
+002768	国恩股份	gn_xmgn
+002769	普路通	gn_xmgn
+002771	真视通	gn_gfjg,gn_jmrh,gn_zzgn
+002772	众兴菌业	
+002773	康弘药业	gn_cxy
+002774	快意电梯	
+002775	文科股份	
+002777	久远银海	gn_jmrh
+002778	中晟高科	
+002779	中坚科技	gn_xczx
+002780	三夫户外	gn_tygn
+002782	可立克	
+002783	凯龙股份	gn_qny,gn_gfjg
+002785	万里石	gn_lk
+002786	银宝山新	gn_hwqc
+002787	华源控股	
+002788	鹭燕医药	
+002789	*ST建艺	
+002790	瑞尔特	
+002791	坚朗五金	
+002792	通宇通讯	gn_hwqc,gn_hwgn
+002793	罗欣药业	gn_cxy
+002795	永和智控	
+002796	世嘉科技	
+002797	第一创业	
+002798	帝欧水华	
+002799	环球印务	
+002800	天顺股份	
+002801	微光股份	
+002802	洪汇新材	gn_fd
+002803	吉宏股份	gn_zjtx
+002805	丰元股份	
+002806	华锋股份	gn_gykc
+002807	江阴银行	
+002809	红墙股份	gn_zjtx
+002810	山东赫达	gn_zjtx
+002811	郑中设计	
+002812	恩捷股份	gn_zjtx
+002813	路畅科技	gn_bdgn
+002815	崇达技术	
+002816	*ST和科	gn_wscl
+002817	黄山胶囊	gn_zjtx
+002818	富森美	
+002819	东方中科	gn_hwhs
+002820	桂发祥	
+002821	凯莱英	gn_cxy,gn_CXOgn,gn_CROgn
+002822	ST中装	gn_fd
+002823	凯中精密	
+002824	和胜股份	
+002825	纳尔股份	
+002826	易明医药	
+002827	高争民爆	
+002828	贝肯能源	
+002829	星网宇达	gn_bdgn,gn_gfjg,gn_jmrh
+002830	名雕股份	
+002831	裕同科技	gn_xmgn
+002832	比音勒芬	
+002833	弘亚数控	gn_zjtx
+002835	同为股份	
+002836	新宏泽	
+002837	英维克	gn_gfjg
+002838	道恩股份	gn_zjtx
+002839	张家港行	
+002840	华统股份	gn_jr,gn_tzh
+002841	视源股份	
+002842	翔鹭钨业	
+002843	泰嘉股份	
+002845	同兴达	gn_hwgn
+002846	英联股份	
+002847	盐津铺子	
+002848	高斯贝尔	
+002849	威星智能	gn_zjtx
+002850	科达利	
+002851	麦格米特	
+002852	道道全	
+002853	皮阿诺	
+002855	捷荣技术	gn_wxej
+002856	*ST美芝	
+002857	三晖电气	
+002858	力盛体育	
+002859	洁美科技	
+002860	星帅尔	gn_TOPCon,gn_HITdc
+002861	瀛通通讯	gn_wxej,gn_xmgn
+002862	实丰文化	
+002863	今飞凯达	
+002864	盘龙药业	
+002865	钧达股份	gn_TOPCon,gn_hnzm
+002866	传艺科技	gn_zjtx
+002867	周大生	
+002868	绿康生化	
+002869	金溢科技	gn_hwhm,gn_zjtx
+002870	香山股份	gn_hwqc,gn_gykc
+002871	伟隆股份	gn_gfjg
+002872	天圣制药	
+002873	新天药业	gn_cxy
+002875	安奈儿	
+002876	三利谱	gn_zjtx
+002877	智能自控	gn_zjtx
+002878	元隆雅图	gn_hwgn
+002879	长缆科技	
+002880	卫光生物	
+002881	美格智能	gn_hwhs,gn_5Ggn
+002882	金龙羽	gn_gtdc
+002883	*ST中设	
+002884	凌霄泵业	
+002885	京泉华	gn_hwqc,gn_gfgn,gn_hwgn
+002886	沃特股份	gn_hwqc
+002887	绿茵生态	gn_tzh
+002888	惠威科技	gn_wxej
+002889	东方嘉盛	gn_hwgn
+002890	弘宇股份	gn_zjtx
+002891	中宠股份	gn_jr
+002892	科力尔	gn_hwqc,gn_zjtx
+002893	京能热力	gn_tzh
+002895	川恒股份	gn_lk
+002896	中大力德	
+002897	意华股份	gn_hwqc,gn_hwgn
+002899	英派斯	
+002900	哈三联	gn_cxy
+002901	大博医疗	
+002902	铭普光磁	gn_hwqc,gn_hwhs
+002903	宇环数控	gn_zjtx,gn_xmgn
+002905	金逸影视	
+002906	华阳集团	gn_hwqc,gn_bdgn
+002907	华森制药	gn_cxy
+002908	德生科技	gn_hwhm
+002909	集泰股份	gn_tzh
+002910	庄园牧场	
+002911	佛燃能源	
+002912	中新赛克	gn_zjtx
+002913	奥士康	gn_xmgn
+002915	中欣氟材	
+002916	深南电路	gn_hwgn
+002917	金奥博	gn_gfjg
+002918	蒙娜丽莎	
+002919	名臣健康	
+002920	德赛西威	gn_hwqc,gn_bdgn
+002921	联诚精密	gn_gfgn
+002922	伊戈尔	gn_gykc,gn_gfgn,gn_hwgn
+002923	润都股份	gn_cxy
+002925	盈趣科技	gn_hwqc
+002926	华西证券	
+002927	泰永长征	gn_gykc,gn_zjtx,gn_hwgn
+002928	华夏航空	
+002929	润建股份	
+002930	宏川智慧	
+002931	锋龙股份	
+002932	*ST明德	gn_zjtx
+002933	新兴装备	
+002935	天奥电子	
+002936	郑州银行	
+002937	兴瑞科技	
+002938	鹏鼎控股	gn_wxej,gn_hwgn
+002939	长城证券	
+002940	昂利康	
+002941	新疆交建	
+002942	新农股份	
+002943	宇晶股份	
+002945	华林证券	
+002946	新乳业	
+002947	恒铭达	gn_wxej
+002948	青岛银行	
+002949	华阳国际	
+002950	奥美医疗	
+002951	金时科技	
+002952	亚世光电	
+002953	日丰股份	gn_gykc,gn_fd
+002955	鸿合科技	
+002956	西麦食品	
+002957	科瑞技术	
+002958	青农商行	
+002959	小熊电器	
+002960	青鸟智控	
+002961	瑞达期货	
+002962	五方光电	
+002963	豪尔赛	
+002965	祥鑫科技	gn_hwqc
+002966	苏州银行	
+002967	广电计量	gn_hwhs
+002968	新大正	
+002969	嘉美包装	
+002970	锐明技术	gn_zjtx
+002971	和远气体	
+002972	科安达	gn_zjtx
+002973	侨银股份	
+002975	博杰股份	
+002976	瑞玛精密	gn_hwqc
+002977	*ST天箭	
+002978	安宁股份	gn_fdc
+002979	雷赛智能	gn_zjtx
+002980	华盛昌	
+002981	朝阳科技	
+002982	湘佳股份	gn_jr
+002983	芯瑞达	gn_zjtx
+002984	森麒麟	gn_dfj
+002985	北摩高科	gn_dfj
+002986	宇新股份	
+002987	京北方	
+002988	豪美新材	
+002989	中天精装	
+002990	盛视科技	
+002991	甘源食品	
+002992	宝明科技	
+002993	奥海科技	gn_zjtx
+002995	天地在线	
+002996	顺博合金	gn_zjtx
+002997	瑞鹄模具	gn_hwqc,gn_zjtx
+002998	优彩资源	
+002999	天禾股份	
+003000	劲仔食品	
+003001	中岩大地	
+003002	壶化股份	
+003003	天元股份	
+003004	声迅股份	
+003005	竞业达	
+003006	百亚股份	
+003007	直真科技	
+003008	开普检测	gn_hdgn,gn_hdgn
+003009	中天火箭	gn_zjtx
+003010	若羽臣	
+003011	海象新材	
+003012	东鹏控股	
+003013	地铁设计	
+003015	日久光电	
+003016	欣贺股份	
+003017	大洋生物	
+003018	金富科技	
+003019	宸展光电	
+003020	立方制药	gn_cxy
+003021	兆威机电	gn_hwqc
+003022	联泓新科	
+003023	彩虹集团	
+003025	思进智能	gn_zjtx
+003026	中晶科技	gn_zjtx
+003027	同兴科技	gn_tzh
+003028	振邦智能	
+003029	吉大正元	gn_hwqc,gn_hwhm,gn_zjtx
+003030	祖名股份	
+003031	中瓷电子	
+003032	传智教育	gn_hwhm,gn_hmgn
+003033	征和工业	gn_zjtx
+003035	南网能源	gn_fd,gn_tzh
+003036	泰坦股份	
+003037	三和管桩	
+003038	鑫铂股份	gn_zjtx
+003039	顺控发展	
+003040	楚天龙	
+003041	真爱美家	
+003042	中农联合	
+003043	华亚智能	
+003816	中国广核	gn_hwfz
+300001	特锐德	gn_gykc,gn_gfgn,gn_zndw,gn_cdz,gn_dyzm,gn_zmq,gn_rhmy
+300002	神州泰岳	gn_wlyx,gn_gqjl
+300003	乐普医疗	gn_fzy,gn_jygn,gn_QFIIzc
+300004	南风股份	gn_hdhn,gn_3Ddy,gn_fn,gn_gqjl
+300005	探路者	gn_tygn,gn_yjys,gn_sbzc,gn_QFIIzc,gn_gqjl
+300006	莱美药业	gn_cytq,gn_ka,gn_cjxj
+300007	汉威科技	gn_tzh,gn_zjtx,gn_wlw,gn_kqzl,gn_wscl,gn_jnhb,gn_gqjl
+300008	天海防务	gn_zjtx,gn_gfjg,gn_jmrh,gn_jght,gn_hgzb,gn_yjyj,gn_gqjl
+300009	安科生物	gn_cxy,gn_myzl,gn_wjqy,gn_swym,gn_zzgn,gn_jygn,gn_ka,gn_gqjl
+300010	ST豆神	gn_gfjg,gn_jght,gn_xxaq,gn_gqjl
+300011	鼎汉技术	gn_gykc,gn_sbjx,gn_yjys,gn_gqjl
+300012	华测检测	gn_tzh,gn_CXOgn,gn_CROgn,gn_tjy,gn_spaq,gn_kqzl,gn_jygn,gn_jnhb,gn_gqjl
+300013	新宁物流	gn_wxdh,gn_gqjl
+300014	亿纬锂能	gn_lk,gn_wxej,gn_zndw,gn_wlw,gn_ldc,gn_tsl,gn_yjys,gn_gqjl
+300015	爱尔眼科	gn_czt,gn_myyy,gn_gqjl
+300016	北陆药业	gn_cxy,gn_zjtx,gn_myzl,gn_jygn
+300017	网宿科技	gn_dsgn,gn_xxaq,gn_yjys,gn_gqjl
+300018	中元股份	gn_zndw,gn_whgh,gn_wxdh,gn_zzgn
+300019	硅宝科技	gn_cytq
+300020	ST银江	gn_spaq,gn_affw,gn_yjys,gn_gqjl
+300021	大禹节水	gn_xczx,gn_sljs,gn_tdlz,gn_sgn,gn_cgjr
+300022	吉峰科技	gn_xczx,gn_cytq,gn_yjyj
+300024	机器人	gn_hdgn,gn_hdgn,gn_zjtx,gn_cxgg,gn_gfjg,gn_jght,gn_3Ddy,gn_znjq,gn_zjqrgn
+300025	华星创业	gn_5Ggn,gn_yjyj,gn_gqjl
+300026	红日药业	gn_cxy,gn_zzgn,gn_yjys
+300027	ST华谊	gn_whzx,gn_wlyx,gn_yjys,gn_gqjl
+300030	阳普医疗	gn_myzl,gn_jygn
+300031	宝通科技	gn_gqjl
+300032	金龙机电	gn_xmgn,gn_cmp,gn_qcdz,gn_qszc,gn_QFIIzc
+300033	同花顺	gn_bcgn,gn_hljr
+300034	钢研高纳	gn_dfj,gn_gfjg,gn_jght,gn_jjj,gn_sbzc
+300035	中科电气	gn_zjtx,gn_ldc,gn_czt,gn_txw,gn_smx,gn_yjys
+300036	超图软件	gn_hwhm,gn_hmgn,gn_wxdh,gn_gcrj
+300037	新宙邦	gn_djy,gn_ldc,gn_tsl,gn_qhgn
+300039	上海凯宝	
+300040	九洲集团	gn_fd,gn_tzh,gn_gfgn,gn_cdz
+300041	回天新材	gn_hwqc,gn_dfj
+300042	朗科科技	
+300043	星辉娱乐	gn_3Ddy,gn_zzgn,gn_tygn,gn_ytgn,gn_wlyx,gn_gqjl
+300044	*ST赛为	gn_zndw,gn_zzgn,gn_znjq,gn_gqjl
+300045	华力创通	gn_dfj,gn_gfjg,gn_jmrh,gn_jght,gn_wxdh,gn_yjyj,gn_gqjl
+300046	台基股份	gn_gfjg,gn_jght
+300047	天源迪科	gn_hwhm,gn_5Ggn,gn_yjyj,gn_gqjl
+300048	合康新能	
+300049	福瑞医科	gn_cxy,gn_myyy,gn_yjyj
+300050	世纪鼎利	gn_hwhs,gn_5Ggn,gn_wlw,gn_yjyj
+300051	琏升科技	gn_bdgn,gn_hxxa,gn_gqjl
+300052	中青宝	gn_whzx,gn_bcgn,gn_wlyx,gn_yjys,gn_gqjl
+300053	航宇微	gn_zjtx,gn_gfjg,gn_jght,gn_wxdh,gn_affw,gn_wlyx
+300054	鼎龙股份	gn_whgh,gn_xtzc,gn_gqjl
+300055	万邦达	gn_wscl,gn_yjys,gn_jnhb
+300056	中创环保	gn_gtk,gn_hxxa,gn_kqzl,gn_yjys,gn_jnhb
+300057	万顺新材	
+300058	蓝色光标	gn_gqjl
+300059	东方财富	gn_zzgn,gn_bcgn,gn_hljr,gn_cgjr,gn_gqjl
+300061	旗天科技	gn_zncd,gn_yjys
+300062	中能电气	gn_gykc,gn_gfgn,gn_zndw,gn_hxxa,gn_zzgn,gn_cdz,gn_gqjl
+300063	天龙集团	gn_yjyj
+300065	海兰信	gn_zjtx,gn_gfjg,gn_jmrh,gn_jght,gn_hgzb
+300066	三川智慧	gn_wlw,gn_gqjl
+300067	安诺其	gn_wscl,gn_yjys
+300068	ST南都	gn_gtdc,gn_5Ggn,gn_ldc,gn_smx,gn_tsl,gn_gqjl
+300069	金利华电	gn_yjys
+300070	碧水源	gn_rzrq,gn_hsdh,gn_wscl,gn_jnhb,gn_jjzc,gn_gqjl
+300071	福石控股	gn_yjys
+300072	海新能科	gn_kqzl,gn_jnhb
+300073	当升科技	gn_gtdc,gn_ldc,gn_smx,gn_zSTg,gn_gqjl
+300074	华平股份	
+300075	数字政通	gn_xaxq,gn_wxdh,gn_affw,gn_gqjl
+300076	*ST宁视	gn_zjtx,gn_znjq,gn_zjqrgn
+300077	国民技术	gn_5Ggn,gn_wlw,gn_dzzf,gn_yjyj
+300078	思创智联	gn_wlw,gn_affw
+300079	数码视讯	gn_hwhs,gn_jrgg,gn_kdts,gn_qszc,gn_gqjl
+300080	易成新能	gn_fdc,gn_HITdc,gn_gfgn,gn_ldc,gn_yjys
+300081	ST恒信	gn_5Ggn,gn_zzgn
+300082	奥克股份	gn_djy,gn_gfgn,gn_ldc,gn_wscl
+300083	创世纪	gn_xmgn,gn_cmp,gn_yjys,gn_gqjl
+300084	海默科技	gn_gfjg,gn_krb,gn_jght,gn_hdhn,gn_hgzb,gn_yyq,gn_yjys,gn_sgn
+300085	银之杰	gn_tzh,gn_yjyj,gn_gqjl
+300086	康芝药业	gn_fzy,gn_hnzm,gn_ytgn,gn_yjys,gn_gqjl
+300087	ST荃银	gn_xczx,gn_wjqy,gn_stny,gn_swyz
+300088	长信科技	gn_xmgn,gn_cmp,gn_wjqy,gn_tsl,gn_yjys,gn_qszc
+300091	*ST金灵	gn_qny,gn_jmrh
+300092	科新机电	gn_gfjg,gn_cytq,gn_jght,gn_hdhn
+300093	金刚光伏	gn_gtk,gn_HITdc,gn_gfgn,gn_affw
+300094	国联水产	gn_scp1,gn_sygg,gn_swyz,gn_gqjl
+300095	华伍股份	gn_fd,gn_gfgn,gn_gfjg,gn_jght,gn_txw,gn_fn,gn_gqjl
+300096	易联众	gn_hxxa,gn_wlw,gn_dzzf,gn_yjyj
+300097	智云股份	gn_zzgn,gn_znjq,gn_zjqrgn,gn_yjys,gn_gqjl
+300098	高新兴	gn_zzgn,gn_affw,gn_gqjl
+300099	尤洛卡	gn_gfjg,gn_jmrh,gn_hhsj,gn_jght,gn_zzgn
+300100	双林股份	gn_hwqc
+300101	振芯科技	gn_zjtx,gn_gfjg,gn_jmrh,gn_cytq,gn_jght,gn_wxdh,gn_affw
+300102	乾照光电	gn_gfgn,gn_hxxa,gn_wxdh,gn_lszm,gn_jnhb
+300103	达刚控股	gn_jmrh,gn_yjys,gn_sgn
+300105	龙源技术	gn_fd,gn_tzh,gn_hhsj,gn_kqzl,gn_yjyj,gn_jnhb
+300106	西部牧业	gn_stny,gn_ytgn,gn_swyz
+300107	建新股份	gn_xaxq,gn_jjj,gn_gqjl
+300109	新开源	gn_cxy,gn_jygn
+300110	华仁药业	gn_hhsj,gn_dyzm,gn_zmq,gn_rhmy,gn_gqjl
+300111	向日葵	gn_gfgn,gn_cdz,gn_znjq,gn_zjqrgn
+300112	万讯自控	gn_zjtx,gn_zjqrgn
+300113	顺网科技	gn_wlyx
+300115	长盈精密	gn_wxej,gn_xmgn,gn_pggn,gn_byjj,gn_QFIIzc
+300118	东方日升	gn_gtk,gn_TOPCon,gn_HITdc,gn_gfgn,gn_yjys,gn_byjj
+300119	瑞普生物	gn_byjj,gn_cgjr,gn_gqjl
+300120	经纬辉开	gn_fd,gn_byjj,gn_gqjl
+300121	阳谷华泰	gn_hhsj,gn_yjys,gn_byjj,gn_gqjl
+300122	智飞生物	gn_cxy,gn_cytq,gn_swym,gn_ka,gn_byjj,gn_xtzc,gn_qszc,gn_gqjl
+300123	ST亚光	gn_gfjg,gn_jmrh,gn_czt,gn_scp,gn_byjj,gn_gqjl
+300124	汇川技术	gn_hdgn,gn_hdgn,gn_zjqrgn,gn_yjys,gn_jnhb,gn_byjj,gn_gqjl
+300125	聆达股份	gn_TOPCon,gn_gfgn,gn_jnhb
+300126	锐奇股份	gn_gqjl
+300127	银河磁体	gn_cytq
+300128	锦富技术	gn_gfgn,gn_pggn,gn_smx,gn_gqjl
+300129	泰胜风能	gn_fd,gn_zjtx,gn_fn,gn_fngn
+300130	新国都	gn_dzzf
+300131	英唐智控	gn_wlw,gn_zzgn,gn_znjj,gn_znjq,gn_gqjl
+300132	诺斯贝尔	gn_hxxa
+300133	华策影视	gn_gqjl
+300134	大富科技	gn_hwgn,gn_5Ggn,gn_wlw,gn_smx,gn_tsl
+300135	宝利国际	gn_yqgg
+300136	信维通信	gn_wxej,gn_hwgn,gn_pggn,gn_zzgn,gn_gqjl
+300137	先河环保	gn_tzh,gn_xaxq,gn_kqzl,gn_jjj,gn_jnhb
+300138	晨光生物	gn_yjyj,gn_gqjl
+300139	晓程科技	gn_gfgn
+300140	节能环境	gn_yjys,gn_sgn
+300141	和顺电气	gn_gykc,gn_hdgn,gn_hdgn,gn_gfgn,gn_cdz,gn_gqjl
+300142	沃森生物	gn_cxy,gn_swym,gn_ytgn,gn_gqjl
+300143	盈康生命	
+300144	宋城演艺	gn_hnzm,gn_zzgn,gn_gqjl
+300145	南方泵业	gn_sljs,gn_hsdh,gn_wscl,gn_jnhb,gn_gqjl
+300146	汤臣倍健	gn_jygn,gn_gqjl
+300147	*ST香雪	gn_cxy,gn_myzl,gn_ka,gn_gqjl
+300148	天舟文化	gn_czt,gn_whzx,gn_zzgn,gn_wlyx,gn_yjyj
+300149	睿智医药	gn_cxy,gn_CXOgn,gn_CROgn
+300150	世纪瑞尔	gn_zjtx,gn_affw
+300151	昌红科技	gn_pggn
+300152	*ST动力	gn_kqzl,gn_wscl,gn_jnhb,gn_gqjl,gn_xhjj
+300153	科泰电源	gn_hwgn,gn_ldc,gn_hdhn,gn_jnhb
+300154	瑞凌股份	gn_znjq,gn_zjqrgn
+300155	安居宝	gn_wlw,gn_affw,gn_znjj,gn_gqjl
+300157	新锦动力	gn_yyq,gn_byjj
+300158	振东制药	gn_cxy,gn_ka
+300159	新研股份	gn_dfj,gn_gfjg,gn_xczx,gn_jmrh,gn_jght,gn_zzgn
+300160	秀强股份	gn_gfgn
+300161	华中数控	gn_whgh,gn_3Ddy,gn_znjq,gn_zjqrgn,gn_yjyj,gn_gxbj
+300162	雷曼光电	gn_zjtx,gn_tygn,gn_lszm
+300163	先锋新材	gn_zjtx,gn_zzgn,gn_jzjn
+300164	通源石油	gn_yyq,gn_sgn
+300165	天瑞仪器	gn_zjtx,gn_spaq,gn_kqzl,gn_wscl,gn_jnhb
+300166	东方国信	gn_tzh,gn_gqjl
+300167	ST迪威迅	gn_yjyj
+300168	万达信息	gn_wlw,gn_xtzc,gn_gqjl
+300169	天晟新材	gn_fd,gn_jzjn,gn_yjyj,gn_gqjl
+300170	汉得信息	gn_QFIIzc,gn_gqjl
+300171	东富龙	gn_jygn
+300172	中电环保	gn_hwfz,gn_lk,gn_hsdh,gn_kqzl,gn_gfcl,gn_wscl,gn_jnhb
+300173	ST福能	
+300174	元力股份	gn_hxxa,gn_yjyj
+300175	朗源股份	gn_hhsj
+300176	鸿特科技	gn_ljfl,gn_tsl
+300177	中海达	gn_zjtx,gn_bdgn,gn_gfjg,gn_jght,gn_wxdh,gn_hgzb,gn_3Ddy,gn_yjys,gn_gqjl
+300179	四方达	gn_zjtx
+300180	华峰超纤	gn_hwqc,gn_zzgn
+300181	佐力药业	gn_myzl
+300182	捷成股份	gn_gqjl
+300183	东软载波	gn_hhsj,gn_dyzm,gn_znjj,gn_zmq,gn_rhmy,gn_gqjl
+300184	力源信息	gn_hwhs,gn_wxej,gn_wlw,gn_whgh,gn_zzgn,gn_affw,gn_dsgn
+300185	通裕重工	gn_hwfz,gn_fd,gn_gfjg,gn_jmrh,gn_hhsj,gn_jght,gn_hdhn,gn_yjyj
+300187	永清环保	gn_fd,gn_tzh,gn_gfgn,gn_czt,gn_kqzl,gn_fn,gn_jnhb,gn_xhjj
+300188	国投智能	gn_hxxa,gn_dzzf,gn_xxaq,gn_yjyj
+300189	神农种业	gn_hnzm,gn_xczx,gn_stny,gn_swyz
+300190	维尔利	gn_tzh,gn_zjtx,gn_ljfl,gn_gfcl,gn_wscl,gn_jnhb,gn_gqjl,gn_xhjj
+300191	潜能恒信	gn_krb,gn_yyq,gn_yqgg
+300192	科德教育	
+300193	佳士科技	gn_znjq,gn_zjqrgn
+300194	福安药业	gn_fzy,gn_cytq,gn_zzgn,gn_yjyj
+300195	长荣股份	gn_zjtx,gn_znjq,gn_zjqrgn,gn_gqjl
+300196	长海股份	
+300197	节能铁汉	gn_xczx,gn_jnhb,gn_gqjl
+300198	*ST纳川	gn_hxxa,gn_wscl,gn_gqjl
+300199	翰宇药业	gn_cxy
+300200	高盟新材	gn_zjtx,gn_gfgn
+300201	海伦哲	gn_hwfz,gn_gfjg,gn_jght,gn_znjq,gn_zjqrgn,gn_yjyj,gn_gqjl
+300203	聚光科技	gn_tzh,gn_wlw,gn_spaq,gn_kqzl,gn_jnhb,gn_qszc
+300204	舒泰神	gn_cxy,gn_gqjl
+300205	*ST天喻	gn_zjtx,gn_whgh,gn_dzzf,gn_yjys,gn_gxbj
+300206	理邦仪器	
+300207	欣旺达	gn_lk,gn_ndc,gn_wxej,gn_hwgn,gn_xmgn,gn_ldc,gn_smx
+300209	行云科技	gn_wlw,gn_zzgn,gn_cdz,gn_qcdz
+300210	森远股份	gn_ljfl,gn_jmrh,gn_3Ddy
+300211	亿通科技	gn_affw
+300212	*ST易录	
+300213	佳讯飞鸿	gn_zjtx,gn_gfjg,gn_jmrh,gn_wlw,gn_jght,gn_affw,gn_gqjl
+300214	日科化学	gn_djy,gn_hhsj
+300215	电科院	gn_gfjg,gn_jmrh,gn_qszc
+300217	东方电热	gn_dfj,gn_hgzb
+300218	安利股份	gn_wjqy,gn_gqjl
+300219	鸿利智汇	gn_hwqc,gn_lszm
+300220	金运激光	gn_whgh,gn_3Ddy,gn_zjqrgn
+300221	银禧科技	gn_xmgn,gn_3Ddy,gn_yjyj
+300222	科大智能	gn_gykc,gn_hdgn,gn_hdgn,gn_cdz,gn_znjq,gn_zjqrgn
+300223	君正股份	gn_zncd,gn_yjyj
+300224	正海磁材	gn_hhsj,gn_yjyj
+300225	金力泰	gn_yjys
+300226	上海钢联	gn_dsgn,gn_shzm,gn_hljr
+300227	光韵达	gn_dfj,gn_3Ddy,gn_zzgn
+300228	富瑞特装	gn_qny,gn_yyq,gn_yjys,gn_gqjl
+300229	拓尔思	gn_zjtx,gn_gfjg,gn_jght,gn_xxaq,gn_yjys,gn_gqjl
+300230	永利股份	gn_xmgn,gn_tsl
+300231	银信科技	
+300232	洲明科技	gn_lszm,gn_jnhb,gn_gqjl
+300233	金城医药	gn_cxy,gn_hhsj,gn_zzgn,gn_smx,gn_yjys
+300234	开尔新材	gn_tzh,gn_zjtx,gn_tjy
+300235	方直科技	
+300236	上海新阳	gn_zjtx,gn_zncd,gn_gqjl
+300237	美晨科技	gn_hhsj
+300238	冠昊生物	gn_cxy,gn_myzl
+300239	东宝生物	gn_zjtx,gn_yjys
+300240	飞力达	gn_gqjl
+300241	瑞丰光电	gn_lszm,gn_gqjl
+300242	佳云科技	gn_bdgn
+300243	瑞丰高材	gn_hhsj,gn_zzgn,gn_gqjl
+300244	迪安诊断	gn_jygn,gn_jycx,gn_gqjl
+300245	ST天玑	gn_gqjl
+300246	宝莱特	
+300247	融捷健康	gn_wjqy,gn_zzgn,gn_znjj
+300248	新开普	gn_wlw,gn_dzzf,gn_zzgn,gn_yjyj
+300249	依米康	gn_ljfl,gn_cytq,gn_kqzl,gn_jnhb
+300250	初灵信息	gn_hwhm,gn_5Ggn,gn_kdts,gn_zzgn
+300251	光线传媒	gn_yjys
+300252	金信诺	gn_gtk,gn_gfjg,gn_jght,gn_gqjl
+300253	卫宁健康	gn_gcrj,gn_yjys,gn_gqjl
+300254	仟源医药	gn_cxy,gn_jygn
+300255	常山药业	gn_cxy
+300256	星星科技	gn_hwgn,gn_cmp,gn_qcdz
+300257	开山股份	gn_jmrh,gn_drn,gn_jnhb
+300258	精锻科技	
+300259	新天科技	gn_zjtx,gn_hwgn,gn_wlw
+300260	新莱应材	gn_HITdc,gn_spaq,gn_yjyj
+300261	雅本化学	gn_ljfl
+300263	隆华科技	gn_gtk,gn_dfj,gn_gfjg,gn_jmrh,gn_drn,gn_wscl,gn_yjys,gn_szql,gn_jnhb,gn_gqjl
+300264	佳创视讯	gn_hwhs,gn_yjyj
+300265	通光线缆	gn_gfjg,gn_jmrh,gn_jght,gn_byjj
+300266	兴源环境	gn_wscl,gn_jnhb
+300267	尔康制药	gn_czt,gn_wss
+300268	佳沃食品	gn_czt,gn_byjj
+300269	联建光电	gn_lszm
+300270	中威电子	gn_affw
+300271	华宇软件	gn_spaq,gn_gcrj,gn_szql,gn_gqjl
+300272	开能健康	gn_myzl,gn_jnhb,gn_gqjl
+300274	阳光电源	gn_fd,gn_gfgn,gn_wjqy,gn_cdz,gn_fn,gn_gqjl
+300275	梅安森	gn_zjtx,gn_xczx,gn_cytq,gn_wlw,gn_affw,gn_gqjl
+300276	三丰智能	gn_zjtx,gn_znjq,gn_zjqrgn
+300277	汽轮科技	gn_yjyj
+300278	华昌达	gn_gfjg,gn_jght,gn_zzgn,gn_znjq
+300279	和晶科技	gn_zzgn,gn_znjj
+300281	金明精机	gn_gfjg,gn_jmrh,gn_jght
+300283	温州宏丰	gn_zjtx
+300284	苏交科	gn_gqjl
+300285	国瓷材料	gn_hhsj,gn_kqzl,gn_szql,gn_gqjl
+300286	安科瑞	gn_zjtx,gn_yjys,gn_gqjl
+300287	飞利信	gn_affw
+300288	朗玛信息	gn_5Ggn,gn_wlyx
+300289	利德曼	gn_swym,gn_jygn,gn_jycx,gn_szql
+300290	ST荣科	gn_hwhm,gn_zjtx,gn_gcrj
+300291	百纳千成	gn_tygn
+300292	吴通控股	gn_hwhs,gn_5Ggn,gn_yjyj
+300293	蓝英装备	gn_znjq,gn_zjqrgn,gn_jnhb
+300294	博雅生物	gn_myzl,gn_swym,gn_szql
+300295	*ST三六	gn_dsgn,gn_szql
+300296	利亚德	gn_zzgn,gn_lszm,gn_gqjl
+300298	三诺生物	gn_czt,gn_sbzc,gn_gqjl
+300299	富春股份	gn_5Ggn,gn_hxxa,gn_wlw,gn_gqjl
+300300	海峡创新	gn_jzjn,gn_wlyx
+300301	ST长方	gn_lszm,gn_gqjl
+300302	同有科技	gn_zjtx,gn_gfjg,gn_jmrh,gn_jght,gn_gcrj,gn_xxaq,gn_byjj
+300303	聚飞光电	gn_lszm,gn_yjys
+300304	云意电气	gn_zjtx,gn_fn,gn_qcdz
+300305	裕兴股份	gn_zjtx,gn_yjyj
+300306	远方信息	gn_zjtx,gn_spaq,gn_jygn,gn_gqjl
+300307	慈星股份	gn_znjq,gn_zjqrgn
+300308	中际旭创	gn_hhsj
+300310	宜通世纪	gn_5Ggn,gn_zzgn,gn_affw,gn_znjj
+300311	任子行	gn_gfjg,gn_jght,gn_xxaq,gn_wlyx
+300313	天山生物	gn_swym
+300314	戴维医疗	gn_ytgn
+300315	掌趣科技	gn_zzgn,gn_wlyx,gn_yjys
+300316	晶盛机电	gn_TOPCon,gn_gfgn,gn_yjyj
+300317	珈伟新能	gn_gtdc,gn_gfgn,gn_ldc,gn_smx,gn_lszm,gn_yjys
+300318	博晖创新	gn_ytgn
+300319	麦捷科技	gn_jmrh,gn_zzgn
+300320	海达股份	gn_dfj
+300321	同大股份	gn_hhsj
+300322	硕贝德	gn_hwgn,gn_xmgn,gn_zzgn
+300323	华灿光电	gn_whgh,gn_lszm,gn_yjyj
+300324	旋极信息	gn_dfj,gn_gfjg,gn_hnzm,gn_jmrh,gn_wlw,gn_jght,gn_zzgn,gn_xxaq,gn_wlyx,gn_yjyj
+300326	ST凯利	gn_zjtx,gn_szql
+300327	中颖电子	gn_zjqrgn,gn_zncd
+300328	宜安科技	gn_tsl,gn_znjq
+300329	海伦钢琴	
+300331	苏大维格	gn_3Ddy,gn_yjyj
+300332	天壕能源	gn_hsdh,gn_yjys,gn_jnhb
+300333	兆日科技	gn_dzzf
+300334	津膜科技	gn_hsdh,gn_zzgn,gn_wscl,gn_gxbj,gn_jnhb
+300335	迪森股份	gn_swrl
+300337	银邦股份	gn_dfj,gn_zjtx,gn_gfjg,gn_jght,gn_hgzb,gn_3Ddy
+300338	*ST开元	gn_czt
+300339	润和软件	gn_hwqc,gn_hwhs,gn_hwhm,gn_hmgn,gn_zzgn,gn_gcrj,gn_wlyx
+300340	科恒股份	gn_gtk,gn_ldc,gn_zzgn,gn_lszm,gn_yjyj
+300341	麦克奥迪	gn_hxxa
+300342	天银机电	gn_gfjg,gn_jmrh,gn_jght,gn_znjj,gn_szql
+300343	联创股份	gn_hhsj,gn_zzgn,gn_jzjn,gn_jaz,gn_jnhb
+300345	华民股份	gn_tzh,gn_gfjg,gn_jmrh,gn_czt
+300346	南大光电	gn_zjtx
+300347	泰格医药	gn_cxy,gn_CXOgn,gn_CROgn,gn_yjys,gn_QFIIzc
+300348	长亮科技	gn_yjyj
+300349	金卡智能	gn_wlw,gn_cgjr
+300350	华鹏飞	gn_wlw,gn_zzgn
+300351	永贵智能	gn_hwqc,gn_gykc,gn_gfjg,gn_jmrh,gn_jght,gn_zzgn,gn_tsl
+300352	ST信源	gn_hmgn,gn_gfjg,gn_jght,gn_gcrj,gn_xxaq,gn_byjj
+300353	东土科技	gn_gfjg,gn_jmrh,gn_jght,gn_zzgn,gn_byjj,gn_gqjl
+300354	东华测试	gn_zjtx,gn_gfjg,gn_jmrh,gn_jght,gn_byjj
+300355	蒙草生态	gn_tzh,gn_jnhb,gn_byjj
+300357	我武生物	gn_zjtx
+300358	楚天科技	
+300359	全通教育	gn_dzzf
+300360	炬华科技	gn_gykc
+300363	博腾股份	gn_cxy,gn_CXOgn,gn_CROgn
+300364	中文在线	gn_hwhm
+300365	恒华科技	gn_tzh,gn_zndw,gn_wlw
+300366	创意信息	gn_zzgn
+300368	汇金股份	
+300369	绿盟科技	gn_xxaq
+300370	安控科技	gn_zzgn
+300371	汇中股份	gn_hwhs,gn_zjtx,gn_jjj
+300373	扬杰科技	
+300374	中铁装配	
+300375	鹏翎股份	
+300376	易事特	gn_gykc,gn_hdgn,gn_hdgn,gn_gfgn,gn_ljfl,gn_cdz
+300377	赢时胜	
+300378	鼎捷数智	
+300380	安硕信息	
+300381	溢多利	
+300382	斯莱克	gn_zjtx
+300383	光环新网	
+300384	三联虹普	gn_ljfl
+300385	ST雪浪	gn_zjtx,gn_kqzl,gn_gfcl
+300386	飞天诚信	
+300387	富邦科技	gn_stny
+300388	节能国祯	gn_wscl
+300389	艾比森	gn_tygn
+300390	天华新能	gn_lk
+300393	中来股份	gn_gtk,gn_TOPCon,gn_gfgn
+300394	天孚通信	gn_zjtx
+300395	菲利华	gn_gfjg,gn_jght
+300396	ST迪瑞	
+300397	天和防务	gn_gfjg,gn_jmrh,gn_jght
+300398	飞凯材料	
+300399	天利科技	
+300400	劲拓股份	
+300401	花园生物	gn_zjtx,gn_wss
+300402	宝色股份	gn_zjtx,gn_gfjg,gn_jght
+300403	汉宇集团	gn_gykc,gn_ljfl
+300404	博济医药	gn_cxy,gn_CXOgn,gn_CROgn
+300405	科隆股份	gn_djy,gn_zjtx
+300406	九强生物	gn_zjtx
+300407	凯发电气	gn_zjtx,gn_ljfl,gn_affw
+300408	三环集团	gn_xmgn
+300409	道氏技术	gn_lk,gn_qny,gn_smx
+300410	正业科技	gn_gfgn,gn_zzgn
+300411	金盾股份	gn_gfjg,gn_jght,gn_hdhn,gn_zzgn
+300412	迦南科技	gn_zjtx
+300413	芒果超媒	
+300414	中光防雷	gn_gykc,gn_zjtx,gn_gfjg,gn_jght
+300415	伊之密	
+300416	苏试试验	gn_zjtx
+300417	南华仪器	gn_tzh,gn_zjtx
+300418	昆仑万维	
+300419	ST浩丰	
+300420	五洋自控	gn_cdz
+300421	力星股份	gn_fd
+300422	博世科	gn_tzh,gn_wscl
+300423	昇辉科技	
+300424	航新科技	gn_dfj,gn_jmrh
+300425	中建环能	gn_zjtx,gn_wscl
+300426	华智数媒	
+300427	红相股份	gn_fd,gn_zjtx,gn_gfjg,gn_jmrh,gn_jght
+300428	立中集团	gn_zjtx,gn_ndc,gn_jmrh,gn_zzgn
+300429	强力新材	gn_zjtx
+300430	*ST益通	gn_zjtx
+300432	富临精工	gn_hwqc,gn_lk,gn_ldc,gn_zzgn
+300433	蓝思科技	gn_wxej,gn_hwgn,gn_xmgn,gn_pggn
+300434	金石亚药	gn_zzgn
+300435	中泰股份	gn_qny
+300436	广生堂	gn_cxy,gn_jygn
+300437	清水源	gn_tzh,gn_zzgn,gn_wscl
+300438	鹏辉能源	gn_ndc,gn_gtdc,gn_wxej,gn_ldc
+300439	美康生物	gn_jygn
+300440	运达科技	gn_zjtx
+300441	鲍斯股份	gn_zzgn
+300442	润泽科技	
+300443	金雷股份	gn_fd,gn_fn
+300444	双杰电气	gn_gykc,gn_hdgn,gn_hdgn,gn_fdc,gn_ldc
+300445	康斯特	
+300446	航天智造	gn_xaxq
+300447	全信股份	gn_dfj,gn_gfjg,gn_jght,gn_hsdh
+300448	浩云科技	gn_hwhs,gn_affw
+300449	汉邦高科	gn_affw
+300450	先导智能	gn_gtdc,gn_gfgn,gn_ldc
+300451	创业慧康	
+300452	山河药辅	gn_zjtx,gn_fzy
+300453	三鑫医疗	
+300454	深信服	
+300455	航天智装	
+300456	赛微电子	gn_hwhs,gn_hwgn,gn_bdgn,gn_gfjg,gn_jmrh,gn_jght,gn_wxdh
+300457	赢合科技	gn_ldc
+300458	全志科技	gn_xmgn
+300459	汤姆猫	gn_hwqc,gn_hwhm,gn_zzgn
+300460	ST惠伦	gn_hwhs,gn_zjtx
+300461	田中精机	
+300462	ST华铭	
+300463	迈克生物	
+300464	星徽股份	gn_wxej
+300465	高伟达	
+300466	赛摩智能	
+300467	迅游科技	
+300468	四方精创	
+300469	信息发展	
+300470	中密控股	
+300471	厚普股份	gn_zjtx,gn_qny
+300472	ST新元	
+300473	德尔股份	gn_hwqc,gn_gtdc
+300474	景嘉微	gn_gfjg,gn_jmrh,gn_jght
+300475	香农芯创	
+300476	胜宏科技	
+300477	ST合纵	gn_gtdc
+300478	杭州高新	
+300479	神思电子	gn_zjtx
+300480	光力科技	gn_zjtx,gn_gfjg,gn_jght
+300481	濮阳惠成	gn_zjtx
+300482	万孚生物	
+300483	首华燃气	
+300484	蓝海华腾	gn_gykc
+300485	赛升药业	gn_cxy
+300486	东杰智能	gn_zjtx
+300487	蓝晓科技	gn_hwfz,gn_zjtx
+300488	恒锋工具	gn_zjtx
+300489	光智科技	gn_gfjg,gn_hdhn
+300490	华自科技	gn_tzh,gn_gfjg
+300491	通合科技	gn_gykc,gn_hdgn,gn_hdgn,gn_xaxq,gn_cdz
+300492	华图科技	
+300493	润欣科技	gn_zjtx,gn_wxej
+300494	盛天网络	
+300496	中科创达	gn_hwqc,gn_hwhs,gn_hwhm,gn_hmgn,gn_hwgn,gn_qcdz
+300497	富祥股份	gn_cxy
+300498	温氏股份	gn_jr,gn_zr
+300499	高澜股份	gn_fd,gn_zjtx,gn_cdz
+300500	ST启设	
+300501	海顺新材	
+300502	新易盛	
+300503	昊志机电	gn_zjtx
+300504	天邑股份	gn_hwhs
+300505	川金诺	
+300506	名家汇	
+300507	苏奥传感	gn_hwqc
+300508	维宏股份	gn_zjtx
+300509	新美星	
+300510	金冠股份	gn_gykc,gn_hdgn,gn_hdgn,gn_zjtx,gn_cdz
+300511	雪榕生物	
+300512	中亚股份	
+300513	恒实科技	gn_zndw
+300514	友讯达	
+300515	三德科技	gn_zjtx
+300516	久之洋	gn_zjtx,gn_gfjg,gn_jmrh,gn_jght
+300517	海波重科	
+300518	新迅达	
+300519	新光药业	
+300520	科大国创	
+300521	爱司凯	
+300522	世名科技	
+300523	辰安科技	gn_hwfz
+300525	博思软件	
+300527	中船应急	gn_gfjg,gn_jght
+300528	幸福蓝海	
+300529	健帆生物	
+300530	领湃科技	gn_gykc
+300531	优博讯	gn_hwhs,gn_hwhm
+300532	今天国际	
+300533	冰川网络	
+300534	陇神戎发	
+300535	达威股份	gn_zjtx
+300536	农尚环境	
+300537	广信材料	
+300538	同益股份	gn_gfgn,gn_xmgn
+300539	横河精密	
+300540	蜀道装备	gn_qny
+300541	先进数通	
+300542	新晨科技	gn_hwhm,gn_gfjg,gn_jght
+300543	朗科智能	
+300545	联得装备	gn_hwqc,gn_TOPCon,gn_hwgn
+300546	雄帝科技	gn_zjtx
+300547	川环科技	gn_hwqc
+300548	长芯博创	gn_zjtx,gn_hwgn
+300549	优德精密	
+300550	和仁科技	
+300551	古鳌科技	gn_zjtx
+300552	万集科技	
+300553	集智股份	gn_zjtx
+300554	三超新材	
+300555	ST路通	
+300556	丝路视觉	
+300557	理工光科	
+300558	贝达药业	gn_cxy
+300559	佳发教育	
+300560	中富通	gn_gfjg,gn_jmrh
+300561	汇金科技	
+300562	乐心股份	
+300563	神宇股份	gn_zjtx,gn_gfjg
+300564	筑博设计	
+300565	科信技术	gn_5Ggn
+300566	激智科技	gn_TOPCon,gn_gfgn
+300567	精测电子	
+300568	星源材质	gn_ldc
+300569	天能重工	gn_fd,gn_gfgn,gn_fn
+300570	太辰光	
+300571	平治信息	
+300572	安车检测	gn_hdgn,gn_hdgn
+300573	兴齐眼药	
+300575	中旗股份	
+300576	容大感光	gn_zjtx
+300577	开润股份	gn_xmgn
+300578	会畅科技	
+300579	数字认证	gn_hwhm,gn_hmgn
+300580	贝斯特	gn_hwqc
+300581	晨曦航空	gn_zjtx,gn_gfjg
+300582	英飞特	gn_zjtx
+300583	赛托生物	
+300584	海辰药业	gn_cxy
+300585	奥联电子	gn_gtk,gn_zjtx
+300586	美联新材	gn_zjtx
+300587	天铁科技	gn_lk,gn_zjtx
+300588	熙菱信息	gn_zjtx
+300589	江龙船艇	gn_jmrh
+300590	移为通信	
+300591	万里马	
+300592	华凯易佰	
+300593	新雷能	gn_zjtx,gn_gfjg
+300594	ST朗进	gn_zjtx
+300595	欧普康视	
+300596	利安隆	
+300597	吉大通信	gn_5Ggn
+300598	诚迈科技	gn_hwqc,gn_hwhs,gn_hwhm,gn_hmgn,gn_hwgn,gn_xmgn
+300599	雄塑科技	gn_hnzm
+300600	国瑞科技	gn_jmrh
+300601	康泰生物	
+300602	飞荣达	gn_hwqc,gn_hwhs,gn_hwgn
+300603	立昂技术	
+300604	长川科技	gn_zjtx
+300605	恒锋信息	
+300606	金太阳	
+300607	拓斯达	
+300608	思特奇	gn_hwhm,gn_hmgn
+300609	汇纳科技	gn_hwhs
+300610	晨化股份	gn_zjtx
+300611	美力科技	gn_zjtx
+300612	宣亚国际	
+300613	富瀚微	gn_zjtx
+300614	百川畅银	gn_tzh
+300615	欣天科技	gn_5Ggn
+300616	尚品宅配	
+300617	安靠智电	gn_zjtx
+300618	寒锐钴业	
+300619	金银河	gn_lk
+300620	光库科技	
+300621	维业股份	
+300622	博士眼镜	
+300623	捷捷微电	gn_zjtx
+300624	万兴科技	gn_hwhm
+300625	三雄极光	
+300626	华瑞股份	
+300627	华测导航	
+300628	亿联网络	
+300629	新劲刚	gn_gfjg,gn_jmrh
+300631	久吾高科	gn_zjtx
+300632	光莆股份	
+300633	开立医疗	
+300634	彩讯股份	gn_hwhm
+300635	中达安	
+300636	同和药业	
+300637	扬帆新材	
+300638	广和通	gn_zjtx
+300639	凯普生物	
+300640	德艺文创	
+300641	正丹股份	
+300642	透景生命	gn_zjtx
+300643	万通智控	gn_zjtx
+300644	南京聚隆	
+300645	正元智慧	
+300647	超频三	
+300648	星云股份	gn_hwqc,gn_gykc,gn_zjtx,gn_gtdc
+300649	杭州园林	gn_tzh
+300650	太龙股份	
+300651	金陵体育	
+300652	雷迪克	
+300653	正海生物	gn_zjtx
+300654	世纪天鸿	
+300655	晶瑞电材	
+300656	民德电子	
+300657	弘信电子	
+300658	延江股份	
+300659	中孚信息	gn_gfjg
+300660	江苏雷利	
+300661	圣邦股份	gn_zjtx,gn_wxej
+300662	科锐国际	
+300663	ST科蓝	gn_hwhm,gn_hmgn
+300664	鹏鹞环保	
+300665	飞鹿股份	gn_zjtx
+300666	江丰电子	gn_gfgn
+300667	必创科技	gn_zjtx,gn_HITdc,gn_gfjg
+300668	杰恩股份	
+300669	沪宁股份	gn_zjtx
+300670	ST大烨	gn_fd
+300671	富满微	gn_zjtx
+300672	国科微	
+300673	佩蒂股份	
+300674	宇信科技	gn_hwhm
+300675	建科院	gn_tzh
+300676	华大基因	
+300677	英科医疗	
+300678	中科信息	
+300679	电连技术	gn_hwgn,gn_xmgn
+300680	隆盛科技	gn_hwqc
+300681	英搏尔	
+300682	朗新科技	gn_hwhs
+300683	海特生物	gn_cxy,gn_CXOgn,gn_CROgn
+300684	中石科技	
+300685	艾德生物	gn_zjtx
+300686	智动力	
+300687	赛意信息	gn_hwgn
+300688	创业黑马	
+300689	澄天伟业	
+300690	双一科技	gn_fd
+300691	联合光电	
+300692	中赋科技	
+300693	盛弘股份	gn_gykc,gn_hdgn,gn_hdgn,gn_zjtx
+300694	蠡湖股份	
+300695	兆丰股份	
+300696	爱乐达	gn_dfj,gn_gfjg,gn_jmrh
+300697	电工合金	
+300698	万马科技	
+300699	光威复材	gn_gfjg
+300700	岱勒新材	
+300701	森霸传感	
+300702	天宇股份	
+300703	创源股份	
+300705	九典制药	
+300706	阿石创	gn_gtk,gn_fdc,gn_zjtx
+300707	威唐工业	
+300708	聚灿光电	
+300709	精研科技	
+300710	万隆光电	
+300711	广哈通信	gn_gfjg
+300712	永福股份	gn_fd
+300713	英可瑞	gn_gykc,gn_hdgn,gn_hdgn
+300715	凯伦股份	gn_zjtx
+300716	*ST泉为	gn_gtk,gn_tzh
+300717	华信新材	gn_zjtx
+300718	长盛轴承	
+300719	安达维尔	gn_dfj,gn_gfjg
+300720	海川智能	
+300721	怡达股份	gn_djy
+300722	新余国科	gn_dfj,gn_gfjg
+300723	一品红	
+300724	捷佳伟创	gn_gtk,gn_TOPCon,gn_HITdc,gn_gfgn
+300725	药石科技	gn_cxy,gn_CXOgn,gn_CROgn
+300726	宏达电子	gn_hwhs,gn_dfj,gn_gfjg
+300727	润禾材料	
+300729	乐歌股份	
+300730	科创信息	
+300731	科创新源	
+300732	设研院	
+300733	西菱动力	
+300735	光弘科技	gn_hwqc,gn_hwgn
+300736	百邦科技	gn_hwgn
+300737	科顺股份	
+300738	奥飞数据	
+300739	明阳电路	
+300740	水羊股份	
+300741	华宝股份	
+300743	天地数码	gn_zjtx
+300745	欣锐科技	gn_gykc
+300746	汉嘉数智	
+300747	锐科激光	
+300748	金力永磁	gn_fd
+300749	顶固集创	
+300750	宁德时代	gn_ndc,gn_gtdc
+300751	迈为股份	gn_HITdc,gn_gfgn
+300752	隆利科技	
+300753	爱朋医疗	gn_zjtx
+300755	华致酒行	gn_bjgn
+300756	金马游乐	
+300757	罗博特科	gn_TOPCon,gn_HITdc,gn_gfgn
+300758	七彩化学	gn_gtk,gn_zjtx
+300759	康龙化成	gn_cxy,gn_CXOgn,gn_CROgn
+300760	迈瑞医疗	
+300761	立华股份	gn_jr
+300762	上海瀚讯	gn_zjtx
+300763	锦浪科技	gn_gfgn
+300765	石药创新	
+300766	每日互动	gn_hwhm
+300767	震安科技	
+300768	迪普科技	
+300769	德方纳米	gn_zjtx
+300770	新媒股份	
+300771	智莱科技	gn_hdgn,gn_hdgn
+300772	运达股份	gn_fd
+300773	拉卡拉	
+300774	倍杰特	
+300775	三角防务	gn_zjtx
+300776	帝尔激光	gn_gtk,gn_TOPCon,gn_HITdc,gn_gfgn
+300777	中简科技	gn_zjtx
+300778	新城市	gn_hdgn,gn_hdgn
+300779	惠城环保	
+300780	德恩精工	gn_zjtx
+300781	因赛集团	
+300782	卓胜微	
+300783	三只松鼠	gn_zjtx
+300784	利安科技	
+300785	值得买	
+300786	国林科技	gn_gtk,gn_zjtx
+300787	海能实业	gn_wxej
+300788	中信出版	
+300789	唐源电气	
+300790	宇瞳光学	
+300791	仙乐健康	
+300792	壹网壹创	
+300793	佳禾智能	gn_wxej
+300795	米奥会展	
+300796	贝斯美	
+300797	钢研纳克	gn_dfj
+300798	锦鸡股份	
+300800	力合科技	gn_tzh,gn_zjtx
+300801	泰和科技	gn_fdc
+300802	矩子科技	
+300803	指南针	
+300804	广康生化	
+300805	电声股份	
+300806	斯迪克	gn_zjtx
+300807	天迈科技	
+300808	久量股份	
+300809	华辰装备	gn_zjtx
+300810	中科海讯	gn_zjtx
+300811	铂科新材	gn_hwqc,gn_zjtx,gn_gfgn
+300812	易天股份	gn_zjtx
+300813	泰林生物	
+300814	中富电路	gn_hwqc
+300815	玉禾田	
+300816	艾可蓝	gn_zjtx
+300817	双飞集团	
+300818	耐普矿机	gn_zjtx
+300819	聚杰微纤	
+300820	英杰电气	gn_zjtx
+300821	东岳硅材	
+300822	贝仕达克	
+300823	建科智能	gn_zjtx
+300824	北鼎股份	
+300825	阿尔特	
+300826	测绘股份	gn_hwhm,gn_tzh
+300827	上能电气	gn_zjtx
+300828	锐新科技	gn_fd
+300829	金丹科技	
+300830	金现代	gn_hwhm,gn_fd
+300831	ST派瑞	
+300832	新产业	
+300833	浩洋股份	gn_zjtx
+300834	星辉环材	
+300835	龙磁科技	gn_zjtx
+300836	佰奥智能	
+300837	浙矿股份	
+300838	浙江力诺	gn_zjtx
+300839	博汇股份	gn_zjtx
+300840	酷特智能	
+300841	康华生物	
+300842	帝科股份	gn_TOPCon,gn_zjtx,gn_HITdc
+300843	胜蓝股份	gn_gykc
+300844	山水比德	
+300845	捷安高科	
+300846	首都在线	gn_zjtx
+300847	中船汉光	
+300848	美瑞新材	gn_zjtx
+300849	锦盛新材	
+300850	新强联	gn_fd
+300851	交大思诺	
+300852	四会富仕	
+300853	申昊科技	gn_zjtx
+300854	中兰环保	gn_tzh
+300855	图南股份	gn_dfj,gn_zjtx
+300856	科思股份	
+300857	协创数据	
+300858	科拓生物	
+300859	西域旅游	
+300860	锋尚文化	
+300861	美畅股份	
+300862	蓝盾光电	gn_tzh,gn_zjtx
+300863	卡倍亿	
+300864	南大环境	gn_tzh
+300865	大宏立	
+300866	安克创新	
+300867	圣元环保	
+300868	杰美特	
+300869	康泰医学	
+300870	欧陆通	
+300871	回盛生物	
+300872	天阳科技	
+300873	海晨股份	
+300875	捷强装备	gn_hwfz,gn_zjtx
+300876	蒙泰高新	gn_zjtx
+300877	金春股份	
+300878	维康药业	
+300879	大叶股份	
+300880	迦南智能	gn_gykc
+300881	盛德鑫泰	gn_zjtx
+300882	万胜智能	
+300883	龙利得	
+300884	狄耐克	gn_zjtx
+300885	海昌新材	gn_zjtx
+300886	华业香料	
+300887	谱尼测试	gn_tzh,gn_CXOgn,gn_tjy
+300888	稳健医疗	
+300889	爱克股份	
+300890	翔丰华	gn_ndc
+300891	惠云钛业	
+300892	品渥食品	
+300893	松原安全	
+300894	火星人	
+300895	铜牛信息	
+300896	爱美客	gn_zjtx
+300897	山科智能	gn_zjtx
+300898	熊猫乳品	
+300899	上海凯鑫	
+300900	广联航空	gn_dfj,gn_zjtx
+300901	中胤科技	
+300902	国安达	
+300903	科翔股份	gn_zjtx
+300904	威力传动	
+300905	宝丽迪	gn_zjtx
+300906	日月明	gn_zjtx
+300907	康平科技	
+300908	仲景食品	
+300909	汇创达	
+300910	瑞丰新材	
+300911	亿田智能	
+300912	凯龙高科	
+300913	兆龙互连	
+300915	海融科技	
+300916	朗特智能	
+300917	特发服务	
+300918	南山智尚	
+300919	中伟新材	
+300920	润阳科技	
+300921	南凌科技	
+300922	天秦装备	gn_zjtx
+300923	研奥股份	
+300925	法本信息	
+300926	博俊科技	gn_hwqc
+300927	江天化学	
+300928	华安鑫创	
+300929	华骐环保	gn_zjtx
+300930	屹通新材	gn_fd,gn_zjtx
+300931	通用电梯	
+300932	三友联众	
+300933	中辰股份	
+300935	盈建科	
+300936	中英科技	gn_zjtx
+300937	药易购	
+300938	信测标准	gn_hwqc
+300939	秋田微	
+300940	南极光	
+300941	创识科技	gn_hwhm
+300942	易瑞生物	gn_zjtx
+300943	春晖智控	
+300945	曼卡龙	
+300946	恒而达	gn_zjtx
+300947	德必集团	
+300948	冠中生态	gn_tzh
+300949	奥雅股份	
+300950	德固特	gn_tzh,gn_zjtx
+300951	博硕科技	gn_zjtx
+300952	恒辉安防	
+300953	震裕科技	
+300955	嘉亨家化	
+300956	英力股份	gn_zjtx
+300957	贝泰妮	
+300958	建工修复	
+300959	线上线下	
+300960	通业科技	
+300961	深水海纳	
+300962	中金辐照	
+300963	中洲特材	
+300964	本川智能	gn_zjtx
+300965	恒宇信通	
+300966	共同药业	
+300967	晓鸣股份	gn_jr
+300968	格林精密	
+300969	恒帅股份	
+300970	华绿生物	
+300971	博亚精工	
+300972	万辰集团	
+300973	立高食品	
+300975	商络电子	gn_hwqc
+300976	达瑞电子	
+300977	深圳瑞捷	gn_tzh
+300978	东箭科技	gn_hwqc
+300979	华利集团	
+300980	祥源新材	gn_zjtx
+300981	中红医疗	
+300982	苏文电能	
+300983	尤安设计	
+300984	金沃股份	
+300985	致远新能	
+300986	志特新材	
+300987	川网传媒	
+300988	津荣天宇	gn_zjtx
+300989	蕾奥规划	
+300990	同飞股份	gn_hdgn,gn_hdgn,gn_zjtx
+300991	创益通	gn_zjtx
+300992	泰福泵业	
+300993	玉马科技	
+300994	久祺股份	
+300995	奇德新材	
+300996	普联软件	
+300997	欢乐家	
+300998	宁波方正	
+300999	金龙鱼	
+301000	肇民科技	
+301001	凯淳股份	
+301002	崧盛股份	
+301003	江苏博云	
+301004	嘉益股份	
+301005	超捷股份	gn_hdgn,gn_hdgn
+301006	迈拓股份	gn_zjtx
+301007	德迈仕	gn_hwqc,gn_zjtx
+301008	宏昌科技	gn_zjtx
+301009	可靠股份	gn_zjtx
+301010	晶雪节能	gn_zjtx
+301011	华立科技	
+301012	扬电科技	
+301013	利和兴	gn_hwqc
+301015	百洋制药	
+301016	雷尔伟	
+301017	漱玉平民	
+301018	申菱环境	
+301019	宁波色母	gn_zjtx
+301020	密封科技	gn_zjtx
+301021	英诺激光	
+301022	海泰科	gn_hwqc
+301023	奕帆传动	
+301024	霍普股份	
+301025	读客文化	
+301026	浩通科技	
+301027	华蓝集团	
+301028	鼎熔岩	gn_zjtx
+301029	怡合达	
+301030	*ST仕净	
+301031	中熔电气	gn_hwqc,gn_zjtx
+301032	新柴股份	
+301033	迈普医学	
+301035	润丰股份	
+301036	双乐股份	
+301037	保立佳	
+301038	深水规院	
+301039	中集车辆	
+301040	中环海陆	gn_fd
+301041	金百泽	gn_zjtx
+301042	安联锐视	
+301043	绿岛风	
+301045	天禄科技	
+301046	能辉科技	gn_hdgn,gn_hdgn
+301047	义翘神州	gn_CXOgn
+301048	金鹰重工	
+301049	超越科技	
+301050	雷电微力	gn_zjtx
+301051	信濠光电	
+301052	果麦文化	
+301053	远信工业	gn_zjtx
+301055	张小泉	
+301056	森赫股份	
+301057	汇隆新材	
+301058	中粮科工	
+301059	金三江	
+301060	兰卫医学	gn_zjtx
+301061	匠心家居	
+301062	上海艾录	
+301063	海锅股份	gn_fd,gn_zjtx
+301065	本立科技	
+301066	万事利	
+301067	显盈科技	
+301068	大地海洋	
+301069	凯盛新材	
+301070	开勒股份	
+301071	力量钻石	
+301072	中捷精工	
+301073	君亭酒店	
+301075	多瑞医药	
+301076	新瀚新材	
+301077	星华新材	gn_zjtx
+301078	孩子王	
+301079	邵阳液压	gn_zjtx
+301080	百普赛斯	gn_zjtx
+301081	严牌股份	gn_zjtx
+301082	久盛电气	
+301083	百胜智能	gn_zjtx
+301085	亚康股份	
+301086	鸿富瀚	gn_zjtx
+301087	可孚医疗	gn_zjtx
+301088	戎美股份	
+301089	拓新药业	
+301090	华润材料	gn_fd
+301091	深城交	
+301092	争光股份	gn_lk
+301093	华兰股份	
+301095	广立微	
+301096	百诚医药	
+301097	天益医疗	
+301098	金埔园林	
+301099	雅创电子	
+301100	风光股份	gn_zjtx
+301101	明月镜片	
+301102	兆讯传媒	
+301103	何氏眼科	
+301105	鸿铭股份	
+301106	骏成科技	
+301107	瑜欣电子	gn_zjtx
+301108	洁雅股份	
+301109	军信股份	gn_tzh
+301110	青木科技	
+301111	粤万年青	
+301112	信邦智能	
+301113	雅艺科技	
+301115	联检科技	
+301116	益客食品	gn_jr
+301117	ST佳缘	
+301118	恒光股份	
+301119	正强股份	
+301120	新特电气	gn_zjtx
+301121	紫建电子	gn_zjtx
+301122	采纳股份	
+301123	奕东电子	
+301125	腾亚精工	gn_zjtx
+301126	达嘉维康	
+301127	武汉天源	gn_zjtx
+301128	强瑞技术	gn_hwqc
+301129	瑞纳智能	gn_zjtx
+301130	西点药业	
+301131	聚赛龙	gn_zjtx
+301132	满坤科技	
+301133	金钟股份	
+301135	瑞德智能	
+301136	招标股份	
+301137	哈焊华通	gn_zjtx
+301138	华研精机	
+301141	中科磁业	
+301148	嘉戎技术	gn_zjtx
+301149	隆华新材	
+301150	中一科技	
+301151	冠龙节能	
+301152	天力锂能	gn_zjtx
+301153	中科江南	
+301155	海力风电	gn_fd
+301156	美农生物	
+301157	华塑科技	
+301158	德石股份	gn_zjtx
+301159	三维天地	
+301160	翔楼新材	gn_zjtx
+301161	唯万密封	
+301162	国能日新	gn_zjtx
+301163	宏德股份	gn_fd
+301165	锐捷网络	
+301166	优宁维	
+301167	建研设计	
+301168	通灵股份	
+301169	零点有数	
+301170	锡南科技	
+301171	易点天下	
+301172	君逸数码	
+301173	毓恬冠佳	
+301175	中科环保	gn_tzh
+301176	逸豪新材	
+301177	迪阿股份	
+301178	天亿马	
+301179	泽宇智能	
+301180	万祥科技	gn_gykc
+301181	标榜股份	
+301182	凯旺科技	gn_zjtx
+301183	东田微	
+301185	鸥玛软件	
+301186	超达装备	gn_hwqc,gn_hdgn,gn_hdgn
+301187	欧圣电气	
+301188	力诺药包	
+301189	奥尼电子	gn_zjtx
+301190	善水科技	
+301191	菲菱科思	
+301192	泰祥股份	gn_zjtx
+301193	家联科技	
+301195	北路智控	
+301196	唯科科技	gn_zjtx
+301197	工大科雅	gn_zjtx
+301198	喜悦智行	
+301199	迈赫股份	
+301200	大族数控	
+301201	诚达药业	gn_zjtx
+301202	朗威股份	
+301203	国泰环保	
+301205	联特科技	
+301206	三元生物	gn_zjtx
+301207	华兰疫苗	
+301208	中亦科技	
+301209	联合化学	gn_zjtx
+301210	金杨精密	
+301211	亨迪药业	
+301212	联盛化学	
+301213	观想科技	gn_zjtx
+301215	中汽股份	
+301216	万凯新材	
+301217	铜冠铜箔	
+301218	华是科技	gn_zjtx
+301219	腾远钴业	
+301220	亚香股份	
+301221	光庭信息	gn_hwqc,gn_hwhm
+301222	浙江恒威	
+301223	中荣股份	
+301225	恒勃股份	
+301226	祥明智能	
+301227	森鹰窗业	gn_tzh
+301228	实朴检测	
+301229	纽泰格	
+301230	泓博医药	
+301231	荣信文化	
+301232	飞沃科技	
+301233	盛帮股份	gn_hwfz,gn_zjtx
+301234	五洲医疗	gn_zjtx
+301235	华康洁净	gn_zjtx
+301236	软通动力	gn_hwhm
+301237	和顺科技	
+301238	瑞泰新材	gn_djy
+301239	普瑞眼科	
+301246	宏源药业	
+301248	杰创智能	
+301251	威尔高	
+301252	同星科技	
+301255	通力科技	
+301256	华融化学	gn_zjtx
+301257	普蕊斯	gn_cxy
+301258	富士莱	
+301259	艾布鲁	
+301260	格力博	
+301261	恒工精密	
+301262	海看股份	
+301263	泰恩康	
+301265	华新科技	
+301266	宇邦新材	gn_zjtx
+301267	华厦眼科	
+301268	铭利达	
+301269	华大九天	gn_zjtx
+301270	汉仪股份	gn_hwqc,gn_hwhm
+301272	英华特	
+301273	瑞晨环保	
+301275	汉朔科技	
+301276	嘉曼服饰	
+301277	新天地	
+301278	快可电子	gn_zjtx
+301279	金道科技	
+301280	珠城科技	
+301281	科源制药	
+301282	金禄电子	
+301283	聚胶股份	gn_zjtx
+301285	鸿日达	
+301286	侨源股份	
+301287	康力源	
+301288	清研环境	gn_zjtx
+301289	国缆检测	
+301290	东星医疗	
+301291	明阳电气	
+301292	海科新源	
+301293	三博脑科	
+301295	美硕科技	
+301296	新巨丰	
+301297	富乐德	
+301298	东利机械	
+301299	卓创资讯	
+301300	远翔新材	gn_zjtx
+301301	川宁生物	
+301302	华如科技	
+301303	真兰仪表	
+301305	朗坤科技	
+301306	西测测试	gn_dfj,gn_zjtx
+301307	美利信	gn_hwqc
+301308	江波龙	gn_zjtx
+301309	万得凯	
+301310	鑫宏业	gn_gykc
+301311	昆船智能	
+301312	智立方	gn_hwhs,gn_zjtx
+301313	凡拓数创	
+301314	科瑞思	
+301315	威士顿	
+301316	慧博云通	gn_hwhs
+301317	鑫磊股份	
+301318	维海德	
+301319	唯特偶	
+301320	豪江智能	
+301321	翰博高新	
+301322	绿通科技	
+301323	新莱福	
+301325	曼恩斯特	gn_gtk
+301326	捷邦科技	
+301327	华宝新能	
+301328	维峰电子	
+301329	信音电子	
+301330	熵基科技	
+301331	恩威医药	
+301332	德尔玛	
+301333	诺思格	
+301335	天元宠物	
+301336	趣睡科技	
+301337	亚华电子	
+301338	凯格精机	gn_zjtx
+301339	苏交数智	
+301345	涛涛车业	
+301348	蓝箭电子	
+301349	信德新材	gn_zjtx
+301353	普莱得	
+301355	南王科技	
+301356	天振股份	
+301357	北方长龙	
+301358	湖南裕能	
+301359	东南电子	gn_zjtx
+301360	荣旗科技	
+301361	众智科技	
+301362	民爆光电	
+301363	美好医疗	
+301365	矩阵股份	
+301366	一博科技	
+301367	瑞迈特	
+301368	丰立智能	
+301369	联动科技	
+301370	国科恒泰	
+301371	敷尔佳	
+301372	科净源	
+301373	凌玮科技	
+301376	致欧科技	
+301377	鼎泰高科	
+301378	通达海	
+301379	天山电子	
+301380	挖金客	
+301381	赛维时代	
+301382	蜂助手	
+301383	天键股份	
+301386	未来电器	
+301387	光大同创	
+301388	欣灵电气	
+301389	隆扬电子	
+301390	经纬股份	
+301391	卡莱特	
+301392	汇成真空	
+301393	昊帆生物	gn_cxy
+301395	仁信新材	
+301396	宏景科技	
+301397	溯联股份	
+301398	星源卓镁	
+301399	英特科技	
+301408	华人健康	
+301413	安培龙	
+301418	协昌科技	
+301419	阿莱德	
+301421	波长光电	
+301428	世纪恒通	
+301429	森泰股份	
+301439	泓淋电力	gn_gykc
+301446	福事特	
+301448	开创电气	
+301449	天溯计量	
+301456	盘古智能	
+301458	钧崴电子	
+301459	丰茂股份	
+301468	博盈特焊	
+301469	恒达新材	
+301479	弘景光电	
+301486	致尚科技	
+301487	盟固利	
+301488	豪恩汽电	
+301489	思泉新材	
+301491	汉桑科技	
+301498	乖宝宠物	
+301499	维科精密	
+301500	飞南资源	
+301501	恒鑫生活	
+301502	华阳智能	
+301503	智迪科技	
+301505	苏州规划	
+301507	民生健康	
+301508	中机认检	
+301509	金凯生科	
+301510	固高科技	
+301511	德福科技	
+301512	智信精密	
+301513	尚水智能	
+301515	港通医疗	
+301516	中远通	
+301517	陕西华达	
+301518	长华化学	
+301519	舜禹股份	
+301520	万邦医药	
+301522	上大股份	
+301525	儒竞科技	
+301526	国际复材	
+301528	多浦乐	
+301529	福赛科技	
+301531	春光集团	
+301533	威马农机	
+301535	浙江华远	
+301536	星宸科技	
+301538	骏鼎达	
+301539	宏鑫科技	
+301548	崇德科技	
+301550	斯菱智驱	
+301551	无线传媒	
+301552	科力装备	
+301555	惠柏新材	
+301556	托普云农	
+301557	常友科技	
+301558	三态股份	
+301559	中集环科	
+301560	众捷股份	
+301563	云汉芯城	
+301565	中仑新材	
+301566	达利凯普	
+301567	贝隆精密	
+301568	思泰克	
+301569	联亚药业	
+301571	国科天成	
+301575	艾芬达	
+301577	美信科技	
+301578	辰奕智能	
+301580	爱迪特	
+301581	黄山谷捷	
+301583	托伦斯	
+301584	建发致新	
+301585	蓝宇股份	
+301586	佳力奇	
+301587	中瑞股份	
+301588	美新科技	
+301589	诺瓦星云	
+301590	优优绿能	
+301591	肯特股份	
+301592	六九一二	
+301595	太力科技	
+301596	瑞迪智驱	
+301598	博科测试	
+301599	理奇智能	
+301600	慧翰股份	
+301601	惠通科技	
+301602	超研股份	
+301603	乔锋智能	
+301606	绿联科技	
+301607	富特科技	
+301608	博实结	
+301609	山大电力	
+301611	珂玛科技	
+301613	新铝时代	
+301616	浙江华业	
+301617	博苑新材	
+301618	长联科技	
+301622	英思特	
+301626	苏州天脉	
+301628	强达电路	
+301629	矽电股份	
+301630	同宇新材	
+301631	壹连科技	
+301632	广东建科	
+301633	港迪技术	
+301636	泽润新能	
+301638	南网数字	
+301655	绿控传动	
+301656	联合动力	
+301658	首航新能	
+301660	粤芯半导	
+301662	宏工科技	
+301665	泰禾股份	
+301666	大普微	
+301667	纳百川	
+301668	昊创瑞通	
+301669	高特电子	
+301677	欣兴工具	
+301678	新恒汇	
+301680	固德电材	
+301682	宏明电子	
+301683	慧谷新材	
+301686	中塑股份	
+301687	新广益	
+301688	格林生物	
+301689	电科思仪	
+301696	三瑞智能	
+301697	贝特利	
+301699	洛轴股份	
+301707	展芯股份	
+301716	鸿富诚	
+301717	超纯应材	
+301718	通则康威	
+302132	中航成飞	
+600000	浦发银行	gn_rzrq,gn_sgqgg,gn_bxzc,gn_xtzc,gn_shbd,gn_cdp,gn_jjzc
+600004	白云机场	gn_ztss,gn_jrcg,gn_QFIIzc,gn_cgjr
+600006	东风股份	gn_hwqc,gn_yjyj
+600007	中国国贸	gn_wzbj,gn_QFIIzc
+600008	首创环保	gn_ljfl,gn_xaxq,gn_hsdh,gn_gfcl,gn_wscl,gn_jnhb
+600009	上海机场	gn_rzrq,gn_sgqgg,gn_ztss,gn_bxzc,gn_xtzc,gn_QFIIzc,gn_shbd,gn_dsn
+600010	包钢股份	gn_rzrq,gn_ztss
+600011	华能国际	gn_fd,gn_tzh,gn_hHg,gn_rzrq,gn_ztss,gn_yq50,gn_jjzc
+600012	皖通高速	gn_hHg,gn_wjqy,gn_jrgg,gn_myyx,gn_QFIIzc
+600015	华夏银行	gn_rzrq,gn_QFIIzc
+600016	民生银行	gn_hHg,gn_rzrq,gn_bxzc,gn_jjzc
+600017	日照港	gn_dyzm,gn_hssl,gn_zmq,gn_rhmy
+600018	上港集团	gn_shzm,gn_ztss,gn_jrcg,gn_QFIIzc,gn_shbd
+600019	宝钢股份	gn_rzrq,gn_hgzb,gn_zzgn,gn_yjyj,gn_ztss,gn_QFIIzc,gn_shbd,gn_yq50,gn_cdp
+600020	中原高速	gn_jrcg,gn_cgjr
+600021	上海电力	gn_fd,gn_tjy,gn_gfgn,gn_yjys,gn_shbd,gn_cgjr
+600022	山东钢铁	gn_rzrq,gn_cgjr
+600023	浙能电力	gn_hdhn
+600025	华能水电	
+600026	中远海能	gn_hHg
+600027	华电国际	gn_fd,gn_hHg,gn_rzrq,gn_yjys,gn_ztss,gn_xtzc,gn_fcss,gn_yq50,gn_cgjr,gn_xny
+600028	中国石化	gn_hHg,gn_rzrq,gn_bxzc,gn_qszc,gn_yq50,gn_cdp,gn_jjzc
+600029	南方航空	gn_hHg,gn_rzrq,gn_sbzc,gn_bxzc,gn_yq50,gn_cgjr
+600030	中信证券	gn_hHg,gn_rzrq,gn_bxzc,gn_qszc,gn_yq50,gn_cdp,gn_jjzc,gn_gqgn
+600031	三一重工	gn_gfjg,gn_jght,gn_rzrq,gn_czt,gn_ztss,gn_bxzc,gn_QFIIzc,gn_gqjl
+600032	浙江新能	gn_fd
+600033	福建高速	gn_hxxa
+600035	楚天高速	gn_wlw,gn_whgh,gn_zzgn
+600036	招商银行	gn_hHg,gn_rzrq,gn_qhgn,gn_bxzc,gn_szbd,gn_yq50,gn_cdp,gn_jjzc
+600037	歌华有线	gn_whzx,gn_bcgn
+600038	中直股份	gn_dfj,gn_gfjg,gn_jmrh,gn_jght,gn_rzrq,gn_ztss,gn_qszc
+600039	四川路桥	gn_tzh,gn_cytq,gn_rzrq,gn_skgn,gn_cgjr
+600048	保利发展	gn_rzrq,gn_sbzc,gn_bxzc,gn_qszc,gn_yq50,gn_jjzc,gn_gqjl
+600050	中国联通	gn_5Ggn,gn_rzrq,gn_pggn,gn_sbzc,gn_yq50,gn_cdp,gn_jjzc
+600051	宁波联合	gn_skgn,gn_yjyj,gn_gqjl
+600052	东望时代	gn_jrcg,gn_cgjr
+600053	*ST九鼎	gn_yjys
+600054	黄山旅游	gn_hBg,gn_jrcg,gn_cgjr
+600055	万东医疗	
+600056	中国医药	gn_cxy,gn_jrcg,gn_cgjr
+600057	厦门象屿	gn_hxxa,gn_cgjr
+600058	五矿发展	gn_rzrq,gn_yq50
+600059	古越龙山	gn_rzrq,gn_jrcg,gn_cgjr
+600060	海信视像	gn_rzrq,gn_rhmy,gn_sbzc,gn_qszc,gn_jjzc,gn_gqjl
+600061	国投资本	gn_shzm,gn_shbd
+600062	华润双鹤	gn_fzy,gn_rzrq,gn_swym,gn_zzgn,gn_QFIIzc,gn_jjzc,gn_jxlg
+600063	皖维高新	gn_rzrq,gn_wjqy,gn_jrcg,gn_cgjr
+600064	南京高科	gn_jrgg,gn_ka,gn_jrcg,gn_yhfz,gn_cgjr
+600066	宇通客车	gn_rzrq,gn_jrcg,gn_bxzc,gn_QFIIzc,gn_jjzc,gn_gqjl
+600067	冠城新材	gn_djy,gn_hxxa,gn_rzrq,gn_ldc,gn_qhgn,gn_yjys,gn_jrcg,gn_xtzc,gn_gqjl
+600071	凤凰光学	gn_ldc,gn_spaq,gn_cgjr
+600072	中船科技	gn_fd,gn_gfjg,gn_jght,gn_hgzb,gn_zzgn,gn_qszc,gn_shbd
+600073	光明肉业	gn_zr,gn_sgqgg,gn_shbd
+600075	新疆天业	gn_sljs,gn_stny
+600076	康欣新材	gn_tzh,gn_hhsj,gn_ldc,gn_zzgn,gn_xny
+600078	澄星股份	gn_rzrq,gn_zzgn,gn_ckts
+600079	ST人福	gn_fzy,gn_rzrq,gn_whgh,gn_ka,gn_jrcg,gn_cgjr,gn_jjzc,gn_gqjl
+600080	ST金花	gn_cxy,gn_3Ddy,gn_sgn
+600081	东风科技	gn_hwqc,gn_qcdz,gn_yjys,gn_shbd
+600082	ST海泰	gn_cdgn,gn_mtjzm,gn_hljr
+600084	*ST尼雅	gn_jrcg,gn_gqgn
+600085	同仁堂	gn_fzy,gn_rzrq,gn_sbzc,gn_bxzc,gn_fcss,gn_cjxj,gn_jxlg
+600088	中视传媒	gn_whzx,gn_yjys
+600089	特变电工	gn_fd,gn_gfgn,gn_rzrq,gn_hdhn,gn_skgn,gn_fn,gn_fngn,gn_qszc,gn_xny
+600094	大名城	gn_hBg,gn_rzrq,gn_tdlz,gn_yjys
+600095	湘财股份	gn_gfgn,gn_jrgg,gn_jygn,gn_ka,gn_myyx,gn_jrcg,gn_cgjr
+600096	云天化	gn_djy,gn_tzh,gn_rzrq,gn_ldc,gn_jaz,gn_qszc,gn_fcss,gn_ckts
+600097	开创国际	gn_scp1,gn_sygg
+600098	广州发展	gn_gfcl,gn_jrcg,gn_qszc,gn_QFIIzc,gn_cgjr,gn_xny,gn_xhjj
+600099	林海股份	gn_zjtx,gn_zzgn,gn_yhfz,gn_ckts
+600100	同方股份	gn_gfjg,gn_wlw,gn_jght,gn_rzrq,gn_hsdh,gn_drn,gn_affw,gn_jzjn,gn_smx,gn_wlyx,gn_lszm,gn_yjys,gn_gxbj,gn_fcss
+600101	明星电力	gn_fdc,gn_cytq,gn_skgn,gn_yjys,gn_jrcg,gn_QFIIzc,gn_cgjr
+600103	青山纸业	gn_hxxa,gn_jrcg,gn_cgjr
+600104	上汽集团	gn_hwqc,gn_rzrq,gn_sgqgg,gn_ztss,gn_sbzc,gn_bxzc,gn_QFIIzc,gn_shbd,gn_jjzc
+600105	永鼎股份	gn_hwqc,gn_zjtx,gn_5Ggn,gn_cdgn,gn_myyy
+600106	重庆路桥	gn_cytq,gn_yyq,gn_jrcg,gn_xtzc,gn_cgjr
+600107	*ST尔雅	gn_rzrq,gn_jrcg,gn_cgjr,gn_gqgn
+600108	亚盛集团	gn_xczx,gn_xqzy,gn_rzrq,gn_tdlz,gn_sgn,gn_jrcg,gn_sbzc,gn_cgjr,gn_gqjl
+600109	国金证券	gn_cytq,gn_rzrq,gn_gqgn
+600110	诺德股份	gn_ldc,gn_tmj,gn_tsl,gn_cgjr
+600111	北方稀土	gn_xqzy,gn_rzrq,gn_ldc,gn_jjzc,gn_xny
+600113	浙江东日	gn_rzrq,gn_jrgg,gn_myyx,gn_jrcg,gn_cgjr
+600114	东睦股份	gn_tsl,gn_yjys,gn_wzbj,gn_gqjl
+600115	中国东航	gn_dfj,gn_hHg,gn_rzrq,gn_shzm,gn_ztss,gn_shbd,gn_dsn
+600116	三峡水利	gn_cytq,gn_rzrq,gn_sljs,gn_gfcl,gn_jrcg,gn_cgjr,gn_xhjj
+600117	西宁特钢	gn_cgjr
+600118	中国卫星	gn_dfj,gn_gfjg,gn_jmrh,gn_jght,gn_rzrq,gn_wxdh,gn_ztss,gn_QFIIzc,gn_yq50
+600119	*ST长投	gn_jrgg,gn_jrcg,gn_shbd
+600120	浙江东方	gn_jmrh,gn_rzrq,gn_jrgg,gn_jrcg,gn_cgjr
+600121	郑州煤电	gn_yjyj,gn_jrcg,gn_cgjr
+600123	兰花科创	gn_xqzy,gn_rzrq,gn_xtzc,gn_jjzc
+600125	铁龙物流	gn_tzh,gn_rzrq,gn_jrcg,gn_sbzc,gn_cgjr
+600126	杭钢股份	gn_zzgn
+600127	金健米业	gn_xczx,gn_czt,gn_jygn,gn_jycx,gn_zSTg
+600128	苏豪弘业	gn_whzx,gn_jrcg,gn_cgjr,gn_gqgn
+600129	太极集团	gn_cytq,gn_ka,gn_jrcg,gn_cgjr
+600130	波导股份	
+600131	国网信通	gn_cytq,gn_sljs,gn_xny
+600132	重庆啤酒	gn_cytq,gn_rzrq,gn_tygn,gn_wzbj
+600133	东湖高新	gn_whgh,gn_gfcl,gn_wscl,gn_jnhb,gn_jrcg,gn_cgjr,gn_xhjj
+600135	乐凯胶片	gn_gfgn,gn_xaxq,gn_ldc,gn_jjj,gn_jrcg,gn_cgjr
+600136	ST明诚	gn_whgh,gn_tygn,gn_jrcg,gn_cgjr
+600137	浪莎股份	
+600138	中青旅	gn_bcgn,gn_QFIIzc,gn_fcss
+600141	兴发集团	gn_lk,gn_xqzy,gn_rzrq,gn_cgl,gn_jrcg,gn_cgjr,gn_ckts
+600143	金发科技	gn_rzrq,gn_jrgg,gn_txw,gn_pggn,gn_stny,gn_myyx,gn_qszc
+600148	长春一东	gn_cxgg,gn_gfjg,gn_jmrh,gn_jght,gn_tmj
+600149	廊坊发展	gn_xaxq,gn_rzrq,gn_jjj,gn_jrcg
+600150	中国船舶	gn_fd,gn_gfjg,gn_jmrh,gn_jght,gn_rzrq,gn_hgzb,gn_yjyj,gn_qszc,gn_shbd,gn_yq50
+600151	航天机电	gn_gfgn,gn_gfjg,gn_jmrh,gn_jght,gn_yjys,gn_jrcg,gn_shbd,gn_cgjr,gn_xny
+600152	维科技术	gn_hwqc,gn_hdgn,gn_hdgn,gn_smx,gn_xny
+600153	建发股份	gn_hxxa,gn_rzrq,gn_jrcg,gn_bxzc,gn_cgjr
+600155	华创云信	gn_xaxq,gn_zzgn,gn_jjj
+600156	华升股份	gn_czt,gn_tdlz,gn_jrcg,gn_cgjr
+600157	永泰能源	gn_fdc,gn_rzrq,gn_yyq
+600158	中体产业	gn_rzrq,gn_tdlz,gn_tygn,gn_bcgn,gn_jjj,gn_smgn,gn_cgjr
+600159	大龙地产	gn_jjj
+600160	巨化股份	gn_tjy,gn_rzrq,gn_yjyj,gn_bxzc
+600161	天坛生物	gn_swym,gn_yjys,gn_byjj,gn_QFIIzc,gn_cjxj,gn_jxlg
+600162	香江控股	gn_skgn,gn_zzgn,gn_myyx
+600163	中闽能源	gn_fd,gn_gfgn,gn_hxxa,gn_rzrq,gn_zmgn,gn_fn,gn_zSTg
+600165	宁科生物	gn_jnhb,gn_sgn,gn_jrcg,gn_cgjr
+600166	福田汽车	gn_hwqc,gn_bdgn,gn_rzrq,gn_yjyj,gn_byjj,gn_jrcg,gn_qszc
+600167	联美控股	gn_zzgn
+600168	武汉控股	gn_whgh,gn_zzgn,gn_smgn,gn_wscl
+600169	ST太重	gn_fd,gn_rzrq,gn_hgzb,gn_qszc,gn_fcss
+600170	上海建工	gn_tzh,gn_rzrq,gn_sgqgg,gn_shzm,gn_jrcg,gn_shbd,gn_cgjr,gn_dsn
+600171	上海贝岭	gn_wlw,gn_cmp,gn_jrcg,gn_qszc,gn_shbd,gn_cgjr
+600172	黄河旋风	gn_gfjg,gn_yyq,gn_QFIIzc
+600173	卧龙新能	
+600176	中国巨石	gn_sbzc,gn_ckts
+600177	雅戈尔	gn_rzrq,gn_hljr,gn_jrcg,gn_bxzc,gn_cgjr
+600178	东安动力	gn_gfjg,gn_jght
+600179	安通控股	gn_hnzm,gn_rzrq,gn_zmgn
+600180	*ST瑞茂	gn_hhsj,gn_dsgn,gn_gqjl
+600182	S佳通	gn_wzbj,gn_ckts,gn_wgg
+600183	生益科技	gn_hwgn,gn_smx,gn_xtzc,gn_qszc,gn_gqjl
+600184	光电股份	gn_gfgn,gn_gfjg,gn_jght,gn_byjj,gn_xny
+600185	珠免集团	gn_rzrq,gn_sgqgg
+600186	莲花控股	gn_rzrq,gn_zSTg
+600187	*ST国中	gn_kqzl,gn_wscl
+600188	兖矿能源	gn_hHg,gn_rzrq
+600189	泉阳泉	gn_tzh,gn_cxgg,gn_hwgn,gn_tmj,gn_tdlz
+600191	华资实业	gn_jrcg,gn_cgjr
+600192	长城电工	gn_fd,gn_zndw,gn_ldc,gn_fn,gn_sqrl,gn_fngn,gn_yjys,gn_sgn,gn_xny
+600195	中牧股份	gn_swym,gn_smgn,gn_bxzc,gn_cgjr,gn_jxlg
+600196	复星医药	gn_cxy,gn_fzy,gn_myzl,gn_hHg,gn_rzrq,gn_swym,gn_ka,gn_sqrl,gn_myyy,gn_myyx,gn_jrcg,gn_sbzc,gn_bxzc,gn_fcss,gn_shbd
+600197	伊力特	gn_bjgn,gn_rzrq,gn_jrcg,gn_cgjr
+600198	大唐电信	gn_5Ggn,gn_wlw,gn_dzzf,gn_kdts,gn_qcdz,gn_wlyx
+600199	金种子酒	gn_bjgn,gn_rzrq,gn_jjzc
+600201	生物股份	gn_swym,gn_jxlg
+600202	哈空调	gn_hwfz,gn_cxgg,gn_hdhn,gn_zSTg
+600203	福日电子	gn_hxxa,gn_zncd,gn_lszm
+600206	有研新材	gn_xny
+600207	安彩高科	gn_gfgn,gn_cmp
+600208	衢州发展	gn_rzrq,gn_skgn,gn_jrgg,gn_myyx,gn_jrcg,gn_cgjr,gn_jjzc,gn_gqjl
+600210	紫江企业	gn_dfj,gn_ldc,gn_shbd
+600211	西藏药业	gn_jrgg,gn_zzgn
+600212	绿能慧充	gn_gykc,gn_stbk,gn_ldc,gn_jnhb
+600215	派斯林	gn_cxgg,gn_tmj,gn_tdlz
+600216	浙江医药	gn_cxy,gn_ndc,gn_rzrq,gn_swym,gn_ka,gn_wss,gn_cjxj
+600217	中再资环	gn_ljfl,gn_sgn
+600218	全柴动力	gn_rzrq,gn_wjqy,gn_QFIIzc
+600219	南山铝业	gn_dfj,gn_rzrq,gn_sbzc,gn_QFIIzc
+600221	海航控股	gn_hnzm,gn_hBg,gn_rzrq,gn_jrcg
+600222	太龙药业	gn_cxy,gn_CXOgn,gn_yjys,gn_jrcg,gn_cgjr
+600223	福瑞达	gn_hhsj,gn_rzrq,gn_yjys
+600226	亨通股份	gn_hdhn,gn_cgl,gn_cgjr,gn_ckts
+600227	赤天化	gn_zzgn,gn_cgjr
+600228	返利科技	gn_jrcg
+600229	城市传媒	gn_rzrq,gn_zmq,gn_rhmy,gn_jrcg,gn_cgjr,gn_ckts
+600230	沧州大化	gn_xaxq,gn_stbk,gn_rzrq,gn_jaz,gn_jjj
+600231	凌钢股份	gn_cxgg,gn_jrcg,gn_cgjr
+600232	金鹰股份	gn_ldc
+600233	圆通速递	gn_zxsy
+600234	科新发展	gn_stbk
+600235	民丰特纸	gn_xtzc
+600236	桂冠电力	gn_fd,gn_fn,gn_fngn,gn_cgjr
+600237	铜峰电子	gn_wjqy,gn_jrgg,gn_pggn
+600238	ST椰岛	gn_zjtx,gn_bjgn,gn_hnzm,gn_swrl,gn_yjys,gn_cgjr
+600239	ST云城	gn_rzrq,gn_QFIIzc
+600241	时代万恒	gn_ldc,gn_dyzm,gn_zmq,gn_cgjr,gn_ckts
+600243	*ST海华	gn_zjqrgn
+600246	万通发展	gn_xaxq,gn_tdlz,gn_jjj
+600248	陕建股份	gn_sgn,gn_cgjr
+600249	两面针	gn_jrcg,gn_cgjr
+600250	南京商旅	
+600251	新疆冠农	gn_lk,gn_xqzy,gn_skgn,gn_sbzc
+600252	中恒集团	gn_rzrq,gn_swym,gn_ka,gn_jrcg,gn_cgjr
+600255	鑫科材料	gn_ldc,gn_wjqy,gn_cdgn,gn_myyx,gn_cgjr
+600256	广汇能源	gn_tzh,gn_rzrq,gn_yyq,gn_yqgg,gn_bxzc,gn_jjzc,gn_xny
+600257	大湖股份	gn_bjgn,gn_scp1,gn_rzrq,gn_czt,gn_tdlz,gn_tygn,gn_sygg,gn_yjys
+600258	首旅酒店	gn_zzgn,gn_fcss
+600259	中稀有色	gn_hnzm,gn_xqzy,gn_rzrq,gn_qszc
+600261	阳光照明	gn_lszm,gn_jnhb,gn_cgjr
+600262	北方股份	gn_gfjg,gn_jght
+600265	*ST景谷	gn_stbk,gn_xqzy,gn_zSTg
+600266	城建发展	gn_xaxq,gn_rzrq,gn_jjj,gn_jrcg,gn_fcss,gn_cgjr,gn_jjzc
+600267	海正药业	gn_cxy,gn_fzy,gn_myzl,gn_rzrq,gn_swym,gn_ka,gn_sbzc,gn_bxzc,gn_cjxj,gn_jjzc,gn_ckts
+600268	国电南自	gn_zndw,gn_cdz,gn_jnhb,gn_qszc,gn_yhfz
+600269	赣粤高速	gn_hdhn,gn_jrcg,gn_cgjr,gn_zczr
+600271	航天信息	gn_gfjg,gn_wlw,gn_jght,gn_rzrq,gn_dzzf,gn_spaq,gn_xxaq,gn_bxzc,gn_zczr
+600272	开开实业	gn_hBg,gn_yjyj
+600273	嘉化能源	gn_tzh,gn_gfgn,gn_qny,gn_ldc,gn_zSTg,gn_jrcg,gn_cgjr
+600276	恒瑞医药	gn_cxy,gn_rzrq,gn_ka,gn_bxzc,gn_yhfz,gn_jjzc,gn_gqjl
+600278	东方创业	gn_sgqgg,gn_shzm,gn_jrcg,gn_shbd,gn_cgjr,gn_dsn,gn_ckts
+600279	重庆港	gn_cytq
+600280	中央商场	gn_nmgh,gn_yjys,gn_sbzc,gn_cgjr
+600281	华阳新材	gn_yjyj
+600282	南钢股份	gn_cgjr
+600283	钱江水利	gn_sljs
+600284	浦东建设	gn_shzm,gn_dsn
+600285	羚锐制药	gn_yjys,gn_QFIIzc,gn_cgjr,gn_gqjl
+600287	苏豪时尚	gn_tygn,gn_yjys,gn_jrcg,gn_cgjr,gn_gqgn
+600288	大恒科技	gn_zjtx,gn_rzrq,gn_spaq,gn_3Ddy,gn_jrcg,gn_fcss,gn_cgjr,gn_gqgn
+600289	ST信通	gn_5Ggn,gn_dzzf,gn_cdz,gn_gqjl
+600292	电投水电	gn_hwfz,gn_tzh,gn_tjy,gn_cytq,gn_hdhn,gn_kqzl,gn_gfcl,gn_yjys,gn_jrcg,gn_cgjr,gn_xhjj
+600293	三峡新材	gn_rzrq,gn_cgjr
+600295	鄂尔多斯	gn_gfgn,gn_hBg,gn_zczr
+600298	安琪酵母	gn_rzrq
+600299	安迪苏	gn_jaz,gn_wss
+600300	维维股份	gn_rzrq,gn_cgjr
+600301	华锡有色	gn_stbk,gn_rzrq
+600302	ST标准	gn_sgn,gn_jrcg,gn_cgjr
+600303	曙光股份	gn_cxgg,gn_jnhb,gn_zxsy
+600305	恒顺醋业	gn_jrgg,gn_qszc,gn_QFIIzc,gn_cgjr
+600307	酒钢宏兴	gn_hdhn,gn_sgn
+600308	华泰股份	gn_gfgn,gn_hhsj
+600309	万华化学	gn_hhsj,gn_rzrq,gn_jzjn,gn_jaz,gn_bxzc,gn_jjzc
+600310	广西能源	gn_fd,gn_jrcg,gn_cgjr
+600312	平高电气	gn_zndw,gn_rzrq
+600313	农发种业	gn_xczx,gn_tdlz
+600315	上海家化	gn_rzrq,gn_sbzc,gn_shbd,gn_jjzc,gn_gqjl
+600316	洪都航空	gn_dfj,gn_gfjg,gn_jmrh,gn_jght,gn_rzrq,gn_xtzc,gn_qszc,gn_cgjr
+600318	新力金融	gn_wjqy,gn_zzgn
+600319	亚星化学	gn_hhsj,gn_stbk,gn_zSTg
+600320	振华重工	gn_hBg,gn_hgzb,gn_shbd
+600322	津投城开	gn_jjj
+600323	瀚蓝环境	gn_ljfl,gn_gfcl,gn_wscl,gn_QFIIzc,gn_xhjj
+600325	华发股份	gn_rzrq,gn_sgqgg,gn_jrcg,gn_sbzc
+600326	西藏天路	gn_xqzy,gn_sljs,gn_skgn,gn_cgjr
+600327	大东方	gn_jrgg,gn_myyx,gn_jrcg,gn_cgjr
+600328	中盐化工	gn_ndc,gn_xqzy,gn_hdhn,gn_cgjr,gn_xny
+600329	达仁堂	gn_jygn,gn_ka
+600330	天通股份	gn_gfgn,gn_gfjg,gn_jght,gn_jrgg,gn_znjq,gn_fcss
+600331	宏达股份	gn_cytq,gn_xqzy,gn_jrcg,gn_xtzc,gn_cgjr,gn_gqgn
+600332	白云山	gn_cxy,gn_fzy,gn_hHg,gn_rzrq,gn_swym,gn_jrcg
+600333	长春燃气	gn_cxgg,gn_rzrq,gn_tmj
+600335	国机汽车	gn_tsl,gn_cgjr
+600336	澳柯玛	gn_ldc,gn_skgn,gn_rhmy,gn_cgjr
+600337	ST美克	gn_scp,gn_qszc,gn_gqjl,gn_ckts
+600338	西藏珠峰	gn_lk
+600339	中油工程	gn_tzh,gn_stbk,gn_zzgn,gn_jaz,gn_yqgg,gn_jrcg,gn_cgjr
+600340	*ST华幸	gn_xaxq,gn_rzrq,gn_jjj
+600343	航天动力	gn_dfj,gn_gfjg,gn_jmrh,gn_jght,gn_sgn
+600345	长江通信	gn_5Ggn,gn_wlw,gn_whgh,gn_wxdh,gn_kdts,gn_zncd,gn_yjyj,gn_gqjl
+600346	恒力石化	gn_txw,gn_zmgn,gn_zSTg,gn_zxsy
+600348	华阳股份	gn_djy,gn_ndc,gn_xqzy,gn_rzrq
+600350	山东高速	gn_dyzm,gn_wscl,gn_zmq,gn_jrcg,gn_cgjr
+600351	亚宝药业	gn_cxy,gn_swym,gn_myyx,gn_ytgn
+600352	浙江龙盛	gn_yjys,gn_qszc,gn_fcss,gn_cgjr
+600353	旭光电子	gn_gfjg,gn_jmrh,gn_cytq,gn_jght
+600354	敦煌种业	gn_xczx,gn_rzrq,gn_tdlz,gn_stny,gn_swyz,gn_sgn,gn_cgjr,gn_gqjl
+600356	恒丰纸业	
+600358	国旅联合	gn_tygn
+600359	新农开发	gn_gfgn,gn_xczx,gn_skgn
+600360	华微电子	gn_cxgg,gn_jmrh,gn_cmp,gn_tmj,gn_lszm,gn_yjys,gn_jrcg
+600361	创新新材	gn_smgn,gn_bxzc,gn_QFIIzc
+600362	江西铜业	gn_hHg,gn_xqzy,gn_rzrq,gn_yjyj,gn_ztss,gn_zczr
+600363	ST联光	gn_gfjg,gn_jmrh,gn_jght,gn_lszm,gn_jnhb,gn_cgjr
+600365	ST通葡	
+600366	宁波韵升	gn_rzrq,gn_fn,gn_fngn,gn_cgjr
+600367	红星发展	gn_lk,gn_xqzy,gn_ldc,gn_ckts
+600368	五洲交通	gn_skgn,gn_hssl,gn_yjyj
+600369	西南证券	gn_cytq,gn_rzrq,gn_xtzc
+600370	*ST三房	
+600371	万向德农	gn_xczx,gn_stny,gn_swyz,gn_swrl,gn_yjyj
+600372	中航机载	gn_dfj,gn_gfjg,gn_jmrh,gn_jght,gn_rzrq,gn_bxzc,gn_xtzc,gn_qszc
+600373	中文传媒	
+600375	汉马科技	gn_hdgn,gn_hdgn,gn_stbk,gn_wjqy,gn_yjys
+600376	首开股份	gn_xaxq,gn_rzrq,gn_jjj,gn_bxzc,gn_cgjr
+600377	宁沪高速	gn_hHg,gn_qszc,gn_QFIIzc
+600378	昊华科技	gn_tzh,gn_tjy,gn_gfjg,gn_krb,gn_cytq,gn_yyq,gn_jnhb
+600379	宝光股份	gn_sgn,gn_bxzc
+600380	健康元	gn_cxy,gn_yjys,gn_jrcg,gn_szbd,gn_cgjr
+600381	青海春天	gn_bjgn,gn_zmgn,gn_gqjl
+600382	广东明珠	gn_jrcg,gn_cgjr
+600383	金地集团	gn_rzrq,gn_bxzc,gn_xtzc,gn_szbd,gn_jjzc
+600386	北巴传媒	gn_whzx
+600388	紫金龙净	gn_tjy,gn_hxxa,gn_kqzl,gn_jnhb,gn_gqjl
+600389	江山股份	gn_xczx,gn_cgl,gn_yjys,gn_jrcg,gn_QFIIzc,gn_yhfz,gn_ckts
+600390	五矿资本	gn_stbk,gn_ldc,gn_czt,gn_zzgn,gn_tsl,gn_cgjr,gn_zczr
+600391	航发科技	gn_dfj,gn_gfjg,gn_cytq,gn_jght
+600392	盛和资源	gn_zzgn
+600395	盘江股份	gn_rzrq,gn_yjyj,gn_jrcg,gn_cgjr
+600396	华电辽能	gn_fd,gn_zzgn,gn_fn,gn_fngn,gn_zxsy,gn_xny
+600397	江钨装备	gn_yjyj
+600398	海澜之家	gn_smgn,gn_cgjr
+600399	抚顺特钢	gn_cxgg,gn_gfjg,gn_jght,gn_cgjr
+600400	红豆股份	gn_jrgg,gn_myyx
+600403	大有能源	
+600405	动力源	gn_gykc,gn_hdgn,gn_hdgn,gn_ldc,gn_kqzl,gn_cdz,gn_zSTg
+600406	国电南瑞	gn_hdgn,gn_hdgn,gn_zndw,gn_rzrq,gn_cdz,gn_yhfz,gn_yq50,gn_jjzc
+600408	安泰集团	gn_rzrq,gn_zmgn,gn_zSTg
+600409	三友化工	gn_yjys,gn_yq50,gn_ckts
+600410	华胜天成	gn_gcrj,gn_gqjl
+600415	小商品城	gn_rzrq,gn_jrgg,gn_dsgn,gn_hljr,gn_nmgh,gn_jrcg,gn_sbzc,gn_cgjr
+600416	湘电股份	gn_fd,gn_gfjg,gn_jmrh,gn_jght,gn_hdhn,gn_czt,gn_fn,gn_cdgn,gn_fngn,gn_xny
+600418	江淮汽车	gn_hwqc,gn_hmgn,gn_rzrq,gn_wjqy,gn_tsl,gn_yjys,gn_bxzc,gn_QFIIzc
+600419	天润乳业	gn_ytgn
+600420	国药现代	gn_zzgn,gn_qszc
+600422	昆药集团	gn_cxy,gn_yjys,gn_gqjl
+600423	*ST柳化	gn_yjyj,gn_QFIIzc
+600425	青松建化	gn_rzrq,gn_fn,gn_fngn,gn_yjyj,gn_qszc
+600426	华鲁恒升	gn_djy,gn_hhsj,gn_rzrq,gn_jaz,gn_bxzc,gn_qszc
+600428	中远海特	gn_hgzb,gn_hssl,gn_ztss,gn_yq50
+600429	三元股份	gn_zzgn,gn_ytgn,gn_yjyj
+600433	冠豪高新	gn_rzrq,gn_bcgn
+600435	北方导航	gn_gfjg,gn_jght,gn_rzrq
+600436	片仔癀	gn_zjtx,gn_hxxa,gn_rzrq,gn_hssl,gn_ka,gn_sbzc
+600438	通威股份	gn_gtk,gn_TOPCon,gn_HITdc,gn_gfgn,gn_xczx,gn_cytq,gn_yjys,gn_xny
+600439	ST瑞贝卡	gn_cgjr
+600444	国机通用	gn_wjqy,gn_zmgn
+600446	金证股份	gn_dsgn,gn_hljr,gn_gqjl
+600448	华纺股份	gn_hhsj
+600449	宁夏建材	gn_rzrq,gn_sgn,gn_cgjr
+600452	涪陵电力	gn_cytq,gn_jrcg,gn_cgjr
+600455	博通股份	gn_sgn
+600456	宝钛股份	gn_dfj,gn_gfjg,gn_jght,gn_xqzy,gn_rzrq,gn_3Ddy,gn_hsdh,gn_sgn,gn_QFIIzc,gn_zczr
+600458	时代新材	gn_fd,gn_rzrq,gn_czt,gn_hsdh,gn_txw,gn_wscl
+600459	贵研铂业	gn_zjtx,gn_kqzl,gn_gfcl
+600460	士兰微	gn_cmp,gn_lszm,gn_yjys
+600461	洪城环境	gn_wscl,gn_qszc
+600463	空港股份	gn_xaxq,gn_jjj,gn_jygn
+600467	好当家	gn_scp1,gn_rzrq,gn_sygg,gn_jrcg,gn_bxzc,gn_cgjr
+600468	百利电气	gn_fd,gn_cdgn,gn_qszc,gn_cgjr
+600469	风神股份	gn_jrcg,gn_cgjr,gn_ckts
+600470	六国化工	gn_rzrq,gn_ldc,gn_wjqy,gn_yjyj,gn_xtzc
+600475	华光环能	gn_tzh,gn_tjy,gn_ljfl,gn_gfcl,gn_swrl,gn_jnhb,gn_jrcg,gn_yhfz,gn_xhjj
+600476	*ST湘邮	gn_czt,gn_gcrj,gn_jrcg
+600477	杭萧钢构	gn_gtk
+600478	科力远	gn_rzrq,gn_ldc,gn_czt,gn_myyx,gn_ztss
+600479	千金药业	gn_czt,gn_cgjr
+600480	凌云股份	gn_gfjg,gn_jmrh,gn_xaxq,gn_jght,gn_jjj
+600481	双良节能	gn_tzh,gn_hsdh,gn_drn,gn_wscl,gn_yjys
+600482	中国动力	gn_gfgn,gn_gfjg,gn_jmrh,gn_xaxq,gn_jght,gn_ldc,gn_skgn,gn_zzgn,gn_jjj,gn_xny
+600483	福能股份	gn_fd,gn_hxxa,gn_rzrq,gn_hdhn,gn_fn,gn_jrcg,gn_cgjr
+600486	扬农化工	gn_xczx,gn_cgl,gn_yjys,gn_QFIIzc,gn_yhfz,gn_ckts
+600487	亨通光电	gn_fd,gn_hwgn,gn_5Ggn,gn_kdts,gn_yjyj,gn_jrcg,gn_cgjr
+600488	津药药业	gn_zzgn,gn_cgjr
+600489	中金黄金	gn_hjgn,gn_rzrq,gn_bxzc,gn_yq50
+600490	鹏欣资源	gn_rzrq,gn_shbd
+600491	ST龙元	gn_rzrq,gn_jrgg,gn_yjyj
+600493	凤竹纺织	gn_hxxa,gn_zSTg
+600495	晋西车轴	gn_gfjg,gn_jmrh,gn_jght,gn_rzrq
+600496	精工钢构	gn_wjqy,gn_gqjl
+600497	驰宏锌锗	gn_xqzy,gn_rzrq,gn_zczr
+600498	烽火通信	gn_5Ggn,gn_rzrq,gn_whgh,gn_kdts,gn_jrcg,gn_bxzc,gn_QFIIzc,gn_gqjl
+600499	科达制造	gn_lk,gn_ldc,gn_kqzl,gn_xtzc,gn_gqjl
+600500	中化国际	gn_yqgg,gn_ztss,gn_jrcg,gn_gqgn
+600501	航天晨光	gn_dfj,gn_ljfl,gn_gfjg,gn_jmrh,gn_jght,gn_wxdh
+600502	安徽建工	gn_rzrq,gn_sljs
+600503	华丽家族	gn_rzrq,gn_smx,gn_cgjr
+600505	西昌电力	gn_fd,gn_gfgn,gn_cytq,gn_skgn,gn_fn,gn_jrcg,gn_cgjr
+600506	统一股份	gn_xczx,gn_tdlz
+600507	方大特钢	gn_ztss,gn_jrcg,gn_cgjr,gn_gqjl,gn_zczr
+600508	上海能源	gn_yjyj,gn_ztss,gn_shbd,gn_yq50
+600509	天富能源	gn_gfgn,gn_yyq,gn_smx
+600510	黑牡丹	gn_tdlz,gn_yjyj,gn_jrcg,gn_cgjr
+600511	国药股份	gn_zzgn,gn_bxzc
+600512	腾达建设	
+600513	联环药业	gn_cxy,gn_swym,gn_cjxj,gn_jxlg
+600515	海南机场	gn_hnzm,gn_rzrq,gn_ssgn,gn_zzgn,gn_tdlz,gn_hssl
+600516	方大炭素	gn_rzrq,gn_hdhn,gn_txw,gn_smx,gn_sgn
+600517	国网英大	gn_fdc,gn_tzh,gn_tjy,gn_jnhb,gn_QFIIzc,gn_shbd
+600518	康美药业	gn_rzrq,gn_myyy,gn_jrcg,gn_cjxj,gn_jjzc
+600519	贵州茅台	gn_bjgn,gn_rzrq,gn_scp,gn_bxzc,gn_QFIIzc,gn_jjzc
+600520	三佳科技	gn_stbk,gn_wjqy
+600521	华海药业	gn_cxy,gn_fzy,gn_sbzc,gn_jjzc,gn_gqjl
+600522	中天科技	gn_fd,gn_5Ggn,gn_ldc,gn_hgzb,gn_kdts,gn_cdgn,gn_qszc,gn_yhfz
+600523	贵航股份	gn_gfjg,gn_jght,gn_ztss
+600525	长园集团	gn_zndw,gn_wlw,gn_cdz,gn_qcdz,gn_xtzc,gn_fcss,gn_szbd
+600526	菲达环保	gn_tzh,gn_kqzl,gn_wscl,gn_yjys,gn_jnhb
+600527	江南高纤	gn_jrgg,gn_ytgn
+600528	中铁工业	gn_cytq,gn_rzrq,gn_yq50,gn_zczr
+600529	山东药玻	gn_hhsj
+600530	ST交昂	gn_swym,gn_gxbj,gn_jrcg,gn_shbd,gn_cgjr
+600531	豫光金铅	gn_hjgn,gn_gfcl,gn_ckts,gn_xhjj
+600533	栖霞建设	gn_jrgg,gn_smgn,gn_yhfz,gn_cgjr
+600535	天士力	gn_cxy,gn_rzrq,gn_jrgg,gn_ka,gn_sbzc,gn_bxzc,gn_jjzc
+600536	中国软件	gn_gcrj
+600537	*ST亿晶	gn_TOPCon,gn_gfgn,gn_cgjr
+600538	国发股份	gn_xny
+600539	狮头股份	gn_stbk
+600540	新赛股份	gn_fd,gn_fn,gn_fngn,gn_zSTg
+600543	*ST莫高	gn_rzrq,gn_sgn
+600545	卓郎智能	gn_rzrq,gn_gfcl,gn_wscl,gn_xhjj
+600546	山煤国际	gn_HITdc,gn_stbk,gn_rzrq,gn_myyx,gn_sbzc,gn_bxzc
+600547	山东黄金	gn_hjgn,gn_rzrq,gn_sbzc,gn_bxzc,gn_cdp,gn_jjzc,gn_zczr
+600548	深高速	gn_fd,gn_hHg,gn_szbd
+600549	厦门钨业	gn_hxxa,gn_xqzy,gn_rzrq,gn_ldc,gn_smx,gn_ckts
+600550	保变电气	gn_gfgn,gn_xaxq,gn_hdhn,gn_fn,gn_fngn,gn_QFIIzc,gn_yq50,gn_xny
+600551	时代出版	gn_wjqy,gn_whzx,gn_cgjr
+600552	凯盛科技	gn_cmp,gn_zzgn,gn_QFIIzc
+600556	天下秀	
+600557	康缘药业	gn_rzrq,gn_yhfz,gn_jjzc,gn_jxlg
+600558	大西洋	gn_cytq,gn_hdhn,gn_cgjr
+600559	老白干酒	gn_bjgn,gn_rzrq,gn_sbzc
+600560	金自天正	gn_zndw,gn_znjq,gn_zjqrgn
+600561	江西长运	
+600562	国睿科技	gn_gfjg,gn_jmrh,gn_jght
+600563	法拉电子	gn_hxxa,gn_cmp
+600566	济川药业	gn_jnhb
+600567	山鹰国际	gn_wjqy,gn_yjys
+600568	ST中珠	gn_myzl,gn_rzrq,gn_ka
+600569	安阳钢铁	
+600570	恒生电子	gn_dsgn,gn_hljr,gn_qhgn,gn_cgjr,gn_jjzc,gn_gqjl
+600571	信雅达	gn_dzzf,gn_jnhb,gn_jrcg,gn_cgjr,gn_gqjl
+600572	康恩贝	gn_cxy,gn_zjtx,gn_myzl,gn_jrgg,gn_swym,gn_ka,gn_yjys,gn_fcss,gn_jxlg,gn_zczr
+600573	惠泉啤酒	
+600575	淮河能源	gn_wjqy,gn_skgn,gn_zzgn,gn_sbzc
+600576	祥源文旅	gn_skgn
+600577	精达股份	gn_gykc,gn_xmgn,gn_jmrh,gn_wlw,gn_wjqy,gn_zzgn,gn_bxzc,gn_xtzc,gn_zczr
+600578	京能电力	gn_fd,gn_fn,gn_fngn,gn_yjys,gn_xny
+600579	中化装备	gn_ckts
+600580	卧龙电驱	gn_fd,gn_ldc,gn_yjys,gn_jrcg,gn_qszc,gn_cgjr,gn_xny
+600581	*ST八钢	gn_stbk
+600582	天地科技	gn_rzrq,gn_sbzc,gn_gqjl,gn_zczr
+600583	海油工程	gn_krb,gn_rzrq,gn_hgzb,gn_fn,gn_yqgg,gn_fngn,gn_yjys,gn_sbzc,gn_qszc,gn_yq50
+600584	长电科技	gn_hwhs,gn_cmp,gn_dzzf,gn_zncd,gn_lszm
+600585	海螺水泥	gn_hHg,gn_rzrq,gn_wjqy,gn_xtzc,gn_QFIIzc,gn_jjzc,gn_ckts,gn_zczr
+600586	金晶科技	gn_gtk,gn_gfgn,gn_hhsj,gn_jzjn,gn_jnhb,gn_xtzc,gn_zczr
+600587	新华医疗	gn_hhsj,gn_xtzc
+600588	用友网络	gn_rzrq,gn_gcrj,gn_bxzc,gn_QFIIzc,gn_gqjl
+600589	大位科技	gn_gfgn,gn_xmgn,gn_bxzc
+600590	泰豪科技	gn_gfjg,gn_jmrh,gn_zndw,gn_jght,gn_jzjn,gn_xny
+600592	龙溪股份	gn_dfj,gn_gfjg,gn_hxxa,gn_jght,gn_zjqrgn,gn_yjyj,gn_jrcg,gn_cgjr
+600593	大连圣亚	gn_jrcg,gn_zxsy,gn_cgjr
+600594	益佰制药	gn_swym,gn_ka,gn_myyy,gn_QFIIzc,gn_jjzc,gn_gqjl
+600595	中孚实业	gn_cdgn,gn_wzbj,gn_cgjr
+600596	新安股份	gn_djy,gn_skgn,gn_jrgg,gn_cgl,gn_yjys,gn_jrcg,gn_QFIIzc,gn_fcss
+600597	光明乳业	gn_sgqgg,gn_byjj,gn_sbzc,gn_shbd,gn_gqjl
+600598	北大荒	gn_cxgg,gn_xczx,gn_rzrq,gn_tdlz,gn_swrl,gn_QFIIzc,gn_cgjr
+600600	青岛啤酒	gn_hHg,gn_rzrq,gn_sbzc,gn_bxzc
+600601	方正科技	gn_gxbj,gn_shbd
+600602	云赛智联	gn_gfjg,gn_wlw,gn_jght,gn_hBg,gn_spaq,gn_shbd
+600603	广汇物流	gn_stbk,gn_skgn,gn_zzgn,gn_shbd
+600604	市北高新	gn_hBg,gn_zzgn,gn_jrcg,gn_shbd
+600605	汇通能源	gn_fn,gn_fngn,gn_shbd,gn_xny
+600606	绿地控股	gn_rzrq,gn_jrgg,gn_sgqgg,gn_jrcg,gn_shbd,gn_cgjr
+600609	金杯汽车	gn_rzrq
+600610	中毅达	gn_hBg,gn_sgqgg,gn_shbd,gn_wgg
+600611	大众交通	gn_hBg,gn_jrgg,gn_tsl,gn_shzm,gn_ztss,gn_jrcg,gn_qszc,gn_shbd,gn_cgjr,gn_dsn,gn_zczr
+600612	老凤祥	gn_hjgn,gn_hBg,gn_scp,gn_byjj,gn_shbd,gn_cgjr
+600613	神奇制药	gn_hBg,gn_shbd
+600615	鑫源智造	gn_hwqc,gn_shbd
+600616	金枫酒业	gn_rzrq,gn_sgqgg,gn_shbd
+600617	国新能源	gn_hBg,gn_shbd
+600618	氯碱化工	gn_hBg,gn_jaz,gn_sgqgg,gn_yjyj,gn_shbd,gn_ckts
+600619	海立股份	gn_hBg,gn_drn,gn_sgqgg,gn_shbd
+600620	天宸股份	gn_shbd
+600621	华鑫股份	gn_sgqgg,gn_jrcg,gn_shbd,gn_cgjr
+600622	光大嘉宝	gn_hdhn,gn_jrcg,gn_shbd
+600623	华谊集团	gn_hBg,gn_sgqgg,gn_jrcg,gn_shbd,gn_cgjr,gn_ckts
+600624	ST复华	gn_gxbj,gn_shbd
+600626	申达股份	gn_tdlz,gn_shbd
+600628	新世界	gn_sgqgg,gn_shzm,gn_shbd,gn_dsn
+600629	华建集团	
+600630	龙头股份	gn_kqzl,gn_sgqgg,gn_shzm,gn_shbd,gn_dsn
+600633	浙数文化	gn_gtdc,gn_whzx,gn_wlyx,gn_yjys,gn_shbd
+600635	大众公用	gn_hHg,gn_jrcg,gn_fcss,gn_shbd,gn_cgjr
+600637	东方明珠	gn_rzrq,gn_whzx,gn_sgqgg,gn_wlyx,gn_bxzc,gn_shbd
+600638	新黄浦	gn_jrcg,gn_shbd,gn_cgjr,gn_gqgn
+600639	浦东金桥	gn_hBg,gn_shzm,gn_jrcg,gn_xtzc,gn_shbd,gn_cgjr,gn_dsn
+600640	国脉文化	gn_zzgn,gn_bcgn,gn_shbd,gn_cgjr
+600641	先导基电	gn_TOPCon,gn_wzbj,gn_shbd
+600642	申能股份	gn_fd,gn_rzrq,gn_hdhn,gn_fn,gn_fngn,gn_yjys,gn_jrcg,gn_sbzc,gn_shbd,gn_cgjr,gn_xny
+600643	爱建集团	gn_shzm,gn_yjys,gn_xtzc,gn_shbd
+600644	乐山电力	gn_gfgn,gn_cytq,gn_rzrq,gn_jrcg,gn_cgjr,gn_xny
+600645	中源协和	gn_cxy,gn_myzl,gn_rzrq,gn_swym,gn_jygn,gn_jycx,gn_xtzc,gn_shbd
+600648	外高桥	gn_hBg,gn_shzm,gn_shbd,gn_cgjr,gn_dsn
+600649	城投控股	gn_rzrq,gn_gfcl,gn_wscl,gn_jnhb,gn_jrcg,gn_qszc,gn_shbd,gn_cgjr,gn_xhjj
+600650	锦江在线	gn_hBg,gn_sgqgg,gn_shzm,gn_jrcg,gn_shbd,gn_cgjr
+600651	飞乐音响	gn_sgqgg,gn_lszm,gn_yjyj,gn_jrcg,gn_QFIIzc,gn_shbd,gn_cgjr
+600653	申华控股	gn_fn,gn_fngn,gn_shbd,gn_cgjr,gn_xny
+600654	中安科	gn_zzgn,gn_affw,gn_qcdz,gn_sgqgg,gn_jrcg,gn_shbd
+600655	豫园股份	gn_bjgn,gn_hjgn,gn_rzrq,gn_sgqgg,gn_shzm,gn_yjys,gn_jrcg,gn_sbzc,gn_QFIIzc,gn_shbd,gn_cgjr,gn_dsn
+600657	信达地产	gn_jjj
+600658	电子城	gn_yjys
+600660	福耀玻璃	gn_hxxa,gn_hHg,gn_rzrq,gn_sbzc,gn_QFIIzc
+600661	昂立教育	gn_gfgn,gn_gxbj,gn_shbd,gn_xny
+600662	外服控股	gn_whzx,gn_tdlz,gn_sgqgg,gn_ztss,gn_shbd,gn_dsn,gn_zczr
+600663	陆家嘴	gn_hBg,gn_sgqgg,gn_shzm,gn_xtzc,gn_shbd,gn_dsn
+600664	哈药股份	gn_rzrq,gn_ka
+600665	天地源	gn_shbd
+600666	奥瑞德	gn_cytq,gn_zzgn,gn_xtzc,gn_jxlg
+600667	太极实业	gn_rzrq,gn_zzgn,gn_yjyj
+600668	尖峰集团	gn_cxy,gn_bjgn,gn_rzrq,gn_cgjr
+600671	天目药业	
+600673	东阳光	gn_gfgn,gn_zczr
+600674	川投能源	gn_gfgn,gn_cytq,gn_rzrq,gn_yjys,gn_QFIIzc,gn_xny
+600675	中华企业	gn_stbk,gn_rzrq,gn_tdlz,gn_sgqgg,gn_jrcg,gn_shbd,gn_cgjr,gn_dsn
+600676	久事动娱	gn_shzm,gn_ztss,gn_shbd,gn_dsn,gn_zczr
+600678	ST金顶	gn_cytq
+600679	上海凤凰	gn_hBg,gn_jrgg,gn_zzgn,gn_shbd
+600681	百川能源	gn_byjj,gn_cgjr
+600682	南京新百	gn_cxy,gn_zzgn,gn_yjyj,gn_jrcg,gn_cgjr
+600683	京投发展	gn_sbjx,gn_tdlz
+600684	珠江股份	gn_smgn
+600685	中船防务	gn_gfjg,gn_jght,gn_hHg,gn_hgzb,gn_cgjr
+600686	金龙汽车	gn_bdgn,gn_hxxa,gn_sqrl
+600688	上海石化	gn_hHg,gn_txw,gn_yqgg,gn_shbd,gn_wgg
+600689	上海三毛	gn_hBg,gn_jygn,gn_sgqgg,gn_shzm,gn_yjyj,gn_jrcg,gn_shbd,gn_cgjr
+600690	海尔智家	gn_rzrq,gn_sgqgg,gn_rhmy,gn_xtzc,gn_jjzc,gn_gqjl,gn_zczr
+600691	潞化科技	gn_cytq,gn_zmgn,gn_smx
+600692	亚通股份	gn_rzrq,gn_tdlz,gn_smgn,gn_myyx,gn_shbd,gn_cgjr,gn_dsn
+600693	东百集团	gn_hxxa,gn_nmgh
+600694	大商股份	gn_rzrq,gn_nmgh,gn_bxzc,gn_zxsy,gn_jjzc
+600697	欧亚集团	gn_cxgg,gn_tmj,gn_nmgh,gn_sbzc,gn_QFIIzc
+600698	湖南天雁	gn_gfjg,gn_jmrh,gn_jght,gn_hBg
+600699	均胜电子	gn_gykc,gn_tmj,gn_tsl,gn_qcdz,gn_yjys
+600702	舍得酒业	gn_bjgn,gn_cytq,gn_rzrq,gn_yjyj,gn_jjzc
+600703	三安光电	gn_gfgn,gn_rzrq,gn_lszm,gn_xtzc,gn_jjzc
+600704	物产中大	gn_zzgn,gn_jrcg,gn_cgjr,gn_gqgn
+600706	曲江文旅	gn_sgn
+600707	彩虹股份	gn_zSTg,gn_sgn
+600708	光明地产	gn_sgqgg,gn_shzm,gn_yjys,gn_shbd,gn_dsn,gn_zczr
+600710	XD苏美达	gn_TOPCon,gn_gfgn,gn_stbk,gn_zzgn
+600711	盛屯矿业	gn_hxxa,gn_hjgn,gn_rzrq
+600712	南宁百货	gn_hssl,gn_nmgh,gn_yjyj,gn_xtzc
+600713	南京医药	gn_zSTg,gn_xtzc,gn_cgjr
+600714	金瑞矿业	gn_xqzy,gn_yjys
+600715	文投控股	gn_zxsy
+600716	凤凰股份	gn_whzx,gn_cgjr
+600717	天津港	gn_xaxq,gn_jjj,gn_hssl,gn_mtjzm,gn_ztss
+600718	东软集团	gn_wlw,gn_qcdz,gn_gcrj,gn_ztss,gn_fcss,gn_zxsy
+600719	大连热电	gn_ztss,gn_zxsy
+600720	中交设计	gn_rzrq,gn_yjys,gn_sgn
+600721	百花医药	gn_cxy,gn_CXOgn,gn_CROgn,gn_stbk,gn_zzgn
+600722	金牛化工	gn_xaxq,gn_jjj
+600724	宁波富达	gn_gfcl,gn_wscl,gn_xtzc,gn_xhjj
+600725	云维股份	gn_stbk,gn_jrcg,gn_cgjr,gn_zczr
+600726	华电能源	gn_hBg,gn_gfcl,gn_jrcg,gn_cgjr,gn_xhjj,gn_zczr
+600727	鲁北化工	
+600728	佳都科技	gn_5Ggn,gn_jrgg,gn_affw,gn_myyx,gn_wgg
+600729	重百集团	gn_cytq,gn_zzgn,gn_nmgh,gn_sbzc
+600730	*ST高科	gn_zSTg,gn_gxbj,gn_shbd
+600731	湖南海利	gn_czt,gn_ckts
+600732	爱旭股份	gn_stbk,gn_shzm,gn_shbd,gn_dsn
+600733	北汽蓝谷	gn_hwqc,gn_hdgn,gn_hdgn,gn_gtdc,gn_cytq,gn_wgg
+600734	*ST实达	gn_hwgn,gn_jmrh,gn_hxxa,gn_wlw,gn_skgn,gn_zzgn,gn_affw
+600735	ST新华锦	gn_hhsj,gn_smx,gn_dyzm,gn_ytgn,gn_zmq,gn_rhmy
+600736	苏州高新	gn_jmrh,gn_jrcg,gn_yhfz,gn_cgjr
+600737	中粮糖业	gn_cgjr
+600738	丽尚国潮	gn_zzgn,gn_yjys,gn_sgn,gn_cgjr,gn_zczr
+600739	辽宁成大	gn_rzrq,gn_yyq,gn_jrcg,gn_xtzc,gn_qszc,gn_fcss,gn_cgjr
+600740	山西焦化	gn_rzrq,gn_zzgn
+600741	华域汽车	gn_rzrq,gn_qcdz,gn_sgqgg,gn_jrcg,gn_sbzc,gn_bxzc,gn_shbd,gn_jjzc,gn_dsn
+600742	富维股份	gn_cxgg,gn_rzrq,gn_tmj,gn_QFIIzc,gn_cgjr
+600743	华远控股	gn_rzrq,gn_jjj
+600744	华银电力	gn_fd,gn_tzh,gn_tjy,gn_rzrq,gn_czt,gn_skgn,gn_yyq,gn_fn,gn_zSTg,gn_jrcg,gn_cgjr
+600745	*ST闻泰	gn_skgn,gn_zzgn
+600746	江苏索普	gn_qny
+600748	上实发展	gn_rzrq,gn_tdlz,gn_sgqgg,gn_shbd
+600749	西藏旅游	
+600750	华润江中	gn_rzrq,gn_ytgn,gn_jrcg,gn_cgjr
+600751	海航科技	gn_hBg,gn_jjj,gn_mtjzm,gn_wgg
+600753	ST海钦	gn_zSTg
+600754	锦江酒店	gn_hBg,gn_sgqgg,gn_shzm,gn_jrcg,gn_shbd,gn_cgjr,gn_dsn
+600755	厦门国贸	gn_hxxa,gn_jrcg,gn_cgjr,gn_gqgn
+600756	浪潮软件	gn_gcrj
+600757	长江传媒	gn_whgh,gn_whzx,gn_shbd,gn_cgjr
+600758	辽宁能源	gn_fd
+600759	ST洲际	gn_hnzm,gn_rzrq,gn_skgn,gn_ssgn,gn_zzgn,gn_tdlz
+600760	中航沈飞	gn_dfj,gn_gfjg,gn_jght,gn_stbk,gn_zzgn,gn_zSTg,gn_byjj
+600761	安徽合力	gn_wjqy
+600763	通策医疗	gn_myyy,gn_ytgn
+600764	中国海防	gn_fd,gn_gfjg,gn_jmrh,gn_jght,gn_dzzf
+600765	中航重机	gn_dfj,gn_gfjg,gn_jmrh,gn_jght,gn_3Ddy,gn_fn,gn_yjys
+600768	富邦新材	gn_zzgn,gn_zSTg
+600769	祥龙电业	gn_whgh
+600770	综艺股份	gn_gfgn,gn_5Ggn,gn_wlw,gn_rzrq,gn_affw,gn_bcgn,gn_cdgn,gn_wlyx,gn_ztss,gn_fcss,gn_yhfz,gn_cgjr
+600771	广誉远	gn_bjgn,gn_zzgn
+600773	西藏城投	gn_lk,gn_ldc,gn_skgn,gn_jrgg,gn_jrcg,gn_cgjr
+600774	汉商集团	gn_cxy,gn_whgh
+600775	南京熊猫	gn_jmrh,gn_hHg,gn_znjq,gn_zjqrgn
+600776	东方通信	gn_hBg,gn_sgqgg,gn_gqjl
+600777	新潮能源	gn_hhsj,gn_jrgg,gn_smgn,gn_cdgn,gn_cgjr
+600778	友好集团	gn_nmgh,gn_yjys,gn_cgjr
+600779	水井坊	gn_bjgn,gn_cytq,gn_rzrq,gn_zmgn,gn_wzbj,gn_QFIIzc
+600780	通宝能源	
+600782	新钢股份	gn_ztss,gn_xtzc
+600783	鲁信创投	gn_jmrh,gn_hhsj,gn_yjys,gn_cgjr
+600784	鲁银投资	gn_zjtx,gn_hhsj,gn_jrgg
+600785	新华百货	gn_nmgh,gn_sgn,gn_jrcg,gn_cgjr
+600787	中储股份	gn_xaxq,gn_wlw,gn_rzrq,gn_jrgg,gn_jjj,gn_ztss,gn_jrcg,gn_qszc,gn_cgjr,gn_zczr
+600789	鲁抗医药	gn_hhsj,gn_swym
+600790	轻纺城	gn_yjys,gn_fcss,gn_cgjr
+600791	京能置业	gn_zczr
+600792	云煤能源	gn_jmrh,gn_skgn,gn_jnhb,gn_ckts
+600793	宜宾纸业	gn_cytq,gn_zmgn
+600794	保税科技	gn_xtzc,gn_cgjr
+600795	国电电力	gn_fd,gn_rzrq,gn_fn,gn_fngn,gn_yjys,gn_ztss,gn_sbzc,gn_fcss,gn_zxsy,gn_yq50,gn_jjzc,gn_xny
+600796	钱江生化	gn_gfgn,gn_swym
+600797	浙大网新	gn_dzzf,gn_gcrj,gn_wlyx,gn_gxbj,gn_fcss
+600798	宁波海运	gn_dyzm,gn_hssl,gn_zmq
+600800	渤海化学	gn_rzrq,gn_dzzf,gn_cgjr
+600801	华新建材	gn_hBg,gn_rzrq,gn_yjys,gn_wzbj,gn_QFIIzc,gn_gqjl,gn_ckts
+600802	福建水泥	gn_hxxa,gn_jrcg,gn_cgjr
+600803	新奥股份	gn_stny,gn_swrl
+600805	悦达投资	gn_ljfl,gn_rzrq,gn_smx,gn_tsl,gn_yhfz,gn_cgjr
+600807	济高发展	gn_hjgn,gn_rzrq,gn_skgn,gn_zczr
+600808	马钢股份	gn_hHg,gn_wjqy
+600809	山西汾酒	gn_bjgn,gn_rzrq,gn_jjzc
+600810	神马股份	gn_jaz
+600812	华北制药	gn_ka,gn_wss,gn_jrcg,gn_fcss,gn_cjxj
+600814	杭州解百	gn_tygn,gn_nmgh
+600815	厦工股份	gn_hxxa,gn_rzrq,gn_jrcg
+600816	建元信托	gn_rzrq
+600817	宇通重工	gn_stbk,gn_zzgn,gn_shbd
+600818	ST中路	gn_fd,gn_hBg,gn_fn,gn_shzm,gn_cgjr,gn_dsn
+600819	耀皮玻璃	gn_gtk,gn_hBg,gn_jzjn,gn_wzbj,gn_shbd,gn_ckts
+600820	隧道股份	gn_rzrq,gn_sgqgg,gn_shbd,gn_zczr
+600821	金开新能	gn_fd,gn_mtjzm
+600822	上海物贸	gn_hBg,gn_sgqgg,gn_yqgg,gn_shzm,gn_shbd
+600824	益民集团	gn_hjgn,gn_shbd
+600825	新华传媒	gn_rzrq,gn_whzx,gn_sgqgg,gn_shbd
+600826	兰生股份	gn_tygn,gn_ka,gn_sgqgg,gn_jrcg,gn_QFIIzc,gn_fcss,gn_shbd,gn_cgjr
+600827	百联股份	gn_hBg,gn_rzrq,gn_sgqgg,gn_nmgh,gn_bxzc,gn_xtzc,gn_shbd,gn_cgjr,gn_dsn
+600828	茂业商业	gn_cytq,gn_cgjr
+600829	人民同泰	gn_myyy
+600830	香溢融通	gn_jrgg
+600831	广电网络	gn_whzx,gn_sgn,gn_zczr
+600833	第一医药	gn_sgqgg,gn_shbd
+600834	申通地铁	gn_sgqgg,gn_shbd,gn_dsn
+600835	上海机电	gn_hBg,gn_gfcl,gn_sgqgg,gn_znjq,gn_zjqrgn,gn_shbd
+600838	上海九百	gn_jrcg,gn_shbd,gn_cgjr
+600839	四川长虹	gn_fdc,gn_jmrh,gn_cytq,gn_rzrq,gn_yjys,gn_cgjr,gn_xhjj
+600841	动力新科	gn_hdgn,gn_hdgn,gn_hBg,gn_sgqgg,gn_shbd
+600843	上工申贝	gn_hBg,gn_shbd
+600844	金煤科技	gn_hBg,gn_rzrq,gn_qszc,gn_shbd
+600845	宝信软件	gn_wlw,gn_hBg,gn_gcrj,gn_dsgn
+600846	同济科技	gn_qny,gn_wscl,gn_sqrl,gn_gxbj,gn_jnhb,gn_shbd
+600847	万里股份	gn_cytq
+600848	上海临港	gn_hBg,gn_hdhn,gn_zzgn,gn_sgqgg,gn_shbd
+600850	电科数字	gn_gfjg,gn_jght,gn_ztss,gn_shbd
+600851	海欣股份	gn_cxy,gn_myzl,gn_hBg,gn_jrgg,gn_swym,gn_ka,gn_jrcg,gn_shbd,gn_cgjr
+600853	龙建股份	gn_cxgg
+600854	春兰股份	gn_ldc
+600855	航天长峰	gn_gfjg,gn_jmrh,gn_wlw,gn_jght,gn_affw,gn_jnhb,gn_ztss,gn_cgjr,gn_zczr
+600857	宁波中百	gn_gxbj,gn_jrcg,gn_cgjr
+600858	银座股份	gn_nmgh,gn_bxzc
+600859	王府井	gn_zzgn,gn_nmgh,gn_xtzc,gn_qszc,gn_QFIIzc
+600860	京城股份	gn_qny,gn_hHg
+600861	北京人力	
+600862	中航高科	gn_dfj,gn_gfjg,gn_jght,gn_zjqrgn,gn_yhfz
+600863	华能蒙电	gn_fd,gn_fn,gn_xtzc,gn_qszc,gn_cgjr
+600864	哈投股份	gn_tzh,gn_zzgn,gn_fn,gn_gfcl,gn_fngn,gn_jnhb,gn_cgjr,gn_xhjj
+600865	百大集团	gn_jrcg,gn_cgjr
+600866	星湖科技	gn_stbk,gn_jrcg
+600867	通化东宝	gn_cxy,gn_yjys,gn_fcss
+600868	梅雁吉祥	gn_rzrq,gn_skgn
+600869	远东股份	gn_fd,gn_jmrh,gn_ldc,gn_txw,gn_tsl,gn_dsgn,gn_byjj,gn_cgjr
+600871	石化油服	gn_tzh,gn_krb,gn_hHg,gn_yqgg,gn_wgg
+600872	中炬高新	gn_ldc,gn_jrgg,gn_sqrl,gn_jnhb,gn_cgjr
+600873	梅花生物	gn_cgjr
+600874	创业环保	gn_hHg,gn_wscl,gn_jnhb
+600875	东方电气	gn_fdc,gn_fd,gn_cytq,gn_hHg,gn_rzrq,gn_hdhn,gn_fn,gn_fngn,gn_ztss,gn_bxzc,gn_yq50,gn_xny
+600876	凯盛新能	gn_hHg,gn_cgjr
+600877	电科芯片	gn_gfjg,gn_jmrh,gn_cytq,gn_jght,gn_jrcg
+600879	航天电子	gn_gfjg,gn_jmrh,gn_wlw,gn_jght,gn_whgh,gn_wxdh,gn_ztss,gn_qszc,gn_yq50
+600880	博瑞传播	gn_cytq,gn_rzrq,gn_whzx,gn_pggn,gn_zzgn,gn_wlyx,gn_fcss
+600881	亚泰集团	gn_cxy,gn_cxgg,gn_rzrq,gn_tmj,gn_tygn,gn_ka,gn_jrcg,gn_cgjr
+600882	妙可蓝多	gn_hhsj,gn_zzgn,gn_myyx,gn_cgjr
+600883	博闻科技	
+600884	杉杉股份	gn_djy,gn_gtdc,gn_xqzy,gn_ldc,gn_tsl,gn_myyx,gn_jrcg,gn_fcss,gn_cgjr,gn_xny
+600885	宏发股份	gn_zndw,gn_whgh,gn_xny
+600886	国投电力	gn_rzrq,gn_yjys,gn_sgn,gn_sbzc,gn_jjzc,gn_zczr
+600887	伊利股份	gn_rzrq,gn_sbzc,gn_bxzc,gn_QFIIzc,gn_jjzc
+600888	新疆众和	gn_jrcg,gn_cgjr
+600889	*ST京化	gn_fd
+600892	大晟文化	gn_cgjr
+600893	航发动力	gn_dfj,gn_gfgn,gn_gfjg,gn_jmrh,gn_jght,gn_rzrq,gn_sgn,gn_qszc,gn_xny
+600894	广日股份	gn_lszm,gn_yjys,gn_qszc
+600895	张江高科	gn_shzm,gn_ztss,gn_fcss,gn_shbd,gn_dsn
+600897	厦门空港	gn_hxxa,gn_QFIIzc
+600900	长江电力	gn_rzrq,gn_zzgn,gn_ztss,gn_jrcg,gn_bxzc,gn_fcss,gn_cdp
+600901	江苏金租	
+600903	贵州燃气	
+600905	三峡能源	gn_fd
+600906	财达证券	
+600908	无锡银行	
+600909	华安证券	
+600916	中国黄金	
+600917	重庆燃气	
+600918	中泰证券	
+600919	江苏银行	
+600925	苏能股份	
+600926	杭州银行	
+600927	永安期货	
+600928	西安银行	
+600929	雪天盐业	
+600930	华电新能	
+600933	爱柯迪	
+600935	华塑股份	
+600936	北投科技	
+600938	中国海油	gn_fd
+600939	重庆建工	
+600941	中国移动	
+600955	维远股份	gn_djy
+600956	新天绿能	gn_fdc,gn_fd
+600958	东方证券	gn_hHg
+600959	江苏有线	
+600960	渤海汽车	gn_hhsj
+600961	株冶集团	gn_czt,gn_ckts,gn_zczr
+600962	国投电子	gn_zmgn
+600963	岳阳林纸	gn_tzh,gn_czt,gn_zczr
+600965	*ST福成	
+600966	博汇纸业	gn_hhsj
+600967	内蒙一机	gn_gfjg,gn_jmrh,gn_jght,gn_yjys
+600968	海油发展	gn_djy,gn_fd,gn_tzh,gn_tjy
+600969	郴电国际	gn_qny,gn_czt,gn_wscl
+600970	中材国际	gn_rzrq,gn_sbzc,gn_yhfz
+600971	恒源煤电	gn_rzrq,gn_yjyj,gn_xtzc,gn_qszc
+600973	宝胜股份	gn_fd,gn_dfj,gn_zndw,gn_wlw,gn_hdhn,gn_cdgn,gn_xtzc,gn_qszc,gn_yhfz,gn_gqjl
+600975	新五丰	gn_czt,gn_zr
+600976	健民集团	gn_whgh,gn_ytgn,gn_gqjl
+600977	中国电影	
+600979	广安爱众	gn_cytq
+600980	北矿科技	gn_zSTg,gn_ztss
+600981	苏豪汇鸿	gn_jrcg,gn_cgjr
+600982	宁波能源	gn_zzgn,gn_yjyj,gn_xtzc
+600983	惠而浦	gn_ljfl,gn_wjqy
+600984	建设机械	gn_zmgn,gn_zzgn,gn_sgn
+600985	淮北矿业	gn_wjqy
+600986	浙文互联	gn_hhsj,gn_zzgn
+600987	航民股份	gn_rzrq,gn_skgn,gn_yyq
+600988	赤峰黄金	gn_hjgn,gn_zzgn,gn_yjys
+600989	宝丰能源	gn_tzh
+600990	四创电子	gn_dfj,gn_gfjg,gn_wlw,gn_jght,gn_wjqy,gn_wxdh,gn_zzgn,gn_ztss
+600992	贵绳股份	
+600993	马应龙	gn_whgh,gn_swym,gn_jygn,gn_ka,gn_jycx,gn_myyy,gn_sbzc,gn_QFIIzc
+600995	南网储能	gn_zzgn
+600996	贵广网络	
+600997	开滦股份	gn_yjyj
+600998	九州通	gn_whgh,gn_myyy,gn_myyx
+600999	招商证券	gn_hHg,gn_rzrq,gn_qhgn,gn_yq50
+601000	唐山港	gn_xaxq,gn_dyzm,gn_jjj,gn_zmq,gn_rhmy
+601001	晋控煤业	gn_xqzy,gn_rzrq,gn_zzgn
+601002	晋亿实业	gn_rzrq,gn_ckts
+601003	柳钢股份	
+601005	重庆钢铁	gn_cytq,gn_hHg,gn_rzrq,gn_zSTg
+601006	大秦铁路	gn_rzrq,gn_sbzc,gn_bxzc,gn_qszc,gn_QFIIzc,gn_cdp,gn_jjzc
+601007	金陵饭店	gn_cgjr
+601008	连云港	gn_dyzm,gn_hssl,gn_zmq,gn_rhmy,gn_yhfz
+601009	南京银行	gn_rzrq,gn_bxzc,gn_xtzc,gn_QFIIzc,gn_yhfz
+601010	ST文峰	gn_nmgh,gn_cgjr
+601011	宝泰隆	gn_smx,gn_yjyj
+601012	隆基绿能	gn_gtk,gn_gfgn,gn_xczx,gn_ldc,gn_tsl,gn_yjys,gn_sgn
+601015	陕西黑猫	
+601016	节能风电	gn_fd,gn_fn
+601018	宁波港	gn_hssl,gn_byjj,gn_jrcg,gn_xtzc
+601019	山东出版	
+601020	华钰矿业	
+601021	春秋航空	
+601022	宁波远洋	
+601026	道生天合	
+601033	永兴股份	
+601038	一拖股份	gn_xczx,gn_hHg,gn_rzrq,gn_cgjr
+601058	赛轮轮胎	gn_hhsj,gn_yjys
+601061	中信金属	
+601065	江盐集团	
+601066	中信建投	
+601068	中铝国际	
+601069	西部黄金	gn_hjgn
+601077	渝农商行	
+601083	锦江航运	
+601086	国芳集团	
+601088	中国神华	gn_hHg,gn_rzrq,gn_bxzc,gn_yq50,gn_cdp,gn_jjzc
+601089	福元医药	gn_cxy
+601091	沈鼓集团	
+601096	宏盛华源	
+601098	中南传媒	gn_czt,gn_whzx,gn_sbzc,gn_bxzc
+601099	太平洋	gn_rzrq
+601100	恒立液压	
+601101	昊华能源	gn_xqzy,gn_rzrq
+601106	中国一重	gn_fd,gn_hdhn,gn_qszc
+601107	四川成渝	gn_cytq,gn_hHg,gn_jrcg,gn_cgjr
+601108	财通证券	
+601111	中国国航	gn_hHg,gn_rzrq,gn_bxzc,gn_yq50
+601112	振石股份	
+601113	华鼎股份	gn_wscl
+601116	三江购物	
+601117	中国化学	gn_rzrq,gn_jjzc
+601118	海南橡胶	gn_tzh,gn_gfjg,gn_hnzm,gn_xczx,gn_jght,gn_rzrq,gn_ssgn,gn_tdlz
+601121	宝地矿业	
+601123	XD马矿股	
+601126	四方股份	gn_jmrh,gn_sbzc,gn_gqjl
+601127	赛力斯	gn_hwqc,gn_gtdc,gn_bdgn
+601128	常熟银行	
+601133	柏诚股份	
+601136	首创证券	
+601137	博威合金	gn_HITdc,gn_gfgn,gn_zzgn
+601138	工业富联	
+601139	深圳燃气	gn_rzrq,gn_xtzc,gn_gqjl
+601155	新城控股	
+601156	东航物流	
+601158	重庆水务	gn_cytq,gn_wscl,gn_jrcg
+601162	天风证券	
+601163	三角轮胎	gn_dfj
+601166	兴业银行	gn_rzrq,gn_jjzc
+601168	西部矿业	gn_lk,gn_fdc,gn_krb,gn_xqzy,gn_rzrq,gn_ldc
+601169	北京银行	gn_rzrq,gn_bxzc,gn_xtzc,gn_QFIIzc
+601177	杭齿前进	gn_fd
+601179	中国西电	gn_fd,gn_hdhn,gn_zSTg,gn_sgn,gn_qszc,gn_yq50
+601186	中国铁建	gn_hHg,gn_rzrq,gn_sbzc,gn_qszc,gn_QFIIzc,gn_yq50
+601187	厦门银行	
+601188	龙江交通	gn_cxgg,gn_jrcg,gn_cgjr
+601199	江南水务	
+601200	上海环境	gn_ljfl
+601208	东材科技	gn_gfgn,gn_gfjg,gn_jmrh,gn_cytq,gn_jght,gn_txw,gn_gqjl
+601211	国泰海通	
+601212	白银有色	
+601216	君正集团	gn_bcgn,gn_hljr,gn_cgjr
+601218	吉鑫科技	gn_fd,gn_fn,gn_fngn
+601222	林洋能源	gn_fd,gn_gfgn
+601225	陕西煤业	
+601226	华电科工	gn_fd
+601228	广州港	
+601229	上海银行	
+601231	环旭电子	gn_wxej,gn_pggn,gn_zncd
+601233	桐昆股份	
+601236	红塔证券	
+601238	广汽集团	gn_hwqc,gn_hHg
+601279	英利汽车	
+601288	农业银行	gn_hHg,gn_rzrq,gn_bxzc,gn_xtzc,gn_cdp,gn_jjzc
+601298	青岛港	
+601311	骆驼股份	gn_rzrq,gn_ldc,gn_gqjl
+601318	中国平安	gn_hHg,gn_rzrq,gn_cdp,gn_jjzc
+601319	中国人保	
+601326	秦港股份	
+601328	交通银行	gn_hHg,gn_rzrq,gn_yq50,gn_jjzc
+601330	绿色动力	gn_ljfl
+601333	广深铁路	gn_hHg,gn_rzrq
+601336	新华保险	gn_hHg,gn_rzrq,gn_sbzc,gn_qszc
+601339	百隆东方	gn_myyx,gn_yjys,gn_byjj,gn_cgjr
+601360	三六零	
+601366	利群股份	
+601368	绿城水务	gn_wscl
+601369	陕鼓动力	gn_tzh,gn_hdhn,gn_znjq
+601375	中原证券	
+601377	兴业证券	gn_hxxa,gn_rzrq
+601388	怡球资源	gn_rzrq,gn_zzgn,gn_jnhb,gn_xhjj
+601390	中国中铁	gn_hHg,gn_rzrq,gn_QFIIzc,gn_yq50
+601398	工商银行	gn_hHg,gn_rzrq,gn_bxzc,gn_yq50,gn_cdp,gn_jjzc
+601399	国机重装	gn_fd,gn_dfj
+601456	国联民生	
+601500	通用股份	
+601512	中新集团	
+601515	衢州东峰	gn_jrgg
+601518	吉林高速	gn_cxgg,gn_tmj
+601519	大智慧	gn_bcgn,gn_hljr
+601528	瑞丰银行	
+601555	东吴证券	gn_rzrq,gn_xtzc
+601566	九牧王	gn_hxxa,gn_gqjl
+601567	三星电气	gn_jrgg,gn_znjj,gn_myyx
+601568	北元化工	
+601577	长沙银行	
+601579	会稽山	
+601588	北辰实业	gn_hHg
+601595	上海电影	
+601598	中国外运	
+601599	浙文影业	
+601600	中国铝业	gn_hHg,gn_rzrq,gn_yq50,gn_cdp
+601601	中国太保	gn_hHg,gn_rzrq,gn_yq50,gn_jjzc
+601606	长城军工	
+601607	上海医药	gn_cxy,gn_fzy,gn_hHg,gn_rzrq,gn_ka,gn_sgqgg,gn_bxzc
+601608	中信重工	gn_fd,gn_rzrq,gn_drn,gn_jnhb,gn_qszc
+601609	金田股份	
+601611	中国核建	gn_gfjg,gn_jght,gn_hdhn
+601615	明阳智能	gn_fd,gn_HITdc,gn_gfgn
+601616	广电电气	gn_gqjl
+601618	中国中冶	gn_hHg,gn_rzrq,gn_sbzc,gn_bxzc,gn_yq50
+601619	嘉泽新能	gn_fd,gn_gfgn
+601628	中国人寿	gn_hHg,gn_rzrq,gn_yjys,gn_sbzc,gn_bxzc,gn_yq50,gn_jjzc
+601633	长城汽车	gn_gtdc,gn_xaxq,gn_hHg,gn_rzrq,gn_jjj,gn_yjys,gn_jjzc
+601636	旗滨集团	gn_gfgn,gn_czt,gn_gqjl
+601658	邮储银行	
+601665	齐鲁银行	
+601666	平煤股份	gn_xqzy,gn_rzrq,gn_sbzc
+601668	中国建筑	gn_rzrq,gn_sbzc,gn_bxzc,gn_cdp,gn_jjzc
+601669	中国电建	gn_fd,gn_tzh,gn_gfgn,gn_rzrq,gn_sljs,gn_zzgn,gn_sbzc,gn_bxzc,gn_qszc,gn_zczr
+601677	明泰铝业	
+601678	滨化股份	gn_qny,gn_hhsj,gn_jrgg,gn_jaz
+601686	友发集团	
+601688	华泰证券	gn_hGDR,gn_hHg,gn_rzrq,gn_xtzc
+601689	拓普集团	gn_tsl,gn_qcdz
+601696	中银证券	
+601698	中国卫通	
+601699	潞安环能	gn_rzrq,gn_sbzc,gn_jjzc
+601700	风范股份	gn_cgjr,gn_gqjl
+601702	华峰铝业	gn_zjtx
+601717	中创智领	gn_hwqc,gn_hHg,gn_rzrq
+601718	ST际华	gn_hwfz,gn_zjtx,gn_gfjg,gn_jght,gn_tygn,gn_cgjr
+601727	上海电气	gn_fdc,gn_fd,gn_dfj,gn_jght,gn_hHg,gn_hdhn,gn_fn,gn_sgqgg,gn_fngn,gn_xny
+601728	中国电信	
+601766	中国中车	gn_fd,gn_hHg,gn_rzrq,gn_bxzc,gn_QFIIzc,gn_yq50,gn_gqjl
+601777	千里科技	gn_bdgn,gn_cytq,gn_myyx,gn_cgjr,gn_gqjl
+601778	晶科科技	
+601788	光大证券	gn_hHg,gn_rzrq,gn_bxzc,gn_yq50
+601789	宁波建工	gn_rzrq,gn_yjys
+601798	蓝科高新	gn_tzh,gn_zjtx,gn_yyq,gn_sgn
+601799	星宇股份	gn_wlw,gn_qcdz,gn_gqjl
+601800	中国交建	gn_fd,gn_hHg,gn_rzrq,gn_qszc,gn_QFIIzc
+601801	皖新传媒	gn_rzrq,gn_wjqy,gn_whzx
+601808	中海油服	gn_krb,gn_hHg,gn_rzrq,gn_hgzb,gn_yqgg,gn_byjj,gn_bxzc,gn_xtzc,gn_yq50
+601811	新华文轩	gn_hHg
+601816	京沪高铁	
+601818	光大银行	gn_hHg,gn_rzrq,gn_bxzc
+601825	沪农商行	
+601827	三峰环境	
+601828	美凯龙	
+601838	成都银行	
+601857	中国石油	gn_hHg,gn_rzrq,gn_bxzc,gn_yq50,gn_cdp,gn_jjzc
+601858	中国科传	
+601860	紫金银行	
+601865	福莱特	gn_gfgn
+601866	中远海发	gn_hHg,gn_rzrq,gn_hssl,gn_zSTg,gn_yq50
+601868	中国能建	gn_fd
+601869	长飞光纤	
+601872	招商轮船	gn_sbzc
+601877	正泰电器	gn_TOPCon,gn_gfgn,gn_hdhn,gn_zzgn,gn_smx,gn_gqjl
+601878	浙商证券	
+601880	辽港股份	gn_cxgg,gn_hHg,gn_dyzm,gn_hssl,gn_xtzc
+601881	中国银河	
+601882	海天精工	
+601886	江河集团	gn_gfgn,gn_myyx
+601888	中国中免	gn_hnzm,gn_rzrq,gn_scp,gn_sbzc,gn_bxzc
+601890	亚星锚链	gn_hgzb,gn_cgjr
+601898	中煤能源	gn_hHg,gn_rzrq,gn_yq50,gn_cdp
+601899	紫金矿业	gn_lk,gn_hjgn,gn_hHg,gn_rzrq,gn_yyq,gn_yjyj,gn_cdp
+601900	南方传媒	
+601901	方正证券	gn_rzrq,gn_czt,gn_gxbj
+601908	京运通	gn_fd,gn_zjtx,gn_gfgn,gn_kqzl,gn_yjyj,gn_gqjl
+601916	浙商银行	
+601918	新集能源	gn_stbk,gn_rzrq,gn_yjyj,gn_sbzc,gn_xtzc,gn_cgjr
+601919	中远海控	gn_hHg,gn_rzrq,gn_zSTg,gn_qszc,gn_yq50,gn_cdp
+601921	浙版传媒	
+601928	凤凰传媒	gn_rzrq,gn_wlyx,gn_bxzc,gn_qszc
+601929	吉视传媒	gn_cxgg,gn_rzrq,gn_tmj
+601933	永辉超市	gn_hxxa,gn_spaq,gn_nmgh,gn_yjys,gn_xtzc
+601939	建设银行	gn_hHg,gn_rzrq,gn_bxzc,gn_yq50
+601949	中国出版	
+601952	苏垦农发	gn_xczx
+601956	东贝集团	
+601958	金钼股份	gn_xqzy,gn_rzrq,gn_yjyj,gn_sgn,gn_sbzc
+601963	重庆银行	
+601965	中国汽研	gn_hwqc,gn_cytq
+601966	玲珑轮胎	
+601968	宝钢包装	
+601969	海南矿业	gn_hnzm
+601975	招商南油	
+601985	中国核电	gn_fd,gn_hdhn
+601988	中国银行	gn_hHg,gn_rzrq,gn_bxzc,gn_yq50
+601990	南京证券	
+601991	大唐发电	gn_fd,gn_tjy,gn_hHg,gn_rzrq,gn_hdhn,gn_yjys,gn_fcss,gn_yq50
+601992	金隅集团	gn_xaxq,gn_hHg,gn_rzrq,gn_jjj,gn_gfcl,gn_xtzc
+601995	中金公司	
+601996	丰林集团	gn_rzrq,gn_tdlz
+601997	贵阳银行	
+601998	中信银行	gn_hHg,gn_rzrq,gn_yq50
+601999	出版传媒	gn_whzx,gn_jrcg,gn_cgjr
+603000	人民网	gn_rzrq,gn_bcgn
+603001	奥康国际	
+603002	宏昌电子	gn_3Ddy
+603004	鼎龙科技	
+603005	晶方科技	
+603006	联明股份	gn_zzgn
+603007	顺景科技	
+603008	ST喜临门	gn_zzgn
+603009	北特科技	
+603010	万盛股份	gn_djy
+603011	合锻智能	
+603012	创力集团	
+603013	亚普股份	gn_zjtx
+603014	威高血净	
+603015	弘讯科技	gn_fd,gn_ljfl
+603016	新宏泰	
+603017	中衡设计	
+603018	华设集团	
+603019	中科曙光	gn_gfjg,gn_jght
+603020	爱普股份	
+603021	*ST华鹏	
+603022	新通联	
+603023	威帝股份	
+603025	大豪科技	gn_bjgn
+603026	石大胜华	gn_djy,gn_ldc,gn_tsl
+603027	千禾味业	
+603028	赛福天	gn_zjtx
+603029	天鹅股份	
+603030	全筑股份	
+603031	安孚科技	
+603032	德新科技	
+603033	三维股份	
+603035	常熟汽饰	
+603036	如通股份	
+603037	凯众股份	
+603038	华立股份	
+603039	泛微网络	
+603040	新坐标	gn_zjtx
+603041	美思德	gn_zjtx
+603042	华脉科技	
+603043	广州酒家	
+603045	福达合金	
+603048	浙江黎明	gn_zjtx
+603049	中策橡胶	
+603050	科林电气	gn_gykc
+603051	鹿山新材	gn_TOPCon
+603052	可川科技	
+603053	成都燃气	gn_tzh
+603055	台华新材	
+603057	紫燕食品	
+603058	永吉股份	
+603059	倍加洁	
+603060	国检集团	gn_tzh,gn_tjy
+603061	金海通	
+603062	麦加芯彩	
+603063	禾望电气	gn_fd,gn_gfgn
+603065	宿迁联盛	
+603066	音飞储存	
+603067	振华股份	gn_djy,gn_fdc
+603068	博通集成	gn_wxej
+603069	海汽集团	gn_hnzm
+603070	万控智造	
+603071	物产环能	
+603072	天和磁材	
+603073	彩蝶实业	
+603075	热威股份	
+603076	乐惠国际	
+603077	和邦生物	gn_cytq,gn_ldc,gn_txw,gn_cgl,gn_yjyj,gn_cgjr
+603078	江化微	gn_zjtx
+603079	圣达生物	gn_zjtx
+603080	新疆火炬	
+603081	大丰实业	
+603082	北自科技	
+603083	剑桥科技	
+603085	天成自控	
+603086	先达股份	
+603087	甘李药业	gn_cxy
+603088	宁波精达	gn_zjtx
+603089	正裕工业	gn_zjtx
+603090	宏盛股份	gn_tzh
+603091	众鑫股份	
+603092	德力佳	
+603093	南华期货	
+603095	越剑智能	gn_zjtx
+603096	新经典	
+603097	江苏华辰	
+603098	森特股份	gn_zjtx
+603099	长白山	gn_cxgg
+603100	川仪股份	gn_tzh,gn_hdhn
+603101	汇嘉时代	gn_bjgn
+603102	百合股份	
+603103	横店影视	
+603105	芯能科技	gn_gfgn
+603106	恒银科技	
+603107	上海汽配	
+603108	润达医疗	
+603109	神驰机电	gn_zjtx
+603110	东方材料	
+603111	康尼机电	
+603112	华翔股份	
+603113	金能科技	gn_qny
+603115	海星股份	gn_zjtx
+603116	红蜻蜓	
+603117	万林物流	
+603118	共进股份	gn_jygn
+603119	浙江荣泰	
+603120	肯特催化	
+603121	华培动力	
+603122	合富中国	
+603123	翠微股份	
+603124	江南新材	
+603125	常青科技	
+603126	中材节能	gn_tzh,gn_tjy
+603127	昭衍新药	gn_cxy,gn_zjtx,gn_CXOgn,gn_CROgn
+603128	华贸物流	gn_zzgn,gn_shzm,gn_gqjl
+603129	春风动力	
+603130	云中马	
+603131	上海沪工	gn_zjtx,gn_gfjg
+603132	金徽股份	gn_zjtx
+603135	中重科技	
+603136	天目湖	
+603137	恒尚节能	
+603138	海量数据	
+603139	康惠股份	
+603150	万朗磁塑	
+603151	邦基科技	
+603153	上海建科	
+603155	新亚强	
+603156	养元饮品	
+603158	腾龙股份	gn_hwqc,gn_zjtx
+603159	上海亚虹	
+603160	汇顶科技	
+603161	科华控股	gn_hwqc
+603162	海通发展	
+603163	圣晖集成	
+603165	荣晟环保	
+603166	福达股份	gn_zjtx
+603167	渤海轮渡	gn_jmrh,gn_hhsj,gn_dyzm,gn_zmq,gn_byjj
+603168	莎普爱思	
+603169	兰石重装	gn_hdhn
+603170	宝立食品	
+603171	税友股份	
+603172	万丰股份	
+603173	福斯达	
+603175	超颖电子	
+603176	汇通集团	
+603177	德创环保	gn_tzh
+603178	圣龙股份	gn_hwqc
+603179	新泉股份	
+603180	金牌家居	
+603181	皇马科技	
+603182	嘉华股份	
+603183	建研院	
+603185	弘元绿能	gn_zjtx,gn_gfgn
+603186	华正新材	
+603187	海容冷链	
+603188	亚邦股份	
+603189	*ST网达	
+603190	亚通精工	
+603191	望变电气	
+603192	汇得科技	gn_zjtx
+603193	润本股份	
+603194	中力股份	
+603195	公牛集团	
+603196	璞源材料	
+603197	保隆科技	
+603198	迎驾贡酒	gn_bjgn
+603199	九华旅游	
+603200	上海洗霸	
+603201	常润股份	gn_zjtx
+603202	天有为	
+603203	快克智能	gn_zjtx
+603205	健尔康	
+603206	嘉环科技	
+603207	小方制药	
+603208	江山欧派	
+603209	兴通股份	
+603210	泰鸿万立	
+603211	晋拓股份	gn_zjtx
+603212	赛伍技术	gn_gtk,gn_TOPCon,gn_HITdc
+603213	镇洋发展	
+603214	爱婴室	
+603215	比依股份	
+603216	梦天家居	
+603217	元利科技	
+603218	日月股份	gn_hwfz,gn_fd
+603219	富佳股份	
+603220	中贝通信	
+603221	爱丽家居	
+603222	济民健康	
+603223	恒通股份	
+603225	新凤鸣	
+603226	菲林格尔	
+603227	雪峰科技	
+603228	景旺电子	
+603229	奥翔药业	
+603230	内蒙新华	
+603231	索宝蛋白	
+603232	格尔软件	
+603233	大参林	
+603235	天新药业	
+603236	移远通信	gn_hwhs
+603237	五芳斋	
+603238	诺邦股份	
+603239	浙江仙通	
+603248	锡华科技	
+603255	鼎际得	
+603256	宏和科技	
+603257	中国瑞林	
+603258	电魂网络	
+603259	药明康德	gn_cxy,gn_CXOgn,gn_CROgn
+603260	合盛硅业	
+603261	立航科技	gn_dfj
+603262	技源集团	
+603266	天龙股份	
+603267	鸿远电子	gn_zjtx
+603268	松发股份	
+603269	海鸥股份	
+603270	XD金帝股	
+603271	永杰新材	
+603272	*ST联翔	gn_zjtx
+603273	天元智能	
+603275	众辰科技	
+603276	恒兴新材	
+603277	银都股份	
+603278	大业股份	gn_gfgn
+603279	景津装备	
+603280	南方路机	
+603281	江瀚新材	
+603282	亚光股份	
+603283	赛腾股份	gn_wxej
+603284	林平发展	
+603285	键邦股份	
+603286	日盈电子	
+603288	海天味业	
+603289	泰瑞机器	
+603290	斯达半导	gn_zjtx
+603291	联合水务	
+603293	埃泰克	
+603296	华勤技术	
+603297	永新光学	
+603298	杭叉集团	
+603299	苏盐井神	gn_bjgn
+603300	海南华铁	
+603301	振德医疗	
+603303	得邦照明	
+603305	旭升集团	
+603306	华懋科技	
+603307	扬州金泉	
+603308	应流股份	gn_hdhn
+603309	维力医疗	
+603310	巍华新材	
+603311	金海高科	
+603312	西典新能	
+603313	梦百合	
+603315	福鞍股份	
+603316	诚邦股份	gn_tzh
+603317	天味食品	
+603318	水发燃气	
+603319	美湖股份	
+603320	迪贝电气	
+603321	梅轮电梯	gn_zjtx
+603322	超讯科技	gn_5Ggn
+603323	苏农银行	
+603324	盛剑科技	
+603325	博隆技术	
+603326	我乐家居	
+603327	福蓉科技	
+603328	依顿电子	
+603329	上海雅仕	
+603330	天洋新材	gn_zjtx,gn_gfgn
+603331	百达精工	
+603332	苏州龙杰	
+603333	福华尚纬	gn_zjtx,gn_cytq
+603334	丰倍生物	
+603335	迪生力	
+603336	宏辉果蔬	
+603337	杰克科技	
+603338	浙江鼎力	gn_jmrh
+603339	四方科技	gn_zjtx
+603341	龙旗科技	
+603344	星德胜	
+603345	安井食品	
+603348	文灿股份	
+603350	安乃达	
+603351	威尔药业	
+603352	至信股份	
+603353	和顺石油	
+603355	莱克电气	
+603356	华菱精工	gn_fd
+603357	设计总院	
+603358	华达科技	
+603359	*ST东珠	gn_tzh
+603360	百傲化学	
+603363	傲农生物	
+603365	水星家纺	
+603366	日出东方	gn_gfgn,gn_qszc
+603367	辰欣药业	
+603368	柳药集团	
+603369	今世缘	gn_bjgn
+603370	华新精科	
+603373	安邦护卫	
+603375	盛景微	
+603376	大明电子	
+603377	ST东时	
+603378	*ST亚士	
+603379	三美股份	
+603380	易德龙	
+603381	永臻股份	
+603382	海阳科技	
+603383	顶点软件	
+603385	惠达卫浴	
+603386	骏亚科技	gn_xmgn
+603387	基蛋生物	
+603389	亚振家居	
+603390	通达电气	
+603391	力聚热能	
+603392	万泰生物	
+603393	新天然气	
+603395	红四方	
+603396	金辰股份	gn_TOPCon,gn_zjtx,gn_HITdc,gn_gfgn
+603398	ST沐邦	gn_TOPCon
+603399	永杉锂业	gn_lk,gn_bdgn,gn_xqzy
+603400	华之杰	
+603402	陕西旅游	
+603406	天富龙	
+603407	长裕集团	
+603408	建霖家居	
+603409	汇通控股	
+603416	信捷电气	
+603418	友升股份	
+603421	鼎信通讯	
+603429	*ST集友	
+603435	嘉德利	
+603439	三力制药	gn_zjtx
+603444	吉比特	
+603448	天博智能	
+603456	九洲药业	gn_cxy,gn_CXOgn
+603458	勘设股份	
+603459	红板科技	
+603466	风语筑	
+603468	津富士达	
+603477	巨星农牧	gn_jr
+603486	科沃斯	
+603488	展鹏科技	gn_hdgn,gn_hdgn
+603489	八方股份	gn_zjtx
+603496	恒为科技	gn_hwhm,gn_zjtx
+603499	翔港科技	
+603500	祥和实业	
+603501	豪威集团	gn_wxej
+603505	金石资源	
+603506	南都物业	
+603507	振江股份	gn_fd,gn_zjtx,gn_gfgn
+603508	思维列控	
+603511	爱慕股份	
+603515	欧普照明	
+603516	淳中科技	gn_gfjg
+603517	绝味食品	
+603518	锦泓集团	
+603519	立霸股份	
+603520	司太立	gn_zjtx
+603527	众源新材	
+603528	多伦科技	
+603529	爱玛科技	gn_hdgn,gn_hdgn
+603530	神马电力	
+603533	掌阅科技	
+603535	嘉诚国际	
+603536	惠发食品	
+603538	美诺华	
+603551	奥普科技	
+603556	海兴电力	gn_zndw
+603557	*ST起步	
+603558	健盛集团	
+603559	中通国脉	
+603565	中谷物流	
+603566	普莱柯	gn_sbjx
+603567	珍宝岛	gn_cxy
+603568	伟明环保	gn_ljfl,gn_gfcl
+603569	长久物流	
+603577	汇金通	
+603578	三星新材	
+603579	荣泰健康	gn_zjtx
+603580	艾艾精工	
+603583	捷昌驱动	
+603585	苏利股份	
+603586	金麒麟	
+603587	地素时尚	
+603588	高能时代	gn_gfcl
+603589	口子窖	gn_bjgn
+603590	康辰药业	gn_cxy,gn_zjtx
+603595	东尼电子	gn_wxej
+603596	伯特利	
+603598	引力传媒	
+603599	广信股份	
+603600	永艺股份	
+603601	再升科技	gn_dfj
+603602	纵横通信	gn_5Ggn
+603605	珀莱雅	
+603606	东方电缆	gn_fd
+603607	京华激光	gn_zjtx
+603608	天创股份	
+603609	禾丰股份	gn_jr
+603610	麒盛科技	gn_hwhm
+603611	诺力股份	
+603612	索通发展	
+603613	国联股份	
+603615	茶花股份	gn_ljfl
+603616	韩建河山	gn_xaxq
+603617	君禾股份	
+603618	杭电股份	gn_jmrh,gn_smx
+603619	中曼石油	
+603626	科森科技	gn_wxej
+603628	清源股份	gn_gfgn
+603629	利通电子	
+603630	拉芳家化	
+603633	徕木股份	
+603636	南威软件	
+603637	镇海股份	gn_tzh
+603638	艾迪精密	
+603639	海利尔	
+603648	畅联股份	gn_hdgn,gn_hdgn
+603650	彤程新材	
+603655	朗博科技	
+603656	泰禾智能	
+603657	春光科技	gn_zjtx
+603658	安图生物	
+603659	璞泰来	
+603660	苏州科达	
+603661	恒林股份	
+603662	柯力传感	
+603663	三祥新材	gn_zjtx
+603665	康隆达	
+603666	亿嘉和	gn_zjtx
+603667	五洲新春	gn_fd
+603668	天马科技	gn_jr,gn_scp1
+603669	灵康药业	
+603676	卫信康	
+603677	奇精机械	
+603678	火炬电子	gn_zjtx,gn_gfjg,gn_jght
+603679	华体科技	
+603680	今创集团	
+603681	永冠新材	
+603682	锦和商管	
+603683	晶华新材	
+603685	晨丰科技	
+603686	福龙马	gn_ljfl
+603687	大胜达	
+603688	石英股份	gn_gfgn
+603689	皖天然气	
+603690	至纯科技	gn_zjtx
+603693	江苏新能	gn_fd,gn_gfgn
+603696	安记食品	
+603697	有友食品	
+603698	航天工程	gn_tzh
+603699	纽威股份	gn_fd,gn_hdhn
+603700	宁水集团	gn_hwhs
+603701	德宏股份	
+603703	盛洋科技	
+603706	东方环宇	
+603707	健友股份	
+603708	家家悦	
+603709	中源家居	
+603711	香飘飘	
+603712	七一二	gn_gfjg
+603713	密尔克卫	
+603716	塞力医疗	
+603717	天域生物	
+603718	*ST海利	
+603719	良品铺子	
+603721	中广天择	
+603722	阿科力	gn_zjtx
+603725	天安新材	gn_zjtx
+603726	朗迪集团	
+603727	博迈科	gn_krb
+603728	鸣志电器	gn_zjtx
+603729	ST龙韵	gn_hnzm
+603730	岱美股份	
+603733	仙鹤股份	
+603737	三棵树	
+603738	泰晶科技	gn_hwhs,gn_zjtx
+603739	蔚蓝生物	gn_CXOgn,gn_CROgn
+603755	日辰股份	
+603757	大元泵业	gn_zjtx
+603758	秦安股份	
+603759	海天股份	
+603766	隆鑫通用	gn_gfjg,gn_xczx,gn_cytq,gn_jght,gn_gqjl
+603767	中马传动	
+603768	常青股份	
+603773	沃格光电	gn_gtk
+603776	永安行	
+603777	来伊份	gn_bjgn
+603778	国晟科技	gn_tzh
+603779	威龙股份	
+603786	科博达	gn_zjtx
+603787	新日股份	
+603788	宁波高发	gn_hwqc,gn_qcdz
+603789	ST星农	gn_xczx
+603790	雅运股份	
+603797	联泰环保	
+603798	康普顿	
+603799	华友钴业	gn_lk,gn_xqzy
+603800	洪田股份	gn_yyq
+603801	志邦家居	
+603803	瑞斯康达	
+603806	福斯特	gn_gfgn
+603808	歌力思	
+603809	豪能股份	gn_dfj,gn_zjtx
+603810	丰山集团	
+603811	诚意药业	
+603813	原尚股份	
+603815	交建股份	
+603816	顾家家居	
+603817	海峡环保	
+603818	曲美家居	
+603819	神力股份	gn_fd
+603822	ST嘉澳	
+603823	百合花	gn_ndc
+603825	ST华扬	
+603826	坤彩科技	gn_zjtx
+603828	*ST利达	
+603829	洛凯股份	
+603833	欧派家居	
+603836	海程邦达	
+603838	四通股份	gn_zzgn
+603839	安正时尚	
+603843	*ST正平	
+603848	好太太	
+603855	华荣股份	
+603856	东宏股份	
+603858	步长制药	gn_cxy
+603859	能科科技	
+603860	中公高科	
+603861	白云电器	
+603863	松炀资源	
+603866	桃李面包	
+603867	新化股份	
+603868	飞科电器	
+603869	ST智知	gn_zzgn
+603871	嘉友国际	
+603876	鼎胜新材	
+603877	太平鸟	
+603878	武进不锈	
+603879	永悦科技	
+603880	南卫股份	
+603881	数据港	gn_bdgn
+603882	金域医学	
+603883	老百姓	
+603885	吉祥航空	gn_jght
+603886	元祖股份	
+603887	城地香江	
+603888	新华网	
+603889	新澳股份	
+603890	春秋电子	
+603893	瑞芯微	
+603895	天永智能	gn_zjtx
+603896	寿仙谷	
+603897	长城科技	
+603898	好莱客	
+603899	晨光股份	
+603900	莱绅通灵	
+603901	永创智能	
+603903	中持股份	
+603906	龙蟠科技	
+603908	牧高笛	
+603909	建发合诚	
+603912	佳力图	gn_zjtx
+603915	国茂股份	
+603916	苏博特	
+603917	合力科技	
+603918	金桥信息	
+603919	金徽酒	gn_bjgn
+603920	世运电路	
+603922	ST金鸿顺	
+603926	铁流股份	
+603927	中科软	gn_hwhm
+603928	兴业股份	gn_fd,gn_dfj
+603929	亚翔集成	
+603931	格林达	
+603933	睿能科技	
+603936	博敏电子	gn_jmrh
+603937	丽岛新材	
+603938	三孚股份	gn_qny
+603939	益丰药房	
+603948	建业股份	
+603949	雪龙集团	gn_zjtx
+603950	长源东谷	
+603955	灵动股份	
+603956	威派格	gn_zjtx
+603958	哈森股份	
+603959	ST百利	
+603960	克来机电	gn_hwqc
+603966	法兰泰克	gn_hdgn,gn_hdgn,gn_zjtx
+603967	中创物流	
+603968	醋化股份	
+603969	银龙股份	gn_fdc,gn_xaxq
+603970	中农立华	gn_xczx
+603976	正川股份	
+603977	国泰集团	
+603978	深圳新星	gn_djy
+603979	金诚信	
+603980	吉华集团	
+603982	泉峰汽车	gn_hwqc
+603983	丸美生物	
+603985	恒润股份	gn_fd
+603986	兆易创新	gn_wxej
+603987	康德莱	gn_zjtx
+603988	中电电机	gn_fd
+603989	艾华集团	
+603990	麦迪科技	
+603991	领先股份	
+603992	松霖科技	
+603993	洛阳钼业	gn_hHg,gn_xqzy
+603995	甬金股份	gn_zjtx
+603997	继峰股份	
+603998	方盛制药	gn_cxy,gn_ka
+603999	读者传媒	
+605001	威奥股份	gn_dfj
+605003	众望布艺	
+605005	合兴股份	
+605006	山东玻纤	
+605007	五洲特纸	
+605008	长鸿高科	
+605009	豪悦护理	
+605011	杭州热电	
+605016	百龙创园	gn_zjtx
+605018	长华集团	
+605020	永和股份	
+605028	世茂能源	
+605033	美邦股份	
+605050	福然德	
+605055	迎丰股份	
+605056	咸亨国际	
+605058	澳弘电子	
+605060	联德股份	gn_fd
+605066	天正电气	
+605068	明新旭腾	gn_hwqc
+605069	正和生态	
+605077	华康股份	
+605080	浙江自然	
+605086	龙高股份	
+605088	冠盛股份	gn_hwqc
+605089	味知香	
+605090	九丰能源	
+605098	行动教育	
+605099	共创草坪	
+605100	华丰股份	
+605108	同庆楼	
+605111	新洁能	
+605116	奥锐特	
+605117	德业股份	
+605118	力鼎光电	gn_zjtx
+605122	四方新材	
+605123	派克新材	gn_fd,gn_zjtx
+605128	上海沿浦	gn_hwqc
+605133	嵘泰股份	
+605136	丽人丽妆	
+605138	盛泰集团	
+605151	西上海	
+605155	西大门	
+605158	华达新材	
+605162	新中港	
+605166	聚合顺	
+605167	利柏特	
+605168	三人行	
+605169	洪通燃气	
+605177	东亚药业	
+605178	时空科技	
+605179	一鸣食品	
+605180	华生科技	
+605183	确成股份	gn_zjtx
+605186	健麾信息	
+605188	国光连锁	
+605189	富春染织	
+605196	华通线缆	
+605198	安德利	
+605199	ST葫芦娃	gn_zjtx
+605208	永茂泰	
+605218	伟时电子	
+605222	起帆电缆	gn_fd
+605228	神通科技	
+605255	天普股份	
+605258	协和电子	
+605259	绿田机械	
+605266	健之佳	
+605268	王力安防	
+605277	新亚电子	
+605286	同力天启	
+605287	德才股份	
+605288	凯迪股份	
+605289	罗曼股份	gn_hdgn,gn_hdgn
+605296	神农集团	
+605298	必得科技	gn_zjtx
+605299	舒华体育	gn_hwhm,gn_hmgn
+605300	佳禾食品	
+605303	园林股份	
+605305	中际联合	gn_fd,gn_zjtx
+605318	法狮龙	
+605319	无锡振华	
+605333	沪光股份	
+605336	*ST帅电	
+605337	李子园	
+605338	巴比食品	
+605339	南侨食品	
+605358	立昂微	
+605365	立达信	
+605366	宏柏新材	
+605368	蓝天燃气	
+605369	拱东医疗	
+605376	博迁新材	gn_zjtx
+605377	华旺科技	
+605378	野马电池	
+605388	均瑶健康	
+605389	长龄液压	gn_zjtx
+605398	新炬网络	
+605399	晨光新材	gn_zjtx
+605488	福莱新材	
+605499	东鹏饮料	
+605500	森林包装	
+605507	国邦医药	
+605555	德昌股份	
+605566	福莱蒽特	
+605567	春雪食品	gn_jr
+605577	龙版传媒	
+605580	恒盛能源	
+605588	冠石科技	
+605589	圣泉集团	
+605598	上海港湾	
+605599	菜百股份	
+688001	华兴源创	gn_kc50
+688002	睿创微纳	gn_kc50
+688003	天准科技	gn_zjtx,gn_kc50
+688004	博汇科技	
+688005	容百科技	gn_ndc,gn_gtdc,gn_kc50
+688006	杭可科技	gn_kc50
+688007	光峰科技	gn_hwqc,gn_kc50
+688008	澜起科技	gn_kc50
+688009	中国通号	gn_kc50
+688010	福光股份	gn_zjtx,gn_kc50
+688011	新光光电	gn_zjtx,gn_kc50
+688012	中微公司	gn_kc50
+688013	天臣医疗	
+688015	交控科技	gn_kc50
+688016	心脉医疗	gn_kc50
+688017	绿的谐波	gn_zjtx
+688018	乐鑫科技	gn_kc50
+688019	安集科技	gn_zjtx,gn_kc50
+688020	方邦股份	gn_zjtx,gn_kc50
+688021	奥福科技	gn_zjtx
+688022	ST瀚川	gn_hdgn,gn_hdgn,gn_zjtx,gn_kc50
+688023	安恒信息	gn_kc50
+688025	杰普特	gn_gtk,gn_zjtx
+688026	洁特生物	gn_zjtx
+688027	国盾量子	gn_zjtx
+688028	沃尔德	gn_kc50
+688029	南微医学	gn_kc50
+688030	山石网科	gn_kc50
+688031	星环科技	
+688032	禾迈股份	gn_zjtx
+688033	*ST天宜	gn_kc50
+688035	德邦科技	gn_zjtx
+688036	传音控股	gn_kc50
+688037	芯源微	gn_hwhs
+688038	中科通达	
+688039	当虹科技	
+688041	海光信息	
+688045	必易微	gn_zjtx
+688046	药康生物	
+688047	龙芯中科	
+688048	长光华芯	
+688049	炬芯科技	
+688050	爱博医疗	
+688051	佳华科技	gn_tzh
+688052	纳芯微	
+688053	思科瑞	
+688055	龙腾光电	
+688056	莱伯泰科	
+688057	金达莱	
+688058	宝兰德	gn_kc50
+688059	华锐精密	
+688060	云涌科技	
+688061	灿瑞科技	
+688062	迈威生物	gn_cxy
+688063	派能科技	
+688065	凯赛生物	
+688066	*ST航图	gn_kc50
+688067	爱威科技	
+688068	热景生物	gn_kc50
+688069	德林海	
+688070	纵横股份	
+688071	华依科技	
+688072	拓荆科技	
+688073	毕得医药	
+688075	安旭生物	
+688076	ST诺泰	gn_CXOgn,gn_CROgn
+688077	大地熊	
+688078	龙软科技	
+688079	美迪凯	
+688080	映翰通	
+688081	兴图新科	
+688082	盛美上海	
+688083	中望软件	
+688084	晶品特装	
+688085	三友医疗	
+688087	英科再生	
+688088	虹软科技	gn_hwqc,gn_kc50
+688089	ST嘉必优	
+688090	瑞松科技	
+688091	上海谊众	gn_cxy
+688092	爱科科技	
+688093	世华科技	
+688095	福昕软件	
+688096	京源环保	
+688097	博众精工	gn_hdgn,gn_hdgn
+688098	申联生物	gn_kc50
+688099	晶晨股份	gn_kc50
+688100	威胜信息	
+688101	三达膜	gn_hwfz,gn_kc50
+688102	斯瑞新材	
+688103	国力电子	
+688105	诺唯赞	
+688106	金宏气体	gn_tzh
+688107	安路科技	
+688108	赛诺医疗	
+688109	品茗科技	
+688110	东芯股份	
+688111	金山办公	gn_kc50
+688112	鼎阳科技	
+688113	联测科技	gn_hwqc
+688114	华大智造	
+688115	思林杰	
+688116	天奈科技	gn_kc50
+688117	圣诺生物	gn_CXOgn
+688118	普元信息	
+688119	中钢洛耐	
+688120	华海清科	
+688122	西部超导	gn_dfj,gn_kc50
+688123	聚辰股份	
+688125	安达智能	
+688126	沪硅产业	
+688127	蓝特光学	
+688128	中国电研	
+688129	东来技术	
+688130	晶华微	
+688131	皓元医药	gn_cxy,gn_CXOgn,gn_CROgn
+688132	邦彦技术	
+688133	泰坦科技	
+688135	利扬芯片	
+688136	科兴制药	gn_cxy
+688137	近岸蛋白	
+688138	清溢光电	gn_kc50
+688139	海尔生物	gn_kc50
+688141	杰华特	
+688143	长盈通	
+688146	中船特气	
+688147	微导纳米	gn_gtk
+688148	芳源股份	gn_lk
+688150	莱特光电	
+688151	华强科技	gn_hwfz
+688152	麒麟信安	
+688153	唯捷创芯	
+688155	先惠技术	
+688156	路德科技	
+688157	松井股份	
+688158	优刻得	
+688159	有方科技	
+688160	步科股份	
+688161	威高骨科	
+688162	巨一科技	
+688163	赛伦生物	
+688165	埃夫特	
+688166	博瑞医药	gn_kc50
+688167	炬光科技	
+688168	安博通	gn_hdgn,gn_hdgn,gn_kc50
+688169	石头科技	
+688170	德龙激光	gn_hwhs,gn_gtk
+688171	纬德信息	
+688172	燕东微	
+688173	希荻微	
+688175	高凌信息	
+688176	亚虹医药	gn_cxy
+688177	百奥泰	gn_cxy
+688178	万德斯	
+688179	阿拉丁	
+688180	君实生物	gn_cxy
+688181	八亿时空	gn_djy
+688182	灿勤科技	
+688183	生益电子	
+688184	ST帕瓦	
+688185	康希诺	gn_cxy
+688186	广大特材	gn_fd,gn_dfj
+688187	时代电气	gn_fd
+688188	柏楚电子	gn_kc50
+688189	ST南新	gn_cxy
+688190	云路股份	
+688191	智洋创新	
+688192	迪哲医药	gn_cxy
+688193	仁度生物	
+688195	腾景科技	
+688196	卓越新能	gn_kc50
+688197	首药控股	gn_cxy
+688198	佰仁医疗	gn_cxy
+688199	久日新材	gn_kc50
+688200	华峰测控	
+688201	ST信安	
+688202	美迪西	gn_cxy,gn_CXOgn,gn_CROgn
+688203	海正生材	
+688205	德科立	
+688206	概伦电子	
+688207	格灵深瞳	
+688208	道通科技	gn_gykc
+688209	英集芯	
+688210	统联精密	
+688211	中科微至	
+688212	澳华内镜	
+688213	XD思特威	
+688215	瑞晟智能	
+688216	气派科技	
+688217	睿昂基因	
+688218	江苏北人	
+688219	会通股份	
+688220	翱捷科技	
+688221	前沿生物	gn_cxy
+688222	成都先导	gn_cxy,gn_CXOgn,gn_CROgn
+688223	晶科能源	gn_TOPCon
+688225	亚信集团	
+688226	威腾电气	
+688227	品高股份	
+688228	开普云	
+688229	博睿数据	
+688230	芯导科技	
+688231	隆达股份	
+688232	新点软件	
+688233	神工股份	
+688234	天岳先进	
+688235	百济神州	gn_cxy
+688236	春立医疗	
+688237	超卓航科	
+688238	和元生物	
+688239	航宇科技	
+688244	永信至诚	
+688246	嘉和美康	
+688247	宣泰医药	
+688248	南网科技	
+688249	晶合集成	
+688251	井松智能	
+688252	天德钰	
+688253	英诺特	
+688255	凯尔达	
+688256	寒武纪	
+688257	新锐股份	
+688258	卓易信息	
+688259	创耀科技	
+688260	昀冢科技	
+688261	东微半导	
+688262	国芯科技	
+688265	南模生物	
+688266	泽璟制药	gn_cxy
+688267	中触媒	
+688268	华特气体	
+688269	凯立新材	
+688270	ST臻镭	
+688271	联影医疗	
+688272	富吉瑞	
+688273	麦澜德	
+688275	万润新能	
+688276	百克生物	
+688277	天智航	
+688278	特宝生物	gn_cxy
+688279	峰岹科技	
+688280	精进电动	
+688281	华秦科技	
+688282	理工导航	
+688283	坤恒顺维	
+688285	高铁电气	
+688286	敏芯股份	
+688288	鸿泉技术	gn_kc50
+688289	圣湘生物	
+688290	景业智能	
+688291	金橙子	
+688292	浩瀚深度	
+688293	奥浦迈	
+688295	中复神鹰	
+688296	和达科技	
+688297	中无人机	
+688298	东方生物	
+688299	长阳科技	gn_kc50
+688300	联瑞新材	gn_kc50
+688301	奕瑞科技	
+688302	海创药业	gn_cxy
+688303	大全能源	
+688305	科德数控	
+688306	均普智能	
+688307	中润光学	
+688308	欧科亿	
+688309	恒誉科技	
+688310	迈得医疗	
+688311	盟升电子	
+688312	燕麦科技	
+688313	仕佳光子	
+688314	康拓医疗	
+688315	诺禾致源	
+688316	青云科技	
+688317	之江生物	
+688318	财富趋势	
+688319	欧林生物	
+688320	禾川科技	
+688321	微芯生物	gn_cxy,gn_kc50
+688322	奥比中光	
+688323	瑞华泰	
+688325	赛微微电	
+688326	经纬恒润	
+688327	云从科技	
+688328	深科达	
+688329	艾隆科技	
+688330	宏力达	
+688331	荣昌生物	
+688332	中科蓝讯	
+688333	铂力特	gn_dfj,gn_kc50
+688334	西高院	
+688335	复洁科技	
+688336	三生国健	gn_cxy
+688337	普源精电	
+688338	赛科希德	
+688339	亿华通	
+688343	云天励飞	
+688345	博力威	
+688347	华虹宏力	
+688348	昱能科技	
+688349	三一重能	
+688350	富淼科技	
+688351	微电生理	
+688352	颀中科技	
+688353	华盛锂电	gn_djy
+688355	明志科技	
+688356	键凯科技	gn_cxy
+688357	建龙微纳	gn_hwfz
+688358	祥生医疗	
+688359	三孚新科	gn_HITdc
+688360	德马科技	
+688361	中科飞测	
+688362	甬矽电子	
+688363	华熙生物	gn_kc50
+688365	光云科技	
+688366	昊海生科	
+688367	工大高科	
+688368	晶丰明源	gn_kc50
+688369	致远互联	gn_kc50
+688370	丛麟科技	
+688371	菲沃泰	
+688372	伟测科技	
+688373	盟科药业	gn_cxy
+688375	国博电子	
+688376	美埃科技	
+688377	迪威尔	
+688378	奥来德	gn_gtk
+688379	华光新材	
+688380	中微半导	
+688381	帝奥微	
+688382	益方生物	gn_cxy
+688383	新益昌	
+688385	复旦微电	
+688386	泛亚微透	
+688387	信科移动	
+688388	嘉元科技	gn_kc50
+688389	普门科技	gn_kc50
+688390	固德威	
+688391	钜泉科技	
+688392	骄成超声	
+688393	安必平	
+688395	正弦电气	
+688396	华润微	
+688398	赛特新材	
+688399	硕世生物	
+688400	凌云光	
+688401	路维光电	
+688403	汇成股份	
+688408	中信博	
+688409	富创精密	
+688410	山外山	
+688411	海博思创	
+688416	恒烁股份	
+688418	震有科技	
+688419	耐科装备	
+688420	美腾科技	
+688425	铁建重工	
+688426	康为世纪	
+688428	诺诚健华	
+688429	时创能源	
+688432	有研硅	
+688433	华曙高科	
+688435	英方软件	
+688439	振华风光	
+688443	智翔金泰	
+688448	磁谷科技	
+688449	联芸科技	
+688450	光格科技	
+688455	科捷智能	
+688456	有研粉材	
+688458	美芯晟	
+688459	哈铁科技	
+688466	金科环境	
+688468	科美诊断	
+688469	芯联集成	
+688472	阿特斯	
+688475	萤石网络	
+688478	晶升股份	
+688479	友车科技	
+688480	赛恩斯	
+688484	南芯科技	
+688485	九州一轨	
+688486	龙迅股份	
+688488	艾迪药业	gn_cxy
+688489	三未信安	
+688496	*ST清越	
+688498	源杰科技	
+688499	利元亨	gn_gtk
+688500	慧辰股份	
+688501	青达环保	
+688502	茂莱光学	
+688503	聚和材料	
+688505	复旦张江	gn_cxy
+688506	百利天恒	gn_cxy
+688507	索辰科技	
+688508	芯朋微	
+688509	正元地信	
+688510	航亚科技	gn_dfj
+688511	天微电子	
+688512	慧智微	
+688513	苑东生物	
+688515	裕太微	
+688516	奥特维	gn_TOPCon,gn_HITdc
+688517	金冠电气	
+688518	联赢激光	
+688519	南亚新材	
+688520	神州细胞	gn_cxy
+688521	芯原股份	
+688522	纳睿雷达	
+688523	航天环宇	
+688525	佰维存储	
+688526	科前生物	
+688528	秦川物联	
+688529	豪森智能	
+688530	欧莱新材	
+688531	日联科技	
+688533	上声电子	
+688535	华海诚科	
+688536	思瑞浦	
+688538	和辉光电	
+688539	高华科技	
+688543	国科军工	
+688545	兴福电子	
+688548	广钢气体	
+688549	中巨芯	
+688550	瑞联新材	gn_cxy
+688551	科威尔	
+688552	航天南湖	
+688553	汇宇制药	
+688556	高测股份	
+688557	兰剑智能	
+688558	国盛智科	
+688559	海目星	gn_TOPCon
+688560	明冠新材	
+688561	奇安信	
+688562	航天软件	
+688563	航材股份	
+688565	力源科技	
+688566	吉贝尔	gn_cxy
+688567	孚能科技	gn_gykc,gn_gtdc
+688568	中科星图	
+688569	铁科轨道	
+688570	天玛智控	gn_hwhm
+688571	杭华股份	
+688573	信宇人	
+688575	亚辉龙	
+688576	西山科技	
+688577	浙海德曼	
+688578	艾力斯	gn_cxy
+688579	地纬智能	
+688580	伟思医疗	
+688581	安杰思	
+688582	芯动联科	
+688583	思看科技	
+688584	上海合晶	
+688585	上纬新材	gn_fd
+688586	江航装备	
+688588	凌志软件	
+688589	力合微	
+688590	新致软件	
+688591	泰凌微	
+688592	司南导航	
+688593	新相微	
+688595	芯海科技	gn_hwhm,gn_hmgn
+688596	正帆科技	
+688597	煜邦电力	
+688598	金博股份	
+688599	天合光能	gn_TOPCon,gn_HITdc
+688600	皖仪科技	
+688601	力芯微	
+688602	康鹏科技	
+688603	天承科技	
+688605	先锋精科	
+688606	奥泰生物	
+688607	康众科技	
+688608	恒玄科技	
+688609	九联科技	gn_hwhm,gn_hmgn
+688610	埃科光电	
+688611	杭州柯林	
+688612	威迈斯	
+688613	奥精医疗	
+688615	合合信息	
+688616	西力科技	
+688617	惠泰医疗	
+688618	三旺通信	
+688619	罗普特	
+688620	安凯微	
+688621	阳光诺和	gn_CXOgn,gn_CROgn
+688622	*ST禾信	
+688623	双元科技	
+688625	呈和科技	
+688626	翔宇医疗	
+688627	精智达	
+688628	优利德	
+688629	华丰科技	
+688630	芯碁微装	
+688631	莱斯信息	
+688633	星球石墨	
+688635	长进光子	
+688636	智明达	
+688638	誉辰智能	
+688639	华恒生物	
+688646	逸飞激光	
+688648	中邮科技	
+688651	盛邦安全	
+688652	京仪装备	
+688653	康希通信	
+688655	迅捷兴	
+688656	浩欧博	
+688657	浩辰软件	
+688658	悦康药业	gn_cxy
+688659	元琛科技	gn_tzh
+688660	电气风电	gn_fd
+688661	和林微纳	
+688662	富信科技	
+688663	新风光	gn_fd
+688665	四方光电	
+688667	菱电电控	
+688668	鼎通科技	
+688669	聚石化学	
+688670	金迪克	
+688671	碧兴物联	
+688676	金盘科技	gn_fd
+688677	海泰新光	
+688678	福立旺	
+688679	通源环境	
+688680	海优新材	
+688681	科汇股份	
+688682	霍莱沃	
+688683	莱尔科技	
+688685	迈信林	
+688686	奥普特	
+688687	凯因科技	gn_cxy
+688689	银河微电	
+688690	纳微科技	
+688691	灿芯股份	
+688692	达梦数据	
+688693	锴威特	
+688695	中创股份	
+688696	极米科技	gn_hmgn
+688697	纽威数控	
+688698	伟创电气	
+688699	明微电子	
+688700	东威科技	
+688701	卓锦股份	
+688702	盛科通信	
+688707	振华新材	
+688708	佳驰科技	
+688709	成都华微	
+688710	益诺思	
+688711	宏微科技	
+688712	北芯生命	
+688716	中研股份	
+688717	艾罗能源	
+688718	唯赛勃	
+688719	爱科赛博	
+688720	艾森股份	
+688721	龙图光罩	
+688722	同益中	
+688726	拉普拉斯	
+688727	恒坤新材	
+688728	格科微	
+688729	屹唐股份	
+688733	壹石通	
+688737	中自科技	
+688739	成大生物	
+688750	金天钛业	
+688755	汉邦科技	
+688757	胜科纳米	
+688758	赛分科技	
+688759	必贝特	
+688765	禾元生物	
+688766	普冉股份	
+688767	博拓生物	
+688768	容知日新	
+688772	珠海冠宇	
+688775	影石创新	
+688776	国光电气	
+688777	中控技术	
+688778	厦钨新能	
+688779	五矿新能	
+688781	视涯科技	
+688783	西安奕材	
+688785	恒运昌	
+688786	悦安新材	
+688787	海天瑞声	
+688788	科思科技	
+688789	宏华数科	
+688790	昂瑞微	
+688793	倍轻松	
+688795	摩尔线程	
+688796	百奥赛图	
+688797	臻宝科技	
+688798	艾为电子	
+688799	华纳药厂	
+688800	瑞可达	
+688801	燧原科技	
+688802	沐曦股份	
+688805	健信超导	
+688806	泰诺麦博	
+688807	优迅股份	
+688808	联讯仪器	
+688809	强一股份	
+688811	有研复材	
+688813	泰金新能	
+688816	易思维	
+688818	电科蓝天	
+688819	天能股份	gn_ndc
+688820	盛合晶微	
+688825	长鑫科技	
+688826	频准激光	
+688827	钶锐锶	
+688828	国仪公司	
+688835	高凯技术	
+688836	宇树科技	
+688837	信诺维	
+688845	C傲拓	
+688981	中芯国际	
+920000	安徽凤凰	
+920001	纬达光电	
+920002	万达轴承	
+920003	中诚咨询	
+920005	鼎佳精密	
+920006	晟楠科技	
+920007	酉立智能	
+920008	成电光信	
+920009	丹娜生物	
+920010	凯添燃气	
+920011	晨光电机	
+920012	创达新材	
+920014	特瑞斯	
+920015	锦华新材	
+920016	中草香料	
+920017	星昊医药	
+920018	宏远股份	
+920019	铜冠矿建	
+920020	泰凯英	
+920021	流金科技	
+920022	世昌股份	
+920023	*ST田野	
+920025	凯达重工	
+920026	卓兆点胶	
+920027	交大铁发	
+920028	新恒泰	
+920029	开发科技	
+920030	德众汽车	
+920033	康普化学	
+920035	精创电气	
+920036	觅睿科技	
+920037	广信科技	
+920038	森合高科	
+920039	国义招标	
+920045	蘅东光	
+920046	亿能电力	
+920047	诺思兰德	
+920050	爱伦医疗	
+920055	隆源股份	
+920056	能之光	
+920057	百甲科技	
+920058	华洋赛车	
+920059	双英集团	
+920060	万源通	
+920061	西磁科技	
+920062	科润智控	
+920065	千岸科技	
+920066	科拜尔	
+920067	华晟智能	
+920068	天工股份	
+920069	普昂医疗	
+920071	金钛股份	
+920072	科莱瑞迪	
+920075	柏星龙	
+920076	国亮新材	
+920077	吉林碳谷	
+920078	族兴新材	
+920079	乔路铭	
+920080	奥美森	
+920081	欧伦电气	
+920082	方正阀门	
+920083	金戈新材	
+920085	森峰激光	
+920086	科马材料	
+920087	秋乐种业	
+920088	科力股份	
+920089	禾昌聚合	
+920090	*ST同辉	
+920091	大鹏工业	
+920092	汉鑫科技	
+920093	信胜科技	
+920096	嘉晨智能	
+920098	科隆新材	
+920099	瑞华技术	
+920100	三协电机	
+920101	志高机械	
+920106	林泰新材	
+920107	恒兴股份	
+920108	宏海科技	
+920110	雷特科技	
+920111	聚星科技	
+920112	巴兰仕	
+920116	星图测控	
+920117	龙鑫智能	
+920118	太湖远大	
+920119	美德乐	
+920121	江天科技	
+920122	中纺标	
+920123	芭薇股份	
+920124	南特科技	
+920125	鸿仕达	
+920126	永大股份	
+920128	胜业电气	
+920130	立方控股	
+920132	泰鹏智能	
+920136	永励精密	
+920138	杰理科技	
+920139	华岭股份	
+920145	恒合股份	
+920146	华阳变速	
+920149	旭杰科技	
+920152	昆工科技	
+920156	海昌智能	
+920157	宇特光电	
+920158	长江能科	
+920159	农大科技	
+920160	北矿检测	
+920161	龙辰科技	
+920162	莫森泰克	
+920163	方大新材	
+920165	珈凯生物	
+920166	海圣医疗	
+920167	同享科技	
+920168	通宝光电	
+920169	七丰精工	
+920171	志晟信息	
+920174	五新智能	
+920175	东方碳素	
+920176	维琪科技	
+920177	恒道科技	
+920178	锐翔智能	
+920179	凯德石英	
+920180	爱得科技	
+920181	赛英电子	
+920183	海菲曼	
+920184	国源科技	
+920185	贝特瑞	
+920186	中科仪	
+920187	通领科技	
+920188	悦龙科技	
+920189	康美特	
+920190	雷神科技	
+920191	瑞尔竞达	
+920193	吉和昌	
+920195	三祥科技	
+920196	南方乳业	
+920198	微创光电	
+920199	倍益康	
+920200	振宏股份	
+920201	百瑞吉	
+920202	安达股份	
+920204	沪江材料	
+920206	彩客科技	
+920207	众诚科技	
+920208	青矩技术	
+920211	新睿电子	
+920212	智新电子	
+920218	新天力	
+920220	朗信电气	
+920221	易实精密	
+920222	益坤电气	
+920223	荣亿精密	
+920225	利通科技	
+920227	美登科技	
+920229	世纪数码	
+920230	欧康医药	
+920237	力佳科技	
+920238	长鹰硬科	
+920239	长虹能源	
+920242	建邦科技	
+920245	威博液压	
+920247	华密新材	
+920249	利尔达	
+920252	天宏锂电	
+920258	聚仁新材	
+920260	中寰股份	
+920261	一诺威	
+920262	太湖雪	
+920263	中航泰达	
+920266	生物谷	
+920267	鑫汇科	
+920268	百迈科	
+920269	杰锋动力	
+920270	天铭科技	
+920271	邦德股份	
+920273	一致魔芋	
+920274	宏裕包材	
+920275	驱动力	
+920278	鹿得医疗	
+920284	灵鸽科技	
+920285	远大健科	
+920288	华大海天	
+920289	华汇智能	
+920296	文峰光电	
+920298	腾信精密	
+920299	灿能电力	
+920300	辰光医疗	
+920304	迪尔化工	
+920306	天元重工	
+920309	菊乐股份	
+920319	天广实	
+920339	恒太照明	
+920344	三元基因	
+920346	威贸电子	
+920351	华光源海	
+920357	雅葆轩	
+920363	莱赛激光	
+920367	新赣江	
+920368	连城数控	
+920370	新安洁	
+920371	欧福蛋业	
+920374	云里物里	
+920375	派诺科技	
+920378	泰德股份	
+920392	佳合科技	
+920394	民士达	
+920395	朗鸿科技	
+920396	常辅股份	
+920402	硅烷科技	
+920403	康农种业	
+920405	海希通讯	
+920407	驰诚股份	
+920414	欧普泰	
+920415	恒拓开源	
+920418	苏轴股份	
+920419	路斯股份	
+920422	润普食品	
+920425	乐创技术	
+920427	华维设计	
+920429	康比特	
+920433	大唐药业	
+920436	大地电气	
+920438	戈碧迦	
+920445	龙竹科技	
+920454	同心传动	
+920455	汇隆活塞	
+920469	富恒新材	
+920471	美邦科技	
+920475	三友科技	
+920476	海能技术	
+920478	峆一药业	
+920489	佳先股份	
+920491	奥迪威	
+920493	并行科技	
+920496	许昌智能	
+920504	博迅生物	
+920505	九菱科技	
+920508	殷图网联	
+920509	同惠电子	
+920510	丰光精密	
+920519	万德股份	
+920522	纳科诺尔	
+920523	德瑞锂电	
+920526	凯华材料	
+920527	夜光明	
+920533	骏创科技	
+920541	铁大科技	
+920547	无锡晶海	
+920553	凯腾精工	
+920556	雅达股份	
+920564	天润科技	
+920566	梓橦宫	
+920570	坤博精工	
+920571	国航远洋	
+920575	*ST康乐	
+920576	天力复合	
+920578	巨能股份	
+920579	机科股份	
+920580	科创新材	
+920592	华信永道	
+920593	鼎智科技	
+920599	同力股份	
+920608	丰安股份	
+920627	力王股份	
+920634	新威凌	
+920639	晨光电缆	
+920640	富士达	
+920641	格利尔	
+920642	通易航天	
+920651	天罡股份	
+920656	海昇药业	
+920662	方盛股份	
+920663	明阳科技	
+920665	科强股份	
+920670	数字人	
+920675	秉扬科技	
+920679	前进科技	
+920682	球冠电缆	
+920685	新芝生物	
+920689	克莱特	
+920690	捷众科技	
+920693	阿为特	
+920694	中裕科技	
+920699	海达尔	
+920701	豪声电子	
+920703	广厦环能	
+920706	铁拓机械	
+920717	瑞星股份	
+920718	合肥高科	
+920719	宁新新材	
+920720	吉冈精密	
+920725	惠丰钻石	
+920726	朱老六	
+920729	永顺生物	
+920735	德源药业	
+920748	路桥信息	
+920751	惠同新材	
+920753	天纺标	
+920765	美之高	
+920768	拾比佰	
+920770	艾能聚	
+920779	武汉蓝电	
+920781	瑞奇智造	
+920786	骑士乳业	
+920790	联迪信息	
+920792	东和新材	
+920799	艾融软件	
+920802	保丽洁	
+920806	云星宇	
+920807	奔朗新材	
+920808	曙光数创	
+920809	安达科技	
+920810	春光智能	
+920819	颖泰生物	
+920821	则成电子	
+920826	盖世食品	
+920832	齐鲁华信	
+920833	美心翼申	
+920834	三维装备	
+920837	华原股份	
+920839	万通液压	
+920855	浙江大农	
+920856	浩淼科技	
+920857	泓禧科技	
+920866	绿亨科技	
+920870	恒进感应	
+920871	派特尔	
+920873	中设咨询	
+920876	慧为智能	
+920879	基康技术	
+920885	星辰科技	
+920892	广咨国际	
+920895	花溪科技	
+920896	旺成科技	
+920906	舜宇精工	
+920914	远航精密	
+920924	广脉科技	
+920925	锦好医疗	
+920926	鸿智科技	
+920931	无锡鼎邦	
+920932	科达自控	
+920942	恒立钻具	
+920943	优机股份	
+920946	森萱医药	
+920950	迅安科技	
+920953	国子软件	
+920957	汉维科技	
+920961	创远信科	
+920964	润农节水	
+920970	大禹生物	
+920971	天马新材	
+920974	凯大催化	
+920976	视声智能	
+920978	开特股份	
+920981	晶赛科技	
+920982	锦波生物	
+920985	海泰新能	
+920992	中科美菱	
