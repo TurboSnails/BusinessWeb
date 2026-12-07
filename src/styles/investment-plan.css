@@ -854,6 +854,11 @@
 }
 
 /* 作者持仓 · 按新目标评估（2026-12-06） */
+.investment-plan .ip-holdings + .ip-owner-rules { margin-top: 24px; }
+.investment-plan .ip-owner-rules + .ip-themes { margin-top: 24px; }
+.investment-plan .ip-rules { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.investment-plan .ip-rules > li { border-top: 1px solid var(--border-subtle); padding-top: 4px; }
+.investment-plan .ip-rules p { margin: 4px 0; line-height: 1.7; }
 .investment-plan .ip-themes + .ip-owner-objective,
 .investment-plan .ip-owner-objective + .ip-owner-stress { margin-top: 24px; }
 .investment-plan .ip-owner-objective th small { display: block; font-weight: 400; color: var(--text-secondary); }
