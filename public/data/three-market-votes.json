@@ -4,17 +4,17 @@
     {
       "id": "legulegu-index-basic-pe",
       "url": "https://legulegu.com/api/stockdata/index-basic-pe",
-      "fetchedAt": "2026-12-05T03:44:02.271Z"
+      "fetchedAt": null
     },
     {
       "id": "eniu-hsi-pe",
       "url": "https://eniu.com/chart/peindex/hkhsi/t/all",
-      "fetchedAt": "2026-12-05T03:44:02.271Z"
+      "fetchedAt": null
     },
     {
       "id": "hkma-hibor-daily",
       "url": "https://api.hkma.gov.hk/public/market-data-and-statistics/daily-monetary-statistics/daily-figures-interbank-liquidity?pagesize=100&offset=0&sortby=end_of_date&sortorder=desc",
-      "fetchedAt": "2026-12-05T03:44:02.271Z"
+      "fetchedAt": null
     },
     {
       "id": "index-history",
@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-05T03:44:02.271Z",
+  "generatedAt": "2026-12-07T22:47:05.401Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -45,7 +45,7 @@
     "rows[].markets.*.inputs.rate.value": "%（短端利率）"
   },
   "currency": null,
-  "status": "complete",
+  "status": "partial",
   "ledger": "L-117",
   "rule": "L-117 C1：A 股、港股各数四张票（本地估值 / 趋势 / 资金面 + 美国 v2.2）；不利 = PE 近 10 年分位 ≥ 80%、月末价低于 10 个月均线、短端利率 3 个月升 ≥ 1 个百分点、v2.2 为 defense / lean-defense；仓位 = 有利票数 ÷ 4。美股 43% 不动。returns[] 只冻结收益月目标权重；组合损益在判定时按 SPEC 第 2 节人民币全收益与 L-106 引擎统一计算（不回写已冻 returns）。信号月 m 的 f 用于收益月 t = m+1；判定只数成功冻结的 rows（missing 不计入）。凑满 36 个有效冻结月才第一次判定：名义无 missing 时信号至 2029-11、收益到 2029-12、判定 2030-01；有 missing 则顺延窗口继续记，最晚信号 2031-11、最晚第一次判定 2032-01。missing 信号月的下一收益月：沿用上一成功冻结月的目标权重；尚无成功月则 f≡1（固定 43/36/21）。不确定则满 60 个有效月终判（名义 2031-12，顺延时最晚 2033-12）。",
   "since": "2026-12",
@@ -65,28 +65,28 @@
     "markets": {
       "A": {
         "votes": {
-          "valuation": false,
+          "valuation": null,
           "trend": true,
           "liquidity": false,
           "global": false
         },
-        "favorable": 3,
-        "share": 0.75,
+        "favorable": null,
+        "share": null,
         "inputs": {
           "pe": {
-            "value": 12.71,
-            "date": "2026-12-04",
+            "value": null,
+            "date": null,
             "source": "legulegu:index-basic-pe addTtmPe（沪深300 滚动市盈率）",
-            "percentile": 0.6375
+            "percentile": null
           },
           "price": {
-            "value": 4005.79,
-            "date": "2026-12-04",
+            "value": 3994.11,
+            "date": "2026-12-07",
             "source": "index-history.json indexes.csi300.monthly"
           },
           "rate": {
             "value": 1.39,
-            "date": "2026-12-04",
+            "date": "2026-12-07",
             "source": "cn-market-data.json series.cnShibor3m（3M Shibor 月末结算值；研究用 FRED，见 CLARIFY-2）"
           },
           "ratePrev3": {
@@ -103,19 +103,19 @@
       },
       "H": {
         "votes": {
-          "valuation": false,
+          "valuation": null,
           "trend": true,
           "liquidity": false,
           "global": false
         },
-        "favorable": 3,
-        "share": 0.75,
+        "favorable": null,
+        "share": null,
         "inputs": {
           "pe": {
-            "value": 12.47,
-            "date": "2026-12-04",
+            "value": null,
+            "date": null,
             "source": "eniu.com/chart/peindex/hkhsi/t/all + data-raw/jixing-global/hk-daily.json 官方日报拼接",
-            "percentile": 0.5875
+            "percentile": null
           },
           "price": {
             "value": 22272.52,
@@ -123,8 +123,8 @@
             "source": "index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）"
           },
           "rate": {
-            "value": 3.53,
-            "date": "2026-12-04",
+            "value": 3.5431,
+            "date": "2026-12-07",
             "source": "HKMA daily-figures-interbank-liquidity hibor_fixing_1m → 月末最后营业日（不用月度公报，避免发布滞后）"
           },
           "ratePrev3": {
