@@ -1,0 +1,109 @@
+{
+  "capturedAt": "2026-12-07T10:12:04.889Z",
+  "csiValuation": {
+    "code": "200",
+    "msg": "Success",
+    "data": {
+      "tradeDate": "20261207",
+      "indexValuations": [
+        {
+          "tradeDate": "20261207",
+          "indexName": "上证指数",
+          "indexNameEn": "SSE Index",
+          "pe": 15.59,
+          "peg": 14.45,
+          "pb": 1.35,
+          "dp": 2.5,
+          "peLastYear": 16.21,
+          "pegLastYear": 15.49,
+          "pbLastYear": 1.46
+        },
+        {
+          "tradeDate": "20261207",
+          "indexName": "上证180",
+          "indexNameEn": "SSE 180",
+          "pe": 12.48,
+          "peg": 12.14,
+          "pb": 1.12,
+          "dp": 3.25,
+          "peLastYear": 13.03,
+          "pegLastYear": 12.41,
+          "pbLastYear": 1.2
+        },
+        {
+          "tradeDate": "20261207",
+          "indexName": "上证50",
+          "indexNameEn": "SSE 50",
+          "pe": 12.34,
+          "peg": 12.05,
+          "pb": 1.18,
+          "dp": 3.46,
+          "peLastYear": 12.33,
+          "pegLastYear": 11.99,
+          "pbLastYear": 1.21
+        },
+        {
+          "tradeDate": "20261207",
+          "indexName": "沪深300",
+          "indexNameEn": "CSI 300",
+          "pe": 13.79,
+          "peg": 13.11,
+          "pb": 1.28,
+          "dp": 3,
+          "peLastYear": 15.19,
+          "pegLastYear": 14.31,
+          "pbLastYear": 1.45
+        },
+        {
+          "tradeDate": "20261207",
+          "indexName": "上证380",
+          "indexNameEn": "SSE 380",
+          "pe": 21.07,
+          "peg": 19.8,
+          "pb": 1.68,
+          "dp": 1.98,
+          "peLastYear": 23.69,
+          "pegLastYear": 23.21,
+          "pbLastYear": 2.03
+        },
+        {
+          "tradeDate": "20261207",
+          "indexName": "红利指数",
+          "indexNameEn": "SSE Dividend",
+          "pe": 9.88,
+          "peg": 9.36,
+          "pb": 0.81,
+          "dp": 4.34,
+          "peLastYear": 8.62,
+          "pegLastYear": 8.72,
+          "pbLastYear": 0.75
+        },
+        {
+          "tradeDate": "20261207",
+          "indexName": "中证红利",
+          "indexNameEn": "CSI Dividend",
+          "pe": 9.44,
+          "peg": 9.2,
+          "pb": 0.79,
+          "dp": 4.42,
+          "peLastYear": 8.62,
+          "pegLastYear": 8.65,
+          "pbLastYear": 0.77
+        },
+        {
+          "tradeDate": "20261207",
+          "indexName": "中证500",
+          "indexNameEn": "CSI 500",
+          "pe": 24.79,
+          "peg": 21.33,
+          "pb": 1.84,
+          "dp": 1.7,
+          "peLastYear": 28.1,
+          "pegLastYear": 26.6,
+          "pbLastYear": 2.21
+        }
+      ]
+    },
+    "success": true
+  }
+}
