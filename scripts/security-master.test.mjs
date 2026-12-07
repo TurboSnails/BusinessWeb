@@ -58,6 +58,23 @@ test('构建：指数与个股分开，A/H 对应、类别股、存托凭证比�
   assert.deepEqual(doc.unresolved.adrRatioMissing, ['US.TSM'])
 })
 
+test('构建：A/H 溢价表的除权除息前缀不进名称，另一边已有名称时沿用', () => {
+  const doc = buildSecurityMaster({
+    ...emptyInput(),
+    companyIndex: [{ m: 'cn', c: '600377', n: '宁沪高速' }, { m: 'cn', c: '600548', n: '深高速' }],
+    ahRows: [
+      { name: 'XD宁沪高', aCode: '600377', hCode: '00177' },
+      { name: 'XR深高速', aCode: '600548', hCode: '00548' },
+      { name: 'DR中石化', aCode: '600028', hCode: '00386' },
+    ],
+  })
+  const idx = createMasterIndex(doc)
+  assert.equal(idx.get('HK.00177').name, '宁沪高速', '研究池 A 股的名称优先，不用截断的行情简称')
+  assert.equal(idx.get('HK.00548').name, '深高速')
+  assert.equal(idx.get('CN.SH.600377').name, '宁沪高速')
+  assert.equal(idx.get('HK.00386') ?? null, null, '两边都不在研究池时整行跳过（原规则）')
+})
+
 test('构建：美股交易所 SEC 优先、与 yfinance 不一致时点名，EDGAR 登记名进 legalName；证券单位写逐条来源', () => {
   const doc = buildSecurityMaster({
     ...emptyInput(),

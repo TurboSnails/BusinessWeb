@@ -210,7 +210,11 @@ export function buildSecurityMaster(input) {
   for (const row of input.ahRows) {
     const a = securityId({ market: 'CN', code: row.aCode }), h = securityId({ market: 'HK', code: row.hCode })
     if (!a || !h || !(records.has(a) || records.has(h))) continue
-    ensure(a, { name: row.name, origin: 'ths-tab-hk.ah' }); ensure(h, { name: row.name, origin: 'ths-tab-hk.ah' })
+    // 溢价表名称是当天行情简称：除权除息日会带 XD / XR / DR 前缀并截成四个字（2026-12-07 宁沪高速显示为「XD宁沪高」）。
+    // 另一边已有名称（研究池 / 公司目录）就沿用它；都没有时才用去掉前缀的行情简称。
+    const quoteName = String(row.name ?? '').trim().replace(/^(?:XD|XR|DR)(?=\S)/, '') || null
+    const name = records.get(a)?.name || records.get(h)?.name || quoteName
+    ensure(a, { name, origin: 'ths-tab-hk.ah' }); ensure(h, { name, origin: 'ths-tab-hk.ah' })
     related(a, h, 'A+H', 'ths-tab-hk.ah'); related(h, a, 'A+H', 'ths-tab-hk.ah')
   }
   // 名称归并补充：同一发行人在 A/H、美股/港股两地都在研究池，但不在 A/H 溢价表（或美股 ADR 与港股二次上市）
