@@ -15,7 +15,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const readData = rel => datasetPayload(JSON.parse(readFileSync(join(ROOT, 'public/data', rel), 'utf8')))
 
 const emptyInput = () => ({
-  companyIndex: [], lists: {}, usExchanges: {}, spx: [], ndx: [], universes: {}, ahRows: [], adrUnits: new Map(),
+  companyIndex: [], lists: {}, usExchanges: {}, spx: [], ndx: [], universes: {}, ahRows: [], hkShortNames: {}, adrUnits: new Map(),
   tencentQuotes: {}, yahooQuotes: {}, refreshDir: null, indexHistory: {}, jixingRows: [], jixingHistCodes: [], etfCatalog: [], prefillItems: [], ledgerKeys: [],
 })
 
@@ -73,6 +73,26 @@ test('构建：A/H 溢价表的除权除息前缀不进名称，另一边已有�
   assert.equal(idx.get('HK.00548').name, '深高速')
   assert.equal(idx.get('CN.SH.600377').name, '宁沪高速')
   assert.equal(idx.get('HK.00386') ?? null, null, '两边都不在研究池时整行跳过（原规则）')
+})
+
+test('构建：不在研究池的 H 股用港股简称，A 股简称留作别名；没有港股简称时借 A 股名称并点名', () => {
+  const doc = buildSecurityMaster({
+    ...emptyInput(),
+    companyIndex: [{ m: 'cn', c: '600377', n: '宁沪高速' }, { m: 'cn', c: '000002', n: '万科A' }, { m: 'hk', c: '00857', n: '中国石油股份' }, { m: 'cn', c: '601857', n: '中国石油' }],
+    ahRows: [
+      { name: 'XD宁沪高', aCode: '600377', hCode: '00177' },
+      { name: '万  科Ａ', aCode: '000002', hCode: '02202' },
+      { name: '中国石油', aCode: '601857', hCode: '00857' },
+    ],
+    hkShortNames: { '00177': { name: '江苏宁沪高速公路' }, '00857': { name: '中国石油股份（行情）' } },
+  })
+  const idx = createMasterIndex(doc)
+  assert.equal(idx.get('HK.00177').name, '江苏宁沪高速公路')
+  assert.ok(idx.get('HK.00177').aliases.includes('宁沪高速'), 'A 股简称留作别名')
+  assert.equal(idx.get('CN.SH.600377').name, '宁沪高速', 'A 股名称不受港股简称影响')
+  assert.equal(idx.get('HK.00857').name, '中国石油股份', '研究池里的 H 股名称优先')
+  assert.equal(idx.get('HK.02202').name, '万科A', '没有港股简称时借 A 股名称')
+  assert.deepEqual(doc.unresolved.hkShortNameMissing, ['HK.02202'])
 })
 
 test('构建：美股交易所 SEC 优先、与 yfinance 不一致时点名，EDGAR 登记名进 legalName；证券单位写逐条来源', () => {

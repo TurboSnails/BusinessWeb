@@ -15,6 +15,7 @@ import {
   CURRENCY, LEGACY_VENUE, fromLegacyKey, fromVendorSymbol, issuerKey, normalizeAlias, parseSecurityId, securityId, vendorIds,
 } from './security-id.mjs'
 import { parseNdxCodes } from './finra-universe.mjs'
+import { HK_NAMES_FILE } from './hk-short-names.mjs'
 
 export const MASTER_FILE = 'public/data/security-master.json'
 const ADR_UNIT_SOURCE = 'src/data/details/adr.ts「证券单位」（2026-10-07 原件复核）'
@@ -86,6 +87,7 @@ export function loadMasterInputs(root) {
     ndx: parseNdxCodes(text('src/data/ndx100.ts', "NDX_CODES = []")),
     universes: read('public/data/market-cycle-universes.json', { universes: {} }).universes ?? {},
     ahRows: read('public/data/ths-tab-hk.json', {}).ah?.rows ?? [],
+    hkShortNames: read(HK_NAMES_FILE, { names: {} }).names ?? {},
     // SOFI 的研究页单独放在 sofi.ts（同样是 @adr: 块）
     adrUnits: parseAdrUnits(`${text('src/data/details/adr.ts')}\n${text('src/data/details/sofi.ts')}`),
     adrUnitSources: read(ADR_UNIT_SOURCES_FILE, { units: {} }).units ?? {},
@@ -207,14 +209,20 @@ export function buildSecurityMaster(input) {
     if (!rec || rec.related?.some(r => r.id === other && r.rel === rel)) return
     ;(rec.related ??= []).push({ id: other, rel, source })
   }
+  const hkShortNameMissing = []
   for (const row of input.ahRows) {
     const a = securityId({ market: 'CN', code: row.aCode }), h = securityId({ market: 'HK', code: row.hCode })
     if (!a || !h || !(records.has(a) || records.has(h))) continue
-    // 溢价表名称是当天行情简称：除权除息日会带 XD / XR / DR 前缀并截成四个字（2026-12-07 宁沪高速显示为「XD宁沪高」）。
-    // 另一边已有名称（研究池 / 公司目录）就沿用它；都没有时才用去掉前缀的行情简称。
+    // 溢价表名称是当天的 A 股行情简称：除权除息日会带 XD / XR / DR 前缀并截成四个字（2026-12-07 宁沪高速显示为「XD宁沪高」）。
+    // A 股：研究池名称优先，否则用去掉前缀的行情简称。H 股：研究池名称优先，否则用港股简称（HK_NAMES_FILE），
+    // 都没有才借 A 股名称并记进 unresolved.hkShortNameMissing；A 股名称留作 H 股别名，搜 A 股简称也能找到。
     const quoteName = String(row.name ?? '').trim().replace(/^(?:XD|XR|DR)(?=\S)/, '') || null
-    const name = records.get(a)?.name || records.get(h)?.name || quoteName
-    ensure(a, { name, origin: 'ths-tab-hk.ah' }); ensure(h, { name, origin: 'ths-tab-hk.ah' })
+    const aName = records.get(a)?.name || quoteName
+    const hkName = input.hkShortNames?.[row.hCode]?.name || null
+    if (!records.has(h) && !hkName) hkShortNameMissing.push(h)
+    ensure(a, { name: aName, origin: 'ths-tab-hk.ah' }); ensure(h, { name: hkName || aName, origin: 'ths-tab-hk.ah' })
+    const hRec = records.get(h)
+    if (aName && hRec.name !== aName) hRec.aliases = uniqAliases(hRec.name ?? '', [...hRec.aliases, aName])
     related(a, h, 'A+H', 'ths-tab-hk.ah'); related(h, a, 'A+H', 'ths-tab-hk.ah')
   }
   // 名称归并补充：同一发行人在 A/H、美股/港股两地都在研究池，但不在 A/H 溢价表（或美股 ADR 与港股二次上市）
@@ -298,6 +306,7 @@ export function buildSecurityMaster(input) {
       'src/features/company-chart/usExchanges.json（美股交易所，SEC 表没有时用）',
       'public/data/sp500-members.json、src/data/ndx100.ts NDX_CODES、public/data/market-cycle-universes.json（指数成分）',
       'public/data/ths-tab-hk.json ah（A/H 对应）',
+      `${HK_NAMES_FILE}（不在研究池的 H 股用港股简称）`,
       ADR_UNIT_SOURCE,
       `${ADR_UNIT_SOURCES_FILE}（证券单位逐条一手来源）`,
       `${input.refreshDir ?? 'public/research/data-refresh-*'}/tencent-quotes.json、yahoo-quote-batch.json（行情名与英文简称别名）`,
@@ -318,6 +327,7 @@ export function buildSecurityMaster(input) {
     unresolved: {
       adrRatioMissing: adrRatioMissing.sort(), depositaryUnknown: depositaryUnknown.sort(), unitSourceMismatch: unitSourceMismatch.sort(),
       usExchangeUnknown: usExchangeUnknown.sort(), usExchangeConflicts: usExchangeConflicts.sort(), keys: [...new Set(unresolvedKeys)].sort(),
+      hkShortNameMissing: [...new Set(hkShortNameMissing)].sort(),
     },
     records: list,
   }

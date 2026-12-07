@@ -80,7 +80,8 @@ jobs:
           }
 
           budget=$(( JOB_MINUTES * 60 - 300 ))
-          for tab in market cbond datacenter hk etf screener industry; do
+          # hk-names 紧跟 hk：只补抓 A/H 溢价表里新出现的 H 股港股简称（data-raw/ths-tab-hk-names.json，随 data-raw/ths-tab-* 一起提交）
+          for tab in market cbond datacenter hk hk-names etf screener industry; do
             f="scripts/ths-$tab.mjs"
             [ -f "$f" ] || continue
             left=$(( budget - SECONDS ))

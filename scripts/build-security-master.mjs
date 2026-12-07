@@ -28,6 +28,7 @@ export async function writeSecurityMaster(root = ROOT) {
   if (u.usExchangeConflicts.length) console.warn(`[security-master] 交易所 SEC 与 yfinance 不一致（取 SEC）：${u.usExchangeConflicts.join('；')}`)
   if (u.adrRatioMissing.length) console.warn(`[security-master] 存托凭证比例缺失（补 src/data/details/adrUnitSources.json）：${u.adrRatioMissing.join(' ')}`)
   if (u.depositaryUnknown.length) console.warn(`[security-master] 存托凭证分组里没写证券单位：${u.depositaryUnknown.join(' ')}`)
+  if (u.hkShortNameMissing?.length) console.warn(`[security-master] H 股缺港股简称，暂用 A 股名称（跑 node scripts/ths-hk-names.mjs）：${u.hkShortNameMissing.join(' ')}`)
   if (u.unitSourceMismatch.length) console.warn(`[security-master] 研究页证券单位与来源表不一致：${u.unitSourceMismatch.join(' ')}`)
   return doc
 }
