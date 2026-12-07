@@ -110,6 +110,7 @@ describe('MyPlan', () => {
     const tabs = screen.getByRole('navigation', { name: '同组页面' })
     expect(within(tabs).getAllByRole('link').map(a => [a.getAttribute('href'), a.textContent])).toEqual([
       ['/invest/my-plan', '我的计划与持仓'],
+      ['/invest/my-rules', '我用的三条规则'],
       ['/investment-plan-2026', '2026 投资计划（作者示例）'],
       ['/money-freedom', '财富自由计算器'],
     ])

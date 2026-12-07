@@ -49,6 +49,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/invest/etf': { title: 'ETF 投资指南', description: 'ETF 的选择、定投与网格交易思路。' },
   '/invest/tech-etf-compare': { title: '美股科技 ETF 对比｜XLK、VGT、SMH 等能长期跑赢 QQQ 吗', description: '16 只美股科技与成长 ETF 对比纳指 100（QQQ）：各期年化收益与超额、最大回撤（含 2000、2008、2020、2022 年）、波动、夏普、滚动 5 年跑赢比例、起点不同结论怎么变，官方持仓前十大与和 QQQ 的重合度；收盘后自动更新，不构成买卖建议。' },
   '/invest/bear-market-options': { title: '熊市期权策略对比｜正股定投、卖 Put、LEAPS 杠铃、PMCC 怎么选', description: 'QQQ 上四套熊市方案在 V 型快反、2022 式漫长熊市、死猫跳三种行情下的模型推演成绩单，三条铁律与按市场阶段、账户体量的对照表；附核对：名次主要由股票暴露决定。不构成投资建议。' },
+  '/invest/my-rules': { title: '我用的三条规则｜这个月要做什么', description: '作者选用的三条规则：宏观攻守 v2.2 定美股股票比例、可转债双低放卫星、谷底回补 + 管理期货补位；每月读数和该做的事。不构成投资建议。', noindex: true },
   '/invest/cbond-double-low-guide': { title: '可转债双低 · 操作指南', description: '按 L-093 的月末名单换算整手和调仓差额，核对强赎与到期风险，下载调仓日历。' },
   '/invest/fundamental-quant': { title: '基本面量化｜A 股全市场选股器、因子证据与策略回测', description: '用事先写定的基本面规则给全 A 股打分：价值、质量、成长、盈余惊喜等 13 个因子的行业内位置，8 套规则的历史证据、扣成本回测、回撤与月度前推跟踪。' },
   '/invest/bond-fund-report': { title: '债基研究报告｜1—3 年持有', description: '2026 年 10 月债券基金研究报告存档，整理中短债、纯债与二级债基的历史数据和风险。原文数据未逐条复核。', noindex: true },

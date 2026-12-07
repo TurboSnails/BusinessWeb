@@ -1,0 +1,37 @@
+import React from 'react'
+import { MemoryRouter } from 'react-router-dom'
+import { cleanup, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import MyRules from './MyRules'
+import { monthTodo } from '../features/investment-plan/components/OwnerRulesCard'
+
+afterEach(() => cleanup())
+
+const READING = { m: '2026-11', P: 0, D: 0, F: 0, T: 0, S: 0, next: { t: '2026-12', refill: 0, R2: { eq: 0.85, mf: 0.15, cash: 0 } } } as const
+
+describe('我用的三条规则页', () => {
+  it('这个月要做什么：股票比例一致就不用动，管理期货给出金额，转债写还没建仓', () => {
+    const rows = monthTodo({ suggested: 85, tierLabel: '偏进攻', stocks: 87, refill: READING, capital: 100000, cashUsd: 1000 })
+    expect(rows.map(r => r.rule)).toEqual(['① 美股股票比例', '② 可转债双低', '③ 管理期货 / 谷底回补'])
+    expect(rows[0]).toMatchObject({ reading: '偏进攻：股票 85%', mine: '股票约 87%', todo: '不用动' })
+    expect(rows[1].mine).toBe('还没建仓')
+    expect(rows[2]).toMatchObject({ reading: '管理期货 15%，回补没触发', mine: '管理期货 0%，现金约 1%' })
+    expect(rows[2].todo).toContain('买管理期货约 $15,000：DBMF、KMLM 各一半')
+  })
+
+  it('档位降下来时写出要卖多少；回补生效时写补满；读数没到写读取中', () => {
+    expect(monthTodo({ suggested: 70, tierLabel: '中性', stocks: 87, refill: null, capital: 100000 })[0].todo).toBe('股票减到约 70%（约卖 $17,000）')
+    expect(monthTodo({ suggested: null, tierLabel: null, stocks: 87, refill: null })[0].reading).toBe('读取中')
+    const refill = monthTodo({ suggested: 100, tierLabel: '进攻', stocks: 87, refill: { ...READING, next: { t: '2027-03', refill: 1, R2: { eq: 1, mf: 0, cash: 0 } } } })[2]
+    expect(refill).toMatchObject({ reading: '谷底回补生效：股票补满 100%', todo: '股票补到 100%（不借钱）' })
+  })
+
+  it('页面先给这个月要做什么，再是三条规则怎么用', () => {
+    render(<MemoryRouter><MyRules /></MemoryRouter>)
+    expect(screen.getByRole('heading', { level: 1, name: '我用的三条规则' })).toBeTruthy()
+    const headings = screen.getAllByRole('heading', { level: 2 }).map(h => h.textContent)
+    expect(headings).toEqual(['这个月要做什么', '三条规则怎么用'])
+    expect(within(screen.getByRole('region', { name: '这个月要做什么' })).getAllByRole('listitem')).toHaveLength(3)
+    expect(screen.getByRole('link', { name: '我的计划与持仓' }).getAttribute('href')).toBe('/invest/my-plan')
+  })
+})

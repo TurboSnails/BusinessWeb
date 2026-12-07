@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { tierDef, useCompositePosture } from '../../macro-posture/composite/load'
 import { loadDataJson } from '../../../utils/dataJson'
-import { OWNER_LINES } from '../ownerPortfolio'
+import { OWNER_CAPITAL_USD, OWNER_CASH_USD, OWNER_LINES } from '../ownerPortfolio'
 
 /** 建仓目标里股票（不含比特币）和比特币各占多少（%） */
 export function ownerTargetShares(lines = OWNER_LINES): { stocks: number; crypto: number } {
@@ -70,7 +70,61 @@ export function refillSentence(r: RefillReading): string {
 
 const fmt1 = (n: number) => n.toLocaleString('zh-CN', { maximumFractionDigits: 1 })
 
-export function OwnerRulesCard({ fetcher }: { fetcher?: typeof fetch }): JSX.Element {
+const usd0 = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
+
+export type TodoRow = { rule: string; reading: string; mine: string; todo: string }
+
+/** 这个月要做什么：三条规则各一行（读数没到时写「读取中」） */
+export function monthTodo(input: {
+  suggested: number | null; tierLabel: string | null; stocks: number
+  refill: RefillReading | null; capital?: number; cashUsd?: number
+}): TodoRow[] {
+  const { suggested, tierLabel, stocks, refill, capital = OWNER_CAPITAL_USD, cashUsd = Number(OWNER_CASH_USD) } = input
+  const cashPct = Math.round((cashUsd / capital) * 100)
+  const rows: TodoRow[] = []
+  rows.push(suggested === null
+    ? { rule: '① 美股股票比例', reading: '读取中', mine: `股票约 ${stocks}%`, todo: '等档位读出来再看' }
+    : {
+      rule: '① 美股股票比例', reading: `${tierLabel ?? ''}：股票 ${suggested}%`, mine: `股票约 ${stocks}%`,
+      todo: Math.abs(stocks - suggested) <= 5 ? '不用动' : stocks > suggested ? `股票减到约 ${suggested}%（约卖 ${usd0(((stocks - suggested) / 100) * capital)}）` : `股票加到约 ${suggested}%`,
+    })
+  rows.push({ rule: '② 可转债双低', reading: '每月最便宜的 20 只', mine: '还没建仓', todo: '想开始就分两三个月买进，总额不超过总资金 5%–10%；每月按操作指南换仓' })
+  const mf = refill?.next?.R2.mf ?? null
+  rows.push(mf === null
+    ? { rule: '③ 管理期货 / 谷底回补', reading: '读取中', mine: '管理期货 0%', todo: '等本月配置读出来再看' }
+    : {
+      rule: '③ 管理期货 / 谷底回补', reading: refill?.next?.refill ? '谷底回补生效：股票补满 100%' : `管理期货 ${pct0(mf)}，回补没触发`,
+      mine: `管理期货 0%，现金约 ${cashPct}%`,
+      todo: refill?.next?.refill ? '股票补到 100%（不借钱）' : mf > 0 ? `买管理期货约 ${usd0(mf * capital)}：DBMF、KMLM 各一半（现金不够，钱从哪来要你定）` : '不用动',
+    })
+  return rows
+}
+
+export function OwnerRulesTodo({ fetcher }: { fetcher?: typeof fetch }): JSX.Element {
+  const posture = useCompositePosture(fetcher)
+  const refill = useRefillReading(fetcher)
+  const ready = posture.status === 'ready' ? posture.data : null
+  const tier = ready ? tierDef(ready, ready.current.final.tier) : undefined
+  const share = ready?.current.final.equityShare
+  const rows = monthTodo({ suggested: share == null ? null : Math.round(share * 100), tierLabel: tier?.label ?? null, stocks: ownerTargetShares().stocks, refill })
+  return (
+    <section className="ip-rules-todo" aria-labelledby="ip-rules-todo-title" data-testid="ip-rules-todo">
+      <h2 id="ip-rules-todo-title" className="ip-h2">这个月要做什么</h2>
+      <p className="ip-muted">按三条规则的最新读数，对照你现在的持仓（本金约 {usd0(OWNER_CAPITAL_USD)}，股票占比按建仓目标算）。</p>
+      <ol className="ip-todo-list" aria-label="三条规则这个月的事">
+        {rows.map(row => (
+          <li key={row.rule} className="ip-todo">
+            <h3 className="ip-todo-rule">{row.rule}</h3>
+            <p className="ip-todo-do"><strong>{row.todo}</strong></p>
+            <p className="ip-muted">规则现在：{row.reading} · 你现在：{row.mine}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+export function OwnerRulesCard({ fetcher, title = '我用的三条规则' }: { fetcher?: typeof fetch; title?: string }): JSX.Element {
   const posture = useCompositePosture(fetcher)
   const premium = useCbondPremium(fetcher)
   const refill = useRefillReading(fetcher)
@@ -82,7 +136,7 @@ export function OwnerRulesCard({ fetcher }: { fetcher?: typeof fetch }): JSX.Ele
 
   return (
     <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title" data-testid="ip-owner-rules">
-      <h2 id="ip-owner-rules-title" className="ip-h2">我用的三条规则</h2>
+      <h2 id="ip-owner-rules-title" className="ip-h2">{title}</h2>
       <p className="ip-muted">从「研究中」里挑出的三条（2026-12-07 定）。①和③是一套：①定股票放多少，③管不放股票的那部分和大跌后的谷底。</p>
       <ol className="ip-rules">
         <li>

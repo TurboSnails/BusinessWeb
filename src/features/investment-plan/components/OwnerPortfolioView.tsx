@@ -2,10 +2,10 @@
 // 2026-12-06 起不再用 25% 回撤线：压力测试不标超线，组合层不另设上限，改为按新目标报告（OwnerObjectiveCard）。
 // 对所有访客一样显示，不读本机计划；两块共用一个主题筛选：在主题表或「按主题」环形图点主题，上面的持仓表只看这个主题。
 import React, { useCallback, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { OWNER_LINES, OWNER_THEME_CAP_BPS, ownerPlanDocument, ownerThemeCaps, ownerTiers } from '../ownerPortfolio'
 import { ModelTrackingView } from './ModelTrackingView'
 import { OwnerObjectiveCard } from './OwnerObjectiveCard'
-import { OwnerRulesCard } from './OwnerRulesCard'
 import { PositionSizingSection, type SizingLine } from './PositionSizingSection'
 import { StressSection } from './StressSection'
 import { ThemeRiskView } from './ThemeRiskView'
@@ -39,7 +39,10 @@ export function OwnerPortfolioView(): JSX.Element {
         </h2>
         <ModelTrackingView doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} />
       </section>
-      <OwnerRulesCard />
+      <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title">
+        <h2 id="ip-owner-rules-title" className="ip-h2">我用的三条规则</h2>
+        <p>宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位：这个月要做什么、每条的读数和代价，放在单独一页。<Link to="/invest/my-rules">打开「我用的三条规则」</Link></p>
+      </section>
       <ThemeRiskView doc={doc} fixedCaps={caps} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
       <OwnerObjectiveCard />
       <section className="ip-owner-stress" aria-labelledby="ip-owner-stress-title">

@@ -45,7 +45,7 @@ describe('INVEST_GROUPS', () => {
   it('收纳全部入口（顶级投资人并入宏观大师，研究筛出作候选池页签），且无重复', () => {
     const all = allLinks.map(l => l.path).sort()
     expect(all).toEqual([
-      '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/investment-plan-2026',
+      '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/invest/my-rules', '/investment-plan-2026',
       '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
       '/mainland-investment-targets',
       '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
@@ -88,7 +88,7 @@ describe('INVEST_GROUPS', () => {
   })
 
   it('我的组合：我的计划是主入口，作者示例与财富自由计算器是次要入口', () => {
-    expect(paths('portfolio')).toEqual(['/invest/my-plan', '/investment-plan-2026', '/money-freedom'])
+    expect(paths('portfolio')).toEqual(['/invest/my-plan', '/invest/my-rules', '/investment-plan-2026', '/money-freedom'])
     const g = groupOf('portfolio')
     expect(g.links.find(l => l.path === '/invest/my-plan')?.label).toBe('我的计划与持仓')
     expect(g.links.find(l => l.path === '/investment-plan-2026')?.label).toMatch(/2026 投资计划.*作者示例/)

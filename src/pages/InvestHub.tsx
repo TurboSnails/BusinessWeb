@@ -13,6 +13,7 @@ import { Page } from '../components/ui'
 const ICONS: Record<string, LucideIcon> = {
   '/first-book': BookOpen,
   '/invest/my-plan': CalendarCheck,
+  '/invest/my-rules': ListChecks,
   '/invest/strategy': Compass,
   '/train/': TrainFront,
   '/daily-analysis': Calendar,

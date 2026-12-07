@@ -86,7 +86,7 @@ describe('InvestHub', () => {
   it('我的组合：我的计划是主入口，作者示例与财富自由计算器在右侧', () => {
     wrap(<InvestHub />)
     const portfolio = screen.getByRole('region', { name: '我的组合' })
-    expect(hrefs(within(portfolio).getAllByRole('link'))).toEqual(['/invest/my-plan', '/investment-plan-2026', '/money-freedom'])
+    expect(hrefs(within(portfolio).getAllByRole('link'))).toEqual(['/invest/my-plan', '/invest/my-rules', '/investment-plan-2026', '/money-freedom'])
   })
 
   it('已舍弃组默认折叠，展开后为小标签样式，放在页面最后', () => {

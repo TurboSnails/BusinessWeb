@@ -862,3 +862,13 @@
 .investment-plan .ip-themes + .ip-owner-objective,
 .investment-plan .ip-owner-objective + .ip-owner-stress { margin-top: 24px; }
 .investment-plan .ip-owner-objective th small { display: block; font-weight: 400; color: var(--text-secondary); }
+
+/* /invest/my-rules：这个月要做什么 + 三条规则 */
+.investment-plan.ip-rules-page .ip-rules-todo { margin-top: 12px; }
+.investment-plan.ip-rules-page .ip-rules-todo + .ip-owner-rules { margin-top: 28px; }
+.investment-plan .ip-rules-todo td:last-child { min-width: 12em; }
+.investment-plan .ip-todo-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+.investment-plan .ip-todo { border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px; background: var(--bg-card); }
+.investment-plan .ip-todo-rule { margin: 0; font-size: .9rem; color: var(--text-secondary); }
+.investment-plan .ip-todo p { margin: 4px 0 0; line-height: 1.6; }
+.investment-plan .ip-todo-do strong { color: var(--text-primary); font-size: 1rem; }
