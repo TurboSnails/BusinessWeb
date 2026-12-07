@@ -1505,4 +1505,21 @@ a.chapter-nav__item:hover {
     right: max(10px, env(safe-area-inset-right, 0px));
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   }
+
+  /* 手机上把音符按钮收成贴左边缘的窄条（0–24px）：页面卡片从 16px 起、可点元素从约 29px 起，
+     原来 12–56px 的圆按钮会盖住目录、链接左侧；24 × 44 仍满足 WCAG 2.2 最小点击区 24 × 24 */
+  .song-launcher {
+    left: env(safe-area-inset-left, 0px);
+    width: 24px;
+    height: var(--tap, 44px);
+    border-left: 0;
+    border-radius: 0 22px 22px 0;
+    opacity: 0.9;
+  }
+
+  .song-launcher svg {
+    width: 14px;
+    height: 14px;
+    margin-left: -2px;
+  }
 }
