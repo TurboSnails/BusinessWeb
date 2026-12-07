@@ -4,11 +4,11 @@
     {
       "id": "gpu-rent",
       "url": "scripts/gpu-rent.mjs",
-      "fetchedAt": "2026-12-07T11:02:41.213Z"
+      "fetchedAt": "2026-12-07T11:24:36.623Z"
     }
   ],
   "asOf": "2026-12-07",
-  "generatedAt": "2026-12-07T11:02:41.213Z",
+  "generatedAt": "2026-12-07T11:24:36.623Z",
   "frequency": "intraday",
   "expectedLagDays": 1,
   "calendar": "days",
@@ -26,7 +26,7 @@
       "url": "https://console.vast.ai/api/v0/bundles/",
       "fetchedAt": "2026-12-07T11:02:41.213Z",
       "sourceAsOf": "2026-12-07",
-      "note": null,
+      "note": "距上次未满 6h",
       "status": "ok"
     },
     "runpod": {
@@ -35,7 +35,7 @@
       "url": "https://api.runpod.io/graphql",
       "fetchedAt": "2026-12-07T11:02:41.213Z",
       "sourceAsOf": "2026-12-07",
-      "note": null,
+      "note": "距上次未满 6h",
       "status": "ok"
     },
     "shadeform": {
@@ -44,7 +44,7 @@
       "url": "https://api.shadeform.ai/v1/instances/types",
       "fetchedAt": "2026-12-07T11:02:41.213Z",
       "sourceAsOf": "2026-12-07",
-      "note": null,
+      "note": "距上次未满 6h",
       "status": "ok"
     },
     "nebius": {
@@ -53,7 +53,7 @@
       "url": "https://docs.nebius.com/compute/resources/pricing.md",
       "fetchedAt": "2026-12-07T11:02:41.213Z",
       "sourceAsOf": "2026-12-07",
-      "note": null,
+      "note": "距上次未满 24h",
       "status": "ok"
     },
     "azure": {
@@ -62,6 +62,7 @@
       "url": "https://prices.azure.com/api/retail/prices",
       "fetchedAt": "2026-12-07T11:02:41.213Z",
       "sourceAsOf": "2026-08-01T00:00:00Z",
+      "note": "距上次未满 24h",
       "status": "ok"
     },
     "oci": {
@@ -70,6 +71,7 @@
       "url": "https://apexapps.oracle.com/pls/apex/cetools/api/v1/products?currencyCode=USD",
       "fetchedAt": "2026-12-07T11:02:41.213Z",
       "sourceAsOf": "2026-12-03T13:46:57.303Z",
+      "note": "距上次未满 24h",
       "status": "ok"
     },
     "aws": {
@@ -78,6 +80,7 @@
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.json",
       "fetchedAt": "2026-12-07T11:02:41.213Z",
       "sourceAsOf": "2026-12-03T19:01:39Z",
+      "note": "距上次未满 24h",
       "status": "ok"
     },
     "gcp": {
@@ -86,6 +89,7 @@
       "url": "https://cloud.google.com/products/compute/pricing/accelerator-optimized?hl=en",
       "fetchedAt": "2026-12-07T11:02:41.213Z",
       "sourceAsOf": null,
+      "note": "距上次未满 24h",
       "status": "ok"
     },
     "gcp-tpu": {
@@ -94,6 +98,7 @@
       "url": "https://cloud.google.com/tpu/pricing?hl=en",
       "fetchedAt": "2026-12-07T11:02:41.213Z",
       "sourceAsOf": null,
+      "note": "距上次未满 24h",
       "status": "ok"
     },
     "index": {
@@ -101,7 +106,7 @@
       "kind": "index",
       "url": "src/features/ai-token-economics/industry.json",
       "status": "ok",
-      "fetchedAt": "2026-12-07T11:02:41.213Z",
+      "fetchedAt": "2026-12-07T11:24:36.623Z",
       "sourceAsOf": null,
       "note": "SemiAnalysis / Silicon Data / Ornn 手工点"
     }
