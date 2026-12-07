@@ -1,4 +1,4 @@
-// /invest/my-plan 顶部六块：作者写死的持仓（ownerPortfolio.ts）——「我的持仓与收益」「我用的三条规则」「仓位分布与风险」、按新目标的评估、历史情景压力测试和「仓位控制建议」。
+// /invest/my-plan 顶部六块：作者写死的持仓（ownerPortfolio.ts）——「我的持仓与收益」「我的策略」入口、「仓位分布与风险」、按新目标的评估、历史情景压力测试和「仓位控制建议」。
 // 2026-12-06 起不再用 25% 回撤线：压力测试不标超线，组合层不另设上限，改为按新目标报告（OwnerObjectiveCard）。
 // 对所有访客一样显示，不读本机计划；两块共用一个主题筛选：在主题表或「按主题」环形图点主题，上面的持仓表只看这个主题。
 import React, { useCallback, useMemo, useState } from 'react'
@@ -40,8 +40,8 @@ export function OwnerPortfolioView(): JSX.Element {
         <ModelTrackingView doc={doc} themeFilter={theme} onThemeFilter={setTheme} tiers={tiers} />
       </section>
       <section className="ip-owner-rules" aria-labelledby="ip-owner-rules-title">
-        <h2 id="ip-owner-rules-title" className="ip-h2">我用的三条规则</h2>
-        <p>宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位：这个月要做什么、每条的读数和代价，放在单独一页。<Link to="/invest/my-rules">打开「我用的三条规则」</Link></p>
+        <h2 id="ip-owner-rules-title" className="ip-h2">我的策略</h2>
+        <p>宏观攻守 v2.2、可转债双低、谷底回补 + 管理期货补位、A 股 ETF 择时：这个月要做什么、每条的读数和代价，放在单独一页。<Link to="/invest/my-rules">打开「我的策略」</Link></p>
       </section>
       <ThemeRiskView doc={doc} fixedCaps={caps} currency="USD" activeTheme={theme} onThemePick={pickFromBelow} />
       <OwnerObjectiveCard />

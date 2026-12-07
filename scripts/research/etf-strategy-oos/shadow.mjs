@@ -17,6 +17,7 @@ import {
 } from './sources.mjs'
 import { recordParallel } from './lowvol-parallel.mjs'
 import { recordY1 } from './y1-parallel.mjs'
+import { writeBroad } from './broad.mjs'
 import { isTradingDay } from '../../lib/trading-calendar.mjs'
 
 const here = new URL('.', import.meta.url).pathname
@@ -145,6 +146,16 @@ const tHs = ratioTiming(hs300, div), tCyb = ratioTiming(cybEtf, div)
 if (!beforeClose && isTradingDay('cn', bjToday) && asOf < bjToday) {
   console.log(`::warning::基准日线只到 ${asOf}，今天（${bjToday}）的快照要等数据源更新后由下一次排程补跑`)
 }
+// 作者「我用的规则」第④条：4 只宽基 ETF 的同一规则状态，单独写 etf-timing-broad.json（不进快照）；出错只告警。
+// BROAD_ONLY=1 时只做这一步（手动补数据用），不抓冻结名单、不动快照。
+try {
+  console.log(JSON.stringify({ broad: await writeBroad({
+    asOf, bull: tHs, hsBull: [...tHs.values()].at(-1),
+    have: new Map([['510300', hs300], ['159915', cybEtf]]),
+    fetchBars: async code => (await bars(code, asOf)).bars,
+  }) }))
+} catch (e) { console.log(`::warning::宽基 ETF 状态写入失败：${String(e.message).slice(0, 160)}`) }
+if (process.env.BROAD_ONLY === '1') process.exit(0)
 const items = []
 // 本次取到的日线（code → { bars, src }），只给 L-062 / L-123 并行记录用；快照内容不受影响
 const kept = new Map()

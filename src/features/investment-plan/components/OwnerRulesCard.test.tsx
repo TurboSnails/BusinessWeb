@@ -2,7 +2,7 @@ import React from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { OwnerRulesCard, ownerTargetShares, postureAdvice, refillSentence } from './OwnerRulesCard'
+import { broadLine, OwnerRulesCard, ownerTargetShares, postureAdvice, refillSentence, type BroadItem } from './OwnerRulesCard'
 
 afterEach(() => cleanup())
 
@@ -15,8 +15,13 @@ const POSTURE = {
 const MARKET = { latest: { date: '2026-12-07', medPremium: 65.19, pctPremium: 99.31 } }
 const READING = { m: '2026-11', P: 0, D: 0, F: 0, T: 0, S: 0, next: { t: '2026-12', refill: 0, R2: { eq: 0.85, mf: 0.15, cash: 0 } } } as const
 const REFILL = { readings: [{ ...READING, m: '2026-10' }, READING] }
+const item = (over: Partial<BroadItem>): BroadItem => ({ code: '510300', name: '沪深300ETF', index: '沪深 300', date: '2026-12-04', holding: false, pending: null, lastSignal: null, ...over })
+const BROAD = { asOf: '2026-12-04', hs300Bull: true, items: [
+  item({ holding: true, lastSignal: { date: '2026-11-27', side: 'buy' } }),
+  item({ code: '159915', index: '创业板指', lastSignal: { date: '2026-11-20', side: 'sell' } }),
+] }
 
-describe('我用的三条规则', () => {
+describe('我的策略卡片', () => {
   it('建仓目标：股票 87%、比特币 12%', () => {
     expect(ownerTargetShares()).toEqual({ stocks: 87, crypto: 12 })
   })
@@ -32,10 +37,17 @@ describe('我用的三条规则', () => {
     expect(refillSentence({ ...READING, P: 1, D: 1, next: { t: '2027-03', refill: 1, R2: { eq: 1, mf: 0, cash: 0 } } })).toBe('2027 年 3 月按这条：股票 100%。谷底回补正在生效：股票补满到 100%。')
   })
 
+  it('④每只宽基 ETF 一句话：金叉次日买、当天死叉卖、持有中、空仓等金叉', () => {
+    expect(broadLine(item({ pending: 'buy' }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日出现金叉，下一个交易日开盘买入')
+    expect(broadLine(item({ lastSignal: { date: '2026-12-04', side: 'sell' } }), '2026-12-04')).toBe('沪深 300（510300）：12 月 4 日死叉，当天收盘卖出')
+    expect(broadLine(BROAD.items[0], '2026-12-04')).toBe('沪深 300（510300）：持有中（11 月 27 日金叉买入）')
+    expect(broadLine(BROAD.items[1], '2026-12-04')).toBe('创业板指（159915）：空仓，等牛市里的下一个金叉（11 月 20 日死叉卖出）')
+  })
+
   it('读当前档位、转债溢价率和③本月配置，底部加仓只用谷底回补', async () => {
-    const fetcher = vi.fn(async (url: string) => (String(url).includes('macro-posture') ? json(POSTURE) : String(url).includes('refill-shadow') ? json(REFILL) : json(MARKET))) as unknown as typeof fetch
+    const fetcher = vi.fn(async (url: string) => (String(url).includes('macro-posture') ? json(POSTURE) : String(url).includes('refill-shadow') ? json(REFILL) : String(url).includes('etf-timing-broad') ? json(BROAD) : json(MARKET))) as unknown as typeof fetch
     render(<MemoryRouter><OwnerRulesCard fetcher={fetcher} /></MemoryRouter>)
-    const card = screen.getByRole('region', { name: '我用的三条规则' })
+    const card = screen.getByRole('region', { name: '我的策略' })
     expect(await within(card).findByText(/偏进攻/)).toBeTruthy()
     expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('建议股票放 85%')
     expect(within(card).getByTestId('ip-rule-posture').textContent).toContain('基本一致，不用动')
@@ -44,6 +56,8 @@ describe('我用的三条规则', () => {
     expect((await within(card).findByText(/管理期货 15%/)).getAttribute('data-testid')).toBe('ip-rule-refill')
     expect(within(card).getByRole('link', { name: '谷底回补 + 管理期货补位' }).getAttribute('href')).toBe('/invest/strategy-lab?tab=forward')
     expect(within(card).queryByText(/513530/)).toBeNull()
+    expect((await within(card).findByText(/持有中（11 月 27 日金叉买入）/))).toBeTruthy()
+    expect(within(card).getByTestId('ip-rule-broad').textContent).toContain('牛市')
     expect(within(card).getByTestId('ip-rule-bottom').textContent).toContain('底部加仓只用③的谷底回补')
   })
 })

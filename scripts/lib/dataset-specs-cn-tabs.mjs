@@ -286,6 +286,12 @@ const etf = {
     fallbackSources: [{ id: 'tencent-fqkline', url: TENCENT_KLINE }],
     units: { 'records[].close|previousClose|ma*': 'CNY', 'records[].*.changePct|return20SessionsPct': '%', 'records[].*.rsi': '0–100' },
   }),
+  // 作者「我用的规则」第④条：4 只宽基 ETF 的同一规则信号（影子运行脚本顺带算，不进冻结名单与存档快照）
+  'etf-timing-broad.json': tab({
+    asOf: p => p?.asOf, partial: p => nonEmpty(p?.missing),
+    fallbackSources: [{ id: 'etf-strategy-oos', url: 'scripts/research/etf-strategy-oos/broad.mjs' }],
+    units: { 'items[].close': 'CNY' },
+  }),
   'etf-timing.json': tab({
     asOf: p => p?.latest?.asOf, partial: p => p?.latest?.complete === false,
     fallbackSources: [{ id: 'etf-strategy-oos', url: 'scripts/research/etf-strategy-oos/publish.mjs' }],

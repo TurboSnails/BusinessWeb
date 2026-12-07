@@ -863,7 +863,8 @@
 .investment-plan .ip-owner-objective + .ip-owner-stress { margin-top: 24px; }
 .investment-plan .ip-owner-objective th small { display: block; font-weight: 400; color: var(--text-secondary); }
 
-/* /invest/my-rules：这个月要做什么 + 三条规则 */
+/* /invest/my-rules「我的策略」：这个月要做什么 + 每条规则 */
+.investment-plan .ip-broad-list { margin: 4px 0; padding-left: 1.2em; line-height: 1.7; }
 .investment-plan.ip-rules-page .ip-rules-todo { margin-top: 12px; }
 .investment-plan.ip-rules-page .ip-rules-todo + .ip-owner-rules { margin-top: 28px; }
 .investment-plan .ip-rules-todo td:last-child { min-width: 12em; }
