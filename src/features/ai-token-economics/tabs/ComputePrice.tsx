@@ -2,6 +2,7 @@ import React, { useMemo } from 'react'
 import TimeSeriesChart from '../TimeSeriesChart'
 import { industrySeries, latestOf, pointsOf } from '../industry'
 import { SourceDetails } from '../parts'
+import { TabLink } from '../nav'
 
 const usd = (v: number) => `$${v.toFixed(2)}`
 
@@ -23,6 +24,7 @@ export default function ComputePrice(): JSX.Element {
         <p>同一时期，模型公司在降 Token 价：Anthropic 招股书写明降价使 2026 年三季度收入少了约 {cut ? Math.round(-cut.value * 10) : 6} 亿美元；OpenAI 新一代 Sol / Luna 标价约为上一代同档的一半；Ramp 样本里 OpenAI 的实付单价从 3 月高点跌了六成以上。售价降、成本涨，单位毛利只能靠更高效的芯片（B200 每小时更贵，但每 Token 更便宜）、更小的模型和缓存来撑。微软反而说“本季 Token 定价高于预期”：在产能紧张的云上，按 Token 卖的价格并没有像官方标价那样跌。</p>
         <p className="ate-note">GPU 租价指数是第三方根据各家报价编制的，口径不同：SemiAnalysis 是现货与合约综合，Silicon Data 分新兴云与大型云（同日大型云 H100 约 7.17 美元），Ornn 等现货报价更高（B200 约 9.7 美元）。日期为指数发布时点。</p>
       </TimeSeriesChart>
+      <p>完整的租价趋势在 <TabLink tab="gpu">GPU 租价页签</TabLink>。</p>
       <SourceDetails entities={['GPU 租价']} title="GPU 租价的出处" />
     </section>
   )

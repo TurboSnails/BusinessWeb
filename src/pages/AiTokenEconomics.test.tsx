@@ -146,9 +146,9 @@ describe('AI 降价与利润页', () => {
     for (const id of ['ate-ramp', 'ate-price', 'ate-compute', 'ate-unit', 'ate-ts-epoch']) expect(document.getElementById(id)).toBeTruthy()
   })
 
-  it('九个页签：默认总览，点页签切换内容并写入地址', () => {
+  it('十一个页签：默认总览，点页签切换内容并写入地址', () => {
     renderPage()
-    expect(screen.getAllByRole('tab')).toHaveLength(9)
+    expect(screen.getAllByRole('tab')).toHaveLength(11)
     expect(tabByName('总览').getAttribute('aria-selected')).toBe('true')
     expect(screen.getByRole('heading', { name: '四个问题的答案' })).toBeTruthy()
     fireEvent.click(tabByName('AI 云与资本开支'))

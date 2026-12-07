@@ -1,0 +1,22 @@
+{
+  "BillingCurrency": "USD",
+  "Items": [
+    { "currencyCode": "USD", "retailPrice": 98.32, "armSkuName": "Standard_ND96isr_H100_v5", "armRegionName": "eastus", "skuName": "ND96isrH100v5", "productName": "Virtual Machines NDsr H100 v5 Series", "meterName": "ND96isrH100v5", "type": "Consumption", "unitOfMeasure": "1 Hour", "effectiveStartDate": "2026-12-01T00:00:00Z" },
+    { "currencyCode": "USD", "retailPrice": 18.169536, "armSkuName": "Standard_ND96isr_H100_v5", "armRegionName": "eastus", "skuName": "ND96isrH100v5 Spot", "productName": "Virtual Machines NDsr H100 v5 Series", "meterName": "ND96isrH100v5 Spot", "type": "Consumption", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 102.736, "armSkuName": "Standard_ND96isr_H100_v5", "armRegionName": "eastus", "productName": "Virtual Machines NDsr H100 v5 Series Windows", "meterName": "ND96isrH100v5", "type": "Consumption", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 19.664, "armSkuName": "Standard_ND96isr_H100_v5", "armRegionName": "eastus", "productName": "Virtual Machines NDsr H100 v5 Series", "meterName": "ND96isrH100v5 Low Priority", "type": "Consumption", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 551221, "armSkuName": "Standard_ND96isr_H100_v5", "armRegionName": "eastus", "productName": "Virtual Machines NDsr H100 v5 Series", "meterName": "ND96isrH100v5", "type": "Reservation", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 84.8, "armSkuName": "Standard_ND96isr_H200_v5", "armRegionName": "eastus2", "productName": "Virtual Machines NDsrH200v5 Series", "meterName": "ND96isrH200v5", "type": "Consumption", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 84.8, "armSkuName": "Standard_ND96isr_H200_v5", "armRegionName": "eastus2", "productName": "Virtual Machines NDsrH200v5 Series", "meterName": "ND96isrH200v5 Spot", "type": "Consumption", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 89.216, "armSkuName": "Standard_ND96isr_H200_v5", "armRegionName": "eastus2", "productName": "Virtual Machines NDsrH200v5 Series Windows", "meterName": "ND96isrH200v5", "type": "Consumption", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 16.96, "armSkuName": "Standard_ND96isr_H200_v5", "armRegionName": "eastus2", "productName": "Virtual Machines NDsrH200v5 Series", "meterName": "ND96isrH200v5 Low Priority", "type": "Consumption", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 407526, "armSkuName": "Standard_ND96isr_H200_v5", "armRegionName": "eastus2", "productName": "Virtual Machines NDsrH200v5 Series", "meterName": "ND96isrH200v5", "type": "Reservation", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 108.16, "armSkuName": "Standard_ND128isr_NDR_GB200_v6", "armRegionName": "eastus", "productName": "Virtual Machines NDsrGB200NDRv6 Series", "meterName": "ND128isrNDRGB200v6", "type": "Consumption", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 108.16, "armSkuName": "Standard_ND128isr_NDR_GB200_v6", "armRegionName": "eastus", "productName": "Virtual Machines NDsrGB200NDRv6 Series", "meterName": "ND128isrNDRGB200v6 Spot", "type": "Consumption", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 114.048, "armSkuName": "Standard_ND128isr_NDR_GB200_v6", "armRegionName": "eastus", "productName": "Virtual Machines NDsrGB200NDRv6 Windows", "meterName": "ND128isrNDRGB200v6", "type": "Consumption", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 606388, "armSkuName": "Standard_ND128isr_NDR_GB200_v6", "armRegionName": "eastus", "productName": "Virtual Machines NDsrGB200NDRv6 Series", "meterName": "ND128isrNDRGB200v6", "type": "Reservation", "unitOfMeasure": "1 Hour" },
+    { "currencyCode": "USD", "retailPrice": 9.98, "armSkuName": "Standard_NC40ads_H100_v5", "armRegionName": "eastus", "productName": "Virtual Machines NCadsH100v5 Series", "meterName": "NC40adsH100v5", "type": "Consumption", "unitOfMeasure": "1 Hour" }
+  ],
+  "NextPageLink": null,
+  "Count": 15
+}

@@ -266,6 +266,12 @@ const cbondGuideAlertsSpec = {
   }),
 }
 
+const cbondGuideMarketSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 2, currency: 'CNY', indent: 0,
+  units: { 'latest.medPrice': 'CNY（每张）', 'latest.medPremium': '%', 'latest.medDoubleLow': '双低值', 'latest.pctPrice': '%', 'latest.pctPremium': '%', 'latest.pctDoubleLow': '%' },
+  derive: body => ({ asOf: body.asOf, status: 'complete' }),
+}
+
 // 索引：最新一份小结的生成日（北京时间，与小结里的 asOf 同一口径）；每月初生成，45 天没有新一期算过期
 const digestIndexSpec = {
   shape: 'inline', schemaVersion: 1, frequency: 'monthly', calendar: 'days', expectedLagDays: 45, currency: null, units: {}, indent: 2,
@@ -296,6 +302,7 @@ export const exact = {
   'limitdown-forward/l087.json': limitdownSpec,
   'cbond-forward/l093.json': cbondSpec,
   'cbond-guide/alerts.json': cbondGuideAlertsSpec,
+  'cbond-guide/market.json': cbondGuideMarketSpec,
   'cbond-bsdl-forward/l139.json': cbondBsdlSpec,
   'gsr-silver-forward/l069.json': gsrSilverSpec,
   'lv-timing-forward/l110.json': lvTimingSpec,

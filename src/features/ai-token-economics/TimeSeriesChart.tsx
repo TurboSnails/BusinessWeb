@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useElementWidth } from '../../hooks/useElementWidth'
 import type { TsMarker, TsPoint, TsSeries } from './series'
 
 const PAD_T = 18, PAD_B = 26, FONT = 11
@@ -68,6 +69,7 @@ interface Props {
   ranges?: RangeOption[]
   /** 默认区间（ranges 里的 key），缺省为第一个 */
   defaultRange?: string
+  showLatestDot?: boolean
   /** 返回 true 时按所选区间重新计算序列（如以区间首日为 100 的指数） */
   transform?: (series: TsSeries[], from: string | null) => TsSeries[]
   /** 图下的说明（怎么读、看到了什么、样本局限） */
@@ -79,27 +81,12 @@ interface Props {
  * 键盘 ←→ 逐点、Home / End 到两端、Esc 退出。可切换显示哪些线、看哪段区间。
  * SVG 按容器实际宽度绘制；读数框是 HTML，位置经 ref 写入 CSS 变量（不用内联样式）。
  */
-export default function TimeSeriesChart({ title, unit, series, format, log = false, zero = false, markers = [], ranges, defaultRange, transform, children }: Props): JSX.Element {
-  const wrapRef = useRef<HTMLDivElement>(null)
+export default function TimeSeriesChart({ title, unit, series, format, log = false, zero = false, markers = [], ranges, defaultRange, showLatestDot = false, transform, children }: Props): JSX.Element {
+  const [wrapRef, width] = useElementWidth<HTMLDivElement>(720)
   const tipRef = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(720)
   const [on, setOn] = useState<Record<string, boolean>>(() => Object.fromEntries(series.map(s => [s.key, !s.hidden])))
   const [range, setRange] = useState<string>(defaultRange ?? ranges?.[0]?.key ?? 'all')
   const [active, setActive] = useState<number | null>(null)
-
-  useEffect(() => {
-    const el = wrapRef.current
-    if (!el) return
-    const measure = (): void => {
-      const w = Math.max(280, Math.round(el.clientWidth || el.getBoundingClientRect().width || 720))
-      setWidth(cur => (cur === w ? cur : w))
-    }
-    measure()
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null
-    ro?.observe(el)
-    window.addEventListener('resize', measure)
-    return () => { ro?.disconnect(); window.removeEventListener('resize', measure) }
-  }, [])
 
   const allDates = useMemo(() => series.flatMap(s => s.points.map(p => p.t)).sort(), [series])
   const lastT = allDates[allDates.length - 1] ?? ''
@@ -116,7 +103,7 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
 
   useEffect(() => { setActive(null) }, [stops])
 
-  const W = width
+  const W = Math.max(280, width)
   const narrow = W < 560
   const H = narrow ? 230 : 290
   const PAD_R = 14
@@ -269,6 +256,10 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
             {geo.paths.map(({ s, d }) => d && <path key={s.key} className="ate-ts-line" data-tone={s.tone} data-dashed={s.dashed ? 'true' : undefined} d={d} />)}
             {geo.paths.filter(({ s }) => s.dotsOnly || s.step || (s.points.length <= 40 && (!s.gapDays || s.gapDays >= 90))).flatMap(({ s }) => s.points.filter(p => p.v !== null && (!log || p.v > 0)).map(p =>
               <circle key={`${s.key}${p.t}`} className="ate-ts-dot" data-tone={s.tone} data-hollow={s.dotsOnly ? 'true' : undefined} cx={geo.x(p.t)} cy={geo.y(p.v!)} r={s.dotsOnly ? 4 : 2.6} />))}
+            {showLatestDot && active === null && view.map(s => {
+              const p = lastOf(s)
+              return p && p.v !== null && (!log || p.v > 0) ? <circle key={s.key} className="ate-ts-dot ate-ts-dot--active" data-tone={s.tone} cx={geo.x(p.t)} cy={geo.y(p.v)} r={4.5} /> : null
+            })}
             {active !== null && <line className="ate-ts-cursor" x1={geo.x(curT)} x2={geo.x(curT)} y1={PAD_T} y2={H - PAD_B} />}
             {active !== null && view.map(s => { const p = valueAt(s, curT); return p && p.v !== null && (!log || p.v > 0) ? <circle key={`a${s.key}`} className="ate-ts-dot ate-ts-dot--active" data-tone={s.tone} cx={geo.x(p.t)} cy={geo.y(p.v)} r={4.5} /> : null })}
           </svg>

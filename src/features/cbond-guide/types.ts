@@ -83,3 +83,22 @@ export type Bond = {
   priceDate: string | null
   ended?: boolean
 }
+
+
+const marketValue = z.number().finite()
+const marketCount = z.number().int().positive()
+const marketPercentile = z.number().min(0).max(100)
+export const marketSchema = z.object({
+  schemaVersion: z.literal(1),
+  asOf: date,
+  generatedAt: instant,
+  source: z.array(z.object({ id: z.string(), url: z.string().nullable(), fetchedAt: instant.nullable() })),
+  history: z.array(z.tuple([date, marketValue, marketValue, marketValue, marketCount])).nonempty(),
+  latest: z.object({
+    date, medPrice: marketValue, medPremium: marketValue, medDoubleLow: marketValue, n: marketCount,
+    pctPrice: marketPercentile, pctPremium: marketPercentile, pctDoubleLow: marketPercentile,
+  }),
+}).refine(({ asOf, latest, history }) =>
+  asOf === latest.date && history.at(-1)?.[0] === asOf && history.every((row, i) => i === 0 || history[i - 1][0] < row[0]))
+
+export type Market = z.infer<typeof marketSchema>

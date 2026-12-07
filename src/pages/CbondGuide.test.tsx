@@ -10,11 +10,26 @@ const JSON_RESPONSE = (data: unknown) => new Response(JSON.stringify(data), { he
 const CYCLE = { ...FORWARD, rankings: [...FORWARD.rankings, NEXT] }
 const CYCLE_ALERTS = alertsEnvelope({ ...ALERTS, asOf: NEXT.rankDate, checkedAt: NEXT.recordedAt, generatedAt: NEXT.recordedAt })
 
-function mockData(overrides: { forward?: () => Response; alerts?: () => Response; backtest?: () => Response } = {}) {
+function marketResponse(expensive: boolean) {
+  const date = '2026-12-04'
+  const [medPrice, medPremium, medDoubleLow] = expensive ? [119, 62.6, 191.7] : [99, 15, 114]
+  const history = [
+    ...Array.from({ length: 7 }, (_, i) => [`2018-01-0${i + 2}`, 110, 30, 140, 300]),
+    [date, medPrice, medPremium, medDoubleLow, 379],
+  ]
+  const pct = expensive ? 100 : 12.5
+  return JSON_RESPONSE({
+    schemaVersion: 1, asOf: date, generatedAt: '2026-12-04T12:00:00Z', source: [{ id: 'eastmoney', url: null, fetchedAt: null }], history,
+    latest: { date, medPrice, medPremium, medDoubleLow, n: 379, pctPrice: pct, pctPremium: pct, pctDoubleLow: pct },
+  })
+}
+
+function mockData(overrides: { forward?: () => Response; alerts?: () => Response; backtest?: () => Response; market?: () => Response } = {}) {
   const fetch = vi.fn(async (url: string) => {
     if (url.includes('cbond-forward/l093.json')) return overrides.forward?.() ?? JSON_RESPONSE(FORWARD)
     if (url.includes('cbond-guide/alerts.json')) return overrides.alerts?.() ?? JSON_RESPONSE(alertsEnvelope())
     if (url.includes('cbond-guide/backtest.json')) return overrides.backtest?.() ?? JSON_RESPONSE(BACKTEST)
+    if (url.includes('cbond-guide/market.json')) return overrides.market?.() ?? marketResponse(true)
     throw new Error('Unexpected request')
   })
   vi.stubGlobal('fetch', fetch)
@@ -78,10 +93,12 @@ describe('操作指南', () => {
     mockData()
     open()
     await screen.findByText(/这个月不用换仓/)
-    const steps = screen.getByRole('list', { name: '每个月的节奏' })
+    const steps = within(screen.getByRole('region', { name: '今天要做什么' })).getByRole('list', { name: '每个月的节奏' })
     const current = within(steps).getAllByRole('listitem').find(li => li.getAttribute('aria-current') === 'step')
     expect(current?.textContent).toContain('平时')
     expect(within(current!).getByText('你在这里')).toBeTruthy()
+    expect(screen.getAllByText('你在这里')).toHaveLength(1)
+    expect(within(screen.getByRole('region', { name: '今天要做什么' })).getByText(/还有 \d+ 个交易日/)).toBeTruthy()
     expect(screen.getByRole('heading', { name: '双低想挑什么样的转债' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: '买卖规则，就这几条' })).toBeTruthy()
     expect(screen.getByText('是等到「双低」的时候才买吗？')).toBeTruthy()
@@ -89,7 +106,38 @@ describe('操作指南', () => {
     expect(screen.getByText('2018–2026 逐年回测：明显领先 6 年、落后 2 年、接近 1 年')).toBeTruthy()
     expect(screen.getByText(/的名单里，.+收盘 .+ ≈ /)).toBeTruthy()
     // 月中有转债发公告时，「不用换仓」后面要补一句先看提醒
-    expect(screen.getByText(/不过有转债发了公告，先看上面的提醒/)).toBeTruthy()
+    expect(screen.getByRole('link', { name: '看公告提醒' }).getAttribute('href')).toBe('#cg-urgent')
+  })
+
+  it.each([
+    [true, '现在转债整体很贵', '191.7'],
+    [false, '现在转债整体便宜', '114'],
+  ])('按当前数据判断市场位置（高位 %s）', async (expensive, conclusion, value) => {
+    mockData({ market: () => marketResponse(expensive) })
+    open()
+    const market = within(screen.getByRole('region', { name: '转债市场现在在什么位置' }))
+    expect((await market.findByText(conclusion, { exact: false })).closest('p')?.textContent).toContain(value)
+    expect(market.getByRole('img', { name: /双低值中位数走势/ })).toBeTruthy()
+    fireEvent.click(screen.getByText('现在是好时候开始吗？'))
+    expect(screen.getByText(/分两三个月慢慢建仓/)).toBeTruthy()
+  })
+
+  it('市场行情缺失时保留操作指南，并说明稍后再看', async () => {
+    mockData({ market: FAIL })
+    open()
+    const market = within(screen.getByRole('region', { name: '转债市场现在在什么位置' }))
+    expect(await market.findByText(/市场行情暂时看不到/)).toBeTruthy()
+    expect(await screen.findByText(/这个月不用换仓/)).toBeTruthy()
+  })
+
+  it('月末收盘前点亮第二步，并提示下一个交易日换仓', async () => {
+    vi.setSystemTime(new Date('2026-12-31T06:00:00Z'))
+    mockData()
+    open()
+    await screen.findByText(/是月末最后一个交易日/)
+    const card = within(screen.getByRole('region', { name: '今天要做什么' }))
+    expect(card.getByText('你在这里').closest('li')?.textContent).toContain('月末出名单')
+    expect(card.getByText('离换仓还有 1 个交易日。')).toBeTruthy()
   })
 
   it('换仓日「你在这里」移到第三步', async () => {
@@ -179,17 +227,17 @@ describe('操作指南', () => {
     expect(cash.value).toBe('2000')
   })
 
-  it('手动刷新与回前台都重新请求三份数据', async () => {
+  it('手动刷新与回前台都重新请求四份数据', async () => {
     const fetch = mockData()
     open()
     await screen.findByText(/这个月不用换仓/)
-    expect(fetch).toHaveBeenCalledTimes(3)
+    expect(fetch).toHaveBeenCalledTimes(4)
     fireEvent.click(screen.getByRole('button', { name: '刷新' }))
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(6))
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(8))
     await screen.findByText(/这个月不用换仓/)
     const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
     act(() => { document.dispatchEvent(new Event('visibilitychange')) })
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(9))
+    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(12))
     visibility.mockRestore()
   })
 

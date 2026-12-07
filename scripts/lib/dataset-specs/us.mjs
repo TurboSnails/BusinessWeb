@@ -363,6 +363,33 @@ export const exact = {
   'us-options-activity.json': optionsActivitySpec,
   'us-market-news.json': marketNewsSpec,
   'memory-prices.json': memoryPricesSpec,
+  'gpu-rent/latest.json': {
+    shape: 'inline', schemaVersion: 1, frequency: 'intraday', calendar: 'days', expectedLagDays: 1, currency: 'USD', indent: 2,
+    units: { 'series[].value': 'USD / GPU（或芯片）小时', 'series[].sourcePrice': '源单位原价', 'series[].acceleratorCount': '卡数' },
+    derive(body) {
+      const statuses = Object.values(body?.sources ?? {}).map((s) => s?.status)
+      const failed = statuses.filter((s) => s === 'error').length
+      const stale = statuses.filter((s) => s === 'stale').length
+      return {
+        asOf: isoDay(body?.asOf) ?? isoDay(body?.generatedAt),
+        source: [noteSource('gpu-rent', 'scripts/gpu-rent.mjs', body?.generatedAt)],
+        ...stampedAt(body?.generatedAt),
+        status: failed > 0 || stale > 0 ? 'partial' : 'complete',
+      }
+    },
+  },
+  'gpu-rent/history.json': {
+    shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'days', expectedLagDays: 2, currency: 'USD', indent: 0,
+    units: { 'rows[][2]': 'USD / GPU（或芯片）小时', 'rows[][3]': '样本数 n（可空）' },
+    derive(body) {
+      const dates = (Array.isArray(body?.rows) ? body.rows : []).map((r) => (Array.isArray(r) ? r[0] : null))
+      return {
+        asOf: maxIsoDate(dates),
+        source: [noteSource('gpu-rent-history', 'scripts/gpu-rent.mjs', null)],
+        status: 'complete',
+      }
+    },
+  },
   'finra-short-volume.json': finraShortVolumeSpec,
   'finra-ats-weekly.json': finraAtsWeeklySpec,
   'us-market-breadth.json': marketBreadthSpec,

@@ -1,12 +1,15 @@
+import { tradingDaysBetween } from '../../../scripts/lib/trading-calendar.mjs'
 import { FAQ, PAINS, PROFIT_SOURCES, RULES, TIE_POINTS, TYPICAL, YEARLY } from './content'
 import type { guideState } from './model'
 import { dateLabel } from './parts'
-import type { Ranking } from './types'
+import { MarketConclusion } from './market'
+import type { Market, Ranking } from './types'
 
 type State = ReturnType<typeof guideState>
 
 const NAV: ReadonlyArray<[string, string]> = [
   ['cg-today', '今天做什么'],
+  ['cg-market', '市场位置'],
   ['cg-why', '原理'],
   ['cg-rules', '买卖规则'],
   ['cg-situation', '帮你算张数'],
@@ -29,14 +32,27 @@ export function stageOf(key: State['key'], ready: boolean, today = '', execDate 
   return null
 }
 
-export function Intro({ state, ready, today }: { state: State; ready: boolean; today: string }) {
+const MONTH_STEPS = ['平时', '月末出名单', '下一个交易日换仓']
+
+export function MonthProgress({ state, ready, today }: { state: State; ready: boolean; today: string }) {
   const stage = stageOf(state.key, ready, today, state.schedule?.execDate)
-  const { schedule } = state
-  const steps = [
-    { title: '平时', body: '拿着 20 只不动。不必天天盯盘，有公告先看公告。' },
-    { title: '月末最后一个交易日', body: schedule ? `${dateLabel(schedule.rankDate)}收盘后出新名单。` : '收盘后出新名单。' },
-    { title: '下一个交易日', body: schedule ? `${dateLabel(schedule.execDate)} 15:00 前换仓。` : '15:00 前换仓。' },
-  ]
+  const days = state.days ?? (state.schedule && stage !== null ? tradingDaysBetween('cn', today, state.schedule.execDate) : 0)
+  return (
+    <div className="cg-month-progress">
+      <ol className="cg-steps" role="list" aria-label="每个月的节奏">
+        {MONTH_STEPS.map((title, i) => (
+          <li key={title} aria-current={i === stage ? 'step' : undefined}>
+            <strong>{title}</strong>
+            {i === stage && <span className="cg-here">你在这里</span>}
+          </li>
+        ))}
+      </ol>
+      {stage !== null && days > 0 && <p className="cg-meta">离换仓还有 {days} 个交易日。</p>}
+    </div>
+  )
+}
+
+export function Intro() {
   return (
     <section className="cg-intro" aria-labelledby="cg-intro-title">
       <p className="cg-eyebrow">给第一次买转债的你</p>
@@ -45,18 +61,6 @@ export function Intro({ state, ready, today }: { state: State; ready: boolean; t
         手里一直拿着 20 只「价格不高、又跟得上股票」的可转债，每个月底按名单换一换。
         不用猜涨跌，也不用懂复杂的公式。下面讲清楚它挑的是什么、怎么买卖，以及过去的成绩。
       </p>
-      <ol className="cg-steps" role="list" aria-label="每个月的节奏">
-        {steps.map((step, i) => (
-          <li key={step.title} data-current={i === stage || undefined} aria-current={i === stage ? 'step' : undefined}>
-            <span className="cg-step-no" aria-hidden="true">{i + 1}</span>
-            <div>
-              <strong>{step.title}</strong>
-              <p>{step.body}</p>
-              {i === stage && <span className="cg-here">你在这里</span>}
-            </div>
-          </li>
-        ))}
-      </ol>
       <nav className="cg-nav" aria-label="本页目录">
         {NAV.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
       </nav>
@@ -150,12 +154,18 @@ export function Rules() {
   )
 }
 
-export function Faq() {
+export function Faq({ market }: { market: Market | null }) {
   return (
     <section className="cg-panel" id="cg-faq" aria-labelledby="cg-faq-title">
       <p className="cg-eyebrow">你可能想问</p>
       <h2 id="cg-faq-title">常见问题</h2>
       <div className="cg-faq">
+        <details className="cg-qa">
+          <summary>现在是好时候开始吗？</summary>
+          <p>这套规则每月照常按名单换仓，市场贵不贵只供你了解当下的风险。</p>
+          {market ? <MarketConclusion latest={market.latest} /> : <p>最近的市场行情暂时看不到，可以稍后刷新再看。</p>}
+          <p>市场回落时，名单里的转债也可能一起跌。想稳一点，可以分两三个月慢慢建仓，这样仓位和收益会跟规则口径有偏差。</p>
+        </details>
         {FAQ.map(item => (
           <details key={item.q} className="cg-qa">
             <summary>{item.q}</summary>

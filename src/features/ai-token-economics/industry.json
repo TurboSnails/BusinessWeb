@@ -5293,6 +5293,27 @@
  ],
  "commentary": [
   {
+   "entity": "台积电",
+   "date": "2026-12-04",
+   "point": "亚利桑那第五座晶圆厂动土，魏哲家对客户说：「我已经没有更多晶圆可以分给你们了。」原因是设备商交货不够，当场点名 ASML、应用材料、泛林，建议客户去找设备商要产能。",
+   "url": "https://www.cna.com.tw/news/aopl/202612050180.aspx",
+   "outlet": "中央社"
+  },
+  {
+   "entity": "台积电",
+   "date": "2026-12-04",
+   "point": "现场宣布再投 1000 亿美元，美国总投资约 2650 亿美元；园区规划 4nm、3nm、2nm 和 A14，配两座以上先进封装厂，约 1.8 万个直接岗位。特朗普现场喊出更大的数字，台积电事后澄清总额不变。",
+   "url": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
+   "outlet": "CNBC"
+  },
+  {
+   "entity": "台积电",
+   "date": "2026-12-04",
+   "point": "客户当场要产能：AMD 苏姿丰「离开这个台子前，我得再跟你多要些晶圆」；苹果库克说这里今年为苹果产出超过 1 亿颗芯片。",
+   "url": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
+   "outlet": "CNBC"
+  },
+  {
    "entity": "市场",
    "date": "2026-12-04",
    "point": "12-04 报道触发 AI 基础设施股下挫:纳指 -2.37%,CoreWeave -12.2%,Nvidia -7.8%。",

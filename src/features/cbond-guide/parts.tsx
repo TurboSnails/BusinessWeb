@@ -16,8 +16,9 @@ export function timeLabel(instant: Date) {
 }
 
 export function TodayAction({ state, hasNotice = false }: { state: ReturnType<typeof guideState>; hasNotice?: boolean }) {
-  const { key, schedule, days } = state
-  if (!schedule) return <p className="cg-decision">交易日历待确认。先保留现有仓位，等交易日确认后再核对下期安排。</p>
+  const { key, schedule } = state
+  const notice = hasNotice && <> 有转债发了公告，先<a href="#cg-urgent">看公告提醒</a>。</>
+  if (!schedule) return <p className="cg-decision">交易日历待确认。先保留现有仓位，等交易日确认后再核对下期安排。{notice}</p>
   const r = dateLabel(schedule.rankDate)
   const e = dateLabel(schedule.execDate)
   const messages = {
@@ -28,10 +29,10 @@ export function TodayAction({ state, hasNotice = false }: { state: ReturnType<ty
     'window-passed': `本期调仓窗口已过（${e}）。如果你还没调仓，之后再做已偏离规则，回测未覆盖。`,
     'missed': `${r} 的记录漏记，按规则继续持有上期，本期不调仓。`,
     'late': `${e} 15:00 已过，记录待确认。本期先不调仓，请稍后再看。`,
-    'holding': `这个月不用换仓。下次 ${r} 收盘后出名单，${e} 15:00 前换仓，还有 ${days} 个交易日。${hasNotice ? '不过有转债发了公告，先看上面的提醒。' : ''}`,
+    'holding': `这个月不用换仓。下次 ${r} 收盘后出名单，${e} 15:00 前换仓。`,
     'unconfirmed': '交易日历待确认。',
   }
-  return <p className="cg-decision" data-state={key}>{messages[key]}</p>
+  return <p className="cg-decision" data-state={key}>{messages[key]}{notice}</p>
 }
 
 const alertNames = { redeem: '已公告强赎', maturity: '到期赎回', credit: '信用风险', delist: '退市风险' }

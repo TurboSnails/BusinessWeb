@@ -9,6 +9,8 @@ import RivalsTab from '../features/ai-token-economics/tabs/RivalsTab'
 import PriceTab from '../features/ai-token-economics/tabs/PriceTab'
 import MiddleTab from '../features/ai-token-economics/tabs/MiddleTab'
 import CloudTab from '../features/ai-token-economics/tabs/CloudTab'
+import GpuRentTab from '../features/ai-token-economics/tabs/GpuRentTab'
+import MemoryTab from '../features/ai-token-economics/tabs/MemoryTab'
 import LabsTab from '../features/ai-token-economics/tabs/LabsTab'
 import InvestTab from '../features/ai-token-economics/tabs/InvestTab'
 import MethodNotes from '../features/ai-token-economics/MethodNotes'
@@ -24,6 +26,8 @@ const TAB_ITEMS: TabItem<AteTab>[] = [
   { id: 'price', label: '价格与成本', group: '需求' },
   { id: 'middle', label: '推理与数据平台', shortLabel: '推理与数据平台', group: '产业链' },
   { id: 'cloud', label: 'AI 云与资本开支', shortLabel: 'AI 云', group: '产业链' },
+  { id: 'gpu', label: 'GPU 租价', group: '产业链' },
+  { id: 'memory', label: '内存价格', group: '产业链' },
   { id: 'labs', label: '前沿实验室', group: '产业链' },
   { id: 'invest', label: '投资建议', group: '结论' },
 ]
@@ -118,6 +122,8 @@ export default function AiTokenEconomics(): JSX.Element {
           {tab === 'price' && <PriceTab snapshot={snapshot} saved={saved} history={history} state={state} refresh={() => { void refresh() }} />}
           {tab === 'middle' && <MiddleTab />}
           {tab === 'cloud' && <CloudTab />}
+          {tab === 'gpu' && <GpuRentTab />}
+          {tab === 'memory' && <MemoryTab />}
           {tab === 'labs' && <LabsTab history={history} />}
           {tab === 'invest' && <InvestTab snapshot={snapshot} />}
         </div>

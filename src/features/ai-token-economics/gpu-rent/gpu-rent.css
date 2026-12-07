@@ -1,0 +1,101 @@
+.gpu-rent {
+  color: var(--text-primary);
+  min-width: 0;
+  padding-top: var(--space-6);
+}
+
+.gpu-rent :is(h2, p) { margin: 0; }
+.gpu-rent :is(h2, label) { overflow-wrap: anywhere; }
+.gpu-rent h2 { font: 600 1.4rem/1.45 var(--font-serif); }
+.gpu-rent .gpu-rent-headline { max-width: 36ch; font-size: clamp(1.45rem, 3.1vw, 2.35rem); }
+.gpu-rent-headline strong { color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gpu-rent-answer { max-width: 64ch; line-height: 1.75; }
+.gpu-rent-intro h2 + p, .gpu-rent-intro p + p { margin-top: var(--space-2); }
+.gpu-rent-muted, .gpu-rent-context { color: var(--text-secondary); font-size: .9rem; }
+.gpu-rent-muted:empty { display: none; }
+.gpu-rent-snapshot { margin-top: var(--space-3); }
+.gpu-rent-snapshot button:only-of-type { margin-left: auto; }
+
+.gpu-rent-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.gpu-rent-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.gpu-rent-card:hover, .gpu-rent-card[aria-pressed="true"] { border-color: var(--accent); }
+.gpu-rent-card[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 3px var(--accent); }
+.gpu-rent-card__model { font-weight: 700; }
+.gpu-rent-card__unit, .gpu-rent-card__detail { color: var(--text-secondary); font-size: .8rem; overflow-wrap: anywhere; }
+.gpu-rent-card__price { margin-top: 5px; font: 650 1.42rem/1.2 var(--font-serif); font-variant-numeric: tabular-nums; }
+.gpu-rent-card__price[data-missing="true"] { font: inherit; font-size: .85rem; color: var(--text-secondary); }
+.gpu-rent-card__detail[data-direction] { font-weight: 650; color: var(--accent-ink); }
+
+.gpu-rent-other { display: flex; align-items: center; gap: 10px; margin-top: var(--space-3); color: var(--text-secondary); font-size: .87rem; }
+.gpu-rent-other select, .gpu-rent button:disabled { cursor: default; }
+.gpu-rent-other select { min-height: var(--tap); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 7px; background: var(--bg-card); color: var(--text-primary); font: inherit; }
+
+.gpu-rent-section { margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--border-subtle); }
+.gpu-rent-section :is(h2, .gpu-rent-section-heading) + p, .gpu-rent-section p + p { margin-top: var(--space-2); }
+.gpu-rent-section-heading { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; justify-content: space-between; }
+.gpu-rent .ate-ts { margin-bottom: 0; }
+.gpu-rent .ate-ts-toggle { text-align: left; white-space: normal; }
+
+.gpu-rent-ladder, .gpu-rent-sources { margin: 0; padding: 0; list-style: none; }
+.gpu-rent-ladder-legend { display: flex; gap: 4px 14px; flex-wrap: wrap; margin: var(--space-3) 0; padding: 0; list-style: none; font-size: .8rem; color: var(--text-secondary); }
+.gpu-rent-ladder-legend li { display: flex; align-items: center; gap: 6px; }
+.gpu-rent-ladder-legend li::before { content: ''; width: 12px; height: 5px; border-radius: 3px; background: var(--gpu-channel); }
+.gpu-rent [data-channel="market"] { --gpu-channel: var(--accent); }
+.gpu-rent [data-channel="neocloud"] { --gpu-channel: light-dark(#386ca0, #7badde); }
+.gpu-rent [data-channel="cloud"] { --gpu-channel: light-dark(#8064ad, #baa4df); }
+.gpu-rent [data-channel="other"] { --gpu-channel: light-dark(#a46b19, #d7a35b); }
+.gpu-rent-ladder-group { margin-top: var(--space-4); }
+.gpu-rent-ladder-group h3, .gpu-rent-source-group h3 { margin: 0; font-size: .95rem; }
+.gpu-rent-ladder-group h3 span { color: var(--text-secondary); font-weight: 500; font-variant-numeric: tabular-nums; }
+.gpu-rent .gpu-rent-ladder-hint, .gpu-rent-expand { margin-top: var(--space-3); }
+.gpu-rent-thin-note, .gpu-rent [data-thin] :is(strong, time) { color: var(--text-secondary); }
+.gpu-rent-ladder li { padding: 9px 0 12px; border-bottom: 1px solid var(--border-subtle); }
+.gpu-rent-ladder summary { display: flex; align-items: start; gap: 10px; cursor: pointer; }
+.gpu-rent :is(select, summary):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.gpu-rent-quote-title { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gpu-rent-quote-title small, .gpu-rent-quote-details { color: var(--text-secondary); }
+.gpu-rent-quote-price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gpu-rent-quote-details { display: grid; padding: 8px 0 3px 22px; gap: 3px; font-size: .84rem; }
+.gpu-rent-meter { margin-top: 7px; overflow: hidden; }
+.gpu-rent-meter svg { display: block; }
+.gpu-rent-meter__track { fill: var(--border-subtle); }
+.gpu-rent-meter__fill { fill: var(--gpu-channel, var(--accent)); }
+.gpu-rent [data-thin] .gpu-rent-meter__fill { fill: var(--system-gray); }
+.gpu-rent-quote-details + .gpu-rent-quote-details { margin-top: 7px; border-top: 1px solid var(--border-subtle); }
+
+.gpu-rent-terms { display: grid; gap: 8px; padding-left: 1.25em; }
+.gpu-rent-source-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
+.gpu-rent-sources li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px var(--space-3); border-bottom: 1px solid var(--border-subtle); padding: 10px 0; }
+.gpu-rent-sources :is(time, small) { font-size: .84rem; color: var(--text-secondary); grid-column: 1 / -1; }
+.gpu-rent-source-status, .gpu-rent-refresh-status { font-size: .84rem; color: var(--accent-ink); }
+.gpu-rent-source-status { padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); }
+.gpu-rent-source-status[data-status="stale"] { color: var(--text-primary); background: color-mix(in srgb, var(--system-orange) 23%, var(--bg-card)); }
+.gpu-rent-source-status[data-status="error"] { color: var(--text-primary); background: color-mix(in srgb, var(--system-red) 24%, var(--bg-card)); }
+.gpu-rent-refresh-status:not(:empty) { margin-top: var(--space-2); }
+
+@media (max-width: 640px) {
+  .gpu-rent-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gpu-rent-card { padding: 10px 11px; }
+  .gpu-rent-source-groups { grid-template-columns: 1fr; }
+}

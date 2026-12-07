@@ -1,0 +1,28 @@
+{
+  "formatVersion": "v1.0",
+  "publicationDate": "2026-12-03T19:01:39Z",
+  "products": {
+    "P5LINUX": { "sku": "P5LINUX", "productFamily": "Compute Instance", "attributes": { "instanceType": "p5.48xlarge", "location": "US East (N. Virginia)", "operatingSystem": "Linux", "tenancy": "Shared", "capacitystatus": "Used", "preInstalledSw": "NA", "operation": "RunInstances" } },
+    "P5ELINUX": { "sku": "P5ELINUX", "productFamily": "Compute Instance", "attributes": { "instanceType": "p5e.48xlarge", "location": "US East (N. Virginia)", "operatingSystem": "Linux", "tenancy": "Shared", "capacitystatus": "Used", "preInstalledSw": "NA", "operation": "RunInstances" } },
+    "P5ENLINUX": { "sku": "P5ENLINUX", "productFamily": "Compute Instance", "attributes": { "instanceType": "p5en.48xlarge", "location": "US East (N. Virginia)", "operatingSystem": "Linux", "tenancy": "Shared", "capacitystatus": "Used", "preInstalledSw": "NA", "operation": "RunInstances" } },
+    "P6B200LINUX": { "sku": "P6B200LINUX", "productFamily": "Compute Instance", "attributes": { "instanceType": "p6-b200.48xlarge", "location": "US East (N. Virginia)", "operatingSystem": "Linux", "tenancy": "Shared", "capacitystatus": "Used", "preInstalledSw": "NA", "operation": "RunInstances" } },
+    "P6B300LINUX": { "sku": "P6B300LINUX", "productFamily": "Compute Instance", "attributes": { "instanceType": "p6-b300.48xlarge", "location": "US East (N. Virginia)", "operatingSystem": "Linux", "tenancy": "Shared", "capacitystatus": "Used", "preInstalledSw": "NA", "operation": "RunInstances" } },
+    "P5WINDOWS": { "sku": "P5WINDOWS", "productFamily": "Compute Instance", "attributes": { "instanceType": "p5.48xlarge", "location": "US East (N. Virginia)", "operatingSystem": "Windows", "tenancy": "Shared", "capacitystatus": "Used", "preInstalledSw": "NA", "operation": "RunInstances" } },
+    "P5RHEL": { "sku": "P5RHEL", "productFamily": "Compute Instance", "attributes": { "instanceType": "p5.48xlarge", "location": "US East (N. Virginia)", "operatingSystem": "RHEL", "tenancy": "Shared", "capacitystatus": "Used", "preInstalledSw": "NA", "operation": "RunInstances" } },
+    "P5DEDICATED": { "sku": "P5DEDICATED", "productFamily": "Compute Instance", "attributes": { "instanceType": "p5.48xlarge", "location": "US East (N. Virginia)", "operatingSystem": "Linux", "tenancy": "Dedicated", "capacitystatus": "Used", "preInstalledSw": "NA", "operation": "RunInstances" } },
+    "P5CAPACITY": { "sku": "P5CAPACITY", "productFamily": "Compute Instance", "attributes": { "instanceType": "p5.48xlarge", "location": "US East (N. Virginia)", "operatingSystem": "Linux", "tenancy": "Shared", "capacitystatus": "AllocatedCapacityReservation", "preInstalledSw": "NA", "operation": "RunInstances" } }
+  },
+  "terms": {
+    "OnDemand": {
+      "P5LINUX": { "P5TERM": { "termType": "OnDemand", "priceDimensions": { "P5DIM": { "unit": "Hrs", "description": "$55.04 per On Demand Linux p5.48xlarge Instance Hour", "pricePerUnit": { "USD": "55.0400000000" } } } } },
+      "P5ELINUX": { "P5ETERM": { "termType": "OnDemand", "priceDimensions": { "P5EDIM": { "unit": "Hrs", "description": "$63.296 per On Demand Linux p5e.48xlarge Instance Hour", "pricePerUnit": { "USD": "63.2960000000" } } } } },
+      "P5ENLINUX": { "P5ENTERM": { "termType": "OnDemand", "priceDimensions": { "P5ENDIM": { "unit": "Hrs", "description": "$63.296 per On Demand Linux p5en.48xlarge Instance Hour", "pricePerUnit": { "USD": "63.2960000000" } } } } },
+      "P6B200LINUX": { "B200TERM": { "termType": "OnDemand", "priceDimensions": { "B200DIM": { "unit": "Hrs", "description": "$113.9328 per On Demand Linux p6-b200.48xlarge Instance Hour", "pricePerUnit": { "USD": "113.9328000000" } } } } },
+      "P6B300LINUX": { "B300TERM": { "termType": "OnDemand", "priceDimensions": { "B300DIM": { "unit": "Hrs", "description": "$142.416 per On Demand Linux p6-b300.48xlarge Instance Hour", "pricePerUnit": { "USD": "142.4160000000" } } } } },
+      "P5CAPACITY": { "CAPTERM": { "termType": "OnDemand", "priceDimensions": { "CAPDIM": { "unit": "Hrs", "description": "$0.00 per On Demand Linux p5.48xlarge Instance Hour Capacity Block", "pricePerUnit": { "USD": "0.0000000000" } } } } }
+    },
+    "Reserved": {
+      "P5LINUX": { "RESERVEDTERM": { "termType": "Reserved", "priceDimensions": { "RESERVEDDIM": { "unit": "Hrs", "description": "Reserved p5.48xlarge", "pricePerUnit": { "USD": "20.00" } } } } }
+    }
+  }
+}

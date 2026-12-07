@@ -77,6 +77,7 @@ export const LAYERS: LayerView[] = [
     reasons: [
       { text: '资本开支 +84% 与 Google TPU 放量，先进制程、光刻刻蚀检测和设计工具同时受益', tab: 'cloud' },
       { text: 'Baseten 新签高端 GPU 要 3–5 年承诺、预付 20%–30%，供给约束已延伸到长期合同', tab: 'middle', seg: 'inference' },
+      { text: '台积电 12-04 亚利桑那动土：「已经没有更多晶圆可以分给你们了」，扩产卡在 ASML、应用材料、泛林的设备交货，AMD、苹果当场要产能', tab: 'cloud', section: 'ate-foundry' },
     ],
     counter: '这一层是周期资产：远期 PE 低可能是景气顶点；模型公司融资收紧会沿资本开支反向传导。',
     flip: 'TSM 或 ASML 下一份季报下调先进制程扩产或 AI 相关收入展望，或两家大云同时削减资本开支指引，降为中性。',
@@ -158,9 +159,9 @@ export const COMPANIES: CompanyView[] = [
   { code: 'QCOM', name: '高通', layer: 'chip', market: 'us', price: 161.97, base: 172, bear: 98, rating: '观察', reason: '手机主业收缩（旧季营收 −4%），AI 传导弱于纯算力链', valuation: '旧模型锚点 9-29', falsify: '手机收入止跌且端侧 AI 授权带来可辨识增长（上调条件）', votes: ['观察', '观察', '观察'] },
   { code: 'CBRS', name: 'Cerebras', layer: 'chip', price: 105.36, rating: '等待证据', reason: '晶圆级推理芯片有差异化，收入 +74%；但营业利润率 −265%、客户集中，12-04 单日 −17.7%', valuation: '无站内模型（2026-05 上市）', falsify: '下一份财报亏损与客户集中都不改善', votes: ['观察', '等待证据', '回避'], ruling: '没有估值模型、尚无自我造血证据，按方法标等待证据；它是作者持仓里证据最弱、尾部风险最高的一只。' },
   // 代工 / 设备 / EDA
-  { code: 'TSM', name: '台积电', layer: 'fab', market: 'adr', price: 358.41, base: 514.48, bear: 286.13, rating: '观察', note: '优先重估', reason: '先进制程与封装是资本开支的必经环节；距 52 周高点 −26%', valuation: '估值初稿（12-04，未认证）', falsify: '先进制程或封装扩产计划下调', votes: ['持有', '等待证据', '观察'], ruling: 'R 超过 2 但来自未认证的初稿，周期股还缺中周期盈利；列为优先重估，不直接升级。' },
-  { code: 'ASML', name: 'ASML', layer: 'fab', market: 'adr', price: 1323.35, base: 1883.39, bear: 1067.14, rating: '观察', note: '优先重估', reason: '先进算力扩产受益；有设备交付延迟拖慢大客户的报道（标题未核实）', valuation: '估值初稿（12-04，未认证，只有一种方法）', falsify: 'EUV 订单或出货指引下调', votes: ['持有', '等待证据', '观察'], ruling: '同台积电：初稿只有一种估值方法，重估确认前不升级。' },
-  { code: 'LRCX', name: '泛林', layer: 'fab', market: 'us', price: 196.5, base: 304, bear: 156, rating: '观察', note: '优先重估', reason: '旧页营收 +30%、净利 +32%，存储扩产利好刻蚀；距 52 周高点 −55%', valuation: '旧模型锚点 9-29，用的是周期高位盈利', falsify: '存储设备订单转为同比下降，或下季营收增速低于 20%', votes: ['观察', '等待证据', '买入'], ruling: 'R 最高的一家，但模型是 9-29 的周期高位盈利，股价此后跌了约四成；按中周期盈利重估后若仍 ≥2:1 再给买入。' },
+  { code: 'TSM', name: '台积电', layer: 'fab', market: 'adr', price: 358.41, base: 514.48, bear: 286.13, rating: '观察', note: '优先重估', reason: '先进制程与封装是资本开支的必经环节；12-04 称晶圆已无余量、扩产卡在设备交货，客户当场要产能；距 52 周高点 −26%', valuation: '估值初稿（12-04，未认证）', falsify: '先进制程或封装扩产计划下调', votes: ['持有', '等待证据', '观察'], ruling: 'R 超过 2 但来自未认证的初稿，周期股还缺中周期盈利；列为优先重估，不直接升级。' },
+  { code: 'ASML', name: 'ASML', layer: 'fab', market: 'adr', price: 1323.35, base: 1883.39, bear: 1067.14, rating: '观察', note: '优先重估', reason: '先进算力扩产受益；12-04 台积电 CEO 当众点名 ASML 等设备商交货不够、限制了它的扩产（中央社、CNBC 报道已核）', valuation: '估值初稿（12-04，未认证，只有一种方法）', falsify: 'EUV 订单或出货指引下调', votes: ['持有', '等待证据', '观察'], ruling: '同台积电：初稿只有一种估值方法，重估确认前不升级。' },
+  { code: 'LRCX', name: '泛林', layer: 'fab', market: 'us', price: 196.5, base: 304, bear: 156, rating: '观察', note: '优先重估', reason: '旧页营收 +30%、净利 +32%，存储扩产利好刻蚀；12-04 也被台积电点名交货跟不上；距 52 周高点 −55%', valuation: '旧模型锚点 9-29，用的是周期高位盈利', falsify: '存储设备订单转为同比下降，或下季营收增速低于 20%', votes: ['观察', '等待证据', '买入'], ruling: 'R 最高的一家，但模型是 9-29 的周期高位盈利，股价此后跌了约四成；按中周期盈利重估后若仍 ≥2:1 再给买入。' },
   { code: 'KLAC', name: '科磊', layer: 'fab', market: 'us', price: 145.65, base: 184, bear: 106, rating: '观察', reason: '检测受益制程复杂化，营收 +15.2% 已回升', valuation: '旧模型锚点 9-29', falsify: '过程控制营收转为同比下降', votes: ['观察', '观察', '观察'] },
   { code: 'CDNS', name: '楷登电子', layer: 'fab', market: 'us', price: 292.62, base: 300, bear: 182, rating: '观察', reason: 'EDA 双寡头，营收 +24.2%、毛利率 85%，质量高', valuation: '旧模型锚点 9-29', falsify: '营收增速跌破 15%', votes: ['观察', '观察', '观察'] },
   { code: 'SNPS', name: '新思科技', layer: 'fab', market: 'us', price: 406.45, base: 408, bear: 216, rating: '等待证据', reason: '旧季 GAAP 利润含约 4 亿美元收购及处置相关净收益，并购后主营恢复待验证', valuation: '旧模型锚点 9-29，利润含一次性收益', falsify: '并购后同口径经营利润继续恶化', votes: ['观察', '等待证据', '等待证据'] },

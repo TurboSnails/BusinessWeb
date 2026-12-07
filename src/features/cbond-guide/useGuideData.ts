@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { DatasetLoadError, loadDataset, type DatasetSchema } from '../../utils/dataJson'
-import { alertsSchema, backtestSchema, forwardSchema } from './types'
+import { alertsSchema, backtestSchema, forwardSchema, marketSchema } from './types'
 
 type Failure = 'missing' | 'html' | 'invalid' | 'request'
 type Result<T> = { kind: 'loading' } | { kind: 'ready'; data: T } | { kind: 'error'; reason: Failure }
@@ -64,6 +64,7 @@ export function useGuideData() {
     forward: useDataset('cbond-forward/l093.json', forwardSchema, request.refresh),
     alerts: useDataset('cbond-guide/alerts.json', alertsSchema, request.refresh),
     backtest: useDataset('cbond-guide/backtest.json', backtestSchema, request.refresh),
+    market: useDataset('cbond-guide/market.json', marketSchema, request.refresh),
     refresh, checked: request.checked, now,
   }
 }

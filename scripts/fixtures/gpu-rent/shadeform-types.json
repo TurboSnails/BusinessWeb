@@ -1,0 +1,448 @@
+{
+  "instance_types": [
+    {
+      "cloud": "crusoe",
+      "gpu_type": "A100_80G",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 200,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100_80G",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "paperspace",
+      "gpu_type": "A100_80G",
+      "interconnect": "sxm4",
+      "num_gpus": 1,
+      "hourly_price": 328,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100_80G",
+        "interconnect": "sxm4"
+      }
+    },
+    {
+      "cloud": "hyperstack",
+      "gpu_type": "A100_80G",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 140,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100_80G",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "latitude",
+      "gpu_type": "H100",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 337,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H100",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "hyperstack",
+      "gpu_type": "H100",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 270,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H100",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "denvr",
+      "gpu_type": "H100",
+      "interconnect": "sxm5",
+      "num_gpus": 8,
+      "hourly_price": 2440,
+      "configuration": {
+        "num_gpus": 8,
+        "gpu_type": "H100",
+        "interconnect": "sxm5"
+      }
+    },
+    {
+      "cloud": "massedcompute",
+      "gpu_type": "H100_nvl",
+      "interconnect": "pcie",
+      "num_gpus": 2,
+      "hourly_price": 662,
+      "configuration": {
+        "num_gpus": 2,
+        "gpu_type": "H100_nvl",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "excesssupply",
+      "gpu_type": "H200",
+      "interconnect": "sxm5",
+      "num_gpus": 1,
+      "hourly_price": 463,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H200",
+        "interconnect": "sxm5"
+      }
+    },
+    {
+      "cloud": "massedcompute",
+      "gpu_type": "H100",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 313,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H100",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "paperspace",
+      "gpu_type": "H100",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 599,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H100",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "digitalocean",
+      "gpu_type": "H100",
+      "interconnect": "sxm5",
+      "num_gpus": 1,
+      "hourly_price": 441,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H100",
+        "interconnect": "sxm5"
+      }
+    },
+    {
+      "cloud": "denvr",
+      "gpu_type": "A100",
+      "interconnect": "sxm4",
+      "num_gpus": 1,
+      "hourly_price": 155,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100",
+        "interconnect": "sxm4"
+      }
+    },
+    {
+      "cloud": "crusoe",
+      "gpu_type": "A100",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 145,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "lambdalabs",
+      "gpu_type": "A100",
+      "interconnect": "sxm4",
+      "num_gpus": 1,
+      "hourly_price": 199,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100",
+        "interconnect": "sxm4"
+      }
+    },
+    {
+      "cloud": "scaleway",
+      "gpu_type": "H100",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 330,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H100",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "lambdalabs",
+      "gpu_type": "H100",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 429,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H100",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "paperspace",
+      "gpu_type": "A100",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 319,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "vultr",
+      "gpu_type": "A100_80G",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 260,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100_80G",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "excesssupply",
+      "gpu_type": "B300",
+      "interconnect": "SXM6",
+      "num_gpus": 8,
+      "hourly_price": 7600,
+      "configuration": {
+        "num_gpus": 8,
+        "gpu_type": "B300",
+        "interconnect": "SXM6"
+      }
+    },
+    {
+      "cloud": "lambdalabs",
+      "gpu_type": "A100_80G",
+      "interconnect": "sxm4",
+      "num_gpus": 8,
+      "hourly_price": 2232,
+      "configuration": {
+        "num_gpus": 8,
+        "gpu_type": "A100_80G",
+        "interconnect": "sxm4"
+      }
+    },
+    {
+      "cloud": "excesssupply",
+      "gpu_type": "H100",
+      "interconnect": "SXM5",
+      "num_gpus": 8,
+      "hourly_price": 2400,
+      "configuration": {
+        "num_gpus": 8,
+        "gpu_type": "H100",
+        "interconnect": "SXM5"
+      }
+    },
+    {
+      "cloud": "lambdalabs",
+      "gpu_type": "GH200",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 229,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "GH200",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "imwt",
+      "gpu_type": "H100",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 313,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H100",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "excesssupply",
+      "gpu_type": "A100_80G",
+      "interconnect": "SXM4",
+      "num_gpus": 8,
+      "hourly_price": 1080,
+      "configuration": {
+        "num_gpus": 8,
+        "gpu_type": "A100_80G",
+        "interconnect": "SXM4"
+      }
+    },
+    {
+      "cloud": "massedcompute",
+      "gpu_type": "A100_80G",
+      "interconnect": "pcie",
+      "num_gpus": 1,
+      "hourly_price": 140,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100_80G",
+        "interconnect": "pcie"
+      }
+    },
+    {
+      "cloud": "excesssupply",
+      "gpu_type": "B200",
+      "interconnect": "sxm6",
+      "num_gpus": 8,
+      "hourly_price": 3611,
+      "configuration": {
+        "num_gpus": 8,
+        "gpu_type": "B200",
+        "interconnect": "sxm6"
+      }
+    },
+    {
+      "cloud": "boostrun",
+      "gpu_type": "H200",
+      "interconnect": "sxm5",
+      "num_gpus": 8,
+      "hourly_price": 3400,
+      "configuration": {
+        "num_gpus": 8,
+        "gpu_type": "H200",
+        "interconnect": "sxm5"
+      }
+    },
+    {
+      "cloud": "denvr",
+      "gpu_type": "A100_80G",
+      "interconnect": "sxm4",
+      "num_gpus": 1,
+      "hourly_price": 205,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100_80G",
+        "interconnect": "sxm4"
+      }
+    },
+    {
+      "cloud": "digitalocean",
+      "gpu_type": "H200",
+      "interconnect": "sxm5",
+      "num_gpus": 1,
+      "hourly_price": 447,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H200",
+        "interconnect": "sxm5"
+      }
+    },
+    {
+      "cloud": "lambdalabs",
+      "gpu_type": "B200",
+      "interconnect": "sxm6",
+      "num_gpus": 1,
+      "hourly_price": 699,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "B200",
+        "interconnect": "sxm6"
+      }
+    },
+    {
+      "cloud": "verda",
+      "gpu_type": "A100_80G",
+      "interconnect": "sxm4",
+      "num_gpus": 1,
+      "hourly_price": 185,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100_80G",
+        "interconnect": "sxm4"
+      }
+    },
+    {
+      "cloud": "verda",
+      "gpu_type": "A100",
+      "interconnect": "sxm4",
+      "num_gpus": 1,
+      "hourly_price": 136,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "A100",
+        "interconnect": "sxm4"
+      }
+    },
+    {
+      "cloud": "verda",
+      "gpu_type": "H200",
+      "interconnect": "sxm5",
+      "num_gpus": 1,
+      "hourly_price": 726,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H200",
+        "interconnect": "sxm5"
+      }
+    },
+    {
+      "cloud": "verda",
+      "gpu_type": "B300",
+      "interconnect": "sxm6",
+      "num_gpus": 1,
+      "hourly_price": 1308,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "B300",
+        "interconnect": "sxm6"
+      }
+    },
+    {
+      "cloud": "verda",
+      "gpu_type": "H100",
+      "interconnect": "sxm5",
+      "num_gpus": 1,
+      "hourly_price": 542,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "H100",
+        "interconnect": "sxm5"
+      }
+    },
+    {
+      "cloud": "verda",
+      "gpu_type": "B200",
+      "interconnect": "sxm6",
+      "num_gpus": 1,
+      "hourly_price": 1012,
+      "configuration": {
+        "num_gpus": 1,
+        "gpu_type": "B200",
+        "interconnect": "sxm6"
+      }
+    },
+    {
+      "cloud": "scaleway",
+      "gpu_type": "B300",
+      "interconnect": "sxm6",
+      "num_gpus": 8,
+      "hourly_price": 7206,
+      "configuration": {
+        "num_gpus": 8,
+        "gpu_type": "B300",
+        "interconnect": "sxm6"
+      }
+    }
+  ]
+}

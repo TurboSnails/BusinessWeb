@@ -1,15 +1,17 @@
 import { Page } from '../components/ui'
 import { calendarEvents, downloadCalendar } from '../features/cbond-guide/ics'
 import { alertCoverage, beijingDate, guideState, modelHoldings, rankingBonds, urgentAlerts } from '../features/cbond-guide/model'
-import { Closing, Faq, Intro, Principle, Rules, YearlyChart } from '../features/cbond-guide/explain'
+import { Closing, Faq, Intro, MonthProgress, Principle, Rules, YearlyChart } from '../features/cbond-guide/explain'
 import { BeginnerNotes, dateLabel, ResearchNotes, RiskAlert, timeLabel, TodayAction } from '../features/cbond-guide/parts'
+import { MarketPosition } from '../features/cbond-guide/market'
 import { PositionPlanner, usePlannerSettings } from '../features/cbond-guide/planner'
 import { resultText, useGuideData } from '../features/cbond-guide/useGuideData'
 import '../features/cbond-guide/cbond-guide.css'
 
 export default function CbondGuide(): JSX.Element {
-  const { forward, alerts, backtest, now, checked, refresh } = useGuideData()
+  const { forward, alerts, backtest, market, now, checked, refresh } = useGuideData()
   const data = forward.kind === 'ready' ? forward.data : null
+  const marketData = market.kind === 'ready' ? market.data : null
   const risks = alerts.kind === 'ready' ? alerts.data : null
   const state = guideState(data, now)
   const holdings = modelHoldings(data)
@@ -26,10 +28,6 @@ export default function CbondGuide(): JSX.Element {
 
   return (
     <Page className="cg-page" title="可转债双低 · 操作指南">
-      {urgent.length > 0 && <section aria-labelledby="cg-urgent" className="cg-alerts">
-        <h2 id="cg-urgent">先看这里：有转债发了公告</h2>
-        {urgent.map(([code, alert]) => <RiskAlert key={code} code={code} alert={alert} now={now} />)}
-      </section>}
       <section className="cg-today" aria-labelledby="cg-today">
         <div className="cg-heading">
           <h2 id="cg-today">今天要做什么</h2>
@@ -38,6 +36,7 @@ export default function CbondGuide(): JSX.Element {
         <div aria-live="polite">
           {forward.kind === 'ready' ? <TodayAction state={state} hasNotice={urgent.length > 0} />
             : <p className="cg-decision">名单{resultText(forward)}，先别操作，等名单核实后再看。</p>}
+          <MonthProgress state={state} ready={forward.kind === 'ready'} today={beijingDate(now)} />
           <p className="cg-meta">
             北京时间。上次检查 {timeLabel(checked)}。
             {state.pending && `新名单 ${timeLabel(new Date(state.pending.recordedAt))} 生成。`}
@@ -46,12 +45,16 @@ export default function CbondGuide(): JSX.Element {
           </p>
         </div>
       </section>
+      {urgent.length > 0 && <section aria-labelledby="cg-urgent" className="cg-alerts">
+        <h2 id="cg-urgent">先看这里：有转债发了公告</h2>
+        {urgent.map(([code, alert]) => <RiskAlert key={code} code={code} alert={alert} now={now} />)}
+      </section>}
       {(coverage.globallyBlocked || coverage.unknown.size > 0) && <p className="cg-warning" role="status">
         <strong>核查不完整。</strong>{alerts.kind === 'ready'
           ? coverage.globallyBlocked ? '强赎公告的检查不是最新的，可能漏掉刚发的公告。' : '部分转债的强赎公告还没核实。'
           : `赎回核查${resultText(alerts)}。`}买入数量已停用{coverage.globallyBlocked ? '' : '（待核实的转债）'}，先去券商核对。
       </p>}
-      <Intro state={state} ready={forward.kind === 'ready'} today={beijingDate(now)} />
+      <MarketPosition market={marketData} loading={market.kind === 'loading'} />
       <PositionPlanner settings={settings} onSettings={setSettings} holdings={holdings.bonds} pending={pending}
         holdingRank={holdings.rankDate} inWindow={inWindow} holding={state.key === 'holding'} mayJoin={mayJoin}
         nextExecution={state.schedule?.execDate ?? null} alerts={risks} {...coverage} />
@@ -63,10 +66,11 @@ export default function CbondGuide(): JSX.Element {
         <p>{calendar.length ? `导出已确认日期的 ${calendar.length} 期。排序日 17:00 提醒查名单，成交日 09:30 提醒在 15:00 前完成。` : '接下来的调仓日期待确认。'}</p>
         <p>网页只在打开时提醒，强赎请同时开券商 App 的转债提醒。</p>
       </section>
+      <Intro />
       <BeginnerNotes key={settings.mode} initial={settings.mode === 'first'} />
       <Principle example={latestRanking} />
       <Rules />
-      <Faq />
+      <Faq market={marketData} />
       <ResearchNotes summary={data?.summary ?? null} backtest={backtest.kind === 'ready' ? backtest.data : null} chart={<YearlyChart />} />
       <Closing />
     </Page>

@@ -1,4 +1,4 @@
-name: Check convertible-bond guide alerts
+name: Update convertible-bond guide data
 
 # 操作指南 CONTRACT §3：北京 08:40 / 12:40 / 16:40 / 21:10（周一至周五）。
 on:
@@ -28,14 +28,25 @@ jobs:
         with:
           node-version: '24'
       - name: Check redemption and maturity alerts
+        id: alerts
+        continue-on-error: true
         run: node scripts/cbond-guide-alerts.mjs
+      - name: Update convertible-bond market position
+        id: market
+        continue-on-error: true
+        run: node scripts/cbond-guide-market.mjs
       - name: Commit if changed
         shell: bash
         run: |
           set -euo pipefail
-          git add -- public/data/cbond-guide/alerts.json
+          git add -- public/data/cbond-guide/alerts.json public/data/cbond-guide/market.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "data(cbond): 强赎与到期提醒 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          git commit -m "data(cbond): 更新操作指南数据 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
           bash scripts/git-push-retry.sh
+      - name: Report collection failures
+        if: always() && (steps.alerts.outcome == 'failure' || steps.market.outcome == 'failure')
+        run: |
+          echo "::error::转债指南数据抓取失败：提醒=${{ steps.alerts.outcome }} 市场=${{ steps.market.outcome }}"
+          exit 1
