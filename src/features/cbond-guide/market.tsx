@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import TimeSeriesChart from '../ai-token-economics/TimeSeriesChart'
 import type { TsSeries } from '../ai-token-economics/series'
 import type { Market } from './types'
@@ -54,11 +54,91 @@ function MarketScale({ title, value, pct, history, format }: {
   )
 }
 
-function MarketReadings({ market: { latest, history } }: { market: Market }) {
+type Row = Market['history'][number]
+const DAY = 86_400_000
+const dayMs = (date: string) => Date.parse(`${date}T00:00:00Z`)
+const round1 = (value: number) => Math.round(value * 10) / 10
+
+/** 大约一年前的那一行：目标日之前最近的交易日，离目标不超过 30 天 */
+export function rowYearAgo(history: readonly Row[]): Row | null {
+  const last = history.at(-1)
+  if (!last) return null
+  const target = dayMs(last[0]) - 365 * DAY
+  let found: Row | null = null
+  for (const row of history) if (dayMs(row[0]) <= target) found = row
+  return found && target - dayMs(found[0]) <= 30 * DAY ? found : null
+}
+
+const moved = (from: number, to: number) => (to >= from ? '涨到' : '跌到')
+
+/** 和一年前比，双低值的变化主要来自哪一块；数据不足一年返回 null */
+export function breakdownSentence(history: readonly Row[]): string | null {
+  const last = history.at(-1)
+  const base = rowYearAgo(history)
+  if (!last || !base) return null
+  const [, p0, r0, d0] = base
+  const [, p1, r1, d1] = last
+  const dPrice = p1 - p0, dPremium = r1 - r0, dDoubleLow = d1 - d0
+  const head = `和一年前（${base[0]}）比：价格中位数从 ${display(p0)} 元${moved(p0, p1)} ${display(p1)} 元，转股溢价率从 ${percent(r0)} ${moved(r0, r1)} ${percent(r1)}，双低值从 ${display(d0)} 到 ${display(d1)}。`
+  let driver = '价格和溢价率都有份。'
+  if (Math.abs(dPremium) >= 2 * Math.abs(dPrice) && Math.sign(dPremium) === Math.sign(dDoubleLow)) driver = '双低值的变化几乎都来自溢价率，不是价格涨出来的。'
+  else if (Math.abs(dPrice) >= 2 * Math.abs(dPremium) && Math.sign(dPrice) === Math.sign(dDoubleLow)) driver = '双低值的变化主要来自价格。'
+  const why = dPrice < 0 && dPremium >= 10
+    ? '价格跌了、溢价率反而涨，通常是正股跌得更多：转债有债底托着跌得少，换成股票能值的钱却缩水了，溢价率就被动变高。这种「贵」更多是转债变得更像债，股票反弹时它涨得也慢。'
+    : ''
+  return `${head}${driver}${why}`
+}
+
+/** 历史上一半时间所在的区间（25%–75% 分位） */
+function middleHalf(values: number[]) {
+  const sorted = [...values].sort((a, b) => a - b)
+  const at = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]
+  return [at(0.25), at(0.75)] as const
+}
+
+type Metric = 'premium' | 'price' | 'doubleLow'
+const METRICS: Record<Metric, { label: string; title: string; column: 1 | 2 | 3; format: (v: number) => string }> = {
+  premium: { label: '转股溢价率', title: '转股溢价率中位数走势', column: 2, format: percent },
+  price: { label: '价格', title: '价格中位数走势', column: 1, format: v => `${display(v)} 元` },
+  doubleLow: { label: '双低值', title: '双低值中位数走势', column: 3, format: display },
+}
+
+function metricNote(metric: Metric, history: readonly Row[]) {
+  const first = history[0], last = history.at(-1)!
+  if (metric === 'premium') {
+    return `溢价率越高，说明为了「以后股票可能涨」预付的钱越多。${first[0].slice(0, 4)} 年初它只有 ${percent(round1(first[2]))} 左右，现在是 ${percent(last[2])}，在 2018 年以来的位置比价格高得多。`
+  }
+  if (metric === 'price') {
+    const [low, high] = middleHalf(history.map(row => row[1]))
+    return `2018 年以来，价格中位数一半时间在 ${display(low)}–${display(high)} 元之间，并没有一路走高；现在 ${display(last[1])} 元。`
+  }
+  return '双低值是每只转债的价格加溢价率，所以它涨，不一定是价格涨。点上面的「价格」「转股溢价率」分开看更清楚。'
+}
+
+function MarketChart({ history, date }: { history: readonly Row[]; date: string }) {
+  const [metric, setMetric] = useState<Metric>('premium')
+  const { title, label, column, format } = METRICS[metric]
   const series = useMemo<TsSeries[]>(() => [{
-    key: 'double-low', label: '双低值中位数', tone: 1, source: '东方财富数据中心',
-    points: history.map(([t, , , v]) => ({ t, v })),
-  }], [history])
+    key: metric, label: `${label}中位数`, tone: 1, source: '东方财富数据中心',
+    points: history.map(row => ({ t: row[0], v: row[column] })),
+  }], [history, metric, label, column])
+  return (
+    <div className="cg-market-chart">
+      <div className="cg-controls" role="group" aria-label="走势图看哪个数">
+        {(Object.keys(METRICS) as Metric[]).map(key => (
+          <button key={key} type="button" aria-pressed={metric === key} onClick={() => setMetric(key)}>{METRICS[key].label}</button>
+        ))}
+      </div>
+      <TimeSeriesChart key={metric} title={title} series={series} format={format} showLatestDot
+        markers={[{ t: date, label: '最新' }]}>
+        <p className="cg-meta">{metricNote(metric, history)}</p>
+      </TimeSeriesChart>
+    </div>
+  )
+}
+
+function MarketReadings({ market: { latest, history } }: { market: Market }) {
+  const breakdown = breakdownSentence(history)
   return (
     <>
       <MarketConclusion latest={latest} />
@@ -71,11 +151,12 @@ function MarketReadings({ market: { latest, history } }: { market: Market }) {
         <MarketScale title="转股溢价率中位数" value={latest.medPremium} pct={latest.pctPremium} history={history.map(row => row[2])} format={percent} />
         <MarketScale title="双低值中位数" value={latest.medDoubleLow} pct={latest.pctDoubleLow} history={history.map(row => row[3])} format={display} />
       </ul>
-      <TimeSeriesChart title="双低值中位数走势" series={series} format={display} showLatestDot
-        markers={[{ t: latest.date, label: '最新' }]} />
+      {breakdown && <p className="cg-market-breakdown">{breakdown}</p>}
+      <MarketChart history={history} date={latest.date} />
       <div className="cg-market-meaning">
         <h3>对你意味着什么</h3>
-        <p>规则每月照常按名单换仓。市场整体贵时，名单里最便宜的 20 只也可能比过去贵，市场一回落，它们也可能一起跌。研究里试过市场太贵时减半仓，这个做法没有写进规则。</p>
+        <p>溢价率比双低值更直接地回答「贵不贵」：它高，说明正股要先涨一大截，转债才会跟着涨；正股再跌时，转债有债底托着，通常跌得比股票少。所以溢价率高不等于马上要跌，更像是「涨起来会慢」。</p>
+        <p>能不能拿它决定什么时候买？研究里试过「双低值中位数高过历史 80% 分位就只投一半」，回测年化 12.7%、最大回撤 −19.7%，比照常满仓的 12.4%、−22.5% 好一点。但这是 15 种写法里挑出来最好看的之一，也没有用之后的新数据验证过，所以没写进规则。规则每月照常按名单换仓。担心现在太贵，更稳的办法是少投一点本金，或者分几次、隔几个月再买进（下面问答里有具体做法）。</p>
       </div>
     </>
   )

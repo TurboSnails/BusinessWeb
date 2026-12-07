@@ -333,6 +333,9 @@
 .cg-market-band-high { fill: var(--cg-market-high); }
 .cg-market-band-very-high { fill: var(--cg-market-very-high); }
 .cg-market .ate-ts { --ts-1: var(--cg-market-chart); margin-block: 16px 10px; }
+.cg-market-breakdown { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--cg-market-chart); background: var(--accent-soft); border-radius: 0 6px 6px 0; line-height: 1.7; }
+.cg-market-chart { margin-top: 14px; }
+.cg-market-chart .cg-controls { gap: 6px; }
 .cg-market-meaning { border-top: 1px solid var(--border-subtle); padding-top: 10px; }
 .cg-market-meaning p { margin-top: 4px; line-height: 1.7; }
 @media (max-width: 640px) {

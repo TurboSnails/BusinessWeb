@@ -117,7 +117,12 @@ describe('操作指南', () => {
     open()
     const market = within(screen.getByRole('region', { name: '转债市场现在在什么位置' }))
     expect((await market.findByText(conclusion, { exact: false })).closest('p')?.textContent).toContain(value)
+    // 默认看溢价率，可切到价格、双低值
+    expect(market.getByRole('img', { name: /转股溢价率中位数走势/ })).toBeTruthy()
+    fireEvent.click(market.getByRole('button', { name: '双低值' }))
     expect(market.getByRole('img', { name: /双低值中位数走势/ })).toBeTruthy()
+    fireEvent.click(market.getByRole('button', { name: '价格' }))
+    expect(market.getByRole('img', { name: /价格中位数走势/ })).toBeTruthy()
     fireEvent.click(screen.getByText('现在是好时候开始吗？'))
     expect(screen.getByText(/分两三个月慢慢建仓/)).toBeTruthy()
   })

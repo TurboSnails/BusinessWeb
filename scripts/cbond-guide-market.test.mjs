@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { buildMarketUpdate, decodeDeltas, historyFromSnapshot, marketDay, median, percentile } from './lib/cbond-guide-market.mjs'
+import { buildMarketUpdate, decodeDeltas, historyFromSnapshot, listedRows, marketDay, median, percentile } from './lib/cbond-guide-market.mjs'
 
 test('中位数、双低先逐券相加再取中位、历史分位含并列', () => {
   assert.equal(median([8, 2, 6, 4]), 5)
@@ -46,4 +46,21 @@ test('合并回补和已发布历史，同日覆盖，保留后来的交易日',
 
 test('没有有效行情时不产生更新载荷', () => {
   assert.equal(buildMarketUpdate([['2026-11-27', 123, 65, 199, 312]], [], marketDay('2026-12-04', []), '2026-12-07T12:00:00Z'), null)
+})
+
+test('只统计当天在市的公开转债：剔除定向可转债、未上市和已摘牌', () => {
+  const list = new Map([
+    ['110084', { LISTING_DATE: '2022-01-10 00:00:00', DELIST_DATE: null }],
+    ['110077', { LISTING_DATE: '2020-12-17 00:00:00', DELIST_DATE: '2026-11-20 00:00:00' }],
+    ['111027', { LISTING_DATE: '2026-12-03 00:00:00', DELIST_DATE: null }],
+  ])
+  const rows = [
+    { code: '110084', close: 116.6, premium: 43.8 },
+    { code: '110077', close: 190, premium: -2.8 },
+    { code: '111027', close: null, premium: 9.3 },
+    { code: '110817', close: 100.6, premium: 213 },
+  ]
+  assert.deepEqual(listedRows(rows, list, '2026-11-27').map(r => r.code), ['110084'])
+  assert.deepEqual(listedRows(rows, list, '2026-11-19').map(r => r.code), ['110084', '110077'])
+  assert.deepEqual(listedRows(rows, list, '2026-12-03').map(r => r.code), ['110084', '111027'])
 })

@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { gunzipSync } from 'node:zlib'
-import { buildMarketUpdate, historyFromSnapshot, marketDay } from './lib/cbond-guide-market.mjs'
+import { buildMarketUpdate, historyFromSnapshot, listedRows, marketDay } from './lib/cbond-guide-market.mjs'
 import { parseDailyRows } from './lib/cbond-forward.mjs'
 import { isCalendarDate, readDatasetPayload } from './lib/dataset-envelope.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
@@ -29,6 +29,22 @@ async function dailyRows(date) {
   return rows
 }
 
+async function cbList() {
+  const rows = []
+  for (let page = 1; ; page++) {
+    const qs = new URLSearchParams({
+      sortColumns: 'PUBLIC_START_DATE', sortTypes: '-1', pageSize: '500', pageNumber: String(page),
+      reportName: 'RPT_BOND_CB_LIST', columns: 'SECURITY_CODE,LISTING_DATE,DELIST_DATE', source: 'WEB', client: 'WEB',
+    })
+    const body = await fetchJson(`https://datacenter-web.eastmoney.com/api/data/v1/get?${qs}`, { headers: { Referer: 'https://data.eastmoney.com/' } })
+    if (!Array.isArray(body?.result?.data)) throw new Error('转债清单返回异常')
+    rows.push(...body.result.data)
+    if (page >= body.result.pages) break
+  }
+  if (rows.length < 1000) throw new Error(`转债清单只有 ${rows.length} 行`)
+  return new Map(rows.map(row => [String(row.SECURITY_CODE), row]))
+}
+
 async function main(args) {
   if (args.length === 1 && args[0] === '--backfill') {
     const history = historyFromSnapshot(JSON.parse(gunzipSync(readFileSync(SNAPSHOT)).toString('utf8')))
@@ -43,7 +59,7 @@ async function main(args) {
     throw new Error('用法：node scripts/cbond-guide-market.mjs [--backfill | --date 已收盘日期]')
   }
 
-  const observation = marketDay(date, await dailyRows(date))
+  const observation = marketDay(date, listedRows(await dailyRows(date), await cbList(), date))
   if (!observation) {
     console.log(`${date} 没有可用的转债收盘行情，保留上次发布。`)
     return

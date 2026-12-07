@@ -40,6 +40,22 @@ export function marketDay(date, rows) {
   ]
 }
 
+const day10 = value => (value ? String(value).slice(0, 10) : null)
+
+/**
+ * 只留当天在市的公开转债：在转债清单里、上市日 ≤ date、未摘牌。
+ * 数据中心日行情还混着约 70 只定向可转债（如「保利定转」，不在清单里、不公开交易）和刚摘牌的券，
+ * 不剔除会把价格和双低值中位数拉低 3–6，和 2018 年以来的研究快照口径对不上。
+ */
+export function listedRows(rows, list, date) {
+  return rows.filter(row => {
+    const info = list.get(String(row.code))
+    if (!info) return false
+    const listing = day10(info.LISTING_DATE), delist = day10(info.DELIST_DATE)
+    return Boolean(listing) && listing <= date && (!delist || delist > date)
+  })
+}
+
 export function historyFromSnapshot({ dates, cb_daily_cols: columns }) {
   const byDate = new Map()
   for (const [code, columnsForBond] of Object.entries(columns)) {
