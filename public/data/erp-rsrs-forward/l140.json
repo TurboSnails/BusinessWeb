@@ -4,7 +4,7 @@
     {
       "id": "csindex",
       "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "fetchedAt": "2026-12-05T21:18:10.373Z"
+      "fetchedAt": "2026-12-07T04:28:16.217Z"
     },
     {
       "id": "erp-forward-l057",
@@ -17,8 +17,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-05",
-  "generatedAt": "2026-12-05T21:18:10.373Z",
+  "asOf": "2026-12-06",
+  "generatedAt": "2026-12-07T04:28:16.217Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
