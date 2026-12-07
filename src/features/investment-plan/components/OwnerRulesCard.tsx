@@ -135,7 +135,9 @@ export function monthTodo(input: {
       rule: '④ A 股 ETF 择时',
       reading: `${broad.hs300Bull === false ? '熊市（不开新仓）' : '牛市'}；4 只里该持有 ${held.length} 只${held.length ? `（${held.map(i => i.index).join('、')}）` : ''}`,
       mine: '还没建仓',
-      todo: action || `想开始：A 股这块的钱分 4 份，现在只买该持有的 ${held.length} 只，其余放货币基金；之后金叉买、死叉卖`,
+      todo: action || (broad.hs300Bull === false
+        ? `现在是熊市，规则不开新仓：想开始就等牛市里的下一个金叉再买；已经在持有的 ${held.length} 只拿到死叉再卖`
+        : `想开始：A 股这块的钱分 4 份，照规则现在的持仓买这 ${held.length} 只，其余放货币基金；之后金叉买、死叉卖`),
     })
   }
   return rows
@@ -213,7 +215,7 @@ export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: 
           <p>沪深 300ETF 和红利 ETF 的比值站在 20 日均线上算牛市：牛市里 MACD 金叉，下一个交易日开盘买；熊市不开新仓；死叉当天收盘卖。用在 4 只宽基 ETF 上，每只等额，空仓的钱放货币基金。还没建仓。</p>
           <div data-testid="ip-rule-broad">
             {broad ? <>
-              <p>{broad.asOf} 收盘：{broad.hs300Bull === false ? '熊市，不开新仓' : '牛市'}。</p>
+              <p>{broad.asOf} 收盘：{broad.hs300Bull === false ? '熊市：不开新仓，已持有的拿到死叉再卖' : '牛市：金叉就买'}。</p>
               <ul className="ip-broad-list">{broad.items.map(item => <li key={item.code}>{broadLine(item, broad.asOf)}</li>)}</ul>
             </> : <p>信号暂时读不到，去择时实验页看。</p>}
           </div>

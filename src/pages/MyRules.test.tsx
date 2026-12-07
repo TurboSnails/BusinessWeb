@@ -28,7 +28,10 @@ describe('我的策略页', () => {
     ] }
     const row = monthTodo({ suggested: 85, tierLabel: '偏进攻', stocks: 87, refill: READING, broad })[3]
     expect(row.reading).toBe('牛市；4 只里该持有 3 只（沪深 300、中证 500、中证 1000）')
-    expect(row.todo).toContain('现在只买该持有的 3 只')
+    expect(row.todo).toContain('照规则现在的持仓买这 3 只')
+    const bear = monthTodo({ suggested: 85, tierLabel: '偏进攻', stocks: 87, refill: READING, broad: { ...broad, hs300Bull: false } })[3]
+    expect(bear.reading).toBe('熊市（不开新仓）；4 只里该持有 3 只（沪深 300、中证 500、中证 1000）')
+    expect(bear.todo).toBe('现在是熊市，规则不开新仓：想开始就等牛市里的下一个金叉再买；已经在持有的 3 只拿到死叉再卖')
     const fresh = { ...broad, items: [...broad.items.slice(0, 3), { ...broad.items[3], pending: 'buy' as const }] }
     expect(monthTodo({ suggested: 85, tierLabel: '偏进攻', stocks: 87, refill: READING, broad: fresh })[3].todo).toBe('下一个交易日开盘买 创业板指')
   })
