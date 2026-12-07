@@ -1,2 +1,3 @@
 {"date":"2026-12-02","checkedAt":"2026-12-02T18:25:13.028Z","em":{"down":0,"eligible":5350},"sina":{"down":0,"covered":5349},"coverage":0.9998,"diff":0,"onlyEm":[],"onlySina":[],"alert":false}
 {"date":"2026-12-04","checkedAt":"2026-12-04T13:02:07.094Z","primary":"sina","skipped":"primary-is-sina","secondary":"eastmoney-dtpool","sina":{"down":62,"eligible":5351},"dtpool":{"down":57},"diff":-5,"onlySina":["600160","002343","002552","002749","003002"],"onlyPool":[],"alert":false}
+{"date":"2026-12-07","checkedAt":"2026-12-07T21:01:00.619Z","primary":"sina","skipped":"primary-is-sina","secondary":"eastmoney-dtpool","sina":{"down":45,"eligible":5353},"dtpool":{"down":42},"diff":-3,"onlySina":["603928","002165","002190"],"onlyPool":[],"alert":false}
