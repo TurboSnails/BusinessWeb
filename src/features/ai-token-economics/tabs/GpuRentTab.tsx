@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import TimeSeriesChart, { RANGES_LONG } from '../TimeSeriesChart'
-import { cloudQuotes, defaultQuote, hourlyLabel, modelLabel, priceLadder, trendSeries } from '../gpu-rent/model'
+import { hourlyLabel, longTrendSummary, modelLabel, priceLadder, trendSeries } from '../gpu-rent/model'
 import { ModelCards, RentSummary, SourceList } from '../gpu-rent/parts'
 import PriceLadder from '../gpu-rent/PriceLadder'
 import { safeSourceUrl, usd } from '../gpu-rent/format'
@@ -8,7 +8,8 @@ import type { Model, SourceStatus } from '../gpu-rent/types'
 import { useGpuRent } from '../gpu-rent/useGpuRent'
 import '../gpu-rent/gpu-rent.css'
 
-const ranges = [{ key: '30d', label: '近 30 天', days: 30 }, ...RANGES_LONG]
+const ranges = [...RANGES_LONG.map(range => range.key === '1y' ? { ...range, label: '近 1 年' } : range),
+  { key: '30d', label: '近 30 天', days: 30 }]
 
 export default function GpuRentTab(): JSX.Element {
   const [selected, setSelected] = useState<Model>('H100')
@@ -33,10 +34,11 @@ export default function GpuRentTab(): JSX.Element {
   }
 
   const ladder = priceLadder(series, selected)
-  const reference = defaultQuote(ladder) ?? cloudQuotes(ladder)[0]
-  const trends = trendSeries(selected, history, series, reference?.id)
+  const trends = trendSeries(selected, history, series)
+  const summary = longTrendSummary(trends)
 
   const indices = trends.filter(line => line.dashed && safeSourceUrl(line.source))
+  const hasArchive = trends.some(line => line.gapDaysUntil)
   const extraLines = trends.some(line => line.hidden)
   const defaultLines = trends.filter(line => !line.hidden)
   const chartLines = showAllLines || !defaultLines.length ? trends.map(line => ({ ...line, hidden: defaultLines.length > 0 && line.hidden })) : defaultLines
@@ -73,12 +75,15 @@ export default function GpuRentTab(): JSX.Element {
         {extraLines && defaultLines.length > 0 && <button className="ate-reset" type="button" aria-pressed={showAllLines}
           onClick={() => setShowAllLines(show => !show)}>更多报价线</button>}
       </div>
+      {summary && <p className="gpu-rent-context">{summary}</p>}
       {historyState === 'missing' && <p>还没攒下每日记录。已有的报价可以先看下方。</p>}
       {historyState === 'error' && <p>暂时读不到过去的记录，最新报价仍可查看。</p>}
       {chartLines.length > 0 ? <TimeSeriesChart key={`${selected}:${chartLines.map(line => line.key).sort().join()}`}
         title={`${modelLabel(selected)} 租价走势`} unit={`美元 / ${hourlyLabel(selected).slice(1)}`}
-        series={chartLines} format={usd} ranges={ranges} defaultRange="all">
+        series={chartLines} format={usd} ranges={ranges} defaultRange="all" showLatestDot>
         <p className="gpu-rent-muted">每条线跟着同一家、同一种租法。虚线是第三方指数，也就是别人把多笔报价汇在一起做的参考价。</p>
+        {chartLines.some(line => line.key.startsWith('semianalysis:') && line.key.includes(':composite:')) && <p className="gpu-rent-muted">虚线里的 SemiAnalysis 综合指数是每天一个数，把多家云和中间商的现货、合约报价汇在一起，最能代表「市场整体租价」。</p>}
+        {hasArchive && <p className="gpu-rent-muted">2026 年 12 月以前，部分厂商的报价来自网页存档（Internet Archive），大约每月一笔，是当时页面上挂的价。12 月起，市场报价大约每 6 小时自动抓一次，大型云和 TPU 通常每天更新。</p>}
         {indices.length > 0 && <p className="gpu-rent-muted">指数出处
           {indices.map(line => <React.Fragment key={line.key}> · <a href={safeSourceUrl(line.source)}>{line.label}</a></React.Fragment>)}
         </p>}
@@ -101,6 +106,7 @@ export default function GpuRentTab(): JSX.Element {
     <section className="gpu-rent-section" aria-labelledby="gpu-rent-sources">
       <h2 id="gpu-rent-sources">数据从哪来</h2>
       <p className="gpu-rent-context">市场报价大约每 6 小时更新一次，大型云和 TPU 通常每天更新。点刷新可以先问问更新快的几家。</p>
+      <p className="gpu-rent-context">更早的厂商标价取自 <a href="https://web.archive.org/">Internet Archive</a> 保存的定价页，找得到的月份才有记录；市场整体走势用 <a href="https://gpu-index.semianalysis.com/">SemiAnalysis GPU 指数</a>的每日读数（H100 从 2023 年起，B200 从 2025 年 6 月起）。</p>
       <SourceList sources={sources} refreshed={refreshedSources} />
     </section>
   </div>

@@ -1,17 +1,17 @@
 // 汇总：合并最新快照、失败沿用旧 series、history 按日去重追加、并入 index 手工点与 AWS 回补。
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { makeSeries, seriesId, utcDay } from './common.mjs'
 
 const INDUSTRY = fileURLToPath(new URL('../../../src/features/ai-token-economics/industry.json', import.meta.url))
 const AWS_HISTORY = fileURLToPath(new URL('../../../data-raw/gpu-rent/aws-history.json', import.meta.url))
+const BACKFILL_DIR = fileURLToPath(new URL('../../../data-raw/gpu-rent/backfill', import.meta.url))
 
 /** index 手工点：metric → { model, variant, pricingModel, label } */
 export const INDEX_METRICS = {
-  'SemiAnalysis H100 现货合约综合指数': {
-    model: 'H100', variant: null, pricingModel: 'semianalysis_composite',
-    label: 'SemiAnalysis H100 综合指数',
-  },
+  // SemiAnalysis H100 综合指数改由实时源 sources/semianalysis.mjs 拿每日全量（id semianalysis:H100:-:composite:-）；
+  // industry.json 里的旧手工点和接口现值对不上（如 2023-10 手工 6.62、接口 8.75），不再并入 GPU 租价。
   'Silicon Data H100 neocloud SDH100RT': {
     model: 'H100', variant: null, pricingModel: 'silicon_neocloud',
     label: 'Silicon Data H100 新兴云指数',
@@ -87,6 +87,45 @@ export function loadAwsHistoryRows(path = AWS_HISTORY) {
     .filter((r) => Array.isArray(r) && r.length >= 3)
     .map(([date, id, value]) => [String(date).slice(0, 10), String(id), Number(value), null])
     .filter(([, , value]) => Number.isFinite(value))
+}
+
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/
+const BACKFILL_KINDS = new Set(['market', 'neocloud', 'hyperscaler', 'tpu', 'index'])
+
+/**
+ * 历史回补：读 data-raw/gpu-rent/backfill/*.json，每个文件
+ * { schemaVersion: 1, method, series: { [id]: meta }, rows: [[date, id, value, n|null]], snapshots?: [...] }。
+ * 只收 series 里声明过的 id；meta 缺字段、日期或价格不合法的行丢弃。live 同日同 id 优先（appendHistory 后写）。
+ */
+export function loadBackfill(dir = BACKFILL_DIR) {
+  const series = {}
+  const rows = []
+  const files = []
+  let names = []
+  try { names = existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith('.json')).sort() : [] } catch { names = [] }
+  for (const name of names) {
+    const doc = readJsonSafe(join(dir, name), null)
+    if (!doc || typeof doc !== 'object' || !doc.series || !Array.isArray(doc.rows)) continue
+    const declared = new Set()
+    for (const [id, meta] of Object.entries(doc.series)) {
+      if (!meta?.source || !meta.model || !meta.pricingModel || !BACKFILL_KINDS.has(meta.kind) || !meta.label) continue
+      if (!['gpu_hour', 'chip_hour'].includes(meta.unit)) continue
+      series[id] = seriesMeta(meta)
+      declared.add(id)
+    }
+    let kept = 0
+    for (const r of doc.rows) {
+      if (!Array.isArray(r) || r.length < 3) continue
+      const [date, id, value, n] = r
+      const day = String(date).slice(0, 10)
+      const v = Number(value)
+      if (!DAY_RE.test(day) || !declared.has(String(id)) || !Number.isFinite(v) || v <= 0) continue
+      rows.push([day, String(id), v, Number.isFinite(n) ? n : null])
+      kept++
+    }
+    files.push({ name, series: declared.size, rows: kept })
+  }
+  return { series, rows, files }
 }
 
 /**
@@ -195,7 +234,7 @@ export function seriesMeta(s) {
  * liveSeries：本轮最新点（含 index 全量历史点应另行喂 rows）
  * indexAllPoints：每个手工观测都写成一行（date 用原日期）
  */
-export function appendHistory(previous, { liveSeries = [], indexAllPoints = [], awsRows = [], now = new Date() } = {}) {
+export function appendHistory(previous, { liveSeries = [], indexAllPoints = [], awsRows = [], backfill = null, now = new Date() } = {}) {
   const prev = previous && typeof previous === 'object' ? previous : { schemaVersion: 1, series: {}, rows: [] }
   const meta = { ...(prev.series && typeof prev.series === 'object' ? prev.series : {}) }
   const rowMap = new Map() // `${date}|${id}` → row
@@ -210,6 +249,10 @@ export function appendHistory(previous, { liveSeries = [], indexAllPoints = [], 
     push(String(r[0]).slice(0, 10), String(r[1]), Number(r[2]), r[3] ?? null)
   }
   for (const r of awsRows) push(r[0], r[1], r[2], r[3])
+  if (backfill) {
+    for (const [id, m] of Object.entries(backfill.series ?? {})) meta[id] = m
+    for (const r of backfill.rows ?? []) push(r[0], r[1], r[2], r[3])
+  }
 
   const day = utcDay(now)
   for (const s of liveSeries) {
@@ -217,13 +260,28 @@ export function appendHistory(previous, { liveSeries = [], indexAllPoints = [], 
     meta[s.id] = seriesMeta(s)
     // index 点不在这里按「今天」写入；走 indexAllPoints
     if (s.source === 'index') continue
-    push(day, s.id, s.value, s.n ?? null)
+    // 指数类实时源（SemiAnalysis）的最新值有自己的发布日，按发布日落点，不冒充今天
+    const at = s.kind === 'index' && /^\d{4}-\d{2}-\d{2}/.test(String(s.observedAt ?? '')) ? String(s.observedAt).slice(0, 10) : day
+    push(at, s.id, s.value, s.n ?? null)
   }
   for (const s of indexAllPoints) {
     if (!s?.id || !Number.isFinite(s.value)) continue
     meta[s.id] = seriesMeta(s)
     const date = String(s.observedAt || '').slice(0, 10)
     push(date, s.id, s.value, null)
+  }
+
+  // 回补覆盖的日期范围写进 meta.archive，前端据此把月度存档点连成线、和每日抓取分开说明
+  if (backfill) {
+    const range = new Map()
+    for (const [date, id] of backfill.rows ?? []) {
+      const r = range.get(id) ?? { from: date, until: date, points: 0 }
+      if (date < r.from) r.from = date
+      if (date > r.until) r.until = date
+      r.points++
+      range.set(id, r)
+    }
+    for (const [id, r] of range) if (meta[id]) meta[id] = { ...meta[id], archive: r }
   }
 
   const rows = [...rowMap.values()].sort((a, b) => (a[0] === b[0] ? a[1].localeCompare(b[1]) : a[0].localeCompare(b[0])))
@@ -241,4 +299,4 @@ export function shouldSkip(source, prevSourceMeta, { now = new Date(), force = f
   return (now.getTime() - t) < hours * 3600 * 1000
 }
 
-export { seriesId, INDUSTRY, AWS_HISTORY }
+export { seriesId, INDUSTRY, AWS_HISTORY, BACKFILL_DIR }

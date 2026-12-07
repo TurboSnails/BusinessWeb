@@ -1,5 +1,5 @@
 import React from 'react'
-import { change30d, cloudQuotes, defaultQuote, hourlyLabel, modelLabel, priceLadder, pricingLabel } from './model'
+import { change30d, cloudQuotes, defaultQuote, hourlyLabel, modelLabel, priceLadder, priceOneYearAgo, pricingLabel } from './model'
 import { beijingTime, priceRange, safeSourceUrl, usd } from './format'
 import { MAIN_MODELS, OTHER_MODELS, type History, type Model, type Quote, type SourceStatus } from './types'
 
@@ -54,6 +54,7 @@ export function ModelCards({ selected, series, history, statuses, onSelect }: {
         const cloud = cloudQuotes(ladder)
         const reference = market ?? cloud[0]
         const change = change30d(reference, history?.rows ?? [])
+        const yearAgo = priceOneYearAgo(reference, history?.rows ?? [])
         return <button key={model} type="button" className="gpu-rent-card" aria-pressed={selected === model}
           onClick={() => onSelect(model)}>
           <span className="gpu-rent-card__model">{modelLabel(model)}</span>
@@ -63,6 +64,9 @@ export function ModelCards({ selected, series, history, statuses, onSelect }: {
           <span className="gpu-rent-card__detail">{market || !cloud.length ? `大型云 ${priceRange(cloud)}` : '大型云按需，市场暂无公开报价'}</span>
           {change && <span className="gpu-rent-card__detail" data-direction={percent(change.percent) !== '0' ? change.percent > 0 ? 'up' : 'down' : undefined}>
             {`30 天 ${percent(change.percent) === '0' ? '基本持平' : `${change.percent > 0 ? '涨' : '跌'} ${percent(change.percent)}%`}`}
+          </span>}
+          {yearAgo !== null && <span className="gpu-rent-card__detail">
+            {!market && cloud.length > 1 && reference && `${reference.label} `}一年前约 {usd(yearAgo)}
           </span>}
         </button>
       })}

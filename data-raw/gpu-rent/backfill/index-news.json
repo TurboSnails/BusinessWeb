@@ -1,0 +1,1418 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T12:05:42Z",
+  "method": "公开原始 JSON、指数页和新闻正文/表格；SemiAnalysis 每月取首个非空逐日读数，其他序列取明确 dated 读数或月末值；跳过 industry.json 已覆盖的同年同月；不收图读、模糊日期或推算值。（manager：SemiAnalysis 月度点已移除，改由实时源每日全量提供）",
+  "series": {
+    "index:H100:-:silicon_neocloud:-": {
+      "source": "silicon",
+      "model": "H100",
+      "variant": null,
+      "kind": "index",
+      "pricingModel": "silicon_neocloud",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Silicon Data H100 Neo-Cloud SDH100RT",
+      "sourceUrl": "https://www.silicondata.com/products/silicon-index/h100"
+    },
+    "index:B200:-:silicon:-": {
+      "source": "silicon",
+      "model": "B200",
+      "variant": null,
+      "kind": "index",
+      "pricingModel": "silicon",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Silicon Data B200 SDB200RT",
+      "sourceUrl": "https://www.silicondata.com/products/silicon-index/b200"
+    },
+    "index:H100:-:silicon_hyperscaler:-": {
+      "source": "silicon",
+      "model": "H100",
+      "variant": null,
+      "kind": "index",
+      "pricingModel": "silicon_hyperscaler",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Silicon Data H100 Hyperscaler On-Demand",
+      "sourceUrl": "https://www.silicondata.com/blog/h100-hyperscaler-index-april-2026"
+    },
+    "index:H100:-:ornn:-": {
+      "source": "ornn",
+      "model": "H100",
+      "variant": null,
+      "kind": "index",
+      "pricingModel": "ornn",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Ornn OCPI-H100 (H100 SXM)",
+      "sourceUrl": "https://data.ornn.com/markets/h100-sxm"
+    },
+    "index:B200:-:ornn:-": {
+      "source": "ornn",
+      "model": "B200",
+      "variant": null,
+      "kind": "index",
+      "pricingModel": "ornn",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Ornn OCPI-B200",
+      "sourceUrl": "https://data.ornn.com/markets/b200"
+    },
+    "index:H100:-:aimultiple_ondemand_min:-": {
+      "source": "aimultiple",
+      "model": "H100",
+      "variant": null,
+      "kind": "index",
+      "pricingModel": "aimultiple_ondemand_min",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "AIMultiple H100 On-Demand Monthly Minimum",
+      "sourceUrl": "https://aimultiple.com/gpu-index"
+    },
+    "index:B200:-:aimultiple_ondemand_min:-": {
+      "source": "aimultiple",
+      "model": "B200",
+      "variant": null,
+      "kind": "index",
+      "pricingModel": "aimultiple_ondemand_min",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "AIMultiple B200 On-Demand Monthly Minimum",
+      "sourceUrl": "https://aimultiple.com/gpu-index"
+    },
+    "index:H100:-:getdeploying_ondemand_median:-": {
+      "source": "getdeploying",
+      "model": "H100",
+      "variant": null,
+      "kind": "index",
+      "pricingModel": "getdeploying_ondemand_median",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "GetDeploying H100 On-Demand Provider Median (via TechBag)",
+      "sourceUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100"
+    },
+    "index:H100:-:getdeploying_reserved_1y_median:-": {
+      "source": "getdeploying",
+      "model": "H100",
+      "variant": null,
+      "kind": "index",
+      "pricingModel": "getdeploying_reserved_1y_median",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "GetDeploying H100 1-Year Reserved Provider Median (via TechBag)",
+      "sourceUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100"
+    }
+  },
+  "rows": [
+    [
+      "2024-07-29",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-08-26",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-09-30",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-10-28",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.9,
+      null
+    ],
+    [
+      "2024-11-25",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.9,
+      null
+    ],
+    [
+      "2024-12-30",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.9,
+      null
+    ],
+    [
+      "2025-01-27",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.9,
+      null
+    ],
+    [
+      "2025-02-05",
+      "index:H100:-:silicon_neocloud:-",
+      1.86,
+      null
+    ],
+    [
+      "2025-02-24",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.9,
+      null
+    ],
+    [
+      "2025-03-31",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.9,
+      null
+    ],
+    [
+      "2025-04-28",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      4.9,
+      null
+    ],
+    [
+      "2025-04-28",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.9,
+      null
+    ],
+    [
+      "2025-05-26",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      3.95,
+      null
+    ],
+    [
+      "2025-05-26",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.9,
+      null
+    ],
+    [
+      "2025-05-27",
+      "index:H100:-:silicon_neocloud:-",
+      2.37,
+      null
+    ],
+    [
+      "2025-06-30",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      3.95,
+      null
+    ],
+    [
+      "2025-06-30",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.47,
+      null
+    ],
+    [
+      "2025-07-28",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      2.89,
+      null
+    ],
+    [
+      "2025-07-28",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.47,
+      null
+    ],
+    [
+      "2025-08-25",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      2.89,
+      null
+    ],
+    [
+      "2025-08-25",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.47,
+      null
+    ],
+    [
+      "2025-09-29",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      2.89,
+      null
+    ],
+    [
+      "2025-09-29",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      0.99,
+      null
+    ],
+    [
+      "2025-10-27",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      2.89,
+      null
+    ],
+    [
+      "2025-10-27",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      0.99,
+      null
+    ],
+    [
+      "2025-10-27",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      2.98,
+      null
+    ],
+    [
+      "2025-10-27",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      3.06,
+      null
+    ],
+    [
+      "2025-11-24",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      2.89,
+      null
+    ],
+    [
+      "2025-11-24",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      0.99,
+      null
+    ],
+    [
+      "2025-11-24",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      2.89,
+      null
+    ],
+    [
+      "2025-11-24",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      3.08,
+      null
+    ],
+    [
+      "2025-11-28",
+      "index:B200:-:silicon:-",
+      4.59,
+      null
+    ],
+    [
+      "2025-11-28",
+      "index:H100:-:silicon_neocloud:-",
+      1.96,
+      null
+    ],
+    [
+      "2025-12-29",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      2.89,
+      null
+    ],
+    [
+      "2025-12-29",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      0.99,
+      null
+    ],
+    [
+      "2025-12-29",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      2.73,
+      null
+    ],
+    [
+      "2025-12-29",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      3.08,
+      null
+    ],
+    [
+      "2026-01-26",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      2.89,
+      null
+    ],
+    [
+      "2026-01-26",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      0.99,
+      null
+    ],
+    [
+      "2026-01-26",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      2.89,
+      null
+    ],
+    [
+      "2026-01-26",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-01-31",
+      "index:B200:-:silicon:-",
+      4.43,
+      null
+    ],
+    [
+      "2026-02-23",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      2.25,
+      null
+    ],
+    [
+      "2026-02-23",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.38,
+      null
+    ],
+    [
+      "2026-02-23",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      2.53,
+      null
+    ],
+    [
+      "2026-02-23",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      2.64,
+      null
+    ],
+    [
+      "2026-02-28",
+      "index:B200:-:silicon:-",
+      4.43,
+      null
+    ],
+    [
+      "2026-03-30",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      2.25,
+      null
+    ],
+    [
+      "2026-03-30",
+      "index:B200:-:silicon:-",
+      5.48,
+      null
+    ],
+    [
+      "2026-03-30",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.38,
+      null
+    ],
+    [
+      "2026-03-30",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      2.5,
+      null
+    ],
+    [
+      "2026-03-30",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      2.54,
+      null
+    ],
+    [
+      "2026-03-30",
+      "index:H100:-:silicon_hyperscaler:-",
+      7.44,
+      null
+    ],
+    [
+      "2026-04-27",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      3.75,
+      null
+    ],
+    [
+      "2026-04-27",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.38,
+      null
+    ],
+    [
+      "2026-04-27",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      2.5,
+      null
+    ],
+    [
+      "2026-04-27",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      2.58,
+      null
+    ],
+    [
+      "2026-04-30",
+      "index:H100:-:silicon_hyperscaler:-",
+      7.51,
+      null
+    ],
+    [
+      "2026-05-25",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      3.75,
+      null
+    ],
+    [
+      "2026-05-25",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.38,
+      null
+    ],
+    [
+      "2026-05-25",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      2.8,
+      null
+    ],
+    [
+      "2026-05-25",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      2.8,
+      null
+    ],
+    [
+      "2026-05-29",
+      "index:B200:-:silicon:-",
+      5.41,
+      null
+    ],
+    [
+      "2026-05-31",
+      "index:H100:-:silicon_hyperscaler:-",
+      7.46,
+      null
+    ],
+    [
+      "2026-06-29",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      3.75,
+      null
+    ],
+    [
+      "2026-06-29",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.38,
+      null
+    ],
+    [
+      "2026-06-29",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      2.87,
+      null
+    ],
+    [
+      "2026-06-29",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      2.71,
+      null
+    ],
+    [
+      "2026-06-30",
+      "index:B200:-:silicon:-",
+      5.36,
+      null
+    ],
+    [
+      "2026-06-30",
+      "index:H100:-:silicon_hyperscaler:-",
+      7.26,
+      null
+    ],
+    [
+      "2026-06-30",
+      "index:H100:-:silicon_neocloud:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-07-27",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      3.75,
+      null
+    ],
+    [
+      "2026-07-27",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.76,
+      null
+    ],
+    [
+      "2026-07-27",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      3.11,
+      null
+    ],
+    [
+      "2026-07-27",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      3.02,
+      null
+    ],
+    [
+      "2026-07-31",
+      "index:B200:-:ornn:-",
+      6.41,
+      null
+    ],
+    [
+      "2026-07-31",
+      "index:H100:-:ornn:-",
+      2.76,
+      null
+    ],
+    [
+      "2026-08-31",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      3.75,
+      null
+    ],
+    [
+      "2026-08-31",
+      "index:B200:-:ornn:-",
+      6.07,
+      null
+    ],
+    [
+      "2026-08-31",
+      "index:B200:-:silicon:-",
+      5.62,
+      null
+    ],
+    [
+      "2026-08-31",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.74,
+      null
+    ],
+    [
+      "2026-08-31",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      3.14,
+      null
+    ],
+    [
+      "2026-08-31",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      3.15,
+      null
+    ],
+    [
+      "2026-08-31",
+      "index:H100:-:ornn:-",
+      2.97,
+      null
+    ],
+    [
+      "2026-09-07",
+      "index:H100:-:silicon_neocloud:-",
+      2.63,
+      null
+    ],
+    [
+      "2026-09-28",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      3.75,
+      null
+    ],
+    [
+      "2026-09-28",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.69,
+      null
+    ],
+    [
+      "2026-09-28",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      3.32,
+      null
+    ],
+    [
+      "2026-09-28",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      3.26,
+      null
+    ],
+    [
+      "2026-09-30",
+      "index:B200:-:ornn:-",
+      8.09,
+      null
+    ],
+    [
+      "2026-09-30",
+      "index:H100:-:ornn:-",
+      2.71,
+      null
+    ],
+    [
+      "2026-09-30",
+      "index:H100:-:silicon_hyperscaler:-",
+      7.2,
+      null
+    ],
+    [
+      "2026-10-26",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      3.75,
+      null
+    ],
+    [
+      "2026-10-26",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.6,
+      null
+    ],
+    [
+      "2026-10-26",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      3.85,
+      null
+    ],
+    [
+      "2026-10-26",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      3.21,
+      null
+    ],
+    [
+      "2026-10-31",
+      "index:H100:-:ornn:-",
+      3,
+      null
+    ],
+    [
+      "2026-11-16",
+      "index:B200:-:aimultiple_ondemand_min:-",
+      4.11,
+      null
+    ],
+    [
+      "2026-11-16",
+      "index:H100:-:aimultiple_ondemand_min:-",
+      1.8,
+      null
+    ],
+    [
+      "2026-11-16",
+      "index:H100:-:getdeploying_ondemand_median:-",
+      4.06,
+      null
+    ],
+    [
+      "2026-11-16",
+      "index:H100:-:getdeploying_reserved_1y_median:-",
+      3.3,
+      null
+    ],
+    [
+      "2026-11-30",
+      "index:B200:-:ornn:-",
+      9.25,
+      null
+    ],
+    [
+      "2026-11-30",
+      "index:B200:-:silicon:-",
+      7.21,
+      null
+    ],
+    [
+      "2026-11-30",
+      "index:H100:-:ornn:-",
+      3.13,
+      null
+    ],
+    [
+      "2026-11-30",
+      "index:H100:-:silicon_neocloud:-",
+      3.04,
+      null
+    ],
+    [
+      "2026-12-05",
+      "index:B200:-:ornn:-",
+      8.63,
+      null
+    ],
+    [
+      "2026-12-06",
+      "index:B200:-:silicon:-",
+      7.65,
+      null
+    ],
+    [
+      "2026-12-06",
+      "index:H100:-:ornn:-",
+      2.85,
+      null
+    ],
+    [
+      "2026-12-06",
+      "index:H100:-:silicon_neocloud:-",
+      3.19,
+      null
+    ]
+  ],
+  "snapshots": [
+    {
+      "date": "2024-07-29",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2024-07-01| 2.49| 2024-07-29| lambda-labs| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2024-08-26",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2024-08-01| 2.49| 2024-08-26| lambda-labs| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2024-09-30",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2024-09-01| 2.49| 2024-09-30| lambda-labs| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2024-10-28",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2024-10-01| 1.9| 2024-10-28| hyperstack| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2024-11-25",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2024-11-01| 1.9| 2024-11-25| hyperstack| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2024-12-30",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2024-12-01| 1.9| 2024-12-30| hyperstack| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-01-27",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-01-01| 1.9| 2025-01-27| hyperstack| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-02-05",
+      "id": "index:H100:-:silicon_neocloud:-",
+      "archiveUrl": "https://www.silicondata.com/blog/hopper-ampere-gpu-rents-coreweave-repricing",
+      "raw": "H100 · Q3 2025 average | $2.07 | 2025 low $1.86 (Feb 5)."
+    },
+    {
+      "date": "2025-02-24",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-02-01| 1.9| 2025-02-24| hyperstack| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-03-31",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-03-01| 1.9| 2025-03-31| hyperstack| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-04-28",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2025-04-01| 4.9| 2025-04-28| sesterce| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-04-28",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-04-01| 1.9| 2025-04-28| hyperstack| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-05-26",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2025-05-01| 3.95| 2025-05-26| greenai-cloud| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-05-26",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-05-01| 1.9| 2025-05-26| hyperstack| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-05-27",
+      "id": "index:H100:-:silicon_neocloud:-",
+      "archiveUrl": "https://rillor.com/insights/h100-rental-price-history-2023-to-2026/report",
+      "raw": "IEEE Spectrum's report on Silicon Data's daily index, published on 28 May 2025, gave an average hourly H100 rental price of $2.37 on 27 May."
+    },
+    {
+      "date": "2025-06-30",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2025-06-01| 3.95| 2025-06-30| greenai-cloud| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-06-30",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-06-01| 1.47| 2025-06-30| thunder-compute| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-07-28",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2025-07-01| 2.89| 2025-07-28| vultr| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-07-28",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-07-01| 1.47| 2025-07-28| thunder-compute| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-08-25",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2025-08-01| 2.89| 2025-08-25| vultr| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-08-25",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-08-01| 1.47| 2025-08-25| thunder-compute| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-09-29",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2025-09-01| 2.89| 2025-09-29| vultr| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-09-29",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-09-01| 0.99| 2025-09-29| salad| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-10-27",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2025-10-01| 2.89| 2025-10-27| vultr| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-10-27",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-10-01| 0.99| 2025-10-27| salad| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-10-27",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 27 Oct 25| 2.98| 3.06| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2025-10-27",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 27 Oct 25| 2.98| 3.06| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2025-11-24",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2025-11-01| 2.89| 2025-11-24| vultr| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-11-24",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-11-01| 0.99| 2025-11-24| salad| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-11-24",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 24 Nov 25| 2.89| 3.08| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2025-11-24",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 24 Nov 25| 2.89| 3.08| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2025-11-28",
+      "id": "index:B200:-:silicon:-",
+      "archiveUrl": "https://www.silicondata.com/blog/gpu-rents-outrun-forward-curve-h100-b200",
+      "raw": "B200 rental index, Nov 29 2026 $7.21 +57% from $4.59 on Nov 28 2025."
+    },
+    {
+      "date": "2025-11-28",
+      "id": "index:H100:-:silicon_neocloud:-",
+      "archiveUrl": "https://www.silicondata.com/blog/gpu-rents-outrun-forward-curve-h100-b200",
+      "raw": "H100 rental index, Nov 29 2026 $3.08 +57% from $1.96 on Nov 28 2025."
+    },
+    {
+      "date": "2025-12-29",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2025-12-01| 2.89| 2025-12-29| vultr| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-12-29",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2025-12-01| 0.99| 2025-12-29| salad| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2025-12-29",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 29 Dec 25| 2.73| 3.08| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2025-12-29",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 29 Dec 25| 2.73| 3.08| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-01-26",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-01-01| 2.89| 2026-01-26| vultr| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-01-26",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-01-01| 0.99| 2026-01-26| salad| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-01-26",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 26 Jan 26| 2.89| 2.69| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-01-26",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 26 Jan 26| 2.89| 2.69| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-01-31",
+      "id": "index:B200:-:silicon:-",
+      "archiveUrl": "https://www.silicondata.com/blog/b200-rental-price-march-2026-update",
+      "raw": "| Jan| 4.40| 4.43| 4.29| 4.47| +0.03 (+0.7%)| (columns: Month, Start, End, Low, High, Change)."
+    },
+    {
+      "date": "2026-02-23",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-02-01| 2.25| 2026-02-23| packet-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-02-23",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-02-01| 1.38| 2026-02-23| thunder-compute| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-02-23",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 23 Feb 26| 2.53| 2.64| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-02-23",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 23 Feb 26| 2.53| 2.64| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-02-28",
+      "id": "index:B200:-:silicon:-",
+      "archiveUrl": "https://www.silicondata.com/blog/b200-rental-price-march-2026-update",
+      "raw": "| Feb| 4.48| 4.43| 4.41| 4.71| -0.05 (-1.2%)| (columns: Month, Start, End, Low, High, Change)."
+    },
+    {
+      "date": "2026-03-30",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-03-01| 2.25| 2026-03-30| packet-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-03-30",
+      "id": "index:B200:-:silicon:-",
+      "archiveUrl": "https://www.silicondata.com/blog/b200-rental-price-march-2026-update",
+      "raw": "As of March 30, 2026, the SDB200RT index stood at an index value of 5.48 in the supplied daily series."
+    },
+    {
+      "date": "2026-03-30",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-03-01| 1.38| 2026-03-30| thunder-compute| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-03-30",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 30 Mar 26| 2.5| 2.54| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-03-30",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 30 Mar 26| 2.5| 2.54| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-03-30",
+      "id": "index:H100:-:silicon_hyperscaler:-",
+      "archiveUrl": "https://www.silicondata.com/blog/h100-hyperscaler-index-april-2026",
+      "raw": "By March 30 the index was back to $7.44, within $0.03 of where it started the month."
+    },
+    {
+      "date": "2026-04-27",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-04-01| 3.75| 2026-04-27| packet-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-04-27",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-04-01| 1.38| 2026-04-27| thunder-compute| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-04-27",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 27 Apr 26| 2.5| 2.58| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-04-27",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 27 Apr 26| 2.5| 2.58| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-04-30",
+      "id": "index:H100:-:silicon_hyperscaler:-",
+      "archiveUrl": "https://www.silicondata.com/blog/h100-index-may-2026-two-tiers-two-regimes",
+      "raw": "The Hyperscaler index opened April at $7.44, drifted to $7.51 by month-end."
+    },
+    {
+      "date": "2026-05-25",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-05-01| 3.75| 2026-05-25| packet-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-05-25",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-05-01| 1.38| 2026-05-25| thunder-compute| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-05-25",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 25 May 26| 2.8| 2.8| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-05-25",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 25 May 26| 2.8| 2.8| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-05-29",
+      "id": "index:B200:-:silicon:-",
+      "archiveUrl": "https://www.silicondata.com/blog/gpu-rental-curves-credit-squeeze-b200-h100",
+      "raw": "| B200 spot (index)| 5.41| 6.94| +28.2%| (columns: Term rate, May 29, Nov 24, Change)."
+    },
+    {
+      "date": "2026-05-31",
+      "id": "index:H100:-:silicon_hyperscaler:-",
+      "archiveUrl": "https://www.silicondata.com/blog/h100-index-may-2026-two-tiers-two-regimes",
+      "raw": "The Hyperscaler index opened May at $7.55, and closed the period at $7.46; the chart covers April 1–May 31, 2026."
+    },
+    {
+      "date": "2026-06-29",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-06-01| 3.75| 2026-06-29| packet-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-06-29",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-06-01| 1.38| 2026-06-29| thunder-compute| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-06-29",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 29 Jun 26| 2.87| 2.71| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-06-29",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 29 Jun 26| 2.87| 2.71| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-06-30",
+      "id": "index:B200:-:silicon:-",
+      "archiveUrl": "https://www.silicondata.com/blog/b200-rental-price-august-2026-update",
+      "raw": "| Jun| 5.42| 5.36| 5.26| 5.45| -1.1%| (columns: Month, Start, End, Low, High, Change)."
+    },
+    {
+      "date": "2026-06-30",
+      "id": "index:H100:-:silicon_hyperscaler:-",
+      "archiveUrl": "https://www.silicondata.com/blog/hopper-ampere-gpu-rents-coreweave-repricing",
+      "raw": "| H100 · HS| $7.45| $7.21| −3.1%| $7.26| $7.20| −0.8%| (columns: Q2 avg, Q3 avg, Change, Jun 30, Sep 30, Change)."
+    },
+    {
+      "date": "2026-06-30",
+      "id": "index:H100:-:silicon_neocloud:-",
+      "archiveUrl": "https://www.silicondata.com/blog/hopper-ampere-gpu-rents-coreweave-repricing",
+      "raw": "| H100 · Neo| $2.62| $2.69| +2.4%| $2.59| $2.75| +6.2%| (columns: Q2 avg, Q3 avg, Change, Jun 30, Sep 30, Change)."
+    },
+    {
+      "date": "2026-07-27",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-07-01| 3.75| 2026-07-27| packet-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-07-27",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-07-01| 1.76| 2026-07-27| gpu-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-07-27",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 27 Jul 26| 3.11| 3.02| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-07-27",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 27 Jul 26| 3.11| 3.02| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-07-31",
+      "id": "index:B200:-:ornn:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 31 Jul| 6.41| 5.62| 2.76| (columns: B200, H200, H100)."
+    },
+    {
+      "date": "2026-07-31",
+      "id": "index:H100:-:ornn:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 31 Jul| 6.41| 5.62| 2.76| (columns: B200, H200, H100)."
+    },
+    {
+      "date": "2026-08-31",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-08-01| 3.75| 2026-08-31| packet-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-08-31",
+      "id": "index:B200:-:ornn:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 31 Aug| 6.07| 4.42| 2.97| (columns: B200, H200, H100)."
+    },
+    {
+      "date": "2026-08-31",
+      "id": "index:B200:-:silicon:-",
+      "archiveUrl": "https://www.silicondata.com/blog/b200-rental-price-august-2026-update",
+      "raw": "| Aug| 5.67| 5.62| 5.58| 5.69| -0.9%| (columns: Month, Start, End, Low, High, Change)."
+    },
+    {
+      "date": "2026-08-31",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-08-01| 1.74| 2026-08-31| gpu-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-08-31",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 31 Aug 26| 3.14| 3.15| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-08-31",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 31 Aug 26| 3.14| 3.15| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-08-31",
+      "id": "index:H100:-:ornn:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 31 Aug| 6.07| 4.42| 2.97| (columns: B200, H200, H100)."
+    },
+    {
+      "date": "2026-09-07",
+      "id": "index:H100:-:silicon_neocloud:-",
+      "archiveUrl": "https://www.silicondata.com/blog/b200-rental-price-august-2026-update",
+      "raw": "On September 7 the portal showed B200 at 5.69 against H200 at 3.29 and H100 at 2.63."
+    },
+    {
+      "date": "2026-09-28",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-09-01| 3.75| 2026-09-28| packet-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-09-28",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-09-01| 1.69| 2026-09-28| lium| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-09-28",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 28 Sep 26| 3.32| 3.26| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-09-28",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 28 Sep 26| 3.32| 3.26| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-09-30",
+      "id": "index:B200:-:ornn:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 30 Sep| 8.09| 5.58| 2.71| (columns: B200, H200, H100)."
+    },
+    {
+      "date": "2026-09-30",
+      "id": "index:H100:-:ornn:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 30 Sep| 8.09| 5.58| 2.71| (columns: B200, H200, H100)."
+    },
+    {
+      "date": "2026-09-30",
+      "id": "index:H100:-:silicon_hyperscaler:-",
+      "archiveUrl": "https://www.silicondata.com/blog/hopper-ampere-gpu-rents-coreweave-repricing",
+      "raw": "| H100 · HS| $7.45| $7.21| −3.1%| $7.26| $7.20| −0.8%| (columns: Q2 avg, Q3 avg, Change, Jun 30, Sep 30, Change)."
+    },
+    {
+      "date": "2026-10-26",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-10-01| 3.75| 2026-10-26| packet-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-10-26",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-10-01| 1.6| 2026-10-26| lium| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-10-26",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 26 Oct 26| 3.85| 3.21| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-10-26",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 26 Oct 26| 3.85| 3.21| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-10-31",
+      "id": "index:H100:-:ornn:-",
+      "archiveUrl": "https://data.ornn.com/markets/h100-sxm",
+      "raw": "| October 2026| $3.00| +11.5%| $2.94| $2.46 – $3.33| (OCPI-H100 by month; Month-end)."
+    },
+    {
+      "date": "2026-11-16",
+      "id": "index:B200:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| B200| 2026-11-01| 4.11| 2026-11-16| beam| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-11-16",
+      "id": "index:H100:-:aimultiple_ondemand_min:-",
+      "archiveUrl": "https://aimultiple.com/gpu-index",
+      "raw": "| H100| 2026-11-01| 1.8| 2026-11-16| hyper-ai| (Price trends by GPU model; columns: Name, Month, USD per GPU-hour, Observed date, Provider)."
+    },
+    {
+      "date": "2026-11-16",
+      "id": "index:H100:-:getdeploying_ondemand_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 16 Nov 26| 4.06| 3.3| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-11-16",
+      "id": "index:H100:-:getdeploying_reserved_1y_median:-",
+      "archiveUrl": "https://www.thetechbag.com/blog/gpu-rental-prices-turn-up-b200-h100",
+      "raw": "| 16 Nov 26| 4.06| 3.3| (TechBag transcription of GetDeploying weekly medians; columns: On-demand, Reserved 1 yr)."
+    },
+    {
+      "date": "2026-11-30",
+      "id": "index:B200:-:ornn:-",
+      "archiveUrl": "https://data.ornn.com/markets/b200",
+      "raw": "| Nov 30| $9.25| -2.5%| (OCPI-B200 recent settled values)."
+    },
+    {
+      "date": "2026-11-30",
+      "id": "index:B200:-:silicon:-",
+      "archiveUrl": "https://www.silicondata.com/products/silicon-index/b200",
+      "raw": "| Nov 30, 2026| 7.21| (B200 rental price trend daily readings, USD/hr)."
+    },
+    {
+      "date": "2026-11-30",
+      "id": "index:H100:-:ornn:-",
+      "archiveUrl": "https://data.ornn.com/markets/h100-sxm",
+      "raw": "| Nov 30| $3.13| -2.2%| (OCPI-H100 recent settled values)."
+    },
+    {
+      "date": "2026-11-30",
+      "id": "index:H100:-:silicon_neocloud:-",
+      "archiveUrl": "https://www.silicondata.com/products/silicon-index/h100",
+      "raw": "| Nov 30, 2026| 3.04| (H100 Neo-Cloud Index daily readings, USD/hr)."
+    },
+    {
+      "date": "2026-12-05",
+      "id": "index:B200:-:ornn:-",
+      "archiveUrl": "https://data.ornn.com/markets/b200",
+      "raw": "The B200 price per hour is $8.63 on the OCPI-B200 settle of December 5, 2026."
+    },
+    {
+      "date": "2026-12-06",
+      "id": "index:B200:-:silicon:-",
+      "archiveUrl": "https://www.silicondata.com/products/silicon-index/b200",
+      "raw": "| Dec 6, 2026| 7.65| (B200 rental price trend daily readings, USD/hr)."
+    },
+    {
+      "date": "2026-12-06",
+      "id": "index:H100:-:ornn:-",
+      "archiveUrl": "https://data.ornn.com/markets/h100-sxm",
+      "raw": "The H100 price per hour is $2.85 on the OCPI-H100 settle of December 6, 2026."
+    },
+    {
+      "date": "2026-12-06",
+      "id": "index:H100:-:silicon_neocloud:-",
+      "archiveUrl": "https://www.silicondata.com/products/silicon-index/h100",
+      "raw": "| Dec 6, 2026| 3.19| (H100 Neo-Cloud Index daily readings, USD/hr)."
+    }
+  ]
+}

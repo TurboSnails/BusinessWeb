@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { readDatasetPayload } from './lib/dataset-envelope.mjs'
 import { writeDatasetFile } from './lib/dataset-specs.mjs'
 import {
-  appendHistory, loadAwsHistoryRows, loadIndexSeries, mergeLatest, shouldSkip,
+  appendHistory, loadAwsHistoryRows, loadBackfill, loadIndexSeries, mergeLatest, shouldSkip,
 } from './lib/gpu-rent/history.mjs'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -24,6 +24,7 @@ const SOURCE_SPECS = [
   { id: 'aws', path: './lib/gpu-rent/sources/aws.mjs', optional: true },
   { id: 'gcp', path: './lib/gpu-rent/sources/gcp.mjs', optional: true },
   { id: 'gcp-tpu', path: './lib/gpu-rent/sources/gcp-tpu.mjs', optional: true },
+  { id: 'semianalysis', path: './lib/gpu-rent/sources/semianalysis.mjs', optional: false },
 ]
 
 export async function loadSources(specs = SOURCE_SPECS, importer = (p) => import(p)) {
@@ -70,10 +71,13 @@ export async function runCollect(modules, { previous, force = false, now = new D
 export function buildOutputs({ previousLatest, previousHistory, results, now = new Date() }) {
   const { allPoints, latest: indexLatest } = loadIndexSeries(undefined, { now })
   const latest = mergeLatest({ previous: previousLatest, results, indexLatest, now })
+  // 带全量日线的源（SemiAnalysis）把 historyRows 一并交上来，和 AWS 回补一样并进 history
+  const sourceRows = results.flatMap(({ result }) => (result?.status === 'ok' && Array.isArray(result.historyRows) ? result.historyRows : []))
   const history = appendHistory(previousHistory, {
     liveSeries: latest.series,
     indexAllPoints: allPoints,
-    awsRows: loadAwsHistoryRows(),
+    awsRows: [...loadAwsHistoryRows(), ...sourceRows],
+    backfill: loadBackfill(),
     now,
   })
   return { latest, history }
@@ -83,6 +87,22 @@ async function main(argv = process.argv.slice(2)) {
   const force = argv.includes('--all')
   const dry = argv.includes('--dry-run')
   const now = new Date()
+
+  // --history-only：不抓任何源，只把回补文件（data-raw/gpu-rent/backfill/*.json）、AWS 回补和手工指数并进 history
+  if (argv.includes('--history-only')) {
+    const previousHistory = readDatasetPayload(HISTORY, null)
+    const { allPoints } = loadIndexSeries(undefined, { now })
+    const backfill = loadBackfill()
+    const history = appendHistory(previousHistory, { indexAllPoints: allPoints, awsRows: loadAwsHistoryRows(), backfill, now })
+    for (const f of backfill.files) console.log(`[gpu-rent] 回补 ${f.name}: series=${f.series} rows=${f.rows}`)
+    if (dry) {
+      console.log(JSON.stringify({ historyRows: history.rows.length }, null, 2))
+      return { history, wrote: false }
+    }
+    const wroteHistory = writeDatasetFile(HISTORY, history)
+    console.log(`[gpu-rent] history ${wroteHistory ? '已写' : '无实质变化'}；rows=${history.rows.length}`)
+    return { history, wrote: wroteHistory }
+  }
 
   const modules = await loadSources()
   if (!modules.length) throw new Error('没有任何可用源模块')

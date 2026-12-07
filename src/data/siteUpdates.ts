@@ -10,6 +10,13 @@ export interface SiteUpdate {
 // 使用中文描述结果和使用方式，不从 Git 提交、构建或日常数据刷新自动生成。
 export const SITE_UPDATES: readonly SiteUpdate[] = [
   {
+    id: 'ai-gpu-rent-history-2026-12-07',
+    date: '2026-12-07',
+    title: 'GPU 租价补上三年历史：每天一个数的市场指数，加各家定价页的月度存档',
+    description: '原来走势图每家只有一个点。现在接入 SemiAnalysis GPU 指数的每日读数（H100 从 2023 年 10 月、B200 从 2025 年 6 月起，每天自动更新），并从网页存档里读出 RunPod、Lambda、CoreWeave、Nebius、Together 过去两三年每个月挂的价，能和今天的实时价接上的连成一条线。图上方一句话讲长期：H100 综合租价 2023 年 10 月每小时 8.75 美元，现在 3.53 美元，便宜了六成，但近半年又涨了 16%；B200 近半年涨了 52%。另补 Silicon Data、Ornn 等第三方指数的公开读数，以及一年合约价；型号卡上加「一年前约多少」。',
+    href: '/invest/ai-token-economics?tab=gpu',
+  },
+  {
     id: 'ai-gpu-rent-memory-2026-12-07',
     date: '2026-12-07',
     title: 'AI Token 页新增「GPU 租价」和「内存价格」两个页签，并补上台积电美国厂讲话',

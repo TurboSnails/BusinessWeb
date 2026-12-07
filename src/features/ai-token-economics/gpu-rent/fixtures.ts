@@ -34,6 +34,19 @@ const series = [
 const index = quote({ id: 'index:H100:-:semianalysis:-', source: 'index', kind: 'index', pricingModel: 'semianalysis',
   value: 2.10, variant: null, label: 'SemiAnalysis H100 综合指数', sourceUrl: 'https://newsletter.semianalysis.com/' })
 
+const archiveRunPod = {
+  ...series[1],
+  archive: { from: '2024-08-15', until: '2026-10-15', points: 5 },
+}
+const archiveVast = {
+  ...series[0],
+  id: 'vast-archive:H100:SXM:range_low:-',
+  source: 'vast-archive',
+  label: 'vast.ai H100 存档报价下限',
+  pricingModel: 'range_low',
+  archive: { from: '2025-09-15', until: '2025-11-15', points: 3 },
+}
+
 export const latestFixture: Latest = {
   schemaVersion: 1, asOf: '2026-12-07', generatedAt: '2026-12-07T12:00:00Z', series,
   sources: {
@@ -54,8 +67,13 @@ const recent: HistoryRow[] = Array.from({ length: 37 }, (_, offset) => {
 
 export const historyFixture: History = {
   schemaVersion: 1,
-  series: Object.fromEntries([...series, index].map(item => [item.id, item])),
+  series: Object.fromEntries([...series, index, archiveRunPod, archiveVast].map(item => [item.id, item])),
   rows: [
+    ['2024-08-15', archiveRunPod.id, 3.29, null], ['2024-09-15', archiveRunPod.id, 3.19, null],
+    ['2025-12-15', archiveRunPod.id, 2.90, null], ['2026-06-15', archiveRunPod.id, 2.69, null],
+    ['2026-10-15', archiveRunPod.id, 2.99, null],
+    ['2025-09-15', archiveVast.id, 1.90, null], ['2025-10-15', archiveVast.id, 1.73, null],
+    ['2025-11-15', archiveVast.id, 1.80, null],
     ['2023-04-01', index.id, 6.90, null], ['2024-01-01', index.id, 5.10, null],
     ['2024-10-01', index.id, 3.80, null], ['2025-06-01', index.id, 2.20, null],
     ['2026-01-01', index.id, 1.90, null], ['2026-10-01', index.id, 2.10, null],

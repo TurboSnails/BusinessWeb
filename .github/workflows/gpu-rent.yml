@@ -1,6 +1,6 @@
 name: Update GPU rent prices
 
-# GPU 租价：市场现货（vast）、新兴云（RunPod / Shadeform / Nebius）、大型云（AWS / Azure / OCI / GCP）与 Google TPU。
+# GPU 租价：市场现货（vast）、新兴云（RunPod / Shadeform / Nebius）、大型云（AWS / Azure / OCI / GCP）、Google TPU 与 SemiAnalysis 每日指数。
 # 写出 public/data/gpu-rent/{latest,history}.json；内容无实质变化（仅时间戳）则不提交。
 # cron：每 6 小时的 :17（UTC）；市场源 cadence 6h、官方标价 24h，脚本内按源跳过。
 on:
@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: '忽略各源的抓取间隔，9 个源全部重抓'
+        description: '忽略各源的抓取间隔，全部源重抓'
         type: boolean
         default: false
 

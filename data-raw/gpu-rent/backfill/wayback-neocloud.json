@@ -1,0 +1,3616 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T12:19:02.876Z",
+  "method": "Internet Archive CDX 月度快照；Lambda/CoreWeave/Nebius/Together 标价页解析为单卡 $/GPU-hour（CoreWeave 整机价÷卡数；Nebius 复用 eu-north1 实时 id）",
+  "series": {
+    "lambda:A100:-:on_demand:-": {
+      "source": "lambda",
+      "model": "A100",
+      "variant": null,
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Lambda A100 按需",
+      "sourceUrl": "https://lambda.ai/service/gpu-cloud"
+    },
+    "lambda:H100:PCIe:on_demand:-": {
+      "source": "lambda",
+      "model": "H100",
+      "variant": "PCIe",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Lambda H100 PCIe 按需",
+      "sourceUrl": "https://lambda.ai/service/gpu-cloud"
+    },
+    "lambda:H100:SXM:on_demand:-": {
+      "source": "lambda",
+      "model": "H100",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Lambda H100 SXM 按需",
+      "sourceUrl": "https://lambda.ai/service/gpu-cloud"
+    },
+    "lambda:A100:SXM:on_demand:-": {
+      "source": "lambda",
+      "model": "A100",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Lambda A100 SXM 按需",
+      "sourceUrl": "https://lambda.ai/service/gpu-cloud"
+    },
+    "lambda:A100:PCIe:on_demand:-": {
+      "source": "lambda",
+      "model": "A100",
+      "variant": "PCIe",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Lambda A100 PCIe 按需",
+      "sourceUrl": "https://lambda.ai/service/gpu-cloud"
+    },
+    "together:A100:PCIe:on_demand:-": {
+      "source": "together",
+      "model": "A100",
+      "variant": "PCIe",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Together A100 PCIe Clusters 起价",
+      "sourceUrl": "https://www.together.ai/pricing"
+    },
+    "together:A100:SXM:on_demand:-": {
+      "source": "together",
+      "model": "A100",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Together A100 SXM Clusters 起价",
+      "sourceUrl": "https://www.together.ai/pricing"
+    },
+    "together:H100:-:on_demand:-": {
+      "source": "together",
+      "model": "H100",
+      "variant": null,
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Together H100 Clusters 起价",
+      "sourceUrl": "https://www.together.ai/pricing"
+    },
+    "together:H200:-:on_demand:-": {
+      "source": "together",
+      "model": "H200",
+      "variant": null,
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Together H200 Clusters 起价",
+      "sourceUrl": "https://www.together.ai/pricing"
+    },
+    "nebius:H200:SXM:on_demand:eu-north1": {
+      "source": "nebius",
+      "model": "H200",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": "eu-north1",
+      "unit": "gpu_hour",
+      "label": "Nebius H200 SXM 按需",
+      "sourceUrl": "https://nebius.com/prices"
+    },
+    "nebius:H100:SXM:on_demand:eu-north1": {
+      "source": "nebius",
+      "model": "H100",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": "eu-north1",
+      "unit": "gpu_hour",
+      "label": "Nebius H100 SXM 按需",
+      "sourceUrl": "https://nebius.com/prices"
+    },
+    "coreweave:H100:SXM:on_demand:-": {
+      "source": "coreweave",
+      "model": "H100",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "CoreWeave H100 SXM 按需",
+      "sourceUrl": "https://www.coreweave.com/pricing"
+    },
+    "coreweave:H200:SXM:on_demand:-": {
+      "source": "coreweave",
+      "model": "H200",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "CoreWeave H200 SXM 按需",
+      "sourceUrl": "https://www.coreweave.com/pricing"
+    },
+    "together:A100:-:on_demand:-": {
+      "source": "together",
+      "model": "A100",
+      "variant": null,
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Together A100 Clusters 起价",
+      "sourceUrl": "https://www.together.ai/pricing"
+    },
+    "coreweave:A100:-:on_demand:-": {
+      "source": "coreweave",
+      "model": "A100",
+      "variant": null,
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "CoreWeave A100 按需",
+      "sourceUrl": "https://www.coreweave.com/pricing"
+    },
+    "coreweave:B200:SXM:on_demand:-": {
+      "source": "coreweave",
+      "model": "B200",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "CoreWeave B200 SXM 按需",
+      "sourceUrl": "https://www.coreweave.com/pricing"
+    },
+    "nebius:B200:SXM:on_demand:eu-north1": {
+      "source": "nebius",
+      "model": "B200",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": "eu-north1",
+      "unit": "gpu_hour",
+      "label": "Nebius B200 SXM 按需",
+      "sourceUrl": "https://nebius.com/prices"
+    },
+    "lambda:B200:SXM:on_demand:-": {
+      "source": "lambda",
+      "model": "B200",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "Lambda B200 SXM 按需",
+      "sourceUrl": "https://lambda.ai/service/gpu-cloud"
+    },
+    "nebius:B300:SXM:on_demand:eu-north1": {
+      "source": "nebius",
+      "model": "B300",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "on_demand",
+      "region": "eu-north1",
+      "unit": "gpu_hour",
+      "label": "Nebius B300 SXM 按需",
+      "sourceUrl": "https://nebius.com/prices"
+    }
+  },
+  "rows": [
+    [
+      "2022-07-01",
+      "lambda:A100:-:on_demand:-",
+      1.25,
+      null
+    ],
+    [
+      "2022-08-17",
+      "lambda:A100:-:on_demand:-",
+      1.25,
+      null
+    ],
+    [
+      "2022-09-07",
+      "lambda:A100:-:on_demand:-",
+      1.25,
+      null
+    ],
+    [
+      "2022-10-05",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2022-11-10",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2022-12-03",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-01-02",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-02-07",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-03-15",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-04-08",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-05-12",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-05-12",
+      "lambda:H100:PCIe:on_demand:-",
+      2.4,
+      null
+    ],
+    [
+      "2023-06-03",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-06-03",
+      "lambda:H100:PCIe:on_demand:-",
+      2.4,
+      null
+    ],
+    [
+      "2023-07-03",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-07-03",
+      "lambda:H100:PCIe:on_demand:-",
+      1.99,
+      null
+    ],
+    [
+      "2023-08-10",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-08-10",
+      "lambda:H100:PCIe:on_demand:-",
+      1.99,
+      null
+    ],
+    [
+      "2023-08-10",
+      "lambda:H100:SXM:on_demand:-",
+      2.59,
+      null
+    ],
+    [
+      "2023-09-09",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-09-09",
+      "lambda:H100:PCIe:on_demand:-",
+      1.99,
+      null
+    ],
+    [
+      "2023-09-09",
+      "lambda:H100:SXM:on_demand:-",
+      2.59,
+      null
+    ],
+    [
+      "2023-10-02",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-10-02",
+      "lambda:H100:PCIe:on_demand:-",
+      1.99,
+      null
+    ],
+    [
+      "2023-10-02",
+      "lambda:H100:SXM:on_demand:-",
+      2.59,
+      null
+    ],
+    [
+      "2023-11-02",
+      "lambda:A100:-:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-11-02",
+      "lambda:H100:PCIe:on_demand:-",
+      1.99,
+      null
+    ],
+    [
+      "2023-11-02",
+      "lambda:H100:SXM:on_demand:-",
+      2.59,
+      null
+    ],
+    [
+      "2023-12-03",
+      "lambda:A100:PCIe:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2023-12-03",
+      "lambda:A100:SXM:on_demand:-",
+      1.5,
+      null
+    ],
+    [
+      "2023-12-03",
+      "lambda:H100:PCIe:on_demand:-",
+      1.99,
+      null
+    ],
+    [
+      "2023-12-03",
+      "lambda:H100:SXM:on_demand:-",
+      2.59,
+      null
+    ],
+    [
+      "2024-01-01",
+      "lambda:A100:PCIe:on_demand:-",
+      1.1,
+      null
+    ],
+    [
+      "2024-01-01",
+      "lambda:A100:SXM:on_demand:-",
+      1.5,
+      null
+    ],
+    [
+      "2024-01-01",
+      "lambda:H100:PCIe:on_demand:-",
+      1.99,
+      null
+    ],
+    [
+      "2024-01-01",
+      "lambda:H100:SXM:on_demand:-",
+      2.59,
+      null
+    ],
+    [
+      "2024-02-26",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2024-02-26",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2024-02-26",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-02-26",
+      "lambda:H100:SXM:on_demand:-",
+      3.49,
+      null
+    ],
+    [
+      "2024-03-04",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2024-03-04",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2024-03-04",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-03-04",
+      "lambda:H100:SXM:on_demand:-",
+      3.49,
+      null
+    ],
+    [
+      "2024-04-01",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2024-04-01",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2024-04-01",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-04-01",
+      "lambda:H100:SXM:on_demand:-",
+      3.49,
+      null
+    ],
+    [
+      "2024-05-13",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2024-05-13",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2024-05-13",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-05-13",
+      "lambda:H100:SXM:on_demand:-",
+      3.49,
+      null
+    ],
+    [
+      "2024-07-11",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2024-07-11",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2024-07-11",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-07-11",
+      "lambda:H100:SXM:on_demand:-",
+      3.49,
+      null
+    ],
+    [
+      "2024-08-15",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2024-08-15",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2024-08-15",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-08-15",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-09-01",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2024-09-01",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2024-09-01",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-09-01",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-10-07",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2024-10-07",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2024-10-07",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-10-07",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-11-03",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2024-11-03",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2024-11-03",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-11-03",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-11-04",
+      "together:A100:PCIe:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2024-11-04",
+      "together:A100:SXM:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2024-11-04",
+      "together:H100:-:on_demand:-",
+      1.99,
+      null
+    ],
+    [
+      "2024-11-04",
+      "together:H200:-:on_demand:-",
+      2.2,
+      null
+    ],
+    [
+      "2024-11-15",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      2.95,
+      null
+    ],
+    [
+      "2024-11-15",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      3.5,
+      null
+    ],
+    [
+      "2024-12-04",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2024-12-04",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2024-12-04",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-12-04",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-12-06",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      2.95,
+      null
+    ],
+    [
+      "2024-12-06",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      3.5,
+      null
+    ],
+    [
+      "2024-12-09",
+      "together:A100:PCIe:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2024-12-09",
+      "together:A100:SXM:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2024-12-09",
+      "together:H100:-:on_demand:-",
+      1.75,
+      null
+    ],
+    [
+      "2024-12-09",
+      "together:H200:-:on_demand:-",
+      2.09,
+      null
+    ],
+    [
+      "2025-01-01",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-01-01",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-01-01",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-01-01",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-01-01",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-01-01",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-01-04",
+      "together:A100:PCIe:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2025-01-04",
+      "together:A100:SXM:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2025-01-04",
+      "together:H100:-:on_demand:-",
+      1.75,
+      null
+    ],
+    [
+      "2025-01-04",
+      "together:H200:-:on_demand:-",
+      2.09,
+      null
+    ],
+    [
+      "2025-01-15",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      2.95,
+      null
+    ],
+    [
+      "2025-01-15",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      3.5,
+      null
+    ],
+    [
+      "2025-02-02",
+      "together:A100:-:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2025-02-02",
+      "together:H100:-:on_demand:-",
+      1.75,
+      null
+    ],
+    [
+      "2025-02-02",
+      "together:H200:-:on_demand:-",
+      2.09,
+      null
+    ],
+    [
+      "2025-02-05",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-02-05",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-02-05",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-02-05",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-02-09",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-02-09",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-03-05",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-03-05",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-03-05",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      2.95,
+      null
+    ],
+    [
+      "2025-03-05",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      3.5,
+      null
+    ],
+    [
+      "2025-03-21",
+      "together:A100:-:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2025-03-21",
+      "together:H100:-:on_demand:-",
+      1.75,
+      null
+    ],
+    [
+      "2025-03-21",
+      "together:H200:-:on_demand:-",
+      2.09,
+      null
+    ],
+    [
+      "2025-03-28",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-03-28",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-03-28",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-03-28",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-04-01",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      2.95,
+      null
+    ],
+    [
+      "2025-04-01",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      3.5,
+      null
+    ],
+    [
+      "2025-04-07",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-04-07",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-04-07",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-04-07",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-04-08",
+      "together:A100:-:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2025-04-08",
+      "together:H100:-:on_demand:-",
+      1.75,
+      null
+    ],
+    [
+      "2025-04-08",
+      "together:H200:-:on_demand:-",
+      2.09,
+      null
+    ],
+    [
+      "2025-04-16",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-04-16",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-05-05",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-05-05",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-05-05",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-05-05",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-05-07",
+      "together:A100:-:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2025-05-07",
+      "together:H100:-:on_demand:-",
+      1.75,
+      null
+    ],
+    [
+      "2025-05-07",
+      "together:H200:-:on_demand:-",
+      2.09,
+      null
+    ],
+    [
+      "2025-05-11",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2025-05-11",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-05-11",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-05-23",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      2.95,
+      null
+    ],
+    [
+      "2025-05-23",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      3.5,
+      null
+    ],
+    [
+      "2025-06-06",
+      "together:A100:-:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2025-06-06",
+      "together:H100:-:on_demand:-",
+      1.75,
+      null
+    ],
+    [
+      "2025-06-06",
+      "together:H200:-:on_demand:-",
+      2.09,
+      null
+    ],
+    [
+      "2025-06-09",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2025-06-09",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2025-06-09",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-06-09",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-06-16",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-06-16",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-06-16",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-06-16",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-06-29",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      2.95,
+      null
+    ],
+    [
+      "2025-06-29",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      3.5,
+      null
+    ],
+    [
+      "2025-07-01",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-07-01",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-07-01",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-07-01",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-07-05",
+      "together:A100:-:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2025-07-05",
+      "together:H100:-:on_demand:-",
+      1.75,
+      null
+    ],
+    [
+      "2025-07-05",
+      "together:H200:-:on_demand:-",
+      2.09,
+      null
+    ],
+    [
+      "2025-07-18",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2025-07-18",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2025-07-18",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-07-18",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-07-25",
+      "nebius:B200:SXM:on_demand:eu-north1",
+      5.5,
+      null
+    ],
+    [
+      "2025-07-25",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      2.95,
+      null
+    ],
+    [
+      "2025-07-25",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      3.5,
+      null
+    ],
+    [
+      "2025-08-02",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-08-02",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-08-02",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-08-02",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-08-05",
+      "together:A100:-:on_demand:-",
+      1.3,
+      null
+    ],
+    [
+      "2025-08-05",
+      "together:H100:-:on_demand:-",
+      1.75,
+      null
+    ],
+    [
+      "2025-08-05",
+      "together:H200:-:on_demand:-",
+      2.09,
+      null
+    ],
+    [
+      "2025-08-07",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2025-08-07",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2025-08-07",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-08-07",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-08-26",
+      "nebius:B200:SXM:on_demand:eu-north1",
+      5.5,
+      null
+    ],
+    [
+      "2025-08-26",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      2.95,
+      null
+    ],
+    [
+      "2025-08-26",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      3.5,
+      null
+    ],
+    [
+      "2025-09-03",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2025-09-03",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2025-09-03",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-09-03",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-09-11",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-09-11",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-09-11",
+      "lambda:B200:SXM:on_demand:-",
+      4.99,
+      null
+    ],
+    [
+      "2025-09-11",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-09-11",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-10-03",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2025-10-03",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2025-10-03",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-10-03",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-10-10",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-10-10",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-10-10",
+      "lambda:B200:SXM:on_demand:-",
+      4.99,
+      null
+    ],
+    [
+      "2025-10-10",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-10-10",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-11-01",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2025-11-01",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2025-11-01",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-11-01",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2025-11-05",
+      "lambda:A100:PCIe:on_demand:-",
+      1.29,
+      null
+    ],
+    [
+      "2025-11-05",
+      "lambda:A100:SXM:on_demand:-",
+      1.79,
+      null
+    ],
+    [
+      "2025-11-05",
+      "lambda:B200:SXM:on_demand:-",
+      4.99,
+      null
+    ],
+    [
+      "2025-11-05",
+      "lambda:H100:PCIe:on_demand:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-11-05",
+      "lambda:H100:SXM:on_demand:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-12-16",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2025-12-16",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2025-12-16",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2025-12-16",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-01-06",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-01-06",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-01-06",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-01-06",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-02-25",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-02-25",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-02-25",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-02-25",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-03-13",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-03-13",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-03-13",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-03-13",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-04-15",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-04-15",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-04-15",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-04-15",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-05-10",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-05-10",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-05-10",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-05-10",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-06-05",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-06-05",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-06-05",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-06-05",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-07-11",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-07-11",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-07-11",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-07-11",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-07-12",
+      "nebius:B200:SXM:on_demand:eu-north1",
+      7.15,
+      null
+    ],
+    [
+      "2026-07-12",
+      "nebius:B300:SXM:on_demand:eu-north1",
+      7.85,
+      null
+    ],
+    [
+      "2026-07-12",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      3.85,
+      null
+    ],
+    [
+      "2026-07-12",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      4.5,
+      null
+    ],
+    [
+      "2026-08-03",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-08-03",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-08-03",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-08-03",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-08-19",
+      "nebius:B200:SXM:on_demand:eu-north1",
+      7.15,
+      null
+    ],
+    [
+      "2026-08-19",
+      "nebius:B300:SXM:on_demand:eu-north1",
+      7.85,
+      null
+    ],
+    [
+      "2026-08-19",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      3.85,
+      null
+    ],
+    [
+      "2026-08-19",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      4.5,
+      null
+    ],
+    [
+      "2026-09-01",
+      "nebius:B200:SXM:on_demand:eu-north1",
+      7.15,
+      null
+    ],
+    [
+      "2026-09-01",
+      "nebius:B300:SXM:on_demand:eu-north1",
+      7.85,
+      null
+    ],
+    [
+      "2026-09-01",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      3.85,
+      null
+    ],
+    [
+      "2026-09-01",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      4.5,
+      null
+    ],
+    [
+      "2026-09-04",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-09-04",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-09-04",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-09-04",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-10-01",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-10-01",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-10-01",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-10-01",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-10-01",
+      "nebius:B200:SXM:on_demand:eu-north1",
+      8.5,
+      null
+    ],
+    [
+      "2026-10-01",
+      "nebius:B300:SXM:on_demand:eu-north1",
+      9.5,
+      null
+    ],
+    [
+      "2026-10-01",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      4.5,
+      null
+    ],
+    [
+      "2026-10-01",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      5.4,
+      null
+    ],
+    [
+      "2026-11-01",
+      "nebius:B200:SXM:on_demand:eu-north1",
+      8.5,
+      null
+    ],
+    [
+      "2026-11-01",
+      "nebius:B300:SXM:on_demand:eu-north1",
+      9.5,
+      null
+    ],
+    [
+      "2026-11-01",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      4.5,
+      null
+    ],
+    [
+      "2026-11-01",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      5.4,
+      null
+    ],
+    [
+      "2026-11-02",
+      "coreweave:A100:-:on_demand:-",
+      2.7,
+      null
+    ],
+    [
+      "2026-11-02",
+      "coreweave:B200:SXM:on_demand:-",
+      8.6,
+      null
+    ],
+    [
+      "2026-11-02",
+      "coreweave:H100:SXM:on_demand:-",
+      6.155,
+      null
+    ],
+    [
+      "2026-11-02",
+      "coreweave:H200:SXM:on_demand:-",
+      6.305,
+      null
+    ],
+    [
+      "2026-12-01",
+      "nebius:B200:SXM:on_demand:eu-north1",
+      8.5,
+      null
+    ],
+    [
+      "2026-12-01",
+      "nebius:B300:SXM:on_demand:eu-north1",
+      9.5,
+      null
+    ],
+    [
+      "2026-12-01",
+      "nebius:H100:SXM:on_demand:eu-north1",
+      4.5,
+      null
+    ],
+    [
+      "2026-12-01",
+      "nebius:H200:SXM:on_demand:eu-north1",
+      5.4,
+      null
+    ]
+  ],
+  "snapshots": [
+    {
+      "date": "2022-07-01",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20220701110457/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $10.00 / hr → 1.25/GPU (÷8)"
+    },
+    {
+      "date": "2022-08-17",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20220817195352/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $10.00 / hr → 1.25/GPU (÷8)"
+    },
+    {
+      "date": "2022-09-07",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20220907013632/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $10.00 / hr → 1.25/GPU (÷8)"
+    },
+    {
+      "date": "2022-10-05",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20221005022727/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2022-11-10",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20221110225943/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2022-12-03",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20221203220312/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-01-02",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230102213232/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-02-07",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230207114800/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-03-15",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230315004051/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-04-08",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230408024507/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-05-12",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230512094726/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $2.40 / hr → 2.4/GPU (÷1)"
+    },
+    {
+      "date": "2023-05-12",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230512094726/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-06-03",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230603181411/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $2.40 / hr → 2.4/GPU (÷1)"
+    },
+    {
+      "date": "2023-06-03",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230603181411/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-07-03",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230703030126/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $1.99 / hr → 1.99/GPU (÷1)"
+    },
+    {
+      "date": "2023-07-03",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230703030126/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-08-10",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230810060752/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $1.99 / hr → 1.99/GPU (÷1)"
+    },
+    {
+      "date": "2023-08-10",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230810060752/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $20.72 / hr → 2.59/GPU (÷8)"
+    },
+    {
+      "date": "2023-08-10",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230810060752/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-09-09",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230909194011/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $1.99 / hr → 1.99/GPU (÷1)"
+    },
+    {
+      "date": "2023-09-09",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230909194011/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $20.72 / hr → 2.59/GPU (÷8)"
+    },
+    {
+      "date": "2023-09-09",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20230909194011/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-10-02",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20231002085913/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $1.99 / hr → 1.99/GPU (÷1)"
+    },
+    {
+      "date": "2023-10-02",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20231002085913/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $20.72 / hr → 2.59/GPU (÷8)"
+    },
+    {
+      "date": "2023-10-02",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20231002085913/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-11-02",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20231102014927/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $1.99 / hr → 1.99/GPU (÷1)"
+    },
+    {
+      "date": "2023-11-02",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20231102014927/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $20.72 / hr → 2.59/GPU (÷8)"
+    },
+    {
+      "date": "2023-11-02",
+      "id": "lambda:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20231102014927/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 $8.80 / hr → 1.1/GPU (÷8)"
+    },
+    {
+      "date": "2023-12-03",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20231203205050/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $20.72 / hr → 2.59/GPU (÷8)"
+    },
+    {
+      "date": "2023-12-03",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20231203205050/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $1.99 / hr → 1.99/GPU (÷1)"
+    },
+    {
+      "date": "2023-12-03",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20231203205050/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 SXM $12.00 / hr → 1.5/GPU (÷8)"
+    },
+    {
+      "date": "2023-12-03",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20231203205050/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA A100 PCIe $1.10 / hr → 1.1/GPU (÷1)"
+    },
+    {
+      "date": "2024-01-01",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240101073433/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $20.72 / hr → 2.59/GPU (÷8)"
+    },
+    {
+      "date": "2024-01-01",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240101073433/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $1.99 / hr → 1.99/GPU (÷1)"
+    },
+    {
+      "date": "2024-01-01",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240101073433/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 SXM $12.00 / hr → 1.5/GPU (÷8)"
+    },
+    {
+      "date": "2024-01-01",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240101073433/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA A100 PCIe $1.10 / hr → 1.1/GPU (÷1)"
+    },
+    {
+      "date": "2024-02-26",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240226155153/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $27.92 / hr → 3.49/GPU (÷8)"
+    },
+    {
+      "date": "2024-02-26",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240226155153/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $2.49 / hr → 2.49/GPU (÷1)"
+    },
+    {
+      "date": "2024-02-26",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240226155153/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 SXM $14.32 / hr → 1.79/GPU (÷8)"
+    },
+    {
+      "date": "2024-02-26",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240226155153/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA A100 PCIe $1.29 / hr → 1.29/GPU (÷1)"
+    },
+    {
+      "date": "2024-03-04",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240304172245/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $27.92 / hr → 3.49/GPU (÷8)"
+    },
+    {
+      "date": "2024-03-04",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240304172245/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $2.49 / hr → 2.49/GPU (÷1)"
+    },
+    {
+      "date": "2024-03-04",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240304172245/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 SXM $14.32 / hr → 1.79/GPU (÷8)"
+    },
+    {
+      "date": "2024-03-04",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240304172245/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA A100 PCIe $1.29 / hr → 1.29/GPU (÷1)"
+    },
+    {
+      "date": "2024-04-01",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240401123621/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $27.92 / hr → 3.49/GPU (÷8)"
+    },
+    {
+      "date": "2024-04-01",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240401123621/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $2.49 / hr → 2.49/GPU (÷1)"
+    },
+    {
+      "date": "2024-04-01",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240401123621/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 SXM $14.32 / hr → 1.79/GPU (÷8)"
+    },
+    {
+      "date": "2024-04-01",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240401123621/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA A100 PCIe $1.29 / hr → 1.29/GPU (÷1)"
+    },
+    {
+      "date": "2024-05-13",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240513150455/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $27.92 / hr → 3.49/GPU (÷8)"
+    },
+    {
+      "date": "2024-05-13",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240513150455/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $2.49 / hr → 2.49/GPU (÷1)"
+    },
+    {
+      "date": "2024-05-13",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240513150455/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 SXM $14.32 / hr → 1.79/GPU (÷8)"
+    },
+    {
+      "date": "2024-05-13",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240513150455/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA A100 PCIe $1.29 / hr → 1.29/GPU (÷1)"
+    },
+    {
+      "date": "2024-07-11",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240711213314/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New $27.92 / hr → 3.49/GPU (÷8)"
+    },
+    {
+      "date": "2024-07-11",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240711213314/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe New $2.49 / hr → 2.49/GPU (÷1)"
+    },
+    {
+      "date": "2024-07-11",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240711213314/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 SXM $14.32 / hr → 1.79/GPU (÷8)"
+    },
+    {
+      "date": "2024-07-11",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240711213314/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA A100 PCIe $1.29 / hr → 1.29/GPU (÷1)"
+    },
+    {
+      "date": "2024-08-15",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240815145430/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New Price $2.99 / GPU / hr"
+    },
+    {
+      "date": "2024-08-15",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240815145430/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2024-08-15",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240815145430/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2024-08-15",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240815145430/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2024-09-01",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240901231348/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New Price $2.99 / GPU / hr"
+    },
+    {
+      "date": "2024-09-01",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240901231348/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2024-09-01",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240901231348/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2024-09-01",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20240901231348/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241007220259/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA H100 SXM New Price $2.99 / GPU / hr"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241007220259/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241007220259/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241007220259/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2024-11-03",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241103180910/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99 / GPU / hr"
+    },
+    {
+      "date": "2024-11-03",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241103180910/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2024-11-03",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241103180910/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2024-11-03",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241103180910/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2024-11-04",
+      "id": "together:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241104004106/https://www.together.ai/pricing",
+      "raw": "A100 PCIe 80GB Starting at $1.3/hr"
+    },
+    {
+      "date": "2024-11-04",
+      "id": "together:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241104004106/https://www.together.ai/pricing",
+      "raw": "A100 SXM 80GB Starting at $1.3/hr"
+    },
+    {
+      "date": "2024-11-04",
+      "id": "together:H100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241104004106/https://www.together.ai/pricing",
+      "raw": "H100 80GB Starting at $1.99/hr"
+    },
+    {
+      "date": "2024-11-04",
+      "id": "together:H200:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241104004106/https://www.together.ai/pricing",
+      "raw": "H200 141GB Starting at $2.2/hr"
+    },
+    {
+      "date": "2024-11-15",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20241115043809/https://nebius.com/prices",
+      "raw": "1 × H200 SXM on_demand $3.5 | row=1 × H200 SXM , 141 , 200 , 16 , $3.50 , $2.30"
+    },
+    {
+      "date": "2024-11-15",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20241115043809/https://nebius.com/prices",
+      "raw": "1 × H100 SXM on_demand $2.95 | row=1 × H100 SXM , 80 , 200 , 16 , $2.95 , $2.00"
+    },
+    {
+      "date": "2024-12-04",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241204052806/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99 / GPU / hr"
+    },
+    {
+      "date": "2024-12-04",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241204052806/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2024-12-04",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241204052806/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2024-12-04",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241204052806/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2024-12-06",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20241206210543/https://nebius.com/prices",
+      "raw": "1 × H200 SXM on_demand $3.5 | row=1 × H200 SXM , 141 , 200 , 16 , $3.50 , $2.30"
+    },
+    {
+      "date": "2024-12-06",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20241206210543/https://nebius.com/prices",
+      "raw": "1 × H100 SXM on_demand $2.95 | row=1 × H100 SXM , 80 , 200 , 16 , $2.95 , $2.00"
+    },
+    {
+      "date": "2024-12-09",
+      "id": "together:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241209163528/https://www.together.ai/pricing",
+      "raw": "A100 PCIe 80GB Starting at $1.3/hr"
+    },
+    {
+      "date": "2024-12-09",
+      "id": "together:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241209163528/https://www.together.ai/pricing",
+      "raw": "A100 SXM 80GB Starting at $1.3/hr"
+    },
+    {
+      "date": "2024-12-09",
+      "id": "together:H100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241209163528/https://www.together.ai/pricing",
+      "raw": "H100 80GB Starting at $1.75/hr"
+    },
+    {
+      "date": "2024-12-09",
+      "id": "together:H200:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20241209163528/https://www.together.ai/pricing",
+      "raw": "H200 141GB Starting at $2.09/hr"
+    },
+    {
+      "date": "2025-01-01",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250101002525/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-01-01",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250101002525/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-01-01",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250101080209/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99 / GPU / hr"
+    },
+    {
+      "date": "2025-01-01",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250101080209/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2025-01-01",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250101080209/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2025-01-01",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250101080209/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2025-01-04",
+      "id": "together:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250104000635/https://www.together.ai/pricing",
+      "raw": "A100 PCIe 80GB Starting at $1.3/hr"
+    },
+    {
+      "date": "2025-01-04",
+      "id": "together:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250104000635/https://www.together.ai/pricing",
+      "raw": "A100 SXM 80GB Starting at $1.3/hr"
+    },
+    {
+      "date": "2025-01-04",
+      "id": "together:H100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250104000635/https://www.together.ai/pricing",
+      "raw": "H100 80GB Starting at $1.75/hr"
+    },
+    {
+      "date": "2025-01-04",
+      "id": "together:H200:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250104000635/https://www.together.ai/pricing",
+      "raw": "H200 141GB Starting at $2.09/hr"
+    },
+    {
+      "date": "2025-01-15",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250115165501/https://nebius.com/prices",
+      "raw": "1 × H200 SXM on_demand $3.5 | row=1 × H200 SXM , 141 , 200 , 16 , $3.50 , $2.30"
+    },
+    {
+      "date": "2025-01-15",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250115165501/https://nebius.com/prices",
+      "raw": "1 × H100 SXM on_demand $2.95 | row=1 × H100 SXM , 80 , 200 , 16 , $2.95 , $2.00"
+    },
+    {
+      "date": "2025-02-02",
+      "id": "together:H200:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250202112245/https://www.together.ai/pricing",
+      "raw": "NVIDIA H200 Starting at $2.09/hr"
+    },
+    {
+      "date": "2025-02-02",
+      "id": "together:H100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250202112245/https://www.together.ai/pricing",
+      "raw": "NVIDIA H100 Starting at $1.75/hr"
+    },
+    {
+      "date": "2025-02-02",
+      "id": "together:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250202112245/https://www.together.ai/pricing",
+      "raw": "NVIDIA A100 Starting at $1.3/hr"
+    },
+    {
+      "date": "2025-02-05",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250205150624/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99 / GPU / hr"
+    },
+    {
+      "date": "2025-02-05",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250205150624/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2025-02-05",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250205150624/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2025-02-05",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250205150624/https://lambdalabs.com/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2025-02-09",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250209162626/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-02-09",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250209162626/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-03-05",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250305013810/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-03-05",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250305013810/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-03-05",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250305221703/https://nebius.com/prices",
+      "raw": "NVIDIA H200 GPU on_demand $3.5 | row=NVIDIA H200 GPU , 141 , 16 , 200 , $3.50"
+    },
+    {
+      "date": "2025-03-05",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250305221703/https://nebius.com/prices",
+      "raw": "NVIDIA H100 GPU on_demand $2.95 | row=NVIDIA H100 GPU , 80 , 16 , 200 , $2.95"
+    },
+    {
+      "date": "2025-03-21",
+      "id": "together:H200:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250321030745/https://www.together.ai/pricing",
+      "raw": "NVIDIA H200 Starting at $2.09/hr"
+    },
+    {
+      "date": "2025-03-21",
+      "id": "together:H100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250321030745/https://www.together.ai/pricing",
+      "raw": "NVIDIA H100 Starting at $1.75/hr"
+    },
+    {
+      "date": "2025-03-21",
+      "id": "together:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250321030745/https://www.together.ai/pricing",
+      "raw": "NVIDIA A100 Starting at $1.3/hr"
+    },
+    {
+      "date": "2025-03-28",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250328114330/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99 / GPU / hr"
+    },
+    {
+      "date": "2025-03-28",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250328114330/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2025-03-28",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250328114330/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2025-03-28",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250328114330/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2025-04-01",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250401024008/https://nebius.com/prices",
+      "raw": "NVIDIA H200 GPU on_demand $3.5 | row=NVIDIA H200 GPU , 141 , 16 , 200 , $3.50"
+    },
+    {
+      "date": "2025-04-01",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250401024008/https://nebius.com/prices",
+      "raw": "NVIDIA H100 GPU on_demand $2.95 | row=NVIDIA H100 GPU , 80 , 16 , 200 , $2.95"
+    },
+    {
+      "date": "2025-04-07",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250407203919/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99 / GPU / hr"
+    },
+    {
+      "date": "2025-04-07",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250407203919/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2025-04-07",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250407203919/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2025-04-07",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250407203919/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2025-04-08",
+      "id": "together:H200:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250408012901/https://www.together.ai/pricing",
+      "raw": "NVIDIA H200 Starting at $2.09/hr"
+    },
+    {
+      "date": "2025-04-08",
+      "id": "together:H100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250408012901/https://www.together.ai/pricing",
+      "raw": "NVIDIA H100 Starting at $1.75/hr"
+    },
+    {
+      "date": "2025-04-08",
+      "id": "together:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250408012901/https://www.together.ai/pricing",
+      "raw": "NVIDIA A100 Starting at $1.3/hr"
+    },
+    {
+      "date": "2025-04-16",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250416205610/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-04-16",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250416205610/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-05-05",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250505010805/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99 / GPU / hr"
+    },
+    {
+      "date": "2025-05-05",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250505010805/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2025-05-05",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250505010805/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2025-05-05",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250505010805/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2025-05-07",
+      "id": "together:H200:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250507201943/https://www.together.ai/pricing",
+      "raw": "NVIDIA H200 Starting at $2.09/hr"
+    },
+    {
+      "date": "2025-05-07",
+      "id": "together:H100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250507201943/https://www.together.ai/pricing",
+      "raw": "NVIDIA H100 Starting at $1.75/hr"
+    },
+    {
+      "date": "2025-05-07",
+      "id": "together:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250507201943/https://www.together.ai/pricing",
+      "raw": "NVIDIA A100 Starting at $1.3/hr"
+    },
+    {
+      "date": "2025-05-11",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250511175459/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-05-11",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250511175459/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-05-11",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250511175459/https://coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2025-05-23",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250523205822/https://nebius.com/prices",
+      "raw": "NVIDIA H200 GPU on_demand $3.5 | row=NVIDIA H200 GPU , 141 , 16 , 200 , $3.50"
+    },
+    {
+      "date": "2025-05-23",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250523205822/https://nebius.com/prices",
+      "raw": "NVIDIA H100 GPU on_demand $2.95 | row=NVIDIA H100 GPU , 80 , 16 , 200 , $2.95"
+    },
+    {
+      "date": "2025-06-06",
+      "id": "together:H200:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250606024514/https://www.together.ai/pricing",
+      "raw": "NVIDIA H200 Starting at $2.09/hr"
+    },
+    {
+      "date": "2025-06-06",
+      "id": "together:H100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250606024514/https://www.together.ai/pricing",
+      "raw": "NVIDIA H100 Starting at $1.75/hr"
+    },
+    {
+      "date": "2025-06-06",
+      "id": "together:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250606024514/https://www.together.ai/pricing",
+      "raw": "NVIDIA A100 Starting at $1.3/hr"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250609162833/https://coreweave.com/pricing",
+      "raw": "NVIDIA B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250609162833/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250609162833/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250609162833/https://coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2025-06-16",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250616213050/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99 / GPU / hr"
+    },
+    {
+      "date": "2025-06-16",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250616213050/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2025-06-16",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250616213050/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2025-06-16",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250616213050/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2025-06-29",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250629224210/https://nebius.com/prices",
+      "raw": "NVIDIA H200 GPU on_demand $3.5 | row=NVIDIA H200 GPU , 141 , 16 , 200 , $3.50"
+    },
+    {
+      "date": "2025-06-29",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250629224210/https://nebius.com/prices",
+      "raw": "NVIDIA H100 GPU on_demand $2.95 | row=NVIDIA H100 GPU , 80 , 16 , 200 , $2.95"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222124/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99 / GPU / hr"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222124/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222124/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222124/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2025-07-05",
+      "id": "together:H200:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250705001349/https://www.together.ai/pricing",
+      "raw": "NVIDIA H200 Starting at $2.09/hr"
+    },
+    {
+      "date": "2025-07-05",
+      "id": "together:H100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250705001349/https://www.together.ai/pricing",
+      "raw": "NVIDIA H100 Starting at $1.75/hr"
+    },
+    {
+      "date": "2025-07-05",
+      "id": "together:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250705001349/https://www.together.ai/pricing",
+      "raw": "NVIDIA A100 Starting at $1.3/hr"
+    },
+    {
+      "date": "2025-07-18",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250718045748/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2025-07-18",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250718045748/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-07-18",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250718045748/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-07-18",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250718045748/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2025-07-25",
+      "id": "nebius:B200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250725080908/https://nebius.com/prices",
+      "raw": "<p>NVIDIA HGX B200</p> on_demand $5.5 | row=<p>NVIDIA HGX B200</p> , <p>16</p> , <p>200</p> , <p>$5.50</p>"
+    },
+    {
+      "date": "2025-07-25",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250725080908/https://nebius.com/prices",
+      "raw": "<p>NVIDIA HGX H200</p> on_demand $3.5 | row=<p>NVIDIA HGX H200</p> , <p>16</p> , <p>200</p> , <p>$3.50</p>"
+    },
+    {
+      "date": "2025-07-25",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250725080908/https://nebius.com/prices",
+      "raw": "<p>NVIDIA HGX H100</p> on_demand $2.95 | row=<p>NVIDIA HGX H100</p> , <p>16</p> , <p>200</p> , <p>$2.95</p>"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99 / GPU / hr"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79 / GPU / hr"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29 / GPU / hr"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49 / GPU / hr"
+    },
+    {
+      "date": "2025-08-05",
+      "id": "together:H200:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250805040816/https://www.together.ai/pricing",
+      "raw": "NVIDIA H200 Starting at $2.09/hr"
+    },
+    {
+      "date": "2025-08-05",
+      "id": "together:H100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250805040816/https://www.together.ai/pricing",
+      "raw": "NVIDIA H100 Starting at $1.75/hr"
+    },
+    {
+      "date": "2025-08-05",
+      "id": "together:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250805040816/https://www.together.ai/pricing",
+      "raw": "NVIDIA A100 Starting at $1.3/hr"
+    },
+    {
+      "date": "2025-08-07",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250807194512/https://coreweave.com/pricing",
+      "raw": "NVIDIA B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2025-08-07",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250807194512/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-08-07",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250807194512/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-08-07",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250807194512/https://coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2025-08-26",
+      "id": "nebius:B200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250826162436/https://nebius.com/prices",
+      "raw": "<p>NVIDIA HGX B200</p> on_demand $5.5 | row=<p>NVIDIA HGX B200</p> , <p>16</p> , <p>200</p> , <p>$5.50</p>"
+    },
+    {
+      "date": "2025-08-26",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250826162436/https://nebius.com/prices",
+      "raw": "<p>NVIDIA HGX H200</p> on_demand $3.5 | row=<p>NVIDIA HGX H200</p> , <p>16</p> , <p>200</p> , <p>$3.50</p>"
+    },
+    {
+      "date": "2025-08-26",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20250826162436/https://nebius.com/prices",
+      "raw": "<p>NVIDIA HGX H100</p> on_demand $2.95 | row=<p>NVIDIA HGX H100</p> , <p>16</p> , <p>200</p> , <p>$2.95</p>"
+    },
+    {
+      "date": "2025-09-03",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250903111658/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2025-09-03",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250903111658/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-09-03",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250903111658/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-09-03",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250903111658/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2025-09-11",
+      "id": "lambda:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250911183105/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA B200 SXM6 $4.99"
+    },
+    {
+      "date": "2025-09-11",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250911183105/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99"
+    },
+    {
+      "date": "2025-09-11",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250911183105/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79"
+    },
+    {
+      "date": "2025-09-11",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250911183105/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29"
+    },
+    {
+      "date": "2025-09-11",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20250911183105/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49"
+    },
+    {
+      "date": "2025-10-03",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251003103002/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2025-10-03",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251003103002/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-10-03",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251003103002/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-10-03",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251003103002/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "lambda:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251010215133/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA B200 SXM6 $4.99"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251010215133/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251010215133/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251010215133/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251010215133/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49"
+    },
+    {
+      "date": "2025-11-01",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251101141755/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2025-11-01",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251101141755/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-11-01",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251101141755/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-11-01",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251101141755/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2025-11-05",
+      "id": "lambda:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251105171343/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA B200 SXM6 $4.99"
+    },
+    {
+      "date": "2025-11-05",
+      "id": "lambda:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251105171343/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA H100 SXM $2.99"
+    },
+    {
+      "date": "2025-11-05",
+      "id": "lambda:A100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251105171343/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 8x NVIDIA A100 SXM $1.79"
+    },
+    {
+      "date": "2025-11-05",
+      "id": "lambda:A100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251105171343/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA A100 PCIe $1.29"
+    },
+    {
+      "date": "2025-11-05",
+      "id": "lambda:H100:PCIe:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251105171343/https://lambda.ai/service/gpu-cloud",
+      "raw": "On-demand 1x NVIDIA H100 PCIe $2.49"
+    },
+    {
+      "date": "2025-12-16",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251216064621/https://coreweave.com/pricing",
+      "raw": "NVIDIA B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2025-12-16",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251216064621/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2025-12-16",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251216064621/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2025-12-16",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20251216064621/https://coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-01-06",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260106014605/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-01-06",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260106014605/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-01-06",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260106014605/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-01-06",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260106014605/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-02-25",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260225001139/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-02-25",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260225001139/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-02-25",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260225001139/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-02-25",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260225001139/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260313081744/https://coreweave.com/pricing",
+      "raw": "NVIDIA B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260313081744/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260313081744/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260313081744/https://coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-04-15",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260415105017/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-04-15",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260415105017/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-04-15",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260415105017/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-04-15",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260415105017/https://coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-05-10",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260510055757/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-05-10",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260510055757/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-05-10",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260510055757/https://coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-05-10",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260510055757/https://coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-06-05",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260605195952/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-06-05",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260605195952/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-06-05",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260605195952/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-06-05",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260605195952/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-07-11",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260711021026/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-07-11",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260711021026/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-07-11",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260711021026/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-07-11",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260711021026/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-07-12",
+      "id": "nebius:B300:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260712235400/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B300 on_demand $7.85 | row=NVIDIA HGX B300 , 24 , 346 , $4.30 , $7.85"
+    },
+    {
+      "date": "2026-07-12",
+      "id": "nebius:B200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260712235400/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B200 on_demand $7.15 | row=NVIDIA HGX B200 , 20 , 224 , $3.95 , $7.15"
+    },
+    {
+      "date": "2026-07-12",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260712235400/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H200 on_demand $4.5 | row=NVIDIA HGX H200 , 16 , 200 , $2.45 , $4.50"
+    },
+    {
+      "date": "2026-07-12",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260712235400/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H100 on_demand $3.85 | row=NVIDIA HGX H100 , 16 , 200 , $2.15 , $3.85"
+    },
+    {
+      "date": "2026-08-03",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260803103255/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-08-03",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260803103255/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-08-03",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260803103255/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-08-03",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260803103255/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-08-19",
+      "id": "nebius:B300:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260819203018/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B300 on_demand $7.85 | row=NVIDIA HGX B300 , 24 , 346 , $4.30 , $7.85"
+    },
+    {
+      "date": "2026-08-19",
+      "id": "nebius:B200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260819203018/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B200 on_demand $7.15 | row=NVIDIA HGX B200 , 20 , 224 , $3.95 , $7.15"
+    },
+    {
+      "date": "2026-08-19",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260819203018/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H200 on_demand $4.5 | row=NVIDIA HGX H200 , 16 , 200 , $2.45 , $4.50"
+    },
+    {
+      "date": "2026-08-19",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260819203018/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H100 on_demand $3.85 | row=NVIDIA HGX H100 , 16 , 200 , $2.15 , $3.85"
+    },
+    {
+      "date": "2026-09-01",
+      "id": "nebius:B300:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260901040136/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B300 on_demand $7.85 | row=NVIDIA HGX B300 , 24 , 346 , $4.30 , $7.85"
+    },
+    {
+      "date": "2026-09-01",
+      "id": "nebius:B200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260901040136/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B200 on_demand $7.15 | row=NVIDIA HGX B200 , 20 , 224 , $3.95 , $7.15"
+    },
+    {
+      "date": "2026-09-01",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260901040136/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H200 on_demand $4.5 | row=NVIDIA HGX H200 , 16 , 200 , $2.45 , $4.50"
+    },
+    {
+      "date": "2026-09-01",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20260901040136/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H100 on_demand $3.85 | row=NVIDIA HGX H100 , 16 , 200 , $2.15 , $3.85"
+    },
+    {
+      "date": "2026-09-04",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260904032932/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-09-04",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260904032932/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-09-04",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260904032932/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-09-04",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20260904032932/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-10-01",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20261001003124/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-10-01",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20261001003124/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-10-01",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20261001003124/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-10-01",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20261001003124/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-10-01",
+      "id": "nebius:B300:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261001030509/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B300 on_demand $9.5 | row=NVIDIA HGX B300 , 24 , 346 , $7.85 , $9.50"
+    },
+    {
+      "date": "2026-10-01",
+      "id": "nebius:B200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261001030509/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B200 on_demand $8.5 | row=NVIDIA HGX B200 , 20 , 224 , $7.15 , $8.50"
+    },
+    {
+      "date": "2026-10-01",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261001030509/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H200 on_demand $5.4 | row=NVIDIA HGX H200 , 16 , 200 , $4.50 , $5.40"
+    },
+    {
+      "date": "2026-10-01",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261001030509/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H100 on_demand $4.5 | row=NVIDIA HGX H100 , 16 , 200 , $3.85 , $4.50"
+    },
+    {
+      "date": "2026-11-01",
+      "id": "nebius:B300:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261101112335/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B300 on_demand $9.5 | row=NVIDIA HGX B300 , 24 , 346 , from $0.99 , $9.50"
+    },
+    {
+      "date": "2026-11-01",
+      "id": "nebius:B200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261101112335/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B200 on_demand $8.5 | row=NVIDIA HGX B200 , 20 , 224 , from $0.99 , $8.50"
+    },
+    {
+      "date": "2026-11-01",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261101112335/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H200 on_demand $5.4 | row=NVIDIA HGX H200 , 16 , 200 , from $0.79 , $5.40"
+    },
+    {
+      "date": "2026-11-01",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261101112335/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H100 on_demand $4.5 | row=NVIDIA HGX H100 , 16 , 200 , from $0.79 , $4.50"
+    },
+    {
+      "date": "2026-11-02",
+      "id": "coreweave:B200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20261102074948/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX B200 8× GPU instance $68.8/hr → $8.6/GPU"
+    },
+    {
+      "date": "2026-11-02",
+      "id": "coreweave:H100:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20261102074948/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H100 8× GPU instance $49.24/hr → $6.155/GPU"
+    },
+    {
+      "date": "2026-11-02",
+      "id": "coreweave:H200:SXM:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20261102074948/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA HGX H200 8× GPU instance $50.44/hr → $6.305/GPU"
+    },
+    {
+      "date": "2026-11-02",
+      "id": "coreweave:A100:-:on_demand:-",
+      "archiveUrl": "https://web.archive.org/web/20261102074948/https://www.coreweave.com/pricing",
+      "raw": "NVIDIA A100 8× GPU instance $21.6/hr → $2.7/GPU"
+    },
+    {
+      "date": "2026-12-01",
+      "id": "nebius:B300:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261201142120/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B300 on_demand $9.5 | row=NVIDIA HGX B300 , 24 , 346 , from $0.99 , $9.50"
+    },
+    {
+      "date": "2026-12-01",
+      "id": "nebius:B200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261201142120/https://nebius.com/prices",
+      "raw": "NVIDIA HGX B200 on_demand $8.5 | row=NVIDIA HGX B200 , 20 , 224 , from $0.99 , $8.50"
+    },
+    {
+      "date": "2026-12-01",
+      "id": "nebius:H200:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261201142120/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H200 on_demand $5.4 | row=NVIDIA HGX H200 , 16 , 200 , from $0.79 , $5.40"
+    },
+    {
+      "date": "2026-12-01",
+      "id": "nebius:H100:SXM:on_demand:eu-north1",
+      "archiveUrl": "https://web.archive.org/web/20261201142120/https://nebius.com/prices",
+      "raw": "NVIDIA HGX H100 on_demand $4.5 | row=NVIDIA HGX H100 , 16 , 200 , from $0.79 , $4.50"
+    }
+  ]
+}

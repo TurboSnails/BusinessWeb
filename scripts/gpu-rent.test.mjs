@@ -11,7 +11,7 @@ import { parse as parseRunpod } from './lib/gpu-rent/sources/runpod.mjs'
 import { parse as parseShadeform } from './lib/gpu-rent/sources/shadeform.mjs'
 import { parse as parseNebius } from './lib/gpu-rent/sources/nebius.mjs'
 import {
-  appendHistory, loadIndexSeries, mergeLatest, shouldSkip,
+  appendHistory, loadBackfill, loadIndexSeries, mergeLatest, shouldSkip,
 } from './lib/gpu-rent/history.mjs'
 import { loadSources } from './gpu-rent.mjs'
 
@@ -182,6 +182,31 @@ test('appendHistory：同日去重只留最后一次；index 用原日期；只�
   assert.ok(hist.rows.some((r) => r[0] === '2024-06-01' && r[1].startsWith('aws:')))
 })
 
+test('loadBackfill：只收声明过的 series；坏行丢弃；live 同日优先', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const dir = mkdtempSync(join(tmpdir(), 'gpu-backfill-'))
+  const id = 'runpod:H100:SXM:community:-'
+  writeFileSync(join(dir, 'a.json'), JSON.stringify({
+    schemaVersion: 1,
+    series: {
+      [id]: { source: 'runpod', model: 'H100', variant: 'SXM', kind: 'neocloud', pricingModel: 'community', region: null, unit: 'gpu_hour', label: 'RunPod H100 SXM Community', sourceUrl: 'https://web.archive.org/x' },
+      'bad:H100': { source: 'bad', model: 'H100', kind: 'nope', pricingModel: 'x', unit: 'gpu_hour', label: 'bad' },
+    },
+    rows: [['2025-01-15', id, 2.99, null], ['2025-02-15', id, -1, null], ['2025-03', id, 2.5, null], ['2025-03-15', 'bad:H100', 9, null], ['2026-12-07', id, 9.99, null]],
+  }))
+  writeFileSync(join(dir, 'broken.json'), '{')
+  const bf = loadBackfill(dir)
+  assert.deepEqual(Object.keys(bf.series), [id])
+  assert.equal(bf.rows.length, 2)
+  const live = { id, source: 'runpod', model: 'H100', variant: 'SXM', kind: 'neocloud', pricingModel: 'community', region: null, unit: 'gpu_hour', label: 'RunPod H100 SXM Community', sourceUrl: 'https://api.runpod.io/graphql', value: 2.69, n: null }
+  const hist = appendHistory(null, { liveSeries: [live], backfill: bf, now: NOW })
+  assert.equal(hist.rows.find((r) => r[0] === '2025-01-15')[2], 2.99)
+  assert.equal(hist.rows.find((r) => r[0] === '2026-12-07')[2], 2.69)
+  assert.equal(hist.series[id].sourceUrl, 'https://api.runpod.io/graphql')
+  assert.deepEqual(hist.series[id].archive, { from: '2025-01-15', until: '2026-12-07', points: 2 })
+})
+
 test('shouldSkip cadence；--all 强制', () => {
   const source = { cadenceHours: 6 }
   const meta = { fetchedAt: '2026-12-07T10:00:00.000Z' }
@@ -193,7 +218,9 @@ test('shouldSkip cadence；--all 强制', () => {
 test('loadIndexSeries：读 industry.json 手工点', () => {
   const { latest, allPoints } = loadIndexSeries(undefined, { now: NOW })
   assert.ok(allPoints.length >= 10)
-  assert.ok(latest.some((s) => s.id.includes('semianalysis_composite')))
+  // SemiAnalysis H100 综合指数改由实时源每日全量提供，手工点不再并入
+  assert.ok(!allPoints.some((s) => s.id.includes('semianalysis_composite')))
+  assert.ok(latest.some((s) => s.id.includes('silicon_neocloud')))
   assert.ok(latest.some((s) => s.model === 'B200' && s.pricingModel === 'ornn'))
 })
 
@@ -204,4 +231,34 @@ test('loadSources：缺失可选模块不抛', async () => {
   ])
   assert.ok(mods.some((m) => m.SOURCE.id === 'vast'))
   assert.ok(!mods.some((m) => m.SOURCE?.id === 'missing-cloud'))
+})
+
+test('SemiAnalysis：每日指数全量进 historyRows，最新值按发布日；一年合约取区间中点；结构不认识就报错', async () => {
+  const { parse, apiDay } = await import('./lib/gpu-rent/sources/semianalysis.mjs')
+  assert.equal(apiDay('Mon, 07 Dec 2026 00:00:00 GMT'), '2026-12-07')
+  const raw = {
+    status: 'ok',
+    index: [
+      { date: 'Tue, 13 Jun 2023 00:00:00 GMT', a100: 1.69, b200: null, h100: null },
+      { date: 'Tue, 10 Oct 2023 00:00:00 GMT', a100: 1.4, b200: null, h100: 8.75 },
+      { date: 'Sun, 06 Dec 2026 00:00:00 GMT', a100: 1.68, b200: 7.0, h100: 3.52 },
+      { date: 'Mon, 07 Dec 2026 00:00:00 GMT', a100: 1.68, b200: 7.02, h100: 0 },
+    ],
+    contract: [{ sku: 'H100', data: [
+      { '1y': [2.7, 3.4], period: '1H 2023', period_start: 'Sun, 01 Jan 2023 00:00:00 GMT' },
+      { onDemand: null, period: 'Apr 2026', period_start: 'Wed, 01 Apr 2026 00:00:00 GMT' },
+      { '1y': [2.5, 3.3], period: 'Nov 2026', period_start: 'Sun, 01 Nov 2026 00:00:00 GMT' },
+    ] }],
+  }
+  const { series, historyRows } = parse(raw)
+  const h100 = series.find((s) => s.id === 'semianalysis:H100:-:composite:-')
+  assert.equal(h100.value, 3.52)
+  assert.equal(h100.observedAt, '2026-12-06T00:00:00.000Z')
+  assert.equal(h100.kind, 'index')
+  assert.equal(historyRows.filter((r) => r[1] === 'semianalysis:A100:-:composite:-').length, 4)
+  const contract = series.find((s) => s.pricingModel === 'contract_1y')
+  assert.deepEqual([contract.value, contract.p10, contract.p90, contract.observedAt.slice(0, 10)], [2.9, 2.5, 3.3, '2026-11-01'])
+  assert.equal(historyRows.filter((r) => r[1] === contract.id).length, 2)
+  assert.throws(() => parse({ status: 'ok' }), /没有 index/)
+  assert.throws(() => parse({ index: [{ date: 'x', h100: null }] }), /都没有读数/)
 })

@@ -62,7 +62,13 @@ const historyRowSchema = z.tuple([
 ])
 export const historySchema = z.object({
   schemaVersion: z.literal(1),
-  series: z.record(z.string(), quoteMeta),
+  series: z.record(z.string(), quoteMeta.extend({
+    archive: z.object({
+      from: z.string().refine(isCalendarDate),
+      until: z.string().refine(isCalendarDate),
+      points: z.number().int().positive(),
+    }).optional(),
+  })),
   rows: z.array(historyRowSchema),
 })
 export type History = z.infer<typeof historySchema>

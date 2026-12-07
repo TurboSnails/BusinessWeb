@@ -29,6 +29,10 @@ describe('GPU 租价页签', () => {
     expect(within(screen.getByRole('group', { name: '选择型号' })).getByRole('button', { name: /^H100/ }).getAttribute('aria-pressed')).toBe('true')
 
     const trend = screen.getByRole('region', { name: '租价怎么走？' })
+    expect(within(trend).getByRole('button', { name: '全部' }).getAttribute('aria-pressed')).toBe('true')
+    expect(within(trend).getByRole('button', { name: '近 1 年' })).toBeTruthy()
+    expect(within(trend).getByText(/2024 年 8 月.*\$3.29.*\$3.10.*便宜了 6%.*近半年又涨/)).toBeTruthy()
+    expect(within(trend).getByText(/Internet Archive.*大约每月/)).toBeTruthy()
     expect(within(trend).queryByRole('button', { name: /Azure H100 Spot/ })).toBeNull()
     fireEvent.click(within(trend).getByRole('button', { name: '更多报价线' }))
     const spot = within(trend).getByRole('button', { name: /Azure H100 Spot/ })
@@ -45,12 +49,21 @@ describe('GPU 租价页签', () => {
     expect(screen.getByRole('heading', { name: '先弄懂这几个词' })).toBeTruthy()
 
     const sources = screen.getByRole('region', { name: '数据从哪来' })
+    expect(within(sources).getByRole('link', { name: 'Internet Archive' })).toBeTruthy()
     expect(within(sources).getByText('沿用上次')).toBeTruthy()
     expect(within(sources).getByRole('link', { name: 'vast.ai' }).getAttribute('href')).toBe('https://vast.ai/')
     fireEvent.click(screen.getByRole('button', { name: /TPU v7\s*每芯片小时/ }))
     expect(screen.getByRole('heading', { name: /租一颗 TPU v7.*\$9.30/ })).toBeTruthy()
     expect(screen.queryByText('30 天历史不足')).toBeNull()
     expect(screen.getByRole('img', { name: /TPU v7 租价走势.*芯片小时/ })).toBeTruthy()
+  })
+
+  it('型号卡显示同一种租法的一年前报价', async () => {
+    mockPrices({ latest: { ...latestFixture, series: latestFixture.series.filter(item => item.source !== 'vast') } })
+    render(<GpuRentTab />)
+    await screen.findByRole('heading', { name: /租一张 H100/ })
+    const models = screen.getByRole('group', { name: '选择型号' })
+    expect(within(models).getByRole('button', { name: /H100.*一年前约 \$2.90/ })).toBeTruthy()
   })
 
   it('同一家报价折叠，保留原价精度，长列表只预览 12 家报价', async () => {

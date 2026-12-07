@@ -19,7 +19,35 @@ const series: TsSeries[] = [
 const RANGES = [{ key: 'all', label: '全部', days: null }, { key: '3m', label: '近三个月', days: 92 }]
 const readout = () => document.querySelector('.ate-ts-readout')?.textContent ?? ''
 
+const mixedLine = {
+  ...series[0], gapDays: 3, gapDaysUntil: { t: '2026-05-01', days: 100 },
+  points: [
+    { t: '2026-01-01', v: 10 }, { t: '2026-04-11', v: 20 }, { t: '2026-05-01', v: 30 },
+    { t: '2026-05-05', v: 40 }, { t: '2026-05-08', v: 50 }, { t: '2026-05-12', v: 60 },
+  ],
+}
+
 describe('TimeSeriesChart 读数与空区间', () => {
+  it('连起相隔 100 天以内的存档点，实时点继续按 3 天断开', () => {
+    const { container } = render(<TimeSeriesChart title="存档图" series={[mixedLine]} format={fmt} />)
+    expect(container.querySelector('.ate-ts-line')?.getAttribute('d')?.match(/[ML]/g)?.join('')).toBe('MLLMLM')
+  })
+
+  it('存档日期显示附近的月度读数与实际日期，实时日期使用原有容差', () => {
+    const other = { ...series[1], points: [{ t: '2026-01-20', v: 5 }, { t: '2026-04-17', v: 6 }, { t: '2026-05-03', v: 7 }] }
+    render(<TimeSeriesChart title="存档图" series={[mixedLine, other]} format={fmt} />)
+    const chart = screen.getByRole('img')
+    fireEvent.keyDown(chart, { key: 'Home' })
+    fireEvent.keyDown(chart, { key: 'ArrowRight' })
+    expect(readout()).toContain('甲 10%（2026-01-01）')
+    fireEvent.keyDown(chart, { key: 'ArrowRight' })
+    fireEvent.keyDown(chart, { key: 'ArrowRight' })
+    expect(readout()).toContain('甲 20%（2026-04-11）')
+    fireEvent.keyDown(chart, { key: 'ArrowRight' })
+    fireEvent.keyDown(chart, { key: 'ArrowRight' })
+    expect(readout()).toContain('甲 —')
+  })
+
   it('不悬停时每条线显示自己最后一个有值的点，并注明日期', () => {
     render(<TimeSeriesChart title="测试图" series={series} format={fmt} ranges={RANGES} />)
     expect(readout()).toContain('甲 30%')

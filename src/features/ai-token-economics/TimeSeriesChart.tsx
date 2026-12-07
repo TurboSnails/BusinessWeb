@@ -5,6 +5,7 @@ import type { TsMarker, TsPoint, TsSeries } from './series'
 const PAD_T = 18, PAD_B = 26, FONT = 11
 const DAY = 864e5
 const ms = (t: string): number => Date.parse(`${t.slice(0, 10)}T00:00:00Z`)
+const gapDaysAt = (s: TsSeries, t: string) => s.gapDaysUntil && t <= s.gapDaysUntil.t ? s.gapDaysUntil.days : s.gapDays
 
 export interface RangeOption { key: string; label: string; days: number | null }
 export const RANGES_LONG: RangeOption[] = [{ key: 'all', label: '全部', days: null }, { key: '1y', label: '近一年', days: 365 }, { key: '6m', label: '近半年', days: 183 }]
@@ -137,7 +138,8 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
       for (const p of s.points) {
         if (p.v === null || (log && p.v <= 0)) { pen = false; continue }
         const t = ms(p.t), py = y(p.v)
-        if (pen && s.gapDays && t - prevT > s.gapDays * DAY) pen = false
+        const gapDays = gapDaysAt(s, p.t)
+        if (pen && gapDays && t - prevT > gapDays * DAY) pen = false
         if (pen && s.step) out += `L${x(t).toFixed(1)},${prevY.toFixed(1)}`
         out += `${pen ? 'L' : 'M'}${x(t).toFixed(1)},${py.toFixed(1)}`
         pen = true; prevT = t; prevY = py
@@ -159,7 +161,7 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
     if (exact) return exact
     const target = ms(t)
     if (s.step) { let best: TsPoint | null = null; for (const p of s.points) if (ms(p.t) <= target) best = p; return best }
-    const tol = (s.gapDays ?? 0) / 2 * DAY
+    const tol = (gapDaysAt(s, t) ?? 0) / 2 * DAY
     let best: TsPoint | null = null, gap = Infinity
     for (const p of s.points) { const g = Math.abs(ms(p.t) - target); if (g < gap) { gap = g; best = p } }
     return best && gap <= tol ? best : null
@@ -254,8 +256,13 @@ export default function TimeSeriesChart({ title, unit, series, format, log = fal
               </g>
             })}
             {geo.paths.map(({ s, d }) => d && <path key={s.key} className="ate-ts-line" data-tone={s.tone} data-dashed={s.dashed ? 'true' : undefined} d={d} />)}
-            {geo.paths.filter(({ s }) => s.dotsOnly || s.step || (s.points.length <= 40 && (!s.gapDays || s.gapDays >= 90))).flatMap(({ s }) => s.points.filter(p => p.v !== null && (!log || p.v > 0)).map(p =>
-              <circle key={`${s.key}${p.t}`} className="ate-ts-dot" data-tone={s.tone} data-hollow={s.dotsOnly ? 'true' : undefined} cx={geo.x(p.t)} cy={geo.y(p.v!)} r={s.dotsOnly ? 4 : 2.6} />))}
+            {geo.paths.flatMap(({ s }) => {
+              const showAllDots = s.dotsOnly || s.step || (s.points.length <= 40 && (!s.gapDays || s.gapDays >= 90))
+              if (!showAllDots && !s.gapDaysUntil) return []
+              return s.points.filter(p => p.v !== null && (!log || p.v > 0)
+                && (showAllDots || (s.gapDaysUntil && p.t <= s.gapDaysUntil.t))).map(p =>
+                <circle key={`${s.key}${p.t}`} className="ate-ts-dot" data-tone={s.tone} data-hollow={s.dotsOnly ? 'true' : undefined} cx={geo.x(p.t)} cy={geo.y(p.v!)} r={s.dotsOnly ? 4 : 2.6} />)
+            })}
             {showLatestDot && active === null && view.map(s => {
               const p = lastOf(s)
               return p && p.v !== null && (!log || p.v > 0) ? <circle key={s.key} className="ate-ts-dot ate-ts-dot--active" data-tone={s.tone} cx={geo.x(p.t)} cy={geo.y(p.v)} r={4.5} /> : null

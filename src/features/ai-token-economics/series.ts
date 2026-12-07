@@ -23,6 +23,8 @@ export interface TsSeries {
   dotsOnly?: boolean
   /** 相邻两点相隔超过这么多天就断开，显示缺口 */
   gapDays?: number
+  /** 截至该日（含）的折线与读数使用这个间隔 */
+  gapDaysUntil?: { t: string; days: number }
   /** 默认是否显示 */
   hidden?: boolean
 }

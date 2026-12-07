@@ -1,0 +1,5202 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-07T12:21:34.559Z",
+  "method": "Internet Archive CDX 月度快照：RunPod pricing NEXT_DATA/ld+json community&secure，复用实时 id（Vast 型号页存档口径不稳，默认不收，--with-vast 可复看）",
+  "series": {
+    "runpod:A100:PCIe:community:-": {
+      "source": "runpod",
+      "model": "A100",
+      "variant": "PCIe",
+      "kind": "neocloud",
+      "pricingModel": "community",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod A100 PCIe Community",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:A100:PCIe:secure:-": {
+      "source": "runpod",
+      "model": "A100",
+      "variant": "PCIe",
+      "kind": "neocloud",
+      "pricingModel": "secure",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod A100 PCIe Secure",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:A100:SXM:community:-": {
+      "source": "runpod",
+      "model": "A100",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "community",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod A100 SXM Community",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:A100:SXM:secure:-": {
+      "source": "runpod",
+      "model": "A100",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "secure",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod A100 SXM Secure",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:H100:PCIe:community:-": {
+      "source": "runpod",
+      "model": "H100",
+      "variant": "PCIe",
+      "kind": "neocloud",
+      "pricingModel": "community",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod H100 PCIe Community",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:H100:PCIe:secure:-": {
+      "source": "runpod",
+      "model": "H100",
+      "variant": "PCIe",
+      "kind": "neocloud",
+      "pricingModel": "secure",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod H100 PCIe Secure",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:H100:SXM:community:-": {
+      "source": "runpod",
+      "model": "H100",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "community",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod H100 SXM Community",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:H100:SXM:secure:-": {
+      "source": "runpod",
+      "model": "H100",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "secure",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod H100 SXM Secure",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:H100:NVL:secure:-": {
+      "source": "runpod",
+      "model": "H100",
+      "variant": "NVL",
+      "kind": "neocloud",
+      "pricingModel": "secure",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod H100 NVL Secure",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:MI300X:-:secure:-": {
+      "source": "runpod",
+      "model": "MI300X",
+      "variant": null,
+      "kind": "neocloud",
+      "pricingModel": "secure",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod MI300X Secure",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:H100:NVL:community:-": {
+      "source": "runpod",
+      "model": "H100",
+      "variant": "NVL",
+      "kind": "neocloud",
+      "pricingModel": "community",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod H100 NVL Community",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:H200:SXM:secure:-": {
+      "source": "runpod",
+      "model": "H200",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "secure",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod H200 SXM Secure",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:B200:-:secure:-": {
+      "source": "runpod",
+      "model": "B200",
+      "variant": null,
+      "kind": "neocloud",
+      "pricingModel": "secure",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod B200 Secure",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:H200:SXM:community:-": {
+      "source": "runpod",
+      "model": "H200",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "community",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod H200 SXM Community",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:B200:-:community:-": {
+      "source": "runpod",
+      "model": "B200",
+      "variant": null,
+      "kind": "neocloud",
+      "pricingModel": "community",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod B200 Community",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:B300:SXM:community:-": {
+      "source": "runpod",
+      "model": "B300",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "community",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod B300 SXM Community",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    },
+    "runpod:B300:SXM:secure:-": {
+      "source": "runpod",
+      "model": "B300",
+      "variant": "SXM",
+      "kind": "neocloud",
+      "pricingModel": "secure",
+      "region": null,
+      "unit": "gpu_hour",
+      "label": "RunPod B300 SXM Secure",
+      "sourceUrl": "https://www.runpod.io/pricing"
+    }
+  },
+  "rows": [
+    [
+      "2024-05-15",
+      "runpod:A100:PCIe:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2024-05-15",
+      "runpod:A100:PCIe:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2024-05-15",
+      "runpod:A100:SXM:community:-",
+      1.69,
+      null
+    ],
+    [
+      "2024-05-15",
+      "runpod:A100:SXM:secure:-",
+      2.29,
+      null
+    ],
+    [
+      "2024-05-15",
+      "runpod:H100:PCIe:community:-",
+      3.39,
+      null
+    ],
+    [
+      "2024-05-15",
+      "runpod:H100:PCIe:secure:-",
+      3.89,
+      null
+    ],
+    [
+      "2024-05-15",
+      "runpod:H100:SXM:community:-",
+      3.89,
+      null
+    ],
+    [
+      "2024-05-15",
+      "runpod:H100:SXM:secure:-",
+      4.69,
+      null
+    ],
+    [
+      "2024-06-13",
+      "runpod:A100:PCIe:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2024-06-13",
+      "runpod:A100:PCIe:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2024-06-13",
+      "runpod:A100:SXM:community:-",
+      1.69,
+      null
+    ],
+    [
+      "2024-06-13",
+      "runpod:A100:SXM:secure:-",
+      2.29,
+      null
+    ],
+    [
+      "2024-06-13",
+      "runpod:H100:NVL:secure:-",
+      4.39,
+      null
+    ],
+    [
+      "2024-06-13",
+      "runpod:H100:PCIe:community:-",
+      3.39,
+      null
+    ],
+    [
+      "2024-06-13",
+      "runpod:H100:PCIe:secure:-",
+      3.89,
+      null
+    ],
+    [
+      "2024-06-13",
+      "runpod:H100:SXM:community:-",
+      3.89,
+      null
+    ],
+    [
+      "2024-06-13",
+      "runpod:H100:SXM:secure:-",
+      4.69,
+      null
+    ],
+    [
+      "2024-06-13",
+      "runpod:MI300X:-:secure:-",
+      4.89,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:A100:PCIe:secure:-",
+      1.69,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:A100:SXM:secure:-",
+      1.94,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:H100:NVL:community:-",
+      2.79,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:H100:NVL:secure:-",
+      3.69,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:H100:PCIe:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:H100:PCIe:secure:-",
+      3.29,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:H100:SXM:community:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:H100:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2024-07-27",
+      "runpod:MI300X:-:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:A100:PCIe:secure:-",
+      1.69,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:A100:SXM:secure:-",
+      1.94,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:H100:NVL:community:-",
+      2.79,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:H100:NVL:secure:-",
+      3.69,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:H100:PCIe:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:H100:PCIe:secure:-",
+      3.29,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:H100:SXM:community:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:H100:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2024-08-13",
+      "runpod:MI300X:-:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:A100:SXM:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:H100:NVL:community:-",
+      2.79,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:H100:NVL:secure:-",
+      3.29,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:H100:PCIe:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:H100:PCIe:secure:-",
+      2.89,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:H100:SXM:community:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:H100:SXM:secure:-",
+      3.49,
+      null
+    ],
+    [
+      "2024-09-12",
+      "runpod:MI300X:-:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:A100:SXM:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:H100:NVL:community:-",
+      2.79,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:H100:PCIe:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:H100:PCIe:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:H100:SXM:community:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-10-07",
+      "runpod:MI300X:-:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:A100:SXM:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:H100:NVL:community:-",
+      2.79,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:H100:PCIe:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:H100:PCIe:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:H100:SXM:community:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2024-11-06",
+      "runpod:MI300X:-:secure:-",
+      3.49,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:A100:SXM:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:H100:PCIe:community:-",
+      2.49,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:H100:PCIe:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2024-12-01",
+      "runpod:MI300X:-:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:A100:SXM:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:H100:PCIe:community:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:H100:PCIe:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2025-01-05",
+      "runpod:MI300X:-:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:A100:SXM:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2025-02-03",
+      "runpod:MI300X:-:secure:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:A100:SXM:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2025-03-03",
+      "runpod:MI300X:-:secure:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:A100:SXM:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:B200:-:secure:-",
+      7.99,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2025-04-05",
+      "runpod:MI300X:-:secure:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:A100:SXM:community:-",
+      1.59,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:A100:SXM:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:B200:-:secure:-",
+      7.99,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2025-05-02",
+      "runpod:MI300X:-:secure:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:A100:SXM:secure:-",
+      1.89,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:B200:-:secure:-",
+      6.39,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2025-06-09",
+      "runpod:MI300X:-:secure:-",
+      2.49,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:A100:SXM:secure:-",
+      1.74,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:B200:-:secure:-",
+      6.39,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:H100:PCIe:secure:-",
+      2.19,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-07-01",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:A100:SXM:secure:-",
+      1.74,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:B200:-:secure:-",
+      5.99,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:H100:SXM:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-08-02",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:A100:SXM:secure:-",
+      1.74,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:B200:-:community:-",
+      5.98,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:B200:-:secure:-",
+      5.99,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:H100:NVL:secure:-",
+      2.79,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:H100:SXM:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-09-09",
+      "runpod:H200:SXM:secure:-",
+      3.79,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:A100:SXM:secure:-",
+      1.74,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:B200:-:secure:-",
+      5.69,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:H100:NVL:secure:-",
+      3.07,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:H100:SXM:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-10-10",
+      "runpod:H200:SXM:secure:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:A100:PCIe:secure:-",
+      1.64,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:A100:SXM:secure:-",
+      1.74,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:B200:-:secure:-",
+      5.69,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:H100:NVL:secure:-",
+      3.07,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:H100:SXM:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-11-12",
+      "runpod:H200:SXM:secure:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:A100:PCIe:secure:-",
+      1.39,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:A100:SXM:secure:-",
+      1.49,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:B200:-:secure:-",
+      5.19,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:H100:NVL:secure:-",
+      3.07,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:H100:SXM:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2025-12-07",
+      "runpod:H200:SXM:secure:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:A100:PCIe:secure:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:A100:SXM:secure:-",
+      1.49,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:B200:-:secure:-",
+      5.19,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:H100:NVL:secure:-",
+      3.07,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:H100:SXM:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-01-12",
+      "runpod:H200:SXM:secure:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:A100:PCIe:secure:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:A100:SXM:secure:-",
+      1.49,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:B200:-:secure:-",
+      4.99,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:H100:NVL:secure:-",
+      3.07,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:H100:SXM:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-02-08",
+      "runpod:H200:SXM:secure:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:A100:PCIe:secure:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:A100:SXM:secure:-",
+      1.49,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:B200:-:secure:-",
+      4.99,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:H100:NVL:secure:-",
+      3.07,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:H100:SXM:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-03-13",
+      "runpod:H200:SXM:secure:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:A100:PCIe:secure:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:A100:SXM:secure:-",
+      1.49,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:B200:-:secure:-",
+      4.99,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:H100:NVL:secure:-",
+      3.07,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:H100:SXM:secure:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-04-02",
+      "runpod:H200:SXM:secure:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:A100:PCIe:secure:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:A100:SXM:secure:-",
+      1.49,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:B200:-:secure:-",
+      5.49,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:H100:NVL:secure:-",
+      3.07,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:H100:PCIe:secure:-",
+      2.39,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-05-09",
+      "runpod:H200:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:A100:PCIe:secure:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:A100:SXM:secure:-",
+      1.49,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:B200:-:community:-",
+      5.89,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:B200:-:secure:-",
+      5.89,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:H100:NVL:secure:-",
+      3.19,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:H100:PCIe:secure:-",
+      2.89,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:H100:SXM:secure:-",
+      3.29,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-06-11",
+      "runpod:H200:SXM:secure:-",
+      4.39,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:A100:PCIe:secure:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:A100:SXM:secure:-",
+      1.49,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:B200:-:community:-",
+      5.89,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:B200:-:secure:-",
+      5.89,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:B300:SXM:community:-",
+      7.39,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:B300:SXM:secure:-",
+      7.39,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:H100:NVL:secure:-",
+      3.19,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:H100:PCIe:secure:-",
+      2.89,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:H100:SXM:secure:-",
+      3.29,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-07-02",
+      "runpod:H200:SXM:secure:-",
+      4.39,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:A100:PCIe:secure:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:A100:SXM:secure:-",
+      1.49,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:B200:-:community:-",
+      5.89,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:B200:-:secure:-",
+      5.89,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:B300:SXM:community:-",
+      6.94,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:B300:SXM:secure:-",
+      7.39,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:H100:NVL:secure:-",
+      3.19,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:H100:PCIe:secure:-",
+      2.89,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:H100:SXM:secure:-",
+      2.99,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-08-03",
+      "runpod:H200:SXM:secure:-",
+      4.39,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:A100:PCIe:secure:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:A100:SXM:secure:-",
+      1.59,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:B200:-:community:-",
+      5.98,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:B200:-:secure:-",
+      6.79,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:B300:SXM:community:-",
+      6.94,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:B300:SXM:secure:-",
+      7.89,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:H100:NVL:secure:-",
+      3.19,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:H100:PCIe:secure:-",
+      2.89,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:H100:SXM:secure:-",
+      3.29,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-09-02",
+      "runpod:H200:SXM:secure:-",
+      4.59,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:A100:PCIe:secure:-",
+      1.59,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:A100:SXM:secure:-",
+      1.59,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:B200:-:community:-",
+      5.98,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:B200:-:secure:-",
+      6.79,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:B300:SXM:community:-",
+      6.94,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:B300:SXM:secure:-",
+      7.89,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:H100:NVL:secure:-",
+      3.19,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:H100:PCIe:secure:-",
+      2.89,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:H100:SXM:secure:-",
+      3.49,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-10-03",
+      "runpod:H200:SXM:secure:-",
+      4.59,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:A100:PCIe:secure:-",
+      1.79,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:A100:SXM:secure:-",
+      1.79,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:B200:-:community:-",
+      5.98,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:B200:-:secure:-",
+      7.99,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:B300:SXM:community:-",
+      6.94,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:B300:SXM:secure:-",
+      8.99,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:H100:NVL:secure:-",
+      3.19,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:H100:PCIe:secure:-",
+      2.89,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:H100:SXM:secure:-",
+      3.99,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-11-02",
+      "runpod:H200:SXM:secure:-",
+      5.29,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:A100:PCIe:community:-",
+      1.19,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:A100:PCIe:secure:-",
+      2.09,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:A100:SXM:community:-",
+      1.39,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:A100:SXM:secure:-",
+      2.19,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:B200:-:community:-",
+      5.98,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:B200:-:secure:-",
+      8.99,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:B300:SXM:community:-",
+      6.94,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:B300:SXM:secure:-",
+      10.49,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:H100:NVL:community:-",
+      2.59,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:H100:NVL:secure:-",
+      3.19,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:H100:PCIe:community:-",
+      1.99,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:H100:PCIe:secure:-",
+      2.89,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:H100:SXM:community:-",
+      2.69,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:H100:SXM:secure:-",
+      4.39,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:H200:SXM:community:-",
+      3.59,
+      null
+    ],
+    [
+      "2026-12-02",
+      "runpod:H200:SXM:secure:-",
+      5.29,
+      null
+    ]
+  ],
+  "snapshots": [
+    {
+      "date": "2024-05-15",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240515072705/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-05-15",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240515072705/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-05-15",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240515072705/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.69 secure=2.29"
+    },
+    {
+      "date": "2024-05-15",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240515072705/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.69 secure=2.29"
+    },
+    {
+      "date": "2024-05-15",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240515072705/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA H100 PCIe: community=3.39 secure=3.89"
+    },
+    {
+      "date": "2024-05-15",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240515072705/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA H100 PCIe: community=3.39 secure=3.89"
+    },
+    {
+      "date": "2024-05-15",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240515072705/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=3.89 secure=4.69"
+    },
+    {
+      "date": "2024-05-15",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240515072705/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=3.89 secure=4.69"
+    },
+    {
+      "date": "2024-06-13",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240613104312/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-06-13",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240613104312/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-06-13",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240613104312/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.69 secure=2.29"
+    },
+    {
+      "date": "2024-06-13",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240613104312/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.69 secure=2.29"
+    },
+    {
+      "date": "2024-06-13",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240613104312/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA H100 NVL: community=0.5 secure=4.39"
+    },
+    {
+      "date": "2024-06-13",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240613104312/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA H100 PCIe: community=3.39 secure=3.89"
+    },
+    {
+      "date": "2024-06-13",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240613104312/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA H100 PCIe: community=3.39 secure=3.89"
+    },
+    {
+      "date": "2024-06-13",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240613104312/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=3.89 secure=4.69"
+    },
+    {
+      "date": "2024-06-13",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240613104312/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=3.89 secure=4.69"
+    },
+    {
+      "date": "2024-06-13",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240613104312/https://www.runpod.io/gpu-instance/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=4.89"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.69"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.69"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.94"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.94"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.79 secure=3.69"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.79 secure=3.69"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.69 secure=3.29"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.69 secure=3.29"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.99 secure=3.99"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.99 secure=3.99"
+    },
+    {
+      "date": "2024-07-27",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240727085500/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=3.99"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.69"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.69"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.94"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.94"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.79 secure=3.69"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.79 secure=3.69"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.69 secure=3.29"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.69 secure=3.29"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.99 secure=3.99"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.99 secure=3.99"
+    },
+    {
+      "date": "2024-08-13",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240813184416/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=3.99"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.79 secure=3.29"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.79 secure=3.29"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.69 secure=2.89"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.69 secure=2.89"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.99 secure=3.49"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.99 secure=3.49"
+    },
+    {
+      "date": "2024-09-12",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20240912125246/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=3.99"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.79 secure=2.79"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.79 secure=2.79"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.69 secure=2.69"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.69 secure=2.69"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.99 secure=2.99"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.99 secure=2.99"
+    },
+    {
+      "date": "2024-10-07",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241007102221/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=3.99"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.79 secure=2.79"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.79 secure=2.79"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.69 secure=2.69"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.69 secure=2.69"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.99 secure=2.99"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.99 secure=2.99"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=0.5 secure=3.99"
+    },
+    {
+      "date": "2024-11-06",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241106084030/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=3.49"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.49 secure=2.69"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.49 secure=2.69"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=0.5 secure=3.99"
+    },
+    {
+      "date": "2024-12-01",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20241201142322/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=2.99"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.49 secure=2.69"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=2.49 secure=2.69"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=0.5 secure=3.99"
+    },
+    {
+      "date": "2025-01-05",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250105052136/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=2.99"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=0.5 secure=3.99"
+    },
+    {
+      "date": "2025-02-03",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250203222908/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=2.49"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=0.5 secure=3.99"
+    },
+    {
+      "date": "2025-03-03",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250303172225/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=2.49"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA B200: community=0.5 secure=7.99"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=3.59 secure=3.99"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=3.59 secure=3.99"
+    },
+    {
+      "date": "2025-04-05",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250405144116/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=2.49"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.59 secure=1.89"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA B200: community=0.5 secure=7.99"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=3.59 secure=3.99"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=3.59 secure=3.99"
+    },
+    {
+      "date": "2025-05-02",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250502180710/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=2.49"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100 80GB PCIe: community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.39 secure=1.89"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA A100-SXM4-80GB: community=1.39 secure=1.89"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA B200: community=0.5 secure=6.39"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 NVL: community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 PCIe: community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H100 80GB HBM3: community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=3.59 secure=3.99"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "NVIDIA H200: community=3.59 secure=3.99"
+    },
+    {
+      "date": "2025-06-09",
+      "id": "runpod:MI300X:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250609041325/https://www.runpod.io/pricing",
+      "raw": "AMD Instinct MI300X OAM: community=0.5 secure=2.49"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.74"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.74"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "B200 community=NaN secure=6.39"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.19"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.19"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.99"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "H200 SXM community=3.59 secure=3.99"
+    },
+    {
+      "date": "2025-07-01",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250701222317/https://www.runpod.io/pricing",
+      "raw": "H200 SXM community=3.59 secure=3.99"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.74"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.74"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "B200 community=NaN secure=5.99"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=NaN secure=2.39"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.99"
+    },
+    {
+      "date": "2025-08-02",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250802164952/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.99"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.74"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.74"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:B200:-:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.98 secure=5.99"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.98 secure=5.99"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=2.79"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.79"
+    },
+    {
+      "date": "2025-09-09",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20250909131230/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.79"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.74"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.74"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.98 secure=5.69"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2025-10-10",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251010063808/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.64"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.74"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.74"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.98 secure=5.69"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2025-11-12",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251112184053/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.98 secure=5.19"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2025-12-07",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20251207140114/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.98 secure=5.19"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2026-01-12",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260112162804/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.98 secure=4.99"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2026-02-08",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260208082330/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.98 secure=4.99"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2026-03-13",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260313111731/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.98 secure=4.99"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.69"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2026-04-02",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260402173747/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.59"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.98 secure=5.49"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.07"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.39"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.99"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=2.99"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.99"
+    },
+    {
+      "date": "2026-05-09",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260509224042/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=3.99"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:B200:-:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.89 secure=5.89"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.89 secure=5.89"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.19"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.19"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.89"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.89"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=3.29"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=3.29"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=4.39"
+    },
+    {
+      "date": "2026-06-11",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260611044548/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=4.39"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "A100 PCIe community=1.19 secure=1.39"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "A100 SXM community=1.39 secure=1.49"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:B200:-:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.89 secure=5.89"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "B200 community=5.89 secure=5.89"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:B300:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "B300 community=7.39 secure=7.39"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:B300:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "B300 community=7.39 secure=7.39"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.19"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "H100 NVL community=2.59 secure=3.19"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.89"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "H100 PCIe community=1.99 secure=2.89"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=3.29"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "H100 SXM community=2.69 secure=3.29"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=4.39"
+    },
+    {
+      "date": "2026-07-02",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260702131609/https://www.runpod.io/pricing",
+      "raw": "H200 community=3.59 secure=4.39"
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 PCIe cloud GPU rental on Runpod. Community Cloud $1.19/hr, Secure Cloud $1.39/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 PCIe cloud GPU rental on Runpod. Community Cloud $1.19/hr, Secure Cloud $1.39/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 SXM cloud GPU rental on Runpod. Community Cloud $1.39/hr, Secure Cloud $1.49/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 SXM cloud GPU rental on Runpod. Community Cloud $1.39/hr, Secure Cloud $1.49/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:B200:-:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand B200 cloud GPU rental on Runpod. Community Cloud $5.89/hr, Secure Cloud $5.89/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand B200 cloud GPU rental on Runpod. Community Cloud $5.89/hr, Secure Cloud $5.89/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:B300:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand B300 cloud GPU rental on Runpod. Community Cloud $6.94/hr, Secure Cloud $7.39/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:B300:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand B300 cloud GPU rental on Runpod. Community Cloud $6.94/hr, Secure Cloud $7.39/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 NVL cloud GPU rental on Runpod. Community Cloud $2.59/hr, Secure Cloud $3.19/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 NVL cloud GPU rental on Runpod. Community Cloud $2.59/hr, Secure Cloud $3.19/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 PCIe cloud GPU rental on Runpod. Community Cloud $1.99/hr, Secure Cloud $2.89/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 PCIe cloud GPU rental on Runpod. Community Cloud $1.99/hr, Secure Cloud $2.89/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 SXM cloud GPU rental on Runpod. Community Cloud $2.69/hr, Secure Cloud $2.99/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 SXM cloud GPU rental on Runpod. Community Cloud $2.69/hr, Secure Cloud $2.99/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand H200 cloud GPU rental on Runpod. Community Cloud $3.59/hr, Secure Cloud $4.39/hr."
+    },
+    {
+      "date": "2026-08-03",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260803074336/https://www.runpod.io/pricing",
+      "raw": "On-demand H200 cloud GPU rental on Runpod. Community Cloud $3.59/hr, Secure Cloud $4.39/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 PCIe cloud GPU rental on Runpod. Community Cloud $1.19/hr, Secure Cloud $1.39/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 PCIe cloud GPU rental on Runpod. Community Cloud $1.19/hr, Secure Cloud $1.39/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 SXM cloud GPU rental on Runpod. Community Cloud $1.39/hr, Secure Cloud $1.59/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 SXM cloud GPU rental on Runpod. Community Cloud $1.39/hr, Secure Cloud $1.59/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:B200:-:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand B200 cloud GPU rental on Runpod. Community Cloud $5.98/hr, Secure Cloud $6.79/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand B200 cloud GPU rental on Runpod. Community Cloud $5.98/hr, Secure Cloud $6.79/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:B300:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand B300 cloud GPU rental on Runpod. Community Cloud $6.94/hr, Secure Cloud $7.89/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:B300:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand B300 cloud GPU rental on Runpod. Community Cloud $6.94/hr, Secure Cloud $7.89/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 NVL cloud GPU rental on Runpod. Community Cloud $2.59/hr, Secure Cloud $3.19/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 NVL cloud GPU rental on Runpod. Community Cloud $2.59/hr, Secure Cloud $3.19/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 PCIe cloud GPU rental on Runpod. Community Cloud $1.99/hr, Secure Cloud $2.89/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 PCIe cloud GPU rental on Runpod. Community Cloud $1.99/hr, Secure Cloud $2.89/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 SXM cloud GPU rental on Runpod. Community Cloud $2.69/hr, Secure Cloud $3.29/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 SXM cloud GPU rental on Runpod. Community Cloud $2.69/hr, Secure Cloud $3.29/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand H200 cloud GPU rental on Runpod. Community Cloud $3.59/hr, Secure Cloud $4.59/hr."
+    },
+    {
+      "date": "2026-09-02",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20260902122713/https://www.runpod.io/pricing",
+      "raw": "On-demand H200 cloud GPU rental on Runpod. Community Cloud $3.59/hr, Secure Cloud $4.59/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 PCIe cloud GPU rental on Runpod. Community Cloud $1.19/hr, Secure Cloud $1.59/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 PCIe cloud GPU rental on Runpod. Community Cloud $1.19/hr, Secure Cloud $1.59/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 SXM cloud GPU rental on Runpod. Community Cloud $1.39/hr, Secure Cloud $1.59/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 SXM cloud GPU rental on Runpod. Community Cloud $1.39/hr, Secure Cloud $1.59/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:B200:-:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand B200 cloud GPU rental on Runpod. Community Cloud $5.98/hr, Secure Cloud $6.79/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand B200 cloud GPU rental on Runpod. Community Cloud $5.98/hr, Secure Cloud $6.79/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:B300:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand B300 cloud GPU rental on Runpod. Community Cloud $6.94/hr, Secure Cloud $7.89/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:B300:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand B300 cloud GPU rental on Runpod. Community Cloud $6.94/hr, Secure Cloud $7.89/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 NVL cloud GPU rental on Runpod. Community Cloud $2.59/hr, Secure Cloud $3.19/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 NVL cloud GPU rental on Runpod. Community Cloud $2.59/hr, Secure Cloud $3.19/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 PCIe cloud GPU rental on Runpod. Community Cloud $1.99/hr, Secure Cloud $2.89/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 PCIe cloud GPU rental on Runpod. Community Cloud $1.99/hr, Secure Cloud $2.89/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 SXM cloud GPU rental on Runpod. Community Cloud $2.69/hr, Secure Cloud $3.49/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 SXM cloud GPU rental on Runpod. Community Cloud $2.69/hr, Secure Cloud $3.49/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand H200 cloud GPU rental on Runpod. Community Cloud $3.59/hr, Secure Cloud $4.59/hr."
+    },
+    {
+      "date": "2026-10-03",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261003070257/https://www.runpod.io/pricing",
+      "raw": "On-demand H200 cloud GPU rental on Runpod. Community Cloud $3.59/hr, Secure Cloud $4.59/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 PCIe cloud GPU rental on Runpod. Community Cloud $1.19/hr, Secure Cloud $1.79/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 PCIe cloud GPU rental on Runpod. Community Cloud $1.19/hr, Secure Cloud $1.79/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 SXM cloud GPU rental on Runpod. Community Cloud $1.39/hr, Secure Cloud $1.79/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 SXM cloud GPU rental on Runpod. Community Cloud $1.39/hr, Secure Cloud $1.79/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:B200:-:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand B200 cloud GPU rental on Runpod. Community Cloud $5.98/hr, Secure Cloud $7.99/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand B200 cloud GPU rental on Runpod. Community Cloud $5.98/hr, Secure Cloud $7.99/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:B300:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand B300 cloud GPU rental on Runpod. Community Cloud $6.94/hr, Secure Cloud $8.99/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:B300:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand B300 cloud GPU rental on Runpod. Community Cloud $6.94/hr, Secure Cloud $8.99/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 NVL cloud GPU rental on Runpod. Community Cloud $2.59/hr, Secure Cloud $3.19/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 NVL cloud GPU rental on Runpod. Community Cloud $2.59/hr, Secure Cloud $3.19/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 PCIe cloud GPU rental on Runpod. Community Cloud $1.99/hr, Secure Cloud $2.89/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 PCIe cloud GPU rental on Runpod. Community Cloud $1.99/hr, Secure Cloud $2.89/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 SXM cloud GPU rental on Runpod. Community Cloud $2.69/hr, Secure Cloud $3.99/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 SXM cloud GPU rental on Runpod. Community Cloud $2.69/hr, Secure Cloud $3.99/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand H200 cloud GPU rental on Runpod. Community Cloud $3.59/hr, Secure Cloud $5.29/hr."
+    },
+    {
+      "date": "2026-11-02",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261102075030/https://www.runpod.io/pricing",
+      "raw": "On-demand H200 cloud GPU rental on Runpod. Community Cloud $3.59/hr, Secure Cloud $5.29/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:A100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 PCIe cloud GPU rental on Runpod. Community Cloud $1.19/hr, Secure Cloud $2.09/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:A100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 PCIe cloud GPU rental on Runpod. Community Cloud $1.19/hr, Secure Cloud $2.09/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:A100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 SXM cloud GPU rental on Runpod. Community Cloud $1.39/hr, Secure Cloud $2.19/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:A100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand A100 SXM cloud GPU rental on Runpod. Community Cloud $1.39/hr, Secure Cloud $2.19/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:B200:-:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand B200 cloud GPU rental on Runpod. Community Cloud $5.98/hr, Secure Cloud $8.99/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:B200:-:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand B200 cloud GPU rental on Runpod. Community Cloud $5.98/hr, Secure Cloud $8.99/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:B300:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand B300 cloud GPU rental on Runpod. Community Cloud $6.94/hr, Secure Cloud $10.49/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:B300:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand B300 cloud GPU rental on Runpod. Community Cloud $6.94/hr, Secure Cloud $10.49/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:H100:NVL:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 NVL cloud GPU rental on Runpod. Community Cloud $2.59/hr, Secure Cloud $3.19/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:H100:NVL:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 NVL cloud GPU rental on Runpod. Community Cloud $2.59/hr, Secure Cloud $3.19/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:H100:PCIe:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 PCIe cloud GPU rental on Runpod. Community Cloud $1.99/hr, Secure Cloud $2.89/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:H100:PCIe:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 PCIe cloud GPU rental on Runpod. Community Cloud $1.99/hr, Secure Cloud $2.89/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:H100:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 SXM cloud GPU rental on Runpod. Community Cloud $2.69/hr, Secure Cloud $4.39/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:H100:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand H100 SXM cloud GPU rental on Runpod. Community Cloud $2.69/hr, Secure Cloud $4.39/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:H200:SXM:community:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand H200 cloud GPU rental on Runpod. Community Cloud $3.59/hr, Secure Cloud $5.29/hr."
+    },
+    {
+      "date": "2026-12-02",
+      "id": "runpod:H200:SXM:secure:-",
+      "archiveUrl": "https://web.archive.org/web/20261202065836/https://www.runpod.io/pricing",
+      "raw": "On-demand H200 cloud GPU rental on Runpod. Community Cloud $3.59/hr, Secure Cloud $5.29/hr."
+    }
+  ]
+}
