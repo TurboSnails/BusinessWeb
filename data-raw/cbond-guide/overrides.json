@@ -1,0 +1,27 @@
+{
+  "_说明": "人工核对过公告正文的强赎 / 到期日期，优先于按规则推算。只追加；新增时写 verifiedAt 与 officialUrl。",
+  "127110": {
+    "name": "广核转债",
+    "kind": "redeem",
+    "noticeDate": "2026-12-02",
+    "lastTradeDate": "2026-12-23",
+    "lastConvertDate": "2026-12-28",
+    "recordDate": "2026-12-28",
+    "redeemPrice": 100.19,
+    "officialUrl": "https://static.cninfo.com.cn/finalpage/2026-12-02/1225700495.PDF",
+    "verifiedAt": "2026-12-07",
+    "note": "2026-12-24 起停止交易，2026-12-29 起停止转股；赎回价含息含税"
+  },
+  "123091": {
+    "name": "长海转债",
+    "kind": "maturity",
+    "noticeDate": "2026-11-18",
+    "lastTradeDate": "2026-12-17",
+    "lastConvertDate": "2026-12-22",
+    "recordDate": "2026-12-22",
+    "redeemPrice": 111,
+    "officialUrl": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12715699&stockid=300196",
+    "verifiedAt": "2026-12-07",
+    "note": "到期兑付，含税及末期利息"
+  }
+}

@@ -127,6 +127,7 @@ const DevTeamGuide = lazy(() => import('./pages/DevTeamGuide'))
 const UsDataCenter = lazy(() => import('./pages/UsDataCenter'))
 const TechEtfCompare = lazy(() => import('./pages/TechEtfCompare'))
 const BearMarketOptions = lazy(() => import('./pages/BearMarketOptions'))
+const CbondGuide = lazy(() => import('./pages/CbondGuide'))
 
 function LegacyAiToolsRedirect(): JSX.Element {
   const { search, hash } = useLocation()
@@ -222,6 +223,7 @@ export default function App(): JSX.Element {
           <Route path="/invest/etf" element={<EtfGuide />} />
           <Route path="/invest/tech-etf-compare" element={<TechEtfCompare />} />
           <Route path="/invest/bear-market-options" element={<BearMarketOptions />} />
+          <Route path="/invest/cbond-double-low-guide" element={<CbondGuide />} />
           <Route path="/invest/bond-fund-report" element={<BondFundReport />} />
           <Route path="/industry-etf" element={<IndustryEtf />} />
           <Route path="/notes" element={<Notes />} />

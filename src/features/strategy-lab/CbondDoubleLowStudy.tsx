@@ -1,6 +1,7 @@
 import React from 'react'
 import { TableWrap } from '../../components/ui'
 import data from './data/cbond-double-low.json'
+import { siteFileUrl } from '../../utils/dataJson'
 import CbondForwardRecord from './CbondForwardRecord'
 
 /** L-093 A 股可转债「双低」轮动（进攻型，对照中证转债）。数字来自 docs/research/cbond-double-low-2026-11-30/results.json（export_ui.py 导出，第二实现一致） */
@@ -28,6 +29,7 @@ export default function CbondDoubleLowStudy(): JSX.Element {
         {data.date} · {data.study} · 预注册 {data.prereg} · C1、C2 都是「{data.gates.C1.verdict}」——按门槛不算通过，未过 {data.gates.C1.failed.join('、')} · 不改任何仓位规则
       </p>
       <h3 id="lab-cbond-double-low-title">可转债「双低」轮动：挑又便宜、溢价又低的转债，能不能明显跑赢转债指数？</h3>
+      <p className="ss-p"><a href={siteFileUrl("invest/cbond-double-low-guide")}>查看可转债双低操作指南</a></p>
 
       <div className="ss-cover lab-answer" data-testid="lab-cbond-double-low-answer">
         <p className="ss-cover__summary">

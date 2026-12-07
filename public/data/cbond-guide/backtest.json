@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-07",
+  "period": {
+    "from": "2018-01-02",
+    "to": "2026-11-27"
+  },
+  "baseline": {
+    "annual": 12.397153884537104,
+    "maxDrawdown": -22.52531524930459
+  },
+  "index": {
+    "annual": 4.78258010504633,
+    "maxDrawdown": -21.849274060769364
+  },
+  "scenarios": [
+    {
+      "capital": 30000,
+      "method": "A",
+      "fee": "w1min1",
+      "annual": 9.498222796832167,
+      "maxDrawdown": -18.799391072992478,
+      "excessVsIndex": 4.7156426917858365,
+      "gapVsBaseline": -2.8989310877049377,
+      "avgCashShare": 24.05886174995837,
+      "worstYear": {
+        "year": 2026,
+        "ret": -9.066746381000812
+      }
+    },
+    {
+      "capital": 30000,
+      "method": "A",
+      "fee": "w2min5",
+      "annual": 8.484610410483985,
+      "maxDrawdown": -20.770838080953535,
+      "excessVsIndex": 3.7020303054376544,
+      "gapVsBaseline": -3.9125434740531198,
+      "avgCashShare": 24.822225766184978,
+      "worstYear": {
+        "year": 2026,
+        "ret": -8.982039597925983
+      }
+    },
+    {
+      "capital": 30000,
+      "method": "A",
+      "fee": "pct15",
+      "annual": 8.932613411770497,
+      "maxDrawdown": -20.188143984508876,
+      "excessVsIndex": 4.150033306724167,
+      "gapVsBaseline": -3.4645404727666076,
+      "avgCashShare": 24.311214628113856,
+      "worstYear": {
+        "year": 2026,
+        "ret": -9.330485448966163
+      }
+    },
+    {
+      "capital": 30000,
+      "method": "B",
+      "fee": "w1min1",
+      "annual": 11.882278910820943,
+      "maxDrawdown": -19.59325483803036,
+      "excessVsIndex": 7.099698805774613,
+      "gapVsBaseline": -0.5148749737161609,
+      "avgCashShare": 9.523866882626324,
+      "worstYear": {
+        "year": 2026,
+        "ret": -11.246472899741999
+      }
+    },
+    {
+      "capital": 30000,
+      "method": "B",
+      "fee": "w2min5",
+      "annual": 9.782164655248904,
+      "maxDrawdown": -22.682560451660706,
+      "excessVsIndex": 4.999584550202574,
+      "gapVsBaseline": -2.6149892292882004,
+      "avgCashShare": 10.428255686835469,
+      "worstYear": {
+        "year": 2026,
+        "ret": -12.639791458944593
+      }
+    },
+    {
+      "capital": 30000,
+      "method": "B",
+      "fee": "pct15",
+      "annual": 10.72305215295193,
+      "maxDrawdown": -21.45018357661187,
+      "excessVsIndex": 5.940472047905599,
+      "gapVsBaseline": -1.674101731585175,
+      "avgCashShare": 9.694967465315544,
+      "worstYear": {
+        "year": 2026,
+        "ret": -10.899864284434246
+      }
+    },
+    {
+      "capital": 50000,
+      "method": "A",
+      "fee": "w1min1",
+      "annual": 12.091220599129237,
+      "maxDrawdown": -19.16076847145015,
+      "excessVsIndex": 7.308640494082907,
+      "gapVsBaseline": -0.3059332854078676,
+      "avgCashShare": 13.60707361871416,
+      "worstYear": {
+        "year": 2026,
+        "ret": -9.42868551161028
+      }
+    },
+    {
+      "capital": 50000,
+      "method": "A",
+      "fee": "w2min5",
+      "annual": 11.041546833779247,
+      "maxDrawdown": -19.432877930247994,
+      "excessVsIndex": 6.258966728732917,
+      "gapVsBaseline": -1.3556070507578575,
+      "avgCashShare": 14.083467478272452,
+      "worstYear": {
+        "year": 2026,
+        "ret": -9.80786497088869
+      }
+    },
+    {
+      "capital": 50000,
+      "method": "A",
+      "fee": "pct15",
+      "annual": 10.841954496444629,
+      "maxDrawdown": -19.6444314281084,
+      "excessVsIndex": 6.059374391398299,
+      "gapVsBaseline": -1.5551993880924755,
+      "avgCashShare": 13.816742036955501,
+      "worstYear": {
+        "year": 2026,
+        "ret": -10.654906492158457
+      }
+    },
+    {
+      "capital": 50000,
+      "method": "B",
+      "fee": "w1min1",
+      "annual": 12.792933150123798,
+      "maxDrawdown": -19.97096145278705,
+      "excessVsIndex": 8.010353045077467,
+      "gapVsBaseline": 0.3957792655866932,
+      "avgCashShare": 5.954953468431578,
+      "worstYear": {
+        "year": 2026,
+        "ret": -11.249944334816265
+      }
+    },
+    {
+      "capital": 50000,
+      "method": "B",
+      "fee": "w2min5",
+      "annual": 11.436043022640273,
+      "maxDrawdown": -21.245052243199304,
+      "excessVsIndex": 6.653462917593943,
+      "gapVsBaseline": -0.9611108618968309,
+      "avgCashShare": 6.23738912296384,
+      "worstYear": {
+        "year": 2026,
+        "ret": -11.94609136624647
+      }
+    },
+    {
+      "capital": 50000,
+      "method": "B",
+      "fee": "pct15",
+      "annual": 11.347063482477072,
+      "maxDrawdown": -21.679604814263463,
+      "excessVsIndex": 6.564483377430742,
+      "gapVsBaseline": -1.0500904020600323,
+      "avgCashShare": 6.180336286690245,
+      "worstYear": {
+        "year": 2026,
+        "ret": -12.230553047978542
+      }
+    },
+    {
+      "capital": 100000,
+      "method": "A",
+      "fee": "w1min1",
+      "annual": 12.981672156844581,
+      "maxDrawdown": -19.18125753427563,
+      "excessVsIndex": 8.199092051798251,
+      "gapVsBaseline": 0.5845182723074771,
+      "avgCashShare": 6.845188218108449,
+      "worstYear": {
+        "year": 2026,
+        "ret": -10.137897505708104
+      }
+    },
+    {
+      "capital": 100000,
+      "method": "A",
+      "fee": "w2min5",
+      "annual": 12.44388535607699,
+      "maxDrawdown": -19.97327360937642,
+      "excessVsIndex": 7.66130525103066,
+      "gapVsBaseline": 0.04673147153988566,
+      "avgCashShare": 6.899188825827325,
+      "worstYear": {
+        "year": 2026,
+        "ret": -10.168542761823407
+      }
+    },
+    {
+      "capital": 100000,
+      "method": "A",
+      "fee": "pct15",
+      "annual": 11.715156226387657,
+      "maxDrawdown": -21.022207003316062,
+      "excessVsIndex": 6.932576121341327,
+      "gapVsBaseline": -0.6819976581494469,
+      "avgCashShare": 7.0897380954081255,
+      "worstYear": {
+        "year": 2026,
+        "ret": -11.160301395637074
+      }
+    },
+    {
+      "capital": 100000,
+      "method": "B",
+      "fee": "w1min1",
+      "annual": 13.129240400343178,
+      "maxDrawdown": -20.059590240718737,
+      "excessVsIndex": 8.346660295296848,
+      "gapVsBaseline": 0.7320865158060741,
+      "avgCashShare": 3.5003718849917917,
+      "worstYear": {
+        "year": 2026,
+        "ret": -11.32847623725739
+      }
+    },
+    {
+      "capital": 100000,
+      "method": "B",
+      "fee": "w2min5",
+      "annual": 12.617493245295353,
+      "maxDrawdown": -20.630809804106796,
+      "excessVsIndex": 7.834913140249023,
+      "gapVsBaseline": 0.22033936075824911,
+      "avgCashShare": 3.545062814751005,
+      "worstYear": {
+        "year": 2026,
+        "ret": -11.563566960077743
+      }
+    },
+    {
+      "capital": 100000,
+      "method": "B",
+      "fee": "pct15",
+      "annual": 11.641487249462369,
+      "maxDrawdown": -22.050867938519424,
+      "excessVsIndex": 6.8589071444160385,
+      "gapVsBaseline": -0.7556666350747356,
+      "avgCashShare": 3.532259614735931,
+      "worstYear": {
+        "year": 2026,
+        "ret": -12.60404480843107
+      }
+    },
+    {
+      "capital": 300000,
+      "method": "A",
+      "fee": "w1min1",
+      "annual": 13.50219606391203,
+      "maxDrawdown": -19.97541922276206,
+      "excessVsIndex": 8.7196159588657,
+      "gapVsBaseline": 1.1050421793749265,
+      "avgCashShare": 3.0731277814343767,
+      "worstYear": {
+        "year": 2026,
+        "ret": -10.400979236651608
+      }
+    },
+    {
+      "capital": 300000,
+      "method": "A",
+      "fee": "w2min5",
+      "annual": 13.322321933357028,
+      "maxDrawdown": -20.230933478926303,
+      "excessVsIndex": 8.539741828310698,
+      "gapVsBaseline": 0.9251680488199234,
+      "avgCashShare": 3.075491801966504,
+      "worstYear": {
+        "year": 2026,
+        "ret": -10.404993333381052
+      }
+    },
+    {
+      "capital": 300000,
+      "method": "A",
+      "fee": "pct15",
+      "annual": 12.120890978301313,
+      "maxDrawdown": -21.816754235178315,
+      "excessVsIndex": 7.338310873254983,
+      "gapVsBaseline": -0.2762629062357913,
+      "avgCashShare": 3.1155846690729727,
+      "worstYear": {
+        "year": 2026,
+        "ret": -11.264389748916404
+      }
+    },
+    {
+      "capital": 300000,
+      "method": "B",
+      "fee": "w1min1",
+      "annual": 13.41265503731297,
+      "maxDrawdown": -20.251400655338912,
+      "excessVsIndex": 8.63007493226664,
+      "gapVsBaseline": 1.0155011527758653,
+      "avgCashShare": 1.9958055464568931,
+      "worstYear": {
+        "year": 2026,
+        "ret": -11.46917503453695
+      }
+    },
+    {
+      "capital": 300000,
+      "method": "B",
+      "fee": "w2min5",
+      "annual": 13.287821476644247,
+      "maxDrawdown": -20.41663627278484,
+      "excessVsIndex": 8.505241371597917,
+      "gapVsBaseline": 0.8906675921071425,
+      "avgCashShare": 1.9940879067253447,
+      "worstYear": {
+        "year": 2026,
+        "ret": -11.61478661638352
+      }
+    },
+    {
+      "capital": 300000,
+      "method": "B",
+      "fee": "pct15",
+      "annual": 12.038488369768885,
+      "maxDrawdown": -22.209726594177116,
+      "excessVsIndex": 7.255908264722555,
+      "gapVsBaseline": -0.3586655147682194,
+      "avgCashShare": 2.028883872056287,
+      "worstYear": {
+        "year": 2026,
+        "ret": -12.468318338098861
+      }
+    }
+  ],
+  "notes": [
+    "annual、maxDrawdown、worstYear.ret 和 avgCashShare 的单位为 %；excessVsIndex 与 gapVsBaseline 的单位为百分点。",
+    "A 是每月拉回等权的整手近似；B 只换不调，属于偏离 L-093 原规则的对照。",
+    "gapVsBaseline 减原 L-093 分数仓 C1（单边 0.15%）；同费用、同 T 日锁量的分数仓对照见研究目录 results.json。",
+    "张数按排序日收盘锁定，下一交易日收盘成交；现金按 1.5% 年化；票息与退出终值沿用 L-093。",
+    "w1min1 与 w2min5 只含佣金，不含买卖价差、冲击和成交失败；历史结果不代表未来收益。",
+    "2018 年从 01-02 起，2026 年截至 11-27；最差一年中的这两个年份不是完整自然年。"
+  ]
+}

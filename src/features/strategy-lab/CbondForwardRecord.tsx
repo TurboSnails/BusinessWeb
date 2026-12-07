@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { LoadError, TableWrap } from '../../components/ui'
-import { DataJsonError, isAbortError, loadDataJson } from '../../utils/dataJson'
+import { DataJsonError, isAbortError, loadDataJson, siteFileUrl } from '../../utils/dataJson'
 import { fmtPct } from './LabTable'
 
 /**
@@ -67,6 +67,7 @@ export default function CbondForwardRecord(): JSX.Element {
 
   return (
     <div data-testid="lab-cbond-forward">
+      <p className="ss-p" id="lab-cbond-double-low-forward"><a href={siteFileUrl("invest/cbond-double-low-guide")}>查看可转债双低操作指南</a></p>
       <p className="ss-p" data-testid="lab-cbond-forward-latest">
         {latest
           ? <>最新名单 {latest.rankDate}（在市 {latest.listed} 只、可入选 {latest.eligible} 只）：{pending ? <strong>下一个交易日收盘买入</strong> : <>已于 {lastExecuted?.execDate} 收盘买入</>}。</>

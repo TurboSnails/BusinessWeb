@@ -35,6 +35,7 @@ const ICONS: Record<string, LucideIcon> = {
   '/invest/fundamental-quant': BookOpen,
   '/invest/factor-lab': Sparkles,
   '/invest/bear-market-options': Umbrella,
+  '/invest/cbond-double-low-guide': ListChecks,
   '/invest/mid-term/ai': Cpu,
   '/invest/mid-term/oncology': Microscope,
   '/invest/mid-term/adas': Car,

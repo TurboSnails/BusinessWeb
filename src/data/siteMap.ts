@@ -158,6 +158,7 @@ export const INVEST_GROUPS: HubGroup[] = [
       { path: '/invest/factor-lab', label: '因子实验室', short: '三市场因子挖掘与回测', desc: '长期因子挖掘的研究基建：三个市场的数据、引擎校验、试验登记簿与锁箱护栏、每一轮挖掘的进度和候选；通过检验也不自动加入综合策略，不构成买卖建议' },
       { path: '/invest/fundamental-quant', label: '基本面量化', short: 'A 股全市场选股器与因子证据', desc: 'A 股基本面量化工作台：按 8 套事先写定的规则给全 A 股打分（选股器），公开每个因子与规则 2005–2023 年的历史证据、扣成本回测与回撤，按月冻结名单做前推跟踪；附方法手册' },
       { path: '/invest/bear-market-options', label: '熊市期权策略对比', short: '四种熊市期权方案对比', desc: '笔记整理：QQQ 上正股分批定投、现金担保卖 Put / 车轮、LEAPS + 现金杠铃、动态 PMCC 四套方案在 V 型快反、2022 式漫长熊市、死猫跳三种行情下的模型推演成绩单，三条铁律（Delta 0.8–0.85、杠杆换现金垫、卖 Put 与 PMCC 参数边界）和按市场阶段、账户体量的对照表；附本站核对：名次主要由股票暴露决定。模型推演，不构成投资建议' },
+      { path: '/invest/cbond-double-low-guide', label: '可转债双低 · 操作指南', short: '可转债双低操作指南', desc: 'L-093 规则的实操换算，不影响综合策略仓位' },
     ],
   },
   {

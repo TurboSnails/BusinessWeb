@@ -254,6 +254,18 @@ const digestMonthSpec = {
 
 const beijingDay = iso => (typeof iso === 'string' && !Number.isNaN(Date.parse(iso)) ? new Date(Date.parse(iso) + 8 * 3600_000).toISOString().slice(0, 10) : null)
 
+// 操作指南 CONTRACT §3 的载荷含 calendar 对象，用 wrapped 保留该字段和站内巡检所需的 cn 日历。
+const cbondGuideAlertsSpec = {
+  shape: 'wrapped', schemaVersion: 1, frequency: 'intraday', calendar: 'cn', expectedLagDays: 2, currency: 'CNY', indent: 2,
+  units: { 'bonds.*.redeemPrice': 'CNY（每张）' },
+  derive: body => ({
+    asOf: beijingDay(body?.checkedAt),
+    source: body?.source,
+    status: rowsOf(body?.coverage?.failed).length || Object.values(body?.bonds ?? {}).some(bond => bond?.status === 'unknown')
+      ? 'partial' : 'complete',
+  }),
+}
+
 // 索引：最新一份小结的生成日（北京时间，与小结里的 asOf 同一口径）；每月初生成，45 天没有新一期算过期
 const digestIndexSpec = {
   shape: 'inline', schemaVersion: 1, frequency: 'monthly', calendar: 'days', expectedLagDays: 45, currency: null, units: {}, indent: 2,
@@ -283,6 +295,7 @@ export const exact = {
   'erp-rsrs-forward/l140.json': erpRsrsSpec,
   'limitdown-forward/l087.json': limitdownSpec,
   'cbond-forward/l093.json': cbondSpec,
+  'cbond-guide/alerts.json': cbondGuideAlertsSpec,
   'cbond-bsdl-forward/l139.json': cbondBsdlSpec,
   'gsr-silver-forward/l069.json': gsrSilverSpec,
   'lv-timing-forward/l110.json': lvTimingSpec,
