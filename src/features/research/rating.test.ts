@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isRatedUp, parseRating, ratingConflict, ratingTone } from './rating'
+import { isRatedUp, parseRating, ratingConflict, ratingGroup, ratingTone } from './rating'
 import { ratingBucket } from '../signals/ratingBucket'
 import { toneOf } from '../../data/notionNotes'
 import { parseCompanyRatings, themeResearchCode } from './companyRatings'
@@ -86,5 +86,24 @@ describe('companyRatings', () => {
     expect(themeResearchCode('hk', '00700')).toBe('0700.HK')
     expect(themeResearchCode('hk', '09988')).toBe('9988.HK')
     expect(themeResearchCode('cn', '000723')).toBe('000723')
+  })
+})
+
+describe('ratingGroup', () => {
+  it('中线题材里的评级写法都归到读者能区分的组', () => {
+    const cases: [string, string][] = [
+      ['持有', 'hold'], ['观察（优先重估）', 'conditional'], ['条件关注', 'conditional'],
+      ['高质量不追价', 'pricey'], ['不追价（周期顶部定价风险）', 'pricey'],
+      ['高风险观察', 'risky'], ['高风险观察（12-07 解禁 39.55%）', 'risky'],
+      ['观察', 'watch'], ['事件观察（不估值）', 'watch'], ['只作参考', 'watch'], ['等待证据', 'watch'],
+      ['回避', 'avoid'], ['回避（同一家公司，买 H 股）', 'avoid'], ['观察（A 股 688347 回避）', 'watch'],
+      ['H 股：条件关注；A 股：不追价', 'conditional'], ['优先关注', 'priority'], ['未估值', 'unrated'],
+    ]
+    for (const [raw, group] of cases) expect([raw, ratingGroup(raw)]).toEqual([raw, group])
+  })
+
+  it('不改原档位：持有仍是观察档，提醒邮件口径不变', () => {
+    expect(parseRating('持有').level).toBe('watch')
+    expect(isRatedUp('持有')).toBe(false)
   })
 })

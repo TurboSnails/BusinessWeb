@@ -31,6 +31,22 @@ describe('中线题材', () => {
     expect(screen.getByRole('link', { name: /分层观点与公司评级/ }).getAttribute('href')).toBe('/invest/ai-token-economics?tab=invest')
   })
 
+  it('相关公司按评级分组上色：持有在「可以拿着」、回避单列，开头的计数与卡片数一致', () => {
+    renderTheme('ai')
+    const board = screen.getByRole('region', { name: 'AI 主题相关公司' })
+    const holds = COMPANIES.filter((x) => x.rating === '持有')
+    const holdGroup = within(board).getByRole('region', { name: `可以拿着（${holds.length} 家）` })
+    for (const c of holds) expect(within(holdGroup).getByText(c.name)).toBeTruthy()
+    const avoids = COMPANIES.filter((x) => x.rating === '回避')
+    const avoidGroup = within(board).getByRole('region', { name: `回避（${avoids.length} 家）` })
+    for (const c of avoids) expect(within(avoidGroup).getByText(c.name).closest('li')?.getAttribute('data-group')).toBe('avoid')
+    // 优先重估的几家归到「到条件再考虑」
+    const recheck = COMPANIES.filter((x) => x.note === '优先重估')
+    expect(within(board).getByRole('region', { name: `到条件再考虑（${recheck.length} 家）` })).toBeTruthy()
+    const counted = within(board).getAllByRole('link', { name: /\d+ 家$/ }).reduce((sum, a) => sum + Number(a.textContent?.match(/(\d+) 家/)?.[1] ?? 0), 0)
+    expect(counted).toBe(within(board).getAllByRole('listitem').length)
+  })
+
   it('定制抗癌的细分方向直达精准肿瘤对应章节，公司链接到研究页', () => {
     renderTheme('oncology')
     expect(screen.getByRole('heading', { level: 1, name: '定制抗癌' })).toBeTruthy()
@@ -68,7 +84,7 @@ describe('中线题材', () => {
     expect(theme.catalysts.length).toBeGreaterThanOrEqual(3)
     expect(within(catalysts).getAllByRole('row')).toHaveLength(theme.catalysts.length + 1)
     const companies = screen.getByRole('region', { name: `${title}相关公司` })
-    expect(within(companies).getAllByRole('row')).toHaveLength(theme.companies.length + 1)
+    expect(within(companies).getAllByRole('listitem')).toHaveLength(theme.companies.length)
     for (const c of theme.companies) expect(within(companies).getByText(c.name)).toBeTruthy()
     // 估值现状写明现价没有达到 2:1，并给出站内卫星仓位规则
     expect(theme.valuation).toMatch(/2:1/)

@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Page } from '../components/ui'
-import { midTermTheme, type MidTermTheme as Theme, type ThemeLink } from '../data/midTermThemes'
+import { midTermTheme, type MidTermTheme as Theme, type ThemeCompany, type ThemeLink } from '../data/midTermThemes'
+import { RATING_GROUP_ORDER, ratingGroup, type RatingGroup } from '../features/research/rating'
 import '../styles/mid-term.css'
 
 function LinkGrid({ items, label }: { items: ThemeLink[]; label: string }): JSX.Element {
@@ -55,6 +56,65 @@ function Section({ title, children }: { title: string; children: ReactNode }): J
       <h2>{title}</h2>
       {children}
     </section>
+  )
+}
+
+/** 每组的颜色、记号和大白话：颜色只是辅助，记号与文字也能区分（色弱、黑白打印都能读） */
+const GROUP_INFO: Record<RatingGroup, { name: string; mark: string; hint: string }> = {
+  priority: { name: '优先关注', mark: '★', hint: '研究认为现在就值得重点看。' },
+  hold: { name: '可以拿着', mark: '✓', hint: '已经有的可以继续拿，但不急着加仓。' },
+  conditional: { name: '到条件再考虑', mark: '◎', hint: '价格或经营数据到了研究写的门槛，才考虑动手；没到就等。' },
+  pricey: { name: '好公司，现在太贵', mark: '◐', hint: '生意不错，但现价已经把好消息算进去了，等回调。' },
+  watch: { name: '先看着', mark: '○', hint: '还缺证据或估值不划算，放进观察清单跟踪就好。' },
+  risky: { name: '风险大，只当彩票', mark: '△', hint: '可能大涨也可能归零，要买就小到亏光也不心疼。' },
+  avoid: { name: '回避', mark: '✕', hint: '研究不建议碰，原因写在每家的要点里。' },
+  unrated: { name: '未估值', mark: '·', hint: '还没有估值结论。' },
+}
+
+function CompanyBoard({ theme }: { theme: Theme }): JSX.Element {
+  const groups = RATING_GROUP_ORDER.map((g) => ({ g, items: theme.companies.filter((c) => ratingGroup(c.rating) === g) })).filter((x) => x.items.length > 0)
+  const card = (c: ThemeCompany, g: RatingGroup) => (
+    <li key={`${c.name}-${c.code}`} className="mt-co" data-group={g}>
+      <div className="mt-co__head">
+        <strong className="mt-co__name">{c.name}</strong>
+        <span className="mt-code">{c.code}</span>
+      </div>
+      <span className="mt-co__rating" data-group={g}>
+        <span aria-hidden="true">{GROUP_INFO[g].mark}</span> {c.rating}
+      </span>
+      <p className="mt-co__note">{c.note}</p>
+      {c.to && (
+        <Link to={c.to} className="mt-co__link" aria-label={`${c.name}的公司分析`}>
+          公司分析 →
+        </Link>
+      )}
+    </li>
+  )
+  return (
+    <div className="mt-board" role="region" aria-label={`${theme.title}相关公司`}>
+      <p className="mt-board__lead">
+        这 {theme.companies.length} 家里，
+        {groups.map(({ g, items }, i) => (
+          <span key={g}>
+            {i > 0 && '，'}
+            <a href={`#mt-group-${theme.id}-${g}`} className="mt-board__count" data-group={g}>
+              <span aria-hidden="true">{GROUP_INFO[g].mark}</span> {GROUP_INFO[g].name} {items.length} 家
+            </a>
+          </span>
+        ))}
+        。颜色和记号只帮你快速扫一眼，具体结论以每家的要点和公司分析为准。
+      </p>
+      {groups.map(({ g, items }) => (
+        <section key={g} className="mt-group" id={`mt-group-${theme.id}-${g}`} aria-label={`${GROUP_INFO[g].name}（${items.length} 家）`}>
+          <h3 className="mt-group__title" data-group={g}>
+            <span className="mt-group__mark" aria-hidden="true">{GROUP_INFO[g].mark}</span>
+            {GROUP_INFO[g].name}
+            <small>{items.length} 家 · {GROUP_INFO[g].hint}</small>
+          </h3>
+          <ul className="mt-cos">{items.map((c) => card(c, g))}</ul>
+        </section>
+      ))}
+    </div>
   )
 }
 
@@ -124,24 +184,7 @@ export function MidTermThemeView({ theme }: { theme: Theme }): JSX.Element {
       </div>
 
       <Section title="相关公司">
-        <Table
-          label={`${theme.title}相关公司`}
-          head={['公司', '评级', '要点', '研究页']}
-          rows={theme.companies.map((c) => [
-            <span key="n">
-              <strong>{c.name}</strong> <span className="mt-code">{c.code}</span>
-            </span>,
-            c.rating,
-            c.note,
-            c.to ? (
-              <Link key="l" to={c.to} aria-label={`${c.name}的公司分析`}>
-                公司分析 →
-              </Link>
-            ) : (
-              '—'
-            ),
-          ])}
-        />
+        <CompanyBoard theme={theme} />
         <p className="mt-valuation">
           <strong>估值现状：</strong>
           {theme.valuation}

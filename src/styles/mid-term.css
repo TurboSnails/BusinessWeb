@@ -175,3 +175,102 @@
 .mt-table td:nth-child(2) {
   min-width: 5em;
 }
+
+/* ---------- 相关公司：按评级分组的彩色卡片 ----------
+   色板经 dataviz 校验（正常视力两两 ΔE ≥ 15）；蓝紫两色对红色弱接近，所以每组另有记号和文字，颜色只作辅助。
+   琥珀对底色对比只有 3:1：颜色只用在边框、圆点和浅底，文字一律用正文色。 */
+.mt-page {
+  --mt-g-priority: #1E6B3E;
+  --mt-g-hold: #2F7A4D;
+  --mt-g-conditional: #2563B0;
+  --mt-g-pricey: #C9952A;
+  --mt-g-watch: #8A857A;
+  --mt-g-risky: #A04BC0;
+  --mt-g-avoid: #B5352B;
+  --mt-g-unrated: #8A857A;
+}
+.mt-board [data-group='priority'] { --mt-g: var(--mt-g-priority); }
+.mt-board [data-group='hold'] { --mt-g: var(--mt-g-hold); }
+.mt-board [data-group='conditional'] { --mt-g: var(--mt-g-conditional); }
+.mt-board [data-group='pricey'] { --mt-g: var(--mt-g-pricey); }
+.mt-board [data-group='watch'] { --mt-g: var(--mt-g-watch); }
+.mt-board [data-group='risky'] { --mt-g: var(--mt-g-risky); }
+.mt-board [data-group='avoid'] { --mt-g: var(--mt-g-avoid); }
+.mt-board [data-group='unrated'] { --mt-g: var(--mt-g-unrated); }
+
+.mt-board__lead { margin: 0 0 6px; line-height: 1.9; }
+.mt-board__count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--mt-g) 45%, transparent);
+  background: color-mix(in srgb, var(--mt-g) 10%, var(--bg-card));
+  color: var(--text-primary);
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mt-board__count span { color: var(--mt-g); font-weight: 700; }
+.mt-board__count:hover { border-color: var(--mt-g); }
+.mt-board__count:focus-visible { outline: 2px solid var(--mt-g); outline-offset: 2px; }
+
+.mt-group { margin-top: 18px; scroll-margin-top: 90px; }
+.mt-group__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+.mt-group__title small { color: var(--text-secondary); font-weight: 400; font-size: 13px; }
+.mt-group__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--mt-g);
+  color: var(--bg-card);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.mt-cos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 10px;
+}
+.mt-co {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--mt-g);
+  border-radius: 8px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--mt-g) 7%, var(--bg-card)), var(--bg-card) 55%);
+}
+.mt-co__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.mt-co__name { font-size: 15px; }
+.mt-co__rating {
+  align-self: flex-start;
+  display: inline-flex;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--mt-g) 50%, transparent);
+  background: color-mix(in srgb, var(--mt-g) 12%, var(--bg-card));
+  color: var(--text-primary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.mt-co__rating span { color: var(--mt-g); font-weight: 700; }
+.mt-co__note { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 1.7; }
+.mt-co__link { margin-top: auto; align-self: flex-start; font-size: 13px; }

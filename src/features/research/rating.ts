@@ -43,6 +43,26 @@ export const isRatedUp = (raw: string | null | undefined): boolean => {
   return level === 'conditional' || level === 'priority'
 }
 
+/**
+ * 展示分组：在 parseRating 的档位上再细分「观察」里读者最想区分的几种，供公司清单按颜色分组。
+ * 不改 level（提醒邮件、isRatedUp 仍按原档位）。组合写法「H 股：条件关注；A 股：不追价」取第一段；
+ * 括号里的「优先重估」视同条件关注（研究要求先重估再升级，是最接近能动手的一档）。
+ */
+export type RatingGroup = 'priority' | 'hold' | 'conditional' | 'pricey' | 'watch' | 'risky' | 'avoid' | 'unrated'
+export const RATING_GROUP_ORDER: readonly RatingGroup[] = ['priority', 'hold', 'conditional', 'pricey', 'watch', 'risky', 'avoid', 'unrated']
+export function ratingGroup(raw: string | null | undefined): RatingGroup {
+  const label = (raw ?? '').trim().replace(/^(?:[AH]|港|美)\s*股[：:]\s*/, '')
+  const r = parseRating(label)
+  if (r.level === 'avoid') return 'avoid'
+  if (r.level === 'priority') return 'priority'
+  if (r.level === 'unrated') return 'unrated'
+  if (/^持有/.test(label)) return 'hold'
+  if (r.level === 'conditional' || /优先重估/.test(label)) return 'conditional'
+  if (/高风险/.test(label)) return 'risky'
+  if (/不追/.test(label)) return 'pricey'
+  return 'watch'
+}
+
 /** 展示色调（语义名，各页面自行映射到颜色） */
 export type RatingTone = 'good' | 'watch' | 'warn' | 'bad' | 'none'
 export function ratingTone(raw: string | null | undefined): RatingTone {
