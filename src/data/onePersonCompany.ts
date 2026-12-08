@@ -1,10 +1,10 @@
 // 「AI 时代的一人公司」24 周课程、我的战略 V1.0 与第一条生产线。
-// 来源：课程大纲 AI_one_person_company.pdf，第一课、第二课学习档案（2026-12-07）。
+// 来源：课程大纲 AI_one_person_company.pdf，第一至第四课学习档案（2026-12-07、12-08）。
 // 只记已经发生的事；没做的事标「计划」，不写成已完成。
 
 export const OPC_AS_OF = '2026-12-08'
-/** 已上完的课对应到第几周；下一课是第 3 周「知识库与上下文管理」 */
-export const OPC_WEEKS_DONE = 2
+/** 已上完的课对应到第几周；第一阶段（第 1–4 周）已上完，下一课是第 5 周「视觉设计与审美」 */
+export const OPC_WEEKS_DONE = 4
 export const OPC_TOTAL_WEEKS = 24
 
 export interface Role {
@@ -90,15 +90,17 @@ export const COURSE_STAGES: readonly CourseStage[] = [
 ]
 
 /** 这一周在学什么 */
-export const THIS_WEEK = { week: 3, title: '知识库与上下文管理', doing: '给 BusinessWeb 建研究记忆：企业、行业、事件、策略和说过的话连起来，让每次研究都给下一次省力。' }
+export const THIS_WEEK = { week: 5, title: '视觉设计与审美', doing: '给投资研究和 AI 创作两个品牌定视觉：色彩、字体、图表和封面长什么样。' }
 
-/** 前两周记下来、贴在桌前的话 */
+/** 第一阶段（前四周）记下来、贴在桌前的话 */
 export const DESK_NOTES: readonly string[] = [
   '股票和视频不是客户。客户是有明确需求的人。',
   '技术是手段，客户拿到的结果才是商品。',
   '先手工跑通，再把稳定、重复的部分自动化。',
   '证据够才下有条件的结论；证据不够，只给事实，或者不发。',
   '别把「可能互相带客户」当成已经验证的事。',
+  '自动化是为了价值，不为自动化而自动化。',
+  '经营不是把所有事都做起来，而是决定哪些扩大、哪些调整、哪些停下。',
 ]
 
 export interface StrategyItem {
@@ -235,6 +237,64 @@ export const WEEKLY_REVIEW: readonly string[] = [
   '投入了多少时间和钱？',
   '沉淀了哪些可复用的资产？',
   '下周继续、调整还是暂停哪些项目？',
+]
+
+/**
+ * 需求挖掘实验 #1：从投资工具的差评、投诉和求助里找没被满足的需求。
+ * 计划，还没开始。预算和通过线写在开始之前，到上限就复盘，不事后改线。
+ */
+export const DEMAND_TRIAL = {
+  title: '需求挖掘实验 #1：投资工具',
+  status: '计划，还没开始',
+  question: '个人投资者用现有的投资工具时，反复抱怨、却一直没人好好解决的是什么？有没有人愿意为解决它付钱？',
+}
+
+export const DEMAND_TRIAL_BUDGET: readonly { item: string; limit: string }[] = [
+  { item: '时间盒', limit: '6 周' },
+  { item: '人工上限', limit: '20 小时' },
+  { item: '花钱上限', limit: '500 元' },
+]
+
+export const DEMAND_TRIAL_SOURCES: readonly { source: string; what: string }[] = [
+  { source: '应用商店评论', what: '股票、基金、量化类 App 的 1–3 星公开评论' },
+  { source: '投诉平台', what: '和投资 App、投顾服务有关的公开投诉' },
+  { source: '投资社区求助帖', what: '雪球、集思录、知乎上「有没有工具能……」这类提问' },
+  { source: '开源工具的 issue', what: 'AKShare、vn.py 这类项目里反复出现的功能请求' },
+]
+
+export const DEMAND_TRIAL_STEPS: readonly { name: string; detail: string; gate: string }[] = [
+  {
+    name: '圈定样本',
+    detail: '选 8–10 个工具，覆盖行情选股、基金组合、量化回测、数据查询四类。',
+    gate: '每个来源记下日期、条数和怎么抽的，说不清来路的不用。',
+  },
+  {
+    name: 'AI 归类',
+    detail: '让 AI 按「想做成什么事却做不成」归类，不按情绪归类；每类留 3 条原话。',
+    gate: '我随机抽 50 条复核，归类对得上的不到八成，就改提示词重来。',
+  },
+  {
+    name: '筛需求',
+    detail: '把类别按出现次数和抱怨程度排好，先去找反证。',
+    gate: '同一个需求至少在 3 个工具或 2 类来源里出现；已有免费工具解决得不错的划掉；碰到荐股、代客理财、保证收益的直接划掉。',
+  },
+  {
+    name: '算账',
+    detail: '谁付钱、同类产品卖多少、做出第一版要多少小时、要不要买授权数据。',
+    gate: '能收钱的第一版 40 小时内做得出来，用到的数据能合法使用和展示。',
+  },
+  {
+    name: '找人验证',
+    detail: '挑最好的 1 个，做原型或落地页，找 10 个目标用户聊。',
+    gate: '10 人里至少 3 人愿意预付、留下付费意向或约好下次试用；不到就算不通过。',
+  },
+]
+
+/** 开始前先写下的猜想，免得事后改口。猜中不算通过，以第 3、5 关为准。 */
+export const DEMAND_TRIAL_GUESSES: readonly string[] = [
+  '钱分散在几个券商和基金平台，没法合起来看总收益、总仓位和真实风险。',
+  '回测工具要么门槛高，要么不扣手续费和滑点，结果好看却误导人。',
+  '基金买多了，说不清自己到底重仓了哪些行业、哪些股票。',
 ]
 
 /** 当前所在的阶段（按已上完的周数推算） */

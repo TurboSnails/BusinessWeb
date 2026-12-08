@@ -5,7 +5,8 @@ import '../styles/hub-pages.css'
 import '../styles/one-person-company.css'
 import { AnchorNav, Note, Page } from '../components/ui'
 import {
-  BUSINESS_LINES, COURSE_STAGES, DESK_NOTES, EVIDENCE_TAGS, FOUR_WEEK_PLAN, HALF_YEAR_TARGETS, MINDSET_SHIFT,
+  BUSINESS_LINES, COURSE_STAGES, DEMAND_TRIAL, DEMAND_TRIAL_BUDGET, DEMAND_TRIAL_GUESSES, DEMAND_TRIAL_SOURCES,
+  DEMAND_TRIAL_STEPS, DESK_NOTES, EVIDENCE_TAGS, FOUR_WEEK_PLAN, HALF_YEAR_TARGETS, MINDSET_SHIFT,
   OPC_TOTAL_WEEKS, OPC_WEEKS_DONE, PIPELINE_STEPS, QUALITY_GATES, QUANT_CHECKLIST, RISKS,
   STRATEGY_V1, THIS_WEEK, THREE_ROLES, TIME_SHARES, WEEKLY_HOURS, WEEKLY_REVIEW, currentStage, weekState,
 } from '../data/onePersonCompany'
@@ -15,6 +16,7 @@ const SECTIONS = [
   { id: 'opc-what', label: '做哪几件事' },
   { id: 'opc-course', label: '24 周' },
   { id: 'opc-pipeline', label: '第一条生产线' },
+  { id: 'opc-trial', label: '需求实验' },
   { id: 'opc-days', label: '怎么过每一周' },
 ] as const
 
@@ -151,7 +153,7 @@ export default function OnePersonCompany(): JSX.Element {
           })}
         </ol>
         <aside className="opc-desk" aria-label="贴在桌前的话">
-          <h3>前两周记下的话，贴在桌前</h3>
+          <h3>第一阶段记下的话，贴在桌前</h3>
           <ul>
             {DESK_NOTES.map(n => <li key={n}>{n}</li>)}
           </ul>
@@ -200,8 +202,45 @@ export default function OnePersonCompany(): JSX.Element {
         </ol>
       </section>
 
+      <section id="opc-trial" className="opc-section" aria-labelledby="opc-trial-title">
+        <Chapter id="opc-trial" no={5} title={DEMAND_TRIAL.title}>
+          听人说有人靠 AI 翻亚马逊评论找到了没人做的细分需求。我不卖货，就把这个办法用在离我最近的地方：投资工具的差评、投诉和求助帖。
+        </Chapter>
+        <p className="opc-trial__status"><span>{DEMAND_TRIAL.status}</span>{DEMAND_TRIAL.question}</p>
+        <ul className="opc-targets opc-trial__budget" aria-label="实验上限">
+          {DEMAND_TRIAL_BUDGET.map(b => <li key={b.item}><strong>{b.limit}</strong><span>{b.item}</span></li>)}
+        </ul>
+        <p className="opc-fine">三个上限先到哪个算哪个，到了就停下复盘：继续、调整还是退出。时间从「商业需求验证」那份里出，一周约 3 小时。</p>
+
+        <h3 className="opc-sub">去哪儿听抱怨</h3>
+        <ul className="opc-risks">
+          {DEMAND_TRIAL_SOURCES.map(s => <li key={s.source}><strong>{s.source}</strong><span>{s.what}</span></li>)}
+        </ul>
+        <p className="opc-fine">只看公开内容，守各平台的条款；能手工抽样就不批量抓；不存用户名，引用的原话改写成匿名。</p>
+
+        <h3 className="opc-sub">五步，每步一道关</h3>
+        <ol className="opc-flow opc-trial__steps">
+          {DEMAND_TRIAL_STEPS.map((s, i) => (
+            <li key={s.name}>
+              <span className="opc-flow__no">{i + 1}</span>
+              <div><strong>{s.name}</strong><p>{s.detail}</p><p className="opc-trial__gate">关：{s.gate}</p></div>
+            </li>
+          ))}
+        </ol>
+
+        <h3 className="opc-sub">开始前先写下的猜想</h3>
+        <ul className="opc-checklist opc-trial__guesses">
+          {DEMAND_TRIAL_GUESSES.map(g => <li key={g}>{g}</li>)}
+        </ul>
+        <p className="opc-fine">先写下来，免得事后改口。猜中了不算通过，以第 3、5 关为准。</p>
+
+        <p className="opc-fine">
+          为什么先挑投资工具、不做亚马逊：我每天在用，<Link to="/invest">投资</Link>栏目里本来就有一堆工具；不压货，也不垫钱；挖出来的需求能直接接到「投资研究媒体」和「商业产品孵化」两件事上。不管结果怎样，都算半年目标里 10 个「商业需求验证」的第 1 个，不通过就照实写不通过。这也是第 11–12 周「需求挖掘」「商业机会验证」的提前练习。
+        </p>
+      </section>
+
       <section id="opc-days" className="opc-section" aria-labelledby="opc-days-title">
-        <Chapter id="opc-days" no={5} title="怎么过每一周">工资还是主业，这些都在下班和周末里。</Chapter>
+        <Chapter id="opc-days" no={6} title="怎么过每一周">工资还是主业，这些都在下班和周末里。</Chapter>
         <div className="opc-two">
           <div>
             <h3 className="opc-sub">一周 {WEEKLY_HOURS} 小时，大概这么分</h3>

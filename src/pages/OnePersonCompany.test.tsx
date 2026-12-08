@@ -28,7 +28,7 @@ describe('OnePersonCompany 页面', () => {
     wrap()
     expect(screen.getByRole('heading', { level: 1, name: '我的一人公司' })).toBeTruthy()
     expect(screen.getByRole('link', { name: '自由之路' }).getAttribute('href')).toBe('/life')
-    expect(screen.getByText(/这周在学「知识库与上下文管理」/)).toBeTruthy()
+    expect(screen.getByText(/这周在学「视觉设计与审美」/)).toBeTruthy()
   })
 
   it('三样东西、四件事、六道关、五个证据标签都在', () => {
@@ -39,12 +39,23 @@ describe('OnePersonCompany 页面', () => {
     expect(document.querySelectorAll('.opc-evidence > div')).toHaveLength(5)
   })
 
+  it('需求挖掘实验：标为计划，写明三个上限、五道关和事先写下的猜想', () => {
+    wrap()
+    const trial = document.getElementById('opc-trial')!
+    expect(trial.textContent).toMatch('计划，还没开始')
+    for (const b of ['6 周', '20 小时', '500 元']) expect(trial.textContent).toMatch(b)
+    expect(trial.querySelectorAll('.opc-trial__steps li')).toHaveLength(5)
+    expect(trial.querySelectorAll('.opc-trial__gate')).toHaveLength(5)
+    expect(trial.querySelectorAll('.opc-trial__guesses li')).toHaveLength(3)
+    expect(screen.getByRole('link', { name: '需求实验' }).getAttribute('href')).toBe('#opc-trial')
+  })
+
   it('当前阶段默认展开、标为 step，其余收起', () => {
     wrap()
     const stages = [...document.querySelectorAll<HTMLLIElement>('.opc-stage')]
     const current = stages.filter(s => s.getAttribute('aria-current') === 'step')
     expect(current).toHaveLength(1)
-    expect(current[0].textContent).toMatch('AI 组织与管理')
+    expect(current[0].textContent).toMatch('审美与内容创作')
     expect(current[0].querySelector('details')?.open).toBe(true)
     expect(stages.filter(s => s.querySelector('details')?.open)).toHaveLength(1)
   })

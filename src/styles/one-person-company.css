@@ -702,6 +702,45 @@
   color: var(--text-tertiary);
 }
 
+/* 需求挖掘实验：状态印、上限、每步的关、开始前的猜想 */
+.opc-trial__status {
+  max-width: 720px;
+  margin: 0 0 20px;
+  line-height: 1.8;
+}
+
+.opc-trial__status span {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 0 8px;
+  border: 1px solid var(--accent-warm);
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  color: var(--accent-warm);
+  transform: rotate(-2deg);
+}
+
+.opc-trial__budget {
+  max-width: 480px;
+  margin-bottom: 8px;
+}
+
+.opc-flow p.opc-trial__gate {
+  color: var(--text-primary);
+}
+
+.opc-trial__guesses {
+  grid-template-columns: 1fr;
+  max-width: 720px;
+  font-family: var(--font-hand);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.opc-trial__guesses li::before {
+  content: '？';
+}
+
 .opc-plan {
   max-width: 720px;
   margin: 0;
