@@ -191,3 +191,16 @@ def test_esop_bracket_price_and_holder_block():
 
     assert parse_esop_complete_text("成交均价为【8.525】元/股")["avg_price"] == 8.525
     assert "股东转让" in stock_source("通过大宗交易方式（控股股东大宗交易转让）购买")
+
+
+def test_parse_jgdy_slim_columns():
+    import pandas as pd
+    from factorlab.sources.cn_disclose import jgdy_events, parse_jgdy
+
+    raw = pd.DataFrame({"SECUCODE": ["000001.SZ"] * 2, "SECURITY_CODE": ["000001"] * 2, "SECURITY_NAME_ABBR": ["平安银行"] * 2,
+                        "NOTICE_DATE": ["2022-05-06"] * 2, "RECEIVE_START_DATE": ["2022-05-05"] * 2,
+                        "RECEIVE_END_DATE": ["2022-05-05"] * 2, "RECEIVE_OBJECT": ["甲基金", "乙证券"],
+                        "RECEIVE_WAY_EXPLAIN": ["特定对象调研"] * 2, "NUM": [1, 2], "SUM": [2, 2],
+                        "ORG_TYPE": ["基金管理公司", "证券公司"], "IS_SOURCE": ["1", "1"]})
+    ev = jgdy_events(parse_jgdy(raw))
+    assert len(ev) == 1 and ev.iloc[0]["n_fund"] == 1 and ev.iloc[0]["n_broker"] == 1 and ev.iloc[0]["ann_lag_days"] == 1

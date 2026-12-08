@@ -52,6 +52,9 @@ JGDY_COLS = (
     "RECEIVE_OBJECT_TYPE,RECEIVE_OBJECT,OBJECT_CODE,SOURCE,RECEIVE_PLACE,RECEIVE_WAY,RECEIVE_WAY_EXPLAIN,"
     "INVESTIGATORS,RECEPTIONIST,NUM,IS_MAX_REPORT,EUTIME,SUM,ORG_TYPE,ORG_TYPE_CODE,IS_SOURCE,NUMBERNEW"
 )
+# 精简列（2026-12-08）：带调研人员 / 接待人员 / 地点等长文本时单页响应约 50 秒，去掉后约 1.5 秒；H1 用到的字段都在
+JGDY_COLS_SLIM = ("SECUCODE,SECURITY_CODE,SECURITY_NAME_ABBR,NOTICE_DATE,RECEIVE_START_DATE,RECEIVE_END_DATE,"
+                  "RECEIVE_OBJECT,RECEIVE_WAY_EXPLAIN,NUM,SUM,ORG_TYPE,IS_SOURCE")
 JGDY_RENAME = {
     "SECURITY_CODE": "code", "SECURITY_NAME_ABBR": "name", "ORG_CODE": "company_org_code",
     "NOTICE_DATE": "ann_date", "RECEIVE_START_DATE": "survey_start", "RECEIVE_END_DATE": "survey_end",
@@ -177,24 +180,37 @@ def _jgdy_unit(is_source: str, a: date, b: date, d: Path, log: Log) -> tuple[int
     settled = b < date.today() - timedelta(days=REFETCH_DAYS)
     if settled and (f.exists() or fe.exists()):
         return 0, 0
-    def fetch(x: date, y: date) -> pd.DataFrame:
-        filt = f"(NOTICE_DATE>='{x:%F}')(NOTICE_DATE<'{y:%F}')(IS_SOURCE=\"{is_source}\")"
+    def fetch(x: date, y: date, extra: str) -> pd.DataFrame:
+        filt = f"(NOTICE_DATE>='{x:%F}')(NOTICE_DATE<'{y:%F}')(IS_SOURCE=\"{is_source}\"){extra}"
         return dc_fetch_all(JGDY_REPORT, filt, ("SECURITY_CODE,RECEIVE_START_DATE,NUM,NOTICE_DATE", "1,1,1,1"),
-                            JGDY_COLS, 99, log, f"jgdy s{is_source} {x:%Y%m%d}")
+                            JGDY_COLS_SLIM, 99, log, f"jgdy s{is_source} {x:%Y%m%d}{extra[:6]}")
 
-    # 接口最多翻到约 100 页（99 行/页），超过就「服务器繁忙」：先探总行数，超过 95 页的周拆成按天取
-    filt = f"(NOTICE_DATE>='{a:%F}')(NOTICE_DATE<'{b:%F}')(IS_SOURCE=\"{is_source}\")"
-    head = dc_get({"reportName": JGDY_REPORT, "columns": "SECURITY_CODE", "pageSize": 1, "pageNumber": 1,
-                   "filter": filt, "source": "WEB", "client": "WEB"}, log, f"jgdy s{is_source} {tag} count")
-    n = int(head["count"]) if head else 0
-    if n > 95 * 99:
-        parts = [fetch(a + timedelta(days=k), a + timedelta(days=k + 1)) for k in range((b - a).days)]
-        df = pd.concat([x for x in parts if len(x)], ignore_index=True) if any(len(x) for x in parts) else pd.DataFrame()
-        if len(df) != n:
-            raise RuntimeError(f"jgdy s{is_source} {tag} 按天拆分后行数不符 {len(df)}/{n}")
-        log(f"jgdy s{is_source} {tag} {n} 行，超过分页上限，已按天拆分")
-    else:
-        df = fetch(a, b) if n else pd.DataFrame()
+    def count(x: date, y: date, extra: str) -> int:
+        filt = f"(NOTICE_DATE>='{x:%F}')(NOTICE_DATE<'{y:%F}')(IS_SOURCE=\"{is_source}\"){extra}"
+        h = dc_get({"reportName": JGDY_REPORT, "columns": "SECURITY_CODE", "pageSize": 1, "pageNumber": 1,
+                    "filter": filt, "source": "WEB", "client": "WEB"}, log, f"jgdy s{is_source} {x:%Y%m%d} count")
+        return int(h["count"]) if h else 0
+
+    # 2026-12-08 起只取 H1 用得到的两部分（约为全量的四分之一）：每次调研的第一行（NUM=1，带调研日 / 公告日 / 方式）
+    # 和基金公司的全部行（算基金家数）。这样下载的周 fetch_mode = "num1+fund"，n_org（全部机构家数）不可用。
+    # 接口最多翻到约 100 页（99 行/页），超过就「服务器繁忙」：超过 95 页的查询拆成按天取。
+    parts = []
+    for extra in ("(NUM=1)", '(ORG_TYPE="基金管理公司")'):
+        n = count(a, b, extra)
+        if n == 0:
+            continue
+        if n > 95 * 99:
+            got = pd.concat([x for x in (fetch(a + timedelta(days=k), a + timedelta(days=k + 1), extra)
+                                         for k in range((b - a).days)) if len(x)], ignore_index=True)
+            log(f"jgdy s{is_source} {tag}{extra} {n} 行，超过分页上限，已按天拆分")
+        else:
+            got = fetch(a, b, extra)
+        if len(got) != n:
+            raise RuntimeError(f"jgdy s{is_source} {tag}{extra} 行数不符 {len(got)}/{n}")
+        parts.append(got)
+    df = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    if len(df):
+        df["fetch_mode"] = "num1+fund"
     if len(df) == 0:
         if settled:
             fe.touch()
@@ -259,9 +275,11 @@ def parse_jgdy(df: pd.DataFrame) -> pd.DataFrame:
     df["code"] = df["code"].astype(str).str.zfill(6)
     for c in ("ann_date", "survey_start", "survey_end"):
         df[c] = pd.to_datetime(df[c], errors="coerce")
-    df["update_time"] = pd.to_datetime(df["update_time"], errors="coerce")
+    if "update_time" in df:
+        df["update_time"] = pd.to_datetime(df["update_time"], errors="coerce")
     for c in ("seq_in_event", "n_org_event", "seq_new"):
-        df[c] = pd.to_numeric(df[c], errors="coerce")
+        if c in df:
+            df[c] = pd.to_numeric(df[c], errors="coerce")
     df["is_source"] = df["is_source"].astype(str)
     df = df.drop(columns=[c for c in ("SECUCODE",) if c in df.columns])
     df = df.drop_duplicates(["code", "survey_start", "ann_date", "org_name", "seq_in_event", "is_source"])
@@ -271,9 +289,11 @@ def parse_jgdy(df: pd.DataFrame) -> pd.DataFrame:
 def jgdy_events(df: pd.DataFrame) -> pd.DataFrame:
     """事件级汇总：同一 (code, survey_start, ann_date, is_source) 为一次调研；机构家数按明细行去重机构名计。"""
     g = df.groupby(["code", "survey_start", "ann_date", "is_source"], as_index=False)
-    ev = g.agg(name=("name", "first"), n_rows=("org_name", "size"), n_org=("org_name", "nunique"),
-               n_org_reported=("n_org_event", "max"), survey_end=("survey_end", "max"),
-               way=("way", "first"), source_code=("source_code", "first"))
+    agg = dict(name=("name", "first"), n_rows=("org_name", "size"), n_org=("org_name", "nunique"),
+               n_org_reported=("n_org_event", "max"), survey_end=("survey_end", "max"), way=("way", "first"))
+    if "source_code" in df:   # 精简列下载的周没有这一列
+        agg["source_code"] = ("source_code", "first")
+    ev = g.agg(**agg)
     for key, t in (("fund", ["基金管理公司"]), ("broker", ["证券公司", "证券研究所"]),
                    ("insurance", ["保险资产管理公司", "寿险公司", "财产保险公司", "保险公司"]),
                    ("private", ["资产管理公司", "投资公司", "私募基金", "信托公司"])):
