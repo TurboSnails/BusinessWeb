@@ -1,0 +1,58 @@
+{
+ "note": "WSJ peyields 页面内嵌 mdc_peAndYields 数据块（原样）",
+ "url": "https://www.wsj.com/market-data/stocks/peyields",
+ "retrievedAt": "2026-12-08T02:50:24Z",
+ "footnote": "P/E data based on as-reported earnings; estimate data based on operating earnings.",
+ "block": {
+  "timestamp": "Friday, December 04, 2026",
+  "tradeDate": "2026-12-04T00:00:00",
+  "instruments": [
+   {
+    "instrumentId": "343303",
+    "name": "Russell 2000 Index",
+    "priceEarningsRatio": "19.75",
+    "priceEarningsRatioEstimate": "27.13",
+    "priceEarningsRatio52WeekAgo": "36.75",
+    "ticker": "RUT",
+    "yield": "1.59",
+    "yield52WeekAgo": "1.31",
+    "formattedPriceEarningsRatio": "19.75",
+    "formattedPriceEarningsRatio52WeekAgo": "36.75",
+    "formattedPriceEarningsRatioEstimate": "27.13",
+    "formattedYield": "1.59",
+    "formattedYield52WeekAgo": "1.31"
+   },
+   {
+    "instrumentId": "343343",
+    "name": "NASDAQ 100 Index",
+    "priceEarningsRatio": "29.27",
+    "priceEarningsRatioEstimate": "20.77",
+    "priceEarningsRatio52WeekAgo": "34.17",
+    "ticker": "RIXF",
+    "yield": "0.68",
+    "yield52WeekAgo": "0.62",
+    "formattedPriceEarningsRatio": "29.27",
+    "formattedPriceEarningsRatio52WeekAgo": "34.17",
+    "formattedPriceEarningsRatioEstimate": "20.77",
+    "formattedYield": "0.68",
+    "formattedYield52WeekAgo": "0.62"
+   },
+   {
+    "instrumentId": "497001",
+    "name": "S&P 500 Index",
+    "priceEarningsRatio": "21.09",
+    "priceEarningsRatioEstimate": "18.69",
+    "priceEarningsRatio52WeekAgo": "25.49",
+    "ticker": "INX",
+    "yield": "1.17",
+    "yield52WeekAgo": "1.15",
+    "formattedPriceEarningsRatio": "21.09",
+    "formattedPriceEarningsRatio52WeekAgo": "25.49",
+    "formattedPriceEarningsRatioEstimate": "18.69",
+    "formattedYield": "1.17",
+    "formattedYield52WeekAgo": "1.15"
+   }
+  ],
+  "formattedTradeDate": "12/04/26"
+ }
+}

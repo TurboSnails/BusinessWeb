@@ -1,8 +1,8 @@
 {
  "provider": "supplemental",
- "retrievedAt": "2026-12-04T21:14:17Z",
- "builtAt": "2026-12-04T21:14:52Z",
- "asOf": "2026-12-04",
+ "retrievedAt": "2026-12-08T02:49:24Z",
+ "builtAt": "2026-12-08T02:50:26Z",
+ "asOf": "2026-12-08",
  "series": {
   "000001.SH": {
    "fields": {
@@ -21,7 +21,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       269875.59,
@@ -37,7 +38,8 @@
       267379.73,
       266830.87,
       266893.98,
-      262278.18
+      262278.18,
+      260908.09
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -104,8 +106,8 @@
     }
    },
    "componentNum": {
-    "value": 2239,
-    "date": "2026-12-04",
+    "value": 2240,
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000001",
@@ -129,7 +131,8 @@
       "2026-11-30",
       "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-07"
      ],
      "v": [
       232766.33,
@@ -142,7 +145,8 @@
       235587.56,
       232888.21,
       233910.16,
-      233454.13
+      233454.13,
+      225352.75
      ],
      "source": {
       "label": "国证指数官网·指数列表",
@@ -210,7 +214,7 @@
    },
    "componentNum": {
     "value": 500,
-    "date": "2026-12-03",
+    "date": "2026-12-07",
     "source": {
      "label": "国证指数官网·指数列表",
      "url": "https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode=399001",
@@ -232,7 +236,8 @@
       "2026-11-30",
       "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-07"
      ],
      "v": [
       125537.59,
@@ -245,7 +250,8 @@
       127643.26,
       125900.56,
       126599.07,
-      126285.11
+      126285.11,
+      121295.99
      ],
      "source": {
       "label": "国证指数官网·指数列表",
@@ -274,7 +280,8 @@
       "2026-11-30",
       "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-07"
      ],
      "v": [
       71779.43,
@@ -287,7 +294,8 @@
       74500.85,
       72495.8,
       72963.45,
-      72452.4
+      72452.4,
+      67975.62
      ],
      "source": {
       "label": "国证指数官网·指数列表",
@@ -355,7 +363,7 @@
    },
    "componentNum": {
     "value": 100,
-    "date": "2026-12-03",
+    "date": "2026-12-07",
     "source": {
      "label": "国证指数官网·指数列表",
      "url": "https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode=399006",
@@ -377,7 +385,8 @@
       "2026-11-30",
       "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-07"
      ],
      "v": [
       40991.24,
@@ -390,7 +399,8 @@
       42951.08,
       41716.2,
       41973.88,
-      41639.45
+      41639.45,
+      38878.13
      ],
      "source": {
       "label": "国证指数官网·指数列表",
@@ -422,7 +432,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       24588.22,
@@ -438,7 +449,8 @@
       26972.34,
       26507.12,
       26207.11,
-      25788.08
+      25788.08,
+      25171.92
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -506,7 +518,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000688",
@@ -533,7 +545,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       89402.03,
@@ -549,7 +562,8 @@
       92166.0,
       91780.36,
       91567.44,
-      91253.11
+      91253.11,
+      91231.62
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -617,7 +631,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000016",
@@ -644,7 +658,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       232035.16,
@@ -660,7 +675,8 @@
       234247.8,
       232066.98,
       231118.17,
-      228035.41
+      228035.41,
+      227364.12
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -728,7 +744,7 @@
    },
    "componentNum": {
     "value": 300,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000300",
@@ -755,7 +771,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       84391.83,
@@ -771,7 +788,8 @@
       82624.77,
       82633.36,
       82897.93,
-      80610.7
+      80610.7,
+      79864.74
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -839,7 +857,7 @@
    },
    "componentNum": {
     "value": 500,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000905",
@@ -866,7 +884,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       73402.64,
@@ -882,7 +901,8 @@
       68957.83,
       69137.4,
       69511.04,
-      66807.83
+      66807.83,
+      65820.06
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -950,7 +970,7 @@
    },
    "componentNum": {
     "value": 1000,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000852",
@@ -977,7 +997,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       136267.04,
@@ -993,7 +1014,8 @@
       137904.4,
       136056.94,
       135408.07,
-      133714.4
+      133714.4,
+      133168.24
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -1061,7 +1083,7 @@
    },
    "componentNum": {
     "value": 100,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000903",
@@ -1088,7 +1110,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       316426.99,
@@ -1104,7 +1127,8 @@
       316872.58,
       314700.34,
       314016.1,
-      308646.11
+      308646.11,
+      307228.86
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -1172,7 +1196,7 @@
    },
    "componentNum": {
     "value": 800,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000906",
@@ -1199,7 +1223,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       486761.17,
@@ -1215,7 +1240,8 @@
       475951.56,
       474247.88,
       474271.62,
-      462239.02
+      462239.02,
+      458285.13
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -1283,7 +1309,7 @@
    },
    "componentNum": {
     "value": 5117,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000985",
@@ -1307,7 +1333,8 @@
       "2026-11-30",
       "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-07"
      ],
      "v": [
       163394.86,
@@ -1320,7 +1347,8 @@
       160478.16,
       158408.43,
       160806.11,
-      161520.38
+      161520.38,
+      152398.34
      ],
      "source": {
       "label": "国证指数官网·指数列表",
@@ -1388,7 +1416,7 @@
    },
    "componentNum": {
     "value": 2000,
-    "date": "2026-12-03",
+    "date": "2026-12-07",
     "source": {
      "label": "国证指数官网·指数列表",
      "url": "https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode=399303",
@@ -1410,7 +1438,8 @@
       "2026-11-30",
       "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-07"
      ],
      "v": [
       85193.17,
@@ -1423,7 +1452,8 @@
       83685.24,
       82526.81,
       83901.93,
-      84251.96
+      84251.96,
+      79349.44
      ],
      "source": {
       "label": "国证指数官网·指数列表",
@@ -1455,7 +1485,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       59926.26,
@@ -1471,7 +1502,8 @@
       55551.83,
       55698.93,
       55839.67,
-      53219.74
+      53219.74,
+      52134.27
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -1539,7 +1571,7 @@
    },
    "componentNum": {
     "value": 2000,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/932000",
@@ -1547,6 +1579,871 @@
     },
     "status": "ok",
     "reason": ""
+   }
+  },
+  "000010.SH": {
+   "fields": {
+    "mcap": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      148835.32
+     ],
+     "source": {
+      "label": "中证指数官网·指数特征",
+      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000010",
+      "unit": "亿元",
+      "method": "官网“指数特征”calMkvSum，前端标注为“指数自由流通市值（亿元）”，非总市值；接口仅给最新交易日，本 provider 逐次运行累积真实快照",
+      "marketCapBasis": "free_float"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": 180,
+    "date": "2026-12-07",
+    "source": {
+     "label": "中证指数官网·指数特征",
+     "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000010",
+     "method": "index-feature consNum（官网“样本数量”）"
+    },
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "000009.SH": {
+   "fields": {
+    "mcap": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      50810.09
+     ],
+     "source": {
+      "label": "中证指数官网·指数特征",
+      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000009",
+      "unit": "亿元",
+      "method": "官网“指数特征”calMkvSum，前端标注为“指数自由流通市值（亿元）”，非总市值；接口仅给最新交易日，本 provider 逐次运行累积真实快照",
+      "marketCapBasis": "free_float"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": 380,
+    "date": "2026-12-07",
+    "source": {
+     "label": "中证指数官网·指数特征",
+     "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000009",
+     "method": "index-feature consNum（官网“样本数量”）"
+    },
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "399004.SZ": {
+   "fields": {
+    "mcap": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      127559.34
+     ],
+     "source": {
+      "label": "国证指数官网·指数列表",
+      "url": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
+      "unit": "亿元",
+      "method": "cnindex indexList totalMarketValue（元）÷1e8＝样本总市值（亿元），非自由流通；自由流通市值另存 extras.mcapFreeFloat；响应无日期，以同站日行情收盘点位精确匹配定日；逐次运行累积",
+      "marketCapBasis": "total"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": 100,
+    "date": "2026-12-07",
+    "source": {
+     "label": "国证指数官网·指数列表",
+     "url": "https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode=399004",
+     "method": "cnindex indexList samplesize（样本数）；日期由日行情收盘点位匹配"
+    },
+    "status": "ok",
+    "reason": ""
+   },
+   "extras": {
+    "mcapFreeFloat": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      68283.37
+     ],
+     "source": {
+      "label": "国证指数官网·指数列表",
+      "url": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
+      "unit": "亿元",
+      "method": "cnindex indexList freeMarketValue（元）÷1e8，自由流通市值",
+      "marketCapBasis": "free_float"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    }
+   }
+  },
+  "399005.SZ": {
+   "fields": {
+    "mcap": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      66866.81
+     ],
+     "source": {
+      "label": "国证指数官网·指数列表",
+      "url": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
+      "unit": "亿元",
+      "method": "cnindex indexList totalMarketValue（元）÷1e8＝样本总市值（亿元），非自由流通；自由流通市值另存 extras.mcapFreeFloat；响应无日期，以同站日行情收盘点位精确匹配定日；逐次运行累积",
+      "marketCapBasis": "total"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": 100,
+    "date": "2026-12-07",
+    "source": {
+     "label": "国证指数官网·指数列表",
+     "url": "https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode=399005",
+     "method": "cnindex indexList samplesize（样本数）；日期由日行情收盘点位匹配"
+    },
+    "status": "ok",
+    "reason": ""
+   },
+   "extras": {
+    "mcapFreeFloat": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      34745.25
+     ],
+     "source": {
+      "label": "国证指数官网·指数列表",
+      "url": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
+      "unit": "亿元",
+      "method": "cnindex indexList freeMarketValue（元）÷1e8，自由流通市值",
+      "marketCapBasis": "free_float"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    }
+   }
+  },
+  "399106.SZ": {
+   "fields": {
+    "mcap": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      353427.19
+     ],
+     "source": {
+      "label": "国证指数官网·指数列表",
+      "url": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
+      "unit": "亿元",
+      "method": "cnindex indexList totalMarketValue（元）÷1e8＝样本总市值（亿元），非自由流通；自由流通市值另存 extras.mcapFreeFloat；响应无日期，以同站日行情收盘点位精确匹配定日；逐次运行累积",
+      "marketCapBasis": "total"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": 0,
+    "date": "2026-12-07",
+    "source": {
+     "label": "国证指数官网·指数列表",
+     "url": "https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode=399106",
+     "method": "cnindex indexList samplesize（样本数）；日期由日行情收盘点位匹配"
+    },
+    "status": "ok",
+    "reason": ""
+   },
+   "extras": {
+    "mcapFreeFloat": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      353427.19
+     ],
+     "source": {
+      "label": "国证指数官网·指数列表",
+      "url": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
+      "unit": "亿元",
+      "method": "cnindex indexList freeMarketValue（元）÷1e8，自由流通市值",
+      "marketCapBasis": "free_float"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    }
+   }
+  },
+  "399330.SZ": {
+   "fields": {
+    "mcap": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      127559.34
+     ],
+     "source": {
+      "label": "国证指数官网·指数列表",
+      "url": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
+      "unit": "亿元",
+      "method": "cnindex indexList totalMarketValue（元）÷1e8＝样本总市值（亿元），非自由流通；自由流通市值另存 extras.mcapFreeFloat；响应无日期，以同站日行情收盘点位精确匹配定日；逐次运行累积",
+      "marketCapBasis": "total"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": 100,
+    "date": "2026-12-07",
+    "source": {
+     "label": "国证指数官网·指数列表",
+     "url": "https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode=399330",
+     "method": "cnindex indexList samplesize（样本数）；日期由日行情收盘点位匹配"
+    },
+    "status": "ok",
+    "reason": ""
+   },
+   "extras": {
+    "mcapFreeFloat": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      68283.37
+     ],
+     "source": {
+      "label": "国证指数官网·指数列表",
+      "url": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
+      "unit": "亿元",
+      "method": "cnindex indexList freeMarketValue（元）÷1e8，自由流通市值",
+      "marketCapBasis": "free_float"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    }
+   }
+  },
+  "000002.SH": {
+   "fields": {
+    "mcap": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      260081.26
+     ],
+     "source": {
+      "label": "中证指数官网·指数特征",
+      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000002",
+      "unit": "亿元",
+      "method": "官网“指数特征”calMkvSum，前端标注为“指数自由流通市值（亿元）”，非总市值；接口仅给最新交易日，本 provider 逐次运行累积真实快照",
+      "marketCapBasis": "free_float"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": 2199,
+    "date": "2026-12-07",
+    "source": {
+     "label": "中证指数官网·指数特征",
+     "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000002",
+     "method": "index-feature consNum（官网“样本数量”）"
+    },
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "000003.SH": {
+   "fields": {
+    "mcap": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      97.2
+     ],
+     "source": {
+      "label": "中证指数官网·指数特征",
+      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000003",
+      "unit": "亿元",
+      "method": "官网“指数特征”calMkvSum，前端标注为“指数自由流通市值（亿元）”，非总市值；接口仅给最新交易日，本 provider 逐次运行累积真实快照",
+      "marketCapBasis": "free_float"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": 40,
+    "date": "2026-12-07",
+    "source": {
+     "label": "中证指数官网·指数特征",
+     "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000003",
+     "method": "index-feature consNum（官网“样本数量”）"
+    },
+    "status": "ok",
+    "reason": ""
+   }
+  },
+  "399101.SZ": {
+   "fields": {
+    "mcap": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      124037.92
+     ],
+     "source": {
+      "label": "国证指数官网·指数列表",
+      "url": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
+      "unit": "亿元",
+      "method": "cnindex indexList totalMarketValue（元）÷1e8＝样本总市值（亿元），非自由流通；自由流通市值另存 extras.mcapFreeFloat；响应无日期，以同站日行情收盘点位精确匹配定日；逐次运行累积",
+      "marketCapBasis": "total"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": 0,
+    "date": "2026-12-07",
+    "source": {
+     "label": "国证指数官网·指数列表",
+     "url": "https://www.cnindex.com.cn/module/index-detail.html?act_menu=1&indexCode=399101",
+     "method": "cnindex indexList samplesize（样本数）；日期由日行情收盘点位匹配"
+    },
+    "status": "ok",
+    "reason": ""
+   },
+   "extras": {
+    "mcapFreeFloat": {
+     "d": [
+      "2026-12-07"
+     ],
+     "v": [
+      111368.34
+     ],
+     "source": {
+      "label": "国证指数官网·指数列表",
+      "url": "https://www.cnindex.com.cn/index/indexList?channelCode=-1&rows=2000&pageNum=1",
+      "unit": "亿元",
+      "method": "cnindex indexList freeMarketValue（元）÷1e8，自由流通市值",
+      "marketCapBasis": "free_float"
+     },
+     "frequency": "snapshot",
+     "status": "ok",
+     "reason": ""
+    }
    }
   },
   "000922.CSI": {
@@ -1566,7 +2463,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       51410.32,
@@ -1582,7 +2480,8 @@
       52319.74,
       52348.7,
       52262.77,
-      52332.65
+      52332.65,
+      52626.97
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -1650,7 +2549,7 @@
    },
    "componentNum": {
     "value": 100,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000922",
@@ -1677,7 +2576,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       20076.12,
@@ -1693,7 +2593,8 @@
       20582.23,
       20839.23,
       20855.34,
-      21200.3
+      21200.3,
+      21727.28
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -1761,7 +2662,7 @@
    },
    "componentNum": {
     "value": 36,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000932",
@@ -1788,7 +2689,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       12785.73,
@@ -1804,7 +2706,8 @@
       12264.45,
       12249.46,
       12304.9,
-      12080.44
+      12080.44,
+      11692.56
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -1872,7 +2775,7 @@
    },
    "componentNum": {
     "value": 79,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/399967",
@@ -1899,7 +2802,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       16878.64,
@@ -1915,7 +2819,8 @@
       16989.37,
       16594.57,
       16554.4,
-      16298.24
+      16298.24,
+      16283.47
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -1983,7 +2888,7 @@
    },
    "componentNum": {
     "value": 47,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/399975",
@@ -2010,7 +2915,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       33965.37,
@@ -2026,7 +2932,8 @@
       34715.25,
       34702.38,
       34718.16,
-      34996.81
+      34996.81,
+      34966.21
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -2094,7 +3001,7 @@
    },
    "componentNum": {
     "value": 42,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/399986",
@@ -2121,7 +3028,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       7620.17,
@@ -2137,7 +3045,8 @@
       6921.14,
       6772.14,
       6755.14,
-      6575.63
+      6575.63,
+      6555.65
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -2205,7 +3114,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/399971",
@@ -2232,7 +3141,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       28004.19,
@@ -2248,7 +3158,8 @@
       26340.12,
       26035.83,
       26026.08,
-      25292.73
+      25292.73,
+      25210.8
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -2316,7 +3227,7 @@
    },
    "componentNum": {
     "value": 100,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000827",
@@ -2343,7 +3254,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       9647.21,
@@ -2359,7 +3271,8 @@
       9578.02,
       9656.88,
       9604.67,
-      9438.35
+      9438.35,
+      9581.11
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -2427,7 +3340,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000986",
@@ -2454,7 +3367,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       39372.6,
@@ -2470,7 +3384,8 @@
       36775.3,
       36774.43,
       37049.35,
-      35607.32
+      35607.32,
+      35710.31
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -2538,7 +3453,7 @@
    },
    "componentNum": {
     "value": 158,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000987",
@@ -2565,7 +3480,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       71889.46,
@@ -2581,7 +3497,8 @@
       69013.52,
       68505.92,
       68432.21,
-      66873.02
+      66873.02,
+      66547.4
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -2649,7 +3566,7 @@
    },
    "componentNum": {
     "value": 362,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000988",
@@ -2676,7 +3593,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       25130.67,
@@ -2692,7 +3610,8 @@
       24745.1,
       24489.92,
       24412.09,
-      24300.2
+      24300.2,
+      24475.82
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -2760,7 +3679,7 @@
    },
    "componentNum": {
     "value": 140,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000989",
@@ -2787,7 +3706,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       21217.38,
@@ -2803,7 +3723,8 @@
       21691.05,
       21947.54,
       21963.67,
-      22306.25
+      22306.25,
+      22864.06
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -2871,7 +3792,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000990",
@@ -2898,7 +3819,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       23393.96,
@@ -2914,7 +3836,8 @@
       23079.15,
       22712.23,
       22792.06,
-      22683.21
+      22683.21,
+      22932.59
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -2982,7 +3905,7 @@
    },
    "componentNum": {
     "value": 119,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000991",
@@ -3009,7 +3932,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       62323.66,
@@ -3025,7 +3949,8 @@
       63441.78,
       62988.05,
       62963.59,
-      62875.02
+      62875.02,
+      62930.32
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -3093,7 +4018,7 @@
    },
    "componentNum": {
     "value": 127,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000992",
@@ -3120,7 +4045,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       69096.44,
@@ -3136,7 +4062,8 @@
       71693.83,
       71353.64,
       70725.15,
-      68555.09
+      68555.09,
+      66623.89
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -3204,7 +4131,7 @@
    },
    "componentNum": {
     "value": 147,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000993",
@@ -3231,7 +4158,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       26921.88,
@@ -3247,7 +4175,8 @@
       26744.85,
       26218.06,
       26087.59,
-      24645.45
+      24645.45,
+      23758.9
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -3315,7 +4244,7 @@
    },
    "componentNum": {
     "value": 57,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000994",
@@ -3342,7 +4271,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       11355.46,
@@ -3358,7 +4288,8 @@
       11496.57,
       11510.72,
       11520.55,
-      11471.89
+      11471.89,
+      11541.65
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -3426,7 +4357,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000995",
@@ -3451,7 +4382,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       34811.44,
@@ -3465,7 +4397,8 @@
       40090.63,
       39686.18,
       39193.52,
-      38268.03
+      38268.03,
+      37183.4
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -3533,7 +4466,7 @@
    },
    "componentNum": {
     "value": 87,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/H30184",
@@ -3558,7 +4491,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       6881.06,
@@ -3572,7 +4506,8 @@
       7140.62,
       7253.67,
       7351.5,
-      7250.07
+      7250.07,
+      7161.18
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -3640,7 +4575,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/H30202",
@@ -3665,7 +4600,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       17366.64,
@@ -3679,7 +4615,8 @@
       21210.92,
       20668.34,
       20520.93,
-      19044.49
+      19044.49,
+      17983.46
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -3747,7 +4684,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/931160",
@@ -3772,7 +4709,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       3681.43,
@@ -3786,7 +4724,8 @@
       3537.13,
       3590.71,
       3600.19,
-      3517.1
+      3517.1,
+      3539.63
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -3854,7 +4793,7 @@
    },
    "componentNum": {
     "value": 69,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/931775",
@@ -3879,7 +4818,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       11131.85,
@@ -3893,7 +4833,8 @@
       11397.39,
       11291.51,
       11221.6,
-      11352.92
+      11352.92,
+      11443.58
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -3961,7 +4902,7 @@
    },
    "componentNum": {
     "value": 69,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/930697",
@@ -3986,7 +4927,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       11666.04,
@@ -4000,7 +4942,8 @@
       11596.34,
       11603.84,
       11616.7,
-      11552.46
+      11552.46,
+      11618.98
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -4068,7 +5011,7 @@
    },
    "componentNum": {
     "value": 59,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/H30199",
@@ -4093,7 +5036,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       29415.99,
@@ -4107,7 +5051,8 @@
       33867.02,
       33481.35,
       32952.82,
-      32294.17
+      32294.17,
+      31419.82
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -4175,7 +5120,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/990001",
@@ -4200,7 +5145,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       13326.6,
@@ -4214,7 +5160,8 @@
       13881.64,
       14092.78,
       14136.81,
-      13862.74
+      13862.74,
+      13814.74
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -4282,7 +5229,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/930651",
@@ -4307,7 +5254,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       28281.34,
@@ -4321,7 +5269,8 @@
       32128.79,
       31529.41,
       31109.59,
-      29845.46
+      29845.46,
+      28913.89
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -4389,7 +5338,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/930713",
@@ -4414,7 +5363,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       8570.63,
@@ -4428,7 +5378,8 @@
       9173.34,
       9033.35,
       8959.18,
-      8698.87
+      8698.87,
+      8506.82
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -4496,7 +5447,7 @@
    },
    "componentNum": {
     "value": 64,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/H30590",
@@ -4521,7 +5472,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       27393.76,
@@ -4535,7 +5487,8 @@
       32614.12,
       32112.22,
       31778.85,
-      29712.24
+      29712.24,
+      28106.54
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -4603,7 +5556,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/931079",
@@ -4628,7 +5581,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       8410.03,
@@ -4642,7 +5596,8 @@
       8403.66,
       8289.35,
       8272.84,
-      7998.07
+      7998.07,
+      7900.71
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -4710,7 +5665,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/931151",
@@ -4735,7 +5690,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       19291.35,
@@ -4749,7 +5705,8 @@
       18642.95,
       18311.31,
       18347.23,
-      17642.44
+      17642.44,
+      17556.88
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -4817,7 +5774,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/399976",
@@ -4842,7 +5799,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       16191.96,
@@ -4856,7 +5814,8 @@
       15567.6,
       15271.09,
       15260.05,
-      14573.9
+      14573.9,
+      14463.33
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -4924,7 +5883,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/931719",
@@ -4949,7 +5908,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       10891.32,
@@ -4963,7 +5923,8 @@
       11036.61,
       10797.62,
       10831.71,
-      10794.88
+      10794.88,
+      10906.96
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -5031,7 +5992,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/399989",
@@ -5056,7 +6017,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       12985.7,
@@ -5070,7 +6032,8 @@
       13274.05,
       13006.87,
       13095.98,
-      12995.39
+      12995.39,
+      13060.28
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -5138,7 +6101,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/931152",
@@ -5163,7 +6126,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       12339.11,
@@ -5177,7 +6141,8 @@
       12588.31,
       12331.75,
       12428.66,
-      12358.72
+      12358.72,
+      12460.43
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -5245,7 +6210,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/930743",
@@ -5270,7 +6235,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       13033.45,
@@ -5284,7 +6250,8 @@
       12989.08,
       13225.02,
       13247.0,
-      13507.88
+      13507.88,
+      13815.23
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -5352,7 +6319,7 @@
    },
    "componentNum": {
     "value": 17,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/399997",
@@ -5377,7 +6344,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       20151.61,
@@ -5391,7 +6359,8 @@
       20108.19,
       20394.96,
       20413.28,
-      20677.44
+      20677.44,
+      21226.66
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -5459,7 +6428,7 @@
    },
    "componentNum": {
     "value": 99,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/930653",
@@ -5484,7 +6453,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       5271.09,
@@ -5498,7 +6468,8 @@
       5101.72,
       5113.74,
       5082.8,
-      5015.66
+      5015.66,
+      5102.49
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -5566,7 +6537,7 @@
    },
    "componentNum": {
     "value": 31,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/399998",
@@ -5591,7 +6562,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       18337.79,
@@ -5605,7 +6577,8 @@
       18139.38,
       18177.22,
       18312.68,
-      17589.08
+      17589.08,
+      17672.46
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -5673,7 +6646,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000819",
@@ -5698,7 +6671,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       3256.6,
@@ -5712,7 +6686,8 @@
       3191.24,
       3199.26,
       3196.76,
-      3122.11
+      3122.11,
+      3121.96
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -5780,7 +6755,7 @@
    },
    "componentNum": {
     "value": 49,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/930606",
@@ -5805,7 +6780,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       6733.13,
@@ -5819,7 +6795,8 @@
       6521.85,
       6501.86,
       6496.7,
-      6478.9
+      6478.9,
+      6570.41
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -5887,7 +6864,7 @@
    },
    "componentNum": {
     "value": 49,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/000949",
@@ -5912,7 +6889,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       7195.54,
@@ -5926,7 +6904,8 @@
       7238.31,
       7201.69,
       7269.36,
-      7110.21
+      7110.21,
+      6806.02
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -5994,7 +6973,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/399973",
@@ -6019,7 +6998,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       5165.16,
@@ -6033,7 +7013,8 @@
       5127.96,
       5092.54,
       5132.83,
-      5064.17
+      5064.17,
+      4842.02
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -6101,7 +7082,7 @@
    },
    "componentNum": {
     "value": 30,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/931066",
@@ -6126,7 +7107,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       44061.2,
@@ -6140,7 +7122,8 @@
       43819.76,
       43780.99,
       43667.15,
-      44045.99
+      44045.99,
+      44153.16
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -6208,7 +7191,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/H30269",
@@ -6233,7 +7216,8 @@
       "2026-11-30",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       24615.86,
@@ -6247,7 +7231,8 @@
       24686.32,
       24640.95,
       24609.84,
-      24693.89
+      24693.89,
+      24715.41
      ],
      "source": {
       "label": "中证指数官网·指数特征",
@@ -6315,7 +7300,7 @@
    },
    "componentNum": {
     "value": 18,
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "source": {
      "label": "中证指数官网·指数特征",
      "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/399809",
@@ -6438,7 +7423,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       13.43,
@@ -6485,7 +7471,8 @@
       12.76,
       12.69,
       12.62,
-      12.47
+      12.47,
+      12.57
      ],
      "source": {
       "label": "恒生指数公司官网·每日指数报告 idx_*.csv",
@@ -6556,7 +7543,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       3.05,
@@ -6603,7 +7591,8 @@
       3.2,
       3.22,
       3.24,
-      3.28
+      3.28,
+      3.23
      ],
      "source": {
       "label": "恒生指数公司官网·每日指数报告 idx_*.csv",
@@ -6661,7 +7650,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       568.26,
@@ -6708,7 +7698,8 @@
       724.73,
       671.15,
       603.54,
-      894.66
+      894.66,
+      663.21
      ],
      "source": {
       "label": "恒生指数公司官网 × 欧洲央行参考汇率（派生换算）",
@@ -6744,7 +7735,7 @@
    },
    "componentNum": {
     "value": 95,
-    "date": "2026-12-04",
+    "date": "2026-12-08",
     "source": {
      "label": "恒生指数公司官网·成分股",
      "url": "https://www.hsi.com.hk/en-hk/indexes/all-indexes/index-details/?seriesCode=hsi",
@@ -6800,7 +7791,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       665.1,
@@ -6847,7 +7839,8 @@
       852.3,
       789.64,
       709.97,
-      1050.67
+      1050.67,
+      779.45
      ],
      "source": {
       "label": "恒生指数公司官网·Index Performance Summary",
@@ -7091,7 +8084,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       267.78,
@@ -7138,7 +8132,8 @@
       440.34,
       454.17,
       403.32,
-      808.18
+      808.18,
+      592.57
      ],
      "source": {
       "label": "恒生指数公司官网 × 欧洲央行参考汇率（派生换算）",
@@ -7173,8 +8168,8 @@
     }
    },
    "componentNum": {
-    "value": 30,
-    "date": "2026-12-04",
+    "value": 50,
+    "date": "2026-12-08",
     "source": {
      "label": "恒生指数公司官网·成分股",
      "url": "https://www.hsi.com.hk/en-hk/indexes/all-indexes/index-details/?seriesCode=hstech",
@@ -7230,7 +8225,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       313.41,
@@ -7277,7 +8273,8 @@
       517.85,
       534.36,
       474.44,
-      949.11
+      949.11,
+      696.43
      ],
      "source": {
       "label": "恒生指数公司官网·Index Performance Summary",
@@ -7404,7 +8401,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       11.9,
@@ -7451,7 +8449,8 @@
       11.36,
       11.26,
       11.15,
-      11.04
+      11.04,
+      11.51
      ],
      "source": {
       "label": "恒生指数公司官网·每日指数报告 idx_*.csv",
@@ -7522,7 +8521,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       2.9,
@@ -7569,7 +8569,8 @@
       3.04,
       3.07,
       3.1,
-      3.13
+      3.13,
+      3.0
      ],
      "source": {
       "label": "恒生指数公司官网·每日指数报告 idx_*.csv",
@@ -7627,7 +8628,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       378.46,
@@ -7674,7 +8676,8 @@
       582.16,
       526.43,
       451.54,
-      692.74
+      692.74,
+      606.61
      ],
      "source": {
       "label": "恒生指数公司官网 × 欧洲央行参考汇率（派生换算）",
@@ -7710,7 +8713,7 @@
    },
    "componentNum": {
     "value": 50,
-    "date": "2026-12-04",
+    "date": "2026-12-08",
     "source": {
      "label": "恒生指数公司官网·成分股",
      "url": "https://www.hsi.com.hk/en-hk/indexes/all-indexes/index-details/?seriesCode=hscei",
@@ -7766,7 +8769,8 @@
       "2026-12-01",
       "2026-12-02",
       "2026-12-03",
-      "2026-12-04"
+      "2026-12-04",
+      "2026-12-07"
      ],
      "v": [
       442.95,
@@ -7813,7 +8817,8 @@
       684.63,
       619.37,
       531.16,
-      813.54
+      813.54,
+      712.92
      ],
      "source": {
       "label": "恒生指数公司官网·Index Performance Summary",
@@ -7976,12 +8981,14 @@
      "d": [
       "2026-11-13",
       "2026-11-20",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-12-04"
      ],
      "v": [
       23.25,
       20.31,
-      20.03
+      20.03,
+      21.09
      ],
      "source": {
       "label": "WSJ Market Data · P/Es & Yields on Major Indexes",
@@ -8010,12 +9017,14 @@
      "d": [
       "2026-11-13",
       "2026-11-20",
-      "2026-11-27"
+      "2026-11-27",
+      "2026-12-04"
      ],
      "v": [
       1.09,
       1.16,
-      1.2
+      1.2,
+      1.17
      ],
      "source": {
       "label": "WSJ Market Data · P/Es & Yields on Major Indexes",
@@ -19227,8 +20236,8 @@
     }
    },
    "componentNum": {
-    "value": 3390,
-    "date": "2026-12-04",
+    "value": 3387,
+    "date": "2026-12-07",
     "source": {
      "label": "Nasdaq Global Indexes 官方指数页",
      "url": "https://indexes.nasdaqomx.com/Index/Overview/COMP",
@@ -19317,7 +20326,8 @@
       "2026-11-30",
       "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-07"
      ],
      "v": [
       20.3,
@@ -19330,7 +20340,8 @@
       19.62,
       19.66,
       19.78,
-      19.73
+      19.73,
+      19.45
      ],
      "source": {
       "label": "WSJ Market Data · P/Es & Yields on Major Indexes",
@@ -19367,7 +20378,8 @@
       "2026-11-30",
       "2026-12-01",
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-07"
      ],
      "v": [
       1.52,
@@ -19380,7 +20392,8 @@
       1.55,
       1.55,
       1.54,
-      1.56
+      1.56,
+      1.58
      ],
      "source": {
       "label": "WSJ Market Data · P/Es & Yields on Major Indexes",
@@ -19430,9 +20443,2644 @@
     "status": "unavailable",
     "reason": "S&P DJI 官网 403（不绕过），未找到其他带日期的官方成分数披露"
    }
+  },
+  "801010.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801030.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801040.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801050.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801080.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801110.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801120.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801130.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801140.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801150.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801160.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801170.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801180.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801200.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801210.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801230.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801710.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801720.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801730.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801740.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801750.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801760.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801770.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801780.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801790.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801880.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801890.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801950.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801960.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801970.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
+  },
+  "801980.SI": {
+   "fields": {
+    "mcap": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证 index-feature 无缓存（本次未取到或 offline 无 raw）"
+    },
+    "turn": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "已查中证 index-perf/index-feature/indicator.xls、国证 indexList/日行情：均无指数换手率字段；腾讯/东财行情列无公开口径文档，按 ROUND2 不猜测；用成交额÷自由流通市值自行合成不是官方定义，未做（可由 manager 决定是否作为派生指标另列）"
+    },
+    "eps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件只披露 PE/PB/股息率，不披露指数每股收益；禁止由点位/PE反推"
+    },
+    "roe": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "%",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口未披露指数 ROE；禁止用 PB/PE 合成"
+    },
+    "bps": {
+     "d": [],
+     "v": [],
+     "source": {
+      "label": "",
+      "url": "",
+      "unit": "来源原定义",
+      "method": ""
+     },
+     "frequency": "",
+     "status": "unavailable",
+     "reason": "中证/国证公开接口与官方文件不披露指数每股净资产；禁止由点位/PB反推"
+    }
+   },
+   "componentNum": {
+    "value": null,
+    "date": null,
+    "source": {
+     "label": "",
+     "url": "",
+     "method": ""
+    },
+    "status": "unavailable",
+    "reason": "中证 index-feature / 国证 indexList 均无该指数有日期的样本数缓存"
+   }
   }
  },
  "errors": [
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801010",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801030",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801040",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801050",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801080",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801110",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801120",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801140",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801150",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801160",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801130",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801170",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801180",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801200",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801210",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801710",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801720",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801730",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801740",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801750",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801230",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801760",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801770",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801780",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801790",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801880",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801890",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801950",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801960",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801980",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
+  {
+   "source": "csi_feature",
+   "url": "https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/801970",
+   "error": "响应无有效tradeDate/data（code=200，data.indexCode=None）"
+  },
   {
    "source": "hsi_monthly_xlsx",
    "url": "https://www.hsi.com.hk/content/dam/wpb/hsil/index_operation/historical_pe/en_hk/hstech/hstech.xlsx",
@@ -19446,8 +23094,8 @@
  ],
  "mode": "online",
  "lastOnline": {
-  "retrievedAt": "2026-12-04T21:14:17Z",
-  "finishedAt": "2026-12-04T21:14:51Z",
-  "errorCount": 2
+  "retrievedAt": "2026-12-08T02:49:24Z",
+  "finishedAt": "2026-12-08T02:50:26Z",
+  "errorCount": 33
  }
 }
