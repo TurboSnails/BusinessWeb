@@ -376,6 +376,32 @@ test('run: official HSI/HSTECH universes are collected, confirmed and cached; ro
   assert.equal(hkApiCalls, 2)
 })
 
+test('run: Eastmoney main host unreachable falls back to same-source alternate hosts (HK bars)', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'breadth-hk-'))
+  const csiCodes = Array.from({ length: 300 }, (_, i) => String(600000 + i))
+  const base = hkFetchMock(csiCodes, { hsi: Array.from({ length: 95 }, (_, i) => i + 1), hstech: Array.from({ length: 30 }, (_, i) => i + 100) })
+  const hosts = new Set()
+  const fetchImpl = async (url, init) => {
+    if (url.includes('push2his.eastmoney.com')) {
+      const host = new URL(url).hostname
+      hosts.add(host)
+      if (host === 'push2his.eastmoney.com') throw new TypeError('fetch failed')
+    }
+    return base(url, init)
+  }
+  const parseXls = async () => JSON.stringify({ date: TODAY, indexCode: '000300', rows: csiCodes.map(code => ({ code, name: code })) })
+  const opts = { fetchImpl, parseXls, cacheDir: path.join(dir, 'cache'), outFile: path.join(dir, 'o.json'), universeFile: path.join(dir, 'u.json'), now: new Date(`${TODAY}T10:00:00Z`), budget: 40 }
+  let out
+  for (let i = 0; i < 15; i++) {
+    out = await run(opts)
+    if (out.snapshot.markets.hsi?.breadth != null && out.snapshot.markets.hstech?.breadth != null) break
+  }
+  assert.equal(out.snapshot.markets.hsi.breadth, 100)
+  assert.equal(out.snapshot.markets.hstech.breadth, 100)
+  assert.deepEqual([...hosts].sort(), ['33.push2his.eastmoney.com', 'push2his.eastmoney.com'])
+  assert.ok(!out.snapshot.issues.some(s => s.includes('熔断')))
+})
+
 test('run: HK official API failure without cache or static list keeps status missing, no invented coverage', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'breadth-hk-'))
   const csiCodes = Array.from({ length: 300 }, (_, i) => String(600000 + i))

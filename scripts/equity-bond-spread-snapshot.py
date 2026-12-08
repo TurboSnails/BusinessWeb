@@ -4,6 +4,8 @@ from pathlib import Path
 
 import akshare as ak
 import pandas as pd
+from akshare.stock.valuation.stock_a_indicator import get_cookie_csrf, get_token_lg
+from akshare.utils import http
 
 from dataset_envelope import now_iso, write_enveloped
 
@@ -34,9 +36,31 @@ def extra_series(key: str, name: str, label: str, code: str, column: str, note: 
     return {"id": key, "name": name, "label": label, "note": note, "rows": rows}
 
 
+def main_series() -> pd.DataFrame:
+    """沪深300 股债利差原始序列。
+
+    直接读乐咕乐股接口，只取 date / close / peSpread 三列：2026-12 起接口去掉了 peSpreadAverage，
+    AkShare 的 stock_ebs_lg 仍按四列取值而抛 KeyError（12-02 起主序列停更）。均线本站不用，前端自算通道。
+    """
+    url = "https://legulegu.com/api/stockdata/equity-bond-spread"
+    r = http.get(
+        url,
+        params={"token": get_token_lg(), "code": "000300.SH"},
+        **get_cookie_csrf(url="https://legulegu.com/stockdata/equity-bond-spread"),
+    )
+    df = pd.DataFrame(r.json()["data"])
+    missing = {"date", "close", "peSpread"} - set(df.columns)
+    if missing:
+        raise SystemExit(f"乐咕乐股股债利差接口缺列 {sorted(missing)}，未写入")
+    df = df.rename(columns={"close": "index", "peSpread": "spread"})
+    df["date"] = pd.to_datetime(df["date"], errors="coerce").dt.date
+    df["index"] = pd.to_numeric(df["index"], errors="coerce")
+    df["spread"] = pd.to_numeric(df["spread"], errors="coerce")
+    return df.dropna(subset=["date"])
+
+
 def main() -> None:
-    df = ak.stock_ebs_lg()
-    df = df.rename(columns={"日期": "date", "沪深300指数": "index", "股债利差": "spread"})
+    df = main_series()
     df = df.dropna(subset=["spread", "index"]).sort_values("date")
     scale = 100 if df["spread"].abs().max() < 1 else 1
     rows = [[str(d)[:10], round(float(s) * scale, 3), round(float(i), 2)] for d, s, i in zip(df["date"], df["spread"], df["index"])]

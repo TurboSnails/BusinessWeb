@@ -18,6 +18,7 @@ import { specFor, writeDatasetFile } from './lib/dataset-specs.mjs'
 import { writeJsonIfChanged } from './lib/json-io.mjs'
 import { cbondArchivePlan, createRawLog, digestEntry, reportRawArchive, writeRawArchive } from './lib/raw-archive.mjs'
 import {
+  EM_KLINE_HOSTS, calendarUrl,
   STALE_DAYS, codesToWatch, complete, day10, endKind, indexRowsToAppend, lastTradeDate, listedCount, neededCodes, num, parseCsindex, parseDailyRows,
   parseKlineCloses, parseKlineDates, pendingRecoveries, priceDaysToFetch, successorOf, weekdaysBetween,
 } from './lib/cbond-forward.mjs'
@@ -81,8 +82,16 @@ const byDate = (d, tag = `daily:${d}`) => dailyRows(`(DATE='${d}')`, d, tag)
 const byCode = (c) => dailyRows(`(zcode="${c}")`, null, `code:${c}`)
 
 async function calendarAndEm() {
-  const body = await req('https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=1.000832&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&end=20500101&lmt=400', { referer: 'https://quote.eastmoney.com/', tag: 'calendar' })
-  return { cal: parseKlineDates(body), em: parseKlineCloses(body) }
+  const errors = []
+  for (const host of EM_KLINE_HOSTS) {
+    try {
+      const body = await req(calendarUrl(host), { referer: 'https://quote.eastmoney.com/', tag: 'calendar', tries: 2 })
+      return { cal: parseKlineDates(body), em: parseKlineCloses(body) }
+    } catch (error) {
+      errors.push(`${new URL(host).host} ${error.message}`)
+    }
+  }
+  throw new Error(`交易日历（东财 000832 日线）各域名都失败：${errors.join(' | ')}`)
 }
 
 async function csindex(from, to) {

@@ -269,7 +269,12 @@ const cbondGuideAlertsSpec = {
 const cbondGuideMarketSpec = {
   shape: 'inline', schemaVersion: 1, frequency: 'daily', calendar: 'cn', expectedLagDays: 2, currency: 'CNY', indent: 0,
   units: { 'latest.medPrice': 'CNY（每张）', 'latest.medPremium': '%', 'latest.medDoubleLow': '双低值', 'latest.pctPrice': '%', 'latest.pctPremium': '%', 'latest.pctDoubleLow': '%' },
-  derive: body => ({ asOf: body.asOf, status: 'complete' }),
+  // 生产脚本（cbond-guide-market.mjs）以 overrides 传入来源；这里给出同样的规则来源，供 migrate-dataset-envelope --check 等不带 overrides 的调用
+  derive: body => ({
+    asOf: body.asOf,
+    source: [src('cbond-double-low-snapshot', 'docs/research/cbond-double-low-2026-11-30/inputs.json.gz'), src('eastmoney-datacenter', 'https://data.eastmoney.com/kzz/', body.generatedAt ?? null)],
+    status: 'complete',
+  }),
 }
 
 // 索引：最新一份小结的生成日（北京时间，与小结里的 asOf 同一口径）；每月初生成，45 天没有新一期算过期

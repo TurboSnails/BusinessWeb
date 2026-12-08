@@ -30,7 +30,7 @@ export const sp500Reassessment = [
     next: '跟踪北美销量、核心利润率和指引；统一期间核对 FCF、股息与回购，不能只将股息加入上行端。',
     source: 'https://www.sec.gov/Archives/edgar/data/77476/000007747626000037/q220268-kxexhibit991.htm' },
   { code: 'AES', name: 'AES', price: 14.87, oldRatio: '2.8×（程序化）', ratio: '旧成长赔率撤回；距 $15 现金价需按现价重算',
-    conclusion: '观察（待重建）：转收购事件研究，撤回旧 $21 基准成长估值',
+    conclusion: '观察（待重建）：转收购事件研究，撤回旧 $21 基准成长估值（2026-12 GIP/EQT 财团按每股 $15 现金完成私有化，AES 退市；2026-12-08 移出研究池，本条仅存档）',
     evidence: '3/2 官方收购公告：每股 $15 现金，预计 2026 年末或 2027 年初交割，仍有交割条件。现价接近现金价（未计股息和时间）；旧 EPS×PE 外推 $21 不适用于正常交割。',
     next: '核对监管审批、交割时点与交易失败价值；失败情景和现金交割价需要独立事件模型。',
     source: 'https://www.aes.com/energy-insights/consortium-led-global-infrastructure-partners-and-eqt-agrees-acquire-aes' },

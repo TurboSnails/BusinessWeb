@@ -3,6 +3,7 @@
 const FRED = id => `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`
 import { inflateRawSync } from 'node:zlib'
 import { yahooBarDate } from '../scripts/lib/yahoo-bar-date.mjs'
+import { appendAfter, fetchH10Since } from '../scripts/lib/fed-h10.mjs'
 
 const HISTORY_MONTHS = 24
 const FINRA_MARGIN = 'https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx'
@@ -464,7 +465,13 @@ export async function buildSnapshots(previous = null) {
       const rows = w.flatMap(([d, v], i) => (i >= 52 ? [[d, round((v / w[i - 52][1] - 1) * 100, 1)]] : []))
       return pack(rows, { source: '雅虎财经 ^HSI', unit: '%', note: '恒生指数较 52 周前的涨跌幅' })
     },
-    hkd: async () => pack(await series('DEXHKUS'), { fred: 'DEXHKUS', unit: '', note: '每 1 美元兑港元；联系汇率区间 7.75–7.85' }),
+    hkd: async () => {
+      const rows = await series('DEXHKUS')
+      // FRED 偶尔几周不同步 H.10（2026-12 停在 11-23），补上美联储原页里 FRED 之后的日子；原页失败时只用 FRED
+      const extra = await fetchH10Since(async u => { const r = await get(u); if (!r.ok) throw new Error(`H.10: HTTP ${r.status}`); return r.text() }, 'HONG KONG', rows.at(-1)[0]).catch(() => [])
+      const note = '每 1 美元兑港元；联系汇率区间 7.75–7.85' + (extra.length ? `；${extra[0][0]} 起取美联储 H.10 原页（FRED 尚未同步）` : '')
+      return pack(appendAfter(rows, extra), { fred: 'DEXHKUS', unit: '', note })
+    },
     fed: async () => pack(await series('FEDFUNDS'), { fred: 'FEDFUNDS', unit: '%' }),
     south: async () => {
       const [sh, sz] = await Promise.all([southbound('002'), southbound('004')])

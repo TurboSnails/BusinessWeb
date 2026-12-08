@@ -15,6 +15,7 @@ import { collectCnTurnover, CN_TURNOVER_CACHE } from './market-cycle-cn-turnover
 import { collectHsiTurnover } from './market-cycle-hsi-turnover.mjs'
 import { collectUsForwardPe } from './market-cycle-us-valuation.mjs'
 import { yahooBarDate } from './lib/yahoo-bar-date.mjs'
+import { fetchH10Since, H10_CURRENT_URL } from './lib/fed-h10.mjs'
 
 export const OUT_FILE = fileURLToPath(new URL('../public/data/market-cycle-auto.json', import.meta.url))
 const XLSX_PY = fileURLToPath(new URL('./market-cycle-xlsx.py', import.meta.url))
@@ -465,11 +466,17 @@ export function parseFredCsv(text, seriesId) {
 }
 async function collectHkd(ctx) {
   const url = `${URLS.fredHkd}&cosd=${addDays(ctx.now.slice(0, 10), -45)}`
-  const r = parseFredCsv(await ctx.get(url, { as: 'text' }), 'DEXHKUS')
+  let r = parseFredCsv(await ctx.get(url, { as: 'text' }), 'DEXHKUS')
+  let source = url
+  // FRED 偶尔几周不同步 H.10（2026-12 停在 11-23），用美联储原页补 FRED 之后的日子；原页失败时仍用 FRED
+  try {
+    const extra = await fetchH10Since(u => ctx.get(u, { as: 'text' }), 'HONG KONG', r.date)
+    if (extra.length) { const [date, value] = extra.at(-1); r = { date, value }; source = H10_CURRENT_URL }
+  } catch { /* 原页不可达：保留 FRED 读数 */ }
   if (r.value < 7 || r.value > 8.5) throw new Error('港元汇率超出合理范围')
   return [{
-    metricId: 'hkd', market: 'all', value: r.value, observationDate: r.date, source: url, unit: 'HKD/USD', kind: 'observed', frequency: 'daily',
-    description: 'FRED DEXHKUS 港元兑美元(H.10)，每美元港元数；官方序列通常滞后约1周，保留原观测日',
+    metricId: 'hkd', market: 'all', value: r.value, observationDate: r.date, source, unit: 'HKD/USD', kind: 'observed', frequency: 'daily',
+    description: 'FRED DEXHKUS 港元兑美元(H.10)，每美元港元数；FRED 未同步时取美联储 H.10 原页同一序列；官方序列通常滞后约1周，保留原观测日',
   }]
 }
 export function parseYahooCnh(body) {

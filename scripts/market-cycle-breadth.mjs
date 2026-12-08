@@ -38,6 +38,7 @@ const REQUEST_TIMEOUT_MS = 15000
 export const CSI300_XLS = 'https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/file/autofile/cons/000300cons.xls'
 export const TENCENT = 'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get'
 export const EASTMONEY_KLINE = 'https://push2his.eastmoney.com/api/qt/stock/kline/get'
+export const EASTMONEY_KLINE_HOSTS = ['https://push2his.eastmoney.com', 'https://33.push2his.eastmoney.com', 'https://91.push2his.eastmoney.com', 'https://7.push2his.eastmoney.com']
 /** @deprecated 兼容旧测试引用；与 EASTMONEY_KLINE 同址 */
 export const EASTMONEY_HK = EASTMONEY_KLINE
 const HK_BARS_SRC = 'em-fqt1' // Eastmoney kline fqt=1 (forward-adjusted); Tencent has no HK qfq
@@ -109,10 +110,19 @@ export function parseEastmoneyHkBars(body, code, today) {
 async function fetchEastmoneyBars({ secid, code, market, fetchImpl, today }) {
   const digits = s => s.replaceAll('-', '')
   const fields = 'fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57'
-  const url = `${EASTMONEY_KLINE}?secid=${secid}&${fields}&klt=101&fqt=1&beg=${digits(addDays(today, -400))}&end=${digits(today)}&lmt=${FETCH_BARS}`
-  const res = await fetchImpl(url, { headers: { 'user-agent': UA, referer: 'https://quote.eastmoney.com/' }, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
-  if (!res.ok) throw new Error(`HTTP ${res.status}`)
-  return parseEastmoneyBars(await res.json(), { code, market, today })
+  const query = `?secid=${secid}&${fields}&klt=101&fqt=1&beg=${digits(addDays(today, -400))}&end=${digits(today)}&lmt=${FETCH_BARS}`
+  // 主域名在 GitHub 运行器上常 fetch failed（2026-12 港股两指数连续熔断，宽度停在 11-27），依次换同源备用域名；
+  // 只对网络错误换域名，HTTP 错误与解析错误照常抛出
+  let lastErr
+  for (const host of EASTMONEY_KLINE_HOSTS) {
+    let res
+    try {
+      res = await fetchImpl(`${host}/api/qt/stock/kline/get${query}`, { headers: { 'user-agent': UA, referer: 'https://quote.eastmoney.com/' }, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
+    } catch (e) { lastErr = e; continue }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return parseEastmoneyBars(await res.json(), { code, market, today })
+  }
+  throw lastErr
 }
 
 async function fetchEastmoneyHkBars({ code, fetchImpl, today }) {

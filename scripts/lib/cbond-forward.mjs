@@ -592,3 +592,7 @@ export const pendingRecoveries = (record) => {
   const done = new Set((record.recoveries ?? []).map((r) => r[0]))
   return (record.ended ?? []).filter((e) => e[2] === 'credit' && !done.has(e[0]))
 }
+
+// 交易日历与东财 000832 日线：主域名在 GitHub 运行器上偶发 fetch failed（2026-12-08 L-139 连续两次），依次换同源备用域名
+export const EM_KLINE_HOSTS = ['https://push2his.eastmoney.com', 'https://33.push2his.eastmoney.com', 'https://91.push2his.eastmoney.com', 'https://7.push2his.eastmoney.com']
+export const calendarUrl = (host = EM_KLINE_HOSTS[0]) => `${host}/api/qt/stock/kline/get?secid=1.000832&fields1=f1,f2,f3&fields2=f51,f53&klt=101&fqt=0&end=20500101&lmt=400`

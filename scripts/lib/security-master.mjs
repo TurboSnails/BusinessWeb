@@ -30,6 +30,8 @@ const US_EXCHANGES = ['NASDAQ', 'NYSE', 'AMEX', 'CBOE']
 /** 已移出研究池、但信号台账历史快照里还有的代码（名称与原因取自移出时的提交说明） */
 export const RETIRED = {
   'us:QRVO': { name: 'Qorvo', note: '2026-10-06 被 Skyworks 合并后停止交易，2026-11-13 移出研究池（ee0030aa）' },
+  'us:AES': { name: 'AES', note: '2026-12 被 GIP/EQT 财团以每股 $15.00 现金私有化后退市（最后成交 2026-12-04），2026-12-08 移出研究池' },
+  'us:TECH': { name: 'Bio-Techne', note: '2026-12-02 被 Merck KGaA 以每股 $73.00 现金收购后退市，2026-12-08 移出研究池' },
   'us:BK': { name: '纽约梅隆银行', note: '纽约梅隆银行代码由 BK 改为 BNY，2026-11-13 研究池并入 US.BNY（ee0030aa）', successor: 'US.BNY' },
 }
 

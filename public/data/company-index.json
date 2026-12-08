@@ -1,4 +1,4 @@
-{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-07","asOfByMarket":{"cn":"2026-12-07","hk":"2026-12-07","us":"2026-12-07"},"generatedAt":"2026-12-07T22:36:58.810Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1562,"items":[
+{"schemaVersion":1,"source":[{"id":"company-archive-cn","url":"data/cn.json","fetchedAt":null},{"id":"company-archive-hk","url":"data/hk.json","fetchedAt":null},{"id":"company-archive-us","url":"data/us.json","fetchedAt":null},{"id":"company-archive-adr","url":"data/adr.json","fetchedAt":null}],"asOf":"2026-12-07","asOfByMarket":{"cn":"2026-12-07","hk":"2026-12-07","us":"2026-12-07"},"generatedAt":"2026-12-08T08:16:46.964Z","frequency":"daily","expectedLagDays":3,"calendar":"us","units":{},"currency":null,"status":"complete","version":1,"count":1560,"items":[
 {"c":"MSFT","n":"微软","m":"us","s":"信息技术","p":"wr","q":"weiruan"},
 {"c":"NVDA","n":"英伟达","m":"us","s":"信息技术","p":"ywd","q":"yingweida"},
 {"c":"AVGO","n":"博通","m":"us","s":"信息技术","p":"bt","q":"botong"},
@@ -92,7 +92,6 @@
 {"c":"DHR","n":"丹纳赫","m":"us","s":"医疗保健","p":"dnh","q":"dannahe"},
 {"c":"ILMN","n":"亿明达","m":"us","s":"医疗保健","p":"ymd","q":"yimingda"},
 {"c":"MTD","n":"梅特勒-托利多","m":"us","s":"医疗保健","p":"mtltld","q":"meiteletuoliduo"},
-{"c":"TECH","n":"Bio-Techne","m":"us","s":"医疗保健"},
 {"c":"TMO","n":"赛默飞世尔","m":"us","s":"医疗保健","p":"smfse","q":"saimofeishier"},
 {"c":"WAT","n":"沃特世","m":"us","s":"医疗保健","p":"wts","q":"woteshi"},
 {"c":"VEEV","n":"Veeva","m":"us","s":"医疗保健"},
@@ -222,7 +221,6 @@
 {"c":"ADP","n":"自动数据处理","m":"us","s":"工业","p":"zdsjcl","q":"zidongshujuchuli"},
 {"c":"AEE","n":"阿曼瑞恩","m":"us","s":"公用事业","p":"amre","q":"amanruien"},
 {"c":"AEP","n":"美国电力","m":"us","s":"公用事业","p":"mgdl","q":"meiguodianli"},
-{"c":"AES","n":"爱依斯电力","m":"us","s":"公用事业","p":"aysdl","q":"aiyisidianli"},
 {"c":"AIZ","n":"安信龙保险","m":"us","s":"金融","p":"axlbx","q":"anxinlongbaoxian"},
 {"c":"AJG","n":"安睿嘉尔","m":"us","s":"金融","p":"arje","q":"anruijiaer"},
 {"c":"AKAM","n":"阿卡迈","m":"us","s":"信息技术","p":"akm","q":"akamai"},

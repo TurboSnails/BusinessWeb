@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "yahoo-finance",
+      "url": "https://finance.yahoo.com",
+      "fetchedAt": "2026-12-08"
+    },
+    {
+      "id": "company-market-snapshot",
+      "url": "src/data/companyMarketSnapshot.json",
+      "fetchedAt": "2026-12-08"
+    }
+  ],
+  "asOf": "2026-12-08",
+  "generatedAt": "2026-12-08T08:12:14.866Z",
+  "frequency": "static",
+  "expectedLagDays": 0,
+  "calendar": "days",
+  "units": {},
+  "currency": "USD",
+  "status": "complete",
+  "sourceNote": "companyMarketSnapshot + yahoo-quote-batch + index-history spx（Yahoo 直连失败：Yahoo quote HTTP 401）",
+  "retrievalDate": "2026-12-08",
+  "note": "供应商延迟/收盘报价；第三方财务字段未经统一期别复核，不用于替代公司公告。圆桌研究结论仍以 2026-09-30 报告为准；本文件只刷新价格锚点。",
+  "previousSnapshot": "public/data/sp500-review-snapshot-2026-09-30.json",
+  "missing": [],
+  "snapshots": {
+    "ZTS": {
+      "regularMarketPrice": 83.32,
+      "regularMarketTime": 1796677202,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 14.170068,
+      "forwardPE": 13.074337,
+      "trailingEps": 5.88,
+      "forwardEps": 6.37279
+    },
+    "SPGI": {
+      "regularMarketPrice": 475.33,
+      "regularMarketTime": 1796677202,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 28.394863,
+      "forwardPE": 23.560556,
+      "trailingEps": 16.74,
+      "forwardEps": 20.17482
+    },
+    "PEP": {
+      "regularMarketPrice": 137.65,
+      "regularMarketTime": 1796677200,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 17.314465,
+      "forwardPE": 16.021854,
+      "trailingEps": 7.95,
+      "forwardEps": 8.59139
+    },
+    "MSFT": {
+      "regularMarketPrice": 458.57,
+      "regularMarketTime": 1796677201,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 23.933716,
+      "forwardPE": 18.94623,
+      "trailingEps": 19.16,
+      "forwardEps": 24.20376
+    },
+    "NVDA": {
+      "regularMarketPrice": 130.87,
+      "regularMarketTime": 1796677200,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 14.056927,
+      "forwardPE": 7.881228,
+      "trailingEps": 9.31,
+      "forwardEps": 16.60528
+    },
+    "ORCL": {
+      "regularMarketPrice": 94.8,
+      "regularMarketTime": 1796677394,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 14.858934,
+      "forwardPE": 8.572351,
+      "trailingEps": 6.38,
+      "forwardEps": 11.05881
+    },
+    "CVS": {
+      "regularMarketPrice": 83.77,
+      "regularMarketTime": 1796677202,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 9.729384,
+      "forwardPE": 9.623348,
+      "trailingEps": 8.61,
+      "forwardEps": 8.70487
+    },
+    "AES": {
+      "regularMarketPrice": 15.04,
+      "regularMarketTime": 1796394818,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 6.0401607,
+      "forwardPE": 6.2666664,
+      "trailingEps": 2.49,
+      "forwardEps": 2.4
+    },
+    "CINF": {
+      "regularMarketPrice": 187.03,
+      "regularMarketTime": 1796677201,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 10.975938,
+      "forwardPE": 20.270828,
+      "trailingEps": 17.04,
+      "forwardEps": 9.22656
+    },
+    "OMC": {
+      "regularMarketPrice": 94.44,
+      "regularMarketTime": 1796677202,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 95.39394,
+      "forwardPE": 8.592133,
+      "trailingEps": 0.99,
+      "forwardEps": 10.99145
+    },
+    "UHS": {
+      "regularMarketPrice": 180.44,
+      "regularMarketTime": 1796677202,
+      "marketState": "CLOSED",
+      "currency": "USD",
+      "trailingPE": 7.5529513,
+      "forwardPE": 7.841566,
+      "trailingEps": 23.89,
+      "forwardEps": 23.01071
+    },
+    "^GSPC": {
+      "regularMarketPrice": 7222.54,
+      "regularMarketTime": 1796673600,
+      "marketState": "CLOSED",
+      "currency": "USD"
+    }
+  }
+}

@@ -19,7 +19,8 @@ const SNAP_FIELDS = [
   'trailingPE', 'forwardPE', 'revenueGrowth', 'freeCashflow', 'mostRecentQuarter',
 ]
 
-const outDir = join(ROOT, `public/research/data-refresh-${TODAY}/official`)
+// 证据不放 data-refresh-<日期>/：company-refresh.yml 见到当天该目录且无 AUTO.txt 会当成手动全量刷新而跳过行情（2026-12-08 起）
+const outDir = join(ROOT, `public/research/sp500-membership-${TODAY}`)
 const membersOut = join(ROOT, 'public/data/sp500-members.json')
 const membersModuleOut = join(ROOT, 'server/sp500Members.mjs')
 const snapshotOut = join(ROOT, `public/data/sp500-review-snapshot-${TODAY}.json`)
@@ -165,7 +166,7 @@ async function main() {
     checkedAt: membersDoc.checkedAt,
     verification: membersDoc.status,
     sourceNote: membersDoc.source,
-    evidence: `research/data-refresh-${TODAY}/official/sp500-constituents-${TODAY}.json`,
+    evidence: `research/sp500-membership-${TODAY}/sp500-constituents-${TODAY}.json`,
     securityCount: membersDoc.securityCount,
     symbols: membersDoc.symbols,
   })
@@ -201,7 +202,8 @@ export const SPX_SECTORS = ${JSON.stringify(Object.fromEntries(rows.filter(r => 
     missing,
     snapshots: quotes,
   }
-  await writeFile(snapshotOut, JSON.stringify(snapshot, null, 2) + '\n')
+  // 统一外壳（dataset-specs/static.mjs 的 sp500-review-snapshot-* 规则）：来源文字改存 sourceNote
+  writeDatasetFile(snapshotOut, snapshot)
 
   // 研究池覆盖：us.json 有多少落在成分内
   let coverage = null

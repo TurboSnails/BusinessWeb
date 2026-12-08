@@ -18,7 +18,7 @@
     }
   ],
   "asOf": "2026-12-07",
-  "generatedAt": "2026-12-07T22:36:54.364Z",
+  "generatedAt": "2026-12-08T08:10:22.220Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -143,7 +143,7 @@
             "debt": null,
             "minorityInterest": null,
             "shares": 133937576,
-            "beta": 1.063
+            "beta": 1.055
           },
           "values": null,
           "sourceIds": [
@@ -186,7 +186,7 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-07"
+          "asOf": "2026-12-08"
         }
       ],
       "review": {
@@ -314,7 +314,7 @@
             "debt": null,
             "minorityInterest": null,
             "shares": 174782075,
-            "beta": 2.12
+            "beta": 2.138
           },
           "values": null,
           "sourceIds": [
@@ -358,7 +358,7 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-07"
+          "asOf": "2026-12-08"
         }
       ],
       "review": {
@@ -660,7 +660,7 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-07"
+          "asOf": "2026-12-08"
         }
       ],
       "review": {
@@ -924,7 +924,7 @@
             "debt": 6715414000,
             "minorityInterest": null,
             "shares": 277660000,
-            "beta": 1.453
+            "beta": 1.46
           },
           "values": null,
           "sourceIds": [
@@ -963,7 +963,7 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-07"
+          "asOf": "2026-12-08"
         }
       ],
       "review": {
@@ -1073,7 +1073,7 @@
             "debt": null,
             "minorityInterest": null,
             "shares": 247679946,
-            "beta": 2.242
+            "beta": 2.229
           },
           "values": null,
           "sourceIds": [
@@ -1112,7 +1112,7 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-07"
+          "asOf": "2026-12-08"
         }
       ],
       "review": {
@@ -1222,7 +1222,7 @@
             "debt": 1289000,
             "minorityInterest": null,
             "shares": 632020915,
-            "beta": 2.334
+            "beta": 2.33
           },
           "values": null,
           "sourceIds": [
@@ -1261,7 +1261,7 @@
           "id": "dcf-prefill",
           "title": "DCF 预取财报（历史收入、利润、股数、资产负债项）",
           "url": "data/dcf-prefill.json",
-          "asOf": "2026-12-07"
+          "asOf": "2026-12-08"
         }
       ],
       "review": {

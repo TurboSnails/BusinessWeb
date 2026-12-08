@@ -1,6 +1,6 @@
 # 数据维护台账
 
-最近盘点及数据刷新：**2026-10-23**，时区 Asia/Yerevan（UTC+4）。本文件是以后例行更新的入口；每次盘点保留一份日期报告，不覆盖历史证据。
+最近盘点及数据刷新：**2026-12-08**（[盘点与刷新报告](research/data-refresh-2026-12-08.md)），时区 Asia/Yerevan（UTC+4）。本文件是以后例行更新的入口；每次盘点保留一份日期报告，不覆盖历史证据。
 
 - [本次盘点、数量及证据](research/data-freshness-audit-2026-10-23.md)
 - [本轮更新结果、真实数据日期与剩余缺口](research/data-refresh-2026-10-23.md)
@@ -24,6 +24,16 @@
 **统一文件外壳（2026-12-01 起）**：`public/data` 文件顶层带 `schemaVersion / source / asOf / generatedAt / frequency / expectedLagDays / calendar / units / currency / status`，规范写在 [datasetEnvelope.ts](../src/utils/datasetEnvelope.ts) 文件头。外壳的 `asOf` 由生产脚本从载荷里的真实观测日期推算（例如公司库取最新 `marketRefresh.priceDate`），不是生成时间。原本是对象的文件把外壳并列在顶层；数组、映射文件（cn/hk/us/adr、lynch、kpl-stock-*）的载荷放进 `data`。各文件的频率、日历、允许滞后、单位登记在 [dataset-specs.mjs](../scripts/lib/dataset-specs.mjs)，生产脚本用 `writeDatasetFile()` 写，Python 用 [dataset_envelope.py](../scripts/dataset_envelope.py) 沿用原外壳；读取一律经 `unwrapDataset` / `datasetPayload`（旧文件照常读）。前端用 `loadDataset(name, schema)` 读并把新鲜度交给 `PageDataFreshness`。规则调整后用 `node scripts/migrate-dataset-envelope.mjs` 统一重写，`--check` 只检查。巡检 `checkEnvelopes` 会自动覆盖所有带外壳的文件。
 
 现有量化规则：公司价格超过 **7 个自然日**才触发提示，见 [priceAnchor.ts](../src/features/dcf/priceAnchor.ts)；宏观使用 [quality.ts](../src/features/macro/quality.ts) 的逐指标阈值。提示未超期也不等于价格实时可用。月度指标日期通常代表统计月份，季度指标代表报告期间；阈值越界只表示需要查新，不证明源已经发布下一期。交易日判断以市场日历和接口实际行情日期为准，不按自然日机械补档。
+
+## 2026-12-08 盘点：四项过期的根因与研究池退市
+
+- **巡检**：539 项中过期 4、工作流失败 1。详见 [报告](research/data-refresh-2026-12-08.md)，台账 CSV 已按真实观测日期重写。
+- **A 股股债利差停在 12-01**：乐咕乐股接口删了 `peSpreadAverage` 列，AkShare `stock_ebs_lg` 抛 `KeyError`；`spread-snapshot.yml` 该步 `continue-on-error`，工作流一直显示成功。脚本改为直连接口只取 date / close / peSpread。**教训**：`continue-on-error` 的采集步骤要靠巡检兜底，巡检报 `spread.cn` 过期时先看该步日志，不要看工作流结论。
+- **港元汇率停在 11-23**：FRED 的 H.10 整批没同步（DEXJPUS 同样停在 11-23），美联储官网已到 12-04。新增 `scripts/lib/fed-h10.mjs`，FRED 之后的日子从 H.10 周报原页补，`market-cycle-auto.mjs` 与 `server/macro.mjs` 共用。`macro.hk.hkd` 白名单（至 12-15）不延长：H.10 兜底生效后应自然消警。
+- **东财 push2his 主域名在运行器上偶发不通**：L-093 / L-139 转债前推的交易日历、港股 MA200 宽度的逐股日线改为依次试 33 / 91 / 7.push2his 同源备用域名（ETF 影子记录 11-28 起已这样做）。
+- **退市**：TECH（2026-12-02 Merck KGaA $73 现金收购）、AES（2026-12 GIP/EQT $15 现金私有化）移出研究池，研究页存档，`security-master.mjs` 的 `RETIRED` 登记。以后发现某只证券行情日停住、其他正常时，先查是否被收购退市（Yahoo chart 只剩停牌前的最后一根），再按 QRVO / TECH 做法处理：companyCore 或 us.json、行情快照、林奇、DCF 预填与 dcf-auto、RETIRED，然后重建估值覆盖层、公司索引、证券主数据。
+- **`refresh-sp500-membership.mjs` 不再写 `data-refresh-<日期>/`**：工作日运行会让当晚 `company-refresh.yml` 误判为手动全量刷新而跳过行情。证据改放 `research/sp500-membership-<日期>/`。标普名单 12-08 刷新（AES、TECH 移出，RKT、SN 纳入）。
+- **研究内容过期**：`src/data/details` 里约 82 条「下一验证节点」日期已过、结果未回填（Q3 财报为主），本轮只登记（台账 COMPANY-05 / EVENT-01），待逐家按原件回填。
 
 ## 2026-12-01 收盘后页签采集失败不再被吞；宏观文件只留一个生产者
 

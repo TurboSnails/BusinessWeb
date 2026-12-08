@@ -1,4 +1,4 @@
-{"source":"https://www.sec.gov/files/company_tickers_exchange.json","fetchedAt":"2026-12-05T09:32:40.567Z","note":"SEC EDGAR 官方代码表（cik、EDGAR 登记名、上市交易所），只收证券主数据里的美股；missing 为 SEC 表里没有的代码（多为已退市、被并购或改名）。","count":589,"missing":["BK","KVUE","QRVO","WBD"],"tickers":{
+{"source":"https://www.sec.gov/files/company_tickers_exchange.json","fetchedAt":"2026-12-08T08:17:01.538Z","note":"SEC EDGAR 官方代码表（cik、EDGAR 登记名、上市交易所），只收证券主数据里的美股；missing 为 SEC 表里没有的代码（多为已退市、被并购或改名）。","count":591,"missing":["BK","KVUE","QRVO","WBD"],"tickers":{
 "A":{"cik":1090872,"name":"AGILENT TECHNOLOGIES, INC.","exchange":"NYSE"},
 "AAPL":{"cik":320193,"name":"Apple Inc.","exchange":"Nasdaq"},
 "ABBV":{"cik":1551152,"name":"AbbVie Inc.","exchange":"NYSE"},
@@ -446,6 +446,7 @@
 "RIO":{"cik":863064,"name":"RIO TINTO PLC","exchange":"NYSE"},
 "RJF":{"cik":720005,"name":"RAYMOND JAMES FINANCIAL INC","exchange":"NYSE"},
 "RKLB":{"cik":1819994,"name":"Rocket Lab Corp","exchange":"Nasdaq"},
+"RKT":{"cik":1805284,"name":"Rocket Companies, Inc.","exchange":"NYSE"},
 "RL":{"cik":1037038,"name":"RALPH LAUREN CORP","exchange":"NYSE"},
 "RMD":{"cik":943819,"name":"RESMED INC","exchange":"NYSE"},
 "ROK":{"cik":1024478,"name":"ROCKWELL AUTOMATION, INC","exchange":"NYSE"},
@@ -470,6 +471,7 @@
 "SLB":{"cik":87347,"name":"SLB LIMITED/NV","exchange":"NYSE"},
 "SMCI":{"cik":1375365,"name":"Super Micro Computer, Inc.","exchange":"Nasdaq"},
 "SMFG":{"cik":1022837,"name":"SUMITOMO MITSUI FINANCIAL GROUP, INC.","exchange":"NYSE"},
+"SN":{"cik":1957132,"name":"SharkNinja, Inc.","exchange":"NYSE"},
 "SNA":{"cik":91440,"name":"Snap-on Inc","exchange":"NYSE"},
 "SNDK":{"cik":2023554,"name":"Sandisk Corp","exchange":"Nasdaq"},
 "SNPS":{"cik":883241,"name":"SYNOPSYS INC","exchange":"Nasdaq"},
