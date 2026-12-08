@@ -1,16 +1,16 @@
 {
  "asOf": "2026-12-08",
- "generatedAt": "2026-12-08T21:18:51.590Z",
+ "generatedAt": "2026-12-08T23:45:43.560Z",
  "universeVersion": "2026-11-15",
  "timing": {
   "hs300Bull": false,
   "cybBull": false
  },
  "summary": {
-  "n": 16,
-  "hsHolding": 11,
-  "cybHolding": 11,
-  "missing": 60
+  "n": 76,
+  "hsHolding": 56,
+  "cybHolding": 51,
+  "missing": 0
  },
  "sources": {
   "benchmarks": {
@@ -18,16 +18,16 @@
    "510300": "tencent",
    "510880": "tencent"
   },
-  "tencent": 16,
-  "em": 0,
+  "tencent": 17,
+  "em": 59,
   "adjust": {
    "benchmarks": {
     "159915": "tr",
     "510300": "tr",
     "510880": "tr"
    },
-   "tr": 2,
-   "qfq": 14
+   "tr": 30,
+   "qfq": 46
   }
  },
  "items": [
@@ -414,249 +414,1448 @@
      "side": "buy"
     }
    }
-  }
- ],
- "missing": [
+  },
   {
    "code": "159851",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "金融科技ETF华宝",
+   "close": 0.579,
+   "date": "2026-12-08",
+   "src": "tencent",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "159852",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "软件ETF嘉实",
+   "close": 0.646,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "159865",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "养殖ETF国泰",
+   "close": 0.539,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-08-19",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-08-19",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "159869",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "游戏ETF华夏",
+   "close": 0.915,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-07",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "159870",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "化工ETF鹏华",
+   "close": 0.648,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "159883",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "医疗器械ETF永赢",
+   "close": 0.428,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-10-14",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-10-14",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "159892",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "恒生医药ETF华夏",
+   "close": 0.762,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "159901",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "深证100ETF易方达",
+   "close": 2.721,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-28",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-28",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "159928",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "消费ETF汇添富",
+   "close": 0.734,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-08-07",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-08-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "159939",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "信息技术ETF广发",
+   "close": 0.858,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-05",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-06",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "159967",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "创业板成长ETF华夏",
+   "close": 0.471,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-02",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-02",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "159992",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+   "name": "创新药ETF银华",
+   "close": 0.803,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "161716",
-   "error": "time budget exceeded"
+   "name": "招商双债增强债券（LOF）C",
+   "close": 1.643,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-02",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-02",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512010",
-   "error": "time budget exceeded"
+   "name": "医药ETF易方达",
+   "close": 0.393,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512070",
-   "error": "time budget exceeded"
+   "name": "证券保险ETF易方达",
+   "close": 0.756,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512170",
-   "error": "time budget exceeded"
+   "name": "医疗ETF华宝",
+   "close": 0.337,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-04",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-04",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "512200",
-   "error": "time budget exceeded"
+   "name": "房地产ETF南方",
+   "close": 1.081,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512400",
-   "error": "time budget exceeded"
+   "name": "有色金属ETF南方",
+   "close": 1.339,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512480",
-   "error": "time budget exceeded"
+   "name": "半导体ETF国联安",
+   "close": 0.825,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512660",
-   "error": "time budget exceeded"
+   "name": "军工ETF国泰",
+   "close": 0.978,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512670",
-   "error": "time budget exceeded"
+   "name": "国防ETF鹏华",
+   "close": 0.663,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512690",
-   "error": "time budget exceeded"
+   "name": "酒ETF鹏华",
+   "close": 0.474,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-03",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-03",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512720",
-   "error": "time budget exceeded"
+   "name": "计算机ETF国泰",
+   "close": 1.017,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512760",
-   "error": "time budget exceeded"
+   "name": "芯片ETF国泰",
+   "close": 0.887,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512800",
-   "error": "time budget exceeded"
+   "name": "银行ETF华宝",
+   "close": 0.9,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-04-29",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-04-29",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "512880",
-   "error": "time budget exceeded"
+   "name": "证券ETF国泰",
+   "close": 0.97,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512890",
-   "error": "time budget exceeded"
+   "name": "红利低波ETF华泰柏瑞",
+   "close": 1.248,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-05-06",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-05-06",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "512950",
-   "error": "time budget exceeded"
+   "name": "央企改革ETF华夏",
+   "close": 1.434,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "512980",
-   "error": "time budget exceeded"
+   "name": "传媒ETF广发",
+   "close": 0.754,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-03",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-03",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513050",
-   "error": "time budget exceeded"
+   "name": "中概互联网ETF易方达",
+   "close": 0.874,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-04",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-04",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "513090",
-   "error": "time budget exceeded"
+   "name": "香港证券ETF易方达",
+   "close": 1.508,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513120",
-   "error": "time budget exceeded"
+   "name": "港股创新药ETF广发",
+   "close": 1.258,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513130",
-   "error": "time budget exceeded"
+   "name": "恒生科技ETF华泰柏瑞",
+   "close": 0.438,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513180",
-   "error": "time budget exceeded"
+   "name": "恒生科技ETF华夏",
+   "close": 0.442,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513190",
-   "error": "time budget exceeded"
+   "name": "港股通金融ETF华夏",
+   "close": 1.78,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-01-19",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-05-14",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "513290",
-   "error": "time budget exceeded"
+   "name": "纳指生物科技ETF汇添富",
+   "close": 2.058,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513310",
-   "error": "time budget exceeded"
+   "name": "中韩半导体ETF华泰柏瑞",
+   "close": 3.848,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "513630",
-   "error": "time budget exceeded"
+   "name": "港股低波红利ETF摩根",
+   "close": 1.569,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-05-15",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-05-15",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "513750",
-   "error": "time budget exceeded"
+   "name": "港股通非银ETF广发",
+   "close": 1.366,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "515000",
-   "error": "time budget exceeded"
+   "name": "科技ETF华宝",
+   "close": 0.946,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-29",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-03",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "515030",
-   "error": "time budget exceeded"
+   "name": "新能源车ETF华夏",
+   "close": 1.205,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "515170",
-   "error": "time budget exceeded"
+   "name": "食品饮料ETF华夏",
+   "close": 0.514,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-04",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-08-14",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "515210",
-   "error": "time budget exceeded"
+   "name": "钢铁ETF国泰",
+   "close": 1.008,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-01",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "515220",
-   "error": "time budget exceeded"
+   "name": "煤炭ETF国泰",
+   "close": 1.167,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "515790",
-   "error": "time budget exceeded"
+   "name": "光伏ETF华泰柏瑞",
+   "close": 0.651,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "515880",
-   "error": "time budget exceeded"
+   "name": "通信ETF国泰",
+   "close": 0.412,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-11",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-11",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "516150",
-   "error": "time budget exceeded"
+   "name": "稀土ETF嘉实",
+   "close": 1.347,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "516160",
-   "error": "time budget exceeded"
+   "name": "新能源ETF南方",
+   "close": 1.831,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "516510",
-   "error": "time budget exceeded"
+   "name": "云计算ETF易方达",
+   "close": 1.454,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "516650",
-   "error": "time budget exceeded"
+   "name": "有色金属ETF华夏",
+   "close": 1.377,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "516750",
-   "error": "time budget exceeded"
+   "name": "建材ETF富国",
+   "close": 0.524,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-16",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-24",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "517520",
-   "error": "time budget exceeded"
+   "name": "黄金股ETF永赢",
+   "close": 1.66,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "518880",
-   "error": "time budget exceeded"
+   "name": "黄金ETF华安",
+   "close": 7.72,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-03",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-03",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "560080",
-   "error": "time budget exceeded"
+   "name": "中药ETF汇添富",
+   "close": 0.973,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-28",
+     "side": "sell"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-09-28",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "560860",
-   "error": "time budget exceeded"
+   "name": "工业有色ETF万家",
+   "close": 1.19,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "562500",
-   "error": "time budget exceeded"
+   "name": "机器人ETF华夏",
+   "close": 0.849,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
   },
   {
    "code": "588000",
-   "error": "time budget exceeded"
+   "name": "科创50ETF华夏",
+   "close": 1.448,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-05",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "588170",
-   "error": "time budget exceeded"
+   "name": "科创半导体ETF华夏",
+   "close": 0.805,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-05",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "588200",
-   "error": "time budget exceeded"
+   "name": "科创芯片ETF嘉实",
+   "close": 0.931,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-05",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": false,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-07-07",
+     "side": "sell"
+    }
+   }
   },
   {
    "code": "588800",
-   "error": "time budget exceeded"
+   "name": "科创100ETF华夏",
+   "close": 1.33,
+   "date": "2026-12-08",
+   "src": "em",
+   "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-27",
+     "side": "buy"
+    }
+   }
   }
  ],
+ "missing": [],
  "note": "影子运行存档：用于事后检验规则，不是买卖指令。"
 }
