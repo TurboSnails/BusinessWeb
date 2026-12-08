@@ -80,7 +80,9 @@ describe('补全公司：研究笔记列表与详情', () => {
   it('圆桌复核同时覆盖手工与异步补全，撤回未验证的达标标签', async () => {
     expect(findCompany('us', 'PEP')?.headline).toContain('2026Q3 已披露')
     const list = await loadCompanies('us')
-    for (const code of ['ZTS', 'SPGI', 'CVS', 'AES', 'CINF', 'OMC', 'UHS']) {
+    // AES 2026-12 私有化退市、已移出研究池（圆桌条目只作存档），不再在列表里
+    expect(list.find(c => c.code === 'AES')).toBeUndefined()
+    for (const code of ['ZTS', 'SPGI', 'CVS', 'CINF', 'OMC', 'UHS']) {
       const company = list.find(c => c.code === code)
       expect(company?.rating).toBe('观察（待重建）')
       expect(company?.scenarios || []).toHaveLength(0)
