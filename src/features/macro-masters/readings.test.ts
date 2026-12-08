@@ -836,9 +836,11 @@ describe('loadReadings', () => {
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date())
     expect(asOf <= today).toBe(true)
     // 政策利率含周末日历日，不得把快照拖到仅它有的日期
-    if (readings.policyRate?.date && readings.policyRate.date !== asOf) {
-      expect(asOf < readings.policyRate.date || asOf === readings.policyRate.date).toBe(true)
-    }
+    // （原断言要求政策利率日期不早于 asOf，其他源当天先更新、IORB 还停在前一天时必然失败，2026-12-08 Pages 因此连续失败）
+    const tradingDates = Object.entries(readings)
+      .filter(([key, r]) => key !== 'policyRate' && key !== 'dotMedian' && r?.date)
+      .map(([, r]) => r!.date)
+    expect(tradingDates).toContain(asOf)
     for (const r of Object.values(readings)) {
       if (!r) continue
       expect(r.frequency, r.key).toBeTruthy()
