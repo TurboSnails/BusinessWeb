@@ -292,9 +292,17 @@ def seo_fetch(refresh: bool = False) -> None:
     else:
         df = dc_fetch_all(SEO_REPORT, None, ("ISSUE_DATE,SECURITY_CODE", "-1,1"), "ALL", 100, log, "seo")
         df.to_parquet(f, index=False)
-    pp = dc_fetch_all(PLACEMENT_REPORT, None, ("FINANCE_CODE,TYPE", "1,1"), "ALL", 500, log, "seo_prop")
-    pp.to_parquet(raw_dir("seo") / "placement_kv.parquet", index=False)
-    out = parse_seo(df).merge(seo_extra(pp), on="finance_code", how="left")
+    base = parse_seo(df)
+    base.to_parquet(cn_dir() / "seo.parquet", index=False)   # 先落主表（主规则只用主表字段），键值表补充字段随后合并
+    log(f"seo.parquet（仅主表）{len(base)} 行")
+    kv = raw_dir("seo") / "placement_kv.parquet"
+    if kv.exists() and not refresh:
+        pp = pd.read_parquet(kv)
+    else:
+        filt = "(TYPE in (" + ",".join(str(k) for k in PLACEMENT_TYPES) + "))"
+        pp = dc_fetch_all(PLACEMENT_REPORT, filt, ("FINANCE_CODE,TYPE", "1,1"), "ALL", 500, log, "seo_prop")
+        pp.to_parquet(kv, index=False)
+    out = base.merge(seo_extra(pp), on="finance_code", how="left")
     out.to_parquet(cn_dir() / "seo.parquet", index=False)
     log(f"seo.parquet {len(out)} 行 {out['code'].nunique()} 只 issue_date {out['issue_date'].min():%F}~{out['issue_date'].max():%F}")
 
@@ -314,7 +322,10 @@ def parse_seo(df: pd.DataFrame) -> pd.DataFrame:
     out["lockin_months"] = out["lockin_period"].map(parse_lockin_months)  # 区间时取上限
     out["lockin_min_months"] = out["lockin_period"].map(lambda x: parse_lockin_months(x, "min"))
     if "issue_object" in out:
-        out["n_subscribers"] = out["issue_object"].astype(str).str.extract(r"等\s*(\d+)\s*名", expand=False).astype(float)
+        n = out["issue_object"].astype(str).str.extract(r"等\s*(\d+)\s*名", expand=False).astype(float)
+        cnt = out["issue_object"].map(lambda t: float(len([x for x in re.split(r"[,，、;；]", str(t)) if x.strip()]))
+                                      if t is not None and str(t).strip() not in ("", "None") else np.nan)
+        out["n_subscribers"] = n.fillna(cnt)   # 「等 N 名」优先，否则数名单
     return out.sort_values(["issue_date", "code"]).reset_index(drop=True)
 
 
@@ -670,7 +681,8 @@ def parse_esop_complete_text(t: str) -> dict:
     out = {"shares": np.nan, "amount": np.nan, "avg_price": np.nan, "pct_total": np.nan, "lock_months": np.nan}
     for pat in (r"(?:取得|获得|受让|过户)[^，。；\d]{0,12}?(?:股份|股票)?数量为([\d,]+(?:\.\d+)?)(万)?股",
                 r"(?:共计|累计|合计)[^，。；\d]{0,6}?([\d,]+(?:\.\d+)?)(万)?股",
-                r"(?:持有|取得|受让|过户至)[^，。；\d]{0,24}?([\d,]+(?:\.\d+)?)(万)?股"):
+                r"(?:持有|取得|受让|过户至)[^，。；\d]{0,24}?([\d,]+(?:\.\d+)?)(万)?股",
+                r"买入(?:公司|本公司)?(?:股票|股份)[^，。；\d]{0,6}?([\d,]+(?:\.\d+)?)(万)?股"):
         m = re.search(pat, t)
         if m:
             out["shares"] = _num(m.group(1)) * (1e4 if m.group(2) else 1)
@@ -678,29 +690,76 @@ def parse_esop_complete_text(t: str) -> dict:
     m = re.search(r"成交(?:总)?金额[^，。；\d]{0,6}([\d,]+(?:\.\d+)?)(万)?元", t)
     if m:
         out["amount"] = _num(m.group(1)) * (1e4 if m.group(2) else 1)
-    m = re.search(r"(?:成交|购买|买入)?均价[^，。；\d]{0,8}([\d,]+(?:\.\d+)?)元", t) or \
-        re.search(r"(?:平均|均)(?:成交|购买|买入)?(?:价格|价)[^，。；\d]{0,8}([\d,]+(?:\.\d+)?)元", t)
+    m = re.search(r"(?:成交|购买|买入)?均价[^，。；\d]{0,8}([\d,]+(?:\.\d+)?)】?元", t) or \
+        re.search(r"(?:平均|均)(?:成交|购买|买入)?(?:价格|价)[^，。；\d]{0,8}([\d,]+(?:\.\d+)?)】?元", t)
     if m:
         out["avg_price"] = _num(m.group(1))
     m = re.search(r"占(?:公司)?(?:当前)?总股本[^，。；\d]{0,6}([\d.]+)%", t)
     if m:
         out["pct_total"] = float(m.group(1))
-    m = re.search(r"锁定期[^。；]{0,40}?(\d+)个月", t)
-    if m:
-        out["lock_months"] = float(m.group(1))
+    out["lock_months"] = _lock_months(t)
     if np.isnan(out["avg_price"]) and not np.isnan(out["shares"]) and not np.isnan(out["amount"]) and out["shares"] > 0:
         out["avg_price"] = out["amount"] / out["shares"]
     return out
 
 
+_STOCK_SRC = (("二级市场", r"二级市场[^，。；]{0,12}?(?:购买|买入|购入|竞价|大宗)|竞价交易|大宗交易|集中竞价"), ("回购", r"回购(?:专用证券账户|的股份|股份)|公司回购"),
+              ("定增", r"非公开发行|定向发行|认购公司"), ("股东转让", r"受让|协议转让|赠与|控股股东[^。；]{0,12}大宗|大宗[^。；]{0,12}控股股东"))
+
+
+def stock_source(t: str) -> str | None:
+    """正文里出现的股票来源（可多项，逗号分隔）。t 须已去空白。"""
+    src = [k for k, pat in _STOCK_SRC if re.search(pat, t)]
+    return ",".join(src) or None
+
+
+_CN_DATE = r"(\d{4})年(\d{1,2})月(\d{1,2})日"
+
+
+def _lock_months(t: str) -> float:
+    """锁定期（月）。依次尝试：「锁定（期）……N 个月」「锁定期为 日期 至 日期」「解锁……满 N 个月」（分期取第一期）。t 须已去空白。"""
+    m = re.search(r"锁定(?:期)?[^。；]{0,40}?(\d+)个月", t)
+    if m:
+        return float(m.group(1))
+    m = re.search(r"锁定期(?:为|自)?" + _CN_DATE + r"(?:起)?(?:至|到|－|-|—)" + _CN_DATE, t)
+    if m:
+        a = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        b = date(int(m.group(4)), int(m.group(5)), int(m.group(6)))
+        return float(round(((b - a).days + 1) / 30.4375))
+    m = re.search(r"解锁[^。；]{0,60}?满(\d+)个月", t) or re.search(r"(\d+)个月[^。；]{0,10}(?:后|届满)[^。；]{0,10}解锁", t)
+    if m:
+        return float(m.group(1))
+    return np.nan
+
+
+def esop_reparse(log: Log | None = None) -> None:
+    """用 esop_text/*.json 里留存的正文重新解析（不重下 PDF），再重建 esop_event.parquet。"""
+    import json
+
+    log = log or Log("esop-parse")
+    ann = pd.read_parquet(cn_dir() / "esop_ann.parquet").set_index("ann_id")
+    n = 0
+    for f in raw_dir("esop_text").glob("*.json"):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        txt = d.get("text")
+        aid = f.stem
+        if not txt or aid not in ann.index.astype(str):
+            continue
+        kind = ann.loc[ann.index.astype(str) == aid, "kind"].iloc[0]
+        if kind == "complete":
+            d.update(parse_esop_complete_text(txt), stock_source=stock_source(re.sub(r"\s+", "", txt)))
+        else:
+            d.update(parse_esop_draft_text(txt))
+        f.write_text(json.dumps(d, ensure_ascii=False, default=lambda x: None), encoding="utf-8")
+        n += 1
+    log(f"esop-reparse 重新解析 {n} 篇")
+    esop_plan_build(log)
+
+
 def parse_esop_draft_text(t: str) -> dict:
     """草案/摘要正文：股票来源、资金来源、锁定期（月）、持有人上限、规模上限（万元）。"""
     t = re.sub(r"\s+", "", t)
-    src = []
-    for k, pat in (("二级市场", r"二级市场(?:购买|买入)|竞价交易|大宗交易"), ("回购", r"回购(?:专用证券账户|的股份|股份)|公司回购"),
-                   ("定增", r"非公开发行|定向发行|认购公司"), ("股东转让", r"受让|协议转让|赠与")):
-        if re.search(pat, t):
-            src.append(k)
+    src = [k for k, pat in _STOCK_SRC if re.search(pat, t)]
     fund = []
     for k, pat in (("薪酬", r"合法薪酬"), ("自筹", r"自筹资金|自有资金"), ("借款", r"(?:控股股东|大股东|公司)(?:提供)?借款|融资|杠杆"),
                    ("公司提取", r"(?:提取|计提)[^。；]{0,10}(?:激励基金|奖励基金)|公司[^。；]{0,6}出资")):
@@ -759,9 +818,11 @@ def esop_parse(kinds=("complete", "draft_summary", "draft"), limit: int | None =
         if txt is None:
             res = {"ok": False}
         elif r.kind == "complete":
-            res = {"ok": True, **parse_esop_complete_text(txt)}
+            # 完成公告另记股票来源；正文（≤2 万字）留存，供人工核对解析
+            res = {"ok": True, **parse_esop_complete_text(txt), "stock_source": stock_source(re.sub(r"\s+", "", txt)),
+                   "text": txt[:20000]}
         else:
-            res = {"ok": True, **parse_esop_draft_text(txt)}
+            res = {"ok": True, **parse_esop_draft_text(txt), "text": txt[:6000]}
         (d / f"{r.ann_id}.json").write_text(json.dumps(res, ensure_ascii=False, default=lambda x: None), encoding="utf-8")
 
     with ThreadPoolExecutor(workers) as ex:
@@ -851,6 +912,7 @@ def main(argv=None) -> int:
     e = sub.add_parser("esop")
     e.add_argument("--start", default="2014-06-01")
     sub.add_parser("esop-build")
+    sub.add_parser("esop-reparse")
     ep = sub.add_parser("esop-parse")
     ep.add_argument("--limit", type=int)
     ep.add_argument("--workers", type=int, default=4)
@@ -875,6 +937,8 @@ def main(argv=None) -> int:
         esop_fetch(a.start)
     elif a.cmd == "esop-build":
         esop_build()
+    elif a.cmd == "esop-reparse":
+        esop_reparse()
     elif a.cmd == "esop-parse":
         esop_parse(limit=a.limit, workers=a.workers)
     return 0

@@ -159,3 +159,35 @@ def test_classify_inc_title():
     assert f("2021年限制性股票激励计划（草案修订稿）") == "draft_revised"
     assert f("监事会关于公司2021年限制性股票激励计划（草案）的核查意见") == "other"
     assert f("启元律师事务所关于股权激励计划（草案）的法律意见书") == "other"
+
+
+def test_stock_source():
+    from factorlab.sources.cn_disclose import stock_source
+
+    assert stock_source("本员工持股计划通过二级市场购买方式累计买入公司股票") == "二级市场"
+    assert stock_source("受让公司回购专用证券账户所持有的公司股票") == "回购,股东转让"
+    assert stock_source("无关文字") is None
+
+
+def test_lock_months_variants():
+    from factorlab.sources.cn_disclose import _lock_months, parse_esop_complete_text
+
+    assert _lock_months("所购买的股票锁定期为2015年5月14日至2016年5月13日") == 12
+    assert _lock_months("上述股票将按照规定予以锁定12个月") == 12
+    assert _lock_months("分三期解锁，解锁时点分别为自公告之日起满12个月、24个月和36个月") == 12
+    r = parse_esop_complete_text("累计从二级市场通过竞价交易方式买入公司股票34.85万股，占公司总股本的0.0160%，成交金额合计127.55万元")
+    assert r["shares"] == 348500 and abs(r["avg_price"] - 1275500 / 348500) < 1e-9
+
+
+def test_stock_source_variants():
+    from factorlab.sources.cn_disclose import stock_source
+
+    assert stock_source("通过二级市场完成公司股票购买") == "二级市场"
+    assert stock_source("通过二级市场竞价方式共计买入国联水产股票") == "二级市场"
+
+
+def test_esop_bracket_price_and_holder_block():
+    from factorlab.sources.cn_disclose import parse_esop_complete_text, stock_source
+
+    assert parse_esop_complete_text("成交均价为【8.525】元/股")["avg_price"] == 8.525
+    assert "股东转让" in stock_source("通过大宗交易方式（控股股东大宗交易转让）购买")
