@@ -1,9 +1,9 @@
 import React from 'react'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import OnePersonCompany from './OnePersonCompany'
-import { COURSE_STAGES, LESSONS, OPC_WEEKS_DONE, currentStage, weekState } from '../data/onePersonCompany'
+import { COURSE_STAGES, OPC_WEEKS_DONE, currentStage, weekState } from '../data/onePersonCompany'
 
 const wrap = () => render(<MemoryRouter><OnePersonCompany /></MemoryRouter>)
 
@@ -11,13 +11,6 @@ describe('onePersonCompany 数据', () => {
   it('24 周、6 个阶段，周次连续', () => {
     const weeks = COURSE_STAGES.flatMap(s => s.weeks.map(w => w.week))
     expect(weeks).toEqual(Array.from({ length: 24 }, (_, i) => i + 1))
-  })
-
-  it('每课各项满分合计 100，得分合计等于总分', () => {
-    for (const l of LESSONS) {
-      expect(l.scores.reduce((a, s) => a + s.max, 0)).toBe(100)
-      expect(l.scores.reduce((a, s) => a + s.score, 0)).toBe(l.score)
-    }
   })
 
   it('已上完的周算完成，下一周是「这周」，阶段跟着走', () => {
@@ -31,37 +24,36 @@ describe('onePersonCompany 数据', () => {
 })
 
 describe('OnePersonCompany 页面', () => {
-  it('标题、返回自由之路、进度条', () => {
+  it('标题、返回自由之路、这周在学什么', () => {
     wrap()
     expect(screen.getByRole('heading', { level: 1, name: '我的一人公司' })).toBeTruthy()
     expect(screen.getByRole('link', { name: '自由之路' }).getAttribute('href')).toBe('/life')
-    const bar = screen.getByLabelText('24 周课程进度') as HTMLProgressElement
-    expect(bar.value).toBe(OPC_WEEKS_DONE)
+    expect(screen.getByText(/这周在学「知识库与上下文管理」/)).toBeTruthy()
   })
 
-  it('三样东西、四条业务线、六道关卡、五个证据标签都在', () => {
+  it('三样东西、四件事、六道关、五个证据标签都在', () => {
     wrap()
     for (const r of ['学会当导演', '学会当商人', '学会当老板']) expect(screen.getByRole('heading', { name: r })).toBeTruthy()
-    const lines = screen.getByRole('region', { name: '四条业务线' })
-    expect(within(lines).getAllByRole('row')).toHaveLength(5)
-    expect(within(screen.getByRole('region', { name: '六道质量关卡' })).getAllByRole('row')).toHaveLength(7)
-    expect(within(screen.getByRole('region', { name: '证据标签' })).getAllByRole('row')).toHaveLength(6)
+    for (const b of ['投资研究媒体', 'AI 创意媒体', 'FDE 商业服务', '商业产品孵化']) expect(screen.getByRole('heading', { level: 3, name: b })).toBeTruthy()
+    expect(document.querySelectorAll('.opc-gates li')).toHaveLength(6)
+    expect(document.querySelectorAll('.opc-evidence > div')).toHaveLength(5)
   })
 
-  it('作业点评带分数与印章，当前阶段标为 step', () => {
+  it('当前阶段默认展开、标为 step，其余收起', () => {
     wrap()
-    expect(screen.getByRole('heading', { level: 3, name: '从 AI 使用者到 AI 管理者' })).toBeTruthy()
-    expect(screen.getByText('82')).toBeTruthy()
-    expect(screen.getByText('76')).toBeTruthy()
-    const current = document.querySelector('.opc-stage[aria-current="step"]')
-    expect(current?.textContent).toMatch('AI 组织与管理')
-    expect(screen.getByText('这周')).toBeTruthy()
+    const stages = [...document.querySelectorAll<HTMLLIElement>('.opc-stage')]
+    const current = stages.filter(s => s.getAttribute('aria-current') === 'step')
+    expect(current).toHaveLength(1)
+    expect(current[0].textContent).toMatch('AI 组织与管理')
+    expect(current[0].querySelector('details')?.open).toBe(true)
+    expect(stages.filter(s => s.querySelector('details')?.open)).toHaveLength(1)
   })
 
-  it('不写成绩以外的承诺：明说还没有付费客户、目标不是收益承诺', () => {
+  it('不放作业点评与分数；明说还没有客户、目标不是收益承诺', () => {
     const { container } = wrap()
-    expect(container.textContent).toMatch('还没有一个付费客户')
-    expect(container.textContent).toMatch('不是收益承诺')
-    expect(container.textContent).not.toMatch('Hassan')
+    const text = container.textContent ?? ''
+    expect(text).not.toMatch(/作业点评|82|76|\/ 100|Hassan/)
+    expect(text).toMatch('一个客户都还没有')
+    expect(text).toMatch('不是收益承诺')
   })
 })

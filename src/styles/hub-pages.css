@@ -518,6 +518,7 @@
 /* 自由之路 · 一人公司卡片 */
 .life-hub .life-company {
   max-width: 900px;
+  margin-top: 40px;
   padding: 28px 28px 8px;
   border: 1px solid var(--hub-rule);
   border-radius: var(--radius-lg);
@@ -596,34 +597,15 @@
   font-weight: 600;
 }
 
-.life-company__lessons {
-  margin: 0 0 20px;
-  padding: 0;
-  list-style: none;
+.life-company__week {
+  max-width: 40em;
+  margin: 0 0 4px;
+  line-height: 1.85;
+  color: var(--text-secondary);
 }
 
-.life-company__lessons li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--hub-rule);
-  font-size: 0.9375rem;
-}
-
-.life-company__lessons li.is-next {
-  color: var(--text-tertiary);
-  border-bottom: 0;
-}
-
-.life-company__score {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
+.life-hub .life-company__note {
+  margin: 12px 0 20px;
 }
 
 .life-actions {

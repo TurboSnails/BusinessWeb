@@ -3,174 +3,163 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import '../styles/hub-pages.css'
 import '../styles/one-person-company.css'
-import { AnchorNav, Note, Page, Seal, TableWrap } from '../components/ui'
+import { AnchorNav, Note, Page } from '../components/ui'
 import {
-  BUSINESS_LINES, COURSE_STAGES, EVIDENCE_TAGS, FOUR_WEEK_PLAN, HALF_YEAR_TARGETS, LESSONS, MINDSET_SHIFT,
-  OPC_AS_OF, OPC_TOTAL_WEEKS, OPC_WEEKS_DONE, PIPELINE_STEPS, QUALITY_GATES, QUANT_CHECKLIST, RISKS,
-  STRATEGY_V1, THREE_ROLES, TIME_SHARES, WEEKLY_HOURS, WEEKLY_REVIEW, currentStage, weekState,
+  BUSINESS_LINES, COURSE_STAGES, DESK_NOTES, EVIDENCE_TAGS, FOUR_WEEK_PLAN, HALF_YEAR_TARGETS, MINDSET_SHIFT,
+  OPC_TOTAL_WEEKS, OPC_WEEKS_DONE, PIPELINE_STEPS, QUALITY_GATES, QUANT_CHECKLIST, RISKS,
+  STRATEGY_V1, THIS_WEEK, THREE_ROLES, TIME_SHARES, WEEKLY_HOURS, WEEKLY_REVIEW, currentStage, weekState,
 } from '../data/onePersonCompany'
 
 const SECTIONS = [
-  { id: 'opc-why', label: '三样东西' },
-  { id: 'opc-strategy', label: '战略 V1.0' },
+  { id: 'opc-why', label: '为什么' },
+  { id: 'opc-what', label: '做哪几件事' },
   { id: 'opc-course', label: '24 周' },
-  { id: 'opc-lessons', label: '作业点评' },
   { id: 'opc-pipeline', label: '第一条生产线' },
-  { id: 'opc-run', label: '怎么经营' },
+  { id: 'opc-days', label: '怎么过每一周' },
 ] as const
 
-const WEEK_STATE_LABEL = { done: '已完成', current: '这周', todo: '' } as const
+const CN_NUM = ['一', '二', '三', '四', '五', '六']
 
-function Head({ id, title, desc }: { id: string; title: string; desc?: React.ReactNode }): JSX.Element {
+function Chapter({ id, no, title, children }: { id: string; no: number; title: string; children?: React.ReactNode }): JSX.Element {
   return (
     <div className="opc-head">
-      <h2 id={`${id}-title`}>{title}</h2>
-      {desc && <p>{desc}</p>}
+      <h2 id={`${id}-title`}><span className="opc-head__no" aria-hidden="true">{CN_NUM[no - 1]}、</span>{title}</h2>
+      {children && <p>{children}</p>}
     </div>
   )
 }
 
+function hours(pct: number): string {
+  return (WEEKLY_HOURS * pct / 100).toFixed(2).replace(/\.?0+$/, '')
+}
+
 export default function OnePersonCompany(): JSX.Element {
   const stage = currentStage()
-  const nextLesson = LESSONS[LESSONS.length - 1].next
   return (
     <Page className="hub-page opc-page">
       <Link className="opc-back" to="/life"><ArrowLeft size={16} aria-hidden="true" />自由之路</Link>
-      <header className="page-head">
+      <header className="page-head opc-hero">
         <h1>我的一人公司</h1>
-        <p>不辞职，每周 8–10 小时，用 24 周学会当导演、当商人、当老板：把个人能力变成品牌、产品、数据和收入这些自己的资产。20% 学理论，80% 做东西、发出去、看反馈。</p>
+        <p>上班是为了有一天不上班。可真到了那一天，时间要去哪儿？我不想等攒够钱才想这个问题，所以从现在开始：不辞职，每周挤出 8–10 小时，花 24 周学三样东西，把自己会的事慢慢变成品牌、产品和一点点收入。</p>
         <Note>
-          <p>这是给离开全职工作以后准备的「去处」。现在只是第 {OPC_WEEKS_DONE + 1} 周，还没有一个付费客户——下面写的是计划和作业，不是成绩。</p>
+          <p>现在是第 {OPC_WEEKS_DONE + 1} 周，一个客户都还没有。下面写的是我的打算，不是成绩；走到哪、卡在哪，我会回来照实改。</p>
         </Note>
-        <div className="opc-progress" aria-label="课程进度">
-          <strong>已上完 {OPC_WEEKS_DONE} / {OPC_TOTAL_WEEKS} 周</strong>
-          <span>现在：第 {stage.no} 阶段 · {stage.title}</span>
-          <progress aria-label="24 周课程进度" value={OPC_WEEKS_DONE} max={OPC_TOTAL_WEEKS} />
-          <span className="opc-progress__asof">记录到 {OPC_AS_OF}</span>
-        </div>
       </header>
+
+      <section className="opc-journey" aria-label="24 周走到哪了">
+        <p className="opc-journey__now">
+          <strong>第 {OPC_WEEKS_DONE + 1} 周</strong>
+          <span>这周在学「{THIS_WEEK.title}」：{THIS_WEEK.doing}</span>
+        </p>
+        <ol className="opc-dots">
+          {COURSE_STAGES.map(s => (
+            <li key={s.no} className={s.no === stage.no ? 'is-current' : undefined}>
+              <span className="opc-dots__row" aria-hidden="true">
+                {s.weeks.map(w => <i key={w.week} className={`is-${weekState(w.week)}`} />)}
+              </span>
+              <span className="opc-dots__label">{s.title}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="opc-journey__count">已走 {OPC_WEEKS_DONE} 周，还有 {OPC_TOTAL_WEEKS - OPC_WEEKS_DONE} 周</p>
+      </section>
 
       <AnchorNav items={SECTIONS} label="本页目录" classPrefix="opc-toc" />
 
       <section id="opc-why" className="opc-section" aria-labelledby="opc-why-title">
-        <Head id="opc-why" title="如果只能学三样东西" desc="工具会换，这三样不会。" />
+        <Chapter id="opc-why" no={1} title="如果只能学三样东西">工具每个月都在换，这三样不会。</Chapter>
         <ol className="opc-roles">
-          {THREE_ROLES.map((r, i) => (
+          {THREE_ROLES.map(r => (
             <li key={r.name}>
-              <span className="opc-roles__no">{['一', '二', '三'][i]}</span>
+              <span className="opc-roles__char" aria-hidden="true">{r.name.slice(0, 1)}</span>
               <h3>学会当{r.name}</h3>
               <p>{r.line}</p>
             </li>
           ))}
         </ol>
-        <TableWrap label="工程师思维与经营者思维">
-          <table className="ui-table opc-table">
-            <thead><tr><th scope="col">以前问自己</th><th scope="col">现在要问</th></tr></thead>
-            <tbody>
-              {MINDSET_SHIFT.map(m => <tr key={m.owner}><td>{m.engineer}</td><td>{m.owner}</td></tr>)}
-            </tbody>
-          </table>
-        </TableWrap>
+        <div className="opc-shift">
+          <p className="opc-shift__intro">做程序员久了，脑子里先冒出来的总是左边的问题。这半年要练的，是先问右边。</p>
+          <ul>
+            {MINDSET_SHIFT.map(m => (
+              <li key={m.owner}><s>{m.engineer}</s><span aria-hidden="true">→</span><strong>{m.owner}</strong></li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      <section id="opc-strategy" className="opc-section" aria-labelledby="opc-strategy-title">
-        <Head id="opc-strategy" title="战略 V1.0" desc="第一课交完作业后定下的第一版。四条线不必同时铺开：先小规模试，按真实数据分时间和钱。" />
-        <dl className="opc-strategy">
-          {STRATEGY_V1.map(s => <div key={s.key}><dt>{s.key}</dt><dd>{s.value}</dd></div>)}
-        </dl>
-        <h3 className="opc-sub">四条业务线</h3>
-        <TableWrap label="四条业务线" stickyFirst>
-          <table className="ui-table opc-table">
-            <thead>
-              <tr><th scope="col">业务</th><th scope="col">作用</th><th scope="col">客户是谁</th><th scope="col">客户得到什么</th><th scope="col">可能的收入</th></tr>
-            </thead>
-            <tbody>
-              {BUSINESS_LINES.map(b => (
-                <tr key={b.name}>
-                  <th scope="row">{b.name}</th><td>{b.role}</td><td>{b.customer}</td><td>{b.value}</td><td>{b.income}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </TableWrap>
-        <p className="opc-flywheel">
-          <span>好内容</span><span>目标用户</span><span>商业需求</span><span>交付方案</span><span>沉淀成产品</span><span>案例与知识</span><span>反哺内容</span>
+      <section id="opc-what" className="opc-section" aria-labelledby="opc-what-title">
+        <Chapter id="opc-what" no={2} title="打算做的四件事">四件事不同时铺开，先小规模试，哪件有人要，时间和钱就往哪边挪。</Chapter>
+        <div className="opc-lines">
+          {BUSINESS_LINES.map((b, i) => (
+            <article key={b.name} className="opc-line">
+              <span className="opc-line__no" aria-hidden="true">0{i + 1}</span>
+              <h3>{b.name}</h3>
+              <p className="opc-line__role">{b.role}</p>
+              <dl>
+                <div><dt>给谁</dt><dd>{b.customer}</dd></div>
+                <div><dt>他们得到</dt><dd>{b.value}</dd></div>
+                <div><dt>怎么收钱</dt><dd>{b.income}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+        <p className="opc-flywheel" aria-label="设想中的循环">
+          <span>好内容</span><span>对的人</span><span>真需求</span><span>交付</span><span>沉淀成产品</span><span>回到内容</span>
         </p>
-        <p className="opc-fine">这个飞轮是待验证的经营假设，不是已经跑通的转化路径。投资观众、娱乐观众和企业客户可能不太重合：可以共用网站和生产能力，不必共用一个账号。</p>
+        <p className="opc-fine">这个循环只是我的设想，还没跑通过。看投资的人、看视频的人和企业客户多半不是同一拨人：网站和生产能力可以共用，账号不必共用。</p>
+        <details className="opc-fold">
+          <summary>写给自己的经营原则（V1.0）</summary>
+          <dl className="opc-strategy">
+            {STRATEGY_V1.map(s => <div key={s.key}><dt>{s.key}</dt><dd>{s.value}</dd></div>)}
+          </dl>
+        </details>
       </section>
 
       <section id="opc-course" className="opc-section" aria-labelledby="opc-course-title">
-        <Head id="opc-course" title="24 周课程" desc="理论 → 案例 → AI 实践 → 作业 → 评审 → 复盘。每周至少交一个能验收的成果，先发布、先验证，不囤工具、不囤资料。" />
+        <Chapter id="opc-course" no={3} title="24 周怎么走">每周至少交一样能拿给别人看的东西。先发出去，再看要不要改，不囤工具，也不囤资料。</Chapter>
         <ol className="opc-stages">
           {COURSE_STAGES.map(s => {
             const isNow = s.no === stage.no
+            const range = `第 ${s.weeks[0].week}–${s.weeks[s.weeks.length - 1].week} 周`
             return (
               <li key={s.no} className={`opc-stage${isNow ? ' is-current' : ''}`} aria-current={isNow ? 'step' : undefined}>
-                <div className="opc-stage__head">
-                  <span className="opc-stage__weeks">第 {s.weeks[0].week}–{s.weeks[s.weeks.length - 1].week} 周</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.goal}</p>
-                </div>
-                <ol className="opc-weeks">
-                  {s.weeks.map(w => {
-                    const st = weekState(w.week)
-                    return (
-                      <li key={w.week} className={`opc-week is-${st}`}>
-                        <span className="opc-week__no">W{w.week}</span>
-                        <div>
-                          <strong>{w.title}</strong>
-                          {WEEK_STATE_LABEL[st] && <span className="opc-week__state">{WEEK_STATE_LABEL[st]}</span>}
-                          <p>{w.task}</p>
-                        </div>
-                      </li>
-                    )
-                  })}
-                </ol>
+                <details open={isNow}>
+                  <summary>
+                    <span className="opc-stage__range">{range}</span>
+                    <span className="opc-stage__title">{s.title}</span>
+                    <span className="opc-stage__goal">{s.goal}</span>
+                    {isNow && <span className="opc-stage__here">在这儿</span>}
+                  </summary>
+                  <ol className="opc-weeks">
+                    {s.weeks.map(w => {
+                      const st = weekState(w.week)
+                      return (
+                        <li key={w.week} className={`opc-week is-${st}`}>
+                          <span className="opc-week__no">{st === 'done' ? '✓' : w.week}</span>
+                          <div>
+                            <strong>{w.title}</strong>
+                            {st === 'current' && <span className="opc-week__state">这周</span>}
+                            <p>{w.task}</p>
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ol>
+                </details>
               </li>
             )
           })}
         </ol>
-      </section>
-
-      <section id="opc-lessons" className="opc-section" aria-labelledby="opc-lessons-title">
-        <Head id="opc-lessons" title="作业点评" desc={<>每课交作业、拿点评、照着改。分数是老师对设计完整性的主观评价，不代表商业成功的概率。下一课：{nextLesson}。</>} />
-        <div className="opc-lessons">
-          {LESSONS.map(l => (
-            <article key={l.no} className="opc-lesson" aria-labelledby={`opc-lesson-${l.no}`}>
-              <header className="opc-lesson__head">
-                <div>
-                  <span className="opc-lesson__meta">第 {l.no} 课 · {l.date}</span>
-                  <h3 id={`opc-lesson-${l.no}`}>{l.title}</h3>
-                </div>
-                <div className="opc-lesson__score">
-                  <strong>{l.score}</strong><span>/ 100</span>
-                  <Seal tone="pass">{l.verdict}</Seal>
-                </div>
-              </header>
-              <p className="opc-lesson__summary">{l.summary}</p>
-              <ul className="opc-lesson__keep">
-                {l.keep.map(k => <li key={k}>{k}</li>)}
-              </ul>
-              <details className="opc-lesson__scores">
-                <summary>看各项得分与要改的地方</summary>
-                <TableWrap label={`第 ${l.no} 课各项得分`}>
-                  <table className="ui-table opc-table">
-                    <thead><tr><th scope="col">维度</th><th scope="col">得分</th><th scope="col">要改的地方</th></tr></thead>
-                    <tbody>
-                      {l.scores.map(s => (
-                        <tr key={s.dim}><td>{s.dim}</td><td className="opc-num">{s.score}/{s.max}</td><td>{s.fix}</td></tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </TableWrap>
-              </details>
-            </article>
-          ))}
-        </div>
+        <aside className="opc-desk" aria-label="贴在桌前的话">
+          <h3>前两周记下的话，贴在桌前</h3>
+          <ul>
+            {DESK_NOTES.map(n => <li key={n}>{n}</li>)}
+          </ul>
+        </aside>
       </section>
 
       <section id="opc-pipeline" className="opc-section" aria-labelledby="opc-pipeline-title">
-        <Head id="opc-pipeline" title="第一条生产线：投资研究" desc="第二课作业。产出的不是「自动生成的视频」，而是可复核的研究母稿；文章、图表、视频都是母稿的衍生品，不能越过母稿的证据边界。" />
+        <Chapter id="opc-pipeline" no={4} title="第一条生产线：投资研究">我最想做好的不是「AI 自动出视频」，而是一份份经得起回头看的研究。研究稿是母本，文章、图表、视频都从它长出来，说的话不能比它更满。</Chapter>
         <blockquote className="opc-motto">用数据解释市场，用证据检验观点，用概率面对未来。</blockquote>
         <ol className="opc-flow">
           {PIPELINE_STEPS.map((s, i) => (
@@ -178,89 +167,76 @@ export default function OnePersonCompany(): JSX.Element {
           ))}
         </ol>
 
-        <div className="opc-two">
-          <div>
-            <h3 className="opc-sub">六道质量关卡</h3>
-            <TableWrap label="六道质量关卡">
-              <table className="ui-table opc-table">
-                <thead><tr><th scope="col">关卡</th><th scope="col">验收要求</th></tr></thead>
-                <tbody>
-                  {QUALITY_GATES.map(g => <tr key={g.id}><td className="opc-nowrap"><strong>{g.id}</strong> {g.name}</td><td>{g.check}</td></tr>)}
-                </tbody>
-              </table>
-            </TableWrap>
-            <p className="opc-fine">不合格就退回对应那一步，限定返工次数和预算；关键问题解决不了就不发。</p>
-          </div>
-          <div>
-            <h3 className="opc-sub">证据标签</h3>
-            <TableWrap label="证据标签">
-              <table className="ui-table opc-table">
-                <thead><tr><th scope="col">标签</th><th scope="col">是什么</th><th scope="col">最多能说到</th></tr></thead>
-                <tbody>
-                  {EVIDENCE_TAGS.map(e => <tr key={e.tag}><td><strong>{e.tag}</strong></td><td>{e.nature}</td><td>{e.output}</td></tr>)}
-                </tbody>
-              </table>
-            </TableWrap>
-            <p className="opc-fine">标签说的是证据的类型，不是可靠性排名；E4 也不保证未来的表现。</p>
-          </div>
-        </div>
+        <h3 className="opc-sub">六道关，过不去就不发</h3>
+        <ol className="opc-gates">
+          {QUALITY_GATES.map(g => (
+            <li key={g.id}><span className="opc-gates__id">{g.id}</span><strong>{g.name}</strong><p>{g.check}</p></li>
+          ))}
+        </ol>
+        <p className="opc-fine">不合格就退回那一步重做，返工次数和预算都有上限；关键问题解决不了，这期就不发。</p>
 
-        <h3 className="opc-sub">量化策略发布前的清单</h3>
-        <ul className="opc-checklist">
-          {QUANT_CHECKLIST.map(c => <li key={c}>{c}</li>)}
-        </ul>
+        <h3 className="opc-sub">证据到哪一步，话就说到哪一步</h3>
+        <dl className="opc-evidence">
+          {EVIDENCE_TAGS.map(e => (
+            <div key={e.tag}><dt>{e.tag}</dt><dd><span>{e.nature}</span><span className="opc-evidence__out">最多说到：{e.output}</span></dd></div>
+          ))}
+        </dl>
+        <p className="opc-fine">标签说的是证据的类型，不是可靠程度的排名；过了样本外检验（E4）也不保证以后还灵。</p>
+
+        <details className="opc-fold">
+          <summary>量化策略发出去之前，逐条打勾</summary>
+          <ul className="opc-checklist">
+            {QUANT_CHECKLIST.map(c => <li key={c}>{c}</li>)}
+          </ul>
+        </details>
         <p className="opc-fine">
-          量化这一块本站已经在按这套纪律走：预注册、样本外和前推记录见 <Link to="/invest/strategy-lab">研究中</Link>，过了门槛的见 <Link to="/invest/verified">通过检验</Link>。
-          还没有的是研究母稿编号、历史观点库（追踪说过的话后来对不对），以及内容和发布两道关（G5、G6）。
+          量化这部分，站里已经在照这套规矩做：预注册、样本外和前推记录在 <Link to="/invest/strategy-lab">研究中</Link>，过了门槛的在 <Link to="/invest/verified">通过检验</Link>。
+          还缺的是研究稿编号、一本「我说过的话后来对不对」的账，以及内容和发布两道关（G5、G6）。
         </p>
 
-        <h3 className="opc-sub">接下来四周（计划）</h3>
+        <h3 className="opc-sub">接下来四周（还没开始）</h3>
         <ol className="opc-plan">
-          {FOUR_WEEK_PLAN.map(p => <li key={p.week}><span>第 {p.week} 周</span>{p.action}</li>)}
+          {FOUR_WEEK_PLAN.map(p => <li key={p.week}><span>第 {p.week} 周</span><p>{p.action}</p></li>)}
         </ol>
-        <p className="opc-fine">每周看：研究对不对、纠了几次错、人工耗时、单篇成本、完播率、收藏率、有效评论、观点后来兑现没有、有没有潜在客户来问。</p>
       </section>
 
-      <section id="opc-run" className="opc-section" aria-labelledby="opc-run-title">
-        <Head id="opc-run" title="怎么经营" desc="时间、风险、半年要交的东西、每周复盘。" />
+      <section id="opc-days" className="opc-section" aria-labelledby="opc-days-title">
+        <Chapter id="opc-days" no={5} title="怎么过每一周">工资还是主业，这些都在下班和周末里。</Chapter>
         <div className="opc-two">
           <div>
-            <h3 className="opc-sub">前两个月的时间怎么分</h3>
-            <p className="opc-fine">按每周 {WEEKLY_HOURS} 小时举例，比例会随客户需求、成本和反馈调整。</p>
+            <h3 className="opc-sub">一周 {WEEKLY_HOURS} 小时，大概这么分</h3>
             <ul className="opc-shares">
               {TIME_SHARES.map(t => (
                 <li key={t.area}>
                   <span className="opc-shares__label">{t.area}</span>
-                  <span className="opc-shares__value">{t.pct}% · {(WEEKLY_HOURS * t.pct / 100).toFixed(2).replace(/\.?0+$/, '')} 小时</span>
-                  <progress aria-label={`${t.area}占比`} value={t.pct} max={100} />
+                  <span className="opc-shares__value">{hours(t.pct)} 小时</span>
+                  <progress aria-label={`${t.area}占比 ${t.pct}%`} value={t.pct} max={100} />
                 </li>
               ))}
             </ul>
+            <p className="opc-fine">先这么分两个月，哪边有人要、哪边做不动，再挪。</p>
           </div>
           <div>
-            <h3 className="opc-sub">半年要交的东西</h3>
-            <TableWrap label="半年验收目标">
-              <table className="ui-table opc-table">
-                <thead><tr><th scope="col">验收项</th><th scope="col">目标</th></tr></thead>
-                <tbody>
-                  {HALF_YEAR_TARGETS.map(t => <tr key={t.item}><td>{t.item}</td><td className="opc-num">{t.target}</td></tr>)}
-                </tbody>
-              </table>
-            </TableWrap>
-            <p className="opc-fine">这是练习目标，不是收益承诺。市场不支持原来的方向，就改数量、换项目，不机械凑指标。</p>
+            <h3 className="opc-sub">半年后想交出来的</h3>
+            <ul className="opc-targets">
+              {HALF_YEAR_TARGETS.map(t => <li key={t.item}><strong>{t.target}</strong><span>{t.item}</span></li>)}
+            </ul>
+            <p className="opc-fine">是给自己的练习量，不是收益承诺。方向不对就改，不硬凑数。</p>
           </div>
         </div>
 
-        <h3 className="opc-sub">主要风险</h3>
-        <dl className="opc-risks">
-          {RISKS.map(r => <div key={r.risk}><dt>{r.risk}</dt><dd>{r.answer}</dd></div>)}
-        </dl>
+        <h3 className="opc-sub">我担心的四件事</h3>
+        <ul className="opc-risks">
+          {RISKS.map(r => <li key={r.risk}><strong>{r.risk}</strong><span>{r.answer}</span></li>)}
+        </ul>
 
-        <h3 className="opc-sub">每周复盘</h3>
-        <ol className="opc-review">
-          {WEEKLY_REVIEW.map(q => <li key={q}>{q}</li>)}
-        </ol>
-        <p className="opc-fine">商业化之前要另外查：证券投资咨询与金融广告的监管、数据再分发授权、AI 生成素材的商业授权。以上是经营规划，不是盈利承诺。</p>
+        <div className="opc-sunday">
+          <h3>每个周日晚上，问自己六个问题</h3>
+          <ol>
+            {WEEKLY_REVIEW.map(q => <li key={q}>{q}</li>)}
+          </ol>
+        </div>
+        <p className="opc-fine">真要收钱之前，还得先查清楚：证券投资咨询和金融广告的监管、数据能不能再分发、AI 生成的素材能不能商用。</p>
       </section>
     </Page>
   )

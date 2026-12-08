@@ -1,6 +1,6 @@
-// 「AI 时代的一人公司」24 周课程、我的战略 V1.0 与每课作业点评。
+// 「AI 时代的一人公司」24 周课程、我的战略 V1.0 与第一条生产线。
 // 来源：课程大纲 AI_one_person_company.pdf，第一课、第二课学习档案（2026-12-07）。
-// 只记已经发生的事：分数、点评照档案原样转写；没做的事标「计划」，不写成已完成。
+// 只记已经发生的事；没做的事标「计划」，不写成已完成。
 
 export const OPC_AS_OF = '2026-12-08'
 /** 已上完的课对应到第几周；下一课是第 3 周「知识库与上下文管理」 */
@@ -89,66 +89,16 @@ export const COURSE_STAGES: readonly CourseStage[] = [
   },
 ]
 
-export interface ScoreLine {
-  dim: string
-  score: number
-  max: number
-  fix: string
-}
+/** 这一周在学什么 */
+export const THIS_WEEK = { week: 3, title: '知识库与上下文管理', doing: '给 BusinessWeb 建研究记忆：企业、行业、事件、策略和说过的话连起来，让每次研究都给下一次省力。' }
 
-export interface Lesson {
-  no: number
-  date: string
-  title: string
-  score: number
-  verdict: string
-  summary: string
-  scores: readonly ScoreLine[]
-  /** 这一课带走的几句话 */
-  keep: readonly string[]
-  next: string
-}
-
-export const LESSONS: readonly Lesson[] = [
-  {
-    no: 1, date: '2026-12-07', title: '从 AI 使用者到 AI 管理者', score: 82, verdict: '通过',
-    summary: '有了一人公司的雏形，但还没形成商业闭环。重点要从「我能生产什么」转到「谁愿意付钱、为什么付钱」。',
-    scores: [
-      { dim: '商业方向与整体战略', score: 18, max: 20, fix: '验证三个方向之间能不能互相带客户' },
-      { dim: '目标客户定位', score: 11, max: 15, fix: '写清具体人群和购买场景' },
-      { dim: '价值主张', score: 9, max: 15, fix: '从「我有什么技术」转到「客户得到什么结果」' },
-      { dim: 'AI 组织与分工', score: 13, max: 15, fix: '补上研究、运营、审核的职责' },
-      { dim: '个人角色定位', score: 15, max: 15, fix: '再加上资源配置和退出决策' },
-      { dim: '长期资产积累', score: 16, max: 20, fix: '沉淀数据、知识产权和标准化产品' },
-    ],
-    keep: [
-      '股票和视频不是客户。客户是有明确需求的人或企业。',
-      '技术是手段，客户拿到的结果才是商品。',
-      '18 个岗位是逻辑职责，不是马上要建的 18 个 Agent；工作量稳定、任务能重复了，再把角色拆出去。',
-      '三条线可以低成本试，但别把「可能互相带客户」当成已经验证的事实。',
-    ],
-    next: '目标分解与 AI 生产线设计',
-  },
-  {
-    no: 2, date: '2026-12-07', title: '目标分解与 AI 生产线设计', score: 76, verdict: '通过',
-    summary: '战略方向比流程设计成熟。最值得建的不是自动出视频的能力，而是稳定地产出有证据、可追溯、有独特视角的研究。',
-    scores: [
-      { dim: '生产目标', score: 18, max: 20, fix: '回测不保证未来收益，写清结论的边界' },
-      { dim: '生产输入', score: 11, max: 15, fix: '补数据口径、事件来源、研究记忆' },
-      { dim: '生产流程', score: 16, max: 20, fix: '把研究、验证、审核和内容生产分开' },
-      { dim: '质量关卡', score: 14, max: 20, fix: '加数据、策略和证据审核' },
-      { dim: '交付成果', score: 8, max: 10, fix: '结构化报告是母稿，文章和视频是衍生品' },
-      { dim: '成本控制', score: 5, max: 10, fix: '算上设备、数据、人工和失败的成本' },
-      { dim: '长期资产', score: 4, max: 5, fix: '积累数据、策略版本、研究信用和作品' },
-    ],
-    keep: [
-      '用数据解释市场，用证据检验观点，用概率面对未来。',
-      '证据够才下有条件的结论；证据不足，只给事实和数据，或者不发。',
-      '自媒体是分发渠道，BusinessWeb 是长期研究和品牌阵地，AI 是生产力。',
-      '先手工跑通，再把稳定、重复的部分自动化。',
-    ],
-    next: '知识管理与个人公司的长期资产',
-  },
+/** 前两周记下来、贴在桌前的话 */
+export const DESK_NOTES: readonly string[] = [
+  '股票和视频不是客户。客户是有明确需求的人。',
+  '技术是手段，客户拿到的结果才是商品。',
+  '先手工跑通，再把稳定、重复的部分自动化。',
+  '证据够才下有条件的结论；证据不够，只给事实，或者不发。',
+  '别把「可能互相带客户」当成已经验证的事。',
 ]
 
 export interface StrategyItem {

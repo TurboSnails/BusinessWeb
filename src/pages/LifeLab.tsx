@@ -1,8 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/hub-pages.css'
-import { Note, Page, Seal } from '../components/ui'
-import { COURSE_STAGES, LESSONS, OPC_TOTAL_WEEKS, OPC_WEEKS_DONE, THREE_ROLES, currentStage } from '../data/onePersonCompany'
+import { Note, Page } from '../components/ui'
+import { COURSE_STAGES, DESK_NOTES, OPC_TOTAL_WEEKS, OPC_WEEKS_DONE, THIS_WEEK, THREE_ROLES, currentStage } from '../data/onePersonCompany'
 
 interface LifeItem {
   title: string
@@ -80,12 +80,11 @@ const SECTIONS: LifeSection[] = [
 
 function CompanyCard(): JSX.Element {
   const stage = currentStage()
-  const latest = LESSONS[LESSONS.length - 1]
   return (
     <section className="life-section life-company" aria-labelledby="life-company-title">
       <div className="life-section__head">
         <h2 id="life-company-title">一人公司</h2>
-        <p className="life-section__desc">钱给我选择权，可离开全职以后时间要去哪？答案从现在开始准备：不辞职，用 24 周把个人能力变成品牌、产品、数据和收入。</p>
+        <p className="life-section__desc">钱给我选择权，可离开全职以后，时间要去哪儿？我不想等到那天才想。从现在开始，不辞职，每周挤 8–10 小时，花 24 周学三样东西。</p>
       </div>
       <ol className="life-company__roles" aria-label="只学三样东西">
         {THREE_ROLES.map(r => (
@@ -106,16 +105,9 @@ function CompanyCard(): JSX.Element {
           ))}
         </ol>
       </div>
-      <ul className="life-company__lessons" aria-label="已交的作业">
-        {LESSONS.map(l => (
-          <li key={l.no}>
-            <span>第 {l.no} 课 · {l.title}</span>
-            <span className="life-company__score">{l.score} 分 <Seal tone="pass">{l.verdict}</Seal></span>
-          </li>
-        ))}
-        <li className="is-next"><span>下一课 · {latest.next}</span></li>
-      </ul>
-      <p><Link className="tool-btn tool-btn--primary" to="/life/one-person-company">看我的一人公司：战略、课程、生产线</Link></p>
+      <p className="life-company__week">这周在学「{THIS_WEEK.title}」。{THIS_WEEK.doing}</p>
+      <Note className="life-company__note" label="贴在桌前的话"><p>{DESK_NOTES[0]}</p></Note>
+      <p><Link className="tool-btn tool-btn--primary" to="/life/one-person-company">翻开我的一人公司笔记 →</Link></p>
     </section>
   )
 }
