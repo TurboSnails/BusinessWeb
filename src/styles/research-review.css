@@ -1,0 +1,39 @@
+/* /invest/review「复盘：还要补什么」 */
+.rr-page .ui-callout { margin: 16px 0; }
+.rr-section { margin: 28px 0; }
+.rr-h2 { margin: 0 0 6px; color: var(--text-primary); font-family: var(--font-serif); font-size: 1.25rem; }
+.rr-lead { margin: 0 0 14px; color: var(--text-secondary); font-size: 0.9375rem; }
+.rr-note { margin: 10px 0 0; color: var(--text-tertiary); font-size: 0.8125rem; }
+
+.rr-finding { margin: 0 0 14px; border-left: 3px solid var(--border-subtle); }
+.rr-finding--danger { border-left-color: var(--up); }
+.rr-finding--warn { border-left-color: var(--accent-warm); }
+.rr-finding--info { border-left-color: var(--accent); }
+.rr-finding__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.rr-finding__sub { margin: 0 0 6px; color: var(--text-secondary); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.02em; }
+.rr-finding ul,
+.rr-list { margin: 0; padding-left: 18px; color: var(--text-primary); font-size: 0.9rem; line-height: 1.7; }
+.rr-finding li,
+.rr-list li { margin: 4px 0; }
+
+.rr-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.rr-table th,
+.rr-table td { padding: 9px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+.rr-table th { background: var(--bg-secondary); color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+.rr-table td { min-width: 96px; }
+.rr-table__rank { min-width: 0; font-weight: 600; text-align: center; }
+.rr-table__nowrap { white-space: nowrap; }
+
+.rr-decisions { margin: 0; padding-left: 22px; }
+.rr-decisions li { margin: 0 0 12px; line-height: 1.6; }
+.rr-decisions strong { display: block; color: var(--text-primary); }
+.rr-decisions__hint { display: block; color: var(--text-secondary); font-size: 0.875rem; }
+
+.rr-lit { margin: 0; padding: 0; list-style: none; }
+.rr-lit li { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-card); }
+.rr-lit__point { display: block; color: var(--text-primary); font-size: 0.9rem; line-height: 1.6; }
+.rr-lit__cite { display: block; margin-top: 4px; color: var(--text-tertiary); font-size: 0.75rem; }
+
+@media (max-width: 720px) {
+  .rr-finding__cols { grid-template-columns: 1fr; gap: 10px; }
+}
