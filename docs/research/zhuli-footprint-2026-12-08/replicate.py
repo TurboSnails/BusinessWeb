@@ -85,6 +85,9 @@ elig = (cnt >= 120) & ~st & ~susp & has & (vol > 0) & (medprev >= 3e6) & ~np.isn
 mcm  = np.where(elig, mc, np.nan)
 q30  = np.nanquantile(mcm, 0.3, axis=1)
 elig &= (mc > q30[:, None])
+# 包含边界版（mc >= q30，报告对照组用）
+elig_incl = (cnt >= 120) & ~st & ~susp & has & (vol > 0) & (medprev >= 3e6) & ~np.isnan(mc)
+elig_incl &= (mc >= q30[:, None])
 
 limup = np.round(rc * (1 + lr), 2)
 limdn = np.round(rc * (1 - lr), 2)
@@ -154,6 +157,150 @@ _ASSET_PAT = re.compile(r'重组管理办法|市场参考价|购买资产|资产
 def is_asset_text(iw, pp):
     text = str(iw or '') + ' ' + str(pp or '')
     return bool(_ASSET_PAT.search(text))
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# H1：基金到冷门公司实地调研（深市 00/30，IS_SOURCE=1）
+# ══════════════════════════════════════════════════════════════════════════════
+print("\n── H1 ──────────────────────────────────────────────────────────────────")
+jgdy = pd.read_parquet(B + 'jgdy_event.parquet')
+print(f"[0] jgdy_event rows (is_source=1): {len(jgdy)}")
+
+# ── 建立全量回看索引（所有 is_source=1 事件，不限方式 / 市场，用于「前 250 TD 调研天数」计数）
+# 映射规则：先 left（要求精确 trading-day），否则 right-1（上一个 TD）
+_all_ns_lb = jgdy[['code', 'ann_date']].drop_duplicates().copy()
+_all_ns_lb['ann_date'] = pd.to_datetime(_all_ns_lb['ann_date'])
+_lb_ns = _all_ns_lb['ann_date'].values.astype('datetime64[ns]')
+_lb_ti_L = np.searchsorted(dates, _lb_ns, side='left')
+_lb_exact = (_lb_ti_L < T) & (dates[np.clip(_lb_ti_L, 0, T - 1)] == _lb_ns)
+_lb_ti_R = np.searchsorted(dates, _lb_ns, side='right') - 1
+_lb_ti = np.where(_lb_exact, _lb_ti_L, np.where(_lb_ti_R >= 0, _lb_ti_R, -1))
+_all_ns_lb['t_idx'] = _lb_ti
+_all_ns_lb = _all_ns_lb[_all_ns_lb['t_idx'] >= 0]
+# 构建 code → sorted t_idx 数组字典（每天去重：groupby 后 unique）
+_lb_dict: dict = {}
+for _code, _grp in _all_ns_lb.groupby('code'):
+    _lb_dict[_code] = np.sort(_grp['t_idx'].unique())
+
+# (1) 00/30 开头
+jgdy1 = jgdy[jgdy['code'].str.startswith(('00', '30'))].copy()
+print(f"[1] 00/30 开头: {len(jgdy1)}")
+
+# (2) 从 jgdy_detail 判断「当日任一调研的 way 包含目标方式」
+# jgdy_event.way 只存了第一行，严格要用明细判断
+print("  loading jgdy_detail...", flush=True)
+_detail = pd.read_parquet(B + 'jgdy_detail.parquet',
+                          columns=['code', 'ann_date', 'way', 'is_source'])
+_detail1 = _detail[_detail['is_source'] == '1'].copy()
+_WAY_PAT = r'特定对象调研|现场参观|实地调研|现场调研'
+_target = (_detail1[_detail1['way'].fillna('').str.contains(_WAY_PAT)]
+           [['code', 'ann_date']].drop_duplicates())
+_target['_has_tway'] = True
+jgdy1 = jgdy1.merge(_target, on=['code', 'ann_date'], how='left')
+jgdy1['_has_tway'] = jgdy1['_has_tway'].fillna(False)
+print(f"[2] after merging target-way from detail")
+
+# (3) 合并同股票同公告日（n_fund 求和、ann_lag_days 取最大、方式任一包含）
+grp_h1 = (jgdy1.groupby(['code', 'ann_date'], as_index=False)
+          .agg(n_fund_sum=('n_fund', 'sum'),
+               ann_lag_max=('ann_lag_days', 'max'),
+               has_tway=('_has_tway', 'any')))
+print(f"[3] groups (code, ann_date): {len(grp_h1)}")
+
+# (4) 目标调研方式
+grp_h1 = grp_h1[grp_h1['has_tway']].copy()
+print(f"[4] has target way: {len(grp_h1)}")
+
+# (5) n_fund ≥ 3
+grp_h1 = grp_h1[grp_h1['n_fund_sum'] >= 3].copy()
+print(f"[5] n_fund ≥ 3: {len(grp_h1)}")
+
+# (6) 0 ≤ ann_lag ≤ 5
+grp_h1 = grp_h1[(grp_h1['ann_lag_max'] >= 0) & (grp_h1['ann_lag_max'] <= 5)].copy()
+print(f"[6] 0 ≤ ann_lag ≤ 5: {len(grp_h1)}")
+
+# (7) ann_date 映射到 t_idx（要求精确交易日，side='left' + exact check）
+grp_h1['ann_date'] = pd.to_datetime(grp_h1['ann_date'])
+_h1_ns = grp_h1['ann_date'].values.astype('datetime64[ns]')
+_h1_ti = np.searchsorted(dates, _h1_ns, side='left')
+_h1_exact = (_h1_ti < T) & (dates[np.clip(_h1_ti, 0, T - 1)] == _h1_ns)
+grp_h1 = grp_h1[_h1_exact].copy()
+t_h1 = _h1_ti[_h1_exact]
+print(f"[7] ann_date is trading day: {len(grp_h1)}")
+
+# (8) ann_date ≥ 2015-01-01 且 t_idx ≥ 250
+_h1_start = ((grp_h1['ann_date'].values >= np.datetime64('2015-01-01', 'ns'))
+             & (t_h1 >= 250))
+grp_h1 = grp_h1[_h1_start].copy()
+t_h1 = t_h1[_h1_start]
+print(f"[8] ann_date ≥ 2015-01-01 & t_idx ≥ 250: {len(grp_h1)}")
+
+# (9) 探索区代码
+grp_h1 = grp_h1[grp_h1['code'].isin(expl_codes)].copy()
+t_h1 = np.searchsorted(dates, grp_h1['ann_date'].values.astype('datetime64[ns]'),
+                       side='left')
+print(f"[9] 探索区 code_bucket<0.7: {len(grp_h1)}")
+
+# (10) known_date < 2023-10-01
+_h1_cut = dd_D[t_h1] < np.datetime64('2023-10-01', 'D')
+grp_h1 = grp_h1[_h1_cut].copy()
+t_h1 = t_h1[_h1_cut]
+print(f"[10] known_date < 2023-10-01: {len(grp_h1)}")
+
+# (11) 公告日前 250 TD 内该股调研公告天数 ≤ 1（全量 is_source=1，不限方式和市场）
+#  对候选事件统计 [t_i-250, t_i-1] 窗口内该股的唯一调研天数
+_EMPTY = np.array([], dtype=int)  # fallback for codes with no prior surveys
+_freq_arr = np.array([
+    int(np.searchsorted(_lb_dict.get(_c, _EMPTY), _t - 1, side='right') -
+        np.searchsorted(_lb_dict.get(_c, _EMPTY), _t - 250, side='left'))
+    for _c, _t in zip(grp_h1['code'].values, t_h1)
+], dtype=int)
+grp_h1 = grp_h1[_freq_arr <= 1].copy()
+t_h1 = t_h1[_freq_arr <= 1]
+print(f"[11] 前 250 TD 调研天数 ≤ 1: {len(grp_h1)}")
+
+# (12) 距上次触发 ≥ 60 TD（按代码、公告日排序，逐行检查）
+grp_h1 = grp_h1.sort_values(['code', 'ann_date']).reset_index(drop=True)
+t_h1 = np.searchsorted(dates,
+                       grp_h1['ann_date'].values.astype('datetime64[ns]'),
+                       side='left')
+_keep_h1 = []
+_last_t: dict = {}
+for _c, _t in zip(grp_h1['code'].values, t_h1):
+    if _t - _last_t.get(_c, -9999) >= 60:
+        _keep_h1.append(True)
+        _last_t[_c] = _t
+    else:
+        _keep_h1.append(False)
+_keep_h1 = np.array(_keep_h1, bool)
+grp_h1 = grp_h1[_keep_h1].copy()
+t_h1 = t_h1[_keep_h1]
+print(f"[12] 距上次触发 ≥ 60 TD: {len(grp_h1)}")
+
+# ── 年份分布 & 进池检查 ───────────────────────────────────────────────────────
+h1_ev = pd.DataFrame({
+    'code': grp_h1['code'].values,
+    'known': grp_h1['ann_date'].values,
+    't_idx': t_h1,
+})
+h1_ev['c_idx'] = h1_ev['code'].map(cidx)
+h1_ev = h1_ev.dropna(subset=['c_idx']).copy()
+h1_ev['c_idx'] = h1_ev['c_idx'].astype(int)
+h1_ev['year'] = pd.to_datetime(h1_ev['known']).dt.year
+print(f"\nH1 探索区事件数 (known_date < 2023-10-01): {len(h1_ev)}")
+print(f"H1 年份分布: {h1_ev['year'].value_counts().sort_index().to_dict()}")
+
+n_total_h1 = len(h1_ev)
+in_elig_h1 = elig[h1_ev['t_idx'].values, h1_ev['c_idx'].values]
+n_elig_h1 = in_elig_h1.sum()
+h1_pool = h1_ev[in_elig_h1].copy()
+e_arr_h1 = h1_pool['t_idx'].values + 1
+ok_e_h1 = e_arr_h1 < T
+h1_pool2 = h1_pool.iloc[np.where(ok_e_h1)[0]].copy()
+e2_h1 = e_arr_h1[ok_e_h1]
+n_buyable_h1 = buyable[e2_h1, h1_pool2['c_idx'].values].sum()
+print(f"H1 各状态: total={n_total_h1} → in_pool(elig)={n_elig_h1} "
+      f"→ t+1 valid={len(h1_pool2)} → buyable={n_buyable_h1}")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -427,7 +574,7 @@ def _exit_index(H, max_ext=20):
     return ex
 
 
-def run_events(events_df, H, name):
+def run_events(events_df, H, name, force_exit=False, elig_mat=None, ex_mat=None):
     """
     计算探索区事件的超额净收益及 NW t 统计量。
 
@@ -435,6 +582,9 @@ def run_events(events_df, H, name):
         events_df: DataFrame，列 'code' 和 'known'（已知日，datetime-like）
         H: 持有交易日数
         name: 打印标签
+        force_exit: True → 若 H+20 内无法卖出，在第 H+21 天按开盘价（停牌则最近收盘）强制卖出
+        elig_mat: 覆盖默认 elig 矩阵（用于流通市值含边界版）
+        ex_mat: 预计算的 exit index，省去重复计算
 
     主读数：
         ex_net = 事件扣成本净收益 − 对照毛收益
@@ -443,15 +593,23 @@ def run_events(events_df, H, name):
     对照：同信号日、同「流通市值五分位 × 20 日涨幅五分位」全部合格股票，
           同样持有的平均毛收益（不扣成本）。
     """
-    print(f"\n── run: {name} (H={H}) ─────────────────────────────────────────────────")
-    ex = _exit_index(H)
+    print(f"\n── run: {name} (H={H}, force={force_exit}, "
+          f"pool={'incl' if elig_mat is not None else 'strict'}) "
+          f"─────────────────────────────────────────────────")
+    _elig = elig_mat if elig_mat is not None else elig
+    ex = ex_mat if ex_mat is not None else _exit_index(H)
 
-    # 全截面毛收益（入场 e=t+1，出场 ex[e]）
+    # 全截面毛收益（入场 e=t+1，出场 ex[e]）—— 只计标准出口（H+20 以内 + ≤ CUT）
     exd = np.where(ex >= 0, dd[np.clip(ex, 0, T - 1)], np.datetime64('2100-01-01'))
     valid_exit = (ex >= 0) & (exd <= CUT)
     gross_all = np.where(valid_exit,
                          oa[np.clip(ex, 0, T - 1), np.arange(N)[None, :]] / oa - 1,
                          np.nan)
+
+    # 强制出口用价格矩阵（只在 force_exit=True 时构建）
+    if force_exit:
+        _ca_ff = pd.DataFrame(ca).ffill(axis=0).values      # 最近复权收盘，向前填充
+        _fp_mat = np.where(~np.isnan(oa), oa, _ca_ff)       # 有开盘用开盘，否则用最近收盘
 
     # 事件表
     ev = events_df[['code', 'known']].copy()
@@ -464,8 +622,8 @@ def run_events(events_df, H, name):
     ev['c'] = ev['c'].astype(int)
     n0 = len(ev)
 
-    # 过股票池
-    in_elig = elig[ev['t'].values, ev['c'].values]
+    # 过股票池（使用指定的 elig 矩阵）
+    in_elig = _elig[ev['t'].values, ev['c'].values]
     ev = ev[in_elig].copy()
     n1 = len(ev)
     t_ = ev['t'].values
@@ -475,7 +633,19 @@ def run_events(events_df, H, name):
     t_, c_, e_ = t_[ok], c_[ok], e_[ok]
 
     n_unbuy = (~buyable[e_, c_]).sum()
-    gg = gross_all[e_, c_]
+    gg = gross_all[e_, c_].copy()
+
+    # 强制出口：H+20 以内无出口时，在 H+21 天强制卖出
+    if force_exit:
+        _no_exit = np.isnan(gg)
+        for _k in np.where(_no_exit)[0]:
+            _ek = int(e_[_k])
+            _ck = int(c_[_k])
+            _fj = _ek + H + 21
+            if (_fj < T and dd[_fj] <= CUT
+                    and not np.isnan(oa[_ek, _ck])
+                    and not np.isnan(_fp_mat[_fj, _ck])):
+                gg[_k] = _fp_mat[_fj, _ck] / oa[_ek, _ck] - 1
 
     # 对照：同信号日、同格（市值五分位 × 20 日涨幅五分位）所有合格股票的次日毛收益均值
     ret20 = np.full((T, N), np.nan)
@@ -484,7 +654,7 @@ def run_events(events_df, H, name):
     for tt in np.unique(t_):
         if tt + 1 >= T:
             continue
-        m = np.where(elig[tt] & ~np.isnan(ret20[tt]))[0]
+        m = np.where(_elig[tt] & ~np.isnan(ret20[tt]))[0]
         if len(m) < 50:
             continue
         a = pd.qcut(pd.Series(mc[tt, m]).rank(method='first'), 5, labels=False).values
@@ -502,7 +672,13 @@ def run_events(events_df, H, name):
             ctrl[k] = cache[tt][1].get(cache[tt][0][cc], np.nan)
 
     # 成本：佣金 + 过户费 + 印花税 + 滑点（双边）
-    sdc = np.clip(ex[e_, c_], 0, T - 1)
+    # force_exit=True 时：已强制出口的事件用 H+21 天，否则用标准出口或 0（会被 dropna 过滤）
+    if force_exit:
+        _force_j = e_ + H + 21
+        _sdc_raw = np.where(ex[e_, c_] >= 0, ex[e_, c_], _force_j)
+        sdc = np.clip(_sdc_raw, 0, T - 1)
+    else:
+        sdc = np.clip(ex[e_, c_], 0, T - 1)
     fb = COMM + TRANS + stb[e_]      + slp[e_, c_]      # 买入单边
     fs = COMM + TRANS + sts[sdc]     + slp[sdc, c_]     # 卖出单边
     net = (1 + gg) * (1 - fb) * (1 - fs) - 1
@@ -529,12 +705,34 @@ def run_events(events_df, H, name):
 
 
 if MODE == 'run':
+    # ── H1：四组口径（A/B 出口 × 严格/含边界市值）────────────────────────────────
+    h1_run_ev = pd.DataFrame({
+        'code':  grp_h1['code'].values,
+        'known': grp_h1['ann_date'].values,
+    })
+    print("\n预计算 H1 exit index (H=20)...", flush=True)
+    _ex_h1 = _exit_index(20)
+    # A. 丢弃口径 + 严格 mc > q30
+    run_events(h1_run_ev, 20, 'H1_A_strict',
+               force_exit=False, elig_mat=None,  ex_mat=_ex_h1)
+    # B. 强制卖出口径 + 严格 mc > q30
+    run_events(h1_run_ev, 20, 'H1_B_strict',
+               force_exit=True,  elig_mat=None,  ex_mat=_ex_h1)
+    # A_incl. 丢弃口径 + 含边界 mc >= q30
+    run_events(h1_run_ev, 20, 'H1_A_incl',
+               force_exit=False, elig_mat=elig_incl, ex_mat=_ex_h1)
+    # B_incl. 强制卖出口径 + 含边界 mc >= q30
+    run_events(h1_run_ev, 20, 'H1_B_incl',
+               force_exit=True,  elig_mat=elig_incl, ex_mat=_ex_h1)
+
+    # ── H2 ──────────────────────────────────────────────────────────────────────
     h2_run_ev = pd.DataFrame({
         'code':  seo_h2['code'].values,
         'known': known_d_h2.astype('datetime64[ns]'),
     })
     run_events(h2_run_ev, 55, 'H2')
 
+    # ── H3 ──────────────────────────────────────────────────────────────────────
     h3_run_ev = pd.DataFrame({
         'code':  esop_h3['code'].values,
         'known': esop_h3['ann_date'].values,

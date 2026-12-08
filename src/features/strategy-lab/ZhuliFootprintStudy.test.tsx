@@ -7,7 +7,7 @@ import { LAB_STUDIES } from '../../pages/StrategyLab'
 import { STRATEGY_SUMMARY } from './data/strategy-summary'
 
 describe('研究中 · L-144 看得见成本和锁定期的主力', () => {
-  it('结论、判定表、报告项与「还没做」都在', () => {
+  it('结论、判定表与报告项都在', () => {
     render(<MemoryRouter initialEntries={['/invest/strategy-lab']}><ZhuliFootprintStudy /></MemoryRouter>)
     const article = screen.getByTestId('lab-zhuli-footprint')
     expect(article.id).toBe('lab-zhuli-footprint')
@@ -15,8 +15,8 @@ describe('研究中 · L-144 看得见成本和锁定期的主力', () => {
     expect(answer).toContain('少赚 1.01%')
     expect(answer).toContain('−3.55%')
     const v = screen.getByTestId('lab-zhuli-footprint-verdicts')
-    expect(within(v).getAllByRole('row')).toHaveLength(6)
-    for (const t of ['−1.01%', '−1.32', '+0.07%', '+2.70%', '无法判定']) expect(v.textContent).toContain(t)
+    expect(within(v).getAllByRole('row')).toHaveLength(7)
+    for (const t of ['+0.33%', '−0.08', '−1.01%', '−1.32', '+0.07%', '+2.70%', '无法判定']) expect(v.textContent).toContain(t)
     const extras = screen.getByTestId('lab-zhuli-footprint-extras').textContent ?? ''
     for (const t of ['1453', '−5.62', '互动易', '95 条']) expect(extras).toContain(t)
     expect(article.textContent).toContain('不构成买卖建议')
