@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-07T22:47:05.401Z",
+  "generatedAt": "2026-12-08T07:48:33.190Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -65,23 +65,23 @@
     "markets": {
       "A": {
         "votes": {
-          "valuation": null,
+          "valuation": false,
           "trend": true,
           "liquidity": false,
           "global": false
         },
-        "favorable": null,
-        "share": null,
+        "favorable": 3,
+        "share": 0.75,
         "inputs": {
           "pe": {
-            "value": null,
-            "date": null,
+            "value": 12.69,
+            "date": "2026-12-07",
             "source": "legulegu:index-basic-pe addTtmPe（沪深300 滚动市盈率）",
-            "percentile": null
+            "percentile": 0.633333
           },
           "price": {
-            "value": 3994.11,
-            "date": "2026-12-07",
+            "value": 4013.84,
+            "date": "2026-12-08",
             "source": "index-history.json indexes.csi300.monthly"
           },
           "rate": {
@@ -118,8 +118,8 @@
             "percentile": null
           },
           "price": {
-            "value": 22272.52,
-            "date": "2026-12-04",
+            "value": 22570.69,
+            "date": "2026-12-08",
             "source": "index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）"
           },
           "rate": {

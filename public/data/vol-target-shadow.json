@@ -12,8 +12,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-04",
-  "generatedAt": "2026-12-05T15:20:43.155Z",
+  "asOf": "2026-12-07",
+  "generatedAt": "2026-12-08T07:48:33.024Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -33,12 +33,12 @@
   "since": "2026-11",
   "note": "影子读数：只记录、不操作，用来在前推中检验波动率目标；现行仓位仍按宏观攻守执行。完整月份按最后一个交易日冻结，之后不再改动。",
   "current": {
-    "date": "2026-12-04",
-    "sigma": 0.278,
+    "date": "2026-12-07",
+    "sigma": 0.2798,
     "sigmaStar": 0.1152,
-    "k": 0.4144,
+    "k": 0.4117,
     "tier": "lean-offense",
-    "equityShare": 0.3522
+    "equityShare": 0.35
   },
   "rows": [
     {
