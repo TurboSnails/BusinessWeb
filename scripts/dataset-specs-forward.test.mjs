@@ -170,7 +170,13 @@ for (const [rel, cfg] of Object.entries(LEDGERS)) {
     assert.equal(meta.calendar, cfg.calendar)
     assert.equal(meta.expectedLagDays, cfg.lag)
     assert.match(meta.asOf, /^\d{4}-\d{2}-\d{2}$/)
-    assert.equal(meta.status, 'complete')
+    // 生产脚本在「无待冻结月、远端取数失败」时按设计只告警：写 partial，并把远端来源的 fetchedAt 置 null。
+    // 只接受这种自己标出的 partial（例：2026-12-07 起亿牛网整站不可达，三地分仓位台账一直是 partial）。
+    if (meta.status !== 'complete') {
+      assert.equal(meta.status, 'partial')
+      const remote = (committed.source ?? []).filter(s => /^https?:/.test(s.url ?? ''))
+      assert.ok(remote.length > 0 && remote.every(s => s.fetchedAt == null), 'partial 只能来自生产脚本的告警路径（远端来源 fetchedAt 全为 null）')
+    }
 
     const next = cfg.rebuild(committed)
     assert.deepEqual(cfg.lib.frozenViolations(committed, next), [], '生产逻辑对带外壳的 previous 不报冻结违规')
