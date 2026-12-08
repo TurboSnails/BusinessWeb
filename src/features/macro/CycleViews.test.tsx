@@ -79,7 +79,10 @@ describe('周期位置页', () => {
       expect(li.textContent).toMatch(/来源：/)
     }
     expect(screen.getByText(/中国社融增量/)).toBeTruthy()
-    expect(screen.getByText(/亿牛网长史（1973 年起）已停更/)).toBeTruthy()
+    // 「近 10 年分位口径」一行只在三市场投票的恒指 PE 有值时出现（数据抓取失败时为 null，页面不画这一行）
+    const hkPe = parseVotes(read('three-market-votes.json'))?.H?.inputs.pe.value
+    if (hkPe != null) expect(screen.getByText(/亿牛网长史（1973 年起）已停更/)).toBeTruthy()
+    else expect(screen.queryByText(/亿牛网长史（1973 年起）已停更/)).toBeNull()
   })
 
   it('点选阶段按钮显示该阶段说明', async () => {
