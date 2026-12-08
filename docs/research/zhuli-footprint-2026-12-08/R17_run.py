@@ -358,46 +358,54 @@ def main():
             ev = ev[pd.to_datetime(ev["known_date"]) < P.last_exit] if len(ev) else ev
             print(k, len(ev), ev.groupby(pd.to_datetime(ev["known_date"]).dt.year).size().to_dict() if len(ev) else {})
         return
-    outp = HERE / f"results-{mode}-{which}.json"
+    only = sys.argv[3].split(",") if len(sys.argv) > 3 else ["H1", "H2", "H3"]   # 可只跑部分假设（H1 数据晚到）
+    tag = "" if len(only) == 3 else "-" + "".join(only)
+    outp = HERE / f"results-{mode}-{which}{tag}.json"
     if mode == "validate" and outp.exists():
         raise SystemExit("截面验证只跑一次，结果已存在")
     results = []
     if which == "main":
-        results.append(run_one(P, "H1", "R17_H1_cold_fund_visit", h1_events(P), 20, mode, which,
-                               {"ways": H1_WAYS, "min_fund": 3, "max_lag": 5, "max_prior": 1, "look": 250, "dedupe": 60}, judge=True))
-        results.append(run_one(P, "H2", "R17_H2_seo_underwater_pre_unlock", h2_events(P), 55, mode, which,
-                               {"before": 60, "thr": 0.95, "min_subs": 3, "lock": "min", "excl_asset": True}, judge=True))
-        results.append(run_one(P, "H3", "R17_H3_esop_near_cost", h3_events(P), 60, mode, which,
-                               {"lo": 0.85, "hi": 1.05, "min_lock": 12, "src": "二级市场 only"}, judge=True))
+        if "H1" in only:
+            results.append(run_one(P, "H1", "R17_H1_cold_fund_visit", h1_events(P), 20, mode, which,
+                                   {"ways": H1_WAYS, "min_fund": 3, "max_lag": 5, "max_prior": 1, "look": 250, "dedupe": 60}, judge=True))
+        if "H2" in only:
+            results.append(run_one(P, "H2", "R17_H2_seo_underwater_pre_unlock", h2_events(P), 55, mode, which,
+                                   {"before": 60, "thr": 0.95, "min_subs": 3, "lock": "min", "excl_asset": True}, judge=True))
+        if "H3" in only:
+            results.append(run_one(P, "H3", "R17_H3_esop_near_cost", h3_events(P), 60, mode, which,
+                                   {"lo": 0.85, "hi": 1.05, "min_lock": 12, "src": "二级市场 only"}, judge=True))
     else:
         R = lambda key, name, ev, H, params: results.append(run_one(P, key, name, ev, H, mode, which, params))
-        # H1 邻域与稳健性
-        R("H1", "R17r_H1_way_visit_only", h1_events(P, ways=("现场参观", "实地调研", "现场调研")), 20, {"ways": "只算现场"})
-        for mf in (2, 5):
-            R("H1", f"R17r_H1_fund{mf}", h1_events(P, min_fund=mf), 20, {"min_fund": mf})
-        for mp in (0, 3):
-            R("H1", f"R17r_H1_prior{mp}", h1_events(P, max_prior=mp), 20, {"max_prior": mp})
-        R("H1", "R17r_H1_H60", h1_events(P), 60, {"H": 60})
-        R("H1", "R17r_H1_t2", h1_events(P, shift_days=1), 20, {"shift": "t+2 open"})
-        R("H1", "R17r_H1_dedupe120", h1_events(P, dedupe=120), 20, {"dedupe": 120})
-        # H2
-        R("H2", "R17r_H2_41_40", h2_events(P, before=41), 40, {"before": 41, "H": 40})
-        R("H2", "R17r_H2_first_break", h2_events(P, first_break=True), 55, {"first_break": True})
-        for thr in (0.90, 1.00):
-            R("H2", f"R17r_H2_thr{int(thr*100)}", h2_events(P, thr=thr), 55, {"thr": thr})
-        R("H2", "R17r_H2_any_subs", h2_events(P, min_subs=0), 55, {"min_subs": 0})
-        R("H2", "R17r_H2_major30", h2_events(P, min_subs=0, major_min=30), 55, {"major_min": 30})
-        R("H2", "R17r_H2_above_issue", h2_events(P, thr=99), 55, {"thr": "none (all)"})
-        # H3
-        R("H3", "R17r_H3_le105", h3_events(P, lo=None), 60, {"lo": None, "hi": 1.05})
-        R("H3", "R17r_H3_095_105", h3_events(P, lo=0.95), 60, {"lo": 0.95, "hi": 1.05})
-        R("H3", "R17r_H3_all_complete", h3_events(P, lo=None, hi=None), 60, {"lo": None, "hi": None})
-        R("H3", "R17r_H3_above_cost", h3_events(P, lo=1.05, hi=None), 60, {"lo": 1.05, "hi": None})
-        for H in (20, 120):
-            R("H3", f"R17r_H3_H{H}", h3_events(P), H, {"H": H})
-        # 草案公告日（只报告）
-        R("H3", "R17r_esop_draft", first_drafts("esop_ann.parquet"), 20, {"event": "ESOP 草案首次公告"})
-        R("H3", "R17r_incentive_draft", first_drafts("incentive_ann.parquet"), 20, {"event": "股权激励草案首次公告"})
+        if "H1" in only:
+            # H1 邻域与稳健性
+            R("H1", "R17r_H1_way_visit_only", h1_events(P, ways=("现场参观", "实地调研", "现场调研")), 20, {"ways": "只算现场"})
+            for mf in (2, 5):
+                R("H1", f"R17r_H1_fund{mf}", h1_events(P, min_fund=mf), 20, {"min_fund": mf})
+            for mp in (0, 3):
+                R("H1", f"R17r_H1_prior{mp}", h1_events(P, max_prior=mp), 20, {"max_prior": mp})
+            R("H1", "R17r_H1_H60", h1_events(P), 60, {"H": 60})
+            R("H1", "R17r_H1_t2", h1_events(P, shift_days=1), 20, {"shift": "t+2 open"})
+            R("H1", "R17r_H1_dedupe120", h1_events(P, dedupe=120), 20, {"dedupe": 120})
+        if "H2" in only:
+            # H2
+            R("H2", "R17r_H2_41_40", h2_events(P, before=41), 40, {"before": 41, "H": 40})
+            R("H2", "R17r_H2_first_break", h2_events(P, first_break=True), 55, {"first_break": True})
+            for thr in (0.90, 1.00):
+                R("H2", f"R17r_H2_thr{int(thr*100)}", h2_events(P, thr=thr), 55, {"thr": thr})
+            R("H2", "R17r_H2_any_subs", h2_events(P, min_subs=0), 55, {"min_subs": 0})
+            R("H2", "R17r_H2_major30", h2_events(P, min_subs=0, major_min=30), 55, {"major_min": 30})
+            R("H2", "R17r_H2_above_issue", h2_events(P, thr=99), 55, {"thr": "none (all)"})
+        if "H3" in only:
+            # H3
+            R("H3", "R17r_H3_le105", h3_events(P, lo=None), 60, {"lo": None, "hi": 1.05})
+            R("H3", "R17r_H3_095_105", h3_events(P, lo=0.95), 60, {"lo": 0.95, "hi": 1.05})
+            R("H3", "R17r_H3_all_complete", h3_events(P, lo=None, hi=None), 60, {"lo": None, "hi": None})
+            R("H3", "R17r_H3_above_cost", h3_events(P, lo=1.05, hi=None), 60, {"lo": 1.05, "hi": None})
+            for H in (20, 120):
+                R("H3", f"R17r_H3_H{H}", h3_events(P), H, {"H": H})
+            # 草案公告日（只报告）
+            R("H3", "R17r_esop_draft", first_drafts("esop_ann.parquet"), 20, {"event": "ESOP 草案首次公告"})
+            R("H3", "R17r_incentive_draft", first_drafts("incentive_ann.parquet"), 20, {"event": "股权激励草案首次公告"})
     outp.write_text(json.dumps(results, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     print("写入", outp)
 

@@ -177,9 +177,24 @@ def _jgdy_unit(is_source: str, a: date, b: date, d: Path, log: Log) -> tuple[int
     settled = b < date.today() - timedelta(days=REFETCH_DAYS)
     if settled and (f.exists() or fe.exists()):
         return 0, 0
+    def fetch(x: date, y: date) -> pd.DataFrame:
+        filt = f"(NOTICE_DATE>='{x:%F}')(NOTICE_DATE<'{y:%F}')(IS_SOURCE=\"{is_source}\")"
+        return dc_fetch_all(JGDY_REPORT, filt, ("SECURITY_CODE,RECEIVE_START_DATE,NUM,NOTICE_DATE", "1,1,1,1"),
+                            JGDY_COLS, 99, log, f"jgdy s{is_source} {x:%Y%m%d}")
+
+    # 接口最多翻到约 100 页（99 行/页），超过就「服务器繁忙」：先探总行数，超过 95 页的周拆成按天取
     filt = f"(NOTICE_DATE>='{a:%F}')(NOTICE_DATE<'{b:%F}')(IS_SOURCE=\"{is_source}\")"
-    df = dc_fetch_all(JGDY_REPORT, filt, ("SECURITY_CODE,RECEIVE_START_DATE,NUM,NOTICE_DATE", "1,1,1,1"),
-                      JGDY_COLS, 99, log, f"jgdy s{is_source} {tag}")
+    head = dc_get({"reportName": JGDY_REPORT, "columns": "SECURITY_CODE", "pageSize": 1, "pageNumber": 1,
+                   "filter": filt, "source": "WEB", "client": "WEB"}, log, f"jgdy s{is_source} {tag} count")
+    n = int(head["count"]) if head else 0
+    if n > 95 * 99:
+        parts = [fetch(a + timedelta(days=k), a + timedelta(days=k + 1)) for k in range((b - a).days)]
+        df = pd.concat([x for x in parts if len(x)], ignore_index=True) if any(len(x) for x in parts) else pd.DataFrame()
+        if len(df) != n:
+            raise RuntimeError(f"jgdy s{is_source} {tag} 按天拆分后行数不符 {len(df)}/{n}")
+        log(f"jgdy s{is_source} {tag} {n} 行，超过分页上限，已按天拆分")
+    else:
+        df = fetch(a, b) if n else pd.DataFrame()
     if len(df) == 0:
         if settled:
             fe.touch()
