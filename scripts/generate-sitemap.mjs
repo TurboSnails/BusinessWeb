@@ -8,7 +8,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ORIGIN = (process.env.VITE_SITE_URL || 'https://business-web-black.vercel.app').replace(/\/+$/, '')
 
 // 已舍弃的存档页（/investment-targets 未完成的占位、/mainland-investment-targets 过期荐股清单）不收录，seo.ts 同时标 noindex
-const STATIC = ['/', '/invest', '/invest/start', '/invest/etf', '/invest/fundamental-quant', '/industry-etf', '/notes', '/invest/national-team', '/ai', '/ai/fullstack-roadmap', '/ai/dev-team', '/blog', '/life', '/about', '/pulse',
+const STATIC = ['/', '/invest', '/invest/start', '/invest/etf', '/invest/fundamental-quant', '/industry-etf', '/notes', '/invest/national-team', '/ai', '/ai/fullstack-roadmap', '/ai/dev-team', '/blog', '/life', '/life/one-person-company', '/about', '/pulse',
   '/investment-plan-2026', '/limit-up-analysis', '/trading-philosophy',
   '/sector-rotation', '/daily-analysis', '/investment-strategy', '/first-book', '/first-book/slow-is-fast', '/future-trends', '/industry-landscape', '/research-notes', '/earnings', '/radar', '/grid-trading', '/invest/train-backtests', '/explore']
 

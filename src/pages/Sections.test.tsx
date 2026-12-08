@@ -119,6 +119,16 @@ describe('LifeLab', () => {
     expect(screen.getByRole('heading', { name: '前端全栈' })).toBeTruthy()
   })
 
+  it('LifeLab 有整条路与「一人公司」入口：当前周数、已交作业分数、链到详情页', () => {
+    wrap(<LifeLab />)
+    expect(screen.getByRole('list', { name: '整条路' }).querySelectorAll('[aria-current="step"]')).toHaveLength(2)
+    expect(screen.getByRole('heading', { level: 2, name: '一人公司' })).toBeTruthy()
+    expect(screen.getByText('第 3 / 24 周')).toBeTruthy()
+    expect(screen.getByText(/第 1 课 · 从 AI 使用者到 AI 管理者/)).toBeTruthy()
+    expect(screen.getByText(/82 分/)).toBeTruthy()
+    expect(screen.getByRole('link', { name: /看我的一人公司/ }).getAttribute('href')).toBe('/life/one-person-company')
+  })
+
   it('LifeLab 不公开起始金额：用 *** 代替，只写目标 400 万', () => {
     const { container } = wrap(<LifeLab />)
     expect(container.textContent).not.toMatch(/300/)

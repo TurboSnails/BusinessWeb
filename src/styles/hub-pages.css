@@ -462,6 +462,207 @@
   line-height: 1.9;
 }
 
+/* 自由之路 · 整条路：现在所在的站点实心，后面的站点空心 */
+.life-route {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  max-width: 1000px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.life-route li {
+  position: relative;
+  padding: 22px 12px 0 0;
+  border-top: 2px solid var(--hub-rule);
+}
+
+.life-route li::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg-primary);
+}
+
+.life-route li.is-now {
+  border-top-color: var(--hub-link);
+}
+
+.life-route li.is-now::before {
+  border-color: var(--hub-link);
+  background: var(--hub-link);
+}
+
+.life-route strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.life-route span {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* 自由之路 · 一人公司卡片 */
+.life-hub .life-company {
+  max-width: 900px;
+  padding: 28px 28px 8px;
+  border: 1px solid var(--hub-rule);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+
+.life-company__roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.life-company__roles li {
+  padding-top: 12px;
+  border-top: 1px solid var(--hub-rule);
+}
+
+.life-company__roles strong {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  color: var(--hub-link);
+}
+
+.life-company__roles span {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.life-company__progress p {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+}
+
+.life-company__progress strong {
+  color: var(--text-primary);
+}
+
+.life-company__stages {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.life-company__stages li {
+  padding: 8px 8px 10px;
+  border-top: 3px solid var(--hub-rule);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-tertiary);
+}
+
+.life-company__stages li span {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.life-company__stages li.is-done {
+  border-top-color: var(--accent);
+  color: var(--text-secondary);
+}
+
+.life-company__stages li.is-current {
+  border-top-color: var(--hub-link);
+  background: var(--accent-soft);
+  color: var(--hub-link);
+  font-weight: 600;
+}
+
+.life-company__lessons {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.life-company__lessons li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hub-rule);
+  font-size: 0.9375rem;
+}
+
+.life-company__lessons li.is-next {
+  color: var(--text-tertiary);
+  border-bottom: 0;
+}
+
+.life-company__score {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.life-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .life-route {
+    grid-template-columns: 1fr;
+    margin-left: 7px;
+    border-left: 2px solid var(--hub-rule);
+  }
+
+  .life-route li {
+    padding: 0 0 18px 22px;
+    border-top: 0;
+  }
+
+  .life-route li::before {
+    top: 3px;
+    left: -8px;
+  }
+
+  .life-hub .life-company {
+    padding: 20px 16px 4px;
+  }
+
+  .life-company__roles {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .life-company__stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .invest-hub > .hub-group {
     grid-template-columns: 1fr;

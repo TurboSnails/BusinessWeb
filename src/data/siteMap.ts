@@ -287,7 +287,7 @@ const PAGE_PINYIN: Record<string, string> = {
   三方案回测: 'sfahc', 择时实验: 'zssy', 组合再平衡回测: 'zhzphhc', 开盘啦: 'kpl', 同花顺: 'ths',
   今天几星: 'jtjx', 'AI 投研 Skills': 'aityskills', '道与术（短线策略）': 'dysdxcl',
   综合投资策略框架: 'zhtzclkj', 'A 股观察池（AI 扩散）': 'aggccai', 美股观察池: 'mggcc',
-  '每日分析 · 历史旧版': 'mrfxlsjb', 从这里开始: 'czlks', 'Human 3.0 人生规划': 'human30rsgh',
+  '每日分析 · 历史旧版': 'mrfxlsjb', 从这里开始: 'czlks', 'Human 3.0 人生规划': 'human30rsgh', 我的一人公司: 'wdyrgs',
   书的目录: 'sdml', 网格记录: 'wgjl', 'ETF 复盘 · 旧版': 'etffpjb', 'Train 策略': 'traincl', 全栈学习路线: 'qzxxlx',
   'dev-team 使用说明': 'devteamsysm', 美股数据中心: 'mgsjzx', '美股科技 ETF 对比': 'mgkjetfdb',
 }
@@ -303,6 +303,7 @@ const EXTRA_PAGES: SearchablePage[] = [
   { path: '/invest/macro-masters?view=top', label: '顶级投资人', group: '投资 · 今天做什么', desc: '并入宏观大师的「六位精简版」页签（原 /invest/top-masters）：从九位宏观投资人中按可核对的长期业绩选出德鲁肯米勒、索罗斯、邓普顿、都铎·琼斯、达利欧、马克斯六位，各自的业绩与来源、怎么看周期、按其方法现在怎么看；读数为本站映射，不构成买卖建议' },
   { path: '/invest/macro-masters?view=holdings', label: '大师持仓', group: '投资 · 今天做什么', desc: '宏观大师页的「大师持仓」页签：12 位投资人（价值组 6 位、宏观组 6 位）的 13F 季度持仓，点开每一位看各自的仓位分布（行业、资产类型、集中度）、完整持仓与季度变化；跨大师汇总；价值组持仓与公司库对接筛出可研究买入名单。每处标持仓真实日（报告期末）、申报日与下一期截止日；持仓只代表报告期末那一天，不是当前仓位，不构成买卖建议' },
   { path: '/invest/start', label: '从这里开始', group: '投资 · 规则', desc: '新手入门：5 分钟自测该不该投、走哪条路线（先打底 / 省心 / 结合 / 研究），了解定投与检查日；答案只存在本机' },
+  { path: '/life/one-person-company', label: '我的一人公司', group: '自由之路', desc: 'AI 时代的一人公司 24 周实战：只学三样东西（导演、商人、老板）、战略 V1.0 与四条业务线、课程进度、每课作业点评与分数、第一条投资研究生产线（六道质量关卡、证据标签）、时间分配与半年验收目标' },
   { path: '/life/human-3', label: 'Human 3.0 人生规划', group: '自由之路', desc: '心智、身体、精神、事业四象限访谈与90天行动计划' },
   { path: '/daily-analysis/legacy', label: '每日分析 · 历史旧版', group: '投资 · 历史旧版', desc: '原有手工复盘、导入导出与云同步', archived: true },
   { path: '/first-book/slow-is-fast', label: '书的目录', group: '投资 · 规则', desc: '《正念投资》目录与章节' },
