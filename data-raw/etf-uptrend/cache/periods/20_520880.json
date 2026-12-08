@@ -1,14 +1,14 @@
 {
  "ths_code": "20:520880",
- "fetched_at": "2026-12-05T06:41:01+08:00",
+ "fetched_at": "2026-12-08T12:32:27+08:00",
  "periods": [
   {
    "start_day": "2026-11-26",
-   "end_day": "2026-12-04",
-   "period_rise": 12.06,
-   "period_change": 0.045,
-   "main_amount_in": 165333350,
-   "duration": 7,
+   "end_day": "2026-12-07",
+   "period_rise": 13.4,
+   "period_change": 0.05,
+   "main_amount_in": 171807482,
+   "duration": 8,
    "has_step_signal": false,
    "step_signal_count": 0,
    "step_signal_dates": [],
