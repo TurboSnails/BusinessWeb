@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SmartLink from '../components/SmartLink'
 import {
-  Activity, ArrowRight, BookOpen, Bot, Building2, Calculator, Calendar, CalendarCheck, Car, ChartLine, ChevronDown, CircuitBoard, Compass, Cpu, Factory, Gauge, Grid3x3,
+  Activity, ArrowRight, BookOpen, Bot, Building2, Calculator, Calendar, CalendarCheck, Car, ChartLine, ChevronDown, ClipboardCheck, CircuitBoard, Compass, Cpu, Factory, Gauge, Grid3x3,
   Landmark, ListChecks, MessagesSquare, Microscope, PieChart, Pill, Rocket, RotateCw, Sparkles, Umbrella, TrainFront, TrendingUp, type LucideIcon,
 } from 'lucide-react'
 import { INVEST_GROUPS, entryLabel, tabFamily, tabLabel, topLevelLinks, type HubGroup, type HubLink } from '../data/siteMap'
@@ -14,6 +14,7 @@ const ICONS: Record<string, LucideIcon> = {
   '/first-book': BookOpen,
   '/invest/my-plan': CalendarCheck,
   '/invest/my-rules': ListChecks,
+  '/invest/review': ClipboardCheck,
   '/invest/strategy': Compass,
   '/train/': TrainFront,
   '/daily-analysis': Calendar,
