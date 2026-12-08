@@ -39,4 +39,12 @@ describe('研究中 · L-143 主力痕迹', () => {
     expect(e?.verdictText).toBe('不通过')
     expect(e?.link).toEqual({ path: '/invest/strategy-lab', hash: 'lab-zhuli-orderflow' })
   })
+  it('追加：户数增加 5% 卖出的两行与组合比影子读数', () => {
+    render(<ZhuliOrderflowStudy />)
+    const rows = within(screen.getByTestId('lab-zhuli-orderflow-exit')).getAllByRole('row')
+    expect(rows).toHaveLength(3)
+    expect(rows[1].textContent).toContain('+3.6%（t +1.77）')
+    expect(rows[2].textContent).toContain('+1.4%（t +0.81）')
+    expect(screen.getByText(/卖点没有择时作用/)).toBeTruthy()
+  })
 })

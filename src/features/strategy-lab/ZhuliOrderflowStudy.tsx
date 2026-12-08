@@ -116,6 +116,37 @@ export default function ZhuliOrderflowStudy(): JSX.Element {
         <li><strong>H1 好的部分更像动量。</strong>公告前 60 日已经涨过的 2876 笔，比对照 +0.92%（t +2.15）。这更像「强的继续强」，不是吸筹。</li>
       </ul>
 
+      <h3 className="ss-h3">追加：户数开始增加 5% 时卖出</h3>
+      <p className="ss-p">
+        用户 2026-12-08 提议：买入条件不变（户数降 ≥ 10% 且连降 2 期），不固定拿 60 天，而是等之后某次公告户数比上期增加 ≥ 5%，下一个交易日开盘卖。持有期间再出信号不加仓。样本 2013-04 至 2023-09，到截止还没卖的按收盘估值。「影子组合」是每笔同一时间段改拿同市值、同近期涨幅的一篮子股票。
+      </p>
+      <TableWrap label="户数增加 5% 卖出的回测" className="lab-wrap">
+        <table className="cs-table lab-table" data-testid="lab-zhuli-orderflow-exit">
+          <thead>
+            <tr>
+              <th scope="col" className="lab-sticky">区</th>
+              <th scope="col" className="num">笔数</th>
+              <th scope="col" className="num">持有中位数</th>
+              <th scope="col" className="num">每笔比同类（扣成本）</th>
+              <th scope="col" className="num">组合年化 / 回撤</th>
+              <th scope="col" className="num">影子组合</th>
+              <th scope="col" className="num">等权全部股票</th>
+              <th scope="col" className="num">组合比影子每年</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" className="lab-sticky">探索（70% 股票）</th><td className="num">3349</td><td className="num">109 日</td><td className="num">+1.40%（t +1.24）</td><td className="num">+13.7% / −58.7%</td><td className="num">+9.4% / −61.9%</td><td className="num">+8.1% / −65.0%</td><td className="num"><strong>+3.6%（t +1.77）</strong></td></tr>
+            <tr><th scope="row" className="lab-sticky">验证（30% 股票）</th><td className="num">1432</td><td className="num">111 日</td><td className="num">+1.96%（t +1.22）</td><td className="num">+11.9% / −55.3%</td><td className="num">+10.1% / −61.9%</td><td className="num">+7.3% / −66.2%</td><td className="num"><strong>+1.4%（t +0.81）</strong></td></tr>
+          </tbody>
+        </table>
+      </TableWrap>
+      <ul className="ss-list">
+        <li><strong>方向是正的，但不显著。</strong>每笔比同类多赚 1.4%–2.0%，可只有 42%–43% 的笔数跑赢，中位数是负的（靠少数大赚的拉高平均）；验证区组合只比影子多 1.4%/年。</li>
+        <li><strong>「户数增加就卖」这个卖点没有择时作用。</strong>卖出门槛换成「只要增加」「增加 3%」「增加 10%」或加一年上限，组合年化都在 13.6%–13.8%。收益来自「户数降了以后拿几个月」，不是卖在了好时候。</li>
+        <li><strong>回撤没有变小。</strong>它始终满仓拿着两百只左右的股票，回撤和大盘一样深（−55% 到 −59%）。</li>
+        <li>这是用户要求的探索，属于 90 天规则的例外；不改上面 H1 的判定，也不进综合策略。</li>
+      </ul>
+
       <h3 className="ss-h3">还没做</h3>
       <ul className="ss-list">
         <li>聪明钱（开源证券的分钟级量价定义，月频）与尾盘拉抬，都是只报告项。要等 5 分钟线下完再补，约 2026-12-09，样本只有 2020-01 至 2023-09。补在结果后面，不改上面的判定。</li>
