@@ -86,6 +86,6 @@ describe('AiLabDirection', () => {
 
   it('未知 slug 显示 404', () => {
     at('/ai/nope')
-    expect(screen.getByRole('heading', { level: 1, name: '这一页不存在' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: '这一页走丢了' })).toBeTruthy()
   })
 })

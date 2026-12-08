@@ -8,7 +8,7 @@ import {
 import { INVEST_GROUPS, entryLabel, tabFamily, tabLabel, topLevelLinks, type HubGroup, type HubLink } from '../data/siteMap'
 import { loadLocal } from '../features/candidates/store'
 import '../styles/hub-pages.css'
-import { Page } from '../components/ui'
+import { Note, Page } from '../components/ui'
 
 const ICONS: Record<string, LucideIcon> = {
   '/first-book': BookOpen,
@@ -164,6 +164,9 @@ export default function InvestHub(): JSX.Element {
           <Link to="/candidates">复查我的候选{mine > 0 ? `（本机 ${mine} 家）` : ''}</Link>
           <Link to="/invest/start">第一次来？从这里开始 →</Link>
         </nav>
+        <Note>
+          <p>我自己每个月只打开<Link to="/invest/my-rules">我的策略</Link>那一页，照四条规则做一次。下面其余的是研究、工具和我边看边记的东西，不用急着看完。</p>
+        </Note>
       </header>
 
       {/* 规则：书放在五件事之前 */}

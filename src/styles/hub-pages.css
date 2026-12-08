@@ -1079,3 +1079,71 @@
 
 .lab-hub-links--center { align-items: center; }
 .lab-stack { display: grid; gap: 12px; }
+
+/* ---------- 手记改版（2026-12-08）：入口卡片的触感与分组序号 ---------- */
+.hub-page .page-head .hand-note {
+  max-width: 40em;
+  margin-top: 20px;
+}
+
+.invest-hub .inv-card,
+.invest-hub .inv-pool__main,
+.invest-hub .inv-pool__side,
+.hub-card {
+  transition: border-color var(--dur-1) ease, transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) ease;
+}
+
+.invest-hub .inv-card:hover,
+.invest-hub .inv-pool__main:hover,
+.invest-hub .inv-pool__side:hover,
+.hub-card:hover {
+  box-shadow: 0 4px 14px rgba(58, 58, 52, 0.06);
+  transform: translateY(-1px);
+}
+
+.invest-hub .inv-card:active,
+.invest-hub .inv-pool__main:active,
+.invest-hub .inv-pool__side:active,
+.hub-card:active {
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+/* 分组序号像手写的编号：赭石色宋体数字，不再是实心圆点 */
+.inv-group__step {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: var(--accent-warm);
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+/* 书的横幅：纸面卡片，标签用楷体 */
+.invest-hub .inv-book {
+  border-color: var(--border-subtle);
+  background: var(--bg-card);
+}
+
+.invest-hub .inv-book:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 14px rgba(58, 58, 52, 0.06);
+}
+
+.inv-book__kicker {
+  color: var(--warm-ink);
+  font-family: var(--font-hand);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invest-hub .inv-card:hover,
+  .invest-hub .inv-pool__main:hover,
+  .invest-hub .inv-pool__side:hover,
+  .hub-card:hover {
+    transform: none;
+  }
+}

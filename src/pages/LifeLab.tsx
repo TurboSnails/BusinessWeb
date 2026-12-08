@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/hub-pages.css'
-import { Page } from '../components/ui'
+import { Note, Page } from '../components/ui'
 
 interface LifeItem {
   title: string
@@ -74,6 +74,9 @@ export default function LifeLab(): JSX.Element {
       <header className="page-head">
         <h1>自由之路</h1>
         <p>一个普通程序员关于钱、技术与自由生活的长期实验。钱不是终点，是选择权。</p>
+        <Note>
+          <p>这一栏走得最慢，也最真实：每一步走到哪、卡在哪，我都照实写。</p>
+        </Note>
       </header>
       <section className="life-section" aria-labelledby="life-planning-title">
         <div className="life-section__head">

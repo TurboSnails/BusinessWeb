@@ -227,17 +227,28 @@ test('中证官网解析：丢掉查询起始日假行与周末行', () => {
   assert.throws(() => L.parseCsindexBars({ code: '200', data: [{ tradeDate: '20261202', indexCode: 'H00300', close: 1 }] }, '000300', '2026-12-01'))
 })
 
-test('初始文件：只有元数据和空记录，没有前推读数', () => {
+test('线上文件：元数据不变；还没读数时是初始空记录，有读数后从基点日起逐日递增、列数对齐', () => {
   const f = read('public/data/erp-rsrs-forward/l140.json')
   assert.equal(f.study, 'L-140')
   assert.equal(f.basePoint, L.BASE)
   assert.deepEqual(f.columns, L.COLUMNS)
-  assert.deepEqual(f.days, [])
-  assert.deepEqual(f.erp, [])
-  assert.equal(f.summary, null)
-  assert.equal(f.decision, null)
   assert.deepEqual(f.warmupState, WARMUP.state)
-  assert.equal(f.state.fromWarmup, true)
+  assert.equal(f.decision, null)
+  if (f.days.length === 0) {
+    // 生产脚本第一次运行前（2026-12-07 收盘前）的初始文件
+    assert.deepEqual(f.erp, [])
+    assert.equal(f.summary, null)
+    assert.equal(f.state.fromWarmup, true)
+    return
+  }
+  // 2026-12-08 起由工作流每日写入：第一行是基点日，日期严格递增，每行列数与 columns 一致
+  assert.equal(f.days[0][0], L.BASE)
+  for (let i = 0; i < f.days.length; i++) {
+    assert.equal(f.days[i].length, f.columns.length)
+    if (i > 0) assert.ok(f.days[i][0] > f.days[i - 1][0])
+  }
+  assert.equal(f.state.asOf, f.days.at(-1)[0])
+  assert.equal(f.state.fromWarmup, false)
 })
 
 test('工作流：只在 main、并发组 market-data-publish、提交用 git-push-retry', () => {

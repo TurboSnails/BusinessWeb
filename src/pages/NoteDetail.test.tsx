@@ -48,10 +48,10 @@ describe('NoteDetail', () => {
     await waitFor(() => expect(screen.getByText('正文')).toBeTruthy())
   })
 
-  it('slug 不存在显示「这一页不存在」，且不请求任何文件', () => {
+  it('slug 不存在显示「这一页走丢了」，且不请求任何文件', () => {
     const f = stubFetch(async () => new Response('x'))
     renderAt('/notes/does-not-exist')
-    expect(screen.getByRole('heading', { name: '这一页不存在' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '这一页走丢了' })).toBeTruthy()
     expect(f).not.toHaveBeenCalled()
   })
 

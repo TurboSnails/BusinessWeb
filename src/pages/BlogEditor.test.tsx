@@ -28,12 +28,12 @@ describe('BlogEditor', () => {
   it('visitors opening an editor address see an ordinary not-found page', () => {
     const { api } = fakeCloudApi([cloudPost()])
     const view = renderAt('/blog/write', api)
-    expect(screen.getByText('这一页不存在')).toBeTruthy()
+    expect(screen.getByText('这一页走丢了')).toBeTruthy()
     expect(screen.queryByPlaceholderText('输入编辑口令')).toBeNull()
     expect(screen.queryByText(/写文章|编辑口令/)).toBeNull()
     view.unmount()
     renderAt('/blog/online-post/edit', api)
-    expect(screen.getByText('这一页不存在')).toBeTruthy()
+    expect(screen.getByText('这一页走丢了')).toBeTruthy()
   })
 
   it('a password expiring mid-edit shows the unlock form, not a 404', async () => {
@@ -46,7 +46,7 @@ describe('BlogEditor', () => {
     fireEvent.click(screen.getByRole('button', { name: /保存/ }))
     expect(await screen.findByPlaceholderText('输入编辑口令')).toBeTruthy()
     expect(screen.getByText(/口令已失效/)).toBeTruthy()
-    expect(screen.queryByText('这一页不存在')).toBeNull()
+    expect(screen.queryByText('这一页走丢了')).toBeNull()
   })
 
   it('#unlock shows the password form before the editor', async () => {

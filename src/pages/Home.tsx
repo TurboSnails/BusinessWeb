@@ -20,7 +20,11 @@ import { PlanSummaryCard } from '../features/investment-plan/components/PlanSumm
 import { usePlan } from '../features/investment-plan/usePlan'
 import '../styles/home.css'
 import '../styles/investment-plan.css'
-import { Page } from '../components/ui'
+import { Page, Seal, Signature } from '../components/ui'
+import { useMonthTodo } from '../features/investment-plan/components/OwnerRulesCard'
+import { LAB_STUDIES, labSearch, routeOfStudyTab, type LabStudy } from './StrategyLab.data'
+import { publishedPosts } from '../features/blog/catalog'
+import { cnDate, greeting, solarTerm, termLabel } from '../utils/almanac'
 import { paletteShortcut } from '../utils/shortcut'
 import { loadDataJson } from '../utils/dataJson'
 
@@ -44,6 +48,83 @@ const COLUMNS = [
   { to: '/ai', title: 'AI实验室', desc: '把书里的框架做成小产品，边学边做。' },
   { to: '/life', title: '自由之路', desc: '从 *** 到目标 400 万，在路上修身践行，向着远方的自由生活前行。' },
 ]
+
+/** 「这个月，规则这样说」只放规则名和要做的事；规则名去掉序号圈 */
+const ruleName = (rule: string): string => rule.replace(/^[①②③④⑤]\s*/, '')
+
+const studyHref = (s: LabStudy): string => `/invest/strategy-lab${labSearch(routeOfStudyTab(s.tab))}#${s.id}`
+
+/** 最近完成的研究：按日期倒序取前 3 条 */
+const RECENT_STUDIES: LabStudy[] = [...(LAB_STUDIES as readonly LabStudy[])]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 3)
+
+const SEAL_TEXT: Record<LabStudy['status'], string> = { pass: '通过', partial: '部分成立', fail: '不通过', note: '记录' }
+
+const mmdd = (iso: string): string => `${Number(iso.slice(5, 7))} 月 ${Number(iso.slice(8, 10))} 日`
+
+function MonthRules(): JSX.Element {
+  const rows = useMonthTodo()
+  return (
+    <section className="home-block home-rules" aria-labelledby="home-rules-title">
+      <h2 id="home-rules-title" className="home-h2">这个月，规则这样说</h2>
+      <p className="home-aside">我自己选用的四条规则，每个月照读数做一次，其余时间不看盘。</p>
+      <ol className="home-rules__list">
+        {rows.map(row => (
+          <li key={row.rule} className="home-rule">
+            <span className="home-rule__name">{ruleName(row.rule)}</span>
+            <span className="home-rule__todo">{row.todo}</span>
+          </li>
+        ))}
+      </ol>
+      <Link to="/invest/my-rules" className="home-more">每条规则的读数和代价<ArrowRight size={14} aria-hidden="true" /></Link>
+    </section>
+  )
+}
+
+function RecentStudies(): JSX.Element {
+  return (
+    <section className="home-block" aria-labelledby="home-study-title">
+      <h2 id="home-study-title" className="home-h2">我最近在研究</h2>
+      <p className="home-aside">每条都先写好规则再看结果，不通过的也照实留着。</p>
+      <ul className="home-studies">
+        {RECENT_STUDIES.map(s => (
+          <li key={s.id}>
+            <Link to={studyHref(s)} className="home-study">
+              <time className="home-study__date" dateTime={s.date}>{mmdd(s.date)}</time>
+              <span className="home-study__title">{s.title}</span>
+              <Seal tone={s.status} className="home-study__seal">{SEAL_TEXT[s.status]}</Seal>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link to="/invest/strategy-lab" className="home-more">全部研究<ArrowRight size={14} aria-hidden="true" /></Link>
+    </section>
+  )
+}
+
+/** 构建时打包的文章（在线文章要登录后在博客页读取，首页不等它） */
+function RecentPosts(): JSX.Element {
+  const posts = publishedPosts().slice(0, 3)
+  return (
+    <section className="home-block" aria-labelledby="home-blog-title">
+      <h2 id="home-blog-title" className="home-h2">写在路上</h2>
+      <p className="home-aside">投资、AI 与自由生活的实践笔记。把思考写下来，把日子过明白。</p>
+      {posts.length > 0 && <ul className="home-posts">
+        {posts.map(p => (
+          <li key={p.slug}>
+            <Link to={`/blog/${p.slug}`} className="home-post">
+              <time className="home-post__date" dateTime={p.publishedAt.slice(0, 10)}>{mmdd(p.publishedAt)}</time>
+              <span className="home-post__title">{p.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>}
+      <Link to="/blog" className="home-more">走进博客<ArrowRight size={14} aria-hidden="true" /></Link>
+    </section>
+  )
+}
+
 
 type RefsState = { status: 'idle' | 'loading' | 'ready' | 'error'; values: Map<string, boolean>; complete: boolean }
 const hasResearchAnchor = (item: CandidateItem): boolean => item.alert?.anchor.type === 'research-bear' || item.alert?.anchor.type === 'research-base'
@@ -110,32 +191,34 @@ export default function Home(): JSX.Element {
   // 首页不预渲染、不水合，首次渲染直接同步读本机数据，避免闪烁
   const [recent] = useState(() => readRecent().map(findSearchablePage).filter((p): p is SearchablePage => p !== null))
   const [records] = useState(() => summarizeLocalRecords())
+  const [now] = useState(() => new Date())
   const { snapshot: planSnap } = usePlan()
   const today = localToday()
   const hasPlan =
     !!planSnap.document || planSnap.mode === 'corrupt' || (planSnap.unsaved && planSnap.mode === 'unavailable')
+  const hi = greeting(now)
 
   return (
     <Page className="home">
-      <header className="home-desk">
-        <h1>工作台</h1>
+      <header className="home-letter">
+        <p className="home-letter__date">{cnDate(now)} · {termLabel(solarTerm(now))}</p>
+        <h1 className="home-letter__hello">{hi.hello}</h1>
+        <p className="home-letter__line">{hi.line}</p>
+        <p className="home-letter__intro">
+          这里是我用规则做投资的笔记本：不盯盘，不预测，研究写在明处，结论好坏都留着。
+          {!hasPlan && (
+            <Link to="/invest/start" className="home-orient__start">
+              第一次来？从这里开始
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
+        </p>
         <button type="button" className="home-jump" aria-label="搜索全站" onClick={palette.open}>
           <Search size={18} aria-hidden="true" />
-          <span className="home-jump__text">搜索页面、文章、正文和公司…</span>
+          <span className="home-jump__text">想找什么？页面、文章、正文和公司都能搜</span>
           <kbd className="home-jump__kbd">{SHORTCUT.keys}</kbd>
         </button>
-        <Link to="/explore" className="home-explore">全站蒲公英 →</Link>
       </header>
-
-      {!hasPlan && (
-        <p className="home-orient">
-          用规则做投资的个人研究站。
-          <Link to="/invest/start" className="home-orient__start">
-            从这里开始
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </p>
-      )}
 
       {hasPlan && (
         <section className="home-block home-plan" aria-label="我的计划">
@@ -145,31 +228,10 @@ export default function Home(): JSX.Element {
 
       <TodayStrip />
 
-      <nav className="home-block" aria-label="最新评级复盘">
-        <Link to={RATING_REVIEW_HREF} className="home-review-link">
-          看最新评级复盘<ArrowRight size={14} aria-hidden="true" />
-        </Link>
-      </nav>
-
-      <section className="home-block" aria-labelledby="home-tools-title">
-        <h2 id="home-tools-title" className="home-block__title">常用工具</h2>
-        <ul className="home-tools">
-          {WORKBENCH_TOOLS.map(tool => {
-            const Icon = TOOL_ICONS[tool.path] ?? ArrowRight
-            return (
-              <li key={tool.path}>
-                <Link to={tool.path} className="home-tool">
-                  <span className="home-tool__icon" aria-hidden="true"><Icon size={20} /></span>
-                  <span className="home-tool__text">
-                    <span className="home-tool__label">{tool.label}</span>
-                    <span className="home-tool__desc">{tool.desc}</span>
-                  </span>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
+      <div className="home-journal">
+        <MonthRules />
+        <RecentStudies />
+      </div>
 
       {(recent.length > 0 || records.length > 0) && (
         <div className="home-personal">
@@ -210,34 +272,56 @@ export default function Home(): JSX.Element {
         </div>
       )}
 
+      <section className="home-block" aria-labelledby="home-tools-title">
+        <h2 id="home-tools-title" className="home-block__title">常用工具</h2>
+        <ul className="home-tools">
+          {WORKBENCH_TOOLS.map(tool => {
+            const Icon = TOOL_ICONS[tool.path] ?? ArrowRight
+            return (
+              <li key={tool.path}>
+                <Link to={tool.path} className="home-tool">
+                  <span className="home-tool__icon" aria-hidden="true"><Icon size={18} /></span>
+                  <span className="home-tool__text">
+                    <span className="home-tool__label">{tool.label}</span>
+                    <span className="home-tool__desc">{tool.desc}</span>
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+      <nav className="home-tools__more" aria-label="最新评级复盘">
+        <Link to={RATING_REVIEW_HREF} className="home-review-link">
+          看最新评级复盘<ArrowRight size={14} aria-hidden="true" />
+        </Link>
+      </nav>
+
       <section className="home-book-band" aria-labelledby="home-book-title">
         <div className="home-book-band__copy">
+          <p className="home-book-band__kicker">我写的一本书</p>
           <h2 id="home-book-title">《正念投资》</h2>
           <p className="home-book-band__subtitle">不盯盘、不预测的普通人投资方法</p>
+          <p className="home-book-band__why">这个站上的规则、工具和研究，都是从这本书里长出来的。</p>
           <div className="home-book-band__actions">
             <Link to="/first-book" className="home-read">开始阅读<ArrowRight size={18} aria-hidden="true" /></Link>
             <Link to="/first-book/slow-is-fast" className="home-contents">看目录<ArrowRight size={16} aria-hidden="true" /></Link>
             <Link to="/invest/start" className="home-contents">不懂投资？从这里开始<ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
-          <p className="home-manifesto">上班，是为了有一天不上班；<br />生活，从来不该被工作定义。</p>
         </div>
-        <div className="home-book" aria-hidden="true">
-          <div className="home-book__cover">
+        <Link to="/first-book" className="home-book" aria-hidden="true" tabIndex={-1}>
+          <span className="home-book__cover">
             <span className="home-book__brand">Live</span>
             <span className="home-book__title">正念投资</span>
             <span className="home-book__note">不盯盘 · 不预测</span>
-          </div>
-        </div>
+          </span>
+        </Link>
       </section>
 
-      <section className="home-block" aria-labelledby="home-blog-title">
-        <h2 id="home-blog-title" className="home-block__title">写在路上</h2>
-        <p>投资、AI 与自由生活的实践笔记。把思考写下来，把日子过明白。</p>
-        <Link to="/blog" className="home-read">走进博客 <ArrowRight size={18} aria-hidden="true" /></Link>
-      </section>
+      <RecentPosts />
 
       <section className="home-columns" aria-labelledby="home-columns-title">
-        <h2 id="home-columns-title">三个栏目</h2>
+        <h2 id="home-columns-title" className="home-h2">三个栏目</h2>
         <div className="home-columns__grid">
           {COLUMNS.map(c => (
             <Link key={c.to} to={c.to} className="home-column">
@@ -250,6 +334,8 @@ export default function Home(): JSX.Element {
           ))}
         </div>
       </section>
+
+      <Signature>{mmdd(today)}</Signature>
     </Page>
   )
 }

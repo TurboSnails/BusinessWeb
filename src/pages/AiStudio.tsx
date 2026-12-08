@@ -5,7 +5,7 @@ import AskLab from '../components/lab/AskLab'
 import LabDirectionCard from '../components/lab/LabDirectionCard'
 import { LAB_PRINCIPLE, LAB_SHOWCASE, avoidedDirections, findDirection, labStats, recommendedDirections } from '../data/aiLab'
 import '../styles/hub-pages.css'
-import { Page } from '../components/ui'
+import { Note, Page } from '../components/ui'
 
 export default function AiStudio(): JSX.Element {
   const stats = labStats()
@@ -16,6 +16,9 @@ export default function AiStudio(): JSX.Element {
         <h1>AI实验室</h1>
         <p>一个程序员为自由生活准备的第二曲线：开发、工具、内容和小生意，每个方向都当成一次公开实验。</p>
         <p className="lab-stats">作品 {stats.works} · 进行中 {stats.running} · 已停止 {stats.stopped}</p>
+        <Note>
+          <p>这里的东西都是边学边做的。停掉的我也留着，写明为什么停，失败也算一条记录。</p>
+        </Note>
       </header>
 
       <AskLab />

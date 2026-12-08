@@ -13,7 +13,7 @@ afterEach(cleanup)
 describe('NotFound', () => {
   it('说明页面不存在，并给出回首页和正念投资的链接', () => {
     render(<MemoryRouter><NotFound /></MemoryRouter>)
-    expect(screen.getByRole('heading', { level: 1, name: '这一页不存在' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: '这一页走丢了' })).toBeTruthy()
     expect(screen.getByRole('link', { name: '回到首页' }).getAttribute('href')).toBe('/')
     expect(screen.getByRole('link', { name: '去看《正念投资》' }).getAttribute('href')).toBe('/first-book')
   })
@@ -28,10 +28,10 @@ describe('NotFound', () => {
       </MemoryRouter>
     )
     const a = render(tree('/nope/deep/path'))
-    expect(screen.getByText('这一页不存在')).toBeTruthy()
+    expect(screen.getByText('这一页走丢了')).toBeTruthy()
     a.unmount()
     render(tree('/ai'))
-    expect(screen.queryByText('这一页不存在')).toBeNull()
+    expect(screen.queryByText('这一页走丢了')).toBeNull()
   })
 
   it('App.tsx 确实注册了 path="*" 兜底路由', () => {

@@ -34,9 +34,10 @@ const changelog = (n: number) => ({
 })
 
 describe('Home', () => {
-  it('第一屏是工作台：标题、跳转按钮、8 个常用工具', () => {
+  it('第一屏是作者手记：日期与节气、按钟点问好、跳转按钮、常用工具', () => {
     render(<MemoryRouter><Home /></MemoryRouter>)
-    expect(screen.getByRole('heading', { level: 1, name: '工作台' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: /好。$|夜深了。/ })).toBeTruthy()
+    expect(screen.getByText(/\d+ 月 \d+ 日 · 星期. · /)).toBeTruthy()
     expect(screen.getByRole('button', { name: /搜索全站/ })).toBeTruthy()
     const tools = within(screen.getByRole('region', { name: '常用工具' })).getAllByRole('link')
     expect(tools.map(a => a.getAttribute('href'))).toEqual(WORKBENCH_TOOLS.map(t => t.path))
@@ -67,7 +68,7 @@ describe('Home', () => {
   it('localStorage 抛错时首页照常渲染', () => {
     const spy = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('denied') })
     render(<MemoryRouter><Home /></MemoryRouter>)
-    expect(screen.getByRole('heading', { level: 1, name: '工作台' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: /好。$|夜深了。/ })).toBeTruthy()
     expect(screen.queryByRole('heading', { name: '我的记录' })).toBeNull()
     spy.mockRestore()
   })
@@ -119,8 +120,8 @@ describe('Home', () => {
   it('无计划首访：一行定位 + 明显「从这里开始」；不显示私人计划卡', () => {
     stubFetch(() => new Promise(() => {}))
     render(<MemoryRouter><Home /></MemoryRouter>)
-    expect(screen.getByText(/用规则做投资的个人研究站/)).toBeTruthy()
-    const start = screen.getByRole('link', { name: /^从这里开始/ })
+    expect(screen.getByText(/用规则做投资的笔记本/)).toBeTruthy()
+    const start = screen.getByRole('link', { name: /第一次来？从这里开始/ })
     expect(start.getAttribute('href')).toBe('/invest/start')
     expect(screen.queryByLabelText('我的计划')).toBeNull()
     expect(screen.queryByText(/万元|预算|应急金/)).toBeNull()
@@ -149,7 +150,24 @@ describe('Home', () => {
     expect(screen.getByText(/下次检查日 2026-12-15|检查日 2026-12-15/)).toBeTruthy()
     expect(screen.getByText(/待办/)).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/100000|20000|30000|万元/)
-    expect(screen.queryByText(/用规则做投资的个人研究站/)).toBeNull()
+    expect(screen.queryByRole('link', { name: /第一次来？从这里开始/ })).toBeNull()
+  })
+
+  it('「这个月，规则这样说」列四条规则，链接到我的策略页', () => {
+    stubFetch(() => new Promise(() => {}))
+    render(<MemoryRouter><Home /></MemoryRouter>)
+    const box = screen.getByRole('region', { name: '这个月，规则这样说' })
+    expect(within(box).getAllByRole('listitem')).toHaveLength(4)
+    expect(within(box).getByRole('link', { name: /每条规则的读数和代价/ }).getAttribute('href')).toBe('/invest/my-rules')
+  })
+
+  it('「我最近在研究」按日期列最近 3 项研究，每项盖结论印章', () => {
+    stubFetch(() => new Promise(() => {}))
+    render(<MemoryRouter><Home /></MemoryRouter>)
+    const box = screen.getByRole('region', { name: '我最近在研究' })
+    const links = within(box).getAllByRole('link').filter(a => a.getAttribute('href')?.includes('#lab-'))
+    expect(links).toHaveLength(3)
+    expect(box.querySelectorAll('.seal')).toHaveLength(3)
   })
 
   it('常用工具说明用短文案，不靠省略号截断长句', () => {

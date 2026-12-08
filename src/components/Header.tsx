@@ -136,6 +136,7 @@ export default function Header(): JSX.Element {
         <Link to="/" className="site-brand" onClick={() => setOpen(false)}>
           <Leaf />
           <span className="site-brand__name">Live</span>
+          <span className="site-brand__motto" aria-hidden="true">不盯盘 · 不预测</span>
         </Link>
 
         <nav className="site-nav" aria-label="主导航">

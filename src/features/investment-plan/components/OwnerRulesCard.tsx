@@ -143,14 +143,19 @@ export function monthTodo(input: {
   return rows
 }
 
-export function OwnerRulesTodo({ fetcher }: { fetcher?: typeof fetch }): JSX.Element {
+/** 四条规则这个月的事（首页「这个月，规则这样说」与我的策略页共用） */
+export function useMonthTodo(fetcher?: typeof fetch): TodoRow[] {
   const posture = useCompositePosture(fetcher)
   const refill = useRefillReading(fetcher)
   const broad = useBroadTiming(fetcher)
   const ready = posture.status === 'ready' ? posture.data : null
   const tier = ready ? tierDef(ready, ready.current.final.tier) : undefined
   const share = ready?.current.final.equityShare
-  const rows = monthTodo({ suggested: share == null ? null : Math.round(share * 100), tierLabel: tier?.label ?? null, stocks: ownerTargetShares().stocks, refill, broad })
+  return monthTodo({ suggested: share == null ? null : Math.round(share * 100), tierLabel: tier?.label ?? null, stocks: ownerTargetShares().stocks, refill, broad })
+}
+
+export function OwnerRulesTodo({ fetcher }: { fetcher?: typeof fetch }): JSX.Element {
+  const rows = useMonthTodo(fetcher)
   return (
     <section className="ip-rules-todo" aria-labelledby="ip-rules-todo-title" data-testid="ip-rules-todo">
       <h2 id="ip-rules-todo-title" className="ip-h2">这个月要做什么</h2>

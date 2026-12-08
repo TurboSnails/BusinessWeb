@@ -46,7 +46,7 @@ describe('App 路由拆分', () => {
   it('未知路径仍渲染 404，不触发加载提示', () => {
     window.history.pushState({}, '', '/nope')
     render(<App />)
-    expect(screen.getByRole('heading', { name: '这一页不存在' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '这一页走丢了' })).toBeTruthy()
     expect(screen.queryByRole('status')).toBeNull()
   })
 

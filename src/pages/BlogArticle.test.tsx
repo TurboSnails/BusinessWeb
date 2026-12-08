@@ -38,10 +38,10 @@ describe('BlogArticle', () => {
   })
   it('does not display unknown or draft slugs', async () => {
     const view = renderAt('unknown')
-    expect(await screen.findByText('这一页不存在')).toBeTruthy()
+    expect(await screen.findByText('这一页走丢了')).toBeTruthy()
     view.unmount()
     renderAt('draft')
-    expect(await screen.findByText('这一页不存在')).toBeTruthy()
+    expect(await screen.findByText('这一页走丢了')).toBeTruthy()
   })
   it('renders a public online post', async () => {
     renderAt('online-post', fakeCloudApi([cloudPost()]).api)
@@ -52,7 +52,7 @@ describe('BlogArticle', () => {
   it('a private online post is not found for visitors but readable and editable for the owner', async () => {
     const { api } = fakeCloudApi([cloudPost({ slug: 'secret', title: '私密笔记', visibility: 'private', publishedAt: null })])
     const view = renderAt('secret', api)
-    expect(await screen.findByText('这一页不存在')).toBeTruthy()
+    expect(await screen.findByText('这一页走丢了')).toBeTruthy()
     view.unmount()
     sessionStorage.setItem('blog-edit-token', PASSWORD)
     renderAt('secret', api)

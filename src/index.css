@@ -23,6 +23,16 @@
      都没有时才下载网页字体 Noto Serif SC（主要是 Windows）；SimSun 放在网页字体之后，避免 Windows 用点阵宋体 */
   --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Noto Serif SC", "STSong", "SimSun", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  /* 手记：批注、问候、落款用楷体（系统自带，不下载网页字体），没有楷体时退回宋体 */
+  --font-hand: "Kaiti SC", "STKaiti", "KaiTi", "BiauKai", "Kaiti TC", var(--font-serif);
+  /* 印章朱砂红、赭石、墨灰；朱砂与 A 股「涨」的红分开，避免读成行情 */
+  --seal: #B23A2B;
+  --seal-ochre: #A86A2C;
+  --seal-ink: #6B675C;
+  /* 动效：短、往外收，尊重「减少动态效果」 */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-1: 160ms;
+  --dur-2: 260ms;
 
   /* 旧变量映射：老页面引用这些名字，自动换肤 */
   --system-blue: var(--accent);
