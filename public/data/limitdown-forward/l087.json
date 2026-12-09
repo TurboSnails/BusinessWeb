@@ -4,31 +4,31 @@
     {
       "id": "eastmoney-push2-clist",
       "url": "https://push2.eastmoney.com/api/qt/clist/get",
-      "fetchedAt": "2026-12-09T07:49:14.563Z"
+      "fetchedAt": "2026-12-09T22:48:29.661Z"
     },
     {
       "id": "eastmoney-push2ex-dtpool",
       "url": "https://push2ex.eastmoney.com/getTopicDTPool",
-      "fetchedAt": "2026-12-09T07:49:14.563Z"
+      "fetchedAt": "2026-12-09T22:48:29.661Z"
     },
     {
       "id": "eastmoney-push2his-kline",
       "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
-      "fetchedAt": "2026-12-09T07:49:14.563Z"
+      "fetchedAt": "2026-12-09T22:48:29.661Z"
     },
     {
       "id": "csindex-H00300",
       "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "fetchedAt": "2026-12-09T07:49:14.563Z"
+      "fetchedAt": "2026-12-09T22:48:29.661Z"
     },
     {
       "id": "sina-hq-node",
       "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData",
-      "fetchedAt": "2026-12-09T07:49:14.563Z"
+      "fetchedAt": "2026-12-09T22:48:29.661Z"
     }
   ],
   "asOf": "2026-12-09",
-  "generatedAt": "2026-12-09T07:49:14.563Z",
+  "generatedAt": "2026-12-09T22:48:29.661Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -136,6 +136,10 @@
     [
       "2026-12-08",
       6047.49
+    ],
+    [
+      "2026-12-09",
+      6020.63
     ]
   ],
   "readingSources": {
@@ -161,16 +165,16 @@
     "halfDaysLeft": 0
   },
   "summary": {
-    "through": "2026-12-08",
-    "days": 5,
-    "strategyAnnual": -0.57116,
-    "holdAnnual": -0.57116,
-    "constantAnnual": -0.57116,
+    "through": "2026-12-09",
+    "days": 6,
+    "strategyAnnual": -0.590377,
+    "holdAnnual": -0.590377,
+    "constantAnnual": -0.590377,
     "avgExposure": 1,
     "strategyMaxDrawdown": -0.021496,
     "holdMaxDrawdown": -0.021496,
-    "strategyTotal": -0.016659,
-    "holdTotal": -0.016659,
+    "strategyTotal": -0.021026,
+    "holdTotal": -0.021026,
     "from": "2026-12-01",
     "closedEvents": 0
   },
@@ -215,6 +219,12 @@
       1,
       0.0049437164,
       0.0049437164
+    ],
+    [
+      "2026-12-09",
+      1,
+      -0.0044415121,
+      -0.0044415121
     ]
   ]
 }
