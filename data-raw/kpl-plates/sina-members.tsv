@@ -1,4 +1,4 @@
-#date	2026-12-08
+#date	2026-12-09
 000001	平安银行	gn_rzrq,gn_wzbj,gn_byjj,gn_sbzc,gn_bxzc,gn_qszc,gn_szbd,gn_jjzc
 000002	万 科Ａ	gn_hHg,gn_rzrq,gn_qhgn,gn_bxzc,gn_QFIIzc,gn_szbd,gn_jjzc,gn_gqjl
 000006	深振业Ａ	gn_qhgn,gn_szbd
@@ -2881,7 +2881,7 @@
 301656	联合动力	
 301658	首航新能	
 301660	粤芯半导	
-301661	N猎奇	
+301661	C猎奇	
 301662	宏工科技	
 301665	泰禾股份	
 301666	大普微	
@@ -3194,7 +3194,7 @@
 600382	广东明珠	gn_jrcg,gn_cgjr
 600383	金地集团	gn_rzrq,gn_bxzc,gn_xtzc,gn_szbd,gn_jjzc
 600386	北巴传媒	gn_whzx
-600388	XD紫金龙	gn_tjy,gn_hxxa,gn_kqzl,gn_jnhb,gn_gqjl
+600388	紫金龙净	gn_tjy,gn_hxxa,gn_kqzl,gn_jnhb,gn_gqjl
 600389	江山股份	gn_xczx,gn_cgl,gn_yjys,gn_jrcg,gn_QFIIzc,gn_yhfz,gn_ckts
 600390	五矿资本	gn_stbk,gn_ldc,gn_czt,gn_zzgn,gn_tsl,gn_cgjr,gn_zczr
 600391	航发科技	gn_dfj,gn_gfjg,gn_cytq,gn_jght
@@ -3266,7 +3266,7 @@
 600499	科达制造	gn_lk,gn_ldc,gn_kqzl,gn_xtzc,gn_gqjl
 600500	中化国际	gn_yqgg,gn_ztss,gn_jrcg,gn_gqgn
 600501	航天晨光	gn_dfj,gn_ljfl,gn_gfjg,gn_jmrh,gn_jght,gn_wxdh
-600502	XD安徽建	gn_rzrq,gn_sljs
+600502	安徽建工	gn_rzrq,gn_sljs
 600503	华丽家族	gn_rzrq,gn_smx,gn_cgjr
 600505	西昌电力	gn_fd,gn_gfgn,gn_cytq,gn_skgn,gn_fn,gn_jrcg,gn_cgjr
 600506	统一股份	gn_xczx,gn_tdlz
@@ -3639,7 +3639,7 @@
 600982	宁波能源	gn_zzgn,gn_yjyj,gn_xtzc
 600983	惠而浦	gn_ljfl,gn_wjqy
 600984	建设机械	gn_zmgn,gn_zzgn,gn_sgn
-600985	淮北矿业	gn_wjqy
+600985	XD淮北矿	gn_wjqy
 600986	浙文互联	gn_hhsj,gn_zzgn
 600987	航民股份	gn_rzrq,gn_skgn,gn_yyq
 600988	赤峰黄金	gn_hjgn,gn_zzgn,gn_yjys
@@ -4368,7 +4368,7 @@
 603773	沃格光电	gn_gtk
 603776	永安行	
 603777	来伊份	gn_bjgn
-603778	国晟科技	gn_tzh
+603778	ST国晟	gn_tzh
 603779	威龙股份	
 603786	科博达	gn_zjtx
 603787	新日股份	
@@ -4662,7 +4662,7 @@
 688063	派能科技	
 688065	凯赛生物	
 688066	*ST航图	gn_kc50
-688067	XD爱威科	
+688067	爱威科技	
 688068	热景生物	gn_kc50
 688069	德林海	
 688070	纵横股份	
@@ -4686,7 +4686,7 @@
 688090	瑞松科技	
 688091	上海谊众	gn_cxy
 688092	爱科科技	
-688093	世华科技	
+688093	XD世华科	
 688095	福昕软件	
 688096	京源环保	
 688097	博众精工	gn_hdgn,gn_hdgn
@@ -5221,7 +5221,7 @@
 688835	高凯技术	
 688836	宇树科技	
 688837	信诺维	
-688845	C傲拓	
+688845	傲拓科技	
 688981	中芯国际	
 920000	安徽凤凰	
 920001	纬达光电	
@@ -5283,7 +5283,7 @@
 920079	乔路铭	
 920080	奥美森	
 920081	欧伦电气	
-920082	XD方正阀	
+920082	方正阀门	
 920083	金戈新材	
 920085	森峰激光	
 920086	科马材料	

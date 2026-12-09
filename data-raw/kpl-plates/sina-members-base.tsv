@@ -1,4 +1,4 @@
-#date	2026-12-07
+#date	2026-12-08
 000001	平安银行	gn_rzrq,gn_wzbj,gn_byjj,gn_sbzc,gn_bxzc,gn_qszc,gn_szbd,gn_jjzc
 000002	万 科Ａ	gn_hHg,gn_rzrq,gn_qhgn,gn_bxzc,gn_QFIIzc,gn_szbd,gn_jjzc,gn_gqjl
 000006	深振业Ａ	gn_qhgn,gn_szbd
@@ -2003,7 +2003,7 @@
 300551	古鳌科技	gn_zjtx
 300552	万集科技	
 300553	集智股份	gn_zjtx
-300554	三超新材	
+300554	博达新能	
 300555	ST路通	
 300556	丝路视觉	
 300557	理工光科	
@@ -2881,6 +2881,7 @@
 301656	联合动力	
 301658	首航新能	
 301660	粤芯半导	
+301661	N猎奇	
 301662	宏工科技	
 301665	泰禾股份	
 301666	大普微	
@@ -3193,7 +3194,7 @@
 600382	广东明珠	gn_jrcg,gn_cgjr
 600383	金地集团	gn_rzrq,gn_bxzc,gn_xtzc,gn_szbd,gn_jjzc
 600386	北巴传媒	gn_whzx
-600388	紫金龙净	gn_tjy,gn_hxxa,gn_kqzl,gn_jnhb,gn_gqjl
+600388	XD紫金龙	gn_tjy,gn_hxxa,gn_kqzl,gn_jnhb,gn_gqjl
 600389	江山股份	gn_xczx,gn_cgl,gn_yjys,gn_jrcg,gn_QFIIzc,gn_yhfz,gn_ckts
 600390	五矿资本	gn_stbk,gn_ldc,gn_czt,gn_zzgn,gn_tsl,gn_cgjr,gn_zczr
 600391	航发科技	gn_dfj,gn_gfjg,gn_cytq,gn_jght
@@ -3265,7 +3266,7 @@
 600499	科达制造	gn_lk,gn_ldc,gn_kqzl,gn_xtzc,gn_gqjl
 600500	中化国际	gn_yqgg,gn_ztss,gn_jrcg,gn_gqgn
 600501	航天晨光	gn_dfj,gn_ljfl,gn_gfjg,gn_jmrh,gn_jght,gn_wxdh
-600502	安徽建工	gn_rzrq,gn_sljs
+600502	XD安徽建	gn_rzrq,gn_sljs
 600503	华丽家族	gn_rzrq,gn_smx,gn_cgjr
 600505	西昌电力	gn_fd,gn_gfgn,gn_cytq,gn_skgn,gn_fn,gn_jrcg,gn_cgjr
 600506	统一股份	gn_xczx,gn_tdlz
@@ -3431,7 +3432,7 @@
 600706	曲江文旅	gn_sgn
 600707	彩虹股份	gn_zSTg,gn_sgn
 600708	光明地产	gn_sgqgg,gn_shzm,gn_yjys,gn_shbd,gn_dsn,gn_zczr
-600710	XD苏美达	gn_TOPCon,gn_gfgn,gn_stbk,gn_zzgn
+600710	苏美达	gn_TOPCon,gn_gfgn,gn_stbk,gn_zzgn
 600711	盛屯矿业	gn_hxxa,gn_hjgn,gn_rzrq
 600712	南宁百货	gn_hssl,gn_nmgh,gn_yjyj,gn_xtzc
 600713	南京医药	gn_zSTg,gn_xtzc,gn_cgjr
@@ -3700,7 +3701,7 @@
 601117	中国化学	gn_rzrq,gn_jjzc
 601118	海南橡胶	gn_tzh,gn_gfjg,gn_hnzm,gn_xczx,gn_jght,gn_rzrq,gn_ssgn,gn_tdlz
 601121	宝地矿业	
-601123	XD马矿股	
+601123	马矿股份	
 601126	四方股份	gn_jmrh,gn_sbzc,gn_gqjl
 601127	赛力斯	gn_hwqc,gn_gtdc,gn_bdgn
 601128	常熟银行	
@@ -4094,7 +4095,7 @@
 603267	鸿远电子	gn_zjtx
 603268	松发股份	
 603269	海鸥股份	
-603270	XD金帝股	
+603270	金帝股份	
 603271	永杰新材	
 603272	*ST联翔	gn_zjtx
 603273	天元智能	
@@ -4661,7 +4662,7 @@
 688063	派能科技	
 688065	凯赛生物	
 688066	*ST航图	gn_kc50
-688067	爱威科技	
+688067	XD爱威科	
 688068	热景生物	gn_kc50
 688069	德林海	
 688070	纵横股份	
@@ -4790,7 +4791,7 @@
 688210	统联精密	
 688211	中科微至	
 688212	澳华内镜	
-688213	XD思特威	
+688213	思特威	
 688215	瑞晟智能	
 688216	气派科技	
 688217	睿昂基因	
@@ -5282,7 +5283,7 @@
 920079	乔路铭	
 920080	奥美森	
 920081	欧伦电气	
-920082	方正阀门	
+920082	XD方正阀	
 920083	金戈新材	
 920085	森峰激光	
 920086	科马材料	
