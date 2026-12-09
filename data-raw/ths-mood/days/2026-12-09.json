@@ -1,0 +1,1253 @@
+{
+ "date": "2026-12-09",
+ "up": 1024,
+ "down": 4463,
+ "flat": 94,
+ "zt": 53,
+ "dt": 7,
+ "ztReal": 53,
+ "dtReal": 7,
+ "broken": 21,
+ "sealRate": 71.6,
+ "premium": 0.87,
+ "openPremium": 1.94,
+ "hotOpen": 4.35,
+ "amount": 14214,
+ "volRatio": 0.86,
+ "emotion": 53,
+ "parts": {
+  "breadth": 18.7,
+  "limit": 88.3,
+  "seal": 71.6,
+  "premium": 60.9,
+  "volume": 26.7
+ },
+ "maxBoard": 5,
+ "buckets": {
+  "limitUp": 53,
+  "above7": 39,
+  "from5To7": 52,
+  "from3To5": 116,
+  "from0To3": 764,
+  "flat": 94,
+  "from0ToMinus3": 3696,
+  "fromMinus3ToMinus5": 605,
+  "fromMinus5ToMinus7": 117,
+  "belowMinus7": 38,
+  "limitDown": 7
+ },
+ "medianPct": -1.41,
+ "suspended": 1,
+ "amountPrev": 15577,
+ "emotionInfo": {
+  "value": 53,
+  "zone": "情绪中立区",
+  "parts": {
+   "breadth": 18.7,
+   "limit": 88.3,
+   "seal": 71.6,
+   "premium": 60.9,
+   "volume": 26.7
+  },
+  "state": "正常",
+  "p33": 46.7,
+  "p67": 68.7,
+  "n": 30
+ },
+ "trend": null,
+ "vane": {
+  "stocks": [
+   {
+    "code": "002268",
+    "name": "电科网安",
+    "boards": 4,
+    "openPct": 4.79,
+    "pct": 10.02,
+    "sector": "计算机设"
+   },
+   {
+    "code": "000521",
+    "name": "长虹美菱",
+    "boards": 3,
+    "openPct": 10.05,
+    "pct": 10.05,
+    "sector": "白色家电"
+   },
+   {
+    "code": "603038",
+    "name": "华立股份",
+    "boards": 3,
+    "openPct": -1.33,
+    "pct": -3.67,
+    "sector": "装修建材"
+   },
+   {
+    "code": "002855",
+    "name": "捷荣技术",
+    "boards": 3,
+    "openPct": -2.43,
+    "pct": -1.94,
+    "sector": "消费电子"
+   },
+   {
+    "code": "000721",
+    "name": "西安饮食",
+    "boards": 2,
+    "openPct": 10.06,
+    "pct": 10.06,
+    "sector": "酒店餐饮"
+   },
+   {
+    "code": "600280",
+    "name": "中央商场",
+    "boards": 2,
+    "openPct": 5.71,
+    "pct": -2,
+    "sector": "一般零售"
+   },
+   {
+    "code": "002868",
+    "name": "绿康生化",
+    "boards": 2,
+    "openPct": 4.21,
+    "pct": 7.82,
+    "sector": "动物保健"
+   },
+   {
+    "code": "603273",
+    "name": "天元智能",
+    "boards": 2,
+    "openPct": 3.23,
+    "pct": 1.65,
+    "sector": "工程机械"
+   },
+   {
+    "code": "601579",
+    "name": "会稽山",
+    "boards": 2,
+    "openPct": 2.77,
+    "pct": 9.99,
+    "sector": "非白酒"
+   },
+   {
+    "code": "603080",
+    "name": "新疆火炬",
+    "boards": 2,
+    "openPct": 6.45,
+    "pct": -1.09,
+    "sector": "燃气Ⅱ"
+   }
+  ],
+  "avgOpen": 4.35,
+  "avgClose": 4.09,
+  "highOpen": 8,
+  "lowOpen": 2,
+  "verdict": "竞价高开",
+  "allOpen": 1.94,
+  "allClose": 0.87,
+  "all": 108
+ },
+ "fcb": {
+  "median": 0.09,
+  "top": [
+   {
+    "code": "002786",
+    "name": "银宝山新",
+    "fcb": 2.44,
+    "boards": 2,
+    "fund": 0.9
+   },
+   {
+    "code": "000721",
+    "name": "西安饮食",
+    "fcb": 1.14,
+    "boards": 3,
+    "fund": 1.06
+   },
+   {
+    "code": "001255",
+    "name": "博菲电气",
+    "fcb": 0.98,
+    "boards": 1,
+    "fund": 4.2
+   },
+   {
+    "code": "603316",
+    "name": "诚邦股份",
+    "fcb": 0.85,
+    "boards": 2,
+    "fund": 0.59
+   },
+   {
+    "code": "600654",
+    "name": "中安科",
+    "fcb": 0.62,
+    "boards": 1,
+    "fund": 0.9
+   },
+   {
+    "code": "002657",
+    "name": "中科金财",
+    "fcb": 0.46,
+    "boards": 1,
+    "fund": 1.09
+   },
+   {
+    "code": "003005",
+    "name": "竞业达",
+    "fcb": 0.36,
+    "boards": 1,
+    "fund": 0.89
+   },
+   {
+    "code": "605366",
+    "name": "宏柏新材",
+    "fcb": 0.32,
+    "boards": 1,
+    "fund": 0.65
+   },
+   {
+    "code": "001212",
+    "name": "中旗新材",
+    "fcb": 0.28,
+    "boards": 1,
+    "fund": 0.41
+   },
+   {
+    "code": "603370",
+    "name": "华新精科",
+    "fcb": 0.23,
+    "boards": 1,
+    "fund": 0.43
+   }
+  ],
+  "groups": {
+   "high": {
+    "n": 36,
+    "fcbMin": 0.18,
+    "fcbMax": 2.25,
+    "avgPct": 2.66,
+    "red": 63.9
+   },
+   "mid": {
+    "n": 36,
+    "fcbMin": 0.1,
+    "fcbMax": 0.18,
+    "avgPct": -0.3,
+    "red": 36.1
+   },
+   "low": {
+    "n": 36,
+    "fcbMin": 0.01,
+    "fcbMax": 0.09,
+    "avgPct": 0.25,
+    "red": 33.3
+   }
+  }
+ },
+ "ztList": [
+  {
+   "code": "002268",
+   "name": "电科网安",
+   "price": 22.51,
+   "pct": 10.02,
+   "boards": 5,
+   "days": 8,
+   "times": 6,
+   "firstSeal": "09:34",
+   "opens": 5,
+   "fund": 0.68,
+   "fcb": 0.02,
+   "sector": "计算机设",
+   "ten": 6
+  },
+  {
+   "code": "000521",
+   "name": "长虹美菱",
+   "price": 6.68,
+   "pct": 10.05,
+   "boards": 4,
+   "days": 4,
+   "times": 4,
+   "firstSeal": "09:25",
+   "opens": 5,
+   "fund": 0.41,
+   "fcb": 0.02,
+   "sector": "白色家电",
+   "ten": 4
+  },
+  {
+   "code": "000721",
+   "name": "西安饮食",
+   "price": 7.55,
+   "pct": 10.06,
+   "boards": 3,
+   "days": 6,
+   "times": 4,
+   "firstSeal": "09:25",
+   "opens": 0,
+   "fund": 1.06,
+   "fcb": 1.14,
+   "sector": "酒店餐饮",
+   "ten": 4
+  },
+  {
+   "code": "603040",
+   "name": "新坐标",
+   "price": 48.18,
+   "pct": 10,
+   "boards": 3,
+   "days": 13,
+   "times": 7,
+   "firstSeal": "09:57",
+   "opens": 3,
+   "fund": 0.14,
+   "fcb": 0.03,
+   "sector": "汽车零部",
+   "ten": 5
+  },
+  {
+   "code": "601579",
+   "name": "会稽山",
+   "price": 26.64,
+   "pct": 9.99,
+   "boards": 3,
+   "days": 3,
+   "times": 3,
+   "firstSeal": "14:55",
+   "opens": 1,
+   "fund": 0.15,
+   "fcb": 0.01,
+   "sector": "非白酒",
+   "ten": 3
+  },
+  {
+   "code": "002786",
+   "name": "银宝山新",
+   "price": 7.04,
+   "pct": 10,
+   "boards": 2,
+   "days": 2,
+   "times": 2,
+   "firstSeal": "09:25",
+   "opens": 0,
+   "fund": 0.9,
+   "fcb": 2.44,
+   "sector": "专用设备",
+   "ten": 2
+  },
+  {
+   "code": "603316",
+   "name": "诚邦股份",
+   "price": 11.33,
+   "pct": 10,
+   "boards": 2,
+   "days": 2,
+   "times": 2,
+   "firstSeal": "09:30",
+   "opens": 0,
+   "fund": 0.59,
+   "fcb": 0.85,
+   "sector": "半导体",
+   "ten": 3
+  },
+  {
+   "code": "002338",
+   "name": "奥普光电",
+   "price": 44.85,
+   "pct": 10.01,
+   "boards": 2,
+   "days": 2,
+   "times": 2,
+   "firstSeal": "09:30",
+   "opens": 0,
+   "fund": 0.66,
+   "fcb": 0.16,
+   "sector": "军工电子",
+   "ten": 4
+  },
+  {
+   "code": "600467",
+   "name": "好当家",
+   "price": 3.61,
+   "pct": 10.06,
+   "boards": 2,
+   "days": 20,
+   "times": 10,
+   "firstSeal": "09:30",
+   "opens": 8,
+   "fund": 0.08,
+   "fcb": 0,
+   "sector": "渔业",
+   "ten": 4
+  },
+  {
+   "code": "600255",
+   "name": "鑫科材料",
+   "price": 3.12,
+   "pct": 9.86,
+   "boards": 2,
+   "days": 2,
+   "times": 2,
+   "firstSeal": "09:30",
+   "opens": 2,
+   "fund": 0.36,
+   "fcb": 0.04,
+   "sector": "金属新材",
+   "ten": 2
+  },
+  {
+   "code": "600173",
+   "name": "卧龙新能",
+   "price": 5.35,
+   "pct": 10.08,
+   "boards": 2,
+   "days": 2,
+   "times": 2,
+   "firstSeal": "09:30",
+   "opens": 1,
+   "fund": 0.05,
+   "fcb": 0.02,
+   "sector": "房地产开",
+   "ten": 2
+  },
+  {
+   "code": "002456",
+   "name": "欧菲光",
+   "price": 6.36,
+   "pct": 10.03,
+   "boards": 2,
+   "days": 2,
+   "times": 2,
+   "firstSeal": "09:42",
+   "opens": 3,
+   "fund": 1.18,
+   "fcb": 0.05,
+   "sector": "光学光电",
+   "ten": 2
+  },
+  {
+   "code": "002164",
+   "name": "宁波东力",
+   "price": 27.59,
+   "pct": 10.01,
+   "boards": 2,
+   "days": 13,
+   "times": 7,
+   "firstSeal": "09:46",
+   "opens": 14,
+   "fund": 0.66,
+   "fcb": 0.03,
+   "sector": "通用设备",
+   "ten": 4
+  },
+  {
+   "code": "603360",
+   "name": "百傲化学",
+   "price": 11.35,
+   "pct": 9.98,
+   "boards": 2,
+   "days": 2,
+   "times": 2,
+   "firstSeal": "10:06",
+   "opens": 3,
+   "fund": 0.41,
+   "fcb": 0.09,
+   "sector": "农化制品",
+   "ten": 2
+  },
+  {
+   "code": "002467",
+   "name": "二六三",
+   "price": 5.07,
+   "pct": 9.98,
+   "boards": 2,
+   "days": 2,
+   "times": 2,
+   "firstSeal": "14:17",
+   "opens": 0,
+   "fund": 0.84,
+   "fcb": 0.09,
+   "sector": "通信服务",
+   "ten": 2
+  },
+  {
+   "code": "600654",
+   "name": "中安科",
+   "price": 2.95,
+   "pct": 10.07,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "09:31",
+   "opens": 0,
+   "fund": 0.9,
+   "fcb": 0.62,
+   "sector": "软件开发",
+   "ten": 1
+  },
+  {
+   "code": "001255",
+   "name": "博菲电气",
+   "price": 30.69,
+   "pct": 10,
+   "boards": 1,
+   "days": 5,
+   "times": 4,
+   "firstSeal": "09:33",
+   "opens": 0,
+   "fund": 4.2,
+   "fcb": 0.98,
+   "sector": "塑料",
+   "ten": 4
+  },
+  {
+   "code": "600198",
+   "name": "大唐电信",
+   "price": 8.26,
+   "pct": 9.99,
+   "boards": 1,
+   "days": 6,
+   "times": 4,
+   "firstSeal": "09:34",
+   "opens": 0,
+   "fund": 0.75,
+   "fcb": 0.1,
+   "sector": "通信设备",
+   "ten": 4
+  },
+  {
+   "code": "002657",
+   "name": "中科金财",
+   "price": 15.4,
+   "pct": 10,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "09:35",
+   "opens": 1,
+   "fund": 1.09,
+   "fcb": 0.46,
+   "sector": "IT服务Ⅱ",
+   "ten": 2
+  },
+  {
+   "code": "002076",
+   "name": "星光股份",
+   "price": 2.46,
+   "pct": 9.82,
+   "boards": 1,
+   "days": 7,
+   "times": 4,
+   "firstSeal": "09:38",
+   "opens": 5,
+   "fund": 0.41,
+   "fcb": 0.06,
+   "sector": "照明设备",
+   "ten": 4
+  },
+  {
+   "code": "003005",
+   "name": "竞业达",
+   "price": 13.98,
+   "pct": 9.99,
+   "boards": 1,
+   "days": 3,
+   "times": 2,
+   "firstSeal": "09:39",
+   "opens": 0,
+   "fund": 0.89,
+   "fcb": 0.36,
+   "sector": "IT服务Ⅱ",
+   "ten": 3
+  },
+  {
+   "code": "003033",
+   "name": "征和工业",
+   "price": 83.08,
+   "pct": 10,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "09:41",
+   "opens": 2,
+   "fund": 0.32,
+   "fcb": 0.1,
+   "sector": "摩托车及",
+   "ten": 3
+  },
+  {
+   "code": "300215",
+   "name": "电科院",
+   "price": 6,
+   "pct": 20,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "09:42",
+   "opens": 2,
+   "fund": 0.01,
+   "fcb": 0,
+   "sector": "专业服务",
+   "ten": 1
+  },
+  {
+   "code": "603203",
+   "name": "快克智能",
+   "price": 37.6,
+   "pct": 10.01,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "09:42",
+   "opens": 1,
+   "fund": 0.77,
+   "fcb": 0.14,
+   "sector": "自动化设",
+   "ten": 3
+  },
+  {
+   "code": "603320",
+   "name": "迪贝电气",
+   "price": 15.62,
+   "pct": 10,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "09:43",
+   "opens": 13,
+   "fund": 0.05,
+   "fcb": 0.04,
+   "sector": "电机Ⅱ",
+   "ten": 1
+  },
+  {
+   "code": "002339",
+   "name": "积成电子",
+   "price": 6.46,
+   "pct": 10.05,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "09:44",
+   "opens": 0,
+   "fund": 0.15,
+   "fcb": 0.14,
+   "sector": "电网设备",
+   "ten": 1
+  },
+  {
+   "code": "301252",
+   "name": "同星科技",
+   "price": 52.63,
+   "pct": 20,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "09:49",
+   "opens": 3,
+   "fund": 0.33,
+   "fcb": 0.04,
+   "sector": "家电零部",
+   "ten": 1
+  },
+  {
+   "code": "002889",
+   "name": "东方嘉盛",
+   "price": 15.87,
+   "pct": 9.98,
+   "boards": 1,
+   "days": 6,
+   "times": 3,
+   "firstSeal": "09:55",
+   "opens": 2,
+   "fund": 0.03,
+   "fcb": 0,
+   "sector": "物流",
+   "ten": 4
+  },
+  {
+   "code": "000555",
+   "name": "神州信息",
+   "price": 14.76,
+   "pct": 9.99,
+   "boards": 1,
+   "days": 9,
+   "times": 5,
+   "firstSeal": "09:58",
+   "opens": 1,
+   "fund": 1.12,
+   "fcb": 0.04,
+   "sector": "IT服务Ⅱ",
+   "ten": 5
+  },
+  {
+   "code": "688698",
+   "name": "伟创电气",
+   "price": 43.92,
+   "pct": 20,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "10:08",
+   "opens": 2,
+   "fund": 0.13,
+   "fcb": 0.01,
+   "sector": "自动化设",
+   "ten": 1
+  },
+  {
+   "code": "001212",
+   "name": "中旗新材",
+   "price": 26.29,
+   "pct": 10,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "10:09",
+   "opens": 1,
+   "fund": 0.41,
+   "fcb": 0.28,
+   "sector": "装修建材",
+   "ten": 2
+  },
+  {
+   "code": "603370",
+   "name": "华新精科",
+   "price": 24.98,
+   "pct": 10,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "10:12",
+   "opens": 0,
+   "fund": 0.43,
+   "fcb": 0.23,
+   "sector": "电机Ⅱ",
+   "ten": 1
+  },
+  {
+   "code": "000888",
+   "name": "峨眉山Ａ",
+   "price": 11.92,
+   "pct": 9.96,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "10:24",
+   "opens": 0,
+   "fund": 1.72,
+   "fcb": 0.23,
+   "sector": "旅游及景",
+   "ten": 1
+  },
+  {
+   "code": "000592",
+   "name": "平潭发展",
+   "price": 6.59,
+   "pct": 10.02,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "10:28",
+   "opens": 1,
+   "fund": 1.01,
+   "fcb": 0.05,
+   "sector": "林业Ⅱ",
+   "ten": 1
+  },
+  {
+   "code": "002724",
+   "name": "海洋王",
+   "price": 10.44,
+   "pct": 10.01,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "10:33",
+   "opens": 1,
+   "fund": 0.16,
+   "fcb": 0.02,
+   "sector": "照明设备",
+   "ten": 2
+  },
+  {
+   "code": "603025",
+   "name": "大豪科技",
+   "price": 13.41,
+   "pct": 10.01,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "10:50",
+   "opens": 0,
+   "fund": 0.29,
+   "fcb": 0.1,
+   "sector": "自动化设",
+   "ten": 1
+  },
+  {
+   "code": "000905",
+   "name": "厦门港务",
+   "price": 8.46,
+   "pct": 10.01,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "11:13",
+   "opens": 1,
+   "fund": 0.43,
+   "fcb": 0.11,
+   "sector": "航运港口",
+   "ten": 1
+  },
+  {
+   "code": "603929",
+   "name": "亚翔集成",
+   "price": 93.37,
+   "pct": 10,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "11:17",
+   "opens": 0,
+   "fund": 0.97,
+   "fcb": 0.12,
+   "sector": "专业工程",
+   "ten": 3
+  },
+  {
+   "code": "000428",
+   "name": "华天酒店",
+   "price": 3.75,
+   "pct": 9.97,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "13:03",
+   "opens": 0,
+   "fund": 0.29,
+   "fcb": 0.1,
+   "sector": "酒店餐饮",
+   "ten": 1
+  },
+  {
+   "code": "600749",
+   "name": "西藏旅游",
+   "price": 11.74,
+   "pct": 10.03,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "13:03",
+   "opens": 0,
+   "fund": 0.24,
+   "fcb": 0.1,
+   "sector": "旅游及景",
+   "ten": 1
+  },
+  {
+   "code": "603122",
+   "name": "合富中国",
+   "price": 10.53,
+   "pct": 10.03,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "13:11",
+   "opens": 1,
+   "fund": 0.41,
+   "fcb": 0.07,
+   "sector": "医疗服务",
+   "ten": 1
+  },
+  {
+   "code": "600114",
+   "name": "东睦股份",
+   "price": 20.52,
+   "pct": 10.03,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "13:14",
+   "opens": 0,
+   "fund": 0.45,
+   "fcb": 0.08,
+   "sector": "通用设备",
+   "ten": 3
+  },
+  {
+   "code": "002017",
+   "name": "东信和平",
+   "price": 14.36,
+   "pct": 10.04,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "13:23",
+   "opens": 0,
+   "fund": 0.97,
+   "fcb": 0.13,
+   "sector": "通信设备",
+   "ten": 2
+  },
+  {
+   "code": "003029",
+   "name": "吉大正元",
+   "price": 25.54,
+   "pct": 9.99,
+   "boards": 1,
+   "days": 8,
+   "times": 4,
+   "firstSeal": "13:29",
+   "opens": 1,
+   "fund": 0.69,
+   "fcb": 0.06,
+   "sector": "软件开发",
+   "ten": 4
+  },
+  {
+   "code": "603955",
+   "name": "灵动股份",
+   "price": 32.33,
+   "pct": 10,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "13:31",
+   "opens": 0,
+   "fund": 0.18,
+   "fcb": 0.05,
+   "sector": "基础建设",
+   "ten": 3
+  },
+  {
+   "code": "000066",
+   "name": "中国长城",
+   "price": 14.61,
+   "pct": 10.02,
+   "boards": 1,
+   "days": 4,
+   "times": 2,
+   "firstSeal": "13:37",
+   "opens": 0,
+   "fund": 4.26,
+   "fcb": 0.08,
+   "sector": "计算机设",
+   "ten": 3
+  },
+  {
+   "code": "605366",
+   "name": "宏柏新材",
+   "price": 6.99,
+   "pct": 10.08,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "13:37",
+   "opens": 0,
+   "fund": 0.65,
+   "fcb": 0.32,
+   "sector": "化学制品",
+   "ten": 1
+  },
+  {
+   "code": "600120",
+   "name": "浙江东方",
+   "price": 4.83,
+   "pct": 10.02,
+   "boards": 1,
+   "days": 4,
+   "times": 2,
+   "firstSeal": "13:42",
+   "opens": 1,
+   "fund": 0.79,
+   "fcb": 0.08,
+   "sector": "多元金融",
+   "ten": 2
+  },
+  {
+   "code": "603418",
+   "name": "友升股份",
+   "price": 41.77,
+   "pct": 10.01,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "13:44",
+   "opens": 0,
+   "fund": 0.47,
+   "fcb": 0.19,
+   "sector": "汽车零部",
+   "ten": 1
+  },
+  {
+   "code": "300386",
+   "name": "飞天诚信",
+   "price": 14.12,
+   "pct": 19.97,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "13:59",
+   "opens": 0,
+   "fund": 0.87,
+   "fcb": 0.11,
+   "sector": "计算机设",
+   "ten": 1
+  },
+  {
+   "code": "603357",
+   "name": "设计总院",
+   "price": 5.36,
+   "pct": 10.06,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "14:06",
+   "opens": 0,
+   "fund": 0.12,
+   "fcb": 0.13,
+   "sector": "工程咨询",
+   "ten": 1
+  },
+  {
+   "code": "603179",
+   "name": "新泉股份",
+   "price": 47.39,
+   "pct": 10,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "14:19",
+   "opens": 2,
+   "fund": 0.22,
+   "fcb": 0.01,
+   "sector": "汽车零部",
+   "ten": 2
+  },
+  {
+   "code": "600933",
+   "name": "爱柯迪",
+   "price": 14.76,
+   "pct": 9.99,
+   "boards": 1,
+   "days": 1,
+   "times": 1,
+   "firstSeal": "14:21",
+   "opens": 0,
+   "fund": 0.24,
+   "fcb": 0.04,
+   "sector": "汽车零部",
+   "ten": 1
+  }
+ ],
+ "sectors": [
+  {
+   "sector": "汽车零部",
+   "count": 4,
+   "lead": {
+    "code": "603040",
+    "name": "新坐标",
+    "boards": 3
+   }
+  },
+  {
+   "sector": "计算机设",
+   "count": 3,
+   "lead": {
+    "code": "002268",
+    "name": "电科网安",
+    "boards": 5
+   }
+  },
+  {
+   "sector": "IT服务Ⅱ",
+   "count": 3,
+   "lead": {
+    "code": "002657",
+    "name": "中科金财",
+    "boards": 1
+   }
+  },
+  {
+   "sector": "自动化设",
+   "count": 3,
+   "lead": {
+    "code": "603203",
+    "name": "快克智能",
+    "boards": 1
+   }
+  },
+  {
+   "sector": "酒店餐饮",
+   "count": 2,
+   "lead": {
+    "code": "000721",
+    "name": "西安饮食",
+    "boards": 3
+   }
+  },
+  {
+   "sector": "通用设备",
+   "count": 2,
+   "lead": {
+    "code": "002164",
+    "name": "宁波东力",
+    "boards": 2
+   }
+  },
+  {
+   "sector": "软件开发",
+   "count": 2,
+   "lead": {
+    "code": "600654",
+    "name": "中安科",
+    "boards": 1
+   }
+  },
+  {
+   "sector": "通信设备",
+   "count": 2,
+   "lead": {
+    "code": "600198",
+    "name": "大唐电信",
+    "boards": 1
+   }
+  },
+  {
+   "sector": "照明设备",
+   "count": 2,
+   "lead": {
+    "code": "002076",
+    "name": "星光股份",
+    "boards": 1
+   }
+  },
+  {
+   "sector": "电机Ⅱ",
+   "count": 2,
+   "lead": {
+    "code": "603320",
+    "name": "迪贝电气",
+    "boards": 1
+   }
+  },
+  {
+   "sector": "旅游及景",
+   "count": 2,
+   "lead": {
+    "code": "000888",
+    "name": "峨眉山Ａ",
+    "boards": 1
+   }
+  },
+  {
+   "sector": "白色家电",
+   "count": 1,
+   "lead": {
+    "code": "000521",
+    "name": "长虹美菱",
+    "boards": 4
+   }
+  }
+ ],
+ "ten": {
+  "covered": 10,
+  "window": 10,
+  "multi": 269,
+  "top": [
+   {
+    "code": "000158",
+    "name": "常山北明",
+    "count": 6,
+    "todayZt": false
+   },
+   {
+    "code": "002268",
+    "name": "电科网安",
+    "count": 6,
+    "todayZt": true
+   },
+   {
+    "code": "000062",
+    "name": "深圳华强",
+    "count": 5,
+    "todayZt": false
+   },
+   {
+    "code": "000555",
+    "name": "神州信息",
+    "count": 5,
+    "todayZt": true
+   },
+   {
+    "code": "002197",
+    "name": "证通电子",
+    "count": 5,
+    "todayZt": false
+   },
+   {
+    "code": "002261",
+    "name": "拓维信息",
+    "count": 5,
+    "todayZt": false
+   },
+   {
+    "code": "603040",
+    "name": "新坐标",
+    "count": 5,
+    "todayZt": true
+   },
+   {
+    "code": "603051",
+    "name": "鹿山新材",
+    "count": 5,
+    "todayZt": false
+   },
+   {
+    "code": "603080",
+    "name": "新疆火炬",
+    "count": 5,
+    "todayZt": false
+   },
+   {
+    "code": "603232",
+    "name": "格尔软件",
+    "count": 5,
+    "todayZt": false
+   },
+   {
+    "code": "000521",
+    "name": "长虹美菱",
+    "count": 4,
+    "todayZt": true
+   },
+   {
+    "code": "000525",
+    "name": "红太阳",
+    "count": 4,
+    "todayZt": false
+   },
+   {
+    "code": "000536",
+    "name": "华映科技",
+    "count": 4,
+    "todayZt": false
+   },
+   {
+    "code": "000716",
+    "name": "黑芝麻",
+    "count": 4,
+    "todayZt": false
+   },
+   {
+    "code": "000721",
+    "name": "西安饮食",
+    "count": 4,
+    "todayZt": true
+   }
+  ]
+ },
+ "review": "沪深成交 14214 亿，较上一交易日缩量 1363 亿；上涨 1024 家、下跌 4463 家；涨停 53 家、跌停 7 家，封板率 71.6%；最高 5 板：电科网安；涨停最集中的行业是汽车零部（4 家）；昨日最热涨停股今日平均开盘 +4.35%、收盘 +4.09%；情绪指数 53，处于情绪中立区。"
+}
