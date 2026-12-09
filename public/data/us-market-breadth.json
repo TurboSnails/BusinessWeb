@@ -17,8 +17,8 @@
       "fetchedAt": null
     }
   ],
-  "asOf": "2026-12-08",
-  "generatedAt": "2026-12-09T06:09:45.842Z",
+  "asOf": "2026-12-09",
+  "generatedAt": "2026-12-09T23:26:07.743Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "us",
@@ -37,28 +37,24 @@
   "status": "complete",
   "breadth": {
     "spx": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 500,
       "total": 503,
-      "above50": 60.8,
-      "above200": 59.6,
+      "above50": 58.6,
+      "above200": 58.8,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 公开成分代理名单 · Yahoo 复权收盘",
       "universe": "fb45da407b1d",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 500,
-        "newHighs": 18,
+        "newHighs": 7,
         "newLows": 5,
-        "netHighsPct": 2.6,
-        "advancers": 223,
-        "decliners": 278
+        "netHighsPct": 0.4,
+        "advancers": 242,
+        "decliners": 260
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          12.85
-        ],
         [
           "2025-12-11",
           14.46
@@ -1054,16 +1050,13 @@
         [
           "2026-12-08",
           2.6
+        ],
+        [
+          "2026-12-09",
+          0.4
         ]
       ],
       "advDec": [
-        [
-          "2025-12-10",
-          392,
-          107,
-          1,
-          500
-        ],
         [
           "2025-12-11",
           370,
@@ -2806,13 +2799,16 @@
           278,
           2,
           503
+        ],
+        [
+          "2026-12-09",
+          242,
+          260,
+          1,
+          503
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          62.12
-        ],
         [
           "2025-12-11",
           65.53
@@ -3808,17 +3804,21 @@
         [
           "2026-12-08",
           59.6
+        ],
+        [
+          "2026-12-09",
+          58.8
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
-        "covered": 498,
-        "total": 501,
-        "above50": 63.45,
-        "above200": 61.24,
-        "currentAbove50": 60.64,
-        "currentAbove200": 59.44,
+        "date": "2026-12-02",
+        "covered": 499,
+        "total": 502,
+        "above50": 65.33,
+        "above200": 62.12,
+        "currentAbove50": 58.52,
+        "currentAbove200": 58.72,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
       },
@@ -3830,32 +3830,32 @@
         [
           "2026-12-08",
           59.6
+        ],
+        [
+          "2026-12-09",
+          58.8
         ]
       ]
     },
     "rsp": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 500,
       "total": 503,
-      "above50": 60.8,
-      "above200": 59.6,
+      "above50": 58.6,
+      "above200": 58.8,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 等权使用同一成分名单；每只股票一票 · Yahoo 复权收盘",
       "universe": "fb45da407b1d",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 500,
-        "newHighs": 18,
+        "newHighs": 7,
         "newLows": 5,
-        "netHighsPct": 2.6,
-        "advancers": 223,
-        "decliners": 278
+        "netHighsPct": 0.4,
+        "advancers": 242,
+        "decliners": 260
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          12.85
-        ],
         [
           "2025-12-11",
           14.46
@@ -4851,16 +4851,13 @@
         [
           "2026-12-08",
           2.6
+        ],
+        [
+          "2026-12-09",
+          0.4
         ]
       ],
       "advDec": [
-        [
-          "2025-12-10",
-          392,
-          107,
-          1,
-          500
-        ],
         [
           "2025-12-11",
           370,
@@ -6603,13 +6600,16 @@
           278,
           2,
           503
+        ],
+        [
+          "2026-12-09",
+          242,
+          260,
+          1,
+          503
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          62.12
-        ],
         [
           "2025-12-11",
           65.53
@@ -7605,17 +7605,21 @@
         [
           "2026-12-08",
           59.6
+        ],
+        [
+          "2026-12-09",
+          58.8
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
-        "covered": 498,
-        "total": 501,
-        "above50": 63.45,
-        "above200": 61.24,
-        "currentAbove50": 60.64,
-        "currentAbove200": 59.44,
+        "date": "2026-12-02",
+        "covered": 499,
+        "total": 502,
+        "above50": 65.33,
+        "above200": 62.12,
+        "currentAbove50": 58.52,
+        "currentAbove200": 58.72,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
       },
@@ -7627,32 +7631,32 @@
         [
           "2026-12-08",
           59.6
+        ],
+        [
+          "2026-12-09",
+          58.8
         ]
       ]
     },
     "sector-xlc": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 22,
       "total": 22,
-      "above50": 68.18,
+      "above50": 59.09,
       "above200": 54.55,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 成分 · Communication Services（GICS）；Yahoo 复权收盘",
       "universe": "b2b51c1e531b",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 22,
-        "newHighs": 3,
+        "newHighs": 2,
         "newLows": 0,
-        "netHighsPct": 13.64,
-        "advancers": 18,
-        "decliners": 4
+        "netHighsPct": 9.09,
+        "advancers": 9,
+        "decliners": 12
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          9.09
-        ],
         [
           "2025-12-11",
           13.64
@@ -8648,14 +8652,14 @@
         [
           "2026-12-08",
           13.64
+        ],
+        [
+          "2026-12-09",
+          9.09
         ]
       ],
       "backfill": [
         [
-          "2025-12-10",
-          50
-        ],
-        [
           "2025-12-11",
           54.55
         ],
@@ -9649,17 +9653,21 @@
         ],
         [
           "2026-12-08",
+          54.55
+        ],
+        [
+          "2026-12-09",
           54.55
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 22,
         "total": 22,
-        "above50": 59.09,
+        "above50": 63.64,
         "above200": 50,
-        "currentAbove50": 68.18,
+        "currentAbove50": 59.09,
         "currentAbove200": 54.55,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
@@ -9720,32 +9728,32 @@
         [
           "2026-12-08",
           54.55
+        ],
+        [
+          "2026-12-09",
+          54.55
         ]
       ]
     },
     "sector-xly": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 48,
       "total": 48,
       "above50": 62.5,
-      "above200": 54.17,
+      "above200": 56.25,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 成分 · Consumer Discretionary（GICS）；Yahoo 复权收盘",
       "universe": "066c690edfd5",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 48,
         "newHighs": 1,
-        "newLows": 2,
-        "netHighsPct": -2.08,
-        "advancers": 20,
-        "decliners": 28
+        "newLows": 0,
+        "netHighsPct": 2.08,
+        "advancers": 29,
+        "decliners": 19
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          10.42
-        ],
         [
           "2025-12-11",
           12.5
@@ -10741,13 +10749,13 @@
         [
           "2026-12-08",
           -2.08
+        ],
+        [
+          "2026-12-09",
+          2.08
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          64.58
-        ],
         [
           "2025-12-11",
           72.92
@@ -11743,17 +11751,21 @@
         [
           "2026-12-08",
           54.17
+        ],
+        [
+          "2026-12-09",
+          56.25
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
-        "covered": 47,
-        "total": 47,
-        "above50": 70.21,
-        "above200": 61.7,
-        "currentAbove50": 61.7,
-        "currentAbove200": 53.19,
+        "date": "2026-12-02",
+        "covered": 48,
+        "total": 48,
+        "above50": 66.67,
+        "above200": 62.5,
+        "currentAbove50": 62.5,
+        "currentAbove200": 56.25,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
       },
@@ -11765,32 +11777,32 @@
         [
           "2026-12-08",
           54.17
+        ],
+        [
+          "2026-12-09",
+          56.25
         ]
       ]
     },
     "sector-xlp": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 32,
       "total": 33,
-      "above50": 81.25,
-      "above200": 78.13,
+      "above50": 78.13,
+      "above200": 75,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 成分 · Consumer Staples（GICS）；Yahoo 复权收盘",
       "universe": "9aa00476df7d",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 32,
-        "newHighs": 1,
+        "newHighs": 0,
         "newLows": 0,
-        "netHighsPct": 3.13,
-        "advancers": 9,
-        "decliners": 23
+        "netHighsPct": 0,
+        "advancers": 6,
+        "decliners": 27
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          0
-        ],
         [
           "2025-12-11",
           6.25
@@ -12786,13 +12798,13 @@
         [
           "2026-12-08",
           3.13
+        ],
+        [
+          "2026-12-09",
+          0
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          40.63
-        ],
         [
           "2025-12-11",
           43.75
@@ -13788,17 +13800,21 @@
         [
           "2026-12-08",
           78.13
+        ],
+        [
+          "2026-12-09",
+          75
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 32,
         "total": 33,
-        "above50": 84.38,
-        "above200": 71.88,
-        "currentAbove50": 81.25,
-        "currentAbove200": 78.13,
+        "above50": 87.5,
+        "above200": 75,
+        "currentAbove50": 78.13,
+        "currentAbove200": 75,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
       },
@@ -13858,11 +13874,15 @@
         [
           "2026-12-08",
           78.13
+        ],
+        [
+          "2026-12-09",
+          75
         ]
       ]
     },
     "sector-xle": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 21,
       "total": 21,
       "above50": 19.05,
@@ -13871,19 +13891,15 @@
       "scope": "标普 500 成分 · Energy（GICS）；Yahoo 复权收盘",
       "universe": "65449d19db4a",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 21,
         "newHighs": 0,
         "newLows": 0,
         "netHighsPct": 0,
-        "advancers": 16,
-        "decliners": 5
+        "advancers": 13,
+        "decliners": 8
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          19.05
-        ],
         [
           "2025-12-11",
           9.52
@@ -14878,15 +14894,15 @@
         ],
         [
           "2026-12-08",
+          0
+        ],
+        [
+          "2026-12-09",
           0
         ]
       ],
       "backfill": [
         [
-          "2025-12-10",
-          76.19
-        ],
-        [
           "2025-12-11",
           76.19
         ],
@@ -15881,15 +15897,19 @@
         [
           "2026-12-08",
           57.14
+        ],
+        [
+          "2026-12-09",
+          57.14
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 21,
         "total": 21,
-        "above50": 47.62,
-        "above200": 52.38,
+        "above50": 52.38,
+        "above200": 57.14,
         "currentAbove50": 19.05,
         "currentAbove200": 57.14,
         "basis": "matched-current-membership",
@@ -15951,32 +15971,32 @@
         [
           "2026-12-08",
           57.14
+        ],
+        [
+          "2026-12-09",
+          57.14
         ]
       ]
     },
     "sector-xlf": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 77,
       "total": 77,
-      "above50": 57.14,
-      "above200": 62.34,
+      "above50": 48.05,
+      "above200": 54.55,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 成分 · Financials（GICS）；Yahoo 复权收盘",
       "universe": "a827d50fd546",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 77,
-        "newHighs": 6,
-        "newLows": 2,
-        "netHighsPct": 5.19,
-        "advancers": 44,
-        "decliners": 32
+        "newHighs": 2,
+        "newLows": 3,
+        "netHighsPct": -1.3,
+        "advancers": 17,
+        "decliners": 60
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          25.97
-        ],
         [
           "2025-12-11",
           31.17
@@ -16972,13 +16992,13 @@
         [
           "2026-12-08",
           5.19
+        ],
+        [
+          "2026-12-09",
+          -1.3
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          67.53
-        ],
         [
           "2025-12-11",
           75.32
@@ -17974,17 +17994,21 @@
         [
           "2026-12-08",
           62.34
+        ],
+        [
+          "2026-12-09",
+          54.55
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 76,
         "total": 76,
-        "above50": 63.16,
+        "above50": 64.47,
         "above200": 68.42,
-        "currentAbove50": 56.58,
-        "currentAbove200": 61.84,
+        "currentAbove50": 47.37,
+        "currentAbove200": 53.95,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
       },
@@ -17996,32 +18020,32 @@
         [
           "2026-12-08",
           62.34
+        ],
+        [
+          "2026-12-09",
+          54.55
         ]
       ]
     },
     "sector-xlv": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 59,
       "total": 59,
-      "above50": 69.49,
+      "above50": 66.1,
       "above200": 81.36,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 成分 · Health Care（GICS）；Yahoo 复权收盘",
       "universe": "96ce123213a9",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 59,
-        "newHighs": 2,
+        "newHighs": 1,
         "newLows": 0,
-        "netHighsPct": 3.39,
-        "advancers": 23,
-        "decliners": 36
+        "netHighsPct": 1.69,
+        "advancers": 19,
+        "decliners": 40
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          0
-        ],
         [
           "2025-12-11",
           1.69
@@ -19017,13 +19041,13 @@
         [
           "2026-12-08",
           3.39
+        ],
+        [
+          "2026-12-09",
+          1.69
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          72.88
-        ],
         [
           "2025-12-11",
           77.97
@@ -20019,16 +20043,20 @@
         [
           "2026-12-08",
           81.36
+        ],
+        [
+          "2026-12-09",
+          81.36
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 59,
         "total": 59,
-        "above50": 54.24,
-        "above200": 79.66,
-        "currentAbove50": 69.49,
+        "above50": 64.41,
+        "above200": 81.36,
+        "currentAbove50": 66.1,
         "currentAbove200": 81.36,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
@@ -20041,32 +20069,32 @@
         [
           "2026-12-08",
           81.36
+        ],
+        [
+          "2026-12-09",
+          81.36
         ]
       ]
     },
     "sector-xli": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 81,
       "total": 83,
-      "above50": 70.37,
-      "above200": 55.56,
+      "above50": 69.14,
+      "above200": 58.02,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 成分 · Industrials（GICS）；Yahoo 复权收盘",
       "universe": "bf6ca5b412c5",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 81,
         "newHighs": 1,
         "newLows": 1,
         "netHighsPct": 0,
-        "advancers": 33,
-        "decliners": 50
+        "advancers": 60,
+        "decliners": 23
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          18.52
-        ],
         [
           "2025-12-11",
           20.99
@@ -21062,13 +21090,13 @@
         [
           "2026-12-08",
           0
+        ],
+        [
+          "2026-12-09",
+          0
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          70.37
-        ],
         [
           "2025-12-11",
           72.84
@@ -22064,17 +22092,21 @@
         [
           "2026-12-08",
           55.56
+        ],
+        [
+          "2026-12-09",
+          58.02
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 81,
         "total": 83,
         "above50": 76.54,
         "above200": 60.49,
-        "currentAbove50": 70.37,
-        "currentAbove200": 55.56,
+        "currentAbove50": 69.14,
+        "currentAbove200": 58.02,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
       },
@@ -22134,32 +22166,32 @@
         [
           "2026-12-08",
           55.56
+        ],
+        [
+          "2026-12-09",
+          58.02
         ]
       ]
     },
     "sector-xlk": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 76,
       "total": 76,
-      "above50": 30.26,
-      "above200": 47.37,
+      "above50": 32.89,
+      "above200": 50,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 成分 · Information Technology（GICS）；Yahoo 复权收盘",
       "universe": "c1ee2b36414e",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 76,
-        "newHighs": 4,
+        "newHighs": 0,
         "newLows": 0,
-        "netHighsPct": 5.26,
-        "advancers": 46,
-        "decliners": 30
+        "netHighsPct": 0,
+        "advancers": 45,
+        "decliners": 31
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          21.62
-        ],
         [
           "2025-12-11",
           13.51
@@ -23155,13 +23187,13 @@
         [
           "2026-12-08",
           5.26
+        ],
+        [
+          "2026-12-09",
+          0
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          69.33
-        ],
         [
           "2025-12-11",
           68
@@ -24157,17 +24189,21 @@
         [
           "2026-12-08",
           47.37
+        ],
+        [
+          "2026-12-09",
+          50
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 76,
         "total": 76,
-        "above50": 35.53,
+        "above50": 31.58,
         "above200": 47.37,
-        "currentAbove50": 30.26,
-        "currentAbove200": 47.37,
+        "currentAbove50": 32.89,
+        "currentAbove200": 50,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
       },
@@ -24227,32 +24263,32 @@
         [
           "2026-12-08",
           47.37
+        ],
+        [
+          "2026-12-09",
+          50
         ]
       ]
     },
     "sector-xlb": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 24,
       "total": 24,
-      "above50": 58.33,
+      "above50": 62.5,
       "above200": 54.17,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 成分 · Materials（GICS）；Yahoo 复权收盘",
       "universe": "a34ffa2375d6",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 24,
         "newHighs": 0,
         "newLows": 0,
         "netHighsPct": 0,
-        "advancers": 2,
-        "decliners": 22
+        "advancers": 19,
+        "decliners": 5
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          4.17
-        ],
         [
           "2025-12-11",
           25
@@ -25248,13 +25284,13 @@
         [
           "2026-12-08",
           0
+        ],
+        [
+          "2026-12-09",
+          0
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          41.67
-        ],
         [
           "2025-12-11",
           41.67
@@ -26250,16 +26286,20 @@
         [
           "2026-12-08",
           54.17
+        ],
+        [
+          "2026-12-09",
+          54.17
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 24,
         "total": 24,
         "above50": 62.5,
-        "above200": 58.33,
-        "currentAbove50": 58.33,
+        "above200": 54.17,
+        "currentAbove50": 62.5,
         "currentAbove200": 54.17,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
@@ -26320,32 +26360,32 @@
         [
           "2026-12-08",
           54.17
+        ],
+        [
+          "2026-12-09",
+          54.17
         ]
       ]
     },
     "sector-xlre": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 30,
       "total": 30,
-      "above50": 80,
-      "above200": 56.67,
+      "above50": 76.67,
+      "above200": 50,
       "source": "https://github.com/datasets/s-and-p-500-companies",
       "scope": "标普 500 成分 · Real Estate（GICS）；Yahoo 复权收盘",
       "universe": "41f5f085bfd9",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 30,
         "newHighs": 0,
-        "newLows": 0,
-        "netHighsPct": 0,
-        "advancers": 10,
-        "decliners": 20
+        "newLows": 1,
+        "netHighsPct": -3.33,
+        "advancers": 13,
+        "decliners": 17
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          3.33
-        ],
         [
           "2025-12-11",
           3.33
@@ -27341,13 +27381,13 @@
         [
           "2026-12-08",
           0
+        ],
+        [
+          "2026-12-09",
+          -3.33
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          30
-        ],
         [
           "2025-12-11",
           30
@@ -28343,17 +28383,21 @@
         [
           "2026-12-08",
           56.67
+        ],
+        [
+          "2026-12-09",
+          50
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 30,
         "total": 30,
-        "above50": 73.33,
-        "above200": 53.33,
-        "currentAbove50": 80,
-        "currentAbove200": 56.67,
+        "above50": 83.33,
+        "above200": 50,
+        "currentAbove50": 76.67,
+        "currentAbove200": 50,
         "basis": "matched-current-membership",
         "scope": "用当前名单回算，去除后来纳入、纳入日期不明或任一窗口缺价的证券；两日使用同一组样本；历史已剔除成分不在内，行业采用当前归类"
       },
@@ -28413,11 +28457,15 @@
         [
           "2026-12-08",
           56.67
+        ],
+        [
+          "2026-12-09",
+          50
         ]
       ]
     },
     "sector-xlu": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 30,
       "total": 30,
       "above50": 86.67,
@@ -28426,19 +28474,15 @@
       "scope": "标普 500 成分 · Utilities（GICS）；Yahoo 复权收盘",
       "universe": "e37727c3b77b",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 30,
         "newHighs": 0,
         "newLows": 0,
         "netHighsPct": 0,
-        "advancers": 2,
-        "decliners": 28
+        "advancers": 12,
+        "decliners": 18
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          0
-        ],
         [
           "2025-12-11",
           0
@@ -29434,13 +29478,13 @@
         [
           "2026-12-08",
           0
+        ],
+        [
+          "2026-12-09",
+          0
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          53.33
-        ],
         [
           "2025-12-11",
           56.67
@@ -30436,15 +30480,19 @@
         [
           "2026-12-08",
           53.33
+        ],
+        [
+          "2026-12-09",
+          53.33
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 30,
         "total": 30,
-        "above50": 90,
-        "above200": 56.67,
+        "above50": 93.33,
+        "above200": 66.67,
         "currentAbove50": 86.67,
         "currentAbove200": 53.33,
         "basis": "matched-current-membership",
@@ -30458,32 +30506,32 @@
         [
           "2026-12-08",
           53.33
+        ],
+        [
+          "2026-12-09",
+          53.33
         ]
       ]
     },
     "ndx": {
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "covered": 99,
       "total": 101,
       "above50": 48.48,
-      "above200": 48.48,
+      "above200": 51.52,
       "source": "https://indexes.nasdaqomx.com/index/weighting/ndx",
       "scope": "纳斯达克当日收盘成分证券名单，按证券计数；Yahoo 复权收盘",
       "universe": "2d9b2642ffaa",
       "highsLows": {
-        "date": "2026-12-08",
+        "date": "2026-12-09",
         "covered": 99,
-        "newHighs": 5,
-        "newLows": 1,
-        "netHighsPct": 4.04,
-        "advancers": 52,
-        "decliners": 49
+        "newHighs": 1,
+        "newLows": 0,
+        "netHighsPct": 1.01,
+        "advancers": 59,
+        "decliners": 42
       },
       "netHighs": [
-        [
-          "2025-12-10",
-          11.34
-        ],
         [
           "2025-12-11",
           9.28
@@ -31479,16 +31527,13 @@
         [
           "2026-12-08",
           4.04
+        ],
+        [
+          "2026-12-09",
+          1.01
         ]
       ],
       "advDec": [
-        [
-          "2025-12-10",
-          68,
-          31,
-          0,
-          99
-        ],
         [
           "2025-12-11",
           62,
@@ -33231,13 +33276,16 @@
           49,
           0,
           101
+        ],
+        [
+          "2026-12-09",
+          59,
+          42,
+          0,
+          101
         ]
       ],
       "backfill": [
-        [
-          "2025-12-10",
-          68.37
-        ],
         [
           "2025-12-11",
           67.35
@@ -34233,15 +34281,19 @@
         [
           "2026-12-08",
           48.48
+        ],
+        [
+          "2026-12-09",
+          51.52
         ]
       ],
       "backfillScope": "按当前成分名单回算每日收盘宽度；期间被剔除的股票不在内，存在幸存者偏差",
       "comparison": {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "covered": 99,
         "total": 101,
-        "above50": 47.47,
-        "above200": 50.51,
+        "above50": 49.49,
+        "above200": 51.52,
         "basis": "dated-membership",
         "scope": "两日分别使用纳斯达克当日收盘成分证券名单；按证券计数"
       },
@@ -34301,6 +34353,10 @@
         [
           "2026-12-08",
           48.48
+        ],
+        [
+          "2026-12-09",
+          51.52
         ]
       ]
     }
