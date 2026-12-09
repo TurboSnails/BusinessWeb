@@ -4,31 +4,31 @@
     {
       "id": "eastmoney-push2-clist",
       "url": "https://push2.eastmoney.com/api/qt/clist/get",
-      "fetchedAt": "2026-12-08T19:45:28.267Z"
+      "fetchedAt": "2026-12-09T07:49:14.563Z"
     },
     {
       "id": "eastmoney-push2ex-dtpool",
       "url": "https://push2ex.eastmoney.com/getTopicDTPool",
-      "fetchedAt": "2026-12-08T19:45:28.267Z"
+      "fetchedAt": "2026-12-09T07:49:14.563Z"
     },
     {
       "id": "eastmoney-push2his-kline",
       "url": "https://push2his.eastmoney.com/api/qt/stock/kline/get",
-      "fetchedAt": "2026-12-08T19:45:28.267Z"
+      "fetchedAt": "2026-12-09T07:49:14.563Z"
     },
     {
       "id": "csindex-H00300",
       "url": "https://www.csindex.com.cn/csindex-home/perf/index-perf",
-      "fetchedAt": "2026-12-08T19:45:28.267Z"
+      "fetchedAt": "2026-12-09T07:49:14.563Z"
     },
     {
       "id": "sina-hq-node",
       "url": "https://vip.stock.finance.sina.com.cn/quotes_service/api/json_v2.php/Market_Center.getHQNodeData",
-      "fetchedAt": "2026-12-08T19:45:28.267Z"
+      "fetchedAt": "2026-12-09T07:49:14.563Z"
     }
   ],
-  "asOf": "2026-12-08",
-  "generatedAt": "2026-12-08T19:45:28.267Z",
+  "asOf": "2026-12-09",
+  "generatedAt": "2026-12-09T07:49:14.563Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -98,6 +98,14 @@
       5355,
       0,
       4
+    ],
+    [
+      "2026-12-09",
+      0.001494,
+      8,
+      5355,
+      0,
+      7
     ]
   ],
   "missing": [
@@ -133,19 +141,20 @@
   "readingSources": {
     "2026-12-04": "sina",
     "2026-12-07": "sina",
-    "2026-12-08": "sina"
+    "2026-12-08": "sina",
+    "2026-12-09": "sina"
   },
   "readingSourcesNote": "未列出的日期，读数来自东财全市场快照；sina = 当天东财快照取不到，改用新浪全市场快照（规则、样本口径不变，见 CLARIFY-4）",
   "latest": [
-    "2026-12-08",
-    0.000747,
-    4,
+    "2026-12-09",
+    0.001494,
+    8,
     5355,
     0,
-    4
+    7
   ],
   "state": {
-    "asOf": "2026-12-08",
+    "asOf": "2026-12-09",
     "exposureNext": 1,
     "exposureAfter": 1,
     "lastTrigger": null,
