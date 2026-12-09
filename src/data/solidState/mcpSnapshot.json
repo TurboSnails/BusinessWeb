@@ -1342,7 +1342,7 @@
           },
           "source": "research/solid-state-core-review-2026-10-09/yfinance-info-835185.BJ.json",
           "issue": "旧北交所代码不作为当前证券；同日09:00占位行情未采纳",
-          "checkedAt": "2026-12-07T22:36:45.331880+00:00"
+          "checkedAt": "2026-12-09T06:29:19.596290+00:00"
         }
       ],
       "financials": {
@@ -3762,19 +3762,19 @@
           "providerName": "NIO Inc.",
           "currency": "USD",
           "financialCurrency": "CNY",
-          "price": 2.37,
-          "marketTime": "2026-12-07T16:04:26-05:00",
+          "price": 2.32,
+          "marketTime": "2026-12-08T16:05:12-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-07T22:36:43.123411+00:00",
+          "retrievedAt": "2026-12-09T06:29:17.709513+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
-          "marketCap": 5938430464,
+          "marketCap": 5813147648,
           "businessSummary": "NIO Inc. designs, develops, manufactures, and sells smart electric vehicles in China, Europe, and internationally. It offers five and six-seater electric SUVs, as well as smart electric sedans. The company also offers power solutions, including Power Home, a home charging solution; Power Swap, a battery-swapping service; Power Charger and Destination Charger; Power Mobile, a mobile charging service through charging vans; Power Map, an application that provides access to a network of public chargers and their real-time information; and One Click for power valet service. In addition, it provides repair, maintenance, car beauty, and inspection services through its service centers and authorized third-party service centers; vehicle transportation and delivery, pre-delivery inspections, guidance on vehicle features, assistance with vehicle registration, and insurance processing services; insurance, maintenance, repairs, accident rescue, car washing, chauffeur services, and valet parking services; and remote monitoring and real-time diagnostics services, as well as technical, warranty, and auto financing arrangements. Further, the company is involved in the provision of energy and service packages to its users; design and technology development activities; manufacture of electric powertrains, battery packs, and components; and sales and after-sales management activities. Additionally, it operates in app NIO Auto Mall where users can select from various accessories and value added services; and online auction platform. The company was formerly known as NextEV Inc. and changed its name to NIO Inc. in July 2017. NIO Inc. was incorporated in 2014 and is headquartered in Shanghai, China.",
           "website": "https://www.nio.com",
           "industry": "Auto Manufacturers",
           "country": "China",
           "valuation": {
-            "forwardPE": 20.465137,
+            "forwardPE": 20.033384,
             "priceToBook": 14.84474,
             "priceToSalesTrailing12Months": 0.07911121,
             "enterpriseValue": 4625707008,
@@ -3787,7 +3787,7 @@
             "revenueGrowth": 0.691,
             "earningsGrowth": null,
             "dividendYield": 0.0,
-            "fiftyTwoWeekLow": 2.34,
+            "fiftyTwoWeekLow": 2.26,
             "fiftyTwoWeekHigh": 7,
             "sharesOutstanding": 2357167022
           },
@@ -3801,11 +3801,11 @@
             "checkedAt": "2026-11-28T18:20:40.328103+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-134.json"
           },
-          "source": "research/data-refresh-2026-12-07/tencent-quotes.json",
+          "source": "research/data-refresh-2026-12-09/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-07T22:36:43.123411+00:00",
-          "valuationSource": "research/data-refresh-2026-12-07/yahoo-quote-batch.json",
-          "valuationMarketTime": "2026-12-07T16:01:48-05:00"
+          "marketCheckedAt": "2026-12-09T06:29:17.709513+00:00",
+          "valuationSource": "research/data-refresh-2026-12-09/yahoo-quote-batch.json",
+          "valuationMarketTime": "2026-12-08T16:02:52-05:00"
         },
         {
           "symbol": "9866.HK",
@@ -4251,19 +4251,19 @@
           "providerName": "QuantumScape Corporation",
           "currency": "USD",
           "financialCurrency": "USD",
-          "price": 2.92,
-          "marketTime": "2026-12-07T16:00:01-05:00",
+          "price": 2.85,
+          "marketTime": "2026-12-08T16:00:01-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-07T22:36:43.567594+00:00",
+          "retrievedAt": "2026-12-09T06:29:17.861030+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
-          "marketCap": 1816411776,
+          "marketCap": 1772867584,
           "businessSummary": "QuantumScape Corporation, together with its subsidiaries, develops solid-state lithium-metal battery technology for electric vehicles and other applications in the United States. The company was founded in 2010 and is headquartered in San Jose, California.",
           "website": "https://www.quantumscape.com",
           "industry": "Auto Parts",
           "country": "United States",
           "valuation": {
-            "forwardPE": -4.5755115,
+            "forwardPE": -4.4658246,
             "priceToBook": 2.6923215,
             "priceToSalesTrailing12Months": null,
             "enterpriseValue": 2043655808,
@@ -4290,11 +4290,11 @@
             "checkedAt": "2026-11-28T18:21:04.945598+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-141.json"
           },
-          "source": "research/data-refresh-2026-12-07/tencent-quotes.json",
+          "source": "research/data-refresh-2026-12-09/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-07T22:36:43.567594+00:00",
-          "valuationSource": "research/data-refresh-2026-12-07/yahoo-quote-batch.json",
-          "valuationMarketTime": "2026-12-07T16:00:00-05:00"
+          "marketCheckedAt": "2026-12-09T06:29:17.861030+00:00",
+          "valuationSource": "research/data-refresh-2026-12-09/yahoo-quote-batch.json",
+          "valuationMarketTime": "2026-12-08T16:00:00-05:00"
         }
       ],
       "financials": {
@@ -6107,19 +6107,19 @@
           "providerName": "Sociedad Química y Minera de Chile S.A.",
           "currency": "USD",
           "financialCurrency": "USD",
-          "price": 48.18,
-          "marketTime": "2026-12-07T16:04:26-05:00",
+          "price": 46.84,
+          "marketTime": "2026-12-08T16:05:12-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-07T22:36:43.901091+00:00",
+          "retrievedAt": "2026-12-09T06:29:18.346147+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
-          "peTtm": 7.8597064,
-          "marketCap": 13762030592,
+          "peTtm": 7.8590603,
+          "marketCap": 13379275776,
           "businessSummary": "Sociedad Química y Minera de Chile S.A. produces and sells specialty plant nutrients, and iodine and its derivatives in Chile, Latin America, the Caribbean, Europe, North America, Asia, and internationally. It offers potassium nitrate, sodium nitrate, specialty blends, and other specialty fertilizers under the Ultrasol, Qrop, Speedfol, Allganic, Ultrasoline, Prop, and Prohydric brands. The company also provides iodine and its derivatives for use in medical, agricultural, industrial, and human and animal nutrition products comprising x-ray contrast media, biocides, antiseptics and disinfectants, pharmaceutical intermediates, polarizing films for LCD and LED screens, chemicals, organic compounds, and pigments, as well as added to edible salt to prevent iodine deficiency disorders. In addition, it produces lithium carbonate and lithium hydroxide which are used in the production of cathode material for, secondary batteries; lithium chloride; and basic lithium chemicals and lithium derivatives used in lubricating greases for heat-resistant glass, chips for the ceramic and glazing industry, and air conditioning chemicals, as well as other pharmaceutical syntheses and metal alloys. Further, the company produces potassium sulfate; and potassium chloride which are used to nourish various crops. Additionally, it produces and markets industrial chemicals, such as sodium nitrate mainly used in the production of glass and explosives, metal processing and recycling, and production of insulating materials and adhesives; potassium nitrate used as a raw material to produce frits and special ty glass, as well as in the enamel, metal treatment, and pyrotechnic sectors; solar salts used as a thermal storage medium in solar power generation plants; and potassium chloride as an additive in oil drilling and food processing sectors, as well as sells third-party fertilizers. Sociedad Química y Minera de Chile S.A. was founded in 1926 and is headquartered in Santiago, Chile.",
           "website": "https://www.sqm.com",
           "industry": "Specialty Chemicals",
           "country": "Chile",
           "valuation": {
-            "forwardPE": 8.369276,
+            "forwardPE": 8.136507,
             "priceToBook": 2.924191,
             "priceToSalesTrailing12Months": 2.7440703,
             "enterpriseValue": 21759619072,
@@ -6146,11 +6146,11 @@
             "checkedAt": "2026-11-28T18:21:18.586343+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-146.json"
           },
-          "source": "research/data-refresh-2026-12-07/tencent-quotes.json",
+          "source": "research/data-refresh-2026-12-09/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-07T22:36:43.901091+00:00",
-          "valuationSource": "research/data-refresh-2026-12-07/yahoo-quote-batch.json",
-          "valuationMarketTime": "2026-12-07T16:00:02-05:00"
+          "marketCheckedAt": "2026-12-09T06:29:18.346147+00:00",
+          "valuationSource": "research/data-refresh-2026-12-09/yahoo-quote-batch.json",
+          "valuationMarketTime": "2026-12-08T16:00:02-05:00"
         }
       ],
       "financials": {
@@ -6250,19 +6250,19 @@
           "providerName": "Albemarle Corporation",
           "currency": "USD",
           "financialCurrency": "USD",
-          "price": 84.42,
-          "marketTime": "2026-12-07T16:04:26-05:00",
+          "price": 79.71,
+          "marketTime": "2026-12-08T16:05:12-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-07T22:36:40.750227+00:00",
+          "retrievedAt": "2026-12-09T06:29:15.370234+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
-          "peTtm": 20.342167,
-          "marketCap": 9962391552,
+          "peTtm": 19.207228,
+          "marketCap": 9406565376,
           "businessSummary": "Albemarle Corporation provides energy storage solutions worldwide. It operates through three segments: Energy Storage, Specialties, and Ketjen. The Energy Storage segment offers lithium compounds, including lithium carbonate, lithium hydroxide, and lithium chloride for use in lithium batteries used in consumer electronics and electric vehicles; power grids and solar panels; high-performance greases; and specialty glass used in consumer appliances and electronics. The Specialties segment provides bromine and highly specialized lithium solutions for various industries, such as energy, mobility, connectivity, and health comprising fire safety compounds; bromine-based specialty chemical products, including elemental bromine, alkyl bromides, inorganic bromides, brominated powdered activated carbon, and various bromine fine chemicals; lithium specialties, such as butyllithium and lithium aluminum hydride; cesium products for the chemical and pharmaceutical industries; and zirconium, barium, and titanium products for pyrotechnical applications, including airbag initiators. This segment also provides organic synthesis processes in the areas of steroid chemistry and vitamins, and various life science applications, as well as intermediates for the pharmaceutical industry; technical services, including handling and use of reactive lithium products; and recycling services for lithium-containing by-products. The Ketjen segment offers clean fuels technologies, including hydroprocessing catalysts together with isomerization and alkylation catalysts; fluidized catalytic cracking catalysts and additives; and performance catalyst solutions comprising organometallics and curatives. It serves the grid storage, automotive, aerospace, conventional energy, electronics, construction, agriculture and food, pharmaceuticals, and medical device industries. Albemarle Corporation was founded in 1887 and is headquartered in Charlotte, North Carolina.",
           "website": "https://www.albemarle.com",
           "industry": "Specialty Chemicals",
           "country": "United States",
           "valuation": {
-            "forwardPE": 11.204073,
+            "forwardPE": 10.57897,
             "priceToBook": 1.502128,
             "priceToSalesTrailing12Months": 2.0444489,
             "enterpriseValue": 14909356032,
@@ -6289,11 +6289,11 @@
             "checkedAt": "2026-11-28T18:18:58.843867+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-100.json"
           },
-          "source": "research/data-refresh-2026-12-07/tencent-quotes.json",
+          "source": "research/data-refresh-2026-12-09/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-07T22:36:40.750227+00:00",
-          "valuationSource": "research/data-refresh-2026-12-07/yahoo-quote-batch.json",
-          "valuationMarketTime": "2026-12-07T16:00:02-05:00"
+          "marketCheckedAt": "2026-12-09T06:29:15.370234+00:00",
+          "valuationSource": "research/data-refresh-2026-12-09/yahoo-quote-batch.json",
+          "valuationMarketTime": "2026-12-08T16:00:03-05:00"
         }
       ],
       "financials": {
@@ -7236,19 +7236,19 @@
           "providerName": "Mercedes-Benz Group AG",
           "currency": "EUR",
           "financialCurrency": "EUR",
-          "price": 37.515,
-          "marketTime": "2026-12-07T17:39:16+01:00",
+          "price": 36.945,
+          "marketTime": "2026-12-08T17:39:50+01:00",
           "timezone": "Europe/Berlin",
-          "retrievedAt": "2026-12-07T22:36:28.259Z",
+          "retrievedAt": "2026-12-09T06:29:05.681Z",
           "quoteStatus": "供应商常规交易时段最后报价，非交易所认证收盘",
-          "peTtm": 6.581579,
-          "marketCap": 35610447872,
+          "peTtm": 6.4815793,
+          "marketCap": 35069386752,
           "businessSummary": "Mercedes-Benz Group AG operates as an automotive company in Europe, Germany, North America, the United States, Asia, China, and internationally. It operates through Mercedes-Benz Cars, Mercedes-Benz Vans, and Mercedes-Benz Financial Services segments. The company develops, manufactures, and sells cars and vans under the Mercedes-Benz, Mercedes-AMG, Mercedes-Maybach, G-Class brands, as well as related spare parts and accessories. It also provides financing, leasing, vehicle subscription and rental, fleet management, insurance, and digital services related to charging electric vehicles. The company was formerly known as Daimler AG and changed its name to Mercedes-Benz Group AG in February 2022. Mercedes-Benz Group AG was founded in 1886 and is headquartered in Stuttgart, Germany.",
           "website": "https://group.mercedes-benz.com",
           "industry": "Auto Manufacturers",
           "country": "Germany",
           "valuation": {
-            "forwardPE": 6.602103,
+            "forwardPE": 6.5017915,
             "priceToBook": 0.40412387,
             "priceToSalesTrailing12Months": 0.29393217,
             "enterpriseValue": 122769367040,
@@ -7261,7 +7261,7 @@
             "revenueGrowth": -0.033,
             "earningsGrowth": 0.2,
             "dividendYield": 8.79,
-            "fiftyTwoWeekLow": 37.09,
+            "fiftyTwoWeekLow": 36.675,
             "fiftyTwoWeekHigh": 62.34,
             "sharesOutstanding": 949232324
           },
@@ -7275,11 +7275,11 @@
             "checkedAt": "2026-11-28T18:20:27.091629+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-130.json"
           },
-          "source": "research/data-refresh-2026-12-07/yahoo-quote-batch.json",
+          "source": "research/data-refresh-2026-12-09/yahoo-quote-batch.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-07T22:36:28.259Z",
-          "valuationSource": "research/data-refresh-2026-12-07/yahoo-quote-batch.json",
-          "valuationMarketTime": "2026-12-07T17:39:16+01:00"
+          "marketCheckedAt": "2026-12-09T06:29:05.681Z",
+          "valuationSource": "research/data-refresh-2026-12-09/yahoo-quote-batch.json",
+          "valuationMarketTime": "2026-12-08T17:39:50+01:00"
         }
       ],
       "financials": {
@@ -7370,19 +7370,19 @@
           "providerName": "Bayerische Motoren Werke Aktiengesellschaft",
           "currency": "EUR",
           "financialCurrency": "EUR",
-          "price": 57.64,
-          "marketTime": "2026-12-07T17:35:12+01:00",
+          "price": 56.84,
+          "marketTime": "2026-12-08T17:35:46+01:00",
           "timezone": "Europe/Berlin",
-          "retrievedAt": "2026-12-07T22:36:28.116Z",
+          "retrievedAt": "2026-12-09T06:29:05.390Z",
           "quoteStatus": "供应商常规交易时段最后报价，非交易所认证收盘",
-          "peTtm": 5.701286,
-          "marketCap": 34072946688,
+          "peTtm": 5.6221566,
+          "marketCap": 33600038912,
           "businessSummary": "Bayerische Motoren Werke Aktiengesellschaft develops, manufactures, and sells automobiles and motorcycles, spare parts, and accessories worldwide. It operates through Automotive, Motorcycles, and Financial Services segments. The company offers automobiles under the BMW, MINI, and Rolls-Royce brands. It also develops, manufactures, and sells scooters, and motorcycles for private use and special-purpose vehicles for operational use under the BMW Motorrad brand. In addition, the company provides car rentals; credit financing; leasing that include insurance and service products; financing for dealership and customer deposits; vehicle fleet financing services for corporate car fleets under the Alphabet brand; and financial services for the automotive sector. It sells its products through retail outlet, agent, and independent dealerships. Bayerische Motoren Werke Aktiengesellschaft was founded in 1916 and is headquartered in Munich, Germany.",
           "website": "https://www.bmwgroup.com",
           "industry": "Auto Manufacturers",
           "country": "Germany",
           "valuation": {
-            "forwardPE": 7.3828526,
+            "forwardPE": 7.4099374,
             "priceToBook": 0.33853596,
             "priceToSalesTrailing12Months": 0.25198948,
             "enterpriseValue": 134488326144,
@@ -7409,11 +7409,11 @@
             "checkedAt": "2026-11-28T18:19:17.543038+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-106.json"
           },
-          "source": "research/data-refresh-2026-12-07/yahoo-quote-batch.json",
+          "source": "research/data-refresh-2026-12-09/yahoo-quote-batch.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-07T22:36:28.116Z",
-          "valuationSource": "research/data-refresh-2026-12-07/yahoo-quote-batch.json",
-          "valuationMarketTime": "2026-12-07T17:35:12+01:00"
+          "marketCheckedAt": "2026-12-09T06:29:05.390Z",
+          "valuationSource": "research/data-refresh-2026-12-09/yahoo-quote-batch.json",
+          "valuationMarketTime": "2026-12-08T17:35:46+01:00"
         }
       ],
       "financials": {
@@ -7781,19 +7781,19 @@
           "providerName": "Tesla, Inc.",
           "currency": "USD",
           "financialCurrency": "USD",
-          "price": 368.12,
-          "marketTime": "2026-12-07T16:00:01-05:00",
+          "price": 364.7,
+          "marketTime": "2026-12-08T16:00:01-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-07T22:36:44.006952+00:00",
+          "retrievedAt": "2026-12-09T06:29:18.356348+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
-          "peTtm": 404.52747,
-          "marketCap": 1455089254400,
+          "peTtm": 400.76923,
+          "marketCap": 1441570881536,
           "businessSummary": "Tesla, Inc. designs, develops, manufactures, leases, and sells electric vehicles, and energy generation and storage systems in the United States, China, and internationally. The company operates in two segments, Automotive; and Energy Generation and Storage. The company offers electric vehicles, as well as sells automotive regulatory credits; and non-warranty maintenance services and collision, automotive insurance services, as well as part sales and retail merchandise sale. It also provides sedans and sport utility vehicles through direct and used vehicle sales, a network of Tesla Superchargers, and in-app upgrades; purchase financing and leasing services; services for electric vehicles through its company-owned service locations and Tesla mobile service technicians; and vehicle limited warranties and extended service plans. In addition, the company engages in the design, manufacture, installation, sale, and leasing of solar energy generation and energy storage products, and related services to residential, commercial, and industrial customers and utilities through its website, stores, and galleries, as well as through a network of channel partners. Further, it provides services and repairs to its energy product customers, including under warranty and extended service plans; and various financing options to its residential customers; lithium-ion battery energy storage products, such as Powerwall and Megapack; energy generation products, including solar panels and solar roof; self-driving development and artificial intelligence software, vehicle control and infotainment software, and battery and powertrain. The company was formerly known as Tesla Motors, Inc. and changed its name to Tesla, Inc. in February 2017. Tesla, Inc. was incorporated in 2003 and is headquartered in Austin, Texas.",
           "website": "https://www.tesla.com",
           "industry": "Auto Manufacturers",
           "country": "United States",
           "valuation": {
-            "forwardPE": 170.1282,
+            "forwardPE": 168.54764,
             "priceToBook": 17.653572,
             "priceToSalesTrailing12Months": 14.800096,
             "enterpriseValue": 1454297317376,
@@ -7820,11 +7820,11 @@
             "checkedAt": "2026-11-28T18:36:45.839934+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/retry-info-002.json"
           },
-          "source": "research/data-refresh-2026-12-07/tencent-quotes.json",
+          "source": "research/data-refresh-2026-12-09/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-07T22:36:44.006952+00:00",
-          "valuationSource": "research/data-refresh-2026-12-07/yahoo-quote-batch.json",
-          "valuationMarketTime": "2026-12-07T16:00:00-05:00"
+          "marketCheckedAt": "2026-12-09T06:29:18.356348+00:00",
+          "valuationSource": "research/data-refresh-2026-12-09/yahoo-quote-batch.json",
+          "valuationMarketTime": "2026-12-08T16:00:00-05:00"
         }
       ],
       "financials": {
@@ -8119,19 +8119,19 @@
           "providerName": "Solid Power, Inc.",
           "currency": "USD",
           "financialCurrency": "USD",
-          "price": 1.6,
-          "marketTime": "2026-12-07T16:00:01-05:00",
+          "price": 1.62,
+          "marketTime": "2026-12-08T16:00:01-05:00",
           "timezone": "America/New_York",
-          "retrievedAt": "2026-12-07T22:36:43.831737+00:00",
+          "retrievedAt": "2026-12-09T06:29:18.338250+00:00",
           "quoteStatus": "供应商最后报价，非交易所认证收盘",
           "peTtm": null,
-          "marketCap": 366701344,
+          "marketCap": 371285120,
           "businessSummary": "Solid Power, Inc., a research and development-stage company, develops solid-state battery technologies for the electric vehicles markets in the United States. It engages in the development of sulfide-based solid electrolytes. The company was founded in 2011 and is headquartered in Louisville, Colorado.",
           "website": "https://www.solidpowerbattery.com",
           "industry": "Auto Parts",
           "country": "United States",
           "valuation": {
-            "forwardPE": -3.5164835,
+            "forwardPE": -3.5604396,
             "priceToBook": 1.0824276,
             "priceToSalesTrailing12Months": 73.62178,
             "enterpriseValue": 317468544,
@@ -8158,11 +8158,11 @@
             "checkedAt": "2026-11-28T18:21:12.599739+00:00",
             "source": "research/data-refresh-2026-11-29/mcp/yfinance-info-144.json"
           },
-          "source": "research/data-refresh-2026-12-07/tencent-quotes.json",
+          "source": "research/data-refresh-2026-12-09/tencent-quotes.json",
           "issue": null,
-          "marketCheckedAt": "2026-12-07T22:36:43.831737+00:00",
-          "valuationSource": "research/data-refresh-2026-12-07/yahoo-quote-batch.json",
-          "valuationMarketTime": "2026-12-07T16:00:00-05:00"
+          "marketCheckedAt": "2026-12-09T06:29:18.338250+00:00",
+          "valuationSource": "research/data-refresh-2026-12-09/yahoo-quote-batch.json",
+          "valuationMarketTime": "2026-12-08T16:00:00-05:00"
         }
       ],
       "financials": {
@@ -8793,13 +8793,13 @@
           },
           "source": "research/solid-state-core-review-2026-10-09/yfinance-info-832522.BJ.json",
           "issue": "旧北交所代码不作为当前证券；同日09:00占位行情未采纳",
-          "checkedAt": "2026-12-07T22:36:45.331880+00:00"
+          "checkedAt": "2026-12-09T06:29:19.596290+00:00"
         }
       ],
       "financials": null,
       "latestFinancialTables": null
     }
   ],
-  "marketCheckedAt": "2026-12-07T22:36:28.415Z",
-  "priceAsOf": "2026-12-07"
+  "marketCheckedAt": "2026-12-09T06:29:06.005Z",
+  "priceAsOf": "2026-12-09"
 }
