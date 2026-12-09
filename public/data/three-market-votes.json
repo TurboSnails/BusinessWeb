@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-08T22:46:53.107Z",
+  "generatedAt": "2026-12-09T06:55:36.432Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -80,8 +80,8 @@
             "percentile": 0.629167
           },
           "price": {
-            "value": 4013.84,
-            "date": "2026-12-08",
+            "value": 3994.68,
+            "date": "2026-12-09",
             "source": "index-history.json indexes.csi300.monthly"
           },
           "rate": {
@@ -118,8 +118,8 @@
             "percentile": null
           },
           "price": {
-            "value": 22351.86,
-            "date": "2026-12-07",
+            "value": 22409.03,
+            "date": "2026-12-09",
             "source": "index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）"
           },
           "rate": {
