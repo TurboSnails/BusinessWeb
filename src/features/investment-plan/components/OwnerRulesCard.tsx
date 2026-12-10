@@ -198,7 +198,7 @@ export function OwnerRulesCard({ fetcher, title = '我的策略' }: { fetcher?: 
               现在是 <strong>{tier.label}</strong>（{ready?.current.asOf}），建议股票放 <strong>{suggested}%</strong>，其余按③放管理期货和现金。{postureAdvice(stocks, suggested)}
             </>}
           </p>
-          <p className="ip-muted">只管股票放多少，不管选哪只。比特币（{crypto}%）不在这条规则里，算额外的风险。这条规则的好处在大熊市：2008 那种跌法里最深 −33%，一直满仓 −55%；代价是每年少赚约 0.8 个百分点。</p>
+          <p className="ip-muted">只管股票放多少，不管选哪只。{crypto > 0 ? `比特币（${crypto}%）不在这条规则里，算额外的风险。` : ''}这条规则的好处在大熊市：2008 那种跌法里最深 −33%，一直满仓 −55%；代价是每年少赚约 0.8 个百分点。</p>
         </li>
         <li>
           <h3 className="ip-h3">② 卫星：<Link to="/invest/cbond-double-low-guide">可转债双低</Link>，每月最便宜的 20 只</h3>

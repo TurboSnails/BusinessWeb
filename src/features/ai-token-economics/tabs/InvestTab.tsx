@@ -230,7 +230,7 @@ export default function InvestTab({ snapshot }: { snapshot: Snapshot }): JSX.Ele
 
       <section className="ate-section" aria-labelledby="ate-inv-owner">
         <h2 id="ate-inv-owner">对照作者持仓</h2>
-        <p>作者实盘里与本页相关的 {held.length} 只：{held.map(c => `${c.name} ${ownerTarget(c.code)}%（${c.rating}）`).join('、')}，目标仓位合计 {heldSum}%。其中{chipTheme.map(l => l.name).join('、')}同属「AI趋势·芯片」主题，合计 {chipSum}%{chipSum > cap ? `，超过作者自己定的单一主题上限 ${cap}%` : `，在作者自己定的单一主题上限 ${cap}% 以内`}；再算上其他半导体，{semi.map(c => c.name).join('、')}合计 {semiSum}%。它们共同暴露于云资本开支和模型公司融资，不是几笔独立的押注。假设这一簇同时下跌 40%，组合要少约 {(semiSum * 0.4).toFixed(1)} 个百分点，已用掉 25% 回撤预算的一半以上。三方都把 Cerebras 列为证据最弱的一只。仓位与股数见 <Link to="/invest/my-plan">我的计划与持仓</Link>。</p>
+        <p>作者实盘里与本页相关的 {held.length} 只：{held.map(c => `${c.name} ${ownerTarget(c.code)}%（${c.rating}）`).join('、')}，目标仓位合计 {heldSum}%。其中{chipTheme.map(l => l.name).join('、')}同属「AI趋势·芯片」主题，合计 {chipSum}%{chipSum > cap ? `，超过作者自己定的单一主题上限 ${cap}%` : `，在作者自己定的单一主题上限 ${cap}% 以内`}；再算上其他半导体，{semi.map(c => c.name).join('、')}合计 {semiSum}%。它们共同暴露于云资本开支和模型公司融资，不是几笔独立的押注。假设这一簇同时下跌 40%，组合要少约 {(semiSum * 0.4).toFixed(1)} 个百分点。三方都把 Cerebras 列为证据最弱的一只。仓位与股数见 <Link to="/invest/my-plan">我的计划与持仓</Link>。</p>
       </section>
 
       <section className="ate-section" aria-labelledby="ate-inv-method">

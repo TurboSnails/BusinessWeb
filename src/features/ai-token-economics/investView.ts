@@ -228,11 +228,18 @@ export function valuationText(c: Pick<CompanyView, 'base' | 'bear'>, v: Valuatio
 /** 站内个股页地址；公司库没有收录返回 undefined */
 export const detailHref = (c: Pick<CompanyView, 'market' | 'code'>): string | undefined => c.market ? `/research-notes/${c.market}/${c.code}` : undefined
 
-/** 作者实盘持有的代码（读 ownerPortfolio，不在这里另写一份） */
-export const OWNER_CODES: ReadonlySet<string> = new Set(OWNER_LINES.map(l => l.code))
+/** 同一公司的另一类股：作者持 GOOG（C 类），本页公司库记 GOOGL（A 类），按同一家算 */
+const SAME_ISSUER: Record<string, string> = { GOOGL: 'GOOG' }
+const ownerLine = (code: string) => OWNER_LINES.find(l => l.code === code || l.code === SAME_ISSUER[code])
+
+/** 作者实盘持有的代码（读 ownerPortfolio，不在这里另写一份；GOOG 持仓也标到 GOOGL 上） */
+export const OWNER_CODES: ReadonlySet<string> = new Set([
+  ...OWNER_LINES.map(l => l.code),
+  ...Object.keys(SAME_ISSUER).filter(c => ownerLine(c)),
+])
 
 /** 作者在某只上的目标仓位（%），未持有返回 undefined */
-export const ownerTarget = (code: string): number | undefined => OWNER_LINES.find(l => l.code === code)?.target
+export const ownerTarget = (code: string): number | undefined => ownerLine(code)?.target
 
 /** 三方意见与裁决不同的公司 */
 export const disputed = (list = COMPANIES): CompanyView[] => list.filter(c => c.votes.some(v => v !== c.rating))

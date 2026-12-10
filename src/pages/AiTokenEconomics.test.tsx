@@ -166,7 +166,7 @@ describe('AI 降价与利润页', () => {
     expect(total).toBeGreaterThanOrEqual(35)
     fireEvent.click(screen.getByRole('button', { name: '只看作者持有' }))
     expect(rows()).toBe(6)
-    expect(container.querySelector('.ate-inv-table')?.textContent).toContain('作者持有 14%')
+    expect(container.querySelector('.ate-inv-table')?.textContent).toContain('作者持有 13%')
     fireEvent.click(screen.getByRole('button', { name: '只看作者持有' }))
     fireEvent.click(screen.getByRole('button', { name: '芯片设计 / IP' }))
     expect([...container.querySelectorAll('.ate-inv-table tbody th')].map(th => th.querySelector('.ate-inv__code')?.textContent)).toEqual(['NVDA', 'AMD', 'AVGO', 'MRVL', 'ARM', 'QCOM', 'CBRS'])
@@ -174,7 +174,7 @@ describe('AI 降价与利润页', () => {
     expect(screen.getByText('没有符合条件的公司，换一个筛选。')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'SEC 原件' }).getAttribute('href')).toContain('sec.gov')
     expect(screen.getByRole('heading', { name: /三方分歧与裁决/ })).toBeTruthy()
-    expect(container.querySelector('#ate-inv-owner')?.parentElement?.textContent).toMatch(/博通、Cerebras同属「AI趋势·芯片」主题，合计 28%，超过作者自己定的单一主题上限 20%；再算上其他半导体，博通、Cerebras、英特尔合计 33%/)
+    expect(container.querySelector('#ate-inv-owner')?.parentElement?.textContent).toMatch(/博通、Cerebras同属「AI趋势·芯片」主题，合计 17%，在作者自己定的单一主题上限 20% 以内；再算上其他半导体，博通、Cerebras、英特尔合计 21%/)
   })
 
   it('投资建议：Ramp 出了比观点日更新的一期时，提示观点未复核并显示新读数', () => {

@@ -22,8 +22,8 @@ const BROAD = { asOf: '2026-12-04', hs300Bull: true, items: [
 ] }
 
 describe('我的策略卡片', () => {
-  it('建仓目标：股票 87%、比特币 12%', () => {
-    expect(ownerTargetShares()).toEqual({ stocks: 87, crypto: 12 })
+  it('建仓目标：股票 80%、不持比特币', () => {
+    expect(ownerTargetShares()).toEqual({ stocks: 80, crypto: 0 })
   })
 
   it('股票比例和 v2.2 建议差 5 个百分点以内算一致，超出就说该降到多少', () => {

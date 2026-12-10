@@ -369,7 +369,7 @@ export function PositionSizingSection({
           </li>
           <li>全凯利 f* = p − (1 − p) ÷ b，算出负数记为 0（不下注）；半凯利 = f* ÷ 2。</li>
           <li>
-            硬上限取最小：档位目标（第一档 14% …）；主题上限 {pct0(themeCap)}（同主题的持仓合计）；组合上限
+            硬上限取最小：每只的目标比例（如 AVGO 13%）；主题上限 {pct0(themeCap)}（同主题的持仓合计）；组合上限
             {drawdownLine == null
               ? '不另设——不设回撤上限，股票和加密合计对应的 2008 级别回撤见上面的读数表'
               : portfolioCap != null

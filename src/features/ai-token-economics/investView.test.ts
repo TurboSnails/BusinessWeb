@@ -52,7 +52,8 @@ describe('投资建议数据', () => {
     expect(ownerTarget('AVGO')).toBe(OWNER_LINES.find(l => l.code === 'AVGO')!.target)
     expect(ownerTarget('NVDA')).toBeUndefined()
     const held = COMPANIES.filter(c => OWNER_CODES.has(c.code)).map(c => c.code).sort()
-    expect(held).toEqual(['AVGO', 'CBRS', 'INTC', 'META', 'PANW', 'PLTR'])
+    expect(held).toEqual(['AVGO', 'CBRS', 'GOOGL', 'INTC', 'PANW', 'PLTR'])
+    expect(ownerTarget('GOOGL')).toBe(OWNER_LINES.find(l => l.code === 'GOOG')!.target)
   })
 
   it('观点日与价格日', () => {
