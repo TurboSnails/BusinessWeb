@@ -1,4 +1,4 @@
-#date	2026-12-09
+#date	2026-12-10
 000001	平安银行	gn_rzrq,gn_wzbj,gn_byjj,gn_sbzc,gn_bxzc,gn_qszc,gn_szbd,gn_jjzc
 000002	万 科Ａ	gn_hHg,gn_rzrq,gn_qhgn,gn_bxzc,gn_QFIIzc,gn_szbd,gn_jjzc,gn_gqjl
 000006	深振业Ａ	gn_qhgn,gn_szbd
@@ -3639,7 +3639,7 @@
 600982	宁波能源	gn_zzgn,gn_yjyj,gn_xtzc
 600983	惠而浦	gn_ljfl,gn_wjqy
 600984	建设机械	gn_zmgn,gn_zzgn,gn_sgn
-600985	XD淮北矿	gn_wjqy
+600985	淮北矿业	gn_wjqy
 600986	浙文互联	gn_hhsj,gn_zzgn
 600987	航民股份	gn_rzrq,gn_skgn,gn_yyq
 600988	赤峰黄金	gn_hjgn,gn_zzgn,gn_yjys
@@ -3749,7 +3749,7 @@
 601328	交通银行	gn_hHg,gn_rzrq,gn_yq50,gn_jjzc
 601330	绿色动力	gn_ljfl
 601333	广深铁路	gn_hHg,gn_rzrq
-601336	新华保险	gn_hHg,gn_rzrq,gn_sbzc,gn_qszc
+601336	XD新华保	gn_hHg,gn_rzrq,gn_sbzc,gn_qszc
 601339	百隆东方	gn_myyx,gn_yjys,gn_byjj,gn_cgjr
 601360	三六零	
 601366	利群股份	
@@ -3830,7 +3830,7 @@
 601838	成都银行	
 601857	中国石油	gn_hHg,gn_rzrq,gn_bxzc,gn_yq50,gn_cdp,gn_jjzc
 601858	中国科传	
-601860	紫金银行	
+601860	XD紫金银	
 601865	福莱特	gn_gfgn
 601866	中远海发	gn_hHg,gn_rzrq,gn_hssl,gn_zSTg,gn_yq50
 601868	中国能建	gn_fd
@@ -3966,7 +3966,7 @@
 603098	森特股份	gn_zjtx
 603099	长白山	gn_cxgg
 603100	川仪股份	gn_tzh,gn_hdhn
-603101	汇嘉时代	gn_bjgn
+603101	XD汇嘉时	gn_bjgn
 603102	百合股份	
 603103	横店影视	
 603105	芯能科技	gn_gfgn
@@ -4686,7 +4686,7 @@
 688090	瑞松科技	
 688091	上海谊众	gn_cxy
 688092	爱科科技	
-688093	XD世华科	
+688093	世华科技	
 688095	福昕软件	
 688096	京源环保	
 688097	博众精工	gn_hdgn,gn_hdgn
@@ -5319,7 +5319,7 @@
 920130	立方控股	
 920132	泰鹏智能	
 920136	永励精密	
-920138	杰理科技	
+920138	XD杰理科	
 920139	华岭股份	
 920145	恒合股份	
 920146	华阳变速	
