@@ -1,0 +1,45 @@
+{
+  "auditDate": "2026-12-10",
+  "normalizedAt": "2026-12-10T22:30:47.602247+00:00",
+  "mcpInfoSuccess": 0,
+  "mcpInfoErrors": 0,
+  "quoteSymbols": 1882,
+  "companyRecordsCovered": 1560,
+  "companyRecordsRequested": 1560,
+  "macroUpdatedFields": {
+    "us": [
+      "claims",
+      "curve",
+      "hy",
+      "vix",
+      "dd",
+      "marginGdp",
+      "cashDebt",
+      "equityShare",
+      "buffett",
+      "tenYear",
+      "dxy",
+      "gold",
+      "silver",
+      "wti"
+    ],
+    "cn": [],
+    "hk": []
+  },
+  "futureUpdated": 626,
+  "solidListingsUpdated": 68,
+  "solidReviewFinancialAbstractsUpdated": 0,
+  "lynchPeUpdated": 1551,
+  "unresolvedMcpSymbols": [],
+  "rejected": [
+    {
+      "symbol": "832522.BJ",
+      "reason": "Obsolete BSE ticker; use the verified 920 code, not the same-day 09:00 stub"
+    },
+    {
+      "symbol": "835185.BJ",
+      "reason": "Obsolete BSE ticker; use the verified 920 code, not the same-day 09:00 stub"
+    }
+  ],
+  "researchBoundary": "仅行情和实际返回摘要字段更新；原模型、原件精度、研究日期保留；空表/限流不能算财报更新"
+}
