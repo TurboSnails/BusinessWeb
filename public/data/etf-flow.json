@@ -13,7 +13,7 @@
     }
   ],
   "asOf": "2026-12-10",
-  "generatedAt": "2026-12-11T07:50:06.602Z",
+  "generatedAt": "2026-12-11T08:53:48.152Z",
   "frequency": "daily",
   "expectedLagDays": 3,
   "calendar": "cn",
@@ -24,7 +24,7 @@
   },
   "currency": "CNY",
   "status": "complete",
-  "updated": "2026-12-11T07:50:06.602Z",
+  "updated": "2026-12-11T08:53:48.151Z",
   "note": "同花顺原口径（全市场 / 宽基 ETF 申购净流入）+ 上证指数叠加；红=净流入、绿=净流出；T+1、无盘中。实验页观察用，不是买卖指令。",
   "sample": false,
   "series": [
