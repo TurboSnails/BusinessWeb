@@ -35,7 +35,7 @@
     "scanned": 2107,
     "numHolding": 50,
     "numExited": 6,
-    "totalMv": 1348067340515.2,
+    "totalMv": 1337494458700.8,
     "latestDate": "2025-12-31",
     "dates": [
       "2005-02-16",
@@ -136,85 +136,85 @@
       {
         "theme": "宽基",
         "n": 21,
-        "mv": 1333694246849.8
+        "mv": 1323215160380.3
       },
       {
         "theme": "债券货币",
         "n": 5,
-        "mv": 3778412242.6
+        "mv": 3767241409.6000004
       },
       {
         "theme": "大金融",
         "n": 1,
-        "mv": 3527458559.9999995
+        "mv": 3519767880.0
       },
       {
         "theme": "港股海外",
         "n": 4,
-        "mv": 1688624425.0
+        "mv": 1680306209.0
       },
       {
         "theme": "其他",
         "n": 1,
-        "mv": 1559081870.0
+        "mv": 1550353630.0
       },
       {
         "theme": "人工智能软件",
         "n": 3,
-        "mv": 1102830385.0
+        "mv": 1073594178.9999999
       },
       {
         "theme": "医药生物",
         "n": 2,
-        "mv": 752477588.0
+        "mv": 752707290.0
       },
       {
         "theme": "食品饮料消费",
         "n": 4,
-        "mv": 510504297.8
+        "mv": 509447958.2
       },
       {
         "theme": "军工制造",
         "n": 3,
-        "mv": 504139843.8
+        "mv": 497962834.79999995
       },
       {
         "theme": "黄金商品",
         "n": 2,
-        "mv": 470700867.7
+        "mv": 459415805.5
       },
       {
         "theme": "半导体电子",
         "n": 1,
-        "mv": 255232137.0
+        "mv": 245706459.0
       },
       {
         "theme": "银行",
         "n": 1,
-        "mv": 130882500.0
+        "mv": 130815000.0
       },
       {
         "theme": "新能源电力",
         "n": 1,
-        "mv": 48959788.4
+        "mv": 48359054.800000004
       },
       {
         "theme": "红利价值",
         "n": 1,
-        "mv": 43789160.099999994
+        "mv": 43620610.6
       }
     ],
-    "checkedAt": "2026-12-10T22:30:47.590737+00:00",
+    "checkedAt": "2026-12-11T22:30:25.535190+00:00",
     "holderFreshnessNote": "实名榜单源最新仍为2025-12-31。本轮已核510300、510500、510050的2026H1原件，仅披露匿名持有人结构；其他基金实名字段逐项原件仍待核。旧份额按现价折算只作历史持仓重估，不代表当前持仓市值，不能推断国家队清仓。",
-    "priceAsOf": "2026-12-10",
-    "priceCheckedAt": "2026-12-10T22:30:45.919777+00:00"
+    "priceAsOf": "2026-12-11",
+    "priceCheckedAt": "2026-12-11T22:30:24.066672+00:00"
   },
   "etfs": [
     {
       "c": "510300",
       "n": "沪深300ETF华泰柏瑞",
       "theme": "宽基",
-      "price": 4.093,
+      "price": 4.067,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -227,7 +227,7 @@
         "shares": 73513100000,
         "ratio": 78.17
       },
-      "mv": 300889118300.0,
+      "mv": 298977777700.0,
       "groups": [
         "汇金资管",
         "中央汇金"
@@ -664,15 +664,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "510310",
       "n": "沪深300ETF易方达",
       "theme": "宽基",
-      "price": 3.979,
+      "price": 3.951,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -685,7 +685,7 @@
         "shares": 56148100000,
         "ratio": 82.24
       },
-      "mv": 223413289900.0,
+      "mv": 221841143100.0,
       "groups": [
         "汇金资管",
         "中央汇金"
@@ -1006,15 +1006,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "510330",
       "n": "沪深300ETF华夏",
       "theme": "宽基",
-      "price": 4.275,
+      "price": 4.242,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -1027,7 +1027,7 @@
         "shares": 42028000000,
         "ratio": 87.62
       },
-      "mv": 179669700000.0,
+      "mv": 178282776000.0,
       "groups": [
         "汇金资管",
         "中央汇金"
@@ -1438,15 +1438,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159919",
       "n": "沪深300",
       "theme": "宽基",
-      "price": 4.278,
+      "price": 4.244,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -1459,7 +1459,7 @@
         "shares": 35498500000,
         "ratio": 86.08
       },
-      "mv": 151862583000.0,
+      "mv": 150655634000.0,
       "groups": [
         "中央汇金",
         "汇金资管"
@@ -1891,15 +1891,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "510050",
       "n": "上证50ETF华夏",
       "theme": "宽基",
-      "price": 2.892,
+      "price": 2.87,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -1912,7 +1912,7 @@
         "shares": 48759000000,
         "ratio": 82.71
       },
-      "mv": 141011028000.0,
+      "mv": 139938330000.0,
       "groups": [
         "中央汇金",
         "汇金资管"
@@ -2414,15 +2414,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "510500",
       "n": "中证500ETF南方",
       "theme": "宽基",
-      "price": 6.6,
+      "price": 6.533,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -2435,7 +2435,7 @@
         "shares": 14407161000,
         "ratio": 75.77
       },
-      "mv": 95087262600.0,
+      "mv": 94121982813.0,
       "groups": [
         "中央汇金",
         "汇金资管"
@@ -2876,15 +2876,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "512100",
       "n": "中证1000ETF南方",
       "theme": "宽基",
-      "price": 2.518,
+      "price": 2.503,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -2897,7 +2897,7 @@
         "shares": 22168890000,
         "ratio": 87.47
       },
-      "mv": 55821265019.99999,
+      "mv": 55488731670.0,
       "groups": [
         "汇金资管",
         "中央汇金"
@@ -3070,15 +3070,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159915",
       "n": "创业板",
       "theme": "宽基",
-      "price": 2.355,
+      "price": 2.338,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -3091,7 +3091,7 @@
         "shares": 17019820000,
         "ratio": 42.42
       },
-      "mv": 40081676100.0,
+      "mv": 39792339160.0,
       "groups": [
         "中央汇金",
         "汇金资管"
@@ -3412,15 +3412,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159845",
       "n": "中证1000",
       "theme": "宽基",
-      "price": 2.584,
+      "price": 2.568,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -3433,7 +3433,7 @@
         "shares": 13725910000,
         "ratio": 93.66
       },
-      "mv": 35467751440.0,
+      "mv": 35248136880.0,
       "groups": [
         "汇金资管",
         "中央汇金"
@@ -3559,15 +3559,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "588080",
       "n": "科创50ETF易方达",
       "theme": "宽基",
-      "price": 1.424,
+      "price": 1.381,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -3580,7 +3580,7 @@
         "shares": 21606740000,
         "ratio": 35.46
       },
-      "mv": 30767997760.0,
+      "mv": 29838907940.0,
       "groups": [
         "中央汇金",
         "汇金资管"
@@ -3719,15 +3719,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "560010",
       "n": "中证1000ETF广发",
       "theme": "宽基",
-      "price": 2.583,
+      "price": 2.564,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -3740,7 +3740,7 @@
         "shares": 10549840000,
         "ratio": 89.43
       },
-      "mv": 27250236720.000004,
+      "mv": 27049789760.0,
       "groups": [
         "汇金资管",
         "中央汇金"
@@ -3841,15 +3841,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "510180",
       "n": "上证180ETF华安",
       "theme": "宽基",
-      "price": 3.712,
+      "price": 3.688,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -3862,7 +3862,7 @@
         "shares": 5231570000,
         "ratio": 90.88
       },
-      "mv": 19419587840.0,
+      "mv": 19294030160.0,
       "groups": [
         "中央汇金"
       ],
@@ -4296,15 +4296,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "512500",
       "n": "中证500ETF华夏",
       "theme": "宽基",
-      "price": 3.736,
+      "price": 3.705,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -4317,7 +4317,7 @@
         "shares": 2455390000,
         "ratio": 61.12
       },
-      "mv": 10662133040.0,
+      "mv": 10573662450.0,
       "groups": [
         "中央汇金",
         "汇金资管"
@@ -4557,15 +4557,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159629",
       "n": "1000ETF",
       "theme": "宽基",
-      "price": 2.588,
+      "price": 2.576,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -4578,7 +4578,7 @@
         "shares": 3633970000,
         "ratio": 79.18
       },
-      "mv": 9404714360.0,
+      "mv": 9361106720.0,
       "groups": [
         "汇金资管",
         "中央汇金"
@@ -4679,15 +4679,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159922",
       "n": "500ETF",
       "theme": "宽基",
-      "price": 2.676,
+      "price": 2.653,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -4700,7 +4700,7 @@
         "shares": 2310720000,
         "ratio": 48.43
       },
-      "mv": 6183486720.0,
+      "mv": 6130340160.0,
       "groups": [
         "中央汇金"
       ],
@@ -4966,15 +4966,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "510230",
       "n": "金融ETF国泰",
       "theme": "大金融",
-      "price": 1.376,
+      "price": 1.373,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -4987,7 +4987,7 @@
         "shares": 2563560000,
         "ratio": 71.51
       },
-      "mv": 3527458559.9999995,
+      "mv": 3519767880.0,
       "groups": [
         "中央汇金"
       ],
@@ -5347,15 +5347,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159901",
       "n": "深100ETF",
       "theme": "宽基",
-      "price": 2.722,
+      "price": 2.701,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -5368,7 +5368,7 @@
         "shares": 958528300,
         "ratio": 40.91
       },
-      "mv": 2609114032.6,
+      "mv": 2588984938.3,
       "groups": [
         "汇金资管",
         "中央汇金"
@@ -6185,15 +6185,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "511380",
       "n": "可转债ETF博时",
       "theme": "债券货币",
-      "price": 12.08,
+      "price": 12.028,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -6206,7 +6206,7 @@
         "shares": 51383900,
         "ratio": 1.73
       },
-      "mv": 2157362368.0,
+      "mv": 2148075708.8,
       "groups": [
         "社保基金",
         "养老基金"
@@ -6338,15 +6338,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159952",
       "n": "创业ETF",
       "theme": "其他",
-      "price": 1.429,
+      "price": 1.421,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -6359,7 +6359,7 @@
         "shares": 1091030000,
         "ratio": 14.19
       },
-      "mv": 1559081870.0,
+      "mv": 1550353630.0,
       "groups": [
         "中央汇金"
       ],
@@ -6507,15 +6507,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "515800",
       "n": "中证800ETF汇添富",
       "theme": "宽基",
-      "price": 1.117,
+      "price": 1.108,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -6528,7 +6528,7 @@
         "shares": 1307630000,
         "ratio": 27.83
       },
-      "mv": 1460622710.0,
+      "mv": 1448854040.0000002,
       "groups": [
         "汇金资管"
       ],
@@ -6716,15 +6716,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "588050",
       "n": "科创50ETF工银",
       "theme": "宽基",
-      "price": 1.425,
+      "price": 1.382,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -6737,7 +6737,7 @@
         "shares": 969748000,
         "ratio": 8.6
       },
-      "mv": 1381890900.0,
+      "mv": 1340191736.0,
       "groups": [
         "中央汇金"
       ],
@@ -6864,15 +6864,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "560170",
       "n": "央企科技ETF南方",
       "theme": "人工智能软件",
-      "price": 1.043,
+      "price": 1.015,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -6885,7 +6885,7 @@
         "shares": 861279000,
         "ratio": 52.69
       },
-      "mv": 898313996.9999999,
+      "mv": 874198184.9999999,
       "groups": [
         "国新投资"
       ],
@@ -6962,15 +6962,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "513050",
       "n": "中概互联网ETF易方达",
       "theme": "港股海外",
-      "price": 0.88,
+      "price": 0.874,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -6983,7 +6983,7 @@
         "shares": 970000000,
         "ratio": 3.96
       },
-      "mv": 853600000.0,
+      "mv": 847780000.0,
       "groups": [
         "汇金资管"
       ],
@@ -7180,9 +7180,9 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "512010",
@@ -7437,15 +7437,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "511180",
       "n": "可转债ETF海富通",
       "theme": "债券货币",
-      "price": 11.273,
+      "price": 11.239,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -7458,7 +7458,7 @@
         "shares": 15000000,
         "ratio": 2.85
       },
-      "mv": 580559500.0,
+      "mv": 578808500.0,
       "groups": [
         "社保基金",
         "养老基金"
@@ -7570,15 +7570,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159977",
       "n": "创业板TH",
       "theme": "宽基",
-      "price": 1.222,
+      "price": 1.214,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -7591,7 +7591,7 @@
         "shares": 231006000,
         "ratio": 5.75
       },
-      "mv": 564578664.0,
+      "mv": 560882568.0,
       "groups": [
         "中央汇金"
       ],
@@ -7709,15 +7709,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159200",
       "n": "科创债FG",
       "theme": "债券货币",
-      "price": 102.333,
+      "price": 102.35,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -7730,7 +7730,7 @@
         "shares": 0,
         "ratio": 0
       },
-      "mv": 505852485.59999996,
+      "mv": 505936520.0,
       "groups": [
         "养老基金"
       ],
@@ -7755,15 +7755,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159605",
       "n": "互联中概",
       "theme": "港股海外",
-      "price": 0.682,
+      "price": 0.681,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -7776,7 +7776,7 @@
         "shares": 800000000,
         "ratio": 19.13
       },
-      "mv": 477400000.00000006,
+      "mv": 476700000.00000006,
       "groups": [
         "汇金资管"
       ],
@@ -7892,15 +7892,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "161716",
       "n": "招商双债",
       "theme": "债券货币",
-      "price": 1.645,
+      "price": 1.644,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -7913,7 +7913,7 @@
         "shares": 257328200,
         "ratio": 19.4
       },
-      "mv": 423304889.0,
+      "mv": 423047560.79999995,
       "groups": [
         "社保基金"
       ],
@@ -8209,15 +8209,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "560050",
       "n": "中国A50ETF汇添富",
       "theme": "宽基",
-      "price": 0.926,
+      "price": 0.921,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -8230,7 +8230,7 @@
         "shares": 453089000,
         "ratio": 8.59
       },
-      "mv": 419560414.0,
+      "mv": 417294969.0,
       "groups": [
         "汇金资管"
       ],
@@ -8345,15 +8345,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.873049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246094+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "512660",
       "n": "军工ETF国泰",
       "theme": "军工制造",
-      "price": 0.97,
+      "price": 0.954,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -8366,7 +8366,7 @@
         "shares": 467681000,
         "ratio": 3.43
       },
-      "mv": 406008050.0,
+      "mv": 399311010.0,
       "groups": [
         "汇金资管"
       ],
@@ -8607,15 +8607,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "512400",
       "n": "有色金属ETF南方",
       "theme": "黄金商品",
-      "price": 1.343,
+      "price": 1.316,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -8628,7 +8628,7 @@
         "shares": 423306000,
         "ratio": 10.25
       },
-      "mv": 302278411.0,
+      "mv": 296201332.0,
       "groups": [
         "汇金资管"
       ],
@@ -8824,15 +8824,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "512690",
       "n": "酒ETF鹏华",
       "theme": "食品饮料消费",
-      "price": 0.485,
+      "price": 0.482,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -8845,7 +8845,7 @@
         "shares": 581000000,
         "ratio": 2.55
       },
-      "mv": 281785000.0,
+      "mv": 280042000.0,
       "groups": [
         "汇金资管"
       ],
@@ -8996,15 +8996,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "510100",
       "n": "上证50ETF易方达",
       "theme": "宽基",
-      "price": 2.906,
+      "price": 2.88,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -9017,7 +9017,7 @@
         "shares": 91758200,
         "ratio": 5.75
       },
-      "mv": 266649329.20000002,
+      "mv": 264263616.0,
       "groups": [
         "中央汇金"
       ],
@@ -9135,15 +9135,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159995",
       "n": "芯片ETF",
       "theme": "半导体电子",
-      "price": 0.911,
+      "price": 0.877,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -9156,7 +9156,7 @@
         "shares": 354910000,
         "ratio": 1.71
       },
-      "mv": 255232137.0,
+      "mv": 245706459.0,
       "groups": [
         "汇金资管"
       ],
@@ -9303,15 +9303,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "520990",
       "n": "港股央企红利ETF景顺",
       "theme": "港股海外",
-      "price": 0.925,
+      "price": 0.923,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -9324,7 +9324,7 @@
         "shares": 215792000,
         "ratio": 4.45
       },
-      "mv": 199607600.0,
+      "mv": 199176016.0,
       "groups": [
         "国新投资"
       ],
@@ -9395,15 +9395,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159562",
       "n": "黄金股",
       "theme": "黄金商品",
-      "price": 1.811,
+      "price": 1.755,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -9416,7 +9416,7 @@
         "shares": 36343400,
         "ratio": 9.71
       },
-      "mv": 168422456.7,
+      "mv": 163214473.5,
       "groups": [
         "汇金资管"
       ],
@@ -9473,15 +9473,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "520660",
       "n": "港股通央企红利ETF南方",
       "theme": "港股海外",
-      "price": 0.925,
+      "price": 0.917,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -9494,7 +9494,7 @@
         "shares": 170829000,
         "ratio": 15.26
       },
-      "mv": 158016825.0,
+      "mv": 156650193.0,
       "groups": [
         "国新投资"
       ],
@@ -9552,15 +9552,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "515020",
       "n": "银行ETF华夏",
       "theme": "银行",
-      "price": 1.939,
+      "price": 1.938,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -9573,7 +9573,7 @@
         "shares": 0,
         "ratio": 0
       },
-      "mv": 130882500.0,
+      "mv": 130815000.0,
       "groups": [
         "汇金资管"
       ],
@@ -9670,15 +9670,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "515050",
       "n": "通信ETF华夏",
       "theme": "人工智能软件",
-      "price": 0.633,
+      "price": 0.619,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -9691,7 +9691,7 @@
         "shares": 200000000,
         "ratio": 3.5
       },
-      "mv": 126600000.0,
+      "mv": 123800000.0,
       "groups": [
         "汇金资管"
       ],
@@ -9809,9 +9809,9 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "515170",
@@ -9958,15 +9958,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159649",
       "n": "国开债",
       "theme": "债券货币",
-      "price": 111.0,
+      "price": 111.04,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -9979,7 +9979,7 @@
         "shares": 849200,
         "ratio": 2.15
       },
-      "mv": 111333000.0,
+      "mv": 111373120.0,
       "groups": [
         "养老基金"
       ],
@@ -10047,15 +10047,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159852",
       "n": "软件ETF",
       "theme": "人工智能软件",
-      "price": 0.638,
+      "price": 0.619,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -10068,7 +10068,7 @@
         "shares": 56725700,
         "ratio": 1.44
       },
-      "mv": 77916388.0,
+      "mv": 75595994.0,
       "groups": [
         "汇金资管"
       ],
@@ -10161,15 +10161,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "512170",
       "n": "医疗ETF华宝",
       "theme": "医药生物",
-      "price": 0.338,
+      "price": 0.339,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -10182,7 +10182,7 @@
         "shares": 229702000,
         "ratio": 0.29
       },
-      "mv": 77639276.0,
+      "mv": 77868978.0,
       "groups": [
         "汇金资管"
       ],
@@ -10335,15 +10335,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159865",
       "n": "养殖ETF",
       "theme": "食品饮料消费",
-      "price": 0.544,
+      "price": 0.545,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -10356,7 +10356,7 @@
         "shares": 83552600,
         "ratio": 1.39
       },
-      "mv": 70007904.0,
+      "mv": 70136595.0,
       "groups": [
         "汇金资管"
       ],
@@ -10463,15 +10463,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "516110",
       "n": "汽车ETF国泰",
       "theme": "军工制造",
-      "price": 1.012,
+      "price": 1.021,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -10484,7 +10484,7 @@
         "shares": 62506900,
         "ratio": 20.25
       },
-      "mv": 62447382.8,
+      "mv": 63002744.89999999,
       "groups": [
         "汇金资管"
       ],
@@ -10598,15 +10598,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "515790",
       "n": "光伏ETF华泰柏瑞",
       "theme": "新能源电力",
-      "price": 0.652,
+      "price": 0.644,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -10619,7 +10619,7 @@
         "shares": 0,
         "ratio": 0
       },
-      "mv": 48959788.4,
+      "mv": 48359054.800000004,
       "groups": [
         "汇金资管"
       ],
@@ -10726,15 +10726,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "561580",
       "n": "央企红利ETF华泰柏瑞",
       "theme": "红利价值",
-      "price": 1.299,
+      "price": 1.294,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -10747,7 +10747,7 @@
         "shares": 33709900,
         "ratio": 7.87
       },
-      "mv": 43789160.099999994,
+      "mv": 43620610.6,
       "groups": [
         "汇金资管"
       ],
@@ -10817,15 +10817,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "515210",
       "n": "钢铁ETF国泰",
       "theme": "军工制造",
-      "price": 1.01,
+      "price": 1.009,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -10838,7 +10838,7 @@
         "shares": 40926800,
         "ratio": 4.26
       },
-      "mv": 35684411.0,
+      "mv": 35649079.9,
       "groups": [
         "汇金资管"
       ],
@@ -10964,15 +10964,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "562510",
       "n": "旅游ETF华夏",
       "theme": "食品饮料消费",
-      "price": 0.568,
+      "price": 0.577,
       "scale": null,
       "status": "hold",
       "latest": {
@@ -10985,7 +10985,7 @@
         "shares": 61996600,
         "ratio": 6
       },
-      "mv": 35214068.8,
+      "mv": 35772038.199999996,
       "groups": [
         "汇金资管"
       ],
@@ -11080,15 +11080,15 @@
           ]
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159726",
       "n": "恒生红利",
       "theme": "港股海外",
-      "price": 1.328,
+      "price": 1.326,
       "scale": null,
       "status": "exited",
       "latest": {
@@ -11173,15 +11173,15 @@
           "nt": []
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159766",
       "n": "旅游ETF",
       "theme": "食品饮料消费",
-      "price": 0.557,
+      "price": 0.565,
       "scale": null,
       "status": "exited",
       "latest": {
@@ -11293,15 +11293,15 @@
           "nt": []
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "159870",
       "n": "化工ETF",
       "theme": "军工制造",
-      "price": 0.655,
+      "price": 0.652,
       "scale": null,
       "status": "exited",
       "latest": {
@@ -11419,15 +11419,15 @@
           "nt": []
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "511090",
       "n": "30年国债ETF鹏扬",
       "theme": "债券货币",
-      "price": 123.938,
+      "price": 123.9,
       "scale": null,
       "status": "exited",
       "latest": {
@@ -11487,15 +11487,15 @@
           "nt": []
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "511220",
       "n": "城投债ETF海富通",
       "theme": "债券货币",
-      "price": 10.366,
+      "price": 10.36,
       "scale": null,
       "status": "exited",
       "latest": {
@@ -11663,15 +11663,15 @@
           "nt": []
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     },
     {
       "c": "515260",
       "n": "电子ETF华宝",
       "theme": "半导体电子",
-      "price": 0.634,
+      "price": 0.615,
       "scale": null,
       "status": "exited",
       "latest": {
@@ -11795,9 +11795,9 @@
           "nt": []
         }
       ],
-      "priceDate": "2026-12-10",
-      "priceCheckedAt": "2026-12-10T22:30:44.874049+00:00",
-      "priceSource": "research/data-refresh-2026-12-10/etf-quotes.json"
+      "priceDate": "2026-12-11",
+      "priceCheckedAt": "2026-12-11T22:30:23.246729+00:00",
+      "priceSource": "research/data-refresh-2026-12-11/etf-quotes.json"
     }
   ]
 }
