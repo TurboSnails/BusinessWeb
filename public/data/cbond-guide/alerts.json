@@ -4,11 +4,11 @@
     {
       "id": "eastmoney-datacenter",
       "url": "https://datacenter-web.eastmoney.com/api/data",
-      "fetchedAt": "2026-12-11T06:32:37.717Z"
+      "fetchedAt": "2026-12-11T15:45:03.695Z"
     }
   ],
   "asOf": "2026-12-11",
-  "generatedAt": "2026-12-11T06:32:37.755Z",
+  "generatedAt": "2026-12-11T15:45:03.913Z",
   "frequency": "intraday",
   "expectedLagDays": 2,
   "calendar": "cn",
@@ -20,13 +20,13 @@
   "data": {
     "schemaVersion": 1,
     "asOf": "2026-12-11",
-    "generatedAt": "2026-12-11T06:32:37.755Z",
-    "checkedAt": "2026-12-11T06:32:37.717Z",
+    "generatedAt": "2026-12-11T15:45:03.913Z",
+    "checkedAt": "2026-12-11T15:45:03.695Z",
     "source": [
       {
         "id": "eastmoney-datacenter",
         "url": "https://datacenter-web.eastmoney.com/api/data",
-        "fetchedAt": "2026-12-11T06:32:37.717Z"
+        "fetchedAt": "2026-12-11T15:45:03.695Z"
       }
     ],
     "coverage": {
@@ -127,7 +127,15 @@
       },
       "113042": {
         "name": "上银转债",
-        "status": "clear"
+        "kind": "maturity",
+        "noticeDate": "2026-12-12",
+        "recordDate": "2027-01-22",
+        "lastConvertDate": "2027-01-22",
+        "redeemPrice": 112,
+        "officialUrl": "https://www.cninfo.com.cn/new/fulltextSearch?keyWord=%E4%B8%8A%E9%93%B6%E8%BD%AC%E5%80%BA%20%E8%B5%8E%E5%9B%9E",
+        "status": "alert",
+        "lastTradeDate": "2027-01-19",
+        "dateSource": "rule"
       },
       "113051": {
         "name": "节能转债",
