@@ -1,16 +1,16 @@
 {
  "asOf": "2026-12-10",
- "generatedAt": "2026-12-11T02:17:31.945Z",
+ "generatedAt": "2026-12-11T06:13:47.309Z",
  "universeVersion": "2026-11-15",
  "timing": {
   "hs300Bull": false,
   "cybBull": false
  },
  "summary": {
-  "n": 73,
-  "hsHolding": 52,
-  "cybHolding": 47,
-  "missing": 3
+  "n": 76,
+  "hsHolding": 55,
+  "cybHolding": 50,
+  "missing": 0
  },
  "sources": {
   "benchmarks": {
@@ -18,15 +18,15 @@
    "510300": "tencent",
    "510880": "tencent"
   },
-  "tencent": 14,
-  "em": 59,
+  "tencent": 22,
+  "em": 54,
   "adjust": {
    "benchmarks": {
     "159915": "tr",
     "510300": "tr",
     "510880": "tr"
    },
-   "tr": 27,
+   "tr": 30,
    "qfq": 46
   }
  },
@@ -372,7 +372,7 @@
    "name": "港股通互联网ETF富国",
    "close": 0.46,
    "date": "2026-12-10",
-   "src": "em",
+   "src": "tencent",
    "adjust": "qfq",
    "hs": {
     "holding": false,
@@ -396,7 +396,7 @@
    "name": "人工智能ETF易方达",
    "close": 1.389,
    "date": "2026-12-10",
-   "src": "em",
+   "src": "tencent",
    "adjust": "qfq",
    "hs": {
     "holding": true,
@@ -420,7 +420,7 @@
    "name": "金融科技ETF华宝",
    "close": 0.589,
    "date": "2026-12-10",
-   "src": "em",
+   "src": "tencent",
    "adjust": "tr",
    "hs": {
     "holding": true,
@@ -444,7 +444,7 @@
    "name": "软件ETF嘉实",
    "close": 0.638,
    "date": "2026-12-10",
-   "src": "em",
+   "src": "tencent",
    "adjust": "qfq",
    "hs": {
     "holding": true,
@@ -468,7 +468,7 @@
    "name": "养殖ETF国泰",
    "close": 0.544,
    "date": "2026-12-10",
-   "src": "em",
+   "src": "tencent",
    "adjust": "qfq",
    "hs": {
     "holding": false,
@@ -492,7 +492,7 @@
    "name": "游戏ETF华夏",
    "close": 0.924,
    "date": "2026-12-10",
-   "src": "em",
+   "src": "tencent",
    "adjust": "qfq",
    "hs": {
     "holding": false,
@@ -516,7 +516,7 @@
    "name": "化工ETF鹏华",
    "close": 0.655,
    "date": "2026-12-10",
-   "src": "em",
+   "src": "tencent",
    "adjust": "qfq",
    "hs": {
     "holding": true,
@@ -540,7 +540,7 @@
    "name": "医疗器械ETF永赢",
    "close": 0.432,
    "date": "2026-12-10",
-   "src": "em",
+   "src": "tencent",
    "adjust": "qfq",
    "hs": {
     "holding": false,
@@ -878,6 +878,78 @@
    "date": "2026-12-10",
    "src": "em",
    "adjust": "qfq",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
+  },
+  {
+   "code": "512670",
+   "name": "国防ETF鹏华",
+   "close": 0.65,
+   "date": "2026-12-10",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-11-30",
+     "side": "buy"
+    }
+   }
+  },
+  {
+   "code": "512690",
+   "name": "酒ETF鹏华",
+   "close": 0.485,
+   "date": "2026-12-10",
+   "src": "em",
+   "adjust": "tr",
+   "hs": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-03",
+     "side": "buy"
+    }
+   },
+   "cyb": {
+    "holding": true,
+    "pending": null,
+    "lastSignal": {
+     "date": "2026-12-03",
+     "side": "buy"
+    }
+   }
+  },
+  {
+   "code": "512720",
+   "name": "计算机ETF国泰",
+   "close": 1.022,
+   "date": "2026-12-10",
+   "src": "em",
+   "adjust": "tr",
    "hs": {
     "holding": true,
     "pending": null,
@@ -1784,19 +1856,6 @@
    }
   }
  ],
- "missing": [
-  {
-   "code": "512670",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
-  },
-  {
-   "code": "512690",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
-  },
-  {
-   "code": "512720",
-   "error": "em: push2his.eastmoney.com fetch failed | 33.push2his.eastmoney.; tencent: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
-  }
- ],
+ "missing": [],
  "note": "影子运行存档：用于事后检验规则，不是买卖指令。"
 }

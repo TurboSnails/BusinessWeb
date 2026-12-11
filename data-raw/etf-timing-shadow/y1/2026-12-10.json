@@ -18,6 +18,11 @@
    "at": "2026-12-11T02:17:31.985Z",
    "runAsOf": "2026-12-10",
    "added": 73
+  },
+  {
+   "at": "2026-12-11T06:13:47.315Z",
+   "runAsOf": "2026-12-10",
+   "added": 3
   }
  ],
  "items": [
@@ -884,6 +889,78 @@
    "name": "军工ETF国泰",
    "src": "em",
    "run": 0
+  },
+  {
+   "code": "512670",
+   "prevDate": "2026-12-09",
+   "prevClose": 0.65,
+   "open": 0.653,
+   "close": 0.65,
+   "y1": {
+    "heldPrev": false,
+    "held": false,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1
+   },
+   "hold": 1,
+   "name": "国防ETF鹏华",
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "512690",
+   "prevDate": "2026-12-09",
+   "prevClose": 0.472,
+   "open": 0.47,
+   "close": 0.485,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1.0275423729
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0275423729
+   },
+   "hold": 1.0275423729,
+   "name": "酒ETF鹏华",
+   "src": "em",
+   "run": 1
+  },
+  {
+   "code": "512720",
+   "prevDate": "2026-12-09",
+   "prevClose": 1.018,
+   "open": 1.021,
+   "close": 1.022,
+   "y1": {
+    "heldPrev": true,
+    "held": true,
+    "fill": null,
+    "fillReason": null,
+    "signal": null,
+    "r": 1.0039292731
+   },
+   "l": {
+    "held": true,
+    "signal": null,
+    "r": 1.0039292731
+   },
+   "hold": 1.0039292731,
+   "name": "计算机ETF国泰",
+   "src": "em",
+   "run": 1
   },
   {
    "code": "512760",
@@ -1774,13 +1851,9 @@
    "run": 0
   }
  ],
- "missing": [
-  "512670",
-  "512690",
-  "512720"
- ],
+ "missing": [],
  "lCheck": {
-  "compared": 73,
+  "compared": 76,
   "mismatched": [],
   "snapshot": true
  },
