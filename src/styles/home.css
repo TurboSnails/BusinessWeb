@@ -1,12 +1,13 @@
 /* 首页「作者手记」：像作者写给读者的一页信。纸书茶室色板；样式限定在首页内。 */
 .home {
   --home-rule: var(--border-subtle);
+  --home-paper: #fffaf0;
   --home-cover: var(--accent-ink);
   --home-cover-ink: var(--bg-primary);
   --home-cover-muted: #d4dfd3;
   --home-cover-rule: #8a9e8c;
   --home-book-shadow: 10px 18px 32px rgba(58, 58, 52, 0.14);
-  padding-top: 8px;
+  padding-top: 16px;
 }
 
 .home ::selection {
@@ -21,42 +22,87 @@
 
 /* ---------- 开头：日期、问好、一句话 ---------- */
 .home-letter {
-  padding: 40px 0 8px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 0 40px;
+  min-height: 360px;
+  padding: 52px 56px 48px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px 18px 18px 2px;
+  background:
+    linear-gradient(90deg, transparent 0, transparent 211px, var(--border-subtle) 211px, var(--border-subtle) 212px, transparent 212px),
+    linear-gradient(135deg, rgba(201, 121, 79, 0.055), transparent 42%),
+    var(--home-paper);
+  box-shadow: 8px 12px 0 rgba(91, 123, 101, 0.055);
 }
 
 .home-letter__date {
-  margin: 0 0 12px;
+  align-self: start;
+  margin: 4px 0 0;
   color: var(--warm-ink);
   font-family: var(--font-hand);
-  font-size: 1.0625rem;
-  letter-spacing: 0.04em;
+  font-size: 0.9375rem;
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+}
+
+.home-letter__body {
+  min-width: 0;
 }
 
 .home .home-letter__hello {
   margin: 0;
   color: var(--text-primary);
   font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 5vw, 3rem);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
   font-weight: 600;
   letter-spacing: 0.02em;
   line-height: 1.2;
 }
 
 .home-letter__line {
-  max-width: 38em;
-  margin: 12px 0 0;
+  max-width: 34em;
+  margin: 16px 0 0;
   color: var(--text-primary);
   font-family: var(--font-serif);
-  font-size: 1.1875rem;
+  font-size: clamp(1.125rem, 2vw, 1.3rem);
   line-height: 1.7;
 }
 
 .home-letter__intro {
-  max-width: 38em;
-  margin: 8px 0 0;
+  max-width: 42em;
+  margin: 12px 0 0;
   color: var(--text-secondary);
   font-size: 1rem;
   line-height: 1.8;
+}
+
+.home-letter__continue {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--text-tertiary);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.home-letter__continue span {
+  color: var(--accent-warm);
+  font-size: 1rem;
+  transition: transform var(--dur-1) var(--ease-out);
+}
+
+.home-letter__continue:hover {
+  color: var(--accent-ink);
+}
+
+.home-letter__continue:hover span {
+  transform: translateY(3px);
 }
 
 .home .home-orient__start {
@@ -126,6 +172,7 @@
 
 .home-h2,
 .home h2.home-h2 {
+  scroll-margin-top: 88px;
   margin: 0;
   color: var(--text-primary);
   font-family: var(--font-serif);
@@ -177,9 +224,28 @@
 
 /* 规则 + 研究：宽屏两栏，像摊开的两页 */
 .home-journal {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 56px;
+  gap: 0 64px;
+  margin-top: 56px;
+  padding: 8px 0 16px;
+  border-top: 1px solid var(--home-rule);
+  border-bottom: 1px solid var(--home-rule);
+}
+
+.home-journal::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 50%;
+  width: 1px;
+  background: var(--home-rule);
+}
+
+.home-journal > .home-block {
+  margin-top: 24px;
 }
 
 /* ---------- 这个月，规则这样说 ---------- */
@@ -283,8 +349,8 @@
 /* ---------- 常用工具：紧凑的一组入口 ---------- */
 .home-tools {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -294,25 +360,28 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  min-height: 56px;
-  padding: 8px 12px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
+  min-height: 68px;
+  padding: 10px 2px;
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
+  background: transparent;
   color: var(--text-primary);
   text-decoration: none;
-  transition: border-color var(--dur-1) ease, transform var(--dur-1) var(--ease-out), box-shadow var(--dur-1) ease;
+  transition: color var(--dur-1) ease, padding var(--dur-1) var(--ease-out);
 }
 
 .home-tool:hover {
-  border-color: var(--accent);
-  box-shadow: 0 4px 14px rgba(58, 58, 52, 0.06);
-  transform: translateY(-1px);
+  padding-left: 8px;
+  color: var(--accent-ink);
 }
 
 .home-tool:active {
-  transform: translateY(0);
-  box-shadow: none;
+  padding-left: 4px;
+}
+
+.home-tools > li:nth-last-child(-n + 2) .home-tool {
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .home-tool__icon {
@@ -321,8 +390,8 @@
   place-items: center;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
-  background: var(--accent-soft);
+  border-radius: 50%;
+  background: transparent;
   color: var(--accent-ink);
 }
 
@@ -450,11 +519,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 32px;
-  margin-top: 56px;
-  padding: 32px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--bg-card);
+  margin-top: 64px;
+  padding: 36px 8px;
+  border-top: 1px solid var(--text-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  background: transparent;
+}
+
+.home-book-band__copy {
+  max-width: 620px;
+  min-width: 0;
 }
 
 .home-book-band__kicker {
@@ -584,15 +658,28 @@
   letter-spacing: 0.08em;
 }
 
-/* ---------- 三个栏目 ---------- */
+/* ---------- 页尾：路上所写与三个栏目 ---------- */
+.home-closing {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 64px;
+  margin-top: 64px;
+}
+
+.home-closing > .home-block,
+.home-closing > .home-columns {
+  min-width: 0;
+  margin-top: 0;
+}
+
 .home-columns {
   margin-top: 56px;
 }
 
 .home-columns__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   margin-top: 16px;
 }
 
@@ -600,10 +687,19 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-top: 16px;
-  border-top: 2px solid var(--text-primary);
+  min-height: 112px;
+  padding: 16px 2px;
+  border-top: 1px solid var(--border-subtle);
   color: var(--text-primary);
   text-decoration: none;
+}
+
+.home-columns__grid > .home-column:first-child {
+  border-top-color: var(--text-primary);
+}
+
+.home-columns__grid > .home-column:last-child {
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .home-column__heading {
@@ -644,7 +740,29 @@
 /* ---------- 窄屏 ---------- */
 @media (max-width: 767px) {
   .home-letter {
-    padding-top: 20px;
+    display: block;
+    min-height: 0;
+    margin-inline: -16px;
+    padding: 30px 20px 28px;
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+    background:
+      linear-gradient(135deg, rgba(201, 121, 79, 0.055), transparent 48%),
+      var(--home-paper);
+    box-shadow: none;
+  }
+
+  .home-letter__date {
+    margin-bottom: 10px;
+  }
+
+  .home .home-letter__hello {
+    font-size: clamp(2.25rem, 12vw, 3rem);
+  }
+
+  .home-letter__continue {
+    display: none;
   }
 
   .home-journal,
@@ -653,31 +771,55 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .home-journal {
+    gap: 0;
+    margin-top: 40px;
+    padding-bottom: 8px;
+  }
+
+  .home-journal::after {
+    display: none;
+  }
+
+  .home-journal > .home-block + .home-block {
+    margin-top: 40px;
+  }
+
   .home-block {
     margin-top: 40px;
   }
 
   .home-tools {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-tools > li:nth-last-child(-n + 2) .home-tool {
+    border-bottom: 0;
+  }
+
+  .home-tools > li:last-child .home-tool {
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .home .home-tool {
-    align-items: flex-start;
+    align-items: center;
   }
 
   .home-book-band {
     flex-direction: column-reverse;
     align-items: flex-start;
-    padding: 24px 20px;
+    margin-top: 48px;
+    padding: 28px 0;
   }
 
   .home .home-book {
     width: 112px;
   }
 
-  .home-columns__grid {
+  .home-closing {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 48px;
+    margin-top: 48px;
   }
 
   .home .home-study {

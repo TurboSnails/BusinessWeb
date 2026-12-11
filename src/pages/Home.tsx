@@ -202,22 +202,28 @@ export default function Home(): JSX.Element {
     <Page className="home">
       <header className="home-letter">
         <p className="home-letter__date">{cnDate(now)} · {termLabel(solarTerm(now))}</p>
-        <h1 className="home-letter__hello">{hi.hello}</h1>
-        <p className="home-letter__line">{hi.line}</p>
-        <p className="home-letter__intro">
-          这里是我用规则做投资的笔记本：不盯盘，不预测，研究写在明处，结论好坏都留着。
-          {!hasPlan && (
-            <Link to="/invest/start" className="home-orient__start">
-              第一次来？从这里开始
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          )}
-        </p>
-        <button type="button" className="home-jump" aria-label="搜索全站" onClick={palette.open}>
-          <Search size={18} aria-hidden="true" />
-          <span className="home-jump__text">想找什么？页面、文章、正文和公司都能搜</span>
-          <kbd className="home-jump__kbd">{SHORTCUT.keys}</kbd>
-        </button>
+        <div className="home-letter__body">
+          <h1 className="home-letter__hello">{hi.hello}</h1>
+          <p className="home-letter__line">{hi.line}</p>
+          <p className="home-letter__intro">
+            这里是我用规则做投资的笔记本：不盯盘，不预测，研究写在明处，结论好坏都留着。
+            {!hasPlan && (
+              <Link to="/invest/start" className="home-orient__start">
+                第一次来？从这里开始
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            )}
+          </p>
+          <button type="button" className="home-jump" aria-label="搜索全站" onClick={palette.open}>
+            <Search size={18} aria-hidden="true" />
+            <span className="home-jump__text">想找什么？页面、文章、正文和公司都能搜</span>
+            <kbd className="home-jump__kbd">{SHORTCUT.keys}</kbd>
+          </button>
+        </div>
+        <a className="home-letter__continue" href="#home-rules-title">
+          看本月规则
+          <span aria-hidden="true">↓</span>
+        </a>
       </header>
 
       {hasPlan && (
@@ -318,22 +324,24 @@ export default function Home(): JSX.Element {
         </Link>
       </section>
 
-      <RecentPosts />
+      <div className="home-closing">
+        <RecentPosts />
 
-      <section className="home-columns" aria-labelledby="home-columns-title">
-        <h2 id="home-columns-title" className="home-h2">三个栏目</h2>
-        <div className="home-columns__grid">
-          {COLUMNS.map(c => (
-            <Link key={c.to} to={c.to} className="home-column">
-              <span className="home-column__heading">
-                <span className="home-column__title">{c.title}</span>
-                <ArrowRight size={20} aria-hidden="true" />
-              </span>
-              <span className="home-column__desc">{c.desc}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+        <section className="home-columns" aria-labelledby="home-columns-title">
+          <h2 id="home-columns-title" className="home-h2">三个栏目</h2>
+          <div className="home-columns__grid">
+            {COLUMNS.map(c => (
+              <Link key={c.to} to={c.to} className="home-column">
+                <span className="home-column__heading">
+                  <span className="home-column__title">{c.title}</span>
+                  <ArrowRight size={20} aria-hidden="true" />
+                </span>
+                <span className="home-column__desc">{c.desc}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
 
       <Signature>{mmdd(today)}</Signature>
     </Page>
