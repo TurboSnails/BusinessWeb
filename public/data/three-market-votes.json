@@ -33,7 +33,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-11T11:40:52.707Z",
+  "generatedAt": "2026-12-11T22:47:43.961Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "cn",
@@ -118,13 +118,13 @@
             "percentile": null
           },
           "price": {
-            "value": 22227.41,
-            "date": "2026-12-11",
+            "value": 22424.43,
+            "date": "2026-12-10",
             "source": "index-history.json indexes.hsi.daily → lastByMonth（不用 hsi.monthly，见 CLARIFY-2 / TODO parseMonthly）"
           },
           "rate": {
-            "value": 3.645,
-            "date": "2026-12-10",
+            "value": 3.67952,
+            "date": "2026-12-11",
             "source": "HKMA daily-figures-interbank-liquidity hibor_fixing_1m → 月末最后营业日（不用月度公报，避免发布滞后）"
           },
           "ratePrev3": {
