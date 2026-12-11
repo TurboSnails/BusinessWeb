@@ -1,0 +1,98 @@
+{
+ "ths_code": "36:159876",
+ "fetched_at": "2026-12-11T15:44:23+08:00",
+ "periods": [
+  {
+   "start_day": "2026-11-27",
+   "end_day": "2026-12-10",
+   "period_rise": 9.51,
+   "period_change": 0.064,
+   "main_amount_in": 8911187,
+   "duration": 10,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-07-21",
+   "end_day": "2026-08-11",
+   "period_rise": 18.29,
+   "period_change": 0.154,
+   "main_amount_in": -52673993,
+   "duration": 16,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-08-11"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-06-11",
+   "end_day": "2026-06-22",
+   "period_rise": 17.0,
+   "period_change": 0.161,
+   "main_amount_in": 13679471,
+   "duration": 7,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-04-29",
+   "end_day": "2026-05-12",
+   "period_rise": 7.71,
+   "period_change": 0.082,
+   "main_amount_in": 7158400,
+   "duration": 7,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-05-12"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-03-25",
+   "end_day": "2026-04-22",
+   "period_rise": 15.93,
+   "period_change": 0.156,
+   "main_amount_in": 99230653,
+   "duration": 20,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-04-02"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2026-02-10",
+   "end_day": "2026-03-02",
+   "period_rise": 14.01,
+   "period_change": 0.159,
+   "main_amount_in": 23018226,
+   "duration": 9,
+   "has_step_signal": true,
+   "step_signal_count": 1,
+   "step_signal_dates": [
+    "2026-02-13"
+   ],
+   "up_down_flag": null
+  },
+  {
+   "start_day": "2025-12-17",
+   "end_day": "2026-01-29",
+   "period_rise": 51.58,
+   "period_change": 0.457,
+   "main_amount_in": -231886391,
+   "duration": 30,
+   "has_step_signal": false,
+   "step_signal_count": 0,
+   "step_signal_dates": [],
+   "up_down_flag": null
+  }
+ ]
+}
