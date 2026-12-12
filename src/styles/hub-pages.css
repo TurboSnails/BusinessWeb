@@ -76,10 +76,11 @@
 .hub-cover .hand-note a { text-decoration-color: currentColor; }
 
 .invest-hub .invest-tasks {
+  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1px;
-  margin-bottom: 24px;
+  margin: 24px 0 0;
   padding: 1px;
   background: var(--hub-rule);
   border: 0;
@@ -91,7 +92,7 @@
 }
 .invest-hub .invest-tasks a:hover { background: var(--accent-soft); }
 
-@media (max-width: 700px) {
+@media (max-width: 767px) {
   .hub-page .page-head.hub-cover { display: block; padding: 24px 20px; }
   .hub-page .hub-cover .hand-note {
     margin: 18px 0 0;

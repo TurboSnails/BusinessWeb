@@ -162,13 +162,13 @@ export default function InvestHub(): JSX.Element {
         <Note>
           <p>我自己每个月只打开<Link to="/invest/my-rules">我的策略</Link>那一页，照四条规则做一次。下面其余的是研究、工具和我边看边记的东西，不用急着看完。</p>
         </Note>
-      </header>
         <nav className="hub-jump-nav invest-tasks" aria-label="常用投资任务">
           <Link to="/invest/strategy">今天做什么</Link>
           <Link to="/research-notes">查一家公司</Link>
           <Link to="/candidates">复查我的候选{mine > 0 ? `（本机 ${mine} 家）` : ''}</Link>
           <Link to="/invest/start">第一次来？从这里开始 →</Link>
         </nav>
+      </header>
 
       {/* 规则：书放在五件事之前 */}
       <section className="inv-rules inv-rules--single" aria-labelledby="invest-rules-title">
