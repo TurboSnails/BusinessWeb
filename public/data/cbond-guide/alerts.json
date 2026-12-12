@@ -4,11 +4,11 @@
     {
       "id": "eastmoney-datacenter",
       "url": "https://datacenter-web.eastmoney.com/api/data",
-      "fetchedAt": "2026-12-12T01:52:49.840Z"
+      "fetchedAt": "2026-12-12T06:29:54.895Z"
     }
   ],
   "asOf": "2026-12-12",
-  "generatedAt": "2026-12-12T01:52:49.889Z",
+  "generatedAt": "2026-12-12T06:29:54.926Z",
   "frequency": "intraday",
   "expectedLagDays": 2,
   "calendar": "cn",
@@ -20,13 +20,13 @@
   "data": {
     "schemaVersion": 1,
     "asOf": "2026-12-12",
-    "generatedAt": "2026-12-12T01:52:49.889Z",
-    "checkedAt": "2026-12-12T01:52:49.840Z",
+    "generatedAt": "2026-12-12T06:29:54.926Z",
+    "checkedAt": "2026-12-12T06:29:54.895Z",
     "source": [
       {
         "id": "eastmoney-datacenter",
         "url": "https://datacenter-web.eastmoney.com/api/data",
-        "fetchedAt": "2026-12-12T01:52:49.840Z"
+        "fetchedAt": "2026-12-12T06:29:54.895Z"
       }
     ],
     "coverage": {
