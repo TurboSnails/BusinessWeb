@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
-  buildPayload, normalizeEvent, normalizeMarket, pickMovers, primaryPrice,
+  buildPayload, normalizeEvent, normalizeMarket, primaryPrice,
 } from './polymarket.mjs'
 
 const binaryMarket = {

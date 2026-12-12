@@ -102,18 +102,13 @@
 }
 .pm-bar__label { color: var(--pm-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pm-bar__track {
+  width: 100%;
   height: 0.55rem;
-  background: var(--pm-chip);
   border-radius: 999px;
   overflow: hidden;
+  background: var(--pm-chip);
 }
-.pm-bar__fill {
-  display: block;
-  height: 100%;
-  background: linear-gradient(90deg, #3d5a80, #1b3a5a);
-  border-radius: inherit;
-  min-width: 2px;
-}
+.pm-bar__fill { fill: #3d5a80; }
 .pm-bar__val { font-variant-numeric: tabular-nums; color: var(--pm-muted); white-space: nowrap; }
 .pm-bar__val b { color: var(--pm-ink); font-weight: 650; margin-right: 0.35rem; }
 

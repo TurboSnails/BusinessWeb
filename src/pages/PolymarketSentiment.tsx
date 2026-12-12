@@ -67,9 +67,9 @@ function EventCard({ ev }: { ev: PolyEvent }): JSX.Element {
             return (
               <div key={m.id} className="pm-bar" role="listitem">
                 <span className="pm-bar__label" title={m.question}>{m.label || m.groupItemTitle || m.question}</span>
-                <span className="pm-bar__track" aria-hidden="true">
-                  <span className="pm-bar__fill" style={{ width: `${Math.max(1, Math.min(100, p * 100))}%` }} />
-                </span>
+                <svg className="pm-bar__track" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">
+                  <rect className="pm-bar__fill" x="0" y="0" width={Math.max(1, Math.min(100, p * 100))} height="8" rx="4" />
+                </svg>
                 <span className="pm-bar__val">
                   <b>{pct(m.price)}</b>
                   <span className={`pm-tone-${tone}`}>{signedPctPts(m.change1d)}</span>
