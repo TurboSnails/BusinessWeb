@@ -28,7 +28,7 @@
     }
   ],
   "asOf": "2026-11-30",
-  "generatedAt": "2026-12-11T11:40:52.639Z",
+  "generatedAt": "2026-12-12T11:56:11.620Z",
   "frequency": "monthly",
   "expectedLagDays": 45,
   "calendar": "days",
@@ -46,13 +46,13 @@
     "H": true,
     "values": {
       "baaChange": null,
-      "volTrend": 0.1921,
-      "nearHigh": 0.9168,
+      "volTrend": 0.205,
+      "nearHigh": 0.9193,
       "highsLatest": 24.5,
       "highsMax12": 61.2,
       "defRel3m": 0.0523,
-      "spx6m": -0.0604,
-      "spx2m": -0.0704
+      "spx6m": -0.0578,
+      "spx2m": -0.0678
     },
     "cracks": {
       "C1": null,
@@ -78,13 +78,13 @@
     "trendCap": {
       "below": true,
       "triggerPrice": 7383.66,
-      "monthAvg": 7286.6,
+      "monthAvg": 7262.1,
       "c2Tier": "lean-defense"
     },
     "panicValueTrend": {
       "panic": {
         "baaChange": null,
-        "volTrend": 0.1921,
+        "volTrend": 0.205,
         "hit": null
       },
       "valuation": {
@@ -95,9 +95,9 @@
       },
       "trend": {
         "below": true,
-        "monthAvg": 7286.6,
-        "ma10": 7373.96,
-        "close": 7046.57
+        "monthAvg": 7262.1,
+        "ma10": 7371.51,
+        "close": 7066.17
       },
       "macroTier": "lean-offense",
       "missing": [
