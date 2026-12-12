@@ -26,6 +26,9 @@
 .kb-offline-icon { width: 66px; height: 66px; display: grid; place-items: center; margin: 0 auto 24px; background: #57794c0d; border: 1px solid #57794c1a; border-radius: 50%; color: var(--accent, #42694f); }
 .kb-offline h2 { font-family: var(--font-serif, serif); font-size: 26px; font-weight: 600; margin: 12px 0; }
 .kb-offline > p { font-size: 13px; line-height: 1.9; color: var(--text-secondary, #6e7b70); }
+.kb-unlock { max-width: 920px; margin: 0 auto; padding: 56px clamp(24px, 7vw, 88px) 48px; border-radius: 2px 14px 14px 2px; box-shadow: 8px 10px 0 #57794c0b; }
+.kb-unlock h1 { margin-top: 14px; font-size: clamp(2rem, 4vw, 2.65rem); }
+.kb-unlock > p { max-width: 34em; margin-right: auto; margin-left: auto; }
 .kb-command { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 18px; width: fit-content; margin: 26px auto; padding: 14px 20px; border-radius: 8px; background: var(--bg-secondary, #f4f5ef); border: 1px solid var(--border-subtle, #dfe6dc); }
 .kb-command code { font-size: 14px; }
 .kb-command span { font-size: 10px; color: var(--text-secondary, #6e7b70); }
@@ -236,4 +239,4 @@
 .kb-garden-pappus { opacity:.75; transition:opacity .3s ease; }
 @media(max-width:800px) { .kb-garden-layout { grid-template-columns:1fr; } .kb-garden-list { border-left:0; border-top:1px solid #8883; max-height:350px; } .kb-garden-head { align-items:flex-start; } .kb-garden h2 { font-size:23px; } .kb-garden-canvas { min-height:350px; } }
 
-.kb-cloud-login{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:28px auto;text-align:left}.kb-cloud-login input{padding:14px;border:1px solid var(--border-color,#ddd);border-radius:10px;background:transparent;color:inherit}.kb-cloud-session{display:flex;justify-content:flex-end;gap:18px;padding:12px 32px;color:var(--text-secondary);font-size:13px}.kb-cloud-session button{color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer}
+.kb-cloud-login{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:28px auto;text-align:left}.kb-cloud-login input{padding:14px;border:1px solid var(--border-color,#ddd);border-radius:7px;background:var(--bg-card,#fff);color:inherit}.kb-cloud-session{display:flex;justify-content:flex-end;gap:18px;padding:12px 32px;color:var(--text-secondary);font-size:13px}.kb-cloud-session button{color:inherit;text-decoration:underline;background:none;border:0;cursor:pointer}

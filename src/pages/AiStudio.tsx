@@ -13,6 +13,7 @@ export default function AiStudio(): JSX.Element {
   return (
     <Page className="hub-page lab-page lab-hub">
       <header className="page-head">
+        <p className="hub-eyebrow">AI LAB · 公开实验</p>
         <h1>AI实验室</h1>
         <p>一个程序员为自由生活准备的第二曲线：开发、工具、内容和小生意，每个方向都当成一次公开实验。</p>
         <p className="lab-stats">作品 {stats.works} · 进行中 {stats.running} · 已停止 {stats.stopped}</p>
@@ -20,6 +21,16 @@ export default function AiStudio(): JSX.Element {
           <p>这里的东西都是边学边做的。停掉的我也留着，写明为什么停，失败也算一条记录。</p>
         </Note>
       </header>
+
+      <nav className="hub-jump-nav" aria-label="AI实验室页内目录">
+        <a href="#lab-ask">试问 AI</a>
+        <a href="#lab-skills">Skills</a>
+        <a href="#lab-principle">商业原理</a>
+        <a href="#lab-works">作品</a>
+        <a href="#lab-learning">学习计划</a>
+        <a href="#lab-directions">推荐方向</a>
+        <a href="#lab-rules">实验规则</a>
+      </nav>
 
       <AskLab />
 
@@ -41,14 +52,6 @@ export default function AiStudio(): JSX.Element {
         </article>
       </section>
 
-
-      <nav className="hub-jump-nav" aria-label="AI实验室页内目录">
-        <a href="#lab-principle">商业原理</a>
-        <a href="#lab-works">作品</a>
-        <a href="#lab-learning">学习计划</a>
-        <a href="#lab-directions">推荐方向</a>
-        <a href="#lab-rules">实验规则</a>
-      </nav>
 
       <section id="lab-principle" className="lab-section lab-principle" aria-labelledby="lab-principle-title">
         <h2 id="lab-principle-title">商业原理</h2>

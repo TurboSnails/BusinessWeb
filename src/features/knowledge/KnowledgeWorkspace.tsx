@@ -218,7 +218,7 @@ export default function KnowledgeWorkspace(props: { api?: KnowledgeApi; initialT
     finally { setBusy(false) }
   }
   if (probing) return null
-  if (!unlocked) return <Page className="kb-page"><section className="kb-offline">
+  if (!unlocked) return <Page className="kb-page"><section className="kb-offline kb-unlock">
     <span className="kb-eyebrow">YOUR PRIVATE LIBRARY</span><h1>解锁知识图谱</h1><p>输入资料库访问码，查看真实笔记与蒲公英网络。</p>
     <form onSubmit={e => void unlock(e)} className="kb-cloud-login"><label htmlFor="knowledge-token">资料库访问码</label><input id="knowledge-token" type="password" autoComplete="off" value={token} onChange={e => setToken(e.target.value)} required /><button className="kb-primary" disabled={busy}>{busy ? '正在连接…' : '解锁资料库'}</button></form>
     {error && <p className="kb-alert" role="alert">{error}</p>}<p className="kb-muted">访问码只保留在当前浏览器会话。原始 Markdown 保存在你的本机。</p>{['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname) && <button onClick={() => { preferCloudOnLocal(false); window.location.reload() }}>切回本地 Vault</button>}

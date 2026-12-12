@@ -22,14 +22,14 @@
 }
 
 .hub-page .page-head {
-  margin: 8px 0 40px;
-  padding: 16px 0 32px;
+  margin: 8px 0 28px;
+  padding: 12px 0 24px;
 }
 
 .hub-page .page-head h1 {
-  margin-bottom: 20px;
+  margin: 8px 0 12px;
   font-size: clamp(2rem, 3.5vw, 3rem);
-  line-height: 1.4;
+  line-height: 1.25;
 }
 
 .hub-page .page-head > p {
@@ -37,6 +37,17 @@
   font-size: 1.0625rem;
   line-height: 1.85;
   text-wrap: pretty;
+}
+
+.hub-page .page-head > .hub-eyebrow {
+  margin: 0;
+  color: var(--accent-ink);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
 }
 
 .hub-page .hub-card__desc,
@@ -182,6 +193,10 @@
   border-bottom: 1px solid var(--hub-rule);
 }
 
+.page-head .hub-jump-nav {
+  margin-top: 24px;
+}
+
 .hub-jump-nav a {
   display: inline-flex;
   align-items: center;
@@ -197,7 +212,7 @@
 }
 
 .lab-hub .lab-section {
-  margin-top: 48px;
+  margin-top: 40px;
   padding-top: 32px;
   border-top: 1px solid var(--hub-rule);
 }
@@ -684,7 +699,7 @@
   }
 
   .hub-page .page-head h1 {
-    margin-bottom: 16px;
+    margin: 8px 0 12px;
   }
 
   .hub-page .page-head > p {
@@ -847,7 +862,9 @@
 }
 
 .invest-hub .inv-group {
-  margin: 0 0 var(--space-7);
+  margin: 0 0 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hub-rule);
 }
 
 .inv-group__head {
@@ -887,7 +904,7 @@
   min-height: 72px;
   padding: 14px;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: 8px;
   background: var(--bg-card);
   color: var(--text-primary);
   text-decoration: none;
@@ -1095,7 +1112,7 @@
   flex-direction: column;
   height: 100%;
   border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
-  border-radius: var(--radius-md);
+  border-radius: 8px;
   background: var(--bg-card);
   transition: border-color 0.15s ease;
 }
@@ -1148,7 +1165,7 @@
   gap: var(--space-3);
   padding: var(--space-4);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: 8px;
   background: var(--bg-card);
   color: var(--text-primary);
   text-decoration: none;

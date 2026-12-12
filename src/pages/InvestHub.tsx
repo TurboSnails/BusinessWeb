@@ -157,6 +157,7 @@ export default function InvestHub(): JSX.Element {
   return (
     <Page className="hub-page invest-hub">
       <header className="page-head">
+        <p className="hub-eyebrow">INVESTMENT · 研究与规则</p>
         <h1>投资</h1>
         <p>按五件事用：管好我的组合，到检查日看今天做什么，研究一家公司，把候选写成决策，再用估值工具核对价格。</p>
         <nav className="hub-jump-nav" aria-label="常用投资任务">
