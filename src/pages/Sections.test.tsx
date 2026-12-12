@@ -37,7 +37,7 @@ describe('InvestHub', () => {
     wrap(<InvestHub />)
     const today = screen.getByRole('region', { name: '今天做什么' })
     const tabs = within(today).getByRole('list', { name: '综合策略的页签' })
-    expect(within(tabs).getAllByRole('link').map(a => a.textContent)).toEqual(['综合策略', '观察盘', '宏观攻守', '市场雷达', '宏观温度', '全球行情', '宏观大师'])
+    expect(within(tabs).getAllByRole('link').map(a => a.textContent)).toEqual(['综合策略', '观察盘', '宏观攻守', '市场雷达', '宏观温度', '预测市场', '全球行情', '宏观大师'])
     const fold = today.querySelector('details')!
     expect(fold.open).toBe(false)
     expect(fold.querySelector('summary')?.textContent).toMatch(/盘面细节.*先别开/)

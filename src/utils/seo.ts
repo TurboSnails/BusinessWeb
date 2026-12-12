@@ -40,6 +40,7 @@ const EXACT: Record<string, RouteSeo> = {
   '/invest/strategy': { title: '综合策略｜宏观攻守 + 市场雷达，仓位怎么定', description: '把宏观攻守和市场雷达合在一起看：仓位按宏观档位定，雷达冷热决定这一格怎么做；默认不借钱，× 1.3 配置只作对照；含九格历史表现与融合检验。不构成买卖建议。' },
   '/invest/top-masters': { title: '六位顶级投资人怎么看周期｜业绩、方法与当前读数', description: '德鲁肯米勒、索罗斯、邓普顿、都铎·琼斯、达利欧、马克斯六位：公开业绩与来源、周期框架、按其方法的当前判断，以及股票投资者能学什么；不构成买卖建议。' },
   '/invest/macro-masters': { title: '宏观大师怎么看周期｜当前位置与九位的方法', description: '汇总当前周期阶段与短线偏攻或偏守的证据，并对照九位宏观投资人的思路、指标与可靠性；均为本站口径，不构成买卖建议。' },
+  '/invest/polymarket': { title: '预测市场｜Polymarket 宏观与股市隐含概率', description: 'Polymarket 利率、衰退、通胀、标普与 AI 泡沫等合约的隐含概率与日周月变动，对照趋势情绪与环境；不构成买卖建议。', noindex: true },
   '/invest/macro-posture': { title: '宏观攻守｜现在该进攻还是防守', description: '参考九位宏观投资人公开方法提炼的美股综合攻守指标：五档仓位与置信度、距离改判、外圈分级指标，以及 1973 年以来的公开回测。' },
   '/invest/index-valuation': { title: '指数估值｜历史分位与股债息差', description: '美股、A 股、港股主要指数的价格与市盈率历史分位、估值热力图，以及沪深300与标普500的股债息差。分位高说明相对过去偏贵，不是卖出信号。' },
   '/ai/ai-skills': { title: 'AI Skills 工具库｜AI实验室', description: '可下载的 AI Skills：Orca 开发团队、投资分析、视频创作与小说写作，含安装方法和提示词示例。' },

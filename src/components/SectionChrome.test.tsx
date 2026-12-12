@@ -78,7 +78,7 @@ describe('SectionChrome', () => {
   it('今天做什么：观察盘与宏观攻守等都是综合策略的页签，第一个是综合策略', () => {
     renderAt('/invest/macro-posture')
     const links = within(screen.getByRole('navigation', { name: '页签' })).getAllByRole('link')
-    expect(links.map(a => a.getAttribute('href'))).toEqual(['/invest/strategy', '/watch', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/invest/macro-masters'])
+    expect(links.map(a => a.getAttribute('href'))).toEqual(['/invest/strategy', '/watch', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/invest/polymarket', '/pulse', '/invest/macro-masters'])
   })
 
   it('盘面细节页列今天做什么的入口，可以回到综合策略', () => {

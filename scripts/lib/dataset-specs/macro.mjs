@@ -244,6 +244,28 @@ const stressSignalSpec = {
   }),
 }
 
+/** Polymarket 预测市场情绪（scripts/polymarket-sentiment.mjs）；概率是 0–1 小数 */
+const polymarketSentimentSpec = {
+  shape: 'inline', schemaVersion: 1, frequency: 'intraday', calendar: 'days', expectedLagDays: 2,
+  currency: 'USD', indent: 2,
+  units: {
+    'groups[].events[].price': 'ratio（Yes 隐含概率 0–1）',
+    'groups[].events[].change1d|change1w|change1m': 'ratio（概率点变化）',
+    'groups[].events[].volume|volume24hr|liquidity': 'USD',
+    'movers[].price|change1d': 'ratio',
+  },
+  derive(body) {
+    const fetchedAt = typeof body?.fetchedAt === 'string' ? body.fetchedAt : null
+    const missing = Array.isArray(body?.missing) ? body.missing.length : 0
+    const events = (Array.isArray(body?.groups) ? body.groups : []).flatMap(g => Array.isArray(g?.events) ? g.events : [])
+    return {
+      asOf: isoDay(fetchedAt),
+      source: [src('polymarket-gamma', 'https://gamma-api.polymarket.com', fetchedAt)],
+      status: events.length === 0 || missing > 0 ? 'partial' : 'complete',
+    }
+  },
+}
+
 export const exact = {
   'macro-us.json': macroSpec('us'),
   'macro-cn.json': macroSpec('cn'),
@@ -260,5 +282,6 @@ export const exact = {
   'market-radar.json': radarSpec,
   'market-radar-summary.json': radarSummarySpec,
   'stress-signal.json': stressSignalSpec,
+  'polymarket-sentiment.json': polymarketSentimentSpec,
 }
 export const patterns = []

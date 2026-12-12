@@ -1,0 +1,86 @@
+import React from 'react'
+import { render, screen, waitFor, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import PolymarketSentiment from './PolymarketSentiment'
+import { resetDataJsonCache } from '../utils/dataJson'
+
+const fixture = {
+  schemaVersion: 1,
+  source: [{ id: 'polymarket-gamma', url: 'https://gamma-api.polymarket.com', fetchedAt: '2026-12-12T12:00:00.000Z' }],
+  asOf: '2026-12-12',
+  generatedAt: '2026-12-12T12:00:00.000Z',
+  frequency: 'intraday',
+  expectedLagDays: 2,
+  calendar: 'days',
+  units: {},
+  currency: 'USD',
+  status: 'complete',
+  fetchedAt: '2026-12-12T12:00:00.000Z',
+  groups: [
+    {
+      id: 'macro',
+      label: '宏观',
+      blurb: '利率与衰退',
+      events: [{
+        slug: 'us-recession-by-end-of-2026',
+        title: 'US recession by end of 2026?',
+        labelZh: '2026 年底前美国衰退',
+        group: 'macro',
+        url: 'https://polymarket.com/event/us-recession-by-end-of-2026',
+        kind: 'binary',
+        price: 0.12,
+        change1d: 0.02,
+        change1w: -0.01,
+        change1m: 0.04,
+        volume: 2_000_000,
+        volume24hr: 9_000,
+        liquidity: 100_000,
+        endDate: '2027-01-01',
+        markets: [{
+          id: '1', slug: 'us-recession-by-end-of-2026', question: 'US recession by end of 2026?',
+          groupItemTitle: null, outcomes: [{ label: 'Yes', price: 0.12 }, { label: 'No', price: 0.88 }],
+          price: 0.12, change1d: 0.02, change1w: -0.01, change1m: 0.04,
+          volume: 2_000_000, volume24hr: 9_000, liquidity: 100_000, endDate: '2027-01-01',
+          closed: false, active: true,
+        }],
+      }],
+    },
+    { id: 'equity', label: '股市与风险', blurb: '指数与泡沫', events: [] },
+  ],
+  movers: [{
+    slug: 'us-recession-by-end-of-2026',
+    title: '2026 年底前美国衰退',
+    label: null,
+    url: 'https://polymarket.com/event/us-recession-by-end-of-2026',
+    group: 'macro',
+    price: 0.12,
+    change1d: 0.02,
+  }],
+  missing: [],
+  counts: { events: 1, markets: 1, missing: 0 },
+}
+
+describe('PolymarketSentiment', () => {
+  beforeEach(() => {
+    resetDataJsonCache()
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify(fixture), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })))
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    resetDataJsonCache()
+  })
+
+  it('渲染宏观事件、隐含概率与今日变动', async () => {
+    render(<MemoryRouter><PolymarketSentiment /></MemoryRouter>)
+    await waitFor(() => expect(screen.getByRole('heading', { name: /Polymarket/ })).toBeTruthy())
+    expect(screen.getAllByText('2026 年底前美国衰退').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText('12.0%').length).toBeGreaterThanOrEqual(1)
+    const movers = screen.getByRole('list', { name: '日变动最大的合约' })
+    expect(within(movers).getByText('+2.0pt')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '宏观' })).toBeTruthy()
+  })
+})

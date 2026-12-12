@@ -1,0 +1,56 @@
+name: Update Polymarket sentiment
+
+# 预测市场页（/invest/polymarket）：抓 Gamma 宏观 / 股市合约隐含概率。
+# 一天两次兜底（UTC 10:00 / 22:00 ≈ 北京 18:00 / 次日 06:00）；手动可随时跑。
+# 部署预算：data-commit-gate 拦住纯时间戳提交；只改数据时 deploy 分支仍按 60 分钟间隔。
+on:
+  schedule:
+    - cron: '0 10,22 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/polymarket-sentiment.yml'
+      - 'scripts/polymarket-sentiment.mjs'
+      - 'scripts/lib/polymarket.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: polymarket-sentiment
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Collect Polymarket sentiment
+        run: node scripts/polymarket-sentiment.mjs
+      - name: Commit if changed
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add public/data/polymarket-sentiment.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          gate=0; node scripts/data-commit-gate.mjs || gate=$?
+          if [ "$gate" = 10 ]; then git reset -q; echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "data(polymarket): 预测市场情绪 $(TZ=Asia/Shanghai date +%Y-%m-%d)"
+          bash scripts/git-push-retry.sh
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Deploy GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

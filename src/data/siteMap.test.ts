@@ -48,7 +48,7 @@ describe('INVEST_GROUPS', () => {
       '/invest/comprehensive-valuation', '/invest/ai-token-economics', '/invest/fundamental-quant', '/invest/factor-lab', '/candidates', '/candidates?tab=research', '/radar', '/watch', '/dcf', '/first-book', '/future-trends', '/grid-trading', '/train/', '/invest/train-backtests', '/ai/ai-skills', '/invest/etf', '/industry-etf', '/invest/tech-etf-compare', '/notes', '/invest/bond-fund-report', '/invest/national-team', '/industry-landscape', '/invest/my-plan', '/invest/my-rules', '/invest/review', '/investment-plan-2026',
       '/investment-strategy', '/investment-targets', '/limit-up-analysis', '/daily-analysis',
       '/mainland-investment-targets',
-      '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
+      '/money-freedom', '/monitor', '/invest/macro-posture', '/invest/market-radar', '/invest/polymarket', '/invest/strategy', '/invest/macro-masters', '/pulse', '/research-notes', '/earnings',
       '/sector-rotation', '/trading-philosophy', '/valuation', '/invest/index-valuation', '/market-mood', '/ths-mood', '/jixing',
       '/index-panorama/', '/invest/blogger-views',
       '/lab/etf-flow', '/lab/etf-uptrend', '/lab/etf-watch-pool', '/lab/portfolio-rebalance', '/lab/etf-macd-good', '/lab/etf-hs300-timing', '/lab/etf-signal-plans', '/lab/etf-timing',
@@ -95,8 +95,8 @@ describe('INVEST_GROUPS', () => {
     expect(g.links.filter(l => l.minor).map(l => l.path)).toEqual(['/invest/review', '/investment-plan-2026', '/money-freedom'])
   })
 
-  it('今天做什么：综合策略打头，观察盘、宏观攻守、市场雷达、宏观温度、全球行情、宏观大师都是它的页签（「该攻还是该守」只在这一组页签里回答）', () => {
-    expect(tabsOf('/invest/strategy')).toEqual(['/invest/strategy', '/watch', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/pulse', '/invest/macro-masters'])
+  it('今天做什么：综合策略打头，观察盘、宏观攻守、市场雷达、宏观温度、预测市场、全球行情、宏观大师都是它的页签（「该攻还是该守」只在这一组页签里回答）', () => {
+    expect(tabsOf('/invest/strategy')).toEqual(['/invest/strategy', '/watch', '/invest/macro-posture', '/invest/market-radar', '/monitor', '/invest/polymarket', '/pulse', '/invest/macro-masters'])
     expect(tabsOf('/invest/train-backtests')).toEqual(['/train/', '/invest/train-backtests'])
     expect(top('today')).toEqual(['/invest/strategy', '/train/', '/daily-analysis', '/sector-rotation', '/limit-up-analysis'])
     expect(groupOf('today').links.filter(l => l.minor).map(l => l.path)).toEqual(['/daily-analysis', '/sector-rotation', '/limit-up-analysis'])

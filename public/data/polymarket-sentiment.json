@@ -1,0 +1,2351 @@
+{
+  "schemaVersion": 1,
+  "source": [
+    {
+      "id": "polymarket-gamma",
+      "url": "https://gamma-api.polymarket.com",
+      "fetchedAt": "2026-12-12T15:09:01.638Z"
+    }
+  ],
+  "asOf": "2026-12-12",
+  "generatedAt": "2026-12-12T15:09:01.641Z",
+  "frequency": "intraday",
+  "expectedLagDays": 2,
+  "calendar": "days",
+  "units": {
+    "groups[].events[].price": "ratio（Yes 隐含概率 0–1）",
+    "groups[].events[].change1d|change1w|change1m": "ratio（概率点变化）",
+    "groups[].events[].volume|volume24hr|liquidity": "USD",
+    "movers[].price|change1d": "ratio"
+  },
+  "currency": "USD",
+  "status": "complete",
+  "fetchedAt": "2026-12-12T15:09:01.638Z",
+  "groups": [
+    {
+      "id": "macro",
+      "label": "宏观",
+      "blurb": "利率、衰退、通胀、就业、债市与中国增长",
+      "events": [
+        {
+          "slug": "how-many-fed-rate-cuts-in-2026",
+          "title": "How many Fed rate cuts in 2026?",
+          "labelZh": "2026 年美联储降息次数",
+          "group": "macro",
+          "url": "https://polymarket.com/event/how-many-fed-rate-cuts-in-2026",
+          "volume": 57540130.378074996,
+          "volume24hr": 60973.33840000001,
+          "liquidity": 3124353.9173,
+          "endDate": "2027-01-01",
+          "kind": "multi",
+          "price": 0.9945,
+          "change1d": -0.001,
+          "change1w": 0.006,
+          "change1m": 0.01,
+          "markets": [
+            {
+              "id": "616902",
+              "slug": "will-no-fed-rate-cuts-happen-in-2026",
+              "question": "Will no Fed rate cuts happen in 2026?",
+              "groupItemTitle": "0 (0 bps)",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.9945
+                },
+                {
+                  "label": "No",
+                  "price": 0.0055
+                }
+              ],
+              "price": 0.9945,
+              "change1d": -0.001,
+              "change1w": 0.006,
+              "change1m": 0.01,
+              "volume": 10250678.882909,
+              "volume24hr": 36142.68840000001,
+              "liquidity": 146918.50438,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "0 (0 bps)"
+            },
+            {
+              "id": "616903",
+              "slug": "will-1-fed-rate-cut-happen-in-2026",
+              "question": "Will 1 Fed rate cut happen in 2026?",
+              "groupItemTitle": "1 (25 bps)",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0015
+                },
+                {
+                  "label": "No",
+                  "price": 0.9985
+                }
+              ],
+              "price": 0.0015,
+              "change1d": null,
+              "change1w": -0.002,
+              "change1m": -0.006,
+              "volume": 4330693.280559999,
+              "volume24hr": 22215.237,
+              "liquidity": 88827.2613,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "1 (25 bps)"
+            },
+            {
+              "id": "616904",
+              "slug": "will-2-fed-rate-cuts-happen-in-2026",
+              "question": "Will 2 Fed rate cuts happen in 2026?",
+              "groupItemTitle": "2 (50 bps)",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0015
+                },
+                {
+                  "label": "No",
+                  "price": 0.9985
+                }
+              ],
+              "price": 0.0015,
+              "change1d": null,
+              "change1w": null,
+              "change1m": -0.0005,
+              "volume": 3838227.9046670008,
+              "volume24hr": 1822.1999999999998,
+              "liquidity": 80935.35989,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "2 (50 bps)"
+            },
+            {
+              "id": "616905",
+              "slug": "will-3-fed-rate-cuts-happen-in-2026",
+              "question": "Will 3 Fed rate cuts happen in 2026?",
+              "groupItemTitle": "3 (75 bps)",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0015
+                },
+                {
+                  "label": "No",
+                  "price": 0.9985
+                }
+              ],
+              "price": 0.0015,
+              "change1d": null,
+              "change1w": -0.001,
+              "change1m": null,
+              "volume": 3178442.1437170007,
+              "volume24hr": 288.173,
+              "liquidity": 210550.28149,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "3 (75 bps)"
+            },
+            {
+              "id": "616906",
+              "slug": "will-4-fed-rate-cuts-happen-in-2026",
+              "question": "Will 4 Fed rate cuts happen in 2026?",
+              "groupItemTitle": "4 (100 bps)",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": -0.001,
+              "volume": 2869822.6429899996,
+              "volume24hr": 505.04,
+              "liquidity": 209791.31834,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "4 (100 bps)"
+            },
+            {
+              "id": "616907",
+              "slug": "will-5-fed-rate-cuts-happen-in-2026",
+              "question": "Will 5 Fed rate cuts happen in 2026?",
+              "groupItemTitle": "5 (125 bps)",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": null,
+              "volume": 3084058.710133999,
+              "volume24hr": 0,
+              "liquidity": 220375.02412,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "5 (125 bps)"
+            },
+            {
+              "id": "616908",
+              "slug": "will-6-fed-rate-cuts-happen-in-2026",
+              "question": "Will 6 Fed rate cuts happen in 2026?",
+              "groupItemTitle": "6 (150 bps)",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": null,
+              "volume": 4251610.740320001,
+              "volume24hr": 0,
+              "liquidity": 169253.34747,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "6 (150 bps)"
+            },
+            {
+              "id": "616909",
+              "slug": "will-7-fed-rate-cuts-happen-in-2026",
+              "question": "Will 7 Fed rate cuts happen in 2026?",
+              "groupItemTitle": "7 (175 bps)",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": null,
+              "volume": 3540630.6251669996,
+              "volume24hr": 0,
+              "liquidity": 161267.60659,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "7 (175 bps)"
+            }
+          ]
+        },
+        {
+          "slug": "us-recession-by-end-of-2026",
+          "title": "US recession by end of 2026?",
+          "labelZh": "2026 年底前美国衰退",
+          "group": "macro",
+          "url": "https://polymarket.com/event/us-recession-by-end-of-2026",
+          "volume": 2643262.873481001,
+          "volume24hr": 9879.962025,
+          "liquidity": 150302.1101,
+          "endDate": "2026-12-31",
+          "kind": "binary",
+          "price": 0.013,
+          "change1d": -0.003,
+          "change1w": -0.0145,
+          "change1m": -0.0095,
+          "markets": [
+            {
+              "id": "609655",
+              "slug": "us-recession-by-end-of-2026",
+              "question": "US recession by end of 2026?",
+              "groupItemTitle": "",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.013
+                },
+                {
+                  "label": "No",
+                  "price": 0.987
+                }
+              ],
+              "price": 0.013,
+              "change1d": -0.003,
+              "change1w": -0.0145,
+              "change1m": -0.0095,
+              "volume": 2643262.873481001,
+              "volume24hr": 9879.962025,
+              "liquidity": 150354.15939,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true
+            }
+          ]
+        },
+        {
+          "slug": "what-will-fed-rate-hit-before-2027",
+          "title": "What will Fed Rate hit before 2027?",
+          "labelZh": "2027 年前联邦基金利率触及",
+          "group": "macro",
+          "url": "https://polymarket.com/event/what-will-fed-rate-hit-before-2027",
+          "volume": 2062384.1597030002,
+          "volume24hr": 1924.6995,
+          "liquidity": 449140.23522,
+          "endDate": "2026-12-31",
+          "kind": "multi",
+          "price": 0.006,
+          "change1d": 0.0005,
+          "change1w": -0.0005,
+          "change1m": -0.013,
+          "markets": [
+            {
+              "id": "690209",
+              "slug": "will-the-feds-lower-bound-reach-0pt5-or-lower-before-2027-459-115-473-497-424-381-849",
+              "question": "Will the Fed’s lower bound reach 0.5% or lower before 2027?",
+              "groupItemTitle": " ↓ 0.5%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.006
+                },
+                {
+                  "label": "No",
+                  "price": 0.994
+                }
+              ],
+              "price": 0.006,
+              "change1d": 0.0005,
+              "change1w": -0.0005,
+              "change1m": -0.013,
+              "volume": 110851.645905,
+              "volume24hr": 0,
+              "liquidity": 16622.57104,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": " ↓ 0.5%"
+            },
+            {
+              "id": "690203",
+              "slug": "will-the-feds-lower-bound-reach-2pt0-or-lower-before-2027-998-393-918-642-545-695-628",
+              "question": "Will the Fed’s lower bound reach 2.0% or lower before 2027?",
+              "groupItemTitle": " ↓ 2.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0055
+                },
+                {
+                  "label": "No",
+                  "price": 0.9945
+                }
+              ],
+              "price": 0.0055,
+              "change1d": 0.0015,
+              "change1w": -0.002,
+              "change1m": -0.0125,
+              "volume": 24332.567546,
+              "volume24hr": 141.2395,
+              "liquidity": 19743.61805,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": " ↓ 2.0%"
+            },
+            {
+              "id": "690212",
+              "slug": "will-the-feds-lower-bound-reach-2pt25-or-lower-before-2027-766-981-398-889-982",
+              "question": "Will the Fed’s lower bound reach 2.25% or lower before 2027?",
+              "groupItemTitle": " ↓ 2.25%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.005
+                },
+                {
+                  "label": "No",
+                  "price": 0.995
+                }
+              ],
+              "price": 0.005,
+              "change1d": -0.0005,
+              "change1w": -0.0045,
+              "change1m": -0.013,
+              "volume": 49586.157669,
+              "volume24hr": 0,
+              "liquidity": 35579.84768,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": " ↓ 2.25%"
+            },
+            {
+              "id": "690204",
+              "slug": "will-the-feds-lower-bound-reach-1pt0-or-lower-before-2027-913-827-367-957-973-514",
+              "question": "Will the Fed’s lower bound reach 1.0% or lower before 2027?",
+              "groupItemTitle": " ↓ 1.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0045
+                },
+                {
+                  "label": "No",
+                  "price": 0.9955
+                }
+              ],
+              "price": 0.0045,
+              "change1d": -0.001,
+              "change1w": -0.002,
+              "change1m": -0.012,
+              "volume": 3164.6288609999997,
+              "volume24hr": 0,
+              "liquidity": 15066.70542,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": " ↓ 1.0%"
+            },
+            {
+              "id": "690205",
+              "slug": "will-the-feds-lower-bound-reach-1pt25-or-lower-before-2027-683-273-676-864-498-519",
+              "question": "Will the Fed’s lower bound reach 1.25% or lower before 2027?",
+              "groupItemTitle": " ↓ 1.25%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.004
+                },
+                {
+                  "label": "No",
+                  "price": 0.996
+                }
+              ],
+              "price": 0.004,
+              "change1d": null,
+              "change1w": -0.0035,
+              "change1m": -0.014,
+              "volume": 7712.136254999999,
+              "volume24hr": 0,
+              "liquidity": 15917.6111,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": " ↓ 1.25%"
+            },
+            {
+              "id": "690206",
+              "slug": "will-the-feds-lower-bound-reach-1pt5-or-lower-before-2027-323-587-832-877-443",
+              "question": "Will the Fed’s lower bound reach 1.5% or lower before 2027?",
+              "groupItemTitle": " ↓ 1.5%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.004
+                },
+                {
+                  "label": "No",
+                  "price": 0.996
+                }
+              ],
+              "price": 0.004,
+              "change1d": null,
+              "change1w": -0.0015,
+              "change1m": -0.016,
+              "volume": 31304.885238999996,
+              "volume24hr": 0,
+              "liquidity": 20300.08006,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": " ↓ 1.5%"
+            },
+            {
+              "id": "690208",
+              "slug": "will-the-feds-lower-bound-reach-0pt75-or-lower-before-2027-363-525-928-736-291-548-229",
+              "question": "Will the Fed’s lower bound reach 0.75% or lower before 2027?",
+              "groupItemTitle": " ↓ 0.75%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.004
+                },
+                {
+                  "label": "No",
+                  "price": 0.996
+                }
+              ],
+              "price": 0.004,
+              "change1d": null,
+              "change1w": -0.0005,
+              "change1m": -0.0125,
+              "volume": 1842.3698969999998,
+              "volume24hr": 0,
+              "liquidity": 14342.43957,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": " ↓ 0.75%"
+            },
+            {
+              "id": "690210",
+              "slug": "will-the-feds-lower-bound-reach-0pt25-or-lower-before-2027-173-921-916-764-754-593-935",
+              "question": "Will the Fed’s lower bound reach 0.25% or lower before 2027?",
+              "groupItemTitle": " ↓ 0.25%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.004
+                },
+                {
+                  "label": "No",
+                  "price": 0.996
+                }
+              ],
+              "price": 0.004,
+              "change1d": null,
+              "change1w": -0.0005,
+              "change1m": -0.015,
+              "volume": 139268.76149400003,
+              "volume24hr": 0,
+              "liquidity": 17352.13772,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": " ↓ 0.25%"
+            }
+          ]
+        },
+        {
+          "slug": "how-high-will-inflation-get-in-2026",
+          "title": "How high will inflation get in 2026?",
+          "labelZh": "2026 年通胀能到多高",
+          "group": "macro",
+          "url": "https://polymarket.com/event/how-high-will-inflation-get-in-2026",
+          "volume": 1731679.598864996,
+          "volume24hr": 8851.234547,
+          "liquidity": 132652.40838,
+          "endDate": "2027-02-01",
+          "kind": "multi",
+          "price": 0.0105,
+          "change1d": null,
+          "change1w": -0.0235,
+          "change1m": -0.0845,
+          "markets": [
+            {
+              "id": "2241741",
+              "slug": "will-inflation-reach-more-than-4pt5-in-2026",
+              "question": "Will inflation reach more than 4.5% in 2026?",
+              "groupItemTitle": "Above 4.5%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0105
+                },
+                {
+                  "label": "No",
+                  "price": 0.9895
+                }
+              ],
+              "price": 0.0105,
+              "change1d": null,
+              "change1w": -0.0235,
+              "change1m": -0.0845,
+              "volume": 380273.2049899999,
+              "volume24hr": 8233.004547,
+              "liquidity": 43491.78458,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Above 4.5%"
+            },
+            {
+              "id": "680954",
+              "slug": "will-inflation-reach-more-than-10-in-2026-741",
+              "question": "Will inflation reach more than 10% in 2026?",
+              "groupItemTitle": "Above 10%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.008
+                },
+                {
+                  "label": "No",
+                  "price": 0.992
+                }
+              ],
+              "price": 0.008,
+              "change1d": -0.001,
+              "change1w": -0.0055,
+              "change1m": -0.0055,
+              "volume": 61322.66411399998,
+              "volume24hr": 0,
+              "liquidity": 17382.48418,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Above 10%"
+            },
+            {
+              "id": "680952",
+              "slug": "will-inflation-reach-more-than-6-in-2026-978-634",
+              "question": "Will inflation reach more than 6% in 2026?",
+              "groupItemTitle": "Above 6%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.007
+                },
+                {
+                  "label": "No",
+                  "price": 0.993
+                }
+              ],
+              "price": 0.007,
+              "change1d": 0.0005,
+              "change1w": -0.004,
+              "change1m": -0.0045,
+              "volume": 85160.01261599998,
+              "volume24hr": 0,
+              "liquidity": 16200.91006,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Above 6%"
+            },
+            {
+              "id": "680953",
+              "slug": "will-inflation-reach-more-than-8-in-2026-897-311",
+              "question": "Will inflation reach more than 8% in 2026?",
+              "groupItemTitle": "Above 8%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.007
+                },
+                {
+                  "label": "No",
+                  "price": 0.993
+                }
+              ],
+              "price": 0.007,
+              "change1d": -0.001,
+              "change1w": -0.004,
+              "change1m": -0.011,
+              "volume": 43541.988912999994,
+              "volume24hr": 0,
+              "liquidity": 10960.07135,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Above 8%"
+            },
+            {
+              "id": "680951",
+              "slug": "will-inflation-reach-more-than-5-in-2026-282-763",
+              "question": "Will inflation reach more than 5% in 2026?",
+              "groupItemTitle": "Above 5%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0045
+                },
+                {
+                  "label": "No",
+                  "price": 0.9955
+                }
+              ],
+              "price": 0.0045,
+              "change1d": -0.0015,
+              "change1w": -0.012,
+              "change1m": -0.0405,
+              "volume": 412195.985286,
+              "volume24hr": 618.23,
+              "liquidity": 43826.44741,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Above 5%"
+            }
+          ]
+        },
+        {
+          "slug": "how-high-will-10-year-treasury-yield-go-before-2027",
+          "title": "How high will 10-year Treasury yield go before 2027?",
+          "labelZh": "2027 年前 10 年美债收益率",
+          "group": "macro",
+          "url": "https://polymarket.com/event/how-high-will-10-year-treasury-yield-go-before-2027",
+          "volume": 1227927.999143,
+          "volume24hr": 518.220062,
+          "liquidity": 62879.24268,
+          "endDate": "2027-01-01",
+          "kind": "multi",
+          "price": 0.045,
+          "change1d": null,
+          "change1w": -0.015,
+          "change1m": -0.155,
+          "markets": [
+            {
+              "id": "4890803",
+              "slug": "will-the-10-year-treasury-yield-hit-5pt4-before-2027",
+              "question": "Will the 10-year Treasury yield hit 5.4% before 2027?",
+              "groupItemTitle": "5.4%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.045
+                },
+                {
+                  "label": "No",
+                  "price": 0.955
+                }
+              ],
+              "price": 0.045,
+              "change1d": null,
+              "change1w": -0.015,
+              "change1m": -0.155,
+              "volume": 122612.90377400002,
+              "volume24hr": 290.23,
+              "liquidity": 13174.0541,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "5.4%"
+            },
+            {
+              "id": "6070855",
+              "slug": "will-the-10-year-treasury-yield-hit-5pt3-before-2027-readd",
+              "question": "Will the 10-year Treasury yield hit 5.3% before 2027?",
+              "groupItemTitle": "5.3%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0395
+                },
+                {
+                  "label": "No",
+                  "price": 0.9605
+                }
+              ],
+              "price": 0.0395,
+              "change1d": -0.0015,
+              "change1w": -0.183,
+              "change1m": -0.3805,
+              "volume": 12891.784185000002,
+              "volume24hr": 97,
+              "liquidity": 1400.18776,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "5.3%"
+            },
+            {
+              "id": "677026",
+              "slug": "will-the-10-year-treasury-yield-hit-5pt5-before-2027-997-245",
+              "question": "Will the 10-year Treasury yield hit 5.5% before 2027?",
+              "groupItemTitle": "5.5%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.021
+                },
+                {
+                  "label": "No",
+                  "price": 0.979
+                }
+              ],
+              "price": 0.021,
+              "change1d": -0.004,
+              "change1w": -0.01,
+              "change1m": -0.0935,
+              "volume": 275689.6288280001,
+              "volume24hr": 84,
+              "liquidity": 17539.42747,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "5.5%"
+            },
+            {
+              "id": "677027",
+              "slug": "will-the-10-year-treasury-yield-hit-5pt7-before-2027-988-682",
+              "question": "Will the 10-year Treasury yield hit 5.7% before 2027?",
+              "groupItemTitle": "5.7%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.011
+                },
+                {
+                  "label": "No",
+                  "price": 0.989
+                }
+              ],
+              "price": 0.011,
+              "change1d": null,
+              "change1w": -0.0065,
+              "change1m": -0.044,
+              "volume": 139263.73632199995,
+              "volume24hr": 25.912808,
+              "liquidity": 14632.23677,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "5.7%"
+            },
+            {
+              "id": "677028",
+              "slug": "will-the-10-year-treasury-yield-hit-6pt0-before-2027-269-656",
+              "question": "Will the 10-year Treasury yield hit 6.0% before 2027?",
+              "groupItemTitle": "6.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0045
+                },
+                {
+                  "label": "No",
+                  "price": 0.9955
+                }
+              ],
+              "price": 0.0045,
+              "change1d": -0.0025,
+              "change1w": -0.003,
+              "change1m": -0.0105,
+              "volume": 126532.89466100001,
+              "volume24hr": 21.077253999999996,
+              "liquidity": 15335.65473,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "6.0%"
+            }
+          ]
+        },
+        {
+          "slug": "china-annual-gdp-growth-2026",
+          "title": "China Annual GDP Growth 2026",
+          "labelZh": "中国 2026 年 GDP 增速",
+          "group": "macro",
+          "url": "https://polymarket.com/event/china-annual-gdp-growth-2026",
+          "volume": 1037942.7534620002,
+          "volume24hr": 0,
+          "liquidity": 133761.50037,
+          "endDate": "2027-02-01",
+          "kind": "multi",
+          "price": 0.9855,
+          "change1d": null,
+          "change1w": 0.011,
+          "change1m": 0.0255,
+          "markets": [
+            {
+              "id": "1192820",
+              "slug": "will-chinas-2026-annual-gdp-growth-yy-be-between-4pt0-and-5pt0",
+              "question": "Will China’s 2026 annual GDP growth (Y/Y) be between 4.0% and 5.0%?",
+              "groupItemTitle": "4.0–5.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.9855
+                },
+                {
+                  "label": "No",
+                  "price": 0.0145
+                }
+              ],
+              "price": 0.9855,
+              "change1d": null,
+              "change1w": 0.011,
+              "change1m": 0.0255,
+              "volume": 283287.31062100007,
+              "volume24hr": 0,
+              "liquidity": 3155.57413,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true,
+              "label": "4.0–5.0%"
+            },
+            {
+              "id": "1192821",
+              "slug": "will-chinas-2026-annual-gdp-growth-yy-be-between-5pt0-and-6pt0",
+              "question": "Will China’s 2026 annual GDP growth (Y/Y) be between 5.0% and 6.0%?",
+              "groupItemTitle": "5.0–6.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0105
+                },
+                {
+                  "label": "No",
+                  "price": 0.9895
+                }
+              ],
+              "price": 0.0105,
+              "change1d": 0.005,
+              "change1w": -0.0145,
+              "change1m": -0.006,
+              "volume": 128379.910648,
+              "volume24hr": 0,
+              "liquidity": 3955.4827,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true,
+              "label": "5.0–6.0%"
+            },
+            {
+              "id": "1192819",
+              "slug": "will-chinas-2026-annual-gdp-growth-yy-be-between-3pt0-and-4pt0",
+              "question": "Will China’s 2026 annual GDP growth (Y/Y) be between 3.0% and 4.0%?",
+              "groupItemTitle": "3.0–4.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.004
+                },
+                {
+                  "label": "No",
+                  "price": 0.996
+                }
+              ],
+              "price": 0.004,
+              "change1d": null,
+              "change1w": null,
+              "change1m": -0.0065,
+              "volume": 91882.40198000001,
+              "volume24hr": 0,
+              "liquidity": 8999.66988,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true,
+              "label": "3.0–4.0%"
+            },
+            {
+              "id": "1192816",
+              "slug": "will-chinas-2026-annual-gdp-growth-yy-be-below-1pt0",
+              "question": "Will China’s 2026 annual GDP growth (Y/Y) be below 1.0%?",
+              "groupItemTitle": "<1.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": null,
+              "volume": 68208.852662,
+              "volume24hr": 0,
+              "liquidity": 10232.41971,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true,
+              "label": "<1.0%"
+            },
+            {
+              "id": "1192817",
+              "slug": "will-chinas-2026-annual-gdp-growth-yy-be-between-1-and-1pt9",
+              "question": "Will China’s 2026 annual GDP growth (Y/Y) be between 1.0% and 2.0%?",
+              "groupItemTitle": "1.0–2.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": -0.005,
+              "volume": 77858.132512,
+              "volume24hr": 0,
+              "liquidity": 6288.44549,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true,
+              "label": "1.0–2.0%"
+            },
+            {
+              "id": "1192818",
+              "slug": "will-chinas-2026-annual-gdp-growth-yy-be-between-2-and-2pt9",
+              "question": "Will China’s 2026 annual GDP growth (Y/Y) be between 2.0% and 3.0%?",
+              "groupItemTitle": "2.0–3.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": -0.0015,
+              "volume": 46798.70558800001,
+              "volume24hr": 0,
+              "liquidity": 15347.73731,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true,
+              "label": "2.0–3.0%"
+            },
+            {
+              "id": "1192822",
+              "slug": "will-chinas-2026-annual-gdp-growth-yy-be-between-6pt0-and-7pt0",
+              "question": "Will China’s 2026 annual GDP growth (Y/Y) be between 6.0% and 7.0%?",
+              "groupItemTitle": "6.0-7.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": -0.001,
+              "volume": 103516.77627700004,
+              "volume24hr": 0,
+              "liquidity": 33478.44355,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true,
+              "label": "6.0-7.0%"
+            },
+            {
+              "id": "1192823",
+              "slug": "will-chinas-2026-annual-gdp-growth-yy-be-between-7pt0-and-8pt0",
+              "question": "Will China’s 2026 annual GDP growth (Y/Y) be between 7.0% and 8.0%?",
+              "groupItemTitle": "7.0–8.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": null,
+              "volume": 65373.22400800001,
+              "volume24hr": 0,
+              "liquidity": 24730.65528,
+              "endDate": "2027-01-31",
+              "closed": false,
+              "active": true,
+              "label": "7.0–8.0%"
+            }
+          ]
+        },
+        {
+          "slug": "how-high-will-us-unemployment-go-in-2026",
+          "title": "How high will US unemployment go in 2026?",
+          "labelZh": "2026 年失业率能到多高",
+          "group": "macro",
+          "url": "https://polymarket.com/event/how-high-will-us-unemployment-go-in-2026",
+          "volume": 612883.869146,
+          "volume24hr": 0,
+          "liquidity": 35330.70869,
+          "endDate": "2027-04-01",
+          "kind": "multi",
+          "price": 0.0125,
+          "change1d": null,
+          "change1w": -0.001,
+          "change1m": -0.0055,
+          "markets": [
+            {
+              "id": "1087309",
+              "slug": "will-us-unemployment-reach-at-least-5pt0-in-2026",
+              "question": "Will US unemployment reach at least 5.0% in 2026?",
+              "groupItemTitle": "5.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0125
+                },
+                {
+                  "label": "No",
+                  "price": 0.9875
+                }
+              ],
+              "price": 0.0125,
+              "change1d": null,
+              "change1w": -0.001,
+              "change1m": -0.0055,
+              "volume": 192034.288597,
+              "volume24hr": 0,
+              "liquidity": 4354.98324,
+              "endDate": "2027-02-01",
+              "closed": false,
+              "active": true,
+              "label": "5.0%"
+            },
+            {
+              "id": "1087313",
+              "slug": "will-us-unemployment-reach-at-least-10pt0-in-2026",
+              "question": "Will US unemployment reach at least 10.0% in 2026?",
+              "groupItemTitle": "10.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0105
+                },
+                {
+                  "label": "No",
+                  "price": 0.9895
+                }
+              ],
+              "price": 0.0105,
+              "change1d": null,
+              "change1w": 0.0035,
+              "change1m": -0.01,
+              "volume": 54168.854974999995,
+              "volume24hr": 0,
+              "liquidity": 524.14028,
+              "endDate": "2027-02-01",
+              "closed": false,
+              "active": true,
+              "label": "10.0%"
+            },
+            {
+              "id": "1087310",
+              "slug": "will-us-unemployment-reach-at-least-5pt5-in-2026",
+              "question": "Will US unemployment reach at least 5.5% in 2026?",
+              "groupItemTitle": "5.5%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0095
+                },
+                {
+                  "label": "No",
+                  "price": 0.9905
+                }
+              ],
+              "price": 0.0095,
+              "change1d": 0.0005,
+              "change1w": -0.003,
+              "change1m": -0.004,
+              "volume": 217906.98006699997,
+              "volume24hr": 0,
+              "liquidity": 16845.21597,
+              "endDate": "2027-02-01",
+              "closed": false,
+              "active": true,
+              "label": "5.5%"
+            },
+            {
+              "id": "1087311",
+              "slug": "will-us-unemployment-reach-at-least-6pt0-in-2026",
+              "question": "Will US unemployment reach at least 6.0% in 2026?",
+              "groupItemTitle": "6.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.008
+                },
+                {
+                  "label": "No",
+                  "price": 0.992
+                }
+              ],
+              "price": 0.008,
+              "change1d": null,
+              "change1w": -0.0005,
+              "change1m": 0.002,
+              "volume": 109892.32734,
+              "volume24hr": 0,
+              "liquidity": 6968.45274,
+              "endDate": "2027-02-01",
+              "closed": false,
+              "active": true,
+              "label": "6.0%"
+            },
+            {
+              "id": "1087312",
+              "slug": "will-us-unemployment-reach-at-least-7pt0-in-2026",
+              "question": "Will US unemployment reach at least 7.0% in 2026?",
+              "groupItemTitle": "7.0%",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.007
+                },
+                {
+                  "label": "No",
+                  "price": 0.993
+                }
+              ],
+              "price": 0.007,
+              "change1d": null,
+              "change1w": -0.0025,
+              "change1m": -0.0245,
+              "volume": 38881.418166999996,
+              "volume24hr": 0,
+              "liquidity": 6609.51941,
+              "endDate": "2027-02-01",
+              "closed": false,
+              "active": true,
+              "label": "7.0%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equity",
+      "label": "股市与风险",
+      "blurb": "指数、巨头市值、AI 泡沫、熔断与商品",
+      "events": [
+        {
+          "slug": "largest-company-end-of-december-2026",
+          "title": "Largest Company end of December 2026?",
+          "labelZh": "2026 年末市值最大公司",
+          "group": "equity",
+          "url": "https://polymarket.com/event/largest-company-end-of-december-2026",
+          "volume": 13321442.465896001,
+          "volume24hr": 37290.897702,
+          "liquidity": 1628808.31532,
+          "endDate": "2027-01-01",
+          "kind": "multi",
+          "price": 0.9885,
+          "change1d": 0.0015,
+          "change1w": 0.022,
+          "change1m": 0.1325,
+          "markets": [
+            {
+              "id": "676741",
+              "slug": "will-apple-be-the-largest-company-in-the-world-by-market-cap-on-december-31-291",
+              "question": "Will Apple be the largest company in the world by market cap on December 31?",
+              "groupItemTitle": "Apple",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.9885
+                },
+                {
+                  "label": "No",
+                  "price": 0.0115
+                }
+              ],
+              "price": 0.9885,
+              "change1d": 0.0015,
+              "change1w": 0.022,
+              "change1m": 0.1325,
+              "volume": 2066545.7419190002,
+              "volume24hr": 1968.9817870000002,
+              "liquidity": 53064.73495,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Apple"
+            },
+            {
+              "id": "676739",
+              "slug": "will-nvidia-be-the-largest-company-in-the-world-by-market-cap-on-december-31-244",
+              "question": "Will NVIDIA be the largest company in the world by market cap on December 31?",
+              "groupItemTitle": "NVIDIA",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.008
+                },
+                {
+                  "label": "No",
+                  "price": 0.992
+                }
+              ],
+              "price": 0.008,
+              "change1d": -0.0035,
+              "change1w": -0.0175,
+              "change1m": -0.097,
+              "volume": 2698892.8322670003,
+              "volume24hr": 17437.428581,
+              "liquidity": 179689.83187,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "NVIDIA"
+            },
+            {
+              "id": "676740",
+              "slug": "will-microsoft-be-the-largest-company-in-the-world-by-market-cap-on-december-31-481",
+              "question": "Will Microsoft be the largest company in the world by market cap on December 31?",
+              "groupItemTitle": "Microsoft",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0015
+                },
+                {
+                  "label": "No",
+                  "price": 0.9985
+                }
+              ],
+              "price": 0.0015,
+              "change1d": null,
+              "change1w": -0.001,
+              "change1m": -0.0065,
+              "volume": 1653855.5830350001,
+              "volume24hr": 3120.4989999999993,
+              "liquidity": 210313.35366,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Microsoft"
+            },
+            {
+              "id": "676742",
+              "slug": "will-alphabet-be-the-largest-company-in-the-world-by-market-cap-on-december-31-872",
+              "question": "Will Alphabet be the largest company in the world by market cap on December 31?",
+              "groupItemTitle": "Alphabet",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0015
+                },
+                {
+                  "label": "No",
+                  "price": 0.9985
+                }
+              ],
+              "price": 0.0015,
+              "change1d": null,
+              "change1w": -0.0035,
+              "change1m": -0.0055,
+              "volume": 1663555.2311729998,
+              "volume24hr": 534.995,
+              "liquidity": 221041.58141,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Alphabet"
+            },
+            {
+              "id": "676743",
+              "slug": "will-tesla-be-the-largest-company-in-the-world-by-market-cap-on-december-31-139",
+              "question": "Will Tesla be the largest company in the world by market cap on December 31?",
+              "groupItemTitle": "Tesla",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": null,
+              "volume": 1266259.7451390005,
+              "volume24hr": 14190.963334,
+              "liquidity": 154141.70904,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Tesla"
+            },
+            {
+              "id": "676744",
+              "slug": "will-saudi-aramco-be-the-largest-company-in-the-world-by-market-cap-on-december-31-584",
+              "question": "Will Saudi Aramco be the largest company in the world by market cap on December 31?",
+              "groupItemTitle": "Saudi Aramco",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": null,
+              "volume": 1142983.0595020005,
+              "volume24hr": 0,
+              "liquidity": 270194.78103,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Saudi Aramco"
+            },
+            {
+              "id": "676745",
+              "slug": "will-amazon-be-the-largest-company-in-the-world-by-market-cap-on-december-31-376",
+              "question": "Will Amazon be the largest company in the world by market cap on December 31?",
+              "groupItemTitle": "Amazon",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": null,
+              "volume": 1111740.998861,
+              "volume24hr": 0,
+              "liquidity": 252136.66214,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "Amazon"
+            },
+            {
+              "id": "676746",
+              "slug": "will-spacex-be-the-largest-company-in-the-world-by-market-cap-on-december-31",
+              "question": "Will SpaceX be the largest company in the world by market cap on December 31?",
+              "groupItemTitle": "SpaceX",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": -0.001,
+              "volume": 1596004.722461,
+              "volume24hr": 38.03,
+              "liquidity": 187182.8548,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "SpaceX"
+            }
+          ]
+        },
+        {
+          "slug": "crude-oil-all-time-high-by",
+          "title": "Crude Oil all time high by...?",
+          "labelZh": "原油创历史新高",
+          "group": "equity",
+          "url": "https://polymarket.com/event/crude-oil-all-time-high-by",
+          "volume": 7729300.06709,
+          "volume24hr": 164550.05995600004,
+          "liquidity": 891174.01561,
+          "endDate": "2027-04-01",
+          "kind": "multi",
+          "price": 0.22,
+          "change1d": -0.035,
+          "change1w": -0.095,
+          "change1m": null,
+          "markets": [
+            {
+              "id": "7547642",
+              "slug": "will-crude-oil-reach-a-new-all-time-high-by-december-31-2027",
+              "question": "Will Crude Oil reach a new all-time high by December 31, 2027?",
+              "groupItemTitle": "December 31, 2027",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.22
+                },
+                {
+                  "label": "No",
+                  "price": 0.78
+                }
+              ],
+              "price": 0.22,
+              "change1d": -0.035,
+              "change1w": -0.095,
+              "change1m": null,
+              "volume": 17445.888702,
+              "volume24hr": 1049.1672519999997,
+              "liquidity": 62998.3105,
+              "endDate": "2028-01-01",
+              "closed": false,
+              "active": true,
+              "label": "December 31, 2027"
+            },
+            {
+              "id": "7547832",
+              "slug": "will-crude-oil-reach-a-new-all-time-high-by-september-30-2027",
+              "question": "Will Crude Oil reach a new all-time high by September 30, 2027?",
+              "groupItemTitle": "September 30, 2027",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.185
+                },
+                {
+                  "label": "No",
+                  "price": 0.815
+                }
+              ],
+              "price": 0.185,
+              "change1d": -0.025,
+              "change1w": -0.045,
+              "change1m": null,
+              "volume": 13256.399456000001,
+              "volume24hr": 1.20482,
+              "liquidity": 74081.8237,
+              "endDate": "2027-10-01",
+              "closed": false,
+              "active": true,
+              "label": "September 30, 2027"
+            },
+            {
+              "id": "7547625",
+              "slug": "will-crude-oil-reach-a-new-all-time-high-by-june-30-2027",
+              "question": "Will Crude Oil reach a new all-time high by June 30, 2027?",
+              "groupItemTitle": "June 30, 2027",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.125
+                },
+                {
+                  "label": "No",
+                  "price": 0.875
+                }
+              ],
+              "price": 0.125,
+              "change1d": -0.01,
+              "change1w": -0.055,
+              "change1m": null,
+              "volume": 12422.713403,
+              "volume24hr": 40,
+              "liquidity": 87442.0048,
+              "endDate": "2027-07-01",
+              "closed": false,
+              "active": true,
+              "label": "June 30, 2027"
+            },
+            {
+              "id": "5426238",
+              "slug": "will-crude-oil-reach-a-new-all-time-high-by-march-31-2027",
+              "question": "Will Crude Oil reach a new all-time high by March 31, 2027?",
+              "groupItemTitle": "March 31, 2027",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.045
+                },
+                {
+                  "label": "No",
+                  "price": 0.955
+                }
+              ],
+              "price": 0.045,
+              "change1d": -0.005,
+              "change1w": -0.06,
+              "change1m": -0.11,
+              "volume": 961680.5013109997,
+              "volume24hr": 38863.292808,
+              "liquidity": 330779.9682,
+              "endDate": "2027-04-01",
+              "closed": false,
+              "active": true,
+              "label": "March 31, 2027"
+            },
+            {
+              "id": "2126461",
+              "slug": "will-crude-oil-reach-a-new-all-time-high-by-december-31",
+              "question": "Will Crude Oil reach a new all-time high by December 31?",
+              "groupItemTitle": "December 31",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0025
+                },
+                {
+                  "label": "No",
+                  "price": 0.9975
+                }
+              ],
+              "price": 0.0025,
+              "change1d": -0.002,
+              "change1w": -0.0135,
+              "change1m": -0.0425,
+              "volume": 3707478.2319199992,
+              "volume24hr": 124596.395076,
+              "liquidity": 205951.05471,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "December 31"
+            },
+            {
+              "id": "7547505",
+              "slug": "will-crude-oil-reach-a-new-all-time-high-by-december-18-2026",
+              "question": "Will Crude Oil reach a new all-time high by December 18?",
+              "groupItemTitle": "December 18",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0015
+                },
+                {
+                  "label": "No",
+                  "price": 0.9985
+                }
+              ],
+              "price": 0.0015,
+              "change1d": null,
+              "change1w": -0.0065,
+              "change1m": null,
+              "volume": 644.649482,
+              "volume24hr": 0,
+              "liquidity": 58457.20937,
+              "endDate": "2026-12-19",
+              "closed": false,
+              "active": true,
+              "label": "December 18"
+            },
+            {
+              "id": "7547487",
+              "slug": "will-crude-oil-reach-a-new-all-time-high-by-december-11-2026",
+              "question": "Will Crude Oil reach a new all-time high by December 11?",
+              "groupItemTitle": "December 11",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": -0.0035,
+              "change1m": null,
+              "volume": 2684.306175,
+              "volume24hr": 0,
+              "liquidity": 69941.44445,
+              "endDate": "2026-12-12",
+              "closed": false,
+              "active": true,
+              "label": "December 11"
+            }
+          ]
+        },
+        {
+          "slug": "ai-bubble-burst-by",
+          "title": "AI bubble burst by...?",
+          "labelZh": "AI 泡沫何时破裂",
+          "group": "equity",
+          "url": "https://polymarket.com/event/ai-bubble-burst-by",
+          "volume": 5212076.833474,
+          "volume24hr": 76294.79201599999,
+          "liquidity": 66914.15672,
+          "endDate": "2027-07-01",
+          "kind": "multi",
+          "price": 0.765,
+          "change1d": null,
+          "change1w": 0.275,
+          "change1m": 0.51,
+          "markets": [
+            {
+              "id": "4838928",
+              "slug": "ai-bubble-burst-by-june-30-2027",
+              "question": "AI bubble burst by June 30, 2027?",
+              "groupItemTitle": "June 30, 2027",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.765
+                },
+                {
+                  "label": "No",
+                  "price": 0.235
+                }
+              ],
+              "price": 0.765,
+              "change1d": null,
+              "change1w": 0.275,
+              "change1m": 0.51,
+              "volume": 408189.22778,
+              "volume24hr": 11896.682537000002,
+              "liquidity": 45457.0808,
+              "endDate": "2027-07-01",
+              "closed": false,
+              "active": true,
+              "label": "June 30, 2027"
+            },
+            {
+              "id": "691340",
+              "slug": "ai-industry-downturn-by-december-31-2026-857",
+              "question": "AI bubble burst in 2026?",
+              "groupItemTitle": "December 31, 2026",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.5065
+                },
+                {
+                  "label": "No",
+                  "price": 0.4935
+                }
+              ],
+              "price": 0.5065,
+              "change1d": -0.128,
+              "change1w": 0.2145,
+              "change1m": 0.44,
+              "volume": 4215892.401104,
+              "volume24hr": 64398.10947899999,
+              "liquidity": 21521.00536,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "December 31, 2026"
+            }
+          ]
+        },
+        {
+          "slug": "nvidias-market-cap-end-of-2026",
+          "title": "Nvidia’s Market Cap end of 2026?",
+          "labelZh": "英伟达 2026 年末市值",
+          "group": "equity",
+          "url": "https://polymarket.com/event/nvidias-market-cap-end-of-2026",
+          "volume": 789006.1922769999,
+          "volume24hr": 6703.386595,
+          "liquidity": 173719.91569,
+          "endDate": "2026-12-31",
+          "kind": "multi",
+          "price": 0.936,
+          "change1d": 0.006,
+          "change1w": 0.1095,
+          "change1m": 0.5235,
+          "markets": [
+            {
+              "id": "3358974",
+              "slug": "will-nvidias-market-capitalization-be-less-than-3pt50t-at-the-end-of-2026-1785882876109",
+              "question": "Will Nvidia’s market capitalization be less than $4.00T at the end of 2026?",
+              "groupItemTitle": "<$4.00T",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.936
+                },
+                {
+                  "label": "No",
+                  "price": 0.064
+                }
+              ],
+              "price": 0.936,
+              "change1d": 0.006,
+              "change1w": 0.1095,
+              "change1m": 0.5235,
+              "volume": 346955.84307199996,
+              "volume24hr": 1289.081595,
+              "liquidity": 60712.06289,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "<$4.00T"
+            },
+            {
+              "id": "3358975",
+              "slug": "will-nvidias-market-capitalization-be-between-3pt50t-and-4pt00t-at-the-end-of-2026-1785882876110",
+              "question": "Will Nvidia’s market capitalization be between $4.00T and $4.50T at the end of 2026?",
+              "groupItemTitle": "$4.00-$4.50T",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0445
+                },
+                {
+                  "label": "No",
+                  "price": 0.9555
+                }
+              ],
+              "price": 0.0445,
+              "change1d": -0.008,
+              "change1w": -0.0435,
+              "change1m": -0.2265,
+              "volume": 122362.85970300001,
+              "volume24hr": 204.99999999999997,
+              "liquidity": 20928.47268,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "$4.00-$4.50T"
+            },
+            {
+              "id": "3358976",
+              "slug": "will-nvidias-market-capitalization-be-between-4pt00t-and-4pt50t-at-the-end-of-2026-1785882876111",
+              "question": "Will Nvidia’s market capitalization be between $4.50T and $5.00T at the end of 2026?",
+              "groupItemTitle": "$4.50-$5.00T",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0145
+                },
+                {
+                  "label": "No",
+                  "price": 0.9855
+                }
+              ],
+              "price": 0.0145,
+              "change1d": 0.0025,
+              "change1w": -0.039,
+              "change1m": -0.1655,
+              "volume": 89145.85788899999,
+              "volume24hr": 354.03,
+              "liquidity": 19671.19249,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "$4.50-$5.00T"
+            },
+            {
+              "id": "3358977",
+              "slug": "will-nvidias-market-capitalization-be-between-4pt50t-and-5pt00t-at-the-end-of-2026-1785882876112",
+              "question": "Will Nvidia’s market capitalization be between $5.00T and $5.50T at the end of 2026?",
+              "groupItemTitle": "$5.00-$5.50T",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0025
+                },
+                {
+                  "label": "No",
+                  "price": 0.9975
+                }
+              ],
+              "price": 0.0025,
+              "change1d": null,
+              "change1w": -0.0035,
+              "change1m": -0.1075,
+              "volume": 77781.716409,
+              "volume24hr": 23.92,
+              "liquidity": 16647.53429,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "$5.00-$5.50T"
+            },
+            {
+              "id": "3358978",
+              "slug": "will-nvidias-market-capitalization-be-between-5pt00t-and-5pt50t-at-the-end-of-2026-1785882876113",
+              "question": "Will Nvidia’s market capitalization be between $5.50T and $6.00T at the end of 2026?",
+              "groupItemTitle": "$5.50-$6.00T",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0015
+                },
+                {
+                  "label": "No",
+                  "price": 0.9985
+                }
+              ],
+              "price": 0.0015,
+              "change1d": 0.001,
+              "change1w": null,
+              "change1m": -0.0345,
+              "volume": 85509.00416800001,
+              "volume24hr": 4831.355,
+              "liquidity": 15426.60033,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "$5.50-$6.00T"
+            },
+            {
+              "id": "3358979",
+              "slug": "will-nvidias-market-capitalization-be-between-5pt50t-and-6pt00t-at-the-end-of-2026-1785882876114",
+              "question": "Will Nvidia’s market capitalization be between $6.00T and $6.50T at the end of 2026?",
+              "groupItemTitle": "$6.00-$6.50T",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": -0.02,
+              "volume": 36324.578351000004,
+              "volume24hr": 0,
+              "liquidity": 20412.66708,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "$6.00-$6.50T"
+            },
+            {
+              "id": "3358980",
+              "slug": "will-nvidias-market-capitalization-be-at-least-6pt00t-at-the-end-of-2026-1785882876115",
+              "question": "Will Nvidia’s market capitalization be at least $6.50T at the end of 2026?",
+              "groupItemTitle": "$6.50T+",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0005
+                },
+                {
+                  "label": "No",
+                  "price": 0.9995
+                }
+              ],
+              "price": 0.0005,
+              "change1d": null,
+              "change1w": null,
+              "change1m": -0.0245,
+              "volume": 30926.33268500001,
+              "volume24hr": 0,
+              "liquidity": 20187.01101,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "$6.50T+"
+            }
+          ]
+        },
+        {
+          "slug": "spx-hit-dec-2026",
+          "title": "What will S&P 500 (SPX) hit by end of December?",
+          "labelZh": "标普 500 年底触及",
+          "group": "equity",
+          "url": "https://polymarket.com/event/spx-hit-dec-2026",
+          "volume": 689138.8685100001,
+          "volume24hr": 11954.767808,
+          "liquidity": 183775.22453,
+          "endDate": "2026-12-31",
+          "kind": "multi",
+          "price": 0.0655,
+          "change1d": -0.0105,
+          "change1w": -0.048,
+          "change1m": 0.014,
+          "markets": [
+            {
+              "id": "1125393",
+              "slug": "spx-hit-6200-low-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $6,200 (LOW) in December?",
+              "groupItemTitle": "↓ $6,200",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0655
+                },
+                {
+                  "label": "No",
+                  "price": 0.9345
+                }
+              ],
+              "price": 0.0655,
+              "change1d": -0.0105,
+              "change1w": -0.048,
+              "change1m": 0.014,
+              "volume": 137519.14583899998,
+              "volume24hr": 7871.917808,
+              "liquidity": 18393.09532,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↓ $6,200"
+            },
+            {
+              "id": "3565799",
+              "slug": "spx-hit-6000-low-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $6,000 (LOW) in December?",
+              "groupItemTitle": "↓ $6,000",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.031
+                },
+                {
+                  "label": "No",
+                  "price": 0.969
+                }
+              ],
+              "price": 0.031,
+              "change1d": -0.017,
+              "change1w": -0.0735,
+              "change1m": -0.007,
+              "volume": 24203.547465,
+              "volume24hr": 12.36,
+              "liquidity": 16768.41661,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↓ $6,000"
+            },
+            {
+              "id": "3565801",
+              "slug": "spx-hit-8000-high-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $8,000 (HIGH) in December?",
+              "groupItemTitle": "↑ $8,000",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.023
+                },
+                {
+                  "label": "No",
+                  "price": 0.977
+                }
+              ],
+              "price": 0.023,
+              "change1d": -0.006,
+              "change1w": -0.0135,
+              "change1m": -0.247,
+              "volume": 15406.579015,
+              "volume24hr": 5,
+              "liquidity": 16425.60729,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↑ $8,000"
+            },
+            {
+              "id": "1125387",
+              "slug": "spx-hit-8200-high-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $8,200 (HIGH) in December?",
+              "groupItemTitle": "↑ $8,200",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.017
+                },
+                {
+                  "label": "No",
+                  "price": 0.983
+                }
+              ],
+              "price": 0.017,
+              "change1d": null,
+              "change1w": -0.0225,
+              "change1m": -0.118,
+              "volume": 37748.64853800001,
+              "volume24hr": 0,
+              "liquidity": 17048.98855,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↑ $8,200"
+            },
+            {
+              "id": "1125394",
+              "slug": "spx-hit-5800-low-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $5,800 (LOW) in December?",
+              "groupItemTitle": "↓ $5,800",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.017
+                },
+                {
+                  "label": "No",
+                  "price": 0.983
+                }
+              ],
+              "price": 0.017,
+              "change1d": null,
+              "change1w": -0.047,
+              "change1m": -0.02,
+              "volume": 93185.539652,
+              "volume24hr": 0,
+              "liquidity": 17394.07375,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↓ $5,800"
+            },
+            {
+              "id": "3565795",
+              "slug": "spx-hit-9000-high-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $9,000 (HIGH) in December?",
+              "groupItemTitle": "↑ $9,000",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0125
+                },
+                {
+                  "label": "No",
+                  "price": 0.9875
+                }
+              ],
+              "price": 0.0125,
+              "change1d": 0.0025,
+              "change1w": -0.015,
+              "change1m": -0.022,
+              "volume": 441.168532,
+              "volume24hr": 0,
+              "liquidity": 2688.37107,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↑ $9,000"
+            },
+            {
+              "id": "1125395",
+              "slug": "spx-hit-5200-low-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $5,200 (LOW) in December?",
+              "groupItemTitle": "↓ $5,200",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.011
+                },
+                {
+                  "label": "No",
+                  "price": 0.989
+                }
+              ],
+              "price": 0.011,
+              "change1d": -0.0005,
+              "change1w": -0.024,
+              "change1m": -0.019,
+              "volume": 121454.894332,
+              "volume24hr": 0,
+              "liquidity": 21043.51925,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↓ $5,200"
+            },
+            {
+              "id": "1125396",
+              "slug": "spx-hit-4500-low-dec-2026",
+              "question": "Will S&P 500 (SPX) hit $4,500 (LOW) in December?",
+              "groupItemTitle": "↓ $4,500",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.011
+                },
+                {
+                  "label": "No",
+                  "price": 0.989
+                }
+              ],
+              "price": 0.011,
+              "change1d": -0.0005,
+              "change1w": -0.0325,
+              "change1m": -0.0075,
+              "volume": 116861.98816499999,
+              "volume24hr": 3265,
+              "liquidity": 19654.77559,
+              "endDate": "2026-12-31",
+              "closed": false,
+              "active": true,
+              "label": "↓ $4,500"
+            }
+          ]
+        },
+        {
+          "slug": "nyse-marketwide-circuit-breaker-before-2027",
+          "title": "NYSE marketwide circuit breaker by...?",
+          "labelZh": "2027 年前纽交所熔断",
+          "group": "equity",
+          "url": "https://polymarket.com/event/nyse-marketwide-circuit-breaker-before-2027",
+          "volume": 298514.639406,
+          "volume24hr": 437.36,
+          "liquidity": 25019.21003,
+          "endDate": "2027-01-01",
+          "kind": "multi",
+          "price": 0.0305,
+          "change1d": -0.0015,
+          "change1w": -0.017,
+          "change1m": -0.019,
+          "markets": [
+            {
+              "id": "670058",
+              "slug": "nyse-marketwide-circuit-breaker-before-2027",
+              "question": "NYSE marketwide circuit breaker before 2027?",
+              "groupItemTitle": "December 31",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0305
+                },
+                {
+                  "label": "No",
+                  "price": 0.9695
+                }
+              ],
+              "price": 0.0305,
+              "change1d": -0.0015,
+              "change1w": -0.017,
+              "change1m": -0.019,
+              "volume": 230392.03354,
+              "volume24hr": 430.36,
+              "liquidity": 6254.94308,
+              "endDate": "2027-01-01",
+              "closed": false,
+              "active": true,
+              "label": "December 31"
+            },
+            {
+              "id": "7347300",
+              "slug": "nyse-marketwide-circuit-breaker-by-december-18-2026",
+              "question": "NYSE marketwide circuit breaker by December 18?",
+              "groupItemTitle": "December 18",
+              "outcomes": [
+                {
+                  "label": "Yes",
+                  "price": 0.0155
+                },
+                {
+                  "label": "No",
+                  "price": 0.9845
+                }
+              ],
+              "price": 0.0155,
+              "change1d": -0.003,
+              "change1w": -0.0045,
+              "change1m": null,
+              "volume": 6538.84524,
+              "volume24hr": 7,
+              "liquidity": 16948.43063,
+              "endDate": "2026-12-19",
+              "closed": false,
+              "active": true,
+              "label": "December 18"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "movers": [
+    {
+      "slug": "ai-bubble-burst-by",
+      "title": "AI 泡沫何时破裂",
+      "label": "December 31, 2026",
+      "url": "https://polymarket.com/event/ai-bubble-burst-by",
+      "group": "equity",
+      "price": 0.5065,
+      "change1d": -0.128
+    },
+    {
+      "slug": "crude-oil-all-time-high-by",
+      "title": "原油创历史新高",
+      "label": "December 31, 2027",
+      "url": "https://polymarket.com/event/crude-oil-all-time-high-by",
+      "group": "equity",
+      "price": 0.22,
+      "change1d": -0.035
+    },
+    {
+      "slug": "crude-oil-all-time-high-by",
+      "title": "原油创历史新高",
+      "label": "September 30, 2027",
+      "url": "https://polymarket.com/event/crude-oil-all-time-high-by",
+      "group": "equity",
+      "price": 0.185,
+      "change1d": -0.025
+    },
+    {
+      "slug": "spx-hit-dec-2026",
+      "title": "标普 500 年底触及",
+      "label": "↓ $6,000",
+      "url": "https://polymarket.com/event/spx-hit-dec-2026",
+      "group": "equity",
+      "price": 0.031,
+      "change1d": -0.017
+    },
+    {
+      "slug": "spx-hit-dec-2026",
+      "title": "标普 500 年底触及",
+      "label": "↓ $6,200",
+      "url": "https://polymarket.com/event/spx-hit-dec-2026",
+      "group": "equity",
+      "price": 0.0655,
+      "change1d": -0.0105
+    },
+    {
+      "slug": "crude-oil-all-time-high-by",
+      "title": "原油创历史新高",
+      "label": "June 30, 2027",
+      "url": "https://polymarket.com/event/crude-oil-all-time-high-by",
+      "group": "equity",
+      "price": 0.125,
+      "change1d": -0.01
+    },
+    {
+      "slug": "nvidias-market-cap-end-of-2026",
+      "title": "英伟达 2026 年末市值",
+      "label": "$4.00-$4.50T",
+      "url": "https://polymarket.com/event/nvidias-market-cap-end-of-2026",
+      "group": "equity",
+      "price": 0.0445,
+      "change1d": -0.008
+    },
+    {
+      "slug": "spx-hit-dec-2026",
+      "title": "标普 500 年底触及",
+      "label": "↑ $8,000",
+      "url": "https://polymarket.com/event/spx-hit-dec-2026",
+      "group": "equity",
+      "price": 0.023,
+      "change1d": -0.006
+    }
+  ],
+  "missing": [],
+  "counts": {
+    "events": 13,
+    "markets": 74,
+    "missing": 0
+  }
+}
