@@ -115,8 +115,7 @@ function CompanyCard(): JSX.Element {
 export default function LifeLab(): JSX.Element {
   return (
     <Page className="hub-page life-hub">
-      <header className="page-head">
-        <p className="hub-eyebrow">LIFE DESIGN · 自由生活实验</p>
+      <header className="page-head hub-cover">
         <h1>自由之路</h1>
         <p>一个普通程序员关于钱、技术与自由生活的长期实验。钱不是终点，是选择权；一人公司是选择以后，时间要去的地方。</p>
         <Note>

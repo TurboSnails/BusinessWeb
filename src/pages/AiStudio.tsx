@@ -12,8 +12,7 @@ export default function AiStudio(): JSX.Element {
   const avoided = avoidedDirections()
   return (
     <Page className="hub-page lab-page lab-hub">
-      <header className="page-head">
-        <p className="hub-eyebrow">AI LAB · 公开实验</p>
+      <header className="page-head hub-cover">
         <h1>AI实验室</h1>
         <p>一个程序员为自由生活准备的第二曲线：开发、工具、内容和小生意，每个方向都当成一次公开实验。</p>
         <p className="lab-stats">作品 {stats.works} · 进行中 {stats.running} · 已停止 {stats.stopped}</p>
@@ -23,7 +22,7 @@ export default function AiStudio(): JSX.Element {
       </header>
 
       <nav className="hub-jump-nav" aria-label="AI实验室页内目录">
-        <a href="#lab-ask">试问 AI</a>
+        {import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY && <a href="#lab-ask">试问 AI</a>}
         <a href="#lab-skills">Skills</a>
         <a href="#lab-principle">商业原理</a>
         <a href="#lab-works">作品</a>
